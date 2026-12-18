@@ -197,7 +197,9 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
   keys_offered: (_e, me, _t, c) => (me === dealer(c) ? [{ action: "offer the keys hand", look: "You" }] : lookAt("You")),
   keys_staked: () => lookAt("pot"),
   keys_matched: (e, me) => (e.man === me ? [{ action: "match the keys", must: true }] : lookAt("pot")),
-  keys_hand_tied: () => lookAt("pot"),
+  // There is no hand_ended between a tied keys showdown and the redeal.
+  // Collect just the cards, not the stakes, before the next shuffle.
+  keys_hand_tied: (_e, me, t, c) => (me === dealer(c) ? [{ action: "gather the cards", args: [...t.seatsIn], must: true, cards: "none" }] : [{ look: "pot", cards: "none" }]),
   keys_won: () => lookAt("You"),
   keys_lost: (_e, me, _t, c) => (me === dealer(c) ? [{ action: "take the keys", must: true }] : [{ action: "laugh" }]),
   keys_kept: () => lookAt("You"),

@@ -128,7 +128,7 @@ export const startPath = (
   toQ: Quat,
   tick: number,
   clock: ClockNumbers,
-  options: { slideOnly?: boolean; turns?: number; delayTicks?: number; waitsWith?: Thing["where"]; then?: "away"; from?: Vec3; by?: MoveBy } = {},
+  options: { slideOnly?: boolean; turns?: number; delayTicks?: number; waitsWith?: Thing["where"]; then?: "away"; from?: Vec3; by?: MoveBy; mostTicks?: number } = {},
 ) => {
   const safeTick = Number.isFinite(tick) ? tick : 0;
   clearPathBend(t);
@@ -141,6 +141,7 @@ export const startPath = (
   if (t.data.path && "fanDx" in t.data) dropWay(t);
   // A thing on its way home from the player's hand (`startHomeWay`) that is put on a path goes on from where it is.
   dropHomeWay(t);
+  if ("gatherQw" in t.data) dropGatherTurn(t);
   const safeDelay = Number.isFinite(options.delayTicks ?? 0) ? (options.delayTicks ?? 0) : 0;
   const safeTo: [number, number] = [Number.isFinite(to[0]) ? to[0] : 0, Number.isFinite(to[1]) ? to[1] : 0];
   // Where the way starts: where the thing is, or the point given (a dealt card that leaves the dealer's hand).
@@ -161,6 +162,15 @@ export const startPath = (
   t.data.pathT0 = safeTick + safeDelay;
   t.data.pathFly = slideOnly ? 0 : ticks(Math.max(PATH.flyLeastSeconds, (far - slideM) * PATH.flySecondsPerMetre));
   t.data.pathSlide = slideOnly ? ticks(Math.max(PATH.dragLeastSeconds, far * PATH.dragSecondsPerMetre)) : ticks(PATH.slideSeconds);
+  // Shorten only paths that would otherwise overrun the next shuffle. Preserve the
+  // flight/slide ratio and leave at least one tick for each active leg.
+  const most = options.mostTicks;
+  if (typeof most === "number" && Number.isFinite(most) && most >= 2 && Number(t.data.pathFly) + Number(t.data.pathSlide) > most) {
+    const whole = Number(t.data.pathFly) + Number(t.data.pathSlide);
+    const fly = slideOnly ? 0 : Math.max(1, Math.floor((Number(t.data.pathFly) * most) / whole));
+    t.data.pathFly = fly;
+    t.data.pathSlide = Math.max(1, Math.floor(most) - fly);
+  }
   t.data.fromX = at[0];
   t.data.fromY = at[1];
   t.data.fromZ = at[2];
@@ -238,7 +248,7 @@ export const pathAt = (list: readonly Thing[], t: Thing, tick: number): { p: Vec
       const p: Vec3 = [waitP[0] + (from[0] - waitP[0]) * a, waitP[1] + (from[1] - waitP[1]) * b, waitP[2] + (from[2] - waitP[2]) * a];
       return { p, q: qUnit(t.q), done: false };
     }
-    return { p: waitP, q: qUnit(t.q), done: false };
+    return { p: waitP, q: gatherTurn(t, 0) ?? qUnit(t.q), done: false };
   }
   const restY = (x: number, z: number) => groundAt(x, z).y + half;
   // What lies under its place now (the stacks of a pile, the cards of the deck): it lands on their top, as
@@ -255,6 +265,7 @@ export const pathAt = (list: readonly Thing[], t: Thing, tick: number): { p: Vec
     const y = from[1] + (topY - from[1]) * down + fin(t.data.arc, 0) * 4 * s * (1 - s);
     return { p: [from[0] + (to[0] - from[0]) * s, y, from[2] + (to[1] - from[2]) * s], q: qLying(fromYaw + (toYaw - fromYaw) * s, true), done: false };
   }
+  const gathering = gatherTurn(t, n, fly + slide);
   if (fly > 0 && n < fly) {
     const s = n / fly;
     const x = from[0] + (land[0] - from[0]) * s;
@@ -264,7 +275,9 @@ export const pathAt = (list: readonly Thing[], t: Thing, tick: number): { p: Vec
     // the top below it on the way: the height is lifted to the top under it if the straight sum is lower.
     const y = Math.max(restY(x, z), from[1] + (endY - from[1]) * s + fin(t.data.arc, 0) * 4 * s * (1 - s));
     const yaw = fromYaw + (toYaw - fromYaw) * s;
-    return { p: bendPath(t, [x, y, z]), q: t.kind === "card" ? qLying(yaw, faceUp) : qLying(yaw, true), done: false };
+    const p = bendPath(t, [x, y, z]);
+    if (gathering) p[1] = Math.max(p[1], groundAt(p[0], p[2]).y + cardHalfUp(gathering));
+    return { p, q: gathering ?? qLying(yaw, t.kind !== "card" || faceUp), done: false };
   }
   if (slide > 0 && n < fly + slide) {
     const s = (n - fly) / slide;
@@ -276,7 +289,9 @@ export const pathAt = (list: readonly Thing[], t: Thing, tick: number): { p: Vec
     // After a flight it has landed on the pile's top and slides on at that height; a thing that only slides
     // climbs onto the pile over the second half of its way.
     const y = pile > 0 ? Math.max(restY(x, z), fly > 0 ? topY : restY(x, z) + pile * Math.max(0, (e - 0.5) / 0.5)) : restY(x, z);
-    return { p: bendPath(t, [x, y, z]), q: t.kind === "card" ? qLying(yaw, faceUp) : qLying(yaw, true), done: false };
+    const p = bendPath(t, [x, y, z]);
+    if (gathering) p[1] = Math.max(p[1], groundAt(p[0], p[2]).y + cardHalfUp(gathering));
+    return { p, q: gathering ?? qLying(yaw, t.kind !== "card" || faceUp), done: false };
   }
   return { p: [to[0], topY, to[1]], q: t.kind === "card" ? qLying(rawToYaw, faceUp) : qLying(rawToYaw, true), done: true };
 };
@@ -417,6 +432,20 @@ const stepHomeWay = (things: ThingsSlice, t: Thing) => {
   d.homeK = k;
 };
 
+const dropGatherTurn = (t: Thing) => {
+  for (const key of ["gatherQx", "gatherQy", "gatherQz", "gatherQw"]) delete t.data[key];
+};
+/** Start from the actual shown face, even for a tilted fan. The room and the drawing can
+ * release on different ticks. Neither advances the other's turn or needs the previous frame. */
+export const gatherTurn = (t: Thing, elapsed: number, ticks: number = FAN_WAY_TICKS): Quat | null => {
+  const d = t.data;
+  if (typeof d.gatherQw !== "number") return null;
+  const from: Quat = [Number(d.gatherQx), Number(d.gatherQy), Number(d.gatherQz), d.gatherQw];
+  if (elapsed <= 0) return from;
+  const end = qLying(fin(d.toYaw), false);
+  const duration = Math.max(1, Math.min(ticks, FAN_WAY_TICKS));
+  return elapsed >= duration ? end : qBetween(from, end, elapsed / duration);
+};
 /** Moves every thing that is on a path to where it is at this tick, and lays it to rest when it arrives. */
 export const stepPaths = (things: ThingsSlice, tick: number) => {
   for (const t of things.list) {
@@ -429,6 +458,8 @@ export const stepPaths = (things: ThingsSlice, tick: number) => {
     if (typeof t.data.goN === "number" || typeof t.data.takeSince === "number") continue;
     const at = pathAt(things.list, t, tick);
     if (at.done) {
+      // A delayed sweep may still be drawing the card where it lay, even after this landing.
+      if (t.data.mvKind !== "gather" && "gatherQw" in t.data) dropGatherTurn(t);
       layAt(things, t, at.p[0], at.p[2], at.q);
       if (t.kind === "card") t.data.faceUp = t.data.toFaceUp === true;
       if (t.data.pathThen === "away") t.where = "away";
@@ -584,7 +615,7 @@ export const discard = (things: ThingsSlice, t: Thing, tick: number, clock: Cloc
 };
 
 /** Every card back into one squared deck at T's item 11, by computed paths. The players' cards never stay over from the hand before. */
-export const gatherCards = (things: ThingsSlice, tick: number, clock: ClockNumbers, dealer?: MoveBy["seat"]) => {
+export const gatherCards = (things: ThingsSlice, tick: number, clock: ClockNumbers, dealer?: MoveBy["seat"], mostTicks?: number) => {
   const cards = cardsOf(things).sort((a, b) => Number(a.data.index) - Number(b.data.index));
   let n = 0;
   const of = cards.filter((t) => spotOf(t) !== "deck").length;
@@ -602,7 +633,9 @@ export const gatherCards = (things: ThingsSlice, tick: number, clock: ClockNumbe
     t.owner = null;
     // A card that is not on the table comes back through the dealer's hand: never straight up from the floor.
     const onTable = t.where === "table" && t.heldBy === null;
-    if (!onTable && !t.data.path) {
+    // A held card starts at the player's actual grip, not the dealer's hand or the row.
+    const fromHisHand = fanSeat === "You" && t.heldBy !== null && t.p.every(Number.isFinite);
+    if (!onTable && !t.data.path && !fromHisHand) {
       const hold = holdPointOf("Sal");
       const was: Vec3 = [t.p[0], t.p[1], t.p[2]];
       t.p = [hold[0], hold[1], hold[2]];
@@ -618,8 +651,10 @@ export const gatherCards = (things: ThingsSlice, tick: number, clock: ClockNumbe
         t.data.fanSeat = fanSeat;
       }
     }
-    startPath(t, deckAt, qLying(0, false), tick, clock, { slideOnly: onTable, ...(dealer ? { by: { seat: dealer, kind: "gather", nth: nth++, of } } : {}) });
+    const startQ = qUnit(t.q);
+    startPath(t, deckAt, qLying(0, false), tick, clock, { slideOnly: onTable, ...(dealer ? { by: { seat: dealer, kind: "gather", nth: nth++, of } } : {}), ...(mostTicks !== undefined ? { mostTicks } : {}) });
     rideOn(t, tick);
+    [t.data.gatherQx, t.data.gatherQy, t.data.gatherQz, t.data.gatherQw] = startQ;
   }
 };
 

@@ -12,6 +12,7 @@ import type { Ctx, FrameInfo, HandSide, Inputs, ManState, Stage, System, Thing, 
 import { HAND_SIDES } from "../../core/world";
 import type { Card, GameEvent, ManName, SeatName } from "../../game/events";
 import { indexOf } from "../../game/cards";
+import { paceSeconds } from "../../game/gaps";
 import { DEALER_HANDS_WAIT_MOST_TICKS, dealerHandsBusy, dealerHandsWaitForTest } from "../../game/dealerhands";
 import { config, type ShowcaseConfig } from "../../core/config";
 import { SIM, clampVelocity, headsOf, repairTableThings, sanitizeSpin, stepFreeThings } from "./things";
@@ -200,12 +201,20 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
     case "man_tops_up":
       bringStacks(things, e.man, e.man, Math.round(e.dollars / config.game.stackValue), tick, clock, { seat: e.man, kind: "top_up" });
       break;
+    case "keys_hand_tied":
     case "deal_started":
-    case "hand_ended":
+    case "hand_ended": {
       things.waitingDeal = null;
       things.waitingSwap = null;
-      if (cardsOf(things).some((t) => spotOf(t) !== "deck")) gatherCards(things, tick, clock, config.game.dealer as ManName);
+      // A tie redeals this same hand without a hand_ended event. Leave the pot and ring
+      // untouched. The table alone must finish by the earliest possible shuffle; with
+      // the puppets present, the shuffle also waits for the dealer's mandatory sweep.
+      const deadline = e.kind === "keys_hand_tied" ? Math.round(paceSeconds.beforeShuffle * clock.tickHz) - 2 : undefined;
+      if (cardsOf(things).some((t) => spotOf(t) !== "deck")) {
+        gatherCards(things, tick, clock, config.game.dealer as ManName, deadline);
+      }
       break;
+    }
     case "deal_done": {
       if (!view) break;
       // The cards have their names now (rulings B112 and B133). They do not fly yet: the deal waits in the

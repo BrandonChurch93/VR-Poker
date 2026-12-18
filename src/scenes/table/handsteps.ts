@@ -178,6 +178,8 @@ export const STEPS = {
   touchMostM: 0.03,
   /** A thing that goes on from the hand slows to a stop; its first tick's step is this, in metres (under `stepMostM`). */
   goFirstStepM: 0.05,
+  /** Across, leaving 30 mm for lifting a turning card on the same 50 mm step. */
+  gatherFirstStepM: 0.04,
   /**
    * A thing whose man's action was cut before the hand let it go goes alone, in a slide of this long or longer, in
    * seconds. A design choice of Dec 5, 2026, not a ruling's number (above). A cut named on the let-go tick itself
@@ -375,9 +377,14 @@ const goTicks = (a: Vec3, b: Vec3, least = 1, firstStepM: number = STEPS.goFirst
  * touch): `goFirstStepM` less what it gives up of a way from a hand in the same tick (`move.ride`), and
  * `goLeastFirstStepM` at the least. A thing that goes on from a hand has no such way left on it.
  */
-const firstStepOf = (move: Readonly<HandMove>, steps: HandSteps, leaves: number): number =>
-  move.returnLift && leaves < steps.touch ? 0.024 :
-  leaves < steps.touch && typeof move.ride === "number" && move.ride > 0 ? Math.max(STEPS.goLeastFirstStepM, STEPS.goFirstStepM - move.ride) : STEPS.goFirstStepM;
+const firstStepOf = (move: Readonly<HandMove>, steps: HandSteps, leaves: number): number => {
+  if (move.returnLift && leaves < steps.touch) return 0.024;
+  const step = move.kind === "gather" ? STEPS.gatherFirstStepM : STEPS.goFirstStepM;
+  return leaves < steps.touch && typeof move.ride === "number" && move.ride > 0 ? Math.max(STEPS.goLeastFirstStepM, step - move.ride) : step;
+};
+// Even a card lying next to the deck needs time to turn face down after release.
+const leastTicks = (move: Readonly<HandMove>, cut: number | null, tickHz: number): number =>
+  cut === null && move.kind !== "gather" ? 1 : Math.ceil(STEPS.aloneLeastSeconds * tickHz);
 /** Where it is `n` ticks into such a way of `ticks` ticks. `power` is the slowing's: 2 for a slide of its own length (`goPower`). */
 const goAt = (a: Vec3, b: Vec3, n: number, ticks: number, power = 2): Vec3 => {
   const u = Math.min(1, Math.max(0, n / ticks));
@@ -460,7 +467,7 @@ export const placeOnMove = (move: Readonly<HandMove>, steps: HandSteps, tick: nu
   const leaves = cut === null ? steps.letGo : cut;
   const at: Vec3 = leaves >= steps.touch ? add(steps.holdAt(leaves), inHold(move, steps)) : [move.from[0], move.from[1], move.from[2]];
   const firstStepM = firstStepOf(move, steps, leaves);
-  const ticks = goTicksBy(at, move.to, cut === null ? 1 : Math.ceil(STEPS.aloneLeastSeconds * tickHz), firstStepM, leaves, cut === null ? steps.arriveBy : undefined);
+  const ticks = goTicksBy(at, move.to, leastTicks(move, cut, tickHz), firstStepM, leaves, cut === null ? steps.arriveBy : undefined);
   const n = tick - leaves;
   if (n >= ticks) return { p: [move.to[0], move.to[1], move.to[2]], part: "landed" };
   const power = cut === null && steps.arriveBy !== undefined ? goPower(at, move.to, ticks, firstStepM) : 2;
@@ -482,7 +489,7 @@ export const landingTickOf = (move: Readonly<HandMove>, steps: HandSteps, tickHz
   const cut = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : null;
   const leaves = cut === null ? steps.letGo : cut;
   const at: Vec3 = leaves >= steps.touch ? add(steps.holdAt(leaves), inHold(move, steps)) : [move.from[0], move.from[1], move.from[2]];
-  const own = leaves + goTicksBy(at, move.to, cut === null ? 1 : Math.ceil(STEPS.aloneLeastSeconds * tickHz), firstStepOf(move, steps, leaves), leaves, cut === null ? steps.arriveBy : undefined);
+  const own = leaves + goTicksBy(at, move.to, leastTicks(move, cut, tickHz), firstStepOf(move, steps, leaves), leaves, cut === null ? steps.arriveBy : undefined);
   return cut === null && move.landsAt !== undefined && move.landsAt > own ? move.landsAt : own;
 };
 
@@ -509,7 +516,7 @@ export interface MoveBy {
 /** TUNING. A stamp older than this is taken off the thing: no hand's move lasts so long. In seconds. */
 export const STAMP_KEPT_SECONDS = 20;
 
-const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvTx", "mvTy", "mvTz", "mvFace", "mvFromHand", "mvOwn", "mvOwnX", "mvOwnY", "mvOwnZ", "mvOwnLying", "mvOwnLieX", "mvOwnLieY", "mvOwnLieZ", "mvAction", "mvVariant", "mvSince", "mvUntil", "mvArgs", "mvKnown", "mvCut", "mvLandsAt", "mvAlone", "mvRide", "mvReturnLift", "mvTo", "mvGroup", "mvGroupX", "mvGroupZ", "mvGroupLands", "mvCarry", "mvSeenN", "mvSeenSince", "mvWaitOut", "mvQueued", "mvHold", "mvBound", "mvAgain", "mvShoulderAt", "mvShoulderAxis", "mvShoulderM", "mvShoulderGlass", "mvShoulderX", "mvShoulderY", "mvShoulderZ"] as const;
+const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvTx", "mvTy", "mvTz", "mvFace", "gatherQx", "gatherQy", "gatherQz", "gatherQw", "mvFromHand", "mvOwn", "mvOwnX", "mvOwnY", "mvOwnZ", "mvOwnLying", "mvOwnLieX", "mvOwnLieY", "mvOwnLieZ", "mvAction", "mvVariant", "mvSince", "mvUntil", "mvArgs", "mvKnown", "mvCut", "mvLandsAt", "mvAlone", "mvRide", "mvReturnLift", "mvTo", "mvGroup", "mvGroupX", "mvGroupZ", "mvGroupLands", "mvCarry", "mvSeenN", "mvSeenSince", "mvWaitOut", "mvQueued", "mvHold", "mvBound", "mvAgain", "mvShoulderAt", "mvShoulderAxis", "mvShoulderM", "mvShoulderGlass", "mvShoulderX", "mvShoulderY", "mvShoulderZ"] as const;
 
 /** Takes the stamp off a thing: its next way is nobody's hand's. */
 export const unstampMove = (t: Thing) => {

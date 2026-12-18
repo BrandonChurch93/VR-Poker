@@ -9,7 +9,7 @@
 // A closed form of the world and the tick: nothing is kept between two drawings but what can be made again.
 import { config } from "../../core/config";
 import type { Pose, Quat, Thing, Vec3, World } from "../../core/world";
-import { pathAt, pathEnd, wayLeftOf, wayShareOf } from "./cards";
+import { cardHalfUp, gatherTurn, pathAt, pathEnd, wayLeftOf, wayShareOf } from "./cards";
 import { hyp2, hyp3 } from "./hyp";
 import { TABLE } from "./layout";
 import { kindOf, qLying } from "./kinds";
@@ -1182,7 +1182,7 @@ const onMoveOwn = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<st
   const list = world.things.list;
   // His action for the move is not written yet (a puppet step at most): at a seat with a giver the thing waits where it lay.
   const waits = t.heldBy === null ? waitingForHisAction(t) : null;
-  if (waits) return hasGiver(t.data.mvSeat as ManName) ? { p: waits, q: qLying(fin(t.data.fromYaw, 0), t.kind === "card" ? t.data.mvFace === true : true), part: "stands", hidden: notOutYet(t) } : null;
+  if (waits) return hasGiver(t.data.mvSeat as ManName) ? { p: waits, q: gatherTurn(t, 0) ?? qLying(fin(t.data.fromYaw, 0), t.kind === "card" ? t.data.mvFace === true : true), part: "stands", hidden: notOutYet(t) } : null;
   const on = withNamedTouch(world, t, stepsOnMove(list, t), tick);
   if (!on) return null;
   const steps = on.steps;
@@ -1199,7 +1199,10 @@ const onMoveOwn = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<st
   const toYaw = fin(t.data.toYaw, 0);
   let q: Quat;
   let yawOnWay = fromYaw;
-  if (at.part === "stands" || at.part === "rides") q = qLying(fromYaw, isCard ? t.data.mvFace === true : true);
+  const hadIt = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : steps.letGo;
+  const turning = move.kind === "gather" ? gatherTurn(t, tick - hadIt, lands - hadIt) : null;
+  if (turning) q = turning;
+  else if (at.part === "stands" || at.part === "rides") q = qLying(fromYaw, isCard ? t.data.mvFace === true : true);
   else if (at.part === "landed") q = qLying(toYaw, isCard ? t.data.toFaceUp === true : true);
   else {
     // It turns as it goes, the turns of its way with it, and a card shows the face it lands on.
@@ -1216,9 +1219,8 @@ const onMoveOwn = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<st
   // lower as they pull, and the 28 cards, each drawn at the hold plus where it lay from it, were under the
   // felt on 685 of 1,036 card-ticks, gone from the seat. Across it is at the hold as before.
   const carried = isCard && (at.part === "goes" || at.part === "rides");
-  const hadIt = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : steps.letGo;
   if (carried) {
-    const floor = groundAt(at.p[0], at.p[2]).y + halfOf(t);
+    const floor = groundAt(at.p[0], at.p[2]).y + (turning ? cardHalfUp(q) : halfOf(t));
     if (at.p[1] < floor) at.p[1] = floor;
   }
   const flat = at.p[1];
@@ -1227,7 +1229,7 @@ const onMoveOwn = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<st
   let from: Vec3 | null = null;
   if (carried && hadIt >= steps.touch && notAtHold(move, steps)) {
     if (at.part === "rides") {
-      at.p[1] = carriedOver(list, t, move, steps, tick, lands, tickHz);
+      at.p[1] = Math.max(flat, carriedOver(list, t, move, steps, tick, lands, tickHz));
       return { p: at.p, q, part: at.part, hidden: false, ...(at.p[1] > flat ? { lift: at.p[1] - flat } : {}) };
     }
     from = placeOnMove(move, steps, hadIt, tickHz).p;
@@ -1253,7 +1255,8 @@ const onMoveOwn = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<st
     // night.first of seed 2 with the three men built: a card Vince gave up from his hand rose 44.5 to 50.0 mm
     // in its first tick and was drawn 61.4 to 65.7 mm from the tick before, 8 times in the night.
     const ride = leaves < steps.touch && typeof move.ride === "number" && move.ride > 0 ? move.ride : 0;
-    const firstMost = !isCard && leaves >= steps.touch ? FIRST_RISE_FROM_HAND_M : ride > 0 ? Math.max(OVER.riseMPerM * across, Math.sqrt(Math.max(0, (OVER.stepM - ride) * (OVER.stepM - ride) - across * across))) : Infinity;
+    const step = (turning ? STEPS.goFirstStepM : OVER.stepM) - ride;
+    const firstMost = !isCard && leaves >= steps.touch ? FIRST_RISE_FROM_HAND_M : turning || ride > 0 ? Math.max(OVER.riseMPerM * across, Math.sqrt(Math.max(0, step * step - across * across))) : Infinity;
     // A card that goes on by its own slide (not late on a push's clock) turns evenly with its way, as it is drawn above.
     const late = move.cutAt === null && steps.arriveBy !== undefined;
     const turnBy = !late ? turnOnWay(toYaw + fin(t.data.turns, 0) * Math.PI * 2 - fromYaw, fin(t.data.turns, 0)) : null;
