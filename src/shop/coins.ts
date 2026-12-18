@@ -127,12 +127,18 @@ export const coinsStep = (world: Readonly<World>, tick: number, mem: CoinMemory,
   // 4. Taking a quarter back cancels the claim, even if it is put down
   // again before his hand arrives. Never take an airborne or floor coin.
   let falling = false;
+  const seat = eyesOf(COINS.man);
   for (const id of mem.hit.keys()) {
     const t = find(id);
     if (!t || t.kind !== "quarter" || t.where === "away" || t.where === "hand" || t.where === "man" ||
         t.heldBy !== null || !finite3(t.p)) mem.hit.delete(id);
     else if (t.where === "air") falling = true;
     else if (t.p[1] < TABLE.feltY - 0.02 || t.where === "floor") mem.hit.delete(id);
+    else if (Math.hypot(t.p[0] - seat[0], t.p[2] - seat[2]) > COINS.reachM) {
+      // A settled miss is loose even while his hand is busy. A moving coin can still roll back into reach.
+      if (t.asleep) mem.hit.delete(id);
+      else falling = true;
+    }
   }
   const prior = mem.rows.at(-1);
   if (!free || falling || mem.hit.size === 0 || (prior && tick - prior.tick < COINS.recoverTicks)) {
@@ -145,21 +151,8 @@ export const coinsStep = (world: Readonly<World>, tick: number, mem: CoinMemory,
     delete mem.reach;
     return changed ? { ask: NONE, changed } : QUIET;
   }
-  const seat = eyesOf(COINS.man);
-  const ids: string[] = [];
-  for (const id of [...mem.hit.keys()]) {
-    const t = find(id);
-    // Gone, in a hand again, or out of his reach: not his.
-    if (!t || t.where === "away" || t.heldBy !== null || !finite3(t.p) || Math.hypot(t.p[0] - seat[0], t.p[2] - seat[2]) > COINS.reachM) {
-      mem.hit.delete(id);
-      continue;
-    }
-    ids.push(id);
-  }
-  if (ids.length === 0) {
-    delete mem.reach;
-    return changed ? { ask: NONE, changed } : QUIET;
-  }
+  // No claims can change between the checks above and this point.
+  const ids = [...mem.hit.keys()];
   const at = middle(ids, find);
   const r = mem.reach;
   if (!r || r.ids.length !== ids.length || ids.some((id, i) => id !== r.ids[i]) ||

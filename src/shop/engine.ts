@@ -277,6 +277,8 @@ export class ShopEngine {
   private rocketSpentFor: number | null = null;
   /** The darts asked of the table on this tick, and the darts that stuck on it (src/shop/stuck.ts): written by syncWorld, then emptied. */
   private readonly dartsAsk: string[] = [];
+  /** Only cleanup is provisional. Keep it separate from actions even when both name the same coin. */
+  private excessQuarters: readonly string[] | null = null;
   private readonly dartsNew: StuckDart[] = [];
   private dartsMost = 1;
   /** The balls given back on this tick and the balls the men have, where that list changed (src/shop/ballback.ts): written by syncWorld, then emptied. */
@@ -1398,15 +1400,12 @@ export class ShopEngine {
 
   /** Reads where tonight's bought things are and whether the head sees them, from world.things and world.hands.head
    *  (the table's and the hands' slices; nothing is written). The rule of shop.maxLooseOfAKind then counts from that. */
-  readWorld(world: Readonly<World>): void {
+  readWorld(world: Readonly<World>, pendingPickups?: ReadonlyMap<string, number>): void {
     this.roomThings = Array.isArray(world.things?.list) ? world.things.list : null;
     this.roomHead = world.hands?.head ?? null;
     readLooseFromWorld(this.buying, world.things?.list, world.hands?.head);
-    // THE LOOSE QUARTERS PAST shop.maxLooseOfAKind (kit/13-SHOP.md, section 4; the lead's B11031): the oldest ones at
-    // rest that the head does not see are named to the table one by one, in world.shop.usedUp on this tick, as a
-    // caught ball or a stuck dart is (the table takes a named thing that is in no hand; src/shop/buying.ts, madeToRetire).
-    const past = madeToRetire(world.things?.list, world.hands?.head, "quarter", this.config.shop.maxLooseOfAKind);
-    for (let i = 0; i < past.length; i++) if (!this.dartsAsk.includes(past[i])) this.dartsAsk.push(past[i]);
+    // B11105: this only nominates coins. The table rechecks after both grips with the next head pose.
+    this.excessQuarters = madeToRetire(this.roomThings, this.roomHead, "quarter", this.config.shop.maxLooseOfAKind, pendingPickups);
     // A burning flare that has left the room is gone (kit/13-SHOP.md, section 5: "A bought thing that leaves the
     // room's reach is gone"): it lights nothing from then on. Its smoke clears as after any flare.
     const lit = this.recovery.room.flareLitUntilTick;
@@ -1495,8 +1494,7 @@ export class ShopEngine {
     // word alone (src/shop/rocket.ts, placeRocketInList). A rocket that is in a hand at the launch is left there
     // by the table's rule for `gone`; for that one the shop says a second word on the same step,
     // world.shop.usedUp: the ids of the things this step's `gone` takes even from a hand (the table reads it in
-    // stepBought, its builder's cd132732). Said on that one step and absent on every other. Not yet a field of
-    // ShopSlice (the engine's owner's file).
+    // stepBought, its builder's cd132732). Said on that one step and absent on every other.
     let usedUp: string | null = null;
     const launched = this.recovery.room.rocketLaunchedAtTick;
     if (launched === null) {
@@ -1539,12 +1537,20 @@ export class ShopEngine {
       }
     }
     shop.gone = keptEmpty(this.gone, shop.gone);
-    const withUsedUp = shop as typeof shop & { usedUp?: string[] };
-    if (usedUp !== null || this.dartsAsk.length > 0) withUsedUp.usedUp = usedUp !== null ? [usedUp, ...this.dartsAsk] : [...this.dartsAsk];
-    else if (withUsedUp.usedUp !== undefined) delete withUsedUp.usedUp;
+    // An actual use or catch wins over cleanup, whichever request arrived first.
+    const retire = this.excessQuarters?.length
+      ? this.excessQuarters.filter(id => id !== usedUp && !this.dartsAsk.includes(id))
+      : null;
+    this.excessQuarters = null;
+    if (retire?.length) {
+      shop.retireQuarters = retire;
+      this.dartsAsk.push(...retire);
+    } else if (shop.retireQuarters !== undefined) delete shop.retireQuarters;
+    if (usedUp !== null || this.dartsAsk.length > 0) shop.usedUp = usedUp !== null ? [usedUp, ...this.dartsAsk] : [...this.dartsAsk];
+    else if (shop.usedUp !== undefined) delete shop.usedUp;
     this.dartsAsk.length = 0;
     // The balls given back (src/shop/ballback.ts): said on this one step and absent on every other, as `usedUp` is;
-    // the balls the men have: kept while one is held. Neither is a field of ShopSlice (the engine's owner's file).
+    // the balls the men have: kept while one is held.
     const withBalls = shop as typeof shop & { back?: BallBack[]; ballHeld?: BallHeld[] };
     if (this.ballsBack.length > 0) {
       withBalls.back = [...this.ballsBack];

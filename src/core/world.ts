@@ -977,6 +977,12 @@ export interface ShopCardFace {
 
 /** world.shop, owned by src/shop (Phase 6). */
 export interface ShopSlice {
+  /** Individual things to remove on the table's next step, including the conditional subset below. */
+  usedUp?: string[];
+  /** Excess loose change only. A deliberate pickup by Donnie is never conditional cleanup. */
+  retireQuarters?: string[];
+  /** While rechecking cleanup, exclude these pending pickups from the loose count too. */
+  reservedQuarters?: string[];
   coinReach?: CoinReach;
   coinCount?: CoinCount;
   coinsTaken?: CoinsTaken[];

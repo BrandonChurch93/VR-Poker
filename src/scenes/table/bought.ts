@@ -13,6 +13,7 @@
 //   world.shop.usedUp the ids of the things used up this tick with nothing made of them (a launched rocket):
 //                     one of them that `gone` sends away leaves the hand that holds it too. Absent or empty
 //                     on every tick but that one (the shop's word of Dec 8, 2026).
+//   world.shop.retireQuarters  the subset of usedUp that must still qualify after both hands act.
 //   world.shop.taken  the ids of the bought things a man takes and keeps this tick: each is let go by the hand
 //                     that holds it and set away, alone of its order; `back` brings it back. Absent on every
 //                     tick but that one (the shop's word of Dec 15, 2026, 10:38 PM MT).
@@ -39,6 +40,7 @@
 import type { Quat, Thing, ThingsSlice, Vec3, World } from "../../core/world";
 import type { ClockNumbers } from "../../core/tick";
 import { config } from "../../core/config";
+import { madeToRetire } from "../../shop/loose";
 import { BOUGHT, hasKind, kindOf, qTurn, qUnit, type Kind } from "./kinds";
 import { SEATS, TABLE, type Flat } from "./layout";
 import { pathAt, startPath } from "./cards";
@@ -157,8 +159,6 @@ interface ShopFeed {
   serve: { uid: string; item: string; phase: string; since: number } | null;
   gone: readonly string[];
   made?: readonly MadeRow[];
-  /** The ids of the things used up on this tick (the shop's word of Dec 8, 2026; see `stepBought`). */
-  usedUp?: readonly string[];
   /** The ids of the bought things a man takes and keeps on this tick, out of a hand or not (the shop's word of Dec 15, 2026; see `stepBought`). */
   taken?: readonly string[];
   /** The things given back on this tick, each with the place and the speed it comes back with (see `stepBought`). */
@@ -552,6 +552,20 @@ export const takeAway = (t: Thing): void => {
   wake(t);
 };
 
+/** A request made one tick ago cannot take a new hold, a scoop mate, or a coin now in sight.
+ * Recount the loose change, but do not substitute a different coin the shop never requested. */
+export const retireLooseQuarters = (world: World, cap: number): void => {
+  const requested = world.shop?.retireQuarters;
+  if (!Array.isArray(requested) || !requested.length || !Array.isArray(world.shop.usedUp)) return;
+  const list = world.things.list;
+  const reserved = world.shop.reservedQuarters?.length ? new Set(world.shop.reservedQuarters) : undefined;
+  for (const id of madeToRetire(list, world.hands?.head, "quarter", cap, reserved)) {
+    if (!requested.includes(id) || !world.shop.usedUp.includes(id)) continue;
+    const coin = list.find(t => t && t.id === id);
+    if (coin) takeAway(coin);
+  }
+};
+
 /** One tick of the bought things: what the shop sent away is taken away, and a serve that has begun to slide is made. */
 export const stepBought = (world: World, tick: number, clock: ClockNumbers): void => {
   const things = world.things;
@@ -560,7 +574,9 @@ export const stepBought = (world: World, tick: number, clock: ClockNumbers): voi
   // What a use made, and whether what it came out of is used up on this same tick.
   const made = Array.isArray(feed.made) ? feed.made : [];
   const gone: readonly string[] = Array.isArray(feed.gone) ? feed.gone : [];
-  const usedUp: readonly string[] = Array.isArray(feed.usedUp) ? feed.usedUp : NONE;
+  const requested = world.shop.retireQuarters;
+  const named = Array.isArray(world.shop.usedUp) ? world.shop.usedUp : NONE;
+  const usedUp = Array.isArray(requested) && requested.length ? named.filter(id => !requested.includes(id)) : named;
   for (const row of made) makeMade(things, row, Boolean(row) && gone.includes(row.from));
   for (const uid of gone) {
     for (const t of things.list) {

@@ -33,7 +33,7 @@ import { carriedGlassesIn } from "./glasshold";
 import { forgetRowOwed, rowWaitsForGlass, stepRowsOwedUp } from "./rowwait";
 import { lostByLean, stepPours } from "./pour";
 import { stepDrinks } from "./drinks";
-import { stepBought } from "./bought";
+import { retireLooseQuarters, stepBought } from "./bought";
 import { stepVinceBowl, takeVinceBowl } from "./vincebowl";
 import { sayTaken, stepBroken } from "./acts";
 import { carryMate, dieLetGo, dieMateNear, mateToLetGo, stepDice, takeMateAlong } from "./dice";
@@ -773,6 +773,9 @@ export const system: System = {
       }
       things.handWas[side] = { p: now, holds: hand.holds, ...(byGrip ? { byGrip } : {}), ...(knockTick !== undefined ? { knockTick } : {}), ...(thrown.record.length > 0 ? { moved: thrown.record } : {}) };
     }
+
+    // Both hands and every coin carried with them are known now. No free object has advanced yet.
+    retireLooseQuarters(world, ctx.config.shop.maxLooseOfAKind);
 
     // 3 and 4. Paths, then the free things.
     // A guide's last skid must first come to rest on the felt. Pick it up

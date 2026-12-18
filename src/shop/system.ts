@@ -988,7 +988,10 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       peanutsEatenSeen = peanutsEatenCount(world);
 
       // Where tonight's bought things are and whether the head sees them (the table's things, the hands' head).
-      engine.readWorld(world);
+      // A coin that hit Donnie can be resting before his arm starts moving, or while his hand is busy.
+      // It is not spare change. coinsStep drops the claim on a regrip, a miss or a fall to the floor.
+      const pendingPickups = !gate.nightOver && coinMemory.hit.size ? coinMemory.hit : undefined;
+      engine.readWorld(world, pendingPickups);
 
       // Work on this tick, before the engine increments it. This also lets
       // keepStep, the spend reader and the table see each answer just once.
@@ -1039,6 +1042,9 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
 
       // Mirror world.shop (including temper, vinceDodging, boomboxPlaying, spends) and new sound hooks.
       soundCursor = engine.syncWorld(world, soundCursor);
+      // Snapshot only when the table needs to recount. Never expose the shop's mutable map to the world.
+      if (world.shop.retireQuarters?.length && pendingPickups) world.shop.reservedQuarters = [...pendingPickups.keys()];
+      else if (world.shop.reservedQuarters) delete world.shop.reservedQuarters;
       // The table already stepped. Mirror the hand's id only for a confirmed flame, including its first tick.
       const previous = world.shop.lighterThing;
       if (world.shop.lighterLit && flameOwner !== undefined) world.shop.lighterThing = flameOwner;

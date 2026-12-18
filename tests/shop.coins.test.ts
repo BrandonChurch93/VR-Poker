@@ -77,6 +77,38 @@ describe("coinsStep (no night, a made-up list)", () => {
     expect(tick(w, mem, due + 30 + COINS.approachTicks).ask).toEqual([down.id]);
     expect([held.where, far.where, atSal.where]).toEqual(["hand", "table", "table"]);
   });
+  it("keeps only reachable hits while the hand is busy, and abandons a regrip even after release", () => {
+    const a = quarter(1, near(0.1, 0.2));
+    const miss = quarter(2, near(0, COINS.reachM + 0.05));
+    const back = quarter(3, near(-0.1, 0.2));
+    const w = worldOf([a, miss, back]), mem = newCoinMemory();
+    const freeAt = 100 + COINS.gatherTicks + 10;
+    for (let t = 100; t < freeAt; t++) {
+      w.things.happened = t === 100 ? [hit(a.id), hit(miss.id), hit(back.id)] : [];
+      if (t === 110) { back.heldBy = "right"; back.where = "hand"; }
+      if (t === 111) { back.heldBy = null; back.where = "table"; }
+      expect(coinsStep(w, t, mem, false).ask).toEqual([]);
+      expect([...mem.hit.keys()]).toEqual(t < 110 ? [a.id, back.id] : [a.id]);
+      expect(mem.reach).toBeUndefined();
+    }
+    expect(tick(w, mem, freeAt).ask).toEqual([]);
+    expect(mem.reach?.ids).toEqual([a.id]);
+    expect(tick(w, mem, freeAt + COINS.approachTicks).ask).toEqual([a.id]);
+  });
+  it("lets a moving hit roll into reach instead of discarding it or reaching beyond the table", () => {
+    const a = quarter(1, near(0, COINS.reachM + 0.05));
+    a.asleep = false;
+    const w = worldOf([a]), mem = newCoinMemory();
+    const stop = 100 + COINS.gatherTicks + 1;
+    tick(w, mem, 100, [hit(a.id)]);
+    for (let t = 101; t < stop; t++) expect(tick(w, mem, t).ask).toEqual([]);
+    expect(mem.reach).toBeUndefined();
+    a.p = near(0, COINS.reachM - 0.02);
+    a.asleep = true;
+    expect(tick(w, mem, stop).ask).toEqual([]);
+    expect(mem.reach?.at).toEqual(a.p);
+    expect(tick(w, mem, stop + COINS.approachTicks).ask).toEqual([a.id]);
+  });
   it("(3) NOTHING FAKED: named and NOT set away (the table as it is today): no row, no count, and it is not asked again; hit anew, it is asked anew", () => {
     const a = quarter(1, near(0.2, 0.3));
     const w = worldOf([a]);
