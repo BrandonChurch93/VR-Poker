@@ -1093,3 +1093,5 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
   Two separate scratch trials under test: (a) queries.ts, (b) mouse.ts put-down asks again on arrival. Nothing pushed but this note. A real headset is UNKNOWN.
 - 2:35 AM B11393/B11396/B11399 private scratch on 63f1e925ddf (unit, one worker): MEASURED trial (a) queries + (b) mouse re-ask v2: the 31 live rows with occupancy at rest asserted, 31 passed; before, rows 18, 20, 30 failed (3 of 3 run). (a) alone and (b) alone each leave rows red.
   MEASURED B11394: at the rest turn -22.482 deg no place of the 1 mm grid nearer than 412.0 mm is 5 mm clear (233,969 places). Bet, mouse and oracle files running. Nothing pushed but this note. A real headset is UNKNOWN.
+- 2:54 AM B11399 private scratch (a)+(b v2) on 63f1e925ddf: MEASURED 9 unmodified bet/line/let-go files 75 passed; MEASURED tests/table.award-early-pickup 1 failed | 42 passed (J), cause UNKNOWN, control on stock queued; hands.letgo-named 2 failed (2 failed on stock earlier).
+  Scratch (c), the place asked at the arrival turn, is written and queued, not run. Nothing pushed but this note. A real headset is UNKNOWN.
