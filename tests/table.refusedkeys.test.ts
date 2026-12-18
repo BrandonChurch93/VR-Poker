@@ -65,8 +65,11 @@ const SEEDS = [1987, 2, 5, 9];
 const TICK_MS = 2.0;
 const READS = 3;
 const TICKS = 200;
-/** The places the hands' builder sent the keys to (6:29 PM MT). */
-const ASKED: [number, number][] = [[0.44, 0], [0.3, -0.33]];
+// Outside the ring, exactly level with the centre is not past the player's line.
+// Keep that original request as a control. The timed refusal needs a real crossing,
+// even when the nearest free place respects the side requested (B11369, B11624).
+const LEVEL: [number, number] = [0.44, 0];
+const ASKED: [number, number][] = [[LEVEL[0], -0.001], [0.3, -0.33]];
 const STROKE = { ticks: 5, stepM: 2.0 / 60, overM: 0.03 };
 /** The keys' own home (layout.ts). */
 const HOME: [number, number] = [-0.39, 0.2];
@@ -126,7 +129,7 @@ const setUp = (seed: number) => {
  */
 interface Off { worst: number; worstTick: number; waited: number; inWorst: number; readable: boolean }
 interface Read { off?: Off; worst: number; worstTick: number; over: string[]; rested: number; refusedAt: number; leftAt: number; ends: [number, number]; where: string; ctl: { mid: number; worst: number; over: number }; named: [number, number] }
-const oneRead = (seed: number, asked: [number, number]): Read => {
+const releaseKeys = (seed: number, asked: [number, number]) => {
   const n = setUp(seed);
   const t = thingById(n.things, "keys")!;
   const y = TABLE.feltY + STROKE.overM + halfOf(t);
@@ -150,6 +153,13 @@ const oneRead = (seed: number, asked: [number, number]): Read => {
   n.world.hands.right.holds = null;
   const more = n.world.hands.more.right as unknown as { sentTo?: unknown };
   more.sentTo = { id: "keys", at: [named[0], named[1]], tick: n.tick() };
+  return { n, t, more, named };
+};
+
+const oneRead = (seed: number, asked: [number, number]): Read => {
+  const { n, t, more, named } = releaseKeys(seed, asked);
+  expect(table.isPastLineOf("You", asked), "request is a stake").toBe(true);
+  expect(table.isPastLineOf("You", named), "the free place is past the line too").toBe(true);
   const ms: number[] = [];
   /** Each tick's waiting that cannot have fallen outside it, and the tick's ms less that. */
   const waits: number[] = [];
@@ -164,6 +174,7 @@ const oneRead = (seed: number, asked: [number, number]): Read => {
     if (rested < 0 && k > 0 && t.asleep && t.data.path !== true && t.where === "table") rested = k;
     if (rested >= 0 && k === rested + Math.round(config.game.commitSeconds * clock.tickHz)) {
       // The game refuses them (index.ts, show, on `move_refused` for stake_keys).
+      expect(table.isPastLineOf("You", [t.p[0], t.p[2]]), "the keys came to rest past the line").toBe(true);
       expect(sendRefusedHome(n.things, "keys"), "the keys are marked as refused").toEqual(["keys"]);
       refusedAt = k;
     }
@@ -196,6 +207,28 @@ const oneRead = (seed: number, asked: [number, number]): Read => {
 };
 
 describe("the refused keys' way home (letgo.ts, stepLetGoRest; the lead's B1972, 4)", () => {
+  it.each(SEEDS)("at the centre line outside the ring the keys are not a stake, seed %i", (seed) => {
+    const { n, t, more, named } = releaseKeys(seed, LEVEL);
+    expect(table.isPastLineOf("You", LEVEL)).toBe(false);
+    expect(table.isPastLineOf("You", named)).toBe(false);
+    n.step();
+    delete more.sentTo;
+    const wait = Math.round(config.game.commitSeconds * clock.tickHz);
+    let k = 1;
+    for (; k + wait < TICKS && !(t.asleep && !t.data.path && t.where === "table"); k++) n.step();
+    expect(k + wait, "rested in time to check the whole commitment window").toBeLessThan(TICKS);
+    expect(t.heldBy).toBeNull();
+    const rest = [...t.p];
+    expect(table.isPastLineOf("You", [t.p[0], t.p[2]])).toBe(false);
+    n.step(wait);
+    expect(t.p).toEqual(rest);
+    expect(sendRefusedHome(n.things, "keys")).toEqual([]);
+    expect(t.data.letGoRefused).not.toBe(true);
+    n.step(TICKS - k - wait);
+    expect(t.where).toBe("table");
+    expect(t.p).toEqual(rest);
+  });
+
   it("no tick over 2.0 ms in the 200 ticks after a button-up with the keys, the game refusing them: the least of three reads' worst ticks, each tick less what the thread stood waiting for a processor, on four seeds and two places; the keys lie at their home at the end", { timeout: 120_000 }, () => {
     for (let i = 0; i < 300; i++) work(12000);
     const lines: string[] = [];
@@ -204,6 +237,11 @@ describe("the refused keys' way home (letgo.ts, stepLetGoRest; the lead's B1972,
     for (const seed of SEEDS) for (const asked of ASKED) {
       const reads: Read[] = [];
       for (let k = 0; k < READS; k++) reads.push(oneRead(seed, asked));
+      for (const r of reads) {
+        expect(r.rested).toBeGreaterThan(0);
+        expect(r.refusedAt - r.rested).toBe(Math.round(config.game.commitSeconds * clock.tickHz));
+        expect(r.leftAt).toBeGreaterThanOrEqual(r.refusedAt);
+      }
       // The bar stands on the ticks with the waiting taken off (see the head); the clock's own least is printed beside it.
       const byClock = Math.min(...reads.map((r) => r.worst));
       const least = Math.min(...reads.map((r) => r.off!.worst));
