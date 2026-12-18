@@ -58,6 +58,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 810, Dec 18, 2026, 2:42:26.584 PM MT. Decision needed: None. Attached VR Poker - Working Look 2320 - Original lighter set down - 896x504.jpg, VR Poker - Working Look 2321 - Lighting the spare on the left - 896x504.jpg, VR Poker - Working Look 2322 - Still lit with the right hand open - 896x504.jpg, VR Poker - Working Look 2323 - Flame out on tracking loss - 896x504.jpg from grabT/out/work/lead/Status810, and the earlier VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4. Raised Arc route in the stereo controller emulator. Sleeves and fingers overlap. Not the low-reach fix, the public site or physical Quest.
+
 - Status 809, Dec 18, 2026, 2:32:20.164 PM MT. Decision needed: None. Attached VR Poker - Working Look 2317 - Two lighters on the felt - 896x504.jpg, VR Poker - Working Look 2318 - A lighter in each hand - 896x504.jpg and VR Poker - Working Look 2319 - Lighting the original on the right - 896x504.jpg, grabT/out/work/lead/Status809/. Raised route on the earlier Arc controller emulator, not a headset, not the public page and not proof of the low reach change. Earlier VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (167 s) attached.
 
 - Status 808, Dec 18, 2026, 2:21:33.098 PM MT. Decision needed: None. Attached VR Poker - Working Look 2315 - Opening the house card - 896x504.jpg and VR Poker - Working Look 2316 - Choosing a spare lighter - 896x504.jpg from grabT/out/work/lead/Status808/. Arc controller emulator, not a headset and not the live build. Also attached the earlier VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (167 s).
@@ -1095,13 +1097,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 18, 2026, 2:33 PM MT
+- Tick: Dec 18, 2026, 2:43 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 290 h 04 min (open); phase 4 290 h 04 min (open); phase 5 290 h 04 min (open); phase 6 65 h 19 min (open); phase 7 65 h 19 min (open).
-- Last status: Dec 18, 2026, 2:32 PM MT, 1 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 290 h 14 min (open); phase 4 290 h 14 min (open); phase 5 290 h 14 min (open); phase 6 65 h 29 min (open); phase 7 65 h 29 min (open).
+- Last status: Dec 18, 2026, 2:42 PM MT, 1 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -4276,6 +4278,13 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B11899. STATED the ten-night shop run missed 12 of 18 cases; waits up to 8840 ticks against 5400. Trace the actual queue and hand ownership before deciding. Early clippers on both hands touch skin, not hair. Cause not settled.
 - B11900. Separate the men's paper throw marks from the real cash release. B11886 measured touches on 184 pushes, 6 after waiting for a top up and none missed; not a release check. Hold the three existing Sal show todos open. No paid calls, no Look work, no gameplay join to main.
 
+- B11901. Separate clocked contact, takeoff from the hand, flight and arrival. Look at each actual drawn stack, not just the timing a clip originally requested. Saved the selected natural worlds rather than editing a game state to fit the test.
+- B11902. MEASURED grabT/out/work/lead/B11902.events byte-for-byte the same as B11886.events, 1047 lines, 307 betting. Of 184 stacks (Sal 59, Vince 55, Donnie 70), all let go outside the line, flying the following tick, crossed by +11, down by +54, maximum tick 58 mm. Eight Sal stacks more than 60 mm from nearest hand bone at release; only a warning until skin is measured.
+- B11903. Keep the physical timing on split returns. MEASURED pilot-access.log the pilot changed the path stamp at 64661, the world at 64854 and the drawn centre at 64880. t64886 to 64894 the three are down in the pilot but still flying on T7, and the result of reaching at the drawn cash changes. Decline that pilot. Test grip and yaw separately from booked landing.
+- B11904. MEASURED B11904-rough.log and B11904-film.log: distance from Sal's actual weighted hand vertices to the turned stack boxes at t23043 is 67.35 and 47.62 mm rough, 65.65 and 47.39 mm film. t59304 interrupted call, worst 47.62 and 45.67 mm. t49252 film 28.17 and 25.90 mm on the low pair. The synthetic grasp point takes height and horizontal coordinates from different places. Fix the arm without retiming the wagers.
+- B11905. Test clippers on the grey hair mask and skin with both positive and negative controls. Early contact with the skin is not proof of a haircut.
+- B11906. Use natural wordless windows in talk and the drawn body, not a substitute sound or a stronger jaw invented for a test. Hold the existing E4.09 limits.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -4403,6 +4412,8 @@ none
 none
 
 ## Open items
+
+- Dec 18, 2:44 PM MT. Sal's hand leaves space above some throws. Do not confuse the clean cash/event count with contact. Check interrupted raises and calls, near rolls, each hand step and both mesh tiers. T7 stereo and full desktop hand, shader checks, split return timing, long glass walks 9, clippers, shop waits and natural reactions still open. No change to the phase gates or release holds.
 
 - Dec 18, 2:33 PM MT. Low-reach controller replay in stereo, crossed sleeves and fingers on the two-lighter route, change interrupted in the air, show and payment releases, Donnie's drum, Vince's bowl, shop waits and clippers. Full play and deterministic frame checks, complete fixture runs, parts, hostcheck and hardware still open. No approval to publish a separate URL. Credits remain 25,407 of 25,000 including 4,162 for 117 unused takes, no more spending.
 - Dec 18, 2:13 PM MT. At issue: a grazing hand may make a bet while reaching for a lighter, B720 movement of returned change, a reported 1.98 mm overlap in the refund column, early clippers from either hand, the late Donnie drum and the Vince bowl handoff. Separately check 13 missing-fixture reports on shard 03; these are not thirteen confirmed defects. Still need all-night and input checks, deterministic frames, hostcheck, parts, actual hardware unknown. T6 unchanged. Stop 1 released, not passed; no paid calls or quality work. Spent 25,407 of 25,000, including 4,162 for 117 unused takes.
@@ -4958,6 +4969,8 @@ none
 
 ## Running jobs
 
+- Dec 18, 2:44 PM MT. B11901, 11902 and 11904 ended. MEASURED B11902 1/1 in 71.36 s; B11904 initial probe had a cleanup fault, rerun rough and film complete. Next B11845 targeted pickup checks (estimate 90 s, limit 180 s), then payment checks (100 s, limit 200 s per group). One local worker, no local render: about 89 MiB free here. Separate hosts have the stereo and shader checks.
+
 - Dec 18, 2:33 PM MT. Lead refund, contact, dodge and focused compiler runs ended: B11892 3/3, B11893 24/24, B11894 2/2. B11864 men 27 passed before the larger job timed out, not a pass of that job. Next: real release replay 100 s bound 200 s, narrow tests 100 s bound 200 s. No render on this host below 5 GB free. Other machines: controller replay, split cut tests, drum controls, takeoff and store queues below.
 - Dec 18, 2:23 PM MT. Lead B11875 ended (7 passed, 3 todos); B11876 scratch ended 9 passed 1 failed; B11883 six stock/glance input runs ended. B11886 one topuppay passed in 69.89 s including setup, 184 pushes, 6 held after waiting, none missed. B11892 53070 adverse ended; 72107 passed in 21.43 s with bound 92 s. Next: controller replay 50 s each bound 100 s; direct contact and hands.bet 100 s bound 200 s; clean refund with Sal serve controls 140 s bound 280 s. One lead lane from lock acquisition, no lead renders. Seat Arc stereo underway, stills through t4565 reported.
 
@@ -5463,6 +5476,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 18, 2:44 PM MT. Ten running by individual lookup. 20 min reports, deadlines PM MT: seat_input_tester low T7 stereo, crossed hands 3:55; hand_preview_operator cut, split, refunds 4:20; men_builder Donnie drum, Vince bowl 3:20; whole_game_joiner removal, roll and show 4:20; table_builder_twenty lips/thumb natural body probe 3:20; talk_builder B13.01, F1.45 and seed 6 3:27; table_builder_twentyone fan and roll 3:21; shop_wire_builder clippers, price and acting 3:32; wager_browser_tester host, shaders, T7 first hand 4:20; shop_builder glass and B11899 waits 4:25. Lead has oneglass split.
 
 - Dec 18, 2:33 PM MT. Ten running by lookup, reports every 20 min. Deadlines PM MT: seat_input_tester stereo low reach and film9 3:55; hand_preview_operator B11897 4:20; men_builder drum and bowl 3:20; whole_game_joiner B11896 4:20; table_builder_twenty lips and hand 3:20; talk_builder dodge, wordless lines, B13.01 and F1.45 3:27; table_builder_twentyone B11898 3:21; shop_wire_builder price, hands and clippers 3:32; wager_browser_tester B11895 and combined checks 4:20; shop_builder glass, switch and B11899 4:25. Rough 9 observer timeout is not a pass.
 - Dec 18, 2:23 PM MT. All ten running by lookup, 20 min reports. Deadlines PM MT: seat_input_tester Arc stereo lighter 3:55; hand_preview_operator B720 separate set-down test 3:29; men_builder Donnie drum and bowl 3:20; whole_game_joiner takeoff/rollbreak 3:11; table_builder_twenty lips/thumb 3:20; talk_builder Vince dodge and wordless 3:27; table_builder_twentyone fan/carry and stale prompts 3:21; shop_wire_builder price release and acting 3:32; wager_browser_tester Donnie sip/loss/drum 3:09; shop_builder glass cancel/switch 3:10. Rough 9 observer over time, not a pass. No change in ownership.
@@ -7826,6 +7841,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 18, 2:44 PM MT. Fetched main at a0549ee55757f09475b53fd6a330961d953a3e77. Status 810 clock and journal only. Working build T7 a97f8507ea755a58f7296f7d629c4836c27df8a6 on lead/b11586-arc; T6 stays live.
+
 - Dec 18, 2:33 PM MT. Fetched and checked main at ab0a5e087c9f6a87103cd33d9fdf3b4830ba9c42. Status 809 clock and journal only for main. 6c73a6853, 2ad79118b and 975aad381 on lead/b11586-arc locally. No change to public T6.
 - Dec 18, 2:23 PM MT. Fetched main, fast-forward checked 28ace391176af0f603224c06125b79e78114e83d. Clock and Status 808 journal only for main. Gameplay branch c869e2b4c, no change on the public table.
 
@@ -8327,6 +8344,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 18, 2026, 2:42:26.584 PM MT. Status 810 delivered directly per session and clock 10m06.420s after 809; routine notification suppressed per session, nothing held. Next window 2:52:26.584 to 3:12:26.584 PM MT. Status810/left and loss traces: t5016, 5180, 5296, 5344, reconnected closed and empty at 5386, $190 wallet and $30 in play unchanged. After resumption, read kit and journal from disk, clock, roster and jobs, verified copies only: 14 keys, all 15 SHA256 and 16 Git blobs matching main tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Direct management by Brandon; no quality work, paid calls or gameplay merge to main.
 
 - Dec 18, 2026, 2:32:20.164 PM MT. Status 809 delivered directly 10m47.066s after 808. Ordinary notification suppressed, none held. Next window 2:42:20.164 to 3:02:20.164 PM MT. Status809/trace.log MEASURED t4565, 4889, 4900, spare left and stock lit right, $190 and $30. After compaction rechecked 14 key files and all 15 hashes on copies, 16 blobs match tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798; read kit, jobs and roster and ticked the journal clock. Brandon directs, Tripo only, finish play before quality.
 - Dec 18, 2026, 2:21:33.098 PM MT. Status 808 delivered directly, 10m06.759s after 807. Routine suppression, none held. Next window 2:31:33.098 to 2:51:33.098 PM MT. MEASURED Status808/opened and detail/trace.log: controller emulator t3782 and 3872, house card left, $200 and $30, no press yet. After compaction checked 14 keys, 15 hashes, 16 copy blobs against Git tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798, kit and progress, ten active builders, clock. Brandon directs, no manager. Gameplay first, Tripo only, no paid calls.
