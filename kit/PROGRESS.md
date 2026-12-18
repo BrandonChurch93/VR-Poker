@@ -54,6 +54,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 718, Dec 17, 2026, 8:30:29.535 PM MT. Decision needed: None. Direct to Brandon. Four copies in play out/work/lead/Status718/attached: Working Looks 1985 Splitting the same five after reconnecting, 1986 The replacement arrives, 1987 Four in hand and one on the felt (704x176; private B11168 emulator, not a headset); newest finished clip Table Test 43 Sal and the extinguisher (1280x720). Suppressed routine notification, no new hold.
+
 - Status 717, Dec 17, 2026, 8:14:03.020 PM MT. Decision needed: None. Delivered directly, five copies in play out/work/lead/Status717/attached. Working Looks 1981 Vince wins at showdown, 1982 After the payout, 1983 Help on the next hand, 1984 Leaving from the wrist guide (832x468), private desktop b6c3d6873, not the public build or a headset. Latest finished preview Table Test 43 Sal and the extinguisher, 1280x720, 45 frames at 30 fps, stereo 48 kHz, 1.50 s, SHA256 29d8c6b026ed14d7a66a3ac614c8ee7f664f584983f7b61c4a5bf04454973858. Routine notification suppressed, none held.
 
 - Status 716, Dec 17, 2026, 8:03:20.250 PM MT. Decision needed: None. Delivered five copies from play out/work/lead/Status716/attached. Working Looks 1977 Sal warns about the pot, 1978 Left hand on the ante, 1979 The deal in stereo, 1980 Gathering the five cards, 832x208, local P controller emulator t2258/3798/4794/5156, not Quest and not the split-session test. Latest finished preview Table Test 43 Sal and the extinguisher, unchanged 1280x720 45 frames 30 fps stereo 48 kHz 1.50 s, SHA256 29d8c6b026ed14d7a66a3ac614c8ee7f664f584983f7b61c4a5bf04454973858. Regular notification suppressed; none held.
@@ -914,13 +916,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 17, 2026, 8:15 PM MT
+- Tick: Dec 17, 2026, 8:30 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 271 h 45 min (open); phase 4 271 h 45 min (open); phase 5 271 h 45 min (open); phase 6 47 h 01 min (open); phase 7 47 h 01 min (open).
-- Last status: Dec 17, 2026, 8:14 PM MT, 1 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 272 h 01 min (open); phase 4 272 h 01 min (open); phase 5 272 h 01 min (open); phase 6 47 h 16 min (open); phase 7 47 h 16 min (open).
+- Last status: Dec 17, 2026, 8:30 PM MT, 0 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -3501,6 +3503,11 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B11140/52. Donnie's 60 mm blade reach is not its width. Keep 60 mm and limit lateral overhang at either end of his mustache to half the 64 mm width, in his moving head frame. B11140/side-width.log: 117 green, two red, 167 filtered, not a pass. A cheek route's least lateral gap over the entire motion was 29.59 mm. A second row expects skin t291 rather than observed t286, using reach alone. Measure lateral and total separation together on each tick, not separate minima. Keep both genuine cuts and non-cuts.
 - B11167/68/70. Rejected r12 first boombox on Sal's stacks; sent both retake routes to table_builder_twenty. STATED browser reconnect and one replacement reported, check trace separately before relying on it. Asked talk_builder for a prefetch path without a circular import. No new audio, public build or other site.
 
+- B11168. MEASURED by the lead from the received private diagnostic 46e350c47 + v1 seed 3199234265 logs. 636 sequential checks t6925..7560, all deck 52, balances plus pot $800. Cards 9,11,15,18,44 restored free after tracking loss. t7012..7209 both closed tracked hands hold nothing in 198 checks. t7363 card 44 left, rest in right fan. One swap at 7525. Card 14 on the felt, 4 held, $180/$80 t7560. At 8294 $20 to call; not a payout. Two lobby still 404s on this private diagnostic, not clean-player proof or a headset.
+- B11139. MEASURED in signed-out public12: /assets/index-DU1Ciyk1.js 200; 18 trusted events, Sal drawing t6078 then after_draw t6506..6590, $180 cash, no failure. Separate sample, no continuous tick claim, no public payout claimed here.
+- B11164. MEASURED handoff out/work/phase7proof/B11164/red.log: fixed wrist could be fined when a man moved back into it. Trial with grip and real wrist withdrawal: 30/31, failed switch at Donnie's cheek, green.log. Require player movement before a stationary running tool counts a different part. Do not widen the cutter, change his hair map to match a test or suppress a deliberate stroke. Private source only.
+- B11169/70/71/72/73/74. Keep OP4 separate from the lead worktree and check the Sal controller route on both sides against the drawn hair. Keep the dialogue prefetch acyclic, the payment proofs separate and the chip-stack bottom above the rail. B11172 native audio first, a labelled diagnostic-only lower sample rate allowed only on a last rerun after a reserve stop; not sound or production proof. Verify the five allowed replacement items and free card return. Check the pinned no-siren nights before release. Gameplay only, no new audio purchases or second site.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -3628,6 +3635,8 @@ none
 none
 
 ## Open items
+
+- Dec 17, 8:30 PM MT. Public P unchanged; no Look lock or freeze. Verify held touches, clippers switch, Sal side aim via controllers, late payment and money releases, cassette rest, prefetched speech and spoken cut points. STATED two pinned whole nights differ on b6c3d6873, check first divergence. Recheck combined build including shaders, signed-out game and XR visitor. Quest hardware UNKNOWN. No more paid calls: MEASURED 842 closed rows, 16,909 V4 + 8,498 effects = 25,407, 407 above 25,000.
 
 - Dec 17, 8:14 PM MT. P is live. Verify B11168 private stereo and signed-out P draw, resolve both blade checks, stationary touch and repeated temper/fine, payment release, cash and cards on the rail, cassette set-down and retake, dialogue cutoff and prefetch, joined regression and existing-site update. Physical Quest UNKNOWN. No cosmetic work, new address, paid audio or whole-hand recording at this stage.
 
@@ -4019,6 +4028,8 @@ none
 
 ## Running jobs
 
+- Dec 17, 8:31 PM MT. Offline plan 53431 completed exit 0 after delayed polls, no calls. Lead B11164 walk 50038 and types2 95699 exit 124, inconclusive in memory pressure. Seated 44397 running (bounded); separate contacts1 23160 started 8:30:43 expected 150 s, hard stop 300 s. Next typecheck alone. No lead render under 5 GB. Checked 14 keys/15 SHA-256 sums/16 matching Git blobs from an out/ copy, approved tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. All 24 guidance files match main.
+
 - Dec 17, 8:15 PM MT. Lead B11169 tsc-at717.log empty, 29996 ended. B11140 78290, 240 s expected / 480 s limit, finished exit 1 in 247.53 s, two failed assertions. Disk 311 MiB, no lead capture below 5 GB. On a separate out/ copy, MEASURED all 14 keys, 15 SHA-256 sums, 16 blobs match tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. No more paid calls, ledger 25407/25000.
 
 - Dec 17, 8:03 PM MT. Prior lead jobs 70697,58529,77017,22645,43918 ended; combined checks timed out, not a pass. Split-session case green; two table.handsteps cases red. 96532 aim-resettle exited 1 after 47.73 seconds (8/9). 93023 isolated tsc started 8:03:39, expected 80 s, limit 160 s. No lead capture below 5 GB. MEASURED again from the separate out/ copy: 14/14 keys, 15 matching hashes and 16 matching blobs, tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Recounted play audio/LEDGER.csv: 501 eleven_v4 rows 16909 credits and 341 effects 8498 = 25407 of 25000, no new calls.
@@ -4338,6 +4349,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 17, 8:30 PM MT. Ten active, due MT: shop_builder 8:33 B11164; puppet_state_investigator 8:35 B11139; sal_scene_second 8:52 B11166; table_builder_twenty 8:55 B11167; whole_game_joiner 9:08 B11169; talk_builder 9:15 B11170; whole_hand_renderer 9:25 B11174 audit; men_builder 9:35 B11171; shop_wire_builder 9:45 B11173; stereo_replay_builder 9:55 B11172. Lead owns integrated tests, src/shop/hears.ts and release.
 
 - Dec 17, 8:15 PM MT. Seven still running, limits MT: men_builder 8:27, shop_builder 8:33, puppet_state_investigator 8:35, sal_scene_second 8:52, table_builder_twenty 8:55, whole_game_joiner 9:08, talk_builder 9:15. shop_wire_builder, stereo_replay_builder and whole_hand_renderer idle, reports in hand. Communicate directly with Brandon.
 
@@ -6523,6 +6536,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 17, 8:31 PM MT. Status 718 and clock on 245edf836. Private staging at 68c1a4083; no player code in this journal commit.
+
 - Dec 17, 8:15 PM MT. MEASURED main 8da1a6cc1. Status 717 journal and clock only. Game staging line at 67b72c074, no change of the live address or Look lock.
 
 - Dec 17, 8:03 PM MT. MEASURED d4ab8e640 on main. Status 716 journal and clock only. No game source on main before Look lock.
@@ -6852,6 +6867,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 17, 8:30 PM MT. Status 718 delivered, three fresh hand-tracking pictures and Table Test 43, then stamped 8:30:29.535 PM. Status 719 window 8:40:29.535 to 9:00:29.535 PM MT. No held notice. Continue gameplay with quality paused, 0/36 h, 18 h reserved.
 
 - Dec 17, 8:14 PM MT. Status 717 delivered with four fresh payout/Help pictures and Table Test 43. Clock stamp 8:14:03.020; 718 window 8:24:03.020 to 8:44:03.020 PM MT. Rechecked main, approved copies, kit, clock, running agents and test output on resuming. No held notification. Gameplay continues, quality 0/36 h, 18 h reserved.
 
