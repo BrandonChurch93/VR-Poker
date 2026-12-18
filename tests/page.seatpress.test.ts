@@ -8,7 +8,8 @@ import { once } from "node:events";
 import { createServer as httpServer } from "node:http";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createServer, type ViteDevServer } from "vite";
-import type { Browser, Page as BrowserPage } from "playwright-core";
+import type { Browser, Frame, Page as BrowserPage } from "playwright-core";
+import { config } from "../src/core/config";
 import type { FrameInterface } from "../src/capture/api";
 import type { Visitor } from "./page.session.helpers";
 // @ts-expect-error plain JavaScript helpers shared with the tools
@@ -274,7 +275,7 @@ it("W and H belong to the seated visitor before the first tick, never to the lob
   }
 }, 180_000);
 
-it("one seated click after a wrapper blur returns the keyboard to the game without playing the ante", async () => {
+async function seatedInWrapper(run: (page: BrowserPage, game: Frame) => Promise<void>) {
   const port = await freePort();
   const server = await createServer({ server: { port, strictPort: true, host: "127.0.0.1", hmr: false, watch: null }, logLevel: "silent", clearScreen: false });
   await server.listen();
@@ -304,6 +305,17 @@ it("one seated click after a wrapper blur returns the keyboard to the game witho
     });
     await game.click("#sit");
     await game.waitForFunction(() => (window as unknown as Desktop).vrPoker.seated());
+    await run(page, game);
+    expect(errors).toEqual([]);
+  } finally {
+    wrapper.close();
+    await opened.close();
+    await server.close();
+  }
+}
+
+it("one seated click after a wrapper blur returns the keyboard to the game without playing the ante", async () => {
+  await seatedInWrapper(async (page, game) => {
     const before = await game.evaluate(() => {
       const v = (window as unknown as Desktop).vrPoker;
       const data = document.body.dataset;
@@ -350,13 +362,173 @@ it("one seated click after a wrapper blur returns the keyboard to the game witho
       }, before);
       expect({ frameActive, focus, ...result }).toEqual({ frameActive: true, focus: [true, "view", "x"], keys, watch: keys === "w" });
     }
-    expect(errors).toEqual([]);
-  } finally {
-    wrapper.close();
-    await opened.close();
-    await server.close();
-  }
+  });
 }, 180_000);
+
+it("a late up cannot ante; a fresh drag pays once, and a tossed card comes back playable before trading another", async () => {
+  await seatedInWrapper(async (page, game) => {
+    const other = await page.context().newPage();
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("Emulation.setFocusEmulationEnabled", { enabled: false });
+    await page.bringToFront();
+    const box = (await game.locator("#view").boundingBox())!;
+    // Only the top-level mouse and keyboard play. Project the current tabletop into the iframe.
+    const aim = async (target: string | [number, number]) => {
+      const { x, y, id } = await game.evaluate(({ target, felt }) => {
+        const v = (window as unknown as Desktop).vrPoker;
+        const w = v.state();
+        const thing = target === "pile" ? w.things.list
+          .filter(t => t.kind === "stack" && t.owner === "You" && t.where === "table" && t.data.spot === "pile")
+          .sort((a, b) => b.p[1] - a.p[1] || b.p[0] - a.p[0])[0] : w.things.list.find(t => t.id === target);
+        const [x, y] = v.mouseAt(typeof target !== "string" ? [target[0], felt, target[1]] :
+          target === "Vince" ? w.men.Vince.headDrawn!.p : thing!.p)!;
+        return { x, y, id: thing?.id };
+      }, { target, felt: config.seat.tableHeightM });
+      expect(Math.max(Math.abs(x), Math.abs(y))).toBeLessThan(1);
+      await page.mouse.move(box.x + (1 + x) * box.width / 2, box.y + (1 - y) * box.height / 2, { steps: 5 });
+      return id;
+    };
+
+    // Keep one observer in the frame: inspect every tick, including transient actions between prompts.
+    // Numbers are gesture durations or quiet windows, never an absolute tick in this deal.
+    type Wait = number | "ante" | "turn" | "draw" | "returned" | "rejoined";
+    const observer = await game.evaluateHandle(() => {
+      const v = (window as unknown as Desktop).vrPoker;
+      const inputs: string[] = [], payments: number[] = [], swaps: number[] = [], moves: string[] = [];
+      const pushes: number[] = [], discards: (readonly number[])[] = [];
+      const thrown = new Set<string>();
+      window.addEventListener("blur", e => { if (e.isTrusted) inputs.push("blur"); });
+      for (const kind of ["pointerdown", "pointerup", "keydown", "keyup"] as const) {
+        window.addEventListener(kind, e => {
+          if (e.isTrusted && e.target === document.getElementById("view"))
+            inputs.push("code" in e ? kind + ":" + e.code : kind);
+        });
+      }
+      const face = (c: { rank: number; suit: string }) => c.rank + ":" + c.suit;
+      let atAnte = false;
+      return (wait: Wait) => {
+        const limit = typeof wait === "number" ? wait : 6000;
+        for (let i = 1; i <= limit; i++) {
+          const w = v.step(1);
+          const a = w.game.view!, p = w.game.pending;
+          const bad = (why: string) => { throw new Error(why + " at tick " + w.tick + " waiting for " + wait); };
+          const pack = w.things.list.filter(t => t.kind === "card");
+          const cardFace = (t: typeof pack[number]) => face({ rank: Number(t.data.rank), suit: String(t.data.suit) });
+          if (pack.length !== 52 || new Set(pack.map(t => t.id)).size !== 52 || new Set(pack.map(cardFace)).size !== 52)
+            bad("Broken deck");
+          if (Object.values(a.seats).reduce((sum, seat) => sum + seat.dollars, a.potDollars) !== 800 ||
+              a.totalDollars !== 800 || w.shop!.spends.length || w.shop!.orders.length || w.shop!.bought.length)
+            bad("Money or shop");
+          for (const e of w.game.happenings) {
+            if (e.kind === "roll_broken" || e.kind === "move_refused" || e.kind === "money_spent" || e.kind === "stacks_returned") bad(e.kind);
+            if (e.kind === "ante_paid" && e.seat === "You") payments.push(e.dollars);
+            if (e.kind === "cards_swapped" && e.seat === "You") swaps.push(e.count);
+            if (e.kind === "move" && e.seat === "You") moves.push(e.move);
+          }
+          for (const flight of w.things.cardThrows ?? []) thrown.add(flight.id);
+          for (const move of w.hands.moves) {
+            if (move.do === "push_stacks") pushes.push(move.stacks);
+            if (move.do === "cards_past_line") discards.push(move.cards);
+          }
+          const prompt = p?.actor === "You" ? p.what : null;
+          if (prompt === "ante") atAnte = true;
+          if (atAnte && (a.seats.You.dollars !== (payments.length ? 190 : 200) || a.potDollars !== (payments.length ? 40 : 30) ||
+              w.ui.watchUp || w.ui.helpOpen || w.hands.presses.length)) bad("Unexpected action");
+          const mine = pack.filter(t => t.data.seat === "You" && t.data.spot !== "deck" && t.data.spot !== "discards")
+            .sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
+          const fan = mine.filter(t => t.heldBy === "right" && t.data.spot === "fan").length;
+          const returned = mine.find(t => thrown.has(t.id) && t.where === "table" && !t.heldBy && t.asleep &&
+            !t.data.path && !t.data.faceUp && t.data.spot === "row");
+          if (wait === i || wait === prompt || (wait === "returned" && returned) || (wait === "rejoined" && fan === 5)) {
+            return { prompt, stage: a.stage, inputs, payments, moves, swaps, thrown: [...thrown], returned: returned?.id, fan,
+              focus: document.hasFocus(), pushes, discards, holds: [w.hands.left.holds, w.hands.right.holds],
+              ids: mine.map(t => t.id), faces: mine.map(cardFace), dealt: a.seats.You.cards.map(face) };
+          }
+        }
+        throw new Error("Did not reach " + wait);
+      };
+    });
+    const step = (wait: Wait) => observer.evaluate((advance, arg) => advance(arg), wait);
+    await step("ante");
+    const stack = await aim("pile");
+    await step(20);
+    await page.mouse.down();
+    await step(110);
+    await aim([0, 0.1]);
+    await step(135);
+    await page.keyboard.down("w");
+    const held = { holds: [stack, null], prompt: "ante", payments: [], moves: [], swaps: [], pushes: [], discards: [] };
+    const down = ["pointerdown", "keydown:KeyW"];
+    expect(await step(8)).toMatchObject({ ...held, focus: true, inputs: down });
+    await other.bringToFront();
+    expect(await page.evaluate(() => document.hasFocus())).toBe(false);
+    expect(await step(100)).toMatchObject({ ...held, focus: false, inputs: [...down, "blur"] });
+    await page.bringToFront();
+    await page.mouse.up();
+    await page.keyboard.up("w");
+    await page.mouse.move(850, 400);
+    const late = [...down, "blur", "pointerup", "keyup:KeyW"];
+    expect(await step(250)).toMatchObject({ ...held, focus: true, inputs: late });
+    await aim("pile");
+    await page.mouse.down();
+    await step(85);
+    await aim([0, 0.1]);
+    expect(await step(135)).toMatchObject(held);
+    await page.mouse.up();
+    const paid = { payments: [10], pushes: [1] };
+    expect(await step("turn")).toMatchObject({ ...paid, inputs: [...late, "pointerdown", "pointerup"], moves: [], holds: [null, null] });
+
+    // Tilt down at the empty wall to see the near edge, then check and inspect the fan.
+    await page.mouse.move(576, box.y + 18);
+    await page.mouse.down();
+    await step(2);
+    await page.mouse.move(576, box.y + 94, { steps: 6 });
+    await step(35);
+    await page.mouse.up();
+    await step(20);
+    await page.keyboard.press("Space");
+    const { ids, faces, dealt } = await step("draw");
+    expect(ids).toHaveLength(5);
+    expect(faces).toEqual(dealt);
+    const same = { ...paid, ids, faces, dealt, prompt: "draw", moves: ["check"], swaps: [], discards: [] };
+    const take = async (id: string, single = true) => {
+      await aim(id);
+      await step(32);
+      await page.mouse.down();
+      expect(await step(110)).toMatchObject({ ...same, holds: [single ? id : null, "fan.You"] });
+    };
+    await take(ids[2], false);
+    await page.keyboard.press("f");
+    await step(70);
+    await page.keyboard.press("Tab");
+    await step(6);
+    await page.mouse.up();
+    await step(12);
+    await take(ids[2]);
+    await aim("Vince");
+    await step(55);
+    await page.keyboard.press("Shift+t");
+    await page.mouse.up();
+    expect(await step("returned")).toMatchObject({ ...same, thrown: [ids[2]], returned: ids[2], fan: 4 });
+    await take(ids[2]);
+    await aim(ids[1]);
+    await step(55);
+    await page.mouse.up();
+    expect(await step("rejoined")).toMatchObject({ ...same, holds: [null, "fan.You"] });
+    await take(ids[1]);
+    await aim([-0.07, 0.085]);
+    await step(60);
+    await page.mouse.up();
+    await aim([-0.25, 0.38]);
+    const after = await step("turn");
+    expect(after).toMatchObject({ ...paid, stage: "after_draw", swaps: [1], discards: [[1]], moves: ["check"] });
+    expect(ids).not.toContain(after.ids[1]);
+    expect(faces).not.toContain(after.faces[1]);
+    expect(after.ids).toEqual([ids[0], after.ids[1], ...ids.slice(2)]);
+    expect(after.faces).toEqual([faces[0], after.faces[1], ...faces.slice(2)]);
+    expect(after.faces).toEqual(after.dealt);
+  });
+}, 240_000);
 
 it("tab away holding money: the stack stays on this side until a fresh drag; a real up still puts it down", async () => {
   const port = await freePort();
