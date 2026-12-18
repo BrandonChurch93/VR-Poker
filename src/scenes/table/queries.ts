@@ -635,6 +635,17 @@ const placeNear = (things: ThingsSlice, id: string, at: readonly [number, number
   // on it, 12 mm high). Money is not barred from the pot's money (B2029, 6: "stacks are not barred").
   const own = t.owner ?? (typeof t.data.seat === "string" ? t.data.seat : "You");
   const notMoney = !isMoney(t);
+  const cardSide = own === "You" && isCard(t) ? keepsPastOf(at) ?? shortOfHisLine : undefined;
+  // A card taken back from a refused draw mustn't hide another card he
+  // might still want. Flat objects normally stack. Keep these outlines
+  // clear only when laying one of his cards on his own side, so discards
+  // can still stack beyond the line and the other cards stay where they are.
+  if (cardSide === shortOfHisLine && t.data.seat === "You") {
+    for (const g of things.list) {
+      if (g.id !== t.id && isCard(g) && g.data.seat === "You" && spotOf(g) === "loose" &&
+          g.heldBy === null && g.where === "table") keptFree.push(footprintOf(g));
+    }
+  }
   // HIS OWN PILES TOO, FOR WHAT IS NOT MONEY (Dec 15, 2026). His own piles were read by no lying thing, so that
   // a stack is laid on his own money; a card of his was then answered a place IN his own pile. MEASURED
   // (tests/table.namedplace, seeds 2, 5, 9, 1987, his piles where layout.ts has them since Dec 15): his card
@@ -665,9 +676,7 @@ const placeNear = (things: ThingsSlice, id: string, at: readonly [number, number
       const atHome = ownHome();
       if (atHome) return atHome;
     }
-    const short = own !== "You" ? undefined
-      : t.kind === "card" ? keepsPastOf(at) ?? shortOfHisLine
-      : !notMoney ? keepsShortOf(at) : undefined;
+    const short = cardSide ?? (own === "You" && !notMoney ? keepsShortOf(at) : undefined);
     return freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, roomM: room, tally, one: true, ready, short });
   }
   // One of the five let-go things (B1658, 1): only a place where the let-go leaves it. Asked within 1 mm of

@@ -263,9 +263,8 @@ const playByMouse = (seed: number, recoverWith?: "left" | "right"): Played => {
   // original deadline, but the hand cannot reach the card until after it.
   const recoverDiscards = (side: "left" | "right") => {
     if (mouse.active() !== side) key("switch");
-    const point = (id: string) => seenPointOf(world, id)?.at ?? port.shape(world, id)!.p;
-    const take = (id: string, pause = 0) => {
-      to(point(id), 0.4);
+    const take = (id: string, pause = 0, at = seenPointOf(world, id)?.at ?? port.shape(world, id)!.p) => {
+      to(at, 0.4);
       run(pause);
       down();
       for (let i = 0; i < 2 * hz && world.hands[side].holds === null; i++) tick();
@@ -278,10 +277,19 @@ const playByMouse = (seed: number, recoverWith?: "left" | "right"): Played => {
     const moving = () => port.playerCards(world).some(c => !c.inFan && (c.heldBy !== null || !c.atRest));
     for (let i = 0; i < hz && moving(); i++) tick();
     expect(past()).toEqual(["card.19", "card.40", "card.6"]);
+    // Returning one card to this side must leave the others visible and
+    // selectable. In particular don't let the exposed-strip helper hide a
+    // bad landing over the middle of the next card we want to pick up.
+    const outline = (id: string) => footprintOf(world.things.list.find(t => t.id === id)!);
+    const returned = outline("card.22");
+    for (const id of past()) {
+      expect(gapBetween(returned, outline(id)), `returned card covers ${id}`).toBeGreaterThan(0);
+    }
+    expect(seenPointOf(world, "card.40")).toBeNull();
     const due = world.hands.reading.find(r => r.input.do === "cards_past_line")!.commitTick;
     run(0.35);
     expect(world.tick + Math.round(0.4 * hz)).toBeLessThan(due);
-    take("card.40");
+    take("card.40", 0, port.shape(world, "card.40")!.p);
     expect(world.tick - 1).toBeGreaterThan(due);
     expect(p.events.some(({ e }) => e.kind === "cards_swapped" && e.seat === "You")).toBe(false);
     putAt(-0.06, 0.3);
