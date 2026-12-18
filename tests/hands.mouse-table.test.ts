@@ -13,6 +13,7 @@ import { gameNumbers, ticksOf } from "../src/game/numbers";
 import { madeUpNightPlayer } from "../src/game/player";
 import { clearances, handsBench, underFelt } from "../src/hands/bench";
 import { mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
+import { footprintOf, gapBetween, halfOf } from "../src/scenes/table";
 import { topStacks } from "./hands.mouse-reach.bench";
 
 const LONG = 120_000;
@@ -46,6 +47,61 @@ const hz = config.clock.tickHz;
 const feltY = config.seat.tableHeightM;
 const codeOf = (what: MouseDo) => mouseKeys.keys.find((k) => k.do === what)!.codes[0];
 
+/** The seat's eyes when he does not lean: the camera the mouse points through (src/hands/sources/mouse.ts, seatHead). */
+const EYE: Vec3 = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
+type Flat = [number, number];
+type Lying = World["things"]["list"][number];
+const inside = (poly: Flat[], x: number, z: number): boolean => gapBetween([[x, z], [x + 1e-7, z], [x, z + 1e-7]], poly) <= 1e-9;
+const topOf = (g: Lying) => g.p[1] + halfOf(g);
+/**
+ * Where a visitor presses a card of his that another card lies on (the lead's B11658, Dec 18, 2026). The mouse takes
+ * the card the camera SHOWS under the pointer (visible3 of src/hands/sources/mouse.ts), so a press on the hidden
+ * middle of a lower card takes the upper one. This gives the point of the named card's own face that the camera shows
+ * and that lies deepest inside what is shown of it (a 1 mm grid over its outline, scanned x then z, the first of equals:
+ * the same point every run), or null when the camera shows the card's own middle (then the script presses the thing
+ * itself, as before) or shows nothing of it. Only loose cards lying still on the table are looked at.
+ */
+const seenPointOf = (world: World, id: string): { at: Vec3; seen: number; all: number; over: string } | null => {
+  const lie = (g: Lying) => g.kind === "card" && g.where === "table" && g.heldBy === null && !g.data.path;
+  const g = world.things.list.find((t) => t.id === id);
+  if (!g || !lie(g)) return null;
+  const poly = footprintOf(g) as Flat[];
+  const over = world.things.list.filter((o) => o !== g && lie(o) && topOf(o) > topOf(g) + 1e-6 && Math.hypot(o.p[0] - g.p[0], o.p[2] - g.p[2]) < 0.2);
+  /** Where the line from the eyes to a point of this card's top crosses the plane of another card's top. */
+  const crossAt = (o: Lying, x: number, z: number): Flat => {
+    const k = (topOf(o) - EYE[1]) / (topOf(g) - EYE[1]);
+    return [EYE[0] + (x - EYE[0]) * k, EYE[2] + (z - EYE[2]) * k];
+  };
+  const hides = (x: number, z: number) => over.find((o) => { const c = crossAt(o, x, z); return inside(footprintOf(o) as Flat[], c[0], c[1]); });
+  const onMiddle = hides(g.p[0], g.p[2]);
+  if (!onMiddle) return null;
+  const edge = (x: number, z: number) => {
+    let d = Infinity;
+    for (let i = 0; i < poly.length; i++) {
+      const a = poly[i]!;
+      const b = poly[(i + 1) % poly.length]!;
+      d = Math.min(d, Math.abs((b[0] - a[0]) * (z - a[1]) - (b[1] - a[1]) * (x - a[0])) / Math.hypot(b[0] - a[0], b[1] - a[1]));
+    }
+    return d;
+  };
+  const xs = poly.map((c) => c[0]);
+  const zs = poly.map((c) => c[1]);
+  let seen = 0;
+  let all = 0;
+  let at: Vec3 | null = null;
+  let depth = -1;
+  for (let x = Math.min(...xs); x <= Math.max(...xs); x += 0.001)
+    for (let z = Math.min(...zs); z <= Math.max(...zs); z += 0.001) {
+      if (!inside(poly, x, z)) continue;
+      all++;
+      if (hides(x, z)) continue;
+      seen++;
+      const d = Math.min(edge(x, z), ...over.map((o) => { const c = crossAt(o, x, z); return gapBetween([[c[0], c[1]], [c[0] + 1e-7, c[1]], [c[0], c[1] + 1e-7]], footprintOf(o) as Flat[]); }));
+      if (d > depth) { depth = d; at = [x, topOf(g), z]; }
+    }
+  return at ? { at, seen, all, over: onMiddle.id } : null;
+};
+
 interface Played {
   world: World;
   events: { tick: number; e: GameEvent }[];
@@ -55,6 +111,8 @@ interface Played {
   pushed: number;
   /** Every press on a stack of his that had another of his on it: what was pressed, what the hand took, and how far the pressed one moved by then (in height, along the felt). */
   tookTop: { tick: number; pressed: string; took: string; underUpMm: number; underAlongMm: number }[];
+  /** Every press on a card of his whose middle another card hid from the camera: the card, the one over it, the point of its own shown face pressed (mm), and how much of its face the camera showed. */
+  strips: { tick: number; id: string; over: string; atMm: number[]; seen: number; all: number }[];
   /** Actual stacks carried over the line, in order, for each complete multi-stack wager. */
   gathered: string[][];
   ended: number;
@@ -74,7 +132,7 @@ const playByMouse = (seed: number): Played => {
   bench.engine.setSource(mouse);
   const n = gameNumbers(config);
   const player = madeUpNightPlayer(bench.engine.ctx.random, n);
-  const p: Played = { world, events: [], read: [], plans: [], held: [], pushed: 0, tookTop: [], gathered: [], ended: -1, minHands: Infinity, minHead: Infinity, maxUnder: -Infinity, poses: [], failed: [] };
+  const p: Played = { world, events: [], read: [], plans: [], held: [], pushed: 0, tookTop: [], strips: [], gathered: [], ended: -1, minHands: Infinity, minHead: Infinity, maxUnder: -Infinity, poses: [], failed: [] };
   let x = 0;
   let y = -0.2;
   let watchWager: (() => void) | undefined;
@@ -138,7 +196,10 @@ const playByMouse = (seed: number): Played => {
    * top one, and the one that lay under it must not have moved by the tick the hand has the top one (B4197, 2b).
    */
   const grab = (id: string): boolean => {
-    to(id, 0.4);
+    // a card of his whose middle another card hides from the camera is pressed where the camera shows the card itself
+    const strip = seenPointOf(world, id);
+    if (strip) p.strips.push({ tick: world.tick, id, over: strip.over, atMm: strip.at.map((v) => Math.round(v * 10000) / 10), seen: strip.seen, all: strip.all });
+    to(strip ? strip.at : id, 0.4);
     run(0.25);
     const stacks = port.playerMoney(world).filter((m) => m.id.startsWith("stack."));
     const named = stacks.find((m) => m.id === id);
@@ -385,6 +446,9 @@ describe("a whole hand by mouse hands and keys on the real table, against the re
     const p = playByMouse(7);
     sane(p);
     expect(kinds(p)).toEqual(["ante_paid", "move:call", "move:call", "refused:too_many_cards", "cards_swapped", "move:call", "hand_shown", "hand_ended"]);
+    // the card he takes back lies under another of the four: he presses its own shown strip and gets that card
+    console.log(`STRIPS seed 7: ${JSON.stringify(p.strips)}; events ${p.events.filter(({ e }) => e.kind === "move_refused" || e.kind === "cards_swapped" || e.kind === "hand_ended").map(({ tick, e }) => `t${tick} ${e.kind}`).join(", ")}`);
+    expect(p.strips.map((s) => `${s.id} under ${s.over}`)).toEqual(["card.22 under card.40"]);
   }, LONG);
 
   it("seeds 3 and 8 reach hand_ended too", () => {
