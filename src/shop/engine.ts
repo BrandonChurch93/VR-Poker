@@ -31,6 +31,7 @@ import {
   nonPotDollars,
   orderUid,
   placePurchaseOrder,
+  madeToRetire,
   readLooseFromWorld,
   settleTakingPayment,
   stepServeQueue,
@@ -1401,6 +1402,11 @@ export class ShopEngine {
     this.roomThings = Array.isArray(world.things?.list) ? world.things.list : null;
     this.roomHead = world.hands?.head ?? null;
     readLooseFromWorld(this.buying, world.things?.list, world.hands?.head);
+    // THE LOOSE QUARTERS PAST shop.maxLooseOfAKind (kit/13-SHOP.md, section 4; the lead's B11031): the oldest ones at
+    // rest that the head does not see are named to the table one by one, in world.shop.usedUp on this tick, as a
+    // caught ball or a stuck dart is (the table takes a named thing that is in no hand; src/shop/buying.ts, madeToRetire).
+    const past = madeToRetire(world.things?.list, world.hands?.head, "quarter", this.config.shop.maxLooseOfAKind);
+    for (let i = 0; i < past.length; i++) if (!this.dartsAsk.includes(past[i])) this.dartsAsk.push(past[i]);
     // A burning flare that has left the room is gone (kit/13-SHOP.md, section 5: "A bought thing that leaves the
     // room's reach is gone"): it lights nothing from then on. Its smoke clears as after any flare.
     const lit = this.recovery.room.flareLitUntilTick;
