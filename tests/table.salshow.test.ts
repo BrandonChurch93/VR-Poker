@@ -64,7 +64,8 @@ const TICKS_MOST = 12000;
 const LIES_M = 0.001;
 
 interface Tick { tick: number; spots: string[]; faceUp: boolean[]; where: string[]; off: number; marked: number }
-interface Show { shownAt: number; began: number; until: number; ticks: Map<number, Tick> }
+/** `shown` is the game's hand_shown itself: its hand, his hand's kind and name, and his five cards in the order of the event. */
+interface Show { shownAt: number; shown: { hand: number; handKind: string; name: string; cards: string } | null; began: number; until: number; ticks: Map<number, Tick> }
 
 const salsCards = (world: World): Thing[] => world.things.list.filter((t) => t.kind === "card" && t.data.seat === "Sal");
 const offRow = (t: Thing): number => {
@@ -77,11 +78,14 @@ const readShow = async (onBegin: ((world: World) => void) | null, onTick: ((worl
   await readTheList();
   const n = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
   const world: World = n.engine.world;
-  const show: Show = { shownAt: -1, began: -1, until: -1, ticks: new Map() };
+  const show: Show = { shownAt: -1, shown: null, began: -1, until: -1, ticks: new Map() };
   while (world.tick < TICKS_MOST && !world.game.over) {
     n.engine.step(1);
     const tick = world.tick;
-    if (show.shownAt < 0) for (const e of world.game.happenings) if (e.kind === "hand_shown" && e.seat === "Sal") show.shownAt = tick;
+    if (show.shownAt < 0) for (const e of world.game.happenings) if (e.kind === "hand_shown" && e.seat === "Sal") {
+      show.shownAt = tick;
+      show.shown = { hand: e.hand, handKind: e.handKind, name: e.name, cards: e.cards.map((c) => `${c.rank}${c.suit}`).join(" ") };
+    }
     if (show.shownAt < 0) continue;
     const sal = world.men.Sal;
     if (show.began < 0 && sal.action === "show his cards" && sal.actionSince >= show.shownAt - PER_STEP) {
@@ -121,7 +125,13 @@ describe("Sal's fan and the step of his show that lays it", () => {
     expect(NAMED, "the step the tree names").toBe(SHOW_LAY_STEP);
     SAL_SHOW.layStep = null;
     const s = await readShow(null);
-    expect(s.shownAt, "Sal's first show of the night").toBe(8308);
+    // RESTATED Dec 18, 2026 (the lead's B11801): the show is named by the game's event, not by its tick of the
+    // night. The tick was 8308 until the talk dropped a call of the player's turn that the player had already
+    // answered (src/talk/engine.ts, TURN_CALLS). With that rule, the same five cards are shown 300 ticks earlier,
+    // at 8008. Turning off just that cancellation restored the 8308 show in the Dec 18 control. This checks the
+    // identity of the show and its timing relative to the event, not that every intervening action stayed the same.
+    expect(s.shown, "Sal's first show of the night: hand 1, his pair of sevens, these five").toEqual({ hand: 1, handKind: "pair", name: "pair of sevens", cards: "10h 6h 7c 2s 7d" });
+    expect(s.began - s.shownAt, "he begins \"show his cards\" on the tick his hand is shown").toBe(0);
     expect(all(s.ticks.get(s.shownAt)!.spots, "fan"), "in his fan on the tick of hand_shown").toBe(true);
     expect(firstLaid(s), "laid on the tick after hand_shown").toBe(s.shownAt + 1);
     expect(all(s.ticks.get(s.shownAt + 1)!.faceUp, true), "face up").toBe(true);

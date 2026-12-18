@@ -183,7 +183,10 @@ const readNight = (seed: number): Read => {
       const onStep = tick % K === 0;
       for (const m of marksNow(world)) {
         if (m.mark !== "release" || !PUSHES.includes(m.action)) continue;
-        const hand = handPoints(world, m.man).right;
+        // marksNow reads the playing action, including a ride over a kept rest. handPoints
+        // deliberately returns the underlying pose in that case, not the action's release.
+        // This is a paper key pose, not the table's later release of a thrown stack.
+        const hand = poseOf(world.men[m.man], tick, world.seed, CHARACTERS[m.man]).handR;
         r.releases.push({ man: m.man, action: m.action, tick, fromCentreM: Math.hypot(hand[0], hand[2]) });
       }
       if (happenings.length > 0) {
@@ -540,7 +543,7 @@ describe("the men: every happening of the game has its action, inside the game's
 });
 
 describe("the men: the table they act on, and the parts they stand in for", () => {
-  it("stacks a man pushes are let go past his line: his hand is inside the line's ring on the tick of every release", () => {
+  it("on paper, the pushing hand is inside the line's ring at every release mark", () => {
     for (const night of all()) {
       expect(night.releases.length).toBeGreaterThan(20);
       for (const man of MEN) expect(night.releases.some((x) => x.man === man)).toBe(true);

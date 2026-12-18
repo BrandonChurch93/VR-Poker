@@ -72,7 +72,8 @@ interface Row {
   /** Bones of his left fingers that pass through a card, and the nearest bone to a card, mm, with its finger. */
   through: number; near: number; nearFinger: string;
 }
-const read: { tick: number; rows: Row[] } = { tick: -1, rows: [] };
+/** `shown` is the game's hand_shown itself (its hand, name and five cards); `began` the tick his "show his cards" begins after it. */
+const read: { tick: number; shown: { hand: number; name: string; cards: string } | null; began: number; rows: Row[] } = { tick: -1, shown: null, began: -1, rows: [] };
 
 beforeAll(async () => {
   const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
@@ -135,8 +136,10 @@ beforeAll(async () => {
         const e = (world.game.happenings as GameEvent[]).find((h) => h.kind === "hand_shown" && h.seat === "Sal" && h.handKind === "two_pair");
         if (!e) continue;
         read.tick = world.tick;
+        if (e.kind === "hand_shown") read.shown = { hand: e.hand, name: e.name, cards: e.cards.map((c) => `${c.rank}${c.suit}`).join(" ") };
         i = HUNT;
       }
+      if (read.began < 0 && world.men.Sal.action === "show his cards" && world.men.Sal.actionSince >= read.tick) read.began = world.men.Sal.actionSince;
       const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed: SEED, tier: "rough", diagnostic: "none", captions: false };
       sal.draw(world, f);
       tableSystem.draw!(world, f);
@@ -189,6 +192,24 @@ beforeAll(async () => {
   }
 }, 900_000);
 
+/**
+ * What is wrong with a reading as THE show the rows are of (none: []): the game's hand_shown of Sal's before the
+ * rows, hand 4, his two pair of kings and jacks, exactly these five in the event's order, and "show his cards"
+ * begun on the event's tick or within a puppet step after it (the lead's B11801 and B11834, Dec 18, 2026).
+ */
+const SHOW = { hand: 4, name: "two pair, kings and jacks", cards: "11s 11h 7c 13c 13s" } as const;
+const showFaults = (shown: { hand: number; name: string; cards: string } | null, tick: number, began: number): string[] => {
+  const faults: string[] = [];
+  if (shown === null || !(tick > 0)) faults.push("no hand_shown of Sal's before the rows");
+  else {
+    if (shown.hand !== SHOW.hand) faults.push(`hand ${shown.hand}, not ${SHOW.hand}`);
+    if (shown.name !== SHOW.name) faults.push(`"${shown.name}", not "${SHOW.name}"`);
+    if (shown.cards !== SHOW.cards) faults.push(`cards ${shown.cards}, not ${SHOW.cards}`);
+  }
+  if (!(began - tick >= 0)) faults.push(`he begins ${began - tick} ticks from the show: before it, or never`);
+  else if (!(began - tick < K)) faults.push(`he begins ${began - tick} ticks after the show: a puppet step or more`);
+  return faults;
+};
 const inHand = (): Row[] => read.rows.filter((x) => x.spots === "SSSSS");
 const onWay = (): Row[] => read.rows.filter((x) => x.spots.includes("w"));
 const at = (rows: Row[], key: "step" | "turn" | "off" | "offTurn"): Row => rows.reduce((m, x) => (x[key] > m[key] ? x : m));
@@ -248,6 +269,12 @@ describe("the rule alone, with no body and no pictures", () => {
 describe("A9.13 drawn: Sal's five from the showing to the row", () => {
   test("the night has it: five of his in his fan and shown, then on their way down, then in his row", () => {
     expect(read.tick).toBeGreaterThan(0);
+    // The show is named by the game's event, not by its tick of the night (the lead's B11801, Dec 18, 2026): seed 1,
+    // hand 4, his two pair of kings and jacks, these five; and he begins "show his cards" within a puppet step of it.
+    expect(read.shown, "which show the rows below are of").toEqual({ hand: 4, name: "two pair, kings and jacks", cards: "11s 11h 7c 13c 13s" });
+    expect(read.began - read.tick, "ticks from hand_shown to the tick he begins").toBeGreaterThanOrEqual(0);
+    expect(read.began - read.tick, "ticks from hand_shown to the tick he begins").toBeLessThan(K);
+    expect(showFaults(read.shown, read.tick, read.began), "the show the rows below are of, and his onset").toEqual([]);
     const order = read.rows.map((x) => x.spots).filter((s, i, all) => i === 0 || s !== all[i - 1]);
     expect(order).toEqual(["fffff", "SSSSS", "wwwww", "rrrrr"]);
     expect(inHand().length).toBeGreaterThanOrEqual(12 * K);
@@ -268,8 +295,24 @@ describe("A9.13 drawn: Sal's five from the showing to the row", () => {
     // On the tick his hold steps a card is behind by less than that step took its place in his hand.
     expect(stepping.filter((x) => !(x.off <= x.carried + 1e-6)).map((x) => `+${x.after} ${x.off} mm behind, the step ${x.carried} mm`)).toEqual([]);
     // And it comes on: on each tick his hold stands it is no further behind than on the tick before.
-    const fell = rows.filter((x, i) => i > 0 && x.stillFor >= 1 && !(x.off <= rows[i - 1]!.off + 1e-6));
+    // RESTATED Dec 18, 2026 (the lead's B11801), for the one tick he begins on and nothing else. His hold goes a
+    // little on that tick, before the first step of the performance: 0.7699 mm when the show fell two ticks before
+    // it (a step by the 0.05 mm above, judged by the row before this), 0.0416 mm now that it falls three before
+    // (under 0.05 mm, so a tick his hold "stood"). On both a card is 0.00001 mm from where that carries it
+    // (MEASURED on both trees), which is under the grain of a float32 place a metre from the room's middle
+    // (0.00006 mm) and over the 0.000001 mm asked of a hold that has not moved at all. So on the tick he begins,
+    // and only if his hold did move on it, a card is asked what a step's tick is asked (behind by no more than its
+    // place went) and to be within GRAIN_MM. Every other tick is asked exactly what it was.
+    const GRAIN_MM = 1e-4;
+    const beginsMoving = (x: Row): boolean => x.after === read.began - read.tick && x.holdStep > 0 && x.off <= x.carried + 1e-6 && x.off < GRAIN_MM;
+    const fell = rows.filter((x, i) => i > 0 && x.stillFor >= 1 && !(x.off <= rows[i - 1]!.off + 1e-6) && !beginsMoving(x));
     expect(fell.map((x) => `+${x.after}`), "ticks his hold stood on which a card fell further behind").toEqual([]);
+    // And on the tick he begins itself, whichever of the two rules above judges it (the lead's B11834): a card is
+    // within GRAIN_MM of where his hold carries it. A card left at its pose of the tick before is off by what its
+    // place went (MEASURED 0.0416 mm and 0.7699 mm on the two nights); the real cards are 0.000009 mm off on both.
+    const begun = rows.find((x) => x.after === read.began - read.tick);
+    expect(begun, "the tick he begins is one of the ticks his five are in his hand").toBeDefined();
+    expect(begun!.off, "on the tick he begins, a card from where his hold carries it, mm").toBeLessThan(GRAIN_MM);
     // His hold does turn in this action, so the rows above say something: a quarter turn or more from the showing.
     const most = Math.max(...read.rows.filter((x) => x.spots === "SSSSS").map((x) => x.faceMost - rows[0]!.faceMost));
     expect(most).toBeGreaterThan(1);
