@@ -450,7 +450,7 @@ export const realTablePort = (): TablePort => {
   // A named reverse stroke and an ordinary reach must agree. A surrendered
   // roll, staked keys and money still on its way are not available to either.
   const unavailable = (world: Readonly<World>, t: Thing): boolean =>
-    t.data?.broken === true || isBrokenRoll(t) || stakedKeys(world, t) || notYetThere(world, t) || gatheredQuarter(world, t);
+    t.data?.broken === true || isBrokenRoll(t) || table.collectedCash(t) || stakedKeys(world, t) || notYetThere(world, t) || gatheredQuarter(world, t);
   const grabbableBy = (world: Readonly<World>, hand: HandSide | null): ThingShape[] => {
     const other: HandSide | null = hand === null ? null : hand === "left" ? "right" : "left";
     const out: ThingShape[] = [];

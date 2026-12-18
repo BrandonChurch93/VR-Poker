@@ -618,7 +618,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     }
     if (letGo) releaseHold(st, m, tick);
     if (st.holds === null && !letGo && !world.game.over) {
-      const wants = typeof input.holds === "string" ? input.holds : input.holds === undefined && closed && !striking && m.closedAt >= 0 && tick - m.closedAt <= ticksOf(T.closeWindowSeconds, ctx) ? "" : null;
+      const wants = typeof input.holds === "string" ? input.holds : input.holds === undefined && closed && !m.awaitingOpen && !striking && m.closedAt >= 0 && tick - m.closedAt <= ticksOf(T.closeWindowSeconds, ctx) ? "" : null;
       if (wants !== null) {
         let clay: Pose = { p: curWristP, q: qSafe(st.wrist?.q ?? nextReal.q) };
         let withinStep = true;

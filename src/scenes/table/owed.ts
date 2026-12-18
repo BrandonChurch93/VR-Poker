@@ -426,6 +426,9 @@ const doTake = (things: ThingsSlice, row: OwedRow, man: Readonly<ManState> | und
     } else {
       t.owner = row.to;
       t.data.pile = to.pile;
+      // The world can land the fine before its collector opens his hand.
+      // Keep the verified grip's last tick, not a second flight clock.
+      if (take.letGo < Number.MAX_SAFE_INTEGER) t.data.fineGripThrough = take.letGo;
       startPath(t, to.at, qLying(to.yaw), tick, clock, { delayTicks: takeDelay(k), by: { seat: row.hand, kind, nth: k, of: column.length } });
     }
     // What it paid, kept on the stack: the row, fine or price, the game's tick of the spend, the tick it was taken.

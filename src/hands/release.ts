@@ -14,6 +14,19 @@ export const releaseHold = (st: HandState, m: HandMore, tick: number): void => {
   m.letGoAt = tick;
   // (a level hold is left over the blend's ticks, not in one: below, the fingers leave a level hold)
   m.openFrom = m.levelHeld === true ? { curl: [...st.curl] as FiveFingers, pinch: st.pinch, at: tick } : undefined;
+  clearGrip(st, m, tick);
+};
+
+// The table confirmed another hand took this stack on this very tick.
+// The fingers did close (the shop hears that); no hold or throw occurred.
+// Consume this squeeze instead of assigning a neighbouring stack next tick.
+export const refuseCashGrip = (st: HandState, m: HandMore, tick: number): void => {
+  clearGrip(st, m, tick);
+  m.grabbedAt = -1;
+  m.awaitingOpen = true;
+};
+
+const clearGrip = (st: HandState, m: HandMore, tick: number): void => {
   m.levelHeld = false;
   st.holds = null;
   st.grip = null;

@@ -449,6 +449,11 @@ export const gatherTurn = (t: Thing, elapsed: number, ticks: number = FAN_WAY_TI
 /** Moves every thing that is on a path to where it is at this tick, and lays it to rest when it arrives. */
 export const stepPaths = (things: ThingsSlice, tick: number) => {
   for (const t of things.list) {
+    // This step publishes tick + 1. A fine can already be standing in
+    // the world, so end the grip even when its path has finished.
+    if (t?.kind === "stack" && typeof t.data.fineGripThrough === "number" &&
+        (tick >= t.data.fineGripThrough || typeof t.data.mvCut === "number" || t.data.mvFirst !== t.data.owedTick))
+      delete t.data.fineGripThrough;
     if (!t || !hasKind(t.kind) || !t.data?.path) continue;
     if (typeof t.data.homeN === "number") {
       stepHomeWay(things, t);

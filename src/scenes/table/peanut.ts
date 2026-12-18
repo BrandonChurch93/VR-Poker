@@ -224,7 +224,7 @@ export const stepPeanuts = (world: World, tick: number, full = config.shop.peanu
     // The tick a hand closes from open: a closing on a man's own thing is told (queries.ts, sayGrabbed).
     const fan = fanAimIn(world, tick);
     const glass = glassAimOf(world, tick);
-    sayGrabbed(things, hand, (t) => fan(t) ?? glass(t));
+    sayGrabbed(things, hand, (t) => fan(t) ?? glass(t), tick);
     if (hand.holds !== null) continue;
     const at = gripPointOf(hand.wrist);
     if (!at.every(Number.isFinite)) continue;

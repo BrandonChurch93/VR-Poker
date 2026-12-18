@@ -11,10 +11,172 @@
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
-import type { World } from "../src/core/world";
+import { stillInputs, type Vec3, type World } from "../src/core/world";
 import { presetOfGag } from "../src/shop/gags";
 import { ACTIONS } from "../src/scenes/sal/puppet/actions";
 import { readTheList } from "../src/sound/testing/listread";
+import { createRandom } from "../src/core/random";
+import { scriptedHands } from "../src/hands/sources/scripted";
+import { realTablePort, tablePort } from "../src/hands/table-port";
+import { grabbable, gripPointOf, hold, reachOf, sayGrabbed } from "../src/scenes/table/queries";
+import { controllerHands, type ControllerState } from "../src/hands/sources/controllers";
+import { drawnOnMove } from "../src/scenes/table/onmove";
+
+// B11950: the fingers select a stack before the table verifies Sal's touch
+// on this same tick. A real earlier grip wins; the receipt wins a tie.
+for (const side of ["left", "right"] as const) for (const [gag, touch] of [["buy.clippers", 156], ["temper.sal.3", 796]] as const) {
+  it(gag + " " + side + ": recheck the collected column on closure, one tick either side", async () => {
+    await readTheList();
+    const price = gag === "buy.clippers", id = "stack.You.14";
+    for (const edge of [0, -1, 1]) {
+      const { engine } = startNight({ preset: presetOfGag(gag) });
+      const w = engine.world, port = realTablePort();
+      const start = touch + edge - (side === "left" ? 38 : 50);
+      while (w.tick < start) engine.step(1);
+      const source = scriptedHands(config, tablePort, createRandom(2),
+        [{ do: "take", hand: side, thing: id }, { do: "wait", seconds: 4 }], { fingersOnly: true });
+      engine.setSource({ name: "scripted", at: (t, world) => ({ ...source.at(t - start, world), tick: t }) });
+      const paid = (price ? (edge < 0 ? [12, 10, 8] : [14, 12, 10]) : [edge < 0 ? 12 : 14]).map(n => "stack.You." + n);
+      const grabs: number[] = [], reactions: number[] = [], fines: number[] = [];
+      const wrong: string[] = [];
+      let rides = 0;
+      while (w.tick < touch + 250) {
+        engine.step(1);
+        const k = w.tick, hand = w.hands[side], m = w.hands.more[side];
+        const stack = w.things.list.find(t => t.id === id)!;
+        for (const e of w.things.happened) if (e.what === "grabbed" && e.id === id && e.on === "Sal") grabs.push(k);
+        for (const e of w.game.happenings) {
+          if (e.kind === "thing_done" && e.name === "hands.grab.money.sal") reactions.push(k);
+          if (e.kind === "money_spent" && e.what === "fine") fines.push(k);
+        }
+        if (k < touch) continue;
+        if (k === touch) {
+          expect(stack.heldBy).toBe(edge < 0 ? side : null);
+          expect(port.all(w).some(t => t.id === id)).toBe(edge >= 0);
+          continue;
+        }
+        if (k === touch + 1) {
+          expect(w.things.owedTakes?.map(r => [r.tick, r.things, r.left])).toEqual([[touch, paid, 0]]);
+          expect(w.things.owed).toHaveLength(0);
+          if (edge === 0) expect(m.closedAt).toBe(touch);
+        }
+        const expected = edge < 0 ? id : edge === 0 || k === touch + 1 ? null : price ? "stack.You.8" : "stack.You.12";
+        if (hand.holds !== expected || w.things.handWas[side].holds !== expected ||
+            (w.things.list.find(t => t.heldBy === side)?.id ?? null) !== expected)
+          wrong.push(k + ": wrong grip " + hand.holds);
+        if (edge === 0 && (hand.grip || hand.gripBlend || m.thing || m.thingInHand || m.thingFrom || m.stage || m.stackPickup))
+          wrong.push(k + ": ghost grip");
+        if (k <= touch + 120) for (const name of paid) {
+          const t = w.things.list.find(u => u.id === name)!;
+          if (t.heldBy === null && drawnOnMove(w, t, k)?.part === "rides") rides++;
+          if (k !== touch + 1 && k !== touch + 120) continue;
+          if (grabbable(w.things, t.p).some(g => g.id === name) || port.all(w).some(g => g.id === name) ||
+              port.near(w, t.p, .2, side).some(g => g.id === name) ||
+              hold(structuredClone(w.things), name, side, { p: [...t.p], q: [...t.q] }))
+            wrong.push(k + ": still offered " + name);
+        }
+        if (k === touch + 121) for (const name of paid) {
+          const t = w.things.list.find(u => u.id === name)!;
+          expect([t.where, t.heldBy, t.owner]).toEqual(price ? ["away", null, "You"] : ["table", null, "Sal"]);
+          expect(grabbable(w.things, t.p).some(g => g.id === name)).toBe(!price);
+          expect(port.all(w).some(g => g.id === name)).toBe(!price);
+          expect(port.near(w, t.p, .2, side).some(g => g.id === name)).toBe(!price);
+          expect(hold(structuredClone(w.things), name, side, { p: [...t.p], q: [...t.q] })).toBe(!price);
+        }
+      }
+      expect(source.skipped).toEqual([]);
+      expect(wrong.slice(0, 3), "closure edge " + edge).toEqual([]);
+      expect(rides).toBe(120 * paid.length);
+      // A rejected grip at the collector's touch used to cause a second
+      // fine, even with empty hands. No other closing was asked for here.
+      expect(grabs).toEqual([]);
+      expect(reactions).toEqual([]);
+      expect(fines).toEqual([]);
+      expect(w.game.view!.seats.You.dollars).toBe(price ? 170 : 190);
+    }
+  });
+}
+
+// B11967: controller fingers, no named holds. At the high point the grip
+// is in the table's reaction radius but the hands cannot pick up the stack.
+for (const side of ["left", "right"] as const) for (const name of ["before", "tie", "after", "again", "his", "both", "empty", "landed"] as const) {
+  it("fine receipt and empty closure: " + side + " " + name, async () => {
+    await readTheList();
+    const { engine } = startNight({ preset: presetOfGag("temper.sal.3") });
+    const w = engine.world, id = "stack.You.14";
+    const close = name === "before" ? 795 : name === "after" ? 797 : name === "landed" ? 928 : 796;
+    while (w.tick < close - 75) engine.step(1);
+    const cash = w.things.list.find(t => t.id === id)!;
+    const p = [...cash.p], old = w.things.list.find(t => t.id === "stack.Sal.12")!.p;
+    const his: Vec3 = [old[0], old[1] + .035, old[2]];
+    const aim: Vec3 = name === "his" ? his : name === "empty" ? [.04, 1, .18] :
+      name === "landed" ? [p[0], p[1] + .035, p[2]] : [p[0], p[1] + .07, p[2] - .012];
+    engine.setSource(controllerHands(k => {
+      const hand = (s: "left" | "right"): ControllerState => {
+        const point = s === side ? aim : name === "both" ? his : null;
+        const active = point && k >= close && !(name === "again" && k === close + 1) ? 1 : 0;
+        const at: Vec3 = point ? [point[0], point[1], point[2] + .01] : [s === "left" ? -.18 : .18, .89, .56];
+        return { grip: { p: at, q: [0, 0, 0, 1] }, trigger: active, squeeze: active };
+      };
+      return { head: { p: [-.22, 1.23, .35], q: [0, 0, 0, 1] }, left: hand("left"), right: hand("right") };
+    }, stillInputs(w.tick, config)));
+    const grabs: unknown[] = [], heard: number[] = [], fines: number[] = [];
+    while (w.tick < close + 250) {
+      engine.step(1);
+      const k = w.tick, h = w.hands[side], m = w.hands.more[side];
+      if (k === close) expect(cash.owner).toBe(close <= 796 ? "You" : "Sal");
+      if (k === close + 1 || (name === "again" && k === close + 3)) {
+        expect([m.closedAt, h.holds, h.grip, m.thing, !!m.awaitingOpen]).toEqual([k - 1, null, null, null, false]);
+        if (name === "both") {
+          const other = side === "left" ? "right" : "left";
+          expect([w.hands.more[other].closedAt, w.hands[other].holds]).toEqual([796, null]);
+        }
+        if (name === "tie" || name === "after") {
+          const d = drawnOnMove(w, cash, k)!;
+          expect(d.part).toBe("rides");
+          expect(reachOf({ ...cash, p: d.p }, gripPointOf(h.wrist))).toBeCloseTo(.067, 4);
+        }
+      }
+      if (k === 797) {
+        expect(w.things.owedTakes?.map(r => [r.tick, r.kind, r.to, r.things, r.left])).toEqual([[796, "fine", "Sal", [id], 0]]);
+        expect([cash.owner, cash.heldBy]).toEqual(["Sal", null]);
+        if (name === "tie") {
+          // Reader-only stress: real fines are single-row. A neighbour's
+          // receipt must not excuse this ID, and an actual hold still counts.
+          const row = w.things.owedTakes![0]!;
+          const read = (receipts: typeof row[], held = false) => {
+            const things = structuredClone(w.things);
+            things.owedTakes = receipts;
+            things.happened = [];
+            sayGrabbed(things, { ...h, holds: held ? id : null }, null, 796);
+            return things.happened.map(e => e.id);
+          };
+          const neighbour = { ...row, n: row.n + 1, things: ["stack.You.12"] };
+          const price = { ...neighbour, kind: "purchase" as const, to: "house" as const };
+          expect(read([row], true)).toEqual([id]);
+          expect(read([neighbour, price])).toEqual([id]);
+          expect(read([{ ...row, kind: "purchase", to: "house" }])).toEqual([id]);
+          expect(read([{ ...row, tick: 795 }])).toEqual([id]);
+          expect(read([{ ...row, n: row.n + 1 }])).toEqual([id]);
+          expect(read([{ ...row, to: "Vince" }])).toEqual([id]);
+          expect(read([price, row, neighbour])).toEqual([]);
+        }
+      }
+      for (const e of w.things.happened) if (e.what === "grabbed") grabs.push([k, e.id, e.on]);
+      for (const e of w.game.happenings) {
+        if (e.kind === "thing_done" && e.name === "hands.grab.money.sal") heard.push(k);
+        if (e.kind === "money_spent" && e.what === "fine") fines.push(k);
+      }
+    }
+    const oldMoney = name === "his" || name === "both";
+    const grab = oldMoney ? 797 : name === "after" ? 798 : name === "again" ? 799 : name === "landed" ? 929 : null;
+    expect(grabs).toEqual(grab ? [[grab, oldMoney ? "stack.Sal.14" : id, "Sal"]] : []);
+    expect(heard).toEqual(grab ? [grab + 1] : []);
+    const fine = grab && name !== "landed" ? grab + 247 : null;
+    expect(fines).toEqual(fine ? [fine] : []);
+    expect(w.game.view!.seats.You.dollars).toBe(fine ? 180 : 190);
+  });
+}
 
 describe("Sal's puppet step: a serve is not begun again by a thing done to him, and a fine is taken", () => {
   it("in the gag temper.sal.3 the fine is said, and he begins \"take the money\" on the puppet step his answer to the thing is over; the stack's mark is on that action", async () => {

@@ -28,6 +28,8 @@ import { loseKeys, stakeKeys, stepKeysTaken, winKeys } from "./keysend";
 import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, readStruck, release, releaseTo, returnLostPlay, knockAt, putAtSeat, stepCardThrows, throwOf } from "./queries";
 import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
 import { glassArms } from "../../hands/glass-arms";
+import { refuseCashGrip } from "../../hands/release";
+import { collectedCash } from "./queries";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
 import { handsTuning } from "../../hands/tuning";
 import { setTable } from "./setup";
@@ -749,6 +751,12 @@ export const system: System = {
       // The hands unit (src/hands) says where the held thing is and how fast the real hand moves. Until it
       // steps (a stand-in hand, a test that sets a wrist), the stand-in grip point of queries.ts is used.
       const more = world.hands.more?.[side];
+      // Hands selected against the previous pile. Recheck this ID after
+      // stepOwed, before reading its provisional grip or carrying anything.
+      const claim = hand.holds !== null && hand.holds !== was.holds
+        ? things.list.find(t => t.id === hand.holds) : undefined;
+      const refused = claim && collectedCash(claim);
+      if (refused) refuseCashGrip(hand, more, safeTick);
       const held = hand.holds !== null && more?.thing ? more.thing : null;
       const byGrip = held !== null;
       let knockTick = was.knockTick;
@@ -819,7 +827,7 @@ export const system: System = {
         carryMate(things, hand.holds);
         carryQuarters(things, hand.holds, side);
       }
-      else if (was.holds === null) {
+      else if (was.holds === null && !refused) {
         // A knock the hands unit read from the real knuckles comes first; the stand-in reading of the
         // wrist is for a hand nobody steps. One knock is one knock: none again from the same hand at once.
         const told = world.hands.more?.knocks.find((k) => k.side === side);

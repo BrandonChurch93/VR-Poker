@@ -144,6 +144,14 @@ const reachTo = (t: Thing, point: Vec3): number => {
   const tall = Math.max(0, Math.abs(point[1] - t.p[1]) - halfOf(t));
   return hyp2(flatFar, tall);
 };
+// A receipt is history, not a permanent lock. Only the matching take
+// owns the stack: not a later refund, a new move or a returned pile.
+export const collectedCash = (t: Readonly<Thing>): boolean => {
+  const d = t.data;
+  return t.kind === "stack" && typeof d.owedTick === "number" && d.mvFirst === d.owedTick &&
+    d.mvKind === d.owedKind && ((d.mvKind === "purchase" && d.spot === "gone") ||
+      (d.mvKind === "fine" && typeof d.fineGripThrough === "number" && t.owner === d.mvSeat && isMans(t)));
+};
 /** Everything a hand at `point` could take, nearest first; of things equally near, the one on top. */
 export const grabbable = (things: ThingsSlice, point: Vec3, radius: number = HAND.grabRadiusM): Grabbable[] => {
   const out: (Grabbable & { y: number })[] = [];
@@ -155,7 +163,7 @@ export const grabbable = (things: ThingsSlice, point: Vec3, radius: number = HAN
     // A broken glass or bottle is no thing to take (things.ts, breakOn; B8053).
     if (t.data.broken === true) continue;
     // A roll the game has broken is the dealer's from that tick (money.ts, isBrokenRoll; B8733).
-    if (isBrokenRoll(t)) continue;
+    if (isBrokenRoll(t) || collectedCash(t)) continue;
     const distance = reachTo(t, point);
     if (distance > radius) continue;
     // His row, lying or on its way down from his hand to lie (B1271, 2), is taken as one fan. A card dealt to it, still flying, is not.
@@ -204,7 +212,7 @@ export const reachOf = (t: Thing, point: Vec3): number => reachTo(t, point);
  * A GLASS A MAN CARRIES (the lead's B8355 and B8358) the same: while he drinks it is measured in his hand
  * (glasshold.ts, `glassAimOf`), and a closing on the felt where it stood names nothing.
  */
-export const sayGrabbed = (things: ThingsSlice, hand: Readonly<HandState>, aim: FanAim | null = null): void => {
+export const sayGrabbed = (things: ThingsSlice, hand: Readonly<HandState>, aim: FanAim | null = null, tick?: number): void => {
   let his: Thing | null = null;
   let hisAt: Vec3 | null = null;
   if (hand.holds !== null) {
@@ -264,6 +272,15 @@ export const sayGrabbed = (things: ThingsSlice, hand: Readonly<HandState>, aim: 
       if (g.distance < best) return;
       break;
     }
+    // The fingers closed on the player's money just as the fine changed
+    // hands. That is not a new grab of the collector's money. Check the
+    // winner, not the search list: do not blame a neighbouring stack.
+    // The last receipt survives this tick; a later close counts normally.
+    if (tick !== undefined && his.kind === "stack" && his.data.owedTick === tick) {
+      const { id, owner, data } = his;
+      if (things.owedTakes?.some(r => r.tick === tick && r.kind === "fine" && r.to === owner &&
+          r.n === data.owedRow && r.things.includes(id))) return;
+    }
   }
   if (!his) return;
   const touched = hisAt ?? his.p;
@@ -288,7 +305,7 @@ export const hold = (things: ThingsSlice, id: string, side: HandSide, grip: Pose
     return poseFan(things, "You", grip, side).length > 0;
   }
   const t = thingById(things, id);
-  if (!t || t.data.broken === true || t.where === "away" || t.where === "man" || typeof t.data.takeSince === "number" || isBrokenRoll(t)) return false;
+  if (!t || t.data.broken === true || t.where === "away" || t.where === "man" || typeof t.data.takeSince === "number" || isBrokenRoll(t) || collectedCash(t)) return false;
   if (isCard(t)) {
     // B9872: provenance belongs to this grip, never to a normal pull from the fan.
     if (t.data.rowPickup) delete t.data.rowPickup;

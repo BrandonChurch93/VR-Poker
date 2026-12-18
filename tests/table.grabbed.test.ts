@@ -102,6 +102,40 @@ const layHisCard = (n: Night, man: (typeof MEN)[number]): Thing => {
 };
 
 describe("a row when the player's hand closes on a man's own thing (B2817, 4)", () => {
+  it("a fine protects only its stack on its receipt tick; the other hand, another stack and a new close still count", () => {
+    for (const side of ["left", "right"] as const) {
+      const n = night(), { things, hands } = n.world;
+      const other = side === "left" ? "right" : "left";
+      const paid = makeThing(things, "stack", [0, 1.25, 0], { owner: "Sal", where: "table" });
+      const next = makeThing(things, "stack", [0, 1.29, 0], { owner: "Sal", where: "table" });
+      handAt(n, paid.p, side);
+      handAt(n, next.p, other);
+      const receipt: NonNullable<typeof things.owedTaken> = { tick: 76, n: 1, kind: "fine", hand: "Sal", to: "Sal",
+        what: "fine", spent: 60, at: [...paid.p], things: [paid.id], left: 0 };
+      const rows = (which: Side, tick: number) => {
+        const start = things.happened.length;
+        sayGrabbed(things, hands[which], null, tick);
+        return things.happened.slice(start).map(r => r.id);
+      };
+      expect(rows(side, 75)).toEqual([paid.id]);
+      things.owedTakes = [receipt];
+      expect(rows(side, 76)).toEqual([paid.id]); // no matching mark on this stack
+      paid.data.owedTick = 75;
+      paid.data.owedRow = receipt.n;
+      expect(rows(side, 76)).toEqual([paid.id]);
+      paid.data.owedTick = 76;
+      expect(rows(side, 76)).toEqual([]); // no fallback to the other stack 40 mm away
+      expect(rows(other, 76)).toEqual([next.id]);
+      expect(rows(side, 77)).toEqual([paid.id]);
+      things.owedTakes = [{ ...receipt, to: "Vince", hand: "Vince" }];
+      expect(rows(side, 76)).toEqual([paid.id]);
+      things.owedTakes = [{ ...receipt, kind: "purchase", to: "house" }];
+      expect(rows(side, 76)).toEqual([paid.id]);
+      things.owedTakes = [receipt];
+      hands[side].holds = paid.id;
+      expect(rows(side, 76)).toEqual([paid.id]);
+    }
+  });
   it("his glass, his chips, his roll and his card, each of the three men, a pinch and a fist, either hand: one row of what \"grabbed\" on the closing tick, naming the thing and the man, at the thing's place; none while the hand stays closed; the thing has not moved and is in no hand", () => {
     const lines: string[] = [];
     let closings = 0;
