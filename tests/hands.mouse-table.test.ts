@@ -9,7 +9,7 @@ import { config } from "../src/core/config";
 import type { Vec3, World } from "../src/core/world";
 import type { GameEvent } from "../src/game/events";
 import type { PlayerInput } from "../src/game/game";
-import { gameNumbers } from "../src/game/numbers";
+import { gameNumbers, ticksOf } from "../src/game/numbers";
 import { madeUpNightPlayer } from "../src/game/player";
 import { clearances, handsBench, underFelt } from "../src/hands/bench";
 import { mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
@@ -55,6 +55,8 @@ interface Played {
   pushed: number;
   /** Every press on a stack of his that had another of his on it: what was pressed, what the hand took, and how far the pressed one moved by then (in height, along the felt). */
   tookTop: { tick: number; pressed: string; took: string; underUpMm: number; underAlongMm: number }[];
+  /** Actual stacks carried over the line, in order, for each complete multi-stack wager. */
+  gathered: string[][];
   ended: number;
   minHands: number;
   minHead: number;
@@ -72,12 +74,14 @@ const playByMouse = (seed: number): Played => {
   bench.engine.setSource(mouse);
   const n = gameNumbers(config);
   const player = madeUpNightPlayer(bench.engine.ctx.random, n);
-  const p: Played = { world, events: [], read: [], plans: [], held: [], pushed: 0, tookTop: [], ended: -1, minHands: Infinity, minHead: Infinity, maxUnder: -Infinity, poses: [], failed: [] };
+  const p: Played = { world, events: [], read: [], plans: [], held: [], pushed: 0, tookTop: [], gathered: [], ended: -1, minHands: Infinity, minHead: Infinity, maxUnder: -Infinity, poses: [], failed: [] };
   let x = 0;
   let y = -0.2;
+  let watchWager: (() => void) | undefined;
 
   const tick = () => {
     const w = bench.tick();
+    watchWager?.();
     for (const e of w.game.happenings) {
       p.events.push({ tick: w.tick - 1, e });
       if (e.kind === "hand_ended" && p.ended < 0) p.ended = w.tick - 1;
@@ -222,11 +226,49 @@ const playByMouse = (seed: number): Played => {
         const cover = mine.filter((m) => m.units > need && !picks.includes(m.id)).sort((a, b) => a.units - b.units)[0];
         if (cover) picks.push(cover.id);
       }
-      // more than one: gathered side by side just short of the line first (nothing counts there), then slid over
+      // Gather short of the line first. A free place on this crowded felt can be on another of our stacks.
       const staged = picks.slice(0, -1);
+      const carried: string[] = [];
+      if (staged.length && !taken.length) {
+        const cash = world.game.view!.seats.You.dollars;
+        const pot = world.game.view!.potStacks;
+        let settled = -1;
+        watchWager = () => {
+          const past = port.pastTheLine(world).money.map((m) => m.id);
+          const turn = world.tick - 1;
+          const pushes = world.hands.moves.filter((m) => m.do === "push_stacks");
+          // Don't let an accidental crossing while gathering turn a later short call into a passing raise.
+          for (const id of past) expect(carried, `unintended crossing at tick ${turn}`).toContain(id);
+          if (!carried.length) expect(world.hands.reading.some((r) => r.input.do === "push_stacks")).toBe(false);
+          if (past.length !== picks.length || port.playerThingsBusy(world, "money")) settled = -1;
+          else if (settled < 0) settled = turn;
+          if (!pushes.length) {
+            expect(world.game.view!.seats.You.dollars).toBe(cash);
+            expect(world.game.view!.potStacks).toBe(pot);
+            return;
+          }
+          expect(pushes).toEqual([input]);
+          expect([...carried].sort()).toEqual([...picks].sort());
+          expect(past.sort()).toEqual([...picks].sort());
+          expect(settled).toBeGreaterThanOrEqual(0);
+          expect(turn - settled).toBe(ticksOf(n, n.commitSeconds));
+          expect(world.game.view!.seats.You.dollars).toBe(cash - input.stacks * n.stackValue);
+          expect(world.game.view!.potStacks).toBe(pot + input.stacks);
+          p.gathered.push(carried);
+          watchWager = undefined;
+        };
+      }
       staged.forEach((id, i) => grab(id) && putAt(-0.12 + 0.055 * i, layout.lineRadius + 0.075));
-      for (const id of [...picks.slice(-1), ...[...staged].reverse()]) {
-        if (!grab(id)) continue;
+      const slides = [...picks].reverse();
+      for (const [i, id] of slides.entries()) {
+        if (!grab(id)) return;
+        // A covered press takes the top stack. Come back for the newly exposed one in its place,
+        // rather than reaching into the wager to move the same stack a second time.
+        const held = world.hands[mouse.active()].holds!;
+        const slot = slides.indexOf(held, i);
+        expect(slot, `expected a fresh stack, got ${held}`).toBeGreaterThanOrEqual(i);
+        slides[slot] = id;
+        carried.push(held);
         const at = spot();
         putAt(at[0], at[1]);
       }
@@ -324,12 +366,18 @@ describe("a whole hand by mouse hands and keys on the real table, against the re
   it("seed 5: calls and a raise, the stacks gathered short of the line and slid over one after another: to hand_ended", () => {
     const p = playByMouse(5);
     sane(p);
-    // the mend's own point (B4197, 2b): this hand lays one of his stacks on another past the line and then presses the
+    // the mend's own point (B4197, 2b): this hand lays one of his stacks on another short of the line and then presses the
     // lower one; the hand takes the top one, and the lower one is not pulled out from under it
     console.log(p.tookTop.map((t) => `tick ${t.tick}: pressed ${t.pressed}, the hand took ${t.took}; ${t.pressed} moved ${t.underUpMm.toFixed(2)} mm in height, ${t.underAlongMm.toFixed(2)} mm along the felt`).join("; "));
     expect(p.tookTop.length, "a press on a stack with another of his on it").toBeGreaterThan(0);
     for (const t of p.tookTop) expect(t.underUpMm, `${t.pressed} under ${t.took} at tick ${t.tick}, height`).toBeLessThanOrEqual(UNDER_HEIGHT_MM);
     for (const t of p.tookTop) expect(t.underAlongMm, `${t.pressed} under ${t.took} at tick ${t.tick}, along the felt`).toBeLessThanOrEqual(UNDER_ALONG_MM);
+    const raises = p.events.filter(({ e }) => e.kind === "move" && e.seat === "You" && e.move === "raise");
+    expect(raises).toMatchObject([{ e: { round: "after_draw", stacks: 4, dollars: 4 * config.game.stackValue } }]);
+    const four = p.gathered.filter((ids) => ids.length === 4);
+    expect(four).toHaveLength(1);
+    expect(new Set(four[0]).size).toBe(4);
+    expect(p.tookTop.some(({ pressed, took }) => four[0].includes(took) && four[0].indexOf(pressed) > four[0].indexOf(took))).toBe(true);
     expect(kinds(p)).toEqual(["ante_paid", "move:call", "move:call", "cards_swapped", "move:raise", "move:call", "hand_shown", "hand_ended"]);
   }, LONG);
 
