@@ -253,7 +253,14 @@ const makeStage = (): Api => {
           e.preventDefault();
           canvas.setPointerCapture?.(e.pointerId);
           point(e);
-          if (api.mouse({ type: "down", shift: e.shiftKey })) pointer = e.pointerId;
+          if (api.mouse({ type: "down", shift: e.shiftKey })) {
+            pointer = e.pointerId;
+            // preventDefault also stops the browser returning keyboard focus from an outer page.
+            if (e.isPrimary) {
+              canvas.tabIndex = -1;
+              canvas.focus({ preventScroll: true });
+            }
+          }
         });
         canvas.addEventListener("pointerup", (e) => {
           if (e.pointerId !== pointer) return;

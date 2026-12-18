@@ -4,6 +4,8 @@
 // Conventions; the lead's ruling B86, point 2, as amended): before, it lay over the player's cards
 // (MEASURED: rows 614 to 710 of 720 over cards at rows 670 to 720). Ticks are stepped by the test; nothing
 // waits on wall time.
+import { once } from "node:events";
+import { createServer as httpServer } from "node:http";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createServer, type ViteDevServer } from "vite";
 import type { Browser, Page as BrowserPage } from "playwright-core";
@@ -267,6 +269,90 @@ it("W and H belong to the seated visitor before the first tick, never to the lob
     expect(await page.evaluate(() => document.activeElement?.textContent)).toBe("h");
     expect(await page.evaluate(() => (window as unknown as Desktop).vrPoker.step(120).ui.helpOpen)).toBe(true);
   } finally {
+    await opened.close();
+    await server.close();
+  }
+}, 180_000);
+
+it("one seated click after a wrapper blur returns the keyboard to the game without playing the ante", async () => {
+  const port = await freePort();
+  const server = await createServer({ server: { port, strictPort: true, host: "127.0.0.1", hmr: false, watch: null }, logLevel: "silent", clearScreen: false });
+  await server.listen();
+  const opened = await launch({ width: 1280, height: 768, frameLimit: true });
+  const page: BrowserPage = opened.page;
+  const errors: string[] = [];
+  page.on("pageerror", e => errors.push(String(e)));
+  // Separate loopback ports: no access to the game from the enclosing page.
+  const wrapper = httpServer((_req, res) => {
+    res.setHeader("Content-Type", "text/html");
+    res.end(`<!doctype html><body style="margin:0"><header style="height:48px">VR Poker</header>
+      <iframe name="game" style="border:none;display:block" width="1280" height="720"
+        src="http://127.0.0.1:${port}/?seed=2&tier=rough&w=384&h=216"></iframe>`);
+  });
+  try {
+    wrapper.listen(0, "127.0.0.1");
+    await once(wrapper, "listening");
+    const address = wrapper.address();
+    if (!address || typeof address === "string") throw new Error("No wrapper port");
+    await page.goto(`http://127.0.0.1:${address.port}/`);
+    const game = page.frame({ name: "game" })!;
+    await game.waitForFunction(() => (window as unknown as Desktop).vrPoker?.ready);
+    await game.evaluate(async () => {
+      const v = (window as unknown as Desktop).vrPoker;
+      await v.ready;
+      v.step(0);
+    });
+    await game.click("#sit");
+    await game.waitForFunction(() => (window as unknown as Desktop).vrPoker.seated());
+    const before = await game.evaluate(() => {
+      const v = (window as unknown as Desktop).vrPoker;
+      const data = document.body.dataset;
+      window.addEventListener("blur", e => { if (e.isTrusted) data.blur = "yes"; });
+      window.addEventListener("click", e => {
+        if (e.isTrusted && e.target === document.getElementById("view")) data.clicks = (data.clicks ?? "") + "x";
+      });
+      window.addEventListener("keydown", e => {
+        if (e.isTrusted && e.code === "KeyW") data.keys = (data.keys ?? "") + "w";
+      });
+      for (let i = 0; i < 400; i++) {
+        const w = v.step(30);
+        const p = w.game.pending;
+        if (p?.actor === "You" && p.what === "ante") {
+          const a = w.game.view!;
+          return { focused: document.hasFocus(), watch: w.ui.watchUp, cash: a.seats.You.dollars, pot: a.potDollars };
+        }
+      }
+      throw new Error("Did not reach player's ante");
+    });
+    expect(before).toMatchObject({ focused: true, watch: false });
+    const box = (await game.locator("#view").boundingBox())!;
+    // No frame-targeted clicks or keys from here on: test the browser's own routing.
+    await page.mouse.click(100, 24);
+    expect(await game.evaluate(() => [document.body.dataset.blur, document.hasFocus()])).toEqual(["yes", false]);
+    await page.mouse.click(box.x + 8, box.y + 8);
+    const frameActive = await page.evaluate(() => document.activeElement === document.querySelector("iframe"));
+    const focus = await game.evaluate(() => [document.hasFocus(), document.activeElement?.id, document.body.dataset.clicks]);
+    for (const keys of ["w", "ww"]) {
+      await page.keyboard.press("w");
+      const result = await game.evaluate(({ cash, pot }) => {
+        const v = (window as unknown as Desktop).vrPoker;
+        let w = v.state();
+        for (let i = 0; i < 160; i++) {
+          w = v.step(1);
+          const a = w.game.view!;
+          if (a.seats.You.dollars !== cash || a.potDollars !== pot || w.game.pending?.actor !== "You" ||
+              w.game.pending.what !== "ante" || w.hands.left.holds || w.hands.right.holds || w.ui.helpOpen ||
+              w.shop!.spends.length || w.shop!.orders.length || w.shop!.bought.length) {
+            throw new Error("Unexpected play at tick " + w.tick);
+          }
+        }
+        return { keys: document.body.dataset.keys, watch: w.ui.watchUp };
+      }, before);
+      expect({ frameActive, focus, ...result }).toEqual({ frameActive: true, focus: [true, "view", "x"], keys, watch: keys === "w" });
+    }
+    expect(errors).toEqual([]);
+  } finally {
+    wrapper.close();
     await opened.close();
     await server.close();
   }
