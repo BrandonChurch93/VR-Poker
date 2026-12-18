@@ -1099,3 +1099,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 3:08 AM B11399 (d), private scratch, nothing landed. MEASURED on 63f1e925ddf + (a) + (d): tight file (8 rows) 2 failed | 6 passed; on 63f alone 4 failed | 4 passed. Rows 18/20/30 occupancy asserts pass with (a)+(d).
 - MEASURED: the 2 left red are my new wrist-bend assert on the card rows 30/31, 146.269 deg against the 75 bar, the same number on 63f alone and with (a)+(d). UNKNOWN yet whether my reading or the arm; being read now.
 - MEASURED: (d) alone 2 failed of rows 18/20/30 (pot money, (a)'s part). Unedited tests/table.namedplace on 63f alone 12 failed | 18 passed, so the 12 are 63f's, not (a)'s.
+
+- 3:25 AM B11399 (d), private scratch. MEASURED with 63f + (a) + (d): hands.mouse-freeplace 4 passed; hands.stroke-calls 1 passed; bet/line 9 files 75 passed; hands.arm, sleeve-end, forearm 18 passed; tsc exit 0.
+- MEASURED: my 31-row file with the whole-hold wrist assert 8 failed | 23 passed; the 8 are the card rows at 146.269 deg before the up, the same on 63f alone. Read split at the up (v5), not yet run. Mail 2361 sent 3:14.
