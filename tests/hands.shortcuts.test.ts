@@ -43,7 +43,115 @@ const seat = (ante = config.game.anteStacks) => {
   return { w, engine, game, keys, pack, read, issue, stack, wait, next };
 };
 
+/** A dealer-returned stack in the reader bench. The full game makes its own in table.change-call. */
+const duringChange = (turn = false) => {
+  const s = seat();
+  const { w, issue, pack } = s;
+  if (turn) {
+    issue([pack("a")]);
+    expect(s.next()).toBe("turn");
+  }
+  const change = makeThing(w.things, "stack", [-.25, .743, .31], {
+    owner: "You", where: "man",
+    data: { spot: "pile", path: true, mvKind: "change_out", mvSeat: config.game.dealer, brokeAt: w.tick, mvFromHand: true },
+  });
+  const land = () => {
+    change.where = "table";
+    change.asleep = true;
+    change.data.path = false;
+  };
+  const pay = pack(turn ? "b" : "a")!;
+  expect(pay).toBeTruthy();
+  return { ...s, land, change, pay };
+};
+
 describe("desktop poker keys", () => {
+  it("holds one priced payment through the dealer's flight, not one per repeated press", () => {
+    const { w, issue, land, change, pay, game } = duringChange();
+    expect(issue([pay, pay])).toEqual([]);
+    change.where = "air";
+    expect(issue([])).toEqual([]);
+    expect(w.hands.more.reader.afterChange?.press).toBe(pay);
+    expect(w.hands.more.reader.shortcutPaymentTick).toBeUndefined();
+    land();
+    const at = w.tick;
+    expect(issue([])).toEqual([{ do: "push_stacks", stacks: config.game.anteStacks }]);
+    expect(w.hands.more.reader.shortcutPaymentTick).toBe(at);
+    expect(issue([])).toEqual([]);
+    expect(w.hands.more.reader.afterChange).toBeUndefined();
+    expect(game.night()!.events.filter(e => e.kind === "ante_paid" && e.seat === "You")).toHaveLength(1);
+  });
+
+  it.each(["headset", "leave", "hold leave", "page", "autoplay", "another key", "prompt", "price", "bank", "short",
+           "stack over line", "take cash", "throw cash", "another path", "change diverted", "physical move"])(
+    "forgets a pending payment on %s, even if the stack lands the next tick", cause => {
+      const { w, issue, land, change, pay, stack } = duringChange();
+      expect(issue([pay])).toEqual([]);
+      expect(w.hands.more.reader.afterChange?.press).toBe(pay);
+      const v = w.game.view!, step = w.game.stepNumber;
+      const presses: string[] = [];
+      if (cause === "leave") presses.push("watch.leave");
+      if (cause === "hold leave") w.ui.hold = { item: "leave", fromTick: w.tick };
+      if (cause === "page") w.ui.screen = "page";
+      if (cause === "autoplay") w.hands.autoplay = true;
+      if (cause === "another key") presses.push("watch.help");
+      if (cause === "prompt") w.game.stepNumber++;
+      if (cause === "price") w.game.view = { ...v, toCallStacks: v.toCallStacks + 1 };
+      if (cause === "bank") w.game.view = { ...v, seats: { ...v.seats, You: { ...v.seats.You, stacks: v.seats.You.stacks - 1 } } };
+      if (cause === "short") w.game.view = { ...v, player: { ...v.player, stacksPastTheLine: 1 } };
+      if (cause === "stack over line") stack();
+      if (cause === "take cash") stack().heldBy = "right";
+      if (cause === "throw cash") stack().where = "air";
+      if (cause === "another path") change.data.homeN = 0;
+      if (cause === "change diverted") change.data.mvKind = "take_back";
+      if (cause === "physical move") w.hands.more.knockMoves.push({ side: "left", struckAt: w.tick });
+      const moves = issue(presses, cause === "headset");
+      expect(moves.some(m => m.do === "push_stacks")).toBe(false);
+      expect(w.hands.more.reader.afterChange).toBeUndefined();
+      w.hands.more.knockMoves.length = 0;
+      w.ui.hold = null;
+      w.ui.screen = "seated";
+      w.hands.autoplay = false;
+      w.game.stepNumber = step;
+      w.game.view = v;
+      w.things.list = [change];
+      land();
+      expect(issue([])).toEqual([]);
+      expect(w.hands.more.reader.shortcutPaymentTick).toBeUndefined();
+    },
+  );
+
+  it("a fresh fold supersedes a bet while change is coming", () => {
+    const { w, issue, pack, pay, land } = duringChange(true);
+    expect(issue([pay])).toEqual([]);
+    expect(w.hands.more.reader.afterChange?.press).toBe(pay);
+    expect(issue([pack("x")])).toEqual([{ do: "cards_past_line", cards: [0, 1, 2, 3, 4] }]);
+    expect(w.hands.more.reader.afterChange).toBeUndefined();
+    land();
+    expect(issue([])).toEqual([]);
+    expect(w.hands.more.reader.shortcutPaymentTick).toBeUndefined();
+  });
+
+  it("never saves a payment for non-dealer motion, stale marks or a mixed key batch", () => {
+    const { w, issue, pay, land, change } = duringChange();
+    change.data.mvSeat = "Vince";
+    expect(issue([pay])).toEqual([]);
+    expect(w.hands.more.reader.afterChange).toBeUndefined();
+    change.data.mvSeat = config.game.dealer;
+    delete change.data.brokeAt;
+    expect(issue([pay])).toEqual([]);
+    expect(w.hands.more.reader.afterChange).toBeUndefined();
+    change.data.brokeAt = w.tick;
+    delete change.data.mvFromHand;
+    expect(issue([pay])).toEqual([]);
+    expect(w.hands.more.reader.afterChange).toBeUndefined();
+    change.data.mvFromHand = true;
+    expect(issue([pay, "watch.help"])).toEqual([]);
+    expect(w.hands.more.reader.afterChange).toBeUndefined();
+    land();
+    expect(issue([])).toEqual([]);
+  });
+
   it("consumes at most one decision, never a stale key, a page key, autoplay or a headset input", () => {
     const { w, pack, issue, wait } = seat();
     const pay = pack("A")!;

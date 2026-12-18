@@ -467,7 +467,9 @@ const paidThrough = (world: World, from: number, presses: readonly string[]): nu
   if (r.unsettledStacks || !moves.some(m => m.do === "push_stacks")) return from;
   const only = moves.length === 1 ? moves[0]! : undefined;
   const auto = world.hands.autoplay === true;
-  const keyed = !r.toldStacks && only && only.do === "push_stacks" && (auto || presses.some(p => p.startsWith("shortcut:"))) ? only.stacks : 0;
+  // A payment waiting for the dealer has a reader receipt on this tick, not a second keydown.
+  const key = r.shortcutPaymentTick === world.tick || presses.some(p => p.startsWith("shortcut:"));
+  const keyed = !r.toldStacks && only && only.do === "push_stacks" && (auto || key) ? only.stacks : 0;
   if (!r.toldStacks && !keyed) return from;
   for (let i = from; i < list.length; i++) {
     const e = list[i]!;

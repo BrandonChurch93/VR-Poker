@@ -60,12 +60,13 @@ export const movesSystem = (port: TablePort): System => {
     const past = port.pastTheLine(world);
     const cards = port.playerCards(world);
     const before = r.toldStacks;
+    const moneyBusy = port.playerThingsBusy(world, "money");
 
     // ---- stacks past the line, counted at commit ----
     {
       const units = past.money.reduce((s, m) => s + m.units, 0);
       const seen = past.money.map((m) => m.id).sort().join(",");
-      const busy = port.playerThingsBusy(world, "money");
+      const busy = moneyBusy;
       // slid back, taken into the pot or picked up again: what is told comes down to what lies there. NOT WHILE HIS
       // MONEY IS BUSY (the lead's B1776, 2, Dec 6, 2026). MEASURED before this, a merge with the table's f18eb4f9,
       // tests/hands.bet.test.ts row 2: his two stacks, told as a push of 2 at tick 5157, lay on the pot's stacks;
@@ -234,12 +235,30 @@ export const movesSystem = (port: TablePort): System => {
     // One action per decision. A physical move already on its way (or just committed)
     // wins over a key. Do not price a key from a stale short on the withdrawal tick:
     // the game removes that credit in its own step immediately after this one.
-    if (inputs.presses.length && !reading.length && !out.length && !inputs.headsetField) {
-      for (const press of inputs.presses) {
+    // Sal can still be giving change when the next call is offered. Keep at most that one
+    // stamped key, revalidate it each tick and spend it once. Any intervening action wins.
+    const waiting = r.afterChange;
+    if (waiting) delete r.afterChange;
+    const resume = waiting && !inputs.presses.length ? waiting : null;
+    if ((inputs.presses.length || resume) && !reading.length && !out.length && !inputs.headsetField &&
+        world.ui.hold?.item !== "leave" && !inputs.presses.includes("watch.leave")) {
+      for (const press of resume ? [resume.press] : inputs.presses) {
         if (!press.startsWith("shortcut:")) continue;
         const move = readShortcut(world, press, ctx.config.game.anteStacks);
         if (!move) continue;
-        if (move.do === "push_stacks" && (r.toldStacks < before || port.playerThingsBusy(world, "money"))) break;
+        if (move.do === "push_stacks") {
+          if (r.toldStacks < before) break;
+          const v = world.game.view!;
+          const call = v.toCallStacks, bank = v.seats.You.stacks;
+          const physical = r.toldStacks || past.money.length || v.player.stacksPastTheLine;
+          if (resume && (physical || move.stacks !== resume.stacks || call !== resume.call || bank !== resume.bank)) break;
+          if (moneyBusy) {
+            if (!physical && port.onlyDealerChangeMoving?.(world) && inputs.presses.every(p => p === press))
+              r.afterChange = resume ?? { press, stacks: move.stacks, call, bank };
+            break;
+          }
+          if (resume) r.shortcutPaymentTick = tick;
+        }
         if (move.do === "show") {
           r.showGiven = true;
           r.shortcutShowTick = tick;

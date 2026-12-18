@@ -169,6 +169,10 @@ export interface ReaderMore {
   shortcutShowTick?: number;
   /** A desktop fold, not the release of an individual card or a draw. */
   shortcutFoldTick?: number;
+  /** Only a payment waiting on the dealer's incoming change, for this one priced prompt. */
+  afterChange?: { press: string; stacks: number; call: number; bank: number };
+  /** The tick the reader actually issued a delayed payment. The original keydown is not repeated. */
+  shortcutPaymentTick?: number;
   /** The last tick a hand of his held a card of his; -1 when none has. */
   cardsHeldTick: number;
   /** Since which tick all his cards are face up with none in a hand (-1 when not), and whether a hand of his turned them: one held them within the commit time before. Cards the table turned for the game are no show of his. */

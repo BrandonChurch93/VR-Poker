@@ -11,7 +11,7 @@
 //      grip". `tableGripOf` is that grip point, in the table's own terms; `tableFollowingHands` makes
 //      the table's system use it without a change to the table's files. The table's own line for it:
 //      in src/scenes/table/index.ts, `const grip = tableGripOf(world, side) ?? gripPoseOf(hand.wrist)`.
-import { clockNumbers } from "../core/config";
+import { clockNumbers, config } from "../core/config";
 import type { HandSide, Pose, Quat, System, Thing, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
 // Only what src/scenes/table/index.ts exports is read here.
@@ -128,6 +128,13 @@ const pastLine = (t: Thing): boolean => {
 };
 /** His money in his pile: what the table's moneyOf(things, "You") keeps, asked of one thing. */
 const inHisPile = (t: Thing): boolean => isMoney(t) && t.owner === "You" && moneySpotOf(t) === "pile";
+/** A motionless prop on our side can stay awake due to sub-nanometre contact between props. */
+const busyThing = (t: Thing): boolean => {
+  if (t.heldBy === "left" || t.heldBy === "right" || t.where === "air" || t.data.path === true) return true;
+  if (t.where !== "table" || t.asleep) return false;
+  return Math.hypot(t.v[0], t.v[1], t.v[2]) > 1e-4 || Math.hypot(t.w[0], t.w[1], t.w[2]) > 1e-3 ||
+    Number(t.data.rest ?? 0) < 1 || pastLine(t);
+};
 /** Sets a card's answer into a list kept by place. */
 const setIn = (out: PlayerCard[], card: PlayerCard): void => {
   let at = out.length;
@@ -553,17 +560,23 @@ export const realTablePort = (): TablePort => {
       for (let n = 0; n < list.length; n++) {
         const t = list[n];
         const is = what === "money" ? isMoney(t) && t.owner === "You" : what === "cards" ? mine(t) : t.kind === "keys";
-        if (!is) continue;
-        // in a hand, in the air, on a computed path, or still sliding on the felt
-        if (t.heldBy === "left" || t.heldBy === "right" || t.where === "air" || t.data.path === true) return true;
-        if (t.where === "table" && !t.asleep) {
-          // A motionless prop on the player's own side with rest >= 1 can stay awake due to
-          // sub-nanometre pushApart contact between non-flat props; don't let it deadlock commits.
-          const moving = Math.hypot(t.v[0], t.v[1], t.v[2]) > 1e-4 || Math.hypot(t.w[0], t.w[1], t.w[2]) > 1e-3;
-          if (moving || Number(t.data.rest ?? 0) < 1 || pastLine(t)) return true;
-        }
+        if (is && busyThing(t)) return true;
       }
       return false;
+    },
+    onlyDealerChangeMoving: (world) => {
+      let found = false;
+      for (const t of world.things.list) {
+        if (t.owner !== "You" || !isMoney(t) || !busyThing(t)) continue;
+        // A spent roll, a hand, a loose throw or a later return path must all veto the wait,
+        // even if the piece still carries an old change stamp.
+        const d = t.data;
+        if (t.kind !== "stack" || !inHisPile(t) || t.heldBy !== null || (t.where !== "man" && t.where !== "air") ||
+            d.path !== true || d.mvFromHand !== true || d.mvKind !== "change_out" || d.mvSeat !== config.game.dealer ||
+            !Number.isFinite(d.brokeAt) || d.homeN !== undefined || d.goN !== undefined || d.takeSince !== undefined) return false;
+        found = true;
+      }
+      return found;
     },
     // the table's own steps on a copy of its things (things.ts, stepFreeThings; queries.ts, release): nothing of the world is written
     // the table's own slide played backward: read first on a copy, straight and then round what stands between,
