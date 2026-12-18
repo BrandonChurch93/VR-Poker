@@ -253,7 +253,7 @@ const makeStage = (): Api => {
           e.preventDefault();
           canvas.setPointerCapture?.(e.pointerId);
           point(e);
-          if (api.mouse({ type: "down" })) pointer = e.pointerId;
+          if (api.mouse({ type: "down", shift: e.shiftKey })) pointer = e.pointerId;
         });
         canvas.addEventListener("pointerup", (e) => {
           if (e.pointerId !== pointer) return;

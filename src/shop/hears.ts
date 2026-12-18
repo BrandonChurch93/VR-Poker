@@ -91,16 +91,19 @@ export const throwsHeard = (world: Readonly<World>, tick: number, tickHz: number
   const out: HeardThrow[] = [];
   for (const row of rows) {
     if (!row || row.what !== "hit" || !isManName(row.on)) continue;
-    const letGoAt = row.cardThrow?.tick ?? Math.max(
+    const thing = world.things.list.find((t) => t.id === row.id);
+    // Each member can hit independently. Count one answer per man for a handful,
+    // keeping the actual striking id below. A cancelled flight (-1) stays cancelled.
+    const coin = thing?.kind === "quarter" ? thing.data : undefined;
+    const letGoAt = typeof coin?.quarterAt === "number" ? coin.quarterAt : row.cardThrow?.tick ?? Math.max(
       ...SIDES.map((side) => {
         const more = world.hands?.more?.[side];
         return more && more.lastHeld === row.id && Number.isInteger(more.letGoAt) && more.letGoAt >= 0 ? more.letGoAt : -1;
       }),
     );
     if (!Number.isInteger(letGoAt) || letGoAt < 0 || letGoAt > tick || tick - letGoAt > FLIGHT_SECONDS * tickHz) continue;
-    const key = `${row.cardThrow?.held ?? row.id}@${letGoAt}`;
+    const key = typeof coin?.quarterThrow === "string" ? `${coin.quarterThrow}@${letGoAt}:${row.on}` : `${row.cardThrow?.held ?? row.id}@${letGoAt}`;
     if (heard.has(key)) continue;
-    const thing = world.things.list.find((t) => t.id === row.id);
     let act = thing ? actOfThrownThing(thing, row.on) : null;
     if (!act) continue;
     // A GLASS (the lead's B8621, Dec 16, 2026). The table empties a glass with drink in it on the tick it hits a

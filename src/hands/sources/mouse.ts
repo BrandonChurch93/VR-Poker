@@ -35,7 +35,7 @@ export type MouseDo = "switch" | "knock" | "turn" | "lift" | "lower" | "tip" | "
 export type MouseEvent =
   /** The pointer, -1 to 1 across the picture and -1 (bottom) to 1 (top). */
   | { type: "move"; x: number; y: number }
-  | { type: "down" }
+  | { type: "down"; shift?: boolean }
   | { type: "up" }
   /** Pointer lost, not released: no throw, lay-down or play. */
   | { type: "cancel" }
@@ -62,6 +62,7 @@ interface Phase {
   to?: HandPose;
   ticks: number;
   holds?: string | null;
+  quarterFist?: string;
   intoFan?: string;
   ease?: "in" | "out" | "both";
   lift?: number;
@@ -2113,7 +2114,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const CALL_TICKS = 3;
 
   // ---- what the events do ----
-  const grab = (world: Readonly<World>, side: HandSide, lies: ThingShape, back = false, comesIn = 0) => {
+  const grab = (world: Readonly<World>, side: HandSide, lies: ThingShape, back = false, comesIn = 0, scoop = false) => {
     const h = s[side];
     let shape = lies;
     const grip = gripFor(side, shape);
@@ -2285,7 +2286,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       ...(up ? [{ to: up, ticks: reachTicks(h.p, up.p) }] : []),
       ...(over ? [{ to: over, ticks: Math.max(reachTicks(up ? up.p : h.p, over.p), comesIn), lift: up || comesIn > 0 ? 0 : down ? OVER_LIFT_M : 0.03 }, { to: pose, ticks: ticks(downS) }] : [{ to: pose, ticks: reachTicks(h.p, pose.p), lift: 0.03 }]),
       { ticks: ticks(c.hands.motion.holdBeforeGrabSeconds[0]) },
-      { to: { ...pose, ...closed }, ticks: ticks(0.1), holds: shape.id },
+      { to: { ...pose, ...closed }, ticks: ticks(0.1), holds: shape.id, ...(scoop ? { quarterFist: shape.id } : {}) },
       { ticks: ticks(c.hands.checks.blendInSeconds * (shape.flat ? 2 : 1)) },
       ...(over && !down ? [{ to: { ...over, ...closed }, ticks: ticks(0.25), then: "carry" as Mode }] : [{ to: { ...pose, ...closed, p: add(pose.p, [0, lift, 0]) }, ticks: lift > 0.012 ? Math.max(ticks(0.35),reachTicks(pose.p, add(pose.p,[0,lift,0]))) : ticks(0.1), then: "carry" as Mode }]),
     ]);
@@ -4252,7 +4253,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         if (by !== side && s.lent === null) s.lent = side;
         else if (by === s.lent) s.lent = null;
         s.active = by;
-        grab(world, by, shape);
+        grab(world, by, shape, false, 0, shape.kind === "quarter" && event.shift === true);
       } else if (BOUND.on && comesBack(world, shape) && (from(other(by), shape) > BOUND_FULL_M || (!atEase(other(by)) && slidesIn(by, shape)))) {
         // his own stack, card or keys past the reach of both hands: taken by the stroke in reverse (the lead's
         // B1347, 1), the hand at its waiting place inside the bound. One that lies within the other hand's reach
@@ -5044,7 +5045,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // B8966: button-up is the player's choice. The fingers may stay closed for the rest
     // of a reach, a laying or a stroke. A latched grip (Tab or blur) is NOT a release.
     const releasing = h.holds !== null && (h.upWaiting || h.sendTo !== null || h.stroke !== null || h.line.some(p => p.holds === null));
-    return { tracked: true, wrist, pinch: h.squeeze && h.holds !== null ? 1 : fingerOff[side] && h.holds !== null ? 0 : h.pinch, curl: h.curl, joints: jointsOf(side, wrist, h.pinch, h.curl), ...(h.nut && h.holds === null ? {} : { holds: h.holds }), ...(releasing ? { releasing: true } : {}), ...(h.named ? { sentTo: [h.named[0], h.named[1]] as [number, number] } : {}), ...(h.intoFan ? { intoFan: h.intoFan } : {}) };
+    const quarterFist = h.line[0]?.quarterFist;
+    return { tracked: true, wrist, pinch: h.squeeze && h.holds !== null ? 1 : fingerOff[side] && h.holds !== null ? 0 : h.pinch, curl: h.curl, joints: jointsOf(side, wrist, h.pinch, h.curl), ...(h.nut && h.holds === null ? {} : { holds: h.holds }), ...(quarterFist && quarterFist === h.holds ? { quarterFist } : {}), ...(releasing ? { releasing: true } : {}), ...(h.named ? { sentTo: [h.named[0], h.named[1]] as [number, number] } : {}), ...(h.intoFan ? { intoFan: h.intoFan } : {}) };
   };
   const headTurn = (): Quat => {
     const cam = camera();

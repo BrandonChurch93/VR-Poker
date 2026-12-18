@@ -18,6 +18,7 @@
     { "do": "cigar", "input": "Light a cigar", "says": "Press on the open box and set a cigar on the felt. Point the cutter at it and press T. Put the cutter down, take the lighter, press T and hold the flame to the cigar. Pick it up and press F to take a puff." },
     { "do": "fuse", "input": "Light a fuse", "says": "For the bottle rocket or the firecrackers. Hold E, press on it with the right hand and let go of E. Switch to your left hand with Tab and release the button. Hold E, press on the lighter and let go of E. Press T to light it. Point at the fuse. The bottle rocket goes off. For the firecrackers, Tab back, release the button and press again. Point at your left hand until the string catches." },
     { "do": "quarters", "input": "Crack the roll of quarters", "says": "Pick up the roll. Hold it over the padded rail on your right and press T to break it open. Over the felt it stays in one piece." },
+    { "do": "handful", "input": "Take loose quarters", "says": "Click and hold for one quarter. Shift+click and hold for a handful of nearby quarters. Aim at a man and release to throw." },
     { "do": "drop", "input": "Drop a quarter or peanut into a glass", "says": "Pick up a loose quarter or a peanut. Point at the opening of an upright glass within reach and release the mouse button. No T needed. To toss a peanut into a glass beyond reach, point at the glass, hold E to lean in, aim again inside the rim and release the mouse button while still holding E." }
   ],
   "keys": [

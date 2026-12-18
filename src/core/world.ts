@@ -59,6 +59,8 @@ export interface HandInput {
    *   null       the source says the hand holds nothing: anything held is let go this tick
    */
   holds?: string | null;
+  /** Shift on a loose quarter: only this named mouse pickup asks for a handful. */
+  quarterFist?: string;
   /**
    * The place the source names for the thing this hand lets go this tick, [x, z] in metres on the felt. A source
    * sets it only on the tick on which the hand lets go; a source that names no place leaves it out.

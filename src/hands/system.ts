@@ -193,7 +193,7 @@ const fistOf = (curl: FiveFingers) => (curl[2] + curl[3] + curl[4]) / 3;
 /** How far short of the last three fingers' curl the index may be and still be curled in with them. A controller's full squeeze leaves it 0.2 short; a pinch with the rest curled in, 0.6. */
 const FIST_INDEX_SHORT = 0.25;
 /** A fist: the last three fingers closed and the index curled in with them. A pinch, whose index stays out on the thumb, is not one. */
-const isFist = (h: Pick<HandInput, "curl">) => fistOf(h.curl) >= T.grabFist && h.curl[1] >= fistOf(h.curl) - FIST_INDEX_SHORT;
+export const isFist = (h: Pick<HandInput, "curl">) => fistOf(h.curl) >= T.grabFist && h.curl[1] >= fistOf(h.curl) - FIST_INDEX_SHORT;
 /**
  * A hand given by its joints whose index tip lies this near the palm's middle, metres, or nearer, does not pinch: it
  * is a fist, whose thumb's tip lies by its index's tip, so that a tracked hand's source reads a pinch on it (ruling

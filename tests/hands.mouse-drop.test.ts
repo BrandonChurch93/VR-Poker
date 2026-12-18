@@ -27,7 +27,7 @@ const seatHead: Vec3 = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 
 const code = (what: MouseDo) => mouseKeys.keys.find((k) => k.do === what)!.codes[0]!;
 
 /** A night in which the mouse buys `item` by a press, leans (E) to take what Sal served, and sits back with it. */
-const served = (item: string) => {
+const served = (item: string, shiftOnOrder = false, side: HandSide = "right") => {
   const night = startNight({ preset: "night.later", seed: 1987 });
   const world = night.engine.world;
   const v1 = gameViews["room.v1"];
@@ -44,9 +44,14 @@ const served = (item: string) => {
     },
   });
   const before = new Set(world.things.list.map((t) => t.id));
+  const spent: string[] = [];
+  const readPrice = () => {
+    for (const e of world.game.happenings) if (e.kind === "money_spent") spent.push(`${e.what}:${e.to}:${e.dollars}`);
+  };
   let id: string | null = null;
   for (let i = 0; i < 2400 && id === null; i++) {
     night.engine.step(1);
+    readPrice();
     const t = world.things.list.find((x) => !before.has(x.id) && x.id.startsWith("bought"));
     if (t && t.asleep) id = t.id;
   }
@@ -60,6 +65,7 @@ const served = (item: string) => {
   const step = (k: number) => {
     for (let i = 0; i < k; i++) {
       night.engine.step(1);
+      readPrice();
       for (const h of world.things.happened as { what: string; id?: string; on?: string }[]) if (h.what === "landed") rows.push({ tick: world.tick, id: String(h.id), on: String(h.on ?? "") });
       if (!watch) continue;
       const head = world.hands.head.p;
@@ -89,12 +95,18 @@ const served = (item: string) => {
     return true;
   };
   const key = (what: MouseDo, down: boolean) => mouse.push(world.tick, { type: "key", code: code(what), down });
-  const down = () => mouse.push(world.tick, { type: "down" });
+  const down = (shift = false) => mouse.push(world.tick, { type: "down", shift });
   const up = () => mouse.push(world.tick, { type: "up" });
   const holder = (thing: string): HandSide | null => (world.hands.right.holds === thing ? "right" : world.hands.left.holds === thing ? "left" : null);
   const at = (thing: string) => world.things.list.find((t) => t.id === thing);
   // the pointer on what Sal served, E, a press takes it, E up: he sits back with it
   step(120);
+  if (side === "left") {
+    key("switch", true);
+    step(1);
+    key("switch", false);
+    step(30);
+  }
   point(at(id!)!.p, 24);
   step(10);
   key("lean", true);
@@ -103,7 +115,7 @@ const served = (item: string) => {
   step(10);
   point(at(id!)!.p, 6);
   step(10);
-  down();
+  down(shiftOnOrder);
   for (let i = 0; i < 120 && holder(id!) === null; i++) step(1);
   expect(holder(id!), "a hand took it").not.toBeNull();
   key("lean", false);
@@ -115,7 +127,8 @@ const served = (item: string) => {
   };
   const all = (): string[] => night.set.shop.dispatchedEvents().map((d) => d.event);
   const uses = (): string[] => all().filter((e) => e.startsWith("use."));
-  return { world, id: id!, step, point, key, up, down, holder, at, headOf, uses, all, read, rows };
+  const cancel = () => mouse.push(world.tick, { type: "cancel" });
+  return { world, id: id!, step, point, key, up, down, cancel, spent, holder, at, headOf, uses, all, read, rows };
 };
 
 beforeAll(async () => {
@@ -129,9 +142,9 @@ const FELT: Vec3 = [0.05, 0.74, 0.3];
 const f = (v: Readonly<Vec3>) => v.map((x) => x.toFixed(3)).join(", ");
 
 /** The roll cracked on the rail by T, the nearest loose quarter taken by E and a press: he sits back with it carried. */
-const withQuarter = () => {
-  const n = served("quarters");
-  n.point(RAIL, 30);
+const withQuarter = (shift = false, side: HandSide = "right", interrupt = false) => {
+  const n = served("quarters", false, side);
+  n.point(side === "left" ? [-RAIL[0], RAIL[1], RAIL[2]] : RAIL, 30);
   n.step(30);
   n.key("tip", true);
   n.step(40);
@@ -139,7 +152,7 @@ const withQuarter = () => {
   n.step(60);
   n.up();
   n.step(60);
-  const S = shoulderOf("right", config);
+  const S = shoulderOf(side, config);
   const quarter = n.world.things.list.filter((t) => t.kind === "quarter").sort((a, b) => dist(a.p, S) - dist(b.p, S))[0];
   expect(quarter, "the roll cracked into loose quarters").toBeDefined();
   expect(n.point(quarter!.p, 24), "a quarter is in the picture").toBe(true);
@@ -148,7 +161,22 @@ const withQuarter = () => {
   n.step(60);
   n.point(quarter!.p, 10);
   n.step(10);
-  n.down();
+  if (interrupt) {
+    n.down(true);
+    n.step(2);
+    expect(n.holder(quarter!.id)).toBeNull();
+    n.key("lean", false);
+    n.cancel();
+    n.step(100);
+    expect(n.world.things.list.filter(t => t.heldBy !== null)).toEqual([]);
+    n.point(quarter!.p, 24);
+    n.key("lean", true);
+    n.step(60);
+    n.point(quarter!.p, 10);
+    n.step(10);
+  }
+  n.down(shift);
+  // No Shift state on subsequent steps: the page doesn't claim Shift as a key.
   for (let i = 0; i < 120 && n.holder(quarter!.id) === null; i++) n.step(1);
   expect(n.holder(quarter!.id), "a hand took the quarter").not.toBeNull();
   n.key("lean", false);
@@ -163,6 +191,79 @@ const withQuarter = () => {
 const mouth = (g: { p: Readonly<Vec3> }): Vec3 => [g.p[0], g.p[1] + 0.05, g.p[2]];
 
 describe("a quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5)", () => {
+  it.each([false, true])("loose quarter pickup (Shift: %s), then an actual throw at Donnie", (shift) => {
+    const n = withQuarter(shift);
+    expect(n.hand).toBe("right");
+    const coins = n.world.things.list.filter(t => t.kind === "quarter");
+    const held = coins.filter(t => t.heldBy === n.hand);
+    expect(coins).toHaveLength(9);
+    console.log("picked", { shift, ids: held.map(t => t.id), primary: n.quarter });
+    if (shift) expect(held.length).toBeGreaterThan(1);
+    else expect(held).toHaveLength(1);
+    expect(n.point(n.headOf("Donnie"), 30)).toBe(true);
+    n.step(30);
+    n.up();
+    const hits = new Set<string>(), releaseTicks = new Set<number>();
+    for (let i = 0; i < 300; i++) {
+      const before = held.filter(t => t.heldBy !== null);
+      n.step(1);
+      if (before.some(t => t.heldBy === null)) releaseTicks.add(n.world.tick - 1);
+      for (const h of n.world.things.happened) if (h.what === "hit" && h.on === "Donnie") hits.add(h.id);
+    }
+    const answers = n.uses().filter(e => e.startsWith("use.quarters.hit."));
+    console.log("thrown", { shift, hits: [...hits], releaseTicks: [...releaseTicks], answers, spent: n.spent, ...n.read });
+    expect(n.spent).toEqual(["quarters:house:10"]);
+    expect(releaseTicks.size).toBe(1);
+    expect(hits).toEqual(new Set(held.map(t => t.id)));
+    expect(answers).toEqual(["use.quarters.hit.donnie"]);
+    expect(coins.every(t => t.heldBy === null)).toBe(true);
+    expect(n.read.wristMost).toBeLessThanOrEqual(ARM_M + 0.002);
+    expect(n.read.stepMost).toBeLessThanOrEqual(STEP_MOST_M);
+  }, 120_000);
+
+  it("cancel before a Shift pickup reaches the coin, retry plain: no surviving scoop", () => {
+    const n = withQuarter(false, "right", true);
+    expect(n.world.things.list.filter(t => t.heldBy !== null).map(t => t.id)).toEqual([n.quarter]);
+    n.point(FELT, 30);
+    n.up();
+    n.step(300);
+    expect(n.world.things.list.filter(t => t.heldBy !== null)).toEqual([]);
+    expect(n.spent).toEqual(["quarters:house:10"]);
+    expect(n.uses().filter(e => e.startsWith("use.quarters.hit."))).toEqual([]);
+  }, 120_000);
+
+  it("left Shift pickup stays latched on blur, then resumes without Shift", () => {
+    const n = withQuarter(true, "left");
+    expect(n.hand).toBe("left");
+    const coins = n.world.things.list.filter(t => t.kind === "quarter");
+    const held = coins.filter(t => t.heldBy === "left");
+    expect(held.length).toBeGreaterThan(1);
+    n.cancel();
+    n.step(90);
+    expect(coins.filter(t => t.heldBy === "left")).toEqual(held);
+    expect(n.uses().filter(e => e.startsWith("use.quarters.hit."))).toEqual([]);
+    n.down();
+    n.step(15);
+    expect(coins.filter(t => t.heldBy === "left")).toEqual(held);
+    n.point(FELT, 30);
+    n.step(30);
+    n.up();
+    n.step(300);
+    expect(coins.every(t => t.heldBy === null)).toBe(true);
+    expect(n.spent).toEqual(["quarters:house:10"]);
+    expect(n.uses().filter(e => e.startsWith("use.quarters.hit."))).toEqual([]);
+  }, 120_000);
+
+  it("Shift on a bought pair of dice leaves the ordinary pair intact", () => {
+    const n = served("dice", true);
+    const pair = n.world.things.list.filter(t => t.heldBy !== null);
+    expect(pair.map(t => t.kind)).toEqual(["die", "die"]);
+    n.point(FELT, 30);
+    n.up();
+    n.step(300);
+    expect(pair.every(t => t.heldBy === null)).toBe(true);
+  }, 120_000);
+
   it("the quarter and the peanut are the things dropped in, the quarter still one thrown at a man, and the let-go is inside the table's own mouth", () => {
     expect([...DROPPED_KINDS]).toEqual(["quarter", "peanut"]);
     expect(THROWN_KINDS).toContain("quarter");

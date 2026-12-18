@@ -20,7 +20,7 @@ const units = (ts: Thing[]) => ts.reduce((n, t) => n + stacksWorth(t), 0);
 const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
 const arm = SLEEVE.upperArmM + SLEEVE.forearmM;
 
-function atAnte(kind: "stack" | "roll") {
+function atAnte(kind: "stack" | "roll", shiftAtPickup = false) {
   const n = startNight({ preset: "night.later", seed: 1987, byHands: true, autoplay: false });
   const { engine } = n;
   const w = engine.world;
@@ -81,7 +81,7 @@ function atAnte(kind: "stack" | "roll") {
     step(18);
   };
   point(money.p);
-  mouse.push(w.tick, { type: "down" });
+  mouse.push(w.tick, { type: "down", shift: shiftAtPickup });
   step(90);
   expect(side(), `pick up ${money.id}; have ${w.hands.left.holds}/${w.hands.right.holds}`).not.toBeNull();
   // The original pickup reaches to the player's pile. Measure the carry and toss separately.
@@ -95,6 +95,21 @@ function atAnte(kind: "stack" | "roll") {
 }
 
 describe("the player gives only the cash carried and only with Shift+T on a man", () => {
+  for (const kind of ["stack", "roll"] as const) it(`Shift+click picks up just the ${kind}, not a gift or a bet`, () => {
+    const t = atAnte(kind, true);
+    expect(t.w.things.list.filter(x => x.heldBy !== null).map(x => x.id)).toEqual([t.money.id]);
+    t.face("Vince");
+    t.cancel();
+    t.step(90);
+    expect(t.side()).not.toBeNull();
+    expect(t.events.filter(e => e.kind === "money_spent" || e.kind === "ante_paid")).toEqual([]);
+    expect(t.heard()).toEqual([]);
+    expect(t.game()).toEqual(t.was);
+    expect(t.read.totalWrong).toBe(false);
+    expect(t.money.data.quarterWith).toBeUndefined();
+    expect(t.money.data.quarterThrow).toBeUndefined();
+  }, 90_000);
+
   for (const kind of ["stack", "roll"] as const) for (const man of men) {
     it(`${kind} to ${man}: one real flight, hit, reaction and exact transfer, no ante`, () => {
       const t = atAnte(kind);

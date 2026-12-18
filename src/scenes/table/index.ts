@@ -37,6 +37,7 @@ import { stepBought } from "./bought";
 import { stepVinceBowl, takeVinceBowl } from "./vincebowl";
 import { sayTaken, stepBroken } from "./acts";
 import { carryMate, dieLetGo, dieMateNear, mateToLetGo, stepDice, takeMateAlong } from "./dice";
+import { carryQuarters, quartersNear, releaseQuarters, stepQuarters, takeQuarters } from "./quarters";
 import { stepTakenOff } from "./takeoff";
 import { stepPeanutReplies, stepPeanuts } from "./peanut";
 import { keepThrownCash } from "./cashkept";
@@ -726,9 +727,10 @@ export const system: System = {
           // (A hand the source has lost throws nothing: what it held is let go with no speed. B8064: "guard
           // against accidental tracking loss". The hands unit says so by `tracked`; a hand nobody steps is not read.)
           const lost = more !== undefined && more !== null && hand.tracked === false;
+          const fromHand = !lost && !sent && more?.lastHeld === was.holds && more.letGoAt === safeTick;
+          releaseQuarters(things, was.holds, side, lost ? null : sent, lost ? [0, 0, 0] : v, lost ? [0, 0, 0] : w, heads, fromHand ? safeTick : undefined);
           const went = lost ? returnLostPlay(things, was.holds, side) : Boolean(sent && releaseTo(things, was.holds, sent, heads));
           if (!went) {
-            const fromHand = !lost && !sent && more?.lastHeld === was.holds && more.letGoAt === safeTick;
             const returnLook = fromHand && hand.holds === null && inputs.hands[side]?.intoFan === was.holds;
             // A lost grip is not a payment. Zero-speed drops can still slide into
             // the pot. Return only this player's held stake, not played money.
@@ -743,7 +745,9 @@ export const system: System = {
         if (hand.holds !== null) {
           // (A die's pair's other die lying beside it comes up with it: dice.ts; B8056.)
           const mate = dieMateNear(things, hand.holds);
+          const coins = quartersNear(world, side, hand.holds, inputs.hands[side], grip);
           if (hold(things, hand.holds, side, grip)) {
+            takeQuarters(things, hand.holds, side, grip, coins);
             if (hand.holds === things.vinceBowl?.id) takeVinceBowl(things, side, safeTick);
             takeMateAlong(things, hand.holds, mate, side);
             // What he took is said once: the pot's money, the whiskey bottle, a capped beer (acts.ts; B8063).
@@ -757,6 +761,7 @@ export const system: System = {
       if (hand.holds !== null) {
         carry(things, hand.holds, side, grip, headsOf(world.men), Math.sqrt((now[0] - was.p[0]) ** 2 + (now[1] - was.p[1]) ** 2 + (now[2] - was.p[2]) ** 2));
         carryMate(things, hand.holds);
+        carryQuarters(things, hand.holds, side);
       }
       else if (was.holds === null) {
         // A knock the hands unit read from the real knuckles comes first; the stand-in reading of the
@@ -807,6 +812,8 @@ export const system: System = {
     stepCracks(world, safeTick);
     // Peanuts: one made when an empty hand closes in a bowl; eaten at the mouth; in a glass (peanut.ts; B2817, 3).
     stepPeanuts(world, safeTick, ctx.config.shop.peanutsPerBowl);
+    // The glass step above can retire a quarter on this tick.
+    stepQuarters(world);
     stepBeers(world, safeTick, clock);
     // Money that landed on the felt on this tick sounds, once a landing (moneydrop.ts; B3282, B3724 (3)).
     soundMoneyLanded(world, ctx);
