@@ -60,6 +60,9 @@ export const heldNight = async (parts, seed, factors) => {
   // the page's helper and no reader of the plays set off, which is the two wants the page had before B11161 (the
   // radio's piece; a line of world.talk.coming). It is not the page's night and no row of a test may pass by it.
   const olderTwoWants = parts.olderTwoWants === true;
+  // B11507: the faces' reader of the wordless sounds the men wait to make (src/faces/wordless.ts, `wordlessWanted`),
+  // handed in as the page's is (src/core/systems.ts). None given, or the control above: that want is not made.
+  const soundsWanted = olderTwoWants || typeof parts.soundsWanted !== "function" ? null : parts.soundsWanted;
   if (typeof pageWants !== "function") throw new Error("heldNight: parts.pageWants is not given (src/sound/wants.ts)");
   if (typeof linesSetOff !== "function") throw new Error("heldNight: parts.linesSetOff is not given (src/talk/system.ts)");
   const TICK_MS = 1000 / clock.tickHz;
@@ -165,7 +168,7 @@ export const heldNight = async (parts, seed, factors) => {
     for (const line of w.talk.started ?? []) moments.set(line.lineId, { momentId: line.momentId, endTick: line.endTick, what: line.what, noticeTicks: comingSeen.has(`${line.lineId}@${line.startTick}`) ? line.startTick - comingSeen.get(`${line.lineId}@${line.startTick}`) : 0 });
     for (const rig of rigs) {
       // The page's draw (src/sound/index.ts): its wants, by the page's own helper.
-      const wanted = pageWants(w, { fileState: (id) => rig.loader.fileState(id), clock, config, linesSetOff: olderTwoWants ? null : linesSetOff });
+      const wanted = pageWants(w, { fileState: (id) => rig.loader.fileState(id), clock, config, linesSetOff: olderTwoWants ? null : linesSetOff, soundsWanted });
       if (wanted.length) rig.loader.want(wanted);
       for (const e of fresh) {
         if (e.action === "stop") {

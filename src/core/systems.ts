@@ -11,6 +11,7 @@ import { showsSystem as tableShows, system as things } from "../scenes/table";
 import { system as vince } from "../scenes/vince";
 import { noteWordCut, setPlaces, sound as pageSound, system as sound } from "../sound";
 import { isFaceLineReady } from "../faces/store";
+import { wordlessWanted } from "../faces/wordless";
 import { soundingSpanOf } from "../sound/book";
 import { shopSystem, type ShopSystem } from "../shop";
 import { system as ui } from "../ui/system";
@@ -55,6 +56,8 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
   // The page's sound asks for the first line of a play that is set off before the talk says it (B11161). The
   // reader finds each world's own talk by the world, so one handing-in serves every night; the sound imports no talk.
   pageSound.setLinesSetOff(linesSetOff);
+  // And for a wordless sound a man waits to make, before the faces start it (B11507): the faces' own reader.
+  pageSound.setSoundsWanted(wordlessWanted);
   const talk = talkJoin({
     lineSeconds: pageSound.lineSeconds,
     lineReady: pageSound.lineReady,

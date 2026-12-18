@@ -175,6 +175,9 @@ describe("Donnie's F1.45 after the player's real hand pours a short drink for hi
       const { FakeAudio, settle } = await import("../src/sound/testing/fake-audio");
       const { pageWants } = await import("../src/sound/wants" as string);
       const { linesSetOff } = (await import("../src/talk/system")) as unknown as { linesSetOff: unknown };
+      // The faces' reader of the wordless sounds that wait (B11507), handed in as the page's own night hands it
+      // in (src/core/systems.ts). A tree without the reader hands none, and the ON TIME row below says so.
+      const { wordlessWanted } = (await import("../src/faces/wordless")) as unknown as { wordlessWanted?: unknown };
       let did: ReturnType<typeof pourForByHand> | null = null;
       let nights = 0;
       const withHand = (o: Parameters<typeof startNight>[0]) => {
@@ -183,7 +186,7 @@ describe("Donnie's F1.45 after the player's real hand pours a short drink for hi
         did = pourForByHand(night, { man: "Donnie", fromTick: FROM, holdTicks: HOLD });
         return night;
       };
-      const [r] = (await heldNight({ startNight: withHand, createLoader, createPlayer, FakeAudio, settle, config, clock: clockNumbers(config), pageWants, linesSetOff }, SEED, [1])) as Array<Record<string, any>>;
+      const [r] = (await heldNight({ startNight: withHand, createLoader, createPlayer, FakeAudio, settle, config, clock: clockNumbers(config), pageWants, linesSetOff, ...(typeof wordlessWanted === "function" ? { soundsWanted: wordlessWanted } : {}) }, SEED, [1])) as Array<Record<string, any>>;
       const pourCue = did!.cues.find((c) => c.startsWith("pour.for on Donnie@"));
       const poured = pourCue ? Number(pourCue.split("@")[1]) : NaN;
       const lines = r!.lines as Array<Record<string, any>>;

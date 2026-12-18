@@ -275,6 +275,23 @@ export const wordlessHeldOf = (world: World): readonly { id: string; man: ManNam
  */
 export const wordlessCutOf = (world: World): readonly { id: string; man: ManName; tick: number; lineTick: number | null }[] => nights.get(world)?.cut ?? [];
 
+/**
+ * THE SOUNDS THE MEN WAIT TO MAKE (the lead's B11507): each man's want as this file holds it now, the row, the man,
+ * and the first and last tick it may start on, with the want that waits behind a story's breath after it. Only a
+ * row that can still be made tonight (fewer than its `most` made). It reads what a happening of the game or a
+ * started line has already put here and nothing of what is to come, and it changes nothing. A want is no promise:
+ * it starts in a quiet gap or is dropped when its window has passed.
+ */
+export const wordlessWantedOf = (world: Readonly<World>): readonly { id: string; man: ManName; from: number; until: number }[] => {
+  const night = nights.get(world as World);
+  if (!night || night.out) return [];
+  const out: { id: string; man: ManName; from: number; until: number }[] = [];
+  for (const man of MEN) for (let want = night.men[man].want; want; want = want.behind ?? null) if ((night.made.get(want.id) ?? 0) < ROW.get(want.id)!.most) out.push({ id: want.id, man, from: want.from, until: want.until });
+  return out;
+};
+/** Their rows' ids, each once: what the page's sound is handed, to have a file decoded before its row (src/sound/wants.ts, `soundsWanted`). */
+export const wordlessWanted = (world: Readonly<World>): string[] => [...new Set(wordlessWantedOf(world).map((want) => want.id))];
+
 const keyOf = (man: ManName) => `wordless:${man}`;
 const ticksOf = (seconds: number, ctx: Ctx) => Math.max(1, Math.round(seconds * ctx.clock.tickHz));
 const asLine = (man: ManName, live: Live): SpokenLine => ({ lineId: live.id, speaker: man, what: "sound", startTick: live.startTick, endTick: live.endTick, cutTick: null, momentId: null });

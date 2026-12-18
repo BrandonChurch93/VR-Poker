@@ -28,7 +28,7 @@ import { lineSecondsFrom, lineTimingFrom, readManifest, type LineTiming, type Ma
 import { checkBands, createPlayer, type Player } from "./player";
 import { createSoundSystem } from "./system";
 import { SOUND_IS_SHIPPED } from "./tuning";
-import { pageWants, type LinesSetOff } from "./wants";
+import { pageWants, type LinesSetOff, type SoundsWanted } from "./wants";
 
 export { sounding, isSounding, quiet, resound, useBook, forceOfSpeed, gainOfForce, unknownSoundIds, type Sounding } from "./log";
 export { radioAt, radioRound } from "./radio";
@@ -42,7 +42,7 @@ export { SOUND, BED_IDS, plannedBook, soundingSpanOf, type SoundingSpan } from "
 export { peanutOnHead, PEANUT_ON_HAIR, PEANUT_ON_SCALP, type PeanutOnHead } from "./peanut";
 export { hasHair, peanutsOnMen, stepPeanutsOnMen, PEANUT_ON_MAN, type PeanutOnMan } from "./peanutman";
 export { SOUND_IS_SHIPPED } from "./tuning";
-export { pageWants, type LinesSetOff, type PageWantsDeps } from "./wants";
+export { pageWants, type LinesSetOff, type PageWantsDeps, type SoundsWanted } from "./wants";
 
 export class NoSoundError extends Error {
   constructor(readonly start: SoundStart) {
@@ -82,6 +82,8 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
   let extraLineReady: ((lineId: string) => boolean) | null = null;
   /** The talk's reader of the plays that are set off, handed in where the night is put together (src/core/systems.ts); none until then. */
   let linesSetOff: LinesSetOff | null = null;
+  /** The faces' reader of the wordless sounds the men wait to make (B11507), handed in the same way; none until then. */
+  let soundsWanted: SoundsWanted | null = null;
   const lineReady = (lineId: string): boolean => (loader?.lineReady(lineId) ?? true) && (extraLineReady ? extraLineReady(lineId) : true);
 
   /**
@@ -170,7 +172,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     // The page's wants (wants.ts): the radio's pieces, the lines the talk has answered with, and the first lines
     // of the plays that are set off, where the talk's reader has been handed in (`setLinesSetOff`).
     const held = loader;
-    const wanted = pageWants(world, { fileState: (id) => held.fileState(id), clock, config: c, linesSetOff });
+    const wanted = pageWants(world, { fileState: (id) => held.fileState(id), clock, config: c, linesSetOff, soundsWanted });
     if (wanted.length) loader.want(wanted);
     player.sync(world);
   };
@@ -230,6 +232,10 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     /** Hands in the reader of the first lines of the plays that are set off (B11161): the page asks for them as it asks for the lines that are coming. */
     setLinesSetOff: (fn: LinesSetOff | null): void => {
       linesSetOff = fn;
+    },
+    /** Hands in the reader of the wordless sounds the men wait to make (B11507): the page asks for their files as it asks for the lines that are coming. */
+    setSoundsWanted: (fn: SoundsWanted | null): void => {
+      soundsWanted = fn;
     },
     /** The measured length of a line's voice file, from the list; undefined: the line plays silent, timed by its words. */
     lineSeconds: (lineId: string): number | undefined => (loader ? loader.lineSeconds(lineId) : list ? lineSecondsFrom(list)(lineId) : undefined),
