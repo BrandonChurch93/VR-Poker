@@ -1224,3 +1224,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 12:28 PM MT Dec 18: T6 shard 04 on stock scratch pc6, 1 of 64 files done: scene.sal.body-wholestep red, 11 of 27 tests (MEASURED; solo control queued). Shard 14 after it, hard stop 1:50 PM MT.
 - MEASURED b3a9a90d9 stock controls: other-than-held drawn step 58.0/58.0/50.1 mm and 52.6 mm at tie +306 are there before any patch. T6 controls and row-flip baseline UNKNOWN, probes queued (mails 2406, 2407).
 - Fixture gaps named to the lead: CREDITS.md, dist, pipeline/mouth scripts, 2 tools files.
+
+- 12:46 PM MT Dec 18: T6 shard 04 on stock scratch pc6: 11 of 64 files done in 30 min, 7 pass, 4 red (MEASURED): scene.sal.body-wholestep 11/27, scene.sal.handsteps 2/10, men.salslideback 2/5, scene.sal.takeoff-slide 1/2. All four STATED red in my older duration record; solo controls queued.
+- Queue after the shards (one job): mouse held-card drawn probe, b931 drawn probe, copy.credits and mouth files with the lead's fixtures. Stop 1:46 PM, handoff 1:50 PM MT (B11752a).
+- B11773 taken: source of the salshow / salshowturn reds, by reading while the lane runs.
