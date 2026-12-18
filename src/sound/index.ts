@@ -20,7 +20,7 @@
 //   4. `?stats=1` and the text of `?mode=probe` show sound.statsLine().
 import format from "../../audio/FORMAT.json";
 import { clockNumbers, config as theConfig } from "../core/config";
-import { canFetchLooseAudio, fetchPackedAudio } from "../core/packs";
+import { canFetchLooseAudio, fetchPackedAudio, onPageBroughtBack, packsGeneration, pageShutDown, watchPageShutdown } from "../core/packs";
 import type { FrameInfo, System, World } from "../core/world";
 import type { AudioLike } from "./audio-types";
 import { createLoader, MANIFEST_URL, statsLine as lineOf, type Loader, type LoaderDeps, type SoundStart } from "./loader";
@@ -130,12 +130,18 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
       const context = audio;
       // Silent until "Sit down": a browser that lets a page's audio run without a press is held all the same.
       if (context.state === "running") await context.suspend().catch(() => {});
+      // B11463: the start is let go when the page shuts down for good (a pagehide that does not keep the page) or
+      // when the pack caches are cleared after it began: from then on it makes no request. A request the browser
+      // interrupts while the page lives is not this: it is a failed ask, asked again.
+      const born = packsGeneration();
+      watchPageShutdown();
       loader = createLoader(
         {
           fetchBytes: deps.fetchBytes ?? browserFetch,
           decode: deps.decode ?? ((bytes) => context.decodeAudioData(bytes)),
           log: deps.log,
           now: deps.now,
+          letGo: () => pageShutDown() || deps.letGo?.() === true || packsGeneration() !== born,
         },
         {
           manifestUrl: options.manifestUrl,
@@ -144,6 +150,10 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
           decodedLineBytesPerSecond: context.sampleRate * ((format as { game?: { talk?: { channels?: number } } }).game?.talk?.channels ?? 1) * 4,
         },
       );
+      // B11524 (trial): a page the browser kept and brings back whole gives the files this loader gave up their
+      // asks once over. The pageshow asks nothing and starts nothing (src/sound/loader.ts, broughtBack).
+      const mine = loader;
+      onPageBroughtBack(() => mine.broughtBack());
       start = await loader.start();
       if (start.state === "ready") {
         // The check at load (M39): a row through a band with a loudness and no lufsAfterBand stops the
@@ -281,7 +291,9 @@ export const siteFetch =
     if (!(await io.looseAllowed(url))) throw new Error("no pack gave it: a pack or the list of packs did not come, or the file is in no pack");
     const answer = await io.fetch(url);
     if (answer.status === 404 || answer.status === 410) return null;
-    if (!answer.ok) throw new Error(`the site answered ${answer.status}`);
+    // B11455: an answer under 500 that is not ok is the site's own word (it is not asked again at the start); a
+    // 5xx is a failed request as a thrown one is.
+    if (!answer.ok) throw Object.assign(new Error(`the site answered ${answer.status}`), { siteSaysNo: answer.status < 500 });
     // A site that answers a missing file with its own page is "not on the site" too.
     if ((answer.headers.get("content-type") ?? "").startsWith("text/html")) return null;
     return answer.arrayBuffer();

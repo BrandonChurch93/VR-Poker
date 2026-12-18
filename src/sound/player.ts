@@ -520,6 +520,16 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
   const loose = new Set<Voice>();
   /** Loops, music, lines, and on-demand clips whose file had not arrived when their row came: started as soon as it has. */
   const waiting = new Map<string, SoundEvent>();
+  /** B11524 (trial): the loops and pieces of music under a key whose file was GIVEN UP after its asks all failed
+   *  ("failed": a failed load, not a file the site says it has not, nor one that does not decode). Counted not
+   *  loaded as before. Kept here under their key, and held again only if the loader takes the file up once more
+   *  (the page brought back whole: loader.broughtBack); a stop row or a new row under the key ends the keeping. */
+  const givenUp = new Map<string, SoundEvent>();
+  /** Keeps `row` when it is such a row. */
+  const keepGivenUp = (row: SoundEvent) => {
+    if (row.key === null || !(row.loop || row.kind === "music")) return;
+    if (loader.fileState(row.id, pieceIndexOf(row)) === "failed") givenUp.set(row.key, row);
+  };
   /** A held row that waits for more than its file: the night's tick it may start on (see `play`, the tail). */
   const notBefore = new Map<string, number>();
   /**
@@ -805,6 +815,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
   };
 
   const play = (row: SoundEvent, worldTick: number) => {
+    if (row.key !== null) givenUp.delete(row.key);
     // B2264 (2)-(3): A line the talk started silent is stamped on the row itself; pass it over and count it via skip(row) without re-asking or holding it in waiting.
     if (row.kind === "line" && row.silent) {
       skip(row);
@@ -886,13 +897,17 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
       const piece = pieceIndexOf(row);
       waiting.set(`${ON_DEMAND_PREFIX}${row.tick}:${row.id}:${piece}:${++demandSeq}`, row);
       void loader.demand(row.id, piece);
-    } else skip(row);
+    } else {
+      skip(row);
+      keepGivenUp(row);
+    }
   };
 
   const handle = (row: SoundEvent, world: Readonly<World>) => {
     if (row.action === "play") return play(row, world.tick);
     if (row.key === null) return;
     if (row.action === "stop") {
+      givenUp.delete(row.key);
       waiting.delete(row.key);
       notBefore.delete(row.key);
       const v = keyed.get(row.key);
@@ -966,6 +981,8 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     const v = keyed.get(row.key);
     const held = waiting.get(row.key);
     if (held) waiting.set(row.key, { ...held, gain: row.gain, rate: row.rate, at: row.at ?? held.at, source: row.source ?? held.source });
+    const kept = givenUp.get(row.key);
+    if (kept) givenUp.set(row.key, { ...kept, gain: row.gain, rate: row.rate, at: row.at ?? kept.at, source: row.source ?? kept.source });
     if (!v) return;
     const seconds = row.fadeTicks / clock.tickHz;
     ramp(v.gain.gain, row.gain * v.level, seconds);
@@ -1019,6 +1036,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     waiting.clear();
     notBefore.clear();
     stopLater.clear();
+    givenUp.clear();
   };
 
   return {
@@ -1069,6 +1087,18 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
           letGo(s);
         }
       }
+      // A kept row whose file the loader has taken up again is held once more, as a row whose
+      // file is on its way is; a piece of music the night has passed the end of is let go and not asked for.
+      for (const [key, row] of [...givenUp]) {
+        if (!canCome(row)) continue;
+        givenUp.delete(key);
+        if (waiting.has(key) || keyed.has(key)) continue;
+        const seconds = row.loop ? 0 : (loader.pieces(row.id)[pieceIndexOf(row)]?.seconds ?? 0);
+        if (seconds > 0 && ((row.offsetTicks + Math.max(0, world.tick - row.tick - 1)) / clock.tickHz) * row.rate >= seconds) continue;
+        waiting.set(key, row);
+        loader.want([row.id]);
+        void loader.demand?.(row.id, pieceIndexOf(row));
+      }
       for (const [key, row] of [...waiting]) {
         const isOnDemand = key.startsWith(ON_DEMAND_PREFIX);
         // A line that waits for the held line before it (the tail, see `play`) is not started before its tick.
@@ -1099,6 +1129,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
           waiting.delete(key);
           notBefore.delete(key);
           skip(row);
+          if (!isOnDemand) keepGivenUp(row);
         }
       }
       const now = audio.currentTime;
