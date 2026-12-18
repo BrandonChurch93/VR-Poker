@@ -204,6 +204,11 @@ interface State {
    * with nothing done; so does the thing being gone. Absent: none.
    */
   slidePress?: string;
+  /** A sustained mouse press on a served glass outside the resting arm. The grip, not the
+   * moving picture, is the aim. E remains a separate, manually controlled lean. */
+  glassReach?: { id: string; side: HandSide; at: Vec3; lean: Vec3; begin: number; sent: boolean };
+  /** Retiring the press must not leave either wrist behind as the shoulders come home. */
+  glassReturn?: HandSide;
   watchAway?: boolean;
   /** The hand the mouse was on when a nearer hand was lent it for one of his own things (B1286, 1); a press on any other thing goes back to it. */
   lent: HandSide | null;
@@ -1781,7 +1786,15 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       if (met) return met;
     }
     const asked = over ?? h.sendTo ?? stationaryCash(h, shape) ?? aim();
-    const rise = !onFelt && shape.kind === "boombox" && h.tookAt && turn === "down" &&
+    // Lift the new glass above the rim of the player's first drink BEFORE
+    // the shoulder comes home. At normal carry height the arm limit can
+    // otherwise drive the tumbler into its neighbour and stop the wrist.
+    const returning = s.glassReturn === side && shape.kind === "glass" && !onFelt && !over &&
+      h.sendTo == null && turn === "down" && !h.tipping;
+    const rise = returning ? everything(world).reduce((m, o) =>
+      o.id !== shape.id && o.where === "table" && o.kind === "glass"
+        ? Math.max(m, o.p[1] + o.halfHeight - feltY + 0.012) : m, CARRY_ABOVE_FELT_M)
+      : !onFelt && shape.kind === "boombox" && h.tookAt && turn === "down" &&
       (h.tookAt[1] >= feltY || Math.hypot(asked[0], asked[2]) <= (port.layout(world).feltRadius ?? port.layout(world).tableRadius))
       ? boomLift(world) : CARRY_ABOVE_FELT_M;
     const y = feltY + shape.halfHeight + (onFelt ? (turn === "up" ? 0.03 : 0.002) : rise + h.lift + (turn === "up" ? 0.03 : 0));
@@ -4677,7 +4690,47 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     Object.assign(h, was);
     return on;
   };
+  const stopGlassReach = () => {
+    const request = s.glassReach;
+    if (!request) return;
+    const h = s[request.side];
+    if (request.sent && h.holds === null && h.mode === "reach" && h.line.some(p => p.holds === request.id)) {
+      play(h, []);
+      h.mode = "free";
+    }
+    if (len(s.lean)) s.glassReturn = request.side;
+    delete s.glassReach;
+  };
+  const approachGlass = (world: Readonly<World>) => {
+    const request = s.glassReach;
+    if (!request) return;
+    const { id, side, at, lean, begin, sent } = request;
+    const h = s[side];
+    if (s.tick !== world.tick || s.active !== side || !s.button || s.looking || s.watchUp ||
+        s.recline || s.leanTo || world.ui.screen !== "seated" || world.game.over) return stopGlassReach();
+    // Stay leaned until the grip closes. Then the ordinary carry follows the arm home.
+    if (sent && h.mode !== "reach") return stopGlassReach();
+    if (sent && h.holds === id) return;
+    const g = port.shape(world, id);
+    if (!g || g.where !== "table" || g.kind !== "glass" || dist(g.p, at) > 1e-6 ||
+        world.hands.left.holds || world.hands.right.holds) return stopGlassReach();
+    if (sent || s.tick < begin) return;
+    if (h.mode !== "free" || h.line.length || h.follow || h.holds !== null) return stopGlassReach();
+    if (dist(s.lean, lean) > 1e-6) return;
+    const here = screenOf(g.p);
+    if (!here || Math.abs(here[0]) > 1 || Math.abs(here[1]) > 1 ||
+        dist(graspPose(side, c, g).p, shoulderNow(side, c)) > ARM_FULL_M) return stopGlassReach();
+    // Revalidate visibility from the leaned position, never redirect the grab to an occluder.
+    const [x, y] = [s.x, s.y];
+    [s.x, s.y] = here;
+    const clear = !pullPointed(world) && !theirsPointed(world) && pointed(world, side)?.id === id;
+    [s.x, s.y] = [x, y];
+    if (!clear) return stopGlassReach();
+    request.sent = true;
+    grab(world, side, g);
+  };
   const take = (world: Readonly<World>, event: MouseEvent) => {
+    if (s.glassReach && event.type !== "move" && event.type !== "key") stopGlassReach();
     if (event.type === "down" || event.type === "cancel" || event.type === "wheel") cancelWait();
     if (event.type === "down" || event.type === "cancel" || event.type === "up") delete s.slidePress;
     const side = event.type === "cancel" ? s.buttonHand ?? s.active : s.active;
@@ -4694,7 +4747,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       if (event.x !== s.x || event.y !== s.y) s.moved = s.tick;
       // THE PRESS HELD OVER THE SLIDE (State.slidePress) ends where he moves the pointer onto another thing: one that
       // was not under it before this move (a thing the slide left under a still pointer is not his aim).
-      if (s.slidePress !== undefined && (event.x !== s.x || event.y !== s.y)) {
+      if ((s.slidePress !== undefined || s.glassReach) && (event.x !== s.x || event.y !== s.y)) {
         const aimed = () => pullPointed(world)?.id ?? theirsPointed(world)?.id ?? pointed(world, side)?.id ?? null;
         const [x, y] = [s.x, s.y];
         const was = aimed();
@@ -4704,6 +4757,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         s.x = x;
         s.y = y;
         if (now !== null && now !== s.slidePress && now !== was) delete s.slidePress;
+        if (s.glassReach && now !== s.glassReach.id && now !== was) stopGlassReach();
       }
       // Use the same slop as an inspected card. The first real drag is a
       // carry move too, including its cash stroke timing.
@@ -4834,6 +4888,14 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         else if (by === s.lent) s.lent = null;
         s.active = by;
         grab(world, by, shape, false, 0, shape.kind === "quarter" && event.shift === true);
+      } else if (!BOUND.on && by === side && shape.kind === "glass" && shape.id.startsWith(SERVED.id) &&
+          world.game.view?.stage === "ante" && !world.game.view.seats.You.cards.length &&
+          shape.where === "table" && !slideEnds(world, shape.id) && !s.leanTo && !len(s.lean) &&
+          atEase(side) && atEase(other(side)) && world.ui.screen === "seated" && !world.game.over) {
+        const grip = graspPose(side, c, shape).p;
+        const lean = leanFor(side, grip);
+        if (dist(grip, add(shoulderOf(side, c), lean)) <= ARM_FULL_M)
+          s.glassReach = { id: shape.id, side, at: [...shape.p], lean, begin: s.tick + ticks(0.1), sent: false };
       } else if (BOUND.on && comesBack(world, shape) && (from(other(by), shape) > BOUND_FULL_M || (!atEase(other(by)) && slidesIn(by, shape)))) {
         // his own stack, card or keys past the reach of both hands: taken by the stroke in reverse (the lead's
         // B1347, 1), the hand at its waiting place inside the bound. One that lies within the other hand's reach
@@ -4925,6 +4987,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         return;
       }
       if (!mouseTakesKey(world, event.code, event.focused === true)) return;
+      if (s.glassReach) stopGlassReach();
       delete s.glassDown;
       if (what !== "watch" && what !== "help" && what !== "seat" && what !== "leave") cancelWait();
       // (an H that waits for the hand is his last word on the watch only until he presses another of its keys)
@@ -5415,6 +5478,22 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // (a boombox in the hand passes through no furniture by the chair, B9891: the last word on this tick's step, after the arm's)
     const past = h.mode === "carry" && h.holds !== null && !opened ? pastFurniture(world, side, h, next, to.q, top) : null;
     if (past) next = past.p;
+    // During the return the old wrist can be outside the NEW shoulder's
+    // sphere. A lag step toward a legal goal is then not necessarily legal.
+    // Keep the height if possible. If that costs more than one step, start
+    // from the nearest point on the sphere and spend the remaining distance
+    // toward the goal. Both endpoints of that final step are inside the arm.
+    if (s.glassReturn) {
+      const on = onArm(side, next);
+      if (dist(h.p, on) <= top) next = on;
+      else {
+        const shoulder = shoulderNow(side, c);
+        const old = sub(h.p, shoulder);
+        const near = len(old) <= ARM_FULL_M - 1e-6 ? h.p : add(shoulder, scale(norm(old), ARM_FULL_M - 1e-6));
+        const left = Math.max(0, top - dist(h.p, near));
+        next = dist(near, on) <= left ? on : add(near, scale(norm(sub(on, near)), left));
+      }
+    }
     h.p = tidy3(next);
     // (an aimed thing is turned for the place the wrist is put at on this tick, not for the place asked: aimedTurnAt)
     if (!past || past.turn > 0) h.q = tidyQ(qSlerp(h.q, (opened ? null : aimedTurnAt(world, side, h, h.p, to.q)) ?? to.q, 0.22 * (past?.turn ?? 1)));
@@ -5556,6 +5635,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           }
         }
       }
+      if (s.glassReach) approachGlass(world);
       // (an Eject press that a hand has left, by this tick's keys and button too, is called off before either moves)
       ejectHeld(world);
       turnHeld(world);
@@ -5591,9 +5671,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         }
         // Shift+E: an empty-handed lean away from the table (C12.m01).
         // No named action: activity.ts measures how far and how long.
-        const to: Vec3 = s.recline === "back" ? [0, 0, LEAN.mostM] : s.leanTo ? leanFor(s.active, s.leanTo) : [0, 0, 0];
+        const auto = s.glassReach && s.tick >= s.glassReach.begin ? s.glassReach.lean : null;
+        const to: Vec3 = s.recline === "back" ? [0, 0, LEAN.mostM] : s.leanTo ? leanFor(s.active, s.leanTo) : auto ?? [0, 0, 0];
         const d = sub(to, s.lean);
-        const most = LEAN.mPerSecond / hz;
+        // Give a newly lifted tumbler time to come around the first glass.
+        // It cannot follow the shoulders through its neighbour on the felt.
+        const easingBack = s.glassReturn && !s.leanTo && !s.recline && !auto && (s.left.holds || s.right.holds);
+        const most = LEAN.mPerSecond / hz * (easingBack ? 0.5 : 1);
         if (len(d) > 0) {
           const next = tidy3(len(d) <= most ? to : add(s.lean, scale(norm(d), most)));
           if (s.recline === "back") {
@@ -5601,7 +5685,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
             // before the shoulders move farther than the arms can span.
             const within = (side: HandSide) => dist(s[side].p, add(shoulderOf(side, c), next)) <= ARM_FULL_M;
             if (within("left") && within("right") && headClear(world, add(seatHead, next))) s.lean = next;
-          } else if (s.leanTo === null || headClear(world, add(seatHead, next))) s.lean = next;
+          } else if ((!s.leanTo && !auto) || headClear(world, add(seatHead, next))) s.lean = next;
+          else if (auto) stopGlassReach();
         }
         if (s.recline === "return" && !len(s.lean)) delete s.recline;
         for (let i = 0; i < 3; i++) headAt[i] = seatHead[i]! + s.lean[i]!;
@@ -5644,6 +5729,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       }
       move(world, "left");
       move(world, "right");
+      if (s.glassReturn && (!len(s.lean) || s.leanTo)) delete s.glassReturn;
     } finally {
       stepping = false;
       shapesNow = null;
