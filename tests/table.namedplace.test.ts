@@ -45,7 +45,7 @@ import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Quat, type Thing, type Vec3, type World } from "../src/core/world";
 import type { Card, SeatName } from "../src/game/events";
 import * as table from "../src/scenes/table";
-import { HAND, LET_GO, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCards, footprintOf, freePlaceNear, gapBetween, groundAt, halfOf, hasKind, kindOf, system, thingById, toPot } from "../src/scenes/table";
+import { HAND, LET_GO, LINE, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCards, footprintOf, freePlaceNear, gapBetween, groundAt, halfOf, hasKind, kindOf, system, thingById, toPot } from "../src/scenes/table";
 import type { ThingsSlice } from "../src/core/world";
 
 const clock = clockNumbers();
@@ -113,6 +113,29 @@ const gripAt = (n: Made, at: Vec3) => {
   const o = HAND.gripOffset;
   n.world.hands.right.wrist = { p: [at[0] - o[0], at[1] - o[1], at[2] - o[2]], q: [0, 0, 0, 1] as Quat };
 };
+/**
+ * HIS SIDE OF HIS LINE, BY THIS FILE'S OWN READING (the lead's B11376, Dec 18, 2026: "independently restrict
+ * rays/grid to legal landings for own stack, roll and keys when aimed on the line or short; explicitly assert
+ * same-side and nearest, retain every case, tolerance and all unaffected pins"; B11369: "A placement on the line is
+ * not an instruction to bet."). The player sits at +z: a place is on his side when it is no nearer the table's
+ * middle than LINE.radius and not on the far half of the felt. Read here from the layout's one number, not from
+ * the table's isPastLineOf, so that the two are held against each other.
+ */
+const onHisSide = (p: readonly [number, number]): boolean => Math.hypot(p[0], p[1]) >= LINE.radius && p[1] >= 0;
+/** A stack, the roll or the car keys of the player's, asked a place on his line or short of it: only a place on his side is a legal landing. */
+const keepsHisSide = (t: Thing, asked: readonly [number, number]): boolean => (t.kind === "stack" || t.kind === "roll" || t.kind === "keys") && (t.owner ?? "You") === "You" && onHisSide(asked);
+/**
+ * THE SIDE A THING OF HIS MUST LAND ON for the place named (the lead's B11376 and B11380, Dec 18, 2026: "an
+ * independent grid search restricted to legally same-side points for a player's card (both ways), player stack,
+ * roll and keys asked short; explicitly assert the returned side"): his card lands on the side named ("his" for
+ * a place on his line or short of it, "past" for a place past it); his stack, roll and keys named on his line or
+ * short of it land on his side; anything else, and his money named past his line, on either (null).
+ */
+const sideFor = (t: Thing, named: readonly [number, number]): "his" | "past" | null => {
+  if ((t.owner ?? (typeof t.data.seat === "string" ? t.data.seat : "You")) !== "You") return null;
+  if (t.kind === "card") return onHisSide(named) ? "his" : "past";
+  return keepsHisSide(t, named) ? "his" : null;
+};
 const WHAT = ["a stack", "a card", "the keys"] as const;
 const idOf = (n: Made, what: (typeof WHAT)[number]): string => {
   const list = n.things.list;
@@ -142,17 +165,21 @@ const inHand = (seed: number, what: (typeof WHAT)[number], asked: [number, numbe
 /**
  * The row's own search (B1979, 3): the free place of a 5 mm grid nearest `named`, no farther than `upToM`; a
  * place is free when the let-go's answer for it is that place. Null with none that near. `asked` counts the calls.
+ * With `sided` (B11376, B11380), only the places of the grid on the side the thing must land on (sideFor,
+ * above): a place on the other side of his line is no legal landing for it. Without it, every place of the
+ * grid, as before: the comparator that knows no side.
  */
-const nearestOnGrid = (things: ThingsSlice, id: string, named: [number, number], upToM: number, count: { asked: number }): [number, number] | null => {
+const nearestOnGrid = (things: ThingsSlice, id: string, named: [number, number], upToM: number, count: { asked: number }, sided = true): [number, number] | null => {
   const g = NEAR.gridM;
   const pts: { p: [number, number]; d: number }[] = [];
   const span = Math.ceil(upToM / g) + 1;
   const cx = Math.round(named[0] / g);
   const cz = Math.round(named[1] / g);
+  const side = sided ? sideFor(thingById(things, id)!, named) : null;
   for (let ix = cx - span; ix <= cx + span; ix++) for (let iz = cz - span; iz <= cz + span; iz++) {
     const p: [number, number] = [ix * g, iz * g];
     const d = Math.hypot(p[0] - named[0], p[1] - named[1]);
-    if (d <= upToM && Math.hypot(p[0], p[1]) <= TABLE.feltRadius) pts.push({ p, d });
+    if (d <= upToM && Math.hypot(p[0], p[1]) <= TABLE.feltRadius && (side === null || onHisSide(p) === (side === "his"))) pts.push({ p, d });
   }
   pts.sort((a, b) => a.d - b.d || a.p[0] - b.p[0] || a.p[1] - b.p[1]);
   for (const { p } of pts) {
@@ -334,6 +361,7 @@ describe("a thing let go with a named place is brought there (the lead's B1908, 
       const lines: string[] = [];
       const farther: string[] = [];
       const noneFound: string[] = [];
+      const pastHisLine: string[] = [];
       const count = { asked: 0 };
       let most = { m: -Infinity, said: "" };
       for (const named of NEAR_ASKED) {
@@ -343,13 +371,19 @@ describe("a thing let go with a named place is brought there (the lead's B1908, 
         const farM = Math.hypot(answer![0] - named[0], answer![1] - named[1]);
         const near = nearestOnGrid(n.things, id, named, farM + NEAR.moreM, count);
         const nearM = near ? Math.hypot(near[0] - named[0], near[1] - named[1]) : Infinity;
-        const line = `${what} named ${said(named)}: the answer ${said(answer)} ${mm(farM)} mm off; the grid's nearest free place ${near ? `${said(near)} ${mm(nearM)} mm off` : `none within ${mm(farM + NEAR.moreM)} mm`}`;
+        const side = sideFor(thingById(n.things, id)!, named);
+        // The comparator that knows no side, for a thing held to a side: printed, and it holds no bar.
+        const any = side === null ? near : nearestOnGrid(n.things, id, named, farM + NEAR.moreM, { asked: 0 }, false);
+        const line = `${what} named ${said(named)}${side ? ` (held to ${side === "his" ? "his side of his line" : "the side past his line"})` : ""}: the answer ${said(answer)} ${mm(farM)} mm off; the grid's nearest free place ${near ? `${said(near)} ${mm(nearM)} mm off` : `none within ${mm(farM + NEAR.moreM)} mm`}${side ? `; on any side ${any ? `${said(any)} ${mm(Math.hypot(any[0] - named[0], any[1] - named[1]))} mm off` : "none that near"}` : ""}`;
         lines.push(line);
         if (farM > most.m) most = { m: farM, said: line };
         if (farM > nearM + NEAR.moreM) farther.push(line);
         if (!near) noneFound.push(line);
+        if (side !== null && onHisSide(answer!) !== (side === "his")) pastHisLine.push(line);
       }
       console.log(`MEASURED seed ${seed}, the let-go's answer beside the nearest free place of a 5 mm grid (${count.asked} places of the grid asked):\n${lines.join("\n")}\nthe answer farthest from its named place: ${most.said}`);
+      // B11376, B11380: a thing of his held to a side of his line is answered a place on that side.
+      expect(pastHisLine, "answers on the other side of his line than the thing of his is held to").toEqual([]);
       expect(farther, "answers more than 10 mm farther from the named place than the grid's nearest free place").toEqual([]);
       // The count counts (B2029, 5): the row's own search reads "free" by the same call, so a fault that pushes
       // every answer of the call off its place left the grid with no free place at all, and nothing to be

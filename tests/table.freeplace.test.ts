@@ -17,11 +17,11 @@ import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type HandSide, type Quat, type Thing, type ThingsSlice, type Vec3, type World } from "../src/core/world";
 import type { Card, SeatName } from "../src/game/events";
 import {
-  FAN_ID, HAND, LANDING, LAY_CLEAR_M, ROWS, blockersOf, fanRowOutline, SEAT_NAMES, TABLE, cardOfThing, carry, dealHands, deckCards, footprintOf, freePlaceNear, gapBetween, hasKind, hold, homeOf, kindOf, moneyOf,
+  FAN_ID, HAND, LANDING, LAY_CLEAR_M, LINE, ROWS, blockersOf, fanRowOutline, SEAT_NAMES, TABLE, cardOfThing, carry, dealHands, deckCards, footprintOf, freePlaceNear, gapBetween, hasKind, hold, homeOf, kindOf, moneyOf,
   LET_GO, groundAt, halfOf, qLying, release, restOfLetGo, spotOf, system, thingById, yawOf,
 } from "../src/scenes/table";
 import { hyp2 } from "../src/scenes/table/hyp";
-import { cornerBeyond, farthestCorner } from "../src/scenes/table/letgo";
+import { cornerBeyond, farthestCorner, freeBesideStanding } from "../src/scenes/table/letgo";
 import { checkSettledGuide } from "./helpers/guide-return";
 
 const clock = clockNumbers();
@@ -65,6 +65,17 @@ const piles = (things: ThingsSlice): Thing[] => things.list.filter((t) => hasKin
  * let-go's answer counts the men's piles as taken"; B2061, Dec 6, 2026: "freePlaceNear takes the same keep-out").
  */
 const menPilesFor = (things: ThingsSlice, t: Thing): Thing[] => piles(things).filter((g) => g.owner !== null && g.owner !== (t.owner ?? "You") && g.data.spot === "pile");
+/**
+ * HIS SIDE OF HIS LINE, BY THIS FILE'S OWN READING (the lead's B11376, Dec 18, 2026: "independently restrict
+ * rays/grid to legal landings for own stack, roll and keys when aimed on the line or short; explicitly assert
+ * same-side and nearest, retain every case, tolerance and all unaffected pins"; B11369: "A placement on the line is
+ * not an instruction to bet."). The player sits at +z: a place is on his side when it is no nearer the table's
+ * middle than LINE.radius and not on the far half of the felt. Read here from the layout's one number, not from
+ * the table's isPastLineOf, so that the two are held against each other.
+ */
+const onHisSide = (p: readonly [number, number]): boolean => Math.hypot(p[0], p[1]) >= LINE.radius && p[1] >= 0;
+/** A stack, the roll or the car keys of the player's, asked a place on his line or short of it: only a place on his side is a legal landing. */
+const keepsHisSide = (t: Thing, asked: readonly [number, number]): boolean => (t.kind === "stack" || t.kind === "roll" || t.kind === "keys") && (t.owner ?? "You") === "You" && onHisSide(asked);
 const placesOf = (list: readonly Thing[]): Map<string, Vec3> => new Map(list.map((t) => [t.id, [...t.p] as Vec3]));
 /** How far the one of `list` that moved the most has moved since `before`, in mm, and which. */
 const mostMoved = (list: readonly Thing[], before: Map<string, Vec3>): { mm: number; id: string } => {
@@ -633,6 +644,10 @@ describe("a place with room about it for a thing that will be sent (B1711, 2)", 
         const answer = freePlaceNear(n.things, c.id, c.at, ROOM_M)!;
         expect(bare, "an answer with no margin").not.toBeNull();
         expect(answer, "an answer with the margin").not.toBeNull();
+        if (keepsHisSide(thingById(n.things, c.id)!, c.at)) {
+          expect(onHisSide(bare), "asked on his line or short of it, the answer with no margin is on his side of it (B11376)").toBe(true);
+          expect(onHisSide(answer), "asked on his line or short of it, the answer with the margin is on his side of it (B11376)").toBe(true);
+        }
         const offBare = offAbout(n, c.id, bare, ROOM_M);
         const off = offAbout(n, c.id, answer, ROOM_M);
         const far = (p: Flat): number => Math.hypot(p[0] - c.at[0], p[1] - c.at[1]) * 1000;
@@ -658,6 +673,9 @@ describe("a place with room about it for a thing that will be sent (B1711, 2)", 
         const bars = n.things.list.filter((g) => g !== t && hasKind(g.kind) && g.where === "table" && g.heldBy === null && (LOW.includes(g.kind) || g.p[1] + halfOf(g) - TABLE.feltY >= 0.004)).map((g) => footprintOf(g));
         bars.push(fanRowOutline());
         const clear = (LAY_CLEAR_M + ROOM_M) * 1000;
+        // B11376: for a thing of his that keeps his side, a place of the grid past his line is no legal landing.
+        const sameSide = keepsHisSide(t, c.at);
+        if (sameSide) expect(onHisSide(answer), "asked on his line or short of it, the answer is on his side of it (B11376)").toBe(true);
         const grid: Flat[] = [];
         for (let i = -60; i <= 60; i++) for (let k = -60; k <= 60; k++) grid.push([c.at[0] + i * 0.005, c.at[1] + k * 0.005]);
         grid.sort((p, q) => far(p) - far(q));
@@ -665,6 +683,7 @@ describe("a place with room about it for a thing that will be sent (B1711, 2)", 
         let read = 0;
         for (const p of grid) {
           if (far(p) > far(answer) + 10) break;
+          if (sameSide && !onHisSide(p)) continue;
           const poly = footprintOf({ ...t, p: [p[0], t.p[1], p[1]], q: qLying(yawOf(t.q)) });
           if (poly.some((v) => Math.hypot(v[0], v[1]) > TABLE.feltRadius - ROOM_M)) continue;
           if (Math.min(...bars.map((o) => gapBetween(poly, o))) * 1000 < clear) continue;
@@ -742,23 +761,26 @@ describe("the call's answers are the ones every point read gave (B1747, 5)", () 
   // 10 mm answers as on the joined top again (299.8 mm nearer the asked place: the pocket by his cards is open);
   // his glass with no margin 436.0 mm (the pocket between keys and ashtray closed); the stack, on his second pile, 10.4;
   // the ashtray's two 2.1 and 3.0. Before and after are in that commit's diff of this list.
+  // 13 were read again for the lead's B11376 (Dec 18, 2026; private trial B11369 v2 of queries.ts, a283958ab9): the
+  // player's stack, roll and car keys asked a place on his line or short of it are answered the nearest free place
+  // on his side of it; each old answer lay past his line. Old and new are in the diff of this list.
     const BEFORE: [string, Flat, number, Flat][] = [
-    ["keys", [0.44, 0], 0, [0.38186839895571667, -0.042481960407074956]],
-    ["keys", [0.44, 0], 0.01, [0.34735730628811534, -0.05743110047531686]],
+    ["keys", [0.44, 0], 0, [0.24137492450785136, 0.03677063210958327]],
+    ["keys", [0.44, 0], 0.01, [0.23124690791727265, 0.04709720316431135]],
     ["keys", [0.3, 0.2], 0, [0.22969946608974734, 0.22310486814360614]],
     ["keys", [0.3, 0.2], 0.01, [0.21968990938061567, 0.22462294346146064]],
     ["keys", [-0.09, 0.34], 0, [0.1559217972623441, 0.28057383041741113]],
     ["keys", [-0.09, 0.34], 0.01, [0.1659364920893878, 0.24791030450164991]],
-    ["keys", [0, 0.17], 0, [-0.011480158169167967, 0.05758467200416617]],
-    ["keys", [0, 0.17], 0.01, [-0.011729591836217454, 0.04756055915124506]],
-    ["roll.You.0", [0.44, 0], 0, [0.39057119327009865, -0.024120386921814962]],
-    ["roll.You.0", [0.44, 0], 0.01, [0.38336732255669786, -0.03941750684154068]],
+    ["keys", [0, 0.17], 0, [0.15289513886441514, 0.2056661816239312]],
+    ["keys", [0, 0.17], 0.01, [0.1648463464842173, 0.21154132942992343]],
+    ["roll.You.0", [0.44, 0], 0, [0.2536576521567101, 0.024910427540498253]],
+    ["roll.You.0", [0.44, 0], 0.01, [0.2436920696933178, 0.0382517515769783]],
     ["roll.You.0", [0.3, 0.2], 0, [0.24151466757801987, 0.2205782868939688]],
     ["roll.You.0", [0.3, 0.2], 0.01, [0.23179099399810066, 0.2230549669319405]],
     ["roll.You.0", [-0.09, 0.34], 0, [-0.1337827486841698, 0.32960428368707434]],
     ["roll.You.0", [-0.09, 0.34], 0.01, [-0.1440727743641218, 0.3190206036176735]],
-    ["roll.You.0", [0, 0.17], 0, [-0.01221236098588686, 0.06974104409505152]],
-    ["roll.You.0", [0, 0.17], 0.01, [-0.013455868547401667, 0.059818605918988924]],
+    ["roll.You.0", [0, 0.17], 0, [0.13517513189284433, 0.19777919577223513]],
+    ["roll.You.0", [0, 0.17], 0.01, [0.15026496909374298, 0.20371111186621563]],
     ["glass.You", [0.44, 0], 0, [0.3824426985577829, -0.04157110836494209]],
     ["glass.You", [0.44, 0], 0.01, [0.23755120207284047, 0.043168092589877]],
     ["glass.You", [0.3, 0.2], 0, [0.23551575140225323, 0.22158197587766237]],
@@ -772,14 +794,14 @@ describe("the call's answers are the ones every point read gave (B1747, 5)", () 
     // 0.058995240617370076), 59.0 mm from the asked place and among his piles; the place the let-go took then is the
     // one below, 183.0 mm from the asked place. Asked (0.3, 0.2): was (0.29078421805071725, 0.11550106886437389),
     // 85.0 mm from the asked place; now 87.0 mm. The other 62 are as they were.
-    ["stack", [0.44, 0], 0, [0.35633483614684947, -0.033168363803864155]],
-    ["stack", [0.44, 0], 0.01, [0.3455688026188897, -0.04357463667283766]],
+    ["stack", [0.44, 0], 0, [0.22542362576830857, 0.013489982267637616]],
+    ["stack", [0.44, 0], 0.01, [0.2154352406449411, 0.013988168422083226]],
     ["stack", [0.3, 0.2], 0, [0.20908782723033387, 0.2039971042391197]],
     ["stack", [0.3, 0.2], 0.01, [0.1990605614613767, 0.20349710558998563]],
     ["stack", [-0.09, 0.34], 0, [-0.2518368876578265, 0.35943763857128935]],
-    ["stack", [-0.09, 0.34], 0.01, [-0.11345898839263038, 0.06198799331037064]],
-    ["stack", [0, 0.17], 0, [-1.8002307947466105e-17, 0.07199999999999994]],
-    ["stack", [0, 0.17], 0.01, [-0.014702191231954582, 0.06199608538122772]],
+    ["stack", [-0.09, 0.34], 0.01, [-0.1524723426704809, 0.0650068975387526]],
+    ["stack", [0, 0.17], 0, [0.14495085169784247, 0.09765879049898243]],
+    ["stack", [0, 0.17], 0.01, [0.15493740856231245, 0.08651108200488455]],
     ["house_card", [0.44, 0], 0, [0.3110728260925677, -0.2552915663084913]],
     ["house_card", [0.44, 0], 0.01, [0.2683623754322273, -0.25333086237711433]],
     ["house_card", [0.3, 0.2], 0, [0.09314556622899664, 0.28852255774251934]],
@@ -824,6 +846,7 @@ describe("the call's answers are the ones every point read gave (B1747, 5)", () 
       const tally = { rings: 0, read: 0 };
       const now = freePlaceNear(n.things, id, at, room, tally)!;
       expect(now, `${what} asked (${at[0]}, ${at[1]}) with ${room}`).not.toBeNull();
+      if (keepsHisSide(thingById(n.things, id)!, at)) expect(onHisSide(now), `${what} asked (${at[0]}, ${at[1]}) with ${room}: asked on his line or short of it, (${now[0]}, ${now[1]}) is on his side of it (B11376)`).toBe(true);
       const off = Math.hypot(now[0] - was[0], now[1] - was[1]);
       most = Math.max(most, off);
       read += tally.read;
@@ -834,12 +857,25 @@ describe("the call's answers are the ones every point read gave (B1747, 5)", () 
   });
 });
 
+describe("the last millimetre of a bounded set-down search (B11394)", () => {
+  it.each([9, 13, 215])("includes the point at exactly %i mm, never the next ring", (mm) => {
+    const radius = mm / 1000;
+    const stack = moneyOf(makeWorld(2).things, "You").find((t) => t.kind === "stack")!;
+    // Isolate the ring arithmetic: the only opening is at +x on the last ring.
+    const lay = ([x, z]: Flat): Thing[] | null => {
+      if (x !== radius || z !== 0) return null;
+      return [{ ...stack, p: [x, stack.p[1], z] }];
+    };
+    const search = (withinM: number) => freeBesideStanding([], new Set(), lay, [0, 0], { withinM });
+    expect(search(radius)).toEqual([radius, 0]);
+    expect(search(radius - 0.000001)).toBeNull();
+  });
+});
+
 /**
- * THE PIN BY DONNIE'S MONEY IS THE NEAREST PLACE (the lead's B2100, 2, Dec 6, 2026: "show that 183.0 mm is the
- * nearest place a stack may lie, by the test's own rays or by your 10 mm grid (the nearest free place of the grid
- * against the answer, within one step of the grid). If a nearer free place exists, that is a failed row").
- * Free here is the test's own reading: 5 mm clear of what stands, of the two cards of words, of the other men's
- * piles and of the fan's row, the whole outline on the felt.
+ * The pin by Donnie's money must be the nearest free place on the player's side.
+ * Test it independently by rays and a 5 mm grid: the entire outline on the felt
+ * and 5 mm clear of standing things, both cards of words, the men's piles and the fan row.
  */
 describe("the stack asked by a man's money is answered the nearest place it may lie (B2100, 2)", () => {
   it("seed 2, after the deal, a stack asked (0.44, 0): the answer is no farther than the nearest free place by rays, to 1 mm, and than the nearest of a 5 mm grid", () => {
@@ -850,7 +886,11 @@ describe("the stack asked by a man's money is answered the nearest place it may 
     const answer = freePlaceNear(n.things, stack.id, at)!;
     expect(answer, "an answer").not.toBeNull();
     const far = Math.hypot(answer[0] - at[0], answer[1] - at[1]) * 1000;
-    const rays = nearestByRays(n.things, stack, at);
+    // B11376: (0.44, 0) is on his line: the rays and the grid read only the places on his side of it.
+    const sameSide = keepsHisSide(stack, at);
+    expect(sameSide, "the stack is his and the asked place is on his line").toBe(true);
+    expect(onHisSide(answer), "asked on his line, the answer is on his side of it (B11376)").toBe(true);
+    const rays = nearestByRays(n.things, stack, at, (there) => onHisSide([there.p[0], there.p[2]]));
     const others = [...barring(n.things), ...menPilesFor(n.things, stack)].filter((g) => g !== stack).map((g) => footprintOf(g));
     others.push(fanRowOutline());
     const gap = gapAt(n.things, stack, answer, others);
@@ -864,6 +904,7 @@ describe("the stack asked by a man's money is answered the nearest place it may 
         const p: Flat = [i / 200, j / 200];
         const d = Math.hypot(p[0] - at[0], p[1] - at[1]);
         if (d >= grid) continue;
+        if (!onHisSide(p)) continue;
         const poly = footprintOf({ ...stack, p: [p[0], stack.p[1], p[1]], q: qLying(yawOf(stack.q)) });
         if (poly.some((c) => Math.hypot(c[0], c[1]) > TABLE.feltRadius)) continue;
         if (gapAt(n.things, stack, p, others) >= LAY_CLEAR_M * 1000) { grid = d; gridAt = p; }

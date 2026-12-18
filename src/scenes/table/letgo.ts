@@ -1328,7 +1328,8 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
   ringDepth--;
   if (lacksAsked === 0) return [at[0], at[1]];
   if (askedOnly) return null;
-  const ring = 0.001;
+  const ringsPerMetre = 1000;
+  const ring = 1 / ringsPerMetre;
   const half = Math.ceil(TABLE.feltRadius / ring) + 1;
   const side = 2 * half + 1;
   // The places known to be barred: discs, each a place read and the length within which no place is free
@@ -1388,7 +1389,11 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
     const by = a - turn;
     return by > Math.PI ? by - 2 * Math.PI : by < -Math.PI ? by + 2 * Math.PI : by;
   };
-  for (let d = ring; d <= Math.min(2 * TABLE.feltRadius, withinM); d += ring) {
+  // Convert each whole millimetre directly. Adding 0.001 repeatedly overshoots
+  // 215 mm; even multiplying by 0.001 can skip an inclusive 9 or 13 mm limit.
+  const limit = Math.min(2 * TABLE.feltRadius, withinM);
+  for (let ringIndex = 1; ringIndex / ringsPerMetre <= limit; ringIndex++) {
+    const d = ringIndex / ringsPerMetre;
     const n = Math.ceil((2 * Math.PI * d) / ring);
     if (opts.tally) opts.tally.rings++;
     // A ring wholly inside one disc holds no free place.
