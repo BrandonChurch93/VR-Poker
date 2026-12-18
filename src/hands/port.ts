@@ -207,6 +207,9 @@ export interface TablePort {
    * thing where the pointer stands, as before.
    */
   freePlace?(world: Readonly<World>, id: string, at: [number, number]): [number, number] | null;
+  /** A stable place and crossing height for a bought glass, in metres, checked against the current grip. */
+  boughtGlassPlace?(world: Readonly<World>, id: string, near: [number, number],
+    reaches: (centre: Vec3, overY: number) => boolean): { centre: Vec3; overY: number } | null;
   /**
    * THE MIDDLE OF A MAN'S HEAD AS IT IS DRAWN (the lead's B8382, B8385): asked only by a hand that holds a thing
    * that is aimed (a spray can, the extinguisher), for the place its nozzle is turned to. A READ: Sal's is a sum

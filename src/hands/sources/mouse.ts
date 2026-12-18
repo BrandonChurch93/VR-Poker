@@ -4037,6 +4037,44 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const [x, z] = port.rowOfFan?.(world)?.own ?? [0, 0.4];
     openAtRest(h, carryPose(side, c, shape, [x, feltY + shape.halfHeight + 0.002, z]));
   };
+  /** The full grip must reach the support. The nearest free felt to the pointer can
+   * be unreachable even though the hand is already over the table (B11650). */
+  const glassSetDown = (world: Readonly<World>, side: HandSide, h: Hand, shape: ThingShape, laid: HandPose) => {
+    if (!port.boughtGlassPlace || !HOVER.onArm || shape.kind !== "glass" || !shape.id.startsWith(SERVED.id)) return null;
+    const now = world.hands[side].wrist;
+    const local = rot(qConj(now.q), sub(shape.p, now.p));
+    const shoulder = shoulderNow(side, c);
+    const full = Math.min(ARM_FULL_M, BOUND.on ? BOUND_FULL_M : Infinity) - 5e-7;
+    const peer = world.hands[other(side)];
+    const fingers = handPoints(other(side), peer.wrist, peer.pinch, peer.curl);
+    const away = [peer.wrist.p, fingers.palmPoint, ...fingers.tips, ...fingers.knuckles];
+    const by = peer.holds ? port.shape(world, peer.holds) : null;
+    const at = (centre: Vec3) => wristFor(now.q, local, add(centre, [0, LIFT_CLEAR_M, 0]));
+    const reaches = (centre: Vec3, overY: number): boolean => {
+      const down = at(centre);
+      if (dist(shoulder, down) > full) return false;
+      const high = overY + now.p[1] - shape.p[1];
+      const up: Vec3 = [h.p[0], high, h.p[2]];
+      const across: Vec3 = [down[0], high, down[2]];
+      if (dist(shoulder, up) > full || dist(shoulder, across) > full) return false;
+      const clear = (a: Vec3, b: Vec3) => {
+        const steps = Math.max(1, Math.ceil(dist(a, b) / ASIDE.stepM));
+        for (let i = 0; i <= steps; i++) {
+          const wrist = lerp3(a, b, i / steps);
+          const p = add(wrist, rot(now.q, local));
+          if (away.some(j => dist(j, p) < Math.hypot(shape.radius, shape.halfHeight) + HAND.wristRadius ||
+              dist(j, wrist) < 2 * HAND.wristRadius)) return false;
+          if (by && Math.abs(p[1] - by.p[1]) < by.halfHeight + shape.halfHeight + ASIDE.clearM &&
+              Math.hypot(p[0] - by.p[0], p[2] - by.p[2]) < by.radius + shape.radius + ASIDE.clearM) return false;
+        }
+        return true;
+      };
+      return clear(h.p, up) && clear(up, across) && clear(across, down);
+    };
+    const proposed = add(laid.p, rot(laid.q, local));
+    const place = port.boughtGlassPlace(world, shape.id, [proposed[0], proposed[2]], reaches);
+    return place && { down: { ...laid, p: tidy3(at(place.centre)), q: now.q }, high: place.overY + now.p[1] - shape.p[1] };
+  };
   const release = (world: Readonly<World>, side: HandSide) => {
     const h = s[side];
     if (h.holds === null) return;
@@ -4204,9 +4242,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       if (Math.hypot(at[0], at[2]) <= (lay.feltRadius ?? lay.tableRadius)) rail = asideOf(world, side, h, cash, laidOnFelt, true)?.to ?? null;
     }
     if (rail) back = null;
-    putDown(world, side, h, laidOnFelt, freed, back, !!floorLift, back ? null : (rail ?? aside?.to ?? null));
+    const glass = !back && cash?.kind === "glass" ? glassSetDown(world, side, h, cash, laidOnFelt) : null;
+    putDown(world, side, h, laidOnFelt, freed, back, !!floorLift, back ? null : (glass?.down ?? rail ?? aside?.to ?? null), glass?.high);
   };
-  const putDown = (world: Readonly<World>, side: HandSide, h: Hand, laidOnFelt: HandPose, freed: HandPose | null, back: HandPose | null, floorLift: boolean, aside: HandPose | null = null) => {
+  const putDown = (world: Readonly<World>, side: HandSide, h: Hand, laidOnFelt: HandPose, freed: HandPose | null, back: HandPose | null, floorLift: boolean, aside: HandPose | null = null, glassHigh?: number) => {
     if (h.holds === null) return;
     const laidThing = held(world, h);
     const laid = back ?? aside ?? laidOnFelt;
@@ -4357,7 +4396,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // his glass's axis, the answer 51.00 mm off: on the straight way down to it the keys were under the glass's top
     // with their circle over the glass's on 3 ticks, 12.26 mm at the deepest.
     let across: HandPose | null = null;
-    if ((back || aside || (freed && laid === freed)) && h.p[1] > down.p[1] + 1e-4) {
+    if (glassHigh !== undefined) {
+      across = { ...down, p: [down.p[0], glassHigh, down.p[2]] };
+    } else if ((back || aside || (freed && laid === freed)) && h.p[1] > down.p[1] + 1e-4) {
       let p: Vec3 = [down.p[0], h.p[1], down.p[2]];
       if (back) p = onArm(side, p);
       else if (aside) p = [down.p[0], h.p[1], down.p[2]]; // (within the arm at every step of it: asked in asideOf)
@@ -4392,8 +4433,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const upFirst: HandPose | null = !across && onMoney > 0 && h.p[1] < down.p[1] - 1e-4 ? { ...down, q: h.q, p: [h.p[0], down.p[1], h.p[2]] } : null;
     const overMoney: HandPose | null = !across && onMoney > 0 ? { ...down, p: [down.p[0], Math.max(h.p[1], down.p[1]), down.p[2]] } : null;
     const from = across ? across.p : overMoney ? overMoney.p : h.p;
+    const liftGlass: HandPose | null = glassHigh !== undefined && glassHigh > h.p[1] + 1e-4 ?
+      { ...down, p: [h.p[0], glassHigh, h.p[2]] } : null;
     play(h, [
-      ...(across ? [{ to: across, ticks: Math.max(1, reachTicks(h.p, across.p), turnTicks), ...(about ? { about } : {}) }] : []),
+      ...(liftGlass ? [{ to: liftGlass, ticks: Math.max(1, reachTicks(h.p, liftGlass.p)) }] : []),
+      ...(across ? [{ to: across, ticks: Math.max(1, reachTicks(liftGlass?.p ?? h.p, across.p), turnTicks), ...(about ? { about } : {}) }] : []),
       ...(upFirst ? [{ to: upFirst, ticks: Math.max(1, reachTicks(h.p, upFirst.p)) }] : []),
       ...(overMoney ? [{ to: overMoney, ticks: Math.max(1, reachTicks(upFirst ? upFirst.p : h.p, overMoney.p)) }] : []),
       { to: down, ticks: Math.max(ticks(0.15), reachTicks(from, down.p), across ? 0 : turnTicks), ...(about && !across ? { about } : {}) },

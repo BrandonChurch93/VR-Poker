@@ -633,6 +633,8 @@ export const realTablePort = (): TablePort => {
     // the table's let-go takes a named place (the lead's B1908, 2), where the table in this tree says so
     ...((table as unknown as { LET_GO_TAKES_PLACE?: boolean }).LET_GO_TAKES_PLACE === true ? { letGoTakesPlace: true } : {}),
     ...(typeof tableFreePlaceNear === "function" ? { freePlace: (world: Readonly<World>, id: string, at: [number, number]) => tableFreePlaceNear(world.things as World["things"], id, at) } : {}),
+    boughtGlassPlace: (world, id, near, reaches) =>
+      table.boughtGlassPlace(world.things.list, id, near, reaches, table.headsOf(world.men)),
     rowOfFan: (world) => {
       const held = heldFan(world);
       if (held.length === 0) return null;

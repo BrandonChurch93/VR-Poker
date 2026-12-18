@@ -2049,6 +2049,64 @@ const isUnderAHead = (heads: HeadsSaid | undefined, x: number, z: number, r: num
   }
   return near && headTopOnLeg(heads, x, TABLE.feltY + tall, z, x, UNDER_HEAD.topM, z, tall, r, UNDER_HEAD.stepM) !== -Infinity;
 };
+// B11650. A bought glass may have no clear felt in the player's reach. The padded rim
+// is a last resort, and only where the WHOLE base fits on it, not straddling the step.
+const boughtGlass = (t: Thing): boolean =>
+  t.kind === "glass" && t.owner === "You" && typeof t.data.bought === "string" && !t.data.tip &&
+  qTurn(qUnit(t.q), [0, 1, 0])[1] > 0.99999;
+
+const glassSpace = (t: Thing, at: Flat, q: Quat, blockers: readonly Blocker[], heads?: HeadsSaid): boolean => {
+  const upright = ghostAt(t, at, q);
+  const r = Math.max(radiusOf(t), reachOf(upright));
+  const d = hyp2(...at);
+  if (!onFelt(...at, r) && !(d - r >= TABLE.feltRadius && d + r <= TABLE.radius)) return false;
+  if (isUnderAHead(heads, at[0], at[1], r, halfOf(t))) return false;
+  return leastGapTo(footprintOf(upright), at, r, blockers, LANDING.clearM) >= LANDING.clearM;
+};
+
+/** Read-only. Try the clear felt nearest the request that the grip can actually reach, then
+ * the rail in increasing angular distance. The hand travels with the glass, not after it. */
+export const boughtGlassPlace = (list: readonly Thing[], id: string, near: Flat,
+  reaches: (centre: Vec3, overY: number) => boolean, heads?: HeadsSaid): { centre: Vec3; overY: number } | null => {
+  const t = list.find(g => g.id === id);
+  if (!t || !boughtGlass(t) || t.heldBy === null || !near.every(Number.isFinite)) return null;
+  const q = qLying(yawOf(t.q));
+  const from: Flat = [t.p[0], t.p[2]];
+  const tall = halfOf(t);
+  const r = radiusOf(t);
+  const blocked = blockersOf(list, false, new Set([id]));
+  const along = list.filter(g => g.id !== id && hasKind(g.kind) && standsYet(g)).map(g => ({
+    at: [g.p[0], g.p[2]] as Flat, top: g.p[1] + halfOf(g), reach: reachOf(g),
+  }));
+  const way = (at: Flat): { centre: Vec3; overY: number } | null => {
+    if (!glassSpace(t, at, q, blocked, heads) || passesAMan(from, at, r)) return null;
+    const centre: Vec3 = [at[0], groundAt(...at).y + tall, at[1]];
+    let overY = Math.max(t.p[1], centre[1] + LET_GO.standClearM);
+    for (const g of along) {
+      if (g.top + tall + LET_GO.standClearM <= overY) continue;
+      if (farFromLeg(g.at, from, at) < r + g.reach + LET_GO.standClearM)
+        overY = g.top + tall + LET_GO.standClearM;
+    }
+    if (heads && (headTopOnLeg(heads, from[0], t.p[1], from[1], from[0], overY, from[1], tall, r, LET_GO.sampleM) !== -Infinity ||
+        headTopOnLeg(heads, from[0], overY, from[1], at[0], overY, at[1], tall, r, LET_GO.sampleM) !== -Infinity)) return null;
+    return reaches(centre, overY) ? { centre, overY } : null;
+  };
+  const here = way(near);
+  if (here) return here;
+  const felt = freeGridPlaceNear(list, t, q, near, Infinity, (x, z) => way([x, z]) !== null);
+  if (felt) return way(felt);
+  const mid = (TABLE.feltRadius + TABLE.radius) / 2;
+  if (mid + r > TABLE.radius) return null;
+  const a = Math.atan2(near[0], near[1]);
+  const n = Math.ceil(Math.PI * mid / LET_GO.gridM);
+  for (let k = 0; k < n * 2; k++) {
+    const b = a + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * Math.PI / n;
+    const candidate = way([mid * Math.sin(b), mid * Math.cos(b)]);
+    if (candidate) return candidate;
+  }
+  return null;
+};
+
 /** The glass let go: upright on that tick, down to the felt under the hand, and on from there, on the felt, to the nearest free place if that one is not free. */
 const glassDown = (things: ThingsSlice, t: Thing, heads?: HeadsSaid): void => {
   t.data.tip = false;
@@ -2147,7 +2205,7 @@ const goHomeUnlet = (things: ThingsSlice, t: Thing, why: string | null, home: Ho
  * A hand lets one of the five things go (queries.ts, release): false when `t` is none of them, and the caller
  * drops it as before. `home` is where it belongs (queries.ts, homeOf).
  */
-export const letGo = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, home: Home, clock: ClockNumbers = clockNumbers(), heads?: HeadsSaid): boolean => {
+export const letGo = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, home: Home, clock: ClockNumbers = clockNumbers(), heads?: HeadsSaid, fromHand = false): boolean => {
   if (!isLetGoThing(t)) return false;
   // A GLASS THROWN ON PURPOSE FLIES (the lead's B8064, Dec 15, 2026: "keep glass gentle set-down but supersede
   // B3359 for a deliberate fast throw, so a thrown drink can hit a man, splash, break"). Let go by a hand whose
@@ -2156,6 +2214,20 @@ export const letGo = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, home: Hom
   // it is stood on the felt as before. A hand the source lost lets go with no speed (index.ts), so a glass in
   // it is stood down.
   if (t.kind === "glass" && hyp3(v[0], v[1], v[2]) >= GLASS_THROW.mps) return false;
+  // Check again at finger-open: a moving stack or a head can invalidate the plan.
+  // Never snap a flying, tipped or tracking-lost glass to this surface.
+  if (fromHand && boughtGlass(t) && hyp3(...v) < 0.02 && hyp3(...w) < 0.1) {
+    const at: Flat = [t.p[0], t.p[2]];
+    const above = t.p[1] - halfOf(t) - groundAt(...at).y;
+    const q = qLying(yawOf(t.q));
+    if (above >= -1e-6 && above <= 0.0025 &&
+        glassSpace(t, at, q, blockersOf(things.list, false, new Set([t.id])), heads)) {
+      forget(t);
+      delete t.data.letGoRule;
+      layAt(things, t, ...at, q);
+      return true;
+    }
+  }
   t.data.letGo = true;
   t.data.letGoTries = 0;
   if ("letGoRule" in t.data) delete t.data.letGoRule;

@@ -937,7 +937,7 @@ export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 
   if (!t || t.heldBy === null) return;
   if (layRankingHome(things, t, sv)) return;
   // The roll, the keys, the two cards of words and the player's own glass (the lead's B1295, 3): letgo.ts.
-  if (letGo(things, t, sv, sw, homeOf(things, t), undefined, heads)) return;
+  if (letGo(things, t, sv, sw, homeOf(things, t), undefined, heads, releaseTick !== undefined)) return;
   if (letFallToFreePlace(things, t, sv, heads)) return;
   if (letFallClearOfStacks(things, t, sv, heads)) return;
   layOnWhatLies(things, t);
