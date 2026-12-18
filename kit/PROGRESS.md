@@ -57,6 +57,7 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 772, Dec 18, 2026, 7:22 AM MT. Decision needed: None. Attached directly from VR-Poker-grabT/out/work/lead/Status772/latest: Working Looks 2185 Vince warns about the pot, 2186 Sal after the blast, 2187 Four hearts and a replacement, 2188 Should have folded (four 1280x720 JPEGs), plus VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4, 195431966 bytes. SHA256 6a5c812fd63a9c20ffe8df7b218890ac8843c6cb028af922823f146a20087644. First whole-hand preview, not a final render, a phase gate, a phone check or review stop 3.
 - Status 771, Dec 18, 2026, 7:06 AM MT. Decision needed: None. Five files delivered from VR-Poker-play/out/work/lead/Status771/latest. Working Looks 2181 Choosing a glass in stereo (1240354 bytes), 2182 Lifting the glass after tracking returns (1308118), 1120x630 PNG, emulator; 2183 Sal reacts at showdown (1040023), 2184 Ten bucks buys you five cards (1027673), 1280x720 PNG, preview frames 4694 and 4934. Table Test 43 Sal and the extinguisher, 1535846 bytes, 45 frames, 1.5 s, H264/AAC 1280x720. Whole-hand assembly not yet verified.
 - Status 770, Dec 18, 2026, 6:54 AM MT. Decision needed: None. Five files delivered directly from VR-Poker-play/out/work/lead/Status770/latest: Working Looks 2177 Taking the ten beside the glass (1024x576), 2178 Four tens with both drinks upright, 2179 Showing the five cards, 2180 The next ante after Donnie wins (640x360). Private browser, JPEGs. Latest finished clip Table Test 43 Sal and the extinguisher (1280x720, H264/AAC, 45 frames, 1.5 s), not OP5.
 
@@ -1024,13 +1025,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 18, 2026, 7:09 AM MT
+- Tick: Dec 18, 2026, 7:24 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 282 h 40 min (open); phase 4 282 h 40 min (open); phase 5 282 h 40 min (open); phase 6 57 h 55 min (open); phase 7 57 h 55 min (open).
-- Last status: Dec 18, 2026, 7:06 AM MT, 3 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 282 h 55 min (open); phase 4 282 h 55 min (open); phase 5 282 h 55 min (open); phase 6 58 h 10 min (open); phase 7 58 h 10 min (open).
+- Last status: Dec 18, 2026, 7:22 AM MT, 2 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -3985,6 +3986,12 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B11579 to B11581. Allow a small independent faces-cache invalidation only where a spent transient manifest failure is recovered on a persisted pageshow. No new network request on that event, and no retry of permanent failures. Coordinate the offset cash grip and sleeve trial. At 7:06:30 AM MT authorize one d060351cc9f1b18bed2a3295330d914bf34a5738 coordinator only, endpoint proof 5009 then 0, 8,016,000 samples of shipped audio, mix checks, mux and previewcheck. No paid calls, no second full render, no freeze. Await exact bytes and receipts before transfer.
 - B11582/83. Dec 18, 7:08 AM MT. Rechecked the 633-action SHA256 8fdb00e068f663d00d58145cd6a8ae1c99cb694b8bcd3898ceefc08fbb83b24c. Unmodified d806427f3 with added private test: 49.344 s, sole assertion failure first drink movement world 11519, not the later tip at 11520. The intentional Space knock is raw 9277. Fix must pass the same test without hitting the money, resetting a pending wager, adding a knock, delaying a $40 raise or $20 call or altering the $280 outcome. R4 transfer d9bf0bb6e8fbf4d5cf015395b9242378141647cb546a580bc2e081de39ad2391. Supplied exact files, not a public branch, after a sparse archive lacked an object; packs.ts at 7b2ad5e50 unchanged across the join.
 
+- B11584 to B11587. Dec 18, 7:08 to 7:22 AM MT. The wager is a replay of an actual sequence of 633 mouse and keyboard inputs; use the exact fixture, not a pointer timed to a repair. Test just the departure from a straight way when it would push, first above the final grasp then down. Do not increase the reach, relax the knock rule, turn off contact or buy more time. Keep the trial and its regression on lead/b11586-arc, separate from T. No release on a correct pot alone.
+- B11588 to B11591. Private optional trunkDrawn contract: present and predicted room-space round-ended segments, with the old collision path when no usable signal exists. Private optional TableLayout.knock shares nearM and minSpeed with the real and fake tables rather than a second set of constants. MEASURED two selected table checks, twelve excluded, and one gathered-wager run passed, B11591. Type run with no verdict text to repeat. A3c holds by 11537, but does not solve sleeve contact; retain as an experiment. Check a real leaned arm, not the shoulder at rest alone.
+- B11592 to B11595. MEASURED the completed d060351cc9f1b18bed2a3295330d914bf34a5738 hand: checked.log, probe.json, packets.txt, take.json, clip.json and loudness.log beside Status772. 5010 H264 frames at 30/s, 167 seconds, AAC stereo 48000 Hz, captions on, 44 lines, lighter, peanut and extinguisher, 340 sounds with none skipped; -18.91 LUFS, -1.19 dBTP. Six checks passed, phone NOT MEASURED is not a green exit. Preserve the bytes without rerendering. No new paid calls. T stops had 64 passed plus two missing-fixture failures, both selected reruns green with identical-tree audio restored. T money 42 passed and two cheek/side mismatches; lateorder loaded no assertions on ENOSPC, not a pass. Test the existing contact against the blade and hair regions rather than rewriting gameplay to cut a cheek.
+- B11596/97. Check the cloth against the stood drinks, the grip's slip after the hold and the subsequent carry. Require 560 mm two segments with at most 80 mm lean, 25 degrees sideways and 75 degrees overall. MEASURED native baseline archive SHA256 1f8c68a380e62b9de0454765600d59afab881a0c96d377e7fe3e95fa21b5071c; spill 11520, bottle 11522, guarded stop before the call, not a successful replay. Keep the exact sequence for the candidate. STATED by shop at 7:24: TURN1 alone still has an 8.2 mm little-knuckle overlap on the carry; C2 over the obstacle after the bound may fix that. Inspect before accepting.
+- B11598. B11197 payment test carried to T with unchanged blob bce6b2a0a6088737fa33e960e31fce7e9ada3dee: right and left, early, late, off and short. Check correct event, contact tick, buzz, absence of a fictitious haircut and retained purchase. No gameplay change. Correction on the held tests: the on-disk JSON at 7:24 shows one selected pass for seed 2, four for seed 3, not all cases for either.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -4113,6 +4120,7 @@ none
 
 ## Open items
 
+- Dec 18, 7:24 AM MT. OP5 assembly verified, not a current frozen build. Physical phone playback UNKNOWN. At the gathered wager the upright glass is insufficient: check the cloth, little finger, arm length and wrist angles on every tick, and the slide of a gripped stack. Check the carry after the arm limit is applied, as well as the approach. Retest both hands with the clippers and require positive actual grey-side cuts as a separate control. Continue seat loss with obstruction, transient face failure, wordless playback, Sal's pay hand, trunk, ball, chair and floor. No site change, headset measurement, spending, review or Look lock.
 - Dec 18, 7:08 AM MT. Validate OP5 final stream, shipped sound and synchronization. Compare exact mouse replay, reach and sleeve, no advance of the wager timer, full seat recovery with an obstructed return, chair and roll contact, interrupted lines and the real faces loader. Do not use the browser workaround W then H as evidence of a physical headset. Public wrapper denies immersive XR; no second public domain authorized. Quality paused, stop 3 not reached.
 - Dec 18, 6:54 AM MT. Finish the combined cash, early speech and persisted-page private candidate with loader, held speech, hand and shop regressions. No claim of a complete visit from the brisk route: 658.323 and 811.845 mm vs 560 mm. The slower leaning player's first release ran out six ticks before its pickup. Check A3 on the frozen fixtures, glass near a roll when tracking cuts, shoulder and sleeve, chair/floor and roll present at Sal. Receive both last packet sets and verify OP5 before assembly. No new public host or credits, no quality work, no freeze.
 
@@ -4606,6 +4614,7 @@ none
 
 ## Running jobs
 
+- Dec 18, 7:24 AM MT. Local 18151, B11569, 960 s per suite, held 2 and 3 have results; 1987, wordless and wiring to check. B11598 81483 started 7:23:46, face, late order and clip controls, serial 260 s expected per group, limit 520 s per group. B11591 type run inconclusive, retry separately. Operator's OP5 assembly finished, no fresh render. Native replay timed out after the raise, not a completed hand. Check 5 GiB floor before a heavy local job: 383 MiB disk free, 29 MiB in shm. Keep unique work, old receipts, supplied originals and rollback assets safe.
 - Dec 18, 7:08 AM MT. Lead 18151 since 7:01:34 AM MT: gathered wager baseline negative control, serial speech stops, cash, held lines, wordless playback and page wiring, per-suite bound 960 s. Separate one-fixture control 47241 finished as expected. Render workers' packet jobs finished. Operator has one 15 min expected, 30 min limited join; remote gather-base guarded at 960 s from 7:05:54. About 400 MiB free on lead: no local render; retain verified packets, unique outputs and rollback. Narrow inactive clean trees only after saving sparse definitions and tips.
 - Dec 18, 6:55 AM MT. 90262 finished exit 0 (last suite 378.84 s), 48481 queued since 6:52:35 and ran from 6:54:24 to 6:54:42 AM MT, 13/13 in 3.21 s and typecheck exit 0. Private joins next. OP5 [266,300) and [300,334) on other hosts. Lead free 673 MiB after opening the new sparse private tree. No lead render below 5 GB. No second capture.
 
@@ -5043,6 +5052,7 @@ none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branc
 
 ## Running agents
 
+- Dec 18, 7:24 AM MT. MEASURED seven running, reports within 20 min. Limits AM MT: table_builder_twenty 8:11 ball, chair, floor and trunk reader; talk_builder 8:26 stops and loads; shop_wire_builder 8:29 transient cache; seat_input_tester 8:30 obstructed return; men_builder 8:38 roll, payment and trunk writer; shop_builder 8:43 carry, controls; whole_game_joiner 8:54 lean and sleeve. hand_preview_operator and wager_browser_tester now idle; keep the masters and native trace. No new browser replay until a viable grip and carry.
 - Dec 18, 7:07 AM MT. MEASURED nine running by path. 20 min reports; limits AM MT: table_builder_twenty B11537/71 8:11, talk_builder B11543/53 8:26, hand_preview_operator B11581 8:28, shop_wire_builder B11555/79/83 8:29, seat_input_tester B11544/66 8:30, men_builder B11547/71 8:38, shop_builder B11564/74/80 8:43, whole_game_joiner B11574/80 8:54, wager_browser_tester B11578 9:01. No more frames from whole_hand_renderer or hand_preview_east.
 - Dec 18, 6:55 AM MT. MEASURED ten running, checked by path. Limits AM MT, 20 min heartbeats: whole_game_joiner B11549 7:38, table_builder_twenty B11537 8:11, hand_preview_east B11542 8:12, talk_builder B11543/53 8:26, hand_preview_operator B11541 8:28, shop_wire_builder B11545/55 8:29, seat_input_tester B11544 8:30, men_builder B11547 8:38, whole_hand_renderer B11554/57 8:40 and shop_builder B11548/52/56 8:43.
 
@@ -7338,6 +7348,7 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 18, 7:24 AM MT. Fetched e7bc977407d4d5fde663de5649c5cc3d3e353a68 again. Main: journal and clock for Status 772 only. No game, screenshots, audio, footage, node_modules or trial assets sent to main. Public S unchanged.
 - Dec 18, 7:08 AM MT. Fetched 32a8d3ff3c09d33961466a7d947a9f4057e3010c and verified the approved tree. Status 771: main journal and clock only. No new site or change to paid audio. Private d806427f3 retained.
 - Dec 18, 6:55 AM MT. Fetched and verified c777bcfc58cae0d9b5d7eb92ca8e5868fd285f77. Status 770: main journal and clock only. No gameplay pushed to main. Private branches lead/b11500-speech 2764eace5, lead/b11539-start f1d2684c7 and pickups 17e9fb9cb retained. Public S unchanged.
 
@@ -7773,6 +7784,7 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Session log
 
+- Dec 18, 2026, 7:22:46.796 AM MT. Status 772, 16m46.418s after 771. Five attachments, no new decision. Same morning run as 771, no further held items. Next 7:32:46.796 to 7:52:46.796 AM MT. MEASURED after compaction: read progress and the kit, ticked the clock; out/verify772.DkJMyuXD: 14 configured names, 15 SHA256s and all 16 blobs match 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. No touches to approved originals. Continue gameplay with the supplied Tripo heads only, direct to Brandon.
 - Dec 18, 2026, 7:06:00.378 AM MT. Status 771 delivered 11m56.472s after 770. First morning recap 721 to 770, not suppressed. Next 7:16:00.378 to 7:36:00.378 AM MT. Re-read rules, progress, shared files, addenda and phase requirements. Approved copy check repeated from out/verify771.z7spc18q: 14 names, 15 SHA256s, 16 blobs match 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. No old models, no quality work, no new paid call. Live S unchanged.
 - Dec 18, 2026, 6:54:03.906 AM MT. Status 770, 10m12.725s after 769, delivered in chat with four stills and Table Test 43. Notification suppressed within quiet hours, held 721 through 770. Next 7:04:03.906 to 7:24:03.906 AM MT. First morning notice rolls up everything held, no suppression, then clear the held line. Rechecked 14 configured names, 15 SHA256s and all 16 blobs from the out copy against approved tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Fetched, read progress, rules, shared files, addenda and phase requirements. Keep building; no manager.
 
