@@ -1003,3 +1003,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 6:56 PM MT. MEASURED: lead's private b29c85af28 has the same src tree (fdc4781b97c2) as my OP1; nothing of it pushed. OP1 tsc exit 0 on a clean tree; 5 files 36 tests passed.
   Prompt census on that source, seeds 4, 96, 1987, 2, 3, "call" and "bet": 0 prompts over a busy roll, 1 over change (seed 4 call t22236, key kept, answered +62 ticks), 0 keys lost, counts off 0. Night lengths equal 5550eed4ac's on the 9 nights that ended there.
+
+- 7:11 PM MT. MEASURED, census on the private change-call source, 50 keyed nights (seeds 4, 96, 1987, 2, 3, 5-8, 11-21 both ways, 22-31 "call"): 1 prompt over a busy roll, 2 over change only, 0 over other money.
+  The one over a roll is seed 12 "bet" hand 5 t23079: the B is not answered (stands to t24100); same on 5550eed4ac. Pressed every 20 ticks it is kept at t23139 and paid at t23234 as an all-in raise of 3. Traces sent to the lead (mails 2309-2311). The lead holds the fix; no source or test touched here.
