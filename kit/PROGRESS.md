@@ -19,7 +19,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Extensions: 0
 - Shared rules: `kit/shared/` copied from `studio-workflow` at commit `f3d58b2` (f3d58b2b2908e0f5203ea423ada4687ccb104ec0, Nov 28, 2026) by the Builder on Dec 1, 2026, 9:07 PM MT. MEASURED: all six files are byte for byte the planner's copy; the studio repo has no `anchors/` folder.
 - Review page: none. Not part of this plan (`kit/01-BRIEF.md`, Not in this project).
-- Live address: https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg Dec 18, 2026. T6 644929cbe96ecd6b8b929d7ec8f2700765a5bd3d on the same public app 12013ac6-3b27-4b2f-b869-8afb649a39be. B11742. MEASURED dist 127 files, 146553031 bytes, largest 8305064, all hashes matched T6-play.sha256. At 12:19 PM MT the signed-out browser tester reports HTTP 200 through the verification screen. Its entry and pack manifest hashes agree exactly with the local files. The signed-out hand, not just the load, still to be checked. No new address. S kept at VR-Poker/out/lead-dist-S-at-11742.
+- Live address: https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg Dec 18, 2026. T6 644929cbe96ecd6b8b929d7ec8f2700765a5bd3d on the same public app 12013ac6-3b27-4b2f-b869-8afb649a39be. B11742. MEASURED dist 127 files, 146553031 bytes, largest 8305064, all hashes matched T6-play.sha256. At 12:19 PM MT the signed-out browser tester reports HTTP 200 through the verification screen. Its entry and pack manifest hashes agree exactly with the local files. B11757: verified the signed-out hand through showdown and night two on the same document. Embedded immersive XR unavailable. No new address. S kept at VR-Poker/out/lead-dist-S-at-11742.
 - Previous public build: Dec 18, 2026, Build S d2868bde9da7818b30e2f2391c62cbfb393ae331 on the same public app 12013ac6-3b27-4b2f-b869-8afb649a39be, with R retained separately. MEASURED B11404 127 files, 146518042 bytes, site f3781492338f96cc38256f2a575c679ce3ebe9ced415f329461e06f341ad3f2f. B11413 guest receipt opening.json at 2:58 AM MT: the initial verification screen cleared, assets/index-9_cu65Un.js HTTP 200, 1063232 bytes, body SHA256 feb4475f045fc055ca0ece75aa1e52ab2e7741aaac335737258daecbe65877ab matches dist. Trusted Sit down; live t12 to 21 then 38 to 45. The containing page denies xr-spatial-tracking. Not proof of physical Quest play. B11413 signed-out desktop mouse and keyboard, stepped live after t45: one card traded, $200 to Sal, second five and Leave, fresh night without reload. Sound reached both channels in a separate visit; testing failed loads and audio restart. No new URL.
 - Prior live address: https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg Dec 18, 2026, 12:12 AM MT. Build R 49c8cd6d98eb50cc9563817c3215aa4ab52eb505 uploaded to existing app 12013ac6-3b27-4b2f-b869-8afb649a39be. MEASURED receipt: 127 files including assets/index-BOgzxIRN.js. Staged 146506139 bytes, site 525f18325a5db85210045940867b8fbe31a98cf02efd974ba46267200e86dda5. B11322 MEASURED third.ndjson on fresh Chromium: after the wrapper's 403 and visible verification, HTTP 200 for the game's JS with R SHA256 346f3796b48bb1f623e44a32b0ceeca323bb9ece0a03df6875537804fbeb4b35. Trusted Sit down led to a live manual seat, seed 2374254806, ticks 12 to 19, Donnie E1.01, player $200, pot $0. The frame does not grant XR. B11338 Dec 18, by 12:32 AM MT: separate signed-out R desktop guest seed 2596572785 pressed through a full manual hand on a stepped clock, exchanged one, called, showed, Donnie took $160, next ante paid then Leave and Sit down on seed 1131235137 without reload. 33/33 observed totals $800. Not a real-time benchmark. P rollback in original out/lead-dist-P-at-11135. No second address or change of visibility. Physical Quest UNKNOWN. B11347: guest stereo signal measured after Sit, not a hearing check.
 - Prior live address: https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg Dec 17, 2026, Build P (5550eed4ac82b788fb36a75f84f7a4b894d713ec), existing public app. MEASURED dist equals the B11135 player, 127 files, 146498936 bytes, package b54d9f4e5e54f6d37dae0b316e9eaa1ecbd44d73463b809c358b29a32dca1f14. B11139 signed-out Chrome receipt, 6:50 PM MT: same app 12013ac6-3b27-4b2f-b869-8afb649a39be, index-DU1Ciyk1.js, trusted Credits, Escape, Tab and Enter into manual play, t76, $200, no failure, secure but xr-spatial-tracking false. Further public testing in progress. Physical Quest UNKNOWN. No second address. O rollback preserved at out/lead-dist-O-at-710 in the original workspace.
@@ -57,6 +57,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 ```
 
 ## Latest pictures
+
+- Status 798, Dec 18, 2026, 12:25:26.516 PM MT. Decision needed: None. Attached VR Poker - Working Look 2285 Public lobby, 2286 Donnie greets the guest, 2287 Choosing the glass, 2288 Second glass on the felt. Public T6, signed out, 1280x720 JPGs, 183459 / 228853 / 235765 / 231704 bytes in grabT/out/work/lead/Status798. Also the existing VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (167 s H.264/AAC, 195431966 bytes, Status772/latest), not a new render of T6.
 
 - Status 797, Dec 18, 2026, 12:14:34.423 PM MT. Decision needed: None. Attached VR Poker - Working Look 2281 Choosing the ten dollar glass and 2282 Picking up the new glass, 1024x576 JPG, 218935 / 217193 bytes; 2283 Payout leaves the hand and 2284 Cash moving past the drink, 1280x720 PNG, 1738685 / 1535757 bytes. Kept in grabT/out/work/lead/Status797. Not a claim that these are pictures taken on the public site. Attached VR Poker - Preview 01 - One Whole Hand - 1280x720, earlier H.264/AAC preview 167 s, 195431966 bytes in Status772/latest.
 
@@ -1071,13 +1073,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 18, 2026, 12:20 PM MT
+- Tick: Dec 18, 2026, 12:33 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 287 h 51 min (open); phase 4 287 h 51 min (open); phase 5 287 h 51 min (open); phase 6 63 h 06 min (open); phase 7 63 h 06 min (open).
-- Last status: Dec 18, 2026, 12:14 PM MT, 6 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 288 h 04 min (open); phase 4 288 h 04 min (open); phase 5 288 h 04 min (open); phase 6 63 h 19 min (open); phase 7 63 h 19 min (open).
+- Last status: Dec 18, 2026, 12:25 PM MT, 8 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -4169,6 +4171,11 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B11742. Updated only the existing public Play app from S to T6, keeping S. Content verified against all 127 entries Dec 18 at 12:19 PM MT. Entry assets/index-DHRxQgIw.js SHA256 3c5b5c8a8564566b6a4c5629cbd752b95826f10e6a811b6a3c82d007fe820b97 and packs/manifest.json d0be4ef4c21c283228f27996bcbabb16a3e3581705e38dd3d5ffa083f6bed821. First visit encountered verification; tester reports those two matching hashes after normal browser verification. Await its records. No permanent standalone site.
 - B11743. Supplied the test helpers and docs as verified deltas for the shop and whole-game workers. Local files in grabT/out/work/lead/B11743, use T6-pipe-23683-docs.tgz, not the empty first archive. Use only the matching commit for distribution checks.
 - B11744. Received TIE-L and HELD-INTERP on T6 as separate scratch proposals. Test a laid row and five held cards through the same tie, shuffle and redeal. Keep the pot and keys and compare the timing without moving the game clock. Stock, bounded gather, held-card travel and the visible carry are separate checks. Not joined.
+- B11745 to B11748. Preserve exact 644929cbe controls for the partitioned run. Supply missing T6 fixtures only in separate test roots; track helper, mouth, grip and head-trim inputs separately from src and tests. A fixture-only failure is not a product verdict or a pass. Split seat 11 into 59 + 1 + 1 to keep browser tests apart.
+- B11749 to B11751. Test a gather limited by the existing interval before shuffle with and without interpolation from the true held pose. B11751/stock has tests only and trial also has the changes to cards.ts and table/index.ts. Measured only that these two source files differ. Survey probe SHA256 957b34175c75ca0bf6922c443c80609d0d2ffc4c5d61b02cdd732c3c2dda230b; check the drawn card separately from the world card. Do not reset timers or update traces to hide a jump.
+- B11752 to B11755b. Use the matching side files in B11752 and B11754. Send the three browser tests from 15/22 to the wager worker, not to the lead or a disk-constrained worker. Use T6-sound-nine.tgz and T6-look-two-verified.tgz only. Finish the shop batch before testing the combined pickup change. Preserve the seat visit and reserve its high-space sandbox to 2:25 PM MT.
+- B11756 to B11756b. Supplied exact T6 alignment and words-heard blobs cddec572 and 0b184893 in T6-headtrim-pair-verified.tgz, checked after extraction. Ignore failed or empty archives. Keep 07/20 non-rendering. On conflicting night timing pins compare seed and decoded inputs, then find the change, no blind pin updates.
+- B11757. Checked live137 in grabT/out/work/lead/Status799, SHA256 f509bd2d01aa053f95b93b094976abcbb7734bed4857bc6f619dee7ffc68e43c. MEASURED in browser record: 196 trusted events (187 control events), 51/51 distinct downloaded scripts and manifest matched local bytes. Seed 1881443593, one $10 glass, $10 ante and first call, kept all five. A short push refused at 9527; $20 call at 9823. King high; Donnie won $130 at 10928 with a pair. Hand two, $150 left and $30 in, total $790 after the purchase. Help, lobby, same document, new night seed 929831801: $200 of $800. Stepped time is not a frame-rate test. Both pages returned 200; aggregate logs also include verification and request errors, not all attributable. Both deny spatial tracking. Do not report a physical Quest pass.
 
 ## Calls by the manager
 
@@ -4297,6 +4304,8 @@ none
 none
 
 ## Open items
+
+- Dec 18, 12:33 PM MT. T6 public guest trace now checked through hand 2 and a new night. Headset hardware UNKNOWN, spatial tracking denied on the embedded page. In the separate local emulator verify controller and joint-input reentry independently. Pending: cards gathered from the real held pose on ties, laid turns, interrupted set-down, stray repeat contacts, old and current top-up event streams, and full fixture coverage. The film hand record references different built.ts and sleeve.ts hashes; do not edit stored hashes to pass a test.
 
 - Dec 18, 12:20 PM MT. Verify T6 live hand and new guest, stereo recovery, and reconcile the full test partition with its missing fixtures. Check tied-keys gather before shuffle, continuous return of held cards, time of top-up bets, offline cough interruption, delivery and cancel when reaching past a second drink. No new purchases. Physical Quest and a separate XR address unverified.
 
@@ -4833,6 +4842,8 @@ none
 
 ## Running jobs
 
+- Dec 18, 12:33 PM MT. One lead test worker, queued under lead-tests-b11598.lock. 21 finished with heap error: 658 passed, 8 failed and 670 declared tests in 61 files, not a pass. 71120 22safe started Dec 18 12:23:26, 8 min expected, limit 12:39:26; no render on this machine. 38655 cancellation control (90 s expected), 50376 offline audio and sampler (8 min), 58562 stock vs trial and 51673 motion survey (each leg up to 300 s), from acquisition of lock. B11739 and B11751 in grabT/out/work/lead. Unfinished files go in smaller groups; no skipped red tests.
+
 - Dec 18, 12:20 PM MT. 51813 still running 21 (limit 12:23:54); shell 522 stopped to suppress an unsafe 22 after it, child 551/569 continues; recover uncovered files in smaller groups. 38655 queued for comparison, 90 s expected. 71120 queued for 22safe (58 files), expected 8 min from lock. 50376 offline sound plus sampler queued, expected 8 min from lock. One worker under lead-tests-b11598.lock, B11739 and B11741. No drawing on lead.
 
 - Dec 18, 12:08 PM MT. 51813 running from 12:07:54: private T6, 61-file unit shard 21, then 22 without 22a; one worker under lock, expected 8 min each, record in grabT/out/work/lead/B11739. Isolated event clock comparison next, 90 s per leg. 48197 pack verified, 23712 archive import failed on missing object, recovered via individual verified blobs, no full checkout.
@@ -5315,6 +5326,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 18, 12:32 PM MT. Ten running, reports every 20 min. PM MT limits and assignments: seat 2:25 (01/11 split and stereo tracking), hand preview 1:55 (02/15 non-browser, replay), men 2:01 (03/13, Donnie), whole-game 1:50 (04/14, ties and Sal), table20 2:01 (05/19, moving contacts), talk 2:00 (06/18, offline cough), table21 2:01 (07/20, sweep), shop wire 2:01 (08/16, release and cards), wager browser 2:19 (09, non-sound 17, browser 15/22a/22b, joined shaders), shop 2:01 (10/12, interrupted pickup and Vince). Nothing on the old men, no payments, no worker pushes to main.
 
 - Dec 18, 12:20 PM MT. All ten confirmed running, 20 min reports, same limits as 12:04. Wager is in the signed-out public T6 guest, preview also owns both 22 draws. Whole-game has returned the two tied-keys proposals and is comparing the other cards. Talk has returned offline A+B material, shop has returned the E-release and interrupted pickup trials. Not landed on that evidence.
 
@@ -7655,6 +7668,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 18, 12:33 PM MT. Fetched main cec446427eb62a2e5af05887803110a482ae9365 (Status 797); journal fast-forward check up to date. Status 798 records the public T6 round and current checks; clock and progress only. Work on lead/b11586-arc stays separate until Look lock.
+
 - Dec 18, 12:20 PM MT. Fetched main 99cacbddd5dbc14dc74323cc900a9c0624147449 (Status 796), up to date. Status 797 journal and clock only. T6 is on the same public app; gameplay work stays on the private integration line until Look lock.
 
 - Dec 18, 12:04 PM MT. Fetched and checked main 76daf07e8beb59bbe411c12687bd9dcca2e3d0b0, Status 795. Status 796 journal and clock only. Private gameplay kept off main until Look lock.
@@ -8133,6 +8148,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 18, 2026, 12:25:26.516 PM MT. Status 798 delivered, 10m52.093s after 797, next window 12:35:26.516 to 12:55:26.516 PM MT. No held notices. Post-compaction Dec 18 12:32 PM: reread project, addenda, shared and phase materials, rechecked the copy verify797.iTh1Jr2F (14 keys, all 15 SHA-256 entries and all 16 Git blobs in tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798), clock tick and active processes. Scores remain unknown; quality 0/36 h, 18 held back. Offline T6 ledger SHA256 8d34d6f9376e64ccf448e17f4a6ff58234d7269398cf2d975af9e770638846fc: 501 V4 entries 16909 credits and 341 effects 8498; all 842 running totals agree, 25407 of 25000; prior unused-take calculation 117 / 4162 credits. No purchase.
 
 - Dec 18, 2026, 12:14:34.423 PM MT. Status 797, 11m33.147s after 796; next window 12:24:34.423 to 12:44:34.423 PM MT. No held notices. Copy verify797.iTh1Jr2F rechecked 14 keys, 15/15 SHA256 and 16/16 Git blobs in 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Unscored project and lowest unit. Quality 0 h used, 36 left, 18 reserved. Ledger 8d34d6f9376e64ccf448e17f4a6ff58234d7269398cf2d975af9e770638846fc unchanged: 25407 of 25000, 407 over. No new call.
 
