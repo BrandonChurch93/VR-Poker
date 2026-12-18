@@ -2064,10 +2064,11 @@ const glassSpace = (t: Thing, at: Flat, q: Quat, blockers: readonly Blocker[], h
   return leastGapTo(footprintOf(upright), at, r, blockers, LANDING.clearM) >= LANDING.clearM;
 };
 
-/** Read-only. Try the clear felt nearest the request that the grip can actually reach, then
- * the rail in increasing angular distance. The hand travels with the glass, not after it. */
+/** Read-only. The mouse hand tries reachable felt first. Once the grip is gone,
+ * prefer the shorter clear path to either support, with ties going to felt. */
 export const boughtGlassPlace = (list: readonly Thing[], id: string, near: Flat,
-  reaches: (centre: Vec3, overY: number) => boolean, heads?: HeadsSaid): { centre: Vec3; overY: number } | null => {
+  reaches: (centre: Vec3, overY: number) => boolean, heads?: HeadsSaid,
+  preference: "felt-first" | "nearest" = "felt-first"): { centre: Vec3; overY: number } | null => {
   const t = list.find(g => g.id === id);
   if (!t || !boughtGlass(t) || t.heldBy === null || !near.every(Number.isFinite)) return null;
   const q = qLying(yawOf(t.q));
@@ -2093,26 +2094,49 @@ export const boughtGlassPlace = (list: readonly Thing[], id: string, near: Flat,
   };
   const here = way(near);
   if (here) return here;
-  const felt = freeGridPlaceNear(list, t, q, near, Infinity, (x, z) => way([x, z]) !== null);
-  if (felt) return way(felt);
   const mid = (TABLE.feltRadius + TABLE.radius) / 2;
-  if (mid + r > TABLE.radius) return null;
+  const felt = freeGridPlaceNear(list, t, q, near, Infinity, (x, z) => way([x, z]) !== null);
+  const onCloth = felt && way(felt);
+  if (mid + r > TABLE.radius || (onCloth && preference === "felt-first")) return onCloth;
+  const distance = (at: Flat) => hyp2(near[0] - at[0], near[1] - at[1]);
+  const limit = felt ? distance(felt) : Infinity;
+  // The closest point on the circle is along the radius under the hand.
+  // Each pair after it is farther away; do not scan the far side for a tie.
+  if (limit <= Math.abs(mid - hyp2(...near))) return onCloth;
   const a = Math.atan2(near[0], near[1]);
   const n = Math.ceil(Math.PI * mid / LET_GO.gridM);
   for (let k = 0; k < n * 2; k++) {
     const b = a + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * Math.PI / n;
-    const candidate = way([mid * Math.sin(b), mid * Math.cos(b)]);
+    const at: Flat = [mid * Math.sin(b), mid * Math.cos(b)];
+    if (distance(at) >= limit) break;
+    const candidate = way(at);
     if (candidate) return candidate;
   }
-  return null;
+  return onCloth;
 };
 
-/** The glass let go: upright on that tick, down to the felt under the hand, and on from there, on the felt, to the nearest free place if that one is not free. */
+/** A slow release, including loss of tracking. For an upright bought glass
+ * choose the landing BEFORE lowering it: the ordinary slide avoids things
+ * standing up, but would run the base through money or the house card. */
 const glassDown = (things: ThingsSlice, t: Thing, heads?: HeadsSaid): void => {
+  const list = things.list;
+  const clear = boughtGlass(t)
+    ? boughtGlassPlace(list, t.id, [t.p[0], t.p[2]], () => true, heads, "nearest")
+    : null;
   t.data.tip = false;
   const up = qLying(yawOf(t.q));
   t.q = up;
-  const list = things.list;
+  if (clear) {
+    const { centre: [x, y, z], overY } = clear;
+    const pts: Pt[] = [];
+    if (x !== t.p[0] || z !== t.p[2]) {
+      if (overY > t.p[1]) pts.push([t.p[0], overY, t.p[2], 0]);
+      pts.push([x, overY, z, 0]);
+    }
+    pts.push([x, y, z, 0]);
+    startGoWay(things, t, pts, up);
+    return;
+  }
   const st = standingOf(list, t);
   const r = reachOf(t);
   // A place under a man's drawn head (the lead's B3132, (c), Dec 7, 2026): the leg down onto it would carry the
@@ -2610,6 +2634,14 @@ export const stepLetGoRest = (things: ThingsSlice, homeOf: (things: ThingsSlice,
     const back = t.data.letGoBack === true;
     const hisMove = pastHisLine && !refused && !back;
     const tries = Number(t.data.letGoTries ?? 0);
+    // liesFree is deliberately felt-only. A bought glass fully supported on
+    // the rim must not start a second trip after its first few ticks at rest.
+    if (t.data.on === "rail" && boughtGlass(t) &&
+        Math.abs(t.p[1] - halfOf(t) - TABLE.feltY - TABLE.railRise) < 1e-6 &&
+        glassSpace(t, [t.p[0], t.p[2]], t.q, blockersOf(all, false, new Set([t.id])), heads)) {
+      forget(t);
+      continue;
+    }
     if (atHome || hisMove || tries >= LET_GO.tries || (!refused && !back && liesFree(things.list, t))) { forget(t); continue; }
     const tipsUp = kindOf(t.kind).tips && t.data.tip === true;
     const rested = Number(t.data.letGoRest ?? 0);
