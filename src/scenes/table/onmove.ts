@@ -1088,6 +1088,94 @@ const heldBackOf = (list: readonly Thing[], t: Thing, move: Readonly<HandMove>, 
   }
   return null;
 };
+// A dealer can let the pot go beside a bought drink, too close for its first
+// rising steps to clear the rim. Take the whole push around the same shoulder:
+// the pieces keep their relative places, height, turn and order even between
+// ticks. Only a complete, simultaneous release with room before landing.
+// Decide at release in the simulation. Looking at a moving glass or at
+// siblings again in the drawing can take the bend off in a single tick.
+export const stampPotShoulder = (world: World, tick: number): void => {
+  const list = world.things.list;
+  if (!list.some(g => g.kind === "glass" && g.data.bought)) return;
+  for (const lead of list) {
+    if (lead.kind !== "stack" || lead.data.mvKind !== "pot" || lead.data.mvNth !== 0 || lead.data.mvShoulderAt !== undefined) continue;
+    const on = stepsOnMove(list, lead);
+    if (!on || on.steps.letGo !== tick) continue;
+    planShoulder(world, on.move, tick);
+  }
+};
+const planShoulder = (world: World, move: HandMove, tick: number): void => {
+  const list = world.things.list, leaves = tick;
+  const pieces = list.filter(t => t.kind === "stack" && t.data.mvKind === "pot" && t.data.mvSeat === move.seat && t.data.mvFirst === move.first);
+  if (pieces.length !== move.of) return;
+  for (const g of list) {
+    if (!g || g.kind !== "glass" || !g.data.bought || tipped(g)) continue;
+    const standing = g.where === "table" && g.heldBy === null && !g.data.path;
+    let shift = 0, along: 0 | 2 = 0, away = 0, forward = 0;
+    for (const t of pieces) {
+      if (t.heldBy !== null || t.where === "away") return;
+      const on = withNamedTouch(world, t, stepsOnMove(list, t), tick);
+      if (!on || on.move.cutAt !== null || on.steps.letGo !== leaves || on.steps.arriveBy !== undefined || on.steps.touch > leaves) return;
+      const hz = config.clock.tickHz;
+      if (landingTickOf(on.move, on.steps, hz) - leaves < 8) return;
+      const from = placeOnMove(on.move, on.steps, leaves, hz).p, to = on.move.to;
+      const len = whole2(from, to), own = reachOf(t);
+      if (!len || whole2(from, g.p) > own + reachOf(g) + 3 * STEPS.goFirstStepM) continue;
+      const first = whole2(from, placeOnMove(on.move, on.steps, leaves + 1, hz).p);
+      const yaw = fin(t.data.fromYaw, 0), turn = turnOnWay(fin(t.data.toYaw, 0) - yaw, 0);
+      if (!underOnWay(from, to, len, yaw, turn, g, own, kindOf(t.kind).size, g.p[1] + halfOf(g) + halfOf(t) + OVER.clearM, first, Infinity)) continue;
+      const x = to[0] - from[0], z = to[2] - from[2];
+      // Size the detour where the piece crosses the glass, not at the hand:
+      // the piece can approach the rim obliquely during the rise.
+      const side = Math.abs(x) >= Math.abs(z)
+        ? g.p[2] - from[2] - z * ((g.p[0] - from[0]) / x)
+        : g.p[0] - from[0] - x * ((g.p[2] - from[2]) / z);
+      const need = own + reachOf(g) + OVER.sideM - Math.abs(side);
+      if (need <= shift) continue;
+      shift = need;
+      along = Math.abs(x) >= Math.abs(z) ? 0 : 2;
+      forward = Math.sign(along === 0 ? x : z);
+      away = side < 0 ? 1 : -1;
+    }
+    if (!shift) continue;
+    for (const t of pieces) {
+      t.data.mvShoulderAt = tick;
+      t.data.mvShoulderGlass = g.id;
+      if (standing) {
+        t.data.mvShoulderAxis = forward * (along === 0 ? 1 : 2);
+        t.data.mvShoulderM = away * shift;
+        t.data.mvShoulderX = g.p[0];
+        t.data.mvShoulderY = g.p[1];
+        t.data.mvShoulderZ = g.p[2];
+      }
+    }
+    if (standing) return;
+  }
+};
+// Preserve the release rim for the ordinary rise and side correction as
+// well: losing the rise alone mid-flight can add 40 mm in one tick.
+const releaseRim = (list: readonly Thing[], t: Thing): readonly Thing[] => {
+  const d = t.data, id = d.mvShoulderGlass;
+  if (typeof id !== "string") return list;
+  const g = list.find(a => a.id === id);
+  if (typeof d.mvShoulderX !== "number") return g && g.where === "table" ? list.filter(a => a !== g) : list;
+  const p: Vec3 = [d.mvShoulderX, Number(d.mvShoulderY), Number(d.mvShoulderZ)];
+  if (g && g.kind === "glass" && g.where === "table" && g.heldBy === null && !g.data.path && !tipped(g) && g.p.every((v,i) => v === p[i])) return list;
+  const rim: Thing = { ...t, id, kind: "glass", where: "table", heldBy: null, p, q: [0,0,0,1], data: {} };
+  return g ? list.map(a => a === g ? rim : a) : [...list, rim];
+};
+const potShoulder = (t: Thing, leaves: number, tick: number, p: Vec3): void => {
+  const n = tick - leaves;
+  if (n <= 0 || n >= 8 || t.data.mvShoulderAt !== leaves || !t.data.mvShoulderM) return;
+  const axis = Number(t.data.mvShoulderAxis), shift = Number(t.data.mvShoulderM);
+  const along = Math.abs(axis) === 1 ? 0 : 2;
+  // Shorten the first stride to allow for both the shoulder and an
+  // individual piece's sideOfTall. Restore the stride before returning
+  // sideways, so the trailing corner does not clip the far rim.
+  const by = Math.min(Math.abs(shift), n * STEPS.stepMostM * .4, (8 - n) * STEPS.stepMostM * .3);
+  p[along] -= Math.sign(axis) * Math.min(by / 2, (8 - n) * STEPS.stepMostM / 20);
+  p[along === 0 ? 2 : 0] += Math.sign(shift) * by;
+};
 /** More than 0 while `changeLandsAt` reads the drawing ahead for the tick a stack lies. */
 let planning = 0;
 const onMoveOwn = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<string, DrawnOnMove | null>, bare = false): DrawnOnMove | null => {
@@ -1172,7 +1260,8 @@ const onMoveOwn = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<st
     // A stack that slides late rises by its own steps (`slideRiseOf`): none of them is over STEPS.goFirstStepM.
     const slide = late && !isCard && leaves >= steps.touch ? slideRiseOf(t, move, steps, leaves, lands, tickHz, firstMost) : null;
     // A PIECE OF MONEY THAT MUST RISE ON ITS FIRST STEP ALONE GOES THAT STEP SHORTER ACROSS (`heldBackOf`).
-    const back = !isCard && !late && move.cutAt === null && leaves >= steps.touch && turnBy !== null ? heldBackOf(list, t, move, steps, leaves, lands, tickHz, start, first, across, turnBy, world, tick) : null;
+    const obstacles = !late && t.data.mvShoulderAt === leaves ? releaseRim(list, t) : list;
+    const back = !isCard && !late && move.cutAt === null && leaves >= steps.touch && turnBy !== null ? heldBackOf(obstacles, t, move, steps, leaves, lands, tickHz, start, first, across, turnBy, world, tick) : null;
     if (back) {
       const lag = Math.max(0, back.lagM - (tick - leaves - 1) * HELD_BACK.catchUpM);
       if (lag > 0 && across > 0) {
@@ -1180,16 +1269,18 @@ const onMoveOwn = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<st
         at.p[2] -= ((first[2] - start[2]) / across) * lag;
       }
     }
-    at.p[1] = overWhatStands(list, t, start, move.to, at.p, false, 0, back ? back.firstM : across, firstMost, turnBy, lands - tick, !late, world, tick, slide, back ? back.riseM : Infinity);
+    at.p[1] = overWhatStands(obstacles, t, start, move.to, at.p, false, 0, back ? back.firstM : across, firstMost, turnBy, lands - tick, !late, world, tick, slide, back ? back.riseM : Infinity);
     // A piece of money gives way to the side of what it cannot go over (`sideOfTall`); not one that slides late (its step is its longest as it is).
     if (!isCard && !late && whole2(start, move.to) > 0) {
-      const by = sideOfTall(list, t, start, move.to, at.p, yawOnWay, kindOf(t.kind).size);
+      const by = sideOfTall(obstacles, t, start, move.to, at.p, yawOnWay, kindOf(t.kind).size);
       if (by !== 0) {
         const len = whole2(start, move.to);
         at.p[0] += (-(move.to[2] - start[2]) / len) * by;
         at.p[2] += ((move.to[0] - start[0]) / len) * by;
       }
     }
+    if (move.kind === "pot" && t.kind === "stack" && !late && leaves >= steps.touch)
+      potShoulder(t, leaves, tick, at.p);
   }
   // A piece of money a hand has, or that goes on, is drawn over the cards that lie under it (`overLyingCards`),
   // from the tick it has moved from where it lay.

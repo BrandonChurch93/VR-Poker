@@ -53,6 +53,7 @@ import { soundMoneyLanded } from "./moneydrop";
 import { endTopUpWaysWithAction } from "./topupways";
 import { endChangeWaysWithHand, endRollWaysWithHand, handOffHeldRolls, holdRollWaysWhileQueued, revertOwnBreaksWithNoHand } from "./rollways";
 import { forgetSteps, stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
+import { stampPotShoulder } from "./onmove";
 
 export * from "./layout";
 export * from "./kinds";
@@ -878,6 +879,7 @@ export const system: System = {
     // Settled debris waits for a safe gap, never holding up the next hand.
     stepBroken(world, inputs?.head, safeTick, clock, inputs?.headsetField ? undefined : inputs?.desktopFovYDegrees);
     bringBackStrays(things, safeTick, clock, "floor");
+    stampPotShoulder(world, safeTick + 1);
   },
 
   async build(stage: Stage, ctx: Ctx) {
