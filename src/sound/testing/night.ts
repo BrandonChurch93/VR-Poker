@@ -7,7 +7,7 @@ import { SOUND } from "../book";
 import { sounding } from "../log";
 import type { Manifest, Piece } from "../manifest";
 import { radioAt, radioGapSeconds } from "../radio";
-import { createSoundSystem } from "../system";
+import { createSoundSystem, noteWordCut } from "../system";
 import { fakeFile, fakeSite } from "./fake-audio";
 
 export const ctxOf = (seed: number): Ctx => ({ config, random: createRandom(seed), clock: clockNumbers(config) });
@@ -17,7 +17,7 @@ export interface NightOptions {
   /** Called after every tick was stepped: where a live test draws its frame. */
   afterTick?(world: World, tick: number): void;
   /** Lines to say: at this tick, this man, this line, for so many ticks; cut at `cut` when given. */
-  lines?: { tick: number; speaker: SpokenLine["speaker"]; lineId: string; ticks: number; cut?: number }[];
+  lines?: { tick: number; speaker: SpokenLine["speaker"]; lineId: string; ticks: number; cut?: number; atWord?: boolean }[];
   /** Leaves out the made-up table sounds. */
   quietTable?: boolean;
 }
@@ -49,7 +49,11 @@ export const stepNight = (seed: number, mode: Mode, ticks: number, options: Nigh
         world.talk.started.push(line);
         world.talk.speaking = [...world.talk.speaking.filter((s) => s.speaker !== l.speaker), line];
       }
-      if (l.cut === tick) for (const s of world.talk.speaking) if (s.lineId === l.lineId) s.cutTick = tick;
+      if (l.cut === tick) for (const s of world.talk.speaking) if (s.lineId === l.lineId) {
+        s.cutTick = tick;
+        // `atWord`: the cut is the talk's own at the end of a word, told to the sound as the talk tells it.
+        if (l.atWord) noteWordCut(world, s.speaker, s.lineId);
+      }
     }
     // The table, as the game and the things would call it.
     if (!options.quietTable) {

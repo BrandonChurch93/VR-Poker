@@ -49,6 +49,9 @@ interface Voice {
   moves: string | null;
   /** The ticks a line runs behind the night: it was held and started at its own first sample. 0 for every other voice. */
   behindTicks: number;
+  /** On the audio clock: when the voice was started, and the place in its file (seconds) it was started at. */
+  startedAt: number;
+  into: number;
   /** B8650: the gain of its own that stands a plain sound further down under a voice, and by how many dB; null and 0 for every other row. */
   under: GainLike | null;
   furtherDb: number;
@@ -123,7 +126,7 @@ export interface PlayerStats {
 
 export interface PlayerDeps {
   audio: AudioLike;
-  loader: Pick<Loader, "buffer" | "pieces" | "want" | "release" | "fileState"> & Partial<Pick<Loader, "demand">>;
+  loader: Pick<Loader, "buffer" | "pieces" | "want" | "release" | "fileState"> & Partial<Pick<Loader, "demand" | "lineTiming">>;
   config: ShowcaseConfig;
   clock: ClockNumbers;
   /**
@@ -291,6 +294,28 @@ export const laterLinesOfRow = (momentId: string, lineId: string): string[] => {
       ? m.entries.slice(at + 1)
       : m.entries.filter((e) => e.id !== lineId && (answers(e) || (m.play === "who" && e.speaker !== mine?.speaker)));
   return later.map((e) => e.id);
+};
+
+/**
+ * THE REST OF THE WORD A VOICE IS SAYING, IN TICKS (the lead's B11204). `place`: where the voice is in its line,
+ * in ticks from the line's start. The word is the file's own, by the list's checked times, read as the talk reads
+ * them where it cuts a line (src/talk/captions.ts, endOfWordTick): in a word, the ticks to the first tick on which
+ * it has ended (the tick before, where the next word would have begun by then); between two words, before the
+ * first, after the last: 0. Also 0 where the list has no times that passed for the line, or the row is not
+ * played at the file's own rate: the voice is then ended on the stop row's tick, as a voice that was not held.
+ */
+export const restOfWord = (timing: { passed: boolean; words: readonly { start: number; end: number }[] } | undefined, place: number, rate: number, tickHz: number): number => {
+  if (!timing || timing.passed !== true || !timing.words.length || rate !== 1) return 0;
+  const ticks = (seconds: number) => Math.round(seconds * tickHz * 1e6) / 1e6;
+  const words = timing.words;
+  for (let i = 0; i < words.length; i++) {
+    if (place <= ticks(words[i].start)) return 0;
+    const ends = ticks(words[i].end);
+    if (place >= ends) continue;
+    const next = i + 1 < words.length ? ticks(words[i + 1].start) : Infinity;
+    return Math.max(0, (Math.ceil(ends) > next ? Math.floor(ends) : Math.ceil(ends)) - place);
+  }
+  return 0;
 };
 
 export const createPlayer = ({ audio, loader, config, clock, guard = true, tableAtLoad = true }: PlayerDeps) => {
@@ -497,6 +522,12 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
   const waiting = new Map<string, SoundEvent>();
   /** A held row that waits for more than its file: the night's tick it may start on (see `play`, the tail). */
   const notBefore = new Map<string, number>();
+  /**
+   * By key: a held line's voice whose stop row at a word's end has come, and the time ON THE AUDIO CLOCK its level
+   * begins to fall (see `handle`). The fall itself is already written on the voice's own gain and its source is
+   * told its end, so neither waits for a later update of the page; this is kept for the same man's next line.
+   */
+  const stopLater = new Map<string, { v: Voice; at: number; fade: number; written: object }>();
   /** The rows of the talk whose later lines have been asked for: the row, and the night's tick of the last asking. */
   const rowAsked = new Map<string, number>();
   /**
@@ -564,6 +595,20 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
 
   const end = (v: Voice, fadeSeconds: number) => {
     const now = audio.currentTime;
+    // A voice whose start is still to come on the audio clock (`begin`, a start put off to a held word's end) has
+    // sounded nothing: it is taken back whole, with no fade, and never sounds.
+    if (v.startedAt > now + 1e-9) {
+      set(v.gain.gain, 0);
+      try {
+        v.source.stop(now);
+      } catch {
+        // It had ended already.
+      }
+      v.endsAt = now;
+      if (v.row.key !== null && keyed.get(v.row.key) === v) keyed.delete(v.row.key);
+      loose.add(v);
+      return;
+    }
     ramp(v.gain.gain, 0, fadeSeconds);
     try {
       v.source.stop(now + fadeSeconds);
@@ -571,6 +616,46 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
       // It had ended already.
     }
     v.endsAt = now + fadeSeconds;
+    if (v.row.key !== null && keyed.get(v.row.key) === v) keyed.delete(v.row.key);
+    loose.add(v);
+  };
+  /**
+   * Ends a voice from `at` on the audio clock, a time still to come: its level stands until then and falls over
+   * the fade, and its source ends with the fall. All of it is written now, on the sound's own clock, so it comes
+   * about at that place in the file whether or not the page is updated in between (a long frame, a page that
+   * stands still), and no sooner where the audio clock itself stands (a suspended context). The voice keeps its
+   * key until then (`letGo`). A later `ramp` or `end` of the same voice takes this back (it cancels what is
+   * written from its own moment on, and a source's last `stop` is the one that holds).
+   */
+  const endAt = (v: Voice, fadeSeconds: number, at: number, again = false) => {
+    const p = v.gain.gain;
+    const from = standing(p, at);
+    // An earlier fall written ahead for this voice (a second marked row, an earlier end) is taken back first.
+    if (again) p.cancelScheduledValues(at);
+    p.setValueAtTime(from, at);
+    if (fadeSeconds > 0) p.linearRampToValueAtTime(0, at + fadeSeconds);
+    else p.setValueAtTime(0, at);
+    const written = { from, to: 0, start: at, end: at + Math.max(0, fadeSeconds) };
+    lines.set(p, written);
+    try {
+      v.source.stop(at + fadeSeconds);
+    } catch {
+      // It had ended already.
+    }
+    v.endsAt = at + fadeSeconds;
+    return written;
+  };
+  /**
+   * A voice whose fall was written ahead (`endAt`) and has begun: it gives up its key, as `end` does. Where
+   * something else has written the voice's level since (a gain row for its key: `ramp` takes the fall back), the
+   * voice is ended here and now instead, as it was before the fall was written ahead.
+   */
+  const letGo = (s: { v: Voice; fade: number; written: object }) => {
+    const v = s.v;
+    if (lines.get(v.gain.gain) !== s.written) {
+      end(v, s.fade);
+      return;
+    }
     if (v.row.key !== null && keyed.get(v.row.key) === v) keyed.delete(v.row.key);
     loose.add(v);
   };
@@ -591,7 +676,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
    * caption and every row stay on the night's ticks, and a stop row or the same man's next line ends the voice
    * on the night's tick. A line whose decode lands after the night is past its file's end is not started, as before.
    */
-  const begin = (row: SoundEvent, lateTicks: number, fromFirstSample = false): boolean => {
+  const begin = (row: SoundEvent, lateTicks: number, fromFirstSample = false, notBeforeAudio?: number): boolean => {
     const found = pieceOf(row);
     if (found === "unknown") {
       counts.unknown++;
@@ -678,18 +763,33 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
       }
       endsAt = now + (buffer.duration - into) / Math.max(row.rate, 1e-6);
     }
+    // A START PUT OFF ON THE AUDIO CLOCK (the lead's B11240, the playback layer alone). The same man's held line
+    // before this one is to end at a word's end that the SOUND has not come to yet, though this line's tick has
+    // come (the audio clock stood, or runs a part of a tick behind the night). The line is started now, for that
+    // moment on the audio clock: the held voice says its word out, and this one starts as its level begins to
+    // fall, whenever the sound's clock gets there. Nothing of the night waits on it. Only a line from its own
+    // first sample is put off (no fade in to move); any other starts now as before.
+    const before0 = row.key !== null ? keyed.get(row.key) : undefined;
+    const cut0 = row.key !== null ? stopLater.get(row.key) : undefined;
+    const putOff = notBeforeAudio !== undefined && !row.loop && into === 0 && before0 !== undefined && cut0 !== undefined && cut0.v === before0 && (notBeforeAudio - now) * clock.tickHz > 1e-6;
+    const startAt = putOff ? notBeforeAudio : now;
+    if (putOff) endsAt = startAt + buffer.duration / Math.max(row.rate, 1e-6);
     // A sound that starts inside its file comes in over a short fade, so that it does not start on a step.
     // A loop comes in over no less than the least fade (the lead's B3593 (2)): three of the shop's five loop files
     // are over -40 dBFS at the sample a loop starts on, and their rows ask for no rise. A longer rise in a row
     // stands as written; a row that is no loop is as before.
     const fade = row.loop ? Math.max(row.fadeTicks / clock.tickHz, TUNING.stopFadeSeconds) : row.fadeTicks > 0 ? row.fadeTicks / clock.tickHz : into > 0 ? TUNING.stopFadeSeconds : 0;
     ramp(gain.gain, row.gain * level, fade);
-    source.start(now, offset);
-    const voice: Voice = { row, source, gain, panner, nodes, level, bus, endsAt, moves: row.source !== null && (row.source.startsWith("thing:") || row.source.startsWith("hand:")) ? row.source : null, behindTicks: fromFirstSample && !row.loop ? lateTicks : 0, under, furtherDb };
+    source.start(startAt, offset);
+    const voice: Voice = { row, source, gain, panner, nodes, level, bus, endsAt, moves: row.source !== null && (row.source.startsWith("thing:") || row.source.startsWith("hand:")) ? row.source : null, behindTicks: fromFirstSample && !row.loop ? lateTicks + (putOff ? Math.ceil((startAt - now) * clock.tickHz - 1e-6) : 0) : 0, startedAt: startAt, into: offset, under, furtherDb };
     if (row.key !== null) {
       const before = keyed.get(row.key);
-      // A key names one playing sound: what sounded under it ends as the new one starts.
-      if (before) end(before, TUNING.stopFadeSeconds);
+      // A key names one playing sound: what sounded under it ends as the new one starts. Where the new one's
+      // start is put off to the held voice's own fall, that fall is written already: the voice gives up its key.
+      if (before && putOff && cut0) {
+        stopLater.delete(row.key);
+        letGo(cut0);
+      } else if (before) end(before, TUNING.stopFadeSeconds);
       keyed.set(row.key, voice);
     } else loose.add(voice);
     counts.started++;
@@ -731,7 +831,22 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     if (row.kind === "line" && row.key !== null && !row.loop) {
       const before = keyed.get(row.key);
       if (before && before.behindTicks > 0 && before.row.kind === "line") {
-        const wait = Math.min(before.behindTicks, Math.ceil((before.endsAt - audio.currentTime) * clock.tickHz - 1e-6));
+        let wait = Math.min(before.behindTicks, Math.ceil((before.endsAt - audio.currentTime) * clock.tickHz - 1e-6));
+        // The held line's cut at a word's end is still to come (`stopLater`, see `handle`): its level begins to
+        // fall at that time on the audio clock, so the next line waits no longer than that, however long after
+        // the stop row its own row comes. Where that time is now or past (the page stood still past it), the
+        // fall has begun by itself: the voice gives up its key and the next line starts beside the ramp alone.
+        // The wait itself is counted in the night's ticks, as every voice's start is. Where the audio clock stands
+        // meanwhile (a suspended context), the next line starts on its tick all the same and ends the held voice
+        // where it stands (`begin`: a key names one playing sound), which takes the written fall back.
+        const cut = stopLater.get(row.key);
+        if (cut && cut.v === before) {
+          wait = Math.min(wait, Math.ceil((cut.at - audio.currentTime) * clock.tickHz - 1e-6));
+          if (wait <= 0) {
+            stopLater.delete(row.key);
+            letGo(cut);
+          }
+        }
         if (wait > 0) {
           waiting.set(row.key, row);
           notBefore.set(row.key, worldTick + wait);
@@ -783,7 +898,69 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
       const v = keyed.get(row.key);
       // The least fade of any stop row is TUNING.stopFadeSeconds (the lead's B3593 (2)(b)): a row that asks for
       // none, or for less, ended its voice on a step. A longer fade in a row stands as written.
-      if (v && v.row.id === row.id) end(v, Math.max(row.fadeTicks / clock.tickHz, TUNING.stopFadeSeconds));
+      if (v && v.row.id === row.id) {
+        const fade = Math.max(row.fadeTicks / clock.tickHz, TUNING.stopFadeSeconds);
+        // A HELD LINE'S CUT AT A WORD'S END (the lead's B11204 and B11221). A line that was held for its file
+        // started at its own first sample and runs behind the night by its hold. A stop row marked `atWord` is
+        // written on the tick the word being said ends BY THE NIGHT'S COUNT; the held voice is not at that place
+        // yet. It is ended at the end of the word IT is saying when the row is read (`restOfWord`, the list's
+        // checked times of the line): at once where it stands between two words, before its first or after its
+        // last, or where the line has no checked times. It is NOT run on to the row's place in its file: another
+        // man's line starts on its own tick, and the held voice would say the rest of its line under him
+        // (MEASURED Dec 17, 2026, seed 1987 by the keys, D4.05 held 30 ticks: "Florida." under Sal's A2.01).
+        //
+        // BY THE SOUND'S OWN CLOCK (B11221). Where the voice stands in its file is read off the audio clock (when
+        // it was started and where), not counted in the night's ticks: after a frame longer than
+        // clock.maxCatchUpTicks the night has dropped ticks and the sound has not, and under a suspended context
+        // the night goes on and the sound does not. And the fall is written on the audio clock at once (`endAt`),
+        // for the moment the word ends in the file; it does not wait for the page to be updated on a later tick.
+        // The voice goes on no further than the stop row's own place in the line (`short`): a voice that stands
+        // at or past that place is ended now, as any voice that was not held. With the night and the sound in
+        // step this is the rule as it was counted in ticks, to the tick.
+        //
+        // Every other stop row (a line stopped at once, a dropped line), and any voice that was not held, is ended
+        // when the row is read, as before; a stop row with no mark that comes while a marked one waits ends the
+        // voice at once (it takes the written fall back).
+        const pending = stopLater.get(row.key);
+        // A voice whose start is still to come (`begin`, put off) is taken back whole by any stop row (`end`).
+        const marked = row.atWord === true && v.row.kind === "line" && v.behindTicks > 0 && v.startedAt <= audio.currentTime + 1e-9;
+        // THE PLACE IN THE FILE THE VOICE IS ENDED AT is the one the rule has always named: where the voice stands
+        // when the row is read on time (the row's place in the line less the hold), and the rest of the word it is
+        // saying there, never more than the hold. `left` is how far the voice REALLY is from that place now, by
+        // the audio clock: nothing or less where the row was read late or the night dropped ticks and the voice
+        // is at or past it (ended now).
+        //
+        // WHERE THE SOUND HAS FALLEN BEHIND THE NIGHT (the audio clock stood for a while as the line was said: a
+        // suspended context) the voice stands BEFORE that place when the row is read, by as long as the clock
+        // stood. Run on to the place above it would say that much more of its line, under whoever speaks next.
+        // There it is ended at the end of the word it is REALLY saying, by its real place: one word at the most,
+        // never past the stop row's own place in the line, at once between two words. "Behind" is a whole tick
+        // or more: the night counts in ticks, and a voice less than a tick off its place (frames do not fall on
+        // ticks) is ended at the place above, to the part of a tick.
+        let left = 0;
+        if (marked) {
+          const timing = loader.lineTiming?.(v.row.id);
+          const onTime = row.tick - v.row.tick - v.behindTicks + v.row.offsetTicks;
+          const place = Math.round((v.into + (audio.currentTime - v.startedAt)) * clock.tickHz * 1e6) / 1e6;
+          // `restOfWord` gives nothing for a rate other than 1: file ticks and clock ticks are the same below.
+          if (place <= onTime - 1 + 1e-6) left = Math.min(onTime + v.behindTicks - place, restOfWord(timing, place, v.row.rate, clock.tickHz));
+          else {
+            const more = Math.min(v.behindTicks, restOfWord(timing, onTime, v.row.rate, clock.tickHz));
+            if (more > 0) left = Math.round((onTime + more - place) * 1e6) / 1e6;
+          }
+        }
+        if (marked && left > 0) {
+          const at = audio.currentTime + left / clock.tickHz;
+          // A second marked row for a voice whose fall is written already: the earlier of the two holds.
+          if (!pending || pending.v !== v || at < pending.at - 1e-9) {
+            const written = endAt(v, fade, at, pending !== undefined && pending.v === v);
+            stopLater.set(row.key, { v, at, fade, written });
+          }
+        } else {
+          stopLater.delete(row.key);
+          end(v, fade);
+        }
+      }
       return;
     }
     const v = keyed.get(row.key);
@@ -829,7 +1006,8 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
   const silence = (after = 0) => {
     for (const v of [...keyed.values(), ...loose]) {
       try {
-        v.source.stop(audio.currentTime + after);
+        // A voice whose start is still to come is stopped before it: it never sounds, under any master.
+        v.source.stop(v.startedAt > audio.currentTime + 1e-9 ? audio.currentTime : audio.currentTime + after);
       } catch {
         // It had ended already.
       }
@@ -840,6 +1018,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     loose.clear();
     waiting.clear();
     notBefore.clear();
+    stopLater.clear();
   };
 
   return {
@@ -881,6 +1060,15 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
       hear(world);
       for (; cursor < world.sound.events.length; cursor++) handle(world.sound.events[cursor], world);
       askRows(world);
+      // A held line's stop at a word's end: its fall was written on the audio clock when its row was read. Once
+      // that time has come the voice gives up its key; let go where the voice ended by itself or gave way.
+      for (const [key, s] of [...stopLater]) {
+        if (keyed.get(key) !== s.v) stopLater.delete(key);
+        else if (s.at <= audio.currentTime + 1e-9) {
+          stopLater.delete(key);
+          letGo(s);
+        }
+      }
       for (const [key, row] of [...waiting]) {
         const isOnDemand = key.startsWith(ON_DEMAND_PREFIX);
         // A line that waits for the held line before it (the tail, see `play`) is not started before its tick.
@@ -902,7 +1090,8 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
         }
         // A held line starts at its own first sample (the trial of B3745 (2)); a held loop or piece of music
         // joins the night at the place it has come to, as before.
-        if (begin(row, isOnDemand ? 0 : waitedTicks, !isOnDemand && row.kind === "line")) {
+        const cutBefore = !isOnDemand && row.kind === "line" ? stopLater.get(key) : undefined;
+        if (begin(row, isOnDemand ? 0 : waitedTicks, !isOnDemand && row.kind === "line", cutBefore && keyed.get(key) === cutBefore.v ? cutBefore.at : undefined)) {
           waiting.delete(key);
           notBefore.delete(key);
         } else if (!canCome(row)) {

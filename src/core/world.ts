@@ -814,6 +814,12 @@ export interface SoundEvent {
   fadeTicks: number;
   /** True when the talk started this line silent (notLoaded at start): player passes it over via skip(row) without re-asking (B2264). */
   silent?: boolean;
+  /**
+   * On a spoken line's stop row only: the talk cut the line at the end of the word being said, so the row's tick is
+   * a place in the line. A voice that was held for its file and runs behind the night is ended at that place in
+   * its file (src/sound/player.ts). Absent on every other stop row: those end their voice on the row's tick.
+   */
+  atWord?: true;
 }
 /** world.sound, owned by src/sound. */
 export interface SoundSlice {
@@ -1352,6 +1358,7 @@ export const addSound = (
     offsetTicks: row.offsetTicks ?? 0,
     fadeTicks: row.fadeTicks ?? 0,
     ...(row.silent ? { silent: true } : {}),
+    ...(row.atWord ? { atWord: true } : {}),
   };
   world.sound.events.push(event);
   return event;

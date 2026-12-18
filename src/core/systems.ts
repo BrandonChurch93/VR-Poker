@@ -9,14 +9,14 @@ import { system as sal } from "../scenes/sal";
 import { soundPlaces } from "../scenes/sal/puppet/rest";
 import { showsSystem as tableShows, system as things } from "../scenes/table";
 import { system as vince } from "../scenes/vince";
-import { setPlaces, sound as pageSound, system as sound } from "../sound";
+import { noteWordCut, setPlaces, sound as pageSound, system as sound } from "../sound";
 import { isFaceLineReady } from "../faces/store";
 import { soundingSpanOf } from "../sound/book";
 import { shopSystem, type ShopSystem } from "../shop";
 import { system as ui } from "../ui/system";
 import { madeUpPlayerByName } from "./standins/moves";
 import { activityReader } from "./activity";
-import { sirenDue, sirensOf, talkJoin, type TalkJoin, type TalkJoinOptions, type TalkPicks } from "../talk";
+import { linesSetOff, sirenDue, sirensOf, talkJoin, type TalkJoin, type TalkJoinOptions, type TalkPicks } from "../talk";
 import { config as showcase, type ShowcaseConfig } from "./config";
 import type { System } from "./world";
 
@@ -52,9 +52,14 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
   });
   // One unified flag (voice file AND face file both in), read by both talk and sound player (B2250 (3)).
   pageSound.setExtraLineReady(isFaceLineReady);
+  // The page's sound asks for the first line of a play that is set off before the talk says it (B11161). The
+  // reader finds each world's own talk by the world, so one handing-in serves every night; the sound imports no talk.
+  pageSound.setLinesSetOff(linesSetOff);
   const talk = talkJoin({
     lineSeconds: pageSound.lineSeconds,
     lineReady: pageSound.lineReady,
+    // A spoken line cut at the end of its word: the talk names it to the sound on the cut's own tick (nothing of it is kept in the world).
+    wordCut: noteWordCut,
     picks,
     soundingSpan: soundingSpan ?? soundingSpanOf,
     salBald: () => shop.engine().salBald(),

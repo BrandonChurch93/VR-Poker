@@ -71,6 +71,19 @@ const endsOf = (world: World) => {
   return m;
 };
 
+/**
+ * The spoken lines the talk cut at the end of a word ON THIS TICK, by the log they are in: the key and the line.
+ * The talk steps before the sound and tells it here (src/core/systems.ts); `stepTalk` reads it for the stop row it
+ * writes on that tick and empties it. Nothing of it is in the world. Lost, nothing breaks: the stop row is then
+ * written with no mark, as before.
+ */
+const wordCutNotes = new WeakMap<object, { tick: number; key: string; lineId: string }[]>();
+export const noteWordCut = (world: World, speaker: ManName, lineId: string): void => {
+  const notes = wordCutNotes.get(world.sound.events) ?? [];
+  notes.push({ tick: world.tick, key: lineKey(speaker), lineId });
+  wordCutNotes.set(world.sound.events, notes);
+};
+
 /** A gain of the log: six places, as `sounding` writes them. */
 const six = (gain: number) => Math.round(gain * 1e6) / 1e6;
 
@@ -183,13 +196,17 @@ const stepStatic = (world: World, ctx: Ctx, tick: number) => {
 const stepTalk = (world: World, ctx: Ctx, tick: number) => {
   const ends = endsOf(world);
   const cutFade = Math.max(1, Math.round(TUNING.lineCutFadeSeconds * ctx.clock.tickHz));
-  const stop = (key: string, lineId: string) => addSound(world, { id: lineId, kind: "line", action: "stop", key, gain: 0, fadeTicks: cutFade });
+  // `atWord`: the talk named this line as cut at the end of the word being said, on this tick. Every other stop (a
+  // line stopped at once, a line dropped from the talk, a wordless sound, a man's next line) has no mark, as before.
+  const notes = wordCutNotes.get(world.sound.events);
+  const atWord = (key: string, lineId: string) => notes?.some((n) => n.tick === tick && n.key === key && n.lineId === lineId) === true;
+  const stop = (key: string, lineId: string, marked = false) => addSound(world, { id: lineId, kind: "line", action: "stop", key, gain: 0, fadeTicks: cutFade, ...(marked ? { atWord: true as const } : {}) });
   // A line that was cut off, or that is gone well before its own end, stops (src/core/CONTRACT.md, section E).
   // A line that ran to its end gets no row: nothing is left to stop.
   for (const [key, mine] of [...ends]) {
     const still = [...world.talk.speaking, ...world.talk.started].find((l) => lineKey(l.speaker) === key && l.lineId === mine.lineId);
     const cut = still ? still.cutTick !== null && still.cutTick <= tick : tick < mine.endTick - 1;
-    if (cut) stop(key, mine.lineId);
+    if (cut) stop(key, mine.lineId, atWord(key, mine.lineId));
     if (cut || !still || tick >= mine.endTick) ends.delete(key);
   }
   for (const line of world.talk.started) {
@@ -203,6 +220,7 @@ const stepTalk = (world: World, ctx: Ctx, tick: number) => {
     addSound(world, { id: line.lineId, kind: "line", source, at: placeOf(source, world, ctx.config), key, ...(line.notLoaded ? { silent: true } : {}) });
     ends.set(key, { lineId: line.lineId, endTick: line.endTick });
   }
+  if (notes) wordCutNotes.delete(world.sound.events);
 };
 
 /** Which sound a happening of the game makes, at whose place, and how hard (0 to 1) by rule. */

@@ -5,8 +5,9 @@
 //
 // WHAT IS REAL: the night (startNight of src/capture/worldtake.ts, preset night.first, autoplay on, the list read),
 // the loader (src/sound/loader.ts), the player (src/sound/player.ts), the game's list (public/audio/manifest.json)
-// and the page's own two wants each frame (the radio's piece, and a line of world.talk.coming that is fetched and
-// not decoded: src/sound/index.ts, draw), copied here.
+// and the page's own wants each frame, by the page's own helper (src/sound/wants.ts, pageWants: the radio's piece;
+// a line of world.talk.coming that is fetched and not decoded; and, B11161, the first line of a play that is set
+// off and has said nothing yet, on the same condition). Nothing of it is copied here.
 // WHAT IS MADE UP: the clock (one read of the sound's rows a tick, 60 a second; a headset draws 72 to 120 frames a
 // second); the audio (FakeAudio: no sample is made; its clock is set to the night's own time at each read, tick /
 // tickHz, so a voice that has played to its end is let go by the player as on the page, and the time a voice is
@@ -49,10 +50,18 @@ export const decodeTimes = (list) => {
 
 /**
  * One night, one loader and player for each factor. `parts`: { startNight, createLoader, createPlayer, FakeAudio,
- * settle, config, clock, TUNING, radioAt }. Returns one answer for each factor, in the order given.
+ * settle, config, clock, pageWants, linesSetOff }. Returns one answer for each factor, in the order given.
+ * `pageWants` is src/sound/wants.ts's and `linesSetOff` src/talk/system.ts's: both must be given (a night without
+ * them is not the page's night).
  */
 export const heldNight = async (parts, seed, factors) => {
-  const { startNight, createLoader, createPlayer, FakeAudio, settle, config, clock, TUNING, radioAt } = parts;
+  const { startNight, createLoader, createPlayer, FakeAudio, settle, config, clock, pageWants, linesSetOff } = parts;
+  // B11430, a NEGATIVE CONTROL asked for by name and by nothing else: `olderTwoWants: true` runs the same night with
+  // the page's helper and no reader of the plays set off, which is the two wants the page had before B11161 (the
+  // radio's piece; a line of world.talk.coming). It is not the page's night and no row of a test may pass by it.
+  const olderTwoWants = parts.olderTwoWants === true;
+  if (typeof pageWants !== "function") throw new Error("heldNight: parts.pageWants is not given (src/sound/wants.ts)");
+  if (typeof linesSetOff !== "function") throw new Error("heldNight: parts.linesSetOff is not given (src/talk/system.ts)");
   const TICK_MS = 1000 / clock.tickHz;
   const listBytes = readFileSync(join(root, "public/audio/manifest.json"));
   const list = JSON.parse(listBytes.toString("utf8"));
@@ -129,7 +138,6 @@ export const heldNight = async (parts, seed, factors) => {
     rigs.push(rig);
   }
   const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
-  const ahead = Math.round(TUNING.musicAheadSeconds * clock.tickHz);
   const LIMIT = 60 * 60 * 90;
   let t = 0;
   let seen = 0;
@@ -145,9 +153,6 @@ export const heldNight = async (parts, seed, factors) => {
       if (endedAt === null) endedAt = t;
       after++;
     }
-    const now = w.room.radio.pieceId;
-    const queue = w.room.radioQueue;
-    const soon = queue?.order.length ? (queue.endsAt - w.tick <= ahead ? (queue.order[queue.index + 1] ?? null) : null) : radioAt(w.seed, w.tick + ahead, clock, config).pieceId;
     const ev = w.sound.events;
     const fresh = [];
     for (; seen < ev.length; seen++) {
@@ -159,9 +164,8 @@ export const heldNight = async (parts, seed, factors) => {
     for (const line of w.talk.coming ?? []) if (!comingSeen.has(`${line.lineId}@${line.startTick}`)) comingSeen.set(`${line.lineId}@${line.startTick}`, w.tick);
     for (const line of w.talk.started ?? []) moments.set(line.lineId, { momentId: line.momentId, endTick: line.endTick, what: line.what, noticeTicks: comingSeen.has(`${line.lineId}@${line.startTick}`) ? line.startTick - comingSeen.get(`${line.lineId}@${line.startTick}`) : 0 });
     for (const rig of rigs) {
-      // The page's draw (src/sound/index.ts), its two wants, copied.
-      const wanted = [now, soon].filter((id) => id !== null && rig.loader.fileState(id) === "waiting");
-      for (const line of w.talk.coming ?? []) if (rig.loader.fileState(line.lineId) === "fetched") wanted.push(line.lineId);
+      // The page's draw (src/sound/index.ts): its wants, by the page's own helper.
+      const wanted = pageWants(w, { fileState: (id) => rig.loader.fileState(id), clock, config, linesSetOff: olderTwoWants ? null : linesSetOff });
       if (wanted.length) rig.loader.want(wanted);
       for (const e of fresh) {
         if (e.action === "stop") {
@@ -219,7 +223,7 @@ export const heldNight = async (parts, seed, factors) => {
         r.stopAt = s.source.stopped;
       } else r.startedAt = null;
     }
-    return { seed, factor: rig.factor, nightDecodes: rig.made.length, forNothing: rig.made.filter((m) => !m.used).map((m) => m.file.slice(6)), mostMb: rig.mostMb, speakingLetGo: rig.speakingLetGo, mostOutsideMb: rig.mostOutsideMb, mostAliveMb: rig.mostAliveMb, mostMbBeforeTheNight: rig.mostMbBefore, ticks: t, endedAt, loadMs: rig.loadMs, before: rig.before, after: rig.loader.stats(), stats: rig.player.stats(), decodes: rig.decodes, unknownFiles: [...rig.unknownFiles], notMeasured: [...times.notMeasured], rows: rig.rows, lines, held: lines.filter((r) => r.startedAt !== null && r.heldTicks > 0), never: lines.filter((r) => r.startedAt === null), startsNotMatched: rig.starts.filter((s) => !s.used).length };
+    return { seed, factor: rig.factor, wants: olderTwoWants ? "the older two" : "the page's", nightDecodes: rig.made.length, forNothing: rig.made.filter((m) => !m.used).map((m) => m.file.slice(6)), mostMb: rig.mostMb, speakingLetGo: rig.speakingLetGo, mostOutsideMb: rig.mostOutsideMb, mostAliveMb: rig.mostAliveMb, mostMbBeforeTheNight: rig.mostMbBefore, ticks: t, endedAt, loadMs: rig.loadMs, before: rig.before, after: rig.loader.stats(), stats: rig.player.stats(), decodes: rig.decodes, unknownFiles: [...rig.unknownFiles], notMeasured: [...times.notMeasured], rows: rig.rows, lines, held: lines.filter((r) => r.startedAt !== null && r.heldTicks > 0), never: lines.filter((r) => r.startedAt === null), startsNotMatched: rig.starts.filter((s) => !s.used).length };
   });
 };
 
@@ -262,6 +266,7 @@ export const partsUnderTsx = async () => {
   const { FakeAudio, settle } = await imp("src/sound/testing/fake-audio.ts");
   const { config, clockNumbers } = await imp("src/core/config.ts");
   const { TUNING } = await imp("src/sound/tuning.ts");
-  const { radioAt } = await imp("src/sound/radio.ts");
-  return { read, startNight, createLoader, createPlayer, FakeAudio, settle, config, clock: clockNumbers(config), TUNING, radioAt };
+  const { pageWants } = await imp("src/sound/wants.ts");
+  const { linesSetOff } = await imp("src/talk/system.ts");
+  return { read, startNight, createLoader, createPlayer, FakeAudio, settle, config, clock: clockNumbers(config), TUNING, pageWants, linesSetOff };
 };

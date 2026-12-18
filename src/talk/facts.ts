@@ -245,4 +245,10 @@ export interface Said {
    * Left out when all are true. The checker (check.ts) names every entry that carries it.
    */
   needsUntrue?: string[];
+  /**
+   * On a "stop" only, and only where the line is cut at the end of the word being said (the engine's cut for a
+   * line of a higher level): true. Left out on every other row, so every other row is written as before. The sound
+   * reads it to end a voice that runs behind the night at the word's end in its own file. Kept in no saved state.
+   */
+  atWord?: true;
 }

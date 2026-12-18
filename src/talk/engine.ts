@@ -227,6 +227,13 @@ export interface Talk {
   saying(): { lineId: string; speaker: Man; startTick: number; endTick: number; level: number }[];
   /** Earliest possible scheduled voice or trigger, not a prediction of choices or new events. */
   nextLineTick(man?: Man): number | null;
+  /**
+   * The first line of each play that is set off and has said nothing yet (the lead's B11161). Such a play waits
+   * in the queue for its gap, for the floor or for a calm table, and its first line is already planned; until
+   * the tick it is said, nothing else tells of it. Reads the queue, never runs it: draws nothing, asks no
+   * condition, reserves no line. It may name a line that is never said (the play can be dropped).
+   */
+  linesSetOff(): string[];
   /** Vince has seen the player's cards in this hand (B7.m01). The game asks before Vince's next turn. */
   vinceSawCards(): boolean;
   /** Is anything of level 1 or 2 waiting or being said? */
@@ -973,6 +980,15 @@ export const createTalk = (options: TalkOptions): Talk => {
     }
     return Number.isFinite(first) ? Math.max(now, first) : null;
   };
+  const linesSetOff = (): string[] => {
+    const ids: string[] = [];
+    for (const p of queue) {
+      if (p.started) continue;
+      const item = p.items[p.idx];
+      if (item && !item.actOnly && !ids.includes(item.lineId)) ids.push(item.lineId);
+    }
+    return ids;
+  };
   /** Is the start of this play's next entry held back by a siren's quiet? A line of level 3 or 4 that is not D1.m15's own. */
   const quietHolds = (p: Play): boolean => siren !== null && p.level >= 3 && p !== siren.play && p.idx < p.items.length && !p.items[p.idx].actOnly;
 
@@ -1161,7 +1177,7 @@ export const createTalk = (options: TalkOptions): Talk => {
               main.cut = true;
               // A row that started with its loaded voice file stops by the file's own word times; any other by characters.
               main.end = endOfWordTick(main.lineId, main.start, main.end, now, main.fromFile ? wordTimesOf(main.lineId) : null, cfg);
-              out.push({ what: "stop", lineId: main.lineId, speaker: main.speaker, tick: main.end, endTick: main.end, moment: main.play.moment.id, level: main.level, reason: `stopped at the end of the word for a line of level ${head.level} (${head.moment.id})`, cause: main.play.cause, setOffTick: main.play.raised, lands: "", act: "" });
+              out.push({ what: "stop", lineId: main.lineId, speaker: main.speaker, tick: main.end, endTick: main.end, moment: main.play.moment.id, level: main.level, reason: `stopped at the end of the word for a line of level ${head.level} (${head.moment.id})`, cause: main.play.cause, setOffTick: main.play.raised, lands: "", act: "", atWord: true });
               if (queue.includes(main.play)) drop(main.play, "cut by a line of level 1 or 2 and dropped for the night");
             }
             if (now < main.end) return;
@@ -1776,6 +1792,7 @@ export const createTalk = (options: TalkOptions): Talk => {
     },
     saying: () => liveVoices().map((v) => ({ lineId: v.lineId, speaker: v.speaker, startTick: v.start, endTick: v.end, level: v.level })),
     nextLineTick,
+    linesSetOff,
     vinceSawCards: () => vinceSaw,
     busy: () => queue.some((p) => p.level <= 2) || liveVoices().some((v) => v.level <= 2),
     keptKeysPending: () => queue.some(p => p.moment.id === "B12.m05")

@@ -66,6 +66,13 @@ const wordlessGateLineSeconds = (
 
 /** What the sound gives the talk. Both may be left out: every line then lasts its silent length and is ready. */
 export interface TalkJoinOptions {
+  /**
+   * Told on the tick a SPOKEN line is cut at the end of the word being said (the engine's stop row that carries
+   * `atWord`, src/talk/facts.ts; no reason is read): the sound marks that line's stop row, so a voice that runs
+   * behind the night is ended at the word's end in its own file. Never told for a stop at once, a wordless
+   * sound, or a line that had not started.
+   */
+  wordCut?: (world: World, speaker: ManName, lineId: string) => void;
   /** The measured length of a line's voice file in seconds, or undefined for a line with none (the sound's `lineSeconds`). */
   lineSeconds?: (lineId: string) => number | undefined;
   /**
@@ -142,6 +149,12 @@ export const nextLineTick = (world: World, man?: ManName): number | null => {
 // (`soundingSpanOf`, handed in as `soundingSpan`), or until D1.m15 ends if that is later.
 
 /**
+ * The first lines of the plays that are set off and have said nothing yet (B11161): what the sound may decode
+ * before the talk says it. Read from the engine through the join; nothing of it is kept in the world.
+ */
+export const linesSetOff = (world: Readonly<World>): string[] => joins.get(world as World)?.talk()?.talk.linesSetOff() ?? [];
+
+/**
  * A siren is due from this tick on. The talk starts it itself at the first calm table. False, and nothing is
  * done, while a siren is already due or passing, outside a night, or for a world no talk has been started on.
  */
@@ -158,6 +171,9 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
   // Lines asked for since the last step. They are handed to the talk engine inside the system's own step,
   // after the game has stepped the tick, so the talk's clock is never moved from outside the tick order.
   let wanted: string[] = [];
+  // The spoken lines the engine cut at the end of a word and whose cut tick has not come: the line and its cut
+  // tick. Kept here and not in the world: it is told to the sound on the cut's tick and forgotten.
+  let wordCuts: { line: SpokenLine; tick: number }[] = [];
   // THE NIGHT'S FIRST ROW IS READ ONCE MORE ON THE NIGHT'S FIRST STEP (the lead's B2286 (3), road (i)).
   // The game tells the talk of the night's start while the night is made, so the night's first row is started,
   // and its sound asked for, before the first tick is stepped. The page's order is: night made, files in, first
@@ -234,6 +250,7 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
         world.talk.speaking = [];
         world.talk.coming = [];
         world.talk.said = 0;
+        wordCuts = [];
       },
       step(world, _inputs, tick, ctx) {
         const t = world.talk;
@@ -245,7 +262,13 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
         for (const said of talk.takeSaid()) {
           if (said.what === "stop") {
             // A line being said is cut off: it and its caption end on this tick.
-            for (const line of [...t.speaking, ...t.coming]) if (line.speaker === said.speaker && line.cutTick === null && (said.lineId === null || line.lineId === said.lineId)) line.cutTick = said.tick;
+            const atWord = said.atWord === true;
+            for (const line of [...t.speaking, ...t.coming]) {
+              if (line.speaker !== said.speaker || line.cutTick !== null || (said.lineId !== null && line.lineId !== said.lineId)) continue;
+              line.cutTick = said.tick;
+              // Only a spoken line that is being said: a wordless sound has no word to end on, and a line that has not started has no voice.
+              if (atWord && line.what === "line" && t.speaking.includes(line)) wordCuts.push({ line, tick: said.tick });
+            }
             continue;
           }
           if (said.what === "act" || said.lineId === null) continue;
@@ -278,6 +301,11 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
           } else if (line.cutTick === null) still.push(line);
         }
         t.coming = still;
+        // A cut at a word's end whose tick has come is told to the sound (it steps after the talk) and forgotten.
+        if (wordCuts.length > 0) {
+          for (const c of wordCuts) if (c.tick <= tick && c.line.cutTick === c.tick && t.speaking.includes(c.line)) options.wordCut?.(world, c.line.speaker, c.line.lineId);
+          wordCuts = wordCuts.filter((c) => c.tick > tick);
+        }
         t.speaking = t.speaking.filter((line) => (line.cutTick === null || line.cutTick > tick || t.started.includes(line)) && line.endTick > tick);
         if (world.game.view?.nightOver) t.memory = talk.memory();
       },

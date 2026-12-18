@@ -26,9 +26,9 @@ import type { AudioLike } from "./audio-types";
 import { createLoader, MANIFEST_URL, statsLine as lineOf, type Loader, type LoaderDeps, type SoundStart } from "./loader";
 import { lineSecondsFrom, lineTimingFrom, readManifest, type LineTiming, type Manifest } from "./manifest";
 import { checkBands, createPlayer, type Player } from "./player";
-import { radioAt } from "./radio";
 import { createSoundSystem } from "./system";
-import { SOUND_IS_SHIPPED, TUNING } from "./tuning";
+import { SOUND_IS_SHIPPED } from "./tuning";
+import { pageWants, type LinesSetOff } from "./wants";
 
 export { sounding, isSounding, quiet, resound, useBook, forceOfSpeed, gainOfForce, unknownSoundIds, type Sounding } from "./log";
 export { radioAt, radioRound } from "./radio";
@@ -37,11 +37,12 @@ export { bookFromManifest, lineSecondsFrom, lineTimingFrom, readManifest, type L
 export { createLoader, isFirstNightLine, loadRank, statsLine, MANIFEST_URL, type Loader, type SoundStart, type StartState } from "./loader";
 export { createPlayer, bandOf, busOf, checkBands, levelClassOf, liveLevelOf, type Player } from "./player";
 export { SoundListError, gainDbOf, classOf, isBedRow, bedIdsFrom, fallsWithDistance, turnedDownUnderVoice, targetLufsOf, plainDbOf, type LevelAnswer, type LevelClass, type LevelPiece, type MixLevels } from "./levels";
-export { createSoundSystem, lineKey, RADIO_KEY, STATIC_KEY } from "./system";
+export { createSoundSystem, lineKey, noteWordCut, RADIO_KEY, STATIC_KEY } from "./system";
 export { SOUND, BED_IDS, plannedBook, soundingSpanOf, type SoundingSpan } from "./book";
 export { peanutOnHead, PEANUT_ON_HAIR, PEANUT_ON_SCALP, type PeanutOnHead } from "./peanut";
 export { hasHair, peanutsOnMen, stepPeanutsOnMen, PEANUT_ON_MAN, type PeanutOnMan } from "./peanutman";
 export { SOUND_IS_SHIPPED } from "./tuning";
+export { pageWants, type LinesSetOff, type PageWantsDeps } from "./wants";
 
 export class NoSoundError extends Error {
   constructor(readonly start: SoundStart) {
@@ -79,6 +80,8 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
   let list: Manifest | null = null;
   let listing: Promise<Manifest | null> | null = null;
   let extraLineReady: ((lineId: string) => boolean) | null = null;
+  /** The talk's reader of the plays that are set off, handed in where the night is put together (src/core/systems.ts); none until then. */
+  let linesSetOff: LinesSetOff | null = null;
   const lineReady = (lineId: string): boolean => (loader?.lineReady(lineId) ?? true) && (extraLineReady ? extraLineReady(lineId) : true);
 
   /**
@@ -164,15 +167,10 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
   const draw = (world: Readonly<World>, frame: FrameInfo) => {
     // In capture nothing plays (kit/12-SOUND.md, section 8). A capture's frame has a number; a live one has -1.
     if (world.mode === "capture" || frame.frame >= 0 || !player || !loader) return;
-    // The radio's piece is fetched a little before the radio comes to it.
-    const now = world.room.radio.pieceId;
-    // The room's own order says which comes next; where the room keeps none, the seeded round of radio.ts.
-    const ahead = Math.round(TUNING.musicAheadSeconds * clock.tickHz);
-    const queue = world.room.radioQueue;
-    const soon = queue?.order.length ? (queue.endsAt - world.tick <= ahead ? (queue.order[queue.index + 1] ?? null) : null) : radioAt(world.seed, world.tick + ahead, clock, c).pieceId;
-    const wanted = [now, soon].filter((id): id is string => id !== null && loader?.fileState(id) === "waiting");
-    // A line the talk has answered with and that starts on a later tick is decoded before it starts.
-    for (const line of world.talk.coming ?? []) if (loader.fileState(line.lineId) === "fetched") wanted.push(line.lineId);
+    // The page's wants (wants.ts): the radio's pieces, the lines the talk has answered with, and the first lines
+    // of the plays that are set off, where the talk's reader has been handed in (`setLinesSetOff`).
+    const held = loader;
+    const wanted = pageWants(world, { fileState: (id) => held.fileState(id), clock, config: c, linesSetOff });
     if (wanted.length) loader.want(wanted);
     player.sync(world);
   };
@@ -228,6 +226,10 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     /** Registers an extra readiness gate (e.g. face file ready) combined into `lineReady`, read by talk at line start (B2264). */
     setExtraLineReady: (fn: ((lineId: string) => boolean) | null): void => {
       extraLineReady = fn;
+    },
+    /** Hands in the reader of the first lines of the plays that are set off (B11161): the page asks for them as it asks for the lines that are coming. */
+    setLinesSetOff: (fn: LinesSetOff | null): void => {
+      linesSetOff = fn;
     },
     /** The measured length of a line's voice file, from the list; undefined: the line plays silent, timed by its words. */
     lineSeconds: (lineId: string): number | undefined => (loader ? loader.lineSeconds(lineId) : list ? lineSecondsFrom(list)(lineId) : undefined),

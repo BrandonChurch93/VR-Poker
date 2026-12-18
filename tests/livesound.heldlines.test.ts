@@ -41,10 +41,11 @@ import { startNight } from "../src/capture/worldtake";
 import { clockNumbers, config } from "../src/core/config";
 import { createLoader } from "../src/sound/loader";
 import { createPlayer } from "../src/sound/player";
-import { radioAt } from "../src/sound/radio";
 import { FakeAudio, settle } from "../src/sound/testing/fake-audio";
 import { readTheList } from "../src/sound/testing/listread";
 import { TUNING } from "../src/sound/tuning";
+import { pageWants } from "../src/sound/wants";
+import { linesSetOff } from "../src/talk/system";
 
 const clock = clockNumbers(config);
 const FACTORS = [1, 4, 10];
@@ -71,14 +72,14 @@ const notPlayed = (h: { id: string; offsetTicks: number; intoSeconds: number }):
   return over;
 };
 
-type Run = { factor: number; mostMb: number; held: Held[]; never: { id: string }[]; rows: { key: string | null; readAt: number; stop?: boolean; id: string }[] };
+type Run = { factor: number; mostMb: number; held: Held[]; never: { id: string }[]; rows: { key: string | null; readAt: number; stop?: boolean; id: string }[]; wants?: string; stats?: { notLoaded: number; late: number; skipped: unknown[]; lateRows: unknown[]; waitingForFile: number; waitingForLine: number }; after?: { failed: number; failedAsks: number; undecodable: number; missing: number } };
 type Held = { id: string; tick: number; key: string | null; readAt: number; offsetTicks: number; intoSeconds: number; seconds: number | null; when: number; stopAt: number | null; heldTicks: number };
 // One night for each seed, run once and read by both rows.
 const nights = new Map<number, Promise<Run[]>>();
 const nightOf = (seed: number): Promise<Run[]> => {
   let n = nights.get(seed);
   if (!n) {
-    n = heldNight({ startNight, createLoader, createPlayer, FakeAudio, settle, config, clock, TUNING, radioAt }, seed, FACTORS) as Promise<Run[]>;
+    n = heldNight({ startNight, createLoader, createPlayer, FakeAudio, settle, config, clock, pageWants, linesSetOff }, seed, FACTORS) as Promise<Run[]>;
     nights.set(seed, n);
   }
   return n;
@@ -143,6 +144,50 @@ describe("a held line of a night is played from its own first sample (B3745 (2))
           const cut = r.held.map((h) => ({ id: h.id, tick: h.tick, lagTicks: h.heldTicks, ...cutTail(r, h) })).filter((c) => (c.samplesOver ?? 0) > 0);
           const total = cut.reduce((n, c) => n + (c.samplesOver ?? 0), 0);
           expect(total, `${said}: ${cut.length} held lines lose samples over -45 dB at their end to the same man's next line: ${JSON.stringify(cut.slice(0, 3))}`).toBe(0);
+        }
+      },
+      240_000,
+    );
+  }
+});
+
+// B11430 (the lead, Dec 18, 2026, 4:04 AM MT): the night above asks the loader what the page asks (src/sound/wants.ts,
+// pageWants, with the talk's reader of the plays set off), not a copy of it. Two rows say what that rests on.
+describe("the held night asks what the page asks (B11430)", () => {
+  beforeAll(async () => {
+    await readTheList();
+  });
+  it(
+    "NEGATIVE CONTROL, seed 2 at decode time x1: with the older two wants alone the same night holds a later line of a row, and holds lines the page's wants do not",
+    async () => {
+      const page = (await nightOf(2)).find((r) => r.factor === 1) as Run;
+      const [older] = (await heldNight({ startNight, createLoader, createPlayer, FakeAudio, settle, config, clock, pageWants, linesSetOff, olderTwoWants: true }, 2, [1])) as Run[];
+      expect(page.wants).toBe("the page's");
+      expect(older.wants).toBe("the older two");
+      // The check of B3771 (2), word for word, on the control night: it must find what it was written to find.
+      const later = laterLines(older, clock.tickHz) as { id: string; tick: number; momentId: string; heldTicks: number }[];
+      expect(later.length, "the older two wants: later lines of a row held").toBeGreaterThan(0);
+      // By the happening, not by a tick: a line (its id and its row's own tick) held on the control night that the page's night does not hold.
+      const key = (h: Held) => `${h.id}@${h.tick}`;
+      const pageHeld = new Set(page.held.map(key));
+      const onlyOlder = older.held.filter((h) => !pageHeld.has(key(h)));
+      expect(onlyOlder.length, "lines held with the older two wants and not with the page's").toBeGreaterThan(0);
+      expect(older.never.map((x) => x.id), "the control night: lines never started").toEqual([]);
+      console.log(`MEASURE seed 2 x1: the page's wants hold ${page.held.length} lines (most ${Math.max(0, ...page.held.map((h) => h.heldTicks))} ticks), later lines of a row ${(laterLines(page, clock.tickHz) as unknown[]).length}; the older two hold ${older.held.length} (most ${Math.max(0, ...older.held.map((h) => h.heldTicks))} ticks), later lines of a row ${later.length}: ${JSON.stringify(later.slice(0, 3))}; held by the older two alone ${onlyOlder.length}, the first: ${JSON.stringify(onlyOlder.slice(0, 5).map((h) => ({ id: h.id, tick: h.tick, heldTicks: h.heldTicks })))}; held by the page's alone ${page.held.filter((h) => !new Set(older.held.map(key)).has(key(h))).length}`);
+    },
+    300_000,
+  );
+  for (const seed of [1987, 2, 3]) {
+    it(
+      `seed ${seed}: with the page's wants no row is skipped for a file not loaded, no ask of the loader fails and no line is left unstarted, at x1, x4 and x10`,
+      async () => {
+        for (const r of await nightOf(seed)) {
+          const said = `seed ${seed}, decode x${r.factor}`;
+          expect(r.wants, said).toBe("the page's");
+          console.log(`MEASURE ${said}: held ${r.held.length} (most ${Math.max(0, ...r.held.map((h) => h.heldTicks))} ticks), never started ${r.never.length}; player: notLoaded ${r.stats?.notLoaded}, skipped ${r.stats?.skipped.length}, late ${r.stats?.late}${r.stats?.late ? " " + JSON.stringify(r.stats.lateRows.slice(0, 2)) : ""}, waitingForFile ${r.stats?.waitingForFile}, waitingForLine ${r.stats?.waitingForLine}; loader: failed ${r.after?.failed}, failedAsks ${r.after?.failedAsks}, undecodable ${r.after?.undecodable}, missing ${r.after?.missing}`);
+          expect({ notLoaded: r.stats?.notLoaded, skipped: r.stats?.skipped.length }, `${said}: rows skipped for a file not loaded`).toEqual({ notLoaded: 0, skipped: 0 });
+          expect({ failed: r.after?.failed, failedAsks: r.after?.failedAsks, undecodable: r.after?.undecodable }, `${said}: the loader's failures`).toEqual({ failed: 0, failedAsks: 0, undecodable: 0 });
+          expect(r.never.map((x) => x.id), `${said}: lines never started`).toEqual([]);
         }
       },
       240_000,
