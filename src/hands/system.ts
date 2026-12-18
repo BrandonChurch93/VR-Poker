@@ -627,6 +627,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
         // is still in play, but the fingertip reach must not cross the wall.
         const emptyBowl = wants === "" && (opening !== null || otherHolds !== null)
           && (port.emptyBowlAt?.(world, clay, side) || port.emptyBowlAt?.(world, nextReal, side));
+        let guide: ThingShape | undefined;
         const cands = !withinStep ? [] : port.near(world, pinchAt, 0.2, side).filter((s) => {
           if (!finiteBounded3(s.p) || !Number.isFinite(s.radius) || !Number.isFinite(s.halfHeight)) return false;
           if (otherHolds !== null && s.id === otherHolds) return false;
@@ -654,10 +655,24 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
           if (wants === "" && whole && carried) return false;
           // a flat thing is reached in its own frame: across its face, and off it
           const off = rot(qConj(qSafe(s.q)), sub(from, s.p));
+          // These two sheets meet at their long edges. Their round reach proxies
+          // cross the gap and miss the outer corners. A pinch ON the sheet counts
+          // right to its edge; keep the normal height limit and all other gates.
+          if (wants === "" && !whole && s.where === "table" && s.flatHalf &&
+              (s.kind === "ranking_card" || s.kind === "house_card") &&
+              inPinch >= T.grabPinch && !indexInAtPalm(side, input) &&
+              Math.abs(off[0]) <= s.flatHalf[0] && Math.abs(off[2]) <= s.flatHalf[1] &&
+              Math.abs(off[1]) <= s.halfHeight + T.grabReachM) {
+            guide ??= s;
+            return true;
+          }
           const reach = s.flat ? Math.max(Math.hypot(off[0], off[2]) - s.radius, Math.abs(off[1]) - s.halfHeight) : dist(from, s.p) - Math.max(s.radius, s.halfHeight);
           return reach <= T.grabReachM;
         });
         let hit: ThingShape | undefined = cands[0];
+        // Only break ties with the other sheet or a nearby tray outside its rim.
+        if (guide && hit && (hit.kind === "ranking_card" || hit.kind === "house_card" ||
+            (hit.kind === "ashtray" && Math.hypot(pinchAt[0] - hit.p[0], pinchAt[2] - hit.p[2]) > hit.radius))) hit = guide;
         // THE STROKE IN REVERSE (the lead's B1347, 1; reach.ts, STROKE_BACK): with the bound on, a source that names
         // a stack, a card or the keys of the player's own lying at rest on the table past the hand's reach is given
         // the hold from where the hand waits; the thing then comes into the grip in the stroke's ticks.
