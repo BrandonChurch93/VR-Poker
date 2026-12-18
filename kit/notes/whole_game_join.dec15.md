@@ -1169,3 +1169,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 8:49 AM Dec 18 heartbeat (B11654, private scratch). MEASURED on exact T1, frozen 633, whole night per tick: shop's C2c alone changes the right wrist on 77 ticks (t11563-11641) only, events and left hand identical; finger skin inside glass.You 16 ticks (deepest 43.0 mm) on T1, 0 ticks with C2c; right sleeve cloth under 0 of the glass on 43 ticks in both (C2c does not touch the grasp); left sleeve 0 ticks, least 73.2 mm.
 - MEASURED: 8 mouse test files 67 passed on unchanged T1 and on T1+C2c; mouse-table 6 and gathered-wager pass on T1+C2c. Mail 2387 sent. Running: the lead's visible3 press patch on T1. UNKNOWN: a real headset. Nothing is called MET.
+
+### 9:09 AM heartbeat (B11652a/B11656, private, nothing pushed but notes)
+- MEASURED on exact T1 scratch, flag off: visible3 alone, +C2c, +TURN1+C2c: seen-card presses take the seen card (card.19 at mid/edge27, card.6 and card.22 on their seen strips); hands.mouse-table seed 7 fails 1 of 6 in all three (grab presses card.22's hidden middle, hand takes card.40); switch-draw 10, wager 1, fanrow 2 pass.
+- MEASURED T1+TURN1 and T1+TURN1+C2c with the stock sleeve: cloth least 1.2 mm from glass.You, 0 ticks under 0; drawn wrist sideways over 25 deg on 55 ticks (49 at t11522-11570, most 35.1; 6 at t13828-13833 as on T1); mouse-table 6 and wager pass. A real headset is UNKNOWN.
