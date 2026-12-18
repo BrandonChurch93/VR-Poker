@@ -41,6 +41,7 @@ import type { Quat, Thing, ThingsSlice, Vec3, World } from "../../core/world";
 import type { ClockNumbers } from "../../core/tick";
 import { config } from "../../core/config";
 import { madeToRetire } from "../../shop/loose";
+import { litLighterOf } from "../../shop/things";
 import { BOUGHT, hasKind, kindOf, qTurn, qUnit, type Kind } from "./kinds";
 import { insideReach, SEATS, TABLE, type Flat } from "./layout";
 import { pathAt, startPath } from "./cards";
@@ -526,22 +527,19 @@ const comesBackAfterJolt = (t: Thing): boolean => {
  *   THE PLAYER'S CIGAR: `world.shop.cigar = { thing, cut, lit, ... }` names one thing; its `data.cut` and
  *     `data.lit` are the shop's. The cigar's own frame: the lit end at +z (0, 0, +half its length), the cut end,
  *     the mouth's, at -z.
- *   THE LIGHTER'S LID: `data.open` true on the lighter in the player's hand while `world.shop.lighterLit` is
- *     true (the named one, else the first held for a script); on no other, and gone when the flame is.
+ *   THE LIGHTER'S LID: open exactly where the flame is drawn. A scripted flame may be on the felt;
+ *     a hand's flame never moves to a spare when its own lighter is released.
  * Written only when it changes.
  */
 const stepShopSaid = (world: World, lidsOnly = false): void => {
   const shop = world.shop;
   if (!shop) return;
-  const lit = shop.lighterLit === true;
+  const shown = litLighterOf(world);
   const cigar = !lidsOnly && shop.cigar && typeof shop.cigar.thing === "string" ? shop.cigar : null;
-  let open = false;
   for (const t of world.things.list) {
     if (!t || !t.data) continue;
     if (t.kind === "lighter") {
-      const mine = lit && !open && (shop.lighterThing === undefined || shop.lighterThing === t.id) &&
-        (t.heldBy === "left" || t.heldBy === "right") && t.where !== "away";
-      if (mine) open = true;
+      const mine = t === shown;
       if (mine && t.data.open !== true) t.data.open = true;
       if (!mine && "open" in t.data) delete t.data.open;
     } else if (cigar && t.id === cigar.thing) {

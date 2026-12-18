@@ -52,6 +52,7 @@
 // headset: UNKNOWN.
 import type { Ctx, SoundEvent, Thing, ThingHappening, Vec3, World } from "../core/world";
 import { CIGAR, cigarEndsOf } from "../shop/cigar";
+import { litLighterOf as litLighter } from "../shop/things";
 import { isSounding, quiet, sounding } from "./log";
 
 export interface ThingSound {
@@ -295,26 +296,8 @@ export const stepThings = (world: World, ctx: Ctx, table: readonly ThingSound[] 
 
 // ---- the lighter struck ----
 
-/**
- * The lighter whose flame is up, as the shop shows it (`litLighterOf`, src/shop/uses.ts; tests/sound.lighter.test.ts
- * holds the two to one answer): the named one, else a held one or the first in the room for a script. Null when the
- * flame is down or no lighter is in the room. Pure.
- */
-export const litLighter = (world: Readonly<World>): Thing | null => {
-  if (world.shop?.lighterLit !== true) return null;
-  const list = world.things?.list;
-  if (!Array.isArray(list)) return null;
-  let first: Thing | null = null;
-  for (let i = 0; i < list.length; i++) {
-    const t = list[i];
-    if (!t || typeof t !== "object" || typeof t.id !== "string" || t.kind !== "lighter" || t.where === "away") continue;
-    if (world.shop.lighterThing !== undefined && t.id !== world.shop.lighterThing) continue;
-    if (!Array.isArray(t.p) || t.p.length < 3 || !Number.isFinite(t.p[0]) || !Number.isFinite(t.p[1]) || !Number.isFinite(t.p[2])) continue;
-    if (t.heldBy === "left" || t.heldBy === "right") return t;
-    first ??= t;
-  }
-  return first;
-};
+// Keep the sound API, but use the same physical source as the flame and the lid.
+export { litLighter };
 
 /** Whether the flame was up at the last step, by the log the strike is written in. */
 const flameWasUp = new WeakMap<object, boolean>();

@@ -117,6 +117,28 @@ export const heldThing = (world: Readonly<World>, side: HandSide): Thing | null 
   return inTheRoom(t) && t.heldBy === side ? t : null;
 };
 
+/**
+ * The single source for the flame, its lid and its sound. A hand's flick is tied to that hold:
+ * do not pass the flame to a spare (or leave it on the felt) during release. Only a script
+ * can have an anonymous flame, on the first held lighter or, with none held, the first in the room.
+ */
+export const litLighterOf = (world: Readonly<World>): Thing | null => {
+  if (world.shop?.lighterLit !== true || !Array.isArray(world.things?.list)) return null;
+  const id = world.shop.lighterThing;
+  let first: Thing | null = null;
+  for (const t of world.things.list) {
+    if (t?.kind !== "lighter" || !inTheRoom(t)) continue;
+    const side = t.heldBy;
+    if (id !== undefined) {
+      if (t.id !== id) continue;
+      return (side === "left" || side === "right") && world.hands?.[side]?.holds === id ? t : null;
+    }
+    if (side === "left" || side === "right") return t;
+    first ??= t;
+  }
+  return first;
+};
+
 /** The newest thing in the room that is this thing of the menu: the one a test hook's use is done with. Bought ones before the table's own. */
 export const newestThingOf = (list: readonly Thing[] | null | undefined, item: string): Thing | null => {
   if (!Array.isArray(list) || !own(BOUGHT, item)) return null;

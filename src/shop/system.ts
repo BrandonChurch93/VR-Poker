@@ -1041,6 +1041,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       }
 
       // Mirror world.shop (including temper, vinceDodging, boomboxPlaying, spends) and new sound hooks.
+      const wasLit = world.shop.lighterLit === true;
       soundCursor = engine.syncWorld(world, soundCursor);
       // Snapshot only when the table needs to recount. Never expose the shop's mutable map to the world.
       if (world.shop.retireQuarters?.length && pendingPickups) world.shop.reservedQuarters = [...pendingPickups.keys()];
@@ -1049,7 +1050,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       const previous = world.shop.lighterThing;
       if (world.shop.lighterLit && flameOwner !== undefined) world.shop.lighterThing = flameOwner;
       else if (previous !== undefined) delete world.shop.lighterThing;
-      if (previous !== world.shop.lighterThing) syncLighterLids(world);
+      // A scripted flame has no hand id. Its first and last ticks must still move the lid.
+      if (previous !== world.shop.lighterThing || wasLit !== (world.shop.lighterLit === true)) syncLighterLids(world);
       writeCoins(world.shop, coinMemory);
     },
     async build(stage: Stage, ctx: Ctx): Promise<void> {

@@ -95,6 +95,8 @@ describe("where a thing does what it does (src/shop/things.ts, WORKING_END)", ()
       const drawer = buildShopScene(stage, ctx);
       const world = newWorld();
       const t = makeThing(world.things, kind, [0.1, TABLE.feltY + KINDS[kind].size[1] / 2, 0.2], { id: "bought.3", owner: "You", data: { bought: "bought.3" } });
+      // The exposed wick belongs to the open pose. The shut cap is checked separately in shop.lighter-wick.
+      if (kind === "lighter") t.data.open = true;
       for (const pose of [{ p: t.p, q: t.q }, { p: [0.25, 1.1, 0.05] as Vec3, q: TURNED }]) {
         t.p = pose.p;
         t.q = pose.q;

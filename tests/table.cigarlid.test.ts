@@ -75,13 +75,16 @@ describe("one cigar out of the box (the shop's row)", () => {
 });
 
 describe("the lighter's lid (the shop's lighterLit)", () => {
-  it("open only while the flame is up and the lighter is in the player's hand: not on the table with the flame said, not in the hand with no flame", () => {
+  it("opens under a scripted flame on the felt, but a named flame requires a hold and an unlit lighter stays shut", () => {
     const n = night();
     n.step(5);
     const lighter = thingById(n.things, "lighter")!;
     n.world.shop.lighterLit = true;
     n.step(2);
-    expect(lighter.data.open, "on the felt, the flame said").toBeUndefined();
+    expect(lighter.data.open, "a script lit it on the felt").toBe(true);
+    n.world.shop.lighterThing = lighter.id;
+    n.step(1);
+    expect(lighter.data.open, "a hand let go of this lighter").toBeUndefined();
     n.world.shop.lighterLit = false;
     const o = HAND.gripOffset;
     n.world.hands.right.wrist = { p: [lighter.p[0] - o[0], lighter.p[1] - o[1], lighter.p[2] - o[2]], q: [0, 0, 0, 1] };

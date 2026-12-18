@@ -28,7 +28,8 @@ import type { SoundEvent, Thing, Vec3, World } from "../core/world";
 import { BLAST_CLOUD_CLEAR_SECONDS, hash01 } from "./flare";
 import { ROCKET_FLIGHT, rocketPoseAt, shopRocketOf, type ShopRocket } from "./rocket";
 import { STREAM, STREAM_WIDE_M } from "./stream";
-import { axisOfThing, inTheRoom, pointOfThing, WORKING_END, workingEnd } from "./things";
+import { axisOfThing, inTheRoom, litLighterOf, pointOfThing, WORKING_END, workingEnd } from "./things";
+export { litLighterOf };
 
 /**
  * THE COLOURS OF THE FIRES ARE LINEAR NUMBERS, as the drawn shape takes them (the flare gives its own through
@@ -129,14 +130,6 @@ export const thingOfUse = (world: Readonly<World>, kind: string, near: Vec3 | nu
     }
   }
   return best;
-};
-
-/** The lighter whose flame is up: world.shop.lighterLit says that one is; this says which is shown. */
-export const litLighterOf = (world: Readonly<World>): Thing | null => {
-  if (world.shop?.lighterLit !== true) return null;
-  const id = world.shop.lighterThing;
-  return id === undefined ? thingOfUse(world, "lighter", null) :
-    world.things?.list?.find(t => inTheRoom(t) && t.kind === "lighter" && t.id === id) ?? null;
 };
 
 /** Where the lighter's flame stands (the top of the wick of the lit lighter), or null when no flame is up. */
