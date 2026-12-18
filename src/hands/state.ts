@@ -78,7 +78,9 @@ export interface HandMore {
   lag: number;
   /** Closing the gap left by missing samples, not the lag from an ordinary collision. */
   recovering?: true;
-  /** This step positioned a lost or returning wrist, including the last step of the catch-up. */
+  /** Residual horizontal wrist offset from letting go of a glass. */
+  glassLag?: true;
+  /** This step only recovered a wrist position, not a real sweep across the table. */
   recoveryStep?: true;
   /** Tracking returned without an open hand. Outlasts the wrist's catch-up. */
   awaitingOpen?: true;

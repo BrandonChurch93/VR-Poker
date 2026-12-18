@@ -43,14 +43,17 @@ export const offOutline = (a: Outline, b: Outline, gap: number): Vec3 | null => 
   return out;
 };
 
+/** Shortest level distance from a disc to the turned rectangle, not its bounding circle. */
+const discMeets = (band: Outline, dx: number, dz: number, r: number): boolean => {
+  const x = Math.max(0, Math.abs(dx * band.x[0] + dz * band.x[1]) - band.half[0]);
+  const z = Math.max(0, Math.abs(dx * band.z[0] + dz * band.z[1]) - band.half[1]);
+  return x * x + z * z < r * r;
+};
+
 /** Same horizontal test for planning a carry and keeping the solid wrist clear. */
 export const supportsStack = (band: Outline, t: ThingShape, beside = 0): boolean => {
   const dx = t.p[0] - band.c[0], dz = t.p[2] - band.c[1];
-  if (t.kind === "roll" && !t.rollHalf) {
-    const x = Math.max(0, Math.abs(dx * band.x[0] + dz * band.x[1]) - band.half[0]);
-    const z = Math.max(0, Math.abs(dx * band.z[0] + dz * band.z[1]) - band.half[1]);
-    return x * x + z * z < (t.radius + beside) ** 2;
-  }
+  if (t.kind === "roll" && !t.rollHalf) return discMeets(band, dx, dz, t.radius + beside);
   const half = t.flatHalf ?? t.rollHalf;
   const reach = band.far + (half ? Math.hypot(half[0], half[1]) : Math.SQRT2 * t.radius) + Math.SQRT2 * beside;
   return dx * dx + dz * dz <= reach * reach && outlinesMeet(band, outlineOf(t.p, t.q, t), beside);
@@ -70,4 +73,41 @@ export const stackLift = (centre: Vec3, { turn, shape, supports }: StackClearanc
     floor = top;
   }
   return floor - (centre[1] - shape.halfHeight);
+};
+
+/** Keep a held glass above the cash and beside a glass it reached from the side. */
+export type GlassClearance = Pick<StackClearance, "shape" | "supports">;
+export const glassPush = (centre: Vec3, { shape, supports }: GlassClearance): Vec3 | null => {
+  const bottom = centre[1] - shape.halfHeight;
+  let floor = bottom;
+  let aside: Vec3 | null = null;
+  let deepest = 0;
+  for (const t of supports) {
+    const top = t.p[1] + t.halfHeight;
+    const dx = centre[0] - t.p[0], dz = centre[2] - t.p[2];
+    if (t.kind === "glass") {
+      // The table encloses a round base with a circumscribed 16-gon. Keep
+      // the previous side on lateral entry; only land on a rim from above.
+      const span = (shape.radius + t.radius) / Math.cos(Math.PI / 16) + 1e-6;
+      if (dx * dx + dz * dz >= span * span) continue;
+      // Hold that side through the last upward step too: the interpolated
+      // base must clear the rim before the wrist can cross it.
+      const x = shape.p[0] - t.p[0], z = shape.p[2] - t.p[2];
+      const r = Math.hypot(x, z);
+      if (shape.p[1] - shape.halfHeight < top - 1e-6 && r > 1e-6) {
+        const depth = span - (x * dx + z * dz) / r;
+        if (depth > deepest) {
+          deepest = depth;
+          aside = [x * depth / r, 0, z * depth / r];
+        }
+      } else floor = Math.max(floor, top);
+      continue;
+    }
+    if (top <= floor) continue;
+    const meets = t.flatHalf || t.rollHalf
+      ? discMeets(outlineOf(t.p, t.q, t), dx, dz, shape.radius)
+      : dx * dx + dz * dz < (shape.radius + t.radius) ** 2;
+    if (meets) floor = top;
+  }
+  return floor - bottom > deepest ? [0, floor - bottom, 0] : aside;
 };

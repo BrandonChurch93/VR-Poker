@@ -7,7 +7,7 @@
 import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, Quat, System, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
 import { eggDepth } from "./egg";
-import { outlineOf, outlinesMeet, stackLift, type StackClearance } from "./felt-outline";
+import { glassPush, outlineOf, outlinesMeet, stackLift, type GlassClearance, type StackClearance } from "./felt-outline";
 import { READ_CARD_HOLDS, aimedTurn, closeOnReadCard, bodyTurnInto, chainGripFor, closeLimits, closeLimitsHeld, facesOut, fistOn, flatMidY, isAimed, flatTurnInto, genericGripFor, gripFor, heldAs, isFistOutlined, isFlatCore, isPadded, isPinchOutlined, isWrapped, LEVEL_WAY, levelWayOf, onLevelWay, turnInto, wrapAxis, type Grip } from "./grips";
 import { add, clamp01, copyPose, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSafe, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
 import type { Solid, TablePort, ThingShape } from "./port";
@@ -43,7 +43,7 @@ const CATCH_UP_SHORTER = 0.98;
 /** What the catch-up's step is held under its bar by, metres: the wrist is written in rounded numbers (math.ts, tidy). */
 const CATCH_UP_ROOM_M = 1e-6;
 
-type HandOffset = { d: Vec3; r: number; floorOnly?: true; below?: number; stack?: StackClearance };
+type HandOffset = { d: Vec3; r: number; floorOnly?: true; below?: number; stack?: StackClearance; glass?: GlassClearance };
 
 /** Pushes a wrist place out of every solid, given the hand's points relative to the wrist. Returns the new place and whether it moved. */
 export const keepOut = (
@@ -87,11 +87,12 @@ export const keepOut = (
       // During a pinch the actual stack is between its pickup pose and the grip.
       // The point used to choose a grip is not its centre. Recheck the support
       // after each sideways correction, lifting the clay wrist and cash together.
-      if (o.stack) {
-        const depth = stackLift(c, o.stack);
+      if (o.stack || o.glass) {
+        const correction = o.glass && glassPush(c, o.glass);
+        const depth = correction ? len(correction) : o.stack ? stackLift(c, o.stack) : 0;
         if (depth > deepest) {
           deepest = depth;
-          push = [0, depth, 0];
+          push = correction || [0, depth, 0];
           pusher = undefined;
         }
       }
@@ -280,6 +281,10 @@ const handColliderOffsets = (
     const held = { d: rot(q, thingInHand.p), r: heldShape.flat ? heldShape.halfHeight : Math.min(heldShape.radius, heldShape.halfHeight) };
     if (supports?.length && heldShape.kind === "stack") {
       offsets.push({ ...held, stack: { turn: qMul(q, thingInHand.q), shape: heldShape, supports } });
+    } else if (heldShape.kind === "glass") {
+      // A 39 mm ball misses the bottom 3.5 mm of a standing glass.
+      // Constrain the clay wrist, not the controller or its throw history.
+      offsets.push({ ...held, below: heldShape.halfHeight, glass: { shape: heldShape, supports: supports ?? [] } });
     } else offsets.push(heldShape.kind === "boombox" ? { ...held, below: heldShape.halfHeight } : held);
     // Lift the wrist WITH the fan as the outside card nears the felt or rail. The table still owns
     // the separate route around a man's head. A small allowance covers rounding of the wrist pose.
@@ -423,6 +428,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     if (!st.tracked || !wasTracked || m.recovering) m.recoveryStep = true;
     else if (m.recoveryStep) delete m.recoveryStep;
     if (!st.tracked) {
+      if (m.glassLag) delete m.glassLag;
       // The source lost the hand: zero velocity, release any held prop cleanly so nothing stays
       // stuck in mid-air on tracking loss, keep the resting wrist clear of felt/rail/solids,
       // and require a fresh close after tracking returns.
@@ -550,12 +556,21 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     // MEASURED before this on the night's own tick, a fan carried at 20 mm a tick through the middle of a drawn head:
     // 50.3 mm in a tick round Vince's and 51.2 mm round Donnie's, with the catch-up at 50.0. Now a step over it is
     // made shorter along its own line and kept out again, three times at the most: the hand is in no solid after it.
-    const shorten = (kept: ReturnType<typeof keepOut>, offsets: HandOffset[]) => {
-      if (toward !== m.real.p) {
+    const shorten = (kept: ReturnType<typeof keepOut>, offsets: HandOffset[], glass = false) => {
+      // A low glass can meet the side of a roll even when the source is
+      // not lagging yet. Bound the clay wrist, never its measured throw.
+      if (toward !== m.real.p || glass) {
         for (let again = 0; again < 3; again++) {
           const went = dist(kept.p, curWristP);
           if (went <= most - CATCH_UP_ROOM_M) break;
           kept = keepOut(add(curWristP, scale(sub(kept.p, curWristP), (CATCH_UP_SHORTER * most) / went)), offsets, layout.feltY, layout.tableRadius, solids, rail);
+        }
+        // A roll has a vertical edge. A shortened step can still meet it
+        // and be raised again. Rise on the near side before crossing.
+        if (glass && dist(kept.p, curWristP) > most - CATCH_UP_ROOM_M && kept.p[1] > curWristP[1]) {
+          const rise = Math.min(kept.p[1] - curWristP[1], CATCH_UP_SHORTER * most);
+          const up = keepOut(add(curWristP, [0, rise, 0]), offsets, layout.feltY, layout.tableRadius, solids, rail);
+          if (dist(up.p, curWristP) < dist(kept.p, curWristP)) kept = up;
         }
       }
       return kept;
@@ -884,8 +899,10 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     // ---- the clay hand: solid, and catching up ----
     // (a thing on its way to the hand by the stroke in reverse is not yet in it: the hand is not kept out of the table by it)
     const coming = m.byStroke === true && tick + 1 - m.grabbedAt < STROKE_BACK.ticks;
-    const supports = heldShape?.kind === "stack"
-      ? port.all(world).filter(t => t.where === "table" && t.id !== heldShape.id && (t.kind === "stack" || t.kind === "roll"))
+    const glass = heldShape?.kind === "glass";
+    const supports = glass || heldShape?.kind === "stack"
+      ? port.all(world).filter(t => t.where === "table" && t.id !== heldShape.id &&
+          (t.kind === "stack" || t.kind === "roll" || (glass && (t.flat || t.kind === "glass"))))
       : undefined;
     // BY THE STROKE IN REVERSE THE FINGERS CLOSE AS THE THING COMES, AND THE HAND COMES UP EVENLY (the lead's B1366, 4).
     // MEASURED before this: the fingers closed at once on a stack that was not yet under them (the middle finger to
@@ -945,9 +962,26 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       offsets = offsetsOf(st.curl);
       kept = keepOut(toward, offsets, layout.feltY, layout.tableRadius, solids, rail);
     }
-    kept = shorten(kept, offsets);
+    // The empty hand still has collision lag after opening on a glass.
+    // If it actually sweeps the felt, give the sweep its measured travel,
+    // not the old lag on top. A still source just catches up without pushing.
+    const liveGlass = (glass || letGo || m.glassLag) && isBodied(input);
+    const following = liveGlass && m.glassLag && !recovering && !closed && st.holds === null &&
+      overTable && height < 0.1;
+    if (following) {
+      if (samePose(nextReal, before)) m.recoveryStep = true;
+      else {
+        const p = add(curWristP, sub(nextReal.p, before.p));
+        p[1] = kept.p[1];
+        kept = keepOut(p, offsets, layout.feltY, layout.tableRadius, solids, rail);
+      }
+    }
+    const opening = liveGlass && letGo && was.holds !== null && port.shape(world, was.holds)?.kind === "glass";
+    kept = shorten(kept, offsets, (liveGlass && glass) || opening || following);
     st.wrist = { p: tidy3(kept.p), q: tidyQ(m.real.q) };
     m.lag = tidy(dist(kept.p, m.real.p));
+    if ((opening || following) && !kept.by && Math.hypot(kept.p[0] - m.real.p[0], kept.p[2] - m.real.p[2]) > CATCH_UP_ROOM_M) m.glassLag = true;
+    else if (m.glassLag) delete m.glassLag;
     if (recovering) {
       // Once within one step, any remaining obstruction is ordinary collision lag.
       if (len(gap) > most && m.lag > CATCH_UP_ROOM_M) m.recovering = true;
