@@ -127,7 +127,7 @@ export interface TablePort {
   keysOverLine?(world: Readonly<World>): boolean;
   /** True while one of the player's money things or cards is in a hand or still moving. */
   playerThingsBusy(world: Readonly<World>, what: "money" | "cards" | "keys"): boolean;
-  /** Every busy money piece is on the dealer's path back to our pile. Absent means never defer a payment. */
+  /** Only incoming dealer change and, optionally, its spent roll are moving. Absent means never defer a payment. */
   onlyDealerChangeMoving?(world: Readonly<World>): boolean;
   solids(world: Readonly<World>): Solid[];
   /**

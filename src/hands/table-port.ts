@@ -565,18 +565,30 @@ export const realTablePort = (): TablePort => {
       return false;
     },
     onlyDealerChangeMoving: (world) => {
-      let found = false;
+      let exchange: number | undefined;
+      let returning = false, withdrawing = false;
       for (const t of world.things.list) {
         if (t.owner !== "You" || !isMoney(t) || !busyThing(t)) continue;
-        // A spent roll, a hand, a loose throw or a later return path must all veto the wait,
-        // even if the piece still carries an old change stamp.
         const d = t.data;
-        if (t.kind !== "stack" || !inHisPile(t) || t.heldBy !== null || (t.where !== "man" && t.where !== "air") ||
-            d.path !== true || d.mvFromHand !== true || d.mvKind !== "change_out" || d.mvSeat !== config.game.dealer ||
-            !Number.isFinite(d.brokeAt) || d.homeN !== undefined || d.goN !== undefined || d.takeSince !== undefined) return false;
-        found = true;
+        // The spent roll may still be on its way out when the next turn opens.
+        // It must belong to this very change, never to another payment or a missed handoff.
+        if (t.heldBy !== null || d.path !== true || d.mvSeat !== config.game.dealer ||
+            typeof d.brokeAt !== "number" || !Number.isFinite(d.brokeAt) ||
+            d.homeN !== undefined || d.goN !== undefined || d.takeSince !== undefined ||
+            d.handOff !== undefined || d.handOffMissed !== undefined || d.mvHold !== undefined || d.mvAgain === true) return false;
+        exchange ??= d.brokeAt;
+        if (exchange !== d.brokeAt) return false;
+        if (isBrokenRoll(t)) {
+          if (withdrawing || (t.where !== "table" && t.where !== "air") ||
+              d.mvKind !== "roll_in" || d.pathThen !== "away") return false;
+          withdrawing = true;
+          continue;
+        }
+        if (t.kind !== "stack" || !inHisPile(t) || (t.where !== "man" && t.where !== "air") ||
+            d.mvFromHand !== true || d.mvKind !== "change_out" || d.pathThen === "away") return false;
+        returning = true;
       }
-      return found;
+      return returning;
     },
     // the table's own steps on a copy of its things (things.ts, stepFreeThings; queries.ts, release): nothing of the world is written
     // the table's own slide played backward: read first on a copy, straight and then round what stands between,

@@ -65,7 +65,68 @@ const duringChange = (turn = false) => {
   return { ...s, land, change, pay };
 };
 
+const duringBreak = () => {
+  const s = duringChange(true);
+  const roll = makeThing(s.w.things, "roll", [-.165, .767, .292], {
+    owner: "You", where: "table",
+    data: { spot: "gone", path: true, pathThen: "away", mvKind: "roll_in", mvSeat: config.game.dealer, brokeAt: s.w.tick },
+  });
+  const away = () => {
+    roll.data.path = false;
+    roll.where = "away";
+  };
+  return { ...s, roll, away };
+};
+
 describe("desktop poker keys", () => {
+  it("remembers B through this spent roll and its change, not the roll alone", () => {
+    const { w, issue, pay, read, roll, away, land } = duringBreak();
+    const bet = read("b");
+    expect(bet?.do).toBe("push_stacks");
+    expect(issue([pay])).toEqual([]);
+    expect(w.hands.more.reader.afterChange?.press).toBe(pay);
+    roll.where = "air";
+    expect(issue([])).toEqual([]);
+    away();
+    expect(issue([])).toEqual([]);
+    land();
+    expect(issue([])).toEqual([bet]);
+    expect(issue([])).toEqual([]);
+    expect(w.hands.more.reader.afterChange).toBeUndefined();
+  });
+
+  it.each(["held", "missed", "pending handoff", "restamped", "unlinked", "diverted", "not spent", "another dealer",
+           "held change", "diverted change", "roll alone", "price", "physical bet"])(
+    "drops the bet during the dealer's exchange on %s, even if the money settles next", cause => {
+      const { w, issue, pay, roll, away, change, land, stack } = duringBreak();
+      expect(issue([pay])).toEqual([]);
+      expect(w.hands.more.reader.afterChange?.press).toBe(pay);
+      const v = w.game.view!;
+      if (cause === "held") roll.heldBy = "right";
+      if (cause === "missed") roll.data.handOffMissed = w.tick;
+      if (cause === "pending handoff") roll.data.handOff = w.tick;
+      if (cause === "restamped") roll.data.mvAgain = true;
+      if (cause === "unlinked") roll.data.brokeAt = w.tick;
+      if (cause === "diverted") roll.data.pathThen = "";
+      if (cause === "not spent") roll.data.spot = "pile";
+      if (cause === "another dealer") roll.data.mvSeat = "Vince";
+      if (cause === "held change") change.data.mvHold = w.tick;
+      if (cause === "diverted change") change.data.pathThen = "away";
+      if (cause === "roll alone") land();
+      if (cause === "price") w.game.view = { ...v, toCallStacks: v.toCallStacks + 1 };
+      if (cause === "physical bet") stack();
+      expect(issue([]).some(m => m.do === "push_stacks")).toBe(false);
+      expect(w.hands.more.reader.afterChange).toBeUndefined();
+      roll.heldBy = null;
+      away();
+      land();
+      w.things.list = [change];
+      w.game.view = v;
+      expect(issue([])).toEqual([]);
+      expect(w.hands.more.reader.shortcutPaymentTick).toBeUndefined();
+    },
+  );
+
   it("holds one priced payment through the dealer's flight, not one per repeated press", () => {
     const { w, issue, land, change, pay, game } = duringChange();
     expect(issue([pay, pay])).toEqual([]);
