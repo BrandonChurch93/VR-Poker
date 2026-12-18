@@ -1264,7 +1264,11 @@ const onMoveOwn = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<st
     const slide = late && !isCard && leaves >= steps.touch ? slideRiseOf(t, move, steps, leaves, lands, tickHz, firstMost) : null;
     // A PIECE OF MONEY THAT MUST RISE ON ITS FIRST STEP ALONE GOES THAT STEP SHORTER ACROSS (`heldBackOf`).
     const obstacles = !late && t.data.mvShoulderAt === leaves ? releaseRim(list, t) : list;
-    const back = !isCard && !late && move.cutAt === null && leaves >= steps.touch && turnBy !== null ? heldBackOf(obstacles, t, move, steps, leaves, lands, tickHz, start, first, across, turnBy, world, tick) : null;
+    // B11892: Sal's next action can stamp a cut AFTER he has released a refund.
+    // As in placeOnMove, that is not an interrupted handoff. Dropping the first
+    // step's lag then would send one stack through another during separation.
+    const fullRelease = move.cutAt === null || (move.kind === "refund" && leaves === steps.letGo);
+    const back = !isCard && !late && fullRelease && leaves >= steps.touch && turnBy !== null ? heldBackOf(obstacles, t, move, steps, leaves, lands, tickHz, start, first, across, turnBy, world, tick) : null;
     if (back) {
       const lag = Math.max(0, back.lagM - (tick - leaves - 1) * HELD_BACK.catchUpM);
       if (lag > 0 && across > 0) {
