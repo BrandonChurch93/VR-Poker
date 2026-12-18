@@ -1112,3 +1112,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 4:17 AM B11399 sweep of 63f + (a) + (d v3), private scratch, one worker. MEASURED: award-early-pickup whole 43 passed; arm + sleeve-end + forearm 18 passed; mouse-freeplace 4; stroke-calls 1; bet and line group 75 passed; reach-two 16 passed.
 - Still to run: letgo-named, mouse-cash, drop, fanrow, cardtoss, both oracles; then right-hand rows 32/33 on 63f alone and patched. Lead's 4:09 mail asks about ee4adebd4: I do not hold that object (UNKNOWN). Mail 2364 sent 4:08.
+
+- 4:30 AM B11399 sweep ended, private scratch, nothing of the product committed. MEASURED with 63f + (a) + (d v3): letgo-named 2 failed (as stock), oracle freeplace 1 failed (as 63f); mouse-cash 14, drop 9, fanrow 2, cardtoss 19, oracle namedplace 30 passed.
+- MEASURED right-hand rows 32 (stack) and 33 (card): 2 passed on 63f alone and patched; card yaw 3.078 on 63f against 27.559 asked, 27.559 patched, 7.109 mm clear of stack.Vince.14. Tight file 10 passed patched.
+- MEASURED wrist before the up, hand holding card.42: left 146.269, right 110.394 deg, on stock, 63f and patched alike; cause UNKNOWN, printed, not asserted. Mail 2365 sent 4:30 with both patches and the test.
