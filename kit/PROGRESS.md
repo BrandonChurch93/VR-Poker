@@ -13,7 +13,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review stop 3 (Phase 7, holds `BUILD COMPLETE`): not reached
 - Quality check: not reached
 - Wake-up: set. MEASURED Dec 1, 2026, 9:07 PM MT: one repeating automation in this chat, "VR Poker build wake-up", id `7afda3d3-5e1b-4379-bea9-a7c505cb2c74`, every 30 minutes (`work.statusMaxGapMinutes`), first fire 9:36 PM MT. Every status is delivered in the chat. It notifies Brandon's phone or the web only when a status carries a decision, a review stop, a finished phase or a blocker (Decision B1), and never between 9:00 PM and 7:00 AM MT unless Brandon has written in this chat within the last hour (the manager's call, Dec 1, 9:22 PM MT). What was held is notified once with the first status after 7:00 AM MT. Its prompt was edited to say so at 9:24 PM MT (MEASURED: saved).
-- Held notifications (quiet hours): Dec 17, Status 721: two-stack call in the local P emulator, one replacement still on the felt at showdown; private one-touch and glass cleanup tests. Status 722: private desktop Vince payout $120, $800 conserved at every sample, second ante, Help, Leave and independent keyboard entrance; stock browser launch test still red. Include once in the first notification after 7 AM MT.
+- Held notifications (quiet hours): Dec 17, Status 721: two-stack call in the local P emulator, one replacement still on the felt at showdown; private one-touch and glass cleanup tests. Status 722: private desktop Vince payout $120, $800 conserved at every sample, second ante, Help, Leave and independent keyboard entrance; stock browser launch test still red. Status 723: fifth card taken, shown and paid in the local P controller emulator, Vince's three nines won $200, all $800 and 52 cards counted, hand two; private payment checks 4/4. Include once in the first notification after 7 AM MT.
 - Dec 17, 7:06 AM MT. First morning status 653 delivered directly without suppressing the notification. It carried the overnight 598 through 652 roll-up: Build O signed out, controller draws and the keys both ways, restarts, camera, refunds and waits over 90 seconds, cassette, drink, broken glass and its paid replacement, Table Tests 28 to 35. No new approval, no manager.
 - Extensions: 0
 - Shared rules: `kit/shared/` copied from `studio-workflow` at commit `f3d58b2` (f3d58b2b2908e0f5203ea423ada4687ccb104ec0, Nov 28, 2026) by the Builder on Dec 1, 2026, 9:07 PM MT. MEASURED: all six files are byte for byte the planner's copy; the studio repo has no `anchors/` folder.
@@ -53,6 +53,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 ```
 
 ## Latest pictures
+
+- Status 723, Dec 17, 2026, 9:38:44.241 PM MT. Decision needed: None. Direct to Brandon. Copies in play out/work/lead/Status723/attached, Working Look 2002 Five cards together in stereo, 2003 Turning the hand toward Sal, 2004 Three nines win the pot, 2005 Ready for the next ante (544x136, local P controller emulator; rechecked all four against their PNG receipts); latest finished preview Table Test 43 Sal and the extinguisher (1280x720, 45 frames, 1.5 s, SHA256 29d8c6b026ed14d7a66a3ac614c8ee7f664f584983f7b61c4a5bf04454973858). No new render or charge. Quiet notification suppression confirmed.
 
 - Status 722, Dec 17, 2026, 9:18:26.685 PM MT. Decision needed: None. Direct to Brandon. Five successful shares using play out/work/lead/Status722/attached: Working Look 1998 Vince wins at the desktop table, 1999 The pot is paid, 2000 The next ante, 2001 Opening Help on hand two (832x468, private OP5, all four match the shot receipts); latest preview Table Test 43 Sal and the extinguisher (1280x720, 45 frames, 1.5 s, SHA256 29d8c6b026ed14d7a66a3ac614c8ee7f664f584983f7b61c4a5bf04454973858). No new render or charge. Quiet notification suppression confirmed.
 
@@ -924,13 +926,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 17, 2026, 9:20 PM MT
+- Tick: Dec 17, 2026, 9:41 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 272 h 51 min (open); phase 4 272 h 51 min (open); phase 5 272 h 51 min (open); phase 6 48 h 06 min (open); phase 7 48 h 06 min (open).
-- Last status: Dec 17, 2026, 9:18 PM MT, 2 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 273 h 12 min (open); phase 4 273 h 12 min (open); phase 5 273 h 12 min (open); phase 6 48 h 27 min (open); phase 7 48 h 27 min (open).
+- Last status: Dec 17, 2026, 9:38 PM MT, 3 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -3538,6 +3540,14 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B11206 (continued). Lead trial B11206/pagewire-fallback.log five green with estimated word positions, not the page's timings. Clip-borders-baseline.log 6 of 8: slow descent misses the grey and ascent crosses skin more than once ($170 to $150). Hold the runtime changes back. Replaced only the page-wire test from blob 306a79f17 with cc6aa6c72; use the sound list's word times and wordless starts on every reset. Test before changing the stop of a delayed voice.
 - B11207. Use identical P sources for the two boombox runs (625 src blobs), not a comparison across different player code. Bad first setup p.json collected zero tests with missing preset input. Extracted both required preset inputs from P; test the unchanged game before the chair trial 58. Compare failed assertions by full name, not net count; keep a regression in the following game out of the player.
 
+- B11208/09 (Dec 17, 9:38 PM MT). Keep Sal's release lift private in man.ts; inspect the reach, the stack and the free hand from the actual player. Joiner's history: the last passing let-go test 1248 efcde7d2f followed by the first failure 1249 fd2111ea3; the fixed-speed rows also fail by 1253 f8350b648 after 1250 253163edc. Received the test logs. Separate the table query from the changed path, measure the release itself and do not waive either requirement.
+- B11210. Private handoff commit 04c5ac79005b711f5874f446e0502400d8a5d7b2, two tests only. Follow Buy rather than the former cue's fixed tick, and separate Sal's fine from his next ante. MEASURED B11210/before.log 1 of 4, after1.log 4 of 4 in 42.76 s. Buy t10571, one debit to house t10572, owed t10573, stack taken t10696. Rough and film: Sal touches and takes stack.You.14 on t796 once, You/Sal loose 15/15 to 14/16, still 14/16 at the end of the take, 14/15 after Sal's ante t1134. Same physical limits. Focused strict typecheck with the project declarations passed; earlier broad typecheck overran, not a pass. Sent the joiner B11210-payments.patch 269f7569db5408e3513ab5619b0db86cdb4c17ac20a678040a502ff0e23d82c0 for separate clean P and OP5 runs. No runtime change in this commit.
+- B11211. Independent OP5 stock browser client retry: two iterations, unchanged client hash e999134c183bc0d0d05ebdc56287e2b2b2a9dbf0a61c0e1c303a5e10bd06e055, report exit 0, two different screenshots and no missing list entries in B11198-99.tgz. Keep OP5 seed 1987 take and shipped sound validation separate from P. No frames commissioned. Only verified inactive scratch can be archived.
+- B11212. MEASURED in native P emulator receipts, 5550eed4a, seed 3199234265. Recovered the fifth card t9720, fan facing out t9772, shown by t9820. Vince's three nines won over two pair, fives and fours, and Donnie's aces. t10160 $200 pot, by t10932 Vince $340, Donnie and You $140 each, Sal $180, pot empty. Next ante t11176, $30 in by t11296. $800 total, 52 distinct cards throughout the checked samples. Leave requested, lobby not proven by those samples. Replay on source tree 1f047e3599e91a6a5033239dce97fc09bf6b80e1 separate: first sample mismatch t5808, award t10666 in its log; same winner does not prove exact timing. Require event balances AND a full drift account.
+- B11213. Do not admit the chair trial. Lead B11207/baseline.json on P: 66/118. Long run of 58 timed out at 900 s, no JSON. MEASURED in target58.json, 25 matching tests including the two orders and other hand routes plus their end check: 14/25 on P, 13/25 on trial. Four gains and five losses. At t6480 the unheld box moved 369.05 mm (limit 5) and obscured the house card; in the other route two cards are obscured and a later bet fails to pick up a stack. Work on the box's post collision and accessible landing without sacrificing play. B11206/with-timings1.log real list times 5/5. Received the separate late-word test and candidate; test before deciding.
+
+- B11214 (Dec 17, 9:41 PM MT). Keep the controller replay as a controller replay. The builder reports 365 mismatches of 2,846, including stack.You.12 for one sample before any still pumps, and all five held vs loose after the show. Compare the identical drive to the emulator's reconstructed finger joints separately, against its saved wrists and tips. A match there is not real headset evidence. E2.02 and siren dates not to be changed to make a test pass.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -3665,6 +3675,8 @@ none
 none
 
 ## Open items
+
+- Dec 17, 9:41 PM MT. Continue gameplay. Separate failures of slow clipping, paid replacement reach, chair delivery that blocks a later bet, cash path/query, Sal's release, delayed line endings and historic siren checks. Signed-out P payout and Leave, controller timing after a real input replay and exact OP5 take validation in flight. No headset measurement, new site, quality round or paid call.
 
 - Dec 17, 9:18 PM MT. Continue gameplay. Native emulator show after collecting the fifth card; signed-out payout and Leave; independent stock launch; held-voice word end and siren schedule; Sal's turn, debit, fine and hair; repeated cassette and bottle use; stack and later betting. Hosted P refused immersive permission in the tested browser; real Quest 3 UNKNOWN. No new address. The closed ledger (recounted: 501 eleven_v4 charges 16,909 and 341 effects charges 8,498) is 25,407, 407 over 25,000. No paid calls.
 
@@ -4066,6 +4078,10 @@ none
 
 ## Running jobs
 
+- Dec 17, 9:42 PM MT. B11204 late-baseline1, job 60110, expected 200 s, limit 400 s. New test on the old sound first, then the player's change, one worker, private. No voice file bought, made or changed.
+
+- Dec 17, 9:41 PM MT. B11206 55313 finished 5/5 in 123.79 s, B11207 85106 baseline finished and 58 overran at 900 s. Smaller retry 89178, 9:39:42 to 9:40:46 PM MT, expected 180 s, 360 s cap, 25 assertions evaluated including five strict regressions. B11210 70197 focused typecheck exit 0. No lead capture under 5 GB free. After fetch, all 40 kit/read-first/config files matched their Git objects, the full disk log was read, 14/14 keys, 15/15 hashes, 16/16 blobs on the independent out/pictures copy matched tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798.
+
 - Dec 17, 9:19 PM MT. Lead B11206 typecheck finished; fallback 5/5 and borders 6/8 finished; corrected timings 55313 started 9:19:19 PM MT, expected 180 s, bounded 360 s. B11207 command 85106 began 9:17:05 PM MT, serial baseline then chair trial, expected 450 s per pass, stop at 900 s each. No lead capture with less than 5 GB free. Rechecked all 40 read-first, addenda, shared, rules and sound files against the Git objects. Fourteen configured keys, 15/15 hashes, 16/16 blobs verified on the independent out/pictures copy against tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798.
 
 - Dec 17, 9:08 PM MT. Lead 91845 split1 finished 20/20, 78222 contacts4 exit 0 and 11380 face1 exit 0. Private typecheck 89795 began 9:08:34 PM, expected 120 s, bounded 240 s. No capture by lead with root below 5 GB free. After compaction rechecked the existing independent out/pictures copy: 14 configured names, 15 matching SHA-256 and all 16 blobs match Git tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798.
@@ -4395,6 +4411,10 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 17, 9:41 PM MT. Same ten still running. B11214 offline fingers control after B11212, stereo_replay_builder interim 10:36 PM, limit 10:58 PM MT. B11201 wrist travel retry running after the first trial still missed three slow restarts. Requested no relaxation of the stationary wrist tests.
+
+- Dec 17, 9:40 PM MT. Ten confirmed active. MT limits: shop_wire_builder B11202 10:04, shop_builder B11201 10:14, whole_game_joiner B11209 interim 9:58 and OP5 by 10:20, men_builder B11203 10:23, talk_builder B11204 and puppet_state_investigator B11205 10:25, stereo_replay_builder B11212 10:31, whole_hand_renderer B11211 10:40, table_builder_twenty B11213 interim 10:06 and handoff 10:43, sal_scene_second B11208 10:45. Lead tests and joins only, no cosmetic passes.
 
 - Dec 17, 9:18 PM MT. Confirmed ten running. MT limits tonight: sal_scene_second B11179/80/88 9:49, stereo_replay_builder B11186 9:55, table_builder_twenty B11176/83/89 and whole_game_joiner B11169/84/87/96 9:58, shop_wire_builder B11202 10:04, shop_builder B11201 10:14, men_builder B11203 10:23, talk_builder B11204 and puppet_state_investigator B11205 10:25, whole_hand_renderer B11191/94/95/98/99 10:40. Lead B11206/07. No quality round.
 
@@ -6590,6 +6610,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 17, 9:41 PM MT. Status 723 journal and clock on a5969ee20. Gameplay test commit 04c5ac790 stays private. P unchanged, no new address, Look lock, purchase or freeze.
+
 - Dec 17, 9:19 PM MT. Status 722, journal and clock on b8f2683b6. Private gameplay tests only, public P unchanged. No Look lock, new address, purchase or freeze.
 
 - Dec 17, 9:08 PM MT. Status 721 on 2cc94d744: clock and journal only. No public gameplay push, purchase, new address or freeze.
@@ -6929,6 +6951,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 17, 9:38:44.241 PM MT. Status 723 delivered with four new stereo pictures and the last finished preview. Wake-up reminder checked, overnight notification held. Next window 9:48:44.241 to 10:08:44.241 PM MT. Direct to Brandon, no former manager. Continue the playable build.
 
 - Dec 17, 9:18:26.685 PM MT. Status 722 delivered. Next status between 9:28:26.685 and 9:48:26.685 PM MT; quiet hours held for the morning. Direct communication with Brandon. Continue the playable build.
 
