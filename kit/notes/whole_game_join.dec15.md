@@ -1276,3 +1276,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 4:38 PM MT Dec 18 (B12006, limit 5:55 PM): MEASURED R1 red-first rows on T7 scratch 2 failed | 7 passed | 3 todo; men.salshowplays 1 failed on T7 and on T6 (hand_shown tick 28173, pin 28122); P2 had a reason not to fire in 27 of 27 probe rows.
 - STATED: lead's B12006 gives me Sal's show-hand contact pass (show action poses and private tests only, skin against cards, no game or timing change); first probe of his hand's skin points (handskin.json) against the fan queued on the scratch. Nothing pushed but this note.
+
+- 4:47 PM MT Dec 18 (B12006, B12014): MEASURED on T7 scratch, skin points of handskin.json against Sal's show fan: stock 22.8 (thumb), 20.0 (index), 15.1 mm (middle) on the last tick of each puppet step; on the step's tick the cards stand 5.0 to 9.0 mm (lift) and 28.0 to 35.7 mm (turn) through their own sheets from their place in his hold, then 2/3, 1/3, 0.
+- MEASURED probe poses give thumb 0.02, index 0.5, middle 1.5 mm on the 14 stood ticks and cut skin on 36 ticks between; held back per B12014. STATED: now testing a stepped fan with the turn spread over the same 13 steps (probe only, no source changed, nothing pushed but this note).
