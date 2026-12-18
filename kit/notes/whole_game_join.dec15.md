@@ -1212,3 +1212,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 11:58 AM MT heartbeat (B11721d; mail 2402 sent 11:59 AM). MEASURED b3a9a90d9+TIE1, 32 gather/tie/shuffle files: 30 passed; red game.night (kept nights, my folder) and table.topuppay (betting sha 206d4472... vs pinned c28d9a6e...), both red the same at stock b3a9a90d9; topuppay the same sha on the pin 17d1a4b2d and 421bb440d in my folders.
   MEASURED scratch DIRECT3 (tie only: no way to the deck longer than 58 ticks; held move from the held place; turn over 12 ticks): laid row 0 out at shuffle_started (TIE1: 5), in deck +59 (TIE1 +78); held step 43.7-44.6 mm, turn 19.4 deg/tick; B931 exit 0; tsc 0; events sha equal. STATED: lane runs the logical split TIE-L with a new laid-row test and stock/TIE1 controls.
+
+- 12:05 PM MT Dec 18: MEASURED T6 644929cbe bundles' SHA256 equal the lead's; bundle verify fails here (prerequisites absent); src be1608c45691 / tests cf93f28b79bc read from the pack. Scratch pc6 is src+tests only, not a full worktree.
+- MEASURED T6: 1,459 test files, browser 92, unit 1,367 in 22 shards (mail 2404, tgz sha256 afba2a2c…). game.night red on my bench = out/night absent (fixture). topuppay cause UNKNOWN.
+- MEASURED TIE-L on b3a9a90d9: laid-row test exit 1 at stock and TIE1, exit 0 on TIE-L; held test exit 0; tsc 0. T6 runs queued. Limit now 2:00 PM MT (B11736).
