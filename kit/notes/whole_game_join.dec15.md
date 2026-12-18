@@ -1006,3 +1006,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 7:11 PM MT. MEASURED, census on the private change-call source, 50 keyed nights (seeds 4, 96, 1987, 2, 3, 5-8, 11-21 both ways, 22-31 "call"): 1 prompt over a busy roll, 2 over change only, 0 over other money.
   The one over a roll is seed 12 "bet" hand 5 t23079: the B is not answered (stands to t24100); same on 5550eed4ac. Pressed every 20 ticks it is kept at t23139 and paid at t23234 as an all-in raise of 3. Traces sent to the lead (mails 2309-2311). The lead holds the fix; no source or test touched here.
+
+- 7:27 PM MT. MEASURED on the lead's private b29c85af28, one key per prompt: a key is also lost after a shop debit. Seed 3 "call", lighter bought t8572: his A at t8725 meets the price stack in the air (stamp purchase, seat Sal, t8700-8820) and is never answered; same on 5550eed4ac.
+  Of 16 nights with a buy on another seat's turn, 5 lose one key (4 over a price stack, 1 over a roll the purchase broke). 32 more nights (later presets, "bet" 22-31) lose none. No push for a wrong prompt, no second push.
+  Traces sent (mails 2313, 2314). The lead holds the fixes (his B11154, B11158, B11160); his B11154 patch is applied privately here for the replay; nothing pushed but notes.
