@@ -104,6 +104,8 @@ interface Hand extends HandPose {
   rowPickup?: string;
   /** A press on a held card is a look, not an aim at the felt behind it (B10247). */
   inspect?: { id: string; x: number; y: number };
+  /** A new press on the picture of this hand's latched cards or money, before a drag (B11515). */
+  regrab?: { x: number; y: number };
   intoFan?: string;
   mode: Mode;
   line: Phase[];
@@ -987,6 +989,21 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const pokerToss = (world: Readonly<World>, shape: ThingShape | null): boolean =>
     !!shape && ((shape.owner === "You" && (shape.kind === "stack" || shape.kind === "roll")) ||
       shape.kind === "fan" || (shape.kind === "card" && port.playerCards(world).some(card => card.id === shape.id)));
+  // A press on the felt can still lay the fan down. Distinguish it from a press
+  // on any of the cards in the raised hand, not just the fan's grip point.
+  const onHeldPoker = (world: Readonly<World>, side: HandSide, shape: ThingShape) => {
+    const d = ray();
+    const on = (part: ThingShape | null) => {
+      if (!part) return false;
+      const [x, z] = part.flatHalf ?? part.rollHalf ?? [part.radius, part.halfLength ?? part.radius];
+      const inv = qConj(part.q);
+      return boxEntry(rot(inv, sub(headAt, part.p)), rot(inv, d),
+        [x + ROW_RIM_M, part.halfHeight + ROW_RIM_M, z + ROW_RIM_M]) !== null;
+    };
+    if (shape.kind !== "fan") return on(shape);
+    const cards = port.playerCards(world).filter(k => k.inFan && k.heldBy === side);
+    return cards.length ? cards.some(k => on(port.shape(world, k.id))) : on(shape);
+  };
   /**
    * A HELD THING IS KEPT OUT OF A THING THAT STANDS (the lead's B1603, 3 and B1649, 2: "a held stack stands 49.48 mm
    * inside the bottle's outline"). MEASURED before this, real table, seed 2 at his ante: a stack held at the
@@ -3878,9 +3895,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   };
   // Only start a wrist motion. The table still decides whether this thing flies and whom it hits.
   const toss = (world: Readonly<World>, side: HandSide, h: Hand, shape: ThingShape): boolean => {
-    if (h.mode !== "carry" || h.stroke || h.sendTo || h.holds !== shape.id) return false;
+    if ((h.mode !== "carry" && !h.regrab) || h.stroke || h.sendTo || h.holds !== shape.id) return false;
     const thrown = thrownAt(world, side, h, shape);
     if (!thrown) return false;
+    delete h.regrab;
     delete h.inspect;
     h.mode = "reach";
     play(h, [{ to: thrown.back, ticks: Math.max(ticks(0.2), reachTicks(h.p, thrown.back.p)), ease: "both" }, { ticks: ticks(0.05), throws: thrown.step }]);
@@ -4477,6 +4495,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     }
   };
   const latch = (h: Hand) => {
+    delete h.regrab;
     h.stay = { p: h.p, q: h.q, pinch: h.pinch, curl: h.curl };
     h.mode = "latched";
   };
@@ -4550,6 +4569,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         s.y = y;
         if (now !== null && now !== s.slidePress && now !== was) delete s.slidePress;
       }
+      // Use the same slop as an inspected card. The first real drag is a
+      // carry move too, including its cash stroke timing.
+      if (h.regrab && s.button && Math.hypot((clamp(event.x, -1, 1) - h.regrab.x) * aspect, clamp(event.y, -1, 1) - h.regrab.y) > 0.02) {
+        delete h.regrab;
+        h.mode = "carry";
+      }
       if ((event.x !== s.x || event.y !== s.y) && h.mode === "carry" && h.holds !== null) {
         const item = held(world, h);
         if (item?.kind === "stack" || item?.kind === "roll") h.cashMove = s.tick;
@@ -4585,6 +4610,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       delete s.seatReturn;
       if (h.holds !== null) {
         if (h.inspect?.id === h.holds) h.inspect = { id: h.holds, x: s.x, y: s.y };
+        else if (h.mode === "latched") {
+          const shape = held(world, h);
+          if (shape && pokerToss(world, shape) && onHeldPoker(world, side, shape)) {
+            h.regrab = { x: s.x, y: s.y };
+            return;
+          }
+        }
         h.mode = "carry"; // a latched hand follows the mouse again
         return;
       }
@@ -4690,6 +4722,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       }
     } else if (event.type === "cancel") {
       delete s.glassDown;
+      delete h.regrab;
       if (!s.button) return;
       if (h.holds === null) delete h.inspect;
       s.button = false;
@@ -4713,6 +4746,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       }
     } else if (event.type === "up") {
       checkCardPress(world, true);
+      delete h.regrab;
       s.button = false;
       s.looking = false;
       if (s.glassDown) {
@@ -4838,12 +4872,14 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   };
   const turn = (world: Readonly<World>, side: HandSide, by: number) => {
     const h = s[side];
-    if (h.holds === null || h.mode === "latched") return;
+    if (h.holds === null || (h.mode === "latched" && !h.regrab)) return;
     // (a turn that waits, BOOM_TURN, is counted on from, not lost: F twice is two turns)
     const waits = s.turning && s.turning.side === side && s.turning.id === h.holds && s.turning.left === null ? s.turning.to : h.turn;
     const to = (waits + by + TURNS.length) % TURNS.length;
     s.turning = null;
     if (!boomTurn(world, side, to)) h.turn = to;
+    // F while re-gripping turns the item, not the felt beneath the pointer.
+    if (h.regrab) h.stay = carryPlain(world, side, h, false, held(world, h)?.p) ?? h.stay;
   };
   const lift = (side: HandSide, by: number) => {
     const h = s[side];
@@ -5256,6 +5292,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const gone = !port.shape(world, h.holds);
       const dropped = h.line.length === 0 && (h.mode === "carry" || h.mode === "latched") && world.hands[side].holds !== h.holds;
       if (gone || dropped) {
+        delete h.regrab;
         delete h.inspect;
         h.stroke = null;
         h.sendTo = null;
