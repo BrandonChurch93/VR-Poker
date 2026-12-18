@@ -1055,3 +1055,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 11:52 PM Dec 17: B11290, private scratch on Q 96755be839, nothing pushed but notes. MEASURED v7 + moving flag: stroke-calls + freeplace-calls 3 passed, mouse-freeplace + mouse-reach-two 20 passed, award-early-pickup 43 passed.
 - MEASURED tick-by-tick probe of the six sliding lays that rested off the up-tick answer: largest 47.0 mm (answer (200.0, 743.0, 200.0), rest (155.1, 744.0, 213.8)); the table asked from the last held tick gave the real rest in 6 of 6; stock and v7 rests the same in 7 of 7. Not called green; tilted bottle UNKNOWN; a real headset UNKNOWN.
+
+- 12:03 AM Dec 18: mail 2340 sent, B11290 return with the package (patches forward/reverse, blob ids, commands, logs). MEASURED on Q: scripted v2 alone letgo-named 1 passed 1 failed; audit copy under award-early-pickup 43 passed, 27 asks, v7 bare 2, bare and answer differed 0.
+- Lane idle, RAM worktree back on Q's blobs, nothing pushed but notes. The 6 of 13, the tilted bottle and skipped predictions stay not green; a real headset is UNKNOWN.
