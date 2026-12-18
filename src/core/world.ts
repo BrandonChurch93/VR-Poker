@@ -59,6 +59,8 @@ export interface HandInput {
    *   null       the source says the hand holds nothing: anything held is let go this tick
    */
   holds?: string | null;
+  /** A pressed mouse pickup still on its way to contact. This is not a grip or a move. */
+  pendingPickup?: string;
   /** Shift on a loose quarter: only this named mouse pickup asks for a handful. */
   quarterFist?: string;
   /** Only the mouse's direct tabletop pickup: close on this stack as it lies before lifting it. */

@@ -120,10 +120,19 @@ export const movesSystem = (port: TablePort): System => {
       const fresh = r.refusedCards !== "" ? [] : there.filter((c) => !r.toldCards.includes(c.id));
       if (fresh.length > 0) {
         const input: PlayerInput = { do: "cards_past_line", cards: fresh.map((c) => c.place).sort((a, b) => a - b) };
-        if (!busy && tick - r.cardsSince >= commitTicks) {
+        // A press on one of these very cards can beat the count even though the wrist cannot.
+        // Keep the original deadline: a canceled reach costs no extra count. Allow at most one
+        // count for the incoming hand; only a real pickup changes what lies past the line.
+        const due = r.cardsSince + commitTicks;
+        const reaching = tick >= due && tick < due + commitTicks && HAND_SIDES.some(side => {
+          const hand = inputs.hands[side];
+          return hand.tracked && hand.holds === null && world.hands[side].holds === null &&
+            hand.pendingPickup !== undefined && fresh.some(c => c.id === hand.pendingPickup);
+        });
+        if (!busy && tick >= due && !reaching) {
           out.push(input);
           r.toldCards = there.map((c) => c.id);
-        } else reading.push({ sinceTick: r.cardsSince, commitTick: r.cardsSince + commitTicks, input });
+        } else reading.push({ sinceTick: r.cardsSince, commitTick: reaching ? tick + 1 : due, input });
       }
     }
 

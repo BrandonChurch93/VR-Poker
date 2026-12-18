@@ -123,7 +123,7 @@ interface Played {
   failed: string[];
 }
 
-const playByMouse = (seed: number): Played => {
+const playByMouse = (seed: number, recoverWith?: "left" | "right"): Played => {
   const bench = handsBench({ seed, game: true, real: true });
   const world = bench.world;
   const port = bench.table.port;
@@ -259,6 +259,38 @@ const playByMouse = (seed: number): Played => {
     if (fanHome === null) fanHome = [shape.p[0], shape.p[2]];
     return grab(FAN);
   };
+  // A second decision after four discards were refused. The BUTTON beats the
+  // original deadline, but the hand cannot reach the card until after it.
+  const recoverDiscards = (side: "left" | "right") => {
+    if (mouse.active() !== side) key("switch");
+    const point = (id: string) => seenPointOf(world, id)?.at ?? port.shape(world, id)!.p;
+    const take = (id: string, pause = 0) => {
+      to(point(id), 0.4);
+      run(pause);
+      down();
+      for (let i = 0; i < 2 * hz && world.hands[side].holds === null; i++) tick();
+      expect(world.hands[side].holds).toBe(id);
+    };
+    const past = () => port.pastTheLine(world).cards.map(c => c.id).sort();
+    expect(past()).toEqual(["card.19", "card.22", "card.40", "card.6"]);
+    take("card.22", 0.25);
+    putAt(-0.13, 0.3);
+    const moving = () => port.playerCards(world).some(c => !c.inFan && (c.heldBy !== null || !c.atRest));
+    for (let i = 0; i < hz && moving(); i++) tick();
+    expect(past()).toEqual(["card.19", "card.40", "card.6"]);
+    const due = world.hands.reading.find(r => r.input.do === "cards_past_line")!.commitTick;
+    run(0.35);
+    expect(world.tick + Math.round(0.4 * hz)).toBeLessThan(due);
+    take("card.40");
+    expect(world.tick - 1).toBeGreaterThan(due);
+    expect(p.events.some(({ e }) => e.kind === "cards_swapped" && e.seat === "You")).toBe(false);
+    putAt(-0.06, 0.3);
+    if (side === "right") {
+      take("card.6");
+      putAt(0.01, 0.3);
+    }
+    aside();
+  };
   const make = (input: PlayerInput) => {
     const layout = port.layout(world);
     if (fanLatched()) layFanDown();
@@ -344,6 +376,7 @@ const playByMouse = (seed: number): Played => {
     } else if (input.do === "cards_past_line") {
       // cards of his that already lie past the line (slid over before, and refused): those he no longer wants come back to his side
       const lying = port.playerCards(world).filter((k) => !k.inFan && k.onFelt && k.pastLine && k.heldBy === null);
+      if (recoverWith && lying.length === 4) return recoverDiscards(recoverWith);
       lying.filter((k) => !input.cards.includes(k.place)).forEach((k, i) => grab(k.id) && putAt(-0.13 + 0.07 * i, 0.3));
       const pulls = input.cards.filter((place) => !lying.some((k) => k.place === place));
       if (pulls.length > 0) {
@@ -450,6 +483,16 @@ describe("a whole hand by mouse hands and keys on the real table, against the re
     console.log(`STRIPS seed 7: ${JSON.stringify(p.strips)}; events ${p.events.filter(({ e }) => e.kind === "move_refused" || e.kind === "cards_swapped" || e.kind === "hand_ended").map(({ tick, e }) => `t${tick} ${e.kind}`).join(", ")}`);
     expect(p.strips.map((s) => `${s.id} under ${s.over}`)).toEqual(["card.22 under card.40"]);
   }, LONG);
+
+  for (const side of ["right", "left"] as const) {
+    it(`seed 7: a ${side}-hand press on a discard before the count wins even if contact comes later`, () => {
+      const p = playByMouse(7, side);
+      sane(p);
+      expect(kinds(p)).toContain("refused:too_many_cards");
+      const draws = p.events.filter(({ e }) => e.kind === "cards_swapped" && e.seat === "You");
+      expect(draws).toMatchObject([{ e: { count: side === "right" ? 1 : 2 } }]);
+    }, LONG);
+  }
 
   it("seeds 3 and 8 reach hand_ended too", () => {
     for (const seed of [3, 8]) sane(playByMouse(seed));
