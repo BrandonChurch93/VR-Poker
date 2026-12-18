@@ -430,6 +430,12 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     if (!st.tracked || !wasTracked || m.recovering) m.recoveryStep = true;
     else if (m.recoveryStep) delete m.recoveryStep;
     if (!st.tracked) {
+      // A live headset may seat us before it has a first wrist. Only replace
+      // the untouched starting pose, never the last pose of a tracked hand.
+      if (tick === 0 && world.mode === "live" && isBodied(input)) {
+        const sign = side === "left" ? -1 : 1;
+        st.wrist = { p: [sign * 0.16, ctx.config.seat.tableHeightM + 0.058, 0.43], q: qMul(qAxis([0, 1, 0], sign * 0.35), qAxis([1, 0, 0], 0.5)) };
+      }
       if (m.glassLag) delete m.glassLag;
       // The source lost the hand: zero velocity, release any held prop cleanly so nothing stays
       // stuck in mid-air on tracking loss, keep the resting wrist clear of felt/rail/solids,
