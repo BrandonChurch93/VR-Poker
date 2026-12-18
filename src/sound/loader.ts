@@ -455,6 +455,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
   };
   /** Decodes a fetched line. Asked twice while it runs, it is one decode. */
   const decodeLine = (key: string, id: string, url: string, makeRoom: boolean): Promise<void> => {
+    if (deps.letGo?.() === true) return Promise.resolve();
     const running = decoding.get(key);
     if (running) return running;
     const data = raw.get(key);
@@ -463,6 +464,8 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
       try {
         // A browser's decoder takes the bytes it is given away: it gets a copy.
         const buffer = await deps.decode(data.slice(0));
+        // B11716: a decoder can finish after page shutdown or after its pack has been replaced.
+        if (deps.letGo?.() === true) return;
         if (!(buffer.length > 0)) throw new Error("empty");
         buffers.set(key, buffer);
         state.set(key, "loaded");
@@ -470,13 +473,16 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
         decodedLineBytes += sizeOf(buffer);
         if (makeRoom) trim(key);
       } catch {
+        if (deps.letGo?.() === true) return;
         raw.delete(key);
         state.set(key, "undecodable");
         log(`${url} does not decode: the game goes on without ${id}`);
       }
+    })().finally(() => {
+      // Run after registration even if the decoder threw synchronously.
       decoding.delete(key);
       settle();
-    })();
+    });
     decoding.set(key, work);
     return work;
   };
@@ -541,6 +547,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
       await waitForLastAsk();
       list = await askAtOnce(manifestUrl, 1);
     }
+    stillLive();
     if (list.failed) return done({ state: "nothing-shipped", set: null, reason: `the list of sounds, ${manifestUrl}, failed to load, asked ${LOAD_ASKS} times: the game has no sound to load`, probes: [] });
     const listBytes = list.bytes;
     if (!listBytes) return done({ state: "nothing-shipped", set: null, reason: `the list of sounds, ${manifestUrl}, is not on the site: the game has no sound to load`, probes: [] });
@@ -560,6 +567,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     /** One set's probe, asked `asks` times at once. True: every ask failed (nothing is said of the set yet). */
     const tryProbe = async (name: SetName, url: string, asks: number): Promise<boolean> => {
       const probe = await askAtOnce(url, asks);
+      stillLive();
       if (probe.failed) return true;
       if (!probe.bytes) {
         probes.push({ set: name, url, result: "not on the site" });
@@ -589,6 +597,8 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
       if (pickedSet() || (await tryProbe(name, url, 1))) probes.push({ set: name, url, result: "failed to load" });
     }
     probes.sort((a, b) => SET_NAMES.indexOf(a.set) - SET_NAMES.indexOf(b.set));
+    // Do not publish a successful start (or a codec error) for a discarded page.
+    stillLive();
     const chosen = pickedSet();
     const told = probes.map((p) => `the ${p.set} set's probe ${p.url ?? ""} ${p.result}`.replace("  ", " ")).join("; ");
     if (chosen) {
@@ -769,10 +779,12 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     } else {
       try {
         const buffer = await deps.decode(data);
+        if (deps.letGo?.() === true) return finishButton(job);
         if (!(buffer.length > 0)) throw new Error("empty");
         buffers.set(key, buffer);
         state.set(key, "loaded");
       } catch {
+        if (deps.letGo?.() === true) return finishButton(job);
         state.set(key, "undecodable");
         log(`${url} does not decode: the game goes on without ${job.id}`);
       }
@@ -861,6 +873,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
      *  fetched line (one the talk is coming to). A wanted line is not let go until it has played, or
      *  has gone WANTED_HOLD_SECONDS without being wanted again. */
     want(ids: readonly string[]) {
+      if (deps.letGo?.() === true) return;
       lapse("");
       const at = clock();
       for (const id of ids) if (manifest.items[id]?.kind === "line") wantedAt.set(keyOf(id, 0), at);
@@ -879,6 +892,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     },
     /** B2946 (2): Immediately fetches and decodes a requested clip on demand without waiting behind background slots. */
     demand(id: string, piece = 0): Promise<void> {
+      if (deps.letGo?.() === true) return Promise.resolve();
       const key = keyOf(id, piece);
       if (state.get(key) === "loaded") return Promise.resolve();
       const set = result?.set;
@@ -893,8 +907,6 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
       }
       const existing = inFlight.get(key);
       if (existing) return existing;
-      // B11692: a loader let go makes no request for a file demanded either.
-      if (deps.letGo?.() === true) return Promise.resolve();
       let job: Job | undefined;
       const qi = queue.findIndex((j) => j.id === id && j.piece === piece);
       if (qi >= 0) job = queue.splice(qi, 1)[0];

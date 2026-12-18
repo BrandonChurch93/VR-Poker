@@ -26,6 +26,11 @@ interface Made {
   letGo?: (page: Page) => boolean;
   /** Stands in for the made-up site's own fetch (the packs' rows). */
   fetchBytes?: (url: string) => Promise<ArrayBuffer | null>;
+  /** True: this decode does not come back until the row lets it (`decoding`). `what` is the made-up file's own
+   *  word of itself: a line is 1.5 s on one channel, a sound two channels, the probe 0.25 s. */
+  heldDecode?: (what: { seconds: number; channels: number }) => boolean;
+  /** The megabytes of decoded lines the loader may keep (0: every line stays as it came until it is wanted). */
+  linesMb?: number;
 }
 const make = (o: Made = {}) => {
   const site = madeUpSite({ lines: LINES });
@@ -44,11 +49,14 @@ const make = (o: Made = {}) => {
     if (o.fails?.(url, nth, page)) throw new Error("the line dropped");
     return await (o.fetchBytes ?? site.fetchBytes)(url);
   };
-  const decode = (b: ArrayBuffer) => {
+  const decoding: { go: () => void; fail: () => void }[] = [];
+  const decode = async (b: ArrayBuffer) => {
     decoded.push(b);
+    const [, , seconds, channels] = new TextDecoder().decode(new Uint8Array(b)).split(" ");
+    if (o.heldDecode?.({ seconds: Number(seconds), channels: Number(channels) })) await new Promise<void>((go, no) => decoding.push({ go, fail: () => no(new Error("the decoder closed")) }));
     return audio.decodeAudioData(b);
   };
-  const loader = createLoader({ fetchBytes, decode, log: (t) => said.push(t), now: () => clock.at, letGo: () => (o.letGo ?? ((p: Page) => p.shut))(page) }, { decodedLineBytesPerSecond: audio.sampleRate * 4 });
+  const loader = createLoader({ fetchBytes, decode, log: (t) => said.push(t), now: () => clock.at, letGo: () => (o.letGo ?? ((p: Page) => p.shut))(page) }, { decodedLineBytesPerSecond: audio.sampleRate * 4, ...(o.linesMb === undefined ? {} : { decodedLinesMb: o.linesMb }) });
   const carryAll = async (most = 5000) => {
     let carried = 0;
     while (onTheWay.length && carried < most) {
@@ -66,7 +74,25 @@ const make = (o: Made = {}) => {
     return over ? "ended" : "still waiting";
   };
   const count = (s: string) => LINES.filter((id) => loader.fileState(id) === s).length;
-  return { site, loader, said, clock, page, asked, asks, onTheWay, carryAll, decoded, ends, count };
+  /** Lets every decode on its way come back (or fail), and those that start meanwhile. */
+  const land = async (how: "go" | "fail" = "go") => {
+    let landed = 0;
+    while (decoding.length && landed < 5000) {
+      decoding.shift()?.[how]();
+      landed++;
+      await settle();
+    }
+    return landed;
+  };
+  const SOUNDS = Object.keys(site.manifest.items).filter((id) => site.manifest.items[id]?.kind === "sound" || site.manifest.items[id]?.kind === "loop");
+  /** What can be seen of the loader from outside: files loaded, buffers it gives, and what it said of a decode. */
+  const seen = (ids: string[]) => ({
+    loaded: ids.filter((id) => loader.fileState(id) === "loaded").length,
+    buffers: ids.filter((id) => loader.buffer(id) !== undefined).length,
+    undecodable: ids.filter((id) => loader.fileState(id) === "undecodable").length,
+    saidOfDecode: said.filter((t) => t.includes("does not decode")).length,
+  });
+  return { site, loader, said, clock, page, asked, asks, onTheWay, carryAll, decoded, decoding, land, seen, SOUNDS, ends, count };
 };
 
 describe("the loader: while the page lives (the control)", () => {
@@ -503,5 +529,104 @@ describe("a pack that comes empty, cut short or interrupted never reaches the de
     expect({ come: m.count("loaded") + m.count("fetched"), waiting: t.waiting, missing: t.missing, undecodable: t.undecodable, failed: t.failed }).toEqual({ come: LINES.length, waiting: 0, missing: 0, undecodable: 0, failed: 0 });
     expect(m.decoded.length).toBeGreaterThan(1);
     expect(m.decoded.every(wholeFile), "every decode was given a whole file of the site").toBe(true);
+  });
+});
+
+// B11716: shutdown while a decoder is working, or between fetching a probe and handing it to the decoder.
+describe("the decoder: a decode on its way when the page shuts down for good", () => {
+  const isLine = (w: { seconds: number; channels: number }) => w.channels === 1 && w.seconds === 1.5;
+  const isSound = (w: { seconds: number; channels: number }) => w.channels === 2;
+  const isProbe = (w: { seconds: number; channels: number }) => w.seconds === 0.25;
+  const NONE = { loaded: 0, buffers: 0, undecodable: 0, saidOfDecode: 0 };
+
+  it("the control: on a living page the same decodes come back and their files are loaded", async () => {
+    const m = make({ heldDecode: (w) => isLine(w) || isSound(w) });
+    m.loader.begin();
+    await settle();
+    expect(m.decoding.length, "decodes on their way").toBeGreaterThan(0);
+    await m.land();
+    await m.loader.idle();
+    expect({ lines: m.seen(LINES), sounds: m.seen(m.SOUNDS).loaded }).toEqual({ lines: { loaded: LINES.length, buffers: LINES.length, undecodable: 0, saidOfDecode: 0 }, sounds: m.SOUNDS.length });
+  });
+
+  it("a line's decode that comes back after the shutdown gives no loaded line and no buffer, and nothing follows it", async () => {
+    const m = make({ heldDecode: isLine });
+    m.loader.begin();
+    await settle();
+    const onTheWay = m.decoding.length;
+    expect(onTheWay, "line decodes on their way at the shutdown").toBeGreaterThan(0);
+    expect(m.seen(LINES), "before the shutdown").toEqual(NONE);
+    m.page.shut = true;
+    const [asks, decodes] = [m.asked.length, m.decoded.length];
+    expect(await m.land(), "decodes that came back after it").toBe(onTheWay);
+    expect({ ...m.seen(LINES), requests: m.asked.length - asks, decodesStarted: m.decoded.length - decodes }).toEqual({ ...NONE, requests: 0, decodesStarted: 0 });
+    expect(await m.ends(m.loader.idle()), "idle()").toBe("ended");
+  });
+
+  it("a sound's decode that comes back after the shutdown gives no loaded sound and no buffer", async () => {
+    const m = make({ heldDecode: isSound });
+    m.loader.begin();
+    await settle();
+    const onTheWay = m.decoding.length;
+    expect(onTheWay, "sound decodes on their way at the shutdown").toBeGreaterThan(0);
+    m.page.shut = true;
+    const [asks, decodes] = [m.asked.length, m.decoded.length];
+    expect(await m.land()).toBe(onTheWay);
+    expect({ ...m.seen(m.SOUNDS), requests: m.asked.length - asks, decodesStarted: m.decoded.length - decodes }).toEqual({ ...NONE, requests: 0, decodesStarted: 0 });
+    expect(await m.ends(m.loader.idle()), "idle()").toBe("ended");
+    expect(await m.ends(m.loader.buttonReady), "buttonReady").toBe("ended");
+  });
+
+  it("a decode that FAILS after the shutdown (a decoder closed under it) is not written down as a file that does not decode", async () => {
+    const m = make({ heldDecode: (w) => isLine(w) || isSound(w) });
+    m.loader.begin();
+    await settle();
+    expect(m.decoding.length).toBeGreaterThan(0);
+    m.page.shut = true;
+    await m.land("fail");
+    expect({ lines: m.seen(LINES), sounds: m.seen(m.SOUNDS) }).toEqual({ lines: NONE, sounds: NONE });
+    expect(await m.ends(m.loader.idle()), "idle()").toBe("ended");
+  });
+
+  it("a line fetched and not yet decoded is given to no decoder after the shutdown, by want or by demand", async () => {
+    const m = make({ linesMb: 0 });
+    m.loader.begin();
+    await m.loader.idle();
+    expect(m.count("fetched"), "lines kept as they came").toBe(LINES.length);
+    m.page.shut = true;
+    const decodes = m.decoded.length;
+    m.loader.want(["A1.01", "D2.02"]);
+    const p = m.loader.demand("A1.02");
+    await settle();
+    expect(await m.ends(p), "the demand").toBe("ended");
+    expect({ ...m.seen(LINES), decodesStarted: m.decoded.length - decodes }).toEqual({ ...NONE, decodesStarted: 0 });
+  });
+
+  it("the start's probe: its decode that comes back after the shutdown does not make a start that is ready", async () => {
+    const m = make({ heldDecode: isProbe });
+    const start = m.loader.start();
+    await settle();
+    expect(m.decoding.length, "the probe's decode on its way").toBe(1);
+    m.page.shut = true;
+    const asks = m.asked.length;
+    await m.land();
+    const r = await start;
+    expect({ state: r.state, set: r.set, requests: m.asked.length - asks }).toEqual({ state: "nothing-shipped", set: null, requests: 0 });
+    expect(await m.ends(m.loader.buttonReady), "buttonReady").toBe("ended");
+  });
+
+  it.each(["manifest", "probe"] as const)("drops a late %s before parsing or decoding it", async (part) => {
+    const m = make({ held: (url) => part === "manifest" ? url === MANIFEST_URL : url !== MANIFEST_URL });
+    const start = m.loader.start();
+    await settle();
+    expect(m.onTheWay).toHaveLength(1);
+    m.page.shut = true;
+    const asks = m.asked.length;
+    await m.carryAll();
+    expect(await start).toMatchObject({ state: "nothing-shipped", set: null, probes: [] });
+    expect({ requests: m.asked.length - asks, decoded: m.decoded.length, warnings: m.said }).toEqual({ requests: 0, decoded: 0, warnings: [] });
+    if (part === "manifest") expect(m.loader.manifest().items).toEqual({});
+    expect(await m.ends(m.loader.buttonReady)).toBe("ended");
+    expect(await m.ends(m.loader.idle())).toBe("ended");
   });
 });
