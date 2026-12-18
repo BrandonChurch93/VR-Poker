@@ -1246,3 +1246,5 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 1:47 PM MT heartbeat. MEASURED (scratch, not committed): B11813 rough.5 whole night exit 0, 430 s, Sal within 60 degrees at 0 ticks, counted apart 738 ticks; B11801 patched salshow/salshowturn 13 passed, 3 todo on T6 and on bd89d6abae0e. Mails 2412 to 2415 sent.
 - MEASURED: PIN2's test alone on T6 and on the pin: 2 failed, 3 passed, his right hold's longest step 66.8 mm against the bar 60; T6 + SH2 + LH + PIN2: 5 passed, exit 0, 82 s.
 - UNKNOWN: B11834 stale-card control and tsc (queued); a real headset. Nothing pushed but these notes.
+
+- 2:03 PM Dec 18 heartbeat. MEASURED: men.rollbreak on the T6 scratch exit 1 (1 of 9: his action's ticks [21448, 21500] against [21480, 21532], line 299); B11790 patch on T6 scratch: table.salshow and table.salshowturn each 1 failed (8008 against 8308; '+3'). Take-off variant and controls queued, not yet run. Nothing called MET; a real headset is UNKNOWN.
