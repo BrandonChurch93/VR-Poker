@@ -20,6 +20,7 @@ import { isManName, secondsToTicks } from "./catalog";
 import { hairAt, salsPartAt, toAnotherPart } from "./clipzone";
 import type { ClippersZone, HandOnManAction, ItemUseAction } from "./items";
 import { lensOf, manInLens } from "./printpicture";
+import { HELD_AT_AXIS } from "../scenes/table/things";
 import { flightStaysOverTheTop, ROCKET_FLIGHT } from "./rocket";
 import { manInStream } from "./stream";
 
@@ -494,6 +495,13 @@ export interface WorkMemory {
   cutterEndedAt: Record<HandSide, number>;
   /** Last cutter contact made by each grip. A man reaching back to the same spot is not another player action. */
   cutterKept: Record<HandSide, Map<ManName, Vec3>>;
+  /** Last contact of each empty hand, in real (not collision-resolved) wrist coordinates. */
+  touchKept: Record<HandSide, Map<ManName, Vec3>>;
+  /**
+   * A separate contact per man and zone, scoped to this grip of a running pair of clippers. `pass`: the parts heard
+   * since the blade last came on a head (B11201): one pass that never leaves his head hears each part of him once.
+   */
+  clipKept: Map<string, { side: HandSide; at: Map<string, Vec3>; pass: Set<string>; heard?: { man: ManName; wrist: Vec3; trail: Vec3; blade: Vec3; own: Vec3 }; rested?: { man: ManName; wrist: Vec3; blade: Vec3; own: Vec3 }; stand?: Vec3; stood?: { blade: Vec3; own: Partial<Record<ManName, Vec3>> }; fast?: boolean }>;
   /** The boombox's key each hand's index fingertip was on at the last tick (src/shop/boomkeys.ts): a press is heard once. */
   keyOn: KeysOn;
 }
@@ -518,8 +526,36 @@ export const newWorkMemory = (): WorkMemory => ({
   cutterAt: { left: null, right: null },
   cutterEndedAt: { left: -1e9, right: -1e9 },
   cutterKept: { left: new Map(), right: new Map() },
+  touchKept: { left: new Map(), right: new Map() },
+  clipKept: new Map(),
   keyOn: newKeysOn(),
 });
+
+// The man can lean out and back without a new gesture by the player. Re-arm
+// only when the player's hand leaves the remembered place, not on a timer.
+/**
+ * Where a place that trails the real wrist by a resting hand's jitter (HELD_AT_AXIS.nearAxisM) stands now: where it
+ * stood, while the wrist is within that band of it; else on the line to the wrist, the band behind it (less one part
+ * in 1e9, so that a wrist that then stands is within the band by the same sum, not out of it by a rounding).
+ */
+const trailed = (was: Vec3, wrist: Vec3): Vec3 => {
+  const d: Vec3 = [wrist[0] - was[0], wrist[1] - was[1], wrist[2] - was[2]];
+  const len = Math.hypot(d[0], d[1], d[2]);
+  if (len <= HELD_AT_AXIS.nearAxisM) return was;
+  const k = (HELD_AT_AXIS.nearAxisM / len) * (1 - 1e-9);
+  return [wrist[0] - d[0] * k, wrist[1] - d[1] * k, wrist[2] - d[2] * k];
+};
+const withdraw = <K>(contacts: Map<K, Vec3>, wrist: Vec3): void => {
+  for (const [key, at] of contacts) if (dist(wrist, at) > CUTTER_REACH_M) contacts.delete(key);
+};
+
+// Capture the settled position, not just the edge crossed on the way in.
+// Never alias the moving wrist, or follow an outgoing hand to its new place.
+const remember = <K>(contacts: Map<K, Vec3>, key: K, wrist: Vec3): void => {
+  const at = contacts.get(key);
+  if (!at) contacts.set(key, [...wrist]);
+  else { at[0] = wrist[0]; at[1] = wrist[1]; at[2] = wrist[2]; }
+};
 
 /**
  * Whether running clippers at `at` are AT A MAN'S HAIR (the lead's B3301 (4), B3370). A man whose head is given as
@@ -683,6 +719,7 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     mem.on.delete(id);
     mem.zoneAt.delete(id);
     mem.cutting.delete(id);
+    mem.clipKept.delete(id);
     out.push({ item: "clippers", kind: "let_go" });
   }
   // THE LIGHTER LET GO OF WITH ITS FLAME UP: the lid shuts (put down, dropped, thrown or gone, as the clippers stop).
@@ -815,12 +852,201 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
           const toOtherPart = atHair && man !== null && zone !== null && was !== undefined && toAnotherPart(man, was, zone);
           // HAIR, NOT SKIN (B11140): his skin and Sal's bald top are no hair. The cut's voice is for hair alone.
           const inHair = atHair && zone !== "skin" && zone !== "bald";
-          if (man !== null && zone !== null && atHair && mem.on.has(id) && (worked || cameToHair || toOtherPart)) {
-            out.push({ item: "clippers", kind: "cut", man, zone });
-            if (inHair) mem.cutting.add(id);
+          // The visible tool can be pushed over 15 cm by a moving head even
+          // though the player holds still. Measure withdrawal at the real wrist.
+          const more = world.hands?.more?.[side];
+          const wrist = isPlace(more?.real?.p) ? more.real.p : here;
+          let grip = mem.clipKept.get(id);
+          const handoff = grip !== undefined && grip.side !== side;
+          if (worked || handoff || !mem.on.has(id)) {
+            mem.clipKept.delete(id);
+            grip = undefined;
           }
-          if (atHair && zone !== null) mem.zoneAt.set(id, zone);
-          else mem.zoneAt.delete(id);
+          if (grip) withdraw(grip.at, wrist);
+          // Where the blade is on the tick the hand comes to stand, in each man's head's own axes as drawn.
+          const stoodNow = (): { blade: Vec3; own: Partial<Record<ManName, Vec3>> } => {
+            const own: Partial<Record<ManName, Vec3>> = {};
+            for (const m of Object.keys(world.men ?? {}) as ManName[]) {
+              const d = drawnHeadOf(world, m, here);
+              if (d !== FAR && d !== null) own[m] = inHeadsAxes(d, here);
+            }
+            return { blade: [here[0], here[1], here[2]], own };
+          };
+          if (man !== null && zone !== null && atHair && mem.on.has(id)) {
+            const part = man + "." + zone;
+            // If he turns another part of his head into a stationary blade,
+            // that isn't a stroke. Leave the new zone available for the next
+            // movement by the player. v includes the turn of the real wrist.
+            const resting = isPlace(more?.v) && Math.hypot(...more.v) <= REST_HAND_MPS;
+            // ONE PASS (B11201): since the blade came on his head, (1) hair the pass has cut is not heard again
+            // (his grey once cut is raised as his skin: MEASURED, one stroke at 0.04 m a second up Sal's side gave
+            // his skin three times, once over the grey it had cut, and Sal took three fines); (2) a hand slower
+            // than the hands' rest is not heard again at a part the pass has been heard at, however far it has
+            // gone on his head (under that speed his move and the hand's are not told apart for certain: MEASURED
+            // without it, the same stroke gave his scalp three times and his bald top twice, the last of each as
+            // he moved under the leaving blade).
+            // A hand faster than the rest is heard again where it has left the kept place, as before (to Donnie's
+            // crown and back: the skin of his face twice). A new coming, off his head and on it again, likewise.
+            const again = grip?.at.has(part) === true || (grip?.pass.has(part) === true && (resting || inHair));
+            // WHO MOVED (B11177, B11190): a slow stroke on purpose is under REST_HAND_MPS too (MEASURED: the
+            // mullet-to-brow row of tests/shop.clipzone.test.ts leads the wrist at 0.04 m a second, and his skin
+            // was never heard). So the new part is HIS doing only when the hand rests (`resting`) AND the hand
+            // led the blade less than half of the way it has gone over his head since the clippers were last
+            // heard in this grip. The way is read in his head's own axes: from where the blade was then (`own`)
+            // to where it is now. The hand's share of it is the real wrist's way since, along it (`led` less
+            // `carried`: the visible tool can be pushed by his head, the real wrist is not); the rest is his
+            // (his move, and his push). No new number: a share of one way against its half, under the lead's bar.
+            // NOT THE LENGTHS OF THE TWO WAYS (the B11177 candidate): Sal turns his head when his skin is heard,
+            // and his turn is longer than a stroke (MEASURED, the bald-top-down row: 0.126 m against 0.079 m
+            // with the hand led at 0.125 m a second, his sides heard 23 ticks late; led at 0.04 m a second his
+            // grey was under the blade 71 ticks and never heard). A turn across the stroke takes none of it.
+            // Where his head is not given as drawn, or too far to be asked, the way cannot be read: the lead's
+            // bar alone decides, as before (MEASURED: Donnie leans his mullet into still clippers so, tick 2212).
+            const last = grip?.heard;
+            const drawnNow = last !== undefined && last.man === man ? drawnHeadOf(world, man, here) : null;
+            const hisSince = (from: { wrist: Vec3; blade: Vec3; own: Vec3 } | undefined): boolean => {
+              if (from === undefined || drawnNow === FAR || drawnNow === null) return true;
+              const carried = inHeadsAxes(drawnNow, from.blade);
+              const led = inHeadsAxes(drawnNow, [from.blade[0] + wrist[0] - from.wrist[0], from.blade[1] + wrist[1] - from.wrist[1], from.blade[2] + wrist[2] - from.wrist[2]]);
+              const now = inHeadsAxes(drawnNow, here);
+              const way: Vec3 = [now[0] - from.own[0], now[1] - from.own[1], now[2] - from.own[2]];
+              const mine = (led[0] - carried[0]) * way[0] + (led[1] - carried[1]) * way[1] + (led[2] - carried[2]) * way[2];
+              return mine * 2 <= way[0] * way[0] + way[1] * way[1] + way[2] * way[2];
+            };
+            // THE SLOW STROKE ON FROM A REST (B11201, the lead's of 9:37 PM MT): "after the hand has genuinely
+            // rested, ignore travel before that rest". `rested` is where the real wrist stood when a part was
+            // first found to be his doing; while the wrist is within a resting hand's jitter of that place
+            // (HELD_AT_AXIS.nearAxisM, the table's band for a hand that jitters: no new number) the hand rests:
+            // nothing is heard, and the way he carried the blade over his head is forgotten (`blade`, `own` are
+            // taken again; `wrist` is not, so the hand's own way since the rest adds up, signed). Past that band
+            // the hand has gone on of itself: the same share, of the way since the rest.
+            // MEASURED before: kept 500 ticks while his head turned 164 mm under the blade, then led on at
+            // 0.04 m a second for 120 mm: nothing was heard (his turn outweighed the stroke).
+            const rest = grip?.rested !== undefined && grip.rested.man === man ? grip.rested : undefined;
+            // ALONG HIS HEAD (B11223: "withdrawal straight away from his head alone is NOT a second touch"): the
+            // real wrist's way from a place, less its part straight off or on his head (the line from the middle
+            // of his head as drawn to the blade). A hand drawn straight off him has gone no way along him.
+            const middle = drawnNow !== FAR && drawnNow !== null ? drawnNow.p : null;
+            const alongHim = (from: Vec3): number => {
+              const d: Vec3 = [wrist[0] - from[0], wrist[1] - from[1], wrist[2] - from[2]];
+              if (middle === null) return Math.hypot(d[0], d[1], d[2]);
+              const r: Vec3 = [here[0] - middle[0], here[1] - middle[1], here[2] - middle[2]];
+              const rr = r[0] * r[0] + r[1] * r[1] + r[2] * r[2];
+              if (!(rr > 0)) return Math.hypot(d[0], d[1], d[2]);
+              const k = (d[0] * r[0] + d[1] * r[1] + d[2] * r[2]) / rr;
+              return Math.hypot(d[0] - r[0] * k, d[1] - r[1] * k, d[2] - r[2] * k);
+            };
+            const atRest = rest !== undefined && alongHim(rest.wrist) <= HELD_AT_AXIS.nearAxisM;
+            // WHERE THE HAND STANDS (`stand`; B11215, B11223, B11248): one place, the real wrist's where the hand came
+            // to rest: on the first tick it is slower than the hands' rest after a tick it was faster, or, for a hand
+            // that was never faster, on the first such tick it is within a resting hand's jitter (HELD_AT_AXIS.nearAxisM,
+            // the table's band: no new number) of the place that trails it (`trailed`: a hand that goes on one way,
+            // however slowly, is past that band on every tick; a hand that stops or turns back is within it).
+            // The place does not move while the wrist is within that band of it ALONG HIS HEAD: a wrist that trembles
+            // about the place it came to rest at, slowly or in fast small steps, stands, and a part that comes under
+            // the blade then is his doing ("no repeat fees for jitter"). A wrist past the band has gone: it strokes,
+            // and the new part is heard: at once if the hand is faster than the hands' rest, by its share of the way
+            // since it stood if it is slower.
+            // MEASURED before (d700ba03e): the hand was held to rest about the wrist's place on the tick a part was
+            // first found his doing, wherever in its trembling that was; a wrist trembling 9 mm each way about its
+            // place was 10.08, 10.40 and 10.27 mm from such a place on three ticks, past the band, and was heard
+            // (Sal's grey tick 1416; his scalp tick 1356, his bald top tick 2343).
+            // A hand that comes fast and turns within the band has not stood (tests/shop.clipzone.test.ts, the row
+            // run up from his grey: MEASURED his scalp heard 6 ticks late when it was held to).
+            const lastHere = last !== undefined && last.man === man ? last : undefined;
+            const near = lastHere !== undefined && Math.hypot(wrist[0] - lastHere.trail[0], wrist[1] - lastHere.trail[1], wrist[2] - lastHere.trail[2]) <= HELD_AT_AXIS.nearAxisM;
+            const standWas = grip?.stand;
+            if (grip !== undefined) {
+              if (grip.stand !== undefined && alongHim(grip.stand) > HELD_AT_AXIS.nearAxisM) grip.stand = grip.stood = undefined;
+              if (grip.stand === undefined && resting && (grip.fast === true || near)) {
+                grip.stand = [wrist[0], wrist[1], wrist[2]];
+                grip.stood = stoodNow();
+                if (grip.heard !== undefined) grip.heard = { ...grip.heard, trail: grip.stand };
+              }
+              grip.fast = !resting;
+            }
+            const stand = grip?.stand;
+            const stands = stand !== undefined;
+            const byHim = stands || (hisSince(last) && (rest === undefined || atRest || hisSince(rest)));
+            const byHimFast = lastHere !== undefined && middle !== null && stands;
+            // A COMING TO A HAND THAT STANDS (B11248, a private try): with no kept contact left in this grip (a stroke
+            // took the wrist off them and ended off his head), his head turned into the standing hand was heard as
+            // a coming. MEASURED: the wrist 2.42 mm and 0.00 mm from its standing place, Sal's scalp heard ticks
+            // 2763 and 2493, the first of them the third use: $10 left the card.
+            // A HAND THAT COMES AGAIN (B11257, a private try): with no kept contact the new part is his doing only
+            // if the hand stands AND the blade's way over his head since the hand came to stand there is his by the
+            // same share (`hisSince`, from the standing place): a hand that slowed and came on him of itself led
+            // the blade all of that way and is heard. Off his head the hand's standing is kept by the same rule
+            // (below), its whole way counted: a hand drawn off him and brought back has not stood. Here too the
+            // WHOLE way from the standing place is counted, not the way along his head alone: a hand that comes
+            // straight on him comes. MEASURED without (first fit, 9e8e6dfbd): slowed 60 mm short of Donnie's far ear
+            // and led straight on him at 0.04 m a second, the wrist was 6 to 32 mm from where it slowed and his
+            // skin, under the blade from tick 1907, was not heard; his mullet was, tick 1953.
+            const stoodOwn = grip?.stood?.own[man];
+            const hisSinceStood = stand === undefined || grip?.stood === undefined || stoodOwn === undefined || hisSince({ wrist: stand, blade: grip.stood.blade, own: stoodOwn });
+            // Two more, from the second fit (72b75a034; tests/shop.touch-controls.test.ts, "once by each hand", was
+            // RED with it: the right hand's use twice). (1) A hand that comes to stand on this very tick brought the
+            // blade here itself: the standing place is to be an earlier tick's (MEASURED: tick 2299, the wrist 0.00 mm
+            // from a place taken that tick, his skin held his doing). (2) The way straight OFF his head is not
+            // counted, as before (B11223); the way straight ON him is (MEASURED: tick 2558, the hand drawn off him,
+            // 17.37 mm in all and 8.79 mm along him, his skin heard on the retreat).
+            const comeOn = (from: Vec3): number => {
+              const d: Vec3 = [wrist[0] - from[0], wrist[1] - from[1], wrist[2] - from[2]];
+              if (middle === null) return Math.hypot(d[0], d[1], d[2]);
+              const r: Vec3 = [here[0] - middle[0], here[1] - middle[1], here[2] - middle[2]];
+              return d[0] * r[0] + d[1] * r[1] + d[2] * r[2] > 0 ? alongHim(from) : Math.hypot(d[0], d[1], d[2]);
+            };
+            const stoodWhole = stand !== undefined && stand === standWas && comeOn(stand) <= HELD_AT_AXIS.nearAxisM;
+            const movedByMan = !again && grip !== undefined && (grip.at.size > 0 || (stoodWhole && hisSinceStood)) && (resting ? byHim : byHimFast);
+            if (!again && !movedByMan && (worked || handoff || came || cameToHair || toOtherPart)) {
+              out.push({ item: "clippers", kind: "cut", man, zone });
+              if (inHair) mem.cutting.add(id);
+              if (!grip) mem.clipKept.set(id, grip = { side, at: new Map(), pass: new Set(), fast: !resting });
+              remember(grip.at, part, wrist);
+              grip.pass.add(part);
+              const drawnThen = drawnHeadOf(world, man, here);
+              // A hand that comes moving has come from behind: the trailing place begins the band behind it on
+              // its own way (as it would trail had it been followed). Where the hand stands, it is that place.
+              const speed = isPlace(more?.v) ? Math.hypot(...more.v) : 0;
+              const behind: Vec3 = !resting && isPlace(more?.v) && speed > 0 ? trailed([wrist[0] - (more.v[0] / speed) * HELD_AT_AXIS.nearAxisM * 2, wrist[1] - (more.v[1] / speed) * HELD_AT_AXIS.nearAxisM * 2, wrist[2] - (more.v[2] / speed) * HELD_AT_AXIS.nearAxisM * 2], wrist) : [wrist[0], wrist[1], wrist[2]];
+              const trail = stand ?? (lastHere !== undefined ? trailed(lastHere.trail, wrist) : behind);
+              grip.heard = drawnThen !== FAR && drawnThen !== null ? { man, wrist: [wrist[0], wrist[1], wrist[2]], trail, blade: [here[0], here[1], here[2]], own: inHeadsAxes(drawnThen, here) } : undefined;
+              grip.rested = undefined;
+            } else if (movedByMan && grip && drawnNow !== FAR && drawnNow !== null) {
+              if (rest === undefined) grip.rested = { man, wrist: stand ?? [wrist[0], wrist[1], wrist[2]], blade: [here[0], here[1], here[2]], own: inHeadsAxes(drawnNow, here) };
+              else if (atRest) grip.rested = { man, wrist: rest.wrist, blade: [here[0], here[1], here[2]], own: inHeadsAxes(drawnNow, here) };
+            } else if (grip && again && !resting) {
+              // Faster than the rest at a part it was heard at: the trailing place and the way's beginning go with it.
+              const drawnKept = drawnHeadOf(world, man, here);
+              if (lastHere !== undefined && drawnKept !== FAR && drawnKept !== null) grip.heard = { man, wrist: [wrist[0], wrist[1], wrist[2]], trail: stand ?? trailed(lastHere.trail, wrist), blade: [here[0], here[1], here[2]], own: inHeadsAxes(drawnKept, here) };
+            } else if (grip && again && resting) {
+              remember(grip.at, part, wrist);
+              // The way is read from where the hand last rested at a part it was heard at, as the kept place is
+              // (the settled place, not the edge crossed on the way in: MEASURED, Donnie's cheek was heard 63 mm
+              // of the hand's way before it stood, and that way was taken for a stroke 913 ticks later).
+              const drawnKept = drawnHeadOf(world, man, here);
+              if (drawnKept !== FAR && drawnKept !== null) grip.heard = { man, wrist: [wrist[0], wrist[1], wrist[2]], trail: stand ?? (last !== undefined && last.man === man ? trailed(last.trail, wrist) : [wrist[0], wrist[1], wrist[2]]), blade: [here[0], here[1], here[2]], own: inHeadsAxes(drawnKept, here) };
+              grip.rested = undefined;
+            }
+            if (!movedByMan) mem.zoneAt.set(id, zone);
+          } else {
+            mem.zoneAt.delete(id);
+            grip?.pass.clear();
+            if (grip) {
+              grip.rested = undefined;
+              // OFF HIS HEAD THE HAND STANDS BY THE SAME RULE (B11257, a private try); there is no head to go along,
+              // so the wrist's whole way from the standing place is counted, and the trailing place follows it.
+              const slow = isPlace(more?.v) && Math.hypot(...more.v) <= REST_HAND_MPS;
+              if (grip.stand !== undefined && dist(wrist, grip.stand) > HELD_AT_AXIS.nearAxisM) grip.stand = grip.stood = undefined;
+              const nearOff = grip.heard !== undefined && dist(wrist, grip.heard.trail) <= HELD_AT_AXIS.nearAxisM;
+              if (grip.stand === undefined && slow && (grip.fast === true || nearOff)) {
+                grip.stand = [wrist[0], wrist[1], wrist[2]];
+                grip.stood = stoodNow();
+              }
+              if (grip.heard !== undefined) grip.heard = { ...grip.heard, trail: grip.stand ?? trailed(grip.heard.trail, wrist) };
+              grip.fast = !slow;
+            }
+          }
           // THE CUT'S VOICE ENDS WHEN THEY LEAVE HIS HAIR (the lead's B3537 (3); the list: "while the clippers are
           // in hair"). Switched off at his hair, the switch-off ends it (src/shop/items.ts).
           // Run from his hair on to his skin, never off his head, they have left his hair too (B11140): the cut's
@@ -1044,7 +1270,7 @@ export const cutterHeard = (world: Readonly<World>, tick: number, tickHz: number
     const kept = mem.cutterKept[side];
     if (!cutter) kept.clear();
     if (cutter && isPlace(cutter.p)) {
-      for (const [name, from] of kept) if (dist(cutter.p, from) > CUTTER_REACH_M) kept.delete(name);
+      withdraw(kept, cutter.p);
       let least = CUTTER_REACH_M;
       const near = (name: ManName, p: unknown) => {
         if (!isPlace(p)) return;
@@ -1121,7 +1347,14 @@ export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | 
       if (more.blockedBy?.man === atGlass.man || (drawn !== FAR && drawn !== null && outOfHead(drawn, real, HEAD_MARGIN_M) <= 1)) withHim = atGlass.man;
     }
     const slow = (on: ManName, at: Vec3): HandOnManAction => (overMiddle(world, on, at) >= CROWN_OVER_EYES_M ? (on === "Sal" ? { kind: "head_pat", man: on } : { kind: "hair_ruffle", man: on }) : { kind: "pat", man: on });
-    if (man !== null && mem.touching[side] === null && tick - mem.touchEndedAt[side] >= TOUCH_AGAIN_SECONDS * tickHz && isPlace(real)) {
+    const kept = mem.touchKept[side];
+    if (!st || st.holds !== null || !isPlace(real)) kept.clear();
+    else if (kept.size) withdraw(kept, real);
+    if (man !== null && isPlace(real) && speed <= REST_HAND_MPS && (kept.has(man) || mem.touching[side] === man)) {
+      remember(kept, man, real);
+    }
+    if (man !== null && !kept.has(man) && mem.touching[side] === null && tick - mem.touchEndedAt[side] >= TOUCH_AGAIN_SECONDS * tickHz && isPlace(real)) {
+      remember(kept, man, real);
       const curl = inputs?.hands?.[side]?.curl;
       const fist = Array.isArray(curl) && (Number(curl[2]) + Number(curl[3]) + Number(curl[4])) / 3 >= handsTuning.grabFist;
       if (fast >= FAST_HAND_MPS && fist) out.push({ kind: "fist", man });
