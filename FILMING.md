@@ -177,6 +177,8 @@ What these figures are not:
 
 ## 6. MEASURED and UNKNOWN
 
+MEASURED December 18, 2026, on `05133cef0e9c` (tree `374d41577d5c`, `src` `9c5d04960024`): all 36 guide addresses played in 26,647 ticks, and all 125 targeted night and keys tests passed. With shipped audio timings, `gate-night.ts` passed seeds 1987, 1988 and 1989 in both `capture` and `autopilot`. The player left after 23, 16 and 17 hands respectively. Each mode ran 317,864 ticks with 52 distinct cards on every tick, no stuck turns and no prohibited line repeats. Separate replays balanced all four seats, the pot and net house receipts against the opening $800 plus recorded top-ups on every tick. `npm run parts` failed: 1,815 of 1,838 passed; `sound.tape.load` and 22 F1 voice entries were still marked `stand-in`. Earlier results below are historical. No headset was tested.
+
 MEASURED December 17, 2026, on the game at eb9c2a448: all 36 distinct addresses in this guide played, including the shop collection. The check stepped 26,647 ticks with the shipped audio timings. This was a game-engine check, not a browser or headset test.
 
 Historical measurements from December 15, 2026, on c0d9bd55 unless the line names another:
