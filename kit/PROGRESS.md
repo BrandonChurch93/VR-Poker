@@ -13,7 +13,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review stop 3 (Phase 7, holds `BUILD COMPLETE`): not reached
 - Quality check: not reached
 - Wake-up: set. MEASURED Dec 1, 2026, 9:07 PM MT: one repeating automation in this chat, "VR Poker build wake-up", id `7afda3d3-5e1b-4379-bea9-a7c505cb2c74`, every 30 minutes (`work.statusMaxGapMinutes`), first fire 9:36 PM MT. Every status is delivered in the chat. It notifies Brandon's phone or the web only when a status carries a decision, a review stop, a finished phase or a blocker (Decision B1), and never between 9:00 PM and 7:00 AM MT unless Brandon has written in this chat within the last hour (the manager's call, Dec 1, 9:22 PM MT). What was held is notified once with the first status after 7:00 AM MT. Its prompt was edited to say so at 9:24 PM MT (MEASURED: saved).
-- Held notifications (quiet hours): Dec 17, Status 721: two-stack call in the local P emulator, one replacement still on the felt at showdown; private one-touch and glass cleanup tests. Status 722: private desktop Vince payout $120, $800 conserved at every sample, second ante, Help, Leave and independent keyboard entrance; stock browser launch test still red. Status 723: fifth card taken, shown and paid in the local P controller emulator, Vince's three nines won $200, all $800 and 52 cards counted, hand two; private payment checks 4/4. Status 724: a new night picked up money with an already closed hand in 95 of 96 test ticks, not on resume; exact joint replay of the emulator payout, four desktop antes and one reaction each to stationary clippers. Status 725: closed-hand entry fix and recovery in private V3, same five cards recovered, interrupted $20 paid once, signed-out one-card exchange, whole-hand replay data ready but not yet a video. Status 726: signed-out exchange and free check, 127 Q files verified privately, delayed speech cuts 10 bad of 12 to zero, 23 sound gaps and the opening frames of the whole-hand preview. Status 727: private Q traded one, paid Sal $100, brought up Help on hand two and returned to a new $200 seat; 14 speech checks green, suspended audio still open. Status 728: closed grips stayed empty on entry and reconnection in the private Q controller emulator; 53 speech checks passed, Sal still reacts to a small shake of the clippers. Status 729: private Q controller entry led to exactly one $10 ante over 552 steps, the forced turn after a raise passed the first Sal replay, and 210 opening frames were verified. Status 730: private Sal payment and movement checks 23/23; 14,288 simulated audio interruption cases with no timing miss; two more frames of the opening conversation, not a finished hand. Status 731: signed-out Build P traded one card, called $20, paid Sal $100 and started a fresh $200 seat; clicking the canvas did not return focus. First 360 preview frames checked, no complete hand yet. Include once in the first notification after 7 AM MT. Status 732: Q click-back fix, one $10 drag, second hand and fresh $200 without reload. Seven scripted nights logged 2,070 plays and three stops, no duplicate stops. First 375 frames of the separate whole-hand take verified. Status 733: a lost mouse-up kept the $200 seat intact, fresh ante paid once, four of spades returned free, a different card traded. Private regression 6/6 and first 15 s of the preview verified.
+- Held notifications (quiet hours): Dec 17, Status 721: two-stack call in the local P emulator, one replacement still on the felt at showdown; private one-touch and glass cleanup tests. Status 722: private desktop Vince payout $120, $800 conserved at every sample, second ante, Help, Leave and independent keyboard entrance; stock browser launch test still red. Status 723: fifth card taken, shown and paid in the local P controller emulator, Vince's three nines won $200, all $800 and 52 cards counted, hand two; private payment checks 4/4. Status 724: a new night picked up money with an already closed hand in 95 of 96 test ticks, not on resume; exact joint replay of the emulator payout, four desktop antes and one reaction each to stationary clippers. Status 725: closed-hand entry fix and recovery in private V3, same five cards recovered, interrupted $20 paid once, signed-out one-card exchange, whole-hand replay data ready but not yet a video. Status 726: signed-out exchange and free check, 127 Q files verified privately, delayed speech cuts 10 bad of 12 to zero, 23 sound gaps and the opening frames of the whole-hand preview. Status 727: private Q traded one, paid Sal $100, brought up Help on hand two and returned to a new $200 seat; 14 speech checks green, suspended audio still open. Status 728: closed grips stayed empty on entry and reconnection in the private Q controller emulator; 53 speech checks passed, Sal still reacts to a small shake of the clippers. Status 729: private Q controller entry led to exactly one $10 ante over 552 steps, the forced turn after a raise passed the first Sal replay, and 210 opening frames were verified. Status 730: private Sal payment and movement checks 23/23; 14,288 simulated audio interruption cases with no timing miss; two more frames of the opening conversation, not a finished hand. Status 731: signed-out Build P traded one card, called $20, paid Sal $100 and started a fresh $200 seat; clicking the canvas did not return focus. First 360 preview frames checked, no complete hand yet. Include once in the first notification after 7 AM MT. Status 732: Q click-back fix, one $10 drag, second hand and fresh $200 without reload. Seven scripted nights logged 2,070 plays and three stops, no duplicate stops. First 375 frames of the separate whole-hand take verified. Status 733: a lost mouse-up kept the $200 seat intact, fresh ante paid once, four of spades returned free, a different card traded. Private regression 6/6 and first 15 s of the preview verified. Status 734: private desktop refused the keys shortcut outside the game, staked once back at the table, tied, lost the redeal to Sal and began a fresh $200 night without a reload.
 - Dec 17, 7:06 AM MT. First morning status 653 delivered directly without suppressing the notification. It carried the overnight 598 through 652 roll-up: Build O signed out, controller draws and the keys both ways, restarts, camera, refunds and waits over 90 seconds, cassette, drink, broken glass and its paid replacement, Table Tests 28 to 35. No new approval, no manager.
 - Extensions: 0
 - Shared rules: `kit/shared/` copied from `studio-workflow` at commit `f3d58b2` (f3d58b2b2908e0f5203ea423ada4687ccb104ec0, Nov 28, 2026) by the Builder on Dec 1, 2026, 9:07 PM MT. MEASURED: all six files are byte for byte the planner's copy; the studio repo has no `anchors/` folder.
@@ -53,6 +53,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 ```
 
 ## Latest pictures
+
+- Status 734, Dec 17, 2026, 11:49:46.132 PM MT. Decision needed: None. Direct in chat, quiet notice held. play out/work/lead/Status734/attached, all VR Poker: Working Look 2038 Ten dollars left, 2039 The keys offer, 2040 Keys against three fifties, 2041 Fresh night after losing the keys (1280x768 JPG, private desktop). SHA256 in order 390af62c8aa01ac58a3f2c981d553be6556b6c1878a793d735b11203d40bd42b, 931b4088539c6dcabaa6df5edba2d7a810761b847074f63e2aea49c75efd9761, 096bca7fd2282c90eb84a04773d4aa105e838b46fb1072c186e94ceacaf726af, 37bbb62c7b0933dc7e6d1755956b38146b3bf8b37cbf7f3ac2cd2038a6151d8f. Latest finished clip still Table Test 43 Sal and the extinguisher, 1280x720 H.264 AAC 1.5 s, SHA256 29d8c6b026ed14d7a66a3ac614c8ee7f664f584983f7b61c4a5bf04454973858. Not the unfinished whole hand.
 
 - Status 733, Dec 17, 2026, 11:34:18.140 PM MT. Decision needed: None. Direct in chat, quiet notification held. play out/work/lead/Status733/attached, all VR Poker: Working Look 2034 Interrupted ante, 2035 Four of spades in hand, 2036 Free return to the felt, 2037 Trading the eight instead (1280x768 JPG, private desktop, not the public build). SHA256 in order b86b66121f9d379a6c68686a8959511221dc757a69f333e3ce6efed8fbab2f5c, 7ade5c0c20df0e5ca610a32c2418746684606ab998b5420c3d64ef52f3c2ffc5, 370089f47576cc76cc3cc9ad17deaeed39dba3b95abd2c70ad0e7fba97d9a7ab, 5263d06c93a12dc5207c42e6e3a8771cc9f067c230ae4219406b246de21c0c39. Newest finished clip Table Test 43 Sal and the extinguisher 1280x720 H.264 AAC 1.5 s SHA256 29d8c6b026ed14d7a66a3ac614c8ee7f664f584983f7b61c4a5bf04454973858. OP5 unfinished.
 
@@ -946,13 +948,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 17, 2026, 11:47 PM MT
+- Tick: Dec 17, 2026, 11:50 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 275 h 18 min (open); phase 4 275 h 18 min (open); phase 5 275 h 18 min (open); phase 6 50 h 33 min (open); phase 7 50 h 33 min (open).
-- Last status: Dec 17, 2026, 11:34 PM MT, 13 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 275 h 21 min (open); phase 4 275 h 21 min (open); phase 5 275 h 21 min (open); phase 6 50 h 37 min (open); phase 7 50 h 37 min (open).
+- Last status: Dec 17, 2026, 11:49 PM MT, 1 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -3644,6 +3646,9 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B11284/94. B11284 exited after 83/88 in combined file run. Isolated heldlines runs seeds 2, 3, 1987 each 3/3 and types 0 in that copy. Not a pass of the combined job. Handoff typecheck B11294 time limit 160 s exited 124, orphan gone by 11:47. No more local heavy jobs together. Use an isolated worker next.
 - B11295. Re-run this third clippers change in isolated B11250/q with actual test blobs c6067cc6b6 and 57bc66b60, production c975d98613e1342188900e5c07ea8051507163aa. Borders timed out without results in the resource stall, jerks 3/3. Keep seated-hair Vince, buy.short, Hold E and T failures visible, no fourth change.
 - B11296. Continue the seat work on the actual embedded game. Exercise going broke and offering the keys, including losing page focus, finishing the night and paying a fresh ante. Do not force a winner or write game state.
+- B11296 result. MEASURED private bust-b.log a23345e2b37dab8b2139445675325bf83328b9ef04c9a50af6857b4aa4c0e01c, seed 38139. $200, $110, $10, then $0. Keys offered t18349. Y outside the frame ignored. On returning, the click alone staked nothing, Y staked once t18545. Donnie, Vince and Sal matched $50 each. Tie t21233. Lost to Sal on redeal t23642. Farewell t24294, night two with keys and $200, one $10 ante t281. No navigation or page error. Private test-only 49c8cd6d98eb50cc9563817c3215aa4ab52eb505, parent 201b4ca36, tests/page.seatpress.test.ts cb82a1a48bfc570067d42f346cc59a3b81a94e99. Reverse patch check clean here. Returned log: 1 passed, 6 skipped in targeted run; not yet 7/7.
+- B11297. Isolate the stalled borders checks as three describe filters of the original file on exact B11250/q third change snapshot SHA256 439f997a2753cd27ac24586a4568f54c9d8b81b9988b99057103aed923a1ffcd. No fourth trial. The 5 control files passed here: 3 + 30 + 13 + 4 + 8. Do not take the separate fix15 mouse approach on its 9/9 alone: worker still reports five of eight v8 cases and five of 91 other checks red. No change to public P.
+- B11298. Ask for the full seven embedded desktop cases and a separate refusal or legal departure at the offer, no inputs written to game state. The cost gate confirms 4,162 of 25,407 on 117 unkept takes. Total remains 407 over 25,000. No purchase.
 
 ## Calls by the manager
 
@@ -3772,6 +3777,8 @@ none
 none
 
 ## Open items
+
+- Dec 17, 11:51 PM MT. A genuine lost keys night and fresh ante pass in the private desktop build. Check the refusal path separately. Recheck unchanged siren and type controls in isolation, both controller holds, clippers on boundaries, Vince seed 93, money and mouse release, cassette and whiskey. No public, paid or art change. Quest hardware UNKNOWN. P is the signed-out desktop build, its wrapper does not allow immersive entry.
 
 - Dec 17, 11:48 PM MT. Lost mouse-up and free return verified privately. Now audit a busted night, the two-hand Q emulator recording, cut-off siren comparison, clippers, restarts, Sal and Vince contact, moving mouse lay, cassette at the rail and whiskey. No new paid calls or permanent address. Public wrapper immersive permission absent, headset UNKNOWN. No quality round. No gameplay to main before Look lock.
 
@@ -4195,6 +4202,8 @@ none
 
 ## Running jobs
 
+- Dec 17, 11:51 PM MT. 46815 serial B11295 through touch-controls 58/58 not counting the expired borders. By-hands since 11:50:21, expected 530 s, limit 1060 s. Isolate borders on another machine. Lead drawing off (541 MiB disk free, 29 MiB shm); B11273 [54,61) and B11249 final archives here with SHA256s checked, media and packet checks next. Rechecked 14 keys, 15 image hashes, 16 git blobs from safe copies, tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798 and all 40 rules/config files match bbb452195.
+
 - Dec 17, 11:48 PM MT. B11287 94825 (650 s) and B11294 types (160 s) expired, no pass. B11295 46815 started 11:35:14 with B11294; borders 530 s expired during lead machine stall; jerks 3/3. Next serial clipzone, touch-kept, touch-again and touch-controls each expected 100 s, limit 200 s, by-hands expected 530 s, limit 1060 s. Only 555 MiB disk and 29 MiB shm, no drawing here. Rechecked 14 keys, 15 hashes, 16 blobs on safe copies and matched all 40 rules/config files to 6f45d537b. OP5 two workers as logged, verify returns outside game build.
 
 - Dec 17, 11:25 PM MT. MEASURED B11279 75548 exit 0 by 11:23:39. B11284 95171 from 11:24:08, single worker, 135 s each expected for nine controls files then types, 270 s limit each. B11286 packet check 59009 done. Disk 481 MiB free; no lead drawing. Rechecked tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798 by copy, 14 keys, 15 SHA256, 16 blobs, 40 rules/config files against b3344b2d4. OP5 continues [24,50) and [50,78).
@@ -4550,6 +4559,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 17, 11:51 PM MT. shop_wire_builder returned B11255 and seat_input_tester returned B11296. Sent shop_builder B11297, limit Dec 18 12:56 AM MT, and seat_input_tester B11298 by 12:58 AM. whole_game_joiner through 12:11 AM, talk_builder 12:37 AM, hand_preview_operator 12:49 AM, men_builder 12:51 AM, hand_preview_east 12:55 AM. Continue gameplay first.
 
 - Dec 17, 11:48 PM MT. Eight confirmed at 11:36. whole_hand_renderer finished B11249 and table_builder_twenty finished B11291, archives resent. seat_input_tester re-engaged for B11296 (12:58 AM MT). Continuing on Dec 18 MT: whole_game_joiner 12:11 AM, shop_wire_builder 12:12 AM, talk_builder 12:37 AM, hand_preview_operator 12:49 AM, men_builder 12:51 AM, hand_preview_east 12:55 AM. No former manager or quality passes.
 
@@ -6769,6 +6780,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 17, 11:51 PM MT. MEASURED remote main at bbb452195c62ef07e932a62d10b6ec901b663bb3 (Status 733). Send 734 journal and clock only. Private handoff commits and previews stay separate.
+
 - Dec 17, 11:48 PM MT. MEASURED Status 732 journal on main at 6f45d537b4171b82ee327a96f8d1ede03eb44835; 733 journal and clock only. Private commits, tests and packets stay out.
 
 - Dec 17, 11:16 PM MT. MEASURED Status 731 journal on main at b3344b2d4ac6c18befc10a37a319a46ae77ecaa1; no gameplay or site update.
@@ -7128,6 +7141,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 17, 2026, 11:49:46.132 PM MT. Status 734 direct in chat with Working Looks 2038 to 2041 and Table Test 43. Quiet notice held. Next status window 11:59:46.132 PM to Dec 18 12:19:46.132 AM MT. Continued the build. No phase, review, score, address or spending change.
 
 - Dec 17, 2026, 11:34:18.140 PM MT. Status 733 direct in chat with Working Looks 2034 to 2037 and Table Test 43. Quiet notification held. Window for 734: 11:44:18.140 PM to 12:04:18.140 AM MT Dec 18. The lead workspace stalled while testing; journal resumed during the window. Work continues, public P unchanged.
 
