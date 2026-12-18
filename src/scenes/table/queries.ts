@@ -316,10 +316,6 @@ export const hold = (things: ThingsSlice, id: string, side: HandSide, grip: Pose
   const t = thingById(things, id);
   if (!t || t.data.broken === true || t.where === "away" || t.where === "man" || typeof t.data.takeSince === "number" || isBrokenRoll(t) || collectedCash(t)) return false;
   if (isCard(t)) {
-    // B9872: provenance belongs to this grip, never to a normal pull from the fan.
-    if (t.data.rowPickup) delete t.data.rowPickup;
-    if (spotOf(t) === "row" && t.data.seat === "You" && !t.data.path && t.asleep && t.where === "table" &&
-        !isPastLineOf("You", [t.p[0], t.p[2]]) && playersFan(things).length === 4) t.data.rowPickup = true;
     if (spotOf(t) === "fan") pinchOut(things, id);
     else if (spotOf(t) === "row" || spotOf(t) === "flying") t.data.spot = "loose";
     else if (spotOf(t) === "deck" || spotOf(t) === "discards") { t.data.spot = "loose"; t.data.seat = ""; }
@@ -783,7 +779,6 @@ export const releaseTo = (things: ThingsSlice, id: string, at: readonly [number,
   if (!t || t.heldBy === null) return false;
   const place = letGoPlace(things, id, [at[0], at[1]]);
   if (!place) return false;
-  if (t.data.rowPickup) delete t.data.rowPickup;
   const faceUp = t.kind !== "card" || qTurn(t.q, [0, 1, 0])[1] > 0.6;
   // (A die is laid on the face the hand had nearest down: dieface.ts.)
   const sent = sendTo(things, t, place, t.kind === "die" ? dieSnap(t.q) : qLying(yawOf(t.q), faceUp), heads);
@@ -931,7 +926,6 @@ export const returnLostPlay = (things: ThingsSlice, id: string, side: HandSide):
   });
   const ticks = Math.max(0, ...back.map(({ t, home }) => homeWayTicks(things, t, home.at, home.q)));
   for (const { t, home } of back) {
-    delete t.data.rowPickup;
     t.data.spot = "row";
     t.data.faceUp = false;
     startHomeWay(things, t, home.at, home.q, ticks);
@@ -939,8 +933,33 @@ export const returnLostPlay = (things: ThingsSlice, id: string, side: HandSide):
   return back.length > 0;
 };
 
-export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 0, 0], heads?: HeadsSaid, releaseTick?: number, returnLook = false,
-  glassGuard?: () => import("../../hands/glass-arms").GlassArms): void => {
+// B11972: a card pulled out to inspect, a discard retrieved before the count,
+// and a free return picked up off the felt all go back by the same gesture.
+// Use the card still in the player's hand, not a remembered pickup or a new deal.
+const layBackAtFan = (things: ThingsSlice, t: Thing, v: Vec3): boolean => {
+  if (t.where !== "hand" || (t.heldBy !== "left" && t.heldBy !== "right") || t.data.path ||
+      t.owner !== "You" || t.data.seat !== "You" || spotOf(t) !== "loose") return false;
+  if (!(hyp3(...v) < 0.35) || isPastLineOf("You", [t.p[0], t.p[2]])) return false;
+  const hand = cardsOf(things).filter(c => c.data.seat === "You");
+  const slots = hand.map(c => c.data.slot);
+  if (hand.length > 5 || new Set(slots).size !== hand.length ||
+      !slots.every(s => typeof s === "number" && Number.isInteger(s) && s >= 0 && s < 5)) return false;
+  const other = t.heldBy === "left" ? "right" : "left";
+  const fan = hand.filter(c => spotOf(c) === "fan");
+  if (!fan.every(c => c.heldBy === other && c.owner === "You" && c.where === "hand") ||
+      !fan.some(c => hyp3(c.p[0] - t.p[0], c.p[1] - t.p[1], c.p[2] - t.p[2]) <= radiusOf(t))) return false;
+  t.data.spot = "fan";
+  t.heldBy = other;
+  return true;
+};
+
+interface ReleaseContext {
+  glassGuard?: () => import("../../hands/glass-arms").GlassArms;
+  preventFanJoin?: boolean;
+}
+
+export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 0, 0], heads?: HeadsSaid, releaseTick?: number,
+  { glassGuard, preventFanJoin }: ReleaseContext = {}): void => {
   const sv = clampVelocity(v, SIM.maxSpeed);
   const sw = sanitizeSpin(w);
   if (id === FAN_ID) {
@@ -977,23 +996,9 @@ export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 
     return;
   }
   const t = thingById(things, id);
-  if (t && isCard(t) && (t.data.rowPickup || returnLook)) {
-    delete t.data.rowPickup;
-    // A recovered fifth needs all four. A look can end after earlier discards.
-    // Neither a throw, lost tracking nor a play over the line can join.
-    if (releaseTick !== undefined && t.heldBy !== null && spotOf(t) === "loose" && t.data.seat === "You" &&
-        hyp3(...sv) < 0.35 && !isPastLineOf("You", [t.p[0], t.p[2]])) {
-      const fan = playersFan(things);
-      const other = t.heldBy === "left" ? "right" : "left";
-      if ((fan.length === 4 || (returnLook && fan.length > 0 && fan.length < 4)) && fan.every(c => c.heldBy === other) &&
-          fan.some(c => hyp3(c.p[0] - t.p[0], c.p[1] - t.p[1], c.p[2] - t.p[2]) <= radiusOf(t))) {
-        t.data.spot = "fan";
-        t.heldBy = other;
-        return;
-      }
-    }
-  }
   if (!t || t.heldBy === null) return;
+  if (isCard(t) && releaseTick !== undefined && Number.isSafeInteger(releaseTick) && releaseTick >= 0 &&
+      !preventFanJoin && layBackAtFan(things, t, v)) return;
   if (layRankingHome(things, t, sv)) return;
   // The roll, the keys, the two cards of words and the player's own glass (the lead's B1295, 3): letgo.ts.
   if (letGo(things, t, sv, sw, homeOf(things, t), undefined, heads, releaseTick !== undefined, glassGuard)) return;

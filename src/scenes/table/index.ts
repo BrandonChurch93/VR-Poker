@@ -790,7 +790,10 @@ export const system: System = {
           releaseQuarters(things, was.holds, side, lost ? null : sent, lost ? [0, 0, 0] : v, lost ? [0, 0, 0] : w, heads, fromHand ? safeTick : undefined);
           const went = lost ? returnLostPlay(things, was.holds, side) : Boolean(sent && releaseTo(things, was.holds, sent, heads));
           if (!went) {
-            const returnLook = fromHand && hand.holds === null && inputs.hands[side]?.intoFan === was.holds;
+            // Read both hands' decisions now, before the table has necessarily
+            // stepped the other side. Two hands opening together cannot rejoin.
+            const other = world.hands[side === "left" ? "right" : "left"];
+            const offered = inputs.hands[side]?.intoFan;
             // A lost grip is not a payment. Zero-speed drops can still slide into
             // the pot. Return only this player's held stake, not played money.
             const stake = lost && things.list.find(t => t.id === was.holds && t.heldBy === side && t.owner === "You" &&
@@ -802,7 +805,13 @@ export const system: System = {
               const free = stake.kind === "stack" ? wholeFreeNear(things.list, stake, home.at[0], home.at[1], yawOf(home.q)) : null;
               startHomeWay(things, stake, free?.at ?? home.at, home.q);
             } else release(things, was.holds, lost ? [0, 0, 0] : putAtSeat(things, was.holds, v, thrown.record), lost ? [0, 0, 0] : w,
-              heads, fromHand ? safeTick : undefined, returnLook, () => glassArms(world, side));
+              heads, fromHand ? safeTick : undefined, {
+                glassGuard: () => glassArms(world, side),
+                // A tracking correction or rejected jump has no speed sample.
+                // It is not a deliberately still wrist, even on a mouse return.
+                preventFanJoin: thrown.record.length === 0 || hand.holds !== null || other.holds !== FAN_ID ||
+                  !other.tracked || (offered !== undefined && offered !== was.holds),
+              });
           }
           dieLetGo(things, was.holds, mate, went ? sent : null, lost ? [0, 0, 0] : v, lost ? [0, 0, 0] : w, safeTick);
         }
