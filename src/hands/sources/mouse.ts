@@ -2113,6 +2113,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   /** How many ticks the waiting hand names the thing it asks back (the hands' system asks the table on the first). */
   const CALL_TICKS = 3;
 
+  /** The step of the walk in flatOn across the felt, metres. */
+  const FLAT_STEP_M = 0.005;
   /**
    * WOULD THE TABLE PUSH WITH THE FLAT OF THE EMPTY HAND ON THIS LEG (the lead's B11348 and B11352, Dec 18, 2026)? The
    * leg is walked as a line plays it: the wrist straight from `a` to `b` with the line's lift, the hand turned from
@@ -2125,8 +2127,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
    * so on this leg (-Infinity: it comes to none). Only things that are not flat and lie on the table are read; no
    * thing, kind or place is named.
    */
-  const flatOn = (stand: readonly ThingShape[], a: { p: Vec3; q: Quat }, b: { p: Vec3; q: Quat }, lift: number): { hit: boolean; wristY: number } => {
-    const n = Math.max(8, Math.ceil(Math.hypot(b.p[0] - a.p[0], b.p[2] - a.p[2]) / 0.005));
+  const flatOn = (stand: readonly ThingShape[], a: { p: Vec3; q: Quat }, b: { p: Vec3; q: Quat }, lift: number, clearM: number = PUSH.clearM): { hit: boolean; wristY: number } => {
+    const n = Math.max(8, Math.ceil(Math.hypot(b.p[0] - a.p[0], b.p[2] - a.p[2]) / FLAT_STEP_M));
     let hit = false;
     let wristY = -Infinity;
     let was = add(a.p, rot(a.q, PUSH.grip));
@@ -2139,7 +2141,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       if (Math.hypot(mx, mz) >= 1e-6) for (const o of stand) {
         const dx = o.p[0] - now[0];
         const dz = o.p[2] - now[2];
-        if (Math.hypot(dx, dz) > o.radius + PUSH.radiusM + PUSH.clearM || dx * mx + dz * mz <= 0) continue;
+        if (Math.hypot(dx, dz) > o.radius + PUSH.radiusM + clearM || dx * mx + dz * mz <= 0) continue;
         const top = o.p[1] + o.halfHeight;
         wristY = Math.max(wristY, top + PUSH.belowM + PUSH.overM - g[1]);
         if (top >= now[1] - PUSH.belowM && o.p[1] - o.halfHeight <= now[1] + PUSH.belowM) hit = true;
@@ -2266,6 +2268,17 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const clear = shape.p[1] + shape.halfHeight + PUSH.belowM + PUSH.overM - flat[1];
       over = { ...pose, p: add(pose.p, [0, Math.max(usual, clear), 0]) };
       if (clear > usual && h.p[1] < over.p[1]) up = { ...over, p: [h.p[0], over.p[1], h.p[2]] };
+      // AND THE THING ITSELF IS NOT PUSHED ON THE WAY TO OVER IT (B11291, B11367). MEASURED before this, night.later,
+      // seed 1987, the boombox laid along the rail at (0.226, 0.901, 0.511), the right hand at its not-active rest
+      // (0.079, 0.825, 0.525) after the left paid his ante: on the one line to over the handle its grip point came
+      // 122 mm from the box's middle on tick 10 with its flat 95 mm under the box's top; the table's push took the
+      // box on ticks 10 to 12 and it went off the rail to the floor, untaken. The same leg is asked of the table's
+      // rule (flatOn, above; the table's own circle and one step of the walk more, not PUSH.clearM: the line comes to
+      // this thing on purpose) for the thing itself, on the table as there: where it would push, the hand goes straight
+      // up where it is first. THE STEP MORE (B11384): MEASURED with the circle alone, the hairspray at (-0.121, 0.318),
+      // the left hand, tick 5: grip point 70.6 mm from its axis (rule 72.5), the flat's lower edge 2 mm under its top,
+      // for one tick; the can went 0.5 mm, his roll 3.0 mm. That stretch is shorter than a step and was stepped over.
+      else if (shape.where === "table" && h.p[1] < over.p[1] && flatOn([shape], h, over, OVER_LIFT_M, FLAT_STEP_M).hit) up = { ...over, p: [h.p[0], over.p[1], h.p[2]] };
     }
     // A THING THAT LIES BESIDE ONE THAT IS NOT FLAT IS COME DOWN ON TOO (the lead's B1382, 6: 5 mm). MEASURED before
     // this, real table, seed 2 at his ante: the left hand, empty, sent for the ranking card came in level, its flat
