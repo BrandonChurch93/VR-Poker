@@ -18,11 +18,107 @@ import { readTheList } from "../src/sound/testing/listread";
 import { createRandom } from "../src/core/random";
 import { scriptedHands } from "../src/hands/sources/scripted";
 import { realTablePort, tablePort } from "../src/hands/table-port";
-import { grabbable, gripPointOf, hold, reachOf, sayGrabbed } from "../src/scenes/table/queries";
-import { controllerHands, type ControllerState } from "../src/hands/sources/controllers";
+import { grabbable, gripPointOf, HAND, hold, reachOf, sayGrabbed } from "../src/scenes/table/queries";
+import { controllerHands, GRIP_TO_WRIST, type ControllerState } from "../src/hands/sources/controllers";
 import { drawnOnMove } from "../src/scenes/table/onmove";
-import { add, dist, lerp3 } from "../src/hands/math";
+import { scriptFor } from "../src/hands/player-script";
+import { add, dist, lerp3, rot, sub } from "../src/hands/math";
 import { headLean, shoulderOf, SLEEVE } from "../src/hands/sleeve";
+
+// B11992. Two attempts at the same fine are heard once. An empty close
+// at its landing place before it gets there is not an attempt at all.
+for (const mode of ["both", "lost left", "lost right", "landing"] as const) {
+  it("Sal's moving fine through the next real ante: " + mode, async () => {
+    await readTheList();
+    const { engine } = startNight({ preset: presetOfGag("temper.sal.3") }), w = engine.world;
+    const miss = mode === "landing", id = "stack.You.14", stake = miss ? "stack.You.12" : "stack.You.13";
+    const close = { left: 876, right: miss ? -1 : mode === "both" ? 876 : 880 };
+    const ease = (n: number) => { const u = Math.max(0, Math.min(1, n)); return u * u * (3 - 2 * u); };
+    const log: unknown[] = [], faults: unknown[] = [], lost: unknown[] = [];
+    let held: string | null = null, balance = 200, longest = 0;
+    while (w.tick < 540) engine.step(1);
+    const step = () => {
+      engine.step(1);
+      const k = w.tick, dollars = w.game.view!.seats.You.dollars;
+      if (dollars !== balance) log.push([k, balance = dollars]);
+      for (const row of w.things.owed ?? []) if (row.since === k - 1) log.push([k, row.n, row.stacks, row.spent]);
+      for (const row of w.things.owedTakes ?? []) if (row.tick === k - 1)
+        log.push([k, row.n, row.to, row.things, row.left, w.things.owed?.length]);
+      for (const e of w.game.happenings) {
+        if (e.kind === "money_spent") log.push([k, e.what, e.dollars, e.to]);
+        if (e.kind === "thing_done" && e.name.startsWith("hands.grab.")) log.push([k, e.name]);
+        if (e.kind === "ante_paid" && e.seat === "You") log.push([k, "ante", e.dollars]);
+      }
+      if (k <= 800) return;
+      const cash = w.things.list.find(t => t.id === id)!;
+      for (const e of w.things.happened) if (e.what === "grabbed") {
+        log.push([k, e.id, e.on]);
+        expect(e.at).toEqual(drawnOnMove(w, cash, k - 1)?.p);
+      }
+      for (const s of ["left", "right"] as const) {
+        const h = w.hands[s], m = w.hands.more[s];
+        longest = Math.max(longest, dist(h.wrist.p, add(shoulderOf(s, config), headLean(w, config)!)));
+        if (!h.tracked || m.recoveryStep) lost.push([k, s, h.tracked]);
+        if (h.holds !== w.things.handWas[s].holds || (w.things.list.find(t => t.heldBy === s)?.id ?? null) !== h.holds ||
+            (h.holds && (s !== "left" || h.holds !== stake)) || w.hands.more.knocks?.length ||
+            (k < 1736 && (h.grip || h.gripBlend || m.thing || m.thingInHand || m.thingFrom || m.stage || m.stackPickup)))
+          faults.push([k, s, h.holds]);
+        if (k !== close[s] + 1) continue;
+        const shown = drawnOnMove(w, cash, k - 1)!, point = gripPointOf(h.wrist);
+        expect([shown.part, m.closedAt, h.holds, cash.heldBy, cash.owner]).toEqual(["rides", k - 1, null, null, "Sal"]);
+        expect(reachOf({ ...cash, p: shown.p, q: shown.q }, point) <= HAND.grabRadiusM).toBe(!miss);
+        expect(reachOf(cash, point) <= HAND.grabRadiusM).toBe(miss);
+      }
+      if (w.hands.left.holds !== held) log.push([k, held = w.hands.left.holds]);
+    };
+    while (w.tick < 800) step();
+    const start = structuredClone({ head: w.hands.head.p, left: w.hands.left.wrist.p, right: w.hands.right.wrist.p });
+    const rest = scriptedHands(config, tablePort, createRandom(2), [], { fingersOnly: true }).at(0, w);
+    engine.setSource(controllerHands(k => {
+      const a = ease((k - 800) / 73), b = ease((k - 922) / 78);
+      const hand = (s: "left" | "right"): ControllerState => {
+        if (k === 878 && mode === "lost " + s) return { grip: null, trigger: 0, squeeze: 0 };
+        // Recorded approach. Turn the landing wrist away from Vince's glass.
+        const yaw = miss && s === "left" ? Math.PI / 2 * a * (1 - b) : 0;
+        const goal: Vec3 = miss ? s === "left" ? [-.26008748, .875, -.20271613] : [-.025, 1, .34] :
+          [-.27617394 + (s === "left" ? -.046 : .046), .907, -.07238578];
+        const p = lerp3(lerp3(start[s], goal, a), rest.hands[s].wrist.p, b);
+        p[1] += .13 * (Math.sin(Math.PI * a) + Math.sin(Math.PI * b));
+        const on = k >= close[s] && k < close[s] + 3 ? 1 : 0;
+        return { grip: { p: [p[0] + .01 * Math.sin(yaw), p[1] - .02, p[2] - .08 + .01 * Math.cos(yaw)],
+          q: [0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)] }, trigger: on, squeeze: on };
+      };
+      return { head: { p: lerp3(lerp3(start.head, [-.225, 1.2, .12], a), rest.head.p, b), q: [0, 0, 0, 1] },
+        left: hand("left"), right: hand("right") };
+    }, stillInputs(800, config)));
+    while (w.tick < 1736) step();
+    expect(log).toEqual([[545, 190], [545, "fine", 10, "Sal"], [546, 1, 1, 544], [797, 1, "Sal", [id], 0, 0],
+      ...miss ? [] : [[877, id, "Sal"], ...mode === "both" ? [[877, id, "Sal"], [878, "hands.grab.money.sal"]] :
+        [[878, "hands.grab.money.sal"], [881, id, "Sal"]], [1433, 180], [1433, "fine", 10, "Sal"],
+        [1434, 2, 1, 1432], [1557, 2, "Sal", ["stack.You.12"], 0, 0]]]);
+    expect(w.game.pending).toMatchObject({ actor: "You", what: "ante" });
+    // Use only controller poses and fingers from the legal ante: no holds, named destinations or presses.
+    log.length = 0;
+    const lines = scriptFor(config, tablePort, w, { do: "push_stacks", stacks: config.game.anteStacks }, false, [])!;
+    const play = scriptedHands(config, tablePort, createRandom(2), [...lines, { do: "wait", seconds: 3 }], { fingersOnly: true });
+    engine.setSource(controllerHands((k, world) => {
+      const t = k - 1736, frame = play.at(t, world);
+      const hand = (s: "left" | "right"): ControllerState => {
+        const h = frame.hands[s], q = h.wrist.q;
+        return { grip: { p: sub(h.wrist.p, rot(q, GRIP_TO_WRIST)), q }, trigger: h.pinch,
+          squeeze: Math.max(0, Math.min(1, (h.curl[2] - .3) / .65)) };
+      };
+      return { head: { p: lerp3(frame.head.p, [.04, 1.2, .52], ease(Math.min(t / 60, (170 - t) / 52))), q: [0, 0, 0, 1] },
+        left: hand("left"), right: hand("right") };
+    }, stillInputs(1736, config)));
+    const paid = miss ? 1921 : 1923;
+    while (w.tick < paid + 66) step();
+    expect(log).toEqual([[1775, stake], [paid - 77, null], [paid, miss ? 180 : 170], [paid, "ante", 10]]);
+    expect([w.things.owed, play.skipped, faults.slice(0, 3)]).toEqual([[], [], []]);
+    expect(lost).toEqual(mode.startsWith("lost") ? [[879, mode.slice(5), false], [880, mode.slice(5), true]] : []);
+    expect(longest).toBeLessThan(SLEEVE.forearmM + SLEEVE.upperArmM);
+  });
+}
 
 // B11950: the fingers select a stack before the table verifies Sal's touch
 // on this same tick. A real earlier grip wins; the receipt wins a tie.
