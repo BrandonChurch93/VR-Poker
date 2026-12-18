@@ -57,6 +57,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 795, Dec 18, 2026, 11:52:27.330 AM MT. Decision needed: None. Attached VR Poker - Working Look 2273 No controllers at startup (private cbec65204), 2274 Glass down after tracking loss, 2275 The same glass back in hand, 2276 Five cards after the purchase (separate private b3a9 controller test), 896x504 PNG, 862588 / 879839 / 889216 / 845018 bytes, grabT/out/work/lead/Status795. Attached VR Poker - Preview 01 - One Whole Hand - 1280x720, H.264/AAC, 167 s, 195431966 bytes, earlier footage from Status772/latest. Public Build S unchanged. These are emulator images, not physical Quest.
+
 - Status 794, Dec 18, 2026, 11:42:04.366 AM MT. Decision needed: None. Attached VR Poker - Working Look 2269 Second glass delivered in stereo, 2270 Leaning to reach the glass, 2271 Closing the right hand (private b3a9 controller emulator, 896x504 PNG, 883865 / 930180 / 924881 bytes) and 2272 Wrist guide after showdown (private 421bb440d, 1280x720 JPG, 348083 bytes) from grabT/out/work/lead/Status794. STATED lean 320 mm, purchase t4816, grip t5045, lift t5062. Caption hides part of grip. Attached VR Poker - Preview 01 - One Whole Hand - 1280x720 from Status772/latest, 167 s H.264/AAC 195431966 bytes, earlier footage. Public desktop S unchanged. Not a physical Quest.
 
 - Status 793, Dec 18, 2026, 11:31:39.016 AM MT. Decision needed: None. Attached VR Poker - Working Look 2265 Lifting the new glass, 2266 Picking up the original, 2267 Two glasses by the rail and 2268 The next five cards (private seated purchase, 1280x720 JPG; 124233, 125939, 125748, 128699 bytes) from grabT/out/work/lead/Status793. Also VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 from Status772/latest (167 seconds, H.264/AAC, 195431966 bytes, earlier footage). Public desktop S is a different build. Physical Quest UNKNOWN.
@@ -1064,13 +1066,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 18, 2026, 11:42 AM MT
+- Tick: Dec 18, 2026, 11:52 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 287 h 13 min (open); phase 4 287 h 13 min (open); phase 5 287 h 13 min (open); phase 6 62 h 28 min (open); phase 7 62 h 28 min (open).
-- Last status: Dec 18, 2026, 11:42 AM MT, 1 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 287 h 23 min (open); phase 4 287 h 23 min (open); phase 5 287 h 23 min (open); phase 6 62 h 38 min (open); phase 7 62 h 38 min (open).
+- Last status: Dec 18, 2026, 11:52 AM MT, 0 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -4144,6 +4146,9 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B11725a. STATED faces.unvoiced: stale exact start tick on the old tree; seed 2's randomly selected cough actions cut too early to reach them on the new tree. Require an actual same-puff handoff, per-seed eligible and interrupted checks and an actual cough on the nights. Keep deterministic controls. Do not change the game to reproduce a test tick.
 - B11730 and B11731. MEASURED clean 421bb440d visitor receipt vs125.log, seed 1987 stepped locally t12 to 9573: check, keep five, call, show, Vince wins, $800 before and after, Help and exit, no page errors, 23 stand-ins. Not wall-time play on live S. Combined cbec65204 controller, stereo, packaging, shader and visitor proof in progress.
 
+- B11726c, Dec 18, 11:52 AM MT. MEASURED side1.diff f7d5fb71de903a6bae80307c64b5375209ec85c2c13f1b1f94c53380650493a3, private cbec65204 plus sideways bend at release. grabT/out/work/lead/B11726/repro/old2.cash.json vs replay.cash.json: 13138 ticks, 775083 intervals each, glass overlaps 59 frames and 76 sweeps to 0 and 0, 0 uncertain, no drift, least clearance 1.515 mm at 17399. pairs2.json: no new stack pairs. Same inputs and results through t17645, both proof files SHA256 4f03a1e26bdaad92a2b04cbcb485a964b64ab184ba56a84708b1b60fd2ca7d70. This checks world positions, not the separate drawn carry. Keep v8 separate for now. STATED alternate seat run: no drawing changes for Vince or the player, but a world change for the latter needs checking.
+- B11732a. MEASURED aud32-XR-A32.log with no controllers: cbec right palm and fingers inside glass.You t1 to t3579, deepest 29.977 mm. STATED new idle pose clear at first, old low recovery pose still crosses. Keep tracking transition in scope; no new grip without release. Separately MEASURED XR-B3A9-H896/report.json: one glass order t4816, rest t5213, same bought.1 regripped t5302 and pictured t5346, released t5407, left ante t5860. Dealt at rail t6939, $180 player, $40 pot, errors empty. Does not clear sleeve overlap.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -4271,6 +4276,8 @@ none
 none
 
 ## Open items
+
+- Dec 18, 11:52 AM MT. Reconcile cash world and visible path around a bought drink, midflight pickup, other winners, startup without tracking, sleeve through the original drink. Check reachable grip vs seated E and cancelled presses, serve release, keys tie cleanup, interruptions, action tests and full candidate. Public wrapper denies XR, physical Quest UNKNOWN. No new address or spend; tape.load and 22 wordless rows absent.
 
 - Dec 18, 11:42 AM MT. Paid glass vs incoming and outgoing money, drawing vs world and caption vs grip. Hold the seated press without E and keyboard E to the same arm limit. Held and laid tied-key recovery, action responses and Sal's release, N2/T5, full tests and desktop and controller visits. 22 missing wordless rows and tape.load stay missing, no paid call. Physical Quest UNKNOWN; no second public address.
 
@@ -4801,6 +4808,8 @@ none
 
 ## Running jobs
 
+- Dec 18, 11:52 AM MT. B11726 sideways world replay completed. 23122 ten-file focused unit batch on side1 in grabT/out/work/lead/B11726/side1-group.log since 11:49:33 AM, 480 s expected and 960 s limit, serialized. Browser and stereo tests on workers. Lead free 201 MiB, no lead render under 5 GB.
+
 - Dec 18, 11:42 AM MT. 91906 finished in 449.40 s, B11726/short1.log 87/87, nine files. World replay after the lateral change: one worker under lead-tests-b11598.lock, 90 s expected / 180 s limit. Separate drawn full repeats and browser/visitor work off machine. 158 MiB local space, no lead renders under 5 GB.
 
 - Dec 18, 11:33 AM MT. B11726 arc1.log world replay complete; 91906 nine payout files since 11:30:40, single worker under lead-tests-b11598.lock, expected 330 s, limit 660 s, B11726/short1.log. Disk 68 MiB, no lead render below 5 GB. Off-machine browser, night, stereo, cash and contact checks continue.
@@ -5275,6 +5284,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 18, 11:52 AM MT. Confirmed ten running, report every 20 min. PM MT: table_builder_twenty 12:30 moving contacts, shop_builder 12:32 reach and cancellation, talk_builder 12:35 interrupted actions and delayed order, hand_preview_operator 12:45 drawn payout, shop_wire_builder 12:45 Sal delivery, table_builder_twentyone 12:50 T5, men_builder 12:56 Donnie and spill, whole_game_joiner 1:05 tied keys and test sharding, seat_input_tester 1:25 stereo and no-controller recovery, wager_browser_tester 1:30 fresh visitor and card test.
 
 - Dec 18, 11:42 AM MT. Confirmed ten active. Reports every 20 min. PM MT: table_builder_twenty 12:30 moving contacts, shop_builder 12:32 N2/E right wrist, talk_builder 12:35 unvoiced and delayed order, hand_preview_operator and shop_wire_builder 12:45 drawn payout and Sal's handoff, table_builder_twentyone 12:50 T5 and B11722b, men_builder 12:56 Donnie and spill, whole_game_joiner 1:05 held and laid tied redeal and split tests, seat_input_tester 1:25 B11730 controllers (11:57 AM receipt), wager_browser_tester 1:30 B11731 clean cbec pack, room, visitor.
 
@@ -7609,6 +7620,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 18, 11:52 AM MT. Confirmed main 6e856e41a6bbcdcfab8203838d080784c314b011, status 794. Status 795 clock and journal only. Game joins on private branch until Look lock. Existing public S stays put.
+
 - Dec 18, 11:42 AM MT. Fetched and checked ff-only main 7bbdc80589b240e6e0179cbeef368bd33054a172. Status 794 clock and journal only. No game changes on main, public S unchanged.
 
 - Dec 18, 11:33 AM MT. Fetched and checked ff-only main 079e4d36e099ef8367167982e9c56bd97953507b. Status 793 clock and journal only. B11726 trial and cbec65204 not on main or the public page.
@@ -8081,6 +8094,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 18, 2026, 11:52:27.330 AM MT. Status 795, 10m22.964s after 794. Routine notification suppressed, no held notices. Next window 12:02:27.330 to 12:22:27.330 PM MT. Checked protected copy verify795.DmJ6hAY1, 14 keys, 15/15 SHA256 and 16/16 Git blobs against 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Project and lowest unit unjudged. 0 h of 36 quality used, 18 reserved. MEASURED ledger 8d34d6f9376e64ccf448e17f4a6ff58234d7269398cf2d975af9e770638846fc: 842 running totals correct, 501 eleven_v4 16909 and 341 effects 8498. 25407 of 25000, 407 over, no new call.
 
 - Dec 18, 2026, 11:42:04.366 AM MT. Status 794 delivered, 10m25.350s after 793. Routine notice suppressed. Next window 11:52:04.366 AM to 12:12:04.366 PM MT. Reverified 14 approved keys in the protected working copy, SHA256 15/15, Git blobs 16/16 against tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Unjudged project and lowest unit, 0/36 h quality, 18 h reserved. MEASURED 842 ledger rows all totals match, SHA256 8d34d6f9376e64ccf448e17f4a6ff58234d7269398cf2d975af9e770638846fc: 501 eleven_v4 16909, 341 effects 8498, 25407 of 25000, 407 over. No spend. No changes to look.
 
