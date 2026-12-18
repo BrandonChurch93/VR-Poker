@@ -18,9 +18,9 @@ import { SPLASH } from "../src/scenes/table/things";
 type Man = "Sal" | "Vince" | "Donnie";
 const key = (man: Man) => man.toLowerCase();
 
-const start = () => {
+const start = (ticks = 300) => {
   const night = startNight({ preset: "night.later", seed: 1987 });
-  night.engine.step(300);
+  night.engine.step(ticks);
   return night;
 };
 
@@ -59,7 +59,9 @@ const toss = (night: ReturnType<typeof start>, man: Man, fill: number, id: strin
 
 describe("a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621)", () => {
   it.each(["Sal", "Vince", "Donnie"] as const)("%s: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink", (man) => {
-    const night = start();
+    // B11013: at 300 Vince's rebound breaks on the floor (separate case below).
+    // At 502, the measured right-controller release, it comes back intact on the felt.
+    const night = start(man === "Vince" ? 502 : 300);
     const wet = toss(night, man, 0.5);
     // the table: one hit and one spill of the half it held, on the same tick, on him; the glass is empty after it
     const hit = wet.rows.find((r) => / hit /.test(r));
@@ -76,7 +78,12 @@ describe("a glass thrown at a man: the drink is credited by the table's spill, o
     const marks = (night.engine.world.shop as unknown as { marks?: Record<string, { wetUntil?: number | null }> }).marks?.[man];
     expect(typeof marks?.wetUntil, JSON.stringify(marks)).toBe("number");
     // the same glass, now dry, thrown again: it bounces off him, no drink is credited a second time
+    if (man === "Vince") {
+      expect(wet.glass.where).toBe("table");
+      expect(wet.glass.data.broken).not.toBe(true);
+    }
     const dry = toss(night, man, 0, wet.glass.id);
+    expect(dry.glass).toBe(wet.glass);
     const hitDry = dry.rows.find((r) => / hit /.test(r));
     expect(hitDry, dry.rows.join("; ")).toBeDefined();
     expect(dry.rows.filter((r) => / spill /.test(r))).toEqual([]);
@@ -84,6 +91,20 @@ describe("a glass thrown at a man: the drink is credited by the table's spill, o
     expect(dry.events).toEqual([`hands.throw.${key(man)}`]);
     expect(dry.sounds).toEqual(["hit.body"]);
     console.log(`MEASURED ${man}: full glass ${wet.rows.join(", ")} -> ${wet.events.join(", ")} (${wet.sounds.join(", ")}); dry glass ${dry.rows.join(", ")} -> ${dry.events.join(", ")} (${dry.sounds.join(", ")})`);
+  });
+
+  it("Vince at tick 300: one drink, then a floor break; the same shards cannot be picked up", () => {
+    const night = start();
+    const { glass, rows, events, heard, sounds } = toss(night, "Vince", 0.5);
+    expect(rows).toEqual(["316 hit Vince fast", "316 spill Vince 0.50"]);
+    expect(heard).toEqual(["316 throw drink_splash.Vince"]);
+    expect(events).toEqual(["hands.drink.vince"]);
+    expect(sounds).toEqual(["liquid.thrown"]);
+    expect(glass.data).toMatchObject({ fill: 0, broken: true, brokeOn: "floor", brokeTick: 346, brokeFill: 0 });
+    expect(glass.where).toBe("shards");
+    expect(hold(night.engine.world.things, glass.id, "right", { p: [...glass.p], q: noTurn() })).toBe(false);
+    expect(glass.heldBy).toBeNull();
+    expect(glass.where).toBe("shards");
   });
 
   it("a glass never filled, thrown at Sal: hands.throw once, no drink, no spill", () => {

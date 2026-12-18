@@ -71,11 +71,14 @@ const WAIT_LIMIT = 1_800;
  */
 // B9598, measured again with B9353's physical payment and B9375's return. Both orders
 // still get precisely 1,800 free ticks. The paid one has another 400 ticks in collection.
-const GUARD_UNPAID = { pressed: 5_512, kept: 3, off: 7_315 };
+// B11008, be697a015: press when eight stand with empty queue. 5,824 + 3 kept + 1,800 free = 7,627.
+const GUARD_UNPAID = { pressed: 5_824, kept: 3, off: 7_627 };
 // B9722 (Dec 16, 2026), measured again on 77d37fbc8 (the same on 63e5385a6): the paid order is kept 413 ticks, was
 // 403, and its reach begins on 7,725, was 7,715. Its 1,800 free ticks are as they were (the row reads them on
 // every tick, and the reach on press + limit + kept). Which commit added the 10 ticks: UNKNOWN (not played apart).
-const GUARD_PAID = { pressed: 5_512, kept: 413, reach: 7_725 };
+// B11008, same setup. Debit 5,934; 3 initial + 302 collecting = 305 kept. 5,824 + 305 + 1,800 = 7,929.
+// The reach and slide then take 149 + 79 ticks to delivery at 8,157; one debit only.
+const GUARD_PAID = { pressed: 5_824, kept: 305, reach: 7_929 };
 const FULL_PLATE = 180;
 /** The ninth is pressed by this tick: the seventh press (300 + 6 x 330) and the 5,400 ticks no order may pass from the queue to its end (B8526). */
 const CAMERA_BY = 300 + 6 * 330 + 5_400;
