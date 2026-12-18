@@ -69,6 +69,7 @@ import { system as tableSystem } from "../src/scenes/table";
 import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
 import { joinVince } from "../src/scenes/vince/built/man";
 import { FACE_AWAY_DEGREES, FACE_BACK_DEGREES, faceToSeat, SEAT_HEAD_PLACES } from "../src/scenes/men/holds";
+import { type ShownWatch, watchShown } from "../src/scenes/men/shownheld.tool";
 import { VINCE } from "../src/scenes/vince/character";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -193,6 +194,12 @@ interface FanNow {
   faceCard: string;
   /** The least such angle to the eye place alone (180 with none drawn). */
   eyeLeast: number;
+  /**
+   * His cards the game has shown that his hand still holds for its lay (src/scenes/men/shownheld.tool.ts: the
+   * game's own hand_shown of this hand, the event's five, his fan, the exact tick, his "show his cards" to the
+   * lay; the lead's B11797 and B11813, Dec 18, 2026). They are counted apart, not as hidden; the bars stand.
+   */
+  shownHeld: number;
 }
 
 const _at = new THREE.Vector3();
@@ -200,8 +207,8 @@ const _hold = new THREE.Vector3();
 const _m = new THREE.Matrix4();
 
 /** The fans drawn at each man's place now: his own by mesh name, and the table's cards of his fan by their rows. */
-const fansDrawn = (scene: Scene, world: Readonly<World>): Record<(typeof MEN)[number], FanNow> => {
-  const out = Object.fromEntries(MEN.map((m) => [m, { ownNames: [], up: 0, down: 0, farM: 0, wayFarM: 0, faceLeast: 180, facePlace: 0, faceCard: "", eyeLeast: 180 }])) as unknown as Record<(typeof MEN)[number], FanNow>;
+const fansDrawn = (scene: Scene, world: Readonly<World>, shown: ShownWatch): Record<(typeof MEN)[number], FanNow> => {
+  const out = Object.fromEntries(MEN.map((m) => [m, { ownNames: [], up: 0, down: 0, farM: 0, wayFarM: 0, faceLeast: 180, facePlace: 0, faceCard: "", eyeLeast: 180, shownHeld: 0 }])) as unknown as Record<(typeof MEN)[number], FanNow>;
   const fanOf = new Map<string, (typeof MEN)[number]>();
   /** The cards of a fan that are on their way between row and hand. */
   const onWay = new Set<string>();
@@ -211,7 +218,8 @@ const fansDrawn = (scene: Scene, world: Readonly<World>): Record<(typeof MEN)[nu
     if (t.kind !== "card" || !(MEN as readonly string[]).includes(String(t.data.seat))) continue;
     if (t.data.spot === "fan") fanOf.set(t.id, t.data.seat as (typeof MEN)[number]);
     if (t.data.spot === "fan" && typeof t.data.fanUp === "number") onWay.add(t.id);
-    if (t.data.faceUp !== true && t.data.spot !== "deck" && t.data.spot !== "discards" && t.where !== "away") hidOf.set(t.id, { man: t.data.seat as (typeof MEN)[number], spot: String(t.data.spot) });
+    if (shown.held(t, world)) out[t.data.seat as (typeof MEN)[number]].shownHeld += 1;
+    else if (t.data.faceUp !== true && t.data.spot !== "deck" && t.data.spot !== "discards" && t.where !== "away") hidOf.set(t.id, { man: t.data.seat as (typeof MEN)[number], spot: String(t.data.spot) });
   }
   const walk = (o: THREE.Object3D, man: (typeof MEN)[number] | null, named: string | null): void => {
     if (!o.visible) return;
@@ -288,6 +296,9 @@ interface FanCount {
   eyeTicks: number;
   eyeFirst: number | null;
   eyeLeast: number;
+  /** Ticks at which cards of his were counted apart as shown by the game and still held for his hand's lay; the most of them at one tick. */
+  shownTicks: number;
+  shownMost: number;
 }
 
 interface NightCount {
@@ -306,15 +317,17 @@ const countNight = (scene: Scene, seed: number): NightCount => {
     ticks: 0,
     places: Object.fromEntries(PLACES.map((p) => [p, { wrong: 0, first: null, most: 0, fewest: Infinity, ownNames: [] }])) as unknown as NightCount["places"],
     sips: { Sal: 0, Vince: 0, Donnie: 0 },
-    fans: Object.fromEntries(MEN.map((m) => [m, { own: 0, ownFirst: null, ownNames: [], twoFans: 0, ownBesideTableCards: 0, ownWithNoCards: 0, up: 0, down: 0, farM: 0, wayFarM: 0, farTicks: 0, farFirst: null, faceTicks: 0, faceFirst: null, faceLeast: 180, faceLeastAt: "", eyeTicks: 0, eyeFirst: null, eyeLeast: 180 }])) as unknown as NightCount["fans"],
+    fans: Object.fromEntries(MEN.map((m) => [m, { own: 0, ownFirst: null, ownNames: [], twoFans: 0, ownBesideTableCards: 0, ownWithNoCards: 0, up: 0, down: 0, farM: 0, wayFarM: 0, farTicks: 0, farFirst: null, faceTicks: 0, faceFirst: null, faceLeast: 180, faceLeastAt: "", eyeTicks: 0, eyeFirst: null, eyeLeast: 180, shownTicks: 0, shownMost: 0 }])) as unknown as NightCount["fans"],
   };
+  const shown = watchShown();
   for (let i = 0; i < 400000 && !world.game.over; i++) {
     n.engine.step(1);
+    shown.read(world);
     scene.draw(world, world.tick, seed);
     const now = glassesDrawn(scene.root);
     out.ticks += 1;
     for (const m of MEN) if (world.men[m].action === "sip") out.sips[m] += 1;
-    const fans = fansDrawn(scene, world);
+    const fans = fansDrawn(scene, world, shown);
     for (const m of MEN) {
       const f = fans[m];
       const row = out.fans[m];
@@ -344,6 +357,8 @@ const countNight = (scene: Scene, seed: number): NightCount => {
         row.eyeFirst ??= world.tick;
       }
       row.eyeLeast = Math.min(row.eyeLeast, f.eyeLeast);
+      if (f.shownHeld > 0) row.shownTicks += 1;
+      row.shownMost = Math.max(row.shownMost, f.shownHeld);
       if (f.faceLeast < row.faceLeast) {
         row.faceLeast = f.faceLeast;
         row.faceLeastAt = `tick ${world.tick}, ${f.faceCard}, ${world.men[m].action}, to the place [${SEAT_HEAD_PLACES[f.facePlace]!.map((v) => v.toFixed(2)).join(", ")}]`;
@@ -396,7 +411,7 @@ export const oneGlassNights = (tiers: readonly Tier[] = TIERS, seeds: readonly n
           );
           console.log(
             `MEASURED ${tier}, night.first seed ${seed}, the faces of the men's cards not turned face up, against the ${SEAT_HEAD_PLACES.length} tested places of the seat's box: ` +
-              MEN.map((m) => `${m}: within ${FACE_AWAY_DEGREES} degrees at ${night.fans[m].faceTicks} ticks; the least angle ${night.fans[m].faceLeast.toFixed(1)} degrees (${night.fans[m].faceLeastAt}); turned to the eye place itself at ${night.fans[m].eyeTicks} ticks, the least angle to it ${night.fans[m].eyeLeast.toFixed(1)} degrees`).join("; "),
+              MEN.map((m) => `${m}: within ${FACE_AWAY_DEGREES} degrees at ${night.fans[m].faceTicks} ticks; the least angle ${night.fans[m].faceLeast.toFixed(1)} degrees (${night.fans[m].faceLeastAt}); turned to the eye place itself at ${night.fans[m].eyeTicks} ticks, the least angle to it ${night.fans[m].eyeLeast.toFixed(1)} degrees; counted apart as shown by the game and still held for his hand's lay at ${night.fans[m].shownTicks} ticks (at most ${night.fans[m].shownMost} cards)`).join("; "),
           );
           for (const m of MEN) {
             const f = night.fans[m];

@@ -81,6 +81,7 @@ import { VINCE } from "../vince/character";
 import type { Head } from "../../faces/head";
 import { FACE_AWAY_DEGREES, FACE_BACK_DEGREES, faceToSeat, SEAT_HEAD_BOX, SEAT_HEAD_PLACES } from "./holds";
 import { LIPS_BY_ROLL, type Lips, type LipShapes, lipsReaderOf, throughLipsMm } from "./holds.tool";
+import { watchShown } from "./shownheld.tool";
 
 export const JUMP_MM = 5;
 export const JUMP_DEG = 1;
@@ -1200,8 +1201,11 @@ try {
       Man,
       { held: boolean; G: THREE.Matrix4; H: THREE.Matrix4; restY: number | null; cur: Sip | null; begun: number; sips: Sip[]; leave: Leave[]; back: Back[] }
     >;
+    // The cards the game has shown that Sal's hand still holds for its lay are not hidden cards (shownheld.tool.ts).
+    const shown = watchShown();
     for (let i = 0; i < 400000 && !world.game.over && world.tick < untilTick; i++) {
       night.engine.step(1);
+      shown.read(world);
       const fanBoth = (["Vince", "Donnie"] as const).every((m) => world.things.list.some((t) => t.kind === "card" && t.data.seat === m && t.data.spot === "fan"));
       const t0 = performance.now();
       scene.draw(world, world.tick, seed);
@@ -1227,6 +1231,7 @@ try {
         let toPlaceNow = false;
         for (const t of world.things.list) {
           if (t.kind !== "card" || t.data.seat !== m || t.data.faceUp === true || t.data.spot === "deck" || t.data.spot === "discards" || t.where === "away") continue;
+          if (shown.held(t, world)) continue;
           const row = cardRows.indexOf(t.id);
           if (row < 0) continue;
           everyCard.getMatrixAt(row, C);
