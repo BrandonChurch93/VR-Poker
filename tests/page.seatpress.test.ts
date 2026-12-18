@@ -275,7 +275,7 @@ it("W and H belong to the seated visitor before the first tick, never to the lob
   }
 }, 180_000);
 
-async function seatedInWrapper(run: (page: BrowserPage, game: Frame) => Promise<void>) {
+async function seatedInWrapper(run: (page: BrowserPage, game: Frame) => Promise<void>, seed = 2) {
   const port = await freePort();
   const server = await createServer({ server: { port, strictPort: true, host: "127.0.0.1", hmr: false, watch: null }, logLevel: "silent", clearScreen: false });
   await server.listen();
@@ -288,7 +288,7 @@ async function seatedInWrapper(run: (page: BrowserPage, game: Frame) => Promise<
     res.setHeader("Content-Type", "text/html");
     res.end(`<!doctype html><body style="margin:0"><header style="height:48px">VR Poker</header>
       <iframe name="game" style="border:none;display:block" width="1280" height="720"
-        src="http://127.0.0.1:${port}/?seed=2&tier=rough&w=384&h=216"></iframe>`);
+        src="http://127.0.0.1:${port}/?seed=${seed}&tier=rough&w=384&h=216"></iframe>`);
   });
   try {
     wrapper.listen(0, "127.0.0.1");
@@ -529,6 +529,78 @@ it("a late up cannot ante; a fresh drag pays once, and a tossed card comes back 
     expect(after.faces).toEqual(after.dealt);
   });
 }, 240_000);
+
+it("Y outside the keys offer cannot stake; one click back lets Y stake once, then Sit down starts a fresh night", async () => {
+  await seatedInWrapper(async (page, game) => {
+    const navigations: string[] = [];
+    page.on("framenavigated", frame => navigations.push(frame.url()));
+    const observe = await game.evaluateHandle(() => {
+      const v = (window as unknown as Desktop).vrPoker;
+      let blurred = false, keys = 0, stakes = 0, ties = 0, losses = 0;
+      window.addEventListener("blur", e => { if (e.isTrusted) blurred = true; });
+      window.addEventListener("keydown", e => { if (e.isTrusted && e.code === "KeyY") keys++; });
+      return (quiet: number) => {
+        const previous = v.state().game.stepNumber;
+        for (let i = 1; i <= 8000; i++) {
+          const w = v.step(1), a = w.game.view!, p = w.game.pending;
+          const deck = w.things.list.filter(t => t.kind === "card");
+          if (w.hands.autoplay || !v.seated() || deck.length !== 52 || new Set(deck.map(t => t.id)).size !== 52 ||
+              new Set(deck.map(t => t.data.rank + ":" + t.data.suit)).size !== 52 ||
+              Object.values(a.seats).reduce((sum, seat) => sum + seat.dollars, a.potDollars) !== 800 || a.totalDollars !== 800)
+            throw Error("Lost live seat, cards or money at " + w.tick);
+          for (const e of w.game.happenings) {
+            if (e.kind === "keys_staked") stakes++;
+            if (e.kind === "keys_hand_tied") ties++;
+            if (e.kind === "keys_lost") losses++;
+            if (e.kind === "move_refused") throw Error("Refused move at " + w.tick);
+          }
+          if (w.game.over || (quiet ? i === quiet : p?.actor === "You" && w.game.stepNumber !== previous)) {
+            return { prompt: p?.what, night: a.nightNumber, hand: a.handNumber, cash: a.seats.You.dollars, pot: a.potDollars,
+              hasKeys: a.player.hasKeys, over: w.game.over, reason: a.nightEndReason, nights: w.talk.memory.nightsPlayed,
+              focused: document.hasFocus(), blurred, keys, stakes, ties, losses };
+          }
+        }
+        throw Error("No next decision or farewell");
+      };
+    });
+    const next = (quiet = 0) => observe.evaluate((step, n) => step(n), quiet);
+    // The three hands from page.bust, with ordinary page controls and no imposed result.
+    const prompt = { a: "ante", b: "turn", d: "draw", s: "show" };
+    for (const [i, hand] of ["abdbbs", "abbdbbs", "ads"].entries()) {
+      for (const key of hand) {
+        const at = await next();
+        expect(at).toMatchObject({ hand: i + 1, prompt: prompt[key as keyof typeof prompt] });
+        if (key === "a") expect(at.cash).toBe([200, 110, 10][i]);
+        await page.keyboard.press(key);
+      }
+    }
+    const offer = { prompt: "stake_keys", cash: 0, hasKeys: true, stakes: 0, keys: 0 };
+    expect(await next()).toMatchObject(offer);
+    const box = (await game.locator("#view").boundingBox())!;
+    await page.mouse.click(100, 24);
+    await page.keyboard.press("y");
+    expect(await next(180)).toMatchObject({ ...offer, blurred: true, focused: false });
+    await page.mouse.click(box.x + 8, box.y + 8);
+    expect(await next(15)).toMatchObject({ ...offer, focused: true });
+    await page.keyboard.press("y");
+    for (const ties of [0, 1]) {
+      expect(await next()).toMatchObject({ prompt: "draw", hasKeys: false, stakes: 1, keys: 1, pot: 150, ties });
+      await page.keyboard.press("d");
+      expect((await next()).prompt).toBe("show");
+      await page.keyboard.press("s");
+    }
+    expect(await next()).toMatchObject({ over: true, reason: "lost_keys_hand", stakes: 1, losses: 1, cash: 0, nights: 1 });
+    await game.waitForFunction(() => document.body.dataset.page === "first" && !(window as unknown as Desktop).vrPoker.seated());
+    await game.evaluate(() => void (window as unknown as Desktop).vrPoker.step(0));
+    const sit = (await game.locator("#sit").boundingBox())!;
+    await page.mouse.click(sit.x + sit.width / 2, sit.y + sit.height / 2);
+    await game.waitForFunction(() => (window as unknown as Desktop).vrPoker.seated());
+    expect(await next()).toMatchObject({ night: 2, hand: 1, prompt: "ante", cash: 200, hasKeys: true, nights: 1 });
+    await page.keyboard.press("a");
+    expect(await next()).toMatchObject({ prompt: "turn", cash: 190, stakes: 1 });
+    expect(navigations).toEqual([]);
+  }, 38139);
+}, 300_000);
 
 it("tab away holding money: the stack stays on this side until a fresh drag; a real up still puts it down", async () => {
   const port = await freePort();
