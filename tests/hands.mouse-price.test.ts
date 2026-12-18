@@ -12,7 +12,9 @@ import type { HandSide, Vec3 } from "../src/core/world";
 import { mouseHands, type MouseEvent } from "../src/hands/sources/mouse";
 import { tablePort } from "../src/hands/table-port";
 import { getHouseCardLayout } from "../src/shop/card";
+import { thingsOfOrder } from "../src/shop/things";
 import { cardPointOfUv, cardPoseOfWorld, cardStateOfWorld } from "../src/shop/touch";
+import { SERVED_BY_TICKS } from "./shop.collection-helper";
 
 const start = () => {
   const { systems } = makeSystems({ playerByHands: true });
@@ -77,6 +79,71 @@ const start = () => {
 };
 
 describe("a price picked by the mouse on the house card he holds", () => {
+  for (const leave of ["off card", "over Back", "after Tab", "while held"] as const) {
+    it(`moving off Buy before contact (${leave}) cancels the reach, not the next purchase`, () => {
+      const t = start();
+      const { world, engine, push, mouse } = t;
+      const holder = t.takeAndRead();
+      t.click("shop.category:Bad ideas");
+      t.click("shop.tile:flare");
+      const shop = world.shop!;
+      const dollars = shop.card!.dollars;
+      const price = config.shop.items.find(item => item.id === "flare")!.price;
+      const layout = getHouseCardLayout(cardStateOfWorld(world), config);
+      const point = (box: readonly number[], across = 0.5) => cardPointOfUv(cardPoseOfWorld(world)!,
+        box[0] + (box[2] - box[0]) * across, (box[1] + box[3]) / 2);
+      t.move(point(layout.buy!.uv));
+      engine.step(10);
+      push({ type: "down" });
+      engine.step(3);
+      if (leave === "after Tab") t.key("Tab");
+      const [x, y] = leave === "off card" ? [-0.85, 0.65] : mouse.screenOf(point(layout.back!.uv))!;
+      push({ type: "move", x, y });
+      // Browser capture can put move and up in the same input sample.
+      for (let i = 0; i < 180; i++) {
+        if (i === (leave === "while held" ? 60 : 0)) push({ type: "up" });
+        engine.step(1);
+        expect(shop.orders.length + shop.spends.length + shop.bought.length).toBe(0);
+      }
+      expect(shop.card!.dollars).toBe(dollars);
+      expect(shop.card!.selected).toBe("flare");
+      expect(world.hands[holder].holds).toBe(t.card.id);
+      if (leave === "after Tab") t.key("Tab");
+
+      // A quick release elsewhere INSIDE Buy commits the fingertip journey.
+      // Motion after release must not cancel or repeat that valid press.
+      t.move(point(layout.buy!.uv));
+      engine.step(10);
+      push({ type: "down" });
+      engine.step(3);
+      t.move(point(layout.buy!.uv, 0.72), 1);
+      push({ type: "up" });
+      push({ type: "move", x: -0.85, y: 0.65 });
+      const ids = new Set<string>();
+      const spends: number[] = [];
+      // An accepted order isn't a delivery. The slide can start after
+      // several lines of talk; use the shop's existing service deadline.
+      for (let i = 0; i < SERVED_BY_TICKS && !shop.bought.length; i++) {
+        engine.step(1);
+        for (const order of shop.orders) ids.add(order.uid);
+        if (shop.serve) ids.add(shop.serve.uid);
+        for (const spend of shop.spends) spends.push(spend.stacks * config.game.stackValue);
+      }
+      expect(ids.size).toBe(1);
+      const [uid] = ids;
+      expect(spends).toEqual([price]);
+      expect(shop.bought).toEqual([{ uid, item: "flare", tick: world.tick }]);
+      engine.step(1); // the table consumes the shop's last slide tick
+      expect(shop.orders).toEqual([]);
+      expect(shop.held).toEqual([]);
+      expect(shop.serve).toBeNull();
+      expect(shop.card!.dollars).toBe(dollars - price);
+      const delivered = thingsOfOrder(world.things.list, uid);
+      expect(delivered).toHaveLength(1);
+      expect(delivered[0]).toMatchObject({ id: uid, kind: "flare", where: "table", heldBy: null });
+    }, 120_000);
+  }
+
   for (const switched of [false, true]) it(`losing the pointer before the finger reaches Buy${switched ? " after Tab" : ""} does not buy; a fresh tap still works`, () => {
     const t = start();
     const { world, engine, push } = t;

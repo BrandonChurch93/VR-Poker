@@ -24,7 +24,8 @@ import { isLeavingPrice } from "../scenes/table/owed";
 import { workingEnd } from "../shop/things";
 import { PRINT_PICTURE } from "../shop/printpicture";
 import { HEAD_BALL_MEN, HEAD_BALL_R, HEAD_GATE_LEAN, HEAD_GATE_M, readHeadDrawn, type HeadRead } from "./head-ball";
-import { CARD_HEIGHT_M, CARD_WIDTH_M, cardPointOfUv, cardPoseOfWorld } from "../shop/touch";
+import { CARD_HEIGHT_M, CARD_WIDTH_M, cardPointOfUv, cardPoseOfWorld, cardStateOfWorld } from "../shop/touch";
+import { hitTestHouseCardUv } from "../shop/card";
 import { timing as roomTiming } from "../scenes/room/layout";
 import { CHAIN_THING, lampPlaces } from "../scenes/room/room";
 import { add, dist, qAxis, qMul, rot, scale, sub } from "./math";
@@ -680,6 +681,11 @@ export const realTablePort = (): TablePort => {
       const pose = cardPoseOfWorld(world);
       if (!pose || pose.how !== "held" || pose.heldBy === null) return null;
       return { p: cardPointOfUv(pose, 0.5, 0.5), q: pose.q, half: [(CARD_WIDTH_M * pose.scale) / 2, (CARD_HEIGHT_M * pose.scale) / 2], heldBy: pose.heldBy };
+    },
+    cardTarget: (world, u, v) => {
+      const state = cardStateOfWorld(world);
+      const hit = hitTestHouseCardUv(u, v, state);
+      return hit.kind === "buy" ? `buy:${state.selectedItemId}` : hit.press;
     },
     openingAt: (world, wrist) => {
       const at = gripPointOf(wrist);

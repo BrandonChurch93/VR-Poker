@@ -151,6 +151,8 @@ export interface TablePort {
    * hand. A port that does not say: nothing is pressed by a fingertip.
    */
   pressFace?(world: Readonly<World>): { p: Vec3; q: Quat; half: [number, number]; heldBy: HandSide } | null;
+  /** Identity of the printed control under a ray. Only a fingertip can activate it. */
+  cardTarget?(world: Readonly<World>, u: number, v: number): string | undefined;
   /**
    * Where a held thing would come to rest if it were let go with its middle at `from`, at speed `v`, the table as
    * it lies this tick: the table's own way for a thing let go (its fall, its slide, what it meets), played ahead

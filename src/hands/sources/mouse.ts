@@ -86,6 +86,8 @@ interface Phase {
   cigar?: boolean;
   /** Last phase of a finger tap on the house card. */
   tap?: boolean;
+  /** Only on the inbound leg of a tap, before the fingertip settles on the print. */
+  cardTarget?: string;
   /** Empty-hand reach: stays on the moving shoulder, including when E is released. */
   bare?: boolean;
   /** Once this phase is over the hand throws what it holds: a stroke of this step a tick (THROW). */
@@ -2594,7 +2596,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   };
   // ---- a price on the card the other hand holds (the lead's B8224) ----
   /** Where the pointer's ray meets the print of the card the OTHER hand holds latched, and the print's own way out; null when it does not. */
-  const facePointed = (world: Readonly<World>, side: HandSide): { point: Vec3; normal: Vec3 } | null => {
+  const facePointed = (world: Readonly<World>, side: HandSide) => {
     const face = port.pressFace?.(world);
     const o = s[other(side)];
     if (!face || face.heldBy !== other(side) || o.mode !== "latched" || o.holds === null || s[side].holds !== null) return null;
@@ -2606,7 +2608,24 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (!(t > 0)) return null;
     const point = add(headAt, scale(d, t));
     const local = rot(qConj(face.q), sub(point, face.p));
-    return Math.abs(local[0]) <= face.half[0] && Math.abs(local[2]) <= face.half[1] ? { point, normal } : null;
+    if (Math.abs(local[0]) > face.half[0] || Math.abs(local[2]) > face.half[1]) return null;
+    const cardTarget = port.cardTarget?.(world, 0.5 + local[0] / (2 * face.half[0]), 0.5 - local[2] / (2 * face.half[1]));
+    return { point, normal, cardTarget };
+  };
+  // A press can outlive a change of hand. Track the finger that started
+  // it, not the active hand. A quick up inside the same control commits
+  // the reach; drifting away afterwards must not undo that tap.
+  const checkCardPress = (world: Readonly<World>, up: boolean) => {
+    if (!s.button || !s.buttonHand) return;
+    const finger = s[s.buttonHand];
+    const target = finger.line[0]?.cardTarget;
+    if (target === undefined) return;
+    if (facePointed(world, s.buttonHand)?.cardTarget !== target) {
+      play(finger, []);
+      finger.mode = "free";
+    } else if (up) {
+      for (const phase of finger.line) delete phase.cardTarget;
+    }
   };
   /** The wrist that has the index fingertip `off` metres off a point of the print: the finger comes from the hand's own side and from below. */
   const tapPose = (side: HandSide, point: Vec3, normal: Vec3, off: number): HandPose => {
@@ -2618,13 +2637,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     return { p: sub(add(point, scale(normal, HAND.tipRadius + off)), tip), q, pinch: 0, curl: CURLS.point };
   };
   /** One tap of the print: the fingertip before the spot, onto it, held, off it; nothing is held. */
-  const tap = (side: HandSide, spot: { point: Vec3; normal: Vec3 }) => {
+  const tap = (side: HandSide, spot: { point: Vec3; normal: Vec3; cardTarget: string | undefined }) => {
     const h = s[side];
     const off = tapPose(side, spot.point, spot.normal, TAP.offM);
     h.mode = "reach";
     play(h, [
-      { to: off, ticks: Math.max(ticks(TAP.toS), reachTicks(h.p, off.p)), lift: 0.02 },
-      { to: tapPose(side, spot.point, spot.normal, -TAP.inM), ticks: ticks(TAP.pressS) },
+      { to: off, ticks: Math.max(ticks(TAP.toS), reachTicks(h.p, off.p)), lift: 0.02, cardTarget: spot.cardTarget },
+      { to: tapPose(side, spot.point, spot.normal, -TAP.inM), ticks: ticks(TAP.pressS), cardTarget: spot.cardTarget },
       { ticks: ticks(TAP.holdS) },
       { to: off, ticks: ticks(TAP.backS), then: "free" as Mode, tap: true },
     ]);
@@ -4359,6 +4378,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       }
       s.x = clamp(event.x, -1, 1);
       s.y = clamp(event.y, -1, 1);
+      checkCardPress(world, false);
       if (s.glassDown && !onGlass(world)) delete s.glassDown;
       // Distance from the press, in picture-height units. Count a drag during
       // the reach too, but not pointer drift after an early button-up.
@@ -4514,6 +4534,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         else h.mode = "free";
       }
     } else if (event.type === "up") {
+      checkCardPress(world, true);
       s.button = false;
       s.looking = false;
       if (s.glassDown) {
