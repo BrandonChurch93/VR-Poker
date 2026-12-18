@@ -23,6 +23,7 @@ import { HAND, handPoints, jointsOf, palmPointLocal, pinchPointLocal, qFacing } 
 import { SLEEVE, elbowFor, shoulderOf } from "../sleeve";
 import { BOOM_KEYS } from "../../shop/boomkeys";
 import { handsTuning as T } from "../tuning";
+import { WATCH_SEAT, watchButton } from "../watch-seat";
 
 export const mouseKeys = keys;
 /**
@@ -164,6 +165,8 @@ interface State {
   button: boolean;
   /** Wrist sent by the current pointer down, even if Tab later selects the other hand. */
   buttonHand?: HandSide;
+  /** Down on the raised glass, awaiting an up there; never a queued reach. */
+  glassDown?: boolean;
   looking: boolean;
   yaw: number;
   pitch: number;
@@ -4212,6 +4215,19 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   };
   /** The watch is up before him and the right hand is free to press it. */
   const watchReady = (): boolean => s.watchUp && s.right.mode === "free" && s.right.line.length === 0 && dist(s.left.p, watchPose(c, headAt).p) < 0.004;
+  // Intersect the visible dial, not the whole cuff or a fixed patch of the screen.
+  const onGlass = (world: Readonly<World>): boolean => {
+    if (!watchReady() || !world.ui.watchUp || s.active !== "right" || s.looking || s.seatReturn ||
+        s.right.holds !== null || world.hands.right.holds !== null || world.hands.left.holds !== null) return false;
+    const wrist = world.hands.left.wrist;
+    const button = watchButton(wrist, c);
+    const center = add(wrist.p, rot(wrist.q, button.at));
+    const normal = rot(wrist.q, button.out);
+    const d = ray(), facing = dot(d, normal);
+    if (facing >= -1e-6) return false;
+    const t = dot(sub(center, headAt), normal) / facing;
+    return t > 0 && dist(add(headAt, scale(d, t)), center) <= WATCH_SEAT.dialDiameterMm / 2000;
+  };
   const press = (item: "watch" | "seat" | "leave", stays: boolean) => {
     const h = s.right;
     if (item === "watch") s.watchAway = true;
@@ -4343,11 +4359,18 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       }
       s.x = clamp(event.x, -1, 1);
       s.y = clamp(event.y, -1, 1);
+      if (s.glassDown && !onGlass(world)) delete s.glassDown;
       // Distance from the press, in picture-height units. Count a drag during
       // the reach too, but not pointer drift after an early button-up.
       if (h.inspect && h.mode !== "latched" && s.button && Math.hypot((s.x - h.inspect.x) * aspect, s.y - h.inspect.y) > 0.02)
         delete h.inspect;
     } else if (event.type === "down") {
+      if (!s.button && onGlass(world)) {
+        s.button = true;
+        s.glassDown = true;
+        return;
+      }
+      if (s.glassDown) return;
       s.button = true;
       // a hand that is only coming away from a put-down may be sent again at once (a fumble taken back)
       const comingAway = h.holds === null && !s.watchUp && h.line.length > 0 && h.line.every((p, i) => p.holds === undefined || (i === 0 && h.lineTick > 0 && p.holds === null));
@@ -4468,6 +4491,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         grab(world, by, shape, true);
       }
     } else if (event.type === "cancel") {
+      delete s.glassDown;
       if (!s.button) return;
       if (h.holds === null) delete h.inspect;
       s.button = false;
@@ -4492,6 +4516,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     } else if (event.type === "up") {
       s.button = false;
       s.looking = false;
+      if (s.glassDown) {
+        delete s.glassDown;
+        if (onGlass(world)) press("watch", false);
+        return;
+      }
       if (h.mode === "carry") release(world, side);
       else if (h.mode === "reach" && h.line.some((p) => p.then === "carry")) {
         if (h.holds === null) {
@@ -4527,6 +4556,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         return;
       }
       if (!mouseTakesKey(world, event.code, event.focused === true)) return;
+      delete s.glassDown;
       if (what !== "watch" && what !== "help" && what !== "seat" && what !== "leave") cancelWait();
       // (an H that waits for the hand is his last word on the watch only until he presses another of its keys)
       if (what === "watch" || what === "seat" || what === "leave") s.helpWaits = false;

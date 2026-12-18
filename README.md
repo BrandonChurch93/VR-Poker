@@ -43,7 +43,7 @@ At a desktop, the mouse hands:
 | --- | --- |
 | Move the mouse | You start with the right hand. The left can pick up stacks or the roll if it is free and closer. Switching browser tabs stops a drag but keeps your grip. Press and hold again to carry the item. |
 | Press on a thing | The hand takes it. Keep the button down to carry it over the table. A press on the handle of the lamp's chain pulls it once (lean to it with E). A press on the peanuts in the bowl takes one peanut, F eats it; a press on the bowl's rim takes the bowl. |
-| Let the button go | Slowly: the thing is put down. While moving fast: it is thrown. With the pointer on a man, a firecracker, a dart, a ball, a die, a peanut or a loose quarter is thrown at him when you let go; so is a glass at Sal. With the pointer on the dartboard, a held dart is thrown at that spot on the board when you let go. Stacks let go past the line are your bet. Your whole hand of cards let go past the line in a betting round is a fold. |
+| Let the button go | Slowly: the thing is put down. While moving fast: it is thrown. With the pointer on a man, a firecracker, a dart, a ball, a die, a peanut or a loose quarter is thrown at him when you let go; so is a glass at Sal. Aim at the dartboard or a clear spot on the back wall and release to throw a dart or ball there. Stacks let go past the line are your bet. Your whole hand of cards let go past the line in a betting round is a fold. |
 | Toss cash to a man | Pick up one of your stacks or a money roll. Keep the mouse button down, aim at a man and press Shift+T. He keeps the whole amount if it hits him. It is not a bet. |
 | Look at a card or trade it | Hold your cards and press F to see them. Press Tab and release the button to free your other hand. Press and hold a card to look at it. Release without dragging to slip it back. At the draw, drag up to three cards past the line, one at a time. Move your free hand away from the cards when you're done. Tab back, then press and release on your side to put down the fan. |
 | Toss cards at a man | Hold one card or your whole hand. Keep the mouse button down, aim at a man and press Shift+T. The cards come back to your place. This does not fold or trade them. |
@@ -67,7 +67,7 @@ At a desktop, the mouse hands:
 | Down arrow | Lowers what the hand holds. |
 | Hold T | Tips a bottle to pour where the mouse points. Turn a glass, bottle or peanut toward you (F), then press T to drink or eat. Aim a spray can or extinguisher and press T to squeeze. The extinguisher's first squeeze pulls its pin; the next one sprays. T works the clippers, camera and flare, and opens the tonic on its first press. With the boombox in your hand, T plays or stops the tape. Shift+T presses its Eject key with your other hand, which must be empty: the tape door opens. The next T shuts it and plays the tape. |
 | Hold E or Shift+E | Point at what you want, then hold E to lean up to 0.45 m toward it. The lean keeps that aim. To change targets, release E, point again and hold E. For low items, drag on empty space to look down first. Let go of E to sit back with what you took. If you set something down beyond reach, your hand puts it on the felt within reach. With E held and the pointer on Vince or Donnie, a bottle in your hand is brought over his head, and T pours it on him. Sal is too far for that: throw a glass at him. To lean back, start with both hands empty and the mouse button up. Hold Shift, then hold E. Release either key to return before reaching again. |
-| W | Brings the watch up, and down again. W, then H, opens the help; with it open, hold L to leave the table. |
+| W | Raise or lower the watch. Press W, then H to open Help, or click the raised watch face instead of pressing H. With Help open, hold L to leave the table. |
 | H | Opens or closes help with the watch up. To see what your hand is called, press W then H with both hands empty. Pick up your five cards with the right hand and press F. Press W to lower the watch. You can now check with Space or K while holding the cards. |
 | Hold R | With help open, hold R until your finger touches Set my seat again, then keep holding for one second. |
 | Hold L | With help open, hold L until your finger touches Leave the table, then keep holding for one second. |
@@ -82,7 +82,7 @@ At a desktop, the mouse hands:
 5. **Draw.** With the free hand, drag up to three unwanted cards out of the fan, one at a time, past the line toward Sal. Knock to keep all five. Switch back to the fan, press and release over your side of the felt to put it down.
 6. **Show.** Wait for your turn at showdown. Press `S`, or pick up the fan and press `F` twice to face the men. If you turned it too early, face the cards toward yourself again before showing. Holding the original pose does not count as another try.
 
-To read your hand, bring up the watch with `W` and open Help with `H` before taking the fan in your right hand. Turn the cards toward you. The name of your hand appears below them. Lower the watch with `W` to free your left hand for a check.
+To read your hand, start with both hands empty. Raise the watch with `W`, then press `H` or click the watch face to open Help. Take the fan in your right hand and turn the cards toward you. The name of your hand appears below them. Lower the watch with `W` to free your left hand for a check.
 
 To reset your seat, hold `R` with Help open. To leave, hold `L` instead. Either action takes one second; let go early to cancel. Wait for the farewell and the light to fade, then choose **Sit down** to play another night.
 
@@ -90,7 +90,7 @@ Switching browser tabs is different from pressing the game's `Tab` key. If you r
 
 Desktop keys on your turn: `A` pays the ante or calls a bet you owe. Use `Space` to check. `B` bets or raises (calls at the raise limit). `X` folds during betting, even with the cards in your hands. If you already pushed some cash across, let it settle first: the key adds only what is missing. At the draw, `1` to `5` toggle marks on this hand, then `D` draws the marked cards or keeps all five if none are marked. `S` lays out your cards at showdown. If everyone folds to you, showing is optional: press `S` before Sal collects the cards. `Y` stakes the keys when offered. A physical move takes priority over a simultaneous shortcut. The backquote key shows and hides the note under the picture. A key pressed with Ctrl, Alt or the command key, or while a button or field of the page has the focus, is the page's and not the game's.
 
-Help at the table: press the watch on your left wrist for a short reminder and the name of your hand. The worn card on your side of the table lists the hands from best to worst.
+Help at the table: in a headset, touch the watch on your left wrist. On desktop, press `H` or click the raised watch face again with your right hand free to close Help. The worn card on your side of the table lists the hands from best to worst.
 
 ### In a headset
 

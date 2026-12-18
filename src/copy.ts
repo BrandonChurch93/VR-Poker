@@ -72,7 +72,7 @@ export const copy = {
       ["Show", "On your turn, lay your cards face up or turn the fan to the men. Too early? Turn them back toward you and show again."],
     ],
     helpTitle: "Help at the table",
-    help: "Press the watch on your left wrist for a short reminder and the name of your hand. The worn card on your side of the table lists the hands from best to worst.",
+    help: "On desktop, with both hands empty, press W to raise your watch. Press H or click the watch face to open Help. Press H or click again to close it. In a headset, touch the watch on your left wrist. Help shows the moves and the name of your hand. The worn card on your side of the table lists the hands from best to worst.",
     headsetTitle: "In a headset",
     headset: "Sit down, then use your hands or controllers. To buy, hold the house card and touch the price with your other hand. If the browser refuses the session, play on the page with a mouse.",
     /** One of these two is added under it, only where the page sits inside a frame that is not allowed the headset's feature. */

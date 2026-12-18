@@ -254,6 +254,12 @@ describe("the page, by keyboard only", () => {
     expect(controls["Tab or Q"]).toMatch(/hold the fan.*release the button.*one at a time/);
     expect(controls["F"]).toMatch(/once to see your cards.*again to show/);
     const help = await page.locator("#how-to").textContent();
+    expect(help).toContain("with both hands empty, press W to raise your watch.");
+    expect(help).toContain("Press H or click the watch face to open Help. Press H or click again to close it.");
+    expect(help).toContain("In a headset, touch the watch on your left wrist.");
+    expect(controls.W).toMatch(/W, then H.*click the raised watch face/);
+    expect(controls.H).toContain("W then H with both hands empty");
+    expect(help).toMatch(/name of your hand.*hands from best to worst/);
     expect(help).toMatch(/match what you owe.*add one more bet before the call settles/);
     expect(help).toContain("If the browser refuses the session, play on the page with a mouse.");
     expect(controls["Roll the dice"]).toMatch(/open felt.*press T.*button first/);
