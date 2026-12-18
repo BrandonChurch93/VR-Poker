@@ -1120,3 +1120,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 4:34 AM B11447 (the wrist past 75 deg before the up), private scratch, nothing of the product changed. MEASURED by a per-tick probe: it is the mouse's pull of a card out of the held fan (mouse.ts fromFan); the hand's turn is made from the card's far edge and face, the elbow not read.
 - MEASURED: left 139.039 deg at the fan empty, 146.269 at t6477 holding card.42, under 75 from t6483; right 100.099, 110.394 at t6473, under 75 from t6476. Wrist steps 16.20 mm a tick at the most while over: no jump. Same on 63f alone.
 - MEASURED by reading: tests/hands.arm reads scripted nights, not the mouse's fan pull. Whether a ruling excepts it is UNKNOWN. Mail 2366 sent 4:34.
+
+- 4:47 AM B11449 private, nothing of the product pushed. MEASURED on 63f + (a) + (d v3), every tick from the press on the fan's card, 6 rows (2 hands x held-and-returned, set down by a man's roll, discard): 6 failed, wrist over 75 on 61 to 102 ticks (left 166.281 the most on the way back to the fan, right 122.586).
+- MEASURED with one helper in mouse.ts (hand turned about the card's face through the pinch's own point, least 5-degree turn that holds the bar at the pinch and on the way out, and at the return): ticks over 75 = 0 in all 6 rows (73.960 the most); tsc exit 0.
+- MEASURED, visible, not mine: in the roll row the card rests 0.8 / 2.3 mm into card.12's outline (2.4 / 2.9 mm on 63f alone, no patch of mine). Regression of the mouse and wrist files with the helper is next. A real headset is UNKNOWN.
