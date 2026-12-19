@@ -1327,3 +1327,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 8:07 PM MT B12140 (mails 2464, 2465). K13 dropped (MEASURED keys-seek 8 failed under it). K4 handed off: diff + receipts (keys-take 11, keys-seek 8, salkeyshead 2 passed; seed-3 rows 7 failed | 2 passed as A1).
 - MEASURED K16 (K4 + chest turn/rise + no-plan closing stage on +1..+3, same draw, no memory): free hold_L off-step 0 ticks night and fast; taking-hand lines equal A1. K17 = K16 tied to the take's first tick; its runs are UNKNOWN yet.
+
+- 8:23 PM MT B12140 K17 (mail 2466). MEASURED night seed 3: free hold_L off-step 0 ticks (A1 17 / 237.46 mm, K4 1 / 8.22 mm); taking-hand lines equal A1; keys-take 11, keys-seek 8, salkeyshead 2 passed.
+- MEASURED seed-3 whole-step rows K17 7 failed | 2 passed as A1; row 1 now stops at the right hold. Open: elbow, reach, carry, fast place sal 8.36 mm at +55. Discrete keys files running. Scratch only.
