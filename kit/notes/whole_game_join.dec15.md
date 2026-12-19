@@ -1614,3 +1614,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 1:41 PM MT (B13242): the lead's two bundles unpacked into my scratch store; f4fe48c00 has the same queries.ts blob as 4d61a52cc. Own-home diff alone on clean f4fe48c00, MEASURED: whole table.money-xr-live 4 failed 36 passed (78b51802eb7abafe); hands.letgo-named 2 failed of 2; hands.mouse-freeplace 1 failed 3 passed (failure lines as the 4d61 baseline). On 4d61a52cc: table.rideover 9 of 9, 244 s.
 - MEASURED (b44): with the diff the stake is sent to its home (-0.3276, 0.2859) in both grips; before (b13) to the unchecked place, cut 0.041 m.
 - MEASURED (b20, b33): the crossing return enters the roll's reach from outside (0.0744 to 0.0669 m), 0.455 m/s level, cos 0.983 to the axis; no touch between ticks 4709 and 4930. Nothing pushed but notes. Headset UNKNOWN.
+
+- 1:53 PM MT (B13262, limit now 3:26 PM MT): own-home alone on f4fe48c00, MEASURED: table.rideover 9 of 9, 239 s; table.award-early-pickup stopped by my 400 s wall guard, not a result.
+- Contact state trial on clean 44be8ecf6 (the lead's bundle B13259; private, not committed): new unit file of 7 cases, MEASURED before 4 failed 3 passed (9140a2cd104813e9); contact 1 failed 6 passed (case 6, stale mark; df25e6e8966e1f78); contact2 (+ a grasp ends the rest) typecheck 0 error lines, 1 failed 6 passed at my own last assertion in case 6 (corrected file queued), roll-glance 5 of 5, regrab 8 of 8.
+- Nothing pushed but notes. Headset UNKNOWN.
