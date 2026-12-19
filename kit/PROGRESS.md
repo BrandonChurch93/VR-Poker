@@ -60,6 +60,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Dec 19, 12:03 PM MT. Status 919: Working Looks 2675 One card apart after reconnecting and 2676 Lifting the second ten, 640x360 JPG copies in receiptT/out/work/lead/B12503.JVF0uGZ3/Status919 (SHA256 prefixes 15c1a4ad and 04e33b79). Attached the earlier Preview 01, One Whole Hand, not a capture of this trial. Rechecked that file: SHA256 6a5c812f, 5,010 frames at 1280x720, 167 s and AAC audio. No change to T8.
+
 - Dec 19, 11:53 AM MT. Status 918: Working Looks 2674 (Donnie introduces you as sound returns) and 2673 (after the greeting). Statuses 917 and 916 used 2672 (all four room sounds after reload) and 2673. Status 915 used 2671 (seat during the outage) and 2673. Each included Preview 01, One Whole Hand, the earlier finished 1280x720 recording, not a recording of the new branch. Delivery copies in receiptT/out/work/lead/B12503.JVF0uGZ3/Status915 through Status918; picture SHA-256 prefixes in order 2671 through 2674: a8c67827, 94ff25d6, 74aed111, 87a6a70c.
 
 - Status 914, Dec 19, 2026, 11:07:42.664 AM MT. Decision needed: None. Attached VR Poker - Working Look 2671 - Taking a seat during a sound outage (880x495, a8c67827), 2672 - All four room sounds after reload (880x495, 94ff25d6) and VR Poker - Preview 01 - One Whole Hand (1280x720, 167 s, 6a5c812f). The pictures show the visits, not the levels. Correction to 913: the two stacks make one $20 call, not two calls.
@@ -1293,15 +1295,17 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 19, 2026, 11:57 AM MT
+- Tick: Dec 19, 2026, 12:11 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 311 h 28 min (open); phase 4 311 h 28 min (open); phase 5 311 h 28 min (open); phase 6 86 h 43 min (open); phase 7 86 h 43 min (open).
-- Last status: Dec 19, 2026, 11:53 AM MT, 4 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 311 h 41 min (open); phase 4 311 h 41 min (open); phase 5 311 h 41 min (open); phase 6 86 h 57 min (open); phase 7 86 h 57 min (open).
+- Last status: Dec 19, 2026, 12:03 PM MT, 8 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
+
+Dec 19, 12:11 PM MT. 0 to 2 done, 3 quality paused, 4 through 7 gameplay active, 8 pending. One exact-build desktop visit passed, not the full gate. Builder is the lead; status and questions to Brandon directly. No new review, approval or score.
 
 Dec 19, 11:09 AM MT. 0 to 2 done, 3 quality work paused, 4 to 7 gameplay active, 8 pending. No review, score, gate or live build changed. Controls, audio recovery, the shop and a combined game must pass together.
 
@@ -1396,6 +1400,8 @@ Dec 16, 3:33 AM MT, MEASURED at b36a6909d on the gameplay branch. 1,716 built an
 Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 37 Sal, 85 Vince, 72 Donnie, 4 player hands and 101 sound still marked stand-in. The entries include action and audio work and entries that need real proof before their state changes. No line is made built for being silent. Do not use this list as a quality score or as confirmation of a working full night.
 
 ## Sound
+
+- Dec 19, 12:10 PM MT. Recomputed the 842 entries with each running total on 48b83bf74: 501 eleven_v4 voice charges (16,909) and 341 effects (8,498) total 25,407 of 25,000, already 407 over. Of these the last use check found 4,162 not used on 117 charges. The historical 26,400 setting does not authorize a call. Zero new purchases.
 
 - Dec 19, 2026, 5:42 to 5:44 AM MT. MEASURED 8d34d6f9 ledger: 842 rows, every running total checked. 501 V4 voice calls (16,909) and 341 effects (8,498), 25,407 charged against 25,000, 407 over. No new call. Recomputed notKept against public/audio/manifest.json record and the cuts' timing files, including peanut.note separately: 635 voice cuts, 424 take mappings, 305 effects. Of the total, 4,162 credits on 117 charges not kept in this build (76 voice / 2,432 and 41 effects / 1,730). These are not savings or refunds. Still waiting on tape.load and 22 F1 takes. No quality reduction.
 
@@ -5092,6 +5098,10 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B13049 to B13060. Sent the exact private 48b83bf74 join to a fresh gate machine by bundle a5b7ac8f over 4d61a52cc. STATED by release: play build 123 files, 143319837 bytes, strict host check 14/14, clean build 3915 files, 284942822 bytes; receipts requested. No public change. MEASURED B13053 S9x+S9g had 425/427 in 24 files; do not mask the two failures. Keep the original packer. Table 21 ended with packet aa47efa5; dart e and R8 not carried. STATED seed 2 first-night deal ticks 4312, 9216, 16460 miss the fixed default 10000 to 13000 test window. Do not shift that window to count a pass. Men corrected their provisional count to 49 whole payments / 96 stacks over seeds 1 to 6, not a full payment audit.
 - B13061 to B13063, 11:53 to 11:57 AM MT. MEASURED eight interrupted XR-to-mouse runs reached their interaction assertions in both controller and tracked-hand modes, not their motion assertions. Cash: after the quiet interval exactly one deliberate ante at 1212 or 1070. Fan / split: the same cards 11,15,18,44,9; no play. On loss the old missing-wrist projection snaps straight into the 0.56 m arm; worst split step 17.189 m/s. Separate the recovery change from raw input and already overlong live reaches. New smooth fixture c2039e8a. B13062 S9h over S9x+S9g: MEASURED 427/427 unchanged tests in 24 files, type log empty; STATED only 11/13 concurrency cases with a shared audioUnasked flag. Do not accept that flag. Try per-request state in S9j. B13063 deal_path_builder now checks actual deals on the same private build, independently, no push. Ledger re-summed through every running total on 48b: 501 eleven_v4 rows cost 16909 and 341 effects cost 8498, total 25407 of 25000. No new spending.
 
+- B13064 to B13076, Dec 19, 11:58 AM to 12:05 PM MT. Missing wrist: one shared step toward the collision-free resting position rather than multiple corrections in one tick. Early split, fan and stack trials did not clear reach. Preserve the unmodified measurements; separate loss of tracking from previously impossible input. B13069 isolated S9j on the private source: MEASURED 430/430 tests in 24 files (57.00 s); types log empty, not itself a pass. First-visit audio needs the delayed network trial, not just these tests. B13074 use continuous approach and two separate sets of speed readings on the interrupted ante. B13076 handed the fan preimage b8a49119 to deal_path_builder. Do not change the card, rules, timer or input order to make the test pass.
+- B13077 to B13080, 12:05 to 12:08 PM MT. MEASURED paired controller and joint-input runs for matched, past, head and follow: button up after a deliberate fresh grab, a single ante at tick 1269 each. Raw speed checks pass but the clay wrist steps at 2.24397 m/s on 683. In past it is 0.56556 m from the right shoulder on 697; the deliberate desktop follow-up exceeds 0.56 on 933 and 0.71 on 1041. Keep both limits. MEASURED desktop visitor.json 07d00d13 from private 48b83bf7, seed 1987: the mouse paid, knocked, kept all, called two stacks and showed. Vince tens beat Sal nines, Donnie fives and seven high. Hand two 9581, 800 dollars before and after, Help 9763, Leave 10525, saved once; night two begins with Donnie E3.04 in-page and on reload. No page errors or drawn fallback men. Not a public visit or a headset.
+- B13081 to B13085, 12:08 to 12:11 PM MT. MEASURED table.audio-and-events baseline 4/5: line 416 rejects two anonymous maps in the owed-money lookup. Test removing that extra cache only (owed81, ad9f4446), preserving the named reaches cache and all six test originals. B13082/83 keep c284 at 13/14. c286 table 6fc1f5bb: four hits while Donnie sips and eight catches while Donnie or Vince is idle, one $10 charge and hand two each. The report's free R column omits occupied actions; glassHand is R. STATED c287 finger purchase of hairspray worked on 3/3 men into hand two; no release verified. B13084 keep settled, immediate and round-trip re-entry separate; test the narrow first-tick proposal. B13085 require actual commands for the full night and parts, not just filenames.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -5219,6 +5229,8 @@ none
 none
 
 ## Open items
+
+- Dec 19, 12:11 PM MT. Fix the wrist after a VR session without taking a stale press or spending money. Also isolate the ordinary desktop stack carry and return, moving and stationary card clearance, default deal failures, clippers, darts, the second glass, interrupted change and the 23 sound gaps. Check first-visit stalls with independent requests. Need all gates together, deployed signed-out play, full comparisons, freeze and gauntlet. No new address, no new purchases. Quest hardware UNKNOWN.
 
 - Dec 19, 11:57 AM MT. Control the missing-wrist step without losing collision protection, safe release or card identity. Keep live reach, mouse startup, skin crossings, two-glass contact, clippers and darts failures visible. Check the first visit with simultaneous sound requests; no shared refusal flag. Finish the second set of shop interactions, man-by-man payments, whole-night run, default deal failures, parts, strict host check, shaders, deterministic play and exact-commit proofs before release. Physical Quest UNKNOWN. No second address, paid calls, quality scores, freeze or review approval.
 
@@ -5960,6 +5972,8 @@ none
 
 ## Running jobs
 
+- Dec 19, 12:11 PM MT. Lead B13081 command 43195, from 12:09:05, 390 s expected, 780 s limit. Log B13081-after.log in receiptT/out/work/lead/B12503.JVF0uGZ3. Six unchanged suites: table audio/events, owed reserve, exit refund, reserved aim, last ten and owed fine. B13064, B13069, B13074 and B13077 ended. Keep low-write tests serial. Free root 18 MiB during Vitest, shared memory 3.2 MiB; no local builds or renders below 5 GiB. Leave shared inodes and suspended work alone.
+
 - Dec 19, 11:57 AM MT. B13061 probes and B13062 sound tests finished; no lead watcher on the older shop job. Leave suspended work alone. Root about 47 MiB free, shared memory about 3 MiB; serialize low-write lead tests only. No lead builds or renders below 5 GiB. Separate clean gate sandbox is checking 48b (bundle B13053-gates.bundle); not a deployment. Preserve shared hard links, isolate each edit.
 
 - Dec 19, 11:09 AM MT. B12868 finished 398/398. B12904, B12918, B12929, B12930 and B12931 (92595, last watch exit 0) finished, failures retained. B12914, B12924 and B12925 have incomplete logs, no live local worker. Root 50 MiB, shared memory 3.2 MiB free. No lead full build or render; use isolated low-write checks and the joiner's separate machine. Preserve all work.
@@ -6669,6 +6683,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 19, 12:11 PM MT. Checked nine active builders, return limits MT. wager_browser_tester 12:35 PM interruption, seat_input_tester 12:35 PM delayed sound, shop_builder 12:39 PM c288 other 21 bought actions, talk_builder 12:43 PM S9j and F1, men_builder 12:45 PM payment and occupied hands, table_builder_twenty 12:52 PM clippers, whole_game_joiner 1:18 PM controller fixtures and exits, release_gate_builder 1:51 PM exact 48b and mid-deal leave, deal_path_builder 1:56 PM moving fan. hand_preview_operator idle after handoff. No review or rendering assignment on the lead's disk.
 
 - Dec 19, 11:57 AM MT. Current assignments and return limits, all MT: hand_preview_operator 12:25 PM moving fan contact; whole_game_joiner 12:29 PM combined CPU; seat_input_tester 12:35 PM controller and first-visit sound; wager_browser_tester 12:35 PM XR interruption; shop_builder 12:39 PM second seed; talk_builder 12:43 PM S9j; men_builder 12:45 PM payments and Sal; table_builder_twenty 12:52 PM clippers; release_gate_builder 1:51 PM exact 48b checks; deal_path_builder 1:56 PM deals, then dart recovery if time. Table 21 has handed back. No paid generation, deployments or independent pushes.
 
@@ -9224,6 +9240,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 19, 12:11 PM MT. Fetched main 504384b15e367f71a2c56a8d976f7265345f12c5 and gameplay 4d61a52cc3769e33e31ed17b58998faff9414c01, already up to date. Status 919 journal and clock only. Private check 48b83bf749271e8ac2c38948584b8fe22198e16b is not the release.
+
 - Dec 19, 11:57 AM MT. Fetched main ebe18ccf7ba031c0f080a56fdefe418bcd059b3a (already current) and gameplay 4d61a52cc3769e33e31ed17b58998faff9414c01. Statuses 915 to 918: clock and journal only to main. Private 48b83bf749271e8ac2c38948584b8fe22198e16b remains separate.
 
 - Dec 19, 11:09 AM MT. Fetched and checked fast-forward main d2e68cfeb8bc01e7f3e9acb1830e395f3f546ebf; gameplay 4d61a52cc3769e33e31ed17b58998faff9414c01. Statuses 912 to 914: journal and clock only to main. No deployment, no change to inputs or accepted work.
@@ -9913,6 +9931,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 19, 12:03:15.913 PM MT. Status 919 sent to Brandon; next window 12:13:15.913 to 12:33:15.913 PM MT. Routine suppression; none held. Recovery at 12:11 PM MT: MEASURED copied manifest 15/15 strict, all 16 blobs matched tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798 on main, gameplay and private, 14 config pictures present. Clock 0/36 quality hours; 18 held back. Direct management, Tripo men only, gameplay before quality, unchanged limits and gates.
 
 - Dec 19, 2026, 11:17:43.887, 11:29:38.223, 11:41:27.220 and 11:53:06.404 AM MT: Statuses 915, 916, 917 and 918 directly to Brandon. Entered together after recovery, not re-sent. Status 919 window 12:03:06.404 to 12:23:06.404 PM MT. Routine run suppressed; none held. At 11:57 AM MT clock ticked, 15/15 copied sums and 14 named pictures present, approved tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798 on main and private join. Quality remains paused at zero hours. T8 unchanged.
 
