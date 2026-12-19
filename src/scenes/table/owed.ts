@@ -211,19 +211,10 @@ const lyingOn = (tab: readonly Thing[], under: readonly number[], t: Thing): Thi
   return out;
 };
 
-// A reading is by the place alone (OwedReach takes nothing else), and a stack that lies is asked for tick after
-// tick: the answer for a thing is kept beside the reading it came from, with the place it was read at, and is
-// read anew when the thing is anywhere else.
-const readSeen = new WeakMap<OwedReach, WeakMap<object, [number, number, number, boolean]>>();
+// The registered hand can move even while the stack is still. Ask it again for each reserve check.
 const readAt = (read: OwedReach, t: Readonly<Thing>): boolean => {
-  let seen = readSeen.get(read);
-  if (!seen) readSeen.set(read, (seen = new WeakMap()));
   const p = t.p;
-  const was = seen.get(t);
-  if (was && was[0] === p[0] && was[1] === p[1] && was[2] === p[2]) return was[3];
-  const is = read([p[0], p[1], p[2]]) === true;
-  seen.set(t, [p[0], p[1], p[2], is]);
-  return is;
+  return read([p[0], p[1], p[2]]) === true;
 };
 
 /**
