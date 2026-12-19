@@ -942,7 +942,8 @@ export const returnLostPlay = (things: ThingsSlice, id: string, side: HandSide):
  * the other, and the card's middle within radiusOf(card), in 3D, of a fan card's middle. Both slow, no card of the
  * five past his line, the fan (and the five) over the felt. Then the card is of the fan for that tick's lay.
  * A card further off, a card let go alone, a card let go a tick before or after: as before. */
-export const laidAsOne = (things: ThingsSlice, a: { id: string; speed: number }, b: { id: string; speed: number }): boolean => {
+export const laidAsOne = (things: ThingsSlice, a: { id: string; speed: number }, b: { id: string; speed: number },
+  surface: "felt" | "rim" = "felt"): boolean => {
   const [fan, one] = a.id === FAN_ID ? [a, b] : [b, a];
   if (fan.id !== FAN_ID || one.id === FAN_ID) return false;
   const t = thingById(things, one.id);
@@ -961,6 +962,15 @@ export const laidAsOne = (things: ThingsSlice, a: { id: string; speed: number },
   if (!(fan.speed < LAY_DOWN_SPEED)) return false;
   // Over the felt both as the fan was held and as the five are laid (release reads the middle of all of the fan).
   const all = [...cards, t];
+  if (surface === "rim") {
+    // A quiet four-plus-one let-go straddling the outer edge is not a show or a
+    // throw. Otherwise only the cards falling to the floor find their slots;
+    // the rest can sleep on the leather. Never collect a card on the felt.
+    if (cards.length !== 4 || !(fan.speed < 0.35)) return false;
+    const radii = all.map(c => hyp2(c.p[0], c.p[2]));
+    const inner = Math.min(...radii);
+    return inner > TABLE.feltRadius && inner <= TABLE.radius && Math.max(...radii) > TABLE.radius;
+  }
   for (const set of [cards, all]) {
     const mid: Flat = [set.reduce((s, c) => s + c.p[0], 0) / set.length, set.reduce((s, c) => s + c.p[2], 0) / set.length];
     if (groundAt(mid[0], mid[1]).name !== "felt") return false;

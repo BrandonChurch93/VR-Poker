@@ -755,6 +755,12 @@ export const system: System = {
     };
     const leftGo = letGoNow("left"), rightGo = letGoNow("right");
     const asOne = leftGo !== null && rightGo !== null && laidAsOne(things, leftGo, rightGo);
+    const rimPair = !asOne && leftGo !== null && rightGo !== null && laidAsOne(things, leftGo, rightGo, "rim") &&
+      HAND_SIDES.every(side => {
+        // A flick on the opening sample can hide in the four-tick mean.
+        const recent = things.handWas[side].moved, now = world.hands.more?.[side].v;
+        return recent?.length && now && [...recent, now].every(v => Math.hypot(...v) < 0.35);
+      });
     // The card is of the fan for this tick's lay; the fan's own let-go then lays five as it lays a fan
     // (queries.ts, laidAsOne: one tick, within the card's radius of a fan card, none past his line).
     const asOneCard = asOne ? (leftGo!.id === FAN_ID ? rightGo!.id : leftGo!.id) : null;
@@ -808,7 +814,8 @@ export const system: System = {
           const lost = more !== undefined && more !== null && hand.tracked === false;
           const fromHand = !lost && !sent && more?.lastHeld === was.holds && more.letGoAt === safeTick;
           releaseQuarters(things, was.holds, side, lost ? null : sent, lost ? [0, 0, 0] : v, lost ? [0, 0, 0] : w, heads, fromHand ? safeTick : undefined);
-          const went = lost ? returnLostPlay(things, was.holds, side) : was.holds === asOneCard ? true : Boolean(sent && releaseTo(things, was.holds, sent, heads));
+          // The rim pair never joins: each grip takes its own eased route back, face down.
+          const went = lost || rimPair ? returnLostPlay(things, was.holds, side) : was.holds === asOneCard ? true : Boolean(sent && releaseTo(things, was.holds, sent, heads));
           if (!went) {
             // Read both hands' decisions now, before the table has necessarily
             // stepped the other side. Two hands opening together cannot rejoin.
