@@ -1363,3 +1363,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
   MEASURED unchanged A1: deck-hands Tests 4 failed | 1 passed (5) (deck/discards cards in his hand at deal, draw, showdown, gathered deck); with patch Tests 8 passed (8) incl. keys-hands 3.
   MEASURED controls with patch: 31 passed (31); 1 failed | 64 passed (65) - hands.mouse-press count row 20 vs >20, bar not touched, base control pending, for the lead's ruling.
   NOT MEASURED: full unit list, browser; headset UNKNOWN. Exact 096ef406 not reproduced (not an object here, no fetch).
+
+- 10:04 PM B12196 after the lead's 9:50 and 10:03 rulings (scratch on A1, nothing committed): mouse-press reach bar >20 not edited; test-only projection of the deck's place sent as a diff (mail 2476).
+  MEASURED: unchanged press test solo, A1 5 passed (5), A1 + patch 1 failed | 4 passed (5); with the projection, A1 5 passed (5), A1 + patch controls 6 files Tests 65 passed (65).
+  MEASURED A1 + patch: 4 controller takes at the deck/discards hold nothing on any tick; a pile card pushed at most 10.5 / 14.1 mm; a take at the deck during the deal is told as grabbed card.47 of Donnie (not transferred).
+  Men's-card probes with the patch: same takes, tellings, end ticks and event counts as unchanged A1. NOT MEASURED: full unit list, browser; headset UNKNOWN.
