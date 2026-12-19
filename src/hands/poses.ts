@@ -215,6 +215,11 @@ export const RANK_READ = { out: 0.021, above: 0.237, z: 0.717, tiltDeg: 47 };
  * 34.7 degrees off and the cuff's band does not ride back.
  */
 export const WATCH_READ = { off: [0.07, -0.14, -0.232] as Vec3, tiltDeg: 8 };
+// B12080: when the mouse hand turns the fan toward the player, leave the
+// whole right side to the cards. The dial rides the forearm, not the palm.
+// Turn the arm toward the eye, then turn the fingers in the plane of the
+// dial to clear the first card without bending the wrist past 20° sideways.
+const WATCH_BESIDE_FAN = { off: [-0.024, -0.066, -0.29] as Vec3, tiltDeg: -3, yawDeg: -3, rollDeg: 12 };
 /** Front (+Y) toward the eyes, top (-Z) upright regardless of which edge the hand pinches. */
 export const readPaperPose = (grip: Grip, eyes: Vec3, middle: Vec3): HandPose => {
   const normal = norm(sub(eyes, middle));
@@ -356,11 +361,12 @@ export const knockPose = (side: HandSide, c: ShowcaseConfig, at: Vec3, above: nu
   return { p: [at[0] - k[0], c.seat.tableHeightM + above + drop, at[2] - k[2]], q, pinch: 0, curl: CURLS.knock };
 };
 /** The left wrist raised to the reading pose (WATCH_READ: 0.28 m from the eyes, inside the lamp cone), tilted WATCH_READ.tiltDeg toward the overhead lamp (within 15 deg of square to the eye; B436 3), level with the room, clear of every man's head and the player's head. */
-export const watchPose = (_c: ShowcaseConfig, eyes: Vec3): HandPose => {
-  const p: Vec3 = add(eyes, WATCH_READ.off);
+export const watchPose = (_c: ShowcaseConfig, eyes: Vec3, besideFan = false): HandPose => {
+  const read = besideFan ? WATCH_BESIDE_FAN : WATCH_READ;
+  const p: Vec3 = add(eyes, read.off);
   const toEyes = norm(sub(eyes, p));
   const upPerp = norm([0 - toEyes[0] * toEyes[1], 1 - toEyes[1] * toEyes[1], 0 - toEyes[2] * toEyes[1]]);
-  const tilt = (WATCH_READ.tiltDeg * Math.PI) / 180;
+  const tilt = (read.tiltDeg * Math.PI) / 180;
   const cTilt = Math.cos(tilt);
   const sTilt = Math.sin(tilt);
   const faceNormal = norm([
@@ -372,7 +378,12 @@ export const watchPose = (_c: ShowcaseConfig, eyes: Vec3): HandPose => {
   const right = Math.hypot(rawRight[0], rawRight[1], rawRight[2]) > 1e-6 ? norm(rawRight) : ([1, 0, 0] as Vec3);
   // (the fingers as at rest, not curled under: two readers saw the curled hand as four lumps with no finger end and
   // no nail, the lead's B3225; tests/hands.watch-fingers.test.ts holds four fingers showing their length)
-  return { p, q: qFacing(right, [-faceNormal[0], -faceNormal[1], -faceNormal[2]]), pinch: 0, curl: CURLS.rest };
+  const face = qFacing(right, [-faceNormal[0], -faceNormal[1], -faceNormal[2]]);
+  const { yawDeg, rollDeg } = WATCH_BESIDE_FAN;
+  const q = besideFan
+    ? qMul(qMul(qAxis([0, 1, 0], yawDeg * Math.PI / 180), face), qAxis([0, 1, 0], rollDeg * Math.PI / 180))
+    : face;
+  return { p, q, pinch: 0, curl: CURLS.rest };
 };
 /** The finger that presses the watch: its line is this much of the way from a point `fromBelowM` under the right shoulder to the spot, and this much of the way into the back of the left wrist. `ready`: where the hand is drawn back to before and after, from its place on the spot: down and to the right, under the left hand, which is raised across the seat's middle line. */
 // (`ready` was [0.12, -0.18, 0] while the left hand read the watch with its fingers curled under. With the fingers as at

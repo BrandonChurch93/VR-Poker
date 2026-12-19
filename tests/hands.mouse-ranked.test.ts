@@ -6,11 +6,16 @@ import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { Vec3 } from "../src/core/world";
 import type { GameEvent } from "../src/game/events";
-import { sub } from "../src/hands/math";
+import { dist, dot, norm, rot, sub, toRoom } from "../src/hands/math";
+import { HAND, handPoints } from "../src/hands/skeleton";
+import { CUFF, elbowFor } from "../src/hands/sleeve";
+import { WATCH_SEAT, cuffRide, watchSeat } from "../src/hands/watch-seat";
 import { mouseHands } from "../src/hands/sources/mouse";
 import { tablePort } from "../src/hands/table-port";
 import { cardsAt } from "../src/scenes/table/cards";
+import { kindOf } from "../src/scenes/table/kinds";
 import { readTheList } from "../src/sound/testing/listread";
+import { helpSheetAt } from "../src/ui/help";
 
 beforeAll(async () => { await readTheList(); });
 
@@ -83,6 +88,34 @@ for (const interrupted of [false, true]) it(`W lowers the watch and frees a hand
   key("KeyW", true);
   step(30);
   expect(w.ui.watchUp).toBe(true);
+  // The watch used to cover the faces even though the name remained visible.
+  // Compare the outside edges in the player's actual view, not just the centres.
+  const fan = cardsAt(w.things, "fan", "You");
+  expect(fan).toHaveLength(5);
+  const [width, , height] = kindOf("card").size;
+  const sheet = helpSheetAt(w, config);
+  if (!sheet) throw new Error("Help disappeared while reading the fan");
+  const left = w.hands.left;
+  const screenX = (p: Vec3) => {
+    const [x, y] = m.screenOf(p)!;
+    expect(Math.max(Math.abs(x), Math.abs(y))).toBeLessThan(1);
+    return x;
+  };
+  const signs = [-1, 1];
+  const nearEdge = Math.min(...fan.flatMap(card => signs.flatMap(x => signs.map(z =>
+    screenX(toRoom(card, [x * width / 2, 0, z * height / 2]))))));
+  const helpEdge = Math.max(...signs.flatMap(x => signs.map(y =>
+    screenX(toRoom(sheet, [x * sheet.widthM / 2, y * sheet.heightM / 2, 0])))));
+  const tips = handPoints("left", left.wrist, left.pinch, left.curl).tips;
+  const fingerEdge = Math.max(...tips.map(([x, y, z]) => screenX([x + HAND.tipRadius, y, z])));
+  expect(Math.max(helpEdge, fingerEdge), "Help and the watch hand left of the five cards").toBeLessThan(nearEdge);
+  const seat = watchSeat(left.wrist, config);
+  const dial = toRoom(seat, [0, WATCH_SEAT.dialAboveSeatMm / 1000, 0]);
+  expect(cuffRide(left.wrist, config)).toBeCloseTo(CUFF.rideM, 5);
+  expect(dist(dial, from)).toBeGreaterThanOrEqual(0.26);
+  expect(dist(dial, from)).toBeLessThanOrEqual(0.28);
+  expect(dot(norm(sub(from, dial)), rot(seat.q, [0, 1, 0]))).toBeGreaterThanOrEqual(Math.cos(15 * Math.PI / 180));
+  expect(elbowFor("left", left.wrist).side).toBeLessThanOrEqual(20 * Math.PI / 180);
   key("KeyW");
   step(90);
   expect(w.ui.watchUp).toBe(false);

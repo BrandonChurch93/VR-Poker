@@ -70,7 +70,13 @@ export const helpSheetAt = (world: Readonly<World>, c: ShowcaseConfig, tick = wo
   const q = qMul(standing, qAxis([0, 0, 1], -down * ((86 * Math.PI) / 180)));
   const heightM = on.heightM * open * (1 - 0.78 * down);
   // Keep the lower edge at the tab; slide 36 mm toward the elbow when flat to clear the bezel.
-  const foot = add(wrist.p, turn([on.foot[0] - 0.012 * down, on.foot[1], on.foot[2] + 0.036 * down], wrist.q));
+  // Preview: run the sheet along its lower edge while the desktop reader's
+  // right hand holds the fan. The watch tab never leaves the lower edge.
+  // A free index finger always gets the ordinary unshifted guide.
+  const read = world.hands.right?.holds === "fan.You" && !world.hands.more?.bodyWithHead
+    ? clamp01((world.hands.head.p[0] + 0.07 - wrist.p[0]) / 0.094) : 0;
+  const slide = (1 - down) * read * read * (3 - 2 * read) * on.widthM * 0.48;
+  const foot = add(wrist.p, turn([on.foot[0] - 0.012 * down, on.foot[1], on.foot[2] + 0.036 * down + slide], wrist.q));
   return { p: add(foot, turn([0, heightM / 2, 0], q)), q, widthM: on.widthM, heightM, standing };
 };
 

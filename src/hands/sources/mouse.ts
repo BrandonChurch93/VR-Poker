@@ -2069,7 +2069,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   };
   const target = (world: Readonly<World>, side: HandSide): HandPose => {
     const h = s[side];
-    if (h.mode === "watch") return watchPose(c, headAt);
+    if (h.mode === "watch") {
+      const readingFan = side === "left" && (s.right.mode === "carry" || s.right.mode === "latched") &&
+        TURNS[s.right.turn] === "you" && held(world, s.right)?.kind === "fan";
+      return watchPose(c, headAt, readingFan);
+    }
     if (h.mode === "latched" || h.mode === "press") return h.stay ?? h;
     if (h.mode === "carry") return carry(world, side, h) ?? hover(side);
     if (s.recline) {
