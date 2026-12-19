@@ -1411,3 +1411,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 12:14 AM MT Dec 19, B12261 started. MEASURED: commit 9a57dd4f fetched (commits and trees, one 350 KB pack; 246 missing blobs into a private bare repo under /tmp); scratch tree pg1 has the git tree ids of that commit for src 11cf2c6be22f, tests d509cda0b85a, tools 4e7622640e52, kit ec56fd685126, public 2718ce514a0c; tsc exit 0.
 - MEASURED my faults: free disk on / read 0 MiB twice for under a minute (git's repack after the fetch; my checkout script writing pipeline files); both cleaned, free back to 1,040 MiB. Build and browser runs wait on disk headroom; mail 2488 to the lead.
+
+- 12:25 AM MT Dec 19, B12261: on scratch tree of 9a57dd4f (git status 0 lines) MEASURED room.shaders film row exit 0, Tests 1 passed, 1 skipped, compiled=216 linked=108 shaderErrors=0 glErrors=0, 200 s, browser RSS peak 3,153 MiB.
+- Rough row line MEASURED compiled=142 linked=71 shaderErrors=0 in a run my memory guard stopped (no Tests line); rough alone running. Build, hostcheck, QA rows 18 to 20 NOT MEASURED. Real headset UNKNOWN. Mail 2489 sent.
