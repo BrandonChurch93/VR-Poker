@@ -650,13 +650,19 @@ const sharedAudio = <T>(
   cache: Map<string, Promise<T | null>>,
   key: string,
   load: (reload: boolean) => Promise<T | null>,
+  told?: { noRequest?: boolean },
 ): Promise<T | null> => {
   const hit = cache.get(key);
   if (hit) return hit;
   const retryAt = audioRetryAt.get(key);
   // B11692: a page that shut down for good asks for no pack or index AGAIN (B11463's rule, as the
   // manifest's asks keep it): not at once after an interruption, and not when a wait is over.
-  if (retryAt !== undefined && (pageShut || performance.now() < retryAt)) return Promise.resolve(null);
+  if (retryAt !== undefined && (pageShut || performance.now() < retryAt)) {
+    // B13032 (trial): this ask, and no other, is told that nothing was asked of the site for it: its wait was
+    // not over. A page that shut down is not such a wait.
+    if (told && !pageShut) told.noRequest = true;
+    return Promise.resolve(null);
+  }
   const p: Promise<T | null> = load(retryAt !== undefined).then(async (first) => {
     if (cache.get(key) !== p) return null;
     const data = first ?? (retryAt === undefined && !pageShut ? await load(true) : null);
@@ -722,14 +728,14 @@ const getAudioIndex = (base: string): Promise<CheckedIndex | null> => {
   });
 };
 
-const getAudioPackBuf = (packUrl: string, expected: number): Promise<ArrayBuffer | null> =>
+const getAudioPackBuf = (packUrl: string, expected: number, told?: { noRequest?: boolean }): Promise<ArrayBuffer | null> =>
   sharedAudio(audioPackBufCache, packUrl, async (reload) => {
     const bytes = await fetchBytesSafe(packUrl, reload, undefined, true);
     if (!bytes || bytes.byteLength !== expected) return null;
     return bytes.byteOffset === 0 && bytes.byteLength === bytes.buffer.byteLength
       ? (bytes.buffer as ArrayBuffer)
       : (bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer);
-  });
+  }, told);
 
 /** Returns the repo-relative key (e.g. "audio/opus/voice/C1.01.ogg") for a URL if it lives under audio/. */
 export const audioRelKey = (url: string): string | null => {
@@ -783,7 +789,11 @@ export const probeStandsForNoPacks = async (url: string): Promise<boolean> => {
 };
 
 /** Fetches a single audio file's bytes from its binary pack if present; otherwise returns null. */
-export const fetchPackedAudio = async (url: string): Promise<ArrayBuffer | null> => {
+/** `told` (B13032, trial): where given, this ask is told when NO request was made for it: its pack was refused a
+ * moment before and the pack's wait (1 s, then 4 s) was not over. It is set where that refusal is made
+ * (`sharedAudio`), for this ask alone; nothing is kept by a file's name, nothing is asked for by it, no wait is
+ * changed, and the bytes answered are as they were. */
+export const fetchPackedAudio = async (url: string, told?: { noRequest?: boolean }): Promise<ArrayBuffer | null> => {
   const key = audioRelKey(url);
   if (!key || key === "audio/manifest.json" || !packsAvailable()) return null;
   const base = baseFromUrl(url);
@@ -795,7 +805,7 @@ export const fetchPackedAudio = async (url: string): Promise<ArrayBuffer | null>
   const [packIdx, offset, length] = entry;
   const packRel = index.packs[packIdx];
   const packUrl = `${base}${packRel}`;
-  const pending = getAudioPackBuf(packUrl, index.bytes[packIdx]);
+  const pending = getAudioPackBuf(packUrl, index.bytes[packIdx], told);
   const buf = await pending;
   if (!buf || generation !== packGeneration) return null;
   const slice = buf.slice(offset, offset + length);

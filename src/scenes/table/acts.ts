@@ -20,6 +20,7 @@ import { hyp4 } from "./hyp";
 import { kindOf, qTurn, qUnit } from "./kinds";
 import { tidyBrokenPours } from "./pour";
 import { comeBack, isMans } from "./queries";
+import { takeAway } from "./bought";
 
 const at3 = (t: Thing): Vec3 => [t.p[0], t.p[1], t.p[2]];
 const byId = (things: ThingsSlice, id: string): Thing | undefined => things.list.find((t) => t && t.id === id);
@@ -28,6 +29,8 @@ const byId = (things: ThingsSlice, id: string): Thing | undefined => things.list
 export const sayTaken = (things: ThingsSlice, id: string, tick: number): void => {
   const t = byId(things, id);
   if (!t || t.heldBy === null || !t.data) return;
+  // A pack can be served straight to the floor. Never sweep an untouched delivery.
+  if (t.kind === "dart" && typeof t.data.bought === "string") t.data.takenTick = tick;
   if (t.data.spot === "pot" && (t.kind === "stack" || t.kind === "roll" || t.kind === "keys")) {
     const cue = "pot.take";
     things.happened.push({ what: "activity", cue, id: t.id, at: at3(t), speed: 0, on: "pot" });
@@ -72,10 +75,19 @@ const sight = (head: Pose | undefined, fovY?: number) => {
   return { outside, bounded: bottom !== null };
 };
 
-/** One tick of what is broken, after the free things have stepped and before the strays are brought back. */
+/** Broken and fallen things (kit/13 §7), after the free things step and before the strays come back. */
 export const stepBroken = (world: World, head: Pose | undefined, tick: number, clock: ClockNumbers, desktopFovY?: number): void => {
   const things = world.things;
   for (const t of things.list) {
+    // Only this fallen dart, not its order. Keep it playable through the hand
+    // and while in view; a missing eye sample never means it is safe to tidy.
+    if (t?.kind === "dart" && t.where === "floor" && t.asleep && t.heldBy === null &&
+        typeof t.data?.bought === "string" && Number.isFinite(t.data.takenTick) && !t.data.path &&
+        world.game.view?.stage === "none" && world.game.view.handNumber > 0) {
+      const input = sight(head, desktopFovY), hands = sight(world.hands?.head, desktopFovY);
+      const radius = Math.hypot(...kindOf(t.kind).size) / 2;
+      if (input?.outside(...t.p, radius) && hands?.outside(...t.p, radius)) takeAway(t);
+    }
     if (!t || !t.data || t.data.broken !== true) continue;
     if ("fill" in t.data && t.data.fill !== 0) t.data.fill = 0;
     const swept = t.where === "away";

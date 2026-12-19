@@ -817,10 +817,12 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     const url = urlOfFile(manifest, set, job.file, manifestUrl) as string;
     let data: ArrayBuffer | null = null;
     let why: string | null = null;
+    let noRequest = false;
     try {
       data = await deps.fetchBytes(url);
     } catch (e) {
       why = e instanceof Error && e.message ? e.message : "its fetch failed";
+      noRequest = e instanceof PackedAudioUnavailable && (e as { noRequest?: boolean }).noRequest === true;
       if (e instanceof PackedAudioUnavailable && options.separatePack && manifest.items[job.id].kind === "line" && deps.letGo?.() !== true) {
         const alt = set === "first" ? "second" : "first";
         const previous = result?.probes.find(p => p.set === alt);
@@ -834,10 +836,62 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
         }
       }
     }
-    return finishLoad(job, url, data, why);
+    return finishLoad(job, url, data, why, noRequest);
   };
 
-  const finishLoad = async (job: Job, url: string, data: ArrayBuffer | null, why: string | null) => {
+  /**
+   * B12949 (trial). A file that was given up after its asks all failed, and whose PACK then comes whole for another
+   * file of it, is taken up again: once in a visit, exactly as a page brought back does it (`broughtBack`: "waiting"
+   * again, its count cleared, asked when the loading next comes to it, one at a time). Its ask then reads the pack
+   * that is in hand: no request is made for it. The seat tester's finding: a sound pack refused five times and
+   * whole at the sixth left bed.room_tone "failed" for the visit beside three beds read from that same pack.
+   * Only where the list of what is in the packs says so, by the check the lines' other set already uses
+   * (`separatePack`: it reads that list where it is in hand and asks for nothing): the file that came and the file
+   * given up are each in a pack (each is apart from its own copy in the other set) and not apart from each other.
+   * A site with no packs, a file in another pack, a loader let go: nothing is taken up. Nothing is played here: a
+   * loop the player kept under its key is held again by the player's own rule (src/sound/player.ts, the kept rows
+   * of B11524) and started once; a sound or a line whose moment passed is not kept there and is not played late.
+   */
+  const wokenOnce = new Set<string>();
+  const wake = async (came: Job, url: string): Promise<void> => {
+    const apart = options.separatePack;
+    const set = result?.set;
+    if (!apart || !set || !givenUp.length) return;
+    const alt = set === "first" ? "second" : "first";
+    // Over: the loader was let go (the page left, the packs cleared), or the set is no longer the one asked of.
+    const over = () => deps.letGo?.() === true || result?.set !== set;
+    const packed = async (file: string, at: string) => {
+      const copy = urlOfFile(manifest, alt, file, manifestUrl);
+      return !!copy && (await apart(at, copy));
+    };
+    try {
+      if (!(await packed(came.file, url)) || over()) return;
+      for (const job of [...givenUp]) {
+        const key = keyOf(job.id, job.piece);
+        if (wokenOnce.has(key) || state.get(key) !== "failed") continue;
+        const at = urlOfFile(manifest, set, job.file, manifestUrl);
+        if (!at || !(await packed(job.file, at)) || (await apart(at, url))) continue;
+        if (over()) return;
+        const i = givenUp.indexOf(job);
+        if (i < 0 || wokenOnce.has(key) || state.get(key) !== "failed") continue;
+        wokenOnce.add(key);
+        givenUp.splice(i, 1);
+        failures.delete(key);
+        state.set(key, "waiting");
+        // A loop or a piece of music waits where a piece of music waits (the shelf) until it is wanted: the player
+        // holds a kept loop again only while it sees its file "waiting", and then asks for it itself. Any other
+        // file is asked when the loading next comes to it, one at a time, as every file asked again is.
+        const kind = manifest.items[job.id]?.kind;
+        (kind === "music" || kind === "loop" ? shelf : again).push(job);
+        log(`${at} is asked for once more: its pack has come whole for another file (${job.id} was given up before)`);
+      }
+    } catch {
+      // The list could not be read: nothing is taken up. The file that came is not touched by this.
+    }
+  };
+
+  const sparedAsks = new Map<string, number>();
+  const finishLoad = async (job: Job, url: string, data: ArrayBuffer | null, why: string | null, noRequest = false) => {
     const key = keyOf(job.id, job.piece);
     if (askingAgain === key) askingAgain = null;
     // B11703: what lands after the loader was let go is dropped here, come or failed: it is not kept,
@@ -848,17 +902,26 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     }
     if (why !== null) {
       // A failed fetch: the site did not say the file is not there. It never holds "Sit down" a second time.
-      const asks = (failures.get(key) ?? 0) + 1;
-      failures.set(key, asks);
-      failedAsks++;
+      // B13032 (trial): an ask for which nothing was asked of the site (its pack was refused a moment before and
+      // still waits) is not counted against the file: LOAD_ASKS times a file at the most, and after that it is
+      // counted as any failed ask is. It holds the asking again as a counted one does.
+      const spared = noRequest && (sparedAsks.get(key) ?? 0) < LOAD_ASKS;
+      if (spared) sparedAsks.set(key, (sparedAsks.get(key) ?? 0) + 1);
+      const asks = (failures.get(key) ?? 0) + (spared ? 0 : 1);
+      if (!spared) {
+        failures.set(key, asks);
+        failedAsks++;
+      }
       finishButton(job);
       job.stage = "night";
       // Every failed ask holds the asking again of every file: by the last wait when this was a file's last ask.
-      againNotBefore = Math.max(againNotBefore, clock() + retryDelay(asks));
+      againNotBefore = Math.max(againNotBefore, clock() + retryDelay(Math.max(asks, 1)));
       if (asks >= LOAD_ASKS) {
         state.set(key, "failed");
         givenUp.push(job);
-        log(`${url} failed to load (${why}), asked ${asks} times: the game goes on without ${job.id}`);
+        // B12949 (trial): a file given up a second time, after its pack came for another file, is told again
+        // (the same words are said once only): the last word on it is not that it is asked for once more.
+        log(`${url} failed to load (${why}), asked ${asks} times${wokenOnce.has(key) ? " once more" : ""}: the game goes on without ${job.id}`);
         return;
       }
       again.push(job);
@@ -871,6 +934,9 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
       finishButton(job);
       return;
     }
+    // B12949 (trial): the pack this file came in may hold a file that was given up (`wake`). The file that came
+    // does not wait for that and cannot fail by it: `wake` answers for itself, and never throws.
+    if (givenUp.length && options.separatePack) void wake(job, url);
     const size = data.byteLength;
     bytes += size;
     if (job.stage === "button") {

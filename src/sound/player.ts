@@ -535,6 +535,9 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
   const limiterReady: Promise<void> = loadLimiter();
   let events: readonly SoundEvent[] | null = null;
   let cursor = 0;
+  // A return to this night rereads the same rows. Only the exact line that sounded can
+  // have a bookmark. null means it has no remaining voice; the next night has fresh rows.
+  const spoken = new WeakMap<SoundEvent, number | null>();
   const keyed = new Map<string, Voice>();
   const loose = new Set<Voice>();
   /** Loops, music, lines, and on-demand clips whose file had not arrived when their row came: started as soon as it has. */
@@ -784,7 +787,9 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     const now = audio.currentTime;
     // The place in the file the night has come to, and the place the row starts at.
     const behind = ((row.offsetTicks + lateTicks) / clock.tickHz) * row.rate;
-    const into = fromFirstSample && !row.loop ? (row.offsetTicks / clock.tickHz) * row.rate : behind;
+    const bookmark = spoken.get(row);
+    const into = bookmark != null ? Math.max(bookmark, behind)
+      : fromFirstSample && !row.loop ? (row.offsetTicks / clock.tickHz) * row.rate : behind;
     let offset = into;
     let endsAt = Infinity;
     if (row.loop) {
@@ -796,9 +801,9 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
       source.loopEnd = loop ? to : 0;
       offset = from + (to > from ? into % (to - from) : 0);
     } else {
-      if (behind >= buffer.duration) {
+      if (Math.max(behind, into) >= buffer.duration) {
         for (const n of [source, ...nodes]) n.disconnect();
-        countLate(row, "past the file's end", behind, buffer.duration);
+        countLate(row, "past the file's end", Math.max(behind, into), buffer.duration);
         return true;
       }
       endsAt = now + (buffer.duration - into) / Math.max(row.rate, 1e-6);
@@ -821,7 +826,8 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     const fade = row.loop ? Math.max(row.fadeTicks / clock.tickHz, TUNING.stopFadeSeconds) : row.fadeTicks > 0 ? row.fadeTicks / clock.tickHz : into > 0 ? TUNING.stopFadeSeconds : 0;
     ramp(gain.gain, row.gain * level, fade);
     source.start(startAt, offset);
-    const voice: Voice = { row, source, gain, panner, nodes, level, bus, endsAt, moves: row.source !== null && (row.source.startsWith("thing:") || row.source.startsWith("hand:")) ? row.source : null, behindTicks: fromFirstSample && !row.loop ? lateTicks + (putOff ? Math.ceil((startAt - now) * clock.tickHz - 1e-6) : 0) : 0, startedAt: startAt, into: offset, under, furtherDb };
+    if (row.kind === "line" && !row.loop && row.key !== null) spoken.set(row, null);
+    const voice: Voice = { row, source, gain, panner, nodes, level, bus, endsAt, moves: row.source !== null && (row.source.startsWith("thing:") || row.source.startsWith("hand:")) ? row.source : null, behindTicks: bookmark == null && fromFirstSample && !row.loop ? lateTicks + (putOff ? Math.ceil((startAt - now) * clock.tickHz - 1e-6) : 0) : 0, startedAt: startAt, into: offset, under, furtherDb };
     if (row.key !== null) {
       const before = keyed.get(row.key);
       // A key names one playing sound: what sounded under it ends as the new one starts. Where the new one's
@@ -853,7 +859,10 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     }
     // A row is written during its own tick and read after it: one tick old is on time.
     const lateTicks = Math.max(0, worldTick - row.tick - 1);
-    const late = lateTicks / clock.tickHz > TUNING.lateSeconds;
+    const bookmark = spoken.get(row);
+    if (bookmark === null) return;
+    // Never round away elapsed ticks on a return, even within the first-frame grace.
+    const late = bookmark !== undefined || lateTicks / clock.tickHz > TUNING.lateSeconds;
     const long = row.loop || row.kind === "music" || row.kind === "line";
     if (late && !long) {
       countLate(row, "came too late", ((row.offsetTicks + lateTicks) / clock.tickHz) * row.rate, null);
@@ -1106,6 +1115,15 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     standUp() {
       running = false;
       ramp(master.gain, 0, TUNING.stopFadeSeconds);
+      // Freeze the file position before silence clears the voices. Use the actual audio
+      // clock, not time away or wall time. A stopped, completed or superseded row stays
+      // closed. A scheduled voice that never began has lost none of its first sample.
+      const now = audio.currentTime;
+      for (const [key, v] of keyed) {
+        if (!spoken.has(v.row) || stopLater.get(key)?.v === v || now >= v.endsAt) continue;
+        if (v.startedAt > now) spoken.delete(v.row);
+        else spoken.set(v.row, v.into + (now - v.startedAt) * v.row.rate);
+      }
       silence(TUNING.stopFadeSeconds);
       events = null;
       cursor = 0;
