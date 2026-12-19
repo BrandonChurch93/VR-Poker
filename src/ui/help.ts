@@ -21,7 +21,9 @@ export interface HelpOnWrist {
   spots: Record<"setSeat" | "leave", { at: Vec3; halfRightM: number; halfUpM: number }>;
 }
 
-let kept: { c: ShowcaseConfig; value: HelpOnWrist } | null = null;
+// Capture focus can use the default config between two calls from a live game.
+// Do not rebuild the lettering on every tick or retain games that have ended.
+const layouts = new WeakMap<ShowcaseConfig, { capPx: number; degrees: number; value: HelpOnWrist }>();
 
 /**
  * The open help card on the left wrist. Its words run along the forearm toward the fingers (the
@@ -29,9 +31,12 @@ let kept: { c: ShowcaseConfig; value: HelpOnWrist } | null = null;
  * back of the wrist (the wrist's +y), as a watch is read.
  */
 export const helpOnWrist = (c: ShowcaseConfig = config): HelpOnWrist => {
-  if (kept && kept.c === c) return kept.value;
-  const card = helpCard({ capPx: capPxFor("rough", c), hold: null });
-  const capM = capMetresFor(card.widthCaps, card.heightCaps, ui.help.readingDistanceM, c.captions.textHeightDegrees);
+  const capPx = capPxFor("rough", c);
+  const degrees = c.captions.textHeightDegrees;
+  const kept = layouts.get(c);
+  if (kept && kept.capPx === capPx && kept.degrees === degrees) return kept.value;
+  const card = helpCard({ capPx, hold: null });
+  const capM = capMetresFor(card.widthCaps, card.heightCaps, ui.help.readingDistanceM, degrees);
   const widthM = card.widthCaps * capM;
   const heightM = card.heightCaps * capM;
   const foot: Vec3 = [ui.watch.cardOffsetM[0], ui.watch.cardOffsetM[1], ui.watch.cardOffsetM[2]];
@@ -46,7 +51,7 @@ export const helpOnWrist = (c: ShowcaseConfig = config): HelpOnWrist => {
     return { at, halfRightM: ((s.x1 - s.x0) * widthM) / 2, halfUpM: ((s.y1 - s.y0) * heightM) / 2 };
   };
   const value: HelpOnWrist = { widthM, heightM, foot, right, up, facing, spots: { setSeat: spotOf("setSeat"), leave: spotOf("leave") } };
-  kept = { c, value };
+  layouts.set(c, { capPx, degrees, value });
   return value;
 };
 
