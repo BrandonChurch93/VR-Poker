@@ -6,7 +6,9 @@ Volume 2 starts with Status 931. [Volume 1: Status 1 through 930](journal/PROGRE
 
 ## Status
 
-Dec 19, 2026, 2:21 PM MT. Gameplay first, working directly with Brandon. Use only Brandon's supplied Tripo men. Visual passes and judging wait. No public change since T8. No new public address, purchase or approval.
+Dec 19, 2026, 2:31 PM MT. Gameplay first, working directly with Brandon. Use only Brandon's supplied Tripo men. Visual passes and judging wait. No public change since T8. No new public address, purchase or approval.
+
+- Status 933. The independent Chrome visitor now gets the second ten and makes it through to the next hand. The two-handed draw and the mixed roll bet still need physical checks: an accepted move is not proof the wrist stayed in bounds. No phase or unit signed off.
 
 - Status 932. The mouse visitor could miss the second ten while the viewpoint returned. A short pause on a visible owned stack and a bounded knock pass both input-only runs. Original Chrome repeat pending. Separate cash-roll change clears both recorded approaches, but both replays still fail on the left arm drawing cards. No phase or unit signed off.
 
@@ -53,6 +55,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Dec 19, 2:27:55.878 PM MT. Status 933. Attached VR Poker - Working Looks 2724 Carrying the ante in stereo, 2725 The deal after tracking returns (960x540) and 2726 Hand two after the mouse fix (800x450). JPGs d0ef48bd, bee804ad and f1797b12 in B12503.JVF0uGZ3/Status933. Attached Preview 01 - One Whole Hand (1280x720, 6a5c812f), still the newest completed preview; not a recording of these changes.
+
 - Dec 19, 2:17:39.814 PM MT. Status 932. Attached VR Poker - Working Looks 2722 Sitting down for the mouse test and 2723 The missed second ten (800x450 JPG, SHA-256 prefixes a08131e3 and bdc66193 in B12503.JVF0uGZ3/Status932). These are from the earlier mouse fault, not the repair. Earlier finished VR Poker - Preview 01 - One Whole Hand - 1280x720 with sound, 6a5c812f.
 
 - Dec 19, 2:07:18.791 PM MT. Status 931. Attached VR Poker - Working Looks 2718 Trading two cards from the keyboard, 2719 Tens win the hundred dollar pot, 2720 Opening Help with 270 dollars, 2721 A fresh seat after leaving (820x461 JPG, SHA-256 prefixes e561f305, 818ff303, efdd471b, 28745312 in B12503.JVF0uGZ3/Status931). Earlier VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 with sound, SHA-256 6a5c812fd63a9c20ffe8df7b218890ac8843c6cb028af922823f146a20087644. The pictures show the 44be8ecf6 keyboard run, not a mouse pass or a public update.
@@ -69,13 +73,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 19, 2026, 2:21 PM MT
+- Tick: Dec 19, 2026, 2:31 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 313 h 52 min (open); phase 4 313 h 52 min (open); phase 5 313 h 52 min (open); phase 6 89 h 07 min (open); phase 7 89 h 07 min (open).
-- Last status: Dec 19, 2026, 2:17 PM MT, 4 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 314 h 02 min (open); phase 4 314 h 02 min (open); phase 5 314 h 02 min (open); phase 6 89 h 17 min (open); phase 7 89 h 17 min (open).
+- Last status: Dec 19, 2026, 2:27 PM MT, 3 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -294,6 +298,14 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 - B13299. MEASURED unchanged pointer input 1fbc90ba: first left arm excess 6050, peak .854091 m at 6271 and 2.209301 m/s at 6334; right fan grip 5875 to 7466. Left card.10 and card.6; trade [1,3] at 6509. Plain call 7918, show 9013, pot 9904, $270 at 10041; watch call 7919 observed only to 8021. Check the actual card, both wrists and the entire outcome on the same input after the repair.
 - B13300 and B13301. STATED isolated faults awaiting lead verification: up to 18 raised cards jump about 221.5 mm on leaving mid-deal and side men's skin contact can precede the clippers' teeth. Preserve the committed cards, destinations and deadlines; no new launch. Measure Sal's reach seated. No rule, script or look changes.
 
+- B13302. In fan302 choose the actual card under the pointer and bring the latched fan into reach. Bound the discard stroke, not the grab radius. B13302b plain and watch keep the reach under .56 m but draw.left.side peaks at 40.948 degrees in plain, first red 6057. The second take and trade happen early. Do not pass on reach alone.
+- B13303 to B13304. Keep the original visitor and exact pointer input as independent checks. Browser receipt 36536802: next hand at 9562 after the second ten. Probe expiry, blocked view and cancellation with no target stored. Two cards accepted in the separate browser swap does not establish which two.
+- B13305. Check the delayed multi-piece call with actual hand motion, not only the money total. Compare original overlapping test against separated cash. Do not edit poker, throw gates or existing assertions.
+- B13306. Preserve the real airborne path when leaving mid-deal. First received v2 8679851a is not accepted: the extra cutoff at 870 differs vertically by about .30 mm. Check landing supports, square deck, ownership and re-entry in both tiers.
+- B13307. Three independent measurements returned to wager builder: original mixed gesture paid five units rather than seven, B2 paid all seven at 655 but the collision hand spikes at 90. With separated cash the two stacks fit .56 m; adding the roll reached .897731 m at 550. Test the roll on a supported shoulder and address overlapping solids separately.
+- B13308. Use the posed Tripo head and hair and actual clipper teeth after the broad check. No larger target, cheek substitution or longer arm to reach Sal. Evidence packet 7a801838.
+- B13309. Test 1a90096c on B2 in roll307a against the unchanged original, separated money and individual grip contacts. Verify cancellation independently.
+
 [Earlier decisions made by the builder: Volume 1](journal/PROGRESS-0001-0930.md#decisions-made-by-the-builder).
 
 ## Calls by the manager
@@ -337,6 +349,8 @@ none
 
 ## Open items
 
+- Dec 19, 2:31 PM MT. Bound lateral bend at the selected card and withdrawal after the discard; restore exact two-card timing. Check roll reach and separate the hand collision spike from mouse input. Still open: controller Help and exits, keys over drinks, cut deal, stationary flame, clipper contact, slow shop use, seed 2 speech timing, complete join, test and release checks. Host XR denial remains; real Quest unknown.
+
 - Dec 19, 2:21 PM MT. First: solve the two-hand draw and the drag to the discard without overreaching or picking the wrong card. Also verify the unchanged browser visitor, pointer expiry, occlusion, cancellation, ashtray and stale eye, knocks and glasses during return, losing tracking, keys, deal interruption, controller Help, shop gestures, clipper contact and payout lines. Wider gates and release still open. No extra sound orders or new address.
 
 - Dec 19, 2:12 PM MT. Stabilize aim during automatic sit-back without taking money from a stale or obstructed pointer. Keep exact ordinary/watch bets. Check the reach of both knocking and picking up, elbows above felt, collisions near the glass, key and roll take-backs, shuffle and late deals. Test moving slowly with tonic or lighter, tremor, head sways and reachable clippers. Confirm silent and voiced schedules without shortening the 9,000-tick lockout. Check clean tests, parts, replay, full visitor and XR, then same-address signed-out release. Real Quest performance and comfort UNKNOWN. No final freeze, grade, comparison pass or QA gauntlet. No further paid calls.
@@ -369,6 +383,8 @@ none
 
 ## Running jobs
 
+- Dec 19, 2:31 PM MT. B13302b draw pair, B13305 bench and B13307 43103/53111/75542 done. B13309 separated, contact and full bench 14947/75190/51085, expect under a minute each. Small observer logs only under receiptT/out/work/lead/B12503.JVF0uGZ3. 30 MiB free on root; keep the 5 GiB build/render floor and prior work.
+
 - Dec 19, 2:21 PM MT. Lead B13296 replay pair, B13299 44338/52576 and B13297 93133/50131 finished. Logs in receiptT/out/work/lead/B12503.JVF0uGZ3. No local build or render: 33 MiB free, under 5 GB floor. Do not remove earlier work. Use small deterministic checks and independent sandboxes for builds and renders.
 
 - Dec 19, 2:12 PM MT. B13287 local Vitest ended: 5 tests passed, eight file imports prevented by disk. B13291 stock and fresh target finished. No render running here. Isolated agents below own the remaining jobs, expected before their respective limits. Keep status intervals 10 to 30 minutes and poll the clock.
@@ -378,6 +394,8 @@ none
 [Earlier running jobs: Volume 1](journal/PROGRESS-0001-0930.md#running-jobs).
 
 ## Running agents
+
+- Dec 19, 2:31 PM MT. Same nine plus lead, deadlines below. release_gate_builder confirming penetration for incremental 7deeb65c over c4fae4ed; wager_browser_tester sent roll A and f3b06764 cancellation test; table_recovery_verifier checking actual discards; deal_path_builder handling 870. Other jobs unchanged.
 
 - Dec 19, 2:21 PM MT. Nine running plus lead, verified individually. MT limits: release_gate_builder 3:15 PM (keys and drinks); deal_path_builder 3:25 (cut without snap); whole_game_joiner 3:26 (knock, keys, wagers); combined_xr_verifier 3:32 (host, replay, controller Help, XR); table_recovery_verifier 3:33 (unchanged Chrome visitor and trade); shop_builder 3:36 (gesture suite); talk_builder 3:40 (payout times and 9000-tick lockout); table_builder_twenty 3:45 (actual teeth and seated reach); wager_browser_tester 3:58 (roll support and independent regression). Reports to lead, no direct releases.
 
@@ -448,6 +466,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 19, 2:31 PM MT. Fetched and checked ff-only at 8101a3f1244a4ad57d7acba013ac3fbb4a8cb8a5. Status 933 journal and clock only to main. Active gameplay remains isolated on top of 48a7e2ca; no Look lock, public build or spend change.
+
 - Dec 19, 2:21 PM MT. Fetched and checked ff-only against 40d66c1f08e85a05fb7b6dd00977e3ad840b0374. Status 932 and clock only for main. Private gameplay still under test; no deployment.
 
 - Dec 19, 2:12 PM MT. Fetch and ff-only check at 0329e4cadbb53dcbae26a7a9da5ba613f3ffcc0a. Status 931, clock and unchanged archive only to main. Private game remains eight commits beyond 4d61a52cc3769e33e31ed17b58998faff9414c01 on the gameplay line; not deployed.
@@ -459,6 +479,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 [Earlier push log: Volume 1](journal/PROGRESS-0001-0930.md#push-log).
 
 ## Session log
+
+- Dec 19, 2:31 PM MT. Status 933 sent directly, clock 2:27:55.878 PM MT. No decision or held notifications. Verification copy refcheck933.3dd0l6Bh: manifest 15/15, keys 14/14 and Git tree 16/16 against 4af43bbc. Clock 0/36 h, 18 h reserved; unjudged. Next status window 2:37:55.878 to 2:57:55.878 PM MT. V4 only, ledger 25,407 including 8,498 effects, 407 over 25,000. No more paid calls.
 
 - Dec 19, 2:21 PM MT. Status 932 delivered directly at 2:17:39.814 PM MT. Decision none, routine notice suppression confirmed for this run; none held. MEASURED 15/15 manifest, 14 keys present and all 16 verification-copy blobs match approved tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Checked AGENTS, shared rules, addenda through 016, the disk journal, clock and helpers after compaction. Next status window 2:27:39.814 to 2:47:39.814 PM MT. Unjudged, 0/36 h used and 18 reserved. Ledger 8d34d6f9: 501 V4 rows 16,909 credits; 341 effects 8,498; 25,407 total, 407 over the 25,000 cap. No charge this run.
 
