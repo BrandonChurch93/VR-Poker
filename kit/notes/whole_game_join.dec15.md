@@ -1368,3 +1368,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
   MEASURED: unchanged press test solo, A1 5 passed (5), A1 + patch 1 failed | 4 passed (5); with the projection, A1 5 passed (5), A1 + patch controls 6 files Tests 65 passed (65).
   MEASURED A1 + patch: 4 controller takes at the deck/discards hold nothing on any tick; a pile card pushed at most 10.5 / 14.1 mm; a take at the deck during the deal is told as grabbed card.47 of Donnie (not transferred).
   Men's-card probes with the patch: same takes, tellings, end ticks and event counts as unchanged A1. NOT MEASURED: full unit list, browser; headset UNKNOWN.
+
+- 10:11 PM B12196 final pack mailed (2477; scratch on A1, nothing committed): table-port diff 24 lines, engine.deck-hands.test.ts (5 rows), mouse-press test-only projection diff (>20 not edited).
+  MEASURED unchanged A1: deck rows Tests 4 failed | 1 passed (5); A1 + patch: Tests 8 passed (8) with keys-hands; controls reproduced 65 passed (65) and 31 passed (31).
+  MEASURED with the patch: dead discards and the gathered deck at rest tell no grab; at the deal card.47 on its way to Donnie is told, stays his, in no hand.
+  For the lead's ruling: a pile card is pushed at most 10.5 / 14.1 mm by the refused take. NOT MEASURED: full unit list, browser; headset UNKNOWN.
