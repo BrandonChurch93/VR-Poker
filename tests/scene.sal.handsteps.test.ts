@@ -182,17 +182,20 @@ describe("B572 (2): Sal HandSteps giver (deal, gather, pot)", () => {
     }
   }
 
+  // B12047: one row for each seed, as the deal rows above are. The three seeds in one row take 37 s on an idle
+  // sandbox (MEASURED on a97f8507ea75: 31.6 s of it the three nights' own steps, 0.3 s the reading) against a row's
+  // 30 s. What is counted and what is held is the same, now for each seed by itself.
   for (const tier of ["film", "rough"] as const) {
-    it(`hand.whole ${tier} seeds 2, 5, 9: Sal's ante, bet, call, raise, fold, top_up have 0 noSteps, 0 leftEarly, 0 over60`, () => {
-      unregister.push(registerSalHandSteps(tier === "film" ? filmMan : roughMan, config));
-      const kinds = new Set(["ante", "bet", "call", "raise", "fold", "top_up"]);
-      let totalMoves = 0;
-      let leftEarly = 0;
-      let over60 = 0;
-      let longestMm = 0;
-      const byKind = new Map<string, number>();
+    for (const seed of [2, 5, 9]) {
+      it(`hand.whole ${tier} seed ${seed}: Sal's ante, bet, call, raise, fold, top_up have 0 noSteps, 0 leftEarly, 0 over60`, () => {
+        unregister.push(registerSalHandSteps(tier === "film" ? filmMan : roughMan, config));
+        const kinds = new Set(["ante", "bet", "call", "raise", "fold", "top_up"]);
+        let totalMoves = 0;
+        let leftEarly = 0;
+        let over60 = 0;
+        let longestMm = 0;
+        const byKind = new Map<string, number>();
 
-      for (const seed of [2, 5, 9]) {
         const night = startNight({ preset: "hand.whole", seed, mode: "capture" });
         const world = night.engine.world;
         const ticks = Math.round(gamePresets["hand.whole"].seconds * clock.tickHz);
@@ -229,16 +232,16 @@ describe("B572 (2): Sal HandSteps giver (deal, gather, pot)", () => {
             s.at = at;
           }
         }
-      }
 
-      const noStepsTotal = [...kinds].reduce((sum, k) => sum + (noSteps.get(`Sal ${k}`) ?? 0), 0);
-      console.log(
-        `MEASURED Sal play moves (hand.whole ${tier} seeds 2,5,9): moves=${totalMoves} (${[...byKind.entries()].map(([k, v]) => `${k}=${v}`).join(", ")}), noSteps=${noStepsTotal}, leftEarly=${leftEarly}, over60=${over60}, longest=${longestMm.toFixed(1)}mm`,
-      );
-      expect(totalMoves).toBeGreaterThan(0);
-      expect(noStepsTotal).toBe(0);
-      expect(leftEarly).toBe(0);
-      expect(over60).toBe(0);
-    });
+        const noStepsTotal = [...kinds].reduce((sum, k) => sum + (noSteps.get(`Sal ${k}`) ?? 0), 0);
+        console.log(
+          `MEASURED Sal play moves (hand.whole ${tier} seed ${seed}): moves=${totalMoves} (${[...byKind.entries()].map(([k, v]) => `${k}=${v}`).join(", ")}), noSteps=${noStepsTotal}, leftEarly=${leftEarly}, over60=${over60}, longest=${longestMm.toFixed(1)}mm`,
+        );
+        expect(totalMoves).toBeGreaterThan(0);
+        expect(noStepsTotal).toBe(0);
+        expect(leftEarly).toBe(0);
+        expect(over60).toBe(0);
+      });
+    }
   }
 });
