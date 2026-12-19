@@ -1312,3 +1312,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 6:50 PM MT Dec 18, B12087 (scratch only, nothing pushed but this note). MEASURED: B2 on unchanged T7, 15 more take-off-naming unit files, 163 tests passed, 0 failed; whole-step under B2 running. A1 tree built from T7 plus the lead's 19 files: src tree id 7bf7fcb58f6e (the expected one).
 - MEASURED on unchanged T7 (seed 3, "take the keys" since 100560): left hold 237.46 mm in the tick at +1; right hold moves on 43 off-step ticks, left on 17. STATED from the source, not yet measured by probe: the keys' plan has the arm's weight whole from its first tick and the other arm goes to its rest by that weight. A1's result is UNKNOWN (probes queued). No look, sound or voice judged.
+
+- 7:06 PM B12097 interim (mail 2460), scratch only. MEASURED: fast keys stage T7 = A1 on 1,372 of 1,372 tick rows; other arm onset 238.6-238.9 mm off-step (base), 16.1-21.4 (K1), 1.61 (K2, but 167.8-175.5 on a body step).
+- STATED: neither K1 nor K2 is both whole-step and under 60 mm; empty approach lower bound 71.2-163.6 mm a step with 2 body steps. UNKNOWN: keys tests under K2, 72-tick night bound.
