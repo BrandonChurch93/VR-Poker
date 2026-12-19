@@ -50,7 +50,18 @@ describe("the share of a take's first steps (fineSeamOf): his state and the step
     // The share is over before the step that lays his hold on the stack.
     expect(CASH_IN_STEPS_AFTER_CUT).toBeLessThan(fineStepsOf(ticks, K).touch);
   });
-  it("no share where nothing was cut: from idle, from an action that ran out, with no before, or in another action", () => {
+  it("only his own ante can finish exactly as the take starts and still need the handoff", () => {
+    const atEnd = (action: string, delta: number, j: number) => fineSeamOf({
+      action: TAKE_ACTION, actionSince: 1188, before: { action, since: 1136 + delta, span: 52 },
+    }, j, ticks, K);
+    for (let j = 0; j < fineStepsOf(ticks, K).steps; j++) {
+      expect(atEnd("ante", 0, j)).toBe(fineSeamOf(cut, j, ticks, K));
+      expect(atEnd("ante", -1, j)).toBeUndefined();
+      expect(atEnd("call the ante", 0, j)).toBeUndefined();
+    }
+    expect(atEnd("ante", 0, 1)).toBe(1 / CASH_IN_STEPS_AFTER_CUT);
+  });
+  it("no share from idle, from a completed call, with no before, or in another action", () => {
     const all = (s: { action: string; actionSince: number; before?: Before }) =>
       Array.from({ length: fineStepsOf(ticks, K).steps }, (_, j) => fineSeamOf(s as never, j, ticks, K)).filter((x) => x !== undefined);
     expect(all({ ...cut, before: { action: "idle", since: 124, span: 132 } })).toEqual([]);

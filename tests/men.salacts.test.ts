@@ -388,15 +388,82 @@ describe("Sal's act H1.16 in the night of the gag hands.grab.cigar.sal (a grab a
   });
 });
 
+/**
+ * The stacks of the table on every tick a night is played (for `play`'s `done`, which sees the world after each
+ * step): whose each stack is (null: the middle; one put away is "off the table"), the game's own count of all the
+ * money, and each ante the game is witnessed to pay, with the tick it was read on.
+ */
+const stacksBook = () => {
+  const at = new Map<number, { owner: Map<string, string | null>; dollars: number | null }>();
+  const antes: { read: number; seat: string; stacks: number }[] = [];
+  const who = (o: string | null): string => o ?? "the middle";
+  return {
+    read(w: World): void {
+      if (at.has(w.tick)) return;
+      const owner = new Map<string, string | null>();
+      for (const t of w.things.list) if (t && t.kind === "stack") owner.set(t.id, t.where === "away" ? "off the table" : t.owner);
+      at.set(w.tick, { owner, dollars: w.game.view?.totalDollars ?? null });
+      for (const e of w.game.happenings) {
+        if (e.kind === "ante_paid") antes.push({ read: w.tick, seat: e.seat, stacks: e.stacks });
+      }
+    },
+    /**
+     * From the tick after `from` to `to`. `moved`: the stacks that changed whose they are, tick by tick, as they
+     * lay. `owed`: the same list as the antes the game paid there ask for it (each ante: that many stacks from that
+     * seat to the middle, on the tick it was read). `hidden`: a stack made or gone, a tick not read, or the game's
+     * count of all the money not what it was on `from`. `paid`: the antes themselves.
+     */
+    gap(from: number, to: number) {
+      const moved: string[] = [], owed: string[] = [], hidden: string[] = [];
+      const first = at.get(from);
+      for (let t = from + 1; t <= to; t++) {
+        const a = at.get(t - 1), b = at.get(t);
+        if (!a || !b || !first) {
+          hidden.push(`tick ${t} was not read`);
+          continue;
+        }
+        const lay = new Map<string, number>(), asked = new Map<string, number>();
+        for (const [id, o] of b.owner) {
+          if (!a.owner.has(id)) hidden.push(`${id} made on tick ${t}`);
+          else if ((a.owner.get(id) ?? null) !== o) lay.set(`from ${who(a.owner.get(id) ?? null)} to ${who(o)}`, (lay.get(`from ${who(a.owner.get(id) ?? null)} to ${who(o)}`) ?? 0) + 1);
+        }
+        for (const id of a.owner.keys()) if (!b.owner.has(id)) hidden.push(`${id} gone on tick ${t}`);
+        for (const x of antes) if (x.read === t) asked.set(`from ${x.seat} to the middle`, (asked.get(`from ${x.seat} to the middle`) ?? 0) + x.stacks);
+        for (const k of [...lay.keys()].sort()) moved.push(`tick ${t}: ${lay.get(k)} ${k}`);
+        for (const k of [...asked.keys()].sort()) owed.push(`tick ${t}: ${asked.get(k)} ${k}`);
+        if (b.dollars === null || b.dollars !== first.dollars) hidden.push(`all the money by the game's count is ${b.dollars} on tick ${t}, ${first.dollars} on tick ${from}`);
+      }
+      return { moved, owed, hidden, dollars: first?.dollars, paid: antes.filter((x) => x.read > from && x.read <= to) };
+    },
+  };
+};
+
 describe("Sal's acts H2.02 and H2.03 in the night of the gag temper.sal.3 with one more slap (two fines)", () => {
-  it("each fine the game charges is taken once by his own hand out of the player's pile: one charge, one take, one sound, one line; no second take and no performance of the act's", async () => {
-    // The gag's three slaps are the first fine. One more by the player's hand, 1,100 ticks in, is the second.
-    const SLAP = 1100;
-    const p = await play(presetOfGag("temper.sal.3"), [{ tick: SLAP, presses: [handsPress({ kind: "slap", man: "Sal" })] }], (q) => {
-      const l = q.lines.find((x) => x.id === "H2.03");
-      const takes = q.starts.filter((s) => s.action === TAKE_ACTION);
-      return !!l && takes.length >= 2 && q.ticks.length > 0 && q.ticks[q.ticks.length - 1]!.tick > Math.max(l.until, takes[1]!.until) + 60;
-    }, 5000);
+  // The gag's three slaps are the first fine. One more by the player's hand, 1,100 ticks in, is the second.
+  const T1100 = 1100;
+  /** The night with the second slap on tick `slap` and its stacks' book, played once for the rows below. */
+  const nights = new Map<number, Promise<{ p: Played; book: ReturnType<typeof stacksBook> }>>();
+  const nightOf = (slap: number) => {
+    let n = nights.get(slap);
+    if (!n) {
+      const book = stacksBook();
+      n = play(presetOfGag("temper.sal.3"), [{ tick: slap, presses: [handsPress({ kind: "slap", man: "Sal" })] }], (q, w) => {
+        book.read(w);
+        const l = q.lines.find((x) => x.id === "H2.03");
+        const takes = q.starts.filter((s) => s.action === TAKE_ACTION);
+        return !!l && takes.length >= 2 && q.ticks.length > 0 && q.ticks[q.ticks.length - 1]!.tick > Math.max(l.until, takes[1]!.until) + 60;
+      }, 5000).then((p) => ({ p, book }));
+      nights.set(slap, n);
+    }
+    return n;
+  };
+  /**
+   * The bars of the two fines in the night with the second slap on tick `SLAP`. `antes`: for each fine, the seats
+   * whose ante the game is witnessed to pay between its charge and its take. `before`: for each fine, his act just
+   * before the take.
+   */
+  const fines = async (SLAP: number, antes: readonly (readonly string[])[], before: readonly string[]): Promise<void> => {
+    const { p, book } = await nightOf(SLAP);
     // The game's charges: two, a stack each. His takes: two, the first and the second.
     expect(p.spent.map((s) => [s.what, s.stacks])).toEqual([["fine", 1], ["fine", 1]]);
     const takes = p.starts.filter((s) => s.action === TAKE_ACTION);
@@ -424,14 +491,31 @@ describe("Sal's acts H2.02 and H2.03 in the night of the gag temper.sal.3 with o
       const at = (tick: number) => p.ticks.find((t) => t.tick === tick)!;
       const pre = at(touch - 1), post = at(touch + 1);
       expect([post.you - pre.you, post.sal - pre.sal], "the piles across the touch: the player's, his").toEqual([-1, 1]);
-      expect([at(take.tick).you, at(take.tick).sal], "nothing has moved for the game's word alone").toEqual([at(charge.tick).you, at(charge.tick).sal]);
+      // FROM THE GAME'S WORD TO HIS TAKE'S FIRST TICK (the lead's B12298, Dec 19, 2026), counted from the tick
+      // before the word was read, so that the tick of the word itself is in it. The case first: which
+      // antes the game pays there, and what his hands did just before the take. Then the stacks: each that changes
+      // whose it is does so on the tick an ante of the game is read, from that seat to the middle, that many and
+      // no more; none is made, gone or put off the table; all the money is the same by the game's count. With no
+      // ante there this is the bar as it was: nothing has moved.
+      const gap = book.gap(charge.tick - 1, take.tick);
+      expect(gap.paid.map((x) => x.seat), "the seats whose ante the game pays between the charge and the take").toEqual(antes[i]);
+      const previous = p.starts.filter((s) => s.tick < take.tick).pop();
+      expect(previous?.action, "his act just before the take").toBe(before[i]);
+      if (previous?.action === "ante") expect(previous.until, "no idle tick between the ante and the reach").toBe(take.tick);
+      expect(gap.moved, "the stacks that changed whose they are between the game's word and his take, against the antes the game paid there").toEqual(gap.owed);
+      expect(gap.hidden, "no stack made, gone or off the table, and all the money the same by the game's count").toEqual([]);
+      const paidBy = (seat: string): number => gap.paid.filter((x) => x.seat === seat).reduce((n, x) => n + x.stacks, 0);
+      expect([at(take.tick).you, at(take.tick).sal], "nothing has moved for the game's word alone: the piles at the take's first tick are the piles before the charge less the antes paid there").toEqual([at(charge.tick - 1).you - paidBy("You"), at(charge.tick - 1).sal - paidBy("Sal")]);
+      console.log(`MEASURED rough, a slap on tick ${SLAP}, ${lineId}, from the charge (${charge.tick}) to the take's first tick (${take.tick}): antes paid ${gap.paid.map((x) => `${x.seat} ${x.stacks} (read ${x.read})`).join(", ") || "none"}; stacks moved ${gap.moved.join("; ") || "none"}; his act before the take "${before[i]}"; piles the player ${at(charge.tick - 1).you} and ${at(take.tick).you}, Sal ${at(charge.tick - 1).sal} and ${at(take.tick).sal}.`);
       // His palm: on the stack at the touch, over its place at the let go.
       const atTouch = far(at(touch).hold, ask.top), atLetGo = far(at(letGo).hold, ask.to);
       expect(atTouch).toBeLessThanOrEqual(TABLE_STEPS.touchMostM);
       expect(atLetGo).toBeLessThanOrEqual(TABLE_STEPS.stepMostM);
       const inTake = p.ticks.filter((t) => t.tick >= take.tick && t.tick < take.until);
-      const wrist = longest(inTake, (t) => t.wristR);
+      const wrist = longest(inTake, (t) => t.wristR), left = longest(inTake, (t) => t.wristL);
+      console.log(`MEASURED ${lineId}: ${gap.dollars} dollars throughout the gap; longest steps, right ${mm(wrist.m)} mm, left ${mm(left.m)} mm.`);
       expect(wrist.m).toBeLessThanOrEqual(TABLE_STEPS.stepMostM);
+      expect(left.m).toBeLessThanOrEqual(TABLE_STEPS.stepMostM);
       // The line: once, after the stack is in his hand. The act's own performance of the file is drawn on no tick.
       const said = p.lines.filter((l) => l.id === lineId);
       expect(said.length, `times he says ${lineId}`).toBe(1);
@@ -447,5 +531,16 @@ describe("Sal's acts H2.02 and H2.03 in the night of the gag temper.sal.3 with o
     expect(p.taken.length).toBe(2);
     expect(p.starts.filter((s) => s.action === TAKE_ACTION).length).toBe(2);
     console.log(`MEASURED rough, the whole night played (ticks ${first.tick} to ${last.tick}): charges ${p.spent.length}, takes ${takes.length}, stacks taken ${p.taken.length}, money.fine ${p.cues.length}; lines of his: ${p.lines.map((l) => `${l.id}@${l.since}`).join(", ")}.`);
+  };
+  // The slap on 1,100: his own ante is paid between the second charge and its take, and that take begins out of
+  // his "ante". The wrist's bar of 60 mm is held there as everywhere.
+  it("each fine the game charges is taken once by his own hand out of the player's pile: one charge, one take, one sound, one line; no second take and no performance of the act's", () => fines(T1100, [[], ["Sal"]], ["answer", "ante"]));
+  // The control: the same night with the slap on his first puppet step after his "ante" of the row above is over
+  // (read from that night, no tick of this row's own). No ante lies between the second charge and its take, and
+  // the take begins out of his answer.
+  it("the same bars with the second slap after his own ante: no ante between the charge and the take, and the take begins out of his answer", async () => {
+    const ante = (await nightOf(T1100)).p.starts.filter((s) => s.action === "ante");
+    expect(ante.length, "his own ante, once, in the night of the row above").toBe(1);
+    await fines(ante[0]!.until + K, [[], []], ["answer", "answer"]);
   });
 });
