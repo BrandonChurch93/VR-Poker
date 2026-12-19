@@ -44,6 +44,9 @@ import { ownDrawnAt as donnieDrawnAt } from "../donnie/built/played";
 import type { Drawn } from "../men/drawn";
 import type { HeadSum } from "../men/headsum";
 import { fanDownAt, fanFlipTicksAt, fanHoldOf } from "../men/holds";
+import { FINE, FINE_PIVOTS, fineOn, fineRoom, fineStepAt } from "../sal/built/fine";
+import { fineSeamOf } from "../sal/built/finerig";
+import { frameOf } from "../sal/puppet/pose";
 import { headPlanAt, trunkTurnAt, type HeadDrawnWorld, type TrunkTurn } from "../sal/built/headdrawn";
 import { rollBreakIn } from "../sal/built/rollbreak";
 import { slideBackIn } from "../sal/built/slideback";
@@ -692,6 +695,31 @@ const salArmCleared = (plan: PlanMix, arm: SalArm | null, place: (p: Vec3) => Ve
   return cleared === room ? null : cleared;
 };
 
+/**
+ * B12161 (d). HIS LEFT HAND IN A TAKE (his finerig.ts, `arm`). From the step on which his take's arm or his body
+ * first moves, his drawer lays his left wrist and the hand's turn back where the pose had them before his face,
+ * his body and his shoulders were laid (`note`): nothing laid since carries his hold then, not the turn of his
+ * trunk, not his breath, not the rise over the rail. A take begun on an action cut short (`fineSeamOf`; a take
+ * off a reserve pile on its first step, the step's own `seam`) comes there over its first steps, straight, from
+ * the hand as it is drawn with his body stood. `share`: how far the hand has come to the pose's place, 1 planted.
+ * `by`: the way his standing body carries the hand before that, room metres (the pelvis leads: up, then forward).
+ * Null where no take plants his hand. NOT LAID: the bend's turn of his trunk on a step of the seam (MEASURED,
+ * tests/table.finehold.test.ts, real fines of nights 1987, 26 and 7: the port under 0.05 mm from his hand as
+ * drawn on every tick; on night 1987 no step of the seam has a bend).
+ */
+const salTakeAt = (state: Readonly<ManState>, tick: number): { share: number; by: Vec3 } | null => {
+  const fine = fineOn(state, tick, PER_STEP);
+  if (!fine) return null;
+  const fr = frameOf("Sal", config);
+  const at: Vec3 = [fr.seat[0], fr.seat[1], fr.seat[2]];
+  const forward: Vec3 = [fr.f[0], 0, fr.f[2]];
+  const step = fineStepAt(fine.j, fine.ticks, PER_STEP, fine.ask, fineRoom(FINE_PIVOTS.holdRest, at, forward), { at, forward });
+  if (step.arm <= 0 && step.up <= 0 && step.forward <= 0 && step.bend <= 0) return null;
+  const seam = fineSeamOf(state, fine.j, fine.ticks, PER_STEP) ?? step.seam;
+  const share = seam === undefined ? 1 : Math.min(1, Math.max(0, seam));
+  return { share, by: [forward[0] * FINE.forwardM * step.forward, FINE.upM * step.up, forward[2] * FINE.forwardM * step.forward] };
+};
+
 /** Sal's left hold's place for what his drawer's plan says of the tick, room metres. */
 const salHoldLAt = (table: FanHoldTable, state: Readonly<ManState>, tick: number, world: unknown, held = false): Vec3 => {
   // (a cut sip's own step on its walk home may be a fraction: between the two steps)
@@ -719,6 +747,12 @@ const salHoldLAt = (table: FanHoldTable, state: Readonly<ManState>, tick: number
   const hold: Vec3 = arm ? arm.hold : [v[0]! / 1000, v[1]! / 1000, v[2]! / 1000];
   // (his left wrist with it, where the table holds it: the bone his drawer asks for the hand's rise)
   const wrist: Vec3 | null = arm ? arm.wrist : v.length >= 6 ? [v[3]! / 1000, v[4]! / 1000, v[5]! / 1000] : null;
+  // (in a take his drawer plants the hand where the pose had it, `salTakeAt`; on a seam's steps it comes there
+  // from the place laid below, carried by his standing body)
+  const take = salTakeAt(state, tick);
+  if (take && take.share >= 1) return hold;
+  const part = (c: 0 | 1 | 2, p: Vec3, by: Vec3, share: number): number => p[c] + by[c] + (hold[c] - p[c] - by[c]) * share;
+  const seamed = (p: Vec3): Vec3 => (take ? [part(0, p, take.by, take.share), part(1, p, take.by, take.share), part(2, p, take.by, take.share)] : p);
   // THE TURN OF HIS TRUNK (the lead's B8335): his chest carries his arms, and his drawer turns it by the
   // shoulders' yaw of his face and lifts it by his breath after the pose (his headdrawn.ts, `trunkTurnAt`: the
   // numbers his head's port is summed with). Laid where the whole world is given (the face player reads who he
@@ -732,7 +766,7 @@ const salHoldLAt = (table: FanHoldTable, state: Readonly<ManState>, tick: number
     at = cleared.hold;
     wristAt = cleared.wrist;
   }
-  if (!wrist || !wristAt) return at;
+  if (!wrist || !wristAt) return seamed(at);
   // THE RISE OF HIS LEFT HAND OVER THE RAIL (his man.ts, REST_RISE_M: the last thing his drawer does to the hand,
   // after the turn of his shoulders and his breath have carried it): the whole hand goes up by SAL_REST_RISE_M
   // times the share its wrist has by where it stands (0 inside the felt's edge, 1 from SAL_REST_RISE_RAMP_M
@@ -741,11 +775,11 @@ const salHoldLAt = (table: FanHoldTable, state: Readonly<ManState>, tick: number
   // seed 1987): the port stood 7.5 mm under his cards as drawn on every tick of "call" and of "raise" and 7.3 to
   // 7.6 in "turn to the player"; that was the port's median distance from the picture. NOT LAID: a serve's
   // hand (his drawer lays no rise in a serve; his fan lies in his row then).
-  const w = wristAt;
+  const w: Vec3 = take ? [wristAt[0] + take.by[0], wristAt[1] + take.by[1], wristAt[2] + take.by[2]] : wristAt;
   const sip = salSipGlassRow(plan.now);
   const fromGlass = !sip ? 1 : plan.now.step < sip.grab ? (sip.grab - plan.now.step) / Math.min(SAL_GLASS_EASE_STEPS, Math.max(1, sip.grab)) : plan.now.step > sip.back ? (plan.now.step - sip.back) / SAL_GLASS_EASE_STEPS : 0;
   const riseM = SAL_REST_RISE_M * smooth01((hyp2(w[0], w[2]) - TABLE.feltRadius) / SAL_REST_RISE_RAMP_M) * smooth01(Math.min(1, fromGlass));
-  return [at[0], at[1] + riseM, at[2]];
+  return seamed([at[0], at[1] + riseM, at[2]]);
 };
 
 /**
@@ -783,12 +817,15 @@ const salHoldTurnAt = (table: FanHoldTable, state: Readonly<ManState>, tick: num
   const arm = salArmAt(plan, held);
   const side = arm && arm.turn[0] * mixed[0] + arm.turn[1] * mixed[1] + arm.turn[2] * mixed[2] + arm.turn[3] * mixed[3] < 0 ? -1 : 1;
   const q: Quat = arm ? [side * arm.turn[0], side * arm.turn[1], side * arm.turn[2], side * arm.turn[3]] : mixed;
-  if (!world) return q;
+  // (in a take the hand's turn is the pose's, and on a seam's steps the trunk's yaw less the share come: `salTakeAt`)
+  const take = salTakeAt(state, tick);
+  if (!world || (take && take.share >= 1)) return q;
   try {
     const trunk: TrunkTurn = trunkTurnAt(world as HeadDrawnWorld, tick, config);
     if (!Number.isFinite(trunk.yaw)) return q;
-    const h = Math.sin(trunk.yaw / 2);
-    const w = Math.cos(trunk.yaw / 2);
+    const yaw = take ? trunk.yaw * (1 - take.share) : trunk.yaw;
+    const h = Math.sin(yaw / 2);
+    const w = Math.cos(yaw / 2);
     // (the turn about the room's up, [0, h, 0, w], before his hold's own)
     const turned: Quat = [h * q[2] + w * q[0], h * q[3] + w * q[1], w * q[2] - h * q[0], w * q[3] - h * q[1]];
     // (his hold turns with his forearm where his drawer clears his hand over his standing glass)

@@ -874,14 +874,66 @@ describe("as drawn with the three men built: Vince's cards in his hand through a
   const AIM_M = 0.028;
   /** The ticks drawn before the first tick that is read, so that what is drawn has what it had the tick before. */
   const LEAD_IN = 120;
-  /** MEASURED, the game alone, night.first seeds 1 to 100 and 1987: the first of the four sips of Vince's that began with his cards in his hand. */
-  const HOLD = { seed: 38, from: 19672, to: 19875 };
-  /** MEASURED, the same nights: the three ways of his cards up to his hand that began soonest after a sip of his had ended (first and last tick of the way). */
-  const LIFTS = [
-    { seed: 7, from: 17489, to: 17500 },
-    { seed: 21, from: 7573, to: 7584 },
-    { seed: 10, from: 11826, to: 11837 },
-  ];
+  // THE CASES OF ROW 16 ARE FOUND IN THE NIGHT, NOT WRITTEN DOWN (the lead's B12112, Dec 18, 2026: "event-driven
+  // tests ... on actual nights. No fixed pins, weaker assertions, reduced coverage"). They were written down:
+  // HOLD = seed 38, ticks 19672 to 19875 (MEASURED then, the game alone, night.first seeds 1 to 100 and 1987: the
+  // first of the four sips of Vince's that began with his cards in his hand); LIFTS = seed 7, 17489 to 17500;
+  // seed 21, 7573 to 7584; seed 10, 11826 to 11837 (the three ways of his cards up to his hand that began soonest
+  // after a sip of his had ended). The nights' ticks have moved since (MEASURED on a97f8507e, the list read: seed
+  // 38 has no sip at 19672; the three ways stand where they stood). `vinceIn` plays a night with the engine alone
+  // and names his sips and the ways of his cards up; the row reads what it names, and fails where a night has none.
+  // THE HOLD IS IN THE NIGHTS OF SEEDS 49 AND 93 NOW (the lead, Dec 18, 2026, 8:07 PM: "Survey 49, 51, 93 next ...
+  // distinguish lost game behavior from a stale fixture: compare the same seeds with public T7"). MEASURED Dec 18,
+  // 2026, the engine alone, the list read, 40,000 ticks, the same on a97f8507e's src (633 of 633 blobs) and on it
+  // with the lead's f5953bc70 runtime and B11951: seed 38, 1 sip of his, his hand empty; seed 51, 2, empty; seed
+  // 49, 4 sips, the one begun at 19852 (to 20055) with his five cards in his hand; seed 93, 5 sips, the one begun
+  // at 6624 (to 6827) with his five. The game still does it; the night of seed 38 no longer has it. The first night
+  // kept first, so the row reads it there again if it comes back.
+  /** The nights looked through for a sip of his that begins with his five cards in his hand: the first found is read. */
+  const HOLD_SEEDS: readonly number[] = [38, 49, 93];
+  /** The nights whose way up soonest after a sip of his is read, one a night. */
+  const LIFT_SEEDS: readonly number[] = [7, 21, 10];
+  /** The ticks of a night looked through: for the sip, and for a night's ways up. */
+  const HOLD_TICKS = 60_000;
+  const LIFT_TICKS = 20_000;
+  interface VinceIn {
+    /** His sips: first and last tick, and his cards in his hand (in his fan, on no way) on the first. */
+    sips: { from: number; to: number; cards: number }[];
+    /** The ways of his cards up to his hand: first and last tick, the most cards on it, and the ticks since his last sip ended (-1: none before; 0: begun inside one). */
+    ways: { from: number; to: number; cards: number; after: number }[];
+  }
+  /** One night, the engine alone, to `until` (`toHold`: or to the end of the first sip of his begun with five cards in his hand). */
+  const vinceIn = (seed: number, until: number, toHold = false): VinceIn => {
+    const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+    const world: World = night.engine.world;
+    const got: VinceIn = { sips: [], ways: [] };
+    let sip: { from: number; cards: number } | null = null;
+    let ended = -1;
+    let way: { from: number; cards: number; after: number } | null = null;
+    while (world.tick < until && !world.game.over) {
+      night.engine.step(1);
+      const tick = world.tick;
+      // (his cards as the reader below counts them)
+      const his = (world.things.list as Thing[]).filter((t) => t.kind === "card" && t.data.seat === "Vince" && t.where !== "away" && t.heldBy === null && !t.data.path && (spotOf(t) === "fan" || spotOf(t) === "row"));
+      const up = (t: Thing): boolean => typeof t.data.fanUp === "number" && t.data.fanUp > 0 && t.data.fanUp < 12;
+      const onWay = his.filter(up).length;
+      const sips = world.men.Vince.action === "sip";
+      if (sips && !sip) sip = { from: tick, cards: his.filter((t) => !up(t) && spotOf(t) === "fan").length };
+      if (!sips && sip) {
+        got.sips.push({ from: sip.from, to: tick - 1, cards: sip.cards });
+        ended = tick - 1;
+        if (toHold && sip.cards === 5) return got;
+        sip = null;
+      }
+      if (onWay > 0 && !way) way = { from: tick, cards: 0, after: sips ? 0 : ended < 0 ? -1 : tick - ended };
+      if (way && onWay > way.cards) way.cards = onWay;
+      if (onWay === 0 && way) {
+        got.ways.push({ from: way.from, to: tick - 1, cards: way.cards, after: way.after });
+        way = null;
+      }
+    }
+    return got;
+  };
   /** Reads Vince's cards as drawn in one night, from `first - LEAD_IN` to `last`; what is read is of the ticks `first` to `last`. */
   const readerOf = (scene: Awaited<ReturnType<typeof sceneOf>>) => {
     const m = new THREE.Matrix4();
@@ -974,8 +1026,31 @@ describe("as drawn with the three men built: Vince's cards in his hand through a
       return got;
     };
   };
-  it("16. rough, the nights of seeds 38, 7, 21 and 10: his five cards stay in his hand through the 204 ticks of a sip, and go up to it on 12 ticks three times; in his glass on no tick, 50 mm a tick at the most, where the port aims", async () => {
+  it(`16. rough, the nights of seeds ${[...HOLD_SEEDS, ...LIFT_SEEDS].join(", ")}: his five cards stay in his hand through the ticks of a sip, and go up to it on 12 ticks three times; in his glass on no tick, 50 mm a tick at the most, where the port aims`, async () => {
     await readTheList();
+    // The cases, found in the nights as played (the engine alone).
+    let HOLD: { seed: number; from: number; to: number } | null = null;
+    const looked: string[] = [];
+    for (const seed of HOLD_SEEDS) {
+      const got = vinceIn(seed, HOLD_TICKS, true);
+      const sip = got.sips.find((s) => s.cards === 5);
+      looked.push(`seed ${seed}: ${got.sips.length} sips of his${got.sips.length ? ` (begun at ${got.sips.map((s) => `${s.from} with ${s.cards}`).join(", ")})` : ""}`);
+      if (sip) { HOLD = { seed, from: sip.from, to: sip.to }; break; }
+    }
+    console.log(`MEASURED night.first, the engine alone, the list read, to tick ${HOLD_TICKS} or the first sip of Vince's begun with his five cards in his hand: ${looked.join("; ")}`);
+    expect(HOLD, `the circumstance: a sip of Vince's that begins with his five cards in his hand, in the nights of seeds ${HOLD_SEEDS.join(", ")}`).not.toBeNull();
+    if (!HOLD) return;
+    const LIFTS: { seed: number; from: number; to: number; after: number }[] = [];
+    for (const seed of LIFT_SEEDS) {
+      const ways = vinceIn(seed, LIFT_TICKS).ways.filter((w) => w.cards === 5 && w.after > 0).sort((a, b) => a.after - b.after);
+      const way = ways[0];
+      expect(way, `seed ${seed}: the circumstance: a way of his five cards up to his hand begun after a sip of his has ended, in the first ${LIFT_TICKS} ticks`).toBeDefined();
+      if (!way) return;
+      console.log(`MEASURED night.first seed ${seed}, the engine alone, the first ${LIFT_TICKS} ticks: ${ways.length} ways of his five cards up after a sip of his; the soonest begun ${way.after} ticks after the sip's last tick, ticks ${way.from} to ${way.to}`);
+      expect(way.to - way.from + 1, `seed ${seed}: the ticks of the way`).toBe(12);
+      LIFTS.push({ seed, from: way.from, to: way.to, after: way.after });
+    }
+    expect(LIFTS.length, "the ways read").toBe(3);
     const scene = await sceneOf();
     try {
       const read = readerOf(scene);
@@ -996,9 +1071,11 @@ describe("as drawn with the three men built: Vince's cards in his hand through a
 
       // (b) The three ways up to his hand nearest a sip: each begun after the sip had ended.
       for (const L of LIFTS) {
-        const lift = read(L.seed, L.from - 24, L.to + 24);
+        // (24 ticks before the way, as it was read; no further back than the tick after the sip's last)
+        const lead = Math.min(24, L.after - 1);
+        const lift = read(L.seed, L.from - lead, L.to + 24);
         console.log(
-          `MEASURED rough, the three men built, night.first seed ${L.seed}, ticks ${L.from - 24} to ${L.to + 24} as drawn: his cards on their way up on ticks ${lift.onWay[0]} to ${lift.onWay[lift.onWay.length - 1]} (${lift.onWay.length} ticks, ${lift.wayCards} card-ticks), ${lift.sipTicks} ticks of a sip; his glass stands on ${lift.stood} of ${lift.ticks} ticks; the longest step of a tick ${mm(lift.longest)} mm; the port's aim to ${mm(lift.aim)} mm from the card as drawn; the way ${mm(lift.fromRow)} mm long; ${mm(lift.nearGlass)} mm from his glass's middle (seen from above) at the nearest, the nearest to being in it ${mm(lift.deepest)} mm.`,
+          `MEASURED rough, the three men built, night.first seed ${L.seed}, ticks ${L.from - lead} to ${L.to + 24} as drawn: his cards on their way up on ticks ${lift.onWay[0]} to ${lift.onWay[lift.onWay.length - 1]} (${lift.onWay.length} ticks, ${lift.wayCards} card-ticks), ${lift.sipTicks} ticks of a sip; his glass stands on ${lift.stood} of ${lift.ticks} ticks; the longest step of a tick ${mm(lift.longest)} mm; the port's aim to ${mm(lift.aim)} mm from the card as drawn; the way ${mm(lift.fromRow)} mm long; ${mm(lift.nearGlass)} mm from his glass's middle (seen from above) at the nearest, the nearest to being in it ${mm(lift.deepest)} mm.`,
         );
         expect([lift.onWay[0], lift.onWay[lift.onWay.length - 1], lift.onWay.length, lift.wayCards], `seed ${L.seed}: the way's first and last tick, its ticks and card-ticks (the night is the one measured)`).toEqual([L.from, L.to, L.to - L.from + 1, 5 * (L.to - L.from + 1)]);
         expect(lift.sipTicks, `seed ${L.seed}: ticks of a sip of his (the way began with the sip over)`).toBe(0);

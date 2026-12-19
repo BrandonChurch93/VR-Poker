@@ -150,53 +150,129 @@ describe("Donnie's swap of cards after his ask for them", () => {
   // B8963: tests/men.donnie-swap-sip.test.ts holds seed 2 ticks 12352–12368 on both bodies,
   // plus all three sips from swap steps 12–16, their grab and lift, and cuts before the grab.
   // A hand-made slice misses the turn of his shoulders. Keep the actual ask, look and Sal's line.
-  it("seed 3: a lean back that cuts the swap keeps both wrists inside 60 mm during Sal's line", async () => {
-    await readTheList();
-    const frames: World[] = [];
-    const peaks: number[] = [];
-    for (const tier of ["rough", "film"] as const) {
-      const seated = await seatThree(tier, true);
-      try {
-        if (!frames.length) {
-          const night = startNight({ preset: "night.first", seed: 3, mode: "capture", autoplay: true });
-          const w = night.engine.world as World;
-          while (w.tick < 94428 && !w.game.over) {
-            night.engine.step(1);
-            if (w.tick >= 94348) frames.push(structuredClone(w));
-          }
-          expect(frames.at(-1)?.tick).toBe(94428);
-        }
-        const man = seated.men.Donnie as BuiltDonnie;
-        const read = (w: World) => {
-          const { drawn } = man.drawAt(w, w.tick);
-          man.root.updateMatrixWorld(true);
-          if (w.tick === 94375) expect(drawn).toMatchObject({ name: SWAP, step: 6 });
-          if (w.tick >= 94376) {
-            expect(w.men.Donnie).toMatchObject({ action: "lean back", actionSince: 94376 });
-            expect(w.talk.speaking).toContainEqual(expect.objectContaining({
-              speaker: "Sal", lineId: "A5.05", startTick: 94363, endTick: 94452, cutTick: null,
-            }));
-            expect(drawn).toMatchObject({ name: "donnie.action.lean-back.1", step: Math.floor((w.tick - 94376) / k) });
-          }
-          return (["L", "R"] as const).map(side => seated.bones.Donnie[side].getWorldPosition(new THREE.Vector3()));
-        };
-        const positions = frames.map(read);
-        let peak = 0, where = "";
-        for (let i = frames.length - 1; i > 0; i--) {
-          expect(read(frames[i]!)).toEqual(positions[i]);
-          positions[i]!.forEach((p, j) => {
-            const mm = p.distanceTo(positions[i - 1]![j]!) * 1000;
-            if (mm > peak) { peak = mm; where = frames[i]!.tick + (j ? " R" : " L"); }
-          });
-        }
-        console.log(`MEASURED ${tier} seed 3 swap into lean: ${peak} mm at ${where}`);
-        peaks.push(peak);
-      } finally {
-        seated.leave();
+  //
+  // THE CASE IS FOUND IN THE NIGHT, NOT WRITTEN DOWN (the lead's B12112, Dec 18, 2026: "event-driven tests ... on
+  // actual nights. No fixed pins, weaker assertions, reduced coverage"). The row read ticks 94348 to 94428 of the
+  // night of seed 3: a lean back since 94376 over the swap's drawn step 6, in Sal's A5.05 (94363 to 94452). The
+  // night's ticks have moved since and tick 94375 is his rest (MEASURED on a97f8507e, the list read: drawn idle,
+  // step 0). `cutOf` plays a night with the engine alone to its first start of the named action that comes while
+  // his swap is drawn (this file's own reading of it, `performanceAt`, on the tick before), and keeps the 28 ticks
+  // before the start and the 52 after it, as the row had them (94348 to 94428 about 94376).
+  // What is asked of a case is what was asked: the swap drawn on the tick before, his action and its tick from
+  // the start on, Sal's line with its ticks and uncut while it lasts, the action's clip step by step, the same
+  // poses read twice, both wrists inside 60 mm on both bodies. Which nights: CASES, a survey's answer, not a pin:
+  // each row finds its ticks itself and fails where its night has no such start.
+  const BEFORE = 28;
+  const AFTER = 52;
+  /** The longest a night is played for its cases, ticks. */
+  const NIGHT_TICKS = 100_000;
+  interface Cut { seed: number; tick: number; action: string; clip: string; restAt: number; line: { lineId: string; startTick: number; endTick: number } | null; frames: World[] }
+  /** The night's first start of `action` that cuts his swap (`said`: with a line of Sal's being said on it), or null. */
+  const cutOf = (seed: number, names: ReadonlySet<string>, action: string, said: boolean): Cut | null => {
+    const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+    const w = night.engine.world as World;
+    let kept: World[] = [];
+    let open: Cut | null = null;
+    while (w.tick < NIGHT_TICKS && !w.game.over) {
+      night.engine.step(1);
+      const d = w.men.Donnie;
+      if (open) {
+        open.frames.push(structuredClone(w));
+        if (w.tick === open.tick + AFTER) return open;
+        continue;
       }
+      // His ask, and his rest after it for as long as the swap can be drawn: the ticks a case's lead-in is of.
+      if (d.action === "ask for cards" || (d.action === "idle" && d.before?.action === "ask for cards" && w.tick - d.actionSince <= DRAWN_STEPS * k)) {
+        kept.push(structuredClone(w));
+        if (kept.length > BEFORE) kept.shift();
+        continue;
+      }
+      const last = kept.at(-1);
+      const rest = d.before;
+      if (d.actionSince === w.tick && d.action === action && rest?.action === "idle" && last && last.tick === w.tick - 1 && kept.length === BEFORE) {
+        const was = performanceAt(last.men.Donnie, last.tick, k, names);
+        const line = w.talk.speaking.find((l) => l.speaker === "Sal" && l.what === "line" && l.startTick <= w.tick && w.tick < l.endTick && l.cutTick === null) ?? null;
+        if (was.name === SWAP && was.as === "PLAYS" && (line || !said)) {
+          open = { seed, tick: w.tick, action: d.action, clip: performanceAt(d, w.tick, k, names).name, restAt: rest.since, line: line && { lineId: line.lineId, startTick: line.startTick, endTick: line.endTick }, frames: [...kept, structuredClone(w)] };
+          continue;
+        }
+      }
+      kept = [];
     }
-    expect(Math.max(...peaks)).toBeLessThanOrEqual(BAR_MM);
-  });
+    return null;
+  };
+  /**
+   * The cases (the lead, Dec 18, 2026, 19:26: "use 38 for the missing original lean-back event"; "keep the seed 3
+   * rail interruption as a separate real case"). MEASURED by a survey, the engine alone, the list read, a97f8507e:
+   * seed 38, a lean back at tick 6756 over the swap's drawn step 25 in Sal's E2.04; seed 7, a lean back at tick
+   * 24028 over drawn step 5 in Sal's A5.05 (the nearest to the old case: drawn step 6, A5.05); seed 3, "drum the
+   * rail" at tick 31120 over the swap's last drawn step, 27 (and at 61352 over drawn step 26), no line of Sal's.
+   * The ticks are not read from here: `cutOf` finds them.
+   */
+  const CASES = [
+    { seed: 38, action: "lean back", clips: "donnie.action.lean-back.", said: true },
+    { seed: 7, action: "lean back", clips: "donnie.action.lean-back.", said: true },
+    // (his business at the table: what is drawn of it is this file's reading of it on each tick, `performanceAt`;
+    // MEASURED: on its first tick donnie.action.idle-at-the-table.1)
+    { seed: 3, action: "drum the rail", clips: "donnie.action.idle-at-the-table.", said: false },
+  ] as const;
+  for (const CASE of CASES) {
+    it(`seed ${CASE.seed}: a ${CASE.action === "lean back" ? "lean back" : `start of "${CASE.action}"`} that cuts the swap keeps both wrists inside 60 mm${CASE.said ? " during Sal's line" : ""}`, async () => {
+      await readTheList();
+      let cut: Cut | null = null;
+      const peaks: number[] = [];
+      for (const tier of ["rough", "film"] as const) {
+        const seated = await seatThree(tier, true);
+        try {
+          const names = new Set(Object.keys(seated.steps));
+          if (!cut) {
+            cut = cutOf(CASE.seed, names, CASE.action, CASE.said);
+            expect(cut, `seed ${CASE.seed}: a start of "${CASE.action}" that cuts his swap${CASE.said ? " in a line of Sal's" : ""}, in the night as played`).not.toBeNull();
+            if (!cut) return;
+            expect([cut.frames[0]?.tick, cut.frames.at(-1)?.tick, cut.frames.length], `seed ${CASE.seed}: the ticks kept about tick ${cut.tick}`).toEqual([cut.tick - BEFORE, cut.tick + AFTER, BEFORE + AFTER + 1]);
+            expect(cut.clip.startsWith(CASE.clips), `seed ${CASE.seed}: the clip of his start, ${cut.clip}`).toBe(true);
+            if (CASE.said) expect(cut.line, `seed ${CASE.seed}: the line of Sal's being said on tick ${cut.tick}`).not.toBeNull();
+          }
+          const the: Cut = cut;
+          const frames = the.frames;
+          const man = seated.men.Donnie as BuiltDonnie;
+          const read = (w: World) => {
+            const { drawn } = man.drawAt(w, w.tick);
+            man.root.updateMatrixWorld(true);
+            if (w.tick === the.tick - 1) expect(drawn).toMatchObject({ name: SWAP, step: fileStepOf(Math.floor((w.tick - the.restAt) / k)).step });
+            if (w.tick >= the.tick) {
+              expect(w.men.Donnie).toMatchObject({ action: CASE.action, actionSince: the.tick });
+              if (the.line && w.tick < the.line.endTick) {
+                expect(w.talk.speaking).toContainEqual(expect.objectContaining({
+                  speaker: "Sal", lineId: the.line.lineId, startTick: the.line.startTick, endTick: the.line.endTick, cutTick: null,
+                }));
+              }
+              if (CASE.action === "lean back") expect(drawn).toMatchObject({ name: the.clip, step: Math.floor((w.tick - the.tick) / k) });
+              else {
+                const said = performanceAt(w.men.Donnie, w.tick, k, names);
+                expect(drawn).toMatchObject({ name: said.name, step: said.step });
+              }
+            }
+            return (["L", "R"] as const).map(side => seated.bones.Donnie[side].getWorldPosition(new THREE.Vector3()));
+          };
+          const positions = frames.map(read);
+          let peak = 0, where = "";
+          for (let i = frames.length - 1; i > 0; i--) {
+            expect(read(frames[i]!)).toEqual(positions[i]);
+            positions[i]!.forEach((p, j) => {
+              const mm = p.distanceTo(positions[i - 1]![j]!) * 1000;
+              if (mm > peak) { peak = mm; where = frames[i]!.tick + (j ? " R" : " L"); }
+            });
+          }
+          console.log(`MEASURED ${tier} seed ${the.seed} swap (drawn step ${Math.floor((the.tick - 1 - the.restAt) / k)}) into "${the.action}" (${the.clip}) at tick ${the.tick}, ${the.line ? `Sal's ${the.line.lineId} ${the.line.startTick} to ${the.line.endTick}` : "no line of Sal's"}: ${peak} mm at ${where}`);
+          peaks.push(peak);
+        } finally {
+          seated.leave();
+        }
+      }
+      expect(Math.max(...peaks)).toBeLessThanOrEqual(BAR_MM);
+    });
+  }
 
   for (const tier of ["rough", "film"] as const) {
     it(`${tier}: both wrists inside 60 mm a step through the ask, the swap and his rest, and where a start cuts in on any drawn step of the swap; the same poses when a tick is entered alone`, async () => {
