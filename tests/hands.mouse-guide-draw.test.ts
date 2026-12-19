@@ -13,6 +13,7 @@ import { cardsAt, handOf } from "../src/scenes/table/cards";
 import { kindOf } from "../src/scenes/table/kinds";
 import { readTheList } from "../src/sound/testing/listread";
 import { helpOnWrist, helpSheetAt } from "../src/ui/help";
+import { handNamePlate } from "../src/ui/system";
 
 beforeAll(async () => { await readTheList(); });
 
@@ -24,9 +25,16 @@ it("keeps the dealer's centre line clear at draw, returns the guide to the index
   night.setSource(mouse);
   const presses: string[] = [];
   const events: GameEvent[] = [];
+  const early: number[] = [];
+  let sawReplacement = false;
   const step = (n: number) => {
     for (let i = 0; i < n; ++i) {
       night.engine.step(1);
+      if (w.game.view?.seats.You.swapped === 1 && !sawReplacement) {
+        const fifth = handOf(w.things, "You")[1];
+        sawReplacement = !!fifth && fifth.heldBy === "left" && fifth.where === "hand";
+        if (!sawReplacement && w.ui.handName) early.push(w.tick);
+      }
       presses.push(...w.hands.presses);
       events.push(...w.game.happenings);
     }
@@ -75,6 +83,8 @@ it("keeps the dealer's centre line clear at draw, returns the guide to the index
   const checkpoint = w.game.stepNumber;
   key("KeyW"); step(95); clickDial();
   expect(w.ui.helpOpen).toBe(true);
+  expect(w.game.view!.seats.You.handName).toBeTruthy();
+  expect(w.ui.handName).toBeNull();
   ordinary();
   const read = () => {
     grab(handOf(w.things, "You")[2].p); key("KeyF"); step(100);
@@ -109,6 +119,7 @@ it("keeps the dealer's centre line clear at draw, returns the guide to the index
   expect(grip()).toEqual([null, "fan.You"]);
   put(felt(0.025, 0.405));
   expect(grip()).toEqual([null, null]); ordinary();
+  expect(w.ui.handName).toBe(w.game.view!.seats.You.handName);
   send({ type: "key", code: "KeyL", down: true });
   wait(() => w.ui.hold?.item === "leave", "real contact with Leave");
   send({ type: "key", code: "KeyL", down: false }); step(95);
@@ -138,5 +149,27 @@ it("keeps the dealer's centre line clear at draw, returns the guide to the index
   expect(w.game.view!.seats.You.swapped).toBe(1);
   expect(ids().filter((_, i) => i !== 1)).toEqual(order.filter((_, i) => i !== 1));
   expect(ids()[1][1]).not.toBe(pick.id);
+  const replacement = handOf(w.things, "You")[1];
+  expect(replacement).toMatchObject({ where: "table", heldBy: null, data: { spot: "row", faceUp: false } });
+  expect(w.ui.helpOpen).toBe(true);
+  expect(w.game.view!.seats.You.handName).toBeTruthy();
+  expect(w.ui.handName).toBeNull();
+  expect(handNamePlate(w, config)).toBeNull();
+  expect(early).toEqual([]);
+  grab(replacement.p);
+  expect(grip()).toEqual([replacement.id, "fan.You"]);
+  expect(w.ui.handName).toBe(w.game.view!.seats.You.handName);
+  expect(handNamePlate(w, config)).not.toBeNull();
+  expect(early).toEqual([]);
+  const afterTrade = ids();
+  // A fresh card came from the felt, not from inspecting the raised fan.
+  // Offer it back to the other hand before opening the fingers.
+  put(cardsAt(w.things, "fan", "You")[1].p);
+  expect(grip()).toEqual([null, "fan.You"]);
+  expect(cardsAt(w.things, "fan", "You")).toHaveLength(5);
+  expect(ids()).toEqual(afterTrade);
+  expect(replacement.heldBy).toBe("right");
+  expect(w.game.view!.seats.You.swapped).toBe(1);
+  expect(w.ui.handName).toBe(w.game.view!.seats.You.handName);
   expect(events.filter(e => e.kind === "move_refused")).toEqual([]);
 }, 90_000);

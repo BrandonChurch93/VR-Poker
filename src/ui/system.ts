@@ -8,12 +8,12 @@ import type { ManName } from "../game/events";
 import { clockNumbers, look, type ShowcaseConfig } from "../core/config";
 import type { Caption, Ctx, FrameInfo, Inputs, Quat, Stage, System, Vec3, World } from "../core/world";
 import { armAim, SLEEVE } from "../hands/sleeve";
-import { add, dot, len, norm, scale, sub } from "../hands/math";
+import { add, dot, len, norm, scale, sub, toLocal, toRoom } from "../hands/math";
 import { restPose } from "../hands/poses";
 import { watchSeat } from "../hands/watch-seat";
 import { CHARACTERS, headBox, manPose } from "../scenes/sal/puppet/api";
 type ManPose = ReturnType<typeof manPose>;
-import { pathAt, pathEnd, rowCardPose, startPath } from "../scenes/table/cards";
+import { cardIdOf, pathAt, pathEnd, rowCardPose, startPath } from "../scenes/table/cards";
 import { KINDS } from "../scenes/table/kinds";
 import { captionParts, type CaptionPart } from "../talk/captions";
 import { LINE } from "../talk/data";
@@ -577,11 +577,11 @@ const reserveCardRoutes = (world: Readonly<World>, c: ShowcaseConfig, out: Box[]
   }
 };
 
-/** The box around the player's cards, wherever they are; null when he has none on the table or in his hands. */
-export const playerCardsBox = (world: Readonly<World>): Box | null => {
+const cardsBox = (world: Readonly<World>, side?: "left" | "right"): Box | null => {
   let box: Box | null = null;
   for (const thing of world.things.list) {
     if (thing.kind !== "card" || thing.owner !== "You" || thing.where === "away") continue;
+    if (side && (thing.heldBy !== side || thing.data.spot !== "fan")) continue;
     if (!box) box = { min: [...thing.p], max: [...thing.p] };
     for (let i = 0; i < 3; i++) {
       box.min[i] = Math.min(box.min[i], thing.p[i]);
@@ -595,13 +595,117 @@ export const playerCardsBox = (world: Readonly<World>): Box | null => {
   return box;
 };
 
+/** The box around the player's cards, wherever they are; null when he has none on the table or in his hands. */
+export const playerCardsBox = (world: Readonly<World>): Box | null => cardsBox(world);
+
+// The game knows the new five before the dealer even picks up the replacements.
+// Record what the player has picked up, not just the number of cards held: a
+// returned card is known, a new card in the very same slot is not. Keep this
+// in the replayable UI slice rather than a renderer cache or a Help-open flag.
+const readHand = (world: World): string | null => {
+  const { ui, game } = world;
+  const view = game.view;
+  const you = view?.seats.You;
+  if (!view || !you?.handName || view.nightOver || game.over) {
+    delete ui.readCards;
+    return null;
+  }
+  // Layout-only views can supply pre-written lettering without a dealt hand.
+  if (!you.cards?.length) return you.handName;
+  if (you.cards.length !== 5) return null;
+  let read = ui.readCards;
+  if (!read || read.night !== view.nightNumber || read.hand !== view.handNumber ||
+      game.happenings.some(e => e.kind === "deal_started" || e.kind === "deal_done")) {
+    // A tied keys hand can be dealt again without advancing the hand counter.
+    read = ui.readCards = { night: view.nightNumber, hand: view.handNumber, ids: [] };
+  }
+  const ids = read.ids;
+  const allRead = () => ids.length >= 5 && you.cards.every(c => ids.includes(cardIdOf(c)));
+  if (allRead()) return you.handName;
+  for (const t of world.things.list) {
+    if (t.kind !== "card" || t.owner !== "You" || t.data.seat !== "You" || t.data.path) continue;
+    // The table's faceUp flag is false for a fan turned towards its holder.
+    const lifted = t.where === "hand" && t.heldBy && (t.data.spot === "fan" || t.data.spot === "loose");
+    const shown = t.where === "table" && t.data.spot === "row" && t.data.faceUp === true;
+    if ((lifted || shown) && !ids.includes(t.id) && you.cards.some(c => cardIdOf(c) === t.id)) ids.push(t.id);
+  }
+  return allRead() ? you.handName : null;
+};
+
+type HandPlate = Pick<Placement, "p" | "q" | "widthM" | "heightM"> & { singleLine?: boolean };
+
+// The padded obstacle for speech is intentionally much bigger than the cards.
+// Project the actual eight corners of each tilted card to find the lower edge
+// of the fan. Don't move the anchor when the free hand carries a loose card.
+const raisedName = (world: Readonly<World>, c: ShowcaseConfig, name: string, side: "left" | "right"): HandPlate | null => {
+  const v = eyesView(world.hands.head, c, world.ui.handField);
+  const head = { p: v.eye, q: v.q };
+  const [w, h, d] = KINDS.card.size;
+  const fan = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+  let near = Infinity;
+  for (const t of world.things.list) {
+    if (t.kind !== "card" || t.owner !== "You" || t.where !== "hand" || t.heldBy !== side || t.data.spot !== "fan") continue;
+    for (const i of [-0.5, 0.5]) for (const j of [-0.5, 0.5]) for (const k of [-0.5, 0.5]) {
+      const point = toLocal(head, toRoom(t, [i * w, j * h, k * d]));
+      if (-point[2] <= (v.minDepthM ?? 0.02)) continue;
+      const x = -point[0] / point[2], y = -point[1] / point[2];
+      fan.x0 = Math.min(fan.x0, x); fan.x1 = Math.max(fan.x1, x);
+      fan.y0 = Math.min(fan.y0, y); fan.y1 = Math.max(fan.y1, y);
+      near = Math.min(near, len(point));
+    }
+  }
+  const frame = viewRect(v);
+  if (!Number.isFinite(near) || !overlaps(fan, frame)) return null;
+  // The page can crop the sides of the preview in a narrow window. In XR
+  // leave room for the lateral shift of the near label in the two eyes.
+  const distance = Math.max(0.36, near - 0.025);
+  const limit = v.minDepthM ? frame.x1 - 0.035 / (v.minDepthM + 0.001) : Math.min(frame.x1, frame.y1);
+  const safe = { ...frame, x0: -limit, x1: limit };
+  const gap = 0.014;
+  const centre = (fan.x0 + fan.x1) / 2;
+  const layout = (singleLine: boolean, above: boolean): HandPlate | null => {
+    const a = handNameSize(name, capPxFor("rough", c), singleLine);
+    const b = handNameSize(name, capPxFor("film", c), singleLine);
+    const width = Math.max(a.widthCaps, b.widthCaps);
+    const height = Math.max(a.heightCaps, b.heightCaps);
+    const cap = capMetresFor(width, height, distance, c.captions.textHeightDegrees);
+    const widthM = width * cap, heightM = height * cap;
+    const edge = above ? fan.y1 + gap : fan.y0 - gap;
+    let x = Math.min(limit, Math.max(-limit, centre));
+    let y = edge + (above ? 1 : -1) * heightM / (2 * distance);
+    // The face is perpendicular to the line of sight, not the image plane.
+    // Fit the projected edges, not the unprojected half-width and height.
+    for (let n = 0; n < 8; n++) {
+      const p = add(v.eye, turn(scale(norm([x, y, -1]), distance), v.q));
+      const plate = { p, q: turnedTo(v.eye, p, turn([0, 1, y], v.q)), widthM, heightM, singleLine };
+      const r = rectOfPlacement(v, plate);
+      if (!r) return null;
+      const dy = edge - (above ? r.y0 : r.y1);
+      if (Math.abs(dy) < 0.0002 && inside(r, safe, gap) && !overlaps(r, fan)) return plate;
+      x += Math.max(0, safe.x0 + 2 * gap - r.x0) - Math.max(0, r.x1 - safe.x1 + 2 * gap);
+      y += dy;
+    }
+    return null;
+  };
+  // Use the usual wrapping whenever it fits. Only if the fan is at the
+  // bottom with no space even for one row, use its opposite edge.
+  const fit = (above: boolean) => layout(false, above) ?? (name.length > 18 ? layout(true, above) : null);
+  return fit(false) ?? fit(true);
+};
+
 /** One room-space plate for the tick and the drawing. Size for the largest rounding of
  * the lettering so the place is independent of the drawing tier and the type never shrinks. */
 export const handNamePlate = (
-  world: Readonly<World>, c: ShowcaseConfig, fan = world.ui.handName ? playerCardsBox(world) : null,
-): Pick<Placement, "p" | "q" | "widthM" | "heightM"> | null => {
+  world: Readonly<World>, c: ShowcaseConfig, cards?: Box | null,
+): HandPlate | null => {
   const name = world.ui.handName;
-  if (!name || !fan || (world.ui as { refusalLine?: string | null }).refusalLine) return null;
+  if (!name || (world.ui as { refusalLine?: string | null }).refusalLine) return null;
+  // A card in the other hand or a replacement on the felt is still a caption
+  // obstacle, but must not pull the name away from the fan. Keep the row fallback.
+  const side = world.hands.left.holds === "fan.You" ? "left" : world.hands.right.holds === "fan.You" ? "right" : null;
+  if (side && cardsBox(world, side)) return raisedName(world, c, name, side);
+  const fan = cards === undefined ? playerCardsBox(world) : cards;
+  if (!fan) return null;
   const rough = handNameSize(name, capPxFor("rough", c));
   const film = handNameSize(name, capPxFor("film", c));
   const widthCaps = Math.max(rough.widthCaps, film.widthCaps);
@@ -877,11 +981,10 @@ const activeReachBoxes = (world: Readonly<World>, c: ShowcaseConfig): { hands: B
 
 /**
  * B1710 (4) & B1755 (3): Append deterministic lookahead boxes across `[fromTick, toTick]`
- * stepping every `stride` ticks (default 4, matching the puppet step) for the 3 faces
- * (plus each man's forward-lean face envelope for actions begun mid-line), every man's
- * hand/held-cards positions, and flying cards. Deduplicates nearly-stationary positions
- * so `placeCaption` stays fast while covering every step of every action a man is in or
- * begins while the line is up.
+ * sampling the 3 faces, hands, held cards and flying cards. Longer actions use a
+ * multiple of the puppet step. Normally keep distinct head samples: the empty
+ * space between a man's poses can be essential to a short move on a head turn.
+ * During a shuffle, reserve even the small final rise under a hanging plate.
  */
 const appendLineLookaheadRange = (
   world: Readonly<World>,
@@ -919,17 +1022,24 @@ const appendLineLookaheadRange = (
       p = manPose(sw, man, c);
       poseMemo?.set(stepKey, p);
     }
-    if (movedEnough(lastHead[mi], p.head, 0.015 * 0.015)) {
+    const shuffle = world.men[man].action === "shuffle";
+    if (shuffle || movedEnough(lastHead[mi], p.head, 0.015 * 0.015)) {
       lastHead[mi] = p.head;
-      if (!baseHeadBox[mi]) {
+      const bb = baseHeadBox[mi];
+      if (!bb) {
         baseHead[mi] = p.head;
         sw.tick = ft;
-        const bb = headBoxFromPose(cache, sw, man, p, c);
-        baseHeadBox[mi] = bb;
-        facesOut.push(bb);
+        baseHeadBox[mi] = headBoxFromPose(cache, sw, man, p, c);
+        facesOut.push(baseHeadBox[mi]!);
+      } else if (shuffle) {
+        sw.tick = ft;
+        const sample = headBoxFromPose(cache, sw, man, p, c);
+        for (let axis = 0; axis < 3; axis++) {
+          bb.min[axis] = Math.min(bb.min[axis], sample.min[axis]);
+          bb.max[axis] = Math.max(bb.max[axis], sample.max[axis]);
+        }
       } else {
         const bh = baseHead[mi]!;
-        const bb = baseHeadBox[mi]!;
         const dx = p.head[0] - bh[0];
         const dy = p.head[1] - bh[1];
         const dz = p.head[2] - bh[2];
@@ -1306,7 +1416,10 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
   u.watchUp = watch ? watch.up : watchIsUp(world, inputs.head.p);
 
   // The name of his hand shows under the fan while the help is open (kit/02-SUBJECT.md, Help). The game names it.
-  u.handName = u.helpOpen && view ? view.seats.You.handName : null;
+  const knownName = readHand(world);
+  u.handName = u.helpOpen ? knownName : null;
+  if (u.handName && inputs.headsetField) u.handField = { ...inputs.headsetField };
+  else delete u.handField;
 
   // B485 (2, 3): Folded ranking card hinge (0 closed on table, 1 open in hand), eased 0.25 s each way.
   // Written to world.ui.rankingOpen (our own slice per src/core/CONTRACT.md); table/draw.ts reads it.

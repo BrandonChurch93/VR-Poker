@@ -601,8 +601,8 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     } else if (u.handName) {
       const plate = handNamePlate(world, c);
       if (plate) {
-        const handKey = `hand|${u.handName}`;
-        const { texture, card } = cardOf(handKey, () => handNameCard(u.handName!, capPx));
+        const handKey = `hand|${plate.singleLine ? "one" : "wrap"}|${u.handName}`;
+        const { texture, card } = cardOf(handKey, () => handNameCard(u.handName!, capPx, false, plate.singleLine));
         show(handSheet, texture, card);
         handSheet.position.fromArray(plate.p);
         handSheet.quaternion.fromArray(plate.q);

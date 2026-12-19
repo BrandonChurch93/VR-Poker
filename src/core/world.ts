@@ -873,6 +873,10 @@ export interface UiSlice {
   helpPressedAt?: number;
   /** The name of the player's hand under the fan, shown while the help is open; null when not shown. */
   handName: string | null;
+  /** Card identities read this deal, even when Help was closed or the fan is down again. */
+  readCards?: { night: number; hand: number; ids: string[] };
+  /** The shared viewing cone for placing the name once for both eyes, including on replay. */
+  handField?: HeadsetField;
   watchUp: boolean;
   /** "page" before Sit down, "seated" in the night, "over" after it. */
   screen: "page" | "seated" | "over";

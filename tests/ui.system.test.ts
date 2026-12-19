@@ -121,7 +121,7 @@ describe("the ui system", () => {
     const cards = [cardOf(48), cardOf(49), cardOf(20), cardOf(9), cardOf(2)];
     world.game.started = true;
     world.game.view = { nightOver: false, seats: { You: { cards, handName: nameOf(cards) } } } as unknown as World["game"]["view"];
-    world.things.list = cards.map((_, n) => card(n));
+    world.things.list = [48, 49, 20, 9, 2].map(n => card(n, { data: { seat: "You", spot: "fan" } }));
     step(world, 1);
     expect(world.ui.handName).toBe(null);
     step(world, 2, () => {}, [PRESS_HELP]);
@@ -134,6 +134,47 @@ describe("the ui system", () => {
     expect(world.ui.handName).toBe(null);
   });
 
+  it("remembers an inspected card with Help closed, but not across a keys redeal with the same hand number", () => {
+    const w = fresh();
+    const numbers = [48, 49, 20, 9, 2];
+    const cards = numbers.map(cardOf);
+    const view = { nightOver: false, handNumber: 8, nightNumber: 1, seats: { You: { cards, handName: nameOf(cards) } } };
+    w.game.started = true;
+    w.game.view = view as unknown as World["game"]["view"];
+    w.things.list = numbers.map(n => card(n, { data: { seat: "You", spot: "fan", faceUp: false } }));
+    step(w, 1);
+    expect(w.ui.handName).toBeNull();
+    for (const c of w.things.list) {
+      c.data.spot = "row";
+      c.where = "table";
+      c.heldBy = null;
+    }
+    step(w, 2, () => {}, [PRESS_HELP]);
+    expect(w.ui.handName).toBe(nameOf(cards));
+    // Even if all five card ids recur after the tie, nobody has seen the new five.
+    w.game.happenings = [{ kind: "deal_started", tick: 3, hand: 8 }];
+    step(w, 3);
+    expect(w.ui.handName).toBeNull();
+    w.game.happenings = [];
+    for (const c of w.things.list.slice(1)) c.data.faceUp = true;
+    step(w, 4);
+    expect(w.ui.handName).toBeNull();
+    const last = w.things.list[0];
+    last.where = "hand";
+    last.heldBy = "right";
+    last.data.spot = "loose";
+    step(w, 5);
+    expect(w.ui.handName).toBe(nameOf(cards));
+    last.where = "table";
+    last.heldBy = null;
+    last.data.spot = "row";
+    step(w, 6);
+    expect(w.ui.handName).toBe(nameOf(cards));
+    view.nightNumber++;
+    step(w, 7);
+    expect(w.ui.handName).toBeNull();
+  });
+
   it("keeps Sal's check instruction off king high and the wrist guide, even when a hanging line needs to move", () => {
     // Look 2110: after cancelling Leave, the guide and the name under the row are both visible.
     const w = fresh();
@@ -141,6 +182,9 @@ describe("the ui system", () => {
     const cards = row.map(cardOf);
     w.game.started = true;
     w.game.view = { nightOver: false, seats: { You: { cards, handName: nameOf(cards) } } } as unknown as World["game"]["view"];
+    // This is a known row: the player read it before putting it down to use the watch.
+    w.things.list = row.map(id => card(id, { data: { seat: "You", spot: "fan" } }));
+    step(w, 4880);
     w.things.list = row.map((id, i) => card(id, {
       p: [(i - 2) * 0.074, 0.74015, 0.418], heldBy: null, where: "table", asleep: true, data: { spot: "row" },
     }));

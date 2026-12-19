@@ -8,6 +8,7 @@ import { scriptedSource } from "../src/core/inputs";
 import { loadMemory, saveMemory, type Store } from "../src/core/storage";
 import { startNight } from "../src/capture/worldtake";
 import { markPainter } from "../src/scenes/men/marks";
+import { hold } from "../src/scenes/table/queries";
 import { readTheList } from "../src/sound/testing/listread";
 import { cardsFault, CEILING_TICKS, STUCK_TICKS } from "../tools/lib/gate-night";
 import { waitForBoombox } from "./helpers/wait-for-boombox";
@@ -129,6 +130,8 @@ describe("B8404: byHands/autopilot leave parity and dirty lobby reset", () => {
     );
     for (let i = 0; i < 10 && !w1.game.over; i++) n1.engine.step(1);
 
+    // Read the five to dirty the hand name. An untouched face-down row cannot do it.
+    expect(hold(w1.things, "fan.You", "left", w1.hands.left.wrist)).toBe(true);
     // Also hold ranking_card so rankingOpen ramps open, and paint a frost mark on a shared Sal mesh.
     const rk = w1.things.list.find((t) => t.kind === "ranking_card");
     expect(rk).toBeDefined();
@@ -180,6 +183,7 @@ describe("B8404: byHands/autopilot leave parity and dirty lobby reset", () => {
     expect(w1.ui.watchUp).toBe(false);
     expect(w1.ui.hold).toBeNull();
     expect(w1.ui.handName).toBeNull();
+    expect(w1.ui.readCards).toBeUndefined();
     expect((w1.ui as { rankingOpen?: number }).rankingOpen).toBe(0);
     expect((w1.ui as { refusalLine?: string | null }).refusalLine).toBeNull();
     expect(w1.shop.card.view).toBe("grid");
@@ -214,6 +218,7 @@ describe("B8404: byHands/autopilot leave parity and dirty lobby reset", () => {
     expect(w2.ui.watchUp).toBe(false);
     expect(w2.ui.hold).toBeNull();
     expect(w2.ui.handName).toBeNull();
+    expect(w2.ui.readCards).toBeUndefined();
     expect((w2.ui as { rankingOpen?: number }).rankingOpen).toBe(0);
     expect((w2.ui as { refusalLine?: string | null }).refusalLine).toBeNull();
     for (const man of ["Sal", "Vince", "Donnie"] as const) {
@@ -351,5 +356,7 @@ describe("B8404: byHands/autopilot leave parity and dirty lobby reset", () => {
       expect(n2Lines.has("B12.22")).toBe(true);
       expect(n2Lines.has("E1.01")).toBe(false);
     }
-  }, 60_000);
+    // Seed 3 plays 18 complete hands (101,119 simulated ticks). The 150,000
+    // tick guard above bounds the game; allow slower runners to execute it.
+  }, 150_000);
 });

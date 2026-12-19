@@ -173,9 +173,9 @@ export const captionCard = (
 };
 
 /** Splits a longer hand-name or refusal line into up to two balanced rows at a word boundary. */
-const handNameRows = (name: string): string[] => {
+const handNameRows = (name: string, singleLine: boolean): string[] => {
   const s = name.trim();
-  if (s.length <= 18) return [s];
+  if (singleLine || s.length <= 18) return [s];
   const mid = Math.floor(s.length / 2);
   let best = -1;
   let bestDist = Infinity;
@@ -192,8 +192,8 @@ const handNameRows = (name: string): string[] => {
 };
 
 /** The size of a hand-name or refusal plate in capital-letter heights, matching `handNameCard`. */
-export const handNameSize = (name: string, capPx = 100): { widthCaps: number; heightCaps: number } => {
-  const rows = handNameRows(name);
+export const handNameSize = (name: string, capPx = 100, singleLine = false): { widthCaps: number; heightCaps: number } => {
+  const rows = handNameRows(name, singleLine);
   const edgeY = edgePx("soft", capPx);
   const edgeX = edgeY + Math.round(capPx * 0.75);
   const wordsWidth = Math.ceil(rows.reduce((best, r) => Math.max(best, measureText(r, capPx)), 0));
@@ -203,8 +203,8 @@ export const handNameSize = (name: string, capPx = 100): { widthCaps: number; he
 };
 
 /** The hand's name under the player's fan ("Two pair") or refusal plate: understated matte dark strip with generous side margins. */
-export const handNameCard = (name: string, capPx: number, standIn = false): WordCard => {
-  const rows = handNameRows(name);
+export const handNameCard = (name: string, capPx: number, standIn = false, singleLine = false): WordCard => {
+  const rows = handNameRows(name, singleLine);
   const edgeY = edgePx("soft", capPx);
   const edgeX = edgeY + Math.round(capPx * 0.75);
   const wordsWidth = Math.ceil(rows.reduce((best, r) => Math.max(best, measureText(r, capPx)), 0));
