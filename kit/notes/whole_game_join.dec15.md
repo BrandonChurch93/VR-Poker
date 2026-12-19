@@ -1508,3 +1508,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 7:24 AM MT (heartbeat). MEASURED, scratch: tests/room.shaders.test.ts alone on clean 59e419c89, exit 0, 2 passed, 220 s (rough 142 compiled / 71 linked, film 216 / 108, shader errors 0, GL errors 0); tree status 0 lines after.
 - MEASURED: seatpress pair confirmed by run (f5652bdf5 trace equal to a36e398b, 475329f32 ring rests 0.167628 m). Headset 2 failed of 8 on clean a36e398b too (same lines as 87446eb6).
 - MEASURED, private keys-only trial (B12478, no commit, no push): new unit file red on clean 59e419c89 (0.16762817037890737, both hands, bound off), 8 passed with the trial mouse.ts (ring 0.1486 m, wrist at 1.04 m). Page file on the trial NOT RUN yet. Nothing called MET.
+
+- 7:54 AM MT heartbeat (B12524). MEASURED: clean 43416dde6 build:play exit 0, typecheck exit 0; shaders rough and film each alone exit 0 (whole-file run stopped by my guard, not a result).
+- MEASURED: wager tester's native replay reproduced in scratch (32 ticks past a bound, 0.8757 m, 10.21 m/s); same on clean 43416dde6. Cause: left hand at the watch, right hand sent to the ring past its carry reach.
+- MEASURED: private trial2 (lift + keys-only take rule) replay to tick 12778: 0 ticks past a bound. Unit regression v3 red on clean (3 failed, 2 passed). Trial run in progress. Nothing pushed but this note.
