@@ -20,8 +20,8 @@ import { FINE, TAKE_ACTION, fineAnglesOf, fineStepsOf, type FineStep } from "./f
  *
  * So there both arms come to the take's places over the take's first steps: the share of that way on step `j`,
  * or nothing where the take's places are whole. The rule of a cut is the one ./cashreach.ts reads (the state's
- * own `before`: an action, not an idle, whose span had not run out when the take began). His own ante or call
- * leaves his hand out over the pot if it ends on the very tick the take begins. There is no idle pose between
+ * own `before`: an action, not an idle, whose span had not run out when the take began). His own ante, call or
+ * raise leaves his hand over the pot if it ends on the very tick the take begins. There is no idle pose between
  * those two actions. Use the same steps (CASH_IN_STEPS_AFTER_CUT), never more than the take has before the step
  * that lays his hold on the stack (the step before its touch), so a take of fewer ticks is eased in its own
  * share. No memory: his state and the step alone. The roll ("break a roll") is not read here.
@@ -36,7 +36,7 @@ export const fineSeamOf = (
   const b = s.before;
   if (!b || b.action === "idle" || typeof b.span !== "number") return undefined;
   const end = b.since + b.span;
-  const stillOverPot = end === s.actionSince && (b.action === "ante" || b.action === "call");
+  const stillOverPot = end === s.actionSince && (b.action === "ante" || b.action === "call" || b.action === "raise");
   if (!(end > s.actionSince || stillOverPot)) return undefined;
   const steps = Math.min(CASH_IN_STEPS_AFTER_CUT, fineStepsOf(ticks, k).touch - 1);
   return steps > 2 && j < steps ? j / steps : undefined;

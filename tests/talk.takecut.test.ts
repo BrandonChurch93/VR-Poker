@@ -50,12 +50,12 @@ describe("the share of a take's first steps (fineSeamOf): his state and the step
     // The share is over before the step that lays his hold on the stack.
     expect(CASH_IN_STEPS_AFTER_CUT).toBeLessThan(fineStepsOf(ticks, K).touch);
   });
-  it("his own ante or call can end exactly as the take starts and still need the handoff", () => {
+  it("his own ante, call or raise can end exactly as the take starts and still need the handoff", () => {
     const atEnd = (action: string, delta: number, j: number) => fineSeamOf({
       action: TAKE_ACTION, actionSince: 1188, before: { action, since: 1136 + delta, span: 52 },
     }, j, ticks, K);
     for (let j = 0; j < fineStepsOf(ticks, K).steps; j++) {
-      for (const action of ["ante", "call"]) {
+      for (const action of ["ante", "call", "raise"]) {
         expect(atEnd(action, 0, j)).toBe(fineSeamOf(cut, j, ticks, K));
         expect(atEnd(action, -1, j)).toBeUndefined();
       }
