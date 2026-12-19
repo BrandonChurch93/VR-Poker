@@ -3,6 +3,7 @@
 // frame is a pure function of its take, its frame index, the format, the tier and the committed inputs.
 import { createContextHold, type HoldTimers } from "../core/contexthold";
 import { createFenceGate } from "./fencegate";
+import { createRendererLabel } from "./rendererlabel";
 import * as THREE from "three";
 import facts from "virtual:vr-poker-facts";
 import { isLivePage } from "../core/address";
@@ -176,6 +177,7 @@ export const createStage = (o: StageOptions) => {
   const gl = o.canvas.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: "high-performance" });
   if (!gl) throw new Error("no-webgl2");
   const renderer = new THREE.WebGLRenderer({ canvas: o.canvas, context: gl });
+  const rendererLabel = createRendererLabel(gl);
   // B4797 (3), a trial: a skeleton's bones are sent only when they are not the bytes last sent.
   sendBonesIfChanged();
   // B2523 (2): turn off synchronous shader error checks on the live page's path; capture mode and tests keep it on.
@@ -709,9 +711,11 @@ export const createStage = (o: StageOptions) => {
   o.canvas.addEventListener("webglcontextlost", (e) => {
     // Without this the browser never gives the context back.
     e.preventDefault();
+    rendererLabel.reset();
     contextHold.lose();
   });
   o.canvas.addEventListener("webglcontextrestored", () => {
+    rendererLabel.reset();
     contextHold.restore();
     markIdleDirty();
   });
@@ -789,10 +793,7 @@ export const createStage = (o: StageOptions) => {
       headFile: stage?.headFile,
       shapes: stage?.shapes,
       built: stage?.built,
-      renderer: (() => {
-        const dbg = gl.getExtension("WEBGL_debug_renderer_info");
-        return dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : "unknown";
-      })(),
+      renderer: rendererLabel.read(),
     }),
     /** A named format of the config, or a width and a height. */
     setFormat: (w: number | string, h?: number) => {
