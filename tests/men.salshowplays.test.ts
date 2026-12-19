@@ -24,6 +24,7 @@ import { createRandom } from "../src/core/random";
 import { makeSystems } from "../src/core/systems";
 import type { Ctx, FrameInfo, Stage, Thing, Vec3, World } from "../src/core/world";
 import type { GameEvent } from "../src/game/events";
+import { paceSeconds } from "../src/game/gaps";
 import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
 import { NOT_YET, SHOW_FILE_LAY_STEP, SHOW_LAY_STEP, SKIPPED_STEPS, drawnStepOf, performanceAt, playedFor } from "../src/scenes/sal/built/played";
 import { joinFromDisk as joinSalFromDisk } from "../src/scenes/sal/built/testing";
@@ -66,6 +67,15 @@ interface Row {
   events: string[]; lines: string[];
 }
 const read: { shown: Shown | null; tick: number; rows: Row[]; names: Set<string>; still: number; homeHigh: number; faces: string[]; line: { tick: number; end: number } | null } = { shown: null, tick: -1, rows: [], names: new Set(), still: -1, homeHigh: 0, faces: [], line: null };
+
+// B12040 (the lead, Dec 18, 2026): what moved this showing from world tick 28122 to 28173, read once, in the hand
+// it happens in. In hand 3 of seed 1 the made-up player pays his ante after both ante nudges. The second nudge
+// line A1.11 is said on the tick of the game's nudge (src/talk/engine.ts: "talk.ante_nudge" off the game's
+// ante.nudge) and no longer 60 ticks before it (the talk's own timer, as on 3f8f95a73), and the shuffle waits for
+// the line's end (MEASURED, paired history of 3f8f95a73 and a97f8507ea75: 511 rows each, the same rows, the first
+// difference at tick 16621; shuffle read at 17326 then, at 17377 now; every later row 51 ticks on, four rows 52).
+const CAUSE_HAND = 3;
+const cause: { called: number; nudge2: number; said: number; line: { tick: number; end: number } | null; paid: number; shuffle: number } = { called: -1, nudge2: -1, said: -1, line: null, paid: -1, shuffle: -1 };
 
 const hisCards = (world: World): Thing[] => world.things.list.filter((t) => t.kind === "card" && t.data.seat === "Sal").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
 const faceOf = (t: Thing) => `${(t.data as { rank?: number }).rank}${(t.data as { suit?: string }).suit}`;
@@ -126,6 +136,16 @@ beforeAll(async () => {
     for (let i = 0; i < HUNT + AFTER; i++) {
       engine.step(1);
       const happenings = world.game.happenings as GameEvent[];
+      for (const h of happenings) {
+        if (h.hand !== CAUSE_HAND) continue;
+        if (h.kind === "ante_called") cause.called = world.tick;
+        else if (h.kind === "nudge_due" && h.about === "ante" && h.which === 2) cause.nudge2 = world.tick;
+        else if (h.kind === "line_said" && h.line.lineId === "A1.11" && h.line.speaker === "Sal") cause.said = world.tick;
+        else if (h.kind === "ante_paid" && h.seat === "You") cause.paid = world.tick;
+        else if (h.kind === "shuffle_started") cause.shuffle = world.tick;
+      }
+      // The line's end is the talk's: read between this hand's ante call and its shuffle.
+      if (cause.called >= 0 && cause.shuffle < 0) for (const line of world.talk.started) if (line.lineId === "A1.11" && line.speaker === "Sal") cause.line = { tick: world.tick, end: line.endTick };
       if (!read.shown) {
         const e = happenings.find((h): h is Shown => h.kind === "hand_shown" && h.seat === "Sal" && h.handKind === "two_pair");
         if (!e) continue;
@@ -207,8 +227,21 @@ describe("A9.13: Sal's body plays the laydown", () => {
     const ended = read.rows.find((x) => x.events.includes("pot_ended"));
     console.log(`MEASURED A9.13 ticks: hand_shown read at world tick ${read.tick}; "show his cards" +${b()} to +${first.until - read.tick}; the line +${read.line?.tick! - read.tick} to +${read.line?.end! - read.tick}; pot_ended +${ended?.after}`);
     // MEASURED before this change, on d72d9e47cc11 and on the stage (tests/men.storyshow.test.ts and a probe of Dec 16).
-    expect(read.tick).toBe(28122);
-    expect(b()).toBe(2);
+    // The one cause of the 51 ticks, held in hand 3 where it happens and counted from that hand's ante.
+    expect(cause.called, "hand 3's ante was not called").toBeGreaterThan(0);
+    expect(cause.nudge2, "the second ante nudge of hand 3").toBeGreaterThan(cause.called);
+    expect(cause.said, "A1.11 is said, in hand 3, on the tick of the game's second ante nudge").toBe(cause.nudge2);
+    expect(cause.line?.tick).toBe(cause.said);
+    expect(cause.paid, "the made-up player's ante of hand 3 comes while the line is said").toBeGreaterThan(cause.line!.tick);
+    expect(cause.paid).toBeLessThan(cause.line!.end);
+    expect(cause.shuffle, "the shuffle of hand 3 waits for the line's end").toBe(cause.line!.end + 1);
+    const waited = cause.shuffle - (cause.paid + Math.round(paceSeconds.beforeShuffle * clock.tickHz));
+    expect(waited).toBe(51);
+    expect(read.tick).toBe(28122 + waited);
+    // 51 ticks are 12 of his puppet's steps and 3 ticks, so the showing is read 1 tick past a step of his (28173)
+    // where it was read 2 ticks past one (28122). His action begins on his next step, as it did: 3 ticks on, not 2.
+    expect(b()).toBe((K - (read.tick % K)) % K);
+    expect(b()).toBe(3);
     expect(first.until - first.since).toBe(18 * K);
     expect(read.line!.tick - read.tick).toBe(15);
     expect(read.line!.end - read.tick).toBe(86);
