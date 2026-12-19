@@ -1668,3 +1668,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 4:26 PM MT heartbeat. MEASURED (private, clean 48a7e2ca41, tests unchanged): B13392 control fdc443a4: second-pull :67 6309 vs 6308; switch-draw 1 failed/9 passed (left slot 4, 6087, -0.00042). Lead B13398 over joint -> 8a1f6cfc: tsc 0, second-pull 1/1, hands.mouse 24/24, fanrow 2/2, guide-draw 1/1, switch-pickup 4/4; RED fan-motion 2/2 :119 (6515 vs 6509).
 - My switch trial 17f7ce8d: keys-early-drag 5/5 failed (3677), keys-repress 3/3 failed, keys-stack 6 failed; not a fix. Nothing pushed but notes; no build, capture or paid call.
+
+- 4:43 PM MT heartbeat. MEASURED (private, clean 48a7e2ca41, tests unchanged): lead B13416 mouse c7c06707 (joint lays): tsc 0, fan-motion 2/2, second-pull 1/1, hands.mouse 24/24, cash 16/16, switch-draw 10/10; playthrough running. B13426 six files byte-identical to mine.
+- My keys/switch trial bdbce89c over joint 5c43a9e3 (diff 780db9c8, sent to lead, private): tsc 0, keys-early-drag 5/5, keys-repress 3/3, keys-stack 12/12, switch-pickup 4/4, hands.mouse 24/24, xr-switch 7/7. Wider set NOT RUN yet. Nothing pushed but notes.
