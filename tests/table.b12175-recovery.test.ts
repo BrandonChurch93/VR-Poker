@@ -1,4 +1,4 @@
-// Leave both grips at once near the rail, recover the same five, trade one and
+// Release the fan one tick before the single, recover the same five, trade one and
 // call with two tens. The script aims the controllers; only poses and buttons
 // enter the game. This tests recovery, not whether the initial layback was good.
 import { describe, expect, it } from "vitest";
@@ -106,8 +106,15 @@ const run = (side: HandSide, tossFirst: boolean) => {
 
   go(sub(near(x).p, x.p), 30);
   hold(12);
-  open = openFan = true;
-  hold(2);
+  // Simultaneous, quiet contact now returns all five (table.b12207-rim).
+  // A staggered release must still let us pick up genuinely separate cards.
+  openFan = true;
+  step();
+  expect(w.hands[fan].holds).toBeNull();
+  expect(w.hands[side].holds).toBe(x.id);
+  open = true;
+  step();
+  expect(w.hands[side].holds).toBeNull();
   wait(() => mine().every(resting));
   hold(60);
   expect(ids()).toEqual(before);
@@ -184,7 +191,7 @@ const run = (side: HandSide, tossFirst: boolean) => {
 
 describe("physical card recovery through the next wager", () => {
   for (const side of ["left", "right"] as const) for (const toss of [false, true]) {
-    it(`${side}: open both hands${toss ? " after a throw and a free return" : " at the draw"}`, async () => {
+    it(`${side}: release the fan one tick first${toss ? " after a throw and a free return" : " at the draw"}`, async () => {
       await readTheList();
       run(side, toss);
     }, 90_000);
