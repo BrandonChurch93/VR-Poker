@@ -1404,3 +1404,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 11:52 PM MT Dec 18, B12236 on the lead's tree (scratch), MEASURED: men.salpot Tests 4 passed (4). table.award-early-pickup alone: my 560 s run guard ended it, NOT MEASURED; a second run under my 840 s guard is running, UNKNOWN.
 - Mail 2485 sent 11:51 PM (wide rings equal A1 stock at 16 points; controls). pa1, pc7 at base; pb1 unchanged. Nothing pushed but notes.
+
+- 12:03 AM MT Dec 19, B12236 closing note. MEASURED on the lead's tree (scratch): table.award-early-pickup second run under my 840 s guard Tests 43 passed (43), 607 s (first run ended by my 560 s guard, NOT MEASURED).
+- MEASURED end state: no vitest running, queue empty, pa1 src 7bf7fcb58f6e / tests d9fbdb80273b and pc7 src b57e2ab15d97 at base, pb1 src 11cf2c6be22f unchanged, no test file of mine left in a scratch tree, free 1,051 MiB on / and 1,005 MiB on /dev/shm.
+- NOT MEASURED: pointer on a flying card, gathered deck by the mouse, pinch-and-turn, full unit list, browser, headset. Nothing pushed but notes. Final mail 2486 follows.
