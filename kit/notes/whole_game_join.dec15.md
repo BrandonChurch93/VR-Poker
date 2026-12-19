@@ -1580,3 +1580,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED on 48b83bf74 content since the last note: page.seatpress 12/12; engine.headset 8/8; held-keys 18 files 119 tests; 14 keys/mouse files 147 tests; every-tick hand check 17 PASS 0 FAIL. RED: parts check 1815 of 1838 (23 sound stand-ins in the register, exit 1).
 - My RAM tree is sparse (pipeline, audio, kit, out, references skipped; public a symlink). Determinism, build, hostcheck, whole suite NOT RUN here (5 GiB rule). Real headset UNKNOWN.
 - Running: game/core 16 files; queued determinism-named 18 files, reconnection 19, sound family. 48b83bf74 stays local, not pushed.
+
+### 12:04 PM MT heartbeat (joiner)
+- MEASURED first red on 48b83bf74 content (sparse RAM tree, unit, one run, log bb75926ab4260090): 16 game/core files 240 of 249; tests/game.controller-deal-exit.test.ts 8 of 8 failed at 78:19 (watch.help at tick 530, test holds 504), tests/game.controller-swap-exit.test.ts 1 of 2 failed at 49:25 (hash 3709f192 vs a029257d).
+- MEASURED be21c57bd (pressPose change) is an ancestor of 4d61a52cc; poses.ts, the two tests and their helpers are the same blobs at 4d61a52cc and 48b83bf74. Whether clean 4d61a52cc is red too: UNKNOWN until job b3 (first row of each file + print-only prior-pressPose diagnostic) ends.
+- 48b83bf74 stays local and unpushed; no assertion, hash or product file changed; no build, picture, fetch or paid call.
