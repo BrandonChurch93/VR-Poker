@@ -92,6 +92,8 @@ export const stepBeers = (world: World, tick: number, clock: ClockNumbers): void
     const now = closed(hand);
     const was = things.made[closedKey(side)] === 1;
     things.made[closedKey(side)] = now ? 1 : 0;
+    // As at the bowl, a grip returning closed isn't a new squeeze.
+    if (!hand.tracked || world.hands.more?.[side]?.awaitingOpen) continue;
     // The tick the hand closes from open, as the peanuts read it (peanut.ts): the hands' unit's own tick where it
     // names one; a hand set by hand is read by its pinch and curl.
     const told = world.hands.more?.[side]?.closedAt;
@@ -136,8 +138,10 @@ export const stepBeers = (world: World, tick: number, clock: ClockNumbers): void
     // THE STRUGGLE: in one hand, the other hand empty and closed at the cap.
     let at = false;
     if (isPlayersHand(b.heldBy)) {
-      const other = world.hands[b.heldBy === "left" ? "right" : "left"];
-      if (other && other.wrist && Array.isArray(other.curl) && other.holds === null && closed(other)) {
+      const side = b.heldBy === "left" ? "right" : "left";
+      const other = world.hands[side];
+      if (other?.tracked && !world.hands.more?.[side]?.awaitingOpen &&
+          other.wrist && Array.isArray(other.curl) && other.holds === null && closed(other)) {
         const g = gripPointOf(other.wrist);
         at = finite3(g) && hyp3(g[0] - cap[0], g[1] - cap[1], g[2] - cap[2]) <= BEER.capReachM;
       }

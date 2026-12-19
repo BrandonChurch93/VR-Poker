@@ -217,6 +217,9 @@ export const stepPeanuts = (world: World, tick: number, full = config.shop.peanu
     const now = closed(hand);
     const was = things.made[closedKey(side)] === 1;
     things.made[closedKey(side)] = now ? 1 : 0;
+    // Keep the drawn history current, but don't turn a returning grip's
+    // finger blend into a new grab or a debit from the bowl.
+    if (!hand.tracked || world.hands.more?.[side]?.awaitingOpen) continue;
     // The tick the hand closes from open. The hands' unit says it (world.hands.more.<side>.closedAt) and, when it gives
     // the hand a thing on that tick, shows the hand's pinch as the grip's, not the source's: its tick is read where
     // it has named one; a hand set by hand (no hands' unit: closedAt -1) is read by its pinch and curl.
