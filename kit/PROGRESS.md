@@ -13,7 +13,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review stop 3 (Phase 7, holds `BUILD COMPLETE`): not reached
 - Quality check: not reached
 - Wake-up: set. MEASURED Dec 1, 2026, 9:07 PM MT: one repeating automation in this chat, "VR Poker build wake-up", id `7afda3d3-5e1b-4379-bea9-a7c505cb2c74`, every 30 minutes (`work.statusMaxGapMinutes`), first fire 9:36 PM MT. Every status is delivered in the chat. It notifies Brandon's phone or the web only when a status carries a decision, a review stop, a finished phase or a blocker (Decision B1), and never between 9:00 PM and 7:00 AM MT unless Brandon has written in this chat within the last hour (the manager's call, Dec 1, 9:22 PM MT). What was held is notified once with the first status after 7:00 AM MT. Its prompt was edited to say so at 9:24 PM MT (MEASURED: saved).
-- Held notifications (quiet hours): Dec 18, 2026, Status 845 (9:00 PM MT): controller reconnect after buying a lighter, one deliberate ante and five cards; both early Sal clippers contacts still fail. Status 846 (9:18 PM MT): four free card recoveries through a deliberate trade and a twenty-dollar call, hand name under the fan in the narrow desktop trial, one moving caption and two silent response checks to trace. Status 847 (9:29 PM MT): matched desktop rank comparison exposed a face-down card early; five cards after tracking returned, extinguisher shutoff and caption checks. Status 848 (9:39 PM MT): 48 grip and interruption checks and seven captions passed; the rank clips looking up and spoils the draw in the old private trial. Final bust test timed out. Status 849 (9:50 PM MT): hand name waits for pickup and stays visible looking up in private, four last-stack routes and three keys cases passed, one refund and five cards next night. Final bust route completed. Status 850 (10:05 PM MT): four film-tier desktop views confirm that the name waits for pickup, then remains legible up, left and right. Rough shaders passed, film not yet recorded. Controller tap and tie retests underway. Status 851 (10:18 PM MT): interrupted Leave and fresh visit in the controller emulator, three replacements hidden until pickup on desktop. Desktop Help close failed; reached into dealer piles in four cases. Include in the first unsuppressed status after 7:00 AM MT.
+- Held notifications (quiet hours): Dec 18, 2026, Status 845 (9:00 PM MT): controller reconnect after buying a lighter, one deliberate ante and five cards; both early Sal clippers contacts still fail. Status 846 (9:18 PM MT): four free card recoveries through a deliberate trade and a twenty-dollar call, hand name under the fan in the narrow desktop trial, one moving caption and two silent response checks to trace. Status 847 (9:29 PM MT): matched desktop rank comparison exposed a face-down card early; five cards after tracking returned, extinguisher shutoff and caption checks. Status 848 (9:39 PM MT): 48 grip and interruption checks and seven captions passed; the rank clips looking up and spoils the draw in the old private trial. Final bust test timed out. Status 849 (9:50 PM MT): hand name waits for pickup and stays visible looking up in private, four last-stack routes and three keys cases passed, one refund and five cards next night. Final bust route completed. Status 850 (10:05 PM MT): four film-tier desktop views confirm that the name waits for pickup, then remains legible up, left and right. Rough shaders passed, film not yet recorded. Controller tap and tie retests underway. Status 851 (10:18 PM MT): interrupted Leave and fresh visit in the controller emulator, three replacements hidden until pickup on desktop. Desktop Help close failed; reached into dealer piles in four cases. Status 852 (10:28 PM MT): Help closed with empty hands and a single $20 call, free 4+1 recovery at the rail and a separate dealer-pile slide under investigation. Include in the first unsuppressed status after 7:00 AM MT.
 - Dec 18, 7:06 AM MT. First morning notice, Status 771, delivered directly without suppression. Recap 721 through 770: signed-out S, play across visits, a free card recovery, paid replacements and loss of hand tracking, stakes and refunds, glass and cash interference, playback after a browser interruption, whole-hand picture packets. Individual notices remain in 32a8d3ff3 and their dated entries. No decision or new approval.
 - Dec 17, 7:06 AM MT. First morning status 653 delivered directly without suppressing the notification. It carried the overnight 598 through 652 roll-up: Build O signed out, controller draws and the keys both ways, restarts, camera, refunds and waits over 90 seconds, cassette, drink, broken glass and its paid replacement, Table Tests 28 to 35. No new approval, no manager.
 - Extensions: 0
@@ -58,6 +58,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 ```
 
 ## Latest pictures
+
+- Status 852, Dec 18, 2026, 10:28:38.146 PM MT. Decision needed: None. Attached VR Poker - Working Look 2471 - Two replacements still face down, 2472 - Five cards back in hand, 2473 - Closing Help with both hands free and 2474 - Twenty dollars called after the draw (821x780, private desktop 7befed13, not the public page or T8). MEASURED receiptT/out/work/lead/Status852 SHA256 prefixes a7552576, 4dd6679d, d0295760 and 49c11e31. Attached VR Poker - Preview 01 - One Whole Hand - 1280x720 (existing 6a5c812f, not a new render).
 
 - Status 851, Dec 18, 2026, 10:18:05.853 PM MT. Decision needed: None. Attached VR Poker - Working Look 2467 - Interrupting Leave in stereo and 2468 - A fresh stake in stereo (896x504, private 096ef406 controller emulator), 2469 - Three cards still hidden and 2470 - Pair of tens after pickup (821x780, private desktop live201three). MEASURED receiptT/out/work/lead/Status851 SHA256 prefixes ba3b069a, 1c0c0c29, 33a6c2cf, 408b8b3d. Not T8 or hardware. Attached VR Poker - Preview 01 - One Whole Hand - 1280x720 (earlier 6a5c812f). Play it: https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg still T7.
 
@@ -1175,13 +1177,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 18, 2026, 10:19 PM MT
+- Tick: Dec 18, 2026, 10:30 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 297 h 50 min (open); phase 4 297 h 50 min (open); phase 5 297 h 50 min (open); phase 6 73 h 05 min (open); phase 7 73 h 05 min (open).
-- Last status: Dec 18, 2026, 10:18 PM MT, 1 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 298 h 01 min (open); phase 4 298 h 01 min (open); phase 5 298 h 01 min (open); phase 6 73 h 16 min (open); phase 7 73 h 16 min (open).
+- Last status: Dec 18, 2026, 10:28 PM MT, 2 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -4688,6 +4690,8 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B12209 to B12214, Dec 18, 10:18 PM MT. Isolate the Help layout and test the name on tied keys deals: three red cache checks, then the four-check probe, twelve replay checks and one full-stake control passed (receiptT/out/work/lead/B12204); first strict invocation TS5112, add --ignoreConfig. B12206 private controller emulator pressed watch.help at 3553, interrupted Leave at 3643 and held again 3721 to 3781, automatic exit 4444; second visit tick 415 bank 200 pot 30. Desktop live201three hidden 7917 to 7939 then pair of tens at 8452, failed the combined closed-Help/no-name check at 9255. Do not count that route as passed.
 - B12212 to B12217. T8 8867eb9855a1c25b480611c30cd473f7e3ca53d4 source tree 2a1403e1, snapshot b7b58667. Hostcheck 14/14 on the standalone site, not the public wrapper. Reconstructed beside, not over, B12165 (7befed13, not T7) in receiptT/out/work/lead/B12212/files: delta de3337bf, 93 unchanged, 32 new or replaced, 28 retired. Verified 125 names, sizes and hashes, 146612752 bytes, sorted list d00df06c8cf0ebf858d096f35afd12a0002459d5b1f7aa737b78b6c49911cbc1. B12215 baseline grabbed deck cards at ticks 4656, 5073, 9846 and a discard at 8021. Keep the two piles out of the grab choices but retain the physical 52-card press and a free grab after a drop. Separate from T8. B12216 check the payment reserve and B12217 test all eighteen purchases in use.
 
+- B12218 to B12220, Dec 18, 10:30 PM MT. MEASURED desktop live201two logged Help closed at 9068 then two intentional stacks and one call at 9637; $180 to $160, pot $100 to $120 and Vince to act. B12207 rail case baseline four failures, three controls passed. The private simultaneous release returned all five face down in 13 or 14 ticks either way, 7/7 first run. Keep deliberate throws, off-target and one-tick staggered releases separate. B12215 blocked taking cards from the deck and discards, 10/10 including a free pickup of the player's own card, but empty-hand pushing can still move those piles. Add a strict no-motion test before joining. T8 8867eb985 logs checked: both tiers of room.shaders, 17 grips, determinism (whole take twice, SHA256 40d4d42d), 23 hands at seed 1987 with 52 unique cards throughout, and a single-navigation desktop visit, leave and new $200 ante prompt. Parts remains red: sound missing 23, total 1815/1838. Await same-build stereo. No T8 deploy yet.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -4815,6 +4819,8 @@ none
 none
 
 ## Open items
+
+- Dec 18, 10:30 PM MT. Keep T7 public until T8 stereo and hand-name/Help verification. B12207: check play through a trade and call after the rail recovery. B12215: block pushing through the dealer's deck or discards, verify no mistaken reaction at the deal. Finish the independent shop and money passes, clippers, early cash response, joint tracking, and the filming notes. Preserve the 23 outstanding sound entries; no further purchases, second URL, new model or quality pass. Physical Quest UNKNOWN.
 
 - Dec 18, 10:19 PM MT. Require both shader tiers, hand checks, parts, night 1987, determinism and the desktop and controller routes on 8867eb98 before any replacement of T7. Confirm desktop Help close and finish the deck refusal including safeguards against incidental grabs. Check the paired rim release, cash before the ante, held props, joint-loss, clippers, payment reserve and the full shop return. No cosmetics, spending, second host or manager contact. Physical Quest UNKNOWN.
 
@@ -5449,6 +5455,8 @@ none
 
 ## Running jobs
 
+- Dec 18, 10:30 PM MT. B12207 51160 layback 30 passed, as-one and recovery in progress (260 s hard bound per combined run). 78914 trade and strict checks on the same serial lock. B12215 35364 deck and mouse 10 passed in 137.88 s, fan recovery five passed but wider free-return group stopped at 200 s. 27288 split retries engine.mousecards and hands.mouse-free-return (80/160 and 195/390 s expected/limit). T8 controller pass on seat_input_tester started 10:24:42 PM MT, 5170 s limit.
+
 - Dec 18, 10:19 PM MT. B12204 done. B12209 local shader file has rough only, not a two-tier pass; independent T8 run assigned. B12215 command 70685 baseline 4 failed/1 passed in 48.80 s; 35364 serial deck and mouse, free returns and strict on the lead test lock (100/200 s per group, 95/190 s strict). B12212 file and base integrity checks complete. No paid work.
 
 - Dec 18, 10:05 PM MT. B12203 16078 stopped without film result, initial cache tests 54075 finished red as expected. B12204 command 40184, lead-tests-b11598.lock, serial 100 s expected and 200 s limit per group (strict 90/180 s), probe, short replay, full-stake replay and strict. Keep backups. After reclaiming space from duplicate private intermediates only, run room.shaders on committed candidate or move the check to an isolated sandbox (210 s expected/420 s limit). No paid jobs.
@@ -6039,6 +6047,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 18, 10:30 PM MT. MEASURED nine running, hand_preview_operator idle after B12219. Reports within 20 min. MT limits: table_builder_twentyone 10:57 PM fine; table_builder_twenty 11:24 PM Tripo clippers; shop_builder 11:26 PM last-stack recovery; wager_browser_tester 11:42 PM Help; talk_builder 11:44 PM early responses; whole_game_joiner 11:48 PM deck; men_builder 11:52 PM payment; shop_wire_builder 11:57 PM 18 uses; seat_input_tester Dec 19 12:02 AM stereo. No manager.
 
 - Dec 18, 10:19 PM MT. MEASURED nine running, hand_preview_operator idle after B12207. Heartbeats 20 min, limits MT: table_builder_twentyone 10:57 PM fine without B11951, table_builder_twenty 11:24 PM Tripo clippers, shop_builder 11:26 PM dropped cash, wager_browser_tester 11:42 PM desktop, talk_builder 11:44 PM Vince and reset, whole_game_joiner 11:48 PM dealer piles, men_builder 11:52 PM payment reserve, shop_wire_builder 11:57 PM use and return, seat_input_tester Dec 19 12:02 AM T8 exact gates and stereo. Max ten.
 
@@ -8481,6 +8491,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 18, 10:30 PM MT. Fetched and checked ff-only against origin/main 3d62f2b78f3ed1b8f807c8bffdce4a7a121cf79d and checked origin/lead/gameplay-096ef406 8867eb9855a1c25b480611c30cd473f7e3ca53d4. Status 852 journal and clock only to main. Gameplay changes are separate.
+
 - Dec 18, 10:19 PM MT. MEASURED origin/main 9c85c9841 and origin/lead/gameplay-096ef406 8867eb985. Status 851 journal and clock only to main; no public change.
 
 - Dec 18, 10:05 PM MT. Fetched origin/main 90810c0aa and origin/lead/gameplay-096ef406 131a9246d. Local integration d3e3091e0 on receiptT includes both game parents; not promoted. Status 850 journal and clock only on main.
@@ -9061,6 +9073,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 18, 2026. Status 852 delivered directly to Brandon, stamp 10:28:38.146 PM MT, gap 10m32.293s. Quiet notification held, include 845 through 852 and later entries in the first unsuppressed morning notice. Next window 10:38:38.146 to 10:58:38.146 PM MT. MEASURED again on a copy after compaction: 14 configured pictures, 15 hashes, 16 blobs match approved tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Clock 0/36 quality hours used, 18 reserved, no project or lowest score. Ledger 8d34d6f9 unchanged; 25407 of 25000, 407 over. No paid work.
 
 - Dec 18, 2026. Status 851 delivered, stamped 10:18:05.853 PM MT, gap 12m40.299s. Next window 10:28:05.853 to 10:48:05.853 PM MT. Quiet notice suppression confirmed; recap 845 to 851 and later held notices at the first status after 7 AM. Checked the copy only: 14 names, 15 hashes, all 16 blobs match 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Quality 0/36 h, 18 reserved; no project or lowest score. Ledger 8d34d6f9 unchanged, 25407 of 25000 (+407); no new paid calls. Direct to Brandon.
 
