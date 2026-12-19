@@ -25,6 +25,7 @@ import { readTheList } from "../src/sound/testing/listread";
 beforeAll(async () => { await readTheList(); });
 const men = ["Sal", "Vince", "Donnie"] as const;
 const arm = SLEEVE.upperArmM + SLEEVE.forearmM;
+const moveTicks = 28, settleTicks = 18;
 
 function atTurn() {
   const n = startNight({ preset: "night.later", seed: 1987, byHands: true, autoplay: false });
@@ -46,13 +47,13 @@ function atTurn() {
   let x = 0, y = -0.2;
   const move = (toX: number, toY: number) => {
     const [x0, y0] = [x, y];
-    for (let i = 1; i <= 28; i++) {
-      x = x0 + (toX - x0) * i / 28;
-      y = y0 + (toY - y0) * i / 28;
+    for (let i = 1; i <= moveTicks; i++) {
+      x = x0 + (toX - x0) * i / moveTicks;
+      y = y0 + (toY - y0) * i / moveTicks;
       mouse.push(w.tick, { type: "move", x, y });
       step(1);
     }
-    step(18);
+    step(settleTicks);
   };
   const point = (p: Vec3) => {
     const screen = mouse.screenOf(p);
@@ -274,24 +275,48 @@ describe("real cards at a man", () => {
     t.point([-0.25, tablePort.layout(w).feltY, 0.42]);
     for (let i = 0; i < 300 && !w.game.view!.seats.You.folded; i++) t.step(1);
     expect(w.game.view!.seats.You.folded).toBe(true);
-    // Seed 1987: the other players finish 3018 ticks after the fold. Start the
-    // mouse gesture late enough to overlap the gather, not a normal return.
-    t.step(2933);
+    // The approach can change when the fold occurs. Aim relative to the
+    // actual payout so that the throw, not a normal return, overlaps gather.
+    for (let i = 0; i < 4800 && !w.game.happenings.some(e => e.kind === "pot_pushed"); i++) t.step(1);
+    expect(w.game.happenings.filter(e => e.kind === "pot_pushed")).toHaveLength(1);
+    expect(w.game.pending).toMatchObject({ what: "end_hand" });
+    // The order may wait behind Sal's previous action. His previous
+    // busyUntil is not the end of the push.
+    for (let i = 0; i < 4800 && w.men.Sal.action !== "push the pot"; i++) t.step(1);
+    expect(w.men.Sal.action).toBe("push the pot");
+    expect(w.men.Sal.busyUntil).toBeGreaterThan(w.tick);
+    const due = w.game.nextStepTick;
+    if (due == null) throw new Error("No scheduled gather after the payout");
+    // Sal cannot gather before his hands are free. We observe the event
+    // one tick later. Allow 34 ticks for the windup and the start of flight.
+    const gather = Math.max(due, w.men.Sal.busyUntil ?? 0) + 1;
+    const aimAt = gather - moveTicks - settleTicks - 34;
+    expect(aimAt).toBeGreaterThanOrEqual(w.tick);
+    expect(aimAt - w.tick).toBeLessThan(4800);
+    t.step(aimAt - w.tick);
+    expect(w.game.view!.handNumber).toBe(1);
+    expect(w.things.cardThrows).toBeUndefined();
     t.key("Tab");
     t.mouse.push(w.tick, { type: "down" });
     t.face("Vince");
+    expect(w.game.pending?.what).toBe("end_hand");
+    expect(w.hands[t.mouse.active()].holds).toBe(FAN_ID);
     t.key("KeyT", true);
     t.up();
     const remaining = t.before.filter(id => id !== t.before[2]);
     for (let i = 0; i < 100 && !w.game.happenings.some(e => e.kind === "hand_ended"); i++) t.step(1);
     expect(w.game.happenings.some(e => e.kind === "hand_ended")).toBe(true);
     expect(w.things.cardThrows?.map(f => f.id).sort()).toEqual(remaining.sort());
+    expect(cardsOf(w.things).filter(c => remaining.includes(c.id) && c.where === "air" && !c.data.path && !c.heldBy)).toHaveLength(4);
     t.step(1);
     expect(w.things.cardThrows).toBeUndefined();
+    expect(cardsOf(w.things).every(c => !c.heldBy && c.data.spot === "deck")).toBe(true);
     t.waitFor("ante");
     expect(w.game.view!.handNumber).toBe(2);
     expect(t.hand()).toEqual([]);
     expect(cardsOf(w.things)).toHaveLength(52);
+    expect(new Set(cardsOf(w.things).map(c => c.id)).size).toBe(52);
+    expect(w.things.cardThrows).toBeUndefined();
   }, 90_000);
   it("at the draw, a toss trades nothing but a deliberate put-down exchanges one", () => {
     const t = atTurn();
