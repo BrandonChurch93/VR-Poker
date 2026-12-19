@@ -624,6 +624,12 @@ export const showsSystem: System = {
   init() {},
   step(world: World, inputs: Inputs, tick: number, ctx: Ctx) {
     const list = world.game.happenings;
+    // The table stepped before the game. Retire the dealer's outstanding draw on the
+    // exit tick itself, before the men or shop can see it. No event is consumed here:
+    // any payment, refund or farewell in the same batch keeps its usual timing.
+    if (world.things.waitingSwap && list.some(e => e.kind === "player_left" || e.kind === "night_ended")) {
+      world.things.waitingSwap = null;
+    }
     let k = 0;
     while (k < list.length && manPush(list[k]!)) k++;
     const topped = topUpThenPaid(list, k);
