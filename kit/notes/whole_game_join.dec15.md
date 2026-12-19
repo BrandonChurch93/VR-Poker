@@ -1358,3 +1358,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED on A1 (scratch): card.28 was the gathered deck's top card (no owner), not a man's; men's cards refused (mansOwn), deck/discards taken at deal, draw, showdown, after the loss; face side turnable to the head (cos 0.882).
 - STATED: focused rows + a scratch variant of src/hands/table-port.ts (spot deck/discards unavailable) running with controls; nothing committed but notes.
 - Keys test (ruling: own won keys pinch legal) tsc 0, Tests 3 passed (3). A real headset is UNKNOWN.
+
+- 9:50 PM B12196 (scratch on A1, nothing committed): deck/discards patch in the hands' table port (one predicate, 24-line diff) mailed as 2475 with rows and logs.
+  MEASURED unchanged A1: deck-hands Tests 4 failed | 1 passed (5) (deck/discards cards in his hand at deal, draw, showdown, gathered deck); with patch Tests 8 passed (8) incl. keys-hands 3.
+  MEASURED controls with patch: 31 passed (31); 1 failed | 64 passed (65) - hands.mouse-press count row 20 vs >20, bar not touched, base control pending, for the lead's ruling.
+  NOT MEASURED: full unit list, browser; headset UNKNOWN. Exact 096ef406 not reproduced (not an object here, no fetch).
