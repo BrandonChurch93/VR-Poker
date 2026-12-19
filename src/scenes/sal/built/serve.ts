@@ -18,7 +18,8 @@ import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
 import type { Quat, ShopServe, Thing, Vec3 } from "../../../core/world";
 import { BOUGHT, kindOf, type Kind } from "../../table/kinds";
 import { TABLE } from "../../table/layout";
-import { servePoseAt, serveStart, serveWayOf, type ServeWay } from "../../table/bought";
+import { orderChoice, servePalm, servePoseAt, serveStart, serveWayOf, type ServeWay } from "../../table/bought";
+import { landingQ } from "../../table/landing";
 import type { Body } from "../../../faces/body";
 
 export type ServeSide = "L" | "R";
@@ -189,6 +190,9 @@ export const thingOutwardDir = (
 };
 
 export interface ServeGrip {
+  /** A canonical solve must neither read nor seed the live pose memo. */
+  anchorOnly?: boolean;
+  overhead?: boolean;
   family: GripFamily;
   /** Held thing's `kind` key (e.g. `"glass"`, `"firecrackers"`, `"lighter"`). */
   thingKind: string;
@@ -238,6 +242,10 @@ const smoothstep01 = (t: number): number => {
 };
 
 export interface ServePlan {
+  /** Empty fingers approaching a known hold, not a live item. */
+  preparingHold?: boolean;
+  /** The released shop hand on its way home, not another user of this IK rig. */
+  emptyServeReturn?: boolean;
   phase: ShopServe["phase"];
   side: ServeSide;
   /** Desired world position for `sal_hold_{L|R}`. */
@@ -266,7 +274,7 @@ export interface ServePlan {
    * weight, and through the carry the hand keeps that hold's place against the thing. Without it (a serve) the
    * hold is solved on each tick as before.
    */
-  heldAs?: { target: Vec3; thingCenter: Vec3; thingQuat: Quat; leanRad: number };
+  heldAs?: { target: Vec3; thingCenter: Vec3; thingQuat: Quat; leanRad: number; palm?: Vec3 };
 }
 
 /** Finds the active served thing in `world.things.list` for `serve.uid`, if spawned. */
@@ -324,7 +332,7 @@ export const serveAfterOf = (things: readonly Thing[] | undefined, tick: number)
  * right hand (`"R"`) for landings at `rest.x < 0`. Before the thing is spawned (during
  * `taking_payment` and `reaching_under`), defaults to `"L"` (the primary `serveStart` side).
  */
-export const serveSideOf = (things: readonly Thing[] | undefined, serve: Readonly<ShopServe> | null | undefined): ServeSide => {
+export const serveSideOf = (things: readonly Thing[] | undefined, serve: Readonly<ShopServe> | null | undefined, next?: string): ServeSide => {
   const t = servedThingOf(things, serve);
   if (t && things) {
     const way = serveWayOf(things, t) ?? keptWayOf(things, t);
@@ -334,8 +342,32 @@ export const serveSideOf = (things: readonly Thing[] | undefined, serve: Readonl
       return way.rest[0] < 0 ? "R" : "L";
     }
     if (Number.isFinite(t.p[0]) && t.p[0] < 0) return "R";
+  } else if (things && serve && usesAnchor(serve.item) && serve.phase !== "taking_payment") {
+    const place = orderChoice(things, serve.item, next ? [next] : undefined)?.landing;
+    if (place?.on === "felt" && place.at[0] < 0) return "R";
   }
   return "L";
+};
+
+const usesAnchor = (kind: string) => kind === "whiskey_bottle" || kind === "flare";
+
+// Choose one landing frame for the predicted and the published pose. The
+// rod is gripped across its short axis, from above so no pad goes under felt.
+const landingGrip = (name: string, q: Quat, sgn: number, x: number, z: number): { palm: Vec3; offset: Vec3 } => {
+  if (name === "flare") {
+    const ax = 2 * q[1] * q[3], az = 1 - 2 * q[1] * q[1];
+    const sign = Math.abs(az) > 0.72 ? -Math.sign(az) : -sgn * Math.sign(ax);
+    const nx = ax * sign, nz = az * sign;
+    const along = Math.abs(nz) < 0.1 ? 0.0693 : 0.0103;
+    return { palm: [nx, 0, nz], offset: [0.0155 * nx - along * sgn * nz, 0.061, 0.0155 * nz + along * sgn * nx] };
+  }
+  const len = Math.hypot(x, z);
+  const bx = len > 1e-4 ? x / len + sgn * 0.65 : sgn * 0.8;
+  const bz = len > 1e-4 ? z / len - 0.25 : -0.6;
+  const n = Math.hypot(bx, bz);
+  const [nx, nz] = sgn * bx / n < 0.72 ? [sgn * 0.8, -0.6] : [bx / n, bz / n];
+  const radius = kindOf(name).size[0] / 2, fwd = radius * 0.25 - 0.016;
+  return { palm: [nx, 0, nz], offset: [nx * (radius + 0.022) - sgn * nz * fwd, 0, nz * (radius + 0.022) + sgn * nx * fwd] };
 };
 
 const lerp3 = (a: readonly [number, number, number], b: readonly [number, number, number], t: number): Vec3 => [
@@ -365,23 +397,49 @@ export const servePlanAt = (
   c: ShowcaseConfig,
   restShoulder: Record<ServeSide, Vec3>,
   palmReachM: number,
+  next?: string,
 ): ServePlan | null => {
   if (!serve || !Number.isFinite(tick)) return null;
   const phase = serve.phase;
   if (phase !== "taking_payment" && phase !== "reaching_under" && phase !== "sliding") return null;
   const clock = clockNumbers(c);
   const since = Number.isFinite(serve.since) ? serve.since : tick;
-  const side = serveSideOf(things, serve);
+  const side = serveSideOf(things, serve, next);
   const sgn = side === "L" ? 1 : -1;
 
   // Approximate start point over the rail on the active side.
   const row = BOUGHT[serve.item];
-  const defaultStart: Vec3 = row
+  let defaultStart: Vec3 = row
     ? (() => {
         const s = serveStart(kindOf(row.kind));
         return [Math.abs(s[0]) * sgn, s[1], s[2]];
       })()
     : [0.19 * sgn, TABLE.feltY + 0.14, -0.52];
+
+  // The table chooses the landing before spawn. Approach the exact MCP
+  // offset and the same endpoint grasp; the live way wins as soon as it exists.
+  let approach: Partial<ServePlan> | undefined;
+  if (usesAnchor(serve.item) && phase !== "taking_payment" && things && !servedThingOf(things, serve)) {
+    const place = orderChoice(things, serve.item, next ? [next] : undefined)?.landing;
+    if (place?.on === "felt") {
+      const kind = kindOf(serve.item), q = landingQ(place.yaw);
+      const down: Vec3 = [place.down[0], TABLE.feltY + kind.size[1] / 2, place.down[1]];
+      const at = servePalm(kind, sgn, place.down, place.yaw).at;
+      const { palm, offset: off } = landingGrip(serve.item, q, sgn, at[0] - down[0], at[2] - down[2]);
+      const offset = (p: Vec3): Vec3 => [p[0] + off[0], p[1] + off[1], p[2] + off[2]];
+      defaultStart = offset(defaultStart);
+      const target = offset(down), sh = restShoulder[side];
+      const dist = Math.hypot(target[0]-sh[0],target[1]-sh[1],target[2]-sh[2]);
+      const leanRad = Math.max(0.45,clamp((dist-(palmReachM-0.28))/0.14,0,1))*MAX_SERVE_LEAN_RAD;
+      const u = phase === "sliding" ? 1 : (tick-since) / Math.max(1,Math.round(c.shop.reachUnderSeconds*clock.tickHz));
+      const weight = smoothstep01((u-0.72)/0.17);
+      if (weight > 0) approach = {
+        preparingHold: true, heldAs: { target, thingCenter: down, thingQuat: q, palm, leanRad },
+        grip: { family: serveGripFamily(serve.item), thingKind: serve.item, thingShape: kind.shape, thingSize: kind.size,
+          thingCenter: down, thingQuat: q, palm, weight, overhead: serve.item === "flare" },
+      };
+    }
+  }
 
   if (phase === "taking_payment") {
     // Reach cleanly forward over the felt toward the payment area, clear of glass.Sal, rail, and cigar.
@@ -432,7 +490,8 @@ export const servePlanAt = (
       underTable = u < 0.9;
       leanDeg = 6;
     } else {
-      target = lerp3(pOut, defaultStart, smoothstep01((u - 0.94) / 0.06));
+      const across = clamp((u - 0.94) / 0.06, 0, 1);
+      target = lerp3(pOut, defaultStart, approach ? across : smoothstep01(across));
       leanDeg = 6;
     }
     return {
@@ -443,6 +502,7 @@ export const servePlanAt = (
       leanRad: (leanDeg * Math.PI) / 180,
       carrying: false,
       underTable,
+      ...approach,
     };
   }
 
@@ -483,7 +543,9 @@ export const servePlanAt = (
       const lz = dirZ + qw * tz + (qx * ty - qy * tx);
       return Math.abs(lx) * (sx * 0.5) + Math.abs(lz) * (sz * 0.5);
     };
+    const frame = usesAnchor(thing.kind) ? landingGrip(thing.kind, downPose.q, sgn, palm[0], palm[2]) : null;
     const outSideXZ = (() => {
+      if (frame) return [frame.palm[0], frame.palm[2]] as const;
       const px = palm[0];
       const pz = palm[2];
       const hLen = Math.hypot(px, pz);
@@ -560,6 +622,7 @@ export const servePlanAt = (
     })();
     const tangXZ: readonly [number, number] = [-sgn * outSideXZ[1], sgn * outSideXZ[0]];
     const holdOffsetFor = (quat: Quat): Vec3 => {
+      if (frame) return frame.offset;
       const [, sy] = thingKind.size;
       const hy = sy * 0.5;
       const rHalf = supportRadiusXZ(outSideXZ[0], outSideXZ[1], quat);
@@ -621,10 +684,21 @@ export const servePlanAt = (
       MAX_SERVE_LEAN_RAD,
       Math.max(0.45, clamp((distDown - (palmReachM - 0.28)) / 0.14, 0, 1)) * MAX_SERVE_LEAN_RAD,
     );
+    // The bottle has two accepted thumb curls a full thumb length apart.
+    // Keep the endpoint solution in the bottle's frame on either side of
+    // landing. Its palm normal is not the tangentially offset MCP target.
+    const anchor: ServePlan["heldAs"] = frame ? {
+      target: downPalm, thingCenter: downPose.p, thingQuat: downPose.q,
+      leanRad: downLeanRad, palm: [outSideXZ[0], 0, outSideXZ[1]],
+    } : undefined;
+    // The table publishes its path step on the next world tick. Only use
+    // that sample if it really is the live item, never a later pickup.
+    const prior = anchor && live && tick > way.fromTick ? servePoseAt(things, thing, tick - 1) : null;
+    const published = prior && prior.p.every((v,i) => v === thing.p[i]) && prior.q.every((v,i) => v === thing.q[i]) ? prior : null;
 
     // Carry sub-phase: hand holds the item cleanly with opposing thumb + finger pads.
     if (tick <= way.downTick) {
-      const pose = servePoseAt(things, thing, tick);
+      const pose = published ?? servePoseAt(things, thing, tick);
       const off = holdOffsetFor(pose.q);
       const target: Vec3 = [
         pose.p[0] + off[0],
@@ -646,7 +720,9 @@ export const servePlanAt = (
         leanRad,
         carrying: true,
         underTable: false,
+        heldAs: anchor,
         grip: {
+          overhead: thing.kind === "flare",
           family: gripFamily,
           thingKind: thing.kind,
           weight: 1,
@@ -673,10 +749,22 @@ export const servePlanAt = (
 
     const pushTicks = SERVE_PUSH_TICKS;
     const returnTicks = SERVE_RETURN_TICKS;
-    const poseNow = servePoseAt(things, thing, tick);
+    const poseNow = published ?? servePoseAt(things, thing, tick);
+    // Retract along the open side, following the rod until clear vertically.
+    const leave = (p: Vec3): Vec3 => {
+      if (!anchor) return p;
+      if (thing.kind === "flare") {
+        const u = clamp((dt - 1) / 6, 0, 1);
+        const up = 0.09 * (2 * u - u * u) * (1 - smoothstep01((dt - pushTicks) / 36));
+        const follow = 1 - smoothstep01(u);
+        return [p[0] + follow * (poseNow.p[0] + downOff[0] - p[0]), p[1] + up, p[2] + follow * (poseNow.p[2] + downOff[2] - p[2])];
+      }
+      const u = clamp((dt - 1) / 5, 0, 1) * (1 - smoothstep01((dt - pushTicks) / 36));
+      return [p[0] + sgn * 0.09 * u, p[1], p[2] - 0.02 * u];
+    };
     if (dt <= pushTicks) {
       const pv = smoothstep01(dt / pushTicks);
-      const target = lerp3(downPalm, pushEnd, pv);
+      const target = anchor && dt === 1 ? downPalm : leave(lerp3(downPalm, pushEnd, pv));
       return {
         phase,
         side,
@@ -685,7 +773,9 @@ export const servePlanAt = (
         leanRad: downLeanRad,
         carrying: true,
         underTable: false,
+        heldAs: anchor,
         grip: {
+          overhead: thing.kind === "flare",
           family: gripFamily,
           thingKind: thing.kind,
           weight: 1 - 0.15 * pv,
@@ -713,13 +803,16 @@ export const servePlanAt = (
     return {
       phase,
       side,
-      target: retTarget,
+      target: leave(retTarget),
+      emptyServeReturn: releaseW <= 1e-4,
+      heldAs: anchor,
       armWeight,
       leanRad: downLeanRad * (1 - easeRv),
       carrying: rv < 0.35,
       underTable: false,
       grip: releaseW > 1e-4
         ? {
+            overhead: thing.kind === "flare",
             family: gripFamily,
             thingKind: thing.kind,
             weight: releaseW,
@@ -793,6 +886,7 @@ export const servePlanAt = (
     phase,
     side,
     target: defaultStart,
+    ...approach,
     armWeight: 1 - smoothstep01(u),
     // B3114: the reach's last lean (it was 8 degrees for this one tick between the reach's 6 and the carry).
     leanRad: (REACH_END_LEAN_DEG * (1 - smoothstep01(u)) * Math.PI) / 180,
@@ -880,6 +974,7 @@ export const serveLeanAt = (
   c: ShowcaseConfig,
   shoulders: () => Record<ServeSide, Vec3>,
   palmReachM: number,
+  next?: string,
 ): ServeLean | null => {
   if (!Number.isFinite(tick)) return null;
   const serving = man.action === "serve";
@@ -897,7 +992,7 @@ export const serveLeanAt = (
   if (!(out > 0)) return null;
   const serve = live ?? serveAfterOf(things, tick);
   if (!serve) return null;
-  const plan = servePlanAt(serve, things, tick, c, shoulders(), palmReachM);
+  const plan = servePlanAt(serve, things, tick, c, shoulders(), palmReachM, next);
   if (!plan) return null;
   // B9557: his hand is free of the thing: in the reach, and in a slide once it has let the thing go over the
   // table. Only there does the arm ease at a seam; with the thing in his hand, or shoved under the table, the
@@ -1645,6 +1740,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
   const _basisX = new THREE.Vector3();
   const _basisY = new THREE.Vector3();
   const _basisZ = new THREE.Vector3();
+  const _approachQ = new THREE.Quaternion();
 
   /**
    * Aligns forearm axial roll AND sets `hand`'s exact world basis so:
@@ -1658,6 +1754,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     grip: Readonly<ServeGrip>,
     side: ServeSide,
     weight: number,
+    fromWorld?: THREE.Quaternion,
   ): void => {
     // Every caller comes from a refresh with no bone turned since (the wrist guard's stage, `solveTwoBone`,
     // this function or `applyGripFingers`, each of which ends on one): no refresh here.
@@ -1665,7 +1762,11 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     const gw = clamp(weight, 0, 1);
 
     // Build exact desired world-space hand orthonormal basis (_basisX, _basisY, _basisZ).
-    if (isTopBottomPinch(grip.thingKind)) {
+    if (grip.overhead) {
+      _basisZ.set(0, -1, 0);
+      _basisY.set(-grip.palm[0], 0, -grip.palm[2]).normalize();
+      _basisX.crossVectors(_basisY, _basisZ).normalize();
+    } else if (isTopBottomPinch(grip.thingKind)) {
       const px = grip.palm[0];
       const pz = grip.palm[2];
       const hLen = Math.hypot(px, pz);
@@ -1724,13 +1825,14 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     // 2. Set `hand` world quaternion cleanly to the desired basis (blended by `gw`), eliminating downward palm tilt.
     _rotMat.makeBasis(_basisX, _basisY, _basisZ);
     _dq.setFromRotationMatrix(_rotMat);
+    if (fromWorld) _dq.slerp(fromWorld, 1 - gw);
     if (hand.parent) {
       freshTurn(hand.parent, _pq);
       _wq.copy(_pq.invert()).multiply(_dq);
     } else {
       _wq.copy(_dq);
     }
-    if (gw >= 1 - 1e-4) {
+    if (fromWorld || gw >= 1 - 1e-4) {
       hand.quaternion.copy(_wq);
     } else {
       hand.quaternion.slerp(_wq, gw);
@@ -1860,7 +1962,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     // Pure-function memo lookup keyed by exact quantized hand pose in the thing's local frame.
     let memoKey: string | null = null;
     const handNode = arms[side].hand;
-    if (handNode) {
+    if (handNode && !grip.anchorOnly) {
       handNode.getWorldPosition(_memoPos);
       handNode.getWorldQuaternion(_memoQuat);
       _memoThingPos.set(grip.thingCenter[0], grip.thingCenter[1], grip.thingCenter[2]);
@@ -2222,7 +2324,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     root.getWorldQuaternion(_rootQ);
     // Each number whole, as JavaScript writes it: two plans share a hold only if they are the same to the last bit.
     const n = (v: number): string => String(v);
-    const key = [plan.side, g.thingKind, g.family, ...held.target.map(n), ...held.thingCenter.map(n), ...held.thingQuat.map(n), n(held.leanRad), ..._rootP.toArray().map(n), ..._rootQ.toArray().map(n)].join(",");
+    const key = [plan.side, g.thingKind, g.family, ...held.target.map(n), ...held.thingCenter.map(n), ...held.thingQuat.map(n), ...(held.palm ?? []).map(n), n(held.leanRad), ..._rootP.toArray().map(n), ..._rootQ.toArray().map(n)].join(",");
     const hit = keptHolds.get(key);
     if (hit) return hit;
     for (let i = 0; i < allBones.length; i++) {
@@ -2237,9 +2339,22 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
       o.scale.copy(b.s);
     }
     // The finger solve's own memo may hold poses of a serve earlier in the night; emptied, this solve reads none.
-    poseMemo.clear();
+    if (!held.palm) poseMemo.clear();
     applyLean(held.leanRad);
-    solveArm(
+    if (g.overhead) {
+      // Opposing pad curls for the horizontal 38 mm section. Capture only
+      // the endpoint; the ordinary kept-hold blend owns approach and exit.
+      const curls = { thumb: [0.3, 0.2, 0], index: [0.25, 1, 0.4], middle: [0.35, 0.85, 0.8],
+        ring: [0.45, 0.7, 0.6], little: [0.55, 0.25, 0.8] } as const;
+      for (const chain of arms[plan.side].chains) {
+        const [a, b, c] = curls[chain.name];
+        const opposition = chain.name === "thumb" ? (plan.side === "L" ? 0.3 : -0.3) : 0;
+        setPhalanxPose(chain, 0, a, opposition, opposition);
+        setPhalanxPose(chain, 1, b);
+        setPhalanxPose(chain, 2, c);
+      }
+      _tgt.set(...held.target);
+    } else solveArm(
       {
         phase: plan.phase,
         side: plan.side,
@@ -2250,9 +2365,10 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
         underTable: false,
         grip: {
           ...g,
+          anchorOnly: !!held.palm,
           thingCenter: held.thingCenter,
           thingQuat: held.thingQuat,
-          palm: [held.target[0] - held.thingCenter[0], held.target[1] - held.thingCenter[1], held.target[2] - held.thingCenter[2]],
+          palm: held.palm ?? [held.target[0] - held.thingCenter[0], held.target[1] - held.thingCenter[1], held.target[2] - held.thingCenter[2]],
           weight: 1,
         },
       },
@@ -2342,6 +2458,11 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
         const gd = Math.hypot(_tgt.x - SAL_GLASS_XZ[0], _tgt.z - SAL_GLASS_XZ[1]);
         if (gd < SAL_GLASS_CLEAR_R + 0.06 && _tgt.y < SAL_GLASS_TOP_Y + 0.08) {
           _tgt.y = SAL_GLASS_TOP_Y + 0.08;
+        } else if (plan.emptyServeReturn && _tgt.y < SAL_GLASS_TOP_Y + 0.08) {
+          // Rise over the outer 40 mm before entering the guard. Keep the full
+          // clearance inside it instead of jumping to it in a single step.
+          const lift = smoothstep01((SAL_GLASS_CLEAR_R + 0.10 - gd) / 0.04);
+          _tgt.y += (SAL_GLASS_TOP_Y + 0.08 - _tgt.y) * lift;
         }
       }
     }
@@ -2357,7 +2478,12 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
       arm.upper.getWorldPosition(_sh);
       const reachDist = _sh.distanceTo(_tgt);
       const protractFrac = smoothstep01(clamp((reachDist - 0.37) / 0.17, 0, 1));
-      const protractRad = protractFrac * ((27.5 * Math.PI) / 180) * w;
+      // A lengthwise overhead grip puts the wrist farther forward.
+      // Let the shoulder follow so the elbow can still bend at
+      // set-down, then take that extra reach off as the palm turns home.
+      const forward = plan.grip?.overhead ? Math.abs(plan.grip.palm[0]) : 0;
+      const advance = 6 * forward * smoothstep01((gw - 0.18) / 0.30);
+      const protractRad = protractFrac * (((27.5 + advance) * Math.PI) / 180) * w;
       if (protractRad > 1e-4) {
         const sgn = plan.side === "L" ? 1 : -1;
         _palmWant.set(0, 1, 0);
@@ -2381,7 +2507,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
       arm.hand.getWorldPosition(_wr);
       arm.hold.getWorldPosition(_ho);
       if (iter > 0 && _ho.distanceToSquared(_tgt) < 1e-8) break;
-      if (plan.carrying || gw > 1e-4) {
+      if (plan.carrying || (gw > 1e-4 && !plan.preparingHold)) {
         arm.fore.getWorldPosition(_el);
         _curVec.subVectors(_ho, _wr);
         _wantVec.subVectors(_tgt, _el);
@@ -2434,15 +2560,16 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
       // Stage 2 & 3: lock hand world basis (horizontal palm on vessels/wraps/pinches, palm-up on firecrackers)
       // AND lock `middle_1` onto `_tgt` simultaneously.
       if (plan.grip && plan.grip.weight > 1e-4) {
+        const from = plan.preparingHold ? freshTurn(aHand, _approachQ) : undefined;
         for (let iter = 0; iter < 6; iter++) {
-          alignForearmPalm(aFore, aHand, plan.grip, plan.side, plan.grip.weight);
+          alignForearmPalm(aFore, aHand, plan.grip, plan.side, plan.grip.weight, from);
           freshPlace(aHand, _wr);
           freshPlace(arm.hold, _ho);
           if (iter > 0 && _ho.distanceToSquared(_tgt) < 1e-8) break;
           _wTgt.copy(_tgt).sub(_ho).add(_wr);
           solveTwoBone(aUpper, aFore, aHand, _wTgt, plan.side, plan.underTable, sidePush);
         }
-        alignForearmPalm(aFore, aHand, plan.grip, plan.side, plan.grip.weight);
+        alignForearmPalm(aFore, aHand, plan.grip, plan.side, plan.grip.weight, from);
 
         // Stage 3b: check ALL skinned palm (`hand_L/R`) and `thumb_1` vertices plus MCP knuckles against the solid surface
         // (2 passes so palm/thenar/thumb-base skin clears completely).

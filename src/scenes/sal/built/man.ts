@@ -2479,8 +2479,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       const worldThings = (safeWorld as { things?: { list?: readonly Thing[] } }).things?.list;
       // B3114: the lean comes in from the start of his "serve", goes out under an action that cuts it, and goes on
       // after the shop has ended its serve until his hand is home (./serve.ts `serveLeanAt`): no step at a seam.
-      const liveServe = (safeWorld as { shop?: { serve?: ShopServe | null } }).shop?.serve ?? null;
-      const served = serveLeanAt(s, liveServe, worldThings, safeTick, c, () => serveRig.measureRestShoulders(), serveRig.palmReachM);
+      const shop = (safeWorld as { shop?: { serve?: ShopServe | null; orders?: readonly { item: string }[] } }).shop;
+      const served = serveLeanAt(s, shop?.serve, worldThings, safeTick, c, () => serveRig.measureRestShoulders(), serveRig.palmReachM, shop?.orders?.[0]?.item);
       let leanRad = 0;
       if (served && served.plan) {
         takeOffTracker.reset();
