@@ -1532,7 +1532,22 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
             const there = moneyOf(world.things, row.to).filter((t) => t.kind === "stack" && t.data.pile === place.pile && t.data.path !== true).length;
             to = [place.at[0], TABLE.feltY + kindOf("stack").size[1] * (there + 0.5), place.at[1]];
           }
+          // B12356 (A2). THE TAKE BEGUN ON THE TICK AN ACTION HE PLAYS WHOLE RUNS OUT (`rideSteps`: the dealer's call
+          // of the ante, 6 steps of the game's against the performance's 33, 40 or 34). This block comes before
+          // the one below that begins his rest and lets the performance's steps ride it, so a take on that very
+          // tick ends the performance at its step 6, his hand at the felt, and `before` said only the game's 24
+          // ticks: an action that ran out. A step later the same take cuts the ride, and `before` carries the
+          // performance's whole span (tests/talk.takecut.test.ts, its night: since 124, span 132). MEASURED
+          // (rough and film, night.first seed 1987, a fist on tick 13056 and a slap on tick 13456: "call the ante"
+          // 13744-13768, the take 13768-14068): his right wrist 129.2 mm in the take's second step. The span is
+          // written here as the ride writes it, and nothing else: no start, no draw, no tick of his moves.
+          const rides = s.action !== "idle" && ridesForTest.enabled && options.rideSteps ? options.rideSteps(s, k) : null;
+          const cutWhole =
+            rides !== null && Number.isFinite(rides) && s.actionSince + Math.floor(rides) * k > T
+              ? { action: s.action, since: s.actionSince, span: Math.floor(rides) * k }
+              : null;
           start(s, TAKE_ACTION, fineArgs(row.kind, row.n, top, to) as (string | number)[], T, world, ctx, k, FINE.ticks);
+          if (s.action === TAKE_ACTION && cutWhole !== null && s.before && s.before.action === cutWhole.action && s.before.since === cutWhole.since) s.before.span = cutWhole.span;
           if (s.action === TAKE_ACTION) {
             // WITH NO BODY DRAWN (a night stepped with no man built: the lead's B8329) the table has no steps of
             // his hand, and it moves money owed on a hand's touch alone. The take's steps are his state's own

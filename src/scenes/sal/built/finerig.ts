@@ -12,6 +12,14 @@ import { CASH_IN_STEPS_AFTER_CUT } from "./cashreach";
 import { FINE, TAKE_ACTION, fineAnglesOf, fineStepsOf, type FineStep } from "./fine";
 
 /**
+ * B12342. His actions that end with a hand out over the felt and not at its rest. MEASURED (rough, nights 1987,
+ * 26, 7, 9, a take begun on the very tick each ended, one step of his right wrist without the seam): "ante"
+ * 145.5 mm, "call" 136.8, "raise" 170.8, "gather the cards" 110.0. No other action is here: "call for the cards"
+ * ends at rest (48.3 mm).
+ */
+export const FINISHED_OUT: ReadonlySet<string> = new Set(["ante", "call", "raise", "gather the cards"]);
+
+/**
  * B9591. THE TAKE BEGUN ON AN ACTION CUT SHORT. The take's arm is whole on its second step (./fine.ts, `arm`),
  * and from its first step the rig lays his left wrist where the pose had it before his face, body and shoulders
  * were laid. Out of an idle that is a short way. Where the take cut an action his hands were far from both.
@@ -36,7 +44,7 @@ export const fineSeamOf = (
   const b = s.before;
   if (!b || b.action === "idle" || typeof b.span !== "number") return undefined;
   const end = b.since + b.span;
-  const stillOverPot = end === s.actionSince && (b.action === "ante" || b.action === "call" || b.action === "raise");
+  const stillOverPot = end === s.actionSince && FINISHED_OUT.has(b.action);
   if (!(end > s.actionSince || stillOverPot)) return undefined;
   const steps = Math.min(CASH_IN_STEPS_AFTER_CUT, fineStepsOf(ticks, k).touch - 1);
   return steps > 2 && j < steps ? j / steps : undefined;
