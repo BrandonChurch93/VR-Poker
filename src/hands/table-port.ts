@@ -597,6 +597,30 @@ export const realTablePort = (): TablePort => {
       }
       return returning;
     },
+    // B12083. MEASURED before it (scratch T7, night.first of seed 1987 by hands, hand 7, a live night): his last stack lay
+    // on the floor (tick 42174; the men bring it back from tick 42183), the call key was pressed on tick 42175 and was
+    // taken, and the stack went from the floor to the pot through the air alone, 1.6 m in 77 ticks; no man had it.
+    // A stack on the floor is not `busyThing` (that is the reader's, and a hand may still go for what lies there),
+    // so this is asked for a KEY's payment alone, and only of the money that payment would take: the table takes
+    // his loose stacks first, those that lie on it before any other (money.ts, pushToPot), and breaks a roll only
+    // when he has too few loose stacks, a roll that lies on the table before any other (money.ts, breakRoll).
+    keyPaymentAway: (world, stacks) => {
+      let loose = 0, lying = 0, rolls = 0, rollsLying = 0;
+      for (const t of world.things.list) {
+        if (t.owner !== "You" || !isMoney(t) || t.data.spot !== "pile" || isBrokenRoll(t)) continue;
+        const away = t.where === "floor" || t.where === "man";
+        if (t.kind === "stack") { loose++; if (!away) lying++; }
+        else { rolls++; if (!away) rollsLying++; }
+      }
+      if (lying < Math.min(stacks, loose)) return true;
+      const rollsNeeded = Math.ceil(Math.max(0, stacks - loose) / (config.game.rollValue / config.game.stackValue));
+      return rollsLying < Math.min(rollsNeeded, rolls);
+    },
+    // A throw is already read by the hands. Don't let Y commit it mid-flight,
+    // or stake keys that a man is tossing back, even after he lets go.
+    keyStakeAway: (world) =>
+      world.things.list.some((t) => t.kind === "keys" && !stakedKeys(world, t) && t.heldBy === null &&
+        (t.where === "floor" || t.where === "man" || t.where === "air")),
     // the table's own steps on a copy of its things (things.ts, stepFreeThings; queries.ts, release): nothing of the world is written
     // the table's own slide played backward: read first on a copy, straight and then round what stands between,
     // and asked of the table the way that ends nearer the place

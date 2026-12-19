@@ -131,6 +131,15 @@ export interface TablePort {
   playerThingsBusy(world: Readonly<World>, what: "money" | "cards" | "keys"): boolean;
   /** Only incoming dealer change and, optionally, its spent roll are moving. Absent means never defer a payment. */
   onlyDealerChangeMoving?(world: Readonly<World>): boolean;
+  /**
+   * A KEY PAYS FROM THE TABLE (the lead's B12083, Dec 18, 2026). True when a payment of `stacks` made by a desktop
+   * key would have to take money of the player's that is not on the table: it lies on the floor, or a man has it
+   * and is putting it back. Only what the payment needs: a stack on the floor that the payment leaves alone does
+   * not count. Money in his hand, in the air or still moving is `playerThingsBusy`, as before. Absent means never.
+   */
+  keyPaymentAway?(world: Readonly<World>, stacks: number): boolean;
+  /** Refuse the stake shortcut on unheld keys in flight, on the floor or in a man's custody. Absent means never. */
+  keyStakeAway?(world: Readonly<World>): boolean;
   solids(world: Readonly<World>): Solid[];
   /**
    * The furniture by the player's chair (Upright, above). Read only and the same on every tick: one list, made

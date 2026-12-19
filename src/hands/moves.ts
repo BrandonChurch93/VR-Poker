@@ -266,8 +266,12 @@ export const movesSystem = (port: TablePort): System => {
               r.afterChange = resume ?? { press, stacks: move.stacks, call, bank };
             break;
           }
+          // A key pays from the table: not while the money it would take lies on the floor or a man is
+          // putting it back (port.ts, keyPaymentAway; B12083). The key is not kept: he presses again.
+          if (port.keyPaymentAway?.(world, move.stacks)) break;
           if (resume) r.shortcutPaymentTick = tick;
         }
+        if (move.do === "stake_keys" && port.keyStakeAway?.(world)) break;
         if (move.do === "show") {
           r.showGiven = true;
           r.shortcutShowTick = tick;
