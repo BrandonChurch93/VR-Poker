@@ -28,6 +28,7 @@ import { lineSecondsFrom, lineTimingFrom, readManifest, type LineTiming, type Ma
 import { checkBands, createPlayer, type Player } from "./player";
 import { createSoundSystem } from "./system";
 import { SOUND_IS_SHIPPED } from "./tuning";
+import { soundVisibility } from "./visibility";
 import { pageWants, type LinesSetOff, type SoundsWanted } from "./wants";
 
 export { sounding, isSounding, quiet, resound, useBook, forceOfSpeed, gainOfForce, unknownSoundIds, type Sounding } from "./log";
@@ -77,6 +78,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
   let start: SoundStart | null = null;
   let preparing: Promise<SoundStart> | null = null;
   let sat = false;
+  const visibility = soundVisibility(() => (sat && player && !pageShutDown() ? audio : null));
   let list: Manifest | null = null;
   let listing: Promise<Manifest | null> | null = null;
   let extraLineReady: ((lineId: string) => boolean) | null = null;
@@ -217,9 +219,11 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
       if (mustFail(start)) return false;
       sat = true;
       loader?.begin();
-      if (player) void player.resume();
+      if (player) visibility.start(player.resume());
       return true;
     },
+    /** Live desktop only. False on refusal; a visible user gesture may retry. */
+    visibility: visibility.visibility,
     /** Starts fetching queued voice/sfx clips when `prepare({ deferLoad: true })` deferred them until after frame 0. */
     beginLoading(): void {
       loader?.begin();
@@ -227,6 +231,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     /** The night ended or the player left: silent again. */
     standUp() {
       sat = false;
+      visibility.leave();
       player?.standUp();
     },
     /** Resolves when the button's share of the files is loaded (kit/02-SUBJECT.md, Progressive loading). */

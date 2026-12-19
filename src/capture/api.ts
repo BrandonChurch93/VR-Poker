@@ -16,6 +16,7 @@ import { buildPhase0Scene, type AssetSet, type Phase0Scene } from "../scenes/pha
 import { Phase0Sim, makeTake } from "../scenes/phase0/sim";
 import { scriptedSource, cleanScript, type ScriptRow } from "../core/inputs";
 import { browserStore } from "../core/storage";
+import { onPageShutdown } from "../core/packs";
 import { stillInputs, type InputSource, type Inputs, type Mode, type World, type WristsAt } from "../core/world";
 import { headsetSource, type HeadsetSource } from "../core/headset";
 import { useHeadsetGrade } from "../core/headsetgrade";
@@ -541,6 +542,16 @@ export const createStage = (o: StageOptions) => {
   let ready: Promise<boolean> = (o.beforeBuild ? o.beforeBuild() : Promise.resolve()).then(useNeeded).then(() => {
     if (o.mode !== "capture") {
       let before: number | null = null;
+      // A hidden tab may receive no more frames until it is shown again. Drop
+      // its time origin on the event itself as well as on any background frame.
+      const desktopSeat = () => liveLike && seated && !headset;
+      if (liveLike) {
+        const reset = () => {
+          if (desktopSeat()) before = null;
+        };
+        document.addEventListener("visibilitychange", reset);
+        onPageShutdown(() => document.removeEventListener("visibilitychange", reset));
+      }
       // Non-blocking WebGL2 fence bounding live non-XR frames to at most 1 in flight (B2523 (3), B2806):
       // gated by drawn frame time (on above 50 ms mean over last 8 drawn frames, off below 33 ms) so
       // a player whose frames come on time makes 0 fenceSync calls, while slow/unthrottled software
@@ -552,6 +563,10 @@ export const createStage = (o: StageOptions) => {
       // from the session's own frames (with the session's frame) while a session runs.
       const loop = (ms: number, xrFrame?: unknown) => {
         if (firstDrawFailed) return;
+        if (desktopSeat() && document.hidden) {
+          before = null;
+          return;
+        }
         // M45: while the WebGL context is lost the night holds. No tick is stepped, nothing is drawn, and the
         // frame is not handed to the session; the time that passes is not caught up at the restore.
         if (contextHold.lost() || compiling) {

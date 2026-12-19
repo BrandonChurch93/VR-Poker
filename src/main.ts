@@ -34,6 +34,7 @@ import { LINE } from "./talk/data";
 import { mouseKeys, mouseTakesKey } from "./hands/sources/mouse";
 import { mountPage, noteFrame, showFailedStart, showGameFrame, showNoSound, showNoWebgl } from "./ui";
 import { waitForSeat } from "./ui/page/seat-ready";
+import { watchSeatVisibility } from "./ui/page/seat-visibility";
 import { faceViewerLoader, mountFace, readFaceAsk } from "./ui/faceview";
 import { prefetchGlbs } from "./core/prefetch";
 import { onPageShutdown, pageShutDown, prefetchDeferredPacks } from "./core/packs";
@@ -103,6 +104,13 @@ const sessionEnded: (() => void)[] = [];
 const canvas = document.getElementById("view") as HTMLCanvasElement;
 type Api = ReturnType<typeof createStage>;
 let shown = false;
+let unwatchSeat: (() => void) | undefined;
+const leaveSound = () => {
+  unwatchSeat?.();
+  unwatchSeat = undefined;
+  sound.standUp();
+};
+if (livePage) onPageShutdown(leaveSound);
 
 /** Makes the stage and the frame interface. The sound's start has answered before this is called. */
 const makeStage = (): Api => {
@@ -127,12 +135,13 @@ const makeStage = (): Api => {
     ...(disableTrial ? { checkShaderErrors: true, compileAhead: false, syncLiveFrames: true } : {}),
     onHeadsetEnd: () => {
       shortcuts.clear();
-      sound.standUp();
+      leaveSound();
       // The page is told (Page.onSessionEnd): it shows "Sit down" again.
       for (const told of sessionEnded) told();
     },
     onFirstDrawFailed: (error) => {
       if (pageShutDown()) return;
+      leaveSound();
       opening?.abort(error);
       showFailedStart();
       if (noteBox) noteBox.textContent = copy.page.failedStart;
@@ -440,7 +449,6 @@ const page: Page = {
     const requestedSession = options?.headset ? reserveHeadset(() => navigator.xr) : null;
     const unsubscribe = onPageShutdown(() => {
       requestedSession?.release();
-      sound.standUp();
     });
     try {
       const api = await started;
@@ -474,11 +482,19 @@ const page: Page = {
       }
       checkSeat();
       api.sit();
+      unwatchSeat?.();
+      if (livePage) unwatchSeat = watchSeatVisibility(
+        () => !pageShutDown() && api.seated() && !api.headset.state().on,
+        sound.visibility,
+      );
       const w = api.state() as World;
       world = w; // Accept input at the seated boundary, even before the first onDrawn.
       // When resuming a farewell, talk.memory already counts this night.
       const nightNumber = w.game.view?.nightNumber ?? (w.talk?.memory.nightsPlayed ?? 0) + 1;
       return { seed: w.seed, nightNumber, sessionRefused: refused };
+    } catch (error) {
+      leaveSound();
+      throw error;
     } finally {
       unsubscribe();
       requestedSession?.release();
@@ -489,7 +505,7 @@ const page: Page = {
   },
   standUp() {
     shortcuts.clear();
-    sound.standUp();
+    leaveSound();
     void started.then(
       (api) => {
         api.stand();
