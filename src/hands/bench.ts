@@ -58,7 +58,7 @@ export const thumbFromSeat = (world: Readonly<World>, side: HandSide, table: Fak
   const grip = m.wrapped === true || !isWrapped(shape) ? gripFor(side, shape) : genericGripFor(side, shape);
   const tip = thumbChain(side, hand.curl[0], m.around ?? 0)[3];
   // (the generic fist's seat is on the thing's own outline at the turn it is held at: grips.ts, fistOn)
-  const seat = grip.core === undefined && grip.name === "fist" && isFistOutlined(shape) ? fistOn(side, shape, m.thingInHand.q).thumbSeat : heldAs(grip, hand.wrist.q).thumbSeat;
+  const seat = grip.core === undefined && grip.name === "fist" && !grip.upright && isFistOutlined(shape) ? fistOn(side, shape, m.thingInHand.q).thumbSeat : heldAs(grip, hand.wrist.q).thumbSeat;
   return Math.max(0, dist(tip, seat) - HAND.tipRadius);
 };
 const balls = (world: Readonly<World>, side: HandSide): { c: Vec3; r: number }[] => {

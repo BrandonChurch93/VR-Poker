@@ -7,6 +7,7 @@
 import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, Quat, System, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
 import { eggDepth } from "./egg";
+import { onExtinguisher } from "./grips";
 import { glassArms, type GlassArms } from "./glass-arms";
 import { glassPush, outlineOf, outlinesMeet, stackLift, type GlassClearance, type StackClearance } from "./felt-outline";
 import { READ_CARD_HOLDS, aimedTurn, closeOnReadCard, bodyTurnInto, chainGripFor, closeLimits, closeLimitsHeld, facesOut, fistOn, flatMidY, isAimed, flatTurnInto, genericGripFor, gripFor, heldAs, isFistOutlined, isFlatCore, isPadded, isPinchOutlined, isWrapped, LEVEL_WAY, levelWayOf, onLevelWay, turnInto, wrapAxis, type Grip } from "./grips";
@@ -808,8 +809,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       // (a thing in the generic fist keeps the turn it was taken at: its place under the hand and the curls are that turn's: grips.ts, fistOn)
       const fist = grip.core === undefined && grip.name === "fist" && isFistOutlined(heldShape);
       // Set the lens or nozzle outward once relative to the fist. A tracked wrist remains free to turn it away.
-      const aimedQ = fist && facesOut(heldShape) ? aimedTurn(from.q) : null;
-      const as = aimedQ ? fistOf(side, heldShape, aimedQ) : fist ? fistOf(side, heldShape, from.q) : heldAs(grip, nextReal.q);
+      const lever = heldShape.kind === "extinguisher";
+      const aimedQ = lever ? grip.thingInHand.q : fist && facesOut(heldShape) ? aimedTurn(from.q) : null;
+      const as = lever ? grip : aimedQ ? fistOf(side, heldShape, aimedQ) : fist ? fistOf(side, heldShape, from.q) : heldAs(grip, nextReal.q);
       // a flat thing turns into the grip; a thing in a whole-hand core grip turns its axis across the palm, and no further
       // (a small thing between the two pads turns into its grip by the shortest way its shape allows: grips.ts, turnInto)
       const pads = isPadded(heldShape) && grip.padsAt !== undefined;
@@ -877,6 +879,8 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       // (by the stroke in reverse the thing is in its place in the stroke's ticks; the fingers close on it as on any other)
       const kThing = m.byStroke === true ? smooth(clamp01((tick + 1 - m.grabbedAt) / STROKE_BACK.ticks)) : kPads;
       let placed = lerp3(from.p, placeAs, m.stackPickup ? kThing * levelTurnShare : kThing);
+      // Leave room for the off-centre lever to turn beneath the open hand.
+      if (lever) placed[1] -= .10*kThing*(1-kThing);
       if (readCard) {
         const b = st.gripBlend;
         const up = rot(as.thingInHand.q, [0, 1, 0]);
@@ -893,7 +897,12 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const lyingAs = onWay && (m.stackPickup || turnAs !== turn || heldShape.kind === "print") ? closeLimitsHeld(side, m.thingInHand, heldShape, 0) : null;
       const want = onWay ? (lyingAs ? (onWay.curl.map((c, i) => Math.min(c, Math.max(lyingAs[i]!, 0))) as FiveFingers) : onWay.curl) : as.curl;
       const limit = st.gripBlend < 1 ? (readCard ? closeOnReadCard(side, m.thingInHand, heldShape, want) : byOutline ? closeLimitsHeld(side, m.thingInHand, heldShape, m.around) : closeLimits(side, m.thingInHand.p, heldShape)) : want;
-      st.curl = shown.map((c, i) => tidy(Math.min(lerp(Math.min(c, want[i]), want[i], k), Math.max(limit[i], 0)))) as FiveFingers;
+      if (lever) {
+        // The input owns the stroke. Keep the other pads planted and keep
+        // the hand's pinch at zero: a pinch would pull both off the lever.
+        const stroke = clamp01((inPinch-T.releasePinch)/(T.grabPinch-T.releasePinch));
+        st.curl = onExtinguisher(side,m.thingInHand,want,k,stroke).map(tidy) as FiveFingers;
+      } else st.curl = shown.map((c, i) => tidy(Math.min(lerp(Math.min(c, want[i]), want[i], k), Math.max(limit[i], 0)))) as FiveFingers;
       if (m.byStroke === true && m.curlFrom && tick + 1 - m.grabbedAt <= STROKE_BACK.ticks) {
         const there = byOutline ? closeLimitsHeld(side, as.thingInHand, heldShape, m.around) : closeLimits(side, as.thingInHand.p, heldShape);
         strokeTo = { curl: as.curl.map((c, i) => Math.min(c, Math.max(there[i], 0))) as FiveFingers, thingInHand: as.thingInHand };

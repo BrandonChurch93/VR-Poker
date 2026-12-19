@@ -437,6 +437,13 @@ const READ_CARD_SKIN_M = 0.002;
 const READ_CARD_STEPS = 24;
 /** How deep, metres, the hand's skin is in a held thing where it is in the hand now (0 or less: clear): the fingers' whole length for an authored grip, the fingertips for a generic one. */
 export const depthInHeld = (side: HandSide, curl: FiveFingers, held: Pose, shape: Pick<ThingShape, "kind" | "radius" | "halfHeight" | "flat" | "boxHalf" | "flatHalf">, wrapped = true, around = 1): number => {
+  if (shape.kind === "extinguisher") {
+    const back = qConj(held.q);
+    let deepest = -Infinity;
+    for (let f = 0; f < 5; f++) for (const s of skinPoints(side, f, curl[f]!, 0))
+      deepest = Math.max(deepest, s.skin - extinguisherGap(rot(back, sub(s.at, held.p))));
+    return deepest;
+  }
   if (flatCoreHolds(side, shape)) return Math.max(...curl.map((c, f) => fingerDepthInFlat(side, f, c, held, shape)));
   if (wrapped && isWrapped(shape)) return Math.max(...curl.map((c, f) => fingerDepthInRound(side, f, c, held, shape.radius, shape.halfHeight, around)));
   if (isPadded(shape)) return Math.max(...curl.map((c, f) => fingerDepthInPadded(side, f, c, held, shape)));
@@ -626,6 +633,81 @@ export const fistOn = (side: HandSide, shape: BodyShape, q: Quat): { thingInHand
 /** The kinds whose nozzle the fist turns away from the forearm. */
 export const AIMED_KINDS: readonly string[] = ["hairspray", "extinguisher"];
 export const isAimed = (shape: Pick<ThingShape, "kind">): boolean => AIMED_KINDS.includes(shape.kind);
+// The room model (buildExtinguisher(true)), centred and scaled by its height.
+// The 130 mm table round contains hose and lever; it is not the grip surface.
+const tankScale = 0.043736472 / 0.0158;
+const tankOrigin: Vec3 = [-0.001524687, -0.19, -0.00124566];
+const handle = (x:number,y:number,angle:number,length:number) => ({
+  p: add(tankOrigin, scale([x,y,0], tankScale)), back:qAxis([0,0,1],-angle),
+  half: scale([length/2,.0025,.004],tankScale),
+});
+const upperLever = handle(.0099,.132,.22,.026);
+const lowerLever = handle(.0079,.123,-.08,.022);
+// Distance to the rim of the 14-sided brass neck as the open hand descends.
+// Project into the nearest facet; at its corners the edge also limits travel.
+const neckGap = (x:number,y:number,z:number): number => {
+  const a = Math.PI/14;
+  const angle = Math.atan2(x,z);
+  const local = angle - (2*Math.floor(angle/(2*a))+1)*a;
+  const radius = Math.hypot(x,z);
+  const radial = radius*Math.cos(local), across = radius*Math.abs(Math.sin(local));
+  const c = Math.cos(a), s = Math.sin(a);
+  // Distance to the tapered flank, or to either cap.
+  const gap = (u:number) => {
+    const r = .009-.002*u;
+    return Math.hypot(Math.max(0,radial-r*c), Math.max(0,across-r*s), y-(.113+.018*u));
+  };
+  const h = clamp01((y-.113)/.018);
+  const flank = clamp01(((y-.113)*.018+(.009*c-radial)*.002*c)/(.018**2+(.002*c)**2));
+  const edge = clamp01(((y-.113)*.018+(.009-radial*c-across*s)*.002)/(.018**2+.002**2));
+  return Math.min(gap(h),gap(flank),gap(edge));
+};
+const extinguisherGap = (v: Vec3): number => {
+  const [x,y,z] = scale(sub(v,tankOrigin),1/tankScale);
+  // Conservative envelopes for the barrel, dome, neck, hose and horn.
+  const body = Math.min(
+    Math.hypot(x,z,Math.max(0,y-.1032))-.0158,
+    neckGap(x,y,z),
+    outsideRound(rot(qAxis([0,0,1],-.1),[x+.0155,y-.092,z-.0095]),.004,.0275),
+    outsideRound(rot(qAxis([0,0,1],-.08),[x+.0145,y-.058,z-.0092]),.0075,.012),
+  ) * tankScale;
+  return Math.min(body, outsideBox(rot(upperLever.back,sub(v,upperLever.p)),...upperLever.half),
+    outsideBox(rot(lowerLever.back,sub(v,lowerLever.p)),...lowerLever.half));
+};
+// Pinch across the two faces of the black lever with thumb and middle;
+// the index has its own stroke. The lever is offset to +X on BOTH hands.
+export const extinguisherStroke = .115;
+// The lever sweeps under a different finger at each pickup yaw. Back off
+// only the finger it would intersect until its full length is clear.
+export const onExtinguisher = (side:HandSide, pose:Pose, curl:FiveFingers, blend:number, press:number): FiveFingers => {
+  const inv = qConj(pose.q);
+  return curl.map((value,f) => {
+    const want = blend*(value + (f===1 ? press*extinguisherStroke : 0));
+    if (blend===1) return want;
+    for (let step=64; step>0; step--) {
+      const c = want*step/64;
+      if (skinPoints(side,f,c,0).every(s => extinguisherGap(rot(inv,sub(s.at,pose.p))) >= s.skin)) return c;
+    }
+    return 0;
+  }) as FiveFingers;
+};
+function extinguisherGrip(side: HandSide): Grip {
+  const right = side === "right";
+  const thingInHand: Pose = right ? {
+    p:[.00762051,-.23678798,-.07764036],q:[.04467201,.99556767,-.01624121,-.081152],
+  } : {
+    p:[.02706284,-.23378147,-.05619662],q:[.04944459,.97533715,-.02447141,.21371436],
+  };
+  const curl: FiveFingers = right ? [.54454654,.56269639,.54793061,.47998086,.4]
+    : [.55000334,.6211819,.54323478,.4202034,.4];
+  curl[1] -= extinguisherStroke;
+  const tip = thumbChain(side,curl[0])[3]!;
+  const local = rot(qConj(thingInHand.q),sub(tip,thingInHand.p));
+  const d = rot(upperLever.back,sub(local,upperLever.p));
+  const seat = d.map((x,i)=>Math.max(-upperLever.half[i]!,Math.min(x,upperLever.half[i]!))) as Vec3;
+  const thumbSeat = add(thingInHand.p,rot(thingInHand.q,add(upperLever.p,rot(qConj(upperLever.back),seat))));
+  return {name:"fist",twoStage:false,thingInHand,curl,pinch:0,reach:"over",upright:true,thumbSeat};
+}
 /** Lens and nozzles face out of the fist. Only the nozzles require the spray-specific trigger and clearance. */
 export const facesOut = (shape: Pick<ThingShape, "kind">): boolean => shape.kind === "camera" || isAimed(shape);
 /**
@@ -1669,6 +1751,7 @@ export const genericGripFor = (side: HandSide, shape: ThingShape): Grip => {
   return made;
 };
 const genericGripMade = (side: HandSide, shape: ThingShape, name: GripName): Grip => {
+  if (shape.kind === "extinguisher") return extinguisherGrip(side);
   if (name === "pinch") {
     const t = THUMB_SIDE(side);
     const body = gripBody(shape);

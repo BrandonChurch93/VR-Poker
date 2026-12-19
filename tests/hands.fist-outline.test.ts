@@ -24,6 +24,7 @@ import { HAND, shownCurls, thumbChain } from "../src/hands/skeleton";
 import { moreOf } from "../src/hands/system";
 import { tablePort } from "../src/hands/table-port";
 import { KINDS, plainRadius, type Kind } from "../src/scenes/table/kinds";
+import { extinguisherSkin } from "./helpers/extinguisher-skin";
 
 const checks = config.hands.checks;
 const BLEND_TICKS = Math.round(checks.blendInSeconds * config.clock.tickHz);
@@ -107,6 +108,7 @@ describe("the generic fist on the hands' bench: taken, looked at, held a second 
   for (const kind of FIST)
     it(`${kind}: at every tick it is held, each hand, the whole skin of the fingers is out of its own outline to 0.1 mm; the thumb's pad is within hands.checks.thumbSeatMm of it; the grip is in within the blend's ticks; it is laid where it was aimed`, () => {
       const k = KINDS[kind]!;
+      const tank = kind === "extinguisher" ? extinguisherSkin(false) : null;
       for (const side of SIDES) {
         const bench = handsBench({ seed: 11 });
         const sign = side === "right" ? 1 : -1;
@@ -133,13 +135,22 @@ describe("the generic fist on the hands' bench: taken, looked at, held a second 
           seen.names.add(`${h.grip}${gripFor(side, bench.table.port.shape(w, h.holds)!).core ?? ""}`);
           if (seen.grabbedAt < 0) seen.grabbedAt = w.tick;
           if (h.gripBlend < 1) seen.blendTicks = w.tick - seen.grabbedAt + 1;
-          const mine = skinIn(k, side, shownCurls(h.pinch, h.curl), m.thingInHand.p, m.thingInHand.q);
+          const curls = shownCurls(h.pinch, h.curl);
+          const contact = tank?.(side,curls,m.thingInHand);
+          const mine = contact ? {deep:contact.deepest, finger:contact.pads.findIndex(p=>-p.gap===contact.deepest)}
+            : skinIn(k, side, curls, m.thingInHand.p, m.thingInHand.q);
           if (mine.deep > seen.deepest) (seen.deepest = mine.deep), (seen.finger = mine.finger);
           const engine = skinDepth(w, side, bench.table);
           seen.engine = Math.max(seen.engine, engine);
           seen.apart = Math.max(seen.apart, Math.abs(engine - mine.deep));
           if (h.gripBlend >= 1) {
-            seen.thumb = Math.max(seen.thumb, thumbOff(k, side, h.curl[0], m.thingInHand.p, m.thingInHand.q));
+            // Measure the tip itself, not the closest point along the thumb.
+            seen.thumb = Math.max(seen.thumb, contact ? contact.pads[0]!.tipGap : thumbOff(k, side, h.curl[0], m.thingInHand.p, m.thingInHand.q));
+            if (contact) {
+              const thumb = contact.pads[0]!, finger = contact.pads[2]!;
+              expect(Math.max(thumb.lever,finger.lever)).toBeLessThanOrEqual(.001);
+              expect(thumb.n.dot(finger.n)).toBeLessThan(-.5);
+            }
             seen.seat = Math.max(seen.seat, thumbFromSeat(w, side, bench.table) ?? 0);
           }
         }
@@ -203,11 +214,22 @@ describe("the generic fist at the turn a thing is taken at", () => {
     for (const kind of FIST)
       for (const side of SIDES) {
         const grip = genericGripFor(side, shapeOf(kind));
-        const on = fistOn(side, shapeOf(kind), qAxis([1, 0, 0], -0.15));
+        const on = kind === "extinguisher" ? gripFor(side,shapeOf(kind)) : fistOn(side, shapeOf(kind), qAxis([1, 0, 0], -0.15));
         expect(grip.core).toBeUndefined();
         expect(grip.name).toBe("fist");
         expect(grip.thingInHand.p).toEqual(on.thingInHand.p);
         expect(grip.curl).toEqual(on.curl);
+        if (kind === "extinguisher") {
+          // This grip targets the lever, not the top of the enclosing round.
+          // Keep the same bounds and the generic round's 192 turn checks.
+          expect(shapeOf(kind).radius).toBe(.065);
+          expect(shapeOf(kind).halfHeight).toBe(.19);
+          const contact = extinguisherSkin(false)(side,grip.curl,grip.thingInHand);
+          expect(contact.deepest).toBeLessThanOrEqual(.0001);
+          expect(Math.max(contact.pads[0]!.lever,contact.pads[2]!.lever)).toBeLessThanOrEqual(.001);
+          expect(contact.pads[0]!.n.dot(contact.pads[2]!.n)).toBeLessThan(-.5);
+          expect(contact.pads[1]!.lever).toBeGreaterThan(.004);
+        }
       }
   });
 });
