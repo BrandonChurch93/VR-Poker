@@ -133,7 +133,7 @@ interface Hand extends HandPose {
   /** Ticks since a line gave the hand to the carry (CARRY_EASE_TICKS, below). */
   carried: number;
   /** The last stroke (ruling B1319, 2 c): the wrist's step each tick, and the ticks left with the thing in the hand. */
-  stroke: { step: Vec3; left: number; thrown?: boolean; offering?: boolean } | null;
+  stroke: { step: Vec3; left: number; thrown?: boolean; keys?: boolean } | null;
   /** The pointer's place when the button came up over a place past the bound: the thing is sent there by the stroke. */
   sendTo: Vec3 | null;
   /** The place [x, z] the hand names for the thing it let go by the stroke THIS tick, on a table that takes a place (the lead's B1908, 2); null on every other tick. */
@@ -1832,7 +1832,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // Roll the fingers thumb-up in transit so the palm doesn't hide the
     // ring. Pivot at the raised keys, not the lower pickup point: a turn
     // must not carry them farther over the line. Take and lay level.
-    if (offeredKeys(world, shape) && !onFelt && !over && h.sendTo == null && turn === "down" && h.tookAt) {
+    if (shape.kind === "keys" && !onFelt && !over && h.sendTo == null && turn === "down" && h.tookAt) {
       const travel = Math.hypot(at[0] - h.tookAt[0], at[2] - h.tookAt[2]);
       const share = clamp01((travel - shape.radius) / (2 * shape.radius));
       if (share > 0) {
@@ -1914,8 +1914,6 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   // The ordinary desktop shoulder does not lean. Use only the reach
   // it actually has, including on the four steps of a released wager.
   const strokeReach = () => BOUND.on ? BOUND_FULL_M : BOUND.reachM;
-  const offeredKeys = (world: Readonly<World>, shape: ThingShape | null) =>
-    shape?.kind === "keys" && world.game.view?.stage === "keys_offer";
   const onArm = (side: HandSide, p: Vec3, fullM = ARM_FULL_M): Vec3 => {
     const S = shoulderNow(side, c);
     if (dist(p, S) <= fullM - 5e-7) return p;
@@ -3250,11 +3248,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
    * system.ts writes it into the hands' slice). A table that does not say so: as before.
    */
   const takesPlace = (): boolean => port.letGoTakesPlace === true;
-  /** The keys offer uses a stroke on either shoulder setting. */
+  // The ring moves the same way before and during Sal's offer. An offer opening
+  // under an existing grip must not change its reach, throw or settling time.
+  // Only the move reader decides whether a release is a wager.
   const strokes = (world: Readonly<World>, h: Hand): ThingShape | null => {
-    if (!HOVER.onArm || (!BOUND.on && world.game.view?.stage !== "keys_offer") || (!port.restOf && !takesPlace()) || h.mode !== "carry" || h.inspect) return null;
+    if (!HOVER.onArm || (!port.restOf && !takesPlace()) || h.mode !== "carry" || h.inspect) return null;
     const shape = held(world, h);
-    if (!BOUND.on && !offeredKeys(world, shape)) return null;
+    if (!BOUND.on && shape?.kind !== "keys") return null;
     return shape && goesByStroke(shape) && (TURNS[h.turn] === "down" || TURNS[h.turn] === "up") ? shape : null;
   };
   /** How far along the flat line `u` from `p` the bound lies, metres (0 at it or past it). */
@@ -3446,7 +3446,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     h.curl = CURLS.open;
     // A throw or a keys wager already has its velocity. Following the
     // parked pointer with the empty hand would stretch it past the arm.
-    h.follow = k.thrown || k.offering ? 0 : ticks(FOLLOW_S);
+    h.follow = k.thrown || k.keys ? 0 : ticks(FOLLOW_S);
     h.stroke = null;
     // the place the hand names for the thing it lets go this tick (takesPlace, above)
     h.named = takesPlace() && h.sendTo ? [h.sendTo[0], h.sendTo[2]] : null;
@@ -4275,7 +4275,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       h.mode = "free";
       h.pinch = 0;
       h.curl = CURLS.open;
-      h.follow = offeredKeys(world, cash) ? 0 : ticks(FOLLOW_S);
+      h.follow = cash?.kind === "keys" ? 0 : ticks(FOLLOW_S);
       return;
     }
     // THE FAN IS LAID IN HIS ROW'S OWN PLACE (the lead's B1572, 3: "the row goes back to its own place ..., never
@@ -4311,7 +4311,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const laidThing = held(world, h);
     const laid = back ?? aside ?? laidOnFelt;
     // laid no farther out than the bound (B1286, 2): drawn in across the felt, its height kept
-    const downOnFelt = HOVER.onArm && (BOUND.on || offeredKeys(world, laidThing)) ? { ...laid, p: onArm(side, laid.p, strokeReach()) } : laid;
+    const downOnFelt = HOVER.onArm && (BOUND.on || laidThing?.kind === "keys") ? { ...laid, p: onArm(side, laid.p, strokeReach()) } : laid;
     // HIS CASH LAID WHERE MONEY LIES IS LAID ON IT, NOT LOWERED INTO IT (the lead's B10217: "read the destination
     // pile/support, avoid overshoot and clipping"). The table's free place for a stack may be on his own money
     // (src/scenes/table/queries.ts: "a stack is laid on his own money and into the pot as before"), and the laid pose
@@ -5300,8 +5300,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const sentLaid = sentAs && isFlatCore(sentAs) ? gripFor(side, sentAs).takeAt : undefined;
     const sentOver = sentLaid ? add(world.hands[side].wrist.p, rot(world.hands[side].wrist.q, sentLaid)) : null;
     const sent = sentAs && sentOver ? { ...sentAs, p: [sentOver[0], sentAs.p[1], sentOver[2]] as Vec3 } : sentAs;
-    const offering = offeredKeys(world, sent);
-    if (offering && h.sendTo === null) {
+    const carryingKeys = sent?.kind === "keys";
+    if (carryingKeys && h.sendTo === null) {
       // Let him show the keys across the line and still take them back.
       // As he runs out of reach, lift the wrist toward shoulder height
       // instead of stretching the arm. Wind up only on button-up.
@@ -5310,7 +5310,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const lift = Math.min(Math.max(0, S[1] - goal[1]), extra);
       goal = onArm(side, add(goal, [0, lift, 0]), strokeReach());
     }
-    if (sent && (h.sendTo !== null || (!offering && dist(to.p, shoulderNow(side, c)) > strokeReach() - 5e-7))) {
+    if (sent && (h.sendTo !== null || (!carryingKeys && dist(to.p, shoulderNow(side, c)) > strokeReach() - 5e-7))) {
       const a = h.sendTo ?? stationaryCash(h, sent) ?? aim();
       const D = Math.hypot(a[0] - sent.p[0], a[2] - sent.p[2]);
       if (D > 1e-6) {
@@ -5445,7 +5445,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // THE LAST STROKE (above, STROKE): the button is up over a place past the bound, and the hand is where it waits
     if (wait && h.sendTo !== null) {
       if (!wait.u) {
-        h.stroke = { step: [0, 0, 0], left: STROKE.ticks, offering };
+        h.stroke = { step: [0, 0, 0], left: STROKE.ticks, keys: carryingKeys };
         strokeOn(h);
         return;
       }
@@ -5491,7 +5491,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
               return;
             }
           }
-          h.stroke = { step: stride, left: STROKE.ticks, offering };
+          h.stroke = { step: stride, left: STROKE.ticks, keys: carryingKeys };
           strokeOn(h);
           return;
         }
@@ -5569,7 +5569,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         next = dist(near, on) <= left ? on : add(near, scale(norm(sub(on, near)), left));
       }
     }
-    if (offering) next = onArm(side, next, strokeReach());
+    if (carryingKeys) next = onArm(side, next, strokeReach());
     h.p = tidy3(next);
     // (an aimed thing is turned for the place the wrist is put at on this tick, not for the place asked: aimedTurnAt)
     if (!past || past.turn > 0) h.q = tidyQ(qSlerp(h.q, (opened ? null : aimedTurnAt(world, side, h, h.p, to.q)) ?? to.q, 0.22 * (past?.turn ?? 1)));
