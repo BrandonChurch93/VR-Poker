@@ -696,6 +696,29 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     // One file whose fetch failed, when one may be asked again now: next, whatever its place was.
     const failed = takeAgain(() => true);
     if (failed) queue.unshift(failed);
+    // B12374: the one file being asked again holds the one-at-a-time latch (`askingAgain`) from the moment it
+    // is taken (here, in `want` or in `toFront`). Left in the queue behind TUNING.loaderParallel loads that a
+    // slow link keeps running, it kept that latch for as long as they ran, and meanwhile no other failed file
+    // could be asked again: not from here, not by `want`, not by `demand` for a line being said. It is one
+    // file at a time by the latch itself, so it is asked now and takes none of the background's places.
+    // It is started through `load`, as `demand` starts a file: a demand for it meanwhile is given this one
+    // load (`inFlight`), not a second. A file the list keeps out of the first load still waits for the
+    // button's share, as in the loop below.
+    const stuck = askingAgain === null || running < TUNING.loaderParallel ? -1 : queue.findIndex((j) => keyOf(j.id, j.piece) === askingAgain);
+    if (stuck >= 0 && !(buttonLeft > 0 && manifest.items[queue[stuck].id]?.firstLoad === false)) {
+      const job = queue.splice(stuck, 1)[0];
+      const key = keyOf(job.id, job.piece);
+      demanding++;
+      const done = () => {
+        demanding--;
+        pump();
+      };
+      void load(job, set).then(done, () => {
+        // A load that ended on an error of the code itself, not of the fetch: the latch is not left held.
+        if (askingAgain === key) askingAgain = null;
+        done();
+      });
+    }
     while (running < TUNING.loaderParallel && queue.length) {
       // An item the list keeps out of the first load waits until the button's share is in.
       const next = buttonLeft > 0 ? queue.findIndex((j) => manifest.items[j.id]?.firstLoad !== false) : 0;
