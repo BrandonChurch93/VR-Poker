@@ -188,6 +188,8 @@ interface State {
   /** The turn of a carried boombox that is on (BOOM_TURN): the hand that carries it, the boombox, the turn asked, where the other hand keeps meanwhile, the boombox's half sizes and the places it will pass (its middle and its turn, seven numbers each), the ticks waited, and the ticks left once the turn is made (null before it). */
   turning?: { side: HandSide; id: string; to: number; aside: Vec3; half: Vec3; boxes: number[]; waited: number; left: number | null } | null;
   watchUp: boolean;
+  /** Start tick of the empty left wrist's return from reading the dial. */
+  watchDownAt?: number;
   watchWaits?: boolean;
   /**
    * A press of the help key that came while the watch was up and the pressing hand not yet free (still on its way
@@ -4786,6 +4788,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     h.mode = "latched";
   };
   const raiseWatch = () => {
+    delete s.watchDownAt;
     s.watchUp = true;
     s.left.mode = "watch";
     s.active = "right";
@@ -5203,6 +5206,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
             !r.stroke && !r.sendTo && !r.tipping && !r.squeeze && r.tip === 0;
           if (r.line.length > 0 || (r.mode !== "free" && !carrying)) return;
           s.watchUp = false;
+          s.watchDownAt = s.tick;
           s.left.mode = "free";
         } else if (s.left.holds === null && s.left.line.length === 0 && s.right.line.length === 0 && s.right.holds === null) {
           raiseWatch();
@@ -5238,6 +5242,14 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   // ---- one tick ----
   const move = (world: Readonly<World>, side: HandSide) => {
     const h = s[side];
+    // Lowering the watch at full follow speed turned the forearm 26 degrees on the first
+    // tick. Ramp both the capped step and the turn, but never slow a new reach or grip.
+    let lowering = 1;
+    if (side === "left" && s.watchDownAt !== undefined) {
+      const u = (s.tick - s.watchDownAt) / ticks(0.12);
+      if (u >= 1 || h.mode !== "free" || h.line.length || h.stroke || h.holds !== null) delete s.watchDownAt;
+      else lowering = lerp(0.35, 1, u);
+    }
     if (h.nut) {
       // the peanut the table made in the closed hand is the thing it holds; a hand that came up with none is free again
       const got = world.hands[side].holds;
@@ -5467,8 +5479,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const easedX = Math.min(1, (h.carried + 1) / CARRY_FULL_TICKS);
     const eased = h.mode === "carry" && h.carried < CARRY_EASE_TICKS ? easedX * easedX * easedX * (easedX * (6 * easedX - 15) + 10) : 1;
     if (h.mode === "carry" && h.carried < 999) h.carried++;
-    const step = scale(sub(goal, h.p), 0.22 * eased);
-    const top = wristStep(hz);
+    const step = scale(sub(goal, h.p), 0.22 * eased * lowering);
+    const top = wristStep(hz) * lowering;
     const far = len(step);
     let next = add(h.p, far > top ? scale(step, top / far) : step);
     if (wasOnArm) {
@@ -5676,7 +5688,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (carryingKeys) next = onArm(side, next, strokeReach());
     h.p = tidy3(next);
     // (an aimed thing is turned for the place the wrist is put at on this tick, not for the place asked: aimedTurnAt)
-    if (!past || past.turn > 0) h.q = tidyQ(qSlerp(h.q, (opened ? null : aimedTurnAt(world, side, h, h.p, to.q)) ?? to.q, 0.22 * (past?.turn ?? 1)));
+    if (!past || past.turn > 0) h.q = tidyQ(qSlerp(h.q, (opened ? null : aimedTurnAt(world, side, h, h.p, to.q)) ?? to.q, 0.22 * lowering * (past?.turn ?? 1)));
     h.pinch = opened ? 0 : tidy(lerp(h.pinch, to.pinch, 0.3));
     h.curl = opened ? CURLS.open : (h.curl.map((v, i) => tidy(lerp(v, to.curl[i], 0.3))) as FiveFingers);
   };

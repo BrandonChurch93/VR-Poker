@@ -332,14 +332,21 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         const ready = pressPose(c, wrist, step.item, 0.05, true);
         const over = pressPose(c, wrist, step.item, 0.05);
         const on = pressPose(c, wrist, step.item, 0);
+        // The wrist has already cleared the fingers. Keep a small settling arc here:
+        // a second full bow over the raised watch would bend the wrist sideways.
+        // Still draw the same motion samples, at the same times, in both directions.
+        const approach = (from: Vec3, to: HandPose): Phase => {
+          const path = reach("right", from, to);
+          return { ...path, lift: (path.lift ?? 0) * 0.05, bow: scale(path.bow ?? [0, 0, 0], 0.05) };
+        };
         return [
           eyesFirst("right", on.p),
           reach("right", s.right.p, ready),
-          reach("right", ready.p, over),
+          approach(ready.p, over),
           { hand: "right", to: on, ticks: ticks(stream.range(0.16, 0.22)), ease: "both", lift: 0.003 },
           pause("right", step.seconds),
           { hand: "right", to: over, ticks: ticks(stream.range(0.16, 0.22)), ease: "both", lift: 0.003 },
-          reach("right", over.p, ready),
+          approach(over.p, ready),
         ];
       }
     }

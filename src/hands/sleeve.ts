@@ -158,6 +158,37 @@ const smooth = (x: number): number => {
 };
 const turnBetween = (a: number, b: number): number => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
 
+/** Keep a forearm's length while bringing the elbow below the eyes and to its own side.
+ * Where both are impossible, keep the height first. Used for the solve and again after easing. */
+const heldElbow = (p: Vec3, sx: number, top: number, sideM: number, e: Vec3): Vec3 => {
+  const F = SLEEVE.forearmM;
+  const v = sub(e, p);
+  const overTop = p[1] + v[1] > top;
+  const overMiddle = (p[0] + v[0]) * sx < sideM;
+  if (!overTop && !overMiddle) return e;
+  const fore = v[2] < 0 ? -1 : 1;
+  let x = v[0];
+  let y = v[1];
+  if (overMiddle) {
+    x = Math.max(-F, Math.min(F, sx * sideM - p[0]));
+    const rest = Math.hypot(v[1], v[2]);
+    y = rest > 1e-9 ? (v[1] / rest) * Math.sqrt(Math.max(0, F * F - x * x)) : 0;
+  }
+  if (p[1] + y > top) {
+    y = Math.max(-F, top - p[1]);
+    if (!overMiddle) {
+      // the height first, the rest shared as it was; then its own side
+      const flat = Math.hypot(v[0], v[2]);
+      x = flat > 1e-9 ? (v[0] / flat) * Math.sqrt(Math.max(0, F * F - y * y)) : 0;
+      if ((p[0] + x) * sx < sideM) x = Math.max(-F, Math.min(F, sx * sideM - p[0]));
+    }
+    const room = Math.sqrt(Math.max(0, F * F - y * y));
+    x = Math.max(-room, Math.min(room, x));
+  }
+  const z = fore * Math.sqrt(Math.max(0, F * F - x * x - y * y));
+  return [p[0] + x, p[1] + y, p[2] + z];
+};
+
 /**
  * THE ELBOW FOR A WRIST: A TWO-BONE SOLVE FROM A SHOULDER FIXED TO THE SEAT (ruling B650, 2). The shoulder is
  * shoulderOf (0.20 m beside the middle, 0.16 m below the eyes, level with them fore and aft); the upper arm is
@@ -187,34 +218,7 @@ export const elbowFor = (side: HandSide, wrist: ArmPose, c: ShowcaseConfig = con
   const U = SLEEVE.upperArmM;
   const F = SLEEVE.forearmM;
   const top = c.seat.eyeHeightM + lean[1] - SLEEVE.elbowBelowEyesM;
-  /** Down and to its own side, the forearm kept its length. */
-  const held = (e: Vec3): Vec3 => {
-    const v = sub(e, wrist.p);
-    const overTop = wrist.p[1] + v[1] > top;
-    const overMiddle = (wrist.p[0] + v[0]) * sx < SLEEVE.elbowOwnSideM;
-    if (!overTop && !overMiddle) return e;
-    const fore = v[2] < 0 ? -1 : 1;
-    let x = v[0];
-    let y = v[1];
-    if (overMiddle) {
-      x = Math.max(-F, Math.min(F, sx * SLEEVE.elbowOwnSideM - wrist.p[0]));
-      const rest = Math.hypot(v[1], v[2]);
-      y = rest > 1e-9 ? (v[1] / rest) * Math.sqrt(Math.max(0, F * F - x * x)) : 0;
-    }
-    if (wrist.p[1] + y > top) {
-      y = Math.max(-F, top - wrist.p[1]);
-      if (!overMiddle) {
-        // the height first, the rest shared as it was; then its own side
-        const flat = Math.hypot(v[0], v[2]);
-        x = flat > 1e-9 ? (v[0] / flat) * Math.sqrt(Math.max(0, F * F - y * y)) : 0;
-        if ((wrist.p[0] + x) * sx < SLEEVE.elbowOwnSideM) x = Math.max(-F, Math.min(F, sx * SLEEVE.elbowOwnSideM - wrist.p[0]));
-      }
-      const room = Math.sqrt(Math.max(0, F * F - y * y));
-      x = Math.max(-room, Math.min(room, x));
-    }
-    const z = fore * Math.sqrt(Math.max(0, F * F - x * x - y * y));
-    return [wrist.p[0] + x, wrist.p[1] + y, wrist.p[2] + z];
-  };
+  const held = (e: Vec3): Vec3 => heldElbow(wrist.p, sx, top, SLEEVE.elbowOwnSideM, e);
   /** A forearm's length from the wrist along the line to a place. */
   const toward = (e: Vec3): Vec3 => add3(wrist.p, norm(sub(e, wrist.p)), F);
   const off = (e: Vec3) => {
@@ -354,13 +358,25 @@ const drawnLine = (side: HandSide, wrist: ArmPose, before: readonly ArmPose[] | 
     mean[2] += line[2];
   }
   if (len(mean) < 1e-6) return null;
-  // the mean line stands at this tick's wrist, which may have risen since: the place a forearm up it is kept as far
-  // below the eyes as the solved elbow is (SLEEVE.elbowBelowEyesM), by tipping the line down on its own heading
-  const line = norm(mean);
-  const most = (c.seat.eyeHeightM + leanOf(wrist)[1] - SLEEVE.elbowBelowEyesM - wrist.p[1]) / SLEEVE.forearmM;
-  const flat = Math.hypot(line[0], line[2]);
-  const along = Math.sqrt(Math.max(0, 1 - most * most)) / Math.max(flat, 1e-9);
-  const eased: Vec3 = line[1] > most && most > -1 && flat > 1e-9 ? [line[0] * along, most, line[2] * along] : line;
+  // A mean of legal directions is not necessarily legal at today's wrist:
+  // reaching across the stacks can carry the elbow with it. Constrain both
+  // coordinates together, including along the arc used to limit wrist bend.
+  const { p } = wrist;
+  const sx = side === "left" ? -1 : 1;
+  const F = SLEEVE.forearmM;
+  const top = c.seat.eyeHeightM + leanOf(wrist)[1] - SLEEVE.elbowBelowEyesM;
+  const out = SLEEVE.elbowOwnSideM - p[0] * sx;
+  const down = p[1] - top;
+  // Leave two micrometres for the take's rounded root rotation, never
+  // spending more than the available reach, even at a corner.
+  const slack = F - Math.hypot(Math.max(0, out), Math.max(0, down));
+  const pad = Math.max(0, Math.min(0.000002, slack / 2));
+  const keep = (line: Vec3): Vec3 => {
+    if (sx * line[0] * F >= out + pad && -line[1] * F >= down + pad) return line;
+    const e = heldElbow(p, sx, top - pad, SLEEVE.elbowOwnSideM + pad, add3(p, line, F));
+    return norm(sub(e, p));
+  };
+  const eased = keep(norm(mean));
   // the wrist's bend as drawn (ruling B904, 1): a line that trails the solved one can stand further off the hand's own
   // than a wrist bends. Where it would, the drawn line is brought toward this tick's solved line along the arc between
   // them by the least amount that holds SLEEVE.wristBendMostDeg; the sleeve's turn that tick may then pass its bar.
@@ -369,12 +385,13 @@ const drawnLine = (side: HandSide, wrist: ArmPose, before: readonly ArmPose[] | 
   // (held a thousandth of a degree inside the bar: the wrist's turn as the world holds it is one long to seven places only)
   const bar = ((SLEEVE.wristBendMostDeg - 0.001) * Math.PI) / 180;
   if (!(bendOf(eased) > bar)) return { line: eased, brought: 0 };
-  const arc = Math.acos(Math.max(-1, Math.min(1, dot(eased, now))));
-  if (bendOf(now) > bar || arc < 1e-6 || Math.PI - arc < 1e-6) return { line: now, brought: 1 };
+  const goal = keep(now);
+  const arc = Math.acos(Math.max(-1, Math.min(1, dot(eased, goal))));
+  if (bendOf(goal) > bar || arc < 1e-6 || Math.PI - arc < 1e-6) return { line: goal, brought: 1 };
   const between = (t: number): Vec3 => {
     const a = Math.sin((1 - t) * arc);
     const b = Math.sin(t * arc);
-    return norm([a * eased[0] + b * now[0], a * eased[1] + b * now[1], a * eased[2] + b * now[2]]);
+    return keep(norm([a * eased[0] + b * goal[0], a * eased[1] + b * goal[1], a * eased[2] + b * goal[2]]));
   };
   let over = 0;
   let held = 1;
