@@ -1417,3 +1417,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 12:37 AM MT Dec 19, B12272: scratch tree of dac14faf (git status 0 lines, src 8546cef9164f, tests 3bb28e6eca48). MEASURED: build exit 0, 31 s, dist 280 MiB; hostcheck --strict exit 0, its own line 14 of 14, no live line asked.
 - MEASURED: rough shader row alone on 9a57dd4f exit 0, Tests 1 passed, 1 skipped. tools/reviewmenu.mjs on the built site (this machine, not the live address) exit 0, 379 s, its own 14 lines. Rows 19 and 20 running one at a time. Real headset UNKNOWN. Mails 2490, 2491.
+
+- 12:55 AM MT Dec 19, B12272 on the dac14faf scratch tree: MEASURED tools/modepass.mjs --tier rough --probe-minutes 10 exit 1, 1,088 s: its probe line FAIL (no end in 600 s after a real click on Sit down; cause UNKNOWN), its 8 face viewer lines pass over 657 rows. Mail 2492.
+- Row 20 slownet running, then my own untracked read-only looks (bad values, probe state). Built site served from this machine, not the live address. Real headset UNKNOWN.
