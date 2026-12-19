@@ -13,6 +13,7 @@ import { valueAt } from "../../core/random";
 import { MAN_HOLD, ROWS, SEATS, TABLE, eyesOf, placeOf, rowPlace } from "./layout";
 import { cross, hasKind, kindOf, qAxis, qFromAxes, qLying, qMul, qTurn, qUnit, unit, yawOf } from "./kinds";
 import glassSteps from "../sal/built/glass.json";
+import { sipGlassReturnSteps } from "../sal/built/walkhome";
 import { type HeadsSaid, HELD_ROUND, clampInRoom, groundAt, halfOf, heldRound, keepOut, layAt, makeThing, pileAt, pileUnder, thingById, wake } from "./things";
 import { stampMove, unstampMove, type MoveBy } from "./handsteps";
 import { hyp2, hyp3 } from "./hyp";
@@ -968,7 +969,19 @@ export type SalCardActionState = Readonly<{
   gesture?: Readonly<{ id: string; since?: number; done?: boolean }>;
   before?: Readonly<{ action: string; variant: number; since: number }> | null;
   befores?: readonly Readonly<{ action: string; variant: number; since: number }>[];
+  homing?: Readonly<{ action: string; variant: number; since: number; cutAt: number }> | null;
 }>;
+
+/** The cut itself draws step one of the walk, not step zero. */
+export const salHomingGlassDownAt = (
+  homing: SalCardActionState["homing"],
+  ticksPerStep = DEFAULT_TICKS_PER_STEP,
+): number | null => {
+  if (homing?.action !== "sip" || !(ticksPerStep > 0) || !Number.isFinite(ticksPerStep)) return null;
+  const cut = Math.floor((homing.cutAt - ticksPerStep - homing.since) / ticksPerStep);
+  const steps = sipGlassReturnSteps(homing.variant, cut);
+  return steps === null ? null : homing.cutAt + Math.max(0, steps - 1) * ticksPerStep;
+};
 
 /**
  * True when Sal's current action — or an active transition blend out of a flat-cards action
@@ -987,6 +1000,12 @@ export const salLaysCardsDown = (
   if (tick === undefined) return salActionLaysCardsDown(sal.action, sal.variant);
   if (tick < sal.actionSince) return false;
   if (tick < sal.actionUntil && salActionLaysCardsDown(sal.action, sal.variant)) return true;
+  // After another action starts, the short blend history can forget the sip
+  // before the glass is down. The puppet keeps that cut in homing until safe.
+  if (sal.homing && tick >= sal.homing.cutAt) {
+    const downAt = salHomingGlassDownAt(sal.homing, ticksPerStep);
+    if (downAt !== null && tick < downAt) return true;
+  }
   const history = sal.befores && sal.befores.length > 0 ? sal.befores : sal.before ? [sal.before] : [];
   // A sip cut while the glass is in his hand: he carries it home for as many steps as the shorter way (to the
   // grab or to the set-down), then blends out; the fan stays flat until his left hand is free again.
@@ -1925,7 +1944,7 @@ const salSliceBefore = (s: SalCardActionState): SalCardActionState | null => {
   const before = s.befores && s.befores.length > 0 ? s.befores[0] : s.before;
   if (!before) return null;
   const rest = (s.befores ?? []).slice(1);
-  return { action: before.action, variant: before.variant, actionSince: before.since, actionUntil: s.actionSince, before: rest[0] ?? null, befores: rest };
+  return { action: before.action, variant: before.variant, actionSince: before.since, actionUntil: s.actionSince, before: rest[0] ?? null, befores: rest, homing: s.homing };
 };
 
 /**
