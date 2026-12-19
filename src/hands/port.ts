@@ -7,6 +7,8 @@ import type { HandSide, Pose, Quat, Vec3, World } from "../core/world";
 
 /** A thing as a hand meets it. */
 export interface ThingShape {
+  /** Visible while aiming but not a possible hold: money already charged to the player. */
+  reserved?: true;
   id: string;
   kind: string;
   p: Vec3;
@@ -100,7 +102,7 @@ export interface TablePort {
   /** The shape of a thing, or null if there is none of that id. */
   shape(world: Readonly<World>, id: string): ThingShape | null;
   /** What this hand can grab within `reach` of a point, nearest first. Things in the other hand are left out, except single cards of a fan it holds. */
-  near(world: Readonly<World>, point: Vec3, reach: number, side: HandSide): ThingShape[];
+  near(world: Readonly<World>, point: Vec3, reach: number, side: HandSide, intent?: "aim"): ThingShape[];
   /**
    * What a MAN holds in his hand (the cards of his fan, his glass, his cigar): to be reached for and closed on, never
    * taken. Read only: the hands write nothing to these and name none of them as held. A port that does not say: none.
@@ -114,8 +116,8 @@ export interface TablePort {
    * in the hand). Read only. A port that does not say: none.
    */
   pulls?(world: Readonly<World>): { id: string; p: Vec3; grabM: number; pinchOn: number; pullM: number; pinchOff: number; maxPullM: number; heldBy: HandSide | null }[];
-  /** Everything a hand can grab, for a mouse that aims at what it points to. */
-  all(world: Readonly<World>): ThingShape[];
+  /** For picking, "aim" includes reserved shapes in the ranking. Never take a reserved winner. */
+  all(world: Readonly<World>, intent?: "aim"): ThingShape[];
   pastTheLine(world: Readonly<World>): PastTheLine;
   /** The player's money that lies at rest on the table, on his side or past the line: for a script that picks what to push. */
   playerMoney(world: Readonly<World>): { id: string; units: number; pastLine: boolean; p: Vec3 }[];

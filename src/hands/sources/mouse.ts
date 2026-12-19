@@ -816,7 +816,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const v = rot(qConj(shape.q), d);
       return boxEntry(o, v, half);
     };
-    for (const shape of everything(world)) {
+    const targets = aimTargets(world);
+    for (const shape of targets) {
       // The row lying on the felt is taken by a press on any of its cards (each card's own rectangle and
       // ROW_RIM_M around it), not by a press near the one point the hand closes on: the row is 36 cm wide.
       // A port that does not say how long its cards are (the stand-in table of src/hands/fake-table.ts, whose
@@ -960,7 +961,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const his = port.playerMoney(world);
       if (his.some((m) => m.id === best!.shape.id)) {
         let top = best.shape;
-        for (const over of everything(world)) {
+        for (const over of targets) {
           if (over.where !== "table" || !his.some((m) => m.id === over.id)) continue;
           if (Math.hypot(over.p[0] - best.shape.p[0], over.p[2] - best.shape.p[2]) < best.shape.radius && over.p[1] > top.p[1] + 1e-6) top = over;
         }
@@ -987,6 +988,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
    */
   let stepping = false;
   let shapesNow: ThingShape[] | null = null;
+  let targetsNow: ThingShape[] | null = null;
   /**
    * THE THING IN A MAN'S HAND THE POINTER IS ON (the lead's B8077, B8139): the nearest to the eye of the things the
    * port says the men hold (TablePort.theirs) that the pointer's line passes within its own size of. It is reached
@@ -1021,7 +1023,19 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     }
     return null;
   };
-  const everything = (world: Readonly<World>): ThingShape[] => (stepping ? (shapesNow ??= port.all(world)) : port.all(world));
+  // A locked price is a target for the pointer only. Do not offer it as a
+  // support, an obstacle or a second hold to other mouse gestures. Read the
+  // table just once per step even if both lists are needed.
+  const aimTargets = (world: Readonly<World>): ThingShape[] =>
+    stepping ? (targetsNow ??= port.all(world, "aim")) : port.all(world, "aim");
+  const everything = (world: Readonly<World>): ThingShape[] => {
+    if (!stepping) return port.all(world);
+    if (!shapesNow) {
+      const targets = aimTargets(world);
+      shapesNow = targets.some(t => t.reserved) ? targets.filter(t => !t.reserved) : targets;
+    }
+    return shapesNow;
+  };
   const held = (world: Readonly<World>, h: Hand): ThingShape | null => (h.holds ? port.shape(world, h.holds) : null);
   // A normal button up plays poker. Only a deliberate key press can toss money or cards at a man.
   const pokerToss = (world: Readonly<World>, shape: ThingShape | null): boolean =>
@@ -4868,6 +4882,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         if (atEase(side) && dist(pullPose(side, hangs).p, shoulderNow(side, c)) <= ARM_FULL_M) pull(side, hangs);
       } else if (mans && (!shape || dist(headAt, mans.p) < dist(headAt, shape.p))) {
         if (atEase(side) && dist(touchPose(side, mans).p, shoulderNow(side, c)) <= ARM_FULL_M) touch(side, mans);
+      } else if (shape?.reserved) {
+        // The press was on money, not empty space. A drag must not turn the player's
+        // head (which can clear an unseen shop item) or take a different object.
+        return;
       } else if (!shape) s.looking = true;
       else if (nutPointed(world, side, shape)) {
         // what is in the bowl, not the bowl: one peanut, where the arm of the leaned shoulder reaches into it; past it nothing is done
@@ -5583,7 +5601,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const stepOnce = (world: Readonly<World>) => {
     // (every thing's shape is read once in the step: everything, above)
     stepping = true;
-    shapesNow = null;
+    shapesNow = targetsNow = null;
     // (a place named for a let-go is the one tick's)
     s.left.named = null;
     s.right.named = null;
@@ -5732,7 +5750,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       if (s.glassReturn && (!len(s.lean) || s.leanTo)) delete s.glassReturn;
     } finally {
       stepping = false;
-      shapesNow = null;
+      shapesNow = targetsNow = null;
     }
   };
   /** The hand holds, settled, a thing the shop works by the finger and the key is up: read on each tick from the world, not kept. */

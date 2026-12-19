@@ -48,6 +48,17 @@ type Plan = {
   full?: boolean;
   /** Try to ante a stack during the keys offer first (refused by the game). */
   refusedAnte?: boolean;
+  /** B12121, charged cash is reserved for its price. "held" (the refused-ante rows): the stack is gripped BEFORE
+   * the ninth debit, no price standing, and held through it. "refuse": the press comes after the debit, as this
+   * file first made it, and takes nothing. */
+  route?: "held" | "refuse";
+  /** "refuse" only. A lighter put by the test this far [x, z] from the stack, metres, 60 ticks before the press. */
+  lighter?: readonly [number, number];
+  /** "refuse" with a lighter. After the press the lighter itself is taken off by a fresh grip and laid aside. */
+  lift?: boolean;
+  /** "refuse" only. The press is made on empty felt this far [x, z] from the stack and dragged by the file's own
+   * way on the screen: nothing under the pointer, so it is the mouse's look. */
+  empty?: readonly [number, number];
   /** The watch and its help are opened when this is first so (default: when `at` is). */
   open?: (s: Seen) => boolean;
   /** Leave is held from the first tick this is so, the help open. Absent: the player never leaves. */
@@ -189,8 +200,27 @@ const leave = (plan: Plan) => {
   button(true);
   step(3);
   button(false);
+  let heldEarly: Thing | undefined;
   if (full) {
+    if (plan.route === "held") {
+      // The eighth price is taken and no price stands: his money is his to grip. The press this file makes,
+      // on the stack it always named (the top of his pile), 60 ticks after the eighth take.
+      step(8000, () => takes.length >= 8 || spends.length >= 9);
+      step(60);
+      expect(spends).toHaveLength(8);
+      expect(w.things.owed ?? []).toEqual([]);
+      const top = moneyOf(w.things, "You").filter(t => t.kind === "stack" && t.where === "table")
+        .sort((a, b) => b.p[1] - a.p[1] || b.p[0] - a.p[0])[0]!;
+      move(top.p);
+      button(true);
+      step(80);
+      expect([w.hands.left.holds, w.hands.right.holds]).toContain(top.id);
+      expect(spends).toHaveLength(8);
+      heldEarly = top;
+    }
     step(8000, () => w.shop.held.some(o => o.uid === "bought.9"));
+    // Held through the ninth debit: a stack in his hand is his own, whatever is charged after.
+    if (heldEarly) expect([w.hands.left.holds, w.hands.right.holds]).toContain(heldEarly.id);
     expect(w.shop.held).toEqual([{ uid: "bought.9", item: "extinguisher", stacks: 4 }]);
     expect(w.shop.bought).toHaveLength(8);
     expect(w.shop.serve).toBeNull();
@@ -204,11 +234,73 @@ const leave = (plan: Plan) => {
     expect(w.game.pending?.what).toBe("stake_keys");
     const pot = () => potOf(w.things).map(t => t.id);
     const initial = pot();
-    const cash = moneyOf(w.things, "You").filter(t => t.kind === "stack" && t.where === "table")
+    const cash = heldEarly ?? moneyOf(w.things, "You").filter(t => t.kind === "stack" && t.where === "table")
       .sort((a, b) => b.p[1] - a.p[1] || b.p[0] - a.p[0])[0]!;
-    move(cash.p);
-    button(true);
-    step(80);
+    // The stack the press after the debit took before charged cash was reserved (MEASURED, seed 5, 8007d0c40
+    // and ac4dfcd85): the three routes follow this one stack.
+    expect(cash.id).toBe("stack.You.19");
+    if (plan.route === "refuse") {
+      // THE PRESS AFTER THE DEBIT, as this file first made it, tick for tick: it takes nothing. No hand holds
+      // this stack, another stack or any other thing on any tick; no move is made, so none is refused.
+      const lighter = plan.lighter ? makeThing(w.things, "lighter", [cash.p[0] + plan.lighter[0], cash.p[1], cash.p[2] + plan.lighter[1]], {}) : undefined;
+      if (lighter) step(60);
+      const heldBefore = new Set(w.things.list.filter(t => t.heldBy === "left" || t.heldBy === "right").map(t => t.id));
+      const got: string[] = [];
+      const watch = (n: number) => {
+        for (let i = 0; i < n && !w.game.over; i++) {
+          step(1);
+          for (const s of ["left", "right"] as const) if (w.hands[s].holds) got.push(w.tick + ":" + s + ":" + w.hands[s].holds);
+          for (const t of w.things.list) if ((t.heldBy === "left" || t.heldBy === "right") && !heldBefore.has(t.id)) got.push(w.tick + ":" + t.id);
+        }
+      };
+      const [sx, sy] = mouse.screenOf(cash.p)!;
+      const [x, y] = plan.empty ? mouse.screenOf([cash.p[0] + plan.empty[0], config.seat.tableHeightM, cash.p[2] + plan.empty[1]])! : [sx, sy];
+      mouse.push(w.tick, { type: "move", x, y });
+      watch(30);
+      button(true);
+      watch(80);
+      expect(got).toEqual([]);
+      const [mx, my] = mouse.screenOf([0, config.seat.tableHeightM, 0.09])!;
+      const [x2, y2] = plan.empty ? [x + (mx - sx), y + (my - sy)] : [mx, my];
+      mouse.push(w.tick, { type: "move", x: x2, y: y2 });
+      watch(30 + 23);
+      button(false);
+      watch(300);
+      expect(got).toEqual([]);
+      expect(refused).toEqual([]);
+      if (lighter && plan.lift) {
+        // The lighter is his to take: the mouse on the left hand (Tab; his right arm does not come to it), a fresh
+        // grip on the lighter itself, carried 150 mm along the row and let go; the mouse back on the right hand.
+        // The pile is clear, and the dealer takes the three stacks he left under it.
+        key("Tab", 10);
+        move(lighter.p);
+        button(true);
+        step(80);
+        expect([w.hands.left.holds, w.hands.right.holds]).toContain(lighter.id);
+        move([cash.p[0] + 0.15, config.seat.tableHeightM, cash.p[2]]);
+        step(23);
+        button(false);
+        step(100);
+        key("Tab", 10);
+        expect([lighter.heldBy, lighter.where, w.hands.left.holds, w.hands.right.holds]).toEqual([null, "table", null, null]);
+        expect(Math.hypot(lighter.p[0] - cash.p[0], lighter.p[2] - cash.p[2])).toBeGreaterThan(0.06);
+      }
+      // It never left the pile by a hand of his: it lies his, or the dealer has taken it for the price.
+      if (!paid.has(cash.id)) expect([cash.owner, cash.where, cash.heldBy, isPastLineOf("You", [cash.p[0], cash.p[2]])])
+        .toEqual(["You", "table", null, false]);
+      expect(w.shop.held.map(o => o.uid)).toEqual(["bought.9"]);
+      expect(pot()).toEqual(initial);
+      if (!plan.at) {
+        step(2700);
+        expect(kept).toBe(true);
+      }
+    } else {
+    if (heldEarly) step(30 + 80); // in his hand already: the ticks of the press as written, stood, so the release falls as written
+    else {
+      move(cash.p);
+      button(true);
+      step(80);
+    }
     expect([w.hands.left.holds, w.hands.right.holds]).toContain(cash.id);
     move([0, config.seat.tableHeightM, 0.09]);
     step(23);
@@ -225,6 +317,7 @@ const leave = (plan: Plan) => {
     if (!plan.at) {
       step(2700);
       expect(kept).toBe(true);
+    }
     }
   }
   const when = { open: -1, pressed: -1 };
@@ -314,7 +407,7 @@ describe("the dealer collects only the prices still charged at goodbye", () => {
   }, 120_000);
 
   it("the refused ante is taken last for the ninth price; the keys time out and all four come back", () => {
-    const result = leave({ full: true, refusedAnte: true });
+    const result = leave({ full: true, refusedAnte: true, route: "held" });
     expect(result).toMatchObject({ spends: 9, refunds: [], ended: [40], bank: 40, pile: 4, paid: 20, back: 4,
       lastPrice: [1, 2, 1], kept: true, firstDrift: undefined });
     expect(result.bought).toHaveLength(8);
@@ -322,11 +415,40 @@ describe("the dealer collects only the prices still charged at goodbye", () => {
 
   it.each([["at once", 19, 3, [1, 2]], ["after the fourth stack is taken", 20, 4, [1, 2, 1]]] as const)(
     "follows the same refused stack through goodbye (%s)", (name, paid, back, lastPrice) => {
-      const result = leave({ full: true, refusedAnte: true, at: name === "at once" ? () => true : s => ninth(s) === 4 });
+      const result = leave({ full: true, refusedAnte: true, route: "held", at: name === "at once" ? () => true : s => ninth(s) === 4 });
       expect(result.bought).toHaveLength(8);
       expect(result).toMatchObject({ spends: 9, refunds: [40], ended: [40], bank: 40, pile: 4, paid, back,
         lastPrice: [...lastPrice], firstDrift: undefined });
     }, 120_000);
+
+  // B12121/B12128. The press AFTER the ninth debit (the one the three rows above made before charged cash was
+  // reserved) takes nothing: not the stack, not another stack, not a thing beside it; and it is not the mouse's
+  // look, so the drag turns no head. Sal takes the price whole, 1 then 3; the ninth thing still has no room and
+  // every exit gives all 40 back, as in "last four stacks" below. MEASURED Dec 18, 2026 (seed 5).
+  const allBack = { spends: 9, ended: [40], bank: 40, pile: 4, paid: 20, back: 4, lastPrice: [1, 3], firstDrift: undefined };
+  it.each([
+    ["the keys time out", {}, undefined, { refunds: [], kept: true }],
+    ["goodbye at once", {}, () => true, { refunds: [40] }],
+    ["goodbye after the fourth stack is taken", {}, (s: Seen) => ninth(s) === 4, { refunds: [40] }],
+    ["a lighter 45 mm behind the stack; the keys time out", { lighter: [0, -0.045] }, undefined, { refunds: [], kept: true }],
+    // B12134. A lighter of no one's lying on the pile (38 mm over the stack, 30 mm off its middle) frees no stack
+    // under it for his hand, and the dealer does not reach through it: he takes the one stack that lies clear.
+    ["a lighter lying on the pile: the dealer takes only the stack that lies clear; the keys time out", { lighter: [0.03, 0] }, undefined, { refunds: [], kept: true, paid: 17, back: 1, lastPrice: [1] }],
+    ["a lighter lying on the pile, then taken off by a fresh grip: the dealer takes the rest; the keys time out", { lighter: [0.03, 0], lift: true }, undefined, { refunds: [], kept: true }],
+  ] as const)("a press on charged cash after the debit takes nothing (%s)", (_name, more, at, want) => {
+    const result = leave({ full: true, refusedAnte: true, route: "refuse", ...more, ...(at ? { at } : {}) });
+    expect(result.bought).toHaveLength(8);
+    expect(result).toMatchObject({ ...allBack, ...want });
+  }, 120_000);
+
+  // The same press and the same drag on EMPTY felt beside the pile is the mouse's look: his head turns, the
+  // hairspray of bought.7 by the floor leaves his view, the cap lets it go (src/shop/cap.ts) and the ninth
+  // thing IS handed over: nine bought, nothing given back.
+  it("a press on empty felt beside the charged pile, dragged the same way, is the look: the ninth thing is handed over", () => {
+    const result = leave({ full: true, refusedAnte: true, route: "refuse", empty: [0.1, -0.06] });
+    expect(result.bought).toHaveLength(9);
+    expect(result).toMatchObject({ spends: 9, refunds: [], ended: [0], bank: 0, pile: 0, paid: 20, back: 0, lastPrice: [1, 3], kept: true, firstDrift: undefined });
+  }, 120_000);
 
   // With the ante still due the shop charges the last dollars and names the price due BEFORE it makes room:
   // Sal takes one stack, then three, while the thing waits under the table. Every exit gives all 40 back.

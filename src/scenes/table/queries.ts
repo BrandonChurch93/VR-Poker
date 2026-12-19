@@ -8,6 +8,7 @@ import type { ManName, SeatName } from "../../game/events";
 import { config } from "../../core/config";
 import type { FanAim } from "./fanhold";
 import { carriedGlassOf, type GlassHoldWorld } from "./glasshold";
+import { owedCash } from "./owed";
 import { valueAt } from "../../core/random";
 import { LINE, REST_CLEAR_M, ROWS, SEATS, TABLE, insideReach, placeOf, rowPlace, type Flat } from "./layout";
 import { floorBoundsOf, footprintOf, gapBetween, keptOutlineOf, shapeAt } from "./landing";
@@ -152,9 +153,11 @@ export const collectedCash = (t: Readonly<Thing>): boolean => {
     d.mvKind === d.owedKind && ((d.mvKind === "purchase" && d.spot === "gone") ||
       (d.mvKind === "fine" && typeof d.fineGripThrough === "number" && t.owner === d.mvSeat && isMans(t)));
 };
+/** Fresh grips cannot take money during collection or the last stacks a price or fine needs. */
+export const cashNotForAHand = (things: Readonly<ThingsSlice>, t: Readonly<Thing>): boolean => collectedCash(t) || owedCash(things, t);
 /** Everything a hand at `point` could take, nearest first; of things equally near, the one on top. */
 export const grabbable = (things: ThingsSlice, point: Vec3, radius: number = HAND.grabRadiusM): Grabbable[] => {
-  const out: (Grabbable & { y: number })[] = [];
+  const out: (Grabbable & { y: number; reserved: boolean })[] = [];
   for (const t of things.list) {
     const inPlayersFan = isCard(t) && spotOf(t) === "fan" && t.data.seat === "You";
     if (!inPlayersFan && !(isFree(t) || (t.data.path && t.where === "air"))) continue;
@@ -170,10 +173,12 @@ export const grabbable = (things: ThingsSlice, point: Vec3, radius: number = HAN
     const row = isCard(t) && spotOf(t) === "row" && t.data.seat === "You" && (!t.data.path || typeof t.data.homeN === "number");
     const id = row ? FAN_ID : t.id;
     if (out.some((g) => g.id === id)) continue;
-    out.push({ id, distance, grip: row ? "card fan" : kindOf(t.kind).grip, y: t.p[1] });
+    out.push({ id, distance, grip: row ? "card fan" : kindOf(t.kind).grip, y: t.p[1], reserved: owedCash(things, t) });
   }
   out.sort((a, b) => a.distance - b.distance || b.y - a.y || (a.id < b.id ? -1 : 1));
-  return out.map(({ id, distance, grip }) => ({ id, distance, grip }));
+  // Removing a reserved stack before sorting could give a press on it to a lighter beside it.
+  if (out[0]?.reserved) return [];
+  return out.filter(g => !g.reserved).map(({ id, distance, grip }) => ({ id, distance, grip }));
 };
 export const grabNear = (things: ThingsSlice, point: Vec3, radius: number = HAND.grabRadiusM): string | null => grabbable(things, point, radius)[0]?.id ?? null;
 
@@ -314,7 +319,7 @@ export const hold = (things: ThingsSlice, id: string, side: HandSide, grip: Pose
     return poseFan(things, "You", grip, side).length > 0;
   }
   const t = thingById(things, id);
-  if (!t || t.data.broken === true || t.where === "away" || t.where === "man" || typeof t.data.takeSince === "number" || isBrokenRoll(t) || collectedCash(t)) return false;
+  if (!t || t.data.broken === true || t.where === "away" || t.where === "man" || typeof t.data.takeSince === "number" || isBrokenRoll(t) || cashNotForAHand(things, t)) return false;
   if (isCard(t)) {
     if (spotOf(t) === "fan") pinchOut(things, id);
     else if (spotOf(t) === "row" || spotOf(t) === "flying") t.data.spot = "loose";

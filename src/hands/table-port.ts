@@ -451,7 +451,7 @@ export const realTablePort = (): TablePort => {
   // roll, staked keys and money still on its way are not available to either.
   const unavailable = (world: Readonly<World>, t: Thing): boolean =>
     t.data?.broken === true || isBrokenRoll(t) || table.collectedCash(t) || stakedKeys(world, t) || notYetThere(world, t) || gatheredQuarter(world, t);
-  const grabbableBy = (world: Readonly<World>, hand: HandSide | null): ThingShape[] => {
+  const grabbableBy = (world: Readonly<World>, hand: HandSide | null, intent?: "aim"): ThingShape[] => {
     const other: HandSide | null = hand === null ? null : hand === "left" ? "right" : "left";
     const out: ThingShape[] = [];
     const fan = fanShape(world);
@@ -471,7 +471,10 @@ export const realTablePort = (): TablePort => {
         continue;
       }
       if (unavailable(world, t)) continue;
-      if (isFree(t) || (t.data.path && t.where === "air")) out.push(seenShapeOf(world, t));
+      if (isFree(t) || (t.data.path && t.where === "air")) {
+        if (!table.cashNotForAHand(world.things, t)) out.push(seenShapeOf(world, t));
+        else if (intent === "aim") out.push({ ...seenShapeOf(world, t), reserved: true });
+      }
     }
     return out;
   };
@@ -495,15 +498,15 @@ export const realTablePort = (): TablePort => {
       // the hand keeps it: it leaves that hand by the dealer's hand at it or by the player's own let go.
       return t && t.data?.broken !== true && t.where !== "away" && t.where !== "man" && (!isBrokenRoll(t) || t.heldBy !== null) && !stakedKeys(world, t) && !reclaimedHold(world, t) && !gatheredQuarter(world, t) ? seenShapeOf(world, t) : null;
     },
-    near: (world, point, reach, hand) => {
+    near: (world, point, reach, hand, intent) => {
       followShoves(world);
-      return exposedFirst(world, hand, point, grabbableBy(world, hand)
+      return exposedFirst(world, hand, point, grabbableBy(world, hand, intent)
         .map((s) => ({ s, d: dist(point, s.p) - s.radius }))
         .filter((x) => x.d <= reach)
         .sort((a, b) => a.d - b.d || b.s.p[1] - a.s.p[1] || (a.s.id < b.s.id ? -1 : 1))
         .map((x) => x.s), lainFor[hand]);
     },
-    all: (world) => grabbableBy(world, null),
+    all: (world, intent) => grabbableBy(world, null, intent),
     theirs: (world) => {
       const out: ThingShape[] = [];
       // A card of a man's fan stands where it is drawn in his hand (src/scenes/table/fanhold.ts, the lead's B8309):
@@ -672,7 +675,7 @@ export const realTablePort = (): TablePort => {
       return { own: [ROWS.You.at[0], ROWS.You.at[1]], mid, past: (x, z) => isPastLineOf("You", [x, z]) };
     },
     playersLying: (world, id) =>
-      world.things.list.some((t) => t.id === id && lies(t) && !unavailable(world, t) && (t.kind === "keys" || (isMoney(t) && t.owner === "You") || (mine(t) && spotOf(t) !== "fan"))),
+      world.things.list.some((t) => t.id === id && lies(t) && !unavailable(world, t) && !table.cashNotForAHand(world.things, t) && (t.kind === "keys" || (isMoney(t) && t.owner === "You") || (mine(t) && spotOf(t) !== "fan"))),
     // the table's own play ahead where this tree's table has it (B1408, 3): none of the table's steps are kept here
     ...(typeof tableRestOfLetGo === "function"
       ? {

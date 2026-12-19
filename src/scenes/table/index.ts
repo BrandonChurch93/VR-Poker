@@ -29,7 +29,7 @@ import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseO
 import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
 import { glassArms } from "../../hands/glass-arms";
 import { refuseCashGrip } from "../../hands/release";
-import { collectedCash } from "./queries";
+import { cashNotForAHand } from "./queries";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
 import { handsTuning } from "../../hands/tuning";
 import { setTable } from "./setup";
@@ -775,7 +775,7 @@ export const system: System = {
       // stepOwed, before reading its provisional grip or carrying anything.
       const claim = hand.holds !== null && hand.holds !== was.holds
         ? things.list.find(t => t.id === hand.holds) : undefined;
-      const refused = claim && collectedCash(claim);
+      const refused = claim && cashNotForAHand(things, claim);
       if (refused) refuseCashGrip(hand, more, safeTick);
       const held = hand.holds !== null && more?.thing ? more.thing : null;
       const byGrip = held !== null;

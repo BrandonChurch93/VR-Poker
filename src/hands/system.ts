@@ -651,7 +651,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
         const emptyBowl = wants === "" && (opening !== null || otherHolds !== null)
           && (port.emptyBowlAt?.(world, clay, side) || port.emptyBowlAt?.(world, nextReal, side));
         let guide: ThingShape | undefined;
-        const cands = !withinStep ? [] : port.near(world, pinchAt, 0.2, side).filter((s) => {
+        const cands = !withinStep ? [] : port.near(world, pinchAt, 0.2, side, "aim").filter((s) => {
           if (!finiteBounded3(s.p) || !Number.isFinite(s.radius) || !Number.isFinite(s.halfHeight)) return false;
           if (otherHolds !== null && s.id === otherHolds) return false;
           if (wants !== "" && s.id !== wants) return false;
@@ -726,6 +726,12 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
             hit = far;
             byStroke = true;
           }
+        }
+        // A refused close is spent, even if the dealer lifts the stack on the next tick.
+        // Do not give a closed hand the neighbouring prop during the rest of its close window.
+        if (hit?.reserved) {
+          m.closedAt = -1;
+          hit = undefined;
         }
         if (hit) {
           const grip = gripOf(side, hit);

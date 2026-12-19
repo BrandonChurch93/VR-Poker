@@ -83,8 +83,8 @@ import { hyp2, hyp3 } from "./hyp";
 import { kindOf, qLying } from "./kinds";
 import { footprintOf, gapBetween } from "./landing";
 import { SEATS, TABLE } from "./layout";
-import { isPastTheLine, moneyOf, nextPilePlace } from "./money";
-import { halfOf } from "./things";
+import { isPastTheLine, moneyOf, moneySpotOf, nextPilePlace } from "./money";
+import { halfOf, isFree } from "./things";
 
 export const OWED = {
   /** The most stacks his hand takes in one take: a column no higher than this. */
@@ -191,6 +191,147 @@ const covered = (list: readonly Thing[], t: Thing): boolean => {
   return false;
 };
 
+/**
+ * The things that lie on `t`: the test of `covered`, with the things themselves, over the things on the table
+ * (`tab`, no hole in it, the table itself not among them) and their undersides (`under`), found once by the asker.
+ */
+const lyingOn = (tab: readonly Thing[], under: readonly number[], t: Thing): Thing[] => {
+  const top = t.p[1] + halfOf(t) - 1e-4;
+  const out: Thing[] = [];
+  let own: ReturnType<typeof footprintOf> | null = null;
+  for (let i = 0; i < tab.length; i++) {
+    const u = under[i]!;
+    if (!(u >= top) || u > top + 0.05) continue;
+    const g = tab[i]!;
+    if (g === t || hyp2(g.p[0] - t.p[0], g.p[2] - t.p[2]) > 0.3) continue;
+    own ??= footprintOf(t);
+    const theirs = footprintOf(g);
+    if (theirs.length > 0 && gapBetween(own, theirs) <= 0) out.push(g);
+  }
+  return out;
+};
+
+// A reading is by the place alone (OwedReach takes nothing else), and a stack that lies is asked for tick after
+// tick: the answer for a thing is kept beside the reading it came from, with the place it was read at, and is
+// read anew when the thing is anywhere else.
+const readSeen = new WeakMap<OwedReach, WeakMap<object, [number, number, number, boolean]>>();
+const readAt = (read: OwedReach, t: Readonly<Thing>): boolean => {
+  let seen = readSeen.get(read);
+  if (!seen) readSeen.set(read, (seen = new WeakMap()));
+  const p = t.p;
+  const was = seen.get(t);
+  if (was && was[0] === p[0] && was[1] === p[1] && was[2] === p[2]) return was[3];
+  const is = read([p[0], p[1], p[2]]) === true;
+  seen.set(t, [p[0], p[1], p[2], is]);
+  return is;
+};
+
+/**
+ * A fresh grip must leave enough reachable stacks to pay each outstanding price or fine.
+ * A removable prop does not cancel the claim on the stack beneath it (B12134). But that
+ * covered stack cannot stand in for a different stack, or be taken by the dealer through
+ * the prop. A stack already held, a roll and cash no owed hand can reach are never spares.
+ * Each hand is counted with its own reach (a price for the house and a fine for a man). Nothing
+ * is written to the world. With no reading of a hand's reach for these things (a test, a copy of the
+ * things) that hand is taken to come to every stack. The fast way out: not a stack of his, or nothing owed.
+ */
+export const owedCash = (things: Readonly<ThingsSlice>, t: Readonly<Thing>): boolean => {
+  if (!t || t.kind !== "stack" || t.owner !== "You") return false;
+  const rows = things.owed;
+  if (!rows || rows.length === 0) return false;
+  const hands: ManName[] = [];
+  const due: number[] = [];
+  for (const r of rows) {
+    if (!r || !(r.stacks > 0)) continue;
+    const i = hands.indexOf(r.hand);
+    if (i < 0) { hands.push(r.hand); due.push(r.stacks); } else due[i]! += r.stacks;
+  }
+  if (hands.length === 0) return false;
+  const list = things.list;
+  const his = (s: Thing | undefined): s is Thing => !!s && s.kind === "stack" && s.owner === "You" && moneySpotOf(s) === "pile" && liesFree(s);
+  // The stack asked for need not lie at rest: one that falls or slides loose (pulled from under, let go, knocked)
+  // is as much the last money as one that lies. Never one in a hand, on a hand's or a man's way, or past the line.
+  const loose = moneySpotOf(t as Thing) === "pile" && t.heldBy === null && (t.where === "table" || t.where === "air") &&
+    t.data.path !== true && typeof t.data.takeSince !== "number" && !("goN" in t.data) && !("homeN" in t.data) && !isPastTheLine([t.p[0], t.p[2]]);
+  if (!loose) return false;
+  const reads = reaches.get(things as ThingsSlice);
+  const comesTo = (s: Readonly<Thing>): number => {
+    let m = 0;
+    for (let i = 0; i < hands.length; i++) {
+      const read = reads?.get(hands[i]!);
+      if (!read || readAt(read, s)) m |= 1 << i;
+    }
+    return m;
+  };
+  const mine = comesTo(t);
+  if (mine === 0) return false;
+  // What is on the table (for what lies on what), and the other stacks of his that lie free, from the top down:
+  // the upper ones are the cheap ones to judge, and with spares among them nothing below is looked at.
+  const tab: Thing[] = [];
+  const under: number[] = [];
+  const others: Thing[] = [];
+  for (const g of list) {
+    if (!g || g.where !== "table" || g.kind === "table") continue;
+    tab.push(g);
+    under.push(g.p[1] - halfOf(g));
+    if (g !== t && his(g)) others.push(g);
+  }
+  others.sort((a, b) => b.p[1] - a.p[1] || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  const removable = (g: Thing): boolean =>
+    g.kind !== "stack" && !isMan(g.owner) && isFree(g) && g.data.broken !== true &&
+    typeof g.data.takeSince !== "number" && !("goN" in g.data) && !("homeN" in g.data) &&
+    (g.kind !== "roll" || (g.owner === "You" && moneySpotOf(g) === "pile")) &&
+    (g.kind !== "card" || g.owner === "You" || g.data.spot === "loose");
+  // Separate answers all the way up the column: a prop on the top stack
+  // must not make a lower stack a spare, even when we queried it first.
+  const columnCheck = (allowProps: boolean) => {
+    const known = new Map<Thing, boolean>();
+    const check = (s: Thing, deep = 0): boolean => {
+      const was = known.get(s);
+      if (was !== undefined) return was;
+      known.set(s, false);
+      if (deep >= 64) return false;
+      for (const g of lyingOn(tab, under, s)) {
+        if (!his(g) && !(allowProps && removable(g))) return false;
+        if (!check(g, deep + 1)) return false;
+      }
+      known.set(s, true);
+      return true;
+    };
+    return check;
+  };
+  const open = columnCheck(false);
+  const canReserve = () => columnCheck(true)(t as Thing);
+  if (hands.length === 1) {
+    // One hand is owed: with as many other stacks to pay with as are owed, t is spare; else t, if it can pay.
+    let spare = 0;
+    for (const s of others) {
+      if (comesTo(s) === 0 || !open(s)) continue;
+      if (++spare >= due[0]!) return false;
+    }
+    return canReserve();
+  }
+  if (!canReserve()) return false;
+  // Several hands are owed: the stacks by the hands that come to them, then the most the rows can be paid
+  // (Hall): the stacks owed that stay unpaid are the most, over the sets of hands, of what the set is owed less
+  // the stacks a hand of the set comes to. t is held back when more stay unpaid without it.
+  const sets = 1 << hands.length;
+  const at = new Array<number>(sets).fill(0);
+  for (const s of others) if (open(s)) at[comesTo(s)]!++;
+  const unpaid = (withT: number): number => {
+    let worst = 0;
+    for (let H = 1; H < sets; H++) {
+      let d = 0;
+      for (let i = 0; i < hands.length; i++) if (H & (1 << i)) d += due[i]!;
+      let c = withT & H ? 1 : 0;
+      for (let m = 1; m < sets; m++) if (m & H) c += at[m]!;
+      if (d - c > worst) worst = d - c;
+    }
+    return worst;
+  };
+  return unpaid(0) > unpaid(mine);
+};
+
 /** The free tops of the player's piles. */
 export const freeTopsOf = (things: ThingsSlice): Thing[] => {
   const mine = moneyOf(things, "You").filter(liesFree);
@@ -233,7 +374,7 @@ const most = (batch: readonly OwedRow[]): number => Math.max(1, Math.min(owes(ba
 /**
  * A MAN'S OWN READING OF HIS TAKE'S REACH (B10736, B10743): whether his take of money owed comes to a top stack
  * lying with its middle at `top` (room metres). The reading is his scene's (the table imports nothing of a man and
- * holds no number of his reach); it is handed in for one night's things and asked only by `topFor`.
+ * holds no number of his reach); it is used for aiming and fresh-grip reservations for one night.
  */
 export type OwedReach = (top: Readonly<Vec3>) => boolean;
 const reaches = new WeakMap<ThingsSlice, Map<ManName, OwedReach>>();
