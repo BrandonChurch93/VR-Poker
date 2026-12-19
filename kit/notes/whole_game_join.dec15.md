@@ -1570,3 +1570,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED j1e (clean 4d61a52cc + S8b + S9 + trial6 + lead B12904, state.ts e384741b84, moves.ts 143d8d28bf, private, no commit): typecheck exit 0; real night 4 passed (4); bench 51 passed (51) incl. stage v1 22/22 unmodified; table.refusedkeys/refusedhome/letgorule + engine.keysnight 25 passed (25).
 - MEASURED same stack without B12904: page.seatpress 12 passed (12), engine.headset 8 passed (8) one run. Real headset UNKNOWN.
 - Guard stops (not results) 10:51-10:59: test starts dipped / under the 600 MiB floor; I moved my /tmp/b11449 (42 MiB) to /dev/shm with a symlink, content hash same, nothing deleted. No build, capture, fetch, paid call.
+
+### 11:28 AM MT heartbeat (private candidate 48b83bf74)
+- Local commit 48b83bf749271e8ac2c38948584b8fe22198e16b (tree b63eaa82c9bc, parent 4d61a52cc; S8b + S9 + keys trial6 + lead B12904), in my store only, NOT pushed; bundle sha256 97cc47fcb9b9c6ec sent to the lead.
+- MEASURED on its content (mouse/emulator): typecheck 0; keys files 55/55; refusal/night 25/25; room.shaders 2/2; sound start 16 files 290 tests; game.night + engine.keysnight 26/26; engine.headset 8/8. Real headset UNKNOWN.
+- Queued on it: parts + every-tick hand check (CPU), page.seatpress, held-keys, 14 keys/mouse files, 19 reconnection files, sound family. No build, capture, fetch or paid call.
