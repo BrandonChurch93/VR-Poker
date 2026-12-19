@@ -124,6 +124,29 @@ const measuresFor = async (sal: BuiltSal, tier: "rough" | "film") => {
 // high. Draw the shipped man at both extremes. table.reserve-price checks
 // the player's order and the actual transfer without setting a pose.
 describe("the two reserve piles at the player's rail", () => {
+  it("eases both empty hands at either rail, keeps the carry whole and leaves felt takes alone", () => {
+    const seat = { at: [-0.0018, 0, -0.8591] as Vec3, forward: [0, 0, 1] as Vec3 };
+    const rest = fineRoom(FINE_PIVOTS.holdRest, seat.at, seat.forward);
+    const { steps, touch, letGo } = fineStepsOf(FINE.ticks, K);
+    const at = (top: Vec3, j: number) => fineStepAt(j, FINE.ticks, K,
+      { kind: "purchase", n: 1, top, to: holdPointOf("Sal") }, rest, seat);
+    for (const { at: [x, z] } of pileSpots("You").slice(2)) {
+      const top: Vec3 = [x, 0.809, z];
+      for (const j of [1, 2, 3]) {
+        for (const k of [j, steps - j]) expect(at(top, k)).toMatchObject({ arm: j / 4, seam: j / 4 });
+      }
+      for (let j = touch - 1; j <= letGo; j++) {
+        const step = at(top, j);
+        expect(step.arm).toBe(1);
+        expect(step.seam).toBeUndefined();
+      }
+      expect(at(top, steps)).toMatchObject({ arm: 0, up: 0, hold: rest });
+    }
+    const felt: Vec3 = [-0.33, 0.779, 0.284];
+    expect([1, 2, steps - 2, steps - 1].map(j => at(felt, j).arm)).toEqual([0.5, 1, 1, 0.5]);
+    expect(at(felt, 1).seam).toBeUndefined();
+  });
+
   for (const tier of ["rough", "film"] as const) {
     it(`${tier}: Sal takes a low or high stack from either reserve without missing or stretching`, async () => {
       await readTheList();
@@ -162,14 +185,22 @@ describe("the two reserve piles at the player's rail", () => {
             s.lookFromShoulders = s.lookFromEyes = null;
             s.lookSince = 0;
           }
-          const m = { grip: 0, ankle: 0, table: 0, at: "", head: 0, wrist: 0, slice: 0, reach: 0, touch: -1, drop: -1 };
-          let prev: { wrist: Vec3; head: Vec3 } | undefined;
+          const m = { grip: 0, ankle: 0, table: 0, at: "", head: 0, wrist: 0, left: 0, palm: 0, slice: 0, reach: 0, touch: -1, drop: -1 };
+          let prev: { wrist: Vec3; left: Vec3; hold: Vec3; head: Vec3 } | undefined;
           let feet: Vec3[] | undefined;
-          for (let j = 0; j < st.steps; j++) {
+          // Include the first idle step. A take can be steady until he lets go,
+          // yet jump as his empty hands return to the seated pose (B12103).
+          for (let j = 0; j <= st.steps; j++) {
             const t = world.tick = j * K;
+            if (j === st.steps) {
+              s.action = "idle";
+              s.actionSince = t;
+              s.args = [];
+            }
             sal.drawAt(world, t);
             root.updateMatrixWorld(true);
             const wrist = boneAt("hand_R"), head = boneAt("head"), hold = wp(sal.body.holds.R);
+            const left = boneAt("hand_L");
             const elbow = boneAt("forearm_R");
             const length = far(boneAt("upper_arm_R"), elbow) + far(elbow, wrist);
             m.reach = Math.max(m.reach, Math.abs(length - FINE_PIVOTS.armM));
@@ -180,8 +211,10 @@ describe("the two reserve piles at the player's rail", () => {
             if (prev) {
               m.head = Math.max(m.head, far(head, prev.head));
               m.wrist = Math.max(m.wrist, far(wrist, prev.wrist));
+              m.left = Math.max(m.left, far(left, prev.left));
+              m.palm = Math.max(m.palm, far(hold, prev.hold));
             }
-            prev = { wrist, head };
+            prev = { wrist, left, hold, head };
             const stood = ankles();
             feet ??= stood;
             m.ankle = Math.max(m.ankle, ...feet.map((p, i) => far(p, stood[i]!)));
@@ -199,6 +232,8 @@ describe("the two reserve piles at the player's rail", () => {
           expect(m.reach).toBeLessThan(0.0005);
           expect(m.head).toBeLessThanOrEqual(STEPS.stepMostM);
           expect(m.wrist).toBeLessThanOrEqual(STEPS.stepMostM);
+          expect(m.left).toBeLessThanOrEqual(STEPS.stepMostM);
+          expect(m.palm).toBeLessThanOrEqual(STEPS.stepMostM);
           expect(m.ankle).toBeLessThanOrEqual(BARS.ankleM);
           expect(m.slice).toBeLessThanOrEqual(BARS.headSliceM);
           expect(m.table, m.at).toBeLessThanOrEqual(BARS.intoTableM);

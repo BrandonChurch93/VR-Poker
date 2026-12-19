@@ -204,9 +204,9 @@ export interface FineStep {
   /** How much the arm is the take's: 0 the pose's own, 1 the hold above. */
   arm: number;
   /**
-   * B9591. Written by the drawer alone (./finerig.ts `fineSeamOf`) where the take began on an action cut short:
-   * the share, 0 to 1, of both arms' way from where they are drawn to the take's places. Left out: the take's
-   * places whole, as before the key was. The table's steps of his hand (`fineHoldAt`) do not read it.
+   * Share of both wrists' way from their drawn poses to the take. At a reserve pile this covers the first
+   * and last empty steps. If a previous action was cut short the drawer's longer entry (`fineSeamOf`)
+   * takes precedence. Neither ease changes the table's contact or the path of the price.
    */
   seam?: number;
 }
@@ -264,12 +264,16 @@ export const fineHoldAt = (j: number, ticks: number, k: number, ask: FineAsk, re
   if (j <= 0 || j >= steps) return { hold: rest, arm: 0, phase: "rest", f: 0 };
   const at: Vec3 = [ask.top[0], ask.top[1] + FINE.cupM, ask.top[2]];
   const over: Vec3 = [ask.to[0], ask.to[1] + FINE.cupM, ask.to[2]];
-  // The arm is the take's from its second step to the one before its last: the first and last ease the pose's own hold in and out.
-  const arm = Math.min(1, j / 2, (steps - j) / 2);
+  // At a reserve pile he may be bracing against the glass or holding
+  // his hands above a tall stack. Ease both arms over four empty steps.
+  // Touch, carry and let-go keep their original path and timing.
+  const rail = railOf(ask.top);
+  const blend = rail ? 4 : 2;
+  const arm = Math.min(1, j / blend, (steps - j) / blend);
   if (j <= touch) {
     // Out: the hold is on the stack one step before the touch and lies there on it.
     const f = clamp01(j / (touch - 1));
-    const g = railOf(ask.top) === 1 ? f : (f - FINE.outLag) / (1 - FINE.outLag);
+    const g = rail === 1 ? f : (f - FINE.outLag) / (1 - FINE.outLag);
     return { hold: lifted(lerp3(rest, at, smooth(g)), g, FINE.liftOutM), arm, phase: "out", f };
   }
   if (j <= letGo) {
@@ -300,7 +304,8 @@ export const fineStepAt = (j: number, ticks: number, k: number, ask: FineAsk, re
   // Start leaning a little earlier on the cross-body reach, so the turn at
   // the waist does not coincide with the fastest step toward the table.
   const forward = rail === 1 && h.phase === "out" ? clamp01((up - 0.55) / 0.45) : forwardOf(up);
-  return { up, forward, bend: fineBendFor(fineOwn(h.hold, seat.at, seat.forward), up, forward, rail) ?? 1, rail, hold: h.hold, arm: h.arm };
+  const seam = rail && h.arm < 1 ? h.arm : undefined;
+  return { up, forward, bend: fineBendFor(fineOwn(h.hold, seat.at, seat.forward), up, forward, rail) ?? 1, rail, hold: h.hold, arm: h.arm, seam };
 };
 
 /** The take a man's state names on `tick`: its step and its ask; null where his action is not a take with a place. */
