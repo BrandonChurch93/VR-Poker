@@ -1348,3 +1348,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 9:18 PM Dec 18 (B12189, scratch only). MEASURED on unchanged A1, engine + emulated controller hand, 19 cases: loss ends by keys_lost then night_ended lost_keys_hand (ring Sal's, his side); win: keys_won, ring home in 41 ticks, hand 3, the player's ante; tie: keys_hand_tied, ring stays staked, then the redeal's win or loss; a new headset source at the outcome changes no event tick.
 - MEASURED: while staked or lost the hands' port gives no shape of the ring, and a whole pinch at its place takes nothing (2 cases so far). Regression row engine.keys-hands.test.ts drafted; first run 2 failed (2) on my own row's read of data.path (false, not undefined): fixed, rerun queued. Elbow flip deferred; no K18 integration. A real headset is UNKNOWN.
+
+### Dec 18, 9:24 PM MT — B12189 keys/hands regression draft (mail 2473)
+- MEASURED: tests/engine.keys-hands.test.ts draft (sha1 ec466a7c3d, scratch only, not on a branch) on unchanged A1: tsc exit 0, Tests 3 passed (3), 75 s; v1 2 failed, v2 1 failed on my own assertions.
+- MEASURED: staked/lost ring never in the player's hand (pot, tie, way to Sal, Sal's side); after a win a fresh pinch on the way home takes it (t14127), pinned as measured, ruling asked.
+- NOT MEASURED: browser, full unit list, K17/K18 with it. A real headset is UNKNOWN.
