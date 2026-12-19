@@ -1429,3 +1429,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 1:42 AM MT Dec 19, B12310: lead's pack of c3d7a5d51520 indexed privately (MEASURED sha256 equal; src d2ca47ae733f, tests 441a4e13eb7b, tools d2b67eb2e264); scratch tree HEAD equal, status 0 lines. Queued behind the 5ef82909 modes row (still running): shaders, standalone build, strict host check, faces pack test, player build, slow network over the player, client journey.
 - MEASURED before-B12310 pack read on the 5ef82909 standalone dist: voices E3.02, E3.04, E3.07 in audio pack 4 with face rows in the later faces pack; B12.22 in audio pack 2. Mails 2496, 2497.
+
+- 1:57 AM MT Dec 19, B12310 on c3d7a5d5 (private): MEASURED standalone build exit 0, hostcheck --strict exit 0 with the tool's line 'PASS, 14 of 14 lines', facespack unit 'Tests 4 passed (4)', rough shaders exit 0 (142 compiled, 71 linked, 0 errors).
+- MEASURED: the film shader run and the build:play run were both STOPPED by my own floors (memory 972 MiB; RAM disk 402 MiB), not by a test. Both are queued again after I release my own scratch copies. Player build, slow guest, journey: NOT MEASURED yet.
