@@ -1451,3 +1451,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 3:10 AM MT heartbeat (joiner). MEASURED, this machine: clean d674d27f both shader rows exit 0 (film 216/108, rough 142/71, 0 errors), standalone strict hostcheck exit 0 (3,915 files, 284,926,933 bytes), facespack 4 tests passed, player build 123 files 143,304,270 bytes (list hash f0a988666c8cd432), player strict hostcheck exit 0.
 - 4e5e94d5, 04f6fba7 and a36e398b rebuilt byte-identically from the lead's three patches in a private object store (no fetch, nothing pushed). Running: d674d27f cold trace at 1,600 kbit/s; next the a36e398b player build and the same trace. Real headset UNKNOWN.
+
+- 3:25 AM MT heartbeat (joiner). MEASURED, this machine: clean d674d27f cold visit at 1,600 kbit/s: Sit down pressable 322.6 s, 0.1 s after packs/audio-3 arrived; d674d27f play probe (3 visits) and 13 unit files + contact run, exit 0.
+- Clean a36e398b (rebuilt from the lead's patch, tree equal to the lead's): player build 123 files, 143,305,080 bytes (list hash b820ccb07db1172e), strict hostcheck exit 0, until ready 95 files 50,778,427 bytes (d674d27f: 97 files, 64,666,106). Its cold trace is running. Three build tries were stopped by my own RAM floor guard before this one; receipts kept. Real headset UNKNOWN.
