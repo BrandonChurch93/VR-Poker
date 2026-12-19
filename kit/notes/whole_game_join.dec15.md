@@ -1297,3 +1297,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 5:52 PM MT closing note. Mails 2454 (sandbox status: 1,004 MiB / and 1,010 MiB /dev/shm free, no clean T7 tree here) and 2455 (open T7 failures from my records, no new run) sent. MEASURED red on T7 outside the lead's diffs: men.rollbreak 1 of 9, scene.sal.takeoff-slide 1 of 2, parts 1815 of 1838 (23 sound stand-ins). Whole T7 suite and browser files UNKNOWN.
 - State MEASURED: no vitest, queue empty, scratches restored, nothing pushed but notes. Turn ended on the lead's word; the slot is free.
+
+- 6:07 PM B12057 (mail 2456). MEASURED on T7 a97f8507ea75: takeoff-slide film 2.2 mm at age 61 = Sal's own lift (sal/built/takeoff.ts phase 3) a tick ahead of the table's thing. Scratch variant B: the row 2 passed (2), 8 take-off files passed.
+- MEASURED: shop.takeoff-table 12 failed | 6 passed under B, exact-base control not run -> cause UNKNOWN, B not proven.
+- MISS: /dev/shm free 988 MiB during a run (floor 1,000). Run stopped, controls not started. Nothing pushed but this note.
