@@ -198,8 +198,11 @@ export const factsFrom = (
  */
 export const talkForANight = (options: NightTalkOptions): NightTalk => {
   let view: GameView | null = null;
+  let payoutTicks = 0;
+  let lastPayoutTick = -1;
   const talk = createTalk({
     seed: options.seed,
+    payoutTicks: () => payoutTicks,
     memory: options.memory,
     config: options.config,
     lineSeconds: options.lineSeconds,
@@ -231,6 +234,11 @@ export const talkForANight = (options: NightTalkOptions): NightTalk => {
   return {
     talk,
     unknownNames,
+    payoutHeld: (tick) => {
+      if (tick <= lastPayoutTick) return;
+      lastPayoutTick = tick;
+      payoutTicks++;
+    },
     tell: (e, v) => {
       view = v;
       const tick = Math.max(e.tick, talk.tick);

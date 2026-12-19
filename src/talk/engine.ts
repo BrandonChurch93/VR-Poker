@@ -17,6 +17,8 @@ export interface TalkOptions {
   view?: TableView;
   /** A counted price waits for Sal's reach. Absent for nights on paper. */
   paidOrderWaits?: () => boolean;
+  /** Extra ticks the dealer's physical payout has held the next hand, zero on paper. */
+  payoutTicks?: () => number;
   /** What is remembered from earlier nights. Left out, this is a first night. */
   memory?: TalkMemory;
   config?: ShowcaseConfig;
@@ -307,7 +309,7 @@ export const createTalk = (options: TalkOptions): Talk => {
   let lastNightBust = memoryIn.lastNightBust;
   let saidTonight = new Set<string>();
   let reserved = new Set<string>();
-  let saidAt = new Map<string, number>();
+  let saidAt = new Map<string, { tick: number; payoutTicks: number }>();
   let counts = new Map<string, number>();
   let bags = new Map<string, string[]>();
   let startedTonight = new Set<string>();
@@ -568,16 +570,24 @@ export const createTalk = (options: TalkOptions): Talk => {
       return e && !fire.noAct && (fire.silent || e.act || e.detail) ? [planned(e, m, e.id, true)] : [];
     };
     if (fire.silent) return wordless();
+    // Addendum 003: mandatory calls choose from the set even if all its lines are locked.
+    // Their preference for an older line follows the pace of play, not how long the dealer's
+    // hands needed to finish. Nudges and optional speech keep the full real-time lockout.
+    const gameCall = level === 1 && !NUDGES_BETWEEN_MEN.has(m.id);
     let allowed = can.filter((e) => {
       const id = lineFor(e) as string;
       // A line that is chosen and waiting counts as just said: it is not chosen again behind itself.
-      return id !== lastLine && !reserved.has(id) && !(saidAt.has(id) && now - (saidAt.get(id) as number) < lockout);
+      if (id === lastLine || reserved.has(id)) return false;
+      const last = saidAt.get(id);
+      if (!last) return true;
+      const held = gameCall ? (options.payoutTicks?.() ?? 0) - last.payoutTicks : 0;
+      return now - last.tick - held >= lockout;
     });
     // Rule 1 beats rule 4: the game's own call is still said when its only line is locked out,
     // but never twice back to back.
     if (!allowed.length && level === 1) {
       const waived = can.filter((e) => lineFor(e) !== lastLine && !reserved.has(lineFor(e) as string));
-      if (!NUDGES_BETWEEN_MEN.has(m.id)) allowed = waived;
+      if (gameCall) allowed = waived;
       else if (waived.length) {
         // The manager's calls M8 and M9 (kit/addenda/003-nudges-between-the-men.md): the two nudges
         // between the men do not have that waiver. Inside the lockout the nudge is left out: no
@@ -585,7 +595,7 @@ export const createTalk = (options: TalkOptions): Talk => {
         // come due, so nothing is interrupted: the man says his entry to its last word and then
         // moves, and the exchange or story he is in goes on by its own rules.
         const id = lineFor(waived[0]) as string;
-        leftOut = `left out: ${id} was said ${((now - (saidAt.get(id) as number)) / hz).toFixed(1)} s ago, inside the lockout of ${T.lockoutSeconds} s; nothing is said in its place, the line the man is saying is not stopped, and he moves when that entry has ended (the manager's calls M8 and M9)`;
+        leftOut = `left out: ${id} was said ${((now - saidAt.get(id)!.tick) / hz).toFixed(1)} s ago, inside the lockout of ${T.lockoutSeconds} s; nothing is said in its place, the line the man is saying is not stopped, and he moves when that entry has ended (the manager's calls M8 and M9)`;
         return [];
       }
     }
@@ -765,7 +775,7 @@ export const createTalk = (options: TalkOptions): Talk => {
     if (!loaded || silentNow.length) silentNow.push({ v: speaking[speaking.length - 1], said: out[out.length - 1], silent: !loaded, end, quietBefore: quietFrom, ante });
     reserved.delete(item.lineId);
     saidTonight.add(item.lineId);
-    saidAt.set(item.lineId, now);
+    saidAt.set(item.lineId, { tick: now, payoutTicks: options.payoutTicks?.() ?? 0 });
     if (row.kind === "line") lastLine = item.lineId;
     /** The play whose line had the floor last, before this one. */
     const before = lastStart?.play ?? null;

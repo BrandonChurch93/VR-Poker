@@ -652,11 +652,13 @@ export interface HookLine {
  *   mayMove  asked before a man moves and before Sal does a dealer's step (the ante call, the
  *            shuffle, the deal, the call for the cards, the push of the pot); answer false while that
  *            man is saying a line and the night asks again on the next tick
+ *   payoutHeld  a due end of hand waited this tick for the dealer's physical payout
  * A bare function is taken as tell().
  */
 export interface NightHookObject {
   tell(happening: GameEvent, view: TableView): readonly HookLine[] | void;
   step?(tick: number, view: TableView): readonly HookLine[] | void;
   mayMove?(seat: SeatName, tick: number, view: TableView): boolean;
+  payoutHeld?(tick: number): void;
 }
 export type NightHook = NightHookObject | NightHookObject["tell"];

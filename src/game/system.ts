@@ -97,6 +97,10 @@ export const gameSystem = (setup: GameSetup = {}): System & { night(): Night | n
               mayMove: (seat: SeatName, tick, v) => {
                 const man = seat === "You" ? null : world.men[seat];
                 if (man && man.busyUntil !== null && tick < man.busyUntil) {
+                  // Count only extra ticks after the full scheduled payout has elapsed. A wait for a
+                  // player, a spoken line, an order or any other dealer action is not a payout hold.
+                  if (seat === dealer && night?.pending()?.what === "end_hand" &&
+                    (man.action === "push the pot" || man.action === "pull in the pot")) told?.payoutHeld?.(tick);
                   if (rowsWhole && tick >= (man.engineUntil ?? 0)) waitedAt(seat, seat as ManName);
                   return false;
                 }
