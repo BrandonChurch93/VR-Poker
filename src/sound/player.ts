@@ -66,13 +66,28 @@ export interface SkippedRow {
   file: string;
 }
 
+/** A held line that left its wait with no sample of it started (the lead's B12374). */
+export interface UnheardRow {
+  id: string;
+  key: string | null;
+  tick: number;
+  /** "its stop row came": the talk stopped it while it waited. "another row took its key": the next row under its key came while it waited. */
+  why: "its stop row came" | "another row took its key";
+  /** The night's ticks from its own row to the row that ended its wait. */
+  waitedTicks: number;
+}
+
 /** A row the player counted late and did not start. */
 export interface LateRow {
   id: string;
   key: string | null;
   tick: number;
-  /** "past the file's end": the row asks for a place at or past its file's end. "came too late": a one-shot read too long after its tick. */
-  why: "past the file's end" | "came too late";
+  /**
+   * "past the file's end": the row asks for a place at or past its file's end. "came too late": a one-shot read too
+   * long after its tick. "the same man's next line had started": a line still held for its file when the next
+   * row under its key started a voice (B12376).
+   */
+  why: "past the file's end" | "came too late" | "the same man's next line had started";
   /** The place the row asked for, in seconds into its file. */
   intoSeconds: number;
   /** The decoded file's length in seconds, where it was read. */
@@ -96,6 +111,10 @@ export interface PlayerStats {
   skipped: SkippedRow[];
   /** The first rows counted late (at most TUNING.skippedKept), each with why: so a record names the row and not only a count (the manager's call 191, M101). */
   lateRows: LateRow[];
+  /** Lines held for their file (or for the held line before them) whose wait ended with nothing of them started: they are in no other count. */
+  heldUnheard: number;
+  /** The first of them (at most TUNING.skippedKept). */
+  unheardRows: UnheardRow[];
   /** Lines started with a gain held under mix.voiceLufs by their own peak (decision B50). */
   heldByPeak: number;
   /**
@@ -565,7 +584,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     const pieces = loader.pieces(row.id);
     return pieces.length ? ((row.take % pieces.length) + pieces.length) % pieces.length : 0;
   };
-  const counts = { started: 0, notLoaded: 0, late: 0, unknown: 0, noLevel: 0, heldByPeak: 0 };
+  const counts = { started: 0, notLoaded: 0, late: 0, unknown: 0, noLevel: 0, heldByPeak: 0, heldUnheard: 0 };
   let ducked = false;
   /** B8650: the sounds that stand further down under a voice go down, and come back, with the table's turn. */
   const turnFurther = (down: boolean, seconds: number) => {
@@ -577,6 +596,17 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
   const countLate = (row: SoundEvent, why: LateRow["why"], intoSeconds: number, fileSeconds: number | null) => {
     counts.late++;
     if (lateRows.length < TUNING.skippedKept) lateRows.push({ id: row.id, key: row.key, tick: row.tick, why, intoSeconds, fileSeconds });
+  };
+  const unheardRows: UnheardRow[] = [];
+  /**
+   * Counts a held line whose wait is ended by `by` (its stop row, or the next row under its key) with nothing of
+   * it started (B12374: it was in no count, so a record of the night said nothing of it). Nothing that plays
+   * reads it. A row that is only changed while it waits (the same row, held again) is not counted.
+   */
+  const countUnheard = (held: SoundEvent | undefined, by: SoundEvent, why: UnheardRow["why"]) => {
+    if (!held || held.kind !== "line" || (by.action === "play" && held.id === by.id && held.tick === by.tick)) return;
+    counts.heldUnheard++;
+    if (unheardRows.length < TUNING.skippedKept) unheardRows.push({ id: held.id, key: held.key, tick: held.tick, why, waitedTicks: Math.max(0, by.tick - held.tick) });
   };
   /** Counts a row skipped for a file not loaded, and keeps the first few to name them in the stats line. */
   const skip = (row: SoundEvent) => {
@@ -836,6 +866,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     // the lag up. The night does not move. A third row under the key that comes while this one waits takes
     // its place, as with any held row, and a stop row ends the wait.
     if (row.key !== null && notBefore.has(row.key)) {
+      countUnheard(waiting.get(row.key), row, "another row took its key");
       waiting.delete(row.key);
       notBefore.delete(row.key);
     }
@@ -859,6 +890,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
           }
         }
         if (wait > 0) {
+          countUnheard(waiting.get(row.key), row, "another row took its key");
           waiting.set(row.key, row);
           notBefore.set(row.key, worldTick + wait);
           loader.want([row.id]);
@@ -867,7 +899,25 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
         }
       }
     }
-    if (begin(row, late ? lateTicks : 0)) return;
+    if (begin(row, late ? lateTicks : 0)) {
+      // AN OLDER HELD LINE DOES NOT START OVER THE NEWER ONE (the lead's B12376, Dec 19, 2026). A line still held
+      // for its file under this key, while this row has just started a voice under the key, is let go and counted
+      // late. The talk writes no stop row for a line that ran to its end on the night (src/sound/system.ts), and
+      // the same man's next line can start on that very tick: a held line whose file landed then was still a
+      // part of a tick short of its own end, started at its first sample and ended the newer voice
+      // (tests/talk.heldolder.test.ts; one tick wide, where the line's length is a little over a whole tick).
+      // Later than that it was counted late already (`begin`, "past the file's end"). The same key only; nothing
+      // of the newer voice is changed; a row that started nothing (an id not on the list) lets nothing go.
+      if (row.key !== null && keyed.get(row.key)?.row === row) {
+        const older = waiting.get(row.key);
+        if (older && older.kind === "line" && !older.loop && !(older.id === row.id && older.tick === row.tick)) {
+          waiting.delete(row.key);
+          notBefore.delete(row.key);
+          countLate(older, "the same man's next line had started", ((older.offsetTicks + Math.max(0, worldTick - older.tick - 1)) / clock.tickHz) * older.rate, null);
+        }
+      }
+      return;
+    }
     // PAST ITS OWN END, AND NOT HERE (the lead's B9252, Dec 16, 2026: leaving and returning). Its file is not decoded,
     // and by the length the list gives it the night is already at or past its end: nothing of it can sound. It is
     // counted as `begin` counts it when the file is here, and it is not held and its file is not asked for. Seen
@@ -889,6 +939,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
       // Held under its own key, so that its stop row and its change rows reach it while it waits. A sound
       // under a key that is no loop (the shop's blast, as its row is written) is held so too: held under a
       // name of the player's own it would start after its stop row (tests/livesound.demand, seen red).
+      countUnheard(waiting.get(row.key), row, "another row took its key");
       waiting.set(row.key, row);
       if (long) loader.want([row.id]);
       void loader.demand?.(row.id, pieceIndexOf(row));
@@ -908,6 +959,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     if (row.key === null) return;
     if (row.action === "stop") {
       givenUp.delete(row.key);
+      countUnheard(waiting.get(row.key), row, "its stop row came");
       waiting.delete(row.key);
       notBefore.delete(row.key);
       const v = keyed.get(row.key);
@@ -1148,7 +1200,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
         turnFurther(voice, TUNING.duckSeconds);
       }
     },
-    stats: (): PlayerStats => ({ running, started: counts.started, playing: keyed.size + loose.size, waitingForFile: waiting.size - notBefore.size, waitingForLine: notBefore.size, notLoaded: counts.notLoaded, late: counts.late, unknown: counts.unknown, noLevel: counts.noLevel, skipped: [...skipped], lateRows: [...lateRows], heldByPeak: counts.heldByPeak, ...guardStats() }),
+    stats: (): PlayerStats => ({ running, started: counts.started, playing: keyed.size + loose.size, waitingForFile: waiting.size - notBefore.size, waitingForLine: notBefore.size, notLoaded: counts.notLoaded, late: counts.late, unknown: counts.unknown, noLevel: counts.noLevel, skipped: [...skipped], lateRows: [...lateRows], heldUnheard: counts.heldUnheard, unheardRows: [...unheardRows], heldByPeak: counts.heldByPeak, ...guardStats() }),
     /** For tests: the keys sounding now. */
     sounding: (): string[] => [...keyed.keys()].sort(),
     /** For tests (B8650): the sounds that stand further down under a voice, sounding now: the id, the dB, and the gain of its own. */
