@@ -158,7 +158,14 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
       // asks once over. The pageshow asks nothing and starts nothing (src/sound/loader.ts, broughtBack).
       const mine = loader;
       onPageBroughtBack(() => mine.broughtBack());
-      start = await loader.start();
+      // B12689 (trial, over S1): until the start has answered the page draws no frame, so nothing counts the
+      // seconds of a sound pack that stands still (the probe's pack). Until then the browser's own frames do.
+      const stopCounting = deps.fetchBytes ? () => {} : countStallsUntilStarted(() => (deps.now ? deps.now() : performance.now() / 1000), born);
+      try {
+        start = await loader.start();
+      } finally {
+        stopCounting();
+      }
       if (start.state === "ready") {
         // The check at load (M39): a row through a band with a loudness and no lufsAfterBand stops the
         // start here, with the error that names it, and not a night in the middle.
@@ -316,6 +323,32 @@ export const siteFetch =
     if ((answer.headers.get("content-type") ?? "").startsWith("text/html")) return null;
     return answer.arrayBuffer();
   };
+/**
+ * B12689 (trial). Looks at the sound packs on their way once for every frame the BROWSER gives (requestAnimationFrame),
+ * from now until the returned function is called. A page that is hidden gets no frame, so its time is not counted;
+ * a long pause counts one small step (watchAudioPackStalls). It ends by itself when the page shuts down for good or
+ * the packs were cleared, and where the browser gives no frames nothing is counted (as before). It asks nothing and
+ * decides nothing of the game: a pack it stops is a failed ask, asked again by the rules already there.
+ */
+const countStallsUntilStarted = (now: () => number, born: number): (() => void) => {
+  const g = globalThis as { requestAnimationFrame?: (f: () => void) => number; cancelAnimationFrame?: (id: number) => void };
+  if (typeof g.requestAnimationFrame !== "function") return () => {};
+  let over = false;
+  let id: number | null = null;
+  const frame = () => {
+    id = null;
+    if (over || pageShutDown() || packsGeneration() !== born) return;
+    watchAudioPackStalls(now());
+    id = g.requestAnimationFrame!(frame);
+  };
+  id = g.requestAnimationFrame(frame);
+  return () => {
+    over = true;
+    if (id !== null && typeof g.cancelAnimationFrame === "function") g.cancelAnimationFrame(id);
+    id = null;
+  };
+};
+
 const browserFetch = siteFetch({ packed: fetchPackedAudio, looseAllowed: canFetchLooseAudio, fetch: (url) => fetch(url) });
 
 const browserAudio = (): AudioLike | null => {
