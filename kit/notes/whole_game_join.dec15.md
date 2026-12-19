@@ -1420,3 +1420,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 12:55 AM MT Dec 19, B12272 on the dac14faf scratch tree: MEASURED tools/modepass.mjs --tier rough --probe-minutes 10 exit 1, 1,088 s: its probe line FAIL (no end in 600 s after a real click on Sit down; cause UNKNOWN), its 8 face viewer lines pass over 657 rows. Mail 2492.
 - Row 20 slownet running, then my own untracked read-only looks (bad values, probe state). Built site served from this machine, not the live address. Real headset UNKNOWN.
+
+- 1:10 AM MT Dec 19, B12272 on the dac14faf scratch tree: MEASURED tools/slownet.mjs exit 1, 690 s: its line on lines called after their files passes (26 lines, 0 missed); its frozen-man line is NOT MEASURED by its own words; Sit down could be pressed only 368.3 s after the page was asked for at 1,600 kbit/s.
+- MEASURED 11 addresses the review menu tool does not open (my untracked read-only script): 0 page errors; unknown name and a second seed give no console note. B12293: waiting for the lead's committed revision; staging scripts ready. Mails 2493, 2494.
