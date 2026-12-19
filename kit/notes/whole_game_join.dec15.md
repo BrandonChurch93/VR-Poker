@@ -1531,3 +1531,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED (emulator; real headset UNKNOWN): H3 live diag, tick after the break: source kinds tracked/tracked, lostTicks 0, game tracked false/false; whole engine.headset on H3 running.
 - MEASURED keys trial4 (mouse.ts + system.ts, private, no commit): 20 controls 20 passed, regression 5 passed; page.seatpress, replay, 16-file list NOT RUN yet.
 - No push but this note, no fetch, no picture, no build, no paid call.
+
+- 9:07 AM MT Dec 19 (joiner): MEASURED on clean a8ed5d736fba (job g7): typecheck exit 0; fan-motion + mouse-fanrow 4 passed (4); room.shaders rough tier 1 passed; film tier STOPPED by my memory floor guard (not a test result, UNKNOWN); 7 keys unit files 52 passed (52).
+- MEASURED (emulator only; real headset UNKNOWN): the resume-read change over 43416dde6: whole unchanged engine.headset 8 passed (8) incl. M45; keys trial4 (private) page.seatpress 12 passed (12).
+- MEASURED: released 222 MiB of my rebuildable scratch (wt/pk/public, 3,896 tracked files equal to HEAD, sha256 list kept); B12660 bundle c79a45e3f01e verified, 4bc87c256af3 unbundled (no fetch); job g8 on it started 9:06:34 MT, NOT reported yet.
+- No push but this note, no fetch, no picture, no build, no paid call.
