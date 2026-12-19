@@ -732,6 +732,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
         // Do not give a closed hand the neighbouring prop during the rest of its close window.
         if (hit?.reserved) {
           m.closedAt = -1;
+          // The table can also read a close directly from the fingers. Do
+          // not let this same pinch accuse a passing card of being grabbed.
+          m.awaitingOpen = true;
           hit = undefined;
         }
         if (hit) {

@@ -51,7 +51,7 @@ const TO_HOLD: Quat = qAxis([1, 0, 0], -Math.PI / 2);
 const OPENING = { inM: 0.06, overM: 0.04 } as const;
 
 const side = (t: Thing): HandSide | null => (t.heldBy === "left" || t.heldBy === "right" ? t.heldBy : null);
-const mine = (t: Thing) => t.kind === "card" && t.data.seat === "You" && spotOf(t) !== "deck" && spotOf(t) !== "discards";
+const mine = (t: Thing) => t.kind === "card" && t.data.seat === "You" && !table.dealersPile(t);
 /**
  * WHAT THE PORT THROWS AWAY (ruling B2090, 3; the row tests/hands.table-port-alloc.test.ts). MEASURED with the page's
  * garbage harness on a merge with next20, night.first seed 2, 7,200 ticks: 82.45 and 85.90 MB in two reads were made
@@ -472,7 +472,7 @@ export const realTablePort = (): TablePort => {
       }
       if (unavailable(world, t)) continue;
       if (isFree(t) || (t.data.path && t.where === "air")) {
-        if (!table.cashNotForAHand(world.things, t)) out.push(seenShapeOf(world, t));
+        if (!table.reservedForDealer(world.things, t)) out.push(seenShapeOf(world, t));
         else if (intent === "aim") out.push({ ...seenShapeOf(world, t), reserved: true });
       }
     }

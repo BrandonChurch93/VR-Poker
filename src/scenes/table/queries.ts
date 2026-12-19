@@ -15,7 +15,7 @@ import { floorBoundsOf, footprintOf, gapBetween, keptOutlineOf, shapeAt } from "
 import { forgetFloorPickup, rememberFloorPickup } from "./floor-pickup";
 import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf, type Kind } from "./kinds";
 import { BOWL_SEAT, HAND_FLAT, SIM, type HeadsSaid, clampInRoom, clampVelocity, groundAt, halfOf, HELD_AT_AXIS, HELD_ROUND, heldRound, inItsSeat, nearItsSeat, isFlat, isFree, keepOut, letFly, pileAt, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
-import { FAN, cardsOf, dropHomeWay, fanCardPose, guideLiftTicks, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
+import { FAN, cardsOf, dealersPile, dropHomeWay, fanCardPose, guideLiftTicks, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
 import { dollarsWorth, isBrokenRoll, isMoney, isPastLineOf, moneyOf, moneySpotOf, pileTurnOf, potPlace, stacksWorth } from "./money";
 import { moneySpots, pileSpots } from "./layout";
 import { dieSnap } from "./dieface";
@@ -155,6 +155,8 @@ export const collectedCash = (t: Readonly<Thing>): boolean => {
 };
 /** Fresh grips cannot take money during collection or the last stacks a price or fine needs. */
 export const cashNotForAHand = (things: Readonly<ThingsSlice>, t: Readonly<Thing>): boolean => collectedCash(t) || owedCash(things, t);
+/** Keep visible piles in the aim ranking so a press cannot pass through them. */
+export const reservedForDealer = (things: Readonly<ThingsSlice>, t: Thing): boolean => dealersPile(t) || cashNotForAHand(things, t);
 /** Everything a hand at `point` could take, nearest first; of things equally near, the one on top. */
 export const grabbable = (things: ThingsSlice, point: Vec3, radius: number = HAND.grabRadiusM): Grabbable[] => {
   const out: (Grabbable & { y: number; reserved: boolean })[] = [];
@@ -173,7 +175,7 @@ export const grabbable = (things: ThingsSlice, point: Vec3, radius: number = HAN
     const row = isCard(t) && spotOf(t) === "row" && t.data.seat === "You" && (!t.data.path || typeof t.data.homeN === "number");
     const id = row ? FAN_ID : t.id;
     if (out.some((g) => g.id === id)) continue;
-    out.push({ id, distance, grip: row ? "card fan" : kindOf(t.kind).grip, y: t.p[1], reserved: owedCash(things, t) });
+    out.push({ id, distance, grip: row ? "card fan" : kindOf(t.kind).grip, y: t.p[1], reserved: reservedForDealer(things, t) });
   }
   out.sort((a, b) => a.distance - b.distance || b.y - a.y || (a.id < b.id ? -1 : 1));
   // Removing a reserved stack before sorting could give a press on it to a lighter beside it.
@@ -319,11 +321,10 @@ export const hold = (things: ThingsSlice, id: string, side: HandSide, grip: Pose
     return poseFan(things, "You", grip, side).length > 0;
   }
   const t = thingById(things, id);
-  if (!t || t.data.broken === true || t.where === "away" || t.where === "man" || typeof t.data.takeSince === "number" || isBrokenRoll(t) || cashNotForAHand(things, t)) return false;
+  if (!t || t.data.broken === true || t.where === "away" || t.where === "man" || typeof t.data.takeSince === "number" || isBrokenRoll(t) || reservedForDealer(things, t)) return false;
   if (isCard(t)) {
     if (spotOf(t) === "fan") pinchOut(things, id);
     else if (spotOf(t) === "row" || spotOf(t) === "flying") t.data.spot = "loose";
-    else if (spotOf(t) === "deck" || spotOf(t) === "discards") { t.data.spot = "loose"; t.data.seat = ""; }
   }
   // Only a new lift from the floor replaces the original outline. Catching
   // the same thing again in mid-air must not move the reserved place.
@@ -1228,6 +1229,9 @@ export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: strin
   for (const t of things.list) {
     // The bowl of peanuts in its seat takes no push (things.ts, BOWL_SEAT): a hand reaches level into it.
     if (!isFree(t) || t.where === "air" || inItsSeat(t)) continue;
+    // A refused grab still leaves an empty palm here. Do not scatter Sal's
+    // piles. A dealt, dropped or returning card is not in either pile.
+    if (dealersPile(t)) continue;
     if (t.p[1] + halfOf(t) < palm || t.p[1] - halfOf(t) > now[1] + HAND.palmBelowM) continue;
     const dx = t.p[0] - now[0];
     const dz = t.p[2] - now[2];

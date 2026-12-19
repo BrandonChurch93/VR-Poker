@@ -4887,7 +4887,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       } else if (mans && (!shape || dist(headAt, mans.p) < dist(headAt, shape.p))) {
         if (atEase(side) && dist(touchPose(side, mans).p, shoulderNow(side, c)) <= ARM_FULL_M) touch(side, mans);
       } else if (shape?.reserved) {
-        // The press was on money, not empty space. A drag must not turn the player's
+        // The press was on a reserved pile, not empty space. A drag must not turn the player's
         // head (which can clear an unseen shop item) or take a different object.
         return;
       } else if (!shape) s.looking = true;

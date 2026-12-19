@@ -28,8 +28,8 @@ import { loseKeys, stakeKeys, stepKeysTaken, winKeys } from "./keysend";
 import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, readStruck, release, releaseTo, returnLostPlay, laidAsOne, knockAt, putAtSeat, stepCardThrows, throwOf } from "./queries";
 import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
 import { glassArms } from "../../hands/glass-arms";
-import { refuseCashGrip } from "../../hands/release";
-import { cashNotForAHand } from "./queries";
+import { refuseGrip } from "../../hands/release";
+import { reservedForDealer } from "./queries";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
 import { handsTuning } from "../../hands/tuning";
 import { setTable } from "./setup";
@@ -781,8 +781,8 @@ export const system: System = {
       // stepOwed, before reading its provisional grip or carrying anything.
       const claim = hand.holds !== null && hand.holds !== was.holds
         ? things.list.find(t => t.id === hand.holds) : undefined;
-      const refused = claim && cashNotForAHand(things, claim);
-      if (refused) refuseCashGrip(hand, more, safeTick);
+      const refused = claim && reservedForDealer(things, claim);
+      if (refused) refuseGrip(hand, more, safeTick);
       const held = hand.holds !== null && more?.thing ? more.thing : null;
       const byGrip = held !== null;
       let knockTick = was.knockTick;

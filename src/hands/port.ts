@@ -7,7 +7,7 @@ import type { HandSide, Pose, Quat, Vec3, World } from "../core/world";
 
 /** A thing as a hand meets it. */
 export interface ThingShape {
-  /** Visible while aiming but not a possible hold: money already charged to the player. */
+  /** Visible while aiming but not a possible hold: committed money, deck or discards. */
   reserved?: true;
   id: string;
   kind: string;

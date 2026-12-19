@@ -31,6 +31,8 @@ export const cardsOf = (things: ThingsSlice): Thing[] => things.list.filter(isCa
  */
 export type CardSpot = "deck" | "discards" | "row" | "fan" | "loose" | "flying";
 export const spotOf = (t: Thing): CardSpot => t.data.spot as CardSpot;
+/** The deck and dead discards are Sal's piles, even though their owner is null. */
+export const dealersPile = (t: Thing): boolean => isCard(t) && (spotOf(t) === "deck" || spotOf(t) === "discards");
 
 const THICK = kindOf("card").size[1];
 const CARD_LONG = kindOf("card").size[2];

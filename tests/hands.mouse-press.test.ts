@@ -19,7 +19,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { createEngine } from "../src/core/engine";
 import { makeSystems } from "../src/core/systems";
-import type { HandSide, Vec3 } from "../src/core/world";
+import type { HandSide, Vec3, World } from "../src/core/world";
 import { HAND_SIDES } from "../src/core/world";
 import { dist } from "../src/hands/math";
 import { graspPose } from "../src/hands/poses";
@@ -107,6 +107,7 @@ const bench = (side: HandSide) => {
     );
     let farthestM = fromShoulder();
     let took = false;
+    let heldAny: string | null = null;
     let pushedM = rest ? dist(glass().p, rest) : 0;
     const step = () => {
       engine.step(1);
@@ -115,6 +116,7 @@ const bench = (side: HandSide) => {
       // the keys may go to the other hand
       if (world.hands.left.holds === id || world.hands.right.holds === id)
         took = true;
+      heldAny ??= world.hands.left.holds ?? world.hands.right.holds;
     };
     mouse.push(world.tick, { type: "down" });
     for (let i = 0; i < ticks; i++) step();
@@ -144,6 +146,7 @@ const bench = (side: HandSide) => {
       graspM,
       farthestM,
       took,
+      heldAny,
       movedMm: after ? Math.max(pushedM, dist(after.p, lay)) * 1000 : Number.NaN,
       holdsAfter: world.hands.left.holds ?? world.hands.right.holds,
     };
@@ -173,6 +176,25 @@ const onePerPlace = (shapes: ThingShape[]): ThingShape[] => {
     return true;
   });
 };
+
+// Project the old deck target explicitly. It must still block a mouse press even
+// though the deck is deliberately absent from the list of things one may take.
+const deckCards = (world: World) =>
+  world.things.list.filter((t) => t.kind === "card" && t.data.spot === "deck");
+const dealersDeck = (world: World): ThingShape | null => {
+  const first = deckCards(world)[0];
+  return first ? tablePort.shape(world, first.id) : null;
+};
+const deckLies = (world: World): string[] =>
+  deckCards(world).map((t) => `${t.id} ${t.where} ${t.p.map((v) => v.toFixed(4)).join(",")}`);
+const moneyOf = (world: World) => ({
+  his: world.game.view?.seats.You.dollars ?? null,
+  all: world.game.view?.totalDollars ?? null,
+  things: world.things.list
+    .filter((t) => t.id.startsWith("stack.You.") || t.id.startsWith("roll.You."))
+    .map((t) => `${t.id} ${t.where} ${String(t.heldBy)}`)
+    .sort(),
+});
 
 describe("a press of the mouse hand stays on its arm (ruling B1275)", () => {
   const was = HOVER.onArm;
@@ -227,16 +249,33 @@ describe("a press of the mouse hand stays on its arm (ruling B1275)", () => {
           "roll.You.0",
           "stack.You.*",
         ]);
+        // the deck's place is pressed whether or not the port lists it (B12196): one place, as before
+        const deck = dealersDeck(b.world);
+        expect(deck, `${side}: the deck lies on the felt`).not.toBeNull();
+        expect(deckCards(b.world).length, `${side}: cards in the deck`).toBe(52);
         let pressed = 0;
-        for (const shape of onePerPlace(all)) {
+        let deckPressed = 0;
+        for (const shape of onePerPlace([...all, deck!])) {
           if (pressReachesAsNow(tablePort, b.world, shape, side)) continue;
           // his own glass goes to the hand nearer it (ruling B1286, 1): tests/hands.mouse-reach.test.ts holds that
           if (playersOwn(tablePort, b.world, shape)) continue;
           if (dist(graspPose(side, config, shape).p, b.S) <= ARM_M) continue;
           b.stands(shape.id, shape.p);
+          const atDeck = shape.kind === "card" && shape.id === deck!.id;
+          const deckBefore = atDeck && deckLies(b.world);
+          const moneyBefore = atDeck && moneyOf(b.world);
           const r = b.press(shape.id);
           if (!r.aimed) continue; // not in the frame from the seat: the pointer cannot be put on it
           pressed++;
+          if (atDeck) {
+            deckPressed++;
+            const at = `${side} hand, the deck's place (${shape.id})`;
+            expect(r.heldAny, `${at}: a thing in either hand on a tick of the press`).toBeNull();
+            expect(deckLies(b.world), `${at}: the 52 cards as they lay`).toEqual(deckBefore);
+            expect(moneyOf(b.world), `${at}: the money as it was`).toEqual(moneyBefore);
+            if (process.env.PRESS_ROWS)
+              console.log(`${at}: listed by the port ${all.some((s) => s.id === shape.id)}; held on any tick ${String(r.heldAny)}; deck and money unchanged`);
+          }
           const say = `${side} hand, ${shape.id} (grasp ${r.graspM.toFixed(3)} m)`;
           if (process.env.PRESS_ROWS)
             console.log(
@@ -250,6 +289,7 @@ describe("a press of the mouse hand stays on its arm (ruling B1275)", () => {
           expect(r.holdsAfter, `${say}: the hand is empty after`).toBeNull();
           expect(r.movedMm, `${say}: moved, mm`).toBe(0);
         }
+        expect(deckPressed, `${side}: presses at the deck's place`).toBe(1);
         expect(
           pressed,
           `${side}: things past the arm that were pressed`,

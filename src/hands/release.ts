@@ -17,10 +17,10 @@ export const releaseHold = (st: HandState, m: HandMore, tick: number): void => {
   clearGrip(st, m, tick);
 };
 
-// The table confirmed another hand took this stack on this very tick.
+// The table confirmed this object was reserved on this very tick.
 // The fingers did close (the shop hears that); no hold or throw occurred.
 // Consume this squeeze instead of assigning a neighbouring stack next tick.
-export const refuseCashGrip = (st: HandState, m: HandMore, tick: number): void => {
+export const refuseGrip = (st: HandState, m: HandMore, tick: number): void => {
   clearGrip(st, m, tick);
   m.grabbedAt = -1;
   m.awaitingOpen = true;
