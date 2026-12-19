@@ -1,7 +1,7 @@
 // XR stake lost while still held. No bet until tracking resumes, the same
 // stack is taken up again and deliberately carried across the line.
 // The clock runs from stable money, not just this one stack (hands/moves.ts).
-import { homeOf } from "../src/scenes/table/queries";
+import { HAND, homeOf, OWN_PLACE_M } from "../src/scenes/table/queries";
 import { wholeFreeNear } from "../src/scenes/table/putplace";
 import { yawOf } from "../src/scenes/table/kinds";
 import { describe, expect, it } from "vitest";
@@ -18,13 +18,16 @@ import { jointsOf } from "../src/hands/skeleton";
 import { lerp3, qSlerp, add } from "../src/hands/math";
 import { tablePort } from "../src/hands/table-port";
 import { isPastLineOf } from "../src/scenes/table";
-import { halfOf } from "../src/scenes/table/things";
-import { OWN_PLACE_M } from "../src/scenes/table/queries";
+import { halfOf, radiusOf } from "../src/scenes/table/things";
 import { depthBetween, footprintOf } from "../src/scenes/table/landing";
 
 const past = (p: Vec3) => isPastLineOf("You", [p[0], p[2]]);
-const cases = ["displaced", "clear", "clear then brush roll"] as const;
+// Independently vary the way in (which can obstruct the stack's home)
+// and the way out (which can brush a different, uncommitted roll).
+const cases = ["displaced", "clear", "clear then brush roll", "displaced then brush roll"] as const;
 function play(mode: "tracked" | "controller", scenario: (typeof cases)[number]) {
+  const displaced = scenario.startsWith("displaced");
+  const brush = scenario.endsWith("brush roll");
   const engine = createEngine({ seed: 2, systems: makeSystems({ playerByHands: true }).systems });
   const w = engine.world,
     hz = config.clock.tickHz,
@@ -94,7 +97,7 @@ function play(mode: "tracked" | "controller", scenario: (typeof cases)[number]) 
     const sh = tablePort.shape(w, o.id)!,
       p = graspPose("left", config, sh);
     // The straight reach nudges the adjacent pile. The higher approach leaves home clear.
-    if (!again && scenario !== "displaced") go(up(rest, 0.18), 12);
+    if (!again && !displaced) go(up(rest, 0.18), 12);
     go(up(p, 0.12), 32);
     go(p, 16);
     step(6);
@@ -134,7 +137,7 @@ function play(mode: "tracked" | "controller", scenario: (typeof cases)[number]) 
   expect(past(stake.p)).toBe(false);
   const home = homeOf(w.things, stake)!;
   const free = wholeFreeNear(list(), stake, home.at[0], home.at[1], yawOf(home.q))!;
-  if (scenario === "displaced") expect(free.moved).toBeGreaterThan(0);
+  if (displaced) expect(free.moved).toBeGreaterThan(0);
   else expect(free.moved).toBe(0);
   const commit = Math.round(config.game.commitSeconds * hz);
   const loss = w.tick;
@@ -185,17 +188,40 @@ function play(mode: "tracked" | "controller", scenario: (typeof cases)[number]) 
   expect(w.hands.more.left.v).toEqual([0, 0, 0]);
   let slept = -1,
     busyAt = -1;
+  const ourRoll = list().find((t) => t.kind === "roll" && t.owner === "You" && t.where === "table")!;
+  expect(ourRoll.asleep).toBe(true);
+  const wasAt = ourRoll.p.slice(), half = halfOf(ourRoll);
+  let touch = -1, lastMotion = -1, crossed = false;
+  const moving = new Set<string>();
   const upTick = w.tick;
   observe = (t) => {
+    if (reads.length) return;
     if (slept < 0 && stake.where === "table" && stake.asleep) slept = t;
-    if (!reads.length && tablePort.playerThingsBusy(w, "money")) busyAt = t;
+    if (tablePort.playerThingsBusy(w, "money")) busyAt = t;
+    crossed ||= past(ourRoll.p);
+    if (slept < 0) return;
+    for (const g of list()) {
+      if (g.owner === "You" && (g.kind === "roll" || g.kind === "stack") && !g.asleep) moving.add(g.id);
+    }
+    if (touch < 0 && !ourRoll.asleep) {
+      // pushWith records the actual palm centre. An unrelated wake or a
+      // second stack shifting must not explain a later commitment.
+      const { p, holds } = w.things.handWas.left;
+      expect(holds).toBeNull();
+      expect([ourRoll.data.byX, ourRoll.data.byZ]).toEqual([p[0], p[2]]);
+      expect(Math.hypot(p[0] - wasAt[0], p[2] - wasAt[2])).toBeLessThanOrEqual(HAND.pushRadiusM + radiusOf(ourRoll));
+      expect(Math.abs(p[1] - wasAt[1])).toBeLessThanOrEqual(HAND.palmBelowM + half);
+      touch = t;
+    }
+    if (Math.hypot(...ourRoll.v) > 1e-4) lastMotion = t;
   };
   open();
   step(12);
   go(up(h, 0.13), 12);
-  go(scenario === "clear" ? up(rest, 0.18) : rest, 36);
+  const withdraw = w.tick;
+  go(brush ? rest : up(rest, 0.18), 36);
   step(10 * hz);
-  const when = Math.max(slept, busyAt) + commit;
+  const when = (brush ? lastMotion : slept) + commit;
   if (process.env.XR_RELEASE_TRACE === "1")
     console.log(
       JSON.stringify({
@@ -211,12 +237,29 @@ function play(mode: "tracked" | "controller", scenario: (typeof cases)[number]) 
         upTick,
         slept,
         busyAt,
+        wasAt,
+        touch,
+        lastMotion,
+        crossed,
+        moving: [...moving],
         reads,
         events,
       }),
     );
   expect(slept).toBeGreaterThanOrEqual(upTick);
-  expect(busyAt > slept).toBe(scenario === "clear then brush roll");
+  expect(crossed).toBe(false);
+  expect([...moving]).toEqual(brush ? [ourRoll.id] : []);
+  if (brush) {
+    expect(touch).toBeGreaterThanOrEqual(withdraw);
+    expect(touch).toBeLessThan(withdraw + 36);
+    expect(touch).toBeGreaterThan(slept);
+    expect(lastMotion).toBeGreaterThan(touch);
+    expect(busyAt).toBe(lastMotion);
+  } else {
+    expect(touch).toBe(-1);
+    expect(lastMotion).toBe(-1);
+    expect(busyAt).toBeLessThanOrEqual(slept);
+  }
   expect(reads).toEqual([{ tick: when, move: { do: "push_stacks", stacks: 1 } }]);
   expect(events).toMatchObject([{ tick: when, event: { kind: "move", move: "bet", seat: "You", dollars: 10, stacks: 1 } }]);
   expect(count()).toBe(before - 1);
