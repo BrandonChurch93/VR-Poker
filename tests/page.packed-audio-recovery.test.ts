@@ -46,6 +46,55 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+describe("B12346: deferred audio follows the decoder that passed the probe", () => {
+  // One Opus effects pack corresponds to two MP3 packs. Layout and order of
+  // the index entries are deliberately different from the real build.
+  const files = Array.from({ length: 12 }, (_, i) => "packs/group-" + i + ".bin");
+  const entries = {
+    "audio/opus/decode-test.ogg": [0, 0, 1],
+    [first]: [1, 0, 1],
+    [last]: [1, 1, 1],
+    "audio/opus/sfx/chip.ogg": [2, 0, 1],
+    "audio/opus/sfx/beer.ogg": [2, 1, 1],
+    "audio/opus/voice/F1.03.ogg": [3, 0, 1],
+    "audio/opus/music/tape.ogg": [4, 0, 1],
+    "audio/mp3/decode-test.mp3": [5, 0, 1],
+    "audio/mp3/sfx/beer.mp3": [8, 0, 1],
+    "audio/mp3/voice/A1.01.mp3": [6, 0, 1],
+    "audio/mp3/voice/A1.02.mp3": [6, 1, 1],
+    "audio/mp3/sfx/chip.mp3": [7, 0, 1],
+    "audio/mp3/voice/F1.03.mp3": [9, 0, 1],
+    "audio/mp3/music/tape.mp3": [10, 0, 1],
+    "audio/mp3/voice/A1.01.json": [11, 0, 1],
+  };
+  const dual = () => host((file, n) => {
+    if (file === "packs/manifest.json") return Response.json({ ...manifest, audioPacks: files, sizes: {} });
+    if (file === catalog) return Response.json({ v: 1, packs: files, entries, firstLoadPacks: 3 });
+    if (file === files[6] && n === 1) return new Response("", { status: 503 });
+    if (files.includes(file)) return new Response(new Uint8Array([1, 2, 6].includes(files.indexOf(file)) ? 2 : 1));
+  });
+  it("warms both split groups and shares the retry with the MP3 reader, never asking for the rejected set", async () => {
+    const h = dual();
+    prefetchDeferredPacks("./", 99, "second");
+    await vi.waitFor(() => expect(h.forFile(files[8])).toHaveLength(1));
+    expect(await fetchPackedAudio("audio/mp3/voice/A1.01.mp3")).toHaveProperty("byteLength", 1);
+    expect(h.forFile(files[6]).map(c => c.cache)).toEqual([undefined, "reload"]);
+    expect(h.forFile(manifest.faces)).toHaveLength(1);
+    expect(h.calls.filter(c => c.file.endsWith(".bin")).map(c => files.indexOf(c.file)).sort()).toEqual([6, 6, 7, 8]);
+  });
+  it.each([
+    { set: "first" as const, limit: 99, expected: [1, 2] },
+    { set: "second" as const, limit: 1, expected: [6, 6] },
+    { set: null, limit: 99, expected: [] },
+  ])("respects the first-load selection for $set at limit $limit", async ({ set, limit, expected }) => {
+    const h = dual();
+    prefetchDeferredPacks("./", limit, set);
+    await vi.waitFor(() => expect(h.forFile(manifest.faces)).toHaveLength(1));
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(h.calls.filter(c => c.file.endsWith(".bin")).map(c => files.indexOf(c.file))).toEqual(expected);
+  });
+});
+
 describe("B9279: the public player's packed voices recover as a group", () => {
   it.each(["offline", "not JSON", "no entries", "missing tail", "wrong binary"])(
     "shares one clean index retry after %s, including with prefetch", async (problem) => {

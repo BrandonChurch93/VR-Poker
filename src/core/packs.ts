@@ -5,6 +5,8 @@
 // In dev mode or unit tests without dist/packs/manifest.json, every function returns null
 // so callers fall back seamlessly to individual file fetches.
 
+import type { SetName } from "../sound/manifest";
+
 export interface PackManifest {
   v: 1;
   commit: string;
@@ -598,20 +600,35 @@ export const setReleaseCompletedPacks = (enabled: boolean): void => {
   releaseCompletedPacks = enabled;
 };
 
+// B12346: firstLoadPacks describes the primary set, not a position in the
+// fallback set. A tier can split at a different file (or into more packs)
+// in MP3. Match by the packed clip name, never by an offset into the list.
+const deferredAudio = (idx: CheckedIndex, limit: number, set: SetName): number[] => {
+  const end = Math.min(idx.packs.length - 1, limit, (idx.firstLoadPacks ?? idx.packs.length) - 1);
+  if (set === "first") return Array.from({ length: end }, (_, i) => i + 1);
+  const selected = new Set<number>();
+  for (const [key, [i]] of Object.entries(idx.entries)) {
+    if (!(i >= 1 && i <= end) || !key.startsWith("audio/opus/") || !key.endsWith(".ogg")) continue;
+    const other = idx.entries[key.replace(/^audio\/opus\//, "audio/mp3/").replace(/\.ogg$/, ".mp3")];
+    if (other) selected.add(other[0]);
+  }
+  return [...selected].sort((a, b) => a - b);
+};
+
 /**
- * B3131 (1): Begins fetching the raw faces pack and button-gate audio packs (audio-1..audio-3)
+ * B3131 (1): Begins fetching the raw faces pack and the chosen set's button-gate audio
  * once first-frame network requests have finished, keeping the wire busy during first-frame
  * shader compile/draw while JSON parse and audio decode still wait until after firstDrawEnd.
  */
-export const prefetchDeferredPacks = (base = "./", maxAudioPackIndex = 3): void => {
+export const prefetchDeferredPacks = (base = "./", maxAudioPackIndex = 3, set: SetName | null = "first"): void => {
   if (!packsAvailable()) return;
   const b = normBase(base);
   if (!facesPackCache.has(b)) void getFacesRaw(b);
+  if (!set) return;
   const generation = packGeneration;
   void getAudioIndex(b).then((idx) => {
-    if (!idx || generation !== packGeneration) return;
-    const end = Math.min(idx.packs.length - 1, maxAudioPackIndex, (idx.firstLoadPacks ?? idx.packs.length) - 1);
-    for (let i = 1; i <= end; i++) {
+    if (!idx || pageShut || generation !== packGeneration) return;
+    for (const i of deferredAudio(idx, maxAudioPackIndex, set)) {
       const packRel = idx.packs[i];
       if (packRel) void getAudioPackBuf(`${b}${packRel}`, idx.bytes[i]);
     }

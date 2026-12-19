@@ -24,7 +24,7 @@ import { canHeadset } from "./core/headset";
 import { reserveHeadset } from "./capture/headset";
 import type { Page, World } from "./core/world";
 import { pokerKeys } from "./hands/shortcuts";
-import { NoSoundError, sound, SOUND_IS_SHIPPED } from "./sound";
+import { NoSoundError, sound, SOUND_IS_SHIPPED, type SoundStart } from "./sound";
 import { beginDeferredFaces, deferFaces, facesButtonReady } from "./faces/store";
 import { beginDeferredPortraits, deferPortraits, portraitsButtonReady } from "./ui/portraits-defer";
 import { wordTimesList } from "./capture/wordtimes";
@@ -340,6 +340,7 @@ const start = async (): Promise<Api> => {
     void preloadBakedPictures(tier);
     prefetchGlbs(tier, import.meta.env.BASE_URL);
   }
+  let audioSet: SoundStart["set"] = null;
   if (!SOUND_IS_SHIPPED) {
     // The buyer's sound files are not on main yet (src/sound/tuning.ts): the site holds no list of sounds, and
     // the page asks for no file that is not there. The game runs silent; the stats line says so.
@@ -357,6 +358,7 @@ const start = async (): Promise<Api> => {
       else showFailedStart();
       throw new NoSoundError(began);
     }
+    audioSet = began.set;
     loadWordTimes();
   }
   if (livePage) {
@@ -371,11 +373,11 @@ const start = async (): Promise<Api> => {
     throw e;
   }
   await api.ready;
-  // B3131 (1): First-frame asset requests have ended; start fetching deferred packs (faces + audio-1..3)
+  // B3131 (1): First-frame asset requests have ended; prefetch faces and only the playable audio set
   // so the wire stays busy during first-frame shader compile/draw, while JSON parse and audio decode still
   // wait until after firstDrawEnd in onDrawn.
   if (opening && !opening.signal.aborted && !pageShutDown() && isGamePreset(preset)) {
-    prefetchDeferredPacks(import.meta.env.BASE_URL);
+    prefetchDeferredPacks(import.meta.env.BASE_URL, undefined, audioSet);
   }
   return api;
 };
