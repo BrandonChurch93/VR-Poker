@@ -1597,3 +1597,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 12:52 PM MT (B13121/B13155/B13162) MEASURED: src of 565a071d1 (9 blobs from the lead pack 71df9bc2) passes the 3 tracked live-stake rows (log db69c0c410b4a1d5); one diagnostic line on clean 4d61 (pushWith roll math of before 2ad79118b) passes all 3 (e81e89f316cb5e28) and fails 3 of 5 in table.roll-glance (a3c73adddb2033b3).
 - MEASURED trial cand1 (private, not committed: a hand dropping at least 0.25 per level step gives a roll no push): crossing + fast throw pass, roll-glance 5/5, beer beside roll -3 still fails (6b3fcbdbf6926333; the returned stake stack lands cutting stack.You.0). Whole-file and pushWith-file runs in progress. No src or test changed on any branch.
+
+- 1:04 PM MT (B13177/B13190): MEASURED b13 print: stake stack let go over the beer; letGoPlace centre place (-0.2835, 0.2373); wholeFreeNear null after 22 places (outline meets own tower 0..10); fallback sends it to the unchecked place. Same query at its home answers on the tower, under 0.776.
+- Private trial cand2 over clean 4d61a52cc (queries.ts only, diff sha256 dffd78f4e84e876c, not committed, not pushed): typecheck 0 errors; 3 rows x 2 grips 6/6 (71711cde0ea0244d); roll-glance 5/5 (c1c98725f843b632); whole table.money-xr-live 40 of 40 (6a60013291fdfa28).
+- STATED limit: settleSlope 0.25 is unreviewed and drops steep deliberate sweeps. NOT RUN: pushWith and place files (queued), whole suite, build, captures. Headset UNKNOWN.
