@@ -1536,3 +1536,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED (emulator only; real headset UNKNOWN): the resume-read change over 43416dde6: whole unchanged engine.headset 8 passed (8) incl. M45; keys trial4 (private) page.seatpress 12 passed (12).
 - MEASURED: released 222 MiB of my rebuildable scratch (wt/pk/public, 3,896 tracked files equal to HEAD, sha256 list kept); B12660 bundle c79a45e3f01e verified, 4bc87c256af3 unbundled (no fetch); job g8 on it started 9:06:34 MT, NOT reported yet.
 - No push but this note, no fetch, no picture, no build, no paid call.
+
+- 9:22 AM MT Dec 19 (joiner): MEASURED on clean 4bc87c256af3 (job g8, 9:06:34 to 9:18:30 MT): typecheck exit 0; resume-read + five session unit files 17 passed (17); whole unchanged room.shaders 2 passed (2), film 216/108, lowest memory 1,056 MiB; whole unchanged engine.headset (browser, emulator; real headset UNKNOWN) 8 passed (8) incl. M45. Tree B back at 43416dde662f, status 0.
+- B12671: private keys trial5 (trial4 + the stage read kept in the call) MEASURED on 4bc87c256 files: bound off, 9 other stages x 2 hands: held 0, stroke 0, ring moved 0; keys_offer: held by the stroke; bound-on rows equal to clean. NOT green yet: my own test files (one wrong expectation, one type error), rerun queued; page.seatpress on trial5 running.
+- No push but this note, no fetch, no picture, no build, no paid call.
