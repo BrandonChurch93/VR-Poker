@@ -1591,3 +1591,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED two more legacy reds on both trees: table.audio-and-events 1 (owed.ts readSeen WeakMap), reconnection set 8 of 153 (table.money-xr-live 6, shop.xr-sal-payment 2; logs 3cad416714399be1, af5ba6af599a7d92).
 - MEASURED print-only evidence for the 3 live stake rows on exact 48b83bf74 (logs 71aac54ca1234a94, 3b7cb7aaf891bc6b): own roll.You.0 wakes under the returning empty hand, the push count restarts on ticks 4969..4977, read at 5049; blocked release lands 0.0411 m into own pile 0. First bad commit UNKNOWN.
 - No src or committed test changed; 48b83bf74 local and unpushed; no build, picture, fetch, paid call.
+
+- 12:40 PM MT (B13121) MEASURED: unit bisect b5 of the 3 tracked live-stake rows: oldest commit whose src is whole in my store, cc1ab6d90 (12-18 23:02), already fails all 3 with the same ticks (log b70a5f2d763c4978). 93 older first-parent commits back to 565a071d1 lack changed blobs here (fetch off): first bad change UNKNOWN inside that range.
+- MEASURED by blob read: stacks detector in moves.ts and busyThing/playerThingsBusy in table-port.ts are the same text at 565a071d1 and 4d61a52cc; stillInputs rest wrist unchanged. Tree B back at 43416dde6, site list 0aed801f415c66be. Nothing pushed but this note.
