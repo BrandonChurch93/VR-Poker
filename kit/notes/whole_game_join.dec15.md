@@ -1318,3 +1318,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 7:22 PM B12108 real night seed 3 on A1 (mail 2461), scratch only. MEASURED: take the keys is 24 ticks (+0..+23), reach 200.0 mm with body steps +4,+8 = 100.0 mm a step, 66.2 counting +0; carry 497.9 mm.
 - MEASURED K4 (other arm keeps its pose): hold_L off-step 1 tick 8.22 mm at +1 (base 17 ticks, 237.46); keys-take 11 passed (11). UNKNOWN: keys-seek/salkeyshead under K4, K9, seed-3 whole-step rows.
+
+- 7:36 PM MT B12122 update 1 (mail 2462). MEASURED: K9, K10, K12 rejected (K9 changes the taking hand; K10 hold_L off-step 17/18 ticks; K12 7.35 mm at +1). K4 stays best; keys-take 11, keys-seek 8, salkeyshead 2 passed.
+- MEASURED: K4's +1 residue is vertical; kept place is taken before lean/breath and skips the two last no-plan stages. Next K13. -4 STATED owed to the pot; probe running. Scratch only.
