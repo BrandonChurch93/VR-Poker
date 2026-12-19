@@ -1454,3 +1454,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 3:25 AM MT heartbeat (joiner). MEASURED, this machine: clean d674d27f cold visit at 1,600 kbit/s: Sit down pressable 322.6 s, 0.1 s after packs/audio-3 arrived; d674d27f play probe (3 visits) and 13 unit files + contact run, exit 0.
 - Clean a36e398b (rebuilt from the lead's patch, tree equal to the lead's): player build 123 files, 143,305,080 bytes (list hash b820ccb07db1172e), strict hostcheck exit 0, until ready 95 files 50,778,427 bytes (d674d27f: 97 files, 64,666,106). Its cold trace is running. Three build tries were stopped by my own RAM floor guard before this one; receipts kept. Real headset UNKNOWN.
+
+- 3:41 AM MT heartbeat (joiner). Correction of the last entry: two build tries were stopped by my RAM floor guard and one tree move left HEAD unmoved; the fourth try built. MEASURED, this machine, clean a36e398b player (b820ccb07db1172e): cold visit at 1,600 kbit/s, Sit down pressable 264.8 s (d674d27f 322.6 s), the last file before it packs/faces.
+- slownet on a36e398b: exit 1; tool line "FAIL: No line is called before its sound and face are loaded", 23 of 26 lines marked notLoaded (8d3dd802: 0 of 26). Sent to the lead with the tool files. Real headset UNKNOWN.
