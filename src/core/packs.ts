@@ -143,8 +143,60 @@ export const onPackProgress = (listener: (p: PackProgress) => void): (() => void
   };
 };
 
-const readResponseBytes = async (res: Response, generation = packGeneration): Promise<Uint8Array> => {
+/**
+ * B12624 (a trial, not landed): a sound pack on its way whose transfer STANDS STILL is stopped, and from there it is
+ * a failed ask like any other: asked again by the rules that are already here (once at once, then after 1 s and
+ * 4 s, only when asked, the loader's count of asks over all), so that it no longer holds what waits behind it.
+ *
+ * What is measured is NOT how long the transfer takes. It is the time during which NOT ONE BYTE of it arrived,
+ * counted only while the page draws: `watchAudioPackStalls(now)` is called by the sound once a frame, and each
+ * call counts at most STALL_STEP_SECONDS. So a slow transfer that keeps moving is never stopped; a page in the
+ * background, a paused clock or a long frame count as one step and no more; and there is no alarm of its own here.
+ * Only the packs of sound are watched: not the list of packs, not the manifest, not the faces.
+ */
+interface Transfer {
+  stop: AbortController;
+  /** A byte (or the answer's head) arrived since the last look. */
+  moved: boolean;
+  /** Seconds of drawing during which nothing arrived. */
+  still: number;
+}
+const audioTransfers = new Set<Transfer>();
+/** THE NUMBER IS THE TRIAL'S OWN (config/showcase.json holds none): for the lead to set. */
+const AUDIO_PACK_STALL_SECONDS = 30;
+const STALL_STEP_SECONDS = 0.25;
+let stallLookedAt: number | null = null;
+/** Sound packs on their way and watched now (for tests). */
+export const getWatchedAudioTransfers = (): number => audioTransfers.size;
+/** Once a frame, with the sound's clock in seconds. Returns how many transfers it stopped. It asks for nothing. */
+export const watchAudioPackStalls = (now: number): number => {
+  const step = stallLookedAt === null ? 0 : Math.min(Math.max(now - stallLookedAt, 0), STALL_STEP_SECONDS);
+  stallLookedAt = now;
+  if (pageShut) return 0;
+  let stopped = 0;
+  for (const t of [...audioTransfers]) {
+    if (t.moved) {
+      t.moved = false;
+      t.still = 0;
+      continue;
+    }
+    t.still += step;
+    if (t.still < AUDIO_PACK_STALL_SECONDS) continue;
+    audioTransfers.delete(t);
+    stopped++;
+    try {
+      t.stop.abort();
+    } catch {
+      /* already over */
+    }
+  }
+  return stopped;
+};
+
+const readResponseBytes = async (res: Response, generation = packGeneration, watched?: Transfer): Promise<Uint8Array> => {
   if (!res.body || typeof res.body.getReader !== "function") {
+    // Read in one piece: nothing is seen of it on its way, so it cannot be told from one that stands still. Not watched.
+    if (watched) audioTransfers.delete(watched);
     const ab = await res.arrayBuffer();
     if (ab.byteLength > 0 && generation === packGeneration) {
       progressReceived += ab.byteLength;
@@ -159,6 +211,7 @@ const readResponseBytes = async (res: Response, generation = packGeneration): Pr
     const { done, value } = await reader.read();
     if (done) break;
     if (value && value.byteLength > 0) {
+      if (watched) watched.moved = true;
       chunks.push(value);
       total += value.byteLength;
       if (generation === packGeneration) {
@@ -378,18 +431,26 @@ export const getPackManifest = (base = "./"): Promise<PackManifest | null> => {
 export const needsPacks = async (base: string): Promise<boolean> =>
   embedded() || !!(await getPackManifest(base))?.compact;
 
-const fetchBytesSafe = async (url: string, reload = false, note?: AskNote): Promise<Uint8Array | null> => {
+const fetchBytesSafe = async (url: string, reload = false, note?: AskNote, watch = false): Promise<Uint8Array | null> => {
   // B11697: a page that shut down for good starts no download, a first one or one asked again.
   if (pageShut) return null;
   const generation = packGeneration;
+  // B12624 (trial): a sound pack's transfer can be stopped when it stands still (watchAudioPackStalls).
+  const watched: Transfer | undefined = watch && typeof AbortController === "function" ? { stop: new AbortController(), moved: true, still: 0 } : undefined;
+  if (watched) audioTransfers.add(watched);
   try {
-    const res = reload ? await fetch(url, { cache: "reload" }) : await fetch(url);
+    const res = watched
+      ? await fetch(url, reload ? { cache: "reload", signal: watched.stop.signal } : { signal: watched.stop.signal })
+      : reload ? await fetch(url, { cache: "reload" }) : await fetch(url);
+    if (watched) watched.moved = true;
     if (note && res.status < 500) note.word = true;
     if (!res.ok) return null;
     if ((res.headers.get("content-type") ?? "").toLowerCase().startsWith("text/html")) return null;
-    return await readResponseBytes(res, generation);
+    return await readResponseBytes(res, generation, watched);
   } catch {
     return null;
+  } finally {
+    if (watched) audioTransfers.delete(watched);
   }
 };
 
@@ -544,7 +605,7 @@ const getAudioIndex = (base: string): Promise<CheckedIndex | null> => {
 
 const getAudioPackBuf = (packUrl: string, expected: number): Promise<ArrayBuffer | null> =>
   sharedAudio(audioPackBufCache, packUrl, async (reload) => {
-    const bytes = await fetchBytesSafe(packUrl, reload);
+    const bytes = await fetchBytesSafe(packUrl, reload, undefined, true);
     if (!bytes || bytes.byteLength !== expected) return null;
     return bytes.byteOffset === 0 && bytes.byteLength === bytes.buffer.byteLength
       ? (bytes.buffer as ArrayBuffer)
@@ -681,6 +742,17 @@ export const resetPackCaches = (): void => {
   shutdownListeners.clear();
   broughtBackHeard.clear();
   audioPackServedKeys.clear();
+  // B12633 (the tester's finding): a pack still on its way belongs to what was cleared: let go of, not left open.
+  // Its answer is dropped as before (the generation moved on), and nothing is asked again for it.
+  for (const t of audioTransfers) {
+    try {
+      t.stop.abort();
+    } catch {
+      /* already over */
+    }
+  }
+  audioTransfers.clear();
+  stallLookedAt = null;
   releaseCompletedPacks = true;
   progressReceived = 0;
   progressExpected = 0;

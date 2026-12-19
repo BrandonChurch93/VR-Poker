@@ -20,7 +20,7 @@
 //   4. `?stats=1` and the text of `?mode=probe` show sound.statsLine().
 import format from "../../audio/FORMAT.json";
 import { clockNumbers, config as theConfig } from "../core/config";
-import { canFetchLooseAudio, fetchPackedAudio, hasPackedOpening, hasSeparateAudioPack, onPageBroughtBack, packsGeneration, pageShutDown, watchPageShutdown } from "../core/packs";
+import { canFetchLooseAudio, fetchPackedAudio, hasPackedOpening, hasSeparateAudioPack, onPageBroughtBack, packsGeneration, pageShutDown, watchAudioPackStalls, watchPageShutdown } from "../core/packs";
 import type { FrameInfo, System, World } from "../core/world";
 import type { AudioLike } from "./audio-types";
 import { createLoader, MANIFEST_URL, PackedAudioUnavailable, statsLine as lineOf, type Loader, type LoaderDeps, type SoundStart } from "./loader";
@@ -183,6 +183,9 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
   const draw = (world: Readonly<World>, frame: FrameInfo) => {
     // In capture nothing plays (kit/12-SOUND.md, section 8). A capture's frame has a number; a live one has -1.
     if (world.mode === "capture" || frame.frame >= 0 || !player || !loader) return;
+    // B12624 (trial): once a frame, a sound pack whose transfer stands still is stopped (src/core/packs.ts). Only on
+    // the site's own packs, and by the same clock as the loader's waits.
+    if (!deps.fetchBytes) watchAudioPackStalls(deps.now ? deps.now() : performance.now() / 1000);
     // The page's wants (wants.ts): the radio's pieces, the lines the talk has answered with, and the first lines
     // of the plays that are set off, where the talk's reader has been handed in (`setLinesSetOff`).
     const held = loader;
