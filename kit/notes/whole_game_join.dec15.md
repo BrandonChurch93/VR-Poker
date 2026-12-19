@@ -1465,3 +1465,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 4:13 AM MT heartbeat. MEASURED (scratch player folder, this machine, work-tree apply of the lead's B12363 opening trial 1 on a36e398b, no commit): build:play exit 0, 123 files, 143,305,242 bytes; kit slownet at 1600/750 kbit/s exit 1, tool line 2 "PASS", 26 lines, 0 marked notLoaded (a36e398b: 23), Sit down pressable 263.5 s; tool total "FAIL, 1 of 3 lines not passed: 0 FAIL, 1 NOT MEASURED". Playwright client journey exit 0, 393.5 s, pressable 16 s.
 - STATED: the lead's 4:06 AM archive (B12362 + opening1, 7 files) is being built in scratch; limit extended by the lead to 5:40 AM MT. Nothing pushed but notes; nothing called MET.
 - UNKNOWN: a real headset; a real MP3-only browser; whether a man is seen frozen on the slow route.
+
+- 4:26 AM heartbeat (B12362/63): MEASURED archive-only scratch build (a36e398b + 7 lead files, no commit) play probe: audio-1 lost -> MP3 packs asked, 24 lines 0 marked notLoaded, 19 source starts; rough shader on it NOT RUN (stopped by the / floor, 599 MiB).
+- MEASURED packet 3 (sha256 cda1c22e...) + cap delta + talk.siren test staged for scratch; jobs p1-p7 queued behind the archive-only slownet. STATED nothing is called MET; real headset UNKNOWN.
