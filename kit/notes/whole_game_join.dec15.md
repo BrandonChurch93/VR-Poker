@@ -1606,3 +1606,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - Private trials over clean 4d61a52cc, not committed: own-home diff 52444722ea88a6fc (beer row 2 of 2, 7a11259c47ebfaef); contact-state diff 86dc52bdac408a3b with new unit file d15d0cde9e03e9d2 (before 2 failed 1 passed, after 3 of 3; roll-glance 5 of 5; regrab 8 of 8).
 - MEASURED: under both, beer and fast throw pass in both grips; deliberate crossing fails in both (commit 5017, wanted 4969). Its return has the same first contact as regrab 'clear then brush roll' (hand -0.120, 0.812, 0.243, far 0.0669, roll at home), which requires the brush. Ruling asked of the lead.
 - NOT RUN: rideover, award-early-pickup, whole suite, determinism, build, captures. Headset UNKNOWN.
+
+- 1:31 PM MT (B13226): own-home diff 52444722ea88a6fc alone on clean 4d61a52cc, MEASURED: whole table.money-xr-live 4 failed 36 passed (crossing, fast throw, both grips; b4cf909b9d5e37a0); hands.letgo-named 2 failed of 2 and hands.mouse-freeplace 1 failed 3 passed, failure lines hash the same as the clean baseline (d53cad5c900e, 136b584fc7a9).
+- MEASURED (print b33): at the first side contact with the roll, live crossing against regrab 'displaced then brush roll': 137 things, 0 differ in body state, 22 differ in data records only; 16 push ticks equal. Not a byte-identical world.
+- STATED: f4fe is not in my store, fetch off. Null-home line is 4d61's unchecked place. Nothing pushed but notes. Headset UNKNOWN.
