@@ -22,11 +22,13 @@ The numbers, from `config/showcase.json` (STATED):
 | Named formats (`formats`) | `preview` 1280x720, `seatStill` 2720x1530, `sheetStill` 2400x1792; any `WIDTHxHEIGHT` from 16 to 8192 each way |
 | The eyes' upright field of view (`formats.seatFovDegrees`) | 70 degrees |
 
-By address. Build the site (`npm ci`, then `npm run build`), serve `dist/` with any static server, and open:
+Use Node 20 or newer, a WebGL2 browser and the full Tripo assets. The local tools use Chrome or Chromium (`VRPOKER_BROWSER` selects the executable); clips also need FFmpeg and ffprobe. No headset is needed. Before validation, set `VRPOKER_REFERENCE_COPY` to a verified directory under `out/` or `deliver/` containing the copied files and `MANIFEST.sha256` (`tools/lib/facts.mjs`).
+
+By address. Run `npm ci`, then `npm run build`. Serve `dist/` locally, for example with `npx --no-install vite preview --host 127.0.0.1`, and append this query to the local root:
 
 `?mode=capture&tier=film&w=1920&h=1080&preset=hand.whole&seed=1987&captions=0`
 
-The page then waits. Everything is done through `window.vrPoker` (section 2).
+Wait for `window.vrPoker.ready` (section 2). Check `vrPoker.info()`: expect `mode: "capture"`, `tier: "film"`, `sceneTier: "film"`, 16 samples and the requested dimensions. Check each entry in `men` for `drawn: "built"` and `set: "film"`. The player-only build (`npm run build:play`) cannot switch to film; an unsupported `setTier` request keeps the old tier.
 
 The rendering tools run a local copy in a headless browser. Recording inputs with `phase7take.mjs`, checking the result with `previewcheck.mjs` and mixing a saved take do not require a running site. The following commands are STATED unless marked MEASURED.
 
@@ -55,7 +57,7 @@ The rendering tools run a local copy in a headless browser. Recording inputs wit
 - `npm run mix -- --take FILE.take.json --out FILE.wav`: the offline mix of a take's sound events alone. Also `--from-tick N`, `--ticks N`, `--no-reverb`, `--no-duck`, `--shipped`.
 - `npm run determinism -- --preset hand.whole`: the proof that a take made twice is the same file and a frame drawn alone equals the same frame drawn in a run. MEASURED: with `--preset hand.whole` exit 0 in 64 s, every check passed (section 6).
 
-Use `--preset` with `take`, `still`, `seq` or `clip` to film a named moment, gag or purchase (section 3). For a line or a hand of chosen cards, use the address and `window.vrPoker`, as in `tools/lib/filming-check.mjs`.
+Always supply a game `--preset` to `take`, `still`, `seq` and `clip`; their default is the `phase0.throw` test scene. For a line or chosen cards, use the address and `window.vrPoker`, then save `take.text` unchanged as a `.take.json` file. Both `seq` and `clip` accept `--take FILE` instead of a preset and seed.
 
 ## 2. The camera interface
 
@@ -71,11 +73,11 @@ One object on the page, `window.vrPoker` (`src/capture/api.ts`). STATED unless m
 | `vrPoker.setDiagnostic("none")` | A diagnostic view: `none`, `standins`, `normals`, `linear`. |
 | `await vrPoker.makeTake({ preset, seed, cards, line, gag })` | Runs a take with no drawing; gives `{ text, sha256, ticks, bytes }`. With nothing given it takes the address's own preset, seed, cards, line and gag. |
 | `await vrPoker.loadTake(text)` | Loads a take; gives `{ preset, seed, ticks, frames }`. |
-| `await vrPoker.frame(i)` | Draws frame `i` of the loaded take, clean; resolves when it is drawn. Frame `i` is tick `2 * i`. |
+| `await vrPoker.frame(i)` | Draws the loaded take and returns `{ index, tick }`. Zero-based frame `i` is tick `2 * i` relative to the start. Check the returned index: out-of-range requests are clamped. |
 | `vrPoker.png()` | The picture on the canvas as a PNG data address. |
 | `vrPoker.still(view, i)` | Draws a fixed view at frame `i` and gives the PNG. Views (`src/capture/views.ts`; `vrPoker.info().views` lists them): `eyes`; the room's three, `room.v1`, `room.v2`, `room.v3`; `table.top`, `table.player`, `table.side` (the side table), `table.crate`; from the seat `hands.seat` (the men and both hands), `sal.seat`, `vince.seat`, `donnie.seat`; one man close, `sal.close`, `vince.close`, `donnie.close`; `shop.things` (the eighteen things in rows; use `--preset show.things --frame 4`). |
 | `vrPoker.setCamera(place, aim, fieldOfView)` | The free camera. `place` and `aim` are `[x, y, z]` in metres in room space; `fieldOfView` is the upright angle in degrees (left out: 70). `vrPoker.setCamera(null)` gives the camera back to the player's eyes from the take. |
-| `vrPoker.events()` | The take's sound events, in tick order (what `npm run mix` reads). |
+| `vrPoker.events()` | Sound events through the selected game frame. The full log is `JSON.parse(take.text).sound`; subtract the take’s `startTick` from event ticks for the shot timeline. |
 | `vrPoker.state()` | The game's state as data at the current tick. |
 
 Room space (`src/core/CONTRACT.md`): the origin is on the floor under the centre of the table, y is up, the player sits at +z and looks toward -z; Sal is at -z, Vince at -x (the player's left), Donnie at +x.
@@ -95,11 +97,11 @@ vrPoker.setCamera(null);
 
 MEASURED (`node tools/lib/filming-check.mjs`, exit 0, on baa9cb42 with the changes that became d9651f8e; record `out/work/gate/filming-check.json`): opened at 1280x720 in the rough tier on `preset=hand.deal&line=E2.02`, frame 30 drawn through `setCamera([0.9, 1.35, 1.6], [0, 0.95, -0.6], 35)` is a different picture from the eyes' frame 30; after `setCamera(null)` the eyes' frame 30 comes back byte for byte; and the line E2.02 is among the take's sound events. `vrPoker.events()` gives the events up to the frame last drawn, so draw a frame before reading it.
 
-The camera of the game itself is the head of a seated person; a cinematic camera belongs to the trailer's plan (`kit/04-LOOK.md`). The free camera moves only when `setCamera` is called again: a move is a new call before each frame.
+The free camera overrides fixed views. Call `setCamera` before each frame for a move, and `vrPoker.setCamera(null)` before a named `still`. With no override, `frame(i)` draws the seated eyes. Do not scrub with `step()`: it unloads the take.
 
 ## 3. Every event the game can be told to play
 
-Each is an address parameter (`src/core/address.ts`). A value the game does not have is repaired to the nearest it has, with a note in the console; it never stops the page. The same names work in `vrPoker.makeTake({ ... })`.
+These short queries identify events. For recording, keep `mode=capture` and the film settings from section 1, replacing repeated keys. Always include a game preset: without one, capture opens the test scene. Check console notes and the loaded preset and seed. The address reader can correct, default or omit a value. Start with a clean query when switching shots: omitted `makeTake` options can inherit the address’s cards, line or gag.
 
 Run `npx tsx tools/lib/gate-plays.ts --file FILMING.md` after changing an example. It reads each distinct address, starts the game and steps it with the shipped audio timings. It checks lines and sound events, chosen cards, purchases and uses. It does not open a browser, draw a picture or prove that a player can perform every action.
 
@@ -107,23 +109,25 @@ A preset chooses where the night starts. MEASURED December 17, 2026, at eb9c2a44
 
 - The night: `?preset=night.first`, `?preset=night.later`, `?preset=night.later-after-bust`.
 - The moments of a hand: `?preset=hand.ante`, `?preset=hand.deal`, `?preset=hand.before-draw`, `?preset=hand.draw`, `?preset=hand.after-draw`, `?preset=hand.showdown`, `?preset=hand.pot`, and one whole hand: `?preset=hand.whole`.
-- The review hand and the keys: `?preset=review.hand`, `?preset=keys.offer`, `?preset=keys.hand`.
+- The review hand and the keys: `?preset=review.hand`, `?preset=keys.offer`, `?preset=keys.hand`. In capture the review uses seed 27 even if another is supplied, with scripted decks, moves and dialogue for hand two. Omit `cards` to keep those decks. The keys presets default to seed 3.
 - The house card: `?preset=shop.card.in-hand`, `?preset=shop.card.held`, `?preset=shop.card.where-it-lies`.
 - All eighteen shop items in rows: `?preset=show.things`. To frame the whole collection use the `shop.things` camera at frame 4.
 
-A line: `line=` and the id of any of the 657 rows of `script/lines.json` (Sal 294, Vince 174, Donnie 189). The man says it at the preset's start, with its sound row and its caption.
+A line: `line=` requests an ID from `script/lines.json` at the preset’s start (Sal 294, Vince 174, Donnie 189). The 657 rows include 598 lines, 12 cues and 47 sounds. Do not assume every ID produces a spoken caption.
 
 - `?preset=hand.deal&line=E2.02`
 - `?preset=night.later&line=A1.01&captions=0`
 
-A hand of chosen cards: `cards=` and five different cards, rank then suit (`s`, `h`, `d`, `c`). They are the player's first five cards of the first hand dealt.
+A hand of chosen cards: `cards=` and five different cards, rank then suit (`s`, `h`, `d`, `c`). This stacks the first deal of **each hand**, not just hand one. It does not restack a tied keys redeal. The page API takes an array of five objects such as `{ rank: 14, suit: "s" }`, not a comma-separated string.
 
 - `?preset=hand.before-draw&cards=As,Ks,Qs,Js,10s`
 - `?preset=night.first&seed=1987&cards=As,Kd,10h,9c,2s`
 
-A gag: `gag=` and one of the 125 names of `src/shop/gags.ts`, one for each event of `script/shop_events.json`. The shop presses the gag's own buttons from the preset's start; the men's answer follows.
+For a shot of the mixed hand, use `hand.before-draw`. The address check plays the ante automatically for chosen cards; a normal `night.first` capture can end before the deal.
 
-A thing bought (21 names). The card and its money: `?gag=buy.card`, `?gag=buy.short`, `?gag=buy.again`. One for each of the eighteen things; each also has a preset of its own, `shop.<thing>`, that begins with the thing bought:
+A gag: `gag=` selects one of 125 events in `src/shop/gags.ts`. Use the matching preset for the whole sequence. A gag override changes the presses, not the preset’s duration; a short take can cut off the response. To set a custom length, pass `ticks` to `makeTake` (60 per second). Named presses do not demonstrate physical grip or contact.
+
+A thing bought (21 names). The three special presets are `gag.buy.card` (pick up the card), `gag.buy.short` (try a fifth boombox) and `gag.buy.again` (order a second lighter), corresponding to `?gag=buy.card`, `?gag=buy.short` and `?gag=buy.again`. Each of the eighteen items has a `shop.<thing>` preset that stages the purchase rather than starting with the item in hand:
 
 - `?gag=buy.lighter` or `?preset=shop.lighter`, and so for `whiskey_bottle`, `glass`, `beer`, `dice`, `peanuts`, `darts`, `ball`, `quarters`, `camera`, `boombox`, `hairspray`, `flare`, `firecrackers`, `bottle_rocket`, `extinguisher`, `clippers`, `tonic`.
 - `?preset=night.later&gag=buy.flare`
@@ -144,11 +148,13 @@ The rest of the review menu: `seed=` (0 to 4294967295), `tier=` (`rough`, `previ
 
 ## 4. The sound of a filmed piece
 
-STATED: `npm run clip` mixes the take's sound events offline using `mix` in `config/showcase.json`. Use `--shipped` on both `clip` and `mix` to select the files the page plays. Without it, these tools use the source recordings. For the preview's audio alone, run `npm run mix -- --take "$T" --shipped --out out/work/preview01.wav`. UNKNOWN: a peak or duration check cannot tell you how the room sounds to a listener.
+STATED: `npm run clip` mixes the take's sound events offline using `mix` in `config/showcase.json`. Use `--shipped` on `clip` and `mix` to use only the encodings listed for the page. If neither encoding is present, the event is skipped, never replaced by a source cut or a `--sounds` override. Verify that every `sound.used` entry has `road: "shipped"`, that `sound.roads.shipped` counts those distinct inputs, that `sound.skipped` is empty and that `sound.stats.silent` is false. Omit `--shipped` only for source diagnostics. For the preview's audio alone, run `npm run mix -- --take "$T" --shipped --out out/work/preview01.wav`. UNKNOWN: a peak or duration check cannot tell you how the room sounds to a listener.
 
 ## 5. What a frame costs
 
-Historical benchmark, December 15, 2026. Measure again on the target machine and commit before scheduling a render. These are not timings of the latest build.
+Historical benchmark, December 15, 2026 (Journal, Status 536 and B8044). Current costs at both sizes are UNKNOWN. The original local JSON was not available for this audit. Before scheduling a render, measure again on the target machine and commit.
+
+Preserve the previous records and pictures first. Run `node tools/lib/filming-check.mjs` without `--no-4k`. In `out/work/gate/filming-check.json`, check `pass`, `fourK` and three completed steps. Record the machine, commit, browser, renderer, samples and each film row’s `eyes.drawSeconds`. The timing includes drawing, PNG export, transfer and decoding the base64, not page load or take creation. The camera round trip is tested only at rough tier.
 
 The machine: 4 processors (Intel Xeon, 2.90 GHz), 7.8 GB of memory, no graphics card; headless Chrome for Testing 159.0.8154.6 drawing in software (SwiftShader); node 20.20.2. One frame, frame 30 of `preset=hand.deal&line=E2.02`, the eyes' view, captions off, by `node tools/lib/filming-check.mjs` (exit 0, 536 s for the three steps), on baa9cb42 with the changes that became d9651f8e:
 
@@ -172,7 +178,7 @@ What these figures are not:
 
 - Each film figure is the first frame on a fresh page, which also pays the page's first draw (at the rough tier the first frame took 13.4 s and the next 3.9 s). What a later film frame of a run costs was not measured; the reckoning above may be high by that much.
 - During the 3840x2160 draw other light work of the same builder ran on the machine.
-- Whether a machine with a graphics card is quicker is UNKNOWN until tried: nobody has drawn a film frame on one.
+- These software measurements do not establish graphics-card timing.
 - `npm run clip` draws in chunks and can be stopped and run again (`--max-chunks N`, `--status NAME`), so a long film need not be one sitting.
 
 ## 6. MEASURED and UNKNOWN
@@ -190,7 +196,7 @@ Historical measurements from December 15, 2026, on c0d9bd55 unless the line name
 
 UNKNOWN:
 
-- The game in a real headset: nobody in the build has one, and an emulator is not a headset. Frame rate, comfort, how the hands feel and how the picture looks in a headset are not measured.
+- Real-headset frame rate, comfort, hand feel and picture quality. An emulator cannot establish these.
 - The cost of a frame on a machine with a graphics card: every measure here is software WebGL on a processor.
 - How any picture looks to an eye and how any sound is heard: a tool drew and mixed them; nobody judged them for this paper.
 - Whether a film of a whole night can be drawn in one piece: the take of one whole hand is 112 MB of text and a night is 13 to 17 times as many ticks; no take of a whole night was made through the page.
