@@ -1321,3 +1321,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 7:36 PM MT B12122 update 1 (mail 2462). MEASURED: K9, K10, K12 rejected (K9 changes the taking hand; K10 hold_L off-step 17/18 ticks; K12 7.35 mm at +1). K4 stays best; keys-take 11, keys-seek 8, salkeyshead 2 passed.
 - MEASURED: K4's +1 residue is vertical; kept place is taken before lean/breath and skips the two last no-plan stages. Next K13. -4 STATED owed to the pot; probe running. Scratch only.
+
+- 7:54 PM MT B12122 update 2 (mail 2463). MEASURED K13 (K4 + free wrist stands as shown at +0 until +4), night seed 3: free hold_L off-step 0 ticks (A1 17 / 237.46 mm, K4 1 / 8.22 mm); taking-hand lines equal A1.
+- MEASURED seed-3 whole-step rows: A1, K4, K13 each 7 failed | 2 passed; rows 2-9 same messages; row 1 under K13 stops at the right hold. STATED: K13 depends on draw order; elbow, carry, reach split out. Scratch only.
