@@ -1468,3 +1468,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 4:26 AM heartbeat (B12362/63): MEASURED archive-only scratch build (a36e398b + 7 lead files, no commit) play probe: audio-1 lost -> MP3 packs asked, 24 lines 0 marked notLoaded, 19 source starts; rough shader on it NOT RUN (stopped by the / floor, 599 MiB).
 - MEASURED packet 3 (sha256 cda1c22e...) + cap delta + talk.siren test staged for scratch; jobs p1-p7 queued behind the archive-only slownet. STATED nothing is called MET; real headset UNKNOWN.
+
+- 4:48 AM heartbeat (B12371): MEASURED packet 3 laid over a36e398b in scratch = 20cd8435 content (11 blobs equal): film+rough shaders exit 0, standalone and player Hostcheck PASS 14/14, player 123 files 143,306,760 bytes.
+- MEASURED fourth visit (audio-1 lost, alternate probe copies lost twice): 24 line starts, 0 marked notLoaded, 10 certain / 13 possible voice source starts; control visit queued; STATED not yet called a regression.
+- MEASURED units NOT RUN (my 600 s process guard, exit 124). Tip 475329f3 (bundle d9898307) held, job q1 queued. Nothing called MET; real headset UNKNOWN.
