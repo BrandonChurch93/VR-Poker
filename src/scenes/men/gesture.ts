@@ -119,15 +119,15 @@ export function stepGesture(world: Readonly<World>, man: ManName, tick: number, 
       !(s.gesture?.id === "H1.05" && tick < s.gesture.until)) {
     s.gesture = { id, cue: s.lineSince, until: s.lineUntil };
   }
-  // A receipt is not a stroke. In night.later 1987 during the draw the print (3222)
-  // and the temple (3249) each expired before Vince had room. The words themselves
-  // arrived in a free window. Spend the receipt once on their first step, through
-  // exactly the same booking check as a fresh touch. Never delay a bet or a line.
+  // A receipt is not a stroke. Talk publishes a start at S after the men have
+  // stepped. They next read it at S+1, posing for T=S+2 or the first multiple
+  // of k after it. Offer an expired receipt on that step only, through the
+  // same full booking check as a fresh touch. Never delay a bet or a line.
   let retry = false;
   if (late && s.replies) {
     if (man !== "Vince" || world.game.view?.handNumber !== late.hand || world.game.view.stage === "none" ||
         world.game.view.stage === "over" || world.game.over || s.replies.seen[late.id] !== late.cue) delete s.replies.late;
-    else if (late.expired && id === late.id && s.lineSince <= tick && tick <= s.lineSince + k &&
+    else if (late.expired && id === late.id && tick === Math.ceil((s.lineSince + 2) / k) * k &&
         world.talk.speaking.some(l => l.speaker === man && l.lineId === id && l.startTick === s.lineSince &&
           l.setOffTick === late.cue && l.cutTick === null && tick < l.endTick)) {
       delete s.replies.late;
