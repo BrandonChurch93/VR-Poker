@@ -17,15 +17,9 @@
 //   "built"    the dealer's own steps (registerSalHandSteps on the three men seated, as awardride seats them).
 // Ticks are named as awardride names them (the tick stepped).
 //
-// MEASURED on 6cd0f35660 (a probe, before this file), the fine is 1 stack, the game's total 80:
-//              debit   row     his action   collection   received
-//   made up    4505    4506    4507         4529         4564
-//   built      4839    4840    4843         4964         4999
-//   debit       the game: player 19 -> 18 and dealer 19 -> 20 ON ONE TICK. The felt: 19 and 19, no row, no stack moved.
-//   row         the next tick: "fine to Sal, 1 stack". Felt 19 less 1 owed = 18; felt 19 and 1 owed to him = 20.
-//   collection  the tick of the hand's touch: the stack is the dealer's (owner Sal) and on its way. Felt 18 and 20.
-//   received    the stack lies in the dealer's pile. Felt 18 and 20, the game 18 and 20.
-//   after       30,000 more ticks of the same night (to hand 7, both givers): 0 ticks off at any seat or the pot.
+// B12326: dialogue, and even a poker wager, may precede the debit. The shop does not
+// promise a fixed timestamp. Observe debit D, first action A, physical touch T and
+// landing L. All amounts and all timing relative to the actual hand remain binding.
 //
 // WHAT IS HELD HERE, for each giver
 //   1. THE TOTAL: the felt's four seats and pot sum to the game's on EVERY tick, the debit's tick too.
@@ -82,8 +76,7 @@ const quiet = (w: World): boolean => w.men.Sal.action === "idle" && w.things.wai
 
 const SEATS = ["You", "Sal", "Vince", "Donnie"] as const;
 const AFTER = 30_000;
-// MEASURED: the debit's tick, the dealer's action's first tick, the collection's, the tick the stack lies in his pile.
-const WHEN: Record<string, readonly [number, number, number, number]> = { "made up": [4505, 4507, 4529, 4564], built: [4839, 4843, 4964, 4999] };
+const LIMIT = 1500; // includes the line, Sal's response and the entire path of the stack
 
 describe("a fine followed to the man who gets it (B9640, B9642)", () => {
   for (const giver of ["made up", "built"] as const) it(`the ${giver} giver: debit and credit on one tick in the game, the row, the collection, the receipt; all four seats, the pot and the total on every tick; 30,000 ticks after`, async () => {
@@ -103,7 +96,7 @@ describe("a fine followed to the man who gets it (B9640, B9642)", () => {
 
     type Row = { game: number[]; felt: number[]; owed: number; toSal: number; rows: string; act: string; since: number };
     const at = new Map<number, Row>();
-    const his = new Map<number, Map<string, string>>(); // the stacks that were the player's when the fine was asked, tick by tick
+    const his = new Map<number, Map<string, string>>(); // the player's pre-debit stacks, only through landing
     let watched: string[] = [];
     const read = (): Row => ({
       game: [...SEATS.map((s) => w.game.view!.seats[s].stacks), w.game.view!.potStacks],
@@ -119,22 +112,50 @@ describe("a fine followed to the man who gets it (B9640, B9642)", () => {
       return t ? `${String(t.owner)} ${t.where} ${String(t.data.spot)} ${t.data.path === true ? "way" : "lies"}` : "none";
     };
     const sum = (a: number[]) => a.reduce((x, y) => x + y, 0);
-    const debits: string[] = [], takes: string[] = [], cues: number[] = [];
+    const N = config.shop.fineStacks;
+    const total = SEATS.length * config.game.startMoney;
+    expect([N, config.game.stackValue, total]).toEqual([1, 10, 800]);
+    const debits: string[] = [], takes: string[] = [], cues: string[] = [];
     const totalOff: number[] = [], off: string[] = [], offBare: number[] = [], offOthers: number[] = [];
+    let D = -1, A = -1, T = -1, L = -1, touch = -1;
     let taken: string[] = [];
     const each = () => {
       const tick = w.tick - 1;
       const r = read();
-      at.set(tick, r);
-      his.set(tick, new Map(watched.map((id) => [id, stateOf(id)])));
-      for (const h of w.game.happenings as { kind: string; to?: string; stacks?: number; what?: string }[]) if (h.kind === "money_spent") debits.push(`t${tick} ${h.stacks} to ${h.to} ${h.what}`);
-      for (const h of w.things.happened as { cue?: string }[]) if (h.cue === "money.fine" || h.cue === "money.price") cues.push(tick);
-      const t = w.things.owedTaken;
-      if (t && t.tick === tick) {
+      for (const h of w.game.happenings) if (h.kind === "money_spent") {
+        debits.push(`t${tick} ${h.stacks} to ${h.to} ${h.what}`);
+        expect(h).toMatchObject({ to: "Sal", what: "fine", tick, stacks: N, dollars: 10 });
+        if (D < 0) D = tick;
+      }
+      for (const h of w.things.happened) if (h.what === "activity" && (h.cue === "money.fine" || h.cue === "money.price")) {
+        cues.push(`t${tick} ${h.cue} ${h.id} on ${h.on}`);
+      }
+      // Roll one pre-debit snapshot. Never retain tens of thousands of full
+      // stack maps just to compare the balances after the handoff.
+      if (D < 0) {
+        at.delete(tick - 1);
+        his.delete(tick - 1);
+        watched = w.things.list.filter((t) => t && t.kind === "stack" && t.owner === "You").map((t) => t.id);
+      }
+      if (L < 0) {
+        at.set(tick, r);
+        his.set(tick, new Map(watched.map((id) => [id, stateOf(id)])));
+        if (D >= 0 && A < 0 && r.act === "take the money") A = tick;
+        const plan = w.things.owed?.find(row => row.kind === "fine" && row.spent === D)?.take;
+        if (plan && touch < 0) touch = plan.touch;
+      }
+      for (const t of w.things.owedTakes ?? []) if (t.tick === tick) {
         takes.push(`t${tick} row ${t.n} ${t.kind} to ${String(t.to)} hand ${t.hand} ${t.what} spent ${t.spent} left ${t.left} things ${t.things.length}`);
+        expect(w.things.owedTaken).toEqual(t);
+        expect(t).toMatchObject({ kind: "fine", spent: D, hand: "Sal", to: "Sal", left: 0 });
+        if (T < 0) T = tick;
         taken = [...t.things];
       }
-      if (sum(r.felt) !== sum(r.game)) totalOff.push(tick);
+      if (L < 0 && taken.length === N && taken.every(id => stateOf(id) === "Sal table pile lies")) L = tick;
+      if (sum(r.felt) * config.game.stackValue !== total || sum(r.game) * config.game.stackValue !== total) totalOff.push(tick);
+      // Earlier poker moves are not a collection. The fine reconciliation
+      // begins at D - 1 (checked explicitly below) and never stops after D.
+      if (D < 0) return;
       const counted = [r.felt[0]! - r.owed, r.felt[1]! + r.toSal, r.felt[2]!, r.felt[3]!, r.felt[4]!];
       if (counted.join() !== r.game.join()) off.push(`t${tick}: felt ${r.felt.join(" ")} owed ${r.owed}, game ${r.game.join(" ")}`);
       if (r.felt.join() !== r.game.join()) offBare.push(tick);
@@ -144,15 +165,19 @@ describe("a fine followed to the man who gets it (B9640, B9642)", () => {
     shop.handOnMan({ kind: "fist", man: "Sal" });
     engine.step(secondsToTicks(config.talk.betweenCausesSeconds) + 2);
     for (let i = 0; i < 3000 && !quiet(w); i++) engine.step(1);
-    watched = w.things.list.filter((t) => t && t.kind === "stack" && t.owner === "You").map((t) => t.id);
+    expect(quiet(w)).toBe(true);
     const handAtFine = w.game.view!.handNumber;
     each();
     const first = w.tick - 1;
     shop.handOnMan({ kind: "slap", man: "Sal" });
-    const [D, A, T, L] = WHEN[giver]!;
-    for (let i = 0; i < L - first + AFTER && !w.game.over; i++) { engine.step(1); each(); }
+    for (let i = 0; i < LIMIT && L < 0 && !w.game.over; i++) { engine.step(1); each(); }
+    expect(D, "missing debit after slap").toBeGreaterThan(first);
+    expect(A, "missing dealer action after debit").toBeGreaterThan(D);
+    expect(T, "no collection by the first matching hand action").toBeGreaterThan(A);
+    expect(T, "collection must occur on the planned touch").toBe(touch);
+    expect(L, "the collected stack did not land in Sal's pile").toBeGreaterThan(T);
+    for (let i = 0; i < AFTER && !w.game.over; i++) { engine.step(1); each(); }
     const last = w.tick - 1;
-    const N = config.shop.fineStacks;
     const g = (t: number) => at.get(t)!;
     console.log(`B9642 ${giver}: read t${first} to t${last} (hand ${handAtFine} to hand ${w.game.view!.handNumber}); debits ${debits.join(", ") || "none"}; takes ${takes.join("; ") || "none"}: ${taken.join(",")}; the game's total ${sum(g(D).game)}; ticks the total is off ${totalOff.length}; ticks off with the row counted ${off.length}${off.length ? `: ${off.join(" | ")}` : ""}; ticks off with the row NOT counted ${offBare.length}${offBare.length ? ` (t${offBare[0]} to t${offBare.at(-1)})` : ""}; ticks Vince, Donnie or the pot is off ${offOthers.length}`);
     for (const [name, t] of [["before", D - 1], ["debit", D], ["row", D + 1], ["before collection", T - 1], ["collection", T], ["received", L]] as const) console.log(`B9642 ${giver} ${name} t${t}: game ${g(t).game.join(" ")} | felt ${g(t).felt.join(" ")} | owed ${g(t).owed} [${g(t).rows}] | the dealer: ${g(t).act} | the stack: ${taken.map((id) => `${id} ${his.get(t)!.get(id)}`).join(", ")}`);
@@ -161,8 +186,11 @@ describe("a fine followed to the man who gets it (B9640, B9642)", () => {
     expect([w.game.over, last]).toEqual([false, L + AFTER]);
     expect(debits).toEqual([`t${D} ${N} to Sal fine`]);
     expect(takes).toEqual([`t${T} row 1 fine to Sal hand Sal fine spent ${D} left 0 things ${N}`]);
-    expect(cues).toEqual([T]);
+    expect(cues).toEqual([`t${T} money.fine ${taken[0]} on Sal`]);
     expect(taken.length).toBe(N);
+    expect(set.shop.dispatchedEvents().filter(e => e.event === "temper.sal.3")).toMatchObject([
+      { raisedTick: T, dispatchedTick: T, givenTick: T + 1, answerTo: { event: "hands.slap.sal", tick: first + 1 } },
+    ]);
     // 1. THE TOTAL, on every tick.
     expect(totalOff, "ticks the felt's four seats and pot do not sum to the game's").toEqual([]);
     // 2. THE DEBIT AND THE CREDIT: one tick in the game; the felt as it was; no row; the stack where it lay.
@@ -180,6 +208,7 @@ describe("a fine followed to the man who gets it (B9640, B9642)", () => {
     expect([...his.get(D + 1)!], "the player's stacks on the tick the row is written").toEqual([...his.get(D - 1)!]);
     // 4. THE COLLECTION: in the dealer's "take the money", begun on tick A; the owner changes on that tick and not again.
     expect([g(A - 1).act === "take the money", g(A).act, g(T).act, g(T).since], "the dealer's action").toEqual([false, "take the money", "take the money", g(A).since]);
+    if (giver === "made up") expect(T).toBe(g(A).since + TOUCH);
     expect([g(T).felt, g(T).owed, g(T).rows], "the tick of the collection").toEqual([g(T).game, 0, ""]);
     expect(g(T).game).toEqual(g(D).game);
     for (let t = T; t < L; t++) expect([t, ...taken.map((id) => his.get(t)!.get(id))]).toEqual([t, ...taken.map(() => "Sal air pile way")]);

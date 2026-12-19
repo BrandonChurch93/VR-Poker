@@ -366,7 +366,11 @@ describe("money the game took from the player is taken out of his pile by a man'
     engine.step(secondsToTicks(config.talk.betweenCausesSeconds) + 2);
     for (let i = 0; i < 3000 && !quiet(w); i++) engine.step(1);
     expect(felt()).toBe(game());
-    const before = { felt: felt(), sal: stacksOf(w.things, "Sal").length, salGame: w.game.view!.seats.Sal.stacks };
+    // A bet can be paid between the slap and the fine. Compare both piles to
+    // the last step BEFORE the debit, not to the start of the conversation.
+    const balances = () => ({ felt: felt(), game: game(), sal: stacksOf(w.things, "Sal").length, salGame: w.game.view!.seats.Sal.stacks });
+    let before = balances();
+    const slapAt = w.tick;
     shop.handOnMan({ kind: "slap", man: "Sal" });
     let spentAt = -1;
     let rowAt = -1;
@@ -374,30 +378,45 @@ describe("money the game took from the player is taken out of his pile by a man'
     let actAt = -1;
     let took: Thing | null = null;
     const said: { tick: number; cue: string; id: string; on: string }[] = [];
-    let gameTick = -1;
-    for (let i = 0; i < 400; i++) {
+    const fines: number[] = [];
+    const collections: number[] = [];
+    for (let i = 0; i < 1500 && !w.game.over; i++) {
+      if (spentAt < 0) before = balances();
       engine.step(1);
-      for (const h of w.game.happenings) if (h.kind === "money_spent" && h.what === "fine") gameTick = h.tick;
-      for (const h of w.things.happened) if (h.what === "activity" && String(h.cue).startsWith("money.")) said.push({ tick: w.things.owedTaken!.tick, cue: String(h.cue), id: h.id, on: h.on });
-      if (spentAt < 0 && w.game.happenings.some((h) => h.kind === "money_spent" && h.what === "fine")) spentAt = w.tick;
-      if (rowAt < 0 && owed() > 0) rowAt = w.tick;
+      const tick = w.tick - 1;
+      for (const h of w.game.happenings) if (h.kind === "money_spent" && h.what === "fine") {
+        fines.push(tick);
+        expect(h).toMatchObject({ tick, to: "Sal", stacks: 1, dollars: 10 });
+        expect([game(), w.game.view!.seats.Sal.stacks]).toEqual([before.game - 1, before.salGame + 1]);
+        expect([felt(), stacksOf(w.things, "Sal").length, owed()]).toEqual([before.felt, before.sal, 0]);
+        spentAt = tick;
+      }
+      for (const h of w.things.happened) if (h.what === "activity" && String(h.cue).startsWith("money.")) said.push({ tick, cue: String(h.cue), id: h.id, on: h.on });
+      if (rowAt < 0 && owed() > 0) rowAt = tick;
       if (actAt < 0 && spentAt >= 0 && w.men.Sal.action === "take the money") actAt = w.men.Sal.actionSince;
-      if (tookAt < 0 && rowAt >= 0 && owed() === 0) {
-        tookAt = w.tick;
-        took = w.things.list.find((t) => t.kind === "stack" && t.data.mvKind === "fine") ?? null;
+      const take = w.things.owedTaken;
+      if (take?.tick === tick && take.kind === "fine") {
+        collections.push(tick);
+        expect(take).toMatchObject({ spent: spentAt, to: "Sal", left: 0 });
+        tookAt = tick;
+        took = w.things.list.find((t) => t.kind === "stack" && t.id === take.things[0] && t.data.mvKind === "fine") ?? null;
       }
       // The table's total: what lies in the player's piles is what the game counts and what is still owed.
-      if (spentAt >= 0 && w.tick > spentAt) expect(felt()).toBe(game() + owed());
+      if (spentAt >= 0 && tick > spentAt) expect(felt()).toBe(game() + owed());
+      if (took && took.where === "table" && took.data.path !== true) break;
     }
     console.log(`fine: money_spent tick ${spentAt}; row +${rowAt - spentAt}; his action began +${actAt - spentAt}; taken +${tookAt - spentAt} (${took?.id}); felt ${before.felt} -> ${felt()}, game ${game()}, Sal's felt ${before.sal} -> ${stacksOf(w.things, "Sal").length}, Sal's game ${before.salGame} -> ${w.game.view!.seats.Sal.stacks}`);
-    expect(spentAt).toBeGreaterThan(0);
+    expect(spentAt, "no debit within the bounded response to the slap").toBeGreaterThanOrEqual(slapAt);
+    expect(fines).toEqual([spentAt]);
     expect(rowAt - spentAt).toBe(1);
+    expect(actAt).toBeGreaterThanOrEqual(rowAt);
+    expect(collections).toEqual([actAt + TOUCH]);
     expect(took).not.toBeNull();
     expect(took!.data.mvFirst).toBe(actAt + TOUCH);
-    // Said once in the 400 ticks, on the tick of the touch, with the game's own tick of the spend.
+    // Said once on the tick of the touch, with the game's own tick of the spend.
     expect(said).toEqual([{ tick: actAt + TOUCH, cue: "money.fine", id: took!.id, on: "Sal" }]);
-    expect(w.things.owedTaken).toMatchObject({ tick: actAt + TOUCH, kind: "fine", to: "Sal", hand: "Sal", what: "fine", spent: gameTick, things: [took!.id], left: 0 });
-    expect(took!.data.owedSpent).toBe(gameTick);
+    expect(w.things.owedTaken).toMatchObject({ tick: actAt + TOUCH, kind: "fine", to: "Sal", hand: "Sal", what: "fine", spent: spentAt, things: [took!.id], left: 0 });
+    expect(took!.data.owedSpent).toBe(spentAt);
     const replies = () => events().filter(e => e.event === "temper.sal.3");
     const cause = events().find(e => e.event === "hands.slap.sal")!;
     expect(cause).toBeDefined();
@@ -413,8 +432,8 @@ describe("money the game took from the player is taken out of his pile by a man'
     expect(stacksOf(w.things, "Sal").length).toBe(before.sal + 1);
     expect(w.things.owed ?? []).toEqual([]);
 
-    // A price, then the night goes on (wagers, pots, antes, the next hands): Sal serves and does not play his
-    // take for a price today (the men's), so the price stays owed, whole, and the total holds all the while.
+    // A price, then the night goes on (wagers, pots, antes, the next hands).
+    // No further fine can be charged, collected or announced in that time.
     const b0 = w.tick;
     engine.setSource({ name: "scripted", at: (tick) => ({ ...stillInputs(tick, config), presses: tick === b0 ? ["shop.buy:quarters"] : [] }) });
     let priceAt = -1;
@@ -425,10 +444,13 @@ describe("money the game took from the player is taken out of his pile by a man'
     for (let i = 0; i < 6000; i++) {
       engine.step(1);
       for (const h of w.game.happenings) {
+        if (h.kind === "money_spent" && h.what === "fine") fines.push(w.tick - 1);
         if (h.kind === "money_spent" && h.to === "house" && priceAt < 0) priceAt = w.tick;
         if ((h.kind === "move" || h.kind === "ante_paid") && h.seat === "You" && h.stacks > 0) moves++;
         if ((h.kind === "roll_broken" || h.kind === "pot_pushed" || h.kind === "stacks_returned" || h.kind === "hand_started") && !seen.includes(h.kind)) seen.push(h.kind);
       }
+      if (w.things.owedTaken?.tick === w.tick - 1 && w.things.owedTaken.kind === "fine") collections.push(w.tick - 1);
+      for (const h of w.things.happened) if (h.what === "activity" && h.cue === "money.fine") said.push({ tick: w.tick - 1, cue: h.cue, id: h.id, on: h.on });
       // What the game said on a tick the table shows on the next: the two may differ for that long, no longer.
       off = felt() === game() + owed() ? 0 : off + 1;
       offMost = Math.max(offMost, off);
@@ -436,6 +458,9 @@ describe("money the game took from the player is taken out of his pile by a man'
     engine.setSource(stillSource(config));
     console.log(`price: money_spent +${priceAt - b0} after the press; owed ${JSON.stringify((w.things.owed ?? []).map((r) => [r.kind, r.what, r.stacks, r.takes, r.noHand]))}; the player's pushes since: ${moves}; seen ${seen.join(", ")}; felt ${felt()}, game ${game()}, owed ${owed()}; longest run of ticks with felt != game + owed: ${offMost}`);
     expect(priceAt).toBeGreaterThan(0);
+    expect(fines).toEqual([spentAt]);
+    expect(collections).toEqual([tookAt]);
+    expect(said).toHaveLength(1);
     expect(replies()).toHaveLength(1);
     expect(moves).toBeGreaterThan(0);
     expect(offMost).toBeLessThanOrEqual(2);
