@@ -7,7 +7,7 @@
 import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, Quat, System, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
 import { eggDepth } from "./egg";
-import { fingerDepthInFlat, onExtinguisher } from "./grips";
+import { fingerDepthInFlat, highRollSeat, onExtinguisher } from "./grips";
 import { glassArms, type GlassArms } from "./glass-arms";
 import { glassPush, outlineOf, outlinesMeet, stackLift, type GlassClearance, type StackClearance } from "./felt-outline";
 import { READ_CARD_HOLDS, aimedTurn, closeOnReadCard, bodyTurnInto, chainGripFor, closeLimits, closeLimitsHeld, facesOut, fistOn, flatMidY, isAimed, flatTurnInto, genericGripFor, gripFor, heldAs, isFistOutlined, isFlatCore, isPadded, isPinchOutlined, isWrapped, LEVEL_WAY, levelWayOf, onLevelWay, turnInto, wrapAxis, type Grip } from "./grips";
@@ -813,6 +813,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     if (st.holds !== null && heldShape && m.thingInHand) {
       const wrap = m.wrapped === true && isWrapped(heldShape);
       const grip = gripOf(side, heldShape, wrap || !isWrapped(heldShape));
+      const alreadySeated = st.gripBlend === 1;
       // A flat thing on the felt: stage 1, the fingertips slide it up off the felt; stage 2, they close on it. The two
       // stages share hands.checks.blendInSeconds between them (the slide the lesser half of its ticks, the close the
       // rest), so that the grip is in within it as every other grip is. MEASURED before this, each stage with the
@@ -831,6 +832,11 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const k = smooth(st.gripBlend);
       // the thing moves from where it was taken into the grip's own place, turning with it
       const from = m.thingFrom ?? m.thingInHand;
+      // Recognize the high wrap by its physical centre within pose rounding.
+      // Keep the cylinder's actual turn relative to the hand: aligning the
+      // upright axis here would tip the roll into the felt during closure.
+      const roll = wrap && heldShape.kind === "roll" && heldShape.rollHalf &&
+        dist(from.p, highRollSeat(side, grip).p) < 1e-6 ? heldShape.rollHalf : null;
       // the card fan's place in the hand and its curls go with the wrist's turn (grips.ts, heldAs); every other grip's are its own
       // (a thing in the generic fist keeps the turn it was taken at: its place under the hand and the curls are that turn's: grips.ts, fistOn)
       const fist = grip.core === undefined && grip.name === "fist" && isFistOutlined(heldShape);
@@ -892,7 +898,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       // off the felt's, laid at the table's own answer by his glass): the table let no fall ("its circle would come
       // within 2 mm of glass.You, which stands") and sent them home, 552 mm from the answer
       // (tests/hands.mouse-freeplace.test.ts). In the generic grip they kept the turn they were taken at.
-      let turnAs = turn;
+      let turnAs = roll ? from.q : turn;
       if (level && levelUp < 1 && !heldShape.flat) {
         const inRoom = qMul(nextReal.q, turn);
         const up = rot(inRoom, [0, 1, 0]);
@@ -907,7 +913,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       }
       const way = level && levelUp < 1 ? levelWayOf(side, heldShape, grip) : null;
       const onWay = way ? onLevelWay(way, levelUp) : null;
-      const placeAs: Vec3 = onWay ? onWay.p : as.thingInHand.p;
+      const placeAs: Vec3 = roll ? from.p : onWay ? onWay.p : as.thingInHand.p;
       // (by the stroke in reverse the thing is in its place in the stroke's ticks; the fingers close on it as on any other)
       const kThing = m.byStroke === true ? smooth(clamp01((tick + 1 - m.grabbedAt) / STROKE_BACK.ticks)) : kPads;
       let placed = lerp3(from.p, placeAs, m.stackPickup ? kThing * levelTurnShare : kThing);
@@ -927,8 +933,14 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       // (a thing lying level in the room under a hand that is not: each finger stops at its skin where it lies now)
       // The edge pinch sweeps past the ring finger between samples of the level path on set-down.
       const lyingAs = onWay && (m.stackPickup || turnAs !== turn || heldShape.kind === "print") ? closeLimitsHeld(side, m.thingInHand, heldShape, 0) : null;
-      const want = onWay ? (lyingAs ? (onWay.curl.map((c, i) => Math.min(c, Math.max(lyingAs[i]!, 0))) as FiveFingers) : onWay.curl) : as.curl;
-      const limit = st.gripBlend < 1 ? (readCard ? closeOnReadCard(side, m.thingInHand, heldShape, want) : byOutline ? closeLimitsHeld(side, m.thingInHand, heldShape, m.around) : closeLimits(side, m.thingInHand.p, heldShape)) : want;
+      // closeLimitsHeld measures a round along Y; express the roll's X
+      // axis in that frame, with its true radius and half length. The
+      // relative pose stays fixed, so keep the solved curls after seating.
+      const onRoll = roll && (alreadySeated ? curlWas : closeLimitsHeld(side,
+        { p: m.thingInHand.p, q: qMul(m.thingInHand.q, qAxis([0, 0, 1], -Math.PI / 2)) },
+        { ...heldShape, radius: roll[1], halfHeight: roll[0] }, m.around));
+      const want = onRoll ?? (onWay ? (lyingAs ? (onWay.curl.map((c, i) => Math.min(c, Math.max(lyingAs[i]!, 0))) as FiveFingers) : onWay.curl) : as.curl);
+      const limit = !onRoll && st.gripBlend < 1 ? (readCard ? closeOnReadCard(side, m.thingInHand, heldShape, want) : byOutline ? closeLimitsHeld(side, m.thingInHand, heldShape, m.around) : closeLimits(side, m.thingInHand.p, heldShape)) : want;
       if (lever) {
         // The input owns the stroke. Keep the other pads planted and keep
         // the hand's pinch at zero: a pinch would pull both off the lever.

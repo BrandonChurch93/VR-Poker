@@ -391,6 +391,15 @@ const wrapGrip = (side: HandSide, shape: ThingShape): Grip => {
   wrapped.set(key, grip);
   return grip;
 };
+
+/** A roll beside a tall pile: the wrist stands as far above its axis as
+ * it stands to the side. Turn the palm 0.30 rad down toward the near cap,
+ * keeping the same seat along the fingers. The other wraps stand upright. */
+export const highRollSeat = (side: HandSide, grip: Grip): Pose => {
+  const sign = THUMB_SIDE(side), [, y, z] = grip.thingInHand.p;
+  const q = qAxis([0, 0, 1], -sign * 0.30);
+  return { p: rot(qConj(q), [sign * y, y, z]), q };
+};
 /**
  * Where a thing's own axis (its +y), given its turn in the hand's frame, is nearest to lying across the palm: the turn
  * that lays it there by the shortest way (top to the thumb's side or away from it, whichever is nearer), and how far

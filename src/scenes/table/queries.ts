@@ -376,8 +376,17 @@ export const carry = (things: ThingsSlice, id: string, side: HandSide, grip: Pos
   const pose = isCard(t) ? fanCardPose(safeGrip, 0, 1) : safeGrip;
   // A tall thing held leaning is as wide as it is tall for this: nothing held is ever in a solid.
   const half = kindOf(t.kind).tips ? Math.max(kindOf(t.kind).size[0], kindOf(t.kind).size[1]) / 2 : halfOf(t);
+  // A roll is a cylinder along its local x axis. Its projection on
+  // the vertical is the sum of its axial and radial contributions;
+  // the long end is not the height of a roll lying on the felt.
+  let groundHalf = half;
+  if (t.kind === "roll") {
+    const u = qTurn(pose.q, [1, 0, 0]);
+    const { size } = kindOf(t.kind);
+    groundHalf = (size[0] * Math.abs(u[1]) + size[1] * hyp2(u[0], u[2])) / 2;
+  }
   // With the men's drawn heads handed on by the step, a man is his head over his shoulders (things.ts, keepOut).
-  const out = keepOut(pose.p, half, radiusOf(t), heads, handStepM !== undefined && handStepM < HELD_AT_AXIS.stillStepM ? t.p : undefined);
+  const out = keepOut(pose.p, half, radiusOf(t), heads, handStepM !== undefined && handStepM < HELD_AT_AXIS.stillStepM ? t.p : undefined, groundHalf);
   // The hand through his head's middle: the thing goes round his head to the far side, not there in one tick.
   // (`roundX`, `roundZ`: where it was put on its way round, on the tick before; `roundHx`, `roundHy`, `roundHz`:
   // where the hand had it then. They hold only while it is still there.)
