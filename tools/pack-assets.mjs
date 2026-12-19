@@ -159,7 +159,7 @@ export const packDistAssets = ({ distDir, commitSha, compact = false, holdForWor
   mkdirSync(packsDir, { recursive: true });
 
   const FIRST_NIGHT_PARTS = new Set(["A", "B", "C"]);
-  const FIRST_NIGHT_BLOCKS = new Set(["D1", "D5", "E1", "E2", "E9"]);
+  const FIRST_NIGHT_BLOCKS = new Set(["D1", "D4", "D5", "E1", "E2", "E9"]);
   // A cold visit may start with a saved night. Do not make the welcome
   // wait for the later stories, or move all of B12 forward for one line.
   const OPENING_VOICE_BLOCKS = new Set(["A1", "E1", "E2", "E3"]);
@@ -245,7 +245,7 @@ export const packDistAssets = ({ distDir, commitSha, compact = false, holdForWor
   // 2. Pack audio/opus/**/*.ogg into <= 8 MB content-hashed binary packs ordered by first need (B2939 (ii)):
   //    Tier 0: decode-test.ogg + ambience beds (sfx/bed.*) -> small fast Pack 0 (~1.6 MB)
   //    Tier 1: opening voices (A1.*, E1.*, E2.*, E3.* and B12.22)
-  //    Tier 2: remaining first-night voice lines (parts A, B, C; blocks D1, D5, E9)
+  //    Tier 2: remaining first-night voice lines (parts A, B, C; blocks D1, D4, D5, E9)
   //    Tier 3: remaining game sfx (sfx/*)
   //    Tier 4: later-night voice lines
   //    Tier 5: music (firstLoad: false) -> isolated packs at the end, never pulled on cold load

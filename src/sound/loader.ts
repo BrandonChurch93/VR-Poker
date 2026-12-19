@@ -342,7 +342,9 @@ const AFTER_BUTTON_RANK = 4;
 /** Where a sound of PLAYED_AHEAD stands in the order: after rank 0 (the beds), before rank 1 (the first night's lines). */
 const AHEAD_PLACE = 0.5;
 /** First-two-minutes blocks in chronological first-need order (decoded right after PLAYED_AHEAD). */
-const FIRST_TWO_MIN_BLOCKS: readonly string[] = ["E1", "A2", "D1", "C2", "A6", "A3", "B1", "B7", "A5"];
+// E1.20 or E1.21 can cue the Lou exchange at the first quiet table. Fetch it behind the
+// introduction, not behind the later stories, without adding a voice to the Sit down gate.
+const FIRST_TWO_MIN_BLOCKS: readonly string[] = ["E1", "D4", "A2", "D1", "C2", "A6", "A3", "B1", "B7", "A5"];
 const firstNeedLinePlace = (id: string, fallbackRank: number): number => {
   if (isOpeningButtonLine(id)) return 0.25;
   const row = LINE.get(id);

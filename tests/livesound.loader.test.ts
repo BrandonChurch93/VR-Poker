@@ -107,6 +107,30 @@ describe("the order of loading", () => {
       expect(loadRank(id, "line"), id).toEqual({ stage: "button", rank: 1 });
     }
   });
+  it("gets every Lou reply right after the introduction without holding Sit down for a reply", async () => {
+    const replies = ["D4.02", "D4.03", "D4.05"];
+    const lines = ["D2.01", "A2.01", ...replies, "E1.20", "E1.01"];
+    const line = heldLine(madeUpSite({ lines, sounds: [], music: [] }), 1);
+    const audio = new FakeAudio();
+    const loader = createLoader({ fetchBytes: line.fetchBytes, decode: b => audio.decodeAudioData(b), now: () => 0 });
+    loader.begin();
+    await settle();
+    expect(loader.stats().buttonDone).toBe(false);
+    expect(line.onTheWay().slice(0, 2)).toEqual(["voice/E1.01", "voice/E1.20"]);
+    await line.carry(1);
+    expect(loader.stats().buttonDone).toBe(true);
+    await loader.buttonReady;
+    expect(line.onTheWay()).toEqual(["voice/E1.20", ...replies.map(id => "voice/" + id)]);
+    for (const id of replies) {
+      expect(isFirstNightLine(id), id).toBe(true);
+      expect(loader.fileState(id), id).toBe("waiting");
+    }
+    await line.carry(4);
+    for (const id of replies) expect(loader.isLineLoaded(id), id).toBe(true);
+    expect(line.onTheWay()).toEqual(["voice/A2.01", "voice/D2.01"]);
+    await line.carry(2);
+    await loader.idle();
+  });
   it("asks the site for the files in that order, after the list and the probe", async () => {
     const { site, loader } = make({ sounds: ["cards.deal", "menu.pick", "bed.room_tone"], lines: ["D2.01", "A1.01"] });
     loader.begin();

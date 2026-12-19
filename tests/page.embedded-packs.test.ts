@@ -20,6 +20,7 @@ const manifest = {
   },
 };
 const voice = "audio/opus/voice/A1.01.ogg";
+const louReplies = ["D4.02", "D4.03", "D4.05"];
 const other = "audio/mp3/voice/A1.01.mp3";
 const timing = { bursts: [[0.2, 0.6]], level30: [0, 0.4], seconds: 1, away: "full timing" };
 const row = { id: "A1.01", made: "provenance", timing: { from: "audio", checked: true, take: 2 } };
@@ -83,13 +84,13 @@ describe("First seat on a host without loose performances", () => {
     await loadFaceIndex("./faces");
     return loadPerformances({ url: "./faces", ids: [firstId, laterId] });
   };
-  it.each([true, false])("has both return greetings and every silent act before the later pack arrives (compact: %s)", async compact => {
+  it.each([true, false])("has both return greetings, the Lou replies and every silent act before the later pack arrives (compact: %s)", async compact => {
     fixture(compact);
     const all = JSON.parse(readFileSync("public/faces/index.json", "utf8"));
     const silent = Object.keys(all.rows).filter(id => all.rows[id].silent === true);
     expect(silent.length).toBeGreaterThan(0);
-    const welcomes = ["E1.01", "E3.02", "E3.04", "E3.07", "B12.22"];
-    const ids = [firstId, laterId, ...welcomes, ...silent];
+    const earlyLines = ["E1.01", "E3.02", "E3.04", "E3.07", "B12.22", ...louReplies];
+    const ids = [firstId, laterId, ...earlyLines, ...silent];
     put("faces/index.json", { ...all, rows: Object.fromEntries(ids.map(id => [id, all.rows[id]])) });
     for (const id of ids) put(`faces/${id}.json`, sample(id));
     packDistAssets({ distDir: dir, commitSha: "acts", compact });
@@ -97,7 +98,7 @@ describe("First seat on a host without loose performances", () => {
     const opening = JSON.parse(readFileSync(join(dir, packs.faces), "utf8"));
     const later = JSON.parse(readFileSync(join(dir, packs.facesLater), "utf8"));
     expect(Object.keys(later.rows)).toEqual([laterId]);
-    expect(Object.keys(opening.rows).sort()).toEqual([firstId, ...welcomes, ...silent].sort());
+    expect(Object.keys(opening.rows).sort()).toEqual([firstId, ...earlyLines, ...silent].sort());
     let release!: () => void;
     const gate = new Promise<void>(r => { release = r; });
     const calls = host(() => Response.json(opening), async () => { await gate; return Response.json(later); });
@@ -107,7 +108,7 @@ describe("First seat on a host without loose performances", () => {
     try {
       await facesButtonReady();
       expect(isFaceLineReady(laterId)).toBe(false);
-      for (const id of welcomes) {
+      for (const id of earlyLines) {
         expect(isFaceLineReady(id), id).toBe(true);
         expect(loaded.get(id)?.id, id).toBe(id);
         expect(loaded.get(id)?.silent, id).toBe(false);
@@ -269,7 +270,7 @@ describe("The smaller public preview keeps both decoder sets and every performan
   it("packs each return with the opening for either codec, leaving music, overrides and other stories separate", () => {
     fixture();
     const openings = ["E1.01", "E2.05", "E3.02", "E3.04", "E3.07", "B12.22"];
-    const ids = [...openings, "B12.21", "F1.01", "E3.99"];
+    const ids = [...openings, ...louReplies, "B12.21", "F1.01", "E3.99"];
     put("audio/manifest.json", {
       ...manifest,
       items: {
@@ -294,6 +295,7 @@ describe("The smaller public preview keeps both decoder sets and every performan
       const later = at("voice/F1.01");
       const music = at("music/radio");
       for (const id of openings) expect(at("voice/" + id), folder + " " + id).toBe(opening);
+      for (const id of louReplies) expect(at("voice/" + id), folder + " " + id).toBe(firstNight);
       expect(at("voice/E3.99")).toBe(music);
       order.push(beds, opening, firstNight, later, music);
     }

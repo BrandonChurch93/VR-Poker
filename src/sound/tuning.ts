@@ -156,9 +156,9 @@ export const TUNING = {
   /** kit/02-SUBJECT.md, Progressive loading: "the first night's lines while the player reads the button;
    *  the rest of the lines, the stories and the bought things as the night goes on". The first night's
    *  lines are the rows of these parts and blocks of script/lines.json; the rest (the stories D2 and D3,
-   *  Lou, welcome back, the later nights of part E, the buy menu's parts G and H) load after them. */
+   *  the later nights of part E and the buy menu's parts G and H) load after them, except return greetings. */
   firstNightParts: ["A", "B", "C"] as readonly string[],
-  firstNightBlocks: ["D1", "D5", "E1", "E2", "E9"] as readonly string[],
+  firstNightBlocks: ["D1", "D4", "D5", "E1", "E2", "E9"] as readonly string[],
 } as const;
 
 /** STAND-IN NUMBERS, in room space (src/core/world.ts), while the men are not built. The room's own
