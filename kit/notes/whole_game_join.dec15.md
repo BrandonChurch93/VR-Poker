@@ -1516,3 +1516,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 8:06 AM MT heartbeat (B12552/B12561). MEASURED on clean 43416dde6: 9 changed unit files 103 passed; page.contextlost 4, ui.words3d 8, page.test 25 passed; plain live visit: 2 s loss holds and runs on, 6 s loss ends, one fresh click resumes the same hand.
 - MEASURED: engine.headset copy with prints: 2 failed / 6 passed; second session, first frame both hands lost (lostTicks 2), tracked from frame 2. Emulator only; real headset UNKNOWN.
 - MEASURED: private keys trial2 unit file v4: clean 3 failed / 2 passed, trial2 5 passed. Trial3 (watch hand comes down) and stake-path cases written, NOT RUN yet. Nothing pushed but this note.
+
+- 8:19 AM MT (heartbeat). MEASURED: tests/page.seatpress.test.ts unchanged on 43416dde6 + private trial2 mouse.ts: 12 passed (12), 451 s; tree put back, status 0.
+  MEASURED: stake paths file (mine) on clean, trial2, trial3: each 2 failed / 18 passed, the same case (bound off, stake taken back before the settle ends): clean takes it back at 0.7829 m and 4.378 m/s; trials do not send the press and the stake is paid.
+  MEASURED (emulator, read-only probe): second session, first tick 1905 to 1906: source kinds lost/lost while the frame has 25/25 valid joints on both hands; later ticks tracked. The break tick does not read the source.
+  B12591 private trials H1 (headset.ts) and H2 (headset.ts + api.ts observe) written, queued behind k5b; results UNKNOWN. Nothing committed but this note; no build, no capture, no fetch.
