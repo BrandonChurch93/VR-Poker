@@ -18,7 +18,7 @@ import { FakeAudio } from "../src/sound/testing/fake-audio";
 import { talkJoin } from "../src/talk";
 import { gameSystem } from "../src/game/system";
 import { config } from "../src/core/config";
-import { openingLineIds, waitForButtonLines } from "../src/ui/page/button-decode";
+import { BUTTON_DECODE_BOUND_MS, openingLineIds, waitForButtonLines } from "../src/ui/page/button-decode";
 
 const ROOT = resolve(__dirname, "..");
 const realIndex = JSON.parse(readFileSync(join(ROOT, "public/faces/index.json"), "utf8")) as {
@@ -738,6 +738,30 @@ describe("B2200 (2) live-page deferral: first drawn frame waits for no face or s
     expect(decoded).toBe(true);
     expect(wantCalls.length).toBeGreaterThanOrEqual(2);
     expect(wantCalls.every((call) => call.includes("E1.01"))).toBe(true);
+  });
+
+  it("B12310: asks only for the after-bust greeting on that return and still lets the player sit after two seconds", async () => {
+    const world = emptyWorld(config, 1987);
+    expect(openingLineIds(world)).toEqual(["E1.01"]);
+    world.talk.memory = { nightsPlayed: 5, lastNightBust: true, heard: [] };
+    expect(openingLineIds(world)).toEqual(["B12.22"]);
+    expect(BUTTON_DECODE_BOUND_MS).toBe(2000);
+    vi.useFakeTimers();
+    try {
+      let finished = false;
+      const want = vi.fn();
+      const wait = waitForButtonLines(world, { want, isLineLoaded: () => false });
+      void wait.then(() => { finished = true; });
+      await vi.advanceTimersByTimeAsync(1999);
+      expect(finished).toBe(false);
+      expect(want).toHaveBeenCalledWith(["B12.22"]);
+      expect(want.mock.calls.every(([ids]) => ids.length === 1 && ids[0] === "B12.22")).toBe(true);
+      await vi.advanceTimersByTimeAsync(1);
+      expect(finished).toBe(true);
+      await expect(wait).resolves.toEqual({ wanted: ["B12.22"], timedOut: true });
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("B2359 (6): later night opening (E3.02, E3.04, E3.07) re-wants pending ids on every poll until all three decode inside the bound", async () => {

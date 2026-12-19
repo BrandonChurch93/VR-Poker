@@ -19,7 +19,7 @@
 //    line the cards and the chips are then here a few files after their first play, and not after
 //    every line of the first night (the lead's B2472 (4)).
 //    Since the lead's B2946 (2) (the page's builder's hunk 0f4e9c24, landed by B3032) the button's
-//    share is only the beds and the lines of the night's opening (E1.01, E3.*, A1.*: 8 and 9 files on
+//    share is only the beds and the lines of the night's opening (E1.01, E3.*, B12.22, A1.*: 8 and 10 files on
 //    the list as it ships); the played sounds and every other line of the first night are the night's
 //    and load behind the button, in this order: the beds, the opening's lines, PLAYED_AHEAD, the lines
 //    of the first two minutes by block (FIRST_TWO_MIN_BLOCKS), the rest. `loadRank` still answers
@@ -150,6 +150,14 @@ const keyOf = (id: string, piece: number) => `${id}#${piece}`;
 export const isFirstNightLine = (lineId: string): boolean => {
   const row = LINE.get(lineId);
   return !!row && (TUNING.firstNightParts.includes(row.part) || TUNING.firstNightBlocks.includes(row.block));
+};
+
+/** First visit, welcome back, welcome after a bust, and the first call for antes.
+ *  A returning player's greeting is needed at the button, not a first-night story. */
+const isOpeningButtonLine = (id: string): boolean => {
+  if (id === "E1.01" || id === "B12.22") return true;
+  const row = LINE.get(id);
+  return !!row && (row.block === "E3" || row.block === "A1");
 };
 
 /**
@@ -319,7 +327,7 @@ export const loadRank = (id: string, kind: string): { stage: Stage; rank: number
   const row = SOUND.get(id);
   if (kind === "line") {
     const line = LINE.get(id);
-    if (isFirstNightLine(id)) return { stage: "button", rank: 1 };
+    if (isFirstNightLine(id) || isOpeningButtonLine(id)) return { stage: "button", rank: 1 };
     return line && (line.part === "G" || line.part === "H") ? { stage: "night", rank: 7 } : { stage: "night", rank: 5 };
   }
   if (kind === "music") return id.startsWith("tape.") ? { stage: "night", rank: 7 } : { stage: "night", rank: 4 };
@@ -333,12 +341,6 @@ export const loadRank = (id: string, kind: string): { stage: Stage; rank: number
 const AFTER_BUTTON_RANK = 4;
 /** Where a sound of PLAYED_AHEAD stands in the order: after rank 0 (the beds), before rank 1 (the first night's lines). */
 const AHEAD_PLACE = 0.5;
-/** Opening lines due in the first ~2 s of night.first (E1.01 at 0.00 s) or night.later (E3 at 0.20 s, A1 at 2.00 s). */
-const isOpeningButtonLine = (id: string): boolean => {
-  if (id === "E1.01") return true;
-  const row = LINE.get(id);
-  return !!row && (row.block === "E3" || row.block === "A1");
-};
 /** First-two-minutes blocks in chronological first-need order (decoded right after PLAYED_AHEAD). */
 const FIRST_TWO_MIN_BLOCKS: readonly string[] = ["E1", "A2", "D1", "C2", "A6", "A3", "B1", "B7", "A5"];
 const firstNeedLinePlace = (id: string, fallbackRank: number): number => {
@@ -620,7 +622,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
       const own = loadRank(id, item.kind);
       // The list's own word wins: an item marked `firstLoad: false` is the night's, after the button's.
       const base = item.firstLoad === false && own.stage === "button" ? { stage: "night" as Stage, rank: AFTER_BUTTON_RANK } : own;
-      // B2946 (2): Only the beds (rank 0) and the immediate opening lines (E1.01, E3.*, A1.*) block Sit down;
+      // Only the beds (rank 0) and immediate opening lines (including a return after a bust) block Sit down;
       // everything else loads in background in first-need order (PLAYED_AHEAD including the 6 rank-3 sounds,
       // then the first two minutes' blocks ahead of the rest of the first night's lines).
       const openingLine = item.kind === "line" && item.firstLoad !== false && isOpeningButtonLine(id);

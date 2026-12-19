@@ -160,13 +160,17 @@ export const packDistAssets = ({ distDir, commitSha, compact = false, holdForWor
 
   const FIRST_NIGHT_PARTS = new Set(["A", "B", "C"]);
   const FIRST_NIGHT_BLOCKS = new Set(["D1", "D5", "E1", "E2", "E9"]);
+  // A cold visit may start with a saved night. Do not make the welcome
+  // wait for the later stories, or move all of B12 forward for one line.
+  const OPENING_VOICE_BLOCKS = new Set(["A1", "E1", "E2", "E3"]);
+  const isOpeningVoiceId = (id) => id === "B12.22" || OPENING_VOICE_BLOCKS.has(id.split(".")[0]);
   const isFirstNightId = (id) => {
     const block = id.split(".")[0];
     return FIRST_NIGHT_PARTS.has(block[0]) || FIRST_NIGHT_BLOCKS.has(block);
   };
 
   // 1. Pack faces/*.json + audio/opus/**/*.json laugh-sound sidecars into two content-hashed JSON packs:
-  //    - packs/faces.<hash>.json: index, first-night voices, silent acts and laugh sidecars
+  //    - packs/faces.<hash>.json: index, openings, first-night voices, silent acts and laugh sidecars
   //    - packs/faces-later.<hash>.json: the remaining voice performances
   //    Strips non-laugh sidecars and unused provenance fields (readPerformance / readLaughSound parity preserved).
   const facesDir = join(distDir, "faces");
@@ -199,7 +203,7 @@ export const packDistAssets = ({ distDir, commitSha, compact = false, holdForWor
       // On the embedded page the pack is the only copy. Keep every field.
       const row = compact ? raw : trimRow(raw);
       // A silent act can be triggered by the first deal, independently of the voice schedule.
-      if (isFirstNightId(id) || index.rows[id]?.silent === true) firstRows[id] = row;
+      if (isOpeningVoiceId(id) || isFirstNightId(id) || index.rows[id]?.silent === true) firstRows[id] = row;
       else laterRows[id] = row;
       packedFaceCount++;
     }
@@ -240,7 +244,7 @@ export const packDistAssets = ({ distDir, commitSha, compact = false, holdForWor
 
   // 2. Pack audio/opus/**/*.ogg into <= 8 MB content-hashed binary packs ordered by first need (B2939 (ii)):
   //    Tier 0: decode-test.ogg + ambience beds (sfx/bed.*) -> small fast Pack 0 (~1.6 MB)
-  //    Tier 1: opening voice lines (A1.*, E1.*, E2.*) -> small fast Pack 1 (~1 MB)
+  //    Tier 1: opening voices (A1.*, E1.*, E2.*, E3.* and B12.22)
   //    Tier 2: remaining first-night voice lines (parts A, B, C; blocks D1, D5, E9)
   //    Tier 3: remaining game sfx (sfx/*)
   //    Tier 4: later-night voice lines
@@ -259,9 +263,6 @@ export const packDistAssets = ({ distDir, commitSha, compact = false, holdForWor
   const audioPacks = [];
   const firstLoadAudioPacks = new Set();
   if (oggFiles.length) {
-    const FIRST_NIGHT_PARTS = new Set(["A", "B", "C"]);
-    const FIRST_NIGHT_BLOCKS = new Set(["D1", "D5", "E1", "E2", "E9"]);
-    const OPENING_VOICE_BLOCKS = new Set(["A1", "E1", "E2"]);
     // Also respect firstLoad: false from audio/manifest.json if present.
     const deferredFiles = new Set();
     const audioManifestPath = join(distDir, "audio", "manifest.json");
@@ -283,11 +284,10 @@ export const packDistAssets = ({ distDir, commitSha, compact = false, holdForWor
       if (rel === "decode-test.ogg" || rel.startsWith("sfx/bed.")) return 0;
       if (rel.startsWith("music/") || deferredFiles.has(rel)) return 5;
       if (rel.startsWith("voice/")) {
-        const name = rel.slice("voice/".length);
-        const block = name.split(".")[0];
-        const part = block[0];
-        if (OPENING_VOICE_BLOCKS.has(block)) return 1;
-        if (FIRST_NIGHT_PARTS.has(part) || FIRST_NIGHT_BLOCKS.has(block)) return 2;
+        // tierFor normalizes both formats to the same relative .ogg name.
+        const id = rel.slice("voice/".length, -".ogg".length);
+        if (isOpeningVoiceId(id)) return 1;
+        if (isFirstNightId(id)) return 2;
         return 4;
       }
       if (rel.startsWith("sfx/")) return 3;

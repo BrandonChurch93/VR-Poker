@@ -102,6 +102,10 @@ describe("the order of loading", () => {
     expect(loadRank("menu.pick", "sound").stage).toBe("night");
     expect(isFirstNightLine("A1.01")).toBe(true);
     expect(isFirstNightLine("D2.01")).toBe(false);
+    for (const id of ["E3.02", "E3.04", "E3.07"]) {
+      expect(isFirstNightLine(id), id).toBe(false);
+      expect(loadRank(id, "line"), id).toEqual({ stage: "button", rank: 1 });
+    }
   });
   it("asks the site for the files in that order, after the list and the probe", async () => {
     const { site, loader } = make({ sounds: ["cards.deal", "menu.pick", "bed.room_tone"], lines: ["D2.01", "A1.01"] });
@@ -205,7 +209,7 @@ describe("the order of loading", () => {
       expect(loadRank(id, "sound").ahead, id).toBe(true);
     }
   });
-  it("asks for every file of a played sound of rank 2 or 3 before every line but the nine of the night's opening: on the list as it ships, on a line held to 0.35 files a second, the last of them is asked for 297,143 ms after the first file (the lead's B2484 (2); 137,143 ms before the lead's B2946 (2))", async () => {
+  it("asks for every played effect of rank 2 or 3 after the ten opening lines and before other dialogue, at up to 311,429 ms on a line held to 0.35 files a second", async () => {
     // The list as it ships (public/audio/manifest.json), with made bytes of each file's own length.
     const text = readFileSync("public/audio/manifest.json", "utf8");
     const list = JSON.parse(text) as { sets: { first: { probe: string } }; items: Record<string, { kind: string; pieces: { file: string; seconds: number }[] }> };
@@ -326,13 +330,16 @@ describe("the order of loading", () => {
     // SINCE THE ASH LEFT THE MEN'S MARKS (the lead's B8468, Dec 16, 2026; cigar.ash is a loose thing's now and does not
     // go ahead): three played files fewer, so the last played file is the 112th, asked for 308,571 ms after the first
     // file, 8,571 ms sooner; every line but the nine waits three files less.
-    expect(Math.round(askedMs.get(last) as number)).toBe(308571);
-    expect(place(last)).toBe(112);
-    const opening = order.slice(beds, beds + 9);
-    expect(opening.every((f) => /^voice\/(E1\.01|E3\.\d+|A1\.\d+)$/.test(f)), opening.join(" ")).toBe(true);
+    // B12310: the after-bust greeting adds one file, not the rest of B12.
+    expect(Math.round(askedMs.get(last) as number)).toBe(311429);
+    expect(place(last)).toBe(113);
+    const opening = order.slice(beds, beds + 10);
+    expect([...opening].sort()).toEqual([
+      "A1.01", "A1.02", "A1.06", "A1.10", "A1.11", "B12.22", "E1.01", "E3.02", "E3.04", "E3.07",
+    ].map(id => "voice/" + id));
     expect(place(order.find((f) => f.startsWith("voice/")) as string)).toBe(9);
     // The first line that is not of the opening comes after the last played file.
-    expect(place(order.find((f) => f.startsWith("voice/") && !opening.includes(f)) as string)).toBe(113);
+    expect(place(order.find((f) => f.startsWith("voice/") && !opening.includes(f)) as string)).toBe(114);
     // What the street's builder measured on the page in the sandbox (his Report 12): 239 audio requests by
     // the seat, 79 s after the page was opened, and 16 to 24 files a minute after it; his four files were
     // asked for 996 to 1,009 s after the page was opened. Here they are the 57th to the 60th file (the 44th
@@ -348,8 +355,9 @@ describe("the order of loading", () => {
     // Unmoved by the palm on the table: table.slap is of order 3 and its three files come after these.
     // Unmoved by the shuffle hand over hand as well: cards.overhand (order 3, one file) stands at rank 3 in the list's
     // own order, right after these: the 78th.
-    expect(place("sfx/cards.overhand")).toBe(78);
-    expect(["sfx/street.car_pass.1", "sfx/street.car_pass.2", "sfx/street.horn_far", "sfx/street.siren_pass"].map(place)).toEqual([74, 75, 76, 77]);
+    // Each one place later since B12310.
+    expect(place("sfx/cards.overhand")).toBe(79);
+    expect(["sfx/street.car_pass.1", "sfx/street.car_pass.2", "sfx/street.horn_far", "sfx/street.siren_pass"].map(place)).toEqual([75, 76, 77, 78]);
     expect(place(last) + 2).toBeLessThanOrEqual(239);
     // Nothing is lost: every file of the list but the music's comes in the end.
     expect(loader.stats().waiting).toBe(0);

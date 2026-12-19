@@ -33,7 +33,7 @@ const tierOf = (rel: string): number => {
   if (rel.startsWith("music/")) return 5;
   if (rel.startsWith("voice/")) {
     const block = rel.slice("voice/".length).split(".")[0];
-    if (["A1", "E1", "E2"].includes(block)) return 1;
+    if (rel === "voice/B12.22.ogg" || ["A1", "E1", "E2", "E3"].includes(block)) return 1;
     if (["A", "B", "C"].includes(block[0]) || ["D1", "D5", "E1", "E2", "E9"].includes(block)) return 2;
     return 4;
   }

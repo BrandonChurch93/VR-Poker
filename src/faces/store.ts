@@ -222,6 +222,7 @@ export const beginDeferredFaces = (): Promise<void> => {
       finishButton();
       return;
     }
+    // loadRank includes the welcome back even though it is not first-night dialogue.
     // Match pack-assets: sight gags and tells can start on the first deal.
     // They have no voice to wait for, even when their script block is late.
     const entries = Object.entries(index.rows).map(([id, row]) => ({

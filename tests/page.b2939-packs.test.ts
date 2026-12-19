@@ -91,6 +91,8 @@ describe("B2939 (ii): packDistAssets orders audio packs by first need and isolat
       writeFileSync(join(dir, "audio/opus/sfx/bed.room_tone.1.ogg"), Buffer.alloc(200, 2));
       writeFileSync(join(dir, "audio/opus/sfx/chip.toss.1.ogg"), Buffer.alloc(150, 3));
       writeFileSync(join(dir, "audio/opus/voice/A1.01.ogg"), Buffer.alloc(120, 4));
+      writeFileSync(join(dir, "audio/opus/voice/E3.02.ogg"), Buffer.alloc(120, 8));
+      writeFileSync(join(dir, "audio/opus/voice/B12.22.ogg"), Buffer.alloc(120, 9));
       writeFileSync(join(dir, "audio/opus/voice/C1.01.ogg"), Buffer.alloc(120, 5));
       writeFileSync(join(dir, "audio/opus/voice/G1.01.ogg"), Buffer.alloc(120, 6));
       writeFileSync(join(dir, "audio/opus/music/track1.ogg"), Buffer.alloc(5000, 7));
@@ -105,6 +107,8 @@ describe("B2939 (ii): packDistAssets orders audio packs by first need and isolat
       expect(packOf("audio/opus/sfx/bed.room_tone.1.ogg")).toBe(0);
       // Opening voice (A1) comes before remaining first-night voice (C1), which comes before later-night voice (G1)
       expect(packOf("audio/opus/voice/A1.01.ogg")).toBeGreaterThan(0);
+      expect(packOf("audio/opus/voice/E3.02.ogg")).toBe(packOf("audio/opus/voice/A1.01.ogg"));
+      expect(packOf("audio/opus/voice/B12.22.ogg")).toBe(packOf("audio/opus/voice/A1.01.ogg"));
       expect(packOf("audio/opus/voice/A1.01.ogg")).toBeLessThan(packOf("audio/opus/voice/C1.01.ogg"));
       expect(packOf("audio/opus/voice/C1.01.ogg")).toBeLessThan(packOf("audio/opus/voice/G1.01.ogg"));
       // Music is strictly in its own pack at the end and excluded from manifest.totalBytes

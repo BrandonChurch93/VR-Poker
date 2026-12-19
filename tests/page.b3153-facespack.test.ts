@@ -15,7 +15,7 @@ import {
   loadPerformance,
   loadPerformances,
 } from "../src/faces/store";
-import { isFirstNightLine } from "../src/sound/loader";
+import { isFirstNightLine, loadRank } from "../src/sound/loader";
 
 const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
@@ -93,7 +93,7 @@ describe("B3153 faces pack: trim dead sidecars + unused row metadata and split l
     expect(facesLaterPack).not.toBeNull();
     const rawIndex = JSON.parse(fs.readFileSync(path.join(PUBLIC_FACES, "index.json"), "utf8"));
     for (const id of Object.keys(rawIndex.rows)) {
-      const beforeSeat = isFirstNightLine(id) || rawIndex.rows[id].silent === true;
+      const beforeSeat = loadRank(id, "line").stage === "button" || rawIndex.rows[id].silent === true;
       expect(id in facesPack.rows, id).toBe(beforeSeat);
       expect(id in facesLaterPack!.rows, id).toBe(!beforeSeat);
     }
@@ -150,7 +150,7 @@ describe("B3153 faces pack: trim dead sidecars + unused row metadata and split l
       rows: Record<string, { man: string; silent: boolean; seconds: number; bytes: number; checked: boolean }>;
     };
     const firstId = Object.keys(rawIndex.rows).find((id) => isFirstNightLine(id))!;
-    const laterId = Object.keys(rawIndex.rows).find((id) => !isFirstNightLine(id))!;
+    const laterId = Object.keys(rawIndex.rows).find((id) => !rawIndex.rows[id]!.silent && loadRank(id, "line").stage === "night")!;
     expect(firstId).toBeTruthy();
     expect(laterId).toBeTruthy();
 
@@ -251,7 +251,7 @@ describe("B3153 faces pack: trim dead sidecars + unused row metadata and split l
       rows: Record<string, { man: string; silent: boolean; seconds: number; bytes: number; checked: boolean }>;
     };
     const firstId = Object.keys(rawIndex.rows).find((id) => isFirstNightLine(id))!;
-    const laterId = Object.keys(rawIndex.rows).find((id) => !isFirstNightLine(id))!;
+    const laterId = Object.keys(rawIndex.rows).find((id) => !rawIndex.rows[id]!.silent && loadRank(id, "line").stage === "night")!;
     const firstRow = JSON.parse(fs.readFileSync(path.join(PUBLIC_FACES, `${firstId}.json`), "utf8"));
     const laterRow = JSON.parse(fs.readFileSync(path.join(PUBLIC_FACES, `${laterId}.json`), "utf8"));
     const expectedLaterPerf = readPerformance(laterRow);
