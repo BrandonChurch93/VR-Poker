@@ -13,22 +13,15 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createServer as netServer } from "node:net";
-import { createRequire } from "node:module";
 import { createServer } from "vite";
 import { launch, browserVersion } from "../lib/browser.mjs";
+import { recordedVersion } from "../lib/package-version.mjs";
 import { root, machine, mountainTime, commit, dirty } from "../lib/paths.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const records = join(here, "records");
 mkdirSync(records, { recursive: true });
-const require = createRequire(import.meta.url);
-const version = (name) => {
-  try {
-    return require(join(root, "node_modules", name, "package.json")).version;
-  } catch {
-    return "not installed";
-  }
-};
+const version = (name) => recordedVersion(name, import.meta.url);
 const args = process.argv.slice(2);
 const flag = (name, fallback) => {
   const i = args.indexOf(`--${name}`);

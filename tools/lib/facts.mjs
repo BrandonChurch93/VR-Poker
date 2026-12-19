@@ -5,6 +5,7 @@ import { existsSync, lstatSync, readdirSync, readFileSync, realpathSync } from "
 import { basename, join, resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { at, readJson, config, git } from "./paths.mjs";
+import { packageVersion } from "./package-version.mjs";
 
 export const sha256File = (path) => createHash("sha256").update(readFileSync(path)).digest("hex");
 
@@ -93,6 +94,6 @@ export const pageFacts = (cfg = config()) => ({
   commit: git("rev-parse", "--short", "HEAD") || "no-commit",
   configSha256: sha256File(at("config", "showcase.json")),
   lookSha256: existsSync(at(cfg.look.file)) ? sha256File(at(cfg.look.file)) : "",
-  sdk: readJson("node_modules", "@iwsdk", "core", "package.json").version,
+  sdk: packageVersion("@iwsdk/core", import.meta.url),
   register: registerFacts(),
 });

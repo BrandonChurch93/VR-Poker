@@ -203,8 +203,17 @@ describe("g. the same in the emulator", () => {
     expect(r.ok).toBe(true);
     expect(r.detail).toContain("emulator, not a headset");
     expect(r.detail).toContain("1 of 2 hands reached their end");
+    expect(r.detail).toContain("by emulated tracked hands");
     expect(r.detail).toContain("NOT ended: seeds 4");
     expect(r.detail).toContain("FAKE");
+  });
+  it("never reports a controller replay as joint tracking", () => {
+    const replay = record({ emulator: { input: "controller", profile: "Meta Quest 3", xrFrames: 4363 } });
+    const r = ask(replay);
+    expect(r.ok).toBe(true);
+    expect(r.detail).toContain("--input controller");
+    expect(r.detail).toContain("by emulated controllers");
+    expect(ask(replay, { ran: false }).detail).not.toContain("tracked hands");
   });
   it("fails when no hand ended, no frame was stepped, the record is missing or of another commit", () => {
     const none = ask(record({ hands: [hand(2, { handEnded: false, endedAtTick: -1 })] }));

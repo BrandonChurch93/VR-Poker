@@ -2,28 +2,21 @@
 // node tools/emulator/measure.mjs [--frames 60] [--warmup 10] [--only plain|emulator] [--big]
 // Starts a Vite server on the repo root, opens tools/emulator/index.html in the workspace's headless
 // browser (WebGL2 in software), steps frames itself and writes tools/emulator/records/.
-// Needs `iwer` in node_modules (see README.md); it is not in package.json on this branch.
+// Uses the project's iwer development dependency (see README.md).
 // No wall-clock waits: every frame is drawn because this script asked for it.
 import { writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createServer as netServer } from "node:net";
-import { createRequire } from "node:module";
 import { createServer } from "vite";
 import { launch, browserVersion } from "../lib/browser.mjs";
+import { recordedVersion } from "../lib/package-version.mjs";
 import { root, config, machine, mountainTime, commit, dirty } from "../lib/paths.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const records = join(here, "records");
 mkdirSync(records, { recursive: true });
-const require = createRequire(import.meta.url);
-const version = (name) => {
-  try {
-    return require(join(root, "node_modules", name, "package.json")).version;
-  } catch {
-    return "not installed";
-  }
-};
+const version = (name) => recordedVersion(name, import.meta.url);
 
 const args = process.argv.slice(2);
 const flag = (name, fallback) => {

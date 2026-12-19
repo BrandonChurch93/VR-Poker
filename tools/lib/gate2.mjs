@@ -191,10 +191,12 @@ export const asItWas = (tracked, kept, run) => {
     } else rmSync(tracked, { force: true });
   }
 };
-/** g. tools/emulator/records/emulator_hands.json: a hand reached its end by emulated tracked hands. */
+/** g. Report the input actually used, including the separate controller replay. */
 export const emulatorLine = (file, { head, ran, exit = 0 }) => {
   const { record, fault } = readRecord(file);
-  const how = ran ? `node tools/emulator/hands-play.mjs exit ${exit}` : "the record read, not run again";
+  const controller = record?.emulator?.input === "controller";
+  const by = controller ? "emulated controllers" : "emulated tracked hands";
+  const how = ran ? `node tools/emulator/hands-play.mjs${controller ? " --input controller" : ""} exit ${exit}` : "the record read, not run again";
   if (fault) return { ok: false, detail: `emulator, not a headset. ${how}; ${fault}` };
   const hands = Array.isArray(record.hands) ? record.hands : [];
   const ended = hands.filter((h) => h.handEnded === true && Number.isInteger(h.endedAtTick) && h.endedAtTick >= 0 && h.xrFramesStepped > 0);
@@ -209,7 +211,7 @@ export const emulatorLine = (file, { head, ran, exit = 0 }) => {
   if (faults.length) return { ok: false, detail: short(`emulator, not a headset. ${how}; ${faults.join("; ")}`, 420) };
   return {
     ok: true,
-    detail: short(`emulator, not a headset (${record.emulator.profile ?? "profile not named"}). ${how}; ${ended.length} of ${hands.length} hands reached their end by emulated tracked hands (${ended.map((h) => `seed ${h.seed} at tick ${h.endedAtTick}`).join(", ")})${notEnded.length ? `; NOT ended: seeds ${notEnded.map((h) => h.seed).join(", ")}` : ""}${lost.length ? `; ticks without joints in seeds ${lost.map((h) => h.seed).join(", ")}` : ""}; commit ${record.commit}.${fake}`, 520),
+    detail: short(`emulator, not a headset (${record.emulator.profile ?? "profile not named"}). ${how}; ${ended.length} of ${hands.length} hands reached their end by ${by} (${ended.map((h) => `seed ${h.seed} at tick ${h.endedAtTick}`).join(", ")})${notEnded.length ? `; NOT ended: seeds ${notEnded.map((h) => h.seed).join(", ")}` : ""}${lost.length ? `; ticks without joints in seeds ${lost.map((h) => h.seed).join(", ")}` : ""}; commit ${record.commit}.${fake}`, 520),
   };
 };
 
