@@ -472,6 +472,10 @@ export interface WorkMemory {
   lighterAt: Map<string, ManName | null>;
   /** The place that trails a held lighter by a resting hand's jitter (`trailed`), by thing id: the lighter is on the move on a tick it draws this place after it (B13214). */
   lighterTrail: Map<string, Vec3>;
+  /** How far that place has travelled, by thing id: `way` in all, `run` in its unbroken run of ticks on the move (0 on a tick it stands) (B13258). */
+  lighterGone: Map<string, { way: number; run: number }>;
+  /** The man whose coming to a lit lighter waits, by thing id, and `way` as it read when the wait began (B13258). */
+  lighterWaited: Map<string, { man: ManName; way: number }>;
   /** Where a held lighter stood when its flame was last put to a man, by thing id and man, until the lighter has gone LEAVE_SEAM_M from there (B13214). */
   lighterPut: Map<string, Partial<Record<ManName, Vec3>>>;
   /** The lighter a hand flicked, by id. The shop confirms the flame on the next tick. */
@@ -482,6 +486,10 @@ export interface WorkMemory {
   at: Map<string, ManName | null>;
   /** The place that trails a held tonic by a resting hand's jitter (`trailed`), by thing id: the bottle is on the move on a tick it draws this place after it (B13096). */
   tonicTrail: Map<string, Vec3>;
+  /** How far that place has travelled, by thing id: `way` in all, `run` in its unbroken run of ticks on the move (0 on a tick it stands) (B13258). */
+  tonicGone: Map<string, { way: number; run: number }>;
+  /** The man whose coming to an opened tonic waits, by thing id, and `way` as it read when the wait began (B13258). */
+  tonicWaited: Map<string, { man: ManName; way: number }>;
   /** Where a held tonic stood when it was last shaken on a man, by thing id and man, until the bottle has gone LEAVE_SEAM_M from there (B13096, B13101). */
   tonicShook: Map<string, Partial<Record<ManName, Vec3>>>;
   /** The zone of the hair the clippers were at on the last tick, by the thing; none while they are at no hair: a cut is heard when they come to his hair, and when they come to his mustache. */
@@ -525,11 +533,15 @@ export const newWorkMemory = (): WorkMemory => ({
   buzzing: new Set(),
   lighterAt: new Map(),
   lighterTrail: new Map(),
+  lighterGone: new Map(),
+  lighterWaited: new Map(),
   lighterPut: new Map(),
   litHeld: null,
   cutting: new Set(),
   at: new Map(),
   tonicTrail: new Map(),
+  tonicGone: new Map(),
+  tonicWaited: new Map(),
   tonicShook: new Map(),
   zoneAt: new Map(),
   poured: new Set(),
@@ -802,10 +814,22 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
       const was = mem.tonicTrail.get(id);
       const trail = was === undefined ? ([here[0], here[1], here[2]] as Vec3) : trailed(was, here);
       mem.tonicTrail.set(id, trail);
+      // A TREMBLE IS NOT THE HAND GOING ON (B13258; MEASURED: after a lead the place that trails stands a whole band
+      // behind the bottle, so one more millimetre drew it on and let a waiting coming go). The bottle is ON THE MOVE
+      // when that place has travelled a whole band (HELD_AT_AXIS.nearAxisM) in one unbroken run of ticks; a coming
+      // that WAITS is said when it has travelled a whole band since the wait began. Distances; no count of ticks.
+      const stepped = was === undefined ? 0 : dist(trail, was);
+      const gone = mem.tonicGone.get(id) ?? { way: 0, run: 0 };
+      const way = gone.way + stepped;
+      const run = stepped > 0 ? gone.run + stepped : 0;
+      mem.tonicGone.set(id, { way, run });
+      const onTheMove = was === undefined || run >= HELD_AT_AXIS.nearAxisM;
+      const waited = mem.tonicWaited.get(id);
+      const whole = waited !== undefined && waited.man === man && way - waited.way >= HELD_AT_AXIS.nearAxisM;
       const shook = mem.tonicShook.get(id);
       if (shook) for (const m of MEN) if (shook[m] && dist(here, shook[m]) >= LEAVE_SEAM_M) delete shook[m];
       stays = came && man !== null && shook?.[man] !== undefined;
-      bottleCame = came && !stays && trail !== was;
+      bottleCame = came && !stays && (onTheMove || whole);
     }
     // The spare is cold, even during the tick between a release and the shop confirming the shut lid.
     const inFlame = flame !== null && flame.id === mem.litHeld && flame.heldBy === other(side) && dist(here, placeOf(other(side), flame)) <= FLAME_REACH_M;
@@ -830,16 +854,30 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
       const was = mem.lighterTrail.get(id);
       const trail = was === undefined ? ([here[0], here[1], here[2]] as Vec3) : trailed(was, here);
       mem.lighterTrail.set(id, trail);
+      // A TREMBLE IS NOT THE HAND GOING ON (B13258; MEASURED: after a lead the place that trails stands a whole band
+      // behind the lighter, so one more millimetre drew it on and let a waiting coming go). The lighter is ON THE MOVE
+      // when that place has travelled a whole band (HELD_AT_AXIS.nearAxisM) in one unbroken run of ticks; a coming
+      // that WAITS is said when it has travelled a whole band since the wait began. Distances; no count of ticks.
+      const stepped = was === undefined ? 0 : dist(trail, was);
+      const gone = mem.lighterGone.get(id) ?? { way: 0, run: 0 };
+      const way = gone.way + stepped;
+      const run = stepped > 0 ? gone.run + stepped : 0;
+      mem.lighterGone.set(id, { way, run });
+      const onTheMove = was === undefined || run >= HELD_AT_AXIS.nearAxisM;
       const put = mem.lighterPut.get(id);
       if (put) for (const m of MEN) if (put[m] && dist(here, put[m]) >= LEAVE_SEAM_M) delete put[m];
       const flameTo = mem.lighterAt.get(id) ?? null;
       const comes = man !== null && flameTo !== man;
       const lit = flame === thing && mem.litHeld === id;
       const stays = comes && man !== null && put?.[man] !== undefined;
-      flameCame = comes && !stays && trail !== was;
+      const waited = mem.lighterWaited.get(id);
+      const whole = waited !== undefined && waited.man === man && way - waited.way >= HELD_AT_AXIS.nearAxisM;
+      flameCame = comes && !stays && (onTheMove || whole);
       const putNow = lit && man !== null && (worked || flameCame);
       if (putNow && man !== null) mem.lighterPut.set(id, { ...put, [man]: [here[0], here[1], here[2]] });
       const waits = lit && comes && !stays && !putNow;
+      if (!waits || man === null) mem.lighterWaited.delete(id);
+      else if (waited?.man !== man) mem.lighterWaited.set(id, { man, way });
       mem.lighterAt.set(id, (waits ? null : man) ?? (flameTo !== null && stillAt(world, flameTo, here) ? flameTo : null));
     }
     // THE HAIRSPRAY AND THE EXTINGUISHER ARE AIMED (the lead's B8380; src/shop/stream.ts): the man is the one the
@@ -1154,6 +1192,10 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     }
     // An opened tonic at rest that he came to has not come to him yet (B13096): the coming waits.
     const waits = thing.kind === "tonic" && mem.on.has(id) && came && !stays && out.length === before;
+    if (thing.kind === "tonic") {
+      if (!waits || man === null) mem.tonicWaited.delete(id);
+      else if (mem.tonicWaited.get(id)?.man !== man) mem.tonicWaited.set(id, { man, way: mem.tonicGone.get(id)?.way ?? 0 });
+    }
     mem.at.set(id, (waits ? null : man) ?? (cameTo !== null && stillAt(world, cameTo, here) ? cameTo : null));
   }
   // The boombox's keys under a fingertip (kit/13-SHOP.md, section 5: "Press play, stop, eject").

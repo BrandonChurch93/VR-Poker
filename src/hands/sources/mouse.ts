@@ -102,6 +102,7 @@ type Mode = "free" | "reach" | "carry" | "latched" | "watch" | "press";
 export const TURNS = ["down", "you", "men", "up"] as const;
 interface Hand extends HandPose {
   holds: string | null;
+  lowKeys?: string;
   /** The loose fifth card taken from beside the four still held (B9872). */
   rowPickup?: string;
   /** A press on a held card is a look, not an aim at the felt behind it (B10247). */
@@ -214,9 +215,10 @@ interface State {
    * with nothing done; so does the thing being gone. Absent: none.
    */
   slidePress?: string;
-  /** An uninterrupted press on one far glass or settled stack. The grip, not the moving
+  /** An uninterrupted press on one far glass, settled stack or ring. The grip, not the moving
    * picture, is the aim. E remains a separate, manually controlled lean. */
-  pressReach?: { id: string; kind: "glass" | "stack"; side: HandSide; at: Vec3; lean: Vec3; begin: number; sent: boolean; x: number; y: number };
+  pressReach?: { id: string; kind: "glass" | "stack" | "keys"; side: HandSide; at: Vec3; lean: Vec3; begin: number; sent: boolean; x: number; y: number };
+  ringArm?: HandSide;
   /** Retiring the press must not leave either wrist behind as the shoulders come home. */
   reachReturn?: HandSide;
   /** The table-space aim of a cash drag stays put as the automatic lean unwinds. */
@@ -803,6 +805,23 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (!Number.isFinite(z) || z <= 1e-6) return null;
     return [dot(d, cam.right) / z / (tanHalf * aspect), dot(d, cam.up) / z / tanHalf];
   };
+  // Bend down as well as forward over a wager. Translation tangent to
+  // the lower edge of the view keeps the near felt in frame. Turn the
+  // usual lean only as far as the real arm allows, without adding travel.
+  const wagerLean = (side: HandSide, wrist: Vec3): Vec3 => {
+    const by = leanFor(side, wrist);
+    const cam = camera(), n = norm(add(cam.up, scale(cam.forward, tanHalf)));
+    if (dot(by, n) <= 0) return by;
+    const v = sub(wrist, shoulderOf(side, c)), b = dot(v, n);
+    const tangent = sub(v, scale(n, b));
+    const d = len(by), r = len(v), t = len(tangent);
+    const arm = ARM_FULL_M - Math.sqrt(3) * 1e-7;
+    if (t < 1e-9 || r - d >= arm) return by;
+    const freedom = Math.acos(clamp((r * r + d * d - arm * arm) / (2 * r * d), -1, 1));
+    const bend = Math.max(0, Math.atan2(b, t) - freedom);
+    const lent = add(scale(tangent, d * Math.cos(bend) / t), scale(n, d * Math.sin(bend)));
+    return lent[1] <= 0 && dist(v, lent) <= ARM_FULL_M - Math.sqrt(3) * 0.5e-7 ? lent : by;
+  };
   /** Where the pointer meets the felt (kept on the table and on the player's reach). */
   const aim = (planeY = feltY, eye = headAt): Vec3 => {
     const d = ray();
@@ -991,13 +1010,25 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     }
     return best ? best.shape : null;
   };
-  const pointed = (world: Readonly<World>, side: HandSide): ThingShape | null => {
-    if (s.stackReturn && !s.leanTo && !s.recline && !s.pressReach && !s.looking &&
+  const pointed = (world: Readonly<World>, side: HandSide) => pointedFrom(world, side, headAt);
+  // Keep a second drag in the first press's coordinates as we sit back
+  // only on a direct hit on the top of a resting pile. The current view
+  // must agree or be empty: never reach through a different visible prop.
+  const pressTarget = (world: Readonly<World>, side: HandSide) => {
+    const shape = pointed(world, side);
+    if ((!shape || desktopStack(shape)) && s.stackReturn && !s.leanTo && !s.recline && !s.pressReach && !s.looking &&
         s.left.holds === null && s.right.holds === null) {
-      const next = pointedFrom(world, side, s.stackReturn);
-      if (desktopStack(next) && next?.where === "table") return next;
+      const eye = s.stackReturn;
+      const next = pointedFrom(world, side, eye);
+      if (desktopStack(next) && next?.where === "table" && next.flatHalf && !next.reserved &&
+          (!shape || shape.id === next.id) && port.playerMoney(world).some(m => m.id === next.id)) {
+        const inv = qConj(next.q);
+        const half: Vec3 = [next.flatHalf[0], next.halfHeight, next.flatHalf[1]];
+        if (boxEntry(rot(inv, sub(eye, next.p)), rot(inv, ray()), half) !== null)
+          return { shape: next, eye };
+      }
     }
-    return pointedFrom(world, side, headAt);
+    return { shape, eye: headAt };
   };
 
   // ---- what each hand aims for when no line is being played ----
@@ -2005,8 +2036,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   };
   /** The most the wrist bends off the forearm's line, as the arm is solved, for a hand turned to lay the house card square, degrees. */
   const LAY_SQUARE_BEND_DEG = 40;
-  const hover = (side: HandSide): HandPose => {
-    const a = aim(feltY, s.stackReturn);
+  const hover = (world: Readonly<World>, side: HandSide): HandPose => {
+    const a = aim(feltY, s.stackReturn ? pressTarget(world, side).eye : headAt);
     const q = reachTurn(side, c, a);
     return { p: wristFor(q, pinchPointLocal(side), [a[0], a[1] + 0.08, a[2]]), q, pinch: 0, curl: CURLS.rest };
   };
@@ -2030,7 +2061,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   // radius. The table carries it past the fingers after the named release.
   const desktopStack = (shape?: ThingShape | null) =>
     HOVER.onArm && !BOUND.on && shape?.kind === "stack" && shape.owner === "You";
-  const strokeReach = (shape?: ThingShape | null) => desktopStack(shape) ? ARM_FULL_M : BOUND.on ? BOUND_FULL_M : BOUND.reachM;
+  const strokeReach = (shape?: ThingShape | null) =>
+    desktopStack(shape) || (shape?.kind === "keys" && s.ringArm && s[s.ringArm].lowKeys === shape.id)
+      ? ARM_FULL_M : BOUND.on ? BOUND_FULL_M : BOUND.reachM;
   const onArm = (side: HandSide, p: Vec3, fullM = ARM_FULL_M): Vec3 => {
     const S = shoulderNow(side, c);
     if (dist(p, S) <= fullM - 5e-7) return p;
@@ -2210,13 +2243,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       return watchPose(c, headAt, readingFan);
     }
     if (h.mode === "latched" || h.mode === "press") return h.stay ?? h;
-    if (h.mode === "carry") return carry(world, side, h) ?? hover(side);
+    if (h.mode === "carry") return carry(world, side, h) ?? hover(world, side);
     if (s.recline) {
       // Rest the two open hands with the body, not out on the table.
       const rest = restPose(side, c);
       return { ...rest, p: add(rest.p, s.lean) };
     }
-    if (side === s.active && !s.looking) return hover(side);
+    if (side === s.active && !s.looking) return hover(world, side);
     return restPose(side, c);
   };
   /** Whether a hand, as `at` has it, is out of every place a turning boombox will pass (BOOM_TURN; the balls of BOOM_CLEAR). */
@@ -2449,7 +2482,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const standsOn = (world: Readonly<World>, but: string | null): ThingShape[] => everything(world).filter((o) => o.id !== but && !o.flat && o.where === "table");
 
   // ---- what the events do ----
-  const grab = (world: Readonly<World>, side: HandSide, lies: ThingShape, back = false, comesIn = 0, scoop = false) => {
+  const grab = (world: Readonly<World>, side: HandSide, lies: ThingShape, back = false, comesIn = 0, scoop = false, pressEye = headAt) => {
     const h = s[side];
     let shape = lies;
     const grip = gripFor(side, shape);
@@ -2731,6 +2764,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     h.turn = 0;
     h.upWaiting = false;
     h.tookAt = [shape.p[0], shape.p[1], shape.p[2]];
+    h.lowKeys = shape.kind === "keys" && !back && shape.where === "table" && HOVER.onArm &&
+      !BOUND.on && world.game.view?.stage === "ante" ? shape.id : undefined;
     h.tookTurn = shape.kind === "boombox" || shape.kind === "stack" ? yawAbout(shape.q) : null;
     const lift = shape.kind === "boombox" && shape.where === "table" ? boomLift(world) : 0.012;
     delete h.cashMove;
@@ -2738,14 +2773,15 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     else delete h.stackPress;
     if (desktopStack(shape) && !s.pressReach && !s.leanTo && !s.recline &&
         (!len(s.lean) || s.reachReturn) && s[other(side)].holds === null) {
-      h.stackEye = [...(s.stackReturn ?? headAt)];
+      h.stackEye = [...pressEye];
     } else delete h.stackEye;
     delete s.stackReturn;
     h.mode = "reach";
     play(h, [
       ...(up ? [{ to: up, ticks: reachTicks(h.p, up.p) }] : []),
       ...(over ? [{ to: over, ticks: acrossTicks ?? Math.max(reachTicks(up ? up.p : h.p, over.p), comesIn), lift: up || comesIn > 0 ? 0 : down ? OVER_LIFT_M : 0.03 }, { to: pose, ticks: downTicks ?? ticks(downS) }] : [{ to: pose, ticks: reachTicks(h.p, pose.p), lift: 0.03 }]),
-      { ticks: ticks(c.hands.motion.holdBeforeGrabSeconds[0]) },
+      { ticks: ticks(c.hands.motion.holdBeforeGrabSeconds[0]),
+        ...(h.lowKeys ? { to: { ...pose, curl: [0.535, 0.58, 0.33, 0.38, 0.4] as FiveFingers } } : {}) },
       { to: { ...pose, ...closed }, ticks: ticks(0.1), holds: shape.id, ...(scoop ? { quarterFist: shape.id } : {}) },
       { ticks: ticks(c.hands.checks.blendInSeconds * (shape.flat ? 2 : 1)) },
       ...(over && !down ? [{ to: { ...over, ...closed }, ticks: ticks(0.25), then: "carry" as Mode }] : [{ to: { ...pose, ...closed, p: add(pose.p, [0, lift, 0]) }, ticks: lift > 0.012 ? Math.max(ticks(0.35),reachTicks(pose.p, add(pose.p,[0,lift,0]))) : ticks(0.1), then: "carry" as Mode }]),
@@ -3675,11 +3711,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       // change which gap a parked pointer names at release.
       const base = feltY + CARRY_ABOVE_FELT_M;
       const fromPile = h.tookAt && h.tookAt[1] > base + shape.halfHeight;
-      const hover = aim(fromPile ? base + shape.halfHeight + OVER_MONEY_M : base - shape.halfHeight);
+      const hover = aim(fromPile ? base + shape.halfHeight + OVER_MONEY_M : base - shape.halfHeight, h.stackEye);
       const layout = port.layout(world);
       const local = world.hands.more[side].thingInHand?.q ?? qMul(qConj(now.q), shape.q);
       const turn = qMul(plain.q, local);
-      if ([lets, aim(), hover].every(p => !pastHisLine(layout.lineRadius, p[0], p[2]) &&
+      if ([lets, aim(feltY, h.stackEye), hover].every(p => !pastHisLine(layout.lineRadius, p[0], p[2]) &&
           Math.hypot(p[0], p[2]) < (layout.feltRadius ?? layout.tableRadius)) &&
           everything(world).some(o => o.id !== shape.id && o.owner === "You" && o.where === "table" && isCash(o) &&
             (cashOver(shape, hover, turn, o) || cashOver(shape, lets, turn, o))) &&
@@ -4318,6 +4354,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // the pose over the table's free place, where that is another than the pointer's (laidAtFree, above)
     askedNow = null;
     const shape = held(world, h);
+    if (shape && s.pressReach?.kind === "keys" && s.pressReach.id === shape.id && h.tookAt) {
+      openAtRest(h, carryPose(side, c, shape, add(h.tookAt, [0, 0.002, 0])));
+      return;
+    }
     if (shape && h.inspect?.id === shape.id) return endLook(world, side, h, shape);
     if (shape && isThrown(shape) && toss(world, side, h, shape)) return;
     // Letting the recovered card go *on* the held fan brings it to the fan
@@ -4437,6 +4477,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const glass = !back && cash?.kind === "glass" ? glassSetDown(world, side, h, cash, laidOnFelt) : null;
     putDown(world, side, h, laidOnFelt, freed, back, !!floorLift, back ? null : (glass?.down ?? rail ?? aside?.to ?? null), glass?.high);
   };
+  // A ring carried over a standing prop can start a release right above its rim.
+  // Read the real keys, not the low grip they will have after the wrist turns.
+  const underKeys = (world: Readonly<World>, keys: ThingShape) => everything(world).filter(o =>
+    o.where === "table" && standsTall(o) && o.id !== keys.id &&
+    keys.p[1] - keys.halfHeight >= o.p[1] + o.halfHeight - 1e-6 &&
+    Math.hypot(keys.p[0] - o.p[0], keys.p[2] - o.p[2]) < keys.radius + o.radius + HELD_CLEAR_M);
   const putDown = (world: Readonly<World>, side: HandSide, h: Hand, laidOnFelt: HandPose, freed: HandPose | null, back: HandPose | null, floorLift: boolean, aside: HandPose | null = null, glassHigh?: number) => {
     if (h.holds === null) return;
     const laidThing = held(world, h);
@@ -4601,6 +4647,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // his glass's axis, the answer 51.00 mm off: on the straight way down to it the keys were under the glass's top
     // with their circle over the glass's on 3 ticks, 12.26 mm at the deepest.
     let across: HandPose | null = null;
+    if (laidThing?.kind === "keys" && freed && laid === freed) {
+      for (const o of underKeys(world, laidThing)) {
+        const high = o.p[1] + o.halfHeight + laidThing.halfHeight + len(carriedAt(gripFor(side, laidThing))) + HELD_CLEAR_M;
+        if (high <= shoulderNow(side, c)[1]) glassHigh = Math.max(glassHigh ?? h.p[1], high);
+      }
+    }
     if (glassHigh !== undefined) {
       across = { ...down, p: [down.p[0], glassHigh, down.p[2]] };
     } else if ((back || aside || (freed && laid === freed)) && h.p[1] > down.p[1] + 1e-4) {
@@ -4639,7 +4691,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const overMoney: HandPose | null = !across && onMoney > 0 ? { ...down, p: [down.p[0], Math.max(h.p[1], down.p[1]), down.p[2]] } : null;
     const from = across ? across.p : overMoney ? overMoney.p : h.p;
     const liftGlass: HandPose | null = glassHigh !== undefined && glassHigh > h.p[1] + 1e-4 ?
-      { ...down, p: [h.p[0], glassHigh, h.p[2]] } : null;
+      { ...down, q: laidThing?.kind === "keys" ? h.q : down.q, p: [h.p[0], glassHigh, h.p[2]] } : null;
     play(h, [
       ...(liftGlass ? [{ to: liftGlass, ticks: Math.max(1, reachTicks(h.p, liftGlass.p)) }] : []),
       ...(across ? [{ to: across, ticks: Math.max(1, reachTicks(liftGlass?.p ?? h.p, across.p), turnTicks), ...(about ? { about } : {}) }] : []),
@@ -4887,7 +4939,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (len(s.lean)) s.reachReturn = request.side;
     delete s.pressReach;
   };
-  const requestReach = (side: HandSide, shape: ThingShape, kind: "glass" | "stack") => {
+  const requestReach = (side: HandSide, shape: ThingShape, kind: "glass" | "stack" | "keys") => {
     const grip = graspPose(side, c, shape).p;
     const lean = leanFor(side, grip);
     if (dist(grip, add(shoulderOf(side, c), lean)) > ARM_FULL_M) return;
@@ -4898,14 +4950,19 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (!request) return;
     const { id, kind, side, at, lean, begin, sent } = request;
     const h = s[side];
-    if (s.tick !== world.tick || s.active !== side || !s.button || s.looking || s.watchUp ||
+    const anchored = kind === "keys" && sent && h.holds === id;
+    if (s.tick !== world.tick || s.active !== side || (!s.button && !anchored) || s.looking || s.watchUp ||
         s.recline || s.leanTo || world.ui.screen !== "seated" || world.game.over) return stopPressReach();
+    if (anchored && (h.mode === "reach" || h.mode === "carry")) return;
     // Stay leaned until the grip closes. Then the ordinary carry follows the arm home.
     if (sent && h.mode !== "reach") return stopPressReach();
     if (sent && h.holds === id) return;
     const g = port.shape(world, id);
     if (!g || g.where !== "table" || g.kind !== kind || g.reserved || dist(g.p, at) > 1e-6 ||
-        world.hands.left.holds || world.hands.right.holds) return stopPressReach();
+        world.hands[side].holds) return stopPressReach();
+    const away = other(side);
+    if (kind === "keys" ? world.game.view?.stage !== "ante" || !desktopStack(held(world, s[away])) ||
+        !s[away].holds || world.hands[away].holds !== s[away].holds : world.hands[away].holds) return stopPressReach();
     if (kind === "stack" && (!desktopStack(g) || !port.playerMoney(world).some(m => m.id === id) ||
         !everything(world).some(t => t.id === id))) return stopPressReach();
     if (sent || s.tick < begin) return;
@@ -4921,10 +4978,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     [s.x, s.y] = [x, y];
     if (!clear) return stopPressReach();
     request.sent = true;
+    if (kind === "keys") s.ringArm = side;
     grab(world, side, g);
   };
   const take = (world: Readonly<World>, event: MouseEvent) => {
-    if (s.pressReach && event.type !== "move" && event.type !== "key") stopPressReach();
+    if (s.pressReach && event.type !== "move" && event.type !== "key" &&
+        !(event.type === "up" && s.pressReach.kind === "keys" && s[s.pressReach.side].holds === s.pressReach.id)) stopPressReach();
     if (event.type === "down" || event.type === "cancel" || event.type === "wheel") cancelWait();
     if (event.type === "down" || event.type === "cancel" || event.type === "up") delete s.slidePress;
     const side = event.type === "cancel" ? s.buttonHand ?? s.active : s.active;
@@ -4952,7 +5011,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         s.y = y;
         if (now !== null && now !== s.slidePress && now !== was) delete s.slidePress;
         const req = s.pressReach;
-        if (req && ((now !== req.id && now !== was) || (req.kind === "stack" &&
+        if (req && ((now !== req.id && now !== was) || (req.kind !== "glass" &&
             Math.hypot((event.x - req.x) * aspect, event.y - req.y) > 0.02))) stopPressReach();
       }
       // Use the same slop as an inspected card. The first real drag is a
@@ -5012,7 +5071,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         tap(side, spot);
         return;
       }
-      const shape = pointed(world, side);
+      const { shape, eye } = pressTarget(world, side);
       // HIS OWN THINGS GO TO THE HAND NEARER THEM (rulings B1275, 5 and B1286, 1). The keys lie at the player's left
       // (0.70 m from the left shoulder, 0.88 m from the right), his stacks and his roll too, his glass at his right.
       // When the other hand's grasp is the nearer and that hand is free, it becomes the hand the mouse moves and
@@ -5098,7 +5157,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           s.active = by;
           grab(world, by, shape, true);
         }
-        // otherwise not sent
+        // The nearer arm holds his stack. Only his deliberate press brings both shoulders forward.
+        else if (world.game.view?.stage === "ante" && by === side && atEase(by) && !shape.reserved &&
+            shape.where === "table" && !s.leanTo && !s.recline && (!len(s.lean) || s[other(by)].stackEye) &&
+            from(other(by), shape) <= strokeReach() && desktopStack(held(world, s[other(by)]))) {
+          requestReach(by, shape, "keys");
+        }
       }
       // The cash exception below must not send a wrist beyond its sleeve. If limiting
       // the wrist would miss by more than the ordinary catch, move the shoulder first.
@@ -5120,7 +5184,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         if (by !== side && s.lent === null) s.lent = side;
         else if (by === s.lent) s.lent = null;
         s.active = by;
-        grab(world, by, shape, false, 0, shape.kind === "quarter" && event.shift === true);
+        grab(world, by, shape, false, 0, shape.kind === "quarter" && event.shift === true, eye);
       } else if (!BOUND.on && by === side && shape.kind === "glass" && shape.id.startsWith(SERVED.id) &&
           world.game.view?.stage === "ante" && !world.game.view.seats.You.cards.length &&
           shape.where === "table" && !slideEnds(world, shape.id) && !s.leanTo && !len(s.lean) &&
@@ -5451,6 +5515,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       return;
     }
     if (h.mode === "reach") h.mode = "free";
+    // A lean changes the ray through a stationary pointer. Until a drag,
+    // keep the ring at the end of its lift rather than sending it across.
+    if (h.mode === "carry" && s.pressReach?.kind === "keys" && h.holds === s.pressReach.id) return;
     // follow the aim: a first-order lag with a top speed, so a hand never jumps
     const to = target(world, side);
     const o = s[other(side)];
@@ -5567,7 +5634,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       // same arm comes over the place. Past its whole reach across, the wrist
       // is at shoulder height and the arm's length stops it short.
       const S = shoulderNow(side, c);
-      const R = strokeReach();
+      const R = strokeReach(sent);
       const under = S[1] - goal[1];
       if (under > 0 && dist(goal, S) > R - 5e-7) {
         const flat = Math.hypot(goal[0] - S[0], goal[2] - S[2]);
@@ -5641,7 +5708,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // Leave the recovery solver's shortening margin in this step rather
     // than banking a near-limit step as extra travel on the next tick.
     const recovering = world.hands.more?.bodyWithHead && !world.hands[side].tracked;
-    const top = (wristStep(hz) - (recovering ? 1e-6 : 0)) * lowering;
+    const ringMove = carryingKeys && s.ringArm === side && h.holds === h.lowKeys;
+    const top = ((ringMove ? Math.min(wristStep(hz), 0.60 / hz) : wristStep(hz)) - (recovering ? 1e-6 : 0)) * lowering;
     const far = len(step);
     let next = add(h.p, far > top ? scale(step, top / far) : step);
     if (wasOnArm) {
@@ -5841,7 +5909,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // Don't brake a player's face-down flick to fold.
     // Returning from XR can leave a stationary wrist outside the new
     // shoulder sphere, even with an unchanged pointer and a legal goal.
-    if (s.reachReturn || faceUpFan || (s.xrReturn && empty) || desktopStack(sentAs) || h.stackEye || s[other(side)].stackEye) {
+    if (s.reachReturn || faceUpFan || (s.xrReturn && empty) || desktopStack(sentAs) || h.stackEye || s[other(side)].stackEye ||
+        (s.pressReach?.kind === "keys" && side !== s.pressReach.side)) {
       const on = onArm(side, next);
       if (dist(h.p, on) <= top) next = on;
       else {
@@ -5852,16 +5921,21 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         next = dist(near, on) <= left ? on : add(near, scale(norm(sub(on, near)), left));
       }
     }
-    if (carryingKeys) next = onArm(side, next, strokeReach());
+    // Wind up flat until the ring clears the rim in both its current and low seats.
+    const overRim = carryingKeys && h.sendTo && sentAs && (underKeys(world, sentAs).length || underKeys(world, sent).length);
+    if (overRim && next[1] < h.p[1]) next = [next[0], h.p[1], next[2]];
+    if (carryingKeys) next = onArm(side, next, strokeReach(sent));
     // The lifted ring's step is no longer than the wrist's own (B12696; MEASURED before this: 2.406 m/s on the tick
     // the right hand closed on the ring with the pointer already across the felt, the bound off). Both ends are on
     // the arm the ring is carried on, so every place between them is.
-    if (keysLifted && dist(next, h.p) > top && dist(h.p, shoulderNow(side, c)) <= strokeReach() + 1e-9) next = add(h.p, scale(sub(next, h.p), top / dist(next, h.p)));
+    if (keysLifted && dist(next, h.p) > top && dist(h.p, shoulderNow(side, c)) <= strokeReach(sent) + 1e-9) next = add(h.p, scale(sub(next, h.p), top / dist(next, h.p)));
     h.p = tidy3(next);
+    if (s.reachReturn === side && h.mode === "latched" && h.stay && s.ringArm === side) h.stay.p = h.p;
     // (an aimed thing is turned for the place the wrist is put at on this tick, not for the place asked: aimedTurnAt)
-    if (!past || past.turn > 0) {
+    if (!overRim && (!past || past.turn > 0)) {
       const aimed = opened ? null : aimedTurnAt(world, side, h, h.p, to.q);
-      const rate = lowering * (past?.turn ?? 1);
+      let rate = lowering * (past?.turn ?? 1);
+      if (ringMove && !h.sendTo) rate = Math.min(rate, 3 / (hz * 0.22 * Math.max(qAngle(h.q, aimed ?? to.q), 1e-5)));
       h.q = tidyQ(fan && !opened && !aimed ? fan.at(h.p, fan.share * rate) : qSlerp(h.q, aimed ?? to.q, 0.22 * rate));
     }
     h.pinch = opened ? 0 : tidy(lerp(h.pinch, to.pinch, 0.3));
@@ -6060,7 +6134,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           if (grasp) followStack = leanFor(side, grasp.p);
           else if (h.mode === "carry" && !h.sendTo && s.button) {
             const goal = windingUp(world, h) ? null : carry(world, side, h, true);
-            followStack = goal ? leanFor(side, goal.p) : [0, 0, 0];
+            followStack = goal && h.cashMove !== undefined ? wagerLean(side, goal.p) : goal ? leanFor(side, goal.p) : [0, 0, 0];
             // Let the hand lead the eyes. Accelerate into a sustained
             // drag, not the instant the pointer pauses over the pot:
             // the player may still be turning from the felt to a face.
@@ -6075,14 +6149,18 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // the wrist across the felt during a vertical clearance move.
         if (s.stackReturn && s.reachReturn && !s.leanTo && !s.pressReach && !s.recline &&
             !s.looking && s[s.reachReturn].line.at(-1)?.putDownEnd) followStack = s.lean;
-        const auto = s.pressReach && s.tick >= s.pressReach.begin ? s.pressReach.lean : followStack;
+        // Until the fixed lift ends the wrist cannot follow a returning shoulder.
+        const liftingRing = s.ringArm && s.reachReturn === s.ringArm && s[s.ringArm].line.some(p => p.then === "carry");
+        // Keep the existing stack lean through key dwell instead of backing out and reversing.
+        const waitingRing = s.pressReach?.kind === "keys" && s.tick < s.pressReach.begin;
+        const auto = s.pressReach && s.tick >= s.pressReach.begin ? s.pressReach.lean : liftingRing || waitingRing ? s.lean : followStack;
         const to: Vec3 = s.recline === "back" ? [0, 0, LEAN.mostM] : s.leanTo ? leanFor(s.active, s.leanTo) : auto ?? [0, 0, 0];
         const d = sub(to, s.lean);
         // Give a newly lifted tumbler time to come around the first glass.
         // It cannot follow the shoulders through its neighbour on the felt.
         const easingBack = s.reachReturn && !s.leanTo && !s.recline && !auto && (s.left.holds || s.right.holds);
         const leanWas = s.lean;
-        const pad = s.xrReturn || s.pressReach?.kind === "stack" || s.reachReturn || followStack ? Math.sqrt(3) * 0.5e-7 : 0;
+        const pad = s.xrReturn || s.pressReach?.kind === "stack" || s.pressReach?.kind === "keys" || s.reachReturn || followStack ? Math.sqrt(3) * 0.5e-7 : 0;
         const most = Math.max(0, LEAN.mPerSecond / hz * (easingBack ? 0.5 : dragPace) - pad);
         if (len(d) > 0) {
           const next = tidy3(len(d) <= most ? to : add(s.lean, scale(norm(d), most)));
@@ -6138,6 +6216,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       move(world, "right");
       if (s.xrReturn && !len(s.lean)) delete s.xrReturn;
       if (s.reachReturn && (!len(s.lean) || s.leanTo)) delete s.reachReturn;
+      if (s.ringArm && s[s.ringArm].holds === null && s[s.ringArm].mode !== "reach") delete s.ringArm;
       if (!s.reachReturn || s.looking || s.recline || s.pressReach || world.ui.screen !== "seated") delete s.stackReturn;
     } finally {
       stepping = false;
@@ -6161,6 +6240,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       h.line[h.line.length - 1]?.then === "carry" ? h.line.find(p => typeof p.holds === "string")?.holds : null;
     return { tracked: true, wrist, pinch: h.squeeze && h.holds !== null ? 1 : fingerOff[side] && h.holds !== null ? 0 : h.pinch, curl: h.curl, joints: jointsOf(side, wrist, h.pinch, h.curl),
       ...(h.nut && h.holds === null ? {} : { holds: h.holds }), ...(pendingPickup ? { pendingPickup } : {}),
+      ...(h.lowKeys && h.lowKeys === h.holds ? { keyContact: s.ringArm === side ? "ring" as const : "hold" as const } :
+        h.lowKeys && h.holds === null && h.line[0]?.holds === null && h.lineTick === 1 ? { keyContact: "open" as const } : {}),
       ...(liftStack ? { liftStack } : {}), ...(quarterFist && quarterFist === h.holds ? { quarterFist } : {}), ...(releasing ? { releasing: true } : {}), ...(h.named ? { sentTo: [h.named[0], h.named[1]] as [number, number] } : {}), ...(h.intoFan ? { intoFan: h.intoFan } : {}) };
   };
   const headTurn = (): Quat => {

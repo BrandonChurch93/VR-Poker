@@ -9,6 +9,7 @@
 // The pose is a function of world.men.Sal, the seed and the tick alone: it changes only on a puppet step
 // (the face on its own step), so frames may be drawn in any order and twice.
 import { markPainter } from "../../men/marks";
+import { deckCut } from "../../table/packet";
 import dealRecord from "./record.seated.film.json";
 import { makeLinePlay } from "../../men/lineplay";
 import { makeCashReach } from "./cashreach";
@@ -640,6 +641,27 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     at: new THREE.Vector3(),
     shed: new THREE.Vector3(),
   }));
+  // Only vertex indices are cached. The two tiers don't have the same finger
+  // surface; a shared probe misses the rough pad by more than one card.
+  type Pad = { mesh: THREE.SkinnedMesh; i: number };
+  let cutPad: Pad[] | undefined;
+  const middlePad = () => {
+    if (cutPad) return cutPad;
+    const points: Pad[] = [];
+    options.body.traverse(o => {
+      const mesh = o as THREE.SkinnedMesh;
+      if (!mesh.isSkinnedMesh) return;
+      const joint = mesh.skeleton.bones.findIndex(b => b.name === "middle_3_L");
+      if (joint < 0) return;
+      const indices = mesh.geometry.getAttribute("skinIndex"), weights = mesh.geometry.getAttribute("skinWeight");
+      for (let i = 0; i < indices.count; i++) {
+        let best = 0;
+        for (let j = 1; j < 4; j++) if (weights.getComponent(i, j) > weights.getComponent(i, best)) best = j;
+        if (indices.getComponent(i, best) === joint) points.push({ mesh, i });
+      }
+    });
+    return cutPad = points;
+  };
   /** The bones the clear of his right arm out of his money may turn (B1344 (3); the wrist guard after it may turn the left arm's), and their turns kept within one draw (B2905 (A)). Kept by no draw. */
   const clearBones = reachArms.flatMap((arm) => (arm.upper && arm.fore && arm.hand ? [arm.upper, arm.fore, arm.hand] : []));
   const clearPoses: THREE.Quaternion[] = [];
@@ -3574,6 +3596,34 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     if (fineStep && fineRig) {
       fineRig.arm(fineStep);
       if (mayPlayLine && linePlay(world, tick)) order.push("line");
+    }
+    // Keep the wrist's local turn. Track one point of the left middle pad
+    // across the packet and use the lowest point for its pressure height.
+    if (now.name === "sal.action.shuffle.3") {
+      const cut = deckCut(world as World, tick);
+      const arm = reachArms[0]!;
+      if (cut && arm.hand) {
+        root.updateMatrixWorld(true);
+        const points = middlePad();
+        let pad: Pad | undefined;
+        for (let n = 0; n < 10; n++) {
+          let low = Infinity;
+          for (const p of points) {
+            p.mesh.getVertexPosition(p.i, _v).applyMatrix4(p.mesh.matrixWorld);
+            if (_v.y < low) { low = _v.y; if (!n) pad = p; }
+          }
+          if (!pad) break;
+          pad.mesh.getVertexPosition(pad.i, _v).applyMatrix4(pad.mesh.matrixWorld);
+          _v.y = low;
+          if (!n) {
+            arm.shed.set(cut.x, cut.y + 0.00001, cut.z).lerp(_v, 1 - cut.press);
+            arm.shed.y += 0.012 * cut.press * (1 - cut.press);
+          }
+          if (_v.distanceToSquared(arm.shed) < 1e-12) break;
+          arm.hand.getWorldPosition(arm.at).addScaledVector(_v.sub(arm.shed), -0.75);
+          reachWrist(arm, arm.at);
+        }
+      }
     }
     // B1000 (2): while the cigar is still gliding from a hand toward the lips, it is NOT back in his mouth yet.
     return { now, face, cigar: cigarGlide ? cigarGlide.hand : want, look, order, mix: blendBase && blendChain.length > 0 ? { base: blendBase, chain: blendChain.map((c) => ({ pose: c.pose, weight: c.weight })) } : null };

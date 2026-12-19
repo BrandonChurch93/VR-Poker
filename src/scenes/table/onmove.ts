@@ -12,6 +12,7 @@ import type { Pose, Quat, Thing, Vec3, World } from "../../core/world";
 import { cardHalfUp, gatherTurn, pathAt, pathEnd, wayLeftOf, wayShareOf } from "./cards";
 import { hyp2, hyp3 } from "./hyp";
 import { TABLE } from "./layout";
+import { deckCut } from "./packet";
 import { kindOf, qLying } from "./kinds";
 import { groundAt, halfOf, stacksMeet, tipped } from "./things";
 import type { ManName } from "../../game/events";
@@ -902,6 +903,12 @@ const ownBreakLies = (world: Readonly<World>, t: Readonly<Thing>, tick: number):
  */
 export const drawnOnMove = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove | null => {
   const first = onMoveOf(world, t, tick) ?? aloneOver(world, t, tick);
+  if (!first && t.kind === "card" && t.data.spot === "deck") {
+    const cut = deckCut(world, tick);
+    if (cut && cut.dx && t.p[1] > cut.mid) {
+      return { p: [t.p[0] + cut.dx, t.p[1], t.p[2]], q: t.q, part: "rides", hidden: false };
+    }
+  }
   // NO DOUBLE DISPLAY OF A MAN'S OWN BREAK (the lead's B9038, B9047, Dec 16, 2026; money.ts, breakRoll): a stack out
   // of his hand that is of his own break is not seen while that break's roll, written with his action, is not yet
   // away. MEASURED (tests/table.ownbreak, a made-up giver): with the stacks' touch on the roll's let go tick the

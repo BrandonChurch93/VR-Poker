@@ -65,6 +65,8 @@ export interface HandInput {
   quarterFist?: string;
   /** Only the mouse's direct tabletop pickup: close on this stack as it lies before lifting it. */
   liftStack?: string;
+  /** Only a direct mouse pickup of his tabletop keys. */
+  keyContact?: "hold" | "ring" | "open";
   /**
    * The place the source names for the thing this hand lets go this tick, [x, z] in metres on the felt. A source
    * sets it only on the tick on which the hand lets go; a source that names no place leaves it out.

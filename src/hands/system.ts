@@ -7,7 +7,7 @@
 import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, Quat, System, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
 import { eggDepth } from "./egg";
-import { onExtinguisher } from "./grips";
+import { fingerDepthInFlat, onExtinguisher } from "./grips";
 import { glassArms, type GlassArms } from "./glass-arms";
 import { glassPush, outlineOf, outlinesMeet, stackLift, type GlassClearance, type StackClearance } from "./felt-outline";
 import { READ_CARD_HOLDS, aimedTurn, closeOnReadCard, bodyTurnInto, chainGripFor, closeLimits, closeLimitsHeld, facesOut, fistOn, flatMidY, isAimed, flatTurnInto, genericGripFor, gripFor, heldAs, isFistOutlined, isFlatCore, isPadded, isPinchOutlined, isWrapped, LEVEL_WAY, levelWayOf, onLevelWay, turnInto, wrapAxis, type Grip } from "./grips";
@@ -879,6 +879,12 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
         }
         levelUp = smooth(clamp01((low[1] - heldShape.halfHeight - ground - LEVEL_LAID.fromM) / LEVEL_LAID.overM));
         if (m.stackPickup) levelUp = 0;
+        if (heldShape.kind === "keys" && input.keyContact === "ring" && !isBodied(input) && !m.byStroke) {
+          const before = m.grabbedAt === tick ? 0 : m.keyLift ?? 0;
+          const step = 9 / ctx.config.clock.tickHz;
+          levelUp = Math.max(before - step, Math.min(levelUp, before + step));
+          m.keyLift = levelUp;
+        }
       }
       // A THING THE TABLE DOES NOT CALL FLAT LIES LEVEL IN THE ROOM WHERE IT LIES LOW (the car keys). The table lays a
       // flat thing flat whatever its turn at the let-go; any other falls as it is turned. MEASURED before this (the
@@ -933,6 +939,28 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
         const there = byOutline ? closeLimitsHeld(side, as.thingInHand, heldShape, m.around) : closeLimits(side, as.thingInHand.p, heldShape);
         strokeTo = { curl: as.curl.map((c, i) => Math.min(c, Math.max(there[i], 0))) as FiveFingers, thingInHand: as.thingInHand };
       }
+      if (heldShape.kind === "keys" && input.holds === heldShape.id && (input.keyContact === "hold" || input.keyContact === "ring") &&
+          !isBodied(input) && levelUp <= (input.keyContact === "ring" ? LEVEL_WAY.upBy : LEVEL_WAY.outBy) && !m.byStroke) {
+        const stops = lyingAs ?? closeLimitsHeld(side, m.thingInHand, heldShape, 0);
+        // The low hold is above the metal. Keep the thumb beside it until it
+        // rises, inside the configured skin allowance even as the keys turn.
+        const soft = Math.min(0.0039, ctx.config.hands.checks.skinDeepMm / 1000);
+        for (const i of [0, 1] as const) {
+          let aim = i === 0 ? Math.min(0.5465, stops[i] + (levelUp > LEVEL_WAY.outBy ? 0.15 : 0.012)) :
+            levelUp > LEVEL_WAY.outBy ? Math.min(0.75, stops[i] + 0.08) : 0.75;
+          let above = aim;
+          while (aim > stops[i] && fingerDepthInFlat(side, i, aim, m.thingInHand, heldShape) > soft) {
+            above = aim;
+            aim = Math.max(stops[i], aim - 0.01);
+          }
+          for (let k = 0; k < 6 && above > aim; k++) {
+            const mid = (above + aim) / 2;
+            if (fingerDepthInFlat(side, i, mid, m.thingInHand, heldShape) > soft) above = mid;
+            else aim = mid;
+          }
+          st.curl[i] = tidy(aim);
+        }
+      }
       st.pinch = tidy(lerp(Math.min(inPinch, grip.pinch), grip.pinch, k));
     } else {
       // THE FINGERS LEAVE A LEVEL HOLD AS THEY CAME INTO IT, over the blend's ticks. They lie flat on a thing held
@@ -940,6 +968,10 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       // closed on the tick of the let-go, under the low hand and in the felt. MEASURED before this (hand.whole, seed
       // 1987, the left hand lets stack.You.14 go at tick 3605): the solid hand was put up 21.0 mm in that one tick,
       // and the let-go's last step was 39.40 mm where the stroke's set speed makes 33.33.
+      if (input.keyContact === "open" && m.openFrom && tick === m.openFrom.at && !isBodied(input)) {
+        m.openFrom.curl[0] = Math.min(m.openFrom.curl[0], 0.54);
+        m.openFrom.curl[1] = Math.min(m.openFrom.curl[1], 0.61);
+      }
       const { curl, pinch, u } = emptyFingers();
       st.curl = curl;
       st.pinch = pinch;

@@ -54,6 +54,8 @@ export interface HandMore {
   openFrom?: { curl: FiveFingers; pinch: number; at: number };
   /** The thing in the hand is held in a level hold of its own (grips.ts, flatGripOf). */
   levelHeld?: boolean;
+  /** Progress along the direct desktop key lift only. */
+  keyLift?: number;
   /** The fingers' curls at the tick the stroke in reverse gave the hold: they close from these as the thing comes (the lead's B1366, 4). */
   curlFrom?: FiveFingers;
   /** The tick the fingers last closed (a pinch or a fist began), -1 before any. */
