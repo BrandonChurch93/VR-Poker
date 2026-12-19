@@ -14,7 +14,7 @@ import { bareSpotNear } from "../bare";
 import { offOutline, outlineOf, outlinesMeet, stackLift, supportsStack } from "../felt-outline";
 import { READ_CARD_HOLDS, carriedAt, chainGripFor, facesOut, gripFor, isAimed, isBrought, isFlatCore, workedBy } from "../grips";
 import keys from "../mouse-keys.json";
-import { add, clamp, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAngle, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
+import { add, clamp, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAngle, qAxis, qConj, qMul, qNorm, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, USE, carryPose, closedFor, goesToMouth, graspPose, knockPose, lookPose, mouthPose, pourPose, pressPose, reachTurn, readPaperPose, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape, Upright } from "../port";
 import { exposedPrint } from "../print-pile";
@@ -71,6 +71,8 @@ interface Phase {
   then?: Mode;
   /** Last phase of a normal put-down, naming the only grip W may wait out. */
   putDownEnd?: string;
+  /** Keep room for the card hand until it has withdrawn, even after the fan splits into five. */
+  showFan?: boolean;
   floorPlace?: Vec3;
   /** Cross the rim before descending beside the front corner of the seat. */
   outsideFirst?: boolean;
@@ -4617,6 +4619,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       // speed as before, and goes back only then.
       { to: { ...down, pinch: 0, curl: CURLS.open, p: add(down.p, [0, putUp, 0]) }, ticks: Math.max(ticks(0.12), Math.ceil((putUp / PUT_UP_M) * ticks(0.12))) },
       { to: { ...down, pinch: 0, curl: CURLS.open, p: add(down.p, [0, putUp, backM]) }, ticks: ticks(0.08), lift: 0.006, then: "free", putDownEnd: h.holds,
+        ...(side === "right" && TURNS[h.turn] === "up" && laidThing?.kind === "fan" ? { showFan: true } : {}),
         ...(floorLift && back && h.tookAt && laidThing ? {floorPlace: floorPlaceOf(h, down, laidThing.p, h.tookAt[1])} : {}) },
     ]);
   };
@@ -5239,6 +5242,34 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (h.holds !== null) h.lift = clamp(h.lift + by, 0, N.liftMaxM);
   };
 
+  // When the right hand turns the fan to read or show it, one shortest turn
+  // passes through 50 degrees of sideways bend between two good grips. Swing
+  // the hand and roll the cards about its local Z axis over the same interval.
+  const fanArc = (world: Readonly<World>, side: HandSide, h: Hand, from: Quat, to: Quat) => {
+    if (side !== "right" || !h.holds || held(world, h)?.kind !== "fan") return null;
+    // The input is rounded after each tick. Remove scale before splitting it:
+    // otherwise repeated swings stretch both sections of the drawn sleeve.
+    const start = qNorm(from), end = qNorm(to);
+    if (qAngle(start, end) < 0.01) return null;
+    const delta = qNorm(qMul(qConj(start), end));
+    const id: Quat = [0, 0, 0, 1];
+    const twist = qNorm([0, 0, delta[2], delta[3]]);
+    const swing = qNorm(qMul(delta, qConj(twist)));
+    const angle = Math.hypot(qAngle(id, swing), qAngle(id, twist));
+    const at = (p: Vec3, t: number): Quat => {
+      if (t >= 1) return qSlerp(start, end, 1);
+      const q = qNorm(qMul(qMul(start, qSlerp(id, swing, t)), qSlerp(id, twist, t)));
+      const arm = norm(sub(elbowFor(side, { p, q, lean: s.lean }, c).elbow, p));
+      const lateral = Math.asin(clamp(dot(rot(q, [1, 0, 0]), arm), -1, 1));
+      // Start correcting at 18 degrees to leave room for the sleeve to catch
+      // up. Limit the correction both by this step and by the turn still to go.
+      const excess = Math.abs(lateral) - Math.PI / 10;
+      const bow = Math.min(excess, angle * Math.min(t * 0.75, 1 - t));
+      return bow > 0 ? qNorm(qMul(q, qAxis([0, 1, 0], Math.sign(lateral) * bow))) : q;
+    };
+    return { at, share: Math.min(0.22, (4 * Math.PI) / (hz * angle)) };
+  };
+
   // ---- one tick ----
   const move = (world: Readonly<World>, side: HandSide) => {
     const h = s[side];
@@ -5288,7 +5319,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           h.p[2] = tidy(lerp(h.from.p[2], ph.to.p[2], across));
         }
         if (ph.bare) h.p = tidy3(onArm(side, h.p));
-        h.q = tidyQ(qSlerp(h.from.q, ph.to.q, e));
+        const fan = fanArc(world, side, h, h.from.q, ph.to.q);
+        h.q = tidyQ(fan ? fan.at(h.p, e) : qSlerp(h.from.q, ph.to.q, e));
         if (ph.about) h.p = tidy3(sub(lerp3(add(h.from.p, rot(h.from.q, ph.about)), add(ph.to.p, rot(ph.to.q, ph.about)), e), rot(h.q, ph.about)));
         if (ph.then === "carry" && h.holds !== null) h.p = underOtherGlass(world, side, h, h.from.p[1]);
         const f = easeBoth(clamp01(u * 1.5));
@@ -5348,7 +5380,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       if (over > 0) goal = [goal[0], goal[1] + over, goal[2]];
     }
     // keep the wrists apart: the hand the mouse moves goes round the other one
-    const apart = APART_M;
+    const carriedFan = side === "right" && h.mode === "carry" && held(world, h)?.kind === "fan" ? TURNS[h.turn] : null;
+    // A fan facing the men can brush the raised watch on the way to face up.
+    // Give the step the same rounding margin as the face-up path.
+    const apart = carriedFan === "men" ? KEEP_M : APART_M;
     // (an empty hand across the felt at its own height, `aside` above. MEASURED before this, this tree's table,
     // the bound on: the keys sent to (0.2, 0.3) by the left hand, both hands then empty and inside each other's
     // keep-off, each stepped over the other tick after tick, the left to 1.0939 m and the right to 0.982 m; and
@@ -5356,7 +5391,20 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // over where it stood before, 0.2000 m from the left wrist: the way straight down to its place ran inside the
     // keep-off and each step was put over the other wrist again.)
     const empty = h.mode === "free" && h.holds === null;
+    const faceUpFan = carriedFan === "up";
     if (empty) goal = aside(side, goal, o.p);
+    else if (faceUpFan) {
+      // Pass above a resting wrist, not over a raised watch. Find the
+      // clearance at the aim BEFORE drawing it in to the arm. Projecting
+      // first and then mirroring every step lifts the cards even with a
+      // still pointer and changes the time taken to lay them back down.
+      if (o.mode === "free" && o.holds === null) {
+        const dx = goal[0] - o.p[0], dz = goal[2] - o.p[2];
+        const rise = KEEP_M * KEEP_M - dx * dx - dz * dz;
+        if (rise > 0) goal = [goal[0], Math.max(goal[1], o.p[1] + Math.sqrt(rise) + PUSH.overM), goal[2]];
+      }
+      goal = hoverGoal(side, goal, o.p);
+    }
     else if (h.mode !== "watch" && h.mode !== "latched" && h.mode !== "press" && dist(goal, o.p) < apart) {
       const away = sub(goal, o.p);
       const dir = len(away) > 1e-6 ? norm([away[0], Math.max(away[1], 0) + 0.02, away[2]]) : ([0, 1, 0] as Vec3);
@@ -5379,7 +5427,18 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // of the other hand's line as the line begins, not when the wrist is already within the keep-off. MEASURED
     // before this: the left hand laid a stack at (0.15, 0.45), its wrist 0.105 m from the right's, and the right
     // hand, which gave way at a tick's top step only once the left was inside 0.2 m, was 0.1837 m from it.
-    if (empty && !hovering) for (const ph of o.line) if (ph.to) goal = aside(side, goal, ph.to.p);
+    const showing = empty && !hovering && side === "left" && o.line.at(-1)?.showFan;
+    if (empty && !hovering) for (const ph of o.line) if (ph.to) {
+      // The wrist that lays the cards is lifted by the felt and the rail.
+      // Reserve room across the felt for the sweep, not just the low end
+      // of the reach. Only the empty, resting hand yields.
+      const end = ph.to.p;
+      if (showing) {
+        const v: Vec3 = [end[0] - o.p[0], 0, end[2] - o.p[2]];
+        const u = clamp01(dot(sub(goal, o.p), v) / Math.max(1e-12, dot(v, v)));
+        goal = aside(side, goal, [o.p[0] + u * v[0], goal[1], o.p[2] + u * v[2]]);
+      } else goal = aside(side, goal, end);
+    }
     // AND OUT OF THE BOOMBOX THE OTHER HAND HAS (the lead's B9229; clearOfBoom, above): the place asked, not a step,
     // so the hand comes there by its own lag and top speed
     // (WHILE THAT BOOMBOX IS TURNED, BOOM_TURN: the place reckoned as F was pressed, out of the whole of its way)
@@ -5479,7 +5538,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const easedX = Math.min(1, (h.carried + 1) / CARRY_FULL_TICKS);
     const eased = h.mode === "carry" && h.carried < CARRY_EASE_TICKS ? easedX * easedX * easedX * (easedX * (6 * easedX - 15) + 10) : 1;
     if (h.mode === "carry" && h.carried < 999) h.carried++;
-    const step = scale(sub(goal, h.p), 0.22 * eased * lowering);
+    const fan = fanArc(world, side, h, h.q, to.q);
+    const step = scale(sub(goal, h.p), (showing ? 0.5 : fan?.share ?? 0.22) * eased * lowering);
     const top = wristStep(hz) * lowering;
     const far = len(step);
     let next = add(h.p, far > top ? scale(step, top / far) : step);
@@ -5523,6 +5583,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const out = aside(side, next, o.p);
       const short = dist(out, h.p) <= top + 1e-9 ? out : add(h.p, scale(norm(sub(out, h.p)), top));
       next = dist(short, o.p) < apart && dist(h.p, o.p) >= apart - 1e-6 && dist(out, o.p) > 1e-6 ? roundTo(h.p, out, o.p, apart, top) : short;
+    } else if (faceUpFan) {
+      next = hoverStep(side, next, o.p);
     } else if (h.mode !== "watch" && h.mode !== "latched" && h.mode !== "press" && dist(next, o.p) < apart) {
       // on its way past the other hand: over it, never through it
       const out = sub(next, o.p);
@@ -5674,7 +5736,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // Keep the height if possible. If that costs more than one step, start
     // from the nearest point on the sphere and spend the remaining distance
     // toward the goal. Both endpoints of that final step are inside the arm.
-    if (s.glassReturn) {
+    // A detour around the other hand may also leave the arm's sphere.
+    // Don't brake a player's face-down flick to fold.
+    if (s.glassReturn || faceUpFan) {
       const on = onArm(side, next);
       if (dist(h.p, on) <= top) next = on;
       else {
@@ -5688,7 +5752,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (carryingKeys) next = onArm(side, next, strokeReach());
     h.p = tidy3(next);
     // (an aimed thing is turned for the place the wrist is put at on this tick, not for the place asked: aimedTurnAt)
-    if (!past || past.turn > 0) h.q = tidyQ(qSlerp(h.q, (opened ? null : aimedTurnAt(world, side, h, h.p, to.q)) ?? to.q, 0.22 * lowering * (past?.turn ?? 1)));
+    if (!past || past.turn > 0) {
+      const aimed = opened ? null : aimedTurnAt(world, side, h, h.p, to.q);
+      const rate = lowering * (past?.turn ?? 1);
+      h.q = tidyQ(fan && !opened && !aimed ? fan.at(h.p, fan.share * rate) : qSlerp(h.q, aimed ?? to.q, 0.22 * rate));
+    }
     h.pinch = opened ? 0 : tidy(lerp(h.pinch, to.pinch, 0.3));
     h.curl = opened ? CURLS.open : (h.curl.map((v, i) => tidy(lerp(v, to.curl[i], 0.3))) as FiveFingers);
   };
