@@ -9,6 +9,7 @@
 // The pose is a function of world.men.Sal, the seed and the tick alone: it changes only on a puppet step
 // (the face on its own step), so frames may be drawn in any order and twice.
 import { markPainter } from "../../men/marks";
+import dealRecord from "./record.seated.film.json";
 import { makeLinePlay } from "../../men/lineplay";
 import { makeCashReach } from "./cashreach";
 import * as THREE from "three";
@@ -1127,7 +1128,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   // The deck in his left hand while he deals (./dealride.ts; the lead's B8572, B8585): his left arm of every step
   // of a deal's clip as `pose` has it, the very posing the table bakes its track from, in his own frame. Read
   // once a clip, before a draw poses anything; his seated pose is laid back after it as the table's bake does.
-  interface DealRideKeys { hold: THREE.Vector3[]; turn: THREE.Quaternion[]; upper: THREE.Quaternion[]; fore: THREE.Quaternion[]; still: number }
+  type BothArms = ReturnType<typeof drawAnchor>[];
+  const freeRight = bones.filter(b => /^(shoulder|hand|index_\d|middle_\d|ring_\d|little_\d|thumb_\d)_R$/.test(b.name));
+  interface DealRideKeys {
+    hold: THREE.Vector3[]; turn: THREE.Quaternion[]; upper: THREE.Quaternion[]; fore: THREE.Quaternion[]; still: number;
+    home: { step: number; arms: BothArms; right: THREE.Quaternion[] }[]; last: number; lower: number;
+  }
   const dealRideKeys = new Map<string, DealRideKeys | null>();
   const dealRideOf = (name: string): DealRideKeys | null => {
     const had = dealRideKeys.get(name);
@@ -1139,10 +1145,20 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       dealRideKeys.set(name, null);
       return null;
     }
-    const keys: DealRideKeys = { hold: [], turn: [], upper: [], fore: [], still: win.from };
-    for (let st = 0; st <= Math.min(clip.steps - 1, win.to + DEAL_RIDE_OUT_STEPS); st++) {
+    const perf = dealRecord.actions.performances.find(p => p.name === name)!;
+    // Both hands are empty after the last leaf. Bridge the hold on the way to a square:
+    // on deal.3 its detour alone is over 180 mm in the three steps after that leaf.
+    const gates = [win.from + 1, ...perf.cardLeaves!.map(c => c.step), ...perf.held.filter((t, i) => t > win.to &&
+      !(perf.heldNames[i] === "deck_hold" && perf.heldNames[i + 1] === "deck_square"))];
+    const keys: DealRideKeys = { hold: [], turn: [], upper: [], fore: [], still: win.from,
+      home: [], last: win.to, lower: perf.held[perf.heldNames.lastIndexOf("deck_pick")] };
+    for (let st = 0; st <= Math.min(clip.steps - 1, Math.max(gates.at(-1)!, win.to + DEAL_RIDE_OUT_STEPS)); st++) {
+      if (st > win.to + DEAL_RIDE_OUT_STEPS && !gates.includes(st)) continue;
       pose(name, st);
       root.updateMatrixWorld(true);
+      if (gates.includes(st) && reachArms.every(a => a.upper && a.fore && a.hand?.parent))
+        keys.home.push({ step: st, arms: [drawAnchor(0), drawAnchor(1)], right: freeRight.map(o=>o.quaternion.clone()) });
+      if (st > win.to + DEAL_RIDE_OUT_STEPS) continue;
       keys.hold.push(root.worldToLocal(body.holds.L.getWorldPosition(new THREE.Vector3())));
       keys.turn.push(root.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(arm.hand.getWorldQuaternion(new THREE.Quaternion())));
       keys.upper.push(arm.upper.quaternion.clone());
@@ -2277,7 +2293,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // without the cut sip (row 6's pin); the glass's part stays out of it, his hand being at its glass.
       // The deal's empty reach (./dealride.ts): where his left hand stands in this mix without the deal's pose,
       // which is where it stood before the deal began. Read from the state and the tick alone; kept by no draw.
-      if (dealKeys && !cutSipEase && blendChain[0]!.pose.name === rawNow.name && blendChain[0]!.pose.step === rawNow.step && dealReachShare(rawNow.step, dealKeys.still) > 0 && rawNow.step < dealKeys.still) {
+      if (dealKeys && !cutSipEase && blendChain[0]!.pose.name === rawNow.name && blendChain[0]!.pose.step === rawNow.step && rawNow.step < dealKeys.still) {
         mixPoses(0);
         // As he was drawn there: his fingers over the felt and his hand out of his standing glass.
         liftBlendClearance("L");
@@ -3469,31 +3485,42 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // reach his hand stands at the glass and the guard pushes it off the way) the way stays the mix's own,
       // which carries his arm over the rim, held to the pick's place by `dealRideHeld`.
       let straightWay = false;
-      if (gone > 0 && now.step < dealKeys.still && arm.upper && arm.fore && arm.hand && dealFromRead) {
+      if (now.step < dealKeys.still && arm.upper && arm.fore && arm.hand && dealFromRead) {
         _drQU.copy(arm.upper.quaternion);
         _drQF.copy(arm.fore.quaternion);
         _drQH.copy(arm.hand.quaternion);
-        arm.upper.quaternion.copy(dealFromQU);
-        arm.fore.quaternion.copy(dealFromQF);
-        arm.hand.quaternion.copy(dealFromQH);
-        straightWay = true;
-        for (let st = 0; st <= dealKeys.still && straightWay; st++) {
-          reachDealHand(dealKeys, dealReachShare(st, dealKeys.still));
-          // The guards of a mix, on the reach as well: his arm out of his standing glass, his fingers over the
-          // felt and the rail.
-          sipRig.clearStandingGlass(safeWorld, false);
-          liftBlendClearance("L");
-          root.updateMatrixWorld(true);
-          body.holds.L.getWorldPosition(_drB);
-          arm.hand.getWorldPosition(_drC);
-          if (st > 0 && (_drB.distanceTo(_drTryHold) > DEAL_REACH_STEP_MOST_M || _drC.distanceTo(_drTryWrist) > DEAL_REACH_STEP_MOST_M)) straightWay = false;
-          _drTryHold.copy(_drB);
-          _drTryWrist.copy(_drC);
-          if (st === now.step) {
-            _drNU.copy(arm.upper.quaternion);
-            _drNF.copy(arm.fore.quaternion);
-            _drNH.copy(arm.hand.quaternion);
-            if (collar) _drNC.copy(collar.quaternion);
+        // If the guarded reach is too long, start part of it on the existing first step rather than
+        // dropping straight to the unbounded mix. Recheck from the unadvanced starting pose (-1).
+        // No hand movement before the action, no extra step, no change to the deck or the carry.
+        for (const lead of [0, 0.6]) {
+          if (collar) collar.quaternion.copy(dealCollarWas);
+          arm.upper.quaternion.copy(dealFromQU);
+          arm.fore.quaternion.copy(dealFromQF);
+          arm.hand.quaternion.copy(dealFromQH);
+          straightWay = true;
+          for (let st = lead ? -1 : 0; st <= dealKeys.still && straightWay; st++) {
+            const share = lead ? Math.max(0, st + lead) / (dealKeys.still + lead) : dealReachShare(st, dealKeys.still);
+            reachDealHand(dealKeys, share);
+            // The guards of a mix, on the reach as well: his arm out of his standing glass, his fingers over the
+            // felt and the rail.
+            sipRig.clearStandingGlass(safeWorld, false);
+            liftBlendClearance("L");
+            root.updateMatrixWorld(true);
+            body.holds.L.getWorldPosition(_drB);
+            arm.hand.getWorldPosition(_drC);
+            if (st + lead > 0 && (_drB.distanceTo(_drTryHold) > DEAL_REACH_STEP_MOST_M || _drC.distanceTo(_drTryWrist) > DEAL_REACH_STEP_MOST_M)) straightWay = false;
+            _drTryHold.copy(_drB);
+            _drTryWrist.copy(_drC);
+            if (st === now.step) {
+              _drNU.copy(arm.upper.quaternion);
+              _drNF.copy(arm.fore.quaternion);
+              _drNH.copy(arm.hand.quaternion);
+              if (collar) _drNC.copy(collar.quaternion);
+            }
+          }
+          if (straightWay) {
+            if (!lead && gone === 0) straightWay = false; // Keep the ordinary first step exactly as drawn.
+            break;
           }
         }
         // This step's own arm of the way, or the arm this draw had.
@@ -3503,10 +3530,43 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         if (collar) collar.quaternion.copy(straightWay ? _drNC : dealCollarWas);
         root.updateMatrixWorld(true);
       }
-      if (!straightWay) {
-        const held = dealRideHeld(now.name, now.step, dealKeys.still);
-        if (held > 0) rideDealHand(dealKeys, now.step, dealRideShare(now.name, now.step, safeTick, s.actionSince, k), held);
+      // The deck rides the left. Only the free right may bridge between authored throws,
+      // on whole steps before the left's tick-level ride. Both are free on the return.
+      const carrying = now.step <= dealKeys.last;
+      const held = straightWay ? 0 : dealRideHeld(now.name, now.step, dealKeys.still);
+      if (!carrying && held > 0) rideDealHand(dealKeys, now.step, dealRideShare(now.name, now.step, safeTick, s.actionSince, k), held);
+      const home = dealKeys.home;
+      const j = home.findIndex(g => g.step >= now.step);
+      if (j > 0 && home[j].step !== now.step) {
+        const lo = home[j - 1], hi = home[j], u = (now.step - lo.step) / (hi.step - lo.step);
+        for (const [i, limb] of reachArms.entries()) {
+          if (carrying && i === 0) continue;
+          const a = lo.arms[i], b = hi.arms[i];
+          if (carrying) freeRight.forEach((o,n)=>o.quaternion.copy(lo.right[n]).slerp(hi.right[n],u));
+          limb.upper!.quaternion.copy(a.upper).slerp(b.upper, u);
+          limb.fore!.quaternion.copy(a.fore).slerp(b.fore, u);
+          const at = limb.at.copy(a.at).lerp(b.at, u);
+          // Clear the rail on the way in, before the felt guard would raise the wrist abruptly.
+          if (i === 0 && hi.step === dealKeys.lower && u < 0.5) at.y += 0.03 * Math.sin(2 * Math.PI * u);
+          reachWrist(limb, root.localToWorld(at));
+          if (carrying && j === 1) continue;
+          const q = turn.copy(a.turn).slerp(b.turn, u).premultiply(root.getWorldQuaternion(_q0));
+          limb.hand!.quaternion.copy(limb.hand!.parent!.getWorldQuaternion(_q0).invert()).multiply(q);
+        }
+        if (carrying) {
+          _drQF.copy(arm.fore!.quaternion);
+          _drQH.copy(arm.hand!.quaternion);
+          wristGuard.apply();
+          arm.fore!.quaternion.copy(_drQF);
+          arm.hand!.quaternion.copy(_drQH);
+        } else {
+          wristGuard.apply();
+          sipRig.clearStandingGlass(safeWorld, false);
+        }
+        liftBlendClearance(carrying ? "R" : undefined, salStacksTopY, restRightNow);
+        root.updateMatrixWorld(true);
       }
+      if (carrying && held > 0) rideDealHand(dealKeys, now.step, dealRideShare(now.name, now.step, safeTick, s.actionSince, k), held);
     }
     // First plant both arms on the moving body. A physical catch on the
     // spare left hand starts at that planted wrist, never at the bent

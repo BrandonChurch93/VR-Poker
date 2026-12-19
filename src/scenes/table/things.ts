@@ -643,6 +643,14 @@ export const footprintHolds = (g: Thing, x: number, z: number, kind: Kind = kind
 const isPotStack = (t: Thing): boolean => t.kind === "stack" && t.data !== undefined && t.data.spot === "pot";
 const playerStack = (t: Thing): boolean => t.kind === "stack" && t.owner === "You" && t.data?.spot === "pile" && !t.data.path;
 const landsOnPot = (t: Thing, x: number, z: number): boolean => isPotStack(t) || (playerStack(t) && pastLine(t, x, z));
+// A released wager can land on another offer already at rest on the felt. Neither is pot money yet.
+const offerUnder = (self: Thing, g: Thing): boolean =>
+  self.heldBy === null && playerStack(self) && playerStack(g) && g.asleep && g.where === "table" &&
+  pastLine(g, g.p[0], g.p[2]) && groundAt(g.p[0], g.p[2]).name === "felt";
+// pileAt asks about a future landing from above. A stack already level with another one
+// (including a forecast begun low) must not climb it just because their edges overlap.
+const levelOffers = (self: Thing, g: Thing, x: number, z: number, kind: Kind): boolean =>
+  playerStack(self) && playerStack(g) && !footprintHolds(g, x, z, kind);
 /** Two pot stacks' outlines can meet when their middles are this near along x and along z (a stack's corner is 74.1 mm from its middle). */
 const POT_FAR = 0.149;
 /** The turn a pot stack is asked about: on a way, the turn it will lie at (its way's end is what `pathAt` asks of). */
@@ -692,14 +700,13 @@ const isRowCard = (t: Thing): boolean => t.kind === "card" && t.data !== undefin
 const CARD_HX = KINDS.card!.size[0] / 2;
 const CARD_HZ = KINDS.card!.size[2] / 2;
 /**
- * The pile rule's question of one thing under another: a pot stack over a pot stack, and a row card over a
- * card of its own row, by their outlines; every other pair by the middle. (`selfOut`: is `self` a pot stack
- * or a row card, asked once for a walk.)
+ * Pot stacks, offers on pot stacks, two offers past the player's line, and cards in the same row
+ * use their outlines. A stack still on the player's side keeps the ordinary centre rule.
  */
 const holdsUnder = (self: Thing, selfOut: boolean, g: Thing, x: number, z: number, kind: Kind): boolean => {
   if (selfOut) {
     if (self.kind === "stack") {
-      if (isPotStack(g)) {
+      if (isPotStack(g) || offerUnder(self, g)) {
         PILE_TALLY.holds++;
         return stacksMeet(x, z, lyingYawOf(self), g.p[0], g.p[2], yawOf(g.q));
       }
@@ -933,7 +940,7 @@ const pileAhead = (all: readonly Thing[], self: Thing, x: number, y: number, z: 
         continue;
       }
       if (!g || !Array.isArray(g.p) || !Number.isFinite(g.p[0]) || !Number.isFinite(g.p[1]) || !Number.isFinite(g.p[2])) continue;
-      const far = selfPot && isPotStack(g) ? POT_FAR : FAR;
+      const far = selfPot && g.kind === "stack" ? POT_FAR : FAR;
       const dx = x - g.p[0];
       if (dx > far || dx < -far) continue;
       const dz = z - g.p[2];
@@ -961,7 +968,7 @@ const pileAhead = (all: readonly Thing[], self: Thing, x: number, y: number, z: 
     if (!(gTop > top)) continue;
     if (here && isLow(self.kind) && gy - kind.size[1] / 2 >= y - KINDS[self.kind]!.size[1] / 2 - 1e-6) continue;
     // Two at the very same height: the earlier of the list is the lower.
-    if (gy === y && k >= coverSelfAt) continue;
+    if (gy === y && (k >= coverSelfAt || levelOffers(self, g, x, z, kind))) continue;
     top = gTop;
     pileThing = g;
   }
@@ -980,7 +987,7 @@ const pileUnderAt = (list: readonly Thing[], self: Thing, x: number, y: number, 
   for (let i = 0; i < list.length; i++) {
     const g = list[i];
     if (!g || g === self || !Array.isArray(g.p) || !Number.isFinite(g.p[0]) || !Number.isFinite(g.p[1]) || !Number.isFinite(g.p[2])) continue;
-    const far = selfPot && isPotStack(g) ? POT_FAR : FAR;
+    const far = selfPot && g.kind === "stack" ? POT_FAR : FAR;
     const dx = x - g.p[0];
     if (dx > far || dx < -far) continue;
     const dz = z - g.p[2];
@@ -1008,7 +1015,7 @@ const pileUnderAt = (list: readonly Thing[], self: Thing, x: number, y: number, 
     if (gy === y) {
       // Two at the very same height (two cards that slid to one spot): the earlier of the list is the lower.
       if (selfAt < 0) selfAt = list.indexOf(self);
-      if (i > selfAt) continue;
+      if (i > selfAt || levelOffers(self, g, x, z, kind)) continue;
     }
     if (holdsUnder(self, selfOut, g, x, z, kind)) { top = gTop; pileThing = g; }
   }

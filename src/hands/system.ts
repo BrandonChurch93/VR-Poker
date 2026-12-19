@@ -426,6 +426,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     const wasTracked = st.tracked;
     const validPos = Boolean(input?.wrist) && finiteBounded3(input.wrist.p);
     st.tracked = Boolean(input?.tracked) && validPos;
+    const hz = Number.isFinite(ctx.clock.tickHz) && ctx.clock.tickHz > 0 ? ctx.clock.tickHz : 60;
     // Before the still-hand shortcut, and before the last step clears recovering.
     // This is the clay wrist's motion, not a measured sweep across the felt.
     if (!st.tracked || !wasTracked || m.recovering) m.recoveryStep = true;
@@ -469,8 +470,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const offsets = handColliderOffsets(side, safeQ, st.pinch, st.curl, null, null);
       const solids = port.solids(world);
       const clear = (p: Vec3) => keepOut(p, offsets, layout.feltY, layout.tableRadius, solids, rail);
-      // If the player sits back while a hand is missing at floor level, the old wrist can
-      // fall outside the arm. Only move it by that excess. The table still gets last say.
+      // A missing hand can be well beyond the two bones on the last tracked tick.
+      // Find its resting point first. All four contact passes share ONE recovery
+      // step, not a step each. Never turn this correction into a release impulse.
       const shoulder = add(shoulderOf(side, ctx.config), headLean(world, ctx.config) ?? [0, 0, 0]);
       const reach = SLEEVE.upperArmM + SLEEVE.forearmM;
       let kept = clear(baseP);
@@ -479,6 +481,26 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
         if (d <= reach) break;
         // Leave room for tidy3 rounding. Never convert this correction into momentum.
         kept = clear(lerp3(shoulder, kept.p, (reach - 2e-7) / d));
+      }
+      if (wristWasValid && tick > 0) {
+        const step = Math.max(0, T.recoveryMetresPerSecond / hz - CATCH_UP_ROOM_M);
+        const travel = dist(baseP, kept.p);
+        if (travel > step) {
+          // A straight step can run into the rail. Shorten it on the clear
+          // side instead of undoing keepOut or jumping over the obstacle.
+          const end = kept.p;
+          let lo = 0, hi = step / travel;
+          kept = clear(baseP);
+          for (let i = 0; i < 8; i++) {
+            const t = i === 0 ? hi : (lo + hi) / 2;
+            const next = clear(lerp3(baseP, end, t));
+            if (dist(baseP, next.p) <= step) {
+              kept = next;
+              if (i === 0) break;
+              lo = t;
+            } else hi = t;
+          }
+        }
       }
       if (kept.p !== baseP || !wristWasValid) st.wrist = { p: tidy3(kept.p), q: tidyQ(safeQ) };
       return false;
@@ -514,7 +536,6 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       return true;
     }
     const was = { holds: st.holds, wrist: st.wrist, pinch: st.pinch, curl: st.curl, real: m.real, lag: m.lag, blocked: m.blocked, height: m.heightBefore, closed: m.wasClosed, knockAt: m.knockAt, tapAt: m.tapAt, cardsTap: m.cardsTap };
-    const hz = Number.isFinite(ctx.clock.tickHz) && ctx.clock.tickHz > 0 ? ctx.clock.tickHz : 60;
     const layout = port.layout(world);
     const nextReal: Pose = { p: [input.wrist.p[0], input.wrist.p[1], input.wrist.p[2]], q: qSafe(input.wrist.q) };
     // On the first tick after tracking loss there is no valid prior sample to differentiate: zero velocity and no false knock.

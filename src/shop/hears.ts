@@ -468,12 +468,22 @@ export interface WorkMemory {
   on: Set<string>;
   /** The clippers that run, by id: when no hand holds them any more they are off and their voice ends. */
   buzzing: Set<string>;
+  /** The man a held lighter came to and has not left, by thing id, as `at` is kept; a lit lighter at rest that he came to has not come to him yet (B13214). */
+  lighterAt: Map<string, ManName | null>;
+  /** The place that trails a held lighter by a resting hand's jitter (`trailed`), by thing id: the lighter is on the move on a tick it draws this place after it (B13214). */
+  lighterTrail: Map<string, Vec3>;
+  /** Where a held lighter stood when its flame was last put to a man, by thing id and man, until the lighter has gone LEAVE_SEAM_M from there (B13214). */
+  lighterPut: Map<string, Partial<Record<ManName, Vec3>>>;
   /** The lighter a hand flicked, by id. The shop confirms the flame on the next tick. */
   litHeld: string | null;
   /** The clippers whose cut was heard and that have not left his hair since, by id: when they leave it the cut's voice ends (the use `left_hair`; the lead's B3537 (3)). */
   cutting: Set<string>;
   /** The man a held thing came to and has not left, by thing id (LEAVE_SEAM_M); null once it left him. */
   at: Map<string, ManName | null>;
+  /** The place that trails a held tonic by a resting hand's jitter (`trailed`), by thing id: the bottle is on the move on a tick it draws this place after it (B13096). */
+  tonicTrail: Map<string, Vec3>;
+  /** Where a held tonic stood when it was last shaken on a man, by thing id and man, until the bottle has gone LEAVE_SEAM_M from there (B13096, B13101). */
+  tonicShook: Map<string, Partial<Record<ManName, Vec3>>>;
   /** The zone of the hair the clippers were at on the last tick, by the thing; none while they are at no hair: a cut is heard when they come to his hair, and when they come to his mustache. */
   zoneAt: Map<string, ClippersZone>;
   /** Pours already answered: "<thing>@<tick the hold began>@<man>". */
@@ -513,9 +523,14 @@ export const newWorkMemory = (): WorkMemory => ({
   squeezing: { left: null, right: null },
   on: new Set(),
   buzzing: new Set(),
+  lighterAt: new Map(),
+  lighterTrail: new Map(),
+  lighterPut: new Map(),
   litHeld: null,
   cutting: new Set(),
   at: new Map(),
+  tonicTrail: new Map(),
+  tonicShook: new Map(),
   zoneAt: new Map(),
   poured: new Set(),
   touching: { left: null, right: null },
@@ -766,9 +781,67 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     // The man it came to and has not left (LEAVE_SEAM_M): null once it stood past the seam from him.
     const cameTo = mem.at.get(id) ?? null;
     const came = man !== null && cameTo !== man;
+    // THE BOTTLE HELD STILL (the lead's B13096 and B13101, Dec 19, 2026: "an opened tonic held still is not another
+    // application when a man moves"; "do not let a moving man reset the distance origin while the user holds
+    // still"). SEEN on a played night (night.later, seed 1987; the tonic ordered by the fingertip, opened and
+    // shaken on a man, then held in the left hand at rest): at the pot Donnie leans in, his head comes 0.384 m
+    // from the bottle, and the shop heard use.tonic.nothing.donnie on tick 5235 with no hand moved: his head had
+    // come to the bottle. And a man's head goes 0.05 to 0.12 m while he sits "idle" (MEASURED, the same night),
+    // past the seam and back. So a coming to a man is the BOTTLE's, and said, only on a tick when both hold:
+    //   1. the bottle itself is on the move: it draws after it the place that trails it by a resting hand's jitter
+    //      (`trailed`, HELD_AT_AXIS.nearAxisM, as the clippers' hand: no new number). A bottle brought on, however
+    //      slowly, draws that place on every tick; a bottle at rest does not, whoever leans to it.
+    //      Until it is, the coming WAITS: it is said on the first tick the bottle moves on within his reach.
+    //   2. it has gone LEAVE_SEAM_M from where it stood when it was last shaken on HIM. Until it has, a bottle he
+    //      sways away from and back to STAYS his: it has not left him, and is not shaken on him twice.
+    // A closing of the finger at him works it at once, as before. Both places are the bottle's own: no man moves
+    // them. Distances and no time.
+    let bottleCame = came;
+    let stays = false;
+    if (thing.kind === "tonic") {
+      const was = mem.tonicTrail.get(id);
+      const trail = was === undefined ? ([here[0], here[1], here[2]] as Vec3) : trailed(was, here);
+      mem.tonicTrail.set(id, trail);
+      const shook = mem.tonicShook.get(id);
+      if (shook) for (const m of MEN) if (shook[m] && dist(here, shook[m]) >= LEAVE_SEAM_M) delete shook[m];
+      stays = came && man !== null && shook?.[man] !== undefined;
+      bottleCame = came && !stays && trail !== was;
+    }
     // The spare is cold, even during the tick between a release and the shop confirming the shut lid.
     const inFlame = flame !== null && flame.id === mem.litHeld && flame.heldBy === other(side) && dist(here, placeOf(other(side), flame)) <= FLAME_REACH_M;
     const before = out.length;
+    // THE LIT LIGHTER HELD STILL (the lead's B13214, Dec 19, 2026; as the opened tonic, B13096 and B13101: "do not
+    // let a moving man reset the distance origin while the user holds still"). SEEN on a played night (night.later,
+    // seed 1987; the lighter ordered by the fingertip, flicked at Vince, then the left hand at rest 60 mm nearer
+    // Donnie and not moved again): 3,015 ticks later Donnie leans in, his head comes 0.381 m from the lighter, and
+    // the shop raised use.lighter.flame.donnie: his head had come to the flame. A man's head goes 0.05 to 0.12 m
+    // while he sits "idle" (MEASURED, the same night). So the flame is PUT to a man by its coming only on a tick
+    // when both hold (a closing of the finger at him puts it at once, as before):
+    //   1. the lighter itself is on the move: it draws after it the place that trails it by a resting hand's
+    //      jitter (`trailed`, HELD_AT_AXIS.nearAxisM, as the clippers' hand: no new number). Until it is, the
+    //      coming WAITS: it is said on the first tick the lit lighter moves on within his reach.
+    //   2. it has gone LEAVE_SEAM_M from where it stood when its flame was last put to HIM. Until it has, a
+    //      lighter he sways away from and back to STAYS his.
+    // An unlit lighter's coming is spent as it was (a flick at him lights it and puts no flame to him).
+    // The places are the lighter's own: no man moves them. Distances and no time. The lighter alone: `came` and
+    // `mem.at` are as they were for every other thing.
+    let flameCame = came;
+    if (thing.kind === "lighter") {
+      const was = mem.lighterTrail.get(id);
+      const trail = was === undefined ? ([here[0], here[1], here[2]] as Vec3) : trailed(was, here);
+      mem.lighterTrail.set(id, trail);
+      const put = mem.lighterPut.get(id);
+      if (put) for (const m of MEN) if (put[m] && dist(here, put[m]) >= LEAVE_SEAM_M) delete put[m];
+      const flameTo = mem.lighterAt.get(id) ?? null;
+      const comes = man !== null && flameTo !== man;
+      const lit = flame === thing && mem.litHeld === id;
+      const stays = comes && man !== null && put?.[man] !== undefined;
+      flameCame = comes && !stays && trail !== was;
+      const putNow = lit && man !== null && (worked || flameCame);
+      if (putNow && man !== null) mem.lighterPut.set(id, { ...put, [man]: [here[0], here[1], here[2]] });
+      const waits = lit && comes && !stays && !putNow;
+      mem.lighterAt.set(id, (waits ? null : man) ?? (flameTo !== null && stillAt(world, flameTo, here) ? flameTo : null));
+    }
     // THE HAIRSPRAY AND THE EXTINGUISHER ARE AIMED (the lead's B8380; src/shop/stream.ts): the man is the one the
     // stream from the nozzle is on, as the hand holds the thing on this tick, and not the one the thing is near.
     // Asked on the closing tick alone.
@@ -782,7 +855,7 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
           // It can leave the hand before the first tick on which the flame is reported.
           mem.litHeld ??= id;
           out.push({ item: "lighter", kind: "flick" });
-        } else if (man !== null && flame === thing && mem.litHeld === id && (worked || came)) out.push({ item: "lighter", kind: "flame_at_man", man });
+        } else if (man !== null && flame === thing && mem.litHeld === id && (worked || flameCame)) out.push({ item: "lighter", kind: "flame_at_man", man });
         // NOT a second closing of the index finger: the hands close it twice to flick (tests/shop.by-hands.test.ts),
         // so a closing on the lit lighter shuts nothing. The lid shuts when the hand lets go (above).
         break;
@@ -1066,7 +1139,10 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
         if (worked && !mem.on.has(id)) {
           mem.on.add(id);
           out.push({ item: "tonic", kind: "open" });
-        } else if (man !== null && mem.on.has(id) && (worked || came)) out.push({ item: "tonic", kind: "shake_on_man", man });
+        } else if (man !== null && mem.on.has(id) && (worked || bottleCame)) {
+          out.push({ item: "tonic", kind: "shake_on_man", man });
+          mem.tonicShook.set(id, { ...mem.tonicShook.get(id), [man]: [here[0], here[1], here[2]] });
+        }
         break;
       default:
         break;
@@ -1076,7 +1152,9 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     if (orders && typeof thing.data?.bought === "string") {
       for (let n = before; n < out.length; n++) orders.set(out[n]!, thing.data.bought);
     }
-    mem.at.set(id, man ?? (cameTo !== null && stillAt(world, cameTo, here) ? cameTo : null));
+    // An opened tonic at rest that he came to has not come to him yet (B13096): the coming waits.
+    const waits = thing.kind === "tonic" && mem.on.has(id) && came && !stays && out.length === before;
+    mem.at.set(id, (waits ? null : man) ?? (cameTo !== null && stillAt(world, cameTo, here) ? cameTo : null));
   }
   // The boombox's keys under a fingertip (kit/13-SHOP.md, section 5: "Press play, stop, eject").
   const pressed = keysPressed(world, mem.keyOn);
