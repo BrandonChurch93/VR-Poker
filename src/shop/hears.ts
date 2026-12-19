@@ -1368,7 +1368,8 @@ export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | 
     // of it. The landing that brought the hand there is that hold: no pat is said of it.
     const curl = inputs?.hands?.[side]?.curl;
     const closed = st !== undefined && st.holds === null && !threw && (Number(inputs?.hands?.[side]?.pinch) >= handsTuning.grabPinch || (Array.isArray(curl) && (Number(curl[2]) + Number(curl[3]) + Number(curl[4])) / 3 >= handsTuning.grabFist));
-    if (closed && !mem.fistWas[side] && isPlace(real)) {
+    // A closed return is not a new squeeze. Still remember the raw fist below until it opens.
+    if (closed && !mem.fistWas[side] && st?.tracked && !more?.awaitingOpen && isPlace(real)) {
       const own = ownThingAt(world, real, HAND_LENGTH_M);
       // ONE CLOSING IS ONE HOLD: the glass he drinks from is at his mouth, a hand's length from his toothpick or
       // his cigar. A closing that is the glass's (`closedOnCarriedGlass`) is no hold of his own thing, and the
