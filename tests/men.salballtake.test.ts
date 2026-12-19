@@ -38,6 +38,8 @@ import { scriptedHands } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
 import { BAR_MM, seatThree } from "../src/scenes/men/nightwrists.tool";
 import { TAKE_ACTION } from "../src/scenes/sal/built/fine";
+import { spotOf } from "../src/scenes/table/cards";
+import { dartsHeldOf } from "../src/shop/stuck";
 import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
 import { SERVE_HAND_COMES_TICKS } from "../src/shop/buying";
 import { secondsToTicks } from "../src/shop/catalog";
@@ -149,6 +151,17 @@ const play = (kind: "ball" | "dart", plan: Plan, seated: Seated | null) => {
   const catches = new Set<number>();
   const event = kind === "ball" ? "use.ball.hit.sal" : "use.darts.hit.sal";
   let queuedDart = false, catchDuringPayment = false;
+  // B12317. What the thrown thing comes to at him: his cards as the hit finds them (the men's state and the table's
+  // spots), the sounds of it at him (a catch in his palm, a bounce off him), the ticks the shop has the dart held by
+  // him, and how near his left hold comes to the place the shop draws the held dart at (src/shop/stuck.ts,
+  // placeDartsHeldInList: its row's `from`). His cards on every tick, for the night with nothing thrown to be held to.
+  let cardsAtHit = "", fanAtHit = -1, heldTicks = 0, nearL = Infinity, soundsRead = 0;
+  const palms: number[] = [], bounces: number[] = [], cardRows: string[] = [];
+  // B12327. The take's end: his action as the hit finds it, the hand his catch is played with, how near his right
+  // hold comes to the held dart and on how many of the held ticks it is at it (HAND_AT_DART_MM).
+  let actAtHit = "", nearR = Infinity, atR = 0;
+  const sides = new Set<string>();
+  const hold = new THREE.Vector3();
   const queueRows: { tick: number; since: number; queue: string }[] = [];
   const was = { L: new THREE.Vector3(), R: new THREE.Vector3() };
   const p = new THREE.Vector3();
@@ -178,8 +191,21 @@ const play = (kind: "ball" | "dart", plan: Plan, seated: Seated | null) => {
     }
     for (const e of world.game.happenings) if (e.kind === "thing_done" && e.name === event) heard.push(e.tick);
     const s = world.men.Sal;
+    const spots = (spot: string): number => world.things.list.filter((c) => c && c.kind === "card" && c.data.seat === "Sal" && spotOf(c) === spot).length;
+    const cardsNow = `${String(s.cards)}, fan ${spots("fan")}, row ${spots("row")}`;
+    if (cardRows.length === 0 || cardRows[cardRows.length - 1]!.split(": ")[1] !== cardsNow) cardRows.push(`${tick}: ${cardsNow}`);
+    if (hits.length > 0 && fanAtHit < 0) [cardsAtHit, fanAtHit, actAtHit] = [String(s.cards), spots("fan"), s.action];
+    for (; soundsRead < world.sound.events.length; soundsRead++) {
+      const ev = world.sound.events[soundsRead] as unknown as { id: string; action: string; source?: unknown };
+      if (ev.action !== "play" || String(ev.source) !== "Sal") continue;
+      if (ev.id === "catch.palm") palms.push(tick);
+      if (ev.id === "darts.bounce") bounces.push(tick);
+    }
+    const heldRow = id === null ? undefined : dartsHeldOf(world).find((d) => d.id === id && d.man === "Sal");
+    if (heldRow) heldTicks += 1;
     if (s.catchMotion && s.catchMotion.id === id) {
       catches.add(s.catchMotion.since);
+      sides.add(s.catchMotion.side);
       if (s.action === TAKE_ACTION && s.catchMotion.side === "L" && !s.catchMotion.release) catchDuringPayment = true;
     }
     if (s.queue.some(q => q.action === "answer" && q.args[0] === "use.darts.hit.sal")) queuedDart = true;
@@ -194,6 +220,14 @@ const play = (kind: "ball" | "dart", plan: Plan, seated: Seated | null) => {
       const sal = seated.men.Sal;
       sal.drawAt(world, world.tick);
       sal.root.updateMatrixWorld(true);
+      if (heldRow) {
+        sal.root.getObjectByName("sal_hold_L")!.getWorldPosition(hold);
+        nearL = Math.min(nearL, Math.hypot(hold.x - heldRow.from[0]!, hold.y - heldRow.from[1]!, hold.z - heldRow.from[2]!) * 1000);
+        sal.root.getObjectByName("sal_hold_R")!.getWorldPosition(hold);
+        const toR = Math.hypot(hold.x - heldRow.from[0]!, hold.y - heldRow.from[1]!, hold.z - heldRow.from[2]!) * 1000;
+        nearR = Math.min(nearR, toR);
+        if (toR <= HAND_AT_DART_MM) atR += 1;
+      }
       for (const side of ["L", "R"] as const) {
         seated.bones.Sal[side].getWorldPosition(p);
         if (i > 0) {
@@ -205,9 +239,11 @@ const play = (kind: "ball" | "dart", plan: Plan, seated: Seated | null) => {
       }
     }
   }
-  return { night, world, track, event, asleepAt, tossAsked, hits, prices, heard, acts, takeTicks, catches, catchDuringPayment, queuedDart, queueRows, most };
+  return { night, world, track, event, asleepAt, tossAsked, hits, prices, heard, acts, takeTicks, catches, catchDuringPayment, queuedDart, queueRows, most, cardsAtHit, fanAtHit, heldTicks, nearL, palms, bounces, cardRows, actAtHit, nearR, atR, sides: [...sides] };
 };
 type Night = ReturnType<typeof play>;
+/** A hand at the dart: his hold within this of the place the shop draws the held dart at (tests/shop.dartserve.test.ts, the same bar). */
+const HAND_AT_DART_MM = 150;
 type Track = ReturnType<typeof timeline>;
 
 /** A line as the timeline wrote it, "Sal G3.01@736:961": its row, its first tick and its last. */
@@ -251,8 +287,9 @@ const read = (run: Night, control: Night) => {
 
 /** The bars of the file as it stood on the take, the money, the one answer, the ante and the wrists: held by
  * both fixtures, word for word. `takesMeant`: the takes of the night (one for each order or fine, none for the
- * thing thrown). */
-const holdTheTake = (kind: "ball" | "dart", run: Night, control: Night, takesMeant: number) => {
+ * thing thrown). `fan`: his fan is in his left when the thing reaches him (B12317: a dart then bounces off him;
+ * with no fan his left catches it). */
+const holdTheTake = (kind: "ball" | "dart", run: Night, control: Night, takesMeant: number, fan: boolean) => {
   const still = control.track, thrown = run.track;
   const { night, event, hits, prices, acts, catches, catchDuringPayment, queuedDart, most } = run;
   const { takes, stillTakes, take, price, after, next, antes, taken, owed, queuedAt, queued } = read(run, control);
@@ -286,6 +323,12 @@ const holdTheTake = (kind: "ball" | "dart", run: Night, control: Night, takesMea
   expect(night.set.shop.dispatchedEvents().filter(row => row.event === event)).toHaveLength(1);
   expect(run.heard, "the game says the hit once").toHaveLength(1);
   const replies = acts.filter(a => a.action === "answer" && a.args === JSON.stringify([event]));
+  // HIS CARDS (B12317). The thrown thing takes none from him and gives him none: they go through the same states, in
+  // the same order, as with nothing thrown (the ticks after the hit may be later by his one reply, as his serve is).
+  console.log(`MEASURED his cards, thrown: ${run.cardRows.join(" | ")}\nMEASURED his cards, nothing thrown: ${control.cardRows.join(" | ")}`);
+  const cardsTo = (rows: string[], tick: number): string[] => rows.filter((r) => Number(r.split(": ")[0]) <= tick);
+  expect(cardsTo(run.cardRows, hits[0]!), "his cards to the hit, tick for tick").toEqual(cardsTo(control.cardRows, hits[0]!));
+  expect(run.cardRows.map((r) => r.split(": ")[1]), "his cards' states in order").toEqual(control.cardRows.map((r) => r.split(": ")[1]));
   if (kind === "ball") {
     expect(replies).toHaveLength(1);
     expect(queued).toBe(JSON.stringify([["answer", event]]));
@@ -294,8 +337,27 @@ const holdTheTake = (kind: "ball" | "dart", run: Night, control: Night, takesMea
     expect(after).toBe(replies[0]);
     expect(after.since).toBe(take.until);
   } else {
-    expect(catchDuringPayment).toBe(true);
-    expect(catches.size).toBe(1);
+    // B12317 (the lead, Dec 19, 2026: "yes to bounce during payment with the fan held. Do not preserve a floating
+    // dart. The no-fan free left catch is mandatory"). His right takes the money; his left is free only with no
+    // fan in it. MEASURED before, true base, the hand played: catch motion L from 1983, the dart held 60 ticks and
+    // sal_hold_L 290 mm from it on every one, never moving (logs salball.T0b, salball.T1b).
+    console.log(`MEASURED the dart at him: his cards "${run.cardsAtHit}", ${run.fanAtHit} in his fan (meant: ${fan ? "a fan held" : "no fan"}); catch.palm on ${run.palms.join(", ") || "none"}; darts.bounce on ${run.bounces.join(", ") || "none"}; held ${run.heldTicks} ticks; sal_hold_L nearest the held dart ${Number.isFinite(run.nearL) ? run.nearL.toFixed(1) : "-"} mm; catch motions ${catches.size}`);
+    expect(hits, "the dart hits him once").toHaveLength(1);
+    expect(run.fanAtHit > 0 && run.cardsAtHit === "held", "the circumstances: his fan in his left when the dart reaches him").toBe(fan);
+    if (fan) {
+      expect(run.bounces, "it bounces off him, once, on the tick of the hit").toEqual([hits[0]]);
+      expect(run.palms, "no catch is heard").toEqual([]);
+      expect(run.heldTicks, "the shop never has it held by him").toBe(0);
+      expect(catches.size, "no catch motion").toBe(0);
+      expect(catchDuringPayment).toBe(false);
+    } else {
+      expect(run.palms, "the catch is heard once, the tick after the hit").toEqual([hits[0]! + 1]);
+      expect(run.bounces, "no bounce is heard").toEqual([]);
+      expect(catchDuringPayment).toBe(true);
+      expect(catches.size).toBe(1);
+      expect(run.heldTicks, "the shop has it held by him").toBeGreaterThan(0);
+      expect(run.nearL, "his left hand comes to the dart (mm)").toBeLessThanOrEqual(HAND_AT_DART_MM);
+    }
     expect(queuedDart).toBe(false);
     expect(replies).toEqual([]);
   }
@@ -354,7 +416,8 @@ describe("an object thrown at Sal while he takes a price, no serve of the shop's
     off();
     seated.leave();
     console.log(`MEASURED set-up, the ${kind}, a hand played: the scout's thing on its way ${way} ticks (asked ${scout.tossAsked}, hit ${scout.hits[0]}); the first thing lies still on ${lies.asleepAt}, so the lighter is pressed on step ${second}; his take of its price with nothing thrown ${begun!.since} to ${begun!.until}; so the toss is asked on ${begun!.since + LEAD - way}`);
-    holdTheTake(kind, run, control, 2);
+    // A hand is played: his fan is in his left when the thing reaches him (asserted in holdTheTake).
+    holdTheTake(kind, run, control, 2, true);
     const still = control.track, thrown = run.track;
     const { after, next } = read(run, control);
     void next;
@@ -399,6 +462,81 @@ describe("an object thrown at Sal while he takes a price, no serve of the shop's
   });
 });
 
+// B12327 (the lead, Dec 19, 2026: "Keep actual hand occupancy at impact as the rule. A believable bounce on that
+// last occupied tick is allowed, including if his hand frees a tick later. Assert adjacent free-hand catches").
+// The night of the fixture above (a hand played: his fan in his left; no reach of the shop's follows his take
+// here, MEASURED below), the dart thrown to reach him on the last tick of that take and on the two ticks after it.
+// On the last tick his right is on the money and his left has the fan: it bounces off him. On the next his right
+// is free: he catches it with that hand and the hand comes to it. The ticks are his take's own (its `until`), none
+// written here. This file counts a step by the tick it began on (world.tick less one), so the last step that
+// leaves him in his take is `until` less two and the first that leaves him out of it `until` less one (MEASURED,
+// logs te0b.299, te1.299: the hit "on 2051" of a take "1752 to 2052" finds him idle); which it is is held below
+// by his action as the hit finds it, not by the count.
+describe("a dart at Sal on the last tick of his take and on the first ticks after it, a hand played", () => {
+  const ENDS = [
+    { past: -2, name: "the take's last tick", inTake: true },
+    { past: -1, name: "the first tick after the take", inTake: false },
+    { past: 0, name: "the second tick after the take", inTake: false },
+  ];
+  const TICKS = 2400;
+  // The scouts and the night with nothing thrown, played once for the three rows (as in the fixture above).
+  let setUp: { way: number; second: number; control: Night; begun: Night["acts"][number]; end: number } | null = null;
+  const setUpOnce = async (): Promise<NonNullable<typeof setUp>> => {
+    if (setUp) return setUp;
+    await readTheList();
+    const scout = play("dart", { lighter: null, poker: false, toss: (a) => a + WAIT, ticks: 1300 }, null);
+    expect(scout.hits.length, "the scout's hits on Sal").toBeGreaterThan(0);
+    const way = scout.hits[0]! - scout.tossAsked;
+    const lies = play("dart", { lighter: null, poker: true, toss: null, ticks: 1700 }, null);
+    expect(lies.asleepAt, "the first thing lies still in the hand played").toBeGreaterThan(0);
+    const second = lies.asleepAt + SECOND_AFTER;
+    const control = play("dart", { lighter: second, poker: true, toss: null, ticks: TICKS }, null);
+    const begun = control.acts.filter((a) => a.action === TAKE_ACTION)[1];
+    expect(begun, "his take of the lighter's price, nothing thrown").toBeDefined();
+    const end = begun!.until!;
+    expect(end, "the end of that take").toBeGreaterThan(begun!.since);
+    return (setUp = { way, second, control, begun: begun!, end });
+  };
+  const takesOf = (n: Night): string[] => n.acts.filter((a) => a.action === TAKE_ACTION).map((a) => `${a.since}:${a.until}`);
+  it.each(ENDS)("seed 1987, $name: a bounce off him while his right is on the money, his right hand's catch once it is not", async (row) => {
+    const { way, second, control, begun, end } = await setUpOnce();
+    {
+      const seated = await seatThree("rough");
+      const off = registerSalHandSteps(seated.men.Sal as never, config);
+      const run = play("dart", { lighter: second, poker: true, toss: () => end + row.past - way, ticks: TICKS }, seated);
+      off();
+      seated.leave();
+      const hit = run.hits[0]!;
+      const serves = run.acts.filter((a) => a.action === "serve").map((a) => a.since);
+      // A serve of his over before the hit, or begun after the ticks a caught dart is held (60, from the tick after the hit).
+      const clear = run.acts.filter((a) => a.action === "serve").every((a) => (a.until !== null && a.until <= hit) || a.since > hit + 61);
+      console.log(`MEASURED ${row.name}: his take ${begun!.since} to ${end}; hit on ${run.hits.join(", ")}; his action "${run.actAtHit}", his cards "${run.cardsAtHit}", ${run.fanAtHit} in his fan; catch.palm on ${run.palms.join(", ") || "none"}; darts.bounce on ${run.bounces.join(", ") || "none"}; catch motions ${run.catches.size} (${run.sides.join(", ") || "no hand"}); held ${run.heldTicks} ticks; sal_hold_R nearest the held dart ${Number.isFinite(run.nearR) ? run.nearR.toFixed(1) : "none"} mm, within ${HAND_AT_DART_MM} mm on ${run.atR} of them; his serve from ${serves.join(", ") || "none in these ticks"}; wrists' longest steps, mm: ${Object.entries(run.most).map(([k, m]) => `${k} ${m.mm.toFixed(1)} (${m.at})`).join("; ")}`);
+      // The circumstances.
+      expect(run.hits, `${row.name}: one hit, on that tick`).toEqual([end + row.past]);
+      expect(run.fanAtHit > 0 && run.cardsAtHit === "held", `${row.name}: his fan in his left`).toBe(true);
+      expect(run.actAtHit === TAKE_ACTION, `${row.name}: his right on the money as the dart reaches him`).toBe(row.inTake);
+      expect(clear, `${row.name}: no serve of his within the ticks of a catch`).toBe(true);
+      // The take, the money and his cards: as with nothing thrown.
+      expect(takesOf(run), `${row.name}: his takes`).toEqual(takesOf(control));
+      expect(run.prices, `${row.name}: the money`).toEqual(control.prices);
+      expect(run.cardRows.filter((x) => Number(x.split(": ")[0]) <= hit), `${row.name}: his cards to the hit`).toEqual(control.cardRows.filter((x) => Number(x.split(": ")[0]) <= hit));
+      if (row.inTake) {
+        expect(run.bounces, `${row.name}: it bounces off him, once, on the tick of the hit`).toEqual([hit]);
+        expect(run.palms, `${row.name}: no catch is heard`).toEqual([]);
+        expect(run.heldTicks, `${row.name}: the shop never has it held by him`).toBe(0);
+        expect(run.catches.size, `${row.name}: no catch is played`).toBe(0);
+      } else {
+        expect(run.palms, `${row.name}: the catch is heard once, the tick after the hit`).toEqual([hit + 1]);
+        expect(run.bounces, `${row.name}: no bounce is heard`).toEqual([]);
+        expect(run.catches.size, `${row.name}: one catch is played`).toBe(1);
+        expect(run.sides, `${row.name}: with his right hand`).toEqual(["R"]);
+        expect(run.heldTicks, `${row.name}: the shop has it held by him`).toBeGreaterThan(0);
+        expect(run.nearR, `${row.name}: his right hand comes to the dart (mm)`).toBeLessThanOrEqual(HAND_AT_DART_MM);
+      }
+    }
+  }, 600_000);
+});
+
 describe("an object thrown at Sal while he takes the price of a second order, its serve to come", () => {
   // What is held:
   //   - every bar of the take, the money, the one answer, the ante and the wrists, as in the first fixture;
@@ -434,7 +572,8 @@ describe("an object thrown at Sal while he takes the price of a second order, it
     off();
     seated.leave();
     console.log(`MEASURED set-up, the ${kind}: the scout's hit on ${scout.hits[0]}, so the lighter is pressed on step ${second}`);
-    holdTheTake(kind, run, control, 2);
+    // No hand is played: he holds no cards, his left is free when the thing reaches him (asserted in holdTheTake).
+    holdTheTake(kind, run, control, 2, false);
     const still = control.track, thrown = run.track;
     const { take, after, next } = read(run, control);
     // THE ANSWER IS WHOLE. (holdTheTake: it begins on the take's last tick.)

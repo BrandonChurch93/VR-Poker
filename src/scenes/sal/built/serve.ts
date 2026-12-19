@@ -20,6 +20,7 @@ import { BOUGHT, kindOf, type Kind } from "../../table/kinds";
 import { TABLE } from "../../table/layout";
 import { orderChoice, servePalm, servePoseAt, serveStart, serveWayOf, type ServeWay } from "../../table/bought";
 import { landingQ } from "../../table/landing";
+import { SERVE_PUSH_TICKS, SERVE_RETURN_TICKS, serveAfterOf } from "../../../shop/serveafter";
 import type { Body } from "../../../faces/body";
 
 export type ServeSide = "L" | "R";
@@ -223,9 +224,8 @@ const SAL_GLASS_TOP_Y = 0.835;
 const SAL_GLASS_CLEAR_R = 0.088;
 
 const clamp = (v: number, lo: number, hi: number): number => (v < lo ? lo : v > hi ? hi : v);
-/** Ticks of the short push after the thing is down, and of the hand's and the lean's way home after it. */
-export const SERVE_PUSH_TICKS = 8;
-export const SERVE_RETURN_TICKS = 68;
+// The push's and the way home's ticks and `serveAfterOf` are the shop's too (B12327): one place, src/shop/serveafter.ts.
+export { SERVE_PUSH_TICKS, SERVE_RETURN_TICKS, serveAfterOf };
 /** Degrees of lean the reach under the table ends on: the carry and the one tick before the thing is made start from it (B3114). */
 const REACH_END_LEAN_DEG = 6;
 /** Ticks the lean takes to come in from the start of his "serve" and to go out under an action that cuts it (B3114). */
@@ -299,7 +299,8 @@ const keptWayOf = (things: readonly Thing[], t: Thing): ServeWay | null => {
   return serveWayOf(things, { ...t, heldBy: null, data: { ...t.data, path: true } } as Thing);
 };
 
-/**
+/*
+ * `serveAfterOf` (src/shop/serveafter.ts, word for word; given out again above), as it was written here.
  * B3114: the serve the shop has ended while Sal's hand and trunk are still on their way home. The shop clears
  * `world.shop.serve` on the tick the thing comes to rest (the way's `restTick`); the plan below brings his hand
  * and his lean home over SERVE_PUSH_TICKS + SERVE_RETURN_TICKS after `downTick`, which is later (MEASURED,
@@ -308,24 +309,6 @@ const keptWayOf = (things: readonly Thing[], t: Thing): ServeWay | null => {
  * stays a function of the world and the tick alone. Null where no bought thing came down over the felt within
  * that many ticks before `tick`.
  */
-export const serveAfterOf = (things: readonly Thing[] | undefined, tick: number): ShopServe | null => {
-  if (!things || !Number.isFinite(tick)) return null;
-  let best: Thing | null = null;
-  let bestDown = -Infinity;
-  for (const t of things) {
-    if (!t || typeof t.data?.bought !== "string") continue;
-    const t0 = Number(t.data.pathT0);
-    const fly = Number(t.data.pathFly);
-    if (!Number.isFinite(t0) || !Number.isFinite(fly) || fly <= 0) continue;
-    const down = t0 + fly;
-    if (tick > down && tick < down + SERVE_PUSH_TICKS + SERVE_RETURN_TICKS && down > bestDown) {
-      best = t;
-      bestDown = down;
-    }
-  }
-  if (!best) return null;
-  return { uid: String(best.data.bought), item: typeof best.data.item === "string" ? best.data.item : "", phase: "sliding", since: Number(best.data.pathT0) };
-};
 
 /**
  * Which hand serves this order (B368 #2): left hand (`"L"`) for landings at `rest.x >= 0`,

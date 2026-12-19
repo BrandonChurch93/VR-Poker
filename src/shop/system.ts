@@ -20,6 +20,7 @@ import {
   itemsInCategory,
   SHOP_CATEGORIES,
   SHOP_ITEM_BY_ID,
+  secondsToTicks,
   type RaisedShopEvent,
   type ShopCategory,
   type ShopItemId,
@@ -46,7 +47,9 @@ import { crackerJolt, placeOfThing, rocketJolt } from "./jolt";
 import { cigarStep, newCigarMemory } from "./cigar";
 import { askCatch, CATCH, newStickMemory, STICK, sticksStep } from "./stuck";
 import { coinsStep, newCoinMemory, writeCoins } from "./coins";
-import { gestureFree } from "../scenes/men/gesture";
+import { gestureFree, handFree } from "../scenes/men/gesture";
+import { serveAfterOf } from "./serveafter";
+import { TAKE_ACTIONS } from "../scenes/table/handsteps";
 import { askBallCatch, ballCatchHand, ballHitAt, ballStep, newBallMemory, type FeltKinds } from "./ballback";
 import { SHOW_PRESS, showFeedOf, shownThings } from "./showrows";
 import { TABLE, insideReach } from "../scenes/table/layout";
@@ -320,6 +323,45 @@ const usableNow = (engine: ShopEngine, item: ShopItemId): boolean =>
   engine.buying.looseItems.some((l) => l.itemId === item && l.confiscatedByVince !== true) ||
   (item === "quarters" && engine.looseQuartersMade > 0) ||
   (item === "bottle_rocket" && engine.rocketLaunchedTonight);
+
+/**
+ * Has the man a hand free to catch a dart on this tick (the lead's B12242; kit/13-SHOP.md, `darts`: "he catches it,
+ * or it bounces off his jacket")? Sal's catching hand is the men's own choice (src/scenes/men/catch.ts): his left
+ * while his right takes money (handsteps.ts, TAKE_ACTIONS), his right at any other time; that hand is free as the
+ * men say (gesture.ts, handFree: no cards held in his left, nothing carried in it). With none free the dart is not
+ * asked of the table: it bounces off him as it does off a man who catches nothing. Vince's catch is as it was.
+ */
+const dartHandFree = (world: Readonly<World>, man: ManName, tick: number, config: ShowcaseConfig, queue: ShopEngine["buying"]["queue"]): boolean => {
+  if (man !== "Sal") return true;
+  const s = world.men.Sal;
+  if (TAKE_ACTIONS.includes(s.action)) return handFree(s, "L");
+  // Past the take the shop's serve has his hands from its reach under the table to the end of the slide (B12260;
+  // MEASURED, night.later 1987: a dart "caught" then is held with no hand within 263.8 mm). It is the state his
+  // body's "serve" is begun from (the puppet; laststep.ts reads the same), so it also covers the ticks before it.
+  // This is read before the serve's own step of the tick: a slide that ends on this tick (src/shop/buying.ts,
+  // slideAcrossSeconds from the tick it began) has let his hand go when the catch begins, on the next. `tick` is
+  // the engine's own (the clock `serve.since` is written in), the one its step of this tick is about to work on
+  // (src/shop/engine.ts, step: the tick before it, plus one).
+  const serve = world.shop.serve;
+  if (serve?.phase === "reaching_under") return false;
+  // The reach that begins on this very tick (the lead's B12317, B). The engine settles a price before the things
+  // thrown are read (settlePendingPayment, above, on this tick: src/shop/buying.ts, settleTakingPayment, beginReach)
+  // and a reach begun there is in its queue at once, while `world.shop.serve` is still what the last tick wrote. So
+  // the queue is read as it stands: the one instant at which his action and the shop's order are both this tick's.
+  // (MEASURED, night.later 1987, true base: his take ends and the reach begins in the step of 2056; a dart that hit
+  // on 2056 was asked of the table and held 60 ticks with no hand within 264 mm of it.)
+  if (queue.some((o) => o.phase === "reaching_under")) return false;
+  if (serve?.phase === "sliding" && tick - serve.since < secondsToTicks(config.shop.slideAcrossSeconds, config)) return false;
+  // Past the slide his hand and his trunk are still out over the felt, on their way home (the lead's B12317). It is
+  // the predicate his body leaves its "serve" by, the puppet's own (src/shop/serveafter.ts, serveAfterOf: the
+  // plan made again from the thing's kept numbers; src/scenes/sal/puppet/system.ts, B3114), on the same clock. No
+  // count of this file's: the hit on the first tick it has him home is caught. (MEASURED, night.later 1987, true
+  // base: the shop's serve ends on 2284, the plan has him home from 2343; a dart that hit on 2284 was held 60 ticks
+  // with sal_hold_R within 150 mm of it on one, after a step of 185 mm on 2344; hits of 2296, 2308, 2319, 2331 the
+  // same with 13, 25, 36 and 44 ticks and steps of 183, 175, 170 and 124 mm.)
+  if (serveAfterOf(world.things.list, tick) !== null) return false;
+  return handFree(s, "R");
+};
 
 /**
  * A use of a thing that can be used now is given to the engine, with the loose one of its kind as the thing held.
@@ -870,7 +912,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           }
           // A dart at a man who catches (Sal, Vince; src/shop/stuck.ts, CATCH): the dart is asked of the table on
           // this tick and the use is given on the next, caught or not, when the table has answered.
-          else if (thrown.act.use.item === "darts" && thrown.act.use.kind === "throw_at_man" && CATCH.men.includes(thrown.man) && usableNow(engine, "darts")) askCatch(stickMemory, thrown.thing, thrown.man);
+          else if (thrown.act.use.item === "darts" && thrown.act.use.kind === "throw_at_man" && CATCH.men.includes(thrown.man) && usableNow(engine, "darts") && dartHandFree(world, thrown.man, engine.tick + 1, engine.config, engine.buying.queue)) askCatch(stickMemory, thrown.thing, thrown.man);
           // The ball within reach of a free hand of Donnie's or Vince's (src/shop/ballback.ts): asked of the table on
           // this tick; the use is given on the next, caught or not, when the table has answered.
           else if (thrown.act.use.item === "ball" && thrown.act.use.kind === "throw_at_man" && usableNow(engine, "ball") && (ballHand = ballCatchHand(world, thrown.man, ballHitAt(world, thrown.thing, thrown.man))) !== null) askBallCatch(ballMemory, thrown.thing, thrown.man, ballHand);

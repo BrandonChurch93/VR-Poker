@@ -21,7 +21,7 @@ import { hasLineFile, sayLine as sayToTalk, sirenStartTick, ticksToFiller } from
 import { laughSpanOf, laughStepOf, laughWaits } from "../../men/laughs";
 import { heldLookPoint } from "../../men/lookbound";
 import { answeringLook, spokenLook, linePointOf, reactionLook } from "../../men/lineacts";
-import { coinStepAt, stepGesture } from "../../men/gesture";
+import { coinStepAt, handFree as spareHandFree, stepGesture } from "../../men/gesture";
 import { alreadyAnswered, directionFor, directsEyes, hasPhysical, notePeanut, notePhysical } from "../../men/physicals";
 import { DODGE_ARG, isRetreat, noteDodge, RETREAT_ACTION, retreatAsked, retreatMayBegin } from "../../men/dodge";
 import { stepCounter } from "../../men/counter";
@@ -1206,8 +1206,10 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       if (r.action === ROLL_BREAK_ACTION && r.args?.[0] === REFUND) continue;
       // A dart already caught by the free arm is not an answer to queue
       // for when he sits down. Keep the look, never replay the catch.
-      if (me === "Sal" && s.action === TAKE_ACTION && r.action === "answer" &&
-          r.args?.[0] === "use.darts.hit.sal" && s.catchMotion?.kind === "dart" && s.catchMotion.side === "L") {
+      // Nor is a dart his free arm could not catch (his cards in it): it
+      // bounced off him (src/shop/system.ts, B12242). No catch to play.
+      if (me === "Sal" && s.action === TAKE_ACTION && r.action === "answer" && r.args?.[0] === "use.darts.hit.sal" &&
+          ((s.catchMotion?.kind === "dart" && s.catchMotion.side === "L") || !spareHandFree(s, "L"))) {
         if (r.look !== undefined) lookTo = r.look;
         continue;
       }
