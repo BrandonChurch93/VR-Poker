@@ -990,6 +990,15 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       offsets = offsetsOf(st.curl);
       kept = keepOut(toward, offsets, layout.feltY, layout.tableRadius, solids, rail);
     }
+    // A single card off the felt: the thumb opens to pass under its edge before closing.
+    // Reserve clearance for the seated thumb by the tick before the final pinch.
+    if (heldShape?.kind === "card" && m.twoStage && st.gripBlend < 1 && isBodied(input)) {
+      const closed = offsetsOf(gripOf(side, heldShape).curl);
+      const up = keepOut(toward, closed, layout.feltY, layout.tableRadius, solids, rail).p[1];
+      const left = Math.max(0, blendTicks - (tick + 1 - m.grabbedAt) - 1);
+      const y = Math.min(m.real.p[1] + liftWas + CLOSE_RISE_M, up - left * CLOSE_RISE_M);
+      if (y > kept.p[1]) kept = keepOut([kept.p[0], y, kept.p[2]], offsets, layout.feltY, layout.tableRadius, solids, rail);
+    }
     // The empty hand still has collision lag after opening on a glass.
     // If it actually sweeps the felt, give the sweep its measured travel,
     // not the old lag on top. A still source just catches up without pushing.
