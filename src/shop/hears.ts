@@ -484,6 +484,8 @@ export interface WorkMemory {
   speedWas: Record<HandSide, number>;
   /** The man a slow hand has landed on and not yet come to rest on: the act is named where it rests. */
   slowOn: Record<HandSide, ManName | null>;
+  /** First open wrist after a break; resting there is not an approach. */
+  resumedAt: Record<HandSide, "waiting" | Vec3 | null>;
   /** What each hand held on the last tick, and the tick each man's thing was last heard taken hold of, by thing id. */
   heldWas: Record<HandSide, string | null>;
   grabbedAt: Map<string, number>;
@@ -520,6 +522,7 @@ export const newWorkMemory = (): WorkMemory => ({
   touchEndedAt: { left: -1e9, right: -1e9 },
   speedWas: { left: 0, right: 0 },
   slowOn: { left: null, right: null },
+  resumedAt: { left: null, right: null },
   heldWas: { left: null, right: null },
   grabbedAt: new Map(),
   fistWas: { left: false, right: false },
@@ -1317,11 +1320,21 @@ export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | 
     const speed = isPlace(v) ? Math.hypot(v[0], v[1], v[2]) : 0;
     const fast = Math.max(speed, mem.speedWas[side]);
     mem.speedWas[side] = speed;
+    // Neither a lost wrist nor its still-closed return is a new landing on a man.
+    const unavailable = st?.tracked === false || more?.awaitingOpen === true;
+    if (unavailable) {
+      mem.slowOn[side] = null;
+      mem.resumedAt[side] = "waiting";
+    } else if (isPlace(real)) {
+      const at = mem.resumedAt[side];
+      if (at === "waiting") mem.resumedAt[side] = [...real];
+      else if (at && dist(at, real) > HELD_AT_AXIS.nearAxisM) mem.resumedAt[side] = null;
+    }
     let man: ManName | null = null;
     const threw = more !== undefined && Number.isInteger(more.letGoAt) && more.letGoAt >= 0 && tick - more.letGoAt < FOLLOW_THROUGH_SECONDS * tickHz;
     // (a hand at the glass he drinks from is on his head only inside the head itself: `atCarriedGlass`, below)
-    const atGlass = st && more && st.holds === null && !threw && isPlace(real) ? atCarriedGlass(world, real, tick) : null;
-    if (st && more && st.holds === null && !threw && isPlace(real)) {
+    const atGlass = st && more && !unavailable && st.holds === null && !threw && isPlace(real) ? atCarriedGlass(world, real, tick) : null;
+    if (st && more && !unavailable && st.holds === null && !threw && isPlace(real)) {
       // On his head by the shop's own measure, held back or not: the real wrist inside the ellipsoid of his head as
       // drawn, grown by HEAD_MARGIN_M. A man whose head is not given as drawn has none by this measure.
       let least = 1;
@@ -1352,6 +1365,9 @@ export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | 
     const kept = mem.touchKept[side];
     if (!st || st.holds !== null || !isPlace(real)) kept.clear();
     else if (kept.size) withdraw(kept, real);
+    // The head may first be reported after a release's follow-through. Count that contact as
+    // already held while the recovered wrist stays inside its usual jitter band.
+    if (man !== null && mem.resumedAt[side] && isPlace(real)) remember(kept, man, real);
     if (man !== null && isPlace(real) && speed <= REST_HAND_MPS && (kept.has(man) || mem.touching[side] === man)) {
       remember(kept, man, real);
     }
