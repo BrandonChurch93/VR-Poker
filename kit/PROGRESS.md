@@ -59,6 +59,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 843, Dec 18, 2026, 8:39 PM MT (stamp 8:39:40.433). Decision needed: None. Attached VR Poker - Working Look 2439 - Help during Sal’s draw instructions, 2440 - Trading the four of hearts, 2441 - Replacement without a hand name and 2442 - Ten high with all five in hand (821x780 JPG). MEASURED on grabT/out/work/lead/Status843 copies: SHA256 24c07122, 1044be68, 6bae7e0b and 6b78b85e. Private desktop 7befed13, not public or physical headset. STATED discard 6763, replacement 7537 to 7559, all five lifted again 8061 to 8079 without a payment. Also attached VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4, earlier preview, Status772/latest, SHA256 6a5c812f. Play it: https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg (T7).
+
 - Status 842, Dec 18, 2026, 8:29 PM MT (stamp 8:29:23.126). Decision needed: None. Attached VR Poker - Working Look 2435 - Seven high in a narrow window and 2436 - Hand name missing after the draw (821x780 JPG), 2437 - Holding Leave on the watch and 2438 - Next visit in stereo (896x504 JPG). MEASURED on grabT/out/work/lead/Status842 copies: SHA256 804b74a1, 30446e2e, dceb8596, 5dcd7838. Private desktop and separate earlier headset emulator, neither on 7befed13 nor public or physical-headset evidence. Also attached VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4, earlier preview, Status772/latest, SHA256 6a5c812f. Play it: https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg (T7, unchanged).
 
 - Status 841, Dec 18, 2026, 8:19 PM MT (stamp 8:19:03.163). Decision needed: None. Attached VR Poker - Working Look 2431 - Lighter order in stereo and 2432 - Pulling one card in stereo (896x504 JPG), 2433 - Resetting the seat at the draw and 2434 - Ten high after the trade (1024x576 JPG). MEASURED on the grabT/out/work/lead/Status841 copies: SHA256 14c06fbe, c34f8a9b, d1465060, 1804fe7d. Private emulator and separate desktop trial, not headset or public pictures. Also attached VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4, earlier preview, Status772/latest, SHA256 6a5c812f. Play it: https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg (T7 unchanged).
@@ -1160,13 +1162,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 18, 2026, 8:30 PM MT
+- Tick: Dec 18, 2026, 8:43 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 296 h 01 min (open); phase 4 296 h 01 min (open); phase 5 296 h 01 min (open); phase 6 71 h 16 min (open); phase 7 71 h 16 min (open).
-- Last status: Dec 18, 2026, 8:29 PM MT, 1 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 296 h 14 min (open); phase 4 296 h 14 min (open); phase 5 296 h 14 min (open); phase 6 71 h 30 min (open); phase 7 71 h 30 min (open).
+- Last status: Dec 18, 2026, 8:39 PM MT, 4 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -4625,6 +4627,19 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B12162. Three-giver test SHA256 11632971d5381d9ca4f4b979afb51acf728cee9e84701ba697fb462d11ec2037 applies to current 9ee01888. Keep the two-giver negative and first try's two failures separate. Check Sal's stack through landing, with and without his giver, rather than silently reading raw movement. No runtime change here.
 - B12163. Check the return from lost tracking with a draw or wager after the interruption and an original and a replacement held apart. Keep controller input distinct from internal event tests. Clippers: STATED Sal left, Vince left and Donnie right played; Sal right still skin, mesh check open.
 - B12164. Request one service implementation for bottle and flare with durable grip tests for each and negative control. Keep B12158 late empty exit open independently. MEASURED B12157/last-tens.log 6 last-ten tests and one reserve price test passed before the outer 230 s timeout; not an aggregate pass. Run the wager alone and the as-yet unrun returned keys.
+- B12165. MEASURED receiptT/out/work/lead/B12157/recovery.log, wager-isolated.log and returned-keys.log. Both exits 0 after the earlier grouped timeout: the exact ten for a mouse ante from both felt and rail after winning reserve cash (2/2, 49.29 s), returned keys (4/4, 3.14 s). Preserve the timeout on the group, not on these individual tests.
+- B12166. Rebuilt the private 7befed13 play folder in receiptT/out/work/lead/B12165/files without overwriting T7. MEASURED delta SHA256 302cdf63a5235420acdce73568b14a5df1d16a6af02a7ed9f5b51948a0b2660b, play manifest 87669749d1adfa2d4c5bca4f725baf1d89cb9fa5506dad0942be5fe445f6511d. Hash check covers all 125 regular files, 146605216 bytes; 80 identical, 45 replaced or new, 41 T7 paths absent. No release implied.
+- B12167. MEASURED desktop.log b2922bfb names 7befed13 at start and finish, desktop.json 2f733bcc, four matching hashes, no page errors or missing requests recorded. Lobby then seated at 0, watch true at 13, Help true at 128, 960x540. Opened the whole images. STATED by seat_input_tester: browser click, W and H on the running clock. Desktop, not a full hand or headset.
+- B12168. MEASURED pk97, 125 distinct G/H direct event nights reach a later deal; 98 include matched speech, 27 action only. Seven rows report a cut somewhere, not in the matched lines. Only 113 show a later hand end by that first deal. The 7 double-event tests also passed with the once rule switched off, so delay beyond lockout and prove it bites. Direct events do not establish that every contact is reachable. Preserve siren pins; a partial run does not count.
+- B12169. Compare K17 SHA256 f3333c05832d0c99, right take and left hold regression b6677906, in isolated stock and trial mirrors of 7befed13. Only change to production in trial: detached sal/built/man.ts da8336fd to 2f64354c. Rechecked the shipped rough Tripo head and body hashes and README table on 7befed13. The old table failure does not warrant a rewrite. Keep both arms' remaining whole-step failures visible.
+
+- B12170. Supplied B12170-wrist-on-receipt.diff to the independent shop reader. STATED 73 shop, 135 gag, 19 refund, 8 reserve, 4 owed, 6 last-ten, 4 fine, 4 returned keys. Price obstruction and the full section 7 requirement are separate.
+- B12171. MEASURED on private 7befed13 and K17: a 238.69 mm first off-step jump of the free hand on stock, regression passes on trial. Both ring logs 3/3 selected. Six 196-tick takes match byte for byte, stock-ring and trial-ring/keys-take.rows.json SHA256 c23f54f8d9c3f35bb70edf0d0d59a2a6d75b228a112fbb7f3cdfd40d1dc8520c. Uninterrupted own place only, t13169 to 13184: peak gap 19.546 mm, flat 3.787, step 43.002. The gather at 13284 is separate (113.842 mm). Do not infer a whole-step pass from this. Check 2 and 19 and preserve seed 3's pre-existing failures; check man.ts overlap before integrating.
+- B12172. Private 7befed13. MEASURED in seat_input_tester logs: 6251 scoped files, shader 2/2, 6/6 short determinism; hand.whole 6/6 in whole.log with two 6840-tick takes SHA256 2489d957d69b29059a4d1ca84bfcdfaadb1b20d9a71ce521574871e66122e395. hands.json 17/17 grips. night1987.json: voluntary exit after 23 hands, 121276 counted card ticks, 645 spoken lines, no repeat, stall or exception. build.json 125 files, 146605216 bytes, largest 8305064. hostcheck.other.json 14/14 on supplied build (cleanBuild false); not the freeze. Parts 1815/1838, not green. STATED recovery by reload on a shortened index and a shortened audio pack.
+- B12173. No shipping change. MEASURED 89/89 hashes in B12173/packet. Matched private comparisons of Sal's bottle and flare on both hands and tiers: 8 failures on baseline versus 8 passes with the grip change, 0 versus 504 of 504 opposing contacts. This first test does not cover the whole empty return.
+- B12174. MEASURED 44/44 proof hashes. Extending the test to the return produces 4 left failures, 4 passes before the lift guard and 8/8 after. Recomputed compare-empty.mjs: 714 samples per tier, 17 products and both hands. The 102 changed samples per tier are left +63 to +68 only. 34 skin steps over 60 mm go to none. B12174 guard src 38e2dbddc91425dae2adb3e1355f522429cdbffa: 2936 visible frames one copy, 72 finger cases; serve steps 2/2, purchase hand and timing group 32/32. BUT serve and head-serve 10/12, both flare elbow rates fail. Keep out of public and joined builds; never include diagnose.diff.
+- B12175. MEASURED visitor.log 3c733cd0, private 7befed13 desktop seed 2: stack.You.14 held 3681 to 3816, 190 dollars and 40 in pot after ante; showdown 8093, next ante 9767 with 130 dollars, Leave on watch 10200, farewell 10869 and fresh night 385 with 200 dollars. One navigation, no page errors. plays.json f847127c, 36 distinct addresses played, all ok. filming.log matches repository FILMING.md SHA256 129862dacd9a66f2b58d47a993b755df3529156908ac4feca88c32c35c2ad368. Separate 40-row stationary rail check 5 to 3 misses; STATED both single loose cards recovered and traded, third in the right-hand case returned free from the floor, later turn still to play. A stationary release is not a toss.
+- B12176. MEASURED identical focused scene.sal.serve.test.ts on stock and grip patch without guard in B12174/angle-{stock,trial}.log. Stock passes both (peak 370.2 film and 391.6 rough, dice); grip alone fails on both at flare L +62, 465.8803996514388 against 400 deg/s, identical to the guard result. New regression, not inherited. Sent to hand_preview_operator for the whole-path check and a remedy with unchanged limits.
 
 ## Calls by the manager
 
@@ -4753,6 +4768,8 @@ none
 none
 
 ## Open items
+
+- Dec 18, 8:43 PM MT. Verify retained XR and browser receipts on 7befed13, review for updating the existing public T7 address. Resolve the missing hand name near the rail separately. Close the tracked-hand and controller releases with a legal next move; finish physical clippers/tonic, fan, sip, payment, keys, obstruction, G/H and section 7. B12173 and B12174 NOT merged; B12176 elbow regression. No new paid call, second address, cosmetics or freeze. Embedded XR denied; physical Quest UNKNOWN.
 
 - Dec 18, 8:31 PM MT. Finish isolated reserve wager and returned keys, B12157 shaders, visitor, determinism and release comparison, narrow hand name at the draw, three-giver payment, both serving hands, keys, fan, clippers, shop obstruction and tracked recovery. Prior overrun and empty return +68 remain open. T7 stays public, XR blocked inside the public frame, physical Quest UNKNOWN. No new paid calls, second address, cosmetics or freeze.
 
@@ -5372,6 +5389,10 @@ none
 
 ## Running jobs
 
+- Dec 18, 8:43 PM MT. B12169 to B12171 free hand and ring ended at 8:34:34 and 8:36:15. B12173 grip and B12174 guard comparisons ended 8:37:34 and 8:39:09. 91192 serve/steps/hand (estimates 90/180/170 s; limits 180/360/340) ended 8:42:26 exits 1/0/0. 78801 clean A/B angle test, 60 s estimate and 120 s limit each, ended 8:43:05 exits 0/1. No lead render; 96 MiB root, 29 MiB shared.
+
+- Dec 18, 8:33 PM MT. 82338 ended 8:31:06, both isolated commands exit 0. B12169 single worker under lead lock, separate stock and trial free-hand test, estimated 55 s per side, bound 110 s per side. Logs in receiptT/out/work/lead/B12169/. No lead rendering. Disk 107 MiB, shared 29 MiB.
+
 - Dec 18, 8:31 PM MT. 79536 and 90397 done. 71108 began 8:25:13, controls passed, last-tens ended 8:29:50 with exit 124; it never launched returned keys. 82338 began 8:30:11, separate wager (125 s estimate, 250 s bound), returned keys (113 s estimate, 226 s bound). Serial lead lock, receiptT/out/work/lead/B12157/recovery.log. Disk 121 MiB, shared 29 MiB. No lead renders.
 
 - Dec 18, 8:20 PM MT. 49704 refund and 12874 compiler retry finished. B12155 command 79536 began 8:18:36 with draw, watch, Help and reserved groups (estimate 90 s, bound 180 s per group). 90397 compiler queued under the same single-worker lock, estimate 106 s, bound 212 s after lock. Disk 135 MiB, shared 29 MiB. No lead renders. Outputs in receiptT/out/work/lead/B12155.
@@ -5945,6 +5966,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 18, 8:43 PM MT. MEASURED ten running. Deadlines PM MT with 20 min reports: seat_input_tester 9:13 visitor, XR and release; hand_preview_operator 10:40 B12176, rail recovery; men_builder 10:10 three-giver payments; whole_game_joiner 10:18 K17 keys; table_builder_twenty 10:22 clippers and tonic; talk_builder 10:18 physical G/H and once beyond lockout; table_builder_twentyone 10:22 fans and sip; shop_wire_builder 10:18 tracking and reunion; wager_browser_tester 9:58 rank-only anchor; shop_builder 9:45 obstruction, refunds and section 7.
 
 - Dec 18, 8:31 PM MT. Nine running and hand_preview_operator resumed for B12164, ten total. Deadlines PM MT, reports every 20 min: seat_input_tester 9:13 release; hand_preview_operator 10:23 bottle and flare; men_builder 10:10 payments; whole_game_joiner 10:18 keys; table_builder_twenty 10:22 clippers and tonic; talk_builder 10:18 physical G/H; table_builder_twentyone 10:22 fans; shop_wire_builder 10:18 tracking; wager_browser_tester 9:58 hand name and wrist; shop_builder 9:45 refunds, price obstruction and section 7.
 
@@ -8372,6 +8395,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 18, after 8:39 PM MT. Status 843 journal and clock from 056edc0250226a023dcd415eb75ad103f71a2834. Private game and the unresolved trial changes stay separate.
+
 - Dec 18, after 8:29 PM MT. Status 842 journal and clock from aebb474d139bd6cf0a2676686eb766daa1196aba. Private gameplay line held separately for its own checks.
 
 - Dec 18, after 8:19 PM MT. Status 841 and clock from cecef6082e20d6193da29c9deb80428dfea36133. Journal only. Game branch remains separate from this push.
@@ -8937,6 +8962,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 18, 2026. Status 843 delivered directly, stamp 8:39:40.433 PM MT, gap 10m17.307s. Next window 8:49:40.433 to 9:09:40.433 PM MT. B12165 to B12176. After compaction rechecked AGENTS, shared rules, addenda 001 to 016 and current kit. MEASURED out copy verify841.yri6VKtL: 14 configured pictures, all 15 hashes, 16 blobs match tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Recounted receipt ledger 8d34d6f9, 842 running totals agree: 501 eleven_v4 for 16909, 341 effects for 8498, 25407/25000, no new charge. Routine notification suppressed; nothing held. Continue gameplay first with Brandon's Tripo models.
 
 - Dec 18, 2026. Status 842 delivered directly, stamp 8:29:23.126 PM MT, gap 10m19.963s. Next window 8:39:23.126 to 8:59:23.126 PM MT. B12156 through B12164. After compaction rechecked the kit, addenda 001 to 016 and shared rules, gameplay first on Brandon's Tripo models, V4 voices only. MEASURED out copy verify841.yri6VKtL: all 14 configured keys, 15 hashes, 16 blobs matching tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Receipt ledger 8d34d6f9: 842 running totals agree, 501 eleven_v4 for 16909, 341 effects for 8498, 25407/25000, no new charge. Routine notification suppressed, nothing held. Continue directly with Brandon.
 
