@@ -1661,3 +1661,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 3:56 PM MT heartbeat (joiner). MEASURED private joint on clean 48a7e2ca41 (mouse 5c43a9e3 = c83ecbf7 + B13377 + B13370 + B13384 + fan picker/second-pull; activity f273ad75; lead tests short-offer a83b05db, cash f584c2f9): tsc 0; hands.mouse-cash 16/16; hands.mouse 24/24; xr-idle-cash 6/6; xr-empty-cash 4/4; engine.mouse-private 1/1; game.short-offer 8/8; hover 3/3.
 - MEASURED red on the joint: hands.mouse-second-pull.test.ts:62 (-0.000271). MEASURED on a8c3ee98: stock hands.mouse-switch-draw.test.ts:121 3 failed / 7 passed (162 s); the same file on c83ecbf7 is queued, UNKNOWN until read.
 - NOT RUN: browser files incl. room.shaders, build, captures. Nothing pushed but notes; no fetch or paid call.
+
+- 4:16 PM MT heartbeat (joiner). MEASURED private joint 5c43a9e3 core run b220: 20 files passed incl. cash 16/16, hands.mouse 24/24, short-offer 8/8, xr and watch files; red: second-pull :62 (-0.000271), keys-stack :160 (6 of 12), keys-early-drag (5 of 5, clearance at tick 3677), keys-repress (3 of 3).
+- MEASURED keys bisect: COMBO 7409e065 passes all three; COMBO + B13348 (a19fdce1) is the first red set; inside B13348 hunk 2 alone and hunk 4 alone each keep it red, both reverted passes 5/5.
+- STATED: lead asked for a private keys/switch composition; variant 17f7ce8d (joint + switchedAway) is queued, result UNKNOWN. Lead extended the limit to 5:20 PM if needed. Nothing pushed but notes.
