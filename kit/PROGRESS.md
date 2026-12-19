@@ -59,6 +59,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 833, Dec 18, 2026, 6:47 PM MT, stamp 6:47:46.149. Decision needed: None. Attached VR Poker - Working Look 2403 - Second deal after Sal wins - 1024x576.jpg, 2404 - Five at the near rail, 2405 - Watch covering the cards, 2406 - Watch beside the cards; VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (earlier). MEASURED grabT/out/work/lead/Status833/receipt.json SHA256 d1ac52a9b4752fe1d90bb3ef4e9c78c27e14fffea1d21cf3258ca5dad0680622, T7 Chromium. Showdown 9690: Sal's nines beat Donnie's fives and the player's ten high for $140. Next hand 12086: five cards, $150 player, $40 pot, $800 round the table. W1 (2406) is a separate private mouse trial, not on the site.
+
 - Status 832, Dec 18, 2026, 6:37 PM MT, stamp 6:37:21.684. Decision needed: None. Attached VR Poker - Working Look 2399 - Five cards in the right hand - 896x504.jpg, 2400 - Releasing both grips, 2401 - The loose fifth card, 2402 - Picking up the same five; VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (earlier). MEASURED grabT/out/work/lead/Status832/trace.log SHA256 c2b1d4b8188abb4a9d245b4649450ed7662fe17d92209bbd9f9f55af69fa70fc, T7 simulated tracked joints. Fan of five at 4880, card.15 separated, both grips open on 5093 within 12.405 mm. Four together and a loose card at 5273, same four right and fifth left at 5531, also 4+1 at the staggered 5661/62. $190 against a $40 pot. Not a physical headset. Public T7 unchanged.
 
 - Status 831, Dec 18, 2026, 6:26 PM MT, stamp 6:26:47.383. Decision needed: None. Attached VR Poker - Working Look 2396 - Reading Help over the cards - 1024x576.jpg, 2397 - Lowering the watch with five in hand, 2398 - Trading the four of hearts; VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (earlier, not this test). MEASURED grabT/out/work/lead/Status831/interference.ndjson f546108b105efccc04285cfb2e9eecd229e15db19caf2b4b38e12a20a08dfacf: at the draw on desktop, the wrist hides the five at 6185. Same five at 6304 after W; card.10 to the left at 6406 and card.33 in its place at 6667, seven high to ten high, $180 left and $80 pot throughout. STATED real browser inputs, live clock. No headset result.
@@ -1140,13 +1142,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 18, 2026, 6:39 PM MT
+- Tick: Dec 18, 2026, 6:52 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 294 h 10 min (open); phase 4 294 h 10 min (open); phase 5 294 h 10 min (open); phase 6 69 h 25 min (open); phase 7 69 h 25 min (open).
-- Last status: Dec 18, 2026, 6:37 PM MT, 2 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 294 h 23 min (open); phase 4 294 h 23 min (open); phase 5 294 h 23 min (open); phase 6 69 h 38 min (open); phase 7 69 h 38 min (open).
+- Last status: Dec 18, 2026, 6:47 PM MT, 5 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -4523,6 +4525,18 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B12086. MEASURED W1 changes the mouse watch with the player's cards facing him in his other hand only. W0-ranked 2 red; W1-ranked 2/2 and W1-watch 36/36, tsc exit 0. Browser check sent. B12073-narrow.tar.gz 59fc65a7d69c3922dae6790695d8b7d14cb7fa373f0e207a48e793ece003878c adapted on A1 in /tmp/vrp-11010.MF8yv/B12086, reverse-check passed. Reproduce the 5093 and 5661/62 gestures with B12086-T7-to-A1.tgz d9fec80b8dade98e4322e5f87d3dc21e2f61a9aa31237de30e0df909458fecbe then B12086-pair-A1.tgz 9dd29948ac0e2d25b7df1d06a0da520ce6a240878934f2faa719f08050791b4e. No widening the intentional discard or changing the face of the four.
 - B12087. Received B2 only for the take-off: B12057.takeoff.follow-from-lift.B2.diff d3d77bb92517a1d54f9b1f6b6b00b6e7ae6f2c4b8cf9c71746963120b0ca4a50. STATED slide 1.2 film and 0.6 rough mm; takeoff-table 12/18 red on both baselines; 11/27 whole-step red include seven take-the-keys rows. Check the first broken keys transition on matched A1, not the artwork. No shipping from a detached scratch.
 
+- B12088. Keep the pair trial narrow. Only the player's own single and nearby remaining fan laid at once on the player's side: no auto-trade, no charge, no change to a throw across the line. MEASURED 86-table.b12073-asone.log 30/30, 143.28 s.
+- B12089. B12077-evidence-3.tgz from shop: test the last-ten guard P1 against an order already accepted, before versus after the hand closes, spare and no spare, interrupted and released. A charge alone is not a delivery.
+- B12090. In receiptT on 8007d0c40 the ordinary shop can take the money immediately, leaving the off-control nothing to contend with. Keep the live nights and add a held, reachable order, using the shop's own hold. MEASURED B12090-held-price.log: 600 reachable ticks in both cases, off a puff at 4 and a sip at 220, on neither, both take at 604. Focused row passed, tsc 0. Full file running. No gameplay change from this check.
+- B12091. shop_wire_builder to separate earlier release failures from the new both-hand layback; measure controls on the same starting files, not a different build.
+- B12092. Correction from talk_builder: do not attribute the D order wait to the gate; the list was empty. D2 is to put in the order AFTER the deal and check its receipt first.
+- B12093. Floor key test from men_builder: no taking the last ten off the floor by keyboard. Check t42175 rejection, t42364 return, t42746 deliberate all-in, and presses that can be paid in full from the table. A rejected key is not saved. A real throw is still a throw.
+- B12094. MEASURED three-step empty rail blend B12084. H16 first/exit 47.332/37.845 mm and flare 48.617/46.322 mm, each on both tiers. H19 first from 67.948 to 47.036. B12094-race19-rough.log approach 57.246, transfer 52.623 mm; check film as well. Operator full19.log a1fcef53f0a1d8729cd8dbbfe14d80182044e3b9f8737e1a932b03a59dd66a69 has the debit at 120606, contact at 120728, one bought lighter, empty orders and owed at 127174. Do not confuse an operator's run with the lead replay. Build the next joined commit on the isolated shipping machine, including room.shaders.
+- B12095. MEASURED 86-table.b11972-layback.log 30/30 in 124.99 s. W1-cuff 35/35. W1 leaves the cards clear but still hides Sal. Keep this separate from the paid take and both-hand release. Require a visible dealer, the same buttons, dial and rank, deliberate check, all five cards and no remap of tracked hands.
+- B12096. Disk. Loose journal blobs packed with object identities and references preserved; verify-pack reports pack-01c5ffdaae56dc1e00f3aa21998da739cff430fe OK. MEASURED / 133 MiB free at 6:50 PM. Preserve evidence. No rendering on this host below the configured free space. No new service or paid call.
+- B12097. On the keys, fix the other arm's instant jump. Preserve the timed reach and the 60 mm maximum, keep 0.01 mm on uncommanded motion between puppet steps. Measure the minimum travel to make contact on time and the actual movement of the ring, not a blanket exception for an action or a list of ticks.
+- B12098. Check the corrected discard reach through tick 37000 for seed 5, preserving the first 30000 independently. Require the original precision in both windows and the twelve closings across the longer one. Keep the stock control; do not join the local test alone.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -4650,6 +4664,8 @@ none
 none
 
 ## Open items
+
+- Dec 18, 6:52 PM MT. Combine verified two-grip release and rail payment; preserve paid money, recovered wagers and keys. Test the watch while the player checks, trades and looks up; prove the clippers, discards and other hand on a key take. T7 still public; signed-out desktop and emulated controllers are distinct from a physical Quest (UNKNOWN). No separate address, no paid audio, Tripo only. No freeze.
 
 - Dec 18, 6:40 PM MT. Simultaneous release and watch obstruction in matched trials. Resolve the paid last ten, both rail transfers, owed-first control, all-in, shifted hold at the keys, clippers, missed discards and interrupted take-off. T7 public until a measured join. Quest hardware UNKNOWN. Tripo only; no further paid calls.
 
@@ -5249,6 +5265,8 @@ none
 
 ## Running jobs
 
+- Dec 18, 6:52 PM MT. W1 short tests and both layback files completed. 92523 B12090-owedfull.log (310 s estimate, 620 s cap), 38974 B12094-race19-{rough,film}.log (rough done, film running, under /tmp/vrp-11010.MF8yv/B12084). Logs receiptT/out/work/lead/B12062. Private A1+pair stereo expected by 7:11, limit 7:39. Shader, build, hostcheck, determinism and desktop on the next joined source, isolated host only.
+
 - Dec 18, 6:40 PM MT. 10509 and 72243 finished (queue green, owed-first control red); W1 62337 tsc 0, 61535 watch and cuff (110 s plus lock). 61730 H19 and 15432 H16: about a minute per replay per tier (limits 135 s), 54797 card rows in two files about 275 s each, hard limit 550 s each; one worker behind lead-tests-b11598.lock. Logs receiptT/out/work/lead/B12062. 84 MiB free, no local render. Use a roomy isolated host for shader and shipping checks.
 
 - Dec 18, 6:28 PM MT. 72243 payment checks finished (B12079), six queue files next (165 s estimate, limit 330 s); 10509 A1-refund.log 9 files 42/42 268.72 s then owedfirst on one worker. Logs receiptT/out/work/lead/B12062. Next: measure watch pose and test carried/latched, other-hand busy, Help and the glass, under the same lock. Root 92 MiB free, no lead-machine rendering.
@@ -5800,6 +5818,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 18, 6:52 PM MT. Ten running confirmed. Reports every 20 minutes. PM MT deadlines: seat_input_tester 8:22 stereo and release check; hand_preview_operator 8:18 rail; men_builder 7:50 stakes; whole_game_joiner 7:55 take-off and keys; table_builder_twenty 7:50 clippers; talk_builder 7:48 last ten; table_builder_twentyone 7:48 discards; shop_wire_builder 7:45 release; wager_browser_tester 8:00 watch; shop_builder 8:00 P1. No manager.
 
 - Dec 18, 6:40 PM MT. Ten active verified, reports every 20 minutes. Limits PM MT: seat_input_tester 8:22 B12064/81/86; hand_preview_operator 8:18 B12076/79/84; men_builder 7:50 B12071/83; whole_game_joiner 7:55 B12057/67/87; table_builder_twenty 7:50 B12078; talk_builder 7:36 B12072/82; table_builder_twentyone 7:48 B12075; shop_wire_builder 7:45 B12073/81; wager_browser_tester 8:00 B12066/80; shop_builder 8:00 B12077/79/82/85.
 
@@ -8207,6 +8227,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 18, 6:52 PM MT. Journal and clock for Status 833 on 55bbc8f6a9c9d8536fa56d3eb710fc1fa534b312. Private gameplay not on main. No change to the public app.
+
 - Dec 18, 6:40 PM MT. Status 832 journal and clock on fcfc568b6ca8f18efe39e7e3f46535d29f797461. No game release.
 
 - Dec 18, 6:28 PM MT. Status 831 journal and clock only on 80a40e1481fd644ce4686f75a1eb0fac0d2caacd. The private rail collection commit is not deployed or on main.
@@ -8752,6 +8774,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 18, 2026. Status 833 delivered at 6:47 PM MT, stamped 6:47:46.149. Gap 10m24.465s. Routine; nothing held. Next window 6:57:46.149 to 7:17:46.149 PM MT. B12088 to B12098. Copy check MEASURED 14 keys, 15 hashes and 16 blobs; 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Journal and current instructions compared, 24 matched files. Ledger MEASURED eleven_v4 501 rows 16909 and effects 341 rows 8498, 25407/25000 (+407); no new calls. Quality paused 0/36 h, 18 reserved, no unit or project score. Continue gameplay.
 
 - Dec 18, 2026. Status 832 delivered in chat 6:37 PM MT. Stamp 6:37:21.684, gap 10m34.301s. Routine, none held. Next window 6:47:21.684 to 7:07:21.684 PM MT. B12083 to B12087. MEASURED copy 14 keys, 15 hashes, 16 blobs match 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. V4 501 rows 16909, effects 341 rows 8498, 25407/25000 (+407), no new calls. No project or lowest score yet, quality paused at 0/36 h, 18 reserved. Continue gameplay.
 
