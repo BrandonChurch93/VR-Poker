@@ -1585,3 +1585,9 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED first red on 48b83bf74 content (sparse RAM tree, unit, one run, log bb75926ab4260090): 16 game/core files 240 of 249; tests/game.controller-deal-exit.test.ts 8 of 8 failed at 78:19 (watch.help at tick 530, test holds 504), tests/game.controller-swap-exit.test.ts 1 of 2 failed at 49:25 (hash 3709f192 vs a029257d).
 - MEASURED be21c57bd (pressPose change) is an ancestor of 4d61a52cc; poses.ts, the two tests and their helpers are the same blobs at 4d61a52cc and 48b83bf74. Whether clean 4d61a52cc is red too: UNKNOWN until job b3 (first row of each file + print-only prior-pressPose diagnostic) ends.
 - 48b83bf74 stays local and unpushed; no assertion, hash or product file changed; no build, picture, fetch or paid call.
+
+### 12:29 PM MT heartbeat (joiner; late, the last was 12:04 PM)
+- MEASURED the two exit-replay reds are the same on clean 4d61a52cc and on 48b83bf74 content (legacy since be21c57bd); with the press math of poses.ts blob 1aab5969ec both identities return (help at 504; hash a029257d). Tests-only diff over 48b83bf74 sent to the lead (sha256 e9f07e51ff62b3ab, not committed): with it 7 files 43 tests pass, typecheck exit 0 (log 38944d73bccb9b76).
+- MEASURED two more legacy reds on both trees: table.audio-and-events 1 (owed.ts readSeen WeakMap), reconnection set 8 of 153 (table.money-xr-live 6, shop.xr-sal-payment 2; logs 3cad416714399be1, af5ba6af599a7d92).
+- MEASURED print-only evidence for the 3 live stake rows on exact 48b83bf74 (logs 71aac54ca1234a94, 3b7cb7aaf891bc6b): own roll.You.0 wakes under the returning empty hand, the push count restarts on ticks 4969..4977, read at 5049; blocked release lands 0.0411 m into own pile 0. First bad commit UNKNOWN.
+- No src or committed test changed; 48b83bf74 local and unpushed; no build, picture, fetch, paid call.
