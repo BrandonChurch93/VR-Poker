@@ -919,9 +919,33 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     }
     return m;
   };
+  // AN ANSWER THAT WAITS FOR HIS HANDS (the lead's B12197, Dec 18, 2026: "the busy-to-free handoff"). MEASURED
+  // before, night.later seed 1987, the player's own stack thrown at Sal while he dealt the first hand (the shop
+  // raised hands.cash.sal on tick 834, his "deal" ran to 844 and "look at his cards" to 936): the reaction came
+  // on one step, he was in an action of the game, and it was dropped; his line C10.01 was said and his body did
+  // nothing for it. The same for Donnie in "look at his cards". Now one answer to a thing done to him (the same
+  // reading as `waitsAsAnswer`) that comes while an action of the game is his, or with an order of the game on
+  // the same step, is kept here and is begun as the reaction it is on the first step he is free with nothing
+  // else to begin and no order of the game waiting for his cards (MEASURED with that left out: Sal began it on
+  // 844, the step his deal ended, and "look at his cards" cut it on 856, 12 ticks in). It is begun once; the game's orders cut it as they cut any reaction, and nothing of the
+  // game waits for it. It says nothing and cues nothing: the line and the gesture's cue are the shop's and the
+  // talk's, set on the event's own tick, and are not read or written here. One waits, the newest. It is
+  // forgotten when a new hand starts, when the night is over, and when the world is begun anew.
+  type AnswerWaits = { action: string; args: (string | number)[]; look?: string };
+  const answerMem = new WeakMap<World, AnswerWaits>();
+  // HIS SERVE AND THE ANSWER THAT WAITED BEHIND HIS TAKE (the lead's B12246, Dec 18, 2026: "Shop serves in a safe
+  // gap, not by cutting an answer just begun"). MEASURED before, night.later seed 1987, a real ball thrown at Sal
+  // 106 ticks into his take of a price (1036 to 1336): his answer began on 1336, the step the take was over
+  // (B8342), and his serve of the thing bought began on 1340 and cut it, 4 ticks in. Now the tick that answer
+  // began is kept here, and his serve does not begin while that one answer is still his (below). Only that one:
+  // an answer begun any other way is cut by a serve as before, so one serve waits for one answer's length at
+  // the most. An order of the game cuts it as it cuts any reaction; nothing of the game waits for it.
+  const answerBehindTake = new WeakMap<World, number>();
   const init = (world: World, ctx: Ctx): void => {
     forgetRest(world.men?.[me]);
     riding = null;
+    answerMem.delete(world);
+    answerBehindTake.delete(world);
     laughMem.set(world, { lastLaughRow: null, pendingLaugh: false, laughsThisNight: 0, lastLaughRowAt: new Map(), seenScriptedStarts: new Set() });
     const s = world.men[me];
     const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
@@ -991,6 +1015,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const seatsIn: readonly SeatName[] = inHand.length > 0 ? inHand : (ctx.config.game.order as SeatName[]);
       for (const e of world.game.happenings) {
         if (e.kind === "hand_started") laughOf(world).pendingLaugh = false;
+        if (e.kind === "hand_started" || e.kind === "night_ended") answerMem.delete(world);
+        if (e.kind === "night_ended") answerBehindTake.delete(world);
         if (e.kind === "thing_done") {
           if (me === "Vince" && notePeanut(s, e, world.shop.peanutHit, T, k)) continue;
           // At the last step he gives the touch back. That is already
@@ -1294,6 +1320,38 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       lm.pendingLaugh = false;
       if (lm.laughsThisNight < MAX_REACTIVE_LAUGHS_PER_NIGHT) may = { action: "laugh" };
     }
+    // The answer that waits (above, AN ANSWER THAT WAITS FOR HIS HANDS). Where a reaction is not begun for other
+    // reasons (Sal's serve, the take he stands for, the same answer going) nothing is kept: those are as before.
+    const standsBusy = me === "Sal" && (s.action === "serve" || (standsOver(s) && T < s.actionUntil));
+    if (view?.nightOver) answerMem.delete(world);
+    // HIS NUDGE AND HIS ANSWER (the lead's B12221, Dec 18, 2026: "A nudge gesture is a reaction, not a move in the
+    // game. It must not interrupt a physical answer"). MEASURED before, the gag nights of tests/men.salacts: the
+    // game's nudge_due came on 986 with his answer to the lighter going (944 to 1064) and "nudge" began on 988,
+    // 44 ticks into it; and his answer to the tonic, read on 1003, began on 1004, 16 ticks into his nudge (988
+    // to 1036). Now a nudge that comes due while an answer to a thing done to him is his is not begun, then or
+    // later (it is not kept: the next is the game's next nudge_due); and an answer that comes while the nudge is
+    // his waits for the nudge's end as it waits for an action of the game (above). Nothing of the game waits for
+    // either, and the reminder's line is the talk's, on its own tick, not read or written here.
+    const nudging = s.action === "nudge" && T < s.actionUntil;
+    if (may?.action === "nudge" && T < s.actionUntil && waitsAsAnswer(s.action, s.args)) may = null;
+    const waits = answerMem.get(world);
+    if (may?.action && waitsAsAnswer(may.action, may.args ?? []) && (musts.length > 0 || !free || nudging) && !standsBusy) {
+      // One waits, the newest: a thing done after takes the place of the one that waited, so he never answers an
+      // older thing after a newer one. None is kept behind an answer that waits in his queue (the take's, B8342).
+      if (!s.queue.some((q) => waitsAsAnswer(q.action, q.args))) answerMem.set(world, { action: may.action, args: [...(may.args ?? [])], ...(may.look !== undefined ? { look: may.look } : {}) });
+      // In his nudge he is free of the game, so the answer would begin on this step: it is not begun here.
+      if (nudging) may = null;
+    } else if (may?.action && waitsAsAnswer(may.action, may.args ?? [])) {
+      // A newer thing is answered on this step (or is not, as before): the older answer is not played after it.
+      answerMem.delete(world);
+    } else if (waits && musts.length === 0 && free && !may && !nudging && s.awaits.length === 0 && !(safeActionOf(s.action).kind === "game" && T < s.actionUntil)) {
+      // His first step free of the game, the last tick of his action of the game drawn (MEASURED with that left
+      // out: Donnie's "lean in" began on 900 and cut the last 20 ticks of his "look at his cards", 820 to 920).
+      // It is given on this step as a reaction that came on this step, or not at all: where a reaction is not
+      // begun (Sal's serve, the take he stands for, the same answer going) it is dropped, as one that came now is.
+      answerMem.delete(world);
+      if (!standsBusy && !(T < s.actionUntil && sameAnswerGoing(s.action, s.variant, waits.action, waits.args))) may = { action: waits.action, args: waits.args, ...(waits.look !== undefined ? { look: waits.look } : {}) };
+    }
     const dealFirst = me === "Sal" && s.queue.length > 0 && dealsCards(s.queue[0]);
     const responseFirst = s.queue[0]?.cardOrderedAt !== undefined;
     const holdFirst = (dealFirst && dealWaits) || (responseFirst && carrying);
@@ -1369,6 +1427,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       } else {
         s.queue = s.queue.slice(1);
         start(s, next.action, next.args, T, world, ctx, k, next.ticks, next.cardOrderedAt);
+        if (me === "Sal" && waitsAsAnswer(next.action, next.args)) answerBehindTake.set(world, s.actionSince);
         standForRoll(s, me, T, world, ctx, k);
       }
       if (cards) s.cards = cards;
@@ -1505,7 +1564,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
               }
             }
           }
-        } else if (musts.length === 0 && free && !(standsOver(s) && T < s.actionUntil) && !(s.action === ROLL_BREAK_ACTION && T < s.actionUntil)) {
+        } else if (musts.length === 0 && free && !(standsOver(s) && T < s.actionUntil) && !(s.action === ROLL_BREAK_ACTION && T < s.actionUntil) && !(T < s.actionUntil && answerBehindTake.get(world) === s.actionSince && waitsAsAnswer(s.action, s.args))) {
+          // (The answer that waited behind his take is whole before a serve begins: above, B12246.)
           // (A roll break is whole before a serve begins: `free` was read before this step began it. MEASURED
           // without, mouse night 1987 with the roll in the player's hand, the table's builder's HOLDROLL: "break a
           // roll" and "serve" began on the one step 6148, the serve stood, the five stacks of change went alone.)
