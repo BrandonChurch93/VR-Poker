@@ -25,7 +25,7 @@ import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
 import { backWhereItLies, breakRoll, bringStacks, isMoney, moneySpotOf, potOf, potTo, pushToPot, returnRefusedStacks, stacksWorth, stepPotWaits, takeWhereItLies } from "./money";
 import { loseKeys, stakeKeys, stepKeysTaken, winKeys } from "./keysend";
-import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, readStruck, release, releaseTo, returnLostPlay, knockAt, putAtSeat, stepCardThrows, throwOf } from "./queries";
+import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, readStruck, release, releaseTo, returnLostPlay, laidAsOne, knockAt, putAtSeat, stepCardThrows, throwOf } from "./queries";
 import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
 import { glassArms } from "../../hands/glass-arms";
 import { refuseCashGrip } from "../../hands/release";
@@ -743,6 +743,26 @@ export const system: System = {
     handOffHeldRolls(things.list, safeTick, clock, things);
 
     // 2. The hands.
+    // B12073: what each hand lets go on this tick by its own act, and how fast, read before either is let go.
+    const letGoNow = (side: HandSide): { id: string; speed: number } | null => {
+      const hand = world.hands[side], was = things.handWas[side], more = world.hands.more?.[side];
+      if (was.holds === null || hand.holds !== null || !more || hand.tracked === false || !was.byGrip) return null;
+      if (more.lastHeld !== was.holds || more.letGoAt !== safeTick || sentPlaceOf(more, was.holds, safeTick)) return null;
+      const thrown = throwOf(was.moved, [more.v[0], more.v[1], more.v[2]]);
+      if (thrown.record.length === 0) return null;
+      const v = clampVelocity(thrown.v, SIM.maxSpeed);
+      return { id: was.holds, speed: Math.hypot(v[0], v[1], v[2]) };
+    };
+    const leftGo = letGoNow("left"), rightGo = letGoNow("right");
+    const asOne = leftGo !== null && rightGo !== null && laidAsOne(things, leftGo, rightGo);
+    // The card is of the fan for this tick's lay; the fan's own let-go then lays five as it lays a fan
+    // (queries.ts, laidAsOne: one tick, within the card's radius of a fan card, none past his line).
+    const asOneCard = asOne ? (leftGo!.id === FAN_ID ? rightGo!.id : leftGo!.id) : null;
+    if (asOneCard !== null) {
+      const c = things.list.find(t => t.id === asOneCard)!;
+      c.data.spot = "fan";
+      c.heldBy = leftGo!.id === FAN_ID ? "left" : "right";
+    }
     for (const side of HAND_SIDES) {
       const hand = world.hands[side];
       const was = things.handWas[side];
@@ -788,7 +808,7 @@ export const system: System = {
           const lost = more !== undefined && more !== null && hand.tracked === false;
           const fromHand = !lost && !sent && more?.lastHeld === was.holds && more.letGoAt === safeTick;
           releaseQuarters(things, was.holds, side, lost ? null : sent, lost ? [0, 0, 0] : v, lost ? [0, 0, 0] : w, heads, fromHand ? safeTick : undefined);
-          const went = lost ? returnLostPlay(things, was.holds, side) : Boolean(sent && releaseTo(things, was.holds, sent, heads));
+          const went = lost ? returnLostPlay(things, was.holds, side) : was.holds === asOneCard ? true : Boolean(sent && releaseTo(things, was.holds, sent, heads));
           if (!went) {
             // Read both hands' decisions now, before the table has necessarily
             // stepped the other side. Two hands opening together cannot rejoin.
@@ -811,6 +831,7 @@ export const system: System = {
                 // It is not a deliberately still wrist, even on a mouse return.
                 preventFanJoin: thrown.record.length === 0 || hand.holds !== null || other.holds !== FAN_ID ||
                   !other.tracked || (offered !== undefined && offered !== was.holds),
+                faceWithout: was.holds === FAN_ID ? asOneCard : null,
               });
           }
           dieLetGo(things, was.holds, mate, went ? sent : null, lost ? [0, 0, 0] : v, lost ? [0, 0, 0] : w, safeTick);

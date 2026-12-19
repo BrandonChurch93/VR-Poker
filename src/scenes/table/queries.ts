@@ -933,6 +933,36 @@ export const returnLostPlay = (things: ThingsSlice, id: string, side: HandSide):
   return back.length > 0;
 };
 
+/** B12073 (the lead's narrow rule): both hands open on ONE tick, the fan in one, one loose card of his own hand in
+ * the other, and the card's middle within radiusOf(card), in 3D, of a fan card's middle. Both slow, no card of the
+ * five past his line, the fan (and the five) over the felt. Then the card is of the fan for that tick's lay.
+ * A card further off, a card let go alone, a card let go a tick before or after: as before. */
+export const laidAsOne = (things: ThingsSlice, a: { id: string; speed: number }, b: { id: string; speed: number }): boolean => {
+  const [fan, one] = a.id === FAN_ID ? [a, b] : [b, a];
+  if (fan.id !== FAN_ID || one.id === FAN_ID) return false;
+  const t = thingById(things, one.id);
+  if (!t || !isCard(t) || t.where !== "hand" || (t.heldBy !== "left" && t.heldBy !== "right") || t.data.path ||
+      t.owner !== "You" || t.data.seat !== "You" || spotOf(t) !== "loose") return false;
+  if (!(one.speed < 0.35) || isPastLineOf("You", [t.p[0], t.p[2]])) return false;
+  const hand = cardsOf(things).filter(c => c.data.seat === "You");
+  const slots = hand.map(c => c.data.slot);
+  if (hand.length > 5 || new Set(slots).size !== hand.length ||
+      !slots.every(s => typeof s === "number" && Number.isInteger(s) && s >= 0 && s < 5)) return false;
+  const cards = playersFan(things);
+  const other = t.heldBy === "left" ? "right" : "left";
+  if (cards.length === 0 || !cards.every(c => c.where === "hand" && c.heldBy === other && c.owner === "You" && c.data.seat === "You")) return false;
+  if (!cards.some(c => hyp3(c.p[0] - t.p[0], c.p[1] - t.p[1], c.p[2] - t.p[2]) <= radiusOf(t))) return false;
+  if (cards.some(c => isPastLineOf("You", [c.p[0], c.p[2]]))) return false;
+  if (!(fan.speed < LAY_DOWN_SPEED)) return false;
+  // Over the felt both as the fan was held and as the five are laid (release reads the middle of all of the fan).
+  const all = [...cards, t];
+  for (const set of [cards, all]) {
+    const mid: Flat = [set.reduce((s, c) => s + c.p[0], 0) / set.length, set.reduce((s, c) => s + c.p[2], 0) / set.length];
+    if (groundAt(mid[0], mid[1]).name !== "felt") return false;
+  }
+  return true;
+};
+
 // B11972: a card pulled out to inspect, a discard retrieved before the count,
 // and a free return picked up off the felt all go back by the same gesture.
 // Use the card still in the player's hand, not a remembered pickup or a new deal.
@@ -956,10 +986,12 @@ const layBackAtFan = (things: ThingsSlice, t: Thing, v: Vec3): boolean => {
 interface ReleaseContext {
   glassGuard?: () => import("../../hands/glass-arms").GlassArms;
   preventFanJoin?: boolean;
+  /** B12073: a card that joined the fan on this tick (laidAsOne). The lay's face is read from the others. */
+  faceWithout?: string | null;
 }
 
 export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 0, 0], heads?: HeadsSaid, releaseTick?: number,
-  { glassGuard, preventFanJoin }: ReleaseContext = {}): void => {
+  { glassGuard, preventFanJoin, faceWithout }: ReleaseContext = {}): void => {
   const sv = clampVelocity(v, SIM.maxSpeed);
   const sw = sanitizeSpin(w);
   if (id === FAN_ID) {
@@ -969,7 +1001,10 @@ export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 
     const speed = hyp3(sv[0], sv[1], sv[2]);
     const ground = groundAt(mid[0], mid[1]);
     // The faces looked up when the fan was let go: it is laid face up (a show). Otherwise face down.
-    const faceUp = cards.reduce((s, t) => s + qTurn(t.q, [0, 1, 0])[1], 0) / cards.length > 0.6;
+    // (B12073: a card that joined on this tick is not asked; it is turned as the fan it joined is laid.)
+    const own = cards.filter(t => t.id !== faceWithout);
+    const faced = own.length > 0 ? own : cards;
+    const faceUp = faced.reduce((s, t) => s + qTurn(t.q, [0, 1, 0])[1], 0) / faced.length > 0.6;
     if (ground.name === "felt" && speed < LAY_DOWN_SPEED) {
       const lying = qLying(ROWS.You.yaw, faceUp);
       const places = fanPlaces(cards, mid);
