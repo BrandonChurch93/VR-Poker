@@ -2,8 +2,8 @@
 //
 // At most SHOP_CAP.things bought things stand in the room at once, and at most SHOP_CAP.floorOrders orders lie by
 // the floor. Before a new order comes out from under the table, the oldest order the head does not see is named to
-// go, as many as make room. Never one the head sees, never one in a hand or on its way. If none may go, the new
-// order waits where it is, under the table and out of sight, until one may.
+// go, as many as make room. Never one the head sees, one in a hand or on its way, or a broken one. If none
+// may go, the new order waits where it is, under the table and out of sight, until one may.
 //
 // A wait has an end (the guard, the lead's ruling B907, 2a; SHOP_WAIT_LIMIT_SECONDS below). Its clock counts the
 // ticks in which the order is itself first in line and Sal is free to serve it: from the press, less the ticks it
@@ -111,7 +111,9 @@ export const standingOrders = (list: readonly CapThing[] | null | undefined, hea
     // `viewCounts` false: the head's view holds nothing back (the guard's paid order, B907 2a). A thing in a
     // hand, with a man or on its way never goes.
     const moving = t.where === "air" || t.asleep === false || t.data.path === true;
-    if (held || moving || (viewCounts && capSees(head, t.p))) row.mayGo = false;
+    // stepBought skips shards. Only stepBroken sweeps them, between hands and out of view.
+    // Even a paid order cannot count their space as free before then.
+    if (held || moving || t.data.broken === true || (viewCounts && capSees(head, t.p))) row.mayGo = false;
     by.set(uid, row);
   }
   return [...by.entries()].map(([uid, row]) => ({ uid, n: orderNumber(uid), ...row })).sort((a, b) => a.n - b.n || (a.uid < b.uid ? -1 : 1));
