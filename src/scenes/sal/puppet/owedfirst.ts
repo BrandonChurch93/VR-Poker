@@ -18,7 +18,7 @@
 // on every step and reads the same nights with the rule on and off.
 import type { ShowcaseConfig } from "../../../core/config";
 import type { Vec3, World } from "../../../core/world";
-import { fineBendOf, fineOwn } from "../built/fine";
+import { canTakeMoney } from "../built/fine";
 import { frameOf } from "./pose";
 
 /** A check's switch (tests/men.owedfirst reads the night with the rule off beside it); nothing else writes it. */
@@ -30,5 +30,5 @@ export const priceWaitsFor = (world: Readonly<World>, me: string, config: Showca
   const row = (world.things.owed ?? []).find((r) => r.hand === me && r.stacks > 0);
   if (!row || !row.aim || row.take !== null) return false;
   const fr = frameOf(me, config);
-  return fineBendOf(fineOwn(row.aim.at, fr.seat as Vec3, fr.f as Vec3)) !== null;
+  return canTakeMoney(row.aim.at, fr.seat as Vec3, fr.f as Vec3);
 };

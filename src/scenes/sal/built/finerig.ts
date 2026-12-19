@@ -117,7 +117,7 @@ export const makeFineRig = (root: THREE.Object3D, holdR: THREE.Object3D): FineRi
     }
     hips.position.add(_v);
     hips.updateMatrixWorld(true);
-    const a = fineAnglesOf(bend);
+    const a = fineAnglesOf(bend, step.rail);
     turn(hips, _q.setFromAxisAngle(X, a.hip));
     turn(spine1, _q.setFromAxisAngle(X, a.spine1));
     turn(spine2, _q.setFromAxisAngle(X, a.spine2));
@@ -127,6 +127,7 @@ export const makeFineRig = (root: THREE.Object3D, holdR: THREE.Object3D): FineRi
     turn(neck, _q.setFromAxisAngle(X, a.neck));
     turn(head, _q.setFromAxisAngle(X, a.head));
     turn(collarR, _q.setFromAxisAngle(Y, a.collar));
+    if (a.waist) turn(spine1, _q.setFromAxisAngle(Y, a.waist));
     // His feet stand where they stood.
     let left = 0;
     for (let i = 0; i < 2; i++) left = Math.max(left, solveArm(legs[i]!.thigh!, legs[i]!.shin!, legs[i]!.foot!, ankle[i]!, footTurn[i]!));

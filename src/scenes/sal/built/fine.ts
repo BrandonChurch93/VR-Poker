@@ -18,6 +18,7 @@
 import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
 import type { Vec3 } from "../../../core/world";
 import type { HandMove, HandSteps, StepsGiver } from "../../table/handsteps";
+import { pileSpots } from "../../table/layout";
 
 /** The puppet's action of the take. One name: the table reads it in TAKE_ACTIONS (src/scenes/table/handsteps.ts). */
 export const TAKE_ACTION = "take the money";
@@ -178,12 +179,26 @@ export interface FineSeat {
   forward: readonly [number, number, number];
 }
 
+// On either of the player's reserve piles, protract the collar more. To cross
+// his body he also turns at the waist. Neither change extends the arm, moves
+// the seat or applies to making change. Allow the pile's 3 mm scatter plus
+// rounding, not the entire arc of the rail.
+type Rail = -1 | 0 | 1;
+const reserves = pileSpots("You").slice(2);
+const railOf = (top: Vec3): Rail => {
+  for (const { at } of reserves) {
+    if (Math.hypot(top[0] - at[0], top[2] - at[1]) <= 0.004) return at[0] < 0 ? -1 : 1;
+  }
+  return 0;
+};
+
 export interface FineStep {
   /** How far he stands, 0 seated to 1 standing; how far of that he has come to the rail. */
   up: number;
   forward: number;
   /** How much of his whole bend he has, 0 to 1. */
   bend: number;
+  rail?: Rail;
   /** His right hand's hold, in the room. */
   hold: Vec3;
   /** How much the arm is the take's: 0 the pose's own, 1 the hold above. */
@@ -254,7 +269,7 @@ export const fineHoldAt = (j: number, ticks: number, k: number, ask: FineAsk, re
   if (j <= touch) {
     // Out: the hold is on the stack one step before the touch and lies there on it.
     const f = clamp01(j / (touch - 1));
-    const g = (f - FINE.outLag) / (1 - FINE.outLag);
+    const g = railOf(ask.top) === 1 ? f : (f - FINE.outLag) / (1 - FINE.outLag);
     return { hold: lifted(lerp3(rest, at, smooth(g)), g, FINE.liftOutM), arm, phase: "out", f };
   }
   if (j <= letGo) {
@@ -281,8 +296,11 @@ export const fineStepAt = (j: number, ticks: number, k: number, ask: FineAsk, re
   const sitFrom = roll ? roll.letGo + FINE.rollSitFrom * (steps - 1 - roll.letGo) : touch + FINE.sitFrom * (letGo - 1 - touch);
   const sitTo = roll ? steps - 1 : letGo + FINE.sitHome * (steps - 1 - letGo);
   const up = h.phase === "out" ? smooth(h.f / FINE.upBy) : 1 - smooth((j - sitFrom) / (sitTo - sitFrom));
-  const forward = forwardOf(up);
-  return { up, forward, bend: fineBendFor(fineOwn(h.hold, seat.at, seat.forward), up, forward) ?? 1, hold: h.hold, arm: h.arm };
+  const rail = roll ? 0 : railOf(ask.top);
+  // Start leaning a little earlier on the cross-body reach, so the turn at
+  // the waist does not coincide with the fastest step toward the table.
+  const forward = rail === 1 && h.phase === "out" ? clamp01((up - 0.55) / 0.45) : forwardOf(up);
+  return { up, forward, bend: fineBendFor(fineOwn(h.hold, seat.at, seat.forward), up, forward, rail) ?? 1, rail, hold: h.hold, arm: h.arm };
 };
 
 /** The take a man's state names on `tick`: its step and its ask; null where his action is not a take with a place. */
@@ -327,23 +345,25 @@ const about = (pivot: Vec3, q: Q, p: Vec3): Vec3 => {
 };
 
 /** The angles of a step, radians: `bend` is the step's share times the place's. */
-export const fineAnglesOf = (bend: number): { hip: number; spine1: number; spine2: number; yaw: number; collar: number; neck: number; head: number } => {
+export const fineAnglesOf = (bend: number, rail: Rail = 0) => {
   const hip = FINE.hipRad * bend;
   const spine1 = FINE.spine1Rad * bend;
   const spine2 = FINE.spine2Rad * bend;
   const sum = hip + spine1 + spine2;
-  return { hip, spine1, spine2, yaw: FINE.chestYawRad * bend, collar: FINE.collarRad * bend, neck: -sum * FINE.neckBack, head: -sum * FINE.headBack };
+  const collar = (rail ? ((rail < 0 ? 45 : 35) * Math.PI) / 180 : FINE.collarRad) * bend;
+  const waist = rail === 1 ? (40 * Math.PI / 180) * bend : 0;
+  return { hip, spine1, spine2, yaw: FINE.chestYawRad * bend, collar, waist, neck: -sum * FINE.neckBack, head: -sum * FINE.headBack };
 };
 
 /**
  * His chest's, neck's and head's places and his head's turn under the take, all in his own axes: `C`, `N`, `H`,
  * `Qh` as the pose has them, `up` and `forward` and `bend` the step's (bend already times the place's).
  */
-export const fineOnHead = (C: Vec3, N: Vec3, H: Vec3, Qh: Q, up: number, forward: number, bend: number): { C: Vec3; N: Vec3; H: Vec3; Qh: Q } => {
+export const fineOnHead = (C: Vec3, N: Vec3, H: Vec3, Qh: Q, up: number, forward: number, bend: number, rail: Rail = 0): { C: Vec3; N: Vec3; H: Vec3; Qh: Q } => {
   if (up <= 0 && forward <= 0 && bend <= 0) return { C, N, H, Qh };
   const d: Vec3 = [0, FINE.upM * up, FINE.forwardM * forward];
   const moved = (p: Vec3): Vec3 => [p[0] + d[0], p[1] + d[1], p[2] + d[2]];
-  const a = fineAnglesOf(bend);
+  const a = fineAnglesOf(bend, rail);
   const X: Vec3 = [1, 0, 0];
   let pts: Vec3[] = [moved(FINE_PIVOTS.hips), moved(FINE_PIVOTS.spine1), moved(FINE_PIVOTS.spine2), moved(C), moved(N), moved(H)];
   let q = Qh;
@@ -360,14 +380,15 @@ export const fineOnHead = (C: Vec3, N: Vec3, H: Vec3, Qh: Q, up: number, forward
   turnFrom(3, qAbout([n[0] - c[0], n[1] - c[1], n[2] - c[2]], a.yaw));
   turnFrom(4, qAbout(X, a.neck));
   turnFrom(5, qAbout(X, a.head));
+  if (a.waist) turnFrom(1, qAbout([0, 1, 0], a.waist));
   return { C: pts[3]!, N: pts[4]!, H: pts[5]!, Qh: q };
 };
 
 /** Where his right shoulder (the bone upper_arm_R) is with him `up` and `forward` and bent by `bend`, in his own axes. */
-export const fineShoulderAt = (bend: number, up = 1, forward = 1): Vec3 => {
+export const fineShoulderAt = (bend: number, up = 1, forward = 1, rail: Rail = 0): Vec3 => {
   const d: Vec3 = [0, FINE.upM * up, FINE.forwardM * forward];
   const moved = (p: Vec3): Vec3 => [p[0] + d[0], p[1] + d[1], p[2] + d[2]];
-  const a = fineAnglesOf(bend);
+  const a = fineAnglesOf(bend, rail);
   const X: Vec3 = [1, 0, 0];
   let pts: Vec3[] = [moved(FINE_PIVOTS.hips), moved(FINE_PIVOTS.spine1), moved(FINE_PIVOTS.spine2), moved(FINE_PIVOTS.chest), moved(FINE_PIVOTS.neck), moved(FINE_PIVOTS.collarR), moved(FINE_PIVOTS.upperArmR)];
   const turnFrom = (i: number, t: Q, only?: number) => {
@@ -381,6 +402,7 @@ export const fineShoulderAt = (bend: number, up = 1, forward = 1): Vec3 => {
   const n = pts[4]!;
   turnFrom(3, qAbout([n[0] - c[0], n[1] - c[1], n[2] - c[2]], a.yaw));
   turnFrom(5, qAbout([0, 1, 0], a.collar), 6);
+  if (a.waist) turnFrom(1, qAbout([0, 1, 0], a.waist), 6);
   return pts[6]!;
 };
 
@@ -399,12 +421,12 @@ export const fineOwn = (p: Vec3, seat: Vec3, forward: readonly [number, number, 
  * The least bend, 0 to 1, that brings his shoulder within his arm of the wrist that lays his hold at `holdOwn`
  * (his own axes), him `up` and `forward`. Null where his whole bend does not.
  */
-export const fineBendFor = (holdOwn: Vec3, up: number, forward: number): number | null => {
+export const fineBendFor = (holdOwn: Vec3, up: number, forward: number, rail: Rail = 0): number | null => {
   const w = FINE_PIVOTS.holdFromWrist;
   const wrist: Vec3 = [holdOwn[0] - w[0], holdOwn[1] - w[1], holdOwn[2] - w[2]];
   const most = FINE_PIVOTS.armM * FINE.armShare;
   const far = (u: number): number => {
-    const s = fineShoulderAt(u, up, forward);
+    const s = fineShoulderAt(u, up, forward, rail);
     return Math.hypot(wrist[0] - s[0], wrist[1] - s[1], wrist[2] - s[2]);
   };
   if (far(0) <= most) return 0;
@@ -423,7 +445,11 @@ export const fineBendFor = (holdOwn: Vec3, up: number, forward: number): number 
  * The bend the top stack at `topOwn` (his own axes) asks of him standing at the rail. Null where his whole bend
  * does not bring his hand there: no take is begun for such a place.
  */
-export const fineBendOf = (topOwn: Vec3): number | null => fineBendFor([topOwn[0], topOwn[1] + FINE.cupM, topOwn[2]], 1, 1);
+export const fineBendOf = (topOwn: Vec3, rail: Rail = 0): number | null => fineBendFor([topOwn[0], topOwn[1] + FINE.cupM, topOwn[2]], 1, 1, rail);
+
+/** The table's aim, priority and action start must all ask the same question. */
+export const canTakeMoney = (top: Vec3, seat: Vec3, forward: Vec3): boolean =>
+  fineBendOf(fineOwn(top, seat, forward), railOf(top)) !== null;
 
 /** A place of his own axes in the room: the other way of `fineOwn`. */
 export const fineRoom = (p: Vec3, seat: Vec3, forward: readonly [number, number, number]): Vec3 => {

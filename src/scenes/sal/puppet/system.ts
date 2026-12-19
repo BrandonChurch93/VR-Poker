@@ -38,7 +38,7 @@ import { moneyOf, nextPilePlace } from "../../table/money";
 import { supplyOwedReach } from "../../table/owed";
 import { serveWayOf } from "../../table/bought";
 import { SERVE_PUSH_TICKS, serveAfterOf, servedThingOf } from "../built/serve";
-import { FINE, TAKE_ACTION, fineArgs, fineAskOf, fineBendOf, fineOwn, makeSalFineGiver } from "../built/fine";
+import { FINE, TAKE_ACTION, canTakeMoney, fineArgs, fineAskOf, makeSalFineGiver } from "../built/fine";
 import { ROLL_BREAK_ACTION, makeSalRollHomeGiver, rollBreakAgainWaits, rollBreakChangeIsHis, rollBreakHomeArgs, rollBreakHomeHolds } from "../built/rollbreak";
 import { rollBreakReachAt } from "../built/rollbreak";
 
@@ -944,7 +944,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       // HIS REACH OF MONEY OWED, ASKED BY THE TABLE BEFORE IT NAMES A STACK FOR HIS HAND (the lead's B10736, B10743,
       // Dec 17, 2026; table/owed.ts `supplyOwedReach`): the take's own test, the one "THE TAKE OF MONEY OWED" below
       // and ./owedfirst.ts ask before he begins, from his seat's frame, handed in for this night's things only.
-      supplyOwedReach(world.things, me, (top) => fineBendOf(fineOwn([top[0], top[1], top[2]], fr.seat as Vec3, fr.f as Vec3)) !== null);
+      supplyOwedReach(world.things, me, (top) => canTakeMoney([top[0], top[1], top[2]], fr.seat as Vec3, fr.f as Vec3));
     }
     s.lookPoint = lookPointOf("You", ch, s, world, ctx);
     s.lookFromPoint = aheadOf(ch, ctx.config);
@@ -1462,7 +1462,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       if (row && row.aim && row.take === null && T > row.usedAct && !priceWaits) {
         const fr = frameOf(me, ctx.config);
         const top = row.aim.at;
-        if (fineBendOf(fineOwn(top, fr.seat as Vec3, fr.f as Vec3)) !== null) {
+        if (canTakeMoney(top, fr.seat as Vec3, fr.f as Vec3)) {
           // Where the table lands it (owed.ts `landingOf`): the next place of his pile, or his hold for the house's.
           let to: Vec3;
           if (row.to === "house") to = holdPointOf(row.hand);

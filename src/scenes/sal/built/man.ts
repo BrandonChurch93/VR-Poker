@@ -2886,6 +2886,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         shoulders: { yaw: from.shoulders.yaw * shoulderLook },
       };
     }
+    // At the two reserve piles the turn for the take already uses his whole reach.
+    // Fade the look's extra chest turn with his rise; his eyes keep the look.
+    if (fineStep?.rail) face = withShouldersHeld(face, face.shoulders.yaw * (1 - fineStep.up), head.numbers, c);
     // The roll break (./rollbreak.ts): a look that has his chest turned AWAY from the arm that is out for the
     // roll (MEASURED seed 5, his look at Vince: 9 to 17 degrees, his right shoulder about 100 mm back, the roll
     // not reached) is eased out over the reach and in again on the way home; his eyes carry what the chest does

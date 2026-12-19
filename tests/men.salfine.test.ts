@@ -12,12 +12,15 @@ import { clockNumbers, config } from "../src/core/config";
 import type { Thing, Vec3, World } from "../src/core/world";
 import { drawnTableOf } from "../src/scenes/men/drawntable.tool";
 import { seatThree } from "../src/scenes/men/nightwrists.tool";
-import { FINE, FINE_PIVOTS, TAKE_ACTION, fineAskOf, fineBendOf, fineHoldAt, fineOwn, fineRoom, fineStepAt, fineStepsOf } from "../src/scenes/sal/built/fine";
+import { FINE, FINE_PIVOTS, TAKE_ACTION, canTakeMoney, fineArgs, fineAskOf, fineBendOf, fineHoldAt, fineOwn, fineRoom, fineStepAt, fineStepsOf } from "../src/scenes/sal/built/fine";
+import { headDrawnAt } from "../src/scenes/sal/built/headdrawn";
 import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
 import { headBoxOf } from "../src/scenes/sal/built/headsteps.tool";
 import { HOME_PERFORMANCE } from "../src/scenes/sal/built/played";
 import type { BuiltSal } from "../src/scenes/sal/built/man";
 import { STEPS } from "../src/scenes/table/handsteps";
+import { holdPointOf } from "../src/scenes/table/cards";
+import { pileSpots } from "../src/scenes/table/layout";
 import { moneyOf, worthOf } from "../src/scenes/table/money";
 import { drawnOnMove } from "../src/scenes/table/onmove";
 import { presetOfGag } from "../src/shop/gags";
@@ -75,9 +78,136 @@ describe("the move's numbers (src/scenes/sal/built/fine.ts)", () => {
     // Past his reach: the far rail, and the player's far side. No take is begun for such a place.
     expect(fineBendOf(fineOwn([0.3, 0.785, 0.3], seat, fwd))).toBeNull();
     expect(fineBendOf(fineOwn([-0.1, 0.785, 0.5], seat, fwd))).toBeNull();
+    expect(canTakeMoney([0.3, 0.785, 0.3], seat, fwd)).toBe(false);
+    expect(canTakeMoney([-0.1, 0.785, 0.5], seat, fwd)).toBe(false);
     expect(fineAskOf(["fine", 1, 1, 2, 3, 4, 5, 6])).toEqual({ kind: "fine", n: 1, top: [1, 2, 3], to: [4, 5, 6] });
     expect(fineAskOf(["hands.slap.sal"])).toBeNull();
   });
+});
+
+// Use the same head, ankle and mesh measurements as in the real night below.
+const measuresFor = async (sal: BuiltSal, tier: "rough" | "film") => {
+  const table = await drawnTableOf(tier);
+  const root = sal.root;
+  const bone = (name: string) => root.getObjectByName(name)!;
+  const wp = (o: THREE.Object3D): Vec3 => o.getWorldPosition(new THREE.Vector3()).toArray() as Vec3;
+  const headOwn = (() => {
+    const box = headBoxOf(sal);
+    root.updateMatrixWorld(true);
+    return sal.head.root.worldToLocal(new THREE.Vector3(box.middleOwn[0], box.middleOwn[1], box.middleOwn[2]).applyMatrix4(sal.body.head.matrixWorld));
+  })();
+  const ankles = () => [wp(bone("foot_L")), wp(bone("foot_R"))];
+  const meshes: THREE.SkinnedMesh[] = [];
+  root.traverse((o) => { if ((o as THREE.SkinnedMesh).isSkinnedMesh && o.visible) meshes.push(o as THREE.SkinnedMesh); });
+  const v = new THREE.Vector3();
+  const every = tier === "rough" ? 1 : 3;
+  /** How far a point of his body is inside the table as drawn, at the most (what is within 170 mm of his right hold is his hand on the stack). */
+  const intoTable = (hold: Vec3): { m: number; where: string } => {
+    let worst = 0;
+    let where = "";
+    for (const mesh of meshes) {
+      const n = mesh.geometry.attributes.position!.count;
+      for (let i = 0; i < n; i += every) {
+        mesh.getVertexPosition(i, v).applyMatrix4(mesh.matrixWorld);
+        if (v.y < 0.6 || v.y > 0.76) continue;
+        if (Math.hypot(v.x - hold[0], v.y - hold[1], v.z - hold[2]) < 0.17) continue;
+        const d = table.inside(v.x, v.y, v.z);
+        if (d > worst) [worst, where] = [d, `${mesh.name} at ${f3([v.x, v.y, v.z])}`];
+      }
+    }
+    return { m: worst, where };
+  };
+  return { headOwn, ankles, intoTable };
+};
+
+// A single night may never choose both piles, or leave one just one stack
+// high. Draw the shipped man at both extremes. table.reserve-price checks
+// the player's order and the actual transfer without setting a pose.
+describe("the two reserve piles at the player's rail", () => {
+  for (const tier of ["rough", "film"] as const) {
+    it(`${tier}: Sal takes a low or high stack from either reserve without missing or stretching`, async () => {
+      await readTheList();
+      const seated = await seatThree(tier, true);
+      try {
+        const sal = seated.men.Sal as unknown as BuiltSal;
+        const root = sal.root;
+        const wp = (o: THREE.Object3D): Vec3 => o.getWorldPosition(new THREE.Vector3()).toArray() as Vec3;
+        const boneAt = (name: string) => wp(root.getObjectByName(name)!);
+        sal.stepped = false;
+        sal.pose(HOME_PERFORMANCE, 0);
+        root.updateMatrixWorld(true);
+        const { headOwn, ankles, intoTable } = await measuresFor(sal, tier);
+        const seat = { at: wp(root), forward: [0, 0, 1] as Vec3 };
+        const rest = fineRoom(FINE_PIVOTS.holdRest, seat.at, seat.forward);
+        const st = fineStepsOf(FINE.ticks, K);
+        const to = holdPointOf("Sal");
+        const reserves = pileSpots("You").slice(2);
+        expect(reserves).toHaveLength(2);
+        // Also try each neighbour's gaze and the 3 mm scatter of real piles.
+        // The extra turn of his shoulders used to leave his palm 54 mm short.
+        const looks = [0, -1, 1];
+        for (const { at: [x, z] } of reserves) for (const y of [0.755, 0.821]) for (const look of looks) {
+          const top: Vec3 = [x + 0.003 * look, y, z];
+          expect(canTakeMoney(top, seat.at, seat.forward)).toBe(true);
+          const ask = { kind: "purchase" as const, n: 1, top, to };
+          const world = startNight({ preset: "night.later", seed: 22 }).engine.world as World;
+          const s = world.men.Sal;
+          s.action = TAKE_ACTION;
+          s.actionSince = 0;
+          s.busyUntil = s.actionUntil = FINE.ticks;
+          s.args = fineArgs(ask.kind, ask.n, top, to) as (string | number)[];
+          if (look) {
+            const point: Vec3 = [look * 0.86, 1.2, 0];
+            s.lookPoint = s.lookFromPoint = point;
+            s.lookFromShoulders = s.lookFromEyes = null;
+            s.lookSince = 0;
+          }
+          const m = { grip: 0, ankle: 0, table: 0, at: "", head: 0, wrist: 0, slice: 0, reach: 0, touch: -1, drop: -1 };
+          let prev: { wrist: Vec3; head: Vec3 } | undefined;
+          let feet: Vec3[] | undefined;
+          for (let j = 0; j < st.steps; j++) {
+            const t = world.tick = j * K;
+            sal.drawAt(world, t);
+            root.updateMatrixWorld(true);
+            const wrist = boneAt("hand_R"), head = boneAt("head"), hold = wp(sal.body.holds.R);
+            const elbow = boneAt("forearm_R");
+            const length = far(boneAt("upper_arm_R"), elbow) + far(elbow, wrist);
+            m.reach = Math.max(m.reach, Math.abs(length - FINE_PIVOTS.armM));
+            const h = fineStepAt(j, FINE.ticks, K, ask, rest, seat);
+            if (h.arm >= 1) m.grip = Math.max(m.grip, far(hold, h.hold));
+            if (j === st.touch) m.touch = far(hold, top);
+            if (j === st.letGo) m.drop = far(hold, to);
+            if (prev) {
+              m.head = Math.max(m.head, far(head, prev.head));
+              m.wrist = Math.max(m.wrist, far(wrist, prev.wrist));
+            }
+            prev = { wrist, head };
+            const stood = ankles();
+            feet ??= stood;
+            m.ankle = Math.max(m.ankle, ...feet.map((p, i) => far(p, stood[i]!)));
+            const mid = headOwn.clone().applyMatrix4(sal.head.root.matrixWorld);
+            m.slice = Math.max(m.slice, far(headDrawnAt(world, t, config, { stepped: false }).p, mid.toArray()));
+            const inside = intoTable(hold);
+            if (inside.m > m.table) [m.table, m.at] = [inside.m, `step ${j}, ${inside.where}`];
+          }
+          console.log("RAIL TAKE", tier, top, m);
+          expect(m.touch).toBeGreaterThanOrEqual(0);
+          expect(m.touch).toBeLessThanOrEqual(STEPS.touchMostM);
+          expect(m.drop).toBeGreaterThanOrEqual(0);
+          expect(m.drop).toBeLessThanOrEqual(STEPS.touchMostM);
+          expect(m.grip).toBeLessThanOrEqual(BARS.holdLeftM);
+          expect(m.reach).toBeLessThan(0.0005);
+          expect(m.head).toBeLessThanOrEqual(STEPS.stepMostM);
+          expect(m.wrist).toBeLessThanOrEqual(STEPS.stepMostM);
+          expect(m.ankle).toBeLessThanOrEqual(BARS.ankleM);
+          expect(m.slice).toBeLessThanOrEqual(BARS.headSliceM);
+          expect(m.table, m.at).toBeLessThanOrEqual(BARS.intoTableM);
+        }
+      } finally {
+        seated.leave();
+      }
+    });
+  }
 });
 
 describe("the gag temper.sal.3: the fine is taken out of the player's pile by Sal's own hand", () => {
@@ -89,7 +219,6 @@ describe("the gag temper.sal.3: the fine is taken out of the player's pile by Sa
       // seatThree installs only Sal's fine. The page also animates his subsequent ante.
       const offSal = registerSalHandSteps(sal, config);
       try {
-        const table = await drawnTableOf(tier);
         const root = sal.root;
         const bone = (name: string): THREE.Object3D => root.getObjectByName(name)!;
         const wp = (o: THREE.Object3D): Vec3 => o.getWorldPosition(new THREE.Vector3()).toArray() as Vec3;
@@ -104,32 +233,7 @@ describe("the gag temper.sal.3: the fine is taken out of the player's pile by Sa
         expect(far([FINE_PIVOTS.holdRest[0] - hand[0], FINE_PIVOTS.holdRest[1] - hand[1], FINE_PIVOTS.holdRest[2] - hand[2]], FINE_PIVOTS.holdFromWrist)).toBeLessThan(0.0005);
         const armM = far(wp(bone("upper_arm_R")), wp(bone("forearm_R"))) + far(wp(bone("forearm_R")), wp(bone("hand_R")));
         expect(Math.abs(armM - FINE_PIVOTS.armM)).toBeLessThan(0.0005);
-        const headOwn = (() => {
-          const box = headBoxOf(sal);
-          root.updateMatrixWorld(true);
-          return sal.head.root.worldToLocal(new THREE.Vector3(box.middleOwn[0], box.middleOwn[1], box.middleOwn[2]).applyMatrix4(sal.body.head.matrixWorld));
-        })();
-        const ankles = () => [wp(bone("foot_L")), wp(bone("foot_R"))];
-        const meshes: THREE.SkinnedMesh[] = [];
-        root.traverse((o) => { if ((o as THREE.SkinnedMesh).isSkinnedMesh && o.visible) meshes.push(o as THREE.SkinnedMesh); });
-        const v = new THREE.Vector3();
-        const every = tier === "rough" ? 1 : 3;
-        /** How far a point of his body is inside the table as drawn, at the most (what is within 170 mm of his right hold is his hand on the stack). */
-        const intoTable = (hold: Vec3): { m: number; where: string } => {
-          let worst = 0;
-          let where = "";
-          for (const mesh of meshes) {
-            const n = mesh.geometry.attributes.position!.count;
-            for (let i = 0; i < n; i += every) {
-              mesh.getVertexPosition(i, v).applyMatrix4(mesh.matrixWorld);
-              if (v.y < 0.6 || v.y > 0.76) continue;
-              if (Math.hypot(v.x - hold[0], v.y - hold[1], v.z - hold[2]) < 0.17) continue;
-              const d = table.inside(v.x, v.y, v.z);
-              if (d > worst) [worst, where] = [d, `${mesh.name} at ${f3([v.x, v.y, v.z])}`];
-            }
-          }
-          return { m: worst, where };
-        };
+        const { headOwn, ankles, intoTable } = await measuresFor(sal, tier);
 
         const night = startNight({ preset: presetOfGag("temper.sal.3") });
         const world = night.engine.world as World;

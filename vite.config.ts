@@ -286,6 +286,7 @@ const NIGHT_TESTS = [
   "tests/shop.printpicture.film-nights.test.ts",
   "tests/table.bought.spread.test.ts",
   "tests/table.firstcall.test.ts",
+  "tests/table.reserve-price.test.ts",
   "tests/table.refusedkeys.test.ts",
   "tests/ui.placer-budget.test.ts",
   "tests/world.hand.skin.seat.test.ts",

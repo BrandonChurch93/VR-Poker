@@ -711,7 +711,9 @@ const laidAt = (
       const at: Vec3 = [fr.seat[0], fr.seat[1], fr.seat[2]];
       const fwd: Vec3 = [fr.f[0], 0, fr.f[2]];
       const step = fineStepAt(fine.j, fine.ticks, clockNumbers(c).tickHz / clockNumbers(c).puppetStepHz, fine.ask, fineRoom(FINE_PIVOTS.holdRest, at, fwd), { at, forward: fwd });
-      const on = fineOnHead(C, N, H, Qh as [number, number, number, number], step.up, step.forward, step.bend);
+      const on = fineOnHead(C, N, H, Qh as [number, number, number, number], step.up, step.forward, step.bend, step.rail);
+      // The look's contribution fades out as he rises over a reserve pile (man.ts).
+      if (step.rail) shoulderLook *= 1 - step.up;
       C = on.C;
       N = on.N;
       H = on.H;
