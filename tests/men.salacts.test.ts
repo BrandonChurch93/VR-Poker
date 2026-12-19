@@ -138,6 +138,32 @@ const play = async (preset: string, script: { tick: number; presses: string[] }[
   }
 };
 
+/**
+ * What a night says besides his acts, read on every tick it is played (for `play`'s `done`, which sees the world
+ * after each step): the game's happenings but for the lines, the sounds, and the lines that are cut.
+ */
+const watch = () => {
+  const game: { tick: number; read: number; kind: string; name?: string; seat?: string }[] = [];
+  const sounds = new Map<string, { tick: number; action: string; id: string; source: string | null }>();
+  const cut = new Set<string>();
+  let seen = -1;
+  return {
+    game,
+    read(w: World): void {
+      if (w.tick === seen) return;
+      seen = w.tick;
+      for (const e of w.game.happenings) {
+        const h = e as unknown as { kind: string; tick: number; name?: string; seat?: string };
+        if (h.kind !== "line_said") game.push({ tick: h.tick, read: w.tick, kind: h.kind, ...(h.name !== undefined ? { name: h.name } : {}), ...(h.seat !== undefined ? { seat: h.seat } : {}) });
+      }
+      for (const e of w.sound.events) sounds.set(`${e.tick} ${e.action} ${e.kind} ${e.id} ${e.source}`, { tick: e.tick, action: e.action, id: e.id, source: e.source ?? null });
+      for (const l of w.talk.speaking) if (l.cutTick !== null && l.cutTick !== undefined) cut.add(`${l.speaker} ${l.lineId} cut on ${l.cutTick}`);
+    },
+    sounds: () => [...sounds.values()],
+    cutLines: () => [...cut],
+  };
+};
+
 /** The one answer of his to `event` in what was played. */
 const oneAnswer = (p: Played, event: string, lineId: string) => {
   const things = p.things.filter((t) => t.name === event);
@@ -242,7 +268,11 @@ describe("Sal moves with the lighter and the fist, not a second time with his wo
     ["hands.fist.sal", "H1.04", "lean back", 27, -1],
   ] as const) {
     it(`${id}: one ${lean}, without breaking a payment or holding the ante`, async () => {
+      // What the night says besides his acts, read on every tick as it is played: the game's happenings (but for
+      // the lines), the sounds, and any line that is cut.
+      const heard = watch();
       const p = await play(presetOfGag(gag), [], (q, w) => {
+        heard.read(w);
         const l = q.lines.find((r) => r.id === id);
         return !!l && w.tick > l.until + 40;
       }, 1800);
@@ -256,8 +286,76 @@ describe("Sal moves with the lighter and the fist, not a second time with his wo
       const travel = Math.max(...x.inIt.map((t) => sign * (t.head[2] - x.before.head[2])));
       expect(travel, "head travels in the direction the script calls for").toBeGreaterThan(0.01);
       if (gag === "use.lighter.flame.sal") {
-        expect(p.starts.find((s) => s.action === TAKE_ACTION)?.until).toBe(x.a.tick);
+        // BY THE ORDER OF WHAT HAPPENS, not by a tick (the lead's B12287, Dec 19, 2026). The price is taken before
+        // the serve now, so the answer no longer begins on the payment's last tick (MEASURED that day: take 36 to
+        // 336, serve to 920, the thing read on 942, the answer 944 to 1064, the game's nudge_due read on 986).
+        // THE PAYMENT AND THE SERVE: the payment is whole, the serve begins after it, the lighter is handed over
+        // before it is used, and no serve is going when the answer begins.
+        const take = p.starts.find((s) => s.action === TAKE_ACTION);
+        expect(take, "he takes the lighter's price").toBeDefined();
+        expect(p.starts.filter((s) => s.tick > take!.tick && s.tick < take!.until).map((s) => s.action), "nothing of his begins inside the payment").toEqual([]);
+        const serves = p.starts.filter((s) => s.action === "serve");
+        expect(serves.length, "he serves the lighter").toBeGreaterThan(0);
+        expect(serves[0]!.tick, "the serve begins after the payment is over").toBeGreaterThanOrEqual(take!.until);
+        const bought = p.things.find((e) => e.name === "buy.lighter");
+        expect(bought, "the lighter is handed over").toBeDefined();
+        expect(bought!.tick, "it is handed over in the serve").toBeGreaterThan(serves[serves.length - 1]!.tick);
+        expect(x.read, "it is used after it is handed over").toBeGreaterThan(bought!.tick);
+        expect(serves.filter((s) => s.until > x.a.tick).map((s) => s.tick), "no serve is going when the answer begins").toEqual([]);
         expect(x.cut).toBeNull();
+        // THE ANTE IS NOT HELD by the payment or the serve: the three antes are paid in the game's order and at
+        // the game's own pace (his as long after Vince's as Vince's is after Donnie's, read from this night), and
+        // his hands begin the game's call and his own ante on his next puppet step after the game's word.
+        const paid = heard.game.filter((g) => g.kind === "ante_paid");
+        expect(paid.map((g) => g.seat), "the antes paid, in the game's order").toEqual(["Donnie", "Vince", "Sal"]);
+        expect(paid[2]!.tick - paid[1]!.tick, "his ante is paid as long after Vince's as Vince's is after Donnie's").toBe(paid[1]!.tick - paid[0]!.tick);
+        for (const [kind, action] of [["ante_called", "call the ante"], ["ante_paid", "ante"]] as const) {
+          const word = heard.game.find((g) => g.kind === kind && (kind === "ante_called" || g.seat === "Sal"));
+          const act = p.starts.filter((s) => s.action === action);
+          expect(word, `the game's ${kind}`).toBeDefined();
+          expect(act.length, `times his "${action}" begins`).toBe(1);
+          expect(act[0]!.tick, `his "${action}" begins at or after the game's word`).toBeGreaterThanOrEqual(word!.tick);
+          expect(act[0]!.tick - word!.read, `ticks from the game's ${kind} to his "${action}"`).toBeLessThanOrEqual(K + 1);
+        }
+        // NO NUDGE BEFORE ITS TIME: a nudge of the game comes due with the answer going (the case); no nudge of his
+        // begins from the thing to the answer's end, and that one is not begun later either.
+        const dues = heard.game.filter((g) => g.kind === "nudge_due");
+        const inAnswer = dues.filter((d) => d.read >= x.a.tick && d.read < x.a.until);
+        expect(inAnswer.length, "the case: a nudge of the game comes due with the answer going").toBeGreaterThan(0);
+        const nudges = p.starts.filter((s) => s.action === "nudge");
+        expect(nudges.filter((n) => n.tick >= x.read && n.tick < x.a.until).map((n) => n.tick), "no nudge of his begins from the thing to the answer's end").toEqual([]);
+        expect(heard.sounds().filter((s) => s.source === "seat:Sal" && s.tick >= x.a.tick && s.tick < x.a.until).map((s) => `${s.id}@${s.tick}`), "no sound of his seat in the answer (a nudge's knock)").toEqual([]);
+        // The talk's own reminder of that nudge_due is still said, once: the talk's, on its own tick.
+        for (const d of inAnswer) expect(p.spoken.filter((s) => s.cue === d.tick).length, `lines set off by the nudge_due of tick ${d.tick}`).toBe(1);
+        // THE NUDGE AFTER: each nudge_due of the game after the answer begins one nudge of his on his next puppet
+        // step, played whole, with its knock heard in it; and there is no other nudge.
+        const later = dues.filter((d) => d.read >= x.a.until);
+        expect(later.length, "a nudge of the game comes due after the answer, in the night played").toBeGreaterThan(0);
+        expect(nudges.length, "one nudge of his for each nudge_due after the answer, and no other").toBe(later.length);
+        const last = p.ticks[p.ticks.length - 1]!.tick;
+        later.forEach((d, i) => {
+          const n = nudges[i]!;
+          expect(n.tick, "the nudge begins at or after the game's word").toBeGreaterThanOrEqual(d.tick);
+          expect(n.tick - d.read, "ticks from the game's word to his nudge's first tick").toBeLessThanOrEqual(K + 1);
+          expect(last, "the night is played past the nudge's last tick").toBeGreaterThanOrEqual(n.until);
+          expect(p.starts.filter((s) => s.tick > n.tick && s.tick < n.until).map((s) => s.action), "nothing of his begins inside the nudge").toEqual([]);
+          expect(heard.sounds().filter((s) => s.id === "table.knock" && s.source === "seat:Sal" && s.tick >= n.tick && s.tick < n.until).length, "his knock is heard in the nudge").toBe(1);
+        });
+        // NO SOUND IS CUT: none is stopped and no line is cut, the whole night.
+        expect(heard.sounds().filter((s) => s.action === "stop").map((s) => `${s.id}@${s.tick}`), "no sound is stopped").toEqual([]);
+        expect(heard.cutLines(), "no line is cut").toEqual([]);
+        // NOTHING OF THE POKER IS HELD: the same night with the lighter bought and not used has the same
+        // happenings of the game on the same ticks, but for the thing done itself.
+        const control = watch();
+        const c = await play(presetOfGag("buy.lighter"), [], (q, w) => {
+          control.read(w);
+          return q.ticks.length >= p.ticks.length;
+        }, 1800);
+        expect(c.ticks.length, "the control night is played as long").toBe(p.ticks.length);
+        expect(c.things.filter((e) => e.name === gag), "the control night has no flame").toEqual([]);
+        expect(control.game.length, "the control night has happenings of the game to compare").toBeGreaterThan(0);
+        expect(heard.game.filter((g) => !(g.kind === "thing_done" && g.name === gag)), "the game's happenings against the night with no flame").toEqual(control.game);
+        console.log(`MEASURED ${id}, by order: payment ${take!.tick} to ${take!.until}; serves ${serves.map((s) => `${s.tick} to ${s.until}`).join(", ")}; handed over ${bought!.tick}; thing read ${x.read}; antes paid ${paid.map((g) => `${g.seat} ${g.tick}`).join(", ")}; nudge_due read ${dues.map((d) => d.read).join(", ")} (in the answer: ${inAnswer.map((d) => d.read).join(", ")}); his nudges ${nudges.map((n) => `${n.tick} to ${n.until}`).join(", ")}; the game's happenings ${heard.game.length} against ${control.game.length} with no flame.`);
       } else {
         expect(x.cut?.action).toBe("call the ante");
         expect(x.end).toBeLessThan(x.line.since);
