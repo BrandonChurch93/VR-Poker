@@ -60,7 +60,7 @@ At a desktop, the mouse hands:
 | Crack the roll of quarters | Pick up the roll. Hold it over the padded rail on your right and press T to break it open. Over the felt it stays in one piece. |
 | Take loose quarters | Click and hold for one quarter. Shift+click and hold for a handful of nearby quarters. Aim at a man and release to throw. |
 | Drop a quarter or peanut into a glass | Pick up a loose quarter or a peanut. Point at the opening of an upright glass within reach and release the mouse button. No T needed. To toss a peanut into a glass beyond reach, point at the glass, hold E to lean in, aim again inside the rim and release the mouse button while still holding E. |
-| Tab or Q | Switch hands without passing the item. To buy, hold the house card, press F, then Tab, release and click a price. With both hands full, switch hands, release the button and press again to carry what that hand holds. |
+| Tab or Q | Switch hands without passing the item. To draw, hold the fan, press Tab and release the button. Use your free hand to drag cards past the line one at a time. To buy, hold the house card, press F, then Tab, release and click a price. With both hands full, switch hands, release the button and press again to carry what that hand holds. |
 | Space or K | Knocks on the felt with a free hand: check, or keep all five. |
 | F | Turns what you hold. With a newly picked-up fan, press F once to see your cards. Press F again to show them to the men. With the boombox, press F once to see the cassette door. |
 | Up arrow | Lifts what the hand holds, as the wheel does. |
