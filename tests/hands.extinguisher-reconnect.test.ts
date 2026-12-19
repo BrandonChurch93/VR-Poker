@@ -1,8 +1,9 @@
-// Drive the controller source, not the world. The off hand keeps the five cards
-// while the spraying hand loses its pose and comes back over the settled lever.
+// Drive controllers or WebXR joints, not the world. Only a full session
+// break takes the fan from the other hand. Its five cards must still return.
 import type { GameEvent } from "../src/game/events";
 import { extinguisherSkin } from "./helpers/extinguisher-skin";
-import { shownCurls } from "../src/hands/skeleton";
+import { jointsOf, shownCurls } from "../src/hands/skeleton";
+import { jointSession, type HandLoss } from "./helpers/joint-session";
 
 import { scriptFor } from "../src/hands/player-script";
 import { createRandom } from "../src/core/random";
@@ -13,7 +14,7 @@ import { handOf } from "../src/scenes/table/cards";
 import { roomBlastShare } from "../src/scenes/room/effects";
 import { usePieces } from "../src/shop/uses";
 import * as THREE from "three";
-import { beforeAll, expect, it } from "vitest";
+import { afterEach, beforeAll, expect, it, vi } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import { stillInputs, type HandSide, type Pose, type Quat, type Thing, type Vec3 } from "../src/core/world";
@@ -42,7 +43,7 @@ const fromTo = (a: Vec3, b: Vec3): Quat => {
   return [q.x, q.y, q.z, q.w];
 };
 
-const played = (item: string, side: HandSide, trade: boolean) => {
+const played = async (item: string, side: HandSide, trade: boolean, loss?: HandLoss) => {
   const night = startNight({ preset: "night.later", seed: 1987, byHands: true, autoplay: false });
   const world = night.engine.world;
 
@@ -57,21 +58,30 @@ const played = (item: string, side: HandSide, trade: boolean) => {
   let manual = false,
     buying = false;
   const source = controllerHands(() => ({ head, left: ctrl.left, right: ctrl.right }), stillInputs(0, config));
+  const xr = loss ? await jointSession(side, loss, () => night.engine.lastInputs ?? null) : null;
 
   /** The pinch the controller's trigger gave the game on the last tick (the shop reads the source's own: src/shop/hears.ts). */
   let given = 0;
   night.setSource({
-    name: source.name,
+    name: xr ? "tracked" : source.name,
     at(tick, w) {
       const h = hands.at(tick, w);
-      ctrl[fan] = emulatedController(h.hands[fan]);
+      if (!xr) ctrl[fan] = emulatedController(h.hands[fan]);
       if (!manual) {
-        ctrl[side] = emulatedController(h.hands[side]);
+        if (!xr) ctrl[side] = emulatedController(h.hands[side]);
         want[side] = h.hands[side].wrist;
         head.p = h.head.p;
         head.q = h.head.q;
       }
-      const i = source.at(tick, w);
+      const readJoints = (session: NonNullable<typeof xr>) => {
+        const joints = { left: h.hands.left.joints!, right: h.hands.right.joints! };
+        if (manual) {
+          const curl = ctrl[side].squeeze ? 0.95 : 0.1;
+          joints[side] = jointsOf(side, want[side], ctrl[side].trigger, [0.05, 0.1, curl, curl, curl]);
+        }
+        return session.read(tick, w, head, joints, manual && ctrl[side].grip === null);
+      };
+      const i = xr ? readJoints(xr) : source.at(tick, w);
       const presses = [...i.presses];
       if (buying) {
         presses.push(`shop.buy:${item}`);
@@ -150,8 +160,13 @@ const played = (item: string, side: HandSide, trade: boolean) => {
     }
     if (guard) {
       expect(mine().map((c) => c.id)).toEqual(original);
-      expect(world.hands[fan].holds).toBe(FAN_ID);
-      expect(mine().filter((t) => t.heldBy === fan)).toHaveLength(5);
+      if (xr?.ended()) {
+        expect(world.hands[fan].holds).toBeNull();
+        expect(mine().every(c => !c.heldBy)).toBe(true);
+      } else {
+        expect(world.hands[fan].holds).toBe(FAN_ID);
+        expect(mine().filter((t) => t.heldBy === fan)).toHaveLength(5);
+      }
     }
   };
   const wait = (ok: () => boolean, tag: string) => {
@@ -241,6 +256,7 @@ const played = (item: string, side: HandSide, trade: boolean) => {
       .map((d) => d.event)
       .filter((e) => e.startsWith("use."));
   return {
+    xr,
     rearm,
     swaps,
     trackStop,
@@ -273,13 +289,21 @@ beforeAll(async () => {
   await readTheList();
 });
 
-for (const mode of ["call", "trade", "trade-repress"] as const)
+afterEach(() => vi.unstubAllGlobals());
+
+for (const mode of ["call", "trade", "trade-repress", "joint", "source", "session"] as const)
   for (const hand of ["right", "left"] as const)
-    it(`stops a ${hand}-hand spray on loss, ignores a closed return and resumes poker: ${mode}`, () => {
+    it(`stops a ${hand}-hand spray on loss, ignores a closed return and resumes poker: ${mode}`, async () => {
       const trade = mode !== "call",
-        repeat = mode === "trade-repress";
+        repeat = mode === "trade-repress" || mode === "source";
       const item = "extinguisher";
-      const n = played(item, hand, trade);
+      const lossKind = mode === "joint" || mode === "source" || mode === "session" ? mode : undefined;
+      const n = await played(item, hand, trade, lossKind);
+      const pinch = (shut: boolean) => {
+        if (!n.xr) expect(n.given()).toBe(shut ? 1 : 0);
+        else if (shut) expect(n.given()).toBeGreaterThanOrEqual(0.7);
+        else expect(n.given()).toBeLessThanOrEqual(0.4);
+      };
       const { world, side, fan, play, wait, pend, mine } = n;
       const ids = mine().map((c) => c.id),
         total = world.game.view!.totalDollars;
@@ -307,18 +331,18 @@ for (const mode of ["call", "trade", "trade-repress"] as const)
           n.step(75);
 
           expect(world.hands[side].tracked).toBe(true);
-          expect(n.given()).toBe(1);
+          pinch(true);
           expect(world.hands[side].holds).toBeNull();
           if (trade) {
             n.set({ squeeze: 0 });
             n.step(18);
-            expect(n.given()).toBe(1);
+            pinch(true);
             n.set({ squeeze: 1 });
             n.step(18);
-            expect(n.given()).toBe(1);
+            pinch(true);
             n.set({ trigger: 0 });
             n.step(18);
-            expect(n.given()).toBe(0);
+            pinch(false);
           }
           n.set({ trigger: 0, squeeze: 0 });
           n.step(18);
@@ -339,7 +363,7 @@ for (const mode of ["call", "trade", "trade-repress"] as const)
         n.go({ p: add(n.want[side].p, sub(carried, n.inHand().p)), q: n.want[side].q }, 50, SEAT);
         n.step(10);
         if (trade && closed) {
-          expect(n.given()).toBe(1);
+          pinch(true);
           expect(probe("trigger through retake")).toBeLessThan(0.001);
           n.set({ trigger: 0 });
           n.step(12);
@@ -368,7 +392,10 @@ for (const mode of ["call", "trade", "trade-repress"] as const)
       expect(usePieces(world, world.tick, () => {}).blast).toBe(true);
       const loss = world.tick;
       n.trackStop();
-      n.set({ grip: null });
+      if (mode === "session") {
+        await n.xr!.reconnect();
+        expect(world.tick).toBe(loss);
+      } else n.set({ grip: null });
       n.step(1);
       expect(world.hands[side].tracked).toBe(false);
       expect(world.hands[side].holds).toBeNull();
@@ -400,6 +427,13 @@ for (const mode of ["call", "trade", "trade-repress"] as const)
       n.go(restPose(side, config), 45);
       n.step(8);
       n.script();
+      if (mode === "session") {
+        play({ do: "drop", hand: fan }, { do: "rest", hand: fan });
+        wait(() => mine().every(c => !c.heldBy && c.asleep && !c.data.path), "returned row");
+        play({ do: "take", hand: fan, thing: FAN_ID }, { do: "look", hand: fan });
+        expect(mine().filter(c => c.heldBy === fan)).toHaveLength(5);
+        expect(mine().map(c => c.id)).toEqual(ids);
+      }
       if (trade) {
         expect(pend()).toBe("You:draw");
         expect(n.swaps).toEqual([]);
