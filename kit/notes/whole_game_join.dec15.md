@@ -1389,3 +1389,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 11:05 PM MT Dec 18, B12236: the lead's B12236-deck-work.tgz (sha256 71f66a9a0aec, 634 src files) unpacked as src of a new scratch folder pb1 (src tree id 11cf2c6be22f); nothing in it changed. Stop now 12:18 AM MT.
 - MEASURED on pb1: 17 mouse points within 30 mm of the deck top at his draw: look flag on 0, new thing named 0, in a hand 0, told 0, pile moved 0 mm, wrist 0.2 mm. Dealt-card positive test: Tests 1 passed (1).
 - MEASURED: my compact test v3 discards row was red by my row's fault (it pressed before a discard lay); v4 queued. My push controls on A1: group 1 hit my 560 s guard, group 2 stopped by me for B12236: NOT MEASURED.
+
+- 11:16 PM MT Dec 18, B12236, MEASURED compact mouse pile press test v4 (3 rows): lead's tree Tests 3 passed (3); A1 stock 3 passed (3); A1 B12196 alone 3 failed (3) and A1 B12196 + my take rule 3 failed (3), each at the look flag.
+- MEASURED 17 mouse points, lead's tree: deck at draw, discards after fold, deck after fold: look on 0, named 0, in a hand 0, told 0, moved 0 mm. A1 B12196 alone at the discards: look on 17 of 17.
+- MEASURED my held-card probe shut the hand 423 mm from Sal's card (the card moved): not a closing on it; corrected to NOT MEASURED. Mail 2482 sent 11:11 PM. pa1 back at base.
