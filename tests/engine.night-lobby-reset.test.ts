@@ -290,8 +290,8 @@ describe("B8404: byHands/autopilot leave parity and dirty lobby reset", () => {
   }, 60_000);
 
   it("B8456: holds ui.screen === 'seated' through final bust lines, then saves memory before 'over'", () => {
-    // Case B: final bust (lost_keys_hand) — Donnie's closing B12.16 finishes uncut, memory saves lastNightBust=true,
-    // and Night 2 opens with B12.m06 instead of first-night E1.m01.
+    // Case B: final bust (lost_keys_hand). Stay seated across the pauses and through Vince's last word.
+    // Night 2 opens with B12.m06 instead of first-night E1.m01.
     {
       const bag = new Map<string, string>();
       const store: Store = { getItem: (k) => bag.get(k) ?? null, setItem: (k, v) => void bag.set(k, v) };
@@ -300,8 +300,7 @@ describe("B8404: byHands/autopilot leave parity and dirty lobby reset", () => {
       let remembered = false;
       let nightOverTick = -1;
       let gameOverTick = -1;
-      let sawB1216WhileSeated = false;
-      const closing = new Map<string, { cut: number | null }>();
+      const closing = new Map<number, { line: string; end: number; cut: number | null }>();
       while (w1.ui.screen !== "over" && w1.tick < 150000) {
         n1.engine.step(1);
         if (w1.game.view?.nightOver && nightOverTick < 0) nightOverTick = w1.tick;
@@ -314,11 +313,10 @@ describe("B8404: byHands/autopilot leave parity and dirty lobby reset", () => {
           expect(w1.ui.screen).toBe("seated");
         }
         for (const s of w1.talk.speaking) {
-          if (s.lineId === "B12.15" || s.lineId === "B12.16") {
-            const prev = closing.get(s.lineId);
-            closing.set(s.lineId, { cut: s.cutTick ?? prev?.cut ?? null });
-            if (s.lineId === "B12.16" && w1.ui.screen === "seated") sawB1216WhileSeated = true;
-          }
+          if (s.momentId !== "B12.m04") continue;
+          expect(w1.ui.screen).toBe("seated");
+          const prev = closing.get(s.startTick);
+          closing.set(s.startTick, { line: s.lineId, end: s.endTick, cut: s.cutTick ?? prev?.cut ?? null });
         }
       }
       expect(nightOverTick).toBeGreaterThan(0);
@@ -326,9 +324,12 @@ describe("B8404: byHands/autopilot leave parity and dirty lobby reset", () => {
       expect(w1.game.over).toBe(true);
       expect(w1.ui.screen).toBe("over");
       expect(remembered).toBe(true);
-      expect(sawB1216WhileSeated).toBe(true);
-      expect(closing.get("B12.15")?.cut).toBeNull();
-      expect(closing.get("B12.16")?.cut).toBeNull();
+      const farewell = [...closing.values()];
+      expect(farewell.map(s => s.line)).toEqual(["B12.15", "B12.16", "B12.17"]);
+      for (const s of farewell) {
+        expect(s.cut).toBeNull();
+        expect(gameOverTick).toBeGreaterThanOrEqual(s.end);
+      }
 
       const saved = loadMemory("live", store);
       expect(saved.nightsPlayed).toBe(1);

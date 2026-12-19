@@ -238,8 +238,8 @@ export interface Talk {
   vinceSawCards(): boolean;
   /** Is anything of level 1 or 2 waiting or being said? */
   busy(): boolean;
-  /** On keeping the keys, only Sal's farewell holds the end, not all queued reactions. */
-  keptKeysPending(): boolean;
+  /** Only the farewell for this outcome holds the end, including the gaps between speakers. */
+  keysFarewellPending(outcome: "kept" | "lost"): boolean;
   /** Read only. A shop act waits for its own voice, never for unrelated talk or a silent direction. */
   shopMomentPending(event: string, tick: number): boolean;
   /** What to keep for the next night. */
@@ -1820,8 +1820,10 @@ export const createTalk = (options: TalkOptions): Talk => {
     linesSetOff,
     vinceSawCards: () => vinceSaw,
     busy: () => queue.some((p) => p.level <= 2) || liveVoices().some((v) => v.level <= 2),
-    keptKeysPending: () => queue.some(p => p.moment.id === "B12.m05")
-      || liveVoices().some(v => v.play.moment.id === "B12.m05"),
+    keysFarewellPending: (outcome) => {
+      const id = outcome === "kept" ? "B12.m05" : "B12.m04";
+      return queue.some(p => p.moment.id === id) || liveVoices().some(v => v.play.moment.id === id);
+    },
     shopMomentPending: (event, tick) => {
       const own = (p: Play) => p.event === event && p.raised === tick;
       return queue.some(p => own(p) && p.items.some((item, i) => i >= p.idx && !item.actOnly))
