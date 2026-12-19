@@ -60,6 +60,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 906, Dec 19, 2026, 9:39:13 AM MT. Decision needed: None. Attached VR Poker - Working Look 2657 - Closed hands at the draw (640x360, SHA256 f9e147fa) and 2656 - Dealing after one ante (832x468, 77c23ecc), Preview 01 - One Whole Hand (1280x720, 6a5c812f). Controller emulator on the gameplay line, not a physical Quest or a new release. Existing signed-out address T8. No review or phase advanced.
+
 - Status 905, Dec 19, 2026, 9:28:35 AM MT. Decision needed: None. Attached VR Poker - Working Look 2655 - Taking the ten after reopening and 2656 - Dealing after one ante (832x468, SHA256 prefixes 819bbbfa and 77c23ecc; receiptT/out/work/lead/B12503.JVF0uGZ3/Status904 and Status905), and VR Poker - Preview 01 - One Whole Hand (1280x720, earlier completed hand). MEASURED in the 4bc87c256 controller-emulator record: closed hands empty at 3708, stack.You.14 in the left at 3778 with $200 and $30 still in the pot, both free at 4173 with $190 and $40. First betting turn 4745 after one $10 payment. Twenty cards and twenty deal sound events, NOT twenty verified audible starts. Not physical hardware or a public update.
 
 - Status 904, Dec 19, 2026, 9:12:52 AM MT. Decision needed: None. Attached VR Poker - Working Look 2654 - No pickup on returning with closed hands and 2655 - Taking the ten after reopening (832x468; 8c9264b1 and 819bbbfa, receiptT/out/work/lead/B12503.JVF0uGZ3/Status904). STATED by seat_input_tester on 4bc87c256, WebXR emulator: no grab through 96 ticks with grips closed ($200 and $30). Reopened then gripped at 3730, carry 3778, release 3794, charged once by 3871, deal 4173 ($190 and $40, $800 in play). Not a public or physical Quest test. Reattached the latest finished VR Poker - Preview 01 - One Whole Hand - 1280x720 (167 s; not a new render). Next Look 2656.
@@ -1276,15 +1278,17 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 19, 2026, 9:33 AM MT
+- Tick: Dec 19, 2026, 9:40 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 309 h 04 min (open); phase 4 309 h 04 min (open); phase 5 309 h 04 min (open); phase 6 84 h 19 min (open); phase 7 84 h 19 min (open).
-- Last status: Dec 19, 2026, 9:28 AM MT, 5 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 309 h 11 min (open); phase 4 309 h 11 min (open); phase 5 309 h 11 min (open); phase 6 84 h 26 min (open); phase 7 84 h 26 min (open).
+- Last status: Dec 19, 2026, 9:39 AM MT, 1 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
+
+Dec 19, 9:39 AM MT. Phases 0 to 2 done; 3 paused; 4 to 7 active; 8 pending. Two audio recovery changes now on the gameplay branch, not on the public page. Hand timing, interruptions, deliveries, character contact, XR, joined gates and recheck of the whole night remain. No score.
 
 Dec 19, 9:28 AM MT. Phases 0 to 2 done, 3 paused, 4 to 7 in parallel, 8 pending. No new gate or review. Working on desktop release and regrip, controller re-entry, undelivered orders, the men paying, and recovery at audio startup.
 
@@ -5028,6 +5032,12 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 
 - B12724 to B12727, 9:31 to 9:32 AM MT. Glass report 809: STATED D11 still jumps 22.1 mm on release; keep D6 separate, ask once for a clear place using the table's existing clearance, arrive by wrist before release. Check actual use of the eighteen items after the mixed queue test. MEASURED draw4bc emulator at 5421: empty hands, $190/$40 and 117 unchanged snapshots. The test waited for automatic pickup and timed out, not evidence that a manual pickup failed. Test the actual pickup and join next. No new paid work, address, or review.
 
+- B12728 to B12733, Dec 19, 9:33 to 9:36 AM MT. Playback recovery 83ca8899320626b4b4c9267b6cf9b17e847ba3e3 and first-probe recovery 4d61a52cc3769e33e31ed17b58998faff9414c01 pushed to lead/gameplay-096ef406 over 4bc87c256. B12720-S2 records 195 passes in 10 files, 57.36 s. MEASURED B12721 lower, across and dual violation lists empty but still holding stack.You.13. B12722 is control63 mouse 40f19a7f4f, not latch04. Hand preview's earlier exchange attempt rejected. No script, rule or clock waiver.
+
+- B12734 to B12739, 9:36 to 9:38 AM MT. MEASURED control63 B12729-resume: on cancel at 9090, stationary or stale input still holds .13 with .12 staged, no debit; press before the aim move pays at 9287, press after the move misses that tick. Historical replay checks remain red. STATED first changes to held cards at 6082 vs 6083 and 6284 vs 6290, exchange at 6486 vs 6509. Matching some event digests by shifting the timestamps is not a pass. Browser packet 4b310639: two stopped requests, Opus decoded, stage ready, another reload still waiting. Not proof of end-to-end output. Check the metadata wait and unmuted click separately. Clippers B12686 packet b2b80acb retained off branch. Controller draw reached one exchange and a dealt card; test pickup by hand, not by waiting.
+
+- B12740 to B12745, 9:38 to 9:40 AM MT. MEASURED B12740-after.log on control63 with a fresh down at the aim. Both tens still owned by You at 9287 (190/60), then one push, both in the pot and Vince due at 9288 (170/80); unchanged at 9289. No second debit, 52 cards and 800 dollars conserved. Forwarded to wager tester. B12742 latch04 actual carry and atAim trials begun. STATED M1 follows pointer tremor into a false clippers contact and stock may trip after release; do not join. No forced toss for a still card. Continue independent controls on real movements.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -5155,6 +5165,8 @@ none
 none
 
 ## Open items
+
+- Dec 19, 9:40 AM MT. Correct both physical ante routes with the original count, no clock offsets. Preserve the distinction between stationary, actual drag and a deliberate new aim after focus loss. Guard tooth/skin contact after release. Verify new audio after a real click and reload, manual return of fifth card, keys and repeated visits. Still need joined gates, proof from the exact game commit, real delivery files and signed-out recheck. Physical Quest UNKNOWN. No spending or quality round.
 
 - Dec 19, 9:32 AM MT. Still to close: both ante paths (the right reaches the felt a tick early on reach85); cancellation, immediate retry, regrip and dual release without a hand jump; verify the replacement by hand. Resolve reserve-payment, darts, glass, clippers, mixed orders, startup retry and metadata. Then the joined game checks, clean shader proof, parts, grips, determinism, whole night, host check and signed-out release, remaining kit files, freeze and QA. Physical Quest and embed permission remain separate. No paid call or second site.
 
@@ -5883,6 +5895,8 @@ none
 
 ## Running jobs
 
+- Dec 19, 9:40 AM MT. 76127, 80627, 17688 and 92046 finished; B12734 and B12740 conclusions above. 62699 from 9:39:55 MT, receiptT/out/work/lead/B12503.JVF0uGZ3/latch04, B12742-{fromGrip,atAim}.log, each 160 s expected, 320 s cap. CPU only. No renders or local builds below 5 GB.
+
 - Dec 19, 9:32 AM MT. Lead CPU probes in receiptT/out/work/lead/B12503.JVF0uGZ3: 76127 B12721 lower/across/dual (148 s expected, cap 296 s per route); 80627 B12722 original/fromGrip/atAim (160 s expected, cap 320 s per replay). B12674, B12676, B12677, B12679, B12695, B12720 ended; partial runs distinguished in Decisions. No local build or render under the 5 GB floor.
 
 - Dec 19, 9:15 AM MT. CPU only, under receiptT/out/work/lead/B12503.JVF0uGZ3. B12655 and B12663 to 73, 75 closed. 78797 B12674-men.log from 9:11:53 (305 s expected, cap 610 s), 51532 B12677-men-near.log from 9:14:02 (390 s expected, cap 780 s), 37861 B12676-near.log from 9:14:40 (68 s expected, cap 136 s). No local build or render below the 5 GB disk floor.
@@ -6579,6 +6593,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 19, 9:40 AM MT. MEASURED same ten running: table_builder_twenty 10:14 clippers, talk_builder 10:32 startup, hand_preview_operator 10:33 interrupted drag, men_builder 10:35 reserve, wager_browser_tester 10:35 regrip, table_builder_twentyone 10:42 false dart, shop_wire_builder 10:43 glass release, shop_builder 10:46 queue and all eighteen, seat_input_tester 10:51 browser audio and draw, whole_game_joiner 10:54 XR, keys, fan and joined gates. Limits AM MT. No new builders.
 
 - Dec 19, 9:32 AM MT. Same ten builders. AM MT check limits: table_builder_twenty 10:14 clippers; talk_builder 10:32 sound metadata; hand_preview_operator 10:33 interrupted drag; men_builder 10:35 reserve; wager_browser_tester 10:35 retry through 12778; table_builder_twentyone 10:42 dart; shop_wire_builder 10:43 two-glass release; shop_builder 10:46 queue/revisit and eighteen live; seat_input_tester 10:51 S2 and manual draw; whole_game_joiner 10:54 XR, keys/fan and joined checks. No new team or manager routing.
 
@@ -9121,6 +9137,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 19, 9:40 AM MT. Main fetched, fast-forward checked at 2a4a8e1eac9fe0e70b957ec9ceba940719c723c8. Status 906 clock and journal only to main. Separate gameplay commits 83ca88993 and 4d61a52cc above. No deployment.
+
 - Dec 19, 9:32 AM MT. Fetched main, ff-only current at fb82685509058eadcd8eea96ceff250f57ab185a. Status 905 is clock and journal only. Gameplay checks still on 4bc87c256af318d264fad71885d5175573389ddf, not T8.
 
 - Dec 19, 9:15 AM MT. Main fetched, fast-forward checked at 9b244d071e78c19aa11aa293118116a7eba93129. Gameplay remote still 4bc87c256af318d264fad71885d5175573389ddf. Only clock and journal to main for Status 904.
@@ -9797,6 +9815,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 19, 2026, 9:39:13.103 AM MT. Status 906 delivered, 10m37.819s after 905. Stamped after compaction. Routine notification suppressed, none held. Status 907 window 9:49:13.103 to 10:09:13.103 AM MT. MEASURED approved copy: 15 strict manifest hashes, all 16 objects match tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Quality paused, 0 of 36 h, no new audio calls.
 
 - Dec 19, 2026, 9:28:35.284 AM MT. Status 905, 15m42.689s after 904. Routine notice suppressed, nothing held. Status 906 window 9:38:35.284 to 9:58:35.284 AM MT. MEASURED 14 keys, 15 strict hashes, 16 matching objects from protected copies against 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798; ledger 8d34d6f9 unchanged, no purchases. Clock 0/36 h, 18 reserved. Gameplay continues with the three supplied Tripo men.
 
