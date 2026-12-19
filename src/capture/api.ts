@@ -292,6 +292,12 @@ export const createStage = (o: StageOptions) => {
       }
       return pressed.length ? { ...from, presses: [...from.presses, ...pressed.splice(0)] } : from;
     },
+    // The headset's own sample of the tick after a session ended. The page's queued presses and the mouse
+    // are left as they are; the live fade (above) reads no hand.
+    observe: (tick, world) => {
+      if (world.game.over && !stepped && night?.engine.lastInputs) return;
+      if (headset && headsetHands && headset.latest()) headsetHands.at(tick, world);
+    },
   }, () => headset?.latest() ?? null);
   const startGame = (name: string, useSeed: number | null) => {
     // In live play with no preset named, what is remembered comes from the browser's storage; never in capture.

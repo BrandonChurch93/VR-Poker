@@ -19,7 +19,9 @@ import type { Inputs, InputSource, Pose, World } from "../core/world";
  * frame of missing joints. Report the break once, on the next ordinary tick,
  * even when the next Sit down falls back to mouse hands. Never step the game
  * on end, borrow a release from the new pose or replay the old commands. */
-export const sessionInputs = (live: InputSource, latest: () => HeadsetFrame | null) => {
+/** `observe`, when the caller has one, reads the headset's own sample of a tick and takes nothing else
+ * (no queued press, no mouse event). A caller without one is read on no break tick, as before. */
+export const sessionInputs = (live: InputSource & { observe?(tick: number, world: Readonly<World>): void }, latest: () => HeadsetFrame | null) => {
   let interrupted: Inputs | null = null;
   let firstXR = true;
   return {
@@ -50,6 +52,9 @@ export const sessionInputs = (live: InputSource, latest: () => HeadsetFrame | nu
       interrupted = null;
       const frame = latest();
       firstXR = !frame; // This break already guards both hands if XR resumed.
+      // The resumed XR frame is read by the source for its own record (its kinds, its last sample). Nothing
+      // of that read goes to the game on this tick: both hands missing, no presses.
+      if (frame) live.observe?.(tick, world);
       const missing = noHeadsetHand();
       return {
         tick, head: frame?.head ?? last.head,
