@@ -1,6 +1,7 @@
 // Seed 1987, no sound-list read. B12367 original left trajectory (not the clearance variant).
 // Only shop setup is a buy press. The game and the watch get controller poses/buttons, never moves.
 import { createHash } from "node:crypto";
+import { nightKeeper, readyForLobby } from "../src/capture/remember";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import { headsetSource } from "../src/core/headset";
@@ -29,8 +30,9 @@ const follow = (from: Vec3, to: Vec3, reach: number): Vec3 => {
   return len(d) > reach ? scale(d, 1 - reach / len(d)) : [0, 0, 0];
 };
 
-export function swapExitControllers(leave: boolean, inspect: (w: World) => void) {
-  const n = startNight({ preset: "night.later", seed: 1987, byHands: true, autoplay: false });
+export function swapExitControllers(leave: boolean, inspect: (w: World) => void, { dwell = 0, stop = 3887, multi = false } = {}) {
+  const keeper = nightKeeper("live", () => null);
+  const n = startNight({ mode: multi ? "live" : "capture", preset: "night.later", seed: 1987, byHands: true, autoplay: false });
   const w = n.engine.world, first = stillInputs(0, config), hash = createHash("sha256");
   const script = scriptedHands(config, tablePort, createRandom(w.seed), [], { fingersOnly: true });
   let lean: Vec3 = [0, 0, 0], offset: Vec3 = [0, 0, 0], open = false, flick = -1;
@@ -58,12 +60,12 @@ export function swapExitControllers(leave: boolean, inspect: (w: World) => void)
   }, first);
   n.setSource({ name: "controllers", at(t, world) {
     const input = xr.at(t, world);
-    if (t === 2800) input.presses.push("shop.buy:beer");
+    if (t === (multi ? 3185 : 2800)) input.presses.push("shop.buy:beer");
     return input;
   } });
   const step = (count = 1) => {
     for (let i = 0; i < count; i++) {
-      if (w.tick >= 3887) throw Error("missed controller cue");
+      if (w.tick >= stop) throw Error("missed controller cue");
       n.engine.step(1);
       if (xr.kinds().left !== "controller" || xr.kinds().right !== "controller" || !w.hands.left.tracked || !w.hands.right.tracked)
         throw Error("tracking lost at " + w.tick);
@@ -98,8 +100,8 @@ export function swapExitControllers(leave: boolean, inspect: (w: World) => void)
   step(60);
   const prefix = hash.copy().digest("hex");
   open = false;
-  play(...scriptFor(config, tablePort, w, { do: "cards_past_line", cards: [1] }, false)!);
-  until(() => w.tick === 2913);
+  play(...scriptFor(config, tablePort, w, { do: "cards_past_line", cards: multi ? [0,1,3] : [1] }, false)!);
+  until(() => w.tick === (multi ? 3272 : 2913));
   if (leave) {
     watch.left = w.hands.left.wrist; watch.right = w.hands.right.wrist;
     const go = (s: HandSide, to: Pose, count: number) => {
@@ -118,8 +120,34 @@ export function swapExitControllers(leave: boolean, inspect: (w: World) => void)
       const tip = (h: typeof c | typeof p) => handPoints("right", p, h.pinch, h.curl).tips[1];
       go("right", { p: add(p.p, sub(tip(p), tip(c))), q: p.q }, 18);
     };
-    aim("watch", .07); aim("watch", 0); aim("watch", .07); aim("leave", .07); aim("leave", 0);
+    aim("watch", .07); aim("watch", 0); aim("watch", .07); aim("leave", .07); step(dwell); aim("leave", 0);
   }
-  step(3887 - w.tick);
-  return { prefix, hash: hash.digest("hex"), skipped: script.skipped, bought: w.shop.bought.map(x => x.item), held: w.shop.held.length };
+  step(stop - w.tick);
+  const again = (read: (world: World) => void) => {
+    if (!readyForLobby(w, false) || w.room.lamp.level !== 0 || !keeper.keep(w)) throw Error("lobby not ready");
+    const memory = keeper.start();
+    const next = startNight({ mode:"live", preset:"night.first", seed:1987, byHands:true, autoplay:false, memory });
+    const v = next.engine.world;
+    const fresh = scriptedHands(config, tablePort, createRandom(v.seed), [], { fingersOnly:true });
+    const source = headsetSource((t, world) => {
+      if (t < 30) return {left:frame(watch.left!),right:frame(watch.right!),head:first.head};
+      const a = fresh.at(t,world);
+      return { head:a.head, left:{...emulatedController(a.hands.left),joints:null}, right:{...emulatedController(a.hands.right),joints:null} };
+    },first);
+    next.setSource(source);
+    read(v);
+    const wait = (what: string) => {
+      while (v.game.pending?.actor !== "You" || v.game.pending.what !== what) {
+        if (v.tick >= 3500) throw Error("fresh visit missed " + what);
+        next.engine.step(1);
+        if (source.kinds().left !== "controller" || source.kinds().right !== "controller") throw Error("fresh source lost");
+        read(v);
+      }
+    };
+    wait("ante");
+    fresh.add(scriptFor(config,tablePort,v,{do:"push_stacks",stacks:config.game.anteStacks},false)!);
+    wait("turn");
+    return { carried:memory.nightsPlayed, kept:keeper.kept(), skipped:fresh.skipped };
+  };
+  return { prefix, hash: hash.digest("hex"), skipped: script.skipped, bought: w.shop.bought.map(x => x.item), held: w.shop.held.length, again };
 }

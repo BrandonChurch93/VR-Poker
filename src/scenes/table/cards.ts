@@ -64,26 +64,40 @@ export const cardsAt = (things: ThingsSlice, spot: CardSpot, seat?: SeatName): T
 export const handOf = (things: ThingsSlice, seat: SeatName): Thing[] =>
   cardsOf(things).filter((t) => t.data.seat === seat && spotOf(t) !== "deck" && spotOf(t) !== "discards").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
 
+const inDeck = (t: Thing, slot: number) => {
+  t.data.spot = "deck";
+  t.data.seat = "";
+  t.data.slot = slot;
+  t.data.faceUp = false;
+  t.owner = null;
+  t.heldBy = null;
+  t.data.path = false;
+  t.where = "table";
+  t.asleep = true;
+  t.v = [0, 0, 0];
+  t.w = [0, 0, 0];
+  t.q = qLying(0, false);
+  t.p = [deckAt[0], TABLE.feltY + THICK * (slot + 0.5), deckAt[1]];
+  t.data.on = "felt";
+};
+
 /** Puts the deck in the order the game dealt from: the game's deck list, top card first. */
 export const squareDeck = (things: ThingsSlice, topFirst: readonly Card[]) => {
-  const n = topFirst.length;
-  topFirst.forEach((card, i) => {
-    const t = thingById(things, cardIdOf(card))!;
-    t.data.spot = "deck";
-    t.data.seat = "";
-    t.data.slot = n - 1 - i;
-    t.data.faceUp = false;
-    t.owner = null;
-    t.heldBy = null;
-    t.data.path = false;
-    t.where = "table";
-    t.asleep = true;
-    t.v = [0, 0, 0];
-    t.w = [0, 0, 0];
-    t.q = qLying(0, false);
-    t.p = [deckAt[0], TABLE.feltY + THICK * (n - 1 - i + 0.5), deckAt[1]];
-    t.data.on = "felt";
-  });
+  topFirst.forEach((card, i) => inDeck(thingById(things, cardIdOf(card))!, topFirst.length - 1 - i));
+};
+
+/** pathAt still shows the waiting pose ON pathT0. Leave a moving card to finish
+ * its own flight and slide. takeFromTop changed the pile's order, so read the
+ * physical order, not the slots that now name places in the players' hands. */
+export const cancelUnstartedDeals = (things: ThingsSlice, tick: number) => {
+  things.waitingDeal = null;
+  things.waitingSwap = null;
+  const cards = cardsOf(things);
+  const waiting = cards.filter(c => c.data.mvKind === "deal" && c.data.path && Number(c.data.pathT0) >= tick);
+  if (!waiting.length) return;
+  for (const c of waiting) unstampMove(c);
+  const pile = cards.filter(c => spotOf(c) === "deck" && !c.data.path).concat(waiting);
+  pile.sort((a, b) => a.p[1] - b.p[1]).forEach(inDeck);
 };
 
 // ---- the path of a dealt or slid thing ----

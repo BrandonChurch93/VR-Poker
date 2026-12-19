@@ -18,7 +18,7 @@ import { config, type ShowcaseConfig } from "../../core/config";
 import { SIM, clampVelocity, headsOf, repairTableThings, sanitizeSpin, stepFreeThings } from "./things";
 import { yawOf } from "./kinds";
 import { wholeFreeNear } from "./putplace";
-import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, holdSalShow, layFanOnItsWay, layPlayerShow, leavesOf, salLaysCardsDown, showRowOnItsWay, startHomeWay, stepSalShow, spotOf, stepFaceDownLines, stepFanWays, takeRowUp, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
+import { DEAL_GAP_SECONDS, beginShowTurn, cancelUnstartedDeals, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, holdSalShow, layFanOnItsWay, layPlayerShow, leavesOf, salLaysCardsDown, showRowOnItsWay, startHomeWay, stepSalShow, spotOf, stepFaceDownLines, stepFanWays, takeRowUp, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
 import { holdSalSwap, keepSalSwapFan, salGivesUp, stepSalSwap } from "./salswap";
 // The dealer's marks and the place of his hand, as the page draws him (the men's slice is the engine's owner's too).
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
@@ -624,11 +624,11 @@ export const showsSystem: System = {
   init() {},
   step(world: World, inputs: Inputs, tick: number, ctx: Ctx) {
     const list = world.game.happenings;
-    // The table stepped before the game. Retire the dealer's outstanding draw on the
+    // The table stepped before the game. Retire the outstanding deal or draw on the
     // exit tick itself, before the men or shop can see it. No event is consumed here:
     // any payment, refund or farewell in the same batch keeps its usual timing.
-    if (world.things.waitingSwap && list.some(e => e.kind === "player_left" || e.kind === "night_ended")) {
-      world.things.waitingSwap = null;
+    if (list.some(e => e.kind === "player_left" || e.kind === "night_ended")) {
+      cancelUnstartedDeals(world.things, tick);
     }
     let k = 0;
     while (k < list.length && manPush(list[k]!)) k++;

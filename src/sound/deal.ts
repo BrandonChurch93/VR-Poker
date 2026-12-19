@@ -195,8 +195,15 @@ export const planCard = (row: DealtRow, now: number, last: number | undefined, r
 export const takeDealt = (world: World, ctx: Ctx): SoundEvent[] => {
   const s = stateOf(world);
   const happened = (world.things?.happened ?? []) as readonly { what: string }[];
-  const rows = happened.filter((h) => isDealt(h) && !planned.has(h)) as unknown as DealtRow[];
+  let rows = happened.filter((h) => isDealt(h) && !planned.has(h)) as unknown as DealtRow[];
   for (const row of rows) planned.add(row);
+  // The table scheduled its paths before this tick's game events. On departure
+  // discard both new and previously planned sounds for cards still in the deck.
+  // As in pathAt, movement starts AFTER leaveTick, not on it.
+  if ((rows.length || s.waiting.length) && world.game.happenings.some(e => e.kind === "player_left" || e.kind === "night_ended")) {
+    rows = rows.filter(row => row.leaveTick < world.tick);
+    s.waiting = s.waiting.filter(card => card.leaveTick < world.tick);
+  }
   if (rows.length) {
     const ranked = rankedOf(DEAL_ID);
     const draw = () => ctx.random.stream(`sound.piece.${DEAL_ID}`).next();

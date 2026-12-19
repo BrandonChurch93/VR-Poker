@@ -16,7 +16,10 @@ const money = (stacks: number, stackValue: number) => `$${stacks * stackValue}`;
  */
 export const cardsStillDealt = (world: World): boolean => {
   const view = world.game.view;
-  if (!view || view.stage !== "before_draw") return false;
+  // The rules name replacements before the dealer moves them. Leaving
+  // changes the stage to over, but unlaunched cards are still in the deck.
+  if (!view || (view.stage !== "before_draw" && view.stage !== "draw" &&
+      view.stage !== "after_draw" && view.stage !== "over")) return false;
   return (view.seats.You.cards as readonly Card[]).some((card) => {
     const t = world.things.list.find((x) => x.kind === "card" && x.data.index === indexOf(card));
     // A dealt card turns in the air (`turns` is not 0); a card that slides home after a look does not.
@@ -26,14 +29,15 @@ export const cardsStillDealt = (world: World): boolean => {
 
 /**
  * One line that says where the game stands, for the note under the picture while the table is stand-ins.
- * Until the player's last dealt card lies still the line reads as the deal and names no card (B163).
+ * Until the player's last dealt card lies still the line names no card (B163).
+ * Only the opening deal changes the stage label, never a draw or farewell.
  */
 export const tableLine = (world: World, stackValue: number, marked: readonly number[] = []): string => {
   const view = world.game.view;
   if (!view) return "";
   const you = view.seats.You;
   const dealing = cardsStillDealt(world);
-  const stage: typeof view.stage = dealing ? "deal" : view.stage;
+  const stage: typeof view.stage = dealing && view.stage === "before_draw" ? "deal" : view.stage;
   const cards = dealing ? "" : you.cards.map((card, i) => `${marked.includes(i) ? "[" : ""}${card.rank > 10 ? words.faceCards[card.rank - 11] : card.rank}${card.suit}${marked.includes(i) ? "]" : ""}`).join(" ");
   const waits = world.game.pending ? `${world.game.pending.actor}: ${world.game.pending.what.replace(/_/g, " ")}` : "";
   // A caption's text carries its row breaks (src/ui/system.ts); the page's line is one row, so they are read as spaces.
