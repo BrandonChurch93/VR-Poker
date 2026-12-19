@@ -4,6 +4,7 @@
 // (zero duplicate fetches, even when served with Cache-Control: no-store) and freed immediately.
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { noteRoomProgress } from "./packs";
+import { jpegProfile } from "./jpeg-profile";
 import type { Stage } from "./world";
 
 const prefetched = new Map<string, Promise<ArrayBuffer | null>>();
@@ -65,6 +66,8 @@ export const prefetchGlbs = (tier: Stage["tier"], base = "./"): void => {
  * otherwise falls back to GLTFLoader.loadAsync(url) with identical semantics.
  */
 export const loadGlb = async (url: string, loader: GLTFLoader = new GLTFLoader()): Promise<GLTF> => {
+  // register() deduplicates the callback when the table and props share a loader.
+  if (/(?:^|\/)(?:table|table_props|sal-head)\.(?:rough|film)\.glb(?:[?#]|$)/.test(url)) loader.register(jpegProfile);
   const key = normalizeUrl(url);
   const pending = prefetched.get(key);
   if (pending) {
