@@ -4998,6 +4998,15 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           s.left.squeeze = s.right.squeeze = false;
         }
         if (what === "lean") {
+          // B12329: he sits back by E with a served glass in a hand. As after the sustained press (glassReturn),
+          // the glass is lifted over the rim of his first drink before the shoulders come home. MEASURED before
+          // this (tests/hands.mouse-drink.test.ts, a glass Sal served): the arm's bound asked the wrist to a place
+          // that put the tumbler inside his own glass, the hands kept it out, and the wrist stood 0.616 m from its
+          // shoulder (the arm: 0.56) for as long as the pointer was still.
+          if (s.leanTo !== null && len(s.lean) && !s.glassReturn) {
+            const back = (["left", "right"] as const).find((k) => s[k].holds !== null && s[k].holds!.startsWith(SERVED.id) && held(world, s[k])?.kind === "glass");
+            if (back) s.glassReturn = back;
+          }
           s.leanTo = null;
           for (const hand of [s.left, s.right]) if (hand.line[0]?.bare) {
             hand.mode = "free";
@@ -5468,6 +5477,18 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const on = onArm(side, next);
       next = dist(on, h.p) <= top + 1e-9 ? on : add(h.p, scale(norm(sub(on, h.p)), top));
       h.pastArm = true;
+      // B12329: the arm's place is not one that puts a served thing into what stands (heldClear ran before the
+      // arm's bound and the bound drew the wrist back in). It goes round, and where the way round is past the arm
+      // the wrist waits where it is. MEASURED before this (tests/hands.mouse-drink.test.ts, the pointer on Donnie):
+      // the hands kept the tumbler beside his own glass and the wrist stood 0.5651 m from its shoulder on 31 ticks.
+      if (servedHeld(world, h)) {
+        const S = shoulderNow(side, c);
+        const round = heldClear(world, side, h, next, qSlerp(h.q, to.q, 0.22), top);
+        if (dist(round, next) > 1e-9) {
+          if (dist(round, S) <= ARM_FULL_M - 5e-7) next = round;
+          else if (dist(h.p, S) <= ARM_FULL_M - 5e-7) next = h.p;
+        }
+      }
     }
     if (HOVER.onArm && BOUND.on && !hovering && (h.mode === "carry" || h.mode === "free") && dist(next, shoulderNow(side, c)) > BOUND_FULL_M - 5e-7) {
       next = onArm(side, next, BOUND_FULL_M);
