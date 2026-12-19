@@ -1594,3 +1594,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 12:40 PM MT (B13121) MEASURED: unit bisect b5 of the 3 tracked live-stake rows: oldest commit whose src is whole in my store, cc1ab6d90 (12-18 23:02), already fails all 3 with the same ticks (log b70a5f2d763c4978). 93 older first-parent commits back to 565a071d1 lack changed blobs here (fetch off): first bad change UNKNOWN inside that range.
 - MEASURED by blob read: stacks detector in moves.ts and busyThing/playerThingsBusy in table-port.ts are the same text at 565a071d1 and 4d61a52cc; stillInputs rest wrist unchanged. Tree B back at 43416dde6, site list 0aed801f415c66be. Nothing pushed but this note.
+
+- 12:52 PM MT (B13121/B13155/B13162) MEASURED: src of 565a071d1 (9 blobs from the lead pack 71df9bc2) passes the 3 tracked live-stake rows (log db69c0c410b4a1d5); one diagnostic line on clean 4d61 (pushWith roll math of before 2ad79118b) passes all 3 (e81e89f316cb5e28) and fails 3 of 5 in table.roll-glance (a3c73adddb2033b3).
+- MEASURED trial cand1 (private, not committed: a hand dropping at least 0.25 per level step gives a roll no push): crossing + fast throw pass, roll-glance 5/5, beer beside roll -3 still fails (6b3fcbdbf6926333; the returned stake stack lands cutting stack.You.0). Whole-file and pushWith-file runs in progress. No src or test changed on any branch.
