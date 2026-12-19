@@ -1565,3 +1565,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED j1 on the private joined stack (clean 4d61a52cc + S8b + S9 + keys trial6, no commit): typecheck exit 0, 0 error lines. Keys real-night and bench NOT RUN: both stopped by the 600 MiB floor guard on / (596 / 598 MiB), a guard stop, not a test result.
 - MEASURED trial6 alone: 17 keys/mouse files 17 passed (17), 176 tests; bench stage v3 16 failed | 6 passed (22), kept red. Real headset UNKNOWN.
 - Queue: j2 page.seatpress running, j1b keys run 2, then held, room.shaders, headset, sound start + game.night. No build, capture, fetch, paid call or push but these notes.
+
+### 11:11 AM MT heartbeat (joined stack + lead B12904)
+- MEASURED j1e (clean 4d61a52cc + S8b + S9 + trial6 + lead B12904, state.ts e384741b84, moves.ts 143d8d28bf, private, no commit): typecheck exit 0; real night 4 passed (4); bench 51 passed (51) incl. stage v1 22/22 unmodified; table.refusedkeys/refusedhome/letgorule + engine.keysnight 25 passed (25).
+- MEASURED same stack without B12904: page.seatpress 12 passed (12), engine.headset 8 passed (8) one run. Real headset UNKNOWN.
+- Guard stops (not results) 10:51-10:59: test starts dipped / under the 600 MiB floor; I moved my /tmp/b11449 (42 MiB) to /dev/shm with a symlink, content hash same, nothing deleted. No build, capture, fetch, paid call.
