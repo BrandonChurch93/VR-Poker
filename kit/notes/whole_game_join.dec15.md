@@ -1309,3 +1309,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 6:39 PM B12057 saved (mail 2458, packet and report attached). MEASURED under scratch variant B2 on T7: takeoff-slide 2 passed (2); 14 more files as stock; lean probe 0 of 40,000 different.
 - MEASURED: shop.takeoff-table 12 failed | 6 passed and body-wholestep 11 failed | 16 passed are the same results on unchanged T6 and T7; causes UNKNOWN.
 - Free: /dev/shm 1,006 MiB, / 1,153 MiB. A build does not fit under the floor here. Nothing pushed but this note.
+
+- 6:50 PM MT Dec 18, B12087 (scratch only, nothing pushed but this note). MEASURED: B2 on unchanged T7, 15 more take-off-naming unit files, 163 tests passed, 0 failed; whole-step under B2 running. A1 tree built from T7 plus the lead's 19 files: src tree id 7bf7fcb58f6e (the expected one).
+- MEASURED on unchanged T7 (seed 3, "take the keys" since 100560): left hold 237.46 mm in the tick at +1; right hold moves on 43 off-step ticks, left on 17. STATED from the source, not yet measured by probe: the keys' plan has the arm's weight whole from its first tick and the other arm goes to its rest by that weight. A1's result is UNKNOWN (probes queued). No look, sound or voice judged.
