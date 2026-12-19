@@ -1381,3 +1381,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 10:37 PM B12215 (scratch on A1, nothing committed; mail 2479): card.47 told at the deal because the dealt card is 31.4 mm from the grip, the deck top 36.1 mm (MEASURED); new with B12196.
   Scratch mechanism: port nearTake keeps pile cards in the take's list marked reserved; first thing reserved = no take, no telling that tick. 5 files, no threshold changed.
   MEASURED: deck rows v8 + keys-hands Tests 8 passed (8); v8 on B12196 alone 4 failed | 1 passed; men's refusals card.51 Donnie, roll.Vince.0 unchanged. Mouse aim UNKNOWN (probe running). Full list, browser NOT MEASURED.
+
+- 10:51 PM MT Dec 18, B12235: MEASURED the lead's B12235-aim.patch (sha256 e0efd8c99) fails 9 of 14 hunks on my scratch tree A1 (older than b0b1a944b, no reserved-aim support); not ported by hand. STATED mail 2481 sent.
+- MEASURED controls on B12196 + push exemption + my take rule, group 2: Tests 31 passed (31). Group 1 and push files running.
+- Queued: 3-row mouse pile press test v3 (no look, no named thing, no move) on 3 trees; probes of a closing on a card in flight and on a held card. UNKNOWN until read. Nothing pushed but notes.
