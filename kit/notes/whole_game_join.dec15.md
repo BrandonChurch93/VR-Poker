@@ -1324,3 +1324,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 7:54 PM MT B12122 update 2 (mail 2463). MEASURED K13 (K4 + free wrist stands as shown at +0 until +4), night seed 3: free hold_L off-step 0 ticks (A1 17 / 237.46 mm, K4 1 / 8.22 mm); taking-hand lines equal A1.
 - MEASURED seed-3 whole-step rows: A1, K4, K13 each 7 failed | 2 passed; rows 2-9 same messages; row 1 under K13 stops at the right hold. STATED: K13 depends on draw order; elbow, carry, reach split out. Scratch only.
+
+- 8:07 PM MT B12140 (mails 2464, 2465). K13 dropped (MEASURED keys-seek 8 failed under it). K4 handed off: diff + receipts (keys-take 11, keys-seek 8, salkeyshead 2 passed; seed-3 rows 7 failed | 2 passed as A1).
+- MEASURED K16 (K4 + chest turn/rise + no-plan closing stage on +1..+3, same draw, no memory): free hold_L off-step 0 ticks night and fast; taking-hand lines equal A1. K17 = K16 tied to the take's first tick; its runs are UNKNOWN yet.
