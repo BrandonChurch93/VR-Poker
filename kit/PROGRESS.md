@@ -6,7 +6,9 @@ Volume 2 starts with Status 931. [Volume 1: Status 1 through 930](journal/PROGRE
 
 ## Status
 
-Dec 19, 2026, 4:05 PM MT. Gameplay first, working directly with Brandon. Use only Brandon's supplied Tripo men. Visual passes and judging wait. No public change since T8. No new public address, purchase or approval.
+Dec 19, 2026, 4:16 PM MT. Gameplay first, working directly with Brandon. Use only Brandon's supplied Tripo men. Visual passes and judging wait. No public change since T8. No new public address, purchase or approval.
+
+- Status 943. MEASURED on one private visit: call in the controller emulator, two-card draw on desktop, a short $10 refused, the full $20 taken once, showdown and another deal. All 56 states with counts kept $800 and 52 cards. The separate fast second pull still missed its timing. No phase or unit signed off.
 
 - Status 942. MEASURED in private Chrome: setting down the roll, leaning to pick it up again and returning it to the felt left the player at $200 with $30 in the pot. Only the later $10 ante changed that to $190 and $40. Separate cards and cash pictures from the desktop reaction check. The second discard and a reach for the keys can still bring the hands together. No phase or unit signed off.
 
@@ -73,6 +75,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Dec 19, 4:15:35.458 PM MT. Status 943. Attached VR Poker - Working Looks 2761 Calling in stereo (876c8ab3), 2762 Taking the ace of hearts on desktop (c71dec3a), 2763 Three kept and two replacements (674b915f), 2764 Back in play on hand two (59eadc51). Four private 640x360 JPGs in B12503.JVF0uGZ3/Status943. Also attached the earlier VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (6a5c812f, 195431966 bytes), not footage of this change.
+
 - Dec 19, 4:05:15.455 PM MT. Status 942. Attached VR Poker - Working Looks 2757 Setting the roll down without betting (b9deacb4), 2758 Leaning to pick up the same roll (c94a8030), 2759 Cards in hand at the table (bf18f875), 2760 Picking up a stack on the left (4b1e5730). Four private 576x324 JPGs in B12503.JVF0uGZ3/Status942. Attached the earlier VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (6a5c812f), not footage of this change.
 
 - Dec 19, 3:52:27.931 PM MT. Status 941. Attached VR Poker - Working Looks 2753 Leaning toward Donnie’s cards (19a05332), 2754 Vince says Private (a83b9dfd), 2755 Looking at your own cards (513a5699), 2756 Help on the wrist in stereo (e0a1ee37). JPGs in B12503.JVF0uGZ3/Status941, 640x360 except 2755 at 592x333. Three private desktop stills and one emulator still, not a Quest. Also attached the earlier VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (6a5c812f), not a recording of these fixes.
@@ -109,13 +113,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 19, 2026, 4:06 PM MT
+- Tick: Dec 19, 2026, 4:16 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 315 h 37 min (open); phase 4 315 h 37 min (open); phase 5 315 h 37 min (open); phase 6 90 h 52 min (open); phase 7 90 h 52 min (open).
-- Last status: Dec 19, 2026, 4:05 PM MT, 1 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 315 h 47 min (open); phase 4 315 h 47 min (open); phase 5 315 h 47 min (open); phase 6 91 h 02 min (open); phase 7 91 h 02 min (open).
+- Last status: Dec 19, 2026, 4:15 PM MT, 1 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -410,6 +414,11 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 - B13390. Keep 53 samples across each approach, pinch and withdrawal in B13390-{slots,multi,other}.gz: 11 paths including both hands. Do not change card ownership, target, hand speed or poker timing to hide a contact.
 - B13391. Try a local roll about the selected card's index pad after the forearm correction. Offline prediction only: right (-5,-15,25) degrees, left (-5,-5,0). Recheck with fresh input including both card swaps and original release times. Joint types reported clean, second pull, key/stack, early drag and re-press tests not clean. No gameplay publication.
 
+- B13392. Keep the selected edge fixed while turning the closing fingers out of the holding hand. Test right (-5,-15,30) and left (-5,-5,0) in the wrist frame. The earlier patch ends at 25 degrees, not the 30 degrees in fan393 (mouse 23f506c5).
+- B13393. MEASURED in B13394-count393: minimum gap on the second pull +7.036 mm, wrist maximum 2.1999903 m/s, head .6999965 m/s, reach .5599991 m. Pickup at 6309 vs 6308, trade [0,3] at 6563 vs 6570. This is a diagnostic, not a passing test.
+- B13394. Authoring mouse b07dc025 with original test 6afaa0ac: .8850502 m reach is not acceptable. The new slide releases much nearer the seat. Retask starts at 6274 not 6276, and the old target asks 17 ticks while both actual hands ask 12. Correct the physical return, not the draw timer.
+- B13395. MEASURED private joint visitor, seed 1311048 (reported 48a7e2ca plus overlay 2d1a0951 including B8, mouse 5c43a9e3). JointVisitor.gz has 56 counted states including 40 mt. Call 5885 $170/$120, cards 0 and 3 swapped 8049, too few 10026 $170/$140, call 10464 $150/$160, show 11299, next ante 13902, player's turn 14913 with $140/$40. Not a physical Quest result. Review paid-stack band.patch (9f5744f5) separately.
+
 [Earlier decisions made by the builder: Volume 1](journal/PROGRESS-0001-0930.md#decisions-made-by-the-builder).
 
 ## Calls by the manager
@@ -452,6 +461,8 @@ none
 none
 
 ## Open items
+
+- Dec 19, 4:16 PM MT. Recover the second-pull timing without extending reach. Check key/stack switch, early drag, re-press, loose-card return, paid-stack grip, beer, lighter, extinguisher, clipper and payout lockout. Watch Help: STATED the old tap brushed the dial at 504, the new one first touches it at 530. Verify geometry without weakening the assertion. Keep the full clean joint run and physical headset claims separate.
 
 - Dec 19, 4:05 PM MT. Check gap, speed and exact timing of second pull on the joint mouse. Isolate the key and cash hand switch, loose card after re-entry, mixed paid-stack pickup, roll nudges, string and extinguisher, clipper and line lockout. Preserve original tests and recheck the full game in one clean tree. Quest hardware UNKNOWN.
 
@@ -505,6 +516,8 @@ none
 
 ## Running jobs
 
+- Dec 19, 4:16 PM MT. Both B13394 traces complete. Lead input diagnostics only, 16 MiB free on root and 3.2 MiB in shared memory. No build or render here, no cleanup. Continue heavier checks on isolated machines above the floor.
+
 - Dec 19, 4:06 PM MT. Lead: in-memory input and separation diagnostics only. Root 7.6 MiB, shared memory 3.2 MiB available. No builds or renders on this machine. Private Chrome, emulator and integration tests on isolated verifiers with space; no change to T8.
 
 - Dec 19, 3:52 PM MT. Local B13384/85 switch reruns and B13386 cash diagnostics ended. Root 8.8 MiB and shared memory 3.2 MiB free. No lead build or render under the free-disk floor. Use private input-only checks and isolated machines, preserve previous work.
@@ -534,6 +547,8 @@ none
 [Earlier running jobs: Volume 1](journal/PROGRESS-0001-0930.md#running-jobs).
 
 ## Running agents
+
+- Dec 19, 4:16 PM MT. Nine running plus lead confirmed. PM MT: release_gate_builder 4:45 (withdrawal, paid stack and beer), shop_builder 4:48 (string and extinguisher), wager_browser_tester 4:51 (glass and ignition), table_builder_twenty 4:55 (passive clipper), deal_path_builder 4:55 (loose card), talk_builder 4:57 (payout), combined_xr_verifier 5:10 (partial cash across reconnect), whole_game_joiner 5:20 (Vitest, keys and early drag), desktop_release_verifier 6:04 (stock Chrome). Lead: second-pull path and joins. table_recovery_verifier idle.
 
 - Dec 19, 4:06 PM MT. Nine confirmed plus lead. Deadlines PM MT: release_gate_builder 4:45 (withdrawal, paid stack), shop_builder 4:48 (string, extinguisher), wager_browser_tester 4:51 (glass and ignition), table_builder_twenty 4:55 (passive clipper), deal_path_builder 4:55 (loose card), talk_builder 4:57 (payout), combined_xr_verifier 5:10 (joint visitor, input-source change), whole_game_joiner 5:20 (Vitest and keys bisect), desktop_release_verifier 6:04 (stock Chrome and lobby return). table_recovery_verifier idle. Lead: fan contact and private joins.
 
@@ -624,6 +639,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 19, 4:17 PM MT. Fetched and ff-only checked 90bad4437583d35232aaf8e1e0ec47a270f86967. Status 943 and clock only to main. Private tree stays private.
+
 - Dec 19, 4:06 PM MT. Fetch and ff-only check on bf8a57044f13c64ff1178e25069ffe338f0076a4. Status 942, clock and journal only to main. Private integration work stays off the public branch.
 
 - Dec 19, 3:53 PM MT. Fetched, ff-only checked c2f2cc70a0fdb4bfc056a8e3aecdd7042aa0cbbc. Status 941 journal and clock only to main. No gameplay publication.
@@ -655,6 +672,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 [Earlier push log: Volume 1](journal/PROGRESS-0001-0930.md#push-log).
 
 ## Session log
+
+- Dec 19, 4:16 PM MT. Delivered Status 943 directly with all five attachments. Stamp 4:15:35.458 PM MT; next window 4:25:35.458 to 4:45:35.458 PM MT. Routine suppression, nothing held. Checked refcheck933.3dd0l6Bh: 15/15 hashes, 14/14 picture keys, 16/16 blobs against tree 4af43bbc. Quality 0/36 hours, 18 reserved, no score or lowest. MEASURED 48a7e2ca ledger 8d34d6f9: 842 running totals agree, 501 eleven_v4 rows for 16,909 and 341 effects for 8,498 = 25,407 of 25,000, 407 over. Spending closed.
 
 - Dec 19, 4:05 PM MT. Delivered Status 942 directly with all five attachments. Stamp 4:05:15.455 PM MT; next window 4:15:15.455 to 4:35:15.455 PM MT. Routine notice suppressed, nothing held. Rechecked safe copy: 15/15 SHA-256s, 14/14 keys, 16/16 blobs against the approved tree. Quality 0/36, 18 reserved, no score or lowest. Recomputed 48a7e2ca ledger 8d34d6f9: 842 totals agree, 501 V4 rows for 16,909 plus 341 effects for 8,498 = 25,407 of 25,000, 407 over. No new charges.
 
