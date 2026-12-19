@@ -1601,3 +1601,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 1:04 PM MT (B13177/B13190): MEASURED b13 print: stake stack let go over the beer; letGoPlace centre place (-0.2835, 0.2373); wholeFreeNear null after 22 places (outline meets own tower 0..10); fallback sends it to the unchecked place. Same query at its home answers on the tower, under 0.776.
 - Private trial cand2 over clean 4d61a52cc (queries.ts only, diff sha256 dffd78f4e84e876c, not committed, not pushed): typecheck 0 errors; 3 rows x 2 grips 6/6 (71711cde0ea0244d); roll-glance 5/5 (c1c98725f843b632); whole table.money-xr-live 40 of 40 (6a60013291fdfa28).
 - STATED limit: settleSlope 0.25 is unreviewed and drops steep deliberate sweeps. NOT RUN: pushWith and place files (queued), whole suite, build, captures. Headset UNKNOWN.
+
+- 1:20 PM MT (B13201): angle cutoff withdrawn. MEASURED: under cand2 table.money-xr-regrab 4 failed of 8 (brush roll rows, log 1f1258bea4bd5fc5); clean 4d61a52cc 8 of 8.
+- Private trials over clean 4d61a52cc, not committed: own-home diff 52444722ea88a6fc (beer row 2 of 2, 7a11259c47ebfaef); contact-state diff 86dc52bdac408a3b with new unit file d15d0cde9e03e9d2 (before 2 failed 1 passed, after 3 of 3; roll-glance 5 of 5; regrab 8 of 8).
+- MEASURED: under both, beer and fast throw pass in both grips; deliberate crossing fails in both (commit 5017, wanted 4969). Its return has the same first contact as regrab 'clear then brush roll' (hand -0.120, 0.812, 0.243, far 0.0669, roll at home), which requires the brush. Ruling asked of the lead.
+- NOT RUN: rideover, award-early-pickup, whole suite, determinism, build, captures. Headset UNKNOWN.
