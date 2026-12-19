@@ -8,6 +8,9 @@
 //   npx tsx tests/shop.nomoney.pins.tool.ts --write --seed 122=146 --accept 146
 //                                                                 the same, with seed 146 played in the place seed 122 has in the file;
 //                                                                 written only when 146 is named with --accept and holds the row's case
+//   npx tsx tests/shop.nomoney.pins.tool.ts --write --orders 22=3 --accept 22
+//                                                                 the same, with the row of seed 22 reading its first three orders that leave
+//                                                                 (the lead's B12303, Dec 19, 2026: the night's thin margin by ear is its third)
 //
 // WHY: the rows of tests/shop.nomoney.test.ts carry ticks of whole autoplayed nights. A night's ticks move whenever
 // its length moves: a voice file's length in public/audio/manifest.json (the sound's lay of Dec 7, 2026 failed 21 of
@@ -69,6 +72,25 @@ const inPlaceOf = new Map<number, number>((seedAt >= 0 ? (args[seedAt + 1] ?? ""
   if (!Number.isInteger(was) || !Number.isInteger(now) || was === now) throw new Error(`--seed takes OLD=NEW, two whole numbers that differ: "${pair}"`);
   return [was, now] as [number, number];
 }));
+
+const ordersAt = args.indexOf("--orders");
+/** SEED=N: the row of that night of the list reads exactly its first N orders that leave, where the file pins another
+ * count. The night then differs and is taken only with --accept. It fails closed: a value that is not SEED=N in whole
+ * numbers from 1, a seed named twice, or the flag given twice ends the tool before a night is played; a seed that is
+ * no night of the list as played ends it in main; a night that does not give exactly N is never written. */
+const ordersOf = new Map<number, number>();
+if (ordersAt >= 0) {
+  if (args.indexOf("--orders", ordersAt + 1) >= 0) throw new Error("--orders is given twice: name every night in one list, SEED=N,SEED=N");
+  const value = args[ordersAt + 1];
+  if (value === undefined || value === "" || value.startsWith("--")) throw new Error("--orders takes a list SEED=N,SEED=N and has none");
+  for (const pair of value.split(",")) {
+    if (!/^[1-9][0-9]*=[1-9][0-9]*$/.test(pair)) throw new Error(`--orders takes SEED=N, two whole numbers from 1: "${pair}"`);
+    const [seed, count] = pair.split("=").map(Number);
+    if (!Number.isSafeInteger(seed) || !Number.isSafeInteger(count)) throw new Error(`--orders needs exact integers: "${pair}"`);
+    if (ordersOf.has(seed)) throw new Error(`--orders names seed ${seed} twice (${seed}=${ordersOf.get(seed)} and ${pair})`);
+    ordersOf.set(seed, count);
+  }
+}
 
 const looksRound = (set: NightSet): boolean => set === "ten" || set === "further, round";
 const newTally = (): Tally => ({ served: [], byTheGuard: -1, lastTick: -1, over: false, noOrder: [] });
@@ -134,6 +156,12 @@ const main = async (): Promise<void> => {
     placeOf.set(now, was);
   }
   const inPlace = (seed: number): string => (placeOf.has(seed) ? `, in the place of seed ${placeOf.get(seed)}` : "");
+  // --orders is for the nights of the list for want of dollars, by the seed each is played with: asked of another
+  // seed (a guard's night, seed 93, the made night, a seed the file does not hold, or a seed --seed has replaced) it
+  // would be passed over without a word, so the tool ends here, before a night is played.
+  for (const [seed, count] of ordersOf) {
+    if (!pins.nights.some((n) => n.seed === seed)) throw new Error(`--orders ${seed}=${count}: seed ${seed} is no night of the list for want of dollars as played here (its seeds: ${pins.nights.map((n) => n.seed).join(", ")}); the guard's nights, seed 93 and the made night read what the night gives`);
+  }
   const next = JSON.parse(JSON.stringify(pins)) as Pins;
   let moved = 0;
   const differs = (key: string, name: string, why: string, pinned: string, gives: string, more: string[]): boolean => {
@@ -152,7 +180,15 @@ const main = async (): Promise<void> => {
     const name = `seed ${night.seed} (${night.set}${inPlace(night.seed)})`;
     const tally = newTally();
     const got = playNight(night.seed, looksRound(night.set), WHOLE, undefined, PLATE_TICKS, tally, ME);
-    const row = inReach(got, night.left.length);
+    const asked = ordersOf.get(night.seed);
+    const row = inReach(got, asked ?? night.left.length);
+    if (asked !== undefined && row.length !== asked) {
+      // Asked for a count the night does not give: fewer leave, or more leave within the plate's reach of the Nth. Never written, --accept or not.
+      lines.push(`${name}: NOT AS ASKED, NOT WRITTEN: --orders ${night.seed}=${asked}, and the row would read ${row.length} (${got.length} orders leave unserved in the whole night)`);
+      lines.push(`    the night gives: ${row.map(shown).join(" | ") || "none"}`);
+      refused.push(`${key} (--orders asked for ${asked} orders and the row would read ${row.length})`);
+      continue;
+    }
     const same = !placeOf.has(night.seed) && row.length === night.left.length && row.every((o, k) => o.item === night.left[k].item && o.pressed === night.left[k].pressed && o.dollars === night.left[k].dollars && o.price === night.left[k].price);
     const broken = row.map((o) => shortHolds(o, false) ?? earHolds(o)).find((w) => w !== null) ?? null;
     const asPins = (): NightOrder[] => row.map((o) => ({ item: o.item, pressed: o.pressed, left: o.left, dollars: o.dollars, price: o.price, g102: o.lastG102 ?? -1 }));

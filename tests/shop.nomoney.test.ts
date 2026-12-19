@@ -5,14 +5,11 @@
 // plate for 180 ticks, as an order the guard takes off shows TABLE'S FULL. The plate is read from the world alone
 // (`plateFromWorld`), as a drawing reads it, and from the engine (`shop.plate`); the two are one plate.
 //
-// The rows: ten orders (eleven until Dec 15, 2026) that left so, each by its seed, the plate read on the tick the order leaves, on each
-// tick of the 180, and 180 ticks on: in three of the ten nights (the head looking round; four until Dec 15, 2026), in two of the thirteen
-// (the head still) and in two of forty further seeds (one with the head still, one with it looking round); and
-// the orders the guard takes off, whose word stays TABLE'S FULL: seed 24's darts, seed 168's darts and seed 163's
-// darts (seed 146's until the table's 616588a928; seed 122's hairspray until the table's 7bdb9d98, its quarters
-// until the sound's 99c489f2; the lead's
-// B2106 (2) and B2146 (3), Dec 6, 2026, and B4339, Dec 8, 2026). Seed 93 has a row of its own, which pins what that
-// night gives.
+// The current rows (B12303): eleven orders in eight nights. Read each plate from the tick the order leaves,
+// through its 180 ticks and again when it clears. Three nights come from the ten (head looking round), two
+// from the thirteen (head still) and three from the forty further (one still, two looking round).
+// The guard instead gives TABLE'S FULL: seed 122's camera and the darts in seeds 51 and 52. Those nights
+// also include orders lost for want of dollars. Seed 93 has a separate row for the whole night.
 //
 // THE TABLE'S THREE PLACES (its 051005be: the ranking card, the house card and the ashtray moved, and with them
 // the lists of places a served thing may take) moved these nights, and by the lead's B2146 (3) each is pinned
@@ -291,14 +288,18 @@ const nightOf = (seed: number, sweep: boolean, upTo: number): Left[] => {
   return got;
 };
 
-describe("the ten orders that left for want of dollars, by their seeds: the plate says NO MONEY (B1537, 3), the list read", () => {
+describe("the eleven orders that left for want of dollars, by their seeds: the plate says NO MONEY (B1537, 3), the list read", () => {
   let said = "";
   beforeAll(async () => {
     said = (await readTheList()).said;
   });
 
-  it("the list holds ten orders in eight nights: three of the ten, two of the thirteen, and three of the forty further, one with the head still and two with it looking round", () => {
-    expect(NIGHTS.flatMap((n) => n.left).length).toBe(10);
+  // Eleven since Dec 19, 2026 (the lead's B12303): with Sal's reach to the reserve piles (the table's 8007d0c40f)
+  // seed 22's clippers and whiskey are refused at the press, and its row reads the night's first THREE orders that
+  // leave for want of dollars, the third being the list's thinnest margin by ear (the pins file's "thinnest").
+  it("the list holds eleven orders in eight nights: three of the ten, two of the thirteen, and three of the forty further, one with the head still and two with it looking round", () => {
+    expect(NIGHTS.flatMap((n) => n.left).length).toBe(11);
+    expect(NIGHTS.map((n) => n.left.length), "orders by night").toEqual([1, 1, 1, 2, 3, 1, 1, 1]);
     expect(NIGHTS.map((n) => `${n.seed} ${n.set}`)).toEqual(["18 thirteen", "41 further, still", "198 thirteen", "35 further, round", "22 further, round", "6 ten", "7 ten", "9 ten"]);
     expect(NIGHTS.map((n) => looksRound(n.set))).toEqual([false, false, false, true, true, true, true, true]);
   });
@@ -432,6 +433,43 @@ describe("the ten orders that left for want of dollars, by their seeds: the plat
       expect(got.filter((o) => o.by === "guard").length, "orders the guard took off").toBe(1);
     }, 60_000);
   }
+
+  // A CONTROL, NOT A GUARD'S NIGHT (the lead's B12303, Dec 19, 2026). Seed 30 held the guard's take until a poker
+  // move stopped being waited for once accepted (the talk's 47273fc72, found by elimination; seed 122 has its place
+  // in the pins): its darts, pressed on 9,031 with five orders standing, are now refused AT THE PRESS (10 dollars
+  // free against 20), so no order waits and the guard has none to take off. That refusal is kept
+  // here: one buy.short for the tap, no order, nothing charged, nothing handed over; the lighter and the glass leave
+  // for want of dollars as before; the guard takes no order off in the whole night.
+  it("B12303: seed 30, the head still, a control: the darts pressed on 9031 are refused at the press and never charged; the lighter and the glass leave on 5732 for want of dollars; the guard takes no order off in the night", () => {
+    expect(said, "list read").toMatch(/THE LIST READ/);
+    const bill: NonNullable<Tally["bill"]> = { offers: [], debits: [], antes: [], deliveries: [] };
+    const tally: Tally = { bill, served: [], byTheGuard: -1, lastTick: -1, over: false, noOrder: [], shortTicks: [] };
+    const got = playNight(30, false, 100_000, undefined, PLATE_TICKS, tally);
+    expect([tally.over, tally.lastTick, tally.byTheGuard], "the night is over, and the guard took no order off").toEqual([true, 19173, 0]);
+    expect(tally.noOrder!.filter((p) => p.pressed === 9031), "the press makes no order: free to spend under the price").toEqual([{
+      item: "darts", pressed: 9031, events: ["buy.short"], dollars: 50, standing: 5, free: 10, price: 20, nightOver: false,
+    }]);
+    const tap = 9031 - 1;
+    expect(tally.shortTicks!.filter((t) => t >= tap - PLATE_TICKS && t <= tap + PLATE_TICKS), "exactly one refusal about the tap").toEqual([tap]);
+    expect(got.map(({ item, pressed, left, dollars, price, by }) => ({ item, pressed, left, dollars, price, by })), "the orders that left unserved in the whole night").toEqual([
+      { item: "lighter", pressed: 1831, left: 5732, dollars: 0, price: 10, by: "short" },
+      { item: "glass", pressed: 2431, left: 5732, dollars: 0, price: 10, by: "short" },
+    ]);
+    for (const o of got) {
+      expect(o.events, `${o.item}: the shop's events on the tick it left`).toContain("buy.short");
+      expect([o.word, o.ticksSaid, o.after, o.apart], `${o.item}: the plate from the tick it left`).toEqual(["NO MONEY", PLATE_TICKS, "BUY", 0]);
+    }
+    expect(tally.served, "the orders served").toHaveLength(13);
+    expect(tally.served.filter((s) => s.item === "darts" || s.pressed === 9031), "no darts are handed over").toEqual([]);
+    const prices = tally.served.map(({ item }) => ({ item, dollars: SHOP_ITEMS.find((i) => i.id === item)!.price }));
+    expect(bill.deliveries, "what was handed over").toEqual(prices);
+    expect(bill.debits.map(({ item, dollars }) => ({ item, dollars })), "what was charged: the served orders, each at its price, and no darts").toEqual(prices);
+    for (const [i, sale] of tally.served.entries()) {
+      const { tick } = bill.debits[i]!;
+      expect(tick).toBeGreaterThanOrEqual(sale.pressed);
+      expect(tick).toBeLessThanOrEqual(sale.served);
+    }
+  }, 60_000);
 });
 
 // THE GUARD'S TAKE AND A WANT OF DOLLARS ON ONE TICK, ON TWO THINGS: A MADE NIGHT (the lead's B2381 (2b), (2c) and
@@ -747,9 +785,26 @@ describe("by ear: an order lost for dollars inside G1.02's lockout begins no lin
   it("B10877: seed 166, Sal answers the darts tap once as the clippers leave unpaid", () => {
     expect(said, "list read").toMatch(/THE LIST READ/);
     const bill: NonNullable<Tally["bill"]> = { offers: [], debits: [], antes: [], deliveries: [] };
-    const tally: Tally = { bill, served: [], byTheGuard: -1, lastTick: -1, over: false, noOrder: [], replies: [], shortTicks: [] };
+    const tally: Tally = { bill, served: [], byTheGuard: -1, lastTick: -1, over: false, noOrder: [], replies: [], shortTicks: [], farewell: [] };
     const got = playNight(166, false, 100_000, undefined, MADE_EAR_TICKS, tally);
-    expect([tally.over, tally.lastTick, tally.byTheGuard]).toEqual([true, 30566, 0]);
+    // B12303: the night ends on the hand lost for the keys, and no longer on Sal's word alone (30,566 until the
+    // talk's 14379543f): the three farewells of B12.m04 are each said whole, one after the other, and the game is
+    // over on the step after the last of them ends. The end tick is read with them, not as a number alone.
+    expect(tally.farewell).toEqual([
+      { line: "B12.15", speaker: "Sal", began: 30245, end: 30565, cut: null, heard: expect.any(Number) },
+      { line: "B12.16", speaker: "Donnie", began: 30577, end: 30795, cut: null, heard: expect.any(Number) },
+      { line: "B12.17", speaker: "Vince", began: 30840, end: 30923, cut: null, heard: expect.any(Number) },
+    ]);
+    for (const [i, f] of tally.farewell!.entries()) {
+      expect(f.cut, `${f.line} is not cut`).toBeNull();
+      expect(f.heard, `${f.line} is speaking to its end`).toBeGreaterThanOrEqual(f.end - 1);
+      if (i > 0) expect(f.began, `${f.line} begins after ${tally.farewell![i - 1].line} ends`).toBeGreaterThan(tally.farewell![i - 1].end);
+      expect(f.began, `${f.line} begins after the night is over`).toBeGreaterThan(tally.ending!.nightOver);
+    }
+    expect(tally.ending).toEqual({ nightOver: 30112, gameOver: 30924, reason: "lost_keys_hand" });
+    expect(tally.ending!.gameOver, "the game is over on the step after Vince's last word ends").toBe(tally.farewell![2].end + 1);
+    expect(tally.lastTick, "the night's last tick is that step").toBe(tally.ending!.gameOver);
+    expect([tally.over, tally.lastTick, tally.byTheGuard]).toEqual([true, 30924, 0]);
     expect(tally.noOrder!.filter(p => p.pressed === 22231)).toEqual([{
       item: "darts", pressed: 22231, events: ["buy.short"], dollars: 20, standing: 2,
       free: 0, price: 20, nightOver: false,

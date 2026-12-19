@@ -101,6 +101,11 @@ export interface Tally {
   replies?: { speaker: string; line: string; moment: string | null; raised: number | null; began: number; observed: number }[];
   /** Engine clock of every buy.short, including taps that never became orders. */
   shortTicks?: number[];
+  /** Asked for by giving an empty list: each voice of the lost-keys farewell (B12.m04), in the order it began, on
+   * the night's clock. `cut` is the tick it was cut on, null when it ran whole; `heard` the last step it was speaking on. */
+  farewell?: { line: string; speaker: string; began: number; end: number; cut: number | null; heard: number }[];
+  /** Read with `farewell`: the first step the game says the night is over, the first step the game is over, and the reason. */
+  ending?: { nightOver: number; gameOver: number; reason: string };
   served: { item: ShopItemId; pressed: number; served: number }[];
   byTheGuard: number;
   lastTick: number;
@@ -145,6 +150,19 @@ export const playNight = (seed: number, sweep: boolean, upTo: number, only?: rea
       if (ev.kind === "ante_paid" && ev.seat === "You") tally.bill.antes.push({ dollars: ev.dollars, tick });
     }
     stands.after(tick);
+    if (tally?.farewell) {
+      for (const v of w.talk.speaking) {
+        if (v.momentId !== "B12.m04") continue;
+        const began = v.startTick - night.startTick;
+        const row = tally.farewell.find((f) => f.began === began && f.line === v.lineId);
+        const cut = v.cutTick === null ? null : v.cutTick - night.startTick;
+        if (row) Object.assign(row, { cut: cut ?? row.cut, heard: tick });
+        else tally.farewell.push({ line: v.lineId, speaker: v.speaker, began, end: v.endTick - night.startTick, cut, heard: tick });
+      }
+      tally.ending ??= { nightOver: -1, gameOver: -1, reason: "" };
+      if (w.game.view?.nightOver && tally.ending.nightOver < 0) { tally.ending.nightOver = tick; tally.ending.reason = String(w.game.view.nightEndReason ?? ""); }
+      if (w.game.over && tally.ending.gameOver < 0) tally.ending.gameOver = tick;
+    }
     const begun = w.talk.started.filter((s) => s.lineId === EAR_LINE || s.momentId === EAR_MOMENT);
     if (tally?.replies) for (const s of begun) tally.replies.push({
       speaker: s.speaker, line: s.lineId, moment: s.momentId, observed: tick,

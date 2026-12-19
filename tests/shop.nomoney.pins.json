@@ -1,6 +1,6 @@
 {
  "what": "The pins of the whole nights of tests/shop.nomoney.test.ts: ticks of autoplayed nights, which move whenever a night's length moves (a voice file's length, a place on the table). A made file: made again by `npx tsx tests/shop.nomoney.pins.tool.ts --write`, never edited by hand. The tool plays each night whole, prints old and new for every pin, and writes nothing while an order, a word or a plate's kind differs from this file in a night that is not named with --accept.",
- "thinnest": "THE THINNEST MARGIN BY EAR: seed 22's clippers pressed on 25231 leave on 28765, 7290 ticks after the last G1.02 began (21475): 1710 ticks inside the lockout of 9000. If the lockout shortens by 1710 ticks or more, or that G1.02 begins 1710 ticks or more earlier, or the order leaves that much later, the order is outside the lockout, G1.02 is said again, and the seed's row by ear turns red: that is the case lost in this seed, not a fault of the plate. The next thinnest: seed 198's hairspray 2809, seed 6's firecrackers 3026. Made by the tool on every write (the lead's B4365 (1)).",
+ "thinnest": "THE THINNEST MARGIN BY EAR: seed 22's extinguisher pressed on 24931 leave on 28781, 7439 ticks after the last G1.02 began (21342): 1561 ticks inside the lockout of 9000. If the lockout shortens by 1561 ticks or more, or that G1.02 begins 1561 ticks or more earlier, or the order leaves that much later, the order is outside the lockout, G1.02 is said again, and the seed's row by ear turns red: that is the case lost in this seed, not a fault of the plate. The next thinnest: seed 198's hairspray 2809, seed 6's firecrackers 3026. Made by the tool on every write (the lead's B4365 (1)).",
  "nights": [
   {
    "set": "thirteen",
@@ -71,20 +71,28 @@
    "seed": 22,
    "left": [
     {
-     "item": "clippers",
-     "pressed": 25231,
-     "left": 28765,
-     "dollars": 10,
-     "price": 30,
-     "g102": 21475
+     "item": "extinguisher",
+     "pressed": 19531,
+     "left": 22508,
+     "dollars": 20,
+     "price": 40,
+     "g102": 21342
     },
     {
-     "item": "whiskey_bottle",
-     "pressed": 31531,
-     "left": 33711,
+     "item": "quarters",
+     "pressed": 22831,
+     "left": 23906,
      "dollars": 0,
-     "price": 20,
-     "g102": 31842
+     "price": 10,
+     "g102": 21342
+    },
+    {
+     "item": "extinguisher",
+     "pressed": 24931,
+     "left": 28781,
+     "dollars": 0,
+     "price": 40,
+     "g102": 21342
     }
    ]
   },
@@ -147,30 +155,62 @@
  },
  "guard": [
   {
-   "seed": 30,
+   "seed": 122,
    "left": [
     {
-     "item": "lighter",
-     "pressed": 1831,
-     "left": 5732,
+     "item": "whiskey_bottle",
+     "pressed": 1531,
+     "left": 5968,
      "dollars": 0,
-     "price": 10,
+     "price": 20,
      "by": "short"
     },
     {
      "item": "glass",
-     "pressed": 2431,
-     "left": 5732,
+     "pressed": 1831,
+     "left": 5968,
      "dollars": 0,
      "price": 10,
      "by": "short"
     },
     {
-     "item": "darts",
-     "pressed": 9031,
-     "left": 17839,
+     "item": "beer",
+     "pressed": 2131,
+     "left": 5968,
      "dollars": 0,
-     "price": 20,
+     "price": 10,
+     "by": "short"
+    },
+    {
+     "item": "dice",
+     "pressed": 2431,
+     "left": 5968,
+     "dollars": 0,
+     "price": 10,
+     "by": "short"
+    },
+    {
+     "item": "camera",
+     "pressed": 14731,
+     "left": 19135,
+     "dollars": 0,
+     "price": 40,
+     "by": "short"
+    },
+    {
+     "item": "quarters",
+     "pressed": 25231,
+     "left": 31777,
+     "dollars": 0,
+     "price": 10,
+     "by": "short"
+    },
+    {
+     "item": "camera",
+     "pressed": 25531,
+     "left": 36137,
+     "dollars": 0,
+     "price": 40,
      "by": "guard"
     }
    ]
