@@ -1330,3 +1330,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 8:23 PM MT B12140 K17 (mail 2466). MEASURED night seed 3: free hold_L off-step 0 ticks (A1 17 / 237.46 mm, K4 1 / 8.22 mm); taking-hand lines equal A1; keys-take 11, keys-seek 8, salkeyshead 2 passed.
 - MEASURED seed-3 whole-step rows K17 7 failed | 2 passed as A1; row 1 now stops at the right hold. Open: elbow, reach, carry, fast place sal 8.36 mm at +55. Discrete keys files running. Scratch only.
+
+- 8:31 PM (mail 2467, scratch only, nothing pushed but notes). MEASURED: the 7 failing seed-3 whole-step rows have the same first line on unchanged T7 and unchanged A1 (9 of 9): none from the 19 joined files. K17 changes row 1 only (left hold 17 ticks to 0; the row then stops at the right hold, which is 0.000 mm apart between A1 and K17).
+- MEASURED: new regression file scene.sal.keys-freehand: A1 1 failed (238.69 mm at +1), K4 1 failed (1.61 mm), K17 1 passed. 17 discrete keys files under K17: 37 passed (37); 1 failed | 33 passed, the red (tools.keystable) the same on unchanged A1.
+- NOT MEASURED for K17: seeds 2 and 19 (running), the full unit list, any browser. A real headset is UNKNOWN.
