@@ -1377,3 +1377,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 10:25 PM B12213/B12215 (scratch on A1, nothing committed; mail 2478): the 10.5 / 14.1 mm is a real displacement: no hand, same ticks, 0 cards move; with the take 25 deck cards 10.54 mm, discards up to 14.14 mm.
   MEASURED on unchanged A1 too (10.55 / 14.15 mm). Cause by removal: queries.ts pushWith (flat of an arriving empty hand); with lying deck/discards cards exempted, moved 0.0 mm, Tests 8 passed (8).
   Still told with that: grabbed card.47 of Donnie at tick 4656. Running: grip-distance probe, pointer press at the draw and after a fold. Mouse aim not read through (UNKNOWN).
+
+- 10:37 PM B12215 (scratch on A1, nothing committed; mail 2479): card.47 told at the deal because the dealt card is 31.4 mm from the grip, the deck top 36.1 mm (MEASURED); new with B12196.
+  Scratch mechanism: port nearTake keeps pile cards in the take's list marked reserved; first thing reserved = no take, no telling that tick. 5 files, no threshold changed.
+  MEASURED: deck rows v8 + keys-hands Tests 8 passed (8); v8 on B12196 alone 4 failed | 1 passed; men's refusals card.51 Donnie, roll.Vince.0 unchanged. Mouse aim UNKNOWN (probe running). Full list, browser NOT MEASURED.
