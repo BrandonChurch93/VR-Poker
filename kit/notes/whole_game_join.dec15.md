@@ -1560,3 +1560,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - Dec 19, 10:47 AM MT (B12874/B12881/B12884; work bound now 11:54 AM MT; mouse/emulator only, real headset UNKNOWN). MEASURED clean 4d61a52cc: engine.headset run 2 8 passed (8), 407 s (run 1 with 2 failed kept); tests/game.night.test.ts 23 passed; page.seatpress 3 failed, 9 passed (12): the three keys cases at line 632, 0.1676 against 0.16, the same number as on older clean bases. With trial6 laid over: 12 passed (12).
 - MEASURED: lead's pk167 (S8b) and pk168 (S9) sha256 match; both apply with rc 0 over the 4d61a52cc files in a staging folder, blobs equal to the patches' index lines; trial6 applies on top. Nothing committed.
 - Next: private joined stack (4d61a52cc + S8b + S9 + trial6, files laid over, no commit) through keys, page.seatpress, held keys, room.shaders, headset, sound start files, game.night. / 615 MiB free: no build, no capture.
+
+### 10:54 AM MT heartbeat (joined stack j-series)
+- MEASURED j1 on the private joined stack (clean 4d61a52cc + S8b + S9 + keys trial6, no commit): typecheck exit 0, 0 error lines. Keys real-night and bench NOT RUN: both stopped by the 600 MiB floor guard on / (596 / 598 MiB), a guard stop, not a test result.
+- MEASURED trial6 alone: 17 keys/mouse files 17 passed (17), 176 tests; bench stage v3 16 failed | 6 passed (22), kept red. Real headset UNKNOWN.
+- Queue: j2 page.seatpress running, j1b keys run 2, then held, room.shaders, headset, sound start + game.night. No build, capture, fetch, paid call or push but these notes.
