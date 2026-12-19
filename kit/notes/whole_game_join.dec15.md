@@ -1305,3 +1305,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 6:23 PM B12067 (mail 2457). MEASURED: unchanged T7 shop.takeoff-table 12 failed | 6 passed (18), the same 18 results under the scratch variants: T7's own red.
 - MEASURED: variant B changes takeOffLeanAt on 458 of 40,000 inputs (not to be used); variant B2 on 0. Under B2 takeoff-slide 2 passed (2), film 1.2 mm, rough 0.6 mm; 10 take-off files as stock.
 - Disk: only ~/.npm/_cacache removed (lead's B12067); lowest free in a run since /dev/shm 1,007 MiB, / 1,131 MiB. Nothing pushed but this note.
+
+- 6:39 PM B12057 saved (mail 2458, packet and report attached). MEASURED under scratch variant B2 on T7: takeoff-slide 2 passed (2); 14 more files as stock; lean probe 0 of 40,000 different.
+- MEASURED: shop.takeoff-table 12 failed | 6 passed and body-wholestep 11 failed | 16 passed are the same results on unchanged T6 and T7; causes UNKNOWN.
+- Free: /dev/shm 1,006 MiB, / 1,153 MiB. A build does not fit under the floor here. Nothing pushed but this note.
