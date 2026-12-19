@@ -1671,3 +1671,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 4:43 PM MT heartbeat. MEASURED (private, clean 48a7e2ca41, tests unchanged): lead B13416 mouse c7c06707 (joint lays): tsc 0, fan-motion 2/2, second-pull 1/1, hands.mouse 24/24, cash 16/16, switch-draw 10/10; playthrough running. B13426 six files byte-identical to mine.
 - My keys/switch trial bdbce89c over joint 5c43a9e3 (diff 780db9c8, sent to lead, private): tsc 0, keys-early-drag 5/5, keys-repress 3/3, keys-stack 12/12, switch-pickup 4/4, hands.mouse 24/24, xr-switch 7/7. Wider set NOT RUN yet. Nothing pushed but notes.
+
+- 4:58 PM MT heartbeat (joiner). MEASURED private on clean 48a7e2ca41, real Vitest, tests unchanged: mouse f466b5e9 (lead c7c06707 + keys diff) hands.mouse-switch-draw 10/10 (160 s), hands.playthrough 6/6 (150 s) (b304).
+- STATED: lead B13452 (plain dfbc5e60) applies clean on the B13426 files: mouse 6ef377fd, system 1a11cd87, state dbd5cdd3; it already holds B13449 and the keys diff. Queued b330-b332 as a separate comparison. NOT RUN yet.
+- Nothing pushed but this notes line; no build, capture, fetch or paid call.
