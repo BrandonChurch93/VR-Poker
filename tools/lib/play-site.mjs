@@ -1,11 +1,37 @@
 // Used only on Vite's disposable --play output, never on public/ or the
 // standalone recording build. Validate every pair before unlinking anything.
-import { lstatSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
+import { lstatSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { isDeepStrictEqual } from "node:util";
 
 const check = (ok, path) => {
   if (!ok) throw new Error("Incomplete player release: " + path);
 };
+
+// The player waits for this list before choosing a decoder. Keep production
+// notes off the wire but retain the full list for the build's pack audit.
+export function playerAudioList(dir, readManifest) {
+  const path = join(dir, "audio/manifest.json");
+  check(lstatSync(path).isFile(), path);
+  const source = JSON.parse(readFileSync(path, "utf8"));
+  const { manifest, problems } = readManifest(source);
+  check(!problems.length, problems[0]);
+  check(manifest.version > 0 && Object.keys(manifest.items).length, "audio items");
+  for (const set of ["first", "second"]) {
+    const row = manifest.sets[set];
+    check(row?.dir && row.ext && row.probe, "audio set " + set);
+  }
+  const { record, listenFirst, ...player } = source;
+  const bytes = JSON.stringify(player);
+  const reread = readManifest(JSON.parse(bytes));
+  check(!reread.problems.length && isDeepStrictEqual(manifest, reread.manifest), "changed audio or timing");
+  // Replace the directory entry, never write through a hard link to public/.
+  const temp = path + ".player";
+  writeFileSync(temp, bytes, { flag: "wx" });
+  renameSync(temp, path);
+  return source;
+}
+
 export function playerAssets(dir, { glbs, pixels }) {
   const omit = new Set();
   const keep = new Set();

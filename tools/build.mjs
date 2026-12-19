@@ -13,7 +13,8 @@ import { STAMP_NAME, clearDistStamp, treeMark, writeDistStamp } from "./lib/dist
 import { captureLobbyStill } from "./lobby-still.mjs";
 import { packDistAssets } from "./pack-assets.mjs";
 import { embeddedMembers } from "./lib/embedded-packs.mjs";
-import { playerAssets, playerOpening } from "./lib/play-site.mjs";
+import { playerAssets, playerAudioList, playerOpening } from "./lib/play-site.mjs";
+import { soundRow } from "./hostcheck.mjs";
 
 const cfg = config();
 // This host accepts no browser storage API, including the test emulator's
@@ -43,7 +44,8 @@ try {
     const { tierGlbPaths } = await loader.ssrLoadModule("/src/core/prefetch.ts");
     const { look } = await loader.ssrLoadModule("/src/core/config.ts");
     const { copy } = await loader.ssrLoadModule("/src/copy.ts");
-    player = { glbs: tierGlbPaths("rough", ""), pixels: look.materials.pixels.rough, copy };
+    const { readManifest } = await loader.ssrLoadModule("/src/sound/manifest.ts");
+    player = { glbs: tierGlbPaths("rough", ""), pixels: look.materials.pixels.rough, copy, readManifest };
   }
 } catch (e) {
   problems = e instanceof Error ? e.message : String(e);
@@ -66,6 +68,7 @@ await build({
   define: { __VR_POKER_EMBEDDED__: JSON.stringify(embedded), __VR_POKER_PLAY_ONLY__: JSON.stringify(play) },
 });
 
+const fullAudio = play ? playerAudioList(dist, player.readManifest) : null;
 const buildCommit = commit();
 // B2821 (3): Pack faces/*.json + laugh-sound sidecars + audio/opus/*.ogg into content-hashed packs and write dist/sw.js.
 const packed = packDistAssets({ distDir: dist, commitSha: buildCommit, compact: embedded, holdForWorker: !play });
@@ -76,6 +79,13 @@ if (embedded) {
   const expected = packed.packedOggCount + packed.packedMp3Count + packed.packedTimingCount + packed.packedFaceCount + 1;
   if (members.length !== expected || !packed.packedMp3Count || members.filter((m) => m.probe).length !== 2) {
     throw new Error(`Incomplete embedded release: ${members.length} of ${expected} members or missing decoder probes`);
+  }
+  if (play) {
+    // The production record also names timing sidecars. Check those against
+    // the actual, byte-compared members before discarding any unpacked file.
+    const audit = soundRow(fullAudio, members, { strict: true });
+    if (!audit.pass) throw new Error(audit.detail);
+    console.log("Player sound: " + audit.detail);
   }
   for (const m of members) if (!m.direct) unlinkSync(join(dist, m.file));
   console.log(`Embedded: ${members.length} checked members. Kept the face index and both direct decoder probes.`);
