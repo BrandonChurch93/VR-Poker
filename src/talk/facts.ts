@@ -34,6 +34,7 @@ export const TABLE_KINDS = [
   "deal.done",
   "round.start", // round: "before_draw" or "after_draw"; playerIn
   "turn.start", // who; toCall in dollars (0: no bet yet); firstFacingBet for the player
+  "turn.nudge", // waitingFor, count: the game is still waiting on the player's bet, draw or show
   "move", // who, move, and the flags below
   "move.out_of_turn", // the player moved before his turn
   "draw.start",
@@ -115,11 +116,11 @@ export interface Happening {
   /** hand.start: the game waits on the player's ante only when every man has paid his own; each is told as ante.man. */
   menFirst?: boolean;
   /**
-   * hand.start: the game tells each ante nudge itself, as ante.nudge, on the tick its own wait comes due. The wait
-   * is counted from the tick the turn to pay came to the player (src/game/night.ts). The talk then arms no
-   * timer of its own for this hand: one clock, the game's.
+   * hand.start: the game reports each reminder as ante.nudge or turn.nudge after trying the
+   * player's moves for that tick. The talk then arms no timer of its own for these waits.
    */
   nudgesTold?: boolean;
+  waitingFor?: "turn" | "draw" | "show";
   round?: "before_draw" | "after_draw";
   /** round.start after the draw: the player is still in the hand. */
   playerIn?: boolean;

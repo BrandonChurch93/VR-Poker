@@ -361,11 +361,10 @@ export const createTalk = (options: TalkOptions): Talk => {
   let menOwe = new Set<Man>();
   /** An ante nudge came due while a man still owed his ante. It was not said: the game was not waiting on the player then. */
   let nudgeHeld = false;
-  /**
-   * The game tells this hand's ante nudges itself (hand.start with nudgesTold, then ante.nudge). They are counted
-   * by the game from the tick the turn to pay came to the player, and no timer of the talk's own is armed.
-   */
+  /** The joined game supplies the ante and all three kinds of turn reminder, including on keys hands. */
   let nudgesTold = false;
+  let waitingFor: Happening["waitingFor"];
+  let lastTurnNudge = 0;
   /** The ante is still being waited for: the hand's nudges may be told. Shut by the player's ante and by the shuffle. */
   let nudgesOpen = false;
   /** The nudges of this hand that were raised on the game's word (1 and 2): none is raised a second time. */
@@ -1281,6 +1280,13 @@ export const createTalk = (options: TalkOptions): Talk => {
   const cancel = (prefix: string) => {
     timers = timers.filter((t) => !t.key.startsWith(prefix));
   };
+  // End just this wait. Do not cut a line that has already begun or suppress a later turn.
+  const changeWait = (next?: Happening["waitingFor"]) => {
+    cancel("turn.");
+    dropWaiting(["B6.m01", "B6.m02", "B6.m03"], "the player is no longer being waited on for that move");
+    waitingFor = next;
+    lastTurnNudge = 0;
+  };
 
   /** What the engine keeps for itself from a happening, before the trigger table is asked. */
   const before = (h: Happening) => {
@@ -1293,6 +1299,7 @@ export const createTalk = (options: TalkOptions): Talk => {
         inNight = true;
         break;
       case "night.end":
+        changeWait();
         inNight = false;
         timers = [];
         nudgesOpen = false;
@@ -1322,8 +1329,9 @@ export const createTalk = (options: TalkOptions): Talk => {
         // A new ante call starts clean: who owes is told anew, and no held nudge of the hand before is kept.
         menOwe = new Set(h.menFirst && !h.keysHand ? MEN : []);
         nudgeHeld = false;
-        nudgesTold = !!h.nudgesTold && !h.keysHand;
-        nudgesOpen = nudgesTold;
+        changeWait();
+        nudgesTold = !!h.nudgesTold;
+        nudgesOpen = nudgesTold && !h.keysHand;
         nudgesRaised = new Set();
         // Clear the previous hand's timers. Only a feeder without game nudges arms new timers in start().
         cancel("ante.");
@@ -1368,7 +1376,8 @@ export const createTalk = (options: TalkOptions): Talk => {
           playersTurn = true;
           betOnPlayerFirst = !!h.firstFacingBet;
           tryWindow = "turn";
-          G.turnNudgeSeconds.forEach((seconds, i) => timer(`turn.${i}`, seconds, "talk.turn_nudge", { count: i + 1 }));
+          changeWait("turn");
+          if (!nudgesTold) G.turnNudgeSeconds.forEach((seconds, i) => timer(`turn.${i}`, seconds, "talk.turn_nudge", { count: i + 1 }));
           // B8890 (the lead, Dec 16, 2026): the answer to a move out of turn (B10.m01, "Not your turn") is wrong by
           // its own words once the turn is his. It is of level 2 and waits for the calls of level 1, and the men
           // move as soon as those are said, so it can still be waiting when his turn comes round. Then it is not
@@ -1382,8 +1391,7 @@ export const createTalk = (options: TalkOptions): Talk => {
           playersTurn = false;
           betOnPlayerFirst = false;
           if (tryWindow === "turn") tryWindow = null;
-          cancel("turn.");
-          dropWaiting(["B6.m01", "B6.m02", "B6.m03"], "the player has moved");
+          changeWait();
           // The lead's word of Dec 17, 2026, 3:14 and 3:25 PM MT: Sal's call of the player's turn (block A3, and
           // E2.m02 or E2.m03 said in its place on a first night) that has not begun when the player has moved is
           // not said: the turn it calls is over, and a call of the amount after a fold asks him for what he can no
@@ -1403,15 +1411,23 @@ export const createTalk = (options: TalkOptions): Talk => {
       case "draw.start":
         round = "none";
         break;
+      case "draw.turn":
+        if (h.who === "You") changeWait("draw");
+        break;
+      case "draw.swap":
+        if (h.who === "You") changeWait();
+        break;
       case "showdown.start":
         showdown = true;
-        cancel("turn.");
+        // The men can show first. Only the game knows the tick that starts the player's wait.
+        changeWait("show");
         break;
       case "hand.shown":
+        if (h.who === "You") changeWait();
         if (h.who && h.handKind) shown[h.who] = h.handKind;
         break;
       case "pot.end": {
-        cancel("turn.");
+        changeWait();
         // B8932: a "Not your turn" that is still waiting when the pot ends belongs to a hand that is over. It is
         // not said after it, and so never in the next hand (it was: behind the showdown's calls and the ante call).
         dropWaiting(["B10.m01"], "the hand it was for is over");
@@ -1511,6 +1527,7 @@ export const createTalk = (options: TalkOptions): Talk => {
         }
         break;
       case "player.leaves":
+        changeWait();
         nightLeaving = true;
         for (const p of [...queue]) {
           drop(p, "the player left the table before this began");
@@ -1587,6 +1604,14 @@ export const createTalk = (options: TalkOptions): Talk => {
         nudgeHeld = false;
         if (!antePaid) armAnteNudges(0);
       }
+      return;
+    }
+    if (h.kind === "turn.nudge") {
+      const count = h.count ?? 0;
+      if (!nudgesTold || !waitingFor || h.waitingFor !== waitingFor) return;
+      if (!Number.isInteger(count) || count <= lastTurnNudge || count > G.turnNudgeSeconds.length) return;
+      lastTurnNudge = count;
+      internal("talk.turn_nudge", { count });
       return;
     }
     if (h.kind === "ante.nudge") {

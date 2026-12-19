@@ -389,11 +389,12 @@ describe("the join with the game's events (src/talk/adapter.ts)", () => {
   const view = { turn: null, stillIn: ["Donnie", "You", "Vince", "Sal"], seats: { Sal: seat(), Vince: seat(), Donnie: seat(), You: seat() } } as unknown as GameView;
   const ev = (tick: number, kind: string, fields: Record<string, unknown> = {}) => ({ tick, hand: 1, kind, ...fields }) as unknown as GameEvent;
 
-  test("the game's nudge_due for the ante is passed on as ante.nudge; the nudges of a turn, a draw or a show are not; the ante call says nudgesTold", () => {
+  test("the game reports both ante and turn reminders, including draws and shows for the keys", () => {
     const cfg = { stackValue: 10 };
     expect(toHappenings(ev(9, "nudge_due", { about: "ante", which: 1, seconds: 6 }), view, cfg)).toEqual([{ kind: "ante.nudge", count: 1 }]);
     expect(toHappenings(ev(9, "nudge_due", { about: "ante", which: 2, seconds: 15 }), view, cfg)).toEqual([{ kind: "ante.nudge", count: 2 }]);
-    for (const about of ["turn", "draw", "show"]) expect(toHappenings(ev(9, "nudge_due", { about, which: 1, seconds: 12 }), view, cfg)).toEqual([]);
+    for (const about of ["turn", "draw", "show"]) expect(toHappenings(ev(9, "nudge_due", { about, which: 1, seconds: 12 }), view, cfg)).toEqual([{ kind: "turn.nudge", waitingFor: about, count: 1 }]);
+    expect(toHappenings(ev(9, "hand_started", { keysHand: true }), view, cfg)).toEqual([{ kind: "hand.start", hand: 1, keysHand: true, nudgesTold: true }]);
     expect(toHappenings(ev(9, "ante_called", { stacks: 1, dollars: 10 }), view, cfg)).toEqual([{ kind: "hand.start", hand: 1, menFirst: true, nudgesTold: true }]);
   });
 

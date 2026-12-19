@@ -377,11 +377,6 @@ export const createNight = (options: NightOptions = {}): Night => {
           record({ kind: "nudge_due", tick: clock.tick, hand: view.handNumber, about: nudges!.about, which: nudgesSaid + 1, seconds: nudges!.at[nudgesSaid] });
           nudgesSaid++;
         };
-        // B10269 (trial): the ante's nudge is told after this tick's own moves have been tried (below), so an ante
-        // taken on the very tick the wait runs out is not nudged. The nudges of a turn, a draw and a show keep
-        // their place: they are told first, as before.
-        const anteNudge = nudges?.about === "ante";
-        if (!anteNudge && nudgeIsDue()) tellNudge();
         if (!player) {
           // His moves come from outside, on the tick each commits.
           for (const input of given) if (!game.over) tryInput(input);
@@ -408,8 +403,11 @@ export const createNight = (options: NightOptions = {}): Night => {
             }
           }
         }
-        // B10269 (trial): the ante is still waited for after this tick's moves, and its wait has run out.
-        if (anteNudge && !game.over && stillAt(current) && nudgeIsDue()) {
+        // A move committed on the deadline wins. A refused move leaves this exact step pending,
+        // so its reminders keep their original times. Only the ante has a pending-payment hold.
+        const due = !game.over && stillAt(current) && nudgeIsDue();
+        if (due && nudges?.about !== "ante") tellNudge();
+        if (due && nudges?.about === "ante") {
           // A stack of his that lies past his line, let go, and that the reader will tell as an ante that pays:
           // the nudge is held for it, ONCE and for no longer than the reader's own commit time. It is held from
           // the tick the wait ran out to the tick the reader said then that it commits on, and that tick is never

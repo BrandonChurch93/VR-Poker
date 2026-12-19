@@ -71,7 +71,7 @@ export const toHappenings = (e: GameEvent, view: GameView | null, cfg: { stackVa
       return [{ kind: "player.leaves", money: e.dollars }];
     case "hand_started":
       // The talk's hand starts at Sal's ante call. The hand for the keys has none, so it starts here.
-      return e.keysHand ? [{ kind: "hand.start", hand: e.hand, keysHand: true }] : [];
+      return e.keysHand ? [{ kind: "hand.start", hand: e.hand, keysHand: true, nudgesTold: true }] : [];
     case "ante_called":
       // The game waits on the player's ante only when the three men have paid theirs (src/game/game.ts, nextAnte).
       // It takes his push earlier if he makes one (MEASURED night.later seed 93, tick 850; tests/talk.antenudge).
@@ -170,8 +170,8 @@ export const toHappenings = (e: GameEvent, view: GameView | null, cfg: { stackVa
     case "nudge_due":
       // The ante's nudges are the game's: game.anteNudgeSeconds after the turn to pay came to the player. Sal's
       // knock on the felt hangs on the same word, so the knock and the line have one cause and one tick.
-      // The nudges of a slow turn, draw or show are still timed by the talk itself (talk.turn_nudge).
-      return e.about === "ante" ? [{ kind: "ante.nudge", count: e.which }] : [];
+      return e.about === "ante" ? [{ kind: "ante.nudge", count: e.which }]
+        : [{ kind: "turn.nudge", waitingFor: e.about, count: e.which }];
     default:
       // Tells, rolls, money and the game's own notes carry nothing the talk answers.
       return [];

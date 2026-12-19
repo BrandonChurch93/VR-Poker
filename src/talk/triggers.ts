@@ -543,7 +543,7 @@ export const LOU_LINES: readonly string[] = ["D1.19", "D1.20", "B9.05", "B9.06",
 /** The engine's own happenings, in plain words, for the trigger list. */
 export const OWN_KINDS: Record<string, string> = {
   "talk.ante_nudge": "the game's nudge_due for the ante (ante.nudge): game.anteNudgeSeconds after the turn to pay came to the player, while the ante is unpaid. Told nothing of the game's nudges, the engine's own timer, counted from the end of the ante call",
-  "talk.turn_nudge": "the engine's own timer: game.turnNudgeSeconds into the player's turn, while he has not moved",
+  "talk.turn_nudge": "the game's nudge_due (turn.nudge): game.turnNudgeSeconds into a betting, draw or show wait still open after the player's moves. Without game nudges, the talk times betting turns itself",
   "talk.keys_hold": "the engine's own timer: game.keysHoldSeconds after Sal's offer, while the keys are not in",
   "talk.stare": "the engine's own timer: game.stareSeconds after the player started to stare at the man",
   "talk.stare.hand": "the engine's own timer: game.stareDuringHandSeconds after the player started to stare at Donnie",

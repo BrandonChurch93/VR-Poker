@@ -257,7 +257,7 @@ describe("a hold ends with its own ante, and his turn's nudges keep their ticks"
     expect(text(held.events)).toEqual(text(bare.events.filter((e) => !(e.kind === "nudge_due" && e.about === "ante" && e.hand === 1))));
   });
 
-  it("the nudges of a turn are told where they were: a move committed on the tick a turn's wait runs out is nudged first", () => {
+  it("a committed fold on the exact tick a turn's wait runs out cancels the reminder", () => {
     const night = createNight({ seed: 93, player: null });
     let turnDue = -1;
     let from = 0;
@@ -276,6 +276,6 @@ describe("a hold ends with its own ante, and his turn's nudges keep their ticks"
       from = night.events.length;
     }
     expect(turnDue).toBeGreaterThan(0);
-    expect(seen).toEqual(["nudge_due", "move"]);
+    expect(seen).toEqual(["move"]);
   });
 });
