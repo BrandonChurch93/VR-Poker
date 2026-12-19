@@ -60,6 +60,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Dec 19, 1:26 PM MT. Status 927, attached VR Poker - Working Looks 2704 Table and betting line from above (720x720), 2705 Seated after the sound retry and 2706 Returning to the tab (480x270), JPGs in receiptT/out/work/lead/B12503.JVF0uGZ3/Status927. MEASURED SHA256 prefixes 9eb7d6b5, 68ae7d61, 7370cdb4. Private 923bdab36, still and controlled browser trial, not ordinary Chrome or a new public build. VR Poker - Preview 01 - One Whole Hand - 1280x720, earlier milestone, 6a5c812f.
+
 - Dec 19, 1:15 PM MT. Status 926, VR Poker - Working Looks 2700 Betting line fails to load, 2701 Back at the table after Try again, 2702 Cards raised in stereo and 2703 A fresh seat in stereo. 960x540 JPGs kept at receiptT/out/work/lead/B12503.JVF0uGZ3/Status926, SHA256 prefixes fc793888, afb8fb57, 24245335, cd3c7c2e. First pair enlarged from the 480x270 private table test on 60f1341bb, second pair simulated on f4fe48c0. Also attached VR Poker - Preview 01 - One Whole Hand - 1280x720, earlier game, 6a5c812f. No headset or release claim.
 
 - Dec 19, 1:05 PM MT. Status 925, VR Poker - Working Looks 2696 Trading three in stereo, 2697 Calling twenty after the trade, 2698 Hand two after the payout, 2699 Tapping the watch on hand two. Private f4fe48c0 browser emulation, not a headset or new publication. 960x540 JPGs at receiptT/out/work/lead/B12503.JVF0uGZ3/Status925, SHA256 prefixes af266462, f9c51be7, ac640340, 9278e5d0. This and Status 924 attached VR Poker - Preview 01 - One Whole Hand - 1280x720 (earlier game, 6a5c812f).
@@ -1305,13 +1307,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 19, 2026, 1:19 PM MT
+- Tick: Dec 19, 2026, 1:27 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 312 h 50 min (open); phase 4 312 h 50 min (open); phase 5 312 h 50 min (open); phase 6 88 h 05 min (open); phase 7 88 h 05 min (open).
-- Last status: Dec 19, 2026, 1:15 PM MT, 4 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 312 h 58 min (open); phase 4 312 h 58 min (open); phase 5 312 h 58 min (open); phase 6 88 h 13 min (open); phase 7 88 h 13 min (open).
+- Last status: Dec 19, 2026, 1:26 PM MT, 2 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -5138,6 +5140,11 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B13222. MEASURED command 53661 completed. Observer B13222-span.mjs, private base222 = f4fe48c0 mouse plus B13183 support only. Plain grips 4034, 7552, 7719; let go 7841, settled 7846, one $20 call 7918; wrist still reached 0.8011011 m. Watch grips 4034, 7551, 7741, release 7841 already on table, settled 7846, call 7918 one tick early, first carry reached 0.8070704 m. No head motion. A timing pass does not cure reach. Preserve the original shoulder plus head offset, and test raw input, table result and drawn wrist.
 - B13223 and B13224, 1:18 PM MT. Set shuffle trial 3 aside. Deal builder tracing four existing null-deal failures separately. Check clippers registration at the drawn blade and a deliberate cut on a stationary man separately from the man moving into the stationary tool. Never substitute the old characters.
 
+- B13225 to B13227, Dec 19. STATED, not joined: deal event traces for both tiers a1075fcb, four null observations still to explain. Test own-home placement 52444722 separately from a moving roll, and deliberate lighter use separately from an idle flame. Private 312baa19 broader run 111 passed, four failed. Preserve all failing checks, including the keys and clippers.
+- B13228 to B13230. Private lean226 measures cash relative to the original pointer eye as the shoulder leans; keep the follow-up stack target stable during the return. B13229 provided f4fe48c0 for the independent dealer test. MEASURED observer, unchanged two-tens replay, blob 4dab0d37d95f755b470d973951b010509b75a35d: pickup 7716 and 7732 rather than 7719 and 7741. One $20 call each, right time, no excess speed or span in the measured wager windows, but the ante moved from 4263 to 4292. Do not ship or relax timing.
+- B13231 to B13232. MEASURED private 923bdab36: trace 1e23bfb8 with Chrome's trial configuration disabled has one room loop after a 503 retry and a held clock across a hidden tab. Not an ordinary Chrome pass. MEASURED from 22 local GLBs and the two decoder reports bff9c5fd and ee176257: all 49 failed JPEG views of 124 share one 480-byte profile inside a 496-byte APP2 record, sequence 0 of 1. Change that byte to 1 in a private copy, retaining the full profile, only for the 46 known full encodings. All 49 corrected SHA256s reproduced from the on-disk models, all 49 corrected pixel reports agree in both modes with the working originals, 75 controls loaded. Verified bundle 2d3464b2246c7eae, parent 923bdab36, child 5fad996209d460e2908fd51525e2c983962a6d50 tree 4f208edd59d9c55590353ead49a47f7faa3e0f66. Parser, prefetch and tests only, no model edits. Need default Chrome in-game receipts, ordinary negative and retry, room shaders, build, host and clean still.
+- B13233. MEASURED private mouse blob d3e12f0d54a63e1636889cc0b8b333868c0b0b37 holds the shoulder during the programmed empty hand lift, not by replay tick. Two unchanged recordings to 7990: pickups 4034, 7552/7551 and 7719/7741; first transfer 4263; release 7841, settled 7846/7847 and one $20 call 7918/7919. No over-limit span or speed in either observer's ante and call windows. Typecheck passed. Check wider interference, interruption and contact before a join.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -5265,6 +5272,8 @@ none
 none
 
 ## Open items
+
+- Dec 19, 1:28 PM MT. Keep the corrected profiles and cash exercise private until verified in the game. Also open: keys above drinkware, moving stake, unused lighter and clipper contact, dealer motion and stale observations, full silent and voiced schedules, exact combined gates, signed-out visit and release. Real Quest UNKNOWN. Quality paused. Public build T8 unchanged. No new charges, site or visual scoring.
 
 - Dec 19, 1:19 PM MT. Still open: both exact calls with physical hands, keys hitting the glass and bottle, roll placement, deal and shuffle contact, clippers and stationary flame, seed 2 timing, combined retries including hidden-tab sound, host, signed-out play, and real headset UNKNOWN. T8 remains live. No second address, paid work or paused quality rounds.
 
@@ -6015,6 +6024,8 @@ none
 
 ## Running jobs
 
+- Dec 19, 1:28 PM MT. B13233 commands 47107 and 41719 at 1:27:23, both finished; 26591 typecheck ended 0. B13234 command 54295, original cash, return, startup, two-tens, lean and pilepress tests, at 1:28:12 MT, limit 760 s. B13235 command 54268, interrupted carry in both modes and owed moving hand at 1:28:19 MT, limits 180 s per mode and 85 s. Logs under receiptT/out/work/lead/B12503.JVF0uGZ3. No local builds or renders, 35 MiB available, below floor.
+
 - Dec 19, 1:19 PM MT. Commands 55000 (offer206, B13218) and 53661 (base222 observer, B13222, 1:17:37 MT, limit 160 s per leg) both produced the two complete reports. No lead build or render, 42 MiB available, below 5 GB floor. Keep expensive builds on isolated machines. Next: private lean trial with the same recordings.
 
 - Dec 19, 1:13 PM MT. B13174, B13187/188, B13194 completed. B13206 command 93258 started 1:10:09, expected 3 min, exited 1 in 174.81 s; six files, two faults above. No lead render/build. 52432 KiB available on root after Vitest and compressing inactive records, below build floor. Combined checks on independent machines with space. Local small traces only.
@@ -6733,6 +6744,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 19, 1:28 PM MT. Checked nine running plus lead. Deadlines MT: talk_builder 1:52 PM (schedules), table_builder_twenty 1:55 PM (clippers), whole_game_joiner 2 PM (roll and stake), wager_browser_tester 2:04 PM (interruptions), release_gate_builder 2:07 PM (keys), combined_xr_verifier 2:12 PM (re-entry and three-card draw), shop_builder 2:13 PM (lighter/tonic), table_recovery_verifier 2:42 PM (5fad99620 private Chrome checks), deal_path_builder 2:52 PM (baked anchors). No paid or quality work.
 
 - Dec 19, 1:19 PM MT. Checked nine running plus lead. Deadlines MT: talk_builder 1:52 PM (silent/voiced schedules), table_builder_twenty 1:55 PM (blade), whole_game_joiner 2 PM (roll), wager_browser_tester 2:04 PM (interruptions), release_gate_builder 2:07 PM (keys), combined_xr_verifier 2:12 PM (tracked re-entry), shop_builder 2:13 PM (lighter and tonic), table_recovery_verifier 2:42 PM (923bdab36), deal_path_builder 2:52 PM (B13223). No visual-quality or public-release mandate.
 
@@ -9297,6 +9310,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 19, 1:28 PM MT. Fetched and fast-forward checked origin/main adaa163ba68d08bc48acd9a0bf7eebe794ac392a. Status 927 clock and journal only on main. Separate private gameplay candidates including 5fad99620.
+
 - Dec 19, 1:19 PM MT. MEASURED fetch and ff-only: origin/main 2309f61c16ff2e0186160d1f4293a7e67487905c for Statuses 924 and 925. Gameplay remote 4d61a52cc3769e33e31ed17b58998faff9414c01. No joined code on this journal line.
 
 - Dec 19, 1:13 PM MT. Prior journal through 923 verified at origin/main 76e74d0fdcfed9958a1e312d7d662e4a11f26cf8. Gameplay remote 4d61a52cc3769e33e31ed17b58998faff9414c01. Record 924 and 925 separately from the private candidate while the joined tests run.
@@ -9995,6 +10010,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 19, 1:28 PM MT. Status 927 delivered at 1:26:00.270 PM MT. Decision none; routine notification suppressed, none held. Next window 1:36:00.270 to 1:56:00.270 PM MT. MEASURED copy 15/15, 14/14 key names, 16 Git entries, approved tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Quality clock 0 of 36 hours, 18 reserved; no scores. Unchanged ledger 8d34d6f9376e64ccf448e17f4a6ff58234d7269398cf2d975af9e770638846fc. Work and direct updates continue.
 
 - Dec 19, 1:19 PM MT. Status 926 delivered in the build chat 1:15:35.881 PM MT. Decision none, routine notification suppressed, none held. Next window 1:25:35.881 to 1:45:35.881 PM MT. Rechecked the kit and journal; copy manifest 15/15, all 14 keys, all 16 Git entries with approved tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Clock 0 of 36 h, 18 reserved, no scores. Gameplay ledger SHA256 8d34d6f9376e64ccf448e17f4a6ff58234d7269398cf2d975af9e770638846fc unchanged. Direct reporting to Brandon.
 
