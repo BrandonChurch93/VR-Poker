@@ -18,6 +18,7 @@ it.each([
   ["release", 15, true], ["release", 16, false],
   ["loss", 15, true], ["loss", 16, false],
   ["return", 15, false], ["return", 16, false],
+  ["trigger", 15, false], ["trigger+grip", 15, false],
 ] as const)("camera: %s, grip age %i", (mode, age, catches) => {
   const night = startNight({ preset: "night.later", seed: 1987, byHands: true, autoplay: false });
   const w = night.engine.world;
@@ -75,14 +76,17 @@ it.each([
   };
   go("left", carryPose("left", config, shape(), [-.08, .94, .38]), 44);
   const target = graspPose("right", config, shape());
-  lost.right = mode === "return";
+  const inbound = mode === "trigger" || mode === "trigger+grip";
+  const returning = mode === "return" || inbound;
+  lost.right = returning;
   go("right", { p: add(target.p, [.045, 0, 0]), q: target.q }, 44);
   expect(w.hands.right.tracked).toBe(!lost.right);
   const close = w.tick;
-  lost.right = false; squeeze.right = 1; advance(age - 2);
+  lost.right = false; squeeze.right = mode === "trigger" ? 0 : 1;
+  trigger = inbound ? 1 : 0; advance(age - 2);
   expect(w.hands.left.holds).toBe(id);
-  expect(w.hands.more.right.closedAt).toBe(mode === "return" ? -1 : close);
-  expect(!!w.hands.more.right.awaitingOpen).toBe(mode === "return");
+  expect(w.hands.more.right.closedAt).toBe(returning ? -1 : close);
+  expect(!!w.hands.more.right.awaitingOpen).toBe(returning);
   if (mode === "release") squeeze.left = 0;
   else lost.left = true;
   advance(2);
@@ -97,13 +101,26 @@ it.each([
     expect(w.shop.flashTick).toBeNull();
   }
 
-  squeeze.left = squeeze.right = 0; advance(45);
+  trigger = squeeze.left = squeeze.right = 0; advance(45);
   expect(w.hands.right.holds).toBeNull();
   expect(w.hands.more.right.awaitingOpen).toBeUndefined();
   go("left", restPose("left", config), 38);
   const at = graspPose("right", config, shape());
   go("right", { p: add(at.p, [0, .142, 0]), q: at.q }, 30);
-  go("right", at, 20); squeeze.right = 1; advance(25);
+  if (inbound) {
+    // Start the trigger out of range. It may take the camera, not work it.
+    const indexDown = w.tick;
+    trigger = 1; squeeze.right = mode === "trigger" ? 0 : 1; advance(3);
+    expect(w.hands.right.holds).toBeNull();
+    expect(w.hands.more.right.closedAt).toBe(indexDown);
+    go("right", at, 12); advance();
+    expect(w.hands.right.holds).toBe(id);
+    squeeze.right = 1; advance(35);
+    expect(w.shop.flashTick).toBeNull();
+    trigger = 0; advance(12);
+  } else {
+    go("right", at, 20); squeeze.right = 1; advance(25);
+  }
   expect(w.hands.right.holds).toBe(id);
   const shot = w.tick;
   trigger = 1; advance(6);

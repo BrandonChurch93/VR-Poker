@@ -663,14 +663,15 @@ describe("the game's own nights", () => {
 
 describe("the drawn nights read before the change (seed 1987, the player pays nothing unless a row says so)", () => {
   interface Line { id: string; moment: string | null; setOff: number; start: number; end: number }
-  interface Read { callEnd: number; turn: number; due: number[]; youPaid: number; knocks: number[]; lines: Line[] }
+  interface Answer { about: string | number; since: number; until: number; lastSeen: number }
+  interface Read { callEnd: number; turn: number; due: number[]; youPaid: number; knocks: number[]; answers: Answer[]; lines: Line[] }
   /** One night stepped tick by tick: the game's own words about the ante, Sal's knocks and every line begun. */
   const read = async (preset: string, gag: string | null, ticks: number, payOn = -1): Promise<Read> => {
     await readTheList();
     const script = payOn < 0 ? [] : [{ tick: payOn, presses: [`move:${JSON.stringify({ do: "push_stacks", stacks: config.game.anteStacks })}`] }];
     const night = startNight({ preset, seed: 1987, autoplay: false, ...(gag ? { gag } : {}), script } as never);
     const world = night.engine.world as World;
-    const out: Read = { callEnd: -1, turn: -1, due: [], youPaid: -1, knocks: [], lines: [] };
+    const out: Read = { callEnd: -1, turn: -1, due: [], youPaid: -1, knocks: [], answers: [], lines: [] };
     const seen = new Set<string>();
     let knockSince = -1;
     for (let t = 0; t < ticks; t++) {
@@ -681,8 +682,17 @@ describe("the drawn nights read before the change (seed 1987, the player pays no
       }
       const pending = world.game.pending as unknown as { actor?: string; what?: string } | null;
       if (out.turn < 0 && pending?.actor === "You" && pending?.what === "ante") out.turn = world.tick - 1;
-      const sal = world.men.Sal as unknown as { action: string; actionSince: number };
+      const sal = world.men.Sal;
       if (sal.action === "nudge" && sal.actionSince !== knockSince) out.knocks.push((knockSince = sal.actionSince));
+      if (sal.action === "answer") {
+        const last = out.answers.at(-1);
+        if (last && last.since === sal.actionSince && last.about === sal.args[0] && last.lastSeen === world.tick - 1) {
+          last.lastSeen = world.tick;
+        } else {
+          // Keep the original end, not a shortened one read after an interruption.
+          out.answers.push({ about: sal.args[0], since: sal.actionSince, until: sal.actionUntil, lastSeen: world.tick });
+        }
+      }
       for (const l of world.talk.started) {
         const key = `${l.lineId}|${l.startTick}`;
         if (seen.has(key)) continue;
@@ -694,6 +704,21 @@ describe("the drawn nights read before the change (seed 1987, the player pays no
     return out;
   };
   const asks = (r: Read) => r.lines.filter((l) => NUDGES.includes(l.moment ?? ""));
+  // The event from game tick d is first visible in world d + 1. The men take it up on the first
+  // puppet step at or after that world tick. Do not infer this deadline from the knocks under test.
+  const step = hz / config.clock.puppetStepHz;
+  const knockAt = (d: number) => Math.ceil((d + 1) / step) * step;
+  const lighterKnocks = (r: Read) => {
+    const answers = r.answers.filter((a) => a.about === "use.lighter.flame.sal");
+    expect(answers, "one uninterrupted answer to the lighter").toHaveLength(1);
+    const [a] = answers;
+    expect(a.since).toBeLessThanOrEqual(r.due[0]);
+    expect(a.until).toBeGreaterThan(knockAt(r.due[0]));
+    expect(a.lastSeen, "Sal finishes the answer").toBeGreaterThanOrEqual(a.until - 1);
+    // B12221: drop the conflicting gesture, not the words. No late replay, even if the player
+    // pays after the reaction ends. Only a new event can produce a new knock.
+    expect(r.knocks).toEqual(r.due.slice(1).map(knockAt));
+  };
   /** The line being said on the tick before this one begins, if any (another line than itself). */
   const before = (r: Read, l: Line) => r.lines.filter((o) => o !== l && o.start < l.start && o.end >= l.start);
 
@@ -730,9 +755,8 @@ describe("the drawn nights read before the change (seed 1987, the player pays no
         expect(before(r, l).map((o) => o.end)).toEqual([l.start]);
       }
     }
-    // One knock of Sal's for each word of the game, none without one (the knock itself is the shop's and Sal's).
-    expect(r.knocks.length).toBe(2);
-    r.knocks.forEach((k, i) => expect(k).toBeGreaterThanOrEqual(r.due[i]));
+    if (gag === "use.lighter.flame.sal") lighterKnocks(r);
+    else expect(r.knocks).toEqual(r.due.map(knockAt));
   });
 
   test("blocked by speech and then paid: the reminder that waited behind the orders is dropped, the second is never told, and nothing is said", async () => {
@@ -747,7 +771,7 @@ describe("the drawn nights read before the change (seed 1987, the player pays no
     expect(r.youPaid).toBe(payOn);
     expect(r.due).toEqual([free.due[0]]);
     expect(asks(r)).toEqual([]);
-    expect(r.knocks.length).toBe(1);
+    lighterKnocks(r);
     // He pays before the game's word: no word, no knock, no line.
     const early = await read("night.later", "use.lighter.flame.sal", 1800, free.turn + FIRST - 1);
     expect(early.youPaid).toBe(free.turn + FIRST - 1);
