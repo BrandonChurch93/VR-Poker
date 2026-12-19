@@ -6,6 +6,10 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { join, relative, sep } from "node:path";
 
 const MAX_AUDIO_PACK_BYTES = 8 * 1024 * 1024; // 8 MB (< 10 MB budgets.site.largestFileMb)
+// Keep this in step with loadRank in src/sound/loader.ts. A first sound
+// can have several takes and need not be a loop or have a bed.* file name.
+const roomSounds = new Set(JSON.parse(readFileSync(new URL("../sound/sounds.json", import.meta.url), "utf8"))
+  .sounds.filter(row => row.order <= 1 && row.group !== "shop").map(row => row.id));
 
 const sha8 = (buf) => createHash("sha256").update(buf).digest("hex").slice(0, 8);
 const posix = (p) => p.split(sep).join("/");
@@ -243,7 +247,7 @@ export const packDistAssets = ({ distDir, commitSha, compact = false, holdForWor
   }
 
   // 2. Pack audio/opus/**/*.ogg into <= 8 MB content-hashed binary packs ordered by first need (B2939 (ii)):
-  //    Tier 0: decode-test.ogg + ambience beds (sfx/bed.*) -> small fast Pack 0 (~1.6 MB)
+  //    Tier 0: decode-test.ogg + the room's rank-zero sounds, including the fan's three ticks
   //    Tier 1: opening voices (A1.*, E1.*, E2.*, E3.* and B12.22)
   //    Tier 2: remaining first-night voice lines (parts A, B, C; blocks D1, D4, D5, E9)
   //    Tier 3: remaining game sfx (sfx/*)
@@ -262,18 +266,21 @@ export const packDistAssets = ({ distDir, commitSha, compact = false, holdForWor
   let audioIndexRel = null;
   const audioPacks = [];
   const firstLoadAudioPacks = new Set();
+  let openingPacks = 0;
   if (oggFiles.length) {
     // Also respect firstLoad: false from audio/manifest.json if present.
     const deferredFiles = new Set();
+    const roomFiles = new Set();
     const audioManifestPath = join(distDir, "audio", "manifest.json");
     if (existsSync(audioManifestPath)) {
       try {
         const am = JSON.parse(readFileSync(audioManifestPath, "utf8"));
-        for (const item of Object.values(am.items || {})) {
-          if (item && item.firstLoad === false && Array.isArray(item.pieces)) {
-            for (const p of item.pieces) {
-              if (p && typeof p.file === "string") deferredFiles.add(`${p.file}.ogg`);
-            }
+        for (const [id, item] of Object.entries(am.items || {})) {
+          if (!item || !Array.isArray(item.pieces)) continue;
+          const files = item.firstLoad === false ? deferredFiles : roomSounds.has(id) ? roomFiles : null;
+          if (!files) continue;
+          for (const p of item.pieces) {
+            if (p && typeof p.file === "string") files.add(`${p.file}.ogg`);
           }
         }
       } catch {
@@ -281,8 +288,9 @@ export const packDistAssets = ({ distDir, commitSha, compact = false, holdForWor
       }
     }
     const tierOf = (rel) => {
-      if (rel === "decode-test.ogg" || rel.startsWith("sfx/bed.")) return 0;
+      if (rel === "decode-test.ogg") return 0;
       if (rel.startsWith("music/") || deferredFiles.has(rel)) return 5;
+      if (roomFiles.has(rel) || rel.startsWith("sfx/bed.")) return 0;
       if (rel.startsWith("voice/")) {
         // tierFor normalizes both formats to the same relative .ogg name.
         const id = rel.slice("voice/".length, -".ogg".length);
@@ -314,6 +322,7 @@ export const packDistAssets = ({ distDir, commitSha, compact = false, holdForWor
       const rel = `packs/audio-${audioPacks.length}.${hash}.bin`;
       writeFileSync(join(distDir, rel), buf);
       audioPacks.push(rel);
+      if (curTier !== null && curTier <= 1) openingPacks++;
       if (curTier !== null && curTier <= 3) firstLoadAudioPacks.add(rel);
       curChunks = [];
       curBytes = 0;
@@ -335,7 +344,7 @@ export const packDistAssets = ({ distDir, commitSha, compact = false, holdForWor
     }
     flush();
     const indexBuf = Buffer.from(JSON.stringify({
-      v: 1, packs: audioPacks, entries,
+      v: 1, packs: audioPacks, entries, openingPacks,
       ...(compact ? { firstLoadPacks: firstLoadAudioPacks.size } : {}),
     }));
     const indexHash = sha8(indexBuf);

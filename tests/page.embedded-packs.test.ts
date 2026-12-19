@@ -267,6 +267,45 @@ describe("First seat on a host without loose performances", () => {
 });
 
 describe("The smaller public preview keeps both decoder sets and every performance", () => {
+  it("packs all of the room's planned first sounds, not the whole effects library, with each probe", () => {
+    fixture();
+    // A piece need not be named after its row. Nor does a bed-like file name override firstLoad:false.
+    const ticks = ["sfx/fan.tick.1", "sfx/fan.tick.2", "sfx/fan-alternate"];
+    const deferred = "sfx/bed.radio_static";
+    const otherEffect = "sfx/cards.deal.1";
+    put("audio/manifest.json", {
+      ...manifest,
+      items: {
+        ...manifest.items,
+        "fan.tick": { kind: "sound", pieces: ticks.map(file => ({ file })) },
+        "bed.radio_static": { kind: "loop", firstLoad: false, pieces: [{ file: deferred }] },
+        "cards.deal": { kind: "sound", pieces: [{ file: otherEffect }] },
+      },
+    });
+    for (const { dir: folder, ext } of Object.values(manifest.sets)) {
+      for (const file of [...ticks, deferred, otherEffect]) {
+        put("audio/" + folder + "/" + file + "." + ext, Buffer.from(file + ext));
+      }
+    }
+    const packed = packDistAssets({ distDir: dir, commitSha: "first-sounds", compact: true });
+    const idx = JSON.parse(readFileSync(join(dir, packed.audioIndexRel), "utf8"));
+    for (const { dir: folder, ext } of Object.values(manifest.sets)) {
+      const at = (name: string) => idx.entries["audio/" + folder + "/" + name + "." + ext];
+      const bed = at("decode-test")[0];
+      const opening = at("voice/A1.01")[0];
+      for (const file of ticks) {
+        const [n, offset, length] = at(file);
+        expect(n, folder + "/" + file).toBe(bed);
+        const bytes = readFileSync(join(dir, idx.packs[n]));
+        expect(bytes.subarray(offset, offset + length)).toEqual(Buffer.from(file + ext));
+      }
+      expect(at(otherEffect)[0]).toBeGreaterThan(opening);
+      expect(at(deferred)[0]).toBe(at("music/radio")[0]);
+      expect(bed).toBeLessThan(opening);
+    }
+    expect(idx.openingPacks).toBe(2);
+    expect(idx.firstLoadPacks).toBe(3);
+  });
   it("packs each return with the opening for either codec, leaving music, overrides and other stories separate", () => {
     fixture();
     const openings = ["E1.01", "E2.05", "E3.02", "E3.04", "E3.07", "B12.22"];

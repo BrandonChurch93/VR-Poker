@@ -67,11 +67,24 @@ describe("B12346: deferred audio follows the decoder that passed the probe", () 
     "audio/mp3/music/tape.mp3": [10, 0, 1],
     "audio/mp3/voice/A1.01.json": [11, 0, 1],
   };
-  const dual = () => host((file, n) => {
+  const dual = (openingPacks?: number) => host((file, n) => {
     if (file === "packs/manifest.json") return Response.json({ ...manifest, audioPacks: files, sizes: {} });
-    if (file === catalog) return Response.json({ v: 1, packs: files, entries, firstLoadPacks: 3 });
+    if (file === catalog) return Response.json({ v: 1, packs: files, entries, firstLoadPacks: 3, openingPacks });
     if (file === files[6] && n === 1) return new Response("", { status: 503 });
     if (files.includes(file)) return new Response(new Uint8Array([1, 2, 6].includes(files.indexOf(file)) ? 2 : 1));
+  });
+  it.each([
+    { set: "first" as const, count: 2, expected: [1] },
+    { set: "second" as const, count: 2, expected: [6, 6] },
+    { set: "first" as const, count: undefined, expected: [1] },
+    { set: "first" as const, count: 1, expected: [] },
+    { set: "first" as const, count: 3, expected: [1, 2] },
+  ])("warms only the opening by default for $set with $count opening packs", async ({ set, count, expected }) => {
+    const h = dual(count);
+    prefetchDeferredPacks("./", undefined, set);
+    await vi.waitFor(() => expect(h.forFile(catalog)).toHaveLength(1));
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(h.calls.filter(c => c.file.endsWith(".bin")).map(c => files.indexOf(c.file))).toEqual(expected);
   });
   it("warms both split groups and shares the retry with the MP3 reader, never asking for the rejected set", async () => {
     const h = dual();

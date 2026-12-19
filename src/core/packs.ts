@@ -42,6 +42,8 @@ interface AudioPackIndex {
   v: 1;
   packs: string[];
   firstLoadPacks?: number;
+  /** Primary packs for the room and greetings, including the probe. */
+  openingPacks?: number;
   entries: Record<string, [number, number, number]>;
 }
 
@@ -497,6 +499,8 @@ const checkedIndex = (raw: AudioPackIndex | null, m: PackManifest): CheckedIndex
       new Set(raw.packs).size !== raw.packs.length) return null;
   const n = raw.firstLoadPacks;
   if (n !== undefined && (!Number.isSafeInteger(n) || n < 0 || n > raw.packs.length)) return null;
+  const opening = raw.openingPacks;
+  if (opening !== undefined && (!Number.isSafeInteger(opening) || opening < 0 || opening > (n ?? raw.packs.length))) return null;
   const rows = raw.packs.map(() => [] as [number, number, number][]);
   for (const entry of Object.values(raw.entries)) {
     if (!Array.isArray(entry) || entry.length !== 3 || !entry.every(Number.isSafeInteger)) return null;
@@ -603,8 +607,11 @@ export const setReleaseCompletedPacks = (enabled: boolean): void => {
 // B12346: firstLoadPacks describes the primary set, not a position in the
 // fallback set. A tier can split at a different file (or into more packs)
 // in MP3. Match by the packed clip name, never by an offset into the list.
-const deferredAudio = (idx: CheckedIndex, limit: number, set: SetName): number[] => {
-  const end = Math.min(idx.packs.length - 1, limit, (idx.firstLoadPacks ?? idx.packs.length) - 1);
+const deferredAudio = (idx: CheckedIndex, limit: number | undefined, set: SetName): number[] => {
+  // The decoder already asked for pack zero. Do not race the opening with
+  // later voices and effects. Older indexes have one room pack and one welcome.
+  const last = limit ?? (idx.openingPacks ?? 2) - 1;
+  const end = Math.min(idx.packs.length - 1, last, (idx.firstLoadPacks ?? idx.packs.length) - 1);
   if (set === "first") return Array.from({ length: end }, (_, i) => i + 1);
   const selected = new Set<number>();
   for (const [key, [i]] of Object.entries(idx.entries)) {
@@ -620,7 +627,7 @@ const deferredAudio = (idx: CheckedIndex, limit: number, set: SetName): number[]
  * once first-frame network requests have finished, keeping the wire busy during first-frame
  * shader compile/draw while JSON parse and audio decode still wait until after firstDrawEnd.
  */
-export const prefetchDeferredPacks = (base = "./", maxAudioPackIndex = 3, set: SetName | null = "first"): void => {
+export const prefetchDeferredPacks = (base = "./", maxAudioPackIndex?: number, set: SetName | null = "first"): void => {
   if (!packsAvailable()) return;
   const b = normBase(base);
   if (!facesPackCache.has(b)) void getFacesRaw(b);
