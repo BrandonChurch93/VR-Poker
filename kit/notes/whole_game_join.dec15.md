@@ -1373,3 +1373,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
   MEASURED unchanged A1: deck rows Tests 4 failed | 1 passed (5); A1 + patch: Tests 8 passed (8) with keys-hands; controls reproduced 65 passed (65) and 31 passed (31).
   MEASURED with the patch: dead discards and the gathered deck at rest tell no grab; at the deal card.47 on its way to Donnie is told, stays his, in no hand.
   For the lead's ruling: a pile card is pushed at most 10.5 / 14.1 mm by the refused take. NOT MEASURED: full unit list, browser; headset UNKNOWN.
+
+- 10:25 PM B12213/B12215 (scratch on A1, nothing committed; mail 2478): the 10.5 / 14.1 mm is a real displacement: no hand, same ticks, 0 cards move; with the take 25 deck cards 10.54 mm, discards up to 14.14 mm.
+  MEASURED on unchanged A1 too (10.55 / 14.15 mm). Cause by removal: queries.ts pushWith (flat of an arriving empty hand); with lying deck/discards cards exempted, moved 0.0 mm, Tests 8 passed (8).
+  Still told with that: grabbed card.47 of Donnie at tick 4656. Running: grip-distance probe, pointer press at the draw and after a fold. Mouse aim not read through (UNKNOWN).
