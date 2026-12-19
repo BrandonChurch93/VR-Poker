@@ -1408,3 +1408,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 12:03 AM MT Dec 19, B12236 closing note. MEASURED on the lead's tree (scratch): table.award-early-pickup second run under my 840 s guard Tests 43 passed (43), 607 s (first run ended by my 560 s guard, NOT MEASURED).
 - MEASURED end state: no vitest running, queue empty, pa1 src 7bf7fcb58f6e / tests d9fbdb80273b and pc7 src b57e2ab15d97 at base, pb1 src 11cf2c6be22f unchanged, no test file of mine left in a scratch tree, free 1,051 MiB on / and 1,005 MiB on /dev/shm.
 - NOT MEASURED: pointer on a flying card, gathered deck by the mouse, pinch-and-turn, full unit list, browser, headset. Nothing pushed but notes. Final mail 2486 follows.
+
+- 12:14 AM MT Dec 19, B12261 started. MEASURED: commit 9a57dd4f fetched (commits and trees, one 350 KB pack; 246 missing blobs into a private bare repo under /tmp); scratch tree pg1 has the git tree ids of that commit for src 11cf2c6be22f, tests d509cda0b85a, tools 4e7622640e52, kit ec56fd685126, public 2718ce514a0c; tsc exit 0.
+- MEASURED my faults: free disk on / read 0 MiB twice for under a minute (git's repack after the fetch; my checkout script writing pipeline files); both cleaned, free back to 1,040 MiB. Build and browser runs wait on disk headroom; mail 2488 to the lead.
