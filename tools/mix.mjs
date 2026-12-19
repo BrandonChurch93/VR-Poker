@@ -39,9 +39,9 @@
 // every row, not music alone, is read from the list's shipped file in the first of the list's sets that has it,
 // the file the page fetches, decoded as every file here is (one channel, 48 kHz); a row that loops plays the
 // stretch the list names as the piece's loop, as the page does. Such a sound's road in the record is "shipped".
-// A row with no shipped file falls to the roads above, and its record says so. The record's `mixedFrom` is
+// A row with no shipped file is skipped, never replaced by a source or --sounds. The record's `mixedFrom` is
 // "the shipped files" or "the source files", and `roads` counts the sounds by the road each took.
-// A line the list does not hold yet is read from audio/voice/cuts/<line id>.wav, where the voice cuts live;
+// Without --shipped a line the list does not hold yet is read from audio/voice/cuts/<line id>.wav, where the voice cuts live;
 // music the list does not hold from `music` in the config. --sounds DIR is looked in first, for
 // <id>.take<N>.wav and <id>.wav.
 // A take of the game (vr-poker-world-take) keeps the night's sound rows so far: what began before the take and
@@ -198,7 +198,7 @@ export const OWN_CUT_WITHIN_SECONDS = 0.03;
 export const candidates = (row, cfg, { sounds = null, base = root, manifest = null, shipped = false } = {}) => {
   const whole_ = (file, by) => ({ file, by, piece: null, cut: null, gainDb: 0, seconds: null });
   const list = [];
-  if (sounds) list.push(whole_(join(sounds, `${row.id}.take${row.take + 1}.wav`), "--sounds"), whole_(join(sounds, `${row.id}.wav`), "--sounds"));
+  if (sounds && !shipped) list.push(whole_(join(sounds, `${row.id}.take${row.take + 1}.wav`), "--sounds"), whole_(join(sounds, `${row.id}.wav`), "--sounds"));
   const item = manifest?.items?.[row.id];
   const pieces = Array.isArray(item?.pieces) ? item.pieces : [];
   // A line and a piece of music have one piece; a sound's row names the piece by its `index`.
@@ -218,6 +218,9 @@ export const candidates = (row, cfg, { sounds = null, base = root, manifest = nu
       if (file) list.push({ ...whole_(file, "the list's shipped file"), listed, ...(shipped ? { everyRow: true, loopCut } : {}) });
     }
   }
+  // Only the two listed encodings qualify. A retained cut can belong to a rejected take.
+  // Do not blacklist a whole id by notShipped: a different take of it may ship.
+  if (shipped) return list;
   if (file) {
     const fact = manifest.facts?.get(piece.id) ?? null;
     const cut = fact?.cut && typeof fact.cut.start === "number" && typeof fact.cut.end === "number" && fact.cut.end > fact.cut.start && fact.cut.start >= 0 ? { start: fact.cut.start, end: fact.cut.end } : null;
@@ -254,7 +257,12 @@ export const roadOf = (c, lengthSeconds) => {
 };
 
 /** Why a row has no file, in words for the record. */
-export const whyNot = (row, { manifest = null } = {}) => {
+export const whyNot = (row, { manifest = null, shipped = false } = {}) => {
+  if (shipped) {
+    if (!manifest) return "the shipped sound list is missing or unreadable";
+    if (!manifest.items?.[row.id]) return "no shipped item for this row";
+    return "no shipped encoding available for this piece in either set";
+  }
   if (row.kind === "music") return "no file of this music is there";
   const item = manifest?.items?.[row.id];
   if (row.kind === "line") return item ? "the list's source of this line is not there" : "the list of what ships does not hold this line, and audio/voice/cuts has no cut of it";
@@ -450,7 +458,7 @@ export const mixerGainOf = (row, cfg, { base = root, sounds = null, manifest = r
   const r = plainRow(row);
   const cls = classOf(r, bedIds);
   const c = candidates(r, cfg, { sounds, base, manifest, shipped }).find((x) => existsSync(x.file));
-  if (!c) return { class: cls, gainDb: null, why: whyNot(r, { manifest }), rule: RULE };
+  if (!c) return { class: cls, gainDb: null, why: whyNot(r, { manifest, shipped }), rule: RULE };
   let samples = null;
   const samplesOf = () => {
     if (!samples) samples = mixerInputOf(r, cfg, { sounds, base, manifest, shipped }).samples;
@@ -490,7 +498,7 @@ export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, t
       listedOf.set(key, c?.listed ?? null);
       cache.set(key, input ? input.samples : null);
       if (c) used[key] = { file: shown(c.file), sha256: sha256Of(c.file), by: c.by, road: road.road, why: road.why, cut: road.road === "b" ? c.cut : road.road === "shipped" ? c.loopCut ?? null : null, gainDb: road.road === "b" ? c.gainDb : 0, sourceSeconds: Number((source.length / RATE).toFixed(4)), seconds: Number((cache.get(key).length / RATE).toFixed(4)) };
-      else missing[key] = whyNot(row, { manifest });
+      else missing[key] = whyNot(row, { manifest, shipped });
     }
     return cache.get(key);
   };

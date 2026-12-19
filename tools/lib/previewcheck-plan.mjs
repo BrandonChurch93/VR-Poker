@@ -163,6 +163,13 @@ export const previewLines = ({ file, record = null, take = null, cfg }) => {
         if (!(s.played > 0)) faults.push("no sound of the take was played into the mix");
         const skipped = Array.isArray(s.skipped) ? s.skipped.length : Number(s.skipped || 0);
         if (skipped > 0) faults.push(`${skipped} sounds of the take were skipped for a missing file`);
+        // mixedFrom records the request, not what the selector found. Count unique inputs, not plays.
+        if (s.mixedFrom === "the shipped files") {
+          const inputs = Object.values(s.used ?? {});
+          if (!inputs.length || inputs.some(u => u?.road !== "shipped") ||
+              s.roads?.shipped !== inputs.length || Object.keys(s.roads).length !== 1)
+            faults.push("the shipped mix does not document exclusively shipped inputs");
+        }
         if (s.stats.seconds * clip.take.tickHz !== clip.take.ticks) faults.push(`the mix is ${s.stats.seconds} s, the take ${clip.take.ticks / clip.take.tickHz} s`);
       }
       if (Number.isFinite(file.audioSeconds) && v && Math.abs(file.audioSeconds - v.frames / v.fps) > 2 / v.fps + 0.05) faults.push(`the sound is ${file.audioSeconds.toFixed(2)} s long, the picture ${(v.frames / v.fps).toFixed(2)} s`);
