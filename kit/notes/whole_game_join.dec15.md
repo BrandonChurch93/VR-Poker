@@ -1665,3 +1665,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 4:16 PM MT heartbeat (joiner). MEASURED private joint 5c43a9e3 core run b220: 20 files passed incl. cash 16/16, hands.mouse 24/24, short-offer 8/8, xr and watch files; red: second-pull :62 (-0.000271), keys-stack :160 (6 of 12), keys-early-drag (5 of 5, clearance at tick 3677), keys-repress (3 of 3).
 - MEASURED keys bisect: COMBO 7409e065 passes all three; COMBO + B13348 (a19fdce1) is the first red set; inside B13348 hunk 2 alone and hunk 4 alone each keep it red, both reverted passes 5/5.
 - STATED: lead asked for a private keys/switch composition; variant 17f7ce8d (joint + switchedAway) is queued, result UNKNOWN. Lead extended the limit to 5:20 PM if needed. Nothing pushed but notes.
+
+- 4:26 PM MT heartbeat. MEASURED (private, clean 48a7e2ca41, tests unchanged): B13392 control fdc443a4: second-pull :67 6309 vs 6308; switch-draw 1 failed/9 passed (left slot 4, 6087, -0.00042). Lead B13398 over joint -> 8a1f6cfc: tsc 0, second-pull 1/1, hands.mouse 24/24, fanrow 2/2, guide-draw 1/1, switch-pickup 4/4; RED fan-motion 2/2 :119 (6515 vs 6509).
+- My switch trial 17f7ce8d: keys-early-drag 5/5 failed (3677), keys-repress 3/3 failed, keys-stack 6 failed; not a fix. Nothing pushed but notes; no build, capture or paid call.
