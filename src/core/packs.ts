@@ -222,6 +222,9 @@ const packsAvailable = (): boolean =>
 
 declare const __VR_POKER_EMBEDDED__: boolean;
 const embedded = (): boolean => typeof __VR_POKER_EMBEDDED__ !== "undefined" && __VR_POKER_EMBEDDED__;
+// Only the compact build packs the second set as well. A loose set keeps
+// its original fetch order, with the table's effects ahead of the replies.
+export const hasPackedOpening = (set: SetName): boolean => packsAvailable() && (set === "first" || embedded());
 const usableManifest = (m: PackManifest | null): m is PackManifest =>
   m?.v === 1 && (!embedded() || (m.compact === true &&
     typeof m.faces === "string" && !!m.faces && typeof m.facesLater === "string" && !!m.facesLater &&
@@ -555,6 +558,22 @@ export const audioRelKey = (url: string): string | null => {
   return idx >= 0 ? clean.slice(idx) : null;
 };
 
+/** B12362: only a distinct, known pack can cover a failed one. Consult the
+ * verified directory already used by the failed request. Never start an
+ * index fetch or another retry just to find out. */
+export const hasSeparateAudioPack = async (url: string, other: string): Promise<boolean> => {
+  const base = normBase(baseFromUrl(url));
+  const key = audioRelKey(url);
+  const alt = audioRelKey(other);
+  if (!key || !alt || base !== normBase(baseFromUrl(other))) return false;
+  const cached = audioIndexCache.get(base);
+  if (!cached) return false;
+  const index = await cached;
+  if (!index || audioIndexCache.get(base) !== cached) return false;
+  const a = index.entries[key], b = index.entries[alt];
+  return Array.isArray(a) && Array.isArray(b) && a[0] !== b[0];
+};
+
 // The manifest and decoder probes are always separate. A missing binary
 // pack on the embedded page must not lead to hundreds of requests for
 // individual files which only the standalone game serves.
@@ -626,20 +645,21 @@ const deferredAudio = (idx: CheckedIndex, limit: number | undefined, set: SetNam
  * B3131 (1): Begins fetching the raw faces pack and the chosen set's button-gate audio
  * once first-frame network requests have finished, keeping the wire busy during first-frame
  * shader compile/draw while JSON parse and audio decode still wait until after firstDrawEnd.
+ * The returned promise observes completion. The page never waits for it to draw.
  */
-export const prefetchDeferredPacks = (base = "./", maxAudioPackIndex?: number, set: SetName | null = "first"): void => {
+export const prefetchDeferredPacks = async (base = "./", maxAudioPackIndex?: number, set: SetName | null = "first"): Promise<void> => {
   if (!packsAvailable()) return;
   const b = normBase(base);
-  if (!facesPackCache.has(b)) void getFacesRaw(b);
-  if (!set) return;
+  const faces = facesPackCache.has(b) ? undefined : getFacesRaw(b).then(() => {});
   const generation = packGeneration;
-  void getAudioIndex(b).then((idx) => {
+  const audio = set && getAudioIndex(b).then(async (idx) => {
     if (!idx || pageShut || generation !== packGeneration) return;
-    for (const i of deferredAudio(idx, maxAudioPackIndex, set)) {
+    await Promise.all(deferredAudio(idx, maxAudioPackIndex, set).map(async i => {
       const packRel = idx.packs[i];
-      if (packRel) void getAudioPackBuf(`${b}${packRel}`, idx.bytes[i]);
-    }
+      if (packRel) await getAudioPackBuf(`${b}${packRel}`, idx.bytes[i]);
+    }));
   });
+  await Promise.all([faces, audio]);
 };
 
 /** Clears in-memory pack caches (for tests). */

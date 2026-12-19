@@ -21,7 +21,7 @@
 //    Since the lead's B2946 (2) (the page's builder's hunk 0f4e9c24, landed by B3032) the button's
 //    share is only the beds and the lines of the night's opening (E1.01, E3.*, B12.22, A1.*: 8 and 10 files on
 //    the list as it ships); the played sounds and every other line of the first night are the night's
-//    and load behind the button, in this order: the beds, the opening's lines, PLAYED_AHEAD, the lines
+//    and load behind the button. Order: beds, opening, its already-packed replies if any, PLAYED_AHEAD, the lines
 //    of the first two minutes by block (FIRST_TWO_MIN_BLOCKS), the rest. `loadRank` still answers
 //    with the old share in its `stage`; the plan made from the list decides the stage. `demand`
 //    fetches one piece at once, beside the files on their way, when the player comes to a row whose
@@ -64,6 +64,10 @@ export interface SoundStart {
   probes: { set: SetName; url: string | null; result: ProbeResult }[];
 }
 
+/** A packed site exhausted the shared pack request and has no loose copy.
+ * Not a 404, an ordinary network error, or a decoder rejection. */
+export class PackedAudioUnavailable extends Error {}
+
 export interface LoaderDeps {
   /** The bytes of a file of the site; null when the site does not have it. */
   fetchBytes(url: string): Promise<ArrayBuffer | null>;
@@ -80,6 +84,10 @@ export interface LoaderDeps {
 export interface LoaderOptions {
   /** Where the list lies, from the page. */
   manifestUrl?: string;
+  /** True when this set brings the introduction and its replies in the same pack. */
+  packedOpening?: (set: SetName) => boolean;
+  /** Does the site's checked index place this copy in a different pack? */
+  separatePack?: (url: string, alternative: string) => Promise<boolean>;
   config?: ShowcaseConfig;
   /** How much memory the decoded lines may take; TUNING.decodedLinesMb when not given. */
   decodedLinesMb?: number;
@@ -144,6 +152,7 @@ export const WANTED_HOLD_SECONDS = 10;
  */
 export const LOAD_ASKS = 3;
 export const ASK_AGAIN_SECONDS: readonly number[] = [1, 4];
+const retryDelay = (asks: number) => ASK_AGAIN_SECONDS[Math.min(asks, ASK_AGAIN_SECONDS.length) - 1] ?? 0;
 const keyOf = (id: string, piece: number) => `${id}#${piece}`;
 
 /** kit/02-SUBJECT.md, Progressive loading: is this row one of "the first night's lines". */
@@ -345,10 +354,16 @@ const AHEAD_PLACE = 0.5;
 // E1.20 or E1.21 can cue the Lou exchange at the first quiet table. Fetch it behind the
 // introduction, not behind the later stories, without adding a voice to the Sit down gate.
 const FIRST_TWO_MIN_BLOCKS: readonly string[] = ["E1", "D4", "A2", "D1", "C2", "A6", "A3", "B1", "B7", "A5"];
-const firstNeedLinePlace = (id: string, fallbackRank: number): number => {
+// B12363: these lines come in the opening pack. Read their slices before
+// four outstanding requests for effects can occupy every loader slot.
+// They never hold the button. Keep in step with tools/pack-assets.mjs.
+const PACKED_REPLIES = ["E1", "E2", "D4", "D5"];
+const firstNeedLinePlace = (id: string, fallbackRank: number, packedOpening: boolean): number => {
   if (isOpeningButtonLine(id)) return 0.25;
   const row = LINE.get(id);
   if (!row) return fallbackRank;
+  const reply = packedOpening ? PACKED_REPLIES.indexOf(row.block) : -1;
+  if (reply >= 0) return 0.3 + reply * 0.01;
   const idx = FIRST_TWO_MIN_BLOCKS.indexOf(row.block);
   return idx >= 0 ? 0.7 + idx * 0.01 : fallbackRank;
 };
@@ -606,7 +621,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     const chosen = pickedSet();
     const told = probes.map((p) => `the ${p.set} set's probe ${p.url ?? ""} ${p.result}`.replace("  ", " ")).join("; ");
     if (chosen) {
-      plan();
+      plan(chosen);
       const set = manifest.sets[chosen];
       return done({ state: "ready", set: chosen, reason: `the ${chosen} set is loaded (${set?.ext}${chosen === "second" ? `; ${told}` : ""})`, probes });
     }
@@ -617,7 +632,8 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
   };
 
   /** Lays out the whole order once the set is known. */
-  const plan = () => {
+  const plan = (set: SetName) => {
+    const packedOpening = options.packedOpening?.(set) === true;
     const jobs: (Job & { n: number; place: number })[] = [];
     let n = 0;
     for (const [id, item] of Object.entries(manifest.items)) {
@@ -625,7 +641,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
       // The list's own word wins: an item marked `firstLoad: false` is the night's, after the button's.
       const base = item.firstLoad === false && own.stage === "button" ? { stage: "night" as Stage, rank: AFTER_BUTTON_RANK } : own;
       // Only the beds (rank 0) and immediate opening lines (including a return after a bust) block Sit down;
-      // everything else loads in background in first-need order (PLAYED_AHEAD including the 6 rank-3 sounds,
+      // everything else loads in background in first-need order (packed replies if any, PLAYED_AHEAD,
       // then the first two minutes' blocks ahead of the rest of the first night's lines).
       const openingLine = item.kind === "line" && item.firstLoad !== false && isOpeningButtonLine(id);
       const stage: Stage = base.rank === 0 || openingLine ? "button" : "night";
@@ -638,7 +654,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
             : own.ahead && item.firstLoad !== false
               ? AHEAD_PLACE
               : item.kind === "line" && item.firstLoad !== false
-                ? firstNeedLinePlace(id, rank)
+                ? firstNeedLinePlace(id, rank, packedOpening)
                 : rank;
       item.pieces.forEach((piece: Piece, i: number) => {
         state.set(keyOf(id, i), "waiting");
@@ -655,7 +671,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
 
   const settle = () => {
     // B11697: a loader let go waits for no file left in its queue: nothing will come to them.
-    if (running === 0 && demanding === 0 && decoding.size === 0 && (!queue.length || !begun || deps.letGo?.() === true)) {
+    if (running === 0 && demanding === 0 && inFlight.size === 0 && decoding.size === 0 && (!queue.length || !begun || deps.letGo?.() === true)) {
       const waiters = idleWaiters;
       idleWaiters = [];
       for (const w of waiters) w();
@@ -686,28 +702,88 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
       if (next < 0) break;
       const job = queue.splice(next, 1)[0];
       running++;
-      void load(job, set).then(() => {
-        running--;
+      // A delayed backup must not occupy every slot ahead of the last
+      // greeting. Its original promise still belongs to demand() and idle().
+      let occupied = true;
+      const free = () => {
+        if (occupied) running--;
+        occupied = false;
         pump();
-        settle();
-      });
+      };
+      void load(job, set, free).then(free);
     }
     settle();
   };
 
-  const load = (job: Job, set: SetName): Promise<void> => {
+  const load = (job: Job, set: SetName, free?: () => void): Promise<void> => {
     const key = keyOf(job.id, job.piece);
     const existing = inFlight.get(key);
     if (existing) return existing;
-    const promise = loadOnce(job, set).finally(() => {
+    const promise = loadOnce(job, set, free).finally(() => {
       inFlight.delete(key);
     });
     inFlight.set(key, promise);
     return promise;
   };
 
-  const loadOnce = async (job: Job, set: SetName) => {
-    const key = keyOf(job.id, job.piece);
+  // B12362. This is not a second start. Never replace the chosen decoder
+  // or its report. All affected lines share one test of the other codec.
+  // A connection lost before the test arrives says nothing about the
+  // decoder. Retry only on a later request, not on a timer or per line.
+  let alternateProbe: Promise<boolean> | undefined;
+  let alternateFailures = 0;
+  let alternateRetryAt: number | undefined;
+  const tryAlternate = async (probe: string): Promise<boolean> => {
+    let data: ArrayBuffer | null;
+    try {
+      data = await deps.fetchBytes(probe);
+    } catch (e) {
+      if (deps.letGo?.() !== true && (e as { siteSaysNo?: unknown } | null)?.siteSaysNo !== true) {
+        alternateRetryAt = clock() + retryDelay(++alternateFailures);
+      }
+      return false;
+    }
+    if (!data?.byteLength || deps.letGo?.() === true) return false;
+    try {
+      const buffer = await deps.decode(data);
+      return deps.letGo?.() !== true && buffer.length > 0;
+    } catch {
+      return false;
+    }
+  };
+  const canUseAlternate = (probe: string): Promise<boolean> => {
+    // Keep a pending test or a firm verdict. A fresh line can reach this
+    // point while failed ones are cooling down, so enforce both waits here.
+    if (alternateProbe && (alternateRetryAt === undefined || alternateFailures >= LOAD_ASKS ||
+        clock() < Math.max(againNotBefore, alternateRetryAt))) return alternateProbe;
+    alternateRetryAt = undefined;
+    return alternateProbe = tryAlternate(probe);
+  };
+  // Bound both downloads and decodes even when an entire pack is missing.
+  // A queued job owns no bytes or decoder and cannot start after a reset.
+  let recovering = 0;
+  const waitingForRecovery: (() => void)[] = [];
+  const recover = async (job: Job, url: string, other: string, probe: string, why: string) => {
+    if (recovering < TUNING.loaderParallel) recovering++;
+    else await new Promise<void>(go => waitingForRecovery.push(go));
+    try {
+      let data: ArrayBuffer | null = null;
+      if (deps.letGo?.() !== true && await canUseAlternate(probe) && deps.letGo?.() !== true) {
+        try {
+          data = await deps.fetchBytes(other);
+        } catch {
+          // Two failed copies count as one failed ask of this logical file.
+        }
+      }
+      await finishLoad(job, data ? other : url, data, data ? null : why);
+    } finally {
+      const next = waitingForRecovery.shift();
+      if (next) next();
+      else recovering--;
+    }
+  };
+
+  const loadOnce = async (job: Job, set: SetName, free?: () => void) => {
     const url = urlOfFile(manifest, set, job.file, manifestUrl) as string;
     let data: ArrayBuffer | null = null;
     let why: string | null = null;
@@ -715,7 +791,24 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
       data = await deps.fetchBytes(url);
     } catch (e) {
       why = e instanceof Error && e.message ? e.message : "its fetch failed";
+      if (e instanceof PackedAudioUnavailable && options.separatePack && manifest.items[job.id].kind === "line" && deps.letGo?.() !== true) {
+        const alt = set === "first" ? "second" : "first";
+        const previous = result?.probes.find(p => p.set === alt);
+        const other = urlOfFile(manifest, alt, job.file, manifestUrl);
+        const probe = urlOfProbe(manifest, alt, manifestUrl);
+        if (other && probe && (!previous || previous.result === "failed to load") && await options.separatePack(url, other)) {
+          finishButton(job);
+          job.stage = "night";
+          free?.();
+          return recover(job, url, other, probe, why);
+        }
+      }
     }
+    return finishLoad(job, url, data, why);
+  };
+
+  const finishLoad = async (job: Job, url: string, data: ArrayBuffer | null, why: string | null) => {
+    const key = keyOf(job.id, job.piece);
     if (askingAgain === key) askingAgain = null;
     // B11703: what lands after the loader was let go is dropped here, come or failed: it is not kept,
     // not decoded, not counted and not asked for again.
@@ -731,7 +824,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
       finishButton(job);
       job.stage = "night";
       // Every failed ask holds the asking again of every file: by the last wait when this was a file's last ask.
-      againNotBefore = Math.max(againNotBefore, clock() + (ASK_AGAIN_SECONDS[asks - 1] ?? ASK_AGAIN_SECONDS[ASK_AGAIN_SECONDS.length - 1] ?? 0));
+      againNotBefore = Math.max(againNotBefore, clock() + retryDelay(asks));
       if (asks >= LOAD_ASKS) {
         state.set(key, "failed");
         givenUp.push(job);
@@ -951,6 +1044,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
      *  page shut down for good, the pack caches cleared since) gives nothing. */
     broughtBack() {
       if (deps.letGo?.() === true) return;
+      if (alternateFailures >= LOAD_ASKS) alternateFailures = 0;
       for (const job of givenUp.splice(0)) {
         const key = keyOf(job.id, job.piece);
         if (state.get(key) !== "failed") continue;

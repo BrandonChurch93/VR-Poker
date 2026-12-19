@@ -377,7 +377,7 @@ const start = async (): Promise<Api> => {
   // so the wire stays busy during first-frame shader compile/draw, while JSON parse and audio decode still
   // wait until after firstDrawEnd in onDrawn.
   if (opening && !opening.signal.aborted && !pageShutDown() && isGamePreset(preset)) {
-    prefetchDeferredPacks(import.meta.env.BASE_URL, undefined, audioSet);
+    void prefetchDeferredPacks(import.meta.env.BASE_URL, undefined, audioSet);
   }
   return api;
 };

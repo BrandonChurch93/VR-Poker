@@ -20,7 +20,7 @@ const manifest = {
   },
 };
 const voice = "audio/opus/voice/A1.01.ogg";
-const louReplies = ["D4.02", "D4.03", "D4.05"];
+const louReplies = ["D4.02", "D4.03", "D4.05", "D5.01", "D5.05", "D5.05a", "D5.08", "D5.08a"];
 const other = "audio/mp3/voice/A1.01.mp3";
 const timing = { bursts: [[0.2, 0.6]], level30: [0, 0.4], seconds: 1, away: "full timing" };
 const row = { id: "A1.01", made: "provenance", timing: { from: "audio", checked: true, take: 2 } };
@@ -309,13 +309,13 @@ describe("The smaller public preview keeps both decoder sets and every performan
   it("packs each return with the opening for either codec, leaving music, overrides and other stories separate", () => {
     fixture();
     const openings = ["E1.01", "E2.05", "E3.02", "E3.04", "E3.07", "B12.22"];
-    const ids = [...openings, ...louReplies, "B12.21", "F1.01", "E3.99"];
+    const ids = [...openings, ...louReplies, "B12.21", "D1.01", "E9.01", "F1.01", "E3.99", "D5.99"];
     put("audio/manifest.json", {
       ...manifest,
       items: {
         ...manifest.items,
         ...Object.fromEntries(ids.map(id => [id, {
-          kind: "line", pieces: [{ file: "voice/" + id }], ...(id === "E3.99" ? { firstLoad: false } : {}),
+          kind: "line", pieces: [{ file: "voice/" + id }], ...(id.endsWith(".99") ? { firstLoad: false } : {}),
         }])),
       },
     });
@@ -334,8 +334,10 @@ describe("The smaller public preview keeps both decoder sets and every performan
       const later = at("voice/F1.01");
       const music = at("music/radio");
       for (const id of openings) expect(at("voice/" + id), folder + " " + id).toBe(opening);
-      for (const id of louReplies) expect(at("voice/" + id), folder + " " + id).toBe(firstNight);
+      for (const id of louReplies) expect(at("voice/" + id), folder + " " + id).toBe(opening);
+      for (const id of ["D1.01", "E9.01"]) expect(at("voice/" + id), folder + " " + id).toBe(firstNight);
       expect(at("voice/E3.99")).toBe(music);
+      expect(at("voice/D5.99")).toBe(music);
       order.push(beds, opening, firstNight, later, music);
     }
     expect(order).toEqual([...new Set(order)].sort((a, b) => a - b));

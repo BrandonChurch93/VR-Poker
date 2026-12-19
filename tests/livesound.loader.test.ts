@@ -46,7 +46,7 @@ const heldLine = (site: Pick<ReturnType<typeof madeUpSite>, "fetchBytes">, files
       }
     },
     ms: () => (carried * 1000) / filesPerSecond,
-    onTheWay: () => onTheWay.map((f) => f.url.replace("audio/opus/", "").replace(/\.ogg$/, "")),
+    onTheWay: () => onTheWay.map((f) => f.url.replace(/^audio\/(opus|mp3)\//, "").replace(/\.(ogg|mp3)$/, "")),
   };
 };
 
@@ -106,6 +106,34 @@ describe("the order of loading", () => {
       expect(isFirstNightLine(id), id).toBe(false);
       expect(loadRank(id, "line"), id).toEqual({ stage: "button", rank: 1 });
     }
+  });
+  it.each(["first", "second"] as const)("reads the packed replies before any wait on the effects (%s set)", async set => {
+    // Hold four independent jobs. A slow effects pack used to block every slice of
+    // the opening pack, even though those bytes arrived with the greeting.
+    const replies = ["E1.02", "E2.05", "D4.02", "D5.08a"];
+    const lines = ["D5.01", "A2.01", ...[...replies].reverse(), "E1.01"];
+    const site = madeUpSite({ lines, sounds: ["cards.deal"], music: [], afterFirstLoad: ["D5.01"] });
+    const line = heldLine(site, 1);
+    const audio = new FakeAudio();
+    if (set === "second") audio.decodes.delete("opus");
+    const loader = createLoader(
+      { fetchBytes: line.fetchBytes, decode: b => audio.decodeAudioData(b), now: () => 0 },
+      { packedOpening: chosen => chosen === set },
+    );
+    loader.begin();
+    await settle();
+    expect(loader.stats().buttonDone).toBe(false);
+    expect(line.onTheWay()).toEqual(["voice/E1.01", "voice/E1.02", "voice/E2.05", "voice/D4.02"]);
+    await line.carry(1);
+    expect(loader.stats().buttonDone).toBe(true);
+    expect(line.onTheWay()).toEqual(replies.map(id => "voice/" + id));
+    await line.carry(replies.length);
+    for (const id of replies) expect(loader.isLineLoaded(id), id).toBe(true);
+    expect(line.onTheWay()).toEqual([1, 2, 3, 4].map(i => "sfx/cards.deal." + i));
+    await line.carry(5);
+    expect(line.onTheWay()).toEqual(["voice/A2.01", "voice/D5.01"]);
+    await line.carry(2);
+    await loader.idle();
   });
   it("gets every Lou reply right after the introduction without holding Sit down for a reply", async () => {
     const replies = ["D4.02", "D4.03", "D4.05"];

@@ -20,10 +20,10 @@
 //   4. `?stats=1` and the text of `?mode=probe` show sound.statsLine().
 import format from "../../audio/FORMAT.json";
 import { clockNumbers, config as theConfig } from "../core/config";
-import { canFetchLooseAudio, fetchPackedAudio, onPageBroughtBack, packsGeneration, pageShutDown, watchPageShutdown } from "../core/packs";
+import { canFetchLooseAudio, fetchPackedAudio, hasPackedOpening, hasSeparateAudioPack, onPageBroughtBack, packsGeneration, pageShutDown, watchPageShutdown } from "../core/packs";
 import type { FrameInfo, System, World } from "../core/world";
 import type { AudioLike } from "./audio-types";
-import { createLoader, MANIFEST_URL, statsLine as lineOf, type Loader, type LoaderDeps, type SoundStart } from "./loader";
+import { createLoader, MANIFEST_URL, PackedAudioUnavailable, statsLine as lineOf, type Loader, type LoaderDeps, type SoundStart } from "./loader";
 import { lineSecondsFrom, lineTimingFrom, readManifest, type LineTiming, type Manifest } from "./manifest";
 import { checkBands, createPlayer, type Player } from "./player";
 import { createSoundSystem } from "./system";
@@ -147,6 +147,8 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
         },
         {
           manifestUrl: options.manifestUrl,
+          packedOpening: deps.fetchBytes ? undefined : hasPackedOpening,
+          separatePack: deps.fetchBytes ? undefined : hasSeparateAudioPack,
           decodedLinesMb: options.decodedLinesMb,
           // A line is decoded at the context's rate, in the channels of audio/FORMAT.json's talk (one).
           decodedLineBytesPerSecond: context.sampleRate * ((format as { game?: { talk?: { channels?: number } } }).game?.talk?.channels ?? 1) * 4,
@@ -291,9 +293,17 @@ export interface SiteIo {
 export const siteFetch =
   (io: SiteIo) =>
   async (url: string): Promise<ArrayBuffer | null> => {
+    // A pack that returns after a reset can answer null. That is NOT
+    // permission for the abandoned loader to start a loose decoder probe.
+    const born = packsGeneration();
+    const gone = () => pageShutDown() || packsGeneration() !== born;
+    if (gone()) return null;
     const packed = await io.packed(url);
+    if (gone()) return null;
     if (packed) return packed;
-    if (!(await io.looseAllowed(url))) throw new Error("no pack gave it: a pack or the list of packs did not come, or the file is in no pack");
+    const allowed = await io.looseAllowed(url);
+    if (gone()) return null;
+    if (!allowed) throw new PackedAudioUnavailable("no pack gave it: a pack or the list of packs did not come, or the file is in no pack");
     const answer = await io.fetch(url);
     if (answer.status === 404 || answer.status === 410) return null;
     // B11455: an answer under 500 that is not ok is the site's own word (it is not asked again at the start); a

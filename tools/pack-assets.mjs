@@ -166,7 +166,9 @@ export const packDistAssets = ({ distDir, commitSha, compact = false, holdForWor
   const FIRST_NIGHT_BLOCKS = new Set(["D1", "D4", "D5", "E1", "E2", "E9"]);
   // A cold visit may start with a saved night. Do not make the welcome
   // wait for the later stories, or move all of B12 forward for one line.
-  const OPENING_VOICE_BLOCKS = new Set(["A1", "E1", "E2", "E3"]);
+  // E1 can cue the Lou replies as soon as the table goes quiet. Neither
+  // these nor the remainder of the introduction hold the Sit down button.
+  const OPENING_VOICE_BLOCKS = new Set(["A1", "E1", "E2", "E3", "D4", "D5"]);
   const isOpeningVoiceId = (id) => id === "B12.22" || OPENING_VOICE_BLOCKS.has(id.split(".")[0]);
   const isFirstNightId = (id) => {
     const block = id.split(".")[0];
@@ -248,8 +250,8 @@ export const packDistAssets = ({ distDir, commitSha, compact = false, holdForWor
 
   // 2. Pack audio/opus/**/*.ogg into <= 8 MB content-hashed binary packs ordered by first need (B2939 (ii)):
   //    Tier 0: decode-test.ogg + the room's rank-zero sounds, including the fan's three ticks
-  //    Tier 1: opening voices (A1.*, E1.*, E2.*, E3.* and B12.22)
-  //    Tier 2: remaining first-night voice lines (parts A, B, C; blocks D1, D4, D5, E9)
+  //    Tier 1: opening voices (A1.*, E1.*, E2.*, E3.*, D4.*, D5.* and B12.22)
+  //    Tier 2: remaining first-night voice lines (parts A, B, C; blocks D1, E9)
   //    Tier 3: remaining game sfx (sfx/*)
   //    Tier 4: later-night voice lines
   //    Tier 5: music (firstLoad: false) -> isolated packs at the end, never pulled on cold load
