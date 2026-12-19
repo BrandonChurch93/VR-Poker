@@ -1005,7 +1005,18 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
         }
       const failed = begun ? takeAgain((j) => ids.includes(j.id)) : null;
       const front = [...(failed ? [failed] : []), ...shelf, ...queue].filter((j) => ids.includes(j.id));
-      if (!front.length) return;
+      if (!front.length) {
+        // B12440 (scratch trial F5c): a file whose fetch failed was asked again only from here when it was itself
+        // wanted, or from `pump` when a load of the background ended. With every place of the background on a
+        // slow pack, no load ended for as long as that pack took, and the failed file (the opening's lines, when
+        // their pack failed) was not asked again though its wait was long over. The page hands in what it wants
+        // on a drawn frame (the radio's piece while its file has not come): when a failed file may be asked again
+        // now, this is where it is. The waits (ASK_AGAIN_SECONDS), the count (LOAD_ASKS) and one-at-a-time
+        // (`askingAgain`) are takeAgain's, unchanged; a loader let go has returned above. Not while a file is being
+        // fetched on demand (a line being said): `demand` runs `pump` itself when that one ends.
+        if (begun && again.length && askingAgain === null && demanding === 0 && clock() >= againNotBefore) pump();
+        return;
+      }
       shelf = shelf.filter((j) => !ids.includes(j.id));
       queue = [...front, ...queue.filter((j) => !ids.includes(j.id))];
       if (begun) pump();
