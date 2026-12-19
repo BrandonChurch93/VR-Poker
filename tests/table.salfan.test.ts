@@ -68,6 +68,10 @@ type Man = (typeof MEN)[number];
  */
 const BARS = { p99: 0.028, within: 0.999, told: 1, very: 0.88 } as const;
 const TICKS = 30000;
+// Seed 5 now has ten discard closings in the original interval. Continue the
+// same night through the next two draws, without changing the other samples
+// or letting later successes hide a targeting error in the first ten.
+const discardThrough = (seed: number) => seed === 5 ? 37000 : TICKS;
 const CARD = kindOf("card").size;
 const far = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
 const mm = (v: number): string => (v * 1000).toFixed(1);
@@ -192,7 +196,9 @@ describe("Sal's hand of five through a real night: taken up, held, given up, lai
     const stateOf = (t: Thing): string => JSON.stringify([t.p, t.q, t.where, t.heldBy, t.data]);
     let drawBegun = false;
     let had5 = false;
-    while (world.tick < TICKS) {
+    let firstDiscards = { tried: 0, very: 0 };
+    while (world.tick < discardThrough(seed)) {
+      if (world.tick === TICKS) firstDiscards = { tried: got.discard.tried, very: got.discard.very };
       night.engine.step(1);
       const tick = world.tick;
       const his = world.things.list.filter((t) => t && t.kind === "card" && t.data.seat === "Sal" && t.where !== "away");
@@ -203,11 +209,12 @@ describe("Sal's hand of five through a real night: taken up, held, given up, lai
       }
       if (!had5 && his.length >= 5) {
         had5 = true;
-        out.hands += 1;
+        if (tick <= TICKS) out.hands += 1;
       }
       const doing = world.men.Sal as unknown as { action: string; actionSince: number };
       if (String(doing.action) === "deal the draw") drawBegun = true;
-      const todo = his.map((t) => [t, phaseOf(t, drawBegun)] as const).filter(([, ph]) => ph !== null && tick % EVERY[ph] === 0) as [Thing, Phase][];
+      const todo = his.map((t) => [t, phaseOf(t, drawBegun)] as const)
+        .filter(([, ph]) => ph !== null && (tick <= TICKS || ph === "discard") && tick % EVERY[ph] === 0) as [Thing, Phase][];
       if (todo.length === 0) continue;
       const f: FrameInfo = { tick, shutter: 0, next: null, frame: 0, seed, tier: TIER, diagnostic: "none", captions: false };
       for (const m of men) m.draw(world, f);
@@ -269,6 +276,11 @@ describe("Sal's hand of five through a real night: taken up, held, given up, lai
       }
       const now = world.things.list.map(stateOf);
       for (let i = 0; i < was.length; i++) if (was[i] !== now[i]) out.moved += 1;
+    }
+    if (discardThrough(seed) > TICKS) {
+      console.log(`seed ${seed}, discards through tick ${TICKS}: ${firstDiscards.very}/${firstDiscards.tried}; through ${world.tick}: ${got.discard.very}/${got.discard.tried}`);
+      expect.soft(firstDiscards.tried, "discard: coverage in the original interval").toBeGreaterThanOrEqual(10);
+      expect.soft(firstDiscards.very / Math.max(1, firstDiscards.tried), "discard: card under the palm in the original interval").toBeGreaterThanOrEqual(BARS.very);
     }
     nights.set(seed, out);
     return out;

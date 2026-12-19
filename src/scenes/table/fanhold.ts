@@ -55,6 +55,7 @@ import { TABLE } from "./layout";
 import { fanCardPose, fanUpOf, fanWayPose, fanWayShare, rowCardPose, salFanHoldAt, salFanUp, salShowFanHoldAt, showSinceOf, showTurnShare, spotOf } from "./cards";
 import donnieTable from "./fanhold.donnie.json";
 import salArmTable from "./fanhold.salarm.json";
+import salFingersTable from "./fanhold.salfingers.json";
 import salTable from "./fanhold.sal.json";
 import salTurnTable from "./fanhold.salturn.json";
 import vinceTable from "./fanhold.vince.json";
@@ -129,7 +130,7 @@ const smooth01 = (u: number): number => {
  */
 interface ArmFile {
   base: { p: number[]; q: number[] };
-  nodes: { name: string; at: number[]; turn: number[] | null }[];
+  nodes: { name: string; at: number[]; turn: number[] | null; under?: number }[];
   wrist: string;
   moving: number;
   rows: number;
@@ -180,6 +181,12 @@ const readArm = (table: unknown): ArmRead | null => {
   return { file, rows };
 };
 const SAL_ARM: ArmRead | null = readArm(salArmTable);
+/**
+ * The bones of his left fingers under his wrist (fanhold.salfingers.json, the same tool and the same steps): the
+ * arm's file's shape, the fixed frame his wrist's own, each node under the node it names (`under`, -1: his
+ * wrist). Read once as the module is read, never written after.
+ */
+const SAL_FINGERS: ArmRead | null = readArm(salFingersTable);
 /** Vince's (fanhold.vincearm.json): read once as the module is read, never written after. */
 export const VINCE_ARM: ArmRead | null = readArm(vinceArmTable);
 /** `a` then `b`'s own turn: a * b. */
@@ -218,14 +225,16 @@ const qSlerp = (a: Readonly<Q4>, b: Readonly<Q4>, t: number): Q4 => {
   }
   return qUnit(a[0] * sa + x * sb, a[1] * sa + y * sb, a[2] * sa + z * sb, a[3] * sa + w * sb);
 };
-type PlanPose = Readonly<{ name: string; step: number; stroke?: unknown }>;
-type PlanMix = Readonly<{ now: PlanPose; base?: PlanPose | null; chain: readonly Readonly<{ pose: PlanPose; weight: number }>[]; homeStraight?: boolean; glassClear?: Readonly<{ weight: number; eased?: number }> | null }>;
+// Arm samples need only a name and step. The mixed grip also distinguishes a
+// played sip from a held pose, so keep the drawer's full plan at that boundary.
+type PlanMix = Readonly<ReturnType<typeof headPlanAt>>;
+type PlanPose = Readonly<Pick<PlanMix["now"], "name" | "step">>;
 /** The turns of the nodes that turn on a pose of his plan (a cut sip's own step on its walk home may be a fraction: his drawer poses between the two steps, bone by bone). */
-const salArmTurns = (p: PlanPose): Q4[] | null => {
-  if (!SAL_ARM) return null;
-  const steps = Object.prototype.hasOwnProperty.call(SAL_ARM.file.clips, p.name) ? SAL_ARM.file.clips[p.name] : undefined;
+const turnsOn = (read: ArmRead | null, p: PlanPose): Q4[] | null => {
+  if (!read) return null;
+  const steps = Object.prototype.hasOwnProperty.call(read.file.clips, p.name) ? read.file.clips[p.name] : undefined;
   if (!steps || steps.length === 0 || !Number.isFinite(p.step)) return null;
-  const rowOn = (step: number): readonly Q4[] | undefined => SAL_ARM.rows[steps[step < 0 ? 0 : step >= steps.length ? steps.length - 1 : step]!];
+  const rowOn = (step: number): readonly Q4[] | undefined => read.rows[steps[step < 0 ? 0 : step >= steps.length ? steps.length - 1 : step]!];
   const lo = Math.floor(p.step);
   const a = rowOn(lo);
   if (!a) return null;
@@ -234,6 +243,9 @@ const salArmTurns = (p: PlanPose): Q4[] | null => {
   if (b === undefined) return null;
   return a.map((q, m) => (b ? qSlerp(q, b[m]!, part) : [q[0], q[1], q[2], q[3]]));
 };
+const salArmTurns = (p: PlanPose): Q4[] | null => turnsOn(SAL_ARM, p);
+/** The same of the bones of his left fingers (fanhold.salfingers.json). */
+const salFingerTurns = (p: PlanPose): Q4[] | null => turnsOn(SAL_FINGERS, p);
 /**
  * WHY THE THREE BELOW (`salWristReached`, `salArmSolved`, `salGlassCleared`) ARE WRITTEN HERE AND NOT SHARED WITH
  * HIS DRAWER (the lead, B9167: "prefer a shared pure function to an identical copied solver; where joint state
@@ -251,7 +263,7 @@ const salArmTurns = (p: PlanPose): Q4[] | null => {
 const SAL_UPPER_ARM = "upper_arm_L";
 const SAL_FOREARM = "forearm_L";
 /** His left arm laid: the hold's place and turn, his wrist, and his shoulder and elbow where the file names those bones (room metres). */
-type SalArm = { hold: Vec3; wrist: Vec3; turn: Quat; shoulder: Vec3 | null; elbow: Vec3 | null };
+type SalArm = { hold: Vec3; wrist: Vec3; turn: Quat; shoulder: Vec3 | null; elbow: Vec3 | null; /** His wrist's own turn in the room (the frame his fingers stand in). */ hand?: Q4 };
 const vSub = (a: Readonly<Vec3>, b: Readonly<Vec3>): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const vAdd = (a: Readonly<Vec3>, b: Readonly<Vec3>): Vec3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 const vLen = (a: Readonly<Vec3>): number => hyp3(a[0], a[1], a[2]);
@@ -279,6 +291,7 @@ const armTurned = (arm: SalArm, about: Readonly<Vec3>, q: Readonly<Q4>, elbowToo
     wrist: round(arm.wrist),
     hold: round(arm.hold),
     turn: qMul(q, arm.turn as Q4) as Quat,
+    ...(arm.hand ? { hand: qMul(q, arm.hand) } : {}),
   };
 };
 /**
@@ -349,6 +362,7 @@ const armLaid = (arm: ArmRead | null, turns: readonly Q4[]): SalArm | null => {
   let wrist: Vec3 | null = null;
   let shoulder: Vec3 | null = null;
   let elbow: Vec3 | null = null;
+  let hand: Q4 | null = null;
   let m = 0;
   for (const node of nodes) {
     const d = qTurn(q, node.at);
@@ -357,9 +371,10 @@ const armLaid = (arm: ArmRead | null, turns: readonly Q4[]): SalArm | null => {
     else if (node.name === SAL_UPPER_ARM) shoulder = p;
     else if (node.name === SAL_FOREARM) elbow = p;
     q = qMul(q, node.turn ? qUnit(node.turn[0]!, node.turn[1]!, node.turn[2]!, node.turn[3]!) : turns[m++]!);
+    if (node.name === wristName) hand = q;
   }
   if (!wrist || ![...p, ...q, ...wrist].every(Number.isFinite)) return null;
-  return { hold: p, wrist, turn: q, shoulder, elbow };
+  return { hold: p, wrist, turn: q, shoulder, elbow, ...(hand ? { hand } : {}) };
 };
 /**
  * A GOING-OVER LAID ON THE BONES OF A MAN'S LEFT ARM (the lead's B9077: "correcting Vince and Sal hold sampling
@@ -483,7 +498,115 @@ const salArmAt = (plan: PlanMix, held: boolean): SalArm | null => {
     for (let m = 0; m < mix.length; m += 1) mix[m] = qSlerp(mix[m]!, over[m]!, seg.weight);
   }
   const laid = salArmLaid(mix);
-  return laid && straight ? salWristReached(laid, straight) : laid;
+  const out = laid && straight ? salWristReached(laid, straight) : laid;
+  // (what the lift moved his wrist at the mix's half, by the bell of the newest pose's share: `salHalfShed`)
+  const shed = out ? salHalfShed(plan) : null;
+  if (!out || !shed || vDot(shed, shed) < 1e-8) return out;
+  const w0 = plan.chain[0]!.weight;
+  const bell = 4 * w0 * (1 - w0);
+  return salWristReached(out, [out.wrist[0] + shed[0] * bell, out.wrist[1] + shed[1] * bell, out.wrist[2] + shed[2] * bell]);
+};
+
+/** His drawer's numbers of the lift (his man.ts, `liftBlendClearance`, his left arm, no skin): a joint or a fingertip stands 2 mm over the top; a tip is 35 mm on along its last bone; a turn is the dip's angle and 0.15 more, 0.35 rad at the most, five turns at the most. */
+const SAL_LIFT_MARGIN_M = 0.002;
+const SAL_LIFT_TIP_M = 0.035;
+const SAL_LIFT_OVER = 1.15;
+const SAL_LIFT_MOST_RAD = 0.35;
+const SAL_LIFT_TURNS = 5;
+/** The bones of his left fingers his drawer holds over the top (his man.ts, `blendArms`: `probes` with his hold and his wrist, and `tips`). */
+const SAL_LIFT_JOINT = /^(?:index_[23]|middle_[23]|ring_[23]|little_[23]|thumb_3)_L$/;
+const SAL_LIFT_TIP = /^(?:index|middle|ring|little|thumb)_3_L$/;
+/**
+ * THE LIFT OF HIS MIXED LEFT ARM CLEAR OF THE TABLE'S TOP (his man.ts, `liftBlendClearance`, in its order): his
+ * hold, his wrist, the joints of his fingers and their tips are asked; where the lowest of them stands under the
+ * felt or the rail by more than its margin his whole arm is turned about his shoulder, on the level axis across
+ * the way from his shoulder to that point, until none does. `fingers`: the turns of the bones of his fingers in
+ * the same mix. What the lift moves his wrist (room metres, before the turn of his trunk: where his drawer lifts);
+ * null where the files do not hold his fingers or his shoulder.
+ */
+const salLiftShed = (arm: SalArm, fingers: readonly Q4[]): Vec3 | null => {
+  if (!SAL_FINGERS || !arm.hand || !arm.shoulder || fingers.length !== SAL_FINGERS.file.moving) return null;
+  const at: Vec3[] = [];
+  const turn: Q4[] = [];
+  const joints: Vec3[] = [arm.hold, arm.wrist];
+  const tips: Vec3[] = [];
+  let m = 0;
+  for (const node of SAL_FINGERS.file.nodes) {
+    const under = node.under ?? -1;
+    const overQ = under >= 0 ? turn[under] : arm.hand;
+    const overP = under >= 0 ? at[under] : arm.wrist;
+    if (!overQ || !overP) return null;
+    const p = vAdd(overP, qTurn(overQ, node.at));
+    const q = qMul(overQ, node.turn ? qUnit(node.turn[0]!, node.turn[1]!, node.turn[2]!, node.turn[3]!) : fingers[m++]!);
+    at.push(p);
+    turn.push(q);
+    if (SAL_LIFT_JOINT.test(node.name)) joints.push(p);
+    if (SAL_LIFT_TIP.test(node.name)) tips.push(vAdd(p, qTurn(q, [0, SAL_LIFT_TIP_M, 0])));
+  }
+  const sh = arm.shoulder;
+  let points: Vec3[] = [...joints, ...tips];
+  let wrist: Vec3 = arm.wrist;
+  for (let n = 0; n < SAL_LIFT_TURNS; n += 1) {
+    let dip = 0;
+    let worst: Vec3 | null = null;
+    for (const p of points) {
+      const r = hyp2(p[0], p[2]);
+      if (r > TABLE.radius) continue;
+      const d = (r <= TABLE.feltRadius ? TABLE.feltY : TABLE.feltY + TABLE.railRise) + SAL_LIFT_MARGIN_M - p[1];
+      if (d > dip) {
+        dip = d;
+        worst = p;
+      }
+    }
+    if (!worst || dip <= 1e-4) break;
+    const bx = worst[0] - sh[0];
+    const bz = worst[2] - sh[2];
+    const level = hyp2(bx, bz);
+    if (level < 1e-4) break;
+    const q = qAbout([-bz / level, 0, bx / level], Math.min(SAL_LIFT_MOST_RAD, Math.atan2(dip, level) * SAL_LIFT_OVER));
+    const round = (p: Readonly<Vec3>): Vec3 => vAdd(sh, qTurn(q, vSub(p, sh)));
+    points = points.map(round);
+    wrist = round(wrist);
+  }
+  const shed = vSub(wrist, arm.wrist);
+  return shed.every(Number.isFinite) ? shed : null;
+};
+/**
+ * WHAT THE LIFT MOVES HIS LEFT WRIST AT THE HALF OF A MIX (the lead's B12075; his man.ts, B2220 (4)). His drawer
+ * reads every mix once more with its newest pose at a half share and the guards on, and lays what they moved
+ * each wrist there onto the mix as drawn by the bell of the newest pose's share, 4 w (1 - w): nothing at either
+ * end, all of it at the half. So his hand is carried on the mix's first step already. MEASURED before,
+ * night.first, seed 5, ticks 6644 and 25200, "deal the draw" variant 3 step 0 out of his idle (share 0.0222, bell
+ * 0.0867): at the half a fingertip stood 60.9 mm under the felt, the lift moved his wrist [-14.2, 53.5, 22.8] mm,
+ * and every card in his hand as drawn stood 7.4 mm from the port's place of it, [-2.6, 6.9, 0.7]; of 10 closings
+ * on the cards he gives up the rule named the card under the palm on 8 (his cards stand 15.0 mm apart: the middle
+ * of one lies 1.75 mm inside the edge of the card two over).
+ * LAID: the lift over the felt and the rail at the half (`salLiftShed`), in a mix with no pose of a sip in it
+ * (his drawer's `cutReachShare` is 0 there and the bell is whole) and no walk home of a cut sip.
+ * NOT LAID: his standing glass's guard, which reads his skin and where the night's glass stands: at the half (his
+ * `outOfGlass`: [-4.1, 5.2, -4.2] mm of the half's reading on those ticks) and on each pose before it is mixed
+ * (his `posePosed`: on those ticks the deal's step 0 was posed 36.2 mm higher than its row here, so the half read
+ * here stands [11, -16, 1] mm from his and the lift read from it [-17.0, 65.9, 30.1] against his two guards'
+ * [-18.3, 58.7, 18.6]: 1.5 mm of the port on those ticks, at the bell they have); his wrist's guard. Null, and the
+ * mix as it was: a mix with a sip's pose in it, a stroke of the draw, a walk home.
+ */
+const salHalfShed = (plan: PlanMix): Vec3 | null => {
+  if (!plan.base || plan.chain.length === 0 || plan.base.stroke || plan.homeStraight) return null;
+  if (salSipGlassRow(plan.now) || salSipGlassRow(plan.base) || plan.chain.some((seg) => salSipGlassRow(seg.pose))) return null;
+  const mix = salArmTurns(plan.base);
+  const fingers = salFingerTurns(plan.base);
+  if (!mix || !fingers) return null;
+  for (let i = plan.chain.length - 1; i >= 0; i -= 1) {
+    const seg = plan.chain[i]!;
+    const over = salArmTurns(seg.pose);
+    const overFingers = salFingerTurns(seg.pose);
+    if (!over || !overFingers || !Number.isFinite(seg.weight)) return null;
+    const w = i === 0 ? 0.5 : seg.weight;
+    for (let m = 0; m < mix.length; m += 1) mix[m] = qSlerp(mix[m]!, over[m]!, w);
+    for (let m = 0; m < fingers.length; m += 1) fingers[m] = qSlerp(fingers[m]!, overFingers[m]!, w);
+  }
+  const laid = salArmLaid(mix);
+  return laid ? salLiftShed(laid, fingers) : null;
 };
 
 /** His glass's kind: how tall it stands (his sip.ts, GLASS_TALL). */
