@@ -1457,3 +1457,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 3:41 AM MT heartbeat (joiner). Correction of the last entry: two build tries were stopped by my RAM floor guard and one tree move left HEAD unmoved; the fourth try built. MEASURED, this machine, clean a36e398b player (b820ccb07db1172e): cold visit at 1,600 kbit/s, Sit down pressable 264.8 s (d674d27f 322.6 s), the last file before it packs/faces.
 - slownet on a36e398b: exit 1; tool line "FAIL: No line is called before its sound and face are loaded", 23 of 26 lines marked notLoaded (8d3dd802: 0 of 26). Sent to the lead with the tool files. Real headset UNKNOWN.
+
+- 3:51 AM MT heartbeat. MEASURED on a36e398b (scratch, this machine): film shader exit 0, compiled 216 linked 108, 0 errors; standalone strict hostcheck tool line PASS 14 of 14 (3,915 files, 284,927,768 bytes); facespack 4 passed; player folder built a second time to the same list hash b820ccb07db1172e. Normal-speed play probe: control and simulated no-Ogg visits 24 lines 0 notLoaded.
+- STATED: the lead's B12363 opening trial 1 patch (sha256 0ab53e1f...) arrived 3:46 AM; queued as a work-tree apply on a36e398b in scratch only (no commit, nothing pushed): build:play, lists, kit slownet, Playwright client journey, cold trace, play probe.
+- UNKNOWN: a real headset; a real MP3-only browser. a36e398b slownet FAIL (23 of 26 lines notLoaded) stands; nothing is called MET.
