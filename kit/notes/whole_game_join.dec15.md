@@ -1401,3 +1401,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 11:42 PM MT Dec 18, B12236 on the lead's tree (scratch), MEASURED controls: hands groups Tests 31 passed (31) and 65 passed (65); table.physics + hands.flat-core 7 passed (7); mouse-clearway, -lean, -letgo, playthrough, endsbyhands 31 passed (31).
 - MEASURED mouse rings 45 and 60 mm beside the deck at his draw, 16 points: the lead's tree equals A1 stock in every field (look on at 12, nothing named, nothing in a hand, pile moved 0 mm). Mail 2484 sent.
 - Running: table.award-early-pickup alone on the lead's tree (my guard 560 s). UNKNOWN until read. pa1 at base. Nothing pushed but notes.
+
+- 11:52 PM MT Dec 18, B12236 on the lead's tree (scratch), MEASURED: men.salpot Tests 4 passed (4). table.award-early-pickup alone: my 560 s run guard ended it, NOT MEASURED; a second run under my 840 s guard is running, UNKNOWN.
+- Mail 2485 sent 11:51 PM (wide rings equal A1 stock at 16 points; controls). pa1, pc7 at base; pb1 unchanged. Nothing pushed but notes.
