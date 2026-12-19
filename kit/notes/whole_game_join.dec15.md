@@ -1414,3 +1414,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 12:25 AM MT Dec 19, B12261: on scratch tree of 9a57dd4f (git status 0 lines) MEASURED room.shaders film row exit 0, Tests 1 passed, 1 skipped, compiled=216 linked=108 shaderErrors=0 glErrors=0, 200 s, browser RSS peak 3,153 MiB.
 - Rough row line MEASURED compiled=142 linked=71 shaderErrors=0 in a run my memory guard stopped (no Tests line); rough alone running. Build, hostcheck, QA rows 18 to 20 NOT MEASURED. Real headset UNKNOWN. Mail 2489 sent.
+
+- 12:37 AM MT Dec 19, B12272: scratch tree of dac14faf (git status 0 lines, src 8546cef9164f, tests 3bb28e6eca48). MEASURED: build exit 0, 31 s, dist 280 MiB; hostcheck --strict exit 0, its own line 14 of 14, no live line asked.
+- MEASURED: rough shader row alone on 9a57dd4f exit 0, Tests 1 passed, 1 skipped. tools/reviewmenu.mjs on the built site (this machine, not the live address) exit 0, 379 s, its own 14 lines. Rows 19 and 20 running one at a time. Real headset UNKNOWN. Mails 2490, 2491.
