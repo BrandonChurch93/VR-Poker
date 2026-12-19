@@ -1521,3 +1521,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
   MEASURED: stake paths file (mine) on clean, trial2, trial3: each 2 failed / 18 passed, the same case (bound off, stake taken back before the settle ends): clean takes it back at 0.7829 m and 4.378 m/s; trials do not send the press and the stake is paid.
   MEASURED (emulator, read-only probe): second session, first tick 1905 to 1906: source kinds lost/lost while the frame has 25/25 valid joints on both hands; later ticks tracked. The break tick does not read the source.
   B12591 private trials H1 (headset.ts) and H2 (headset.ts + api.ts observe) written, queued behind k5b; results UNKNOWN. Nothing committed but this note; no build, no capture, no fetch.
+
+- 8:37 AM MT (heartbeat). B12602: trial2/trial3 rejected by the lead for default use (a ring taken back in time must not be staked).
+  MEASURED (unit, private files): focused first-tick file, 9 cases: base 9 failed (source kinds stay lost), H1 (live.at) 9 failed (queued press taken and dropped), H3 (observe only when the caller gives one) 9 passed; the five session unit files 8 passed on all three.
+  MEASURED: trial2 keys/mouse list 16 files 156 passed (kept as record; trial rejected). trial4 (ring comes back by the stroke in reverse while the keys are on offer) written, not yet run.
+  Nothing committed but this note; no build, no capture, no fetch.
