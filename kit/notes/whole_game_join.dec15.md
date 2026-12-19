@@ -1337,3 +1337,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 8:47 PM Dec 18 (mail 2469): MEASURED K17 on A1, all 27 whole-step rows 11 failed | 16 passed, pass/fail same as unchanged T7 on 27 of 27; first line differs on 2 (seed 3 row 1 as mailed; seed 2 row 4 elbow 0.034 -> 0.027 mm, same 24 ticks). UNKNOWN which change moved row 4: A1 seed-2 control queued.
 - MEASURED resumed night (new source, no tick between; vitest, emulator not a headset), ante pending: keys refused not_out_of_money, stack pays the ante, with and without the new source. Accepted case (keys offered) running. K18 scratch variant written, not run.
+
+- 8:59 PM Dec 18 (mail 2470): B12180 browser shader check NOT run: MEASURED bundle sha256 matches but git bundle verify fails here (prerequisite a97f8507 missing; blob:none clone; about 60 MiB over the 1,000 floor). No fetch made; waiting on the lead.
+- MEASURED seed-2 control: row 4 change (0.034 -> 0.027 mm) is from the 19 joined files, not K17. MEASURED whole-step test on a 30 s keys stage (deck sal) reproduces the seven seed-3 red rows. K17 own residue found on other places (0.011-0.07 mm; 8.36 mm at +55). K18 scratch: elbow over 60 mm 41 -> 29 ticks over 7 places, one place worse; not a clean gain.
+- MEASURED inherited: place player +11 wrist 104.28 mm, elbow 269.88 mm with the ring moving 22.55 mm. Cause UNKNOWN; trace queued.
