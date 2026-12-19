@@ -1294,3 +1294,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 5:48 PM MT B12047 (scratch only, nothing applied): MEASURED stock handsteps:186 rows on idle clean T7 time out at 30 s, film 37.2 / 36.9 s, rough 36.7 / 37.2 s; same on clean T6 (37.3 / 37.9 s). Counts printed: moves=12, noSteps=0, leftEarly=0, over60=0, longest 48.4 mm.
 - MEASURED profile: three nights' own steps 31.6 s, startNight 4.8 s, reading 0.3 s. Test-only per-seed diff (limit untouched) in scratch: film 3 passed, rough 3 passed, 10.9 to 13.7 s each, tsc 0 lines. First commit over 30 s UNKNOWN. Mail 2453 sent.
+
+- 5:52 PM MT closing note. Mails 2454 (sandbox status: 1,004 MiB / and 1,010 MiB /dev/shm free, no clean T7 tree here) and 2455 (open T7 failures from my records, no new run) sent. MEASURED red on T7 outside the lead's diffs: men.rollbreak 1 of 9, scene.sal.takeoff-slide 1 of 2, parts 1815 of 1838 (23 sound stand-ins). Whole T7 suite and browser files UNKNOWN.
+- State MEASURED: no vitest, queue empty, scratches restored, nothing pushed but notes. Turn ended on the lead's word; the slot is free.
