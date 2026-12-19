@@ -1432,3 +1432,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 1:57 AM MT Dec 19, B12310 on c3d7a5d5 (private): MEASURED standalone build exit 0, hostcheck --strict exit 0 with the tool's line 'PASS, 14 of 14 lines', facespack unit 'Tests 4 passed (4)', rough shaders exit 0 (142 compiled, 71 linked, 0 errors).
 - MEASURED: the film shader run and the build:play run were both STOPPED by my own floors (memory 972 MiB; RAM disk 402 MiB), not by a test. Both are queued again after I release my own scratch copies. Player build, slow guest, journey: NOT MEASURED yet.
+
+- 2:15 AM MT Dec 19, c3d7a5d5 (private, this machine): MEASURED film shaders exit 0 (216 compiled, 108 linked, 0 errors); build:play exit 0 (123 files, 143,302,350 bytes, audio/manifest.json 410,740); hostcheck --strict on the player folder exit 0, tool's line 'PASS, 14 of 14 lines'.
+- MEASURED slownet on that player folder: exit 1; the tool's FAIL line names 2 lines called too soon (D4.05, D4.03); 'Sit down' pressable 322.6 s at 1,600 kbit/s; frozen-man line NOT MEASURED by the tool's own words.
+- B12333 pack (sha256 639e7e30...) indexed in my private store; commit eb427275 and tree 3d350162 equal the lead's. Its rows are queued in the one lane; nothing MEASURED on it yet. A real headset is UNKNOWN.
