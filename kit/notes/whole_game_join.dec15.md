@@ -1353,3 +1353,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - MEASURED: tests/engine.keys-hands.test.ts draft (sha1 ec466a7c3d, scratch only, not on a branch) on unchanged A1: tsc exit 0, Tests 3 passed (3), 75 s; v1 2 failed, v2 1 failed on my own assertions.
 - MEASURED: staked/lost ring never in the player's hand (pot, tie, way to Sal, Sal's side); after a win a fresh pinch on the way home takes it (t14127), pinned as measured, ruling asked.
 - NOT MEASURED: browser, full unit list, K17/K18 with it. A real headset is UNKNOWN.
+
+### Dec 18, 9:38 PM MT — B12196 deck/discards under the player's hand (mail 2474)
+- MEASURED on A1 (scratch): card.28 was the gathered deck's top card (no owner), not a man's; men's cards refused (mansOwn), deck/discards taken at deal, draw, showdown, after the loss; face side turnable to the head (cos 0.882).
+- STATED: focused rows + a scratch variant of src/hands/table-port.ts (spot deck/discards unavailable) running with controls; nothing committed but notes.
+- Keys test (ruling: own won keys pinch legal) tsc 0, Tests 3 passed (3). A real headset is UNKNOWN.
