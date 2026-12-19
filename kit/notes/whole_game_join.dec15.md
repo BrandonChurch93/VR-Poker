@@ -1301,3 +1301,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 6:07 PM B12057 (mail 2456). MEASURED on T7 a97f8507ea75: takeoff-slide film 2.2 mm at age 61 = Sal's own lift (sal/built/takeoff.ts phase 3) a tick ahead of the table's thing. Scratch variant B: the row 2 passed (2), 8 take-off files passed.
 - MEASURED: shop.takeoff-table 12 failed | 6 passed under B, exact-base control not run -> cause UNKNOWN, B not proven.
 - MISS: /dev/shm free 988 MiB during a run (floor 1,000). Run stopped, controls not started. Nothing pushed but this note.
+
+- 6:23 PM B12067 (mail 2457). MEASURED: unchanged T7 shop.takeoff-table 12 failed | 6 passed (18), the same 18 results under the scratch variants: T7's own red.
+- MEASURED: variant B changes takeOffLeanAt on 458 of 40,000 inputs (not to be used); variant B2 on 0. Under B2 takeoff-slide 2 passed (2), film 1.2 mm, rough 0.6 mm; 10 take-off files as stock.
+- Disk: only ~/.npm/_cacache removed (lead's B12067); lowest free in a run since /dev/shm 1,007 MiB, / 1,131 MiB. Nothing pushed but this note.
