@@ -166,6 +166,8 @@ interface State {
   y: number;
   /** The tick of the last pointer event that changed the pointer's place (PARKED, at the button's up); none yet, or an older save: absent. */
   moved?: number;
+  /** The tick the lean last changed (the body moved: byPointer, below); none yet, or an older save: absent. */
+  leanMoved?: number;
   button: boolean;
   /** Wrist sent by the current pointer down, even if Tab later selects the other hand. */
   buttonHand?: HandSide;
@@ -1071,6 +1073,101 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const HELD_CLEAR_M = 0.002;
   const boomLift = (world: Readonly<World>) => everything(world).reduce((m, o) =>
     o.where === "table" && o.kind !== "boombox" ? Math.max(m, o.p[1] + o.halfHeight - feltY + 0.012) : m, 0.03);
+  /**
+   * A GLASS IN ONE HAND IS KEPT OUT OF THE GLASS IN THE OTHER (the lead's B12357: "overlap of two separately held
+   * glasses"; "no spontaneous noise or shift"). MEASURED before this on 04f6fba75 (tests/hands.mouse-two-glasses.test.ts:
+   * the served glass latched in one hand 12 mm over his own, his own taken by the other): his own rose into it, one
+   * upright tumbler inside the other on 15 ticks, 23.3 mm at the deepest, and the table said a clink nobody made.
+   * What stands (stoodBy) is not asked: a glass in a hand has room under it. Read as two upright tumblers kept
+   * OTHER_GLASS_M apart (over the table's CLINK.touchM, 3 mm, so that the hands' own way makes no clink):
+   * - the pointer's place, at a height where the two would lap, is put beside the other glass (besideOtherGlass);
+   * - a step that would put the carried glass in the other: where it is under or over it now, it goes across as
+   *   asked and no nearer in height; where it is beside it now, it goes up or down as asked and no nearer across
+   *   the felt (clearOfOtherGlass). The hand that holds the other glass is not moved.
+   */
+  const OTHER_GLASS_M = 0.004;
+  /**
+   * A CLINK OF HIS OWN MAKING (the lead, 4:16 AM: "do not lose deliberate clinks. Allow one clink on deliberate
+   * motion only, not on the automatic sit-back"). Where the pointer has moved since this hand took the glass and
+   * since the body last moved (State.leanMoved), a glass beside the other may come to TOUCH_GLASS_M of its side,
+   * inside the table's CLINK.touchM, at the speed he gave it: the table says the clink. Else OTHER_GLASS_M, and
+   * no nearer than it is.
+   */
+  const TOUCH_GLASS_M = 0.001;
+  const byPointer = (h: Hand): boolean =>
+    s.moved !== undefined && s.tick - s.moved < h.carried && (s.leanMoved === undefined || s.moved > s.leanMoved);
+  const otherGlass = (world: Readonly<World>, side: HandSide, shape: ThingShape | null): ThingShape | null => {
+    const id = world.hands[other(side)].holds;
+    const o = shape && shape.kind === "glass" && id !== null && id !== shape.id ? port.shape(world, id) : null;
+    return o && o.kind === "glass" ? o : null;
+  };
+  const besideOtherGlass = (world: Readonly<World>, side: HandSide, h: Hand, shape: ThingShape, at: Vec3, y: number): Vec3 => {
+    const o = otherGlass(world, side, shape);
+    if (!o || Math.abs(y - o.p[1]) >= o.halfHeight + shape.halfHeight + OTHER_GLASS_M) return at;
+    const was = add(h.p, rot(h.q, carriedAt(gripFor(side, shape))));
+    const stood = Math.hypot(was[0] - o.p[0], was[2] - o.p[2]);
+    // (his own move, his glass beside the other now: the place stays where he put it; the step stops at the touch)
+    if (byPointer(h) && o.halfHeight + shape.halfHeight - Math.abs(was[1] - o.p[1]) > o.radius + shape.radius - stood) return at;
+    const need = o.radius + shape.radius + OTHER_GLASS_M + 1e-4;
+    const d = Math.hypot(at[0] - o.p[0], at[2] - o.p[2]);
+    if (d >= need) return at;
+    // out on the side the carried glass is on: no way across under the other glass, none round it. (MEASURED with the
+    // place put out toward the place asked: his own, taken from under the served glass, went across under it to the
+    // far side and clinked on the whiskey bottle there, tick 1415.) On the axis itself: toward the place asked, or
+    // back toward the player.
+    const [fx, fz, f] = stood > 1e-6 ? [was[0], was[2], stood] : [at[0], at[2], d];
+    const ux = f > 1e-6 ? (fx - o.p[0]) / f : 0;
+    const uz = f > 1e-6 ? (fz - o.p[2]) / f : 1;
+    return [o.p[0] + ux * need, at[1], o.p[2] + uz * need];
+  };
+  const clearOfOtherGlass = (world: Readonly<World>, side: HandSide, h: Hand, next: Vec3, q: Quat, top: number): Vec3 => {
+    const shape = held(world, h);
+    const o = otherGlass(world, side, shape);
+    if (!shape || !o) return next;
+    const inHand = carriedAt(gripFor(side, shape));
+    const was = add(h.p, rot(h.q, inHand));
+    const now = add(next, rot(q, inHand));
+    const need = o.radius + shape.radius + OTHER_GLASS_M;
+    const high = o.halfHeight + shape.halfHeight + OTHER_GLASS_M;
+    const off = (v: Vec3): number => Math.hypot(v[0] - o.p[0], v[2] - o.p[2]);
+    if (off(now) >= need || Math.abs(now[1] - o.p[1]) >= high) return next;
+    const wasHigh = Math.abs(was[1] - o.p[1]);
+    const tall = o.halfHeight + shape.halfHeight;
+    // (which it is now: the way out that is shorter. MEASURED with "under" read as heights not lapping at all: the
+    // take lifts his own to 85.0 mm under the middle of a glass held 12 mm over it, less a float's hair; it read as
+    // beside, and rose into it on 11 ticks, 17.2 mm.)
+    if (tall - wasHigh <= o.radius + shape.radius - off(was)) {
+      // under it or over it: across as asked, no nearer in height (what laps already is taken out, a top step a tick)
+      const sign = was[1] < o.p[1] ? -1 : 1;
+      const least = wasHigh >= tall ? wasHigh : Math.min(tall + 1e-5, wasHigh + top);
+      const y = o.p[1] + sign * Math.min(high, Math.max(least, sign * (now[1] - o.p[1])));
+      return [next[0], next[1] + y - now[1], next[2]];
+    }
+    // beside it: up or down as asked, no nearer across the felt
+    const stood = off(was);
+    const near = o.radius + shape.radius + (byPointer(h) ? TOUCH_GLASS_M : OTHER_GLASS_M);
+    const ring = stood >= near - 1e-6 ? near + 1e-6 : stood;
+    const d = off(now);
+    if (d >= ring) return next;
+    const from = d > 1e-6 ? now : was;
+    const e = d > 1e-6 ? d : stood;
+    if (e <= 1e-6) return [next[0] + was[0] - now[0], next[1], next[2] + was[2] - now[2]];
+    return [next[0] + o.p[0] + ((from[0] - o.p[0]) / e) * ring - now[0], next[1], next[2] + o.p[2] + ((from[2] - o.p[2]) / e) * ring - now[2]];
+  };
+  /**
+   * THE TAKE'S LIFT (the line's last leg, before the carry) stops OTHER_GLASS_M under a glass the other hand holds
+   * over it, and never under where the leg began. MEASURED before this (ttD4, tick 1397): the lift's 12 mm put his
+   * own glass 35 micrometres into the served glass latched 12 mm over it.
+   */
+  const underOtherGlass = (world: Readonly<World>, side: HandSide, h: Hand, least: number): Vec3 => {
+    const shape = held(world, h);
+    const o = otherGlass(world, side, shape);
+    if (!shape || !o) return h.p;
+    const at = add(h.p, rot(h.q, carriedAt(gripFor(side, shape))));
+    if (at[1] >= o.p[1] || Math.hypot(at[0] - o.p[0], at[2] - o.p[2]) >= o.radius + shape.radius) return h.p;
+    const over = at[1] - (o.p[1] - o.halfHeight - shape.halfHeight - OTHER_GLASS_M);
+    return over > 0 ? [h.p[0], Math.max(least, h.p[1] - over), h.p[2]] : h.p;
+  };
   const stoodBy = (world: Readonly<World>, shape: ThingShape, underY: number): ThingShape[] =>
     everything(world).filter((o) => o.id !== shape.id && o.where === "table" && standsTall(o) && underY < o.p[1] + o.halfHeight - 1e-6);
   const clearOfStanding = (world: Readonly<World>, shape: ThingShape, at: Vec3, underY: number): Vec3 => {
@@ -1816,7 +1913,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       ? boomLift(world) : CARRY_ABOVE_FELT_M;
     const y = feltY + shape.halfHeight + (onFelt ? (turn === "up" ? 0.03 : 0.002) : rise + h.lift + (turn === "up" ? 0.03 : 0));
     // (the pointer's own place, not the table's answer nor a place over the felt, is kept out of what stands)
-    const a = !onFelt && over === null && h.sendTo == null ? clearOfStanding(world, shape, asked, y - shape.halfHeight) : asked;
+    const a = !onFelt && over === null && h.sendTo == null ? besideOtherGlass(world, side, h, shape, clearOfStanding(world, shape, asked, y - shape.halfHeight), y) : asked;
     // tipped into a glass (the pointer was on it when the key went down): up beside it first, then its mouth over
     // the middle of that glass's rim, however far the pointer has gone since
     const into = !onFelt && over === null && h.sendTo == null && !shape.flat ? pourOver(world, h) : null;
@@ -5181,6 +5278,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         if (ph.bare) h.p = tidy3(onArm(side, h.p));
         h.q = tidyQ(qSlerp(h.from.q, ph.to.q, e));
         if (ph.about) h.p = tidy3(sub(lerp3(add(h.from.p, rot(h.from.q, ph.about)), add(ph.to.p, rot(ph.to.q, ph.about)), e), rot(h.q, ph.about)));
+        if (ph.then === "carry" && h.holds !== null) h.p = underOtherGlass(world, side, h, h.from.p[1]);
         const f = easeBoth(clamp01(u * 1.5));
         h.pinch = tidy(lerp(h.from.pinch, ph.to.pinch, f));
         h.curl = h.from.curl.map((v, i) => tidy(lerp(v, ph.to!.curl[i], f))) as FiveFingers;
@@ -5522,6 +5620,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         }
       }
     }
+    // B12357: nor into the glass in the other hand (after the arm's bound: it may have drawn the wrist back in). A
+    // wrist the arm holds waits where it is rather than go past the arm.
+    if (h.mode === "carry" && h.holds !== null) {
+      const out = clearOfOtherGlass(world, side, h, next, qSlerp(h.q, to.q, 0.22), top);
+      if (out !== next) next = !h.pastArm || dist(out, shoulderNow(side, c)) <= ARM_FULL_M - 5e-7 ? out : h.p;
+    }
     if (HOVER.onArm && BOUND.on && !hovering && (h.mode === "carry" || h.mode === "free") && dist(next, shoulderNow(side, c)) > BOUND_FULL_M - 5e-7) {
       next = onArm(side, next, BOUND_FULL_M);
       const shape = h.mode === "carry" ? held(world, h) : null;
@@ -5753,6 +5857,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // Give a newly lifted tumbler time to come around the first glass.
         // It cannot follow the shoulders through its neighbour on the felt.
         const easingBack = s.glassReturn && !s.leanTo && !s.recline && !auto && (s.left.holds || s.right.holds);
+        const leanWas = s.lean;
         const most = LEAN.mPerSecond / hz * (easingBack ? 0.5 : 1);
         if (len(d) > 0) {
           const next = tidy3(len(d) <= most ? to : add(s.lean, scale(norm(d), most)));
@@ -5764,6 +5869,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           } else if ((!s.leanTo && !auto) || headClear(world, add(seatHead, next))) s.lean = next;
           else if (auto) stopGlassReach();
         }
+        if (dist(s.lean, leanWas) > 0) s.leanMoved = s.tick;
         if (s.recline === "return" && !len(s.lean)) delete s.recline;
         for (let i = 0; i < 3; i++) headAt[i] = seatHead[i]! + s.lean[i]!;
         BODY.withHead = len(s.lean) > 0;

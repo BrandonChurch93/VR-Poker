@@ -2056,6 +2056,23 @@ const boughtGlass = (t: Thing): boolean =>
   t.kind === "glass" && t.owner === "You" && typeof t.data.bought === "string" && !t.data.tip &&
   qTurn(qUnit(t.q), [0, 1, 0])[1] > 0.99999;
 
+// B12357 G3. A grip is not a table support. But a glass being put down
+// must not slide through it or finish inside it. Keep this local to the
+// release: an object lifted clear leaves the felt underneath available.
+const besideGlass = (list: readonly Thing[], t: Thing, base: number): Standing[] => {
+  const held: Standing[] = [];
+  const rim = base + 2 * halfOf(t);
+  for (const g of list) {
+    if (!g || g.heldBy === null || g.id === t.id || g.where !== "hand" || !hasKind(g.kind)) continue;
+    const half = halfTallOf(g);
+    const top = g.p[1] + half;
+    if (top <= base || g.p[1] - half >= rim) continue;
+    const { c, r, poly } = keptOutlineOf(g).stand;
+    held.push({ id: g.id, x: c[0], z: c[1], top, r, poly });
+  }
+  return held;
+};
+
 const glassSpace = (t: Thing, at: Flat, q: Quat, blockers: readonly Blocker[], heads?: HeadsSaid): boolean => {
   const upright = ghostAt(t, at, q);
   const r = Math.max(radiusOf(t), reachOf(upright));
@@ -2077,16 +2094,26 @@ export const boughtGlassPlace = (list: readonly Thing[], id: string, near: Flat,
   const tall = halfOf(t);
   const r = radiusOf(t);
   const blocked = blockersOf(list, false, new Set([id]));
+  const feltGrips = besideGlass(list, t, TABLE.feltY);
+  let railGrips: Standing[] | undefined;
   const along = list.filter(g => g.id !== id && hasKind(g.kind) && standsYet(g)).map(g => ({
     at: [g.p[0], g.p[2]] as Flat, top: g.p[1] + halfOf(g), reach: reachOf(g),
   }));
   const way = (at: Flat): { centre: Vec3; overY: number } | null => {
     if (!glassSpace(t, at, q, blocked, heads) || passesAMan(from, at, r)) return null;
-    const centre: Vec3 = [at[0], groundAt(...at).y + tall, at[1]];
+    const base = groundAt(...at).y;
+    const grips = base === TABLE.feltY ? feltGrips : (railGrips ??= besideGlass(list, t, base));
+    if (!clearBy(grips, at[0], at[1], r, LANDING.clearM)) return null;
+    const centre: Vec3 = [at[0], base + tall, at[1]];
     let overY = Math.max(t.p[1], centre[1] + LET_GO.standClearM);
     for (const g of along) {
       if (g.top + tall + LET_GO.standClearM <= overY) continue;
       if (farFromLeg(g.at, from, at) < r + g.reach + LET_GO.standClearM)
+        overY = g.top + tall + LET_GO.standClearM;
+    }
+    for (const g of grips) {
+      if (g.top + tall + LET_GO.standClearM <= overY) continue;
+      if (farFromLeg([g.x, g.z], from, at) < r + g.r + LET_GO.standClearM)
         overY = g.top + tall + LET_GO.standClearM;
     }
     if (arms) {
@@ -2143,7 +2170,9 @@ const glassDown = (things: ThingsSlice, t: Thing, heads?: HeadsSaid, arms?: Glas
     startGoWay(things, t, pts, up);
     return;
   }
+  const held = besideGlass(list, t, TABLE.feltY);
   const st = standingOf(list, t);
+  st.push(...held);
   const r = reachOf(t);
   // A place under a man's drawn head (the lead's B3132, (c), Dec 7, 2026): the leg down onto it would carry the
   // glass through his head, so the glass does not go down there but on the nearest place that is not under one.
@@ -2188,10 +2217,14 @@ const glassDown = (things: ThingsSlice, t: Thing, heads?: HeadsSaid, arms?: Glas
   const pts: Pt[] = liftedWay(list, t, st, down, up, heads).pts;
   const there = ghostAt(t, down, up);
   there.p[1] = supportY(list, t, down[0], down[1]) + halfOf(there);
-  if (!liesFree(list, there)) {
-    const free = freeGridPlaceNear(list, t, up, down, Infinity, heads ? (x, z) => !underAHead(x, z) : undefined);
+  const clearOfGrip = (x: number, z: number) => clearBy(held, x, z, r, LANDING.clearM);
+  if (!liesFree(list, there) || !clearOfGrip(...down)) {
+    const free = freeGridPlaceNear(list, t, up, down, Infinity,
+      heads || held.length ? (x, z) => clearOfGrip(x, z) && !underAHead(x, z) : undefined);
     if (free) {
-      const way = slideWay(standingOf(list, there, true), down, free, r);
+      const around = standingOf(list, there, true);
+      around.push(...held);
+      const way = slideWay(around, down, free, r);
       if (way) for (const p of way) pts.push([p[0], supportY(list, t, p[0], p[1]) + halfOf(there), p[1], 1]);
       else {
         // No way on the felt: over what stands between, from where it is.
@@ -2252,6 +2285,7 @@ export const letGo = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, home: Hom
     const above = t.p[1] - halfOf(t) - groundAt(...at).y;
     const q = qLying(yawOf(t.q));
     if (above >= -1e-6 && above <= 0.0025 &&
+        clearBy(besideGlass(things.list, t, groundAt(...at).y), at[0], at[1], radiusOf(t), LANDING.clearM) &&
         (!arms || glassLift(arms, t.p, [t.p[0], t.p[1] - above, t.p[2]], t.p[1], radiusOf(t), halfOf(t)) !== null) &&
         glassSpace(t, at, q, blockersOf(things.list, false, new Set([t.id])), heads)) {
       forget(t);
