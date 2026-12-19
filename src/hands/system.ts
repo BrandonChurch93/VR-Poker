@@ -701,7 +701,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
         // a stack, a card or the keys of the player's own lying at rest on the table past the hand's reach is given
         // the hold from where the hand waits; the thing then comes into the grip in the stroke's ticks.
         let byStroke = false;
-        if (!hit && BOUND.on && !REACH.on && wants !== "") {
+        // (B12602: the bound off, only his ring while the keys are on offer; the mouse waits for it inside the reach
+        // it carries the ring on.)
+        if (!hit && !REACH.on && wants !== "" && (BOUND.on || (world.game.view?.stage === "keys_offer" && port.shape(world, wants)?.kind === "keys"))) {
           const far = port.shape(world, wants);
           const own =
             far !== null &&

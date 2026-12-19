@@ -193,6 +193,113 @@ export const watchAudioPackStalls = (now: number): number => {
   return stopped;
 };
 
+/**
+ * B12760 (trial). The two lists read before any sound pack (the list of packs, and the list of what is in the
+ * packs), once their HEAD is in: a body that stands still is let go of (the reader's cancel, which closes the
+ * request), what came of it is thrown away, and the ask is a failed ask, asked again by the rules already here. A
+ * body that keeps moving, however slowly, is never let go of. Counted apart from the packs of sound (which stay
+ * the only ones `watchAudioPackStalls` looks at), by the same seconds and the same small step, and only when the
+ * sound looks (`watchListStalls`). A list is asked with NO signal, as before: while its head has not come there is
+ * nothing here to let go of, and nothing is counted here. A body the browser gives in one piece is not counted.
+ */
+interface ListTransfer {
+  moved: boolean;
+  still: number;
+  stop: () => void;
+}
+const listTransfers = new Set<ListTransfer>();
+let listsLookedAt: number | null = null;
+/**
+ * B12840 (trial). True while the LAST ask begun for a list of the packs (the list of packs, or the list of what
+ * is in the packs) was let go of for standing still. Every new ask of a list, and a clearing of the packs, puts
+ * it back to false: so it is not true for a list that was refused, is not there, cannot be read, or broke.
+ */
+let listStoodStill = false;
+/** B12851 (trial). The list last asked for, and how many times each list was asked for since the packs were cleared. */
+let listLastAsked = "";
+const listAsksMade = new Map<string, number>();
+const noteListAsk = (url: string): void => {
+  listStoodStill = false;
+  listLastAsked = url;
+  listAsksMade.set(url, (listAsksMade.get(url) ?? 0) + 1);
+};
+/** B12851 (trial). How many bodies of lists were let go of for standing still, in all: it only grows. */
+let listStills = 0;
+/** B12851 (trial). A mark for one start of the sound to count from: what stood still before it is not its own. */
+export const packListStills = (): number => listStills;
+/**
+ * B12840, B12851 (trial). 0, or, when the last ask begun for a list of the packs was let go of for standing
+ * still, how many times that list was asked for since the packs were cleared (the real count). It asks nothing.
+ */
+export const packListStoodStill = (): number => (listStoodStill ? listAsksMade.get(listLastAsked) ?? 0 : 0);
+/** Bodies of lists on their way and counted now. */
+export const getWatchedListTransfers = (): number => listTransfers.size;
+/** With the sound's clock in seconds, at each look. Returns how many bodies it let go of. It asks for nothing. */
+export const watchListStalls = (now: number): number => {
+  const step = listsLookedAt === null ? 0 : Math.min(Math.max(now - listsLookedAt, 0), STALL_STEP_SECONDS);
+  listsLookedAt = now;
+  if (pageShut) return 0;
+  let stopped = 0;
+  for (const t of [...listTransfers]) {
+    if (t.moved) {
+      t.moved = false;
+      t.still = 0;
+      continue;
+    }
+    t.still += step;
+    if (t.still < AUDIO_PACK_STALL_SECONDS) continue;
+    listTransfers.delete(t);
+    stopped++;
+    t.stop();
+    listStoodStill = true;
+    listStills++;
+  }
+  return stopped;
+};
+const listStreams = (res: Response): boolean => !!res.body && typeof res.body.getReader === "function";
+/** The body of a list that comes piece by piece (listStreams). Throws when it was let go of, or when it broke. */
+const readListBytes = async (res: Response, came?: (bytes: number) => void): Promise<Uint8Array> => {
+  const reader = res.body!.getReader();
+  let cut = false;
+  const list: ListTransfer = {
+    moved: true,
+    still: 0,
+    stop: () => {
+      cut = true;
+      try {
+        void reader.cancel().catch(() => {});
+      } catch {
+        /* already over */
+      }
+    },
+  };
+  listTransfers.add(list);
+  try {
+    const chunks: Uint8Array[] = [];
+    let total = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (cut) throw new Error("the list stood still: let go of, a failed ask");
+      if (done) break;
+      if (value && value.byteLength > 0) {
+        list.moved = true;
+        chunks.push(value);
+        total += value.byteLength;
+        came?.(value.byteLength);
+      }
+    }
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (const c of chunks) {
+      out.set(c, off);
+      off += c.byteLength;
+    }
+    return out;
+  } finally {
+    listTransfers.delete(list);
+  }
+};
+
 const readResponseBytes = async (res: Response, generation = packGeneration, watched?: Transfer): Promise<Uint8Array> => {
   if (!res.body || typeof res.body.getReader !== "function") {
     // Read in one piece: nothing is seen of it on its way, so it cannot be told from one that stands still. Not watched.
@@ -300,6 +407,7 @@ const MANIFEST_ASK_AGAIN_MS = 4000;
  */
 const askManifest = async (url: string): Promise<{ m: PackManifest | null; failed: boolean }> => {
   let res: Response;
+  noteListAsk(url);
   try {
     res = await fetch(url);
   } catch {
@@ -308,6 +416,8 @@ const askManifest = async (url: string): Promise<{ m: PackManifest | null; faile
   if (!res.ok) return { m: null, failed: res.status >= 500 };
   if ((res.headers.get("content-type") ?? "").startsWith("text/html")) return { m: null, failed: false };
   try {
+    // B12760 (trial): read piece by piece where the browser gives it so, and let go of if it stands still.
+    if (listStreams(res)) return { m: JSON.parse(new TextDecoder().decode(await readListBytes(res))) as PackManifest, failed: false };
     return { m: (await res.json()) as PackManifest, failed: false };
   } catch (e) {
     return { m: null, failed: !(e instanceof SyntaxError) };
@@ -431,13 +541,14 @@ export const getPackManifest = (base = "./"): Promise<PackManifest | null> => {
 export const needsPacks = async (base: string): Promise<boolean> =>
   embedded() || !!(await getPackManifest(base))?.compact;
 
-const fetchBytesSafe = async (url: string, reload = false, note?: AskNote, watch = false): Promise<Uint8Array | null> => {
+const fetchBytesSafe = async (url: string, reload = false, note?: AskNote, watch: boolean | "list" = false): Promise<Uint8Array | null> => {
   // B11697: a page that shut down for good starts no download, a first one or one asked again.
   if (pageShut) return null;
   const generation = packGeneration;
   // B12624 (trial): a sound pack's transfer can be stopped when it stands still (watchAudioPackStalls).
-  const watched: Transfer | undefined = watch && typeof AbortController === "function" ? { stop: new AbortController(), moved: true, still: 0 } : undefined;
+  const watched: Transfer | undefined = watch === true && typeof AbortController === "function" ? { stop: new AbortController(), moved: true, still: 0 } : undefined;
   if (watched) audioTransfers.add(watched);
+  if (watch === "list") noteListAsk(url);
   try {
     const res = watched
       ? await fetch(url, reload ? { cache: "reload", signal: watched.stop.signal } : { signal: watched.stop.signal })
@@ -446,6 +557,14 @@ const fetchBytesSafe = async (url: string, reload = false, note?: AskNote, watch
     if (note && res.status < 500) note.word = true;
     if (!res.ok) return null;
     if ((res.headers.get("content-type") ?? "").toLowerCase().startsWith("text/html")) return null;
+    // B12760 (trial): the list of what is in the packs, counted as the pack manifest is (readListBytes).
+    if (watch === "list" && listStreams(res)) {
+      return await readListBytes(res, (bytes) => {
+        if (generation !== packGeneration) return;
+        progressReceived += bytes;
+        emitProgress();
+      });
+    }
     return await readResponseBytes(res, generation, watched);
   } catch {
     return null;
@@ -592,7 +711,7 @@ const getAudioIndex = (base: string): Promise<CheckedIndex | null> => {
   return sharedAudio(audioIndexCache, b, async (reload) => {
     const m = await getPackManifest(b);
     if (!m?.audioIndex || generation !== packGeneration) return null;
-    const bytes = await fetchBytesSafe(`${b}${m.audioIndex}`, reload);
+    const bytes = await fetchBytesSafe(`${b}${m.audioIndex}`, reload, undefined, "list");
     const declared = m.sizes?.[m.audioIndex];
     if (!bytes || (declared !== undefined && bytes.byteLength !== declared)) return null;
     try {
@@ -642,6 +761,25 @@ export const canFetchLooseAudio = async (url: string): Promise<boolean> => {
   const key = audioRelKey(url);
   if (!key || key === "audio/manifest.json" || /^audio\/[^/]+\/decode-test\./.test(key)) return true;
   return !(await needsPacks(baseFromUrl(url)));
+};
+
+/**
+ * B12801 (trial). A probe file is always on the site as a file of its own, also where every other sound is in
+ * packs only (the storage-free build, or a list of packs that says "compact": tools/build.mjs). There the loose
+ * probe may stand in for a PACK that did not come, and for nothing else: when the list of what is in the packs is
+ * not in hand (it failed, it is not there, it cannot be read, or the list of packs is so), no pack can be asked
+ * for and no other loose file is on the site, so a start made on the loose probe would be a night with no sound
+ * file at all. True in that case, for a probe file only. A page that names no packs, and a page whose packs are an
+ * extra beside its loose files (not compact), answer false: they are as they were. It asks for no list of what is
+ * in the packs: it reads what the ask just made left.
+ */
+export const probeStandsForNoPacks = async (url: string): Promise<boolean> => {
+  const key = audioRelKey(url);
+  if (!key || !/^audio\/[^/]+\/decode-test\./.test(key) || !packsAvailable()) return false;
+  const base = baseFromUrl(url);
+  if (!(await needsPacks(base))) return false;
+  const asked = audioIndexCache.get(normBase(base));
+  return !asked || !(await asked);
 };
 
 /** Fetches a single audio file's bytes from its binary pack if present; otherwise returns null. */
@@ -742,6 +880,15 @@ export const resetPackCaches = (): void => {
   shutdownListeners.clear();
   broughtBackHeard.clear();
   audioPackServedKeys.clear();
+  // B12760 (trial): the body of a list still on its way is let go of with what was cleared, as a pack is (below).
+  for (const t of [...listTransfers]) {
+    listTransfers.delete(t);
+    t.stop();
+  }
+  listsLookedAt = null;
+  listStoodStill = false;
+  listLastAsked = "";
+  listAsksMade.clear();
   // B12633 (the tester's finding): a pack still on its way belongs to what was cleared: let go of, not left open.
   // Its answer is dropped as before (the generation moved on), and nothing is asked again for it.
   for (const t of audioTransfers) {

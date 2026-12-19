@@ -145,7 +145,7 @@ interface Hand extends HandPose {
   /** The stroke's speed as last read for this hand's waiting place, m/s (null: not read yet): the stroke's length when a turn of its line is looked for. */
   sendAbout: number | null;
   /** The thing this hand has asked back by the table's slide and waits for at its waiting place (the lead's B1366, 3), and the height it lay at. */
-  calls: { id: string; y: number } | null;
+  calls: { id: string; y: number; reach: number } | null;
   /** How far a thing let go at each of STROKE.speeds goes on, metres: read once for the thing in the hand. */
   ways: { id: string; y: number; u: Vec3; at?: Vec3; ds: number[] } | null;
   /** Ticks the wrist has stood still at the bound with a thing whose way is home. */
@@ -2457,7 +2457,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // place, the grasp brought back onto the bound on its own line from the shoulder, and closes there; the hands'
     // system gives it the hold from that far and the thing comes into the grip in the stroke's ticks (reach.ts,
     // STROKE_BACK). No tick of it is past the bound.
-    if (back) pose = { ...pose, p: tidy3(onArm(side, pose.p, BOUND_FULL_M - BACK_INSIDE_M)) };
+    if (back) pose = { ...pose, p: tidy3(onArm(side, pose.p, backReach(world, shape) - BACK_INSIDE_M)) };
     // THE SLIDE PLAYED BACKWARD (the lead's B1366, 3): where the table has the call the hand goes to that waiting
     // place open, names the thing there for CALL_TICKS, and the hands' system asks the table to slide it to the
     // place under the grip. The hand closes on nothing: callBack, below, sends it for the thing where the slide
@@ -2467,7 +2467,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       h.turn = 0;
       h.upWaiting = false;
       h.mode = "reach";
-      h.calls = { id: shape.id, y: shape.p[1] };
+      h.calls = { id: shape.id, y: shape.p[1], reach: backReach(world, shape) };
       const wait = { ...pose, pinch: 0, curl: CURLS.open };
       play(h, [{ to: wait, ticks: reachTicks(h.p, wait.p), lift: 0.03 }, { to: wait, ticks: CALL_TICKS, holds: shape.id }, { ticks: 1, holds: null }]);
       return;
@@ -3335,6 +3335,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       { bare: true, to: ready, ticks: ticks(0.28), then: "free" },
     ]);
   };
+  /**
+   * The reach a thing that comes back is waited for and taken at. His ring while the keys are on offer: the reach it
+   * is carried on (B12602; the bound on, the same number). Anything else, and the ring in every other stage: the
+   * bound's, as before (B12671). Read once when the hand is sent; the call keeps it (calls.reach).
+   */
+  const backReach = (world: Readonly<World>, shape: ThingShape): number =>
+    shape.kind === "keys" && world.game.view?.stage === "keys_offer" ? strokeReach() : BOUND_FULL_M;
   /** A thing of his own that lies at rest on the table and comes back by the stroke in reverse when it lies past the reach (the lead's B1347, 1). */
   const comesBack = (world: Readonly<World>, shape: ThingShape): boolean =>
     shape.where === "table" && STROKE_BACK.kinds.includes(shape.kind) && port.playersLying?.(world, shape.id) === true;
@@ -4972,7 +4979,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       /** Whether the table's slide, asked now for this hand, would bring the thing to lie within this hand's reach. */
       const slidesIn = (x: HandSide, of: ThingShape): boolean => {
         if (!port.slideBackAhead) return true;
-        const wait = { ...graspPose(x, c, of), p: tidy3(onArm(x, graspPose(x, c, of).p, BOUND_FULL_M - BACK_INSIDE_M)) };
+        const wait = { ...graspPose(x, c, of), p: tidy3(onArm(x, graspPose(x, c, of).p, backReach(world, of) - BACK_INSIDE_M)) };
         // (a thing that lies in the waiting hand's own catch is given to it by the hands' system with no slide
         // asked: system.ts, T.grabReachM from the grip's point, the palm's for a thing the whole hand takes)
         const whole = gripFor(x, of).name === "fist";
@@ -4982,7 +4989,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         const under = add(wait.p, rot(wait.q, carriedAt(gripFor(x, of))));
         const ahead = port.slideBackAhead(world, of.id, [under[0], under[2]]);
         if (!ahead) return false;
-        return from(x, { ...of, p: [ahead.ends[0], of.p[1], ahead.ends[1]], where: "table" }) <= BOUND_FULL_M;
+        return from(x, { ...of, p: [ahead.ends[0], of.p[1], ahead.ends[1]], where: "table" }) <= backReach(world, of);
       };
       /** A hand that could take a thing now: nothing in it, on no line, not showing the watch, no throw just made. */
       const atEase = (x: HandSide) => !s.watchUp && s[x].holds === null && s[x].mode === "free" && s[x].line.length === 0 && s[x].follow === 0;
@@ -5029,6 +5036,24 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       // and made on the thing where it lies on the first tick the slide is over, the pointer still or not. A hold
       // named on that tick or after goes as it always did.
       else if (slideEnds(world, shape.id) > 0 && atEase(by) && holdNamedOn(world, by, shape) < slideEnds(world, shape.id)) s.slidePress = shape.id;
+      // THE RING IS TAKEN ON THE ARM IT IS CARRIED ON (B12524). Held, it is kept within strokeReach() of the shoulder
+      // (below, onArm). A hand whose grasp of it lies past that is not sent: it stays on its arm, toward the pointer.
+      // (MEASURED before this: the right hand sent across to the ring at his left, the left at his watch, closed
+      // 0.8757 m from its shoulder and was put back on its arm in one tick, 10.2 m/s.)
+      // HIS RING SHOWN OVER THE LINE IS HIS TO TAKE BACK (B12602): while the keys are on offer, the ring lying at
+      // rest and not staked comes to that hand by the stroke in reverse (B1347, 1; B1366, 3), as it does with the
+      // bound on: the hand waits inside the reach it carries the ring on and the ring comes to it. No new rule and
+      // no longer window: the move reader alone decides what a stake is.
+      else if (HOVER.onArm && !BOUND.on && shape.kind === "keys" && from(by, shape) > strokeReach()) {
+        if (world.game.view?.stage === "keys_offer" && comesBack(world, shape) &&
+            (from(other(by), shape) > strokeReach() || (!atEase(other(by)) && slidesIn(by, shape)))) {
+          if (by !== side && s.lent === null) s.lent = side;
+          else if (by === s.lent) s.lent = null;
+          s.active = by;
+          grab(world, by, shape, true);
+        }
+        // otherwise not sent
+      }
       // past the bound the hand is not sent (B1275, 1; B1286, 2): it stays on its arm, toward the pointer
       else if (!HOVER.onArm || pressReachesAsNow(port, world, shape, by) || from(by, shape) <= (BOUND.on ? BOUND_FULL_M : ARM_FULL_M)) {
         if (by !== side && s.lent === null) s.lent = side;
@@ -5470,14 +5495,25 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const sentOver = sentLaid ? add(world.hands[side].wrist.p, rot(world.hands[side].wrist.q, sentLaid)) : null;
     const sent = sentAs && sentOver ? { ...sentAs, p: [sentOver[0], sentAs.p[1], sentOver[2]] as Vec3 } : sentAs;
     const carryingKeys = sent?.kind === "keys";
+    // (the lift below has raised the place asked on this tick: the step that comes of it is kept to one wrist step)
+    let keysLifted = false;
     if (carryingKeys && h.sendTo === null) {
       // Let him show the keys across the line and still take them back.
       // As he runs out of reach, lift the wrist toward shoulder height
       // instead of stretching the arm. Wind up only on button-up.
+      // The lift is what the place across the felt asks: at that height the
+      // same arm comes over the place. Past its whole reach across, the wrist
+      // is at shoulder height and the arm's length stops it short.
       const S = shoulderNow(side, c);
-      const extra = Math.max(0, dist(goal, S) - strokeReach());
-      const lift = Math.min(Math.max(0, S[1] - goal[1]), extra);
-      goal = onArm(side, add(goal, [0, lift, 0]), strokeReach());
+      const R = strokeReach();
+      const under = S[1] - goal[1];
+      if (under > 0 && dist(goal, S) > R - 5e-7) {
+        const flat = Math.hypot(goal[0] - S[0], goal[2] - S[2]);
+        const room = Math.sqrt(Math.max(0, (R - 2e-6) * (R - 2e-6) - flat * flat));
+        keysLifted = under - room > 0;
+        goal = add(goal, [0, Math.max(0, under - room), 0]);
+      }
+      goal = onArm(side, goal, R);
     }
     if (sent && (h.sendTo !== null || (!carryingKeys && dist(to.p, shoulderNow(side, c)) > strokeReach() - 5e-7))) {
       const a = h.sendTo ?? stationaryCash(h, sent) ?? aim();
@@ -5750,6 +5786,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       }
     }
     if (carryingKeys) next = onArm(side, next, strokeReach());
+    // The lifted ring's step is no longer than the wrist's own (B12696; MEASURED before this: 2.406 m/s on the tick
+    // the right hand closed on the ring with the pointer already across the felt, the bound off). Both ends are on
+    // the arm the ring is carried on, so every place between them is.
+    if (keysLifted && dist(next, h.p) > top && dist(h.p, shoulderNow(side, c)) <= strokeReach() + 1e-9) next = add(h.p, scale(sub(next, h.p), top / dist(next, h.p)));
     h.p = tidy3(next);
     // (an aimed thing is turned for the place the wrist is put at on this tick, not for the place asked: aimedTurnAt)
     if (!past || past.turn > 0) {
@@ -5827,15 +5867,16 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     }
     const shape = port.shape(world, h.calls.id);
     const y = h.calls.y;
+    const reach = h.calls.reach;
     h.calls = null;
     h.holds = null; // (the closing names it again)
     if (!shape) return;
     const lies: ThingShape = { ...shape, p: [slide.ends[0], y, slide.ends[1]], where: "table" };
     const comesIn = slide.until - s.tick + 2;
-    if (dist(graspPose(side, c, lies).p, shoulderNow(side, c)) <= BOUND_FULL_M) grab(world, side, lies, false, comesIn);
+    if (dist(graspPose(side, c, lies).p, shoulderNow(side, c)) <= reach) grab(world, side, lies, false, comesIn);
     else {
       const wait = { ...graspPose(side, c, lies), pinch: 0, curl: CURLS.open };
-      wait.p = tidy3(onArm(side, wait.p, BOUND_FULL_M - BACK_INSIDE_M));
+      wait.p = tidy3(onArm(side, wait.p, reach - BACK_INSIDE_M));
       h.mode = "reach";
       play(h, [{ to: wait, ticks: Math.max(reachTicks(h.p, wait.p), comesIn) }]);
     }

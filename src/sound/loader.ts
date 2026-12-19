@@ -544,7 +544,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     // set answered). That wait is by a timer: nothing else comes to these files again, and the start waits for
     // them. What is not a failed ask is never asked again and never waited for: null (404, 410, the site's own
     // page), a list that cannot be read, a decoder's no.
-    const askAtOnce = async (url: string, asks: number): Promise<{ bytes: ArrayBuffer | null; failed: boolean }> => {
+    const askAtOnce = async (url: string, asks: number): Promise<{ bytes: ArrayBuffer | null; failed: boolean; over?: boolean }> => {
       for (let ask = 1; ; ask++) {
         stillLive();
         try {
@@ -553,6 +553,10 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
           // The site's own no that is not a 404 (a 403, say: siteFetch marks it) is not asked again: the start
           // takes it as it always did, as a file that is not on the site.
           if ((e as { siteSaysNo?: unknown } | null)?.siteSaysNo === true) return { bytes: null, failed: false };
+          // B12840 (trial): a failed ask that asking again cannot mend in this start (the list of the packs it
+          // needs stood still at its own asks, each let go of after its seconds: src/sound/index.ts marks it). It
+          // is a failed ask, and it is the last one: not asked again at once, and not waited for.
+          if ((e as { listsOver?: unknown } | null)?.listsOver === true) return { bytes: null, failed: true, over: true };
           if (ask >= asks) return { bytes: null, failed: true };
         }
       }
@@ -583,10 +587,13 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     const probes: SoundStart["probes"] = [];
     let picked: SetName | null = null;
     const pickedSet = (): SetName | null => picked;
+    /** B12840 (trial): the sets whose probe's failed ask is its last one (askAtOnce, `over`). */
+    const overProbes = new Set<SetName>();
     /** One set's probe, asked `asks` times at once. True: every ask failed (nothing is said of the set yet). */
     const tryProbe = async (name: SetName, url: string, asks: number): Promise<boolean> => {
       const probe = await askAtOnce(url, asks);
       stillLive();
+      if (probe.over) overProbes.add(name);
       if (probe.failed) return true;
       if (!probe.bytes) {
         probes.push({ set: name, url, result: "not on the site" });
@@ -611,9 +618,9 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     }
     // No set answered and a probe's asks failed: the last ask of each such probe, after the wait. A set that
     // answered is taken as it is, with no wait (a probe that fell back to a working second set is a start).
-    if (!pickedSet() && failedProbes.length) await waitForLastAsk();
+    if (!pickedSet() && failedProbes.some((p) => !overProbes.has(p.name))) await waitForLastAsk();
     for (const { name, url } of failedProbes) {
-      if (pickedSet() || (await tryProbe(name, url, 1))) probes.push({ set: name, url, result: "failed to load" });
+      if (pickedSet() || overProbes.has(name) || (await tryProbe(name, url, 1))) probes.push({ set: name, url, result: "failed to load" });
     }
     probes.sort((a, b) => SET_NAMES.indexOf(a.set) - SET_NAMES.indexOf(b.set));
     // Do not publish a successful start (or a codec error) for a discarded page.

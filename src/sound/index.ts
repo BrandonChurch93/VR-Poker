@@ -20,7 +20,7 @@
 //   4. `?stats=1` and the text of `?mode=probe` show sound.statsLine().
 import format from "../../audio/FORMAT.json";
 import { clockNumbers, config as theConfig } from "../core/config";
-import { canFetchLooseAudio, fetchPackedAudio, hasPackedOpening, hasSeparateAudioPack, onPageBroughtBack, packsGeneration, pageShutDown, watchAudioPackStalls, watchPageShutdown } from "../core/packs";
+import { canFetchLooseAudio, fetchPackedAudio, getWatchedAudioTransfers, getWatchedListTransfers, hasPackedOpening, hasSeparateAudioPack, onPageBroughtBack, packListStills, packListStoodStill, packsGeneration, pageShutDown, probeStandsForNoPacks, watchAudioPackStalls, watchListStalls, watchPageShutdown } from "../core/packs";
 import type { FrameInfo, System, World } from "../core/world";
 import type { AudioLike } from "./audio-types";
 import { createLoader, MANIFEST_URL, PackedAudioUnavailable, statsLine as lineOf, type Loader, type LoaderDeps, type SoundStart } from "./loader";
@@ -116,6 +116,28 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
    */
   const mustFail = (s: SoundStart | null = start): boolean => !s || s.state === "cannot-decode" || (s.state === "nothing-shipped" && shipped);
 
+  // B12735, B12747 (trial): the site's own files, with every ask of the sound's counted by the browser's frames
+  // while it waits (`countStallsWhileAsked`), and the start's lists waited for no longer than a pack is (`waitedPacked`,
+  // `watchedListFetch`).
+  const counted = countStallsWhileAsked(() => (deps.now ? deps.now() : performance.now() / 1000));
+  // B12801 (trial): on a site whose sound is in packs only, the loose probe does not stand in for a list of what is
+  // in the packs that is not in hand (src/core/packs.ts, probeStandsForNoPacks): the probe's ask is then a failed
+  // ask, and the start that has no other probe is the failed start, with its "Retry". Never a night with no file.
+  const looseAllowed = async (url: string): Promise<boolean> => (await canFetchLooseAudio(url)) && !(await probeStandsForNoPacks(url));
+  // B12840 (trial): where that list is not in hand because its last ask was let go of for standing still, the
+  // list's own asks are spent and each cost the trial's seconds: the probe's ask says so (listsOver), and the
+  // start does not ask the probe again (src/sound/loader.ts). A list that was refused or is not there is not this.
+  // B12851 (trial): only a list let go of DURING this start counts (`stillsAtStart`, taken when the start begins):
+  // what stood still before it, for another start on this page, ends nothing here. The answer is the real number
+  // of asks made of that list, for the private error alone; 0 where the start asks as before.
+  let stillsAtStart = packListStills();
+  const listsOver = async (url: string): Promise<number> => {
+    const asks = packListStills() > stillsAtStart ? packListStoodStill() : 0;
+    return asks > 0 && (await probeStandsForNoPacks(url)) ? asks : 0;
+  };
+  const siteAsk = siteFetch({ packed: waitedPacked, looseAllowed, listsOver, fetch: watchedListFetch });
+  const siteBytes = (url: string): Promise<ArrayBuffer | null> => counted(siteAsk(url));
+
   const prepare = (prepareOptions?: { deferLoad?: boolean }): Promise<SoundStart> => {
     if (preparing) return preparing;
     preparing = (async () => {
@@ -136,10 +158,11 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
       // when the pack caches are cleared after it began: from then on it makes no request. A request the browser
       // interrupts while the page lives is not this: it is a failed ask, asked again.
       const born = packsGeneration();
+      stillsAtStart = packListStills();
       watchPageShutdown();
       loader = createLoader(
         {
-          fetchBytes: deps.fetchBytes ?? browserFetch,
+          fetchBytes: deps.fetchBytes ?? siteBytes,
           decode: deps.decode ?? ((bytes) => context.decodeAudioData(bytes)),
           log: deps.log,
           now: deps.now,
@@ -158,14 +181,10 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
       // asks once over. The pageshow asks nothing and starts nothing (src/sound/loader.ts, broughtBack).
       const mine = loader;
       onPageBroughtBack(() => mine.broughtBack());
-      // B12689 (trial, over S1): until the start has answered the page draws no frame, so nothing counts the
-      // seconds of a sound pack that stands still (the probe's pack). Until then the browser's own frames do.
-      const stopCounting = deps.fetchBytes ? () => {} : countStallsUntilStarted(() => (deps.now ? deps.now() : performance.now() / 1000), born);
-      try {
-        start = await loader.start();
-      } finally {
-        stopCounting();
-      }
+      // B12689, B12735 (trial, over S1): the page does not always draw (before the start has answered; before "Sit
+      // down", where one still frame is drawn and no more). The sound's own asks of a pack are counted by the
+      // browser's frames meanwhile (`siteBytes`, `countStallsWhileAsked`).
+      start = await loader.start();
       if (start.state === "ready") {
         // The check at load (M39): a row through a band with a loudness and no lufsAfterBand stops the
         // start here, with the error that names it, and not a night in the middle.
@@ -290,6 +309,9 @@ export type Sound = ReturnType<typeof createSound>;
 export interface SiteIo {
   packed(url: string): Promise<ArrayBuffer | null>;
   looseAllowed(url: string): Promise<boolean>;
+  /** B12840, B12851 (trial). Not allowed, and asking again cannot mend it in this start: the list it needs stood
+   * still. The number of asks made of that list; 0 when it is not so. */
+  listsOver?(url: string): Promise<number>;
   fetch(url: string): Promise<{ ok: boolean; status: number; headers: { get(name: string): string | null }; arrayBuffer(): Promise<ArrayBuffer> }>;
 }
 /**
@@ -313,7 +335,12 @@ export const siteFetch =
     if (packed) return packed;
     const allowed = await io.looseAllowed(url);
     if (gone()) return null;
-    if (!allowed) throw new PackedAudioUnavailable("no pack gave it: a pack or the list of packs did not come, or the file is in no pack");
+    if (!allowed) {
+      const listAsks = (await io.listsOver?.(url)) ?? 0;
+      if (gone()) return null;
+      // The number is on this error alone (it is caught by the start and shown nowhere): no word of the page changes.
+      throw Object.assign(new PackedAudioUnavailable("no pack gave it: a pack or the list of packs did not come, or the file is in no pack"), listAsks > 0 ? { listsOver: true, listAsks } : {});
+    }
     const answer = await io.fetch(url);
     if (answer.status === 404 || answer.status === 410) return null;
     // B11455: an answer under 500 that is not ok is the site's own word (it is not asked again at the start); a
@@ -324,29 +351,145 @@ export const siteFetch =
     return answer.arrayBuffer();
   };
 /**
- * B12689 (trial). Looks at the sound packs on their way once for every frame the BROWSER gives (requestAnimationFrame),
- * from now until the returned function is called. A page that is hidden gets no frame, so its time is not counted;
- * a long pause counts one small step (watchAudioPackStalls). It ends by itself when the page shuts down for good or
- * the packs were cleared, and where the browser gives no frames nothing is counted (as before). It asks nothing and
- * decides nothing of the game: a pack it stops is a failed ask, asked again by the rules already there.
+ * B12689, B12735 (trial). Looks at the sound packs on their way once for every frame the BROWSER gives
+ * (requestAnimationFrame), for as long as an ask of a file made by the sound has not answered: before the start has
+ * answered, before "Sit down", and in the night as well (there the sound's own draw looks too: the seconds are the
+ * clock's, so two looks in one frame count no more than one). A page that is hidden gets no frame, so its time is
+ * not counted; a long pause counts one small step (watchAudioPackStalls). It asks the browser for no frame when the
+ * sound waits for no file, after the page shut down for good, or for asks made before the packs were cleared; and
+ * where the browser gives no frames nothing is counted (as before). It asks nothing and decides nothing of the
+ * game: a pack it stops is a failed ask, asked again by the rules already there.
  */
-const countStallsUntilStarted = (now: () => number, born: number): (() => void) => {
+const countStallsWhileAsked = (now: () => number): (<T>(ask: Promise<T>) => Promise<T>) => {
   const g = globalThis as { requestAnimationFrame?: (f: () => void) => number; cancelAnimationFrame?: (id: number) => void };
-  if (typeof g.requestAnimationFrame !== "function") return () => {};
-  let over = false;
+  let born = packsGeneration();
+  let asked = 0;
   let id: number | null = null;
   const frame = () => {
     id = null;
-    if (over || pageShutDown() || packsGeneration() !== born) return;
+    if (asked <= 0 || pageShutDown()) return;
+    // The packs were cleared: what was asked before is let go (the list of sounds' request with it), and counted no more.
+    if (packsGeneration() !== born) return watchListWaits(now());
     watchAudioPackStalls(now());
+    // B12760 (trial): the body of a list of the packs that stands still is let go of there, by the same frames.
+    watchListStalls(now());
+    watchListWaits(now());
     id = g.requestAnimationFrame!(frame);
   };
-  id = g.requestAnimationFrame(frame);
-  return () => {
-    over = true;
-    if (id !== null && typeof g.cancelAnimationFrame === "function") g.cancelAnimationFrame(id);
-    id = null;
+  return (ask) => {
+    if (typeof g.requestAnimationFrame !== "function") return ask;
+    const mine = packsGeneration();
+    if (mine !== born) {
+      born = mine;
+      asked = 0;
+    }
+    asked++;
+    if (id === null) {
+      listsLookedAt = null;
+      id = g.requestAnimationFrame(frame);
+    }
+    const over = () => {
+      if (mine !== born || --asked > 0 || id === null) return;
+      if (typeof g.cancelAnimationFrame === "function") g.cancelAnimationFrame(id);
+      id = null;
+    };
+    ask.then(over, over);
+    return ask;
   };
+};
+
+/**
+ * B12714, B12747 (trial). The three lists the sound reads before any sound pack (the list of sounds, the list of
+ * packs, the list of what is in the packs) are waited for HERE, at the sound's own asks, and nowhere else: what
+ * src/core/packs.ts watches is not widened (sound packs only). Counted by the same frames as the packs
+ * (`countStallsWhileAsked`: a hidden page counts nothing, a long pause counts one small step).
+ *   - The list of sounds is the sound's own request: it is stopped when it has brought no byte for
+ *     LIST_STALL_SECONDS, never while it moves. A stopped ask is a failed ask.
+ *   - The two lists of the packs are asked inside src/core/packs.ts, which gives them no way to be stopped and
+ *     shows no byte of them. So only the WAIT is ended here, after LIST_STALL_SECONDS in which the ask waited and
+ *     nothing was on its way (no sound pack, and no body of a list: B12760): the ask is taken as failed; the request itself stays with the browser, and an
+ *     answer that comes late is taken by the next ask.
+ * A failed ask goes the way it always went (src/sound/loader.ts: asked LOAD_ASKS times, then the failed start, or
+ * the file given up). The two numbers repeat S1's (src/core/packs.ts); they are the trial's, not the buyer's.
+ */
+const LIST_STALL_SECONDS = 30;
+const LIST_STEP_SECONDS = 0.25;
+interface ListWait { born: number; still: number; moved: boolean; counted(): boolean; stop(): void; drop?(): void }
+const listWaits = new Set<ListWait>();
+let listsLookedAt: number | null = null;
+const watchListWaits = (now: number): void => {
+  const step = listsLookedAt === null ? 0 : Math.min(Math.max(now - listsLookedAt, 0), LIST_STEP_SECONDS);
+  listsLookedAt = now;
+  for (const w of [...listWaits]) {
+    // Of asks made before the packs were cleared: let go with them, not counted.
+    if (w.born !== packsGeneration()) {
+      listWaits.delete(w);
+      w.drop?.();
+      continue;
+    }
+    if (w.moved || !w.counted()) {
+      w.moved = false;
+      w.still = 0;
+      continue;
+    }
+    w.still += step;
+    if (w.still < LIST_STALL_SECONDS) continue;
+    listWaits.delete(w);
+    w.stop();
+  }
+};
+/** For tests: the sound's asks of a list that are being counted now. */
+export const getListWaits = (): number => listWaits.size;
+const framesGiven = (): boolean => typeof (globalThis as { requestAnimationFrame?: unknown }).requestAnimationFrame === "function";
+
+const waitedPacked = (url: string): Promise<ArrayBuffer | null> => {
+  const asked = fetchPackedAudio(url);
+  if (!framesGiven()) return asked;
+  return new Promise<ArrayBuffer | null>((give, refuse) => {
+    const w: ListWait = {
+      born: packsGeneration(), still: 0, moved: true, counted: () => getWatchedAudioTransfers() === 0 && getWatchedListTransfers() === 0,
+      stop: () => refuse(new Error("the list of packs, or the list of what is in them, stood still: the ask is taken as failed")),
+    };
+    listWaits.add(w);
+    void asked.then(give, refuse).finally(() => listWaits.delete(w));
+  });
+};
+
+const watchedListFetch = async (url: string): Promise<Response> => {
+  // B12862 (trial): a probe file asked for as a file of its own is waited for as the list of sounds is. It is asked
+  // only by the start, before "Sit down"; with no watch, one that stood still kept the start waiting with no end.
+  if (!framesGiven() || !/(^|\/)audio\/(manifest\.json|[^/]+\/decode-test\.[^/]+)$/.test(url) || typeof AbortController !== "function" || typeof TransformStream !== "function") return fetch(url);
+  const stop = new AbortController();
+  const abort = () => {
+    try {
+      stop.abort();
+    } catch {
+      /* already over */
+    }
+  };
+  const w: ListWait = { born: packsGeneration(), still: 0, moved: true, counted: () => true, stop: abort, drop: abort };
+  listWaits.add(w);
+  try {
+    const res = await fetch(url, { signal: stop.signal });
+    w.moved = true;
+    if (!res.ok || !res.body) {
+      listWaits.delete(w);
+      return res;
+    }
+    const body = res.body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({
+      transform: (piece, to) => {
+        w.moved = true;
+        to.enqueue(piece);
+      },
+      flush: () => {
+        listWaits.delete(w);
+      },
+    }));
+    return new Response(body, { status: res.status, statusText: res.statusText, headers: res.headers });
+  } catch (e) {
+    listWaits.delete(w);
+    throw e;
+  }
 };
 
 const browserFetch = siteFetch({ packed: fetchPackedAudio, looseAllowed: canFetchLooseAudio, fetch: (url) => fetch(url) });

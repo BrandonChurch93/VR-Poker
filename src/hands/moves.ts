@@ -206,6 +206,8 @@ export const movesSystem = (port: TablePort): System => {
     // ---- the car keys past the line ----
     {
       const busy = port.playerThingsBusy(world, "keys");
+      // What is asleep is not the same as what is still across the line.
+      const overLine = port.keysOverLine?.(world) ?? past.keys;
       // B8966: a drop before Sal asks must not answer him, even if the animation,
       // flight or commit wait ends during the offer. Follow the actual grip across
       // the opening tick. For a mouse the choice is made at button-up, not when
@@ -215,22 +217,27 @@ export const movesSystem = (port: TablePort): System => {
         return id !== null && !("releasing" in inputs.hands[side]) && port.shape(world, id)?.kind === "keys";
       });
       if (held) r.keysGesture = held;
-      else if (stage !== "keys_offer" || (!busy && !past.keys)) r.keysGesture = undefined;
-      else if (r.keysGesture && r.keysGesture !== "released") {
-        r.keysGesture = inputs.hands[r.keysGesture].tracked ? "released" : undefined;
+      else if (!busy && !overLine) r.keysGesture = undefined;
+      else if (r.keysGesture === "released" && stage !== "keys_offer") {
+        // The offer ended during the flight or the settle window. This is not
+        // another drop outside the offer, even if the same ring is nudged awake.
+        r.keysGesture = r.toldKeys ? undefined : "expired";
+      } else if (r.keysGesture === "left" || r.keysGesture === "right") {
+        r.keysGesture = stage === "keys_offer" && inputs.hands[r.keysGesture].tracked ? "released" : undefined;
       }
       // A stake that was told is forgotten when the keys are back on his side or in a hand, not when they
       // are only nudged awake where they lie (MEASURED Dec 2, 2026, seed 5: the keys won at tick 50722 lay in
       // the middle, a man's ante woke them at 51170 and the stake was told again at 51247 and refused).
-      if (!(port.keysOverLine ? port.keysOverLine(world) : past.keys)) r.toldKeys = false;
+      if (!overLine) r.toldKeys = false;
       // The keys are already staked in the game (a script named the stake, and the table laid them past the
       // line for it): what lies there is that stake, not a new move, and it is not told a second time
       // (MEASURED Dec 2, 2026, seed 3: named at tick 93060, told again at 93175 and refused by the game).
       else if (world.game.view?.keysHand === true && stage !== "keys_offer") r.toldKeys = true;
       if (past.keys !== r.seenKeys || busy || r.keysSince < 0) r.keysSince = tick;
       r.seenKeys = past.keys;
-      // Outside an offer still let the game refuse a misplaced set and send it home.
-      if (past.keys && !r.toldKeys && !world.game.view?.nightOver && (stage !== "keys_offer" || r.keysGesture === "released")) {
+      // A fresh misplaced set still goes to the game for refusal and a free return.
+      const readable = stage === "keys_offer" ? r.keysGesture === "released" : r.keysGesture !== "expired";
+      if (past.keys && readable && !r.toldKeys && !world.game.view?.nightOver) {
         if (!busy && tick - r.keysSince >= commitTicks) {
           out.push({ do: "stake_keys" });
           r.toldKeys = true;
