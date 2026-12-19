@@ -1385,3 +1385,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 10:51 PM MT Dec 18, B12235: MEASURED the lead's B12235-aim.patch (sha256 e0efd8c99) fails 9 of 14 hunks on my scratch tree A1 (older than b0b1a944b, no reserved-aim support); not ported by hand. STATED mail 2481 sent.
 - MEASURED controls on B12196 + push exemption + my take rule, group 2: Tests 31 passed (31). Group 1 and push files running.
 - Queued: 3-row mouse pile press test v3 (no look, no named thing, no move) on 3 trees; probes of a closing on a card in flight and on a held card. UNKNOWN until read. Nothing pushed but notes.
+
+- 11:05 PM MT Dec 18, B12236: the lead's B12236-deck-work.tgz (sha256 71f66a9a0aec, 634 src files) unpacked as src of a new scratch folder pb1 (src tree id 11cf2c6be22f); nothing in it changed. Stop now 12:18 AM MT.
+- MEASURED on pb1: 17 mouse points within 30 mm of the deck top at his draw: look flag on 0, new thing named 0, in a hand 0, told 0, pile moved 0 mm, wrist 0.2 mm. Dealt-card positive test: Tests 1 passed (1).
+- MEASURED: my compact test v3 discards row was red by my row's fault (it pressed before a discard lay); v4 queued. My push controls on A1: group 1 hit my 560 s guard, group 2 stopped by me for B12236: NOT MEASURED.
