@@ -1472,3 +1472,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 4:48 AM heartbeat (B12371): MEASURED packet 3 laid over a36e398b in scratch = 20cd8435 content (11 blobs equal): film+rough shaders exit 0, standalone and player Hostcheck PASS 14/14, player 123 files 143,306,760 bytes.
 - MEASURED fourth visit (audio-1 lost, alternate probe copies lost twice): 24 line starts, 0 marked notLoaded, 10 certain / 13 possible voice source starts; control visit queued; STATED not yet called a regression.
 - MEASURED units NOT RUN (my 600 s process guard, exit 124). Tip 475329f3 (bundle d9898307) held, job q1 queued. Nothing called MET; real headset UNKNOWN.
+
+- 5:09 AM MEASURED (scratch tree B, clean checkout of 475329f3, job q1): film shader exit 0 (216/108, 0 errors), rough exit 0 (142/71); standalone Hostcheck PASS 14/14 3915 files 284,930,509 bytes; player 123 files 143,307,784 bytes list hash 976b2e49cdf3b4c8, Hostcheck PASS 14/14. Units NOT RUN on it.
+- 5:09 AM MEASURED: bundles B12372 (8025f176), B12369 (e8858f59), B12365 (33214d4f, sha256 51a79e8b...) verified and unbundled into the scratch store only; references/approved tree 4af43bbcbcbb in each. STATED: 33214d4f queued as the next clean checkout (r1 shaders/standalone/player, r2 named unit files); a live (not stepped) 3-visit probe on the 475329f3 player is running.
+- 5:09 AM STATED: stepped probes do not measure audible onset; a real headset is UNKNOWN; an emulator is not a headset; nothing is called MET. Nothing pushed but this notes line.
