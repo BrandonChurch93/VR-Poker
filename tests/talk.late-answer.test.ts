@@ -21,7 +21,7 @@ const P1 = "packs/audio-0.bin";
 const P2 = "packs/audio-8.bin";
 const NAMES: Record<string, string> = { [LIST]: "sounds", [MAN]: "packs", [IDX]: "index", [P1]: "first pack", [P2]: "second pack", "audio/opus/decode-test.ogg": "loose probe", "audio/mp3/decode-test.mp3": "loose probe 2" };
 const text = (o: unknown) => new TextEncoder().encode(typeof o === "string" ? o : JSON.stringify(o));
-const BYTES: Record<string, Uint8Array> = { [P1]: new Uint8Array(fakeFile("opus", 0.25)), [P2]: new Uint8Array(fakeFile("mp3", 0.25)) };
+const BYTES: Record<string, Uint8Array<ArrayBuffer>> = { [P1]: new Uint8Array(fakeFile("opus", 0.25)), [P2]: new Uint8Array(fakeFile("mp3", 0.25)) };
 BYTES[LIST] = text(readFileSync("public/audio/manifest.json", "utf8"));
 BYTES[MAN] = text({ v: 1, compact: true, faces: "packs/face.json", facesLater: "packs/later.json", audioPacks: [P1, P2], audioIndex: IDX, sizes: {} });
 BYTES[IDX] = text({ v: 1, packs: [P1, P2], firstLoadPacks: 1, entries: { "audio/opus/decode-test.ogg": [0, 0, BYTES[P1].length], "audio/mp3/decode-test.mp3": [1, 0, BYTES[P2].length] } });

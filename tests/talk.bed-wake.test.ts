@@ -52,7 +52,7 @@ const host = async (how: Partial<Record<string, How[]>>, o: { spoil?: string[] }
     (parts[pack] ??= []).push(body);
     sizes[pack] = (sizes[pack] ?? 0) + body.length;
   }
-  const BYTES: Record<string, Uint8Array> = { "audio/manifest.json": new TextEncoder().encode(site.files["audio/manifest.json"] as string) };
+  const BYTES: Record<string, Uint8Array<ArrayBuffer>> = { "audio/manifest.json": new TextEncoder().encode(site.files["audio/manifest.json"] as string) };
   for (const pack of packs) { const all = new Uint8Array(sizes[pack]); let at = 0; for (const p of parts[pack]) { all.set(p, at); at += p.length; } BYTES[pack] = all; }
   BYTES[MAN] = text({ v: 1, compact: true, faces: "packs/face.json", facesLater: "packs/later.json", audioPacks: packs, audioIndex: IDX, sizes: {} });
   BYTES[IDX] = text({ v: 1, packs, firstLoadPacks: 4, entries });
@@ -234,7 +234,7 @@ describe("B12949, part 2: the loader alone", () => {
     expect(loader.fileState("bed.room_tone")).toBe("failed");
     const asks = () => asked.filter((u) => u === X).length;
     expect(asks()).toBe(LOAD_ASKS);
-    return { loader, asks, spend, said, land: async (url: string) => { land[url](); await settle(); } };
+    return { loader, asks, spend, said, land: async (url: keyof typeof land) => { land[url](); await settle(); } };
   };
   /** One pack for each set: two files of a set are together, a file and its copy in the other set are apart. */
   const onePackASet = (a: string, b: string) => setOf(a) !== setOf(b);
