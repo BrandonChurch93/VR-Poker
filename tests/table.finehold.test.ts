@@ -24,32 +24,39 @@ import { tablePort } from "../src/hands/table-port";
 import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
 import { FINE, FINE_PIVOTS, TAKE_ACTION, fineOn, fineRoom, fineStepAt } from "../src/scenes/sal/built/fine";
 import { frameOf } from "../src/scenes/sal/puppet/pose";
+import { CASH_IN_STEPS_AFTER_CUT } from "../src/scenes/sal/built/cashreach";
 import { fineSeamOf } from "../src/scenes/sal/built/finerig";
 import { joinFromDisk as joinSalFromDisk } from "../src/scenes/sal/built/testing";
 import { SAL } from "../src/scenes/sal/character";
 import { system as tableSystem } from "../src/scenes/table";
-import { spotOf } from "../src/scenes/table/cards";
+import { cardIdOf, FAN_WAY_TICKS, fanUpOf, handOf, rowCardPose, SAL_TRANSITION_BLEND_STEPS, spotOf } from "../src/scenes/table/cards";
 import { fanAimIn, salHoldNodeAt } from "../src/scenes/table/fanhold";
 import { secondsToTicks } from "../src/shop";
 import { readTheList } from "../src/sound/testing/listread";
 
 /** tests/table.fancarry.test.ts, its bar: a card as drawn from the port's place of it, and his hold from its node. */
 const BAR_M = 0.028;
-// Night 9: the worst of nights 1 to 12 before the mend (48.0 mm, the take cutting "turn to the player").
-const NIGHTS = [1987, 26, 7, 9] as const;
+// As in table.fancarry. Nine increments of 4/3 rounded to six decimals can
+// leave a residual of 0.000003 / 12 on the felt until the next non-body tick.
+const UP_NONE = 1e-6;
 /**
  * The takes read. `wait`: ticks the night runs on past the quiet moment before the slap, so the take is begun on
- * whatever he is doing then; `cut` and `into` are that action and how far into it he was, asserted off his own
- * state before any bar; `eased`: the take's seam is on (an action cut short, `fineSeamOf`). MEASURED before the
- * mend (T21, Dec 18, 2026): night 1987 at 90, 140 and 260 ticks, 14.5 to 47.6 mm.
+ * whatever he is doing then. Record that action independently of the wrist measurement. The two idle starts
+ * must have no seam. On 26 the take falls BETWEEN deals of the draw: the five are still face down when the
+ * take starts. Keep it and add 3 and 6 for uninterrupted fans through another completed call and a turn.
  */
-const CASES: readonly { seed: number; wait: number; cut?: string; into?: number; eased: boolean }[] = [
-  ...NIGHTS.map((seed) => ({ seed, wait: 0, eased: true })),
-  { seed: 1987, wait: 90, cut: "turn to the player", into: 40, eased: true },
-  { seed: 1987, wait: 140, cut: "turn to the player", into: 88, eased: true },
-  // The take begun on the tick his "call" ran out: no seam, the hand planted from its first steps.
-  { seed: 1987, wait: 260, cut: "call", into: 52, eased: false },
-];
+const CASES = [
+  { seed: 1987, wait: 0, cut: "turn to a man", into: 4 },
+  { seed: 26, wait: 0, cut: "idle", into: 32 },
+  { seed: 7, wait: 0, cut: "turn to a man", into: 4 },
+  { seed: 9, wait: 0, cut: "idle", into: 532 },
+  { seed: 3, wait: 0, cut: "call", into: 52 },
+  { seed: 6, wait: 0, cut: "turn to a man", into: 4 },
+  { seed: 1987, wait: 90, cut: "turn to the player", into: 40 },
+  { seed: 1987, wait: 140, cut: "turn to the player", into: 88 },
+  // B12324: no idle step between paying the call and reaching for the fine.
+  { seed: 1987, wait: 260, cut: "call", into: 52 },
+] as const;
 /** Ticks read before the take and after it: his hand as it is carried outside the take, at the same bar. */
 const AROUND = 24;
 const AFTER_SLAP = 900;
@@ -94,7 +101,7 @@ interface Read {
 const fresh = (): Read => ({ ticks: 0, hold: 0, holdAt: -1, cards: 0, card: 0, cardAt: -1, noPort: 0 });
 
 describe("Sal's fan through a real fine, as drawn: the port is where his left hand holds it", () => {
-  it(`1. nights ${NIGHTS.join(", ")} and night 1987 with the slap ${CASES.filter((c) => c.wait > 0).map((c) => c.wait).join(", ")} ticks later, a fist and then a slap on him in the first betting round: on every tick of his take, with five cards in his left hand, the port's node is within 28 mm of sal_hold_L as drawn and every card as drawn within 28 mm of the port's place of it; the same on the ${AROUND} ticks before and after`, async () => {
+  it(`1. every tick of the fine and ${AROUND} ticks either side: the same five cards within 28 mm of the fan or their face-down row, the carrying hand within 28 mm of sal_hold_L`, async () => {
     await readTheList();
     const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
     const root = new THREE.Group();
@@ -122,7 +129,9 @@ describe("Sal's fan through a real fine, as drawn: the port is where his left ha
       let cut: { action: string; into: number } | null = null;
       {
         const n = open(seed, c.wait);
-        while (n.world.tick < n.slapped + AFTER_SLAP && !n.world.game.over) {
+        // Night 26 can queue the fine behind a longer action. Keep the original bound on all other routes.
+        const watch = seed === 26 ? 1200 : AFTER_SLAP;
+        while (n.world.tick < n.slapped + watch && !n.world.game.over) {
           n.step();
           const s = n.world.men.Sal;
           if (s.action !== TAKE_ACTION || !fineOn(s, n.world.tick, PER_STEP)) continue;
@@ -139,10 +148,7 @@ describe("Sal's fan through a real fine, as drawn: the port is where his left ha
       // The circumstance asked for, before any bar: what the take was begun on, off his own state.
       const was = cut as { action: string; into: number } | null;
       console.log(`FINEHOLD night ${seed}, the slap ${c.wait} ticks past quiet: the take ${t.since} to ${t.until} begun on ${was ? `"${was.action}", ${was.into} ticks in` : "nothing"}`);
-      if (c.cut !== undefined) {
-        expect(was?.action, `night ${seed}, ${c.wait} ticks on: the action his take was begun on`).toBe(c.cut);
-        expect(was?.into, `night ${seed}, ${c.wait} ticks on: ticks into that action`).toBe(c.into);
-      }
+      expect(was, `night ${seed}, ${c.wait} ticks on: the action his take was begun on`).toEqual({ action: c.cut, into: c.into });
       const before = fresh();
       const during = fresh();
       const after = fresh();
@@ -150,11 +156,49 @@ describe("Sal's fan through a real fine, as drawn: the port is where his left ha
       let planted = 0;
       const n = open(seed, c.wait);
       const world = n.world;
+      const ids = world.game.view!.seats.Sal.cards.map(cardIdOf).sort();
+      expect(new Set(ids).size, `night ${seed}: distinct cards held before the fine`).toBe(FAN);
+      const changes: [number, string][] = [];
+      const deals: number[] = [];
+      const landings: number[] = [];
+      let bare = 0, bareMax = 0;
+      let previousUp = 1;
+      let called = false;
       while (world.tick < t.until + AROUND - 1 && !world.game.over) {
         n.step();
         const tick = world.tick;
-        if (tick < t.since - AROUND) continue;
         const s = world.men.Sal;
+        if (seed === 26) {
+          if (s.action === "call") called = true;
+          if (s.action === "deal the draw" && s.actionSince === tick) deals.push(tick);
+        } else if (tick < t.since - AROUND) continue;
+        const where = `night ${seed}+${c.wait}, tick ${tick}`;
+        const seat = world.game.view!.seats.Sal;
+        const his = handOf(world.things, "Sal");
+        expect(seat.inHand && !seat.folded, where).toBe(true);
+        expect(seat.cards.map(cardIdOf).sort(), `${where}: game hand`).toEqual(ids);
+        expect(his.map((card) => card.id).sort(), `${where}: physical hand`).toEqual(ids);
+        const spot = spotOf(his[0]!);
+        const up = fanUpOf(his[0]!);
+        const resting = spot === "row" && up <= UP_NONE;
+        expect(his.every((card) => spotOf(card) === spot && !card.data.path && card.heldBy === null && card.data.faceUp === false), where).toBe(true);
+        expect(his.every((card) => fanUpOf(card) === up), `${where}: all five travel together`).toBe(true);
+        if (changes.at(-1)?.[1] !== spot) changes.push([tick, spot]);
+        if (spot === "row") {
+          // The spot names the destination. Between layFanOnItsWay and landing, physics can mark
+          // the five "air". They must travel together and settle on the felt within one fan motion.
+          expect(up, where).toBeLessThanOrEqual(previousUp);
+          const lowering = !resting && tick <= deals.at(-1)! + FAN_WAY_TICKS;
+          expect(his.every((card) => card.where === "table" || (lowering && card.where === "air")),
+            `${where}: five face down, in transit or on the felt`).toBe(true);
+          if (resting && landings.length < deals.length) landings.push(tick);
+        } else {
+          expect(spot, `${where}: five in hand`).toBe("fan");
+          expect(up, where).toBeGreaterThanOrEqual(previousUp);
+          expect(his.every((card) => card.where === "man"), where).toBe(true);
+        }
+        previousUp = up;
+        if (tick < t.since - AROUND) continue;
         const on = s.action === TAKE_ACTION ? fineOn(s, tick, PER_STEP) : null;
         expect(!!on, `night ${seed}, tick ${tick}: his state names the take on its own ticks and on no other read`).toBe(tick >= t.since && tick < t.until);
         const r = tick < t.since ? before : on ? during : after;
@@ -168,21 +212,25 @@ describe("Sal's fan through a real fine, as drawn: the port is where his left ha
         tableSystem.draw!(world, f);
         root.updateMatrixWorld(true);
         root.getObjectByName("sal_hold_L")!.getWorldPosition(at);
-        const his = world.things.list.filter((c) => c.kind === "card" && c.data.seat === "Sal" && spotOf(c) === "fan");
-        expect(his.length, `night ${seed}, tick ${tick}: the cards in his left hand`).toBe(FAN);
         const port = salHoldNodeAt(s, tick, world);
         if (!port) {
           r.noPort += 1;
           continue;
         }
         const off = far(port.p, [at.x, at.y, at.z]);
-        if (off > r.hold) [r.hold, r.holdAt] = [off, tick];
+        // A dealer's bare wrist is not a card target. Keep measuring the five on
+        // the table and bar the wrist on every other tick, including transit.
+        if (resting) {
+          bare += 1;
+          bareMax = Math.max(bareMax, off);
+        } else if (off > r.hold) [r.hold, r.holdAt] = [off, tick];
         const aim = fanAimIn(world, tick);
         const rows = mesh!.userData.rows as string[];
         const place = mesh!.userData.place as (row: number) => number[];
         for (const c of his) {
           const i = rows.indexOf(c.id);
-          const p = aim(c);
+          // A lowering card still follows the moving hand. Only a fully settled row uses the felt position.
+          const p = resting ? rowCardPose("Sal", Number(c.data.slot)).p : aim(c);
           if (i < 0 || !p) continue;
           const e = place(i);
           const d = far(p, [e[12]!, e[13]!, e[14]!]);
@@ -191,17 +239,40 @@ describe("Sal's fan through a real fine, as drawn: the port is where his left ha
         }
       }
       console.log(`FINEHOLD night ${seed}, take ${t.since} to ${t.until}: ${seam} ticks of a seam, ${planted} planted; before ${before.ticks} ticks, hold ${mm(before.hold)} mm, ${before.cards} card-ticks ${mm(before.card)} mm; during ${during.ticks} ticks, hold ${mm(during.hold)} mm (tick ${during.holdAt}), ${during.cards} card-ticks ${mm(during.card)} mm (tick ${during.cardAt}); after ${after.ticks} ticks, hold ${mm(after.hold)} mm, ${after.cards} card-ticks ${mm(after.card)} mm`);
-      // The circumstances: the whole take was read, it was begun on an action cut short and then stood planted.
+      // The table sees a new deal one tick after its start. Between the two deals the pose blend finishes
+      // before Sal lifts the fan again. An absent fan without those deals, or a different five, must fail.
+      if (seed === 26) {
+        expect(called).toBe(true);
+        expect(deals).toHaveLength(2);
+        expect(deals[0]).toBeLessThan(t.since - AROUND);
+        expect(deals[1]).toBe(t.until);
+        expect(landings).toHaveLength(2);
+        for (const [i, deal] of deals.entries()) {
+          expect(landings[i]).toBeGreaterThan(deal + 1);
+          expect(landings[i]).toBeLessThanOrEqual(deal + FAN_WAY_TICKS);
+        }
+        expect(changes).toEqual([
+          [n.slapped + 1, "fan"], [deals[0]! + 1, "row"],
+          [t.since + SAL_TRANSITION_BLEND_STEPS * PER_STEP + 1, "fan"], [t.until + 1, "row"],
+        ]);
+        const lift = changes[2]![0];
+        expect(bare).toBe(lift - (t.since - AROUND) + (t.until + AROUND - landings[1]!));
+        console.log(`FINEHOLD night 26: deals ${deals}, landed ${landings}, empty ${bare} ticks (bare wrist ${mm(bareMax)} mm)`);
+      } else {
+        expect(changes).toEqual([[t.since - AROUND, "fan"]]);
+        expect(bare).toBe(0);
+      }
+      console.log(`FINEHOLD night ${seed}+${c.wait}, ${ids.join(" ")}: ${JSON.stringify(changes)}`);
+      // Read the full handoff and planted reach, not just a tick where the hand happened to line up.
       expect(during.ticks, `night ${seed}: every tick of the take read`).toBe(t.until - t.since);
       expect(before.ticks, `night ${seed}: the ticks before the take`).toBe(AROUND);
       expect(after.ticks, `night ${seed}: the ticks after the take`).toBe(AROUND);
-      if (c.eased) expect(seam, `night ${seed}: ticks of the take's seam (it was begun on an action cut short)`).toBeGreaterThan(0);
-      else expect(seam, `night ${seed}, ${c.wait} ticks on: ticks of a seam (the take was begun as the action before it ran out)`).toBe(0);
+      expect(seam, `night ${seed}, ${c.wait} ticks on: ticks of the take's seam`).toBe(c.cut === "idle" ? 0 : (CASH_IN_STEPS_AFTER_CUT - 1) * PER_STEP);
       expect(planted, `night ${seed}: ticks of the take with his hand planted`).toBeGreaterThan(0);
       for (const [name, r] of [["before", before], ["during", during], ["after", after]] as const) {
         expect(r.noPort, `night ${seed}, ${name}: ticks the port lays no hold of his`).toBe(0);
-        expect(r.cards, `night ${seed}, ${name}: every card of his fan read on every tick`).toBe(r.ticks * FAN);
-        expect(r.hold, `night ${seed}, ${name}: the port's node from sal_hold_L as drawn, tick ${r.holdAt}`).toBeLessThanOrEqual(BAR_M);
+        expect(r.cards, `night ${seed}, ${name}: all five cards read on every tick`).toBe(r.ticks * FAN);
+        expect.soft(r.hold, `night ${seed}, ${name}: the port's node from sal_hold_L as drawn, tick ${r.holdAt}`).toBeLessThanOrEqual(BAR_M);
         expect(r.card, `night ${seed}, ${name}: a card as drawn from the port's place of it, tick ${r.cardAt}`).toBeLessThanOrEqual(BAR_M);
       }
     }
