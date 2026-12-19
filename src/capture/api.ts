@@ -3,6 +3,7 @@
 // frame is a pure function of its take, its frame index, the format, the tier and the committed inputs.
 import { createContextHold, type HoldTimers } from "../core/contexthold";
 import { createFenceGate } from "./fencegate";
+import { syncFencedSound } from "./fencedsound";
 import { createRendererLabel } from "./rendererlabel";
 import * as THREE from "three";
 import facts from "virtual:vr-poker-facts";
@@ -597,10 +598,11 @@ export const createStage = (o: StageOptions) => {
         }
         const frozenIdle = !!night && !seated && !stepped && !session && !o.continuousIdle;
         if (frozenIdle && idleDrawn) return;
-        // Live play follows real time in whole ticks, at most clock.maxCatchUpTicks for one drawn frame.
+        // Live play follows real time in whole ticks, at most clock.maxCatchUpTicks per callback.
+        let followed = 0;
         if (night) {
           if (!stepped && seated && before !== null) {
-            night.engine.follow(ms - before);
+            followed = night.engine.follow(ms - before);
             noteSeatAgain(night.engine.world);
           }
           // The night's end is remembered once, in the browser's storage (never in capture).
@@ -626,7 +628,14 @@ export const createStage = (o: StageOptions) => {
           if (readyForLobby(night.engine.world, stepped)) void session.end();
         } else {
           if (!frozenIdle && !o.continuousIdle && !o.syncLiveFrames && liveFence) {
-            if (gl.getSyncParameter(liveFence, gl.SYNC_STATUS) === gl.UNSIGNALED) return;
+            if (gl.getSyncParameter(liveFence, gl.SYNC_STATUS) === gl.UNSIGNALED) {
+              // The night advanced even though the previous picture is still in flight.
+              // Never wait for the GPU to hear a short line, and never submit a second picture.
+              if (night && desktopSeat() && !take && !worldTake) {
+                syncFencedSound(night.engine, followed, { tier, diagnostic, captions });
+              }
+              return;
+            }
             gl.deleteSync(liveFence);
             liveFence = null;
           }
