@@ -1315,3 +1315,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 7:06 PM B12097 interim (mail 2460), scratch only. MEASURED: fast keys stage T7 = A1 on 1,372 of 1,372 tick rows; other arm onset 238.6-238.9 mm off-step (base), 16.1-21.4 (K1), 1.61 (K2, but 167.8-175.5 on a body step).
 - STATED: neither K1 nor K2 is both whole-step and under 60 mm; empty approach lower bound 71.2-163.6 mm a step with 2 body steps. UNKNOWN: keys tests under K2, 72-tick night bound.
+
+- 7:22 PM B12108 real night seed 3 on A1 (mail 2461), scratch only. MEASURED: take the keys is 24 ticks (+0..+23), reach 200.0 mm with body steps +4,+8 = 100.0 mm a step, 66.2 counting +0; carry 497.9 mm.
+- MEASURED K4 (other arm keeps its pose): hold_L off-step 1 tick 8.22 mm at +1 (base 17 ticks, 237.46); keys-take 11 passed (11). UNKNOWN: keys-seek/salkeyshead under K4, K9, seed-3 whole-step rows.
