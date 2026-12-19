@@ -4,7 +4,7 @@
 //
 // Everything is set from the world alone on each draw: nothing of the state lives here.
 import * as THREE from "three";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { loadGlb } from "../../core/prefetch";
 import type { Ctx, FrameInfo, Pose, Stage, Thing, World } from "../../core/world";
 import { CRATE, LINE, REACH_LINE, ROOM, SEATS, SEAT_HEIGHT_M, SEAT_NAMES, SIDE_TABLE, TABLE, VIEW_FROM_ABOVE, VIEW_FROM_SEAT } from "./layout";
@@ -175,6 +175,7 @@ const THEN_HOLDS_MOST = 48;
 
 /** Teardown handle for the currently mounted table scene, if any. */
 let activeDispose: (() => void) | null = null;
+let mounted: { geometries: Set<THREE.BufferGeometry>; materials: Set<THREE.Material>; textures: Set<THREE.Texture> } | null = null;
 
 /** Disposes all GPU resources (geometries, materials, textures, instanced meshes) owned by the active table mount. */
 export const disposeTable = (): void => {
@@ -1085,6 +1086,39 @@ const configurePropMaterial = (kindName: string, raw: THREE.Material): THREE.Mat
   return outerSideOnly(mat);
 };
 
+// Neither scene has been cloned or attached yet. Release shared items once, never a live mount's.
+const discardTableFiles = (table: THREE.Group, props: THREE.Group): void => {
+  const geometries = new Set<THREE.BufferGeometry>();
+  const materials = new Set<THREE.Material>();
+  const textures = new Set<THREE.Texture>();
+  for (const scene of [table, props]) scene.traverse((obj) => {
+    if (!(obj instanceof THREE.Mesh)) return;
+    geometries.add(obj.geometry);
+    for (const m of [obj.material].flat()) materials.add(m);
+  });
+  for (const m of materials) collectMaterialTextures(m, textures);
+  for (const g of geometries) if (!mounted?.geometries.has(g)) g.dispose();
+  for (const m of materials) if (!mounted?.materials.has(m)) m.dispose();
+  for (const t of textures) if (!mounted?.textures.has(t)) t.dispose();
+};
+
+// Three can resolve a GLB with a white material after an embedded image fails.
+// Reject before replacing the current mount; failed start already offers Try again.
+const checkTableAlbedo = (table: GLTF, props: GLTF): void => {
+  const positive = (n: unknown) => typeof n === "number" && Number.isFinite(n) && n > 0;
+  for (const part of ["felt", "rail", "the-line"]) {
+    const mesh = table.scene.getObjectByName("table" + part);
+    // All parsed files have asset metadata. Scene-only fixtures supply just the shapes under test.
+    if (!mesh && !table.asset) continue;
+    const name = `table.${part}.mat`;
+    const mat = mesh instanceof THREE.Mesh ? [mesh.material].flat().find((m) => m.name === name) : undefined;
+    const image = mat instanceof THREE.MeshStandardMaterial ? mat.map?.image : null;
+    if (image && typeof image === "object" && "width" in image && "height" in image && positive(image.width) && positive(image.height)) continue;
+    discardTableFiles(table.scene, props.scene);
+    throw new Error(`Missing or undecoded table albedo: ${name}`);
+  }
+};
+
 /**
  * Loads the built table and loose-prop GLBs (`table.{film,rough}.glb` and `table_props.{film,rough}.glb`)
  * when running in a browser, and throws by name when either does not load. Returns null where there is no
@@ -1100,6 +1134,7 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
       loadGlb(`${base}models/table/table.${set}.glb`, loader),
       loadGlb(`${base}models/table/table_props.${set}.glb`, loader),
     ]);
+    checkTableAlbedo(tableGltf, propsGltf);
     tableGltf.scene.traverse((obj) => {
       if (obj instanceof THREE.Mesh) {
         if (obj.name === "tablerailtape") liftTape(obj.geometry, TAPE_LIFT_M[set]);
@@ -2348,6 +2383,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     delete stage.root.userData.tableDrawsBrokenVessels;
     if (activeDispose === disposeMount) {
       activeDispose = null;
+      mounted = null;
       setDrawer(null);
     }
     root.removeFromParent();
@@ -2372,6 +2408,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   if (sharedBowls) stage.root.userData.tableDrawsPeanutBowls = true;
   stage.root.userData.tableDrawsBrokenVessels = true;
   activeDispose = disposeMount;
+  mounted = { geometries: ownedGeometries, materials: ownedMaterials, textures: ownedTextures };
 };
 
 const UPRIGHT: readonly number[] = [0, 0, 0, 1];
