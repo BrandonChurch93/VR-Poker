@@ -135,6 +135,8 @@ export interface FineAsk {
   /** A roll only: his hold where the push of the change begins and where it is let go. */
   out0?: Vec3;
   out?: Vec3;
+  /** A three-to-pot, two-back roll: where he sets the lower payment down. */
+  paid?: Vec3;
 }
 
 /** Reads `fineArgs` back; null where the arguments are not a take's. */
@@ -145,7 +147,9 @@ export const fineAskOf = (args: readonly unknown[] | undefined): FineAsk | null 
     if (args.length < 14) return null;
     const r = args.slice(1, 14).map(Number);
     if (!r.every(Number.isFinite)) return null;
-    return { kind, n: r[0]!, top: [r[1]!, r[2]!, r[3]!], to: [r[4]!, r[5]!, r[6]!], out0: [r[7]!, r[8]!, r[9]!], out: [r[10]!, r[11]!, r[12]!] };
+    const split = r[0] === 5 && args[14] === 2 && args[15] === "split" && args.length === 19;
+    const paid = split && [args[16], args[17], args[18]].every(Number.isFinite) ? args.slice(16) as Vec3 : undefined;
+    return { kind, n: r[0]!, top: [r[1]!, r[2]!, r[3]!], to: [r[4]!, r[5]!, r[6]!], out0: [r[7]!, r[8]!, r[9]!], out: [r[10]!, r[11]!, r[12]!], ...(paid ? { paid } : {}) };
   }
   if (kind !== "fine" && kind !== "purchase") return null;
   const nums = args.slice(1, 8).map(Number);
@@ -212,13 +216,20 @@ const rollHoldAt = (j: number, ticks: number, k: number, ask: FineAsk, rest: Vec
   }
   if (j <= money) {
     const f = clamp01((j - touch) / (money - 1 - touch));
-    return { hold: lifted(lerp3(ask.top, ask.to, smooth(f)), f, FINE.liftCarryM), arm, phase: "carry", f };
+    const dest: Vec3 = ask.paid ? [ask.paid[0], ask.paid[1] + out0[1] - out[1], ask.paid[2]] : ask.to;
+    return { hold: lifted(lerp3(ask.top, dest, smooth(f)), f, FINE.liftCarryM), arm, phase: "carry", f };
   }
   if (j <= letGo) {
     const from = letGo - FINE.rollPushSteps;
     if (j <= from) {
       const g = clamp01((j - money) / Math.max(1, from - money));
-      return { hold: lifted(lerp3(ask.to, out0, smooth(g)), g, FINE.liftCarryM), arm, phase: "carry", f: 1 };
+      const way = lifted(lerp3(ask.to, out0, smooth(g)), g, FINE.liftCarryM);
+      // Put down the lower payment on the first step; merge back into
+      // the original carry before crossing the player's neighbour.
+      const merge = clamp01((j - money - 1) / Math.max(1, 0.75 * (from - money) - 1));
+      // Lift the returns clear of incoming bets before moving across them.
+      const hold = ask.paid && merge < 1 ? lifted(lerp3(ask.paid, way, smooth(merge)), merge, out0[1] - out[1]) : way;
+      return { hold, arm, phase: "carry", f: 1 };
     }
     const w = (j - from) / FINE.rollPushSteps;
     return { hold: lerp3(out0, out, w * w), arm, phase: "carry", f: 1 };

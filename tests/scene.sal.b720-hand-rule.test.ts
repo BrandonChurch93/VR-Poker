@@ -16,6 +16,8 @@ import { createRandom } from "../src/core/random";
 import { system } from "../src/scenes/table";
 import { HAND } from "../src/scenes/table/queries";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
+import { kindOf, yawOf } from "../src/scenes/table/kinds";
+import { outlineOverlap } from "../src/scenes/table/putplace";
 import { rollBreakHomeArgs, rollBreakInHand, rollBreakStepsOf, rollBreakTicks } from "../src/scenes/sal/built/rollbreak";
 import { FINE } from "../src/scenes/sal/built/fine";
 import { breakRoll, moneyOf, moneySpotOf, potOf, pushToPot, worthOf } from "../src/scenes/table/money";
@@ -413,12 +415,14 @@ describe.skipIf(!builtOnDisk("rough"))("B720: Sal hand rule — no overrun slide
     lastSig: Map<string, string>,
     startTick: number,
     endTick: number,
+    inspect?: (w: World) => void,
   ): Map<string, MoveRead> => {
     const world = n.engine.world;
     const seen = new Map<string, MoveRead>();
     for (let t = startTick; t < endTick; t++) {
       n.engine.step(1);
       readTick(world, seen, lastSig);
+      inspect?.(world);
       if ((world.game.view as { nightOver?: boolean }).nightOver) break;
     }
     return seen;
@@ -585,10 +589,92 @@ describe.skipIf(!builtOnDisk("rough"))("B720: Sal hand rule — no overrun slide
     reject(f => { f.pop(); }, "no arrival");
   });
 
+  // B12022. Artificial interruption one tick before touch, on a private copy.
+  // At +19 and +20 both pairs look clear; a layer swap can hide between them.
+  const checkLoose = (source: World, ids: number[], arrivals: number[]) => {
+    const { tick, men, things, game, hands } = source;
+    const w = Object.assign(emptyWorld(config, 2), structuredClone({ tick, men, things, game, hands }));
+    const ctx = { config, clock, random: createRandom(2) };
+    Object.assign(w.men.Sal, { action: "idle", actionSince: tick, actionUntil: tick + 600, args: [], queue: [] });
+    const pair = ids.map(i => w.things.list.find(t => t.id === "stack.You." + i)!);
+    const step = () => { system.step(w, stillInputs(w.tick, config), w.tick, ctx); w.tick++; };
+    step();
+    expect(pair.map(t => {
+      const { move, steps } = stepsOnMove(w.things.list, t)!;
+      expect(move.cutAt).toBe(steps.touch - 1);
+      return landingTickOf(move, steps, tickHz) - tick;
+    })).toEqual(arrivals);
+    const poses = () => pair.map(t => {
+      const d = drawnOnMove(w, t, w.tick);
+      expect(tableRow(w, t).seen).toBe(true);
+      return { p: [...(d?.p ?? t.p)] as Vec3, yaw: yawOf(d?.q ?? t.q) };
+    });
+    while (w.tick < tick + 19) step();
+    const a = poses();
+    step();
+    expect(sweptDepth(a, poses()), "pre-touch crossing " + ids).toBeLessThanOrEqual(1e-9);
+  };
+
+  type StackPose = { p: Vec3; yaw: number };
+  const sweptDepth = (a: StackPose[], b: StackPose[]) => {
+    let peak = 0;
+    for (let n = 0; n <= 100; n++) {
+      const row = a.map(({ p, yaw }, i) => {
+        const dy = b[i]!.yaw - yaw;
+        return { p: p.map((v, j) => v + (b[i]!.p[j]! - v) * n / 100) as Vec3,
+          yaw: yaw + Math.atan2(Math.sin(dy), Math.cos(dy)) * n / 100 };
+      });
+      for (let i = 0; i < row.length; i++) for (let j = 0; j < i; j++) {
+        const l = row[i]!, r = row[j]!;
+        const vertical = kindOf("stack").size[1] - Math.abs(l.p[1] - r.p[1]);
+        if (vertical <= peak) continue;
+        const flat = outlineOverlap(l.p[0], l.p[2], l.yaw, r.p[0], r.p[2], r.yaw);
+        peak = Math.max(peak, Math.min(flat.depth, vertical));
+      }
+    }
+    return peak;
+  };
+
+  // B12028. Interrupt only this copy. A cut shortens the return, not the
+  // payment; the table can retain an already parked move until its old end.
+  const checkInterrupted = (source: World, delta: number, arrival: number) => {
+    const { tick, men, things, game, hands } = source;
+    const w = Object.assign(emptyWorld(config, 2), structuredClone({ tick, men, things, game, hands }));
+    const ctx = { config, clock, random: createRandom(2) };
+    const cut = 64660 + delta;
+    const stacks = [15, 16, 17, 18, 19].map(i => w.things.list.find(t => t.id === "stack.You." + i)!);
+    const targets = stacks.map(t => [...stepsOnMove(w.things.list, t)!.move.to] as Vec3);
+    let prev: StackPose[] | undefined;
+    while (w.tick < 64990) {
+      if (w.tick === cut) Object.assign(w.men.Sal, { action: "idle", actionSince: cut, actionUntil: cut + 600, args: [], queue: [] });
+      system.step(w, stillInputs(w.tick, config), w.tick, ctx);
+      const k = ++w.tick;
+      const row = stacks.map((t, i) => {
+        const paid = i >= 2, end = paid ? 64894 : 64989;
+        const at = "+" + delta + " " + t.id + " @" + k;
+        if (k === cut + 1) {
+          const { move, steps } = stepsOnMove(w.things.list, t)!;
+          if (!paid) expect(move.cutAt, at).toBe(cut);
+          expect(landingTickOf(move, steps, tickHz), at).toBe(paid ? 64894 : arrival);
+        }
+        const d = drawnOnMove(w, t, k), p = [...(d?.p ?? t.p)] as Vec3;
+        expect(tableRow(w, t).seen, at).toBe(true);
+        expect(t.where === "table", at).toBe(k > end);
+        expect(d?.part, at).toBe(k > end ? undefined : k <= (paid ? 64884 : cut) ? "rides" :
+          !paid && k < arrival ? "goes" : "landed");
+        expect(dist3(p, targets[i]!) < 1e-9, at).toBe(k >= (paid ? 64884 : arrival));
+        if (prev) expect(dist3(p, prev[i]!.p), at).toBeLessThanOrEqual(STEPS.stepMostM + 1e-6);
+        return { p, yaw: yawOf(d?.q ?? t.q) };
+      });
+      if (prev) expect(sweptDepth(prev, row), "+" + delta + " crossing into " + k).toBeLessThanOrEqual(1e-9);
+      prev = row;
+    }
+  };
+
   // B9242. A break he stands for, in a made table: the roll at the player's place, out of his seated reach, his
   // "break a roll" with the arguments his standing body is laid by (built/rollbreak.ts, rollBreakHomeArgs), read
   // by the nights' own reader on every tick.
-  const makeStoodBreak = (keepStood: boolean, runaway = false) => {
+  const makeStoodBreak = (keepStood: boolean, runaway = false, paid = 0) => {
     forgetNoSteps();
     const w = emptyWorld(config, config.seed);
     const ctx = { config, clock, random: createRandom(config.seed) };
@@ -609,12 +695,14 @@ describe.skipIf(!builtOnDisk("rough"))("B720: Sal hand rule — no overrun slide
     const first = w.tick, since = first + 3, until = since + FINE.rollTicks;
     const stacks = breakRoll(w.things, "You", first, clock);
     expect(stacks).toHaveLength(worth);
+    if (paid) expect(pushToPot(w.things, "You", paid, first, clock)).toHaveLength(paid);
     const fr = frameOf("Sal", config);
     const args = rollBreakHomeArgs(w.things, { at: [fr.seat[0], fr.seat[1], fr.seat[2]], forward: [fr.f[0], 0, fr.f[2]] });
     expect(args?.[0]).toBe("roll");
     const seen = new Map<string, MoveRead>();
     const lastSig = new Map<string, string>();
     while (w.tick < until + 200) {
+      if (paid === 4 && w.tick === since + 219) checkLoose(w, [16, 19], [20, 19]);
       if (w.tick === since || w.tick === until) Object.assign(w.men.Sal, {
         action: w.tick === since ? "break a roll" : "idle", variant: 0, actionSince: w.tick,
         actionUntil: w.tick === since ? until : until + 600, args: w.tick === since ? args : [], queue: [],
@@ -625,8 +713,18 @@ describe.skipIf(!builtOnDisk("rough"))("B720: Sal hand rule — no overrun slide
       if (runaway && roll.where === "away") roll.where = "air";
       readTick(w, seen, lastSig, keepStood);
     }
+    expect(stacks.map(destinationOf)).toEqual(stacks.map((_, i) => i < worth - paid ? "pile" : "pot"));
     return seen;
   };
+
+  // Keep the normal, spread-out splits on their original release schedule.
+  it.each([1, 2, 3, 4, 5])("B12011 standing break, %i paid on an empty pot", paid => {
+    const group = [...makeStoodBreak(true, false, paid).values()].filter(r => r.mv.kind === "change_out");
+    expect(group).toHaveLength(worth);
+    const releases = group.map(({ mv, steps }) => steps!.letGo - mv.actionSince).sort((a, b) => a - b);
+    const paidAt = [[224], [224, 224], [228, 228, 228], [224, 224, 224, 224], [276, 328, 328, 328, 328]];
+    expect(releases).toEqual([...paidAt[paid - 1]!, ...Array(worth - paid).fill(328)]);
+  });
 
   it("B9242 a break he stands for is never read as a seated push, on its first tick or after; a seated push still is", () => {
     const count = (list: MoveRead[]) => ({
@@ -742,7 +840,64 @@ describe.skipIf(!builtOnDisk("rough"))("B720: Sal hand rule — no overrun slide
       for (let t = 0; t < NIGHT_SPLIT; t++) nightFirst2.engine.step(1);
       nightFirst2Ticks = NIGHT_SPLIT;
     }
-    const seen = stepRange(nightFirst2, nightFirst2Sig, NIGHT_SPLIT, 70000);
+    // B12011. The three pot pieces used to fly nine ticks after release.
+    // Prove the actual grip and both clocks, not just the absence of "goes".
+    const touch = 64880, last = 64990;
+    // Player raise, then Sal's call and Donnie's last raise during the return.
+    const ledger = new Map<number, number[]>([[64659, [60, 10]], [64660, [20, 14]], [64881, [20, 18]], [64971, [20, 22]]]);
+    const previous = new Map<string, { p: Vec3; q: readonly number[] }>();
+    let ticks = 0;
+    const seen = stepRange(nightFirst2, nightFirst2Sig, NIGHT_SPLIT, 70000, w => {
+      const k = w.tick;
+      const salState = w.men.Sal;
+      if (k === 65060) expect(salState.action).toBe("take a fold");
+      if (ledger.has(k)) {
+        const v = w.game.view!;
+        expect([v.seats.You.dollars, v.potStacks]).toEqual(ledger.get(k));
+        if (k > touch) expect(salState.queue.map(q => q.action)).toContain("take a fold");
+        ledger.delete(k);
+      }
+      if (k < touch - 1 || k > last) return;
+      ticks++;
+      expect([salState.action, salState.actionSince, salState.actionUntil]).toEqual(["break a roll", 64660, 65060]);
+      if (k === touch - 1) {
+        checkLoose(w, [17, 18], [24, 20]);
+        checkInterrupted(w, 224, 64900);
+        checkInterrupted(w, 232, 64907);
+        const roll = w.things.list.find(x => x.id === "roll.You.0")!;
+        const { move, steps } = stepsOnMove(w.things.list, roll)!;
+        expect([steps.touch, steps.letGo, landingTickOf(move, steps, tickHz)]).toEqual([64780, touch, 64899]);
+      }
+      sal.drawAt(w, k);
+      const fingers = bones.map(position);
+      for (let i = 0; i < worth; i++) {
+        const t = w.things.list.find(x => x.id === "stack.You." + (15 + i))!;
+        const paid = i >= 2, release = paid ? 64884 : 64988, booked = paid ? 64894 : 64989;
+        const d = drawnOnMove(w, t, k), p = d?.p ?? t.p, q = d?.q ?? t.q;
+        expect(destinationOf(t)).toBe(paid ? "pot" : "pile");
+        expect(t.where === "table").toBe(k > booked);
+        if (k < touch) {
+          const { move, steps } = stepsOnMove(w.things.list, t)!;
+          expect([steps.touch, steps.letGo, landingTickOf(move, steps, tickHz)]).toEqual([touch, release, booked]);
+          expect(d?.hidden).toBe(true);
+          continue;
+        }
+        expect(tableRow(w, t).seen).toBe(true);
+        const prev = previous.get(t.id);
+        if (k > release) expect(dist3(p, prev!.p), t.id + " moved after release at " + k).toBeLessThan(1e-6);
+        if (prev) {
+          expect(dist3(p, prev.p)).toBeLessThanOrEqual(STEPS.stepMostM + 1e-6);
+          expect(Math.abs(q.reduce((s, v, j) => s + v * prev.q[j]!, 0))).toBeCloseTo(1, 6);
+        }
+        if (k <= release) {
+          expect([d?.part, d?.hidden]).toEqual(["rides", false]);
+          expect(Math.min(...fingers.map(f => dist3(f, p)))).toBeLessThanOrEqual(STEPS.stepMostM + 1e-6);
+        }
+        previous.set(t.id, { p: [...p], q: [...q] });
+      }
+    });
+    expect(ticks).toBe(last - touch + 2);
+    expect(ledger.size).toBe(0);
     expect(seen.size, "night.first seed=2 [35000..nightOver]: moves audited").toBeGreaterThan(0);
     auditMoves("night.first seed=2 [35000..nightOver]", seen);
   });

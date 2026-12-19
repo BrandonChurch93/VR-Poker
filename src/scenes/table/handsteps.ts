@@ -148,6 +148,9 @@ export interface HandMove {
 
 /** A hand's steps for one move. Ticks are the world's. */
 export interface HandSteps {
+  /** In a split grip the pot is underneath the returns. Both already
+   * face their destinations and keep the original transfer clock. */
+  split?: { part: "pot" | "pile"; bookedHoldAt(tick: number): Vec3 };
   /** The tick the hand is at the thing. `first` or later. At this tick the hold is within `STEPS.touchMostM` of `move.from`. */
   touch: number;
   /** The tick the hand lets the thing go. `touch` or later. */
@@ -448,6 +451,24 @@ export type MovePart = "stands" | "rides" | "goes" | "landed";
  */
 const inHold = (move: Readonly<HandMove>, steps: HandSteps): Vec3 => (move.fromHand === true ? [0, 0, 0] : sub(move.from, steps.holdAt(steps.touch)));
 
+/** The drawing and the table must agree when a cut changes a release.
+ * A split grip can start farther from the player than the original one.
+ * Ease to the booked tick if reachable, never exceed the first stride or
+ * shorten a cut below its own minimum. A full set-down can rest in place
+ * while its transfer finishes. No change to ordinary late releases. */
+const releasePlan = (move: Readonly<HandMove>, steps: HandSteps, cut: number | null, tickHz: number) => {
+  const leaves = cut ?? steps.letGo;
+  const at: Vec3 = leaves >= steps.touch ? add(steps.holdAt(leaves), inHold(move, steps)) : [...move.from];
+  const firstStepM = firstStepOf(move, steps, leaves);
+  const least = leastTicks(move, cut, tickHz);
+  const ticks = goTicksBy(at, move.to, least, firstStepM, leaves, cut === null ? steps.arriveBy : undefined);
+  if (!steps.split || !move.fromHand || leaves < steps.touch) return { at, firstStepM, ticks, settle: ticks };
+  const booked = goTicks(steps.split.bookedHoldAt(leaves), move.to, least, firstStepM);
+  if (cut === null) return { at, firstStepM, ticks, settle: Math.max(ticks, booked) };
+  const travel = Math.max(booked, Math.floor(far(at, move.to) / firstStepM) + 1);
+  return { at, firstStepM, ticks: travel, settle: travel };
+};
+
 /**
  * The reader. Where a thing on a move is on a tick, with the steps of the hand that moves it:
  *   before the touch it stands where it lay;
@@ -465,12 +486,10 @@ export const placeOnMove = (move: Readonly<HandMove>, steps: HandSteps, tick: nu
   if (tick <= ridesUntil && tick >= steps.touch) return { p: add(steps.holdAt(tick), inHold(move, steps)), part: "rides" };
   // It goes on: from the hand at the let go, or alone from where it was when his action was cut.
   const leaves = cut === null ? steps.letGo : cut;
-  const at: Vec3 = leaves >= steps.touch ? add(steps.holdAt(leaves), inHold(move, steps)) : [move.from[0], move.from[1], move.from[2]];
-  const firstStepM = firstStepOf(move, steps, leaves);
-  const ticks = goTicksBy(at, move.to, leastTicks(move, cut, tickHz), firstStepM, leaves, cut === null ? steps.arriveBy : undefined);
+  const { at, firstStepM, ticks } = releasePlan(move, steps, cut, tickHz);
   const n = tick - leaves;
   if (n >= ticks) return { p: [move.to[0], move.to[1], move.to[2]], part: "landed" };
-  const power = cut === null && steps.arriveBy !== undefined ? goPower(at, move.to, ticks, firstStepM) : 2;
+  const power = (cut === null ? steps.arriveBy !== undefined : !!steps.split) ? goPower(at, move.to, ticks, firstStepM) : 2;
   const p = goAt(at, move.to, n, ticks, power);
   // A stack of a return of several that his hand let go: its height is told apart from its flat way.
   if (cut === null && move.kind === "take_back" && move.group !== undefined && move.group.length > 1 && leaves >= steps.touch) p[1] = groupGoHeight(move, steps, at, n, ticks, power);
@@ -488,9 +507,8 @@ export const placeOnMove = (move: Readonly<HandMove>, steps: HandSteps, tick: nu
 export const landingTickOf = (move: Readonly<HandMove>, steps: HandSteps, tickHz: number): number => {
   const cut = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : null;
   const leaves = cut === null ? steps.letGo : cut;
-  const at: Vec3 = leaves >= steps.touch ? add(steps.holdAt(leaves), inHold(move, steps)) : [move.from[0], move.from[1], move.from[2]];
-  const own = leaves + goTicksBy(at, move.to, leastTicks(move, cut, tickHz), firstStepOf(move, steps, leaves), leaves, cut === null ? steps.arriveBy : undefined);
-  return cut === null && move.landsAt !== undefined && move.landsAt > own ? move.landsAt : own;
+  const own = leaves + releasePlan(move, steps, cut, tickHz).settle;
+  return cut === null ? Math.max(own, move.landsAt ?? own) : own;
 };
 
 // ---- the stamp: what the world keeps of a move, on the thing itself (world.things is the table's) ----

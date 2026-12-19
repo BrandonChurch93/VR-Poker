@@ -390,7 +390,7 @@ export const ROLL_HOME = {
  * game's own tick): by the table's rule (table/money.ts `nextPile`: the lower of the player's two piles, the
  * first when they are level), counted on the stacks that lie at his two spots.
  */
-const rollHomeHoldOut = (things: ThingsSlice, n: number, sent: boolean): { at: Vec3; wad: number | null } | null => {
+const rollHomeHoldOut = (things: ThingsSlice, n: number, sent: boolean): { at: Vec3; wad: number | null; paid?: Vec3 } | null => {
   const lands: Vec3[] = [];
   if (sent) {
     for (const t of things.list) {
@@ -445,7 +445,20 @@ const rollHomeHoldOut = (things: ThingsSlice, n: number, sent: boolean): { at: V
       const before = his.slice(0, i).filter((q) => Math.hypot(q[0] - p[0], q[2] - p[2]) <= 0.03).length;
       high = Math.max(high, TABLE.feltY + (lie + before + 1) * STACK_HIGH);
     });
-    return { at: [hx - ROLL_HOME.knuckles[0], high + (Math.max(n, lands.length) - his.length) * STACK_HIGH - ROLL_HOME.wadInM, hz - ROLL_HOME.knuckles[1]], wad: his.length };
+    const at: Vec3 = [hx - ROLL_HOME.knuckles[0], high + (Math.max(n, lands.length) - his.length) * STACK_HIGH - ROLL_HOME.wadInM, hz - ROLL_HOME.knuckles[1]];
+    // Three pot pieces below the two returns. The payment lies under
+    // the fingers; the original grip is 16 mm above the returning pair.
+    const price = lands.filter((p) => !his.includes(p));
+    if (lands.length !== n || his.length !== 2 || price.length !== 3) return { at, wad: his.length };
+    const [px, py, pz] = middle(price);
+    const paid: Vec3 = [px + 0.045, py + 0.029, pz - 0.095];
+    // Measured proximal and distal finger offsets from the fine hold. Leave
+    // room for rounding under the 60 mm contact limit on both payment rows.
+    const finger: Vec3[] = [[-0.048, 0.014, 0.051], [-0.032, 0.005, 0.108]];
+    const fits = his.every((p) => Math.hypot(p[0] - hx, p[2] - hz) <= STACK_HIGH) &&
+      price.every(p => finger.some(f => Math.hypot(p[0] - paid[0] - f[0], p[1] - paid[1] - f[1], p[2] - paid[2] - f[2]) <= 0.059) &&
+        py - p[1] <= 1.5 * STACK_HIGH + 1e-9 && Math.hypot(p[0] - hx, p[2] - hz) > ROLL_HOME.apartMostM);
+    return { at, wad: his.length, ...(fits ? { paid } : {}) };
   }
   return { at: [x - ROLL_HOME.knuckles[0], top + ROLL_HOME.overM, z - ROLL_HOME.knuckles[1]], wad: null };
 };
@@ -497,6 +510,11 @@ export const rollBreakHomeArgs = (things: ThingsSlice | undefined, seat: { at: V
   const out = held.at;
   const out0: Vec3 = [out[0], out[1] + ROLL_HOME.downM, out[2]];
   const args = fineRollArgs(n, on, rollBreakHoldIn(), out0, out) as (string | number)[];
+  if (held.paid && held.wad !== null) {
+    const p = held.paid;
+    const above: Vec3 = [p[0], p[1] + ROLL_HOME.downM, p[2]];
+    if ([p, above].every(v => fineBendFor(fineOwn(v, seat.at, seat.forward), 1, 1) !== null)) return [...args, held.wad, "split", ...p];
+  }
   return held.wad === null ? args : [...args, held.wad];
 };
 
@@ -595,7 +613,7 @@ export const rollBreakStampWaits = (things: ThingsSlice | undefined): boolean =>
 export const makeSalRollHomeGiver = (cfg: ShowcaseConfig, seat: { at: Vec3; forward: Vec3 }): StepsGiver => {
   const clk = clockNumbers(cfg);
   const k = Math.max(1, Math.round(clk.tickHz / clk.puppetStepHz));
-  return (move: Readonly<HandMove>): HandSteps | null => {
+  return function give(move: Readonly<HandMove>): HandSteps | null {
     const kind = move.kind as string;
     if (move.seat !== "Sal" || (kind !== ROLL_IN && kind !== CHANGE_OUT) || move.action !== ROLL_BREAK_ACTION) return null;
     const ask = fineAskOf(move.args);
@@ -617,6 +635,11 @@ export const makeSalRollHomeGiver = (cfg: ShowcaseConfig, seat: { at: Vec3; forw
     const touch = Math.max(move.first, since + st.money * k);
     const letGo = since + st.letGo * k;
     if (touch >= letGo) return null;
+    // A split changes the grip, not the table's booking. Keep the old
+    // hold for either destination. Do not bake cutAt or landsAt into a
+    // giver's cached answer: the same answer can be read after a cut.
+    const booked = ask.paid ? give({ ...move, args: move.args?.slice(0, 15) }) : null;
+    if (ask.paid && !booked) return null;
     // THE WAD: each stack rides where it will lie, carried by how far his hold is from its place at the let go.
     const out = ask.out ?? ask.to;
     const to = move.to;
@@ -624,6 +647,14 @@ export const makeSalRollHomeGiver = (cfg: ShowcaseConfig, seat: { at: Vec3; forw
       // A stack that lands off his hand and not on the pot's disc (a reserve pile on the rail) is not his hand's.
       const pot = placeOf("pot").at;
       if (Math.hypot(to[0] - pot[0], to[2] - pot[1]) > LINE.potDiscRadius) return null;
+      if (ask.paid && booked) {
+        const paid = ask.paid;
+        const leave = booked.letGo;
+        return { touch, letGo: leave, split: { part: "pot", bookedHoldAt: booked.holdAt }, holdAt: (tick: number) => {
+          const h = hold(clamp(tick, touch, leave));
+          return [to[0] + (h[0] - paid[0]), to[1] + (h[1] - paid[1]), to[2] + (h[2] - paid[2])];
+        } };
+      }
       // A STACK OF THE CHANGE THAT LANDS ELSEWHERE (the pot's part of a bet the roll was broken for, in play: the
       // lead's B8953 and B8845, "the paid piles move directly toward the pot ... supported until actual let-go"):
       // it rides over the wad under his hold, the last of the move the lowest, and is let go on the whole step of
@@ -661,6 +692,7 @@ export const makeSalRollHomeGiver = (cfg: ShowcaseConfig, seat: { at: Vec3; forw
     return {
       touch,
       letGo,
+      ...(booked ? { split: { part: "pile" as const, bookedHoldAt: booked.holdAt } } : {}),
       holdAt: (tick: number) => {
         const h = hold(clamp(tick, touch, letGo));
         return [to[0] + h[0] - out[0], to[1] + h[1] - out[1], to[2] + h[2] - out[2]];

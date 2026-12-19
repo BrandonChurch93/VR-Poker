@@ -10,7 +10,7 @@
 //   - the change stands as one pillar in his hand, the first to go the lowest, and is moving at the let go
 //   - the plan read from the stamps alone, and its end
 //   - AS DRAWN, where the table on this tree stamps a broken roll (the join with the table's builder's branch;
-//     skipped where it does not): seed 5 by the hands' own push, the roll broken on tick 21476. On every tick
+//     skipped where it does not): seed 5 by the hands' own push, the roll broken on tick 21444. On every tick
 //     of both grips a bone of his right hand is within 60 mm of the piece as the table draws it; at the touch
 //     his drawn hold is within the table's 30 mm of the roll's middle (it was asked 125 mm from it), his arm
 //     not at its full length, and no tick of the reach takes the hold over 60 mm.
@@ -37,8 +37,11 @@ import { TABLE } from "../src/scenes/table/layout";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
 
 const dist = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
-const SINCE = 21480;
-const UNTIL = 21532;
+// The first deal no longer waits for a stale ante reminder, and a cut
+// follows the recorded word. The seed reaches the very same push earlier.
+const BROKEN = 21444;
+const SINCE = BROKEN + 4;
+const UNTIL = SINCE + 52;
 /** The roll where the player's push left it, seed 5 by hands (MEASURED), and at the player's own place. */
 const PUSHED: Vec3 = [-0.115, 0.773, 0.04];
 const HOME: Vec3 = [-0.165, 0.773, 0.292];
@@ -254,10 +257,12 @@ describe("Sal's right hand on the roll and on its change, as drawn (seed 5, by t
       const v = new THREE.Vector3();
       let since = -1;
       let until = -1;
+      const breaks: number[] = [];
       const rows = new Map<string, { kind: string; touch: number; letGo: number; ticks: number; boneMost: number; holdMost: number; first: Vec3 | null; last: Vec3 | null }>();
       const same: number[] = [];
       for (let n = 0; n < 22000; n++) {
         engine.step(1);
+        for (const e of engine.world.game.happenings) if (e.kind === "roll_broken") breaks.push(e.tick);
         const s = world.men.Sal;
         if (since < 0 && s.action === ROLL_BREAK_ACTION) { since = s.actionSince; until = s.actionUntil; }
         if (since < 0) continue;
@@ -295,7 +300,8 @@ describe("Sal's right hand on the roll and on its change, as drawn (seed 5, by t
           same.push(dist(hold, sal.body.holds.R.getWorldPosition(new THREE.Vector3()).toArray()));
         }
       }
-      // The game's own ticks (MEASURED before this file was written, the table's builder's run and this one's).
+      // Pin the event's own tick, not the next tick visible after engine.step.
+      expect(breaks, "one roll broken by the push").toEqual([BROKEN]);
       expect([since, until], "his action's ticks").toEqual([SINCE, UNTIL]);
       const all = [...rows.entries()];
       for (const [id, r] of all) console.log(`MEASURED ${id} ${r.kind}: touch +${r.touch - since}, let go +${r.letGo - since}, ${r.ticks} ticks in the grip, nearest bone most ${(r.boneMost * 1000).toFixed(1)} mm, drawn hold from the plan's most ${(r.holdMost * 1000).toFixed(1)} mm, carried ${(dist(r.first!, r.last!) * 1000).toFixed(1)} mm`);

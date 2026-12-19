@@ -1195,8 +1195,9 @@ const onMoveOwn = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<st
   if (tick >= lands && worldDone && !late) return null;
   const at = placeOnMove(move, steps, tick, tickHz);
   const isCard = t.kind === "card";
-  const fromYaw = fin(t.data.fromYaw, 0);
   const toYaw = fin(t.data.toYaw, 0);
+  const aligned = move.fromHand && steps.split && tick >= steps.touch && (move.cutAt === null || move.cutAt >= steps.touch);
+  const fromYaw = aligned ? toYaw : fin(t.data.fromYaw, 0);
   let q: Quat;
   let yawOnWay = fromYaw;
   const hadIt = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : steps.letGo;
@@ -1409,7 +1410,8 @@ const onMoveOwn = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<st
   // A refund leaves his hand in the same layered grip as change. Keep upper stacks over the
   // lower ones until their outlines separate, but never mix a refund with a roll's change.
   if ((at.part === "goes" || late) && t.kind === "stack" && (move.kind === "change_out" || move.kind === "refund" || ownPush) && !bare) {
-    const mates = ownPush ? ownPushMatesUnder(list, t) : changeMatesUnder(list, t);
+    const loosePot = steps.split?.part === "pot" && move.cutAt !== null && move.cutAt < steps.touch;
+    const mates = ownPush ? ownPushMatesUnder(list, t) : changeMatesUnder(list, t, !!aligned, loosePot ? lands : undefined);
     if (mates.length > 0) {
       const seen = memo ?? new Map<string, DrawnOnMove | null>();
       const size = kindOf(t.kind).size;
@@ -1545,9 +1547,24 @@ const bareAt = (world: Readonly<World>, t: Thing, k: number, seen: Map<string, D
   if (!d || d.part !== "goes" || d.hidden) return null;
   return { p: d.p, yaw: Math.atan2(-2 * (d.q[0] * d.q[2] - d.q[1] * d.q[3]), 1 - 2 * (d.q[1] * d.q[1] + d.q[2] * d.q[2])) };
 };
-/** The stacks of the same roll's change that were lower than `t` in the dealer's grip (a lower nth), lowest first. */
-const changeMatesUnder = (list: readonly Thing[], t: Readonly<Thing>): Thing[] =>
-  list
+/** Lowest first. A split grip places the payment under the returns, even
+ * after an interruption. Before touch there is no grip: the first pot
+ * arrival must pass beneath later ones. Equal arrivals keep stamp order. */
+const changeMatesUnder = (list: readonly Thing[], t: Readonly<Thing>, split: boolean, looseArrival?: number): Thing[] => {
+  const byHeight = (a: Readonly<Thing>, b: Readonly<Thing>): number =>
+    (split ? Number(a.data.spot === "pile") - Number(b.data.spot === "pile") : 0) ||
+    Number(a.data.mvNth) - Number(b.data.mvNth);
+  const below = (g: Thing): boolean => {
+    if (looseArrival !== undefined && g.data.spot === "pot" && g.data.mvCut === t.data.mvCut) {
+      const mate = stepsOnMove(list, g);
+      if (mate?.steps.split?.part === "pot" && mate.move.cutAt !== null && mate.move.cutAt < mate.steps.touch) {
+        const arrival = landingTickOf(ownMove(mate.move), mate.steps, config.clock.tickHz);
+        if (arrival !== looseArrival) return arrival < looseArrival;
+      }
+    }
+    return byHeight(g, t) < 0;
+  };
+  return list
     .filter(
       (g) =>
         !!g &&
@@ -1556,9 +1573,10 @@ const changeMatesUnder = (list: readonly Thing[], t: Readonly<Thing>): Thing[] =
         g.data.mvKind === t.data.mvKind &&
         g.data.mvSeat === t.data.mvSeat &&
         g.data.mvFirst === t.data.mvFirst &&
-        Number(g.data.mvNth) < Number(t.data.mvNth),
+        below(g),
     )
-    .sort((a2, b2) => Number(a2.data.mvNth) - Number(b2.data.mvNth));
+    .sort(byHeight);
+};
 /** The stacks of the same push out of a man's own break (handsteps.ts, `ownBreak`) that were lower than `t` in his grip (a lower nth), lowest first. */
 const ownPushMatesUnder = (list: readonly Thing[], t: Readonly<Thing>): Thing[] =>
   list
