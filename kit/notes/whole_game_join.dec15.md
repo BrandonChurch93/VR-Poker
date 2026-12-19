@@ -1610,3 +1610,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 1:31 PM MT (B13226): own-home diff 52444722ea88a6fc alone on clean 4d61a52cc, MEASURED: whole table.money-xr-live 4 failed 36 passed (crossing, fast throw, both grips; b4cf909b9d5e37a0); hands.letgo-named 2 failed of 2 and hands.mouse-freeplace 1 failed 3 passed, failure lines hash the same as the clean baseline (d53cad5c900e, 136b584fc7a9).
 - MEASURED (print b33): at the first side contact with the roll, live crossing against regrab 'displaced then brush roll': 137 things, 0 differ in body state, 22 differ in data records only; 16 push ticks equal. Not a byte-identical world.
 - STATED: f4fe is not in my store, fetch off. Null-home line is 4d61's unchecked place. Nothing pushed but notes. Headset UNKNOWN.
+
+- 1:41 PM MT (B13242): the lead's two bundles unpacked into my scratch store; f4fe48c00 has the same queries.ts blob as 4d61a52cc. Own-home diff alone on clean f4fe48c00, MEASURED: whole table.money-xr-live 4 failed 36 passed (78b51802eb7abafe); hands.letgo-named 2 failed of 2; hands.mouse-freeplace 1 failed 3 passed (failure lines as the 4d61 baseline). On 4d61a52cc: table.rideover 9 of 9, 244 s.
+- MEASURED (b44): with the diff the stake is sent to its home (-0.3276, 0.2859) in both grips; before (b13) to the unchecked place, cut 0.041 m.
+- MEASURED (b20, b33): the crossing return enters the roll's reach from outside (0.0744 to 0.0669 m), 0.455 m/s level, cos 0.983 to the axis; no touch between ticks 4709 and 4930. Nothing pushed but notes. Headset UNKNOWN.
