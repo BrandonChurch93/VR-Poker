@@ -77,10 +77,48 @@ const LONG = 600_000;
 // beside these hashes; what the night holds today is held by the pairs and by NO_SIREN below.
 // THE NEXT KEY ADDED TO world.game OR world.talk WILL MOVE THESE CHAINS AGAIN. That is a key, not a moved night:
 // NO_SIREN and the pairs tell the two apart.
+// Dec 19, 2026 (the lead's B12345). THE LAST TICKS, THE CHAINS, `clock` AND `said` OF THIS FILE ARE WRITTEN ANEW.
+// MEASURED on the joined src 8d3dd8024a, read twice and the same, and the same on 5ef82909a0. The values before
+// were read once more on the src of 397e6eef5c with today's config, script and sound, and every row of this file
+// as it then stood passes there: nothing shipped moved them, the src did.
+// WHAT DID NOT MOVE, on any seed, in any night of this file: the hands (13 / 18 / 23) and the table's play (301 /
+// 434 / 524 rows; `play` of NO_SIREN stands as it was written). No card, move, pot, winner or dollar moved. With
+// the street on, each siren is in the hand it was in and D1.m15 is said to the same one.
+// WHAT MOVED: when lines start, and which lines are said. Four causes. Each was taken out of a scratch copy and
+// the three no-siren nights read again, row for row (every happening of the game and every line that started):
+//   From 397e6eef5c to the talk's tree before the join (its src/talk/engine.ts is blob 70ca92d01451, its adapter.ts
+//   blob 929fe0e273a3; last ticks 67201 / 96626 / 114227 -> 68029 / 96274 / 114115):
+//   1. A turn call that has not begun when the player has moved is not said (src/talk/engine.ts,
+//      dropWaiting(TURN_CALLS, ...); the lead's word of Dec 17, 2026, 3:14 and 3:25 PM MT).
+//   2. The ante's reminders (A1.m02, A1.m03) are set off by the game's own nudge_due (hand.start with nudgesTold,
+//      then ante.nudge), no longer by a timer of the talk's: a player who pays before the game's tick hears none.
+//   With 1 and 2 taken out of that tree the three nights are 397e6eef5c's, row for row.
+//   From that tree to 8d3dd8024a (-> 66841 / 96371 / 114115):
+//   3. The game's nudge_due at a slow draw is handed to the talk (src/talk/adapter.ts, turn.nudge), and the men
+//      say so there (B6; kit/02-SUBJECT.md, Takes too long). Seeds 2 and 1987; seed 3 has no slow draw.
+//   4. The night is held for Vince's last word when the keys are lost (B12271; adapter.ts,
+//      keysFarewellPending("lost")). Seed 3 alone: B12.17 on ticks 96274 to 96370, and the night is 97 ticks longer.
+//   With 3 and 4 taken out of 8d3dd8024a the three nights are the nights of the tree before the join, row for row.
+// THE LINES, 397e6eef5c -> 8d3dd8024a, no siren: seed 3 loses A1.10 four times and A3.16 once and gains B12.17
+// (523 -> 519); seed 1987 loses A1.10 once and A3.10 once (658 -> 656); on both the same exchanges and stories
+// start in the same hands. SEED 2 IS ANOTHER NIGHT OF TALK OVER THE SAME PLAY (385 -> 393): from hand 2 on the men
+// start other exchanges and stories (then D1.m04, D1.m05, D2.m06, E4.m01, D2.m04, D1.m10; now D1.m10, D1.m04,
+// D2.m02, D1.m07, E4.m01, D2.m03). Its first row that differs is cause 1 (tick 4781: E2.02 is not said after his
+// check of tick 4766). The talk draws every plan of a moment and every pick of an exchange from one seeded stream
+// (engine.ts, createRandom(seed).stream("talk")), so a moment planned once less moves each later draw. MEASURED,
+// every draw of every seeded stream counted with cause 1 in and out: the game's own streams (deal 612 draws, pace
+// 122, player 283, the men 32 / 21 / 22) are the same draw for draw; the talk's stream is the same for 9 draws,
+// then A3.m01's two-line pick of tick 6705 is not made (E2.02 is said at that turn and draws nothing), each later
+// draw is one place earlier, and the pick at hand 2's shuffle, from the same pool of 12, is D1.m10 where it was
+// D1.m04. No exchange or story was going on ticks 4766 to 4781.
+// Each value below has its own line: what it was, what it is.
+//   STANDING   seed 2     chain f9c60e916d371b9e -> d2753cde774098e7    last tick 67,201 -> 66,841
+//              seed 3     chain 76afdc8c1c6a29c2 -> 406a05ee35220bd2    last tick 96,626 -> 96,371
+//              seed 1987  chain 408dc65ceefaf0f4 -> 605438262fd49c81    last tick 114,227 -> 114,115
 const STANDING: Record<number, { chain: string; lastTick: number }> = {
-  2: { chain: "f9c60e916d371b9e", lastTick: 67201 },
-  1987: { chain: "408dc65ceefaf0f4", lastTick: 114227 },
-  3: { chain: "76afdc8c1c6a29c2", lastTick: 96626 },
+  2: { chain: "d2753cde774098e7", lastTick: 66841 },
+  1987: { chain: "605438262fd49c81", lastTick: 114115 },
+  3: { chain: "406a05ee35220bd2", lastTick: 96371 },
 };
 /**
  * The chained sha256 of world.game ALONE of the same nights (the lead's mail B3923 (1), Dec 8, 2026: "so a moved
@@ -99,19 +137,34 @@ const STANDING: Record<number, { chain: string; lastTick: number }> = {
 //   seed 2 ea2edb93d2ecbb64 -> 7f2f6f0a00ebe14e; seed 3 a2783a54a580149d -> b51e370054721356;
 //   seed 1987 d1abd424e7e25f96 -> 485c7d31e9fa5d6e. No last tick moved. What in world.game moved is not read here.
 // Dec 16, 2026 (B8421): moved by world.game.nightLeaving (13a990805); last ticks unchanged.
-const GAME_ALONE: Record<number, string> = { 2: "5d57a099d7e8c0cc", 3: "87ec6a7ef9bf6310", 1987: "c1533a19a5aa9813" };
+// Dec 19, 2026 (B12345), the four causes of the note above STANDING; no row of the table's play moved:
+//   seed 2 5d57a099d7e8c0cc -> 2fe29b32ccb3d8d1; seed 3 87ec6a7ef9bf6310 -> 473bf10e67bfb2cd;
+//   seed 1987 c1533a19a5aa9813 -> f9403d230779f438. What moved in world.game is the ticks of its happenings and
+//   the lines it was told of (line_said).
+const GAME_ALONE: Record<number, string> = { 2: "2fe29b32ccb3d8d1", 3: "473bf10e67bfb2cd", 1987: "f9403d230779f438" };
 // THE LAST TICKS OF THE THREE SIREN NIGHTS, PINNED (Dec 6, 2026, 7:24 PM MT; the lead's B2002, point 4). The nights
 // of two sirens a night (minutes 7 and 14) for seeds 2, 3 and 1987. They are read here so that a move is seen and
 // said. THEY MOVE WITH ANY ENGINE MEND: any change in src/talk/ or in the game that moves a line, a wait or a draw
 // of the seeded generator moves them, and then they are written anew here with the cause, by the lead's word.
 // MEASURED on agent/talk 26f44378d.
 // Dec 15 gameplay join, previously 66283, 96601, 113784. Six starts, no interrupted line.
-const SIREN_LAST_TICK: Record<number, number> = { 2: 66421, 3: 96792, 1987: 114091 };
+// Dec 19, 2026 (B12345, the lead's word of 3:41 AM MT), the four causes of the note above STANDING:
+// 66421 -> 66557, 96792 -> 96541, 114091 -> 114231. Six starts, no interrupted line (rule 2, below). Seed 2's
+// second siren (due tick 50399) starts in hand 11 where it started in hand 10: a story (D2.m06) had started in
+// hand 10, and 014 3.2 keeps a siren out of a hand where an exchange or story has started. MEASURED tick by tick:
+// it was never free to start and held.
+const SIREN_LAST_TICK: Record<number, number> = { 2: 66557, 3: 96541, 1987: 114231 };
 // THE SAME FOR THE HARD SCHEDULE (Dec 6, 2026, 7:35 PM MT; the lead's B2019, point 2): the nights of a siren due
 // every 24 s from second 30, seeds 2, 3 and 1987. THEY MOVE WITH ANY ENGINE MEND, as the three above do, and are
 // written anew here with the cause, by the lead's word. MEASURED on agent/talk 26f44378d and again on 7f67aa384.
 // Same join, previously 65434, 95469, 114550. 180 starts, no interrupted line.
-const HARD_LAST_TICK: Record<number, number> = { 2: 65493, 3: 95662, 1987: 113243 };
+// Dec 19, 2026 (B12345, the lead's word of 3:41 AM MT), the same four causes: 65493 -> 65421, 95662 -> 95543,
+// 113243 -> 114735. 174 starts (40, 62 and 72) where there were 180 (45, 61 and 74), no interrupted line (rule 2,
+// below). Seed 2's siren 40 (due tick 57959) waits 113.9 s: with cause 2 no ante reminder is said in hand 12, the
+// shuffle is 72 ticks sooner and an exchange (D1.m13) starts at tick 57925, before the siren is due; 014 3.2 then
+// keeps it out of hand 12. MEASURED tick by tick over all 40: not calm or the hand's rule on every held tick,
+// never free to start and held; nothing held it in hand 13 but lines of level 2.
+const HARD_LAST_TICK: Record<number, number> = { 2: 65421, 3: 95543, 1987: 114735 };
 // THE NIGHTS WITH THE ROOM'S OWN STREET ON, PINNED (Dec 7, 2026, 2:00 AM MT; the lead's B2269, point 3, and B2309,
 // point 7). These are the nights the game plays: no tick is given here, the room asks for each siren itself
 // (src/scenes/room/street.ts: siren 1 due from the start of a hand of 5 to 8, siren 2 in half the nights from a
@@ -127,10 +180,18 @@ const HARD_LAST_TICK: Record<number, number> = { 2: 65493, 3: 95662, 1987: 11324
 // Dec 15 gameplay join. Same hands and answers, same line counts as above. The ticks
 // below use the room's actual street, including a wait for a clear gap at the table.
 // Dec 16, 2026 (B8421): chain moved by world.game.nightLeaving (13a990805); lastTick, lines, and sirens unchanged.
+// Dec 19, 2026 (B12345), the four causes of the note above STANDING. Each siren is in the hand it was in, and
+// D1.m15 is said to the first and not to the second, as before; the ticks, the lines and the chains moved:
+//   seed 2     last tick 67,217 -> 66,557    chain 5632beab3cf09ecb -> 867423ec94207aa1    lines 387 -> 391
+//              due 26508 -> 26278, started 31364 -> 31236 (hand 6); due 65776 -> 65116, started 66590 -> 65930 (hand 13)
+//   seed 3     last tick 96,648 -> 96,393    chain 3b27494b51c83f8d -> 86fe12b43b10b680    lines 527 -> 523
+//              due 21912 -> 21782, started 21984 -> 21854 (hand 5); due 65021 -> 64821, started 65093 -> 64893 (hand 13)
+//   seed 1987  last tick 114,227 -> 114,115  chain 9bdd82985f25be98 -> 30a6a37e69003fb1    lines 661 -> 659
+//              due 28384 -> 28396, started 38176 -> 38098 (hand 8); due 75072 -> 74960, started 75144 -> 75032 (hand 15)
 const STREET_ON: Record<number, { chain: string; lastTick: number; lines: number; sirens: [number, number, number, boolean][] }> = {
-  2: { chain: "5632beab3cf09ecb", lastTick: 67217, lines: 387, sirens: [[26508, 31364, 6, true], [65776, 66590, 13, false]] },
-  3: { chain: "3b27494b51c83f8d", lastTick: 96648, lines: 527, sirens: [[21912, 21984, 5, true], [65021, 65093, 13, false]] },
-  1987: { chain: "9bdd82985f25be98", lastTick: 114227, lines: 661, sirens: [[28384, 38176, 8, true], [75072, 75144, 15, false]] },
+  2: { chain: "867423ec94207aa1", lastTick: 66557, lines: 391, sirens: [[26278, 31236, 6, true], [65116, 65930, 13, false]] },
+  3: { chain: "86fe12b43b10b680", lastTick: 96393, lines: 523, sirens: [[21782, 21854, 5, true], [64821, 64893, 13, false]] },
+  1987: { chain: "30a6a37e69003fb1", lastTick: 114115, lines: 659, sirens: [[28396, 38098, 8, true], [74960, 75032, 15, false]] },
 };
 const TWO_A_NIGHT = "two a night (minutes 7 and 14)";
 const HARD = "one every 24 s from second 30";
@@ -378,11 +439,16 @@ const nightOf = (schedule: string, seed: number): SirenNight => scheduleOf(sched
  * line, a wait or a draw of the seeded generator, as the last ticks do, and are then written anew here with the
  * cause, by the lead's word.
  * MEASURED on d2fb45fba1 and, the same, on 397e6eef5c.
+ * Dec 19, 2026 (B12345), the four causes of the note above STANDING. `hands` and `play` stand as they were written:
+ *   seed 2     last tick 67201 -> 66841     clock 854d7bd74a7a8d80 -> b8c8a158cc269e94    said 385, 91367cade26d8f1f -> 393, dc1c53e0ba3fa75d
+ *   seed 3     last tick 96626 -> 96371     clock bbf8d9a1d6d72977 -> 72d188286a4d5900    said 523, 04994ed95d462688 -> 519, 9029040b296ed1f9
+ *   seed 1987  last tick 114227 -> 114115   clock 609a2c099eaa9c28 -> f68c5b18b7e798b1    said 658, 90e29c2b104406a3 -> 656, 09243050f70efd8f
+ * MEASURED on 8d3dd8024a, twice and the same.
  */
 const NO_SIREN: Record<number, { lastTick: number; hands: number; play: [number, string]; clock: string; said: [number, string] }> = {
-  2: { lastTick: 67201, hands: 13, play: [301, "9acf0bb062e5fdf0"], clock: "854d7bd74a7a8d80", said: [385, "91367cade26d8f1f"] },
-  3: { lastTick: 96626, hands: 18, play: [434, "a7a764f8d60c2287"], clock: "bbf8d9a1d6d72977", said: [523, "04994ed95d462688"] },
-  1987: { lastTick: 114227, hands: 23, play: [524, "d7824da3a7f5e880"], clock: "609a2c099eaa9c28", said: [658, "90e29c2b104406a3"] },
+  2: { lastTick: 66841, hands: 13, play: [301, "9acf0bb062e5fdf0"], clock: "b8c8a158cc269e94", said: [393, "dc1c53e0ba3fa75d"] },
+  3: { lastTick: 96371, hands: 18, play: [434, "a7a764f8d60c2287"], clock: "72d188286a4d5900", said: [519, "9029040b296ed1f9"] },
+  1987: { lastTick: 114115, hands: 23, play: [524, "d7824da3a7f5e880"], clock: "f68c5b18b7e798b1", said: [656, "09243050f70efd8f"] },
 };
 const quietEnd = (n: SirenNight, i: number): number => n.sirens[i].quietEndTick ?? n.lastTick + 1;
 /** The siren whose quiet this tick is in, or -1. */
