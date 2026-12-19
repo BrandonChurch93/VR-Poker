@@ -1526,3 +1526,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
   MEASURED (unit, private files): focused first-tick file, 9 cases: base 9 failed (source kinds stay lost), H1 (live.at) 9 failed (queued press taken and dropped), H3 (observe only when the caller gives one) 9 passed; the five session unit files 8 passed on all three.
   MEASURED: trial2 keys/mouse list 16 files 156 passed (kept as record; trial rejected). trial4 (ring comes back by the stroke in reverse while the keys are on offer) written, not yet run.
   Nothing committed but this note; no build, no capture, no fetch.
+
+- 8:48 AM MT Dec 19 (joiner): B12649 bundle 96f55722b737 MEASURED verified, a8ed5d736fba unbundled (no fetch); job g7 queued next in the one lane (typecheck, fan-motion, mouse-fanrow, whole unchanged room.shaders, keys files). NOT RUN yet.
+- MEASURED (emulator; real headset UNKNOWN): H3 live diag, tick after the break: source kinds tracked/tracked, lostTicks 0, game tracked false/false; whole engine.headset on H3 running.
+- MEASURED keys trial4 (mouse.ts + system.ts, private, no commit): 20 controls 20 passed, regression 5 passed; page.seatpress, replay, 16-file list NOT RUN yet.
+- No push but this note, no fetch, no picture, no build, no paid call.
