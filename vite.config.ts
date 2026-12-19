@@ -171,6 +171,7 @@ const BROWSER_TESTS = [
   // tests/shop.printpicture.browser opens pages (the lead's B5253 (4), B5338 (b)); listed here by the shop by rule 7.
   "tests/shop.printpicture.browser.test.ts",
   "tests/room.shaders.test.ts",
+  "tests/room.effects-contact-reset.browser.test.ts",
   "tests/scene.sal.collar.browser.test.ts",
   // tests/scene.sal.collar-fold-dark.browser opens a page (the lead's B4611); listed here by Sal's second builder by rule 7.
   "tests/scene.sal.collar-fold-dark.browser.test.ts",
