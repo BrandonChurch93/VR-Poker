@@ -1393,3 +1393,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 11:16 PM MT Dec 18, B12236, MEASURED compact mouse pile press test v4 (3 rows): lead's tree Tests 3 passed (3); A1 stock 3 passed (3); A1 B12196 alone 3 failed (3) and A1 B12196 + my take rule 3 failed (3), each at the look flag.
 - MEASURED 17 mouse points, lead's tree: deck at draw, discards after fold, deck after fold: look on 0, named 0, in a hand 0, told 0, moved 0 mm. A1 B12196 alone at the discards: look on 17 of 17.
 - MEASURED my held-card probe shut the hand 423 mm from Sal's card (the card moved): not a closing on it; corrected to NOT MEASURED. Mail 2482 sent 11:11 PM. pa1 back at base.
+
+- 11:26 PM MT Dec 18, B12236 on the lead's tree (scratch), MEASURED controller side: my deck rows v8 + keys-hands Tests 8 passed (8); pile displacement probe 0.00 mm in all 8 rows (A1 stock 10.55 / 14.15 mm); men's-cards probe 5 rows equal in every field to my A1 variant.
+- MEASURED mid-flight closings (3 cards) and a closing on Sal's still held card: nothing taken; rows equal A1 stock in every field. Mail 2483 sent 11:21 PM with a correction of my held-card probe.
+- Running: hands control groups on the lead's tree. UNKNOWN until read. Nothing pushed but notes.
