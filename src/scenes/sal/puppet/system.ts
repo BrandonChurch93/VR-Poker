@@ -1071,7 +1071,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // Who began to speak when (src/scenes/men/saidto.ts): read on every tick, kept outside the world.
     noteTalk(world);
     // The line he is saying, from the talk as it stood a tick ago (the talk steps after the men).
-    const mine = hisRow(world, me, T, ctx, world.talk.speaking.find((l) => l.speaker === me && l.cutTick === null && l.endTick > T));
+    const mine = hisRow(world, me, T, ctx, world.talk.speaking.find((l) => l.speaker === me && (l.cutTick === null || l.cutTick > T) && l.endTick > T));
     // HIS FACE TAKES A ROW UP ON THE TICK HIS STEP FIRST READS IT (the lead's B2279 (2), Dec 7, 2026), not on his
     // next puppet step: MEASURED on 5609903a, three nights of the page (seeds 2, 1987, 3, the list read), 1,606
     // plays: his state named a play 2, 3, 4 or 5 ticks after its start tick (378, 397, 398 and 433 plays), so
