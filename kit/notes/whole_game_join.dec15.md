@@ -1575,3 +1575,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - Local commit 48b83bf749271e8ac2c38948584b8fe22198e16b (tree b63eaa82c9bc, parent 4d61a52cc; S8b + S9 + keys trial6 + lead B12904), in my store only, NOT pushed; bundle sha256 97cc47fcb9b9c6ec sent to the lead.
 - MEASURED on its content (mouse/emulator): typecheck 0; keys files 55/55; refusal/night 25/25; room.shaders 2/2; sound start 16 files 290 tests; game.night + engine.keysnight 26/26; engine.headset 8/8. Real headset UNKNOWN.
 - Queued on it: parts + every-tick hand check (CPU), page.seatpress, held-keys, 14 keys/mouse files, 19 reconnection files, sound family. No build, capture, fetch or paid call.
+
+### 11:51 AM MT heartbeat (48b83bf74, sparse RAM tree)
+- MEASURED on 48b83bf74 content since the last note: page.seatpress 12/12; engine.headset 8/8; held-keys 18 files 119 tests; 14 keys/mouse files 147 tests; every-tick hand check 17 PASS 0 FAIL. RED: parts check 1815 of 1838 (23 sound stand-ins in the register, exit 1).
+- My RAM tree is sparse (pipeline, audio, kit, out, references skipped; public a symlink). Determinism, build, hostcheck, whole suite NOT RUN here (5 GiB rule). Real headset UNKNOWN.
+- Running: game/core 16 files; queued determinism-named 18 files, reconnection 19, sound family. 48b83bf74 stays local, not pushed.
