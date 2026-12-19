@@ -60,6 +60,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 904, Dec 19, 2026, 9:12:52 AM MT. Decision needed: None. Attached VR Poker - Working Look 2654 - No pickup on returning with closed hands and 2655 - Taking the ten after reopening (832x468; 8c9264b1 and 819bbbfa, receiptT/out/work/lead/B12503.JVF0uGZ3/Status904). STATED by seat_input_tester on 4bc87c256, WebXR emulator: no grab through 96 ticks with grips closed ($200 and $30). Reopened then gripped at 3730, carry 3778, release 3794, charged once by 3871, deal 4173 ($190 and $40, $800 in play). Not a public or physical Quest test. Reattached the latest finished VR Poker - Preview 01 - One Whole Hand - 1280x720 (167 s; not a new render). Next Look 2656.
+
 - Status 903, Dec 19, 2026, 9:00:33 AM MT. Decision needed: None. Attached VR Poker - Working Look 2651 - Ten dollars in the left hand, 2652 - Five cards on the return visit, 2653 - Knocking to check in stereo (832x468, 4be64a06, be82d57c, b43d3d3e after attachment). MEASURED report 21af427935938f17d688740f46f56b82d3af662e715bbe94d751613f857b8a89: emulator 43416dde6, second visit, ticks 296, 1393, 1433. One $10 ante from $200/$30 to $190/$40 then one free check. 209/209 HTTP 200, no errors. Twenty deal events, five decodes, no starts: not proof of playback or of 4bc87c256. Attached newest finished VR Poker - Preview 01 - One Whole Hand - 1280x720, 167 s, H.264/AAC at 30 fps. No new render, no second address. Physical Quest UNKNOWN.
 
 - Status 902, Dec 19, 2026, 8:49:59 AM MT. Decision needed: None. Attached VR Poker - Working Look 2647 - Watch before the ante in stereo (832x468, 142f7d2a, 43416dde6, controller emulator, seed 1987, k3613, Help closed, $200 and a $30 pot). Looks 2648 - Ordering darts in an earlier shop test, 2649 - Darts delivered in the earlier shop test and 2650 - Earlier view of all eighteen shop items (1280x720, 6cd0972b, 5abe9f2d and 7f9ce908 on the copies after sharing) are earlier gameplay, not the current checkout trial. See receiptT/out/work/lead/Status902. No second pair of discard/deal stills sent. Reattached VR Poker - Preview 01 - One Whole Hand - 1280x720 from grabT, not a new capture. Next Look 2651.
@@ -1272,15 +1274,17 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 19, 2026, 9:00 AM MT
+- Tick: Dec 19, 2026, 9:14 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 308 h 31 min (open); phase 4 308 h 31 min (open); phase 5 308 h 31 min (open); phase 6 83 h 46 min (open); phase 7 83 h 46 min (open).
-- Last status: Dec 19, 2026, 9:00 AM MT, 0 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 308 h 45 min (open); phase 4 308 h 45 min (open); phase 5 308 h 45 min (open); phase 6 84 h 00 min (open); phase 7 84 h 00 min (open).
+- Last status: Dec 19, 2026, 9:12 AM MT, 2 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
+
+Dec 19, 9:12 AM MT. 0 through 2 done; 3 held for gameplay at Brandon's request; 4 through 7 active; 8 pending. No phase or review closed. Controller re-entry, desktop hand timing, Sal's handoff and recovery of audio still under test.
 
 Dec 19, 9:00 AM MT. 0 to 2 done, 3 paused for gameplay, 4 through 7 active, 8 pending. XR resume read on gameplay only. No release, review, quality round or purchase.
 
@@ -5004,6 +5008,12 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 
 - B12656 to B12662, 8:57 to 9:01 AM MT. B12657 gameplay overlay to wager tester. B12660 B12654-xr.bundle (4,427 bytes, c79a45e3f01e539a7293db848393aa77618ae112fb638a69d1583377fc786d02) to whole_game_joiner. B12661 men_builder can continue until 10:35 AM. Reconcile keys trial4 with the single-card geometry only where needed. Keep two-tens pickup, release, settle and one $20 call; no extra free-place requests. STATED S1 first line A10.01 restarted after a stalled transfer, not while data kept moving. Check more rows and exit. No hearing or physical headset claim.
 
+- B12663 to B12666, Dec 19, 9:01 to 9:06 AM MT. MEASURED on scratch only: B12663-free-return.log right 4,0 still reaches 0.798327 m instead of at most 0.71. B12665-ante and B12663 control and trial traces retained. Sent the 43416dde6 to 4bc87c256 overlay. C yaw improved the stationary wrist (0.559999 m; side 12.505, drawn 12.435 degrees); B12666-C-up.log still has 11 far ticks on regrip and 49 on place (9140 to 9188, 0.612591 m at 9163). Sent C and control logs to wager_browser_tester. Watch faults are separate. No changed thresholds.
+
+- B12667 to B12672, 9:06 to 9:12 AM MT. MEASURED B12667-menbase67.log 10 of 15 in Sal's payment handoff control, men67 28 of 28 including idle in 175.08 s. Keep separate pending adjacent fine, call, raise and cut cases. In B12668 and B12672 the two hands pass different objects on their way to lay down the first ante. MEASURED B12672-lay.log: cancellation passes twice; left charge 3951, right 3949, both must be 3950. No timer or rule change; trace clearance, release and flight. Table builder's F1 withdrawn; keep N private until both boundary failures have controls.
+
+- B12673 to B12677, 9:11 to 9:15 AM MT. B12674 wider Sal checks. S1b scratch pack73: B12675 types clean, 142 tests passed but sound.music did not load the missing mix module in this sparse copy. Restored 4bc87c256-matched mix, sheet, timing, hear, row languages and links to its five supplied recordings in scratch; rerun B12676. B12677 extends men67 with seven unchanged neighboring tests. STATED by hand_preview_operator: all three late cancels leave all five, fresh 4,0 trade continues to a new turn. Check the reported wrist jumps. No buy, deployment or quality work.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -5131,6 +5141,8 @@ none
 none
 
 ## Open items
+
+- Dec 19, 9:15 AM MT. Keep the first ante's settlement, charge and turn exact for both hands. Check returned cards, cancel, two-tens regrip, keys and watch together. Finish character handoffs, clippers, darts and cigar, glass and shop orders, stalled transfers, exit and stereo re-entry. Then the joined checks, shader and parts proofs, determinism, full night capture, hostcheck, guest access, freeze, QA and handoff documents. Public T8 unchanged; headset access through the frame and real Quest behavior not proven.
 
 - Dec 19, 9:01 AM MT. Finish right first ante, second ten, two-way card inspection, keys offer/take-back, throw and free card recovery. Check joined XR resume, shader proof, audio stalls and exit, character cash handoff and shop interactions. Then joined suites, parts, grips, determinism, full-night capture, hostcheck and guest tests on one commit, freeze, QA, README and FILMING. Public T8 unchanged. Physical Quest UNKNOWN.
 
@@ -5855,6 +5867,8 @@ none
 
 ## Running jobs
 
+- Dec 19, 9:15 AM MT. CPU only, under receiptT/out/work/lead/B12503.JVF0uGZ3. B12655 and B12663 to 73, 75 closed. 78797 B12674-men.log from 9:11:53 (305 s expected, cap 610 s), 51532 B12677-men-near.log from 9:14:02 (390 s expected, cap 780 s), 37861 B12676-near.log from 9:14:40 (68 s expected, cap 136 s). No local build or render below the 5 GB disk floor.
+
 - Dec 19, 9:00 AM MT. CPU tests only, receiptT/out/work/lead/B12503.JVF0uGZ3. 87812, 49934, B12652 and B12654 done. 99131 B12655 ante 2/4 then fan-draw 2/2; free-return from 8:58:41, expected 160 s, hard cap 320 s. No local renders or game builds under the 5 GB disk floor.
 
 - Dec 19, 8:51 AM MT. CPU only in receiptT/out/work/lead/B12503.JVF0uGZ3. 64769 timed out, exit 124. 87812 B12641-neighbors.log from 8:44:25, expected 450 s, cap 900 s. Seven suites passed so far, keys-hand draw failed, await details. 49934 B12651-draw.log from 8:50:46, expected 130 s, cap 260 s. B12631 and B12650 complete. No local builds or renders below 5 GB free.
@@ -6547,6 +6561,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 19, 9:14 AM MT. Ten running, confirmed. AM MT limits: table_builder_twentyone 9:42 darts and cigar, shop_wire_builder 9:42 glass, hand_preview_operator 9:43 cancel and trade, talk_builder 9:48 stalled sound and shutdown, seat_input_tester 9:50 stereo and browser audio, wager_browser_tester 9:50 regrip and place, whole_game_joiner 9:53 XR, keys, fan and shaders, shop_builder 9:55 checkout and takeoff, table_builder_twenty 10:14 clippers, men_builder 10:35 Sal payments. No replacements.
 
 - Dec 19, 9:00 AM MT. All ten confirmed running. AM MT limits: table_builder_twentyone 9:42 darts and cigar, shop_wire_builder 9:42 glass, hand_preview_operator 9:43 pickup and trade, talk_builder 9:48 S1 audio recovery, seat_input_tester 9:50 stereo and browser audio, wager_browser_tester 9:50 wager regrip and reversal, whole_game_joiner 9:53 XR/keys/fan and shaders, shop_builder 9:55 checkout and takeoff, table_builder_twenty 10:14 clippers, men_builder 10:35 Sal payment. Twenty-minute receipts, no new agents.
 
@@ -9085,6 +9101,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 19, 9:15 AM MT. Main fetched, fast-forward checked at 9b244d071e78c19aa11aa293118116a7eba93129. Gameplay remote still 4bc87c256af318d264fad71885d5175573389ddf. Only clock and journal to main for Status 904.
+
 - Dec 19, 9:00 AM MT. MEASURED remote lead/gameplay-096ef406 at 4bc87c256af318d264fad71885d5175573389ddf over a8ed5d736, three files. Main fetched and fast-forward checked at 980749c8b15bc45a9671ad070a044198593e1a05. Only clock and journal to main for 903, no deployment.
 
 - Dec 19, 8:51 AM MT. Main fetched and checked fast-forward only against 3fdde2012b8850e846a6f89a4ebf8315bbed24c6 for the status 902 journal. Gameplay separate at a8ed5d736, verified against its origin tracking ref. No deployment.
@@ -9757,6 +9775,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 19, 2026, 9:12:52.595 AM MT. Status 904, 12m19.376s after 903, routine notice suppressed, nothing held. 905 window 9:22:52.595 to 9:42:52.595 AM MT. MEASURED 14 configured pictures, 15 strict hashes, 16 matching Git objects on protected copies against 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Ledger 8d34d6f9: 501 eleven_v4 entries 16,909 and 341 effects 8,498 total 25,407 of 25,000. All running sums agree; no purchase. Quality 0 of 36 h, 18 reserved, no score or lowest unit. No manager routing.
 
 - Dec 19, 2026, 9:00:33.219 AM MT. Status 903, 10m33.901s since 902. Routine notice suppressed; nothing held. 904 window 9:10:33.219 to 9:30:33.219 AM MT. MEASURED 14/14 configured pictures, 15/15 strict checks and 16/16 objects against tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798 on the protected copy. Ledger 8d34d6f9: 501 eleven_v4 charges 16,909 plus 341 effects 8,498; all running totals agree, 25,407 against the 25,000 personal cap. Nothing bought. Quality 0/36 h with 18 held, no score or lowest scene.
 
