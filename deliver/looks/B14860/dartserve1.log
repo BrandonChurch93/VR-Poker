@@ -1,0 +1,36 @@
+green
+  green
+  green
+  green
+  green
+  green
+  green
+  green
+  green
+  green
+  green
+  green
+  green
+  green
+  green
+  green
+ ✓  unit  tests/shop.dartserve.test.ts (28 tests) 104591ms
+     ✓ (1) Sal takes a price, five cards in his left: hit +153  8535ms
+     ✓ (2) Sal takes a price, five cards in his left: the toss 110 ticks later  6291ms
+     ✓ (3) control: Sal idle, five cards in his left: his right hand catches  5400ms
+     ✓ (4) control: Sal takes a price, no card in his left: his left hand catches  4062ms
+     ✓ (5) control: Vince idle: he catches it and it stands in the bull  5483ms
+     ✓ (6) Sal takes a price, five cards: the hit on the take's last tick but one  5492ms
+     ✓ (7) Sal takes a price, five cards: the hit on the take's last tick  6271ms
+     ✓ (8) Sal has taken a price, five cards: the hit on the first tick after the take, the tick the shop's reach begins  6873ms
+     ✓ (9) Sal has taken a price, the reach under begun, his body not yet in the serve  6832ms
+     ✓ (10) Sal serves, the reach under  6661ms
+     ✓ (11) Sal serves, the slide's last tick but one  7012ms
+     ✓ (12) Sal serves, the slide's last tick: the shop's serve over when a catch would begin, his hand not home  6944ms
+     ✓ (13) his body still in the serve, the shop's serve over, his hand not home  6664ms
+     ✓ (14) control: after the serve, idle: his right hand catches  7391ms
+     ✓ (15) his body still in the serve, the last tick the serve's plan has his hand out  7396ms
+     ✓ (16) control: his body still in the serve, the first tick the serve's plan has his hand home: his right hand catches  7275ms
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+   Duration  110.05s (transform 4.24s, setup 0ms, import 5.24s, tests 104.59s, environment 0ms)

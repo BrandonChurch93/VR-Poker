@@ -1,0 +1,98 @@
+RUN  v4.1.12 /home/user/workspace/dart
+
+stdout | tests/shop.darts-live-gap.test.ts > buy and throw during a turn; tidy only unseen fallen darts in the gap, ante and buy again
+MEASURED {
+  shots: [
+    { id: 'bought.1', tick: 2937, speed: 3.1439249864899805 },
+    { id: 'bought.1.2', tick: 3393, speed: 2.9347440309072526 },
+    { id: 'bought.1.3', tick: 3805, speed: 2.416204370310121 },
+    { id: 'bought.2', tick: 5160, speed: 7.922148592919263 },
+    { id: 'bought.2.2', tick: 5572, speed: 1.1221924463589095 },
+    { id: 'bought.3', tick: 11756, speed: 2.3614204801794982 }
+  ],
+  contact: [
+    {
+      id: 'bought.1',
+      what: 'hit',
+      on: 'Sal',
+      speed: 2.424492759214355,
+      tick: 2959
+    },
+    {
+      id: 'bought.1.2',
+      what: 'hit',
+      on: 'Vince',
+      speed: 2.6708334154077473,
+      tick: 3408
+    },
+    {
+      id: 'bought.1.3',
+      what: 'hit',
+      on: 'Donnie',
+      speed: 2.2369091797230665,
+      tick: 3816
+    },
+    {
+      id: 'bought.1.3',
+      what: 'landed',
+      on: 'floor',
+      speed: 4.501560000000002,
+      tick: 3838
+    },
+    {
+      id: 'bought.1.3',
+      what: 'left_table',
+      on: 'floor',
+      speed: 0.44359489206899255,
+      tick: 3841
+    },
+    {
+      id: 'bought.2',
+      what: 'hit',
+      on: 'wall',
+      speed: 7.238018732239235,
+      tick: 5181
+    },
+    {
+      id: 'bought.2.2',
+      what: 'landed',
+      on: 'rail',
+      speed: 2.1509549999999997,
+      tick: 5581
+    },
+    {
+      id: 'bought.2.2',
+      what: 'landed',
+      on: 'floor',
+      speed: 3.84225,
+      tick: 5610
+    },
+    {
+      id: 'bought.2.2',
+      what: 'left_table',
+      on: 'floor',
+      speed: 0.3377948311173281,
+      tick: 5612
+    },
+    {
+      id: 'bought.3',
+      what: 'landed',
+      on: 'rail',
+      speed: 3.083054975,
+      tick: 11761
+    }
+  ],
+  seen: 40,
+  mixed: 12,
+  swept: [ [ 'bought.2.2', 8767 ], [ 'bought.1.3', 8783 ] ],
+  antes: 2,
+  paid: 3
+}
+
+ ✓  unit  tests/shop.darts-live-gap.test.ts (2 tests | 1 skipped) 29688ms
+   ✓ buy and throw during a turn; tidy only unseen fallen darts in the gap, ante and buy again  29686ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 1 skipped (2)
+   Start at  22:29:24
+   Duration  33.73s (transform 3.03s, setup 0ms, import 3.87s, tests 29.69s, environment 0ms)
