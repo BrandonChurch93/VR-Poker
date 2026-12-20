@@ -144,7 +144,11 @@ it("Vince takes only the pouring second beer, then gives it back at hand end", (
 
   const take=(s:HandSide,t:Thing)=>{
     const shape=tablePort.shape(w,t.id)!,down=graspPose(s,config,shape);
-    go(s,up(down,.16),42);go(s,down,18);step(6);
+    // Clear the neck before travelling horizontally (controller-pour/served).
+    const tall=t.kind==="beer_bottle";
+    if(tall) go(s,up(hands[s],.25),24);
+    go(s,up(down,tall?.33:.16),42);go(s,down,tall?34:18);step(6);
+    if(tall) console.log("GRASP",JSON.stringify([w.tick,t.id,t.p,down.p,w.hands[s].wrist.p,limits]));
     hands[s]={...down,...closedFor(gripFor(s,shape))};
     step(28);
     expect(w.hands[s].holds).toBe(t.id);
