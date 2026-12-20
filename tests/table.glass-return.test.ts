@@ -8,7 +8,9 @@ import { handbackPoseAt } from "../src/scenes/sal/puppet/handback";
 import { system } from "../src/scenes/table";
 import { stepDrinks, MAN_SIP_L } from "../src/scenes/table/drinks";
 import { stepLiquids, tiltOf } from "../src/scenes/table/glass";
-import { TABLE } from "../src/scenes/table/layout";
+import { glassReturnAt, stepGlassReturn } from "../src/scenes/table/glass-return";
+import { kindOf, plainRadius, qAxis, qMul, qOnItsSide, qTurn } from "../src/scenes/table/kinds";
+import { SEATS, TABLE } from "../src/scenes/table/layout";
 import { litresOf, lostByLean, mouthPointOf, stepPours } from "../src/scenes/table/pour";
 import { layAt, letFly, thingById } from "../src/scenes/table/things";
 import { readTheList } from "../src/sound/testing/listread";
@@ -16,6 +18,16 @@ import { readTheList } from "../src/sound/testing/listread";
 const clock = clockNumbers();
 const k = clock.tickHz / clock.puppetStepHz;
 beforeAll(async () => { await readTheList(); });
+
+// Measure in the moving glass's frame, independently of the arm solve.
+function contact(g: Thing, at: Vec3) {
+  const [x, y, z, w] = g.q;
+  const offset: Vec3 = [at[0] - g.p[0], at[1] - g.p[1], at[2] - g.p[2]];
+  const local = qTurn([-x, -y, -z, w], offset);
+  if (Math.abs(Math.hypot(local[0], local[2]) - plainRadius(kindOf("glass"))) > 1e-7 ||
+      Math.abs(local[1]) > 1e-7 || offset[1] < -1e-7) throw Error("Index off wall or underneath glass");
+  return local;
+}
 
 it.each([
   ["miss", 1.25, -0.263], ["tip", 1.25, -0.143], ["break", 3.8, -0.143],
@@ -43,6 +55,7 @@ it.each([
     // Debris stays at impact; the new vessel is a different physical object.
     if (g.where === "man" && pose && pose.R.share > 0.95) {
       if (Math.hypot(...g.p.map((x, j) => x - pose.R.at[j])) > 0.05) throw Error("Empty hand");
+      contact(g, pose.R.at);
       if (step > 1e-6) carried++;
     }
     if (pose && pose.R.share > 0) reach++;
@@ -113,4 +126,44 @@ it("a blocked hand can span the hand boundary; a displacement alone does not spi
   expect(returns).toBe(1);
   expect(g.p).toEqual(home);
   expect(g.data.fill).toBe(0.31);
+});
+
+it.each(["Sal", "Vince", "Donnie"] as const)("%s keeps the same exterior contact through a fall in any direction", man => {
+  const w = emptyWorld(config, 1987);
+  system.init(w, { config, clock, random: createRandom(1987) });
+  w.men[man].action = "idle";
+  const g = thingById(w.things, "glass." + man)!, home = g.p.slice();
+  const [x, z] = SEATS[man].facing;
+  const endOn = Math.atan2(-x - 0.4 * z, -z + 0.4 * x);
+  const yaws = [endOn - 1e-7, endOn, endOn + 1e-7, endOn + Math.PI,
+    ...Array.from({ length: 24 }, (_, i) => i * Math.PI / 12)];
+  let maxStep = 0, slip = 0;
+  for (const yaw of yaws) for (const angle of [0, Math.PI / 4, Math.PI / 2]) {
+    const q = angle === Math.PI / 2 ? qOnItsSide(yaw) : qMul(qAxis([0, 1, 0], yaw), qAxis([1, 0, 0], angle));
+    g.data.tip = angle > 0;
+    layAt(w.things, g, home[0] + x * 0.08, home[2] + z * 0.08, q);
+    let initial: Vec3 | undefined, last: Vec3 | undefined;
+    for (let age = 0; age <= 41; age++) {
+      w.tick = 50 + age;
+      stepGlassReturn(w, g, w.tick, clock);
+      const pose = glassReturnAt(w.things, man, w.tick);
+      if ((g.where === "man") !== (age >= 10 && age < 29)) throw Error("Carry timing");
+      if (age === 0 || age === 41) {
+        expect(pose).toBeNull();
+        continue;
+      }
+      if (!pose || (pose.share === 1) !== (age >= 10 && age <= 29)) throw Error("Grip timing");
+      const local = contact(g, pose.at);
+      if (initial) slip = Math.max(slip, Math.hypot(...local.map((v, j) => v - initial![j])));
+      if (last) maxStep = Math.max(maxStep, Math.hypot(...pose.at.map((v, j) => v - last![j])));
+      initial ??= local;
+      last = pose.at;
+    }
+    expect(g.data.glassGripX).toBeUndefined();
+    expect(g.data.glassGripZ).toBeUndefined();
+    expect(tiltOf(g)).toBeLessThan(0.01);
+  }
+  console.log({ man, maxStep, slip });
+  expect(maxStep).toBeLessThan(0.05);
+  expect(slip).toBeLessThan(1e-7);
 });

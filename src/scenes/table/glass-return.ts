@@ -11,7 +11,7 @@ import { knownNextTick } from "../men/known";
 import { hasPhysical } from "../men/physicals";
 import { carriedGlassOf, glassManOf } from "./glasshold";
 import { hyp2 } from "./hyp";
-import { kindOf, qUnit } from "./kinds";
+import { kindOf, plainRadius, qAxis, qMul, qTurn, qUnit, unit } from "./kinds";
 import { footprintOf, gapBetween, LANDING, shapeAt } from "./landing";
 import { placeOf, SEATS, TABLE } from "./layout";
 import { layAt, thingById } from "./things";
@@ -86,13 +86,47 @@ function replace(t: Thing, man: ManName) {
   t.q = [0, 0, 0, 1];
 }
 
+// Swing about the horizontal hinge of the fall. Unwinding the glass's
+// yaw as well would spin the point under the finger around the tumbler.
+const vertical: Vec3 = [0, 1, 0];
+function tiltFrame(g: Thing) {
+  const [x, y, z] = g.data.broken ? vertical : qTurn(g.q, vertical);
+  const span = hyp2(x, z);
+  const hinge: Vec3 = span > 1e-8 ? [z / span, 0, -x / span] : [1, 0, 0];
+  return { hinge, angle: Math.atan2(span, y) };
+}
+
+// Choose the wall facing the wrist, expressed with the glass upright.
+// If that wall is underneath, reach around the nearer flank instead.
+// Choose once, not by projecting the approach afresh on every tick.
+function wall(g: Thing, man: ManName): Vec3 {
+  const [x, z] = SEATS[man].facing;
+  const near = unit([-x - 0.4 * z, 0, -z + 0.4 * x]);
+  const { hinge: [hx, , hz], angle } = tiltFrame(g);
+  const across = near[0] * hx + near[2] * hz;
+  const down = near[2] * hx - near[0] * hz;
+  if (angle < 1e-8 || down <= 0) return near;
+  // An end-on fall has no nearer flank. Bias to one side and above
+  // the centre line rather than normalising a vanishing projection.
+  const flank = Math.abs(across) < 1e-8 ? 1 : Math.sign(across);
+  return unit([flank * hx + 0.2 * hz, 0, flank * hz - 0.2 * hx]);
+}
+
 export function glassReturnAt(things: ThingsSlice, man: ManName, tick: number) {
   const g = thingById(things, "glass." + man);
   const since = g?.data.glassSince;
   if (!g || typeof since !== "number" || g.heldBy || g.owner !== man || g.data.path) return null;
   const age = tick - since;
   const share = ease(Math.min(age / REACH, (REACH + CARRY + RELEASE - age) / RELEASE));
-  return share > 0 ? { at: g.data.broken ? side(man) : g.p, share, since } : null;
+  if (share <= 0) return null;
+  const { glassGripX, glassGripZ } = g.data;
+  const grip: Vec3 = typeof glassGripX === "number" && typeof glassGripZ === "number"
+    ? [glassGripX, 0, glassGripZ] : wall(g, man);
+  const { hinge, angle } = tiltFrame(g);
+  const n = qTurn(qAxis(hinge, angle), grip);
+  const r = plainRadius(upright), p = g.data.broken ? side(man) : g.p;
+  const at: Vec3 = [p[0] + r * n[0], p[1] + r * n[1], p[2] + r * n[2]];
+  return { at, share, since };
 }
 
 export function stepGlassReturn(world: World, g: Thing, tick: number, clock: ClockNumbers) {
@@ -102,7 +136,9 @@ export function stepGlassReturn(world: World, g: Thing, tick: number, clock: Clo
   const [homeX, homeZ] = placeOf(g.id).at;
   const age = typeof d.glassSince === "number" ? tick - d.glassSince : 0;
   if (age > REACH + CARRY) {
-    if (age >= REACH + CARRY + RELEASE || g.heldBy || !g.asleep || d.broken) delete d.glassSince;
+    if (age >= REACH + CARRY + RELEASE || g.heldBy || !g.asleep || d.broken) {
+      delete d.glassSince; delete d.glassGripX; delete d.glassGripZ;
+    }
     return;
   }
   if (age <= REACH) {
@@ -120,6 +156,8 @@ export function stepGlassReturn(world: World, g: Thing, tick: number, clock: Clo
     if (!down) { delete d.glassSince; return; }
     d.glassRestX = down.x; d.glassRestZ = down.z;
     if (d.broken) replace(g, man);
+    const grip = wall(g, man);
+    d.glassGripX = grip[0]; d.glassGripZ = grip[2];
     g.where = "man";
     d.glassX = g.p[0]; d.glassY = g.p[1]; d.glassZ = g.p[2];
   }
@@ -132,12 +170,11 @@ export function stepGlassReturn(world: World, g: Thing, tick: number, clock: Clo
   const y = up - (up - Number(d.glassY)) * (1 - ease(u / 0.45)) -
     (up - TABLE.feltY - upright.size[1] / 2) * ease((u - 0.65) / 0.35);
   g.p = [Number(d.glassX) * (1 - across) + x * across, y, Number(d.glassZ) * (1 - across) + z * across];
-  const q = g.q, straighten = ease(u / 0.42);
-  g.q = qUnit([q[0] * (1 - straighten), q[1] * (1 - straighten), q[2] * (1 - straighten),
-    q[3] * (1 - straighten) + (q[3] < 0 ? -straighten : straighten)]);
+  const { hinge, angle } = tiltFrame(g);
+  g.q = qUnit(qMul(qAxis(hinge, -angle * ease(u / 0.42)), g.q));
   if (u < 1) return;
   delete d.glassX; delete d.glassY; delete d.glassZ;
   d.tip = false;
-  layAt(world.things, g, x, z, [0, 0, 0, 1]);
+  layAt(world.things, g, x, z, g.q);
   world.things.happened.push({ what: "came_back", id: g.id, on: man, at: [...g.p], speed: 0 });
 }
