@@ -243,15 +243,17 @@ export const createStage = (o: StageOptions) => {
   // its list. Its inputs are the headset's (tracked hands or controllers) while a session runs, and the mouse
   // hands on a flat screen. The presses by name (press(), the watch's, a move a key names) ride on either.
   const liveByHands = engineMode === "live";
-  // B8399: the night's end is kept once (src/capture/remember.ts), after a followed frame, after stepped ticks and on standing up.
-  const keeper = nightKeeper(engineMode, browserStore);
-  const rememberNight = () => void (night && keeper.keep(night.engine.world));
+  // Only ordinary play owns the visitor's history. A review starts from the preset
+  // and has no keeper, even for a stepped farewell or a pagehide during it.
+  let keeper = engineMode === "live" && !o.presetNamed && preset === defaultGamePreset
+    ? nightKeeper(engineMode, browserStore) : null;
+  const rememberNight = () => void (night && keeper?.keep(night.engine.world));
   // A page reload can fall between settlement and the end of the farewell.
   // Save synchronously. Never treat a blur, context loss or headset pause as
   // leaving the page. Read the current night, not the first one the page ran.
   if (o.mode === "live" && typeof window !== "undefined") {
     window.addEventListener("pagehide", () => {
-      if (night) keeper.keep(night.engine.world, "pagehide");
+      if (night) keeper?.keep(night.engine.world, "pagehide");
     });
   }
   let mouse: MouseHands | null = null;
@@ -300,9 +302,7 @@ export const createStage = (o: StageOptions) => {
     },
   }, () => headset?.latest() ?? null);
   const startGame = (name: string, useSeed: number | null) => {
-    // In live play with no preset named, what is remembered comes from the browser's storage; never in capture.
-    const kept = keeper.start();
-    const memory = engineMode === "capture" || o.presetNamed ? undefined : kept;
+    const memory = keeper?.start();
     night = startNight({ preset: name, seed: useSeed, mode: engineMode, cards: o.cards ?? null, line: o.line ?? null, gag: o.gag ?? null, captions, memory, byHands: liveByHands ? true : undefined });
     for (const line of night.notes) console.warn(line);
     // The mouse hands see the picture the eyes' camera draws: the same angle, the same shape of frame.
@@ -946,7 +946,10 @@ export const createStage = (o: StageOptions) => {
       take = null;
       worldTake = null;
       bodyLeftTake();
-      const wanted = newPreset && (presets[newPreset] || isGamePreset(newPreset)) ? newPreset : preset;
+      const named = newPreset && (presets[newPreset] || isGamePreset(newPreset)) ? newPreset : null;
+      // Seed-only resets (including again) retain the current preset's isolation.
+      if (named) keeper = null;
+      const wanted = named ?? preset;
       if (isGamePreset(wanted)) {
         startGame(wanted, Number.isInteger(newSeed) || !gamePresets[wanted].seed || wanted === preset ? seed : null);
         if (!gameScene) ready = ready.then(useNeeded).then(() => true);
