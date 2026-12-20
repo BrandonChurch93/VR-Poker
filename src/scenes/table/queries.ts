@@ -1392,12 +1392,10 @@ export const comeBack = (things: ThingsSlice, t: Thing, tick: number, clock: Clo
   const most = Math.round(config.shop.returnSeconds * clock.tickHz);
   const exit = t.kind === "stack" && t.owner === "You" && moneySpotOf(t) === "pile" && t.where === "floor" &&
     isFree(t) && !cashNotForAHand(things, t) && typeof t.data.stackExit === "number" ? t.data.stackExit : tick;
-  // Only an uninterrupted carry from the crossing can borrow time. Keep the
-  // original deadline unless it would squeeze the pickup and the same length
-  // of travel; borrow only the shortfall, never the free throw or floor time.
-  const carried = exit < tick && typeof t.data.stackHeldUntil === "number" ? t.data.stackHeldUntil - exit : 0;
-  if ("stackExit" in t.data) delete t.data.stackExit;
-  if ("stackHeldUntil" in t.data) delete t.data.stackHeldUntil;
+  // Borrow only the shortfall for pickup and travel, never free flight or
+  // floor time. A second grip contributes its own ticks, not the gap before it.
+  const carried = exit < tick && typeof t.data.stackHeldTicks === "number" ? t.data.stackHeldTicks : 0;
+  clearStackExit(t);
   const pickup = 40;
   const left = exit + most - tick;
   const remaining = left + Math.min(carried, Math.max(0, 2 * pickup - left));
@@ -1431,6 +1429,13 @@ export const placeBack = (things: ThingsSlice, id: string, tick: number, clock: 
   return t ? comeBack(things, t, tick, clock, by) : false;
 };
 
+function clearStackExit(t: Thing): void {
+  if (!("stackExit" in t.data)) return;
+  delete t.data.stackExit;
+  delete t.data.stackHeldTicks;
+  delete t.data.stackHeldUntil;
+}
+
 /** A settled guide beyond the player's reach is as lost as one on the floor.
  * Deliberately not a distance rule for other things on the felt: cards, money
  * and keys can all be valid plays, and seats across the table own pieces too. */
@@ -1445,13 +1450,13 @@ export const bringBackStrays = (things: ThingsSlice, tick: number, clock: ClockN
           (t.where === "hand" || t.where === "air" || t.where === "floor" || (t.where === "table" && !t.asleep)) &&
           (Math.hypot(t.p[0], t.p[2]) > TABLE.radius || !insideReach([t.p[0], t.p[2]]))) {
         t.data.stackExit ??= tick;
-        if (t.where === "hand" && t.heldBy && (t.data.stackExit === tick || t.data.stackHeldUntil === tick)) {
+        // The exclusive end of the last held sample only guards against a
+        // second sweep of this tick. Never subtract the exit from it.
+        if (t.where === "hand" && t.heldBy && t.data.stackHeldUntil !== tick + 1) {
+          t.data.stackHeldTicks = Number(t.data.stackHeldTicks ?? 0) + 1;
           t.data.stackHeldUntil = tick + 1;
         }
-      } else if ("stackExit" in t.data) {
-        delete t.data.stackExit;
-        delete t.data.stackHeldUntil;
-      }
+      } else clearStackExit(t);
     }
     if (t.where === "floor") {
       if (sweep === "felt") continue;

@@ -2,9 +2,11 @@ import assert from "node:assert/strict";
 import { beforeAll, expect, it } from "vitest";
 import { startNight } from "../../src/capture/worldtake";
 import { config } from "../../src/core/config";
-import type { Inputs, Vec3 } from "../../src/core/world";
+import type { FiveFingers, Inputs, Vec3 } from "../../src/core/world";
 import { dist } from "../../src/hands/math";
 import { scriptFor } from "../../src/hands/player-script";
+import { CURLS } from "../../src/hands/poses";
+import { jointsOf } from "../../src/hands/skeleton";
 import { scriptedHands } from "../../src/hands/sources/scripted";
 import { tablePort } from "../../src/hands/table-port";
 import { HOME_WAY } from "../../src/scenes/table/cards";
@@ -16,10 +18,12 @@ import { readTheList } from "../../src/sound/testing/listread";
 
 beforeAll(async () => { await readTheList(); });
 
-for (const [hand, extra, back] of [
-  ["right", 84, false], ["left", 225, false], ["right", 225, true], ["right", 5, false],
+for (const [hand, extra, back, gap] of [
+  ["right", 84, false, 0], ["left", 225, false, 0], ["right", 225, true, 0], ["right", 5, false, 0],
+  ["right", 215, false, 1], ["right", 215, false, 7], ["left", 215, false, 1], ["left", 215, false, 7],
 ] as const) {
-  it(`${hand} carries cash outside +${extra} ticks${back ? ", comes inside and goes out again" : ""}`, () => {
+  const interruption = gap ? `, catches it after a ${gap}-tick release` : "";
+  it(`${hand} carries cash outside +${extra} ticks${back ? ", comes inside and goes out again" : interruption}`, () => {
     const { engine, setSource } = startNight({ preset: "night.later", seed: 1987, mode: "live", byHands: true, autoplay: false });
     const w = engine.world;
     const hands = scriptedHands(config, tablePort, engine.ctx.random, []);
@@ -54,6 +58,7 @@ for (const [hand, extra, back] of [
       { do: "toss", hand, toward: hand === "right" ? [1.4, 0.9] : [-1.4, 1.1] }, { do: "rest", hand }]);
     let exit = -1, release = -1, floor = -1, pickup = -1, flight = -1, stable = -1, returns = 0;
     let inserted = false, reentered = false, peak = 0, airborne = 0, sliding = 0;
+    let gapAt = -1, freeTicks = 0, heldTicks = 0;
     for (let i = 0; i < 1500; i++) {
       const tick = w.tick, replay = queue.length > 0;
       const prior: Vec3 = [...stack.p];
@@ -65,13 +70,37 @@ for (const [hand, extra, back] of [
       const [x, , z] = stack.p;
       const rail = Math.hypot(x, z) > TABLE.radius, out = !insideReach([x, z]);
       const held = stack.heldBy === hand && w.hands[hand].holds === stack.id;
-      if (replay) assert(held && stack.where === "hand" && !stack.data.path && !returns);
+      if (gapAt >= 0 && tick >= gapAt && tick < gapAt + gap) {
+        assert(replay && (rail || out) && !stack.heldBy && !w.hands[hand].holds && stack.where === "air" && !stack.data.path && !returns);
+        assert.equal(stack.data.stackExit, exit);
+        assert.equal(stack.data.stackHeldTicks, heldTicks);
+        freeTicks++;
+      } else if (replay) assert(held && stack.where === "hand" && !stack.data.path && !returns);
       if (held) {
         if (!inserted) {
           trail.push(structuredClone(engine.lastInputs!));
-          if (hand === "right" && !back ? rail : out) {
+          if (hand === "right" && !back && !gap ? rail : out) {
             inserted = true;
             queue.push(...Array(extra).fill(trail.at(-1)));
+            if (gap) {
+              // Either drop the scripted grip for one sample, or physically
+              // open and close the fingers around the falling stack.
+              const offset = gap === 1 ? 3 : 8;
+              gapAt = tick + 1 + offset;
+              const open = Array.from({ length: gap }, (_, i) => {
+                const sample = structuredClone(trail.at(-1)!);
+                const h = sample.hands[hand];
+                h.holds = null;
+                if (gap > 1) {
+                  const f = Math.sin(Math.PI * (i + 1) / (gap + 1));
+                  h.pinch *= 1 - f;
+                  h.curl = h.curl.map((v, j) => v + (CURLS.open[j] - v) * f) as FiveFingers;
+                  h.joints = jointsOf(hand, h.wrist, h.pinch, h.curl);
+                }
+                return sample;
+              });
+              queue.splice(offset, 0, ...open);
+            }
             if (back) {
               const way = trail.slice(-36);
               assert(way.length === 36);
@@ -82,18 +111,23 @@ for (const [hand, extra, back] of [
         if (rail || out) {
           if (exit < 0) exit = tick;
           assert.equal(stack.data.stackExit, exit);
+          heldTicks++;
+          assert.equal(stack.data.stackHeldTicks, heldTicks);
         } else if (exit >= 0) {
           assert.equal(stack.data.stackExit, undefined);
           assert.equal(stack.data.stackHeldUntil, undefined);
+          assert.equal(stack.data.stackHeldTicks, undefined);
+          heldTicks = 0;
           reentered = true;
           exit = -1;
         }
-      } else if (inserted && release < 0) release = tick;
+      } else if (inserted && !replay && release < 0) release = tick;
       if (stack.where === "floor" && floor < 0) floor = tick;
       if (stack.where === "man" && pickup < 0) {
         pickup = tick;
         assert.equal(stack.data.stackExit, undefined);
         assert.equal(stack.data.stackHeldUntil, undefined);
+        assert.equal(stack.data.stackHeldTicks, undefined);
       }
       if (pickup < 0) continue;
       if (tick === pickup + 40) assert.equal(stack.where, "man");
@@ -116,7 +150,9 @@ for (const [hand, extra, back] of [
       }
       if (stack.heldBy === other && w.hands[other].holds === stack.id) break;
     }
-    console.log({ hand, extra, back, exit, release, floor, pickup, flight, stable, peak, airborne, sliding });
+    console.log({ hand, extra, back, gapAt, freeTicks, heldTicks, exit, release, floor, pickup, flight, stable, peak, airborne, sliding });
+    assert.equal(freeTicks, gap);
+    assert.equal(release - exit, heldTicks + freeTicks);
     assert(inserted && lag >= extra && reentered === back && exit >= 0 && exit < release && release < floor);
     assert(floor < pickup && pickup < flight && flight < stable && stable - release <= limit);
     assert(stable - exit <= limit + (back ? 0 : extra));
