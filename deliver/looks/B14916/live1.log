@@ -1,0 +1,60 @@
+Sun Dec 20 23:19:47 UTC 2026
+f78b5933c2b092bbb3cc6d1b2845c7c4b5ec407f
+54726d5ed72f5a631d9683f92b01d23b4016afb7
+Clean tree 150s estimate 300s cap
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19168817152 6958985216  74% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/keys-peanut-b14916/
+
+
+ RUN  v4.1.12 /home/user/workspace/keynut
+
+stdout | tests/keys-peanut-b14916/offer.test.ts > one paid peanut during the keys decision, one return and one settled ring
+served 4571 peanuts { uid: 'bought.1', item: 'peanuts', tick: 4571 } -1
+served 5500 boombox { uid: 'bought.2', item: 'boombox', tick: 5500 } -1
+served 6552 camera { uid: 'bought.3', item: 'camera', tick: 6552 } -1
+served 7340 extinguisher { uid: 'bought.4', item: 'extinguisher', tick: 7340 } -1
+served 8424 tonic { uid: 'bought.5', item: 'tonic', tick: 8424 } -1
+served 10004 clippers { uid: 'bought.6', item: 'clippers', tick: 10004 } 9176
+
+ ❯ |unit| tests/keys-peanut-b14916/offer.test.ts (1 test | 1 failed) 12740ms
+   × one paid peanut during the keys decision, one return and one settled ring 12671ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/keys-peanut-b14916/offer.test.ts > one paid peanut during the keys decision, one return and one settled ring
+AssertionError: expected { id: 'bought.1', …(10) } to match object { kind: 'peanut_bowl', …(2) }
+(8 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "data": {
+      "bought": "bought.1",
+    },
+    "kind": "peanut_bowl",
+-   "where": "table",
++   "where": "away",
+  }
+
+ ❯ tests/keys-peanut-b14916/offer.test.ts:138:16
+    136|   expect(w.shop.bought.map(b=>b.item)).toEqual(basket.map(b=>b[0]));
+    137|   const bowl = byId(w.shop.bought[0].uid);
+    138|   expect(bowl).toMatchObject({ kind: "peanut_bowl", where: "table", da…
+       |                ^
+    139|   const full = config.shop.peanutsPerBowl;
+    140|   expect(peanutsLeft(bowl)).toBe(full);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  23:19:50
+   Duration  18.66s (transform 4.69s, setup 0ms, import 5.65s, tests 12.74s, environment 0ms)
+
+Exit 1
+Sun Dec 20 23:20:09 UTC 2026
