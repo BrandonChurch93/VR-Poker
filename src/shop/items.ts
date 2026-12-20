@@ -240,6 +240,7 @@ export const applyItemUseAction = (
   heldItem: HeldItemContext | null = null,
   c: ShowcaseConfig = config,
   fromBottle = false,
+  printHeld?: (printId: string) => boolean,
 ): ActionEffect => {
   const safeTick = sanitizeTick(tick, 0);
   const sounds: ShopSoundHook[] = [];
@@ -422,7 +423,11 @@ export const applyItemUseAction = (
         developedAtTick: tick + secondsToTicks(c.shop.printDevelopSeconds, c),
       });
       while (recovery.room.prints.length > c.shop.printsKept) {
-        recovery.room.prints.shift();
+        // The table cannot retire paper in a hand. Keep its row in place
+        // so it is again the oldest candidate as soon as it is let go.
+        const oldest = recovery.room.prints.findIndex(p => !printHeld?.(p.id));
+        if (oldest < 0) break;
+        recovery.room.prints.splice(oldest, 1);
       }
 
       if (!validSubject) {

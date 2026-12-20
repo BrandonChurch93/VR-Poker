@@ -88,6 +88,9 @@ export const thingOfPrint = (world: Readonly<World>, row: Readonly<ShopPrint>): 
     for (let i = 0; i < list.length; i++) {
       const thing = list[i];
       if (!thing || thing.kind !== "print" || thing.where === "away") continue;
+      // The table reads gone next tick. Until then a retired sheet between
+      // two surviving ones must not borrow the older one's picture.
+      if (world.shop.gone?.includes(thing.id)) continue;
       const n = madeNumber(thing);
       if (n > best && n < under) { best = n; found = thing; }
     }
