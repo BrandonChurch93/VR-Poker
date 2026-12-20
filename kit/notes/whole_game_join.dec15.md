@@ -1744,3 +1744,5 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 8:49 PM B13738 pack laid in RAM store: 06bd6f3f9f61850443fa8018338ffbabf51f3300, tree 6d65ab35, approved 4af43bbc; my RAM tree's 649 src+helper files match it by blob hash (MEASURED).
 - 8:49 PM MEASURED seed 13 exit arc on that base, print-only, 8 rows (lean x +/-0.11 m, joints/controller, explicit/raw): stock joints +0.11 left hand 37.272 mm in one tick (explicit t172, raw t171); with the try-1 system.ts diff peak 36.074, none over; the other 6 rows identical on both; run-again, input replay and mouse load at ticks 1-7 all without a first difference. Private RAM only. A real headset is UNKNOWN.
+
+- 8:56 PM B13747 MEASURED on 06bd6f3f9 in RAM: new tests/hands.xr-exit-arc.test.ts (4 tests, patch sent to the lead, not committed anywhere): stock 2 failed (joints explicit t172, raw t171, 0.037271905 > 0.036666767), 2 passed; with the 2-line system.ts patch 4 passed. Unchanged originals with the patch: 14 files, 164 passed. engine.deck-hands and model-reading files NOT RUN. A real headset is UNKNOWN.
