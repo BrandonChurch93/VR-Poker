@@ -1,0 +1,90 @@
+
+ RUN  v4.1.12 /home/user/workspace/ledger75/game
+
+stdout | tests/dice-recheck-b14841/launch.test.ts > right, room dice: a real hit is heard once through the next hand's first turn
+B14841 {"route":"room","side":"right","held":90,"edge":153,"release":153,"lost":0,"stamps":[["dice.0",153,true],["dice.1",153,true]],"hits":[{"tick":154,"id":"dice.0","tracked":true},{"tick":155,"id":"dice.1","tracked":true}],"read":[[154,"dice.0",153]],"heard":[{"tick":154,"by":"throw","what":"dice.throw_at_man"}],"events":[{"event":"hands.throw.donnie","man":"Donnie","moment":null,"raisedTick":154,"dispatchedTick":154,"givenTick":155}],"rest":[219,220],"ended":5240,"next":6510}
+
+ ✓ |unit| tests/dice-recheck-b14841/launch.test.ts > right, room dice: a real hit is heard once through the next hand's first turn 7494ms
+stdout | tests/dice-recheck-b14841/launch.test.ts > right, same room swing: tracking loss on the release sample aborts both dice
+B14841 {"route":"abort","side":"right","held":90,"edge":153,"release":153,"lost":1,"stamps":[["dice.0",null,null],["dice.1",null,null]],"hits":[],"read":[],"heard":[],"events":[],"rest":[null,null],"ended":-1,"next":-1}
+
+ ✓ |unit| tests/dice-recheck-b14841/launch.test.ts > right, same room swing: tracking loss on the release sample aborts both dice 2215ms
+stdout | tests/dice-recheck-b14841/launch.test.ts > left, paid: tracking loss AFTER launch does not cancel a companion-only impact
+B14841 {"route":"airborne","side":"left","held":89,"edge":1082,"release":1082,"lost":15,"stamps":[["bought.1",1082,true],["bought.1.2",1082,true]],"hits":[{"tick":1092,"id":"bought.1.2","tracked":false}],"read":[[1092,"bought.1.2",1082]],"heard":[{"tick":1092,"by":"throw","what":"dice.throw_at_man"}],"events":[{"event":"hands.throw.donnie","man":"Donnie","moment":null,"raisedTick":1092,"dispatchedTick":1092,"givenTick":1093}],"rest":[1156,1157],"ended":-1,"next":-1}
+
+ ✓ |unit| tests/dice-recheck-b14841/launch.test.ts > left, paid: tracking loss AFTER launch does not cancel a companion-only impact 2369ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > records the striker, once per man per grip, in either order 7ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > separate grips of the same pair released on the same tick count independently 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > a retained throwTick is not a throw after rest, regrip or a slow put-down 5ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > a later real grip, even reversed, can be heard again 2ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > a launched mate survives the primary's rest and a later unrelated release 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > regripping the striker cancels it but not the other die in flight 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects unheld 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects loss 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects other order 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects missing pair 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects wrong tick 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects primary stopped 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects mate stopped 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects away 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects path 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects reheld 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects stale 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects future 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects expired 1ms
+stdout | tests/pour-hearing/spacing.test.ts > Vince, one grip: 'one tick short'
+POUR {"name":"one tick short","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1249,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1249,"end":1260}],"dry":77,"events":[1160],"sounds":[[1160,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640}]}
+
+ ✓ |unit| tests/pour-hearing/spacing.test.ts > Vince, one grip: 'one tick short' 2612ms
+stdout | tests/pour-hearing/spacing.test.ts > Vince, one grip: 'exactly at spacing'
+POUR {"name":"exactly at spacing","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1250,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1250,"end":1261}],"dry":78,"events":[1160,1250],"sounds":[[1160,"Vince"],[1250,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640},{"tick":1250,"temper":2,"wet":1730}]}
+
+ ✓ |unit| tests/pour-hearing/spacing.test.ts > Vince, one grip: 'exactly at spacing' 1751ms
+stdout | tests/pour-episodes/pour.test.ts > Vince, one grip: 'sustained'
+POUR {"name":"sustained","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"}],"flows":[{"start":1160,"end":1269}],"dry":0,"events":[1160],"sounds":[[1160,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640}]}
+
+ ✓ |unit| tests/pour-episodes/pour.test.ts > Vince, one grip: 'sustained' 2580ms
+stdout | tests/pour-episodes/pour.test.ts > Vince, one grip: 'below spacing'
+POUR {"name":"below spacing","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1214,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1214,"end":1225}],"dry":42,"events":[1160],"sounds":[[1160,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640}]}
+
+ ✓ |unit| tests/pour-episodes/pour.test.ts > Vince, one grip: 'below spacing' 1596ms
+stdout | tests/pour-episodes/pour.test.ts > Vince, one grip: 'separate'
+POUR {"name":"separate","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1292,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1292,"end":1303}],"dry":120,"events":[1160,1292],"sounds":[[1160,"Vince"],[1292,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640},{"tick":1292,"temper":2,"wet":1772}]}
+
+ ✓ |unit| tests/pour-episodes/pour.test.ts > Vince, one grip: 'separate' 1632ms
+stdout | tests/dice-twin/throw.test.ts > control: the primary hits Donnie and the shop answers once
+Donnie 1080 bought.1.2 [ 0.6541421799058973, 0.8807758513011421, 0.10408028068115806 ] 1.135616047750334 lastHeld bought.1 1080
+Donnie 1081 bought.1 [ 0.6621849972456376, 0.8767776500000001, 0.11845300630130834 ] 1.0891810965227255 lastHeld bought.1 1080
+result {
+  target: [ 0.857, 0 ],
+  release: 1080,
+  hits: [ 'bought.1.2', 'bought.1' ],
+  read: [ 'bought.1.2' ],
+  throws: [ { tick: 1080, by: 'throw', what: 'dice.throw_at_man' } ],
+  events: [ 'hands.throw.donnie' ],
+  rests: [ 1146, 1145 ]
+}
+
+ ✓ |unit| tests/dice-twin/throw.test.ts > control: the primary hits Donnie and the shop answers once 3240ms
+stdout | tests/dice-twin/throw.test.ts > the bought companion alone hits Donnie: the same throw is heard once
+Donnie 1092 bought.1.2 [ 0.8605133065229523, 0.6715877998302779, 0.22797292970279562 ] 1.1235012491178287 lastHeld bought.1 1082
+result {
+  target: [ 0.857, 0.26 ],
+  release: 1082,
+  hits: [ 'bought.1.2' ],
+  read: [ 'bought.1.2' ],
+  throws: [ { tick: 1092, by: 'throw', what: 'dice.throw_at_man' } ],
+  events: [ 'hands.throw.donnie' ],
+  rests: [ 1156, 1157 ]
+}
+
+ ✓ |unit| tests/dice-twin/throw.test.ts > the bought companion alone hits Donnie: the same throw is heard once 2168ms
+ ✓ |unit| tests/pour-hearing/flow.test.ts > a continuous neck stream outlasts spacing, including regrip; a fresh spill after a full dry gap counts 8ms
+ ✓ |unit| tests/pour-hearing/flow.test.ts > two vessels maintain independent gaps; neck flow alone never chooses a new target 2ms
+ ✓ |unit| tests/pour-hearing/flow.test.ts > a released spill, a spill away from the men and flow without a spill give no attribution 0ms
+
+ Test Files  6 passed (6)
+      Tests  32 passed (32)
+   Start at  15:12:36
+   Duration  35.67s (transform 3.07s, setup 0ms, import 6.83s, tests 27.78s, environment 1ms)
+
