@@ -1,0 +1,16 @@
+PRODUCT-ONLY-TREE
+1869c4c14749b39ebb8e7443efb709c20b04dd07
+040000 tree 610f1c1c50c24ab6bd045a2c91a2388fb961e3d6	config
+040000 tree 9b3d275849ff1fefce3391349e7805eee86095b0	public
+040000 tree 95ec20ea7b61b47760a44a7d79d0bdea3d640728	references
+040000 tree 7a5edcaff8714c3b5aea0139476b0207c282332a	src
+040000 tree 12918cd420395034aca618b628db7e1a107794f2	tests
+git diff --binary --full-index base product-only | sha256sum
+864c80fddeaa88e8f6eb0eaedfc82cf2751418a4569400a7806f88174ddbb381  -
+ src/hands/sources/mouse.ts |  93 ++++++++++++++++++++++++++++++++++++++--
+ src/scenes/table/beer.ts   |  35 ++++++++++++---
+ src/scenes/table/onmove.ts | 100 +++++++++++++++++++++++++++++++++++++++++++
+ src/shop/hears.ts          | 104 ++++++++++++++++++++++++++++++++++++++-------
+ src/shop/system.ts         |   2 +-
+ src/shop/touch.ts          |   7 +--
+ 6 files changed, 314 insertions(+), 27 deletions(-)

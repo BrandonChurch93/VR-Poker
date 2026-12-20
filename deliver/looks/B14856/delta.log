@@ -1,0 +1,62 @@
+BASE
+802f114e207b3ee382032ad9355de4de2dd112cf
+b8b7c1f291d4efbf9c901b0ff5a01db9542f629b
+CANDIDATE
+48ea4a95ad19caf1baacacb18dd1ef4c7dc4767b
+9361a51e565bfea0eae1d12b62a5473e8684f7e2
+PER-PATH
+90	3	src/hands/sources/mouse.ts
+30	5	src/scenes/table/beer.ts
+100	0	src/scenes/table/onmove.ts
+89	15	src/shop/hears.ts
+1	1	src/shop/system.ts
+4	3	src/shop/touch.ts
+176	0	tests/beer-source/pour.test.ts
+85	0	tests/case-entry-b14839/closure.test.ts
+149	0	tests/dice-hearing/provenance.test.ts
+122	0	tests/dice-recheck-b14841/launch.test.ts
+88	0	tests/dice-twin/throw.test.ts
+100	0	tests/empty-approach/guide.test.ts
+52	0	tests/pot-flight/geometry.ts
+123	0	tests/pot-flight/payment.test.ts
+111	0	tests/pot-flight/single-grip.test.ts
+99	0	tests/pour-episodes/pour.test.ts
+78	0	tests/pour-hearing/flow.test.ts
+99	0	tests/pour-hearing/spacing.test.ts
+239	0	tests/rank-arm/night.test.ts
+177	0	tests/rank-interrupt/night.test.ts
+119	0	tests/shop-release-intent/drop.test.ts
+37	0	tests/shop-release-intent/plates.test.ts
+SHA256
+3854cb3083a6f83180f39edca2803e1e5d5e67dc615a46ef4872dabc04f42b8d  src/hands/sources/mouse.ts
+3a28a30fbfd834cd2b4b0c7884cbd55ba821cb50cad0e467b2eb6809333137c6  src/scenes/table/beer.ts
+3827ada170d3a10823f58b60dbb0497ef938b14f92256db3f0f19eebbe4efa5c  src/scenes/table/onmove.ts
+0b76170f2701cdaeb417313c9e7916be4156f467e5258707590471cb15ee1f9a  src/shop/hears.ts
+703ee665f830e7b7aa1d3310688c52c959f9a92d43c15d95de45386054b1fb50  src/shop/system.ts
+fb5c18fdee24977386a4fbb52036632bd2766ea2228667085ea75d4b3b590954  src/shop/touch.ts
+8184d4a95f46ef12488e04a75161318aac15299a03599a7552a354dfe20c5c75  tests/beer-source/pour.test.ts
+ed657567a211cbde114ecf7876a19a3cfb508831897f413572fda5f1759d22f4  tests/case-entry-b14839/closure.test.ts
+4cc6d3b4898f03e9e8b81eef32e39c3b82694b4498454a46d4fe0a230c8f75c4  tests/dice-hearing/provenance.test.ts
+85bd45942d19f05c784df97c01c2edebba3b4dbc1ae1b1730276449037675705  tests/dice-recheck-b14841/launch.test.ts
+60c34d1535cd0cd791d50f54a5539a036304344c385d9a1a0ebfad9db499a561  tests/dice-twin/throw.test.ts
+a992048b851c3cd8a92fb8588cfa1961e25d15b2819a06f8b71cbdd4bfb2bfab  tests/empty-approach/guide.test.ts
+c8ce282f36e307afb9e8ca24e2c15a862bb105369c20847b03aaf42635102c79  tests/pot-flight/geometry.ts
+e90042a39fbb765a2f7da3b53b7c49182016ab9c574f5c06a29d0ebebb2dfc74  tests/pot-flight/payment.test.ts
+51ddfcefca8ae5da231ca27638136dfe00f98eea3e64209bae4fce5894e6cfc6  tests/pot-flight/single-grip.test.ts
+cbeaf28c98515db09a8a1f6ba72ab2aed312a80d616592eb39238943e4ebe3d8  tests/pour-episodes/pour.test.ts
+bce7cb551e90995ed638a3952a3479e961519977fd53b58fdad60b4d72eea4d3  tests/pour-hearing/flow.test.ts
+83c90f0351c4b698666f74ddad4a462e18a453683a97642d2956ec52021bb0b8  tests/pour-hearing/spacing.test.ts
+b2dce0055e7edfba3e0a98e5bdf3683b4c65bf48a469b8974aca30539daf8dc7  tests/rank-arm/night.test.ts
+c19b1e1783ac3f6f531de948b81f4224eefc075274795258894d45804345068c  tests/rank-interrupt/night.test.ts
+19fc98a67d1a4d1fc717bce987432bfedfc9c594eb848d82e21c6ab7d527326c  tests/shop-release-intent/drop.test.ts
+dee98cd3464218985ea8515c9fb95987880cd81a5983572522900543d1a71433  tests/shop-release-intent/plates.test.ts
+UNCHANGED
+f91d7654ef88f7b491a205fceffa89d7c0158ecf72133dc8467e1759f7e87758  tests/cash-takeback/withdrawal.test.ts
+886b28785c31330f2268fd94da37550780e9f7f9cf92f8bce7d33e3cfa635cb4  tests/men.handback.test.ts
+66b60f591a79c7ae86ccfdf103b78f7534932fbb620feb9b06fe743b509b1f07  tests/hands.qa5-whiskey.test.ts
+5dcac3a8110169b6736a28bfba8734d0e229175883aad6c86681685a7da30b05  tests/livesound.heldlines.test.ts
+9ee018887d66d451415cc24d1269615090169bb206dd4ee5f6acb5581b6c221d  tests/men.reserve-payment.test.ts
+8d3a497fcef639116215e996905de6ac1c41d6b06126a00e573ada15528fea3a  tests/room.shaders.test.ts
+60d0b0e2e7afceccb073d47b763ac649ac61261e0c2e0b62c8e1078801c8870a  public/audio/manifest.json
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+PRODUCT-ONLY-TREE
