@@ -44,6 +44,7 @@ import type { ItemUseAction } from "./items";
 import { rocketLiesOnTheFelt, shopRocketOf } from "./rocket";
 import { keepStep, newKeepMemory } from "./vincekeeps";
 import { crackerJolt, placeOfThing, rocketJolt } from "./jolt";
+import { stepMountedImpact } from "./impacts/flight";
 import { cigarStep, newCigarMemory } from "./cigar";
 import { askCatch, CATCH, newStickMemory, STICK, sticksStep } from "./stuck";
 import { coinsStep, newCoinMemory, writeCoins } from "./coins";
@@ -777,6 +778,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
     heardByHands: () => byHands,
     cardTouch: () => touch.last(),
     init(world: World, ctx: Ctx): void {
+      delete world.shop.mountedImpact;
       answers.clear();
       orders.clear();
       engine = withTheTablesAnswer(createShopEngine({
@@ -1096,6 +1098,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
 
       // Mirror world.shop (including temper, vinceDodging, boomboxPlaying, spends) and new sound hooks.
       soundCursor = engine.syncWorld(world, soundCursor);
+      stepMountedImpact(world, safeTick, engine.config.clock.tickHz);
       // Snapshot only when the table needs to recount. Never expose the shop's mutable map to the world.
       if (world.shop.retireQuarters?.length && pendingPickups) world.shop.reservedQuarters = [...pendingPickups.keys()];
       else if (world.shop.reservedQuarters) delete world.shop.reservedQuarters;

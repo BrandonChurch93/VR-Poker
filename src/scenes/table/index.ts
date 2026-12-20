@@ -44,6 +44,7 @@ import { retireLooseQuarters, stepBought } from "./bought";
 import { checkRockets, guideRockets, lowerRocket } from "./rocket-bottle";
 import { stepVinceBowl, takeVinceBowl } from "./vincebowl";
 import { sayTaken, stepBroken } from "./acts";
+import { applyMountedImpact, restoreMountedProps } from "./mounted";
 import { carryMate, dieLetGo, dieMateNear, mateToLetGo, stepDice, takeMateAlong } from "./dice";
 import { carryQuarters, quartersNear, releaseQuarters, stepQuarters, takeQuarters } from "./quarters";
 import { stepTakenOff } from "./takeoff";
@@ -683,6 +684,8 @@ export const system: System = {
     world.things.waitingDeal = null;
     delete world.things.waitingSwap;
     delete world.things.terminal;
+    delete world.things.mountedReturns;
+    delete world.things.mountedReadTick;
     delete world.things.peanutActs;
     delete world.things.owed;
     delete world.things.owedTaken;
@@ -739,6 +742,7 @@ export const system: System = {
     // The shop's serve of the tick before (the shop steps after the things too): a bought thing is made
     // when it begins to slide, and what the shop sent away is taken away (bought.ts; ruling B357).
     stepBought(world, safeTick, clock);
+    applyMountedImpact(world, safeTick);
     // Vince's own bowl, brought up and slid over at his line E4.08 (vincebowl.ts; kit/13, section 5; B8226).
     stepVinceBowl(world, safeTick, clock);
     // The thing the shop named for Sal to take off the table by hand (takeoff.ts; B930, 2): his from the touch, before the hands of this tick.
@@ -959,6 +963,7 @@ export const system: System = {
     stepDrinks(world, safeTick, clock.tickHz);
     // Settled debris waits for a safe gap, never holding up the next hand.
     stepBroken(world, inputs?.head, safeTick, clock, inputs?.headsetField ? undefined : inputs?.desktopFovYDegrees);
+    restoreMountedProps(world, inputs, safeTick);
     bringBackStrays(things, safeTick, clock, "floor");
     checkRockets(things, lifted);
     stampPotShoulder(world, safeTick + 1);

@@ -14,6 +14,7 @@ import type { VinceKept } from "../shop/vincekeeps";
 import type { CoinCount, CoinReach, CoinsTaken } from "../shop/coins";
 import type { BallHeld } from "../shop/ballback";
 import type { DartHeld } from "../shop/stuck";
+import type { ShopRocket } from "../shop/rocket";
 
 export const WORLD_VERSION = 1;
 
@@ -228,7 +229,20 @@ export interface OwedRow {
   noHand: number;
 }
 
+/** A displaced loose prop. No borrowed Thing arrays: the resting pose survives physics. */
+export interface MountedHome {
+  id: string;
+  kind: string;
+  owner: string | null;
+  order: string | null;
+  p: Vec3;
+  q: Quat;
+  where: "table" | "floor";
+}
+
 export interface ThingsSlice {
+  mountedReturns?: MountedHome[];
+  mountedReadTick?: number;
   /** Real free cards, not the virtual fan grip. Gone on a new grip, a poker move or the return. */
   cardThrows?: { id: string; held: string; tick: number }[];
   /** Game debits still physically at the player's seat, in issue order. */
@@ -1018,6 +1032,13 @@ export interface ShopCardFace {
 
 /** world.shop, owned by src/shop (Phase 6). */
 export interface ShopSlice {
+  /** Mounted only. Each contact belongs to one segment; the table reads it on the next step. */
+  mountedImpact?: {
+    flight: ShopRocket;
+    tick: number;
+    hitIds: string[];
+    pending: { home: MountedHome; velocity: Vec3 }[];
+  };
   /** Individual things to remove on the table's next step, including the conditional subset below. */
   usedUp?: string[];
   /** Excess loose change only. A deliberate pickup by Donnie is never conditional cleanup. */

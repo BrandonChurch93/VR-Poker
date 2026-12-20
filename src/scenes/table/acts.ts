@@ -59,7 +59,7 @@ export const BROKEN = {
 /** Require the entire debris field behind the eyes or below a known desktop view.
  * brokendraw.ts: spread <= 185 mm + scaled shard < 40 mm; include lift, stereo and pose margin.
  * A missing/bad sample can leave a plausible fallback on the hands. Require both readings. */
-const sight = (head: Pose | undefined, fovY?: number) => {
+export const sight = (head: Pose | undefined, fovY?: number) => {
   if (!head || !Array.isArray(head.p) || !Array.isArray(head.q) || head.p.length !== 3 || head.q.length !== 4 ||
       !head.p.every(Number.isFinite) || !head.q.every(Number.isFinite) ||
       !(Math.abs(hyp4(head.q[0], head.q[1], head.q[2], head.q[3]) - 1) < 0.01)) return null;
