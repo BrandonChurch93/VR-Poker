@@ -1,0 +1,79 @@
+{
+  "commit": "e3d4a7570ba19a99133d120d137a8199e99e67ba",
+  "seed": 93,
+  "tier": "film",
+  "rows": [
+    {
+      "ids": [
+        "stack.Donnie.6",
+        "stack.Sal.14"
+      ],
+      "release": 83544,
+      "end": 83556,
+      "atRoll": [
+        "stack.Donnie.6",
+        "stack.Sal.14"
+      ],
+      "seeks": 14,
+      "spin": "13c358d0cdae5a9c4a9375eaacdebee4825f3e9adbf467ff05028202770001ac",
+      "actual": "e41d1bc82bfcf104fd53b18b5ab6a285ba227cdefe3657eaa58bf601e5bbaa1f",
+      "earlySamples": 28,
+      "early": "0b4f8298912f47037777bc07995768d465261599d9bc67268eadfec8c6ad1c0b",
+      "lateDifferences": []
+    },
+    {
+      "ids": [
+        "stack.You.12",
+        "stack.Donnie.12"
+      ],
+      "release": 94576,
+      "end": 94590,
+      "atRoll": [
+        "stack.You.12",
+        "stack.Donnie.12"
+      ],
+      "seeks": 16,
+      "spin": "e6f9d708156bfed9bd45e7e6dbd579d472365ff98b366c68ff953420527227d9",
+      "actual": "8ec0c6a293c7db6ee27ff715a01b9d778c96baa6779c8bc3b469ca92884454ff",
+      "earlySamples": 32,
+      "early": "844c5485f77cf84c897b6eb9beb4bc031ed5d47509f2ec29fc471430c95f2ded",
+      "lateDifferences": []
+    },
+    {
+      "ids": [
+        "stack.Donnie.39",
+        "stack.Sal.1"
+      ],
+      "release": 104620,
+      "end": 104633,
+      "atRoll": [
+        "stack.Donnie.39",
+        "stack.Sal.1"
+      ],
+      "seeks": 15,
+      "spin": "54f04577a8855e8fd738281684ca0a543e7b5ba8e0a9c0acabe5f0c0b94944bf",
+      "actual": "2385e7746fcee5eddf5574131caa7682e0b79f2566d55cc4d4abad8ef1c6b73b",
+      "earlySamples": 30,
+      "early": "619d5ec51224158486a3e8e0d87058d96925932f1ceedbf0148ce3a2b9e6b7ec",
+      "lateDifferences": []
+    },
+    {
+      "ids": [
+        "stack.Sal.5",
+        "stack.Sal.13"
+      ],
+      "release": 110760,
+      "end": 110774,
+      "atRoll": [
+        "stack.Sal.5",
+        "stack.Sal.13"
+      ],
+      "seeks": 16,
+      "spin": "85d4e165580fc2c24400e31ec8a38c32f7e00e04d4fee3a2eb98b49c50674a3b",
+      "actual": "2bf7ad6ff49e258373c7ff0531201f8b9bd6bccb3edda754aceb89bf43cd0735",
+      "earlySamples": 32,
+      "early": "6fb27612e7f3abb607f7e01a17fda23fee8d2210ddb77d702673a72175294753",
+      "lateDifferences": []
+    }
+  ]
+}
