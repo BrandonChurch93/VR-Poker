@@ -1,0 +1,76 @@
+# B14764 stdout extracts transcribed from individual probes, not a single sequential run.
+# seeks.ts
+{
+  kind: 'money_spent',
+  to: 'house',
+  stacks: 1,
+  dollars: 10,
+  what: 'quarters',
+  tick: 5533,
+  hand: 1
+}
+rough play 174 174
+rough reverse 6272 skinLR [ 56.642794, 0 ] changed 18 peak thumb_3_L 39.685502 wrist deltas [ 'hand_L:0.6,-0.000001,0.8' ]
+rough reverse 25 26
+rough one prior 6271 exact 1
+rough one prior 6273 exact 1
+rough one prior 6279 exact 1
+rough cold seven 7 7
+film play 174 174
+film reverse 26 26
+film cold 6284 skinLR [ 0.756101, 0 ] changed 3 peak index_2_L 0.663091 wrist deltas []
+film cold 6285 skinLR [ 0.697556, 0 ] changed 3 peak index_2_L 0.611248 wrist deltas []
+film cold 6286 skinLR [ 0.636436, 0 ] changed 3 peak index_2_L 0.557342 wrist deltas []
+film cold 6287 skinLR [ 0.573159, 0 ] changed 3 peak index_2_L 0.501731 wrist deltas []
+film cold 6288 skinLR [ 0.510265, 0 ] changed 3 peak index_2_L 0.444846 wrist deltas []
+film cold 6289 skinLR [ 0.452576, 0 ] changed 3 peak index_2_L 0.387168 wrist deltas []
+film cold 6290 skinLR [ 0.391956, 0 ] changed 3 peak index_2_L 0.329204 wrist deltas []
+film cold 6291 skinLR [ 0.32892, 0 ] changed 3 peak index_2_L 0.271459 wrist deltas []
+film cold 6292 skinLR [ 0.257, 0 ] changed 3 peak index_3_L 0.193378 wrist deltas []
+film cold 6293 skinLR [ 0.193998, 0 ] changed 3 peak index_3_L 0.145494 wrist deltas []
+film cold 6294 skinLR [ 0.12975, 0 ] changed 3 peak index_3_L 0.09703 wrist deltas []
+film cold 6295 skinLR [ 0.064922, 0 ] changed 3 peak index_3_L 0.04843 wrist deltas []
+film cold seven 3 7
+# arcs.ts --sweep
+measuring rough
+stack intersections 6279 R stack.Sal.9,stack.Sal.11,stack.Sal.13
+stack intersections 6280 R stack.Sal.9,stack.Sal.11,stack.Sal.13
+stack intersections 6281 R none
+stack intersections 6282 R none
+glass 6292 L mesh gap 41.889 solid cylinder 39.709
+glass 6293 L mesh gap 17.809 solid cylinder 17.37
+sweep rough 6293.87109375 end 6294 mm 2.188 2.337 probes 29
+glass 6294 L mesh gap 3.516 solid cylinder 1.924
+sweep rough 6294 end 6295 mm 3.385 3.516 probes 13
+glass 6295 L mesh gap 19.192 solid cylinder 18.086
+glass 6296 L mesh gap 38.55 solid cylinder 38.194
+sweep rough 6323.1640625 end 6324 mm 4.861 5.004 probes 37
+measuring film
+stack intersections 6279 R stack.Sal.9,stack.Sal.11,stack.Sal.13
+stack intersections 6280 R stack.Sal.9,stack.Sal.11,stack.Sal.13
+stack intersections 6281 R none
+stack intersections 6282 R none
+glass 6292 L mesh gap 39.596 solid cylinder 38.57
+glass 6293 L mesh gap 14.453 solid cylinder 14.085
+sweep film 6293.87890625 end 6294 mm 1.927 2.076 probes 32
+glass 6294 L mesh gap 2.826 solid cylinder 1.5
+sweep film 6294 end 6295 mm 2.732 2.826 probes 16
+glass 6295 L mesh gap 18.612 solid cylinder 17.832
+glass 6296 L mesh gap 34.784 solid cylinder 33.725
+sweep film 6323.4921875 end 6324 mm 4.678 4.825 probes 47
+# path.ts
+{
+  delivered: { uid: 'bought.7', item: 'quarters', tick: 6288 },
+  maxStep: 10.223595295673617,
+  maxError: 0,
+  restError: 0
+}
+# contact.ts rough
+bought.7 carry gap=0@6210..0@6272 env=-3.257@6244..1.586@6272 bottom=0@6272..136.215@6231 l=7.885@6230..171.326@6210 r=0@6254..7.162@6232 ld=0@6210..77.993@6271 rd=0@6210..0@6272 ml=12.574@6268..250.365@6210 mr=-3@6234..20.811@6210 intersections 63 of 63
+bought.7 tail gap=14.67@6280..304.023@6289 env=14.402@6280..303.988@6289 bottom=0@6280..0@6289 l=0.353@6280..47.207@6289 r=0.752@6280..29.173@6281 ld=0@6280..0@6289 rd=0@6280..0@6289 ml=47.269@6280..166.295@6289 mr=-0.724@6280..82.637@6289 intersections 0 of 10
+reverse discrepancy mm rough 6272 56.64279364374909
+exact reverse seeks 25 of 26
+# contact.ts film
+bought.7 carry gap=0@6210..0@6272 env=-3.38@6271..-0.424@6220 bottom=0@6272..136.215@6231 l=8.247@6227..169.757@6232 r=0@6254..7.163@6232 ld=0@6210..79.047@6271 rd=0@6210..0@6272 ml=19.896@6268..258.094@6210 mr=-2.997@6224..21.174@6210 intersections 63 of 63
+bought.7 tail gap=14.315@6280..301.367@6289 env=14.402@6280..301.367@6289 bottom=0@6280..0@6289 l=0.916@6280..47.401@6289 r=0.757@6280..29.201@6281 ld=0@6280..0@6289 rd=0@6280..0@6289 ml=32.64@6280..164.373@6289 mr=-2.65@6280..82.637@6289 intersections 0 of 10
+exact reverse seeks 26 of 26

@@ -29,7 +29,8 @@ function snapshot(t:number):WorldTake {
     soundCount:recent.map((w,i)=>[i,w.sound.events.length]),disturbances:[],standIns:[...night.set.standIns],
   };
 }
-const out="deliver/looks/B14756";
+const wide=process.env.B14756_WIDE==="1";
+const out="deliver/looks/B14756"+(wide?"/wide":"");
 mkdirSync(out,{recursive:true});
 const origin="http://127.0.0.1:5176";
 const server=await createServer({server:{host:"127.0.0.1",port:5176,strictPort:true,watch:{ignored:["**/deliver/**"]}},
@@ -59,7 +60,7 @@ const server=await createServer({server:{host:"127.0.0.1",port:5176,strictPort:t
 await server.listen();
 console.log(origin+"/?mode=capture&tier=rough&preset=night.later&seed=2&w=1280&h=720");
 console.log(`(async()=>{const api=window.vrPoker;await api.ready;
-api.setCamera([0.02,1.18,0.63],[0,0.87,-0.24],37);
+${wide?"api.setCaptions(false);api.setCamera([0.02,1.41,0.93],[0,0.91,-0.19],47);":"api.setCamera([0.02,1.18,0.63],[0,0.87,-0.24],37);"}
 for(const t of [${requested}]) {
   const url='/b14756/'+t;
   await api.loadTake(await (await fetch(url)).json());
