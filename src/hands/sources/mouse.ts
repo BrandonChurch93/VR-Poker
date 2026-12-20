@@ -7810,7 +7810,29 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
             // The free finger must be able to tap the parked print. Sit
             // back to read it, and do not move a latched grip with the mouse.
             if (hand.mode === "latched") to = s.lean;
-            else if (hand.mode !== "carry" || TURNS[hand.turn] !== "you") to = lean;
+            else if (hand.mode !== "carry" || TURNS[hand.turn] !== "you") {
+              to = lean;
+              // The pressed support may be too short for a later drag.
+              // Move along the current ray, not straight at the wrist:
+              // moving the eye sideways would move the intended drop too.
+              // As for a roll, intersect the ray from the current eye
+              // with the normal lean budget about the seated eye.
+              if (hand.mode === "carry" && TURNS[hand.turn] === "down" && !hand.sendTo &&
+                  s.button && s.buttonHand === side && s.moved === s.tick && !s.looking) {
+                const goal = carry(world, side, hand, true);
+                const d = ray(), start = s.lean;
+                if (goal && d[1] < 0 && dist(goal.p, shoulderNow(side, c)) > ARM_FULL_M) {
+                  const by = leanFor(side, goal.p);
+                  const room = dot(by, by) - dot(start, start), a = dot(start, d);
+                  if (room > 0) {
+                    const next = add(start, scale(d, Math.sqrt(a * a + room) - a));
+                    const shoulder = add(shoulderOf(side, c), next);
+                    if (dist(goal.p, shoulder) < ARM_FULL_M - 1e-6 && headClear(world, add(seatHead, next)))
+                      s.houseReach.lean = to = next;
+                  }
+                }
+              }
+            }
           }
         }
         if (s.rankReach) {
