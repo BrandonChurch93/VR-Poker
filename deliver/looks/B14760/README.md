@@ -32,7 +32,7 @@ The first trial still stepped 87.36 mm on rough. The second kept the seam below 
 ## Limits and exceptions
 
 - Same-rig reverse playback: 61/61 exact matrix hashes per tier, 6340 back through 6280. This does not establish universal cold-seek parity.
-- Extra cold-seek check: for each tick 6279–6296, join a fresh rig from disk, seat it, draw just that world, update world matrices, then compare all bones and all skinned vertices in world space with a rig run forward from 6278. Rough matched 18/18. Film matched through 6283 and at 6296, but **film 6284–6295 was not bit-identical**. The largest joint difference was 0.663091 mm at index_2_L and largest vertex difference 0.756101 mm at 6284. The latter tapered to 0.129750 mm at 6294 and 0.064922 mm at 6295. Cause not established. The dense reverse test does not exercise this exception.
+- Extra cold-seek check: for each tick 6279–6296, join a fresh rig from disk, seat it, draw just that world, update world matrices, then compare all bones and all skinned vertices in world space with a rig run forward from 6278. Rough matched 18/18. Film matched through 6283 and at 6296, but **film 6284–6295 was not bit-identical**. The largest joint difference was 0.663091 mm at index_2_L and largest vertex difference 0.756101 mm at 6284. The latter tapered to 0.129750 mm at 6294 and 0.064922 mm at 6295. The dense reverse test does not exercise this exception.
 - The referee's baseline (`tests/slide-contact/B14756.md` on the probe branch) separately notes a rough sparse reverse mismatch at 6272, an ingress step and a set-down dip. All precede this change. A pre-existing right-hand stack overlap remains at 6280 (nominal vertex depth 0.724 mm rough / 2.650 mm film); no subsequent nominal stack overlap through 6340. No claim of global clearance, headset testing or visual sign-off.
 
 ## Isolated parent comparison
@@ -62,3 +62,16 @@ Parent: 36/36 fresh joins matched, both tiers, no local or world bone difference
 | 6293 | 0.145494 | 0.193998 |
 | 6294 | 0.097030 | 0.129750 |
 | 6295 | 0.048430 | 0.064922 |
+
+## First divergence: reconstructed outgoing grip, film 6284
+
+The following proof loader adds console observations in memory. It neither changes memo contents nor substitutes any solve or transform. It runs film 6278–6284 in order, then 6284 alone on a newly seated rig.
+
+```sh
+df -h .
+TRACE_CUT=1 node --import tsx --import ./deliver/looks/B14760/trace.mjs deliver/looks/B14760/cold.ts
+```
+
+1. The incoming hold's three index quaternions matched both before and after normal prop guards. In `src/scenes/sal/built/man.ts:3176`, the reconstructed outgoing plan calls `serveRig.applyArm`. Its first grip solve (`serve.ts:2634`) matched, as did all three local quaternions immediately before the second, post-lift call at `serve.ts:2663`.
+2. In that second `applyGripFingers` call both executions had the same object-relative position (−0.0093858503, −0.0558309070, −0.1477907730 m) and rotation. The per-rig `poseMemo` (`serve.ts:1559,1957`) on the forward rig contained key `L:quarters:-38,-223,-591:118,-190,-237,379` from tick 6279. That earlier position (−0.0093864195, −0.0558307133, −0.1477905113 m) rounded to the same key. The forward solve applied the cached index parameters [0.54, 1.46, 0.59, −0.49, 0] via `setChain` at 1961 and accepted the hit at 1987. The cold rig missed and stored [0.52, 1.48, 0.58, −0.50, 0] at 2280.
+3. Immediately after this call the local index_1_L quaternion (x,y,z,w) was (0.25502550, 0.07815149, −0.18451475, 0.94594329) forward versus (0.24541847, 0.07655186, −0.18975642, 0.94757699) cold. Both distal index rotations also differed. These outgoing values survived the clearance pass and were blended at `man.ts:3195` against identical incoming values. The mismatch is therefore not a retained incoming HOLD transform. No fixes were attempted after the third trial.

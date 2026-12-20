@@ -61,12 +61,25 @@ function peak(a: ArrayLike<number>, b: ArrayLike<number>, stride: number, offset
   return mm;
 }
 for (const tier of ["rough","film"] as const) {
+  if (process.env.TRACE_CUT && tier !== "film") continue;
   const seated = async () => {
     const man = await joinFromDisk(tier);
     seatSal(man,config);
     return man;
   };
   const forward = await seated();
+  if (process.env.TRACE_CUT) {
+    for (const w of frames.filter(w => w.tick <= 6284)) {
+      console.log("forward",w.tick);
+      sample(forward,w);
+    }
+    forward.dispose();
+    const fresh = await seated();
+    console.log("cold",6284);
+    sample(fresh,frames.find(w => w.tick === 6284)!);
+    fresh.dispose();
+    continue;
+  }
   const reference = frames.map(w => sample(forward,w));
   console.log(tier, "6280 draw order", reference[2].order);
   forward.dispose();
