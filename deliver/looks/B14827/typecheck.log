@@ -1,0 +1,10 @@
+206d1a6a7 exit 0
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+
+e2cb41cc7 exit 0
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit

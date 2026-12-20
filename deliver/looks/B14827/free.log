@@ -1,0 +1,52 @@
+
+> vr-poker@0.0.0 test
+> vitest run tests/grip-life/ --reporter=verbose -t physical ante: free
+
+
+ RUN  v4.1.12 /home/user/workspace/life
+
+stdout | tests/grip-life/night.test.ts > sealed case take and opener pop through release, sleep and physical ante: free
+prompt 250 [{"actor":"You","what":"ante"},5,200,30]
+near miss 538
+LIFE {"route":"free","stop":2514,"phase":"ante","bottle":{"core":"beer bottle","goal":[-0.23785244564998692,0.10152926941361307],"grab":685,"up":905,"release":921,"sleep":926,"held":236,"full":230,"blend":6,"depth":31.332301277474613,"thumb":3.2363570484691633,"error":0.00005494950748210342,"drift":0,"rest":[-0.2378524,0.855,0.1015293]},"tool":{"core":"bottle opener","goal":[0.16305381980782324,0.2574982682959731],"grab":1257,"up":1806,"release":1822,"sleep":1831,"held":565,"full":559,"blend":6,"depth":2.002076478087589,"thumb":3.469446951953614e-15,"error":0.00007111040573058234,"drift":0,"rest":[0.1630538,0.742,0.2574982]},"hands":0.02941737658336102,"head":0.22799566363743776,"felt":4.733846914461992e-8,"arm":0.9897706648919435,"speed":2.199990978737867,"closest":0.21700627671982203,"near":0,"arms":{"left":0.9897706648919435,"right":0.5238265206901518},"heldRight":[],"limit":0.56,"before":"[{\"actor\":\"You\",\"what\":\"ante\"},5,200,30]","end":"[{\"actor\":\"Sal\",\"what\":\"deal\"},7,190,40]","pop":-1,"payUp":2154,"payment":2247,"paid":[10],"moves":[{"do":"thing","name":"beer.take","man":null,"happenedTick":684},{"do":"push_stacks","stacks":1}],"cues":[["beer.take","beer_bottle.0",684]],"told":[["beer.take",684,684]],"events":[[685,"take","beer_bottle.0",[-0.7895566,0.7511167,0.7854222]],[685,"closure","beer_bottle.0",0.1428571,31.332301277474613,true,[0.0011167,-0.0206514,-0.0796743],[0,0,0,0,0]],[686,"closure","beer_bottle.0",0.2857143,27.62355025988342,true,[0.0069457,-0.0240516,-0.0779742],[0,0,0,0,0]],[687,"closure","beer_bottle.0",0.4285714,18.57930239426369,true,[0.0176584,-0.0303007,-0.0748496],[0,0,0,0,0]],[688,"closure","beer_bottle.0",0.5714286,8.88937713040645,true,[0.0303416,-0.0376993,-0.0711504],[0,0,0,0,0]],[689,"closure","beer_bottle.0",0.7142857,1.5904191154870149,true,[0.0410543,-0.0439484,-0.0680258],[0,0.365,0.36,0.4,0.33]],[690,"closure","beer_bottle.0",0.8571429,-0.008475609445600732,true,[0.0468833,-0.0473486,-0.0663257],[0.315,0.455,0.485,0.435,0.375]],[691,"closure","beer_bottle.0",1,-0.02623629860314461,true,[0.048,-0.048,-0.066],[0.33725,0.46075,0.48925,0.44175,0.38]],[692,"closure","beer_bottle.0",1,-0.02623629860314461,true,[0.048,-0.048,-0.066],[0.33725,0.46075,0.48925,0.44175,0.38]],[693,"closure","beer_bottle.0",1,-0.02623629860314461,true,[0.048,-0.048,-0.066],[0.33725,0.46075,0.48925,0.44175,0.38]],[785,"plan","beer_bottle.0",[-0.15,0.38],[-0.23785244564998692,0.10152926941361307]],[905,"up","beer_bottle.0",[-0.2378527,0.8850002,0.1015295],[-0.23785244564998692,0.10152926941361307],[-0.23785244564998692,0.10152926941361307]],[921,"release","beer_bottle.0",[-0.2378524,0.855,0.1015293],0.00005494950748210342],[926,"sleep","beer_bottle.0",[-0.2378524,0.855,0.1015293],0.00005494950748210342],[1257,"take","bottle_opener",[-0.559,0.452,0.916]],[1257,"closure","bottle_opener",0.1428571,-28.035487059636843,false,[-0.007638,-0.0600341,-0.0990012],[0.1289317,0.1767382,0.1901916,0.1872836,0.1901916]],[1258,"closure","bottle_opener",0.2857143,-0.16226198709401624,false,[-0.007638,-0.0600341,-0.0990013],[0.3669312,0.4819635,0.465,0.375,0.4]],[1259,"closure","bottle_opener",0.4285714,-0.4039330250793314,false,[-0.007638,-0.0600341,-0.0990013],[0.5106744,0.6777059,0.5,0.375,0.5]],[1260,"closure","bottle_opener",0.5714286,-0.1354371041662767,false,[-0.007638,-0.0600341,-0.0990013],[0.5558541,0.7152847,0.5,0.375,0.5]],[1261,"closure","bottle_opener",0.7142857,0.934449363666363,false,[-0.007638,-0.0600341,-0.0990013],[0.5826358,0.7242119,0.5,0.375,0.5]],[1262,"closure","bottle_opener",0.8571429,1.9647196590915472,false,[-0.007638,-0.0600341,-0.0990013],[0.595,0.7290694,0.5,0.375,0.5]],[1263,"closure","bottle_opener",1,2.002076478087589,false,[-0.007638,-0.0600341,-0.0990013],[0.6,0.73,0.5,0.375,0.5]],[1264,"closure","bottle_opener",1,2.002076478087589,false,[-0.007638,-0.0600341,-0.0990013],[0.6,0.73,0.5,0.375,0.5]],[1265,"closure","bottle_opener",1,2.002076478087589,false,[-0.007638,-0.0600341,-0.0990013],[0.6,0.73,0.5,0.375,0.5]],[1686,"plan","bottle_opener",[-0.025,0.405],[0.16305381980782324,0.2574982682959731]],[1806,"up","bottle_opener",[0.158774,0.8426545,0.2264852],[0.16305381980782324,0.2574982682959731],[0.16305381980782324,0.2574982682959731]],[1822,"release","bottle_opener",[0.1630538,0.75867085,0.2574982],0.00007111040573058234],[1831,"sleep","bottle_opener",[0.1630538,0.742,0.2574982],0.00007111040573058234],[2062,"ante grasp","stack.You.14"],[2247,"payment","[{\"actor\":\"Sal\",\"what\":\"shuffle\"},6,190,40]"]],"faults":{"beer bottle depth":{"tick":685,"phase":"case","info":31.332301277474613},"reach left case":{"tick":831,"phase":"case","info":{"reach":0.565603983838286,"p":[-0.4080963,0.8370002,0.4148249],"hold":"beer_bottle.0"}},"reach left opener":{"tick":1469,"phase":"opener","info":{"reach":0.5692533234319498,"p":[-0.3012882,0.8165652,0.3863202],"hold":"bottle_opener"}},"cap did not come off standing beer":{"tick":1656,"phase":"opener"},"reach left lay":{"tick":1687,"phase":"lay","info":{"reach":0.9866541977288396,"p":[-0.2948903,0.8165652,-0.0563259],"hold":"bottle_opener"}},"order":{"tick":2514,"phase":"ante"}},"proxy":{"left:stack.You.14":{"tick":836,"phase":"case","name":"knuckle3","gap":-0.0009997962529067345},"left:stack.Vince.13":{"tick":910,"phase":"case","name":"knuckle3","gap":-0.003394785096767867},"left:stack.Vince.11":{"tick":911,"phase":"case","name":"knuckle3","gap":-0.0022980266564143915},"left:stack.Vince.9":{"tick":912,"phase":"case","name":"knuckle3","gap":-0.0009407282306929544},"left:stack.Vince.7":{"tick":914,"phase":"case","name":"knuckle3","gap":-0.0017470834279032874},"left:beer_bottle.0":{"tick":921,"phase":"case","name":"tip0","gap":-0.008535803115091877},"left:roll.Vince.0":{"tick":923,"phase":"case","name":"tip3","gap":-0.004231330864516639},"left:stack.You.9":{"tick":1465,"phase":"opener","name":"tip2","gap":-0.0027018552056321974},"left:stack.You.11":{"tick":1465,"phase":"opener","name":"tip2","gap":-0.008701855205632204},"left:stack.You.13":{"tick":1465,"phase":"opener","name":"tip2","gap":-0.0095},"left:stack.You.3":{"tick":1467,"phase":"opener","name":"tip0","gap":-0.0007148542313121665},"left:stack.You.5":{"tick":1467,"phase":"opener","name":"tip0","gap":-0.006714854231312173},"left:stack.You.7":{"tick":1467,"phase":"opener","name":"tip0","gap":-0.0095},"left:stack.You.8":{"tick":1468,"phase":"opener","name":"tip2","gap":-0.0034166742365000944},"left:stack.You.10":{"tick":1468,"phase":"opener","name":"tip2","gap":-0.0094166742365001},"left:stack.You.12":{"tick":1468,"phase":"opener","name":"tip2","gap":-0.0095},"left:stack.You.2":{"tick":1469,"phase":"opener","name":"tip0","gap":-0.00020825336724833096},"left:stack.You.4":{"tick":1469,"phase":"opener","name":"tip0","gap":-0.006027365051265104},"left:stack.You.6":{"tick":1469,"phase":"opener","name":"tip0","gap":-0.008527984879356262},"left:stack.Vince.3":{"tick":1474,"phase":"opener","name":"tip0","gap":-0.0007148493782769706},"left:stack.Vince.5":{"tick":1474,"phase":"opener","name":"tip0","gap":-0.006714849378276977},"left:glass.Vince":{"tick":1481,"phase":"opener","name":"tip4","gap":-0.001086555610575057},"left:glass.You":{"tick":1824,"phase":"lay","name":"tip0","gap":-0.0095}}}
+
+ ↓  unit  tests/grip-life/night.test.ts > sealed case take and opener pop through release, sleep and physical ante: original
+ ×  unit  tests/grip-life/night.test.ts > sealed case take and opener pop through release, sleep and physical ante: free 11253ms
+   → expected [ [ 'beer.take', …(2) ] ] to deeply equal [ [ 'beer.take', …(2) ], …(1) ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/grip-life/night.test.ts > sealed case take and opener pop through release, sleep and physical ante: free
+AssertionError: expected [ [ 'beer.take', …(2) ] ] to deeply equal [ [ 'beer.take', …(2) ], …(1) ]
+
+- Expected
++ Received
+
+@@ -2,11 +2,6 @@
+    [
+      "beer.take",
+      "beer_bottle.0",
+      684,
+    ],
+-   [
+-     "beer.pop",
+-     "beer_bottle.0",
+-     undefined,
+-   ],
+  ]
+
+ ❯ tests/grip-life/night.test.ts:368:18
+    366|     }
+    367|     if(!(bottle.sleep<tool.grab && tool.grab<=pop && pop<tool.up && to…
+    368|     expect(cues).toEqual([["beer.take",beer.id,beer.data.takenTick],["…
+       |                  ^
+    369|     expect(told).toEqual(["beer.take","beer.pop"].map((name,i)=>{
+    370|       const t=i?beer.data.poppedTick:beer.data.takenTick;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  22:06:27
+   Duration  15.18s (transform 2.96s, setup 0ms, import 3.71s, tests 11.30s, environment 0ms)

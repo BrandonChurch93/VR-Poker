@@ -1,0 +1,86 @@
+
+> vr-poker@0.0.0 test
+> vitest run tests/grip-life/ --reporter=verbose
+
+
+ RUN  v4.1.12 /home/user/workspace/life
+
+stdout | tests/grip-life/night.test.ts > sealed case take and opener pop through release, sleep and physical ante
+prompt 250 [{"actor":"You","what":"ante"},5,200,30]
+near miss 538
+LIFE {"stop":2348,"phase":"ante","bottle":{"core":"beer bottle","goal":[-0.15,0.38],"grab":685,"up":905,"release":933,"sleep":938,"held":248,"full":242,"blend":6,"depth":31.332301277474613,"thumb":3.2363570484691633,"error":69.99992693717617,"drift":0,"rest":[-0.2155864,0.855,0.4044625]},"tool":{"core":"bottle opener","goal":[-0.025,0.405],"grab":1257,"up":1640,"release":1668,"sleep":1679,"held":411,"full":405,"blend":6,"depth":2.002076478087589,"thumb":3.469446951953614e-15,"error":194.0939585064019,"drift":0,"rest":[0.15047728203125,0.742,0.3220531]},"hands":0.05041277477883881,"head":0.22799566363743776,"felt":4.4843022961593704e-8,"arm":0.6179473745628263,"speed":2.199989917044164,"closest":0.01836162177368871,"near":15,"arms":{"left":0.6179473745628263,"right":0.5238265206901518},"heldRight":[],"limit":0.56,"before":"[{\"actor\":\"You\",\"what\":\"ante\"},5,200,30]","end":"[{\"actor\":\"Sal\",\"what\":\"deal\"},7,190,40]","pop":1489,"payUp":1988,"payment":2081,"paid":[10],"moves":[{"do":"thing","name":"beer.take","man":null,"happenedTick":684},{"do":"thing","name":"beer.pop","man":null,"happenedTick":1489},{"do":"push_stacks","stacks":1}],"cues":[["beer.take","beer_bottle.0",684],["beer.pop","beer_bottle.0",1489]],"told":[["beer.take",684,684],["beer.pop",1489,1489]],"events":[[685,"take","beer_bottle.0",[-0.7895566,0.7511167,0.7854222]],[905,"up","beer_bottle.0",[-0.1500002,0.8850002,0.3800002],[-0.15,0.38],[-0.21558648074998332,0.4044624925719369]],[933,"release","beer_bottle.0",[-0.2155864,0.855,0.4044625],69.99992693717617],[938,"sleep","beer_bottle.0",[-0.2155864,0.855,0.4044625],69.99992693717617],[1257,"take","bottle_opener",[-0.559,0.452,0.916]],[1489,"pop",[-0.2181623,0.9886692,0.406106],[-0.2155864,0.855,0.4044625],15],[1640,"up","bottle_opener",[0.0116649,0.9427612,0.4072184],[-0.025,0.405],[0.14148070809350433,0.3220531867237481]],[1668,"release","bottle_opener",[0.1414807,0.75867085,0.3220531],186.0000314303737],[1679,"sleep","bottle_opener",[0.15047728203125,0.742,0.3220531],194.0939585064019],[1896,"ante grasp","stack.You.14"],[2081,"payment","[{\"actor\":\"Sal\",\"what\":\"shuffle\"},6,190,40]"]],"faults":{"beer bottle depth":{"tick":685,"phase":"case","info":31.332301277474613},"beer bottle blocked target":{"tick":905,"phase":"case","info":[-0.21558648074998332,0.4044624925719369]},"beer bottle target":{"tick":933,"phase":"case","info":69.99992693717617},"bottle opener blocked target":{"tick":1640,"phase":"lay","info":[0.14148070809350433,0.3220531867237481]},"reach left lay":{"tick":1650,"phase":"lay","info":{"reach":0.5621117203567099,"p":[0.0897769,0.9873266,0.4212261],"hold":"bottle_opener"}},"bottle opener target":{"tick":1668,"phase":"lay","info":186.0000314303737}},"proxy":{"left:stack.You.13":{"tick":922,"phase":"case","name":"tip4","gap":-0.0025777747458805714},"left:stack.You.11":{"tick":923,"phase":"case","name":"tip4","gap":-0.0006715063107254719},"left:stack.You.9":{"tick":925,"phase":"case","name":"tip4","gap":-0.0023949451849528524},"left:stack.You.7":{"tick":927,"phase":"case","name":"tip4","gap":-0.0013936136808703134},"left:beer_bottle.0":{"tick":933,"phase":"case","name":"tip0","gap":-0.00853578913392562},"left:glass.You":{"tick":1671,"phase":"lay","name":"tip1","gap":-0.0005900450932209058},"left:stack.You.14":{"tick":1824,"phase":"ante","name":"tip0","gap":-0.00028539363129291735}}}
+
+ ×  unit  tests/grip-life/night.test.ts > sealed case take and opener pop through release, sleep and physical ante 10586ms
+   → expected { 'beer bottle depth': { …(3) }, …(5) } to deeply equal {}
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/grip-life/night.test.ts > sealed case take and opener pop through release, sleep and physical ante
+AssertionError: expected { 'beer bottle depth': { …(3) }, …(5) } to deeply equal {}
+
+- Expected
++ Received
+
+- {}
++ {
++   "beer bottle blocked target": {
++     "info": [
++       -0.21558648074998332,
++       0.4044624925719369,
++     ],
++     "phase": "case",
++     "tick": 905,
++   },
++   "beer bottle depth": {
++     "info": 31.332301277474613,
++     "phase": "case",
++     "tick": 685,
++   },
++   "beer bottle target": {
++     "info": 69.99992693717617,
++     "phase": "case",
++     "tick": 933,
++   },
++   "bottle opener blocked target": {
++     "info": [
++       0.14148070809350433,
++       0.3220531867237481,
++     ],
++     "phase": "lay",
++     "tick": 1640,
++   },
++   "bottle opener target": {
++     "info": 186.0000314303737,
++     "phase": "lay",
++     "tick": 1668,
++   },
++   "reach left lay": {
++     "info": {
++       "hold": "bottle_opener",
++       "p": [
++         0.0897769,
++         0.9873266,
++         0.4212261,
++       ],
++       "reach": 0.5621117203567099,
++     },
++     "phase": "lay",
++     "tick": 1650,
++   },
++ }
+
+ ❯ tests/grip-life/night.test.ts:366:20
+    364|       {do:"thing",name:"beer.pop",happenedTick:beer.data.poppedTick,ma…
+    365|     expect(paid).toEqual([10]);
+    366|     expect(faults).toEqual({});
+       |                    ^
+    367|     expect(proxy).toEqual({});
+    368|   } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  22:05:51
+   Duration  14.49s (transform 2.91s, setup 0ms, import 3.65s, tests 10.66s, environment 0ms)
