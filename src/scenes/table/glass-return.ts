@@ -58,6 +58,12 @@ function ready(world: World, man: ManName, tick: number, clock: ClockNumbers, ne
       (l.cutTick == null || l.cutTick > tick))) return false;
   const until = tick + need;
   if (s.from.length && s.nextBusinessAt <= until) return false;
+  // The dealer can be called on by another seat's move, before his own
+  // next turn: he takes folds, turns to the next bettor and deals swaps.
+  // A live player can act immediately. Never hold up the cards to finish a lift.
+  const step = world.game.pending;
+  if (man === config.game.dealer && (step?.what === "turn" || step?.what === "draw") &&
+      (step.actor === "You" || (world.game.nextStepTick ?? tick) <= until)) return false;
   return knownNextTick(world, man, s, tick, clock.tickHz, true, true) > until;
 }
 

@@ -66,7 +66,9 @@ export function stepHandback(w: World, man: ManName, t: number, ctx: Ctx, player
   const dealer = man === ctx.config.game.dealer;
   // A stray already waiting when his other handwork ends may still
   // get a reach. A reach interrupted once must never spring back up.
-  if (!free(w, man, t) || staringBack(man, s, t, ctx.config) || cashPoseAt(w, man, t, k) ||
+  // His glass already occupies that hand. Wait only on the gesture:
+  // the stray still leaves and lands on the table's original clock.
+  if (glassReturnAt(w.things, man, t) || !free(w, man, t) || staringBack(man, s, t, ctx.config) || cashPoseAt(w, man, t, k) ||
       (dealer && w.game.view?.stage === "deal")) {
     if (h.share || t >= h.leaves) delete s.handback;
     else h.since = Math.ceil((t + 1) / k) * k;
@@ -101,7 +103,7 @@ export function stepHandback(w: World, man: ManName, t: number, ctx: Ctx, player
 
 export function handbackPoseAt(w: Body, man: ManName, t: number, k: number): LinePose | null {
   const h = w.men[man].handback;
-  if (!h && w.things && free(w, man, t)) {
+  if (!h?.rest && w.things && free(w, man, t)) {
     const glass = glassReturnAt(w.things, man, t);
     if (glass) {
       const [x, z] = SEATS[man].facing;
