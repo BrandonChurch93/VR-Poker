@@ -1710,3 +1710,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 6:44 PM MT B13562 own-side control (private, RAM, short bench files; nothing built or captured). MEASURED: aims 17 mm or more inside his line, 144 cases per build: 0 moves, 0 presses, 0 ticks past his line on guard base f4659e14 and cleaned roll afe2b2e9.
 - MEASURED near edge (aims 2/5/10 mm inside, held 60 ticks): a third pointer move gives 1 move to the game in 18 of 18 on both builds; the cleaned roll also in 8 of 18 with a second move (guard base 0). Reds kept; no change tried (no fourth iteration).
 - Receipt mailed to lead: roll-b13562.tgz 11,065 B sha256 d41f37130add0ec9. Full-game controls on the new base NOT RUN (guard STOPS at / 599 MiB, not results). A real headset is UNKNOWN.
+
+- 6:52 PM MT B13576/B13582 (private, RAM, short bench files). MEASURED on guard base f4659e14: at his 2nd carry move the head leans 182.2 mm, the screen ray meets the felt 26.9 to 50.1 mm from the place the source carries to (eye pinned at the seat); at button-up all frames agree. 18 of 18 own-side cases bet.
+- One-hunk roll-only probe (later real moves take the eye from the head; mouse 6f04058b): line-edge-later 18 failed | 102 passed -> 120 passed; new later-move test 32 failed | 88 passed -> 120 passed; aims 70 mm across still bet 6 of 6. Attempt 1 of 3.
+- Mailed lead receipt pointer-b13582.tgz 5,918 B sha256 77187a90918f839c. Full-game cash/roll files NOT RUN (disk guard). A real headset is UNKNOWN.
