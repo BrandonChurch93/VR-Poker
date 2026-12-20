@@ -487,17 +487,18 @@ const fromPiece = (px: number, pz: number, ax: number, az: number, bx: number, b
  * stacks and never over it; from the touch it rose where it lay, 25 mm a tick, to 130.0 mm over the felt at
  * tick 69962, hung there 14 ticks until the hold pulled, and came down as it went. No list is made here.
  */
-const outlinesMeet = (p: Vec3, yaw: number, g: Readonly<Thing>, byM: number): boolean => meets(p[0], p[2], yaw, g, byM);
+const outlinesMeet = (p: Vec3, yaw: number, g: Readonly<Thing>, byM: number, q: Quat | null = null): boolean => meets(p[0], p[2], yaw, g, byM, CARD_SIZE, q);
 /** `outlinesMeet` for a card whose middle is over (px, pz). */
-const meets = (px: number, pz: number, yaw: number, g: Readonly<Thing>, byM: number, box: readonly number[] = CARD_SIZE): boolean => {
+const meets = (px: number, pz: number, yaw: number, g: Readonly<Thing>, byM: number, box: readonly number[] = CARD_SIZE, q: Quat | null = null): boolean => {
   // The card's two half sides on the felt, turned by `yaw` as `qLying` turns it (either face: the same outline).
   // `box`: a piece of money that goes is asked by its own box, turned the same way.
   const c = Math.cos(yaw);
   const sn = Math.sin(yaw);
-  const e1x = c * (box[0]! / 2);
-  const e1z = -sn * (box[0]! / 2);
-  const e2x = sn * (box[2]! / 2);
-  const e2z = c * (box[2]! / 2);
+  // A gathering card can turn through an edge-on pose. Project its two actual half axes.
+  const e1x = (q ? 1 - 2 * (q[1] * q[1] + q[2] * q[2]) : c) * (box[0]! / 2);
+  const e1z = (q ? 2 * (q[0] * q[2] - q[1] * q[3]) : -sn) * (box[0]! / 2);
+  const e2x = (q ? 2 * (q[0] * q[2] + q[1] * q[3]) : sn) * (box[2]! / 2);
+  const e2z = (q ? 1 - 2 * (q[0] * q[0] + q[1] * q[1]) : c) * (box[2]! / 2);
   // The thing's middle from the card's.
   const dx = g.p[0] - px;
   const dz = g.p[2] - pz;
@@ -541,7 +542,7 @@ const notAtHold = (move: Readonly<HandMove>, steps: HandSteps): boolean => {
   return hyp3(h[0] - move.from[0], h[1] - move.from[1], h[2] - move.from[2]) > STEPS.touchMostM;
 };
 /** The height such a card is drawn at on `tick` of its ride (`lands`: the tick it lands on). */
-const carriedOver = (list: readonly Thing[], t: Thing, move: Readonly<HandMove>, steps: HandSteps, tick: number, lands: number, tickHz: number): number => {
+const carriedOver = (list: readonly Thing[], t: Thing, move: Readonly<HandMove>, steps: HandSteps, tick: number, lands: number, tickHz: number, released?: Vec3): number => {
   const half = halfOf(t);
   // It rides as it lay and turns as it goes on (as `drawnOnMove` turns it): each tick is asked as it is drawn.
   const fromYaw = fin(t.data.fromYaw, 0);
@@ -554,9 +555,13 @@ const carriedOver = (list: readonly Thing[], t: Thing, move: Readonly<HandMove>,
   // after the hold lets it go are read too, to the one before it lands: what stands at the start of its way
   // on it is already over when it is let go (a thing that goes on rises by the way it has gone, and cannot
   // get over what stands a step away).
-  const span = Math.ceil(0.4 / RIDE_UP.mPerTick);
-  const a = Math.max(steps.touch, tick - span);
+  // On release the card starts turning. Clear its low edge, not just its centre. Keep the
+  // rise and fall within the remaining step budget and meet both ends of the same way.
+  const up = released ? Math.sqrt(STEPS.stepMostM ** 2 - STEPS.gatherFirstStepM ** 2) : RIDE_UP.mPerTick;
+  const span = Math.ceil(0.4 / up);
+  const a = Math.max(released ? leaves + 1 : steps.touch, tick - span);
   const b = Math.min(lands - 1, tick + span);
+  const startQ = move.kind === "gather" ? gatherTurn(t, 0) : null;
   let need = base;
   for (let k = a; k <= b; k++) {
     const p = k === tick ? here : placeOnMove(move, steps, k, tickHz).p;
@@ -564,19 +569,22 @@ const carriedOver = (list: readonly Thing[], t: Thing, move: Readonly<HandMove>,
     if (hyp2(p[0] - move.from[0], p[2] - move.from[2]) <= RIDE_UP.stillM) continue;
     const u = Math.min(1, Math.max(0, (k - leaves) / Math.max(1, lands - leaves)));
     const yaw = fromYaw + turn * (1 - (1 - u) * (1 - u));
+    const q = startQ && k > leaves ? gatherTurn(t, k - leaves, lands - leaves) : startQ;
+    const below = released && q ? cardHalfUp(q) : half;
     for (const g of list) {
       if (g === t || g.heldBy !== null || g.where !== "table" || g.data.path) continue;
       const kind = kindOf(g.kind);
       if (kind.flat && kind.size[1] < 0.002) continue;
-      const over = g.p[1] + halfOf(g) + OVER.clearM + half - RIDE_UP.mPerTick * Math.abs(k - tick);
+      const over = g.p[1] + halfOf(g) + OVER.clearM + below - up * Math.abs(k - tick);
       if (!(over > need)) continue;
       const reach = reachOf(g) + own + RIDE_UP.sideM;
       if (hyp2(p[0] - g.p[0], p[2] - g.p[2]) > reach) continue;
-      if (hyp2(move.from[0] - g.p[0], move.from[2] - g.p[2]) <= reach && outlinesMeet(move.from, fromYaw, g, 0)) continue;
-      if (!outlinesMeet(p, yaw, g, RIDE_UP.sideM)) continue;
+      if (hyp2(move.from[0] - g.p[0], move.from[2] - g.p[2]) <= reach && outlinesMeet(move.from, fromYaw, g, 0, startQ)) continue;
+      if (!outlinesMeet(p, yaw, g, RIDE_UP.sideM, q)) continue;
       need = over;
     }
   }
+  if (released) return Math.max(base, Math.min(need, released[1] + up * (tick - leaves), move.to[1] + up * (lands - tick)));
   const first = placeOnMove(move, steps, steps.touch, tickHz).p;
   const risen = Math.max(first[1], groundAt(first[0], first[2]).y + half) + RIDE_UP.mPerTick * (tick - steps.touch);
   return Math.max(base, Math.min(need, risen));
@@ -1251,7 +1259,10 @@ const onMoveOwn = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<st
   // money that goes on from a hand or alone (B8026, 4 iii): MEASURED on cbd3891a with a made-up giver (a
   // probe, hand.whole of seeds 2, 5, 9): the six pieces of a pot pushed to the player went through his
   // ashtray, to 15.8 mm deep, and a die; one or two of a pot pushed to Vince too (to 10.8 mm).
-  if ((isCard || isMoneyPiece(t)) && at.part === "goes") {
+  if (turning && at.part === "goes") {
+    const start = from ?? placeOnMove(move, steps, hadIt, tickHz).p;
+    at.p[1] = Math.max(at.p[1], carriedOver(list, t, move, steps, tick, lands, tickHz, start));
+  } else if ((isCard || isMoneyPiece(t)) && at.part === "goes") {
     const leaves = hadIt;
     const start = from ?? placeOnMove(move, steps, leaves, tickHz).p;
     const first = placeOnMove(move, steps, leaves + 1, tickHz).p;
