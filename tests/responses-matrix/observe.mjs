@@ -31,7 +31,7 @@ beforeEach(({ task }) => {
       const driver = w.hands.autoplay ? "auto" : selected.get(w) ?? options.source?.name ?? "unobserved";
       if (session.sources.at(-1)?.driver !== driver) session.sources.push({ tick, driver });
       for (const l of w.talk.started) {
-        if (l.what !== "line" || !/^[BCDGHT]\d+\.\d+$/.test(l.lineId)) continue;
+        if (l.what !== "line" || !/^[BCDGH]\d+\.\d+[a-z]?$/.test(l.lineId)) continue;
         const row = {
           id: l.lineId, speaker: l.speaker, moment: l.momentId, cause: l.setOffTick, start: l.startTick,
           driver: session.sources.findLast(s => s.tick <= l.setOffTick)?.driver,
