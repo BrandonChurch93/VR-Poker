@@ -260,6 +260,7 @@ describe("the page, by keyboard only", () => {
     expect(controls.W).toMatch(/W, then H.*click the raised watch face/);
     expect(controls.H).toContain("W then H with both hands empty");
     expect(help).toMatch(/name of your hand.*hands from best to worst/);
+    expect(help).toContain("To open, push 1 stack ($10) past the line before the draw or 2 stacks ($20) after the draw. You can push one stack at a time.");
     expect(help).toMatch(/match what you owe.*add one more bet before the call settles/);
     expect(help).toMatch(/trigger to pinch.*squeeze the grip to make a fist.*either button to hold the house card in your left or right hand/);
     expect(help).toMatch(/other hand open.*Tap a category.*item tile.*Buy with your index finger.*Lift your finger between taps/);

@@ -3,6 +3,8 @@
 import { config } from "./core/config";
 import mouseKeys from "./hands/mouse-keys.json";
 
+const betSize = (n: number) => `${n} ${n === 1 ? "stack" : "stacks"} ($${n * config.game.stackValue})`;
+
 /** The credit line of each piece of music, by music.creditPattern: the radio's pieces in order, then the tape. */
 export const musicCredits = (): string[] => [...config.music.radio, config.music.tape].map((piece) => config.music.creditPattern.replace("<Title>", piece.title));
 
@@ -66,7 +68,7 @@ export const copy = {
       ["Ante", "Push one stack past the line."],
       ["Look", "Pick up your five cards. They come up as a fan."],
       ["Check", "Knock on the table."],
-      ["Bet, call or raise", "Push stacks past the line. To call, match what you owe. Short? Add more. To raise, add one more bet before the call settles."],
+      ["Bet, call or raise", `To open, push ${betSize(config.game.betStacksBeforeDraw)} past the line before the draw or ${betSize(config.game.betStacksAfterDraw)} after the draw. You can push one stack at a time. To call, match what you owe. Short? Add more. To raise, add one more bet before the call settles.`],
       ["Fold", "On your betting turn, leaving even one card face down past the line folds your whole hand. Cards thrown at a man come back."],
       ["Draw", "Slide the cards you do not want, face down, toward Sal. To keep all five, knock."],
       ["Show", "On your turn, lay your cards face up or turn the fan to the men. Too early? Turn them back toward you and show again."],
