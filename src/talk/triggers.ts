@@ -472,6 +472,10 @@ const shopRows = (): TriggerRow[] => {
   return [...events].map(([moment, on]) => {
     const whens = SHOP_EVENTS.filter((e) => on.includes(e.event)).map((e) => e.when);
     const words = [...new Set(whens)].join("; or: ");
+    // Addendum 001 §6: tonic can grow Sal's hair while another voice has
+    // the floor. Drop only the unsaid remark, never a reply already begun.
+    if (moment === "G4.m03" || moment === "G5.m01")
+      return row(moment, on, words, () => ({ startIf: (view) => view.salBald() }));
     if (moment === "G3.m03")
       // Line G3.04 answers line G3.01 and is never said before it (addendum 001, section 4).
       return row(moment, on, `${words}. On a night when line G3.01 has not been said he catches it without a word`, (c) => (c.said("G3.01") ? true : { silent: true }));
