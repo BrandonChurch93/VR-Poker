@@ -61,6 +61,44 @@ The rendering tools run a local copy in a headless browser. Recording inputs wit
 
 Always supply a game `--preset` to `take`, `still`, `seq` and `clip`; their default is the `phase0.throw` test scene. For a line or chosen cards, use the address and `window.vrPoker`, then save `take.text` unchanged as a `.take.json` file. Both `seq` and `clip` accept `--take FILE` instead of a preset and seed.
 
+### Keeping the whole-hand preview
+
+Use a fresh working name for each recording. Preserve the take, the original MP4 and each file's `.record.json` sibling, even if you fit a smaller copy. Never replace an earlier preview or its records. The gate checks the last tracked preview by filename. Use the next free number (1–99) for `--nn` and the matching two digits in the name below. Keep it in `out/`: Git ignores `out/work/` and `deliver/`.
+
+After checking the working copy above, continue in the same shell. This example assumes Preview 01 is free:
+
+```bash
+T=out/work/takes/preview01.wholehand.take.json
+M=out/work/clips/preview01.wholehand.mp4
+K="out/VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4"
+wc -c "$M"
+```
+
+The limit is 50,000,000 bytes **per tracked file**. Only if the movie exceeds it, run the following with an unused fit filename. Check the fitted copy against the same take. If the fit fails, stop; do not rename or edit the records.
+
+```bash
+node tools/fit.mjs --from "$M" &&
+  M=out/work/clips/preview01.wholehand.fit.mp4 &&
+  node tools/previewcheck.mjs --file "$M" --take-record "$T.record.json"
+```
+
+Read the individual lines. The checker exits 1 even when the only outstanding line is `NOT MEASURED` for phone playback. Report that result as printed, not as a pass. If any file check fails or evidence is missing, stop. Otherwise run the dry check and compare its destination with `$K`:
+
+```bash
+npm run keep -- --from "$M" --to out --key previewWholeHand --nn 1 --take-record "$T.record.json" --dry
+```
+
+If the name and evidence match, keep the movie. The movie record is `$K.record.json`. The take receipt is a byte-for-byte copy at `$K.take.record.json`. Check both in place without overriding the checker's default paths:
+
+```bash
+npm run keep -- --from "$M" --to out --key previewWholeHand --nn 1 --take-record "$T.record.json" &&
+  cmp "$T.record.json" "$K.take.record.json" &&
+  wc -c "$K" "$K.record.json" "$K.take.record.json" &&
+  node tools/previewcheck.mjs --file "$K"
+```
+
+Check each byte count, not the total. Report the check's exit status and any unmeasured phone playback separately. `keep` copies files but does not track them. Once authorized, stage the movie and both records together, not the working files.
+
 ## 2. The camera interface
 
 One object on the page, `window.vrPoker` (`src/capture/api.ts`). STATED unless marked.
@@ -84,7 +122,27 @@ One object on the page, `window.vrPoker` (`src/capture/api.ts`). STATED unless m
 
 Room space (`src/core/CONTRACT.md`): the origin is on the floor under the centre of the table, y is up, the player sits at +z and looks toward -z; Sal is at -z, Vince at -x (the player's left), Donnie at +x.
 
-To make the men notice a look, move the player's head, not the free camera. In the game, `vrPoker.hands(rows)` takes `ScriptRow` entries with a preset-relative `tick` and a `head` pose (position `p` and quaternion `q`). A pose holds until another row changes it, so include the return to the table.
+### Recording a look
+
+Move the player's head, not the free camera. `vrPoker.hands(rows)` replaces the input for the running game. It does not rewind the scene or supply the next take. For a recording, pass the rows as `script` to `makeTake` with autoplay off. Each `ScriptRow` gives a tick from the preset's start (60 per second) and a head position `p` and quaternion `q`. A pose holds until another row changes it.
+
+On the capture page, look level for half a second, then down at the felt. Save `look.text` unchanged for the shot. Compare the two head rotations on replay: frame 5 shows the level pose, frame 20 the downward tilt.
+
+```js
+await vrPoker.ready;
+const rows = [
+  { tick: 0, head: { p: [0, 1.2, 0.9], q: [0, 0, 0, 1] } },
+  { tick: 30, head: { p: [0, 1.2, 0.9], q: [-0.258819, 0, 0, 0.965926] } }
+];
+const look = await vrPoker.makeTake({
+  preset: "night.later", seed: 1987, ticks: 60, script: rows, autoplay: false
+});
+await vrPoker.loadTake(look.text);
+for (const i of [5, 20]) {
+  await vrPoker.frame(i);
+  console.log(i, vrPoker.state().hands.head.q);
+}
+```
 
 When authoring a take in TypeScript, the higher-level `scriptedHands` source in `src/hands/sources/scripted.ts` can make that round trip instead. These are `ScriptStep` objects for the source's `add` method, not rows to pass to the page:
 

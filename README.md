@@ -100,6 +100,8 @@ Help at the table: in a headset, touch the watch on your left wrist. On desktop,
 
 Open the game in the headset browser and press Sit down. The game uses tracked hands or controllers when available. A physical Quest 3 has not been verified.
 
+To use the lighter or camera, **hold the grip button and leave the trigger up**. Once the item settles in your hand, keep holding the grip and pull the trigger to light the flame or take the picture. Pulling the trigger to pick something up does not also use it. With tracked hands, hold with your last three fingers and pinch your thumb and index finger to use the item.
+
 - **Blocked inside another site:** If you see Open as its own page, use it and press Sit down in the new tab. If no tab opens, copy the address shown. A private preview may offer no link; use a standalone HTTPS page that allows spatial tracking, or play on a desktop.
 - **Session refused:** If the game says the headset session did not start, you are already seated on the page. Play there with a mouse and keyboard. A refusal does not open a new tab.
 
@@ -135,9 +137,11 @@ A gate line is PASS, FAIL or NOT MEASURED. NOT MEASURED counts as not passed: no
 
 The rendering tools open a local copy of the recording build in `capture`. A take stores the inputs and the game state. Replay it at the same frame, format, camera and tier to reproduce a picture.
 
-To record a reaction to eye contact or leaning back, use the seated head input. The free camera changes only the shot. [FILMING.md](FILMING.md) explains how the page's ticked head poses differ from the `gaze` and `recline` steps for scripted hands.
+To record a look, pass the player's head poses to `vrPoker.makeTake({ preset: "night.later", script: rows, autoplay: false })`. Calling `vrPoker.hands(rows)` changes the running game, not the next take. The free camera changes only the shot. [FILMING.md](FILMING.md#recording-a-look) shows how to replay the look.
 
 For the whole-hand preview, record the rankings and watch opening with `--call-through --ranks`. The player flicks the lighter, eats a peanut, buys and uses the extinguisher, then pays the ante, checks, draws, calls and shows. Without those switches the poker moves use autoplay and the purchase comes after showdown. Keep the take and its record on the same clean revision as the clip.
+
+The preview commands below stop at a check of the working copy. For review, [keep the checked movie and both records](FILMING.md#keeping-the-whole-hand-preview) under `out/` with the next unused preview number. The gate looks for a tracked movie, not a file in `out/work/` or `deliver/`.
 
 ```bash
 npm run take  -- --preset hand.whole --seed 1987
