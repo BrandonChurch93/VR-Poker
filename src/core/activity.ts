@@ -2,7 +2,9 @@
 // attempting a gesture, striking a sound cue or re-drawing a frame is not a result.
 import type { ManName } from "../game/events";
 import { dist, dot, norm, rot, sub, toLocal } from "../hands/math";
+import { isClosed } from "../hands/system";
 import { lampPlaces, neonAt } from "../scenes/room/room";
+import { fanAimIn } from "../scenes/table/fanhold";
 import { gripPointOf } from "../scenes/table/queries";
 import type { TableKind } from "../talk/facts";
 import type { System, Thing, Vec3, World } from "./world";
@@ -30,7 +32,7 @@ export const activityReader = (activeTeller: () => ManName | null): System => {
   // A bought pair and the house pair can both be in flight, even from one tick.
   // Retain only the latest throw per pair, never just the previous die to land.
   const rolls = new Map<string, { tick: number; id: string; face: number; done: boolean }>();
-  let aspect = 1, tangent = 1, behindZ = 0;
+  let aspect = 1, tangent = 1, behindZ = 0, seatZ = 0;
 
   function table(world: World, tick: number, give: Give): void {
     for (const h of world.things.happened) {
@@ -99,11 +101,12 @@ export const activityReader = (activeTeller: () => ManName | null): System => {
       pinkArmed = false;
       rolls.clear();
       const { seat, formats } = ctx.config;
-      behindZ = seat.tableDiameterM / 2 + 0.30 + 0.35;
+      seatZ = seat.tableDiameterM / 2 + 0.30;
+      behindZ = seatZ + 0.35;
       aspect = formats.preview.width / formats.preview.height;
       tangent = Math.tan(formats.seatFovDegrees * Math.PI / 360);
     },
-    step(world, _inputs, tick, ctx) {
+    step(world, inputs, tick, ctx) {
       if (!world.game.started || world.game.over) return;
       const hand = world.hands, lamp = world.room.lamp;
       const hz = ctx.clock.tickHz;
@@ -187,10 +190,37 @@ export const activityReader = (activeTeller: () => ManName | null): System => {
       }
       let neighbour: ManName | null = null;
       if (lamp.on) {
+        // B8, night.later 1987, E aimed at the cards: Vince's row 0.672 m
+        // away after 0.424 m advance; Donnie's drawn fan 0.655 after 0.274.
+        // A glance, a hand doing business, or a tilt down isn't that lean.
+        const dx = eye[0], dz = eye[2] - seatZ;
+        const seated = Math.abs(dx) + Math.abs(dz) + Math.abs(eye[1] - ctx.config.seat.eyeHeightM) < 1e-6;
+        const peeking = dx * dx + dz * dz >= 0.24 * 0.24 && !looking &&
+          !hand.left.holds && !hand.right.holds && !hand.reading.length &&
+          !inputs.hands.left.pendingPickup && !inputs.hands.right.pendingPickup &&
+          !isClosed(hand.left) && !isClosed(hand.right) &&
+          !world.things.happened.some(h => h.what === "grabbed");
+        let fan: ReturnType<typeof fanAimIn> | undefined;
         for (const t of world.things.list) {
           if (t?.kind !== "card" || (t.owner !== "Vince" && t.owner !== "Donnie") ||
               (t.where !== "table" && t.where !== "man") || t.data.path) continue;
-          if (dist(eye, t.p) <= 0.45 && faces(t.p, AT_CARDS)) { neighbour = t.owner; break; }
+          // A motionless seated viewer cannot lean into a distant fan. No
+          // body lookup at idle; share one pure port across the tick's cards.
+          if (seated && dist(eye, t.p) > 0.45) continue;
+          const moving = t.data.spot === "fan" || (t.data.spot === "row" && Number(t.data.fanUp) > 0);
+          const at = moving ? (fan ??= fanAimIn(world, tick))(t) ?? t.p : t.p;
+          const range = dist(eye, at);
+          if (range > 0.45) {
+            // At full lean Vince's raised fan (seed 4) is still 0.777 m
+            // away after 0.438 m advance. Never extend a flat row that far.
+            if (!peeking || range > 0.81 || (range > 0.72 && !moving)) continue;
+            // Project actual horizontal eye travel onto seat -> card. Do
+            // not credit sideways motion, a lower head or a moving card.
+            const x = at[0], z = at[2] - seatZ;
+            const length = Math.hypot(x, z);
+            if (!length || dx * x + dz * z < (range > 0.72 ? 0.38 : 0.24) * length) continue;
+          }
+          if (faces(at, AT_CARDS)) { neighbour = t.owner; break; }
         }
       }
       leaning = neighbour ? (neighbour === toward ? leaning + 1 : 1) : 0;

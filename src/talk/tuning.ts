@@ -38,7 +38,7 @@ export const SIREN_MOMENT = "D1.m15";
  *  picture, so these are for the hands layer that raises the happening; the trigger list prints them.
  *  All are starting numbers and are gaps in the config. */
 export const MEASURES = {
-  leanTowardCards: "the player's head is within 0.45 m of the neighbour's cards and turned to them within 25 degrees, for 0.5 s",
+  leanTowardCards: "lamp on, facing the neighbour's visible cards within 25 degrees for 0.5 s, within 0.45 m or, with free hands, within 0.72 m after advancing 0.24 m horizontally toward them from the seat (0.81 m after 0.38 m for a fan)",
   glassToward: "the player's glass is held above 0.25 m over the felt and within 0.5 m of the man's glass, for 0.5 s",
   glassMiddle: "the player's glass is held above 0.25 m over the felt and within 0.25 m of the middle of the table, for 0.5 s",
   capStruggle: "the player has held the beer by its cap for 4 s without the cap coming off",

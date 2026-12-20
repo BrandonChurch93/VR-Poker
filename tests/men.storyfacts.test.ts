@@ -132,7 +132,7 @@ describe("set off by the game's own happenings (whole nights, seeds 1 to 40)", (
     expect(answered).toBeLessThan(asked);
   });
 
-  test("B7.16 and B7.17 (Vince): after the faces of the player's cards were turned to him in that hand; a strong hand, he folds; a weak one, he puts money in", () => {
+  test("B7.16 and B7.17 (Vince): after seeing a strong hand he folds; after seeing a weak one he raises, not opens", () => {
     const moves: Record<string, number> = {};
     for (const { seed, r } of each()) {
       for (const [id, code] of [["B7.16", "saw_strong"], ["B7.17", "saw_weak"]] as const) {
@@ -147,7 +147,7 @@ describe("set off by the game's own happenings (whole nights, seeds 1 to 40)", (
           expect(move!.hand, where(seed, line)).toBe(line.hand);
           expect(move!.why?.code, where(seed, line)).toBe(code);
           if (id === "B7.16") expect(move!.move, where(seed, line)).toBe("fold");
-          else expect(["raise", "bet"], where(seed, line)).toContain(move!.move);
+          else expect(move!.move, where(seed, line)).toBe("raise");
           moves[`${id} ${move!.move}`] = (moves[`${id} ${move!.move}`] ?? 0) + 1;
           // And before that move, in the same hand, the game said his eyes had the cards.
           const seen = r.events.slice(0, place(r, move!)).filter((e) => e.kind === "cards_seen" && e.hand === line.hand && e.by.includes("Vince"));

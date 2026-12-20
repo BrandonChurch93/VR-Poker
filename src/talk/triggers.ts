@@ -149,7 +149,11 @@ const tells = (c: Ctx) => (e: Entry) =>
   (e.speaker !== "Donnie" || !bluffing(c, "Donnie") || DONNIE_PLAIN.includes(e.id)) && (e.speaker !== "Sal" || !SAL_BIG.includes(e.id) || bluffing(c, "Sal"));
 
 /** B7.m04 is said in place of Vince's own call of his move, while its line for what he saw is still unsaid. */
-const vinceUsesWhatHeSaw = (c: Ctx) => c.h.who === "Vince" && !!c.h.saw && !c.said(c.h.saw === "strong" ? "B7.16" : "B7.17");
+// An opening bet can also have reason saw_weak. It is still a bet, not a raise.
+const vinceUsesWhatHeSaw = (c: Ctx) => c.h.who === "Vince" && (
+  (c.h.saw === "strong" && c.h.move === "fold" && !c.said("B7.16")) ||
+  (c.h.saw === "weak" && c.h.move === "raise" && !c.said("B7.17"))
+);
 const manMove = (c: Ctx, move: string) => isMan(c.h.who) && c.h.move === move && !vinceUsesWhatHeSaw(c);
 const donnieLimitWhileBluffing = (c: Ctx) => c.h.who === "Donnie" && bluffing(c, "Donnie");
 /** A man's call of his own move. Vince often only knocks or pushes the money (block A6). */
