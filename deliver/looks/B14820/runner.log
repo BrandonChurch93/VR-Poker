@@ -1,0 +1,79 @@
+ RUN  v4.1.12 <checkout>
+stdout | tests/rank-interrupt/night.test.ts > left tab
+stdout | tests/rank-interrupt/night.test.ts > left blur
+ × |unit| tests/rank-interrupt/night.test.ts > left tab 5111ms
+   → expected { head: 465 } to deeply equal {}
+stdout | tests/rank-interrupt/night.test.ts > left E-tab
+ × |unit| tests/rank-interrupt/night.test.ts > left blur 3510ms
+   → expected { head: 465 } to deeply equal {}
+stdout | tests/rank-interrupt/night.test.ts > left E-blur
+ × |unit| tests/rank-interrupt/night.test.ts > left E-tab 3658ms
+   → expected { head: 555 } to deeply equal {}
+stdout | tests/rank-interrupt/night.test.ts > left E-blur-rising
+ × |unit| tests/rank-interrupt/night.test.ts > left E-blur 3312ms
+   → expected { head: 555 } to deeply equal {}
+ ✓ |unit| tests/rank-interrupt/night.test.ts > left E-blur-rising 3124ms
+stdout | tests/rank-interrupt/night.test.ts > left blur-empty
+ ✓ |unit| tests/rank-interrupt/night.test.ts > left blur-empty 1998ms
+stdout | tests/rank-interrupt/night.test.ts > left blur-opening
+ ✓ |unit| tests/rank-interrupt/night.test.ts > left blur-opening 2835ms
+stdout | tests/rank-interrupt/night.test.ts > right tab
+stdout | tests/rank-interrupt/night.test.ts > right blur
+ × |unit| tests/rank-interrupt/night.test.ts > right tab 3241ms
+   → expected { head: 465 } to deeply equal {}
+stdout | tests/rank-interrupt/night.test.ts > right E-tab
+ × |unit| tests/rank-interrupt/night.test.ts > right blur 3186ms
+   → expected { head: 465 } to deeply equal {}
+stdout | tests/rank-interrupt/night.test.ts > right E-blur
+ × |unit| tests/rank-interrupt/night.test.ts > right E-tab 4398ms
+   → expected { head: 555 } to deeply equal {}
+stdout | tests/rank-interrupt/night.test.ts > right E-blur-rising
+ × |unit| tests/rank-interrupt/night.test.ts > right E-blur 3385ms
+   → expected { head: 555 } to deeply equal {}
+ ✓ |unit| tests/rank-interrupt/night.test.ts > right E-blur-rising 3071ms
+stdout | tests/rank-interrupt/night.test.ts > right blur-empty
+ ✓ |unit| tests/rank-interrupt/night.test.ts > right blur-empty 1869ms
+stdout | tests/rank-interrupt/night.test.ts > right blur-opening
+ ✓ |unit| tests/rank-interrupt/night.test.ts > right blur-opening 2675ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |unit| tests/rank-interrupt/night.test.ts > left tab
+ FAIL  |unit| tests/rank-interrupt/night.test.ts > left blur
+ FAIL  |unit| tests/rank-interrupt/night.test.ts > right tab
+ FAIL  |unit| tests/rank-interrupt/night.test.ts > right blur
+AssertionError: expected { head: 465 } to deeply equal {}
+- Expected
++ Received
+- {}
++ {
++   "head": 465,
++ }
+ ❯ tests/rank-interrupt/night.test.ts:176:17
+    174|     minHands:mm(minHands),pushed:mm(pushed),reading,full,depth:mm(dept…
+    175|     eyeDrift:mm(eyeDrift),eyeAt,moves,ante,shop,events,first,spans,mar…
+    176|   expect(first).toEqual({});
+       |                 ^
+    177| },60_000);
+    178|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+ FAIL  |unit| tests/rank-interrupt/night.test.ts > left E-tab
+ FAIL  |unit| tests/rank-interrupt/night.test.ts > left E-blur
+ FAIL  |unit| tests/rank-interrupt/night.test.ts > right E-tab
+ FAIL  |unit| tests/rank-interrupt/night.test.ts > right E-blur
+AssertionError: expected { head: 555 } to deeply equal {}
+- Expected
++ Received
+- {}
++ {
++   "head": 555,
++ }
+ ❯ tests/rank-interrupt/night.test.ts:176:17
+    174|     minHands:mm(minHands),pushed:mm(pushed),reading,full,depth:mm(dept…
+    175|     eyeDrift:mm(eyeDrift),eyeAt,moves,ante,shop,events,first,spans,mar…
+    176|   expect(first).toEqual({});
+       |                 ^
+    177| },60_000);
+    178|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+ Test Files  1 failed (1)
+      Tests  8 failed | 6 passed (14)
+   Duration  49.59s (transform 3.14s, setup 0ms, import 3.92s, tests 45.41s, environment 0ms)
