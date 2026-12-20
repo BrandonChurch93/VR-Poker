@@ -1,0 +1,28 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/join14815[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-price.test.ts[2m > [22ma price picked by the mouse on the house card he holds[2m > [22mmoving off Buy before contact (off card) cancels the reach, not the next purchase[33m 10901[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-price.test.ts[2m > [22ma price picked by the mouse on the house card he holds[2m > [22mmoving off Buy before contact (over Back) cancels the reach, not the next purchase[33m 8256[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-price.test.ts[2m > [22ma price picked by the mouse on the house card he holds[2m > [22mmoving off Buy before contact (after Tab) cancels the reach, not the next purchase[33m 7507[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-price.test.ts[2m > [22ma price picked by the mouse on the house card he holds[2m > [22mmoving off Buy before contact (while held) cancels the reach, not the next purchase[33m 7687[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-price.test.ts[2m > [22ma price picked by the mouse on the house card he holds[2m > [22mlosing the pointer before the finger reaches Buy does not buy; a fresh tap still works[33m 5671[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-price.test.ts[2m > [22ma price picked by the mouse on the house card he holds[2m > [22mlosing the pointer before the finger reaches Buy after Tab does not buy; a fresh tap still works[33m 5790[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-price.test.ts[2m > [22ma price picked by the mouse on the house card he holds[2m > [22man interrupted reach takes nothing; a held card stays put until deliberately carried again[33m 5055[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-price.test.ts[2m > [22ma price picked by the mouse on the house card he holds[2m > [22man interrupted reach after Tab takes nothing; a held card stays put until deliberately carried again[33m 5073[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-price.test.ts[2m > [22m[2ma price picked by the mouse on the house card he holds[2m > [22m[2mpress on the card, F, Tab, let go: the card stays in the hand, its print to his eyes; four presses on the print open a tag and a thing, buy it and go back
+[22m[39mthe house card read by mouse, MEASURED: in the right hand, the mouse on the left; its print 25.6 degrees off square to the eyes, 0.472 m from them
+four presses of the pointer on the print, MEASURED: the card changed 24, 24, 24, 24 ticks after the button went down (tag, thing, Buy, Back); $200 to $180
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-price.test.ts[2m > [22ma price picked by the mouse on the house card he holds[2m > [22mpress on the card, F, Tab, let go: the card stays in the hand, its print to his eyes; four presses on the print open a tag and a thing, buy it and go back[33m 6231[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-price.test.ts[2m > [22m[2ma price picked by the mouse on the house card he holds[2m > [22m[2mone press of the pointer on Buy buys once: three quick presses within 20 ticks buy once, and so does a button held 300 ticks; a later press of its own buys again (the shop's rule)
+[22m[39mBuy by the pointer, MEASURED (quick): $200 to $180 for three presses within 20 ticks; a later press of its own: $180 to $160
+Buy by the pointer, MEASURED (held): $200 to $180 for a button held 300 ticks; a later press of its own: $180 to $160
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-price.test.ts[2m > [22ma price picked by the mouse on the house card he holds[2m > [22mone press of the pointer on Buy buys once: three quick presses within 20 ticks buy once, and so does a button held 300 ticks; a later press of its own buys again (the shop's rule)[33m 13176[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-price.test.ts[2m > [22ma price picked by the mouse on the house card he holds[2m > [22ma press beside the print is no press on it: the card's face stays as it is and the card stays in the hand[33m 4716[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 21:58:12
+[2m   Duration [22m 84.33s[2m (transform 3.29s, setup 0ms, import 4.06s, tests 80.09s, environment 0ms)[22m
+
