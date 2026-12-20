@@ -1,0 +1,17 @@
+tests/shop.cardhands.test.ts
+tests/hands.house-card.test.ts
+tests/house-card-tap/desktop.test.ts
+tests/hands.mouse-guide-draw.test.ts
+tests/house-reconnect/controls.test.ts
+tests/house-contact/closed.test.ts
+tests/shop.menu.test.ts
+tests/hands.mouse-second-pull.test.ts
+tests/hands.mouse-switch-pickup.test.ts
+tests/house-contact/open.test.ts
+tests/men.catches.test.ts
+tests/men.salballtake.test.ts
+tests/shop.ballback.listread.test.ts
+tests/shop.ballhead.test.ts
+tests/shop.bounces.test.ts
+tests/shop.temper.test.ts
+tests/table.ballback.test.ts

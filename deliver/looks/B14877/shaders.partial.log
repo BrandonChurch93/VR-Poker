@@ -1,0 +1,15 @@
+2026-12-20T15:52:06-07:00
+5c0297f9eb154ed45ef79b54274ec324c58abd4e
+29c8488cbf93384bd47e5940ac653c69bb93880e
+CLEAN before
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19410485248 6717317120  75% /
+Estimate 540 seconds, cutoff 1080 seconds
+node_modules/.bin/vitest run --maxWorkers=1 --reporter=verbose tests/room.shaders.test.ts 
+
+ RUN  v4.1.12 /home/user/workspace/runtime77
+
+stdout | tests/room.shaders.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
