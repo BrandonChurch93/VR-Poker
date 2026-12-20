@@ -775,6 +775,14 @@ export const realTablePort = (): TablePort => {
       if (!pose || pose.how !== "held" || pose.heldBy === null) return null;
       return { p: cardPointOfUv(pose, 0.5, 0.5), q: pose.q, half: [(CARD_WIDTH_M * pose.scale) / 2, (CARD_HEIGHT_M * pose.scale) / 2], heldBy: pose.heldBy };
     },
+    feltFace: (world) => {
+      const card = world.things.list.find(t => t.kind === "house_card");
+      if (!card || !lies(card) || !card.asleep || card.data.on !== "felt" || rot(card.q, [0, 1, 0])[1] < 0.99) return null;
+      const pose = cardPoseOfWorld(world);
+      if (!pose || pose.heldBy !== null) return null;
+      return { id: card.id, p: cardPointOfUv(pose, 0.5, 0.5), q: pose.q,
+        half: [CARD_WIDTH_M * pose.scale / 2, CARD_HEIGHT_M * pose.scale / 2], open: pose.how === "open on the felt" };
+    },
     cardTarget: (world, u, v) => {
       const state = cardStateOfWorld(world);
       const hit = hitTestHouseCardUv(u, v, state);

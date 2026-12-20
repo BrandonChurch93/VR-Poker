@@ -171,6 +171,8 @@ export interface TablePort {
    * hand. A port that does not say: nothing is pressed by a fingertip.
    */
   pressFace?(world: Readonly<World>): { p: Vec3; q: Quat; half: [number, number]; heldBy: HandSide } | null;
+  /** The printed face where it lies, or tilted up on the felt. Never an alternative grip point. */
+  feltFace?(world: Readonly<World>): { id: string; p: Vec3; q: Quat; half: [number, number]; open: boolean } | null;
   /** Identity of the printed control under a ray. Only a fingertip can activate it. */
   cardTarget?(world: Readonly<World>, u: number, v: number): string | undefined;
   /**

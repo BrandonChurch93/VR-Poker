@@ -199,6 +199,8 @@ interface State {
   button: boolean;
   /** Wrist sent by the current pointer down, even if Tab later selects the other hand. */
   buttonHand?: HandSide;
+  /** A possible tap until release; then the arm's lean until it has withdrawn. */
+  feltTap?: { side: HandSide; id: string; start: number; target: string; open: boolean; eye: Vec3; lean?: Vec3 };
   /** Down on the raised glass, awaiting an up there; never a queued reach. */
   glassDown?: boolean;
   looking: boolean;
@@ -3539,17 +3541,96 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const face = port.pressFace?.(world);
     const o = s[other(side)];
     if (!face || face.heldBy !== other(side) || o.mode !== "latched" || o.holds === null || s[side].holds !== null) return null;
-    const d = direction ?? ray();
+    return onPrint(world, face, direction ?? ray(), headAt);
+  };
+  const onPrint = (world: Readonly<World>, face: Pose & { half: [number, number] }, d: Vec3, eye: Vec3) => {
     const normal = rot(face.q, [0, 1, 0]);
     const toward = dot(d, normal);
     if (toward > -1e-6) return null; // the eyes are behind the print
-    const t = dot(sub(face.p, headAt), normal) / toward;
+    const t = dot(sub(face.p, eye), normal) / toward;
     if (!(t > 0)) return null;
-    const point = add(headAt, scale(d, t));
+    const point = add(eye, scale(d, t));
     const local = rot(qConj(face.q), sub(point, face.p));
     if (Math.abs(local[0]) > face.half[0] || Math.abs(local[2]) > face.half[1]) return null;
     const cardTarget = port.cardTarget?.(world, 0.5 + local[0] / (2 * face.half[0]), 0.5 - local[2] / (2 * face.half[1]));
     return { point, normal, cardTarget };
+  };
+  // B14414: the printed face can tilt up independently of the flat grip on
+  // the table. Test the visible print, not the pickup circle or its padding.
+  const feltPointed = (world: Readonly<World>, side: HandSide, eye = headAt) => {
+    if (s.watchUp || s.recline || s.leanTo || s.looking || world.ui.screen !== "seated" || world.game.over ||
+        s[side].holds !== null || world.hands[side].holds !== null) return null;
+    const face = port.feltFace?.(world);
+    if (!face) return null;
+    const spot = onPrint(world, face, ray(), eye);
+    if (!spot) return null;
+    // A stationary mouse does not move to a neighbouring control when the
+    // shoulder comes forward. Check occlusion from the actual eye, though.
+    const d = norm(sub(spot.point, headAt)), depth = dist(spot.point, headAt);
+    const blocks = (o: ThingShape | null) => {
+      if (!o || o.id === face.id || o.kind === "fan") return false;
+      const q = qConj(o.q), [x, z] = o.flatHalf ?? o.rollHalf ?? [o.radius, o.halfLength ?? o.radius];
+      const hit = boxEntry(rot(q, sub(headAt, o.p)), rot(q, d), o.boxHalf ?? [x, o.halfHeight, z]);
+      return hit !== null && hit < depth;
+    };
+    const all = aimTargets(world);
+    const card = all.find(t => t.id === face.id);
+    if (!card || card.reserved || all.some(blocks) || blocks(held(world, s[other(side)])) ||
+        port.playerCards(world).some(k => k.onFelt && blocks(port.shape(world, k.id)))) return null;
+    return { ...spot, card, open: face.open };
+  };
+  const stopFeltTap = () => {
+    const pending = s.feltTap;
+    if (!pending?.lean) {
+      delete s.feltTap;
+      return; // ordinary pickup has not been redirected
+    }
+    const h = s[pending.side];
+    if (!h.line[0]?.cardTarget) return;
+    // Retract along the face normal if already descending. Simply freeing
+    // the wrist here can sweep the still-extended finger across Buy.
+    if (h.line[1]?.cardTarget) {
+      play(h, []);
+      h.mode = "free";
+      delete s.feltTap;
+    } else play(h, h.line.slice(-1));
+  };
+  const checkFeltTap = (world: Readonly<World>, release = false) => {
+    const a = s.feltTap;
+    if (!a) return;
+    const h = s[a.side];
+    if (a.lean && !h.line[0]?.cardTarget) {
+      // Only the withdrawal keeps the shoulder forward. A new pickup can
+      // replace that leg before it ends and must not inherit the lean.
+      if (!h.line[0]?.tap) delete s.feltTap;
+      return;
+    }
+    const spot = feltPointed(world, a.side, a.eye);
+    if (!spot || spot.card.id !== a.id || spot.cardTarget !== a.target || a.open !== spot.open ||
+        a.side !== s.active || h.mode !== "reach" || !world.hands[a.side].tracked ||
+        (!a.lean && (s.tick - a.start > ticks(0.2) || !h.line.some(p => p.holds === a.id)))) return stopFeltTap();
+    if (!release || a.lean) return;
+    // The finger extends away from the shoulder, palm down, so the wrist
+    // stays above the table. The tap cannot borrow extra arm length.
+    const shoulder = shoulderOf(a.side, c);
+    // Point down from the near edge: pointing straight from the shoulder
+    // left the thumb 32 mm lower than the index over the middle tab.
+    const acrossFelt = norm([spot.point[0] - shoulder[0], 0, spot.point[2] - shoulder[2]]);
+    const q = qFacing([acrossFelt[0], -1.25, acrossFelt[2]], [0, -1, 0]);
+    const tip = handPoints(a.side, { p: [0, 0, 0], q }, 0, CURLS.point).tips[1];
+    const at = (off: number): HandPose => ({
+      p: sub(add(spot.point, scale(spot.normal, HAND.tipRadius + off)), tip), q, pinch: 0, curl: CURLS.point,
+    });
+    const over = at(TAP.offM), on = at(0.001);
+    const lean = leanFor(a.side, on.p);
+    if (dist(on.p, add(shoulder, lean)) > ARM_FULL_M || !headClear(world, add(seatHead, lean))) return stopFeltTap();
+    a.lean = lean;
+    const across = Math.max(ticks(TAP.toS), reachTicks(h.p, over.p), Math.ceil(dist(s.lean, lean) * hz / LEAN.mPerSecond) + 1);
+    play(h, [
+      { to: over, ticks: across, lift: 0.02, cardTarget: a.target },
+      { to: on, ticks: ticks(TAP.pressS), cardTarget: a.target },
+      { to: over, ticks: ticks(TAP.backS), then: "free", tap: true },
+    ]);
   };
   // A press can outlive a change of hand. Track the finger that started
   // it, not the active hand. A quick up inside the same control commits
@@ -6015,6 +6096,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     return shape;
   };
   const take = (world: Readonly<World>, event: MouseEvent) => {
+    if (s.feltTap && (event.type === "cancel" || event.type === "down" || event.type === "wheel" ||
+        (event.type === "key" && event.down && mouseTakesKey(world, event.code, !!event.focused)))) stopFeltTap();
     const leanCamera = event.type === "down" && !s.button ? s.leanCamera : undefined;
     if (s.leanCamera && event.type !== "move" && event.type !== "key") delete s.leanCamera;
     const interrupted = event.type === "cancel" && s.pressReach?.offeredRing === "drag" ? s.pressReach : null;
@@ -6109,6 +6192,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       s.x = clamp(event.x, -1, 1);
       s.y = clamp(event.y, -1, 1);
       checkCardPress(world, false);
+      if (s.feltTap) checkFeltTap(world);
       if (s.glassDown && !onGlass(world)) delete s.glassDown;
       // Distance from the press, in picture-height units. Count a drag during
       // the reach too, but not pointer drift after an early button-up.
@@ -6157,7 +6241,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const { shape: direct, eye } = pressTarget(world, side, comingAway);
       const pick = direct ?? (leanCamera?.side === side && !pullPointed(world) && !theirsPointed(world)
         ? cameraAfterLean(world, side, leanCamera.id) : null);
-      const shape = noteEnd(world, pick) ?? pick;
+      const felt = !comingAway && h.mode === "free" && !h.follow && !h.stroke && !s.pressReach
+        ? feltPointed(world, side) : null;
+      const shape = felt?.card ?? noteEnd(world, pick) ?? pick;
       // HIS OWN THINGS GO TO THE HAND NEARER THEM (rulings B1275, 5 and B1286, 1). The keys lie at the player's left
       // (0.70 m from the left shoulder, 0.88 m from the right), his stacks and his roll too, his glass at his right.
       // When the other hand's grasp is the nearer and that hand is free, it becomes the hand the mouse moves and
@@ -6318,6 +6404,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         if (by !== side && s.lent === null) s.lent = side;
         else if (by === s.lent) s.lent = null;
         s.active = by;
+        // No delay or second grab. Only an early up over the same printed
+        // control can redirect this ordinary pickup before the grip closes.
+        if (felt?.cardTarget && shape.id === felt.card.id && atEase(by)) {
+          s.feltTap = { id: shape.id, side: by, target: felt.cardTarget, start: s.tick,
+            eye: [...headAt], open: felt.open };
+        }
         grab(world, by, shape, false, 0, shape.kind === "quarter" && event.shift === true, eye);
       } else if (!BOUND.on && s.leanTo && atEase(by) && shape.kind === "stack" && shape.where === "table" &&
           (shape.owner === "Sal" || shape.owner === "Vince" || shape.owner === "Donnie")) {
@@ -6372,6 +6464,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       }
     } else if (event.type === "up") {
       checkCardPress(world, true);
+      if (s.feltTap && s.button && s.buttonHand === side) checkFeltTap(world, true);
       delete h.regrab;
       s.button = false;
       s.looking = false;
@@ -6627,7 +6720,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           h.p[0] = tidy(lerp(h.from.p[0], ph.to.p[0], across));
           h.p[2] = tidy(lerp(h.from.p[2], ph.to.p[2], across));
         }
-        if (ph.bare) h.p = tidy3(onArm(side, h.p));
+        if (ph.bare || s.feltTap?.side === side) h.p = tidy3(onArm(side, h.p));
         const fan = fanArc(world, side, h, h.from.q, ph.to.q);
         h.q = tidyQ(fan ? fan.at(h.p, e) : qSlerp(h.from.q, ph.to.q, e));
         if (ph.about) h.p = tidy3(sub(lerp3(add(h.from.p, rot(h.from.q, ph.about)), add(ph.to.p, rot(ph.to.q, ph.about)), e), rot(h.q, ph.about)));
@@ -7322,6 +7415,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         }
       }
       if (s.pressReach) approachPressed(world);
+      if (s.feltTap) checkFeltTap(world);
       // (an Eject press that a hand has left, by this tick's keys and button too, is called off before either moves)
       ejectHeld(world);
       turnHeld(world);
@@ -7544,7 +7638,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           delete s.pausedRing;
         // Keep the existing stack lean through key dwell instead of backing out and reversing.
         const waitingRing = s.pressReach?.kind === "keys" && s.tick < s.pressReach.begin;
-        const auto = s.pressReach && s.tick >= s.pressReach.begin ? s.pressReach.lean : liftingRing || s.pausedRing || waitingRing ? s.lean : followStack;
+        const auto = s.feltTap?.lean ?? (s.pressReach && s.tick >= s.pressReach.begin ? s.pressReach.lean : liftingRing || s.pausedRing || waitingRing ? s.lean : followStack);
         const to: Vec3 = s.recline === "back" ? [0, 0, LEAN.mostM] : s.leanTo ? leanFor(s.active, s.leanTo) : auto ?? [0, 0, 0];
         const d = sub(to, s.lean);
         // Give a newly lifted tumbler time to come around the first glass.
@@ -7572,6 +7666,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
                 dist(p, shoulderNow(side, c)) <= ARM_FULL_M && dist(p, add(shoulderOf(side, c), next)) > ARM_FULL_M - 5e-7);
             if (!leaves("left") && !leaves("right")) s.lean = next;
           } else if (headClear(world, add(seatHead, next))) s.lean = next;
+          else if (s.feltTap?.lean) stopFeltTap();
           else if (auto) stopPressReach();
         }
         if (dist(s.lean, leanWas) > 0) s.leanMoved = s.tick;
