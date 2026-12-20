@@ -33,27 +33,34 @@ for (const tier of ["rough", "film"] as const) {
     expect(solid.max.y - solid.min.y).toBeCloseTo(0.0012, 7);
     const man = await joinHeld("Donnie", tier);
     try {
-      const vertices: { mesh: SkinnedMesh; i: number; pad: boolean; room: Vector3; local: Vector3 }[] = [];
+      const vertices: { mesh: SkinnedMesh; i: number; left: boolean; pad: boolean; room: Vector3; local: Vector3 }[] = [];
       const skin: Triangle[] = [];
+      const other: Triangle[] = [];
       man.root.traverseVisible((mesh) => {
         if (!(mesh instanceof SkinnedMesh)) return;
         const si = mesh.geometry.getAttribute("skinIndex"), sw = mesh.geometry.getAttribute("skinWeight");
-        const points: Vector3[] = [];
+        const points: Vector3[] = [], hand = new Set<Vector3>();
         for (let i = 0; i < si.count; i++) {
           let best = 0;
           for (let j = 1; j < 4; j++) if (sw.getComponent(i, j) > sw.getComponent(i, best)) best = j;
           const bone = mesh.skeleton.bones[si.getComponent(i, best)].name;
-          if (!/^(hand|(?:thumb|index|middle|ring|little|pinky)_\d)_L$/.test(bone)) continue;
+          if (!/^(forearm|upper_arm|hand|(?:thumb|index|middle|ring|little|pinky)_\d)_[LR]$/.test(bone)) continue;
           points[i] = new Vector3();
-          vertices.push({ mesh, i, pad: bone.endsWith("_3_L"), room: new Vector3(), local: points[i] });
+          const left = bone.endsWith("_L") && !bone.includes("arm");
+          if (left) hand.add(points[i]);
+          vertices.push({ mesh, i, left, pad: bone.endsWith("_3_L"), room: new Vector3(), local: points[i] });
         }
-        skin.push(...faces(mesh.geometry, points));
+        // Wrist seams and the other arm can fail the test, never provide the contact.
+        for (const f of faces(mesh.geometry, points)) {
+          (hand.has(f.a) && hand.has(f.b) && hand.has(f.c) ? skin : other).push(f);
+        }
       });
       expect(skin.length).toBeGreaterThan(300);
+      expect(other.length).toBeGreaterThan(1000);
       const hold = man.body.holds.L;
       const m = new Matrix4(), inv = new Matrix4(), one = new Vector3(1, 1, 1), tmp = new Vector3();
       let pairs = 0, cuts = 0, air = 0, worst = 0, rest = Infinity, low = Infinity, least = 180;
-      let firstCut = "", farthest = "", lowest = "";
+      let firstCut = "", farthest = "", lowest = "", firstOther = "", otherCuts = 0;
       for (const [name, clip] of man.clips) {
         for (let step = 0; step < clip.steps; step++) {
           if (fanDownAt("Donnie", { name, step, as: "PLAYS" }, man.clips)) continue;
@@ -78,7 +85,7 @@ for (const tier of ["rough", "film"] as const) {
             }
             for (const v of vertices) {
               v.local.copy(v.room).applyMatrix4(inv);
-              if (!near.containsPoint(v.local)) continue;
+              if (!v.left || !near.containsPoint(v.local)) continue;
               for (const tri of surface) {
                 const d = tri.closestPointToPoint(v.local, tmp).distanceTo(v.local);
                 gap = Math.min(gap, d);
@@ -92,14 +99,19 @@ for (const tier of ["rough", "film"] as const) {
               for (const p of paper) gap = Math.min(gap, tri.closestPointToPoint(p, tmp).distanceTo(p));
             }
             if (cut) { cuts++; firstCut ||= `${name}:${step}/${i}`; }
+            if (other.some((f) => solid.intersectsTriangle(f))) {
+              otherCuts++;
+              firstOther ||= `${name}:${step}/${i}`;
+            }
           }
           if (gap > 0.003) air++;
           if (gap > worst) { worst = gap; farthest = `${name}:${step}`; }
         }
       }
-      console.info({ tier, pairs, cuts, firstCut, rest, air, worst, farthest, low, lowest, least });
+      console.info({ tier, pairs, cuts, firstCut, otherCuts, firstOther, rest, air, worst, farthest, low, lowest, least });
       expect(pairs).toBeGreaterThan(4500);
       expect(cuts, firstCut).toBe(0);
+      expect(otherCuts, firstOther).toBe(0);
       expect(rest).toBeLessThan(0.003);
       expect(air, farthest).toBe(0);
       expect(low, lowest).toBeGreaterThan(0);
