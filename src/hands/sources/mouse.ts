@@ -4089,13 +4089,16 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
    * (the thing's middle with the hand over the pointer's place, and the pointer's place). What the laying asked
    * and was answered is kept to the end of the release that asked, and the last stroke takes that answer.
    */
-  let askedNow: { id: string; gave: [number, number] | null } | null = null;
+  let askedNow: { id: string; at: [number, number]; gave: [number, number] | null } | null = null;
   // Ordinary releases and the offered ring share the same single nearest-place
   // search. Keep even a null answer so a last stroke cannot repeat the search.
   const laidAtFree = (world: Readonly<World>, shape: ThingShape, at: [number, number]): [number, number] | null => {
     if (!port.freePlace || shape.kind === "fan") return null;
+    // A served release that cannot name the answer falls back to laying
+    // at the same request. Keep even a null reply until this release ends.
+    if (askedNow && askedNow.id === shape.id && askedNow.at[0] === at[0] && askedNow.at[1] === at[1]) return askedNow.gave;
     const free = port.freePlace(world, shape.id, at);
-    askedNow = { id: shape.id, gave: free };
+    askedNow = { id: shape.id, at, gave: free };
     return free;
   };
   const layPoseAtFree = (world: Readonly<World>, side: HandSide, h: Hand, servedAt: Vec3 | null): (HandPose & { rollLean?: Vec3 }) | null => {
@@ -5040,7 +5043,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // (B1908). A release with a place on the arm is as it was, and a glass
     // keeps its own landing.
     if (served && served.kind !== "glass" && first && beside === null && takesPlace()) {
-      const gave = port.freePlace?.(world, served.id, [first[0], first[2]]);
+      const gave = laidAtFree(world, served, [first[0], first[2]]);
       // Only a place this grip reaches: the arm at its length and the thing
       // as far from the wrist as it is held now. Further, as it was.
       const now = world.hands[side].wrist;
