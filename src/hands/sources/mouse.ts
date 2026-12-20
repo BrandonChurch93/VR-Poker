@@ -3994,7 +3994,15 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
    * and was answered is kept to the end of the release that asked, and the last stroke takes that answer.
    */
   let askedNow: { id: string; gave: [number, number] | null } | null = null;
-  const laidAtFree = (world: Readonly<World>, side: HandSide, h: Hand, servedAt: Vec3 | null): (HandPose & { rollLean?: Vec3 }) | null => {
+  // Ordinary releases and the offered ring share the same single nearest-place
+  // search. Keep even a null answer so a last stroke cannot repeat the search.
+  const laidAtFree = (world: Readonly<World>, shape: ThingShape, at: [number, number]): [number, number] | null => {
+    if (!port.freePlace || shape.kind === "fan") return null;
+    const free = port.freePlace(world, shape.id, at);
+    askedNow = { id: shape.id, gave: free };
+    return free;
+  };
+  const layPoseAtFree = (world: Readonly<World>, side: HandSide, h: Hand, servedAt: Vec3 | null): (HandPose & { rollLean?: Vec3 }) | null => {
     if (!port.freePlace) return null;
     const shape = held(world, h);
     if (!shape || shape.kind === "fan") return null;
@@ -4058,8 +4066,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           clearOfStanding(world, shape, lets, feltY) === lets &&
           clearOfStanding(world, shape, hover, feltY) === hover) ask = hover;
     }
-    const free = port.freePlace(world, shape.id, [ask[0], ask[2]]);
-    askedNow = { id: shape.id, gave: free };
+    const free = laidAtFree(world, shape, [ask[0], ask[2]]);
     // Even a matching answer at the top of a pile needs the laid grip,
     // not the offset of a stack still pinched for travel.
     if (!free || (!origin && Math.hypot(free[0] - lets[0], free[1] - lets[2]) < 1e-4)) return null;
@@ -4828,13 +4835,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const rest = feltY + ring.halfHeight + HELD_CLEAR_M;
     const grip = carriedAt(gripFor(side, ring));
     const obstacles = everything(world).filter(o => o.id !== ring.id && o.where === "table");
-    // Prefer an unobstructed second pickup from the normal seated position.
-    for (const x of [home[0], home[0] * 0.5, 0, home[0] * 1.5]) {
-      const free = port.freePlace?.(world, ring.id, [x, Math.sqrt(Math.max(0, near * near - x * x))]);
-      if (!free || pastHisLine(layout.lineRadius, free[0], free[1])) continue;
+    const rim = (x: number): [number, number] => [x, Math.sqrt(Math.max(0, near * near - x * x))];
+    // The same spot must work for the return and for a second seated pickup.
+    const landing = (free: [number, number]) => {
+      if (pastHisLine(layout.lineRadius, free[0], free[1])) return null;
       const centre: Vec3 = [free[0], rest, free[1]];
       const down = carryPose(side, c, ring, centre);
-      if (dist(shoulder, down.p) > ARM_FULL_M - 1e-6 || dist(home, down.p) > ARM_FULL_M - 1e-6) continue;
+      if (dist(shoulder, down.p) > ARM_FULL_M - 1e-6 || dist(home, down.p) > ARM_FULL_M - 1e-6) return null;
       // Include short obstacles like the ashtray which stopped the slide.
       // Both corners and the descent fit the current shoulder's reach sphere.
       let high = Math.max(h.p[1], down.p[1] + PUT_UP_M);
@@ -4842,7 +4849,21 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         if (nearLine(o.p, ring.p, centre, true) > ring.radius + Math.max(o.radius, o.halfLength ?? 0) + ASIDE.clearM) continue;
         high = Math.max(high, o.p[1] + o.halfHeight + ring.halfHeight + len(grip) + ASIDE.clearM);
       }
-      if (high > shoulder[1]) continue;
+      return high > shoulder[1] ? null : { down, high };
+    };
+    // Preflight exact centres against a single snapshot. Ask the table
+    // once to confirm the choice, or for its nearest alternative to the
+    // usual pickup point when none of those centres is free.
+    const fits = port.freePlace && port.standingLayTest?.(world, ring.id);
+    let ask = rim(home[0]);
+    if (fits) for (const x of [home[0], home[0] * 0.5, 0, home[0] * 1.5]) {
+      const at = rim(x);
+      if (fits(at[0], at[1]) && landing(at)) { ask = at; break; }
+    }
+    const free = laidAtFree(world, ring, ask);
+    const route = free && landing(free);
+    if (route) {
+      const { down, high } = route;
       putDown(world, side, h, down, down, null, false, null, high);
       return;
     }
@@ -4917,7 +4938,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const served = HOVER.onArm && !BOUND.on ? servedHeld(world, h) : null;
     const first = served && laidOnArm(world, side, h);
     let servedPast = served && first ? besideServed(world, side, h, served, first) : null;
-    let freed = laidAtFree(world, side, h, servedPast);
+    let freed = layPoseAtFree(world, side, h, servedPast);
     // A table with no exact test can suggest a different place. Accept it
     // only if the hand still reaches and clears what stands beside it.
     if (served && servedPast && freed && dist(freed.p, shoulderNow(side, c)) <= ARM_FULL_M - 0.002) {
