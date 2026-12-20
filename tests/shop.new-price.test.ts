@@ -120,6 +120,16 @@ describe("a paid reach while Sal's own line holds his turn", () => {
     expect(scene().shop.step(gate).serve.spends).toEqual([]);
   });
 
+  it("does not start a paid reach over Sal's own level-two poker talk", () => {
+    const { shop, world } = finishingTake();
+    Object.assign(world.talk.speaking[0], { lineId: "B4.07", momentId: "B4.m03" });
+    const gate = computeServeGate(world);
+    expect(gate.tableWaitsOnSal).toBe(true);
+    expect(gate.paidTakeSince).toBeUndefined();
+    expect(shop.step(gate).serve.spends).toEqual([]);
+    expect(shop.buying.queue.map(o => [o.phase, !!o.paid])).toEqual([["taking_payment", true], ["queued", false]]);
+  });
+
   it("keeps waiting for money, busy hands, a deal, or a different take", () => {
     for (const obstacle of ["price", "owed", "busy", "deal", "old", "priority"]) {
       const { shop, world } = finishingTake();

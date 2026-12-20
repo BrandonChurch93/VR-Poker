@@ -11,9 +11,11 @@ import { knownNextTick } from "../men/known";
 import { hasPhysical } from "../men/physicals";
 import { carriedGlassOf, glassManOf } from "./glasshold";
 import { hyp2 } from "./hyp";
-import { kindOf, plainRadius, qAxis, qMul, qTurn, qUnit, unit } from "./kinds";
+import { kindOf, plainRadius, qAxis, qMul, qTurn, qUnit, unit, yawOf } from "./kinds";
 import { footprintOf, gapBetween, LANDING, shapeAt } from "./landing";
 import { placeOf, SEATS, TABLE } from "./layout";
+import { isLetGoThing } from "./letgo";
+import { homeOf } from "./queries";
 import { layAt, thingById } from "./things";
 
 // Ticks of approach, carrying and withdrawal, at the table clock.
@@ -43,6 +45,19 @@ function restNear(things: ThingsSlice, glass: Thing, x: number, z: number) {
     }
   }
   return null;
+}
+
+// A release plans around the things already standing on its home. Leave that
+// obstacle in place until the player's piece has settled, even on a guided path.
+function blocksRelease(things: ThingsSlice, glass: Thing) {
+  for (const t of things.list) {
+    if (!isLetGoThing(t) || (t.heldBy === null && t.data.letGo !== true &&
+        !(t.data.path && typeof t.data.goN === "number"))) continue;
+    const home = homeOf(things, t);
+    if (home && gapBetween(footprintOf(glass), shapeAt(kindOf(t.kind), ...home.at, yawOf(home.q))) <
+        LANDING.clearLeastM) return true;
+  }
+  return false;
 }
 
 function ready(world: World, man: ManName, tick: number, clock: ClockNumbers, need: number) {
@@ -154,6 +169,7 @@ export function stepGlassReturn(world: World, g: Thing, tick: number, clock: Clo
       g.where === "table" && (d.tip || (hyp2(g.p[0] - homeX, g.p[2] - homeZ) >= upright.size[0] / 2 &&
         (g.p[0] !== d.glassRestX || g.p[2] !== d.glassRestZ)));
     if (!g.asleep || g.heldBy || d.path || !displaced ||
+        (g.where === "table" && !d.tip && !d.broken && blocksRelease(world.things, g)) ||
         !ready(world, man, tick, clock, REACH + CARRY - age) || carriedGlassOf(world, g, tick)) {
       delete d.glassSince;
       return;

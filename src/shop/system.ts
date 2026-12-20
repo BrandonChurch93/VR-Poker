@@ -12,7 +12,8 @@ import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
 import { CLEARING, dealsCards } from "../core/dealerwork";
 import type { Ctx, FrameInfo, Inputs, Stage, System, Vec3, World } from "../core/world";
 import type { ManName, TableView } from "../game/events";
-import { MOMENT } from "../talk/data";
+import { MOMENT, SHOP_EVENTS } from "../talk/data";
+import { ridesRest } from "../scenes/sal/puppet/rides";
 import { priceRoomOf } from "../scenes/table/owed";
 import { syncLighterLids } from "../scenes/table/bought";
 import type { PlayerWallet, ServeGate } from "./buying";
@@ -188,6 +189,12 @@ const walletFromView = (view: TableView | null, c: ShowcaseConfig): Partial<Play
 /** The ticks after a step of the game's in which no serve begins: his body begins the step's action inside them. */
 const SAL_BODY_FOLLOWS_TICKS = 4;
 
+// Only a shop reply can share the end of a collection. Starting a delivery
+// over poker talk can queue its own reply ahead of the next player's turn.
+const BUY_MOMENTS: ReadonlySet<string> = new Set(
+  SHOP_EVENTS.flatMap(e => e.event.startsWith("buy.") && e.moment ? [e.moment] : []),
+);
+
 /** His action while his hand breaks a roll of the player's: the men's own name for it (src/scenes/sal/built/rollbreak.ts, ROLL_BREAK_ACTION; held equal by tests/shop.breakguard.test.ts). */
 export const SAL_BREAKS_A_ROLL = "break a roll";
 
@@ -276,8 +283,12 @@ const serveGateOf = (world: Readonly<World>, c: ShowcaseConfig, withRoom: boolea
   // gesture on that same step. Don't ask halfway through an unrelated puff or nudge.
   const newPose = sal.actionSince === world.tick + 1;
   const handBack = newPose && sal.before?.action === "serve" && sal.action !== "serve";
-  const holdNewPrice = !handBack && sal.action !== "idle" && world.tick < sal.actionUntil;
-  // At the end of a take, his own running line can independently hold a betting turn.
+  // The drawn end of the ante call rides Sal's idle pose after the table
+  // has released him. Allow a price request there, not during the call
+  // itself. The table and the actual collection still gate the reach.
+  const callAtRest = sal.action === "call the ante" && ridesRest(sal);
+  const holdNewPrice = !handBack && !callAtRest && sal.action !== "idle" && world.tick < sal.actionUntil;
+  // At the end of a take, his own shop line can independently hold a betting turn.
   // Only the interruptible reach can use this gap: the turn still owns his hands when
   // it starts, and the shop's clock stops until his hand returns to this order.
   const speech = salLine?.momentId ? MOMENT.get(salLine.momentId) : undefined;
@@ -286,7 +297,7 @@ const serveGateOf = (world: Readonly<World>, c: ShowcaseConfig, withRoom: boolea
     newPose && sal.action === "idle" && sal.before?.action === "take the money" &&
     !sal.queue.length && !sal.awaits.length && !sal.inbox.some((r) => r.must || r.action) &&
     salLine && salLine.cutTick === null && salLine.startTick <= world.tick &&
-    salLine.endTick > sal.actionSince && speech?.level === 2 &&
+    salLine.endTick > sal.actionSince && speech?.level === 2 && BUY_MOMENTS.has(speech.id) &&
     speech.entries.some((e) => e.id === salLine.lineId && e.lands !== "under the line")
     ? sal.before.since : undefined;
   // An ante called and not yet put in by the player: the game's step in wait is an ante (the men ante first, the

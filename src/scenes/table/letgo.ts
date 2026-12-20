@@ -2657,7 +2657,11 @@ export const stepLetGoRest = (things: ThingsSlice, homeOf: (things: ThingsSlice,
   const all = things.list;
   for (let i = 0; i < all.length; i++) {
     const t = all[i];
-    if (t && tick !== undefined && heads && (t.kind === "stack" || t.kind === "roll") && typeof t.data?.potTakeRest === "number") {
+    // Only sayTaken arms a return. Check for the marker before reading its value:
+    // probing the missing number on every idle pile allocates throughout the night.
+    // An award can change the owner, so still let returnTakenCash clear that marker.
+    if (t && tick !== undefined && heads && (t.kind === "stack" || t.kind === "roll") &&
+        t.data && Object.hasOwn(t.data, "potTakeRest") && typeof t.data.potTakeRest === "number") {
       returnTakenCash(things, t, tick, heads);
     }
     if (!t || !KINDS_LET_GO.has(t.kind) || t.data?.letGo !== true || !hasKind(t.kind)) continue;

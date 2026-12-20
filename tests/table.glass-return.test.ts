@@ -5,7 +5,7 @@ import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Thing, type Vec3 } from "../src/core/world";
 import { handbackPoseAt } from "../src/scenes/sal/puppet/handback";
-import { system } from "../src/scenes/table";
+import { HAND, homeOf, system } from "../src/scenes/table";
 import { stepDrinks, MAN_SIP_L } from "../src/scenes/table/drinks";
 import { stepLiquids, tiltOf } from "../src/scenes/table/glass";
 import { glassReturnAt, stepGlassReturn } from "../src/scenes/table/glass-return";
@@ -100,6 +100,40 @@ it.each([
   stepDrinks(w, w.tick + 90, clock.tickHz);
   stepDrinks(w, w.tick + 91, clock.tickHz);
   expect((full - Number(g.data.fill)) * litresOf("glass")).toBeCloseTo(MAN_SIP_L, 8);
+});
+
+it("leaves a glass on the keys' spot through the drop and retrieves it exactly once afterward", () => {
+  const w = emptyWorld(config, 1987), ctx = { config, clock, random: createRandom(1987) };
+  system.init(w, ctx);
+  const g = thingById(w.things, "glass.Vince")!, home = g.p.slice();
+  const keys = thingById(w.things, "keys")!, spot = homeOf(w.things, keys)!.at;
+  g.data.fill = 0.31;
+  const [x, y, z] = qTurn(keys.q, HAND.gripOffset);
+  w.hands.right.wrist = { p: [0.1 - x, TABLE.feltY + 0.12 - y, -z], q: keys.q };
+  w.hands.right.holds = keys.id;
+  w.men.Vince.action = "idle";
+  let returns = 0, settled = -1, lifted = -1;
+  for (let t = 0; t < 600; t++) {
+    w.tick = t;
+    if (t === 12) {
+      expect(keys.heldBy).toBe("right");
+      layAt(w.things, g, ...spot, [0, 0, 0, 1]);
+    }
+    if (t === 52) w.hands.right.holds = null;
+    system.step(w, stillInputs(t, config), t, ctx);
+    if (t >= 12 && settled < 0) {
+      expect([g.p[0], g.p[2]]).toEqual(spot);
+      if (t >= 52 && keys.asleep && !keys.heldBy && !keys.data.path && !keys.data.letGo) settled = t;
+      else expect(g.data.glassSince).toBeUndefined();
+    }
+    if (lifted < 0 && g.where === "man") lifted = t;
+    returns += w.things.happened.filter(e => e.what === "came_back" && e.id === g.id && e.on === "Vince").length;
+  }
+  expect(settled).toBeGreaterThan(52);
+  expect(lifted).toBeGreaterThan(settled);
+  expect(returns).toBe(1);
+  expect(g.p).toEqual(home);
+  expect(g.data.fill).toBe(0.31);
 });
 
 it("a blocked hand can span the hand boundary; a displacement alone does not spill or refill", () => {

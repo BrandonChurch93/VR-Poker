@@ -2,7 +2,10 @@ import { expect, it } from "vitest";
 import { startNight } from "../../src/capture/worldtake";
 import { clockNumbers, config } from "../../src/core/config";
 import { createRandom } from "../../src/core/random";
-import { emptyWorld, type Pose } from "../../src/core/world";
+import { emptyWorld, stillInputs, type Pose, type Thing } from "../../src/core/world";
+import { DONNIE } from "../../src/scenes/donnie/character";
+import { clipSteps } from "../../src/scenes/donnie/built/played";
+import { makeManSystem } from "../../src/scenes/sal/puppet/system";
 import { system } from "../../src/scenes/table";
 import { stepBroken } from "../../src/scenes/table/acts";
 import { glassReturnAt } from "../../src/scenes/table/glass-return";
@@ -46,6 +49,7 @@ it("leaves Donnie's drink alone through a real hand, then returns that one glass
     for (const e of w.things.happened) if (e.id === g.id && e.what === "came_back") owners.push(e.on);
   }
   expect(w.game.view?.handNumber).toBe(2);
+  expect(sips.size).toBe(0);
   expect(w.sound.events.filter(e => e.action === "play" && e.id === "glass.down_felt" && e.source === "seat:Donnie")).toEqual([]);
   console.log({ scheduledSips: sips.size, fill: g.data.fill, owners, nextHand: w.tick });
   expect(reached && lifted).toBe(true);
@@ -54,6 +58,35 @@ it("leaves Donnie's drink alone through a real hand, then returns that one glass
   expect(thingById(w.things, g.id)).toBe(g);
   expect(g.p).toEqual(home);
   expect(g.data.glassDebris).toBeUndefined();
+});
+
+it("skips only an unavailable drink, preserving the next pick's time and random streams", () => {
+  const k = clock.tickHz / clock.puppetStepHz;
+  // Isolate one choice in the puppet. The full hand above uses the ordinary mix.
+  const attempt = (place: (g: Thing) => void) => {
+    const w = emptyWorld(config, 1987), ctx = { config, clock, random: createRandom(1987) };
+    system.init(w, ctx);
+    const actor = makeManSystem({ ...DONNIE, business: [{ action: "sip", weight: 1 }] }, { clipSteps });
+    actor.init(w, ctx);
+    const g = thingById(w.things, "glass.Donnie")!, s = w.men.Donnie;
+    place(g);
+    s.nextBusinessAt = k;
+    for (; w.tick < k; w.tick++) actor.step(w, stillInputs(w.tick, config), w.tick, ctx);
+    const schedule = [s.nextBusinessAt, s.lastVariant.sip, ctx.random.stream("donnie.business").save(), ctx.random.stream("donnie.variant").save()];
+    return { action: s.action, schedule };
+  };
+  const home = attempt(() => {});
+  expect(home.action).toBe("sip");
+  expect(attempt(g => {
+    g.data.glassRestX = g.p[0] += 0.09;
+    g.data.glassRestZ = g.p[2];
+  })).toEqual(home);
+  const unavailable: ((g: Thing) => void)[] = [
+    g => { g.heldBy = "left"; }, g => { g.where = "floor"; }, g => { g.data.broken = true; },
+    g => { g.data.tip = true; }, g => { g.q = qOnItsSide(1); }, g => { g.data.path = true; },
+    g => { g.owner = "Vince"; }, g => { g.p[0] += 0.09; }, g => { g.data.on = "rail"; },
+  ];
+  for (const place of unavailable) expect(attempt(place)).toEqual({ action: "idle", schedule: home.schedule });
 });
 
 it.each(["Sal", "Vince", "Donnie"] as const)("%s cancels even at pickup if either view returns or his hand is busy", man => {

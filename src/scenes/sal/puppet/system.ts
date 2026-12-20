@@ -31,6 +31,8 @@ import { REFUND, rollBreakRefundWaits } from "../built/rollbreak";
 import { noteDip, stepDip } from "../../men/dip";
 import { glanceOf, GLANCE_TICKS, HANDS_ACTIONS, noteTalk, saidToOf, tableLookOf } from "../../men/saidto";
 import { cardsOf, handOf, holdPointOf } from "../../table/cards";
+import { tiltOf } from "../../table/glass";
+import { hyp2 } from "../../table/hyp";
 import { hasGiver, registerHandSteps, registerRollReach } from "../../table/handsteps";
 import { kindOf } from "../../table/kinds";
 import { placeOf, TABLE } from "../../table/layout";
@@ -194,6 +196,17 @@ export const hasHisCards = (world: Readonly<World>, me: ManName): boolean => {
 const isFiniteV3 = (p: readonly number[] | null | undefined): p is Vec3 =>
   !!p && p.length >= 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
 const hasAction = (name: string): boolean => Object.prototype.hasOwnProperty.call(ACTIONS, name);
+
+// Use the same resting places as table/glass-return and the same tilt limit as
+// table/glasshold. A clear spot chosen when his usual spot was blocked counts too.
+const glassAtHand = (world: World, me: ManName): boolean => {
+  const g = world.things.list.find(t => t.id === `glass.${me}`);
+  if (!g || g.kind !== "glass" || g.owner !== me || g.where !== "table" || g.heldBy !== null ||
+      g.data.on !== "felt" || g.data.broken || g.data.tip || g.data.path || tiltOf(g) >= 0.25) return false;
+  const [x, z] = placeOf(g.id).at;
+  return hyp2(g.p[0] - x, g.p[2] - z) < kindOf("glass").size[0] / 2 ||
+    (g.p[0] === g.data.glassRestX && g.p[2] === g.data.glassRestZ);
+};
 /** His answer to a thing done to him (./respond.ts, `thing_done`): one of the three moves, with the event's name. */
 /**
  * A RETURN OF MONEY BY THE DEALER'S HAND (the lead's B8473 and B8482, Dec 16, 2026: "two unsqueezed distinct
@@ -649,7 +662,9 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   let runTail: { action: string; since: number } | null = null;
   /** That rest named for the drawers: the step it was named on and the step it is the rest's own slice again (what the drawers go over from is kept BEFORES_LONG_STEPS). */
   let runEase: { since: number; until: number } | null = null;
-  const start = (s: ManState, rawName: string, args: (string | number)[], T: number, world: World, ctx: Ctx, k: number, ticks?: number, cardOrderedAt?: number): void => {
+  // Return the end used to schedule the next bit of business. A skipped sip
+  // occupies its own slot on that clock only, never on the game's or his hands'.
+  const start = (s: ManState, rawName: string, args: (string | number)[], T: number, world: World, ctx: Ctx, k: number, ticks?: number, cardOrderedAt?: number): number => {
     // The row he asked of the talk on this very step, for the laugh that begins with it (the record below).
     const askedNow = rawName === "laugh" ? askedRow : null;
     if (rawName === "laugh") {
@@ -657,10 +672,23 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const row = askedRow ?? s.lineId;
       const sinceRow = askedRow !== null ? 0 : T - s.lineSince;
       askedRow = null;
-      if (row !== null && laughWaits(row, sinceRow)) return;
+      if (row !== null && laughWaits(row, sinceRow)) return s.actionUntil;
     }
     const name = hasAction(rawName) ? rawName : "idle";
     const def = safeActionOf(name);
+    if (name === "sip" && !glassAtHand(world, me)) {
+      // Check at the actual start, including release from a hold and a reply to
+      // a pour. The held caller has already restored the saved variant stream.
+      const draw = ctx.random.stream(`${ch.unit}.variant`).int(def.variants);
+      const variant = draw === s.lastVariant[name] ? (draw + 1) % def.variants : draw;
+      // The next pick also consults the choice it must not repeat. A skipped
+      // pick must keep that history or the next sip can run a different length.
+      s.lastVariant[name] = variant;
+      const span = puppetTicks(ticksOf(def.seconds(args, { unit: ch.unit, variant }), ctx), k);
+      const steps = options.clipSteps?.({ ...s, action: name, variant, args, actionSince: T, actionUntil: T + span,
+        lineAtStart: s.lineId ?? s.lastLineId ?? null, lineSinceAtStart: s.lineSince }, k);
+      return T + (steps != null && Number.isFinite(steps) && steps >= 1 ? Math.floor(steps) * k : span);
+    }
     // VINCE'S WORDLESS RETREAT (the lead's B9221; src/scenes/men/dodge.ts): its variant is drawn from a stream
     // nothing else reads and is not kept as the action's last one, and the rest begun over it draws nothing and
     // is the rest he left. So no other pick of the night moves by a retreat.
@@ -853,6 +881,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const target = def.look === "arg0" ? String(args.find((a) => typeof a === "string") ?? "pot") : def.look;
       look(s, target === me ? "cards" : target, T, s.actionUntil - T, world, ctx, k);
     }
+    return s.actionUntil;
   };
 
   /**
@@ -1852,15 +1881,16 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         // The start draws its variant where the pick's tick left the stream, and the stream is put back after it.
         const now = variants.save();
         variants.load(held.variants);
-        start(s, held.action, [], T, world, ctx, k);
+        const end = start(s, held.action, [], T, world, ctx, k);
         variants.load(now);
         // His next business where it would have been had this one begun on its pick's tick.
-        s.nextBusinessAt = Math.max(s.actionUntil, held.at + (s.actionUntil - T) + wait);
+        s.nextBusinessAt = Math.max(end, held.at + (end - T) + wait);
         delete s.heldBusiness;
       }
     }
     if (s.action === "idle" && !carryWaits && !contest && !s.dip && !s.counter && !hasPhysical(s) && T >= s.nextBusinessAt) {
       const stream = ctx.random.stream(`${ch.unit}.business`);
+      let end = s.actionUntil;
       const hisTurn = view?.turn === me;
       const dealing = view !== null && view !== undefined && (view.stage === "deal" || view.stage === "pot") && ctx.config.game.dealer === me;
       if (!hisTurn && !dealing && s.lineId === null) {
@@ -1874,7 +1904,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         }
         // A price his hand can reach goes before a business of his own (./owedfirst.ts; the lead's B8551).
         if (pick && !priceWaitsFor(world, me, ctx.config)) {
-          if (!options.businessMayBegin || options.businessMayBegin(pick.action, s, T, world, ctx)) start(s, pick.action, [], T, world, ctx, k);
+          if (!options.businessMayBegin || options.businessMayBegin(pick.action, s, T, world, ctx)) end = start(s, pick.action, [], T, world, ctx, k);
           else {
             const until = options.businessHeldUntil?.(pick.action, s, T, world, ctx) ?? null;
             if (until !== null) {
@@ -1889,7 +1919,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         }
       }
       const quick = s.tells.includes("sal_puffs_faster") && me === "Sal" ? 0.4 : 1;
-      s.nextBusinessAt = Math.max(T, s.actionUntil) + ticksOf(stream.range(ch.businessSeconds[0], ch.businessSeconds[1]) * quick, ctx);
+      s.nextBusinessAt = Math.max(T, end) + ticksOf(stream.range(ch.businessSeconds[0], ch.businessSeconds[1]) * quick, ctx);
     }
     // His places are written while he acts and while he settles after; a man who only idles keeps the ones
     // of his settled pose (his idle life moves them no more than IDLE_PLACES_WITHIN_M), so a night nobody draws is cheap to step.
