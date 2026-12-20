@@ -1,0 +1,130 @@
+[
+  {
+    "tier": "rough",
+    "hand": 15,
+    "layers": [
+      {
+        "fixedYawNoDates": 62.39285210373379,
+        "freeYawWithDatesLower": 48.959109537243236,
+        "vertical": 39.91530345610681
+      },
+      {
+        "fixedYawNoDates": 65.11765855316649,
+        "freeYawWithDatesLower": 53.96274685515058,
+        "vertical": 45.91530345610681
+      }
+    ]
+  },
+  {
+    "tier": "rough",
+    "hand": 17,
+    "layers": [
+      {
+        "fixedYawNoDates": 62.257042527725126,
+        "freeYawWithDatesLower": 49.10920158707527,
+        "vertical": 39.91530345610681
+      },
+      {
+        "fixedYawNoDates": 65.80230645216264,
+        "freeYawWithDatesLower": 53.96274685515058,
+        "vertical": 45.91530345610681
+      }
+    ]
+  },
+  {
+    "tier": "rough",
+    "hand": 19,
+    "layers": [
+      {
+        "fixedYawNoDates": 54.82964955086034,
+        "freeYawWithDatesLower": 51.832985341939434,
+        "vertical": 0.0
+      },
+      {
+        "fixedYawNoDates": 55.341939023601554,
+        "freeYawWithDatesLower": 53.194489245224595,
+        "vertical": 6.0
+      }
+    ]
+  },
+  {
+    "tier": "rough",
+    "hand": 20,
+    "layers": [
+      {
+        "fixedYawNoDates": 38.84319605489072,
+        "freeYawWithDatesLower": 28.35071351283225,
+        "vertical": 0.0
+      },
+      {
+        "fixedYawNoDates": 40.56571226522255,
+        "freeYawWithDatesLower": 29.393432782057523,
+        "vertical": 6.0
+      }
+    ]
+  },
+  {
+    "tier": "film",
+    "hand": 15,
+    "layers": [
+      {
+        "fixedYawNoDates": 58.86991637592171,
+        "freeYawWithDatesLower": 47.14489345106513,
+        "vertical": 37.91081789140719
+      },
+      {
+        "fixedYawNoDates": 61.693769243057304,
+        "freeYawWithDatesLower": 52.09194556943684,
+        "vertical": 43.91081789140719
+      }
+    ]
+  },
+  {
+    "tier": "film",
+    "hand": 17,
+    "layers": [
+      {
+        "fixedYawNoDates": 58.74021134841442,
+        "freeYawWithDatesLower": 47.833153384924046,
+        "vertical": 37.91081789140719
+      },
+      {
+        "fixedYawNoDates": 62.34168138005695,
+        "freeYawWithDatesLower": 52.09194556943684,
+        "vertical": 43.91081789140719
+      }
+    ]
+  },
+  {
+    "tier": "film",
+    "hand": 19,
+    "layers": [
+      {
+        "fixedYawNoDates": 53.578880385842524,
+        "freeYawWithDatesLower": 53.021498753253184,
+        "vertical": 0.0
+      },
+      {
+        "fixedYawNoDates": 54.03372419532356,
+        "freeYawWithDatesLower": 55.41135475877984,
+        "vertical": 6.0
+      }
+    ]
+  },
+  {
+    "tier": "film",
+    "hand": 20,
+    "layers": [
+      {
+        "fixedYawNoDates": 40.954120782037336,
+        "freeYawWithDatesLower": 28.02518269908056,
+        "vertical": 0.0
+      },
+      {
+        "fixedYawNoDates": 42.76786324518164,
+        "freeYawWithDatesLower": 30.09173854881891,
+        "vertical": 6.0
+      }
+    ]
+  }
+]

@@ -40,6 +40,23 @@ For fixed yaw, enumerate intersections of the two annulus boundaries, the touch 
 - H17: fixed yaw minimum joint XZ shift 72.133 rough / 73.259 film. The straight chord works in the translational model at 0.00001 mm numerical inset but the source-side endpoint disappears at 1 mm shared slack. Do not tune to that boundary.
 - H20: nearest fixed-yaw endpoint shifts 51.602 / 52.502 toward positive Z. Its straight chord crosses the roll and has the wrong launch direction. Staying on the original negative-Z side instead needs at least 120.929 / 120.688 mm at fixed yaw. A 1 mm inset gives 123.603 / 123.411, with modeled wrist step below 47.871 mm.
 
+## Keeping the existing giver holds
+
+**No two-tier alternative with the current giver holds satisfies all four calls.** The existing check requires each centre to be within 30 mm of its hold and independently within 30 mm of a distal pad (tests/men.reserve-payment.test.ts:157–158,309–312). It is enough to disprove the former. The following bounds even allow each layer to move independently in XZ. They do not assume a shared source offset.
+
+| Hand | Tier | Fixed yaw, no dates: minimum distance from hold, mm | Arbitrary yaw with dates: necessary lower bound, mm |
+| --- | --- | --- | --- |
+| 15 | rough | 62.393 / 65.118 | 48.959 / 53.963 |
+| 15 | film | 58.870 / 61.694 | 47.145 / 52.092 |
+| 17 | rough | 62.257 / 65.802 | 49.109 / 53.963 |
+| 17 | film | 58.740 / 62.342 | 47.833 / 52.092 |
+| 19 | rough | 54.830 / 55.342 | 51.833 / 53.195 |
+| 19 | film | 53.579 / 54.034 | 53.022 / 55.411 |
+| 20 | rough | 38.843 / 40.566 | 28.351 / 29.393 |
+| 20 | film | 40.954 / 42.768 | 28.025 / 30.092 |
+
+For fixed yaw, take the signed distance from roll centre to the stack footprint placed horizontally at the recorded giver hold. Distance needed in XZ is 33 minus this signed distance, clamped at zero. Combine with the Y correction to 749/743 by Pythagoras. Every result exceeds the 30 mm limit before checking any date. For arbitrary yaw, relax each stack to its inscribed disc and require only its own landing annulus and a 64.5 mm exclusion around Vince.0. Find the nearest point to the hold projection; include the same Y correction. H20 film’s lower layer still needs at least 30.0917 mm. H20 rough by itself is inconclusive under the relaxation. These are fixed-**giver** bounds, not a proof against retaining the same skinned body while changing its declared hold. B14802 retained minimum pad distances, not the full vertex cloud; a new pad-coverage verdict cannot be extracted from those minima.
+
 ## Source-side option if orientation may change
 
 The lower bound uses the nominal stack’s inscribed radius 31.5 plus 33 mm for the roll, independent of yaw. It retains the landing bands, source side, offsets and available steps. The constructive column turns each stack by the shortest box-equivalent yaw toward an axis parallel to the roll, reducing projected Z span. Both landings have at least 1 mm of radial slack, as do the nominal roll separations at the sampled poses. This is an explicit sensitivity allowance, not a product constant. The choice of side is the sign of the source Z relative to Vince.0, not the sign of its old release point.
@@ -68,5 +85,6 @@ From this directory in a clone containing both evidence commits, using Python 3 
     python -B envelope.py
     python -B bounds.py
     python -B forward.py
+    python -B hold.py
 
-Their JSON outputs are endpoints.json (without the reach cap), bounds.json (cap, fixed yaw, vertical limits and directional failures), and forward.json (source-side bounds and interval certificates). Each first validates the recorded baseline. Running all three offline reductions took about 3.3 seconds with 15 GiB available as displayed by df -h. No images, product changes, tests, simulations, repins or new address.
+Their JSON outputs are endpoints.json (without the reach cap), bounds.json (cap, fixed yaw, vertical limits and directional failures), forward.json (source-side bounds and interval certificates) and hold.json (existing giver bounds). Each first validates the recorded baseline. Running all four offline reductions took about 3.5 seconds with 15 GiB available as displayed by df -h. No images, product changes, tests, simulations, repins or new address.
