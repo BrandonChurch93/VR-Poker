@@ -24,9 +24,17 @@ const REACH = 10, CARRY = 19, RELEASE = 12;
 const ease = (v: number) => v <= 0 ? 0 : v >= 1 ? 1 : v * v * (3 - 2 * v);
 const upright = kindOf("glass");
 const side = (man: ManName): Vec3 => {
-  const [x, z] = SEATS[man].facing;
+  const { facing: [x, z], at: [cx, cz], solidRadius } = SEATS[man];
   const [gx, gz] = placeOf("glass." + man).at;
-  return [x ? -x * (TABLE.radius + 0.06) : gx, TABLE.feltY - 0.06, z ? -z * (TABLE.radius + 0.06) : gz];
+  // The glass rises outside the rail. Its home line can pass through the
+  // owner's seat here; move only sideways, on the same flank as the glass.
+  const edge = TABLE.radius + 0.06;
+  const along = x ? -x * edge - cx : -z * edge - cz;
+  const clear = solidRadius + plainRadius(upright) + LANDING.clearLeastM;
+  const minimum = Math.sqrt(Math.max(0, clear * clear - along * along));
+  const lateral = x ? gz - cz : gx - cx;
+  const offset = lateral < 0 ? Math.min(lateral, -minimum) : Math.max(lateral, minimum);
+  return [x ? -x * edge : cx + offset, TABLE.feltY - 0.06, z ? -z * edge : cz + offset];
 };
 
 // A bowl can stop on the glass's old spot. Search only the immediate
