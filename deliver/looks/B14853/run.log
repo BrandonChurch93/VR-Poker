@@ -1,0 +1,98 @@
+2026-12-20T15:20:44-07:00
+39cf6b5b6845be561803677267c27fc17d48de57
+802f114e207b3ee382032ad9355de4de2dd112cf
+A	tests/first-cigar/service.test.ts
+219ed465a98b1bc77e6cc9615099a3fcfcff337022d0e8844a71a09756754423  tests/first-cigar/service.test.ts
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+60d0b0e2e7afceccb073d47b763ac649ac61261e0c2e0b62c8e1078801c8870a  public/audio/manifest.json
+v20.20.2
+10.8.2
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+/home/user/workspace/out/refs
+CLEAN: pre-first
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8364163072 17763639296  33% /
+2026-12-20T15:20:45-07:00
+timeout 300 node_modules/.bin/vitest run --maxWorkers=1 --reporter=verbose tests/first-cigar/service.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/B14853
+
+stdout | tests/first-cigar/service.test.ts > left: seated before service, out of reach
+B14851 {"side":"left","tick":373,"before":{"at":[-0.06275379574388085,1.201753142224263,-0.7072935737660916],"neededMm":1093.156,"within":false},"accepted":false,"pinch":0,"hands":[]}
+
+ ✓ |unit| tests/first-cigar/service.test.ts > left: seated before service, out of reach 1620ms
+stdout | tests/first-cigar/service.test.ts > right: seated before service, out of reach
+B14851 {"side":"right","tick":373,"before":{"at":[-0.06275379574388085,1.201753142224263,-0.7072935737660916],"neededMm":1108.438,"within":false},"accepted":false,"pinch":0,"hands":[]}
+
+ ✓ |unit| tests/first-cigar/service.test.ts > right: seated before service, out of reach 1776ms
+stdout | tests/first-cigar/service.test.ts > matched service without G: no grab; record ordinary return
+B14851 {"side":"right","grip":false,"start":1055,"before":{"at":[-0.06104552696049524,1.2028338555445754,-0.7081983041956523],"neededMm":1109.225,"within":false},"attempts":[{"tick":1055,"geometry":{"at":[0.023912107587130207,1.2577361292421148,-0.12637369335545245],"neededMm":556.917,"within":true},"accepted":false,"speech":[]}],"close":[],"read":[],"hands":[],"dispatched":[{"event":"buy.flare","man":null,"moment":null,"raisedTick":1531,"dispatchedTick":1530,"givenTick":1531}],"moves":[[1207,"stare.start",1207],[1531,"buy.flare",1530]],"lines":[["A1.11",1149,1149,1287,null],["C11.01",1507,1507,1564,null]],"actions":[[1055,"take the money","purchase",948,1248],[1247,"lean in","stare.start",1248,1308],[1307,"serve","bought.1",1308,1548],[1591,"lean back",null,1592,1680],[1679,"idle",null,1680,1696]],"answers":[],"answerTicks":0,"lineTicks":0,"rawBack":0,"extraBack":0,"spokenExtra":0,"answerBack":0,"offCount":0,"blockedCount":0,"peak":559.999,"stolen":[],"altered":[],"temper":0,"end":1955}
+
+ ✓ |unit| tests/first-cigar/service.test.ts > matched service without G: no grab; record ordinary return 5506ms
+stdout | tests/first-cigar/service.test.ts > left: first cigar pinch, fresh retry and Sal's own pullback
+B14851 {"side":"left","grip":true,"start":1055,"before":{"at":[-0.06104552696049524,1.2028338555445754,-0.7081983041956523],"neededMm":1094.368,"within":false},"attempts":[{"tick":1055,"geometry":{"at":[0.02560832500969033,1.2577062207381613,-0.12653649321266733],"neededMm":565.804,"within":false},"accepted":false,"speech":[]},{"tick":1057,"geometry":{"at":[0.025736652953077546,1.248524558853028,-0.116398285409507],"neededMm":552.941,"within":true},"accepted":true,"speech":[]}],"close":[{"tick":1077,"gapMm":142.785,"clayMm":311.148,"atMouth":true,"speech":[],"action":"take the money","held":null}],"read":[{"tick":1077,"by":"touch","what":"grab.Sal"}],"hands":[{"event":"hands.grab.cigar.sal","tick":1077,"man":"Sal","moment":"H1.m16","temperDelta":1}],"dispatched":[{"event":"hands.grab.cigar.sal","man":"Sal","moment":"H1.m16","raisedTick":1077,"dispatchedTick":1077,"givenTick":1078},{"event":"buy.flare","man":null,"moment":null,"raisedTick":1609,"dispatchedTick":1608,"givenTick":1609}],"moves":[[1065,"lamp.reach",1065],[1078,"hands.grab.cigar.sal",1077],[1183,"stare.start",1183],[1609,"buy.flare",1608]],"lines":[["H1.16",1077,1078,1241,null],["A1.11",1149,1241,1379,null],["C11.01",1483,1483,1540,null]],"actions":[[1055,"take the money","purchase",948,1248],[1247,"answer","hands.grab.cigar.sal",1248,1344],[1343,"idle",null,1344,1360],[1383,"serve","bought.1",1384,1624],[1667,"idle",null,1668,1684],[1947,"square the deck",null,1948,2124]],"answers":[1248],"answerTicks":96,"lineTicks":163,"rawBack":569.001,"extraBack":183.962,"spokenExtra":16.902,"answerBack":569.001,"offCount":0,"blockedCount":0,"peak":559.999,"stolen":[],"altered":[],"temper":1,"end":1955}
+
+stdout | tests/first-cigar/service.test.ts > right: first cigar pinch, fresh retry and Sal's own pullback
+B14851 {"side":"right","grip":true,"start":1055,"before":{"at":[-0.06104552696049524,1.2028338555445754,-0.7081983041956523],"neededMm":1109.225,"within":false},"attempts":[{"tick":1055,"geometry":{"at":[0.023912107587130207,1.2577361292421148,-0.12637369335545245],"neededMm":556.917,"within":true},"accepted":true,"speech":[]},{"tick":1109,"geometry":{"at":[0.004503826595991588,1.3014606772800075,-0.22205837504035061],"neededMm":664.977,"within":false},"accepted":false,"speech":["H1.16"]}],"close":[{"tick":1075,"gapMm":128.857,"clayMm":128.857,"atMouth":true,"speech":[],"action":"take the money","held":null}],"read":[{"tick":1075,"by":"touch","what":"grab.Sal"}],"hands":[{"event":"hands.grab.cigar.sal","tick":1075,"man":"Sal","moment":"H1.m16","temperDelta":1}],"dispatched":[{"event":"hands.grab.cigar.sal","man":"Sal","moment":"H1.m16","raisedTick":1075,"dispatchedTick":1075,"givenTick":1076},{"event":"buy.flare","man":null,"moment":null,"raisedTick":1607,"dispatchedTick":1606,"givenTick":1607}],"moves":[[1076,"hands.grab.cigar.sal",1075],[1175,"stare.start",1175],[1176,"stare.end",1176],[1179,"stare.start",1179],[1607,"buy.flare",1606]],"lines":[["H1.16",1075,1076,1239,null],["A1.11",1149,1239,1377,null],["C11.01",1479,1479,1536,null]],"actions":[[1055,"take the money","purchase",948,1248],[1247,"answer","hands.grab.cigar.sal",1248,1344],[1343,"idle",null,1344,1360],[1379,"serve","bought.1",1380,1620],[1667,"idle",null,1668,1684],[1947,"square the deck",null,1948,2124]],"answers":[1248],"answerTicks":96,"lineTicks":163,"rawBack":574.005,"extraBack":189.491,"spokenExtra":17.148,"answerBack":574.005,"offCount":0,"firstBlocked":1077,"blockedCount":14,"peak":559.999,"stolen":[],"altered":[],"temper":1,"end":1955}
+
+ × |unit| tests/first-cigar/service.test.ts > left: first cigar pinch, fresh retry and Sal's own pullback 4591ms
+   → first E+G must be accepted by the source: expected false to be true // Object.is equality
+ ✓ |unit| tests/first-cigar/service.test.ts > right: first cigar pinch, fresh retry and Sal's own pullback 5029ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/first-cigar/service.test.ts > left: first cigar pinch, fresh retry and Sal's own pullback
+AssertionError: first E+G must be accepted by the source: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ run tests/first-cigar/service.test.ts:197:77
+    195|   expect(w.game.view).toEqual({ ...beforeGame, tick: w.game.view!.tick…
+    196|   if (!grip) { expect(hands).toEqual([]); return heads; }
+    197|   expect(attempts[0]!.accepted, "first E+G must be accepted by the sou…
+       |                                                                             ^
+    198|   expect(close.length, "a real pinch must be observed").toBeGreaterTha…
+    199|   expect(close[0]!.gapMm).toBeLessThanOrEqual(200);
+ ❯ tests/first-cigar/service.test.ts:225:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  15:20:47
+   Duration  22.25s (transform 2.81s, setup 0ms, import 3.52s, tests 18.57s, environment 0ms)
+
+first exit=1
+2026-12-20T15:21:09-07:00
+CLEAN: post-first
+CLEAN: pre-type
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8364187648 17763614720  33% /
+2026-12-20T15:21:09-07:00
+timeout 120 npm run typecheck
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+type exit=0
+2026-12-20T15:21:18-07:00
+CLEAN: post-type
