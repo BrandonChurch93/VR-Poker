@@ -16,8 +16,23 @@ One command per file: `npm test -- tests/join.oneglass.<tier>.<seed>.test.ts`. T
 | --- | ---: | --- | ---: | ---: | ---: |
 | film | 9 | FAIL: timeout | 676.49 s | 671.45 s | 144248 |
 | rough | 9 | FAIL: timeout | 640.19 s | 635.03 s | 144248 |
+| film | 5 | PASS | 444.72 s | 439.86 s | 98836 |
+| rough | 5 | PASS | 411.87 s | 407.18 s | 98836 |
+| film | 2 | PASS | 312.87 s | 308.36 s | 71057 |
+| rough | 2 | PASS | 292.87 s | 288.24 s | 71057 |
 
-Both seed 9 logs report exactly one glass at each place on every tick, no duplicate or out-of-range fan, and no hidden face turned to the eye. The synchronous night walk finished before Vitest reported `Error: Test timed out in 600000ms.` at join.oneglass.walk.ts:390:7. These are two failures, not passes. Seeds 5 and 2 pending.
+Final count: 4 passed, 2 failed, 0 not started. Both seed 9 logs report exactly one glass at each place on every tick, no duplicate or out-of-range fan, and no hidden face turned to the eye. The synchronous night walk finished before Vitest reported `Error: Test timed out in 600000ms.` at join.oneglass.walk.ts:390:7. These are two failures, not passes.
+
+## SHA-256 of logs
+
+```
+fd274775dcf0613620eb8bda65565e482dc42286d6fae9198f2eb51dd85f6f61  film.2.log
+54da839ea4cf9c472503ffbc5f76139b74ae9a7f24de5abe22f415a6a8fc5a76  film.5.log
+eabaf02bc99714ef29340a11c07c312583835af9a8013dc8140b12da9bb12efd  film.9.log
+8fd8c0d2c420591c8345515e904ab549a26253f8f9a1bbb573a5c8c7229a3d09  rough.2.log
+775ae0bb2d0de18a63bd2e2c5f5f2103f77a71f7ca5cd1611799ba6a208ac0f7  rough.5.log
+a8771bb6e29fed30a1098169aa74893ab80f2e21d79dd243b582f98a4be39a32  rough.9.log
+```
 
 ## SHA-256 of original tests and shared helper
 
