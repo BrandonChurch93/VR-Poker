@@ -1,0 +1,18 @@
+ RUN  v4.1.12 <checkout>
+stdout | tests/tonic-night/pair.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+stdout | tests/tonic-night/pair.test.ts > one pair clips all four areas, restores each man separately, carries Sal's hair into deal two and resets next night
+PAIR {"name":"use.clippers.sides.sal","cue":1430,"line":"G5.07","start":1431,"gesture":null,"changes":["sal.sides"]}
+PAIR {"name":"use.clippers.hair.vince","cue":1618,"line":"G5.06","start":1920,"gesture":1808,"changes":["sal.sides","vince.strip"]}
+PAIR {"name":"use.clippers.mullet.donnie","cue":1979,"line":"G5.03","start":2010,"gesture":1984,"changes":["sal.sides","vince.strip","donnie.mullet"]}
+PAIR {"name":"use.clippers.mustache.donnie","cue":2261,"line":"G5.05","start":2262,"gesture":2264,"changes":["sal.sides","vince.strip","donnie.mullet","donnie.mustache"]}
+PAIR {"name":"use.tonic.grow.donnie","cue":2475,"line":"G5.11","start":2476,"gesture":2480,"changes":["sal.sides","vince.strip"]}
+PAIR {"name":"use.tonic.grow.vince","cue":2834,"line":"G5.12","start":2879,"gesture":2836,"changes":["sal.sides"]}
+PAIR {"name":"use.tonic.grow.sal","cue":2941,"line":"G5.13","start":2969,"gesture":null,"changes":["sal.grown"]}
+SHUFFLE {"shuffles":[3306,8371],"callback":{"event":"use.tonic.shuffle","man":null,"moment":"G5.m12","raisedTick":3306,"dispatchedTick":3306,"givenTick":3307},"salGrowth":[2944],"salActions":["G5.01:serve:-","G5.01:idle:-","G5.01:take the money:-","G5.07:serve:G5.07","G5.07:idle:G5.07","G5.10:idle:G5.07","G5.10:idle:-","G5.13:answer:-","G5.13:idle:-","G5.15:shuffle:-","G5.15:idle:-"]}
+DEAL {"paid":[["house",30],["house",30]],"flow":[["pot_ended",7041],["pot_pushed",7911],["hand_ended",8048],["shuffle_started",8371],["deal_started",8890],["deal_done",8891]],"tick":9175,"changes":["sal.grown"]}
+RESET {"left":9823,"fresh":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}}
+ ✓ |unit| tests/tonic-night/pair.test.ts > one pair clips all four areas, restores each man separately, carries Sal's hair into deal two and resets next night 7143ms
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Duration  12.97s (transform 4.45s, setup 0ms, import 5.59s, tests 7.19s, environment 0ms)
