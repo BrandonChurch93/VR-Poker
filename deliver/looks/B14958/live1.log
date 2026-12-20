@@ -1,0 +1,49 @@
+Sun Dec 20 23:43:45 UTC 2026
+1da62efde5e1c321d5cb281f12d92846a2b73c27
+e4ed7a0df4d606b41963edeed4fbb84843ba7e4b
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20425117696 5702684672  79% /
+Clean tree 120s estimate 240s cap
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/keys-deck-b14958/
+
+
+ RUN  v4.1.12 /home/user/workspace/nut
+
+stdout | tests/keys-deck-b14958/offer.test.ts > only the second paid deck plays through the keys wager and stops with the night
+served 4704 boombox { uid: 'bought.1', item: 'boombox', tick: 4704 } -1
+served 5684 boombox { uid: 'bought.2', item: 'boombox', tick: 5684 } -1
+served 6368 boombox { uid: 'bought.3', item: 'boombox', tick: 6368 } -1
+served 7556 peanuts { uid: 'bought.4', item: 'peanuts', tick: 7556 } -1
+decision {"offer":8416,"tick":8416,"sale":[["boombox",50,"house"],["boombox",50,"house"],["boombox",50,"house"],["peanuts",10,"house"],["extinguisher",40,"house"]],"items":[["bought.1","boombox","floor",[0.352,0.149,0.86]],["bought.2","boombox","floor",[-0.334,0.149,0.86]],["bought.3","boombox","floor",[0.7,0.149,0.48]],["bought.4","peanut_bowl","table",[0.22,0.765,0.13]]]}
+first play {"tick":8515,"key":{"thing":"bought.2","key":"play"},"ids":["bought.1","bought.2","bought.3"],"deadline":20042,"states":[[8416,{"playing":[false,false,false],"boomboxPlaying":false,"radioDucked":false,"tapeEndsAtTick":null}],[8515,{"playing":[false,true,false],"boomboxPlaying":true,"radioDucked":true,"tapeEndsAtTick":20042}]]}
+press {"tick":8520,"contacts":[8515,8516,8517,8518,8519],"states":[[8416,{"playing":[false,false,false],"boomboxPlaying":false,"radioDucked":false,"tapeEndsAtTick":null}],[8515,{"playing":[false,true,false],"boomboxPlaying":true,"radioDucked":true,"tapeEndsAtTick":20042}]],"wrist":{"p":[-0.348,0.3777639,0.9522532],"q":[-0.5850973,0,0,0.8109631]},"key":{"thing":"bought.2","key":"play"}}
+settlement {"sale":[["boombox",50,"house"],["boombox",50,"house"],["boombox",50,"house"],["peanuts",10,"house"],["extinguisher",40,"house"]],"played":[["y",9376],["d",10873],["s",12133]],"middle":true,"route":[{"kind":"out_of_money","tick":8415,"hand":1},{"kind":"keys_offered","holdSeconds":20,"tick":8415,"hand":1},{"kind":"keys_staked","tick":9376,"hand":1},{"kind":"keys_matched","man":"Donnie","stacks":4,"dollars":40,"tick":9594,"hand":1},{"kind":"keys_matched","man":"Vince","stacks":4,"dollars":40,"tick":9684,"hand":1},{"kind":"keys_matched","man":"Sal","stacks":4,"dollars":40,"tick":9774,"hand":1},{"kind":"deal_done","seatsDealt":["Donnie","You","Vince","Sal"],"tick":10243,"hand":1},{"kind":"showdown_started","seats":["Donnie","You","Vince","Sal"],"tick":11992,"hand":1},{"kind":"pot_ended","endedBy":"showdown","keysHand":true,"winners":["Sal"],"potStacks":15,"potDollars":150,"shares":{"Sal":15},"oddStacksLeft":0,"putInStacks":{"Donnie":5,"You":0,"Vince":5,"Sal":5},"lostAtTheEnd":["Donnie","You","Vince"],"tie":null,"lastBetOrRaiseBy":null,"lastBetOrRaiseCalled":false,"winnerKind":"pair","winnerStrength":"pair","winnerWasBluffing":false,"tick":12536,"hand":1},{"kind":"pot_pushed","to":["Sal"],"tick":13827,"hand":1},{"kind":"keys_lost","tick":13827,"hand":1},{"kind":"hand_ended","dollarsAfter":{"Donnie":150,"You":0,"Vince":150,"Sal":300},"tick":14303,"hand":1},{"kind":"night_ended","reason":"lost_keys_hand","handsPlayed":1,"playerDollars":0,"tick":15115,"hand":1}],"ring":["keys","table","Sal"],"sums":[0,30,15,15,0],"end":15116}
+playback {"reach":{"arm":0.44070965498840614,"speed":0.6169679912117447,"lean":0.31622776601683794},"contacts":[8515,8516,8517,8518,8519],"dispatch":[{"event":"use.boombox.play","man":null,"moment":"G3.m17","raisedTick":8515,"dispatchedTick":8515,"givenTick":8516}],"game":[{"kind":"thing_done","name":"use.boombox.play","man":null,"happenedTick":8515,"tick":8516,"hand":1}],"states":[[8416,{"playing":[false,false,false],"boomboxPlaying":false,"radioDucked":false,"tapeEndsAtTick":null}],[8515,{"playing":[false,true,false],"boomboxPlaying":true,"radioDucked":true,"tapeEndsAtTick":20042}],[14303,{"playing":[false,false,false],"boomboxPlaying":false,"radioDucked":false,"tapeEndsAtTick":null}]],"activeTicks":5788,"deadline":20042,"hooks":[{"id":"tape.buttons","tick":8515,"source":"thing:bought.2"},{"id":"tape.hiss","tick":8515,"source":"thing:bought.2","key":"boombox.hiss","loop":true},{"id":"tape.donnie","tick":8515,"source":"thing:bought.2","kind":"music","key":"boombox.tape"},{"id":"tape.donnie","tick":14304,"source":"thing:bought.2","kind":"music","action":"stop","key":"boombox.tape","cause":"night ended"},{"id":"tape.hiss","tick":14304,"source":"thing:bought.2","action":"stop","key":"boombox.hiss","cause":"night ended"}],"sound":[{"tick":8515,"action":"play","id":"tape.buttons","kind":"sound","at":[-0.334,0.149,0.86],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":8515,"action":"play","id":"tape.hiss","kind":"sound","at":[-0.334,0.149,0.86],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"boombox.hiss","offsetTicks":0,"fadeTicks":0},{"tick":8515,"action":"play","id":"tape.donnie","kind":"music","at":[-0.334,0.149,0.86],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"boombox.tape","offsetTicks":0,"fadeTicks":0},{"tick":14303,"action":"stop","id":"tape.donnie","kind":"music","at":[-0.334,0.149,0.86],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"boombox.tape","offsetTicks":0,"fadeTicks":3},{"tick":14303,"action":"stop","id":"tape.hiss","kind":"sound","at":[-0.334,0.149,0.86],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"boombox.hiss","offsetTicks":0,"fadeTicks":3}],"lines":[{"lineId":"G3.17","speaker":"Donnie","what":"line","startTick":4805,"setOffTick":4703,"endTick":5007,"cutTick":null,"momentId":"G3.m16","lastSpeaking":5006},{"lineId":"G3.18","speaker":"Sal","what":"line","startTick":5019,"setOffTick":4703,"endTick":5203,"cutTick":null,"momentId":"G3.m16","lastSpeaking":5202},{"lineId":"G3.19","speaker":"Donnie","what":"line","startTick":9392,"setOffTick":8515,"endTick":9594,"cutTick":null,"momentId":"G3.m17","lastSpeaking":9593},{"lineId":"G3.20","speaker":"Sal","what":"line","startTick":9606,"setOffTick":8515,"endTick":9730,"cutTick":null,"momentId":"G3.m17","lastSpeaking":9729},{"lineId":"G3.21","speaker":"Vince","what":"line","startTick":9775,"setOffTick":8515,"endTick":9846,"cutTick":null,"momentId":"G3.m17","lastSpeaking":9845}]}
+
+ ❯ |unit| tests/keys-deck-b14958/offer.test.ts (1 test | 1 failed) 18181ms
+   × only the second paid deck plays through the keys wager and stops with the night 18139ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/keys-deck-b14958/offer.test.ts > only the second paid deck plays through the keys wager and stops with the night
+AssertionError: expected 5788 to be greater than 5788
+ ❯ tests/keys-deck-b14958/offer.test.ts:210:23
+    208|   expect(deadline).toBe(play+1+Math.round(config.music.tape.seconds*co…
+    209|   expect(w.tick).toBeLessThan(deadline);
+    210|   expect(activeTicks).toBeGreaterThan(events.find(e=>e.kind==="hand_en…
+       |                       ^
+    211|   expect(room()).toMatchObject({boomboxPlaying:false,radioDucked:false…
+    212|   expect(w.shop.boomboxPlaying).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  23:43:48
+   Duration  21.95s (transform 2.87s, setup 0ms, import 3.60s, tests 18.18s, environment 0ms)
+
+Exit 1
+Sun Dec 20 23:44:10 UTC 2026
