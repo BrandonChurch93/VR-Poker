@@ -663,7 +663,7 @@ export const makeReach = (
    * are at the arm's length: there is no room for a shove past them.) `tops` and `wheres` by grab; a grab that
    * takes nothing (NaN) is the clip's own.
    */
-  const wantAt = (track: Track, step: number, tops: readonly number[], wheres: readonly Where[], grip_: THREE.Vector3, turn: THREE.Quaternion): void => {
+  const directAt = (track: Track, step: number, tops: readonly number[], wheres: readonly Where[], grip_: THREE.Vector3, turn: THREE.Quaternion): void => {
     const s = Math.min(track.steps - 1, Math.max(0, step));
     const sh = sharesAt(track, s);
     const q = sh.pair;
@@ -719,6 +719,63 @@ export const makeReach = (
     reachAt(track, s, q, sh.to, tops[q]!, wheres[q] ?? null, grip_, turn);
     grip_.copy(gA);
     floorAt(track, s, grip_);
+  };
+
+  // Donnie's right reserve is behind his tumbler. Even the end of the
+  // direct shove cuts the rim. Work in top-stack centres so that the curl
+  // of the moving finger doesn't spend the clearance under the column.
+  const [glassWidth, glassHeight] = kindOf("glass").size;
+  const wantAt = (track: Track, step: number, tops: readonly number[], wheres: readonly Where[], grip_: THREE.Vector3, turn: THREE.Quaternion): void => {
+    const where = wheres[0];
+    const [touch, end] = track.pairs[0]!;
+    if (seat !== "Donnie" || !where || !Number.isFinite(tops[0]) || step <= touch || track.pairs.length !== 1 ||
+        Math.hypot(where[0] - reserves[0]!.at[0], where[1] - reserves[0]!.at[1]) > REACH.pileM) {
+      directAt(track, step, tops, wheres, grip_, turn);
+      return;
+    }
+    const top = tops[0]!;
+    const fromPad = track.grabs[0]!.underM + REACH.clearM + REACH.stackM / 2;
+    const target = new THREE.Vector3();
+    directAt(track, end, tops, wheres, target, tAB);
+    target.add(padFromGrip(track, 0, end));
+    target.y -= fromPad;
+    // Swing up about the middle of the receiving pile, keeping the
+    // radius of the throw rather than lengthening the slide to the pot.
+    const rim = TABLE.feltY + glassHeight;
+    // Leave room to fall away from the still fingertip on the first
+    // free tick, before the hand's next drawn step.
+    const high = rim + 5 * REACH.stackM;
+    const middle = TABLE.feltY + 3.5 * REACH.stackM;
+    const radius2 = (target.x - pot[0]) ** 2 + (target.y - middle) ** 2;
+    const inset = target.x - pot[0] - Math.sqrt(radius2 - (high - middle) ** 2);
+    if (step > end) {
+      // sharesAt supplies (1-u); use (1-u²) vertically so his fingers
+      // leave the sliding money before dropping into the follow.
+      directAt(track, step, tops, wheres, grip_, turn);
+      grip_.x -= inset;
+      grip_.y += (high - target.y) * (2 - sharesAt(track, step).abs);
+      return;
+    }
+    target.x -= inset;
+    target.y = high;
+    const start = new THREE.Vector3(where[0], top, where[1]);
+    // Save part of the forward travel for the shove itself. The first
+    // two strides can now climb clear before the leading edge arrives.
+    const push = new THREE.Vector3(-1, 0, stackDepth / (2 * REACH.shoveM)).setLength(OVER.stepM);
+    if (step < end) {
+      target.sub(push);
+      const rise = rim + 2 * REACH.stackM;
+      const crest = start.clone().lerp(target, Math.min(2 / (end - touch - 1), glassWidth / (target.z - start.z)));
+      crest.y = rise;
+      if (step <= touch + 2) target.lerpVectors(start, crest, (step - touch) / 2);
+      else target.lerpVectors(crest, target, (step - touch - 2) / (end - touch - 3));
+    }
+    // The giver trails the pad by its roll on the wind-up.
+    shove.copy(push).setLength(REACH.shoveM);
+    if (step === end - 1) target.addScaledVector(shove, padRollM / REACH.shoveM);
+    reachAt(track, step, 0, sharesAt(track, step).to, top, where, grip_, turn);
+    grip_.copy(target).sub(padFromGrip(track, 0, step));
+    grip_.y += fromPad;
   };
 
   /** A stack that lies on neither pile (one he was topping up with, still at the place it comes up from): its flat place. */
