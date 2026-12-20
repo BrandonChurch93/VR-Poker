@@ -1,0 +1,149 @@
+{
+ "at": "2026-12-20T21:19:49.994Z",
+ "commit": "802f114e2",
+ "input": "hand",
+ "seed": 8,
+ "stills": [
+  "/home/user/workspace/out/run14777/seat.hand.seated.jpg"
+ ],
+ "firstFramePumps": 1,
+ "profile": "Meta Quest 3",
+ "what": "the WebXR emulator (iwer), not a headset",
+ "before": {
+  "on": false,
+  "page": "first",
+  "tick": 1865
+ },
+ "click": [
+  "log: B14777 trusted #sit=true"
+ ],
+ "viewport": {
+  "width": 256,
+  "height": 144
+ },
+ "asked": {
+  "mode": "immersive-vr",
+  "requiredFeatures": [
+   "local-floor"
+  ],
+  "optionalFeatures": [
+   "hand-tracking"
+  ],
+  "given": true,
+  "visibility": "visible",
+  "blend": "opaque"
+ },
+ "state": {
+  "on": true,
+  "presenting": true,
+  "seated": 1,
+  "seat": {
+   "p": [
+    -0.049999986795389084,
+    0.3499999523162842,
+    -1.0794228795093335
+   ],
+   "q": [
+    0,
+    0.25881904061374555,
+    0,
+    0.965925827491832
+   ]
+  },
+  "head": {
+   "p": [
+    5.1619135632563484e-9,
+    1.2000000476837158,
+    0.8999999761581421
+   ],
+   "q": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  "hands": {
+   "left": "lost",
+   "right": "lost"
+  }
+ },
+ "page": "seated",
+ "headSet": {
+  "p": [
+   0.4,
+   1.55,
+   -0.3
+  ],
+  "q": [
+   0,
+   0.25881904510252074,
+   0,
+   0.9659258262890683
+  ]
+ },
+ "eyesAboveFeltM": 0.46000004768371583,
+ "eyeAboveTableM": 0.46,
+ "handsAfter40": {
+  "left": "tracked",
+  "right": "tracked"
+ },
+ "snapshots": [
+  {
+   "tick": 1905,
+   "seed": 8,
+   "on": true,
+   "presenting": true,
+   "seated": 1,
+   "hands": {
+    "left": "tracked",
+    "right": "tracked"
+   },
+   "game": {
+    "started": true,
+    "happeningsBefore": 16,
+    "waitingSince": 1864,
+    "stepNumber": 2,
+    "over": false,
+    "nextStepTick": 1894
+   },
+   "events": []
+  },
+  {
+   "tick": 2205,
+   "seed": 8,
+   "on": true,
+   "presenting": true,
+   "seated": 1,
+   "hands": {
+    "left": "tracked",
+    "right": "tracked"
+   },
+   "game": {
+    "started": true,
+    "happeningsBefore": 18,
+    "waitingSince": 1864,
+    "stepNumber": 2,
+    "over": false,
+    "nextStepTick": 1894
+   },
+   "events": []
+  }
+ ],
+ "played": {
+  "from": 1865,
+  "to": 2205,
+  "frames": 340,
+  "happenings": [],
+  "read": [],
+  "lostTicks": 0,
+  "maxWristErrorM": 0,
+  "maxHeadErrorM": 5.356133208458254e-8,
+  "kinds": {
+   "tracked": 680
+  },
+  "stopped": ""
+ },
+ "errors": [],
+ "console": []
+}
