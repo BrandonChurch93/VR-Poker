@@ -1094,7 +1094,35 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (shape.kind === "roll" || port.playerMoney(world).some(m => m.pastLine)) return true;
     if (!shape.flatHalf) return false;
     const d = ray(), v = sub(shape.p, headAt);
-    return dist(v, scale(d, dot(v, d))) < Math.min(...shape.flatHalf) / 4;
+    if (dist(v, scale(d, dot(v, d))) < Math.min(...shape.flatHalf) / 4) return true;
+    // A still pointer centred on a band can see the top of its pile
+    // slightly off centre. Keep an existing automatic return pause only:
+    // don't start or renew one, or carry a target into the next press.
+    if (s.moved === s.tick || s.stackAimUntil === undefined || s.tick >= s.stackAimUntil ||
+        s.reachReturn !== s.active || s.xrReturn || s.seatReturn ||
+        s.left.mode !== "free" || s.right.mode !== "free" ||
+        dist(graspPose(s.active, c, shape).p, shoulderNow(s.active, c)) > ARM_FULL_M) return false;
+    const targets = aimTargets(world);
+    const supported = targets.some(o => {
+      if (!o.flatHalf || !desktopStack(o) || Math.abs(shape.p[1] - shape.halfHeight - o.p[1] - o.halfHeight) > 1e-6 ||
+          Math.hypot(o.p[0] - shape.p[0], o.p[2] - shape.p[2]) >= o.radius) return false;
+      const to = sub(o.p, headAt);
+      return dist(to, scale(d, dot(to, d))) < Math.min(...o.flatHalf) / 4 &&
+        onRestingStack(world, o, headAt) && supportsStack(outlineOf(shape.p, shape.q, shape), o);
+    });
+    if (!supported || pullPointed(world) || theirsPointed(world)) return false;
+    // The live ray must enter the upper face first, not another item.
+    const inv = qConj(shape.q), local = rot(inv, sub(headAt, shape.p)), dir = rot(inv, d);
+    if (dir[1] >= -1e-9) return false;
+    const hit = (shape.halfHeight - local[1]) / dir[1];
+    if (hit <= 0 || Math.abs(local[0] + hit * dir[0]) > shape.flatHalf[0] ||
+        Math.abs(local[2] + hit * dir[2]) > shape.flatHalf[1]) return false;
+    return !targets.some(o => {
+      if (o.id === shape.id) return false;
+      const q = qConj(o.q), [x, z] = o.flatHalf ?? o.rollHalf ?? [o.radius, o.halfLength ?? o.radius];
+      const at = boxEntry(rot(q, sub(headAt, o.p)), rot(q, d), o.boxHalf ?? [x, o.halfHeight, z]);
+      return at !== null && at <= hit;
+    });
   };
   // Keep a second drag in the first press's coordinates as we sit back
   // only on a direct hit on the top of a resting pile. The current view
