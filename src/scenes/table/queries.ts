@@ -1280,7 +1280,9 @@ export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: strin
   const pushed: string[] = [];
   for (const t of things.list) {
     // The bowl of peanuts in its seat takes no push (things.ts, BOWL_SEAT): a hand reaches level into it.
-    if (!isFree(t) || t.where === "air" || inItsSeat(t)) continue;
+    // The broad horizontal box of a rocket would catch the opening palm.
+    // In the neck it can be lifted by a grip, not shoved sideways through glass.
+    if (!isFree(t) || t.where === "air" || inItsSeat(t) || t.data?.rocketBottle !== undefined) continue;
     // A refused grab still leaves an empty palm here. Do not scatter Sal's
     // piles. A dealt, dropped or returning card is not in either pile.
     if (dealersPile(t)) continue;

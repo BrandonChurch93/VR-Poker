@@ -41,6 +41,7 @@ import { forgetRowOwed, rowWaitsForGlass, stepRowsOwedUp } from "./rowwait";
 import { lostByLean, stepPours } from "./pour";
 import { stepDrinks } from "./drinks";
 import { retireLooseQuarters, stepBought } from "./bought";
+import { checkRockets, guideRockets, lowerRocket } from "./rocket-bottle";
 import { stepVinceBowl, takeVinceBowl } from "./vincebowl";
 import { sayTaken, stepBroken } from "./acts";
 import { carryMate, dieLetGo, dieMateNear, mateToLetGo, stepDice, takeMateAlong } from "./dice";
@@ -822,7 +823,10 @@ export const system: System = {
           const fromHand = !lost && !sent && more?.lastHeld === was.holds && more.letGoAt === safeTick;
           releaseQuarters(things, was.holds, side, lost ? null : sent, lost ? [0, 0, 0] : v, lost ? [0, 0, 0] : w, heads, fromHand ? safeTick : undefined);
           // The rim pair never joins: each grip takes its own eased route back, face down.
-          const went = lost || rimPair ? returnLostPlay(things, was.holds, side) : was.holds === asOneCard ? true : Boolean(sent && releaseTo(things, was.holds, sent, heads));
+          // A loss, recovery jump or direct handoff is never a deliberate insertion.
+          const inserted = fromHand && was.byGrip && hand.holds === null && !more.recoveryStep && !more.recovering &&
+            thrown.record.length > 0 && hyp3(...v) < SIM.tipSpeed && lowerRocket(world, was.holds, side, rawV, rawW);
+          const went = lost || rimPair ? returnLostPlay(things, was.holds, side) : was.holds === asOneCard || inserted || Boolean(sent && releaseTo(things, was.holds, sent, heads));
           if (!went) {
             // Read both hands' decisions now, before the table has necessarily
             // stepped the other side. Two hands opening together cannot rejoin.
@@ -908,7 +912,7 @@ export const system: System = {
     // The men's heads of this tick go to the flight as a list of three (things.ts, HeadSolid; B2950, 1).
     // A glass a man has in his hand is not on the felt for what moves there (glasshold.ts; B8358): for the solver's
     // step it is with him, and stands at its rest again after it. Nothing of it is moved, slept or woken by this.
-    const lifted = carriedGlassesIn(world, things.list, safeTick);
+    const lifted = guideRockets(things, clock.tickHz, carriedGlassesIn(world, things.list, safeTick));
     for (const g of lifted) g.where = "man";
     try {
       stepFreeThings(things, clock, safeTick, headsOf(world.men));
@@ -940,6 +944,7 @@ export const system: System = {
     // Settled debris waits for a safe gap, never holding up the next hand.
     stepBroken(world, inputs?.head, safeTick, clock, inputs?.headsetField ? undefined : inputs?.desktopFovYDegrees);
     bringBackStrays(things, safeTick, clock, "floor");
+    checkRockets(things, lifted);
     stampPotShoulder(world, safeTick + 1);
   },
 
