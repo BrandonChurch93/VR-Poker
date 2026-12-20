@@ -1,0 +1,74 @@
+{
+  "reference": "960bf8366052cdf973e4658ee5f7c4a3739ed689",
+  "files": {
+    "state.before.json": {
+      "B14782": "b056ade375f6ffd6b93c31fcbb9dd161bd73fe7f3ffbe99e224e401e1133a671",
+      "B14796": "b056ade375f6ffd6b93c31fcbb9dd161bd73fe7f3ffbe99e224e401e1133a671",
+      "byteEqual": true,
+      "differences": []
+    },
+    "state.after.json": {
+      "B14782": "4783d21b577adeef3f1374997f4bb0a79a9aa3f32348ad7e8bac8df5046b1c0e",
+      "B14796": "4783d21b577adeef3f1374997f4bb0a79a9aa3f32348ad7e8bac8df5046b1c0e",
+      "byteEqual": true,
+      "differences": []
+    },
+    "visitor.json": {
+      "B14782": "d8bfa40a5d7782bfaa55f116397437673b736dcb59e0b987c2fa04f76242d3ad",
+      "B14796": "888dd85ac8903146cbe2d3c252ea97827e24669f7132492aa317508e6b51c15d",
+      "byteEqual": false,
+      "differences": [
+        {
+          "path": "$.when",
+          "B14782": "Dec 20, 2026, 2:24 PM MT",
+          "B14796": "Dec 20, 2026, 2:39 PM MT"
+        },
+        {
+          "path": "$.commit",
+          "B14782": "e3d4a7570",
+          "B14796": "94cf32873"
+        },
+        {
+          "path": "$.asked",
+          "B14782": "http://127.0.0.1:33875/?w=800&h=450&seed=1987",
+          "B14796": "http://127.0.0.1:36415/?w=800&h=450&seed=1987"
+        },
+        {
+          "path": "$.firstViewSeconds",
+          "B14782": 8.7,
+          "B14796": 8.9
+        },
+        {
+          "path": "$.seatedSeconds",
+          "B14782": 17.5,
+          "B14796": 18.3
+        },
+        {
+          "path": "$.again.sat.ticks",
+          "B14782": 6,
+          "B14796": 8
+        },
+        {
+          "path": "$.again.reloaded.firstLine.lineId",
+          "B14782": "E1.02",
+          "B14796": "E1.01"
+        },
+        {
+          "path": "$.again.reloaded.firstLine.speaker",
+          "B14782": "Sal",
+          "B14796": "Donnie"
+        },
+        {
+          "path": "$.again.reloaded.firstLine.tick",
+          "B14782": 252,
+          "B14796": 1
+        },
+        {
+          "path": "$.again.reloaded.ticks",
+          "B14782": 240,
+          "B14796": 1
+        }
+      ]
+    }
+  }
+}
