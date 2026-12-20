@@ -92,6 +92,9 @@ try {
   await page.bringToFront();
   await page.goto(server.address+"?seed=1987");
   await page.waitForFunction(()=>window.vrPoker?.ready); await page.evaluate(()=>window.vrPoker.ready);
+  // Playwright enabled forced focus again on navigation. Turn it OFF
+  // while this game is the foreground page, before any gameplay input.
+  await game.send("Emulation.setFocusEmulationEnabled",{enabled:false});
   await page.click("#sit"); await page.waitForFunction(()=>window.vrPoker.seated());
   await page.evaluate(()=>{window.vrPoker.step(0)});
   for(const p of [page,away]) await p.evaluate(()=>{
