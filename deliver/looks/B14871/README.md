@@ -16,11 +16,14 @@ The top-level tests/shop.*.test.ts inventory is 203 paths. Of these, 191 are in 
 |---|---|---:|---:|---:|
 | A | Priority checks | 5/5 | 142/142 | 253.52 s |
 | B | a–d | 45/46 | 616/618, one expected failure, one unexpected failure | 704.51 s |
+| C | e–l | 44/44 | 442/442 | 490.49 s |
 
 Group A: comeback 4, items 8, joined-comeback 73, reaction-matrix boundaries 5 and others 52. No failures or skips. The joined suite uses scripted purchase and item actions, checks protected pieces and balances after the hand, and requires the next deal. A green result does not establish mouse targeting for those scripted uses.
 
-## First unexpected failure
+## First unexpected failure in Vitest, known from earlier runs
 
 Group B, shop.broken-cap.test.ts:152 calling order at line 85, seed 7 (B12335). The first lighter order reached TABLE'S FULL; no lighter or order remained and only the eight beers had been charged. All eight broken bottles then went away, and no extra payment was recorded through line 151. Three ticks after a fresh scripted shop.buy:lighter the plate read BUY, not ORDERED. This is an assertion at 25.71 s, not a timeout. The later delivery, zero balance and glass assertions were not reached.
 
 The other two cases in this file passed, including seed 1987's queued lighter. The plate implementation (src/shop/plate.ts, plateFromWorld) returns BUY if no visible order or serve and no refusal badge are present. The output does not report wallet, pending poker decision or refusal reason at the fresh press. It cannot distinguish a game regression from a stale autoplay assumption. No retry. The separate expected failure is the existing shop.drawnhead-asks.test.ts B4501/B4556 case.
+
+Historical comparison only: [the main journal](https://github.com/BrandonChurch93/VR-Poker/blob/27af80417d6c9bef9e6599cce8eebe082e8df9ec/kit/PROGRESS.md) records B14332 (48f8bc7731a5) and B14559 (57ebd8933ef2). In that seed-7 route the unpaid lighter expired with $30 at 13087, the wallet emptied at 16264, shards were cleared at 17600 and the retry was refused at 17602. This matches the failing scenario, not evidence of a newly introduced regression. Those historical ticks and balances are not measurements from B.log.
