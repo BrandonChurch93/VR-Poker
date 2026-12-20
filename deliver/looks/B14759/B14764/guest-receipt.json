@@ -1,0 +1,51 @@
+{
+  "commit": "b6690b03daf5dd725210b168870a3bc27e5b5b9b",
+  "tree": "79bff5dd35bc919de52df65373e73cc6821c962e",
+  "bundleSha256": "ac00f0e8d39d6bc76bac14a666e881306c11daae98695c58c86a8663035ec56f",
+  "manifestSha256": "ad4f8dfc1332649eb0c1476a9fa8b85c081bb60b0f9bc139af9bfea777467ce8",
+  "lengthsSha256": "35cde1258f7482c637f73c49d0d62678485f627295edbef45985a060f8f04118",
+  "hostcheckSha256": "afcd911027694f7b7489cd877da2039a1335d5bedbbc39ec4849d4a6f58d9d5c",
+  "visitorSha256": "74ab9a3e126c6b5d0b4ef66ff0080828ccb2c165954fdc825923898fad0f2c29",
+  "referenceTree": "4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798",
+  "referenceCopy": {
+    "verified": 15,
+    "configured": 14
+  },
+  "scope": "Local npm run build:play. Strict hostcheck --skip-build on this exact package. Normal desktop guest visit, no developer moves; not a headset, deployment or live URL test.",
+  "command": "node tools/visitor.mjs --address <local-play>/?w=800&h=450 --seed 1987 --again --storage-refused --every 0 --out out/work/B14764/guest",
+  "missing": [],
+  "states": [
+    {
+      "file": "state.before.json",
+      "sha256": "afb9470c78a2f8bb5bdf997a9227c8a68971c7091ac2ba844f4243f04f7f3679",
+      "gzipSha256": "dba88ac960b90d5141a41192cd1324d260e1cb45f6ba9ce51bfb5778dda2de09",
+      "tick": 8,
+      "hand": 0,
+      "stage": "none",
+      "pot": 0,
+      "seats": {
+        "Donnie": 200,
+        "You": 200,
+        "Vince": 200,
+        "Sal": 200
+      }
+    },
+    {
+      "file": "state.after.json",
+      "sha256": "cf73c437ac59dbfeec06321338dd64eefb6d0e3d947cd60e38ad7f5e753a5d2f",
+      "gzipSha256": "f13ed81f6d7a8d0eef03e5e73885b1dafe7aa216d222eadb280fb657bae93c76",
+      "tick": 9578,
+      "hand": 2,
+      "stage": "ante",
+      "pot": 0,
+      "seats": {
+        "Donnie": 170,
+        "You": 170,
+        "Vince": 290,
+        "Sal": 170
+      }
+    }
+  ],
+  "images": [],
+  "tickBasis": "Nearby state sample, not frame-locked. The game advances in stepped ticks after seating."
+}
