@@ -9,6 +9,18 @@ import { kindOf, yawOf, qLying } from "../../src/scenes/table/kinds";
 import { deepInCard, gapToCard } from "../../src/scenes/table/things";
 import { TABLE, type Flat } from "../../src/scenes/table/layout";
 import type { Thing } from "../../src/core/world";
+import { tablePort } from "../../src/hands/table-port";
+
+// The LIFE check asks directly before mouse-up. Record the separate live
+// request through the hand port as well, including submillimetre differences.
+const port = tablePort as Required<Pick<typeof tablePort, "freePlace">>;
+const handQuery = port.freePlace;
+vi.spyOn(port, "freePlace").mockImplementation((world, id, at) => {
+  const answer = handQuery(world, id, at);
+  if (id === "beer_bottle.0" || id === "bottle_opener")
+    console.log("MOUSE", JSON.stringify({ tick:world.tick, id, at, answer }));
+  return answer;
+});
 
 const real = queries.freePlaceNear;
 const seen = new Set<string>();
@@ -40,7 +52,7 @@ function inspect(list: Thing[], id: string, at: readonly number[], answer: Flat,
   function measure(x: number, z: number, details = false) {
     laid.p[0] = x;
     laid.p[2] = z;
-    let edge = TABLE.feltRadius;
+    let edge: number = TABLE.feltRadius;
     for (let i=0; i<vertices.length; ++i) {
       const p = points[i];
       p[0] = x + vertices[i][0];
