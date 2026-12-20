@@ -1,0 +1,30 @@
+VR Poker | B14726 desktop | seed 96 night.first | 20 Dec 2026 MT
+Played clean ad70e6fa87343f1944f051416168ad0d4702edc1, tree c53ce49f5f76424e0fdb2070ee0959c68bccfd77.
+The branch parent is the published hands change, not the tested integration.
+Desktop 1280x720, Sit down; whole frames reduced to 640x360 JPEG.
+Event ticks are steps. State ticks (including pictures) are the next step to run.
+Balances are You / pot in dollars.
+
+3768 ante 200/30. Mouse 389,588; left down 3793; grip stack.You.14 at 3814.
+3903 move 312,572; 3938 wheel -540; 3973 move 78,686; 3978 release.
+3985 exit, 3989 rail, 4016 floor, 4024 Vince, 4136 return flight.
+4143 A while airborne: no input move or charge through 4165 felt. 200/30.
+4166 fresh A: one ante, same ten to pot. 190/40. Settled in pot 4199.
+5453 B 180/50; 5979 B 160/120; 6294 D 160/130; 7179 B 140/150;
+7849 B 100/290; 8225 S 100/310; 8823 Sal wins. 9918 payout 100/0.
+10038 hand ends; 10158 hand 2; 10301 You ante prompt 100/30.
+No page or driver errors. Zero observed wallet/pot discrepancies or duplicate focused IDs from ante prompt to next ante.
+
+State tick | file | bytes | SHA-256
+3983 flick.jpg 61730 1a38ae969e8faa17b044176811d811cb7e740a5d77b4a40ed1fbd1d00acfde2d
+4143 returning.jpg 63556 2ca7508ab5182a66cf89ef5bbb0fbec4b6f9f5374433030b114b1431cca93582
+9919 payout.jpg 63577 c89c7227d0886852844dd3f66853b495f9c1c9655e79c41fba6e5e9aa192f4f7
+
+Raw desktop observations (subset)
+{"tick":4143,"hand":1,"stage":"ante","prompt":["You","ante"],"bank":200,"pot":30,"call":0,"watch":false,"mismatches":0,"reads":0,"dupes":0,"hands":[null,null],"cash":["air",null,"pile",true,false,-0.426,0.916,0.122],"spot":[372,450],"stacks":[["stack.You.14",[372,450]],["stack.You.12",[391,591]],["stack.You.13",[416,623]],["stack.You.10",[391,596]],["stack.You.11",[416,628]],["stack.You.8",[393,600]]],"trace":[]}
+{"tick":4146,"hand":1,"stage":"ante","prompt":["You","ante"],"bank":200,"pot":30,"call":0,"watch":false,"mismatches":0,"reads":0,"dupes":0,"hands":[null,null],"cash":["air",null,"pile",true,false,-0.395,0.863,0.174],"spot":[378,496],"stacks":[["stack.You.14",[378,496]],["stack.You.12",[391,591]],["stack.You.13",[416,623]],["stack.You.10",[391,596]],["stack.You.11",[416,628]],["stack.You.8",[393,600]]],"trace":[]}
+{"tick":4147,"hand":1,"stage":"ante","prompt":["You","ante"],"bank":200,"pot":30,"call":0,"watch":false,"mismatches":0,"reads":0,"dupes":0,"hands":[null,null],"cash":["air",null,"pile",true,false,-0.384,0.84,0.191],"spot":[380,515],"stacks":[["stack.You.14",[380,515]],["stack.You.12",[391,591]],["stack.You.13",[416,623]],["stack.You.10",[391,596]],["stack.You.11",[416,628]],["stack.You.8",[393,600]]],"trace":[]}
+{"tick":4166,"hand":1,"stage":"ante","prompt":["You","ante"],"bank":200,"pot":30,"call":0,"watch":false,"mismatches":0,"reads":0,"dupes":0,"hands":[null,null],"cash":["table",null,"pile",false,true,-0.328,0.785,0.286],"spot":[391,588],"stacks":[["stack.You.14",[391,588]],["stack.You.12",[391,591]],["stack.You.13",[416,623]],["stack.You.10",[391,596]],["stack.You.11",[416,628]],["stack.You.8",[393,600]]],"trace":[[4165,"cash",["table",null,"pile",false,true,-0.328,0.785,0.286]],[4165,"landed","felt"]]}
+{"tick":4169,"hand":1,"stage":"ante","prompt":["Sal","shuffle"],"bank":190,"pot":40,"call":0,"watch":false,"mismatches":0,"reads":0,"dupes":0,"hands":[null,null],"cash":["air",null,"pot",true,false,-0.305,0.803,0.266],"spot":[414,567],"stacks":[["stack.You.12",[391,591]],["stack.You.13",[416,623]],["stack.You.10",[391,596]],["stack.You.11",[416,628]],["stack.You.8",[393,600]],["stack.You.9",[418,631]]],"trace":[[4166,"cash",["air",null,"pot",true,false,-0.328,0.785,0.286]],[4166,"ante_paid","You",null,1,10,null],[4166,"input",{"do":"push_stacks","stacks":1}]]}
+{"tick":9919,"hand":1,"stage":"pot","prompt":["Sal","end_hand"],"bank":100,"pot":0,"call":0,"win":["Sal"],"watch":false,"mismatches":0,"reads":0,"dupes":0,"hands":[null,null],"cash":["table",null,"pile",true,false,0.058,0.749,-0.058],"spot":[669,499],"stacks":[["stack.You.5",[416,641]],["stack.You.2",[395,612]],["stack.You.3",[417,646]],["stack.You.0",[392,617]],["stack.You.1",[419,650]]],"trace":[[9918,"cash",["table",null,"pile",true,false,0.058,0.749,-0.058]],[9918,{"kind":"pot_pushed","to":["Sal"],"tick":9918,"hand":1}]]}
+{"tick":10301,"hand":2,"stage":"ante","prompt":["You","ante"],"bank":100,"pot":30,"call":0,"watch":false,"mismatches":0,"reads":0,"dupes":0,"hands":[null,null],"cash":["table",null,"pile",false,true,-0.331,0.809,-0.446],"spot":[518,415],"stacks":[["stack.You.5",[416,641]],["stack.You.2",[395,612]],["stack.You.3",[417,646]],["stack.You.0",[392,617]],["stack.You.1",[419,650]]],"trace":[[10001,"cash",["air",null,"pile",true,false,0.037,0.773,-0.079]],[10033,"cash",["table",null,"pile",false,true,-0.331,0.809,-0.446]],[10033,"landed","rail"],[10038,"hand_ended",null,null,null,null,null],[10158,"hand_started",null,null,null,null,null],[10240,"ante_paid","Donnie",null,1,10,null],[10270,"ante_paid","Vince",null,1,10,null],[10300,"ante_paid","Sal",null,1,10,null]]}
