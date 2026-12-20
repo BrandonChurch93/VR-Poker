@@ -1125,8 +1125,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const inv = qConj(shape.q), local = rot(inv, sub(headAt, shape.p)), dir = rot(inv, d);
     if (dir[1] >= -1e-9) return false;
     const hit = (shape.halfHeight - local[1]) / dir[1];
-    if (hit <= 0 || Math.abs(local[0] + hit * dir[0]) > shape.flatHalf[0] ||
-        Math.abs(local[2] + hit * dir[2]) > shape.flatHalf[1]) return false;
+    const along = Math.abs(local[0] + hit * dir[0]);
+    if (hit <= 0 || along > shape.flatHalf[0] || Math.abs(local[2] + hit * dir[2]) > shape.flatHalf[1]) return false;
+    // B14317: only a protruding printed end can override a direct keys
+    // pick. A diagonal hit near the long edge is not necessarily an end.
+    if (behind?.kind === "keys" && along <= shape.radius) return false;
     if (behind && dot(sub(behind.p, headAt), d) - behind.radius <= hit) return false;
     return !targets.some(o => {
       if (o.id === shape.id) return false;
