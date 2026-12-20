@@ -1135,7 +1135,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         // A glass or a bottle the hand poured out at a man: the table's own row "spill".
         for (const { man, act, order } of poursHeard(world, workMemory, engine.config)) {
           note("pour", "hand" in act ? act.hand : act.use);
-          if ("hand" in act) engine.handOnMan(act.hand);
+          if ("hand" in act) engine.handOnMan(act.hand, world, order);
           else if (usableNow(engine, act.use.item)) {
             // Unlike a scripted use, a spill has a known source. Stock or stale bottles still wet the
             // man, but never let Vince take a different purchase in place of the one that poured.
