@@ -3,7 +3,7 @@
 // struggles with the cap", "The cap pops"). The rows are tests/table.beer.test.ts. What is here:
 //   TAKEN FROM THE CASE: on the tick an empty hand of the player's closes (a pinch or a fist, by the hands' own
 //     numbers) with its grip point in the open top of the beer case where it stands, one thing of kind
-//     "beer_bottle" is made at the grip point, full, its cap on (`data.sealed` true, `data.from` the case). The
+//     "beer_bottle" is made in the opening, full, its cap on (`data.sealed` true, `data.from` the case). The
 //     case holds BEER.inCase a night (`world.things.made["beer.made"]` counts them); empty, it gives none. The
 //     hand's hold of it says the row (acts.ts, sayTaken: cue "beer.take", once a bottle). A bought beer is
 //     served with its cap off (bought.ts): it says no beer.take, no struggle and no pop, and pours as it did.
@@ -17,11 +17,13 @@
 // The rows are `what: "activity"` with `on` "You" and `at` the cap's place. Each cue is a plain string on a line
 // that holds the word cue.
 import type { ClockNumbers } from "../../core/tick";
-import { HAND_SIDES, type HandState, type Thing, type ThingsSlice, type Vec3, type World } from "../../core/world";
+import { HAND_SIDES, type HandSide, type HandState, type Thing, type ThingsSlice, type Vec3, type World } from "../../core/world";
+import { gripFor, wrapAxis } from "../../hands/grips";
+import { qConj, toLocal, toRoom } from "../../hands/math";
 import { handsTuning } from "../../hands/tuning";
 import { hyp2, hyp3 } from "./hyp";
-import { kindOf, qTurn } from "./kinds";
-import { gripPointOf } from "./queries";
+import { kindOf, plainRadius, qTurn } from "./kinds";
+import { HAND, gripPointOf } from "./queries";
 import { halfOf, letFly, makeThing, tipped, wake } from "./things";
 
 export const BEER = {
@@ -72,6 +74,29 @@ export const beerCaseAt = (things: Readonly<ThingsSlice>, at: Readonly<Vec3>): T
   return null;
 };
 
+// An upright side grip closes on a bottle from the fingers' end. The generic
+// grip point cuts through the fingers, and the final seat is in the open
+// thumb's path. Start one bottle diameter forward of the grip point, at the
+// wrap's palm clearance. Keep the case height and the normal closing blend.
+const caseEntry = (side: HandSide, hand: HandState, crate: Thing, at: Vec3): Vec3 => {
+  const wrist = hand.wrist;
+  if (wrapAxis(side, qConj(wrist.q)).angle !== 0) return at;
+  const bottle = kindOf("beer_bottle");
+  const radius = plainRadius(bottle);
+  const seat = gripFor(side, {
+    id: "", kind: "beer_bottle", p: at, q: [0, 0, 0, 1],
+    radius, halfHeight: bottle.size[1] / 2, flat: false, where: "air",
+  }).thingInHand;
+  if (qTurn(wrist.q, qTurn(seat.q, [0, 1, 0]))[1] <= 0) return at;
+  const entry = toRoom(wrist, [0, seat.p[1], HAND.gripOffset[2] - 2 * radius]);
+  entry[1] = at[1];
+  // An off-centre close must not create a bottle through the case wall.
+  const local = toLocal(crate, entry);
+  const size = kindOf("beer_case").size;
+  return Math.abs(local[0]) + radius <= size[0] / 2 - BEER.wallM &&
+    Math.abs(local[2]) + radius <= size[2] / 2 - BEER.wallM ? entry : at;
+};
+
 /** The middle of the bottle's top, room space. */
 export const capPointOf = (b: Readonly<Thing>): Vec3 => {
   const up = qTurn(b.q, [0, 1, 0]);
@@ -104,7 +129,7 @@ export const stepBeers = (world: World, tick: number, clock: ClockNumbers): void
     const crate = beerCaseAt(things, at);
     if (!crate) continue;
     things.made["beer.made"] = (things.made["beer.made"] ?? 0) + 1;
-    const t = makeThing(things, "beer_bottle", at, { owner: "You", where: "air", data: { from: crate.id, madeAt: tick, sealed: true, fill: 1 } });
+    const t = makeThing(things, "beer_bottle", caseEntry(side, hand, crate, at), { owner: "You", where: "air", data: { from: crate.id, madeAt: tick, sealed: true, fill: 1 } });
     wake(t);
   }
   const struggleTicks = Math.round(BEER.struggleSeconds * clock.tickHz);

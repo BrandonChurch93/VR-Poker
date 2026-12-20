@@ -3,7 +3,8 @@
 // knock on the felt, a push over the felt, and putting a thing back. Nothing here keeps anything of its own:
 // every answer is read from the list it is given.
 import type { ClockNumbers } from "../../core/tick";
-import type { HandSide, HandState, Pose, Quat, Thing, ThingHappening, ThingsSlice, Vec3 } from "../../core/world";
+import type { HandSide, HandState, Inputs, Pose, Quat, Thing, ThingHappening, ThingsSlice, Vec3, World } from "../../core/world";
+import { cashClaimed, possibleCollector, restoreUnseen } from "./hidden-cash";
 import type { ManName, SeatName } from "../../game/events";
 import { config } from "../../core/config";
 import type { FanAim } from "./fanhold";
@@ -1444,7 +1445,8 @@ function clearStackExit(t: Thing): void {
 /** A settled guide beyond the player's reach is as lost as one on the floor.
  * Deliberately not a distance rule for other things on the felt: cards, money
  * and keys can all be valid plays, and seats across the table own pieces too. */
-export const bringBackStrays = (things: ThingsSlice, tick: number, clock: ClockNumbers, sweep: "felt" | "floor" | "both" = "both"): string[] => {
+export const bringBackStrays = (things: ThingsSlice, tick: number, clock: ClockNumbers, sweep: "felt" | "floor" | "both" = "both",
+  world?: World, inputs?: Inputs): string[] => {
   const back: string[] = [];
   for (const t of things.list) {
     if (!t) continue;
@@ -1468,7 +1470,21 @@ export const bringBackStrays = (things: ThingsSlice, tick: number, clock: ClockN
     } else if (sweep === "floor" || t.where !== "table" || (t.kind !== "house_card" && t.kind !== "ranking_card")
       || t.owner !== "You" || !t.asleep || insideReach([t.p[0], t.p[2]])) continue;
     if (!t.asleep || !isFree(t) || !alwaysComesBack(t)) continue;
-    if (comeBack(things, t, tick, clock)) back.push(t.id);
+    let by: ManName | undefined;
+    if (world && t.where === "floor" && t.kind === "stack" && t.owner === "You" && moneySpotOf(t) === "pile") {
+      if (!inputs || cashNotForAHand(things, t) || cashClaimed(world, inputs, t, tick)) continue;
+      const collector = possibleCollector(t.p);
+      if (!collector) {
+        const home = homeOf(things, t);
+        if (home && restoreUnseen(world, inputs, t, home)) {
+          clearStackExit(t);
+          back.push(t.id);
+        }
+        continue;
+      }
+      by = collector;
+    }
+    if (comeBack(things, t, tick, clock, by)) back.push(t.id);
   }
   return back;
 };

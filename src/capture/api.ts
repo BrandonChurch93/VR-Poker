@@ -38,7 +38,7 @@ import { builtState as builtVinceState } from "../scenes/vince/built";
 import { builtDonnieState } from "../scenes/donnie/built";
 import { menDrawn } from "../scenes/sal/puppet/limit";
 import { gradeNumbers } from "../world";
-import { eyesFovDegrees, gameViews, type ViewNumbers } from "./views";
+import { desktopEyesInput, eyesFovDegrees, gameViews, horizontalFovDegrees, type ViewNumbers } from "./views";
 import { allPresetNames, defaultGamePreset, defaultPreset, gamePresets, isGamePreset, presets } from "./presets";
 import { parseTake, sha256Hex, takeText, type HandMove, type Take, type TakeInputs, type Vec3 } from "./take";
 import { nightKeeper, readyForLobby, startsAgain } from "./remember";
@@ -50,7 +50,7 @@ const cameraSeatView = (camera: THREE.PerspectiveCamera): SeatView => {
   camera.updateMatrixWorld(true);
   const q = camera.quaternion;
   const fovYDegrees = camera.fov;
-  const fovXDegrees = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(fovYDegrees) / 2) * camera.aspect));
+  const fovXDegrees = horizontalFovDegrees(fovYDegrees, camera.aspect);
   return {
     eye: [camera.position.x, camera.position.y, camera.position.z],
     q: [q.x, q.y, q.z, q.w],
@@ -291,18 +291,15 @@ export const createStage = (o: StageOptions) => {
       // During the live fade the hands hold their last pose. The headset's
       // view follows the head, but a new press cannot play into another night.
       if (world.game.over && !stepped && night?.engine.lastInputs) {
-        const { desktopFovYDegrees: _oldField, ...last } = night.engine.lastInputs;
+        const last = desktopEyesInput(night.engine.lastInputs, tick, width, height, false);
         return { ...last, tick, head: headset?.latest()?.head ?? last.head, presses: [] };
       }
       noteSeatAgain(world);
-      let from = headset && headsetHands && headset.latest() ? headsetHands.at(tick, world) : mouse ? mouse.at(tick, world) : stillInputs(tick, config);
-      // A headset without a current frame can fall back to the mouse. Do not mistake
-      // its projection for an eye, a named/free camera, or a resized picture.
-      if (from.desktopFovYDegrees !== undefined &&
-          (headset || free || view !== "eyes" || from.desktopFovYDegrees !== eyesFovDegrees(config, width / height))) {
-        const { desktopFovYDegrees: _mouseField, ...rest } = from;
-        from = rest;
-      }
+      const sample = headset && headsetHands && headset.latest() ? headsetHands.at(tick, world) : mouse ? mouse.at(tick, world) : stillInputs(tick, config);
+      // A headset without a current frame can fall back to the mouse. Only the
+      // desktop eyes draw with the centred projection of drawGame's g.aim(null).
+      const from = desktopEyesInput(sample, tick, width, height,
+        !!mouse && !headset && !free && view === "eyes" && !take && !worldTake && !world.game.over);
       return pressed.length ? { ...from, presses: [...from.presses, ...pressed.splice(0)] } : from;
     },
     // The headset's own sample of the tick after a session ended. The page's queued presses and the mouse

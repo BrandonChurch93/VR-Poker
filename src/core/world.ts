@@ -96,6 +96,8 @@ export interface Inputs {
   headsetField?: HeadsetField;
   /** Centred vertical angle of the desktop eyes camera, only when known for this tick. */
   desktopFovYDegrees?: number;
+  /** Centred horizontal angle of those same desktop eyes at this tick's drawn aspect; never inferred from XR. */
+  desktopFovXDegrees?: number;
   hands: Record<HandSide, HandInput>;
   /**
    * Presses that are not a pose: the watch's two buttons and the house card's rows, by name

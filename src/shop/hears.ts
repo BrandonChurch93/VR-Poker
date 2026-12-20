@@ -16,12 +16,13 @@ import donnieHead from "../scenes/donnie/built/head.json";
 import { carriedGlassOf, GLASS_ID, mayCarryOn } from "../scenes/table/glasshold";
 import { kindOf } from "../scenes/table/kinds";
 import { eyesOf } from "../scenes/table/layout";
+import { throwOf } from "../scenes/table/queries";
 import { keysPressed, newKeysOn, type KeysOn } from "./boomkeys";
 import { deckPlaying, deliveredDeck, previewDeck } from "./decks";
 import { isManName, secondsToTicks } from "./catalog";
 import { hairAt, salsPartAt, toAnotherPart } from "./clipzone";
 import type { ClippersZone, HandOnManAction, ItemUseAction } from "./items";
-import type { LooseShopItem } from "./buying";
+import { orderUidOfThing, type LooseShopItem } from "./buying";
 import { lensOf, manInLens } from "./printpicture";
 import { HELD_AT_AXIS, insideASolid } from "../scenes/table/things";
 import { rocketBottle } from "../scenes/table/rocket-bottle";
@@ -111,6 +112,101 @@ const releasedAt = (world: Readonly<World>, id: string, flights?: ReadonlyMap<st
   }));
 };
 
+// Unlike cards and dice, these have no table flight stamp. sayTaken
+// stamps darts only; witness the actual hand's pickup tick for each. Consume
+// the grip at launch, before a later release can replace that hand's lastHeld.
+// The night clears this map on reset; trackCrackerFlights ages out misses.
+const paidProjectile = (t: Thing) => t.kind === "peanut"
+  ? typeof t.data?.from === "string" && orderUidOfThing(t.data.from) !== null
+  : (t.kind === "dart" || t.kind === "ball") && !!boughtUidOf(t);
+const flightKey = (t: Thing) => t.kind === "peanut"
+  ? JSON.stringify([t.kind, t.id, t.data.from, t.data.madeAt])
+  : JSON.stringify([t.kind, t.id, boughtUidOf(t), t.data.takenTick]);
+
+// The bowl carries the order; the table gives each withdrawal its own
+// identity. A later throw of the same nut needs a fresh player grip, even
+// when it has no owner after Donnie returned it.
+const fromPaidBowl = (world: Readonly<World>, t: Thing, grabbedAt: number) => {
+  const { from, madeAt } = t.data;
+  if (typeof madeAt !== "number" || !Number.isSafeInteger(madeAt) || madeAt < 0 || madeAt > grabbedAt) return false;
+  const bowl = world.things.list.find(b => b.id === from);
+  return bowl?.kind === "peanut_bowl" && boughtUidOf(bowl) === from &&
+    world.shop.bought.some(b => b.uid === from && b.item === "peanuts" && b.tick <= madeAt);
+};
+
+// The table has already stepped gravity and collisions. Read its release
+// samples, not the speed of a later bounce. Don't add a minimum throw
+// speed: a soft launch isn't a stationary drop. Direct release() reads
+// have no hand history and still carry the piece's launch velocity.
+const thrownFrom = (world: Readonly<World>, side: HandSide, t: Thing) => {
+  const moved = world.things.handWas[side].moved;
+  if (moved?.length) return len(throwOf(moved.slice(0, -1), moved[moved.length - 1]).v) > 0;
+  // A rejected tracking jump also clears the table's motion history.
+  return throwOf(undefined, world.hands.more[side].v).record.length > 0 && len(t.v) > 0;
+};
+
+const recordPaidFlights = (world: Readonly<World>, tick: number, flights: Map<string, number>): void => {
+  for (const t of world.things.list) {
+    if (!paidProjectile(t)) continue;
+    const key = flightKey(t);
+    if (t.owner !== "You" && !(t.kind === "peanut" && t.owner === null)) {
+      flights.delete(key);
+      continue;
+    }
+    // A rubber ball may bank off the felt or floor before it reaches a man.
+    const bouncing = t.kind === "ball" && (t.where === "table" || t.where === "floor") && !t.data.rest;
+    const free = (t.where === "air" || bouncing) && !t.asleep && !t.data.path && t.heldBy === null &&
+      !SIDES.some(s => world.hands[s].holds === t.id);
+    if (!free) flights.delete(key);
+    for (const side of SIDES) {
+      const hand = world.hands[side], more = world.hands.more[side];
+      if (!hand.tracked || more.recovering || more.recoveryStep ||
+          !Number.isSafeInteger(more.grabbedAt) || more.grabbedAt < 0 || more.grabbedAt > tick ||
+          (t.kind === "dart" && more.grabbedAt !== t.data.takenTick)) continue;
+      const grip = `${key}:${side}:${more.grabbedAt}`;
+      if (hand.holds === t.id && t.where === "hand" && t.heldBy === side) {
+        if (t.kind === "peanut" && !fromPaidBowl(world, t, more.grabbedAt)) continue;
+        flights.set(grip, tick);
+      } else if (free && hand.holds === null && more.lastHeld === t.id && more.letGoAt === tick &&
+          more.sentTo?.tick !== tick) {
+        if (flights.get(grip) !== tick - 1) continue;
+        flights.delete(grip);
+        if (!thrownFrom(world, side, t)) continue;
+        flights.set(key, tick);
+      }
+    }
+  }
+};
+
+// dieLetGo removes data.with, but stamps both members of the grip. Capture
+// that evidence on release, not on impact: the other die may already be at
+// rest, and the same hand may have let go of something else by then.
+const flyingDie = (die: Thing, at: number): boolean =>
+  die.kind === "die" && die.data.throwTick === at && die.data.thrown === true &&
+  die.data.restTick === undefined && !die.data.path && !die.asleep && die.heldBy === null &&
+  (die.where === "air" || die.where === "table" || die.where === "floor");
+
+// The night already owns one hearing set. A launch receipt is valid only
+// for this member's current throwTick (takeMateAlong clears it on regrip).
+const dieReceipt = (die: Thing, side: HandSide, at: number) =>
+  JSON.stringify(["die", side, at, die.data.pair, die.id]);
+
+const recordDice = (world: Readonly<World>, tick: number, heard: Set<string>): void => {
+  for (const side of SIDES) {
+    const more = world.hands?.more?.[side];
+    if (more?.letGoAt !== tick || !more.lastHeld || !world.hands[side].tracked) continue;
+    const first = world.things.list.find(t => t.id === more.lastHeld);
+    if (!first || !flyingDie(first, tick)) continue;
+    heard.add(dieReceipt(first, side, tick));
+    const pair = first.data.pair;
+    if (typeof pair !== "string" || !pair) continue;
+    const mate = world.things.list.find(t => t !== first && t.data.pair === pair && flyingDie(t, tick));
+    // Even dice of the same pair can leave two different hands together.
+    if (!mate || SIDES.some(s => world.hands.more[s].lastHeld === mate.id && world.hands.more[s].letGoAt === tick)) continue;
+    heard.add(dieReceipt(mate, side, tick));
+  }
+};
+
 /**
  * The throws of this tick: every row of world.things.happened that says a thing hit a man, where the thing is
  * one a hand of the player let go no longer than FLIGHT_SECONDS ago. A thing a man threw, a card Sal
@@ -119,18 +215,48 @@ const releasedAt = (world: Readonly<World>, id: string, flights?: ReadonlyMap<st
  * checked the release. Keep the physical card for the act but count the grip once, even across ticks.
  */
 export const throwsHeard = (world: Readonly<World>, tick: number, tickHz: number, heard: Set<string>, flights?: Map<string, number>): HeardThrow[] => {
+  recordDice(world, tick, heard);
+  if (flights) recordPaidFlights(world, tick, flights);
   const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
   const out: HeardThrow[] = [];
   for (const row of rows) {
-    if (!row || row.what !== "hit" || !isManName(row.on)) continue;
+    if (!row || (row.what !== "hit" && row.what !== "landed")) continue;
     const thing = world.things.list.find((t) => t.id === row.id);
+    // First contact for a dart or nut, first man for a ball. None can fall
+    // back to a stale lastHeld after a miss, a catch or a second bounce.
+    let paidAt: number | undefined;
+    if (flights && thing && paidProjectile(thing)) {
+      if (thing.kind === "ball" && (row.what !== "hit" || !isManName(row.on))) continue;
+      const key = flightKey(thing);
+      paidAt = flights.get(key);
+      flights.delete(key);
+      if (paidAt === undefined) continue;
+    }
+    if (row.what !== "hit" || !isManName(row.on)) continue;
     // Each member can hit independently. Count one answer per man for a handful,
     // keeping the actual striking id below. A cancelled flight (-1) stays cancelled.
     const coin = thing?.kind === "quarter" ? thing.data : undefined;
     const singles = thing?.kind === "firecracker" && thing.data?.made === row.id ? flights : undefined;
-    const letGoAt = typeof coin?.quarterAt === "number" ? coin.quarterAt : row.cardThrow?.tick ?? releasedAt(world, row.id, singles);
+    let letGoAt = typeof coin?.quarterAt === "number" ? coin.quarterAt : paidAt ?? row.cardThrow?.tick ?? releasedAt(world, row.id, singles);
+    let dieSide: HandSide | undefined;
+    if (thing?.kind === "die") {
+      const at = thing.data.throwTick;
+      if (typeof at === "number" && flyingDie(thing, at)) {
+        dieSide = SIDES.find(side => heard.has(dieReceipt(thing, side, at)));
+        if (!dieSide) continue;
+        letGoAt = at;
+      } else {
+        // Standalone, unmarked direct-hit reads predate the table's flight
+        // stamps. Never infer a mate this way or accept a cancelled flight.
+        if (flights || at !== undefined || thing.data.restTick !== undefined || thing.data.thrown !== undefined ||
+            thing.heldBy !== null || thing.where !== "table" || !thing.asleep ||
+            !SIDES.some(s => world.hands[s].tracked && world.hands.more[s].lastHeld === thing.id &&
+              world.hands.more[s].letGoAt === letGoAt)) continue;
+      }
+    }
     if (!Number.isInteger(letGoAt) || letGoAt < 0 || letGoAt > tick || tick - letGoAt > FLIGHT_SECONDS * tickHz) continue;
-    const key = typeof coin?.quarterThrow === "string" ? `${coin.quarterThrow}@${letGoAt}:${row.on}` : `${row.cardThrow?.held ?? row.id}@${letGoAt}`;
+    const key = dieSide ? `dice:${dieSide}@${letGoAt}:${row.on}` :
+      typeof coin?.quarterThrow === "string" ? `${coin.quarterThrow}@${letGoAt}:${row.on}` : `${row.cardThrow?.held ?? row.id}@${letGoAt}`;
     if (heard.has(key)) continue;
     let act = thing ? actOfThrownThing(thing, row.on) : null;
     if (!act) continue;
