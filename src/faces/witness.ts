@@ -11,7 +11,7 @@ type Direction = NonNullable<ManState["witness"]>["id"];
 
 function showdown(world: Readonly<World>, man: ManName, c: ShowcaseConfig): Direction | null {
   const g = world.game, result = g.view?.showdown;
-  if (g.view?.stage !== "pot" || g.pending?.actor !== c.game.dealer ||
+  if (g.view?.stage !== "pot" || !g.pending || g.pending.actor !== c.game.dealer ||
       result?.endedBy !== "showdown" || result.winners.length !== 1) return null;
   const winner = result.winners[0];
   const won = result.shown.find(x => x.seat === winner);
