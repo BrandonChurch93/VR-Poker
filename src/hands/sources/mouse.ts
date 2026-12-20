@@ -5947,7 +5947,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // Follow the actual down pose with the body, not a shorter wrist
     // path to a different (possibly occupied) patch of felt.
     const last = h.line.at(-1);
-    if (laidThing?.kind === "bottle_opener" && laid === freed && last && HOVER.onArm && !BOUND.on &&
+    // A drag may already be supported before release. Keep that same
+    // shoulder through the empty hand's vertical clearance and withdrawal.
+    if (laidThing?.kind === "bottle_opener" && h.stackEye && last && len(s.lean)) {
+      last.openerLean = s.lean;
+    } else if (laidThing?.kind === "bottle_opener" && laid === freed && last && HOVER.onArm && !BOUND.on &&
         !s.leanTo && !s.pressReach && !s.recline && !s.looking && !len(s.lean) &&
         !s[other(side)].holds && !s[other(side)].line.length &&
         dist(down.p, shoulderNow(side, c)) > ARM_FULL_M) {
@@ -7701,6 +7705,22 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         let dragPace = 1;
         for (const side of ["left", "right"] as const) {
           const h = s[side];
+          // Even a *clear* patch of felt can be beyond the seated arm.
+          // Start following the drag before the wrist reaches its limit;
+          // retain the seated sightline, not a new aim on each lean tick.
+          // Leave cap contact and the player's own E lean in control.
+          if (HOVER.onArm && !BOUND.on && !h.stackEye && seated && s.button && s.buttonHand === side &&
+              h.mode === "carry" && h.holds && world.hands[side].holds === h.holds && h.turn === 0 &&
+              !h.sendTo && !h.lift && !s.leanTo && !s.pressReach && !s.recline && !s.looking &&
+              !s.watchUp && !len(s.lean) && !s[other(side)].holds && !s[other(side)].line.length && byPointer(h)) {
+            const item = held(world, h);
+            if (item?.kind === "bottle_opener" && !capPose(world, side, item)) {
+              const goal = carry(world, side, h, true);
+              if (goal && dist(goal.p, shoulderNow(side, c)) > ARM_FULL_M &&
+                  dist(goal.p, add(shoulderOf(side, c), leanFor(side, goal.p))) < ARM_FULL_M - 1e-6)
+                h.stackEye = [...headAt];
+            }
+          }
           // The whole fan has no named slide. Follow a deliberate crossing
           // with the shoulder, preserving the last actual sightline.
           if (!h.stackEye && seated && s.button && s.buttonHand === side && layingFan(world, h) &&
@@ -7777,7 +7797,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
             // seated release stroke. Keep the last drag ray as he sits back.
             const returningCard = !h.rowPickup && !s[other(side)].holds && desktopCard(held(world, h));
             const goal = returningCard || windingUp(world, h) || (h.loosePickup && recoveredPeer(world, side, h)) ? null : carry(world, side, h, true);
-            followStack = goal && h.cashMove !== undefined ? wagerLean(side, goal.p) : goal ? leanFor(side, goal.p) : [0, 0, 0];
+            const alongRay = h.cashMove !== undefined || held(world, h)?.kind === "bottle_opener";
+            followStack = goal && alongRay ? wagerLean(side, goal.p) : goal ? leanFor(side, goal.p) : [0, 0, 0];
             // While a stack is coming back from a reach, sitting back
             // during one continuous drag moves the felt under the pointer.
             // Keep the eye still during the sweep, just as for a roll.
