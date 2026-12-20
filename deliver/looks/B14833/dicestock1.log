@@ -1,0 +1,10 @@
+✓  unit  tests/table.dice.test.ts (5 tests) 2743ms
+ ✓  unit  tests/table.quarter-flight.test.ts (7 tests) 24ms
+MEASURED dice (bought.1): held 109 ticks in pinch
+ROUTE dice thrown at Vince: Buy pressed on tick 31, it lay still on 828, the take asked on 948, hands.throw.vince on tick 1103
+MEASURED dice (bought.1): held 105 ticks in pinch
+ROUTE dice thrown at Sal: Buy pressed on tick 31, it lay still on 828, the take asked on 948, hands.throw.sal on tick 1099
+MEASURED dice (bought.1): held 87 ticks in pinch
+ROUTE dice thrown at Donnie: Buy pressed on tick 31, it lay still on 828, the take asked on 948, hands.throw.donnie on tick 1081
+ ✓  unit  tests/shop.by-hands.test.ts (166 tests) 315782ms
+[room.shaders] tier=rough compiled=142 linked=71 shaderErrors=0 consoleShaderErrors=0 wallRgb=[117,84,60] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]

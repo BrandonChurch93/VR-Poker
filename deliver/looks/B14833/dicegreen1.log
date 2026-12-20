@@ -1,0 +1,43 @@
+RUN  v4.1.12 /home/user/workspace/dice
+
+stdout | tests/dice-twin/throw.test.ts > control: the primary hits Donnie and the shop answers once
+Donnie 1080 bought.1.2 [ 0.6541421799058973, 0.8807758513011421, 0.10408028068115806 ] 1.135616047750334 lastHeld bought.1 1080
+Donnie 1081 bought.1 [ 0.6621849972456376, 0.8767776500000001, 0.11845300630130834 ] 1.0891810965227255 lastHeld bought.1 1080
+result {
+  target: [ 0.857, 0 ],
+  release: 1080,
+  hits: [ 'bought.1.2', 'bought.1' ],
+  read: [ 'bought.1.2' ],
+  throws: [ { tick: 1080, by: 'throw', what: 'dice.throw_at_man' } ],
+  events: [ 'hands.throw.donnie' ],
+  rests: [ 1146, 1145 ]
+}
+
+stdout | tests/dice-twin/throw.test.ts > the bought companion alone hits Donnie: the same throw is heard once
+Donnie 1092 bought.1.2 [ 0.8605133065229523, 0.6715877998302779, 0.22797292970279562 ] 1.1235012491178287 lastHeld bought.1 1082
+result {
+  target: [ 0.857, 0.26 ],
+  release: 1082,
+  hits: [ 'bought.1.2' ],
+  read: [ 'bought.1.2' ],
+  throws: [ { tick: 1092, by: 'throw', what: 'dice.throw_at_man' } ],
+  events: [ 'hands.throw.donnie' ],
+  rests: [ 1156, 1157 ]
+}
+
+ ✓  unit  tests/dice-twin/throw.test.ts (2 tests) 5123ms
+   ✓ control: the primary hits Donnie and the shop answers once  3044ms
+   ✓ the bought companion alone hits Donnie: the same throw is heard once  2077ms
+ ✓  unit  tests/dice-hearing/provenance.test.ts (19 tests) 21ms
+stdout | tests/shop.by-hands.test.ts > each of the eighteen things, bought, taken in the hand and thrown at Vince by the hands' own take and toss: the shop hears it (kit/13-SHOP.md, sections 5 and 6) > dice: the shop raises hands.throw.vince once
+MEASURED dice (bought.1): held 109 ticks in pinch
+ROUTE dice thrown at Vince: Buy pressed on tick 31, it lay still on 828, the take asked on 948, hands.throw.vince on tick 1103
+
+ ✓  unit  tests/shop.by-hands.test.ts (166 tests | 163 skipped) 3621ms
+     ✓ dice: the shop raises hands.throw.vince once  2605ms
+     ✓ a die of the room thrown at Donnie (a thing that bounces off him)  980ms
+
+ Test Files  3 passed (3)
+      Tests  24 passed | 163 skipped (187)
+   Start at  22:08:27
+   Duration  14.19s (transform 3.13s, setup 0ms, import 4.95s, tests 8.76s, environment 0ms)

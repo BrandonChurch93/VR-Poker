@@ -1,0 +1,39 @@
+RUN  v4.1.12 /home/user/workspace/dice
+
+ ❯  unit  tests/dice-hearing/provenance.test.ts (17 tests | 7 failed) 28ms
+   × records the striker, once per man per grip, in either order 13ms
+   ✓ separate grips of the same pair released on the same tick count independently 1ms
+   × a retained throwTick is not a throw after rest, regrip or a slow put-down 2ms
+   × a later real grip, even reversed, can be heard again 1ms
+   ✓ rejects unheld 1ms
+   × rejects loss 1ms
+   ✓ rejects other order 1ms
+   ✓ rejects missing pair 1ms
+   ✓ rejects wrong tick 1ms
+   × rejects primary stopped 1ms
+   ✓ rejects mate stopped 0ms
+   ✓ rejects away 0ms
+   ✓ rejects path 0ms
+   × rejects reheld 1ms
+   × rejects stale 1ms
+   ✓ rejects future 0ms
+   ✓ rejects expired 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/dice-hearing/provenance.test.ts > records the striker, once per man per grip, in either order
+AssertionError: expected [] to deeply equal [ [ 'blue', 'Donnie', 20 ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "blue",
+-     "Donnie",
+-     20,
+-   ],
+- ]
++ []
+
+ ❯ tests/dice-hearing/provenance.test.ts:52:32

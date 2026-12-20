@@ -1,0 +1,69 @@
+RUN  v4.1.12 /home/user/workspace/dice
+
+stdout | tests/dice-twin/throw.test.ts > control: the primary hits Donnie and the shop answers once
+Donnie 1080 bought.1.2 [ 0.6541421799058973, 0.8807758513011421, 0.10408028068115806 ] 1.135616047750334 lastHeld bought.1 1080
+Donnie 1081 bought.1 [ 0.6621849972456376, 0.8767776500000001, 0.11845300630130834 ] 1.0891810965227255 lastHeld bought.1 1080
+result {
+  target: [ 0.857, 0 ],
+  release: 1080,
+  hits: [ 'bought.1.2', 'bought.1' ],
+  read: [ 'bought.1' ],
+  throws: [ { tick: 1081, by: 'throw', what: 'dice.throw_at_man' } ],
+  events: [ 'hands.throw.donnie' ],
+  rests: [ 1146, 1145 ]
+}
+
+stdout | tests/dice-twin/throw.test.ts > the bought companion alone hits Donnie: the same throw is heard once
+Donnie 1092 bought.1.2 [ 0.8605133065229523, 0.6715877998302779, 0.22797292970279562 ] 1.1235012491178287 lastHeld bought.1 1082
+result {
+  target: [ 0.857, 0.26 ],
+  release: 1082,
+  hits: [ 'bought.1.2' ],
+  read: [],
+  throws: [],
+  events: [],
+  rests: [ 1156, 1157 ]
+}
+
+ ❯  unit  tests/dice-twin/throw.test.ts (2 tests | 1 failed) 5105ms
+   ✓ control: the primary hits Donnie and the shop answers once  3157ms
+   × the bought companion alone hits Donnie: the same throw is heard once 1946ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/dice-twin/throw.test.ts > the bought companion alone hits Donnie: the same throw is heard once
+AssertionError: expected { read: [], heard: [], events: [] } to deeply equal { read: [ 'bought.1.2' ], …(2) }
+
+- Expected
++ Received
+
+  {
+-   "events": [
+-     "hands.throw.donnie",
+-   ],
+-   "heard": [
+-     "dice.throw_at_man",
+-   ],
+-   "read": [
+-     "bought.1.2",
+-   ],
++   "events": [],
++   "heard": [],
++   "read": [],
+  }
+
+ ❯ tests/dice-twin/throw.test.ts:85:80
+     83|   const r = play(0.260);
+     84|   expect(r.hits).toEqual([r.mate]);
+     85|   expect({ read: r.read, heard: r.throws.map(h => h.what), events: r.e…
+       |                                                                                ^
+     86|     read: [r.mate], heard: ["dice.throw_at_man"], events: ["hands.thro…
+     87|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  22:07:21
+   Duration  8.98s (transform 2.93s, setup 0ms, import 3.68s, tests 5.10s, environment 0ms)
