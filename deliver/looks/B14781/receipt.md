@@ -31,4 +31,34 @@ timeout 32m ./node_modules/.bin/vitest run --maxWorkers=1 --no-file-parallelism 
 timeout 28m ./node_modules/.bin/vitest run --maxWorkers=1 --no-file-parallelism --reporter=verbose tests/men.reserve-payment.test.ts tests/table.{reserve-price,reserve-wager,rollroutes,topuppay,topupante,refund-column,quarter-flight,dealclear,fanclear,glassplace,freeplace,handsteps,price-grip}.test.ts tests/bowl-clearance tests/stray-stack-deadline
 ```
 
-This checkpoint certifies only typecheck and hand.draw. No result inferred from progress.
+## Whole-night comparison
+
+Strict passed 6/6 at 14:26:07 (353.324 s, exit 0); stock gate passed 6/6 at 14:26:30 (376.668 s, exit 0). Both used 772 manifest items, 635/657 voice lengths and 597 word timings retained. All three machine outputs matched B14775 commit 0ea641874f894e6053f29f2c68b5143467de44ec byte for byte with cmp, not just by outcome. Run node compare.mjs here to repeat the same pairwise checks as B14775. SHA-256:
+
+```
+520131aee6befe42477b3c3b2f7b3af58268cf3df28665c9ff7aecfa8adae163  strict.jsonl
+0e1779373a54c3f6d6333e3d6eb40ec06b40456ac9013a072678f79af2ef0ab4  capture.json
+46ee238285bfaf23ccacb0b47e6f7c8713138526a27860bd9fae352e57be7acc  autopilot.json
+```
+
+| Both modes | Hands | End tick | Happenings | Player dollars | Lines | Reason |
+|---|---:|---:|---:|---:|---:|---|
+| 1987 | 23 | 121132 | 1729 | 840 | 645 | left |
+| 1988 | 16 | 94328 | 1336 | 660 | 507 | left |
+| 1989 | 17 | 102720 | 1449 | 240 | 549 | left |
+
+Strict: 636,366 decks from tick zero inclusive, 33,091,032 individual legal unique card observations. Stock: 636,360 post-step decks. No deck, stuck or line-repeat faults. Event counts and end fields compared, not full event traces.
+
+## Focused payment and stamp proof
+
+Independent focused run 14:26:33–14:29:51, exit 0 in 197.980s (focus.log). All seven tests passed. Both tiers: Vince's six-stack raise released at tick 61080 and landed over 61093–61100; longest step 59.2284 mm. Donnie's ante released at 81692, landed at 81711, longest step 58.2627 mm rough / 58.2547 mm film. No held, prop, collision, bounds or sweep faults; reverse-order reads and ledger equality passed. Sal's ante, call and raise stamp cases passed.
+
+The broader run started with long award tests, so the following independent batches also ran inside its time window. No stock cases changed.
+
+```sh
+timeout 24m ./node_modules/.bin/vitest run --maxWorkers=1 --no-file-parallelism --reporter=verbose tests/pot-flight/payment.test.ts tests/paid-stamps
+timeout 21m ./node_modules/.bin/vitest run --maxWorkers=1 --no-file-parallelism --reporter=verbose tests/table.money*.test.ts tests/table.{startmoney,paid*,allin-refunds,change-call,changelands,debit-tick,owed-reserve,far-wager,exit-refund,heldaward,heldpush,pilesapart}.test.ts tests/cash-takeback tests/floor-cash-visible tests/replay-order
+timeout 21m ./node_modules/.bin/vitest run --maxWorkers=1 --no-file-parallelism --reporter=verbose tests/table.{pot*,bought-pot,slideback}.test.ts
+```
+
+Stock batches still underway. No result inferred from progress.

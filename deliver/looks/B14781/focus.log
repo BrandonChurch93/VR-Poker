@@ -1,0 +1,159 @@
+
+ RUN  v4.1.12 /home/user/workspace/ledger75/game
+
+stdout | tests/pot-flight/payment.test.ts > Vince reserve raise, rough
+{
+  tier: 'rough',
+  who: 'Vince',
+  since: 61012,
+  touches: Set(2) { 61028, 61036 },
+  release: 61080,
+  land: Map(6) {
+    'stack.Donnie.11' => 61093,
+    'stack.You.8' => 61098,
+    'stack.You.11' => 61097,
+    'stack.Vince.12' => 61098,
+    'stack.Vince.13' => 61100,
+    'stack.Sal.12' => 61096
+  },
+  longest: 0.05922837157984339,
+  held: [],
+  props: [],
+  count: 0,
+  hits: [],
+  outside: [],
+  intervals: 0,
+  sweep: []
+}
+
+ ✓ |unit| tests/pot-flight/payment.test.ts > Vince reserve raise, rough 36276ms
+stdout | tests/pot-flight/payment.test.ts > Donnie reserve ante, rough
+{
+  tier: 'rough',
+  who: 'Donnie',
+  since: 81636,
+  touches: Set(1) { 81664 },
+  release: 81692,
+  land: Map(1) { 'stack.Vince.14' => 81711 },
+  longest: 0.05826272216144976,
+  held: [],
+  props: [],
+  count: 0,
+  hits: [],
+  outside: [],
+  intervals: 0,
+  sweep: []
+}
+
+ ✓ |unit| tests/pot-flight/payment.test.ts > Donnie reserve ante, rough 56155ms
+stdout | tests/pot-flight/payment.test.ts > Vince reserve raise, film
+{
+  tier: 'film',
+  who: 'Vince',
+  since: 61012,
+  touches: Set(2) { 61028, 61036 },
+  release: 61080,
+  land: Map(6) {
+    'stack.Donnie.11' => 61093,
+    'stack.You.8' => 61098,
+    'stack.You.11' => 61097,
+    'stack.Vince.12' => 61098,
+    'stack.Vince.13' => 61100,
+    'stack.Sal.12' => 61096
+  },
+  longest: 0.05922837157984339,
+  held: [],
+  props: [],
+  count: 0,
+  hits: [],
+  outside: [],
+  intervals: 0,
+  sweep: []
+}
+
+ ✓ |unit| tests/pot-flight/payment.test.ts > Vince reserve raise, film 32225ms
+stdout | tests/pot-flight/payment.test.ts > Donnie reserve ante, film
+{
+  tier: 'film',
+  who: 'Donnie',
+  since: 81636,
+  touches: Set(1) { 81664 },
+  release: 81692,
+  land: Map(1) { 'stack.Vince.14' => 81711 },
+  longest: 0.05825474454918953,
+  held: [],
+  props: [],
+  count: 0,
+  hits: [],
+  outside: [],
+  intervals: 0,
+  sweep: []
+}
+
+ ✓ |unit| tests/pot-flight/payment.test.ts > Donnie reserve ante, film 55844ms
+stdout | tests/paid-stamps/payment-idle.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/paid-stamps/payment-idle.test.ts > Sal: the unread 'ante' as he finishes taking the price of 'ball'
+{
+  item: 'ball',
+  debits: [ 784 ],
+  take: 788,
+  end: 1088,
+  ordered: 1088,
+  previous: {
+    action: 'take the money',
+    variant: 0,
+    since: 788,
+    line: 'A1.06',
+    lineSince: 585,
+    span: 300
+  }
+}
+{"seed":7,"script":[{"tick":150,"presses":["shop.card.pick"]},{"tick":480,"presses":["shop.buy:ball"]}],"item":"ball","debits":[784],"take":788,"idleAndUnreadOrder":1088,"kind":"ante","stacksWithHandSteps":[["stack.Sal.14@1089",1092]],"checked":3}
+
+ ✓ |unit| tests/paid-stamps/payment-idle.test.ts > Sal: the unread 'ante' as he finishes taking the price of 'ball' 1822ms
+stdout | tests/paid-stamps/payment-idle.test.ts > Sal: the unread 'call' as he finishes taking the price of 'darts'
+{
+  item: 'darts',
+  debits: [ 2270 ],
+  take: 2272,
+  end: 2572,
+  ordered: 2572,
+  previous: {
+    action: 'take the money',
+    variant: 0,
+    since: 2272,
+    line: 'B1.06',
+    lineSince: 2096,
+    span: 300
+  }
+}
+{"seed":1987,"script":[{"tick":30,"presses":["shop.buy:ball"]},{"tick":2150,"presses":["shop.buy:darts"]}],"item":"darts","debits":[2270],"take":2272,"idleAndUnreadOrder":2572,"kind":"call","stacksWithHandSteps":[["stack.Sal.12@2573",2576]],"checked":6}
+
+ ✓ |unit| tests/paid-stamps/payment-idle.test.ts > Sal: the unread 'call' as he finishes taking the price of 'darts' 2814ms
+stdout | tests/paid-stamps/payment-idle.test.ts > Sal: the unread 'raise' as he finishes taking the price of 'dice'
+{
+  item: 'dice',
+  debits: [ 2577 ],
+  take: 2580,
+  end: 2880,
+  ordered: 2880,
+  previous: {
+    action: 'take the money',
+    variant: 0,
+    since: 2580,
+    line: 'B1.07',
+    lineSince: 2503,
+    span: 300
+  }
+}
+{"seed":16,"script":[{"tick":622,"presses":["shop.buy:ball"]},{"tick":1530,"presses":["shop.buy:darts"]},{"tick":2438,"presses":["shop.buy:dice"]}],"item":"dice","debits":[2577],"take":2580,"idleAndUnreadOrder":2880,"kind":"raise","stacksWithHandSteps":[["stack.Sal.12@2881",2884],["stack.Sal.13@2881",2884]],"checked":7}
+
+ ✓ |unit| tests/paid-stamps/payment-idle.test.ts > Sal: the unread 'raise' as he finishes taking the price of 'dice' 2109ms
+
+ Test Files  2 passed (2)
+      Tests  7 passed (7)
+   Start at  14:26:35
+   Duration  195.14s (transform 4.45s, setup 0ms, import 6.48s, tests 188.23s, environment 0ms)
+
