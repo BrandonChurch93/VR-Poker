@@ -4,7 +4,7 @@ import { dieFaceOf } from "../dieface";
 import { forgetFloorPickup } from "../floor-pickup";
 import { KINDS, hasKind } from "../kinds";
 import { groundAt, letFly } from "../things";
-import { sameFlight, stillOurs, supported, valid, type Flight } from "./target";
+import { sameFlight, sameHeldFlight, stillOurs, supported, valid, type Flight } from "./target";
 
 /** After the shop's retirements, before this step's free physics. Never
  * acknowledge by clearing shop state: the read receipt belongs to things. */
@@ -13,6 +13,22 @@ export function applyMountedImpact(w: World, tick: number): void {
   if (!event?.pending.length || event.tick !== tick - 1 || things.mountedReadTick === event.tick ||
       w.game.over || w.game.view?.nightOver || event.tick <= event.flight.since || event.tick > event.flight.until ||
       !sameFlight(event.flight, (w.shop as { rocket?: Flight | null }).rocket)) return;
+  apply(w, event);
+}
+
+export function applyHeldImpact(w: World, tick: number): void {
+  const event = w.shop.heldImpact;
+  if (!event?.pending.length || event.tick !== tick - 1 || w.things.mountedReadTick === event.tick ||
+      w.game.over || w.game.view?.nightOver || !sameHeldFlight(event, (w.shop as { rocket?: Flight | null }).rocket) ||
+      event.tick <= event.flight.since || event.tick > event.flight.until ||
+      event.pending.some(row => row.home.where !== "floor")) return;
+  apply(w, event);
+}
+
+// Only one rocket can fly. Both sources use the same consumption receipt,
+// ownership checks and between-hands return; neither can repeat a kick.
+function apply(w: World, event: NonNullable<World["shop"]["mountedImpact"]>): void {
+  const things = w.things;
   things.mountedReadTick = event.tick;
   for (const { home, velocity } of event.pending) {
     const t = things.list.find(x => x?.id === home.id);

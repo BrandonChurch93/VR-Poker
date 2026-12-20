@@ -46,6 +46,7 @@ import { rocketLiesOnTheFelt, shopRocketOf } from "./rocket";
 import { keepStep, newKeepMemory } from "./vincekeeps";
 import { crackerJolt, placeOfThing, rocketJolt } from "./jolt";
 import { stepMountedImpact } from "./impacts/flight";
+import { heldLaunch, stepHeldImpact } from "./impacts/held";
 import { stepPropFrost } from "./propfrost";
 import { stepBlastSources } from "./blast";
 import { cigarStep, newCigarMemory } from "./cigar";
@@ -868,6 +869,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
     cardTouch: () => touch.last(),
     init(world: World, ctx: Ctx): void {
       delete world.shop.mountedImpact;
+      delete world.shop.heldImpact;
       delete world.shop.propFrost;
       delete world.shop.blastSources;
       delete world.shop.salBareFeltAt;
@@ -923,6 +925,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       const wasLit = world.shop.lighterLit === true;
       const previous = world.shop.lighterThing;
       let flameOwner = previous;
+      let ignition: ReturnType<typeof heldLaunch> = null;
 
       // React to poker hand / night lifecycle happenings from this tick.
       let vinceGivesBack = false;
@@ -930,6 +933,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         if (h.kind === "night_started" && safeTick > 0) {
           answers.clear();
           delete world.shop.salBareFeltAt;
+          delete world.shop.heldImpact;
           delete world.shop.propFrost;
           delete world.shop.blastSources;
           workMemory.squeezing.left = workMemory.squeezing.right = null;
@@ -1078,7 +1082,12 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
               workedClippers = true;
               workMemory.cuttingVoices.delete(uid);
               giveUse(engine, { ...use, [HAND_CUTS]: workMemory.cuttingVoices }, source, uid);
-            } else giveUse(engine, use, source, uid, false, heard.mounted);
+            } else {
+              if (named && !heard.mounted && engine.recovery.room.rocketLaunchedAtTick !== safeTick) {
+                ignition = heldLaunch(world, named);
+              }
+              giveUse(engine, use, source, uid, false, heard.mounted);
+            }
             if (flick && !before && engine.recovery.room.lighterLit) flameOwner = source ?? undefined;
             // THE SNAP'S OWN CAMERA AT THE FLASH (the lead's B9519): the pose the snap's man was read on, kept for the print's picture.
             if (use.item === "camera" && use.kind === "snap") {
@@ -1240,6 +1249,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       // Mirror world.shop (including temper, vinceDodging, boomboxPlaying, spends) and new sound hooks.
       soundCursor = engine.syncWorld(world, soundCursor);
       stepMountedImpact(world, safeTick, engine.config.clock.tickHz);
+      stepHeldImpact(world, safeTick, engine.config.clock.tickHz, ignition);
       // The visible blast starts and ends on the just-published tick (engine.step advanced it).
       stepBlastSources(world, engine.tick, workMemory.squeezing, engine.config);
       stepPropFrost(world, engine.tick, workMemory.squeezing, engine.config);

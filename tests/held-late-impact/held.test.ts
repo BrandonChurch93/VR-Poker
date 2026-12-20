@@ -12,7 +12,7 @@ import { shoulderOf } from "../../src/hands/sleeve";
 import { GRIP_TO_WRIST } from "../../src/hands/sources/controllers";
 import { tablePort } from "../../src/hands/table-port";
 import { readTheList } from "../../src/sound/testing/listread";
-
+import { checkGuards, checkReturn } from "./guards";
 import { available, supported } from "../../src/scenes/table/mounted/target";
 import { rocketPoseAt, shopRocketOf } from "../../src/shop/rocket";
 import { KINDS } from "../../src/scenes/table/kinds";
@@ -129,24 +129,33 @@ it.each([0, 0.08])("held rocket vs thrown die, lateral launch offset %f m", offs
   if (!offset) expect(local.every((x, i) => Math.abs(x) + Math.hypot(...KINDS.die.size) / 2 < KINDS.bottle_rocket.size[i] / 2)).toBe(true);
   else expect(Math.hypot(local[1], local[2])).toBeGreaterThan(0.05);
   const kicks: number[] = [];
+  const contacts: number[] = [];
+  const receipts: number[] = [];
   while (w.tick <= r.until + 180) {
     const asleep = die.asleep, tick = w.tick;
     if (tick <= at) expect(die.p).toEqual(home.p);
+    if (tick === at && !offset) checkGuards(structuredClone(w), die.id);
     step(1);
+    if (w.shop.heldImpact?.pending.length) contacts.push(tick);
+    if (w.things.mountedReadTick === tick - 1) receipts.push(tick);
     if (asleep && !die.asleep) kicks.push(tick);
     expect(w.shop.mountedImpact).toBeUndefined();
   }
   const events = night.set.shop.dispatchedEvents().map(e => e.event).filter(e => e.startsWith("use.bottle_rocket."));
-  console.log({ offset, home: home.p, since: r.since, at, local, kicks, moved: dist(home.p, die.p), events });
+  console.log({ offset, home: home.p, since: r.since, at, local, contacts, receipts, kicks, moved: dist(home.p, die.p), events });
   expect(events).toEqual(["use.bottle_rocket.launch", "use.bottle_rocket.spent"]);
   expect(protectedState()).toEqual(before);
   expect(die.asleep).toBe(true);
   expect(kicks).toEqual(offset ? [] : [at + 1]);
+  expect(receipts).toEqual(kicks);
+  expect(contacts).toEqual(offset ? [] : [at]);
+  expect(w.shop.heldImpact).toBeUndefined();
   if (offset) {
     expect(die.p).toEqual(home.p);
     expect(w.things.mountedReturns).toBeUndefined();
   } else {
     expect(dist(home.p, die.p)).toBeGreaterThan(0.10);
     expect(w.things.mountedReturns?.map(h => h.id)).toEqual([die.id]);
+    checkReturn(structuredClone(w), home);
   }
 });

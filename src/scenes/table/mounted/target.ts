@@ -14,6 +14,18 @@ export const sameFlight = (a: Flight, b: Flight | null | undefined) =>
   a.since === b.since && a.until === b.until && valid(b.from?.p, 3) && valid(b.from?.q, 4) &&
   a.from.p.every((v, i) => v === b.from.p[i]) && a.from.q.every((v, i) => v === b.from.q[i]);
 
+/** No inference from a flat pose. Only the ledger of a witnessed grip
+ * supplies the launch to compare against the still-visible flight. */
+export type HeldImpact = NonNullable<World["shop"]["heldImpact"]>;
+export const sameHeldFlight = (event: HeldImpact, b: Flight | null | undefined) => {
+  const a = event.flight;
+  return (event.hand === "left" || event.hand === "right") && !!a && !!b &&
+    a.mounted === undefined && b.mounted === undefined && a.thing === b.thing &&
+    a.since === b.since && a.until === b.until &&
+    valid(a.from?.p, 3) && valid(a.from?.q, 4) && valid(b.from?.p, 3) && valid(b.from?.q, 4) &&
+    a.from.p.every((v, i) => v === b.from.p[i]) && a.from.q.every((v, i) => v === b.from.q[i]);
+};
+
 /** A new claim or a missing purchase cancels the pending kick AND any later tidy. */
 export function available(w: Readonly<World>, t: Thing): boolean {
   if (!t || !loose.has(t.kind) || !t.id || !t.data || !isFree(t) || t.data.broken || t.data.script ||

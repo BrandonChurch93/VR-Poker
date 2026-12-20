@@ -1,5 +1,6 @@
 import type { Quat, Thing, Vec3 } from "../../core/world";
 import { KINDS, qTurn } from "../../scenes/table/kinds";
+import { sameHeldFlight, type HeldImpact } from "../../scenes/table/mounted/target";
 import { rocketPoseAt, type RocketPose, type ShopRocket } from "../rocket";
 
 const axes = (q: Quat) => [qTurn(q, [1, 0, 0]), qTurn(q, [0, 1, 0]), qTurn(q, [0, 0, 1])];
@@ -34,6 +35,14 @@ function separation(pose: RocketPose, t: Thing, basis: Vec3[]): number {
  * the final horizontal, spent pose isn't swept sideways through the room. */
 export function sweptContact(r: ShopRocket, tick: number, t: Thing): boolean {
   if (!r.mounted || tick <= r.since || tick > r.until) return false;
+  return intersects(r, tick, t);
+}
+
+export function heldContact(event: HeldImpact, r: ShopRocket, tick: number, t: Thing): boolean {
+  return t.where === "floor" && sameHeldFlight(event, r) && tick > r.since && tick <= r.until && intersects(r, tick, t);
+}
+
+function intersects(r: ShopRocket, tick: number, t: Thing): boolean {
   const basis = axes(t.q), reach = (Math.hypot(...rod) + Math.hypot(...KINDS[t.kind].size)) / 2;
   // Generous travel budget for pruning: 32 m per normalized flight (1.9 m
   // horizontal run, quadratic rise/fall and the 14 cm half-stick turning).
