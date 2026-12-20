@@ -1,0 +1,193 @@
+{
+  "referenceCommit": "0b805fc42fcbc7a1658e94d83ff3cf45160a070c",
+  "runs": {
+    "B14780": {
+      "commit": "e3d4a7570",
+      "visitorSHA256": "d8bfa40a5d7782bfaa55f116397437673b736dcb59e0b987c2fa04f76242d3ad",
+      "states": {
+        "before": {
+          "sha256": "b056ade375f6ffd6b93c31fcbb9dd161bd73fe7f3ffbe99e224e401e1133a671",
+          "tick": 12,
+          "hand": 0,
+          "cash": {
+            "Donnie": 200,
+            "You": 200,
+            "Vince": 200,
+            "Sal": 200
+          },
+          "pot": 0,
+          "total": 800
+        },
+        "after": {
+          "sha256": "4783d21b577adeef3f1374997f4bb0a79a9aa3f32348ad7e8bac8df5046b1c0e",
+          "tick": 9577,
+          "hand": 2,
+          "cash": {
+            "Donnie": 170,
+            "You": 170,
+            "Vince": 290,
+            "Sal": 170
+          },
+          "pot": 0,
+          "total": 800
+        }
+      },
+      "reportedTicks": {
+        "from": 12,
+        "to": 9577
+      },
+      "actions": [
+        3927,
+        4825,
+        5660,
+        7234,
+        8167,
+        9577
+      ],
+      "pointerDowns": [
+        3613,
+        5454,
+        6699,
+        6920,
+        7773
+      ],
+      "help": 9759,
+      "left": 10521,
+      "farewell": 540,
+      "samePageWait": 6,
+      "reloadWait": 240
+    },
+    "B14767": {
+      "commit": "802f114e2",
+      "visitorSHA256": "15868907b6af5a5ef80b749df2f7af0a009b342c0e5f2a6d4032ef70d893ab83",
+      "states": {
+        "before": {
+          "sha256": "afb9470c78a2f8bb5bdf997a9227c8a68971c7091ac2ba844f4243f04f7f3679",
+          "tick": 8,
+          "hand": 0,
+          "cash": {
+            "Donnie": 200,
+            "You": 200,
+            "Vince": 200,
+            "Sal": 200
+          },
+          "pot": 0,
+          "total": 800
+        },
+        "after": {
+          "sha256": "cd913061fe4c02bf6582827dc40341fa52d36328380e77d772ce3c61cc25677d",
+          "tick": 9562,
+          "hand": 2,
+          "cash": {
+            "Donnie": 170,
+            "You": 170,
+            "Vince": 290,
+            "Sal": 170
+          },
+          "pot": 0,
+          "total": 800
+        }
+      },
+      "reportedTicks": {
+        "from": 8,
+        "to": 9562
+      },
+      "actions": [
+        3922,
+        4820,
+        5655,
+        7229,
+        8162,
+        9562
+      ],
+      "pointerDowns": [
+        3608,
+        5449,
+        6694,
+        6915,
+        7768
+      ],
+      "help": 9744,
+      "left": 10506,
+      "farewell": 540,
+      "samePageWait": 4,
+      "reloadWait": 243,
+      "differencesExcludingTiming": []
+    },
+    "B14757": {
+      "commit": "89fd02bb8",
+      "visitorSHA256": "9b43f028bb61b73b007b2c2b0748ba16546a5079e7d79fc042039beffc1a1f82",
+      "states": {
+        "before": {
+          "sha256": "afb9470c78a2f8bb5bdf997a9227c8a68971c7091ac2ba844f4243f04f7f3679",
+          "tick": 8,
+          "hand": 0,
+          "cash": {
+            "Donnie": 200,
+            "You": 200,
+            "Vince": 200,
+            "Sal": 200
+          },
+          "pot": 0,
+          "total": 800
+        },
+        "after": {
+          "sha256": "4783d21b577adeef3f1374997f4bb0a79a9aa3f32348ad7e8bac8df5046b1c0e",
+          "tick": 9577,
+          "hand": 2,
+          "cash": {
+            "Donnie": 170,
+            "You": 170,
+            "Vince": 290,
+            "Sal": 170
+          },
+          "pot": 0,
+          "total": 800
+        }
+      },
+      "reportedTicks": {
+        "from": 4,
+        "to": 9577
+      },
+      "actions": [
+        3927,
+        4825,
+        5660,
+        7234,
+        8167,
+        9577
+      ],
+      "pointerDowns": [
+        3613,
+        5454,
+        6699,
+        6920,
+        7773
+      ],
+      "help": 9759,
+      "left": 10521,
+      "farewell": 540,
+      "samePageWait": 13,
+      "reloadWait": 240,
+      "differencesExcludingTiming": []
+    }
+  },
+  "checkedFields": [
+    "played",
+    "keysPressed",
+    "moveKeysPressed",
+    "showdown",
+    "money",
+    "storageRefused",
+    "pageErrors",
+    "passed",
+    "standInsDrawn",
+    "standInsDrawnAtEnd",
+    "steps",
+    "downs",
+    "left",
+    "help",
+    "again"
+  ],
+  "exclusions": "For steps, downs, left, help omit tick(s); for again omit wait counts only. First-line ticks included. Run metadata and elapsed wall time not compared."
+}
