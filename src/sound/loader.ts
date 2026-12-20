@@ -91,6 +91,8 @@ export interface LoaderOptions {
   packedOpening?: (set: SetName) => boolean;
   /** Synchronous check only: the chosen set's entire purchase pack is resident. */
   purchaseReady?: (url: string) => boolean;
+  /** Check only; a queued farewell never starts a transfer of its own. */
+  packedReady?: (url: string) => boolean;
   /** Does the site's checked index place this copy in a different pack? */
   separatePack?: (url: string, alternative: string) => Promise<boolean>;
   config?: ShowcaseConfig;
@@ -402,7 +404,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
   // One window per menu or paid reply this visit, never renewed by later orders.
   const paidUntil = new Map<string, number>();
   const paidReplies = new Map<Job, { url: string; until: number }>();
-  let readingPaid = false;
+  let readingResident = false;
   let lead: Job | undefined;
   let introUsed = false;
   /** Music is long (a decoded piece is tens of megabytes): it stays here until it is wanted, and
@@ -1063,6 +1065,16 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
 
   const fileState = (id: string, piece = 0): FileState => state.get(keyOf(id, piece)) ?? "absent";
 
+  // One resident slice beside the four background loads, shared with purchases.
+  // Take its original job so demand joins the same inFlight promise. A new
+  // slice needs another live draw, never a continuation after standing.
+  const readResident = (at: number, set: SetName) => {
+    const [job] = queue.splice(at, 1);
+    readingResident = true;
+    const done = () => { readingResident = false; settle(); };
+    void load(job, set).then(done, done);
+  };
+
   return {
     /** Decodes the probes and picks the set. Asked twice, it answers the same. */
     start,
@@ -1113,11 +1125,9 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
         }
       }
     },
-    // One resident slice at a time, beside (not instead of) the four background
-    // loads. Remove its original job, so demand joins load's inFlight promise.
-    // Never chase evicted lines, retries or old buys. No continuation on leave.
+    // Never chase evicted lines, retries or old buys.
     readPaidReply() {
-      if (!paidReplies.size || readingPaid || buttonLeft || !result?.set || deps.letGo?.()) return;
+      if (!paidReplies.size || readingResident || buttonLeft || !result?.set || deps.letGo?.()) return;
       const now = clock();
       for (const [job, { url, until }] of paidReplies) {
         const key = keyOf(job.id, job.piece);
@@ -1129,10 +1139,22 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
         paidReplies.delete(job);
         const at = queue.indexOf(job);
         if (at < 0) continue;
-        queue.splice(at, 1);
-        readingPaid = true;
-        const done = () => { readingPaid = false; settle(); };
-        void load(job, result.set).then(done, done);
+        readResident(at, result.set);
+        return;
+      }
+    },
+    readFarewell(ids: readonly string[]) {
+      if (!begun || readingResident || buttonLeft || !result?.set || !options.packedReady || deps.letGo?.()) return;
+      for (const id of ids) {
+        const key = keyOf(id, 0);
+        const item = manifest.items[id];
+        if (item?.kind !== "line" || item.firstLoad === false || state.get(key) !== "waiting" ||
+            inFlight.has(key) || failures.has(key)) continue;
+        const at = queue.findIndex(j => j.id === id && j.piece === 0);
+        if (at < 0) continue;
+        const url = urlOfFile(manifest, result.set, queue[at].file, manifestUrl);
+        if (!url || !options.packedReady(url)) continue;
+        readResident(at, result.set);
         return;
       }
     },

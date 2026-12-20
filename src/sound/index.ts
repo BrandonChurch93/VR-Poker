@@ -21,13 +21,13 @@
 import format from "../../audio/FORMAT.json";
 import { clockNumbers, config as theConfig } from "../core/config";
 import type { AudioPackNotice } from "../core/packs";
-import { canFetchLooseAudio, fetchPackedAudio, getWatchedAudioTransfers, getWatchedListTransfers, hasPackedOpening, hasSeparateAudioPack, isPurchaseAudioReady, onPageBroughtBack, packListStills, packListStoodStill, packsGeneration, pageShutDown, probeStandsForNoPacks, watchAudioPackStalls, watchListStalls, watchPageShutdown } from "../core/packs";
+import { canFetchLooseAudio, fetchPackedAudio, getWatchedAudioTransfers, getWatchedListTransfers, hasPackedOpening, hasSeparateAudioPack, isPackedAudioReady, isPurchaseAudioReady, onPageBroughtBack, packListStills, packListStoodStill, packsGeneration, pageShutDown, probeStandsForNoPacks, watchAudioPackStalls, watchListStalls, watchPageShutdown } from "../core/packs";
 import type { FrameInfo, System, World } from "../core/world";
 import type { AudioLike } from "./audio-types";
 import { isMenuReply, paidLead, purchaseReader } from "./purchases";
 import { createLoader, MANIFEST_URL, PackedAudioUnavailable, statsLine as lineOf, type Loader, type LoaderDeps, type SoundStart } from "./loader";
 import { lineSecondsFrom, lineTimingFrom, readManifest, type LineTiming, type Manifest } from "./manifest";
-import { checkBands, createPlayer, type Player } from "./player";
+import { checkBands, createPlayer, laterLinesOfRow, type Player } from "./player";
 import { createSoundSystem } from "./system";
 import { SOUND_IS_SHIPPED } from "./tuning";
 import { soundVisibility } from "./visibility";
@@ -188,6 +188,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
           manifestUrl: options.manifestUrl,
           packedOpening: deps.fetchBytes ? undefined : hasPackedOpening,
           purchaseReady: deps.fetchBytes ? undefined : isPurchaseAudioReady,
+          packedReady: deps.fetchBytes ? undefined : isPackedAudioReady,
           separatePack: deps.fetchBytes ? undefined : hasSeparateAudioPack,
           decodedLinesMb: options.decodedLinesMb,
           // A line is decoded at the context's rate, in the channels of audio/FORMAT.json's talk (one).
@@ -236,8 +237,20 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     const live = sat && world.mode === "live" && !world.game?.view?.nightOver;
     if (!live && (menu.size || purchaseIds.length)) clearPurchases();
     const before = menu.size;
+    // Only what the talk has actually queued, or the remaining entries of
+    // the fixed goodbye sequence already speaking. Nothing survives a draw.
+    const farewell: string[] | null = sat && world.mode === "live" && world.game?.view?.nightOver ? [] : null;
     const wanted = pageWants(world, { fileState: (id) => held.fileState(id), clock, config: c, linesSetOff, soundsWanted,
-      pendingLine: live ? pendingLine : undefined });
+      pendingLine: live ? pendingLine : farewell ? id => {
+        if (id === "E9.03" || id === "E9.04" || id === "E9.05") farewell.push(id);
+      } : undefined });
+    if (farewell) {
+      for (const line of world.talk.speaking) {
+        if (line.momentId === "E9.m02" && line.cutTick === null && line.endTick > world.tick)
+          farewell.push(...laterLinesOfRow(line.momentId, line.lineId));
+      }
+      if (farewell.length) held.readFarewell(farewell);
+    }
     if (live) {
       const lines = purchaseLines(world.shop, paid);
       if (lines) purchaseIds = lines;
