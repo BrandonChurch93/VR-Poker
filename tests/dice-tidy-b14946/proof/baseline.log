@@ -1,0 +1,46 @@
+2026-12-20T16:39:48-07:00
+50d6ce256a0cea9dbdef6dcc7761b836a39c4408
+4250f280b9b1bcfa41693ae2a29743150f720611
+CLEAN
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20376494080 5751308288  78% /
+90s estimate 180s cap node_modules/.bin/vitest run --maxWorkers=1 --reporter=verbose tests/dice-tidy-b14946
+
+ RUN  v4.1.12 /home/user/workspace/h96
+
+stdout | tests/dice-tidy-b14946/live.test.ts > paid pair off Sal: only the floor companion leaves in an unseen hand gap
+LAND {"tick":5640,"stage":"ante","pending":{"actor":"You","what":"ante"},"paid":["dice"],"hits":["bought.1.2","bought.1"],"rests":["bought.1","bought.1.2"],"antes":[],"grip":4874,"launch":5032,"gaps":0,"hidden":-1,"swept":-1,"pair":[["bought.1","table",[-0.2451444803985772,0.748,-0.18699782507726215],{"rest":6,"on":"felt","bought":"bought.1","item":"dice","orderN":0,"orderOf":2,"stepX":0.0059999999999999975,"stepZ":0.010392304845413265,"path":false,"pathT0":4521,"pathFly":62,"pathSlide":17,"fromX":0.197018250047386,"fromY":0.848,"fromZ":-0.5144260238635165,"landX":0.18725427893490978,"landZ":0.030403543002147017,"toX":0.186,"toZ":0.10039230484541325,"arc":0.08539004607511706,"fromYaw":2.0943951023931953,"toYaw":2.0943951023931953,"toFaceUp":true,"turns":0,"pathThen":"","pair":"bought.1","tip":false,"atRail":false,"throwTick":5032,"lastHitTick":5053,"lastHitOn":"Sal","lastLandTick":5087,"lastLandOn":"felt","face":3,"restTick":5102}],["bought.1.2","floor",[-1.2180486043901495,0.008,-0.8401491164961515],{"rest":6,"on":"floor","bought":"bought.1","item":"dice","orderN":1,"orderOf":2,"stepX":-0.0059999999999999975,"stepZ":-0.010392304845413265,"path":false,"pathT0":4521,"pathFly":62,"pathSlide":17,"fromX":0.18501825004738598,"fromY":0.848,"fromZ":-0.5352106335543432,"landX":0.17525427893490977,"landZ":0.009618933311320486,"toX":0.174,"toZ":0.07960769515458674,"arc":0.08539004607511706,"fromYaw":2.0943951023931953,"toYaw":2.0943951023931953,"toFaceUp":true,"turns":0,"pathThen":"","pair":"bought.1","throwTick":5032,"lastHitTick":5104,"lastHitOn":"wall","lastLandTick":5119,"lastLandOn":"floor","leftTable":true,"face":4,"restTick":5130}]],"orders":[{"uid":"bought.1","item":"dice","tick":4600}],"loose":["bought.1"],"replied":[{"event":"hands.throw.sal","man":"Sal","moment":null,"raisedTick":5052,"dispatchedTick":5052,"givenTick":5053}]}
+NEXT {"tick":10554,"stage":"before_draw","pending":{"actor":"You","what":"turn"},"paid":["dice"],"hits":["bought.1.2","bought.1"],"rests":["bought.1","bought.1.2"],"antes":[5640,9767],"grip":4874,"launch":5032,"gaps":120,"hidden":9393,"swept":-1,"pair":[["bought.1","table",[-0.2451444803985772,0.748,-0.18699782507726215],{"rest":6,"on":"felt","bought":"bought.1","item":"dice","orderN":0,"orderOf":2,"stepX":0.0059999999999999975,"stepZ":0.010392304845413265,"path":false,"pathT0":4521,"pathFly":62,"pathSlide":17,"fromX":0.197018250047386,"fromY":0.848,"fromZ":-0.5144260238635165,"landX":0.18725427893490978,"landZ":0.030403543002147017,"toX":0.186,"toZ":0.10039230484541325,"arc":0.08539004607511706,"fromYaw":2.0943951023931953,"toYaw":2.0943951023931953,"toFaceUp":true,"turns":0,"pathThen":"","pair":"bought.1","tip":false,"atRail":false,"throwTick":5032,"lastHitTick":5053,"lastHitOn":"Sal","lastLandTick":5087,"lastLandOn":"felt","face":3,"restTick":5102}],["bought.1.2","floor",[-1.2180486043901495,0.008,-0.8401491164961515],{"rest":6,"on":"floor","bought":"bought.1","item":"dice","orderN":1,"orderOf":2,"stepX":-0.0059999999999999975,"stepZ":-0.010392304845413265,"path":false,"pathT0":4521,"pathFly":62,"pathSlide":17,"fromX":0.18501825004738598,"fromY":0.848,"fromZ":-0.5352106335543432,"landX":0.17525427893490977,"landZ":0.009618933311320486,"toX":0.174,"toZ":0.07960769515458674,"arc":0.08539004607511706,"fromYaw":2.0943951023931953,"toYaw":2.0943951023931953,"toFaceUp":true,"turns":0,"pathThen":"","pair":"bought.1","throwTick":5032,"lastHitTick":5104,"lastHitOn":"wall","lastLandTick":5119,"lastLandOn":"floor","leftTable":true,"face":4,"restTick":5130}]],"orders":[{"uid":"bought.1","item":"dice","tick":4600}],"loose":["bought.1"],"replied":[{"event":"hands.throw.sal","man":"Sal","moment":null,"raisedTick":5052,"dispatchedTick":5052,"givenTick":5053}]}
+
+ × |unit| tests/dice-tidy-b14946/live.test.ts > paid pair off Sal: only the floor companion leaves in an unseen hand gap 18079ms
+   → expected -1 to be 9393 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/dice-tidy-b14946/live.test.ts > paid pair off Sal: only the floor companion leaves in an unseen hand gap
+AssertionError: expected -1 to be 9393 // Object.is equality
+
+- Expected
++ Received
+
+- 9393
++ -1
+
+ ❯ tests/dice-tidy-b14946/live.test.ts:99:17
+     97|   expect([report().loose,a.where,a.data.face]).toEqual([[uid],"table",…
+     98|   expect(hidden).toBeGreaterThan(launch);
+     99|   expect(swept).toBe(hidden);
+       |                 ^
+    100|   expect(b.where).toBe("away");
+    101| },120000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  16:39:51
+   Duration  24.70s (transform 5.24s, setup 0ms, import 6.33s, tests 18.08s, environment 0ms)
+
+EXIT:1
+2026-12-20T16:40:16-07:00

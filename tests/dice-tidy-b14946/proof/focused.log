@@ -1,0 +1,59 @@
+2026-12-20T16:40:45-07:00
+6a6c18e8c28c2eb0e558f158b54729cff65832c7
+09bbbb54bedf6b4169bb76721c7db06281d74736
+CLEAN
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20376555520 5751246848  78% /
+90s estimate 180s cap node_modules/.bin/vitest run --maxWorkers=1 --reporter=verbose tests/dice-tidy-b14946
+
+ RUN  v4.1.12 /home/user/workspace/h96
+
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > one less physical piece, same loose order, concurrent purchase untouched 15ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > neither an occluder nor one good reading permits a visible or uncertain sweep 1ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > a regrip followed by a quiet drop cannot reuse the old launch 1ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: opening 1ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: playing 1ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: finished 0ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: stock 0ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: missedGrip 0ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: missing 1ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: unserved 1ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: serving 1ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: justServed 1ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: actor 0ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: pending 1ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: matePending 4ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: newGrip 0ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: held 0ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: otherHand 1ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: kept 0ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: eviction 0ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: takeOff 0ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: jolt 0ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: return 0ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: otherPair 0ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: otherLaunch 0ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: missingPrimary 0ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: bothFallen 0ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: reversed 0ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: sawRestNow 14ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: fellLater 0ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: stillRolling 0ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: spinning 0ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: path 0ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: unsettledMate 0ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts > preserves both dice: oldLanding 0ms
+stdout | tests/dice-tidy-b14946/live.test.ts > paid pair off Sal: only the floor companion leaves in an unseen hand gap
+LAND {"tick":5640,"stage":"ante","pending":{"actor":"You","what":"ante"},"paid":["dice"],"hits":["bought.1.2","bought.1"],"rests":["bought.1","bought.1.2"],"antes":[],"grip":4874,"launch":5032,"gaps":0,"hidden":-1,"swept":-1,"pair":[["bought.1","table",[-0.2451444803985772,0.748,-0.18699782507726215],{"rest":6,"on":"felt","bought":"bought.1","item":"dice","orderN":0,"orderOf":2,"stepX":0.0059999999999999975,"stepZ":0.010392304845413265,"path":false,"pathT0":4521,"pathFly":62,"pathSlide":17,"fromX":0.197018250047386,"fromY":0.848,"fromZ":-0.5144260238635165,"landX":0.18725427893490978,"landZ":0.030403543002147017,"toX":0.186,"toZ":0.10039230484541325,"arc":0.08539004607511706,"fromYaw":2.0943951023931953,"toYaw":2.0943951023931953,"toFaceUp":true,"turns":0,"pathThen":"","pair":"bought.1","tip":false,"atRail":false,"throwTick":5032,"lastHitTick":5053,"lastHitOn":"Sal","lastLandTick":5087,"lastLandOn":"felt","face":3,"restTick":5102}],["bought.1.2","floor",[-1.2180486043901495,0.008,-0.8401491164961515],{"rest":6,"on":"floor","bought":"bought.1","item":"dice","orderN":1,"orderOf":2,"stepX":-0.0059999999999999975,"stepZ":-0.010392304845413265,"path":false,"pathT0":4521,"pathFly":62,"pathSlide":17,"fromX":0.18501825004738598,"fromY":0.848,"fromZ":-0.5352106335543432,"landX":0.17525427893490977,"landZ":0.009618933311320486,"toX":0.174,"toZ":0.07960769515458674,"arc":0.08539004607511706,"fromYaw":2.0943951023931953,"toYaw":2.0943951023931953,"toFaceUp":true,"turns":0,"pathThen":"","pair":"bought.1","throwTick":5032,"lastHitTick":5104,"lastHitOn":"wall","lastLandTick":5119,"lastLandOn":"floor","leftTable":true,"face":4,"restTick":5130}]],"orders":[{"uid":"bought.1","item":"dice","tick":4600}],"loose":["bought.1"],"replied":[{"event":"hands.throw.sal","man":"Sal","moment":null,"raisedTick":5052,"dispatchedTick":5052,"givenTick":5053}]}
+NEXT {"tick":10554,"stage":"before_draw","pending":{"actor":"You","what":"turn"},"paid":["dice"],"hits":["bought.1.2","bought.1"],"rests":["bought.1","bought.1.2"],"antes":[5640,9767],"grip":4874,"launch":5032,"gaps":120,"hidden":9393,"swept":9393,"pair":[["bought.1","table",[-0.2451444803985772,0.748,-0.18699782507726215],{"rest":6,"on":"felt","bought":"bought.1","item":"dice","orderN":0,"orderOf":2,"stepX":0.0059999999999999975,"stepZ":0.010392304845413265,"path":false,"pathT0":4521,"pathFly":62,"pathSlide":17,"fromX":0.197018250047386,"fromY":0.848,"fromZ":-0.5144260238635165,"landX":0.18725427893490978,"landZ":0.030403543002147017,"toX":0.186,"toZ":0.10039230484541325,"arc":0.08539004607511706,"fromYaw":2.0943951023931953,"toYaw":2.0943951023931953,"toFaceUp":true,"turns":0,"pathThen":"","pair":"bought.1","tip":false,"atRail":false,"throwTick":5032,"lastHitTick":5053,"lastHitOn":"Sal","lastLandTick":5087,"lastLandOn":"felt","face":3,"restTick":5102}],["bought.1.2","away",[-1.2180486043901495,0.008,-0.8401491164961515],{"rest":0,"on":"floor","bought":"bought.1","item":"dice","orderN":1,"orderOf":2,"stepX":-0.0059999999999999975,"stepZ":-0.010392304845413265,"path":false,"pathT0":4521,"pathFly":62,"pathSlide":17,"fromX":0.18501825004738598,"fromY":0.848,"fromZ":-0.5352106335543432,"landX":0.17525427893490977,"landZ":0.009618933311320486,"toX":0.174,"toZ":0.07960769515458674,"arc":0.08539004607511706,"fromYaw":2.0943951023931953,"toYaw":2.0943951023931953,"toFaceUp":true,"turns":0,"pathThen":"","pair":"bought.1","throwTick":5032,"lastHitTick":5104,"lastHitOn":"wall","lastLandTick":5119,"lastLandOn":"floor","leftTable":true,"restTick":5130}]],"orders":[{"uid":"bought.1","item":"dice","tick":4600}],"loose":["bought.1"],"replied":[{"event":"hands.throw.sal","man":"Sal","moment":null,"raisedTick":5052,"dispatchedTick":5052,"givenTick":5053}]}
+
+ ✓ |unit| tests/dice-tidy-b14946/live.test.ts > paid pair off Sal: only the floor companion leaves in an unseen hand gap 19106ms
+
+ Test Files  2 passed (2)
+      Tests  36 passed (36)
+   Start at  16:40:48
+   Duration  26.39s (transform 5.20s, setup 0ms, import 6.73s, tests 19.16s, environment 0ms)
+
+EXIT:0
+2026-12-20T16:41:14-07:00
+CLEAN
