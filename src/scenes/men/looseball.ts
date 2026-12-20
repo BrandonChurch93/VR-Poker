@@ -35,7 +35,8 @@ export function looseBallContact() {
       const prior = last.get(m);
       if (!prior && m.letGoAt !== tick) continue;
       last.delete(m);
-      if (!m.lastHeld || !world.hands[side].tracked) continue;
+      // Require a tracked release, not tracking of the empty hand during flight.
+      if (!m.lastHeld || (m.letGoAt === tick && !world.hands[side].tracked)) continue;
       const b = world.things.list.find(x => x.id === m.lastHeld);
       if (!b || b.kind !== "ball" || typeof b.data.bought !== "string" || b.where !== "air" ||
           b.heldBy !== null || b.asleep || b.data.path || !b.v.some(x => x !== 0)) continue;
