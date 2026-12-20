@@ -22,7 +22,7 @@ for(const first of HAND_SIDES) it(first+" returns ranking card; fresh other-hand
   const start:Vec3=[...rank.p], seat:Vec3=[...w.hands.head.p];
   const home=structuredClone(homeOf(w.things,rank)!);
   const next=first==="left"?"right":"left";
-  const legs=[first,next].map(side=>({side,down:-1,grip:-1,full:0,maxMm:0,firstMotion:-1,
+  const legs=([first,next] as const).map(side=>({side,down:-1,grip:-1,full:0,maxMm:0,firstMotion:-1,
     origin:[...start] as Vec3,peakArm:0,peakDrawn:0,rows:[] as unknown[]}));
   const t={first,next,start,home,legs,buttons:[] as unknown[],aims:[] as unknown[],faults:{} as Record<string,number>,
     up:-1,release:-1,sleep:-1,awayMm:0,homeMm:-1,peakSpeed:0,peakArm:0,peakDrawn:0};
