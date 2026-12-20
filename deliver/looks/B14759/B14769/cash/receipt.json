@@ -1,0 +1,37 @@
+{
+  "commit": "73cac81a826a385123676e4051cce6f178ae027d",
+  "tree": "c0a6863711e7740121187536d903b7ee8507e383",
+  "scope": "Local playable package. Separate scripted-hands replay through vrPoker.hands, not guest controls. Live mode; free camera rendered with the game still API. Full, uncropped captures, JPEG encoding only.",
+  "reproduce": "Copy inputs.json.gz, replay.mjs and clear.mjs into out/work/B14769/ in the clean game after npm run build:play. From the root: node out/work/B14769/replay.mjs series1 then node out/work/B14769/clear.mjs series2. Each needs a fresh output folder name.",
+  "inputs": "Same 1601 samples from the drop.ts script recorded in B14764. No direct game moves. First camera partly obstructed by a surface; second visit with adjusted free cameras and captions off. All 304 recorded state rows identical, including seat balances, positions and hand anchors.",
+  "inputsSha256": "6396ede95761c6b910afe3cc6d27ac7d590c230a3678566ff5d5ec7edf81936a",
+  "series1Sha256": "b3bfbc17226fd19fb437b881425334807fbc2260a435eb22311a352331f493fb",
+  "series2Sha256": "cfa89bdad2b4aaafce2563e7223f70140b0cab0485001d22357348041a4f853a",
+  "observation": "The ten clears the floor before reaching Donnie. At tick 1534 it is visibly separate from his hand. At 1557 the stack reaches his fingers; the right-hand world anchor is 0.003 m from its centre, not a mesh intersection measurement. Air at 1558, at rest on the table by 1600. Do not infer a grip throughout the ascent.",
+  "images": [
+    {
+      "file": "VR Poker - B14769 01 - Rising beside the crate - 800x450.jpg",
+      "tick": 1534,
+      "sha256": "0c1d084eadb0ce9acca197469132ed2f07faf76ac2225cc2d336e08b9cf6cf82",
+      "pngSha256": "e4a9383d297a9155a5666d35dc24bde21d98a4e54b969b0bd05e4822c28c65cb"
+    },
+    {
+      "file": "VR Poker - B14769 02 - At the fingertips - 800x450.jpg",
+      "tick": 1557,
+      "sha256": "511f42e06d9024bcc67c27bb1d3a8d65fba46de6dc6aafcf0cb4347e54de97ef",
+      "pngSha256": "71443b6e34e860e316bb7912342d842ee0fa599abc49ca63743551521eddddd5"
+    },
+    {
+      "file": "VR Poker - B14769 03 - Away from Donnie - 800x450.jpg",
+      "tick": 1564,
+      "sha256": "d986584d2b952c9a1e7d2ee546ddea5315c4c3e3d8db109730371039a5ef3b24",
+      "pngSha256": "62051b3d568ec200a998c0e62896bd9430bdf69862e093616de34bb814b742a5"
+    },
+    {
+      "file": "VR Poker - B14769 04 - Back at the table - 800x450.jpg",
+      "tick": 1600,
+      "sha256": "43adbc459c130ee7bb3370de7f7ad81613a498b50f21dc1870408c91f3a6ce3c",
+      "pngSha256": "deee3c2d23c361b1cadbe28a060f49119f677ce9b999ff71c2f91202725600de"
+    }
+  ]
+}

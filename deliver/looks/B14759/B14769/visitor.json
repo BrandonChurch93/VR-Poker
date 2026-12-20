@@ -1,0 +1,287 @@
+{
+ "what": "visitor",
+ "when": "Dec 20, 2026, 2:04 PM MT",
+ "commit": "73cac81a8",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "asked": "http://127.0.0.1:37557/?w=800&h=450&seed=1987",
+ "builtFrom": null,
+ "hand": 1,
+ "lineRadius": 0.16,
+ "commitSeconds": 1.2,
+ "storageRefused": true,
+ "httpStatus": 200,
+ "firstViewSeconds": 15.3,
+ "sitButton": {
+  "words": "Sit down",
+  "shown": true,
+  "disabled": false
+ },
+ "seatedSeconds": 32.3,
+ "downs": [
+  {
+   "clientXY": [
+    389,
+    588
+   ],
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "window": [
+    1280,
+    720
+   ],
+   "under": "canvas#view",
+   "onThePicture": true,
+   "tick": 3608
+  },
+  {
+   "clientXY": [
+    640,
+    701
+   ],
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "window": [
+    1280,
+    720
+   ],
+   "under": "canvas#view",
+   "onThePicture": true,
+   "tick": 5449
+  },
+  {
+   "clientXY": [
+    391,
+    591
+   ],
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "window": [
+    1280,
+    720
+   ],
+   "under": "canvas#view",
+   "onThePicture": true,
+   "tick": 6694
+  },
+  {
+   "clientXY": [
+    307,
+    595
+   ],
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "window": [
+    1280,
+    720
+   ],
+   "under": "canvas#view",
+   "onThePicture": true,
+   "tick": 6915
+  },
+  {
+   "clientXY": [
+    640,
+    701
+   ],
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "window": [
+    1280,
+    720
+   ],
+   "under": "canvas#view",
+   "onThePicture": true,
+   "tick": 7768
+  }
+ ],
+ "seed": 1987,
+ "standInsDrawn": {
+  "built": [
+   "sal",
+   "vince",
+   "donnie"
+  ],
+  "fellBack": [],
+  "flagged": 0,
+  "standIns": 23,
+  "registerKnown": true,
+  "continuing": true
+ },
+ "help": {
+  "opened": true,
+  "tick": 9744,
+  "pictureChanged": true
+ },
+ "left": {
+  "nightOver": true,
+  "reason": "left",
+  "tick": 10506,
+  "sitDownShownAgain": true,
+  "farewellTicks": 540,
+  "gameOver": true,
+  "seated": false
+ },
+ "again": {
+  "kept": null,
+  "writes": 0,
+  "storageRefused": true,
+  "sat": {
+   "sitShown": true,
+   "seated": true,
+   "night": 2,
+   "firstLine": {
+    "lineId": "E3.04",
+    "moment": "E3.m01",
+    "speaker": "Donnie",
+    "tick": 13
+   },
+   "ticks": 4,
+   "nightOver": false
+  },
+  "keptAtReload": null,
+  "reloaded": {
+   "sitShown": true,
+   "seated": true,
+   "night": 1,
+   "firstLine": {
+    "lineId": "E1.02",
+    "moment": "E1.m01",
+    "speaker": "Sal",
+    "tick": 252
+   },
+   "ticks": 244,
+   "nightOver": false
+  },
+  "faults": []
+ },
+ "ticks": {
+  "from": 12,
+  "to": 9562
+ },
+ "money": {
+  "before": 800,
+  "after": 800,
+  "held": true
+ },
+ "showdown": {
+  "endedBy": "showdown",
+  "winners": [
+   "Vince"
+  ],
+  "potStacks": 12,
+  "tie": null,
+  "shown": [
+   {
+    "seat": "Donnie",
+    "handKind": "pair",
+    "name": "pair of fives"
+   },
+   {
+    "seat": "You",
+    "handKind": "high_card",
+    "name": "seven high"
+   },
+   {
+    "seat": "Vince",
+    "handKind": "pair",
+    "name": "pair of tens"
+   },
+   {
+    "seat": "Sal",
+    "handKind": "pair",
+    "name": "pair of nines"
+   }
+  ]
+ },
+ "keysPressed": [
+  "Space",
+  "Space",
+  "KeyF",
+  "KeyF",
+  "KeyF",
+  "KeyW",
+  "KeyH",
+  "KeyL"
+ ],
+ "moveKeysPressed": [],
+ "pageErrors": [],
+ "standInsDrawnAtEnd": {
+  "built": [
+   "sal",
+   "vince",
+   "donnie"
+  ],
+  "fellBack": [],
+  "flagged": 0,
+  "standIns": 23,
+  "registerKnown": true,
+  "continuing": true
+ },
+ "played": [
+  "ante",
+  "check",
+  "keep all five",
+  "call",
+  "show"
+ ],
+ "passed": true,
+ "whole": true,
+ "steps": [
+  {
+   "tick": 3922,
+   "stage": "ante",
+   "did": "ante: 1 stack carried past the line (stack.You.14)",
+   "plan": "ante"
+  },
+  {
+   "tick": 4820,
+   "stage": "before_draw",
+   "did": "check: Space knocks on the felt",
+   "plan": "check"
+  },
+  {
+   "tick": 5655,
+   "stage": "draw",
+   "did": "keep all five: Space knocks with the free hand while the other holds the cards",
+   "plan": "keep all five"
+  },
+  {
+   "tick": 7229,
+   "stage": "after_draw",
+   "did": "call: 2 stacks carried past the line (stack.You.12, stack.You.13)",
+   "plan": "call"
+  },
+  {
+   "tick": 8162,
+   "stage": "showdown",
+   "did": "show: the cards turned face up with F and laid on the felt",
+   "plan": "show"
+  },
+  {
+   "tick": 9562,
+   "stage": "ante",
+   "did": "the hand is over: hand 2 has started"
+  }
+ ],
+ "console": []
+}

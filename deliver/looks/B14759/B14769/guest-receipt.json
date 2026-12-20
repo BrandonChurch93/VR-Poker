@@ -1,0 +1,51 @@
+{
+  "commit": "73cac81a826a385123676e4051cce6f178ae027d",
+  "tree": "c0a6863711e7740121187536d903b7ee8507e383",
+  "bundleSha256": "600006026cabb94d50b582b947bdc190aa89d68feaee722d2c27aab572754027",
+  "manifestSha256": "fb8cab22efc8d38ff96b63f66847303289bdfe5d0fc702153021fd56e26cff24",
+  "lengthsSha256": "9f24d5d6303cb6ecf98480495edda86db79ed77dd81ee60f8e63d176bc810119",
+  "hostcheckSha256": "b98401eb75944c23a49fd7024b94477477809fcc2a2d2a2491f8aa4019b5569f",
+  "visitorSha256": "7a62ea0aa3db489c04f66b3357d9d24bc4a7236e44e98a830ff3d058875ef37f",
+  "referenceTree": "4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798",
+  "referenceCopy": {
+    "verified": 15,
+    "configured": 14
+  },
+  "scope": "Local npm run build:play. Strict hostcheck --skip-build on this exact package. Normal desktop guest visit, no developer moves; not a headset, deployment or live URL test.",
+  "command": "node tools/visitor.mjs --address <local-play>/?w=800&h=450 --seed 1987 --again --storage-refused --every 0 --out out/work/B14769/guest",
+  "missing": [],
+  "states": [
+    {
+      "file": "state.before.json",
+      "sha256": "b056ade375f6ffd6b93c31fcbb9dd161bd73fe7f3ffbe99e224e401e1133a671",
+      "gzipSha256": "7e33ce96b12b80948f2be701d5376e287181836b51fa6110e1e7f4117ae98440",
+      "tick": 12,
+      "hand": 0,
+      "stage": "none",
+      "pot": 0,
+      "seats": {
+        "Donnie": 200,
+        "You": 200,
+        "Vince": 200,
+        "Sal": 200
+      }
+    },
+    {
+      "file": "state.after.json",
+      "sha256": "cd913061fe4c02bf6582827dc40341fa52d36328380e77d772ce3c61cc25677d",
+      "gzipSha256": "36eb1a0540a076ecea7119c7658587cfe59a14f5f80545bba698c1877bb3a332",
+      "tick": 9562,
+      "hand": 2,
+      "stage": "ante",
+      "pot": 0,
+      "seats": {
+        "Donnie": 170,
+        "You": 170,
+        "Vince": 290,
+        "Sal": 170
+      }
+    }
+  ],
+  "images": [],
+  "tickBasis": "Nearby state sample, not frame-locked. The game advances in stepped ticks after seating."
+}
