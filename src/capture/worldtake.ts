@@ -26,7 +26,7 @@ export interface NightOptions {
   seed?: number | null;
   mode?: Mode;
   config?: ShowcaseConfig;
-  /** The player's first five cards of the first hand dealt (the address's `cards`). */
+  /** The player's first five cards in each hand, not a tied keys redeal (the address's `cards`). */
   cards?: readonly Card[] | null;
   /** The inputs from the preset's start on, by tick counted from that start. */
   script?: readonly ScriptRow[];
@@ -62,7 +62,7 @@ export interface StartedNight {
   wristsBefore(): WristsAt[];
 }
 
-/** A deck that deals the player the given cards on the first deal; the other cards come from the night's seed. */
+/** Each hand's opening deal uses these cards for the player and the night's seed for the rest. */
 const deckWith = (cards: readonly Card[], seed: number, c: ShowcaseConfig): Card[] => {
   const same = (a: Card, b: Card) => a.rank === b.rank && a.suit === b.suit;
   const rest = freshDeck().filter((card) => !cards.some((mine) => same(mine, card)));

@@ -32,7 +32,7 @@ The moves, by your two hands:
 | Look | Pick up your five cards. They come up as a fan. |
 | Check | Knock on the table. |
 | Bet, call or raise | Push stacks past the line. To call, match what you owe. Short? Add more. To raise, add one more bet before the call settles. |
-| Fold | During betting, put all five cards face down across the line. Cards thrown at a man come back. |
+| Fold | On your betting turn, leaving even one card face down past the line folds your whole hand. Cards thrown at a man come back. |
 | Draw | Slide the cards you do not want, face down, toward Sal. To keep all five, knock. |
 | Show | On your turn, lay your cards face up or turn the fan to the men. Too early? Turn them back toward you and show again. |
 
@@ -43,7 +43,7 @@ At a desktop, the mouse hands:
 | --- | --- |
 | Move the mouse | You start with the right hand. The left can pick up stacks or the roll if it is free and closer. Switching browser tabs stops a drag but keeps your grip. Press and hold again to carry the item. |
 | Press on a thing | The hand takes it. Keep the button down to carry it over the table. A press on the handle of the lamp's chain pulls it once (lean to it with E). A press on the peanuts in the bowl takes one peanut, F eats it; a press on the bowl's rim takes the bowl. |
-| Let the button go | Slowly: the thing is put down. While moving fast: it is thrown. With the pointer on a man, a firecracker, a dart, a ball, a die, a peanut or a loose quarter is thrown at him when you let go; so is a glass at Sal. Aim at the dartboard or a clear spot on the back wall and release to throw a dart or ball there. Stacks let go past the line are your bet. Your whole hand of cards let go past the line in a betting round is a fold. |
+| Let the button go | Slowly: the thing is put down. While moving fast: it is thrown. With the pointer on a man, a firecracker, a dart, a ball, a die, a peanut or a loose quarter is thrown at him when you let go; so is a glass at Sal. Aim at the dartboard or a clear spot on the back wall and release to throw a dart or ball there. Stacks let go past the line are your bet. On your betting turn, even one card left past the line folds your whole hand. |
 | Toss cash to a man | Pick up one of your stacks or a money roll. Keep the mouse button down, aim at a man and press Shift+T. He keeps the whole amount if it hits him. It is not a bet. |
 | Look at a card or trade it | Hold your cards and press F to see them. Press Tab and release the button to free your other hand. Press and hold a card to look at it. Release without dragging to slip it back. At the draw, drag up to three cards past the line, one at a time. Move your free hand away from the cards when you're done. Tab back, then press and release on your side to put down the fan. |
 | Toss cards at a man | Hold one card or your whole hand. Keep the mouse button down, aim at a man and press Shift+T. The cards come back to your place. This does not fold or trade them. |
@@ -78,7 +78,7 @@ At a desktop, the mouse hands:
 1. **Ante.** Hold the mouse button on a stack, carry it past the stitched line and let go. If the lower edge of the table is out of view, drag on empty space to look down.
 2. **Look.** Hold your five cards and press `F` once to see the fan. Press `Tab` or `Q`, then release the mouse button to keep the fan in one hand and use the other.
 3. **Bet.** If you owe nothing, knock with `Space` to check or push a bet past the line. A bet is one $10 stack before the draw and two after.
-4. **Call or raise.** Against an opening bet after the draw, carry two stacks past the line to call. If you put down just one, it stays there. Add the second. To raise instead, put four across in all, before the call settles. The game counts the stacks after 1.2 seconds at rest. Instead of dragging, use `A` to call or `B` to raise. To fold, lay all five cards face down on the felt past the line, or press `X`. Throwing them at someone brings them back.
+4. **Call or raise.** Against an opening bet after the draw, carry two stacks past the line to call. If you put down just one, it stays there. Add the second. To raise instead, put four across in all, before the call settles. The game counts the stacks after 1.2 seconds at rest. Instead of dragging, use `A` to call or `B` to raise. To fold, press `X` or lay your cards face down past the line. Leaving even one there folds the whole hand. At the draw, the same move trades that card instead.
 5. **Draw.** With the free hand, drag up to three unwanted cards out of the fan, one at a time, past the line toward Sal. Knock to keep all five. Switch back to the fan, press and release over your side of the felt to put it down.
 6. **Show.** Wait for your turn at showdown. Press `S`, or pick up the fan and press `F` twice to face the men. If you turned it too early, face the cards toward yourself again before showing. Holding the original pose does not count as another try.
 
@@ -179,7 +179,7 @@ Added to the address after `?`, joined by `&`. They are never shown on the page.
 | `tier` | The quality tier: `rough`, `preview` or `film` | `?tier=film` |
 | `seed` | The seed of the night, 0 to 4294967295; with none, live play draws one at "Sit down" | `?seed=1987` |
 | `preset` | Where the night stands at the start: `night.first`, `hand.whole`, `review.hand`, `keys.hand`, `shop.flare`, `gag.use.darts.bull` and the rest (`FILMING.md`, section 3) | `?preset=hand.whole` |
-| `cards` | The player's first five cards of the first hand dealt | `?cards=As,Kd,10h,9c,2s` |
+| `cards` | Your first five cards in each hand. A tie for the keys gets a fresh deal without these preset cards. | `?cards=As,Kd,10h,9c,2s` |
 | `line` | One row of `script/lines.json`, said at the start | `?line=A1.01` |
 | `gag` | One gag of the buy menu, played from the start (`src/shop/gags.ts`) | `?gag=buy.flare` |
 | `captions` | `0` hides the captions, `1` shows them (`captions.captureSwitch`) | `?captions=0` |

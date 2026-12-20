@@ -67,7 +67,7 @@ export const copy = {
       ["Look", "Pick up your five cards. They come up as a fan."],
       ["Check", "Knock on the table."],
       ["Bet, call or raise", "Push stacks past the line. To call, match what you owe. Short? Add more. To raise, add one more bet before the call settles."],
-      ["Fold", "During betting, put all five cards face down across the line. Cards thrown at a man come back."],
+      ["Fold", "On your betting turn, leaving even one card face down past the line folds your whole hand. Cards thrown at a man come back."],
       ["Draw", "Slide the cards you do not want, face down, toward Sal. To keep all five, knock."],
       ["Show", "On your turn, lay your cards face up or turn the fan to the men. Too early? Turn them back toward you and show again."],
     ],
