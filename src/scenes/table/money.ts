@@ -416,7 +416,7 @@ export const breakRoll = (things: ThingsSlice, seat: SeatName, tick: number, clo
   } else startPath(roll, [hold[0], hold[2]], qLying(0), tick, clock, { then: "away", ...(by ? { delayTicks: rollInWaitTicks(clock), by: { seat: by, kind: "roll_in" as const, nth: 0, of: 1 } } : {}) });
   // A single physical column at the first clear pile; the normal stamp, scatter, timing and ownership apply.
   const column = wholePrice && seat === "You" && by && rolls.length === 1 && !moneyOf(things, seat).length &&
-    roll.where === "table" && roll.heldBy === null && !isPastLineOf(seat, [roll.p[0], roll.p[2]]) &&
+    (inHisHand || (roll.where === "table" && !isPastLineOf(seat, [roll.p[0], roll.p[2]]))) &&
     reserveFree(things, seat, 0) ? 0 : undefined;
   const change = bringStacks(things, seat, breaker, worth, tick, clock, by ? { seat: by, kind: "change_out" } : undefined, undefined, column);
   // Which break each piece is of (handsteps.ts, breakOf: one "break a roll" of his is one roll's; B8788).
