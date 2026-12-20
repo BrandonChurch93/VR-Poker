@@ -1,0 +1,36 @@
+a7807808a38a3b022144712ff157de1e447cd6bc
+Estimate 120s; cap 240s: npm test -- tests/room.shaders.test.ts --maxWorkers=1 --reporter=verbose
+Sun Dec 20 22:25:12 UTC 2026
+
+> vr-poker@0.0.0 test
+> vitest run tests/room.shaders.test.ts --maxWorkers=1 --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/game[39m
+
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Suites 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[46m browser [49m[39m tests/room.shaders.test.ts[2m [ tests/room.shaders.test.ts ][22m
+[31m[1mError[22m: Cannot find module '../../pipeline/blender/sal/sal.json' imported from /home/user/workspace/game/src/faces/rest.ts[39m
+[36m [2m❯[22m src/faces/rest.ts:[2m4:1[22m[39m
+    [90m  2|[39m // (pipeline/blender/<man>/<man>.json, presets.neutral): the same pose…
+    [90m  3|[39m // end on (pipeline/faces/FORMAT.md, section 3). It is read here, neve…
+    [90m  4|[39m [35mimport[39m sal [35mfrom[39m [32m"../../pipeline/blender/sal/sal.json"[39m[33m;[39m
+    [90m   |[39m [31m^[39m
+    [90m  5|[39m [35mimport[39m vincePresets [35mfrom[39m [32m"../../pipeline/heads/vince/presets.json"[39m[33m;[39m
+    [90m  6|[39m [35mimport[39m { config [35mas[39m defaultConfig[33m,[39m shapeNames } [35mfrom[39m [32m"../core/config"[39m[33m;[39m
+[90m [2m❯[22m src/faces/face.ts:[2m16:1[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ code: 'ERR_MODULE_NOT_FOUND' }[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [2mno tests[22m
+[2m   Start at [22m 22:25:15
+[2m   Duration [22m 4.64s[2m (transform 2.66s, setup 0ms, import 0ms, tests 0ms, environment 0ms)[22m
+
+exit=1
+Sun Dec 20 22:25:20 UTC 2026

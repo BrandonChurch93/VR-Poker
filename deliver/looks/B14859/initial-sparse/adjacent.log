@@ -1,0 +1,83 @@
+a7807808a38a3b022144712ff157de1e447cd6bc
+Estimate 250s; cap 500s: npm test -- tests/case-placement/ tests/case-entry-b14839/ tests/opener-release-reach/ tests/hands.mouse-beer.test.ts tests/hands.qa5-beer-case.test.ts tests/hands.qa5-scripted-beer.test.ts tests/table.beer.test.ts tests/table.beercap.test.ts tests/table.rankingput.test.ts tests/table.offcardhand.test.ts tests/table.far.test.ts tests/hands.mouse-drop.test.ts tests/hands.house-card.test.ts tests/house-card-tap/ tests/house-contact/ tests/shop-opening/ --maxWorkers=1 --reporter=verbose
+Sun Dec 20 22:25:20 UTC 2026
+
+> vr-poker@0.0.0 test
+> vitest run tests/case-placement/ tests/case-entry-b14839/ tests/opener-release-reach/ tests/hands.mouse-beer.test.ts tests/hands.qa5-beer-case.test.ts tests/hands.qa5-scripted-beer.test.ts tests/table.beer.test.ts tests/table.beercap.test.ts tests/table.rankingput.test.ts tests/table.offcardhand.test.ts tests/table.far.test.ts tests/hands.mouse-drop.test.ts tests/hands.house-card.test.ts tests/house-card-tap/ tests/house-contact/ tests/shop-opening/ --maxWorkers=1 --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/game[39m
+
+ [31m×[39m [30m[42m unit [49m[39m tests/table.far.test.ts[2m > [22mthe table's lamp's pass on the rough tier (B886, B967)[2m > [22mas it stands: 6 draws or fewer, one of them the caster, and the six kinds of B967 and B1045 cast nothing at rest[32m 209[2mms[22m[39m
+[31m   → Cannot find module '../../pipeline/blender/sal/sal.json' imported from /home/user/workspace/game/src/faces/rest.ts[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/table.far.test.ts[2m > [22mthe table's lamp's pass on the rough tier (B886, B967)[2m > [22mwith both asked off (?tableOneCaster=0&tableRestNoShadow=none) it is more than 8: the count before the change[32m 65[2mms[22m[39m
+[31m   → Cannot find module '../../pipeline/blender/sal/sal.json' imported from /home/user/workspace/game/src/faces/rest.ts[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/table.far.test.ts[2m > [22mthe table's lamp's pass on the rough tier (B886, B967)[2m > [22ma kind casts again while one of it is in a hand, and a lifted ashtray leaves the caster and casts by itself[32m 55[2mms[22m[39m
+[31m   → Cannot find module '../../pipeline/blender/sal/sal.json' imported from /home/user/workspace/game/src/faces/rest.ts[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/table.far.test.ts[2m > [22mthe table's lamp's pass on the rough tier (B886, B967)[2m > [22ma thing the world itself moves is not at rest: a pushed ashtray is out of the caster from the first moving tick to the tick it sleeps; a pushed cap, peanut bowl and cigar box cast for as long[32m 54[2mms[22m[39m
+[31m   → Cannot find module '../../pipeline/blender/sal/sal.json' imported from /home/user/workspace/game/src/faces/rest.ts[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/table.far.test.ts[2m > [22mthe table's lamp's pass on the rough tier (B886, B967)[2m > [22mfilm: no caster is built and the six kinds cast at rest[32m 58[2mms[22m[39m
+[31m   → Cannot find module '../../pipeline/blender/sal/sal.json' imported from /home/user/workspace/game/src/faces/rest.ts[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Suites 16 [49m[22m[31m⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.house-card.test.ts[2m [ tests/hands.house-card.test.ts ][22m
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.mouse-beer.test.ts[2m [ tests/hands.mouse-beer.test.ts ][22m
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.mouse-drop.test.ts[2m [ tests/hands.mouse-drop.test.ts ][22m
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.qa5-beer-case.test.ts[2m [ tests/hands.qa5-beer-case.test.ts ][22m
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.qa5-scripted-beer.test.ts[2m [ tests/hands.qa5-scripted-beer.test.ts ][22m
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/table.beer.test.ts[2m [ tests/table.beer.test.ts ][22m
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/table.beercap.test.ts[2m [ tests/table.beercap.test.ts ][22m
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/table.offcardhand.test.ts[2m [ tests/table.offcardhand.test.ts ][22m
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/table.rankingput.test.ts[2m [ tests/table.rankingput.test.ts ][22m
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/case-entry-b14839/closure.test.ts[2m [ tests/case-entry-b14839/closure.test.ts ][22m
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/case-placement/opener.test.ts[2m [ tests/case-placement/opener.test.ts ][22m
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/house-card-tap/desktop.test.ts[2m [ tests/house-card-tap/desktop.test.ts ][22m
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/house-contact/closed.test.ts[2m [ tests/house-contact/closed.test.ts ][22m
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/house-contact/open.test.ts[2m [ tests/house-contact/open.test.ts ][22m
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/opener-release-reach/night.test.ts[2m [ tests/opener-release-reach/night.test.ts ][22m
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/shop-opening/price.test.ts[2m [ tests/shop-opening/price.test.ts ][22m
+[31m[1mError[22m: Cannot find module '../../pipeline/blender/sal/sal.json' imported from /home/user/workspace/game/src/faces/rest.ts[39m
+[36m [2m❯[22m src/faces/rest.ts:[2m4:1[22m[39m
+    [90m  2|[39m // (pipeline/blender/<man>/<man>.json, presets.neutral): the same pose…
+    [90m  3|[39m // end on (pipeline/faces/FORMAT.md, section 3). It is read here, neve…
+    [90m  4|[39m [35mimport[39m sal [35mfrom[39m [32m"../../pipeline/blender/sal/sal.json"[39m[33m;[39m
+    [90m   |[39m [31m^[39m
+    [90m  5|[39m [35mimport[39m vincePresets [35mfrom[39m [32m"../../pipeline/heads/vince/presets.json"[39m[33m;[39m
+    [90m  6|[39m [35mimport[39m { config [35mas[39m defaultConfig[33m,[39m shapeNames } [35mfrom[39m [32m"../core/config"[39m[33m;[39m
+[90m [2m❯[22m src/faces/face.ts:[2m16:1[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ code: 'ERR_MODULE_NOT_FOUND' }[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/21]⎯[22m[39m
+
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 5 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/table.far.test.ts[2m > [22mthe table's lamp's pass on the rough tier (B886, B967)[2m > [22mas it stands: 6 draws or fewer, one of them the caster, and the six kinds of B967 and B1045 cast nothing at rest
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/table.far.test.ts[2m > [22mthe table's lamp's pass on the rough tier (B886, B967)[2m > [22mwith both asked off (?tableOneCaster=0&tableRestNoShadow=none) it is more than 8: the count before the change
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/table.far.test.ts[2m > [22mthe table's lamp's pass on the rough tier (B886, B967)[2m > [22ma kind casts again while one of it is in a hand, and a lifted ashtray leaves the caster and casts by itself
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/table.far.test.ts[2m > [22mthe table's lamp's pass on the rough tier (B886, B967)[2m > [22ma thing the world itself moves is not at rest: a pushed ashtray is out of the caster from the first moving tick to the tick it sleeps; a pushed cap, peanut bowl and cigar box cast for as long
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/table.far.test.ts[2m > [22mthe table's lamp's pass on the rough tier (B886, B967)[2m > [22mfilm: no caster is built and the six kinds cast at rest
+[31m[1mError[22m: Cannot find module '../../pipeline/blender/sal/sal.json' imported from /home/user/workspace/game/src/faces/rest.ts[39m
+[36m [2m❯[22m src/faces/rest.ts:[2m4:1[22m[39m
+    [90m  2|[39m // (pipeline/blender/<man>/<man>.json, presets.neutral): the same pose…
+    [90m  3|[39m // end on (pipeline/faces/FORMAT.md, section 3). It is read here, neve…
+    [90m  4|[39m [35mimport[39m sal [35mfrom[39m [32m"../../pipeline/blender/sal/sal.json"[39m[33m;[39m
+    [90m   |[39m [31m^[39m
+    [90m  5|[39m [35mimport[39m vincePresets [35mfrom[39m [32m"../../pipeline/heads/vince/presets.json"[39m[33m;[39m
+    [90m  6|[39m [35mimport[39m { config [35mas[39m defaultConfig[33m,[39m shapeNames } [35mfrom[39m [32m"../core/config"[39m[33m;[39m
+[90m [2m❯[22m src/faces/face.ts:[2m16:1[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ code: 'ERR_MODULE_NOT_FOUND' }[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/21]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m17 failed[39m[22m[90m (17)[39m
+[2m      Tests [22m [1m[31m5 failed[39m[22m[90m (5)[39m
+[2m   Start at [22m 22:25:25
+[2m   Duration [22m 11.09s[2m (transform 2.42s, setup 0ms, import 96ms, tests 442ms, environment 2ms)[22m
+
+exit=1
+Sun Dec 20 22:25:36 UTC 2026

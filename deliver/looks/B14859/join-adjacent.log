@@ -1,0 +1,322 @@
+c07cb2e9fd10097cd07ad30d1755777b05129a38
+Estimate 260s; cap 520s: npm test -- tests/hands.mouse-beer.test.ts tests/hands.qa5-beer-case.test.ts tests/hands.qa5-scripted-beer.test.ts tests/table.beer.test.ts tests/table.beercap.test.ts tests/table.rankingput.test.ts tests/table.offcardhand.test.ts tests/table.far.test.ts tests/hands.mouse-drop.test.ts tests/hands.house-card.test.ts tests/house-card-tap/ tests/house-contact/ tests/shop-opening/ --maxWorkers=1 --reporter=verbose
+Sun Dec 20 22:30:44 UTC 2026
+Filesystem     1024-blocks    Used Available Capacity Mounted on
+/dev/root         25793428 8528420  16987012      34% /
+
+> vr-poker@0.0.0 test
+> vitest run tests/hands.mouse-beer.test.ts tests/hands.qa5-beer-case.test.ts tests/hands.qa5-scripted-beer.test.ts tests/table.beer.test.ts tests/table.beercap.test.ts tests/table.rankingput.test.ts tests/table.offcardhand.test.ts tests/table.far.test.ts tests/hands.mouse-drop.test.ts tests/hands.house-card.test.ts tests/house-card-tap/ tests/house-contact/ tests/shop-opening/ --maxWorkers=1 --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/game[39m
+
+[90mstdout[2m | tests/table.far.test.ts[2m > [22m[2mthe table's lamp's pass on the rough tier (B886, B967)[2m > [22m[2mas it stands: 6 draws or fewer, one of them the caster, and the six kinds of B967 and B1045 cast nothing at rest
+[22m[39mMEASURED rough, picture T at rest, no page: the lamp's pass of the table 3 draws: lighter.body, lighter.lid, table.caster; the caster 12190 triangles
+
+[90mstdout[2m | tests/table.far.test.ts[2m > [22m[2mthe table's lamp's pass on the rough tier (B886, B967)[2m > [22m[2mwith both asked off (?tableOneCaster=0&tableRestNoShadow=none) it is more than 8: the count before the change
+[22m[39mMEASURED rough, both asked off: the lamp's pass of the table 20 draws
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.far.test.ts[2m > [22mthe table's lamp's pass on the rough tier (B886, B967)[2m > [22mas it stands: 6 draws or fewer, one of them the caster, and the six kinds of B967 and B1045 cast nothing at rest[33m 4867[2mms[22m[39m
+[90mstdout[2m | tests/table.far.test.ts[2m > [22m[2mthe table's lamp's pass on the rough tier (B886, B967)[2m > [22m[2ma kind casts again while one of it is in a hand, and a lifted ashtray leaves the caster and casts by itself
+[22m[39mMEASURED rough: the caster 12190 triangles with the ashtray at rest, 11824 with it in a hand; the lamp's pass 3 draws at rest, 4 lifted
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.far.test.ts[2m > [22mthe table's lamp's pass on the rough tier (B886, B967)[2m > [22mwith both asked off (?tableOneCaster=0&tableRestNoShadow=none) it is more than 8: the count before the change[33m 846[2mms[22m[39m
+[90mstdout[2m | tests/table.far.test.ts[2m > [22m[2mthe table's lamp's pass on the rough tier (B886, B967)[2m > [22m[2ma thing the world itself moves is not at rest: a pushed ashtray is out of the caster from the first moving tick to the tick it sleeps; a pushed cap, peanut bowl and cigar box cast for as long
+[22m[39mMEASURED rough: a ashtray pushed at 0.73 m/s went 51.3 mm in 13 moving ticks and slept on tick 14
+MEASURED rough: a cap pushed at 0.64 m/s went 49.6 mm in 14 moving ticks and slept on tick 15
+MEASURED rough: a peanut_bowl pushed at 0.7 m/s went 47.1 mm in 13 moving ticks and slept on tick 14
+MEASURED rough: a cigar_box pushed at 0.7 m/s went 47.1 mm in 13 moving ticks and slept on tick 14
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.far.test.ts[2m > [22mthe table's lamp's pass on the rough tier (B886, B967)[2m > [22ma kind casts again while one of it is in a hand, and a lifted ashtray leaves the caster and casts by itself[33m 812[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.far.test.ts[2m > [22mthe table's lamp's pass on the rough tier (B886, B967)[2m > [22ma thing the world itself moves is not at rest: a pushed ashtray is out of the caster from the first moving tick to the tick it sleeps; a pushed cap, peanut bowl and cigar box cast for as long[33m 936[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.far.test.ts[2m > [22mthe table's lamp's pass on the rough tier (B886, B967)[2m > [22mfilm: no caster is built and the six kinds cast at rest[33m 3005[2mms[22m[39m
+[90mstdout[2m | tests/hands.house-card.test.ts[2m > [22m[2mthe house card in the hand[2m > [22m[2mthe grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands
+[22m[39mhouse card's grip, MEASURED (left, rough): points between the faces 0; through none; skin off the card, mm: thumb pad 0.33, index 0.32, middle 0.38, ring 0.26, little 0.40, palm 2.21
+
+[90mstdout[2m | tests/hands.house-card.test.ts[2m > [22m[2mthe house card in the hand[2m > [22m[2mthe grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands
+[22m[39mhouse card's grip, MEASURED (left, film): points between the faces 0; through none; skin off the card, mm: thumb pad 0.33, index 0.32, middle 0.38, ring 0.26, little 0.32, palm 2.13
+
+[90mstdout[2m | tests/hands.house-card.test.ts[2m > [22m[2mthe house card in the hand[2m > [22m[2mthe grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands
+[22m[39mhouse card's grip, MEASURED (right, rough): points between the faces 0; through none; skin off the card, mm: thumb pad 0.46, index 0.43, middle 0.37, ring 0.25, little 0.52, palm 2.39
+
+[90mstdout[2m | tests/hands.house-card.test.ts[2m > [22m[2mthe house card in the hand[2m > [22m[2mthe grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands
+[22m[39mhouse card's grip, MEASURED (right, film): points between the faces 0; through none; skin off the card, mm: thumb pad 0.39, index 0.31, middle 0.37, ring 0.25, little 0.30, palm 2.11
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.house-card.test.ts[2m > [22mthe house card in the hand[2m > [22mthe grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands[33m 553[2mms[22m[39m
+[90mstdout[2m | tests/hands.house-card.test.ts[2m > [22m[2mthe house card in the hand[2m > [22m[2mat the hold and through a carry on the real table, either hand: no point of the skin between the card's two faces at any tick the grip is blended in, on both tiers
+[22m[39mhouse card carried, MEASURED (the mouse on the left hand, taken by right and left): 505 ticks in the blended grip (12 more while it blends in), 2 different states of the hand, carried 0.306 m from where it lay; most points between the faces on either tier 0; through: none
+
+[90mstdout[2m | tests/hands.house-card.test.ts[2m > [22m[2mthe house card in the hand[2m > [22m[2mat the hold and through a carry on the real table, either hand: no point of the skin between the card's two faces at any tick the grip is blended in, on both tiers
+[22m[39mhouse card carried, MEASURED (the mouse on the right hand, taken by right and left): 505 ticks in the blended grip (12 more while it blends in), 2 different states of the hand, carried 0.306 m from where it lay; most points between the faces on either tier 0; through: none
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.house-card.test.ts[2m > [22mthe house card in the hand[2m > [22mat the hold and through a carry on the real table, either hand: no point of the skin between the card's two faces at any tick the grip is blended in, on both tiers[33m 17059[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-beer.test.ts[2m > [22m[2ma beer out of the case and its cap off by the mouse alone[2m > [22m[2mno lean: nothing; leaning, a press on the case's open top takes a sealed beer standing in the hand; stood on the felt; the opener at its cap pops it; the opener laid and taken again; a second beer
+[22m[39mbeer by the mouse, MEASURED: a sealed beer in the left hand 38 ticks after the press on the case, standing 1.000 in the hand; cap off 14 ticks after the pointer came on the beer, the opener (left) 18.4 mm from the cap at its nearest (the table's bar 55), its wrist 0.386 m from the shoulder there; the opener taken again by the left hand; a second beer in the left hand 38 ticks after its press, standing 1.000; over the whole run the largest wrist step 36.7 mm, the wrists 0.201 m apart at the least
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-beer.test.ts[2m > [22ma beer out of the case and its cap off by the mouse alone[2m > [22mthe beer the hand closes on is the table's bottle, and the opener's place is inside the table's bar[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-beer.test.ts[2m > [22ma beer out of the case and its cap off by the mouse alone[2m > [22mno lean: nothing; leaning, a press on the case's open top takes a sealed beer standing in the hand; stood on the felt; the opener at its cap pops it; the opener laid and taken again; a second beer[33m 8573[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-drop.test.ts[2m > [22m[2ma quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5)[2m > [22m[2mloose quarter pickup (Shift: false), then an actual throw at Donnie
+[22m[39mpicked { shift: [33mfalse[39m, ids: [ [32m'made.1'[39m ], primary: [32m'made.1'[39m }
+thrown {
+  shift: [33mfalse[39m,
+  hits: [ [32m'made.1'[39m ],
+  releaseTicks: [ [33m1745[39m ],
+  answers: [ [32m'use.quarters.hit.donnie'[39m ],
+  spent: [ [32m'quarters:house:10'[39m ],
+  wristMost: [33m0.5599990485764418[39m,
+  stepMost: [33m0.03993307112081422[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-drop.test.ts[2m > [22ma quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5)[2m > [22mloose quarter pickup (Shift: false), then an actual throw at Donnie[33m 7907[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-drop.test.ts[2m > [22m[2ma quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5)[2m > [22m[2mloose quarter pickup (Shift: true), then an actual throw at Donnie
+[22m[39mpicked {
+  shift: [33mtrue[39m,
+  ids: [
+    [32m'made.1'[39m,
+    [32m'made.1.2'[39m,
+    [32m'made.1.3'[39m,
+    [32m'made.1.4'[39m,
+    [32m'made.1.5'[39m,
+    [32m'made.1.6'[39m
+  ],
+  primary: [32m'made.1'[39m
+}
+thrown {
+  shift: [33mtrue[39m,
+  hits: [
+    [32m'made.1'[39m,
+    [32m'made.1.2'[39m,
+    [32m'made.1.3'[39m,
+    [32m'made.1.4'[39m,
+    [32m'made.1.5'[39m,
+    [32m'made.1.6'[39m
+  ],
+  releaseTicks: [ [33m1745[39m ],
+  answers: [ [32m'use.quarters.hit.donnie'[39m ],
+  spent: [ [32m'quarters:house:10'[39m ],
+  wristMost: [33m0.5599990485764418[39m,
+  stepMost: [33m0.03993307112081422[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-drop.test.ts[2m > [22ma quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5)[2m > [22mloose quarter pickup (Shift: true), then an actual throw at Donnie[33m 5396[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-drop.test.ts[2m > [22ma quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5)[2m > [22mcancel before a Shift pickup reaches the coin, retry plain: no surviving scoop[33m 5315[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-drop.test.ts[2m > [22ma quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5)[2m > [22mleft Shift pickup stays latched on blur, then resumes without Shift[33m 5178[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-drop.test.ts[2m > [22ma quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5)[2m > [22mShift on a bought pair of dice leaves the ordinary pair intact[33m 3124[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-drop.test.ts[2m > [22m[2ma quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5)[2m > [22m[2mcarried, the pointer on his own glass, the button's up: the table says it landed in that glass, the glass and the shop count it, the glass has not moved, the wrist on the arm
+[22m[39mMEASURED a quarter dropped in his own glass from the right hand: left it 35 ticks after the up; rows landed on glass.You, 38 ticks after the up; the glass counts 1, the shop 1; the glass from (0.238, 0.782, 0.328) to (0.238, 0.782, 0.328), 0.0 mm; the quarter is away; wrist at most 0.560 m (arm 0.560); largest wrist step 14.5 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-drop.test.ts[2m > [22ma quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5)[2m > [22mthe quarter and the peanut are the things dropped in, the quarter still one thrown at a man, and the let-go is inside the table's own mouth[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-drop.test.ts[2m > [22ma quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5)[2m > [22mcarried, the pointer on his own glass, the button's up: the table says it landed in that glass, the glass and the shop count it, the glass has not moved, the wrist on the arm[33m 4763[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-drop.test.ts[2m > [22m[2ma quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5)[2m > [22m[2mthe pointer on the felt, the button's up: laid as before, no glass counts it
+[22m[39mMEASURED a quarter let go over the felt: at (0.118, 0.741, 0.323) table; rows felt; the shop counts 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-drop.test.ts[2m > [22ma quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5)[2m > [22mthe pointer on the felt, the button's up: laid as before, no glass counts it[33m 3976[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-drop.test.ts[2m > [22m[2ma quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5)[2m > [22m[2mthe pointer on a glass the arm does not reach from the seat, the button's up: not dropped in, the arm is not made longer and the glass is not brought
+[22m[39mMEASURED a quarter let go with the pointer on glass.Sal, 1.297 m from the shoulder: the quarter at (0.179, 0.741, 0.315) table; the glass moved 0.0 mm; the shop counts 0; wrist at most 0.560 m; largest wrist step 37.1 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-drop.test.ts[2m > [22ma quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5)[2m > [22mthe pointer on a glass the arm does not reach from the seat, the button's up: not dropped in, the arm is not made longer and the glass is not brought[33m 4066[2mms[22m[39m
+[90mstdout[2m | tests/hands.qa5-beer-case.test.ts
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[90mstdout[2m | tests/hands.qa5-beer-case.test.ts[2m > [22m[2msealed case take and opener pop before the first deal
+[22m[39mprompt [33m250[39m [{"actor":"You","what":"ante"},5,200,30]
+near miss [33m538[39m
+{"tick":2076,"wager":"[{\"actor\":\"You\",\"what\":\"ante\"},5,200,30]","cues":[["beer.take","beer_bottle.0",684],["beer.pop","beer_bottle.0",1489]],"told":[["beer.take",684,684],["beer.pop",1489,1489]],"lines":[["C4.03","Sal","C4.m01",684,749],["C4.05","Donnie","C4.m03",1489,1501]]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.qa5-beer-case.test.ts[2m > [22msealed case take and opener pop before the first deal[33m 7450[2mms[22m[39m
+[90mstdout[2m | tests/hands.qa5-scripted-beer.test.ts[2m > [22m[2mcase, sealed sip, opener and real drink with scripted fingers before the deal
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+enter [33m396[39m [ [33m-0.7899999551064544[39m, [33m0.7499999995178503[39m, [33m0.7859999741253672[39m ] [1mnull[22m [90mundefined[39m
+{"sealed":true,"tick":813,"fill":1,"after":1,"litres":0,"drinks":[],"transfers":0,"missed":[],"sipGap":0.06600000000000006,"dipped":0.08715575548121057,"up":1,"held":"left"}
+place [33m903[39m [ [33m-0.17653151871290518[39m, [33m0.807999997969386[39m, [33m0.3633843294648576[39m ] beer_bottle.0 [ [33m-0.15[39m, [33m0.856[39m, [33m0.38[39m ]
+tool [33m1171[39m [ [33m-0.534594144695592[39m, [33m0.488745036944992[39m, [33m0.9072666974086048[39m ] [1mnull[22m [ [33m-0.15[39m, [33m0.855[39m, [33m0.38[39m ]
+cap [33m1397[39m [ [33m-0.144767931230134[39m, [33m1.0267450356644388[39m, [33m0.4053878249110976[39m ] bottle_opener [ [33m-0.15[39m, [33m0.855[39m, [33m0.38[39m ]
+bottle drift [33m0[39m made [33m421[39m cap [ [33m-0.15[39m, [33m0.97[39m, [33m0.38[39m ]
+regrasp [33m2003[39m [ [33m-0.17653151871290518[39m, [33m0.806999997969386[39m, [33m0.3633843294648576[39m ] beer_bottle.0 [ [33m-0.15[39m, [33m0.855[39m, [33m0.38[39m ]
+{"sealed":false,"tick":2282,"fill":1,"after":0.8012566000108773,"litres":0.07055390699613856,"sipL":0.07055390699613799,"sipTick":2218,"drinks":[2129],"transfers":57,"missed":[],"sipGap":0.06600000000000006,"dipped":0.08715575548121057,"up":1,"held":"left"}
+{"phase":"eyes down","tick":2350,"cardsChecked":2100,"deck":52,"wager":"[{\"actor\":\"You\",\"what\":\"ante\"},5,200,30]","drinks":[2129],"transfers":57,"missed":[],"speaking":["C4.03","C4.05"],"changes":[[422,"close","beer_bottle.0",[-0.7899999551064544,0.7499999995178503,0.7859999741253672],[-0.8419082,0.7511167,0.7474524]],[918,"release",null,[-0.17653151871290518,0.807999997969386,0.3633843294648576],[-0.15,0.855,0.38]],[1177,"grasp","bottle_opener",[-0.534594144695592,0.488745036944992,0.9072666974086048],[-0.15,0.855,0.38]],[1823,"open",null,[-0.534594144695592,0.488745036944992,0.9072666974086048],[-0.15,0.855,0.38]],[1999,"regrasp","beer_bottle.0",[-0.17653151871290518,0.806999997969386,0.3633843294648576],[-0.15,0.855,0.38]]],"cues":[["beer.take",422],["beer.pop",1404],["beer.drink",2129]],"news":[["beer.take",422,422],["beer.pop",1404,1404]],"lines":[["C4.03","Sal",422,434],["C4.05","Donnie",1404,1416]],"capMin":0.02000000000025002,"longest":54,"peaks":{"raw lean":[0.2836811590500857,334,"lean"],"raw reach":[0.5146770078007221,1993,"touch"],"raw sleeve":[0.5146770078007221,1993,"touch"],"solved lean":[0.2836811590500857,334,"lean"],"solved reach":[0.5146770085390739,1993,"touch"],"solved sleeve":[0.5146770085390739,1993,"touch"],"collision":[-0.07853077836014125,717,"tip"],"under":[-0.017000003908932082,1993,"touch"],"raw head mps":[0.69291160338922,312,"lean"],"raw left mps":[1.57033955555556,1868,"retract"],"raw right mps":[0,252,"look"],"solved head mps":[0.6929101342511903,312,"lean"],"solved left mps":[1.5703380000000022,1156,"tool"],"solved right mps":[0,252,"look"],"gap":[7.47682180266205e-8,704,"tip"]},"faults":{}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.qa5-scripted-beer.test.ts[2m > [22mcase, sealed sip, opener and real drink with scripted fingers before the deal[33m 7341[2mms[22m[39m
+[90mstdout[2m | tests/table.beer.test.ts[2m > [22m[2ma bought beer holds beer (B2817, 5)[2m > [22m[2mmade full: the bought beer is a thing that holds liquid, its fill the one the table names for it, over 0; the bought whiskey bottle and the bought glass as before
+[22m[39mMEASURED the bought beer: kind beer_bottle, fill 1, where table; the bought whiskey bottle: fill 1.
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.beer.test.ts[2m > [22ma bought beer holds beer (B2817, 5)[2m > [22mmade full: the bought beer is a thing that holds liquid, its fill the one the table names for it, over 0; the bought whiskey bottle and the bought glass as before[33m 548[2mms[22m[39m
+[90mstdout[2m | tests/table.beer.test.ts[2m > [22m[2ma bought beer holds beer (B2817, 5)[2m > [22m[2mit pours: held upright it loses nothing; leant 45, 80 and 120 degrees it loses beer at each lean, a spill row names it each time, its fill is the most a bottle of its shape holds at that lean, and past the level it is empty; the rows' amounts sum to what it lost
+[22m[39mMEASURED a bought beer held at (0.1, 1.0, 0.45), full 1:
+  leant 45 degrees (read 45.0): fill 1.000 to 0.870, the most at that lean 0.870; 1 spill rows, 0.130 in all
+  leant 80 degrees (read 80.0): fill 0.870 to 0.338, the most at that lean 0.338; 1 spill rows, 0.532 in all
+  leant 120 degrees (read 120.0): fill 0.338 to 0.000, the most at that lean 0.000; 1 spill rows, 0.338 in all
+
+[90mstdout[2m | tests/table.beer.test.ts[2m > [22m[2ma bought beer holds beer (B2817, 5)[2m > [22m[2mit spills: a full beer put on its side on the felt writes a tipped row and one spill row of its whole fill, and is empty; an empty one writes no spill row
+[22m[39mMEASURED a bought beer, fill 1, put on its side: 1 tipped rows, 1 spill rows (1.000) on felt; its fill after 0.
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.beer.test.ts[2m > [22ma bought beer holds beer (B2817, 5)[2m > [22mit pours: held upright it loses nothing; leant 45, 80 and 120 degrees it loses beer at each lean, a spill row names it each time, its fill is the most a bottle of its shape holds at that lean, and past the level it is empty; the rows' amounts sum to what it lost[32m 76[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.beer.test.ts[2m > [22ma bought beer holds beer (B2817, 5)[2m > [22mit spills: a full beer put on its side on the felt writes a tipped row and one spill row of its whole fill, and is empty; an empty one writes no spill row[32m 39[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.beer.test.ts[2m > [22ma bought beer holds beer (B2817, 5)[2m > [22mthe table draws no whiskey in it: the level column of the glass and the whiskey bottle is not drawn for a beer bottle, which is brown glass[32m 20[2mms[22m[39m
+[90mstdout[2m | tests/table.beercap.test.ts[2m > [22m[2ma beer is taken from the case (B8053, batch 4; C4.m01)[2m > [22m[2man empty hand that closes in the case's open top is given a full beer with its cap on, and its hold of it says beer.take once; a hand that closes beside the case makes none; the case gives twelve a night
+[22m[39m[beercap] the hand closed in the case's top: beer_bottle.0 made on tick 15, sealed, fill 1; beer.take on tick 16; 11 left in the case
+[beercap] beers the case gave in the night: 12; left 0; beer.take rows 12
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.beercap.test.ts[2m > [22ma beer is taken from the case (B8053, batch 4; C4.m01)[2m > [22man empty hand that closes in the case's open top is given a full beer with its cap on, and its hold of it says beer.take once; a hand that closes beside the case makes none; the case gives twelve a night[33m 868[2mms[22m[39m
+[90mstdout[2m | tests/table.beercap.test.ts[2m > [22m[2mthe cap (B8053, batch 4; C4.m02, C4.m03)[2m > [22m[2mthe struggle: the beer in the right hand and the left hand, empty and closed, at its cap: no row before 4 s, one beer.struggle row at 4 s, none after; the cap stays on, and leant over it pours nothing
+[22m[39m[beercap] the left hand at the cap: beer.struggle on tick 420, 240 ticks after it closed there; the cap on; leant 120 degrees sealed: fill 1, no spill row
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.beercap.test.ts[2m > [22mthe cap (B8053, batch 4; C4.m02, C4.m03)[2m > [22mthe struggle: the beer in the right hand and the left hand, empty and closed, at its cap: no row before 4 s, one beer.struggle row at 4 s, none after; the cap stays on, and leant over it pours nothing[32m 160[2mms[22m[39m
+[90mstdout[2m | tests/table.beercap.test.ts[2m > [22m[2mthe cap (B8053, batch 4; C4.m02, C4.m03)[2m > [22m[2mthe pop: the opener in the left hand at the cap of the beer in the right hand for 0.25 s: one beer.pop row, the cap off, a cap thing leaves the mouth upward and comes to rest; the opened beer leant over pours; the opener 150 mm from the cap pops nothing
+[22m[39m[beercap] the opener at the cap: beer.pop on tick 129, 15 ticks after it came there; the cap cap.3 came to rest where "floor" on "floor" at (0.122, 0.003, 0.750), 372 mm from the mouth in plan
+[beercap] the opened beer leant 120 degrees for 2 s: fill 0.000; rows of it: spill
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.beercap.test.ts[2m > [22mthe cap (B8053, batch 4; C4.m02, C4.m03)[2m > [22mthe pop: the opener in the left hand at the cap of the beer in the right hand for 0.25 s: one beer.pop row, the cap off, a cap thing leaves the mouth upward and comes to rest; the opened beer leant over pours; the opener 150 mm from the cap pops nothing[32m 146[2mms[22m[39m
+[90mstdout[2m | tests/table.beercap.test.ts[2m > [22m[2mthe cap (B8053, batch 4; C4.m02, C4.m03)[2m > [22m[2ma sealed beer standing on the felt is opened by the opener held at its cap, and a beer whose cap is off says no struggle
+[22m[39m[beercap] standing on the felt: popped by the held opener, beer.pop rows 1; open, the other hand at its mouth 5 s: beer.struggle rows 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.beercap.test.ts[2m > [22mthe cap (B8053, batch 4; C4.m02, C4.m03)[2m > [22ma sealed beer standing on the felt is opened by the opener held at its cap, and a beer whose cap is off says no struggle[32m 189[2mms[22m[39m
+[90mstdout[2m | tests/table.offcardhand.test.ts[2m > [22m[2ma thing that slides off a card does not pass through a still open hand (B4033 (3))[2m > [22m[2ma bought beer standing over the house card's edge, pushed by an open hand that comes level at 0.2 and 0.6 m/s and stops at its place: from the tick the hand stops, the beer's axis comes no nearer the hand's grip point than it was then or than the reach a hand pushes it from (1 mm of room)
+[22m[39mMEASURED a bought beer over the house card's edge, an open hand led level to its place and stopped there (the reach a hand pushes it from: 75.0 mm):
+  0.2 m/s: the hand stopped on tick 181 with the beer's axis 53.0 mm from its grip point; after that the axis came to 55.5 mm from it (tick 182); the beer slid 45.0 mm off the card and stands -68.1 mm toward the player and 41.6 mm east of where it stood, upright 1.000
+  0.6 m/s: the hand stopped on tick 66 with the beer's axis 62.9 mm from its grip point; after that the axis came to 70.5 mm from it (tick 67); the beer slid 33.1 mm off the card and stands -79.4 mm toward the player and 33.1 mm east of where it stood, upright 1.000
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.offcardhand.test.ts[2m > [22ma thing that slides off a card does not pass through a still open hand (B4033 (3))[2m > [22ma bought beer standing over the house card's edge, pushed by an open hand that comes level at 0.2 and 0.6 m/s and stops at its place: from the tick the hand stops, the beer's axis comes no nearer the hand's grip point than it was then or than the reach a hand pushes it from (1 mm of room)[33m 964[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.rankingput.test.ts[2m > [22mthe ranking card let go near its place lies at its place (queries.ts, B1235 1)[2m > [22mis laid at (0, 0.161) turned 90 degrees, 5.0 mm or more from every thing, from every gentle let-go nearer than 0.15 m[33m 980[2mms[22m[39m
+[90mstdout[2m | tests/table.rankingput.test.ts[2m > [22m[2mthe ranking card let go near its place lies at its place (queries.ts, B1235 1)[2m > [22m[2mTHE BAR (B528, B1271 2): on its way home no step of the card is over 60 mm in a tick and no turn over 30 degrees: 116 let-goes, eight of them from 0.6 m over the felt
+[22m[39mMEASURED the ranking card's way home, 116 let-goes: the longest step 48.8 mm, the greatest turn in a tick 24.5 degrees, 6 to 19 ticks; the longest way 618.2 mm and the greatest whole turn 180.0 degrees (each one step before)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.rankingput.test.ts[2m > [22mthe ranking card let go near its place lies at its place (queries.ts, B1235 1)[2m > [22mTHE BAR (B528, B1271 2): on its way home no step of the card is over 60 mm in a tick and no turn over 30 degrees: 116 let-goes, eight of them from 0.6 m over the felt[32m 274[2mms[22m[39m
+[90mstdout[2m | tests/table.rankingput.test.ts[2m > [22m[2mthe ranking card let go near its place lies at its place (queries.ts, B1235 1)[2m > [22m[2ma hand takes the card out of the air on its way home and it is held; let go again it goes home anew; thrown from its way it flies as any thing
+[22m[39m[rankingput] thrown at 2.5 m/s toward the rail between Sal and Donnie: let fall at 0.70 of the throw (1.750 m/s); it comes to lie at (0.2888, -0.1610), 331 mm from the table's middle (the felt's edge 517)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.rankingput.test.ts[2m > [22mthe ranking card let go near its place lies at its place (queries.ts, B1235 1)[2m > [22ma hand takes the card out of the air on its way home and it is held; let go again it goes home anew; thrown from its way it flies as any thing[32m 109[2mms[22m[39m
+[90mstdout[2m | tests/table.rankingput.test.ts[2m > [22m[2mno thing comes to lie on the ranking card or under it (things.ts, B1235 1)[2m > [22m[2mthe card put down over each thing on the felt, three turns each, slides out and lies clear; nothing else is moved
+[22m[39mthe card over 109 things (ashtray, card, die, glass, house_card, roll, stack, whiskey_bottle), 327 put-downs, 0 of them laid at its place by the hand's rule: at rest in at most 82 ticks (over stack.You.0 at [-0.330, 0.285], turned 45); the longest step in a tick 49.9 mm; the least gap at rest 3.00 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.rankingput.test.ts[2m > [22mthe ranking card let go near its place lies at its place (queries.ts, B1235 1)[2m > [22mis not laid there when it is thrown, let go farther off, let go over the rail, or when a thing stands in the place[32m 76[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.rankingput.test.ts[2m > [22mno thing comes to lie on the ranking card or under it (things.ts, B1235 1)[2m > [22mthe card put down over each thing on the felt, three turns each, slides out and lies clear; nothing else is moved[33m 3620[2mms[22m[39m
+[90mstdout[2m | tests/table.rankingput.test.ts[2m > [22m[2mno thing comes to lie on the ranking card or under it (things.ts, B1235 1)[2m > [22m[2ma glass, a die, the lighter, the keys, a card, a stack, a bottle and the house card put down on the card slide off; the card is not moved
+[22m[39m40 put-downs of 8 things on the card: at rest in at most 58 ticks (whiskey_bottle put down at [0, 0] from the card's middle); the longest step in a tick 49.8 mm; the gap to the card 3.00 to 271.42 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.rankingput.test.ts[2m > [22mno thing comes to lie on the ranking card or under it (things.ts, B1235 1)[2m > [22ma glass, a die, the lighter, the keys, a card, a stack, a bottle and the house card put down on the card slide off; the card is not moved[33m 422[2mms[22m[39m
+[90mstdout[2m | tests/table.rankingput.test.ts[2m > [22m[2mno thing comes to lie on the ranking card or under it (things.ts, B1235 1)[2m > [22m[2mlet go beside a pile with a part of it over the pile, the card comes out from under the pile; no other thing is moved sideways or turned
+[22m[39mbeside a pile: 20 let-goes: at rest in at most 67 ticks; the longest step in a tick 49.8 mm; the least gap at rest 6.03 mm; 0 stacks lie at another height after them, the most 0.0 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.rankingput.test.ts[2m > [22mno thing comes to lie on the ranking card or under it (things.ts, B1235 1)[2m > [22mlet go beside a pile with a part of it over the pile, the card comes out from under the pile; no other thing is moved sideways or turned[32m 254[2mms[22m[39m
+[90mstdout[2m | tests/table.rankingput.test.ts[2m > [22m[2mno thing comes to lie on the ranking card or under it (things.ts, B1235 1)[2m > [22m[2mTHE RULE'S LIMIT, written down: a bottle put on the card inside a ring of dice has no way out and is left on the card
+[22m[39mthe limit: the bottle inside 36 dice: at rest after 10 ticks, on the card, nothing pushed
+
+[90mstdout[2m | tests/table.rankingput.test.ts[2m > [22m[2mno thing comes to lie on the ranking card or under it (things.ts, B1235 1)[2m > [22m[2mwith no clear place within 0.6 m it is left where it fell and sleeps: bills over the whole felt
+[22m[39mwalled in by 77 bills: at rest after 10 ticks, the longest step in a tick 9.4 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.rankingput.test.ts[2m > [22mno thing comes to lie on the ranking card or under it (things.ts, B1235 1)[2m > [22mTHE RULE'S LIMIT, written down: a bottle put on the card inside a ring of dice has no way out and is left on the card[32m 28[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.rankingput.test.ts[2m > [22mno thing comes to lie on the ranking card or under it (things.ts, B1235 1)[2m > [22ma thing that slides across the card faster than the rule's speed goes on as it went, and one let go beside the card is not touched[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.rankingput.test.ts[2m > [22mno thing comes to lie on the ranking card or under it (things.ts, B1235 1)[2m > [22mwith no clear place within 0.6 m it is left where it fell and sleeps: bills over the whole felt[32m 90[2mms[22m[39m
+[90mstdout[2m | tests/table.rankingput.test.ts[2m > [22m[2ma thing shoved at the ranking card rides over it and lies where it would with no card; the card shoved stops at what lies beside it (things.ts, B1396 3, B1342 3)[2m > [22m[2mthe things that lie beside the card, shoved at it as they lie: the ashtray and a die
+[22m[39mMEASURED things beside the ranking card shoved at it, each against the same shove with no card:
+ashtray at 0.4 m/s: 1 thing(s) would have ended on a card's place (1 of them went back along the heading, 0 turned from it), the shoved thing 13.9 mm from its place with no card; the others at most 0.000 mm; under the card's top 0.000 mm, raised 0.00 mm; 9 ticks
+ashtray at 0.73 m/s: 1 thing(s) would have ended on a card's place (1 of them went back along the heading, 0 turned from it), the shoved thing 50.6 mm from its place with no card; the others at most 0.000 mm; under the card's top 0.000 mm, raised 1.00 mm; 18 ticks
+ashtray at 1.5 m/s: 1 thing(s) would have ended on a card's place (1 of them went back along the heading, 0 turned from it), the shoved thing 220.0 mm from its place with no card; the others at most 0.000 mm; under the card's top 0.000 mm, raised 1.00 mm; 62 ticks
+ashtray at 3 m/s: 0 thing(s) would have ended on a card's place (0 of them went back along the heading, 0 turned from it), the shoved thing 0.0 mm from its place with no card; the others at most 0.000 mm; under the card's top 0.000 mm, raised 1.00 mm; 45 ticks
+dice.0 at 0.4 m/s: 1 thing(s) would have ended on a card's place (1 of them went back along the heading, 0 turned from it), the shoved thing 20.6 mm from its place with no card; the others at most 0.000 mm; under the card's top 0.000 mm, raised 0.00 mm; 11 ticks
+dice.0 at 0.73 m/s: 1 thing(s) would have ended on a card's place (0 of them went back along the heading, 1 turned from it), the shoved thing 62.9 mm from its place with no card; the others at most 0.000 mm; under the card's top 0.000 mm, raised 0.80 mm; 25 ticks
+dice.0 at 1.5 m/s: 1 thing(s) would have ended on a card's place (0 of them went back along the heading, 0 turned from it), the shoved thing 43.3 mm from its place with no card; the others at most 0.000 mm; under the card's top 0.000 mm, raised 0.80 mm; 26 ticks
+dice.0 at 3 m/s: 0 thing(s) would have ended on a card's place (0 of them went back along the heading, 0 turned from it), the shoved thing 0.0 mm from its place with no card; the others at most 0.000 mm; under the card's top 0.000 mm, raised 0.80 mm; 28 ticks
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.rankingput.test.ts[2m > [22mno thing comes to lie on the ranking card or under it (things.ts, B1235 1)[2m > [22mends the same twice[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.rankingput.test.ts[2m > [22mno thing comes to lie on the ranking card or under it (things.ts, B1235 1)[2m > [22mshapeAt and the card's box: the place is whole on the felt[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.rankingput.test.ts[2m > [22ma thing shoved at the ranking card rides over it and lies where it would with no card; the card shoved stops at what lies beside it (things.ts, B1396 3, B1342 3)[2m > [22mthe things that lie beside the card, shoved at it as they lie: the ashtray and a die[32m 220[2mms[22m[39m
+[90mstdout[2m | tests/table.rankingput.test.ts[2m > [22m[2ma thing shoved at the ranking card rides over it and lies where it would with no card; the card shoved stops at what lies beside it (things.ts, B1396 3, B1342 3)[2m > [22m[2mseven kinds of thing put on the free felt 50 mm from the card's far side and shoved at it, straight and 35 degrees aslant
+[22m[39mMEASURED a thing laid back along its heading: how far it lies past the first place where its outline as it lies is 5.0 mm clear of both cards, mm, the most over the six shoves of each kind and speed (0.0: none lay past it): glass at 0.4 m/s 0.0; glass at 0.73 m/s 0.0; glass at 1.5 m/s 0.0; glass at 3 m/s 0.0; ashtray at 0.4 m/s 0.0; ashtray at 0.73 m/s 0.0; ashtray at 1.5 m/s 0.0; ashtray at 3 m/s 0.0; roll at 0.4 m/s 0.0; roll at 0.73 m/s 0.0; roll at 1.5 m/s 0.0; roll at 3 m/s 12.7; lighter at 0.4 m/s 0.0; lighter at 0.73 m/s 0.0; lighter at 1.5 m/s 0.0; lighter at 3 m/s 0.0; die at 0.4 m/s 0.0; die at 0.73 m/s 0.0; die at 1.5 m/s 0.0; die at 3 m/s 0.0; keys at 0.4 m/s 0.0; keys at 0.73 m/s 0.0; keys at 1.5 m/s 0.0; keys at 3 m/s 0.0; card at 0.4 m/s 0.0; card at 0.73 m/s 0.0; card at 1.5 m/s 0.0; card at 3 m/s 0.0. The worst: 12.7 mm (a roll 50 mm from the card's far side, 0 m along it, shoved 35 degrees aslant at 3 m/s)
+MEASURED 168 shoves at the ranking card from the free felt, each against the same shove with no card: in 87 a thing rode over the card; 51 thing(s) would have ended on a card's place: 26 went on along their heading to 5 mm clear of both cards, 21 back along it (on would not keep their side of the line, or a thing stands there), 4 turned from it (the nearest free way on their side, 2.999999 mm or more clear); every other thing lies within 0.000 mm of its place with no card (); the most under the card's top 0.000 mm, the most raised 1.00 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.rankingput.test.ts[2m > [22ma thing shoved at the ranking card rides over it and lies where it would with no card; the card shoved stops at what lies beside it (things.ts, B1396 3, B1342 3)[2m > [22mseven kinds of thing put on the free felt 50 mm from the card's far side and shoved at it, straight and 35 degrees aslant[33m 4441[2mms[22m[39m
+[90mstdout[2m | tests/table.rankingput.test.ts[2m > [22m[2ma thing shoved at the ranking card rides over it and lies where it would with no card; the card shoved stops at what lies beside it (things.ts, B1396 3, B1342 3)[2m > [22m[2ma standing thing still on its way bars a way off the card where it comes to lie, not where it is: the keys knock a die on along their heading and go on after it (B1768, 4)
+[22m[39mMEASURED the house card at (0.010, 0.29); a keys 50 mm from the ranking card's far side, shoved 35 degrees aslant at 1.5 m/s: 1 thing(s) would have ended on a card's place, 1 went on along the heading, 0 back, 0 turned; the keys lie 94.5 mm from their place with no card; at rest in 37 ticks
+
+[90mstdout[2m | tests/table.rankingput.test.ts[2m > [22m[2ma thing shoved at the ranking card rides over it and lies where it would with no card; the card shoved stops at what lies beside it (things.ts, B1396 3, B1342 3)[2m > [22m[2mthe ranking card itself shoved at what lies beside it: toward the dice, the ashtray, the house card and the free felt; the house card shoved at the ranking card
+[22m[39mMEASURED the ranking card shoved, and the house card shoved at it:
+toward the dice at 0.4 m/s: went 3.0 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 5 ticks
+toward the dice at 0.73 m/s: went 3.0 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 5 ticks
+toward the dice at 1.5 m/s: went 3.0 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 5 ticks
+toward the dice at 3 m/s: went 3.0 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 5 ticks
+toward the ashtray at 0.4 m/s: went 5.9 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 6 ticks
+toward the ashtray at 0.73 m/s: went 5.9 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 6 ticks
+toward the ashtray at 1.5 m/s: went 5.9 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 5 ticks
+toward the ashtray at 3 m/s: went 5.9 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 5 ticks
+toward the house card at 0.4 m/s: went 7.0 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 6 ticks
+toward the house card at 0.73 m/s: went 7.0 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 6 ticks
+toward the house card at 1.5 m/s: went 7.0 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 5 ticks
+toward the house card at 3 m/s: went 7.0 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 5 ticks
+toward the free felt at 0.4 m/s: went 14.7 mm, back 0.00 mm, at rest 6.03 mm from the nearest thing, 9 ticks
+toward the free felt at 0.73 m/s: went 51.3 mm, back 0.00 mm, at rest 6.34 mm from the nearest thing, 13 ticks
+toward the free felt at 1.5 m/s: went 223.1 mm, back 0.00 mm, at rest 137.05 mm from the nearest thing, 23 ticks
+toward the free felt at 3 m/s: went 428.0 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 15 ticks
+the house card toward the ranking card at 0.4 m/s: went 2.3 mm, back 0.00 mm, at rest 7.70 mm from the ranking card, 5 ticks
+the house card toward the ranking card at 0.73 m/s: went 2.3 mm, back 0.00 mm, at rest 7.70 mm from the ranking card, 5 ticks
+the house card toward the ranking card at 1.5 m/s: went 2.3 mm, back 0.00 mm, at rest 7.70 mm from the ranking card, 5 ticks
+the house card toward the ranking card at 3 m/s: went 2.3 mm, back 0.00 mm, at rest 7.70 mm from the ranking card, 5 ticks
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.rankingput.test.ts[2m > [22ma thing shoved at the ranking card rides over it and lies where it would with no card; the card shoved stops at what lies beside it (things.ts, B1396 3, B1342 3)[2m > [22ma standing thing still on its way bars a way off the card where it comes to lie, not where it is: the keys knock a die on along their heading and go on after it (B1768, 4)[32m 34[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.rankingput.test.ts[2m > [22ma thing shoved at the ranking card rides over it and lies where it would with no card; the card shoved stops at what lies beside it (things.ts, B1396 3, B1342 3)[2m > [22mthe ranking card itself shoved at what lies beside it: toward the dice, the ashtray, the house card and the free felt; the house card shoved at the ranking card[32m 115[2mms[22m[39m
+[90mstdout[2m | tests/table.rankingput.test.ts[2m > [22m[2ma round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4)[2m > [22m[2mthe ashtray, its outline 6.99 mm from the house card's at (0.010, 0.29), is 5 mm clear of the card and not 7.5 mm clear of it
+[22m[39mMEASURED the ashtray at (-0.150, 0.188) and the house card at (0.010, 0.290): outline to outline 6.99 mm
+
+[90mstdout[2m | tests/table.rankingput.test.ts[2m > [22m[2ma round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4)[2m > [22m[2mthe house card laid at (0.008, 0.29) and woken lies within 1 mm of where it was laid when it has come to rest
+[22m[39mMEASURED the house card laid at (0.008, 0.29) and woken: at rest after 5 ticks, 0.000 mm from where it was laid
+
+[90mstdout[2m | tests/table.rankingput.test.ts[2m > [22m[2ma round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4)[2m > [22m[2mthe house card laid at (0.01, 0.29) and woken lies within 1 mm of where it was laid when it has come to rest
+[22m[39mMEASURED the house card laid at (0.01, 0.29) and woken: at rest after 5 ticks, 0.000 mm from where it was laid
+
+[90mstdout[2m | tests/table.rankingput.test.ts[2m > [22m[2ma round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4)[2m > [22m[2mthe house card laid at (0.012, 0.29) and woken lies within 1 mm of where it was laid when it has come to rest
+[22m[39mMEASURED the house card laid at (0.012, 0.29) and woken: at rest after 5 ticks, 0.000 mm from where it was laid
+
+[90mstdout[2m | tests/table.rankingput.test.ts[2m > [22m[2ma round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4)[2m > [22m[2mthe ashtray set at every place of a 2 mm grid about the card: where it is read clear by a gap the outlines are that far apart or more, and where it is not they are less than the gap and 1.96 % of its radius apart; what it lacks is never more than it must move
+[22m[39mMEASURED the ashtray at 103113 places about the house card (gaps 3, 5 and 10 mm), 35558 read clear: the least the outlines were apart where it was read clear: 3.148 mm with 3 mm, 5.148 mm with 5 mm, 10.330 mm with 10 mm; read clear with the outlines nearer than the gap 0 times; read not clear with the outlines at most 1.224 mm over the gap, at (0.164, 0.396) with 3 mm (1.96 % of its radius is 1.352 mm)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.rankingput.test.ts[2m > [22ma round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4)[2m > [22mthe ashtray, its outline 6.99 mm from the house card's at (0.010, 0.29), is 5 mm clear of the card and not 7.5 mm clear of it[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.rankingput.test.ts[2m > [22ma round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4)[2m > [22mthe house card laid at (0.008, 0.29) and woken lies within 1 mm of where it was laid when it has come to rest[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.rankingput.test.ts[2m > [22ma round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4)[2m > [22mthe house card laid at (0.01, 0.29) and woken lies within 1 mm of where it was laid when it has come to rest[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.rankingput.test.ts[2m > [22ma round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4)[2m > [22mthe house card laid at (0.012, 0.29) and woken lies within 1 mm of where it was laid when it has come to rest[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.rankingput.test.ts[2m > [22ma round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4)[2m > [22mthe ashtray set at every place of a 2 mm grid about the card: where it is read clear by a gap the outlines are that far apart or more, and where it is not they are less than the gap and 1.96 % of its radius apart; what it lacks is never more than it must move[33m 1692[2mms[22m[39m
+[90mstdout[2m | tests/house-card-tap/desktop.test.ts[2m > [22m[2mtap on the felt, abort Buy, then buy exactly once: at ante
+[22m[39m{"fan":false,"control":"shop.category:Fun and games","down":3719,"ndc":[0.005495762558719214,-0.6542090912137419],"presses":["shop.card.pick"],"when":[3752],"grips":0,"lost":0,"longest":0.5599991468980913,"longestAt":3817,"nearest":-0.02206475397171062,"peakLean":0.13315001384566205}
+{"fan":false,"control":"shop.category:Fun and games","down":3877,"ndc":[0,-0.545495853513926],"presses":["shop.card.pick","shop.category:Fun and games"],"when":[3752,3910],"grips":0,"lost":0,"longest":0.5599991556536937,"longestAt":3978,"nearest":0.0010000357209040845,"peakLean":0.15531018651678968}
+{"fan":false,"control":"shop.tile:ball","down":4035,"ndc":[0,-0.5805549064110386],"presses":["shop.card.pick","shop.category:Fun and games","shop.tile:ball"],"when":[3752,3910,4068],"grips":0,"lost":0,"longest":0.5599991556536937,"longestAt":3978,"nearest":0.0017865478279311588,"peakLean":0.1381299497786776}
+{"fan":false,"control":"shop.buy","down":4854,"ndc":[0.03617246605093873,-0.6115413240509058],"presses":["shop.card.pick","shop.category:Fun and games","shop.tile:ball","shop.buy"],"when":[3752,3910,4068,4887],"grips":0,"lost":0,"longest":0.5599991556536937,"longestAt":3978,"nearest":0.0009999901302266707,"peakLean":0.11535727144428305}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/house-card-tap/desktop.test.ts[2m > [22mtap on the felt, abort Buy, then buy exactly once: at ante[33m 9948[2mms[22m[39m
+[90mstdout[2m | tests/house-card-tap/desktop.test.ts[2m > [22m[2mtap on the felt, abort Buy, then buy exactly once: right hand holding the fan
+[22m[39m{"fan":true,"control":"shop.category:Fun and games","down":5290,"ndc":[0.005262989565689379,-0.47263751006471355],"presses":["shop.card.pick"],"when":[5323],"grips":0,"lost":0,"longest":0.5599991110806248,"longestAt":5388,"nearest":-0.022064759966656737,"peakLean":0.13591977838287558}
+{"fan":true,"control":"shop.category:Fun and games","down":5448,"ndc":[0,-0.3721343814244414],"presses":["shop.card.pick","shop.category:Fun and games"],"when":[5323,5481],"grips":0,"lost":0,"longest":0.5599991556536937,"longestAt":5549,"nearest":0.0010000357209040845,"peakLean":0.15531018651678968}
+{"fan":true,"control":"shop.tile:ball","down":5606,"ndc":[0,-0.40472236255742106],"presses":["shop.card.pick","shop.category:Fun and games","shop.tile:ball"],"when":[5323,5481,5639],"grips":0,"lost":0,"longest":0.5599991556536937,"longestAt":5549,"nearest":0.0017865478279311588,"peakLean":0.1381299497786776}
+{"fan":true,"control":"shop.buy","down":6425,"ndc":[0.03474948076066291,-0.4333843462851811],"presses":["shop.card.pick","shop.category:Fun and games","shop.tile:ball","shop.buy"],"when":[5323,5481,5639,6458],"grips":0,"lost":0,"longest":0.5599991781995577,"longestAt":6526,"nearest":0.0010000002737990156,"peakLean":0.13371955012342057}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/house-card-tap/desktop.test.ts[2m > [22mtap on the felt, abort Buy, then buy exactly once: right hand holding the fan[33m 15194[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/house-card-tap/desktop.test.ts[2m > [22ma quick up on the unprinted border is not a tap; holding there takes the card[33m 5464[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/house-card-tap/desktop.test.ts[2m > [22mone touch per tap where the tile becomes Buy; obscuring Buy cancels the approaching finger[33m 6547[2mms[22m[39m
+[90mstdout[2m | tests/house-card-tap/desktop.test.ts[2m > [22m[2mholding a printed tab moves immediately and grips on the same tick as the held-only port
+[22m[39m{"heldOnly":16,"enabled":16}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/house-card-tap/desktop.test.ts[2m > [22mholding a printed tab moves immediately and grips on the same tick as the held-only port[33m 10421[2mms[22m[39m
+[90mstdout[2m | tests/house-contact/closed.test.ts[2m > [22m[2mopens once on the relaxed right controller stroke, without ordering
+[22m[39mB14184 right index/middle mm [ [33m7.914177041240533[39m, [33m-2.2000239974679925[39m ] [ [32m'shop.card.pick'[39m ]
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/house-contact/closed.test.ts[2m > [22mopens once on the relaxed right controller stroke, without ordering[33m 866[2mms[22m[39m
+[90mstdout[2m | tests/house-contact/closed.test.ts[2m > [22m[2mopens once on the relaxed left controller stroke, without ordering
+[22m[39mB14184 left index/middle mm [ [33m7.914177041240533[39m, [33m-2.2000239974679925[39m ] [ [32m'shop.card.pick'[39m ]
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/house-contact/closed.test.ts[2m > [22mopens once on the relaxed left controller stroke, without ordering[32m 118[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/house-contact/closed.test.ts[2m > [22mrequires a fresh, free downward middle contact on the closed felt card only[32m 106[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/house-contact/open.test.ts[2m > [22monly the index may buy on an open table card[33m 560[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/house-contact/open.test.ts[2m > [22monly the index may buy on an open held card[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop-opening/price.test.ts[2m > [22ma price in the opening gap while Sal squares the deck[2m > [22masks for the head only, and waits for the hand even after confirmation[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop-opening/price.test.ts[2m > [22ma price in the opening gap while Sal squares the deck[2m > [22mnever borrows an opening from another hand, another step or another gesture[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop-opening/price.test.ts[2m > [22ma price in the opening gap while Sal squares the deck[2m > [22myields to the opening lines and to each kind of waiting job[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop-opening/price.test.ts[2m > [22ma price in the opening gap while Sal squares the deck[2m > [22mwill not cause clearing, break a roll, spend the last stack or touch earlier debt[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop-opening/price.test.ts[2m > [22ma price in the opening gap while Sal squares the deck[2m > [22mdistinguishes an unpaid cancellation from a refund on leaving at 241[33m 1050[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop-opening/price.test.ts[2m > [22ma price in the opening gap while Sal squares the deck[2m > [22mdistinguishes an unpaid cancellation from a refund on leaving at 260[32m 279[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m14 passed[39m[22m[90m (14)[39m
+[2m      Tests [22m [1m[32m66 passed[39m[22m[90m (66)[39m
+[2m   Start at [22m 22:30:47
+[2m   Duration [22m 171.88s[2m (transform 4.99s, setup 0ms, import 11.56s, tests 157.41s, environment 1ms)[22m
+
+exit=0
+Sun Dec 20 22:33:39 UTC 2026
