@@ -44,6 +44,8 @@ interface AudioPackIndex {
   firstLoadPacks?: number;
   /** Primary packs for the room and greetings, including the probe. */
   openingPacks?: number;
+  /** Voice-only groups in either set, excluding anything marked firstLoad: false. */
+  laterVoicePacks?: number[];
   entries: Record<string, [number, number, number]>;
 }
 
@@ -850,23 +852,52 @@ const deferredAudio = (idx: CheckedIndex, limit: number | undefined, set: SetNam
   return [...selected].sort((a, b) => a - b);
 };
 
+// A later voice can also be explicitly deferred, even in a pack of its
+// own. Only the packer knows that distinction. Never guess on older builds,
+// or trust a hint that would fetch music, a sidecar or the other decoder.
+const laterVoices = (idx: CheckedIndex, set: SetName): number[] => {
+  const start = idx.firstLoadPacks;
+  if (start === undefined || !Array.isArray(idx.laterVoicePacks)) return [];
+  const selected = new Set(idx.laterVoicePacks.filter(i =>
+    Number.isSafeInteger(i) && i >= Math.max(1, start) && i < idx.packs.length));
+  const voice = set === "first" ? /^audio\/opus\/voice\/.+\.ogg$/ : /^audio\/mp3\/voice\/.+\.mp3$/;
+  for (const [key, [i]] of Object.entries(idx.entries)) {
+    if (selected.has(i) && !voice.test(key)) selected.delete(i);
+  }
+  return [...selected].sort((a, b) => a - b);
+};
+
 /**
- * B3131 (1): Begins fetching the raw faces pack and the chosen set's button-gate audio
- * once first-frame network requests have finished, keeping the wire busy during first-frame
- * shader compile/draw while JSON parse and audio decode still wait until after firstDrawEnd.
+ * B3131 (1): Fetch raw faces and the selected decoder's opening audio.
+ * "first-night" continues into the first-load packs, then the voice groups
+ * that the live sound queue will request anyway once the first frame draws.
+ * Face JSON parse and audio decode still wait until after firstDrawEnd.
  * The returned promise observes completion. The page never waits for it to draw.
  */
-export const prefetchDeferredPacks = async (base = "./", maxAudioPackIndex?: number, set: SetName | null = "first"): Promise<void> => {
+export const prefetchDeferredPacks = async (base = "./", maxAudioPackIndex?: number | "first-night", set: SetName | null = "first"): Promise<void> => {
   if (!packsAvailable()) return;
   const b = normBase(base);
   const faces = facesPackCache.has(b) ? undefined : getFacesRaw(b).then(() => {});
   const generation = packGeneration;
   const audio = set && getAudioIndex(b).then(async (idx) => {
     if (!idx || pageShut || generation !== packGeneration) return;
-    await Promise.all(deferredAudio(idx, maxAudioPackIndex, set).map(async i => {
-      const packRel = idx.packs[i];
-      if (packRel) await getAudioPackBuf(`${b}${packRel}`, idx.bytes[i]);
-    }));
+    const warm = (indices: number[]) => Promise.all(indices.map(i =>
+      getAudioPackBuf(`${b}${idx.packs[i]}`, idx.bytes[i])));
+    // The biggest transfer must not compete with the welcome. The count
+    // bounds the primary set; use the same clip mapping for split MP3 packs
+    // and never start the same group twice. Old indexes without the count
+    // keep their opening-only default rather than warming the whole night.
+    if (maxAudioPackIndex === "first-night") {
+      const opening = deferredAudio(idx, undefined, set);
+      await warm(opening);
+      if (idx.firstLoadPacks === undefined || pageShut || generation !== packGeneration) return;
+      const rest = deferredAudio(idx, idx.firstLoadPacks - 1, set);
+      await warm(rest.filter(i => !opening.includes(i)));
+      if (pageShut || generation !== packGeneration) return;
+      await warm(laterVoices(idx, set).filter(i => !rest.includes(i)));
+    } else {
+      await warm(deferredAudio(idx, maxAudioPackIndex, set));
+    }
   });
   await Promise.all([faces, audio]);
 };

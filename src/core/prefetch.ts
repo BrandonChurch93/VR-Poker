@@ -42,15 +42,15 @@ export const tierGlbPaths = (tier: Stage["tier"], base = "./"): string[] => {
   ];
 };
 
-/** Kicks off parallel fetch() requests for the tier's 11 .glb files; safe no-op outside a browser. */
-export const prefetchGlbs = (tier: Stage["tier"], base = "./"): void => {
+/** Reports when the tier's raw transfers settle, independently of GLTF parsing and scene construction. */
+export const prefetchGlbs = async (tier: Stage["tier"], base = "./"): Promise<void> => {
   if (typeof window === "undefined" || typeof fetch !== "function") return;
   const paths = tierGlbPaths(tier, base);
   glbTotal = paths.length;
+  const transfers: Promise<void>[] = [];
   for (const url of paths) {
     const key = normalizeUrl(url);
-    if (prefetched.has(key)) continue;
-    const task = fetch(url)
+    const task = prefetched.get(key) ?? fetch(url)
       .then((res) => (res.ok ? res.arrayBuffer() : null))
       .then((buf) => {
         bumpRoom(0.3);
@@ -58,7 +58,11 @@ export const prefetchGlbs = (tier: Stage["tier"], base = "./"): void => {
       })
       .catch(() => null);
     prefetched.set(key, task);
+    // loadGlb can remove a pending entry immediately. Observe it here, and
+    // never retain an already-consumed buffer waiting for a slower model.
+    transfers.push(task.then(() => {}));
   }
+  await Promise.all(transfers);
 };
 
 /**

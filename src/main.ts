@@ -337,9 +337,10 @@ const start = async (): Promise<Api> => {
   }
   // B2599 (2): Start pre-baked pictures and the tier's 11 .glb fetches in parallel beside sound.prepare();
   // buildGameScene() awaits them in the exact same deterministic system order.
+  let modelsDownloaded: Promise<void> | undefined;
   if (isGamePreset(preset)) {
     void preloadBakedPictures(tier);
-    prefetchGlbs(tier, import.meta.env.BASE_URL);
+    modelsDownloaded = prefetchGlbs(tier, import.meta.env.BASE_URL);
   }
   let audioSet: SoundStart["set"] = null;
   if (!SOUND_IS_SHIPPED) {
@@ -373,13 +374,17 @@ const start = async (): Promise<Api> => {
     if (e instanceof Error && e.message === "no-webgl2") showNoWebgl();
     throw e;
   }
-  await api.ready;
-  // B3131 (1): First-frame asset requests have ended; prefetch faces and only the playable audio set
-  // so the wire stays busy during first-frame shader compile/draw, while JSON parse and audio decode still
-  // wait until after firstDrawEnd in onDrawn.
-  if (opening && !opening.signal.aborted && !pageShutDown() && isGamePreset(preset)) {
-    void prefetchDeferredPacks(import.meta.env.BASE_URL, undefined, audioSet);
+  // B3131: as soon as both the decoder probe and the model downloads finish,
+  // use the network while the CPU builds the room. The first draw never
+  // waits for these bytes; onDrawn still starts face parsing and audio decode.
+  if (opening && modelsDownloaded) {
+    void modelsDownloaded.then(() => {
+      if (!opening.signal.aborted && !pageShutDown() && !shown) {
+        return prefetchDeferredPacks(import.meta.env.BASE_URL, "first-night", audioSet);
+      }
+    });
   }
+  await api.ready;
   return api;
 };
 

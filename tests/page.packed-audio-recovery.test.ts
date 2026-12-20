@@ -359,9 +359,9 @@ describe("B12346: deferred audio follows the decoder that passed the probe", () 
     "audio/mp3/music/tape.mp3": [10, 0, 1],
     "audio/mp3/voice/A1.01.json": [11, 0, 1],
   };
-  const dual = (openingPacks?: number) => host((file, n) => {
+  const dual = (openingPacks?: number, laterVoicePacks?: number[]) => host((file, n) => {
     if (file === "packs/manifest.json") return Response.json({ ...manifest, audioPacks: files, sizes: {} });
-    if (file === catalog) return Response.json({ v: 1, packs: files, entries, firstLoadPacks: 3, openingPacks });
+    if (file === catalog) return Response.json({ v: 1, packs: files, entries, firstLoadPacks: 3, openingPacks, laterVoicePacks });
     if (file === files[6] && n === 1) return new Response("", { status: 503 });
     if (files.includes(file)) return new Response(new Uint8Array([1, 2, 6].includes(files.indexOf(file)) ? 2 : 1));
   });
@@ -376,6 +376,50 @@ describe("B12346: deferred audio follows the decoder that passed the probe", () 
     await prefetchDeferredPacks("./", undefined, set);
     expect(h.forFile(catalog)).toHaveLength(1);
     expect(h.calls.filter(c => c.file.endsWith(".bin")).map(c => files.indexOf(c.file))).toEqual(expected);
+  });
+  it.each([
+    { set: "first" as const, expected: [1, 2] },
+    { set: "second" as const, expected: [6, 6, 7, 8] },
+    { set: null, expected: [] },
+  ])("warms the welcome before first-night groups only in the selected set: $set", async ({ set, expected }) => {
+    const h = dual(2);
+    await prefetchDeferredPacks("./", "first-night", set);
+    expect(h.forFile(manifest.faces)).toHaveLength(1);
+    expect(h.calls.filter(c => c.file.endsWith(".bin")).map(c => files.indexOf(c.file))).toEqual(expected);
+  });
+  it.each([
+    { set: "first" as const, expected: [1, 2, 3] },
+    { set: "second" as const, expected: [6, 6, 7, 8, 9] },
+    { set: null, expected: [] },
+  ])("follows the first-night transfers with only the marked voices for $set", async ({ set, expected }) => {
+    // Even a bad hint cannot select the probe, music, sidecars or a foreign codec.
+    const h = dual(2, [0, 3, 4, 9, 9, 10, 11, 12, -1]);
+    await prefetchDeferredPacks("./", "first-night", set);
+    expect(h.calls.filter(c => c.file.endsWith(".bin")).map(c => files.indexOf(c.file))).toEqual(expected);
+  });
+  it("never guesses later groups from file names, or expands a numeric limit", async () => {
+    const h = dual(2, [3]);
+    await prefetchDeferredPacks("./", 99, "first");
+    expect(h.calls.filter(c => c.file.endsWith(".bin")).map(c => files.indexOf(c.file))).toEqual([1, 2]);
+    await prefetchDeferredPacks("./", "first-night", "second");
+    expect(h.forFile(files[9])).toHaveLength(0);
+  });
+  it("does not start the later voice group after the page drops this generation", async () => {
+    const h = dual(2, [3, 9]);
+    const pending = prefetchDeferredPacks("./", "first-night", "first");
+    await h.requested(files[2]);
+    resetPackCaches();
+    await pending;
+    expect(h.forFile(files[3])).toHaveLength(0);
+  });
+  it("keeps later sound cold when an older index has no first-load boundary", async () => {
+    const h = host(file => {
+      if (file === "packs/manifest.json") return Response.json({ ...manifest, audioPacks: files, sizes: {} });
+      if (file === catalog) return Response.json({ v: 1, packs: files, entries, openingPacks: 2 });
+      if (file === files[1]) return new Response(new Uint8Array(2));
+    });
+    await prefetchDeferredPacks("./", "first-night", "first");
+    expect(h.calls.filter(c => c.file.endsWith(".bin")).map(c => files.indexOf(c.file))).toEqual([1]);
   });
   it("warms both split groups and shares the retry with the MP3 reader, never asking for the rejected set", async () => {
     const h = dual();

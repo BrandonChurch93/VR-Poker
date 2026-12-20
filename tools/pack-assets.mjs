@@ -268,6 +268,9 @@ export const packDistAssets = ({ distDir, commitSha, compact = false, holdForWor
   let audioIndexRel = null;
   const audioPacks = [];
   const firstLoadAudioPacks = new Set();
+  // Separate from the loading bar. Only these later groups can be fetched
+  // in the background, after the chosen decoder's first-night transfers.
+  const laterVoicePacks = [];
   let openingPacks = 0;
   if (oggFiles.length) {
     // Also respect firstLoad: false from audio/manifest.json if present.
@@ -317,17 +320,20 @@ export const packDistAssets = ({ distDir, commitSha, compact = false, holdForWor
     let curChunks = [];
     let curBytes = 0;
     let curTier = null;
+    let voicesOnly = true;
     const flush = () => {
       if (!curChunks.length) return;
       const buf = Buffer.concat(curChunks);
       const hash = sha8(buf);
       const rel = `packs/audio-${audioPacks.length}.${hash}.bin`;
       writeFileSync(join(distDir, rel), buf);
+      if (voicesOnly && (curTier === 4 || curTier === 10)) laterVoicePacks.push(audioPacks.length);
       audioPacks.push(rel);
       if (curTier !== null && curTier <= 1) openingPacks++;
       if (curTier !== null && curTier <= 3) firstLoadAudioPacks.add(rel);
       curChunks = [];
       curBytes = 0;
+      voicesOnly = true;
     };
     for (const file of [...oggFiles, ...mp3Files, ...sidecarFiles]) {
       const tier = tierFor(file);
@@ -340,6 +346,7 @@ export const packDistAssets = ({ distDir, commitSha, compact = false, holdForWor
       curTier = tier;
       const packIdx = audioPacks.length;
       const key = posix(relative(distDir, file)); // e.g. "audio/opus/voice/C1.01.ogg"
+      if (!key.startsWith("audio/opus/voice/") && !key.startsWith("audio/mp3/voice/")) voicesOnly = false;
       entries[key] = [packIdx, curBytes, data.length];
       curChunks.push(data);
       curBytes += data.length;
@@ -347,7 +354,7 @@ export const packDistAssets = ({ distDir, commitSha, compact = false, holdForWor
     flush();
     const indexBuf = Buffer.from(JSON.stringify({
       v: 1, packs: audioPacks, entries, openingPacks,
-      ...(compact ? { firstLoadPacks: firstLoadAudioPacks.size } : {}),
+      firstLoadPacks: firstLoadAudioPacks.size, laterVoicePacks,
     }));
     const indexHash = sha8(indexBuf);
     audioIndexRel = `packs/audio-index.${indexHash}.json`;

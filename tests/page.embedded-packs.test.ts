@@ -341,6 +341,9 @@ describe("The smaller public preview keeps both decoder sets and every performan
       order.push(beds, opening, firstNight, later, music);
     }
     expect(order).toEqual([...new Set(order)].sort((a, b) => a - b));
+    // The last two voices were explicitly deferred. Neither those nor the
+    // music sharing their group may be fetched as background dialogue.
+    expect(idx.laterVoicePacks).toEqual([order[3], order[8]]);
     expect(pack().audioIndexRel).toBe(packed.audioIndexRel);
   });
   it("reads each set, sidecar and later silent row without loose files, and checks actual music credits", async () => {
