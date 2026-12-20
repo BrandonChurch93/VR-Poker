@@ -98,6 +98,8 @@ interface Phase {
   cardTarget?: string;
   /** Empty-hand reach: stays on the moving shoulder, including when E is released. */
   bare?: boolean;
+  /** A deliberate empty-hand close, not a pickup. */
+  gripReach?: true;
   /** Once this phase is over the hand throws what it holds: a stroke of this step a tick (THROW). */
   throws?: Vec3;
   /** A phase of an Eject press (`eject`): how many of its phases back the pressing hand keeps if the press is called off here; 0 on its way back. */
@@ -189,6 +191,7 @@ interface Hand extends HandPose {
 }
 interface State {
   tick: number;
+  gripDown?: true;
   active: HandSide;
   x: number;
   y: number;
@@ -283,7 +286,11 @@ export interface MouseOptions {
   ahead?: Vec3;
 }
 
-const doOf = (code: string): MouseDo | null => (keys.keys.find((k) => k.codes.includes(code))?.do as MouseDo | undefined) ?? null;
+const doOf = (code: string): MouseDo | "grip" | null => {
+  const key = keys.keys.find(k => k.codes.includes(code));
+  if (key?.gripCode === code) return "grip";
+  return (key?.do as MouseDo | undefined) ?? null;
+};
 const easeBoth = (u: number) => u * u * u * (u * (u * 6 - 15) + 10);
 // The table measures the two recorded wrists. tidy3 rounds each component
 // to 1e-7 m, so the two endpoints together can add sqrt(3) * 1e-7 m.
@@ -3996,6 +4003,55 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       { to: pose, ticks: ticks(0.12), then: "free" },
     ]);
   };
+  // E + G: use a drawn socket for depth only. The player's ray, not the socket,
+  // sets the pinch point. Take one sample; don't follow a man who moves away.
+  const gripReach = (world: Readonly<World>, side: HandSide) => {
+    if (!s.leanTo || s.button || s.looking || s.watchUp || s.recline || s.pressReach ||
+        s.watchWaits || s.feltTap || world.game.over || world.ui.screen !== "seated") return;
+    if ([s.left, s.right].some(x => x.holds !== null || x.mode !== "free" || x.line.length || x.follow) ||
+        world.hands.left.holds || world.hands.right.holds) return;
+    const { Sal, Vince, Donnie } = world.men;
+    const places = [
+      Donnie.own?.chain,
+      (!Vince.replacingPick || Vince.replacingPick.seated) && Vince.own?.toothpick,
+      (!Sal.replacingCigar || Sal.replacingCigar.seated) && Sal.headDrawn?.cigar?.p,
+    ];
+    const d = ray();
+    let at: Vec3 | null = null, nearest = Infinity;
+    for (const p of places) if (p) {
+      const z = dot(sub(p, headAt), d);
+      if (!(z > 0 && z < nearest)) continue;
+      const point = add(headAt, scale(d, z));
+      if (dist(point, p) <= 0.02) { at = point; nearest = z; }
+    }
+    if (!at) return;
+    const lean = leanFor(side, at);
+    const shoulder = add(shoulderOf(side, c), lean);
+    const way = norm(sub(at, shoulder));
+    const q = qFacing(way, [0, -1, 0]);
+    const p = wristFor(q, pinchPointLocal(side), at);
+    if (dist(shoulder, p) > ARM_FULL_M) return;
+    const h = s[side];
+    const ready = { p: sub(p, scale(way, 0.16)), q, pinch: 0, curl: CURLS.open };
+    const end = { p, q, pinch: 1, curl: CURLS.pinchRest };
+    s.leanTo = at;
+    h.mode = "reach";
+    const grip = { bare: true, gripReach: true } as const;
+    play(h, [
+      { ...grip, to: ready, ticks: ticks(Math.max(0.24, dist(s.lean, lean) / LEAN.mPerSecond + 0.04)) },
+      // Start closing on approach. An open hand that stops against his
+      // cheek before the fingers close is a separate pat.
+      { ...grip, to: end, ticks: ticks(0.27), ease: "out" },
+      { ...grip, to: end, ticks: ticks(0.12) },
+      { ...grip, to: ready, ticks: ticks(0.28), then: "free" },
+    ]);
+  };
+  const cancelGrip = () => {
+    for (const hand of [s.left, s.right]) if (hand.line[0]?.gripReach) {
+      hand.mode = "free";
+      play(hand, []);
+    }
+  };
   // E + T with empty hands. Aim at actual body solids or the drawn lapel, not the wide throw cone.
   // No named press, hit, target id or hold is sent. The shop hears only the wrist that gets there.
   const bareReach = (world: Readonly<World>, side: HandSide, quick: boolean) => {
@@ -6096,6 +6152,19 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     return shape;
   };
   const take = (world: Readonly<World>, event: MouseEvent) => {
+    // Even an ignored G must not interrupt a pour, purchase, watch gesture or
+    // pending pickup. Repeats cannot start a second reach or queue a late one.
+    if (event.type === "key" && doOf(event.code) === "grip") {
+      if (!event.down) delete s.gripDown;
+      else if (!s.gripDown && mouseTakesKey(world, event.code, !!event.focused)) {
+        s.gripDown = true;
+        if (!event.shift) gripReach(world, s.active);
+      }
+      return;
+    }
+    if (event.type === "cancel") delete s.gripDown;
+    if (event.type === "cancel" || event.type === "down" || (event.type === "key" &&
+        event.down && mouseTakesKey(world, event.code, !!event.focused))) cancelGrip();
     if (s.feltTap && (event.type === "cancel" || event.type === "down" || event.type === "wheel" ||
         (event.type === "key" && event.down && mouseTakesKey(world, event.code, !!event.focused)))) stopFeltTap();
     const leanCamera = event.type === "down" && !s.button ? s.leanCamera : undefined;
@@ -7438,6 +7507,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       {
         // the lean follows its keys, no faster than LEAN.mPerSecond; the eyes and the shoulders go with it
         const seated = world.ui.screen === "seated";
+        if (!seated || world.game.over) cancelGrip();
         if (!seated) {
           delete s.leanCamera;
           s.leanTo = null;
