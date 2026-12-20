@@ -1,0 +1,37 @@
+Sun Dec 20 23:46:38 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   13G   13G  51% /
+2e4a0c8cf539cc4177abd76f31b5770db9599a67
+da2de69cdf2eb560c7e28160082d4b583b0f6519
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/glass[39m
+
+[90mstdout[2m | tests/join.oneglass.rough.2.test.ts[2m > [22m[2mone glass is drawn at each of the four places, the table's (B510), and one fan in each man's hand, the table's (B505)[2m > [22m[2mrough, seed 2: at every tick of the whole night, exactly one glass at Sal's, Vince's, Donnie's and the player's place
+[22m[39mMEASURED rough, night.first seed 2: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[90mstdout[2m | tests/join.oneglass.rough.2.test.ts[2m > [22m[2mone glass is drawn at each of the four places, the table's (B510), and one fan in each man's hand, the table's (B505)[2m > [22m[2mrough, seed 2: at every tick of the whole night, exactly one glass at Sal's, Vince's, Donnie's and the player's place
+[22m[39mMEASURED rough, night.first seed 2: 71057 ticks (sips: Sal 1524, Vince 1860, Donnie 2032); Sal 1 to 1 drawn, not one at 0 ticks; Vince 1 to 1 drawn, not one at 0 ticks; Donnie 1 to 1 drawn, not one at 0 ticks; You 1 to 1 drawn, not one at 0 ticks
+MEASURED rough, night.first seed 2, fans: Sal: his own fan drawn at 0 ticks; the table's fan up at 32335 ticks, laid down at 357; its farthest card from his left hold 81.1 mm at its end in the fan and 212.4 mm on its way, past 150 mm (on its way 250 mm) at 0 ticks; Vince: his own fan drawn at 0 ticks; the table's fan up at 16745 ticks, laid down at 202; its farthest card from his left hold 87.7 mm at its end in the fan and 87.7 mm on its way, past 150 mm (on its way 250 mm) at 0 ticks; Donnie: his own fan drawn at 0 ticks; the table's fan up at 30508 ticks, laid down at 196; its farthest card from his left hold 70.8 mm at its end in the fan and 96.1 mm on its way, past 150 mm (on its way 250 mm) at 0 ticks
+MEASURED rough, night.first seed 2, the faces of the men's cards not turned face up, against the 10 tested places of the seat's box: Sal: within 60 degrees at 0 ticks; the least angle 95.8 degrees (tick 23864, card.32 in the spot "row", deal, to the place [-0.30, 1.05, 1.00]); turned to the eye place itself at 0 ticks, the least angle to it 102.2 degrees; counted apart as shown by the game and still held for his hand's lay at 316 ticks (at most 5 cards); Vince: within 60 degrees at 0 ticks; the least angle 92.0 degrees (tick 38348, card.36 in the spot "fan", push a bet, to the place [0.30, 1.05, 0.55]); turned to the eye place itself at 0 ticks, the least angle to it 102.2 degrees; counted apart as shown by the game and still held for his hand's lay at 0 ticks (at most 0 cards); Donnie: within 60 degrees at 0 ticks; the least angle 95.8 degrees (tick 23864, card.25 in the spot "row", idle, to the place [-0.30, 1.05, 1.00]); turned to the eye place itself at 0 ticks, the least angle to it 102.2 degrees; counted apart as shown by the game and still held for his hand's lay at 0 ticks (at most 0 cards)
+
+ [32m✓[39m [30m[43m nights [49m[39m tests/join.oneglass.rough.2.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 280650[2mms[22m[39m
+     [33m[2m✓[22m[39m rough, seed 2: at every tick of the whole night, exactly one glass at Sal's, Vince's, Donnie's and the player's place [33m 280648[2mms[22m[39m
+[90mstdout[2m | tests/join.oneglass.film.2.test.ts[2m > [22m[2mone glass is drawn at each of the four places, the table's (B510), and one fan in each man's hand, the table's (B505)[2m > [22m[2mfilm, seed 2: at every tick of the whole night, exactly one glass at Sal's, Vince's, Donnie's and the player's place
+[22m[39mMEASURED film, night.first seed 2: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[90mstdout[2m | tests/join.oneglass.film.2.test.ts[2m > [22m[2mone glass is drawn at each of the four places, the table's (B510), and one fan in each man's hand, the table's (B505)[2m > [22m[2mfilm, seed 2: at every tick of the whole night, exactly one glass at Sal's, Vince's, Donnie's and the player's place
+[22m[39mMEASURED film, night.first seed 2: 71057 ticks (sips: Sal 1524, Vince 1860, Donnie 2032); Sal 1 to 1 drawn, not one at 0 ticks; Vince 1 to 1 drawn, not one at 0 ticks; Donnie 1 to 1 drawn, not one at 0 ticks; You 1 to 1 drawn, not one at 0 ticks
+MEASURED film, night.first seed 2, fans: Sal: his own fan drawn at 0 ticks; the table's fan up at 32335 ticks, laid down at 357; its farthest card from his left hold 81.1 mm at its end in the fan and 212.4 mm on its way, past 150 mm (on its way 250 mm) at 0 ticks; Vince: his own fan drawn at 0 ticks; the table's fan up at 16745 ticks, laid down at 202; its farthest card from his left hold 87.7 mm at its end in the fan and 87.7 mm on its way, past 150 mm (on its way 250 mm) at 0 ticks; Donnie: his own fan drawn at 0 ticks; the table's fan up at 30508 ticks, laid down at 196; its farthest card from his left hold 70.8 mm at its end in the fan and 96.1 mm on its way, past 150 mm (on its way 250 mm) at 0 ticks
+MEASURED film, night.first seed 2, the faces of the men's cards not turned face up, against the 10 tested places of the seat's box: Sal: within 60 degrees at 0 ticks; the least angle 95.8 degrees (tick 23864, card.32 in the spot "row", deal, to the place [-0.30, 1.05, 1.00]); turned to the eye place itself at 0 ticks, the least angle to it 102.2 degrees; counted apart as shown by the game and still held for his hand's lay at 316 ticks (at most 5 cards); Vince: within 60 degrees at 0 ticks; the least angle 92.0 degrees (tick 38348, card.36 in the spot "fan", push a bet, to the place [0.30, 1.05, 0.55]); turned to the eye place itself at 0 ticks, the least angle to it 102.2 degrees; counted apart as shown by the game and still held for his hand's lay at 0 ticks (at most 0 cards); Donnie: within 60 degrees at 0 ticks; the least angle 95.8 degrees (tick 23864, card.25 in the spot "row", idle, to the place [-0.30, 1.05, 1.00]); turned to the eye place itself at 0 ticks, the least angle to it 102.2 degrees; counted apart as shown by the game and still held for his hand's lay at 0 ticks (at most 0 cards)
+
+ [32m✓[39m [30m[43m nights [49m[39m tests/join.oneglass.film.2.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 302000[2mms[22m[39m
+     [33m[2m✓[22m[39m film, seed 2: at every tick of the whole night, exactly one glass at Sal's, Vince's, Donnie's and the player's place [33m 301999[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 23:46:40
+[2m   Duration [22m 588.05s[2m (transform 3.48s, setup 0ms, import 5.04s, tests 582.65s, environment 0ms)[22m
+
+JSON report written to /home/user/workspace/out/B14938.json
+exit=0
+Sun Dec 20 23:56:28 UTC 2026
