@@ -24,7 +24,7 @@ const code = (what: MouseDo) => mouseKeys.keys.find((k) => k.do === what)!.codes
 const SIDES = ["left", "right"] as const;
 
 
-it("sealed case take and opener pop through release, sleep and physical ante", () => {
+it.each(["original","free"] as const)("sealed case take and opener pop through release, sleep and physical ante: %s", (route) => {
   const night = startNight({ preset: "night.later", seed: 1987, mode:"live", byHands:true, autoplay:false });
   const w = night.engine.world, world = w;
   const v1 = gameViews["room.v1"];
@@ -63,6 +63,8 @@ it("sealed case take and opener pop through release, sleep and physical ante", (
       if(!shape || !m.thingInHand || gripFor("left",shape).core!==a.core ||
          (isWrapped(shape) && !m.wrapped)) bad(a.core+" missing or fallback");
       a.depth=Math.max(a.depth,1000*skinDepth(w,"left",table));
+      if(a.held<=9) events.push([w.tick,"closure",t.id,h.gripBlend,
+        1000*skinDepth(w,"left",table),m.wrapped,m.thingInHand?.p.slice(),h.curl.slice()]);
       const seat=thumbFromSeat(w,"left",table);
       if(seat!==null) { a.full++; a.thumb=Math.max(a.thumb,1000*seat); }
       else a.blend=w.tick-a.grab+1;
@@ -250,6 +252,14 @@ it("sealed case take and opener pop through release, sleep and physical ante", (
   const feltY = tablePort.layout(w).feltY;
   console.log("prompt",w.tick,before);
   function lay(t:Thing,a:ReturnType<typeof stats>) {
+    // Control: point at a clear alternative instead of asking the table to
+    // relocate the requested landing. No world writes or timing change.
+    if(route==="free") {
+      const target=freePlaceNear(w.things,t.id,a.goal,.012);
+      events.push([w.tick,"plan",t.id,a.goal,target]);
+      if(!target) bad(a.core+" no clear alternative");
+      else a.goal=target;
+    }
     const [x,z]=a.goal;
     bring([x,feltY,z]);
     const free=freePlaceNear(w.things,t.id,a.goal);
@@ -366,7 +376,7 @@ it("sealed case take and opener pop through release, sleep and physical ante", (
     expect(faults).toEqual({});
     expect(proxy).toEqual({});
   } finally {
-    console.log("LIFE",JSON.stringify({stop:w.tick,phase,bottle,tool,hands,head,felt,arm,speed,closest,near,
+    console.log("LIFE",JSON.stringify({route,stop:w.tick,phase,bottle,tool,hands,head,felt,arm,speed,closest,near,
       arms,heldRight:[...heldRight],limit:SLEEVE.upperArmM+SLEEVE.forearmM,before,end:wager(),
       pop,payUp,payment,paid,moves,cues,told,events,faults,proxy}));
   }
