@@ -1706,3 +1706,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 6:33 PM MT heartbeat (B13551/B13553, private, no production push). MEASURED: my 517be503-equivalent mouse 6ef377fd + B13536 -> 97dd7b82131f0285; + B13545 -> f4659e14263bf12c (equals the lead's); + cleaned roll diff (A+B logic, comments only rewritten) -> afe2b2e95d8060dd; diff sent 6:32 PM (1,377 B gz).
 - MEASURED on B13511 bytes, A+B: switches bench rows hash equal stock with BOUND.on=true and HOVER.onArm=false; third-move bench: stock rest 1.838/3.677 mm from aim after a third move, A+B 1.838 mm after a second; drag-ante 3/3, regrab 3/3, contact 18/18, back 3/3, pile 1/1.
 - Guard STOPS at / 599 MiB (not results): letgo, drop, knockway, clearway (b522), table (b523). New-base jobs b525-b529 queued; / 600-619 MiB, /dev/shm 901 MiB.
+
+- 6:44 PM MT B13562 own-side control (private, RAM, short bench files; nothing built or captured). MEASURED: aims 17 mm or more inside his line, 144 cases per build: 0 moves, 0 presses, 0 ticks past his line on guard base f4659e14 and cleaned roll afe2b2e9.
+- MEASURED near edge (aims 2/5/10 mm inside, held 60 ticks): a third pointer move gives 1 move to the game in 18 of 18 on both builds; the cleaned roll also in 8 of 18 with a second move (guard base 0). Reds kept; no change tried (no fourth iteration).
+- Receipt mailed to lead: roll-b13562.tgz 11,065 B sha256 d41f37130add0ec9. Full-game controls on the new base NOT RUN (guard STOPS at / 599 MiB, not results). A real headset is UNKNOWN.
