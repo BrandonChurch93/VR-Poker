@@ -745,6 +745,9 @@ export const createStage = (o: StageOptions) => {
     timers: o.holdTimers ?? { set: (run, ms) => window.setTimeout(run, ms), clear: (handle) => window.clearTimeout(handle as number) },
     end: () => {
       const stoodUp = () => {
+        // As at XR session end, retire unstepped presses. The same prompt
+        // can still be current on reseat. A short loss never reaches here.
+        pressed.length = 0;
         api.stand();
         o.onHeadsetEnd?.();
       };
