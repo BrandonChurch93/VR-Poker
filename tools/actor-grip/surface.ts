@@ -103,6 +103,24 @@ export function skin(root: Object3D, side: "L" | "R") {
     }
   }
   const inv = new Matrix4(), box = new Box3();
+  // B621/B651 diagnostic only: the nearest distal-bone vertex to the
+  // *rules* solid. This is intentionally distinct from the GLB surface:
+  // e.g. the card mesh is thicker than the rules box, the tumbler tapers.
+  const pad = new Vector3();
+  function nearestPad(matrix: Matrix4, size: readonly number[], cylinder: boolean) {
+    inv.copy(matrix).invert();
+    let min = Infinity;
+    for (const p of parts) for (const i of p.ids) {
+      if (!p.names[i].includes("_3_")) continue;
+      const { x,y,z } = pad.copy(p.world[i]).applyMatrix4(inv);
+      const a = (cylinder ? Math.hypot(x,z) : Math.abs(x)) - size[0]/2;
+      const b = Math.abs(y) - size[1]/2, c = cylinder ? -Infinity : Math.abs(z) - size[2]/2;
+      const d = Math.hypot(Math.max(a,0),Math.max(b,0),Math.max(c,0)) + Math.min(Math.max(a,b,c),0);
+      min = Math.min(min,d);
+    }
+    if (!Number.isFinite(min)) throw Error("No finite pad distance");
+    return min * 1000;
+  }
   function measure(prop: Prop, matrix: Matrix4, card: boolean) {
     if (!(Math.abs(matrix.determinant()) > 0)) throw Error("Invalid prop transform");
     inv.copy(matrix).invert();
@@ -132,7 +150,7 @@ export function skin(root: Object3D, side: "L" | "R") {
     }
     return first ? { hit: first } : null;
   }
-  return { summary, pose, measure };
+  return { summary, pose, measure, nearestPad };
 }
 
 interface Witness {
