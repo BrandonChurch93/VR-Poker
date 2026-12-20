@@ -65,6 +65,9 @@ const facesPackCache = new Map<string, Promise<FacesPack | null>>();
 const facesLaterPackCache = new Map<string, Promise<FacesLaterPack | null>>();
 const audioIndexCache = new Map<string, Promise<CheckedIndex | null>>();
 const audioPackBufCache = new Map<string, Promise<ArrayBuffer | null>>();
+// Only an entry still in the cache can be looked up. The weak key does not
+// retain its bytes on release, reset or replacement; the value is metadata.
+const completeAudio = new WeakMap<Promise<ArrayBuffer | null>, CheckedIndex>();
 // Names only. The normal pack cache remains the sole owner of the bytes.
 const residentPurchases = new Set<string>();
 const audioRetryAt = new Map<string, number>();
@@ -754,6 +757,8 @@ const getAudioPackBuf = (base: string, index: CheckedIndex, i: number, told?: { 
     const bytes = await fetchBytesSafe(packUrl, reload, undefined, true);
     if (!bytes || bytes.byteLength !== index.bytes[i]) return null;
     if (!pageShut && generation === packGeneration) {
+      const pending = audioPackBufCache.get(packUrl);
+      if (pending) completeAudio.set(pending, index);
       for (const key of index.purchaseKeys.get(i) ?? []) residentPurchases.add(base + key);
     }
     return bytes.byteOffset === 0 && bytes.byteLength === bytes.buffer.byteLength
@@ -774,6 +779,20 @@ export const isPurchaseAudioReady = (url: string): boolean => {
   if (pageShut || !residentPurchases.size || !packsAvailable()) return false;
   const key = audioRelKey(url);
   return !!key && residentPurchases.has(normBase(baseFromUrl(url)) + key);
+};
+
+/** Only a complete checked pack, never a transfer, retry or loose file. No acquisition. */
+export const isPackedAudioReady = (url: string): boolean => {
+  if (pageShut || !packsAvailable()) return false;
+  const key = audioRelKey(url);
+  if (!key) return false;
+  const base = normBase(baseFromUrl(url));
+  for (const [packUrl, pending] of audioPackBufCache) {
+    const index = completeAudio.get(pending);
+    const entry = index?.entries[key];
+    if (index && Array.isArray(entry) && packUrl === base + index.packs[entry[0]]) return true;
+  }
+  return false;
 };
 
 /** B12362: only a distinct, known pack can cover a failed one. Consult the

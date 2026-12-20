@@ -44,7 +44,7 @@ import { retireLooseQuarters, stepBought } from "./bought";
 import { checkRockets, guideRockets, lowerRocket } from "./rocket-bottle";
 import { stepVinceBowl, takeVinceBowl } from "./vincebowl";
 import { sayTaken, stepBroken } from "./acts";
-import { applyMountedImpact, restoreMountedProps } from "./mounted";
+import { applyHeldImpact, applyMountedImpact, restoreMountedProps } from "./mounted";
 import { carryMate, dieLetGo, dieMateNear, mateToLetGo, stepDice, takeMateAlong } from "./dice";
 import { carryQuarters, quartersNear, releaseQuarters, stepQuarters, takeQuarters } from "./quarters";
 import { stepTakenOff } from "./takeoff";
@@ -749,6 +749,7 @@ export const tableSystem = ({ namedMoveReplay = false, startMoney }: {
     // when it begins to slide, and what the shop sent away is taken away (bought.ts; ruling B357).
     stepBought(world, safeTick, clock);
     applyMountedImpact(world, safeTick);
+    applyHeldImpact(world, safeTick);
     // Vince's own bowl, brought up and slid over at his line E4.08 (vincebowl.ts; kit/13, section 5; B8226).
     stepVinceBowl(world, safeTick, clock);
     // The thing the shop named for Sal to take off the table by hand (takeoff.ts; B930, 2): his from the touch, before the hands of this tick.

@@ -10,6 +10,7 @@ import type { ShowcaseConfig } from "../core/config";
 import type { HandSide, Inputs, Thing, Vec3, World } from "../core/world";
 import type { ManName } from "../game/events";
 import { HEAD_GATE_LEAN } from "../hands/head-ball";
+import { add, dot, len, scale, sub } from "../hands/math";
 import { handsTuning } from "../hands/tuning";
 import donnieHead from "../scenes/donnie/built/head.json";
 import { carriedGlassOf, GLASS_ID, mayCarryOn } from "../scenes/table/glasshold";
@@ -22,11 +23,11 @@ import { hairAt, salsPartAt, toAnotherPart } from "./clipzone";
 import type { ClippersZone, HandOnManAction, ItemUseAction } from "./items";
 import type { LooseShopItem } from "./buying";
 import { lensOf, manInLens } from "./printpicture";
-import { HELD_AT_AXIS } from "../scenes/table/things";
+import { HELD_AT_AXIS, insideASolid } from "../scenes/table/things";
 import { rocketBottle } from "../scenes/table/rocket-bottle";
 import { flightStaysOverTheTop, launchPartAvailable, rocketBusy, ROCKET_FLIGHT } from "./rocket";
-import { manInStream, SPRAY_EMIT_SECONDS } from "./stream";
-import { boughtUidOf, heldLitLighterOf, pointOfThing, workingEnd } from "./things";
+import { manInStream, nozzleOf, SPRAY_EMIT_SECONDS, STREAM, streamRead } from "./stream";
+import { boughtUidOf, heldLitLighterOf, inTheRoom, pointOfThing, workingEnd } from "./things";
 
 /** What a thrown thing that hit a man is to the shop: a use of one of the eighteen, or a hand on a man. */
 export type HeardAct = { readonly use: ItemUseAction } | { readonly hand: HandOnManAction };
@@ -751,6 +752,29 @@ const manBeforeLens = (world: Readonly<World>, camera: Readonly<Pick<Thing, "p" 
  */
 export type WorkedUse = ItemUseAction & { readonly thing?: string; readonly mounted?: true };
 
+// A flare struck after the handle closed can come into the live stream.
+// Read the burning end of that order, not a spare or the lingering smoke.
+function reachesFlare(world: Readonly<World>, horn: Pick<Thing, "p" | "q">): boolean {
+  const lit = world.shop?.flare;
+  if (!lit?.thing || !(lit.since <= world.tick && world.tick < lit.until)) return false;
+  const t = world.things.list.find(x => x.id === lit.thing);
+  if (!inTheRoom(t) || t.kind !== "flare" || t.data.broken || boughtUidOf(t) !== lit.thing) return false;
+  const pose = t.heldBy && world.hands[t.heldBy].holds === t.id ? world.hands.more[t.heldBy].thing : null;
+  const tip = workingEnd(pose ? { ...t, ...pose } : t)!.at;
+  const tool = { kind: "extinguisher", p: horn.p, q: horn.q };
+  const nozzle = nozzleOf(tool);
+  if (!nozzle) return false;
+  const delta = sub(tip, nozzle.from), z = dot(delta, nozzle.along);
+  const { rangeM, halfDeg } = STREAM.extinguisher;
+  if (!(z > 0 && z <= rangeM && len(sub(delta, scale(nozzle.along, z))) <= z * Math.tan(halfDeg * Math.PI / 180))) return false;
+  if (streamRead(world, tool).some(r => r.inside && r.alongM <= z)) return false;
+  // Same solid sampling interval as the frost on props.
+  const distance = len(delta);
+  for (let s = 0; s < distance; s += .005)
+    if (insideASolid(add(nozzle.from, scale(delta, s / distance)), 0)) return false;
+  return true;
+}
+
 /** A wick at one settled motor. The table, not the shop, owns the fit in the neck. */
 const motorAtWick = (world: Readonly<World>, flame: Thing, wick: Vec3, mem: WorkMemory): Thing | null => {
   const side = flame.heldBy;
@@ -1061,8 +1085,12 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
         // A fresh squeeze puts fires out even when the shared voice is already running.
         if (worked)
           out.push({ item: "extinguisher", kind: "squeeze", men: on ? [on] : [] });
-        else if (on && !active.hit.has(on))
-          out.push({ item: "extinguisher", kind: "sweep", men: [on] });
+        else {
+          if (on && !active.hit.has(on))
+            out.push({ item: "extinguisher", kind: "sweep", men: [on] });
+          if (reachesFlare(world, heldPose(side, thing)))
+            out.push({ item: "extinguisher", kind: "sweep", men: [] });
+        }
         if (on) active.hit.add(on);
         break;
       }

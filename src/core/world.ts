@@ -1048,6 +1048,8 @@ export interface ShopSlice {
   burningStrings?: readonly ShopBurningString[];
   /** Extinguisher contact on a loose prop. Point and normal are local to the thing; until is exclusive. */
   propFrost?: { id: string; kind: string; at: Vec3; normal: Vec3; until: number }[];
+  /** A separate flight receipt, created only at ignition in a confirmed grip. */
+  heldImpact?: NonNullable<ShopSlice["mountedImpact"]> & { hand: HandSide };
   /** Mounted only. Each contact belongs to one segment; the table reads it on the next step. */
   mountedImpact?: {
     flight: ShopRocket;
