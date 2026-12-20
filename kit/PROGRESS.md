@@ -6,7 +6,9 @@ Volume 2 starts with Status 931. [Volume 1: Status 1 through 930](journal/PROGRE
 
 ## Status
 
-Dec 19, 2026, 5:32 PM MT. Gameplay first, working directly with Brandon. Use only Brandon's supplied Tripo men. Visual passes and judging wait. No public change since T8. No new public address, purchase or approval.
+Dec 19, 2026, 5:43 PM MT. Gameplay first, working directly with Brandon. Use only Brandon's supplied Tripo men. Visual passes and judging wait. No public change since T8. No new public address, purchase or approval.
+
+- Status 951. MEASURED all 633 original actions on the private input trial. The correct first ten goes in. The next grip is 15 ticks late: two refused moves and a 260 dollar pot instead of 280. The glass and bottle stayed put. Chrome is testing the earlier version separately. Keep the original betting clock.
 
 - Status 950. MEASURED in private Chrome: a stationary pickup put the keys back on your side with no bet. You could still drag them over the line to make exactly one bet. Separately the gathered cash wager is wrong on the shorter reach: two refusals and a smaller pot. Fix the hand, not the rules or recording.
 
@@ -89,6 +91,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Dec 19, 5:42:32.517 PM MT. Status 951 attached VR Poker - Working Looks 2787 Reaching for the first ten (959d8041), 2788 Ten dollars in the left hand (8c73e820) and 2789 Reaching back to the stacks (44ea40ca). Private Chrome B13485, 560x315 JPGs in B12503.JVF0uGZ3/Status951, ticks 10737/10861/10928. Also attached the earlier VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (6a5c812f), not a recording of this test.
+
 - Dec 19, 5:30:36.879 PM MT. Status 950 attached VR Poker - Working Looks 2784 Back on your side without a bet (72f6c4c5), 2785 Carrying the keys forward again (fc3fe3ad), 2786 One bet after the drag (fbc71d42), 384x216 JPGs in B12503.JVF0uGZ3/Status950. Attached the earlier VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (6a5c812f); not a film of this test.
 
 - Dec 19, 5:20:24.172 PM MT. Status 949 attached VR Poker - Working Looks 2780 Sal offers the keys hand (9c2af857), 2781 Picking the keys back up (c8a56e4e), 2782 Letting go over the line (ef811c46), 2783 One wager accepted (240b3f01). Chrome, 384x216 JPGs in B12503.JVF0uGZ3/Status949. Attached VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (6a5c812f), the earlier finished preview, not a recording of this test.
@@ -141,13 +145,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 19, 2026, 5:31 PM MT
+- Tick: Dec 19, 2026, 5:43 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 317 h 02 min (open); phase 4 317 h 02 min (open); phase 5 317 h 02 min (open); phase 6 92 h 17 min (open); phase 7 92 h 17 min (open).
-- Last status: Dec 19, 2026, 5:30 PM MT, 1 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 317 h 14 min (open); phase 4 317 h 14 min (open); phase 5 317 h 14 min (open); phase 6 92 h 29 min (open); phase 7 92 h 29 min (open).
+- Last status: Dec 19, 2026, 5:42 PM MT, 1 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -502,6 +506,8 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 - B13491. MEASURED original gathered wager test f537131f, fixture 478407fb. Replayed all 633 actions on seed 5. At 1b980c194 pending stack 11 at 11478 until 11550, grip 8 at 11537, raise 40 at 12120 and call 20 at 12992, Donnie wins 280, but peak reach 812 mm. At 48a7e2ca deadline 11538, pickup 11549. At 517be503 the first loose ten lands differently, 9 enters instead of 11, 11534 and 12107 are refused, two calls and Donnie wins 260. No drink moved. Keep the fixture, bet delay and physical limits. Inspect the move from careful placement to a stroke.
 - B13492. MEASURED nights517.tgz fd574469: the stock capture and autopilot reports at 517be503 match after mode name normalization. Seeds 1987/1988/1989 end in 23/16/17 hands at 121132/94328/102260 ticks, all 52 cards every tick. Not proof of all rule 4 lockouts, human input, or a final tree. Check the lockouts separately.
 - B13493. Test the same 633 events in Chrome with trusted mouse and key input on B13485, not by forcing the pot or the hands. Request pictures of the actual failure as well as the eventual correction.
+- B13494. When a stack being put away would brush the player's roll in the air but is clear at the felt, ask for the free space on the approach side. Do not move a roll or override the table. MEASURED B13494-edge.gz: this alone still put 9 across first and did not reach showdown.
+- B13495. While sitting back, do not pause over every stack under the moving pointer when sorting. Keep aim on rolls or when adding to cash past the line. MEASURED B13495-fix.gz, mouse f38d389d over 517be503: pending stack 11 at 11462 to 11534, next grip 11549. No nudge or money busy before grip, no drink disturbance, two refusals, calls 20/40, Donnie wins 260, all 800 accounted for. Source and final wrists under 560 mm and 2.2 m/s. Not a pass. Fix the set-down itself; no clock, test or rule changes. STATED verifier clarification: 552 waiver selections = 542 short spoken returns, 6 starts beyond the lockout, 4 not heard from those selections. Check report separately.
 
 [Earlier decisions made by the builder: Volume 1](journal/PROGRESS-0001-0930.md#decisions-made-by-the-builder).
 
@@ -545,6 +551,8 @@ none
 none
 
 ## Open items
+
+- Dec 19, 5:43 PM MT. Gathered wager timing and mouse-table; keep seed 1987 and seed 2 obstruction controls. Reverse immediate card repick still overlaps in trial 3 (no fourth variant). Check roll release, controller swap replay, blade contact, tank, glass, ignition, payout/list read and full-night lockouts on the final join. 23 sound stand-ins. No gameplay freeze, host update, physical Quest result or quality change.
 
 - Dec 19, 5:32 PM MT. B13485 Chrome keys now checked. Still check strict reach and original suites on the combined tree. Gathered cash and mouse-table 5/7, free returns without F, roll opening, clippers, tank, glass, flame, payout and dialogue timing, full lockouts, 23 sound gaps. No gameplay freeze, public update or physical Quest result.
 
@@ -612,6 +620,8 @@ none
 
 ## Running jobs
 
+- Dec 19, 5:43 PM MT. B13494 and B13495 source diagnostics ended. Root 10,904 KiB, shared memory 3,204 KiB free. No build, render, cleanup or large copy here. Remote Chrome trusted input diagnostic at 217 events (STATED). Smaller original motion suites, card, shop and clipper traces and sound checks on separate machines. Only low-write source replays here, expected under 2 minutes each.
+
 - Dec 19, 5:32 PM MT. Lead B13491 three source replays ended. Disk 13,608 KiB and shm 3,204 KiB free: no local builds, renders, big copies or cleanup. Use cache-disabled in-memory diagnostics. Chrome keys and both modes of stock nights ended. Trusted wager replay, rule 4 audit, card, shop, roll and original tests on separate machines.
 
 - Dec 19, 5:25 PM MT. Lead 90289, 70527, 72865 ended. 14,016 KiB free on disk, 3,204 KiB on shm. Tiny source diagnostics only, no local build, render, large copy or cleanup. Shader retry on isolated storage ended. Capture gate for 1987/1988/1989 started 5:24:39 PM MT on the verifier; autopilot follows serially. B13485 strict rows, browser, card and shop tests on separate machines.
@@ -655,6 +665,8 @@ none
 [Earlier running jobs: Volume 1](journal/PROGRESS-0001-0930.md#running-jobs).
 
 ## Running agents
+
+- Dec 19, 5:43 PM MT. Seven running plus lead, checked by name. PM MT limits: desktop_release_verifier 6:50 (stock nights and dialogue), whole_game_joiner 6:09 (roll and original tests), deal_path_builder 7:08 (card returns), shop_builder 5:58 (glass, tank and ignition), release_gate_builder 7:05 (mouse-table, input focus and original suites), wager_browser_tester 7:05 (trusted Chrome), clippers_gameplay_builder 7:20 (contact). Lead handles cash and integration.
 
 - Dec 19, 5:32 PM MT. Checked seven running plus lead. PM MT limits: desktop_release_verifier 6:50 (lockouts), whole_game_joiner 6:09 (roll), deal_path_builder 7:08 (free return), shop_builder 5:58 (tank, glass, ignition), release_gate_builder 7:05 (B13485 original tests and tsc), wager_browser_tester 7:05 (633 inputs), clippers_gameplay_builder 7:20 (blade trace and checks). Lead owns gathered cash. No manager.
 
@@ -759,6 +771,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 19, 5:43 PM MT. Fetched and ff-only confirmed Status 950 at origin/main 2093b767aaba4136e799b374e55696927ddd3ffb. Status 951 journal and clock only. Game trials remain private over 517be503. Public T8 unchanged.
+
 - Dec 19, 5:32 PM MT. Confirmed status 949 at origin/main 0b7974dfaf3f1dce3b15da3d077a6d1c8e96346a after fetch and ff-only. Status 950 clock and journal only. Private game at 517be503 with scratch overlays, not published.
 
 - Dec 19, 5:25 PM MT. Fetched and ff-only checked origin/main a4a5fd26975c8d6844c4dd7010308e8323de910d. Status 949 journal and clock only. Gameplay private at 517be503 plus uncommitted overlays. T8 unchanged.
@@ -804,6 +818,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 [Earlier push log: Volume 1](journal/PROGRESS-0001-0930.md#push-log).
 
 ## Session log
+
+- Dec 19, 5:43 PM MT. Status 951 delivered to Brandon with four attachments, single stamp 5:42:32.517 PM MT. Next window 5:52:32.517 to 6:12:32.517 PM MT. Routine suppression, none held. Rechecked copies: 15/15 SHA, 16/16 blobs against 4af43bbc, 14/14 config names. Quality 0 of 36 h, 18 reserved. No phase, judgment, purchase, review or release change.
 
 - Dec 19, 5:32 PM MT. Status 950 delivered to Brandon with four attachments; single stamp 5:30:36.879 PM MT. Next window 5:40:36.879 to 6:00:36.879 PM MT. Routine suppression confirmed, nothing held. Copies 15/15 SHA, 16/16 blobs against tree 4af43bbc, 14/14 config names. Quality paused, 0 of 36 h, 18 reserved. No phase, score, public address or spending change.
 
