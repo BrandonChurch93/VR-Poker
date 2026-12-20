@@ -375,6 +375,8 @@ const giveUse = (engine: ShopEngine, action: ItemUseAction, named: string | null
   const exact = order ?? (action.item === "lighter" || action.item === "bottle_rocket" ? named : null);
   const loose = exact !== null ? engine.buying.looseItems.find(l => l.uid === exact && mine(l))
     : (named !== null ? engine.buying.looseItems.find((l) => l.uid === named && mine(l)) : undefined) ?? engine.buying.looseItems.find(mine);
+  // A cap struck by hand is never an anonymous strike on the newest spare.
+  if (action.item === "flare" && exact !== null && !loose) return;
   if (mounted && (!loose || loose.uid !== named || order !== named || !engine.recovery.room.lighterLit)) return;
   engine.useItem(action, loose ? { uid: loose.uid, kind: loose.itemId, ...(scripted ? { scripted: true } : {}) } : null, named, mounted);
 };

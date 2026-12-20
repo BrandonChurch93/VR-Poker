@@ -784,6 +784,14 @@ export class ShopEngine {
       if (launched !== null && this.rocketSpentFor === launched) return { effect: { events: [], sounds: [], notes: ["rocket_already_said_spent"], blocked: true }, resolutions: [] };
       this.rocketSpentFor = launched;
     }
+    // A scripted press names no cap. Only a physical strike overrides the anonymous fallback in syncWorld.
+    if (action.item === "flare" && heldItem && !heldItem.scripted) {
+      const owned = heldItem.kind === "flare" && this.buying.looseItems.some(l =>
+        l.uid === heldItem.uid && l.itemId === "flare" && !l.confiscatedByVince);
+      const struck = owned ? this.placeOfBought(heldItem.uid) : null;
+      if (!struck) return { effect: { events: [], sounds: [], notes: ["flare_unavailable"], blocked: true }, resolutions: [] };
+      this.flareInHand(struck.id);
+    }
     const litBefore = this.recovery.room.lighterLit === true;
     const effect = applyItemUseAction(this.recovery, action, tick, heldItem, this.config, mounted);
     if (effect.blocked !== true) this.noteWhatTheUseMakes(action, heldItem);
@@ -1268,6 +1276,7 @@ export class ShopEngine {
     resetRecoveryForNewNight(this.recovery);
     resetTemperForNewNight(this.temper);
     this.flareShown = null;
+    this.flareStruckThing = null;
     this.rocketShown = null;
     this.rocketLookedTick = null;
     this.rocketNamed = null;
@@ -1405,6 +1414,8 @@ export class ShopEngine {
     this.temper.vinceDodgingThisHand = snap.vinceDodging;
 
     resetRecoveryForNewNight(this.recovery);
+    this.flareShown = null;
+    this.flareStruckThing = null;
     this.recovery.room.boomboxPlaying = snap.boomboxPlaying;
     this.recovery.room.radioDucked = snap.boomboxPlaying;
     this.recovery.room.tapeDoorOpen = snap.tapeDoorOpen;
@@ -1430,7 +1441,7 @@ export class ShopEngine {
     const lit = this.recovery.room.flareLitUntilTick;
     const burning = this.flareShown;
     if (lit !== null && burning && burning.thing !== null && Array.isArray(world.things?.list)) {
-      const t = world.things.list.find((x) => x && x.id === burning.thing);
+      const t = world.things.list.find((x) => x && x.id === (this.flareStruckThing ?? burning.thing));
       if (t && t.where === "away") this.recovery.room.flareLitUntilTick = null;
     }
   }
@@ -1685,7 +1696,6 @@ export class ShopEngine {
       let thing: string | null = shown !== null && burning ? shown.thing : null;
       if (this.flareStruckThing !== null) thing = this.flareStruckThing;
       else if (thing === null) for (const h of this.buying.purchaseHistory) if (h.itemId === "flare") thing = h.uid;
-      this.flareStruckThing = null;
       const since = shown !== null && burning ? shown.since : litUntil - secondsToTicks(this.config.shop.flareBurnSeconds, this.config);
       // The engine's own flare too is made anew only when it says something else.
       if (shown === null || shown.since !== since || shown.until !== litUntil || shown.thing !== thing) this.flareShown = { since, until: litUntil, thing };
@@ -1693,6 +1703,7 @@ export class ShopEngine {
       // Put out before its time (the extinguisher, a new night).
       this.flareShown = { ...this.flareShown, until: this.tick };
     }
+    this.flareStruckThing = null;
     if (this.flareShown && this.tick >= this.flareShown.until + secondsToTicks(FLARE_SMOKE_CLEAR_SECONDS, this.config)) this.flareShown = null;
     shop.flare = this.flareShown ? keptRecord(this.flareShown, shop.flare) : null;
     const mark = this.nowMark;
@@ -1758,10 +1769,15 @@ export class ShopEngine {
     shop.spends = keptEmpty(this.pendingSpends, shop.spends);
     for (let i = fromSoundIndex; i < this.sounds.length; i++) {
       const s = this.sounds[i];
-      const placement = resolveSoundPlacement(s.source, world, this.config);
+      // The strike starts at the very same flare as the light. Keep the burn's moving source for the
+      // player, including a resumed loop. Other shop sounds keep their existing source-kind contract.
+      const flare = (s.id === "flare.burn" || s.id === "flare.strike") && shop.flare?.thing;
+      const atFlare = flare && world.things.list.some(t => t.id === flare && t.kind === "flare")
+        ? THING_SOURCE + flare : null;
+      const placement = resolveSoundPlacement(atFlare ?? s.source, world, this.config);
       addSound(world, {
         id: s.id,
-        source: placement.source,
+        source: atFlare && s.id === "flare.burn" ? atFlare : placement.source,
         ...(placement.at ? { at: placement.at } : {}),
         ...(s.kind ? { kind: s.kind } : {}),
         ...(s.action ? { action: s.action } : {}),
