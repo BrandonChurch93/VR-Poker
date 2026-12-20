@@ -1,0 +1,30 @@
+73af26c1c3928309fb5a46fdb5fb48cbc3055fa1
+status before:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  8.4G   17G  35% /
+NO_COLOR=1 timeout 120 node --import tsx tests/dealt-drift-b14864/pickup.ts
+{"press":false,"stack":"stack.You.14","before":1703,"button":1749,"aim":{"x":0.005863083491253876,"y":-0.7185403580024775,"id":"house_card","kind":"house_card","flat":true,"where":"table","p":[0.005,0.7404999999999999,0.286],"from":[0.0676254,0.8495769,0.3902817],"target":[0.04570868852718818,0.7459969328671463,0.4141801782343258],"acrossM":0.03242652469351325},"queue":[],"held":0,"houseMove":0,"end":1851,"contacts":[],"records":[{"id":"card.22","start":[-0.148,0.74015,0.418],"home":[-0.148,0.418],"firstMove":0,"lastMove":0,"firstRestOff":0,"maxM":0,"endM":0},{"id":"card.10","start":[-0.074,0.74015,0.418],"home":[-0.074,0.418],"firstMove":0,"lastMove":0,"firstRestOff":0,"maxM":0,"endM":0},{"id":"card.3","start":[0,0.74015,0.418],"home":[0,0.418],"firstMove":0,"lastMove":0,"firstRestOff":0,"maxM":0,"endM":0},{"id":"card.6","start":[0.074,0.74015,0.418],"home":[0.074,0.418],"firstMove":0,"lastMove":0,"firstRestOff":0,"maxM":0,"endM":0},{"id":"card.14","start":[0.148,0.74015,0.418],"home":[0.148,0.418],"firstMove":0,"lastMove":0,"firstRestOff":0,"maxM":0,"endM":0}]}
+{"press":true,"stack":"stack.You.14","before":1703,"button":1749,"aim":{"x":0.005863083491253876,"y":-0.7185403580024775,"id":"house_card","kind":"house_card","flat":true,"where":"table","p":[0.005,0.7404999999999999,0.286],"from":[0.0676254,0.8495769,0.3902817],"target":[0.04570868852718818,0.7459969328671463,0.4141801782343258],"acrossM":0.03242652469351325},"queue":[{"tick":1749,"pending":"house_card","holds":null,"lean":[0,0,0],"mode":"reach","line":[{"ticks":12,"lift":0.03,"to":[0.04570868852718818,0.7459969328671463,0.4141801782343258]},{"ticks":3},{"ticks":6,"to":[0.04570868852718818,0.7459969328671463,0.4141801782343258],"holds":"house_card"},{"ticks":14},{"ticks":6,"to":[0.04570868852718818,0.7579969328671463,0.4141801782343258]}]},{"tick":1764,"pending":null,"holds":"house_card","lean":[0,0,0],"mode":"reach","line":[{"ticks":6,"to":[0.04570868852718818,0.7459969328671463,0.4141801782343258],"holds":"house_card"},{"ticks":14},{"ticks":6,"to":[0.04570868852718818,0.7579969328671463,0.4141801782343258]}]}],"held":1765,"houseMove":1765,"end":1851,"contacts":[{"tick":1758,"id":"card.3","side":"right","pending":"house_card","grip":[0.029924955864386,0.7584837295860308,0.3552858880005944],"gap":-0.0072621389927748775,"bottom":-0.00681627041396915,"pushRecorded":true},{"tick":1758,"id":"card.6","side":"right","pending":"house_card","grip":[0.029924955864386,0.7584837295860308,0.3552858880005944],"gap":-0.00009708512111031298,"bottom":-0.00681627041396915,"pushRecorded":true},{"tick":1759,"id":"card.3","side":"right","pending":"house_card","grip":[0.0304942483472108,0.758179630644114,0.36316406689663283],"gap":-0.013749355927207843,"bottom":-0.007120369355886003,"pushRecorded":true},{"tick":1759,"id":"card.6","side":"right","pending":"house_card","grip":[0.0304942483472108,0.758179630644114,0.36316406689663283],"gap":-0.00675192869663388,"bottom":-0.007120369355886003,"pushRecorded":true},{"tick":1760,"id":"card.3","side":"right","pending":"house_card","grip":[0.0308253647317364,0.758179622677586,0.3668739841936468],"gap":-0.010964898495264816,"bottom":-0.0071203773224139955,"pushRecorded":true},{"tick":1760,"id":"card.6","side":"right","pending":"house_card","grip":[0.0308253647317364,0.758179622677586,0.3668739841936468],"gap":-0.004073839755584521,"bottom":-0.0071203773224139955,"pushRecorded":true},{"tick":1761,"id":"card.3","side":"right","pending":"house_card","grip":[0.0308851520233744,0.758179625313476,0.3675049196316384],"gap":-0.006545238346198537,"bottom":-0.007120374686523934,"pushRecorded":true}],"records":[{"id":"card.22","start":[-0.148,0.74015,0.418],"home":[-0.148,0.418],"firstMove":0,"lastMove":0,"firstRestOff":0,"maxM":0,"endM":0},{"id":"card.10","start":[-0.074,0.74015,0.418],"home":[-0.074,0.418],"firstMove":0,"lastMove":0,"firstRestOff":0,"maxM":0,"endM":0},{"id":"card.3","start":[0,0.74015,0.418],"home":[0,0.418],"firstMove":1758,"lastMove":1764,"firstRestOff":1770,"maxM":0.023778852686331887,"endM":0.023778852686331887},{"id":"card.6","start":[0.074,0.74015,0.418],"home":[0.074,0.418],"firstMove":1759,"lastMove":1764,"firstRestOff":1770,"maxM":0.023480452220379245,"endM":0.023480452220379245},{"id":"card.14","start":[0.148,0.74015,0.418],"home":[0.148,0.418],"firstMove":0,"lastMove":0,"firstRestOff":0,"maxM":0,"endM":0}]}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Over 1 mm: card.3 peak 0.023778852686331887 m, card.6 peak 0.023480452220379245 m
+
+2 !== 0
+
+    at run (/home/user/workspace/drift/tests/dealt-drift-b14864/pickup.ts:157:10)
+    at <anonymous> (/home/user/workspace/drift/tests/dealt-drift-b14864/pickup.ts:160:1)
+    at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+    at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 2,
+  expected: 0,
+  operator: 'strictEqual'
+}
+
+Node.js v20.20.2
+exit 1
+status after:

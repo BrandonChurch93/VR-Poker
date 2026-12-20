@@ -1,0 +1,155 @@
+73af26c1c3928309fb5a46fdb5fb48cbc3055fa1
+status before:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  8.4G   17G  35% /
+NO_COLOR=1 timeout 600 npm test -- --maxWorkers=1 tests/table.hand-arrives.test.ts tests/table.physics.test.ts tests/table.rideover.test.ts tests/hands.mouse-contact.test.ts tests/room.shaders.test.ts
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/table.hand-arrives.test.ts tests/table.physics.test.ts tests/table.rideover.test.ts tests/hands.mouse-contact.test.ts tests/room.shaders.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/drift
+
+stdout | tests/table.rideover.test.ts > what slides over the ranking card or the house card rides over it and lies where it would with no card (things.ts, B1396 3, B1461 3 to 5) > 48 strokes (seeds 1987, 2, 5, 9; 0.6, 1.2, 2.4 m/s; the player's two places of stacks, his roll, and one stack laid alone before the house card), each beside the same stroke with neither card
+MEASURED 48 strokes, each beside the same stroke with neither card:
+seed 1987, 0.6 m/s, place 0: past the line 3 with the cards, 3 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 53 thing-ticks, under its top 0.000 mm, raised 0.80 mm
+seed 1987, 0.6 m/s, place 1: past the line 1 with the cards, 1 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 21 thing-ticks, under its top 0.000 mm, raised 0.80 mm
+seed 1987, 0.6 m/s, place 2: past the line 0 with the cards, 0 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 51 thing-ticks, under its top 0.000 mm, raised 1.00 mm
+seed 1987, 0.6 m/s, place 3: past the line 1 with the cards, 1 with none; 1 would end on a card's place: 1 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 56 thing-ticks, under its top 0.000 mm, raised 1.00 mm
+seed 1987, 1.2 m/s, place 0: past the line 3 with the cards, 3 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 23 thing-ticks, under its top 0.000 mm, raised 0.80 mm
+seed 1987, 1.2 m/s, place 1: past the line 3 with the cards, 3 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 12 thing-ticks, under its top 0.000 mm, raised 0.80 mm
+seed 1987, 1.2 m/s, place 2: past the line 0 with the cards, 0 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 24 thing-ticks, under its top 0.000 mm, raised 1.00 mm
+seed 1987, 1.2 m/s, place 3: past the line 1 with the cards, 1 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 23 thing-ticks, under its top 0.000 mm, raised 1.00 mm
+seed 1987, 2.4 m/s, place 0: past the line 0 with the cards, 0 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 11 thing-ticks, under its top 0.000 mm, raised 0.80 mm
+seed 1987, 2.4 m/s, place 1: past the line 2 with the cards, 2 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 4 thing-ticks, under its top 0.000 mm, raised 0.80 mm
+seed 1987, 2.4 m/s, place 2: past the line 0 with the cards, 0 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 15 thing-ticks, under its top 0.000 mm, raised 1.00 mm
+seed 1987, 2.4 m/s, place 3: past the line 1 with the cards, 1 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 10 thing-ticks, under its top 0.000 mm, raised 1.00 mm
+seed 2, 0.6 m/s, place 0: past the line 3 with the cards, 3 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 53 thing-ticks, under its top 0.000 mm, raised 0.80 mm
+seed 2, 0.6 m/s, place 1: past the line 1 with the cards, 1 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 21 thing-ticks, under its top 0.000 mm, raised 0.80 mm
+seed 2, 0.6 m/s, place 2: past the line 0 with the cards, 0 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 51 thing-ticks, under its top 0.000 mm, raised 1.00 mm
+seed 2, 0.6 m/s, place 3: past the line 1 with the cards, 1 with none; 1 would end on a card's place: 1 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 56 thing-ticks, under its top 0.000 mm, raised 1.00 mm
+seed 2, 1.2 m/s, place 0: past the line 3 with the cards, 3 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 23 thing-ticks, under its top 0.000 mm, raised 0.80 mm
+seed 2, 1.2 m/s, place 1: past the line 3 with the cards, 3 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 12 thing-ticks, under its top 0.000 mm, raised 0.80 mm
+seed 2, 1.2 m/s, place 2: past the line 0 with the cards, 0 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 24 thing-ticks, under its top 0.000 mm, raised 1.00 mm
+seed 2, 1.2 m/s, place 3: past the line 1 with the cards, 1 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 23 thing-ticks, under its top 0.000 mm, raised 1.00 mm
+seed 2, 2.4 m/s, place 0: past the line 0 with the cards, 0 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 11 thing-ticks, under its top 0.000 mm, raised 0.80 mm
+seed 2, 2.4 m/s, place 1: past the line 2 with the cards, 2 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 4 thing-ticks, under its top 0.000 mm, raised 0.80 mm
+seed 2, 2.4 m/s, place 2: past the line 0 with the cards, 0 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 15 thing-ticks, under its top 0.000 mm, raised 1.00 mm
+seed 2, 2.4 m/s, place 3: past the line 1 with the cards, 1 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 10 thing-ticks, under its top 0.000 mm, raised 1.00 mm
+seed 5, 0.6 m/s, place 0: past the line 3 with the cards, 3 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 53 thing-ticks, under its top 0.000 mm, raised 0.80 mm
+seed 5, 0.6 m/s, place 1: past the line 1 with the cards, 1 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 21 thing-ticks, under its top 0.000 mm, raised 0.80 mm
+seed 5, 0.6 m/s, place 2: past the line 0 with the cards, 0 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 51 thing-ticks, under its top 0.000 mm, raised 1.00 mm
+seed 5, 0.6 m/s, place 3: past the line 1 with the cards, 1 with none; 1 would end on a card's place: 1 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 56 thing-ticks, under its top 0.000 mm, raised 1.00 mm
+seed 5, 1.2 m/s, place 0: past the line 3 with the cards, 3 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 23 thing-ticks, under its top 0.000 mm, raised 0.80 mm
+seed 5, 1.2 m/s, place 1: past the line 3 with the cards, 3 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 12 thing-ticks, under its top 0.000 mm, raised 0.80 mm
+seed 5, 1.2 m/s, place 2: past the line 0 with the cards, 0 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 24 thing-ticks, under its top 0.000 mm, raised 1.00 mm
+seed 5, 1.2 m/s, place 3: past the line 1 with the cards, 1 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 23 thing-ticks, under its top 0.000 mm, raised 1.00 mm
+seed 5, 2.4 m/s, place 0: past the line 0 with the cards, 0 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 11 thing-ticks, under its top 0.000 mm, raised 0.80 mm
+seed 5, 2.4 m/s, place 1: past the line 2 with the cards, 2 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 4 thing-ticks, under its top 0.000 mm, raised 0.80 mm
+seed 5, 2.4 m/s, place 2: past the line 0 with the cards, 0 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 15 thing-ticks, under its top 0.000 mm, raised 1.00 mm
+seed 5, 2.4 m/s, place 3: past the line 1 with the cards, 1 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 10 thing-ticks, under its top 0.000 mm, raised 1.00 mm
+seed 9, 0.6 m/s, place 0: past the line 3 with the cards, 3 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 53 thing-ticks, under its top 0.000 mm, raised 0.80 mm
+seed 9, 0.6 m/s, place 1: past the line 1 with the cards, 1 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 21 thing-ticks, under its top 0.000 mm, raised 0.80 mm
+seed 9, 0.6 m/s, place 2: past the line 0 with the cards, 0 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 51 thing-ticks, under its top 0.000 mm, raised 1.00 mm
+seed 9, 0.6 m/s, place 3: past the line 1 with the cards, 1 with none; 1 would end on a card's place: 1 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 56 thing-ticks, under its top 0.000 mm, raised 1.00 mm
+seed 9, 1.2 m/s, place 0: past the line 3 with the cards, 3 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 23 thing-ticks, under its top 0.000 mm, raised 0.80 mm
+seed 9, 1.2 m/s, place 1: past the line 3 with the cards, 3 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 12 thing-ticks, under its top 0.000 mm, raised 0.80 mm
+seed 9, 1.2 m/s, place 2: past the line 0 with the cards, 0 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 24 thing-ticks, under its top 0.000 mm, raised 1.00 mm
+seed 9, 1.2 m/s, place 3: past the line 1 with the cards, 1 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 23 thing-ticks, under its top 0.000 mm, raised 1.00 mm
+seed 9, 2.4 m/s, place 0: past the line 0 with the cards, 0 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 11 thing-ticks, under its top 0.000 mm, raised 0.80 mm
+seed 9, 2.4 m/s, place 1: past the line 2 with the cards, 2 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 4 thing-ticks, under its top 0.000 mm, raised 0.80 mm
+seed 9, 2.4 m/s, place 2: past the line 0 with the cards, 0 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 15 thing-ticks, under its top 0.000 mm, raised 1.00 mm
+seed 9, 2.4 m/s, place 3: past the line 1 with the cards, 1 with none; 0 would end on a card's place: 0 went on along the heading, 0 back along it, 0 to the nearest free place on their side; the others at most 0.000 mm from their place with no card; over a card 10 thing-ticks, under its top 0.000 mm, raised 1.00 mm
+In all: 1212 thing-ticks over a card; 4 things would end on a card's place: 4 went on along their heading to 5 mm clear, 0 back along it, 0 to the nearest free place on their side; every other thing within 0.000 mm of its place with no card; the count past the line the same as with no card in 48 of 48; the most under a card's top 0.000 mm, the most raised 1.00 mm.
+
+stdout | tests/table.rideover.test.ts > what slides over the ranking card or the house card rides over it and lies where it would with no card (things.ts, B1396 3, B1461 3 to 5) > a pushed stack crossing the house card rides no higher than the card and lies on the felt again after it (the hand's underside 2 mm over the felt)
+MEASURED a stack pushed 0.5 m/s for 20 ticks from (0.020, 0.420), the hand's underside 2 mm over the felt: dragged 129.9 mm; 31 ticks with its outline over the house card's; highest 1.000 mm over where it lay on the felt (the card is 1.0 mm), lowest 0.000 mm, the most up or down in one tick 1.000 mm; deepest in the card 0.000 mm; when the hand stopped it lay over the card at (0.020, 0.290); all at rest 24 ticks on under the still hand and 30 ticks after the hand was taken away; it lies 94.9 mm from where the hand stopped at (0.020, 0.385), 0.000 mm over where it lay, 5.00 mm clear of the nearer card; the house card lies 0.0 mm from its home
+
+stdout | tests/table.rideover.test.ts > what slides over the ranking card or the house card rides over it and lies where it would with no card (things.ts, B1396 3, B1461 3 to 5) > a pushed stack crossing the house card rides no higher than the card and lies on the felt again after it (the hand on the felt, shoving the house card as well)
+MEASURED a stack pushed 0.5 m/s for 20 ticks from (0.020, 0.420), the hand on the felt, shoving the house card as well: dragged 129.9 mm; 47 ticks with its outline over the house card's; highest 1.000 mm over where it lay on the felt (the card is 1.0 mm), lowest 0.000 mm, the most up or down in one tick 1.000 mm; deepest in the card 0.800 mm; when the hand stopped it lay over the card at (0.020, 0.290); all at rest 40 ticks on under the still hand and 30 ticks after the hand was taken away; it lies 5.6 mm from where the hand stopped at (0.020, 0.284), 0.000 mm over where it lay, 4.59 mm clear of the nearer card; the house card lies 97.1 mm from its home
+
+stdout | tests/table.rideover.test.ts > what slides over the ranking card or the house card rides over it and lies where it would with no card (things.ts, B1396 3, B1461 3 to 5) > a die flicked so that it would end on the ranking card goes back toward its start: the nearer of the two clear places along its heading
+MEASURED a die flicked at 0.5 m/s from (0.088, 0.158) along (-0.874, 0.487): with no card it ends 34.4 mm on at (0.058, 0.175), its outline 0.00 mm from the ranking card's place; the clear place on along its heading is 185.7 mm from there, the one back 33.2 mm; with the cards it ends at (0.087, 0.159), 33.2 mm back along its heading, 0.001 mm from the place back, 1.18 mm from its start, 5.00 mm clear of the nearer card, in 13 ticks; 5 ticks with its outline over the card's, deepest in it 0.000 mm, highest 0.800 mm from where it lay
+
+stdout | tests/table.rideover.test.ts > what slides over the ranking card or the house card rides over it and lies where it would with no card (things.ts, B1396 3, B1461 3 to 5) > the stack nearest the whiskey bottle driven at it (seeds 1987, 2, 5, 9; 0.6, 1.2, 2.4 m/s): at rest no flat thing lies inside a standing thing's outline unless it lies on it
+MEASURED 12 strokes at the whiskey bottle: 0 flat things at rest inside a standing thing's outline and not on it; 0 standing things moved along the table; 0 standing things stand higher than before, on stacks that came to lie under them; 0 strokes brought a stack inside the bottle's outline on the way (deepest 0.00 mm, under the pushing hand: NOT MET by name until B1506, 3):
+seed 1987, 0.6 m/s, from stack.Donnie.2: 10 stacks moved; 0 stack-ticks inside the bottle's outline on the way, deepest 0.00 mm; at rest the nearest of them 3.00 mm from the bottle's outline, 0 on the other side of their line than before; rest 6 ticks after the stroke's end
+seed 1987, 1.2 m/s, from stack.Donnie.2: 8 stacks moved; 0 stack-ticks inside the bottle's outline on the way, deepest 0.00 mm; at rest the nearest of them 3.91 mm from the bottle's outline, 0 on the other side of their line than before; rest 15 ticks after the stroke's end
+seed 1987, 2.4 m/s, from stack.Donnie.2: 8 stacks moved; 0 stack-ticks inside the bottle's outline on the way, deepest 0.00 mm; at rest the nearest of them 69.65 mm from the bottle's outline, 3 on the other side of their line than before; rest 31 ticks after the stroke's end
+seed 2, 0.6 m/s, from stack.Donnie.2: 10 stacks moved; 0 stack-ticks inside the bottle's outline on the way, deepest 0.00 mm; at rest the nearest of them 3.00 mm from the bottle's outline, 0 on the other side of their line than before; rest 6 ticks after the stroke's end
+seed 2, 1.2 m/s, from stack.Donnie.2: 8 stacks moved; 0 stack-ticks inside the bottle's outline on the way, deepest 0.00 mm; at rest the nearest of them 3.91 mm from the bottle's outline, 0 on the other side of their line than before; rest 15 ticks after the stroke's end
+seed 2, 2.4 m/s, from stack.Donnie.2: 8 stacks moved; 0 stack-ticks inside the bottle's outline on the way, deepest 0.00 mm; at rest the nearest of them 69.65 mm from the bottle's outline, 3 on the other side of their line than before; rest 31 ticks after the stroke's end
+seed 5, 0.6 m/s, from stack.Donnie.2: 10 stacks moved; 0 stack-ticks inside the bottle's outline on the way, deepest 0.00 mm; at rest the nearest of them 3.00 mm from the bottle's outline, 0 on the other side of their line than before; rest 6 ticks after the stroke's end
+seed 5, 1.2 m/s, from stack.Donnie.2: 8 stacks moved; 0 stack-ticks inside the bottle's outline on the way, deepest 0.00 mm; at rest the nearest of them 3.91 mm from the bottle's outline, 0 on the other side of their line than before; rest 15 ticks after the stroke's end
+seed 5, 2.4 m/s, from stack.Donnie.2: 8 stacks moved; 0 stack-ticks inside the bottle's outline on the way, deepest 0.00 mm; at rest the nearest of them 69.65 mm from the bottle's outline, 3 on the other side of their line than before; rest 31 ticks after the stroke's end
+seed 9, 0.6 m/s, from stack.Donnie.2: 10 stacks moved; 0 stack-ticks inside the bottle's outline on the way, deepest 0.00 mm; at rest the nearest of them 3.00 mm from the bottle's outline, 0 on the other side of their line than before; rest 6 ticks after the stroke's end
+seed 9, 1.2 m/s, from stack.Donnie.2: 8 stacks moved; 0 stack-ticks inside the bottle's outline on the way, deepest 0.00 mm; at rest the nearest of them 3.91 mm from the bottle's outline, 0 on the other side of their line than before; rest 15 ticks after the stroke's end
+seed 9, 2.4 m/s, from stack.Donnie.2: 8 stacks moved; 0 stack-ticks inside the bottle's outline on the way, deepest 0.00 mm; at rest the nearest of them 69.65 mm from the bottle's outline, 3 on the other side of their line than before; rest 31 ticks after the stroke's end
+
+stdout | tests/table.rideover.test.ts > what slides over the ranking card or the house card rides over it and lies where it would with no card (things.ts, B1396 3, B1461 3 to 5) > night.first, seed 1987: on no tick of the night does a thing lie at rest on the ranking card or the house card, or under either
+MEASURED night.first, seed 1987: 114115 ticks; 0 thing-ticks of a thing at rest on the ranking card or the house card, or under either; 0 thing-ticks of a thing on the table and not at rest with its outline over a card's; 0 thing-ticks of a thing at rest on other things with its outline over a card's; the share of a card's face hidden under those: ranking_card 0.0% at the most, over 0 ticks; house_card 0.0% at the most, over 0 ticks; the cards moved on 0 ticks
+
+stdout | tests/table.rideover.test.ts > what slides over the ranking card or the house card rides over it and lies where it would with no card (things.ts, B1396 3, B1461 3 to 5) > night.first, seed 2: on no tick of the night does a thing lie at rest on the ranking card or the house card, or under either
+MEASURED night.first, seed 2: 66601 ticks; 0 thing-ticks of a thing at rest on the ranking card or the house card, or under either; 0 thing-ticks of a thing on the table and not at rest with its outline over a card's; 0 thing-ticks of a thing at rest on other things with its outline over a card's; the share of a card's face hidden under those: ranking_card 0.0% at the most, over 0 ticks; house_card 0.0% at the most, over 0 ticks; the cards moved on 0 ticks
+
+stdout | tests/table.rideover.test.ts > what slides over the ranking card or the house card rides over it and lies where it would with no card (things.ts, B1396 3, B1461 3 to 5) > night.first, seed 5: on no tick of the night does a thing lie at rest on the ranking card or the house card, or under either
+MEASURED night.first, seed 5: 93463 ticks; 0 thing-ticks of a thing at rest on the ranking card or the house card, or under either; 0 thing-ticks of a thing on the table and not at rest with its outline over a card's; 0 thing-ticks of a thing at rest on other things with its outline over a card's; the share of a card's face hidden under those: ranking_card 0.0% at the most, over 0 ticks; house_card 0.0% at the most, over 0 ticks; the cards moved on 0 ticks
+
+stdout | tests/table.rideover.test.ts > what slides over the ranking card or the house card rides over it and lies where it would with no card (things.ts, B1396 3, B1461 3 to 5) > night.first, seed 9: on no tick of the night does a thing lie at rest on the ranking card or the house card, or under either
+MEASURED night.first, seed 9: 138679 ticks; 0 thing-ticks of a thing at rest on the ranking card or the house card, or under either; 0 thing-ticks of a thing on the table and not at rest with its outline over a card's; 0 thing-ticks of a thing at rest on other things with its outline over a card's; the share of a card's face hidden under those: ranking_card 0.0% at the most, over 0 ticks; house_card 0.0% at the most, over 0 ticks; the cards moved on 0 ticks
+
+ ✓ |unit| tests/table.rideover.test.ts (9 tests) 257120ms
+     ✓ 48 strokes (seeds 1987, 2, 5, 9; 0.6, 1.2, 2.4 m/s; the player's two places of stacks, his roll, and one stack laid alone before the house card), each beside the same stroke with neither card  7400ms
+     ✓ the stack nearest the whiskey bottle driven at it (seeds 1987, 2, 5, 9; 0.6, 1.2, 2.4 m/s): at rest no flat thing lies inside a standing thing's outline unless it lies on it  896ms
+     ✓ night.first, seed 1987: on no tick of the night does a thing lie at rest on the ranking card or the house card, or under either  72688ms
+     ✓ night.first, seed 2: on no tick of the night does a thing lie at rest on the ranking card or the house card, or under either  34544ms
+     ✓ night.first, seed 5: on no tick of the night does a thing lie at rest on the ranking card or the house card, or under either  60226ms
+     ✓ night.first, seed 9: on no tick of the night does a thing lie at rest on the ranking card or the house card, or under either  81279ms
+stdout | tests/table.hand-arrives.test.ts > the house card and the hands' two one-tick steps > step 2 of the hands' test: 0.96 m onto the far rail card, not a 17.84 m/s launch; it settles on the felt before coming back
+Far rail contact and return {
+  mostFlat: 0.31453418442888004,
+  most: 0.4337751438574826,
+  back: 1,
+  arrival: 47,
+  longest: 54.39369657905532
+}
+
+stdout | tests/table.hand-arrives.test.ts > where the house card rests > let go anywhere over the rail, it slides onto the felt at SIM.railSlipSpeed and rests lying flat, the whole of it on the felt
+MEASURED the house card let go over the rail by the player's hand, 180 let-goes: 10 slid onto the felt at the slip speed, 170 went a computed way (B1295, 3)
+MEASURED the house card let go over the rail, 360 let-goes: the longest slide of a run that met nothing 0.190 m; 170 runs came to lie over a thing and slipped off it: the longest 0.404 m, at rest within 57 ticks of coming to lie over it (105 ticks from the let-go at the most, the fall and the rail's slide in them), the least gap to a thing at rest 3.00 mm
+
+ ✓ |unit| tests/table.hand-arrives.test.ts (17 tests) 11812ms
+     ✓ eases each kind of thing out over several ticks, whatever the length of the hand's one-tick step, and tips nothing  6239ms
+     ✓ nothing a hand meets leaves faster than HAND.pushMostSpeed: a hand that chases the thing, and a hand that sweeps on  498ms
+     ✓ let go anywhere over the rail, it slides onto the felt at SIM.railSlipSpeed and rests lying flat, the whole of it on the felt  4755ms
+ ✓ |unit| tests/table.physics.test.ts (5 tests) 3850ms
+     ✓ drops and throws all loose prop kinds from high, low, and off-rail positions at extreme velocities with zero tunneling and clean convergence  2352ms
+     ✓ produces bit-exact identical state across two independent runs of a 300-tick deterministic grab/drop/throw fuzz stream  1226ms
+ ✓ |unit| tests/hands.mouse-contact.test.ts (18 tests) 27623ms
+     ✓ Vince face normal  1878ms
+     ✓ Donnie face normal  1288ms
+     ✓ Vince body normal  898ms
+     ✓ Donnie body normal  909ms
+     ✓ Vince crown normal  870ms
+     ✓ Donnie crown normal  946ms
+     ✓ Vince face fast  855ms
+     ✓ Donnie face fast  972ms
+     ✓ Vince jacket normal  1004ms
+     ✓ Sal crown serve  5273ms
+     ✓ Sal face serve  3732ms
+     ✓ Sal face serve fast  3522ms
+     ✓ no lean  937ms
+     ✓ focused  955ms
+     ✓ look  905ms
+     ✓ cancel  873ms
+     ✓ a fast gesture needs a cheek, not a crown  906ms
+     ✓ Sal is beyond the arm when seated across the table  849ms
+stdout | tests/room.shaders.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn
+[room.shaders] tier=rough compiled=142 linked=71 shaderErrors=0 consoleShaderErrors=0 wallRgb=[117,84,60] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+exit 124
+status after:
