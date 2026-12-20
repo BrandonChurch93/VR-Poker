@@ -120,22 +120,44 @@ it("simultaneous squeezes make one first puff at each horn and a single shared s
 
 it("overlap: the second horn joins without restarting the loop; it stays alone after the first stops", () => {
   const { w, left, right, step } = rig("extinguisher");
+  const rows = () => w.sound.events.filter(s => s.id === "ext.blast");
+  const play = w.tick;
   step(0, 1);
   const start = w.shop.blast!.since;
+  // addSound stamps the step being run. The visible blast is published after engine.step.
+  expect(start).toBe(play + 1);
+  const started = structuredClone(rows());
+  expect(started.map(s => s.action)).toEqual(["play"]);
+  expect(started[0].loop).toBe(true);
   step(1, 1);
+  expect(rows()).toEqual(started);
   expect(pieces(w, puff)).toContainEqual(along(left));
   expect(pieces(w, puff).some(p => Math.abs(p[0] - along(right)[0]) < .1)).toBe(true);
-  for (let i = 0; i < 240; i++) step(1, 0);
+  const move = w.tick;
+  step(1, 0);
+  const moved = structuredClone(rows());
+  expect(moved[0]).toEqual(started[0]);
+  for (let i = 1; i < 240; i++) step(1, 0);
+  expect(rows()).toEqual(moved);
   expect(w.shop.blast).toEqual({ since: start, until: null });
   expect(pieces(w, puff).length).toBeGreaterThan(0);
   expect(pieces(w, puff).every(p => p[0] < 0)).toBe(true);
+  const stop = w.tick;
   step();
   expect(w.shop.blast?.until).toBe(w.tick);
-  expect(w.sound.events.filter(s => s.id === "ext.blast").map(s => s.action)).toEqual(["play", "stop"]);
+  const stopped = structuredClone(rows());
+  expect(stopped.slice(0, -1)).toEqual(moved);
+  expect(stopped.filter(s => s.action !== "set").map(s => s.action)).toEqual(["play", "stop"]);
   for (let i = 0; i < 240; i++) step();
   expect(w.shop.blast).toBeNull();
   expect(w.shop.blastSources).toBeUndefined();
   expect(pieces(w, "shop.extinguisher.")).toEqual([]);
+  expect(rows()).toEqual(stopped);
+  expect(stopped.map(s => [s.action, s.tick, s.source, s.at, s.key])).toEqual([
+    ["play", play, `thing:${right.id}`, right.p, "ext.blast"],
+    ["set", move, `thing:${left.id}`, left.p, "ext.blast"],
+    ["stop", stop, `thing:${left.id}`, left.p, "ext.blast"],
+  ]);
 });
 
 it("a recharging second camera cannot steal the first flash or print", () => {

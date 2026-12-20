@@ -438,9 +438,14 @@ const dartHandFree = (world: Readonly<World>, man: ManName, tick: number, config
 
 /**
  * A use of a thing that can be used now is given to the engine, with the loose one of its kind as the thing held.
- * `named` identifies a hand's launched rocket or flicked lighter. A press names nothing.
+ * `named` identifies a hand's launched rocket, flicked lighter or horn. A press names nothing.
  */
 const giveUse = (engine: ShopEngine, action: ItemUseAction, named: string | null = null, order?: string, scripted = false, mounted = false): void => {
+  if (!scripted && action.item === "extinguisher" && action.kind === "release") {
+    // The loop remembers its own horn even if the order is gone. Never borrow a spare.
+    engine.useItem(action);
+    return;
+  }
   if (action.item === "firecrackers" && action.kind === "throw_single" && action.cracker !== undefined) {
     // Already detached: no parent order is needed, and a spare must not be named in its place.
     engine.useItem(action);
@@ -1054,7 +1059,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         orders.clear();
         streams.length = 0;
         let workedClippers = false;
-        for (const heard of worksHeard(world, inputs, workMemory, engine.config, orders, streams)) {
+        for (const heard of worksHeard(world, inputs, workMemory, engine.config, orders, streams, engine.buying.looseItems)) {
           // The launch's name of the thing held to the flame goes beside the use, not in it (B6023 (3)).
           const named = heard.item === "bottle_rocket" && heard.kind === "launch" && typeof heard.thing === "string" ? heard.thing : null;
           const use: ItemUseAction = named === null ? heard : { item: "bottle_rocket", kind: "launch" };
@@ -1062,8 +1067,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           if (usableNow(engine, use.item) || (use.item === "extinguisher" && use.kind === "release")) {
             const flick = use.item === "lighter" && use.kind === "flick";
             const before = engine.recovery.room.lighterLit;
-            const source = flick ? workMemory.litHeld : named;
             const uid = orders.get(heard);
+            const source = flick ? workMemory.litHeld : use.item === "extinguisher" ? uid ?? null : named;
             if (use.item === "clippers" && uid) {
               // Replace this pair's old contact only. Only a successful cut adds it back.
               workedClippers = true;
@@ -1084,6 +1089,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         }
         // One keyed loop of each kind. A same-tick change of hands must not
         // stop/restart a voice, regardless of which hand was read first.
+        const horns = workMemory.squeezing;
+        if (horns.left || horns.right) engine.followBlast(horns.left?.id, horns.right?.id);
         if (workedClippers) {
           if (!workMemory.cuttingVoices.size) stopClippersCut(engine.recovery, engine.tick, engine.sounds);
           if (!workMemory.buzzing.size) stopClippersBuzz(engine.recovery, engine.tick, engine.sounds);
