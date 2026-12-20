@@ -34,7 +34,7 @@ import handSkin from "./handskin.json";
 import puffSteps from "./puff.json";
 import { actFor, playingPose, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, tellFor, TELL_PERFORMANCE, type CigarStepsRow, type Now, type TellSlice } from "./played";
 import { DRAW_PICK, DRAW_UP, drawPacket, throwShare, type DrawStroke } from "../draw";
-import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, type ServePlan } from "./serve";
+import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, servePlanAt, serveAfterOf, SERVE_ARM_EASE_TICKS, SERVE_PUSH_TICKS, type ServePlan } from "./serve";
 import { FINE_PIVOTS, fineOn, fineRoom, fineStepAt, type FineStep } from "./fine";
 import { backHoldAt } from "./back";
 import { DEAL_REACH_STEP_MOST_M, DEAL_RIDE_OUT_STEPS, dealCollarTurn, dealReachShare, dealRideHeld, dealRideShare, dealRideWindow, isDealRideClip } from "./dealride";
@@ -553,6 +553,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const headRest = new THREE.Quaternion();
   const wristGuard = makeWristGuard(options.body);
   const serveRig = makeServeRig(root, body);
+  const serveSpine = options.body.getObjectByName("spine_1");
   // His take of money owed (./fine.ts, ./finerig.ts): he stands, leans over the felt, and his right hand takes it.
   const fineRig = makeFineRig(root, body.holds.R);
   const payArm = makePayArm(root);
@@ -2516,6 +2517,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     let payBesideServe = false;
     // B9557: the serve's plan going out on the ticks another action has cut his "serve" (./serve.ts, `armOut`).
     let serveArmOut: ServePlan | null = null;
+    let released: { plan: ServePlan; upright: THREE.Quaternion; progress: number } | undefined;
     // B9633: the lean of a serve that ended is going out on this tick (./serve.ts, `leanOut`).
     let serveLeanOut = false;
     if (!play) {
@@ -2625,6 +2627,26 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       if (!servePlan && leanRad <= 0 && leanOut > 0) {
         leanRad = leanOut;
         serveLeanOut = true;
+      }
+      // During the early return the solver still uses the carry orientation,
+      // although the push is over. A cut to a hold must not drop both arms at
+      // once or run the new pose's prop guards against a fully leaning trunk.
+      const age = safeTick - s.actionSince;
+      if (!servePlan && serveSpine && now.as === "HOLD" && s.cutOf?.action === "serve" &&
+          age >= 0 && age < SERVE_ARM_EASE_TICKS && !payNow &&
+          reachArms.every(a => a.upper && a.fore && a.hand?.parent)) {
+        const previous = serveAfterOf(worldThings, s.actionSince);
+        const item = previous && worldThings?.find(t => t.id === previous.uid);
+        if (previous && item && (!shop?.serve || shop.serve.uid === previous.uid) &&
+            s.actionSince > previous.since + Number(item.data.pathFly) + SERVE_PUSH_TICKS) {
+          // Use the last pose the interrupted action actually drew, not the
+          // next grip solve against a prop that is already moving away.
+          const plan = servePlanAt(previous, worldThings, s.actionSince - 1, c, serveRig.measureRestShoulders(), serveRig.palmReachM);
+          if (plan?.carrying && !plan.underTable) {
+            released = { plan, upright: serveSpine.quaternion.clone(), progress: age / SERVE_ARM_EASE_TICKS };
+            serveArmOut = null;
+          }
+        }
       }
       if (leanRad > 0) serveRig.applyLean(leanRad);
     }
@@ -3140,6 +3162,39 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         eR.updateMatrixWorld(true);
       }
     }
+    // Reconstruct both ends from this draw. Measure the outgoing wrists in
+    // the serve's lean, then let the normal hold guards place the incoming
+    // hands on the upright body. Restore the live lean before mixing the arms.
+    let finishRelease: (() => void) | undefined;
+    if (released && serveSpine) {
+      const { plan, upright, progress } = released;
+      const live = serveSpine.quaternion.clone();
+      const arms = [...slideRest.L.bones, ...slideRest.R.bones];
+      const before = arms.map(b => b.quaternion.clone());
+      serveSpine.quaternion.copy(upright);
+      serveRig.applyLean(plan.leanRad);
+      serveRig.applyArm(plan, () => wristGuard.apply());
+      liftBlendClearance(undefined, 0, 0, 1, true);
+      const outgoing = arms.map(b => b.quaternion.clone());
+      const wrists = reachArms.map(arm => arm.hand!.getWorldPosition(new THREE.Vector3()));
+      arms.forEach((b, i) => b.quaternion.copy(before[i]));
+      serveSpine.quaternion.copy(upright);
+      root.updateMatrixWorld(true);
+      finishRelease = () => {
+        // Mostly constant speed: the long palm-to-rail return needs the
+        // whole ease, not a burst in its middle. Rise over the standing glass.
+        const u = progress + (smoothstep01(progress) - progress) * 0.125;
+        for (const [i, arm] of reachArms.entries()) {
+          wrists[i].lerp(arm.hand!.getWorldPosition(_v), u);
+          wrists[i].y += (i === 0 ? 0.14 : 0.05) * Math.sin(Math.PI * u);
+        }
+        serveSpine.quaternion.copy(live);
+        arms.forEach((b, i) => b.quaternion.slerp(outgoing[i], 1 - u));
+        for (const [i, arm] of reachArms.entries()) reachWrist(arm, wrists[i]);
+        liftBlendClearance(undefined, 0, 0, 1, true);
+        order.push("serveOut");
+      };
+    }
     if (!servePlan && !(blendBase && blendChain.length > 0) && sipRig.apply(safeWorld, now, quietShapes)) {
       order.push("sip");
     }
@@ -3431,6 +3486,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         }
       }
     }
+    finishRelease?.();
     let carryHeld = 0;
     // The deck rides his left hold while he deals (./dealride.ts; the lead's B8585): his left arm alone is held
     // to the table's own line for the cards, on every tick from the pick to the last let go. Last, so that his
