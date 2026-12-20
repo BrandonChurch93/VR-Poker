@@ -107,6 +107,14 @@ export const stillOf = async (page, view, i) => {
 /** What must be the same for a finished chunk to be used again. */
 export const signatureOf = (parts) => sha256(JSON.stringify(parts));
 
+// The page loads its scene before it can read a saved take. Opening the
+// test scene first makes a game-only build request the absent test head.
+// Reuse the parsed take for planning, including a chunk worker's copy.
+export const clipStartOf = ({ kept, sharedTake, preset, seed }) => {
+  const take = sharedTake ?? (kept === null ? null : JSON.parse(kept));
+  return { take, scene: { seed: take?.seed ?? seed, query: { preset: take?.preset ?? preset } } };
+};
+
 /** Union of units drawn as stand-ins at the clip's first and last frames, in canonical unit order (B1333 (4)). Pure. */
 export const mergeStandInUnits = (first, last, order = []) => {
   const seen = new Set([...(first ?? []), ...(last ?? [])]);
@@ -616,6 +624,7 @@ const recordClip = async (argv,o,mode) => {
   try {
     // A clip that carries on draws the take it began with, whatever the code would make of the preset now.
     const kept = resumed && !transfer ? readFileSync(join(dir, "take.json"), "utf8") : takeText;
+    const { take: keptTake, scene } = clipStartOf({ kept, sharedTake, preset, seed });
     // A kept take is big: the whole hand is 182 MB of text. Handed to the page as an argument it closed
     // the browser after about 37 s (MEASURED three times, Dec 2, 2026). So the page reads it as a file,
     // served beside the site, and says how long the text it read is.
@@ -625,7 +634,7 @@ const recordClip = async (argv,o,mode) => {
       mkdirSync(handed, { recursive: true });
       writeFileSync(join(handed, HANDED_TAKE), kept);
     }
-    opened = await openSite(site, { width: format.width, height: format.height, tier, seed, query: { preset }, beside: kept !== null ? [handed] : [] });
+    opened = await openSite(site, { width: format.width, height: format.height, tier, ...scene, beside: kept !== null ? [handed] : [] });
     const { page } = opened;
     consoleLines = opened.consoleLines;
     const info = await page.evaluate(() => window.vrPoker.info());
@@ -637,7 +646,7 @@ const recordClip = async (argv,o,mode) => {
     rmSync(handed, { recursive: true, force: true });
     if (kept !== null && made.length !== kept.length) throw new Error(`The page read ${made.length} characters of the take; the take has ${kept.length}.`);
     const madeText = kept ?? made.text;
-    const take = sharedTake ?? JSON.parse(madeText);
+    const take = keptTake ?? JSON.parse(madeText);
     const takeSha256 = sha256(madeText);
     const fps = take.clock.captureFps;
     const plan = planOf({ ticks: take.ticks, tickHz: take.clock.tickHz, fps, from, seconds: secondsAsked, chunk, width: format.width, height: format.height });
