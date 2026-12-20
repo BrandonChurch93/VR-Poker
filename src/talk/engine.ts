@@ -142,9 +142,9 @@ interface Play {
   /** Asked of each line on the tick it would begin: false, and that line is passed over unsaid (Fire.lineIf; B1454, 5). */
   lineIf?: (lineId: string, at: { keysIn: boolean }) => boolean;
   /**
-   * A moment of level 2 whose first line lands "cuts in" (kit/11-TALK.md, section 4, the last line under
-   * Interruption; the lead's ruling B394, point 3): it goes before every other waiting moment of its level, so
-   * its first line starts as the line being said ends, and what is unsaid of the exchange it cut into is dropped.
+   * A first line that lands "cuts in" (kit/11-TALK.md, section 4, Interruption; B394, point 3).
+   * It goes first within its level only. The current line, cause spacing and the usual checks
+   * still apply. An exchange it cuts into is dropped; a story pauses between entries.
    */
   cutsIn: boolean;
   /** A paused story whose hand ended: it waits for the next shuffle (D3.m04, then D3.m03). */
@@ -687,7 +687,7 @@ export const createTalk = (options: TalkOptions): Talk => {
       keepUntilHand: fire.keepUntilHand ?? 0,
       ahead: !!fire.ahead,
       held: false,
-      cutsIn: level === 2 && items[0].mode === "cuts" && !items[0].actOnly,
+      cutsIn: (level === 2 || level === 3) && items[0].mode === "cuts" && !items[0].actOnly,
       ...(fire.givesWay ? { givesWay: true } : {}),
       ...(fire.overtakes ? { overtakes: true } : {}),
       ...(fire.thing ? { thing: fire.thing } : {}),
@@ -826,9 +826,11 @@ export const createTalk = (options: TalkOptions): Talk => {
     // The first line of a moment that cut in has the floor now. What is unsaid of the exchange of its level whose
     // line was said last is dropped for the night, as an exchange that is cut is (the lead's ruling B394, point 3
     // (c)). One exception: the exchange on a use is not dropped by a man's own answer to that same use, and is
-    // said on after it (point 2 (c)). A story is of level 3: it pauses and goes on by rule 9, in the loop above.
+    // said on after it (point 2 (c)). A level 3 cut-in does not pass through the level 1/2
+    // interruption loop above, so pause a story here too (rule 9).
     if (!under && play.cutsIn && firstOfIt && before && before !== play && before.started && before.level === play.level && queue.includes(before)) {
-      if (!(before.event && play.event && play.event.startsWith(`${before.event}.`))) cut(before, `cut into by ${play.moment.id}, whose first line lands "cuts in": what was not yet said of it is dropped for the night`);
+      if (before.kind === "story") pause(before);
+      else if (!(before.event && play.event && play.event.startsWith(`${before.event}.`))) cut(before, `cut into by ${play.moment.id}, whose first line lands "cuts in": what was not yet said of it is dropped for the night`);
     }
   };
 
