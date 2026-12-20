@@ -189,13 +189,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 20, 2026, 11:50 AM MT
+- Tick: Dec 20, 2026, 11:54 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 335 h 21 min (open); phase 4 335 h 21 min (open); phase 5 335 h 21 min (open); phase 6 110 h 36 min (open); phase 7 110 h 36 min (open).
-- Last status: Dec 20, 2026, 11:50 AM MT, 0 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 335 h 25 min (open); phase 4 335 h 25 min (open); phase 5 335 h 25 min (open); phase 6 110 h 40 min (open); phase 7 110 h 40 min (open).
+- Last status: Dec 20, 2026, 11:50 AM MT, 5 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -403,6 +403,8 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 [Earlier look lock: Volume 1](journal/PROGRESS-0001-0930.md#look-lock).
 
 ## Decisions made by the Builder
+
+- B14671 (Dec 20, 11:55 AM MT). Keep B14669 off gameplay. A purchase booked in the same step as an intentional ante is not necessarily what broke the roll. Protect the grip only when that break belongs to the order. Check the immediate house debit against the pending item, amount and order identity; keep the normal reach for the ante. Exercise both the ante first with a simultaneous purchase, and the purchase first with an ante next. Do not change timing, values or the rules.
 
 - B14667 to B14670 (Dec 20, 11:48 AM MT). Join the missing-receipt guards to the latest headset choice privately (B14667), check that tree independently (B14668). Join B14664 on top (B14669) and check the combined tree independently (B14670). A reserved purchase may book a debit, but Sal must not pry open a grip to obtain cash. Never count the same roll toward shop and pot. The held-roll change uses the existing missed reach and a single stack column. No change to amount, expiry or action timing. Keep gameplay on the development branch only after verified checks.
 
@@ -633,6 +635,10 @@ His words, with the date and where they came from: this chat, or the manager quo
 
 ## Probe results
 
+- B14671 MEASURED b3469e37f4eb vs 556ba646ebbd. Same seed 1: $50 left, $30 in pot, roll in left hand. Tick 4666 roll_broken, ante_paid, money_spent:lighter in that order; balance $30 and pot $40 both ways. B14664 incorrectly marks a miss on 4666 and keeps the roll through 5848. Parent f5e476cb4 had contact at 4788 and roll away at 4889. An accounting match alone did not catch this.
+- B14668 MEASURED e28c820afefd, clean 6b7d0dbb808c3fe97363e04665ba4336245b1f45: typecheck exit 0, 64/64 including untouched shop.fuzz 6/6, device-change script exit 0, original room.shaders 2/2 (rough 142 compiled, 71 linked; film 216 and 108; both zero shader, console shader and GL errors). B14663 follow-up 5b2a54092461 on clean 2a9657d4d: B2353 (2) alone passed in 55.103 s. Keep the original timeout in the record.
+- B14665 MEASURED dealt-trace 70d26b3609c9, local Chrome ec7b7ff50 seed 1987, 95/95 recorded browser inputs trusted. $200 to $190 at 4166 for quarters, delivered at 4696. Nine loose coins at 5189, stack.You.12 in the left hand at 5414, one $10 ante at 5578. At 6454: player's turn before the draw, five cards (7h 4h 2s 3h 5h), $180 and $40 pot. Not B14671's simultaneous debit case, not a headset.
+
 - B14663 MEASURED archive 79b7173c81fa: raw room-repeat.log on 2a9657d4d passed 2/2 on its own, rough 142 compiled and 71 linked, film 216 and 108, both with zero shader, console shader or GL errors, developed picture drawn. Initial transcription: 140/140 neighbors, device changes 4/4 and tsc clean, initial film and B2353 timeouts retained. B14668 STATED 64/64, tsc exit 0, 4/4 session cases on 6b7d0dbb8; shader checks running.
 - B14665 MEASURED 923d9321efdd clean ec7b7ff50 seed 1987 browser input. Right hand had the house card. Menu open at 3771, quarters selected at 4027 with $200, $30 in play, $800 accounted for, no purchase yet. This picture shows the price, not a receipt or the held-roll path.
 
@@ -798,6 +804,8 @@ none
 
 ## Open items
 
+- Dec 20, 11:55 AM MT. Require B14671 correction on 0486ff0c6, independent confirmation after joining with fd96dd3b5, and both orders of payment before promoting. B14591 STATED through 11:51: 139 file rows, 2878 cases, 47 failures. Sparse input omissions for tools.gate and Vince must be checked separately on complete inputs. No change to the original suite, no new public build, no new paid calls.
+
 - Dec 20, 11:50 AM MT. Verify independent B14668/70 including unchanged shaders on each tree, original shop.fuzz, payment and neighboring cases, B14663's timed-out page case and B14665 settlement. B14591 incomplete. Keep tests and script intact, missing asset inputs distinct from failures. Still need release and original suite, 23 audio stand-ins, comparisons, reviews and headset checks. No product main, new address, visual quality work or paid calls.
 
 - Dec 20, 11:45 AM MT. Original tests not complete. Keep the missing Vince metadata at collection distinct from toothpick failures when the inputs are present. Check independent film retry, deliberate wager before a sale, no duplicate change or fines, corrupt purchase scans and browser settlement. No game joins on main, new address, sound spend, time repins or quality passes.
@@ -891,6 +899,8 @@ none
 7. Asked Dec 4, 2026, about 2:40 PM MT (Status 106; B349, 4), ANSWERED by Brandon on Dec 4, 2026, 3:55 PM MT, as (c): he makes the models in Tripo himself from nine stand-alone pictures and sends the files back in this chat (Notes from Brandon; B356; Status 110). What follows is the question as it stood. It holds nothing: the trial runs on free open models meanwhile. Which way may the build use his Tripo subscription? (a) He adds Tripo Studio's connector (`https://msapi.tripo3d.ai/mcp`) to Perplexity as a custom connector and signs in; STATED by Tripo: it spends the Studio credits he already pays for, on a personal account. The lead recommends this. (b) He buys API credits (STATED by Tripo: Studio credits cannot be used for the API; about $0.20 to $0.40 a model) and enters the key in the secure form the lead opens, never in chat. (c) He makes the models himself in Tripo Studio from the pictures the lead attached with Status 107 (the files of Working Look 253 in one zip: front and back of each man in the multi-view box) and sends the model files back in this chat. New Dec 4, 2026, 3:18 PM MT (Status 108): the free demos shut after three shape-only meshes of Sal (STATED by the trial builder from the demo's own message: about 24 hours until its allowance returns), and no Tripo or Hugging Face credential is saved for this account and no Tripo connector is connected (MEASURED by the lead, 3:14 PM MT). So trial meshes of Vince and Donnie wait on this choice or on that day; Sal's trial and the hand-built road for all three men carry on. New fact, Dec 4, 2026, 3:46 PM MT (Status 109; B354): the free open model the trial runs on (Tencent's Hunyuan3D-2mv) may not have its output used or shown outside a territory that leaves out the European Union, the United Kingdom and South Korea (its licence, clauses 1(l) and 5(c), read by the lead), so nothing made from it can go on the public page; a generated starting point for a shipped man therefore needs his Tripo answer or another generator whose licence allows it. Tripo's own pages, read by the lead at 3:51 PM MT (STATED by Tripo): paid users hold the rights to use, modify, distribute and commercialise what they generate (https://www.tripo3d.ai/help/privacy-policy/how-to-use-tripo-models-commercially), with full commercial use and ownership of the output when the model is set to private (https://www.tripo3d.ai/product-doc/getting-started/pricing-credits); output of the free plan is not cleared for it; output may not be used to build a product that competes with Tripo's.
 
 ## Running jobs
+
+- Dec 20, 11:55 AM MT. B14591 original npm test on 7fbc86e34 still running. B14670 on fd96dd3b5 STATED typecheck and room shaders now pass after restoring tracked pipeline metadata; seven gameplay files running. B14671 correcting B14664's overbroad guard, expected 12:02 PM. B14663, B14665, B14668 returned. No builds/renders on lead: 2,719,744 bytes free on root, 1,401,143,296 on /run.
 
 - Dec 20, 11:48 AM MT. Original B14591 7fbc86e34 still running. B14663 isolated room and B2353 timing checks on 2a9657d4d. B14665 desktop production visit ec7b7ff50, first pictures returned. B14668 checks 6b7d0dbb8 (bundle 53848ca5c62d); B14670 checks fd96dd3b5 (bundle 475c6110b8f4, bases ec7b7ff50, 9f731add1 and f5e476cb4) expected 12:02 PM. Lead / 2,953,216 B, /run 1,401,380,864 B free. No lead build, render or deletion.
 
@@ -989,6 +999,8 @@ none
 [Earlier running jobs: Volume 2](journal/PROGRESS-0931-1020.md#running-jobs). [Earlier running jobs: Volume 1](journal/PROGRESS-0001-0930.md#running-jobs).
 
 ## Running agents
+
+- Dec 20, 11:55 AM MT, supersedes earlier. Three plus lead, check / stop MT: unit_bridge_runner B14591 12:03 / 12:23 PM (report by 12:29), roll_join_verifier B14670 11:57 AM / 12:16 PM (both read-only); bankroll_builder B14671 11:59 AM / 12:13 PM or earlier cumulative limit, owns src/scenes/table and tests/held-bankroll only.
 
 - Dec 20, 11:48 AM MT, supersedes earlier. Five plus lead. Mountain check / stop: unit_bridge_runner B14591 12:03 / 12:23 PM (report by 12:29); seat_join_reviewer B14663 11:52 AM / 12:14 PM; cash_browser_player B14665 11:52 AM / 12:11 PM; reply_merge_runner B14668 11:56 AM / 12:10 PM; roll_join_verifier B14670 11:57 AM / 12:16 PM. All checks read-only. bankroll_builder, cash_join_reviewer, fuse_reach_builder and table_browser_runner returned.
 
@@ -1147,6 +1159,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 20, 11:54 AM MT. MEASURED ls-remote main bae5bbf9b9be3cbdb2d74d9ccb7c2851e0b0b3e5 (1052), lead/gameplay-096ef406 ec7b7ff50 to 6b7d0dbb808c3fe97363e04665ba4336245b1f45. Four changed files: shop deck scan, page entry and two test files, largest 21,945 bytes. No B14669, no product on main, no deployment.
+
 - Dec 20, 11:45 AM MT. MEASURED remote main bb98cd22df0a5e079915d614b78b1e832340ac7d includes Status 1051. Gameplay still ec7b7ff5037861362b82c62b2530c4918abd3982. No change to the hosted T8.
 
 - Dec 20, 11:41 AM MT. MEASURED GitHub main 3b327f60a11208eed1f25841b7fff703ba04cf52 through Status 1050. lead/gameplay-096ef406 advanced through f5e476cb4, d44dfad80809e75a2629ca4453813cdf374cab6c then ec7b7ff5037861362b82c62b2530c4918abd3982 verified by ls-remote. Last delta only tests/fine-window/contact.test.ts, 7580 B. 2a9657d4d stays on scratch pending B14663. No product on main or new public build.
@@ -1224,6 +1238,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 [Earlier push log: Volume 2](journal/PROGRESS-0931-1020.md#push-log). [Earlier push log: Volume 1](journal/PROGRESS-0001-0930.md#push-log).
 
 ## Session log
+
+- Dec 20, 11:55 AM MT. Checked 14 picture keys, 15 manifest entries and 16 Git blobs on the copy. Approved tree unchanged on main and gameplay. Clock at 11:54; last status 1052, not repeated. Next eligible at 12:00:13 PM. Continue from B14671 and preserve both negative controls. Next ID B14672.
 
 - Dec 20, 11:50 AM MT. Status 1052, clock stamped 11:50:12.633. Routine run suppressed; none held. Next window 12:00:13 to 12:20:12 PM MT. Rechecked 14 configured copies, 15 digests and approved tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798 common to main, gameplay and fd96dd3b5. 1815/1838 built, remaining tape.load and 22 F1. Recount 842 rows, no discrepancies, 16,909 voice (501 eleven_v4) + 8,498 effects (341) = 25,407 of 25,000. Walkthrough first, not a quality round. Next B14671.
 
