@@ -85,6 +85,21 @@ export interface HeadsetField {
   minDepthM: number;
 }
 
+/** Inward unit normal and signed offset: a room point p is inside if n·p + d >= 0 (metres). */
+export type EyePlane = [number, number, number, number];
+/** w+x, w-x, w+y, w-y. Omitting near and far deliberately overestimates what can be seen. */
+export type EyePlanes = [EyePlane, EyePlane, EyePlane, EyePlane];
+export interface StereoSample {
+  head: Pose;
+  left: EyePlanes;
+  right: EyePlanes;
+}
+export interface StereoView extends StereoSample {
+  tick: number;
+  /** Last drawn frame in this space, not the last simulation tick. */
+  previous: StereoSample;
+}
+
 export interface Inputs {
   /** The tick these inputs are for. */
   tick: number;
@@ -94,6 +109,8 @@ export interface Inputs {
   head: Pose;
   /** Only present when the headset has supplied its projection. Never a browser object. */
   headsetField?: HeadsetField;
+  /** Current and last drawn XR views. null: unsafe XR/break. Absent: legacy or non-XR. */
+  stereoView?: StereoView | null;
   /** Centred vertical angle of the desktop eyes camera, only when known for this tick. */
   desktopFovYDegrees?: number;
   /** Centred horizontal angle of those same desktop eyes at this tick's drawn aspect; never inferred from XR. */
