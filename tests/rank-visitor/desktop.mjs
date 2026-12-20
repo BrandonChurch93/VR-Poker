@@ -16,12 +16,12 @@ check(); mkdirSync(out);
 const stamp = JSON.parse(readFileSync(base + "/dist.stamp.json"));
 assert(!stamp.changes && stamp.commit === execFileSync("git", ["rev-parse","HEAD"], {encoding:"utf8"}).trim());
 const server = await serveDirs([base + "/site"]);
-const browser = await launch({width:800,height:450,frameLimit:true});
+const browser = await launch({width:960,height:540,frameLimit:true});
 const page = browser.page;
 const r = { stamp, chrome:browserVersion().version, mode:"Headless Chrome; trusted desktop inputs. Diagnostic step/state and mouseAt. No move or press API.",
   marks:[], events:[], input:[], dom:[], changes:[], errors:[], faults:[] };
 const save = () => writeFileSync(out + "/receipt.json", JSON.stringify(r,null,2));
-let s, sample=false, last=[400,270];
+let s, sample=false, last=[480,324];
 const {fingerOnCard,cardStateOfWorld,cardPoseOfWorld}=await import(resolve("src/shop/touch.ts")).then(m=>m.default??m);
 r.samples=[]; r.console=browser.consoleLines;
 const step = async (count, until = "") => {
@@ -86,7 +86,8 @@ const mark = async (label,shot=false) => {
   if(shot) {
     check();
     await page.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(1))))));
-    await page.screenshot({path:out+"/"+label+".jpg",type:"jpeg",quality:95,timeout:90000});
+    const frame=await page.screenshot({type:"png",timeout:90000});
+    execFileSync("convert",["png:-","-resize","800x450","-quality","94",out+"/"+label+".jpg"],{input:frame});
   }
 };
 try {
