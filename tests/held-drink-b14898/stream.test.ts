@@ -57,18 +57,31 @@ it("zero delivered on displacement, then first contact on drainage, exact man no
   expect(hear(5)).toEqual([]);
 });
 
-it("keeps each vessel independent and does not restart after a short break", () => {
+it("keeps each vessel independent: only the dry beer restarts at tick 91", () => {
   const { glass, beer, deliver, hear } = fixture();
   deliver(glass, 0, "Donnie"); deliver(beer, 0, "Donnie");
   expect(hear(0, glass, beer)).toMatchObject([{ man:"Donnie", order:glass.id },
     { man:"Donnie", order:beer.id, act:{ use:{ item:"beer", kind:"pour_on_man" } } }]);
   for (let t = 1; t <= spacing; t++) {
     deliver(glass, t, t === spacing ? "Donnie" : "");
-    if (t === gap + 1) deliver(beer, t, "Donnie");
     expect(hear(t)).toEqual([]);
   }
   deliver(glass, spacing + 1, "Donnie"); deliver(beer, spacing + 1, "Donnie");
   expect(hear(spacing + 1)).toMatchObject([{ man:"Donnie", order:beer.id }]);
+});
+
+it("suppressed beer restart at 61 occupies that stream at 91; only a full dry gap releases it", () => {
+  const { beer, deliver, hear } = fixture();
+  const restart = gap + 1, again = spacing + 1, fresh = again + gap + 1;
+  expect([restart, again, fresh]).toEqual([61, 91, 152]);
+  deliver(beer, 0, "Donnie");
+  expect(hear(0, beer)).toMatchObject([{ man:"Donnie", order:beer.id }]);
+  for (let t = 1; t < fresh; t++) {
+    if (t === restart || t === again) deliver(beer, t, "Donnie");
+    expect(hear(t), "tick " + t).toEqual([]);
+  }
+  deliver(beer, fresh, "Donnie");
+  expect(hear(fresh)).toMatchObject([{ man:"Donnie", order:beer.id }]);
 });
 
 it("requires both sides of the grip for a measured jet", () => {
