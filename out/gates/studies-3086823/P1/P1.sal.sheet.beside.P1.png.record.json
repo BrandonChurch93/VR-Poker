@@ -1,0 +1,159 @@
+{
+  "made": "Dec 20, 2026, 5:05 AM MT",
+  "agent": "lead",
+  "commit": "3086823",
+  "code": {
+    "tools/compare.mjs": "d93ee0963114b1b65e48a391dcbdac7e7df2157193d21950aa8c917eb7c0f5f8",
+    "tools/lib/cli.mjs": "94c26259d4ce21c53f29cd592fe688a05f8c3e91ed7a417e3666f18888a5e15f"
+  },
+  "configSha256": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "compare",
+  "view": "sal.sheet",
+  "key": "P1",
+  "frame": {
+    "path": "/home/user/workspace/b14247-evidence/frames/P1/P1.sal.sheet.s1987.f0.png",
+    "sha256": "04e40c498985e29faba08182c957ac5e8e7759c12231bbdc3bf77494d1eacdda",
+    "codec": "png",
+    "width": 2400,
+    "height": 1792,
+    "pixFmt": "rgba",
+    "fps": 25,
+    "frames": 1
+  },
+  "picture": {
+    "path": "/home/user/workspace/b14247/references/approved/VR Poker - R4 P1 - 2400x1792.png",
+    "readFrom": "/home/user/workspace/b14247-evidence/out/approved-copy/VR Poker - R4 P1 - 2400x1792.png",
+    "sha256": "be43ad61dd789dc2ead66b2336ec576ce2ace726ecea1f661ea752d83631e3be",
+    "width": 2400,
+    "height": 1792,
+    "fitted": false
+  },
+  "sameSizeOnTheSheet": true,
+  "title": "sal.sheet beside approved picture P1",
+  "labels": [
+    "the build, sal.sheet, 2400x1792, commit 3086823",
+    "approved P1: Sal, front, side and back, 2400x1792"
+  ],
+  "output": {
+    "path": "/home/user/workspace/b14247-evidence/frames/P1/P1.sal.sheet.beside.P1.png",
+    "width": 2400,
+    "height": 1031,
+    "bytes": 2444013,
+    "sha256": "f90f12928825d4b5bfa56e58e6fb206c9c46046acbe7c872295ba98be33deff3"
+  },
+  "sheet": {
+    "tool": "sheet",
+    "time": "Dec 20, 2026, 5:05 AM MT",
+    "commit": "3086823",
+    "machine": {
+      "host": "space-sandbox",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+      "cores": 4,
+      "memoryGb": 7.8,
+      "platform": "linux 6.1.155",
+      "node": "v20.20.2"
+    },
+    "browser": "Google Chrome for Testing 159.0.8154.6",
+    "code": {
+      "tools/sheet.mjs": "e38eb1e442883f61914a8c950ce87855f650cd6e04d34d922f6f2b28eea71971"
+    },
+    "options": {
+      "title": "sal.sheet beside approved picture P1",
+      "cols": 2,
+      "max": {
+        "width": 2400,
+        "height": 1792
+      },
+      "labels": [
+        "the build, sal.sheet, 2400x1792, commit 3086823",
+        "approved P1: Sal, front, side and back, 2400x1792"
+      ],
+      "bg": "141110",
+      "upscale": false,
+      "labelPx": 26,
+      "titlePx": 44,
+      "font": "\"DejaVu Sans\", Arial, sans-serif"
+    },
+    "inputs": [
+      {
+        "path": "/home/user/workspace/b14247-evidence/frames/P1/P1.sal.sheet.s1987.f0.png",
+        "bytes": 2771391,
+        "sha256": "04e40c498985e29faba08182c957ac5e8e7759c12231bbdc3bf77494d1eacdda",
+        "width": 2400,
+        "height": 1792,
+        "label": "the build, sal.sheet, 2400x1792, commit 3086823",
+        "labelDrawn": "the build, sal.sheet, 2400x1792, commit 3086823",
+        "drawn": {
+          "x": 24,
+          "y": 96,
+          "width": 1166,
+          "height": 871,
+          "scale": 0.485833
+        },
+        "labelBox": {
+          "x": 24,
+          "y": 973,
+          "width": 1166,
+          "height": 34
+        }
+      },
+      {
+        "path": "/home/user/workspace/b14247-evidence/out/approved-copy/VR Poker - R4 P1 - 2400x1792.png",
+        "bytes": 4952075,
+        "sha256": "be43ad61dd789dc2ead66b2336ec576ce2ace726ecea1f661ea752d83631e3be",
+        "width": 2400,
+        "height": 1792,
+        "label": "approved P1: Sal, front, side and back, 2400x1792",
+        "labelDrawn": "approved P1: Sal, front, side and back, 2400x1792",
+        "drawn": {
+          "x": 1210,
+          "y": 96,
+          "width": 1166,
+          "height": 871,
+          "scale": 0.485833
+        },
+        "labelBox": {
+          "x": 1210,
+          "y": 973,
+          "width": 1166,
+          "height": 34
+        }
+      }
+    ],
+    "layout": {
+      "columns": 2,
+      "rows": 1,
+      "cell": {
+        "width": 1166,
+        "height": 871
+      },
+      "rowHeights": [
+        871
+      ],
+      "titleDrawn": "sal.sheet beside approved picture P1",
+      "titleBox": {
+        "x": 24,
+        "y": 24,
+        "width": 2352,
+        "height": 56
+      }
+    },
+    "output": {
+      "path": "/home/user/workspace/b14247-evidence/frames/P1/P1.sal.sheet.beside.P1.png",
+      "width": 2400,
+      "height": 1031,
+      "bytes": 2444013,
+      "sha256": "f90f12928825d4b5bfa56e58e6fb206c9c46046acbe7c872295ba98be33deff3"
+    }
+  }
+}

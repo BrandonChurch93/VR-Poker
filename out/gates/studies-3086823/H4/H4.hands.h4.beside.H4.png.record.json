@@ -1,0 +1,159 @@
+{
+  "made": "Dec 20, 2026, 5:11 AM MT",
+  "agent": "lead",
+  "commit": "3086823",
+  "code": {
+    "tools/compare.mjs": "d93ee0963114b1b65e48a391dcbdac7e7df2157193d21950aa8c917eb7c0f5f8",
+    "tools/lib/cli.mjs": "94c26259d4ce21c53f29cd592fe688a05f8c3e91ed7a417e3666f18888a5e15f"
+  },
+  "configSha256": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "compare",
+  "view": "hands.h4",
+  "key": "H4",
+  "frame": {
+    "path": "/home/user/workspace/b14247-evidence/frames/H4/H4.hands.h4.s1987.f0.png",
+    "sha256": "fb1d5dcef28c63d2cc649d0c7d2ae403b5cda5f30b40bba0d62e60967b25c98a",
+    "codec": "png",
+    "width": 2752,
+    "height": 1536,
+    "pixFmt": "rgba",
+    "fps": 25,
+    "frames": 1
+  },
+  "picture": {
+    "path": "/home/user/workspace/b14247/references/approved/VR Poker - R5 H4 - 2752x1536.png",
+    "readFrom": "/home/user/workspace/b14247-evidence/out/approved-copy/VR Poker - R5 H4 - 2752x1536.png",
+    "sha256": "3b42caddeb79f90cb2234eb50844b6bd126304e2a19c796a44bcfd999311dffb",
+    "width": 2752,
+    "height": 1536,
+    "fitted": false
+  },
+  "sameSizeOnTheSheet": true,
+  "title": "hands.h4 beside approved picture H4",
+  "labels": [
+    "the build, hands.h4, 2752x1536, commit 3086823",
+    "approved H4: the player's hand: pushing a stack, roll, lighter, peanut, beer bottle, 2752x1536"
+  ],
+  "output": {
+    "path": "/home/user/workspace/b14247-evidence/frames/H4/H4.hands.h4.beside.H4.png",
+    "width": 2400,
+    "height": 811,
+    "bytes": 2139561,
+    "sha256": "54e89de23b55cd6ed2c0a75ac69530d1fcdf69f5b48cd5854a8d9048bdae5347"
+  },
+  "sheet": {
+    "tool": "sheet",
+    "time": "Dec 20, 2026, 5:11 AM MT",
+    "commit": "3086823",
+    "machine": {
+      "host": "space-sandbox",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+      "cores": 4,
+      "memoryGb": 7.8,
+      "platform": "linux 6.1.155",
+      "node": "v20.20.2"
+    },
+    "browser": "Google Chrome for Testing 159.0.8154.6",
+    "code": {
+      "tools/sheet.mjs": "e38eb1e442883f61914a8c950ce87855f650cd6e04d34d922f6f2b28eea71971"
+    },
+    "options": {
+      "title": "hands.h4 beside approved picture H4",
+      "cols": 2,
+      "max": {
+        "width": 2400,
+        "height": 1792
+      },
+      "labels": [
+        "the build, hands.h4, 2752x1536, commit 3086823",
+        "approved H4: the player's hand: pushing a stack, roll, lighter, peanut, beer bottle, 2752x1536"
+      ],
+      "bg": "141110",
+      "upscale": false,
+      "labelPx": 26,
+      "titlePx": 44,
+      "font": "\"DejaVu Sans\", Arial, sans-serif"
+    },
+    "inputs": [
+      {
+        "path": "/home/user/workspace/b14247-evidence/frames/H4/H4.hands.h4.s1987.f0.png",
+        "bytes": 2814373,
+        "sha256": "fb1d5dcef28c63d2cc649d0c7d2ae403b5cda5f30b40bba0d62e60967b25c98a",
+        "width": 2752,
+        "height": 1536,
+        "label": "the build, hands.h4, 2752x1536, commit 3086823",
+        "labelDrawn": "the build, hands.h4, 2752x1536, commit 3086823",
+        "drawn": {
+          "x": 24,
+          "y": 96,
+          "width": 1166,
+          "height": 651,
+          "scale": 0.423692
+        },
+        "labelBox": {
+          "x": 24,
+          "y": 753,
+          "width": 1166,
+          "height": 34
+        }
+      },
+      {
+        "path": "/home/user/workspace/b14247-evidence/out/approved-copy/VR Poker - R5 H4 - 2752x1536.png",
+        "bytes": 6258864,
+        "sha256": "3b42caddeb79f90cb2234eb50844b6bd126304e2a19c796a44bcfd999311dffb",
+        "width": 2752,
+        "height": 1536,
+        "label": "approved H4: the player's hand: pushing a stack, roll, lighter, peanut, beer bottle, 2752x1536",
+        "labelDrawn": "approved H4: the player's hand: pushing a stack, roll, lighter, peanut, beer bottle, 275…",
+        "drawn": {
+          "x": 1210,
+          "y": 96,
+          "width": 1166,
+          "height": 651,
+          "scale": 0.423692
+        },
+        "labelBox": {
+          "x": 1210,
+          "y": 753,
+          "width": 1166,
+          "height": 34
+        }
+      }
+    ],
+    "layout": {
+      "columns": 2,
+      "rows": 1,
+      "cell": {
+        "width": 1166,
+        "height": 651
+      },
+      "rowHeights": [
+        651
+      ],
+      "titleDrawn": "hands.h4 beside approved picture H4",
+      "titleBox": {
+        "x": 24,
+        "y": 24,
+        "width": 2352,
+        "height": 56
+      }
+    },
+    "output": {
+      "path": "/home/user/workspace/b14247-evidence/frames/H4/H4.hands.h4.beside.H4.png",
+      "width": 2400,
+      "height": 811,
+      "bytes": 2139561,
+      "sha256": "54e89de23b55cd6ed2c0a75ac69530d1fcdf69f5b48cd5854a8d9048bdae5347"
+    }
+  }
+}
