@@ -1,0 +1,144 @@
+
+ RUN  v4.1.12 /home/user/workspace/tonic
+
+stdout | tests/tonic-table-b14868/paid.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/tonic-table-b14868/paid.test.ts > Donnie: pay, cut, repair, ante and fold by mouse
+["Donnie",1,"idle"]
+["Donnie",13,"E3.04",0,130]
+["Donnie",192,"ante"]
+["Donnie",288,"idle"]
+["Donnie",360,"fix his hair"]
+["Donnie",370,"opening",200,200,{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}]
+["Donnie",433,"shop.card.pick"]
+["Donnie",433,"buy.card","G1.m01",{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}]
+["Donnie",444,"idle"]
+["Donnie",591,"shop.category:Bad ideas"]
+["Donnie",749,"shop.tile:clippers"]
+["Donnie",752,"drum the rail"]
+["Donnie",820,"idle"]
+["Donnie",907,"shop.buy"]
+["Donnie",963,"clippers",30,170]
+["Donnie",984,"lean back"]
+["Donnie",1065,"shop.back"]
+["Donnie",1108,"idle"]
+["Donnie",1296,"fix his hair"]
+["Donnie",1380,"idle"]
+["Donnie",1517,"buy.clippers","G5.m01",{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}]
+["Donnie",1637,{"actor":"You","what":"ante"},"Bad ideas",null,null,null,{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},[["bought.1","table",[0.22,0.7565,0.16]]]]
+["Donnie",1696,"lean back"]
+["Donnie",1700,"shop.tile:tonic"]
+["Donnie",1756,"G5.02",1516,1952]
+["Donnie",1796,"idle"]
+["Donnie",1858,"shop.buy"]
+["Donnie",1859,"tonic",30,140]
+["Donnie",2016,"shop.back"]
+["Donnie",2128,"sip"]
+["Donnie",2280,"idle"]
+["Donnie",2388,"buy.tonic","G5.m08",{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}]
+["Donnie",2508,{"actor":"You","what":"ante"},"Bad ideas",null,null,null,{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},[["bought.1","table",[0.22,0.7565,0.16]],["bought.2","table",[-0.17,0.82,0.06]]]]
+["Donnie",2560,"play with his chain"]
+["Donnie",2636,"idle"]
+["Donnie",2670,"took","bought.1","right"]
+["Donnie",2812,"drum the rail"]
+["Donnie",2880,"idle"]
+["Donnie",2977,"use.clippers.mustache.donnie","G5.m03",{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":false,"vinceHairCut":false}]
+["Donnie",2980,"lean back"]
+["Donnie",3052,"G5.05",2976,3262]
+["Donnie",3096,"idle"]
+["Donnie",3336,"fix his hair"]
+["Donnie",3336,{"actor":"You","what":"ante"},"Bad ideas",null,null,null,{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":false,"vinceHairCut":false},[["bought.1","table",[0.24764095605858719,0.7565,0.2887907640724658]],["bought.2","table",[-0.17,0.82,0.06]]]]
+["Donnie",3420,"idle"]
+["Donnie",3420,"idle","use.clippers.mustache.donnie",2977,140,140]
+["Donnie",3703,"took","bought.2","right"]
+["Donnie",3732,"lean back"]
+["Donnie",3832,"idle"]
+["Donnie",3988,"drum the rail"]
+["Donnie",4056,"idle"]
+["Donnie",4070,"use.tonic.grow.donnie","G5.m09",{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}]
+["Donnie",4071,"G5.11",4069,4428]
+["Donnie",4072,"lean in"]
+["Donnie",4164,"idle"]
+["Donnie",4369,{"actor":"You","what":"ante"},"Bad ideas",null,null,null,{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},[["bought.1","table",[0.24764095605858719,0.7565,0.2887907640724658]],["bought.2","table",[0.3239054,0.82,0.3088511]]]]
+["Donnie",4429,"idle","use.tonic.grow.donnie",4070,140,140]
+["Donnie",4636,"drum the rail"]
+
+stdout | tests/tonic-table-b14868/paid.test.ts > Vince: pay, cut, repair, ante and fold by mouse
+["Vince",1,"idle"]
+["Vince",220,"ante"]
+["Vince",324,"idle"]
+["Vince",370,"opening",200,200,{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}]
+["Vince",433,"shop.card.pick"]
+["Vince",433,"buy.card","G1.m01",{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}]
+["Vince",591,"shop.category:Bad ideas"]
+["Vince",720,"lean back"]
+["Vince",749,"shop.tile:clippers"]
+["Vince",816,"idle"]
+["Vince",907,"shop.buy"]
+["Vince",963,"clippers",30,170]
+["Vince",1065,"shop.back"]
+["Vince",1517,"buy.clippers","G5.m01",{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}]
+["Vince",1604,"sip"]
+["Vince",1637,{"actor":"You","what":"ante"},"Bad ideas",null,null,null,{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},[["bought.1","table",[0.22,0.7565,0.16]]]]
+["Vince",1700,"shop.tile:tonic"]
+["Vince",1808,"idle"]
+["Vince",1858,"shop.buy"]
+["Vince",1859,"tonic",30,140]
+["Vince",2016,"shop.back"]
+["Vince",2388,"buy.tonic","G5.m08",{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}]
+["Vince",2508,{"actor":"You","what":"ante"},"Bad ideas",null,null,null,{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},[["bought.1","table",[0.22,0.7565,0.16]],["bought.2","table",[-0.17,0.82,0.06]]]]
+["Vince",2683,"took","bought.1","left"]
+["Vince",2864,"sip"]
+["Vince",2990,"use.clippers.hair.vince","G5.m04",{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":true}]
+["Vince",3025,"use.clippers.skin.vince",null,{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":true}]
+["Vince",3025,"temper.vince.2","H2.m03",{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":true}]
+["Vince",3028,"lean back"]
+["Vince",3110,"G5.06",2989,3168]
+["Vince",3124,"idle"]
+["Vince",3169,"H2.04",3024,3242]
+["Vince",3349,{"actor":"You","what":"ante"},"Bad ideas",null,null,null,{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":true},[["bought.1","table",[-0.1498009476131437,0.7565,0.3250704337001782]],["bought.2","table",[-0.17,0.82,0.06]]]]
+["Vince",3349,"idle","use.clippers.hair.vince",2990,140,140]
+["Vince",3632,"took","bought.2","left"]
+["Vince",3999,"use.tonic.grow.vince","G5.m10",{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false}]
+["Vince",4000,"lean in"]
+["Vince",4044,"G5.12",3998,4105]
+["Vince",4080,"idle"]
+["Vince",4200,"lean back"]
+["Vince",4296,"idle"]
+["Vince",4298,{"actor":"You","what":"ante"},"Bad ideas",null,null,null,{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},[["bought.1","table",[-0.1498009476131437,0.7565,0.3250704337001782]],["bought.2","table",[-0.224121,0.82,0.4171329]]]]
+["Vince",4298,"idle","use.tonic.grow.vince",3999,140,140]
+
+ × |unit| tests/tonic-table-b14868/paid.test.ts > Donnie: pay, cut, repair, ante and fold by mouse 14321ms
+   → expected null to be 'stack.You.13' // Object.is equality
+ × |unit| tests/tonic-table-b14868/paid.test.ts > Vince: pay, cut, repair, ante and fold by mouse 11130ms
+   → expected null to be 'stack.You.13' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/tonic-table-b14868/paid.test.ts > Donnie: pay, cut, repair, ante and fold by mouse
+ FAIL  |unit| tests/tonic-table-b14868/paid.test.ts > Vince: pay, cut, repair, ante and fold by mouse
+AssertionError: expected null to be 'stack.You.13' // Object.is equality
+
+- Expected:
+"stack.You.13"
+
++ Received:
+null
+
+ ❯ tests/tonic-table-b14868/paid.test.ts:135:31
+    133|     .sort((a, b) => b.p[1] - a.p[1] || b.p[0] - a.p[0])[0];
+    134|   point(stack.p); step(32); down(); step(110);
+    135|   expect(w.hands.right.holds).toBe(stack.id);
+       |                               ^
+    136|   point([0, config.seat.tableHeightM, .1]); step(135); up(); step();
+    137|   wait(() => pending("turn"), "deal");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  22:33:50
+   Duration  29.02s (transform 2.67s, setup 0ms, import 3.36s, tests 25.50s, environment 0ms)
+
