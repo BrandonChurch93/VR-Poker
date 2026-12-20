@@ -1,0 +1,125 @@
+
+ RUN  v4.1.12 /home/user/workspace/empty
+
+stdout | tests/empty-approach/guide.test.ts > keeps the empty right wrist on the arm through the leaned extinguisher pickup
+{
+  side: 'right',
+  press: 967,
+  hold: 1027,
+  steps: 60,
+  maxReach: 0.5942344145314205,
+  peak: 1008,
+  past: [
+    1004, 1005, 1006,
+    1007, 1008, 1009,
+    1010, 1011, 1012
+  ],
+  maxStep: 0.035031400000000046,
+  wrists: 0.3745991328691913,
+  hands: 0.26109163940577346,
+  head: 0.19018005685390718,
+  under: -0.04562255402500692,
+  drift: 0
+}
+
+stdout | tests/empty-approach/guide.test.ts > keeps the empty left wrist on the arm through the leaned extinguisher pickup
+{
+  side: 'left',
+  press: 979,
+  hold: 1029,
+  steps: 50,
+  maxReach: 0.6124574357627313,
+  peak: 1010,
+  past: [
+     999, 1000, 1001, 1002,
+    1003, 1004, 1005, 1006,
+    1007, 1008, 1009, 1010,
+    1011, 1012, 1013, 1014,
+    1015
+  ],
+  maxStep: 0.03633448761383602,
+  wrists: 0.46094279192321685,
+  hands: 0.3095049665366691,
+  head: 0.16937499285398197,
+  under: -0.07704865739574995,
+  drift: 0
+}
+
+ ❯ |unit| tests/empty-approach/guide.test.ts (2 tests | 2 failed) 9601ms
+   × keeps the empty right wrist on the arm through the leaned extinguisher pickup 6661ms
+   × keeps the empty left wrist on the arm through the leaned extinguisher pickup 2938ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/empty-approach/guide.test.ts > keeps the empty right wrist on the arm through the leaned extinguisher pickup
+AssertionError: peak 0.5942344145314205 m on 1008: expected [ 1004, 1005, 1006, 1007, 1008, …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   1004,
++   1005,
++   1006,
++   1007,
++   1008,
++   1009,
++   1010,
++   1011,
++   1012,
++ ]
+
+ ❯ tests/empty-approach/guide.test.ts:98:51
+     96|     expect(under).toBeLessThanOrEqual(1e-6);
+     97|     expect(maxStep).toBeLessThanOrEqual(2.2 / 60 + 1e-6);
+     98|     expect(past, `peak ${maxReach} m on ${peak}`).toEqual([]);
+       |                                                   ^
+     99|   }, 60_000);
+    100| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/empty-approach/guide.test.ts > keeps the empty left wrist on the arm through the leaned extinguisher pickup
+AssertionError: peak 0.6124574357627313 m on 1010: expected [ 999, 1000, 1001, 1002, 1003, …(12) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   999,
++   1000,
++   1001,
++   1002,
++   1003,
++   1004,
++   1005,
++   1006,
++   1007,
++   1008,
++   1009,
++   1010,
++   1011,
++   1012,
++   1013,
++   1014,
++   1015,
++ ]
+
+ ❯ tests/empty-approach/guide.test.ts:98:51
+     96|     expect(under).toBeLessThanOrEqual(1e-6);
+     97|     expect(maxStep).toBeLessThanOrEqual(2.2 / 60 + 1e-6);
+     98|     expect(past, `peak ${maxReach} m on ${peak}`).toEqual([]);
+       |                                                   ^
+     99|   }, 60_000);
+    100| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  21:32:56
+   Duration  16.21s (transform 5.26s, setup 0ms, import 6.35s, tests 9.60s, environment 0ms)
+

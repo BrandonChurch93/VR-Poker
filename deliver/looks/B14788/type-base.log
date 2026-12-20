@@ -1,0 +1,42 @@
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+tests/faces.adjacent-closure-lips-gap.test.ts(3,53): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.closure-lips-gap.test.ts(2,53): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.diphthong-lips-gap.test.ts(2,53): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.lead-lips-gap.test.ts(7,53): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.lips-gap-rest-sort.test.ts(7,35): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.narrow-vowel-glide-lips-gap.test.ts(7,67): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.narrow-vowel-glide-lips-gap.test.ts(26,68): error TS7053: Element implicitly has an 'any' type because expression of type 'Speaker' can't be used to index type '{ Sal: any; Vince: any; Donnie: any; }'.
+tests/faces.narrow-vowel-glide-lips-gap.test.ts(46,68): error TS7053: Element implicitly has an 'any' type because expression of type 'Speaker' can't be used to index type '{ Sal: any; Vince: any; Donnie: any; }'.
+tests/hands.bowl-rim.test.ts(32,26): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.cigar.test.ts(12,26): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/card_fit' or its corresponding type declarations.
+tests/hands.cigar.test.ts(13,26): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.fan-hold.test.ts(12,99): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.fan-hold.test.ts(153,69): error TS7006: Parameter 'c' implicitly has an 'any' type.
+tests/hands.fan-hold.test.ts(155,45): error TS7006: Parameter 'c' implicitly has an 'any' type.
+tests/hands.fan-spots.test.ts(17,46): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.fan-thumb.test.ts(25,46): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.fan-thumb.test.ts(43,60): error TS7006: Parameter '_' implicitly has an 'any' type.
+tests/hands.fan-thumb.test.ts(43,63): error TS7006: Parameter 'k' implicitly has an 'any' type.
+tests/hands.fan-turn.test.ts(9,25): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.house-card.test.ts(22,8): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/card_fit' or its corresponding type declarations.
+tests/hands.house-card.test.ts(27,8): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.lamp-chain.test.ts(33,46): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.lamp-chain.test.ts(106,53): error TS7006: Parameter 'g' implicitly has an 'any' type.
+tests/hands.lamp-chain.test.ts(107,55): error TS7006: Parameter 'g' implicitly has an 'any' type.
+tests/hands.mouse-boombox-clear-served.test.ts(40,37): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.mouse-boombox-clear.test.ts(40,37): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.read-cards.test.ts(21,39): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/card_fit' or its corresponding type declarations.
+tests/hands.read-cards.test.ts(22,38): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.single-card.test.ts(12,39): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/card_fit' or its corresponding type declarations.
+tests/hands.single-card.test.ts(13,26): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.size.test.ts(13,37): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.size.test.ts(32,46): error TS7006: Parameter 'x' implicitly has an 'any' type.
+tests/hands.size.test.ts(43,23): error TS7006: Parameter 'i' implicitly has an 'any' type.
+tests/hands.size.test.ts(43,26): error TS7006: Parameter 'k' implicitly has an 'any' type.
+tests/room.build.test.ts(6,23): error TS2307: Cannot find module '../parts/PARTS.json' or its corresponding type declarations.
+tests/room.shapes.test.ts(9,23): error TS2307: Cannot find module '../parts/PARTS.json' or its corresponding type declarations.
+tests/ui.ranking.grip-print.test.ts(30,29): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/card_fit' or its corresponding type declarations.
+tests/ui.ranking.grip-print.test.ts(31,26): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.

@@ -1,0 +1,35 @@
+
+ RUN  v4.1.12 /home/user/workspace/empty
+
+stdout | tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > extinguisher: E held and a press takes it, he sits back with it; T, T, F and T, and the button let go on Vince are printed
+SEATED extinguisher
+  LAY: 1 thing(s) bought.1 extinguisher on table at (0.220, 0.930, 0.130); first in the world on 749, at rest on 828; grasp from the seated shoulders right 0.694 m, left 0.824 m (arm 0.56 m)
+  NOT LEANED: in the picture from the seat true; pointer (0.219, -0.232); the press: no hand sent; held nothing
+  BY THE GUIDE: in the picture from the seat; E held: lean 0.278 m (most 0.45); pointer (0.324, -0.380); grasp from the leaned shoulders right 0.439 m, left 0.594 m; the press on 967: a hand sent; held bought.1 by the right hand 60 ticks after
+  SAT BACK: E let go, 90 ticks: lean 0.000 m; right bought.1, left nothing
+  USE pointer on Vince, T (20 ticks): nothing; right bought.1, left nothing
+  USE T again: use.extinguisher.blast.vince@1262; right bought.1, left nothing
+  USE F: nothing; then T (40 ticks): nothing; right bought.1, left nothing
+  USE the button let go, pointer on Vince, 240 ticks: nothing; right nothing, left nothing
+  REACH: wrist at most 0.594 m from the shoulder carried by the head (the right wrist on 1008, holding nothing, the head 0.278 m from the seat's; there h.mode reach, key E up or not told, wrist (0.190, 1.432, 0.216), shoulder by the head (0.207, 1.001, 0.625), shoulder by the source's lean (0.207, 1.001, 0.625) (its lean 0.278 m), from that shoulder 0.5942 m), 0.5942 m from the shoulder carried by the source's own lean (the right wrist on 1008, h.mode reach, holding nothing, wrist (0.190, 1.432, 0.216), shoulder (0.207, 1.001, 0.625) (the source's lean 0.278 m, the head's 0.278 m)) against BOUND_FULL_M 0.790 m (reachM 0.71 + leanMostM 0.08), 0 wrist-ticks past BOUND_FULL_M from that shoulder (arm 0.56 m), 9 wrist-ticks more than 2 mm past the arm (ticks 1004 to 1012), lean at most 0.278 m, largest step of a wrist 36.7 mm; BOUND.on false, REACH.on false, HOVER.onArm true
+  INPUTS: E or Shift+E down@863, button down@967, E or Shift+E up@1028, T or tap G down@1162, T or tap G up@1182, T or tap G down@1262, T or tap G up@1282, F down@1362, F up@1364, T or tap G down@1424, T or tap G up@1464, button up@1556
+
+stdout | tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > extinguisher by the LEFT hand (Tab first): E held and a press, he sits back; what the left hand took is printed
+SEATED extinguisher (left hand)
+  LAY: 1 thing(s) bought.1 extinguisher on table at (0.220, 0.930, 0.130); first in the world on 749, at rest on 828; grasp from the seated shoulders right 0.694 m, left 0.824 m (arm 0.56 m)
+  NOT LEANED: in the picture from the seat true; pointer (0.219, -0.232); the press: no hand sent; held nothing
+  BY THE GUIDE: in the picture from the seat; E held: lean 0.384 m (most 0.45); pointer (0.065, -0.435); grasp from the leaned shoulders right 0.433 m, left 0.465 m; the press on 979: a hand sent; held bought.1 by the left hand 50 ticks after
+  SAT BACK: E let go, 90 ticks: lean 0.000 m; right nothing, left bought.1
+
+  REACH: wrist at most 0.612 m from the shoulder carried by the head (the left wrist on 1010, holding nothing, the head 0.384 m from the seat's; there h.mode reach, key E up or not told, wrist (0.145, 1.422, 0.161), shoulder by the head (-0.018, 0.992, 0.566), shoulder by the source's lean (-0.018, 0.992, 0.566) (its lean 0.384 m), from that shoulder 0.6125 m), 0.6125 m from the shoulder carried by the source's own lean (the left wrist on 1010, h.mode reach, holding nothing, wrist (0.145, 1.422, 0.161), shoulder (-0.018, 0.992, 0.566) (the source's lean 0.384 m, the head's 0.384 m)) against BOUND_FULL_M 0.790 m (reachM 0.71 + leanMostM 0.08), 0 wrist-ticks past BOUND_FULL_M from that shoulder (arm 0.56 m), 17 wrist-ticks more than 2 mm past the arm (ticks 999 to 1015), lean at most 0.384 m, largest step of a wrist 36.7 mm; BOUND.on false, REACH.on false, HOVER.onArm true
+  INPUTS: Tab or Q down@829, Tab or Q up@831, E or Shift+E down@875, button down@979, E or Shift+E up@1030
+
+ ✓ |unit| tests/shop.seated-18.test.ts (45 tests | 43 skipped) 14803ms
+     ✓ extinguisher: E held and a press takes it, he sits back with it; T, T, F and T, and the button let go on Vince are printed  9709ms
+     ✓ extinguisher by the LEFT hand (Tab first): E held and a press, he sits back; what the left hand took is printed  5091ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed | 43 skipped (45)
+   Start at  21:31:49
+   Duration  19.14s (transform 3.34s, setup 0ms, import 4.17s, tests 14.80s, environment 0ms)
+
