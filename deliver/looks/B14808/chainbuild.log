@@ -1,0 +1,13 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  8.1G   17G  34% /
+94cf328739c0421fe0f631a038c46d816e3c13c6
+?? node_modules
+?? tests/chain-left-loop/
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+{
+  sha256: 'd21841cb0c00592595ca267edc4f4666cdc74e58fdd00ee25b0505492f8b807f',
+  files: 4,
+  bytes: 7000507
+}

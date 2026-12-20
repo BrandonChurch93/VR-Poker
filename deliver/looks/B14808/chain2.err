@@ -1,0 +1,29 @@
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/chain-left-loop/night.test.ts[2m > [22mleft lamp, out and back, then ante
+[31m[1mAssertionError[22m: expected { 'pull1:built depth': 867, …(1) } to deeply equal {}[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- {}[39m
+[31m+ {[39m
+[31m+   "pull1:built depth": 867,[39m
+[31m+   "pull1:room pads": 877,[39m
+[31m+ }[39m
+
+[36m [2m❯[22m tests/chain-left-loop/night.test.ts:[2m183:18[22m[39m
+    [90m181|[39m   console.log("CHAIN",JSON.stringify({side,seed,hz,blend,arm,chain,loo…
+    [90m182|[39m   for(let i=0;i<rows.length;i+=8)console.log("ROWS",side,rows.slice(i,…
+    [90m183|[39m   [34mexpect[39m(errors)[33m.[39m[34mtoEqual[39m({})[33m;[39m[34mexpect[39m(paid)[33m.[39m[34mtoEqual[39m([[34m10[39m])[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m184|[39m })[33m;[39m
+    [90m185|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+real	0m12.620s
+user	0m16.761s
+sys	0m1.225s

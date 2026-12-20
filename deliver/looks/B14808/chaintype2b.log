@@ -1,0 +1,12 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  8.3G   17G  35% /
+94cf328739c0421fe0f631a038c46d816e3c13c6
+cb911d7308426c23d8ad671c616baa4a1d9ddbec
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+
+real	0m3.172s
+user	0m7.520s
+sys	0m0.839s

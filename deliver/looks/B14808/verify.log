@@ -1,0 +1,114 @@
+Identical left summary and all rows: 1786
+left {
+  errors: { 'pull1:built depth': 867, 'pull1:room pads': 877 },
+  loops: [
+    {
+      taken: 399,
+      changed: 415,
+      released: 428,
+      ticks: 29,
+      peak: 0.05499999999999994,
+      closed: 6,
+      after: 0.000012870399400583682,
+      deepest: 0.00003397851465616365,
+      thumbMin: -0.00003394737805272052,
+      indexMin: -0.00003397808532186117,
+      grip: 2.011531296749635e-8,
+      shownSteps: 22,
+      shownJump: 0.04057746053229557
+    },
+    {
+      taken: 862,
+      changed: 878,
+      released: 891,
+      ticks: 29,
+      peak: 0.05499999999999994,
+      closed: 6,
+      after: 0.0000952381882084307,
+      deepest: 0.00047021424411576064,
+      thumbMin: -0.0000029213301048196944,
+      indexMin: -0.00047021636887667473,
+      grip: 0.0014899928667401281,
+      shownSteps: 22,
+      shownJump: 0.04071402817801253
+    }
+  ],
+  paid: [ 10 ],
+  paidAt: 1521,
+  stop: 1786,
+  over: 14,
+  first: {
+    tick: 877,
+    grip: 0.0005055976202225996,
+    dx: -0.000444985823187638,
+    dy: 0.0002401212138862796,
+    dz: 0,
+    residual: 4.1164085131544827e-8
+  },
+  last: {
+    tick: 890,
+    grip: 0.0014899928667401281,
+    dx: -0.00077467942081616,
+    dy: 0.001272788581990758,
+    dz: 0,
+    residual: 1.3502199986770505e-8
+  },
+  worstResidualM: 4.359386453353046e-8
+}
+right {
+  errors: { 'pull1:built depth': 840, 'pull1:room pads': 855 },
+  loops: [
+    {
+      taken: 377,
+      changed: 393,
+      released: 406,
+      ticks: 29,
+      peak: 0.05499999999999994,
+      closed: 6,
+      after: 0.000012855236677820556,
+      deepest: 0.00003396237282102775,
+      thumbMin: -0.000033962382399362404,
+      indexMin: -0.00003395914984951828,
+      grip: 2.5616506010373776e-8,
+      shownSteps: 22,
+      shownJump: 0.04399900505181908
+    },
+    {
+      taken: 840,
+      changed: 856,
+      released: 869,
+      ticks: 29,
+      peak: 0.05499999999999994,
+      closed: 6,
+      after: 0.00002270485059288445,
+      deepest: 0.00021093648925185095,
+      thumbMin: -0.00021093649388843026,
+      indexMin: -0.0002056234792642015,
+      grip: 0.0014900185440800023,
+      shownSteps: 22,
+      shownJump: 0.04308576712813637
+    }
+  ],
+  paid: [ 10 ],
+  paidAt: 1521,
+  stop: 1786,
+  over: 14,
+  first: {
+    tick: 855,
+    grip: 0.0005056441305441163,
+    dx: -0.000444985823187638,
+    dy: 0.0002401212138862796,
+    dz: 0,
+    residual: 5.346236385127441e-9
+  },
+  last: {
+    tick: 868,
+    grip: 0.0014900185440800023,
+    dx: -0.00077467942081616,
+    dy: 0.001272788581990758,
+    dz: 0,
+    residual: 1.217513988737394e-8
+  },
+  worstResidualM: 4.3429668484628974e-8
+}
+Verified 12 original PNGs, 48 live world samples
