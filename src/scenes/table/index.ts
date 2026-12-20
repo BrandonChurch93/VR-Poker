@@ -33,7 +33,7 @@ import { refuseGrip } from "../../hands/release";
 import { reservedForDealer } from "./queries";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
 import { handsTuning } from "../../hands/tuning";
-import { setArrival, setTable } from "./setup";
+import { setArrival, setTable, type StartNumbers } from "./setup";
 import { warmFreePlace } from "./warm";
 import { stepLiquids } from "./glass";
 import { carriedGlassesIn } from "./glasshold";
@@ -674,7 +674,10 @@ export const showsSystem: System = {
   },
 };
 
-export const tableSystem = ({ namedMoveReplay = false } = {}): System => ({
+export const tableSystem = ({ namedMoveReplay = false, startMoney }: {
+  namedMoveReplay?: boolean;
+  startMoney?: (config: ShowcaseConfig) => StartNumbers;
+} = {}): System => ({
   name: "things",
   slot: "things",
 
@@ -692,8 +695,8 @@ export const tableSystem = ({ namedMoveReplay = false } = {}): System => ({
     delete world.things.owed;
     delete world.things.owedTaken;
     delete world.things.owedTakes;
-    // The night's own starting money (ctx.config.game), so the felt holds what the game counts (the lead's B9736).
-    setTable(world.things, ctx.config.game);
+    // Only the player's split can change; setTable keeps the men's shipped piles.
+    setTable(world.things, startMoney?.(ctx.config) ?? ctx.config.game);
     // A transcript of autoplay must start with the same full deck, without enabling the made-up player.
     if ((world.mode === "live" || (world.mode === "capture" && !namedMoveReplay)) && world.preset === "night.first" &&
         !world.hands.autoplay && world.talk.memory.nightsPlayed === 0) {

@@ -2,6 +2,7 @@
 // Each line is either a folder's real system or, until that folder is merged, a marked stand-in from
 // src/core/standins/ behind the same interface. The lead swaps a stand-in for the real one here.
 import { gameSystem, type GameSetup } from "../game/system";
+import { gameNumbers, type GameNumbers } from "../game/numbers";
 import { handsSystem, movesSystem, tablePort } from "../hands";
 import { system as donnie } from "../scenes/donnie";
 import { streetDoor, system as room } from "../scenes/room";
@@ -46,7 +47,7 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
   // `picks`: the rows of a review piece, given by the preset review.hand alone (src/capture/worldtake.ts) and
   // read by the talk in a capture alone (src/talk/system.ts).
   // `soundingSpan`: given by a test alone, in place of the sound's own.
-  const { playerByHands, namedMoveReplay, picks, config: _config, soundingSpan, ...rest } = setup;
+  const { playerByHands, namedMoveReplay, picks, config: _config, soundingSpan, numbers, ...rest } = setup;
   const shop = shopSystem({
     config: setup.config ?? showcase,
     shopMomentPending: (event, tick): boolean => talk.talk()?.talk.shopMomentPending(event, tick) ?? false,
@@ -68,12 +69,27 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
     salBald: () => shop.engine().salBald(),
     donnieMustacheWhole: () => shop.engine().donnieMustacheWhole(),
   });
-  const game = gameSystem({ ...rest, hook: talk.hook });
+  // Things initializes before game. Resolve a preset once against this engine's
+  // config, not the config at construction. Game consumes the same result; a
+  // subsequent init, even with the same config, starts a fresh night.
+  let opening: GameNumbers | undefined;
+  const startMoney = numbers && ((config: ShowcaseConfig) => {
+    opening = numbers(gameNumbers(config));
+    return opening;
+  });
+  const game = gameSystem({
+    ...rest, hook: talk.hook,
+    numbers: numbers && (base => {
+      const chosen = opening;
+      opening = undefined;
+      return chosen ?? numbers(base); // game initialized on its own, without things
+    }),
+  });
   const systems: System[] = [
     // The hands: the real system of src/hands, in every night. With both hands still its step is cheap
     // (STATED by its owner at f305f04: 5 to 10 microseconds a tick), so a night with no hand playing has it too.
     handsSystem(tablePort),
-    tableSystem({ namedMoveReplay }), //     src/scenes/table (real: every loose thing of the table)
+    tableSystem({ namedMoveReplay, startMoney }), // src/scenes/table (real: every loose thing of the table)
     // The moves: the real reader of src/hands, in every night (the lead's decision B41, Dec 2, 2026). It reads
     // the moves off what the hands did to the stacks, the cards and the keys, and it is the one reader of the
     // presses "move:<json>" and of the watch's "leave". In a night played by name (no hand playing) the
