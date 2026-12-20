@@ -1,0 +1,79 @@
+5a3cadabf50c11d7f28a753ad96e0462d548ab2a
+5c0297f9eb154ed45ef79b54274ec324c58abd4e
+7357febe5c2e36e14c2c86561db4c1a48a4770cf
+efa3ba99e5b56019d7e17bc5ee22b547d3aef185
+ tests/vessel-answer/pour.test.ts | 175 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 175 insertions(+)
+Sun Dec 20 22:51:40 UTC 2026
+Clean tree, estimate 150 s, cap 300 s
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 13171814400 12955987968  51% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/vessel-answer/
+
+
+ RUN  v4.1.12 /home/user/workspace/glassred
+
+stdout | tests/vessel-answer/pour.test.ts > Vince at the live turn: 'glass' / 'stock'
+{"item":"glass","grip":"stock","id":"glass.You","paid":["glass"],"tick":3275,"hit":2468,"release":-1,"retake":-1,"dodge":2674,"taken":[],"spills":[2468,2469,2470,2471,2472,2473],"flow":[2468,2469,2470,2471,2472,2473,2474,2475,2476,2477],"answer":{"tick":2674,"holds":"glass.You","heldBy":"left","where":"hand","fill":0.29739090615155034,"running":false},"holds":"glass.You","where":"hand","temper":3,"pending":{"actor":"You","what":"turn"}}
+
+stdout | tests/vessel-answer/pour.test.ts > Vince at the live turn: 'glass' / 'continuous'
+{"item":"glass","grip":"continuous","id":"bought.1","paid":["glass"],"tick":3281,"hit":2474,"release":-1,"retake":-1,"dodge":2680,"taken":[],"spills":[2474,2475,2476,2477,2478,2479],"flow":[2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484],"answer":{"tick":2680,"holds":"bought.1","heldBy":"left","where":"hand","fill":0.2708333333333333,"running":false},"holds":"bought.1","where":"hand","temper":3,"pending":{"actor":"You","what":"turn"}}
+
+stdout | tests/vessel-answer/pour.test.ts > Vince at the live turn: 'glass' / 'release'
+{"item":"glass","grip":"release","id":"bought.1","paid":["glass"],"tick":3281,"hit":2474,"release":2541,"retake":-1,"dodge":2680,"taken":[],"spills":[2474,2475,2476,2477,2478,2479],"flow":[2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484],"answer":{"tick":2680,"holds":null,"heldBy":null,"where":"table","fill":0.2708333333333333,"running":false},"holds":null,"where":"table","temper":3,"pending":{"actor":"You","what":"turn"}}
+
+stdout | tests/vessel-answer/pour.test.ts > Vince at the live turn: 'glass' / 'retake'
+{"item":"glass","grip":"retake","id":"bought.1","paid":["glass"],"tick":3281,"hit":2474,"release":2541,"retake":2555,"dodge":2680,"taken":[],"spills":[2474,2475,2476,2477,2478,2479],"flow":[2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484],"answer":{"tick":2680,"holds":"bought.1","heldBy":"left","where":"hand","fill":0.2708333333333333,"running":false},"holds":"bought.1","where":"hand","temper":3,"pending":{"actor":"You","what":"turn"}}
+
+stdout | tests/vessel-answer/pour.test.ts > Vince at the live turn: 'whiskey_bottle' / 'continuous'
+{"item":"whiskey_bottle","grip":"continuous","id":"bought.1","paid":["whiskey_bottle"],"tick":3255,"hit":2448,"release":-1,"retake":-1,"dodge":-1,"taken":[[2654,"bought.1"]],"spills":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458],"flow":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458,2459,2460,2461,2462,2463,2464,2465,2466,2467,2468,2469],"answer":{"tick":2654,"holds":"bought.1","heldBy":"left","where":"hand","fill":0.9710578935226225,"running":false},"holds":null,"where":"away","temper":3,"pending":{"actor":"You","what":"turn"}}
+
+stdout | tests/vessel-answer/pour.test.ts > Vince at the live turn: 'whiskey_bottle' / 'retake'
+{"item":"whiskey_bottle","grip":"retake","id":"bought.1","paid":["whiskey_bottle"],"tick":3255,"hit":2448,"release":2520,"retake":2534,"dodge":2654,"taken":[],"spills":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458],"flow":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458,2459,2460,2461,2462,2463,2464,2465,2466,2467,2468,2469],"answer":{"tick":2654,"holds":"bought.1","heldBy":"left","where":"hand","fill":0.9710578935226225,"running":false},"holds":"bought.1","where":"hand","temper":3,"pending":{"actor":"You","what":"turn"}}
+
+stdout | tests/vessel-answer/pour.test.ts > Vince at the live turn: 'beer' / 'retake'
+{"item":"beer","grip":"retake","id":"bought.1","paid":["beer"],"tick":3415,"hit":2608,"release":2680,"retake":2694,"dodge":2814,"taken":[],"spills":[2608,2609,2610,2611,2612,2613,2614,2615,2616,2617,2618],"flow":[2608,2609,2610,2611,2612,2613,2614,2615,2616,2617,2618,2619,2620,2621,2622,2623,2624,2625,2626,2627,2628],"answer":{"tick":2814,"holds":"bought.1","heldBy":"left","where":"hand","fill":0.9515652727007244,"running":false},"holds":"bought.1","where":"hand","temper":3,"pending":{"actor":"You","what":"turn"}}
+
+ ❯ |unit| tests/vessel-answer/pour.test.ts (7 tests | 1 failed) 37119ms
+   ✓ Vince at the live turn: 'glass' / 'stock'  7594ms
+   × Vince at the live turn: 'glass' / 'continuous' 5633ms
+   ✓ Vince at the live turn: 'glass' / 'release'  4498ms
+   ✓ Vince at the live turn: 'glass' / 'retake'  5074ms
+   ✓ Vince at the live turn: 'whiskey_bottle' / 'continuous'  4461ms
+   ✓ Vince at the live turn: 'whiskey_bottle' / 'retake'  4829ms
+   ✓ Vince at the live turn: 'beer' / 'retake'  4980ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/vessel-answer/pour.test.ts > Vince at the live turn: 'glass' / 'continuous'
+AssertionError: {"item":"glass","grip":"continuous","id":"bought.1","paid":["glass"],"tick":3281,"hit":2474,"release":-1,"retake":-1,"dodge":2680,"taken":[],"spills":[2474,2475,2476,2477,2478,2479],"flow":[2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484],"answer":{"tick":2680,"holds":"bought.1","heldBy":"left","where":"hand","fill":0.2708333333333333,"running":false},"holds":"bought.1","where":"hand","temper":3,"pending":{"actor":"You","what":"turn"}}: expected [] to deeply equal [ [ Any<Number>, 'bought.1' ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     Any<Number>,
+-     "bought.1",
+-   ],
+- ]
++ []
+
+ ❯ tests/vessel-answer/pour.test.ts:154:29
+    152|   if (grip === "continuous") {
+    153|     expect(release).toBe(-1);
+    154|     expect(taken, report()).toEqual([[expect.any(Number), uid]]);
+       |                             ^
+    155|     expect(dodge).toBe(-1);
+    156|     expect(w.shop.kept).toMatchObject([{ id: uid, away: true }]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  22:51:42
+   Duration  41.29s (transform 3.19s, setup 0ms, import 4.00s, tests 37.12s, environment 0ms)
+

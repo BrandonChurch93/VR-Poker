@@ -1,0 +1,48 @@
+Sun Dec 20 22:52:46 UTC 2026
+02c4f13a514960058089a25beaec80b9059605d0
+a3d68427060f5452d4db2e66e5256cda027d4898
+Clean; 150s estimate, 300s cap: npm test -- --maxWorkers=1 tests/paid-glass-b14881/pour.test.ts
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 13172101120 12955701248  51% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/paid-glass-b14881/pour.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/glass
+
+stdout | tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'glass' / 'stock'
+{"item":"glass","grip":"stock","id":"glass.You","paid":["glass"],"tick":3275,"hit":2468,"release":-1,"retake":-1,"dodge":2674,"taken":[],"spills":[2468,2469,2470,2471,2472,2473],"flow":[2468,2469,2470,2471,2472,2473,2474,2475,2476,2477],"answer":{"tick":2674,"holds":"glass.You","heldBy":"left","where":"hand","fill":0.29739090615155034,"running":false},"holds":"glass.You","where":"hand","temper":3,"pending":{"actor":"You","what":"turn"}}
+
+stdout | tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'glass' / 'continuous'
+{"item":"glass","grip":"continuous","id":"bought.1","paid":["glass"],"tick":3281,"hit":2474,"release":-1,"retake":-1,"dodge":-1,"taken":[[2680,"bought.1"]],"spills":[2474,2475,2476,2477,2478,2479],"flow":[2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484],"answer":{"tick":2680,"holds":"bought.1","heldBy":"left","where":"hand","fill":0.2708333333333333,"running":false},"holds":null,"where":"away","temper":3,"pending":{"actor":"You","what":"turn"}}
+
+stdout | tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'glass' / 'release'
+{"item":"glass","grip":"release","id":"bought.1","paid":["glass"],"tick":3281,"hit":2474,"release":2541,"retake":-1,"dodge":2680,"taken":[],"spills":[2474,2475,2476,2477,2478,2479],"flow":[2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484],"answer":{"tick":2680,"holds":null,"heldBy":null,"where":"table","fill":0.2708333333333333,"running":false},"holds":null,"where":"table","temper":3,"pending":{"actor":"You","what":"turn"}}
+
+stdout | tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'glass' / 'retake'
+{"item":"glass","grip":"retake","id":"bought.1","paid":["glass"],"tick":3281,"hit":2474,"release":2541,"retake":2555,"dodge":2680,"taken":[],"spills":[2474,2475,2476,2477,2478,2479],"flow":[2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484],"answer":{"tick":2680,"holds":"bought.1","heldBy":"left","where":"hand","fill":0.2708333333333333,"running":false},"holds":"bought.1","where":"hand","temper":3,"pending":{"actor":"You","what":"turn"}}
+
+stdout | tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'whiskey_bottle' / 'continuous'
+{"item":"whiskey_bottle","grip":"continuous","id":"bought.1","paid":["whiskey_bottle"],"tick":3255,"hit":2448,"release":-1,"retake":-1,"dodge":-1,"taken":[[2654,"bought.1"]],"spills":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458],"flow":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458,2459,2460,2461,2462,2463,2464,2465,2466,2467,2468,2469],"answer":{"tick":2654,"holds":"bought.1","heldBy":"left","where":"hand","fill":0.9710578935226225,"running":false},"holds":null,"where":"away","temper":3,"pending":{"actor":"You","what":"turn"}}
+
+stdout | tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'whiskey_bottle' / 'retake'
+{"item":"whiskey_bottle","grip":"retake","id":"bought.1","paid":["whiskey_bottle"],"tick":3255,"hit":2448,"release":2520,"retake":2534,"dodge":2654,"taken":[],"spills":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458],"flow":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458,2459,2460,2461,2462,2463,2464,2465,2466,2467,2468,2469],"answer":{"tick":2654,"holds":"bought.1","heldBy":"left","where":"hand","fill":0.9710578935226225,"running":false},"holds":"bought.1","where":"hand","temper":3,"pending":{"actor":"You","what":"turn"}}
+
+stdout | tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'beer' / 'retake'
+{"item":"beer","grip":"retake","id":"bought.1","paid":["beer"],"tick":3415,"hit":2608,"release":2680,"retake":2694,"dodge":2814,"taken":[],"spills":[2608,2609,2610,2611,2612,2613,2614,2615,2616,2617,2618],"flow":[2608,2609,2610,2611,2612,2613,2614,2615,2616,2617,2618,2619,2620,2621,2622,2623,2624,2625,2626,2627,2628],"answer":{"tick":2814,"holds":"bought.1","heldBy":"left","where":"hand","fill":0.9515652727007244,"running":false},"holds":"bought.1","where":"hand","temper":3,"pending":{"actor":"You","what":"turn"}}
+
+ ✓ |unit| tests/paid-glass-b14881/pour.test.ts (7 tests) 42559ms
+   ✓ Vince at the live turn: 'glass' / 'stock'  9795ms
+   ✓ Vince at the live turn: 'glass' / 'continuous'  6371ms
+   ✓ Vince at the live turn: 'glass' / 'release'  5808ms
+   ✓ Vince at the live turn: 'glass' / 'retake'  5760ms
+   ✓ Vince at the live turn: 'whiskey_bottle' / 'continuous'  4809ms
+   ✓ Vince at the live turn: 'whiskey_bottle' / 'retake'  5048ms
+   ✓ Vince at the live turn: 'beer' / 'retake'  4881ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  22:52:50
+   Duration  50.33s (transform 6.41s, setup 0ms, import 7.46s, tests 42.56s, environment 0ms)
+

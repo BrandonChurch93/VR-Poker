@@ -1,0 +1,41 @@
+Sun Dec 20 22:58:02 UTC 2026
+02c4f13a514960058089a25beaec80b9059605d0
+a3d68427060f5452d4db2e66e5256cda027d4898
+Clean; 55s estimate, 110s cap
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 13203111936 12924690432  51% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/shop.buying.test.ts tests/shop.temper.test.ts tests/shop.items.test.ts tests/shop.laststep.test.ts tests/shop.lateorder.test.ts tests/shop.vincekeeps.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/glass
+
+stdout | tests/shop.lateorder.test.ts > the joined engine: his last paid order at the night's end ends in one way, once (B1345, 2; B1379) > the last boombox held by the head to the night's end: every price asked once and before the end, on no tick two paid for and not handed over, 50 given back once, 3 handed over, the one pressed behind never paid for, the money whole on every tick
+MEASURED the last boombox held by the head to the night's end: 243 money_spent boombox 50; 1129 money_spent boombox 50; 2220 money_spent boombox 50; 2981 money_spent boombox 50; 2981 out_of_money; 2981 keys_offered; 4181 keys_kept; 4650 night_ended kept_keys playerDollars 50 givenBack 50; bought.4: queued > taking_payment > waiting; the queue on the tick before the end: ["bought.4 waiting paid"]; the end on 4181; given back [{"uid":"bought.4","item":"boombox","stacks":5,"dollars":50,"tick":4181,"phase":"waiting"}]; in the room bought.1 bought.2 bought.3
+
+stdout | tests/shop.lateorder.test.ts > the joined engine: his last paid order at the night's end ends in one way, once (B1345, 2; B1379) > the last boombox in the reach at the night's end: every price asked once and before the end, on no tick two paid for and not handed over, 50 given back once, 3 handed over, the one pressed behind never paid for, the money whole on every tick
+MEASURED the last boombox in the reach at the night's end: 243 money_spent boombox 50; 1129 money_spent boombox 50; 2220 money_spent boombox 50; 2981 money_spent boombox 50; 2981 out_of_money; 2981 keys_offered; 4181 keys_kept; 4650 night_ended kept_keys playerDollars 50 givenBack 50; bought.4: queued > taking_payment > waiting > reaching_under; the queue on the tick before the end: ["bought.4 reaching_under paid"]; the end on 4181; given back [{"uid":"bought.4","item":"boombox","stacks":5,"dollars":50,"tick":4181,"phase":"reaching_under"}]; in the room bought.1 bought.3
+
+stdout | tests/shop.lateorder.test.ts > the joined engine: his last paid order at the night's end ends in one way, once (B1345, 2; B1379) > the last boombox handed over before the night's end: every price asked once and before the end, on no tick two paid for and not handed over, 0 given back once, 4 handed over, the one pressed behind never paid for, the money whole on every tick
+MEASURED the last boombox handed over before the night's end: 243 money_spent boombox 50; 1129 money_spent boombox 50; 2220 money_spent boombox 50; 2981 money_spent boombox 50; 2981 out_of_money; 2981 keys_offered; 4181 keys_kept; 4650 night_ended kept_keys playerDollars 0 givenBack undefined; bought.4: queued > taking_payment > reaching_under > sliding; the queue on the tick before the end: []; the end on 4181; given back []; in the room bought.2 bought.3 bought.4
+
+ ✓ |unit| tests/shop.lateorder.test.ts (12 tests) 12464ms
+     ✓ the last boombox held by the head to the night's end: every price asked once and before the end, on no tick two paid for and not handed over, 50 given back once, 3 handed over, the one pressed behind never paid for, the money whole on every tick  6469ms
+     ✓ the last boombox in the reach at the night's end: every price asked once and before the end, on no tick two paid for and not handed over, 50 given back once, 3 handed over, the one pressed behind never paid for, the money whole on every tick  3539ms
+     ✓ the last boombox handed over before the night's end: every price asked once and before the end, on no tick two paid for and not handed over, 0 given back once, 4 handed over, the one pressed behind never paid for, the money whole on every tick  2310ms
+ ✓ |unit| tests/shop.items.test.ts (8 tests) 125ms
+stdout | tests/shop.vincekeeps.test.ts > Vince's step 3 with a thing in the player's hand, played by the hands in a real night (kit/13-SHOP.md, section 6) > three sprays at Vince raise temper.vince.3 on the third, and on that tick the can is named: world.shop.taken, gone and usedUp, for one tick
+MEASURE the take: tick 1955; away from tick 1956; hand_ended tick 5825; back tick 5825; at rest tick 5852 at (-0.151, 0.828, 0.044) on table
+
+ ✓ |unit| tests/shop.vincekeeps.test.ts (8 tests) 11704ms
+     ✓ played again from the start the same ticks are read (a clean replay), and a new night has nothing of it  11692ms
+ ✓ |unit| tests/shop.buying.test.ts (6 tests) 106ms
+ ✓ |unit| tests/shop.temper.test.ts (5 tests) 46ms
+ ✓ |unit| tests/shop.laststep.test.ts (16 tests) 18ms
+
+ Test Files  6 passed (6)
+      Tests  55 passed (55)
+   Start at  22:58:05
+   Duration  51.11s (transform 5.02s, setup 0ms, import 25.33s, tests 24.46s, environment 1ms)
+

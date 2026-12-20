@@ -1,0 +1,161 @@
+Sun Dec 20 22:58:02 UTC 2026
+02c4f13a514960058089a25beaec80b9059605d0
+a3d68427060f5452d4db2e66e5256cda027d4898
+Clean; 125s estimate, 250s cap
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 13203107840 12924694528  51% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/beer-source/ tests/whiskey-source/
+
+
+ RUN  v4.1.12 /home/user/workspace/glass
+
+stdout | tests/beer-source/pour.test.ts > Vince: 'case', spare 'none', release false → null
+{
+  source: 'case',
+  spare: 'none',
+  release: false,
+  bottle: 'beer_bottle.0',
+  hit: 2100,
+  response: 2306,
+  taken: [],
+  dodge: true
+}
+
+stdout | tests/beer-source/pour.test.ts > Vince: 'case', spare 'felt', release false → null
+{
+  source: 'case',
+  spare: 'felt',
+  release: false,
+  bottle: 'beer_bottle.1',
+  hit: 2100,
+  response: 2306,
+  taken: [],
+  dodge: true
+}
+
+stdout | tests/beer-source/pour.test.ts > Vince: 'case', spare 'right', release false → null
+{
+  source: 'case',
+  spare: 'right',
+  release: false,
+  bottle: 'beer_bottle.1',
+  hit: 2250,
+  response: 2456,
+  taken: [],
+  dodge: true
+}
+
+stdout | tests/beer-source/pour.test.ts > Vince: 'case', spare 'right', release true → null
+{
+  source: 'case',
+  spare: 'right',
+  release: true,
+  bottle: 'beer_bottle.1',
+  hit: 2250,
+  response: 2456,
+  taken: [],
+  dodge: true
+}
+
+stdout | tests/beer-source/pour.test.ts > Vince: 'bought.1', spare 'none', release false → 'bought.1'
+{
+  source: 'bought.1',
+  spare: 'none',
+  release: false,
+  bottle: 'bought.1',
+  hit: 1160,
+  response: 1374,
+  taken: [ 'bought.1' ],
+  dodge: false
+}
+
+stdout | tests/beer-source/pour.test.ts > Vince: 'bought.1', spare 'none', release true → null
+{
+  source: 'bought.1',
+  spare: 'none',
+  release: true,
+  bottle: 'bought.1',
+  hit: 1160,
+  response: 1374,
+  taken: [],
+  dodge: true
+}
+
+stdout | tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'felt', release false → 'bought.2'
+{
+  source: 'bought.2',
+  spare: 'felt',
+  release: false,
+  bottle: 'bought.2',
+  hit: 1754,
+  response: 2029,
+  taken: [ 'bought.2' ],
+  dodge: false
+}
+
+stdout | tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'right', release false → 'bought.2'
+{
+  source: 'bought.2',
+  spare: 'right',
+  release: false,
+  bottle: 'bought.2',
+  hit: 1904,
+  response: 2110,
+  taken: [ 'bought.2' ],
+  dodge: false
+}
+
+stdout | tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'right', release true → null
+{
+  source: 'bought.2',
+  spare: 'right',
+  release: true,
+  bottle: 'bought.2',
+  hit: 1904,
+  response: 2110,
+  taken: [],
+  dodge: true
+}
+
+stdout | tests/beer-source/pour.test.ts > Vince: 'press', spare 'felt', release false → 'bought.1'
+{
+  source: 'press',
+  spare: 'felt',
+  release: false,
+  bottle: 'press',
+  hit: 1060,
+  response: 1374,
+  taken: [ 'bought.1' ],
+  dodge: false
+}
+
+ ✓ |unit| tests/beer-source/pour.test.ts (10 tests) 47640ms
+   ✓ Vince: 'case', spare 'none', release false → null  8017ms
+   ✓ Vince: 'case', spare 'felt', release false → null  5601ms
+   ✓ Vince: 'case', spare 'right', release false → null  6019ms
+   ✓ Vince: 'case', spare 'right', release true → null  5867ms
+   ✓ Vince: 'bought.1', spare 'none', release false → 'bought.1'  3911ms
+   ✓ Vince: 'bought.1', spare 'none', release true → null  3221ms
+   ✓ Vince: 'bought.2', spare 'felt', release false → 'bought.2'  3641ms
+   ✓ Vince: 'bought.2', spare 'right', release false → 'bought.2'  4962ms
+   ✓ Vince: 'bought.2', spare 'right', release true → null  4834ms
+   ✓ Vince: 'press', spare 'felt', release false → 'bought.1'  1510ms
+ ✓ |unit| tests/whiskey-source/pour.test.ts (10 tests) 34921ms
+   ✓ Vince: 'whiskey_bottle', spare 'none', release false → null  4432ms
+   ✓ Vince: 'whiskey_bottle', spare 'felt', release false → null  3660ms
+   ✓ Vince: 'whiskey_bottle', spare 'right', release false → null  3875ms
+   ✓ Vince: 'whiskey_bottle', spare 'right', release true → null  3630ms
+   ✓ Vince: 'bought.1', spare 'none', release false → 'bought.1'  3201ms
+   ✓ Vince: 'bought.1', spare 'none', release true → null  2714ms
+   ✓ Vince: 'bought.2', spare 'felt', release false → 'bought.2'  3015ms
+   ✓ Vince: 'bought.2', spare 'right', release false → 'bought.2'  4610ms
+   ✓ Vince: 'bought.2', spare 'right', release true → null  4124ms
+   ✓ Vince: 'press', spare 'felt', release false → 'bought.1'  1612ms
+
+ Test Files  2 passed (2)
+      Tests  20 passed (20)
+   Start at  22:58:05
+   Duration  89.70s (transform 4.93s, setup 0ms, import 6.74s, tests 82.56s, environment 0ms)
+

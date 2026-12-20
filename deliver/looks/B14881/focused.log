@@ -1,0 +1,20 @@
+Sun Dec 20 22:52:46 UTC 2026
+02c4f13a514960058089a25beaec80b9059605d0
+a3d68427060f5452d4db2e66e5256cda027d4898
+Clean; 60s estimate, 120s cap: npm test -- --maxWorkers=1 tests/paid-glass-b14881/source.test.ts
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 13172105216 12955697152  51% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/paid-glass-b14881/source.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/glass
+
+ ✓ |unit| tests/paid-glass-b14881/source.test.ts (13 tests) 48ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  22:52:50
+   Duration  5.32s (transform 4.01s, setup 0ms, import 4.88s, tests 48ms, environment 0ms)
+

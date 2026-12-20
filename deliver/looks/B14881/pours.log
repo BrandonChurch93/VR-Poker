@@ -1,0 +1,191 @@
+Sun Dec 20 22:58:02 UTC 2026
+02c4f13a514960058089a25beaec80b9059605d0
+a3d68427060f5452d4db2e66e5256cda027d4898
+Clean; 140s estimate, 280s cap
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 13203116032 12924686336  51% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/pour-hearing/ tests/pour-episodes/ tests/deferred-grip/ tests/replacement-orders/
+
+
+ RUN  v4.1.12 /home/user/workspace/glass
+
+stdout | tests/replacement-orders/again.test.ts > replaces lost dice with one new paid order
+dice bought.1 [ 'order_1' ] {
+  paid: 32,
+  taken: [ { tick: 157, spent: 31, item: 'dice', stacks: 1 } ],
+  reach: 547,
+  slide: 748,
+  tick: 827
+}
+dice after toss [
+  [
+    'floor',
+    undefined,
+    [ 2.09244054025281, 0.008, 1.4258508551176676 ]
+  ],
+  [
+    'floor',
+    undefined,
+    [ 2.1659212904205725, 0.008, 1.3838442317822852 ]
+  ]
+]
+dice bought.2 [ 'order_1', 'order_2' ] {
+  paid: 1433,
+  taken: [ { tick: 1557, spent: 1432, item: 'dice', stacks: 1 } ],
+  reach: 1736,
+  slide: 1885,
+  tick: 1964
+}
+
+stdout | tests/replacement-orders/again.test.ts > replaces lost whiskey_bottle with one new paid order
+whiskey_bottle bought.1 [ 'order_1' ] {
+  paid: 32,
+  taken: [ { tick: 157, spent: 31, item: 'whiskey_bottle', stacks: 2 } ],
+  reach: 547,
+  slide: 748,
+  tick: 827
+}
+whiskey_bottle after toss [
+  [ 'shards', true, [ 2.1587549689988936, 0.046, 1.4698559838563332 ] ]
+]
+whiskey_bottle bought.2 [ 'order_1', 'order_2' ] {
+  paid: 1479,
+  taken: [ { tick: 1601, spent: 1478, item: 'whiskey_bottle', stacks: 2 } ],
+  reach: 1780,
+  slide: 1929,
+  tick: 2008
+}
+
+stdout | tests/replacement-orders/again.test.ts > replaces lost glass with one new paid order
+glass bought.1 [ 'order_1' ] {
+  paid: 32,
+  taken: [ { tick: 157, spent: 31, item: 'glass', stacks: 1 } ],
+  reach: 547,
+  slide: 748,
+  tick: 827
+}
+glass after toss [ [ 'shards', true, [ 2.281991473028084, 0.0425, 0.5445449 ] ] ]
+glass bought.2 [ 'order_1', 'order_2' ] {
+  paid: 1661,
+  taken: [ { tick: 1785, spent: 1660, item: 'glass', stacks: 1 } ],
+  reach: 1964,
+  slide: 2113,
+  tick: 2192
+}
+
+stdout | tests/replacement-orders/again.test.ts > replaces lost beer with one new paid order
+beer bought.1 [ 'order_1' ] {
+  paid: 32,
+  taken: [ { tick: 157, spent: 31, item: 'beer', stacks: 1 } ],
+  reach: 547,
+  slide: 748,
+  tick: 827
+}
+beer after toss [ [ 'shards', true, [ 2.005685242956639, 0.03, 1.3930175626076062 ] ] ]
+beer bought.2 [ 'order_1', 'order_2' ] {
+  paid: 1473,
+  taken: [ { tick: 1597, spent: 1472, item: 'beer', stacks: 1 } ],
+  reach: 1776,
+  slide: 1925,
+  tick: 2004
+}
+
+stdout | tests/replacement-orders/again.test.ts > replaces lost lighter with one new paid order
+lighter bought.1 [ 'order_1' ] {
+  paid: 32,
+  taken: [ { tick: 157, spent: 31, item: 'lighter', stacks: 1 } ],
+  reach: 547,
+  slide: 748,
+  tick: 827
+}
+lighter after toss [
+  [
+    'floor',
+    undefined,
+    [ 1.8019339937740957, 0.0347, 1.2945676826432637 ]
+  ]
+]
+lighter bought.2 [ 'order_1', 'order_2' ] {
+  paid: 1433,
+  taken: [ { tick: 1557, spent: 1432, item: 'lighter', stacks: 1 } ],
+  reach: 1736,
+  slide: 1885,
+  tick: 1964
+}
+
+stdout | tests/replacement-orders/again.test.ts > replaces lost peanuts with one new paid order
+peanuts bought.1 [ 'order_1' ] {
+  paid: 32,
+  taken: [ { tick: 157, spent: 31, item: 'peanuts', stacks: 1 } ],
+  reach: 547,
+  slide: 748,
+  tick: 827
+}
+peanuts after toss [
+  [
+    'floor',
+    undefined,
+    [ 1.734883388447327, 0.025, 1.2625955695600164 ]
+  ]
+]
+peanuts bought.2 [ 'order_1', 'order_2' ] {
+  paid: 1433,
+  taken: [ { tick: 1557, spent: 1432, item: 'peanuts', stacks: 1 } ],
+  reach: 1736,
+  slide: 1885,
+  tick: 1964
+}
+
+ ✓ |unit| tests/replacement-orders/again.test.ts (7 tests) 19679ms
+   ✓ rejects cards, money, keys and noncatalog names without a request, order or debit  1678ms
+   ✓ replaces lost dice with one new paid order  4253ms
+   ✓ replaces lost whiskey_bottle with one new paid order  3077ms
+   ✓ replaces lost glass with one new paid order  3108ms
+   ✓ replaces lost beer with one new paid order  2642ms
+   ✓ replaces lost lighter with one new paid order  2764ms
+   ✓ replaces lost peanuts with one new paid order  2154ms
+stdout | tests/deferred-grip/vince.test.ts > Vince's deferred answer: continuous
+deferred {"mode":"continuous","uid":"bought.1","tick":3222,"held":null,"released":-1,"retaken":-1,"speaking":2570,"lastWord":2620,"taken":[[2621,"bought.1"]],"away":2622,"dodge":-1,"h2":[2753],"hits":[2450],"replies":[[2669,{"event":"use.extinguisher.blast.vince","tick":2450}]],"seen":["fist.Vince","extinguisher.pull_pin","extinguisher.squeeze","extinguisher.release"],"pending":{"actor":"You","what":"turn"}}
+
+stdout | tests/deferred-grip/vince.test.ts > Vince's deferred answer: release
+deferred {"mode":"release","uid":"bought.1","tick":3222,"held":null,"released":2571,"retaken":-1,"speaking":2570,"lastWord":2620,"taken":[],"away":-1,"dodge":2621,"h2":[],"hits":[2450],"replies":[],"seen":["fist.Vince","extinguisher.pull_pin","extinguisher.squeeze","extinguisher.release"],"pending":{"actor":"You","what":"turn"}}
+
+stdout | tests/deferred-grip/vince.test.ts > Vince's deferred answer: retake
+pickup {"where":"table","at":[0.22,0.9299999999999999,0.13],"down":[0.19041524666906215,1.1619865614673963,0.21638068542765532],"pick":[0.19041524666906215,1.1619865614673963,0.21638068542765532],"wrist":[0.1904152,1.1619866,0.2163807]}
+deferred {"mode":"retake","uid":"bought.1","tick":3222,"held":"bought.1","released":2571,"retaken":2584,"speaking":2570,"lastWord":2620,"taken":[],"away":-1,"dodge":2621,"h2":[],"hits":[2450],"replies":[],"seen":["fist.Vince","extinguisher.pull_pin","extinguisher.squeeze","extinguisher.release"],"pending":{"actor":"You","what":"turn"}}
+
+ ✓ |unit| tests/deferred-grip/vince.test.ts (3 tests) 20538ms
+   ✓ Vince's deferred answer: continuous  8846ms
+   ✓ Vince's deferred answer: release  5858ms
+   ✓ Vince's deferred answer: retake  5777ms
+stdout | tests/pour-hearing/spacing.test.ts > Vince, one grip: 'one tick short'
+POUR {"name":"one tick short","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1249,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1249,"end":1260}],"dry":77,"events":[1160],"sounds":[[1160,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640}]}
+
+stdout | tests/pour-hearing/spacing.test.ts > Vince, one grip: 'exactly at spacing'
+POUR {"name":"exactly at spacing","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1250,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1250,"end":1261}],"dry":78,"events":[1160,1250],"sounds":[[1160,"Vince"],[1250,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640},{"tick":1250,"temper":2,"wet":1730}]}
+
+ ✓ |unit| tests/pour-hearing/spacing.test.ts (2 tests) 4652ms
+   ✓ Vince, one grip: 'one tick short'  2867ms
+   ✓ Vince, one grip: 'exactly at spacing'  1739ms
+stdout | tests/pour-episodes/pour.test.ts > Vince, one grip: 'sustained'
+POUR {"name":"sustained","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"}],"flows":[{"start":1160,"end":1269}],"dry":0,"events":[1160],"sounds":[[1160,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640}]}
+
+stdout | tests/pour-episodes/pour.test.ts > Vince, one grip: 'below spacing'
+POUR {"name":"below spacing","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1214,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1214,"end":1225}],"dry":42,"events":[1160],"sounds":[[1160,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640}]}
+
+stdout | tests/pour-episodes/pour.test.ts > Vince, one grip: 'separate'
+POUR {"name":"separate","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1292,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1292,"end":1303}],"dry":120,"events":[1160,1292],"sounds":[[1160,"Vince"],[1292,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640},{"tick":1292,"temper":2,"wet":1772}]}
+
+ ✓ |unit| tests/pour-episodes/pour.test.ts (3 tests) 6415ms
+   ✓ Vince, one grip: 'sustained'  2802ms
+   ✓ Vince, one grip: 'below spacing'  1932ms
+   ✓ Vince, one grip: 'separate'  1639ms
+ ✓ |unit| tests/pour-hearing/flow.test.ts (3 tests) 12ms
+
+ Test Files  5 passed (5)
+      Tests  18 passed (18)
+   Start at  22:58:05
+   Duration  60.92s (transform 4.83s, setup 0ms, import 8.72s, tests 51.30s, environment 0ms)
+

@@ -1,0 +1,534 @@
+Sun Dec 20 22:52:58 UTC 2026
+02c4f13a514960058089a25beaec80b9059605d0
+a3d68427060f5452d4db2e66e5256cda027d4898
+Clean; 150s estimate, 300s cap
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 13195280384 12932521984  51% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/beer-source/ tests/whiskey-source/ tests/pour-hearing/ tests/pour-episodes/ tests/deferred-grip/ tests/replacement-orders/ tests/shop.buying.test.ts tests/shop.temper.test.ts tests/shop.by-hands.test.ts tests/shop.items.test.ts tests/shop.laststep.test.ts tests/shop.lateorder.test.ts tests/shop.vincekeeps.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/glass
+
+stdout | tests/shop.by-hands.test.ts > each of the eighteen things, bought, taken in the hand and thrown at Vince by the hands' own take and toss: the shop hears it (kit/13-SHOP.md, sections 5 and 6) > lighter: the shop raises hands.throw.vince once
+MEASURED lighter (bought.1): held 111 ticks in pinch
+ROUTE lighter thrown at Vince: Buy pressed on tick 31, it lay still on 828, the take asked on 948, hands.throw.vince on tick 1105
+
+stdout | tests/shop.by-hands.test.ts > each of the eighteen things, bought, taken in the hand and thrown at Vince by the hands' own take and toss: the shop hears it (kit/13-SHOP.md, sections 5 and 6) > whiskey_bottle: the shop raises hands.throw.vince once
+MEASURED whiskey_bottle (bought.1): held 115 ticks in fist
+ROUTE whiskey_bottle thrown at Vince: Buy pressed on tick 31, it lay still on 828, the take asked on 948, hands.throw.vince on tick 1133
+
+stdout | tests/shop.by-hands.test.ts > each of the eighteen things, bought, taken in the hand and thrown at Vince by the hands' own take and toss: the shop hears it (kit/13-SHOP.md, sections 5 and 6) > beer: the shop raises hands.throw.vince once
+MEASURED beer (bought.1): held 112 ticks in fist
+ROUTE beer thrown at Vince: Buy pressed on tick 31, it lay still on 828, the take asked on 948, hands.throw.vince on tick 1130
+
+stdout | tests/shop.by-hands.test.ts > each of the eighteen things, bought, taken in the hand and thrown at Vince by the hands' own take and toss: the shop hears it (kit/13-SHOP.md, sections 5 and 6) > dice: the shop raises hands.throw.vince once
+MEASURED dice (bought.1): held 109 ticks in pinch
+ROUTE dice thrown at Vince: Buy pressed on tick 31, it lay still on 828, the take asked on 948, hands.throw.vince on tick 1103
+
+stdout | tests/shop.by-hands.test.ts > each of the eighteen things, bought, taken in the hand and thrown at Vince by the hands' own take and toss: the shop hears it (kit/13-SHOP.md, sections 5 and 6) > peanuts: the shop raises hands.throw.vince once
+MEASURED peanuts (bought.1): held 110 ticks in pinch
+ROUTE peanuts thrown at Vince: Buy pressed on tick 31, it lay still on 828, the take asked on 948, hands.throw.vince on tick 1103
+
+stdout | tests/shop.by-hands.test.ts > each of the eighteen things, bought, taken in the hand and thrown at Vince by the hands' own take and toss: the shop hears it (kit/13-SHOP.md, sections 5 and 6) > darts: the shop raises use.darts.hit.vince once
+MEASURED darts (bought.1): held 110 ticks in pinch
+ROUTE darts thrown at Vince: Buy pressed on tick 31, it lay still on 828, the take asked on 948, use.darts.hit.vince on tick 1105
+
+stdout | tests/shop.by-hands.test.ts > each of the eighteen things, bought, taken in the hand and thrown at Vince by the hands' own take and toss: the shop hears it (kit/13-SHOP.md, sections 5 and 6) > quarters: the shop raises hands.throw.vince once
+MEASURED quarters (bought.1): held 110 ticks in pinch
+ROUTE quarters thrown at Vince: Buy pressed on tick 31, it lay still on 828, the take asked on 948, hands.throw.vince on tick 1105
+
+stdout | tests/shop.by-hands.test.ts > each of the eighteen things, bought, taken in the hand and thrown at Vince by the hands' own take and toss: the shop hears it (kit/13-SHOP.md, sections 5 and 6) > hairspray: the shop raises hands.throw.vince once
+MEASURED hairspray (bought.1): held 111 ticks in fist
+ROUTE hairspray thrown at Vince: Buy pressed on tick 31, it lay still on 828, the take asked on 948, hands.throw.vince on tick 1130
+
+stdout | tests/shop.by-hands.test.ts > each of the eighteen things, bought, taken in the hand and thrown at Vince by the hands' own take and toss: the shop hears it (kit/13-SHOP.md, sections 5 and 6) > flare: the shop raises hands.throw.vince once
+MEASURED flare (bought.1): held 112 ticks in pinch
+ROUTE flare thrown at Vince: Buy pressed on tick 31, it lay still on 828, the take asked on 948, hands.throw.vince on tick 1106
+
+stdout | tests/shop.by-hands.test.ts > each of the eighteen things, bought, taken in the hand and thrown at Vince by the hands' own take and toss: the shop hears it (kit/13-SHOP.md, sections 5 and 6) > firecrackers: the shop raises hands.throw.vince once
+MEASURED firecrackers (bought.1): held 110 ticks in fist
+ROUTE firecrackers thrown at Vince: Buy pressed on tick 31, it lay still on 828, the take asked on 948, hands.throw.vince on tick 1120
+
+stdout | tests/shop.by-hands.test.ts > each of the eighteen things, bought, taken in the hand and thrown at Vince by the hands' own take and toss: the shop hears it (kit/13-SHOP.md, sections 5 and 6) > bottle_rocket: the shop raises hands.throw.vince once
+MEASURED bottle_rocket (bought.1): held 107 ticks in pinch
+ROUTE bottle_rocket thrown at Vince: Buy pressed on tick 31, it lay still on 828, the take asked on 948, hands.throw.vince on tick 1098
+
+stdout | tests/shop.by-hands.test.ts > each of the eighteen things, bought, taken in the hand and thrown at Vince by the hands' own take and toss: the shop hears it (kit/13-SHOP.md, sections 5 and 6) > clippers: the shop raises hands.throw.vince once
+MEASURED clippers (bought.1): held 110 ticks in fist
+ROUTE clippers thrown at Vince: Buy pressed on tick 31, it lay still on 828, the take asked on 948, hands.throw.vince on tick 1120
+
+stdout | tests/shop.by-hands.test.ts > each of the eighteen things, bought, taken in the hand and thrown at Vince by the hands' own take and toss: the shop hears it (kit/13-SHOP.md, sections 5 and 6) > tonic: the shop raises hands.throw.vince once
+MEASURED tonic (bought.1): held 110 ticks in fist
+ROUTE tonic thrown at Vince: Buy pressed on tick 31, it lay still on 828, the take asked on 948, hands.throw.vince on tick 1128
+
+stdout | tests/shop.by-hands.test.ts > each of the eighteen things, bought, taken in the hand and thrown at Vince by the hands' own take and toss: the shop hears it (kit/13-SHOP.md, sections 5 and 6) > ball: the shop raises use.ball.catch.vince
+MEASURED ball (bought.1): held 110 ticks in fist
+ROUTE ball thrown at Vince: Buy pressed on tick 31, it lay still on 828, the take asked on 948, use.ball.catch.vince on tick 1124
+
+stdout | tests/shop.by-hands.test.ts > each of the eighteen things, bought, taken in the hand and thrown at Vince by the hands' own take and toss: the shop hears it (kit/13-SHOP.md, sections 5 and 6) > camera: the shop raises hands.throw.vince
+MEASURED camera (bought.1): held 109 ticks in fist
+ROUTE camera thrown at Vince: Buy pressed on tick 31, it lay still on 828, the take asked on 948, hands.throw.vince on tick 1123
+
+stdout | tests/shop.by-hands.test.ts > each of the eighteen things, bought, taken in the hand and thrown at Vince by the hands' own take and toss: the shop hears it (kit/13-SHOP.md, sections 5 and 6) > boombox: the shop raises hands.throw.vince
+MEASURED boombox (bought.1): held 140 ticks in fist
+ROUTE boombox thrown at Vince: Buy pressed on tick 31, it lay still on 828, the take asked on 948, hands.throw.vince on tick 1161
+
+stdout | tests/shop.by-hands.test.ts > each of the eighteen things, bought, taken in the hand and thrown at Vince by the hands' own take and toss: the shop hears it (kit/13-SHOP.md, sections 5 and 6) > extinguisher: the shop raises hands.throw.vince
+MEASURED extinguisher (bought.1): held 129 ticks in fist
+ROUTE extinguisher thrown at Vince: Buy pressed on tick 31, it lay still on 828, the take asked on 948, hands.throw.vince on tick 1179
+
+stdout | tests/shop.by-hands.test.ts > each of the eighteen things, bought, taken in the hand and thrown at Vince by the hands' own take and toss: the shop hears it (kit/13-SHOP.md, sections 5 and 6) > glass: let go toward Vince it comes to rest on the table, hits no man, and the shop raises nothing on a man (B3359)
+MEASURED glass (bought.1): held 107 ticks in fist
+MEASURED the bought glass, taken and tossed at Vince by the hands' own take and toss: the hand held it 107 ticks; it ended at rest where "table"; the table's rows for it: none; the shop heard: nothing
+
+stdout | tests/shop.by-hands.test.ts > the room's own things and a man's own thing, by the hands' own take and toss (kit/13-SHOP.md, section 6) > the player's own glass let go toward Vince comes to rest on the table, hits no man, and the shop raises nothing on a man (B3359)
+MEASURED the player's own glass (glass.You), taken and tossed at Vince by the hands' own take and toss: the hand held it 108 ticks; it ended at rest where "table"; the table's rows for it: none; the shop heard: nothing
+
+stdout | tests/shop.by-hands.test.ts > the clippers' zone (the lead's B2818, 2) > the clippers run under Donnie's nose as drawn cut his mustache: the zone is read from where the hand runs them on his head as drawn (world.men.Donnie.headDrawn, B3339)
+MEASURED the clippers led to (0.709, 1.224, -0.018) as his head stood before the lead and kept on that place of his head as drawn (it went 334 mm in the room in the row's 300 ticks), 0.03 m before his upper lip, under his nose: (0.0006, -0.0701, 0.0681) of his head's own file; the shop heard: use.clippers.mustache.donnie on tick 56, the clippers at (-0.007, -0.073, 0.092) of his head's own file, 52 mm outside the box of his mustache as drawn (133 mm from the stand-in mouth)
+
+stdout | tests/shop.by-hands.test.ts > the clippers' zone (the lead's B2818, 2) > clippers already running, brought under Donnie's nose as drawn, cut his mustache when they come to it (world.men.Donnie.headDrawn, B3339)
+MEASURED switched on over the lap, the shop heard: nothing; then the clippers led in 60 ticks to (0.749, 1.207, 0.106) as his head stood before the lead and kept on that place of his head as drawn (it went 286 mm in the room in the row's ticks), under his nose as drawn; the shop heard: use.clippers.mustache.donnie on the lead's tick 56, the clippers 59 mm outside the box of his mustache as drawn
+
+stdout | tests/shop.by-hands.test.ts > the clippers' zone (the lead's B2818, 2) > running clippers shaken across the top edge of Donnie's mustache six times in 30 ticks cut his mustache once; over the edge is the skin of his face: his mullet is not cut (B11140; the old arc, kept as a transition)
+MEASURED switched on over the lap, the shop heard: nothing; then led in 60 ticks to 30 mm under the edge (the top of his mustache's box and 0.06 m), shaken to 30 mm over it and back three times, 5 ticks each way, and led back; the clippers went from y -69 to 33 mm of his head's own file (the edge at -1); by the row's own measure they crossed the edge on the lead's ticks 63, 68, 73, 78, 83, 88, 95; the shop said: use.clippers.mustache.donnie on tick 56, use.clippers.skin.donnie on tick 60; the sounds it asked for: clip.cut from Donnie on tick 55, clip.cut from clippers on tick 59; BUZZES from Donnie: 0; in the sound's log (world.sound.events) since before the switch-on: clip.buzz play on tick -65, loop true, key clip.buzz, from clippers
+MEASURED the heights of the clippers at each crossing, the edge at -1 mm: tick 63: y -5 to 9 mm, across the edge; tick 68: y 9 to -4 mm, across the edge; tick 73: y -4 to 9 mm, across the edge; tick 78: y 9 to -7 mm, across the edge; tick 83: y -7 to 8 mm, across the edge; tick 88: y 8 to -4 mm, across the edge; tick 95: y -62 to -69 mm, not across the edge (out of the mustache's box by another face)
+
+stdout | tests/shop.by-hands.test.ts > the clippers' zone (the lead's B2818, 2) > the same shake asks for clip.buzz ONCE: one play row in the sound's log, with loop, under the key clip.buzz, written at the switch-on; no crossing asks again and nothing stops it while they run (B3517 (5))
+MEASURED switched on over the lap, the shop heard: nothing; then led in 60 ticks to 30 mm under the edge (the top of his mustache's box and 0.06 m), shaken to 30 mm over it and back three times, 5 ticks each way, and led back; the clippers went from y -69 to 33 mm of his head's own file (the edge at -1); by the row's own measure they crossed the edge on the lead's ticks 63, 68, 73, 78, 83, 88, 95; the shop said: use.clippers.mustache.donnie on tick 56, use.clippers.skin.donnie on tick 60; the sounds it asked for: clip.cut from Donnie on tick 55, clip.cut from clippers on tick 59; BUZZES from Donnie: 0; in the sound's log (world.sound.events) since before the switch-on: clip.buzz play on tick -65, loop true, key clip.buzz, from clippers
+MEASURED the heights of the clippers at each crossing, the edge at -1 mm: tick 63: y -5 to 9 mm, across the edge; tick 68: y 9 to -4 mm, across the edge; tick 73: y -4 to 9 mm, across the edge; tick 78: y 9 to -7 mm, across the edge; tick 83: y -7 to 8 mm, across the edge; tick 88: y 8 to -4 mm, across the edge; tick 95: y -62 to -69 mm, not across the edge (out of the mustache's box by another face)
+
+stdout | tests/shop.by-hands.test.ts > the clippers' zone (the lead's B2818, 2) > running clippers switched off: the index finger closes on them once more: a stop row is written under the key clip.buzz and no clip.buzz play row is left open (B3517 (5))
+MEASURED (off) in the sound's log since before the switch-on: clip.buzz play on tick 35, loop true, key clip.buzz; clip.buzz stop on tick 135, loop false, key clip.buzz; play rows left open at the end: 0; after the end was asked the left hand held the clippers on 300 of 300 ticks
+
+stdout | tests/shop.by-hands.test.ts > the clippers' zone (the lead's B2818, 2) > running clippers dropped: the hand puts them down on the table where they were served: a stop row is written under the key clip.buzz and no clip.buzz play row is left open (B3517 (5))
+MEASURED (put) in the sound's log since before the switch-on: clip.buzz play on tick 35, loop true, key clip.buzz; clip.buzz stop on tick 130, loop false, key clip.buzz; play rows left open at the end: 0; after the end was asked the left hand held the clippers on 30 of 300 ticks
+
+stdout | tests/shop.by-hands.test.ts > the clippers' zone (the lead's B2818, 2) > running clippers cleared: the night begins anew (the engine's onNewNight): a stop row is written under the key clip.buzz and no clip.buzz play row is left open (B3517 (5))
+MEASURED (night) in the sound's log since before the switch-on: clip.buzz play on tick 35, loop true, key clip.buzz; clip.buzz stop on tick 100, loop false, key clip.buzz; play rows left open at the end: 0; after the end was asked the left hand held the clippers on 300 of 300 ticks
+
+stdout | tests/shop.by-hands.test.ts > the clippers' zone (the lead's B2818, 2) > running clippers cleared: the shop's loose clippers are gone (buying.looseItems holds none): a stop row is written under the key clip.buzz and no clip.buzz play row is left open (B3517 (5))
+MEASURED (gone) in the sound's log since before the switch-on: clip.buzz play on tick 35, loop true, key clip.buzz; clip.buzz stop on tick 100, loop false, key clip.buzz; play rows left open at the end: 0; after the end was asked the left hand held the clippers on 300 of 300 ticks
+
+stdout | tests/shop.by-hands.test.ts > the clippers' zone (the lead's B2818, 2) > running clippers brought to Donnie's crown as drawn cut nothing until the blade (CLIPPERS_BLADE_M) reaches the skin of his head as drawn, and then cut it once: use.clippers.mullet.donnie
+MEASURED switched on over the lap, the shop heard: nothing; then led in 120 ticks by way of 0.3 m over the top of his head as drawn to (0.861, 1.462, -0.000), 0 m past the top of Donnie's head as drawn, and back; the clippers came at nearest 17 mm from the skin of his head as drawn (under 0: inside it); the shop heard: use.clippers.mullet.donnie on the lead's tick 99, the clippers 57 mm from the skin of his head as drawn and 341 mm from his eyes of the layout, at (-66, 236, -18) mm of his head's own axes
+
+stdout | tests/shop.by-hands.test.ts > the clippers' zone (the lead's B2818, 2) > running clippers brought to Vince's crown as drawn cut nothing until the blade (CLIPPERS_BLADE_M) reaches the skin of his head as drawn, and then cut it once: use.clippers.hair.vince
+MEASURED switched on over the lap, the shop heard: nothing; then led in 120 ticks by way of 0.3 m over the top of his head as drawn to (-0.838, 1.572, 0.078), 0 m past the top of Vince's head as drawn, and back; the clippers came at nearest 17 mm from the skin of his head as drawn (under 0: inside it); the shop heard: use.clippers.hair.vince on the lead's tick 109, the clippers 59 mm from the skin of his head as drawn and 375 mm from his eyes of the layout, at (31, 246, -8) mm of his head's own axes
+
+stdout | tests/shop.by-hands.test.ts > the clippers' zone (the lead's B2818, 2) > running clippers brought to Sal's crown as drawn cut nothing until the blade (CLIPPERS_BLADE_M) reaches the skin of his head as drawn, and then cut it once: use.clippers.bald.sal
+MEASURED switched on over the lap, the shop heard: nothing; then led in 120 ticks by way of 0.3 m over the top of his head as drawn to (-0.039, 1.523, -0.613), 0 m past the top of Sal's head as drawn, and back; the clippers came at nearest 17 mm from the skin of his head as drawn (under 0: inside it); the shop heard: use.clippers.bald.sal on the lead's tick 113, the clippers 60 mm from the skin of his head as drawn and 420 mm from his eyes of the layout, at (-61, 290, -21) mm of his head's own axes
+
+stdout | tests/shop.by-hands.test.ts > the clippers' zone (the lead's B2818, 2) > B11140: running clippers brought to Sal's grey behind his ear (a measured place, src/shop/hairmap.json) cut nothing until the blade reaches the skin of his head as drawn, and then cut the grey, first and once: use.clippers.sides.sal; run on to his scalp over it they are heard on his skin and cut nothing more
+MEASURED switched on over the lap, the shop heard: nothing; then led in 120 ticks to (0.067, 1.394, -0.745), 0 m past the top of Sal's head as drawn, and back; the clippers came at nearest 28 mm from the skin of his head as drawn (under 0: inside it); the shop heard: use.clippers.sides.sal on the lead's tick 103, the clippers 60 mm from the skin of his head as drawn and 300 mm from his eyes of the layout, at (171, 157, -89) mm of his head's own axes; use.clippers.skin.sal on the lead's tick 117, the clippers 47 mm from the skin of his head as drawn and 302 mm from his eyes of the layout, at (145, 170, -94) mm of his head's own axes
+
+stdout | tests/shop.by-hands.test.ts > the clippers' zone (the lead's B2818, 2) > B11140, the old arc: running clippers led straight from the lap to Vince's crown as drawn pass his face on the way: the shop hears ["use.clippers.skin.vince","use.clippers.hair.vince"], in that order, each once, and his skin cuts no hair
+MEASURED switched on over the lap, the shop heard: nothing; then led in 60 ticks to (-0.803, 1.515, 0.009), 0 m past the top of Vince's head as drawn, and back; the clippers came at nearest 18 mm from the skin of his head as drawn (under 0: inside it); the shop heard: use.clippers.skin.vince on the lead's tick 53, the clippers 58 mm from the skin of his head as drawn and 287 mm from his eyes of the layout, at (172, 70, 78) mm of his head's own axes; use.clippers.hair.vince on the lead's tick 56, the clippers 48 mm from the skin of his head as drawn and 298 mm from his eyes of the layout, at (156, 115, 40) mm of his head's own axes
+
+stdout | tests/shop.by-hands.test.ts > the clippers' zone (the lead's B2818, 2) > B11140, the old arc: running clippers led straight from the lap to Sal's crown as drawn pass his face on the way: the shop hears ["use.clippers.skin.sal","use.clippers.bald.sal"], in that order, each once, and his skin cuts no hair
+MEASURED switched on over the lap, the shop heard: nothing; then led in 60 ticks to (-0.003, 1.466, -0.681), 0 m past the top of Sal's head as drawn, and back; the clippers came at nearest 2 mm from the skin of his head as drawn (under 0: inside it); the shop heard: use.clippers.skin.sal on the lead's tick 43, the clippers 46 mm from the skin of his head as drawn and 397 mm from his eyes of the layout, at (-27, 51, 222) mm of his head's own axes; use.clippers.bald.sal on the lead's tick 56, the clippers 17 mm from the skin of his head as drawn and 396 mm from his eyes of the layout, at (47, 209, 107) mm of his head's own axes
+
+stdout | tests/shop.by-hands.test.ts > the clippers' zone (the lead's B2818, 2) > B11140: running clippers brought down on Sal's bald top and away again: use.clippers.bald.sal once, and no clip.cut row in the sound's log (bare scalp is no hair)
+MEASURED switched on over the lap, the shop heard: nothing; then led in 120 ticks by way of 0.3 m over the top of his head as drawn to (-0.039, 1.523, -0.613), 0 m past the top of Sal's head as drawn, and back; the clippers came at nearest 17 mm from the skin of his head as drawn (under 0: inside it); the shop heard: use.clippers.bald.sal on the lead's tick 113, the clippers 60 mm from the skin of his head as drawn and 420 mm from his eyes of the layout, at (-61, 290, -21) mm of his head's own axes
+MEASURED (Sal's bald top) led in 120 ticks to his crown, held there 60 ticks, led back in 120; the shop heard use.clippers.bald.sal on the lead's tick 113; in the sound's log: no clip.cut row
+
+stdout | tests/shop.by-hands.test.ts > the clippers' zone (the lead's B2818, 2) > running clippers brought to Donnie's crown as drawn and away again: clip.cut is one play row with loop and a key at the cut, and a stop row under that key when the clippers have left his hair (B3537 (3))
+MEASURED switched on over the lap, the shop heard: nothing; then led in 120 ticks by way of 0.3 m over the top of his head as drawn to (0.861, 1.462, -0.000), 0 m past the top of Donnie's head as drawn, and back; the clippers came at nearest 17 mm from the skin of his head as drawn (under 0: inside it); the shop heard: use.clippers.mullet.donnie on the lead's tick 99, the clippers 57 mm from the skin of his head as drawn and 341 mm from his eyes of the layout, at (-66, 236, -18) mm of his head's own axes
+MEASURED (Donnie) led in 120 ticks to his crown, held there 60 ticks, led back in 120; the shop heard use.clippers.mullet.donnie on the lead's tick 99; in the sound's log: clip.cut play on the lead's tick 99, loop true, key clip.cut; clip.cut stop on the lead's tick 202, loop false, key clip.cut
+
+stdout | tests/shop.by-hands.test.ts > the clippers' zone (the lead's B2818, 2) > running clippers brought to Vince's crown as drawn and away again: clip.cut is one play row with loop and a key at the cut, and a stop row under that key when the clippers have left his hair (B3537 (3))
+MEASURED switched on over the lap, the shop heard: nothing; then led in 120 ticks by way of 0.3 m over the top of his head as drawn to (-0.838, 1.572, 0.078), 0 m past the top of Vince's head as drawn, and back; the clippers came at nearest 17 mm from the skin of his head as drawn (under 0: inside it); the shop heard: use.clippers.hair.vince on the lead's tick 109, the clippers 59 mm from the skin of his head as drawn and 375 mm from his eyes of the layout, at (31, 246, -8) mm of his head's own axes
+MEASURED (Vince) led in 120 ticks to his crown, held there 60 ticks, led back in 120; the shop heard use.clippers.hair.vince on the lead's tick 109; in the sound's log: clip.cut play on the lead's tick 109, loop true, key clip.cut; clip.cut stop on the lead's tick 194, loop false, key clip.cut
+
+stdout | tests/shop.by-hands.test.ts > the clippers' zone (the lead's B2818, 2) > B11140: running clippers brought to Sal's grey behind his ear and away again: clip.cut is one play row with loop and a key at the cut of the grey, and a stop row under that key when the clippers have left his hair, on to his scalp or away; clip.buzz is not stopped
+MEASURED switched on over the lap, the shop heard: nothing; then led in 120 ticks to (0.067, 1.394, -0.745), 0 m past the top of Sal's head as drawn, and back; the clippers came at nearest 28 mm from the skin of his head as drawn (under 0: inside it); the shop heard: use.clippers.sides.sal on the lead's tick 103, the clippers 60 mm from the skin of his head as drawn and 300 mm from his eyes of the layout, at (171, 157, -89) mm of his head's own axes; use.clippers.skin.sal on the lead's tick 117, the clippers 47 mm from the skin of his head as drawn and 302 mm from his eyes of the layout, at (145, 170, -94) mm of his head's own axes
+MEASURED (Sal's grey) led in 120 ticks to his grey, held there 60 ticks, led back in 120; the shop heard use.clippers.sides.sal on the lead's tick 103, use.clippers.skin.sal on the lead's tick 117; in the sound's log: clip.cut play on the lead's tick 103, loop true, key clip.cut; clip.cut stop on the lead's tick 117, loop false, key clip.cut
+
+stdout | tests/shop.by-hands.test.ts > the clippers' zone (the lead's B2818, 2) > running clippers that cut, then switched off: the index finger closes on them once more: a stop row is written under the key of clip.cut and no clip.cut play row is left open (B3537 (3))
+MEASURED (off) 300 ticks after the end was asked, in the sound's log: clip.cut play on tick 100, loop true, key clip.cut; clip.cut stop on tick 165, loop false, key clip.cut
+
+stdout | tests/shop.by-hands.test.ts > the clippers' zone (the lead's B2818, 2) > running clippers that cut, then dropped: the hand puts them down on the table where they were served: a stop row is written under the key of clip.cut and no clip.cut play row is left open (B3537 (3))
+MEASURED (put) 300 ticks after the end was asked, in the sound's log: clip.cut play on tick 100, loop true, key clip.cut; clip.cut stop on tick 160, loop false, key clip.cut
+
+stdout | tests/shop.by-hands.test.ts > the clippers' zone (the lead's B2818, 2) > running clippers that cut, then cleared: the night begins anew (the engine's onNewNight): a stop row is written under the key of clip.cut and no clip.cut play row is left open (B3537 (3))
+MEASURED (night) 300 ticks after the end was asked, in the sound's log: clip.cut play on tick 100, loop true, key clip.cut; clip.cut stop on tick 130, loop false, key clip.cut
+
+stdout | tests/shop.by-hands.test.ts > the clippers' zone (the lead's B2818, 2) > running clippers that cut, then cleared: the shop's loose clippers are gone (buying.looseItems holds none): a stop row is written under the key of clip.cut and no clip.cut play row is left open (B3537 (3))
+MEASURED (gone) 300 ticks after the end was asked, in the sound's log: clip.cut play on tick 100, loop true, key clip.cut; clip.cut stop on tick 130, loop false, key clip.cut
+
+stdout | tests/shop.by-hands.test.ts > the clippers' zone (the lead's B2818, 2) > running clippers led straight from the lap to Donnie's crown as drawn pass his mustache: they cut his mustache as they pass and his mullet when they come to his hair, each once
+MEASURED switched on over the lap, the shop heard: nothing; then led in 60 ticks to (0.861, 1.462, -0.000), 0 m past the top of Donnie's head as drawn, and back; the clippers came at nearest 18 mm from the skin of his head as drawn (under 0: inside it); the shop heard: use.clippers.mustache.donnie on the lead's tick 41, the clippers 54 mm from the skin of his head as drawn and 181 mm from his eyes of the layout, at (25, -42, 191) mm of his head's own axes; use.clippers.skin.donnie on the lead's tick 45, the clippers 49 mm from the skin of his head as drawn and 195 mm from his eyes of the layout, at (5, -1, 191) mm of his head's own axes; use.clippers.mullet.donnie on the lead's tick 55, the clippers 18 mm from the skin of his head as drawn and 238 mm from his eyes of the layout, at (-82, 117, 98) mm of his head's own axes; use.clippers.skin.donnie on the lead's tick 136, the clippers 60 mm from the skin of his head as drawn and 160 mm from his eyes of the layout, at (32, -25, 198) mm of his head's own axes
+MEASURED led in 60 ticks to his crown, held there 60 ticks, led back in 60; the shop heard use.clippers.mustache.donnie on the lead's tick 41, use.clippers.skin.donnie on the lead's tick 45, use.clippers.mullet.donnie on the lead's tick 55, use.clippers.skin.donnie on the lead's tick 136; in the sound's log: clip.cut play on the lead's tick 41, loop true, key clip.cut; clip.cut stop on the lead's tick 45, loop false, key clip.cut; clip.cut play on the lead's tick 55, loop true, key clip.cut; clip.cut stop on the lead's tick 127, loop false, key clip.cut; first ticks off hair: 45, 127, 136
+
+stdout | tests/shop.by-hands.test.ts > the clippers' zone (the lead's B2818, 2) > running clippers brought behind Donnie's neck, 45 mm behind the back of his mullet as his head's file has it, cut his mullet once, when the blade reaches it
+MEASURED switched on over the lap, the shop heard: nothing; then led in 120 ticks by way of (1.477, 1.208, -0.097) to (1.016, 1.194, -0.144), 45 mm behind the back of the box of his mullet, and back; the blade reached his mullet (the clippers within 0.06 m of its box) first on the lead's tick 118; while they stayed the clippers stood at (-0.000, -0.101, -0.297) of his head's own file (asked: (0.000, -0.1013, -0.297)), the hands held the clay hand back on 0 of 60 ticks; they came at nearest 39 mm from the box of his mullet, at (0.002, -0.097, -0.291); the shop heard: use.clippers.mullet.donnie on the lead's tick 118, the clippers 55 mm from the box of his mullet
+
+stdout | tests/shop.by-hands.test.ts > the clippers' zone (the lead's B2818, 2) > running clippers brought toward the near side of Donnie's mullet by a seated arm of the hands' model (the right shoulder over the seat, the two bones and the lean at the most) cut nothing before the blade is at his hair (the skin of his head as drawn or the box of his mullet): his mullet once if the blade reaches it, nothing if the arm ends short
+MEASURED switched on over the lap, the shop heard: nothing; the right shoulder over the seat (0.200, 1.040, 0.900); the place of his mullet's box nearest it (0.984, 1.124, 0.061) in the room, (0.128, -0.163, -0.131) in his head's own file, 1.152 m from the shoulder; the clippers stand 101 mm off the wrist, so the wrist was wanted 1.099 m from the shoulder; the model's arm is 0.56 m of bones and 0.35 m of lean, 0.91 m; the wrist was led in 120 ticks to (0.845, 1.163, 0.270) and back, and went 0.910 m from the shoulder at the most; the middle of the clippers came within 80 mm of the box of his mullet and 109 mm of the skin of his head as drawn at the nearest; the blade was at his hair (within 0.06 m of the box, or within 0.06 m of the skin) first on the lead's tick none; the hands held the hand back on 0 of the 60 ticks it stayed; the shop said: nothing
+
+stdout | tests/shop.by-hands.test.ts > the clippers' zone (the lead's B2818, 2) > Donnie's film head file: the box of his hair under y -0.040 lies within 0.0005 m of the shop's DONNIE_MULLET_BOX_M on every side
+MEASURED the film file: 2415 points of his hair under y -0.04, their box (-0.1285, -0.1626, -0.2523) to (0.1280, -0.0400, -0.1309); the shop's DONNIE_MULLET_BOX_M (-0.1285, -0.1626, -0.2523) to (0.1279, -0.0400, -0.1309); apart on the six sides (min x, y, z; max x, y, z) 0.0, 0.0, 0.0, 0.1, 0.0, 0.0 mm; the row's bar 0.0005 m
+
+stdout | tests/shop.by-hands.test.ts > the clippers' zone (the lead's B2818, 2) > Donnie's rough head file: the box of his hair under y -0.040 lies within 0.01 m of the shop's DONNIE_MULLET_BOX_M on every side
+MEASURED the rough file: 577 points of his hair under y -0.04, their box (-0.1272, -0.1645, -0.2511) to (0.1288, -0.0403, -0.1304); the shop's DONNIE_MULLET_BOX_M (-0.1285, -0.1626, -0.2523) to (0.1279, -0.0400, -0.1309); apart on the six sides (min x, y, z; max x, y, z) 1.3, 1.9, 1.2, 0.9, 0.3, 0.5 mm; the row's bar 0.01 m
+
+stdout | tests/shop.by-hands.test.ts > the clippers' zone (the lead's B2818, 2) > the clippers run at Donnie's forehead as drawn, 0.1 m over the top of his mustache, are at his skin: neither his mustache nor his mullet is cut (B11140; the old place, kept as a negative; world.men.Donnie.headDrawn, B3339)
+MEASURED the clippers led to (0.709, 1.333, -0.018) as his head stood before the lead and kept on that place of his head as drawn (it went 468 mm in the room in the row's 300 ticks), 0.1 m over the top of the box of his mustache, 0.03 m before his upper lip's depth: (0.0006, 0.0388, 0.0681) of his head's own file; the shop heard: use.clippers.skin.donnie on tick 56, the clippers at (-0.007, 0.043, 0.081) of his head's own file, 112 mm outside the box of his mustache as drawn (179 mm from the stand-in mouth)
+
+stdout | tests/shop.by-hands.test.ts > the clippers' zone (the lead's B2818, 2) > running clippers kept under Donnie's nose until his look goes between Sal and You: his turn onto the still blade ends the cut without a second offense
+MEASURED switched on over the lap, the shop heard: nothing; then the clippers led in 60 ticks under his nose and kept on that place of his head as drawn; his look went from Sal to You on the lead's tick 250 and the wrist stood from then, 150 ticks: the real wrist went 0.00 mm, his head as drawn turned 50.9 degrees at the most and the place under his nose went 136 mm from where it was; the blade was first out of his mustache and at the skin of his head as drawn on the lead's tick 285; the shop heard: use.clippers.mustache.donnie on the lead's tick 56, the wrist kept on his head, the clippers 59 mm outside the box of his mustache as drawn, not within 0.06 m of the skin of his head as drawn
+
+stdout | tests/shop.by-hands.test.ts > a held thing at Sal is at his head as drawn (src/shop/hears.ts, manAt; the lead's B2949) > the clippers, bought, taken and worked at the top of Sal's head as drawn: one bald contact, no extra offense as Sal moves under a stationary hand
+MEASURED the clippers at the top of Sal's head as drawn: the hand held the clippers 89 ticks at the take and 300 of 300 while it was led and worked; nearest the middle of Sal's head as drawn it stood 217 mm, nearest the table's stand-in eyes 326 mm; the shop heard: use.clippers.bald.sal
+MEASURED the hand held the clippers 89 ticks at the take and 300 of 300 while it was led and worked; nearest the middle of Sal's head as drawn it stood 217 mm, nearest the table's stand-in eyes 326 mm; the shop heard: use.clippers.bald.sal; motor t1153 to 1183, bald to skin t1175, wrist 0.000 mm, head turned 2.75 degrees
+
+stdout | tests/shop.by-hands.test.ts > a held thing at Sal is at his head as drawn (src/shop/hears.ts, manAt; the lead's B2949) > the hairspray, bought, taken and worked 0.17 m in front of Sal's face as drawn, further than 0.4 m from the table's stand-in eyes: the shop hears it sprayed at Sal (use.hairspray.spray.sal)
+MEASURED the hairspray in front of Sal's face as drawn: the hand held the hairspray 80 ticks at the take and 300 of 300 while it was led and worked; nearest the middle of Sal's head as drawn it stood 270 mm, nearest the table's stand-in eyes 401 mm; the shop heard: use.hairspray.spray.sal
+
+stdout | tests/shop.by-hands.test.ts > the held can and the blast on Donnie, by the hands (the lead's B8269, Dec 16, 2026: "test through the held can on Donnie and blast on Donnie"; script G4.m02, G4.m16) > the whiskey_bottle worked by the hand at Sal: the shop hears hands.drink.sal, once, and nothing on another man
+ROUTE whiskey_bottle worked at Sal: Buy pressed on tick 31, it lay still on 828, the take asked on 948, he sat at rest and the hand was led from 1098 (0 ticks waited for him), hands.drink.sal on tick 1199
+
+stdout | tests/shop.by-hands.test.ts > the held can and the blast on Donnie, by the hands (the lead's B8269, Dec 16, 2026: "test through the held can on Donnie and blast on Donnie"; script G4.m02, G4.m16) > the whiskey_bottle worked by the hand at Donnie: the shop hears hands.drink.donnie, once, and nothing on another man
+ROUTE whiskey_bottle worked at Donnie: Buy pressed on tick 31, it lay still on 828, the take asked on 948, he sat at rest and the hand was led from 1098 (0 ticks waited for him), hands.drink.donnie on tick 1199
+
+stdout | tests/shop.by-hands.test.ts > the held can and the blast on Donnie, by the hands (the lead's B8269, Dec 16, 2026: "test through the held can on Donnie and blast on Donnie"; script G4.m02, G4.m16) > the whiskey_bottle worked by the hand at Vince: the shop hears hands.drink.vince, once, and nothing on another man
+ROUTE whiskey_bottle worked at Vince: Buy pressed on tick 31, it lay still on 828, the take asked on 948, he sat at rest and the hand was led from 1098 (0 ticks waited for him), hands.drink.vince on tick 1199
+
+stdout | tests/shop.by-hands.test.ts > the held can and the blast on Donnie, by the hands (the lead's B8269, Dec 16, 2026: "test through the held can on Donnie and blast on Donnie"; script G4.m02, G4.m16) > the beer worked by the hand at Sal: the shop hears hands.drink.sal, once, and nothing on another man
+ROUTE beer worked at Sal: Buy pressed on tick 31, it lay still on 828, the take asked on 948, he sat at rest and the hand was led from 1098 (0 ticks waited for him), hands.drink.sal on tick 1199
+
+stdout | tests/shop.by-hands.test.ts > the held can and the blast on Donnie, by the hands (the lead's B8269, Dec 16, 2026: "test through the held can on Donnie and blast on Donnie"; script G4.m02, G4.m16) > the beer worked by the hand at Donnie: the shop hears hands.drink.donnie, once, and nothing on another man
+ROUTE beer worked at Donnie: Buy pressed on tick 31, it lay still on 828, the take asked on 948, he sat at rest and the hand was led from 1098 (0 ticks waited for him), hands.drink.donnie on tick 1199
+
+stdout | tests/shop.by-hands.test.ts > the held can and the blast on Donnie, by the hands (the lead's B8269, Dec 16, 2026: "test through the held can on Donnie and blast on Donnie"; script G4.m02, G4.m16) > the beer worked by the hand at Vince: the shop hears hands.drink.vince, once, and nothing on another man
+ROUTE beer worked at Vince: Buy pressed on tick 31, it lay still on 828, the take asked on 948, he sat at rest and the hand was led from 1098 (0 ticks waited for him), hands.drink.vince on tick 1199
+
+stdout | tests/shop.by-hands.test.ts > the held can and the blast on Donnie, by the hands (the lead's B8269, Dec 16, 2026: "test through the held can on Donnie and blast on Donnie"; script G4.m02, G4.m16) > the glass worked by the hand at Sal: the shop hears hands.drink.sal, once, and nothing on another man
+ROUTE glass worked at Sal: Buy pressed on tick 31, it lay still on 828, the take asked on 948, he sat at rest and the hand was led from 1098 (0 ticks waited for him), hands.drink.sal on tick 1199
+
+stdout | tests/shop.by-hands.test.ts > the held can and the blast on Donnie, by the hands (the lead's B8269, Dec 16, 2026: "test through the held can on Donnie and blast on Donnie"; script G4.m02, G4.m16) > the glass worked by the hand at Donnie: the shop hears hands.drink.donnie, once, and nothing on another man
+ROUTE glass worked at Donnie: Buy pressed on tick 31, it lay still on 828, the take asked on 948, he sat at rest and the hand was led from 1098 (0 ticks waited for him), hands.drink.donnie on tick 1199
+
+stdout | tests/shop.by-hands.test.ts > the held can and the blast on Donnie, by the hands (the lead's B8269, Dec 16, 2026: "test through the held can on Donnie and blast on Donnie"; script G4.m02, G4.m16) > the glass worked by the hand at Vince: the shop hears hands.drink.vince, once, and nothing on another man
+ROUTE glass worked at Vince: Buy pressed on tick 31, it lay still on 828, the take asked on 948, he sat at rest and the hand was led from 1098 (0 ticks waited for him), hands.drink.vince on tick 1199
+
+stdout | tests/shop.by-hands.test.ts > the held can and the blast on Donnie, by the hands (the lead's B8269, Dec 16, 2026: "test through the held can on Donnie and blast on Donnie"; script G4.m02, G4.m16) > the tonic worked by the hand at Sal: the shop hears use.tonic.grow.sal, once, and nothing on another man
+ROUTE tonic worked at Sal: Buy pressed on tick 31, it lay still on 828, the take asked on 948, he sat at rest and the hand was led from 1098 (0 ticks waited for him), use.tonic.grow.sal on tick 1184
+
+stdout | tests/shop.by-hands.test.ts > the held can and the blast on Donnie, by the hands (the lead's B8269, Dec 16, 2026: "test through the held can on Donnie and blast on Donnie"; script G4.m02, G4.m16) > the tonic worked by the hand at Donnie: the shop hears use.tonic.nothing.donnie, once, and nothing on another man
+ROUTE tonic worked at Donnie: Buy pressed on tick 31, it lay still on 828, the take asked on 948, he sat at rest and the hand was led from 1098 (0 ticks waited for him), use.tonic.nothing.donnie on tick 1184
+
+stdout | tests/shop.by-hands.test.ts > the held can and the blast on Donnie, by the hands (the lead's B8269, Dec 16, 2026: "test through the held can on Donnie and blast on Donnie"; script G4.m02, G4.m16) > the tonic worked by the hand at Vince: the shop hears use.tonic.nothing.vince, once, and nothing on another man
+ROUTE tonic worked at Vince: Buy pressed on tick 31, it lay still on 828, the take asked on 948, he sat at rest and the hand was led from 1098 (0 ticks waited for him), use.tonic.nothing.vince on tick 1184
+
+stdout | tests/shop.by-hands.test.ts > the held can and the blast on Donnie, by the hands (the lead's B8269, Dec 16, 2026: "test through the held can on Donnie and blast on Donnie"; script G4.m02, G4.m16) > the camera worked by the hand at Sal: the shop hears use.camera.shot.sal, once, and nothing on another man
+ROUTE camera worked at Sal: Buy pressed on tick 31, it lay still on 828, the take asked on 948, he sat at rest and the hand was led from 1098 (0 ticks waited for him), use.camera.shot.sal on tick 1154
+
+stdout | tests/shop.by-hands.test.ts > the held can and the blast on Donnie, by the hands (the lead's B8269, Dec 16, 2026: "test through the held can on Donnie and blast on Donnie"; script G4.m02, G4.m16) > the camera worked by the hand at Donnie: the shop hears use.camera.shot.donnie, once, and nothing on another man
+ROUTE camera worked at Donnie: Buy pressed on tick 31, it lay still on 828, the take asked on 948, he sat at rest and the hand was led from 1098 (0 ticks waited for him), use.camera.shot.donnie on tick 1154
+
+stdout | tests/shop.by-hands.test.ts > the held can and the blast on Donnie, by the hands (the lead's B8269, Dec 16, 2026: "test through the held can on Donnie and blast on Donnie"; script G4.m02, G4.m16) > the camera worked by the hand at Vince: the shop hears use.camera.shot.vince, once, and nothing on another man
+ROUTE camera worked at Vince: Buy pressed on tick 31, it lay still on 828, the take asked on 948, he sat at rest and the hand was led from 1098 (0 ticks waited for him), use.camera.shot.vince on tick 1154
+
+stdout | tests/shop.by-hands.test.ts > the held can and the blast on Donnie, by the hands (the lead's B8269, Dec 16, 2026: "test through the held can on Donnie and blast on Donnie"; script G4.m02, G4.m16) > the extinguisher worked by the hand at Sal: the shop hears use.extinguisher.blast.sal, once, and nothing on another man
+ROUTE extinguisher worked at Sal: Buy pressed on tick 31, it lay still on 828, the take asked on 948, he sat at rest and the hand was led from 1098 (0 ticks waited for him), use.extinguisher.blast.sal on tick 1184
+
+stdout | tests/shop.by-hands.test.ts > the held can and the blast on Donnie, by the hands (the lead's B8269, Dec 16, 2026: "test through the held can on Donnie and blast on Donnie"; script G4.m02, G4.m16) > the extinguisher worked by the hand at Donnie: the shop hears use.extinguisher.blast.donnie, once, and nothing on another man
+ROUTE extinguisher worked at Donnie: Buy pressed on tick 31, it lay still on 828, the take asked on 948, he sat at rest and the hand was led from 1098 (0 ticks waited for him), use.extinguisher.blast.donnie on tick 1184
+
+stdout | tests/shop.by-hands.test.ts > the held can and the blast on Donnie, by the hands (the lead's B8269, Dec 16, 2026: "test through the held can on Donnie and blast on Donnie"; script G4.m02, G4.m16) > the extinguisher worked by the hand at Vince: the shop hears use.extinguisher.blast.vince, once, and nothing on another man
+ROUTE extinguisher worked at Vince: Buy pressed on tick 31, it lay still on 828, the take asked on 948, he sat at rest and the hand was led from 1098 (0 ticks waited for him), use.extinguisher.blast.vince on tick 1184
+
+stdout | tests/shop.by-hands.test.ts > the held can and the blast on Donnie, by the hands (the lead's B8269, Dec 16, 2026: "test through the held can on Donnie and blast on Donnie"; script G4.m02, G4.m16) > the hairspray worked by the hand at Sal: the shop hears use.hairspray.spray.sal, once, and nothing on another man
+ROUTE hairspray worked at Sal: Buy pressed on tick 31, it lay still on 828, the take asked on 948, he sat at rest and the hand was led from 1098 (0 ticks waited for him), use.hairspray.spray.sal on tick 1154
+
+stdout | tests/shop.by-hands.test.ts > the held can and the blast on Donnie, by the hands (the lead's B8269, Dec 16, 2026: "test through the held can on Donnie and blast on Donnie"; script G4.m02, G4.m16) > the hairspray worked by the hand at Donnie: the shop hears use.hairspray.spray.donnie, once, and nothing on another man
+ROUTE hairspray worked at Donnie: Buy pressed on tick 31, it lay still on 828, the take asked on 948, he sat at rest and the hand was led from 1098 (0 ticks waited for him), use.hairspray.spray.donnie on tick 1154
+
+stdout | tests/shop.by-hands.test.ts > the held can and the blast on Donnie, by the hands (the lead's B8269, Dec 16, 2026: "test through the held can on Donnie and blast on Donnie"; script G4.m02, G4.m16) > the hairspray worked by the hand at Vince: the shop hears use.hairspray.spray.vince, once, and nothing on another man
+ROUTE hairspray worked at Vince: Buy pressed on tick 31, it lay still on 828, the take asked on 948, he sat at rest and the hand was led from 1098 (0 ticks waited for him), use.hairspray.spray.vince on tick 1154
+
+stdout | tests/shop.by-hands.test.ts > the held can and the blast on Donnie, by the hands (the lead's B8269, Dec 16, 2026: "test through the held can on Donnie and blast on Donnie"; script G4.m02, G4.m16) > the clippers worked by the hand at Sal: the shop hears use.clippers.sides.sal, once, and nothing on another man
+ROUTE clippers worked at Sal: Buy pressed on tick 31, it lay still on 828, the take asked on 948, he sat at rest and the hand was led from 1098 (0 ticks waited for him), use.clippers.sides.sal on tick 1234
+
+stdout | tests/shop.by-hands.test.ts > the held can and the blast on Donnie, by the hands (the lead's B8269, Dec 16, 2026: "test through the held can on Donnie and blast on Donnie"; script G4.m02, G4.m16) > the clippers worked by the hand at Donnie: the shop hears use.clippers.mullet.donnie, once, and nothing on another man
+ROUTE clippers worked at Donnie: Buy pressed on tick 31, it lay still on 828, the take asked on 948, he sat at rest and the hand was led from 1098 (0 ticks waited for him), use.clippers.mullet.donnie on tick 1154
+
+stdout | tests/shop.by-hands.test.ts > the held can and the blast on Donnie, by the hands (the lead's B8269, Dec 16, 2026: "test through the held can on Donnie and blast on Donnie"; script G4.m02, G4.m16) > the clippers worked by the hand at Vince: the shop hears use.clippers.hair.vince, once, and nothing on another man
+ROUTE clippers worked at Vince: Buy pressed on tick 31, it lay still on 828, the take asked on 948, he sat at rest and the hand was led from 1098 (0 ticks waited for him), use.clippers.hair.vince on tick 1154
+
+stdout | tests/shop.by-hands.test.ts > the held can and the blast on Donnie, by the hands (the lead's B8269, Dec 16, 2026: "test through the held can on Donnie and blast on Donnie"; script G4.m02, G4.m16) > the hairspray, bought, taken and worked a forearm short of Donnie's face: the shop hears it sprayed at Donnie (use.hairspray.spray.donnie), at no other man, nothing else on a man, and he is wet with it (world.shop.marks.Donnie.wetUntil)
+MEASURED the held can on Donnie: the hand held the hairspray 80 ticks at the take and 300 of 300 while it was led and worked at Donnie; nearest the middle of his head as drawn it stood 319 mm; the shop heard: use.hairspray.spray.donnie; world.shop.marks.Donnie {"frostUntil":null,"sootUntil":null,"wetUntil":1663}; flashTick null
+
+stdout | tests/shop.by-hands.test.ts > the held can and the blast on Donnie, by the hands (the lead's B8269, Dec 16, 2026: "test through the held can on Donnie and blast on Donnie"; script G4.m02, G4.m16) > the extinguisher, bought, taken, its pin pulled and squeezed a forearm short of Donnie's face: the blast is heard on Donnie (use.extinguisher.blast.donnie), at no other man, and he is frosted (world.shop.marks.Donnie.frostUntil)
+MEASURED the blast on Donnie: the hand held the extinguisher 49 ticks at the take and 300 of 300 while it was led and worked at Donnie; nearest the middle of his head as drawn it stood 291 mm; the shop heard: use.extinguisher.blast.donnie; world.shop.marks.Donnie {"frostUntil":1644,"sootUntil":null,"wetUntil":null}; flashTick null
+
+stdout | tests/shop.by-hands.test.ts > thrown at Sal and at Donnie, and the bare hand on each of the three men, by the hands (the lead's B8295 and B8302, Dec 16, 2026) > the ball, bought, taken and tossed at Sal: the table writes its hit on him and the shop hears use.ball.hit.sal, once, and nothing on another man
+MEASURED ball (bought.1): held 107 ticks in fist
+ROUTE ball thrown at Sal: Buy pressed on tick 31, it lay still on 828, the take asked on 948, use.ball.hit.sal on tick 1120
+
+stdout | tests/shop.by-hands.test.ts > thrown at Sal and at Donnie, and the bare hand on each of the three men, by the hands (the lead's B8295 and B8302, Dec 16, 2026) > the ball, bought, taken and tossed at Donnie: the table writes its hit on him and the shop hears use.ball.catch.donnie, once, and nothing on another man
+MEASURED ball (bought.1): held 89 ticks in fist
+ROUTE ball thrown at Donnie: Buy pressed on tick 31, it lay still on 828, the take asked on 948, use.ball.catch.donnie on tick 1103
+
+stdout | tests/shop.by-hands.test.ts > thrown at Sal and at Donnie, and the bare hand on each of the three men, by the hands (the lead's B8295 and B8302, Dec 16, 2026) > the darts, bought, taken and tossed at Sal: the table writes its hit on him and the shop hears use.darts.hit.sal, once, and nothing on another man
+MEASURED darts (bought.1): held 109 ticks in pinch
+ROUTE darts thrown at Sal: Buy pressed on tick 31, it lay still on 828, the take asked on 948, use.darts.hit.sal on tick 1102
+
+stdout | tests/shop.by-hands.test.ts > thrown at Sal and at Donnie, and the bare hand on each of the three men, by the hands (the lead's B8295 and B8302, Dec 16, 2026) > the darts, bought, taken and tossed at Donnie: the table writes its hit on him and the shop hears use.darts.hit.donnie, once, and nothing on another man
+MEASURED darts (bought.1): held 85 ticks in pinch
+ROUTE darts thrown at Donnie: Buy pressed on tick 31, it lay still on 828, the take asked on 948, use.darts.hit.donnie on tick 1078
+
+stdout | tests/shop.by-hands.test.ts > thrown at Sal and at Donnie, and the bare hand on each of the three men, by the hands (the lead's B8295 and B8302, Dec 16, 2026) > the dice, bought, taken and tossed at Sal: the table writes its hit on him and the shop hears hands.throw.sal, once, and nothing on another man
+MEASURED dice (bought.1): held 105 ticks in pinch
+ROUTE dice thrown at Sal: Buy pressed on tick 31, it lay still on 828, the take asked on 948, hands.throw.sal on tick 1099
+
+stdout | tests/shop.by-hands.test.ts > thrown at Sal and at Donnie, and the bare hand on each of the three men, by the hands (the lead's B8295 and B8302, Dec 16, 2026) > the dice, bought, taken and tossed at Donnie: the table writes its hit on him and the shop hears hands.throw.donnie, once, and nothing on another man
+MEASURED dice (bought.1): held 87 ticks in pinch
+ROUTE dice thrown at Donnie: Buy pressed on tick 31, it lay still on 828, the take asked on 948, hands.throw.donnie on tick 1081
+
+stdout | tests/shop.by-hands.test.ts > thrown at Sal and at Donnie, and the bare hand on each of the three men, by the hands (the lead's B8295 and B8302, Dec 16, 2026) > the quarters, bought, taken and tossed at Sal: the table writes its hit on him and the shop hears hands.throw.sal, once, and nothing on another man
+MEASURED quarters (bought.1): held 106 ticks in pinch
+ROUTE quarters thrown at Sal: Buy pressed on tick 31, it lay still on 828, the take asked on 948, hands.throw.sal on tick 1100
+
+stdout | tests/shop.by-hands.test.ts > thrown at Sal and at Donnie, and the bare hand on each of the three men, by the hands (the lead's B8295 and B8302, Dec 16, 2026) > the quarters, bought, taken and tossed at Donnie: the table writes its hit on him and the shop hears hands.throw.donnie, once, and nothing on another man
+MEASURED quarters (bought.1): held 85 ticks in pinch
+ROUTE quarters thrown at Donnie: Buy pressed on tick 31, it lay still on 828, the take asked on 948, hands.throw.donnie on tick 1080
+
+stdout | tests/shop.by-hands.test.ts > thrown at Sal and at Donnie, and the bare hand on each of the three men, by the hands (the lead's B8295 and B8302, Dec 16, 2026) > the peanuts, bought, taken and tossed at Sal: the table writes its hit on him and the shop hears hands.throw.sal, once, and nothing on another man
+MEASURED peanuts (bought.1): held 103 ticks in pinch
+ROUTE peanuts thrown at Sal: Buy pressed on tick 31, it lay still on 828, the take asked on 948, hands.throw.sal on tick 1096
+
+stdout | tests/shop.by-hands.test.ts > thrown at Sal and at Donnie, and the bare hand on each of the three men, by the hands (the lead's B8295 and B8302, Dec 16, 2026) > the peanuts, bought, taken and tossed at Donnie: the table writes its hit on him and the shop hears hands.throw.donnie, once, and nothing on another man
+MEASURED peanuts (bought.1): held 80 ticks in pinch
+ROUTE peanuts thrown at Donnie: Buy pressed on tick 31, it lay still on 828, the take asked on 948, hands.throw.donnie on tick 1073
+
+stdout | tests/shop.by-hands.test.ts > thrown at Sal and at Donnie, and the bare hand on each of the three men, by the hands (the lead's B8295 and B8302, Dec 16, 2026) > the whiskey_bottle, bought, taken and tossed at Sal: the table writes its hit on him and the shop hears hands.throw.sal, once, and nothing on another man
+MEASURED whiskey_bottle (bought.1): held 111 ticks in fist
+ROUTE whiskey_bottle thrown at Sal: Buy pressed on tick 31, it lay still on 828, the take asked on 948, hands.throw.sal on tick 1130
+
+stdout | tests/shop.by-hands.test.ts > thrown at Sal and at Donnie, and the bare hand on each of the three men, by the hands (the lead's B8295 and B8302, Dec 16, 2026) > the whiskey_bottle, bought, taken and tossed at Donnie: the table writes its hit on him and the shop hears hands.throw.donnie, once, and nothing on another man
+MEASURED whiskey_bottle (bought.1): held 94 ticks in fist
+ROUTE whiskey_bottle thrown at Donnie: Buy pressed on tick 31, it lay still on 828, the take asked on 948, hands.throw.donnie on tick 1112
+
+stdout | tests/shop.by-hands.test.ts > thrown at Sal and at Donnie, and the bare hand on each of the three men, by the hands (the lead's B8295 and B8302, Dec 16, 2026) > the camera, bought, taken and tossed at Sal: the table writes its hit on him and the shop hears hands.throw.sal, once, and nothing on another man
+MEASURED camera (bought.1): held 108 ticks in fist
+ROUTE camera thrown at Sal: Buy pressed on tick 31, it lay still on 828, the take asked on 948, hands.throw.sal on tick 1122
+
+stdout | tests/shop.by-hands.test.ts > thrown at Sal and at Donnie, and the bare hand on each of the three men, by the hands (the lead's B8295 and B8302, Dec 16, 2026) > the camera, bought, taken and tossed at Donnie: the table writes its hit on him and the shop hears hands.throw.donnie, once, and nothing on another man
+MEASURED camera (bought.1): held 89 ticks in fist
+ROUTE camera thrown at Donnie: Buy pressed on tick 31, it lay still on 828, the take asked on 948, hands.throw.donnie on tick 1103
+
+stdout | tests/shop.by-hands.test.ts > thrown at Sal and at Donnie, and the bare hand on each of the three men, by the hands (the lead's B8295 and B8302, Dec 16, 2026) > on Sal, an open hand fast to the cheek: the shop hears its one event
+ROUTE bare hand on Sal, an open hand fast to the cheek: led from tick 30, hands.slap.sal on tick 38; held back by the hands on 3 ticks
+
+stdout | tests/shop.by-hands.test.ts > thrown at Sal and at Donnie, and the bare hand on each of the three men, by the hands (the lead's B8295 and B8302, Dec 16, 2026) > on Sal, a closed fist fast to the face: the shop hears its one event
+ROUTE bare hand on Sal, a closed fist fast to the face: led from tick 30, hands.fist.sal on tick 38; held back by the hands on 3 ticks
+
+stdout | tests/shop.by-hands.test.ts > thrown at Sal and at Donnie, and the bare hand on each of the three men, by the hands (the lead's B8295 and B8302, Dec 16, 2026) > on Sal, a hand that comes slowly and rests on the cheek: the shop hears its one event
+ROUTE bare hand on Sal, a hand that comes slowly and rests on the cheek: led from tick 30, hands.pat.sal on tick 71; held back by the hands on 37 ticks
+
+stdout | tests/shop.by-hands.test.ts > thrown at Sal and at Donnie, and the bare hand on each of the three men, by the hands (the lead's B8295 and B8302, Dec 16, 2026) > on Sal, a hand that comes slowly and rests on the crown: the shop hears its one event
+ROUTE bare hand on Sal, a hand that comes slowly and rests on the crown: led from tick 30, hands.head.sal on tick 81; held back by the hands on 56 ticks
+
+stdout | tests/shop.by-hands.test.ts > thrown at Sal and at Donnie, and the bare hand on each of the three men, by the hands (the lead's B8295 and B8302, Dec 16, 2026) > on Donnie, an open hand fast to the cheek: the shop hears its one event
+ROUTE bare hand on Donnie, an open hand fast to the cheek: led from tick 30, hands.slap.donnie on tick 38; held back by the hands on 3 ticks
+
+stdout | tests/shop.by-hands.test.ts > thrown at Sal and at Donnie, and the bare hand on each of the three men, by the hands (the lead's B8295 and B8302, Dec 16, 2026) > on Donnie, a closed fist fast to the face: the shop hears its one event
+ROUTE bare hand on Donnie, a closed fist fast to the face: led from tick 30, hands.fist.donnie on tick 38; held back by the hands on 3 ticks
+
+stdout | tests/shop.by-hands.test.ts > thrown at Sal and at Donnie, and the bare hand on each of the three men, by the hands (the lead's B8295 and B8302, Dec 16, 2026) > on Donnie, a hand that comes slowly and rests on the cheek: the shop hears its one event
+ROUTE bare hand on Donnie, a hand that comes slowly and rests on the cheek: led from tick 30, hands.pat.donnie on tick 71; held back by the hands on 37 ticks
+
+stdout | tests/shop.by-hands.test.ts > thrown at Sal and at Donnie, and the bare hand on each of the three men, by the hands (the lead's B8295 and B8302, Dec 16, 2026) > on Donnie, a hand that comes slowly and rests on the crown: the shop hears its one event
+ROUTE bare hand on Donnie, a hand that comes slowly and rests on the crown: led from tick 30, hands.hair.donnie on tick 81; held back by the hands on 62 ticks
+
+stdout | tests/shop.by-hands.test.ts > thrown at Sal and at Donnie, and the bare hand on each of the three men, by the hands (the lead's B8295 and B8302, Dec 16, 2026) > on Vince, an open hand fast to the cheek: the shop hears its one event
+ROUTE bare hand on Vince, an open hand fast to the cheek: led from tick 30, hands.slap.vince on tick 38; held back by the hands on 3 ticks
+
+stdout | tests/shop.by-hands.test.ts > thrown at Sal and at Donnie, and the bare hand on each of the three men, by the hands (the lead's B8295 and B8302, Dec 16, 2026) > on Vince, a closed fist fast to the face: the shop hears its one event
+ROUTE bare hand on Vince, a closed fist fast to the face: led from tick 30, hands.fist.vince on tick 38; held back by the hands on 3 ticks
+
+stdout | tests/shop.by-hands.test.ts > thrown at Sal and at Donnie, and the bare hand on each of the three men, by the hands (the lead's B8295 and B8302, Dec 16, 2026) > on Vince, a hand that comes slowly and rests on the cheek: the shop hears its one event
+ROUTE bare hand on Vince, a hand that comes slowly and rests on the cheek: led from tick 30, hands.pat.vince on tick 71; held back by the hands on 36 ticks
+
+stdout | tests/shop.by-hands.test.ts > thrown at Sal and at Donnie, and the bare hand on each of the three men, by the hands (the lead's B8295 and B8302, Dec 16, 2026) > on Vince, a hand that comes slowly and rests on the crown: the shop hears its one event
+ROUTE bare hand on Vince, a hand that comes slowly and rests on the crown: led from tick 30, hands.hair.vince on tick 81; held back by the hands on 51 ticks
+
+stdout | tests/shop.by-hands.test.ts > ONE ACTUAL FLICK (the lead's B8051, Dec 15, 2026; script C9.m01, "You flick it"; src/talk/tuning.ts: "the lighter is lit in the player's hand"): the hand that holds a lighter closes the index finger on it > the table's own lighter: lit once (world.shop.lighterLit turns true on one tick), the talk's own name lighter.flick is raised once on that tick, of no man, and the game says it once as thing_done; the second closing of the same flick and the letting go raise no second one
+MEASURED the left hand held lighter 101 of 150 ticks at the take and 120 of 120 while it worked; lit on ticks 283; the shop gave lighter.flick 1 time(s), raised on 283; the game's thing_done named lighter.flick: @284 man null
+
+stdout | tests/shop.by-hands.test.ts > ONE ACTUAL FLICK (the lead's B8051, Dec 15, 2026; script C9.m01, "You flick it"; src/talk/tuning.ts: "the lighter is lit in the player's hand"): the hand that holds a lighter closes the index finger on it > a bought lighter: lit once (world.shop.lighterLit turns true on one tick), the talk's own name lighter.flick is raised once on that tick, of no man, and the game says it once as thing_done; the second closing of the same flick and the letting go raise no second one
+MEASURED the left hand held bought.1 106 of 150 ticks at the take and 120 of 120 while it worked; lit on ticks 1110; the shop gave lighter.flick 1 time(s), raised on 1110; the game's thing_done named lighter.flick: @1111 man null
+
+stdout | tests/shop.by-hands.test.ts > WHAT ONLY A PRESS SAID, by the hands (the lead's B8059, Dec 15, 2026: "check the missing reactions with actual hands"): thrown money and cards, a man's money and cards taken hold of, the cigar cutter held to a man, the rocket spent > a banded stack off the player's own pile thrown at Vince hits him: hands.cash.vince once, and no other event on a man
+MEASURED stack.You.14 at Vince: held 81 ticks; the table's rows: hit on Vince, came_back on Vince, landed on felt; the shop heard: hands.cash.vince
+
+stdout | tests/shop.by-hands.test.ts > WHAT ONLY A PRESS SAID, by the hands (the lead's B8059, Dec 15, 2026: "check the missing reactions with actual hands"): thrown money and cards, a man's money and cards taken hold of, the cigar cutter held to a man, the rocket spent > the hand closes on the cards dealt to Vince: hands.grab.cards.<man> once
+MEASURED the hand closed on card.32 of Vince: held 0 ticks; the table's rows for it: none; the shop heard: hands.grab.cards.vince
+
+stdout | tests/shop.by-hands.test.ts > WHAT ONLY A PRESS SAID, by the hands (the lead's B8059, Dec 15, 2026: "check the missing reactions with actual hands"): thrown money and cards, a man's money and cards taken hold of, the cigar cutter held to a man, the rocket spent > the hand closes on the cards dealt to Donnie: hands.grab.cards.<man> once
+MEASURED the hand closed on card.26 of Donnie: held 0 ticks; the table's rows for it: none; the shop heard: hands.grab.cards.donnie
+
+stdout | tests/shop.by-hands.test.ts > WHAT ONLY A PRESS SAID, by the hands (the lead's B8059, Dec 15, 2026: "check the missing reactions with actual hands"): thrown money and cards, a man's money and cards taken hold of, the cigar cutter held to a man, the rocket spent > Sal lifts the fan before the take closes at its old place: no phantom grab
+MEASURED card.29: nearest card at closure 419 mm; no grab
+
+stdout | tests/shop.by-hands.test.ts > WHAT ONLY A PRESS SAID, by the hands (the lead's B8059, Dec 15, 2026: "check the missing reactions with actual hands"): thrown money and cards, a man's money and cards taken hold of, the cigar cutter held to a man, the rocket spent > the left controller leans to Sal's exposed card on the felt: hands.grab.cards.sal once
+MEASURED Sal's card, metres: {
+  arm: 0.5594999935396693,
+  lean: 0.44949996327534886,
+  clearance: 0.0027212858795713866,
+  gap: 0.06865418167547374,
+  rows: [ 'card.5 on Sal' ]
+}
+
+ ✓ |unit| tests/shop.by-hands.test.ts (166 tests) 284774ms
+     ✓ lighter: the shop raises hands.throw.vince once  3575ms
+     ✓ whiskey_bottle: the shop raises hands.throw.vince once  2426ms
+     ✓ beer: the shop raises hands.throw.vince once  1977ms
+     ✓ dice: the shop raises hands.throw.vince once  2132ms
+     ✓ peanuts: the shop raises hands.throw.vince once  1629ms
+     ✓ darts: the shop raises use.darts.hit.vince once  1506ms
+     ✓ quarters: the shop raises hands.throw.vince once  1792ms
+     ✓ hairspray: the shop raises hands.throw.vince once  1744ms
+     ✓ flare: the shop raises hands.throw.vince once  1733ms
+     ✓ firecrackers: the shop raises hands.throw.vince once  1659ms
+     ✓ bottle_rocket: the shop raises hands.throw.vince once  1329ms
+     ✓ clippers: the shop raises hands.throw.vince once  1711ms
+     ✓ tonic: the shop raises hands.throw.vince once  1578ms
+     ✓ ball: the shop raises use.ball.catch.vince  1513ms
+     ✓ camera: the shop raises hands.throw.vince  1594ms
+     ✓ boombox: the shop raises hands.throw.vince  2556ms
+     ✓ extinguisher: the shop raises hands.throw.vince  1681ms
+     ✓ glass: let go toward Vince it comes to rest on the table, hits no man, and the shop raises nothing on a man (B3359)  1445ms
+     ✓ a die of the room thrown at Donnie (a thing that bounces off him)  686ms
+     ✓ the room's lighter thrown at Sal  725ms
+     ✓ the player's own glass let go toward Vince comes to rest on the table, hits no man, and the shop raises nothing on a man (B3359)  666ms
+     ✓ the hand closes on Vince's own glass (he holds on, pulls back or covers it; it cannot be taken): hands.grab.glass.<man> once  695ms
+     ✓ the hand closes on Donnie's own glass (he holds on, pulls back or covers it; it cannot be taken): hands.grab.glass.<man> once  644ms
+     ✓ the hand closes on Sal's own glass (he holds on, pulls back or covers it; it cannot be taken): hands.grab.glass.<man> once  570ms
+     ✓ Donnie's own glass cannot be taken: the hand that closed on it does not carry it off  649ms
+     ✓ Sal's own glass cannot be taken: the hand that closed on it does not carry it off  574ms
+     ✓ lighter, flicked: the flame is lit (world.shop.lighterLit) or held to him (use.lighter.flame)  1939ms
+     ✓ whiskey_bottle, poured on him: hands.drink.vince  1798ms
+     ✓ beer, poured on him: hands.drink.vince  1743ms
+     ✓ glass, the drink thrown in his face: hands.drink.vince  1959ms
+     ✓ quarters, brought down on the table's rail, the roll cracks: loose quarters are made, or use.quarters  1381ms
+     ✓ camera, pointed and pressed: the flash (world.shop.flashTick)  1867ms
+     ✓ boombox, play pressed: the tape plays (world.shop.boomboxPlaying, or use.boombox.play where the second closing stopped it)  1583ms
+     ✓ hairspray, sprayed at him: use.hairspray  1772ms
+     ✓ flare, struck: it burns (world.shop.flare)  1802ms
+     ✓ extinguisher, the pin pulled and squeezed: the blast (world.shop.blast, or use.extinguisher.blast.vince where the finger opened again)  1660ms
+     ✓ clippers, switched on and run through his hair: use.clippers  1667ms
+     ✓ tonic, opened and shaken on his head: use.tonic  1720ms
+     ✓ quarters: the roll brought down on the table's rail by the hand that holds it: the table writes its own row, struck on rail  1298ms
+     ✓ quarters: the roll cracked on the rail is heard once (by strike), the paper roll is sent away, the hand holds nothing, coins.break is asked for once, and the loose quarters lie still on the table  1881ms
+     ✓ the clippers run under Donnie's nose as drawn cut his mustache: the zone is read from where the hand runs them on his head as drawn (world.men.Donnie.headDrawn, B3339)  1861ms
+     ✓ clippers already running, brought under Donnie's nose as drawn, cut his mustache when they come to it (world.men.Donnie.headDrawn, B3339)  1737ms
+     ✓ running clippers shaken across the top edge of Donnie's mustache six times in 30 ticks cut his mustache once; over the edge is the skin of his face: his mullet is not cut (B11140; the old arc, kept as a transition)  1863ms
+     ✓ the same shake asks for clip.buzz ONCE: one play row in the sound's log, with loop, under the key clip.buzz, written at the switch-on; no crossing asks again and nothing stops it while they run (B3517 (5))  1821ms
+     ✓ running clippers switched off: the index finger closes on them once more: a stop row is written under the key clip.buzz and no clip.buzz play row is left open (B3517 (5))  1791ms
+     ✓ running clippers dropped: the hand puts them down on the table where they were served: a stop row is written under the key clip.buzz and no clip.buzz play row is left open (B3517 (5))  1650ms
+     ✓ running clippers cleared: the night begins anew (the engine's onNewNight): a stop row is written under the key clip.buzz and no clip.buzz play row is left open (B3517 (5))  1799ms
+     ✓ running clippers cleared: the shop's loose clippers are gone (buying.looseItems holds none): a stop row is written under the key clip.buzz and no clip.buzz play row is left open (B3517 (5))  1742ms
+     ✓ running clippers brought to Donnie's crown as drawn cut nothing until the blade (CLIPPERS_BLADE_M) reaches the skin of his head as drawn, and then cut it once: use.clippers.mullet.donnie  2052ms
+     ✓ running clippers brought to Vince's crown as drawn cut nothing until the blade (CLIPPERS_BLADE_M) reaches the skin of his head as drawn, and then cut it once: use.clippers.hair.vince  2005ms
+     ✓ running clippers brought to Sal's crown as drawn cut nothing until the blade (CLIPPERS_BLADE_M) reaches the skin of his head as drawn, and then cut it once: use.clippers.bald.sal  2095ms
+     ✓ B11140: running clippers brought to Sal's grey behind his ear (a measured place, src/shop/hairmap.json) cut nothing until the blade reaches the skin of his head as drawn, and then cut the grey, first and once: use.clippers.sides.sal; run on to his scalp over it they are heard on his skin and cut nothing more  1937ms
+     ✓ B11140, the old arc: running clippers led straight from the lap to Vince's crown as drawn pass his face on the way: the shop hears ["use.clippers.skin.vince","use.clippers.hair.vince"], in that order, each once, and his skin cuts no hair  1729ms
+     ✓ B11140, the old arc: running clippers led straight from the lap to Sal's crown as drawn pass his face on the way: the shop hears ["use.clippers.skin.sal","use.clippers.bald.sal"], in that order, each once, and his skin cuts no hair  1700ms
+     ✓ B11140: running clippers brought down on Sal's bald top and away again: use.clippers.bald.sal once, and no clip.cut row in the sound's log (bare scalp is no hair)  1879ms
+     ✓ running clippers brought to Donnie's crown as drawn and away again: clip.cut is one play row with loop and a key at the cut, and a stop row under that key when the clippers have left his hair (B3537 (3))  2153ms
+     ✓ running clippers brought to Vince's crown as drawn and away again: clip.cut is one play row with loop and a key at the cut, and a stop row under that key when the clippers have left his hair (B3537 (3))  1907ms
+     ✓ B11140: running clippers brought to Sal's grey behind his ear and away again: clip.cut is one play row with loop and a key at the cut of the grey, and a stop row under that key when the clippers have left his hair, on to his scalp or away; clip.buzz is not stopped  1945ms
+     ✓ running clippers that cut, then switched off: the index finger closes on them once more: a stop row is written under the key of clip.cut and no clip.cut play row is left open (B3537 (3))  1783ms
+     ✓ running clippers that cut, then dropped: the hand puts them down on the table where they were served: a stop row is written under the key of clip.cut and no clip.cut play row is left open (B3537 (3))  1923ms
+     ✓ running clippers that cut, then cleared: the night begins anew (the engine's onNewNight): a stop row is written under the key of clip.cut and no clip.cut play row is left open (B3537 (3))  2055ms
+     ✓ running clippers that cut, then cleared: the shop's loose clippers are gone (buying.looseItems holds none): a stop row is written under the key of clip.cut and no clip.cut play row is left open (B3537 (3))  2035ms
+     ✓ running clippers led straight from the lap to Donnie's crown as drawn pass his mustache: they cut his mustache as they pass and his mullet when they come to his hair, each once  2080ms
+     ✓ running clippers brought behind Donnie's neck, 45 mm behind the back of his mullet as his head's file has it, cut his mullet once, when the blade reaches it  2149ms
+     ✓ running clippers brought toward the near side of Donnie's mullet by a seated arm of the hands' model (the right shoulder over the seat, the two bones and the lean at the most) cut nothing before the blade is at his hair (the skin of his head as drawn or the box of his mullet): his mullet once if the blade reaches it, nothing if the arm ends short  2073ms
+     ✓ the clippers run at Donnie's forehead as drawn, 0.1 m over the top of his mustache, are at his skin: neither his mustache nor his mullet is cut (B11140; the old place, kept as a negative; world.men.Donnie.headDrawn, B3339)  1906ms
+     ✓ running clippers kept under Donnie's nose until his look goes between Sal and You: his turn onto the still blade ends the cut without a second offense  2111ms
+     ✓ the clippers, bought, taken and worked at the top of Sal's head as drawn: one bald contact, no extra offense as Sal moves under a stationary hand  1729ms
+     ✓ the hairspray, bought, taken and worked 0.17 m in front of Sal's face as drawn, further than 0.4 m from the table's stand-in eyes: the shop hears it sprayed at Sal (use.hairspray.spray.sal)  1665ms
+     ✓ the whiskey_bottle worked by the hand at Sal: the shop hears hands.drink.sal, once, and nothing on another man  1695ms
+     ✓ the whiskey_bottle worked by the hand at Donnie: the shop hears hands.drink.donnie, once, and nothing on another man  1786ms
+     ✓ the whiskey_bottle worked by the hand at Vince: the shop hears hands.drink.vince, once, and nothing on another man  1744ms
+     ✓ the beer worked by the hand at Sal: the shop hears hands.drink.sal, once, and nothing on another man  1615ms
+     ✓ the beer worked by the hand at Donnie: the shop hears hands.drink.donnie, once, and nothing on another man  1652ms
+     ✓ the beer worked by the hand at Vince: the shop hears hands.drink.vince, once, and nothing on another man  1558ms
+     ✓ the glass worked by the hand at Sal: the shop hears hands.drink.sal, once, and nothing on another man  1677ms
+     ✓ the glass worked by the hand at Donnie: the shop hears hands.drink.donnie, once, and nothing on another man  2006ms
+     ✓ the glass worked by the hand at Vince: the shop hears hands.drink.vince, once, and nothing on another man  1778ms
+     ✓ the tonic worked by the hand at Sal: the shop hears use.tonic.grow.sal, once, and nothing on another man  1634ms
+     ✓ the tonic worked by the hand at Donnie: the shop hears use.tonic.nothing.donnie, once, and nothing on another man  1805ms
+     ✓ the tonic worked by the hand at Vince: the shop hears use.tonic.nothing.vince, once, and nothing on another man  1733ms
+     ✓ the camera worked by the hand at Sal: the shop hears use.camera.shot.sal, once, and nothing on another man  1691ms
+     ✓ the camera worked by the hand at Donnie: the shop hears use.camera.shot.donnie, once, and nothing on another man  1869ms
+     ✓ the camera worked by the hand at Vince: the shop hears use.camera.shot.vince, once, and nothing on another man  1860ms
+     ✓ the extinguisher worked by the hand at Sal: the shop hears use.extinguisher.blast.sal, once, and nothing on another man  1820ms
+     ✓ the extinguisher worked by the hand at Donnie: the shop hears use.extinguisher.blast.donnie, once, and nothing on another man  1929ms
+     ✓ the extinguisher worked by the hand at Vince: the shop hears use.extinguisher.blast.vince, once, and nothing on another man  1631ms
+     ✓ the hairspray worked by the hand at Sal: the shop hears use.hairspray.spray.sal, once, and nothing on another man  1621ms
+     ✓ the hairspray worked by the hand at Donnie: the shop hears use.hairspray.spray.donnie, once, and nothing on another man  1683ms
+     ✓ the hairspray worked by the hand at Vince: the shop hears use.hairspray.spray.vince, once, and nothing on another man  1665ms
+     ✓ the clippers worked by the hand at Sal: the shop hears use.clippers.sides.sal, once, and nothing on another man  1694ms
+     ✓ the clippers worked by the hand at Donnie: the shop hears use.clippers.mullet.donnie, once, and nothing on another man  1858ms
+     ✓ the clippers worked by the hand at Vince: the shop hears use.clippers.hair.vince, once, and nothing on another man  2140ms
+     ✓ the hairspray, bought, taken and worked a forearm short of Donnie's face: the shop hears it sprayed at Donnie (use.hairspray.spray.donnie), at no other man, nothing else on a man, and he is wet with it (world.shop.marks.Donnie.wetUntil)  1763ms
+     ✓ the extinguisher, bought, taken, its pin pulled and squeezed a forearm short of Donnie's face: the blast is heard on Donnie (use.extinguisher.blast.donnie), at no other man, and he is frosted (world.shop.marks.Donnie.frostUntil)  1917ms
+     ✓ night.first, seed 2, 36,000 ticks: no throw, no work, no pour, no touch on a man and no hold on a man's glass is heard  21821ms
+     ✓ night.later, seed 1987, 36,000 ticks: no throw, no work, no pour, no touch on a man and no hold on a man's glass is heard  21072ms
+     ✓ night.first, seed 7, 36,000 ticks: no throw, no work, no pour, no touch on a man and no hold on a man's glass is heard  19907ms
+     ✓ firecrackers: the left hand takes the room's lighter and flicks it, the right takes the bought thing and brings it to the flame: use.firecrackers.string  3065ms
+     ✓ bottle_rocket: the left hand takes the room's lighter and flicks it, the right takes the bought thing and brings it to the flame: use.bottle_rocket.launch  2872ms
+     ✓ hairspray: the left hand takes the room's lighter and flicks it, the right takes the bought thing and brings it to the flame: use.hairspray.fire  2749ms
+     ✓ a pat on Donnie's shoulder: the hand comes slowly and rests (heard by the hands' witness, blockedBy: it stays heard with the shop's HEAD_MARGIN_M at 0)  419ms
+     ✓ a pat on Sal's bald head: the hand comes slowly and rests on the crown  345ms
+     ✓ Donnie's hair messed up: the hand rests on the crown of his head (heard by the hands' witness, blockedBy: it stays heard with the shop's HEAD_MARGIN_M at 0)  452ms
+     ✓ the ball, bought, taken and tossed at Sal: the table writes its hit on him and the shop hears use.ball.hit.sal, once, and nothing on another man  1563ms
+     ✓ the ball, bought, taken and tossed at Donnie: the table writes its hit on him and the shop hears use.ball.catch.donnie, once, and nothing on another man  1596ms
+     ✓ the darts, bought, taken and tossed at Sal: the table writes its hit on him and the shop hears use.darts.hit.sal, once, and nothing on another man  1469ms
+     ✓ the darts, bought, taken and tossed at Donnie: the table writes its hit on him and the shop hears use.darts.hit.donnie, once, and nothing on another man  1526ms
+     ✓ the dice, bought, taken and tossed at Sal: the table writes its hit on him and the shop hears hands.throw.sal, once, and nothing on another man  1426ms
+     ✓ the dice, bought, taken and tossed at Donnie: the table writes its hit on him and the shop hears hands.throw.donnie, once, and nothing on another man  1488ms
+     ✓ the quarters, bought, taken and tossed at Sal: the table writes its hit on him and the shop hears hands.throw.sal, once, and nothing on another man  1407ms
+     ✓ the quarters, bought, taken and tossed at Donnie: the table writes its hit on him and the shop hears hands.throw.donnie, once, and nothing on another man  1410ms
+     ✓ the peanuts, bought, taken and tossed at Sal: the table writes its hit on him and the shop hears hands.throw.sal, once, and nothing on another man  1396ms
+     ✓ the peanuts, bought, taken and tossed at Donnie: the table writes its hit on him and the shop hears hands.throw.donnie, once, and nothing on another man  1356ms
+     ✓ the whiskey_bottle, bought, taken and tossed at Sal: the table writes its hit on him and the shop hears hands.throw.sal, once, and nothing on another man  1536ms
+     ✓ the whiskey_bottle, bought, taken and tossed at Donnie: the table writes its hit on him and the shop hears hands.throw.donnie, once, and nothing on another man  1692ms
+     ✓ the camera, bought, taken and tossed at Sal: the table writes its hit on him and the shop hears hands.throw.sal, once, and nothing on another man  1482ms
+     ✓ the camera, bought, taken and tossed at Donnie: the table writes its hit on him and the shop hears hands.throw.donnie, once, and nothing on another man  1621ms
+     ✓ on Sal, a hand that comes slowly and rests on the crown: the shop hears its one event  305ms
+     ✓ on Donnie, a hand that comes slowly and rests on the cheek: the shop hears its one event  330ms
+     ✓ on Donnie, a hand that comes slowly and rests on the crown: the shop hears its one event  420ms
+     ✓ on Vince, a hand that comes slowly and rests on the crown: the shop hears its one event  321ms
+     ✓ the hand closes on Vince's toothpick (he holds on, pulls back or covers it): the shop raises its event once, and no pat of the landing that brought the hand there  340ms
+     ✓ the hand closes on Donnie's chain (he holds on, pulls back or covers it): the shop raises its event once, and no pat of the landing that brought the hand there  529ms
+     ✓ the hand closes on Vince's jacket (he holds on, pulls back or covers it): the shop raises its event once, and no pat of the landing that brought the hand there  368ms
+     ✓ an OPEN hand led to the same four places closes on nothing: no grab is heard (a pat, a touch of Sal's head or nothing, never the hold)  1319ms
+     ✓ a peanut is taken out of the bowl by a closed hand, led over Sal's glass and let go: peanut.in_glass is sent, once, and nothing else  1069ms
+     ✓ a peanut out of the bowl, let go over Sal's glass: the table makes the peanut, writes its own row, landed on glass.Sal, and the glass counts 1  1005ms
+     ✓ a peanut is taken out of the bowl by a closed hand and brought to the player's mouth: peanut.eat is sent, once, and the game says it once, of no man  824ms
+     ✓ a peanut out of the bowl, brought to the player's mouth: the table makes the peanut, writes its own row, eaten on You, counts 1 eaten, and the peanut is away  871ms
+     ✓ the table's own lighter: lit once (world.shop.lighterLit turns true on one tick), the talk's own name lighter.flick is raised once on that tick, of no man, and the game says it once as thing_done; the second closing of the same flick and the letting go raise no second one  967ms
+     ✓ a bought lighter: lit once (world.shop.lighterLit turns true on one tick), the talk's own name lighter.flick is raised once on that tick, of no man, and the game says it once as thing_done; the second closing of the same flick and the letting go raise no second one  1564ms
+     ✓ a banded stack off the player's own pile thrown at Vince hits him: hands.cash.vince once, and no other event on a man  616ms
+     ✓ a card the player let go a moment ago that the table says hit Sal is hands.cards.sal, heard once; the same row of a card no hand let go is not heard  753ms
+     ✓ the hand closes on Vince's pile of money (he holds on, pulls back or covers it): hands.grab.money.<man> once  537ms
+     ✓ the hand closes on Donnie's pile of money (he holds on, pulls back or covers it): hands.grab.money.<man> once  710ms
+     ✓ the hand closes on Sal's pile of money (he holds on, pulls back or covers it): hands.grab.money.<man> once  571ms
+     ✓ the hand closes on the player's OWN pile of money: it takes the stack, and no grab is heard  778ms
+     ✓ the hand closes on the cards dealt to Vince: hands.grab.cards.<man> once  1456ms
+     ✓ the hand closes on the cards dealt to Donnie: hands.grab.cards.<man> once  1325ms
+     ✓ Sal lifts the fan before the take closes at its old place: no phantom grab  1291ms
+     ✓ the left controller leans to Sal's exposed card on the felt: hands.grab.cards.sal once  3919ms
+     ✓ the table's cigar cutter, taken in the left hand and led to Vince's hand on the table: hands.cutter.vince once; led away and back within half a second it is not said again  819ms
+     ✓ the rocket, launched by a press, is said spent by the flight's end and by nothing else: use.bottle_rocket.spent once, on the tick world.shop.rocket.until  1062ms
+stdout | tests/shop.lateorder.test.ts > the joined engine: his last paid order at the night's end ends in one way, once (B1345, 2; B1379) > the last boombox held by the head to the night's end: every price asked once and before the end, on no tick two paid for and not handed over, 50 given back once, 3 handed over, the one pressed behind never paid for, the money whole on every tick
+MEASURED the last boombox held by the head to the night's end: 243 money_spent boombox 50; 1129 money_spent boombox 50; 2220 money_spent boombox 50; 2981 money_spent boombox 50; 2981 out_of_money; 2981 keys_offered; 4181 keys_kept; 4650 night_ended kept_keys playerDollars 50 givenBack 50; bought.4: queued > taking_payment > waiting; the queue on the tick before the end: ["bought.4 waiting paid"]; the end on 4181; given back [{"uid":"bought.4","item":"boombox","stacks":5,"dollars":50,"tick":4181,"phase":"waiting"}]; in the room bought.1 bought.2 bought.3
+
