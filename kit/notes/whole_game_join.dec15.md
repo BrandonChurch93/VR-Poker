@@ -1702,3 +1702,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 6:19 PM MT heartbeat (B13514, private, no production push). MEASURED on B13511 bytes: A+B keys/price controls b509 pass (5/5, 3/3, 12/12, 3/3, 11/11); early-up bench b512 0 ticks over 560 mm (stock b511 595.405/682.182 mm).
 - MEASURED bounds bench: idle pickup rows hash equal stock b513 vs A+B b514 (89778ce3e7e6 / fe18eac1a4b5); other hand parked: lean 0, parked roll moved 0, reach 559.999 mm on A+B (stock 595.405/682.182).
 - MEASURED small regression t23 (170dd8d55318b2ab, 16 cases): stock b515 12 failed | 4 passed; A+B b516 16 passed; tsc 0. Roll controls b507 running. UNKNOWN: cause of 1.796 mm two-move rest shift on A+B (probe b517 queued).
+
+- 6:33 PM MT heartbeat (B13551/B13553, private, no production push). MEASURED: my 517be503-equivalent mouse 6ef377fd + B13536 -> 97dd7b82131f0285; + B13545 -> f4659e14263bf12c (equals the lead's); + cleaned roll diff (A+B logic, comments only rewritten) -> afe2b2e95d8060dd; diff sent 6:32 PM (1,377 B gz).
+- MEASURED on B13511 bytes, A+B: switches bench rows hash equal stock with BOUND.on=true and HOVER.onArm=false; third-move bench: stock rest 1.838/3.677 mm from aim after a third move, A+B 1.838 mm after a second; drag-ante 3/3, regrab 3/3, contact 18/18, back 3/3, pile 1/1.
+- Guard STOPS at / 599 MiB (not results): letgo, drop, knockway, clearway (b522), table (b523). New-base jobs b525-b529 queued; / 600-619 MiB, /dev/shm 901 MiB.
