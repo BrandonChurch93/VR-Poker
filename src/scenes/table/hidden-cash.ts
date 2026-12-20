@@ -1,6 +1,6 @@
 // Kit 13 §7. A floor stack outside all six seated arms has no collector.
 // No timer or queue: re-read the same physical object and both views each step.
-import type { Inputs, Pose, Quat, Thing, Vec3, World } from "../../core/world";
+import type { EyePlanes, Inputs, Pose, Quat, StereoView, Thing, Vec3, World } from "../../core/world";
 import type { ManName } from "../../game/events";
 import { cashWhatOf } from "./cashkept";
 import { unstampMove } from "./handsteps";
@@ -75,8 +75,52 @@ function outside(head: Pose | undefined, input: Eyes, p: Vec3): boolean {
   return back > radius || clears(y, fy) || (valid(fx) && clears(x, fx));
 }
 
+// An explicit XR sample supersedes the legacy depth test, even at identity.
+// Validate every plane, not just the first one that excludes the sphere.
+const precision = 1e-6;
+function finiteRow(row: number[], length: number): boolean {
+  if (!Array.isArray(row) || row.length !== length) return false;
+  for (let i = 0; i < length; i++) if (!Number.isFinite(row[i])) return false;
+  return true;
+}
+
+function validHead(head: Pose): boolean {
+  return !!head && finiteRow(head.p, 3) && finiteRow(head.q, 4) && Math.abs(hyp4(...head.q) - 1) <= precision;
+}
+
+function currentStereo(w: World, input: Inputs, view: StereoView | null): view is StereoView {
+  if (!view || !Number.isSafeInteger(view.tick) || view.tick < 0 || view.tick !== w.tick || view.tick !== input.tick ||
+      input.xrHandoverAt !== undefined || input.desktopFovXDegrees !== undefined || input.desktopFovYDegrees !== undefined ||
+      !validHead(view.head) || !view.previous || !validHead(view.previous.head) ||
+      !validHead(input.head) || !validHead(w.hands.head)) return false;
+  // HANDS precedes TABLE and rounds the current pose to 1e-7. Its head is
+  // not a previous draw: several steps can share the same two XR frames.
+  return view.head.p.every((v,i) => v === input.head.p[i] && Math.abs(v-w.hands.head.p[i]) <= 1e-7) &&
+    view.head.q.every((v,i) => v === input.head.q[i] && Math.abs(v-w.hands.head.q[i]) <= 1e-7);
+}
+
+function clearsEye(eye: EyePlanes, p: Vec3): boolean {
+  if (!Array.isArray(eye) || eye.length !== 4) return false;
+  let outside = false;
+  for (const plane of eye) {
+    if (!finiteRow(plane, 4)) return false;
+    const [x,y,z,d] = plane;
+    const length = hyp3(x,y,z);
+    if (Math.abs(length - 1) > precision) return false;
+    const distance = x*p[0] + y*p[1] + z*p[2] + d;
+    if (!Number.isFinite(distance)) return false;
+    if (distance < -(radius + precision) * length) outside = true;
+  }
+  return outside;
+}
+
 export function restoreUnseen(w: World, input: Eyes, t: Thing, home: { at: Flat; q: Quat }): boolean {
-  const unseen = (p: Vec3) => outside(input?.head, input, p) && outside(w.hands.head, input, p);
+  const view = input.stereoView;
+  if (view !== undefined && !currentStereo(w, input, view)) return false;
+  const unseen = (p: Vec3) => view === undefined
+    ? outside(input.head, input, p) && outside(w.hands.head, input, p)
+    : clearsEye(view.left, p) && clearsEye(view.right, p) &&
+      clearsEye(view.previous.left, p) && clearsEye(view.previous.right, p);
   if (!unseen(t.p)) return false;
   // Preview the ordinary layout (including rail and supports) on a private
   // piece, never on the real one until there is room and both views miss it.
