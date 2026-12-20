@@ -1,10 +1,12 @@
 // Extra B14760 comparison window. Body and scene are loaded only after replay.
 import { strict as assert } from "node:assert";
-import { Quaternion, SkinnedMesh, Vector3 } from "three";
+import { BufferGeometry, Float32BufferAttribute, Matrix4, Mesh, Quaternion, SkinnedMesh, Vector3 } from "three";
+import { MeshBVH } from "three-mesh-bvh";
 import { config } from "../../src/core/config";
 import type { Thing, World } from "../../src/core/world";
 import { seatSal, type BuiltSal } from "../../src/scenes/sal/built/man";
-import { joinFromDisk } from "../../src/scenes/sal/built/testing";
+import { joinFromDisk, parseGlb } from "../../src/scenes/sal/built/testing";
+import { triangleDeepest } from "../../src/scenes/men/holds.tool";
 import { kindOf } from "../../src/scenes/table/kinds";
 import { TABLE } from "../../src/scenes/table/layout";
 import { replay } from "./replay";
@@ -15,19 +17,29 @@ while(night.engine.world.tick<6340){
   night.engine.step(1);
   if(night.engine.world.tick>=6277) worlds.push(structuredClone(night.engine.world));
 }
-function skin(man:BuiltSal,side:string){
+function skin(man:BuiltSal,side:string,glassMesh:BufferGeometry,stackMesh:BufferGeometry){
   const vertices:{mesh:SkinnedMesh;i:number;point:Vector3}[]=[];
+  const faces:number[]=[];
   man.root.traverse(mesh=>{
     if(!(mesh instanceof SkinnedMesh))return;
     const {skinIndex,skinWeight,position}=mesh.geometry.attributes;
     const keep=mesh.skeleton.bones.map(b=>/^(hand|(?:thumb|index|middle|ring|little)_[123])_[LR]$/.test(b.name)&&b.name.endsWith(side));
+    const indices=new Map<number,number>();
     for(let i=0;i<position.count;i++){
       let sum=0;
       for(let j=0;j<4;j++)if(keep[skinIndex.getComponent(i,j)])sum+=skinWeight.getComponent(i,j);
-      if(sum>=0.25) vertices.push({mesh,i,point:new Vector3()});
+      if(sum>=0.25) indices.set(i,vertices.push({mesh,i,point:new Vector3()})-1);
+    }
+    const idx=mesh.geometry.index;
+    for(let i=0;i<(idx?.count??position.count);i+=3){
+      const tri=[i,i+1,i+2].map(j=>indices.get(idx?idx.getX(j):j));
+      if(tri.every(k=>k!==undefined))faces.push(...tri as number[]);
     }
   });
   assert(vertices.length);
+  const geom=new BufferGeometry().setAttribute("position",new Float32BufferAttribute(new Float32Array(vertices.length*3),3));
+  geom.setIndex(faces);
+  let bvh:MeshBVH|undefined;
   const wrist=man.root.getObjectByName("hand_"+side)!;
   const elbow=man.root.getObjectByName("forearm_"+side)!;
   const last=new Vector3(),joint=new Vector3(),v=new Vector3();
@@ -74,6 +86,34 @@ function skin(man:BuiltSal,side:string){
         if(d<other){other=d;id=o.id;}
       }
     }
+    if(w.tick>=6279 && (glass<0.04 || stack<0.02)){
+      vertices.forEach(({point:p},i)=>geom.attributes.position.setXYZ(i,p.x,p.y,p.z));
+      if(!bvh)bvh=new MeshBVH(geom);else bvh.refit();
+      const matrix=(o:Thing)=>new Matrix4().compose(new Vector3(...o.p),new Quaternion(...o.q),new Vector3(1,1,1));
+      if(glass<0.04){
+        const g=w.things.list.find(x=>x.id==="glass.Sal")!;
+        const pose=matrix(g);
+        const surface=bvh.closestPointToGeometry(glassMesh,pose)!.distance;
+        const inv=pose.invert();
+        const local=vertices.map(({point})=>point.clone().applyMatrix4(inv).toArray());
+        let deep=glass;
+        const [x,y]=kindOf("glass").size;
+        for(let i=0;i<faces.length;i+=3){
+          const a=local[faces[i]],b=local[faces[i+1]],c=local[faces[i+2]];
+          if([0,1,2].some(j=>Math.min(a[j],b[j],c[j])>(j===1?y:x)/2+Math.max(deep,0) ||
+            Math.max(a[j],b[j],c[j])<-(j===1?y:x)/2-Math.max(deep,0)))continue;
+          deep=Math.min(deep,triangleDeepest(a,b,c,x/2,y/2));
+        }
+        console.log("glass",w.tick,side,"mesh gap",mm(surface),"solid cylinder",mm(deep));
+      }
+      if(stack<0.02){
+        const hits:string[]=[];
+        for(const o of w.things.list)if(o.kind==="stack" && o.where==="table" && gap(o,0.02)<0.02){
+          if(bvh.intersectsGeometry(stackMesh,matrix(o)))hits.push(o.id);
+        }
+        console.log("stack intersections",w.tick,side,hits.join(",")||"none");
+      }
+    }
     return {t:w.tick,side,step,move,flex,felt,rail,glass,stack,bill,other,id,money};
   };
 }
@@ -81,7 +121,11 @@ const mm=(n:number)=>Number.isFinite(n)?+(1000*n).toFixed(3):"-";
 for(const tier of ["rough","film"] as const){
   const man=await joinFromDisk(tier);
   seatSal(man,config);
-  const both=["L","R"].map(side=>skin(man,side));
+  const props=await parseGlb("public/models/table/table_props."+tier+".glb");
+  const glass=props.scene.getObjectByName("tablethingwhiskey-glass") as Mesh;
+  const stack=props.scene.getObjectByName("tablethingbanded-stack") as Mesh;
+  console.log("measuring",tier);
+  const both=["L","R"].map(side=>skin(man,side,glass.geometry,stack.geometry));
   const rows=worlds.flatMap(w=>{
     man.drawAt(w,w.tick);
     man.root.updateMatrixWorld(true);
