@@ -41,7 +41,7 @@ import * as tableScene from "../scenes/table";
 import { handsOfPress, HANDS_PRESS, IN_THE_ROOM_FROM_THE_START, SHOP_GAGS, USE_PRESS, useOfPress, type GagStep } from "./gags";
 import { crackersLanded, cutterHeard, grabsHeard, newNoiseMemory, newWorkMemory, noisesHeard, peanutsEatenCount, peanutsInGlassHeard, poursHeard, strikesHeard, throwsHeard, touchesHeard, worksHeard } from "./hears";
 import { cashSpendOf } from "../scenes/table/cashkept";
-import type { ItemUseAction } from "./items";
+import { HAND_CUTS, stopClippersBuzz, stopClippersCut, type ItemUseAction } from "./items";
 import { rocketLiesOnTheFelt, shopRocketOf } from "./rocket";
 import { keepStep, newKeepMemory } from "./vincekeeps";
 import { crackerJolt, placeOfThing, rocketJolt } from "./jolt";
@@ -929,6 +929,14 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           delete world.shop.sprayStream;
           workMemory.mist.left = workMemory.mist.right = null;
           workMemory.armed.left = workMemory.armed.right = null;
+          for (const id of workMemory.buzzing) {
+            workMemory.on.delete(id);
+            workMemory.zoneAt.delete(id);
+          }
+          workMemory.buzzing.clear();
+          workMemory.cutting.clear();
+          workMemory.cuttingVoices.clear();
+          workMemory.clipKept.clear();
           engine.onNewNight();
           flameOwner = undefined;
           coinMemory = newCoinMemory();
@@ -1045,6 +1053,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         // What the hand that holds a thing did with it: the index finger closed on it anew, or it came to a man.
         orders.clear();
         streams.length = 0;
+        let workedClippers = false;
         for (const heard of worksHeard(world, inputs, workMemory, engine.config, orders, streams)) {
           // The launch's name of the thing held to the flame goes beside the use, not in it (B6023 (3)).
           const named = heard.item === "bottle_rocket" && heard.kind === "launch" && typeof heard.thing === "string" ? heard.thing : null;
@@ -1054,7 +1063,13 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
             const flick = use.item === "lighter" && use.kind === "flick";
             const before = engine.recovery.room.lighterLit;
             const source = flick ? workMemory.litHeld : named;
-            giveUse(engine, use, source, orders.get(heard), false, heard.mounted);
+            const uid = orders.get(heard);
+            if (use.item === "clippers" && uid) {
+              // Replace this pair's old contact only. Only a successful cut adds it back.
+              workedClippers = true;
+              workMemory.cuttingVoices.delete(uid);
+              giveUse(engine, { ...use, [HAND_CUTS]: workMemory.cuttingVoices }, source, uid);
+            } else giveUse(engine, use, source, uid, false, heard.mounted);
             if (flick && !before && engine.recovery.room.lighterLit) flameOwner = source ?? undefined;
             // THE SNAP'S OWN CAMERA AT THE FLASH (the lead's B9519): the pose the snap's man was read on, kept for the print's picture.
             if (use.item === "camera" && use.kind === "snap") {
@@ -1066,6 +1081,12 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
             // The hand action was already counted by note("work", use) above.
             if (use.item === "lighter" && use.kind === "flick") engine.raiseTableName("lighter.flick");
           }
+        }
+        // One keyed loop of each kind. A same-tick change of hands must not
+        // stop/restart a voice, regardless of which hand was read first.
+        if (workedClippers) {
+          if (!workMemory.cuttingVoices.size) stopClippersCut(engine.recovery, engine.tick, engine.sounds);
+          if (!workMemory.buzzing.size) stopClippersBuzz(engine.recovery, engine.tick, engine.sounds);
         }
         // Continue the loop without recording hundreds of new trigger presses.
         for (const use of streams) if (usableNow(engine, use.item)) giveUse(engine, use, null, orders.get(use));

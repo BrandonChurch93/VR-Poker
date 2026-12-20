@@ -43,6 +43,11 @@ export type HandOnManAction =
 
 export type ClippersZone = "mullet" | "mustache" | "hair" | "sides" | "bald" | "newhair" | "skin";
 
+// Only the two-hand reader settles stops after both hands. A script or a single
+// engine use still owns its own stops. The private hand state is not a press.
+export const HAND_CUTS = Symbol("clippers cutting this tick");
+type Clippers = { readonly item: "clippers"; readonly [HAND_CUTS]?: Set<string> };
+
 export type ItemUseAction =
   // Buy it again (6)
   | { readonly item: "lighter"; readonly kind: "flick" }
@@ -95,13 +100,13 @@ export type ItemUseAction =
       readonly displacedProtected?: readonly { id: string; kind: string }[];
     }
   | { readonly item: "extinguisher"; readonly kind: "release" }
-  | { readonly item: "clippers"; readonly kind: "switch_on" }
-  | { readonly item: "clippers"; readonly kind: "switch_off" }
+  | (Clippers & { readonly kind: "switch_on" })
+  | (Clippers & { readonly kind: "switch_off" })
   /** The hand let go of running clippers (dropped, put down, thrown): they stop, with no click of the switch. */
-  | { readonly item: "clippers"; readonly kind: "let_go" }
+  | (Clippers & { readonly kind: "let_go" })
   /** Running clippers that cut have left his hair (heard by the hands: src/shop/hears.ts): the cut's voice ends. */
-  | { readonly item: "clippers"; readonly kind: "left_hair" }
-  | { readonly item: "clippers"; readonly kind: "cut"; readonly man: ManName; readonly zone: ClippersZone }
+  | (Clippers & { readonly kind: "left_hair" })
+  | (Clippers & { readonly kind: "cut"; readonly man: ManName; readonly zone: ClippersZone })
   | { readonly item: "tonic"; readonly kind: "open" }
   | { readonly item: "tonic"; readonly kind: "shake_on_man"; readonly man: ManName };
 
@@ -670,15 +675,17 @@ export const applyItemUseAction = (
       if (action.kind === "switch_off" || action.kind === "let_go") {
         // Switched off: the click, and the voice ends. Let go of: the voice ends, no click (nobody threw the switch).
         if (action.kind === "switch_off") sounds.push({ id: "clip.off", tick, source: "clippers" });
-        stopClippersCut(recovery, tick, sounds);
-        stopClippersBuzz(recovery, tick, sounds);
+        if (!action[HAND_CUTS]) {
+          stopClippersCut(recovery, tick, sounds);
+          stopClippersBuzz(recovery, tick, sounds);
+        }
         return { events: [], sounds, notes };
       }
       if (action.kind === "left_hair") {
-        stopClippersCut(recovery, tick, sounds);
+        if (!action[HAND_CUTS]) stopClippersCut(recovery, tick, sounds);
         return { events: [], sounds, notes };
       }
-      return resolveClippersCut(recovery, action.man, action.zone, tick, heldItem);
+      return resolveClippersCut(recovery, action.man, action.zone, tick, heldItem, action[HAND_CUTS]);
 
     case "tonic":
       if (action.kind === "open") {
@@ -778,25 +785,30 @@ const resolveClippersCut = (
   zone: ClippersZone,
   tick: number,
   heldItem: HeldItemContext | null,
+  cuts?: Set<string>,
 ): ActionEffect => {
   const sounds: ShopSoundHook[] = [];
   const notes: string[] = ["no_injury_clippers_cut_hair_only"];
+  const cut = () => {
+    if (heldItem) cuts?.add(heldItem.uid);
+    startClippersCut(recovery, tick, man, sounds);
+  };
   // Contact with a new part of the same head need not produce a left_hair edge. A bald or
   // already clipped part ends just the cutting loop. The independent motor keeps running.
   const bare = (event: "use.clippers.bald.sal" | "use.clippers.skin.sal" | "use.clippers.skin.vince" | "use.clippers.skin.donnie"): ActionEffect => {
-    stopClippersCut(recovery, tick, sounds);
+    if (!cuts) stopClippersCut(recovery, tick, sounds);
     return { events: [{ event, heldItem }], sounds, notes };
   };
 
   if (man === "Donnie") {
     if (zone === "mustache" && recovery.hair.donnieMustacheWhole) {
       recovery.hair.donnieMustacheWhole = false;
-      startClippersCut(recovery, tick, "Donnie", sounds);
+      cut();
       return { events: [{ event: "use.clippers.mustache.donnie", heldItem }], sounds, notes };
     }
     if ((zone === "mullet" || zone === "hair") && !recovery.hair.donnieMulletCut) {
       recovery.hair.donnieMulletCut = true;
-      startClippersCut(recovery, tick, "Donnie", sounds);
+      cut();
       return { events: [{ event: "use.clippers.mullet.donnie", heldItem }], sounds, notes };
     }
     return bare("use.clippers.skin.donnie");
@@ -805,7 +817,7 @@ const resolveClippersCut = (
   if (man === "Vince") {
     if (zone === "hair" && !recovery.hair.vinceHairCut) {
       recovery.hair.vinceHairCut = true;
-      startClippersCut(recovery, tick, "Vince", sounds);
+      cut();
       return { events: [{ event: "use.clippers.hair.vince", heldItem }], sounds, notes };
     }
     return bare("use.clippers.skin.vince");
@@ -815,7 +827,7 @@ const resolveClippersCut = (
   if (recovery.hair.salBald) {
     if (zone === "sides" && !recovery.hair.salSidesCut) {
       recovery.hair.salSidesCut = true;
-      startClippersCut(recovery, tick, "Sal", sounds);
+      cut();
       return { events: [{ event: "use.clippers.sides.sal", heldItem }], sounds, notes };
     }
     return bare(zone === "bald" ? "use.clippers.bald.sal" : "use.clippers.skin.sal");
@@ -823,7 +835,7 @@ const resolveClippersCut = (
     // Sal has tonic hair: sides/bald events are no longer raised; use newhair while hair remains, else skin.
     if ((zone === "newhair" || zone === "hair" || zone === "sides" || zone === "bald") && !recovery.hair.salNewHairCut) {
       recovery.hair.salNewHairCut = true;
-      startClippersCut(recovery, tick, "Sal", sounds);
+      cut();
       return { events: [{ event: "use.clippers.newhair.sal", heldItem }], sounds, notes };
     }
     return bare("use.clippers.skin.sal");

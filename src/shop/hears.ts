@@ -491,6 +491,8 @@ export interface WorkMemory {
   litHeld: string | null;
   /** The clippers whose cut was heard and that have not left his hair since, by id: when they leave it the cut's voice ends (the use `left_hair`; the lead's B3537 (3)). */
   cutting: Set<string>;
+  /** Contacts that actually cut hair, not skin, an already cut part or a dodge. */
+  cuttingVoices: Set<string>;
   /** The man a held thing came to and has not left, by thing id (LEAVE_SEAM_M); null once it left him. */
   at: Map<string, ManName | null>;
   /** The place that trails a held tonic by a resting hand's jitter (`trailed`), by thing id: the bottle is on the move on a tick it draws this place after it (B13096). */
@@ -548,6 +550,7 @@ export const newWorkMemory = (): WorkMemory => ({
   lighterPut: new Map(),
   litHeld: null,
   cutting: new Set(),
+  cuttingVoices: new Set(),
   at: new Map(),
   tonicTrail: new Map(),
   tonicGone: new Map(),
@@ -783,8 +786,12 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     mem.on.delete(id);
     mem.zoneAt.delete(id);
     mem.cutting.delete(id);
+    // The last pair may already be gone from inventory, so no use will dispatch.
+    mem.cuttingVoices.delete(id);
     mem.clipKept.delete(id);
-    out.push({ item: "clippers", kind: "let_go" });
+    const release: WorkedUse = { item: "clippers", kind: "let_go" };
+    orders?.set(release, id);
+    out.push(release);
   }
   // THE LIGHTER LET GO OF WITH ITS FLAME UP: the lid shuts (put down, dropped, thrown or gone, as the clippers stop).
   // Only a lighter a HAND held lit: a flame a script raised with no hand on a lighter is not shut by this.
