@@ -307,12 +307,18 @@ const serveGateOf = (world: Readonly<World>, c: ShowcaseConfig, withRoom: boolea
   // itself. The table and the actual collection still gate the reach.
   const callAtRest = sal.action === "call the ante" && ridesRest(sal);
   const holdNewPrice = !handBack && !callAtRest && sal.action !== "idle" && world.tick < sal.actionUntil;
+  const freeForPrice = holdNewPrice && !salTakesMoney && !salDealing && !level1TalkActive && !tableWaitsOnSal &&
+    !sal.queue.length && !sal.awaits.length && !sal.inbox.some(r => r.must || r.action);
+  // Before the first hand, the opening conversation can hold start_hand past
+  // its due tick. Squaring the deck is idle business here, not the deal. In a
+  // quiet gap we can ask for loose cash, never move his hands or break a roll.
+  const openingSquare = freeForPrice && sal.action === "square the deck" && hisStepDue && next.what === "start_hand" &&
+    world.game.started && world.game.view?.handNumber === 0 && world.game.view.stage === "none" &&
+    !world.talk.speaking.length && !(world.things.owed ?? []).some(row => row.hand === "Sal" && row.stacks > 0);
   // A puff is idle business with no item to put down. During the sale's own
   // banter we may register a repeat, not start Sal's hand or interrupt a job.
   // The actual head is only known after this tick's touches have been read.
-  const repeatOf = holdNewPrice && sal.action === "puff his cigar" && !hisStepDue &&
-    !salTakesMoney && !salDealing && !level1TalkActive && !tableWaitsOnSal &&
-    !sal.queue.length && !sal.awaits.length && !sal.inbox.some(r => r.must || r.action)
+  const repeatOf = freeForPrice && sal.action === "puff his cigar" && !hisStepDue
     ? saleBeingAnswered(world) : undefined;
   // At the end of a take, his own shop line can independently hold a betting turn.
   // Only the interruptible reach can use this gap: the turn still owns his hands when
@@ -345,6 +351,7 @@ const serveGateOf = (world: Readonly<World>, c: ShowcaseConfig, withRoom: boolea
     ...(sal.action === "take the money" && sal.args[0] === "purchase" && world.tick < sal.actionUntil ? { collectingPrice: true } : {}),
     tableWaitsOnSal,
     ...(holdNewPrice ? { holdNewPrice: true } : {}),
+    ...(openingSquare ? { openingSquare: true } : {}),
     ...(repeatOf ? { repeatOf } : {}),
     ...(afterTake !== undefined ? { paidTakeSince: afterTake } : {}),
     anteOwedDollars,

@@ -175,6 +175,8 @@ export interface ServeGate {
   /** Only for an ordinary, as yet unasked price. Sal cannot start collecting it in this gap.
    * Does not hold a debit already asked, a paid order, or a price required before clearing room. */
   readonly holdNewPrice?: boolean;
+  /** A silent gap before hand one. Only a queued price in loose stacks may be registered. */
+  readonly openingSquare?: boolean;
   /** Last delivery still being answered. Only the price of a fresh repeat can share that gap. */
   readonly repeatOf?: Readonly<ShopBought>;
   /** Start of the take just finished in a gap while his own voice holds his turn.
@@ -770,16 +772,16 @@ export const stepServeQueue = (
             short.push({ orderId: next.orderId, uid: next.uid, itemId: next.itemId });
             continue;
           }
-          // A repeat uses only loose money not needed for poker. Never bring a
+          // An early request uses only loose money not needed for poker. Never bring a
           // roll break, clearing, or an all-in forward. The usual confirmation
           // and physical collection must still finish before Sal reaches under.
           if (gate.holdNewPrice) {
             const sale = gate.repeatOf;
             const last = buying.purchaseHistory.at(-1);
             const hand = gate.handTakes;
-            if (!sale || !last || last.uid !== sale.uid || last.tick !== sale.tick ||
-                last.itemId !== sale.item || next.itemId !== last.itemId ||
-                next.orderedAtTick <= last.tick || next.phase !== "queued" ||
+            const freshRepeat = sale && last && last.uid === sale.uid && last.tick === sale.tick &&
+              last.itemId === sale.item && next.itemId === last.itemId && next.orderedAtTick > last.tick;
+            if ((!gate.openingSquare && !freshRepeat) || next.phase !== "queued" ||
                 call.go.length || gate.dealImminent || bet > 0 || (gate.clearingBetDollars ?? 0) > 0 ||
                 !hand || hand.busy || hand.owed || hand.priceOwed || hand.rollBroken ||
                 !wallet || wallet.looseStacks * c.game.stackValue < next.paidDollars + (gate.anteOwedDollars ?? 0) ||
