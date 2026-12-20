@@ -1,0 +1,181 @@
+RUN  v4.1.12 /home/user/workspace/pour
+
+stdout | tests/table.pour.test.ts > the pour fills a glass (B8051) > the player's own glass: the bottle leant over it fills it litre for litre at no more than the mouth's flow; one pour.own on the tick 0.03 l is in, none after; stood up, the pour ends on that tick and no drink is lost
+MEASURED the whiskey bottle (0.3000 l) leant 82.0 degrees over glass.You, mouth 0.00 mm off the place asked: in 60 ticks the glass went 0.500 to 0.676 of full, most in one tick 0.766 ml (the mouth lets 1.000); pour.own rows 1, at +41 ticks, on You, id whiskey_bottle; wet undefined.
+MEASURED stood up after 60 ticks: the glass 0.6763 then 0.6763 and 0.6763 after 90 more; the bottle's fill 0.3436, behind its mouth 0 l; the two hold 0.420000 l of 0.420000.
+
+stdout | tests/table.pour.test.ts > the pour fills a glass (B8051) > the flow follows the lean (B8200): past the lean where the bottle begins to lose by POUR.riseRad and more, the mouth's whole flow leaves each tick; nearer, the root of the lean's share of it; stood up a degree and a half a tick from 115 degrees, no tick lets more go than the one before, the last lets no more go than the rule gives one tick's turn past that lean and a tenth, none leaves once the lean holds it all, and the glass is not run over
+MEASURED the whiskey bottle 0.354 full at the end, beginning to lose at 75.3 degrees before and 76.9 after: at 115 degrees 1000 mm3 a tick (the whole flow 1000); stood up 1.5 degrees a tick, drink left on 25 ticks, 22.4 ml, the last at 77.5 degrees 231 mm3; the glass 0.643; ticks off the rule 0. Headset: UNKNOWN.
+
+stdout | tests/table.pour.test.ts > the pour fills a glass (B8051) > run over: the glass is never over full; one pour.overfill on the first tick it runs over; what ran over is wet at the glass's foot on the felt, and the litres add up
+MEASURED the bottle leant 100 degrees over glass.You for 420 ticks: the glass's fill at most 1, first ran over at +120; pour.overfill rows 1 at +120, on You; wet 0.1800 l on the felt at (0.238, 0.740, 0.328), the glass at (0.238, 0.328); bottle 0.0000 l, glass 0.2400 l, of 0.4200 l.
+
+stdout | tests/table.pour.test.ts > the pour fills a glass (B8051) > for a man: over Vince's glass the row is pour.for on Vince, once; over Sal's and Donnie's the same with their names
+MEASURED the bottle leant 82 degrees over each man's glass for 90 ticks:
+  Vince: glass 0.500 to 0.753; rows pour.for on Vince
+  Sal: glass 0.500 to 0.753; rows pour.for on Sal
+  Donnie: glass 0.500 to 0.753; rows pour.for on Donnie
+
+stdout | tests/table.pour.test.ts > the pour fills a glass (B8051) > beside the glass: a stream 60 mm off the rim's middle fills nothing, lands wet on the felt under the mouth, and no row names a pour
+MEASURED the stream 60 mm beside glass.You for 60 ticks: the glass 0.5 to 0.5; wet 0.0423 l on the felt, 0.000 mm from under the mouth, last on tick 81 of 81; activity rows 0.
+
+stdout | tests/table.pour.test.ts > the pour fills a glass (B8051) > a sealed beer leant over the glass pours nothing; open, it fills the glass with beer; a broken glass takes nothing
+MEASURED a bought beer leant 100 degrees over the emptied glass.You: sealed 60 ticks, fill 1 kept, 0 spill rows, glass 0; open 60 ticks, glass 0.208 of beer; the glass broken 60 ticks, glass 0.000, wet on the felt.
+
+ ✓  unit  tests/table.pour.test.ts (6 tests) 1920ms
+     ✓ the player's own glass: the bottle leant over it fills it litre for litre at no more than the mouth's flow; one pour.own on the tick 0.03 l is in, none after; stood up, the pour ends on that tick and no drink is lost  1365ms
+stdout | tests/table.drinks.test.ts > the player drinks (B8051) > a glass at his mouth: one sip on the first tick drink goes in, at his mouth, on You; what left the glass is drunk and nothing is wet; held there and leant further, no second row; lowered and brought back, a second sip
+MEASURED glass.You (fill 0.5) with its mouth 30.0 mm from the player's: leant 60 degrees its fill 0.3146 (the most at that lean 0.3146), sip rows 1 at +0, on You, speed 0.300 l/s; leant 75 its fill 0.1460, sip rows 1, drunk in the visit 84.96 ml of 84.96 lost; lowered 60 ticks and back at 85: sip rows 2; wet undefined; spill rows 3.
+
+stdout | tests/table.drinks.test.ts > the player drinks (B8051) > the whiskey bottle at his mouth says drink.bottle, a beer says beer.drink, once each; an empty glass at his mouth says nothing
+MEASURED at the player's mouth, leant 100 degrees:
+  whiskey_bottle: fill 0.4 to 0.000 with 0.180 l behind its mouth, drunk 120.0 ml in 120 ticks; rows drink.bottle on You; wet undefined
+  beer_bottle: fill 1 to 0.000 with 0.255 l behind its mouth, drunk 100.0 ml in 120 ticks; rows beer.drink on You; wet undefined
+  glass: fill 0 to 0.000 with 0.000 l behind its mouth, drunk 0.0 ml in 120 ticks; rows none; wet undefined
+
+stdout | tests/table.drinks.test.ts > the glass held up (B8053: by the talk's measures) > over the middle: no row before 0.5 s, one glass.up on middle on that tick, none more while it stays; under 0.25 m over the felt none; brought down and up near Vince's glass, one on Vince
+MEASURED glass.You held up: 0.240 m over the felt at the middle for 90 ticks, 0 rows; 0.26 m: glass.up on middle at +30 ticks, 1 row in 151; then 0.300 m over the felt, 0.351 m from the middle and 0.364 m from glass.Vince: rows middle, Vince.
+
+stdout | tests/table.drinks.test.ts > the clink > two glasses in his two hands brought together at 0.3 m/s: one glass.clink on the tick they meet, of one of them on the other, at the closing speed, between the two; held together, none more; parted and met again, a second
+MEASURED two glasses in two hands closed at 0.3 m/s: met (3 mm) on tick 151; glass.clink rows 1 on tick 151, id bought.1 on glass.You, speed 0.300 m/s, at (0.000, 1.097, 0.600); held together 60 ticks: 1 rows; parted to 50 mm and met again: 2 rows.
+
+stdout | tests/table.drinks.test.ts > a man's sip > half way through a sip of Vince's his glass holds MAN_SIP_L less, once; a cut sip takes nothing
+MEASURED Vince's sip of 120 ticks: his glass 0.5 for the first 60 ticks (0.5), 0.4750 on tick +60, 0.4750 200 ticks on; a cut sip: 0.4750; MAN_SIP_L 0.006.
+
+ ✓  unit  tests/table.drinks.test.ts (5 tests) 2207ms
+     ✓ a glass at his mouth: one sip on the first tick drink goes in, at his mouth, on You; what left the glass is drunk and nothing is wet; held there and leant further, no second row; lowered and brought back, a second sip  1317ms
+     ✓ the whiskey bottle at his mouth says drink.bottle, a beer says beer.drink, once each; an empty glass at his mouth says nothing  442ms
+stdout | tests/table.beercap.test.ts > a beer is taken from the case (B8053, batch 4; C4.m01) > an empty hand that closes in the case's open top is given a full beer with its cap on, and its hold of it says beer.take once; a hand that closes beside the case makes none; the case gives twelve a night
+[beercap] the hand closed in the case's top: beer_bottle.0 made on tick 15, sealed, fill 1; beer.take on tick 16; 11 left in the case
+[beercap] beers the case gave in the night: 12; left 0; beer.take rows 12
+
+stdout | tests/table.beercap.test.ts > the cap (B8053, batch 4; C4.m02, C4.m03) > the struggle: the beer in the right hand and the left hand, empty and closed, at its cap: no row before 4 s, one beer.struggle row at 4 s, none after; the cap stays on, and leant over it pours nothing
+[beercap] the left hand at the cap: beer.struggle on tick 420, 240 ticks after it closed there; the cap on; leant 120 degrees sealed: fill 1, no spill row
+
+stdout | tests/table.beercap.test.ts > the cap (B8053, batch 4; C4.m02, C4.m03) > the pop: the opener in the left hand at the cap of the beer in the right hand for 0.25 s: one beer.pop row, the cap off, a cap thing leaves the mouth upward and comes to rest; the opened beer leant over pours; the opener 150 mm from the cap pops nothing
+[beercap] the opener at the cap: beer.pop on tick 129, 15 ticks after it came there; the cap cap.3 came to rest where "floor" on "floor" at (0.122, 0.003, 0.750), 372 mm from the mouth in plan
+[beercap] the opened beer leant 120 degrees for 2 s: fill 0.000; rows of it: spill
+
+stdout | tests/table.beercap.test.ts > the cap (B8053, batch 4; C4.m02, C4.m03) > a sealed beer standing on the felt is opened by the opener held at its cap, and a beer whose cap is off says no struggle
+[beercap] standing on the felt: popped by the held opener, beer.pop rows 1; open, the other hand at its mouth 5 s: beer.struggle rows 0
+
+ ✓  unit  tests/table.beercap.test.ts (4 tests) 1713ms
+     ✓ an empty hand that closes in the case's open top is given a full beer with its cap on, and its hold of it says beer.take once; a hand that closes beside the case makes none; the case gives twelve a night  1065ms
+stdout | tests/table.shortpour.test.ts > a short pour and a cracked shell (B8124) > a splash of under 0.03 l by hand says one pour.short, POUR.shortSeconds after the last of it, and no pour.own; the pour after it is a new one, named pour.own by its own 0.03 l
+MEASURED a short pour: 10.5 ml in, last on tick 35, "pour.short" on tick 50 (+15); the pour after: "pour.own" on tick 259, no second "pour.short"
+
+stdout | tests/table.shortpour.test.ts > a short pour and a cracked shell (B8124) > a peanut in his hand is cracked once on the first tick it is within CRACK.nearM of his mouth, before it is eaten; held far or thrown past his mouth it is not
+MEASURED a cracked shell: "peanut.crack" on tick 86, 242 mm from his mouth (within 250); "eaten" on tick 98 (within 100); a thrown one passed 102 mm from his mouth: no row
+
+ ✓  unit  tests/table.shortpour.test.ts (3 tests) 883ms
+     ✓ a splash of under 0.03 l by hand says one pour.short, POUR.shortSeconds after the last of it, and no pour.own; the pour after it is a new one, named pour.own by its own 0.03 l  601ms
+stdout | tests/table.beer.test.ts > a bought beer holds beer (B2817, 5) > made full: the bought beer is a thing that holds liquid, its fill the one the table names for it, over 0; the bought whiskey bottle and the bought glass as before
+MEASURED the bought beer: kind beer_bottle, fill 1, where table; the bought whiskey bottle: fill 1.
+
+stdout | tests/table.beer.test.ts > a bought beer holds beer (B2817, 5) > it pours: held upright it loses nothing; leant 45, 80 and 120 degrees it loses beer at each lean, a spill row names it each time, its fill is the most a bottle of its shape holds at that lean, and past the level it is empty; the rows' amounts sum to what it lost
+MEASURED a bought beer held at (0.1, 1.0, 0.45), full 1:
+  leant 45 degrees (read 45.0): fill 1.000 to 0.870, the most at that lean 0.870; 1 spill rows, 0.130 in all
+  leant 80 degrees (read 80.0): fill 0.870 to 0.338, the most at that lean 0.338; 1 spill rows, 0.532 in all
+  leant 120 degrees (read 120.0): fill 0.338 to 0.000, the most at that lean 0.000; 1 spill rows, 0.338 in all
+
+stdout | tests/table.beer.test.ts > a bought beer holds beer (B2817, 5) > it spills: a full beer put on its side on the felt writes a tipped row and one spill row of its whole fill, and is empty; an empty one writes no spill row
+MEASURED a bought beer, fill 1, put on its side: 1 tipped rows, 1 spill rows (1.000) on felt; its fill after 0.
+
+ ✓  unit  tests/table.beer.test.ts (4 tests) 645ms
+     ✓ made full: the bought beer is a thing that holds liquid, its fill the one the table names for it, over 0; the bought whiskey bottle and the bought glass as before  527ms
+stdout | tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Sal: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink
+MEASURED Sal: full glass 316 hit Sal fast, 316 spill Sal 0.50 -> hands.drink.sal (liquid.thrown); dry glass 467 hit Sal fast -> hands.throw.sal (hit.body)
+
+stdout | tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Vince: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink
+MEASURED Vince: full glass 518 hit Vince fast, 518 spill Vince 0.50 -> hands.drink.vince (liquid.thrown); dry glass 668 hit Vince fast -> hands.throw.vince (hit.body)
+
+stdout | tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Donnie: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink
+MEASURED Donnie: full glass 318 hit Donnie fast, 318 spill Donnie 0.50 -> hands.drink.donnie (liquid.thrown); dry glass 467 hit Donnie fast -> hands.throw.donnie (hit.body)
+
+ ✓  unit  tests/shop.wetglass.test.ts (5 tests) 3870ms
+     ✓ Sal: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink  1717ms
+     ✓ Vince: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink  910ms
+     ✓ Donnie: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink  589ms
+     ✓ Vince at tick 300: one drink, then a floor break; the same shards cannot be picked up  334ms
+     ✓ a glass never filled, thrown at Sal: hands.throw once, no drink, no spill  316ms
+ ✓  unit  tests/whiskey-source/pour.test.ts (10 tests) 37648ms
+   ✓ Vince: 'whiskey_bottle', spare 'none', release false → null  4638ms
+   ✓ Vince: 'whiskey_bottle', spare 'felt', release false → null  4035ms
+   ✓ Vince: 'whiskey_bottle', spare 'right', release false → null  4035ms
+   ✓ Vince: 'whiskey_bottle', spare 'right', release true → null  3847ms
+   ✓ Vince: 'bought.1', spare 'none', release false → 'bought.1'  3470ms
+   ✓ Vince: 'bought.1', spare 'none', release true → null  2807ms
+   ✓ Vince: 'bought.2', spare 'felt', release false → 'bought.2'  3397ms
+   ✓ Vince: 'bought.2', spare 'right', release false → 'bought.2'  5324ms
+   ✓ Vince: 'bought.2', spare 'right', release true → null  4416ms
+   ✓ Vince: 'press', spare 'felt', release false → 'bought.1'  1636ms
+ ✓  unit  tests/shop.drinksound.test.ts (4 tests) 8ms
+stdout | tests/room.shaders.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+ ❯  browser  tests/room.shaders.test.ts (2 tests | 2 failed) 16713ms
+     × compiles and links every rough room program with walls and a developed photo drawn 10368ms
+     × compiles and links every film room program with walls and a developed photo drawn 6344ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   browser  tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn
+Error: page.evaluate: Error: The table's models did not load (models/table/table.rough.glb, models/table/table_props.rough.glb): fetch for "http://127.0.0.1:40849/models/table/table.rough.glb" responded with 404: Not Found. The table and the things on it are built parts; no stand-in is drawn for them.
+    at brt (http://127.0.0.1:40849/assets/index-BavkqKEC.js:7220:3693)
+    at async xrt (http://127.0.0.1:40849/assets/index-BavkqKEC.js:7220:3947)
+    at async Object.build (http://127.0.0.1:40849/assets/index-BavkqKEC.js:7220:40355)
+    at async IXe (http://127.0.0.1:40849/assets/index-BavkqKEC.js:7050:371143)
+    at async oat (http://127.0.0.1:40849/assets/index-BavkqKEC.js:7220:69118)
+    at async L_t.e.scene.scene.traverse.t (http://127.0.0.1:40849/assets/index-BavkqKEC.js:7272:5208)
+    at async http://127.0.0.1:40849/assets/index-BavkqKEC.js:7220:75128
+ ❯ brt ../../../../assets/index-BavkqKEC.js:7220:3693
+ ❯ xrt ../../../../assets/index-BavkqKEC.js:7220:3947
+ ❯ Object.build ../../../../assets/index-BavkqKEC.js:7220:40355
+ ❯ IXe ../../../../assets/index-BavkqKEC.js:7050:371143
+ ❯ oat ../../../../assets/index-BavkqKEC.js:7220:69118
+ ❯ L_t.e.scene.scene.traverse.t ../../../../assets/index-BavkqKEC.js:7272:5208
+ ❯ ../../../../assets/index-BavkqKEC.js:7220:75128
+ ❯ checkTier tests/room.shaders.test.ts:99:38
+     97|     });
+     98|
+     99|     const wallSampleRgb = await page.evaluate(async () => {
+       |                                      ^
+    100|       /* eslint-disable @typescript-eslint/no-explicit-any */
+    101|       const v = (window as any).vrPoker;
+ ❯ tests/room.shaders.test.ts:163:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   browser  tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls and a developed photo drawn
+Error: page.evaluate: Error: The table's models did not load (models/table/table.film.glb, models/table/table_props.film.glb): fetch for "http://127.0.0.1:37003/models/table/table.film.glb" responded with 404: Not Found. The table and the things on it are built parts; no stand-in is drawn for them.
+    at brt (http://127.0.0.1:37003/assets/index-BavkqKEC.js:7220:3693)
+    at async xrt (http://127.0.0.1:37003/assets/index-BavkqKEC.js:7220:3947)
+    at async Object.build (http://127.0.0.1:37003/assets/index-BavkqKEC.js:7220:40355)
+    at async IXe (http://127.0.0.1:37003/assets/index-BavkqKEC.js:7050:371143)
+    at async oat (http://127.0.0.1:37003/assets/index-BavkqKEC.js:7220:69118)
+    at async L_t.e.scene.scene.traverse.t (http://127.0.0.1:37003/assets/index-BavkqKEC.js:7272:5208)
+    at async http://127.0.0.1:37003/assets/index-BavkqKEC.js:7220:75128
+ ❯ brt ../../../../assets/index-BavkqKEC.js:7220:3693
+ ❯ xrt ../../../../assets/index-BavkqKEC.js:7220:3947
+ ❯ Object.build ../../../../assets/index-BavkqKEC.js:7220:40355
+ ❯ IXe ../../../../assets/index-BavkqKEC.js:7050:371143
+ ❯ oat ../../../../assets/index-BavkqKEC.js:7220:69118
+ ❯ L_t.e.scene.scene.traverse.t ../../../../assets/index-BavkqKEC.js:7272:5208
+ ❯ ../../../../assets/index-BavkqKEC.js:7220:75128
+ ❯ checkTier tests/room.shaders.test.ts:99:38
+     97|     });
+     98|
+     99|     const wallSampleRgb = await page.evaluate(async () => {
+       |                                      ^
+    100|       /* eslint-disable @typescript-eslint/no-explicit-any */
+    101|       const v = (window as any).vrPoker;
+ ❯ tests/room.shaders.test.ts:163:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  2 failed | 41 passed (43)
+   Start at  22:10:45
+   Duration  88.19s (transform 10.28s, setup 0ms, import 20.18s, tests 65.61s, environment 1ms)

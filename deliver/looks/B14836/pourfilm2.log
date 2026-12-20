@@ -1,0 +1,16 @@
+RUN  v4.1.12 /home/user/workspace/pour
+
+stdout | tests/room.shaders.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls and a developed photo drawn
+[room.shaders] tier=film compiled=216 linked=108 shaderErrors=0 consoleShaderErrors=0 wallRgb=[116,83,59] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ ✓  browser  tests/room.shaders.test.ts (2 tests | 1 skipped) 184594ms
+     ✓ compiles and links every film room program with walls and a developed photo drawn  184592ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 1 skipped (2)
+   Start at  22:19:38
+   Duration  190.69s (transform 3.36s, setup 0ms, import 5.92s, tests 184.59s, environment 0ms)

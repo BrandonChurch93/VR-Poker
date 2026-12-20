@@ -1,0 +1,54 @@
+RUN  v4.1.12 /home/user/workspace/pour
+
+stdout | tests/pour-episodes/pour.test.ts > Vince, one grip: 'sustained'
+POUR {"name":"sustained","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"}],"flows":[{"start":1160,"end":1269}],"dry":0,"events":[1160],"sounds":[[1160,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640}]}
+
+stdout | tests/pour-episodes/pour.test.ts > Vince, one grip: 'below spacing'
+POUR {"name":"below spacing","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1214,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1214,"end":1225}],"dry":42,"events":[1160],"sounds":[[1160,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640}]}
+
+stdout | tests/pour-episodes/pour.test.ts > Vince, one grip: 'separate'
+POUR {"name":"separate","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1292,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1292,"end":1303}],"dry":120,"events":[1160,1292],"sounds":[[1160,"Vince"],[1292,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640},{"tick":1292,"temper":2,"wet":1772}]}
+
+ ✓  unit  tests/pour-episodes/pour.test.ts (3 tests) 8134ms
+   ✓ Vince, one grip: 'sustained'  4710ms
+   ✓ Vince, one grip: 'below spacing'  1775ms
+   ✓ Vince, one grip: 'separate'  1555ms
+stdout | tests/pour-hearing/spacing.test.ts > Vince, one grip: 'one tick short'
+POUR {"name":"one tick short","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1249,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1249,"end":1260}],"dry":77,"events":[1160],"sounds":[[1160,"Vince"],[1249,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640},{"tick":1249,"temper":1,"wet":1729}]}
+
+stdout | tests/pour-hearing/spacing.test.ts > Vince, one grip: 'exactly at spacing'
+POUR {"name":"exactly at spacing","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1250,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1250,"end":1261}],"dry":78,"events":[1160,1250],"sounds":[[1160,"Vince"],[1250,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640},{"tick":1250,"temper":2,"wet":1730}]}
+
+ ❯  unit  tests/pour-hearing/spacing.test.ts (2 tests | 1 failed) 4633ms
+   × Vince, one grip: 'one tick short' 2802ms
+   ✓ Vince, one grip: 'exactly at spacing'  1776ms
+ ✓  unit  tests/pour-hearing/flow.test.ts (3 tests) 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/pour-hearing/spacing.test.ts > Vince, one grip: 'one tick short'
+AssertionError: expected [ 1160, 1249 ] to deeply equal [ 1160 ]
+
+- Expected
++ Received
+
+  [
+    1160,
++   1249,
+  ]
+
+ ❯ tests/pour-hearing/spacing.test.ts:97:45
+     95|   expect(dry).toBeGreaterThanOrEqual(Math.round(POUR.gapSeconds * conf…
+     96|   expect(events).toEqual(flows.slice(0, expected).map(f => f.start));
+     97|   expect(changes.slice(1).map(c => c.tick)).toEqual(events);
+       |                                             ^
+     98| }, 120_000);
+     99|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 7 passed (8)
+   Start at  22:10:01
+   Duration  22.31s (transform 6.54s, setup 0ms, import 8.87s, tests 12.78s, environment 0ms)
