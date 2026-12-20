@@ -133,13 +133,22 @@ function fallenCompanion(w: World, t: Thing, tick: number, hands?: Inputs["hands
   const first = byId(w.things, bought);
   if (!first || first.kind !== "die" || first.where !== "table" || first.data.on !== "felt" ||
       first.data.orderN !== 0 || !w.shop.bought.some(b => b.uid === bought && b.tick >= 0 && b.tick < throwTick)) return false;
+  // Only older, unmarked throws rely on both surviving sets of stamps.
+  // False is an explicit individual release, even if the two ticks match.
+  const witness = t.data.pairLaunchTick;
+  if (witness === undefined ? first.data.throwTick !== throwTick : witness !== throwTick) return false;
   for (const die of [first, t]) {
     const { id, data } = die;
-    if (data.bought !== bought || data.pair !== bought || data.orderOf !== 2 || data.throwTick !== throwTick ||
-        typeof data.restTick !== "number" || !Number.isSafeInteger(data.restTick) || data.restTick <= throwTick ||
-        data.restTick >= tick || data.thrown || data.with || !die.asleep || !unclaimedProp(w, die) ||
+    if (data.bought !== bought || data.pair !== bought || data.orderOf !== 2 ||
+        data.thrown || data.with || !die.asleep || !unclaimedProp(w, die) ||
         die.v.some(v => v !== 0) || die.w.some(v => v !== 0) ||
         w.things.mountedReturns?.some(h => h.id === id)) return false;
+    // A re-used primary can have no throw (quiet placement), or a later
+    // completed one. Its new flight must not erase the second die's history.
+    const placed = die === first && witness === throwTick && data.throwTick === undefined && data.restTick === undefined;
+    if (!placed && (typeof data.throwTick !== "number" || !Number.isSafeInteger(data.throwTick) ||
+        data.throwTick < throwTick || typeof data.restTick !== "number" || !Number.isSafeInteger(data.restTick) ||
+        data.restTick <= data.throwTick || data.restTick >= tick)) return false;
     for (const side of ["left", "right"] as const) {
       if (hands?.[side].pendingPickup === id || hands?.[side].holds === id) return false;
     }

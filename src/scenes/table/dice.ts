@@ -77,13 +77,13 @@ const beside = (first: Thing, mate: Thing): void => {
 export const takeMateAlong = (things: ThingsSlice, id: string, mate: Thing | null, side: HandSide): void => {
   const t = byId(things, id);
   if (!isDie(t) || t.heldBy !== side) return;
-  for (const k of ["face", "restTick", "throwTick", "thrown", "with"]) delete t.data[k];
+  for (const k of ["face", "restTick", "throwTick", "pairLaunchTick", "thrown", "with"]) delete t.data[k];
   if (!mate || mate.heldBy !== null) return;
   mate.heldBy = side;
   mate.where = "hand";
   mate.data.path = false;
   mate.data.with = id;
-  for (const k of ["face", "restTick", "throwTick", "thrown", "leftTable"]) delete mate.data[k];
+  for (const k of ["face", "restTick", "throwTick", "pairLaunchTick", "thrown", "leftTable"]) delete mate.data[k];
   wake(mate);
   beside(t, mate);
 };
@@ -135,9 +135,13 @@ export const dieLetGo = (things: ThingsSlice, id: string, mate: Thing | null, se
   if (thrown) {
     t.data.thrown = true;
     t.data.throwTick = tick;
+    // Two hands can release on the same tick. The paid second die records
+    // an explicit solo unless the same release actually launches its mate.
+    if (typeof t.data.bought === "string" && t.id === t.data.bought + ".2") t.data.pairLaunchTick = false;
     t.w = spinFor(t.v, t.w, 0);
   }
   if (!mate || mate.heldBy === null) return;
+  const besideIt = mate.data.with === id;
   delete mate.data.with;
   if (thrown) {
     // The second leaves with the first's speed and a little more away from the first, so the two part in the air.
@@ -150,6 +154,12 @@ export const dieLetGo = (things: ThingsSlice, id: string, mate: Thing | null, se
     letFly(mate, mv, spinFor(mv, w, 1.1));
     mate.data.thrown = true;
     mate.data.throwTick = tick;
+    const order = t.data.bought;
+    if (typeof order === "string" && mate.data.bought === order) {
+      const second = t.id === order ? mate : t;
+      if (second.id === order + ".2" && (t.id === order || mate.id === order))
+        second.data.pairLaunchTick = besideIt ? tick : false;
+    }
     return;
   }
   // Set down or sent: the second goes to a free place beside the first's, or falls where the hand has it.

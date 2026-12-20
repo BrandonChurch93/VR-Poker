@@ -105,3 +105,20 @@ it.each(["direct","beside"])("the fallen piece's own %s regrip cancels the witne
   gap();
   expect([a.where,b.where]).toEqual(["table","floor"]);
 });
+
+it.each(["primary","companion","split"] as const)("serializes the actual %s launch, not an inferred pairing",route=>{
+  const {a,b,gap}=journey(route);
+  const data=JSON.parse(JSON.stringify(b.data));
+  expect(data.pairLaunchTick).toBe(route==="split"?false:20);
+  expect(a.data.pairLaunchTick).toBeUndefined();
+  b.data=data;
+  gap();
+  expect(b.where).toBe(route==="split"?"floor":"away");
+});
+
+it("a stale witness cannot use the unmarked-flight compatibility rule",()=>{
+  const {b,gap}=journey("primary");
+  b.data.pairLaunchTick=19;
+  gap();
+  expect(b.where).toBe("floor");
+});
