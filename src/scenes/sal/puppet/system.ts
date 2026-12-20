@@ -6,7 +6,7 @@
 // His state changes only on a puppet step (clock.puppetStepHz): what happens between two steps waits in
 // his inbox for the next one. So his pose, a function of that state, the seed and the tick (pose.ts),
 // changes only there too: a stepped puppet, never a still one.
-import { ROWS_WHOLE_MEN, type Ctx, type FrameInfo, type Inputs, type ManState, type Stage, type System, type Vec3, type World } from "../../../core/world";
+import { ROWS_WHOLE_MEN, type Ctx, type FrameInfo, type Inputs, type ManState, type SpokenLine, type Stage, type System, type Vec3, type World } from "../../../core/world";
 import type { ManName, SeatName } from "../../../game/events";
 import { noteStare, staringBack } from "../../../core/stare";
 import { clearingAt, dealsCards } from "../../../core/dealerwork";
@@ -19,6 +19,7 @@ import { wordTimesOf } from "../../../talk/captions";
 import { LINE, MOMENT_OF_ENTRY } from "../../../talk/data";
 import { hasLineFile, sayLine as sayToTalk, sirenStartTick, ticksToFiller } from "../../../talk/system";
 import { laughSpanOf, laughStepOf, laughWaits } from "../../men/laughs";
+import { knownNextTick, lowestWaitSeconds } from "../../men/known";
 import { heldLookPoint } from "../../men/lookbound";
 import { answeringLook, spokenLook, linePointOf, reactionLook } from "../../men/lineacts";
 import { coinStepAt, handFree as spareHandFree, stepGesture } from "../../men/gesture";
@@ -970,6 +971,10 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   // forgotten when a new hand starts, when the night is over, and when the world is begun anew.
   type AnswerWaits = { action: string; args: (string | number)[]; look?: string };
   const answerMem = new WeakMap<World, AnswerWaits>();
+  // G5.04 alone: remember a spoken onset refused by this very serve. No
+  // reaction enters the queue. The only chance to use it is the transition
+  // home below, not the end of the shop's slide or the nominal clip length.
+  const wipe = new WeakMap<World, { serve: number; hand: number; line: SpokenLine; tick: number }>();
   // HIS SERVE AND THE ANSWER THAT WAITED BEHIND HIS TAKE (the lead's B12246, Dec 18, 2026: "Shop serves in a safe
   // gap, not by cutting an answer just begun"). MEASURED before, night.later seed 1987, a real ball thrown at Sal
   // 106 ticks into his take of a price (1036 to 1336): his answer began on 1336, the step the take was over
@@ -982,6 +987,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   const warning = ownWarning(me);
   const init = (world: World, ctx: Ctx): void => {
     forgetRest(world.men?.[me]);
+    wipe.delete(world);
     riding = null;
     answerMem.delete(world);
     answerBehindTake.delete(world);
@@ -1114,6 +1120,13 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     noteTalk(world);
     // The line he is saying, from the talk as it stood a tick ago (the talk steps after the men).
     const mine = hisRow(world, me, T, ctx, world.talk.speaking.find((l) => l.speaker === me && (l.cutTick === null || l.cutTick > T) && l.endTick > T));
+    const heldWipe = me === "Sal" ? wipe.get(world) : undefined;
+    if (heldWipe) {
+      if (heldWipe.tick + 1 !== T || s.action !== "serve" || s.actionSince !== heldWipe.serve ||
+          world.game.over || view?.nightOver || view?.handNumber !== heldWipe.hand ||
+          mine !== heldWipe.line || mine.cutTick !== null) wipe.delete(world);
+      else heldWipe.tick = T;
+    }
     // HIS FACE TAKES A ROW UP ON THE TICK HIS STEP FIRST READS IT (the lead's B2279 (2), Dec 7, 2026), not on his
     // next puppet step: MEASURED on 5609903a, three nights of the page (seeds 2, 1987, 3, the list read), 1,606
     // plays: his state named a play 2, 3, 4 or 5 ticks after its start tick (378, 397, 398 and 433 plays), so
@@ -1318,7 +1331,13 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // shop event keep their face and look but do not call that move back.
     const act = s.lineId !== null && s.lineId !== wasSaying &&
       !alreadyAnswered(s, s.lineId, mine?.setOffTick) ? ch.flags.acts[s.lineId] : undefined;
-    if (act && !may) may = { action: act.action };
+    if (act && !may) {
+      may = { action: act.action };
+      if (me === "Sal" && s.action === "serve" && view?.stage === "keys_offer" && !midGame &&
+          mine?.lineId === "G5.04" && mine.what === "line" && mine.momentId === "G5.m02" &&
+          mine.cutTick === null && mine.startTick >= s.actionSince && T === Math.ceil((mine.startTick + 2) / k) * k)
+        wipe.set(world, { serve: s.actionSince, hand: view.handNumber, line: mine, tick: T });
+    }
     // A ROLL STAMPED ANEW FOR A FRESH REACH (the lead's B8982, B9009 and B9018, Dec 16, 2026: "After a miss require
     // release, settle, re-stamp for a fresh reach, no lone flight"; "a fresh real Sal action at table builder's new
     // released-roll stamp"). The player carried the broken roll away from his touch, let it go, and it lies: the
@@ -1645,8 +1664,33 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         // serve's plan had him home, and the drawn crown stepped 272.1 mm in one tick). He stays in "serve" until
         // the plan, made again from the thing's kept numbers, has him home (../built/serve.ts `serveAfterOf`).
         // An action of the game cuts it as before.
-        if (serveAfterOf(world.things.list, T) === null) start(s, "idle", [], T, world, ctx, k);
-        else if (s.actionUntil <= T) s.actionUntil = T + k;
+        if (serveAfterOf(world.things.list, T) === null) {
+          const offer = wipe.get(world);
+          wipe.delete(world);
+          const stroke = offer && ch.flags.acts["G5.04"];
+          if (offer && stroke && view?.stage === "keys_offer" && world.game.pending?.what === "stake_keys" &&
+              world.game.pending.actor === "You" && !world.game.over && !view.nightOver &&
+              !musts.length && (!may || may.action === stroke.action) && !waits && !clearing &&
+              !s.queue.length && !s.awaits.length && !s.inbox.length && !s.catchMotion && !hasPhysical(s) &&
+              !world.shop.orders.length && !world.shop.held.length && !world.shop.spends.length &&
+              !world.things.owed?.some(r => r.hand === me && r.stacks > 0) &&
+              !backWaits && !rollBreakStampWaits(world.things) && !rollBreakAgainWaits(world.things)) {
+            // A player can stake immediately. game.nextAnte visits every man
+            // still short of the match, in seat order, even after a paid ante.
+            const hz = ctx.clock.tickHz;
+            const remaining = view.order.filter(seat => seat !== "You" &&
+              view.seats[seat].putInThisHandStacks < ctx.config.game.keysMatchStacks);
+            const match = T + (remaining.indexOf(me) + 1) * Math.round(hz * lowestWaitSeconds("match_keys"));
+            const span = puppetTicks(ticksOf(safeActionOf(stroke.action).seconds([]), ctx), k);
+            const deadline = Math.min(offer.line.endTick, match, world.game.nextStepTick ?? T,
+              knownNextTick(world, me, s, T, hz, true));
+            if (T + span <= deadline) {
+              start(s, stroke.action, [], T, world, ctx, k);
+              stroke.flag();
+            }
+          }
+          if (s.action === "serve") start(s, "idle", [], T, world, ctx, k);
+        } else if (s.actionUntil <= T) s.actionUntil = T + k;
       }
     }
     // A man does not speak with the glass or his hand at his mouth (the lead's ruling B231, a trial, and his
