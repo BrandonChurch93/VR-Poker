@@ -7176,7 +7176,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           s = {
             tick: targetTick - 1, active: s.lent ?? s.active, x: s.x, y: s.y,
             yaw: s.yaw, pitch: s.pitch, button: false, looking: false,
-            lean: tidy3(sub(h.head.p, seatHead)), leanTo: null,
+            // A raw source replacement starts seated. Only an explicit XR exit
+            // continues the headset's lean, even if both hands were already lost.
+            lean: h.more.xrHandoverAt === targetTick - 1 ? tidy3(sub(h.head.p, seatHead)) : [0, 0, 0], leanTo: null,
             watchUp: false, lent: null, left: hand("left"), right: hand("right"),
           };
           while (queue.length && queue[0].tick < targetTick - 1) queue.shift();
@@ -7221,6 +7223,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     load(state: unknown) {
       const copy = JSON.parse(JSON.stringify(state)) as { s: State; queue: typeof queue };
       s = copy.s;
+      // A read of the saved tick does not run stepOnce to restore the eye.
+      for (let i = 0; i < 3; i++) headAt[i] = seatHead[i]! + s.lean[i]!;
       queue.length = 0;
       queue.push(...copy.queue);
     },

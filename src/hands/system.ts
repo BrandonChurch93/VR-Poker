@@ -1334,7 +1334,11 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const headStill = samePose(head, world.hands.head);
       world.hands.head = head;
       // a real body's hands (a headset's): the drawn shoulders go with this head (reach.ts, isBodied; the lead's B8402)
-      if (isBodied(inputs.hands?.left) || isBodied(inputs.hands?.right)) more.bodyWithHead = true;
+      const handover = inputs.xrHandoverAt === safeTick && inputs.tick === safeTick && tick === safeTick &&
+        inputs.hands.left.tracked === false && inputs.hands.right.tracked === false;
+      if (handover) more.xrHandoverAt = tick;
+      else if (more.xrHandoverAt !== undefined) delete more.xrHandoverAt;
+      if (handover || isBodied(inputs.hands?.left) || isBodied(inputs.hands?.right)) more.bodyWithHead = true;
       else if (more.bodyWithHead !== undefined) delete more.bodyWithHead;
       let allSkipped = true;
       for (const side of HAND_SIDES) if (!stepHand(world, side, inputs.hands[side], safeTick, ctx)) allSkipped = false;

@@ -58,6 +58,7 @@ export const sessionInputs = (live: InputSource & { observe?(tick: number, world
       const missing = noHeadsetHand();
       return {
         tick, head: frame?.head ?? last.head,
+        ...(!frame ? { xrHandoverAt: tick } : {}),
         ...(frame?.headsetField ? { headsetField: frame.headsetField } : {}),
         hands: {
           left: headsetHand("left", missing, last.hands.left),
