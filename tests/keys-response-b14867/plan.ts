@@ -17,7 +17,7 @@ export const hz = config.clock.tickHz;
 export function basket(id: ShopItemId) {
   // At the player's first ante leave one stack. Fill the order using
   // distinct items so giveUse cannot have a second order of the same kind.
-  const last = id === "dice" ? "beer" : "dice";
+  const last: ShopItemId = id === "dice" ? "beer" : "dice";
   const choices: ShopItemId[] = ["boombox", "camera", "extinguisher", "tonic", "clippers", "hairspray", "lighter"];
   const orders = [id];
   let left = config.game.startMoney - price(id) - price(last);
@@ -27,7 +27,7 @@ export function basket(id: ShopItemId) {
     left -= price(item);
   }
   if (left !== 0) throw Error("basket not funded");
-  return { orders, last };
+  return { orders, last } as const;
 }
 
 export type Input = { offset: number; action: ItemUseAction; event?: string; man: ManName | null };
