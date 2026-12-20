@@ -2325,6 +2325,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   // radius. The table carries it past the fingers after the named release.
   const desktopStack = (shape?: ThingShape | null) =>
     HOVER.onArm && !BOUND.on && shape?.kind === "stack" && shape.owner === "You";
+  // The stock cutter and the player's cigar are set down by hand, not
+  // slid like chips. After E comes up, keep the descent on that same arm:
+  // across the drink the left wrist otherwise opens 622 mm from the shoulder.
+  const desktopSmoke = (shape?: ThingShape | null) =>
+    HOVER.onArm && !BOUND.on && (shape?.id === "cigar_cutter" || (shape?.kind === "cigar" && shape.owner === "You"));
   // Pivot the wrist, never the money. Keep the pressed ray and stroke
   // decisions as requested; level the grip only on the physical path.
   const levelBand = (pose: HandPose, about: Vec3): HandPose => {
@@ -5628,7 +5633,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // the felt from the shoulder the planned lean gives it, so the opening hand has no pull back to make.
     const rollSupport = laid === freed && freed?.rollLean ? add(shoulderOf(side, c), freed.rollLean) : shoulderNow(side, c);
     const deskRoll = HOVER.onArm && !BOUND.on && laidThing?.kind === "roll" && laidThing.owner === "You";
-    const downOnFelt = layingFan(world, h) ? { ...laid, p: onArm(side, laid.p) }
+    const downOnFelt = layingFan(world, h) || (!back && !aside && desktopSmoke(laidThing)) ? { ...laid, p: onArm(side, laid.p) }
       : HOVER.onArm && (BOUND.on || laidThing?.kind === "keys" || desktopStack(laidThing) || desktopCard(laidThing))
         ? { ...laid, p: onArm(side, laid.p, strokeReach(laidThing), support) }
         : deskRoll ? { ...laid, p: onArm(side, laid.p, ARM_FULL_M, rollSupport) } : laid;
@@ -7370,7 +7375,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // so wasOnArm can be false even when the previous pose was legal.
     const returningHover = hovering && !wasOnArm && s.leanMoved === s.tick &&
       dist(h.p, shoulderNow(side, c)) <= ARM_FULL_M - 1e-6 + top;
-    if (returningHover || followingFan || s.reachReturn || s.pressReach?.kind === "roll" || presenting || layingFan(world, h) || (s.xrReturn && empty) || desktopStack(sentAs) || desktopCard(sentAs) || h.stackEye || s[other(side)].stackEye ||
+    const carryingSmoke = h.mode === "carry" && TURNS[h.turn] === "down" && desktopSmoke(held(world, h));
+    if (returningHover || followingFan || s.reachReturn || s.pressReach?.kind === "roll" || presenting || layingFan(world, h) || carryingSmoke || (s.xrReturn && empty) || desktopStack(sentAs) || desktopCard(sentAs) || h.stackEye || s[other(side)].stackEye ||
         ((s.pressReach?.kind === "keys" || s.pressReach?.beside) && side !== s.pressReach.side)) {
       const on = onArm(side, next);
       if (dist(h.p, on) <= top) next = on;
