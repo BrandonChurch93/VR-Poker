@@ -94,7 +94,7 @@ export class LastSteps {
       const { man, event, tick: raised } = r.step;
       // Dropping it while the man is still busy ends this hold. Picking it
       // up again later cannot turn the old response into a take.
-      if (!r.flight && r.step.heldItem?.uid === CUTTER && !stillHeld(world, r.step))
+      if (man === "Vince" && !r.flight && r.step.heldItem && !r.step.heldItem.scripted && !stillHeld(world, r.step))
         r.step = { ...r.step, heldItem: null };
       if (seen.has(man)) continue;
       seen.add(man);
