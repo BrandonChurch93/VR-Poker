@@ -1946,12 +1946,22 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const u = norm(sub(to, lit.p));
       // the ways tried: straight behind the flame first, then round it to the side of the hand that holds the thing, and under
       const round = side === "left" ? 1 : -1;
-      for (const turn of FLAME.roundDeg) {
+      // Keep the original search first. If the felt clipped the vertical offset,
+      // recover the lost radius in the same horizontal direction at that safe height.
+      for (const level of [false, true]) for (const turn of FLAME.roundDeg) {
         for (const drop of FLAME.dropM) {
           const c = Math.cos((turn * round * Math.PI) / 180);
           const z = Math.sin((turn * round * Math.PI) / 180);
           const d = norm([u[0] * c - u[2] * z, u[1], u[0] * z + u[2] * c]);
           const mid: Vec3 = [lit.p[0] - d[0] * FLAME.behindM, Math.max(feltY + shape.halfHeight + 0.01, lit.p[1] - d[1] * FLAME.behindM - drop), lit.p[2] - d[2] * FLAME.behindM];
+          if (level) {
+            const dy = mid[1] - lit.p[1];
+            const flat = Math.hypot(d[0], d[2]);
+            if (drop !== 0 || mid[1] <= lit.p[1] - d[1] * FLAME.behindM || flat === 0 || dist(mid, lit.p) >= FLAME.behindM) continue;
+            const reach = Math.sqrt(FLAME.behindM ** 2 - dy ** 2) / flat;
+            mid[0] = lit.p[0] - d[0] * reach;
+            mid[2] = lit.p[2] - d[2] * reach;
+          }
           if (dist(mid, lit.p) > FLAME.mostM) continue;
           const pose = heldAt(mid);
           if (dist(pose.p, S) > ARM_FULL_M - 1e-6 || dist(pose.p, o.p) < APART_M + FLAME.clearM) continue;
@@ -3060,13 +3070,24 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const rise = h.line[h.line.length - 1];
     // The next card may be on the far side of a blocked placement.
     // Only extend a real, unobstructed pickup the normal press selected.
-    if (!back && desktopCard(shape) && shape.where === "table" && s[other(side)].holds === "fan.You" &&
+    const discard = !s[other(side)].holds && ownCard?.pastLine && ownCard.onFelt && ownCard.atRest && !member;
+    if (!back && desktopCard(shape) && shape.where === "table" && (s[other(side)].holds === "fan.You" || discard) &&
         !s.pressReach && !s.leanTo && !s.recline && !len(s.lean) && dist(pose.p, shoulderOf(side, c)) > ARM_FULL_M) {
       const by = leanFor(side, pose.p);
       if (dist(pose.p, add(shoulderOf(side, c), by)) < ARM_FULL_M - 1e-6 && headClear(world, add(seatHead, by))) {
         h.stackEye = [...pressEye];
         const first = h.line[0]!;
-        first.ticks = Math.max(first.ticks, Math.ceil(len(by) / (LEAN.mPerSecond / hz - 1e-7)));
+        // Be over a discard before descending: coming across low pushes
+        // the other exposed card away. Use the existing flight time where
+        // possible. Quintic easing peaks at 15/8 of the mean fall speed.
+        const travel = discard ? dist(pose.p, shoulderOf(side, c)) - ARM_FULL_M + 2e-6 : len(by);
+        const needed = Math.ceil(travel / (LEAN.mPerSecond / hz - 1e-7));
+        if (discard && over && !up && downTicks === null && needed > first.ticks) {
+          const fall = h.line[1]!;
+          const safe = Math.ceil(15 / 8 * dist(over.p, pose.p) / wristStep(hz));
+          fall.ticks = Math.max(1, safe, first.ticks + fall.ticks - needed);
+        }
+        first.ticks = Math.max(first.ticks, needed);
       }
     }
     if (!back && desktopStack(shape) && takesPlace() && shape.where === "table" && rise?.then === "carry" && rise.to) {
@@ -3722,7 +3743,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const shape = held(world, h);
     if (!BOUND.on && shape?.kind !== "keys" && !((desktopStack(shape) || desktopCard(shape)) && takesPlace())) return null;
     // Do not wind up a push while the shoulder is still following a drag.
-    if (h.stackEye && h.sendTo === null && s.button) return null;
+    if (h.stackEye && h.sendTo === null && s.button &&
+        !(desktopCard(shape) && !h.rowPickup && !len(s.lean))) return null;
     return shape && goesByStroke(shape) && (TURNS[h.turn] === "down" || TURNS[h.turn] === "up") ? shape : null;
   };
   /** How far along the flat line `u` from `p` the bound lies, metres (0 at it or past it). */
@@ -5644,7 +5666,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // A card picked up with shoulder support is dragged from the
         // current view. Keep that ray fixed until the next actual move.
         if (h.stackEye && !h.stackPress && s.button && s.buttonHand === side && world.hands[side].holds === h.holds &&
-            ((desktopCard(item) && s[other(side)].holds === "fan.You") || layingFan(world, h)) &&
+            ((desktopCard(item) && (!h.rowPickup || s[other(side)].holds === "fan.You")) || layingFan(world, h)) &&
             !s.looking && !s.pressReach && !s.leanTo && !s.recline && !s.watchUp) h.stackEye = [...headAt];
         // A fresh drag belongs to the eye the player actually sees from.
         // Neither a duplicate point nor the shoulder moving is a drag.
@@ -6980,7 +7002,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           const roll = h.tookTurn === null && !!h.stackPress;
           if (grasp) followStack = roll ? s.lean : leanFor(side, grasp.p);
           else if (h.mode === "carry" && !h.sendTo && s.button) {
-            const goal = windingUp(world, h) || (h.loosePickup && recoveredPeer(world, side, h)) ? null : carry(world, side, h, true);
+            // A discard carried back from across the line uses the normal
+            // seated release stroke. Keep the last drag ray as he sits back.
+            const returningCard = !h.rowPickup && !s[other(side)].holds && desktopCard(held(world, h));
+            const goal = returningCard || windingUp(world, h) || (h.loosePickup && recoveredPeer(world, side, h)) ? null : carry(world, side, h, true);
             followStack = goal && h.cashMove !== undefined ? wagerLean(side, goal.p) : goal ? leanFor(side, goal.p) : [0, 0, 0];
             if (roll && !goal && manPointed(world) === null) followStack = s.lean;
             // Let the hand lead the eyes. Accelerate into a sustained
@@ -7014,12 +7039,14 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           if (s.moved === s.tick) s.stackAimUntil = s.tick + ticks(2 * FOLLOW_S);
           if (s.stackAimUntil !== undefined && s.tick < s.stackAimUntil) {
             followStack = s.lean;
-            // A press lends a visible roll to the nearer empty hand. Let
-            // that hand hover instead of crossing both arms on the press.
+            // A press lends visible cash to the nearer empty hand. Let
+            // that hand hover over the next stack when adding to a wager,
+            // rather than crossing both arms on the press.
             // No loan or queued grip until the actual down rechecks the ray.
-            const roll = pointed(world, s.active), away = other(s.active);
-            if (roll?.kind === "roll" && canHover(s.active) && canHover(away)) {
-              const from = (by: HandSide) => dist(graspPose(by, c, roll).p, shoulderNow(by, c));
+            const cash = pointed(world, s.active), away = other(s.active);
+            if (cash && (cash.kind === "roll" || (desktopStack(cash) && port.playerMoney(world).some(m => m.pastLine))) &&
+                canHover(s.active) && canHover(away)) {
+              const from = (by: HandSide) => dist(graspPose(by, c, cash).p, shoulderNow(by, c));
               if (from(away) < from(s.active) - 1e-9) hoverSide = away;
             }
           }
@@ -7225,6 +7252,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       s = copy.s;
       // A read of the saved tick does not run stepOnce to restore the eye.
       for (let i = 0; i < 3; i++) headAt[i] = seatHead[i]! + s.lean[i]!;
+      // The body flag is the other value stepOnce derives from the lean; it is one flag for the process.
+      BODY.withHead = len(s.lean) > 0;
       queue.length = 0;
       queue.push(...copy.queue);
     },
