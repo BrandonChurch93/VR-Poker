@@ -7786,7 +7786,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           } else if (!auto) {
             // F reads from the seat. Reverse restores the original
             // press support (or the player's E lean) before laying down.
-            if (rank.mode === "carry" && TURNS[rank.turn] === "you") to = [0, 0, 0];
+            // Tab or blur pins this wrist in the room, including mid-lift.
+            // Keep its current support too: neither the pickup lean nor E
+            // on the other hand should take the eyes through those fingers.
+            if (rank.mode === "latched" && TURNS[rank.turn] === "you") to = s.lean;
+            else if (rank.mode === "carry" && TURNS[rank.turn] === "you") to = [0, 0, 0];
             else if (!s.leanTo) to = lean;
           }
         }
