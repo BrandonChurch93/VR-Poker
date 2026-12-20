@@ -35,3 +35,11 @@ darts.log: 26/26 in two files. Of these, 23 are hearing-unit tests with construc
 All three show one house receipt for darts, two stacks, peak step 0.067454 m, peak head step 0.014485 m and shoulder extent 0.490 m. Only bought.1.2 is caught. The throw is heard at 1074, catch.palm for Sal and use.darts.hit.sal raised and dispatched at 1075, event given at 1076; Sal's temper goes from 0 to 1.
 
 Money exclusions: no rerun or clearance of parked reserve-payment, pot-flight, wager, owed or price-flight failures. No inference about money correctness from a purchase or a scripted shop trigger.
+
+## Shader and adjacent checks
+
+Both unmodified room.shaders tiers passed. Rough 142 compiled / 71 linked; film 216 / 108. Each reported zero shader, console shader and GL errors. Walls returned visible RGB and the developed print was drawn once per tier.
+
+adjacent.log: 48/48 across eight files. Beer source 10 (scripted hand actions and high-level triggers including the press control, not physical input); case closure 4 (simulated joints/controllers, both sides; not a reach-distance test); dice provenance 19; pour flow 3; pour spacing 2; table beer and cap 4 each; desktop mouse darts live gap 2. Excluded shop.dartserve with its price/owed scenarios.
+
+Total 76 passing checks in 11 files. Build, strict local package check and determinism moved to the lead's single-parent B14869 replica by request. The private queue was stopped after adjacent completed cleanly; no private package built here.

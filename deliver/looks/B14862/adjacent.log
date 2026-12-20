@@ -1,0 +1,360 @@
+2026-12-20T15:37:22-07:00
+80e8edded8b3ae80a6eaef1cef437c3bfdd13a62
+da2de69cdf2eb560c7e28160082d4b583b0f6519
+CLEAN before
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15041880064 11085922304  58% /
+Estimate 360 seconds, cutoff 720 seconds
+node_modules/.bin/vitest run --maxWorkers=1 --reporter=verbose tests/beer-source/pour.test.ts tests/case-entry-b14839/closure.test.ts tests/pour-hearing/flow.test.ts tests/pour-hearing/spacing.test.ts tests/dice-hearing/provenance.test.ts tests/table.beer.test.ts tests/table.beercap.test.ts tests/shop.darts-live-gap.test.ts 
+
+ RUN  v4.1.12 /home/user/workspace/runtime62
+
+stdout | tests/table.beercap.test.ts > a beer is taken from the case (B8053, batch 4; C4.m01) > an empty hand that closes in the case's open top is given a full beer with its cap on, and its hold of it says beer.take once; a hand that closes beside the case makes none; the case gives twelve a night
+[beercap] the hand closed in the case's top: beer_bottle.0 made on tick 15, sealed, fill 1; beer.take on tick 16; 11 left in the case
+[beercap] beers the case gave in the night: 12; left 0; beer.take rows 12
+
+ ✓ |unit| tests/table.beercap.test.ts > a beer is taken from the case (B8053, batch 4; C4.m01) > an empty hand that closes in the case's open top is given a full beer with its cap on, and its hold of it says beer.take once; a hand that closes beside the case makes none; the case gives twelve a night 562ms
+stdout | tests/table.beercap.test.ts > the cap (B8053, batch 4; C4.m02, C4.m03) > the struggle: the beer in the right hand and the left hand, empty and closed, at its cap: no row before 4 s, one beer.struggle row at 4 s, none after; the cap stays on, and leant over it pours nothing
+[beercap] the left hand at the cap: beer.struggle on tick 420, 240 ticks after it closed there; the cap on; leant 120 degrees sealed: fill 1, no spill row
+
+ ✓ |unit| tests/table.beercap.test.ts > the cap (B8053, batch 4; C4.m02, C4.m03) > the struggle: the beer in the right hand and the left hand, empty and closed, at its cap: no row before 4 s, one beer.struggle row at 4 s, none after; the cap stays on, and leant over it pours nothing 128ms
+stdout | tests/table.beercap.test.ts > the cap (B8053, batch 4; C4.m02, C4.m03) > the pop: the opener in the left hand at the cap of the beer in the right hand for 0.25 s: one beer.pop row, the cap off, a cap thing leaves the mouth upward and comes to rest; the opened beer leant over pours; the opener 150 mm from the cap pops nothing
+[beercap] the opener at the cap: beer.pop on tick 129, 15 ticks after it came there; the cap cap.3 came to rest where "floor" on "floor" at (0.122, 0.003, 0.750), 372 mm from the mouth in plan
+[beercap] the opened beer leant 120 degrees for 2 s: fill 0.000; rows of it: spill
+
+ ✓ |unit| tests/table.beercap.test.ts > the cap (B8053, batch 4; C4.m02, C4.m03) > the pop: the opener in the left hand at the cap of the beer in the right hand for 0.25 s: one beer.pop row, the cap off, a cap thing leaves the mouth upward and comes to rest; the opened beer leant over pours; the opener 150 mm from the cap pops nothing 113ms
+stdout | tests/table.beercap.test.ts > the cap (B8053, batch 4; C4.m02, C4.m03) > a sealed beer standing on the felt is opened by the opener held at its cap, and a beer whose cap is off says no struggle
+[beercap] standing on the felt: popped by the held opener, beer.pop rows 1; open, the other hand at its mouth 5 s: beer.struggle rows 0
+
+ ✓ |unit| tests/table.beercap.test.ts > the cap (B8053, batch 4; C4.m02, C4.m03) > a sealed beer standing on the felt is opened by the opener held at its cap, and a beer whose cap is off says no struggle 119ms
+stdout | tests/shop.darts-live-gap.test.ts > buy and throw during a turn; tidy only unseen fallen darts in the gap, ante and buy again
+MEASURED {
+  shots: [
+    { id: 'bought.1', tick: 2937, speed: 3.1439249864899805 },
+    { id: 'bought.1.2', tick: 3393, speed: 2.9347440309072526 },
+    { id: 'bought.1.3', tick: 3805, speed: 2.416204370310121 },
+    { id: 'bought.2', tick: 5160, speed: 7.922148592919263 },
+    { id: 'bought.2.2', tick: 5572, speed: 1.1221924463589095 },
+    { id: 'bought.3', tick: 11756, speed: 2.3614204801794982 }
+  ],
+  contact: [
+    {
+      id: 'bought.1',
+      what: 'hit',
+      on: 'Sal',
+      speed: 2.424492759214355,
+      tick: 2959
+    },
+    {
+      id: 'bought.1.2',
+      what: 'hit',
+      on: 'Vince',
+      speed: 2.6708334154077473,
+      tick: 3408
+    },
+    {
+      id: 'bought.1.3',
+      what: 'hit',
+      on: 'Donnie',
+      speed: 2.2369091797230665,
+      tick: 3816
+    },
+    {
+      id: 'bought.1.3',
+      what: 'landed',
+      on: 'floor',
+      speed: 4.501560000000002,
+      tick: 3838
+    },
+    {
+      id: 'bought.1.3',
+      what: 'left_table',
+      on: 'floor',
+      speed: 0.44359489206899255,
+      tick: 3841
+    },
+    {
+      id: 'bought.2',
+      what: 'hit',
+      on: 'wall',
+      speed: 7.238018732239235,
+      tick: 5181
+    },
+    {
+      id: 'bought.2.2',
+      what: 'landed',
+      on: 'rail',
+      speed: 2.1509549999999997,
+      tick: 5581
+    },
+    {
+      id: 'bought.2.2',
+      what: 'landed',
+      on: 'floor',
+      speed: 3.84225,
+      tick: 5610
+    },
+    {
+      id: 'bought.2.2',
+      what: 'left_table',
+      on: 'floor',
+      speed: 0.3377948311173281,
+      tick: 5612
+    },
+    {
+      id: 'bought.3',
+      what: 'landed',
+      on: 'rail',
+      speed: 3.083054975,
+      tick: 11761
+    }
+  ],
+  seen: 40,
+  mixed: 12,
+  swept: [ [ 'bought.2.2', 8767 ], [ 'bought.1.3', 8783 ] ],
+  antes: 2,
+  paid: 3
+}
+
+ ✓ |unit| tests/shop.darts-live-gap.test.ts > buy and throw during a turn; tidy only unseen fallen darts in the gap, ante and buy again 29946ms
+stdout | tests/shop.darts-live-gap.test.ts > re-grab a floor dart and throw it into the bull; a fast throw sticks in the rail
+MEASURED recovery {
+  shots: [
+    { id: 'bought.1', tick: 2956, speed: 1.3828547417328658 },
+    { id: 'bought.1', tick: 3597, speed: 7.922162250105043 },
+    { id: 'bought.1.2', tick: 4013, speed: 2.3614207356883328 }
+  ],
+  contact: [
+    {
+      id: 'bought.1',
+      what: 'landed',
+      on: 'floor',
+      speed: 4.4128453750000025,
+      tick: 2979
+    },
+    {
+      id: 'bought.1',
+      what: 'left_table',
+      on: 'floor',
+      speed: 0.9263213081640712,
+      tick: 2982
+    },
+    {
+      id: 'bought.1',
+      what: 'hit',
+      on: 'wall',
+      speed: 7.238033477368285,
+      tick: 3618
+    },
+    {
+      id: 'bought.1.2',
+      what: 'landed',
+      on: 'rail',
+      speed: 3.08305475,
+      tick: 4018
+    }
+  ]
+}
+
+ ✓ |unit| tests/shop.darts-live-gap.test.ts > re-grab a floor dart and throw it into the bull; a fast throw sticks in the rail 10163ms
+stdout | tests/beer-source/pour.test.ts > Vince: 'case', spare 'none', release false → null
+{
+  source: 'case',
+  spare: 'none',
+  release: false,
+  bottle: 'beer_bottle.0',
+  hit: 2100,
+  response: 2306,
+  taken: [],
+  dodge: true
+}
+
+ ✓ |unit| tests/beer-source/pour.test.ts > Vince: 'case', spare 'none', release false → null 5501ms
+stdout | tests/beer-source/pour.test.ts > Vince: 'case', spare 'felt', release false → null
+{
+  source: 'case',
+  spare: 'felt',
+  release: false,
+  bottle: 'beer_bottle.1',
+  hit: 2100,
+  response: 2306,
+  taken: [],
+  dodge: true
+}
+
+ ✓ |unit| tests/beer-source/pour.test.ts > Vince: 'case', spare 'felt', release false → null 4805ms
+stdout | tests/beer-source/pour.test.ts > Vince: 'case', spare 'right', release false → null
+{
+  source: 'case',
+  spare: 'right',
+  release: false,
+  bottle: 'beer_bottle.1',
+  hit: 2250,
+  response: 2456,
+  taken: [],
+  dodge: true
+}
+
+ ✓ |unit| tests/beer-source/pour.test.ts > Vince: 'case', spare 'right', release false → null 5749ms
+stdout | tests/beer-source/pour.test.ts > Vince: 'case', spare 'right', release true → null
+{
+  source: 'case',
+  spare: 'right',
+  release: true,
+  bottle: 'beer_bottle.1',
+  hit: 2250,
+  response: 2456,
+  taken: [],
+  dodge: true
+}
+
+ ✓ |unit| tests/beer-source/pour.test.ts > Vince: 'case', spare 'right', release true → null 5418ms
+stdout | tests/beer-source/pour.test.ts > Vince: 'bought.1', spare 'none', release false → 'bought.1'
+{
+  source: 'bought.1',
+  spare: 'none',
+  release: false,
+  bottle: 'bought.1',
+  hit: 1160,
+  response: 1374,
+  taken: [ 'bought.1' ],
+  dodge: false
+}
+
+ ✓ |unit| tests/beer-source/pour.test.ts > Vince: 'bought.1', spare 'none', release false → 'bought.1' 3181ms
+stdout | tests/beer-source/pour.test.ts > Vince: 'bought.1', spare 'none', release true → null
+{
+  source: 'bought.1',
+  spare: 'none',
+  release: true,
+  bottle: 'bought.1',
+  hit: 1160,
+  response: 1374,
+  taken: [],
+  dodge: true
+}
+
+ ✓ |unit| tests/beer-source/pour.test.ts > Vince: 'bought.1', spare 'none', release true → null 2620ms
+stdout | tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'felt', release false → 'bought.2'
+{
+  source: 'bought.2',
+  spare: 'felt',
+  release: false,
+  bottle: 'bought.2',
+  hit: 1754,
+  response: 2029,
+  taken: [ 'bought.2' ],
+  dodge: false
+}
+
+ ✓ |unit| tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'felt', release false → 'bought.2' 3529ms
+stdout | tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'right', release false → 'bought.2'
+{
+  source: 'bought.2',
+  spare: 'right',
+  release: false,
+  bottle: 'bought.2',
+  hit: 1904,
+  response: 2110,
+  taken: [ 'bought.2' ],
+  dodge: false
+}
+
+ ✓ |unit| tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'right', release false → 'bought.2' 5006ms
+stdout | tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'right', release true → null
+{
+  source: 'bought.2',
+  spare: 'right',
+  release: true,
+  bottle: 'bought.2',
+  hit: 1904,
+  response: 2110,
+  taken: [],
+  dodge: true
+}
+
+ ✓ |unit| tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'right', release true → null 4478ms
+stdout | tests/beer-source/pour.test.ts > Vince: 'press', spare 'felt', release false → 'bought.1'
+{
+  source: 'press',
+  spare: 'felt',
+  release: false,
+  bottle: 'press',
+  hit: 1060,
+  response: 1374,
+  taken: [ 'bought.1' ],
+  dodge: false
+}
+
+ ✓ |unit| tests/beer-source/pour.test.ts > Vince: 'press', spare 'felt', release false → 'bought.1' 1520ms
+stdout | tests/table.beer.test.ts > a bought beer holds beer (B2817, 5) > made full: the bought beer is a thing that holds liquid, its fill the one the table names for it, over 0; the bought whiskey bottle and the bought glass as before
+MEASURED the bought beer: kind beer_bottle, fill 1, where table; the bought whiskey bottle: fill 1.
+
+ ✓ |unit| tests/table.beer.test.ts > a bought beer holds beer (B2817, 5) > made full: the bought beer is a thing that holds liquid, its fill the one the table names for it, over 0; the bought whiskey bottle and the bought glass as before 390ms
+stdout | tests/table.beer.test.ts > a bought beer holds beer (B2817, 5) > it pours: held upright it loses nothing; leant 45, 80 and 120 degrees it loses beer at each lean, a spill row names it each time, its fill is the most a bottle of its shape holds at that lean, and past the level it is empty; the rows' amounts sum to what it lost
+MEASURED a bought beer held at (0.1, 1.0, 0.45), full 1:
+  leant 45 degrees (read 45.0): fill 1.000 to 0.870, the most at that lean 0.870; 1 spill rows, 0.130 in all
+  leant 80 degrees (read 80.0): fill 0.870 to 0.338, the most at that lean 0.338; 1 spill rows, 0.532 in all
+  leant 120 degrees (read 120.0): fill 0.338 to 0.000, the most at that lean 0.000; 1 spill rows, 0.338 in all
+
+stdout | tests/table.beer.test.ts > a bought beer holds beer (B2817, 5) > it spills: a full beer put on its side on the felt writes a tipped row and one spill row of its whole fill, and is empty; an empty one writes no spill row
+MEASURED a bought beer, fill 1, put on its side: 1 tipped rows, 1 spill rows (1.000) on felt; its fill after 0.
+
+ ✓ |unit| tests/table.beer.test.ts > a bought beer holds beer (B2817, 5) > it pours: held upright it loses nothing; leant 45, 80 and 120 degrees it loses beer at each lean, a spill row names it each time, its fill is the most a bottle of its shape holds at that lean, and past the level it is empty; the rows' amounts sum to what it lost 37ms
+ ✓ |unit| tests/table.beer.test.ts > a bought beer holds beer (B2817, 5) > it spills: a full beer put on its side on the felt writes a tipped row and one spill row of its whole fill, and is empty; an empty one writes no spill row 47ms
+ ✓ |unit| tests/table.beer.test.ts > a bought beer holds beer (B2817, 5) > the table draws no whiskey in it: the level column of the glass and the whiskey bottle is not drawn for a beer bottle, which is brown glass 54ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > records the striker, once per man per grip, in either order 7ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > separate grips of the same pair released on the same tick count independently 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > a retained throwTick is not a throw after rest, regrip or a slow put-down 4ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > a later real grip, even reversed, can be heard again 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > a launched mate survives the primary's rest and a later unrelated release 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > regripping the striker cancels it but not the other die in flight 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects unheld 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects loss 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects other order 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects missing pair 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects wrong tick 0ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects primary stopped 0ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects mate stopped 0ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects away 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects path 0ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects reheld 0ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects stale 0ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects future 0ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects expired 0ms
+stdout | tests/pour-hearing/spacing.test.ts > Vince, one grip: 'one tick short'
+POUR {"name":"one tick short","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1249,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1249,"end":1260}],"dry":77,"events":[1160],"sounds":[[1160,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640}]}
+
+ ✓ |unit| tests/pour-hearing/spacing.test.ts > Vince, one grip: 'one tick short' 2494ms
+stdout | tests/pour-hearing/spacing.test.ts > Vince, one grip: 'exactly at spacing'
+POUR {"name":"exactly at spacing","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1250,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1250,"end":1261}],"dry":78,"events":[1160,1250],"sounds":[[1160,"Vince"],[1250,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640},{"tick":1250,"temper":2,"wet":1730}]}
+
+ ✓ |unit| tests/pour-hearing/spacing.test.ts > Vince, one grip: 'exactly at spacing' 1793ms
+stdout | tests/case-entry-b14839/closure.test.ts > tracked left: case close to seated wrap
+{"source":"tracked","side":"left","madeAt":88,"taken":89,"depths":[-0.06599155704515615,-0.08528275528406522,-0.07211832357260917,-0.038145834591597066,-0.023299698394945237,-0.05186009726305951,-0.02623629860314461],"thumbMm":3.2363570484691633}
+
+ ✓ |unit| tests/case-entry-b14839/closure.test.ts > tracked left: case close to seated wrap 565ms
+stdout | tests/case-entry-b14839/closure.test.ts > tracked right: case close to seated wrap
+{"source":"tracked","side":"right","madeAt":88,"taken":89,"depths":[-0.06599477696335627,-0.0852853157393852,-0.07212146663022195,-0.038148181366996076,-0.023303506559090373,-0.051864664930956206,-0.02623792226675789],"thumbMm":3.2363570484691633}
+
+ ✓ |unit| tests/case-entry-b14839/closure.test.ts > tracked right: case close to seated wrap 116ms
+stdout | tests/case-entry-b14839/closure.test.ts > controller left: case close to seated wrap
+{"source":"controller","side":"left","madeAt":88,"taken":89,"depths":[-0.06599155704515615,-0.08528275528406522,-0.07211832357260917,-0.038145834591597066,-0.023299698394945237,-0.05186009726305951,-0.02623629860314461],"thumbMm":3.2363570484691633}
+
+stdout | tests/case-entry-b14839/closure.test.ts > controller right: case close to seated wrap
+{"source":"controller","side":"right","madeAt":88,"taken":89,"depths":[-0.06599477696335627,-0.0852853157393852,-0.07212146663022195,-0.038148181366996076,-0.023303506559090373,-0.051864664930956206,-0.02623792226675789],"thumbMm":3.2363570484691633}
+
+ ✓ |unit| tests/case-entry-b14839/closure.test.ts > controller left: case close to seated wrap 97ms
+ ✓ |unit| tests/case-entry-b14839/closure.test.ts > controller right: case close to seated wrap 52ms
+ ✓ |unit| tests/pour-hearing/flow.test.ts > a continuous neck stream outlasts spacing, including regrip; a fresh spill after a full dry gap counts 8ms
+ ✓ |unit| tests/pour-hearing/flow.test.ts > two vessels maintain independent gaps; neck flow alone never chooses a new target 4ms
+ ✓ |unit| tests/pour-hearing/flow.test.ts > a released spill, a spill away from the men and flow without a spill give no attribution 0ms
+
+ Test Files  8 passed (8)
+      Tests  48 passed (48)
+   Start at  15:37:24
+   Duration  97.41s (transform 3.20s, setup 0ms, import 7.45s, tests 88.61s, environment 1ms)
+
+exit=0 elapsed=100s
+2026-12-20T15:39:02-07:00
+CLEAN after
