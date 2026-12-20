@@ -1683,3 +1683,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 5:26 PM MT heartbeat (joiner). MEASURED private on clean 48a7e2ca41, real Vitest: lead B13452 own bytes (mouse 6ef377fd) hands.mouse-switch-draw 10/10 (162 s), hands.playthrough 6/6 (150 s) (b332). Red there: hands.mouse-gathered-wager 1 failed (1) :62 sinceTick 11462 vs 11478, also red on pristine 48a7 with no lay (11466 vs 11478, b380), joint and c7c06707.
 - MEASURED: the openingRoll pull is taken in the committed hands.brokenroll (14.164 mm, ticks 3599-3604; passes 1/1 with and without the term); with the term out (probe c0744bfa, not a fix) roll-clearance 2/2, roll-withdrawal 2/2, cross-roll 6/6, first-seated-roll 1/1, mouse-roll 6/6, hands.mouse 24/24, cash 16/16, tsc 0.
 - Withdrawn unstarted, NOT RUN: three jobs on d27b2a50 (B13452 holds the same hunks). Evidence sent: release-step.tgz 739144f6. Nothing pushed but notes; no build, capture, fetch or paid call.
+
+- 5:42 PM MT heartbeat (MEASURED, private, clean 48a7e2ca41, tests unchanged): b320 mouse 4ba15126 (c7c06707 + B13449), strict lays: tsc 0; cash 16/16; lean 5/5; lean-stack 2/2; hover 3/3; short-offer 8/8; hands.mouse 24/24; two-tens 2/2.
+- B13452 own bytes: roll/price/watch/xr sets pass (b385-b387); game.controller-swap-exit 1 failed|1 passed :49 on pristine 48a7, c7c06707 and B13452 alike (b393-b395).
+- Three 17/17/15-file jobs withdrawn unstarted and re-cut as six 2-3 file jobs b401-b406 on B13452 bytes; NOT RUN yet. No capture, build, fetch or push other than notes.
