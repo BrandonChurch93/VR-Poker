@@ -53,8 +53,8 @@ export const routes = {
   C12: look("C12.01 C12.04 C12.05", "Lean away or look at pink light"),
   C14: contact("C14.01 C14.07", "Touch Sal’s crown during delivery or Vince’s jacket"),
   C15: pair(
-    route("cigar-noticed/notice", "C15.03 C15.04 C15.05", "Open box, cut, light and draw", /^mouse:/),
-    route("cigar-noticed/notice", "C15.03 C15.04 C15.05", "Finger samples open box, cut, light and draw", /^finger samples:/)),
+    route("cigar-noticed/notice", "C15.03 C15.04 C15.05", "Open box, cut, light and draw", /^(?:'mouse'|mouse): C15 follows lighting the cut cigar, with a real first draw$/),
+    route("cigar-noticed/notice", "C15.03 C15.04 C15.05", "Finger samples open box, cut, light and draw", /^(?:'finger samples'|finger samples): C15 follows lighting the cut cigar, with a real first draw$/)),
   D3: same("story-gaze", "D3.23", "Physical scripted lead-in; look away during Donnie’s story", /turns away/),
   shop: pair(
     route("hands.mouse-string", "G4.16 G4.17", "Buy firecrackers on house card; light string on felt"),
