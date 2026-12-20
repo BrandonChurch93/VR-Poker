@@ -5350,7 +5350,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const mid = add(downOnFelt.p, rot(downOnFelt.q, lies));
       const laidQ = qMul(downOnFelt.q, world.hands.more[side].thingInHand?.q ?? qMul(qConj(now.q), cash.q));
       const projected = cash.kind === "stack" && !pastHisLine(port.layout(world).lineRadius, mid[0], mid[2]) ? laidQ : undefined;
-      const rest = port.restOf(world, cash.id, mid, [0, 0, 0], projected);
+      // A stack settling straight onto clear felt needs neither a support
+      // height nor a sideways correction. Still check the wrist below.
+      const bare = projected && takesPlace() && port.clearStackLay?.(world, cash.id, mid, projected);
+      const rest = bare ? null : port.restOf(world, cash.id, mid, [0, 0, 0], projected);
       const low = feltY + cash.halfHeight;
       if (rest && Math.hypot(rest[0] - mid[0], rest[2] - mid[2]) < cash.radius && rest[1] - low > ON_ANOTHER_M) onMoney = rest[1] - low;
       // A STACK IS NOT LAID INTO THE EDGE OF A HIGHER LAYER OF HIS PILE (the lead's B10281: "a narrow mouse-only cash

@@ -677,6 +677,45 @@ export const realTablePort = (): TablePort => {
     ...((table as unknown as { LET_GO_TAKES_PLACE?: boolean }).LET_GO_TAKES_PLACE === true ? { letGoTakesPlace: true } : {}),
     ...(typeof tableFreePlaceNear === "function" ? { freePlace: (world: Readonly<World>, id: string, at: [number, number]) => tableFreePlaceNear(world.things as World["things"], id, at) } : {}),
     standingLayTest: (world, id) => table.standingLayTest(world.things, id),
+    clearStackLay: (world, id, at, turn) => {
+      const stack = world.things.list.find(t => t?.id === id);
+      if (!stack || stack.kind !== "stack" || stack.owner !== "You" || stack.where !== "hand" || !stack.heldBy) return false;
+      if (!at.every(Number.isFinite) || !turn.every(Number.isFinite) || Math.abs(Math.hypot(...turn) - 1) > 1e-5) return false;
+      const [x, y, z] = at;
+      const kind = kindOf("stack");
+      const bottom = y - kind.size[1] / 2 - TABLE.feltY;
+      const gap = table.REST_CLEAR_M;
+      const reach = Math.hypot(...kind.size) / 2 + gap;
+      const r = Math.hypot(x, z);
+      if (bottom < -table.SIM.eps || bottom > gap || z <= reach || r <= LINE.radius + reach || r >= TABLE.feltRadius - reach) return false;
+      // Use the same upright yaw as the table's release. A card in a row,
+      // a spent prop or another player's cash need not be an aim target.
+      const yaw = table.yawOf(turn);
+      const band = table.shapeAt(kind, x, z, yaw);
+      for (const other of world.things.list) {
+        if (other === stack || other?.where === "away") continue;
+        if (!other || !table.hasKind(other.kind) || other.data.path || other.where === "air" ||
+            (other.where === "table" && !other.asleep) || !other.p.every(Number.isFinite) || !other.q.every(Number.isFinite)) return false;
+        const { c, r: radius, poly } = table.keptOutlineOf(other).stand;
+        if (!poly.length || !Number.isFinite(radius)) return false;
+        if (Math.hypot(c[0] - x, c[1] - z) > reach + radius) continue;
+        if (table.gapBetween(band, poly) > gap) continue;
+        // The landing search uses a polygon drawn OUTSIDE a disc. For
+        // this stationary descent only, a corner of that polygon can be
+        // inside the margin while the entire upright cylinder is clear.
+        // Measure from the true centre to the nearest point of the band
+        // in its own axes. Keep the full margin and fail closed on tilt.
+        const fixed = kindOf(other.kind);
+        if (other.where !== "table" || other.heldBy || fixed.shape !== "disc" || fixed.size[0] !== fixed.size[2] ||
+            table.tipped(other) || other.q[0] !== 0 || other.q[2] !== 0 || Math.abs(Math.hypot(...other.q) - 1) > 1e-5) return false;
+        const dx = c[0] - x, dz = c[1] - z;
+        const cos = Math.cos(yaw), sin = Math.sin(yaw);
+        const u = Math.abs(dx * cos - dz * sin) - kind.size[0] / 2;
+        const v = Math.abs(dx * sin + dz * cos) - kind.size[2] / 2;
+        if (!(Math.hypot(Math.max(0, u), Math.max(0, v)) > fixed.size[0] / 2 + gap)) return false;
+      }
+      return true;
+    },
     rocketMouth,
     boughtGlassPlace: (world, id, near, reaches) => {
       const side = world.things.list.find(t => t.id === id)?.heldBy;

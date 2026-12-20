@@ -7,6 +7,7 @@ import type { ShowcaseConfig } from "../../core/config";
 import type { Random, StreamState } from "../../core/random";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "../../core/world";
 import { bareSpotNear } from "../bare";
+import { stackLift } from "../felt-outline";
 import { carriedAt, gripFor, heldAs } from "../grips";
 import { add, clamp01, cross, dist, dot, lerp, lerp3, norm, qAngle, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, SEATED_GLASS_TIP, USE, carryPose, closedFor, graspPose, knockPose, lookPose, mouthPose, authoredPressPose, pullPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
@@ -128,6 +129,7 @@ const STROKE_TICKS = 4;
 const STROKE_MOST = 4.5;
 /** The last stroke's one speed on a table whose let-go takes a named place (the lead's B1908, 2), metres a second: the same as the mouse's (mouse.ts, STROKE.setSpeed). */
 const STROKE_SET = 2.0;
+type Stroke = { wait: HandPose; let: HandPose; gone: HandPose };
 
 export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random, script: readonly ScriptStep[] = [], options: ScriptedOptions = {}): ScriptedHands => {
   const stream = random.stream("hands.motion");
@@ -349,15 +351,24 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         const pose = carryPose(step.hand, c, shape, at, up ? "up" : "down");
         const sent = strokeTo(world, step.hand, shape, at, up ? "up" : "down", pose);
         if (sent && "near" in sent) return [eyesFirst(step.hand, at), reach(step.hand, s[step.hand].p, sent.near), pause(step.hand, stream.range(0.04, 0.1)), ...letGo(step.hand, sent.near)];
-        if (sent)
+        if (sent) {
+          const eyes = eyesFirst(step.hand, at);
+          const way = reach(step.hand, s[step.hand].p, sent.wait);
+          const stroke = port.letGoTakesPlace === true && shape.kind === "stack"
+            ? clearStackStroke(world, step.hand, shape, sent) : sent;
+          // As in layDown, time both the approach and the next reach from the unraised poses.
+          if (stroke !== sent) s.turned = { ...s.turned, [step.hand]: {
+            at: tidy3(add(stroke.gone.p, LET_GO_RISE)), was: tidy3(add(sent.gone.p, LET_GO_RISE)),
+          } };
           return [
-            eyesFirst(step.hand, at),
-            reach(step.hand, s[step.hand].p, sent.wait),
+            eyes,
+            { ...way, to: stroke.wait },
             pause(step.hand, stream.range(0.04, 0.1)),
-            { hand: step.hand, ticks: STROKE_TICKS, to: sent.let, ease: "even" },
-            { hand: step.hand, ticks: 1, to: sent.gone, ease: "even", holds: null, ...(port.letGoTakesPlace === true ? { names: [at[0], at[2]] as [number, number] } : {}) },
-            ...letGo(step.hand, sent.gone),
+            { hand: step.hand, ticks: STROKE_TICKS, to: stroke.let, ease: "even" },
+            { hand: step.hand, ticks: 1, to: stroke.gone, ease: "even", holds: null, ...(port.letGoTakesPlace === true ? { names: [at[0], at[2]] as [number, number] } : {}) },
+            ...letGo(step.hand, stroke.gone),
           ];
+        }
         // A STACK LAID ON A PILE IS LAID AT THE PILE'S TOP. MEASURED before this, hand.whole, seed 5, on a merge with
         // the table's 2380c62a: the third stack of the pile he gathers at (-0.090, 0.340) was let go with the hand
         // at the height of a stack laid on the felt, 12 mm into the two under it, lay at (-0.090, 0.755, 0.340) on
@@ -570,7 +581,7 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
    * (`near`). Null: the place is within the reach or the flag is off; the put is then made as it always was. No draw
    * from the stream.
    */
-  const strokeTo = (world: Readonly<World>, hand: HandSide, shape: ThingShape, at: Vec3, palm: "down" | "up", pose: HandPose): { wait: HandPose; let: HandPose; gone: HandPose } | { near: HandPose } | null => {
+  const strokeTo = (world: Readonly<World>, hand: HandSide, shape: ThingShape, at: Vec3, palm: "down" | "up", pose: HandPose): Stroke | { near: HandPose } | null => {
     // ON A TABLE WHOSE LET-GO TAKES A NAMED PLACE (the lead's B1908, 2; port.letGoTakesPlace) the stroke is made at
     // STROKE_SET and asks the table's play nothing: the place is named on the tick of the let-go (the phase's
     // `names`), and the table brings the thing there. The fan, which is not one thing of the table's, is laid at
@@ -636,6 +647,44 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
       z += needs - has + 0.004;
     }
     return near;
+  };
+  // A low wait over the roll held the solid wrist 52 mm up. As soon as it
+  // cleared the roll it caught up at 49 mm/tick instead of the stroke's 33.
+  // Clear the whole line before starting it, including the pile at its far end.
+  const clearStackStroke = (world: Readonly<World>, hand: HandSide, shape: ThingShape, stroke: Stroke): Stroke => {
+    const { wait, gone } = stroke;
+    const grip = gripFor(hand, shape);
+    const turn = qMul(wait.q, world.hands.more[hand].thingInHand?.q ?? grip.thingInHand.q);
+    const supports = port.all(world).filter(t => t.where === "table" && t.id !== shape.id && (t.kind === "stack" || t.kind === "roll"));
+    // The stack can lower onto the thumb as it crosses each support.
+    // Measure its low seat, with room for rounding the wrist and turn.
+    const offset = rot(wait.q, carriedAt(grip));
+    const lift = (p: Vec3) => stackLift(add(p, offset), { shape, turn, supports });
+    const along = (a: Vec3, b: Vec3) => {
+      let high = 0;
+      for (let i = 0; i <= STROKE_TICKS; i++) high = Math.max(high, lift(lerp3(a, b, i / STROKE_TICKS)));
+      return high;
+    };
+    const end = Math.max(lift(stroke.let.p), lift(gone.p));
+    const high = Math.max(along(wait.p, stroke.let.p), end);
+    if (high <= 1e-6) return stroke;
+    // Carrying the roll's height all the way to release shortens the
+    // table's flight and advances the next bet. Keep the last held point
+    // on its own support. Spend part of the four equal strides descending,
+    // then open level. Recheck the shifted samples; if blocked, stay high.
+    const up = (pose: HandPose, by: number, dz = 0): HandPose =>
+      ({ ...pose, p: tidy3(add(pose.p, [0, by > 0 ? by + 1e-6 : 0, dz])) });
+    const S = shoulderOf(hand, c);
+    const run = STROKE_TICKS * STROKE_SET / hz;
+    for (const finish of [end, high]) {
+      const drop = high - finish;
+      if (drop >= run) continue;
+      const start = up(wait, high, Math.sqrt(run * run - drop * drop) - run);
+      const last = up(stroke.let, finish), open = up(gone, finish);
+      if (Math.max(dist(start.p, S), dist(last.p, S), dist(open.p, S)) > BOUND.reachM + BOUND.leanMostM - 1e-6) continue;
+      if (along(start.p, last.p) <= 1e-6 && lift(open.p) <= 1e-6) return { wait: start, let: last, gone: open };
+    }
+    return stroke;
   };
   /**
    * AN EMPTY HAND KEEPS OFF WHAT STANDS (the lead's B1658, 4 a: "an empty hand on its way to rest or to a grip keeps

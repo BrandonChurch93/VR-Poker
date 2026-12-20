@@ -180,6 +180,9 @@ export interface TablePort {
    * at its reach's bound toward a place past it (src/hands/sources/mouse.ts, the last stroke; ruling B1319, 2 c).
    */
   restOf?(world: Readonly<World>, id: string, from: Vec3, v: Vec3, turn?: Quat): Vec3 | null;
+  /** A low, stationary put-down of our stack has bare felt under its entire outline.
+   * A missing or negative answer means to ask restOf as usual. Never steps the table. */
+  clearStackLay?(world: Readonly<World>, id: string, at: Vec3, turn: Quat): boolean;
   /**
    * The same let-go played ahead by the table's own steps in the table's own order, where the table in this tree
    * has the call (src/scenes/table, restOfLetGo; the lead's B1408, 3): where the thing lies at rest, and whether
