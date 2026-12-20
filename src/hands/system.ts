@@ -1268,7 +1268,11 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     const head = world.hands.head;
     const valid = finiteBounded3(head.p) && finiteBounded3(left.wrist.p) && finiteBounded3(world.hands.right.wrist.p);
     const tracked = valid && left.tracked && world.hands.right.tracked;
-    if (!tracked && w.touching) w.waitForClear = true;
+    // Either wrist can bring the fingertip onto a control while catching up.
+    // Count neither that arrival (including the final recovery step) nor a
+    // still-closed return. A return clear of the controls costs no fresh tap.
+    const returning = more.left.recoveryStep || more.right.recoveryStep || more.left.awaitingOpen || more.right.awaitingOpen;
+    if ((!tracked || returning) && w.touching) w.waitForClear = true;
     if (!valid) {
       w.up = false;
       w.touching = null;
@@ -1279,10 +1283,14 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     w.up = left.tracked && len(toEyes) <= T.watchWithinM && dot(rot(left.wrist.q, [0, 1, 0]), norm(toEyes)) >= T.watchFacing;
     const tip = handPoints("right", world.hands.right.wrist, world.hands.right.pinch, world.hands.right.curl).tips[1];
     let touching: string | null = null;
-    if (tracked && (w.up || w.waitForClear)) {
+    if (tracked && (w.up || w.waitForClear || returning)) {
       const spot = touchedSpot(ctx.config, toLocal(left.wrist, tip), world.ui.helpOpen, left.wrist);
-      if (!spot) delete w.waitForClear;
-      if (w.up && !w.waitForClear) touching = spot;
+      if (returning) {
+        if (spot) w.waitForClear = true;
+      } else {
+        if (!spot) delete w.waitForClear;
+        if (w.up && !w.waitForClear) touching = spot;
+      }
     }
     w.helpOpen = world.ui.helpOpen;
     if (touching !== w.touching) {

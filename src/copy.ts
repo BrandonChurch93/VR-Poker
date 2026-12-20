@@ -74,7 +74,7 @@ export const copy = {
     helpTitle: "Help at the table",
     help: "On desktop, with both hands empty, press W to raise your watch. Press H or click the watch face to open Help. Press H or click again to close it. In a headset, touch the watch on your left wrist. Help shows the moves and the name of your hand. The worn card on your side of the table lists the hands from best to worst.",
     headsetTitle: "In a headset",
-    headset: "Sit down, then use your hands or controllers. To buy, hold the house card and touch the price with your other hand. If the browser refuses the session, play on the page with a mouse.",
+    headset: "Sit down, then use your hands or controllers. On a controller, pull the trigger to pinch or squeeze the grip to make a fist. Use either button to hold the house card in your left or right hand. Keep your other hand open. Tap a category, then an item tile, then Buy with your index finger. Lift your finger between taps. If the browser refuses the session, play on the page with a mouse.",
     /** One of these two is added under it, only where the page sits inside a frame that is not allowed the headset's feature. */
     headsetNotHere: "This page is shown inside another site, which does not let a headset in: immersive mode is not available inside this page.",
     headsetFramed: "This page is shown inside another site, which does not let a headset in. Press Open as its own page under Sit down, and sit down in the tab that opens. If nothing opens, press and hold that link and choose to open it in a new tab, or copy the address shown under it. If the game does not come up there either, this address serves the game only inside the other site, and a headset cannot enter from it.",

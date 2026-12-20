@@ -314,6 +314,16 @@ export const createCardTouchReader = (c: ShowcaseConfig = defaultConfig): CardTo
         }
         const f = fingerOnCard(world, side, pose, state, c, keptFingers[side]);
         fingers.push(f);
+        // The wrist catching up after tracking loss is not a fingertip stroke.
+        // Keep the measured contact, but require this hand to clear the print
+        // under its own tracking before it can tap again.
+        const more = world.hands?.more?.[side];
+        if (world.hands?.[side]?.tracked === false || more?.recoveryStep || more?.awaitingOpen) {
+          l.armed = false;
+          l.hasTipBefore = false;
+          if (plateTapped?.side === side) plateTapped = null;
+          continue;
+        }
         // how fast the fingertip itself comes at the face, room space
         const toward = f.tip && l.hasTipBefore ? -((f.tip[0] - l.tipBefore[0]) * normal[0] + (f.tip[1] - l.tipBefore[1]) * normal[1] + (f.tip[2] - l.tipBefore[2]) * normal[2]) * hz : 0;
         if (f.tip) {
