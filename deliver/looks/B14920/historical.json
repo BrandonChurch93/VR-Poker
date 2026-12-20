@@ -1,0 +1,269 @@
+[
+  {
+    "label": "Vince at the live turn: 'glass' / 'stock'",
+    "flows": 10,
+    "spillTicks": [
+      2468,
+      2469,
+      2470,
+      2471,
+      2472,
+      2473
+    ],
+    "contactTicks": [],
+    "immersed": 0,
+    "first": {
+      "tick": 2468,
+      "kind": "glass",
+      "p": [
+        -0.6237125,
+        1.2739025,
+        0.1261276
+      ],
+      "axis": [
+        0.785456758962795,
+        0.5852236926570106,
+        0.2014222166310234
+      ],
+      "rim": [
+        -0.5716235133447305,
+        1.2720157344140737,
+        0.13948527887212891
+      ]
+    },
+    "firstContact": null,
+    "lastContact": null,
+    "firstOutwardProjectionM": 0.24855941197417916
+  },
+  {
+    "label": "Vince at the live turn: 'glass' / 'continuous'",
+    "flows": 11,
+    "spillTicks": [
+      2474,
+      2475,
+      2476,
+      2477,
+      2478,
+      2479
+    ],
+    "contactTicks": [],
+    "immersed": 0,
+    "first": {
+      "tick": 2474,
+      "kind": "glass",
+      "p": [
+        -0.6185457,
+        1.2654444,
+        0.1311781
+      ],
+      "axis": [
+        0.7680967024930254,
+        0.6146497450032439,
+        0.17953592004606828
+      ],
+      "rim": [
+        -0.566150523391136,
+        1.265536608912939,
+        0.14342501657693196
+      ]
+    },
+    "firstContact": null,
+    "lastContact": null,
+    "firstOutwardProjectionM": 0.2537083678433767
+  },
+  {
+    "label": "Vince at the live turn: 'glass' / 'release'",
+    "flows": 11,
+    "spillTicks": [
+      2474,
+      2475,
+      2476,
+      2477,
+      2478,
+      2479
+    ],
+    "contactTicks": [],
+    "immersed": 0,
+    "first": {
+      "tick": 2474,
+      "kind": "glass",
+      "p": [
+        -0.6185457,
+        1.2654444,
+        0.1311781
+      ],
+      "axis": [
+        0.7680967024930254,
+        0.6146497450032439,
+        0.17953592004606828
+      ],
+      "rim": [
+        -0.566150523391136,
+        1.265536608912939,
+        0.14342501657693196
+      ]
+    },
+    "firstContact": null,
+    "lastContact": null,
+    "firstOutwardProjectionM": 0.2537083678433767
+  },
+  {
+    "label": "Vince at the live turn: 'glass' / 'retake'",
+    "flows": 11,
+    "spillTicks": [
+      2474,
+      2475,
+      2476,
+      2477,
+      2478,
+      2479
+    ],
+    "contactTicks": [],
+    "immersed": 0,
+    "first": {
+      "tick": 2474,
+      "kind": "glass",
+      "p": [
+        -0.6185457,
+        1.2654444,
+        0.1311781
+      ],
+      "axis": [
+        0.7680967024930254,
+        0.6146497450032439,
+        0.17953592004606828
+      ],
+      "rim": [
+        -0.566150523391136,
+        1.265536608912939,
+        0.14342501657693196
+      ]
+    },
+    "firstContact": null,
+    "lastContact": null,
+    "firstOutwardProjectionM": 0.2537083678433767
+  },
+  {
+    "label": "Vince at the live turn: 'whiskey_bottle' / 'continuous'",
+    "flows": 22,
+    "spillTicks": [
+      2448,
+      2449,
+      2450,
+      2451,
+      2452,
+      2453,
+      2454,
+      2455,
+      2456,
+      2457,
+      2458
+    ],
+    "contactTicks": [],
+    "immersed": 0,
+    "first": {
+      "tick": 2448,
+      "kind": "whiskey_bottle",
+      "p": [
+        -0.5509784,
+        1.3606151,
+        0.1676523
+      ],
+      "axis": [
+        0.1368889982728117,
+        0.9882913248785758,
+        0.06739183423542845
+      ],
+      "rim": [
+        -0.5220606235286813,
+        1.497297519873981,
+        0.18188881296306803
+      ]
+    },
+    "firstContact": null,
+    "lastContact": null,
+    "firstOutwardProjectionM": 0.3162436647970311
+  },
+  {
+    "label": "Vince at the live turn: 'whiskey_bottle' / 'retake'",
+    "flows": 22,
+    "spillTicks": [
+      2448,
+      2449,
+      2450,
+      2451,
+      2452,
+      2453,
+      2454,
+      2455,
+      2456,
+      2457,
+      2458
+    ],
+    "contactTicks": [],
+    "immersed": 0,
+    "first": {
+      "tick": 2448,
+      "kind": "whiskey_bottle",
+      "p": [
+        -0.5509784,
+        1.3606151,
+        0.1676523
+      ],
+      "axis": [
+        0.1368889982728117,
+        0.9882913248785758,
+        0.06739183423542845
+      ],
+      "rim": [
+        -0.5220606235286813,
+        1.497297519873981,
+        0.18188881296306803
+      ]
+    },
+    "firstContact": null,
+    "lastContact": null,
+    "firstOutwardProjectionM": 0.3162436647970311
+  },
+  {
+    "label": "Vince at the live turn: 'beer' / 'retake'",
+    "flows": 21,
+    "spillTicks": [
+      2608,
+      2609,
+      2610,
+      2611,
+      2612,
+      2613,
+      2614,
+      2615,
+      2616,
+      2617,
+      2618
+    ],
+    "contactTicks": [],
+    "immersed": 0,
+    "first": {
+      "tick": 2608,
+      "kind": "beer_bottle",
+      "p": [
+        -0.5753741,
+        1.3402089,
+        0.1741864
+      ],
+      "axis": [
+        0.1368889982728117,
+        0.9882913248785758,
+        0.06739183423542845
+      ],
+      "rim": [
+        -0.5516518787969789,
+        1.4524891941354747,
+        0.18586508871261723
+      ]
+    },
+    "firstContact": null,
+    "lastContact": null,
+    "firstOutwardProjectionM": 0.2914515478096755
+  }
+]
