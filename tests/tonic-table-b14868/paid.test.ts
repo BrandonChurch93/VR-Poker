@@ -28,7 +28,7 @@ for (const man of ["Donnie", "Vince"] as const) it(man + ": pay, cut, repair, an
   const log = (...values: unknown[]) => console.log(JSON.stringify([man, w.tick, ...values]));
   const bank = () => w.game.view!.seats.You.dollars;
   const pile = () => worthOf(moneyOf(w.things, "You")) * config.game.stackValue;
-  const presses: string[] = [], paid: [string, number][] = [], words: string[] = [];
+  const presses: string[] = [], paid: [string, number][] = [], words: [string, number | undefined][] = [];
   const events = shop.dispatchedEvents();
   let x = 0, y = -.2, seen = 0, antes = 0, folds = 0, lastAction = "";
   const snapshot = () => log(w.game.pending, w.shop.card?.category, w.shop.card?.selected,
@@ -49,7 +49,7 @@ for (const man of ["Donnie", "Vince"] as const) it(man + ": pay, cut, repair, an
       }
       for (; seen < events.length; seen++) log(events[seen].event, events[seen].moment, w.shop.hair);
       for (const l of w.talk.started) if (l.what === "line" && l.speaker === man) {
-        words.push(l.lineId); log(l.lineId, l.setOffTick, l.endTick);
+        words.push([l.lineId, l.setOffTick]); log(l.lineId, l.setOffTick, l.endTick);
       }
       const action = w.men[man].action;
       if (action !== lastAction) { log(action); lastAction = action; }
@@ -91,6 +91,8 @@ for (const man of ["Donnie", "Vince"] as const) it(man + ": pay, cut, repair, an
     tap("shop.tile:" + item); tap("shop.buy"); tap("shop.back");
     wait(() => w.shop.bought.some(b => b.item === item), item);
     step(120); snapshot();
+    const left = initial - (item === "clippers" ? 30 : 60);
+    expect([bank(), pile(), w.shop.card!.dollars]).toEqual([left, left, left]);
   }
   expect(paid).toEqual([["clippers", 30], ["tonic", 30]]);
   expect([bank(), pile()]).toEqual([initial - 60, initial - 60]);
@@ -122,6 +124,8 @@ for (const man of ["Donnie", "Vince"] as const) it(man + ": pay, cut, repair, an
     const answer = events.find(e => e.event === event)!;
     wait(() => answer.givenTick !== null && w.men[man].action === "idle" &&
       !night.set.talk.talk()!.talk.shopMomentPending(event, answer.dispatchedTick), "recover " + event);
+    const line = tool === "clippers" ? (man === "Donnie" ? "G5.05" : "G5.06") : (man === "Donnie" ? "G5.11" : "G5.12");
+    expect(words).toContainEqual([line, answer.dispatchedTick]);
     log("idle", event, answer.givenTick, bank(), pile());
     // Undo the helper's ordinary drag on empty space, with both hands free.
     const dx = man === "Donnie" ? .24 : -.24;
@@ -132,7 +136,9 @@ for (const man of ["Donnie", "Vince"] as const) it(man + ": pay, cut, repair, an
   const stack = moneyOf(w.things, "You").filter(t => t.kind === "stack")
     .sort((a, b) => b.p[1] - a.p[1] || b.p[0] - a.p[0])[0];
   point(stack.p); step(32); down(); step(110);
-  expect(w.hands.right.holds).toBe(stack.id);
+  // Cash automatically goes to the nearer free hand, not necessarily the tool hand.
+  log("ante grip", mouse.active(), w.hands.left.holds, w.hands.right.holds, stack.id);
+  expect(w.hands[mouse.active()].holds).toBe(stack.id);
   point([0, config.seat.tableHeightM, .1]); step(135); up(); step();
   wait(() => pending("turn"), "deal");
   expect(antes).toBe(1);
@@ -142,8 +148,13 @@ for (const man of ["Donnie", "Vince"] as const) it(man + ": pay, cut, repair, an
   wait(() => pending("ante") && w.game.view!.handNumber === 2, "second ante", 12000);
   expect(folds).toBe(1);
   expect(w.shop.hair).toEqual(normal);
-  expect(words).toEqual(expect.arrayContaining(man === "Donnie" ? ["G5.05", "G5.11"] : ["G5.06", "G5.12"]));
-  expect(events.filter(e => e.event.startsWith("use.")).map(e => e.event)).toEqual([cut, grow]);
+  // Vince turns during the stroke: bare skin buzzes and raises a warning, not a second cut.
+  expect(events.filter(e => e.event.startsWith("use.")).map(e => e.event)).toEqual(
+    man === "Donnie" ? [cut, grow] : [cut, "use.clippers.skin.vince", grow]);
+  if (man === "Vince") {
+    const warning = events.find(e => e.event === "temper.vince.2")!;
+    expect(words).toContainEqual(["H2.04", warning.dispatchedTick]);
+  }
   expect(paid).toHaveLength(2);
   log("second ante", bank(), pile(), w.shop.hair);
 }, 120_000);
