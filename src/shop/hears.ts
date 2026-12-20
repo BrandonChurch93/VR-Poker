@@ -112,6 +112,38 @@ const releasedAt = (world: Readonly<World>, id: string, flights?: ReadonlyMap<st
   }));
 };
 
+// Unlike cards and dice, a dart has no table flight stamp. The table does
+// stamp each purchased piece at pickup (sayTaken). Witness the same grip
+// through release, before another release can replace the hand's lastHeld.
+// Structured keys are separate from the cracker's plain made-row ids.
+const dartKey = (t: Thing, grip?: HandSide) =>
+  JSON.stringify(["dart", t.id, boughtUidOf(t), t.data.takenTick, grip ?? null]);
+
+const recordDarts = (world: Readonly<World>, tick: number, flights: Map<string, number>): void => {
+  for (const t of world.things.list) {
+    if (t.kind !== "dart" || !boughtUidOf(t) || typeof t.data.takenTick !== "number") continue;
+    const key = dartKey(t);
+    if (t.owner !== "You" || !Number.isSafeInteger(t.data.takenTick) || t.data.takenTick < 0 || t.data.takenTick > tick) {
+      flights.delete(key);
+      continue;
+    }
+    const free = t.where === "air" && !t.asleep && !t.data.path && t.heldBy === null &&
+      !SIDES.some(s => world.hands[s].holds === t.id);
+    if (!free) flights.delete(key);
+    for (const side of SIDES) {
+      const hand = world.hands[side], more = world.hands.more[side];
+      if (!hand.tracked || more.recovering || more.recoveryStep || more.grabbedAt !== t.data.takenTick) continue;
+      if (hand.holds === t.id && t.where === "hand" && t.heldBy === side) {
+        flights.set(dartKey(t, side), tick);
+      } else if (free && hand.holds === null && more.lastHeld === t.id && more.letGoAt === tick &&
+          more.sentTo?.tick !== tick && flights.get(dartKey(t, side)) === tick - 1) {
+        flights.delete(dartKey(t, side));
+        flights.set(key, tick);
+      }
+    }
+  }
+};
+
 // dieLetGo removes data.with, but stamps both members of the grip. Capture
 // that evidence on release, not on impact: the other die may already be at
 // rest, and the same hand may have let go of something else by then.
@@ -150,16 +182,27 @@ const recordDice = (world: Readonly<World>, tick: number, heard: Set<string>): v
  */
 export const throwsHeard = (world: Readonly<World>, tick: number, tickHz: number, heard: Set<string>, flights?: Map<string, number>): HeardThrow[] => {
   recordDice(world, tick, heard);
+  if (flights) recordDarts(world, tick, flights);
   const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
   const out: HeardThrow[] = [];
   for (const row of rows) {
-    if (!row || row.what !== "hit" || !isManName(row.on)) continue;
+    if (!row || (row.what !== "hit" && row.what !== "landed")) continue;
     const thing = world.things.list.find((t) => t.id === row.id);
+    // Consume only this dart's first contact, even on a miss. A later
+    // bounce must not fall back to a stale lastHeld.
+    let dartAt: number | undefined;
+    if (flights && thing?.kind === "dart" && boughtUidOf(thing)) {
+      const key = dartKey(thing);
+      dartAt = flights.get(key);
+      flights.delete(key);
+      if (dartAt === undefined) continue;
+    }
+    if (row.what !== "hit" || !isManName(row.on)) continue;
     // Each member can hit independently. Count one answer per man for a handful,
     // keeping the actual striking id below. A cancelled flight (-1) stays cancelled.
     const coin = thing?.kind === "quarter" ? thing.data : undefined;
     const singles = thing?.kind === "firecracker" && thing.data?.made === row.id ? flights : undefined;
-    let letGoAt = typeof coin?.quarterAt === "number" ? coin.quarterAt : row.cardThrow?.tick ?? releasedAt(world, row.id, singles);
+    let letGoAt = typeof coin?.quarterAt === "number" ? coin.quarterAt : dartAt ?? row.cardThrow?.tick ?? releasedAt(world, row.id, singles);
     let dieSide: HandSide | undefined;
     if (thing?.kind === "die") {
       const at = thing.data.throwTick;
