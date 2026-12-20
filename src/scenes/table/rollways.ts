@@ -138,6 +138,13 @@ export const handOffHeldRolls = (list: readonly Thing[], tick: number, clock: Cl
     if (!d || t.kind !== "roll" || typeof d.handOff !== "number" || t.where === "away") continue;
     const by = typeof d.handOffBy === "string" ? (d.handOffBy as ManName) : null;
     const hold = holdPointOf((by ?? config.game.dealer) as SeatName);
+    // B14664: booking a purchase is not permission to open the player's fist.
+    // Hold this break's change from the start, just as for a missed reach. Once
+    // released, the roll and all its change get one fresh reach together below.
+    if (t.heldBy !== null && d.handOff === tick && things?.owed?.some(row => row.kind === "purchase" && row.since === tick)) {
+      missed(list, t, tick, clock);
+      continue;
+    }
     if (t.heldBy === null) {
       if (typeof d.handOffLetGo !== "number") {
         d.handOffLetGo = tick;
