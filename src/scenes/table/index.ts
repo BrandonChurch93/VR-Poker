@@ -151,7 +151,9 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
       // E1.m02 starts only on hand_started. Sal knocks on the felt for ante_called on that same
       // event pair: gather at his house rules, on the first line clear of that knock, never in a pause.
       // E2's first lesson is the fallback if the house rules are cut.
-      if (e.hand !== 1 || (e.line.momentId !== "E1.m02" && e.line.momentId !== "E2.m01")) break;
+      // A notice without a spoken moment cannot cue the opening gather.
+      const moment = e.line?.momentId;
+      if (e.hand !== 1 || (moment !== "E1.m02" && moment !== "E2.m01")) break;
       if (!cardsAt(things, "arrival").length) break;
       const dealer = config.game.dealer as ManName;
       const sal = world.men[dealer];
