@@ -30,7 +30,7 @@ import * as donnie from "../src/scenes/donnie/built/played";
 import type { Drawn } from "../src/scenes/men/drawn";
 import { holdsGlassAt } from "../src/scenes/men/holds";
 import { wayHomeOf, type SipRow } from "../src/scenes/men/sip";
-import { ACTIONS } from "../src/scenes/sal/puppet/actions";
+import { ACTIONS, ACT_LINES, actActionOf } from "../src/scenes/sal/puppet/actions";
 import { BEFORES_STEPS, beforesAfterStart } from "../src/scenes/sal/puppet/system";
 import { DONNIE } from "../src/scenes/donnie/character";
 import { VINCE } from "../src/scenes/vince/character";
@@ -44,7 +44,54 @@ interface CutCount { cuts: number; cutsInside: number; drawnStepsInside: number;
 interface CutRow { man: string; tier: string; yawAtRest: number; gameAndReact: CutCount; business: CutCount; byAction: Record<string, { kind: string; cuts: number; cutsInside: number; deepestMm: number }>; reads0: boolean }
 const file = JSON.parse(readFileSync(new URL("../src/scenes/men/sipcuts.rows.json", import.meta.url), "utf8")) as { insideMm: number; drawnStepsRead: number; bodies: Record<string, string>; rows: CutRow[] };
 
+// B14331: independent of both the regenerated file and ACTIONS. A replacement must not
+// pass just because the count stayed the same, even if the reader and the list agree.
+const ORIGINAL_CUTTERS = [ // all 36 game/react names in a3056c3e's byAction
+  "call the ante", "shuffle", "deal", "take a fold", "deal the draw", "dealer draws", "call for the cards",
+  "read a hand", "push the pot", "gather the cards", "slide stacks back", "break a roll", "offer the keys hand",
+  "take the keys", "take the money", "nudge", "wave it back", "ante", "push a bet", "call", "raise", "match the keys",
+  "top up", "take stacks back", "look at his cards", "knock", "fold", "ask for cards", "show his cards",
+  "pull in the pot", "laugh", "lean back", "lean in", "nod", "good night", "serve",
+];
+const NEW_CUTTERS = [
+  "answer", "turn to the player", "turn to a man",
+  "act E2.01", "act A11.07", "act C2.09", "act C6.02", "act C11.01", "act C11.04", "act C11.05",
+  "act D1.58", "act G4.08", "act G4.22", "act G5.04", "act G5.15", "act C8.02", "act H1.10",
+];
+const pinnedCutters = [...ORIGINAL_CUTTERS, ...NEW_CUTTERS].sort();
+const isCutter = ([, a]: [string, { kind: string }]) => a.kind === "game" || a.kind === "react";
+const checkCutters = (row: CutRow): void => {
+  const recorded = Object.entries(row.byAction).filter(isCutter);
+  const names = recorded.map(([name]) => name).sort();
+  expect(names, "recorded game/react names").toEqual(pinnedCutters);
+  expect(names.filter((name) => ORIGINAL_CUTTERS.includes(name))).toHaveLength(36);
+  expect(names.filter((name) => NEW_CUTTERS.includes(name))).toHaveLength(17);
+  const current = Object.entries(ACTIONS).filter(isCutter);
+  expect(current.map(([name]) => name).sort()).toEqual(names);
+
+  // Every sip can be cut after every step except the last, for each variant of the cutter.
+  const sips = row.man === "Vince" ? vince.SIPS : donnie.SIPS;
+  const slots = Object.values(sips).reduce((sum, sip) => sum + sip.steps - 1, 0);
+  expect(current.reduce((sum, [, a]) => sum + (a.variants ?? 1), 0)).toBe(81);
+  for (const [name, a] of current) {
+    expect(row.byAction[name].kind, name).toBe(a.kind);
+    expect(row.byAction[name].cuts, name).toBe(slots * (a.variants ?? 1));
+    expect(row.byAction[name].cutsInside, name).toBe(0);
+  }
+  expect(recorded.reduce((sum, [, a]) => sum + a.cuts, 0)).toBe(row.gameAndReact.cuts);
+};
+
 describe("a sip cut by another action: the hand against his standing glass (src/scenes/men/sipcuts.rows.json)", () => {
+  it("pins 53 distinct cutters including the 14 acts of ACT_LINES", () => {
+    expect(new Set(pinnedCutters).size).toBe(53);
+    expect(ACT_LINES.map(actActionOf).sort()).toEqual(NEW_CUTTERS.filter((name) => name.startsWith("act ")).sort());
+  });
+  it.each(["call", "answer", "act E2.01"])("rejects a same-count substitution for %s", (lost) => {
+    const row = file.rows[0];
+    const { [lost]: entry, ...rest } = row.byAction;
+    expect(entry).toBeDefined();
+    expect(() => checkCutters({ ...row, byAction: { ...rest, substitute: entry } })).toThrow(/recorded game\/react names/);
+  });
   it("the record is of the tree's own body files, both men on both tiers, 2 mm and 24 drawn steps", () => {
     expect(file.insideMm).toBe(2);
     expect(file.drawnStepsRead).toBe(24);
@@ -58,8 +105,7 @@ describe("a sip cut by another action: the hand against his standing glass (src/
   for (const man of ["Vince", "Donnie"]) for (const tier of ["rough", "film"]) {
     it(`${man}, ${tier}: no cut by an action of the game or a reaction leaves a point of his hand more than 2 mm inside the glass`, () => {
       const row = file.rows.find((r) => r.man === man && r.tier === tier)!;
-      const kinds = Object.values(row.byAction).filter((a) => a.kind === "game" || a.kind === "react");
-      expect(kinds.length).toBe(36);
+      checkCutters(row);
       expect(row.gameAndReact.cuts).toBeGreaterThan(5000);
       const reading = Object.entries(row.byAction).filter(([, a]) => a.kind !== "business" && a.cutsInside > 0);
       expect(reading.map(([name, a]) => `${name}: ${a.cutsInside} of ${a.cuts} cuts, deepest ${a.deepestMm} mm`)).toEqual([]);
