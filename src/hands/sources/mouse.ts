@@ -75,6 +75,8 @@ interface Phase {
   then?: Mode;
   /** Last phase of a normal put-down, naming the only grip W may wait out. */
   putDownEnd?: string;
+  /** Support a displaced opener through the empty hand's rise and withdrawal. */
+  openerLean?: Vec3;
   /** The rest of a roll's reach, only on the way across. */
   rollLean?: Vec3;
   /** Keep room for the card hand until it has withdrawn, even after the fan splits into five. */
@@ -4620,6 +4622,15 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       pose = carry(world, side, h, true, at);
     }
     const local = world.hands.more[side].thingInHand;
+    // The free place was tested with the opener as it is in the hand.
+    // Facing the wrist toward the *new* place swings the handle across
+    // the gap and can put the opening index finger on the house card.
+    // Translate the settled grip instead, at the ordinary laying height.
+    if (pose && shape.kind === "bottle_opener" && h.turn === 0 && !h.sendTo &&
+        world.hands[side].holds === shape.id && world.hands[side].gripBlend === 1) {
+      const p = wristFor(now.q, inHand, [free[0], feltY + shape.halfHeight + 0.002, free[1]]);
+      return { ...pose, p, q: now.q };
+    }
     if (pose && local && desktopStack(shape) && h.turn === 0 && h.lift <= 1e-6 &&
         !pastHisLine(port.layout(world).lineRadius, free[0], free[1])) {
       // freePlace searched at the carried yaw. Turning the wrist to face
@@ -5932,6 +5943,19 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         ...(side === "right" && TURNS[h.turn] === "up" && laidThing?.kind === "fan" ? { showFan: true } : {}),
         ...(floorLift && back && h.tookAt && laidThing ? {floorPlace: floorPlaceOf(h, down, laidThing.p, h.tookAt[1])} : {}) },
     ]);
+    // A clear gap for the opener can be beyond the seated shoulder.
+    // Follow the actual down pose with the body, not a shorter wrist
+    // path to a different (possibly occupied) patch of felt.
+    const last = h.line.at(-1);
+    if (laidThing?.kind === "bottle_opener" && laid === freed && last && HOVER.onArm && !BOUND.on &&
+        !s.leanTo && !s.pressReach && !s.recline && !s.looking && !len(s.lean) &&
+        !s[other(side)].holds && !s[other(side)].line.length &&
+        dist(down.p, shoulderNow(side, c)) > ARM_FULL_M) {
+      const by = leanFor(side, down.p), shoulder = add(shoulderOf(side, c), by);
+      if (headClear(world, add(seatHead, by)) &&
+          h.line.every(step => !step.to || dist(step.to.p, shoulder) <= ARM_FULL_M - 1e-6))
+        last.openerLean = by;
+    }
   };
   /** The ticks over which a carry that a line has just begun comes up to its lag (0.2 s). */
   const CARRY_EASE_TICKS = 12;
@@ -7779,6 +7803,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           for (const arm of [s.left, s.right]) {
             const rollLean = arm.line[0]?.rollLean;
             if (rollLean && arm.holds && arm.stackEye) followStack = rollLean;
+            const openerLean = arm.line.at(-1)?.openerLean;
+            if (openerLean) followStack = openerLean;
           }
         }
         const returningCash = seated && !world.game.over && s.stackReturn && s.reachReturn && !followStack &&
