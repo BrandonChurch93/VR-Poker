@@ -165,8 +165,13 @@ export const readHeadsetFrame = (frame: XRHeadsetFrameLike, sources: Iterable<XR
   for (const source of sources) {
     if (source.handedness !== "left" && source.handedness !== "right") continue;
     const hand = out[source.handedness];
-    const joints = jointsFromXR(frame, source.hand, space);
-    if (joints) hand.joints = joints;
+    if (source.hand) {
+      const joints = jointsFromXR(frame, source.hand, space);
+      if (joints) hand.joints = joints;
+      // A palm grip can outlive a missing fingertip. It is not an open
+      // controller: only a separate source may supply the fallback grip.
+      continue;
+    }
     const pose = source.gripSpace && frame.getPose ? frame.getPose(source.gripSpace, space) : null;
     if (pose) {
       const { position: p, orientation: q } = pose.transform;
