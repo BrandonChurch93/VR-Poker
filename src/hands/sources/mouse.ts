@@ -2232,7 +2232,21 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       ? boomLift(world) : CARRY_ABOVE_FELT_M;
     const y = feltY + shape.halfHeight + (onFelt ? (turn === "up" ? 0.03 : 0.002) : rise + h.lift + (turn === "up" ? 0.03 : 0));
     // (the pointer's own place, not the table's answer nor a place over the felt, is kept out of what stands)
-    const a = !onFelt && over === null && h.sendTo == null ? besideOtherGlass(world, side, h, shape, clearOfStanding(world, shape, asked, y - shape.halfHeight), y) : asked;
+    let a = !onFelt && over === null && h.sendTo == null ? besideOtherGlass(world, side, h, shape, clearOfStanding(world, shape, asked, y - shape.halfHeight), y) : asked;
+    // The aim may be clear on the far side of a glass but the arm can
+    // end *inside* it. Approach and come back on the near side instead.
+    if (shape.id === "whiskey_bottle" && !onFelt && !over && h.sendTo == null && turn === "down" && h.tip <= 1e-6) {
+      const middle: Vec3 = [a[0], y, a[2]];
+      const wrist = carryPose(side, c, shape, middle).p;
+      const end = add(middle, sub(onArm(side, wrist), wrist));
+      for (const o of stoodBy(world, shape, y - shape.halfHeight)) {
+        const need = o.radius + shape.radius + HELD_CLEAR_M;
+        if (Math.hypot(end[0] - o.p[0], end[2] - o.p[2]) >= need) continue;
+        const S = shoulderNow(side, c);
+        a = add(o.p, scale(norm([S[0] - o.p[0], 0, S[2] - o.p[2]]), need + HELD_CLEAR_M));
+        break;
+      }
+    }
     // tipped into a glass (the pointer was on it when the key went down): up beside it first, then its mouth over
     // the middle of that glass's rim, however far the pointer has gone since
     const into = !onFelt && over === null && h.sendTo == null && !shape.flat ? pourOver(world, h) : null;
@@ -7933,6 +7947,20 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         const auto = s.feltTap?.lean ?? (s.pressReach && s.tick >= s.pressReach.begin ? s.pressReach.lean : liftingRing || s.pausedRing || waitingRing ? s.lean : followStack);
         const leanTarget = s.glassPour && port.headOf?.(world, s.glassPour.man) || s.leanTo;
         let to: Vec3 = s.recline === "back" ? [0, 0, LEAN.mostM] : leanTarget ? leanFor(s.active, leanTarget) : auto ?? [0, 0, 0];
+        // T on a standing glass already asks for the upright mouth over
+        // its rim. Lend that lift the usual chair motion only if the
+        // ordinary lean can actually support the wrist. E takes precedence.
+        const pouring = s[s.active];
+        if (seated && !s.recline && !leanTarget && !auto && pouring.mode === "carry" &&
+            pouring.holds === "whiskey_bottle" && pouring.pourInto && (pouring.tipping || pouring.tip > 0)) {
+          const into = pourOver(world, pouring), shape = held(world, pouring);
+          if (into && shape) {
+            const mid: Vec3 = [into.at[0], into.midY, into.at[2]];
+            const by = leanFor(s.active, mid);
+            const upright = carryPose(s.active, c, shape, mid);
+            if (dist(upright.p, add(shoulderOf(s.active, c), by)) <= ARM_FULL_M - 1e-6) to = by;
+          }
+        }
         if (s.rankReach) {
           const { side, lean } = s.rankReach, rank = s[side];
           if (!seated || world.game.over || s.recline || (!rank.holds && !rank.line.length) ||
