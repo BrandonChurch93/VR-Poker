@@ -10,7 +10,7 @@ import { mouseHands, mouseKeys, type MouseDo, type MouseEvent } from "../../src/
 import { tablePort } from "../../src/hands/table-port";
 import { cardsAt, cardsOf } from "../../src/scenes/table/cards";
 import { moneyOf, potOf, worthOf } from "../../src/scenes/table/money";
-import { homeOf } from "../../src/scenes/table/queries";
+import { freePlaceNear, homeOf, standingLayTest } from "../../src/scenes/table/queries";
 import { getHouseCardLayout } from "../../src/shop/card";
 import { priceInStacks } from "../../src/shop/catalog";
 import { KINDS } from "../../src/scenes/table/kinds";
@@ -36,19 +36,31 @@ it("printed orders, a held lighter at a resting fuse, real returns, fold, payout
   const mark = (label:string, info?:unknown) => marks.push([w.tick,label,holds(),info]);
   let monitor = () => {};
   const changes:unknown[] = [], burned:unknown[] = [], gone:unknown[] = [];
+  const contacts:unknown[]=[], motion:unknown[]=[];
+  let closest=Infinity;
   const seen=new Set<string>();
   let lastBurn="";
   function gap() {
     const t=bought("firecrackers");
     const [,height,length]=KINDS.firecrackers.size;
     const fuse=add(t.p,rot(t.q,[0,.0049*length/.088-height/2,length/2]));
-    return {fuse,d:dist(workingEnd(bought("lighter"))!.at,fuse)};
+    const wick=workingEnd(bought("lighter"))!.at;
+    return {fuse,wick,screen:mouse.screenOf(wick),d:dist(wick,fuse)};
   }
   const step = (ticks:number, done = () => false) => {
     for (let i=0;i<ticks && !done();i++) {
       night.engine.step(1);
       if (w.hands.autoplay || w.hands.presses.some(p => p.includes("light_string") || p.startsWith("shop.buy:"))) throw Error("unexpected source");
       history.push(...w.game.happenings);
+      for(const r of w.things.happened)
+        if([r.id,r.on].some(id=>id && /^(card\.3$|card\.6$|house_card|bought\.|hand)/.test(id)))
+          contacts.push([w.tick,{...r}]);
+      if(w.tick>=1740&&w.tick<=1772)
+        motion.push([w.tick,w.hands.right.holds,w.hands.right.wrist.p.slice(),...["house_card","card.3","card.6"].map(id=>byId(id).p.slice())]);
+      if(w.shop.lighterLit && bought("firecrackers")?.where==="table" && bought("lighter")?.heldBy==="right") {
+        const g=gap();
+        if(g.d<closest) closest=g.d;
+      }
       for (const r of w.things.happened) if (r.what==="came_back") returns.push({id:r.id,tick:w.tick,man:r.on});
       for (const j of w.shop.jolt ?? []) {
         const a = bought("firecrackers"), b = bought("lighter");
@@ -158,9 +170,19 @@ it("printed orders, a held lighter at a resting fuse, real returns, fold, payout
     for(const t of [a,b]) expect(t).toMatchObject({asleep:true,where:"table",heldBy:null});
     mark("served",[a.p.slice(),b.p.slice()]);agree("dealt");
     const saved=JSON.stringify(view().seats.You.cards),pot=view().potDollars;
-    // Distinct felt path: the section7-joined lay target, never a held-string ignition.
+    // Same physical placement as the first two felt observations. Only a resting fuse.
     take("firecrackers","right");
-    point([-.12,config.seat.tableHeightM,.36]);button(false);step(420);
+    point([-.12,config.seat.tableHeightM,.36]);
+    const requested:[number,number]=[-.12,.36];
+    mark("before release",{requested,clear:standingLayTest(w.things,a.id)?.(...requested),free:freePlaceNear(w.things,a.id,requested),held:a.p.slice()});
+    let released=false;
+    monitor=()=>{
+      if(!a.heldBy&&!released) {
+        released=true;
+        mark("string release",{at:a.p.slice(),delta:Math.hypot(a.p[0]+.12,a.p[2]-.36)});
+      }
+    };
+    button(false);step(420);monitor=()=>{};
     mark("laid",a.p.slice());
     expect(a).toMatchObject({asleep:true,where:"table",heldBy:null,data:{on:"felt"}});
     // With the long fuse pointing towards the seat the tip is below the
@@ -176,8 +198,9 @@ it("printed orders, a held lighter at a resting fuse, real returns, fold, payout
     moveTo(.9,.95,5);button(true);moveTo(.9,.77,20);button(false,5);
     mark("look",mouse.screenOf(gap().fuse));
     expect(holds()).toEqual([null,null]);
-    tap("switch");take("lighter","left");
-    expect(holds()).toEqual([b.id,null]);expect(jolts).toHaveLength(0);
+    // Same handedness as hands.mouse-string: the right-hand wick points lower.
+    take("lighter","right");
+    expect(holds()).toEqual([null,b.id]);expect(jolts).toHaveLength(0);
     const far:Vec3=[...b.p], served:Vec3=[...a.p];
     point(gap().fuse);step(50);mark("unlit",gap());
     expect(w.shop.lighterLit).toBe(false);expect(jolts).toHaveLength(0);
@@ -200,7 +223,7 @@ it("printed orders, a held lighter at a resting fuse, real returns, fold, payout
     point(gap().fuse);step(60);mark("end",gap());
     expect(jolts).toHaveLength(1);
     const bang=jolts[0]!;
-    expect(bang.holds).toEqual([b.id,null]);expect(bang.lit).toBe(b.id);
+    expect(bang.holds).toEqual([null,b.id]);expect(bang.lit).toBe(b.id);
     expect(bang.gap).toBeLessThanOrEqual(.04);
     expect(dist(bang.p,bang.at)).toBeLessThanOrEqual(.001);
     step(limit+240);monitor=()=>{};
@@ -208,18 +231,20 @@ it("printed orders, a held lighter at a resting fuse, real returns, fold, payout
     mark("jolt and recovery",records);
     for(const r of jumped) {
       const t=byId(r.id), rows=returns.filter(h=>h.id===r.id&&h.tick>bang.tick);
-      expect(r.jolt).toBeGreaterThanOrEqual(bang.tick-1);
-      expect(rows).toHaveLength(1);expect(seats.slice(1)).toContain(rows[0]!.man);
-      expect(r.home).toBeGreaterThanOrEqual(rows[0]!.tick);
-      expect(r.home-rows[0]!.tick).toBeLessThanOrEqual(limit);
-      expect([t.owner,t.data.spot,t.asleep,t.where]).toEqual(["You",r.spot,true,"table"]);
-      expect(dist(t.p,r.p)).toBeLessThanOrEqual(r.kind==="card"?.001:.005);
+      expect.soft(r.jolt,r.id).toBeGreaterThanOrEqual(bang.tick-1);
+      expect.soft(rows,r.id).toHaveLength(1);expect.soft(seats.slice(1),r.id).toContain(rows[0]?.man);
+      expect.soft(r.home,r.id).toBeGreaterThanOrEqual(rows[0]?.tick??Infinity);
+      expect.soft(r.home-(rows[0]?.tick??-Infinity),r.id).toBeLessThanOrEqual(limit);
+      expect.soft([t.owner,t.data.spot,t.asleep,t.where],r.id).toEqual(["You",r.spot,true,"table"]);
+      expect.soft(dist(t.p,r.p),r.id).toBeLessThanOrEqual(r.kind==="card"?.001:.005);
     }
     expect(JSON.stringify(view().seats.You.cards)).toBe(saved);expect(view().potDollars).toBe(pot);
     agree("after recovery");
     expect(w.shop.burningStrings).toHaveLength(0);
     expect(night.set.shop.engine().buying.looseItems.map(i=>i.uid)).not.toContain(a.id);
-    point([-.29,config.seat.tableHeightM,.31]);button(false);step(120);
+    mark("retirement",{id:a.id,where:a.where,burn:w.shop.burningStrings});
+    expect.soft(a.where).toBe("away");
+    point([.24,config.seat.tableHeightM,.32]);button(false);step(120);
     mark("released");expect(holds()).toEqual([null,null]);
     carry("fan.You",tablePort.shape(w,"fan.You")!.p,[0,config.seat.tableHeightM,.06]);
     step(12000,()=>history.some(e=>e.kind==="hand_ended"));
@@ -233,7 +258,8 @@ it("printed orders, a held lighter at a resting fuse, real returns, fold, payout
     expect(jolts).toHaveLength(1);
     expect(jumped.map(r=>r.kind)).toEqual(expect.arrayContaining(["card","stack","roll"]));
   } finally {
-    console.log("FUSE",JSON.stringify({tick:w.tick,holds:holds(),pending:w.game.pending,shop:shop(),heard:night.set.shop.heardByHands(),marks,jolts,returns,changes,burned,gone,
+    console.log("CONTACT",JSON.stringify({motion,contacts}));
+    console.log("FUSE",JSON.stringify({tick:w.tick,holds:holds(),pending:w.game.pending,shop:shop(),heard:night.set.shop.heardByHands(),marks,jolts,returns,changes,burned,gone,closest,
       game:history.filter(e=>["money_spent","ante_paid","move","pot_ended","pot_pushed","hand_ended","deal_started","deal_done"].includes(e.kind)),inputs}));
   }
 },240000);
