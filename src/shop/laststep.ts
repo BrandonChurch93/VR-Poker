@@ -4,6 +4,10 @@
 import type { World } from "../core/world";
 import type { ManName } from "../game/events";
 import { handReplyPending } from "../scenes/men/physicals";
+import { cashWhatOf, thrownCashOf } from "../scenes/table/cashkept";
+import { isMoney, isPastLineOf, moneyOf } from "../scenes/table/money";
+import { OWED, owedStacksOf } from "../scenes/table/owed";
+import { rollStacksValue } from "./buying";
 import type { ShopEngine } from "./engine";
 import { KEPT } from "./kept";
 import { RETURNS } from "./returns";
@@ -20,6 +24,33 @@ interface Reply {
   flight?: Flight;
   peanut?: string;
 }
+
+// 001 §5.8: the wallet includes even the last stack lifted for a call.
+// Check the felt only when asking, never when collecting an existing debt.
+const fineOnFelt = (engine: ShopEngine, world: World): boolean => {
+  // A standalone shop has a wallet but no table to read.
+  if (!world.game.view || !world.things.list.some(isMoney)) return true;
+  const need = engine.config.shop.fineStacks;
+  const perRoll = rollStacksValue(engine.config);
+  // playerSpends only breaks rolls for a shortfall in the wallet, not
+  // because a player is holding all his loose money.
+  const breaks = Math.max(0, Math.ceil((need - engine.wallet.looseStacks) / perRoll));
+  let stacks = 0, rolls = 0;
+  for (const t of moneyOf(world.things, "You")) {
+    if (t.where !== "table" || t.heldBy !== null || t.data.path === true ||
+        typeof t.data.takeSince === "number" || "goN" in t.data || "homeN" in t.data ||
+        Math.hypot(...t.v) >= OWED.restSpeed || isPastLineOf("You", [t.p[0], t.p[2]])) continue;
+    if (engine.pendingSpends.some(s => s.what === cashWhatOf(t.id))) continue;
+    if (t.kind === "roll") rolls++;
+    else stacks++;
+  }
+  // A price already counted still lies there until its take. The table
+  // books this step's spend on the following step, not on the debit.
+  let owed = owedStacksOf(world.things);
+  for (const h of world.game.happenings)
+    if (h.kind === "money_spent" && !thrownCashOf(h.what)) owed += h.stacks;
+  return rolls >= breaks && stacks + breaks * perRoll >= owed + need;
+};
 
 const stillHeld = (world: World, step: LastStep) => {
   const item = step.heldItem;
@@ -116,7 +147,8 @@ export class LastSteps {
       if (man === "Sal" && (s.action === "take the money" || s.action === "serve" || world.shop.serve)) continue;
       const held = man === "Vince" ? stillHeld(world, r.step) : undefined;
       const step = man === "Vince" && !held ? { ...r.step, heldItem: null } : r.step;
-      const act = engine.beginAnswer(step);
+      const act = man === "Sal" && !fineOnFelt(engine, world)
+        ? { kind: "sal_bare_felt" } as const : engine.beginAnswer(step);
       switch (act.kind) {
         case "sal_fine":
           r.flight = { kind: "fine", since: tick };
