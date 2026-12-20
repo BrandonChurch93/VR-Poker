@@ -1385,6 +1385,10 @@ export const comeBack = (things: ThingsSlice, t: Thing, tick: number, clock: Clo
   if (!by) for (const m of MEN) if (hyp2(from[0] - SEATS[m].at[0], from[2] - SEATS[m].at[1]) < hyp2(from[0] - SEATS[man].at[0], from[2] - SEATS[man].at[1])) man = m;
   const hold = holdPointOf(man);
   const guide = t.where === "table" && (t.kind === "ranking_card" || t.kind === "house_card");
+  // A dealt card can cross the rail while still held. By the time it settles on the
+  // floor, §7's clock is already running: throw it back on pickup, without a new wait.
+  const floorCard = t.where === "floor" && isFree(t) && isCard(t) && t.owner === "You" && t.data.seat === "You" &&
+    (spotOf(t) === "loose" || spotOf(t) === "row" || spotOf(t) === "fan");
   if (!guide) t.p = [hold[0], hold[1], hold[2]];
   t.heldBy = null;
   t.data.tip = false;
@@ -1394,7 +1398,7 @@ export const comeBack = (things: ThingsSlice, t: Thing, tick: number, clock: Clo
   if (guide) {
     // It may have spent part of its three seconds skidding. Toss as soon as the lift finishes.
     t.data.pathT0 = tick + guideLiftTicks(t.p, hold);
-  } else if (t.data.broken !== true) {
+  } else if (!floorCard && t.data.broken !== true) {
     // Ordinary strays leave the hand as late as still lands them inside the time allowed.
     // A replacement has already waited for cleanup (stepBroken). Keep startPath's immediate
     // release, or it hangs above the table into the next hand (B10232).
