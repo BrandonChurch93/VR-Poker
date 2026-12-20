@@ -25,6 +25,7 @@ let justSaved: { store: Store; text: string } | null = null;
 export const nightKeeper = (mode: Mode, store: () => Store | null): NightKeeper => {
   let done = false;
   let carried: TalkMemory | null = null;
+  let unsaved = 0;
   let where: "storage" | "page" | null = null;
   return {
     start: () => {
@@ -42,12 +43,14 @@ export const nightKeeper = (mode: Mode, store: () => Store | null): NightKeeper 
       if (mode === "capture") return true;
       const memory = world.talk.memory;
       const target = store();
-      // Talk already counted this night. If another tab has since reached
-      // that number (or passed it), add just this finish to its history.
+      // Talk counted this finish and every earlier one kept only on this
+      // page. Add those to storage only if it advanced past their common
+      // starting count. A missing or older record adds nothing.
       // The last finish supplies bust. Never rewrite the world's snapshot.
       const latest = mode === "live" && target ? loadMemory(mode, target) : null;
-      const next = latest && latest.nightsPlayed >= memory.nightsPlayed ? {
-        nightsPlayed: latest.nightsPlayed + 1,
+      const finishes = unsaved + 1;
+      const next = latest && latest.nightsPlayed > memory.nightsPlayed - finishes ? {
+        nightsPlayed: latest.nightsPlayed + finishes,
         lastNightBust: memory.lastNightBust,
         heard: [...new Set([...latest.heard, ...memory.heard])].sort(),
       } : memory;
@@ -59,6 +62,7 @@ export const nightKeeper = (mode: Mode, store: () => Store | null): NightKeeper 
       }
       // Kept as the storage would have given it back: the same text, read the same way.
       carried = stored ? null : readMemory(writeMemory(next));
+      unsaved = stored ? 0 : finishes;
       where = stored ? "storage" : "page";
       return true;
     },
