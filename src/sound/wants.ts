@@ -32,12 +32,14 @@ export interface PageWantsDeps {
   config: ShowcaseConfig;
   /** The talk's reader of the plays that are set off; none: the third want is not made. */
   linesSetOff?: LinesSetOff | null;
+  /** Observe queued speech on the same read, even if its bytes are still waiting. */
+  pendingLine?: (id: string) => void;
   /** The faces' reader of the wordless sounds that wait; none: the fourth want is not made. */
   soundsWanted?: SoundsWanted | null;
 }
 
 /** The ids to hand to `loader.want` on this draw, in the order above; each id once. Empty: nothing to ask. */
-export const pageWants = (world: Readonly<World>, { fileState, clock, config, linesSetOff, soundsWanted }: PageWantsDeps): string[] => {
+export const pageWants = (world: Readonly<World>, { fileState, clock, config, linesSetOff, soundsWanted, pendingLine }: PageWantsDeps): string[] => {
   // The radio's piece is fetched a little before the radio comes to it.
   const now = world.room.radio.pieceId;
   // The room's own order says which comes next; where the room keeps none, the seeded round of radio.ts.
@@ -46,9 +48,15 @@ export const pageWants = (world: Readonly<World>, { fileState, clock, config, li
   const soon = queue?.order.length ? (queue.endsAt - world.tick <= ahead ? (queue.order[queue.index + 1] ?? null) : null) : radioAt(world.seed, world.tick + ahead, clock, config).pieceId;
   const wanted = [now, soon].filter((id): id is string => id !== null && fileState(id) === "waiting");
   // A line the talk has answered with and that starts on a later tick is decoded before it starts.
-  for (const line of world.talk.coming ?? []) if (fileState(line.lineId) === "fetched") wanted.push(line.lineId);
+  for (const line of world.talk.coming ?? []) {
+    pendingLine?.(line.lineId);
+    if (fileState(line.lineId) === "fetched") wanted.push(line.lineId);
+  }
   // A play that is set off and has said nothing yet: its first line is decoded while it waits.
-  if (linesSetOff) for (const id of linesSetOff(world)) if (fileState(id) === "fetched" && !wanted.includes(id)) wanted.push(id);
+  if (linesSetOff) for (const id of linesSetOff(world)) {
+    pendingLine?.(id);
+    if (fileState(id) === "fetched" && !wanted.includes(id)) wanted.push(id);
+  }
   // A wordless sound a man waits to make: its file is decoded while he waits for his quiet gap.
   if (soundsWanted) for (const id of soundsWanted(world)) if (fileState(id) === "fetched" && !wanted.includes(id)) wanted.push(id);
   return wanted;

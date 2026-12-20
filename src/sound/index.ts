@@ -24,7 +24,7 @@ import type { AudioPackNotice } from "../core/packs";
 import { canFetchLooseAudio, fetchPackedAudio, getWatchedAudioTransfers, getWatchedListTransfers, hasPackedOpening, hasSeparateAudioPack, isPurchaseAudioReady, onPageBroughtBack, packListStills, packListStoodStill, packsGeneration, pageShutDown, probeStandsForNoPacks, watchAudioPackStalls, watchListStalls, watchPageShutdown } from "../core/packs";
 import type { FrameInfo, System, World } from "../core/world";
 import type { AudioLike } from "./audio-types";
-import { paidLead, purchaseReader } from "./purchases";
+import { isMenuReply, paidLead, purchaseReader } from "./purchases";
 import { createLoader, MANIFEST_URL, PackedAudioUnavailable, statsLine as lineOf, type Loader, type LoaderDeps, type SoundStart } from "./loader";
 import { lineSecondsFrom, lineTimingFrom, readManifest, type LineTiming, type Manifest } from "./manifest";
 import { checkBands, createPlayer, type Player } from "./player";
@@ -82,6 +82,15 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
   let sat = false;
   const purchaseLines = purchaseReader();
   const paid = new Set<string>();
+  const menu = new Set<string>();
+  const pendingLine = (id: string) => { if (isMenuReply(id)) menu.add(id); };
+  let purchaseIds: string[] = [];
+  const clearPurchases = () => {
+    purchaseLines(null, paid);
+    purchaseIds = [];
+    menu.clear();
+    loader?.preferPurchases([]);
+  };
   const visibility = soundVisibility(() => (sat && player && !pageShutDown() ? audio : null));
   let list: Manifest | null = null;
   let listing: Promise<Manifest | null> | null = null;
@@ -223,13 +232,19 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     // The page's wants (wants.ts): the radio's pieces, the lines the talk has answered with, and the first lines
     // of the plays that are set off, where the talk's reader has been handed in (`setLinesSetOff`).
     const held = loader;
-    if (sat && world.mode === "live") {
+    // Leave can precede standUp by the whole farewell.
+    const live = sat && world.mode === "live" && !world.game?.view?.nightOver;
+    if (!live && (menu.size || purchaseIds.length)) clearPurchases();
+    const before = menu.size;
+    const wanted = pageWants(world, { fileState: (id) => held.fileState(id), clock, config: c, linesSetOff, soundsWanted,
+      pendingLine: live ? pendingLine : undefined });
+    if (live) {
       const lines = purchaseLines(world.shop, paid);
-      if (lines) held.preferPurchases(lines, lines.length ? paidLead(world.shop, world.game?.view?.nightNumber ?? 0) : undefined, paid);
+      if (lines) purchaseIds = lines;
+      if (lines || menu.size !== before) held.preferPurchases(purchaseIds, paidLead(world.shop, world.game?.view?.nightNumber ?? 0), paid, menu);
       // The transfer can finish between draws with no change in the shop.
-      if (paid.size) held.readPaidReply();
+      if (paid.size || menu.size) held.readPaidReply();
     }
-    const wanted = pageWants(world, { fileState: (id) => held.fileState(id), clock, config: c, linesSetOff, soundsWanted });
     if (wanted.length) loader.want(wanted);
     player.sync(world);
   };
@@ -276,8 +291,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     /** The night ended or the player left: silent again. */
     standUp() {
       sat = false;
-      purchaseLines(null, paid);
-      loader?.preferPurchases([]);
+      clearPurchases();
       visibility.leave();
       player?.standUp();
     },
