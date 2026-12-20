@@ -1,0 +1,81 @@
+{
+  "made": "Dec 20, 2026, 5:11 AM MT",
+  "agent": "lead",
+  "commit": "3086823",
+  "configSha256": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "still",
+  "view": "hands.h4",
+  "frame": 0,
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "tier": "film",
+  "samples": 16,
+  "format": {
+    "width": 2752,
+    "height": 1536,
+    "name": "2752x1536"
+  },
+  "diagnostic": "none",
+  "takeSha256": "8bb66381c4aaa9df914f4ded7247dbefeb589355a4a981ee80bbc783283a9beb",
+  "loadSeconds": 9.165732711,
+  "drawSeconds": 24.869779589,
+  "stats": {
+    "calls": 465,
+    "triangles": 11540834,
+    "points": 0,
+    "lines": 0,
+    "samples": 16,
+    "geometries": 29,
+    "textures": 58,
+    "programs": 10,
+    "perSample": {
+      "calls": 28,
+      "triangles": 721300
+    }
+  },
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "standIns": [],
+  "men": {
+    "Sal": {
+      "drawn": "built",
+      "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+      "set": "film"
+    },
+    "Vince": {
+      "drawn": "built",
+      "why": "body ./assets/men/vince-body, head ./assets/men/vince-head",
+      "set": "film"
+    },
+    "Donnie": {
+      "drawn": "built",
+      "why": "body ./assets/men/donnie-body, head ./assets/men/donnie-head",
+      "set": "film"
+    }
+  },
+  "standInStatus": {
+    "registerKnown": true,
+    "registerRows": 1838,
+    "registerStandIns": 23,
+    "byUnit": {
+      "sound": 23
+    },
+    "flagged": [],
+    "flaggedNotInRegister": [],
+    "fellBack": [],
+    "units": [
+      "sound"
+    ],
+    "total": 23,
+    "continuing": true
+  }
+}
