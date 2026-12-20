@@ -6,7 +6,9 @@ Volume 2 starts with Status 931. [Volume 1: Status 1 through 930](journal/PROGRE
 
 ## Status
 
-Dec 19, 2026, 7:08 PM MT. Gameplay first, working directly with Brandon. Use only Brandon's supplied Tripo men. Visual passes and judging wait. No public change since T8. No new public address, purchase or approval.
+Dec 19, 2026, 7:17 PM MT. Gameplay first, working directly with Brandon. Use only Brandon's supplied Tripo men. Visual passes and judging wait. No public change since T8. No new public address, purchase or approval.
+
+- Status 959. MEASURED in private Chrome: the second ante and deal worked; the left hand picked up five new cards with 800 still accounted for. The bare replay had three resource errors. In a separate packaged replay all 61 inputs reached the second deal at the expected ticks, no errors or misses. Quick fold and withdrawal, resuming a cancelled bet, XR handover, cash and shop checks continue. A partial replay is not a whole night.
 
 - Status 958. MEASURED on the private desktop: withdrawing a loose card before letting go kept it on our side, not traded. In a separate replay the hand reached the next deal with all 800 accounted for. New combined tree 6d2d1ca72 repeats the free return into the left hand. Do not call it ready: the fast toss of the whole hand and a return from XR fail stock checks, and a cancelled bet can still catch on the next pile.
 
@@ -105,6 +107,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Dec 19, 7:14:55.780 PM MT. Status 959 attached VR Poker - Working Look 2815 - Showing five to the table (640x360, 6f13312b, separate a608), 2816 - Lifting the next ante (ab44b9c3), 2817 - Moving the ten toward the pot (a138339b), 2818 - Five more in the left hand (8ef3bf6a). Last three a619, 512x288. Private desktop JPEGs in B12503.JVF0uGZ3/Status959. Also VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (earlier finished preview 6a5c812f, not this build).
+
 - Dec 19, 7:04:32.632 PM MT. Status 958 attached VR Poker - Working Look 2811 - Holding a card over the other hand (2a0fe26c), 2812 - Pulling the card back (f5b74316), 2813 - Setting it down without a trade (f2a66971), 2814 - Five dealt on hand two (b8280dd9), private desktop JPEGs at 512x288 in B12503.JVF0uGZ3/Status958. First three a602, last b602, different runs. Also VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (earlier finished preview, 6a5c812f, not this build).
 
 - Dec 19, 6:54:30.990 PM MT. Status 957 attached VR Poker - Working Look 2807 - Before, the loose card misses the hand (480x270, 6ea40201), 2808 - After, the same card reaches the fan (1e8d4c2f), 2809 - Three together and two face down (fa47e7d0), 2810 - All five in the left hand (946bafdf), last three 640x360, private desktop JPEGs, and VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (earlier recording, 6a5c812f). Not whole-film or frozen-commit proof.
@@ -173,17 +177,17 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 19, 2026, 7:08 PM MT
+- Tick: Dec 19, 2026, 7:16 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 318 h 39 min (open); phase 4 318 h 39 min (open); phase 5 318 h 39 min (open); phase 6 93 h 54 min (open); phase 7 93 h 54 min (open).
-- Last status: Dec 19, 2026, 7:04 PM MT, 4 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 318 h 46 min (open); phase 4 318 h 46 min (open); phase 5 318 h 46 min (open); phase 6 94 h 02 min (open); phase 7 94 h 02 min (open).
+- Last status: Dec 19, 2026, 7:14 PM MT, 1 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
-Dec 19, 7:08 PM MT. 0 to 2 complete; 3 visuals paused; 4 through 7 gameplay and checks in progress; 8 pending. No new phase, score, approval or freeze. Desktop play on private A is not a signed-out or headset check.
+Dec 19, 7:17 PM MT. 0 to 2 complete; 3 visuals paused; 4 through 7 gameplay and checks in progress; 8 pending. No new phase, score, approval or freeze. Packaged desktop replay is not a public or headset check.
 
 Dec 19, 6:55 PM MT. Phases 0 to 2 complete, 3 visual work paused, 4 through 7 gameplay and checks active, 8 pending. One private Chrome path now gathers the loose card. No phase, review, score or freeze advanced.
 
@@ -639,6 +643,13 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 - B13622. STATED pristine A: fast throw of fan.You, unchanged hands.mouse.test.ts 92c060bb line 226, -0.0649032 instead of >0.03 m; other 23 passed. Tracked alone fails hands.xr-shoulder:121 as well as controllers; line 78 in a joint run may be residual. Both are open. Trace the throw on each side of baa41fb7 and the first mouse tick after the XR session.
 - B13623 to B13627. Require motor and leading blade on regrown hair, not a requirement that a guard never brush hair. XR handover b4d11160 under review for replay and restore. B13625 blade proof to shop if space permits. B13626 source-only cash controls; lead handles fast fan throw. B13627 immutable suite and receipts continue, no edits to original tests or timeouts.
 
+- B13628 to B13632. MEASURED private A 6d2d1ca72, a619: 65/65 events, left fan [51,29,9,27,1] at 11777; 180+180+220+180+40=800. Bare files gave three HTTP errors. assemble628 / guest628: worker, both lobby files and all eight audio packs 200, 946 Ogg members and 39,919,210 audio pack bytes. Separate a628: 61/61 to deal 11564, zero tick drift, faults and misses. No proof of the pickup on that run. B13629-fan.cjs traces release without changing stock tests.
+- B13633, B13636 and B13641. Review XR exit and restore together (break33 2162122d, load36 e7be195c, additive check 95dd809c); require no false grip after fade, restart, save or replay. STATED 12/12 and 113/113 source, tracked solo and additional 57/57. Keep cash separate: STATED stacks 12 and 0 overlap near the beer; the player's roll wakes, restarting the existing 72 tick wait. Fix motion, not the timer.
+- B13634, B13635 and B13638. Keep stroke height and resumed aim separate. MEASURED receipts from f891e0bc: floor 52f30869, resume d4ae36cb, resume test d49e00a0, pilot proof c9e3f0a9. STATED combined 87271821 passes 11 sight and 3 resume checks; pilot 9733d26a not that file. Check 72 mm pickup step, both sides of the line, stationary release and redirected pointer. No false bets.
+- B13637 and B13640. Keep the existing wrist goal on the actual throw tick and bound the empty arm through follow-through. No direct card placement. Trial 9324abdc from f891e0bc, patch 65afc367 sent to lab. Source diagnostics 24/24 mouse and 2/2 whole fan reported; repeat both hands and negative control. A 120 s cardtoss run timed out and does not count.
+- B13639 and B13642. STATED blade trial at 20 bits 1,701/1,701 against Float32 and 6/6 input checks. Reject lower precision; early XR reach remains red on both sides. STATED die-only reach 8/8 vs 0/8 stock. Verify separately, not an increase to overall reach.
+- B13643 and B13644. Lab to test and save clean private successors separately for throw, XR exit plus restore, and die only. Preserve pristine A, untouched original tests, shaders and all failures. Compare an intentional quick throw with pulling back before release on the packaged page.
+
 [Earlier decisions made by the builder: Volume 1](journal/PROGRESS-0001-0930.md#decisions-made-by-the-builder).
 
 ## Calls by the manager
@@ -681,6 +692,8 @@ none
 none
 
 ## Open items
+
+- Dec 19, 7:17 PM MT. Check throw vs withdrawal on both hands, parked pointer near line, last tens, return from XR, die reach, wake of the parked roll, overlapping cash, real blade and extinguisher. Keep original listread:233, siren:530/544/545 and Vince failures open. Full suites, nights, shaders, parts, sound, current preview, comparisons, QA, freeze and signed-out play still due. No new Sal on main before Look lock. No new spending or publication.
 
 - Dec 19, 7:08 PM MT. Resolve speed on fast fan throw vs slow lay, held-die reach, XR exit and live cash cases, cancelled final tens, packed resources and browser withdrawal. Verify blade, tonic and extinguisher from real controls, history vs 014 and Vince. Still owe full untouched suite and nights, both shaders, clean whole film still at shader joins, parts and sound reconciliation, freeze, signed-out proof at existing address, current hand and comparisons, ledger, samplers, final FILMING.md and README, QA and Review 3. No new Sal on main before Look lock.
 
@@ -764,6 +777,8 @@ none
 
 ## Running jobs
 
+- Dec 19, 7:17 PM MT. 28100 timed out; check filtered cardtoss 55916 and 15872, expected 60 s / stop 120 s. No lead build or render, large writes or cleanup: 8,264 KiB root and 3,204 KiB shared free. Isolated A originals 350 s / 700 s per broad batch, private successor tests and B13644 Chrome with free-space checks. Keep 5 GB floor and at most two renders per machine.
+
 - Dec 19, 7:08 PM MT. Private A build done; original tests and shaders in space-checked lab, 350 s expected / 700 s stop per broad batch. Chrome withdrawal and resource check 150 s / 300 s each. Lead source-only throw comparison expected 60 s / 120 s stop per run. Lead root 8,784 KiB and shared 3,204 KiB free; no builds, renders, cleanup or large copies here. XR lab reported under its 5 GiB guard: no unpack/build there.
 
 - Dec 19, 6:55 PM MT. 29895 done. Lead free root 10,216 KiB, shared memory 3,204 KiB. No lead build or render; no destructive cleanup. Keep checks and recording in space-checked labs. B13585 broad batch (expected 350 s, stop at 700), B13589 Chrome (150 s, stop 300 per batch); independent source receipts, tests and contact comparisons within each brief.
@@ -823,6 +838,8 @@ none
 [Earlier running jobs: Volume 1](journal/PROGRESS-0001-0930.md#running-jobs).
 
 ## Running agents
+
+- Dec 19, 7:17 PM MT. Checked all nine running plus lead. Heartbeats every 20 min; limits PM MT: desktop_release_verifier 8:25 (Vince, siren), shop_builder 8:37 (extinguisher and blade), deal_path_builder 8:15 (die and pickup), release_gate_builder 8:05 (last tens), wager_browser_tester 7:55 (packed throw), integration_lab_engineer 8:25 (A originals and B13643), whole_game_joiner 7:52 (independent edges), combined_xr_verifier 8:05 (handover and cash), clippers_gameplay_builder 8:15 (blade and tonic). No manager routing.
 
 - Dec 19, 7:08 PM MT. Nine running checked plus lead; checkpoints every 20 minutes. Limits PM MT: desktop_release_verifier B13611/16 8:25, shop_builder B13604/25 8:37, deal_path_builder B13613/18 8:15, release_gate_builder B13614 8:05, wager_browser_tester B13608/19 7:55, integration_lab_engineer B13620/22/27 8:25, whole_game_joiner B13615/21/26 7:52, combined_xr_verifier B13609/24 8:05, clippers_gameplay_builder B13610/23 8:15. B13617 handed to B13625. Limits are not a reason to stop the build.
 
@@ -943,6 +960,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 19, 7:17 PM MT. MEASURED fetched and ff-only checked main, 0/0 at 8eddf1d392035ea2320ec692cafeb29e8f402ca9 (958). Status 959 journal and clock only to main. No gameplay or assets promoted.
+
 - Dec 19, 7:08 PM MT. MEASURED fetched main, ff-only checked and 0/0 at 51bda2c62a2ae37b1d91ebc58113ec850cf8d723 (Status 957). Status 958 journal and clock only to main. Retain 6d2d1ca72 privately; not a release.
 
 - Dec 19, 6:55 PM MT. MEASURED fetched, ff-only checked and 0/0 on 5c0c6fa245e99b526fa90778be884ec7fa33f2e4 for Status 956. Status 957 clock and journal only on main. Imported private baa41fb7 for verification, not a release.
@@ -1004,6 +1023,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 [Earlier push log: Volume 1](journal/PROGRESS-0001-0930.md#push-log).
 
 ## Session log
+
+- Dec 19, 7:17 PM MT. Status 959 delivered 7:14:55.780 PM MT, four JPEGs and earlier preview. Routine notice suppressed; none held. Next window 7:24:55.780 to 7:44:55.780 PM MT. MEASURED out copy refcheck933.3dd0l6Bh passes 15 manifest rows, 14 keys, 16 Git blobs; approved tree 4af43bbc identical on main and A. Quality 0/36 hours, 18 reserved, no scores. Ledger 8d34d6f9: 501 eleven_v4 charges 16,909 plus 341 effects 8,498 = 25,407, 407 above 25,000. No paid action.
 
 - Dec 19, 7:08 PM MT. Status 958 sent at 7:05 PM MT, stamp 7:04:32.632 PM MT, four JPEGs and the earlier whole hand. Routine notice suppressed, none held. Next window 7:14:32.632 to 7:34:32.632 PM MT. MEASURED out copy refcheck933.3dd0l6Bh: 15/15 manifest, 14/14 keys, 16/16 Git blobs; tree 4af43bbc same at HEAD, origin/main, baa41fb7 and 6d2d1ca72. Clock 0/36 h used, 18 reserved. Continue with fast throw, handover and other original failures. No new review or approval.
 
