@@ -58,7 +58,7 @@ export const nightKeeper = (mode: Mode, store: () => Store | null): NightKeeper 
         queueMicrotask(() => { if (justSaved === saved) justSaved = null; });
       }
       // Kept as the storage would have given it back: the same text, read the same way.
-      carried = stored ? null : readMemory(writeMemory(memory));
+      carried = stored ? null : readMemory(writeMemory(next));
       where = stored ? "storage" : "page";
       return true;
     },
