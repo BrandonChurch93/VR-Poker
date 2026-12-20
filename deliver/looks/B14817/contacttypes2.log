@@ -1,0 +1,16 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  8.3G   17G  34% /
+a774caa89bd9836f6a97e067648a54f6e0f64c4b
+ M src/core/systems.ts
+ M src/hands/system.ts
+7581885844f3385e694f3c1dc07308c8f803a9e0
+d697b2752a8da8bcfdfc6dbafc401950793f0746
+3bb2fa51495f8480204a8742621711fea8fd3dfe
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+
+real	0m8.534s
+user	0m28.047s
+sys	0m4.040s

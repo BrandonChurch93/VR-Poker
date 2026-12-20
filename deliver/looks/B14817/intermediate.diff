@@ -1,0 +1,59 @@
+diff --git a/src/core/systems.ts b/src/core/systems.ts
+index 81958e7da..d697b2752 100644
+--- a/src/core/systems.ts
++++ b/src/core/systems.ts
+@@ -4,6 +4,7 @@
+ import { gameSystem, type GameSetup } from "../game/system";
+ import { gameNumbers, type GameNumbers } from "../game/numbers";
+ import { handsSystem, movesSystem, tablePort } from "../hands";
++import { chainContact } from "../hands/system";
+ import { system as donnie } from "../scenes/donnie";
+ import { streetDoor, system as room } from "../scenes/room";
+ import { system as sal } from "../scenes/sal";
+@@ -111,6 +112,7 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
+     vince, //                                src/scenes/vince (real)
+     donnie, //                               src/scenes/donnie (real)
+     room, //                                src/scenes/room (real)
++    chainContact(tablePort), //             hands finish the grip after the room swings the handle
+     shop, //                                src/shop (real: buy menu, 18 items, comeback & temper)
+     talk.system, //                         src/talk (real)
+     sound, //                               src/sound (real: the log; it plays only in a live night, after "Sit down")
+diff --git a/src/hands/system.ts b/src/hands/system.ts
+index 8c301c858..758188584 100644
+--- a/src/hands/system.ts
++++ b/src/hands/system.ts
+@@ -393,6 +393,34 @@ const LEVEL_LAID = { fromM: 0.002, overM: 0.026, besideM: 0.005 } as const;
+ const PRESHAPE_FROM = 0.14;
+ const PRESHAPE_FULL = 0.04;
+ 
++/**
++ * Finish the held pose after the room has read the stroke and swung the lamp.
++ * The hands slot measures travel from the real wrist at take. The room needs
++ * that unchanged height, not the change in height of the swinging cord.
++ * Only the completed grip follows the new handle; never move the input,
++ * the release or the separate wrist catching up to this grip (shown).
++ */
++export const chainContact = (port: TablePort): System => ({
++  name: "hands.chain",
++  slot: "room",
++  init() {},
++  step(world) {
++    const more = moreOf(world);
++    if (!more.left.chain && !more.right.chain) return;
++    for (const pull of port.pulls?.(world) ?? []) {
++      const side = pull.heldBy;
++      if (!side) continue;
++      const hand = world.hands[side], m = more[side];
++      if (!m.chain || m.chain.id !== pull.id || hand.holds !== null || !hand.tracked ||
++          m.recoveryStep || m.recovering || m.awaitingOpen || !finiteBounded3(pull.p)) continue;
++      const q = m.chain.q;
++      const p = tidy3(sub(pull.p, rot(q, chainGripFor(side).thingInHand.p)));
++      hand.wrist = { p, q };
++      m.lag = tidy(dist(p, m.real.p));
++    }
++  },
++});
++
+ /** The hands system over a table. `port` is how it reads the things (src/hands/port.ts). */
+ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsSystem => {
+   const skipStill = options.skipStill !== false;

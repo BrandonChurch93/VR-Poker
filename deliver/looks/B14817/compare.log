@@ -1,0 +1,28 @@
+left {
+  raw: '465d59eb1f67eb98d9651f4c99498be4ff9766be3310f614a3ed93c3075253ba',
+  lamp: '4baf1b34f8ad83160aadbeca5d91a7d2748e03c00a67a493a3dafc0d721a19c5',
+  clicks: [ 414, 877 ],
+  releases: [ 427, 890 ],
+  paidAt: 1521,
+  heldRows: 58,
+  oldErrorMm: 1.489992866740128,
+  newErrorMm: 0.00006155986573576049,
+  oldJumpMm: 40.714028178012526,
+  newJumpMm: 40.714676736651064,
+  separateCatchMm: 0.6042662001820038,
+  catchAt: 867
+}
+right {
+  raw: '1db12307cce9c86c66e984b58547e07c87824c4e5bc434579608e39dca5746f0',
+  lamp: '9d5c0ff4f4479d43416b7b8247a04055d7045e591e0fb5eb54edda098554c6e0',
+  clicks: [ 392, 855 ],
+  releases: [ 405, 868 ],
+  paidAt: 1521,
+  heldRows: 58,
+  oldErrorMm: 1.4900185440800022,
+  newErrorMm: 0.00006549634755299036,
+  oldJumpMm: 43.999005051819076,
+  newJumpMm: 43.999005051819076,
+  separateCatchMm: 8.102790175066449,
+  catchAt: 842
+}

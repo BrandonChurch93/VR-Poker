@@ -1,0 +1,349 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  8.3G   17G  34% /
+a774caa89bd9836f6a97e067648a54f6e0f64c4b
+7581885844f3385e694f3c1dc07308c8f803a9e0
+d697b2752a8da8bcfdfc6dbafc401950793f0746
+
+> vr-poker@0.0.0 test
+> vitest run tests/hands.lamp-chain.test.ts tests/hands.lamp-return.test.ts tests/hands.mouse-chain.test.ts tests/hands.qa5-lamp.test.ts --maxWorkers=2 --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/contact[39m
+
+[90mstdout[2m | tests/hands.lamp-chain.test.ts[2m > [22m[2mthe lamp's chain: the grip[2m > [22m[2mrough: every point of the room's handle and of its cord, as far up as the outline goes, is inside the grip's outline, and the outline is no wider or taller than the handle by more than 0.1 mm
+[22m[39mthe handle's outline, MEASURED (rough): 1260 points of the room's handle and cord, the farthest outside the outline 0.00 mm; the handle 23.00 mm across at its widest, from -30.00 to 30.00 mm; the cord 7.07 mm across
+
+[90mstdout[2m | tests/hands.lamp-chain.test.ts[2m > [22m[2mthe lamp's chain: the grip[2m > [22m[2mfilm: every point of the room's handle and of its cord, as far up as the outline goes, is inside the grip's outline, and the outline is no wider or taller than the handle by more than 0.1 mm
+[22m[39mthe handle's outline, MEASURED (film): 4320 points of the room's handle and cord, the farthest outside the outline 0.00 mm; the handle 23.00 mm across at its widest, from -30.00 to 30.00 mm; the cord 7.07 mm across
+
+[90mstdout[2m | tests/hands.lamp-chain.test.ts[2m > [22m[2mthe lamp's chain: the grip[2m > [22m[2mthe grip is the kit's core grip; the hold written out is the search's own answer; the skin of the five fingers is not in the handle or its cord; the handle is within the room's reach of the wrist
+[22m[39mthe lamp chain's grip, MEASURED (left): curls 0.6, 0.625, 0.465, 0.5, 0.5; the skin's deepest in the outline 0.03 mm; the handle's middle 98.81 mm from the wrist (the room gives the chain within 120.00)
+the lamp chain's grip, MEASURED (right): curls 0.6, 0.625, 0.465, 0.5, 0.5; the skin's deepest in the outline 0.03 mm; the handle's middle 98.81 mm from the wrist (the room gives the chain within 120.00)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.lamp-chain.test.ts[2m > [22mthe lamp's chain: the grip[2m > [22mrough: every point of the room's handle and of its cord, as far up as the outline goes, is inside the grip's outline, and the outline is no wider or taller than the handle by more than 0.1 mm[32m 40[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.lamp-chain.test.ts[2m > [22mthe lamp's chain: the grip[2m > [22mfilm: every point of the room's handle and of its cord, as far up as the outline goes, is inside the grip's outline, and the outline is no wider or taller than the handle by more than 0.1 mm[32m 36[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.lamp-chain.test.ts[2m > [22mthe lamp's chain: the grip[2m > [22mthe grip is the kit's core grip; the hold written out is the search's own answer; the skin of the five fingers is not in the handle or its cord; the handle is within the room's reach of the wrist[33m 788[2mms[22m[39m
+[90mstdout[2m | tests/hands.lamp-chain.test.ts[2m > [22m[2mthe lamp's chain: the grip[2m > [22m[2mthe clay at the grip, both hands, both tiers: no point of it inside the handle's outline, the thumb's pad within 1.5 mm and the forefinger within 3.5 mm of its skin, on two sides
+[22m[39mthe lamp chain's grip on the clay, MEASURED (left, rough): points inside the handle's outline 0, the deepest 0.00 mm; the thumb's pad 1.07 mm off it, the forefinger 2.98 mm, on two sides; the middle finger 2.09 mm
+
+[90mstdout[2m | tests/hands.lamp-chain.test.ts[2m > [22m[2mthe lamp's chain: the grip[2m > [22m[2mthe clay at the grip, both hands, both tiers: no point of it inside the handle's outline, the thumb's pad within 1.5 mm and the forefinger within 3.5 mm of its skin, on two sides
+[22m[39mthe lamp chain's grip on the clay, MEASURED (left, film): points inside the handle's outline 0, the deepest 0.00 mm; the thumb's pad 1.00 mm off it, the forefinger 2.97 mm, on two sides; the middle finger 1.87 mm
+
+[90mstdout[2m | tests/hands.lamp-chain.test.ts[2m > [22m[2mthe lamp's chain: the grip[2m > [22m[2mthe clay at the grip, both hands, both tiers: no point of it inside the handle's outline, the thumb's pad within 1.5 mm and the forefinger within 3.5 mm of its skin, on two sides
+[22m[39mthe lamp chain's grip on the clay, MEASURED (right, rough): points inside the handle's outline 0, the deepest 0.00 mm; the thumb's pad 1.25 mm off it, the forefinger 3.05 mm, on two sides; the middle finger 1.99 mm
+
+[90mstdout[2m | tests/hands.lamp-chain.test.ts[2m > [22m[2mthe lamp's chain: the grip[2m > [22m[2mthe clay at the grip, both hands, both tiers: no point of it inside the handle's outline, the thumb's pad within 1.5 mm and the forefinger within 3.5 mm of its skin, on two sides
+[22m[39mthe lamp chain's grip on the clay, MEASURED (right, film): points inside the handle's outline 0, the deepest 0.00 mm; the thumb's pad 1.14 mm off it, the forefinger 2.97 mm, on two sides; the middle finger 1.86 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.lamp-chain.test.ts[2m > [22mthe lamp's chain: the grip[2m > [22mthe clay at the grip, both hands, both tiers: no point of it inside the handle's outline, the thumb's pad within 1.5 mm and the forefinger within 3.5 mm of its skin, on two sides[33m 795[2mms[22m[39m
+[90mstdout[2m | tests/hands.lamp-chain.test.ts[2m > [22m[2mthe lamp's chain in the hand, by the real mouse[2m > [22m[2mheld E and a press on the handle: the left hand has the handle between its pads at every tick the room says it has the chain; one pull, the lamp asked out
+[22m[39mthe chain in the hand, MEASURED (the real mouse, left): the room had it in that hand 29 ticks, most pull 55.00 mm; over them the skin's deepest in the handle 0.03 mm, the thumb's pad -0.03 to 15.18 mm off its skin, the forefinger's -0.03 to -0.03 mm, the handle 0.00 mm at most from its place in the grip; both pads on it by tick 6 of the hold (the blend is 7 ticks) and never more than 0.00 mm off it after; the row's wrist's longest way in one tick 36.67 mm (the room reads it); the wrist AS DRAWN was on its way to it 22 ticks, its longest way in one of them 40.58 mm (the catch-up's 50.00), its largest turn in one 13.7 degrees
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.lamp-chain.test.ts[2m > [22mthe lamp's chain in the hand, by the real mouse[2m > [22mheld E and a press on the handle: the left hand has the handle between its pads at every tick the room says it has the chain; one pull, the lamp asked out[33m 5611[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-chain.test.ts[2m > [22m[2mthe lamp's chain by the real mouse[2m > [22m[2mheld E and a press on the handle: the right hand pulls the chain once, and again
+[22m[39m[mouse chain] right: held +25, pull +41, let go +54; wrist nearest 0.097 m, most pull 0.055 m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-chain.test.ts[2m > [22mthe lamp's chain by the real mouse[2m > [22mheld E and a press on the handle: the right hand pulls the chain once, and again[33m 8548[2mms[22m[39m
+[90mstdout[2m | tests/hands.lamp-chain.test.ts[2m > [22m[2mthe lamp's chain in the hand, by the real mouse[2m > [22m[2mheld E and a press on the handle: the right hand has the handle between its pads at every tick the room says it has the chain; one pull, the lamp asked out
+[22m[39mthe chain in the hand, MEASURED (the real mouse, right): the room had it in that hand 29 ticks, most pull 55.00 mm; over them the skin's deepest in the handle 0.03 mm, the thumb's pad -0.03 to 15.18 mm off its skin, the forefinger's -0.03 to -0.03 mm, the handle 0.00 mm at most from its place in the grip; both pads on it by tick 6 of the hold (the blend is 7 ticks) and never more than 0.00 mm off it after; the row's wrist's longest way in one tick 36.67 mm (the room reads it); the wrist AS DRAWN was on its way to it 22 ticks, its longest way in one of them 44.00 mm (the catch-up's 50.00), its largest turn in one 13.5 degrees
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.lamp-chain.test.ts[2m > [22mthe lamp's chain in the hand, by the real mouse[2m > [22mheld E and a press on the handle: the right hand has the handle between its pads at every tick the room says it has the chain; one pull, the lamp asked out[33m 6053[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-chain.test.ts[2m > [22m[2mthe lamp's chain by the real mouse[2m > [22m[2mheld E and a press on the handle: the left hand pulls the chain once, and again
+[22m[39m[mouse chain] left: held +25, pull +41, let go +54; wrist nearest 0.087 m, most pull 0.055 m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-chain.test.ts[2m > [22mthe lamp's chain by the real mouse[2m > [22mheld E and a press on the handle: the left hand pulls the chain once, and again[33m 5980[2mms[22m[39m
+[90mstdout[2m | tests/hands.lamp-chain.test.ts[2m > [22m[2mthe lamp's chain in the hand, by controller frames[2m > [22m[2mthe left controller comes to the handle open, pulls its trigger, goes 60 mm down and lets go: the handle is between that hand's pads at every tick the room says it has the chain; one pull
+[22m[39mthe chain in the hand, MEASURED (controller frames, the trigger, left): the room had it in that hand 42 ticks, most pull 60.00 mm; over them the skin's deepest in the handle 0.03 mm, the thumb's pad -0.03 to 9.87 mm off its skin, the forefinger's -0.03 to -0.03 mm, the handle 0.00 mm at most from its place in the grip; both pads on it by tick 6 of the hold (the blend is 7 ticks) and never more than 0.00 mm off it after; the row's wrist's longest way in one tick 111.68 mm (the room reads it); the wrist AS DRAWN was on its way to it 14 ticks, its longest way in one of them 17.90 mm (the catch-up's 50.00), its largest turn in one 12.9 degrees
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.lamp-chain.test.ts[2m > [22mthe lamp's chain in the hand, by controller frames[2m > [22mthe left controller comes to the handle open, pulls its trigger, goes 60 mm down and lets go: the handle is between that hand's pads at every tick the room says it has the chain; one pull[33m 1774[2mms[22m[39m
+[90mstdout[2m | tests/hands.lamp-chain.test.ts[2m > [22m[2mthe lamp's chain in the hand, by controller frames[2m > [22m[2mthe right controller comes to the handle open, pulls its trigger, goes 60 mm down and lets go: the handle is between that hand's pads at every tick the room says it has the chain; one pull
+[22m[39mthe chain in the hand, MEASURED (controller frames, the trigger, right): the room had it in that hand 42 ticks, most pull 60.00 mm; over them the skin's deepest in the handle 0.03 mm, the thumb's pad -0.03 to 9.87 mm off its skin, the forefinger's -0.03 to -0.03 mm, the handle 0.00 mm at most from its place in the grip; both pads on it by tick 6 of the hold (the blend is 7 ticks) and never more than 0.00 mm off it after; the row's wrist's longest way in one tick 111.68 mm (the room reads it); the wrist AS DRAWN was on its way to it 14 ticks, its longest way in one of them 17.90 mm (the catch-up's 50.00), its largest turn in one 12.9 degrees
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.lamp-chain.test.ts[2m > [22mthe lamp's chain in the hand, by controller frames[2m > [22mthe right controller comes to the handle open, pulls its trigger, goes 60 mm down and lets go: the handle is between that hand's pads at every tick the room says it has the chain; one pull[33m 1797[2mms[22m[39m
+[90mstdout[2m | tests/hands.qa5-lamp.test.ts
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[90mstdout[2m | tests/hands.mouse-chain.test.ts[2m > [22m[2mthe lamp's chain by the real mouse[2m > [22m[2mfrom the seat, no lean: the handle is past the arm, nothing is pulled
+[22m[39m[mouse chain] seat: wrist nearest 0.570 m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-chain.test.ts[2m > [22mthe lamp's chain by the real mouse[2m > [22mfrom the seat, no lean: the handle is past the arm, nothing is pulled[33m 4511[2mms[22m[39m
+[90mstdout[2m | tests/hands.qa5-lamp.test.ts[2m > [22m[2mC8: scripted right hand, first asking, seed 2
+[22m[39mscripted C8.01 Donnie pull [33m3626[39m start [33m3648[39m on [33mfalse[39m actor You
+scripted grips [ [33m3613[39m ] switches [ [33m3626[39m ]
+scripted C8.02 Sal pull [33m3626[39m start [33m3777[39m on [33mfalse[39m actor You
+scripted C8.03 Vince pull [33m3626[39m start [33m4119[39m on [33mfalse[39m actor You
+scripted grips [ [33m3613[39m, [33m4298[39m ] switches [ [33m3626[39m, [33m4311[39m ]
+scripted C8.04 Sal pull [33m4311[39m start [33m4378[39m on [33mtrue[39m actor You
+scripted C8.05 Donnie pull [33m4311[39m start [33m4651[39m on [33mtrue[39m actor You
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.qa5-lamp.test.ts[2m > [22mC8: scripted right hand, first asking, seed 2[33m 4870[2mms[22m[39m
+[90mstdout[2m | tests/hands.lamp-return.test.ts[2m > [22m[2mright controller: losing the chain requires a fresh close before the next switch
+[22m[39mclose [33m425[39m {
+  tracked: [33mtrue[39m,
+  pinch: [33m1[39m,
+  recovery: [33mfalse[39m,
+  wait: [33mfalse[39m,
+  handsGrip: [33mtrue[39m,
+  roomGrip: [32m'right'[39m,
+  pull: [33m0[39m,
+  on: [33mtrue[39m,
+  pulls: [33m0[39m
+}
+deliberate [33m450[39m {
+  tracked: [33mtrue[39m,
+  pinch: [33m1[39m,
+  recovery: [33mfalse[39m,
+  wait: [33mfalse[39m,
+  handsGrip: [33mtrue[39m,
+  roomGrip: [32m'right'[39m,
+  pull: [33m0.04200000000000004[39m,
+  on: [33mfalse[39m,
+  pulls: [33m1[39m
+}
+open [33m467[39m {
+  tracked: [33mtrue[39m,
+  pinch: [33m0[39m,
+  recovery: [33mfalse[39m,
+  wait: [33mfalse[39m,
+  handsGrip: [33mfalse[39m,
+  roomGrip: [1mnull[22m,
+  pull: [33m0[39m,
+  on: [33mfalse[39m,
+  pulls: [33m1[39m
+}
+close [33m637[39m {
+  tracked: [33mtrue[39m,
+  pinch: [33m1[39m,
+  recovery: [33mfalse[39m,
+  wait: [33mfalse[39m,
+  handsGrip: [33mtrue[39m,
+  roomGrip: [32m'right'[39m,
+  pull: [33m0[39m,
+  on: [33mfalse[39m,
+  pulls: [33m1[39m
+}
+lost [33m649[39m {
+  tracked: [33mfalse[39m,
+  pinch: [33m1[39m,
+  recovery: [33mtrue[39m,
+  wait: [33mfalse[39m,
+  handsGrip: [33mfalse[39m,
+  roomGrip: [1mnull[22m,
+  pull: [33m0[39m,
+  on: [33mfalse[39m,
+  pulls: [33m1[39m
+}
+return [33m669[39m {
+  tracked: [33mtrue[39m,
+  pinch: [33m1[39m,
+  recovery: [33mtrue[39m,
+  wait: [33mtrue[39m,
+  handsGrip: [33mfalse[39m,
+  roomGrip: [1mnull[22m,
+  pull: [33m0[39m,
+  on: [33mfalse[39m,
+  pulls: [33m1[39m
+}
+close [33m874[39m {
+  tracked: [33mtrue[39m,
+  pinch: [33m1[39m,
+  recovery: [33mfalse[39m,
+  wait: [33mfalse[39m,
+  handsGrip: [33mtrue[39m,
+  roomGrip: [32m'right'[39m,
+  pull: [33m0[39m,
+  on: [33mfalse[39m,
+  pulls: [33m1[39m
+}
+deliberate [33m899[39m {
+  tracked: [33mtrue[39m,
+  pinch: [33m1[39m,
+  recovery: [33mfalse[39m,
+  wait: [33mfalse[39m,
+  handsGrip: [33mtrue[39m,
+  roomGrip: [32m'right'[39m,
+  pull: [33m0.041999999999999815[39m,
+  on: [33mtrue[39m,
+  pulls: [33m2[39m
+}
+open [33m916[39m {
+  tracked: [33mtrue[39m,
+  pinch: [33m0[39m,
+  recovery: [33mfalse[39m,
+  wait: [33mfalse[39m,
+  handsGrip: [33mfalse[39m,
+  roomGrip: [1mnull[22m,
+  pull: [33m0[39m,
+  on: [33mtrue[39m,
+  pulls: [33m2[39m
+}
+{
+  before: [33m1[39m,
+  after: [33m1[39m,
+  lostHeld: [33m0[39m,
+  resumedHeld: [33m0[39m,
+  latched: [33m35[39m,
+  recovering: [33m4[39m,
+  moved: [33m0[39m,
+  toggles: [ [33m450[39m, [33m899[39m ],
+  clicks: [ [33m450[39m, [33m899[39m ],
+  swings: [ [33m467[39m, [33m916[39m ],
+  releases: [ [33m467[39m, [33m916[39m ],
+  events: [
+    [ [33m415[39m, [32m'lamp.reach'[39m, [33m415[39m ],
+    [ [33m451[39m, [32m'lamp.out'[39m, [33m450[39m ],
+    [ [33m627[39m, [32m'lamp.reach'[39m, [33m627[39m ],
+    [ [33m669[39m, [32m'lamp.reach'[39m, [33m669[39m ],
+    [ [33m864[39m, [32m'lamp.reach'[39m, [33m864[39m ],
+    [ [33m900[39m, [32m'lamp.on'[39m, [33m899[39m ]
+  ]
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.lamp-return.test.ts[2m > [22mright controller: losing the chain requires a fresh close before the next switch[33m 3857[2mms[22m[39m
+[90mstdout[2m | tests/hands.lamp-return.test.ts[2m > [22m[2mleft controller: losing the chain requires a fresh close before the next switch
+[22m[39mclose [33m425[39m {
+  tracked: [33mtrue[39m,
+  pinch: [33m1[39m,
+  recovery: [33mfalse[39m,
+  wait: [33mfalse[39m,
+  handsGrip: [33mtrue[39m,
+  roomGrip: [32m'left'[39m,
+  pull: [33m0[39m,
+  on: [33mtrue[39m,
+  pulls: [33m0[39m
+}
+deliberate [33m450[39m {
+  tracked: [33mtrue[39m,
+  pinch: [33m1[39m,
+  recovery: [33mfalse[39m,
+  wait: [33mfalse[39m,
+  handsGrip: [33mtrue[39m,
+  roomGrip: [32m'left'[39m,
+  pull: [33m0.04200000000000004[39m,
+  on: [33mfalse[39m,
+  pulls: [33m1[39m
+}
+open [33m467[39m {
+  tracked: [33mtrue[39m,
+  pinch: [33m0[39m,
+  recovery: [33mfalse[39m,
+  wait: [33mfalse[39m,
+  handsGrip: [33mfalse[39m,
+  roomGrip: [1mnull[22m,
+  pull: [33m0[39m,
+  on: [33mfalse[39m,
+  pulls: [33m1[39m
+}
+close [33m637[39m {
+  tracked: [33mtrue[39m,
+  pinch: [33m1[39m,
+  recovery: [33mfalse[39m,
+  wait: [33mfalse[39m,
+  handsGrip: [33mtrue[39m,
+  roomGrip: [32m'left'[39m,
+  pull: [33m0[39m,
+  on: [33mfalse[39m,
+  pulls: [33m1[39m
+}
+lost [33m649[39m {
+  tracked: [33mfalse[39m,
+  pinch: [33m1[39m,
+  recovery: [33mtrue[39m,
+  wait: [33mfalse[39m,
+  handsGrip: [33mfalse[39m,
+  roomGrip: [1mnull[22m,
+  pull: [33m0[39m,
+  on: [33mfalse[39m,
+  pulls: [33m1[39m
+}
+return [33m669[39m {
+  tracked: [33mtrue[39m,
+  pinch: [33m1[39m,
+  recovery: [33mtrue[39m,
+  wait: [33mtrue[39m,
+  handsGrip: [33mfalse[39m,
+  roomGrip: [1mnull[22m,
+  pull: [33m0[39m,
+  on: [33mfalse[39m,
+  pulls: [33m1[39m
+}
+close [33m874[39m {
+  tracked: [33mtrue[39m,
+  pinch: [33m1[39m,
+  recovery: [33mfalse[39m,
+  wait: [33mfalse[39m,
+  handsGrip: [33mtrue[39m,
+  roomGrip: [32m'left'[39m,
+  pull: [33m0[39m,
+  on: [33mfalse[39m,
+  pulls: [33m1[39m
+}
+deliberate [33m899[39m {
+  tracked: [33mtrue[39m,
+  pinch: [33m1[39m,
+  recovery: [33mfalse[39m,
+  wait: [33mfalse[39m,
+  handsGrip: [33mtrue[39m,
+  roomGrip: [32m'left'[39m,
+  pull: [33m0.041999999999999815[39m,
+  on: [33mtrue[39m,
+  pulls: [33m2[39m
+}
+open [33m916[39m {
+  tracked: [33mtrue[39m,
+  pinch: [33m0[39m,
+  recovery: [33mfalse[39m,
+  wait: [33mfalse[39m,
+  handsGrip: [33mfalse[39m,
+  roomGrip: [1mnull[22m,
+  pull: [33m0[39m,
+  on: [33mtrue[39m,
+  pulls: [33m2[39m
+}
+{
+  before: [33m1[39m,
+  after: [33m1[39m,
+  lostHeld: [33m0[39m,
+  resumedHeld: [33m0[39m,
+  latched: [33m35[39m,
+  recovering: [33m2[39m,
+  moved: [33m0[39m,
+  toggles: [ [33m450[39m, [33m899[39m ],
+  clicks: [ [33m450[39m, [33m899[39m ],
+  swings: [ [33m467[39m, [33m916[39m ],
+  releases: [ [33m467[39m, [33m916[39m ],
+  events: [
+    [ [33m415[39m, [32m'lamp.reach'[39m, [33m415[39m ],
+    [ [33m451[39m, [32m'lamp.out'[39m, [33m450[39m ],
+    [ [33m627[39m, [32m'lamp.reach'[39m, [33m627[39m ],
+    [ [33m669[39m, [32m'lamp.reach'[39m, [33m669[39m ],
+    [ [33m864[39m, [32m'lamp.reach'[39m, [33m864[39m ],
+    [ [33m900[39m, [32m'lamp.on'[39m, [33m899[39m ]
+  ]
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.lamp-return.test.ts[2m > [22mleft controller: losing the chain requires a fresh close before the next switch[33m 1671[2mms[22m[39m
+[90mstdout[2m | tests/hands.qa5-lamp.test.ts[2m > [22m[2mC8: mouse right hand, first asking, seed 2
+[22m[39mmouse C8.01 Donnie pull [33m3744[39m start [33m3798[39m on [33mfalse[39m actor You
+mouse C8.02 Sal pull [33m3744[39m start [33m3927[39m on [33mfalse[39m actor You
+mouse grips [ [33m3728[39m ] switches [ [33m3744[39m ]
+mouse C8.03 Vince pull [33m3744[39m start [33m4269[39m on [33mfalse[39m actor You
+mouse grips [ [33m3728[39m, [33m4449[39m ] switches [ [33m3744[39m, [33m4465[39m ]
+mouse C8.04 Sal pull [33m4465[39m start [33m4665[39m on [33mtrue[39m actor You
+mouse C8.05 Donnie pull [33m4465[39m start [33m4812[39m on [33mtrue[39m actor You
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.qa5-lamp.test.ts[2m > [22mC8: mouse right hand, first asking, seed 2[33m 7641[2mms[22m[39m
+[90mstdout[2m | tests/hands.qa5-lamp.test.ts[2m > [22m[2mC8: mouse seated right hand, first asking, seed 2
+[22m[39mmouse seated grips [] switches []
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.qa5-lamp.test.ts[2m > [22mC8: mouse seated right hand, first asking, seed 2[33m 4637[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m16 passed[39m[22m[90m (16)[39m
+[2m   Start at [22m 21:58:44
+[2m   Duration [22m 40.73s[2m (transform 7.60s, setup 0ms, import 12.09s, tests 58.69s, environment 0ms)[22m
+
+
+real	0m43.342s
+user	1m29.064s
+sys	0m3.448s

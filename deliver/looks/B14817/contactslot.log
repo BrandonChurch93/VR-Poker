@@ -1,0 +1,30 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  8.3G   17G  34% /
+a774caa89bd9836f6a97e067648a54f6e0f64c4b
+566a6facc23ae7f9a9298a705fcfeab817bdcda9
+d697b2752a8da8bcfdfc6dbafc401950793f0746
+
+> vr-poker@0.0.0 test
+> vitest run tests/sound.shuffle.test.ts -t a night with no men --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/contact[39m
+
+[90mstdout[2m | tests/sound.shuffle.test.ts[2m > [22m[2mthe shuffle sounds as Sal's hands do it (stepShuffle, src/sound/system.ts)[2m > [22m[2ma night with no men's engine (seed 3, 6,000 ticks): the riffle alone, one puppet step after the game says it; with the game's plain sounds off, no shuffle sounds
+[22m[39mMEASURED, no men, seed 3, 6,000 ticks: said on 3785; 3789 cards.riffle
+
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/sound.shuffle.test.ts[2m > [22mthe shuffle sounds as Sal's hands do it (stepShuffle, src/sound/system.ts)[2m > [22mnames two sounds of the list with kept takes; cards.overhand left the plan and goes ahead at rank 3; one puppet step is 4 ticks; the men's variant 1 is the overhand
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/sound.shuffle.test.ts[2m > [22mthe shuffle sounds as Sal's hands do it (stepShuffle, src/sound/system.ts)[2m > [22mthe reading alone: one row, on the tick his hands start, 1 to 4 ticks after the game says it; the strips sound cards.overhand, the riffles and the long cuts cards.riffle
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/sound.shuffle.test.ts[2m > [22mthe shuffle sounds as Sal's hands do it (stepShuffle, src/sound/system.ts)[2m > [22mthe reading alone: where no man takes the shuffle up within one puppet step the riffle is written then, once; an old shuffle of his, another action and another man's shuffle are not it; nothing said, nothing written
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/sound.shuffle.test.ts[2m > [22mthe shuffle sounds as Sal's hands do it (stepShuffle, src/sound/system.ts)[2m > [22ma played night (seed 3, 23,000 ticks): five shuffles, each sounded once on the tick Sal's hands start, 1 to 4 ticks after the game says it; the fourth is the strips and sounds cards.overhand
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.shuffle.test.ts[2m > [22mthe shuffle sounds as Sal's hands do it (stepShuffle, src/sound/system.ts)[2m > [22ma night with no men's engine (seed 3, 6,000 ticks): the riffle alone, one puppet step after the game says it; with the game's plain sounds off, no shuffle sounds[33m 8250[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[2m | [22m[33m4 skipped[39m[90m (5)[39m
+[2m   Start at [22m 21:59:59
+[2m   Duration [22m 14.33s[2m (transform 4.76s, setup 0ms, import 5.87s, tests 8.25s, environment 0ms)[22m
+
+
+real	0m17.264s
+user	0m17.512s
+sys	0m1.303s

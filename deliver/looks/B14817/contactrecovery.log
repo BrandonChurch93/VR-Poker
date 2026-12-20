@@ -1,0 +1,128 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  8.3G   17G  34% /
+a774caa89bd9836f6a97e067648a54f6e0f64c4b
+566a6facc23ae7f9a9298a705fcfeab817bdcda9
+d697b2752a8da8bcfdfc6dbafc401950793f0746
+
+> vr-poker@0.0.0 test
+> vitest run tests/hands.mixed-contact-return.test.ts -t Lamp: --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/contact[39m
+
+[90mstdout[2m | tests/hands.mixed-contact-return.test.ts[2m > [22m[2mLamp: controller to tracked, gap
+[22m[39mLamp arrival controller tracked gap {
+  absent: [33m20[39m,
+  recovering: [33m3[39m,
+  latched: [33m55[39m,
+  pulls: [33m0[39m,
+  clicks: [],
+  swings: []
+}
+Lamp deliberate controller tracked gap {
+  start: [33m634[39m,
+  clicks: [ [33m647[39m ],
+  swings: [ [33m664[39m ],
+  cash: [33m200[39m,
+  turn: { actor: [32m'You'[39m, what: [32m'ante'[39m }
+}
+
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/hands.mixed-contact-return.test.ts[2m > [22mBuy: controller to tracked, gap
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/hands.mixed-contact-return.test.ts[2m > [22mBuy: tracked to controller, gap
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/hands.mixed-contact-return.test.ts[2m > [22mBuy: controller to tracked, session
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/hands.mixed-contact-return.test.ts[2m > [22mBuy: tracked to controller, session
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/hands.mixed-contact-return.test.ts[2m > [22mBuy: controller to controller, control
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/hands.mixed-contact-return.test.ts[2m > [22mBuy: tracked to tracked, control
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/hands.mixed-contact-return.test.ts[2m > [22mBuy: controller to controller, felt
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/hands.mixed-contact-return.test.ts[2m > [22mBuy: tracked to tracked, felt
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/hands.mixed-contact-return.test.ts[2m > [22mLeave: controller to tracked, gap
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/hands.mixed-contact-return.test.ts[2m > [22mLeave: tracked to controller, gap
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/hands.mixed-contact-return.test.ts[2m > [22mLeave: controller to tracked, session
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/hands.mixed-contact-return.test.ts[2m > [22mLeave: tracked to controller, session
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/hands.mixed-contact-return.test.ts[2m > [22mLeave: controller to controller, control
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/hands.mixed-contact-return.test.ts[2m > [22mLeave: tracked to tracked, control
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mixed-contact-return.test.ts[2m > [22mLamp: controller to tracked, gap[33m 3407[2mms[22m[39m
+[90mstdout[2m | tests/hands.mixed-contact-return.test.ts[2m > [22m[2mLamp: tracked to controller, gap
+[22m[39mLamp arrival tracked controller gap {
+  absent: [33m20[39m,
+  recovering: [33m3[39m,
+  latched: [33m55[39m,
+  pulls: [33m0[39m,
+  clicks: [],
+  swings: []
+}
+Lamp deliberate tracked controller gap {
+  start: [33m634[39m,
+  clicks: [ [33m647[39m ],
+  swings: [ [33m664[39m ],
+  cash: [33m200[39m,
+  turn: { actor: [32m'You'[39m, what: [32m'ante'[39m }
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mixed-contact-return.test.ts[2m > [22mLamp: tracked to controller, gap[33m 1257[2mms[22m[39m
+[90mstdout[2m | tests/hands.mixed-contact-return.test.ts[2m > [22m[2mLamp: controller to tracked, session
+[22m[39mLamp arrival controller tracked session {
+  absent: [33m1[39m,
+  recovering: [33m3[39m,
+  latched: [33m55[39m,
+  pulls: [33m0[39m,
+  clicks: [],
+  swings: []
+}
+Lamp deliberate controller tracked session {
+  start: [33m615[39m,
+  clicks: [ [33m628[39m ],
+  swings: [ [33m645[39m ],
+  cash: [33m200[39m,
+  turn: { actor: [32m'You'[39m, what: [32m'ante'[39m }
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mixed-contact-return.test.ts[2m > [22mLamp: controller to tracked, session[33m 1033[2mms[22m[39m
+[90mstdout[2m | tests/hands.mixed-contact-return.test.ts[2m > [22m[2mLamp: tracked to controller, session
+[22m[39mLamp arrival tracked controller session {
+  absent: [33m1[39m,
+  recovering: [33m3[39m,
+  latched: [33m55[39m,
+  pulls: [33m0[39m,
+  clicks: [],
+  swings: []
+}
+Lamp deliberate tracked controller session {
+  start: [33m615[39m,
+  clicks: [ [33m628[39m ],
+  swings: [ [33m645[39m ],
+  cash: [33m200[39m,
+  turn: { actor: [32m'You'[39m, what: [32m'ante'[39m }
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mixed-contact-return.test.ts[2m > [22mLamp: tracked to controller, session[33m 1108[2mms[22m[39m
+[90mstdout[2m | tests/hands.mixed-contact-return.test.ts[2m > [22m[2mLamp: controller to controller, control
+[22m[39mLamp deliberate controller controller control {
+  start: [33m437[39m,
+  clicks: [ [33m450[39m ],
+  swings: [ [33m467[39m ],
+  cash: [33m200[39m,
+  turn: { actor: [32m'You'[39m, what: [32m'ante'[39m }
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mixed-contact-return.test.ts[2m > [22mLamp: controller to controller, control[33m 718[2mms[22m[39m
+[90mstdout[2m | tests/hands.mixed-contact-return.test.ts[2m > [22m[2mLamp: tracked to tracked, control
+[22m[39mLamp deliberate tracked tracked control {
+  start: [33m437[39m,
+  clicks: [ [33m450[39m ],
+  swings: [ [33m467[39m ],
+  cash: [33m200[39m,
+  turn: { actor: [32m'You'[39m, what: [32m'ante'[39m }
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mixed-contact-return.test.ts[2m > [22mLamp: tracked to tracked, control[33m 680[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m6 passed[39m[22m[2m | [22m[33m14 skipped[39m[90m (20)[39m
+[2m   Start at [22m 21:59:42
+[2m   Duration [22m 14.44s[2m (transform 4.92s, setup 0ms, import 5.96s, tests 8.25s, environment 0ms)[22m
+
+
+real	0m18.153s
+user	0m18.811s
+sys	0m1.472s
