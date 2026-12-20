@@ -1407,6 +1407,14 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   // stack carried over money stays in its seat. A thing with no low seat is read where it is in the hand.)
   const lowSeat = (side: HandSide, cash: ThingShape, now: { p: Vec3; q: Quat }): Vec3 =>
     (isFlatCore(cash) ? gripFor(side, cash).takeAt : undefined) ?? rot(qConj(now.q), sub(cash.p, now.p));
+  // The pickup disc misses the ends of a bill. Test the actual turned
+  // rectangle against the round glass, not the square around its base.
+  const bandAtGlass = (cash: ThingShape, p: Vec3, turn: Quat, glass: ThingShape, gap: number) => {
+    if (!cash.flatHalf) return false;
+    const half: Vec3 = [cash.flatHalf[0], 0, cash.flatHalf[1]];
+    const d = rot(qAxis([0, 1, 0], -yawAbout(turn)), [glass.p[0] - p[0], 0, glass.p[2] - p[2]]);
+    return outOfBox(d, scale(half, -1), half) < glass.radius + gap;
+  };
   // A stack's grab circle misses the tips of the notes. Use the grip's turn,
   // not the turn of a resting stack, when looking a tick ahead (B10726).
   const cashOver = (cash: ThingShape, p: Vec3, turn: Quat, o: ThingShape, beside = 0): boolean =>
@@ -1500,7 +1508,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     }
     return pose;
   };
-  const wayOverMoney = (world: Readonly<World>, side: HandSide, h: Hand, goal: Vec3, q: Quat, room = 0): Vec3 => {
+  const wayOverMoney = (world: Readonly<World>, side: HandSide, h: Hand, goal: Vec3, q: Quat, room = 0, glassOnly = false): Vec3 => {
     const cash = held(world, h);
     if (!cash || !isCash(cash)) return goal;
     const now = world.hands[side].wrist;
@@ -1514,13 +1522,23 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const long = dx * dx + dz * dz;
     let need = end[1];
     for (const o of everything(world)) {
-      if (o.id === cash.id || o.where !== "table" || !isCash(o)) continue;
+      if (o.id === cash.id || o.where !== "table") continue;
+      const glass = o.kind === "glass" && standsTall(o) && desktopStack(cash);
+      if (!glass && (glassOnly || !isCash(o))) continue;
       const high = cash.halfHeight + o.halfHeight;
-      if (Math.abs(cash.p[1] - o.p[1]) < high && cashOver(cash, cash.p, cash.q, o)) continue;
-      if (low[1] < o.p[1] && cashOver(cash, low, before, o)) continue;
       const t = long > 1e-12 ? clamp(((o.p[0] - low[0]) * dx + (o.p[2] - low[2]) * dz) / long, 0, 1) : 0;
       // (the margin is for a way that goes by it: none where the hand is at its place, beside it)
       const near: Vec3 = [low[0] + dx * t, low[1], low[2] + dz * t];
+      if (glass) {
+        if (bandAtGlass(cash, cash.p, cash.q, o, OVER_MONEY_WAY_M) ||
+            bandAtGlass(cash, low, before, o, OVER_MONEY_WAY_M) ||
+            bandAtGlass(cash, near, turn, o, OVER_MONEY_WAY_M) ||
+            bandAtGlass(cash, end, turn, o, OVER_MONEY_WAY_M))
+          need = Math.max(need, o.p[1] + high + OVER_MONEY_WAY_M + room);
+        continue;
+      }
+      if (Math.abs(cash.p[1] - o.p[1]) < high && cashOver(cash, cash.p, cash.q, o)) continue;
+      if (low[1] < o.p[1] && cashOver(cash, low, before, o)) continue;
       if (!cashOver(cash, near, turn, o, Math.min(OVER_MONEY_WAY_M, Math.sqrt(long))) &&
           !cashOver(cash, end, turn, o)) continue;
       need = Math.max(need, o.p[1] + high + OVER_MONEY_M + room);
@@ -3196,6 +3214,18 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (!back && desktopStack(shape) && takesPlace() && shape.where === "table" && rise?.then === "carry" && rise.to) {
       rise.about = carriedAt(gripFor(side, shape));
       rise.to = levelBand(rise.to, rise.about);
+      // On a close pickup the shoulder can return to the chair before
+      // the pointer moves. Lift straight up before that backward sweep.
+      if (shape.flatHalf) {
+        const edge = Math.hypot(...shape.flatHalf);
+        const low = add(rise.to.p, rot(rise.to.q, rise.about));
+        for (const o of stoodBy(world, shape, low[1] - shape.halfHeight)) {
+          if (o.kind !== "glass" || Math.hypot(o.p[0] - shape.p[0], o.p[2] - shape.p[2]) >= edge + o.radius + OVER_MONEY_WAY_M) continue;
+          low[1] = Math.max(low[1], o.p[1] + o.halfHeight + shape.halfHeight + OVER_MONEY_WAY_M);
+          rise.to.p = wristFor(rise.to.q, rise.about, low);
+          rise.ticks = Math.max(rise.ticks, Math.ceil(EASE_BOTH_TOP * dist(pose.p, rise.to.p) / wristStep(hz)));
+        }
+      }
     }
     // From the felt to a held fan, the 30 mm arc can spend nearly the whole
     // wrist step on height. Cross earlier without changing the pickup tick.
@@ -4332,10 +4362,24 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       at = [at[0] + free[0] - mid[0], feltY, at[2] + free[1] - mid[2]];
       pose = carry(world, side, h, true, at);
     }
+    const local = world.hands.more[side].thingInHand;
+    if (pose && local && desktopStack(shape) && h.turn === 0 && h.lift <= 1e-6 &&
+        !pastHisLine(port.layout(world).lineRadius, free[0], free[1])) {
+      // freePlace searched at the carried yaw. Turning the wrist to face
+      // the new spot can put the long end through a glass on the way down.
+      const flat = levelBand(pose, laid);
+      const mid = add(flat.p, rot(flat.q, laid));
+      const turn = qMul(flat.q, local.q);
+      const glasses = stoodBy(world, shape, feltY).filter(o => o.kind === "glass");
+      if (glasses.some(o => bandAtGlass(shape, mid, turn, o, OVER_MONEY_WAY_M))) {
+        const angle = turnOff(yawAbout(shape.q), yawAbout(turn));
+        const aligned = turnAtGrip(side, flat, laid, mid, angle - Math.round(angle / Math.PI) * Math.PI);
+        if (!glasses.some(o => bandAtGlass(shape, mid, qMul(aligned.q, local.q), o, OVER_MONEY_WAY_M))) pose = aligned;
+      }
+    }
     // Align the roll's end to the band. Leave the height of the band
     // plus the usual clearance for the first diagonal step back: the
     // return crosses the edge before it has lifted clear of the felt.
-    const local = world.hands.more[side].thingInHand;
     if (pose && local && h.stackEye && h.tookAt && shape.kind === "roll" && shape.rollHalf && shape.owner === "You" &&
         !BOUND.on && HOVER.onArm && h.turn === 0 && world.hands[side].gripBlend === 1) {
       const layout = port.layout(world), over = (a: Vec3) => pastHisLine(layout.lineRadius, a[0], a[2]);
@@ -7046,6 +7090,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     }
     // (his cash goes over lying money, not through it: overLyingMoney, B10234)
     if (h.mode === "carry" && h.holds !== null && !opened) next = overLyingMoney(world, side, h, next, tidyQ(qSlerp(h.q, to.q, 0.22)));
+    if (h.mode === "carry" && !opened && desktopStack(held(world, h)) && TURNS[h.turn] === "down") {
+      const q = tidyQ(qSlerp(h.q, to.q, 0.22));
+      const up = wayOverMoney(world, side, h, next, q, 0, true);
+      if (up[1] > next[1])
+        next = up[1] - h.p[1] > top ? [h.p[0], h.p[1] + top, h.p[2]] : offStep(h.p, up);
+    }
     // A hand switch parks the stack, not the leaning shoulder. Look ahead
     // to where the arm will need to be when seated, but move only as far as
     // this tick requires. Leave room for the whole low-to-level grip change:

@@ -866,7 +866,17 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       let levelBlend = st.gripBlend;
       if (level && m.stackPickup) {
         const take = m.stackPickup;
-        if (take.liftedAt === undefined && dist(nextReal.p, take.start) > LEVEL_LAID.fromM) take.liftedAt = tick;
+        if (take.liftedAt === undefined && dist(nextReal.p, take.start) > LEVEL_LAID.fromM) {
+          // A band can lie beside a glass but its corner can sweep through
+          // the rim when the other hand takes it. Keep the original grip
+          // through the straight lift; turn only once the band is clear.
+          const edge = heldShape.flatHalf && Math.hypot(...heldShape.flatHalf);
+          const beside = edge && port.all(world).some(t =>
+            t.kind === "glass" && t.where === "table" && !t.flat && t.halfHeight >= 0.03 &&
+            heldShape.p[1] - heldShape.halfHeight < t.p[1] + t.halfHeight &&
+            Math.hypot(t.p[0] - heldShape.p[0], t.p[2] - heldShape.p[2]) < edge + t.radius + LEVEL_LAID.besideM);
+          if (!beside) take.liftedAt = tick;
+        }
         levelBlend = take.liftedAt === undefined ? 0 : Math.min(levelBlend, (tick + 1 - take.liftedAt) / blendTicks);
         if (levelBlend >= LEVEL_TURNED_BY) delete m.stackPickup;
       }
