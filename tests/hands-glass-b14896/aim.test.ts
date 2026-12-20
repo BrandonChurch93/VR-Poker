@@ -13,7 +13,8 @@ import trace from "../fixtures/bought-glass-mouse.json";
 
 // Read the directed near-rim stream independently at one millisecond intervals.
 // This is a geometric check on the hand, not evidence of a shop response.
-for (const paid of [false, true]) for (const mode of ["aim", "away", "seated"] as const) {
+for (const paid of [false, true]) for (const mode of ["aim", "away", "seated", "rail"] as const) {
+  if (!paid && mode === "rail") continue;
   const id = paid ? "bought.1" : "glass.You";
   const side = paid ? "left" : "right", man = paid ? "Vince" : "Donnie";
   it(id + " " + side + " " + man + " " + mode, () => {
@@ -48,7 +49,7 @@ for (const paid of [false, true]) for (const mode of ["aim", "away", "seated"] a
     }
     expect(w.hands[side].holds).toBe(id);
     const head = () => w.men[man].headDrawn!;
-    const aim = () => point(mode === "away" ? [0, 0.74, 0.12] : head().p);
+    const aim = () => point(mode === "away" ? [0, 0.74, 0.12] : mode === "rail" ? [-.56, .74, 0] : head().p);
     const initial = Number(glass().data.fill);
     expect(initial).toBeGreaterThan(0);
     const seat: Vec3 = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
@@ -82,6 +83,7 @@ for (const paid of [false, true]) for (const mode of ["aim", "away", "seated"] a
         best = Math.min(best, miss);
       }
     };
+    if (mode === "rail") send({ type: "wheel", dy: -900 });
     expect(aim()).toBe(true);
     advance(36, true);
     if (mode !== "seated") key("KeyE", true);

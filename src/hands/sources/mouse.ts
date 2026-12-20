@@ -219,6 +219,8 @@ interface State {
   /** Ease from the last measured head position after a break in XR. */
   xrReturn?: true;
   leanTo: Vec3 | null;
+  /** A direct head aim while leaning with a tumbler. Keep the aim through the camera's own translation. */
+  glassPour?: { id: string; side: HandSide; man: "Donnie" | "Vince" | "Sal" };
   /** Support the ranking grip through the empty approach and the opening fingers. */
   rankReach?: { side: HandSide; lean: Vec3 };
   /** The first stationary press after leaning to a bought camera may still name it. */
@@ -2109,6 +2111,24 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // a tool brought to a head, while he leans with the pointer on a man (BROUGHT)
     if (base === null || onFelt || over !== null || h.sendTo != null || s.leanTo === null || TURNS[h.turn] !== "down") return base;
     const shape = held(world, h);
+    // A tumbler normally pours over the felt. Only an explicit lean aimed
+    // through a head brings it up. Keep the grip and tip the actual glass
+    // toward him, not toward the intersection of the mouse ray and felt.
+    const pour = s.glassPour;
+    if (pour && pour.side === side && shape?.kind === "glass" && shape.id === pour.id && !h.pourInto) {
+      const head = port.headOf?.(world, pour.man);
+      if (head) {
+        const S = shoulderNow(side, c);
+        const toward = norm([head[0] - S[0], 0, head[2] - S[2]]);
+        // Hold back a hand span plus the tipping rim, a little above
+        // centre. The table alone determines where the liquid lands.
+        const mid = add(sub(head, scale(toward, BROUGHT.middleM + shape.halfHeight)), [0, AIM.overM, 0]);
+        const upright = carryPose(side, c, shape, mid);
+        const q = qMul(qAxis(cross([0, 1, 0], toward), h.tip), upright.q);
+        const p = wristFor(q, carriedAt(gripFor(side, shape)), mid);
+        return { ...upright, p: tidy3(onArm(side, p)), q: tidyQ(q) };
+      }
+    }
     return shape && broughtToHead(shape) ? (broughtPose(world, side, shape, base) ?? base) : base;
   };
   /** The boombox turned to him: the wrist that has its cassette toward his head, in the grip the hand has it in; null where the grip is not settled. */
@@ -4947,7 +4967,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const THROW = { aheadM: 0.34, underM: 0.05, chestM: 0.25, more: 1.08, g: 9.81 } as const;
   // A dart or ball aimed past Sal must not snap to him just because the line comes within AIM.nearM.
   // Measure the drawn head in its own axes (a unit sphere there), and the body in room space.
-  const directlyPointed = (world: Readonly<World>, d: Vec3): "Sal" | "Vince" | "Donnie" | null => {
+  const directlyPointed = (world: Readonly<World>, d: Vec3, headOnly = false): "Sal" | "Vince" | "Donnie" | null => {
     const solids = port.solids(world);
     for (const man of ["Sal", "Vince", "Donnie"] as const) {
       const head = port.headEggOf?.(world, man);
@@ -4961,6 +4981,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         const t = dot(offset, way);
         if (t > 0 && dist(offset, scale(way, t)) <= 1) return man;
       }
+      if (headOnly) continue;
       for (const b of solids) {
         if (b.kind !== "ball" || (b.name !== man + ".body" && (head || b.name !== man + ".head"))) continue;
         const t = dot(sub(b.c, headAt), d);
@@ -6816,6 +6837,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           const pull = pullPointed(world);
           const target = pull ? null : pointed(world, side);
           s.leanTo = pull?.p ?? target?.p ?? theirsPointed(world)?.p ?? aim();
+          if (h.mode === "carry" && h.holds && held(world, h)?.kind === "glass" && TURNS[h.turn] === "down") {
+            const man = directlyPointed(world, ray(), true);
+            if (man) s.glassPour = { id: h.holds, side, man };
+          }
           if (target && restingCamera(world, target) && !s.button && freeForCamera(side) &&
               !facePointed(world, side) && !theirsPointed(world) && world.ui.screen === "seated" && !world.game.over) {
             s.leanTo = [...target.p];
@@ -7676,6 +7701,17 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           if (s.recline) s.recline = "return";
         }
         // (a tool brought to a head: the lean is toward the head of the man the pointer is on, and follows it: BROUGHT)
+        if (s.glassPour) {
+          const { side, id } = s.glassPour, arm = s[side];
+          if (!s.leanTo || !s.button || s.buttonHand !== side || s.active !== side || arm.mode !== "carry" ||
+              arm.holds !== id || world.hands[side].holds !== id || TURNS[arm.turn] !== "down" || arm.pourInto)
+            delete s.glassPour;
+          else if (s.moved === s.tick) {
+            const man = directlyPointed(world, ray(), true);
+            if (man) s.glassPour.man = man;
+            else delete s.glassPour;
+          }
+        }
         if (s.leanTo !== null) {
           const hb = s[s.active];
           const tool = hb.holds !== null && hb.mode === "carry" ? held(world, hb) : null;
@@ -7890,7 +7926,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // Keep the existing stack lean through key dwell instead of backing out and reversing.
         const waitingRing = s.pressReach?.kind === "keys" && s.tick < s.pressReach.begin;
         const auto = s.feltTap?.lean ?? (s.pressReach && s.tick >= s.pressReach.begin ? s.pressReach.lean : liftingRing || s.pausedRing || waitingRing ? s.lean : followStack);
-        let to: Vec3 = s.recline === "back" ? [0, 0, LEAN.mostM] : s.leanTo ? leanFor(s.active, s.leanTo) : auto ?? [0, 0, 0];
+        const leanTarget = s.glassPour && port.headOf?.(world, s.glassPour.man) || s.leanTo;
+        let to: Vec3 = s.recline === "back" ? [0, 0, LEAN.mostM] : leanTarget ? leanFor(s.active, leanTarget) : auto ?? [0, 0, 0];
         if (s.rankReach) {
           const { side, lean } = s.rankReach, rank = s[side];
           if (!seated || world.game.over || s.recline || (!rank.holds && !rank.line.length) ||
