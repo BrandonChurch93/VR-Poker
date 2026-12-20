@@ -1,0 +1,9 @@
+tree 9361a51e565bfea0eae1d12b62a5473e8684f7e2
+parent ed3a21be4c22fa5bfab5ac8fd839e61fb5c3da5e
+parent 3945ac780970a5a8082a4b05b853f97428f1dbdf
+author Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> 1797805263 +0000
+committer Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> 1797805263 +0000
+
+B14848: verify case entry on private beer attribution join
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

@@ -1,0 +1,9 @@
+tree 25377e799c875c945910363373b8f444bb4f95b2
+parent 802f114e207b3ee382032ad9355de4de2dd112cf
+parent 05e1634f7a0d81d3f42a8f6badfa99817d4a96e2
+author Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> 1797801565 -0700
+committer Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> 1797801565 -0700
+
+Check layered reserve payments on the joined gameplay tree (B14780)
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

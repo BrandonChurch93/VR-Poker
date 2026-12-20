@@ -1,0 +1,9 @@
+tree 40497a46f51cad9e91f3017bcf20cf0af6dc8ccd
+parent e3d4a7570ba19a99133d120d137a8199e99e67ba
+parent 180303f023ba049c1bcb9482c1a018793a11a617
+author Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> 1797802712 -0700
+committer Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> 1797802712 -0700
+
+Check the seated high-handle approach with layered payments (B14794)
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

@@ -1,0 +1,9 @@
+tree 10a0eb5e26310d0a01c82b4a15769ffd00c6ee00
+parent d5fe7e2f6a21610dec5d3b4ebc1711878df8294f
+parent 4bc10f3d7bf1f3fba724b9d0b443e48c8eb36a0d
+author Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> 1797804301 +0000
+committer Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> 1797804301 +0000
+
+B14826: verify rank latch on private B14816 join
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

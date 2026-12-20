@@ -1,0 +1,12 @@
+48ea4a95ad19caf1baacacb18dd1ef4c7dc4767b
+tree 9361a51e565bfea0eae1d12b62a5473e8684f7e2
+parent ed3a21be4c22fa5bfab5ac8fd839e61fb5c3da5e
+parent 3945ac780970a5a8082a4b05b853f97428f1dbdf
+author Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> 1797805263 +0000
+committer Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> 1797805263 +0000
+
+B14848: verify case entry on private beer attribution join
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>
+:100644 100644 93680f994c86586183e08583da6c1806c6466991 1a6f6866cfffc3f5c9e4559a7b3af941e400bb0e M	src/scenes/table/beer.ts
+:000000 100644 0000000000000000000000000000000000000000 5fdea30d410a271fc56ea7ca42d5e3f6678e0810 A	tests/case-entry-b14839/closure.test.ts

@@ -1,0 +1,9 @@
+tree 67ba04782b86dcaef2f1f4a9eb6ebab299559e86
+parent 94cf328739c0421fe0f631a038c46d816e3c13c6
+parent f3a23739c43f85cd12981b016f83b045bbbefad5
+author Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> 1797803530 -0700
+committer Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> 1797803530 -0700
+
+Verify two-stack landings with the new hand approach (B14811)
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

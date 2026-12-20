@@ -1,0 +1,9 @@
+tree 8cbb7b06bb29d2d4e049b86e9239c5b72f7cd978
+parent e406d00b7cf4753ee3070db83e3aa5e6385fbb5a
+parent c4df2c62f7bc54836bd621e5cf7cf3b39a270ebd
+author Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> 1797803805 -0700
+committer Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> 1797803805 -0700
+
+Merge ranking-card reach with the high-handle approach for private verification (B14816)
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

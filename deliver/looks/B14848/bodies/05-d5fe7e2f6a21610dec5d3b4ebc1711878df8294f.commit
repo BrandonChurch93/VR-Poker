@@ -1,0 +1,9 @@
+tree 3af59edb00bb6b89ee82fc558a1339cdb6ed2c63
+parent 480d9a28df5da64ef7d114972265107f42ac3d0c
+parent 939250a2ccf78a185ab4d295bd6a0de587724226
+author Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> 1797803806 -0700
+committer Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> 1797803806 -0700
+
+Merge shop touch rearming with the private ranking and payment proof (B14816)
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>
