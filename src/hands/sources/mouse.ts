@@ -1161,13 +1161,20 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   // Keep a second drag in the first press's coordinates as we sit back
   // only on a direct hit on the top of a resting pile. The current view
   // must agree or be empty: never reach through a different visible prop.
-  const pressTarget = (world: Readonly<World>, side: HandSide) => {
-    const shape = pointed(world, side);
-    if ((!shape || desktopStack(shape)) && s.stackReturn && !s.leanTo && !s.recline && !s.pressReach && !s.looking &&
+  const pressTarget = (world: Readonly<World>, side: HandSide, comingAway = false) => {
+    const shape = pointed(world, side), h = s[side];
+    // B14322: events run before stackEye passes to stackReturn. On the
+    // first empty tick only, a stationary re-press can take back the exact
+    // stack this line put down, never a new target in either view.
+    const opening = comingAway && !shape && !s.stackReturn && h.lineTick === 1 && h.line[0]?.holds === null &&
+      h.stackAim?.[0] === s.x && h.stackAim[1] === s.y && h.cashMove === s.moved &&
+      !pullPointed(world) && !theirsPointed(world) ? h.line.at(-1)?.putDownEnd : undefined;
+    const eye = s.stackReturn ?? (opening ? h.stackEye : undefined);
+    if ((!shape || desktopStack(shape)) && eye && !s.leanTo && !s.recline && !s.pressReach && !s.looking &&
         s.left.holds === null && s.right.holds === null) {
-      const eye = s.stackReturn;
       const next = pointedFrom(world, side, eye);
-      if (next && (!shape || shape.id === next.id) && onRestingStack(world, next, eye)) return { shape: next, eye };
+      if (next && (!opening || opening === next.id) && (!shape || shape.id === next.id) &&
+          onRestingStack(world, next, eye)) return { shape: next, eye };
     }
     return { shape, eye: headAt };
   };
@@ -6147,7 +6154,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         tap(side, spot);
         return;
       }
-      const { shape: direct, eye } = pressTarget(world, side);
+      const { shape: direct, eye } = pressTarget(world, side, comingAway);
       const pick = direct ?? (leanCamera?.side === side && !pullPointed(world) && !theirsPointed(world)
         ? cameraAfterLean(world, side, leanCamera.id) : null);
       const shape = noteEnd(world, pick) ?? pick;
