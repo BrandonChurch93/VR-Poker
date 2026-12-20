@@ -3,7 +3,7 @@ import { startNight } from "../../src/capture/worldtake";
 import { eyesFovDegrees, gameViews } from "../../src/capture/views";
 import { config } from "../../src/core/config";
 import type { SpokenLine, Vec3 } from "../../src/core/world";
-import { add, dist, sub } from "../../src/hands/math";
+import { add, dist, rot, sub } from "../../src/hands/math";
 import { SLEEVE, shoulderOf } from "../../src/hands/sleeve";
 import { mouseHands, mouseKeys, mouseTakesKey } from "../../src/hands/sources/mouse";
 import { tablePort } from "../../src/hands/table-port";
@@ -34,7 +34,7 @@ function visit() {
     expect(Math.max(Math.abs(x), Math.abs(y))).toBeLessThanOrEqual(1);
     m.push(w.tick, { type: "move", x, y });
   };
-  const key = (code: string, down: boolean, focused = false) => m.push(w.tick, { type: "key", code, down, focused });
+  const key = (code: string, down: boolean, focused = false, shift = false) => m.push(w.tick, { type: "key", code, down, focused, shift });
   const tap = (code: string) => { key(code, true); step(); key(code, false); step(); };
   const button = (down: boolean, ticks: number) => {
     m.push(w.tick, { type: down ? "down" : "up" });
@@ -154,3 +154,73 @@ it("releasing G while pouring does not let go of T or the bottle", () => {
   n.key("tip", false); n.run(90);
   expect(n.holds()).toBe("whiskey_bottle");
 }, 60_000);
+
+// Shift is pressed AFTER E, not Shift+E (sit back). Compare the exact pose
+// of the eyes with the established E + Shift+T cheek reach, including
+// the trip home. No duck, block or answer may move the player's view.
+for (const [man, id] of [["Sal", "H1.04"], ["Vince", "H1.05"], ["Donnie", "H1.06"]] as const)
+it(man + ": one fast fist is held off, never a second hit or a camera move", () => {
+  function play(swing: boolean) {
+    const { w, m, key, tap, step, point, events, seat, serve } = visit();
+    if (man === "Vince") tap("Tab");
+    if (man === "Sal") serve();
+    const side = m.active(), start = w.tick, before = structuredClone(w.game.view);
+    const head = () => tablePort.headEggOf!(w, man)!;
+    const cheek = () => add(head().p, rot(head().q, [0, -0.02, 0]));
+    point(cheek());
+    if (man !== "Sal") key("KeyE", true);
+    const eyes: string[] = [], blocks: number[] = [], ranges: number[] = [], lines: SpokenLine[] = [];
+    let extent = 0;
+    for (let i = 0; i < (swing ? 720 : 200); i++) {
+      if (i === 0) key(swing ? "KeyG" : "KeyT", true, false, true);
+      if (swing && i === 95) key("KeyG", true, false, true);
+      if (i === 110) key("KeyE", false);
+      if (i === 120) key(swing ? "KeyG" : "KeyT", false);
+      step();
+      if (i < 200) eyes.push(JSON.stringify(w.hands.head));
+      const sh = add(shoulderOf(side, config), sub(w.hands.head.p, seat));
+      if (i % 5 === 0 && i < 75) ranges.push(Math.round(1000 * dist(sh, cheek())));
+      if (i < 110) extent = Math.max(extent, dist(sh, w.hands.more[side].real.p), dist(sh, w.hands[side].wrist.p));
+      const block = w.hands.more[side].blockedBy;
+      if (block?.man === man && block.hand === "fist" && block.part === "face") blocks.push(w.tick);
+      // shopGives appends the physical contact (or paid flare) as a
+      // "thing"; the move reader must have made no other move.
+      if (w.hands.presses.length || w.hands.left.holds || w.hands.right.holds || w.hands.moves.some(move => move.do !== "thing") ||
+          w.game.pending?.actor !== "You" || w.game.pending.what !== "ante") throw Error("input changed at " + w.tick);
+      lines.push(...w.talk.started);
+    }
+    const hits = events();
+    console.log(JSON.stringify({ man, swing, start, ranges, blocks, hits, extent, lines: lines.map(l => [l.lineId, l.setOffTick, l.startTick]) }));
+    if (!swing) expect(hits.map(e => e.event)).toEqual(["hands.slap." + man.toLowerCase()]);
+    else {
+      const event = "hands.fist." + man.toLowerCase();
+      expect(hits.map(e => e.event)).toEqual([event]);
+      expect(blocks.length).toBeGreaterThan(0);
+      expect(extent).toBeLessThanOrEqual(arm + 0.000002);
+      expect(w.shop.temper[man]).toBe(2);
+      expect(w.shop.ownWarning?.[man]).toEqual({ event, tick: hits[0].tick });
+      expect(lines.filter(l => l.setOffTick === hits[0].tick && l.speaker === man).map(l => l.lineId)).toEqual([id]);
+      expect(w.sound.events.filter(e => e.tick >= start && /^(hit\.|hair\.ruffle)/.test(e.id))).toEqual([]);
+      expect(w.game.view).toEqual({ ...before, tick: w.game.view!.tick });
+    }
+    return eyes;
+  }
+  const eyes = play(false);
+  expect(play(true)).toEqual(eyes);
+}, 60_000);
+
+it.each(["lean only", "crown", "focused", "release E", "blur", "Tab"])("no fist from %s", mode => {
+  const { key, step, m, point, w, events } = visit();
+  const h = tablePort.headEggOf!(w, "Donnie")!;
+  point(add(h.p, rot(h.q, [0, mode === "crown" ? h.half[1] * 0.75 : -0.02, 0])));
+  key("KeyE", true);
+  if (mode !== "lean only") key("KeyG", true, mode === "focused", true);
+  step(5);
+  if (mode === "Tab") key("Tab", true);
+  if (mode === "blur") m.push(w.tick, { type: "cancel" });
+  if (mode === "release E") key("KeyE", false);
+  step(110);
+  expect(events()).toEqual([]);
+  expect(w.shop.temper.Donnie).toBe(0);
+  expect(w.game.pending).toEqual({ actor: "You", what: "ante" });
+});

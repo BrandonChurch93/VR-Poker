@@ -4005,11 +4005,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   };
   // E + G: use a drawn socket for depth only. The player's ray, not the socket,
   // sets the pinch point. Take one sample; don't follow a man who moves away.
-  const gripReach = (world: Readonly<World>, side: HandSide) => {
+  const gripReach = (world: Readonly<World>, side: HandSide, fist: boolean) => {
     if (!s.leanTo || s.button || s.looking || s.watchUp || s.recline || s.pressReach ||
         s.watchWaits || s.feltTap || world.game.over || world.ui.screen !== "seated") return;
     if ([s.left, s.right].some(x => x.holds !== null || x.mode !== "free" || x.line.length || x.follow) ||
         world.hands.left.holds || world.hands.right.holds) return;
+    if (fist) return bareReach(world, side, true, true);
     const { Sal, Vince, Donnie } = world.men;
     const places = [
       Donnie.own?.chain,
@@ -4054,7 +4055,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   };
   // E + T with empty hands. Aim at actual body solids or the drawn lapel, not the wide throw cone.
   // No named press, hit, target id or hold is sent. The shop hears only the wrist that gets there.
-  const bareReach = (world: Readonly<World>, side: HandSide, quick: boolean) => {
+  const bareReach = (world: Readonly<World>, side: HandSide, quick: boolean, fist = false) => {
     const h = s[side];
     if (!s.leanTo || s.button || s.looking || s.watchUp || s.recline) return;
     if ([s.left, s.right].some(x => x.holds !== null || x.mode !== "free" || x.line.length || x.follow)) return;
@@ -4081,6 +4082,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         const toward = norm(sub(shoulderOf(side, c), head.p));
         const tilt = dot(up, norm([toward[0], 0, toward[2]]));
         target = add(head.p, scale(up, crown ? 0.095 - Math.max(0, tilt) * 0.23 : -0.02));
+        if (fist && dist(near(target), target) > 0.045) return;
         break;
       }
       const body = port.solids(world).find(b => b.name === man + ".body");
@@ -4093,7 +4095,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (!target) return;
     const leanAt: Vec3 = crown ? [target[0], shoulderOf(side, c)[1], target[2]] : target;
     const S = add(shoulderOf(side, c), leanFor(side, leanAt));
-    const delta = sub(target, S);
+    // Same deliberate E lean as the quick open palm. Keep the closed
+    // hand on the actual aim line, not an automatic hit on his cheek.
+    const delta = sub(fist ? near(target) : target, S);
     const way = crown ? norm([delta[0], 0, delta[2]]) : norm(delta);
     const rise = crown ? delta[1] : 0;
     if (Math.abs(rise) >= ARM_FULL_M - 0.002) return;
@@ -4104,15 +4108,16 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (length < 0.2 || span - length > 0.32) return;
     s.leanTo = leanAt;
     const q = qFacing(way, [0, -1, 0]);
-    const pose = (metres: number): HandPose => ({ p: add(add(S, [0, rise, 0]), scale(way, metres)), q, pinch: 0, curl: CURLS.open });
+    const pose = (metres: number): HandPose => ({ p: add(add(S, [0, rise, 0]), scale(way, metres)), q, pinch: 0, curl: fist ? CURLS.fist : CURLS.open });
     const ready = pose(length - 0.19);
     const end = pose(length);
     h.mode = "reach";
+    const bare = fist ? { bare: true, gripReach: true as const } : { bare: true };
     play(h, [
-      { bare: true, to: ready, ticks: ticks(Math.max(0.24, dist(s.lean, sub(S, shoulderOf(side, c))) / LEAN.mPerSecond + 0.04)) },
-      { bare: true, to: end, ticks: ticks(quick ? 0.075 : 0.32) },
-      { bare: true, to: lapel ? { ...end, pinch: 1 } : end, ticks: ticks(quick ? 0.04 : 0.28) },
-      { bare: true, to: ready, ticks: ticks(0.28), then: "free" },
+      { ...bare, to: ready, ticks: ticks(Math.max(0.24, dist(s.lean, sub(S, shoulderOf(side, c))) / LEAN.mPerSecond + 0.04)) },
+      { ...bare, to: end, ticks: ticks(quick ? 0.075 : 0.32) },
+      { ...bare, to: lapel ? { ...end, pinch: 1 } : end, ticks: ticks(quick ? 0.04 : 0.28) },
+      { ...bare, to: fist ? { ...ready, curl: CURLS.open } : ready, ticks: ticks(0.28), then: "free" },
     ]);
   };
   /**
@@ -6158,7 +6163,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       if (!event.down) delete s.gripDown;
       else if (!s.gripDown && mouseTakesKey(world, event.code, !!event.focused)) {
         s.gripDown = true;
-        if (!event.shift) gripReach(world, s.active);
+        gripReach(world, s.active, !!event.shift);
       }
       return;
     }
