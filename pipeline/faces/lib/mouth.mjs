@@ -60,6 +60,9 @@ export function findMouth(head, { columnHalfM = 0.004, lipShare = 0.3 } = {}) {
   let upperTeeth = [];
   let bestDistance = Infinity;
   for (const part of parts.slice(1)) {
+    // A split row has an explicit identity; never substitute a nearby gum or
+    // cheek. Keep the same mid-column, size, motion and distance tests.
+    if (head.upperTeethStart !== undefined && !part.every(i => i >= head.upperTeethStart)) continue;
     if (part.length > 2000) continue; // the inside of the mouth, not a row of teeth
     const column = part.filter(inColumn);
     if (!column.length) continue;
@@ -70,6 +73,8 @@ export function findMouth(head, { columnHalfM = 0.004, lipShare = 0.3 } = {}) {
     const d = Math.hypot(cy - lipY, cz - lipZ);
     if (d < bestDistance && d < 0.03) { bestDistance = d; upperTeeth = column; }
   }
+  if (head.upperTeethStart !== undefined && !upperTeeth.length)
+    throw new Error(`${head.file}: teeth_upper: no eligible upper teeth in the mouth's middle column`);
   return { mid, upper, lower, upperTeeth, counts: { parts: parts.length, skin: skin.length, upperLip: upper.length, lowerLip: lower.length, upperTeeth: upperTeeth.length } };
 }
 

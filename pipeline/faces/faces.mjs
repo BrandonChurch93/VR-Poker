@@ -19,8 +19,12 @@ const readJson = (...p) => JSON.parse(fs.readFileSync(at(...p), "utf8"));
 const sha16 = (data) => crypto.createHash("sha256").update(data).digest("hex").slice(0, 16);
 const writeIfChanged = (file, text) => { fs.mkdirSync(path.dirname(file), { recursive: true }); if (!fs.existsSync(file) || fs.readFileSync(file, "utf8") !== text) fs.writeFileSync(file, text); };
 
-/** Where each man's head is read from for the checks on the mesh. A work file: built by its owner's one command. */
-export const HEADS = { Sal: "out/work/look/ict_facekit/sal-head.film.glb" };
+/** Check the same Tripo film heads the player loads (src/faces/names.ts and head.ts). */
+export const HEADS = {
+  Sal: "public/assets/men/sal-head.film.glb",
+  Vince: "public/assets/men/vince-head.film.glb",
+  Donnie: "public/assets/men/donnie-head.film.glb",
+};
 export const OUT = "public/faces", RECORDS = "pipeline/faces/records";
 
 /** Everything the bake reads, loaded once. `dict` may be handed in (a test's small word list). */
