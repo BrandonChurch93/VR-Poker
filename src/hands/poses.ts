@@ -403,19 +403,19 @@ const PRESS_TURN = {
   seat: pointing(-38, 31, -16),
   seatReady: pointing(0, 25, -20),
 };
-/** The right hand pointing, its index tip `off` metres above a spot of the watch (in the left wrist's frame). `ready`: drawn back to the player's side first. */
-export const pressPose = (c: ShowcaseConfig, leftWrist: Pose, item: WatchItem, off: number, ready = false): HandPose => {
+const pressTarget = (c: ShowcaseConfig, leftWrist: Pose, item: WatchItem, off: number): Vec3 => {
   const spot = watchSpots(c, leftWrist)[item].at;
   // off the spot along the way out of what is pressed: the watch's own face (it rides the sleeve's bone, which bends
   // against the hand), the back of the wrist for the help's two items
   const out: Vec3 = item === "watch" ? watchButton(leftWrist, c).out : [0, 1, 0];
   const lift = 0.01 + off;
-  const target = add(leftWrist.p, rot(leftWrist.q, [spot[0] + out[0] * lift, spot[1] + out[1] * lift, spot[2] + out[2] * lift]));
-  const wristAt = (q: Quat) => sub(target, handPoints("right", { p: [0, 0, 0], q }, 0, CURLS.point).tips[1]);
-  if (!ready) {
-    const q = PRESS_TURN[item];
-    return { p: wristAt(q), q, pinch: 0, curl: CURLS.point };
-  }
+  return add(leftWrist.p, rot(leftWrist.q, [spot[0] + out[0] * lift, spot[1] + out[1] * lift, spot[2] + out[2] * lift]));
+};
+const wristAt = (target: Vec3, q: Quat) => sub(target, handPoints("right", { p: [0, 0, 0], q }, 0, CURLS.point).tips[1]);
+
+/** Controller pose generator. Its shoulder-relative orientation is part of the sampled grip, not just the final fingertip position. */
+export const pressPose = (c: ShowcaseConfig, leftWrist: Pose, item: WatchItem, off: number, ready = false): HandPose => {
+  const target = pressTarget(c, leftWrist, item, off);
   const back = rot(leftWrist.q, [0, 1, 0]);
   const along = rot(leftWrist.q, [0, 0, -1]);
   // The finger comes onto the back of the wrist along the right arm's own way to it (from under the right shoulder)
@@ -426,7 +426,16 @@ export const pressPose = (c: ShowcaseConfig, leftWrist: Pose, item: WatchItem, o
   const fingers = norm(add(scale(norm(sub(target, from)), PRESS.reach), scale(back, -PRESS.into)));
   const hang = cross(along, back);
   const q = qFacing(fingers, hang[1] < 0 ? hang : [-hang[0], -hang[1], -hang[2]]);
-  // Keep this anchor independent of the pointing pose so the approach still starts
-  // below the watch and its reach time is measured from the same place.
-  return { p: add(wristAt(q), PRESS.ready), q: item === "seat" ? PRESS_TURN.seatReady : q, pinch: 0, curl: CURLS.point };
+  const p = wristAt(target, q);
+  return { p: ready ? add(p, PRESS.ready) : p, q, pinch: 0, curl: CURLS.point };
+};
+
+/** Mouse and scripted reaches turn the palm during approach, retaining the same withdrawn anchor. */
+export const authoredPressPose = (c: ShowcaseConfig, leftWrist: Pose, item: WatchItem, off: number, ready = false): HandPose => {
+  if (ready) {
+    const anchor = pressPose(c, leftWrist, item, off, true);
+    return item === "seat" ? { ...anchor, q: PRESS_TURN.seatReady } : anchor;
+  }
+  const q = PRESS_TURN[item];
+  return { p: wristAt(pressTarget(c, leftWrist, item, off), q), q, pinch: 0, curl: CURLS.point };
 };

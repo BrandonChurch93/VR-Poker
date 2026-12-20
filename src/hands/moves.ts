@@ -140,13 +140,17 @@ export const movesSystem = (port: TablePort): System => {
     {
       const layout = port.layout(world);
       const held = cards.filter((c) => c.heldBy !== null);
+      // B7 gives Vince the entire hand. Count only ticks with all five held, even across two grips.
+      const complete = cards.length === 5 && held.length === 5;
+      let turnedToAnyone = false;
       const seenNow: ManName[] = [];
       for (const man of MEN) {
         const sees = held.length > 0 && held.every((c) => {
           const at = port.shape(world, c.id)?.p;
           return at !== undefined && dot(c.faceNormal, norm(sub(layout.menEyes[man], at))) >= T.facesMen;
         });
-        if (!sees) {
+        if (sees) turnedToAnyone = true; // the showdown gesture is independent of B7
+        if (!complete || !sees) {
           r.seenBySince[man] = -1;
           r.seenByGiven[man] = false;
         } else {
@@ -178,7 +182,7 @@ export const movesSystem = (port: TablePort): System => {
       }
       const laid = r.upByHand === true && cards.every((c) => c.onFelt && c.faceUp && c.atRest && c.heldBy === null);
       // every card of his hand is up in his hands (a card lying on its own on his side, taken back from past the line, is not of the fan)
-      const turned = showing && held.length > 0 && cards.every((c) => c.heldBy !== null || !c.inFan) && seenNow.length >= 1;
+      const turned = showing && held.length > 0 && cards.every((c) => c.heldBy !== null || !c.inFan) && turnedToAnyone;
       // The game answers after the reader runs. An early turn of the wrist
       // consumes just that gesture: don't submit it every tick or when the
       // turn changes. A fresh show after withdrawal gets a full commit wait.

@@ -9,7 +9,7 @@ import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat,
 import { bareSpotNear } from "../bare";
 import { carriedAt, gripFor, heldAs } from "../grips";
 import { add, clamp01, cross, dist, dot, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
-import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, pressPose, pullPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
+import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, authoredPressPose, pullPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape } from "../port";
 import { exposedPrint } from "../print-pile";
 import { BOUND, REACH, leanFor, rideShare, shoulderPull } from "../reach";
@@ -329,9 +329,9 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
       }
       case "press": {
         const wrist: Pose = { p: s.left.p, q: s.left.q };
-        const ready = pressPose(c, wrist, step.item, 0.05, true);
-        const over = pressPose(c, wrist, step.item, 0.05);
-        const on = pressPose(c, wrist, step.item, 0);
+        const ready = authoredPressPose(c, wrist, step.item, 0.05, true);
+        const over = authoredPressPose(c, wrist, step.item, 0.05);
+        const on = authoredPressPose(c, wrist, step.item, 0);
         // The wrist has already cleared the fingers. Keep a small settling arc here:
         // a second full bow over the raised watch would bend the wrist sideways.
         // Still draw the same motion samples, at the same times, in both directions.
