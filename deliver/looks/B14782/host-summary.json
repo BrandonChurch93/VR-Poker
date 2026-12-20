@@ -1,0 +1,84 @@
+{
+  "siteHashSHA256": "750f6edb366e20696e039531dc3dae942fe659d89ab404cd7797656dc78f728d",
+  "originalRecordSHA256": "679f5f17bca47b263e53679d68f11a5da481135c01d9385a244c8432026c178a",
+  "command": "node tools/hostcheck.mjs --strict --skip-build --dist out/work/play/site --record ../out/host82.json",
+  "note": "Local only. cleanBuild=false means the strict check used the preceding npm run build:play without rebuilding it. This extract omits local paths, hardware, credit details and file lists.",
+  "firstLoad": {
+    "files": 30,
+    "bytes": 7391819,
+    "ready": true,
+    "why": "",
+    "until": "button",
+    "seconds": 0.589
+  },
+  "untilReady": {
+    "files": 101,
+    "bytes": 70453971,
+    "seconds": 8.798,
+    "ready": true
+  },
+  "commit": "e3d4a7570",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "pass": true,
+  "files": 128,
+  "cleanBuild": false,
+  "dist": "out/work/play/site",
+  "lines": [
+    {
+      "name": "the site has files",
+      "pass": true
+    },
+    {
+      "name": "the whole site",
+      "pass": true
+    },
+    {
+      "name": "the largest file",
+      "pass": true
+    },
+    {
+      "name": "the two limits on one file are the same number",
+      "pass": true
+    },
+    {
+      "name": "no shipped file over the hosted limit",
+      "pass": true
+    },
+    {
+      "name": "the first load",
+      "pass": true
+    },
+    {
+      "name": "index.html asks only for relative paths",
+      "pass": true
+    },
+    {
+      "name": "no outside call and no missing file",
+      "pass": true
+    },
+    {
+      "name": "the headset permission xr-spatial-tracking, where the build is served as its own page",
+      "pass": true
+    },
+    {
+      "name": "embedded pack integrity",
+      "pass": true
+    },
+    {
+      "name": "the sound that ships: the manifest, two sets, the start's decode file in each",
+      "pass": true
+    },
+    {
+      "name": "the music's credit lines are in the build",
+      "pass": true
+    },
+    {
+      "name": "no prohibited placeholder credits",
+      "pass": true
+    },
+    {
+      "name": "the deploy settings leave the headset permission alone",
+      "pass": true
+    }
+  ]
+}
