@@ -785,10 +785,13 @@ export const createStage = (o: StageOptions) => {
   o.canvas.addEventListener("webglcontextlost", (e) => {
     // Without this the browser never gives the context back.
     e.preventDefault();
+    // A short loss can begin and end without a single animation callback.
+    headset?.discardView();
     rendererLabel.reset();
     contextHold.lose();
   });
   o.canvas.addEventListener("webglcontextrestored", () => {
+    headset?.discardView();
     rendererLabel.reset();
     contextHold.restore();
     markIdleDirty();
