@@ -112,6 +112,8 @@ try{
   await page.waitForFunction(()=>window.vrPoker?.ready);await page.evaluate(()=>window.vrPoker.ready);
   const lobby=async()=>({seat:await page.evaluate(()=>window.vrPoker.seated()),sit:await page.locator("#sit").innerText(),
     visible:await page.locator("#sit").isVisible(),enabled:await page.locator("#sit").isEnabled()});
+  r.atReady=await lobby();
+  await page.locator("#sit:enabled").waitFor({state:"visible"});
   r.before=await lobby();assert(!r.before.seat&&r.before.visible&&r.before.enabled);
   await page.evaluate(()=>{
     for(const type of ["keydown","keyup","pointerdown","pointerup"])window.addEventListener(type,e=>
@@ -154,6 +156,7 @@ try{
   phase="leave";await act("down","l",500,"leave");await mark("leaving");await act("up","l",8000,"over");
   await mark("over");assert.equal(s.reason,"left");assert(s.over);
   await page.waitForFunction(()=>!window.vrPoker.seated()&&document.body.dataset.page==="first");
+  await page.locator("#sit:enabled").waitFor({state:"visible"});
   r.after=await lobby();await shot("06-lobby");assert(!r.after.seat&&r.after.visible&&r.after.enabled);
   assert(game("player_left").length===1&&game("money_spent").length===1);
   assert(r.dom.length&&r.dom.every(e=>e[1])&&!r.errors.length);

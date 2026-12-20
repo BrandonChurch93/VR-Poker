@@ -1,0 +1,22 @@
+2e4a0c8cf539cc4177abd76f31b5770db9599a67
+Estimate 420s; cap 840s: node --import tsx ../dproof/tests/dice-visitor-b14872/visit.mjs ../dice/first
+Sun Dec 20 22:42:31 UTC 2026
+Filesystem     1024-blocks    Used Available Capacity Mounted on
+/dev/root         25793428 8672676  16842756      34% /
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(!r.before.seat&&r.before.visible&&r.before.enabled)
+
+    at <anonymous> (/home/user/workspace/dproof/tests/dice-visitor-b14872/visit.mjs:115:26) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '=='
+}
+
+Node.js v20.20.2
