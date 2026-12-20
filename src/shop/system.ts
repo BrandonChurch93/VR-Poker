@@ -41,6 +41,7 @@ import * as tableScene from "../scenes/table";
 import { handsOfPress, HANDS_PRESS, IN_THE_ROOM_FROM_THE_START, SHOP_GAGS, USE_PRESS, useOfPress, type GagStep } from "./gags";
 import { crackersLanded, cutterHeard, grabsHeard, newNoiseMemory, newWorkMemory, noisesHeard, peanutsEatenCount, peanutsInGlassHeard, poursHeard, strikesHeard, throwsHeard, touchesHeard, trackCrackerFlights, worksHeard } from "./hears";
 import { cashSpendOf } from "../scenes/table/cashkept";
+import { FIRE_LOOK, type BallShop } from "./fire";
 import { HAND_CUTS, stopClippersBuzz, stopClippersCut, type ItemUseAction } from "./items";
 import { rocketLiesOnTheFelt, shopRocketOf } from "./rocket";
 import { keepStep, newKeepMemory } from "./vincekeeps";
@@ -1086,7 +1087,14 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
               if (named && !heard.mounted && engine.recovery.room.rocketLaunchedAtTick !== safeTick) {
                 ignition = heldLaunch(world, named);
               }
+              const beforeSounds = engine.sounds.length;
               giveUse(engine, use, source, uid, false, heard.mounted);
+              // No visual snapshot for a refused order or a dodge. A single
+              // accepted ball stays put even if both grips immediately move.
+              const ball = workMemory.handBall;
+              if (ball && use.item === "hairspray" && use.kind === "spray_through_flame" &&
+                  engine.sounds.slice(beforeSounds).some(s => s.id === "fire.ball" && s.source === "thing:" + ball.can))
+                (world.shop as BallShop).handBall = ball;
             }
             if (flick && !before && engine.recovery.room.lighterLit) flameOwner = source ?? undefined;
             // THE SNAP'S OWN CAMERA AT THE FLASH (the lead's B9519): the pose the snap's man was read on, kept for the print's picture.
@@ -1248,6 +1256,9 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
 
       // Mirror world.shop (including temper, vinceDodging, boomboxPlaying, spends) and new sound hooks.
       soundCursor = engine.syncWorld(world, soundCursor);
+      const shop = world.shop as BallShop;
+      if (shop.handBall && (safeTick < shop.handBall.tick ||
+          safeTick - shop.handBall.tick >= FIRE_LOOK.fireSmokeSeconds * engine.config.clock.tickHz)) delete shop.handBall;
       stepMountedImpact(world, safeTick, engine.config.clock.tickHz);
       stepHeldImpact(world, safeTick, engine.config.clock.tickHz, ignition);
       // The visible blast starts and ends on the just-published tick (engine.step advanced it).

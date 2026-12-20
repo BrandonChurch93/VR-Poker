@@ -29,6 +29,7 @@ import { HELD_AT_AXIS, insideASolid } from "../scenes/table/things";
 import { rocketBottle } from "../scenes/table/rocket-bottle";
 import { flightStaysOverTheTop, launchPartAvailable, rocketBusy, ROCKET_FLIGHT } from "./rocket";
 import { manInStream, nozzleOf, SPRAY_EMIT_SECONDS, STREAM, streamRead } from "./stream";
+import { flameCrossing, handBall, type HandBall } from "./fire";
 import { boughtUidOf, heldLitLighterOf, inTheRoom, pointOfThing, SHOP_MODEL_OF_KIND, workingEnd } from "./things";
 
 /** What a thrown thing that hit a man is to the shop: a use of one of the eighteen, or a hand on a man. */
@@ -614,6 +615,8 @@ const stillAt = (world: Readonly<World>, man: ManName, p: Vec3): boolean => {
 
 /** What the shop keeps of the hands between ticks, to hear a finger close anew and a thing come to a man. */
 export interface WorkMemory {
+  /** Candidate for this tick only. The shop publishes it only on accepted use. */
+  handBall?: HandBall;
   /** The thing a hand held with its index finger open: the next closing works it. */
   armed: Record<HandSide, string | null>;
   /** One hit per man per uninterrupted squeeze, even when the stream crosses him again. */
@@ -931,6 +934,7 @@ const motorAtWick = (world: Readonly<World>, flame: Thing, wick: Vec3, mem: Work
  */
 export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | undefined, mem: WorkMemory, c?: ShowcaseConfig, orders?: Map<WorkedUse, string>, streams?: WorkedUse[], loose?: readonly LooseShopItem[]): WorkedUse[] => {
   const out: WorkedUse[] = [];
+  mem.handBall = undefined;
   const wasBlasting = mem.squeezing.left !== null || mem.squeezing.right !== null;
   // A heartbeat is not another use. One keyed voice: prefer the same can until its hand lets go.
   let stream: { id: string; on: ManName | null; hit: Set<ManName> } | undefined;
@@ -1139,22 +1143,33 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
         // stream. A lost hand's last pose is not a flame in a live grip.
         const opposite = other(side);
         const wick = world.hands.more?.[opposite];
-        const through = inFlame && flame.where === "hand" && !flame.data?.broken &&
+        const flowing = mist !== null && mem.mist[side] === mist;
+        if (!worked && !flowing) break;
+        // B14903: the 150 mm centre guard alone admitted a flame wholly behind
+        // the nozzle. Test the same four flame pieces the player sees, not glow.
+        const crossing = inFlame ? flameCrossing({ kind: thing.kind, ...heldPose(side, thing) },
+          workingEnd({ ...flame, ...heldPose(opposite, flame) })!.at, world.tick) : null;
+        const live = inFlame && flame.where === "hand" && !flame.data?.broken &&
           world.hands[opposite].tracked && inputs?.hands?.[opposite]?.tracked !== false &&
           world.hands[opposite].gripBlend >= 1 && isPlace(wick?.thing?.p) &&
+          Array.isArray(wick.thing.q) && wick.thing.q.length === 4 && wick.thing.q.every(Number.isFinite) &&
+          Math.abs(Math.hypot(...wick.thing.q) - 1) <= 1e-5 &&
           !wick.awaitingOpen && !wick.recovering && !wick.recoveryStep;
-        const flowing = mist !== null && mem.mist[side] === mist;
-        if (worked || (through && flowing && !mist.atFlame)) {
-          const on = aimedAt();
+        if (crossing && live && (worked || (flowing && !mist.atFlame))) {
           // Consume this squeeze before any wet contact or loop heartbeat.
           // Only a new opening of this finger can arm the next one.
-          mem.mist[side] = through ? null : {
-            id, afterBurst: world.tick + secondsToTicks(SPRAY_EMIT_SECONDS, c), hit: new Set(on ? [on] : []), atFlame: inFlame,
+          mem.mist[side] = null;
+          mem.handBall = handBall(world, id, crossing, (c ?? config).clock.tickHz);
+          out.push({ item: "hairspray", kind: "spray_through_flame", men: mem.handBall.men });
+        } else if (worked) {
+          const on = aimedAt();
+          mem.mist[side] = {
+            id, afterBurst: world.tick + secondsToTicks(SPRAY_EMIT_SECONDS, c), hit: new Set(on ? [on] : []), atFlame: crossing !== null,
           };
-          out.push(through ? { item: "hairspray", kind: "spray_through_flame", men: on ? [on] : [] } : { item: "hairspray", kind: "spray", men: on ? [on] : [] });
+          out.push({ item: "hairspray", kind: "spray", men: on ? [on] : [] });
         } else if (flowing) {
           // Resuming tracking at the same overlap isn't a new crossing.
-          mist.atFlame = inFlame;
+          mist.atFlame = crossing !== null;
           if (!streams) break;
           // Only the voice is shared. A puff, a second can or a candidate
           // displaced by the returning owner still wets its own first contacts.

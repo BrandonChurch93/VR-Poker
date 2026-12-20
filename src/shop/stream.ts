@@ -67,7 +67,7 @@ export interface StreamRow {
 }
 
 /** How far out of a head's ellipsoid, grown by `margin` on every axis, a place is: under 1 inside (as hears.ts, outOfHead). */
-const outOf = (p: Vec3, q: Quat, half: Vec3, at: Vec3, margin: number): number => {
+export const outOf = (p: Vec3, q: Quat, half: Vec3, at: Vec3, margin: number): number => {
   const [x, y, z, w] = q;
   const v: Vec3 = [at[0] - p[0], at[1] - p[1], at[2] - p[2]];
   const u: Vec3 = [-x, -y, -z];
