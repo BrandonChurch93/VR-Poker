@@ -1,15 +1,46 @@
 // The last step of the temper belongs to the thing that happened, not
 // to a line. H2 can be used up while the hand still has to come back.
 import type { ManState, Quat, Vec3, World } from "../../core/world";
+import { config, type ShowcaseConfig } from "../../core/config";
 import type { ManName } from "../../game/events";
 import { add, norm, qAxis, rot, scale, sub } from "../../hands/math";
 import { KEPT, keptAt } from "../../shop/kept";
+import { returnAt, RETURNS, seatedReturn, type ShopReturn } from "../../shop/returns";
 import { HIP } from "./dip";
 import { handFree, stroke } from "./gesture";
 
 const recovery = 18;
 
-export function stepCounter(world: Readonly<World>, man: ManName, tick: number, k: number) {
+// A single whole pose covers the landing and up to k-1 ticks before it.
+// The previous shop row is one tick behind the hands. Lead a steady retreat
+// over that short interval, stopping at the seat; never extrapolate a jump.
+function aim(world: Readonly<World>, r: ShopReturn, tick: number, k: number, c: ShowcaseConfig): Vec3 {
+  const at = returnAt(world, r.how, c, r.at);
+  const remaining = r.impactTick - tick;
+  const seat = seatedReturn(r.how, c);
+  const dx = at[0] - seat[0], dz = at[2] - seat[2];
+  const speed = RETURNS.retreatMPerSecond / c.clock.tickHz;
+  if (remaining < k) {
+    if (remaining <= 0 || at === r.at) return at;
+    const v = sub(at, r.at);
+    if (Math.hypot(...v) > speed + 1e-6) return at;
+    const projected = add(at, scale(v, remaining));
+    if (dx * v[0] + dz * v[2] < 0 && dx * (projected[0] - seat[0]) + dz * (projected[2] - seat[2]) <= 0) {
+      return [seat[0], projected[1], seat[2]];
+    }
+    return projected;
+  }
+  // While the player leans toward Donnie, allow room to sit back. Otherwise
+  // the wrist has to cover its ordinary stroke PLUS the whole retreat at once.
+  // Close that allowance one body step at a time, not on the last drawing.
+  if (dx <= 0 || dz >= 0) return at;
+  const lean = Math.hypot(dx, dz);
+  const allowance = speed * (remaining - (remaining % k) / 2);
+  const fraction = Math.max(0, 1 - allowance / lean);
+  return [seat[0] + dx * fraction, at[1], seat[2] + dz * fraction];
+}
+
+export function stepCounter(world: Readonly<World>, man: ManName, tick: number, k: number, c: ShowcaseConfig = config) {
   if (man === "Sal") return;
   const s = world.men[man];
   const prior = s.counter;
@@ -19,8 +50,9 @@ export function stepCounter(world: Readonly<World>, man: ManName, tick: number, 
   }
   if (man === "Donnie") {
     const r = world.shop.returns?.at(-1);
-    if (r && r.since <= tick && (!prior || r.since > prior.since)) {
-      s.counter = { ...r, at: [...r.at], side: handFree(s, "L") ? "L" : "R" };
+    if (r && r.since <= tick && tick <= r.impactTick && tick % k === 0 && (!prior || r.since >= prior.since)) {
+      const side = prior?.man === "Donnie" && prior.since === r.since ? prior.side : handFree(s, "L") ? "L" : "R";
+      s.counter = { ...r, at: aim(world, r, tick, k, c), side };
     }
   } else {
     // An order may contain several pieces. Take the first, not a

@@ -21,7 +21,7 @@ import type { VinceKept } from "./vincekeeps";
 import { stringJolt, type JoltRow } from "./jolt";
 import { inTheRoom, workingEnd } from "./things";
 import { USES_LOOK } from "./uses";
-import { RETURN_SOUND, RETURNS, type ShopReturn } from "./returns";
+import { returnAt, RETURN_SOUND, RETURNS, type ShopReturn } from "./returns";
 import { clearMarkHeld, markHeldStep, newMarkHeld, type MarkHeld } from "./markhold";
 import { PRINT_OUT, type PrintOut } from "./printout";
 import type { CigarState, CigarStep } from "./cigar";
@@ -1705,9 +1705,14 @@ export class ShopEngine {
       else if (withPrints.printOut !== undefined) delete withPrints.printOut;
       this.printsOutChanged = false;
     }
+    for (const r of this.returns) {
+      const at = returnAt(world, r.how, this.config, r.at);
+      if (at === r.at) continue;
+      r.at = at;
+      this.returnsChanged = true;
+    }
     if (this.returnsChanged) {
       const withReturns = shop as typeof shop & { returns?: ShopReturn[] };
-      for (const r of this.returns) if (r.at === null) r.at = resolveSoundPlacement(RETURN_SOUND[r.how].source, world, this.config).at;
       if (this.returns.length > 0) withReturns.returns = this.returns.map((r) => ({ man: r.man, how: r.how, at: [r.at![0], r.at![1], r.at![2]], since: r.since, impactTick: r.impactTick }));
       else if (withReturns.returns !== undefined) delete withReturns.returns;
       this.returnsChanged = false;
@@ -2111,15 +2116,8 @@ export const resolveSoundPlacement = (
   const tableFallback: Vec3 = [0, c.seat.tableHeightM, 0];
   const seatYou: Vec3 = clampInRoom(placeOf("seat:You", world, c) ?? tableFallback, tableFallback);
 
-  if (source === "player.cheek") {
-    const h = world.hands.head.p;
-    const raw: Vec3 = isFiniteVec3(h) ? [h[0] + 0.08, h[1] - 0.05, h[2]] : seatYou;
-    return { source: "head", at: clampInRoom(raw, seatYou) };
-  }
-  if (source === "player.shoulder") {
-    const h = world.hands.head.p;
-    const raw: Vec3 = isFiniteVec3(h) ? [h[0] + 0.18, h[1] - 0.22, h[2]] : seatYou;
-    return { source: "head", at: clampInRoom(raw, seatYou) };
+  if (source === RETURN_SOUND.slap.source || source === RETURN_SOUND.pat.source) {
+    return { source: "head", at: returnAt(world, source === RETURN_SOUND.slap.source ? "slap" : "pat", c) };
   }
   if (source === "seat:You") {
     return { source: "seat:You", at: seatYou };

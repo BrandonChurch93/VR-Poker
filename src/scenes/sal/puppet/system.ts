@@ -1825,7 +1825,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
 
     // ---- his idle business, when nothing of the game is his to do ----
     if (s.dip) stepDip(s, T, k);
-    stepCounter(world, me, T, k);
+    stepCounter(world, me, T, k, ctx.config);
     // (A carry that waits in his queue behind his rest, `backLeadTicks`: no business of his begins before it.)
     const carryWaits = me === "Sal" && s.queue.length > 0 && carriesBack(s.queue[0].action, s.queue[0].args);
     // B10512, B10652: the business kept from a pick that could not begin (`businessHeldUntil`). The slice carries
