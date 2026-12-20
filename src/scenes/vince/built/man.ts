@@ -739,14 +739,15 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     // At the first ante a stack thrown at him is still at his hold point.
     // The right arm keeps its reach. Never take his fan to make the catch.
     const cashHeld = !bowl && !o.play && !off && !sips.has(drawn.name) && cashHold(world, tick);
-    const replacing = pickPlay(s, tick, !cashHeld && !bowl && !answered && !o.play && !reached && !off && !sips.has(drawn.name));
-    if (replacing) order.push("pick");
+    const replacing = pickPlay.pose(s, tick, !cashHeld && !bowl && !answered && !o.play && !reached && !off && !sips.has(drawn.name));
+    if (replacing === "pick") order.push("pick");
     else if (cashHeld) order.push("cash");
     else if (!bowl && !o.play && !reached && !off) {
       // Blend the catch from the gesture he is actually finishing. Dropping
       // the pose at the last syllable snapped his wrist back to the rail.
       if (!sips.has(drawn.name) && linePlay(world, tick, !!answered)) order.push("line");
       if (counter(s, tick)) order.push("counter");
+      if (replacing === "lapel") pickPlay.ride();
     }
 
     // 4. Seat-side table props (card fan in left hand, whiskey glass on felt / lifted during sip).

@@ -5,7 +5,7 @@ import { toLocal } from "../../hands/math";
 import { looseBallContact, sweptBall } from "./looseball";
 import { vinceHeldStill } from "../vince/still";
 import { cashPoseAt } from "./cashplay";
-import { gestureFree, gestureStep } from "./gesture";
+import { gestureAt, gestureFree, gestureStep } from "./gesture";
 import { knownNextTick } from "./known";
 import { returningGlass } from "./return-hand";
 
@@ -39,6 +39,19 @@ export function stepPick(world: World, tick: number, k: number, hz: number, impa
   const p = s.replacingPick;
   if (!p) return;
   if (T % k === 0 && T > p.lost + k) {
+    // The jacket guard takes this same hand. Keep only the last whole
+    // reach as its lead-in, through the first step of contact. No change
+    // to either clock: the delivery below is still interrupted.
+    if (!p.seated && (p.since != null || p.lapelFrom)) {
+      const g = gestureAt(s, T, k);
+      if (g?.id !== "C14.07" || s.gesture?.event !== "hands.jacket.vince" ||
+          g.step > g.rise || (p.lapelFrom && p.lapelFrom.since !== s.gesture.since)) {
+        delete p.lapelFrom;
+      } else if (g.step === 0 && p.since != null) {
+        const from = pickStroke(s, T - k, k);
+        if (from && from.share > 0) p.lapelFrom = { since: T, share: from.share };
+      }
+    }
     const free = s.action === "idle" && gestureFree(s, T) && !vinceHeldStill(world, T, hz) &&
       !s.handback && !returningGlass(world, "Vince") &&
       (!s.gesture || s.gesture.done) && !s.replies?.waiting.length && !s.counter && !s.catchMotion &&

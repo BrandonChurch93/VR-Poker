@@ -429,7 +429,11 @@ export interface ManState {
   /** This step's drawn contact points in room metres. No point for an absent prop. */
   own?: { toothpick?: Vec3; chain?: Vec3; jacket?: Vec3 };
   /** Vince: knocked free, first free step to replace it, then in his mouth through the hand's recovery. */
-  replacingPick?: { lost: number; since?: number; seated?: true };
+  replacingPick?: {
+    lost: number; since?: number; seated?: true;
+    /** Outgoing finger reach, only while tucking an interrupted pick at his lapel. */
+    lapelFrom?: { since: number; share: number };
+  };
   /** A direction can wait behind a deal, wager or guard. Only the system starts its body clock.
    * cue identifies the performance, since its first free step. A finished row cannot start twice. */
   gesture?: { id: string; cue: number; until: number; since?: number; done?: boolean; event?: string; thing?: string };

@@ -10,21 +10,27 @@ import { pickStroke } from "./toothpick";
 export function makePickPlay(root: Object3D, head: Head | null, k: number) {
   const own = head?.own, R = arm(root, "R"), finger = root.getObjectByName("index_3_R");
   const grip = new Vector3(0.03892, -0.02325, 0.03455), at = new Vector3();
-  return (s: Readonly<ManState>, tick: number, free: boolean) => {
+  function ride() {
+    if (!own || !finger) return;
+    own.node.position.copy(own.home.worldToLocal(finger.getWorldPosition(at))).sub(grip);
+    own.node.visible = true;
+  }
+  function pose(s: Readonly<ManState>, tick: number, free: boolean) {
     if (!own) return false;
     const p = s.replacingPick;
     own.node.visible = !p || !!p.seated;
     if (!p || !free || !R || !finger) return false;
-    const g = pickStroke(s, tick, k);
-    if (!g || g.share <= 0) return false;
+    const share = p.lapelFrom?.share ?? pickStroke(s, tick, k)?.share;
+    if (!share || share <= 0) return false;
     own.home.localToWorld(at.copy(own.node.position).add(grip));
-    R({ at: [at.x, at.y, at.z], along: [-0.38, 0.9, -0.45], share: g.share, lift: 0.048 });
+    R({ at: [at.x, at.y, at.z], along: [-0.38, 0.9, -0.45], share, lift: 0.048 });
+    // The live guard must still play, starting from this reach. Attach
+    // only after it has solved the finger's final position.
+    if (p.lapelFrom) return "lapel";
     // While travelling up it rides his finger. At the mouth the face's
     // position takes over and the finger alone makes the return trip.
-    if (!p.seated) {
-      own.node.position.copy(own.home.worldToLocal(finger.getWorldPosition(at))).sub(grip);
-      own.node.visible = true;
-    }
-    return true;
-  };
+    if (!p.seated) ride();
+    return "pick";
+  }
+  return { pose, ride };
 }
