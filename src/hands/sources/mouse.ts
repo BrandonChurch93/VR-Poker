@@ -3221,10 +3221,24 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         const across = h.line[up ? 1 : 0]!;
         const from = up ?? h;
         const flat = add(top.p, rot(top.q, PUSH.grip));
-        if (top.p[1] > pose.p[1] && flat[1] - PUSH.belowM >= shape.p[1] + shape.halfHeight + PUSH.overM &&
-            !flatOn([shape], from, top, across.lift ?? 0, FLAT_STEP_M).hit &&
-            !flatOn(standsOn(world, shape.id), from, top, across.lift ?? 0).hit)
+        // Without a separate rise, lowering the endpoint also lowers the
+        // palm on the way past the cylinder. Preserve the old midpoint:
+        // linear height loses half the drop there and the sine is one.
+        const arc = (across.lift ?? 0) + (up ? 0 : (over.p[1] - top.p[1]) / 2);
+        let previous = from.p;
+        let fits = true;
+        for (let i = 1; i <= across.ticks && fits; i++) {
+          const e = easeOf(across.ease, i / across.ticks);
+          const p = tidy3(add(lerp3(from.p, top.p, e), [0, arc * Math.sin(Math.PI * e), 0]));
+          fits = dist(p, shoulder) <= ARM_FULL_M && dist(p, previous) <= wristStep(hz);
+          previous = p;
+        }
+        if (fits && top.p[1] > pose.p[1] && flat[1] - PUSH.belowM >= shape.p[1] + shape.halfHeight + PUSH.overM &&
+            !flatOn([shape], from, top, arc, FLAT_STEP_M).hit &&
+            !flatOn(standsOn(world, shape.id), from, top, arc).hit) {
           across.to = top;
+          across.lift = arc;
+        }
       }
     }
     // The close stays at the original pinch. Unpitch in the existing
