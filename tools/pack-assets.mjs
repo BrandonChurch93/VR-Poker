@@ -307,7 +307,9 @@ export const packDistAssets = ({ distDir, commitSha, compact = false, holdForWor
       if (rel.startsWith("voice/")) {
         // tierFor normalizes both formats to the same relative .ogg name.
         const id = rel.slice("voice/".length, -".ogg".length);
-        if (isOpeningVoiceId(id)) return 1;
+        // Leave is available before the first hand. Keep E9.m02's three
+        // voices with the welcome, not E9.01 (leaving ahead) or any faces.
+        if (isOpeningVoiceId(id) || id === "E9.03" || id === "E9.04" || id === "E9.05") return 1;
         if (isFirstNightId(id)) return 2;
         if (purchaseReplies.has(id)) return 3.5;
         return 4;
