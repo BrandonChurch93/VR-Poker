@@ -11,6 +11,8 @@ import { runNight, type NightResult } from "../../../game/night";
 import { talkForANight } from "../../../talk/adapter";
 import { LINE } from "../../../talk/data";
 import { DONNIE } from "../../donnie/character";
+import { isCard } from "../../table/cards";
+import { setTable } from "../../table/setup";
 import { VINCE } from "../../vince/character";
 import { SAL } from "../character";
 import { makeManSystem, type ManSystemOptions } from "./system";
@@ -38,6 +40,11 @@ export const playMenNight = (options: MenNightOptions): MenNight => {
   const talk = talkForANight({ seed });
   const ctx: Ctx = { config, random: createRandom(seed), clock: clockNumbers(config) };
   const world = emptyWorld(config, seed);
+  // Give the men the engine's starting props before they step, including their own glasses.
+  // Only runNight deals here. Without table physics a second, physical deck would stay
+  // stacked and hasHisCards would make the men wait for cards that can never land.
+  setTable(world.things, ctx.config.game);
+  world.things.list = world.things.list.filter(t => !isCard(t));
   const systems = menSystems({ places: options.places });
   for (const s of systems) s.init(world, ctx);
   world.game.started = true;
