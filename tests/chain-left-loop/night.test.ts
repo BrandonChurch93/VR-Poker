@@ -1,5 +1,8 @@
 // B14808. Native input only. Keep room wrist, built pose and input distinct.
 import { beforeAll, expect, it } from "vitest";
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { gzipSync } from "node:zlib";
 import { eyesFovDegrees, gameViews } from "../../src/capture/views";
 import { startNight } from "../../src/capture/worldtake";
 import { config } from "../../src/core/config";
@@ -27,6 +30,10 @@ const bout=()=>({taken:-1,changed:-1,released:-1,ticks:0,peak:0,closed:-1,after:
 for(const side of ["left","right"] as const) it(side+" lamp, out and back, then ante",()=>{
   const seed=1987, n=startNight({preset:"night.later",mode:"live",seed,byHands:true,autoplay:false});
   const w=n.engine.world, aspect=16/9, {aim,from}=gameViews["room.v1"];
+  // Optional recorder only: save exact live rows and their neighbours so a
+  // 30 fps take window can include an odd 60 Hz contact tick as frame one.
+  const dir=side==="left" ? process.env.CHAIN_SNAPSHOTS : undefined;
+  const frames=[250,419,428,600,867,877,885,891,1100,1415,1521,1785];
   const mouse=mouseHands(config,tablePort,{aspect,fovDegrees:eyesFovDegrees(config,aspect),ahead:sub(aim,from)});
   n.setSource(mouse);
   const seat:Vec3=[...w.hands.head.p], money="stack.You.14", layout=tablePort.layout(w);
@@ -46,6 +53,8 @@ for(const side of ["left","right"] as const) it(side+" lamp, out and back, then 
   const step=(count:number)=>{
     for(let i=0;i<count;i++){
       n.engine.step(1);
+      if(dir && frames.some(t=>w.tick>=t-2&&w.tick<=t+1))
+        writeFileSync(join(dir,w.tick+".json.gz"),gzipSync(JSON.stringify({world:w,standIns:[...n.set.standIns]})),{flag:"wx"});
       const h=w.hands,l=w.room.lamp,handle=lampPlaces(w.room).handle;
       const gaps=clearances(w), felt=underFelt(w,{port:tablePort}), lean=headLean(w);
       bound("hands",gaps.hands,true);bound("head",gaps.head,true);bound("under",Math.max(0,felt));
