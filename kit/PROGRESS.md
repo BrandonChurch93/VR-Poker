@@ -6,6 +6,8 @@ Volume 2 starts with Status 931. [Volume 1: Status 1 through 930](journal/PROGRE
 
 ## Status
 
+Status 981, Dec 19, 2026, 11:10 PM MT. Decision needed: None. Delivered directly with Looks 2896 to 2898 and Preview 01. MEASURED B13886: 14/14 review menu checks, separate blank stats case not covered. B13947 mouse: paid two $10 stacks, pulled one firecracker and hit Donnie once; lit the rest on the table, turn unchanged. B13945: 8/8 throws, cards back free after 39 and 43 ticks. B13948 A: 16/17, both pot cases green but missed Sal's own money by mouse. No phase or public change.
+
 Status 980, Dec 19, 2026, 10:59 PM MT. Decision needed: None. Delivered directly with Looks 2892 to 2895 and Preview 01. MEASURED B13856 private desktop 5e75d32b, seed 3140273266: two cards traded, Sal's eight-high straight beat ace high for 32 stacks, $800 before and after. Help opened at tick 18426, left at 19188. With storage denied: zero writes or page errors, night two when seated again and night one after reload. Swap MOVES 1/1, not a whole-hand certificate. Public T8 unchanged.
 
 Status 979, Dec 19, 2026, 10:48 PM MT. Decision needed: None. Delivered directly with Looks 2888 to 2891 and Preview 01. MEASURED B13894 versus B13902, private desktop: keys used to move 158.073 mm and the view 195.514 mm after switching tabs. At 43087d90e both stay still at all 54 matching observations. Neither wagered while away. One wager after a deliberate new drag and release. Separate timeout observation did not prove release. T8 unchanged.
@@ -131,7 +133,7 @@ Dec 19, 2026, 7:17 PM MT. Gameplay first, working directly with Brandon. Use onl
 - Review stop 3 (Phase 7, holds `BUILD COMPLETE`): not reached
 - Quality check: not reached
 - Wake-up: set. MEASURED Dec 1, 2026, 9:07 PM MT: one repeating automation in this chat, "VR Poker build wake-up", id `7afda3d3-5e1b-4379-bea9-a7c505cb2c74`, every 30 minutes (`work.statusMaxGapMinutes`), first fire 9:36 PM MT. Every status is delivered in the chat. It notifies Brandon's phone or the web only when a status carries a decision, a review stop, a finished phase or a blocker (Decision B1), and never between 9:00 PM and 7:00 AM MT unless Brandon has written in this chat within the last hour (the manager's call, Dec 1, 9:22 PM MT). What was held is notified once with the first status after 7:00 AM MT. Its prompt was edited to say so at 9:24 PM MT (MEASURED: saved).
-- Held notifications (quiet hours): 969 (Dec 19, 9:02 PM MT): all 72 shop cases reached the next deal; free-hand return work and a second visit, mixed ante and reload open. 970 (9:12 PM): browser and Node matched the 23-hand night; 17 grips passed. The separate instant take-back can still bet. 971 (9:22 PM): private desktop visit through Vince's win, Help and leave, $800 conserved. Mixed ante and served wrist candidates under test. 972 (9:32 PM): second seat and fresh reload with no storage writes in a separate check. Mixed cash and top band joined privately; instant take-back still open. 973 (9:43 PM): one table answer per served release. Private redeal check passed; original rapid take-back and four VR wager timings still open. 974 (9:56 PM): both night traces matched, Donnie refunded one stack; private rapid cash pickup, four VR wager timings, a glass crossing and Sal wrist jumps under test. 975 (10:07 PM): a two-stack guest call, cash brushed after release and idle under the ante call; Sal's wrist candidate not cleared. 976 (10:17 PM): Vince won twelve stacks, all $800 accounted for; wrist Help on hand two. XR money and idle checks passed privately. No new decision, spend or release. 977 (10:28 PM): private free returns, Help and mixed wagers 52/52; instant regrip still open, Sal's thumb crosses the felt. 978 (10:38 PM): desktop tie for the car keys carried the same $150 through a redeal, no second ante. Rapid take-back and deck reach still open. 979 (10:48 PM): the keys and view stayed put on switching tabs, then one deliberate bet. Closing release not yet proved. 980 (10:59 PM): private desktop two-card trade, Sal won with a straight. Storage denied, same-tab night two, fresh reload night one. Move check, not whole-hand approval. Recap once after 7 AM.
+- Held notifications (quiet hours): 969 (Dec 19, 9:02 PM MT): all 72 shop cases reached the next deal; free-hand return work and a second visit, mixed ante and reload open. 970 (9:12 PM): browser and Node matched the 23-hand night; 17 grips passed. The separate instant take-back can still bet. 971 (9:22 PM): private desktop visit through Vince's win, Help and leave, $800 conserved. Mixed ante and served wrist candidates under test. 972 (9:32 PM): second seat and fresh reload with no storage writes in a separate check. Mixed cash and top band joined privately; instant take-back still open. 973 (9:43 PM): one table answer per served release. Private redeal check passed; original rapid take-back and four VR wager timings still open. 974 (9:56 PM): both night traces matched, Donnie refunded one stack; private rapid cash pickup, four VR wager timings, a glass crossing and Sal wrist jumps under test. 975 (10:07 PM): a two-stack guest call, cash brushed after release and idle under the ante call; Sal's wrist candidate not cleared. 976 (10:17 PM): Vince won twelve stacks, all $800 accounted for; wrist Help on hand two. XR money and idle checks passed privately. No new decision, spend or release. 977 (10:28 PM): private free returns, Help and mixed wagers 52/52; instant regrip still open, Sal's thumb crosses the felt. 978 (10:38 PM): desktop tie for the car keys carried the same $150 through a redeal, no second ante. Rapid take-back and deck reach still open. 979 (10:48 PM): the keys and view stayed put on switching tabs, then one deliberate bet. Closing release not yet proved. 980 (10:59 PM): private desktop two-card trade, Sal won with a straight. Storage denied, same-tab night two, fresh reload night one. Move check, not whole-hand approval. 981 (11:10 PM): frame meter, free card returns and one firecracker. Both pot checks passed; reaching for Sal's money by mouse still missed. Recap once after 7 AM.
 - Dec 19, 7:00 AM MT. Status 892, morning recap for 845 through 891, delivered directly once. T8 on desktop; private full-night event equality and 39 cash and wager checks; one $20 call into hand two; delayed bets, hand reach and VR re-entry still open. No new audio charges or decision. Prior individual notes retained in f16222b8b. The earlier wake-up had been suppressed and the overlapping wake-up did not start, so one consolidated in-app notice was used. Do not send again.
 - Dec 18, 7:06 AM MT. First morning notice, Status 771, delivered directly without suppression. Recap 721 through 770: signed-out S, play across visits, a free card recovery, paid replacements and loss of hand tracking, stakes and refunds, glass and cash interference, playback after a browser interruption, whole-hand picture packets. Individual notices remain in 32a8d3ff3 and their dated entries. No decision or new approval.
 - Dec 17, 7:06 AM MT. First morning status 653 delivered directly without suppressing the notification. It carried the overnight 598 through 652 roll-up: Build O signed out, controller draws and the keys both ways, restarts, camera, refunds and waits over 90 seconds, cassette, drink, broken glass and its paid replacement, Table Tests 28 to 35. No new approval, no manager.
@@ -164,6 +166,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 ```
 
 ## Latest pictures
+
+- Status 981. Attached VR Poker - Working Looks 2896 Frame meter at the table, 2897 Back to Sit down after leaving, 2898 First seat after reloading. Private desktop 640x360 JPGs, SHA-256 prefixes 3c01cbb58dea, daeb2cc0019b and 41c58a861e15. Attached VR Poker - Preview 01 - One Whole Hand - 1280x720, earlier build, not these checks.
 
 - Status 980. Attached VR Poker - Working Looks 2892 Picking out a discard, 2893 Sal shows an eight-high straight, 2894 Wrist guide before leaving, 2895 Sitting down again without storage. Private B13856 640x360 JPGs, SHA-256 prefixes e9a528a0099a, 7cd51c6389a4, 222fc6a028b7, 844db3e866f7. Attached VR Poker - Preview 01 - One Whole Hand - 1280x720, earlier build, not this visit or a final cut.
 
@@ -277,15 +281,17 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 19, 2026, 11:00 PM MT
+- Tick: Dec 19, 2026, 11:13 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 322 h 31 min (open); phase 4 322 h 31 min (open); phase 5 322 h 31 min (open); phase 6 97 h 46 min (open); phase 7 97 h 46 min (open).
-- Last status: Dec 19, 2026, 10:59 PM MT, 1 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 322 h 44 min (open); phase 4 322 h 44 min (open); phase 5 322 h 44 min (open); phase 6 97 h 59 min (open); phase 7 97 h 59 min (open).
+- Last status: Dec 19, 2026, 11:10 PM MT, 3 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
+
+Dec 19, 11:10 PM MT. 0 to 2 complete. 3 quality paused by Brandon. 4 hands and actors, 5 existing audio, 6 shop and 7 combined play active. 8 pending. Stop 1 released, not approved. Stop 2 delivered. No freeze, score or Stop 3.
 
 Dec 19, 10:59 PM MT. 0 to 2 done, 3 quality paused at Brandon's request. 4 hands and actors, 5 sound and first talking, 6 shop and 7 combined play in progress. 8 pending. Stop 1 released, not approved. Stop 2 delivered. No score or freeze.
 
@@ -388,6 +394,8 @@ Dec 16, 3:33 AM MT, MEASURED at b36a6909d on the gameplay branch. 1,716 built an
 Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 37 Sal, 85 Vince, 72 Donnie, 4 player hands and 101 sound still marked stand-in. The entries include action and audio work and entries that need real proof before their state changes. No line is made built for being silent. Do not use this list as a quality score or as confirmation of a working full night.
 
 ## Sound
+
+- Dec 19, 11:13 PM MT. MEASURED 7c199a91 ledger 8d34d6f9376e64ccf448e17f4a6ff58234d7269398cf2d975af9e770638846fc. Checked 842 running totals: 501 eleven_v4 entries 16,909 and 341 effects 8,498 = 25,407 of 25,000 authorized, 407 over. Paid calls closed; the private setting 26,400 is not authorization. Tape load and 22 F1 voices remain absent. No substitute, lower quality, remake or new spend.
 
 - Dec 19, 10:49 PM MT. MEASURED private 3211f41c0 ledger SHA-256 8d34d6f9376e64ccf448e17f4a6ff58234d7269398cf2d975af9e770638846fc. All 842 running totals agree. 501 eleven_v4 rows 16,909 and 341 effects 8,498 equal 25,407 of 25,000 (407 over, including the existing 4,162 on 117 unkept charges within total). Tape load and 22 F1 voices missing. No new calls, substitutes or lowered standards.
 
@@ -961,6 +969,11 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 - B13921 to B13924. Third cash recovery candidate e36923c8 only after a real pickup of pot cash: marked stacks/rolls outside the line at rest, never keys, active deposits, moving or held things. Its log has 2/2 selected, 6 skipped and 29/29 nearby. Not a repair to the distinct hands.mouse:189 instant pickup. Do not extend Sal's arm. B13922 seated drinks are trials. B13923 loss and B13924 exposure have test packets; take B13929 in place of B13924.
 - B13925 to B13930. MEASURED B13925 test file a220fb0f, 2/2 paired all-in, B13929 logs 5/5 and 129/129, typecheck. Only a fold after seeing strong cards or a raise after weak cards replaces Vince's ordinary move line. The grab in B13926 does not clear the lean. B13927 folds in flight. B13928 found a bad hand could throw; grip loss leaves the wrist 697.653 or 900.681 mm out in B13911-2 (compressed patch 164e3338). Require settled tracking and rewind empty on loss. B13930 found the 0.45 m distance impossible in measured mouse play. Use kit/11-TALK.md section 4 to tune the distance to the visible fan after a real lean; do not change the script, angle or duration.
 - B13931 to B13935. Assign independent lean reader, genuine mouse proof, optional stats display, gap map and interrupted-drink tests. Keep new trials separate from exact-join proof.
+- B13936 to B13943. Private lead/b13903 1042e79ccb96c531d05c25f9c452336b70502d36 tree 812fa786a9ad80e9988db1cfb19fdf3ed339beac: actual lifted pot money, a loose wick, one firecracker, controller squeeze on the card, parsed stats and physical input checks. Keep gaze, drink and follow. B13940-on-5e75.bundle SHA-256 3d2544d03ff2e389e72f093be260a3243b20af63b5751a14b50478b54b9563ae ends here. No proof of later commits in its runs.
+- B13944 to B13947. Private 7c199a91042560974725f9225d811881857a3d0b tree 9aa6faa1aba2ed4b759ced82a67522634d57fd2a. Clear remembered bust on a positive leaving balance after pending-order refund. MEASURED B13944 before 2/3 then 3/3 plus 5 controls: refund B12.22 to E3.04 and true bust/keys loss retain B12.22. Serialized store, not a browser. B13945 returned the five to play at 1802 and 1892. B13946c contact and abort 12/12. No proof of the whole join yet.
+- B13948 to B13954. A 16/17, B 10/10. B13950 2/2, 63/63, then 18/19. MEASURED repeated stake_keys refused at step 21 in paid-bottle-after-check; [1,170,170,60] not [2,140,140,40]. Do not infer overlap without the ray. Scripted default take is not human reach. B13954 STATED Sal's stack 1.2124 m away, at least 57 mm short of a centre grip. No longer arm, automatic grab or extra attempt. Seatpress filter missed setup, no repin.
+- B13955 to B13959. Separate pin and nozzle from grip. MEASURED B13955: $40, no blast on pin, Sal only G4.m14, release, clear miss, one ante. B13957 isolate controller recovery from an intentional Buy, require clearance and descent. B13958 independent siren replay test in 7c199a91, not a fix for the stock failures. B13959 test for boombox on return. Do not edit the script or timing pins.
+- B13960 to B13962. Instrument the paid-bottle ray in isolation (attempt 2), and check for accidental wrist or table actions on tracking return and held input across nights. No change to any original test stimulus.
 
 [Earlier decisions made by the builder: Volume 1](journal/PROGRESS-0001-0930.md#decisions-made-by-the-builder).
 
@@ -1004,6 +1017,8 @@ none
 none
 
 ## Open items
+
+- Dec 19, 11:13 PM MT. Private 7c199a91 still needs combined checks. STATED B13957 either tapping controller returning over Buy spends $20 at t545 without a fresh tap. B13950 paid-bottle-after-check: keys offered instead of cash after draw. Sal's mouse reach, instant take-back, extinguisher grip, departure, interrupted sip and deck, obstructions, old siren/listread timing and longer checks stay open. Public T8 unchanged, XR blocked in frame; real Quest UNKNOWN. No fourth attempts, relaxed reach, repins, extra host, Sal on main, new audio purchase or quality run.
 
 - Dec 19, 11:01 PM MT. Keep original instant take-back red, no fourth attempt. Separate pot recovery, B8 intended lean, interrupted drinks, Sal's contacts, seatpress order, extinguisher, crossing glass, siren and long checks, fresh integrated exact gameplay and visit gates still open. Public T8 denies immersive tracking; physical Quest UNKNOWN. No approval of a new address, payment, Sal on main or quality round. MEASURED ledger 8d34d6f9 on 3211: 501 V4 rows 16,909 + 341 effects 8,498 = 25,407, 407 over 25,000. No new calls. Private config 26,400 is not authority.
 
@@ -1131,6 +1146,8 @@ none
 
 ## Running jobs
 
+- Dec 19, 11:13 PM MT. Lead root 15,444 KiB and shared memory 1,916 KiB free: text and compact proofs only, no lead builds, renders, lazy fetch or cleanup. B13886 modes from 11:00:23 PM (36 min, stop by 11:56:25 PM). B13870 D and 1042 build/visitor, B13900 contact checks, B13949/59 gestures and boombox. B13957 aggregate timed out at 90 s after 11 mouse checks STATED, last split 65/130 s. B13955 first independent nozzle case returned; B13960 only one instrumented bottle run 65/130 s. B13961 and B13962 inspect interrupted input. Two renders per machine, 5 GB minimum, stop each at twice estimate or deadline if earlier.
+
 - Dec 19, 11:01 PM MT. B13856 returned. B13886 review 14/14 STATED; separate blank stats query misses meter. Modes 11:00:23 PM, estimate 2160 s, stop by 11:56:25 PM. B13870 session/headset, B13900 contact controls, B13927 repeated folds, B13931/32 two lean paths (7/14 min calibration, 10/20 checks, 3/6 receipts), B13933 meter (2/4 min setup, 4/8 implementation, tsc 20/40 s and tests 30/60), B13934 gameplay coverage, B13935 interrupts (tests and tsc each 25/50 s) in separate labs. Lead 17,424 KiB free: small text, verified copies and receipts only. No local renders/builds or destructive cleanup. Check 5 GB before any build or render, two renders per machine, stop at twice estimate or deadline.
 
 - Dec 19, 10:50 PM MT. Lead root 18,708 KiB and shared 1,916 KiB free: small edits and receipt reads only, no build, render, cleanup or lazy fetch. Isolated labs: B13856 visitor 20/40 min cutoff 11:03:53 PM then B13870 headset/session; B13886 keyboard 120/240 s, review 540/1080 s, modes 2160/4320 s capped by 11:56:30 PM. B13900 contact checks, B13901/04 serial shaders, B13905 returned, B13906 gaze limits, B13907 story, B13908 drinks, B13909 beer and impacts, B13910 lean (90/180 s, then 150/300 and 20/40). B13911 lead scripting, next isolated pilot 60/120 s. Stop jobs at twice estimate or assignment limit; 5 GB before a build or render, two renders per machine.
@@ -1236,6 +1253,8 @@ none
 [Earlier running jobs: Volume 1](journal/PROGRESS-0001-0930.md#running-jobs).
 
 ## Running agents
+
+- Dec 19, 11:13 PM MT. Eight running helpers plus lead. support_regression_verifier returned B13958, idle. joined_release_checker B13886 by 11:57 PM, then Dec 20 exact_release_engineer B13870 12:19 AM, desktop_release_verifier B13957 12:42, cash_replay_verifier B13949/59, served_release_verifier B13961 and night_capture_tester B13960 12:43, gameplay_regression_engineer B13962 and integration_lab_engineer B13900 12:44. All MT; evidence every 20 min, 120 min per assignment.
 
 - Dec 19, 11:01 PM MT. Nine helpers plus lead. Verified states individually; reassigned idle agents. support_regression_verifier to 11:35 PM, joined_release_checker to 11:57 PM; Dec 20 exact_release_engineer 12:19 AM, desktop_release_verifier B13933 12:42, night_capture_tester B13934, cash_replay_verifier B13935 and served_release_verifier B13932 12:43, gameplay_regression_engineer B13931 and integration_lab_engineer B13900 12:44. All MT. Return within 120 min, evidence every 20 min.
 
@@ -1400,6 +1419,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 19, 11:13 PM MT. Main 3fcaf1ef75093357df7b38446c7e3663596c0db0 fetched, ff-only current. Only Status 981 journal and clock to main. 1042e79c and 7c199a91 stay on private lead/b13903.
+
 - Dec 19, 11:01 PM MT. Main a01b80a12ca30ca3180c5bab8a4c06ce60410c63 fetched and current by ff-only. Status 980 and clock only to main. Keep gameplay based on 3211 private.
 
 - Dec 19, 10:50 PM MT. Fetched main 4344bcb4d2ea24c89db32306018cdd23a0a26d58, ff-only current. Status 979 journal and clock only to main. Keep private play builds apart from T8.
@@ -1505,6 +1526,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 [Earlier push log: Volume 1](journal/PROGRESS-0001-0930.md#push-log).
 
 ## Session log
+
+- Dec 19, 11:13 PM MT. Status 981 delivered once, clock stamp 11:10:36.172 PM. Quiet hours held, recap once after 7 AM. Reread rules, progress, addenda, shared files and phase requirements; checked running agents, jobs and clock. Approved tree same on journal and private: 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Checked the out/ copy against 14 keys, 15/15 sums, 16/16 Git blobs. Continue controller loss, accurate help and integrated build. No manager mail or extra notice.
 
 - Dec 19, 11:01 PM MT. Status 980 delivered directly at 10:59:39.942 PM. Quiet hours held for morning. Read progress, agent rules, shared files, addenda and phase paths; verified clock, agents and active jobs after compaction. Approved tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798 same on main and private, 14 keys present, 15 manifest entries and 16 blobs on out/ copy. No manager contact or extra notification. Continue physical gesture recovery, responses and verified joins.
 
