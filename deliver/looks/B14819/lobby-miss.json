@@ -1,0 +1,26 @@
+{
+  "stamp": {
+    "lobbyStill": true,
+    "made": "Dec 20, 2026, 2:57 PM MT",
+    "commit": "d5fe7e2f6a21610dec5d3b4ebc1711878df8294f",
+    "changes": "",
+    "index": "467cb6ee4b8318a3ed7381902bbb1122dd5fce3b6e0fef283aea0aa2f51bdca6",
+    "embedded": true
+  },
+  "chrome": "Google Chrome for Testing 159.0.8154.6",
+  "mode": "Headless Chrome; trusted desktop inputs. Diagnostic step/state and mouseAt. No move or press API.",
+  "marks": [],
+  "events": [],
+  "input": [],
+  "dom": [],
+  "changes": [],
+  "errors": [
+    "TimeoutError: page.click: Timeout 180000ms exceeded.\nCall log:\n  - waiting for locator('#sit')\n    - locator resolved to <button id=\"sit\" disabled type=\"button\" aria-busy=\"false\" aria-label=\"Sit down at the table and start the night\">Sit down</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    324 × waiting for element to be visible, enabled and stable\n        - element is not visible\n      - retrying click action\n        - waiting 500ms\n"
+  ],
+  "faults": [],
+  "samples": [],
+  "console": [
+    "info: [vr-poker] VR Poker, still being built.\nHand 0, none | pot $0 | you $200 | Sal: start hand\nMouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered."
+  ],
+  "cleanAtEnd": true
+}
