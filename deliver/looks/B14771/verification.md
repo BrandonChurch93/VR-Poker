@@ -24,9 +24,9 @@ node --import tsx "$PROOF/trace.mjs" rough 3 partial
 
 Baseline, 195.24 s: 2 passed, 2 failed. Both tiers failed on Vince with 108 in-group pair-ticks, 130 uncleared stack-pair intervals and three endpoint contacts against roll.Vince.0 on the first tick alone. No held or outside stack intersections. Both Donnie tests passed with Sal's giver registered.
 
-Initial final-code result, rough Vince: zero of all three counts. The separate trace measured 10,380 stack intervals and 7,200 prop intervals from release through the last landing, including already settled members. Uncertified prop intervals fell from six to zero. Sweeps use linear centre travel and interpolated rotations, with recursive separating bounds on flat stack boxes and flat/disc prop proxies. An uncleared interval is not necessarily a collision; this does not model the full meshes or independently simulate a between-tick physics state.
+Final-code result, rough and film Vince: zero of all three counts per tier. The separate trace measured 10,380 stack intervals and 7,200 prop intervals per tier from release through the last landing, including already settled members. Uncertified prop intervals fell from six to zero. Sweeps use linear centre travel and interpolated rotations, with recursive separating bounds on flat stack boxes and flat/disc prop proxies. An uncleared interval is not necessarily a collision; this does not model the full meshes or independently simulate a between-tick physics state.
 
-The 88 reads ended at 61100. In original ID order the pieces landed at 61096, 61100, 61098, 61093, 61098, 61097 on both trees. The largest step was 59.2284 mm including the held portion, first step alone at most 58 mm. Before/after SHA-256 values in rough:
+The 88 reads ended at 61100. In original ID order the pieces landed at 61096, 61100, 61098, 61093, 61098, 61097 on both trees. The largest step was 59.2284 mm including the held portion, first step alone at most 58 mm. Before/after SHA-256 values in both tiers (only the wrist matrix differs between the tiers):
 
 | Trace segment | Original and revised unless specified |
 | --- | --- |
@@ -34,10 +34,43 @@ The 88 reads ended at 61100. In original ID order the pieces landed at 61096, 61
 | Complete game state and all physical stacks and rolls in window | 4aa0f988139b24bf511c5f44a17499397f4199ffc4589623c939f41f433b1963 |
 | Visible IDs after away/man and hidden filtering | e4de1816892e409d9308847d5e503efa62cd8b9cfae56d82bcc9f22f43550447 |
 | Drawing records through release | 735b3cd56f5c847e78343548bbafc1d650feba9b099ca23ee5459bac79cb9afc |
-| Hand_R world matrix | a6bfc6a52c26cfd795f93af940631c6182ad5aa1fd3a23d8ad692f6627cc03c6 |
+| hand_R world matrix, rough | a6bfc6a52c26cfd795f93af940631c6182ad5aa1fd3a23d8ad692f6627cc03c6 |
+| hand_R world matrix, film | 2aae7fbd1f5e795fb2f49205f1626f86e6cafd7a05e5ea6fe652e916161514b0 |
 | Landing positions and rotations | dde6385e2655816b6bd85400a0319c01ba4996f84079c66fe27e9dc0c691e924 |
 | Flight only, original | f89ac1efb9f2e381a60e2baed037cd8e8a0f967eacba27e47b879c220639305b |
 | Flight only, revised | cd90ac937b5dff26f1a02810094050d71dc240bddf303aa9f24ba1722c2014b0 |
+
+## Original-commit reproduction record
+
+Detached ee3ba0e0ab73ce2def8b40f6f450803cae3f4eb9, product unchanged. The extra tests are byte-identical to those committed on 05e1634f7, not a modified version of the historical reserve-payment test. An early setup failed before discovery because a local copy included line numbers. The corrected files matched SHA-256 on disk on both trees: geometry.ts c8ce282f36e307afb9e8ca24e2c15a862bb105369c20847b03aaf42635102c79, payment.test.ts e90042a39fbb765a2f7da3b53b7c49182016ab9c574f5c06a29d0ebebb2dfc74. trace.mjs SHA-256 e5f6f2f0576f3e0c99a4f07aa5b50d8c31c732fbf30c52fca149b4db35c222ad.
+
+Vitest original run, 2:13:44 PM MT, durations in ms, selected output:
+
+```text
+× Vince reserve raise, rough 36841
+✓ Donnie reserve ante, rough 59018
+× Vince reserve raise, film 35401
+✓ Donnie reserve ante, film 57964
+Test Files  1 failed (1)
+Tests  2 failed | 2 passed (4)
+Duration  195.24s
+tests/pot-flight/payment.test.ts:120:53
+```
+
+The failed assertion asked for empty held, prop, inside, outside and swept lists. The first three positive-intersection rows on each tier were stack.You.8 / stack.Donnie.11, stack.You.11 / stack.You.8, and stack.You.11 / stack.Vince.13 on 61081. The three props were stack.Donnie.11, stack.You.8 and stack.You.11 against roll.Vince.0 on that tick. The last uncleared interval was stack.You.8 / stack.Vince.13 ending at 61100. First step maxima in the standalone trace: original 0.05800000000000003 m, revised 0.05799999899999999 m. The largest held-or-released step on each revision was 0.05922837157984339 m. These rows and the digest table above are transcribed summaries, not stored frames.
+
+| Product | Tier | Held | Inside | Outside | Props | Uncleared stack intervals | Uncleared prop intervals |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| ee3ba0e0a | rough | 0 | 108 | 0 | 3 | 130 | 6 |
+| ee3ba0e0a | film | 0 | 108 | 0 | 3 | 130 | 6 |
+| 05e1634f7 | rough | 0 | 0 | 0 | 0 | 0 | 0 |
+| 05e1634f7 | film | 0 | 0 | 0 | 0 | 0 | 0 |
+
+## Product commit and joined checks
+
+On 05e1634f7, npm run typecheck passed. Vitest at 2:17:01 PM MT with the same command and unmodified new files: 4/4 passed in 238.25 s. Vince rough 46,741 ms; Donnie rough 75,817 ms; Vince film 38,589 ms; Donnie film 67,972 ms. Donnie max step was 58.2627 mm rough and 58.2547 mm film on both revisions. No landing tick was rescheduled, and the release tracker read exactly two touch groups for Vince and one for Donnie.
+
+Product Git blobs: onmove.ts 70697175410d6d0af56314d30adb74910a14117d, geometry.ts 5be7618408143fadede7a19ec0314bff362ffb66, payment.test.ts b86f55886cec890d5079654def4fab594f5cbb0a. The detached scratch join was B14769 73cac81a8 plus this code, tree 7ce06b6dc82b8358c0012bbf06f1433835087b2b. B14767 802f114e2 plus this code produces a different tree, 25377e799c875c945910363373b8f444bb4f95b2 (merge-tree calculation only). The three payment blobs match. The differences are in handback.ts, stack-lift.ts, tests/handback-lift/contact.test.ts and tests/lift-path/oblique.test.ts. No private parent was pushed.
 
 ## Separate Donnie observation
 
