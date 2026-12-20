@@ -1531,7 +1531,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         row?.kind === "purchase" &&
         (world.shop as { priceJoins?: boolean } | undefined)?.priceJoins === true &&
         !(world.things.owed ?? []).some((r) => r.kind === "fine" && r.stacks > 0);
-      if (row && row.aim && row.take === null && T > row.usedAct && !priceWaits) {
+      // The order already stands. Let his right hand finish an active cigar
+      // reach and withdrawal before collecting its price. A cigar waiting
+      // on the rail owns no hand; fines and game actions never wait for it.
+      const handOnCigar = row?.kind === "purchase" && s.replacingCigar?.since != null;
+      if (row && row.aim && row.take === null && T > row.usedAct && !priceWaits && !handOnCigar) {
         const fr = frameOf(me, ctx.config);
         const top = row.aim.at;
         if (canTakeMoney(top, fr.seat as Vec3, fr.f as Vec3)) {
