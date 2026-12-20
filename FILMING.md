@@ -282,7 +282,7 @@ What these figures are not:
 
 ## 6. MEASURED and UNKNOWN
 
-MEASURED December 20, 2026, on `015aba992e7f` (tree `fc2a4bed1eda`, `src` `b217c1160284`), seed 1987:
+MEASURED December 20, 2026, on `015aba992e7f` (tree `fc2a4bed1eda`, `src` `b217c1160284`). The replay and frame check use seed 1987. Individual grip checks and guide examples use their own settings.
 
 - **Whole-hand replay:** `npm run determinism -- --preset hand.whole` passed all six checks in 76 seconds. Two fresh page loads produced 6,840 ticks and 104,506,190 characters each, both SHA-256 `40d4d42d893daabc7d76e52cabee130e0546a05e8712ce1bdccbf512f40465bc`. The tool read both takes in full, in chunks. Compare takes from the same revision and settings, not a newer recording against this hash.
 - **Frame check:** At 640x360 on the rough tier, frame 33 had identical PNG bytes on a fresh load, after frame 20, at the end of frames 30 to 33 and on a second consecutive draw. Frames 20 and 33 differed. This checks a sample, not every frame or the film tier.
