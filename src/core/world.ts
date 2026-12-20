@@ -1135,6 +1135,8 @@ export interface ShopSlice {
   salBareFeltAt?: number;
   /** The extinguisher's blast, kept three seconds past its end while the cloud clears, or null. */
   blast: ShopBlast | null;
+  /** Physical horn(s) sharing the room's one blast loop. Absent in older takes and anonymous scripted blasts. */
+  blastSources?: (ShopBlast & { thing: string })[];
   /** The tick of the camera's last flash tonight, or null. */
   flashTick: number | null;
   /** The tick of the last bang tonight (firecrackers, the bottle rocket), or null. */

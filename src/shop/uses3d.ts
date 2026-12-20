@@ -31,7 +31,9 @@ export const buildUsesFx = (parent: THREE.Object3D, pictures: { readonly soft: T
   parent.add(group);
   // Light, glow and smoke can overlap for separate purchases. Keep them in the same draw.
   const extraStrings = Math.max(0, cfg.shop.maxLooseOfAKind - 1);
-  const flat = buildFlatPieces("shop.uses.pieces", USES_MOST_PIECES + extraStrings * 3 * USES_LOOK.stringPops, pictures.soft, pictures.lumpy);
+  const extraHorns = Math.max(0, cfg.shop.maxLooseOfAKind - 2);
+  const flat = buildFlatPieces("shop.uses.pieces", USES_MOST_PIECES + extraStrings * 3 * USES_LOOK.stringPops +
+    extraHorns * (USES_LOOK.blastPuffs + USES_LOOK.cloudSheets), pictures.soft, pictures.lumpy);
   group.add(flat.mesh);
   // THE SHAPE STAYS IN THE DRAW AND IS LEFT OUT BY THE LENS WHEN IT LOOKS AWAY (tests/shop.vr-and-perf.test.ts: the
   // count of the shop's shapes in the draw does not move while things are used, and every shape in the draw has

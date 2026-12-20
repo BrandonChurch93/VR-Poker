@@ -28,6 +28,7 @@
 import { config, type ShowcaseConfig } from "../core/config";
 import type { SoundEvent, Thing, Vec3, World } from "../core/world";
 import { BLAST_CLOUD_CLEAR_SECONDS, hash01 } from "./flare";
+import { printsOutOf } from "./printout";
 import { ROCKET_FLIGHT, rocketPoseAt, shopRocketOf, type ShopRocket } from "./rocket";
 import { SPRAY_BURST_SECONDS, SPRAY_EMIT_SECONDS, STREAM, STREAM_WIDE_M } from "./stream";
 import { axisOfThing, inTheRoom, litLighterOf, pointOfThing, WORKING_END, workingEnd } from "./things";
@@ -104,8 +105,8 @@ export const USES_LOOK = {
   rocketPopPuffWideM: 0.3,
 } as const;
 
-/** One of every use at once. The drawing shape also allows for overlapping strings. */
-export const USES_MOST_PIECES = 5 + USES_LOOK.sprayPuffs + (USES_LOOK.fireLobes + 3) + 3 + 2 * USES_LOOK.stringPops + 4 + USES_LOOK.blastPuffs + USES_LOOK.cloudSheets + (4 + USES_LOOK.rocketTrailPuffs) + 8;
+/** One of every use at once, with both horns squeezed. The shape also allows for overlapping strings and clouds. */
+export const USES_MOST_PIECES = 5 + USES_LOOK.sprayPuffs + (USES_LOOK.fireLobes + 3) + 3 + 2 * USES_LOOK.stringPops + 4 + 2 * (USES_LOOK.blastPuffs + USES_LOOK.cloudSheets) + (4 + USES_LOOK.rocketTrailPuffs) + 8;
 
 /** How far back in the night's sound rows a use is looked for: the longest of what is shown, and a held stream. */
 export const USES_LOOK_BACK_SECONDS = 60;
@@ -134,7 +135,13 @@ export const thingOfUse = (world: Readonly<World>, kind: string, near: Vec3 | nu
   return best;
 };
 
-// A named can never falls back to an unrelated spare. Unnamed, recorded gags keep their original placement.
+// A named use never falls back to an unrelated spare, even if its owner is gone.
+// Unnamed, recorded gags keep their original placement.
+const deviceOf = (world: Readonly<World>, kind: "camera" | "extinguisher", id: string | undefined) =>
+  id === undefined ? thingOfUse(world, kind, null) :
+    world.things?.list?.find(t => inTheRoom(t) && t.id === id && t.kind === kind && t.data?.bought === id &&
+      !t.data.broken && t.where !== "shards" && !world.shop.gone?.includes(id)) ?? null;
+
 const sprayCan = (world: Readonly<World>, row: SoundEvent | null, owner?: string | null): Thing | null => {
   const id = owner ?? (row?.source?.startsWith("thing:") ? row.source.slice(6) : null);
   if (id === null) return thingOfUse(world, "hairspray", row?.at ?? null);
@@ -337,7 +344,8 @@ export const usePieces = (world: Readonly<World>, now: number, put: PutPiece, c:
   if (typeof flashTick === "number" && Number.isFinite(flashTick)) {
     const age = (now - flashTick) / hz;
     if (age >= 0 && age < L.flashSeconds + L.flashAfterSeconds) {
-      const cam = thingOfUse(world, "camera", null);
+      // The paper stays in the slot longer than the afterflash. A blocked shutter makes no new row.
+      const cam = deviceOf(world, "camera", printsOutOf(world).find(row => row.since === flashTick)?.from);
       const end = cam ? workingEnd(cam) : null;
       if (end) {
         const level = age < L.flashSeconds ? 1 : Math.pow(1 - (age - L.flashSeconds) / L.flashAfterSeconds, 2) * 0.35;
@@ -433,15 +441,19 @@ export const usePieces = (world: Readonly<World>, now: number, put: PutPiece, c:
   }
 
   // ---- the extinguisher's blast, and the cloud that hangs until it clears ----
-  const blast = world.shop.blast;
-  if (blast && Number.isFinite(blast.since)) {
-    const ext = thingOfUse(world, "extinguisher", null);
+  const roomBlast = world.shop.blast;
+  const sources = world.shop.blastSources;
+  for (let k = 0; roomBlast && k < (sources?.length ?? 1); k++) {
+    const source = sources?.[k];
+    const blast = source ?? roomBlast;
+    if (!Number.isFinite(blast.since)) continue;
+    const ext = deviceOf(world, "extinguisher", source?.thing);
     const end = ext ? workingEnd(ext) : null;
     if (end) {
       const since = (now - blast.since) / hz;
       const ended = typeof blast.until === "number" && Number.isFinite(blast.until) ? (now - blast.until) / hz : -1;
       const blasting = ended < 0;
-      shown.blast = blasting && since >= 0;
+      shown.blast ||= blasting && since >= 0;
       const life = L.blastPuffSeconds;
       for (let i = 0; i < L.blastPuffs; i++) {
         const offset = (i / L.blastPuffs) * life;
@@ -456,7 +468,7 @@ export const usePieces = (world: Readonly<World>, now: number, put: PutPiece, c:
         const out = (hash01(i + 61, round) - 0.5) * 0.35 * far;
         const up = (hash01(i + 67, round) - 0.5) * 0.3 * far;
         put(
-          `shop.extinguisher.blast.${i}`,
+          `shop.extinguisher.blast.${k * L.blastPuffs + i}`,
           end.at[0] + end.toward[0] * far + end.toward[2] * out,
           end.at[1] + end.toward[1] * far + up,
           end.at[2] + end.toward[2] * far - end.toward[0] * out,
@@ -473,13 +485,13 @@ export const usePieces = (world: Readonly<World>, now: number, put: PutPiece, c:
       const gathered = clamp01(Math.min(since, blasting ? since : since - ended) / 1.2);
       const clear = blasting ? 1 : clamp01(1 - ended / BLAST_CLOUD_CLEAR_SECONDS);
       const level = gathered * clear * clear;
-      shown.cloud = level;
+      shown.cloud = Math.max(shown.cloud, level);
       if (level > 0) {
         for (let i = 0; i < L.cloudSheets; i++) {
           const far = L.cloudReachM * (0.45 + 0.75 * (i / (L.cloudSheets - 1)));
           const drift = blasting ? 0 : ended * 0.05;
           put(
-            `shop.extinguisher.cloud.${i}`,
+            `shop.extinguisher.cloud.${k * L.cloudSheets + i}`,
             end.at[0] + end.toward[0] * far + (hash01(i, 83) - 0.5) * 0.3,
             end.at[1] + end.toward[1] * far + (hash01(i, 89) - 0.5) * 0.2 + drift,
             end.at[2] + end.toward[2] * far + (hash01(i, 97) - 0.5) * 0.3,

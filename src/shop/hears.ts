@@ -804,7 +804,10 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     const settled = Number(world.hands?.[side]?.gripBlend) >= 1;
     const spraying = mem.squeezing[side];
     const grip = world.hands.more?.[side];
-    const lost = ((thing?.kind === "extinguisher" || thing?.kind === "hairspray") && (!world.hands[side].tracked ||
+    const device = thing?.kind === "extinguisher" || thing?.kind === "camera";
+    const lost = (device && (thing.where !== "hand" || thing.heldBy !== side || boughtUidOf(thing) !== thing.id ||
+      thing.data?.broken || inputs?.hands?.[side]?.tracked === false)) ||
+      ((device || thing?.kind === "hairspray") && (!world.hands[side].tracked ||
       grip?.awaitingOpen || !Number.isFinite(inputs?.hands?.[side]?.pinch))) ||
       (thing?.kind === "hairspray" && (inputs?.hands?.[side]?.tracked === false || thing.heldBy !== side || thing.where !== "hand" ||
         boughtUidOf(thing) !== thing.id || thing.data?.broken ||

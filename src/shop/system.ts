@@ -46,6 +46,7 @@ import { keepStep, newKeepMemory } from "./vincekeeps";
 import { crackerJolt, placeOfThing, rocketJolt } from "./jolt";
 import { stepMountedImpact } from "./impacts/flight";
 import { stepPropFrost } from "./propfrost";
+import { stepBlastSources } from "./blast";
 import { cigarStep, newCigarMemory } from "./cigar";
 import { askCatch, CATCH, newStickMemory, STICK, sticksStep } from "./stuck";
 import { coinsStep, newCoinMemory, writeCoins } from "./coins";
@@ -387,6 +388,8 @@ const giveUse = (engine: ShopEngine, action: ItemUseAction, named: string | null
   // A cap struck by hand is never an anonymous strike on the newest spare.
   if ((action.item === "flare" || action.item === "firecrackers") && exact !== null && !loose) return;
   if ((action.item === "firecrackers" || action.item === "hairspray") && !scripted && (exact === null || !loose || loose.broken)) return;
+  if (!scripted && (action.item === "camera" || (action.item === "extinguisher" && action.kind !== "release")) &&
+      (!exact || !loose || loose.broken)) return;
   if (mounted && (!loose || loose.uid !== named || order !== named || !engine.recovery.room.lighterLit)) return;
   engine.useItem(action, loose ? { uid: loose.uid, kind: loose.itemId, ...(scripted ? { scripted: true } : {}) } : null, named, mounted);
 };
@@ -794,6 +797,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
     init(world: World, ctx: Ctx): void {
       delete world.shop.mountedImpact;
       delete world.shop.propFrost;
+      delete world.shop.blastSources;
       delete world.shop.salBareFeltAt;
       delete world.shop.ownWarning;
       answers.clear();
@@ -854,6 +858,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           answers.clear();
           delete world.shop.salBareFeltAt;
           delete world.shop.propFrost;
+          delete world.shop.blastSources;
+          workMemory.squeezing.left = workMemory.squeezing.right = null;
           delete world.shop.sprayStream;
           workMemory.mist.left = workMemory.mist.right = null;
           workMemory.armed.left = workMemory.armed.right = null;
@@ -978,7 +984,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           const named = heard.item === "bottle_rocket" && heard.kind === "launch" && typeof heard.thing === "string" ? heard.thing : null;
           const use: ItemUseAction = named === null ? heard : { item: "bottle_rocket", kind: "launch" };
           note("work", use);
-          if (usableNow(engine, use.item)) {
+          if (usableNow(engine, use.item) || (use.item === "extinguisher" && use.kind === "release")) {
             const flick = use.item === "lighter" && use.kind === "flick";
             const before = engine.recovery.room.lighterLit;
             const source = flick ? workMemory.litHeld : named;
@@ -1132,6 +1138,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       soundCursor = engine.syncWorld(world, soundCursor);
       stepMountedImpact(world, safeTick, engine.config.clock.tickHz);
       // The visible blast starts and ends on the just-published tick (engine.step advanced it).
+      stepBlastSources(world, engine.tick, workMemory.squeezing, engine.config);
       stepPropFrost(world, engine.tick, workMemory.squeezing, engine.config);
       // Snapshot only when the table needs to recount. Never expose the shop's mutable map to the world.
       if (world.shop.retireQuarters?.length && pendingPickups) world.shop.reservedQuarters = [...pendingPickups.keys()];
