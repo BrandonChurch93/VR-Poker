@@ -1,0 +1,55 @@
+
+ RUN  v4.1.12 /home/user/workspace/empty
+
+stdout | tests/mouse-crowding/night.test.ts > left: take and lay, cut, return to chips
+{"side":"left","tick":2065,"step":0.03666651534493018,"apart":0.19997714039084566,"metricsM":{"1":"sit:/","345":"take:cigar_cutter:/cigar_cutter","619":"release:cigar_cutter:/","831":"box:/made.1","1019":"release:cigar:/","1243":"take:cigar:made.1/","1510":"release:cigar:/","1804":"take:cigar_cutter:cigar_cutter/","hands":0.015034,"hands@":"take:cigar_cutter:1666","head":0.167096,"head@":"take:cigar:1219","felt":0,"felt@":"take:cigar_cutter:1819","arm":-0.057110999999999995,"arm@":"release:cigar_cutter:619","left:stack.You.9":-0.003756,"left:stack.You.9@":"sit:1","left:stack.You.11":-0.0095,"left:stack.You.11@":"sit:1","left:stack.You.13":-0.009244,"left:stack.You.13@":"sit:1","left:roll.You.0":-0.0095,"left:roll.You.0@":"sit:1","right:glass.You":-0.0115,"right:glass.You@":"sit:1","right:roll.You.0":-0.0095,"right:roll.You.0@":"release:cigar_cutter:621","right:cigar_box":-0.0095,"right:cigar_box@":"box:743","shift:made.1":-0.003493,"shift:made.1@":"release:cigar:1103","left:glass.You":-0.0095,"left:glass.You@":"take:cigar:1232"}}
+
+stdout | tests/mouse-crowding/night.test.ts > right: take and lay, cut, return to chips
+{"side":"right","tick":2876,"step":0.03666651534493018,"apart":0.1994086180188309,"metricsM":{"1":"sit:/","345":"take:cigar_cutter:/cigar_cutter","619":"release:cigar_cutter:/","831":"box:/made.1","1019":"release:cigar:/","1221":"take:cigar:/made.1","1488":"release:cigar:/","1782":"take:cigar_cutter:/cigar_cutter","2253":"release:cigar_cutter:/","2538":"poker:stack.You.14/","2800":"release:stack:/","hands":0.023467,"hands@":"poker:2444","head":0.174911,"head@":"poker:2520","felt":0,"felt@":"release:cigar_cutter:2235","arm":-0.057110999999999995,"arm@":"release:cigar_cutter:619","left:stack.You.9":-0.003756,"left:stack.You.9@":"sit:1","left:stack.You.11":-0.0095,"left:stack.You.11@":"sit:1","left:stack.You.13":-0.009244,"left:stack.You.13@":"sit:1","left:roll.You.0":-0.0095,"left:roll.You.0@":"sit:1","right:glass.You":-0.0115,"right:glass.You@":"sit:1","right:roll.You.0":-0.0095,"right:roll.You.0@":"release:cigar_cutter:621","right:cigar_box":-0.0095,"right:cigar_box@":"box:743","shift:made.1":-0.003493,"shift:made.1@":"release:cigar:1081","right:made.1":-0.00322,"right:made.1@":"release:cigar_cutter:2253","left:stack.You.14":-0.000285,"left:stack.You.14@":"poker:2537"}}
+
+ ❯ |unit| tests/mouse-crowding/night.test.ts (2 tests | 2 failed) 23059ms
+   × left: take and lay, cut, return to chips 10943ms
+   × right: take and lay, cut, return to chips 12114ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/mouse-crowding/night.test.ts > left: take and lay, cut, return to chips
+AssertionError: expected 0.240893291132588 to be less than or equal to 0.05
+ ❯ tests/mouse-crowding/night.test.ts:230:64
+    228|     expect(n.cigarNow()?.cut).toBe(false);
+    229|     n.mark("meet", cutter.id); n.see(cigar.p); expect(n.point(cigar.p,…
+    230|     expect(dist(n.inHand(side), cigarEndsOf(w, cigar)!.mouth)).toBeLes…
+       |                                                                ^
+    231|     expect(n.cigarNow()?.cut).toBe(false);
+    232|     n.tap("tip", 60); expect(n.cigarNow()?.cut).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/mouse-crowding/night.test.ts > right: take and lay, cut, return to chips
+AssertionError: expected [ 'shift:made.1', 'shift:made.1@' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "shift:made.1",
++   "shift:made.1@",
++ ]
+
+ ❯ tests/mouse-crowding/night.test.ts:239:76
+    237|     lay(stack, -.06, .21);
+    238|     expect(n.read.stepMost).toBeLessThan(STEP_M);
+    239|     expect(Object.keys(n.log).filter(k => /^(wrong|lost|shift):/.test(…
+       |                                                                            ^
+    240|     for (const k of ["hands", "head", "arm", "felt"]) expect(n.log[k],…
+    241|   } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  21:41:15
+   Duration  29.75s (transform 5.36s, setup 0ms, import 6.45s, tests 23.06s, environment 0ms)
+

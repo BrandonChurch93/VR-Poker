@@ -1,0 +1,75 @@
+
+ RUN  v4.1.12 /home/user/workspace/empty
+
+stdout | tests/mouse-crowding/night.test.ts > left: take and lay, cut, return to chips
+{"side":"left","tick":2898,"step":0.03666651534493018,"apart":0.19997714039084566,"metricsM":{"1":"sit:/","345":"take:cigar_cutter:/cigar_cutter","619":"release:cigar_cutter:/","831":"box:/made.1","1019":"release:cigar:/","1243":"take:cigar:made.1/","1510":"release:cigar:/","1804":"take:cigar_cutter:cigar_cutter/","2275":"release:cigar_cutter:/","2560":"poker:stack.You.14/","2822":"release:stack:/","hands":0.014565,"hands@":"poker:2352","head":0.167096,"head@":"take:cigar:1219","felt":0,"felt@":"release:cigar_cutter:2274","arm":-0.06221,"arm@":"release:cigar_cutter:2280","sit:left":0.033592,"sit:left@":"sit:1","left:stack.You.9":-0.003756,"left:stack.You.9@":"sit:1","left:stack.You.11":-0.0095,"left:stack.You.11@":"sit:1","left:stack.You.13":-0.009244,"left:stack.You.13@":"sit:1","left:roll.You.0":-0.0095,"left:roll.You.0@":"sit:1","sit:right":0.006555,"sit:right@":"sit:120","right:glass.You":-0.0115,"right:glass.You@":"sit:1","take:cigar_cutter:left":0.015401999999999999,"take:cigar_cutter:left@":"take:cigar_cutter:1684","take:cigar_cutter:right":0.000616,"take:cigar_cutter:right@":"take:cigar_cutter:225","carry:cigar_cutter:left":-0.022576,"carry:cigar_cutter:left@":"carry:cigar_cutter:2139","carry:cigar_cutter:right":0.065469,"carry:cigar_cutter:right@":"carry:cigar_cutter:587","release:cigar_cutter:left":-0.06221,"release:cigar_cutter:left@":"release:cigar_cutter:2280","release:cigar_cutter:right":-0.057110999999999995,"release:cigar_cutter:right@":"release:cigar_cutter:619","right:roll.You.0":-0.0095,"right:roll.You.0@":"release:cigar_cutter:621","drop621":"[\"cigar_cutter\",[-0.1287144,0.743,0.3376974],[0,1.2,0.9],[-0.1842055,0.8249998,0.5893321],[-0.0674163,0.7989258,0.3988043]]","box:left":0.11929000000000001,"box:left@":"box:689","box:right":0.007285,"box:right@":"box:745","right:cigar_box":-0.0095,"right:cigar_box@":"box:743","carry:cigar:left":0.066164,"carry:cigar:left@":"carry:cigar:1384","carry:cigar:right":0.018175,"carry:cigar:right@":"carry:cigar:872","release:cigar:left":-0.050371,"release:cigar:left@":"release:cigar:1510","release:cigar:right":-0.0033239999999999997,"release:cigar:right@":"release:cigar:1019","drop1021":"[\"made.1\",[0.1658876,0.7499999999999999,0.308139],[0,1.2,0.9],[-0.1400002,0.8249998,0.5200002],[0.1917598,0.7977607,0.3914865]]","first:made.1":"[1022,[0.1658876,0.7499999999999999,0.308139],[0.16923476796875,0.749,0.308139]]","shift:made.1":-0.003493,"shift:made.1@":"release:cigar:1103","take:cigar:left":0.074725,"take:cigar:left@":"take:cigar:1197","take:cigar:right":0.13670400000000002,"take:cigar:right@":"take:cigar:1104","left:glass.You":-0.0095,"left:glass.You@":"take:cigar:1232","drop1512":"[\"made.1\",[0.2025381,0.749,0.3966083],[0,1.2,0.9],[0.1332145,0.7977607,0.4496216],[0.1554086,0.825032,0.6731704]]","away:left":0.167858,"away:left@":"away:1965","away:right":0.269747,"away:right@":"away:1965","meet:left":0.045633,"meet:left@":"meet:2032","meet:right":0.269747,"meet:right@":"meet:1996","meet":"[[0.2049429,0.9472445,0.3234827],[0.2182086478761742,0.749,0.4596910546105949],[0.0155852,1.1350667,0.7770634],[0.1356005,1.0011703,0.3752817],[0.1400061,0.8633959,0.5201954]]","drop2277":"[\"cigar_cutter\",[0.1352855,0.743,0.3351388],[0,1.2,0.9],[0.0735812,0.7989258,0.3958354],[0.1792866,0.8250339,0.5895468]]","poker:left":0.000022,"poker:left@":"poker:2463","poker:right":0.13672700000000002,"poker:right@":"poker:2463","left:stack.You.14":-0.000285,"left:stack.You.14@":"poker:2559","carry:stack:left":0.000001,"carry:stack:left@":"carry:stack:2756","carry:stack:right":0.13672700000000002,"carry:stack:right@":"carry:stack:2751","release:stack:left":0.000001,"release:stack:left@":"release:stack:2871","release:stack:right":0.13672700000000002,"release:stack:right@":"release:stack:2898","drop2829":"[\"stack.You.14\",[0.1752169794400326,0.743,0.24756420471768878],[0.0043659,1.1852329,0.8960713],[-0.0585087,0.8481939,0.3912977],[0.1400002,0.8634771,0.5200002]]"}}
+
+stdout | tests/mouse-crowding/night.test.ts > right: take and lay, cut, return to chips
+{"side":"right","tick":2876,"step":0.03666651534493018,"apart":0.1994086180188309,"metricsM":{"1":"sit:/","345":"take:cigar_cutter:/cigar_cutter","619":"release:cigar_cutter:/","831":"box:/made.1","1019":"release:cigar:/","1221":"take:cigar:/made.1","1488":"release:cigar:/","1782":"take:cigar_cutter:/cigar_cutter","2253":"release:cigar_cutter:/","2538":"poker:stack.You.14/","2800":"release:stack:/","hands":0.023467,"hands@":"poker:2444","head":0.174911,"head@":"poker:2520","felt":0,"felt@":"release:cigar_cutter:2235","arm":-0.057110999999999995,"arm@":"release:cigar_cutter:619","sit:left":0.033592,"sit:left@":"sit:1","left:stack.You.9":-0.003756,"left:stack.You.9@":"sit:1","left:stack.You.11":-0.0095,"left:stack.You.11@":"sit:1","left:stack.You.13":-0.009244,"left:stack.You.13@":"sit:1","left:roll.You.0":-0.0095,"left:roll.You.0@":"sit:1","sit:right":0.006555,"sit:right@":"sit:120","right:glass.You":-0.0115,"right:glass.You@":"sit:1","take:cigar_cutter:left":0.11929000000000001,"take:cigar_cutter:left@":"take:cigar_cutter:121","take:cigar_cutter:right":0.000616,"take:cigar_cutter:right@":"take:cigar_cutter:225","carry:cigar_cutter:left":0.11929000000000001,"carry:cigar_cutter:left@":"carry:cigar_cutter:472","carry:cigar_cutter:right":0.065469,"carry:cigar_cutter:right@":"carry:cigar_cutter:587","release:cigar_cutter:left":0.11929000000000001,"release:cigar_cutter:left@":"release:cigar_cutter:2226","release:cigar_cutter:right":-0.057110999999999995,"release:cigar_cutter:right@":"release:cigar_cutter:619","right:roll.You.0":-0.0095,"right:roll.You.0@":"release:cigar_cutter:621","drop621":"[\"cigar_cutter\",[-0.1287144,0.743,0.3376974],[0,1.2,0.9],[-0.1842055,0.8249998,0.5893321],[-0.0674163,0.7989258,0.3988043]]","box:left":0.11929000000000001,"box:left@":"box:689","box:right":0.007285,"box:right@":"box:745","right:cigar_box":-0.0095,"right:cigar_box@":"box:743","carry:cigar:left":0.11929000000000001,"carry:cigar:left@":"carry:cigar:872","carry:cigar:right":0.018175,"carry:cigar:right@":"carry:cigar:872","release:cigar:left":0.11929000000000001,"release:cigar:left@":"release:cigar:992","release:cigar:right":-0.0033239999999999997,"release:cigar:right@":"release:cigar:1019","drop1021":"[\"made.1\",[0.1658876,0.7499999999999999,0.308139],[0,1.2,0.9],[-0.1400002,0.8249998,0.5200002],[0.1917598,0.7977607,0.3914865]]","first:made.1":"[1022,[0.1658876,0.7499999999999999,0.308139],[0.16923476796875,0.749,0.308139]]","shift:made.1":-0.003493,"shift:made.1@":"release:cigar:1081","take:cigar:left":0.11929000000000001,"take:cigar:left@":"take:cigar:1082","take:cigar:right":0.01819,"take:cigar:right@":"take:cigar:1115","drop1490":"[\"made.1\",[0.2480994,0.749,0.4199418],[0,1.2,0.9],[-0.1400002,0.8249998,0.5200002],[0.2605841,0.7977607,0.5063149]]","away:left":0.317027,"away:left@":"away:1902","away:right":0.165358,"away:right@":"away:1943","meet:left":0.267865,"meet:left@":"meet:2105","meet:right":0.166327,"meet:right@":"meet:1944","meet":"[[0.1659896,0.7513543,0.4567929],[0.1887980470831267,0.749,0.4465566368814923],[-0.0991183,1.1104447,0.7304471],[-0.1400002,0.8249998,0.5200002],[0.194408,0.8052801,0.538548]]","right:made.1":-0.00322,"right:made.1@":"release:cigar_cutter:2253","drop2255":"[\"cigar_cutter\",[0.2255904,0.743,0.3967091],[0,1.2,0.9],[-0.1400002,0.8249998,0.5200002],[0.2433919,0.7989258,0.4814122]]","poker:left":0.11929000000000001,"poker:left@":"poker:2316","poker:right":0.000029999999999999997,"poker:right@":"poker:2502","left:stack.You.14":-0.000285,"left:stack.You.14@":"poker:2537","carry:stack:left":0.000001,"carry:stack:left@":"carry:stack:2731","carry:stack:right":0.136726,"carry:stack:right@":"carry:stack:2682","release:stack:left":0.000001,"release:stack:left@":"release:stack:2849","release:stack:right":0.136726,"release:stack:right@":"release:stack:2809","drop2806":"[\"stack.You.14\",[0.17543154595784505,0.743,0.2472963415114354],[0.007571,1.1743923,0.8931873],[-0.052148,0.8478039,0.3955967],[0.1399998,0.863477,0.5199998]]"}}
+
+ ❯ |unit| tests/mouse-crowding/night.test.ts (2 tests | 2 failed) 25086ms
+   × left: take and lay, cut, return to chips 12679ms
+   × right: take and lay, cut, return to chips 12405ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/mouse-crowding/night.test.ts > left: take and lay, cut, return to chips
+AssertionError: expected 0.240893291132588 to be less than or equal to 0.05
+ ❯ tests/mouse-crowding/night.test.ts:238:69
+    236|     n.mark("meet", cutter.id); n.see(cigar.p); expect(n.point(cigar.p,…
+    237|     n.log.meet = JSON.stringify([n.inHand(side), cigarEndsOf(w, cigar)…
+    238|     expect.soft(dist(n.inHand(side), cigarEndsOf(w, cigar)!.mouth)).to…
+       |                                                                     ^
+    239|     expect(n.cigarNow()?.cut).toBe(false);
+    240|     n.tap("tip", 60); expect.soft(n.cigarNow()?.cut).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |unit| tests/mouse-crowding/night.test.ts > left: take and lay, cut, return to chips
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/mouse-crowding/night.test.ts:240:54
+    238|     expect.soft(dist(n.inHand(side), cigarEndsOf(w, cigar)!.mouth)).to…
+    239|     expect(n.cigarNow()?.cut).toBe(false);
+    240|     n.tap("tip", 60); expect.soft(n.cigarNow()?.cut).toBe(true);
+       |                                                      ^
+    241|     lay(cutter, .12, .39);
+    242|     n.mark("poker", "stack.You.14");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |unit| tests/mouse-crowding/night.test.ts > left: take and lay, cut, return to chips
+ FAIL  |unit| tests/mouse-crowding/night.test.ts > right: take and lay, cut, return to chips
+AssertionError: expected [ 'shift:made.1', 'shift:made.1@' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "shift:made.1",
++   "shift:made.1@",
++ ]
+
+ ❯ tests/mouse-crowding/night.test.ts:247:76
+    245|     lay(stack, -.06, .21);
+    246|     expect(n.read.stepMost).toBeLessThan(STEP_M);
+    247|     expect(Object.keys(n.log).filter(k => /^(wrong|lost|shift):/.test(…
+       |                                                                            ^
+    248|     for (const k of ["hands", "head", "arm", "felt"]) expect(n.log[k],…
+    249|   } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  21:42:05
+   Duration  29.19s (transform 3.14s, setup 0ms, import 3.93s, tests 25.09s, environment 0ms)
+

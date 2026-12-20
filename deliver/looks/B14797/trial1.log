@@ -1,0 +1,80 @@
+
+ RUN  v4.1.12 /home/user/workspace/empty
+
+stdout | tests/hands.mouse-cigar.test.ts > the cigar by the mouse alone: out of the box, cut, lit and drawn > a press on the box takes one out; the cutter and T cut it; the lit lighter lights it; F and he draws
+cigar by the mouse, MEASURED: in the right hand 116 ticks after the press on the box; cut 1 ticks after T, the cutter (right) 25.1 mm from the mouth end (the shop's bar 50), its wrist 0.376 m from the leaned shoulder, the wrists 0.284 m apart; lit 1 ticks after the pointer came on it, the lighter (right) 60.3 mm from the foot (bar 100), its wrist 0.390 m out; drawn 16 ticks after F (right); over the whole run the largest wrist step 36.7 mm, the wrists 0.196 m apart at the least
+
+ ✓ |unit| tests/hands.mouse-cigar.test.ts (2 tests) 10210ms
+     ✓ a press on the box takes one out; the cutter and T cut it; the lit lighter lights it; F and he draws  10207ms
+stdout | tests/mouse-crowding/night.test.ts > left: take and lay, cut, return to chips
+{"side":"left","tick":2898,"step":0.03666650411438211,"apart":0.19986702859563904,"metricsM":{"1":"sit:/","345":"take:cigar_cutter:/cigar_cutter","619":"release:cigar_cutter:/","831":"box:/made.1","1019":"release:cigar:/","1243":"take:cigar:made.1/","1510":"release:cigar:/","1789":"take:cigar_cutter:cigar_cutter/","2275":"release:cigar_cutter:/","2560":"poker:stack.You.14/","2822":"release:stack:/","hands":0.009847,"hands@":"release:cigar:1519","head":0.168834,"head@":"take:cigar:1219","felt":0,"felt@":"release:cigar_cutter:2274","arm":0.000001,"arm@":"release:stack:2871","sit:left":0.033592,"sit:left@":"sit:1","left:stack.You.9":-0.003756,"left:stack.You.9@":"sit:1","left:stack.You.11":-0.0095,"left:stack.You.11@":"sit:1","left:stack.You.13":-0.009244,"left:stack.You.13@":"sit:1","left:roll.You.0":-0.0095,"left:roll.You.0@":"sit:1","sit:right":0.006555,"sit:right@":"sit:120","right:glass.You":-0.0115,"right:glass.You@":"sit:1","take:cigar_cutter:left":0.036133000000000005,"take:cigar_cutter:left@":"take:cigar_cutter:1683","take:cigar_cutter:right":0.000616,"take:cigar_cutter:right@":"take:cigar_cutter:225","carry:cigar_cutter:left":0.07153100000000001,"carry:cigar_cutter:left@":"carry:cigar_cutter:2228","carry:cigar_cutter:right":0.065469,"carry:cigar_cutter:right@":"carry:cigar_cutter:587","release:cigar_cutter:left":0.000001,"release:cigar_cutter:left@":"release:cigar_cutter:2280","release:cigar_cutter:right":0.000001,"release:cigar_cutter:right@":"release:cigar_cutter:619","drop621":"[\"cigar_cutter\",[-0.0992356,0.743,0.3929471],[0,1.2,0.9],[-0.2178705,0.8249998,0.5679112],[-0.0379375,0.7989258,0.454054]]","box:left":0.11929000000000001,"box:left@":"box:687","box:right":0.007285,"box:right@":"box:745","right:cigar_box":-0.0095,"right:cigar_box@":"box:743","carry:cigar:left":0.067293,"carry:cigar:left@":"carry:cigar:1384","carry:cigar:right":0.018175,"carry:cigar:right@":"carry:cigar:872","release:cigar:left":0.000001,"release:cigar:left@":"release:cigar:1515","release:cigar:right":0.000001,"release:cigar:right@":"release:cigar:1024","drop1021":"[\"made.1\",[0.1659473,0.7499999999999999,0.3118237],[0,1.2,0.9],[-0.1400002,0.8249998,0.5200002],[0.1918195,0.7977607,0.3951712]]","first:made.1":"[1022,[0.1659473,0.7499999999999999,0.3118237],[0.169234653515625,0.749,0.3118237]]","shift:made.1":-0.003436,"shift:made.1@":"release:cigar:1103","take:cigar:left":0.078126,"take:cigar:left@":"take:cigar:1197","take:cigar:right":0.13670400000000002,"take:cigar:right@":"take:cigar:1104","left:glass.You":-0.0095,"left:glass.You@":"take:cigar:1232","drop1512":"[\"made.1\",[0.169765,0.749,0.4412205],[0,1.2,0.9],[0.1004245,0.7977607,0.4942117],[0.2767524,0.8251502,0.6071339]]","away:left":0.16986400000000001,"away:left@":"away:1924","away:right":0.226439,"away:right@":"away:1924","meet:left":0.10631600000000001,"meet:left@":"meet:2033","meet:right":0.226439,"meet:right@":"meet:1966","meet":"[[0.1147523,0.9589717,0.3754968],[0.18541547169808867,0.749,0.5043082383936636],[0.0162601,1.1520738,0.818178],[0.0452683,1.0128975,0.4271057],[0.1402316,0.8635274,0.5202272]]","drop2277":"[\"cigar_cutter\",[0.1037794,0.743,0.3956461],[0,1.2,0.9],[0.0419561,0.7989258,0.4562215],[0.2212948,0.8673316,0.5705228]]","poker:left":0.000022,"poker:left@":"poker:2463","poker:right":0.13672700000000002,"poker:right@":"poker:2463","left:stack.You.14":-0.000285,"left:stack.You.14@":"poker:2559","carry:stack:left":0.000001,"carry:stack:left@":"carry:stack:2756","carry:stack:right":0.13672700000000002,"carry:stack:right@":"carry:stack:2751","release:stack:left":0.000001,"release:stack:left@":"release:stack:2871","release:stack:right":0.13672700000000002,"release:stack:right@":"release:stack:2898","drop2828":"[\"stack.You.14\",[0.17543154595784505,0.743,0.2472963415114354],[0.007571,1.1743923,0.8931873],[-0.052148,0.8478039,0.3955967],[0.1400002,0.8634771,0.5200002]]"}}
+
+stdout | tests/mouse-crowding/night.test.ts > right: take and lay, cut, return to chips
+{"side":"right","tick":2876,"step":0.036666508450492005,"apart":0.19647996701345913,"metricsM":{"1":"sit:/","345":"take:cigar_cutter:/cigar_cutter","619":"release:cigar_cutter:/","831":"box:/made.1","1019":"release:cigar:/","1221":"take:cigar:/made.1","1488":"release:cigar:/","1767":"take:cigar_cutter:/cigar_cutter","2253":"release:cigar_cutter:/","2538":"poker:stack.You.14/","2800":"release:stack:/","hands":0.010279,"hands@":"take:cigar_cutter:1760","head":0.174911,"head@":"poker:2520","felt":0,"felt@":"release:cigar_cutter:2252","arm":0.000001,"arm@":"release:stack:2849","sit:left":0.033592,"sit:left@":"sit:1","left:stack.You.9":-0.003756,"left:stack.You.9@":"sit:1","left:stack.You.11":-0.0095,"left:stack.You.11@":"sit:1","left:stack.You.13":-0.009244,"left:stack.You.13@":"sit:1","left:roll.You.0":-0.0095,"left:roll.You.0@":"sit:1","sit:right":0.006555,"sit:right@":"sit:120","right:glass.You":-0.0115,"right:glass.You@":"sit:1","take:cigar_cutter:left":0.11929000000000001,"take:cigar_cutter:left@":"take:cigar_cutter:121","take:cigar_cutter:right":0.000616,"take:cigar_cutter:right@":"take:cigar_cutter:225","carry:cigar_cutter:left":0.11929000000000001,"carry:cigar_cutter:left@":"carry:cigar_cutter:472","carry:cigar_cutter:right":0.065469,"carry:cigar_cutter:right@":"carry:cigar_cutter:587","release:cigar_cutter:left":0.11929000000000001,"release:cigar_cutter:left@":"release:cigar_cutter:2226","release:cigar_cutter:right":0.000001,"release:cigar_cutter:right@":"release:cigar_cutter:619","drop621":"[\"cigar_cutter\",[-0.0992356,0.743,0.3929471],[0,1.2,0.9],[-0.2178705,0.8249998,0.5679112],[-0.0379375,0.7989258,0.454054]]","box:left":0.11929000000000001,"box:left@":"box:687","box:right":0.007285,"box:right@":"box:745","right:cigar_box":-0.0095,"right:cigar_box@":"box:743","carry:cigar:left":0.11929000000000001,"carry:cigar:left@":"carry:cigar:872","carry:cigar:right":0.018175,"carry:cigar:right@":"carry:cigar:872","release:cigar:left":0.11929000000000001,"release:cigar:left@":"release:cigar:992","release:cigar:right":0.000001,"release:cigar:right@":"release:cigar:1024","drop1021":"[\"made.1\",[0.1659473,0.7499999999999999,0.3118237],[0,1.2,0.9],[-0.1400002,0.8249998,0.5200002],[0.1918195,0.7977607,0.3951712]]","first:made.1":"[1022,[0.1659473,0.7499999999999999,0.3118237],[0.169234653515625,0.749,0.3118237]]","shift:made.1":-0.003436,"shift:made.1@":"release:cigar:1081","take:cigar:left":0.11929000000000001,"take:cigar:left@":"take:cigar:1082","take:cigar:right":0.021701,"take:cigar:right@":"take:cigar:1115","drop1490":"[\"made.1\",[0.2482665,0.749,0.417613],[0,1.2,0.9],[-0.1400002,0.8249998,0.5200002],[0.2607629,0.7977607,0.5039844]]","away:left":0.293738,"away:left@":"away:1902","away:right":0.195437,"away:right@":"away:1923","meet:left":0.237078,"meet:left@":"meet:2105","meet:right":0.196226,"meet:right@":"meet:1944","meet":"[[0.1661617,0.7513543,0.4544753],[0.188968772071291,0.749,0.44423591235933446],[-0.0723475,1.128193,0.7774076],[-0.1400002,0.8249998,0.5200002],[0.1945162,0.8052801,0.5362526]]","right:made.1":-0.0095,"right:made.1@":"release:cigar_cutter:2231","drop2255":"[\"cigar_cutter\",[0.3056973,0.743,0.3603338],[0,1.2,0.9],[-0.1400002,0.8249998,0.5200002],[0.3112798,0.7989258,0.446707]]","poker:left":0.11929000000000001,"poker:left@":"poker:2316","poker:right":0.000029999999999999997,"poker:right@":"poker:2502","left:stack.You.14":-0.000285,"left:stack.You.14@":"poker:2537","carry:stack:left":0.000001,"carry:stack:left@":"carry:stack:2731","carry:stack:right":0.136726,"carry:stack:right@":"carry:stack:2682","release:stack:left":0.000001,"release:stack:left@":"release:stack:2849","release:stack:right":0.136726,"release:stack:right@":"release:stack:2809","drop2806":"[\"stack.You.14\",[0.17543154595784505,0.743,0.2472963415114355],[0.007571,1.1743923,0.8931873],[-0.052148,0.8478039,0.3955967],[0.1399998,0.863477,0.5199998]]"}}
+
+ ❯ |unit| tests/mouse-crowding/night.test.ts (2 tests | 2 failed) 28101ms
+   × left: take and lay, cut, return to chips 15595ms
+   × right: take and lay, cut, return to chips 12504ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/mouse-crowding/night.test.ts > left: take and lay, cut, return to chips
+AssertionError: expected 0.25626897060777404 to be less than or equal to 0.05
+ ❯ tests/mouse-crowding/night.test.ts:238:69
+    236|     n.mark("meet", cutter.id); n.see(cigar.p); expect(n.point(cigar.p,…
+    237|     n.log.meet = JSON.stringify([n.inHand(side), cigarEndsOf(w, cigar)…
+    238|     expect.soft(dist(n.inHand(side), cigarEndsOf(w, cigar)!.mouth)).to…
+       |                                                                     ^
+    239|     expect(n.cigarNow()?.cut).toBe(false);
+    240|     n.tap("tip", 60); expect.soft(n.cigarNow()?.cut).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |unit| tests/mouse-crowding/night.test.ts > left: take and lay, cut, return to chips
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/mouse-crowding/night.test.ts:240:54
+    238|     expect.soft(dist(n.inHand(side), cigarEndsOf(w, cigar)!.mouth)).to…
+    239|     expect(n.cigarNow()?.cut).toBe(false);
+    240|     n.tap("tip", 60); expect.soft(n.cigarNow()?.cut).toBe(true);
+       |                                                      ^
+    241|     lay(cutter, .12, .39);
+    242|     n.mark("poker", "stack.You.14");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |unit| tests/mouse-crowding/night.test.ts > left: take and lay, cut, return to chips
+ FAIL  |unit| tests/mouse-crowding/night.test.ts > right: take and lay, cut, return to chips
+AssertionError: expected [ 'shift:made.1', 'shift:made.1@' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "shift:made.1",
++   "shift:made.1@",
++ ]
+
+ ❯ tests/mouse-crowding/night.test.ts:247:76
+    245|     lay(stack, -.06, .21);
+    246|     expect(n.read.stepMost).toBeLessThan(STEP_M);
+    247|     expect(Object.keys(n.log).filter(k => /^(wrong|lost|shift):/.test(…
+       |                                                                            ^
+    248|     for (const k of ["hands", "head", "arm", "felt"]) expect(n.log[k],…
+    249|   } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 2 passed (4)
+   Start at  21:42:52
+   Duration  34.74s (transform 10.10s, setup 0ms, import 12.78s, tests 38.31s, environment 0ms)
+

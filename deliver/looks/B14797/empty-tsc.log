@@ -1,0 +1,8 @@
+## agent/mouse-crowding-b14797
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   11G   15G  42% /
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+tsc OK 004291c4b490f8baa95c3ee427a6f2b4b36318ca

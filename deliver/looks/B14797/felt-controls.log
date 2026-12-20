@@ -1,0 +1,190 @@
+
+ RUN  v4.1.12 /home/user/workspace/felt
+
+stdout | tests/shop.cutter-held.test.ts > the cigar cutter kept still where Sal's hand comes for his fine (kit/13-SHOP.md, section 6; script/shop_events.json, hands.cutter.sal) > the cutter is held out over the felt and not moved; three slaps bring Sal's hand for his fine: hands.cutter.sal is heard once, and kept there 2400 ticks more, the wrist not moved 1 mm, it is not heard again and he fines no more than twice (the slaps' fine and the cutter's one count)
+MEASURED still: the cutter held 3262 of 3262 ticks, at the end at (-0.127, 0.889, 0.045); from the first hearing (tick 1132) the left hand's real wrist moved at most 0.00 mm and the cutter stood at most 0.000 m from the place in 2400 ticks; hands.cutter.sal 1 times, temper.sal.3 2 times; the player's dollars not in the pot 200 before the slaps, 180 at the end; the shop heard: hands.slap.sal on tick 368, hands.slap.sal on tick 626, temper.sal.2 on tick 626, hands.slap.sal on tick 884, hands.cutter.sal on tick 1132, temper.sal.3 on tick 1141, temper.sal.3 on tick 1549; wallet changes [{"tick":885,"delta":-10},{"tick":1320,"delta":-10}]
+
+stdout | tests/hands.mouse-two-lighters.test.ts > two lighters at once by the mouse: only the lit one is brought to the cigar > OPPOSITE: the lit lighter in the other hand, the unlit one follows the pointer onto the cigar: carried as if none were lit
+two lighters, OPPOSITE, MEASURED: the shop names lighter (the stock lighter lighter, in the right hand, lit true); the unlit bought.1 in the left hand: at its nearest 67.9 mm from the cigar's foot (the twin with no lighter lit: 67.9 mm; the meeting's 60 mm, the shop's bar 100); its wrist at most 0.0 mm from the twin's (tick -1 of 120); the cigar lit never
+
+stdout | tests/shop.cutter-held.test.ts > the cigar cutter kept still where Sal's hand comes for his fine (kit/13-SHOP.md, section 6; script/shop_events.json, hands.cutter.sal) > A FRESH APPROACH COUNTS: the same night, but after the first hearing the cutter is led home and back to the same place before his hand comes again: hands.cutter.sal is heard a second time when it comes, and kept there after that, not a third (three fines at most: the slaps', and one for each of the two approaches)
+MEASURED carried: the cutter held 3262 of 3262 ticks, at the end at (-0.127, 0.889, 0.045); from the first hearing (tick 1132) the left hand's real wrist moved at most 1076.96 mm and the cutter stood at most 1.077 m from the place in 2400 ticks; hands.cutter.sal 2 times, temper.sal.3 3 times; the player's dollars not in the pot 200 before the slaps, 170 at the end; the shop heard: hands.slap.sal on tick 368, hands.slap.sal on tick 626, temper.sal.2 on tick 626, hands.slap.sal on tick 884, hands.cutter.sal on tick 1132, temper.sal.3 on tick 1141, hands.cutter.sal on tick 1540, temper.sal.3 on tick 1549, temper.sal.3 on tick 1957; wallet changes [{"tick":885,"delta":-10},{"tick":1320,"delta":-10},{"tick":1728,"delta":-10}]
+
+stdout | tests/hands.mouse-two-lighters.test.ts > two lighters at once by the mouse: only the lit one is brought to the cigar > CONTROL: the lit lighter follows the pointer, the other lies farther away: brought to the foot, the cigar lit
+two lighters, CONTROL, MEASURED: the shop names lighter (the stock lighter lighter, in the right hand); at its nearest 60.0 mm from the cigar's foot; the cigar lit 1 ticks on; the bought bought.1 lies table 200 mm from the cigar (the hand 161 mm)
+
+ ✓ |unit| tests/hands.mouse-two-lighters.test.ts (2 tests) 18516ms
+     ✓ OPPOSITE: the lit lighter in the other hand, the unlit one follows the pointer onto the cigar: carried as if none were lit  14609ms
+     ✓ CONTROL: the lit lighter follows the pointer, the other lies farther away: brought to the foot, the cigar lit  3906ms
+stdout | tests/shop.cutter-held.test.ts > the cutter at Donnie's hand at rest, by the hands (a man whose hand does not come and go) > led to his nearer hand: hands.cutter.donnie once; kept there 600 ticks: not again; led home and back: a second time; let go at home by the hands' own drop, taken again and led to his hand: a third time
+MEASURED hands.cutter.donnie heard 1 times when it came, 1 after 600 ticks kept, 2 after home and back, 3 after let go (the hand then held nothing), taken again (cigar_cutter) and led back; the shop heard: hands.cutter.donnie on tick 327, hands.cutter.donnie on tick 1176, temper.donnie.2 on tick 1176, hands.cutter.donnie on tick 1738
+
+ ✓ |unit| tests/shop.cutter-held.test.ts (9 tests) 21609ms
+     ✓ the cutter is held out over the felt and not moved; three slaps bring Sal's hand for his fine: hands.cutter.sal is heard once, and kept there 2400 ticks more, the wrist not moved 1 mm, it is not heard again and he fines no more than twice (the slaps' fine and the cutter's one count)  10028ms
+     ✓ A FRESH APPROACH COUNTS: the same night, but after the first hearing the cutter is led home and back to the same place before his hand comes again: hands.cutter.sal is heard a second time when it comes, and kept there after that, not a third (three fines at most: the slaps', and one for each of the two approaches)  7974ms
+     ✓ led to his nearer hand: hands.cutter.donnie once; kept there 600 ticks: not again; led home and back: a second time; let go at home by the hands' own drop, taken again and led to his hand: a third time  3577ms
+stdout | tests/hands.mouse-cigar.test.ts > the cigar by the mouse alone: out of the box, cut, lit and drawn > a press on the box takes one out; the cutter and T cut it; the lit lighter lights it; F and he draws
+cigar by the mouse, MEASURED: in the right hand 116 ticks after the press on the box; cut 1 ticks after T, the cutter (right) 25.1 mm from the mouth end (the shop's bar 50), its wrist 0.376 m from the leaned shoulder, the wrists 0.284 m apart; lit 1 ticks after the pointer came on it, the lighter (right) 60.3 mm from the foot (bar 100), its wrist 0.390 m out; drawn 16 ticks after F (right); over the whole run the largest wrist step 36.7 mm, the wrists 0.196 m apart at the least
+
+ ✓ |unit| tests/hands.mouse-cigar.test.ts (2 tests) 7442ms
+     ✓ a press on the box takes one out; the cutter and T cut it; the lit lighter lights it; F and he draws  7438ms
+ ✓ |unit| tests/shop.cigar.test.ts (8 tests) 13ms
+stdout | tests/hands.mouse-two-lighters-release.test.ts > two lighters held, the lit one let go: no flame and no owner is left behind > the lit lighter let go: rest
+two lighters, the lit one let go (rest), MEASURED: stock lighter in the right hand, bought bought.1 in the left hand; before the T of the other hand: ticks lit with the stock lighter in no hand 0; ticks the owner was another lighter 0; ticks an owner was written with no flame 0; out of the hand on tick 1580; then T on the other: lit true owner bought.1
+  1511 T down: lit true owner lighter holds L bought.1 R lighter
+  1512 : lit true owner lighter holds L bought.1 R lighter
+  1513 : lit true owner lighter holds L bought.1 R lighter
+  1514 : lit true owner lighter holds L bought.1 R lighter
+  1553 button up: lit true owner lighter holds L bought.1 R lighter
+  1580 : lit false owner - holds L bought.1 R -
+  1581 after it left the hand: lit false owner - holds L bought.1 R -
+  1582 after it left the hand: lit false owner - holds L bought.1 R -
+  1583 after it left the hand: lit false owner - holds L bought.1 R -
+  1584 after it left the hand: lit false owner - holds L bought.1 R -
+  1585 after it left the hand: lit false owner - holds L bought.1 R -
+  1586 after it left the hand: lit false owner - holds L bought.1 R -
+  1587 after it left the hand: lit false owner - holds L bought.1 R -
+  1588 after it left the hand: lit false owner - holds L bought.1 R -
+  1589 after it left the hand: lit false owner - holds L bought.1 R -
+  1590 after it left the hand: lit false owner - holds L bought.1 R -
+  1591 after it left the hand: lit false owner - holds L bought.1 R -
+  1592 after it left the hand: lit false owner - holds L bought.1 R -
+  1656 T on the other hand's lighter, 42 ticks on: lit true owner bought.1 holds L bought.1 R -
+
+stdout | tests/hands.mouse-two-lighters-release.test.ts > two lighters held, the lit one let go: no flame and no owner is left behind > the lit lighter let go: next
+two lighters, the lit one let go (next), MEASURED: stock lighter in the right hand, bought bought.1 in the left hand; before the T of the other hand: ticks lit with the stock lighter in no hand 0; ticks the owner was another lighter 0; ticks an owner was written with no flame 0; out of the hand on tick 1539; then T on the other: lit true owner bought.1
+  1511 T down: lit true owner lighter holds L bought.1 R lighter
+  1512 button up: lit true owner lighter holds L bought.1 R lighter
+  1513 : lit true owner lighter holds L bought.1 R lighter
+  1514 : lit true owner lighter holds L bought.1 R lighter
+  1539 : lit false owner - holds L bought.1 R -
+  1540 after it left the hand: lit false owner - holds L bought.1 R -
+  1541 after it left the hand: lit false owner - holds L bought.1 R -
+  1542 after it left the hand: lit false owner - holds L bought.1 R -
+  1543 after it left the hand: lit false owner - holds L bought.1 R -
+  1544 after it left the hand: lit false owner - holds L bought.1 R -
+  1545 after it left the hand: lit false owner - holds L bought.1 R -
+  1546 after it left the hand: lit false owner - holds L bought.1 R -
+  1547 after it left the hand: lit false owner - holds L bought.1 R -
+  1548 after it left the hand: lit false owner - holds L bought.1 R -
+  1549 after it left the hand: lit false owner - holds L bought.1 R -
+  1550 after it left the hand: lit false owner - holds L bought.1 R -
+  1551 after it left the hand: lit false owner - holds L bought.1 R -
+  1615 T on the other hand's lighter, 42 ticks on: lit true owner bought.1 holds L bought.1 R -
+
+stdout | tests/hands.mouse-two-lighters-release.test.ts > two lighters held, the lit one let go: no flame and no owner is left behind > the lit lighter let go: same
+two lighters, the lit one let go (same), MEASURED: stock lighter in the right hand, bought bought.1 in the left hand; before the T of the other hand: ticks lit with the stock lighter in no hand 0; ticks the owner was another lighter 0; ticks an owner was written with no flame 0; out of the hand on tick 1538; then T on the other: lit true owner bought.1
+  1511 T down + button up: lit false owner - holds L bought.1 R lighter
+  1512 : lit false owner - holds L bought.1 R lighter
+  1513 : lit false owner - holds L bought.1 R lighter
+  1514 : lit false owner - holds L bought.1 R lighter
+  1538 : lit false owner - holds L bought.1 R -
+  1539 after it left the hand: lit false owner - holds L bought.1 R -
+  1540 after it left the hand: lit false owner - holds L bought.1 R -
+  1541 after it left the hand: lit false owner - holds L bought.1 R -
+  1542 after it left the hand: lit false owner - holds L bought.1 R -
+  1543 after it left the hand: lit false owner - holds L bought.1 R -
+  1544 after it left the hand: lit false owner - holds L bought.1 R -
+  1545 after it left the hand: lit false owner - holds L bought.1 R -
+  1546 after it left the hand: lit false owner - holds L bought.1 R -
+  1547 after it left the hand: lit false owner - holds L bought.1 R -
+  1548 after it left the hand: lit false owner - holds L bought.1 R -
+  1549 after it left the hand: lit false owner - holds L bought.1 R -
+  1550 after it left the hand: lit false owner - holds L bought.1 R -
+  1614 T on the other hand's lighter, 42 ticks on: lit true owner bought.1 holds L bought.1 R -
+
+ ✓ |unit| tests/hands.mouse-drag-ante.test.ts (3 tests) 7624ms
+   ✓ pays one ante when a continuous drag bends across the betting line  3064ms
+   ✓ keeps the same ten after cancel at the bend and ignores the stale up  2229ms
+   ✓ carries the ten over the glass without moving it or betting on cancel  2293ms
+stdout | tests/hands.mouse-two-lighters-release.test.ts > two lighters held, the lit one let go: no flame and no owner is left behind > the lit lighter let go: throw
+two lighters, the lit one let go (throw), MEASURED: stock lighter in the right hand, bought bought.1 in the left hand; before the T of the other hand: ticks lit with the stock lighter in no hand 0; ticks the owner was another lighter 0; ticks an owner was written with no flame 0; out of the hand on tick 1557; then T on the other: lit true owner bought.1
+  1511 T down: lit true owner lighter holds L bought.1 R lighter
+  1512 : lit true owner lighter holds L bought.1 R lighter
+  1513 : lit true owner lighter holds L bought.1 R lighter
+  1514 : lit true owner lighter holds L bought.1 R lighter
+  1556 button up after the sweep: lit false owner - holds L bought.1 R -
+  1558 after it left the hand: lit false owner - holds L bought.1 R -
+  1559 after it left the hand: lit false owner - holds L bought.1 R -
+  1560 after it left the hand: lit false owner - holds L bought.1 R -
+  1561 after it left the hand: lit false owner - holds L bought.1 R -
+  1562 after it left the hand: lit false owner - holds L bought.1 R -
+  1563 after it left the hand: lit false owner - holds L bought.1 R -
+  1564 after it left the hand: lit false owner - holds L bought.1 R -
+  1565 after it left the hand: lit false owner - holds L bought.1 R -
+  1566 after it left the hand: lit false owner - holds L bought.1 R -
+  1567 after it left the hand: lit false owner - holds L bought.1 R -
+  1568 after it left the hand: lit false owner - holds L bought.1 R -
+  1569 after it left the hand: lit false owner - holds L bought.1 R -
+  1633 T on the other hand's lighter, 42 ticks on: lit true owner bought.1 holds L bought.1 R -
+
+stdout | tests/hands.cigar-reentry.test.ts > controller: after tracking loss at the box (closed return: false), only a fresh close takes one cigar
+TAKE {"device":"controller","closed":false,"arrival":158,"recovery":1,"latched":0,"fresh":277,"before":{"made":[],"seen":[]},"made":[{"id":"made.1","kind":"cigar","count":1,"from":"cigar_box","tick":277}],"seen":["made.1"]}
+
+stdout | tests/hands.cigar-reentry.test.ts > controller: after tracking loss at the box (closed return: true), only a fresh close takes one cigar
+TAKE {"device":"controller","closed":true,"arrival":158,"recovery":1,"latched":45,"fresh":277,"before":{"made":[],"seen":[]},"made":[{"id":"made.1","kind":"cigar","count":1,"from":"cigar_box","tick":277}],"seen":["made.1"]}
+
+stdout | tests/hands.cigar-reentry.test.ts > tracked: after tracking loss at the box (closed return: false), only a fresh close takes one cigar
+TAKE {"device":"tracked","closed":false,"arrival":158,"recovery":1,"latched":0,"fresh":277,"before":{"made":[],"seen":[]},"made":[{"id":"made.1","kind":"cigar","count":1,"from":"cigar_box","tick":277}],"seen":["made.1"]}
+
+stdout | tests/hands.cigar-reentry.test.ts > tracked: after tracking loss at the box (closed return: true), only a fresh close takes one cigar
+TAKE {"device":"tracked","closed":true,"arrival":158,"recovery":1,"latched":45,"fresh":277,"before":{"made":[],"seen":[]},"made":[{"id":"made.1","kind":"cigar","count":1,"from":"cigar_box","tick":277}],"seen":["made.1"]}
+
+stdout | tests/hands.cigar-reentry.test.ts > the ashtray keeps the foot out until lifted (lighter stays close: false)
+OUT {"close":false,"first":1,"pressed":[null,null,null,null,null,null,null,null,null,null,null,null],"lights":[],"after":14}
+
+stdout | tests/hands.cigar-reentry.test.ts > the ashtray keeps the foot out until lifted (lighter stays close: true)
+OUT {"close":true,"first":1,"pressed":[null,null,null,null,null,null,null,null,null,null,null,null],"lights":[],"after":14}
+
+ ✓ |unit| tests/hands.cigar-reentry.test.ts (6 tests) 4113ms
+   ✓ controller: after tracking loss at the box (closed return: false), only a fresh close takes one cigar  2436ms
+   ✓ controller: after tracking loss at the box (closed return: true), only a fresh close takes one cigar  593ms
+   ✓ tracked: after tracking loss at the box (closed return: false), only a fresh close takes one cigar  564ms
+   ✓ tracked: after tracking loss at the box (closed return: true), only a fresh close takes one cigar  517ms
+stdout | tests/hands.cigar.test.ts > the cigar between the pads > the grip is the kit's core grip: 0 points of the clay inside the cigar's box, the thumb's pad on one side and the index and the middle finger on the other, both hands, both tiers
+the cigar's grip, MEASURED (left, rough): points of the clay inside its box 0; through none; thumb's pad 0.50 mm off one side, 308 of its points over the box; index 2.60 and middle 1.75 mm off the other
+
+stdout | tests/hands.cigar.test.ts > the cigar between the pads > the grip is the kit's core grip: 0 points of the clay inside the cigar's box, the thumb's pad on one side and the index and the middle finger on the other, both hands, both tiers
+the cigar's grip, MEASURED (left, film): points of the clay inside its box 0; through none; thumb's pad 0.48 mm off one side, 2575 of its points over the box; index 2.59 and middle 1.66 mm off the other
+
+stdout | tests/hands.cigar.test.ts > the cigar between the pads > the grip is the kit's core grip: 0 points of the clay inside the cigar's box, the thumb's pad on one side and the index and the middle finger on the other, both hands, both tiers
+the cigar's grip, MEASURED (right, rough): points of the clay inside its box 0; through none; thumb's pad 0.65 mm off one side, 239 of its points over the box; index 2.60 and middle 1.68 mm off the other
+
+stdout | tests/hands.cigar.test.ts > the cigar between the pads > the grip is the kit's core grip: 0 points of the clay inside the cigar's box, the thumb's pad on one side and the index and the middle finger on the other, both hands, both tiers
+the cigar's grip, MEASURED (right, film): points of the clay inside its box 0; through none; thumb's pad 0.62 mm off one side, 2243 of its points over the box; index 2.60 and middle 1.66 mm off the other
+
+ ✓ |unit| tests/hands.cigar.test.ts (1 test) 559ms
+     ✓ the grip is the kit's core grip: 0 points of the clay inside the cigar's box, the thumb's pad on one side and the index and the middle finger on the other, both hands, both tiers  558ms
+stdout | tests/hands.mouse-two-lighters-release.test.ts > two lighters held, the lit one let go: no flame and no owner is left behind > the lit lighter let go: throw-next
+two lighters, the lit one let go (throw-next), MEASURED: stock lighter in the right hand, bought bought.1 in the left hand; before the T of the other hand: ticks lit with the stock lighter in no hand 0; ticks the owner was another lighter 0; ticks an owner was written with no flame 0; out of the hand on tick 1516; then T on the other: lit true owner bought.1
+  1511 T down: lit true owner lighter holds L bought.1 R lighter
+  1512 sweep: lit true owner lighter holds L bought.1 R lighter
+  1513 sweep: lit true owner lighter holds L bought.1 R lighter
+  1514 sweep: lit true owner lighter holds L bought.1 R lighter
+  1515 button up after the sweep: lit false owner - holds L bought.1 R -
+  1517 after it left the hand: lit false owner - holds L bought.1 R -
+  1518 after it left the hand: lit false owner - holds L bought.1 R -
+  1519 after it left the hand: lit false owner - holds L bought.1 R -
+  1520 after it left the hand: lit false owner - holds L bought.1 R -
+  1521 after it left the hand: lit false owner - holds L bought.1 R -
+  1522 after it left the hand: lit false owner - holds L bought.1 R -
+  1523 after it left the hand: lit false owner - holds L bought.1 R -
+  1524 after it left the hand: lit false owner - holds L bought.1 R -
+  1525 after it left the hand: lit false owner - holds L bought.1 R -
+  1526 after it left the hand: lit false owner - holds L bought.1 R -
+  1527 after it left the hand: lit false owner - holds L bought.1 R -
+  1528 after it left the hand: lit false owner - holds L bought.1 R -
+  1592 T on the other hand's lighter, 42 ticks on: lit true owner bought.1 holds L bought.1 R -
+
+ ✓ |unit| tests/hands.mouse-two-lighters-release.test.ts (5 tests) 20362ms
+     ✓ the lit lighter let go: rest  5478ms
+     ✓ the lit lighter let go: next  4196ms
+     ✓ the lit lighter let go: same  3558ms
+     ✓ the lit lighter let go: throw  3501ms
+     ✓ the lit lighter let go: throw-next  3625ms
+
+ Test Files  8 passed (8)
+      Tests  36 passed (36)
+   Start at  21:46:47
+   Duration  48.06s (transform 7.61s, setup 0ms, import 14.01s, tests 80.24s, environment 1ms)
+
