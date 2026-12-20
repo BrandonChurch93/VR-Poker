@@ -62,6 +62,7 @@ export { decode };
 
 /** The live player's own numbers (src/sound/tuning.ts): the band of the radio's speaker is read from here. */
 export const SOUND_TUNING = (await fromSrc("sound", "tuning.ts")).TUNING;
+const { reachSound } = await fromSrc("capture", "reachsound.ts");
 // The one rule of a row's gain (the manager's call M31). The game's own, src/sound/levels.ts, is read through
 // tsx as soon as the file is there; until it is on main the mixer's own function with the same rule stands in
 // (tools/lib/levels.mjs). Every record says which one a render used (`levelRule.by`).
@@ -320,7 +321,7 @@ export const listenerOf = (take, cfg) => {
 export const soundLogOf = (take) => {
   if (!take || !take.clock || !Number.isInteger(take.ticks)) throw new Error("Not a take this command can read.");
   if (take.format === "vr-poker-take") return take.events ?? [];
-  if (take.format === "vr-poker-world-take") return (take.sound ?? []).map((r) => ({ ...r, tick: r.tick - (take.startTick ?? 0) }));
+  if (take.format === "vr-poker-world-take") return reachSound(take).map((r) => ({ ...r, tick: r.tick - (take.startTick ?? 0) }));
   throw new Error(`Not a take this command can read: its format is ${take.format}.`);
 };
 
