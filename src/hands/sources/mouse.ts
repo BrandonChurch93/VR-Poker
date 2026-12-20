@@ -242,7 +242,7 @@ interface State {
   slidePress?: string;
   /** An uninterrupted press on one far glass, settled stack, roll or ring. The grip, not the moving
    * picture, is the aim. E remains a separate, manually controlled lean. */
-  pressReach?: { id: string; kind: "glass" | "stack" | "roll" | "keys"; side: HandSide; at: Vec3; lean: Vec3; begin: number; sent: boolean; x: number; y: number; offeredRing?: "reach" | "drag"; ownRing?: boolean };
+  pressReach?: { id: string; kind: "glass" | "stack" | "roll" | "keys"; side: HandSide; at: Vec3; lean: Vec3; begin: number; sent: boolean; x: number; y: number; offeredRing?: "reach" | "drag"; ownRing?: boolean; beside?: string };
   ringArm?: HandSide;
   /** The shoulder supporting an offered ring when focus left during a drag. No press survives. */
   pausedRing?: HandSide;
@@ -5801,6 +5801,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (len(s.lean)) s.reachReturn = request.side;
     delete s.pressReach;
   };
+  // Only a finished Tab hold can travel with the other shoulder. Check
+  // the table's grip too: the dealer can reclaim money during the dwell.
+  const parkedStack = (world: Readonly<World>, side: HandSide) => {
+    const h = s[side];
+    return h.mode === "latched" && h.stay && !h.line.length && !h.follow && !h.stroke && !h.sendTo &&
+      !h.regrab && h.holds && world.hands[side].holds === h.holds && desktopStack(held(world, h)) ? h.holds : null;
+  };
   const requestReach = (side: HandSide, shape: ThingShape, kind: "glass" | "stack" | "keys") => {
     const grip = graspPose(side, c, shape).p;
     const lean = leanFor(side, grip);
@@ -5827,6 +5834,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       if (!world.game.view?.player?.hasKeys || s[away].holds || world.hands[away].holds ||
           (request.ownRing ? g.owner !== "You" || g.reserved || port.keysOverLine?.(world) :
             world.game.view.stage !== "keys_offer" || !comesBack(world, g))) return stopPressReach();
+    } else if (kind === "stack" && request.beside) {
+      if (parkedStack(world, away) !== request.beside) return stopPressReach();
     } else if (kind === "keys" ? world.game.view?.stage !== "ante" || !desktopStack(held(world, s[away])) ||
         !s[away].holds || world.hands[away].holds !== s[away].holds : world.hands[away].holds) return stopPressReach();
     if (kind === "stack" && (!desktopStack(g) || !port.playerMoney(world).some(m => m.id === id) ||
@@ -6161,10 +6170,17 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       else if (desktopStack(shape) && from(by, shape) > ARM_FULL_M &&
           dist(graspPose(by, c, shape).p, onArm(by, graspPose(by, c, shape).p)) > T.grabReachM &&
           shape.where === "table" && port.playerMoney(world).some(m => m.id === shape.id) &&
-          !s.leanTo && !len(s.lean) && atEase(by) && atEase(other(by)) &&
+          !s.leanTo && !len(s.lean) && atEase(by) && (atEase(other(by)) || parkedStack(world, other(by))) &&
           world.ui.screen === "seated" && !world.game.over) {
         requestReach(by, shape, "stack");
         if (s.pressReach) {
+          const parked = s[other(by)];
+          if (parked.holds) {
+            // Keep the first stack level beside the player, not fixed
+            // over the felt where the free wrist needs to close.
+            s.pressReach.beside = parked.holds;
+            parked.stayLean = s.lean;
+          }
           if (by !== side && s.lent === null) s.lent = side;
           else if (by === s.lent) s.lent = null;
           s.active = by;
@@ -7003,7 +7019,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const returningHover = hovering && !wasOnArm && s.leanMoved === s.tick &&
       dist(h.p, shoulderNow(side, c)) <= ARM_FULL_M - 1e-6 + top;
     if (returningHover || followingFan || s.reachReturn || s.pressReach?.kind === "roll" || presenting || layingFan(world, h) || (s.xrReturn && empty) || desktopStack(sentAs) || desktopCard(sentAs) || h.stackEye || s[other(side)].stackEye ||
-        (s.pressReach?.kind === "keys" && side !== s.pressReach.side)) {
+        ((s.pressReach?.kind === "keys" || s.pressReach?.beside) && side !== s.pressReach.side)) {
       const on = onArm(side, next);
       if (dist(h.p, on) <= top) next = on;
       else {
