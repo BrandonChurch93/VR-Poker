@@ -399,7 +399,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
   const buffers = new Map<string, BufferLike>();
   let queue: Job[] = [];
   let purchases: Job[] = [];
-  // One window per paid reply this visit, never renewed by later orders.
+  // One window per menu or paid reply this visit, never renewed by later orders.
   const paidUntil = new Map<string, number>();
   const paidReplies = new Map<Job, { url: string; until: number }>();
   let readingPaid = false;
@@ -1089,21 +1089,22 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     fileState,
     // A withdrawable preference, not a want: no pump, decode, hold or change
     // to the queue. When an order disappears its unstarted files keep their places.
-    preferPurchases(ids: readonly string[], paidBuy?: string, paid?: ReadonlySet<string>) {
+    preferPurchases(ids: readonly string[], paidBuy?: string, paid?: ReadonlySet<string>, menu?: ReadonlySet<string>) {
       purchases = [];
       paidReplies.clear();
-      for (const id of paidUntil.keys()) if (!paid?.has(id)) paidUntil.delete(id);
+      for (const id of paidUntil.keys()) if (!paid?.has(id) && !menu?.has(id)) paidUntil.delete(id);
       lead = undefined;
-      if (!ids.length || !begun || !queue.length || deps.letGo?.()) return;
-      for (const id of ids) {
+      if (!begun || !queue.length || deps.letGo?.()) return;
+      // Menu replies share only the resident lane, never ordinary or intro priority.
+      for (const id of menu?.size ? [...menu, ...ids] : ids) {
         if (manifest.items[id]?.kind !== "line") continue;
         const job = queue.find((j) => j.id === id);
         if (!job) continue;
-        if (job.background === "ordinary") {
+        if (!menu?.has(id) && job.background === "ordinary") {
           purchases.push(job);
           if (!introUsed && id === paidBuy) lead = job;
         }
-        if (paid?.has(id) && options.purchaseReady && result?.set && manifest.items[id].firstLoad !== false) {
+        if ((menu?.has(id) || paid?.has(id)) && options.purchaseReady && result?.set && manifest.items[id].firstLoad !== false) {
           const url = urlOfFile(manifest, result.set, job.file, manifestUrl);
           const now = clock();
           const until = paidUntil.get(id) ?? now + WANTED_HOLD_SECONDS;

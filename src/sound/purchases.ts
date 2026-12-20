@@ -20,6 +20,9 @@ for (const { event, moment } of SHOP_EVENTS) {
   voices.set(item, lines);
 }
 
+/** The menu speaks without a sale. Match only a line the talk actually queued. */
+export const isMenuReply = (id: string) => id === buyLeads.get("card") || id === buyLeads.get("short");
+
 /** Only the first paid item's own buy line. Neither pending orders, repeated
  * buys nor the use of an item without a buy line can supply a substitute. */
 export const paidLead = (shop: Purchases, night: number): string | undefined => {
