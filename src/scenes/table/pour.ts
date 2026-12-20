@@ -6,7 +6,8 @@
 //     mouth (`data.neck`, litres) and leaves no faster than the mouth lets it (`POUR.flowLps`). A vessel stood
 //     up again takes back what has not left, up to what it holds at its new lean. So the player ends a pour by
 //     standing the bottle up, and a bottle thrown level pours for seconds, not in one tick.
-//   THE STREAM falls straight down from the lowest point of the mouth (`mouthPointOf`).
+//   THE STREAM leaves the lowest point of the mouth (`mouthPointOf`). A held stream with no sip or
+//     receiving glass can reach a head on its short outward arc; otherwise it falls straight down.
 //   INTO A GLASS: the stream that comes down inside the mouth of a glass that stands or is held upright
 //     (leaning no more than `POUR.takesTiltRad`, not broken) fills it, litre for litre. A glass that is full
 //     takes no more: the rest runs over (`data.overAt` on the glass) and lands wet at the glass's foot.
@@ -32,8 +33,7 @@
 //     `POUR.visitSeconds` (`data.mouthTick`, kept by drinks.ts on every tick it is there); leant further
 //     without leaving, it is the same sip. An empty vessel at his mouth says nothing.
 //
-// WHAT THIS DOES NOT DO: nothing is thrown on a man (the shop reads the "spill" rows for that, as before); a
-// stream is stopped by nothing but a glass's mouth and the ground; a sealed beer (`data.sealed === true`) and
+// A thrown glass has its own collision in things.ts. A sealed beer (`data.sealed === true`) and
 // a broken vessel (`data.broken === true`), both written by the table's first builder, lose and take nothing.
 // Headset: UNKNOWN.
 import type { Thing, ThingsSlice, Vec3, World } from "../../core/world";
@@ -42,6 +42,7 @@ import { hyp2, hyp3 } from "./hyp";
 import { holdsLiquid, mostFillAt, tiltOf, tiltThatHolds } from "./glass";
 import { clampInRoom, groundAt } from "./things";
 import { mouthOf } from "./peanut";
+import { deliver, miss } from "./delivery";
 
 export const POUR = {
   /** What each holds when `data.fill` is 1, litres. */
@@ -263,6 +264,13 @@ const landsWet = (from: Thing, x: number, z: number, litres: number, tick: numbe
  * alone: what leaves a vessel in his hand at his mouth is drunk, and then nothing falls.
  */
 export const stepPours = (things: ThingsSlice, tick: number, tickHz: number, world?: Readonly<World>): void => {
+  // A spill is displacement, not delivery. Stamp the source before any early return,
+  // including a broken vessel or a neck whose whole contents go back this tick.
+  for (const row of things.happened) {
+    if (row?.what !== "spill" || !(row.speed > 0)) continue;
+    const source = things.list.find(t => t?.id === row.id);
+    if (source?.heldBy && holdsLiquid(source)) miss(source, tick);
+  }
   const gapTicks = Math.round(POUR.gapSeconds * tickHz);
   const visitTicks = Math.round(POUR.visitSeconds * tickHz);
   const shortTicks = Math.round(POUR.shortSeconds * tickHz);
@@ -305,6 +313,7 @@ export const stepPours = (things: ThingsSlice, tick: number, tickHz: number, wor
     t.data.neck = neck > 1e-12 ? neck : 0;
     t.data.pourTick = tick;
     mouthPointOf(t, mouthAt);
+    if (t.heldBy) miss(t, tick);
     if (world && t.heldBy !== null) {
       his ??= mouthOf(world);
       if (his.every(Number.isFinite) && hyp3(mouthAt[0] - his[0], mouthAt[1] - his[1], mouthAt[2] - his[2]) <= POUR.atMouthM) {
@@ -324,6 +333,8 @@ export const stepPours = (things: ThingsSlice, tick: number, tickHz: number, wor
     }
     const g = glassUnder(things.list, t, mouthAt);
     if (g === null) {
+      if (world && t.heldBy && t.where === "hand" && world.hands[t.heldBy]?.holds === t.id &&
+          deliver(world, t, mouthAt, out)) continue;
       landsWet(t, mouthAt[0], mouthAt[2], out, tick, gapTicks);
       continue;
     }
