@@ -1987,7 +1987,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const S = shoulderNow(side, c);
     const fits = (at: Vec3 | null): boolean => {
       const pose = carry(world, side, h, true, at);
-      return pose !== null && dist(pose.p, S) <= ARM_FULL_M - 0.002;
+      // BOTH ENDS OF THE HAND'S VERTICAL MOTION FIT, by the margin of the wager's lay below ("both endpoints of the
+      // vertical hand motion fit"): the hand that has laid the thing rises PUT_UP_M over it and 0.006 m more on its
+      // step back. MEASURED before this (Dec 19, 2026, 517be503, the extinguisher laid at a 5 x 5 grid of pointer
+      // places): the lowered wrist stood within the arm at every place and the risen one more than 0.562 m from the
+      // shoulder at 16 of 25 by the right hand (0.5709 m at most) and 17 of 25 by the left (0.5707 m).
+      return pose !== null && dist(pose.p, S) <= ARM_FULL_M - 0.002 && dist(add(pose.p, [0, PUT_UP_M + 0.006, 0]), S) <= ARM_FULL_M - 1e-6;
     };
     if (fits(null)) return null;
     const a = aim();
@@ -4861,7 +4866,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const [x, , z] = at;
       if (x * x + z * z > edge * edge || !clear(x, z) || (fits && !fits(x, z))) return false;
       const pose = carry(world, side, h, true, at);
-      return pose !== null && dist(pose.p, S) <= ARM_FULL_M - 0.002;
+      // and where the hand rises from it (laidOnArm above)
+      return pose !== null && dist(pose.p, S) <= ARM_FULL_M - 0.002 && dist(add(pose.p, [0, PUT_UP_M + 0.006, 0]), S) <= ARM_FULL_M - 1e-6;
     };
     if (reachable(first)) return first;
     for (const [i, j] of layOffsets) {
