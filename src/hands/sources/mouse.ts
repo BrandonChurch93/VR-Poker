@@ -162,6 +162,8 @@ interface Hand extends HandPose {
   sendTurn: number;
   /** The stroke's speed as last read for this hand's waiting place, m/s (null: not read yet): the stroke's length when a turn of its line is looked for. */
   sendAbout: number | null;
+  /** Height already gained to clear the cash under this named stroke. */
+  strokeFloor?: number;
   /** The thing this hand has asked back by the table's slide and waits for at its waiting place (the lead's B1366, 3), and the height it lay at. */
   calls: { id: string; y: number; reach: number } | null;
   /** How far a thing let go at each of STROKE.speeds goes on, metres: read once for the thing in the hand. */
@@ -3915,6 +3917,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // the place the hand names for the thing it lets go this tick (takesPlace, above)
     h.named = takesPlace() && h.sendTo ? [h.sendTo[0], h.sendTo[2]] : null;
     h.sendTo = null;
+    delete h.strokeFloor;
     h.sendTurn = 0;
     h.sendAbout = null;
     h.ways = null;
@@ -6361,6 +6364,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // Backing away from the edge replaces the earlier carry goal. The
         // place where the hand actually waits may itself be over a pile.
         if (sent.kind === "stack") goal = wayOverMoney(world, side, h, goal, to.q);
+        // The last steps may cross a taller pile than the waiting place.
+        // Do not wind back down between successive clearance lifts.
+        if (h.strokeFloor !== undefined && goal[1] < h.strokeFloor) goal = [goal[0], h.strokeFloor, goal[2]];
         wait = { id: sent.id, from: sent.p, at: goal, u, D };
       } else wait = { id: sent.id, from: sent.p, at: h.p, u: null, D: 0 };
     }
@@ -6516,6 +6522,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
             h.p = wrist.p;
             if (up > 1e-6) {
               h.p = tidy3(add(wrist.p, [0, Math.min(OVER_MONEY_RISE_M, up), 0]));
+              h.strokeFloor = h.p[1];
               return;
             }
           }
@@ -6686,6 +6693,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         delete h.inspect;
         h.stroke = null;
         h.sendTo = null;
+        delete h.strokeFloor;
         h.sendTurn = 0;
         h.sendAbout = null;
         h.ways = null;
