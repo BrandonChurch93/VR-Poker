@@ -1,0 +1,13 @@
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+{
+  tick: 1031,
+  pressed: 989,
+  wrist: [ 0.1904152, 1.3834449, 0.2163807 ],
+  shoulder: [ 0.20714780000000002, 1.0006873, 0.6248112 ],
+  reach: 0.559998958562219,
+  center: [ 0.22, 0.9299999999999999, 0.13 ],
+  held: null
+}
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+Replay 1031 [ 0.1904152, 1.3834449, 0.2163807 ] [ 0.22, 0.9299999999999999, 0.13 ]
+Saved film/approach-1031-right.png 70.456900274 54ecad5aa055d938ff0832c9b11db7657781e217cbea71fb5b522bb5ac9f6e07 [] []

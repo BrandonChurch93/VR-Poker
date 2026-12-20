@@ -1,0 +1,197 @@
+{
+  "made": "Dec 20, 2026, 2:47 PM MT",
+  "agent": "combined-gate",
+  "commit": "94cf32873",
+  "configSha256": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "still",
+  "fullCommit": "94cf328739c0421fe0f631a038c46d816e3c13c6",
+  "tree": "40497a46f51cad9e91f3017bcf20cf0af6dc8ccd",
+  "utc": "2026-12-20T21:47:34.493Z",
+  "siteSha256": "d21841cb0c00592595ca267edc4f4666cdc74e58fdd00ee25b0505492f8b807f",
+  "pngSha256": "54ecad5aa055d938ff0832c9b11db7657781e217cbea71fb5b522bb5ac9f6e07",
+  "worldSha256": "46c7e2e9fe035ef5d8466d1527b24dc779037262025b9d93d2a66ed7dbaa35ba",
+  "mode": "capture",
+  "preset": "night.later",
+  "seed": 1987,
+  "input": "Stock mouseHands right guide, scripted order at tick 30; replay hand/head inputs through api.hands",
+  "inputSha256": "8b543810480710dbbdb89672dc038f54f5b0223befd6502b18016ed3776c81ab",
+  "tickHz": 60,
+  "captureFps": 30,
+  "frame": 515.5,
+  "view": "free camera via setCamera, still(eyes)",
+  "diagnostic": "none",
+  "loadSeconds": 10.943332884,
+  "drawSeconds": 70.456900274,
+  "pressed": 989,
+  "shoulder": [
+    0.20714780000000002,
+    1.0006873,
+    0.6248112
+  ],
+  "reach": 0.559998958562219,
+  "wrist": [
+    0.1904152,
+    1.3834449,
+    0.2163807
+  ],
+  "thing": {
+    "id": "bought.1",
+    "kind": "extinguisher",
+    "p": [
+      0.22,
+      0.9299999999999999,
+      0.13
+    ],
+    "q": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "v": [
+      0,
+      0,
+      0
+    ],
+    "w": [
+      0,
+      0,
+      0
+    ],
+    "asleep": true,
+    "heldBy": null,
+    "where": "table",
+    "owner": "You",
+    "data": {
+      "rest": 0,
+      "on": "felt",
+      "bought": "bought.1",
+      "item": "extinguisher",
+      "orderN": 0,
+      "orderOf": 1,
+      "stepX": 0,
+      "stepZ": 0,
+      "path": false,
+      "pathT0": 771,
+      "pathFly": 62,
+      "pathSlide": 17,
+      "fromX": 0.19101825004738598,
+      "fromY": 1.03,
+      "fromZ": -0.5248183287089299,
+      "landX": 0.2169048844364865,
+      "landZ": 0.0600684601939261,
+      "toX": 0.22,
+      "toZ": 0.13,
+      "arc": 0.090255124374614,
+      "fromYaw": 0,
+      "toYaw": 0,
+      "toFaceUp": true,
+      "turns": 0,
+      "pathThen": ""
+    }
+  },
+  "missing": [],
+  "errors": [],
+  "camera": {
+    "place": [
+      -0.47479240000000006,
+      1.39672245,
+      0.82319035
+    ],
+    "aim": [
+      0.2052076,
+      1.15672245,
+      0.17319035
+    ],
+    "fieldOfView": 41
+  },
+  "tick": 1031,
+  "stats": {
+    "calls": 4317,
+    "triangles": 26065410,
+    "points": 0,
+    "lines": 0,
+    "samples": 16,
+    "geometries": 113,
+    "textures": 136,
+    "programs": 92,
+    "perSample": {
+      "calls": 268.75,
+      "triangles": 1629086
+    }
+  },
+  "tier": "film",
+  "sceneTier": "film",
+  "samples": 16,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "men": {
+    "Sal": {
+      "drawn": "built",
+      "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+      "set": "film"
+    },
+    "Vince": {
+      "drawn": "built",
+      "why": "body ./assets/men/vince-body, head ./assets/men/vince-head",
+      "set": "film"
+    },
+    "Donnie": {
+      "drawn": "built",
+      "why": "body ./assets/men/donnie-body, head ./assets/men/donnie-head",
+      "set": "film"
+    }
+  },
+  "standIns": [],
+  "standInStatus": {
+    "registerKnown": true,
+    "registerRows": 1838,
+    "registerStandIns": 23,
+    "byUnit": {
+      "sound": 23
+    },
+    "flagged": [],
+    "flaggedNotInRegister": [],
+    "fellBack": [],
+    "units": [
+      "sound"
+    ],
+    "total": 23,
+    "continuing": true
+  },
+  "game": {
+    "startTick": 0,
+    "tick": 1031,
+    "autoplay": false,
+    "over": false,
+    "standInSystems": [
+      "moves"
+    ]
+  },
+  "format": {
+    "width": 960,
+    "height": 540
+  },
+  "captions": true,
+  "built": {
+    "built": [
+      "sal",
+      "vince",
+      "donnie"
+    ],
+    "fellBack": [],
+    "flagged": 0,
+    "standIns": 23,
+    "registerKnown": true,
+    "continuing": true
+  }
+}
