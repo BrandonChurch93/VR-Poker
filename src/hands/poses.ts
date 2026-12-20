@@ -88,7 +88,7 @@ const tipAbout = (pose: HandPose, pivot: Vec3, axis: Vec3, angle: number): HandP
 // A tumbler is wide enough for the opposite wall and the knuckles to pass through the eyes
 // when pivoted about the mouth. Bring the wrist round the side of the glass, not up over it.
 // Keep the low rim in the drinking zone as the base rises, below the player's line of sight.
-const glassAtMouth = (side: HandSide, shape: ThingShape, head: Pose, ahead: Vec3, tip: number): HandPose => {
+const glassAtMouth = (side: HandSide, shape: ThingShape, head: Pose, ahead: Vec3, tip: number, seated: boolean): HandPose => {
   const lookingDown = clamp01(-rot(head.q, [0, 0, -1])[1]);
   const out = norm(add(ahead, scale(cross(ahead, [0, 1, 0]), sideX(side) * (0.38 + 0.8 * lookingDown))));
   const right = cross(out, [0, 1, 0]);
@@ -97,23 +97,31 @@ const glassAtMouth = (side: HandSide, shape: ThingShape, head: Pose, ahead: Vec3
   const dip = 0.018 * Math.sqrt(lookingDown) * Math.sin(u * Math.PI);
   const down = -0.009 + (0.072 + 0.024 * lookingDown * (1 - lookingDown)) * u + dip;
   const forward = 0.042 + smooth(5 * u) * (Math.sqrt(0.084 ** 2 - down ** 2) - 0.042);
-  const lip = add(mouthOf(head), rot(head.q, [0, -down, -forward]));
+  // In a scripted sip the eyes stay fixed on the near edge of the pot.
+  // Guide the rim to the drinking side and turn the palm round the glass
+  // before tipping. Do not use this fixed-pitch path for a free mouse look.
+  const b = clamp01(tip / SEATED_GLASS_TIP);
+  const lip = add(mouthOf(head), rot(head.q, seated
+    ? [sideX(side) * 0.065 * b, -(0.006 + 0.022 * b), -(0.042 + 0.010 * b)]
+    : [0, -down, -forward]));
   const middle = add(lip, add(scale(out, shape.radius), [0, -shape.halfHeight, 0]));
   const grip = gripFor(side, shape);
   const fingers = norm(sub(out, scale(across, 0.65)));
   const palm = norm(add(scale(across, -1), scale(out, -0.65)));
-  const q = qFacing(fingers, palm);
+  const gripTurn = qFacing(fingers, palm);
+  const q = seated ? qMul(qAxis([0, 1, 0], -sideX(side) * 12 * Math.PI / 180), gripTurn) : gripTurn;
   return tipAbout({ p: wristFor(q, carriedAt(grip), middle), q, ...closedFor(grip) }, lip, right, tip);
 };
+export const SEATED_GLASS_TIP = 55 * Math.PI / 180;
 /**
  * THE HELD THING AT HIS MOUTH. Tip the glass from the holding side. A bottle tips straight back about
  * its near rim, `lipOutM` in front of his mouth. A peanut or cigar goes middle first, without tipping.
  */
-export const mouthPose = (side: HandSide, c: ShowcaseConfig, shape: ThingShape, head: Pose, tip = 0): HandPose => {
+export const mouthPose = (side: HandSide, c: ShowcaseConfig, shape: ThingShape, head: Pose, tip = 0, seatedGlass = false): HandPose => {
   const mouth = mouthOf(head);
   const ahead = rot(head.q, [0, 0, -1]);
   const out = len([ahead[0], 0, ahead[2]]) > 1e-6 ? norm([ahead[0], 0, ahead[2]]) : ([0, 0, -1] as Vec3);
-  if (shape.kind === "glass") return glassAtMouth(side, shape, head, out, tip);
+  if (shape.kind === "glass") return glassAtMouth(side, shape, head, out, tip, seatedGlass);
   const lip = add(mouth, scale(out, USE.lipOutM));
   if (!DRUNK_FROM.has(shape.kind)) return carryPose(side, c, shape, lip);
   const middle: Vec3 = add(lip, add(scale(out, lipOf(shape)), [0, -shape.halfHeight, 0]));

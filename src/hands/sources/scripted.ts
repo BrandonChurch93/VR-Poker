@@ -9,7 +9,7 @@ import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat,
 import { bareSpotNear } from "../bare";
 import { carriedAt, gripFor, heldAs } from "../grips";
 import { add, clamp01, cross, dist, dot, lerp, lerp3, norm, qAngle, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
-import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, authoredPressPose, pullPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
+import { CURLS, SEATED_GLASS_TIP, USE, carryPose, closedFor, graspPose, knockPose, lookPose, mouthPose, authoredPressPose, pullPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape } from "../port";
 import { exposedPrint } from "../print-pile";
 import { BOUND, REACH, bodied, leanFor, rideShare, shoulderPull } from "../reach";
@@ -28,6 +28,10 @@ export type ScriptStep =
   | { do: "recline"; seconds: number; backM?: number }
   /** Reach for a thing and take it. */
   | { do: "take"; hand: HandSide; thing: string }
+  /** A held vessel to the lips, tip as with the mouse, right it and draw back. Seconds at full tilt. */
+  | { do: "sip"; hand: HandSide; tipDegrees: number; seconds: number }
+  /** Lift a held glass upright over [x,z] for seconds, then lower it without letting go. */
+  | { do: "toast"; hand: HandSide; at: [number, number]; seconds: number }
   /** Carry what the hand holds to a place on the felt and lay it down; `face` "up" turns the palm up first. */
   | { do: "put"; hand: HandSide; at: [number, number]; face?: "down" | "up"; on?: string }
   /** Throw what the hand holds toward a place on the felt. */
@@ -64,6 +68,12 @@ interface Phase {
   gaze?: Vec3;
   /** A round trip. The saved phase clock alone gives both head and wrists. */
   seated?: { turn?: Quat; back: number; travel: number };
+  /** A two-way reach: first look, then lift. The head follows a long toast, not the idle wrist. */
+  drink?: {
+    turn: Quat; look: number; travel: number; lean: Vec3; peak?: number;
+    /** How far the shoulders and gaze had travelled at the last good sample. */
+    returning?: { since: number; shoulder: number; eyes: number };
+  };
 }
 interface HandNow extends HandPose {
   holds: string | null;
@@ -137,6 +147,22 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
   const pause = (hand: HandSide, seconds: number, more: Partial<Phase> = {}): Phase => ({ hand, ticks: ticks(seconds), ...more });
   const eyesFirst = (hand: HandSide, gaze: Vec3): Phase => pause(hand, stream.range(0.1, 0.2), { gaze });
   const heldShape = (world: Readonly<World>, hand: HandSide): ThingShape | null => (s[hand].holds ? port.shape(world, s[hand].holds!) : null);
+  const settledDrink = (world: Readonly<World>, hand: HandSide) => {
+    const actual = world.hands[hand];
+    if (!actual.tracked || actual.gripBlend !== 1 || actual.holds !== s[hand].holds) return null;
+    return heldShape(world, hand);
+  };
+
+  /** Match the mouse's head clearance over the entire straight segment, not just at the far end. */
+  const headWayClear = (world: Readonly<World>, by: Vec3, carried?: string): boolean => {
+    const d2 = dot(by, by);
+    const blocked = (p: Vec3, r: number) => {
+      const t = d2 > 0 ? clamp01(dot(sub(p, headAt), by) / d2) : 0;
+      return dist(p, add(headAt, scale(by, t))) < MOUSE_LEAN.headM + r;
+    };
+    return !port.solids(world).some(b => b.kind === "ball" && blocked(b.c, b.r)) &&
+      !port.all(world).some(t => t.id !== carried && blocked(t.p, Math.max(t.radius, t.halfHeight, t.halfLength ?? 0)));
+  };
 
   /** Turns one line into phases. Reads the world for where things are at this moment. */
   const expand = (step: ScriptStep, world: Readonly<World>): Phase[] => {
@@ -145,17 +171,15 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         return [pause("right", step.seconds)];
       case "gaze":
       case "recline": {
-        const metres = step.backM ?? (step.do === "recline" ? MOUSE_LEAN.mostM : 0);
+        // Non-finite numbers become null in a JSON save. Only an omitted distance means full recline.
+        const metres = step.backM === undefined ? (step.do === "recline" ? MOUSE_LEAN.mostM : 0) : step.backM;
         if (!Number.isFinite(metres) || metres < 0 || !Number.isFinite(step.seconds) || step.seconds < 0) return skip(step);
         const back = Math.min(metres, MOUSE_LEAN.mostM);
         if (back) {
           // Do not drag a reach, a held thing or the watch off the table.
           for (const side of ["left", "right"] as const)
             if (s[side].holds || dist(s[side].p, restPose(side, c).p) > 1e-6) return skip(step);
-          // Mouse head clearance, over the whole straight path to the seat back.
-          const blocked = (p: Vec3, r: number) => dist(p, [0, headAt[1], Math.max(headAt[2], Math.min(p[2], headAt[2] + back))]) < MOUSE_LEAN.headM + r;
-          if (port.solids(world).some(b => b.kind === "ball" && blocked(b.c, b.r)) ||
-              port.all(world).some(t => blocked(t.p, Math.max(t.radius, t.halfHeight, t.halfLength ?? 0)))) return skip(step);
+          if (!headWayClear(world, [0, 0, back])) return skip(step);
         }
         let turn: Quat | undefined;
         let degrees = 0;
@@ -185,6 +209,54 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         // (phases[1] is the reach to the grip: see overWhatStands)
         if (phases[1]) phases[1] = overWhatStands(world, step.hand, phases[1], shape.id);
         return fromPastIt(world, step.hand, shape, phases);
+      }
+      case "sip":
+      case "toast": {
+        const { hand, seconds } = step;
+        if (hand !== "left" && hand !== "right") return skip(step);
+        const shape = settledDrink(world, hand);
+        const hold = Math.round(seconds * hz);
+        if (!shape || !Number.isFinite(seconds) || seconds < 0 ||
+            !Number.isSafeInteger(hold) || hold > 1e9 - s.tick) return skip(step);
+        const { p } = s[hand];
+        const shoulder = shoulderOf(hand, c);
+        const other = hand === "right" ? "left" : "right";
+        const spare = shoulderOf(other, c);
+        let lean: Vec3 = [0, 0, 0], aim: Vec3 = [0, feltY, 0.12], peak: number | undefined;
+        let raised: HandPose;
+        if (step.do === "toast") {
+          if (shape.kind !== "glass" || !Array.isArray(step.at) || step.at.length !== 2) return skip(step);
+          const [x, z] = step.at;
+          if (!Number.isFinite(x) || !Number.isFinite(z) || Math.hypot(x, z) > c.seat.tableDiameterM / 2) return skip(step);
+          aim = [x, feltY + shape.halfHeight + 0.31, z];
+          raised = carryPose(hand, c, shape, aim);
+          // Keep both wrists on their arms. With the wrist and shoulders easing
+          // together the straight chord stays inside the longer endpoint radius;
+          // reserve another 12 mm for the lift above that chord.
+          const [dx, dy, dz] = sub(raised.p, shoulder);
+          const easy = Math.sqrt(Math.max(0, MOUSE_LEAN.easyM ** 2 - dy ** 2));
+          const need = Math.max(0, Math.hypot(dx, dz) - easy);
+          lean = scale(norm([dx, 0, dz]), Math.min(need, MOUSE_LEAN.mostM));
+          if (s[other].holds || dist(s[other].p, restPose(other, c).p) > 1e-6 ||
+              dist(raised.p, add(shoulder, lean)) + 0.012 > BOUND.armM ||
+              dist(s[other].p, add(spare, lean)) > BOUND.armM ||
+              !headWayClear(world, lean, shape.id)) return skip(step);
+        } else {
+          if (!(shape.kind === "glass" || shape.kind === "whiskey_bottle" || shape.kind === "beer_bottle") ||
+              !Number.isFinite(step.tipDegrees) || step.tipDegrees < 0) return skip(step);
+          peak = Math.min(shape.kind === "glass" ? SEATED_GLASS_TIP : USE.mostRad, step.tipDegrees * Math.PI / 180);
+          raised = mouthPose(hand, c, shape, { p: headAt, q: qFacing(norm(sub(aim, headAt)), [0, -1, 0.0001]) }, 0, true);
+        }
+        if (dist(p, shoulder) + 0.012 > BOUND.armM || dist(s[other].p, spare) > BOUND.armM) return skip(step);
+        const turn = qFacing(norm(sub(aim, add(headAt, lean))), [0, -1, 0.0001]);
+        const look = Math.max(ticks(0.16), Math.ceil(1.875 * hz * qAngle(headTurn(), turn) / Math.PI));
+        const lift = reach(hand, p, raised, { lift: 0.012, bow: [0, 0, 0] });
+        const travel = Math.max(ticks(0.45), lift.ticks, Math.ceil(1.875 * hz *
+          Math.max(far(lean) / MOUSE_LEAN.mPerSecond, (dist(p, raised.p) + 0.012 * Math.PI) / 2.2)));
+        const ramp = Math.ceil((peak ?? 0) * hz / USE.radPerSecond);
+        const duration = 2 * (look + travel + ramp) + hold;
+        if (duration > 1e9 - s.tick) return skip(step);
+        return [{ ...lift, ticks: duration, drink: { turn, look, travel, lean, peak } }];
       }
       case "pull": {
         const card = port.playerCards(world).find((k) => k.place === step.card);
@@ -660,6 +732,18 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
    * grasp stays. No draw from the stream.
    */
   const takenOff = (world: Readonly<World>, hand: HandSide, shape: ThingShape, pose: HandPose): HandPose => {
+    // A side grip can miss the arm limit by a fraction of a millimetre at
+    // the bottom of a vertical pickup. Turn round the glass, not through it.
+    const over = dist(pose.p, shoulderOf(hand, c)) - BOUND.armM;
+    if (shape.kind === "glass" && shape.where === "table" && over > 0 && over < 0.005 && rot(shape.q, [0, 1, 0])[1] > 0.999) {
+      for (const angle of KEEP_OFF_TURNS_DEG) {
+        const yaw = qAxis([0, 1, 0], (hand === "right" ? -1 : 1) * angle * Math.PI / 180);
+        const turned = graspPose(hand, c, shape, tidyQ(qMul(yaw, pose.q)));
+        if (dist(turned.p, shoulderOf(hand, c)) <= BOUND.armM - 0.001 &&
+            solidClear(world, hand, turned, shape.id) >= KEEP_OFF_M &&
+            solidClear(world, hand, turned, shape.id, 0, CURLS.fist) >= KEEP_OFF_M) return turned;
+      }
+    }
     // On the floor beside the chair the usual palm-down pinch can put the wrist below the
     // end of the arm even at full lean. Point the hand along the reach and stop the wrist
     // inside the two bones. The ordinary contact test still decides whether it can close.
@@ -804,6 +888,18 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
 
   /** The place a hand names for the thing it lets go THIS tick (a phase's `names`); null on every other tick. Not in the saved state: it is one tick's. */
   let named: { hand: HandSide; at: [number, number] } | null = null;
+  const roundTick = (ph: Phase, at = s.phaseTick) => Math.min(at, ph.ticks - at);
+  const drinkAt = (ph: Phase, drink: NonNullable<Phase["drink"]>, at = s.phaseTick) => {
+    const { returning, look, travel } = drink;
+    if (returning) {
+      const way = clamp01((ph.ticks - at) / (ph.ticks - returning.since));
+      const share = easeBoth(way);
+      return { way, shoulder: share * returning.shoulder, eyes: share * returning.eyes };
+    }
+    const t = roundTick(ph, at);
+    const way = clamp01((t - look) / travel);
+    return { way, shoulder: easeBoth(way), eyes: easeBoth(clamp01(t / look)) };
+  };
   const stepOnce = (world: Readonly<World>) => {
     named = null;
     stream.load(s.stream);
@@ -826,18 +922,40 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         if (ph.gaze) s.gazeTo = ph.gaze;
       }
       s.phaseTick++;
-      const u = clamp01(s.phaseTick / ph.ticks);
-      if (ph.to && s.from) {
-        const e = easeOf(ph.ease, u);
-        const arc = Math.sin(Math.PI * e);
-        h.p = tidy3(add(lerp3(s.from.p, ph.to.p, e), add([0, (ph.lift ?? 0) * arc, 0], scale(ph.bow ?? [0, 0, 0], arc))));
-        h.q = tidyQ(qSlerp(s.from.q, ph.to.q, e));
-        // the fingers lead: they are where they are going by two thirds of the way
-        const f = easeBoth(clamp01(u * 1.5));
-        h.pinch = tidy(lerp(s.from.pinch, ph.to.pinch, f));
-        h.curl = s.from.curl.map((v, i) => tidy(lerp(v, ph.to!.curl[i], f))) as FiveFingers;
+      let to = ph.to, way = clamp01(s.phaseTick / ph.ticks);
+      if (ph.drink) {
+        const { look, travel, turn, peak } = ph.drink;
+        const shape = ph.drink.returning ? null : settledDrink(world, ph.hand);
+        if (!shape && !ph.drink.returning) {
+          // Return from the actual last pose, not the far end of the toast.
+          // Ease the wrist and shoulder along the same chord: a hand frozen
+          // over the pot would stretch the arm as the player sat back.
+          const since = s.phaseTick - 1;
+          const { shoulder, eyes } = drinkAt(ph, ph.drink, since);
+          ph.drink.returning = { since, shoulder, eyes };
+          ph.ticks = since + Math.max(look, travel);
+          h.holds = null;
+          ph.to = to = { p: h.p, q: h.q, pinch: 0, curl: CURLS.open };
+          ph.lift = 0;
+          if (s.from) s.from = { ...s.from, pinch: 0, curl: CURLS.open };
+        } else if (shape && peak !== undefined) {
+          // The table alone decides if liquid flows from the moving lip.
+          const tip = Math.min(peak, Math.max(0, roundTick(ph) - look - travel) * USE.radPerSecond / hz);
+          to = mouthPose(ph.hand, c, shape, { p: headAt, q: turn }, tip, true);
+        }
+        way = drinkAt(ph, ph.drink).way;
       }
-      if (u >= 1) {
+      if (to && s.from) {
+        const e = easeOf(ph.ease, way);
+        const arc = Math.sin(Math.PI * e);
+        h.p = tidy3(add(lerp3(s.from.p, to.p, e), add([0, (ph.lift ?? 0) * arc, 0], scale(ph.bow ?? [0, 0, 0], arc))));
+        h.q = tidyQ(qSlerp(s.from.q, to.q, e));
+        // the fingers lead: they are where they are going by two thirds of the way
+        const f = easeBoth(clamp01(way * 1.5));
+        h.pinch = tidy(lerp(s.from.pinch, to.pinch, f));
+        h.curl = s.from.curl.map((v, i) => tidy(lerp(v, to.curl[i], f))) as FiveFingers;
+      }
+      if (s.phaseTick >= ph.ticks) {
         s.phases = s.phases.slice(1);
         s.phaseTick = 0;
         s.from = null;
@@ -847,7 +965,10 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     s.gaze = tidy3(lerp3(s.gaze, s.gazeTo, 0.16));
     // the lean (../reach.ts, on its flag): the head follows the shoulder of the hand that is farther out, REACH.leanMostM
     // at the most. No draw from the stream.
-    if (REACH.on) {
+    if (REACH.on && ph?.drink) {
+      // This phase already provides a complete, reversible torso path.
+      s.lean = undefined;
+    } else if (REACH.on) {
       const needs = (["left", "right"] as const).map((side) => leanFor(shoulderOf(side, c), s[side].p));
       let to = far(needs[0]!) >= far(needs[1]!) ? needs[0]! : needs[1]!;
       if (far(to) > REACH.leanMostM) to = scale(to, REACH.leanMostM / far(to));
@@ -883,7 +1004,7 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     return share > 0 ? tidy3(add(h.p, scale(s.lean, share))) : h.p;
   };
 
-  const input = (side: HandSide, back: number): HandInput => {
+  const input = (side: HandSide, back: number, follow: boolean): HandInput => {
     const h = s[side];
     const wrist: Pose = { p: wristNow(side), q: h.q };
     if (back) wrist.p = add(wrist.p, [0, 0, back]);
@@ -891,7 +1012,7 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     if (!options.fingersOnly) out.holds = h.holds;
     if (named && named.hand === side) out.sentTo = [named.at[0], named.at[1]];
     // Move the shoulders on this tick only, never a global body flag.
-    return back ? bodied(out) : out;
+    return follow ? bodied(out) : out;
   };
   const headTurn = (): Quat => qFacing(norm(sub(s.gaze, headNow())), [0, -1, 0.0001]);
 
@@ -908,12 +1029,16 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         }
       }
       // the head looks along its own -z with its -y down: the same frame as a hand's wrist
-      const ph = s.phases[0], seated = ph?.seated;
-      const share = seated ? easeBoth(clamp01(Math.min(s.phaseTick, ph.ticks - s.phaseTick) / seated.travel)) : 0;
+      const ph = s.phases[0], seated = ph?.seated, drink = ph?.drink;
+      const share = seated ? easeBoth(clamp01(roundTick(ph) / seated.travel)) : 0;
       const back = seated ? seated.back * share : 0;
-      const p = back ? add(headNow(), [0, 0, back]) : headNow();
-      const q = seated?.turn ? qSlerp(headTurn(), seated.turn, share) : headTurn();
-      return { tick: Math.max(0, s.tick), head: { p, q: tidyQ(q) }, hands: { left: input("left", back), right: input("right", back) }, presses: [] };
+      const motion = drink && drinkAt(ph, drink);
+      const lean = drink && motion ? scale(drink.lean, motion.shoulder) : null;
+      const p = lean ? add(headAt, lean) : back ? add(headNow(), [0, 0, back]) : headNow();
+      const q = drink && motion ? qSlerp(headTurn(), drink.turn, motion.eyes)
+        : seated?.turn ? qSlerp(headTurn(), seated.turn, share) : headTurn();
+      const follow = back > 0 || (lean !== null && far(lean) > 0);
+      return { tick: Math.max(0, s.tick), head: { p, q: tidyQ(q) }, hands: { left: input("left", back, follow), right: input("right", back, follow) }, presses: [] };
     },
     add(more) {
       steps.push(...more);

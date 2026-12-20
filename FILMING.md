@@ -95,6 +95,20 @@ hands.add([
 
 The first step looks up toward Sal. Angles start from the sightline to the felt, with positive yaw to the right (up to 60 degrees either way) and positive pitch up (up to 30 degrees either way). The second step keeps the current bearing and sits back. Both ease home. Seconds count only the hold. Optional `backM` defaults to zero for a look and 0.45 m for a recline. For backward travel, rest both empty hands first and leave room behind the head. Check `hands.skipped` after the run. The game decides whether anyone answers; see `tests/hands.qa5-scripted-gaze.test.ts` for the seed, start tick and replies.
 
+To film a drink, pick the glass up first. For example, on `night.later`, seed 1987, start at tick 268 with the left hand at rest:
+
+```ts
+hands.add([
+  { do: "take", hand: "right", thing: "glass.You" },
+  { do: "wait", seconds: 1 },
+  { do: "sip", hand: "right", tipDegrees: 48, seconds: 0 },
+  { do: "wait", seconds: 1.5 },
+  { do: "toast", hand: "right", at: [0, 0.16], seconds: 1 },
+]);
+```
+
+Seconds are the hold at full tilt or height. A sip tips the vessel at the mouth, then lowers it. The angle needed to drink depends on the fill; the glass stops at 55 degrees. A toast keeps the glass upright over a point on the table (x and z in metres). Try `[-0.335, 0.09]` for Vince instead of the middle. Leave the other hand resting for the lean. Neither step orders a line or a drink from the game. Check `hands.skipped` for an unsettled grip or a point out of reach. See `tests/hands.qa5-scripted-whiskey.test.ts` for separate takes.
+
 A free camera on a line, as the check runs it:
 
 ```js
