@@ -1,0 +1,34 @@
+VR Poker | B14746 | 20 Dec 2026 MT | numerical evidence, NOT a visible pickup
+
+Parent 73d2366759b6e1a03f8dc2bc25d0623999129beb tree 23a873db4d36a2d3761866f1e6553f8ab9e8d78f
+Lift   85786c85bb2ed5c8618d098415b9d77b5a1422fa tree 90378d98bb789834bb7baf1df2b8f85f71ec1968
+Each clean. Live night.later, seed 1987, byHands, no autoplay, captions off;
+readTheList, push ante with scriptFor, idle at You turn, right take highest
+asleep table ten, toss toward [1.4,0.9], rest. stack.You.12, Donnie.
+State tick = event step + 1. Centres in metres, rounded for reading.
+
+State   Parent                     Lift                         Where
+1509    1.667381 .003000 .969704    1.667381 .003000 .969704     floor
+1510     .497000 .940000 .000000    1.667381 .003000 .969704     man
+1521     .497000 .940000 .000000    1.492327 .277103 .841175     man
+1531     .497000 .940000 .000000    1.245192 .664073 .659724     man
+1545     .497000 .940000 .000000     .750791 .884431 .296723     man
+1557     .497000 .940000 .000000     .497000 .940000 .000000     man
+1558     .467828 .952259 .010114     .467828 .952259 .010114     air
+Maximum single step 1509-1557: parent 1785.521 mm to 1510; lift 49.371 mm
+to 1545. Same pathT0 1556. No player grip in this interval.
+
+Observer check: built rough bodies and Tripo heads, Sal/Vince/Donnie, no
+actor fallback. 1152x720, [2,1.47,1.85] looking at [1.25,.42,.48], 65 deg.
+The bill is visible on the floor but the lift itself is NOT shown. No images
+submitted in place of a visible comparison. Sparse preview logged missing
+resources (404; public audio media omitted) and no parts register.
+Checked independently on both full public trees: drawnOnMove returns null
+at state tick and state tick - 1 throughout states 1503..1563. No card or
+glass pose for this stack. draw.ts:2180 therefore skips ALL 48 man states
+1510..1557 on both builds. The physical change alone does not fix display.
+
+SHA-256 of 61 lines per run, JavaScript console.log with space separators,
+LF: STATE tick id where p.join(",") data.pathT0 hands.left.holds hands.right.holds
+Parent 9fd1b350bfdfc52bbc2733601001aee1cb9493d02f691bf37a0dbb1e0ffd4fbd
+Lift   8c35c0d1086c076976bdc0c9b128f1f3c635ed3719224474a9f14b2a631da209
