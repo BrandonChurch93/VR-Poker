@@ -9,6 +9,7 @@ import { scriptFor } from "../../src/hands/player-script";
 import { headLean, shoulderFor, SLEEVE } from "../../src/hands/sleeve";
 import { moneyOf, potOf, worthOf } from "../../src/scenes/table/money";
 import { scriptedHands } from "../../src/hands/sources/scripted";
+import { trackedHand } from "../../src/hands/sources/tracked";
 import { tablePort } from "../../src/hands/table-port";
 import { seatThree, MEN } from "../../src/scenes/men/nightwrists.tool";
 import { insideReach, TABLE } from "../../src/scenes/table/layout";
@@ -22,7 +23,9 @@ const camera=new THREE.PerspectiveCamera(eyesFovDegrees(config,aspect),aspect,.0
 const radius=.075; // stack bounding sphere, half-diagonal including full depth and thickness
 
 // The first instrument (57fff01a) threw keys. Their separate let-go rule never reached
-// the floor. Use the same six-arm measurement on a freely thrown banded stack.
+// the floor. dbb6ef26's cross-body cash gesture proved the floor route, but its
+// initial wrist exceeded arm length. This independent same-side visit uses XR
+// joint decoding and an ordinary seated lean, then looks away from the pile.
 it("cash leaves the player's seat: measure both arms of every seated man at the physical return",async()=>{
   await readTheList();
   const seated=await seatThree("rough");
@@ -30,11 +33,24 @@ it("cash leaves the player's seat: measure both arms of every seated man at the 
     const {engine,setSource}=startNight({preset:"night.later",seed:1987,mode:"live",byHands:true,autoplay:false});
     const w=engine.world;
     const hands=scriptedHands(config,tablePort,engine.ctx.random,[],{fingersOnly:true});
-    setSource({name:hands.name,at(tick,world){
+    let visit=-1;
+    const ease=(x:number)=>{const u=Math.max(0,Math.min(1,x));return u*u*(3-2*u);};
+    const watch=new THREE.Quaternion();
+    const rightward=new THREE.Quaternion().setFromEuler(new THREE.Euler(-.26,-1.46,0,"YXZ"));
+    setSource({name:"seat and joints",at(tick,world){
       const input=hands.at(tick,world);
       if(input.presses.length || input.hands.left.holds!==undefined || input.hands.right.holds!==undefined)
         throw Error("not a finger-only input");
-      return input;
+      if(visit<0)return input;
+      const dt=tick-visit;
+      const {left,right}=input.hands;
+      // The first turn looks down at the money. Keep looking there through
+      // release, then turn right (no game feedback and no hold/place names).
+      if(dt<=36)watch.set(...input.head.q);
+      const lean=.145*ease(dt/30)*(1-ease((dt-57)/36));
+      const p:Vec3=[0,config.seat.eyeHeightM,.9-lean];
+      const q=watch.clone().slerp(rightward,ease((dt-168)/70)).toArray();
+      return {...input,head:{p,q},hands:{left:trackedHand("left",left.joints,left),right:trackedHand("right",right.joints,right)}};
     }});
     const wait=(ready:()=>boolean)=>{
       const end=w.tick+5000;
@@ -99,8 +115,9 @@ it("cash leaves the player's seat: measure both arms of every seated man at the 
         });
       });
     };
-    const toward:[number,number]=[.35,1.36];
-    hands.add([{do:"take",hand:"right",thing:t.id},{do:"toss",hand:"right",toward},{do:"rest",hand:"right"}]);
+    const toward:[number,number]=[-.35,1.36];
+    visit=start;
+    hands.add([{do:"take",hand:"left",thing:t.id},{do:"toss",hand:"left",toward},{do:"rest",hand:"left"}]);
     let state="",minShort=Infinity,nearestWrist=Infinity,nearestPlayer=Infinity;
     for(let i=0;i<620;i++){
       const tick=w.tick, last:Vec3=[...t.p];
@@ -114,9 +131,9 @@ it("cash leaves the player's seat: measure both arms of every seated man at the 
       });
       const note=(what:string,extra:object={})=>points.push({tick,what,where:t.where,p:[...t.p],step,
         v:[...t.v],owner:t.owner,held:t.heldBy,eye:[...w.hands.head.p],view:v,player,...extra});
-      if(grip<0&&t.heldBy==="right"&&w.hands.right.holds===t.id){grip=tick;note("grip");}
+      peakPlayer=Math.max(peakPlayer,...player.map(r=>r.arm));
+      if(grip<0&&t.heldBy==="left"&&w.hands.left.holds===t.id){grip=tick;note("grip");}
       if(grip<0)continue;
-      if(release<0)peakPlayer=Math.max(peakPlayer,player[1].arm);
       if(edge<0&&Math.hypot(t.p[0],t.p[2])>TABLE.radius){edge=tick;note("edge");}
       if(reach<0&&!insideReach([t.p[0],t.p[2]])){reach=tick;note("reach");}
       if(edge>=0||reach>=0){
@@ -150,7 +167,7 @@ it("cash leaves the player's seat: measure both arms of every seated man at the 
       }
     }
     const exit=Math.min(...[edge,reach].filter(n=>n>=0));
-    console.log("CASH06",JSON.stringify({start,id:t.id,home,toward,limit,grip,release,edge,reach,exit,floor,minShort,nearestWrist,nearestPlayer,
+    console.log("LEFT06",JSON.stringify({start,id:t.id,home,toward,limit,grip,release,edge,reach,exit,floor,minShort,nearestWrist,nearestPlayer,
       pickup,actor,launch,returnTick,elapsed:returnTick-exit,fromPickup:returnTick-pickup,peakPlayer,
       armM:SLEEVE.upperArmM+SLEEVE.forearmM,largest,firstVisible,firstOutside,uninterrupted,
       final:[...t.p],where:t.where,skipped:hands.skipped,before,after:poker(),points}));
