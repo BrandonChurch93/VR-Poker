@@ -1,6 +1,6 @@
 // Buying flow, roll-breaking/change, Sal serve queue, and maxLooseOfAKind tracking (kit/13-SHOP.md, section 4).
 import { config, type ShowcaseConfig } from "../core/config";
-import type { ShopSpend } from "../core/world";
+import type { ShopBought, ShopSpend } from "../core/world";
 import { findShopItem, priceInStacks, secondsToTicks, type ShopItemId, type ShopSoundHook } from "./catalog";
 import { sanitizeNonNegFinite, sanitizeTick, sanitizeWalletCount } from "./memory";
 import { SHOP_WAIT_LIMIT_SECONDS } from "./cap";
@@ -175,6 +175,8 @@ export interface ServeGate {
   /** Only for an ordinary, as yet unasked price. Sal cannot start collecting it in this gap.
    * Does not hold a debit already asked, a paid order, or a price required before clearing room. */
   readonly holdNewPrice?: boolean;
+  /** Last delivery still being answered. Only the price of a fresh repeat can share that gap. */
+  readonly repeatOf?: Readonly<ShopBought>;
   /** Start of the take just finished in a gap while his own voice holds his turn.
    * Only the order already paid before that take can continue into a reach. */
   readonly paidTakeSince?: number;
@@ -768,8 +770,21 @@ export const stepServeQueue = (
             short.push({ orderId: next.orderId, uid: next.uid, itemId: next.itemId });
             continue;
           }
-          // Keep the head in place, unpaid. Recheck the cap and the player's cash on the next tick.
-          if (gate.holdNewPrice) break;
+          // A repeat uses only loose money not needed for poker. Never bring a
+          // roll break, clearing, or an all-in forward. The usual confirmation
+          // and physical collection must still finish before Sal reaches under.
+          if (gate.holdNewPrice) {
+            const sale = gate.repeatOf;
+            const last = buying.purchaseHistory.at(-1);
+            const hand = gate.handTakes;
+            if (!sale || !last || last.uid !== sale.uid || last.tick !== sale.tick ||
+                last.itemId !== sale.item || next.itemId !== last.itemId ||
+                next.orderedAtTick <= last.tick || next.phase !== "queued" ||
+                call.go.length || gate.dealImminent || bet > 0 || (gate.clearingBetDollars ?? 0) > 0 ||
+                !hand || hand.busy || hand.owed || hand.priceOwed || hand.rollBroken ||
+                !wallet || wallet.looseStacks * c.game.stackValue < next.paidDollars + (gate.anteOwedDollars ?? 0) ||
+                nonPotDollars(wallet, c) <= next.paidDollars) break;
+          }
           spends.push({ stacks: next.paidStacks, to: "house", what: next.itemId });
           next.phase = "taking_payment";
           next.phaseSinceTick = safeTick;

@@ -12,7 +12,7 @@ import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
 import { CLEARING, dealsCards } from "../core/dealerwork";
 import type { Ctx, FrameInfo, Inputs, Stage, System, Vec3, World } from "../core/world";
 import type { ManName, TableView } from "../game/events";
-import { MOMENT, SHOP_EVENTS } from "../talk/data";
+import { MOMENT, SHOP_EVENT, SHOP_EVENTS } from "../talk/data";
 import { ridesRest } from "../scenes/sal/puppet/rides";
 import { priceRoomOf } from "../scenes/table/owed";
 import { syncLighterLids } from "../scenes/table/bought";
@@ -195,6 +195,25 @@ const BUY_MOMENTS: ReadonlySet<string> = new Set(
   SHOP_EVENTS.flatMap(e => e.event.startsWith("buy.") && e.moment ? [e.moment] : []),
 );
 
+// The event records the last tick of the slide; the delivered order and the first
+// possible spoken word are visible one tick later. A later, unrelated line is not
+// a continuation of this sale, even if its speaker and shop moment are the same.
+const saleBeingAnswered = (world: Readonly<World>): ServeGate["repeatOf"] => {
+  const bought = world.shop.bought;
+  const last = bought.at(-1);
+  if (!last || !world.talk.speaking.length) return;
+  const again = bought.some(b => b !== last && b.item === last.item);
+  const id = SHOP_EVENT.get(again ? "buy.again" : `buy.${last.item}`)?.moment;
+  const moment = id && MOMENT.get(id);
+  if (!moment || moment.level !== 2) return;
+  return world.talk.speaking.some(line =>
+    line.what === "line" && line.momentId === id && line.cutTick === null &&
+    line.setOffTick === last.tick - 1 && last.tick <= line.startTick &&
+    line.startTick <= world.tick && world.tick < line.endTick &&
+    moment.entries.some(e => e.id === line.lineId && e.speaker === line.speaker && e.lands !== "under the line")
+  ) ? last : undefined;
+};
+
 /** His action while his hand breaks a roll of the player's: the men's own name for it (src/scenes/sal/built/rollbreak.ts, ROLL_BREAK_ACTION; held equal by tests/shop.breakguard.test.ts). */
 export const SAL_BREAKS_A_ROLL = "break a roll";
 
@@ -288,6 +307,13 @@ const serveGateOf = (world: Readonly<World>, c: ShowcaseConfig, withRoom: boolea
   // itself. The table and the actual collection still gate the reach.
   const callAtRest = sal.action === "call the ante" && ridesRest(sal);
   const holdNewPrice = !handBack && !callAtRest && sal.action !== "idle" && world.tick < sal.actionUntil;
+  // A puff is idle business with no item to put down. During the sale's own
+  // banter we may register a repeat, not start Sal's hand or interrupt a job.
+  // The actual head is only known after this tick's touches have been read.
+  const repeatOf = holdNewPrice && sal.action === "puff his cigar" && !hisStepDue &&
+    !salTakesMoney && !salDealing && !level1TalkActive && !tableWaitsOnSal &&
+    !sal.queue.length && !sal.awaits.length && !sal.inbox.some(r => r.must || r.action)
+    ? saleBeingAnswered(world) : undefined;
   // At the end of a take, his own shop line can independently hold a betting turn.
   // Only the interruptible reach can use this gap: the turn still owns his hands when
   // it starts, and the shop's clock stops until his hand returns to this order.
@@ -319,6 +345,7 @@ const serveGateOf = (world: Readonly<World>, c: ShowcaseConfig, withRoom: boolea
     ...(sal.action === "take the money" && sal.args[0] === "purchase" && world.tick < sal.actionUntil ? { collectingPrice: true } : {}),
     tableWaitsOnSal,
     ...(holdNewPrice ? { holdNewPrice: true } : {}),
+    ...(repeatOf ? { repeatOf } : {}),
     ...(afterTake !== undefined ? { paidTakeSince: afterTake } : {}),
     anteOwedDollars,
     ...(atRisk > 0 ? { clearingBetDollars: atRisk } : {}),
