@@ -1,0 +1,43 @@
+2e4a0c8cf539cc4177abd76f31b5770db9599a67
+da2de69cdf2eb560c7e28160082d4b583b0f6519
+100644 ea4916cbb0b707914830037cf864d9fd78299474 0	tests/engine.activity.test.ts
+100644 5740b5f8f584696255100a38db45f9f458e2e73d 0	tests/engine.b8-lean.test.ts
+100644 080ad0c550fedff5b482cee3fed67f08826a00cb 0	tests/engine.captionheads.test.ts
+100644 5b30693da0e6079c733581ac1b147418ba1f6d1d 0	tests/engine.captionparts.test.ts
+100644 de19f1fb588b46e3a7840e931add6c5feefb43c3 0	tests/engine.captions.test.ts
+100644 bf10b6bf996dd536aeb0395f3e1e9c6f4d8a868c 0	tests/engine.deck-hands.test.ts
+100644 c1006ab6e085ddecdab3a209a6ae1cfdf5845e44 0	tests/engine.headset-takeover.test.ts
+100644 367dda665ba0ae0d40bea403102bdd752561a337 0	tests/engine.joint-loss.test.ts
+100644 bdfe33a8bee63d993c3736beb68790fd6ec2fc5d 0	tests/engine.keys-endings.test.ts
+100644 52cb025bdd9fb05329a10a1d5077ee998ef1a365 0	tests/engine.keys-hands.test.ts
+100644 1b50df466b4841ae88c274e90b16e3a587769045 0	tests/engine.keysread.test.ts
+100644 87a396da488b4ac0606efee4156685279a6d42fc 0	tests/engine.last-stack.test.ts
+100644 597d6d13fc83428a935508f8997e8db28f4dc757 0	tests/engine.madeup.test.ts
+100644 3bebef8cfa04d68009ecb3e7502669d26eb9feb4 0	tests/engine.meninfo.test.ts
+100644 e01ebeb8cf5f4bf6a0c5461f629da38a5d95f345 0	tests/engine.mousecards.test.ts
+100644 39598638a3fcf17695c3f63f0b182419f3c4db40 0	tests/engine.pile-hands.test.ts
+100644 3417b476f36bdd9ae0a27a7fb0de760d689d792a 0	tests/engine.refund-return.test.ts
+100644 872a1eccff2b2f029bccd7b4de499d157c9511a9 0	tests/engine.rendererlabel.test.ts
+100644 ce37791d64d17325a6c565216e6c0a06ea01fa43 0	tests/engine.reviewhand.test.ts
+100644 baea628d6796673e4afbd24336ca0d82fd70b39b 0	tests/engine.stereo.test.ts
+100644 ed0bdcbac34446efcf440dbe820be401e1d07f22 0	tests/engine.test.ts
+100644 7ea15929b7a532434c888caf28577f3f17b60ffd 0	tests/engine.tierscenes.test.ts
+100644 540ca7f32fc3b6e86af871fdff9c224cab6143de 0	tests/engine.views.test.ts
+100644 3bbda3e5d8171f584d1c82ca8b52b7ff1c22105c 0	tests/engine.wordtimes.test.ts
+100644 432df14c81a60914b440fa1d6b68e4ea23502e17 0	tests/game.antenudge-hold.test.ts
+100644 0e0203c3e6fd105fa1dacc0a1d1f98d3ca08080f 0	tests/game.controller-deal-exit.test.ts
+100644 9b6e69bdc513b0bc5981f2b86db37fd0e2b43b22 0	tests/game.controller-late-exit.test.ts
+100644 712a685553f4d3ebe0a9c4f0fb5eb10f30cee2d8 0	tests/game.controller-men-exit.test.ts
+100644 e84ce3eab5db8dc4bea36dd7751f372eb5c33834 0	tests/game.controller-multi-exit.test.ts
+100644 63bc0dea8da4376ee5143d61796255f1e73a5442 0	tests/game.controller-swap-exit.test.ts
+100644 b4c906fa11569b0da59ff5341f82288e55763e9b 0	tests/game.dealerhands.test.ts
+100644 eb5b360215e8fafd7a31d509b70ddeca3cdbf294 0	tests/game.endsbyhands.test.ts
+100644 0383a719f212fd3a7ac800178e522ca2c19e338c 0	tests/game.hands.test.ts
+100644 56aa8cba710f3d89cfc3a8660a4f52d4f742a39e 0	tests/game.nextnudge.test.ts
+100644 b7de0ec66054d248cc3d2e976eeae6601e2877b5 0	tests/game.rules.test.ts
+100644 bb839219fd896b7e0183f26b5e782feb8180aaf6 0	tests/game.short-offer.test.ts
+100644 18aa0b55c11d5e9884133c42095f4764db2305a8 0	tests/game.sim.test.ts
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   13G   12G  53% /
+v20.20.2
+vitest/4.1.12 linux-x64 node-v20.20.2

@@ -1,0 +1,791 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/night14870[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe game: money, the ante, the deal[2m > [22mrule: the player starts each night with game.startMoney dollars, as game.startRolls roll and game.startStacks stacks[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe game: money, the ante, the deal[2m > [22mrule: each man starts a night with game.menStartMoney dollars[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe game: money, the ante, the deal[2m > [22mrule: Sal breaks a roll into stacks when the player needs them[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe game: money, the ante, the deal[2m > [22mrule: the ante: Sal calls for it and each player pushes game.anteStacks stack past the line[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe game: money, the ante, the deal[2m > [22mrule: the game never moves for the player: with his ante unpaid nothing is dealt[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe game: money, the ante, the deal[2m > [22mrule: Sal shuffles and deals five cards to each player from one deck of 52 cards[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe game: money, the ante, the deal[2m > [22mrule: the players' own cards are never left over from the hand before[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe game: the two rounds of betting[2m > [22mrule: the betting goes in the order game.order, and so does the draw, with Sal drawing last[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe game: the two rounds of betting[2m > [22mrule: a bet is game.betStacksBeforeDraw stack in the first round and game.betStacksAfterDraw stacks in the second[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe game: the two rounds of betting[2m > [22mrule: with no bet in front of him a player may check or bet[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe game: the two rounds of betting[2m > [22mrule: facing a bet he may call, raise by one bet, or fold[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe game: the two rounds of betting[2m > [22mrule: at most game.maxRaisesPerRound raises a round[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe game: the two rounds of betting[2m > [22mrule: anyone may open; no pair is needed[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe game: the draw[2m > [22mrule: each player still in gives up to game.maxSwap cards and Sal deals him new ones[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe game: the draw[2m > [22mrule: more than game.maxSwap cards are not taken: they go back and it is still his draw[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe game: the draw[2m > [22mrule: keeping all five, he knocks[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe game: the draw[2m > [22mrule: fold or swap: cards laid face down past the line are a fold in a betting round and a swap at the draw[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe game: the showdown and the pot[2m > [22mrule: the players still in show their cards, and the best poker hand takes the pot[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe game: the showdown and the pot[2m > [22mrule: ties are broken the usual way down to the last card[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe game: the showdown and the pot[2m > [22mrule: the ace plays high, and low only in the straight A-2-3-4-5[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe game: the showdown and the pot[2m > [22mrule: a dead-even tie splits the pot, and a stack that cannot be shared evenly stays in the middle for the next hand[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe game: the showdown and the pot[2m > [22mrule: if everyone else folds, the last player takes the pot and does not have to show[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe game: the showdown and the pot[2m > [22mrule: the winner can show a bluff once after pot_ended, without changing the payout (block B13)[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe game: the showdown and the pot[2m > [22mrule: the winner can show a bluff once after pot_pushed, without changing the payout (block B13)[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe game: the showdown and the pot[2m > [22mrule: a man who wins when everyone else folds does not have to show either[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe game: the showdown and the pot[2m > [22mrule: Sal pushes the pot to the winner, gathers the cards, and calls the next ante[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mAll in[2m > [22mrule: the player is all in when he pays with his last stacks, an ante included[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mAll in[2m > [22mrule: all in, the hand is dealt out: the draw, if it has not happened, and then the showdown; Sal does not ask the player for another bet[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mAll in[2m > [22mrule: all in, nobody bets or raises again, and no side pot is made[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mAll in[2m > [22mrule: facing a bet he cannot cover he may push in all he has: it is not too few, he is all in, and it is said as a call[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mAll in[2m > [22mrule: whatever a man put in beyond the player's amount in that round is returned to him, and a man who has not yet answered the player's amount calls it or folds[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mAll in[2m > [22mrule: out of money is never called in the middle of a hand: there he is all in; it is called when an ante comes and he cannot pay it[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mAll in[2m > [22mrule: the first time in a night the player is all in is marked, for Donnie's line (block B5)[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mRunning out: the car keys[2m > [22mlast purchase after 0 ordinary antes: count each ante once toward the keys, even on a loss[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mRunning out: the car keys[2m > [22mlast purchase after 1 ordinary antes: count each ante once toward the keys, even on a loss[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mRunning out: the car keys[2m > [22mlast purchase after 2 ordinary antes: count each ante once toward the keys, even on a loss[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mRunning out: the car keys[2m > [22mlast purchase after 3 ordinary antes: count each ante once toward the keys, even on a loss[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mRunning out: the car keys[2m > [22mlast purchase after three ordinary antes: top up for the balance and never charge twice on a tie[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mRunning out: the car keys[2m > [22mlast purchase after two ordinary antes: keeping the keys costs the men no further money[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mRunning out: the car keys[2m > [22mthe referee catches a keys deal for only the antes, an extra full match and a repeat payment[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mRunning out: the car keys[2m > [22mrule: out of money: when an ante comes and the player cannot pay it, Sal offers one last hand for the car keys[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mRunning out: the car keys[2m > [22mrule: staking the keys: each man puts the config's stacks in the middle and one hand is dealt with no betting; the player draws as usual, then the showdown[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mRunning out: the car keys[2m > [22mrule: win the keys hand: the player keeps his keys, takes the pot and the night goes on[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mRunning out: the car keys[2m > [22mrule: lose the keys hand: the night ends[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mRunning out: the car keys[2m > [22mrule: a tie on the keys hand is dealt again[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mRunning out: the car keys[2m > [22mrule: he may keep the keys in his pocket for the config's hold; then Sal says good night and the night ends[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mRunning out: the car keys[2m > [22mrule: the keys are staked only when he is out of money: with money on the table they come back[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe end of a night, and leaving[2m > [22mrule: nothing is kept between nights: the next night starts with the starting money again[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe end of a night, and leaving[2m > [22mrule: a new night is told whether last night ended bust (block A2) and whether it is the first night (block A1)[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe end of a night, and leaving[2m > [22mrule: leaving: the player can end the night at any time[32m 287[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe end of a night, and leaving[2m > [22mrule: leaving in the middle of a hand folds his cards, and what he put in the pot stays there[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mHow the player makes a move[2m > [22mrule: knocking on the table is a check, when no bet is in front of him[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mHow the player makes a move[2m > [22mrule: a knock while a bet is in front of him is not a check: it does not count, and it is still his turn[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mHow the player makes a move[2m > [22mrule: pushing stacks past the line is a bet, a call or a raise: the amount says which[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mHow the player makes a move[2m > [22mrule: sliding his cards face down past the line is a fold[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mHow the player makes a move[2m > [22mrule: too few stacks for the move do not count: they stay past the line, it is still his turn, and more stacks finish the move[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mHow the player makes a move[2m > [22mrule: stacks pushed beyond what the round allows are slid back to him[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mHow the player makes a move[2m > [22mrule: a move out of turn does not count and changes nothing[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mHow the player makes a move[2m > [22mrule: the game never moves for the player: at the ante, at his turn, at the draw and at the showdown it waits for him[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mHow the men play[2m > [22mrule: a strong hand is two pair or better; a weak hand is less than a pair[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mHow the men play[2m > [22mrule: a man is bluffing when he bets or raises with less than a pair, from that move until the hand ends[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mHow the men play[2m > [22mrule: a man stops bluffing when the draw gives him a pair or better[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mHow the men play[2m > [22mrule: looseness is the share of a man's hands below a pair with which he calls a bet before the draw; bluff is the chance he bets or raises with less than a pair each time a bet or a raise is open to him[33m 472[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mHow the men play[2m > [22mrule: the draw: every man keeps what he has made and swaps the rest: three to a pair, two to three of a kind, one to two pair, none to a straight or better[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mHow the men play[2m > [22mrule: Sal with less than a pair: bluffing he takes one card, to look like two pair; if not, he keeps his two highest cards and takes three[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mHow the men play[2m > [22mrule: Vince with less than a pair: by the book. Four of one suit, or four in a row that can be finished at either end, he takes one; if not, he keeps his two highest and takes three[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mHow the men play[2m > [22mrule: Donnie with less than a pair: he chases. Four of one suit, or four toward any straight, he takes one; three of one suit, he takes two; if not, he keeps his two highest and takes three[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mHow the men play[2m > [22mrule: the men never go broke: a man who cannot cover what he is about to pay first pulls out game.menTopUp dollars more, so a man is never all in[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mHow the men play[2m > [22mrule: every choice a man makes comes from the seeded generator: the same seed plays the same game, another seed another[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe tells, and what the player can do to the men[2m > [22mrule: Sal's tell: he puffs faster when he is bluffing, and stops when he no longer is[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe tells, and what the player can do to the men[2m > [22mrule: Vince's tell: the toothpick stops moving when his hand is good (a strong hand), not for a pair[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe tells, and what the player can do to the men[2m > [22mrule: Donnie's tell: he cannot stop grinning with good cards, and goes quiet when he is bluffing[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe tells, and what the player can do to the men[2m > [22mrule: a man the player pours a drink for shows his tell more plainly for the next game.pourTellHands hands[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe tells, and what the player can do to the men[2m > [22mrule: Vince uses what he sees: shown cards that are strong and beat his, he folds[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe tells, and what the player can do to the men[2m > [22mrule: Vince uses what he sees: shown cards that are weak and that his beat, he puts money in[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe tells, and what the player can do to the men[2m > [22mrule: cards can be shown only while he holds them[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe numbers come from the config, never typed in[2m > [22mrule: early, middle and late hands are the config's game.phases[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe numbers come from the config, never typed in[2m > [22mrule: the game's numbers are the config's[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mThe numbers come from the config, never typed in[2m > [22mrule: a game given other numbers plays by them: nothing in the rules is typed in[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mBluffs shown, slow moves and the wait before a move counts[2m > [22mrule: a man who wins without a call may show a bluff (block A11): the pot's end says he was bluffing and that nobody called, and his cards stay down[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mBluffs shown, slow moves and the wait before a move counts[2m > [22mrule: a man who made the last bet, is called, and shows less than a pair (block A11): the showdown says so[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mBluffs shown, slow moves and the wait before a move counts[2m > [22mrule: with too few stacks the turn is not over, and the nudges of game.turnNudgeSeconds run as for a slow turn[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.rules.test.ts[2m > [22mBluffs shown, slow moves and the wait before a move counts[2m > [22mrule: a move counts when the hand has let go and nothing has changed for game.commitSeconds: the made-up player's moves never count sooner[32m 136[2mms[22m[39m
+[90mstdout[2m | tests/game.dealerhands.test.ts[2m > [22m[2ma three-card draw while Sal slides the lighter[2m > [22m[2mstay after discarding during the carry
+[22m[39mMEASURED draw during delivery {
+  choice: [32m'stay'[39m,
+  slide: [33m3872[39m,
+  swap: [33m3876[39m,
+  down: [33m3934[39m,
+  release: [33m3942[39m,
+  deals: [ [33m3944[39m ],
+  firstFive: [33m3944[39m,
+  due: [33m4031[39m,
+  left: []
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.dealerhands.test.ts[2m > [22mthe reader of the dealer's hands[2m > [22mnames the take as the table does, and is under two takes at the limit[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.dealerhands.test.ts[2m > [22mthe reader of the dealer's hands[2m > [22mhis hands are the game's at rest, the take's to its last tick, the serve's only in its slide[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.dealerhands.test.ts[2m > [22mthe reader of the dealer's hands[2m > [22mB9675: reserve the exact approach/contact boundary for the game, not for an earlier exchange[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.dealerhands.test.ts[2m > [22mthe reader of the dealer's hands[2m > [22mB9675: the inbox, queue and puppet keep the deal reserved across steps, not a stand pat[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.dealerhands.test.ts[2m > [22mthe reader of the dealer's hands[2m > [22mevery step of the dealer's and a man's exchange need his hands; a man's ante, bet and show do not[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.dealerhands.test.ts[2m > [22mthe player's waiting exchange is forgotten when he is no longer in that hand (B9315)[2m > [22mhe folded: forgotten, nothing dealt[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.dealerhands.test.ts[2m > [22mthe player's waiting exchange is forgotten when he is no longer in that hand (B9315)[2m > [22manother hand is on: forgotten, nothing dealt[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.dealerhands.test.ts[2m > [22mthe player's waiting exchange is forgotten when he is no longer in that hand (B9315)[2m > [22mthe night is over: forgotten, nothing dealt[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.dealerhands.test.ts[2m > [22mthe player's waiting exchange is forgotten when he is no longer in that hand (B9315)[2m > [22mno view: forgotten, nothing dealt[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.dealerhands.test.ts[2m > [22mthe player's waiting exchange is forgotten when he is no longer in that hand (B9315)[2m > [22mTHE CONTROL: still in that hand, the same tick deals (the wait is over) and it is forgotten as dealt[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.dealerhands.test.ts[2m > [22ma replacement deal already first in Sal's queue[2m > [22mretains an order received during without displacing the draw[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.dealerhands.test.ts[2m > [22ma replacement deal already first in Sal's queue[2m > [22mretains an order received at release without displacing the draw[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.dealerhands.test.ts[2m > [22ma replacement deal already first in Sal's queue[2m > [22mdrops only the departed player's queued replacement, not the next order[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.dealerhands.test.ts[2m > [22ma replacement deal already first in Sal's queue[2m > [22mdoes not need the visitor's seat to keep an unrelated order in a partial view[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.dealerhands.test.ts[2m > [22ma three-card draw while Sal slides the lighter[2m > [22mstay after discarding during the carry[33m 4417[2mms[22m[39m
+[90mstdout[2m | tests/game.dealerhands.test.ts[2m > [22m[2ma three-card draw while Sal slides the lighter[2m > [22m[2mleave after discarding during the carry
+[22m[39mMEASURED draw during delivery {
+  choice: [32m'leave'[39m,
+  slide: [33m3872[39m,
+  swap: [33m3876[39m,
+  down: [33m3934[39m,
+  release: [33m3942[39m,
+  deals: [],
+  firstFive: [33m-1[39m,
+  due: [33m4031[39m,
+  left: [ [33m3886[39m ]
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.dealerhands.test.ts[2m > [22ma three-card draw while Sal slides the lighter[2m > [22mleave after discarding during the carry[33m 2589[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.dealerhands.test.ts[2m > [22mthe player's draw while Sal clears the table[2m > [22m'draw' at clearance age 45[33m 5577[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.dealerhands.test.ts[2m > [22mthe player's draw while Sal clears the table[2m > [22m'draw' at clearance age 47[33m 4959[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.dealerhands.test.ts[2m > [22mthe player's draw while Sal clears the table[2m > [22m'draw' at clearance age 48[33m 4345[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.dealerhands.test.ts[2m > [22mthe player's draw while Sal clears the table[2m > [22m'draw' at clearance age 225[33m 4497[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.dealerhands.test.ts[2m > [22mthe player's draw while Sal clears the table[2m > [22m'pat' at clearance age 48[33m 4274[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.dealerhands.test.ts[2m > [22mthe player's draw while Sal clears the table[2m > [22m'leave' at clearance age 48[33m 3350[2mms[22m[39m
+[90mstdout[2m | tests/game.dealerhands.test.ts[2m > [22m[2mthe game waits for the dealer's hands: night.later, autoplay, five things bought[2m > [22m[2mseed 2: nothing done with his hands is stepped while they take a price or slide a thing
+[22m[39mMEASURED seed 2, to tick 6000: ticks his hands were held: take 1500, serve 395, swap 80; ticks a step waited for them: take 0, serve 0, swap 73, by seat {"Vince":73}, longest 73, let go at the limit 0; stepped under his hands 0; the player's own exchange under them 1 (3428 cards_swapped You 3 with his hands the take's since 3272); his exchanges that waited at the table [{"since":3429,"dealt":3572,"his":true,"five":true}]; spent 105 ball 10, 1788 darts 20, 2590 dice 10, 3268 peanuts 10, 4095 beer 10; bought ["ball","darts","dice","peanuts","beer"]; card faults 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.dealerhands.test.ts[2m > [22mthe game waits for the dealer's hands: night.later, autoplay, five things bought[2m > [22mseed 2: nothing done with his hands is stepped while they take a price or slide a thing[33m 3147[2mms[22m[39m
+[90mstdout[2m | tests/game.dealerhands.test.ts[2m > [22m[2mthe game waits for the dealer's hands: night.later, autoplay, five things bought[2m > [22m[2mseed 2, THE CONTROL: the same night with the wait off steps something done with his hands under them
+[22m[39mMEASURED seed 2, the wait off, to tick 6000: stepped under his hands 0; the player's own exchange under them 1 (3428 cards_swapped You 3 with his hands the take's since 3272); his exchanges that waited at the table 0; ticks a step waited 0; card faults 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.dealerhands.test.ts[2m > [22mthe game waits for the dealer's hands: night.later, autoplay, five things bought[2m > [22mseed 2, THE CONTROL: the same night with the wait off steps something done with his hands under them[33m 3027[2mms[22m[39m
+[90mstdout[2m | tests/game.dealerhands.test.ts[2m > [22m[2mthe game waits for the dealer's hands: night.later, autoplay, five things bought[2m > [22m[2mseed 1: nothing done with his hands is stepped while they take a price or slide a thing
+[22m[39mMEASURED seed 1, to tick 6000: ticks his hands were held: take 1500, serve 395, swap 0; ticks a step waited for them: take 142, serve 170, swap 0, by seat {"Sal":170,"Donnie":142}, longest 142, let go at the limit 0; stepped under his hands 0; the player's own exchange under them 0; his exchanges that waited at the table []; spent 68 ball 10, 1668 darts 20, 2264 dice 10, 3335 peanuts 10, 4356 beer 10; bought ["ball","darts","dice","peanuts","beer"]; card faults 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.dealerhands.test.ts[2m > [22mthe game waits for the dealer's hands: night.later, autoplay, five things bought[2m > [22mseed 1: nothing done with his hands is stepped while they take a price or slide a thing[33m 3195[2mms[22m[39m
+[90mstdout[2m | tests/game.dealerhands.test.ts[2m > [22m[2mthe game waits for the dealer's hands: night.later, autoplay, five things bought[2m > [22m[2mseed 1, THE CONTROL: the same night with the wait off steps something done with his hands under them
+[22m[39mMEASURED seed 1, the wait off, to tick 6000: stepped under his hands 2 (1033 shuffle_started with his hands the serve's since 966; 3486 cards_swapped Donnie 3 with his hands the take's since 3328); the player's own exchange under them 0; his exchanges that waited at the table 0; ticks a step waited 0; card faults 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.dealerhands.test.ts[2m > [22mthe game waits for the dealer's hands: night.later, autoplay, five things bought[2m > [22mseed 1, THE CONTROL: the same night with the wait off steps something done with his hands under them[33m 3142[2mms[22m[39m
+[90mstdout[2m | tests/game.dealerhands.test.ts[2m > [22m[2ma leave while the player's new cards wait: nothing is dealt to him after it (B9315)[2m > [22m[2mseed 2: the leave pressed 10 ticks after his exchange is told
+[22m[39mMEASURED the leave row, seed 2: his exchange told 3429, dealt 3572 without a leave; THE CONTROL (no leave) from 3439: cards come into his hand 3 (3572 card.9, 3572 card.36, 3572 card.24); THE LEAVE pressed 3439: 3439 player_left; 4086 night_ended; out of the hand at 3439; cards come into his hand 0; ticks a waiting exchange was still kept after it 0; card faults 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.dealerhands.test.ts[2m > [22ma leave while the player's new cards wait: nothing is dealt to him after it (B9315)[2m > [22mseed 2: the leave pressed 10 ticks after his exchange is told[33m 6450[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.test.ts[2m > [22mthe engine[2m > [22msteps the systems in the fixed order, whatever order they were given in[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.test.ts[2m > [22mthe engine[2m > [22mgives the same state at tick N whether the ticks ran one at a time or in groups[33m 13782[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.test.ts[2m > [22mthe engine[2m > [22mplays one whole hand to its end in capture by scripted inputs, and the state shows it[33m 3108[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.test.ts[2m > [22mthe engine[2m > [22mplays a hand from moves a script names by tick, with no made-up player[33m 6371[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.test.ts[2m > [22mthe engine[2m > [22mplays one whole hand by the made-up player's hands, read by the real move reader[33m 19309[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.test.ts[2m > [22mthe engine[2m > [22mthe preset hand.whole holds one whole hand, played by the real hands, and its end[33m 9026[2mms[22m[39m
+[90mstdout[2m | tests/game.endsbyhands.test.ts
+[22m[39mMEASURED EARLY: ended on tick 11389 (kept_keys), hands over 1; spends boombox house 5, camera house 4, extinguisher house 4, clippers house 3; all in call at 7843; keys offered 9948, staked never, won 0, lost 0, kept 1; felt apart from the game's count and what is owed on 4 ticks, the longest run 1; ticks the felt's money was not whole 0; owed at the end 0; at the end the game 0/16/19/29/0, the felt 0/16/19/29/0; throws none; refused moves knock knock_facing_a_bet; referee 0
+MEASURED CALL: ended on tick 25618 (lost_keys_hand), hands over 4; spends beer house 1, cash Vince 1, cash Vince 1, ball house 1, cash Vince 1, darts house 2, cash Vince 1; all in call at 18607; keys offered 19976, staked 20353 (his hand set out on 20157), won 0, lost 1, kept 0; felt apart from the game's count and what is owed on 7 ticks, the longest run 1; ticks the felt's money was not whole 0; owed at the end 0; at the end the game 0/44/35/17/0, the felt 0/44/35/17/0; throws stack.You.13 at Vince +1200: hit Vince 1312, spend 1313; stack.You.11 at Vince +1600: hit Vince 1726, spend 1727; stack.You.10 at off +3200: no hit, back 3380; stack.You.10 at Vince +3600: hit Vince 3711, spend 3712; stack.You.8 at Vince +4000: hit Vince 4123, spend 4124; stack.You.7 at off +5200: no hit, back 5372; refused moves none; referee 0
+MEASURED SHOP: ended on tick 9145 (kept_keys), hands over 1; spends boombox house 5, camera house 4, extinguisher house 4, clippers house 3, tonic house 3; all in spending at 4256; keys offered 7704, staked never, won 0, lost 0, kept 1; felt apart from the game's count and what is owed on 5 ticks, the longest run 1; ticks the felt's money was not whole 0; owed at the end 0; at the end the game 0/19/23/19/0, the felt 0/19/23/19/0; throws none; refused moves none; referee 0
+MEASURED LEAVE: ended on tick 5803 (left), hands over 1; spends peanuts house 1, cash Sal 5; all in none; keys offered never, staked never, won 0, lost 0, kept 0; felt apart from the game's count and what is owed on 2 ticks, the longest run 1; ticks the felt's money was not whole 0; owed at the end 0; at the end the game 13/23/16/27/0, the felt 13/23/16/27/0; throws roll.You.0 at Sal +1200: hit Sal 1345, spend 1346; refused moves knock knock_facing_a_bet; referee 0
+
+[90mstdout[2m | tests/game.endsbyhands.test.ts[2m > [22m[2mevery night here: the hands had a script for every move, the game's rules held, the felt kept the money[2m > [22m[2mcall
+[22m[39mMEASURED call, prices and fines: the game spent 4, hands took 4 in 3 takes (beer 1 by Sal on 324, 123 ticks after the spend; ball 1 by Sal on 3324, 123 ticks after the spend; darts 2 by Sal on 4160, 124 ticks after the spend), still owed 0
+
+[90mstdout[2m | tests/game.endsbyhands.test.ts[2m > [22m[2mevery night here: the hands had a script for every move, the game's rules held, the felt kept the money[2m > [22m[2moverlap
+[22m[39mMEASURED overlap, prices and fines: the game spent 4, hands took 4 in 4 takes (beer 1 by Sal on 324, 123 ticks after the spend; ball 1 by Sal on 2624, 123 ticks after the spend; darts 1 by Sal on 4160, 125 ticks after the spend; darts 1 by Sal on 4460, 425 ticks after the spend), still owed 0
+
+[90mstdout[2m | tests/game.endsbyhands.test.ts[2m > [22m[2mevery night here: the hands had a script for every move, the game's rules held, the felt kept the money[2m > [22m[2mearly
+[22m[39mMEASURED early, prices and fines: the game spent 16, hands took 16 in 5 takes (boombox 5 by Sal on 416, 123 ticks after the spend; camera 3 by Sal on 1460, 516 ticks after the spend; camera 1 by Sal on 1760, 816 ticks after the spend; extinguisher 4 by Sal on 2908, 296 ticks after the spend; clippers 3 by Sal on 3940, 573 ticks after the spend), still owed 0
+
+[90mstdout[2m | tests/game.endsbyhands.test.ts[2m > [22m[2mevery night here: the hands had a script for every move, the game's rules held, the felt kept the money[2m > [22m[2mshop
+[22m[39mMEASURED shop, prices and fines: the game spent 19, hands took 19 in 6 takes (boombox 5 by Sal on 416, 123 ticks after the spend; camera 3 by Sal on 1460, 516 ticks after the spend; camera 1 by Sal on 1760, 816 ticks after the spend; extinguisher 4 by Sal on 2908, 296 ticks after the spend; clippers 3 by Sal on 3844, 524 ticks after the spend; tonic 3 by Sal on 4432, 176 ticks after the spend), still owed 0
+
+[90mstdout[2m | tests/game.endsbyhands.test.ts[2m > [22m[2mevery night here: the hands had a script for every move, the game's rules held, the felt kept the money[2m > [22m[2mleave
+[22m[39mMEASURED leave, prices and fines: the game spent 1, hands took 1 in 1 takes (peanuts 1 by Sal on 416, 123 ticks after the spend), still owed 0
+
+[90mstdout[2m | tests/game.endsbyhands.test.ts[2m > [22m[2mevery night here: the hands had a script for every move, the game's rules held, the felt kept the money[2m > [22m[2magain
+[22m[39mMEASURED again, prices and fines: the game spent 19, hands took 19 in 6 takes (boombox 5 by Sal on 416, 123 ticks after the spend; camera 3 by Sal on 1460, 516 ticks after the spend; camera 1 by Sal on 1760, 816 ticks after the spend; extinguisher 4 by Sal on 2908, 296 ticks after the spend; clippers 3 by Sal on 3844, 524 ticks after the spend; tonic 3 by Sal on 4432, 176 ticks after the spend), still owed 0
+
+[90mstdout[2m | tests/game.endsbyhands.test.ts[2m > [22m[2mCALL: purchases, cash thrown, returns, hands over, all in by a call, the keys by his hand[2m > [22m[2mthe ball price is collected during the push: three actual grips, one bet and two home
+[22m[39mMEASURED OVERLAP { game: [33m16[39m, felt: [33m16[39m } [ [32m'stack.You.10'[39m, [32m'stack.You.8'[39m, [32m'stack.You.9'[39m ] [
+  {
+    tick: [33m2624[39m,
+    n: [33m2[39m,
+    to: [32m'house'[39m,
+    hand: [32m'Sal'[39m,
+    what: [32m'ball'[39m,
+    spent: [33m2501[39m,
+    things: [ [32m'stack.You.6'[39m ],
+    left: [33m0[39m,
+    wrong: []
+  }
+] {
+  tick: [33m2748[39m,
+  bet: [33m1[39m,
+  slidBack: [33m2[39m,
+  pushed: [
+    { id: [32m'stack.You.8'[39m, units: [33m1[39m },
+    { id: [32m'stack.You.9'[39m, units: [33m1[39m },
+    { id: [32m'stack.You.10'[39m, units: [33m1[39m }
+  ],
+  pot: [ [32m'stack.You.8'[39m ],
+  back: [ [32m'stack.You.9'[39m, [32m'stack.You.10'[39m ],
+  home: [33m2783[39m,
+  gameBefore: [33m15[39m,
+  gameAfter: [33m14[39m,
+  feltBefore: [33m15[39m,
+  feltAfter: [33m14[39m
+}
+
+[90mstdout[2m | tests/game.endsbyhands.test.ts[2m > [22m[2mCALL: purchases, cash thrown, returns, hands over, all in by a call, the keys by his hand[2m > [22m[2mthree stacks pushed too many are named slid back on the move itself, with no refusal
+[22m[39mMEASURED CALL, the push too many: hand 1 tick 2875 before_draw: bet 1, slid back 3; hand 3 tick 15291 before_draw: call 2, slid back 4
+MEASURED CALL, the three slid back: on tick 2876 past his line stack.You.6 1, stack.You.8 1, stack.You.9 1, stack.You.10 1; the pot took stack.You.6; sent back stack.You.8, stack.You.9, stack.You.10; all of them asleep on his side 37 ticks after the move; his money by the game 16 then 15, on the felt less owed 16 then 15; his next move on tick 5947
+
+[90mstdout[2m | tests/game.endsbyhands.test.ts[2m > [22m[2mCALL: purchases, cash thrown, returns, hands over, all in by a call, the keys by his hand[2m > [22m[2mout of money, the keys are offered once and staked by his left hand; every man matches them; the keys hand is won or lost
+[22m[39mMEASURED CALL, the keys hand: matched by Donnie 90 ticks after the stake, Vince 382 ticks after the stake, Sal 472 ticks after the stake
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.endsbyhands.test.ts[2m > [22mevery night here: the hands had a script for every move, the game's rules held, the felt kept the money[2m > [22mcall[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.endsbyhands.test.ts[2m > [22mevery night here: the hands had a script for every move, the game's rules held, the felt kept the money[2m > [22moverlap[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.endsbyhands.test.ts[2m > [22mevery night here: the hands had a script for every move, the game's rules held, the felt kept the money[2m > [22mearly[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.endsbyhands.test.ts[2m > [22mevery night here: the hands had a script for every move, the game's rules held, the felt kept the money[2m > [22mshop[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.endsbyhands.test.ts[2m > [22mevery night here: the hands had a script for every move, the game's rules held, the felt kept the money[2m > [22mleave[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.endsbyhands.test.ts[2m > [22mevery night here: the hands had a script for every move, the game's rules held, the felt kept the money[2m > [22magain[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.endsbyhands.test.ts[2m > [22mCALL: purchases, cash thrown, returns, hands over, all in by a call, the keys by his hand[2m > [22mthe three purchases and the four stacks that hit Vince are the night's only spends; the two thrown off the table come home unspent[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.endsbyhands.test.ts[2m > [22mCALL: purchases, cash thrown, returns, hands over, all in by a call, the keys by his hand[2m > [22mthe ball price is collected during the push: three actual grips, one bet and two home[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.endsbyhands.test.ts[2m > [22mCALL: purchases, cash thrown, returns, hands over, all in by a call, the keys by his hand[2m > [22mthree stacks pushed too many are named slid back on the move itself, with no refusal[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.endsbyhands.test.ts[2m > [22mCALL: purchases, cash thrown, returns, hands over, all in by a call, the keys by his hand[2m > [22mhe goes all in once, by a call his hand pushed; hands end before it and the money moves at each[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.endsbyhands.test.ts[2m > [22mCALL: purchases, cash thrown, returns, hands over, all in by a call, the keys by his hand[2m > [22mout of money, the keys are offered once and staked by his left hand; every man matches them; the keys hand is won or lost[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.endsbyhands.test.ts[2m > [22mEARLY: a real call outranks the queued tonic; its one refusal takes and delivers nothing[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.endsbyhands.test.ts[2m > [22mSHOP: bust by purchases alone[2m > [22mfive purchases take all he has; he is all in by spending; the two after are refused and spend nothing[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.endsbyhands.test.ts[2m > [22mSHOP: bust by purchases alone[2m > [22mthe keys are offered at the next ante and kept: the hold runs out and the night ends with the keys his[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.endsbyhands.test.ts[2m > [22mLEAVE: a purchase, the roll thrown at Sal, then the watch[2m > [22mthe roll is Sal's by one spend of the roll's worth, unbroken; the peanuts are the other spend[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.endsbyhands.test.ts[2m > [22mLEAVE: a purchase, the roll thrown at Sal, then the watch[2m > [22mthe watch and its leave, pressed after the first hand is over, end the night with what the game says he has[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.endsbyhands.test.ts[2m > [22manother night[2m > [22meach night begins whole with the memory the one before left: one night more played, and whether the last was a bust[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.endsbyhands.test.ts[2m > [22manother night[2m > [22mSHOP played again after LEAVE is the night it was after CALL, to the event and the tick[32m 1[2mms[22m[39m
+[90mstdout[2m | tests/engine.keys-hands.test.ts[2m > [22m[2mthe staked keys and the player's own hand: what he may do, what he may not, and what is true after[2m > [22m[2ma tie, then a win: the staked ring stays out of his hand in the pot and at the tie; won, it is his: at rest on his side it is taken up and laid down with no second stake; hand 3 and his ante follow
+[22m[39mMEASURED tie then win: staked t10053, tied t13195, won t16680, on its way from t16680 for 51 ticks with the hand (in it on 0), at rest 21.8 mm from its home, his ante t18000; $140 of 610
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.keys-hands.test.ts[2m > [22mthe staked keys and the player's own hand: what he may do, what he may not, and what is true after[2m > [22ma tie, then a win: the staked ring stays out of his hand in the pot and at the tie; won, it is his: at rest on his side it is taken up and laid down with no second stake; hand 3 and his ante follow[33m 27091[2mms[22m[39m
+[90mstdout[2m | tests/engine.keys-hands.test.ts[2m > [22m[2mthe staked keys and the player's own hand: what he may do, what he may not, and what is true after[2m > [22m[2ma loss: the lost ring stays out of his hand in the pot, on its way to Sal and on Sal's side; the night ends by lost_keys_hand
+[22m[39mMEASURED loss: staked t10053, lost t14820, on its way from t14873, night ended t15677; the take on Sal's side had null / null
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.keys-hands.test.ts[2m > [22mthe staked keys and the player's own hand: what he may do, what he may not, and what is true after[2m > [22ma loss: the lost ring stays out of his hand in the pot, on its way to Sal and on Sal's side; the night ends by lost_keys_hand[33m 21439[2mms[22m[39m
+[90mstdout[2m | tests/engine.keys-hands.test.ts[2m > [22m[2mthe staked keys and the player's own hand: what he may do, what he may not, and what is true after[2m > [22m[2ma win, and a fresh pinch on his own won keys on their way home, which is legal: they come into his hand and leave it when it opens (no stuck hold), nothing is staked again (no re-stake), the night goes on (no forced end): hand 3 and his ante
+[22m[39mMEASURED win, pinch on the way: won t14114, in his hand from t14127 for 58 ticks (0 of them still on a way), let go 1 ticks after the hand opened, at rest 0.0 mm from its home, his ante t15347
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.keys-hands.test.ts[2m > [22mthe staked keys and the player's own hand: what he may do, what he may not, and what is true after[2m > [22ma win, and a fresh pinch on his own won keys on their way home, which is legal: they come into his hand and leave it when it opens (no stuck hold), nothing is staked again (no re-stake), the night goes on (no forced end): hand 3 and his ante[33m 20308[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.activity.test.ts[2m > [22mphysical outcomes reach the other seats once, on the game clock[2m > [22mleaves a neutral player alone; only a pour reaching a man changes his tell[33m 772[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.activity.test.ts[2m > [22mphysical outcomes reach the other seats once, on the game clock[2m > [22mdoes not duplicate shop reactions, contact noises, or a sound-only event[32m 23[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.activity.test.ts[2m > [22mphysical outcomes reach the other seats once, on the game clock[2m > [22mjoins two settled faces only for distinct dice from the same pair and throw[32m 37[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.activity.test.ts[2m > [22mphysical outcomes reach the other seats once, on the game clock[2m > [22mholds help open through a long press, speaks on opening only and resets on a new night[33m 1539[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.activity.test.ts[2m > [22mphysical outcomes reach the other seats once, on the game clock[2m > [22mrequires actual possession of the ranking card, not a hand reaching for it[32m 42[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.activity.test.ts[2m > [22mphysical outcomes reach the other seats once, on the game clock[2m > [22mobserves the lamp switch, not the request, and keeps the original time of a successful pull[32m 165[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.activity.test.ts[2m > [22mphysical outcomes reach the other seats once, on the game clock[2m > [22mC8.03: the hand pulls the actual chain, and all three answers start while the lamp is out[33m 523[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.activity.test.ts[2m > [22mphysical outcomes reach the other seats once, on the game clock[2m > [22mcancels a stare when the player looks back at the table; sustained eye contact sets off real dialogue[33m 852[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.activity.test.ts[2m > [22mphysical outcomes reach the other seats once, on the game clock[2m > [22mrequires a continuous half second aimed at the neighbour's actual cards, and a new lean after leaving[32m 242[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.activity.test.ts[2m > [22mphysical outcomes reach the other seats once, on the game clock[2m > [22mlooks toward a lit sign for two seconds and leans away for one, without per-frame repeats[32m 231[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.activity.test.ts[2m > [22mphysical outcomes reach the other seats once, on the game clock[2m > [22mtolerates a brief glance away from the pink light and emits look.pink_light.end after 0.5 s away[32m 204[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.activity.test.ts[2m > [22mthe player's view, actual timers and the answering faces[2m > [22ma glance lifts only one brow without buying an answer; leaving and coming back starts over[33m 503[2mms[22m[39m
+[90mstdout[2m | tests/engine.activity.test.ts[2m > [22m[2mthe player's view, actual timers and the answering faces[2m > [22m[2mVince waits for five seconds, holds his second look beyond his line and releases it, never stealing a bet
+[22m[39mVince, two actual looks [ [33m180[39m, [33m1020[39m ] [
+  {
+    lineId: [32m'C11.06'[39m,
+    speaker: [32m'Vince'[39m,
+    what: [32m'line'[39m,
+    startTick: [33m480[39m,
+    setOffTick: [33m480[39m,
+    endTick: [33m530[39m,
+    cutTick: [1mnull[22m,
+    momentId: [32m'C11.m02'[39m
+  },
+  {
+    lineId: [32m'C11.08'[39m,
+    speaker: [32m'Vince'[39m,
+    what: [32m'line'[39m,
+    startTick: [33m1320[39m,
+    setOffTick: [33m1320[39m,
+    endTick: [33m1408[39m,
+    cutTick: [1mnull[22m,
+    momentId: [32m'C11.m02'[39m
+  }
+] { watched: [33m169[39m, after: [33m116[39m }
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.activity.test.ts[2m > [22mthe player's view, actual timers and the answering faces[2m > [22mVince waits for five seconds, holds his second look beyond his line and releases it, never stealing a bet[33m 1384[2mms[22m[39m
+[90mstdout[2m | tests/engine.activity.test.ts[2m > [22m[2mthe player's view, actual timers and the answering faces[2m > [22m[2mSal stares through the long silence, then blinks first on his last answer
+[22m[39mSal, second stare [
+  {
+    lineId: [32m'C11.01'[39m,
+    speaker: [32m'Sal'[39m,
+    what: [32m'line'[39m,
+    startTick: [33m480[39m,
+    setOffTick: [33m480[39m,
+    endTick: [33m537[39m,
+    cutTick: [1mnull[22m,
+    momentId: [32m'C11.m01'[39m
+  },
+  {
+    lineId: [32m'C11.04'[39m,
+    speaker: [32m'Sal'[39m,
+    what: [32m'line'[39m,
+    startTick: [33m1320[39m,
+    setOffTick: [33m1320[39m,
+    endTick: [33m1535[39m,
+    cutTick: [1mnull[22m,
+    momentId: [32m'C11.m01'[39m
+  },
+  {
+    lineId: [32m'C11.05'[39m,
+    speaker: [32m'Sal'[39m,
+    what: [32m'line'[39m,
+    startTick: [33m1655[39m,
+    setOffTick: [33m1320[39m,
+    endTick: [33m1757[39m,
+    cutTick: [1mnull[22m,
+    momentId: [32m'C11.m01'[39m
+  }
+] { inGap: [33m30[39m, shut: [33m2[39m }
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.activity.test.ts[2m > [22mthe player's view, actual timers and the answering faces[2m > [22mSal stares through the long silence, then blinks first on his last answer[33m 1371[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.activity.test.ts[2m > [22mthe player's view, actual timers and the answering faces[2m > [22mDonnie's actual head, not his seat, yields one C11.10 after a continuous five seconds[33m 1025[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 93[2m > [22man idle player: two nudges, the config's own seconds after the turn came, never paid, no hold[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 93[2m > [22mA: an ante committed on the very tick the wait runs out is taken and not nudged; one tick later it is nudged first[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 93[2m > [22mA: a move that is refused on that tick does not stop the nudge: he is refused and nudged on the same tick[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 93[2m > [22mB: a stack let go before the wait runs out, still in reading: no nudge, and the ante is taken on the reader's commit tick[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 93[2m > [22mB: no hold without end. A reading that slides on every tick delays each nudge by the commit time exactly, and pays nothing[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 93[2m > [22mB: a stack taken back is nudged on the tick the reader lets it go; the second nudge keeps its own tick[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 93[2m > [22mB: a push that is refused at its commit is nudged on that same tick[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 93[2m > [22mB: stale readings, readings that are not whole and readings that are no ante hold nothing and pay nothing: the idle night, event for event[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 93[2m > [22mB: a hold never begins after its nudge was told, and the second nudge is held in its own right[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 93[2m > [22mleaving the table is no payment: on the due tick and inside a hold, no ante of his is paid and nothing is told after it[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 1987[2m > [22man idle player: two nudges, the config's own seconds after the turn came, never paid, no hold[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 1987[2m > [22mA: an ante committed on the very tick the wait runs out is taken and not nudged; one tick later it is nudged first[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 1987[2m > [22mA: a move that is refused on that tick does not stop the nudge: he is refused and nudged on the same tick[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 1987[2m > [22mB: a stack let go before the wait runs out, still in reading: no nudge, and the ante is taken on the reader's commit tick[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 1987[2m > [22mB: no hold without end. A reading that slides on every tick delays each nudge by the commit time exactly, and pays nothing[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 1987[2m > [22mB: a stack taken back is nudged on the tick the reader lets it go; the second nudge keeps its own tick[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 1987[2m > [22mB: a push that is refused at its commit is nudged on that same tick[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 1987[2m > [22mB: stale readings, readings that are not whole and readings that are no ante hold nothing and pay nothing: the idle night, event for event[32m 14[2mms[22m[39m
+[90mstdout[2m | tests/game.antenudge-hold.test.ts[2m > [22m[2ma hold ends with its own ante, and his turn's nudges keep their ticks[2m > [22m[2mseed 93: hand 1's ante is held and paid; hand 2's idle ante is nudged on its own ticks though hand 1's reading is still handed in
+[22m[39mMEASURED seed 93: hand 1 paid 623 (held from 570); his turn came 1383, its nudges 2102; hand 2 turn to pay 4735, nudged 5094, 5634
+
+[90mstdout[2m | tests/game.antenudge-hold.test.ts[2m > [22m[2ma hold ends with its own ante, and his turn's nudges keep their ticks[2m > [22m[2mseed 1987: hand 1's ante is held and paid; hand 2's idle ante is nudged on its own ticks though hand 1's reading is still handed in
+[22m[39mMEASURED seed 1987: hand 1 paid 623 (held from 570); his turn came 1498, its nudges 2217; hand 2 turn to pay 4732, nudged 5091, 5631
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 1987[2m > [22mB: a hold never begins after its nudge was told, and the second nudge is held in its own right[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 1987[2m > [22mleaving the table is no payment: on the due tick and inside a hold, no ante of his is paid and nothing is told after it[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 7[2m > [22man idle player: two nudges, the config's own seconds after the turn came, never paid, no hold[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 7[2m > [22mA: an ante committed on the very tick the wait runs out is taken and not nudged; one tick later it is nudged first[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 7[2m > [22mA: a move that is refused on that tick does not stop the nudge: he is refused and nudged on the same tick[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 7[2m > [22mB: a stack let go before the wait runs out, still in reading: no nudge, and the ante is taken on the reader's commit tick[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 7[2m > [22mB: no hold without end. A reading that slides on every tick delays each nudge by the commit time exactly, and pays nothing[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 7[2m > [22mB: a stack taken back is nudged on the tick the reader lets it go; the second nudge keeps its own tick[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 7[2m > [22mB: a push that is refused at its commit is nudged on that same tick[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 7[2m > [22mB: stale readings, readings that are not whole and readings that are no ante hold nothing and pay nothing: the idle night, event for event[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 7[2m > [22mB: a hold never begins after its nudge was told, and the second nudge is held in its own right[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22mthe ante's nudge and a player who is already paying, seed 7[2m > [22mleaving the table is no payment: on the due tick and inside a hold, no ante of his is paid and nothing is told after it[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22ma hold ends with its own ante, and his turn's nudges keep their ticks[2m > [22mseed 93: hand 1's ante is held and paid; hand 2's idle ante is nudged on its own ticks though hand 1's reading is still handed in[32m 34[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22ma hold ends with its own ante, and his turn's nudges keep their ticks[2m > [22mseed 1987: hand 1's ante is held and paid; hand 2's idle ante is nudged on its own ticks though hand 1's reading is still handed in[32m 57[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.antenudge-hold.test.ts[2m > [22ma hold ends with its own ante, and his turn's nudges keep their ticks[2m > [22ma committed fold on the exact tick a turn's wait runs out cancels the reminder[32m 2[2mms[22m[39m
+[90mstdout[2m | tests/engine.deck-hands.test.ts[2m > [22m[2mthe deck and the discards under the player's hand while a hand is played[2m > [22m[2mthe deal: with a man's dealt card lying, a take at the deck's top card takes no card
+[22m[39mMEASURED deal: take at card.50 (14h), top of 32 deck cards, from tick 4639: no card of the deck in his hand, nothing in either hand on any tick; a card still in the pile moved at most 0.0 mm; his dollars 0 of 610 before and after; closings told: none
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.deck-hands.test.ts[2m > [22mthe deck and the discards under the player's hand while a hand is played[2m > [22mthe deal: with a man's dealt card lying, a take at the deck's top card takes no card[33m 5515[2mms[22m[39m
+[90mstdout[2m | tests/engine.deck-hands.test.ts[2m > [22m[2mthe deck and the discards under the player's hand while a hand is played[2m > [22m[2mthe draw: a take at the deck's top card takes no card
+[22m[39mMEASURED draw: take at card.50 (14h), top of 32 deck cards, from tick 5056: no card of the deck in his hand, nothing in either hand on any tick; a card still in the pile moved at most 0.0 mm; his dollars 0 of 610 before and after; closings told: none
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.deck-hands.test.ts[2m > [22mthe deck and the discards under the player's hand while a hand is played[2m > [22mthe draw: a take at the deck's top card takes no card[33m 4808[2mms[22m[39m
+[90mstdout[2m | tests/engine.deck-hands.test.ts[2m > [22m[2mthe deck and the discards under the player's hand while a hand is played[2m > [22m[2mthe showdown: with a man's shown card lying, a take at the discards' top card takes no card
+[22m[39mMEASURED showdown: take at card.19 (6s), top of 9 discards, from tick 8004: no discard in his hand, nothing in either hand on any tick; a card still in the pile moved at most 0.0 mm; his dollars 0 of 610 before and after; closings told: none
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.deck-hands.test.ts[2m > [22mthe deck and the discards under the player's hand while a hand is played[2m > [22mthe showdown: with a man's shown card lying, a take at the discards' top card takes no card[33m 8471[2mms[22m[39m
+[90mstdout[2m | tests/engine.deck-hands.test.ts[2m > [22m[2mthe deck and the discards under the player's hand while a hand is played[2m > [22m[2mbetween hands: a take at the top card of the deck Sal has gathered takes no card
+[22m[39mMEASURED gathered deck: take at card.28 (9c), top of 52 deck cards, from tick 9829: no card of the deck in his hand, nothing in either hand on any tick; a card still in the pile moved at most 0.0 mm; his dollars 0 of 610 before and after; closings told: none
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.deck-hands.test.ts[2m > [22mthe deck and the discards under the player's hand while a hand is played[2m > [22mbetween hands: a take at the top card of the deck Sal has gathered takes no card[33m 12161[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.test.ts[2m > [22mthe engine[2m > [22mplays the night on paper, happening for happening, with the real talk joined[33m 150690[2mms[22m[39m
+[90mstdout[2m | tests/engine.deck-hands.test.ts[2m > [22m[2mthe deck and the discards under the player's hand while a hand is played[2m > [22m[2mthe positive control: his own card, let fall from his hand at his draw, is back in his row, and his row is his to take up again
+[22m[39mMEASURED control: card.0 (2c) fell at tick 6882: {"where":"table","heldBy":null,"seat":"You","spot":"row","stage":"draw"} at -0.148, 0.740, 0.418
+MEASURED control: the take at his row had fan.You / fan.You; card.0 (2c) in his left hand on 84 ticks
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.deck-hands.test.ts[2m > [22mthe deck and the discards under the player's hand while a hand is played[2m > [22mthe positive control: his own card, let fall from his hand at his draw, is back in his row, and his row is his to take up again[33m 6258[2mms[22m[39m
+[90mstdout[2m | tests/engine.deck-hands.test.ts[2m > [22m[2ma man's dealt card under the player's hand, away from the deck[2m > [22m[2ma close on Donnie's own card leaves it with him and draws one warning
+[22m[39mMEASURED dealt card: card.51 {
+  close: [33m4656[39m,
+  cardMm: [33m44.84138266580695[39m,
+  deckMm: [33m284.999802875424[39m,
+  replies: [
+    {
+      speaker: [32m'Donnie'[39m,
+      id: [32m'B8.06'[39m,
+      words: [32m"No peeking! That's my move."[39m,
+      tick: [33m4668[39m
+    }
+  ],
+  held: [1mnull[22m,
+  balance: [ [33m0[39m, [33m610[39m ]
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.deck-hands.test.ts[2m > [22ma man's dealt card under the player's hand, away from the deck[2m > [22ma close on Donnie's own card leaves it with him and draws one warning[33m 4065[2mms[22m[39m
+[90mstdout[2m | tests/engine.pile-hands.test.ts[2m > [22m[2mthe deck and the discards under the player's hand while a hand is played[2m > [22m[2mthe deal: with a man's dealt card lying, a take at the deck's top card takes no card
+[22m[39mMEASURED deal: take at card.50 (14h), top of 32 deck cards, from tick 4639: no card of the deck in his hand, nothing in either hand on any tick; a card still in the pile moved at most 0.0 mm; his dollars 0 of 610 before and after; closings told: none
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.pile-hands.test.ts[2m > [22mthe deck and the discards under the player's hand while a hand is played[2m > [22mthe deal: with a man's dealt card lying, a take at the deck's top card takes no card[33m 5252[2mms[22m[39m
+[90mstdout[2m | tests/engine.pile-hands.test.ts[2m > [22m[2mthe deck and the discards under the player's hand while a hand is played[2m > [22m[2mthe draw: a take at the deck's top card takes no card
+[22m[39mMEASURED draw: take at card.50 (14h), top of 32 deck cards, from tick 5056: no card of the deck in his hand, nothing in either hand on any tick; a card still in the pile moved at most 0.0 mm; his dollars 0 of 610 before and after; closings told: none
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.pile-hands.test.ts[2m > [22mthe deck and the discards under the player's hand while a hand is played[2m > [22mthe draw: a take at the deck's top card takes no card[33m 4614[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.test.ts[2m > [22mtakes[2m > [22ma take made twice is the same file[33m 18758[2mms[22m[39m
+[90mstdout[2m | tests/engine.pile-hands.test.ts[2m > [22m[2mthe deck and the discards under the player's hand while a hand is played[2m > [22m[2mthe showdown: with a man's shown card lying, a take at the discards' top card takes no card
+[22m[39mMEASURED showdown: take at card.19 (6s), top of 9 discards, from tick 8004: no discard in his hand, nothing in either hand on any tick; a card still in the pile moved at most 0.0 mm; his dollars 0 of 610 before and after; closings told: none
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.pile-hands.test.ts[2m > [22mthe deck and the discards under the player's hand while a hand is played[2m > [22mthe showdown: with a man's shown card lying, a take at the discards' top card takes no card[33m 8467[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.test.ts[2m > [22mtakes[2m > [22ma frame read alone from the take is the frame of a run[33m 9905[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.test.ts[2m > [22mtakes[2m > [22mwrites down every sound event of the night so far[33m 9826[2mms[22m[39m
+[90mstdout[2m | tests/engine.pile-hands.test.ts[2m > [22m[2mthe deck and the discards under the player's hand while a hand is played[2m > [22m[2mbetween hands: a take at the top card of the deck Sal has gathered takes no card
+[22m[39mMEASURED gathered deck: take at card.28 (9c), top of 52 deck cards, from tick 9829: no card of the deck in his hand, nothing in either hand on any tick; a card still in the pile moved at most 0.0 mm; his dollars 0 of 610 before and after; closings told: none
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.pile-hands.test.ts[2m > [22mthe deck and the discards under the player's hand while a hand is played[2m > [22mbetween hands: a take at the top card of the deck Sal has gathered takes no card[33m 12423[2mms[22m[39m
+[90mstdout[2m | tests/engine.pile-hands.test.ts[2m > [22m[2mthe deck and the discards under the player's hand while a hand is played[2m > [22m[2mthe positive control: his own card, let fall from his hand at his draw, is back in his row, and his row is his to take up again
+[22m[39mMEASURED control: card.0 (2c) fell at tick 6882: {"where":"table","heldBy":null,"seat":"You","spot":"row","stage":"draw"} at -0.148, 0.740, 0.418
+MEASURED control: the take at his row had fan.You / fan.You; card.0 (2c) in his left hand on 84 ticks
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.pile-hands.test.ts[2m > [22mthe deck and the discards under the player's hand while a hand is played[2m > [22mthe positive control: his own card, let fall from his hand at his draw, is back in his row, and his row is his to take up again[33m 6082[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.keys-endings.test.ts[2m > [22mkeys and game endings end-to-end (GAUNTLET rows 7 and 8)[2m > [22mthe last lighter at the ante: the three original stacks stay on the felt, and the winner gets all fifteen[33m 6068[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.keys-endings.test.ts[2m > [22mkeys and game endings end-to-end (GAUNTLET rows 7 and 8)[2m > [22mkept keys plays B12.19 uncut, flips ui.screen only on game.over, dims lamp, and marks lastNightBust[33m 5112[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.keys-endings.test.ts[2m > [22mkeys and game endings end-to-end (GAUNTLET rows 7 and 8)[2m > [22mkeys tie re-deals without ending night, winning keys continues to hand 3, and later clean leave clears lastNightBust[33m 9141[2mms[22m[39m
+[90mstdout[2m | tests/engine.keys-endings.test.ts[2m > [22m[2mkeys and game endings end-to-end (GAUNTLET rows 7 and 8)[2m > [22m[2mlosing pays the cash winner but Sal takes the single staked ring on his grab before the light goes down
+[22m[39mkeys loss {
+  lostAt: [33m13538[39m,
+  grab: [33m13594[39m,
+  moved: [33m13594[39m,
+  down: [33m13641[39m,
+  end: [33m14395[39m,
+  from: [ [33m-0.105[39m, [33m0.744[39m, [33m0.032[39m ],
+  to: [ [33m-0.0359[39m, [33m0.744[39m, [33m-0.4657[39m ],
+  owner: [32m'Sal'[39m,
+  cues: [ [33m13594[39m ]
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.keys-endings.test.ts[2m > [22mkeys and game endings end-to-end (GAUNTLET rows 7 and 8)[2m > [22mlosing pays the cash winner but Sal takes the single staked ring on his grab before the light goes down[33m 5659[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.keys-endings.test.ts[2m > [22mkeys and game endings end-to-end (GAUNTLET rows 7 and 8)[2m > [22mwatch.leave during keys_offer ends cleanly without keys_kept, plays farewell uncut, and marks lastNightBust[33m 3450[2mms[22m[39m
+[90mstdout[2m | tests/game.sim.test.ts[2m > [22m[2m10,000 simulated hands with legal and illegal moves[2m > [22m[2mplays at least 10,000 hands to the end
+[22m[39mMEASURED: 10000 hands in 1021 nights; 583833 happenings; 199946 actions checked by the referee; 165235 tries by the player, 59273 counted, 105962 refused {"refused out_of_turn":10317,"refused not_now":82548,"refused not_out_of_money":6301,"refused too_few":811,"refused knock_facing_a_bet":3665,"refused bad_cards":1784,"refused too_many_cards":536}; 1155 all ins, 832 keys hands, 0 keys hands dealt again, 0 split pots, 1112 top-ups; nights ended {"lost_keys_hand":729,"left":119,"kept_keys":173}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.sim.test.ts[2m > [22m10,000 simulated hands with legal and illegal moves[2m > [22mplays at least 10,000 hands to the end[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.sim.test.ts[2m > [22m10,000 simulated hands with legal and illegal moves[2m > [22mrule: no illegal move is ever accepted, and no hand fails to finish[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.sim.test.ts[2m > [22m10,000 simulated hands with legal and illegal moves[2m > [22mrule: money is never made or lost except where the rules say (checked after every happening)[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.sim.test.ts[2m > [22m10,000 simulated hands with legal and illegal moves[2m > [22mthe storm reached the hard corners: every kind of refusal, all in, the keys, a top-up, every way a night ends[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.sim.test.ts[2m > [22mthe same storm with money spent at the table (kit/13-SHOP.md: money that runs out by spending is money lost at cards)[2m > [22mrule: spending never makes or loses money, and no illegal move is accepted[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.short-offer.test.ts[2m > [22mwithdraws only settled physical units, never the named share or an in-flight piece[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.short-offer.test.ts[2m > [22mdoes not remove a named-only contribution, or count a rearrangement as new money[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.short-offer.test.ts[2m > [22mcounts repeated withdrawals once, never a quick re-grip during motion or an equal swap[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.short-offer.test.ts[2m > [22mdoes not fund a named partial from a busy offer, but accepts equal replacements and full named pushes[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.short-offer.test.ts[2m > [22mdoes not carry a deficit over a complete withdrawal, even between reader updates[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.short-offer.test.ts[2m > [22mclears a withdrawn short before a named partial and before a roll pays the full amount[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.short-offer.test.ts[2m > [22ma real mouse retrieves and re-offers the same stack; only two actual stacks pay[33m 31955[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.short-offer.test.ts[2m > [22ma latched short will not fund A from the pile; laying it back restores the top-up[33m 11702[2mms[22m[39m
+[90mstdout[2m | tests/engine.reviewhand.test.ts[2m > [22m[2mthe take of the review piece "One hand at the table" (preset review.hand)
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[90mstdout[2m | tests/engine.reviewhand.test.ts[2m > [22m[2mthe take of the review piece "One hand at the table" (preset review.hand)[2m > [22m[2mthe hand: every man's move is his own by his rules, the log holds the 23 rows in order and no other voice row, and the departures are four
+[22m[39mreview.hand, seed 27 (seeds tried: 27): starts at tick 7761 of the night; 23 voice rows, the first 119 and the last 8921 ticks in; hand_ended 9252 ticks in; 1 row at another moment, 3 past a tell.
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.reviewhand.test.ts[2m > [22mthe take of the review piece "One hand at the table" (preset review.hand)[2m > [22mthe preset's rows are the piece's 23 rows, in the piece's order[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.reviewhand.test.ts[2m > [22mthe take of the review piece "One hand at the table" (preset review.hand)[2m > [22mthe hand: every man's move is his own by his rules, the log holds the 23 rows in order and no other voice row, and the departures are four[33m 31419[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.test.ts[2m > [22mtakes[2m > [22mevery preset of the game starts where it says[33m 129546[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.test.ts[2m > [22mtakes[2m > [22mdeals the player the cards the address names[33m 1733[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.test.ts[2m > [22mthe modes and the review menu's line[2m > [22mautopilot plays by itself; live play waits for the player and takes his moves by name[33m 7503[2mms[22m[39m
+[90mstdout[2m | tests/engine.reviewhand.test.ts[2m > [22m[2mthe take of the review piece "One hand at the table" (preset review.hand)[2m > [22m[2mthe take is the same bytes twice, holds exactly the 23 rows and carries its record
+[22m[39mreview.hand: the take twice, sha256 3465f39b7d6fdb47d1fe8c12e449c8e0f5d72361705eaa8edae91975dd831f9a both times (Node, the list read as the page reads it; 231015095 characters).
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.reviewhand.test.ts[2m > [22mthe take of the review piece "One hand at the table" (preset review.hand)[2m > [22mthe take is the same bytes twice, holds exactly the 23 rows and carries its record[33m 90583[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.reviewhand.test.ts[2m > [22mthe take of the review piece "One hand at the table" (preset review.hand)[2m > [22mthe picked rows reach the talk through this preset alone, and in a take alone[33m 26549[2mms[22m[39m
+[90mstdout[2m | tests/engine.refund-return.test.ts[2m > [22m[2mlast stack: refund, serialize, sit again and hear the right greeting
+[22m[39m{"route":"refund","end":5353,"spent":200,"returned":10,"closing":[["B12.04",4530,4633,null,false],["E9.03",4715,4944,null,false],["E9.04",4956,5193,null,false],["E9.05",5238,5317,null,false]],"receipt":[{"kind":"out_of_money","tick":4428,"hand":1},{"kind":"keys_offered","holdSeconds":20,"tick":4428,"hand":1},{"kind":"player_left","dollars":10,"midHand":false,"givenBack":10,"tick":4670,"hand":1},{"kind":"night_ended","reason":"left","handsPlayed":0,"playerDollars":10,"givenBack":10,"tick":5317,"hand":1}],"pending":null,"skipped":[],"lamp":0}
+{"route":"refund","savedBust":false,"writes":1,"started":[{"kind":"night_started","seed":1987,"nightNumber":2,"lastNightBust":false,"startDollars":200,"tick":0,"hand":0}],"greeting":[["E3.04",12,130,null,false]],"plays":[["E3.04",12,false]],"bank":200,"pending":{"actor":"You","what":"ante"}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.refund-return.test.ts[2m > [22mlast stack: refund, serialize, sit again and hear the right greeting[33m 8050[2mms[22m[39m
+[90mstdout[2m | tests/engine.refund-return.test.ts[2m > [22m[2mlast stack: keep, serialize, sit again and hear the right greeting
+[22m[39m{"route":"keep","end":5970,"spent":200,"returned":0,"closing":[["B12.04",4530,4633,null,false],["B12.05",4678,4956,null,false],["B12.06",4968,5216,null,false],["B12.07",5261,5336,null,false],["B12.08",5348,5495,null,false],["B12.19",5770,5934,null,false]],"receipt":[{"kind":"out_of_money","tick":4428,"hand":1},{"kind":"keys_offered","holdSeconds":20,"tick":4428,"hand":1},{"kind":"keys_kept","tick":5628,"hand":1},{"kind":"night_ended","reason":"kept_keys","handsPlayed":0,"playerDollars":0,"tick":5934,"hand":1}],"pending":null,"skipped":[],"lamp":0}
+{"route":"keep","savedBust":true,"writes":1,"started":[{"kind":"night_started","seed":1987,"nightNumber":2,"lastNightBust":true,"startDollars":200,"tick":0,"hand":0}],"greeting":[["B12.22",12,137,null,false]],"plays":[["B12.22",12,false]],"bank":200,"pending":{"actor":"You","what":"ante"}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.refund-return.test.ts[2m > [22mlast stack: keep, serialize, sit again and hear the right greeting[33m 5725[2mms[22m[39m
+[90mstdout[2m | tests/engine.refund-return.test.ts[2m > [22m[2mlast stack: loss, serialize, sit again and hear the right greeting
+[22m[39m{"route":"loss","end":10222,"spent":200,"returned":0,"closing":[["B12.04",4530,4633,null,false],["B12.07",4678,4753,null,false],["B12.08",4765,4912,null,false],["B12.09",5187,5389,null,false],["B12.10",5479,5590,null,false],["B12.15",9508,9828,null,false],["B12.16",9840,10058,null,false],["B12.17",10103,10186,null,false]],"receipt":[{"kind":"out_of_money","tick":4428,"hand":1},{"kind":"keys_offered","holdSeconds":20,"tick":4428,"hand":1},{"kind":"keys_staked","tick":4626,"hand":1},{"kind":"keys_lost","tick":8523,"hand":1},{"kind":"night_ended","reason":"lost_keys_hand","handsPlayed":1,"playerDollars":0,"tick":10186,"hand":1}],"pending":null,"skipped":[],"lamp":0}
+{"route":"loss","savedBust":true,"writes":1,"started":[{"kind":"night_started","seed":2,"nightNumber":2,"lastNightBust":true,"startDollars":200,"tick":0,"hand":0}],"greeting":[["B12.22",12,137,null,false]],"plays":[["B12.22",12,false]],"bank":200,"pending":{"actor":"You","what":"ante"}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.refund-return.test.ts[2m > [22mlast stack: loss, serialize, sit again and hear the right greeting[33m 13649[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.hands.test.ts[2m > [22mevery possible five cards[2m > [22mrule: the count of every kind of hand over all 2,598,960 hands equals the known table[33m 304[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.hands.test.ts[2m > [22mevery possible five cards[2m > [22mthe fast count and the card-by-card reading give the same worth[32m 55[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.hands.test.ts[2m > [22mrule: the best poker hand takes the pot, with ties broken the usual way down to the last card[2m > [22morders the kinds of hand, worst to best[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.hands.test.ts[2m > [22mrule: the best poker hand takes the pot, with ties broken the usual way down to the last card[2m > [22mhigh card: the fifth card decides[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.hands.test.ts[2m > [22mrule: the best poker hand takes the pot, with ties broken the usual way down to the last card[2m > [22mhigh card: the second card decides[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.hands.test.ts[2m > [22mrule: the best poker hand takes the pot, with ties broken the usual way down to the last card[2m > [22ma pair: the bigger pair wins whatever the kickers[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.hands.test.ts[2m > [22mrule: the best poker hand takes the pot, with ties broken the usual way down to the last card[2m > [22ma pair: the first kicker decides[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.hands.test.ts[2m > [22mrule: the best poker hand takes the pot, with ties broken the usual way down to the last card[2m > [22ma pair: the last kicker decides[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.hands.test.ts[2m > [22mrule: the best poker hand takes the pot, with ties broken the usual way down to the last card[2m > [22mtwo pair: the top pair decides[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.hands.test.ts[2m > [22mrule: the best poker hand takes the pot, with ties broken the usual way down to the last card[2m > [22mtwo pair: the second pair decides[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.hands.test.ts[2m > [22mrule: the best poker hand takes the pot, with ties broken the usual way down to the last card[2m > [22mtwo pair: the kicker decides[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.hands.test.ts[2m > [22mrule: the best poker hand takes the pot, with ties broken the usual way down to the last card[2m > [22mthree of a kind: the three decides[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.hands.test.ts[2m > [22mrule: the best poker hand takes the pot, with ties broken the usual way down to the last card[2m > [22mthree of a kind: the kickers decide when the threes are equal in worth[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.hands.test.ts[2m > [22mrule: the best poker hand takes the pot, with ties broken the usual way down to the last card[2m > [22ma straight: the top card decides[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.hands.test.ts[2m > [22mrule: the best poker hand takes the pot, with ties broken the usual way down to the last card[2m > [22ma straight: 2-3-4-5-6 beats A-2-3-4-5[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.hands.test.ts[2m > [22mrule: the best poker hand takes the pot, with ties broken the usual way down to the last card[2m > [22ma flush: the fifth card decides[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.hands.test.ts[2m > [22mrule: the best poker hand takes the pot, with ties broken the usual way down to the last card[2m > [22ma full house: the three decides, not the pair[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.hands.test.ts[2m > [22mrule: the best poker hand takes the pot, with ties broken the usual way down to the last card[2m > [22ma full house: the pair decides when the threes are equal in worth[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.hands.test.ts[2m > [22mrule: the best poker hand takes the pot, with ties broken the usual way down to the last card[2m > [22mfour of a kind: the four decides[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.hands.test.ts[2m > [22mrule: the best poker hand takes the pot, with ties broken the usual way down to the last card[2m > [22mfour of a kind: the kicker decides when the fours are equal in worth[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.hands.test.ts[2m > [22mrule: the best poker hand takes the pot, with ties broken the usual way down to the last card[2m > [22ma straight flush: the top card decides, and the ace-low one is the lowest[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.hands.test.ts[2m > [22mrule: the best poker hand takes the pot, with ties broken the usual way down to the last card[2m > [22ma dead-even tie is a tie: the suits never break it[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.hands.test.ts[2m > [22mrule: the best poker hand takes the pot, with ties broken the usual way down to the last card[2m > [22mrule: the ace plays high, and low only in the straight A-2-3-4-5[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.hands.test.ts[2m > [22mrule: the best poker hand takes the pot, with ties broken the usual way down to the last card[2m > [22mnames a hand in words and says whether it is strong or weak[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.hands.test.ts[2m > [22mrule: the best poker hand takes the pot, with ties broken the usual way down to the last card[2m > [22mrule: one deck of 52 cards, every card once[32m 0[2mms[22m[39m
+[90mstdout[2m | tests/engine.views.test.ts[2m > [22m[2mthe camera angle of the seat (Decision B29)[2m > [22m[2mroom.v1 holds the three men's heads in their thirds: Vince left, Sal middle, Donnie right
+[22m[39mroom.v1 (from 0,1.2,0.9, aim 0,1.0246,-0.0845, 70 degrees upright, 16:9), x and y from -1 to 1:
+  Vince: middle x -0.797 y 0.502; head (radius 0.214 m) x -1.145 to -0.554, y 0.145 to 0.926; 75 percent of its width inside
+  Sal: middle x -0.020 y 0.326; head (radius 0.142 m) x -0.086 to 0.046, y 0.208 to 0.447; 100 percent of its width inside
+  Donnie: middle x 0.824 y 0.395; head (radius 0.200 m) x 0.586 to 1.160, y 0.054 to 0.784; 72 percent of its width inside
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.views.test.ts[2m > [22mthe camera angle of the seat (Decision B29)[2m > [22mis read in one place: 70 degrees upright whatever the frame's shape, 102.4 wide at 16:9, and the caption placer uses it[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.views.test.ts[2m > [22mthe camera angle of the seat (Decision B29)[2m > [22mroom.v1 holds the three men's heads in their thirds: Vince left, Sal middle, Donnie right[33m 600[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.views.test.ts[2m > [22mthe camera angle of the seat (Decision B29)[2m > [22mwith 70 degrees as the width instead, Vince's and Donnie's heads would be outside the frame: why B29 settled it upright[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.last-stack.test.ts[2m > [22mlast stack: spend facing bet, then sit again[33m 17802[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.last-stack.test.ts[2m > [22mlast stack: call, then sit again[33m 15370[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.last-stack.test.ts[2m > [22mlast stack: spend before ante, then sit again[33m 6284[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.test.ts[2m > [22mthe modes and the review menu's line[2m > [22mthe keys hand is played to its end from its preset[33m 172512[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.last-stack.test.ts[2m > [22mlast stack: leave, then sit again[33m 7235[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.b8-lean.test.ts[2m > [22mhalf a second on one neighbour: leaving the cone or changing owner breaks the count[33m 498[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.test.ts[2m > [22mthe modes and the review menu's line[2m > [22msays a chosen line at the preset's start, with its sound row and its caption[33m 4666[2mms[22m[39m
+[90mstdout[2m | tests/engine.b8-lean.test.ts[2m > [22m[2mdealt table: eye poses alone reach the visible fan then the row, not the poker turn
+[22m[39mB8 from eyes [ [32m'Donnie@1449'[39m, [32m'Vince@1999'[39m ] [
+  [32m'Donnie:B8.06@1449'[39m,
+  [32m'Sal:B8.10@1449'[39m,
+  [32m'Vince:B8.03@1999'[39m,
+  [32m'Sal:B8.11@1999'[39m
+]
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.b8-lean.test.ts[2m > [22mhorizontal progress toward the card, not downward or sideways travel; close reach still works[32m 52[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.b8-lean.test.ts[2m > [22mno extra distance in darkness, on a path, on our own or Sal's cards, or during a grip[32m 28[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.b8-lean.test.ts[2m > [22mdealt table: eye poses alone reach the visible fan then the row, not the poker turn[33m 4470[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.mousecards.test.ts[2m > [22mtaking the cards by mouse[2m > [22mthe row is five cards at rest, 36 cm wide, and the fan's own point lies in front of the middle card's near edge[33m 540[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.mousecards.test.ts[2m > [22mtaking the cards by mouse[2m > [22ma press on card 1 of the five takes the fan: on its middle, and near a far corner of it[33m 1020[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.mousecards.test.ts[2m > [22mtaking the cards by mouse[2m > [22ma press on card 2 of the five takes the fan: on its middle, and near a far corner of it[33m 830[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.mousecards.test.ts[2m > [22mtaking the cards by mouse[2m > [22ma press on card 3 of the five takes the fan: on its middle, and near a far corner of it[33m 738[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.mousecards.test.ts[2m > [22mtaking the cards by mouse[2m > [22ma press on card 4 of the five takes the fan: on its middle, and near a far corner of it[33m 723[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.mousecards.test.ts[2m > [22mtaking the cards by mouse[2m > [22ma press on card 5 of the five takes the fan: on its middle, and near a far corner of it[33m 653[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.mousecards.test.ts[2m > [22mtaking the cards by mouse[2m > [22ma press on the point the hand closes on takes it as before[33m 343[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.mousecards.test.ts[2m > [22mtaking the cards by mouse[2m > [22ma press 3 cm outside the row does not take it: beside either end card, beyond the far edge and in front of the near edge of each card[33m 3742[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.stereo.test.ts[2m > [22mthe part of the view available to both eyes[2m > [22mfits every corner, including the nearest pulled plate, canted=false[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.stereo.test.ts[2m > [22mthe part of the view available to both eyes[2m > [22mfits every corner, including the nearest pulled plate, canted=true[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.stereo.test.ts[2m > [22mthe part of the view available to both eyes[2m > [22mreads one pose per input frame and keeps only the numbers through a missed frame[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.stereo.test.ts[2m > [22mthe part of the view available to both eyes[2m > [22muses the actual level head and drops a plate the player leans through, then restores the desktop view[32m 2[2mms[22m[39m
+[90mstdout[2m | tests/game.controller-multi-exit.test.ts[2m > [22m[2mthree-card draw, watch exit 3505: retain 1 flights and only their sounds
+[22m[39mMULTI_EXIT {"exit":3505,"left":3505,"refund":[10,190],"swap":[3272,3],"queue":0,"badDeck":[0,0,0],"moved":[3502,0,0],"settled":[3542,0,0],"sounds":[[3531,"seat:You",[-0.148,0.74015,0.418]]],"firstBadSound":0,"atExit":1,"pending":26,"replay":{"prefix":"c946ce91b35202b650be06dd745284b4cb155fbfd50746dc90aa932c349fdf0e","hash":"8d80884f34c0009a4220a8507aff8cfd8ff61cc7a0c62b8c34165f3f5b8d879e","skipped":[],"bought":[],"held":0}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.controller-multi-exit.test.ts[2m > [22mthree-card draw, watch exit 3505: retain 1 flights and only their sounds[33m 9736[2mms[22m[39m
+[90mstdout[2m | tests/game.controller-multi-exit.test.ts[2m > [22m[2mthree-card draw, watch exit 3511: retain 2 flights and only their sounds
+[22m[39mMULTI_EXIT {"exit":3511,"left":3511,"refund":[10,190],"swap":[3272,3],"queue":0,"badDeck":[0,0,0],"moved":[3502,3508,0],"settled":[3542,3548,0],"sounds":[[3522,"seat:You",[-0.074,0.74015,0.418]],[3531,"seat:You",[-0.148,0.74015,0.418]]],"firstBadSound":0,"atExit":2,"pending":31,"replay":{"prefix":"c946ce91b35202b650be06dd745284b4cb155fbfd50746dc90aa932c349fdf0e","hash":"181884f79a802eeca91fb423135a218a06ae0fbd9e0caf1006598ed058769084","skipped":[],"bought":[],"held":0}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.controller-multi-exit.test.ts[2m > [22mthree-card draw, watch exit 3511: retain 2 flights and only their sounds[33m 6925[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.test.ts[2m > [22mwhat is remembered across nights[2m > [22mgoes round: what is saved is what is read[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.test.ts[2m > [22mwhat is remembered across nights[2m > [22mreads broken or missing storage as a first night[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.test.ts[2m > [22mwhat is remembered across nights[2m > [22mis not read and not written in capture[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.test.ts[2m > [22mwhat is remembered across nights[2m > [22ma night that ends is remembered as one more night played[33m 34301[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.test.ts[2m > [22mthe address[2m > [22mopens a player's seat with live input only for actual play and its measurement[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.test.ts[2m > [22mthe address[2m > [22mreads good values as they are, with no note[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.test.ts[2m > [22mthe address[2m > [22mrepairs a bad value to the nearest good one, with a note for each[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.test.ts[2m > [22mthe address[2m > [22mhandles built modes without a stub note and unavailable modes with a stub note[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.test.ts[2m > [22mthe address[2m > [22mfinds the nearest name[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.joint-loss.test.ts[2m > [22monly a distinct controller can supply fallback grip and buttons, in either source order[33m 470[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.joint-loss.test.ts[2m > [22mmissing fingertip with a live palm grip returns the stake; closed reconnect cannot pay or grab[33m 1316[2mms[22m[39m
+[90mstdout[2m | tests/game.controller-multi-exit.test.ts[2m > [22m[2mthree-card draw, watch exit 3516: retain 3 flights and only their sounds
+[22m[39mMULTI_EXIT {"exit":3516,"left":3516,"refund":[10,190],"swap":[3272,3],"queue":0,"badDeck":[0,0,0],"moved":[3502,3508,3514],"settled":[3542,3548,3554],"sounds":[[3522,"seat:You",[-0.074,0.74015,0.418]],[3531,"seat:You",[-0.148,0.74015,0.418]],[3543,"seat:You",[0.074,0.74015,0.418]]],"firstBadSound":0,"atExit":3,"pending":48,"replay":{"prefix":"c946ce91b35202b650be06dd745284b4cb155fbfd50746dc90aa932c349fdf0e","hash":"8deed3b1f8295d1b8fa3cedb370c5da94fa4ac0aaa8539eec76083cb463b06f5","skipped":[],"bought":[],"held":0}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.controller-multi-exit.test.ts[2m > [22mthree-card draw, watch exit 3516: retain 3 flights and only their sounds[33m 6370[2mms[22m[39m
+[90mstdout[2m | tests/game.nextnudge.test.ts[2m > [22m[2mthe next nudge of a slow player, read without advancing the game[2m > [22m[2mis null on a man's wait; on the player's it is the exact tick nudge_due is recorded on, one nudge after another, then null
+[22m[39mseed 1987, nobody moving for the player: nudges said on ticks 570, 1110 (each the tick read ahead)
+
+[90mstdout[2m | tests/game.controller-multi-exit.test.ts[2m > [22m[2mimmediate live reseat after a mid-draw exit: memory only, then fresh ante and twenty cards
+[22m[39mRESEAT {"visit":{"carried":4,"kept":"page","skipped":[]},"paid":10,"done":727,"tick":1300,"count":5,"played":20,"cash":190,"pot":40}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.controller-multi-exit.test.ts[2m > [22mimmediate live reseat after a mid-draw exit: memory only, then fresh ante and twenty cards[33m 7416[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.keysread.test.ts[2m > [22mthe move reader and the car keys[2m > [22mkeys moved across without a grip or release do not stake themselves[33m 477[2mms[22m[39m
+[90mstdout[2m | tests/game.nextnudge.test.ts[2m > [22m[2mthe next nudge of a slow player, read without advancing the game[2m > [22m[2min a world: the game's own read, on a night with the made-up player, and each nudge_due of it on the tick read the step before
+[22m[39mnight.first seed 1, 13,000 ticks: 3 nudges, each on the tick read ahead; ticks with a nudge to come 3702, with a step scheduled 9298
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.nextnudge.test.ts[2m > [22mthe next nudge of a slow player, read without advancing the game[2m > [22mis null on a man's wait; on the player's it is the exact tick nudge_due is recorded on, one nudge after another, then null[32m 32[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.nextnudge.test.ts[2m > [22mthe next nudge of a slow player, read without advancing the game[2m > [22mreading it on every tick changes nothing of the night[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.nextnudge.test.ts[2m > [22mthe next nudge of a slow player, read without advancing the game[2m > [22min a world: the game's own read, on a night with the made-up player, and each nudge_due of it on the tick read the step before[33m 7889[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.keysread.test.ts[2m > [22mthe move reader and the car keys[2m > [22mthe keys laid past the line while Sal's offer stands are stake_keys, once, after the commit wait[33m 712[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.keysread.test.ts[2m > [22mthe move reader and the car keys[2m > [22mthe keys already staked in the game are not told: the game has the keys hand on and the offer is over[32m 75[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.keysread.test.ts[2m > [22mthe move reader and the car keys[2m > [22mkeys that lie past the line and are nudged awake where they lie are the old stake, not told again[33m 788[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.keysread.test.ts[2m > [22mthe move reader and the car keys[2m > [22mback on his side and laid past the line again, they are a new stake[33m 837[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.controller-deal-exit.test.ts[2m > [22minitial deal: physical watch exit at world 735, preserve just 0 launches[33m 3616[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.controller-deal-exit.test.ts[2m > [22minitial deal: physical watch exit at world 736, preserve just 0 launches[33m 1474[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.controller-deal-exit.test.ts[2m > [22minitial deal: physical watch exit at world 737, preserve just 0 launches[33m 1363[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.controller-deal-exit.test.ts[2m > [22minitial deal: physical watch exit at world 765, preserve just 0 launches[33m 1238[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.controller-deal-exit.test.ts[2m > [22minitial deal: physical watch exit at world 766, preserve just 1 launches[33m 1213[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.controller-deal-exit.test.ts[2m > [22minitial deal: physical watch exit at world 767, preserve just 1 launches[33m 1239[2mms[22m[39m
+[90mstdout[2m | tests/engine.captions.test.ts[2m > [22m[2mthe captions of the whole hand[2m > [22m[2mevery caption of every tick of hand.whole has a place inside the drawn view, the four lines that were lost among them
+[22m[39mhand.whole seed 1987: 31 lines, 4298 caption-ticks, 0 with no place, 0 outside the drawn view, 0 at the edge of view (Sal: 0 of 3398)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.captions.test.ts[2m > [22mthe captions of the whole hand[2m > [22mevery caption of every tick of hand.whole has a place inside the drawn view, the four lines that were lost among them[33m 12460[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.controller-deal-exit.test.ts[2m > [22minitial deal: physical watch exit at world 781, preserve just 2 launches[33m 1198[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.controller-deal-exit.test.ts[2m > [22minitial deal: physical watch exit at world 1301, preserve just 20 launches[33m 1171[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.captionparts.test.ts[2m > [22mthe parts of a caption[2m > [22mthe ten lines whose last part was one word: none is now, and parts break at clause boundaries[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.captionparts.test.ts[2m > [22mthe parts of a caption[2m > [22mover all 598 spoken lines: no part longer than its rows allow, every word in one row, no part of one word beside another part[32m 126[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.tierscenes.test.ts[2m > [22mthe game's scene by tier (B208, 2a)[2m > [22mthe scene in use after a tier is asked for is built at that tier; the same tier again builds nothing; the old scene is dropped[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.tierscenes.test.ts[2m > [22mthe game's scene by tier (B208, 2a)[2m > [22mbuilds never overlap, and a tier that is no longer the one asked for last is not built[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.tierscenes.test.ts[2m > [22mthe game's scene by tier (B208, 2a)[2m > [22ma build that fails does not stop the next one[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.controller-late-exit.test.ts[2m > [22mphysical watch exit 3137: cancel only the unlaunched delayed draw and its sound[33m 9199[2mms[22m[39m
+[90mstdout[2m | tests/engine.captionheads.test.ts[2m > [22m[2mno caption covers a man's head box[2m > [22m[2min the whole hand of the gate (hand.whole)
+[22m[39mhand.whole seed 1987: 4298 caption-ticks; over a head box as stepped 0, as drawn 0 (none), the longest run 0 tick(s), the deepest 0.0000 of the placer's view units
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.captionheads.test.ts[2m > [22mno caption covers a man's head box[2m > [22min the whole hand of the gate (hand.whole)[33m 13348[2mms[22m[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/game.controller-late-exit.test.ts[2m > [22mphysical watch exit 3138: cancel only the unlaunched delayed draw and its sound[33m 5491[2mms[22m[39m
+[31m   → expected { rest: +0, on: 'felt', …(7) } to match object { path: true, pathT0: 3148, …(2) }
+(9 matching properties omitted from actual)[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/game.controller-late-exit.test.ts[2m > [22mphysical watch exit 3149: cancel only the unlaunched delayed draw and its sound[33m 4937[2mms[22m[39m
+[31m   → expected { rest: +0, on: 'felt', …(7) } to match object { path: true, pathT0: 3148, …(2) }
+(9 matching properties omitted from actual)[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/game.controller-late-exit.test.ts[2m > [22mphysical watch exit 3150: cancel only the unlaunched delayed draw and its sound[33m 4665[2mms[22m[39m
+[31m   → expected { rest: +0, on: 'felt', …(7) } to match object { path: true, pathT0: 3148, …(2) }
+(9 matching properties omitted from actual)[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/game.controller-late-exit.test.ts[2m > [22mphysical watch exit 3151: cancel only the unlaunched delayed draw and its sound[33m 4708[2mms[22m[39m
+[31m   → expected { rest: +0, on: 'felt', …(7) } to match object { path: true, pathT0: 3148, …(2) }
+(9 matching properties omitted from actual)[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/game.controller-late-exit.test.ts[2m > [22mphysical watch exit 3166: cancel only the unlaunched delayed draw and its sound[33m 4702[2mms[22m[39m
+[31m   → expected { rest: +0, on: 'felt', …(7) } to match object { path: true, pathT0: 3148, …(2) }
+(9 matching properties omitted from actual)[39m
+[90mstdout[2m | tests/engine.captionheads.test.ts[2m > [22m[2mno caption covers a man's head box[2m > [22m[2min the review piece (review.hand, seed 27)
+[22m[39mreview.hand seed 27: 2016 caption-ticks; over a head box as stepped 0, as drawn 0 (none), the longest run 0 tick(s), the deepest 0.0000 of the placer's view units
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.captionheads.test.ts[2m > [22mno caption covers a man's head box[2m > [22min the review piece (review.hand, seed 27)[33m 30038[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.headset-takeover.test.ts[2m > [22mcontroller taking over closed keeps the lighter without flicking it[33m 1128[2mms[22m[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/game.controller-late-exit.test.ts[2m > [22mphysical watch exit 3175: cancel only the unlaunched delayed draw and its sound[33m 4569[2mms[22m[39m
+[31m   → expected { rest: +0, on: 'felt', …(7) } to match object { path: true, pathT0: 3148, …(2) }
+(9 matching properties omitted from actual)[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.headset-takeover.test.ts[2m > [22mtracked taking over closed keeps the lighter without flicking it[33m 454[2mms[22m[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/game.controller-late-exit.test.ts[2m > [22mphysical watch exit 3181: cancel only the unlaunched delayed draw and its sound[33m 4746[2mms[22m[39m
+[31m   → expected { rest: +0, on: 'felt', …(7) } to match object { path: true, pathT0: 3148, …(2) }
+(9 matching properties omitted from actual)[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/game.controller-late-exit.test.ts[2m > [22mphysical watch exit 3191: cancel only the unlaunched delayed draw and its sound[33m 5009[2mms[22m[39m
+[31m   → expected { rest: +0, on: 'felt', …(7) } to match object { path: true, pathT0: 3148, …(2) }
+(9 matching properties omitted from actual)[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.meninfo.test.ts[2m > [22minfo().men and info().assets (B208)[2m > [22mthe scene's own state and the puppet's own have the shapes that are read[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.meninfo.test.ts[2m > [22minfo().men and info().assets (B208)[2m > [22ma built man: drawn built, the scene's own sentence, and the set he was really loaded from[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.meninfo.test.ts[2m > [22minfo().men and info().assets (B208)[2m > [22ma stand-in: the reason is kept, and no set[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.meninfo.test.ts[2m > [22minfo().men and info().assets (B208)[2m > [22mthe puppet's word wins where it drew the stand-in itself (the files came too late), whatever the scene says later[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.meninfo.test.ts[2m > [22minfo().men and info().assets (B208)[2m > [22minfo().assets is the set the men were really loaded from; with no built man, the set of the tier as before[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.controller-men-exit.test.ts[2m > [22mVince draw: physical watch exit 3654[33m 10247[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.controller-men-exit.test.ts[2m > [22mVince draw: physical watch exit 3655[33m 7267[2mms[22m[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/game.controller-swap-exit.test.ts[2m > [22mpending draw, physical watch exit=false: clear on the event frame, never deal after exit[33m 9343[2mms[22m[39m
+[31m   → expected [ 2837, 10 ] to deeply equal [ 2802, 10 ][39m
+ [31m×[39m [30m[42m unit [49m[39m tests/game.controller-swap-exit.test.ts[2m > [22mpending draw, physical watch exit=true: clear on the event frame, never deal after exit[33m 7051[2mms[22m[39m
+[31m   → expected [ 2837, 10 ] to deeply equal [ 2802, 10 ][39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.rendererlabel.test.ts[2m > [22mthe renderer label in stage info[2m > [22mqueries only on demand and only once per context, even under repeated stats reads[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.rendererlabel.test.ts[2m > [22mthe renderer label in stage info[2m > [22mrespects a disabled debug extension, then asks again on restoration[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.rendererlabel.test.ts[2m > [22mthe renderer label in stage info[2m > [22mforgets the old device before the loss event and does not query while lost[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.rendererlabel.test.ts[2m > [22mthe renderer label in stage info[2m > [22mdoes not save a null or a result returned during context loss[32m 0[2mms[22m[39m
+[90mstdout[2m | tests/engine.wordtimes.test.ts[2m > [22m[2mthe word times the page gives the captions[2m > [22m[2masked of the sound line by line, they are the ones the list itself holds
+[22m[39mthe shipped list: 635 rows with timing, 597 kept, read off the wire; 635 and 597 asked of the sound line by line; 657 lines in the script
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.wordtimes.test.ts[2m > [22mthe word times the page gives the captions[2m > [22masked of the sound line by line, they are the ones the list itself holds[32m 44[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.wordtimes.test.ts[2m > [22mthe word times the page gives the captions[2m > [22ma line the sound has no timing for is left out, and no list at all empties the store[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.madeup.test.ts[2m > [22mthe made-up player and world.hands.reading[2m > [22mwith autoplay off he leaves alone a reading he did not write[33m 1163[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.controller-men-exit.test.ts[2m > [22mVince draw: physical watch exit 3685[33m 6949[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/engine.madeup.test.ts[2m > [22mthe made-up player and world.hands.reading[2m > [22mhe takes back what he wrote himself when autoplay goes off, and nothing after that[33m 1696[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.controller-men-exit.test.ts[2m > [22mVince draw: physical watch exit 3686[33m 6428[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.controller-men-exit.test.ts[2m > [22mSal draw: physical watch exit 3877[33m 6507[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.controller-men-exit.test.ts[2m > [22mSal draw: physical watch exit 3878[33m 6611[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.controller-men-exit.test.ts[2m > [22mSal draw: physical watch exit 3908[33m 6642[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/game.controller-men-exit.test.ts[2m > [22mSal draw: physical watch exit 3909[33m 6473[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 10 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/game.controller-late-exit.test.ts[2m > [22mphysical watch exit 3138: cancel only the unlaunched delayed draw and its sound
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/game.controller-late-exit.test.ts[2m > [22mphysical watch exit 3149: cancel only the unlaunched delayed draw and its sound
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/game.controller-late-exit.test.ts[2m > [22mphysical watch exit 3150: cancel only the unlaunched delayed draw and its sound
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/game.controller-late-exit.test.ts[2m > [22mphysical watch exit 3151: cancel only the unlaunched delayed draw and its sound
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/game.controller-late-exit.test.ts[2m > [22mphysical watch exit 3166: cancel only the unlaunched delayed draw and its sound
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/game.controller-late-exit.test.ts[2m > [22mphysical watch exit 3175: cancel only the unlaunched delayed draw and its sound
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/game.controller-late-exit.test.ts[2m > [22mphysical watch exit 3181: cancel only the unlaunched delayed draw and its sound
+[31m[1mAssertionError[22m: expected { rest: +0, on: 'felt', …(7) } to match object { path: true, pathT0: 3148, …(2) }
+(9 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "path": true,[39m
+[32m-   "pathFly": 24,[39m
+[32m-   "pathSlide": 17,[39m
+[32m-   "pathT0": 3148,[39m
+[31m+   "faceUp": false,[39m
+[31m+   "index": 33,[39m
+[31m+   "on": "felt",[39m
+[31m+   "rank": 10,[39m
+[31m+   "rest": 0,[39m
+[31m+   "seat": "",[39m
+[31m+   "slot": 33,[39m
+[31m+   "spot": "deck",[39m
+[31m+   "suit": "d",[39m
+[2m  }[22m
+
+[36m [2m❯[22m replay.dwell tests/game.controller-late-exit.test.ts:[2m27:50[22m[39m
+    [90m 25|[39m         [34mexpect[39m(d)[33m.[39m[34mtoMatchObject[39m({ sounds[33m:[39m [34m21[39m[33m,[39m waiting[33m:[39m [34m0[39m })[33m;[39m
+    [90m 26|[39m       }
+    [90m 27|[39m       if (t === 3137 && exit > t) expect(c.data).toMatchObject({ path:…
+    [90m   |[39m                                                  [31m^[39m
+    [90m 28|[39m       [35mif[39m (t [33m===[39m exit) [34mexpect[39m(w[33m.[39mhands[33m.[39mpresses)[33m.[39m[34mtoContain[39m([32m"watch.leave"[39m)[33m;[39m
+    [90m 29|[39m       for (const e of w.game.happenings) if (e.kind === "player_left")…
+[90m [2m❯[22m step tests/swap-exit-controllers.ts:[2m72:7[22m[39m
+[90m [2m❯[22m swapExitControllers tests/swap-exit-controllers.ts:[2m125:3[22m[39m
+[90m [2m❯[22m tests/game.controller-late-exit.test.ts:[2m17:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/game.controller-late-exit.test.ts[2m > [22mphysical watch exit 3191: cancel only the unlaunched delayed draw and its sound
+[31m[1mAssertionError[22m: expected { rest: +0, on: 'felt', …(7) } to match object { path: true, pathT0: 3148, …(2) }
+(9 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "path": true,[39m
+[32m-   "pathFly": 24,[39m
+[32m-   "pathSlide": 17,[39m
+[32m-   "pathT0": 3148,[39m
+[31m+   "faceUp": false,[39m
+[31m+   "index": 33,[39m
+[31m+   "on": "felt",[39m
+[31m+   "rank": 10,[39m
+[31m+   "rest": 0,[39m
+[31m+   "seat": "",[39m
+[31m+   "slot": 33,[39m
+[31m+   "spot": "deck",[39m
+[31m+   "suit": "d",[39m
+[2m  }[22m
+
+[36m [2m❯[22m replay.dwell tests/game.controller-late-exit.test.ts:[2m27:50[22m[39m
+    [90m 25|[39m         [34mexpect[39m(d)[33m.[39m[34mtoMatchObject[39m({ sounds[33m:[39m [34m21[39m[33m,[39m waiting[33m:[39m [34m0[39m })[33m;[39m
+    [90m 26|[39m       }
+    [90m 27|[39m       if (t === 3137 && exit > t) expect(c.data).toMatchObject({ path:…
+    [90m   |[39m                                                  [31m^[39m
+    [90m 28|[39m       [35mif[39m (t [33m===[39m exit) [34mexpect[39m(w[33m.[39mhands[33m.[39mpresses)[33m.[39m[34mtoContain[39m([32m"watch.leave"[39m)[33m;[39m
+    [90m 29|[39m       for (const e of w.game.happenings) if (e.kind === "player_left")…
+[90m [2m❯[22m step tests/swap-exit-controllers.ts:[2m72:7[22m[39m
+[90m [2m❯[22m go tests/swap-exit-controllers.ts:[2m113:7[22m[39m
+[90m [2m❯[22m aim tests/swap-exit-controllers.ts:[2m121:7[22m[39m
+[90m [2m❯[22m swapExitControllers tests/swap-exit-controllers.ts:[2m123:92[22m[39m
+[90m [2m❯[22m tests/game.controller-late-exit.test.ts:[2m17:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/game.controller-swap-exit.test.ts[2m > [22mpending draw, physical watch exit=false: clear on the event frame, never deal after exit
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/game.controller-swap-exit.test.ts[2m > [22mpending draw, physical watch exit=true: clear on the event frame, never deal after exit
+[31m[1mAssertionError[22m: expected [ 2837, 10 ] to deeply equal [ 2802, 10 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   2802,[39m
+[31m+   2837,[39m
+[2m    10,[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/game.controller-swap-exit.test.ts:[2m42:16[22m[39m
+    [90m 40|[39m   expect(replay.prefix).toBe("c946ce91b35202b650be06dd745284b4cb155fbf…
+    [90m 41|[39m   [34mexpect[39m(swaps)[33m.[39m[34mtoEqual[39m([[34m2913[39m[33m,[39m [34m1[39m])[33m;[39m
+    [90m 42|[39m   [34mexpect[39m(paid)[33m.[39m[34mtoEqual[39m([[34m2802[39m[33m,[39m [34m10[39m])[33m;[39m
+    [90m   |[39m                [31m^[39m
+    [90m 43|[39m   [34mexpect[39m(replay[33m.[39mheld)[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m 44|[39m   [34mexpect[39m(replay[33m.[39mbought)[33m.[39m[34mtoEqual[39m(leave [33m?[39m [] [33m:[39m [[32m"beer"[39m])[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m35 passed[39m[22m[90m (37)[39m
+[2m      Tests [22m [1m[31m10 failed[39m[22m[2m | [22m[1m[32m341 passed[39m[22m[90m (351)[39m
+[2m   Start at [22m 22:50:33
+[2m   Duration [22m 779.21s[2m (transform 6.46s, setup 0ms, import 30.94s, tests 1489.74s, environment 3ms)[22m
+
+JSON report written to /home/user/workspace/out/B14870/rest.json

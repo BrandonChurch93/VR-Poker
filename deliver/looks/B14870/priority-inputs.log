@@ -1,0 +1,10 @@
+2e4a0c8cf539cc4177abd76f31b5770db9599a67
+da2de69cdf2eb560c7e28160082d4b583b0f6519
+100644 05ae0f11ff8a29714a1ce0c20b62917ff4ba6423 0	tests/engine.keysnight.test.ts
+100644 b79ad1d7905fc92b367f44a14614f14eccadb609 0	tests/engine.night-capture-gate.test.ts
+100644 503eef6488e484f8dbc42889853087cedc1ddb17 0	tests/engine.night-lobby-reset.test.ts
+100644 691c71b6a89155c5892420250294158bc08f4995 0	tests/game.night.test.ts
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   13G   12G  53% /
+v20.20.2
+vitest/4.1.12 linux-x64 node-v20.20.2
