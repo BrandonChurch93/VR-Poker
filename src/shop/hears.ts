@@ -23,7 +23,7 @@ import { deckPlaying, deliveredDeck, previewDeck } from "./decks";
 import { isManName, secondsToTicks } from "./catalog";
 import { hairAt, salsPartAt, toAnotherPart } from "./clipzone";
 import type { ClippersZone, HandOnManAction, ItemUseAction } from "./items";
-import type { LooseShopItem } from "./buying";
+import { orderUidOfThing, type LooseShopItem } from "./buying";
 import { lensOf, manInLens } from "./printpicture";
 import { HELD_AT_AXIS, insideASolid } from "../scenes/table/things";
 import { rocketBottle } from "../scenes/table/rocket-bottle";
@@ -113,13 +113,27 @@ const releasedAt = (world: Readonly<World>, id: string, flights?: ReadonlyMap<st
   }));
 };
 
-// Unlike cards and dice, neither of these has a table flight stamp. sayTaken
-// stamps darts only; witness the actual hand's pickup tick for both. Consume
+// Unlike cards and dice, these have no table flight stamp. sayTaken
+// stamps darts only; witness the actual hand's pickup tick for each. Consume
 // the grip at launch, before a later release can replace that hand's lastHeld.
 // The night clears this map on reset; trackCrackerFlights ages out misses.
-const paidProjectile = (t: Thing) => (t.kind === "dart" || t.kind === "ball") && !!boughtUidOf(t);
-const flightKey = (t: Thing) =>
-  JSON.stringify([t.kind, t.id, boughtUidOf(t), t.data.takenTick]);
+const paidProjectile = (t: Thing) => t.kind === "peanut"
+  ? typeof t.data?.from === "string" && orderUidOfThing(t.data.from) !== null
+  : (t.kind === "dart" || t.kind === "ball") && !!boughtUidOf(t);
+const flightKey = (t: Thing) => t.kind === "peanut"
+  ? JSON.stringify([t.kind, t.id, t.data.from, t.data.madeAt])
+  : JSON.stringify([t.kind, t.id, boughtUidOf(t), t.data.takenTick]);
+
+// The bowl carries the order; the table gives each withdrawal its own
+// identity. A later throw of the same nut needs a fresh player grip, even
+// when it has no owner after Donnie returned it.
+const fromPaidBowl = (world: Readonly<World>, t: Thing, grabbedAt: number) => {
+  const { from, madeAt } = t.data;
+  if (typeof madeAt !== "number" || !Number.isSafeInteger(madeAt) || madeAt < 0 || madeAt > grabbedAt) return false;
+  const bowl = world.things.list.find(b => b.id === from);
+  return bowl?.kind === "peanut_bowl" && boughtUidOf(bowl) === from &&
+    world.shop.bought.some(b => b.uid === from && b.item === "peanuts" && b.tick <= madeAt);
+};
 
 // The table has already stepped gravity and collisions. Read its release
 // samples, not the speed of a later bounce. Don't add a minimum throw
@@ -136,7 +150,7 @@ const recordPaidFlights = (world: Readonly<World>, tick: number, flights: Map<st
   for (const t of world.things.list) {
     if (!paidProjectile(t)) continue;
     const key = flightKey(t);
-    if (t.owner !== "You") {
+    if (t.owner !== "You" && !(t.kind === "peanut" && t.owner === null)) {
       flights.delete(key);
       continue;
     }
@@ -152,6 +166,7 @@ const recordPaidFlights = (world: Readonly<World>, tick: number, flights: Map<st
           (t.kind === "dart" && more.grabbedAt !== t.data.takenTick)) continue;
       const grip = `${key}:${side}:${more.grabbedAt}`;
       if (hand.holds === t.id && t.where === "hand" && t.heldBy === side) {
+        if (t.kind === "peanut" && !fromPaidBowl(world, t, more.grabbedAt)) continue;
         flights.set(grip, tick);
       } else if (free && hand.holds === null && more.lastHeld === t.id && more.letGoAt === tick &&
           more.sentTo?.tick !== tick) {
@@ -208,7 +223,7 @@ export const throwsHeard = (world: Readonly<World>, tick: number, tickHz: number
   for (const row of rows) {
     if (!row || (row.what !== "hit" && row.what !== "landed")) continue;
     const thing = world.things.list.find((t) => t.id === row.id);
-    // First contact for a dart, first man for a ball. Neither can fall
+    // First contact for a dart or nut, first man for a ball. None can fall
     // back to a stale lastHeld after a miss, a catch or a second bounce.
     let paidAt: number | undefined;
     if (flights && thing && paidProjectile(thing)) {
@@ -1507,8 +1522,8 @@ interface HeardPour {
 }
 
 /**
- * The pours of this tick: every row of world.things.happened that says a glass or a bottle lost drink ("spill",
- * src/scenes/table/glass.ts) while a hand of the player held it at a man. One pour wets each man once.
+ * One pour wets each man once. TABLE measures what clears the lip and reaches
+ * a man; a spill alone only says that liquid moved into the neck.
  */
 export const poursHeard = (world: Readonly<World>, mem: WorkMemory, c: ShowcaseConfig = config): HeardPour[] => {
   const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
@@ -1526,19 +1541,37 @@ export const poursHeard = (world: Readonly<World>, mem: WorkMemory, c: ShowcaseC
     }
     if (world.things.list.find(t => t.id === id)?.data.pourTick === world.tick) pour.last = world.tick;
   }
-  for (const row of rows) {
-    if (!row || row.what !== "spill" || !(row.speed > 0)) continue;
-    const side = SIDES.find((s) => world.hands?.[s]?.holds === row.id);
+  // Preserve spill order, then check for a jet draining without a new spill.
+  const sources = new Set<string>();
+  for (const row of rows) if (row?.what === "spill" && row.speed > 0) sources.add(row.id);
+  for (const side of SIDES) {
+    const id = world.hands?.[side]?.holds;
+    if (id && world.things.list.find(t => t.id === id)?.data.deliveryTick === world.tick) sources.add(id);
+  }
+  for (const id of sources) {
+    const side = SIDES.find((s) => world.hands?.[s]?.holds === id);
     if (side === undefined) continue;
-    const thing = world.things.list.find((t) => t.id === row.id);
+    const thing = world.things.list.find((t) => t.id === id);
     if (!thing) continue;
-    const held = world.hands?.more?.[side]?.thing?.p;
-    const man = manAt(world, isPlace(held) ? held : thing.p);
-    if (man === null) continue;
-    let pour = mem.poured.get(row.id);
+    const { deliveryTick, deliveryMan, deliveryL, pourTick } = thing.data;
+    let man: ManName | null;
+    if (deliveryTick !== undefined || deliveryMan !== undefined || deliveryL !== undefined) {
+      // A measured miss, an unprimed spill or an old endpoint cannot turn
+      // into a hit by proximity. Require the two sides of the same grip.
+      if (deliveryTick !== world.tick || pourTick !== world.tick || !isManName(deliveryMan) ||
+          typeof deliveryL !== "number" || !Number.isFinite(deliveryL) || deliveryL <= 0 ||
+          thing.where !== "hand" || thing.heldBy !== side || thing.data.broken) continue;
+      man = deliveryMan;
+    } else {
+      // Legacy spill observations have no physical endpoint at all.
+      const held = world.hands?.more?.[side]?.thing?.p;
+      man = manAt(world, isPlace(held) ? held : thing.p);
+      if (man === null) continue;
+    }
+    let pour = mem.poured.get(id);
     if (!pour) {
       pour = { last: world.tick, men: new Set(), starts: {} };
-      mem.poured.set(row.id, pour);
+      mem.poured.set(id, pour);
     }
     if (pour.men.has(man)) continue;
     pour.men.add(man);
@@ -1550,7 +1583,7 @@ export const poursHeard = (world: Readonly<World>, mem: WorkMemory, c: ShowcaseC
     const whiskey = thing.kind === "whiskey_bottle";
     const beer = SHOP_MODEL_OF_KIND[thing.kind] === "beer";
     const order = (whiskey || beer || thing.kind === "glass") && thing.where === "hand" && thing.heldBy === side && !thing.data?.broken &&
-      boughtUidOf(thing) === row.id ? row.id : null;
+      boughtUidOf(thing) === id ? id : null;
     // A glass stays a hand splash even when it has an order: its item use is a throw.
     const item = whiskey ? "whiskey_bottle" : beer && order ? "beer" : null;
     out.push({ man, order, act: item ? { use: { item, kind: "pour_on_man", man } } : { hand: { kind: "drink_splash", man, soundId: "liquid.poured" } } });

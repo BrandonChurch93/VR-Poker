@@ -2,7 +2,7 @@
 // One mesh of the liquid's own material, written each draw from the world alone (pour.ts), hidden while nothing
 // pours and nothing is wet:
 //   A STREAM for every vessel that let drink go on the tick drawn or the one before (`data.pourTick`) and did
-//     not let it go into the player's mouth: a straight column from the lowest point of its mouth
+//     not let it go into the player's mouth: a short arc to a struck head, else a straight column from the lowest point of its mouth
 //     (`mouthPointOf`) down to where pour.ts has it land: the top of the drink in the glass it goes into
 //     (`data.pourTo`, `pourInTick`), or the ground under the mouth (`groundAt`). No stream on a tick nothing
 //     leaves: a vessel stood up, emptied or sealed draws none, and the next pour draws its own.
@@ -12,7 +12,7 @@
 //     litres make it (`wetRadiusOf`). It stays where it landed.
 // The drawer keeps nothing between draws: what is drawn is the world's of that tick. No three.js beyond the
 // one mesh and its two attributes; nothing is made in a draw.
-// WHAT THIS IS NOT: a picture of drink (no splash, no arc: the stream falls straight, as pour.ts lands it; the
+// WHAT THIS IS NOT: a picture of drink (no splash; the
 // wet place is the liquid's colour, not a darker felt). Headset: UNKNOWN.
 import * as THREE from "three";
 import type { Thing, ThingsSlice, Vec3 } from "../../core/world";
@@ -20,6 +20,7 @@ import { kindOf } from "./kinds";
 import { hyp2 } from "./hyp";
 import { POUR, isOpen, mouthPointOf, rimOf, wetRadiusOf, wetSpotsOf } from "./pour";
 import { groundYAt } from "./things";
+import { ARC_STEPS } from "./delivery";
 
 export const POUR_DRAW = {
   /** A stream's radius by the vessel it leaves, metres. */
@@ -39,7 +40,7 @@ export const POUR_DRAW = {
 export interface DrawnStream {
   /** The vessel it leaves; for what runs over, the vessel that pours. */
   id: string;
-  /** The glass it goes into, or "" for the ground; for what runs over, the glass it runs over. */
+  /** The glass or man it goes into, or "" for the ground; for what runs over, the glass it runs over. */
   into: string;
   over: boolean;
   from: Vec3;
@@ -62,7 +63,8 @@ export interface PourDraw {
 
 const COLUMN_CORNERS = POUR_DRAW.sides * 6;
 const PLACE_CORNERS = POUR_DRAW.corners * 3;
-const ROOM = POUR_DRAW.columns * COLUMN_CORNERS + POUR_DRAW.places * PLACE_CORNERS;
+// At most the two hands can supply directed pours.
+const ROOM = (POUR_DRAW.columns + 2 * (ARC_STEPS - 1)) * COLUMN_CORNERS + POUR_DRAW.places * PLACE_CORNERS;
 const num = (v: unknown): number => (typeof v === "number" && Number.isFinite(v) ? v : 0);
 
 export const makePourDraw = (material: THREE.Material | THREE.Material[]): PourDraw => {
@@ -113,10 +115,38 @@ export const makePourDraw = (material: THREE.Material | THREE.Material[]): PourD
     normals[i + 2] = nz;
     n++;
   };
-  const column = (id: string, into: string, over: boolean, x: number, top: number, z: number, foot: number, r: number): void => {
-    if (columns >= POUR_DRAW.columns || !(top - foot > 1e-6) || !Number.isFinite(x + top + z + foot + r)) return;
+  // A ring normal to the local tangent at u. The parabola is specified by
+  // its two endpoints and the amount gravity alone dropped it on the way.
+  const arcPoint = (x: number, y: number, z: number, dx: number, dy: number, dz: number, drop: number,
+                    r: number, u: number, i: number): void => {
+    const h = hyp2(dx, dz), slope = dy + drop * (1 - 2*u);
+    const length = hyp2(h, slope);
+    const c = sideCos[i]!, s = sideSin[i]!;
+    const nx = (dz*c - dx*s*slope/length)/h;
+    const ny = h*s/length;
+    const nz = (-dx*c - dz*s*slope/length)/h;
+    put(x + u*dx + r*nx, y + u*dy + u*(1-u)*drop + r*ny, z + u*dz + r*nz, nx, ny, nz);
+  };
+  const column = (id: string, into: string, over: boolean, x: number, top: number, z: number, foot: number, r: number,
+                  endX = x, endZ = z, drop = 0): void => {
+    const arc = drop > 0 && hyp2(endX-x, endZ-z) > 1e-8;
+    if (columns >= POUR_DRAW.columns || !(top >= foot) || !Number.isFinite(x + top + z + foot + r + endX + endZ + drop)) return;
+    if (n + (arc ? ARC_STEPS : 1) * COLUMN_CORNERS > ROOM - (POUR_DRAW.places - places) * PLACE_CORNERS) return;
     columns++;
-    for (let i = 0; i < POUR_DRAW.sides; i++) {
+    if (arc) {
+      const dx = endX-x, dy = foot-top, dz = endZ-z;
+      for (let step = 0; step < ARC_STEPS; step++) {
+        const a = step / ARC_STEPS, b = (step+1) / ARC_STEPS;
+        for (let i = 0; i < POUR_DRAW.sides; i++) {
+          arcPoint(x,top,z,dx,dy,dz,drop,r,a,i);
+          arcPoint(x,top,z,dx,dy,dz,drop,r,b,i+1);
+          arcPoint(x,top,z,dx,dy,dz,drop,r,b,i);
+          arcPoint(x,top,z,dx,dy,dz,drop,r,a,i);
+          arcPoint(x,top,z,dx,dy,dz,drop,r,a,i+1);
+          arcPoint(x,top,z,dx,dy,dz,drop,r,b,i+1);
+        }
+      }
+    } else if (top - foot > 1e-6) for (let i = 0; i < POUR_DRAW.sides; i++) {
       const c0 = sideCos[i]!;
       const s0 = sideSin[i]!;
       const c1 = sideCos[i + 1]!;
@@ -135,9 +165,9 @@ export const makePourDraw = (material: THREE.Material | THREE.Material[]): PourD
     row.from[0] = x;
     row.from[1] = top;
     row.from[2] = z;
-    row.to[0] = x;
+    row.to[0] = endX;
     row.to[1] = foot;
-    row.to[2] = z;
+    row.to[2] = endZ;
     row.radius = r;
     streams.push(row);
   };
@@ -178,6 +208,12 @@ export const makePourDraw = (material: THREE.Material | THREE.Material[]): PourD
         if (t.data.sipTick === at) continue;
         mouthPointOf(t, mouth);
         const r = POUR_DRAW.streamM[t.kind] ?? 0.004;
+        if (t.data.deliveryTick === at && typeof t.data.deliveryMan === "string" && t.data.deliveryMan &&
+            num(t.data.deliveryL) > 0) {
+          column(t.id, t.data.deliveryMan, false, mouth[0], mouth[1], mouth[2], num(t.data.deliveryY), r,
+            num(t.data.deliveryX), num(t.data.deliveryZ), num(t.data.deliveryDrop));
+          continue;
+        }
         let into: Thing | null = null;
         if (t.data.pourInTick === at && typeof t.data.pourTo === "string") {
           for (const g of list) {
