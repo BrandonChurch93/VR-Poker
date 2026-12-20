@@ -5,7 +5,7 @@ import { startNight } from "../../src/capture/worldtake";
 import { config } from "../../src/core/config";
 import type { Pose, SpokenLine, Vec3 } from "../../src/core/world";
 import type { GameEvent } from "../../src/game/events";
-import { add, dist, lerp3, norm, qAxis, qMul, qSlerp, rot, scale, sub } from "../../src/hands/math";
+import { add, dist, lerp3, norm, qAxis, qMul, qSafe, qSlerp, rot, scale, sub, tidy3, tidyQ } from "../../src/hands/math";
 import { scriptFor } from "../../src/hands/player-script";
 import { jointsOf } from "../../src/hands/skeleton";
 import { scriptedHands, type ScriptStep } from "../../src/hands/sources/scripted";
@@ -24,7 +24,8 @@ it("a blocked fist, a real pour and one answering peanut leave the draw and payo
   let pose: Pose | undefined;
   n.setSource({ name: hands.name, at(t, world) {
     const a = hands.at(t, world);
-    if (a.presses.length || a.hands.left.holds !== undefined || a.hands.right.holds !== undefined)
+    if (a.presses.length || a.hands.left.holds !== undefined || a.hands.right.holds !== undefined ||
+        a.hands.left.sentTo || a.hands.right.sentTo)
       throw Error("unexpected named command");
     if (pose) {
       const h = a.hands.right;
@@ -40,7 +41,7 @@ it("a blocked fist, a real pour and one answering peanut leave the draw and payo
   const stake = () => JSON.stringify([w.game.pending, w.game.stepNumber, view().stage, view().turn, view().betStacks,
     view().toCallStacks, view().potDollars, potOf(w.things).map(t => t.id).sort(),
     Object.values(view().seats).map(s => [s.name, s.dollars, s.cards]),
-    mine().map(t => [t.id, t.data.rank, t.data.suit, t.data.slot, t.where, t.heldBy]), w.hands.head]);
+    mine().map(t => [t.id, t.data.rank, t.data.suit, t.data.slot, t.where, t.heldBy])]);
   const glass = "glass.You", byId = (id: string) => w.things.list.find(t => t.id === id)!;
   const events: GameEvent[] = [], lines: SpokenLine[] = [], requests: number[] = [], releases: number[] = [];
   const acts = new Set<string>(), poses = new Set<string>(), spills: number[] = [], flows: number[] = [];
@@ -52,10 +53,13 @@ it("a blocked fist, a real pour and one answering peanut leave the draw and payo
     block, hit, spills, flows, audience: [...audience], requests, acts: [...acts], poses: poses.size,
     releases, air, nearest, lands, hands: [w.hands.left.holds, w.hands.right.holds], heard: shop.heardByHands(),
     lines: lines.map(l => [l.lineId, l.startTick, l.endTick, l.setOffTick]), replies: stamp(answer) });
-  const wrists = () => JSON.stringify([w.hands.left.wrist, w.hands.right.wrist, w.hands.left.holds, w.hands.right.holds]);
+  const wrists = () => JSON.stringify([w.hands.head, w.hands.left.wrist, w.hands.right.wrist, w.hands.left.holds, w.hands.right.holds]);
   const step = () => {
     const t = w.tick;
     engine.step(1);
+    const input = engine.lastInputs!.head;
+    if (JSON.stringify(w.hands.head) !== JSON.stringify({ p: tidy3(input.p), q: tidyQ(qSafe(input.q)) }))
+      throw Error("unexpected head motion " + report());
     events.push(...w.game.happenings);
     lines.push(...w.talk.started.filter(l => l.speaker === "Donnie" && /^H[12]\./.test(l.lineId)));
     if (guard && (guard !== stake() || w.hands.left.holds || (w.hands.right.holds && w.hands.right.holds !== glass)))
@@ -122,7 +126,8 @@ it("a blocked fist, a real pour and one answering peanut leave the draw and payo
   const head = w.men.Donnie.headDrawn!, home = w.hands.right.wrist;
   const cheek = add(head.p, rot(head.q, [0, -.04, head.halfM[2] + .02]));
   for (let i = 1; i <= 18; i++) {
-    pose = { p: lerp3(home.p, cheek, Math.min(i, 8, 18 - i) / 8), q: home.q };
+    const u = Math.min(i, 8, 18 - i) / 8;
+    pose = { p: add(lerp3(home.p, cheek, u), [0, .16 * Math.sin(Math.PI * u), 0]), q: home.q };
     step();
   }
   pose = undefined;
@@ -135,6 +140,7 @@ it("a blocked fist, a real pour and one answering peanut leave the draw and payo
   // H1.06 is to the table, not the player-directed tail of a pat (tests/own-warning).
   expect(audience, report()).toEqual(new Set(["Sal", "You", "Vince"]));
   expect(requests).toEqual([]);
+  expect(spills).toEqual([]);
   const g = byId(glass), fill = Number(g.data.fill), at: [number, number] = [g.p[0], g.p[2]];
   play({ do: "take", hand: "right", thing: glass }, { do: "wait", seconds: .3 });
   expect(w.hands.right.holds, report()).toBe(glass);
