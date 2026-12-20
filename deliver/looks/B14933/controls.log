@@ -1,0 +1,66 @@
+2026-12-20T16:30:49-07:00
+db143bb2c66b113a705e828a7da95ec4fadb00a3
+e408087d48293a6751418c0949fa04adef2f8af5
+CLEAN
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20372738048 5755064320  78% /
+180 estimate 360 cap node_modules/.bin/vitest run --maxWorkers=1 --reporter=verbose tests/men.storycash.test.ts tests/men.handback.test.ts -t C10\.05|shares one reach for two strays|lets the dealer finish his turn
+
+ RUN  v4.1.12 /home/user/workspace/h96
+
+stdout | tests/men.storycash.test.ts > C10.05: a stack of the player's thrown at Vince by the hands > the table says it hit him, the shop says hands.cash.vince once, and the game takes ONE spend of one stack to Vince, named for the thing; none is refused
+MEASURED: the table's rows for stack.You.14: +111 hit on Vince, +113 came_back on Vince, +231 landed on felt, +288 landed on felt; the shop's events: hands.cash.vince; the game's spends: +112 1 to Vince (hands.cash:stack.You.14)
+
+stdout | tests/men.storycash.test.ts > C10.05: a stack of the player's thrown at Vince by the hands > the money: on the spend's tick the game has one stack less for the player and one more for Vince; the pot is as the game has it; at the end the table is the game's count seat by seat and no money is made or lost
+MEASURED money You/Sal/Vince/Donnie + pot: before the table 20,20,20,20 + 0, the game 20,20,20,20 + 0; one tick after the spend the game 19,20,21,20 + 0, the table 19,20,21,20 + 0; 900 ticks on the table 19,19,20,19 + 3, the game 19,19,20,19 + 3
+
+stdout | tests/men.storycash.test.ts > C10.05: a stack of the player's thrown at Vince by the hands > the stack: Vince's from the table's next step after the spend, in his hand (the catch), then from his hand to his own pile inside the table's time for a way back; it does not go to the floor and not to the player
+MEASURED: the table shows the spend +113; on that tick the stack is Vince's, 0.0 mm from his hold point; in his hand from +112 to +200, in his pile +230; at rest on the table from +231 at -0.41/0.79/0.03; rows after the spend: +113 came_back on Vince, +231 landed on felt, +288 landed on felt
+MEASURED: the stack stops being Vince's +257 (owner null); the game takes money of Vince's for the middle first +257 (ante_paid); the men's reading of the catch runs +113 to +230
+
+stdout | tests/men.storycash.test.ts > C10.05: a stack of the player's thrown at Vince by the hands > the talk: Vince says C10.05 after the spend, then Donnie C10.06 and Vince C10.06a, each once
+MEASURED lines: +181 C10.05 Vince, +269 C10.06 Donnie, +377 C10.06a Vince
+
+stdout | tests/men.storycash.test.ts > C10.05, the arm (src/scenes/men/cashplay.ts): where Vince's left index pad is for the stack he caught > no arm before the stack is his; from that tick the hand comes onto the stack's top within the in steps and stays on it while the stack waits in his hand
+MEASURED the arm: first pose +113 (the table shows the spend +113), share 0.034; share 1 from +144 to +199; the pad's greatest distance from the stack's top at share 1: 0.00 mm; last pose +231; id C10.05; the pad at -0.499/0.943/0.000, along 0.91/-0.41/0.00
+
+stdout | tests/men.storycash.test.ts > C10.05, the arm (src/scenes/men/cashplay.ts): where Vince's left index pad is for the stack he caught > it lets go on the tick the stack leaves his hand, does not go with the stack, and is back within the out steps; the share never rises again and no pose is given after
+MEASURED the arm lets go: the stack leaves his hold point +202; the share falls from +200; the last pose +231; out steps 9 of 4 ticks
+
+stdout | tests/men.storycash.test.ts > the bridge's two halves alone (no flight played) > C10.05 lands on the table target and can be sought, rough
+MEASURED C10.05 rough touch steps 14 miss mm 0.00017524190039276208 largest step mm 38.43312694321737 at 252 idle:-:- lean in:C10.05:cash idle:C10.05:cash
+
+ ✓ |unit| tests/men.storycash.test.ts > C10.05: a stack of the player's thrown at Vince by the hands > the table says it hit him, the shop says hands.cash.vince once, and the game takes ONE spend of one stack to Vince, named for the thing; none is refused 4ms
+ ✓ |unit| tests/men.storycash.test.ts > C10.05: a stack of the player's thrown at Vince by the hands > the money: on the spend's tick the game has one stack less for the player and one more for Vince; the pot is as the game has it; at the end the table is the game's count seat by seat and no money is made or lost 1ms
+ ✓ |unit| tests/men.storycash.test.ts > C10.05: a stack of the player's thrown at Vince by the hands > the stack: Vince's from the table's next step after the spend, in his hand (the catch), then from his hand to his own pile inside the table's time for a way back; it does not go to the floor and not to the player 26ms
+ ✓ |unit| tests/men.storycash.test.ts > C10.05: a stack of the player's thrown at Vince by the hands > the talk: Vince says C10.05 after the spend, then Donnie C10.06 and Vince C10.06a, each once 1ms
+ ✓ |unit| tests/men.storycash.test.ts > C10.05, the arm (src/scenes/men/cashplay.ts): where Vince's left index pad is for the stack he caught > no arm before the stack is his; from that tick the hand comes onto the stack's top within the in steps and stays on it while the stack waits in his hand 3ms
+ ✓ |unit| tests/men.storycash.test.ts > C10.05, the arm (src/scenes/men/cashplay.ts): where Vince's left index pad is for the stack he caught > it lets go on the tick the stack leaves his hand, does not go with the stack, and is back within the out steps; the share never rises again and no pose is given after 4ms
+ ✓ |unit| tests/men.storycash.test.ts > C10.05, the arm (src/scenes/men/cashplay.ts): where Vince's left index pad is for the stack he caught > no arm for a man who caught nothing, none with no things, and the same world and tick give the same pose 1ms
+ ↓ |unit| tests/men.storycash.test.ts > the bridge's two halves alone (no flight played) > no spend: a throw that is not money, a thing that is not the player's pile's, a thing already named in the waiting spends, and a worth the game says he does not have
+ ↓ |unit| tests/men.storycash.test.ts > the bridge's two halves alone (no flight played) > the table shows no other spend: the house's price and Sal's fine move nothing
+ ↓ |unit| tests/men.storycash.test.ts > the bridge's two halves alone (no flight played) > a roll's worth, the table's half given the game's word by hand: the roll itself is the man's, in his hand, no loose stack of the player's moves, the pot is not touched
+ ↓ |unit| tests/men.storycash.test.ts > the bridge's two halves alone (no flight played) > the thrown stack is at rest in Vince's pile before the next ante; his hand has already let go
+ ✓ |unit| tests/men.storycash.test.ts > the bridge's two halves alone (no flight played) > C10.05 lands on the table target and can be sought, rough 704ms
+stdout | tests/men.storycash.test.ts > the bridge's two halves alone (no flight played) > C10.05 lands on the table target and can be sought, film
+MEASURED C10.05 film touch steps 14 miss mm 0.00017524190039276208 largest step mm 38.43312694321737 at 252 idle:-:- lean in:C10.05:cash idle:C10.05:cash
+
+ ✓ |unit| tests/men.storycash.test.ts > the bridge's two halves alone (no flight played) > C10.05 lands on the table target and can be sought, film 676ms
+stdout | tests/men.handback.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+ ↓ |unit| tests/men.handback.test.ts > hands an actual stray back, steps clear for poker and never borrows the other man's turn
+ ✓ |unit| tests/men.handback.test.ts > shares one reach for two strays at the same hand, not across seats; guards and speech win immediately 1853ms
+stdout | tests/men.handback.test.ts > lets the dealer finish his turn before reaching, then frees his hand ahead of the next turn
+DEALER { moves: 36, worst: 55.72299500178252 }
+
+ ✓ |unit| tests/men.handback.test.ts > lets the dealer finish his turn before reaching, then frees his hand ahead of the next turn 1642ms
+
+ Test Files  2 passed (2)
+      Tests  11 passed | 5 skipped (16)
+   Start at  16:30:51
+   Duration  12.44s (transform 3.66s, setup 0ms, import 7.16s, tests 4.96s, environment 0ms)
+
+exit=0
+2026-12-20T16:31:04-07:00
+CLEAN

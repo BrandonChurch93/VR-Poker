@@ -1,0 +1,54 @@
+2026-12-20T16:30:08-07:00
+a4baebf7fad6780c217ba8f70d76bdb2fd37546b
+058e032c13b530281c10dc96c2a814b2df9dfdb6
+CLEAN
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20372668416 5755133952  78% /
+90 estimate 180 cap node_modules/.bin/vitest run --maxWorkers=1 --reporter=verbose tests/handback-b14933
+
+ RUN  v4.1.12 /home/user/workspace/h96
+
+stdout | tests/handback-b14933/receipt.test.ts > returns the ten won back through the pot exactly as an unmarked ten, without paying again
+{"mode":"plain","stamp":[null,null,null],"before":[20,20,20,20,0],"after":[20,20,20,20,0],"leaves":1334,"landed":1365,"result":{"id":"stack.You.0","look":"stack.You.0","pose":"handback","share":0.08333333333333333}}
+{"mode":"won","stamp":["Vince",30,118],"before":[35,5,20,20,0],"after":[35,5,20,20,0],"leaves":1334,"landed":1365,"result":{"id":"stack.You.0","look":"You"}}
+
+ × |unit| tests/handback-b14933/receipt.test.ts > returns the ten won back through the pot exactly as an unmarked ten, without paying again 1918ms
+   → expected { Object (id, look, ...) } to deeply equal { id: 'stack.You.0', …(3) }
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/handback-b14933/receipt.test.ts > returns the ten won back through the pot exactly as an unmarked ten, without paying again
+AssertionError: expected { Object (id, look, ...) } to deeply equal { id: 'stack.You.0', …(3) }
+
+- Expected
++ Received
+
+  {
+    "id": "stack.You.0",
+-   "look": "stack.You.0",
+-   "pose": "handback",
+-   "share": 0.08333333333333333,
++   "look": "You",
++   "pose": undefined,
++   "share": undefined,
+  }
+
+ ❯ tests/handback-b14933/receipt.test.ts:124:23
+    122|   expect(plain.pose).toBe("handback");
+    123|   expect(plain.share).toBeGreaterThan(0);
+    124|   expect(play("won")).toEqual(plain);
+       |                       ^
+    125| }, 90000);
+    126|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  16:30:10
+   Duration  5.78s (transform 2.92s, setup 0ms, import 3.65s, tests 1.97s, environment 0ms)
+
+exit=1
+2026-12-20T16:30:16-07:00
+CLEAN

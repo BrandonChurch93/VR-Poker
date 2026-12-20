@@ -1,0 +1,44 @@
+2026-12-20T16:34:42-07:00
+db143bb2c66b113a705e828a7da95ec4fadb00a3
+e408087d48293a6751418c0949fa04adef2f8af5
+CLEAN
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20372738048 5755064320  78% /
+60 estimate 120 cap node_modules/.bin/vitest run --maxWorkers=1 --reporter=verbose tests/men.storycash.test.ts -t 'the bridge'
+
+ RUN  v4.1.12 /home/user/workspace/h96
+
+stdout | tests/men.storycash.test.ts > the bridge's two halves alone (no flight played) > no spend: a throw that is not money, a thing that is not the player's pile's, a thing already named in the waiting spends, and a worth the game says he does not have
+MEASURED: the player's roll in this night: roll.You.0
+
+ ↓ |unit| tests/men.storycash.test.ts > C10.05: a stack of the player's thrown at Vince by the hands > the table says it hit him, the shop says hands.cash.vince once, and the game takes ONE spend of one stack to Vince, named for the thing; none is refused
+ ↓ |unit| tests/men.storycash.test.ts > C10.05: a stack of the player's thrown at Vince by the hands > the money: on the spend's tick the game has one stack less for the player and one more for Vince; the pot is as the game has it; at the end the table is the game's count seat by seat and no money is made or lost
+ ↓ |unit| tests/men.storycash.test.ts > C10.05: a stack of the player's thrown at Vince by the hands > the stack: Vince's from the table's next step after the spend, in his hand (the catch), then from his hand to his own pile inside the table's time for a way back; it does not go to the floor and not to the player
+ ↓ |unit| tests/men.storycash.test.ts > C10.05: a stack of the player's thrown at Vince by the hands > the talk: Vince says C10.05 after the spend, then Donnie C10.06 and Vince C10.06a, each once
+ ↓ |unit| tests/men.storycash.test.ts > C10.05, the arm (src/scenes/men/cashplay.ts): where Vince's left index pad is for the stack he caught > no arm before the stack is his; from that tick the hand comes onto the stack's top within the in steps and stays on it while the stack waits in his hand
+ ↓ |unit| tests/men.storycash.test.ts > C10.05, the arm (src/scenes/men/cashplay.ts): where Vince's left index pad is for the stack he caught > it lets go on the tick the stack leaves his hand, does not go with the stack, and is back within the out steps; the share never rises again and no pose is given after
+ ↓ |unit| tests/men.storycash.test.ts > C10.05, the arm (src/scenes/men/cashplay.ts): where Vince's left index pad is for the stack he caught > no arm for a man who caught nothing, none with no things, and the same world and tick give the same pose
+ ✓ |unit| tests/men.storycash.test.ts > the bridge's two halves alone (no flight played) > no spend: a throw that is not money, a thing that is not the player's pile's, a thing already named in the waiting spends, and a worth the game says he does not have 75ms
+ ✓ |unit| tests/men.storycash.test.ts > the bridge's two halves alone (no flight played) > the table shows no other spend: the house's price and Sal's fine move nothing 44ms
+stdout | tests/men.storycash.test.ts > the bridge's two halves alone (no flight played) > a roll's worth, the table's half given the game's word by hand: the roll itself is the man's, in his hand, no loose stack of the player's moves, the pot is not touched
+MEASURED a roll's worth (5) to Donnie, the table's half alone: caught roll.You.0, slid 0; the table before 20,20,20,20 + 0, after 15,20,20,25 + 0
+
+stdout | tests/men.storycash.test.ts > the bridge's two halves alone (no flight played) > C10.05 lands on the table target and can be sought, rough
+MEASURED C10.05 rough touch steps 14 miss mm 0.00017524190039276208 largest step mm 38.43312694321737 at 252 idle:-:- lean in:C10.05:cash idle:C10.05:cash
+
+ ✓ |unit| tests/men.storycash.test.ts > the bridge's two halves alone (no flight played) > a roll's worth, the table's half given the game's word by hand: the roll itself is the man's, in his hand, no loose stack of the player's moves, the pot is not touched 75ms
+ ✓ |unit| tests/men.storycash.test.ts > the bridge's two halves alone (no flight played) > the thrown stack is at rest in Vince's pile before the next ante; his hand has already let go 0ms
+ ✓ |unit| tests/men.storycash.test.ts > the bridge's two halves alone (no flight played) > C10.05 lands on the table target and can be sought, rough 605ms
+stdout | tests/men.storycash.test.ts > the bridge's two halves alone (no flight played) > C10.05 lands on the table target and can be sought, film
+MEASURED C10.05 film touch steps 14 miss mm 0.00017524190039276208 largest step mm 38.43312694321737 at 252 idle:-:- lean in:C10.05:cash idle:C10.05:cash
+
+ ✓ |unit| tests/men.storycash.test.ts > the bridge's two halves alone (no flight played) > C10.05 lands on the table target and can be sought, film 700ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed | 7 skipped (13)
+   Start at  16:34:44
+   Duration  8.04s (transform 3.39s, setup 0ms, import 6.38s, tests 1.50s, environment 0ms)
+
+exit=0
+2026-12-20T16:34:53-07:00
+CLEAN
