@@ -106,6 +106,7 @@ function run(press: boolean) {
     const speed=config.clock.tickHz*Math.max(dist(input.p,raw.wrist.p),dist(wrist.p,hand.wrist.p));
     stepPeak=Math.max(stepPeak,speed);
     if (!held) {
+      assert.equal(night.set.shop.dispatchedEvents().length,startEvents);
       drift=Math.max(drift,dist(house.p,start));
       freeStep=Math.max(freeStep,speed);
       freePeak=Math.max(freePeak,dist(shoulderOf("right",config),raw.wrist.p),dist(shoulderOf("right",config),hand.wrist.p));
@@ -142,7 +143,8 @@ function run(press: boolean) {
   assert.equal(w.game.view!.potDollars,initial.potDollars);
   assert.equal(w.game.view!.seats.You.dollars,initial.seats.You.dollars);
   assert.deepEqual(actions,[]);
-  assert.deepEqual(events,[]);
+  // shop.menu: the first pickup opens the menu; it does not place an order.
+  assert.deepEqual(events,press ? ["buy.card"] : []);
   assert(freePeak<=.56);
   assert(stepPeak<=2.2);
   assert(drift<=.001);
