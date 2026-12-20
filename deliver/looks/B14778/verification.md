@@ -63,6 +63,19 @@ Both tiers counted 14 post-release pair-ticks separately from held ticks. These 
 | 19 | stack.Donnie.39, stack.Sal.1 | 104588 | 104620 | 104633 |
 | 20 | stack.Sal.5, stack.Sal.13 | 110712 | 110760 | 110774 |
 
+### Independent split supplied by B14790
+
+STATED by the pot-flight engineer, Dec 20 at 2:35 PM MT, for the fully registered **rough** runs on 802f114e2 and e3d4a7570. These per-tick splits come from that independent probe, not a rerun or an inference from B14778's totals. Ranges are inclusive.
+
+| Hand | Held overlap | After release | Interpretation |
+| --- | --- | --- | --- |
+| 15 | 83516–83544 | 83545–83551 | Began 28 ticks before let-go, persisted for 7 more ticks |
+| 17 | 94552–94576 | 94577–94578 | Began 24 ticks before let-go, persisted for 2 more ticks |
+| 19 | None | 104621, 104622, 104624 | Began after 104620 let-go, 3 ticks, not continuous |
+| 20 | None | 110761–110762 | Began after 110760 let-go, 2 ticks |
+
+This accounts for 29 + 25 = 54 held pair-ticks, 7 + 2 = 9 post-release continuations and 3 + 2 = 5 post-release pair-ticks in groups with clear holds. B14790 additionally reported ten contacts with roll.Vince.0, separate from the stack-pair count. B14778's full film totals match the rough counts, but matching totals alone do not establish identical per-tick splits.
+
 ## Two-giver control: not a production verdict
 
 partial.json keeps the four original RESERVE records. Four failed, 507.07 s. Donnie rough/film: no missing payments or landing failures, one post-release prop contact at 62197 and three external stack overlaps plus three uncleared intervals beginning 81709. Hand 15, ante from left rail, stack.Vince.14, release 81692, landed 81711. The other stack is Sal's stack.Vince.29. In the three-giver run it still stood at (-260.813, 809, -282.932) mm on 81711 and no outside stack failure occurred. Do not change a production path to remove this partial-rig symptom.
