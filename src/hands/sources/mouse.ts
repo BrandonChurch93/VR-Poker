@@ -219,6 +219,10 @@ interface State {
   leanTo: Vec3 | null;
   /** Support the ranking grip through the empty approach and the opening fingers. */
   rankReach?: { side: HandSide; lean: Vec3 };
+  /** A house-card grip needs shoulder support even after the short-tap window. */
+  houseReach?: { side: HandSide; id: string; lean: Vec3 };
+  /** Keep the eye on the same print when changing hands with E still down. */
+  houseLeanFrom?: HandSide;
   /** The first stationary press after leaning to a bought camera may still name it. */
   leanCamera?: { id: string; side: HandSide };
   /** The head a tool is brought to (BROUGHT, broughtOut): its middle as last read, the tick it was last seen to move on, and how far it moved then. */
@@ -3067,7 +3071,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // 0.0 mm with the hand over it (32 mm to cross) and 1.3 mm with the other. With more than READ_ACROSS_M of the
     // felt to cross the hand comes over its grasp first and then down with no way across, as on a thing that lies
     // on another.
-    if (!over && shape.where === "table" && shape.kind in READ_CARD_HOLDS && Math.hypot(h.p[0] - pose.p[0], h.p[2] - pose.p[2]) > READ_ACROSS_M) {
+    // A short crossing can still sweep the print: a hand just switched
+    // away is moving back toward rest. Check the actual palm arc too.
+    if (!over && shape.where === "table" && shape.kind in READ_CARD_HOLDS &&
+        (Math.hypot(h.p[0] - pose.p[0], h.p[2] - pose.p[2]) > READ_ACROSS_M ||
+         (shape.kind === "house_card" && flatOn([shape], h, pose, 0.03).hit))) {
       const at = add(pose.p, rot(pose.q, PUSH.grip));
       down = pose;
       downS = ON_ANOTHER_DOWN_S;
@@ -3216,6 +3224,17 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       { ticks: ticks(c.hands.checks.blendInSeconds * (shape.flat ? 2 : 1)) },
       ...(over && !down ? [{ to: { ...over, ...closed }, ticks: ticks(0.25), then: "carry" as Mode }] : [{ to: { ...pose, ...closed, p: add(pose.p, [0, lift, 0]) }, ticks: lift > 0.012 ? Math.max(ticks(0.35),reachTicks(pose.p, add(pose.p,[0,lift,0]))) : ticks(0.1), then: "carry" as Mode }]),
     ]);
+    // The same press can become either a fingertip tap or a grip. The
+    // ordinary pickup needs the shoulder from the outset, not just a
+    // projected wrist while we wait to see whether the button comes up.
+    // Travel along the press ray so the pointer stays on the same print.
+    if (!back && HOVER.onArm && !BOUND.on && shape.kind === "house_card" && shape.where === "table" &&
+        !s.pressReach && !s.recline && !s.watchUp && !s.rankReach && world.ui.screen === "seated") {
+      const shoulder = shoulderOf(side, c);
+      const by = scale(ray(), len(leanFor(side, pose.p)));
+      if (dist(pose.p, shoulder) > ARM_FULL_M && dist(pose.p, add(shoulder, by)) < ARM_FULL_M - 1e-6 &&
+          headClear(world, add(seatHead, by))) s.houseReach = { side, id: shape.id, lean: by };
+    }
     // Both reading hands need the same low pinch, beyond the resting
     // arm. Move the shoulder along the pressed ray: without a drag the
     // pointer stays on the same spot. Never shorten the actual pinch.
@@ -3670,6 +3689,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const lean = leanFor(a.side, on.p);
     if (dist(on.p, add(shoulder, lean)) > ARM_FULL_M || !headClear(world, add(seatHead, lean))) return stopFeltTap();
     a.lean = lean;
+    if (s.houseReach?.side === a.side) delete s.houseReach;
     const across = Math.max(ticks(TAP.toS), reachTicks(h.p, over.p), Math.ceil(dist(s.lean, lean) * hz / LEAN.mPerSecond) + 1);
     play(h, [
       { to: over, ticks: across, lift: 0.02, cardTarget: a.target },
@@ -6639,6 +6659,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
             if (back) s.reachReturn = back;
           }
           delete s.leanCamera;
+          delete s.houseLeanFrom;
           s.leanTo = null;
           for (const hand of [s.left, s.right]) if (hand.line[0]?.bare) {
             hand.mode = "free";
@@ -6721,6 +6742,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           const pull = pullPointed(world);
           const target = pull ? null : pointed(world, side);
           s.leanTo = pull?.p ?? target?.p ?? theirsPointed(world)?.p ?? aim();
+          if (target?.kind === "house_card" && target.where === "table") s.houseLeanFrom = side;
           if (target && restingCamera(world, target) && !s.button && freeForCamera(side) &&
               !facePointed(world, side) && !theirsPointed(world) && world.ui.screen === "seated" && !world.game.over) {
             s.leanTo = [...target.p];
@@ -7372,7 +7394,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // so wasOnArm can be false even when the previous pose was legal.
     const returningHover = hovering && !wasOnArm && s.leanMoved === s.tick &&
       dist(h.p, shoulderNow(side, c)) <= ARM_FULL_M - 1e-6 + top;
-    if (returningHover || followingFan || s.reachReturn || s.rankReach?.side === side || s.pressReach?.kind === "roll" || presenting || layingFan(world, h) || (s.xrReturn && empty) || desktopStack(sentAs) || desktopCard(sentAs) || h.stackEye || s[other(side)].stackEye ||
+    if (returningHover || followingFan || s.reachReturn || s.rankReach?.side === side || s.houseReach?.side === side || s.pressReach?.kind === "roll" || presenting || layingFan(world, h) || (s.xrReturn && empty) || desktopStack(sentAs) || desktopCard(sentAs) || h.stackEye || s[other(side)].stackEye ||
         ((s.pressReach?.kind === "keys" || s.pressReach?.beside) && side !== s.pressReach.side)) {
       const on = onArm(side, next);
       if (dist(h.p, on) <= top) next = on;
@@ -7577,6 +7599,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         if (!seated || world.game.over) cancelGrip();
         if (!seated) {
           delete s.leanCamera;
+          delete s.houseLeanFrom;
           s.leanTo = null;
           if (s.recline) s.recline = "return";
         }
@@ -7776,7 +7799,20 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // Keep the existing stack lean through key dwell instead of backing out and reversing.
         const waitingRing = s.pressReach?.kind === "keys" && s.tick < s.pressReach.begin;
         const auto = s.feltTap?.lean ?? (s.pressReach && s.tick >= s.pressReach.begin ? s.pressReach.lean : liftingRing || s.pausedRing || waitingRing ? s.lean : followStack);
-        let to: Vec3 = s.recline === "back" ? [0, 0, LEAN.mostM] : s.leanTo ? leanFor(s.active, s.leanTo) : auto ?? [0, 0, 0];
+        let to: Vec3 = s.recline === "back" ? [0, 0, LEAN.mostM] : s.leanTo ? leanFor(s.houseLeanFrom ?? s.active, s.leanTo) : auto ?? [0, 0, 0];
+        if (s.houseReach) {
+          const { side, id, lean } = s.houseReach, hand = s[side];
+          if (!seated || world.game.over || s.recline || (!hand.holds && !hand.line.length) ||
+              (hand.holds && hand.holds !== id)) {
+            if (!hand.holds && len(s.lean) && !s.leanTo) s.reachReturn = side;
+            delete s.houseReach;
+          } else if (!auto && !s.leanTo) {
+            // The free finger must be able to tap the parked print. Sit
+            // back to read it, and do not move a latched grip with the mouse.
+            if (hand.mode === "latched") to = s.lean;
+            else if (hand.mode !== "carry" || TURNS[hand.turn] !== "you") to = lean;
+          }
+        }
         if (s.rankReach) {
           const { side, lean } = s.rankReach, rank = s[side];
           if (!seated || world.game.over || s.recline || (!rank.holds && !rank.line.length) ||
@@ -7810,7 +7846,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
             // before the shoulders move farther than the arms can span.
             const within = (side: HandSide) => dist(s[side].p, add(shoulderOf(side, c), next)) <= ARM_FULL_M;
             if (within("left") && within("right") && headClear(world, add(seatHead, next))) s.lean = next;
-          } else if (!s.xrReturn && !s.leanTo && !auto && !s.rankReach) {
+          } else if (!s.xrReturn && !s.leanTo && !auto && !s.rankReach && !s.houseReach) {
             // A press made during the sit-back sends the hand from the
             // leaning shoulder. Hold the shoulder while that hand's wrist,
             // or a place still on its line, would leave the arm by this
