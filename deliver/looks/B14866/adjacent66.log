@@ -1,0 +1,161 @@
+c56b40687722a9e0d6282db8cf87084ebcedda4f
+status before:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  9.3G   16G  38% /
+NO_COLOR=1 timeout 900 npm test -- --maxWorkers=1 tests/house-card-tap/ tests/house-contact/ tests/house-reconnect/ tests/hands.mouse-switch-pickup.test.ts tests/hands.mouse-guide-draw.test.ts tests/hands.house-card.test.ts tests/shop.cardhands.test.ts tests/shop.menu.test.ts tests/hands.mouse-second-pull.test.ts tests/room.shaders.test.ts
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/house-card-tap/ tests/house-contact/ tests/house-reconnect/ tests/hands.mouse-switch-pickup.test.ts tests/hands.mouse-guide-draw.test.ts tests/hands.house-card.test.ts tests/shop.cardhands.test.ts tests/shop.menu.test.ts tests/hands.mouse-second-pull.test.ts tests/room.shaders.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/fix
+
+stdout | tests/shop.cardhands.test.ts > the house card under the player's hands > picked up in one hand: the card opens, the other index taps a tag, a tile, Buy and Back, the thing is served, and the card is laid down shut where it lay
+B9792 in-hand {
+  buyTick: 406,
+  spends: [ { tick: 548, what: 'flare', to: 'house', dollars: 20 } ],
+  end: 960,
+  boughtAt: 1136,
+  observedThrough: 1137
+}
+
+stdout | tests/shop.cardhands.test.ts > the house card under the player's hands > tapped where it lies: the card opens under the finger, a tile, Buy and Back are tapped, and the thing is served
+B9792 where-it-lies {
+  buyTick: 247,
+  spends: [ { tick: 548, what: 'lighter', to: 'house', dollars: 10 } ],
+  end: 1200,
+  boughtAt: 1136,
+  observedThrough: 1200
+}
+
+stdout | tests/shop.cardhands.test.ts > the card's scripted hands begin where the world has the wrists (B3642 (2)) > shop.card.in-hand: over the take's first 120 ticks no wrist steps more than 60 mm in one tick, the step from the world's state before the first tick counted
+MEASURED shop.card.in-hand: state 0 (before the first step) left wrist (-0.180, 0.770, 0.420), tracked true, right (0.180, 0.770, 0.420), tracked true; tick 1 left 5.8 mm; tick 1 right 5.8 mm; tick 2 left 0.3 mm; tick 2 right 0.0 mm; the largest step of a wrist over ticks 1 to 120: 7.9 mm, the left wrist on tick 50
+
+stdout | tests/shop.cardhands.test.ts > the card's scripted hands begin where the world has the wrists (B3642 (2)) > shop.card.held: over the take's first 120 ticks no wrist steps more than 60 mm in one tick, the step from the world's state before the first tick counted
+MEASURED shop.card.held: state 0 (before the first step) left wrist (-0.180, 0.770, 0.420), tracked true, right (0.180, 0.770, 0.420), tracked true; tick 1 left 5.8 mm; tick 1 right 5.8 mm; tick 2 left 0.3 mm; tick 2 right 0.0 mm; the largest step of a wrist over ticks 1 to 120: 7.9 mm, the left wrist on tick 50
+
+stdout | tests/shop.cardhands.test.ts > the card's scripted hands begin where the world has the wrists (B3642 (2)) > shop.card.where-it-lies: over the take's first 120 ticks no wrist steps more than 60 mm in one tick, the step from the world's state before the first tick counted
+MEASURED shop.card.where-it-lies: state 0 (before the first step) left wrist (-0.180, 0.770, 0.420), tracked true, right (0.180, 0.770, 0.420), tracked true; tick 1 left 5.8 mm; tick 1 right 5.8 mm; tick 2 left 0.3 mm; tick 2 right 0.0 mm; the largest step of a wrist over ticks 1 to 120: 17.3 mm, the right wrist on tick 43
+
+stdout | tests/shop.cardhands.test.ts > the card's scripted eyes begin where the world has the head (B3706 (1)) > shop.card.in-hand: over the script's rest time, the take's first 30 ticks, the head's largest turn in one tick is no more than twice its whole turn over those ticks
+MEASURED shop.card.in-hand: the head's whole turn from the world's head to tick 30: 10.81 degrees; the bar, twice that over 30 ticks: 0.721 degrees a tick; the largest turn in one tick over ticks 1 to 30: 0.67 degrees on tick 15; ticks over the bar: 0
+
+stdout | tests/shop.cardhands.test.ts > the card's scripted eyes begin where the world has the head (B3706 (1)) > shop.card.held: over the script's rest time, the take's first 30 ticks, the head's largest turn in one tick is no more than twice its whole turn over those ticks
+MEASURED shop.card.held: the head's whole turn from the world's head to tick 30: 10.81 degrees; the bar, twice that over 30 ticks: 0.721 degrees a tick; the largest turn in one tick over ticks 1 to 30: 0.67 degrees on tick 15; ticks over the bar: 0
+
+stdout | tests/shop.cardhands.test.ts > the card's scripted eyes begin where the world has the head (B3706 (1)) > shop.card.where-it-lies: over the script's rest time, the take's first 30 ticks, the head's largest turn in one tick is no more than twice its whole turn over those ticks
+MEASURED shop.card.where-it-lies: the head's whole turn from the world's head to tick 30: 10.81 degrees; the bar, twice that over 30 ticks: 0.721 degrees a tick; the largest turn in one tick over ticks 1 to 30: 0.67 degrees on tick 15; ticks over the bar: 0
+
+stdout | tests/shop.cardhands.test.ts > each move of the card's scripted eyes begins slow and ends slow (B3725 (3)) > shop.card.in-hand, its whole take: on each move of the eyes to the card and back, the head's largest turn in one tick is no more than twice that move's whole angle over that move's ticks
+MEASURED shop.card.in-hand (960 ticks): the card opens on tick 79: the move, ticks 80 to 123, whole 24.83 degrees, bar 1.129 degrees a tick, largest 1.102 on tick 105; the card shuts on tick 633: the move, ticks 634 to 677, whole 23.07 degrees, bar 1.049 degrees a tick, largest 1.028 on tick 651; outside the moves and the first rest time the head's largest turn in one tick: 0.700 degrees on tick 152 (no bar)
+
+stdout | tests/shop.cardhands.test.ts > each move of the card's scripted eyes begins slow and ends slow (B3725 (3)) > shop.card.held, its whole take: on each move of the eyes to the card and back, the head's largest turn in one tick is no more than twice that move's whole angle over that move's ticks
+MEASURED shop.card.held (480 ticks): the card opens on tick 79: the move, ticks 80 to 123, whole 24.83 degrees, bar 1.129 degrees a tick, largest 1.102 on tick 105; outside the moves and the first rest time the head's largest turn in one tick: 0.700 degrees on tick 152 (no bar)
+
+stdout | tests/shop.cardhands.test.ts > each move of the card's scripted eyes begins slow and ends slow (B3725 (3)) > shop.card.where-it-lies, its whole take: on each move of the eyes to the card and back, the head's largest turn in one tick is no more than twice that move's whole angle over that move's ticks
+MEASURED shop.card.where-it-lies (1200 ticks): the card opens on tick 63: the move, ticks 64 to 107, whole 22.52 degrees, bar 1.024 degrees a tick, largest 0.993 on tick 89; outside the moves and the first rest time the head's largest turn in one tick: 0.000 degrees on tick 0 (no bar)
+
+ ✓ |unit| tests/shop.cardhands.test.ts (21 tests) 31659ms
+     ✓ picked up in one hand: the card opens, the other index taps a tag, a tile, Buy and Back, the thing is served, and the card is laid down shut where it lay  6313ms
+     ✓ tapped where it lies: the card opens under the finger, a tile, Buy and Back are tapped, and the thing is served  1486ms
+     ✓ after BACK or BUY is tapped no tile is lit while the fingertip has not left the rectangle where the tapped plate stood (B1305, 3)  2941ms
+     ✓ held to the eyes: the head looks at the card, and of a script given with the preset only the presses are taken  525ms
+     ✓ a take of a play is played back to the same card, tick by tick  2259ms
+     ✓ no hand of the game opens the card: a whole hand played by the made-up player's hands gives the shop no press  11281ms
+     ✓ shop.card.in-hand: over the take's first 120 ticks no wrist steps more than 60 mm in one tick, the step from the world's state before the first tick counted  411ms
+     ✓ shop.card.held: over the take's first 120 ticks no wrist steps more than 60 mm in one tick, the step from the world's state before the first tick counted  314ms
+     ✓ shop.card.in-hand, its whole take: on each move of the eyes to the card and back, the head's largest turn in one tick is no more than twice that move's whole angle over that move's ticks  2672ms
+     ✓ shop.card.held, its whole take: on each move of the eyes to the card and back, the head's largest turn in one tick is no more than twice that move's whole angle over that move's ticks  1067ms
+     ✓ shop.card.where-it-lies, its whole take: on each move of the eyes to the card and back, the head's largest turn in one tick is no more than twice that move's whole angle over that move's ticks  1872ms
+stdout | tests/hands.house-card.test.ts > the house card in the hand > the grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands
+house card's grip, MEASURED (left, rough): points between the faces 0; through none; skin off the card, mm: thumb pad 0.33, index 0.32, middle 0.38, ring 0.26, little 0.40, palm 2.21
+
+stdout | tests/hands.house-card.test.ts > the house card in the hand > the grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands
+house card's grip, MEASURED (left, film): points between the faces 0; through none; skin off the card, mm: thumb pad 0.33, index 0.32, middle 0.38, ring 0.26, little 0.32, palm 2.13
+
+stdout | tests/hands.house-card.test.ts > the house card in the hand > the grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands
+house card's grip, MEASURED (right, rough): points between the faces 0; through none; skin off the card, mm: thumb pad 0.46, index 0.43, middle 0.37, ring 0.25, little 0.52, palm 2.39
+
+stdout | tests/hands.house-card.test.ts > the house card in the hand > the grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands
+house card's grip, MEASURED (right, film): points between the faces 0; through none; skin off the card, mm: thumb pad 0.39, index 0.31, middle 0.37, ring 0.25, little 0.30, palm 2.11
+
+stdout | tests/hands.house-card.test.ts > the house card in the hand > at the hold and through a carry on the real table, either hand: no point of the skin between the card's two faces at any tick the grip is blended in, on both tiers
+house card carried, MEASURED (the mouse on the left hand, taken by right and left): 505 ticks in the blended grip (12 more while it blends in), 2 different states of the hand, carried 0.306 m from where it lay; most points between the faces on either tier 0; through: none
+
+stdout | tests/hands.house-card.test.ts > the house card in the hand > at the hold and through a carry on the real table, either hand: no point of the skin between the card's two faces at any tick the grip is blended in, on both tiers
+house card carried, MEASURED (the mouse on the right hand, taken by right and left): 505 ticks in the blended grip (12 more while it blends in), 2 different states of the hand, carried 0.306 m from where it lay; most points between the faces on either tier 0; through: none
+
+ ✓ |unit| tests/hands.house-card.test.ts (2 tests) 16792ms
+     ✓ the grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands  480ms
+     ✓ at the hold and through a carry on the real table, either hand: no point of the skin between the card's two faces at any tick the grip is blended in, on both tiers  16310ms
+stdout | tests/house-card-tap/desktop.test.ts > tap on the felt, abort Buy, then buy exactly once: at ante
+{"fan":false,"control":"shop.category:Fun and games","down":3719,"ndc":[0.005495762558719214,-0.6542090912137419],"presses":["shop.card.pick"],"when":[3752],"grips":0,"lost":0,"longest":0.5599991468980913,"longestAt":3817,"nearest":-0.02206475397171062,"peakLean":0.13315001384566205}
+{"fan":false,"control":"shop.category:Fun and games","down":3877,"ndc":[0,-0.545495853513926],"presses":["shop.card.pick","shop.category:Fun and games"],"when":[3752,3910],"grips":0,"lost":0,"longest":0.5599991556536937,"longestAt":3978,"nearest":0.0010000357209040845,"peakLean":0.15531018651678968}
+{"fan":false,"control":"shop.tile:ball","down":4035,"ndc":[0,-0.5805549064110386],"presses":["shop.card.pick","shop.category:Fun and games","shop.tile:ball"],"when":[3752,3910,4068],"grips":0,"lost":0,"longest":0.5599991556536937,"longestAt":3978,"nearest":0.0017865478279311588,"peakLean":0.1381299497786776}
+{"fan":false,"control":"shop.buy","down":4854,"ndc":[0.03617246605093873,-0.6115413240509058],"presses":["shop.card.pick","shop.category:Fun and games","shop.tile:ball","shop.buy"],"when":[3752,3910,4068,4887],"grips":0,"lost":0,"longest":0.5599991556536937,"longestAt":3978,"nearest":0.0009999901302266707,"peakLean":0.11535727144428305}
+
+stdout | tests/house-card-tap/desktop.test.ts > tap on the felt, abort Buy, then buy exactly once: right hand holding the fan
+{"fan":true,"control":"shop.category:Fun and games","down":5290,"ndc":[0.005262989565689379,-0.47263751006471355],"presses":["shop.card.pick"],"when":[5323],"grips":0,"lost":0,"longest":0.5599991110806248,"longestAt":5388,"nearest":-0.022064759966656737,"peakLean":0.13591977838287558}
+{"fan":true,"control":"shop.category:Fun and games","down":5448,"ndc":[0,-0.3721343814244414],"presses":["shop.card.pick","shop.category:Fun and games"],"when":[5323,5481],"grips":0,"lost":0,"longest":0.5599991556536937,"longestAt":5549,"nearest":0.0010000357209040845,"peakLean":0.15531018651678968}
+{"fan":true,"control":"shop.tile:ball","down":5606,"ndc":[0,-0.40472236255742106],"presses":["shop.card.pick","shop.category:Fun and games","shop.tile:ball"],"when":[5323,5481,5639],"grips":0,"lost":0,"longest":0.5599991556536937,"longestAt":5549,"nearest":0.0017865478279311588,"peakLean":0.1381299497786776}
+{"fan":true,"control":"shop.buy","down":6425,"ndc":[0.03474948076066291,-0.4333843462851811],"presses":["shop.card.pick","shop.category:Fun and games","shop.tile:ball","shop.buy"],"when":[5323,5481,5639,6458],"grips":0,"lost":0,"longest":0.5599991781995577,"longestAt":6526,"nearest":0.0010000002737990156,"peakLean":0.13371955012342057}
+
+stdout | tests/house-card-tap/desktop.test.ts > holding a printed tab moves immediately and grips on the same tick as the held-only port
+{"heldOnly":16,"enabled":16}
+
+ ✓ |unit| tests/house-card-tap/desktop.test.ts (5 tests) 41838ms
+   ✓ tap on the felt, abort Buy, then buy exactly once: at ante  8686ms
+   ✓ tap on the felt, abort Buy, then buy exactly once: right hand holding the fan  13344ms
+   ✓ a quick up on the unprinted border is not a tap; holding there takes the card  5275ms
+   ✓ one touch per tap where the tile becomes Buy; obscuring Buy cancels the approaching finger  5335ms
+   ✓ holding a printed tab moves immediately and grips on the same tick as the held-only port  9147ms
+ ✓ |unit| tests/hands.mouse-guide-draw.test.ts (1 test) 19958ms
+   ✓ keeps the dealer's centre line clear at draw, returns the guide to the index finger and trades only the selected slot  19909ms
+stdout | tests/house-reconnect/controls.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/house-reconnect/controls.test.ts > held card: reconnect and slide, trigger down
+Dealt 52 180 {"down":true,"tick":3011,"finger":{"side":"left","uv":null,"gapM":0.02602104690845073,"touching":false,"hit":{"kind":"none"},"tip":[-0.266,0.9202512320484777,0.4750233645615718]},"presses":["shop.card.pick","shop.category:Fun and games","shop.tile:ball","shop.back","shop.tile:ball","shop.buy","shop.back"],"spent":[10],"moves":["ante:10"],"trace":[[433,"shop.card.pick",0,false,false],[561,"shop.category:Fun and games",0,false,false],[651,"contact","shop.tile:darts",1,-0.0019999677904126104],[671,"contact","shop.tile:ball",1,-0.001999958225292243],[697,"contact","shop.tile:ball",1,-0.001999958225292243],[751,"shop.tile:ball",0,false,false],[841,"contact","shop.buy",1,-0.0019999562077738734],[861,"contact","shop.back",1,-0.002000047254681855],[887,"contact","shop.back",1,-0.002000047254681855],[941,"shop.back",0,false,false],[996,"shop.tile:ball",0,false,false],[1086,"contact","shop.back",1,-0.002000047254681855],[1106,"contact","shop.buy",1,-0.0019999562077738734],[1132,"contact","shop.buy",1,-0.0019999562077738734],[1186,"shop.buy",0,false,false],[1285,"ball",10],[1898,"shop.back",0,false,false]]}
+
+stdout | tests/house-reconnect/controls.test.ts > held card: reconnect and slide, trigger up
+Dealt 52 180 {"down":false,"tick":3011,"finger":{"side":"left","uv":null,"gapM":0.02602104690845073,"touching":false,"hit":{"kind":"none"},"tip":[-0.266,0.9202512320484777,0.4750233645615718]},"presses":["shop.card.pick","shop.category:Fun and games","shop.tile:ball","shop.back","shop.tile:ball","shop.buy","shop.back"],"spent":[10],"moves":["ante:10"],"trace":[[433,"shop.card.pick",0,false,false],[561,"shop.category:Fun and games",0,false,false],[651,"contact","shop.tile:darts",0,-0.002000017285329579],[671,"contact","shop.tile:ball",0,-0.0020000077202092063],[725,"shop.tile:ball",0,false,false],[815,"contact","shop.buy",0,-0.0019999881828129742],[835,"contact","shop.back",0,-0.00199998647858423],[889,"shop.back",0,false,false],[944,"shop.tile:ball",0,false,false],[1034,"contact","shop.back",0,-0.00199998647858423],[1054,"contact","shop.buy",0,-0.0019999881828129742],[1108,"shop.buy",0,false,false],[1285,"ball",10],[1898,"shop.back",0,false,false]]}
+
+ ✓ |unit| tests/house-reconnect/controls.test.ts (2 tests) 12089ms
+   ✓ held card: reconnect and slide, trigger down  7287ms
+   ✓ held card: reconnect and slide, trigger up  4763ms
+stdout | tests/house-contact/closed.test.ts > opens once on the relaxed right controller stroke, without ordering
+B14184 right index/middle mm [ 7.914177041240533, -2.2000239974679925 ] [ 'shop.card.pick' ]
+
+stdout | tests/house-contact/closed.test.ts > opens once on the relaxed left controller stroke, without ordering
+B14184 left index/middle mm [ 7.914177041240533, -2.2000239974679925 ] [ 'shop.card.pick' ]
+
+ ✓ |unit| tests/house-contact/closed.test.ts (3 tests) 986ms
+   ✓ opens once on the relaxed right controller stroke, without ordering  665ms
+ ✓ |unit| tests/shop.menu.test.ts (7 tests) 10ms
+ ✓ |unit| tests/hands.mouse-second-pull.test.ts (1 test) 13430ms
+   ✓ returns from the felt for a second card without speeding up or delaying the draw  13428ms
+ ✓ |unit| tests/hands.mouse-switch-pickup.test.ts (4 tests) 590ms
+   ✓ Tab during a left pickup cancels before contact  303ms
+ ✓ |unit| tests/house-contact/open.test.ts (2 tests) 579ms
+   ✓ only the index may buy on an open table card  553ms
+stdout | tests/room.shaders.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn
+[room.shaders] tier=rough compiled=142 linked=71 shaderErrors=0 consoleShaderErrors=0 wallRgb=[117,84,60] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls and a developed photo drawn
+[room.shaders] tier=film compiled=216 linked=108 shaderErrors=0 consoleShaderErrors=0 wallRgb=[116,83,59] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ ✓ |browser| tests/room.shaders.test.ts (2 tests) 309479ms
+     ✓ compiles and links every rough room program with walls and a developed photo drawn  35778ms
+     ✓ compiles and links every film room program with walls and a developed photo drawn  273696ms
+
+ Test Files  11 passed (11)
+      Tests  50 passed (50)
+   Start at  22:35:03
+   Duration  470.54s (transform 10.98s, setup 0ms, import 21.04s, tests 447.41s, environment 1ms)
+
+exit 0
+status after:

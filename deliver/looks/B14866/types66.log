@@ -1,0 +1,11 @@
+c56b40687722a9e0d6282db8cf87084ebcedda4f
+status before:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  9.3G   16G  38% /
+NO_COLOR=1 timeout 240 npm run typecheck
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+exit 0
+status after:

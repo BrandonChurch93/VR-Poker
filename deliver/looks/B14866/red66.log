@@ -1,0 +1,60 @@
+775327dd8d3fee5bbcd63f0ae7254fcef16bf3ce
+status before:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  9.2G   16G  38% /
+NO_COLOR=1 timeout 180 npm test -- tests/dealt-drift-b14866
+
+> vr-poker@0.0.0 test
+> vitest run tests/dealt-drift-b14866
+
+
+ RUN  v4.1.12 /home/user/workspace/fix
+
+stdout | tests/dealt-drift-b14866/approach.test.ts > hovering over the house card leaves all five dealt cards undisturbed
+{"press":false,"before":1703,"button":1749,"held":0,"end":1851,"freeStep":2.003909839322119,"freePeak":0.5599989840576052,"turnPeak":0.05000545923171775,"stepPeak":2.003909839322119,"drift":0,"actions":[],"events":[],"pushes":[],"deal":[{"id":"card.22","p":[-0.148,0.74015,0.418],"home":[-0.148,0.418],"peak":0},{"id":"card.10","p":[-0.074,0.74015,0.418],"home":[-0.074,0.418],"peak":0},{"id":"card.3","p":[0,0.74015,0.418],"home":[0,0.418],"peak":0},{"id":"card.6","p":[0.074,0.74015,0.418],"home":[0.074,0.418],"peak":0},{"id":"card.14","p":[0.148,0.74015,0.418],"home":[0.148,0.418],"peak":0}]}
+
+stdout | tests/dealt-drift-b14866/approach.test.ts > taking the house card crosses above the dealt row without a shove or a wager
+{"press":true,"before":1703,"button":1749,"held":1765,"end":1851,"freeStep":2.003909839322119,"freePeak":0.5599990462730271,"turnPeak":0.05000545923171775,"stepPeak":2.003909839322119,"drift":0,"actions":[],"events":["buy.card"],"pushes":["card.3@1758","card.6@1758","card.3@1759","card.6@1759","card.3@1760","card.6@1760","card.3@1761","card.6@1761"],"deal":[{"id":"card.22","p":[-0.148,0.74015,0.418],"home":[-0.148,0.418],"peak":0},{"id":"card.10","p":[-0.074,0.74015,0.418],"home":[-0.074,0.418],"peak":0},{"id":"card.3","p":[0,0.74015,0.418],"home":[0,0.418],"peak":0.023778852686331887},{"id":"card.6","p":[0.074,0.74015,0.418],"home":[0.074,0.418],"peak":0.023480452220379245},{"id":"card.14","p":[0.148,0.74015,0.418],"home":[0.148,0.418],"peak":0}]}
+
+ ❯ |unit| tests/dealt-drift-b14866/approach.test.ts (2 tests | 1 failed) 8464ms
+   ✓ hovering over the house card leaves all five dealt cards undisturbed  4640ms
+   × taking the house card crosses above the dealt row without a shove or a wager 3823ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/dealt-drift-b14866/approach.test.ts > taking the house card crosses above the dealt row without a shove or a wager
+AssertionError: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'buy.card'
++ ]
+- []
+
+- Expected
++ Received
+
+- []
++ [
++   "buy.card",
++ ]
+
+ ❯ run tests/dealt-drift-b14866/approach.test.ts:145:10
+    143|   assert.equal(w.game.view!.seats.You.dollars,initial.seats.You.dollar…
+    144|   assert.deepEqual(actions,[]);
+    145|   assert.deepEqual(events,[]);
+       |          ^
+    146|   assert(freePeak<=.56);
+    147|   assert(stepPeak<=2.2);
+ ❯ tests/dealt-drift-b14866/approach.test.ts:153:87
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  22:33:26
+   Duration  12.31s (transform 2.96s, setup 0ms, import 3.69s, tests 8.46s, environment 0ms)
+
+exit 1
+status after:
