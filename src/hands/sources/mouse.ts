@@ -6823,6 +6823,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
             if (pastHisLine(port.layout(world).lineRadius, at[0], at[2])) continue;
             const footprint = outlineOf(at, card.q, card);
             if (!everything(world).some(o => o.where === "table" && o.id !== card.id &&
+                !(o.kind === "card" && o.owner === "You" && o.flat) &&
                 outlinesMeet(footprint, outlineOf(o.p, o.q, o), 0))) continue;
             const goal = carry(world, side, h, true);
             if (goal && dist(goal.p, shoulderOf(side, c)) > ARM_FULL_M &&
