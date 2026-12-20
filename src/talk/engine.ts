@@ -1537,6 +1537,9 @@ export const createTalk = (options: TalkOptions): Talk => {
         }
         break;
       case "player.leaves":
+        // A pending purchase may have cost his last stack. Leave refunds it
+        // before reporting his balance; kit/11 §5 remembers how he ended.
+        if ((h.money ?? 0) > 0) bust = false;
         changeWait();
         nightLeaving = true;
         for (const p of [...queue]) {
