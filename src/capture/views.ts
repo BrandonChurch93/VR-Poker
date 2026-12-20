@@ -161,9 +161,12 @@ export const horizontalFovDegrees = (vertical: number, aspect: number): number =
 /** B14919. A carried pose can still contain either field. Neither is evidence
  * of the current frame unless this tick came from the desktop eyes. */
 export const desktopEyesInput = (sample: Inputs, tick: number, width: number, height: number, desktopEyes: boolean): Inputs => {
+  // A forwarded or frozen sample cannot certify XR. Only a session inside its
+  // own frame callback can add a current pair, after this adapter.
+  if (sample.stereoView) sample = { ...sample, stereoView: null };
   const y = sample.desktopFovYDegrees;
   if (desktopEyes && sample.tick === tick && Number.isSafeInteger(tick) && tick >= 0 &&
-      sample.headsetField === undefined && sample.xrHandoverAt === undefined &&
+      sample.stereoView === undefined && sample.headsetField === undefined && sample.xrHandoverAt === undefined &&
       Number.isFinite(width) && width > 0 && Number.isFinite(height) && height > 0 &&
       y !== undefined && y > 0 && y < 180 && y === eyesFovDegrees(config, width / height)) {
     const x = horizontalFovDegrees(y, width / height);
