@@ -10,12 +10,16 @@ import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { Inputs, InputSource, Quat, SoundEvent, Thing, World } from "../src/core/world";
 import { scriptedHands } from "../src/hands/sources/scripted";
+import { scriptFor } from "../src/hands/player-script";
 import { tablePort } from "../src/hands/table-port";
 import { lampPlaces } from "../src/scenes/room/room";
 import { capPointOf } from "../src/scenes/table/beer";
 import { mouthOf } from "../src/scenes/table/peanut";
 import { mouthPointOf, rimOf } from "../src/scenes/table/pour";
-import { gripPointOf } from "../src/scenes/table/queries";
+import { gripPointOf, reservedForDealer } from "../src/scenes/table/queries";
+import { handOf, rowCardPose } from "../src/scenes/table/cards";
+import { insideReach, TABLE } from "../src/scenes/table/layout";
+import { isFree } from "../src/scenes/table/things";
 import { DICE_SHAKE, KEYS_HAND, POUR } from "../src/sound/things";
 
 interface Said { tick: number; what: string; cue: string; id: string; on: string; speed: number }
@@ -140,7 +144,7 @@ describe("the things' sounds by the player's real hands, in the whole game (nigh
     console.log(`MEASURED: lighter dropped: landed on felt tick ${felt[0]!.tick} at ${felt[0]!.speed.toFixed(2)} m/s, heard ${told(a.heard)}; thrown: landed on floor tick ${floor[0]!.tick} at ${floor[0]!.speed.toFixed(2)} m/s, heard ${told(b.heard)}`);
   }, 120000);
 
-  it("the dice thrown on the felt and off the table, a card thrown off the table: dice.roll, dice.floor, cards.floor on the landing's tick", () => {
+  it("the dice thrown on the felt and off the table: dice.roll and dice.floor on the landing's tick", () => {
     const a = play([{ do: "take", hand: "right", thing: "dice.0" }, { do: "toss", hand: "right", toward: [0, 0] }], 300);
     const felt = a.said.filter((s) => s.what === "landed" && s.id.startsWith("dice.") && s.on === "felt" && s.speed > 0);
     expect(felt.length).toBeGreaterThan(0);
@@ -149,11 +153,98 @@ describe("the things' sounds by the player's real hands, in the whole game (nigh
     const floor = b.said.filter((s) => s.what === "landed" && s.id.startsWith("dice.") && s.on === "floor" && s.speed > 0);
     expect(floor.length).toBeGreaterThan(0);
     expect(of(b.heard, "dice.floor")[0]?.tick).toBe(floor[0]!.tick);
-    const c = play([{ do: "take", hand: "right", thing: "card.51" }, { do: "toss", hand: "right", toward: [1.6, 0.2] }], 300);
-    const card = came(c.said, "landed", "card.51", "floor");
-    expect(card.length).toBe(1);
-    expect(of(c.heard, "cards.floor").map((e) => e.tick)).toEqual([card[0]!.tick]);
-    console.log(`MEASURED: dice on felt tick ${felt[0]!.tick}, heard ${told(of(a.heard, "dice.roll"))}; dice on floor tick ${floor[0]!.tick}, heard ${told(of(b.heard, "dice.floor"))}; card.51 on floor tick ${card[0]!.tick}, heard ${told(of(c.heard, "cards.floor"))}`);
+    console.log(`MEASURED: dice on felt tick ${felt[0]!.tick}, heard ${told(of(a.heard, "dice.roll"))}; dice on floor tick ${floor[0]!.tick}, heard ${told(of(b.heard, "dice.floor"))}`);
+  }, 180000);
+
+  const throwCard = (thing: string): Step[] => [{ do: "take", hand: "right", thing }, { do: "toss", hand: "right", toward: [1.6, 0.2] }];
+
+  it("card.51 in the dealer's deck rejects the scripted reach: no grip, floor landing or floor sound", () => {
+    const n = nightByHands();
+    n.play(120);
+    const id = "card.51";
+    const w = n.world;
+    const card = w.things.list.find(t => t.id === id)!;
+    const position = [...card.p];
+    let requested = false;
+    n.drive(inputs => { if (inputs.hands.right.holds === id) requested = true; });
+    n.hands.add(throwCard(id));
+    for (let i = 0; i < 300; i++) {
+      const { said, heard } = n.play(1);
+      expect(reservedForDealer(w.things, card)).toBe(true);
+      expect(card).toMatchObject({ heldBy: null, where: "table", p: position, data: { spot: "deck" } });
+      expect([w.hands.left.holds, w.hands.right.holds]).not.toContain(id);
+      expect(said.filter(h => h.id === id && h.what === "landed" && h.on === "floor")).toEqual([]);
+      expect(of(heard, "cards.floor")).toEqual([]);
+    }
+    expect(requested).toBe(true);
+    expect(n.hands.skipped).toEqual([]);
+  }, 180000);
+
+  it("a dealt player card thrown off the table: cards.floor once on the landing's tick, then free in its slot", () => {
+    const { engine, setSource } = startNight({ preset: "night.later", seed: 1987, byHands: true, autoplay: false });
+    const w = engine.world;
+    const hands = scriptedHands(config, tablePort, engine.ctx.random, []);
+    setSource(hands);
+    const wait = (what: "ante" | "turn") => {
+      const end = w.tick + 4500;
+      while (w.tick < end && !(hands.idle() && w.game.pending?.actor === "You" && w.game.pending.what === what)) engine.step(1);
+      expect(w.game.pending).toMatchObject({ actor: "You", what });
+      expect(hands.idle()).toBe(true);
+    };
+    wait("ante");
+    hands.add(scriptFor(config, tablePort, w, { do: "push_stacks", stacks: config.game.anteStacks }, false)!);
+    wait("turn");
+    const slot = 2;
+    const card = handOf(w.things, "You").find(t => t.data.slot === slot)!;
+    expect(card).toMatchObject({ owner: "You", heldBy: null, data: { spot: "row", slot } });
+    expect(reservedForDealer(w.things, card)).toBe(false);
+    // The row is one grip target. Only once the left hand lifts it can the right take one card.
+    hands.add([{ do: "take", hand: "left", thing: "fan.You" }, { do: "look", hand: "left" }]);
+    wait("turn");
+    expect(w.hands.left.holds).toBe("fan.You");
+    expect(card).toMatchObject({ heldBy: "left", data: { spot: "fan", slot } });
+    const start = w.tick;
+    const landings: number[] = [], returns: number[] = [];
+    let grip = -1, release = -1, exit = -1, home = -1;
+    hands.add(throwCard(card.id));
+    for (let i = 0; i < 300; i++) {
+      const tick = w.tick;
+      engine.step(1);
+      if (grip < 0 && card.heldBy === "right" && w.hands.right.holds === card.id) grip = tick;
+      const [x, , z] = card.p;
+      if (grip >= 0 && exit < 0 && (Math.hypot(x, z) > TABLE.radius || !insideReach([x, z]))) exit = tick;
+      if (grip >= 0 && release < 0 && card.heldBy === null) {
+        expect(w.hands.right.holds).toBeNull();
+        expect(card.where).toBe("air");
+        expect(isFree(card)).toBe(true);
+        release = tick;
+      }
+      for (const h of w.things.happened) if (h.id === card.id) {
+        if (h.what === "landed" && h.on === "floor") {
+          expect(h.speed).toBeGreaterThan(0);
+          landings.push(tick);
+        }
+        if (h.what === "came_back") returns.push(tick);
+      }
+      if (returns.length && home < 0 && isFree(card) && card.asleep && card.data.spot === "row" && card.data.on === "felt") home = tick;
+    }
+    const heard = of(w.sound.events, "cards.floor").filter(e => e.tick >= start);
+    console.log(`MEASURED: ${card.id} grip ${grip}, exit ${exit}, release ${release}, floor ${landings}, heard ${told(heard)}, returned ${returns}, home ${home} in [${start}, ${w.tick})`);
+    expect(hands.skipped).toEqual([]);
+    expect(grip).toBeGreaterThanOrEqual(start);
+    expect(release).toBeGreaterThan(grip);
+    expect(landings).toHaveLength(1);
+    expect(landings[0]).toBeGreaterThan(release);
+    expect(heard.map(e => [e.action, e.tick])).toEqual([["play", landings[0]]]);
+    expect(heard[0]!.gain).toBeGreaterThan(0);
+    expect(returns).toHaveLength(1);
+    expect(returns[0]).toBeGreaterThan(landings[0]!);
+    expect(home).toBeGreaterThan(returns[0]!);
+    expect(exit).toBeGreaterThanOrEqual(grip);
+    expect(home - exit).toBeLessThanOrEqual(Math.round(config.shop.returnSeconds * engine.ctx.clock.tickHz));
+    expect(handOf(w.things, "You").find(t => t.data.slot === slot)).toBe(card);
+    expect(card).toMatchObject({ owner: "You", where: "table", asleep: true, p: rowCardPose("You", slot).p, data: { spot: "row", slot } });
+    expect(isFree(card)).toBe(true);
   }, 180000);
 
   it("the bottle SET DOWN by the hand: the table says no landing, and bottle.down sounds once, plain, on the first tick it is at rest (felt and rail)", () => {
