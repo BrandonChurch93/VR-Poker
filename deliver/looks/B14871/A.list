@@ -1,0 +1,5 @@
+tests/shop.comeback.test.ts
+tests/shop.joined-comeback.test.ts
+tests/shop.items.test.ts
+tests/shop-reaction-matrix/boundaries.test.ts
+tests/shop-reaction-matrix/others.test.ts
