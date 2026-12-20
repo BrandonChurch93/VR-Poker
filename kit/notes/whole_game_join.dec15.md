@@ -1692,3 +1692,5 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - hands.mouse-table is red on all three: pristine no lay 5 failed|4 passed (sane :457); c7c06707 and B13452 4 failed|5 passed (watchWager :362, push_stacks 1 vs 2).
 - game.controller-swap-exit exit=true: only line 49 fails (pinned input-sample hash); prefix hash matches; first differing sample NOT MEASURED (needs a checkout of the pin commit).
 - NOT RUN on B13452 bytes (withdrawn unstarted): pilepress free-return throw back clearway knockway press freeplace and the b397/b398 lists. Lane queue empty; no node process left; nothing pushed but notes.
+
+- 5:58 PM MT correction to the line above (MEASURED, b405, B13452 own bytes): back 3/3; clearway 1/1; knockway 3/3 were run after all. Still NOT RUN: pilepress free-return throw press freeplace and the b397/b398 lists. Lane queue empty, 0 node processes.
