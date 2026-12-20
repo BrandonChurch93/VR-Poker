@@ -844,6 +844,8 @@ const stepMarks = (world: World, ctx: Ctx, table: readonly MarkSound[]) => {
 };
 
 export interface SoundSystemOptions {
+  /** Live listener only: remember a serving arm between draws without changing the log. */
+  observeReach?: (world: Readonly<World>) => void;
   /** The plain sounds of the game's happenings. On unless turned off: see the head of this file. */
   gameSounds?: boolean;
   /** The sounds of the men's marks. Left out: `MARK_SOUNDS`. A test gives its own. */
@@ -864,6 +866,7 @@ export const createSoundSystem = (options: SoundSystemOptions = {}): System => (
     stepBeds(world, ctx);
   },
   step(world: World, _inputs: Inputs, tick: number, ctx: Ctx) {
+    options.observeReach?.(world);
     stepBeds(world, ctx);
     stepFan(world, ctx);
     stepRadio(world, ctx, tick);
