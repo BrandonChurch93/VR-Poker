@@ -28,7 +28,7 @@ import { HELD_AT_AXIS, insideASolid } from "../scenes/table/things";
 import { rocketBottle } from "../scenes/table/rocket-bottle";
 import { flightStaysOverTheTop, launchPartAvailable, rocketBusy, ROCKET_FLIGHT } from "./rocket";
 import { manInStream, nozzleOf, SPRAY_EMIT_SECONDS, STREAM, streamRead } from "./stream";
-import { boughtUidOf, heldLitLighterOf, inTheRoom, pointOfThing, workingEnd } from "./things";
+import { boughtUidOf, heldLitLighterOf, inTheRoom, pointOfThing, SHOP_MODEL_OF_KIND, workingEnd } from "./things";
 
 /** What a thrown thing that hit a man is to the shop: a use of one of the eighteen, or a hand on a man. */
 export type HeardAct = { readonly use: ItemUseAction } | { readonly hand: HandOnManAction };
@@ -1484,9 +1484,13 @@ export const poursHeard = (world: Readonly<World>, mem: WorkMemory, c: ShowcaseC
     if (previous !== undefined && world.tick - previous < spacing) continue;
     pour.starts[man] = world.tick;
     const whiskey = thing.kind === "whiskey_bottle";
-    const order = whiskey && thing.where === "hand" && thing.heldBy === side && !thing.data?.broken &&
+    const beer = SHOP_MODEL_OF_KIND[thing.kind] === "beer";
+    const order = (whiskey || beer) && thing.where === "hand" && thing.heldBy === side && !thing.data?.broken &&
       boughtUidOf(thing) === row.id ? row.id : null;
-    out.push({ man, order, act: whiskey ? { use: { item: "whiskey_bottle", kind: "pour_on_man", man } } : { hand: { kind: "drink_splash", man, soundId: "liquid.poured" } } });
+    // Only a paid beer with this exact grip can claim a purchase. Case
+    // beer and glasses stay ordinary splashes, even with a spare in hand.
+    const item = whiskey ? "whiskey_bottle" : beer && order ? "beer" : null;
+    out.push({ man, order, act: item ? { use: { item, kind: "pour_on_man", man } } : { hand: { kind: "drink_splash", man, soundId: "liquid.poured" } } });
   }
   return out;
 };
