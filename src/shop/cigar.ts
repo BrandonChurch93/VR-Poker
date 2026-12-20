@@ -146,7 +146,9 @@ export const cigarStep = (world: Readonly<World>, inputs: Readonly<Inputs> | und
     const hand = world.hands?.[side];
     const empty = hand?.tracked === true && hand.holds === null;
     const closed = empty && Number(hand.pinch) >= handsTuning.grabPinch;
-    const closedAnew = closed && !mem.closed[side];
+    // A hand that returns closed is not a new reach. Remember its closure even
+    // while the hands system waits for the player to open it.
+    const closedAnew = closed && !mem.closed[side] && !world.hands.more?.[side]?.awaitingOpen;
     mem.closed[side] = closed;
     if (!closedAnew || cigar !== null || mem.askedAt !== null || out.takeFrom !== null || !isPlace(hand?.wrist?.p)) continue;
     const box = list.find((t) => t && t.kind === "cigar_box" && t.where !== "away" && isPlace(t.p) && dist(t.p, hand!.wrist.p) <= CIGAR.boxReachM);
@@ -188,16 +190,15 @@ export const cigarStep = (world: Readonly<World>, inputs: Readonly<Inputs> | und
   }
 
   // OUT: the extinguisher's blast, or the lit foot pressed in the ashtray.
-  if (state.lit) {
-    const tray = ends === null ? undefined : list.find((t) => t && t.kind === "ashtray" && t.where !== "away" && isPlace(t.p) && dist(t.p, ends.foot) <= CIGAR.ashtrayM);
-    if (doused || tray) {
-      state.lit = false;
-      state.litTick = null;
-    }
+  const smothered = doused || (ends !== null && list.some((t) =>
+    t && t.kind === "ashtray" && t.where !== "away" && isPlace(t.p) && dist(t.p, ends.foot) <= CIGAR.ashtrayM));
+  if (state.lit && smothered) {
+    state.lit = false;
+    state.litTick = null;
   }
 
   // LIGHT: only the held lighter showing a flame, never the spare in the other hand.
-  if (!state.lit && !doused && ends !== null) {
+  if (!state.lit && !smothered && ends !== null) {
     const lighter = heldLitLighterOf(world);
     const at = lighter && poseOf(world, lighter)?.p;
     if (at && dist(at, ends.foot) <= CIGAR.flameReachM) {
