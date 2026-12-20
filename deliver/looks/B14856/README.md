@@ -22,3 +22,37 @@ The full candidate adds 16 files under tests (15 suites and one helper); no pre-
 | src/shop/touch.ts | Require empty-finger clearance before rearming a tap |
 
 The **calculated, not separately tested** product-only tree is `1869c4c14749b39ebb8e7443efb709c20b04dd07`. Constructed via git mktree --missing with the candidate src entry and every other top-level entry from the base. Verified no diff outside src from the base, no diff outside tests from B14848, and git diff --check clean. product.log records that projection, including the base tests subtree, raw patch digest and six-file stat. No product-only commit was made.
+
+## Desktop
+
+MEASURED on the local, unmodified build:play package: build exit 0, stock typecheck exit 0 and all six default determinism checks passed. The 128-file local player index matched B14848 byte-for-byte. The browser opened the local player with seed 1987, clicked Sit down, and sent browser key presses. Mode live, rough scene, autoplay false. Starting at tick 44 the stock vrPoker.step(1) clock advanced between decisions, as opposed to waiting for software WebGL in real time. No game-state writes, reset, preset override, move injection or capture replay. This is not a claim about real-time speed, a headset, or playing through physical card gestures.
+
+| Input tick | Key | Observation |
+|---|---|---|
+| 3569 | A | Ante, $200 to $190, pot $30 to $40 |
+| 4444 | Space | Check before draw |
+| 5096 | D | Keep all five |
+| 6335 | A | Call two stacks, $190 to $170 |
+| 6987 | S | Show. Vince wins the $120 pot |
+| 8775 | A | Next ante paid at 8776, $170 to $160, pot $30 to $40; deal pending by 8836 |
+
+seat1.ndjson records the decision sequence; each key is on the observation after the key. seat2.ndjson includes the following ante event. seat-ante.jpg shows the first seat and seat-second.jpg the next hand (the second browser screenshot timed out, so this is a crop of the same visible browser via desktop screenshot). No public server or deployment.
+
+## Original tests on both checkouts
+
+Each checkout returned 16 passes and three failures across the same three complete input files. QA5, HANDBACK and AssertionError lines extracted in order have identical SHA-256 on both sides (corroboration.log). The held-lines negative control was isolated by title, not the other 12 tests. Its first launch on each checkout lacked the tracked pipeline/sound/lib/decode-ms.json file (see *-held.log). Only that sparse path was added; both *-held-decode.log runs reached the unchanged assertion.
+
+| File under tests | Parent and B14848, identical failed comparison |
+|---|---|
+| cash-takeback/withdrawal.test.ts:135 | Air second press: house_card rather than ranking_card |
+| men.handback.test.ts:132 | Returned stack.You.12 in 76 ticks rather than 180 |
+| hands.qa5-whiskey.test.ts:245 | glass.You and bought.1 clink at 2022 not 2018 |
+| livesound.heldlines.test.ts:169 | Older two wants: zero later lines held, expected positive |
+
+The supplied four failures are present on the base. No new blocking difference was found in the measured scope. This is not a full green suite. No reserve-payment, pot-flight, wager, owed or price replays and no historical house-card retries.
+
+## Corroborated checks
+
+Separate local input sweep: 50/50 across eight files (rank-arm, rank-interrupt, dice-hearing, dice-recheck, shop-release-intent, pour-episodes and empty-approach). candidate-extra.log.gz contains the complete unabridged verbose log.
+
+Read and verified the independent B14848 records at faeedfa2950f71b99516090244d2f5235a9f35e4, deliver/looks/B14848. The raw join body hashes to our exact private HEAD. Its seven JSON reports show 30/30 passed, including both room shader tiers and a developed print. Its 14-check strict host result passed on the already-built package (cleanBuild false denotes --skip-build, stamp changes empty). These are corroborated, not a second shader run here.

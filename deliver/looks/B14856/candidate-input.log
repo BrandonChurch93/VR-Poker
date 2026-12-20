@@ -1,0 +1,137 @@
+2026-12-20T15:25:00-07:00
+48ea4a95ad19caf1baacacb18dd1ef4c7dc4767b
+9361a51e565bfea0eae1d12b62a5473e8684f7e2
+CLEAN before
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11142934528 14984867840  43% /
+Estimate 420 seconds, cutoff 840 seconds
+node_modules/.bin/vitest run --maxWorkers=1 --reporter=verbose tests/cash-takeback/withdrawal.test.ts tests/men.handback.test.ts tests/hands.qa5-whiskey.test.ts 
+
+ RUN  v4.1.12 /home/user/workspace/runtime56
+
+stdout | tests/hands.qa5-whiskey.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/hands.qa5-whiskey.test.ts > F brings it to the mouth; T actually drinks. Only the first and fourth visits get replies
+QA5 mouse sips {"start":268,"end":1676,"samples":1408,"before":"{\"handNumber\":1,\"phase\":\"early\",\"stage\":\"ante\",\"round\":null,\"turn\":null,\"turnStartedTick\":null,\"potStacks\":3,\"betStacks\":0,\"pending\":{\"actor\":\"You\",\"what\":\"ante\"},\"step\":5}","sent":[[268,"move",24,[0.300448,-0.697283]],[302,{"type":"down"}],[378,{"type":"key","code":"KeyF","down":true}],[380,{"type":"key","code":"KeyF","down":false}],[450,{"type":"key","code":"KeyT","down":true}],[486,{"type":"key","code":"KeyT","down":false}],[551,{"type":"wheel","dy":100,"shift":true}],[626,{"type":"key","code":"KeyF","down":true}],[628,{"type":"key","code":"KeyF","down":false}],[698,{"type":"key","code":"KeyT","down":true}],[735,{"type":"key","code":"KeyT","down":false}],[800,{"type":"wheel","dy":100,"shift":true}],[875,{"type":"key","code":"KeyF","down":true}],[877,{"type":"key","code":"KeyF","down":false}],[947,{"type":"key","code":"KeyT","down":true}],[985,{"type":"key","code":"KeyT","down":false}],[1050,{"type":"wheel","dy":100,"shift":true}],[1125,{"type":"key","code":"KeyF","down":true}],[1127,{"type":"key","code":"KeyF","down":false}],[1197,{"type":"key","code":"KeyT","down":true}],[1236,{"type":"key","code":"KeyT","down":false}],[1301,{"type":"wheel","dy":100,"shift":true}]],"poses":[{"why":"F only","tick":449,"head":[0,1.2,0.9],"p":[0.018002,1.070389,0.838261],"q":[0,0.08138,0,0.996683],"wrist":[[0.081874,1.079889,0.906418],[-0.034141,0.034141,-0.706282,0.706282]],"fill":0.5,"rim":0.079601},{"why":"sip","tick":485,"head":[0,1.2,0.9],"p":[0.026546,1.069298,0.79306],"q":[0.348941,0.074146,0.219372,0.908085],"wrist":[[0.091983,1.052302,0.858209],[0.22064,0.282853,-0.496647,0.79035]],"fill":0.47897746416982934,"rim":0.084543},{"why":"sip","tick":734,"head":[0,1.2,0.9],"p":[0.02652,1.06984,0.793689],"q":[0.359007,0.073701,0.2257,0.90263],"wrist":[[0.092167,1.052127,0.858435],[0.228089,0.289929,-0.488545,0.790721]],"fill":0.45425554819318215,"rim":0.084334},{"why":"sip","tick":984,"head":[0,1.2,0.9],"p":[0.026477,1.070393,0.794364],"q":[0.369011,0.073243,0.23199,0.897021],"wrist":[[0.092342,1.051977,0.85869],[0.235499,0.296954,-0.48036,0.790957]],"fill":0.43058924954685196,"rim":0.084123},{"why":"sip","tick":1235,"head":[0,1.2,0.9],"p":[0.026416,1.070958,0.795084],"q":[0.378952,0.072772,0.23824,0.891258],"wrist":[[0.092507,1.05185,0.858974],[0.242869,0.303929,-0.472093,0.791057]],"fill":0.40788229566103396,"rim":0.08391}],"events":["485 sip You","734 sip You","984 sip You","1235 sip You"],"lines":["485 497 Sal C1.m01 C1.01","1235 1287 Vince C1.m02 C1.03"],"contacts":[],"reach":{"pickup":{"m":0.5603699027425723,"tick":328,"side":"right","held":null},"gesture":{"m":0.5599990615595797,"tick":580,"side":"right","held":"glass.You"}},"minGap":null}
+
+ ✓ |unit| tests/hands.qa5-whiskey.test.ts > F brings it to the mouth; T actually drinks. Only the first and fourth visits get replies 5652ms
+stdout | tests/hands.qa5-whiskey.test.ts > raise toward Vince without contact
+QA5 mouse toast -0.335 {"start":268,"end":968,"samples":700,"before":"{\"handNumber\":1,\"phase\":\"early\",\"stage\":\"ante\",\"round\":null,\"turn\":null,\"turnStartedTick\":null,\"potStacks\":3,\"betStacks\":0,\"pending\":{\"actor\":\"You\",\"what\":\"ante\"},\"step\":5}","sent":[[268,"move",24,[0.300448,-0.697283]],[302,{"type":"down"}],[378,{"type":"wheel","dy":-100}],[381,{"type":"wheel","dy":-100}],[384,{"type":"wheel","dy":-100}],[387,{"type":"wheel","dy":-100}],[390,{"type":"wheel","dy":-100}],[393,{"type":"wheel","dy":-100}],[396,{"type":"wheel","dy":-100}],[429,"move",38,[-0.306467,-0.505464]],[507,{"type":"key","code":"KeyE","down":true}],[572,"move",36,[-0.162822,-0.696974]]],"poses":[{"why":"raised before E","tick":506,"head":[0,1.2,0.9],"p":[-0.164973,1.0925,0.386726],"q":[0,0.319333,0,0.947643],"wrist":[[-0.076628,1.102,0.417059],[-0.203457,0.203457,-0.677204,0.677204]],"fill":0.5,"rim":0.554687},{"why":"glass.up","tick":551,"head":[-0.233761,1.067598,0.538994],"p":[-0.404307,1.0925,0.06841],"q":[0,0.337104,0,0.941467],"wrist":[[-0.314883,1.102,0.095398],[-0.216161,0.216161,-0.673257,0.673257]],"fill":0.5,"rim":0.538497}],"events":["551 glass.up Vince"],"lines":["551 596 Vince C3.m01 C3.06"],"contacts":[],"reach":{"pickup":{"m":0.5603699027425723,"tick":328,"side":"right","held":null},"gesture":{"m":0.5599990566687589,"tick":472,"side":"right","held":"glass.You"}},"minGap":null}
+
+ ✓ |unit| tests/hands.qa5-whiskey.test.ts > raise toward Vince without contact 3859ms
+stdout | tests/hands.qa5-whiskey.test.ts > raise over the middle without contact: one toast and three replies
+QA5 mouse toast 0 {"start":268,"end":968,"samples":700,"before":"{\"handNumber\":1,\"phase\":\"early\",\"stage\":\"ante\",\"round\":null,\"turn\":null,\"turnStartedTick\":null,\"potStacks\":3,\"betStacks\":0,\"pending\":{\"actor\":\"You\",\"what\":\"ante\"},\"step\":5}","sent":[[268,"move",24,[0.300448,-0.697283]],[302,{"type":"down"}],[378,{"type":"wheel","dy":-100}],[381,{"type":"wheel","dy":-100}],[384,{"type":"wheel","dy":-100}],[387,{"type":"wheel","dy":-100}],[390,{"type":"wheel","dy":-100}],[393,{"type":"wheel","dy":-100}],[396,{"type":"wheel","dy":-100}],[429,"move",38,[0,-0.57018]],[507,{"type":"key","code":"KeyE","down":true}],[572,"move",36,[0.125014,-0.732545]]],"poses":[{"why":"raised before E","tick":506,"head":[0,1.2,0.9],"p":[0.025018,1.0925,0.296055],"q":[0,0.164399,0,0.986394],"wrist":[[0.09935,1.102,0.35262],[-0.093054,0.093054,-0.700957,0.700957]],"fill":0.5,"rim":0.620685},{"why":"glass.up","tick":541,"head":[-0.078363,1.082612,0.610448],"p":[-0.076696,1.0925,0.061639],"q":[0,0.191335,0,0.981525],"wrist":[[0.00062,1.102,0.114052],[-0.112204,0.112204,-0.698148,0.698148]],"fill":0.5,"rim":0.581936}],"events":["541 glass.up middle"],"lines":["541 553 Sal C3.m02 C3.07","541 783 Donnie C3.m02 C3.08","541 896 Vince C3.m02 C3.09"],"contacts":[],"reach":{"pickup":{"m":0.5603699027425723,"tick":328,"side":"right","held":null},"gesture":{"m":0.5599990512212497,"tick":440,"side":"right","held":"glass.You"}},"minGap":null}
+
+ ✓ |unit| tests/hands.qa5-whiskey.test.ts > raise over the middle without contact: one toast and three replies 2580ms
+stdout | tests/hands.qa5-whiskey.test.ts > the same lift and pointer without E stay short of the middle
+QA5 mouse no lean {"start":268,"end":807,"samples":539,"before":"{\"handNumber\":1,\"phase\":\"early\",\"stage\":\"ante\",\"round\":null,\"turn\":null,\"turnStartedTick\":null,\"potStacks\":3,\"betStacks\":0,\"pending\":{\"actor\":\"You\",\"what\":\"ante\"},\"step\":5}","sent":[[268,"move",24,[0.300448,-0.697283]],[302,{"type":"down"}],[378,{"type":"wheel","dy":-100}],[381,{"type":"wheel","dy":-100}],[384,{"type":"wheel","dy":-100}],[387,{"type":"wheel","dy":-100}],[390,{"type":"wheel","dy":-100}],[393,{"type":"wheel","dy":-100}],[396,{"type":"wheel","dy":-100}],[429,"move",38,[0,-0.57018]]],"poses":[{"why":"raised before E","tick":506,"head":[0,1.2,0.9],"p":[0.025018,1.0925,0.296055],"q":[0,0.164399,0,0.986394],"wrist":[[0.09935,1.102,0.35262],[-0.093054,0.093054,-0.700957,0.700957]],"fill":0.5,"rim":0.620685}],"events":[],"lines":[],"contacts":[],"reach":{"pickup":{"m":0.5603699027425723,"tick":328,"side":"right","held":null},"gesture":{"m":0.5599990512212497,"tick":440,"side":"right","held":"glass.You"}},"minGap":null}
+
+ ✓ |unit| tests/hands.qa5-whiskey.test.ts > the same lift and pointer without E stay short of the middle 1926ms
+stdout | tests/hands.qa5-whiskey.test.ts > a deliberate two-tumbler clink plays a sound, not C3
+QA5 mouse two glasses {"start":268,"end":2561,"samples":2293,"before":"{\"handNumber\":1,\"phase\":\"early\",\"stage\":\"ante\",\"round\":null,\"turn\":null,\"turnStartedTick\":null,\"potStacks\":3,\"betStacks\":0,\"pending\":{\"actor\":\"You\",\"what\":\"ante\"},\"step\":5}","sent":[[268,"move",20,[0.005863,-0.71854]],[308,{"type":"down"}],[368,{"type":"key","code":"KeyF","down":true}],[369,{"type":"key","code":"KeyF","down":false}],[430,{"type":"key","code":"Tab","down":true}],[431,{"type":"key","code":"Tab","down":false}],[442,{"type":"up"}],[472,"move",20,[0.276281,-0.198282]],[502,{"type":"down"}],[510,{"type":"up"}],[600,"move",20,[0.236276,-0.256827]],[630,{"type":"down"}],[638,{"type":"up"}],[728,"move",20,[0.234258,-0.312575]],[758,{"type":"down"}],[766,{"type":"up"}],[856,{"type":"key","code":"Tab","down":true}],[857,{"type":"key","code":"Tab","down":false}],[868,{"type":"down"}],[898,"move",40,[0.00587,-0.710123]],[958,{"type":"up"}],[1313,"move",24,[0.212601,-0.474112]],[1347,{"type":"key","code":"KeyE","down":true}],[1407,"move",18,[0.326386,-0.62979]],[1435,"move",6,[0.326386,-0.62979]],[1451,{"type":"down"}],[1494,{"type":"key","code":"KeyE","down":false}],[1584,"move",24,[0.191446,-0.739468]],[1728,{"type":"key","code":"Tab","down":true}],[1730,{"type":"key","code":"Tab","down":false}],[1740,{"type":"key","code":"KeyE","down":true}],[1800,"move",24,[0.221221,-0.843543]],[1834,{"type":"down"}],[1925,"move",24,[-0.302319,-0.932822]],[2009,"move",12,[-0.026087,-0.932822]],[2141,{"type":"key","code":"KeyE","down":false}]],"poses":[{"why":"clink","tick":2022,"head":[0.123567,1.097028,0.694055],"p":[0.0804,0.822997,0.314513],"q":[0,0.101559,0,0.99483],"wrist":[[-0.003114,0.832497,0.356351],[-0.157769,-0.157769,0.689281,0.689281]],"fill":0.5,"rim":0.422582},{"apart":0.0045816259324675535,"gap":0.0010783606845766597,"speed":0.21019591487345363,"right":[0.159401,0.8125,0.314567]}],"events":[],"lines":[],"contacts":["1522 bought.1 whiskey_bottle","2022 glass.You bought.1"],"reach":{"pickup":{"m":0.5788765624291503,"tick":355,"side":"right","held":"house_card"},"order":{"m":0.5912076070028277,"tick":975,"side":"right","held":null},"takeExtra":{"m":0.5599990568810271,"tick":1529,"side":"right","held":"bought.1"},"gesture":{"m":0.5599990587550482,"tick":1647,"side":"right","held":"bought.1"}},"minGap":0.0010783606845766597}
+
+ × |unit| tests/hands.qa5-whiskey.test.ts > a deliberate two-tumbler clink plays a sound, not C3 7496ms
+   → expected [ '2022 glass.You bought.1' ] to deeply equal [ '2018 glass.You bought.1' ]
+stdout | tests/men.handback.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/men.handback.test.ts > hands an actual stray back, steps clear for poker and never borrows the other man's turn
+HANDBACK {"side":null,"id":"stack.You.12","first":991,"released":-1,"taken":-1,"landed":-1,"firstReach":-1,"firstLook":-1,"moves":0,"minGap":null,"worst":0,"worstAt":-1,"schedule":"3de1f5b40f44b38a10f0d69b136b8fc25eef8968c289f34868c72311731576ae","random":"259f4ea4d3deff3135c0f60d13c1baa16d5bc22675e41af8a0b8b4e43540caa3","trace":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","changes":[]}
+
+stdout | tests/men.handback.test.ts > hands an actual stray back, steps clear for poker and never borrows the other man's turn
+HANDBACK {"side":"left","id":"stack.You.12","first":991,"released":1152,"taken":1186,"landed":1262,"firstReach":1188,"firstLook":-1,"moves":72,"minGap":0.0029999795505679548,"worst":40.12348758958219,"worstAt":1256,"schedule":"3de1f5b40f44b38a10f0d69b136b8fc25eef8968c289f34868c72311731576ae","random":"b916af905452834cb817c9949049396d86045abf1c007377450cdcc5e6cb7f08","trace":"e12289dc6919589a815f643492e18f5df3575145ce6eb5874ea9a6a459c490e6","changes":[[1152,"air","idle",null,"Donnie","Donnie","Donnie",null],[1179,"floor","idle",null,"Donnie","Donnie","Donnie",null],[1184,"floor","idle",null,"You","Donnie","Donnie",null],[1186,"man","idle",null,"You","Donnie","Donnie",null],[1188,"man","idle",null,"stack.You.12","Donnie","Donnie","handback"],[1212,"man","idle",null,"You","Donnie","Donnie","handback"],[1233,"air","idle",null,"You","Donnie","Donnie","handback"],[1260,"air","idle",null,"You","Donnie","Donnie",null],[1262,"table","idle",null,"You","Donnie","Donnie",null],[1281,"table","idle",null,"You","You","You",null]]}
+HANDBACK {"side":"right","id":"stack.You.12","first":991,"released":1207,"taken":1243,"landed":1323,"firstReach":1244,"firstLook":-1,"moves":36,"minGap":0.14458211669155616,"worst":50.216159337057064,"worstAt":1276,"schedule":"3de1f5b40f44b38a10f0d69b136b8fc25eef8968c289f34868c72311731576ae","random":"b916af905452834cb817c9949049396d86045abf1c007377450cdcc5e6cb7f08","trace":"f23063bddbc2700fa0a81e544b94aa3c179db8469822e0153317d70de389da84","changes":[[1207,"air","idle",null,"cards","Donnie","Donnie",null],[1234,"floor","idle",null,"cards","Donnie","Donnie",null],[1243,"man","idle",null,"cards","Donnie","Donnie",null],[1244,"man","idle",null,"stack.You.12","Donnie","Donnie","handback"],[1268,"man","idle",null,"You","Donnie","Donnie","handback"],[1280,"man","idle",null,"cards","Donnie","Donnie",null],[1281,"man","idle",null,"cards","You","You",null],[1284,"air","knock",null,"pot","You","You",null],[1296,"air","knock","A6.08","pot","You","You",null],[1323,"table","knock","A6.08","pot","You","You",null],[1332,"table","knock",null,"pot","You","You",null],[1368,"table","eat a peanut",null,"You","You","You",null]]}
+
+ × |unit| tests/men.handback.test.ts > hands an actual stray back, steps clear for poker and never borrows the other man's turn 8396ms
+   → expected 76 to be 180 // Object.is equality
+ ✓ |unit| tests/men.handback.test.ts > shares one reach for two strays at the same hand, not across seats; guards and speech win immediately 953ms
+stdout | tests/men.handback.test.ts > lets the dealer finish his turn before reaching, then frees his hand ahead of the next turn
+DEALER { moves: 36, worst: 55.72299500178252 }
+
+ ✓ |unit| tests/men.handback.test.ts > lets the dealer finish his turn before reaching, then frees his hand ahead of the next turn 1539ms
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > the first withdrawal tick: retake 367ms
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > the first withdrawal tick: cancel 95ms
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > the first withdrawal tick: pause 108ms
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > the first withdrawal tick: early up 99ms
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > the first withdrawal tick: no click 88ms
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > the first withdrawal tick: late 92ms
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > the first withdrawal tick: hold 79ms
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > the first withdrawal tick: empty tap 74ms
+ × |unit| tests/cash-takeback/withdrawal.test.ts > live second press: air 7425ms
+   → expected [ 'house_card' ] to deeply equal [ 'ranking_card' ]
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > live second press: card 6027ms
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > live second press: settled stack 5677ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/hands.qa5-whiskey.test.ts > a deliberate two-tumbler clink plays a sound, not C3
+AssertionError: expected [ '2022 glass.You bought.1' ] to deeply equal [ '2018 glass.You bought.1' ]
+
+- Expected
++ Received
+
+  [
+-   "2018 glass.You bought.1",
++   "2022 glass.You bought.1",
+  ]
+
+ ❯ tests/hands.qa5-whiskey.test.ts:245:34
+    243|   point([x - 0.05, 0.74, z], 12); step(120); key("KeyE", false); step(…
+    244|   expect(n.finish()).toEqual({ events: [], lines: [] });
+    245|   expect(n.contacts.slice(mark)).toEqual(["2018 glass.You bought.1"]);
+       |                                  ^
+    246| }, 90000);
+    247|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |unit| tests/men.handback.test.ts > hands an actual stray back, steps clear for poker and never borrows the other man's turn
+AssertionError: expected 76 to be 180 // Object.is equality
+
+- Expected
++ Received
+
+- 180
++ 76
+
+ ❯ tests/men.handback.test.ts:132:38
+    130|     for (const row of runs) {
+    131|       expect(row.taken).toBeGreaterThan(row.released);
+    132|       expect(row.landed - row.taken).toBe(config.clock.tickHz * config…
+       |                                      ^
+    133|       expect(row.schedule).toBe(quiet.schedule);
+    134|       expect(row.moves).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |unit| tests/cash-takeback/withdrawal.test.ts > live second press: air
+AssertionError: expected [ 'house_card' ] to deeply equal [ 'ranking_card' ]
+
+- Expected
++ Received
+
+  [
+-   "ranking_card",
++   "house_card",
+  ]
+
+ ❯ tests/cash-takeback/withdrawal.test.ts:135:24
+    133|   // leaned view. Never keep a claim on the money while it is in fligh…
+    134|   const recovered = action === "settled stack";
+    135|   expect([...d.grips]).toEqual([recovered ? id : "ranking_card"]);
+       |                        ^
+    136|   expect(w.hands.left.holds).toBe(recovered ? id : "ranking_card");
+    137|   expect(d.bets).toHaveLength(recovered ? 0 : 1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  3 failed | 16 passed (19)
+   Start at  15:25:03
+   Duration  59.24s (transform 3.57s, setup 0ms, import 6.03s, tests 52.67s, environment 0ms)
+
+exit=1 elapsed=61s
+2026-12-20T15:26:02-07:00
+CLEAN after

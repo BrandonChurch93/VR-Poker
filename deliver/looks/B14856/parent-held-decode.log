@@ -1,0 +1,49 @@
+2026-12-20T15:28:59-07:00
+802f114e207b3ee382032ad9355de4de2dd112cf
+b8b7c1f291d4efbf9c901b0ff5a01db9542f629b
+CLEAN before
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 12788072448 13339729920  49% /
+Estimate 240 seconds, cutoff 480 seconds
+node_modules/.bin/vitest run --maxWorkers=1 --reporter=verbose tests/livesound.heldlines.test.ts -t NEGATIVE\ CONTROL\,\ seed\ 2 
+
+ RUN  v4.1.12 /home/user/workspace/B14853
+
+ ↓ |unit| tests/livesound.heldlines.test.ts > a held line of a night is played from its own first sample (B3745 (2)) > seed 1987: at decode times x1, x4 and x10 no held line has a sample over -45 dB that is not played
+ ↓ |unit| tests/livesound.heldlines.test.ts > a held line of a night is played from its own first sample (B3745 (2)) > seed 1987: at decode times x1, x4 and x10 no later line of a row of the talk is held (B3771 (2))
+ ↓ |unit| tests/livesound.heldlines.test.ts > a held line of a night is played from its own first sample (B3745 (2)) > seed 1987: at decode times x1, x4 and x10 the same man's next line cuts no sample over -45 dB off a held line's end (B3771 (3))
+ ↓ |unit| tests/livesound.heldlines.test.ts > a held line of a night is played from its own first sample (B3745 (2)) > seed 2: at decode times x1, x4 and x10 no held line has a sample over -45 dB that is not played
+ ↓ |unit| tests/livesound.heldlines.test.ts > a held line of a night is played from its own first sample (B3745 (2)) > seed 2: at decode times x1, x4 and x10 no later line of a row of the talk is held (B3771 (2))
+ ↓ |unit| tests/livesound.heldlines.test.ts > a held line of a night is played from its own first sample (B3745 (2)) > seed 2: at decode times x1, x4 and x10 the same man's next line cuts no sample over -45 dB off a held line's end (B3771 (3))
+ ↓ |unit| tests/livesound.heldlines.test.ts > a held line of a night is played from its own first sample (B3745 (2)) > seed 3: at decode times x1, x4 and x10 no held line has a sample over -45 dB that is not played
+ ↓ |unit| tests/livesound.heldlines.test.ts > a held line of a night is played from its own first sample (B3745 (2)) > seed 3: at decode times x1, x4 and x10 no later line of a row of the talk is held (B3771 (2))
+ ↓ |unit| tests/livesound.heldlines.test.ts > a held line of a night is played from its own first sample (B3745 (2)) > seed 3: at decode times x1, x4 and x10 the same man's next line cuts no sample over -45 dB off a held line's end (B3771 (3))
+ × |unit| tests/livesound.heldlines.test.ts > the held night asks what the page asks (B11430) > NEGATIVE CONTROL, seed 2 at decode time x1: with the older two wants alone the same night holds a later line of a row, and holds lines the page's wants do not 136120ms
+   → the older two wants: later lines of a row held: expected 0 to be greater than 0
+ ↓ |unit| tests/livesound.heldlines.test.ts > the held night asks what the page asks (B11430) > seed 1987: with the page's wants no row is skipped for a file not loaded, no ask of the loader fails and no line is left unstarted, at x1, x4 and x10
+ ↓ |unit| tests/livesound.heldlines.test.ts > the held night asks what the page asks (B11430) > seed 2: with the page's wants no row is skipped for a file not loaded, no ask of the loader fails and no line is left unstarted, at x1, x4 and x10
+ ↓ |unit| tests/livesound.heldlines.test.ts > the held night asks what the page asks (B11430) > seed 3: with the page's wants no row is skipped for a file not loaded, no ask of the loader fails and no line is left unstarted, at x1, x4 and x10
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/livesound.heldlines.test.ts > the held night asks what the page asks (B11430) > NEGATIVE CONTROL, seed 2 at decode time x1: with the older two wants alone the same night holds a later line of a row, and holds lines the page's wants do not
+AssertionError: the older two wants: later lines of a row held: expected 0 to be greater than 0
+ ❯ tests/livesound.heldlines.test.ts:169:78
+    167|       // The check of B3771 (2), word for word, on the control night: …
+    168|       const later = laterLines(older, clock.tickHz) as { id: string; t…
+    169|       expect(later.length, "the older two wants: later lines of a row …
+       |                                                                              ^
+    170|       // By the happening, not by a tick: a line (its id and its row's…
+    171|       const key = (h: Held) => `${h.id}@${h.tick}`;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 skipped (13)
+   Start at  15:29:02
+   Duration  142.22s (transform 4.76s, setup 0ms, import 5.74s, tests 136.18s, environment 0ms)
+
+exit=1 elapsed=145s
+2026-12-20T15:31:24-07:00
+CLEAN after
