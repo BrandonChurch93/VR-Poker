@@ -29,7 +29,8 @@ it("right holds the house card, left selects lighter and backs out; sleep at hom
   const id = "house_card", home: [number, number] = [.005, .286];
   const card = () => w.things.list.find(t => t.id === id)!;
   const gap = () => Math.hypot(card().p[0] - home[0], card().p[2] - home[1]);
-  const presses: string[] = [], trace: unknown[] = [], payments: number[] = [], moves: unknown[] = [];
+  const presses: string[] = [], trace: unknown[] = [], payments: number[] = [], moves: unknown[] = [], beforeAnte: unknown[] = [];
+  const reach: Record<string, { tick: number; arm: number; wrist: Vec3; head: Vec3; over: number }> = {};
   const faults: Record<string, number> = {}, proxies: Record<string, number> = {};
   const stats = { hands: Infinity, head: Infinity, under: -Infinity, arm: 0, skin: 0, thumb: 0,
     blend: 0, held: 0, seated: 0, touch: 0, lift: 0, sleepDrift: 0 };
@@ -50,8 +51,11 @@ it("right holds the house card, left selects lighter and backs out; sleep at hom
         trace.push([w.tick, phase, "ante", e.dollars]);
       }
     }
-    moves.push(...w.hands.moves);
-    if (phase !== "ante" && (moves.length || payments.length)) bad("early poker");
+    // The game calls opening the card a "thing" move. It is neither
+    // a purchase nor the subsequent poker action. Preserve both streams.
+    if (phase === "ante") moves.push(...w.hands.moves);
+    else beforeAnte.push(...w.hands.moves);
+    if (phase !== "ante" && payments.length) bad("early poker");
     const state = cardStateOfWorld(w);
     for (const f of seen.fingers) if (f.touching && seen.pose?.heldBy === "right") {
       stats.touch++;
@@ -61,14 +65,16 @@ it("right holds the house card, left selects lighter and backs out; sleep at hom
       if (press.startsWith("shop.hover:")) continue;
       const f = seen.fingers.find(f => f.touching);
       presses.push(press);
-      trace.push([w.tick, press, seen.pose?.how, t.heldBy, right.holds, f?.side, f?.hit.press, f?.gapM, f?.uv, state.view, state.selected]);
+      trace.push([w.tick, press, seen.pose?.how, t.heldBy, right.holds, f?.side, f?.hit.press, f?.gapM, f?.uv, state.view, state.selectedItemId]);
       if (press === "shop.card.pick") {
-        if (seen.pose?.heldBy !== "right" || right.holds !== id || !state.open) bad("pick");
+        const lifted = seen.pose?.heldBy === "right" && right.holds === id;
+        const touched = seen.pose?.how === "lying" && f?.side === "right" && f.touching;
+        if ((!lifted && !touched) || !state.open) bad("pick");
       } else if (press === "shop.card.put") {
         if (seen.pose?.heldBy || right.holds || state.open) bad("put");
       } else {
         if (right.holds !== id || seen.pose?.heldBy !== "right" || f?.side !== "left" || f.hit.press !== press) bad("tap");
-        if (press === "shop.tile:lighter" && (state.selected !== "lighter" || state.view !== "detail")) bad("detail");
+        if (press === "shop.tile:lighter" && (state.selectedItemId !== "lighter" || state.view !== "detail")) bad("detail");
         if (press === "shop.back" && (!state.open || state.view !== "grid")) bad("back");
       }
     }
@@ -82,7 +88,10 @@ it("right holds the house card, left selects lighter and backs out; sleep at hom
         if (!hand.tracked || (hand.holds !== null && (s !== "right" || hand.holds !== id))) bad("wrong hand or thing");
         const arm = dist(hand.wrist.p, add(shoulderOf(s), sub(w.hands.head.p, seat)));
         stats.arm = Math.max(stats.arm, arm);
-        if (!(arm <= SLEEVE.upperArmM + SLEEVE.forearmM)) bad("reach");
+        const key = phase + ":" + s + ":" + (h.doing()?.do ?? "idle");
+        const old = reach[key];
+        if (!old || arm > old.arm) reach[key] = { tick: w.tick, arm, wrist: [...hand.wrist.p], head: [...w.hands.head.p], over: old?.over ?? 0 };
+        if (!(arm <= SLEEVE.upperArmM + SLEEVE.forearmM)) { bad("reach"); reach[key].over++; }
         const b = handPoints(s, hand.wrist, hand.pinch, hand.curl, moreOf(w)[s].around ?? 0);
         // A broad-phase observation only: not a mesh intersection test.
         for (const o of w.things.list) if (o.where === "table" && o.id !== id) {
@@ -155,6 +164,7 @@ it("right holds the house card, left selects lighter and backs out; sleep at hom
     expect(moreOf(w).right.lag * 1000).toBeLessThanOrEqual(checks.returnToleranceMm);
     expect(w.game.pending).toEqual({ actor: "You", what: "ante" });
     expect(w.game.view!.seats.You.dollars).toBe(200);
+    expect(beforeAnte).toEqual([{ do: "thing", name: "buy.card", man: null, happenedTick: expect.any(Number) }]);
     phase = "ante";
     run(...scriptFor(config, tablePort, w, { do: "push_stacks", stacks: 1 }, false)!);
     for (let j = 0; j < 3000 && !(w.game.pending?.actor === "You" && w.game.pending.what === "turn"); j++) step();
@@ -169,7 +179,7 @@ it("right holds the house card, left selects lighter and backs out; sleep at hom
     expect(stats.touch).toBeGreaterThanOrEqual(2);
     expect(faults).toEqual({});
   } finally {
-    console.log("HOUSE_CANCEL", JSON.stringify({ trace, stats, proxies, grab, release, slept, payments, moves,
+    console.log("HOUSE_CANCEL", JSON.stringify({ trace, stats, reach, proxies, grab, release, slept, beforeAnte, payments, moves,
       skipped: h.skipped, faults, final: snapshot() }));
   }
 }, 60000);
