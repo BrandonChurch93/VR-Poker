@@ -1,0 +1,67 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/handsg[39m
+
+[90mstdout[2m | tests/tripo-groom-b14939/draw.test.mjs[2m > [22m[2mrough: same submitted Donnie, two strips, tonic
+[22m[39m{
+  states: {
+    virgin: { donnieMulletCut: [33mfalse[39m, donnieMustacheWhole: [33mtrue[39m },
+    lip: { donnieMulletCut: [33mfalse[39m, donnieMustacheWhole: [33mfalse[39m },
+    both: { donnieMulletCut: [33mtrue[39m, donnieMustacheWhole: [33mfalse[39m },
+    tonic: { donnieMulletCut: [33mfalse[39m, donnieMustacheWhole: [33mtrue[39m }
+  },
+  errors: [],
+  urls: [ [ [33m200[39m, [32m'/assets/men/donnie-head.rough.glb'[39m ] ],
+  lip: {
+    any: [33m3727[39m,
+    over8: [33m3182[39m,
+    screenLeft: [33m238[39m,
+    screenRight: [33m2944[39m,
+    box: [ [33m226[39m, [33m193[39m, [33m321[39m, [33m250[39m ]
+  },
+  nape: {
+    any: [33m87442[39m,
+    over8: [33m81229[39m,
+    screenLeft: [33m23693[39m,
+    screenRight: [33m57536[39m,
+    box: [ [33m105[39m, [33m96[39m, [33m479[39m, [33m399[39m ]
+  },
+  seat: {
+    any: [33m7875[39m,
+    over8: [33m7335[39m,
+    screenLeft: [33m613[39m,
+    screenRight: [33m6722[39m,
+    box: [ [33m215[39m, [33m100[39m, [33m479[39m, [33m266[39m ]
+  }
+}
+
+ [31m❯[39m tests/tripo-groom-b14939/draw.test.mjs [2m([22m[2m2 tests[22m[2m | [22m[31m1 failed[39m[2m | [22m[33m1 skipped[39m[2m)[22m[33m 30311[2mms[22m[39m
+[31m   [31m×[31m rough: same submitted Donnie, two strips, tonic[39m[33m 30309[2mms[22m[39m
+   [2m[90m↓[39m[22m preview: same submitted Donnie, two strips, tonic
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/tripo-groom-b14939/draw.test.mjs[2m > [22mrough: same submitted Donnie, two strips, tonic
+[31m[1mAssertionError[22m: expected 485 to be 102 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 102[39m
+[31m+ 485[39m
+
+[36m [2m❯[22m tests/tripo-groom-b14939/draw.test.mjs:[2m60:52[22m[39m
+    [90m 58|[39m     expect(urls.some(([status,url])=>status===200&&url.endsWith("donni…
+    [90m 59|[39m     [34mexpect[39m(states[33m.[39mtonic)[33m.[39m[34mtoEqual[39m(states[33m.[39mvirgin)[33m;[39m
+    [90m 60|[39m     expect(report.face.lip.geometry.head.leftTint).toBe(row.mustacheCu…
+    [90m   |[39m                                                    [31m^[39m
+    [90m 61|[39m     [34mexpect[39m(report[33m.[39mface[33m.[39mlip[33m.[39mgeometry[33m.[39mhead[33m.[39mrightTint)[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m 62|[39m     [34mexpect[39m(report[33m.[39mface[33m.[39mlip[33m.[39mfromVirgin[33m.[39mover8)[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[33m1 skipped[39m[90m (2)[39m
+[2m   Start at [22m 23:36:41
+[2m   Duration [22m 34.72s[2m (transform 3.03s, setup 0ms, import 4.23s, tests 30.31s, environment 0ms)[22m
+

@@ -1,0 +1,33 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/handsg[39m
+
+[90mstdout[2m | tests/tripo-groom-b14939/draw.test.mjs[2m > [22m[2mrough: same submitted Donnie, two strips, tonic
+[22m[39m11:36:30 PM [vite] (client) [optimizer] scanning dependencies...
+
+ [31m❯[39m tests/tripo-groom-b14939/draw.test.mjs [2m([22m[2m2 tests[22m[2m | [22m[31m1 failed[39m[2m | [22m[33m1 skipped[39m[2m)[22m[33m 6922[2mms[22m[39m
+[31m   [31m×[31m rough: same submitted Donnie, two strips, tonic[39m[33m 6921[2mms[22m[39m
+   [2m[90m↓[39m[22m preview: same submitted Donnie, two strips, tonic
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/tripo-groom-b14939/draw.test.mjs[2m > [22mrough: same submitted Donnie, two strips, tonic
+[31m[1mError[22m: page.evaluate: ReferenceError: __vite_ssr_dynamic_import__ is not defined
+    at eval (eval at evaluate (:370:30), <anonymous>:2:17)
+    at UtilityScript.evaluate (<anonymous>:372:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)[39m
+[36m [2m❯[22m tests/tripo-groom-b14939/draw.test.mjs:[2m46:38[22m[39m
+    [90m 44|[39m     await page.goto("http://127.0.0.1:14939/?mode=capture&preset=hand.…
+    [90m 45|[39m     await page.waitForFunction(()=>!!window.vrPoker?.ready,null,{timeo…
+    [90m 46|[39m     [35mconst[39m {report[33m,[39mphotos}[33m=[39m[35mawait[39m page[33m.[39m[34mevaluate[39m([35masync[39m ([states[33m,[39mcount])[33m=>[39m{
+    [90m   |[39m                                      [31m^[39m
+    [90m 47|[39m       [35mconst[39m mod[33m=[39m[35mawait[39m [35mimport[39m([32m"/tests/tripo-groom-b14939/probe.js"[39m)[33m;[39m
+    [90m 48|[39m       [35mreturn[39m mod[33m.[39m[34mcompare[39m(states[33m,[39mcount)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[33m1 skipped[39m[90m (2)[39m
+[2m   Start at [22m 23:36:23
+[2m   Duration [22m 11.37s[2m (transform 3.01s, setup 0ms, import 4.25s, tests 6.92s, environment 0ms)[22m
+

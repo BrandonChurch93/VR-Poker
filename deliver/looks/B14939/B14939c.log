@@ -1,0 +1,81 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/handsg[39m
+
+[90mstdout[2m | tests/tripo-groom-b14939/draw.test.mjs[2m > [22m[2mrough: same submitted Donnie, two strips, tonic
+[22m[39m{
+  states: {
+    virgin: { donnieMulletCut: [33mfalse[39m, donnieMustacheWhole: [33mtrue[39m },
+    lip: { donnieMulletCut: [33mfalse[39m, donnieMustacheWhole: [33mfalse[39m },
+    both: { donnieMulletCut: [33mtrue[39m, donnieMustacheWhole: [33mfalse[39m },
+    tonic: { donnieMulletCut: [33mfalse[39m, donnieMustacheWhole: [33mtrue[39m }
+  },
+  errors: [],
+  urls: [ [ [33m200[39m, [32m'/assets/men/donnie-head.rough.glb'[39m ] ],
+  lip: {
+    any: [33m3727[39m,
+    over8: [33m3182[39m,
+    screenLeft: [33m238[39m,
+    screenRight: [33m2944[39m,
+    box: [ [33m226[39m, [33m193[39m, [33m321[39m, [33m250[39m ]
+  },
+  nape: {
+    any: [33m87442[39m,
+    over8: [33m81229[39m,
+    screenLeft: [33m23693[39m,
+    screenRight: [33m57536[39m,
+    box: [ [33m105[39m, [33m96[39m, [33m479[39m, [33m399[39m ]
+  },
+  seat: {
+    any: [33m7875[39m,
+    over8: [33m7335[39m,
+    screenLeft: [33m613[39m,
+    screenRight: [33m6722[39m,
+    box: [ [33m215[39m, [33m100[39m, [33m479[39m, [33m266[39m ]
+  }
+}
+
+[90mstdout[2m | tests/tripo-groom-b14939/draw.test.mjs[2m > [22m[2mpreview: same submitted Donnie, two strips, tonic
+[22m[39m{
+  states: {
+    virgin: { donnieMulletCut: [33mfalse[39m, donnieMustacheWhole: [33mtrue[39m },
+    lip: { donnieMulletCut: [33mfalse[39m, donnieMustacheWhole: [33mfalse[39m },
+    both: { donnieMulletCut: [33mtrue[39m, donnieMustacheWhole: [33mfalse[39m },
+    tonic: { donnieMulletCut: [33mfalse[39m, donnieMustacheWhole: [33mtrue[39m }
+  },
+  errors: [],
+  urls: [
+    [ [33m200[39m, [32m'/assets/men/donnie-head.rough.glb'[39m ],
+    [ [33m200[39m, [32m'/assets/men/donnie-head.film.glb'[39m ]
+  ],
+  lip: {
+    any: [33m3095[39m,
+    over8: [33m2683[39m,
+    screenLeft: [33m46[39m,
+    screenRight: [33m2637[39m,
+    box: [ [33m236[39m, [33m195[39m, [33m321[39m, [33m251[39m ]
+  },
+  nape: {
+    any: [33m80031[39m,
+    over8: [33m76649[39m,
+    screenLeft: [33m21862[39m,
+    screenRight: [33m54787[39m,
+    box: [ [33m103[39m, [33m134[39m, [33m479[39m, [33m399[39m ]
+  },
+  seat: {
+    any: [33m7228[39m,
+    over8: [33m6937[39m,
+    screenLeft: [33m510[39m,
+    screenRight: [33m6427[39m,
+    box: [ [33m215[39m, [33m116[39m, [33m479[39m, [33m267[39m ]
+  }
+}
+
+ [32m✓[39m tests/tripo-groom-b14939/draw.test.mjs [2m([22m[2m2 tests[22m[2m)[22m[33m 109354[2mms[22m[39m
+   [33m[2m✓[22m[39m rough: same submitted Donnie, two strips, tonic [33m 32317[2mms[22m[39m
+   [33m[2m✓[22m[39m preview: same submitted Donnie, two strips, tonic [33m 77036[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 23:37:34
+[2m   Duration [22m 113.58s[2m (transform 2.89s, setup 0ms, import 4.05s, tests 109.35s, environment 0ms)[22m
+
