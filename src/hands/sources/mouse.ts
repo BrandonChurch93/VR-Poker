@@ -1097,11 +1097,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (!shape.flatHalf) return false;
     const d = ray(), v = sub(shape.p, headAt);
     if (dist(v, scale(d, dot(v, d))) < Math.min(...shape.flatHalf) / 4) return true;
-    // A still pointer centred on a band can see the top of its pile
-    // slightly off centre. Keep an existing automatic return pause only:
-    // don't start or renew one, or carry a target into the next press.
-    if (s.moved === s.tick || s.stackAimUntil === undefined || s.tick >= s.stackAimUntil ||
-        s.reachReturn !== s.active || s.xrReturn || s.seatReturn ||
+    // A pointer centred on a supporting band can see the top slightly
+    // off centre. Movement may start one pause, never renew it. A still
+    // pointer may only keep that pause while the live face stays visible.
+    const paused = s.stackAimUntil !== undefined && s.tick < s.stackAimUntil;
+    if (s.moved === s.tick ? paused : !paused) return false;
+    if (s.reachReturn !== s.active || s.xrReturn || s.seatReturn ||
         s.left.mode !== "free" || s.right.mode !== "free" ||
         dist(graspPose(s.active, c, shape).p, shoulderNow(s.active, c)) > ARM_FULL_M) return false;
     const targets = aimTargets(world);
