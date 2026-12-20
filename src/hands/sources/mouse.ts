@@ -2175,6 +2175,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   // a named slide. A direct release has to reach the aimed spot itself.
   const desktopCard = (shape?: ThingShape | null) =>
     HOVER.onArm && !BOUND.on && shape?.kind === "card" && shape.owner === "You" && takesPlace();
+  const layingFan = (world: Readonly<World>, h: Hand) =>
+    HOVER.onArm && !BOUND.on && h.mode === "carry" && h.holds === "fan.You" &&
+    TURNS[h.turn] === "down" && held(world, h)?.kind === "fan";
   const strokeReach = (shape?: ThingShape | null) =>
     desktopStack(shape) || desktopCard(shape) || (shape?.kind === "keys" && s.ringArm && s[s.ringArm].lowKeys === shape.id)
       ? ARM_FULL_M : BOUND.on ? BOUND_FULL_M : BOUND.reachM;
@@ -4997,8 +5000,14 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // laid no farther out than the bound (B1286, 2): drawn in across the felt, its height kept
     const planned = laid === freed && desktopStack(laidThing) ? freed?.rollLean : null;
     const support = planned ? add(shoulderOf(side, c), planned) : shoulderNow(side, c);
-    const downOnFelt = HOVER.onArm && (BOUND.on || laidThing?.kind === "keys" || desktopStack(laidThing) || desktopCard(laidThing))
-      ? { ...laid, p: onArm(side, laid.p, strokeReach(laidThing), support) } : laid;
+    // His own roll is laid no farther out than the drawn arm, as a stack, a card and the keys are: drawn in across
+    // the felt from the shoulder the planned lean gives it, so the opening hand has no pull back to make.
+    const rollSupport = laid === freed && freed?.rollLean ? add(shoulderOf(side, c), freed.rollLean) : shoulderNow(side, c);
+    const deskRoll = HOVER.onArm && !BOUND.on && laidThing?.kind === "roll" && laidThing.owner === "You";
+    const downOnFelt = layingFan(world, h) ? { ...laid, p: onArm(side, laid.p) }
+      : HOVER.onArm && (BOUND.on || laidThing?.kind === "keys" || desktopStack(laidThing) || desktopCard(laidThing))
+        ? { ...laid, p: onArm(side, laid.p, strokeReach(laidThing), support) }
+        : deskRoll ? { ...laid, p: onArm(side, laid.p, ARM_FULL_M, rollSupport) } : laid;
     // HIS CASH LAID WHERE MONEY LIES IS LAID ON IT, NOT LOWERED INTO IT (the lead's B10217: "read the destination
     // pile/support, avoid overshoot and clipping"). The table's free place for a stack may be on his own money
     // (src/scenes/table/queries.ts: "a stack is laid on his own money and into the pot as before"), and the laid pose
@@ -5574,8 +5583,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         const item = held(world, h);
         // A card picked up with shoulder support is dragged from the
         // current view. Keep that ray fixed until the next actual move.
-        if (h.stackEye && !h.stackPress && desktopCard(item) && s.button && s.buttonHand === side &&
-            world.hands[side].holds === h.holds && s[other(side)].holds === "fan.You" &&
+        if (h.stackEye && !h.stackPress && s.button && s.buttonHand === side && world.hands[side].holds === h.holds &&
+            ((desktopCard(item) && s[other(side)].holds === "fan.You") || layingFan(world, h)) &&
             !s.looking && !s.pressReach && !s.leanTo && !s.recline && !s.watchUp) h.stackEye = [...headAt];
         // A distant press moved the shoulder before contact. Without a
         // named stroke the arm must follow the drag to place the stack.
@@ -6592,7 +6601,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // so wasOnArm can be false even when the previous pose was legal.
     const returningHover = hovering && !wasOnArm && s.leanMoved === s.tick &&
       dist(h.p, shoulderNow(side, c)) <= ARM_FULL_M - 1e-6 + top;
-    if (returningHover || s.reachReturn || s.pressReach?.kind === "roll" || presenting || (s.xrReturn && empty) || desktopStack(sentAs) || desktopCard(sentAs) || h.stackEye || s[other(side)].stackEye ||
+    if (returningHover || s.reachReturn || s.pressReach?.kind === "roll" || presenting || layingFan(world, h) || (s.xrReturn && empty) || desktopStack(sentAs) || desktopCard(sentAs) || h.stackEye || s[other(side)].stackEye ||
         (s.pressReach?.kind === "keys" && side !== s.pressReach.side)) {
       const on = onArm(side, next);
       if (dist(h.p, on) <= top) next = on;
@@ -6805,10 +6814,36 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // No named action: activity.ts measures how far and how long.
         // Reach for the stack as the normal grasp plays, then follow a deliberate
         // drag. Hold the shoulder in place while the fingers set the money down.
+        // A pointer move that came while his roll was still being picked up never reached the carry-move branch
+        // of the move handler, so the carry began with no eye and no shoulder follow. Once the carry has begun,
+        // take the standing pointer as that first carry move, on the same conditions as that branch.
+        for (const side of ["left", "right"] as const) {
+          const h = s[side], item = h.holds !== null ? held(world, h) : null;
+          if (HOVER.onArm && !BOUND.on && h.mode === "carry" && item?.kind === "roll" && item.owner === "You" &&
+              h.stackPress && h.cashMove === undefined && !h.stackEye && s.button && s.buttonHand === side &&
+              world.hands[side].holds === item.id && !s.pressReach && !s.leanTo && !s.recline &&
+              !s.looking && !s.watchUp && !s[other(side)].holds && (!len(s.lean) || s.reachReturn === side) &&
+              Math.hypot((s.x - h.stackPress[0]) * aspect, s.y - h.stackPress[1]) > 0.02) {
+            h.stackEye = [...headAt];
+            h.cashMove = s.tick;
+          }
+        }
         let followStack: Vec3 | null = null;
         let dragPace = 1;
         for (const side of ["left", "right"] as const) {
           const h = s[side];
+          // The whole fan has no named slide. Follow a deliberate crossing
+          // with the shoulder, preserving the last actual sightline.
+          if (!h.stackEye && seated && s.button && s.buttonHand === side && layingFan(world, h) &&
+              world.hands[side].holds === h.holds && !s[other(side)].holds && byPointer(h) &&
+              !s.leanTo && !s.recline && !s.pressReach && !s.looking && !s.watchUp && !len(s.lean) &&
+              !windingUp(world, h)) {
+            const at = aim(), goal = carry(world, side, h, true);
+            if (goal && pastHisLine(port.layout(world).lineRadius, at[0], at[2]) &&
+                dist(goal.p, shoulderOf(side, c)) > ARM_FULL_M &&
+                dist(goal.p, add(shoulderOf(side, c), leanFor(side, goal.p))) < ARM_FULL_M - 1e-6)
+              h.stackEye = [...headAt];
+          }
           // A named discard slides the rest of the way. Reaching after it
           // would move the player's view across the next card in the fan.
           // Only follow a stopped drag on our side when the intended
