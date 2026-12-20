@@ -8,6 +8,8 @@ Volume 3 starts at Status 1021. [Volume 2: Status 931 to 1020](journal/PROGRESS-
 
 ## Status
 
+Status 1053, Dec 20, 2026, 12:02 PM MT. Decision needed: None. Delivered directly with Working Looks 3134 to 3136 and Preview 01. Quarters, a single ante, then picking out the two of spades. The two payment orders proved why the handoff as well as the balance matters. Local gameplay, not a public refresh or a Quest test. No further charge or held notice.
+
 Status 1052, Dec 20, 2026, 11:50 AM MT. Decision needed: None. Delivered directly with Working Looks 3130 to 3133 and earlier Preview 01. The $50 boombox order respected the mouse grip and did not become a bet in the simulation. Desktop play survived the simulated headset change and refusal. Live T8 unchanged, real Quest UNKNOWN. No new spend, no held notice.
 
 Status 1051, Dec 20, 2026, 11:39 AM MT. Decision needed: None. Delivered here with Working Looks 3126 to 3129 and earlier Preview 01. Switching to the left hand ended the right-hand pour. The left could ante once and get to five cards without dropping the bottle. Shop reply traces now include all 125 event names, not 125 promises of speech. Local gameplay, not a new public build or a Quest test.
@@ -118,6 +120,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 1053. VR Poker - Working Look 3134 - Quarters loose on the felt (92f1de47ecd8) and 3135 - Five cards after one ante (2867748df466), B14665 ec7b7ff50, 800x450. 3136 - Picking out the two of spades (bdf86b7e29e0), B14674 4b3d4901c, 896x504. Desktop JPGs across two visits. Also attached VR Poker - Preview 01 - One Whole Hand - 1280x720, earlier footage.
+
 - Status 1052. VR Poker - Working Look 3130 - Ready to sit down (f9d33a4e5717), 3131 - Staying at the desktop table (a4ace7155637), 3132 - Playing after VR is declined (a2250c3cfb03). B14663 2a9657d4d, 640x360 JPGs, simulated device in Chrome. 3133 - A ten dollar roll of quarters (1b651f1ea6ff), 800x450 JPG, B14665 ec7b7ff50 before purchase. Also attached VR Poker - Preview 01 - One Whole Hand - 1280x720, the earlier 167 s film, not the headset or payment runs.
 
 - Status 1051. MEASURED B14654, f5e476cb4, stepped desktop seed 1987. VR Poker - Working Look 3126 - Taking the whiskey bottle (3844, 3b9cedf6521f), 3127 - Switching hands during a pour (3990, 86796b5ced6d, the sleeve partly obscures it), 3128 - Bottle upright in the right hand (4142, 97b4d7572034), 3129 - The deal after one left-hand ante (5390, e5419485056d). All 800x450 JPGs. Also attached VR Poker - Preview 01 - One Whole Hand - 1280x720, earlier video, not the bottle visit.
@@ -189,13 +193,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 20, 2026, 11:54 AM MT
+- Tick: Dec 20, 2026, 12:04 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 335 h 25 min (open); phase 4 335 h 25 min (open); phase 5 335 h 25 min (open); phase 6 110 h 40 min (open); phase 7 110 h 40 min (open).
-- Last status: Dec 20, 2026, 11:50 AM MT, 5 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 335 h 35 min (open); phase 4 335 h 35 min (open); phase 5 335 h 35 min (open); phase 6 110 h 50 min (open); phase 7 110 h 50 min (open).
+- Last status: Dec 20, 2026, 12:02 PM MT, 2 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -403,6 +407,10 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 [Earlier look lock: Volume 1](journal/PROGRESS-0001-0930.md#look-lock).
 
 ## Decisions made by the Builder
+
+- B14675 to B14677, Dec 20, 12:04 PM MT. Fast-forward gameplay only to the exact B14672 tested in B14673. B14676: separate wrong item, charge, refusal and time visible from the original low-money timing assertions. Keep the original laps and label deliberate retaps separately. B14677: distinguish missing history from a reconstruction disagreement for the three long-list cases, not a shoulder polish pass. Next B14678.
+
+- B14672 to B14674, Dec 20, 11:59 AM MT. Join b2d020218bed70a9665158bdd82ab6c10e95c0ed on fd96dd3b5 privately. B14672 4b3d4901ca6ea3753f75c2f5e083ce7616d703e4 tree d757c665cc32113ba60a5ac8d4b964406e605e94, bundle 2f37e62be755. Verify exactly that tree independently (B14673); play separately from the house card to the following hand in a production page (B14674). No product push to main. Next decision B14675.
 
 - B14671 (Dec 20, 11:55 AM MT). Keep B14669 off gameplay. A purchase booked in the same step as an intentional ante is not necessarily what broke the roll. Protect the grip only when that break belongs to the order. Check the immediate house debit against the pending item, amount and order identity; keep the normal reach for the ante. Exercise both the ante first with a simultaneous purchase, and the purchase first with an ante next. Do not change timing, values or the rules.
 
@@ -635,6 +643,11 @@ His words, with the date and where they came from: this chat, or the manager quo
 
 ## Probe results
 
+- B14673 MEASURED c97d0531e7e2084d3a29ca63e4506bb401f012af397bd149598dff474dd4a529 on 4b3d4901ca6ea3753f75c2f5e083ce7616d703e4, tree d757c665cc32113ba60a5ac8d4b964406e605e94. Clean before, between and after. Typecheck exit 0. 53/53 across seven files in 95.67s. Ante first: contact 4788; purchase first: miss 4666, left hand still holding at 4917. Both orders delivered the lighter and finished with $30 left, pot $40. Original room.shaders 2/2 alone in 206.85s, 2fb2084325d3d290102f5b715d45ab35b1020eef. Rough 142 compiled, 71 linked; film 216 and 108. Developed picture drawn, zero shader, console shader or GL errors.
+- B14674 STATED at 12:03: one quarters order, nine coins, player ante 5585, bet 6731, one swap 8123 for the ten of diamonds. Second reach aimed at a moving stack missed; short call refused 9374, then $20 called 9728. Check original browser trace before counting that debit or the payout.
+
+- B14670 MEASURED archive 2bf098783d0c on fd96dd3b5: 7 files, 65/65, tsc2 exit 0 and shaders2 2/2 after restoring sparse inputs, rough 142/71, film 216/108, zero shader, console shader or GL errors. Untracked out/B14670, not a clean proof or a same-step test. Do not promote. B14671 MEASURED first 858e071b2466 failed 1 of 2, then 5354a548a3f2 passed 49/49. Ante and debit on 4666: contact 4788. Debit 4666 before ante: still held at 4917, until release. Both delivered the lighter, $30 left and $40 in the pot. B14673 STATED combined typecheck and 53/53 including both orders. Await the original shader pair and clean receipt.
+
 - B14671 MEASURED b3469e37f4eb vs 556ba646ebbd. Same seed 1: $50 left, $30 in pot, roll in left hand. Tick 4666 roll_broken, ante_paid, money_spent:lighter in that order; balance $30 and pot $40 both ways. B14664 incorrectly marks a miss on 4666 and keeps the roll through 5848. Parent f5e476cb4 had contact at 4788 and roll away at 4889. An accounting match alone did not catch this.
 - B14668 MEASURED e28c820afefd, clean 6b7d0dbb808c3fe97363e04665ba4336245b1f45: typecheck exit 0, 64/64 including untouched shop.fuzz 6/6, device-change script exit 0, original room.shaders 2/2 (rough 142 compiled, 71 linked; film 216 and 108; both zero shader, console shader and GL errors). B14663 follow-up 5b2a54092461 on clean 2a9657d4d: B2353 (2) alone passed in 55.103 s. Keep the original timeout in the record.
 - B14665 MEASURED dealt-trace 70d26b3609c9, local Chrome ec7b7ff50 seed 1987, 95/95 recorded browser inputs trusted. $200 to $190 at 4166 for quarters, delivered at 4696. Nine loose coins at 5189, stack.You.12 in the left hand at 5414, one $10 ante at 5578. At 6454: player's turn before the draw, five cards (7h 4h 2s 3h 5h), $180 and $40 pot. Not B14671's simultaneous debit case, not a headset.
@@ -804,6 +817,10 @@ none
 
 ## Open items
 
+- Dec 20, 12:04 PM MT. Full unfiltered run on 7fbc86e34 incomplete and red. B14591 STATED 154/1780 file results, 3085 cases, 53 failures at 12:02, missing sparse inputs including kit/07-QUALITY-BAR.md and a Vince collection error. Check table.touchlate separately from walkhome sip cuts, recheck originals on complete inputs. Await B14674, B14676 and B14677. No modified clocks, visual quality pass, new public address, main product merge, fourth trials or paid calls. Still need sound, release checks, comparisons, reviews and actual hardware access.
+
+- Dec 20, 11:59 AM MT. Check B14673 before taking the corrected cash path to gameplay. B14674 separate actual controls, not an injected pair of payment events. Check low-cash plate, order identity and handoff separately from seeded clocks. Full test run on older 7fbc86e34 incomplete and red. Keep the gameplay branch, public T8 and journal distinct.
+
 - Dec 20, 11:55 AM MT. Require B14671 correction on 0486ff0c6, independent confirmation after joining with fd96dd3b5, and both orders of payment before promoting. B14591 STATED through 11:51: 139 file rows, 2878 cases, 47 failures. Sparse input omissions for tools.gate and Vince must be checked separately on complete inputs. No change to the original suite, no new public build, no new paid calls.
 
 - Dec 20, 11:50 AM MT. Verify independent B14668/70 including unchanged shaders on each tree, original shop.fuzz, payment and neighboring cases, B14663's timed-out page case and B14665 settlement. B14591 incomplete. Keep tests and script intact, missing asset inputs distinct from failures. Still need release and original suite, 23 audio stand-ins, comparisons, reviews and headset checks. No product main, new address, visual quality work or paid calls.
@@ -899,6 +916,10 @@ none
 7. Asked Dec 4, 2026, about 2:40 PM MT (Status 106; B349, 4), ANSWERED by Brandon on Dec 4, 2026, 3:55 PM MT, as (c): he makes the models in Tripo himself from nine stand-alone pictures and sends the files back in this chat (Notes from Brandon; B356; Status 110). What follows is the question as it stood. It holds nothing: the trial runs on free open models meanwhile. Which way may the build use his Tripo subscription? (a) He adds Tripo Studio's connector (`https://msapi.tripo3d.ai/mcp`) to Perplexity as a custom connector and signs in; STATED by Tripo: it spends the Studio credits he already pays for, on a personal account. The lead recommends this. (b) He buys API credits (STATED by Tripo: Studio credits cannot be used for the API; about $0.20 to $0.40 a model) and enters the key in the secure form the lead opens, never in chat. (c) He makes the models himself in Tripo Studio from the pictures the lead attached with Status 107 (the files of Working Look 253 in one zip: front and back of each man in the multi-view box) and sends the model files back in this chat. New Dec 4, 2026, 3:18 PM MT (Status 108): the free demos shut after three shape-only meshes of Sal (STATED by the trial builder from the demo's own message: about 24 hours until its allowance returns), and no Tripo or Hugging Face credential is saved for this account and no Tripo connector is connected (MEASURED by the lead, 3:14 PM MT). So trial meshes of Vince and Donnie wait on this choice or on that day; Sal's trial and the hand-built road for all three men carry on. New fact, Dec 4, 2026, 3:46 PM MT (Status 109; B354): the free open model the trial runs on (Tencent's Hunyuan3D-2mv) may not have its output used or shown outside a territory that leaves out the European Union, the United Kingdom and South Korea (its licence, clauses 1(l) and 5(c), read by the lead), so nothing made from it can go on the public page; a generated starting point for a shipped man therefore needs his Tripo answer or another generator whose licence allows it. Tripo's own pages, read by the lead at 3:51 PM MT (STATED by Tripo): paid users hold the rights to use, modify, distribute and commercialise what they generate (https://www.tripo3d.ai/help/privacy-policy/how-to-use-tripo-models-commercially), with full commercial use and ownership of the output when the model is set to private (https://www.tripo3d.ai/product-doc/getting-started/pricing-credits); output of the free plan is not cleared for it; output may not be used to build a product that competes with Tripo's.
 
 ## Running jobs
+
+- Dec 20, 12:04 PM MT. B14673 finished. Original npm test B14591 on 7fbc86e34 to 12:23. B14674 desktop play on 4b3d4901c ETA 12:11, B14676 short-cash audit ETA 12:14, B14677 original 3 night group ETA 12:16. All isolated. No builds or renders here, no deletion.
+
+- Dec 20, 11:59 AM MT. B14591 original npm test until 12:23 PM, B14673 typecheck, seven files and room.shaders on 4b3d4901c expected 12:06 PM, B14674 production desktop play on same expected 12:11 PM. B14670 and B14671 back. No build/render here, no disk deletion. B14674 STATED 5 second skill client timeout on disabled Sit while loading, actual visit continued past Sit.
 
 - Dec 20, 11:55 AM MT. B14591 original npm test on 7fbc86e34 still running. B14670 on fd96dd3b5 STATED typecheck and room shaders now pass after restoring tracked pipeline metadata; seven gameplay files running. B14671 correcting B14664's overbroad guard, expected 12:02 PM. B14663, B14665, B14668 returned. No builds/renders on lead: 2,719,744 bytes free on root, 1,401,143,296 on /run.
 
@@ -999,6 +1020,10 @@ none
 [Earlier running jobs: Volume 2](journal/PROGRESS-0931-1020.md#running-jobs). [Earlier running jobs: Volume 1](journal/PROGRESS-0001-0930.md#running-jobs).
 
 ## Running agents
+
+- Dec 20, 12:04 PM MT, supersedes earlier. MEASURED four running plus lead, no product writers. MT checks/stops or earlier cumulative caps: unit_bridge_runner B14591 12:16 / 12:23 (report by 12:29); cash_browser_player B14674 12:11 / 12:21; reply_merge_runner B14676 12:12 / 12:25; roll_join_verifier B14677 12:14 / 12:27.
+
+- Dec 20, 11:59 AM MT, supersedes earlier. MEASURED three running plus lead. unit_bridge_runner B14591 check 12:03 PM, stop 12:23, report by 12:29; reply_merge_runner B14673 check 12:03 stop 12:15 or earlier cumulative; cash_browser_player B14674 check 12:04 stop 12:21 or earlier cumulative. No product writers. roll_join_verifier and bankroll_builder returned.
 
 - Dec 20, 11:55 AM MT, supersedes earlier. Three plus lead, check / stop MT: unit_bridge_runner B14591 12:03 / 12:23 PM (report by 12:29), roll_join_verifier B14670 11:57 AM / 12:16 PM (both read-only); bankroll_builder B14671 11:59 AM / 12:13 PM or earlier cumulative limit, owns src/scenes/table and tests/held-bankroll only.
 
@@ -1159,6 +1184,10 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 20, 12:04 PM MT. MEASURED B14675, fetched lead/gameplay-096ef406 4b3d4901ca6ea3753f75c2f5e083ce7616d703e4 after 6b7d0dbb808c3fe97363e04665ba4336245b1f45. Main still ab501afc35034c3e5f64a86b592f7ab85bb8f1fa before journal. No code change on main.
+
+- Dec 20, 11:59 AM MT. MEASURED ls-remote main ab501afc35034c3e5f64a86b592f7ab85bb8f1fa, lead/gameplay-096ef406 6b7d0dbb808c3fe97363e04665ba4336245b1f45. No change to main product code. B14672 private: five files +196/-10; diff and bundle verification clean.
+
 - Dec 20, 11:54 AM MT. MEASURED ls-remote main bae5bbf9b9be3cbdb2d74d9ccb7c2851e0b0b3e5 (1052), lead/gameplay-096ef406 ec7b7ff50 to 6b7d0dbb808c3fe97363e04665ba4336245b1f45. Four changed files: shop deck scan, page entry and two test files, largest 21,945 bytes. No B14669, no product on main, no deployment.
 
 - Dec 20, 11:45 AM MT. MEASURED remote main bb98cd22df0a5e079915d614b78b1e832340ac7d includes Status 1051. Gameplay still ec7b7ff5037861362b82c62b2530c4918abd3982. No change to the hosted T8.
@@ -1238,6 +1267,10 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 [Earlier push log: Volume 2](journal/PROGRESS-0931-1020.md#push-log). [Earlier push log: Volume 1](journal/PROGRESS-0001-0930.md#push-log).
 
 ## Session log
+
+- Dec 20, 12:04 PM MT. Status 1053 stamped 12:02:21 MT. Continued after compaction. Copy verified again: 14 configured keys, 15 good manifest lines, 16 Git blobs, approved tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798 on both heads. No held notices. MEASURED ledger on gameplay: 501 eleven_v4 rows 16,909 credits plus 341 effects 8,498 = 25,407/25,000; 842 rows, zero running-sum errors. Already 407 over. 1815/1838 parts built; tape.load and 22 wordless F1 rows still stand-ins. Public T8 unchanged.
+
+- Dec 20, 11:59 AM MT. Woke during the build. Approved copy: 14 configured filenames, 15 manifest digests correct, unchanged approved tree on main and B14672. Clock 11:58 AM, status 1052 still within the minimum interval. Suppression confirmed, none held. No change to credits, scope, public build or visual pause.
 
 - Dec 20, 11:55 AM MT. Checked 14 picture keys, 15 manifest entries and 16 Git blobs on the copy. Approved tree unchanged on main and gameplay. Clock at 11:54; last status 1052, not repeated. Next eligible at 12:00:13 PM. Continue from B14671 and preserve both negative controls. Next ID B14672.
 
