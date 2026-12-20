@@ -1,6 +1,7 @@
 import { beforeAll, expect, it } from "vitest";
 import { createHash } from "node:crypto";
-import { SkinnedMesh, Vector3 } from "three";
+import { Quaternion, SkinnedMesh, Vector3 } from "three";
+import { kindOf } from "../../src/scenes/table/kinds";
 import type { World } from "../../src/core/world";
 import { seatSal, type BuiltSal } from "../../src/scenes/sal/built/man";
 import { joinFromDisk } from "../../src/scenes/sal/built/testing";
@@ -69,13 +70,21 @@ function skin(man: BuiltSal, side: string) {
   });
   expect(vertices.length).toBeGreaterThan(0);
   const v = new Vector3();
-  return () => {
+  return (world: World) => {
+    // Conservative check against the standing glass's nominal cylinder.
+    const glass = world.things.list.find(t => t.id === "glass.Sal")!;
+    const [width, height] = kindOf(glass.kind).size;
+    const center = new Vector3(...glass.p), local = new Quaternion(...glass.q).invert();
+    let gap = Infinity;
     let peak = 0;
     for (const { mesh, index, was } of vertices) {
       mesh.getVertexPosition(index, v).applyMatrix4(mesh.matrixWorld);
       peak = Math.max(peak, v.distanceTo(was));
       was.copy(v);
+      v.sub(center).applyQuaternion(local);
+      gap = Math.min(gap, Math.max(Math.hypot(v.x, v.z) - width / 2, Math.abs(v.y) - height / 2));
     }
+    if (world.tick >= 6280) expect(gap, side + " glass gap " + world.tick).toBeGreaterThan(0);
     return peak * 1000;
   };
 }
@@ -95,7 +104,7 @@ for (const tier of ["rough", "film"] as const) {
     };
     for (const world of frames) {
       poses.set(world.tick, draw(world));
-      const steps = hands.map(h => h());
+      const steps = hands.map(h => h(world));
       if (world.tick < 6280) continue;
       // The switch itself keeps the released hands in place. Also catch a
       // delayed snap when his lean finishes and the ordinary guards take over.

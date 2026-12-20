@@ -3186,7 +3186,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         const u = progress + (smoothstep01(progress) - progress) * 0.125;
         for (const [i, arm] of reachArms.entries()) {
           wrists[i].lerp(arm.hand!.getWorldPosition(_v), u);
-          wrists[i].y += (i === 0 ? 0.14 : 0.05) * Math.sin(Math.PI * u);
+          // The left fingers cross the rim late in the return. Bias the
+          // crest toward home without changing either end of the stroke.
+          const riseM = i === 0 ? 0.14 + 0.05 * u * u : 0.05;
+          wrists[i].y += riseM * Math.sin(Math.PI * u);
         }
         serveSpine.quaternion.copy(live);
         arms.forEach((b, i) => b.quaternion.slerp(outgoing[i], 1 - u));
