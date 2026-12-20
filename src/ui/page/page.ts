@@ -277,8 +277,8 @@ export const buildPage = (): PageHandle => {
   sit.addEventListener("click", () => {
     if (state !== "first" || loadingSeat || pageShutDown()) return;
     set("sitting");
-    // Keep sound and requestSession on this click's stack. The one support check started at attach
-    // may still be pending (or never answer). Only a known headset browser tries VR in that case.
+    // Keep sound and requestSession on this click's stack. The latest support check may still
+    // be pending (or never answer). Only a known headset browser tries VR in that case.
     go(framePolicy.allowed !== false && (headset ?? headsetBrowser));
   });
 
@@ -387,10 +387,31 @@ export const buildPage = (): PageHandle => {
       page = given;
       if (given.stats !== undefined) showStats(given.stats);
       given.onSessionEnd(sessionEnded);
-      given.canHeadset().then(
-        (can) => void (headset = can),
-        () => void (headset = false),
-      );
+      // A headset can arrive or leave while this page stays open. Only update
+      // the choice for the next press; never start or stop a session here.
+      let generation = 0;
+      const refresh = () => {
+        const check = ++generation;
+        headset = null;
+        const answer = (can: boolean) => {
+          if (check === generation) headset = can;
+        };
+        given.canHeadset().then(answer, () => answer(false));
+      };
+      refresh();
+      // Some browsers deny even the getter. Keep the ordinary support check
+      // and mouse play available where the device event is unavailable.
+      let xr: XRSystem | undefined;
+      try {
+        if (framePolicy.allowed !== false) xr = navigator.xr;
+        xr?.addEventListener("devicechange", refresh);
+      } catch {
+        xr = undefined;
+      }
+      onPageShutdown(() => {
+        generation++;
+        xr?.removeEventListener("devicechange", refresh);
+      });
       given.ready.catch(() => {
         if (!failed()) fail("failedStart");
       });
