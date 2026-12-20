@@ -22,6 +22,7 @@ export interface NightTalkOptions {
   soundingSpan?: TalkOptions["soundingSpan"];
   /** A paid order is waiting, as seen by the live or recorded table. */
   paidOrderWaits?: TalkOptions["paidOrderWaits"];
+  boomboxPlaying?: TalkOptions["boomboxPlaying"];
   /** Talk condition `sal=bald` from the live ShopEngine (defaults to true when no shop is wired). */
   salBald?: () => boolean;
   /** Talk condition `donnie_mustache=whole` from the live ShopEngine (defaults to true when no shop is wired). */
@@ -210,6 +211,7 @@ export const talkForANight = (options: NightTalkOptions): NightTalk => {
     picks: options.picks,
     soundingSpan: options.soundingSpan,
     paidOrderWaits: options.paidOrderWaits,
+    boomboxPlaying: options.boomboxPlaying,
     view: factsFrom(() => view, {
       salBald: options.salBald,
       donnieMustacheWhole: options.donnieMustacheWhole,
