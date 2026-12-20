@@ -41,6 +41,16 @@ The two failing files below are identical Git blobs across candidate and public 
 
 Withdrawal blob f37aaabe419517825088085bfeb694ce4b6b5c67, 10/11 both. Reserve-payment blob f5afc9f666ae278e9e41bcded9db0ada07e802ac, 1/6 both. The air test stops at grip identity, before its later balance assertion.
 
+## Do the missing reserve moves occur elsewhere?
+
+Yes for the exact six-stack raise. The other controls identify only seat, timing and count, so the alternatives below are candidates rather than unique historical matches. No control was repinned.
+
+Separate in-memory Node/tsx state trace on the candidate: register seatMen("rough"), readTheList(), startNight with night.first, mode capture, autoplay true. Step one tick at a time to game.over. For the named seat, group each stamped stack by mvSince and mvKind for ante, bet, call and raise; read mvNth, mvOf, ID, mvFirst and stepsOnMove. No calls to drawAt or changes to the world. This checks occurrences, not finger contact, layer clearance or trajectories at the new times.
+
+- Seed 1987, Vince: 54 groups to tick 121132. At the old read tick 61189 Vince was idle. The raise was stamped at mvFirst 61009, mvSince 61012 rather than 61188. In nth order: stack.Sal.12, stack.Vince.13, stack.Vince.12, stack.Donnie.11, stack.You.8, stack.You.11, exactly the expected six. First observed step touch/release 61036/61080. An earlier six-stack raise at 38984 involved different IDs.
+- Seed 3, Donnie: 63 groups to tick 101237. At 62317 he was fixing his hair. Sixteen consecutive groups match all sixteen counts at a uniform offset of -168 ticks. Starts: 62148, 63904, 65532, 67292, 68056, 69076, 70876, 72508, 73132, 74740, 76768, 77544, 78972, 81636, 82868, 83600. Counts: 2,1,1,2,2,1,2,2,2,1,2,1,2,1,1,1. First call: stack.You.14 and stack.You.13, observed touch/release 62172/62196. Contact windows do not all shift by the start offset.
+- Seed 93, Vince: 44 groups to tick 112223. At 78637 he was idle. Nearby same-count alternatives in pin order: 77948 ante 1, 91056 ante 1, 99972 ante 1, 102440 call 1, 104556 call 2, 105812 ante 1, 109188 call 1, 110680 call 2. The first used stack.Donnie.5. This is not a uniform offset and other one-stack actions also occur; matching amounts alone cannot prove identity.
+
 ## Independent path probes
 
 With one table drawer per tier, loaded the shipped table GLBs in Node and revisited the first pickup from cloned states in this order: L, L, L+1, L-1, L, end, L+1, L, end, L-1, L. Also read the fresh grab at both L+1 visits. Each tier produced 13/13 single rows matching the physical centre within 1 micrometre, with exact repeated matrices, and hid a simultaneous top-up for all 7/7 reads through launch. These are repeated state seeks, not a browser timeline or hand tracking test.
