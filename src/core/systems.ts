@@ -7,7 +7,7 @@ import { system as donnie } from "../scenes/donnie";
 import { streetDoor, system as room } from "../scenes/room";
 import { system as sal } from "../scenes/sal";
 import { soundPlaces } from "../scenes/sal/puppet/rest";
-import { showsSystem as tableShows, system as things } from "../scenes/table";
+import { showsSystem as tableShows, tableSystem } from "../scenes/table";
 import { system as vince } from "../scenes/vince";
 import { noteWordCut, setPlaces, sound as pageSound, system as sound } from "../sound";
 import { isFaceLineReady } from "../faces/store";
@@ -32,7 +32,7 @@ export interface SystemSet {
 }
 
 /** Makes the systems of one night. A new set for each night: a system may keep things of its own between ticks. */
-export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: boolean; picks?: TalkPicks; config?: ShowcaseConfig; soundingSpan?: TalkJoinOptions["soundingSpan"] } = {}): SystemSet => {
+export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: boolean; namedMoveReplay?: boolean; picks?: TalkPicks; config?: ShowcaseConfig; soundingSpan?: TalkJoinOptions["soundingSpan"] } = {}): SystemSet => {
   // Ruling B205: where each man's lines sound from is given to the sound here, before the night starts, the
   // same in every mode (the page, a take, the tests): the built man's pinned mouth where one is pinned, else
   // the stand-in's mouth at rest (src/scenes/sal/puppet/rest.ts). A place is written into the sound's log.
@@ -46,7 +46,7 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
   // `picks`: the rows of a review piece, given by the preset review.hand alone (src/capture/worldtake.ts) and
   // read by the talk in a capture alone (src/talk/system.ts).
   // `soundingSpan`: given by a test alone, in place of the sound's own.
-  const { playerByHands, picks, config: _config, soundingSpan, ...rest } = setup;
+  const { playerByHands, namedMoveReplay, picks, config: _config, soundingSpan, ...rest } = setup;
   const shop = shopSystem({
     config: setup.config ?? showcase,
     shopMomentPending: (event, tick): boolean => talk.talk()?.talk.shopMomentPending(event, tick) ?? false,
@@ -73,7 +73,7 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
     // The hands: the real system of src/hands, in every night. With both hands still its step is cheap
     // (STATED by its owner at f305f04: 5 to 10 microseconds a tick), so a night with no hand playing has it too.
     handsSystem(tablePort),
-    things, //                              src/scenes/table (real: every loose thing of the table)
+    tableSystem({ namedMoveReplay }), //     src/scenes/table (real: every loose thing of the table)
     // The moves: the real reader of src/hands, in every night (the lead's decision B41, Dec 2, 2026). It reads
     // the moves off what the hands did to the stacks, the cards and the keys, and it is the one reader of the
     // presses "move:<json>" and of the watch's "leave". In a night played by name (no hand playing) the

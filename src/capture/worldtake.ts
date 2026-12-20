@@ -85,6 +85,28 @@ const deckWith = (cards: readonly Card[], seed: number, c: ShowcaseConfig): Card
 /** Longest a preset may take to be reached: a night is over well inside this. */
 const REACH_LIMIT_TICKS = 2_000_000;
 
+/** A transcript by name has no physical inputs. Match the move reader's acceptance of move: presses. */
+const movesOnly = (rows: readonly ScriptRow[]): boolean => {
+  let found = false;
+  for (const row of rows) {
+    if (row.head || row.left || row.right) return false;
+    for (const move of row.moves ?? []) {
+      if (typeof move?.do !== "string") return false;
+      found = true;
+    }
+    for (const press of row.presses ?? []) {
+      if (!press.startsWith("move:")) return false;
+      try {
+        if (typeof JSON.parse(press.slice(5))?.do !== "string") return false;
+      } catch {
+        return false;
+      }
+      found = true;
+    }
+  }
+  return found;
+};
+
 /** Starts a night at a preset. The world it gives is at the preset's start, ready to be stepped. */
 export const startNight = (o: NightOptions = {}): StartedNight => {
   const config = o.config ?? showcase;
@@ -95,6 +117,8 @@ export const startNight = (o: NightOptions = {}): StartedNight => {
   const mode: Mode = o.mode ?? "capture";
   const autoplay = mode === "autopilot" ? true : (o.autoplay ?? preset.autoplay);
   const playedByHands = o.byHands ?? preset.byHands === true;
+  const script = cleanScript(o.script ?? []);
+  const namedMoveReplay = mode === "capture" && !autoplay && !playedByHands && !preset.hands && movesOnly(script);
   // The stacked decks, the scripted moves and the picked rows of a preset are a take's alone.
   const forTake = mode === "capture" ? preset : null;
 
@@ -103,6 +127,7 @@ export const startNight = (o: NightOptions = {}): StartedNight => {
     const set = makeSystems({
       stackedDeck: cards ? (_hand, deal) => (deal === 1 ? deckWith(cards, seed, config) : null) : forTake?.decks,
       playerByHands: playedByHands,
+      namedMoveReplay,
       picks: forTake?.picks,
       config,
       soundingSpan: o.soundingSpan,
@@ -159,7 +184,6 @@ export const startNight = (o: NightOptions = {}): StartedNight => {
   // The gag of the address, or the preset's own: the shop gives itself the gag's presses from the next tick on.
   const gag = o.gag ?? preset.gag ?? null;
   if (gag && !set.shop.playGag(gag)) notes.push(`VR Poker: gag=${gag} is no gag of the shop (src/shop/gags.ts); no gag is played.`);
-  const script = cleanScript(o.script ?? []);
   // The script counts its ticks from the preset's start.
   const scripted = scriptedSource(script.map((row) => ({ ...row, tick: row.tick + startTick })), config);
   // A preset that has hands of its own is played by them (the house card by hand): the hands and the head are

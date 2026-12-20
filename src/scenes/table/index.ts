@@ -672,7 +672,7 @@ export const showsSystem: System = {
   },
 };
 
-export const system: System = {
+export const tableSystem = ({ namedMoveReplay = false } = {}): System => ({
   name: "things",
   slot: "things",
 
@@ -692,7 +692,8 @@ export const system: System = {
     delete world.things.owedTakes;
     // The night's own starting money (ctx.config.game), so the felt holds what the game counts (the lead's B9736).
     setTable(world.things, ctx.config.game);
-    if ((world.mode === "live" || world.mode === "capture") && world.preset === "night.first" &&
+    // A transcript of autoplay must start with the same full deck, without enabling the made-up player.
+    if ((world.mode === "live" || (world.mode === "capture" && !namedMoveReplay)) && world.preset === "night.first" &&
         !world.hands.autoplay && world.talk.memory.nightsPlayed === 0) {
       setArrival(world.things);
     }
@@ -976,7 +977,9 @@ export const system: System = {
   draw(world: Readonly<World>, frame: FrameInfo) {
     drawer?.(world, frame);
   },
-};
+});
+
+export const system = tableSystem();
 
 /** Set by draw.ts when the browser has built the stand-ins. Nothing of the state lives here. */
 let drawer: ((world: Readonly<World>, frame: FrameInfo) => void) | null = null;

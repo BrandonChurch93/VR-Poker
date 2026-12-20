@@ -51,6 +51,8 @@ const WORLDS: WorldSpec[] = process.env.BACKED_WORLDS ? JSON.parse(process.env.B
   { preset: "night.first", seed: 2, switches: [[0, false]], last: 5800 },
   { preset: "night.first", seed: 2, switches: [[3569, false], [7852, true], [12915, false], [15113, true]], last: 15200 },
   { preset: "night.first", seed: 1987, switches: [[68583, false], [70690, true]], last: 70700 },
+  { preset: "night.first", seed: 1, last: 23900 },
+  { preset: "night.first", seed: 8, last: 91900 },
 ];
 const WITNESS_IDS = ["F1.07", "F1.09", "F1.36", "F1.37", "F1.38", "F1.39", "F1.40", "F1.43", "F1.46"];
 const BODY_MODULES = ["src/faces/body-act.ts", "src/faces/acts.ts", "src/faces/witness.ts"];
