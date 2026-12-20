@@ -5745,11 +5745,15 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       // The grip is real before the fixed pickup lift finishes. Remember a
       // deliberate drag made then, using the eye at that event. Never steer
       // the lift itself or start a stroke from movement before contact.
-      const liftingBand = h.mode === "reach" && h.line.at(-1)?.then === "carry" &&
+      const lifting = h.mode === "reach" && h.line.at(-1)?.then === "carry" &&
         h.holds !== null && world.hands[side].holds === h.holds && h.stackPress && s.button && s.buttonHand === side &&
         !s.pressReach && !s.leanTo && !s.recline && !s.looking && !s.watchUp && !s[other(side)].holds &&
-        Math.hypot((event.x - h.stackPress[0]) * aspect, event.y - h.stackPress[1]) > 0.02 && desktopStack(held(world, h));
-      if ((event.x !== s.x || event.y !== s.y) && (h.mode === "carry" || liftingBand) && h.holds !== null) {
+        Math.hypot((event.x - h.stackPress[0]) * aspect, event.y - h.stackPress[1]) > 0.02 ? held(world, h) : null;
+      // A roll lifted from a previous lean already has an eye. Its first
+      // real drag must still count before carry, or the shoulder stays put.
+      const liftingBand = desktopStack(lifting);
+      const liftingRoll = HOVER.onArm && !BOUND.on && h.stackEye && lifting?.kind === "roll" && lifting.owner === "You";
+      if ((event.x !== s.x || event.y !== s.y) && (h.mode === "carry" || liftingBand || liftingRoll) && h.holds !== null) {
         const item = held(world, h);
         // A card picked up with shoulder support is dragged from the
         // current view. Keep that ray fixed until the next actual move.
