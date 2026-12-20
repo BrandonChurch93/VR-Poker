@@ -1,0 +1,149 @@
+Sun Dec 20 22:21:37 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   16G  9.2G  63% /
+beer-source
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/case14848[39m
+
+[90mstdout[2m | tests/beer-source/pour.test.ts[2m > [22m[2mVince: 'case', spare 'none', release false → null
+[22m[39m{
+  source: [32m'case'[39m,
+  spare: [32m'none'[39m,
+  release: [33mfalse[39m,
+  bottle: [32m'beer_bottle.0'[39m,
+  hit: [33m2100[39m,
+  response: [33m2306[39m,
+  taken: [],
+  dodge: [33mtrue[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/beer-source/pour.test.ts[2m > [22mVince: 'case', spare 'none', release false → null[33m 6474[2mms[22m[39m
+[90mstdout[2m | tests/beer-source/pour.test.ts[2m > [22m[2mVince: 'case', spare 'felt', release false → null
+[22m[39m{
+  source: [32m'case'[39m,
+  spare: [32m'felt'[39m,
+  release: [33mfalse[39m,
+  bottle: [32m'beer_bottle.1'[39m,
+  hit: [33m2100[39m,
+  response: [33m2306[39m,
+  taken: [],
+  dodge: [33mtrue[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/beer-source/pour.test.ts[2m > [22mVince: 'case', spare 'felt', release false → null[33m 5146[2mms[22m[39m
+[90mstdout[2m | tests/beer-source/pour.test.ts[2m > [22m[2mVince: 'case', spare 'right', release false → null
+[22m[39m{
+  source: [32m'case'[39m,
+  spare: [32m'right'[39m,
+  release: [33mfalse[39m,
+  bottle: [32m'beer_bottle.1'[39m,
+  hit: [33m2250[39m,
+  response: [33m2456[39m,
+  taken: [],
+  dodge: [33mtrue[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/beer-source/pour.test.ts[2m > [22mVince: 'case', spare 'right', release false → null[33m 5821[2mms[22m[39m
+[90mstdout[2m | tests/beer-source/pour.test.ts[2m > [22m[2mVince: 'case', spare 'right', release true → null
+[22m[39m{
+  source: [32m'case'[39m,
+  spare: [32m'right'[39m,
+  release: [33mtrue[39m,
+  bottle: [32m'beer_bottle.1'[39m,
+  hit: [33m2250[39m,
+  response: [33m2456[39m,
+  taken: [],
+  dodge: [33mtrue[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/beer-source/pour.test.ts[2m > [22mVince: 'case', spare 'right', release true → null[33m 5503[2mms[22m[39m
+[90mstdout[2m | tests/beer-source/pour.test.ts[2m > [22m[2mVince: 'bought.1', spare 'none', release false → 'bought.1'
+[22m[39m{
+  source: [32m'bought.1'[39m,
+  spare: [32m'none'[39m,
+  release: [33mfalse[39m,
+  bottle: [32m'bought.1'[39m,
+  hit: [33m1160[39m,
+  response: [33m1374[39m,
+  taken: [ [32m'bought.1'[39m ],
+  dodge: [33mfalse[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/beer-source/pour.test.ts[2m > [22mVince: 'bought.1', spare 'none', release false → 'bought.1'[33m 3459[2mms[22m[39m
+[90mstdout[2m | tests/beer-source/pour.test.ts[2m > [22m[2mVince: 'bought.1', spare 'none', release true → null
+[22m[39m{
+  source: [32m'bought.1'[39m,
+  spare: [32m'none'[39m,
+  release: [33mtrue[39m,
+  bottle: [32m'bought.1'[39m,
+  hit: [33m1160[39m,
+  response: [33m1374[39m,
+  taken: [],
+  dodge: [33mtrue[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/beer-source/pour.test.ts[2m > [22mVince: 'bought.1', spare 'none', release true → null[33m 2738[2mms[22m[39m
+[90mstdout[2m | tests/beer-source/pour.test.ts[2m > [22m[2mVince: 'bought.2', spare 'felt', release false → 'bought.2'
+[22m[39m{
+  source: [32m'bought.2'[39m,
+  spare: [32m'felt'[39m,
+  release: [33mfalse[39m,
+  bottle: [32m'bought.2'[39m,
+  hit: [33m1754[39m,
+  response: [33m2029[39m,
+  taken: [ [32m'bought.2'[39m ],
+  dodge: [33mfalse[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/beer-source/pour.test.ts[2m > [22mVince: 'bought.2', spare 'felt', release false → 'bought.2'[33m 3861[2mms[22m[39m
+[90mstdout[2m | tests/beer-source/pour.test.ts[2m > [22m[2mVince: 'bought.2', spare 'right', release false → 'bought.2'
+[22m[39m{
+  source: [32m'bought.2'[39m,
+  spare: [32m'right'[39m,
+  release: [33mfalse[39m,
+  bottle: [32m'bought.2'[39m,
+  hit: [33m1904[39m,
+  response: [33m2110[39m,
+  taken: [ [32m'bought.2'[39m ],
+  dodge: [33mfalse[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/beer-source/pour.test.ts[2m > [22mVince: 'bought.2', spare 'right', release false → 'bought.2'[33m 5242[2mms[22m[39m
+[90mstdout[2m | tests/beer-source/pour.test.ts[2m > [22m[2mVince: 'bought.2', spare 'right', release true → null
+[22m[39m{
+  source: [32m'bought.2'[39m,
+  spare: [32m'right'[39m,
+  release: [33mtrue[39m,
+  bottle: [32m'bought.2'[39m,
+  hit: [33m1904[39m,
+  response: [33m2110[39m,
+  taken: [],
+  dodge: [33mtrue[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/beer-source/pour.test.ts[2m > [22mVince: 'bought.2', spare 'right', release true → null[33m 4455[2mms[22m[39m
+[90mstdout[2m | tests/beer-source/pour.test.ts[2m > [22m[2mVince: 'press', spare 'felt', release false → 'bought.1'
+[22m[39m{
+  source: [32m'press'[39m,
+  spare: [32m'felt'[39m,
+  release: [33mfalse[39m,
+  bottle: [32m'press'[39m,
+  hit: [33m1060[39m,
+  response: [33m1374[39m,
+  taken: [ [32m'bought.1'[39m ],
+  dodge: [33mfalse[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/beer-source/pour.test.ts[2m > [22mVince: 'press', spare 'felt', release false → 'bought.1'[33m 1590[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 22:21:40
+[2m   Duration [22m 49.24s[2m (transform 3.84s, setup 0ms, import 4.74s, tests 44.34s, environment 0ms)[22m
+
+JSON report written to /home/user/workspace/case14848-out/out/beer-source.json
+
+real	0m51.815s
+user	1m0.529s
+sys	0m1.701s
+exit=0

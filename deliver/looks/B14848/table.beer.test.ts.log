@@ -1,0 +1,35 @@
+Sun Dec 20 22:23:27 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   16G  9.2G  63% /
+table.beer.test.ts
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/case14848[39m
+
+[90mstdout[2m | tests/table.beer.test.ts[2m > [22m[2ma bought beer holds beer (B2817, 5)[2m > [22m[2mmade full: the bought beer is a thing that holds liquid, its fill the one the table names for it, over 0; the bought whiskey bottle and the bought glass as before
+[22m[39mMEASURED the bought beer: kind beer_bottle, fill 1, where table; the bought whiskey bottle: fill 1.
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.beer.test.ts[2m > [22ma bought beer holds beer (B2817, 5)[2m > [22mmade full: the bought beer is a thing that holds liquid, its fill the one the table names for it, over 0; the bought whiskey bottle and the bought glass as before[33m 464[2mms[22m[39m
+[90mstdout[2m | tests/table.beer.test.ts[2m > [22m[2ma bought beer holds beer (B2817, 5)[2m > [22m[2mit pours: held upright it loses nothing; leant 45, 80 and 120 degrees it loses beer at each lean, a spill row names it each time, its fill is the most a bottle of its shape holds at that lean, and past the level it is empty; the rows' amounts sum to what it lost
+[22m[39mMEASURED a bought beer held at (0.1, 1.0, 0.45), full 1:
+  leant 45 degrees (read 45.0): fill 1.000 to 0.870, the most at that lean 0.870; 1 spill rows, 0.130 in all
+  leant 80 degrees (read 80.0): fill 0.870 to 0.338, the most at that lean 0.338; 1 spill rows, 0.532 in all
+  leant 120 degrees (read 120.0): fill 0.338 to 0.000, the most at that lean 0.000; 1 spill rows, 0.338 in all
+
+[90mstdout[2m | tests/table.beer.test.ts[2m > [22m[2ma bought beer holds beer (B2817, 5)[2m > [22m[2mit spills: a full beer put on its side on the felt writes a tipped row and one spill row of its whole fill, and is empty; an empty one writes no spill row
+[22m[39mMEASURED a bought beer, fill 1, put on its side: 1 tipped rows, 1 spill rows (1.000) on felt; its fill after 0.
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.beer.test.ts[2m > [22ma bought beer holds beer (B2817, 5)[2m > [22mit pours: held upright it loses nothing; leant 45, 80 and 120 degrees it loses beer at each lean, a spill row names it each time, its fill is the most a bottle of its shape holds at that lean, and past the level it is empty; the rows' amounts sum to what it lost[32m 40[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.beer.test.ts[2m > [22ma bought beer holds beer (B2817, 5)[2m > [22mit spills: a full beer put on its side on the felt writes a tipped row and one spill row of its whole fill, and is empty; an empty one writes no spill row[32m 33[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.beer.test.ts[2m > [22ma bought beer holds beer (B2817, 5)[2m > [22mthe table draws no whiskey in it: the level column of the glass and the whiskey bottle is not drawn for a beer bottle, which is brown glass[32m 24[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 22:23:30
+[2m   Duration [22m 3.56s[2m (transform 2.24s, setup 0ms, import 2.81s, tests 562ms, environment 0ms)[22m
+
+JSON report written to /home/user/workspace/case14848-out/out/table.beer.test.ts.json
+
+real	0m6.117s
+user	0m6.025s
+sys	0m0.952s
+exit=0

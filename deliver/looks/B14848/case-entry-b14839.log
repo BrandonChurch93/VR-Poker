@@ -1,0 +1,35 @@
+Sun Dec 20 22:21:30 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   16G  9.2G  63% /
+case-entry-b14839
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/case14848[39m
+
+[90mstdout[2m | tests/case-entry-b14839/closure.test.ts[2m > [22m[2mtracked left: case close to seated wrap
+[22m[39m{"source":"tracked","side":"left","madeAt":88,"taken":89,"depths":[-0.06599155704515615,-0.08528275528406522,-0.07211832357260917,-0.038145834591597066,-0.023299698394945237,-0.05186009726305951,-0.02623629860314461],"thumbMm":3.2363570484691633}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/case-entry-b14839/closure.test.ts[2m > [22mtracked left: case close to seated wrap[33m 719[2mms[22m[39m
+[90mstdout[2m | tests/case-entry-b14839/closure.test.ts[2m > [22m[2mtracked right: case close to seated wrap
+[22m[39m{"source":"tracked","side":"right","madeAt":88,"taken":89,"depths":[-0.06599477696335627,-0.0852853157393852,-0.07212146663022195,-0.038148181366996076,-0.023303506559090373,-0.051864664930956206,-0.02623792226675789],"thumbMm":3.2363570484691633}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/case-entry-b14839/closure.test.ts[2m > [22mtracked right: case close to seated wrap[32m 133[2mms[22m[39m
+[90mstdout[2m | tests/case-entry-b14839/closure.test.ts[2m > [22m[2mcontroller left: case close to seated wrap
+[22m[39m{"source":"controller","side":"left","madeAt":88,"taken":89,"depths":[-0.06599155704515615,-0.08528275528406522,-0.07211832357260917,-0.038145834591597066,-0.023299698394945237,-0.05186009726305951,-0.02623629860314461],"thumbMm":3.2363570484691633}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/case-entry-b14839/closure.test.ts[2m > [22mcontroller left: case close to seated wrap[32m 119[2mms[22m[39m
+[90mstdout[2m | tests/case-entry-b14839/closure.test.ts[2m > [22m[2mcontroller right: case close to seated wrap
+[22m[39m{"source":"controller","side":"right","madeAt":88,"taken":89,"depths":[-0.06599477696335627,-0.0852853157393852,-0.07212146663022195,-0.038148181366996076,-0.023303506559090373,-0.051864664930956206,-0.02623792226675789],"thumbMm":3.2363570484691633}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/case-entry-b14839/closure.test.ts[2m > [22mcontroller right: case close to seated wrap[32m 54[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 22:21:33
+[2m   Duration [22m 4.56s[2m (transform 2.74s, setup 0ms, import 3.37s, tests 1.03s, environment 0ms)[22m
+
+JSON report written to /home/user/workspace/case14848-out/out/case-entry-b14839.json
+
+real	0m7.012s
+user	0m7.427s
+sys	0m1.005s
+exit=0
