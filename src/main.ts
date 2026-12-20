@@ -219,7 +219,8 @@ const makeStage = (): Api => {
           }
           return;
         }
-        if (e.repeat || focused() || !livePage || api.headset.state().on) return;
+        // Draw digits change the selection before api.press can reject input during context loss.
+        if (e.repeat || focused() || !livePage || api.headset.state().on || api.contextHold.state().lost) return;
         const press = shortcuts.press(world, e.key);
         if (press) api.press(press);
       });
