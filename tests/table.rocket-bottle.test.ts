@@ -6,7 +6,7 @@ import { emptyWorld, stillInputs, type Ctx, type Quat, type Vec3 } from "../src/
 import { realTablePort } from "../src/hands/table-port";
 import { workingEnd } from "../src/shop/things";
 import { KINDS, TABLE, makeThing, mouthPointOf, qAxis, qMul, qTurn, system } from "../src/scenes/table";
-import { rocketBottle } from "../src/scenes/table/rocket-bottle";
+import { rocketBottle, rocketMouth } from "../src/scenes/table/rocket-bottle";
 
 const clock = clockNumbers();
 const noseUp = qAxis([0, 0, 1], Math.PI / 2);
@@ -56,6 +56,62 @@ function night(beer = false) {
   };
   return { world, things, bottle, rocket, hand, m, x, y, z, carry, lower, open, step };
 }
+
+it.each(["beer", "whiskey"])("rocketMouth: read-only aim before insertion, not during descent (%s)", kind => {
+  const { world, bottle, rocket, carry, lower, open, step } = night(kind === "beer");
+  const aim = () => rocketMouth(world, rocket.id, bottle.id);
+  expect(aim()).toBeNull();
+  carry(0.22, 0.1, [0, 0, 0, 1]); // Still sideways and well away from the lip.
+  const before = JSON.stringify(world);
+  const target = aim();
+  expect(target).toEqual(mouthPointOf(bottle));
+  target![0] += 1;
+  expect(aim()).toEqual(mouthPointOf(bottle));
+  expect(JSON.stringify(world)).toBe(before);
+  lower();
+  expect(aim()).toEqual(mouthPointOf(bottle));
+  open();
+  expect(aim()).toBeNull();
+  step(20);
+  expect(rocketBottle(world.things, rocket)).toBe(bottle);
+  expect(aim()).toBeNull();
+});
+
+it.each(["lost", "recovering", "released", "other claim", "dual grip", "gone", "spent", "taken", "not paid", "in service",
+  "occupied", "broken", "sealed", "tilt", "draining", "invalid fill", "moving", "retiring", "suspended", "end"])
+("rocketMouth: no aim on %s", reason => {
+  const { world, hand, m, rocket, bottle, things, carry, open } = night();
+  carry(0.1);
+  const aim = () => rocketMouth(world, rocket.id, bottle.id);
+  expect(aim()).toEqual(mouthPointOf(bottle));
+  switch (reason) {
+    case "lost": hand.tracked = false; break;
+    case "recovering": m.recovering = true; break;
+    case "released": hand.holds = null; break;
+    case "other claim": world.hands.left.holds = bottle.id; break;
+    case "dual grip": world.hands.left.holds = rocket.id; break;
+    case "gone": world.shop.gone = [rocket.id]; break;
+    case "spent": world.shop.usedUp = [rocket.id]; break;
+    case "taken": world.shop.taken = [rocket.id]; break;
+    case "not paid": world.shop.bought.length = 0; break;
+    case "in service": world.shop.held.push({ uid: rocket.id, item: rocket.kind, stacks: 1 }); break;
+    case "occupied": makeThing(things, rocket.kind, [...rocket.p], { data: { rocketBottle: bottle.id } }); break;
+    case "broken": bottle.data.broken = true; break;
+    case "sealed": bottle.data.sealed = true; break;
+    case "tilt": bottle.q = qAxis([0, 0, 1], 0.1); break;
+    case "draining": bottle.data.neck = 0.01; break;
+    case "invalid fill": bottle.data.fill = NaN; break;
+    case "moving": bottle.asleep = false; break;
+    case "retiring": world.shop.takeOff = { thing: bottle.id, since: world.tick }; break;
+    case "suspended": bottle.p[1] += 0.01; break;
+    case "end": world.game.over = true; break;
+  }
+  expect(aim()).toBeNull();
+  if (reason === "other claim") {
+    open();
+    expect(rocket.data.rocketBottle).toBeUndefined();
+  }
+});
 
 it.each(["whiskey", "beer"])("a stick lowered through the %s mouth settles without a snap and can be picked up", kind => {
   const { world, bottle, rocket, x, y, z, lower, open, step, carry } = night(kind === "beer");

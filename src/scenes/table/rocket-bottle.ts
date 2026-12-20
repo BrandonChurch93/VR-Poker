@@ -13,12 +13,16 @@ const stick = KINDS.bottle_rocket.size[1] / 2 * (0.0018 / 0.0092);
 const delivered = (r: Readonly<Thing>) => r.kind === "bottle_rocket" && r.id !== "" && r.data.bought === r.id &&
   r.data.item === r.kind && r.owner === "You" && !r.data.path && !r.data.broken && placed(r);
 
-function fits(b: Thing, r: Readonly<Thing>): boolean {
+function openBottle(b: Thing): boolean {
   if ((b.kind !== "whiskey_bottle" && b.kind !== "beer_bottle") || !isOpen(b) || tipped(b) ||
       b.where !== "table" || b.heldBy !== null || !b.asleep || b.data.path || b.data.fill !== 0 ||
       (b.data.neck ?? 0) !== 0 || b.data.on !== "felt" || qTurn(b.q, [0, 1, 0])[1] < 1 - SIM.eps) return false;
   const ground = groundAt(b.p[0], b.p[2]);
-  if (ground.name !== "felt" || Math.abs(b.p[1] - ground.y - KINDS[b.kind].size[1] / 2) > SIM.eps) return false;
+  return ground.name === "felt" && Math.abs(b.p[1] - ground.y - KINDS[b.kind].size[1] / 2) <= SIM.eps;
+}
+
+function fits(b: Thing, r: Readonly<Thing>): boolean {
+  if (!openBottle(b)) return false;
   const [x, lip, z] = mouthPointOf(b);
   const tail = qTurn(r.q, [-half, 0, 0]);
   const dx = r.p[0] - x, dz = r.p[2] - z;
@@ -42,16 +46,40 @@ export const rocketBottle = (things: Readonly<ThingsSlice>, rocket: Readonly<Thi
   return b && Math.abs(rocket.p[1] - mouthPointOf(b)[1]) <= SIM.eps ? b : null;
 };
 
+// Input sees the previous table step. Honour pending retirements and both
+// hands' claims now, even if the table has not taken the thing away yet.
+const leaving = (shop: World["shop"], id: string) =>
+  shop.gone.includes(id) || shop.usedUp?.includes(id) || shop.taken?.includes(id) || shop.takeOff?.thing === id;
+
+function liveRocket(world: Readonly<World>, id: string): Thing | null {
+  const r = world.things.list.find(t => t.id === id);
+  if (!r || !delivered(r) || r.where !== "hand" || r.heldBy === null || world.game.over) return null;
+  const { hands, shop } = world;
+  const grip = hands.more[r.heldBy];
+  if (!hands[r.heldBy].tracked || grip.recoveryStep || grip.recovering || grip.awaitingOpen ||
+      hands[r.heldBy === "right" ? "left" : "right"].holds === id || leaving(shop, id) ||
+      !shop.bought.some(row => row.uid === id && row.item === r.kind) || shop.held.some(row => row.uid === id)) return null;
+  return r;
+}
+
+const available = (world: Readonly<World>, b: Thing) =>
+  world.hands.left.holds !== b.id && world.hands.right.holds !== b.id && !leaving(world.shop, b.id) &&
+  !world.things.list.some(t => t.data.rocketBottle === b.id);
+
+/** Read-only target before insertion. The hand must still hold the rocket at aim time. */
+export function rocketMouth(world: Readonly<World>, rocketId: string, bottleId: string): Vec3 | null {
+  const r = liveRocket(world, rocketId);
+  if (!r || r.heldBy === null || world.hands[r.heldBy].holds !== rocketId || !world.hands.more[r.heldBy].thing) return null;
+  const b = world.things.list.find(t => t.id === bottleId);
+  return b && openBottle(b) && available(world, b) ? mouthPointOf(b) : null;
+}
+
 /** Called only on an intentional live release. Reject throws, upward pulls and spinning tips. */
 export function lowerRocket(world: World, id: string, side: HandSide, v: Vec3, w: Vec3): boolean {
-  const list = world.things.list;
-  const r = list.find(t => t.id === id);
-  if (!r || !delivered(r) || r.heldBy !== side || r.where !== "hand" || world.game.over ||
-      !world.shop.bought.some(row => row.uid === id && row.item === r.kind) || world.shop.held.some(row => row.uid === id) ||
-      world.shop.gone.includes(id) || world.shop.usedUp?.includes(id) ||
-      !(v[1] <= SIM.restSpeed && Math.hypot(...v) + half * Math.hypot(...w) < SIM.tipSpeed)) return false;
-  const b = list.find(t => fits(t, r));
-  if (!b || list.some(t => t.data.rocketBottle === b.id)) return false;
+  const r = liveRocket(world, id);
+  if (!r || r.heldBy !== side || !(v[1] <= SIM.restSpeed && Math.hypot(...v) + half * Math.hypot(...w) < SIM.tipSpeed)) return false;
+  const b = world.things.list.find(t => fits(t, r));
+  if (!b || !available(world, b)) return false;
   r.data.rocketBottle = b.id;
   r.data.rocketX = b.p[0];
   r.data.rocketZ = b.p[2];
