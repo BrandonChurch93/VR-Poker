@@ -54,6 +54,7 @@ const played = () => {
     for (const sd of SIDES) {
       const h = w.hands[sd];
       low("arm", ARM_M - arm(sd));
+      low(phase + ":" + sd, ARM_M - arm(sd));
       if (!h.tracked || h.holds && h.holds !== target && !(target === "new" && w.things.list.some(t => t.id === h.holds && t.kind === "cigar"))) log["wrong:" + phase] = ids;
       if (held && h.holds !== held && w.hands[sd === "left" ? "right" : "left"].holds !== held) log["lost:" + phase] = w.tick;
       const b = handPoints(sd, h.wrist, h.pinch, h.curl, moreOf(w)[sd].around ?? 0);
@@ -70,7 +71,10 @@ const played = () => {
     }
     for (const [id, p] of watch) {
       const t = w.things.list.find(t => t.id === id)!;
-      if (t.where !== "table" || dist(t.p,p) > 1e-6) low("shift:" + id, -dist(t.p,p));
+      if (t.where !== "table" || dist(t.p,p) > 1e-6) {
+        if (!log["first:" + id]) log["first:" + id] = JSON.stringify([w.tick,p,t.p]);
+        low("shift:" + id, -dist(t.p,p));
+      }
     }
   };
   const keep = (id: string) => { held = id; };
@@ -202,7 +206,10 @@ for (const side of SIDES) it(side + ": take and lay, cut, return to chips", () =
     n.mark("release:" + t.kind, t.id); n.keep(""); n.up();
     for (let i = 0; i < 90; i++) {
       n.step(1);
-      if (!n.watch.has(t.id) && t.where === "table" && !w.hands.left.holds && !w.hands.right.holds) n.watch.set(t.id, [...t.p]);
+      if (!n.watch.has(t.id) && t.where === "table" && !w.hands.left.holds && !w.hands.right.holds) {
+        n.watch.set(t.id, [...t.p]);
+        n.log["drop" + w.tick] = JSON.stringify([t.id,t.p,w.hands.head.p,w.hands.left.wrist.p,w.hands.right.wrist.p]);
+      }
     }
     expect(t.where).toBe("table");
     expect(n.watch.has(t.id)).toBe(true);
@@ -227,9 +234,10 @@ for (const side of SIDES) it(side + ": take and lay, cut, return to chips", () =
     n.mark("away", cutter.id); n.tap("tip", 40);
     expect(n.cigarNow()?.cut).toBe(false);
     n.mark("meet", cutter.id); n.see(cigar.p); expect(n.point(cigar.p, 40)).toBe(true); n.step(60);
-    expect(dist(n.inHand(side), cigarEndsOf(w, cigar)!.mouth)).toBeLessThanOrEqual(CIGAR.cutReachM);
+    n.log.meet = JSON.stringify([n.inHand(side), cigarEndsOf(w, cigar)!.mouth,w.hands.head.p,w.hands.left.wrist.p,w.hands.right.wrist.p]);
+    expect.soft(dist(n.inHand(side), cigarEndsOf(w, cigar)!.mouth)).toBeLessThanOrEqual(CIGAR.cutReachM);
     expect(n.cigarNow()?.cut).toBe(false);
-    n.tap("tip", 60); expect(n.cigarNow()?.cut).toBe(true);
+    n.tap("tip", 60); expect.soft(n.cigarNow()?.cut).toBe(true);
     lay(cutter, .12, .39);
     n.mark("poker", "stack.You.14");
     const stack = w.things.list.find(t => t.id === "stack.You.14")!;
