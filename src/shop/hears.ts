@@ -1507,8 +1507,8 @@ interface HeardPour {
 }
 
 /**
- * The pours of this tick: every row of world.things.happened that says a glass or a bottle lost drink ("spill",
- * src/scenes/table/glass.ts) while a hand of the player held it at a man. One pour wets each man once.
+ * One pour wets each man once. TABLE measures what clears the lip and reaches
+ * a man; a spill alone only says that liquid moved into the neck.
  */
 export const poursHeard = (world: Readonly<World>, mem: WorkMemory, c: ShowcaseConfig = config): HeardPour[] => {
   const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
@@ -1526,19 +1526,37 @@ export const poursHeard = (world: Readonly<World>, mem: WorkMemory, c: ShowcaseC
     }
     if (world.things.list.find(t => t.id === id)?.data.pourTick === world.tick) pour.last = world.tick;
   }
-  for (const row of rows) {
-    if (!row || row.what !== "spill" || !(row.speed > 0)) continue;
-    const side = SIDES.find((s) => world.hands?.[s]?.holds === row.id);
+  // Preserve spill order, then check for a jet draining without a new spill.
+  const sources = new Set<string>();
+  for (const row of rows) if (row?.what === "spill" && row.speed > 0) sources.add(row.id);
+  for (const side of SIDES) {
+    const id = world.hands?.[side]?.holds;
+    if (id && world.things.list.find(t => t.id === id)?.data.deliveryTick === world.tick) sources.add(id);
+  }
+  for (const id of sources) {
+    const side = SIDES.find((s) => world.hands?.[s]?.holds === id);
     if (side === undefined) continue;
-    const thing = world.things.list.find((t) => t.id === row.id);
+    const thing = world.things.list.find((t) => t.id === id);
     if (!thing) continue;
-    const held = world.hands?.more?.[side]?.thing?.p;
-    const man = manAt(world, isPlace(held) ? held : thing.p);
-    if (man === null) continue;
-    let pour = mem.poured.get(row.id);
+    const { deliveryTick, deliveryMan, deliveryL, pourTick } = thing.data;
+    let man: ManName | null;
+    if (deliveryTick !== undefined || deliveryMan !== undefined || deliveryL !== undefined) {
+      // A measured miss, an unprimed spill or an old endpoint cannot turn
+      // into a hit by proximity. Require the two sides of the same grip.
+      if (deliveryTick !== world.tick || pourTick !== world.tick || !isManName(deliveryMan) ||
+          typeof deliveryL !== "number" || !Number.isFinite(deliveryL) || deliveryL <= 0 ||
+          thing.where !== "hand" || thing.heldBy !== side || thing.data.broken) continue;
+      man = deliveryMan;
+    } else {
+      // Legacy spill observations have no physical endpoint at all.
+      const held = world.hands?.more?.[side]?.thing?.p;
+      man = manAt(world, isPlace(held) ? held : thing.p);
+      if (man === null) continue;
+    }
+    let pour = mem.poured.get(id);
     if (!pour) {
       pour = { last: world.tick, men: new Set(), starts: {} };
-      mem.poured.set(row.id, pour);
+      mem.poured.set(id, pour);
     }
     if (pour.men.has(man)) continue;
     pour.men.add(man);
@@ -1550,7 +1568,7 @@ export const poursHeard = (world: Readonly<World>, mem: WorkMemory, c: ShowcaseC
     const whiskey = thing.kind === "whiskey_bottle";
     const beer = SHOP_MODEL_OF_KIND[thing.kind] === "beer";
     const order = (whiskey || beer || thing.kind === "glass") && thing.where === "hand" && thing.heldBy === side && !thing.data?.broken &&
-      boughtUidOf(thing) === row.id ? row.id : null;
+      boughtUidOf(thing) === id ? id : null;
     // A glass stays a hand splash even when it has an order: its item use is a throw.
     const item = whiskey ? "whiskey_bottle" : beer && order ? "beer" : null;
     out.push({ man, order, act: item ? { use: { item, kind: "pour_on_man", man } } : { hand: { kind: "drink_splash", man, soundId: "liquid.poured" } } });
