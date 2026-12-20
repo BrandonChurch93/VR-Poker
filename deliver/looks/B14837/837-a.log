@@ -1,0 +1,33 @@
+
+ RUN  v4.1.12 /home/user/workspace/ledger75/game
+
+stdout | tests/pour-cross/cross.test.ts > tracks one flowing bottle across the table without equating proximity with a face hit
+TAKE {"grip":960,"held":"glass.You","take":{"p":[0.3762296739409222,0.8069999999999999,0.29116234888256887],"q":[0.06376732837058231,-0.06376732837058231,-0.7042256228173457,0.7042256228173456],"pinch":0,"curl":[0.05,0.08,0.1,0.1,0.1]},"actual":{"p":[0.3762297,0.807,0.2911623],"q":[0.0637673,-0.0637673,-0.7042256,0.7042256]},"bottle":[0.3991148270208193,0.922,0.12801730837578795]}
+
+ × |unit| tests/pour-cross/cross.test.ts > tracks one flowing bottle across the table without equating proximity with a face hit 1551ms
+   → expected 'glass.You' to be 'whiskey_bottle' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/pour-cross/cross.test.ts > tracks one flowing bottle across the table without equating proximity with a face hit
+AssertionError: expected 'glass.You' to be 'whiskey_bottle' // Object.is equality
+
+Expected: "whiskey_bottle"
+Received: "glass.You"
+
+ ❯ tests/pour-cross/cross.test.ts:57:31
+     55|   const grip = w.hands.more.right.grabbedAt;
+     56|   console.log("TAKE", JSON.stringify({ grip, held: w.hands.right.holds…
+     57|   expect(w.hands.right.holds).toBe(bottle);
+       |                               ^
+     58|   const local = w.hands.more.right.thingInHand!;
+     59|   const offset = rot(take.q, local.p);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  15:09:19
+   Duration  5.64s (transform 3.02s, setup 0ms, import 3.77s, tests 1.60s, environment 0ms)
+
