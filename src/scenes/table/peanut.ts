@@ -228,7 +228,11 @@ export const stepPeanuts = (world: World, tick: number, full = config.shop.peanu
     // The tick a hand closes from open: a closing on a man's own thing is told (queries.ts, sayGrabbed).
     const fan = fanAimIn(world, tick);
     const glass = glassAimOf(world, tick);
-    sayGrabbed(things, hand, (t) => fan(t) ?? glass(t), tick, t => {
+    // Keep the sheet orientation as well as its centre. Without pose,
+    // overlapping cards are measured as upright posts by sayGrabbed.
+    const aim = (t: Readonly<Thing>) => fan(t) ?? glass(t);
+    aim.pose = fan.pose;
+    sayGrabbed(things, hand, aim, tick, t => {
       // A collected fine can be standing in the world while it is still
       // riding the collector's hand. Read the same tick as the cards and glass.
       if (t.kind !== "stack" || t.data.mvKind !== "fine" || t.data.owedKind !== "fine" ||
