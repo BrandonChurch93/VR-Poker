@@ -1,0 +1,17 @@
+{
+  commit: '2e4a0c8cf539cc4177abd76f31b5770db9599a67',
+  stepped: 12882,
+  trusted: 32,
+  uid: 'bought.1',
+  release: 5032,
+  hitSteps: [ 5053, 5054 ],
+  answers: 1,
+  paid: [ 'Sal' ],
+  ended: 10482,
+  next: 11738,
+  exit: 12894,
+  lobby: { seat: false, sit: 'Sit down', visible: true, enabled: true },
+  warnings: [
+    'warning: Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently'
+  ]
+}

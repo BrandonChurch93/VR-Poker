@@ -1,0 +1,28 @@
+2e4a0c8cf539cc4177abd76f31b5770db9599a67
+Estimate 420s; cap 840s: node --import tsx ../dproof/tests/dice-visitor-b14872/visit.mjs ../dice/second
+Sun Dec 20 22:42:59 UTC 2026
+Filesystem     1024-blocks    Used Available Capacity Mounted on
+/dev/root         25793428 8672780  16842652      34% /
+ready [3689,1,{"actor":"You","what":"ante"},200,30,{"view":"grid","category":"Buy it again","selected":null,"hovered":null,"focus":null,"dollars":200},null,null,[],null]
+opened [3847,1,{"actor":"You","what":"ante"},200,30,{"view":"grid","category":"Buy it again","selected":null,"hovered":null,"focus":null,"dollars":200},null,null,[],null]
+01-dice [4005,1,{"actor":"You","what":"ante"},200,30,{"view":"detail","category":"Buy it again","selected":"dice","hovered":null,"focus":null,"dollars":200},null,null,[],null]
+ordered [4163,1,{"actor":"You","what":"ante"},190,30,{"view":"detail","category":"Buy it again","selected":"dice","hovered":null,"focus":null,"dollars":190},null,null,[],null]
+served [4721,1,{"actor":"You","what":"ante"},190,30,{"view":"detail","category":"Buy it again","selected":"dice","hovered":null,"focus":null,"dollars":190},null,null,[["bought.1",null,"table",true,null,null],["bought.1.2",null,"table",true,null,null]],null]
+02-held [4965,1,{"actor":"You","what":"ante"},190,30,{"view":"detail","category":"Buy it again","selected":"dice","hovered":null,"focus":null,"dollars":190},null,"bought.1",[["bought.1","right","hand",false,null,null],["bought.1.2","right","hand",false,null,null]],null]
+aim [5009,1,{"actor":"You","what":"ante"},190,30,{"view":"detail","category":"Buy it again","selected":"dice","hovered":null,"focus":null,"dollars":190},null,"bought.1",[["bought.1","right","hand",false,null,null],["bought.1.2","right","hand",false,null,null]],null]
+released [5033,1,{"actor":"You","what":"ante"},190,30,{"view":"detail","category":"Buy it again","selected":"dice","hovered":null,"focus":null,"dollars":190},null,null,[["bought.1",null,"air",false,5032,null],["bought.1.2",null,"air",false,5032,null]],null]
+03-flight [5040,1,{"actor":"You","what":"ante"},190,30,{"view":"detail","category":"Buy it again","selected":"dice","hovered":null,"focus":null,"dollars":190},null,null,[["bought.1",null,"air",false,5032,null],["bought.1.2",null,"air",false,5032,null]],null]
+rest [5640,1,{"actor":"You","what":"ante"},190,30,{"view":"detail","category":"Buy it again","selected":"dice","hovered":null,"focus":null,"dollars":190},null,null,[["bought.1",null,"table",true,5032,5102],["bought.1.2",null,"floor",true,5032,5130]],null]
+after-ante [6515,1,{"actor":"You","what":"turn"},180,40,{"view":"detail","category":"Buy it again","selected":"dice","hovered":null,"focus":null,"dollars":180},null,null,[["bought.1",null,"table",true,5032,5102],["bought.1.2",null,"floor",true,5032,5130]],null]
+after-turn [7167,1,{"actor":"You","what":"draw"},180,40,{"view":"detail","category":"Buy it again","selected":"dice","hovered":null,"focus":null,"dollars":180},null,null,[["bought.1",null,"table",true,5032,5102],["bought.1.2",null,"floor",true,5032,5130]],null]
+04-draw [7167,1,{"actor":"You","what":"draw"},180,40,{"view":"detail","category":"Buy it again","selected":"dice","hovered":null,"focus":null,"dollars":180},null,null,[["bought.1",null,"table",true,5032,5102],["bought.1.2",null,"floor",true,5032,5130]],null]
+after-draw [8271,1,{"actor":"You","what":"turn"},180,60,{"view":"detail","category":"Buy it again","selected":"dice","hovered":null,"focus":null,"dollars":180},null,null,[["bought.1",null,"table",true,5032,5102],["bought.1.2",null,"floor",true,5032,5130]],null]
+after-turn [9049,1,{"actor":"You","what":"show"},160,100,{"view":"detail","category":"Buy it again","selected":"dice","hovered":null,"focus":null,"dollars":160},null,null,[["bought.1",null,"table",true,5032,5102],["bought.1.2",null,"floor",true,5032,5130]],null]
+after-show [10856,2,{"actor":"You","what":"ante"},160,30,{"view":"detail","category":"Buy it again","selected":"dice","hovered":null,"focus":null,"dollars":160},null,null,[["bought.1",null,"table",true,5032,5102],["bought.1.2",null,"floor",true,5032,5130]],null]
+after-ante [11643,2,{"actor":"You","what":"turn"},150,50,{"view":"detail","category":"Buy it again","selected":"dice","hovered":null,"focus":null,"dollars":150},null,null,[["bought.1",null,"table",true,5032,5102],["bought.1.2",null,"floor",true,5032,5130]],null]
+05-next [11738,2,{"actor":"You","what":"turn"},150,50,{"view":"detail","category":"Buy it again","selected":"dice","hovered":null,"focus":null,"dollars":150},null,null,[["bought.1",null,"table",true,5032,5102],["bought.1.2",null,"floor",true,5032,5130]],null]
+help [12058,2,{"actor":"You","what":"turn"},150,50,{"view":"detail","category":"Buy it again","selected":"dice","hovered":null,"focus":null,"dollars":150},null,null,[["bought.1",null,"table",true,5032,5102],["bought.1.2",null,"floor",true,5032,5130]],null]
+leaving [12170,2,{"actor":"Sal","what":"end_night"},150,50,{"view":"grid","category":"Buy it again","selected":null,"hovered":null,"focus":null,"dollars":150},null,null,[["bought.1",null,"table",true,5032,5102],["bought.1.2",null,"floor",true,5032,5130]],"left"]
+over [12894,2,null,150,50,{"view":"grid","category":"Buy it again","selected":null,"hovered":null,"focus":null,"dollars":150},null,null,[["bought.1",null,"table",true,5032,5102],["bought.1.2",null,"floor",true,5032,5130]],"left"]
+exit=0
+Sun Dec 20 22:45:52 UTC 2026
