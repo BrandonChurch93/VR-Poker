@@ -8,6 +8,8 @@ Volume 3 starts at Status 1021. [Volume 2: Status 931 to 1020](journal/PROGRESS-
 
 ## Status
 
+Status 1079, Dec 20, 2026, 4:36 PM MT. Decision needed: None. MEASURED on B14925, held build: one $30 order, Donnie's mullet and part of his mustache cut, two distinct replies. The sleeve obscures the contact. The player still has $160, five cards and the same turn, not yet a completed hand. B14931 desktop: the dropped ten came back without an automatic bet. Attached Working Looks 3223 to 3226, Table Test 44 (silent) and the earlier Preview 01 with sound. T8 public unchanged; immersive Quest UNKNOWN. Phases 0 to 2 done, 3 polish paused, 4 to 7 open, 8 pending. No score or lowest unit. Quality 0 of 36 h used, 18 reserved. ElevenLabs 25,407 of 25,000, 407 over including 4,162 on 117 not kept. No new calls.
+
 Status 1078, Dec 20, 2026, 4:26 PM MT. Decision needed: None. MEASURED B14901/17 desktop: whiskey hits the rail without anger; turn toward Vince and he answers, takes and later returns the same paid glass. New hand, $150 left. B14900 restricted, 21 newly failing controls. B14908 23 scripted hands, not hands-on. Working Looks 3219 to 3222 and earlier Preview 01 attached in this chat. Public T8 unchanged, immersive Quest UNKNOWN. 0 to 2 done, 3 polish paused, 4 to 7 open, 8 pending. No score or lowest unit. Quality 0 of 36 h, 18 reserved. ElevenLabs 25,407 of 25,000, 407 over including 4,162 for 117 not kept. No new calls.
 
 Status 1077, Dec 20, 2026, 4:16 PM MT. Decision needed: None. Working Looks 3216 to 3218 and earlier Preview 01 attached. MEASURED B14891: desktop long carry completed within 560 mm across 9,155 ticks. Opener hidden by sleeve, one pop, 4h for 10d, called $20, Sal won $100 with nines, $170 at next ante. B14900 not live. Public T8 unchanged, real Quest UNKNOWN. Phases 0 to 2 done, 3 polish paused, 4 to 7 open (Stop 2 delivered), 8 pending. No score or lowest unit. Quality 0 of 36 h, 18 reserved. ElevenLabs 25,407 of 25,000, 407 over including 4,162 for 117 not kept. No new calls.
@@ -174,6 +176,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Dec 20, 4:36 PM MT. Attached VR Poker - Working Look 3223 - Choosing the thirty dollar clippers; 3224 - Reaching beside the bottle; 3225 - The cut behind the sleeve; 3226 - Donnie reacts. B14925 full guest views 02eae7be4aacdb0094a6a1ce44caa89e3601d47b, c4c8d238171c2195293068a0f2708ec6a5484be4, ac4c8e44e5f213714f3ad6c5fe357be0ae899f2d and 43190df1a6ecbc6e260235c3ffb32cbe60a6ab49. Also attached VR Poker - Table Test 44 - Donnie and the clippers - 1280x720, 81 frames, 15 fps, 5.4 seconds, H.264 without sound, blob 95579932480c05a4b62676f6cd1fed8e86a3d1a7 SHA256 cc955ed52d89dad69dee07bc33559707e8b47b18839fc9962d06f5cc4d5661ba. VR Poker - Preview 01 - One Whole Hand - 1280x720 attached, earlier with sound, not this take.
+
 - Dec 20, 4:26 PM MT. Attached VR Poker - Working Look 3219 - Spilling whiskey by the rail; 3220 - Tipping the glass toward Vince; 3221 - Vince takes the glass; 3222 - Back to poker on hand two. Full desktop frames B14901 rail 07-tip and B14917 07-tip, 08-response, 10-next. Lead inspected copies, blob IDs 2e4ef8028630cc385c06092a13a56e31008e0b5f, e1eb0bef89e8a1276f0751d0c11ae4b027468334, 6467d2503e4c7fd3cede4ddcfb17adf6dc70465d, 4e3cd14a431519d035db48a6676fb6ce8145dff0. Attached VR Poker - Preview 01 - One Whole Hand - 1280x720 (earlier file reverified at SHA256 6a5c812fd63a9c20ffe8df7b218890ac8843c6cb028af922823f146a20087644). Not a new film.
 
 - Dec 20, 4:16 PM MT. VR Poker - Working Look 3216 - Carrying the opener across the table; 3217 - Trading the four of hearts; 3218 - Ten high at showdown. B14891 deliver/looks/B14891/{02-long,05-discard,06-show}.jpg at 22749abf813dbd4dc68b734e94b215287fdbce1b. All three full 1280x720 frames checked against their Git blob IDs and opened; first shows occlusion. Attached with VR Poker - Preview 01 - One Whole Hand - 1280x720, earlier MP4 195431966 bytes SHA256 6a5c812fd63a9c20ffe8df7b218890ac8843c6cb028af922823f146a20087644. Not a new render.
@@ -297,13 +301,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 20, 2026, 4:26 PM MT
+- Tick: Dec 20, 2026, 4:37 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 339 h 57 min (open); phase 4 339 h 57 min (open); phase 5 339 h 57 min (open); phase 6 115 h 12 min (open); phase 7 115 h 12 min (open).
-- Last status: Dec 20, 2026, 4:26 PM MT, 0 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 340 h 08 min (open); phase 4 340 h 08 min (open); phase 5 340 h 08 min (open); phase 6 115 h 23 min (open); phase 7 115 h 23 min (open).
+- Last status: Dec 20, 2026, 4:36 PM MT, 1 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -519,6 +523,8 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 [Earlier look lock: Volume 1](journal/PROGRESS-0001-0930.md#look-lock).
 
 ## Decisions made by the Builder
+
+- Dec 20, 4:36 to 4:38 PM MT. B14928 splits out pickups, throws, paid peanut attribution, Donnie's catch and hidden cash with actual desktop camera information. It deliberately keeps G's drink and pot routes and excludes spray changes; holds still apply to B14900 and B14914. Verify exact B14928 first. Review B14933 as a gesture for a newly player-owned stack only, not payment logic, and B14935 as a separate tidy rule for missed balls. Never repeat the original darts timeout. Use B14942 to check which beer Vince takes after a real pour with two bottles, B14944 for an independent immersive controller path. Require sustained play after any gag.
 
 - Dec 20, 4:25 PM MT. Do not publish B14900 or B14914. A head-facing tip and a rail spill are different actions. Aim by measured fluid delivery, not by the distance of a drink from the face. Reconcile the 21 newly red controls without changing them or counting false hits. Bring paid-peanut attribution forward separately, plus the car-keys test only. Require a real view width on desktop and a prior keeper exclusion for B14918/19. No auto-ante, no fixed aspect, no unproven XR return. Check the Donnie catch against the correct spoken line rather than any line of his.
 
@@ -830,6 +836,10 @@ His words, with the date and where they came from: this chat, or the manager quo
 
 ## Probe results
 
+- MEASURED B14925 on clean 07fddeca7. Receipt 4028e19f69fd0b20e683df933e4621cda49f94ef through tick 7102, not the earlier partial one. Bought clippers served 5924, cut mullet 6754 and mustache 6784 with skin contact between. G5.03 then G5.05 starting at world 7065. Five cards 7h 4h 2s 3h 5h, no grip, clippers down, same before-draw turn. No conclusion about visible detail under the sleeve or second hand. B14939 checks Tripo hair and restoration separately. Full-file hash used after an earlier short pipe to ffprobe.
+- MEASURED B14931 c7b76b5f0. Recount of aa4866f8c04516a9afcc2d588b4c588c30ccbe5f: 4,458 consecutive ticks 1196 to 5653, one #13 and physical player and pot matched ledger throughout. After stationary drop on felt, same ten thrown, in flight 1449, settled floor 1484, still there 1723, home 1724 out of view. No bet until fresh B on 1796 with another stack; a one-card draw and A for $20 put #13 into pot at 3335. Sal had #13 by 5271. Next ante at 5653. Local controlled browser, not T8 or a headset. B14940 STATED no depth-only opportunity found in 312 desktop samples.
+- B14929 STATED 173/173 first group; await controls and complete proof. B14930 STATED 17 grips and 2,436 ticks. B14933 STATED 18 selected and types; isolated previous gift/pot/return, not a full wager. B14935 STATED 32/32 and both shader tiers, 92/93 adjacent, see open items. B14875 still red. B14936 STATED 21 late orders of 123, no repair. B14941 analysis of possible off-axis stream, no established false miss from the 21 lost controls.
+
 - MEASURED B14901 and B14917, local 07fddeca7. Same $10 glass, 5 mL each. Rail: wetOn rail, temper stays 2, no drink event or take. Toward Vince with a 47.4 degree turn of the view: delivery 7035, H1.11 at 7155, TAKE bought.1 at 7241. Same glass returned 12364, on felt 12365. Check, one exchange, $20 call, show, new ante, $150 left, $50 pot, then lobby. Four opened frames, jet obscured in the aimed view. B14920 test-only simulated controller proof: three cases, 16 x 5 mL to Vince, one take with continuous hold, no take on regrip, reverse no hit. Not device evidence.
 - B14902 first grouped 60/61. B14914 carries only the B14898 test correction separating suppressed 61/91 from dry to 152; corrected 17/17 isolated, not a combined pass. MEASURED unchanged older controls 35/66; matched 17/38 formerly green. Lost 7 paid-glass, 9 beer, 3 episode and 2 spacing. Do not attribute the other ten to this delta. B14916 stake_keys paid-peanut receipt and B14921 Sal lip tests separate. B14922 did not establish a product repair from the B14871 no-money, early clippers and candidate #1007 controls.
 
@@ -1122,6 +1132,8 @@ none
 
 ## Open items
 
+- Dec 20, 4:38 PM MT. Carry all unresolved 4:25 items, no hold lifted. B14935 original shop.darts-live-gap.test.ts:229 at 31,343 ms vs 30,000; same file c8684c6f616cd81250309d782c1416ded18b533c also in B14860 timeout then isolated 29,686 and B14865 30,668. Exhausted including earlier history. Do not increase timeout or rerun that cause. Need B14925 through play, B14929 exact checks, night failures, hand and payment controls, real XR, remaining 22 F1 lines and tape.load. No visual pass, no deployment, no paid work and no approval inferred.
+
 - Dec 20, 4:25 PM MT. Carry all 4:16 items except superseded running states, in particular B14906 exhausted, B14902 control failures, shader and play gates, B14875 night failures, B14910 spray control failures and 23 sound stand-ins. B14918/19 need a clean join and normal guest path. B14925 aims at Donnie, not a retry of a Sal clippers timeout. B14927 needs a real scheduled counterexample. No head change, no spending, no repins or replaced tests.
 
 - Dec 20, 4:16 PM MT. B14901 rail versus aimed Vince, B14902 combined, B14904 bottle trajectory, B14906 floor recovery, B14908 full night and B14910 prior spray controls ongoing. Carry sleeve occlusion and any B14900 failures retained. Keep all 4:06 exceptions, including B14871 seed 7 and no-money, B14875 night reds, debit [2802,10] vs [2837,10], reserved five, B14591 incomplete and 23 missing sounds. No exhausted retries, prior timing or test changes, Sal to main, freeze, or publication. Lead disk below gate; only eligible isolated machines for install, tests, builds and rendering.
@@ -1283,6 +1295,8 @@ none
 7. Asked Dec 4, 2026, about 2:40 PM MT (Status 106; B349, 4), ANSWERED by Brandon on Dec 4, 2026, 3:55 PM MT, as (c): he makes the models in Tripo himself from nine stand-alone pictures and sends the files back in this chat (Notes from Brandon; B356; Status 110). What follows is the question as it stood. It holds nothing: the trial runs on free open models meanwhile. Which way may the build use his Tripo subscription? (a) He adds Tripo Studio's connector (`https://msapi.tripo3d.ai/mcp`) to Perplexity as a custom connector and signs in; STATED by Tripo: it spends the Studio credits he already pays for, on a personal account. The lead recommends this. (b) He buys API credits (STATED by Tripo: Studio credits cannot be used for the API; about $0.20 to $0.40 a model) and enters the key in the secure form the lead opens, never in chat. (c) He makes the models himself in Tripo Studio from the pictures the lead attached with Status 107 (the files of Working Look 253 in one zip: front and back of each man in the multi-view box) and sends the model files back in this chat. New Dec 4, 2026, 3:18 PM MT (Status 108): the free demos shut after three shape-only meshes of Sal (STATED by the trial builder from the demo's own message: about 24 hours until its allowance returns), and no Tripo or Hugging Face credential is saved for this account and no Tripo connector is connected (MEASURED by the lead, 3:14 PM MT). So trial meshes of Vince and Donnie wait on this choice or on that day; Sal's trial and the hand-built road for all three men carry on. New fact, Dec 4, 2026, 3:46 PM MT (Status 109; B354): the free open model the trial runs on (Tencent's Hunyuan3D-2mv) may not have its output used or shown outside a territory that leaves out the European Union, the United Kingdom and South Korea (its licence, clauses 1(l) and 5(c), read by the lead), so nothing made from it can go on the public page; a generated starting point for a shipped man therefore needs his Tripo answer or another generator whose licence allows it. Tripo's own pages, read by the lead at 3:51 PM MT (STATED by Tripo): paid users hold the rights to use, modify, distribute and commercialise what they generate (https://www.tripo3d.ai/help/privacy-policy/how-to-use-tripo-models-commercially), with full commercial use and ownership of the output when the model is set to private (https://www.tripo3d.ai/product-doc/getting-started/pricing-credits); output of the free plan is not cleared for it; output may not be used to build a product that competes with Tripo's.
 
 ## Running jobs
+
+- Dec 20, 4:38 PM MT. Lead checked both journal hosts PID 13028 command 85888 to 6:14:57 and 32156 to 4:58. Local root 96K, /run and /dev/shm full. No install, build, test or render here. B14875 P2 25/27 files as of 4:37, original limit 5:33:46; B14938 separate clean seed 2 only, estimated 15 min limit 30 or 5:35. B14929 controls, shaders, build and checks target 4:51. B14925 cap 5:10, B14939 cap 5:17. B14942 18 min cap 5:14, B14943 read-only 9 min cap 4:55, B14944 17 min cap 5:11, B14945 read-only 7 min cap 4:51. Always earlier of each job's double estimate or cap.
 
 - Dec 20, 4:25 PM MT. Lead checked PID 13028 (85888, limit 6:14:57 PM) and 32156 (4:58 PM); root, run and shm have zero free. No local builds, tests or renders. B14875 P2 command 68249, 3:43:46 to target 4:38:46, limit 5:33:46; 14/27 last report. B14908 capture 22845 began 4:24:48, estimate two min limit four, autoplay stand-in, not byHands. B14904, B14918/19 and B14923 separate checks. B14924/26 read-only. B14925 one new guest exercise, estimate 23 min hard 5:10. B14927 estimate 20 min hard 5:05. Per job limits and original lifetimes still apply.
 
@@ -1453,6 +1467,8 @@ none
 [Earlier running jobs: Volume 2](journal/PROGRESS-0931-1020.md#running-jobs). [Earlier running jobs: Volume 1](journal/PROGRESS-0001-0930.md#running-jobs).
 
 ## Running agents
+
+- Dec 20, 4:38 PM MT. Nine paths checked; lead alone joins. sal_input_referee B14929 life to 5:16. tonic_table_referee B14939 and keys_response_engineer B14944 life to 5:26. two_ball_engineer B14942 to 5:27. dealt_card_visitor B14925, night_scene_referee B14875/14938 and bar_placement_engineer B14943 to 5:40. paired_trick_visitor B14935 returned and released TABLE at 4:37:57; throw_join_referee B14933 returned, B14945 read-only; both life to 5:48. All times MT include idle. B14943/45 no file work.
 
 - Dec 20, 4:25 PM MT. Lead owns integrations. sal_input_referee B14924 regressions life to 5:16; tonic_table_referee B14923 two mixed fire routes and keys_response_engineer B14919 CORE/CAPTURE to 5:26; two_ball_engineer B14926/27 SHOP to 5:27. bar_placement_engineer B14922 idle (low disk), night_scene_referee B14875/14908, dealt_card_visitor B14925 to 5:40. paired_trick_visitor B14918 sole TABLE and throw_join_referee B14904/11 (HANDS released) to 5:48. Times MT incl idle. No more than nine workers plus lead.
 
@@ -1685,6 +1701,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 20, 4:38 PM MT. MEASURED main parent 9f9da2cf043174f85767283ab19165b59dc4c88e. lead/gameplay-096ef406 stays 802f114e207b3ee382032ad9355de4de2dd112cf. lead/join-b14928 c7b76b5f02d38d0390f1b47365a909325e90fa76 tree 6ab437634d7f057d3e702de812cf3728d9702368 for independent checks. B14925 b3795724cf73457d67f797af35013a188f4ed1b9, 9be5ddafe0be55953f6aebd656ee55b9ae04423a and 4cc67e0830b630ba703976153835b4968c0f7388. B14931 5e67b7539d766dc74459a7f730f6f4cbf33b2861. B14933 db143bb2c66b113a705e828a7da95ec4fadb00a3 proof 827c3a588b8cea533082d94d353b0dd1e0b5b865; B14935 b9a73d86b751ed7cc551034acce2f68ac1c96166 proof 044cbd6dcdb08cdb28cc1e50386370a653201845. No product push to main.
+
 - Dec 20, 4:26 PM MT. Main journal parent 506df9886e3ffceb39f203b2dfb519a6c31c7fd4 checked before publishing. B14914 c6b13e384c91a0ed1b8b4620424e2c173494a144 tree 33c2176f2316876976ba24c2056dc8b7da07e43e, test e84b66da0b7aa8d5f055f21d3616a6ae8632c456. Evidence B14901 66a3847a36ba2bea8798a71fe5c97ce4c27a6c49; B14917 85e30f5e0f6b71778b53e57d7ccbf488ed5cbb38; B14902 32758851bda32e249edece3d94db5ec949a11d59; B14908 d3cd35921d4629213c42b81327e07fd0521abcbf; B14920 cf1a84ace7b73202b1c0509248348ed436f7decd; B14916 20054881153267dcfb689d9b8befdd929fa937de; B14921 ad0dcf8e8bdb69d6e57df442143854516d504b5c. Not live.
 
 - Dec 20, 4:16 PM MT. Main parent 20a1357bcd5cb9f040c314de14daf465b0538f2b. Staged lead/join-b14900 07fddeca7cceacc0bdf84c825ecbef0f880dc967 tree 6558cc81396c505f5fa04a864d5effa230dda070 on adaafe086ec83c30106bc2bd70d88ce3fe885ba3. Candidate SHA B14894 0b4f00a1a4acafab04543b70fb21968505547b07, B14896 ddea0b095bd487620e85380acf839c981b616d31, B14895/98 09166c16aea81b5333ab314246c67464ea23f2db. Evidence B14889 1a7f589335a35e6722b5ee0209978c9f5cb9c9bd, B14891 22749abf813dbd4dc68b734e94b215287fdbce1b, B14894 a155fc3d0a7e899588ebb804e993a2dda70c9a33, B14895 f1b6015a4db52b6d570547b442ad56a02e62e88d, B14896 2bce5b4f47f96fbf89134af30579235569e01671, B14898 5b6bc86cfc83202ab47ad3e3219e9a42b8e1821c. B14903 branch 189bc136714430b77af6d3f33407a4dd0d95c42a is NOT joined.
@@ -1832,6 +1850,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 [Earlier push log: Volume 2](journal/PROGRESS-0931-1020.md#push-log). [Earlier push log: Volume 1](journal/PROGRESS-0001-0930.md#push-log).
 
 ## Session log
+
+- Dec 20, 4:38 PM MT. Status 1079 with four stills, short silent clip and whole-hand preview, tick 4:36:33.350 PM MT. Next window 4:46:34 through 5:06:33. Compaction check: approved copies 15/15, 14 keys, all 16 object IDs agree with main tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Checked main kit, active journal, jobs, agent paths, current refs and clock. B14909 lead progress and receipts at /run/vrp-B14590-2000/out/B14909-journal, keep pack15.bundle for Table Test 44. Continue B14929 verification, eligible joins and agent gameplay checks. No new decision.
 
 - Dec 20, 4:26 PM MT. Status 1078 in chat with four new pictures and earlier Preview 01. 4:26:29.454 PM MT status tick; next window from 4:36:30 to 4:56:29 PM MT. Checked copies, 15/15, 14 image keys; main reference tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. B14908 returned 65 s exit 0, list-timed seed 1987 to exit after 23 hands ($840), stand-in moves. No other conclusions from this smoke. B14918 updated fe9dfedb6d502992d91905fc4b5133c091221772 after historical keeper exclusion; B14919 285fabdc8bc97ce0ecf8de6eea69ca5cc5cd21b0. B14924 read-only complete. B14927 red f1c95e13b74257adeeaf6608b8af4f0fe3966c80 and B14923 sampling corrections pending. Next B14928 split candidate; no decision sought or inferred.
 
