@@ -33,7 +33,7 @@ import { glanceOf, GLANCE_TICKS, HANDS_ACTIONS, noteTalk, saidToOf, tableLookOf 
 import { cardsOf, handOf, holdPointOf } from "../../table/cards";
 import { hasGiver, registerHandSteps, registerRollReach } from "../../table/handsteps";
 import { kindOf } from "../../table/kinds";
-import { TABLE } from "../../table/layout";
+import { placeOf, TABLE } from "../../table/layout";
 import { moneyOf, nextPilePlace } from "../../table/money";
 import { supplyOwedReach } from "../../table/owed";
 import { serveWayOf } from "../../table/bought";
@@ -315,6 +315,10 @@ const rawLookPointOf = (target: string | null, ch: Character, s: ManState, world
       : tidy3([p[0], p[1], p[2]]);
   }
   if (isMan(target)) return tidy3(seatedHead(target, c));
+  if (target === "bare-felt") {
+    const [x, z] = placeOf("money.You").at;
+    return tidy3([x, c.seat.tableHeightM, z]);
+  }
   if (target === "your-chair") {
     const seat = frameOf("You", c).seat;
     return tidy3([seat[0], c.seat.seatHeightM, seat[2]]);
@@ -942,11 +946,13 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   // an answer begun any other way is cut by a serve as before, so one serve waits for one answer's length at
   // the most. An order of the game cuts it as it cuts any reaction; nothing of the game waits for it.
   const answerBehindTake = new WeakMap<World, number>();
+  const bareFeltSeen = new WeakMap<World, number>();
   const init = (world: World, ctx: Ctx): void => {
     forgetRest(world.men?.[me]);
     riding = null;
     answerMem.delete(world);
     answerBehindTake.delete(world);
+    bareFeltSeen.delete(world);
     laughMem.set(world, { lastLaughRow: null, pendingLaugh: false, laughsThisNight: 0, lastLaughRowAt: new Map(), seenScriptedStarts: new Set() });
     const s = world.men[me];
     const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
@@ -1715,6 +1721,12 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       : coming && comingTo !== null ? spokenLook(s, coming.lineId, T - coming.startTick, coming.endTick - coming.startTick, coming.setOffTick)
       : comingTo === null ? answeringLook(world, me, T, ownLineLead) : null);
     const current = safeActionOf(s.action);
+    // Addendum 001 §5.8. The shop runs after the men. Give his original reaction
+    // up to three seconds to finish; never queue work or hold up a dealer beat.
+    const bareAt = me === "Sal" ? (world.shop as { salBareFeltAt?: number })?.salBareFeltAt : undefined;
+    const fresh = bareAt !== undefined && bareAt > (bareFeltSeen.get(world) ?? -1) && bareAt < T && T - bareAt <= 3 * second;
+    const canGlance = (fresh || s.lookAt === "bare-felt") && bareAt !== undefined && !acting && !riding && !asked && s.lineId === null && !s.handback &&
+      !s.queue.length && !s.awaits.length && !physical && !world.shop.serve && !priceWaitsFor(world, me, ctx.config);
     if (directed && !(acting && (HANDS_ACTIONS.includes(s.action) || (current.kind === "game" && current.look)))) {
       const until = directed === "beer-cap" ? T + k : s.lineId !== null ? s.lineUntil : coming && comingTo !== null ? coming.endTick : T + k;
       // Follow a substantial move without restarting the turn on each wobble.
@@ -1757,6 +1769,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const to = (LINE.get(s.lineId) as unknown as { to?: string } | undefined)?.to;
       const target = to === "you" ? "You" : to && isMan(to) && to !== me ? to : to === "himself" ? "cards" : null;
       if (target) look(s, target, T, s.lineUntil - T, world, ctx, k);
+    } else if (s.lookAt === "bare-felt" && (!canGlance || T >= s.lookUntil)) {
+      look(s, "You", T, ticksOf(0.6, ctx), world, ctx, k);
+    } else if (fresh && canGlance && s.lookAt !== "bare-felt") {
+      bareFeltSeen.set(world, bareAt);
+      look(s, "bare-felt", T, second, world, ctx, k);
     } else if (T >= s.lookUntil && !acting) {
       // Nothing asks for his eyes: the speaker, the player when his hands are at work, his cards on his turn, the pot, another man.
       const speaker = world.talk.speaking.find((l) => l.speaker !== me && l.cutTick === null && l.endTick > T);
