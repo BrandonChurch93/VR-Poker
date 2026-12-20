@@ -8,7 +8,8 @@ import { TAKE_SLICES, type WorldTake } from "../../src/capture/worldtake";
 import { clockNumbers, config } from "../../src/core/config";
 import { replay } from "./replay";
 
-const requested=[6279,6280,6287,6288,6284,6272,6273,6210,5395,5396];
+const requested=process.argv.length>2?process.argv.slice(2).map(Number):[6279,6280,6287,6288,6284,6272,6273,6210,5395,5396];
+if(requested.some(t=>!Number.isInteger(t)||t<5300||t>6340))throw Error("Use ticks in the measured window");
 const {night}=await replay();
 const {engine}=night;
 const worlds=new Map<number,typeof engine.world>();

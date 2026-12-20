@@ -17,7 +17,7 @@ while(night.engine.world.tick<6340){
   night.engine.step(1);
   if(night.engine.world.tick>=6277) worlds.push(structuredClone(night.engine.world));
 }
-function skin(man:BuiltSal,side:string,glassMesh:BufferGeometry,stackMesh:BufferGeometry){
+function skin(man:BuiltSal,side:string,glassMesh:BufferGeometry,stackMesh:BufferGeometry,tier:string){
   const vertices:{mesh:SkinnedMesh;i:number;point:Vector3}[]=[];
   const faces:number[]=[];
   man.root.traverse(mesh=>{
@@ -40,6 +40,8 @@ function skin(man:BuiltSal,side:string,glassMesh:BufferGeometry,stackMesh:Buffer
   const geom=new BufferGeometry().setAttribute("position",new Float32BufferAttribute(new Float32Array(vertices.length*3),3));
   geom.setIndex(faces);
   let bvh:MeshBVH|undefined;
+  let old:Vector3[]|undefined,prior:Matrix4|undefined,dist=Infinity;
+  const sweep=process.argv.includes("--sweep") && side==="L";
   const wrist=man.root.getObjectByName("hand_"+side)!;
   const elbow=man.root.getObjectByName("forearm_"+side)!;
   const last=new Vector3(),joint=new Vector3(),v=new Vector3();
@@ -86,14 +88,47 @@ function skin(man:BuiltSal,side:string,glassMesh:BufferGeometry,stackMesh:Buffer
         if(d<other){other=d;id=o.id;}
       }
     }
-    if(w.tick>=6279 && (glass<0.04 || stack<0.02)){
+    if(w.tick>=6279 && (sweep || glass<0.04 || stack<0.02)){
       vertices.forEach(({point:p},i)=>geom.attributes.position.setXYZ(i,p.x,p.y,p.z));
       if(!bvh)bvh=new MeshBVH(geom);else bvh.refit();
       const matrix=(o:Thing)=>new Matrix4().compose(new Vector3(...o.p),new Quaternion(...o.q),new Vector3(1,1,1));
-      if(glass<0.04){
+      if(sweep || glass<0.04){
         const g=w.things.list.find(x=>x.id==="glass.Sal")!;
         const pose=matrix(g);
         const surface=bvh.closestPointToGeometry(glassMesh,pose)!.distance;
+        if(sweep){
+          if(old && prior){
+            assert(prior.equals(pose),"sweep requires static glass");
+            const start=old,tree=bvh;
+            let near=Math.min(dist,surface),at=dist<surface?0:1,lower=Infinity,count=0;
+            // Every barycentric point moves by at most step per tick under
+            // linear vertex interpolation. Nearest endpoint is <= half a span away.
+            function check(a:number,b:number,da:number,db:number){
+              const bound=Math.min(da,db)-step*(b-a)/2;
+              if(bound>=near-0.00015 || b-a<=1/512){
+                lower=Math.min(lower,bound);
+                return;
+              }
+              const mid=(a+b)/2;
+              vertices.forEach(({point},i)=>{
+                v.lerpVectors(start[i],point,mid);
+                geom.attributes.position.setXYZ(i,v.x,v.y,v.z);
+              });
+              tree.refit();
+              const d=tree.closestPointToGeometry(glassMesh,pose)!.distance;
+              count++;
+              if(d<near){near=d;at=mid;}
+              check(a,mid,da,d);check(mid,b,d,db);
+            }
+            if(Math.min(dist,surface)-step/2<0.01)check(0,1,dist,surface);
+            else lower=Math.min(dist,surface)-step/2;
+            console.log("sweep",tier,w.tick-1+at,"end",w.tick,"mm",mm(lower),mm(near),"probes",count);
+            vertices.forEach(({point:p},i)=>geom.attributes.position.setXYZ(i,p.x,p.y,p.z));
+            tree.refit();
+          }
+          old=vertices.map(({point})=>point.clone());prior=pose.clone();dist=surface;
+        }
+        if(glass<0.04){
         const inv=pose.invert();
         const local=vertices.map(({point})=>point.clone().applyMatrix4(inv).toArray());
         let deep=glass;
@@ -105,6 +140,7 @@ function skin(man:BuiltSal,side:string,glassMesh:BufferGeometry,stackMesh:Buffer
           deep=Math.min(deep,triangleDeepest(a,b,c,x/2,y/2));
         }
         console.log("glass",w.tick,side,"mesh gap",mm(surface),"solid cylinder",mm(deep));
+        }
       }
       if(stack<0.02){
         const hits:string[]=[];
@@ -125,7 +161,7 @@ for(const tier of ["rough","film"] as const){
   const glass=props.scene.getObjectByName("tablethingwhiskey-glass") as Mesh;
   const stack=props.scene.getObjectByName("tablethingbanded-stack") as Mesh;
   console.log("measuring",tier);
-  const both=["L","R"].map(side=>skin(man,side,glass.geometry,stack.geometry));
+  const both=["L","R"].map(side=>skin(man,side,glass.geometry,stack.geometry,tier));
   const rows=worlds.flatMap(w=>{
     man.drawAt(w,w.tick);
     man.root.updateMatrixWorld(true);
