@@ -3277,6 +3277,39 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         }
       }
     }
+    // A short press on the printed house card can still cross his deal.
+    // READ_ACROSS_M measures the unbounded wrist. A pending felt tap
+    // projects it onto the arm each tick, sweeping the palm back toward
+    // the row as it descends. Finish that sideways travel and turn above
+    // the cards, then descend to the same projected wrist in the same time.
+    if (!over && !up && !back && !len(s.lean) && !s.leanTo && !s.recline &&
+        shape.kind === "house_card" && shape.where === "table" && s.feltTap?.side === side &&
+        s.feltTap.id === shape.id && h.holds === null && s[other(side)].holds === null) {
+      const row: ThingShape[] = [];
+      for (const card of port.playerCards(world)) {
+        if (!card.inFan || !card.onFelt || !card.atRest || card.heldBy !== null) continue;
+        const o = port.shape(world, card.id);
+        // The table pushes a flat with the smaller half side, not its diagonal.
+        if (o?.flatHalf) row.push({ ...o, radius: Math.min(...o.flatHalf) });
+      }
+      const first = h.line[0]!;
+      const end = { ...pose, p: tidy3(onArm(side, pose.p)) };
+      if (row.length && flatOn(row, h, end, first.lift ?? 0, 0).hit) {
+        const top = Math.max(...row.map(o => o.p[1] + o.halfHeight));
+        const rise = top + PUSH.belowM + PUSH.overM - add(end.p, rot(end.q, PUSH.grip))[1];
+        const high = { ...end, p: tidy3(add(end.p, [0, rise, 0])) };
+        const fall = Math.ceil(EASE_BOTH_TOP * rise / wristStep(hz));
+        const cross = first.ticks - fall;
+        // Both legs fit inside the arm by convexity. Leave the existing
+        // approach alone if either leg lacks room or would hit a neighbour.
+        if (fall > 0 && cross > 0 && h.p[1] >= high.p[1] &&
+            dist(high.p, shoulderNow(side, c)) <= ARM_FULL_M &&
+            EASE_BOTH_TOP * dist(h.p, high.p) <= cross * wristStep(hz) &&
+            !flatOn([...row, ...standsOn(world, shape.id)], h, high, 0, 0).hit) {
+          h.line.splice(0, 1, { to: high, ticks: cross }, { to: end, ticks: fall });
+        }
+      }
+    }
     // The close stays at the original pinch. Unpitch in the existing
     // lift, interpolating the point in the grip rather than the wrist.
     const rise = h.line[h.line.length - 1];
