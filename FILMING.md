@@ -82,6 +82,19 @@ One object on the page, `window.vrPoker` (`src/capture/api.ts`). STATED unless m
 
 Room space (`src/core/CONTRACT.md`): the origin is on the floor under the centre of the table, y is up, the player sits at +z and looks toward -z; Sal is at -z, Vince at -x (the player's left), Donnie at +x.
 
+To make the men notice a look, move the player's head, not the free camera. In the game, `vrPoker.hands(rows)` takes `ScriptRow` entries with a preset-relative `tick` and a `head` pose (position `p` and quaternion `q`). A pose holds until another row changes it, so include the return to the table.
+
+When authoring a take in TypeScript, the higher-level `scriptedHands` source in `src/hands/sources/scripted.ts` can make that round trip instead. These are `ScriptStep` objects for the source's `add` method, not rows to pass to the page:
+
+```ts
+hands.add([
+  { do: "gaze", yawDegrees: 0, pitchDegrees: 30, seconds: 6 },
+  { do: "recline", seconds: 2 },
+]);
+```
+
+The first step looks up toward Sal. Angles start from the sightline to the felt, with positive yaw to the right (up to 60 degrees either way) and positive pitch up (up to 30 degrees either way). The second step keeps the current bearing and sits back. Both ease home. Seconds count only the hold. Optional `backM` defaults to zero for a look and 0.45 m for a recline. For backward travel, rest both empty hands first and leave room behind the head. Check `hands.skipped` after the run. The game decides whether anyone answers; see `tests/hands.qa5-scripted-gaze.test.ts` for the seed, start tick and replies.
+
 A free camera on a line, as the check runs it:
 
 ```js

@@ -129,6 +129,8 @@ A gate line is PASS, FAIL or NOT MEASURED. NOT MEASURED counts as not passed: no
 
 The rendering tools open a local copy of the recording build in `capture`. A take stores the inputs and the game state. Replay it at the same frame, format, camera and tier to reproduce a picture.
 
+To record a reaction to eye contact or leaning back, use the seated head input. The free camera changes only the shot. [FILMING.md](FILMING.md) explains how the page's ticked head poses differ from the `gaze` and `recline` steps for scripted hands.
+
 For the whole-hand preview, record the rankings and watch opening with `--call-through --ranks`. The player flicks the lighter, eats a peanut, buys and uses the extinguisher, then pays the ante, checks, draws, calls and shows. Without those switches the poker moves use autoplay and the purchase comes after showdown. Keep the take and its record on the same clean revision as the clip.
 
 ```bash

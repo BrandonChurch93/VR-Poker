@@ -8,17 +8,24 @@ import type { Random, StreamState } from "../../core/random";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "../../core/world";
 import { bareSpotNear } from "../bare";
 import { carriedAt, gripFor, heldAs } from "../grips";
-import { add, clamp01, cross, dist, dot, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
+import { add, clamp01, cross, dist, dot, lerp, lerp3, norm, qAngle, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, authoredPressPose, pullPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape } from "../port";
 import { exposedPrint } from "../print-pile";
-import { BOUND, REACH, leanFor, rideShare, shoulderPull } from "../reach";
+import { BOUND, REACH, bodied, leanFor, rideShare, shoulderPull } from "../reach";
 import { HAND, handPoints, jointsOf, pinchPointLocal, qFacing } from "../skeleton";
 import { elbowFor, shoulderOf } from "../sleeve";
+import { MOUSE_LEAN, mouseKeys } from "./mouse";
 
 /** One line of a script. Places on the table are [x, z] in room metres. */
 export type ScriptStep =
   | { do: "wait"; seconds: number }
+  /** Like an empty-space mouse drag: degrees right/up from the line to the
+   * table. Optionally sit back too. Hold for seconds, then ease home. */
+  | { do: "gaze"; yawDegrees: number; pitchDegrees: number; seconds: number; backM?: number }
+  /** Shift+E, keeping the current bearing. Backward travel (default full)
+   * in either step requires both hands empty at rest. Seconds exclude travel. */
+  | { do: "recline"; seconds: number; backM?: number }
   /** Reach for a thing and take it. */
   | { do: "take"; hand: HandSide; thing: string }
   /** Carry what the hand holds to a place on the felt and lay it down; `face` "up" turns the palm up first. */
@@ -55,6 +62,8 @@ interface Phase {
   /** Set when the phase begins: the fingers the phase's way starts from (letGo: as the grip had them). */
   fingers?: { pinch: number; curl: FiveFingers };
   gaze?: Vec3;
+  /** A round trip. The saved phase clock alone gives both head and wrists. */
+  seated?: { turn?: Quat; back: number; travel: number };
 }
 interface HandNow extends HandPose {
   holds: string | null;
@@ -134,6 +143,40 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     switch (step.do) {
       case "wait":
         return [pause("right", step.seconds)];
+      case "gaze":
+      case "recline": {
+        const metres = step.backM ?? (step.do === "recline" ? MOUSE_LEAN.mostM : 0);
+        if (!Number.isFinite(metres) || metres < 0 || !Number.isFinite(step.seconds) || step.seconds < 0) return skip(step);
+        const back = Math.min(metres, MOUSE_LEAN.mostM);
+        if (back) {
+          // Do not drag a reach, a held thing or the watch off the table.
+          for (const side of ["left", "right"] as const)
+            if (s[side].holds || dist(s[side].p, restPose(side, c).p) > 1e-6) return skip(step);
+          // Mouse head clearance, over the whole straight path to the seat back.
+          const blocked = (p: Vec3, r: number) => dist(p, [0, headAt[1], Math.max(headAt[2], Math.min(p[2], headAt[2] + back))]) < MOUSE_LEAN.headM + r;
+          if (port.solids(world).some(b => b.kind === "ball" && blocked(b.c, b.r)) ||
+              port.all(world).some(t => blocked(t.p, Math.max(t.radius, t.halfHeight, t.halfLength ?? 0)))) return skip(step);
+        }
+        let turn: Quat | undefined;
+        let degrees = 0;
+        if (step.do === "gaze") {
+          if (!Number.isFinite(step.yawDegrees) || !Number.isFinite(step.pitchDegrees)) return skip(step);
+          const angle = (d: number, limit: number) => Math.max(-limit, Math.min(d, limit)) * Math.PI / 180;
+          const { lookYawDegrees, lookPitchDegrees } = mouseKeys.numbers;
+          const table = norm(sub([0, feltY, 0.12], headAt));
+          const yawed = rot(qAxis([0, 1, 0], angle(-step.yawDegrees, lookYawDegrees)), table);
+          const right = norm(cross(yawed, [0, 1, 0]));
+          const forward = rot(qAxis(right, angle(step.pitchDegrees, lookPitchDegrees)), yawed);
+          turn = qFacing(forward, cross(forward, right));
+          degrees = qAngle(headTurn(), turn) * 180 / Math.PI;
+        }
+        // Peak slope of easeBoth is 15/8. Bound both the turn (180 deg/s)
+        // and backward travel, without drawing from hands.motion.
+        const travel = Math.ceil(hz * Math.max(0.28, 1.875 * degrees / 180, 1.875 * back / MOUSE_LEAN.mPerSecond));
+        const hold = Math.round(step.seconds * hz);
+        if (!Number.isSafeInteger(hold + 2 * travel)) return skip(step);
+        return [{ hand: "right", ticks: 2 * travel + hold, seated: { turn, back, travel } }];
+      }
       case "take": {
         const shape = port.shape(world, step.thing);
         if (!shape) return skip(step);
@@ -840,13 +883,15 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     return share > 0 ? tidy3(add(h.p, scale(s.lean, share))) : h.p;
   };
 
-  const input = (side: HandSide): HandInput => {
+  const input = (side: HandSide, back: number): HandInput => {
     const h = s[side];
     const wrist: Pose = { p: wristNow(side), q: h.q };
+    if (back) wrist.p = add(wrist.p, [0, 0, back]);
     const out: HandInput = { tracked: true, wrist, pinch: h.pinch, curl: h.curl, joints: jointsOf(side, wrist, h.pinch, h.curl) };
     if (!options.fingersOnly) out.holds = h.holds;
     if (named && named.hand === side) out.sentTo = [named.at[0], named.at[1]];
-    return out;
+    // Move the shoulders on this tick only, never a global body flag.
+    return back ? bodied(out) : out;
   };
   const headTurn = (): Quat => qFacing(norm(sub(s.gaze, headNow())), [0, -1, 0.0001]);
 
@@ -863,8 +908,12 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         }
       }
       // the head looks along its own -z with its -y down: the same frame as a hand's wrist
-      const q = headTurn();
-      return { tick: Math.max(0, s.tick), head: { p: headNow(), q: tidyQ(q) }, hands: { left: input("left"), right: input("right") }, presses: [] };
+      const ph = s.phases[0], seated = ph?.seated;
+      const share = seated ? easeBoth(clamp01(Math.min(s.phaseTick, ph.ticks - s.phaseTick) / seated.travel)) : 0;
+      const back = seated ? seated.back * share : 0;
+      const p = back ? add(headNow(), [0, 0, back]) : headNow();
+      const q = seated?.turn ? qSlerp(headTurn(), seated.turn, share) : headTurn();
+      return { tick: Math.max(0, s.tick), head: { p, q: tidyQ(q) }, hands: { left: input("left", back), right: input("right", back) }, presses: [] };
     },
     add(more) {
       steps.push(...more);
