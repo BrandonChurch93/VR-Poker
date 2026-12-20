@@ -5,7 +5,7 @@ import { eyesFovDegrees, gameViews } from "../../src/capture/views";
 import { config } from "../../src/core/config";
 import type { Vec3 } from "../../src/core/world";
 import type { GameEvent } from "../../src/game/events";
-import { dist, sub } from "../../src/hands/math";
+import { add, dist, rot, sub } from "../../src/hands/math";
 import { mouseHands, mouseKeys, type MouseDo, type MouseEvent } from "../../src/hands/sources/mouse";
 import { tablePort } from "../../src/hands/table-port";
 import { cardsAt, cardsOf } from "../../src/scenes/table/cards";
@@ -13,12 +13,13 @@ import { moneyOf, potOf, worthOf } from "../../src/scenes/table/money";
 import { homeOf } from "../../src/scenes/table/queries";
 import { getHouseCardLayout } from "../../src/shop/card";
 import { priceInStacks } from "../../src/shop/catalog";
-import { FLAME_REACH_M } from "../../src/shop/hears";
+import { KINDS } from "../../src/scenes/table/kinds";
+import { workingEnd } from "../../src/shop/things";
 import { cardPointOfUv, cardPoseOfWorld, cardStateOfWorld } from "../../src/shop/touch";
 
 const seats = ["You", "Donnie", "Vince", "Sal"] as const;
 const limit = Math.round(config.shop.returnSeconds * config.clock.tickHz);
-it("printed orders, both hands light a held string, real returns, fold, payout and next ante", () => {
+it("printed orders, a held lighter at a resting fuse, real returns, fold, payout and next ante", () => {
   const night = startNight({ preset: "night.later", seed: 1987, mode: "live", byHands: true, autoplay: false });
   const w = night.engine.world, v = gameViews["room.v1"];
   const mouse = mouseHands(config, tablePort, { aspect: 16/9, fovDegrees: eyesFovDegrees(config,16/9), ahead: sub(v.aim,v.from) });
@@ -34,6 +35,15 @@ it("printed orders, both hands light a held string, real returns, fold, payout a
   const row = () => cardsAt(w.things,"row","You");
   const mark = (label:string, info?:unknown) => marks.push([w.tick,label,holds(),info]);
   let monitor = () => {};
+  const changes:unknown[] = [], burned:unknown[] = [], gone:unknown[] = [];
+  const seen=new Set<string>();
+  let lastBurn="";
+  function gap() {
+    const t=bought("firecrackers");
+    const [,height,length]=KINDS.firecrackers.size;
+    const fuse=add(t.p,rot(t.q,[0,.0049*length/.088-height/2,length/2]));
+    return {fuse,d:dist(workingEnd(bought("lighter"))!.at,fuse)};
+  }
   const step = (ticks:number, done = () => false) => {
     for (let i=0;i<ticks && !done();i++) {
       night.engine.step(1);
@@ -42,7 +52,16 @@ it("printed orders, both hands light a held string, real returns, fold, payout a
       for (const r of w.things.happened) if (r.what==="came_back") returns.push({id:r.id,tick:w.tick,man:r.on});
       for (const j of w.shop.jolt ?? []) {
         const a = bought("firecrackers"), b = bought("lighter");
-        jolts.push({tick:w.tick,p:[...j.p],holds:holds(),gap:dist(a.p,b.p),at:[...a.p],lit:w.shop.lighterThing});
+        jolts.push({tick:w.tick,p:[...j.p],holds:holds(),gap:gap().d,at:[...a.p],lit:w.shop.lighterThing});
+      }
+      const active=JSON.stringify(w.shop.burningStrings??[]);
+      if(active!==lastBurn) {burned.push([w.tick,JSON.parse(active)]);lastBurn=active;}
+      if(w.shop.gone.length) gone.push([w.tick,w.shop.gone.slice()]);
+      for(const t of row()) if(t.asleep && t.where==="table" && !seen.has(t.id)) {
+        const [a,b]=homeOf(w.things,t)!.at;
+        if(Math.hypot(t.p[0]-a,t.p[2]-b)>.001) {
+          seen.add(t.id);changes.push([w.tick,t.id,t.p.slice(),[a,b],holds(),byId("house_card").p.slice()]);
+        }
       }
       monitor();
     }
@@ -102,7 +121,7 @@ it("printed orders, both hands light a held string, real returns, fold, payout a
     for(const t of row()) {
       expect([t.asleep,t.where,t.data.faceUp]).toEqual([true,"table",false]);
       const [a,b]=homeOf(w.things,t)!.at;
-      expect(Math.hypot(t.p[0]-a,t.p[2]-b)).toBeLessThanOrEqual(.001);
+      expect.soft(Math.hypot(t.p[0]-a,t.p[2]-b),label+" "+t.id).toBeLessThanOrEqual(.001);
     }
     mark(label,{hand:view().handNumber,pot:view().potDollars,money:view().seats.You.dollars,row:row().map(t=>t.id)});
   }
@@ -139,27 +158,20 @@ it("printed orders, both hands light a held string, real returns, fold, payout a
     for(const t of [a,b]) expect(t).toMatchObject({asleep:true,where:"table",heldBy:null});
     mark("served",[a.p.slice(),b.p.slice()]);agree("dealt");
     const saved=JSON.stringify(view().seats.You.cards),pot=view().potDollars;
-    take("firecrackers","right");tap("switch");button(false,30);
-    expect(holds()).toEqual([null,a.id]);
-    take("lighter","left");tap("tip",20,40);
+    // Distinct felt path: the section7-joined lay target, never a held-string ignition.
+    take("firecrackers","right");
+    point([-.12,config.seat.tableHeightM,.36]);button(false);step(420);
+    mark("laid",a.p.slice());
+    expect(a).toMatchObject({asleep:true,where:"table",heldBy:null,data:{on:"felt"}});
+    tap("switch");take("lighter","left");
+    expect(holds()).toEqual([b.id,null]);expect(jolts).toHaveLength(0);
+    const far:Vec3=[...b.p], served:Vec3=[...a.p];
+    point(gap().fuse);step(50);mark("unlit",gap());
+    expect(w.shop.lighterLit).toBe(false);expect(jolts).toHaveLength(0);
+    point(far);step(40);tap("tip");step(50);mark("flick",gap());
     expect(w.shop.lighterThing).toBe(b.id);
     expect(w.shop.lighterLit).toBe(true);
     expect(jolts).toHaveLength(0);
-    function approach(target:()=>Vec3,ticks:number) {
-      let near=Infinity, pose:unknown;
-      for(let i=0;i<ticks&&!jolts.length;i++) {
-        point(target(),1,0);
-        const gap=dist(a.p,b.p);
-        if(gap<near) {
-          near=gap;
-          pose={tick:w.tick,string:a.p.slice(),lighter:b.p.slice(),left:w.hands.left.wrist.p.slice(),right:w.hands.right.wrist.p.slice()};
-        }
-      }
-      mark("approach",{ticks,near,pose,lit:w.shop.lighterThing});
-    }
-    approach(()=>a.p,120);
-    tap("switch");button(false,10);button(true,1);
-    expect(holds()).toEqual([b.id,a.id]);expect(jolts).toHaveLength(0);
     const pieces=w.things.list.filter(t=>t.owner==="You" && (t.data.spot==="row"||t.data.spot==="pile"));
     const records=pieces.map(t=>({id:t.id,kind:t.kind,spot:t.data.spot,p:[...t.p] as Vec3,max:0,home:-1,jolt:-1}));
     monitor=()=>{
@@ -170,11 +182,13 @@ it("printed orders, both hands light a held string, real returns, fold, payout a
         if(r.max>.05&&r.home<0&&d<=.005&&t.asleep&&t.where==="table") r.home=w.tick;
       }
     };
-    approach(()=>w.hands.left.wrist.p,240);
+    point(served);step(40);mark("middle",gap());
+    expect.soft(jolts,"middle").toHaveLength(0);
+    point(gap().fuse);step(60);mark("end",gap());
     expect(jolts).toHaveLength(1);
     const bang=jolts[0]!;
-    expect(bang.holds).toEqual([b.id,a.id]);expect(bang.lit).toBe(b.id);
-    expect(bang.gap).toBeLessThanOrEqual(FLAME_REACH_M);
+    expect(bang.holds).toEqual([b.id,null]);expect(bang.lit).toBe(b.id);
+    expect(bang.gap).toBeLessThanOrEqual(.04);
     expect(dist(bang.p,bang.at)).toBeLessThanOrEqual(.001);
     step(limit+240);monitor=()=>{};
     const jumped=records.filter(r=>r.max>.05);
@@ -190,8 +204,9 @@ it("printed orders, both hands light a held string, real returns, fold, payout a
     }
     expect(JSON.stringify(view().seats.You.cards)).toBe(saved);expect(view().potDollars).toBe(pot);
     agree("after recovery");
-    point([.24,config.seat.tableHeightM,.32]);button(false);step(120);
-    tap("switch");button(true);point([-.29,config.seat.tableHeightM,.31]);button(false);step(120);
+    expect(w.shop.burningStrings).toHaveLength(0);
+    expect(night.set.shop.engine().buying.looseItems.map(i=>i.uid)).not.toContain(a.id);
+    point([-.29,config.seat.tableHeightM,.31]);button(false);step(120);
     mark("released");expect(holds()).toEqual([null,null]);
     carry("fan.You",tablePort.shape(w,"fan.You")!.p,[0,config.seat.tableHeightM,.06]);
     step(12000,()=>history.some(e=>e.kind==="hand_ended"));
@@ -205,7 +220,7 @@ it("printed orders, both hands light a held string, real returns, fold, payout a
     expect(jolts).toHaveLength(1);
     expect(jumped.map(r=>r.kind)).toEqual(expect.arrayContaining(["card","stack","roll"]));
   } finally {
-    console.log("FUSE",JSON.stringify({tick:w.tick,holds:holds(),pending:w.game.pending,shop:shop(),heard:night.set.shop.heardByHands(),marks,jolts,returns,
+    console.log("FUSE",JSON.stringify({tick:w.tick,holds:holds(),pending:w.game.pending,shop:shop(),heard:night.set.shop.heardByHands(),marks,jolts,returns,changes,burned,gone,
       game:history.filter(e=>["money_spent","ante_paid","move","pot_ended","pot_pushed","hand_ended","deal_started","deal_done"].includes(e.kind)),inputs}));
   }
 },240000);
