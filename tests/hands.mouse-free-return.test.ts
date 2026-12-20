@@ -11,7 +11,7 @@ import { readTheList } from "../src/sound/testing/listread";
 beforeAll(async () => { await readTheList(); });
 
 // Same live opening and projection as capture/api.ts. No injected poker moves or prearranged hands.
-function draw(holder: HandSide, slots: number[], miss = false) {
+function draw(holder: HandSide, slots: number[], miss = false, recovery?: "offer" | "away") {
   const puller = holder === "right" ? "left" : "right";
   const night = startNight({ preset: "night.first", mode: "live", seed: 2, byHands: true, autoplay: false });
   const w = night.engine.world;
@@ -138,8 +138,55 @@ function draw(holder: HandSide, slots: number[], miss = false) {
   expect(new Set(next).size).toBe(5);
   for (const slot of traded) expect(old).not.toContain(next[slot]);
   expect(next).toEqual(old.map((id, i) => traded.includes(i) ? next[i] : id));
-  if (miss) expect(outside).toBe(true);
-  else {
+  if (miss) {
+    expect(outside).toBe(true);
+    if (recovery) {
+      const checkFive = () => {
+        const g = w.game.view!;
+        expect([g.seats.You.dollars, g.seats.Donnie.dollars, g.seats.Vince.dollars, g.seats.Sal.dollars, g.potDollars])
+          .toEqual([190, 190, 190, 190, 40]);
+        expect(prompt).toBe("turn");
+        expect(ids()).toEqual(next);
+        expect(trades).toEqual([traded]);
+        expect(swaps).toEqual([traded.length]);
+      };
+      const fan = () => tablePort.playerCards(w).filter(k => k.inFan && k.heldBy === holder)
+        .sort((a, b) => a.place - b.place).map(k => k.id);
+      const kept = [next[1], next[3]], loose = next[0];
+      checkFive();
+      expect(trades).toEqual([[2, 4]]);
+      expect(fan()).toEqual(kept);
+      take(card(loose));
+      expect(w.hands[puller].holds).toBe(loose);
+      aim(card(next[3])); step(55);
+      // Moving away after aiming at the fan must cancel the offer.
+      if (recovery === "away") { felt(sign * .18, .29); step(80); }
+      expect(w.hands[puller].holds).toBe(loose);
+      expect(fan()).toEqual(kept);
+      button("up"); step(100);
+      checkFive();
+      expect(w.hands[puller].holds).toBeNull();
+      expect(w.hands[holder].holds).toBe("fan.You");
+      if (recovery === "away") {
+        expect(fan()).toEqual(kept);
+        expect(tablePort.playerCards(w).find(k => k.id === loose)).toMatchObject({
+          heldBy: null, inFan: false, onFelt: true, atRest: true, pastLine: false,
+        });
+      } else {
+        // Only the recovered card joins. The two replacements are still on the felt.
+        expect(fan()).toEqual([loose, ...kept]);
+        for (const i of traded) expect(tablePort.playerCards(w).find(k => k.id === next[i]))
+          .toMatchObject({ heldBy: null, onFelt: true, atRest: true });
+        key("Tab"); step(10); felt(0, .42); step(22); button("down"); step(100); button("up"); step(100);
+        expect(w.hands[holder].holds).toBeNull();
+        checkFive();
+        take(card(next[2])); key("KeyF"); step(70);
+        checkFive();
+        expect(w.hands[holder].holds).toBe("fan.You");
+        expect(fan()).toEqual(next);
+      }
+    }
+  } else {
     key("Tab"); step(10); felt(0, .42); step(22); button("down"); step(100); button("up"); step(100);
     expect(w.hands[holder].holds).toBeNull();
     check(); wait("show");
@@ -165,3 +212,5 @@ for (const side of ["right", "left"] as const) {
   }
 }
 test("left fan: a third card outside the ring is not traded", () => draw("left", [4, 2, 0], true), 60_000);
+test("left fan: offer a missed discard back, then pick up all five", () => draw("left", [4, 2, 0], true, "offer"), 60_000);
+test("left fan: move the missed discard away before releasing", () => draw("left", [4, 2, 0], true, "away"), 60_000);

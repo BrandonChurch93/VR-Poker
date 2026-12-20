@@ -7,11 +7,12 @@
 // saw his cards".
 import type { PlayerInput } from "../game/game";
 type ManName = "Donnie" | "Vince" | "Sal";
-import type { Ctx, System, World } from "../core/world";
-import { dist, dot, norm, sub, toRoom } from "./math";
+import type { Ctx, Pose, System, Vec3, World } from "../core/world";
+import { dist, dot, norm, sub, toLocal, toRoom } from "./math";
 import { HAND_SIDES } from "../core/world";
-import { pinchPointLocal } from "./skeleton";
-import type { TablePort } from "./port";
+import { HAND, pinchPointLocal } from "./skeleton";
+import { isSightPlate } from "./port";
+import type { PlayerCard, TablePort, ThingShape } from "./port";
 import { emptyReader } from "./state";
 import { moreOf } from "./system";
 import { readShortcut } from "./shortcuts";
@@ -20,6 +21,56 @@ import { handsTuning as T } from "./tuning";
 const MAX_VALID_TICK = 1e9;
 const ticksOf = (seconds: number, ctx: Ctx) => Math.max(1, Math.round(seconds * ctx.clock.tickHz));
 const MEN: readonly ManName[] = ["Donnie", "Vince", "Sal"];
+
+// B7 only. A finite opaque plate must hide a WHOLE face, not just cross its centre.
+// Project all four face corners along eye-to-corner segments. Both plates are convex.
+function screened(world: World, port: TablePort, cards: PlayerCard[], eye: Vec3, airborne: readonly ThingShape[]): boolean {
+  const blockedBy = (s: ThingShape): boolean => {
+    if (!s.flatHalf || !isSightPlate(s.kind)) return false;
+    const house = s.kind === "house_card";
+    // Moves precedes shop: the previous tick's open-on-felt flag can still be set
+    // on release. Use the airborne plate with its drawing lift (shop/touch.ts).
+    const plate: Pose = house && s.where === "air"
+      ? { p: [s.p[0], s.p[1] + 0.0009, s.p[2]], q: s.q } : s;
+    // Inscribed chamfer within the shop plate's 6 mm round (draw3d.ts, HOUSE_CARD_CORNER_M).
+    return covers(world, port, cards, eye, plate, s.flatHalf[0], s.flatHalf[1], house ? 0.006 : 0);
+  };
+  // A plate in flight can cross the view even after a re-grip or tracking loss.
+  for (const s of airborne) if (s.where === "air" && blockedBy(s)) return true;
+  const free = HAND_SIDES.find(side => !cards.some(c => c.heldBy === side));
+  if (!free) return false; // a split hand
+  const hand = world.hands[free];
+  if (hand.holds !== null) {
+    const s = port.shape(world, hand.holds);
+    return s !== null && blockedBy(s);
+  }
+  if (!hand.tracked) return false;
+  const wrist = world.hands.more[free].shown ?? hand.wrist;
+  // This 40 mm wide strip between the two joint lines is inside all 16 measured
+  // palm sections (both built hands, rough and film, open/rest/pinch/fist).
+  const halfZ = (HAND.metacarpalZ - HAND.knuckleZ) / 2;
+  const [x, y] = HAND.palmCollider;
+  const plate = { p: toRoom(wrist, [x, y, HAND.knuckleZ + halfZ]), q: wrist.q };
+  return covers(world, port, cards, eye, plate, 0.020, halfZ, 0);
+}
+
+function covers(world: World, port: TablePort, cards: PlayerCard[], eye: Vec3, plate: Pose, halfX: number, halfZ: number, cut: number): boolean {
+  const a = toLocal(plate, eye);
+  return cards.some(c => {
+    const card = port.shape(world, c.id);
+    if (!card?.flatHalf) return false;
+    const [x, z] = card.flatHalf;
+    for (const dx of [-x, x]) for (const dz of [-z, z]) {
+      const b = toLocal(plate, toRoom(card, [dx, card.halfHeight, dz]));
+      if (!(a[1] * b[1] < 0)) return false;
+      const t = a[1] / (a[1] - b[1]);
+      const u = halfX - Math.abs(a[0] + t * (b[0] - a[0]));
+      const v = halfZ - Math.abs(a[2] + t * (b[2] - a[2]));
+      if (!(u > 0 && v > 0 && u + v > cut)) return false;
+    }
+    return true;
+  });
+}
 
 export const movesSystem = (port: TablePort): System => {
   let lastValidTick = 0;
@@ -144,13 +195,15 @@ export const movesSystem = (port: TablePort): System => {
       const complete = cards.length === 5 && held.length === 5;
       let turnedToAnyone = false;
       const seenNow: ManName[] = [];
+      let airborne: readonly ThingShape[] | undefined;
       for (const man of MEN) {
         const sees = held.length > 0 && held.every((c) => {
           const at = port.shape(world, c.id)?.p;
           return at !== undefined && dot(c.faceNormal, norm(sub(layout.menEyes[man], at))) >= T.facesMen;
         });
         if (sees) turnedToAnyone = true; // the showdown gesture is independent of B7
-        if (!complete || !sees) {
+        if (complete && sees) airborne ??= port.airbornePlates?.(world) ?? port.all(world, "aim");
+        if (!complete || !sees || (airborne && screened(world, port, held, layout.menEyes[man], airborne))) {
           r.seenBySince[man] = -1;
           r.seenByGiven[man] = false;
         } else {

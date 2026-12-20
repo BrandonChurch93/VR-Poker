@@ -116,8 +116,10 @@ interface Hand extends HandPose {
   holds: string | null;
   lowKeys?: string;
   ownRing?: string;
-  /** The loose fifth card taken from beside the four still held (B9872). */
+  /** A card taken from the row or recovered from our own side of the felt. */
   rowPickup?: string;
+  /** Loose when picked up, not a returned or replacement card already back in the row. */
+  loosePickup?: true;
   /** A press on a held card is a look, not an aim at the felt behind it (B10247). */
   inspect?: { id: string; x: number; y: number };
   /** A new press on the picture of this hand's latched cards or money, before a drag (B11515). */
@@ -174,7 +176,7 @@ interface Hand extends HandPose {
   cashMove?: number;
   /** Screen point at the start of a cash pickup, before 'carry'. Keep the saved stack key for replay. */
   stackPress?: [number, number];
-  // Project a held stack through the eye at the press, not the moving camera.
+  // Use the eye at the press or last actual drag, not the moving camera.
   stackEye?: Vec3;
 }
 interface State {
@@ -2365,6 +2367,14 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       return { ...h.stay, p: tidy3(onArm(side, [h.stay.p[0] + d[0], h.stay.p[1], h.stay.p[2] + d[2]])) };
     }
     if (h.mode === "latched" || h.mode === "press") return h.stay ?? h;
+    if (h.mode === "carry" && h.loosePickup && h.holds && h.holds === h.rowPickup && !h.sendTo && TURNS[h.turn] === "down") {
+      const item = held(world, h);
+      const peer = item && desktopCard(item) && recoveredPeer(world, side, h);
+      // Stage beside the fan, not on the felt behind it. Leave the
+      // remaining card width to the slow approach when the button lifts.
+      if (item && peer) return carryPose(side, c, item,
+        add(peer.p, [side === "left" ? -2 * item.radius : 2 * item.radius, 0, 0]));
+    }
     if (h.mode === "carry") return carry(world, side, h) ?? hover(world, side);
     if (s.recline) {
       // Rest the two open hands with the body, not out on the table.
@@ -2609,9 +2619,14 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     let shape = lies;
     const grip = gripFor(side, shape);
     let closed = closedFor(grip);
-    const member = port.playerCards(world).find((k) => k.id === shape.id)?.inFan === true;
+    const ownCard = port.playerCards(world).find(k => k.id === shape.id);
+    const member = ownCard?.inFan === true;
     const inFan = member && shape.where !== "table";
-    h.rowPickup = member && shape.where === "table" ? shape.id : undefined;
+    // A miss outside the discard ring remains in this hand, but not in the row.
+    // This enables targeting the held fan, not a pickup of any extra cards.
+    h.rowPickup = shape.where === "table" && ownCard &&
+      (member || (ownCard.onFelt && ownCard.atRest && !ownCard.pastLine)) ? shape.id : undefined;
+    h.loosePickup = h.rowPickup && !member ? true : undefined;
     if (inFan) h.inspect = { id: shape.id, x: s.x, y: s.y };
     else delete h.inspect;
     let pose = graspPose(side, c, shape);
@@ -4007,6 +4022,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // both hit it keep the felt request: raising it can cover the next ten.
     const origin = stationaryCash(h, shape);
     let ask = servedAt ?? origin ?? lets;
+    // A flat stack shifts slightly when the fingers lower it. Do not let
+    // that offset choose a different side of the line from the drag.
+    if (!origin && !servedAt && desktopStack(shape) && h.stackEye && h.cashMove !== undefined &&
+        h.turn === 0 && h.lift <= 1e-6 && h.sendTo == null) {
+      const felt = aim(feltY, h.stackEye), r = port.layout(world).lineRadius;
+      if (pastHisLine(r, lets[0], lets[2]) !== pastHisLine(r, felt[0], felt[2])) ask = felt;
+    }
     if (shape.kind === "stack" && shape.owner === "You" && h.stackPress && h.mode === "carry" &&
         h.turn === 0 && h.lift <= 1e-6 && h.sendTo == null && s.moved !== undefined &&
         s.tick - s.moved >= ticks(FOLLOW_S) && Math.hypot((s.x - h.stackPress[0]) * aspect, s.y - h.stackPress[1]) > 0.02) {
@@ -4597,11 +4619,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     play(h, [{ to: thrown.back, ticks: Math.max(ticks(0.2), reachTicks(h.p, thrown.back.p)), ease: "both" }, { ticks: ticks(0.05), throws: thrown.step }]);
     return true;
   };
-  // A card recovered from the row can be offered to the held fan. Use
+  // A card recovered from the felt can be offered to the held fan. Use
   // the same target during the drag and when the fingers actually open.
   const recoveredPeer = (world: Readonly<World>, side: HandSide, h: Hand) => {
     if (!h.holds || h.rowPickup !== h.holds || h.mode !== "carry" || s[other(side)].holds !== "fan.You") return null;
-    const peer = pointed(world, side);
+    // A row pickup follows the live eye: moving the fan to meet it would
+    // move the next card out from under a pointer already aimed at the fan.
+    const peer = h.loosePickup && h.stackEye ? pointedFrom(world, side, h.stackEye) : pointed(world, side);
     return peer?.kind === "card" && port.playerCards(world).some(k => k.id === peer.id && k.inFan && k.heldBy === other(side)) ? peer : null;
   };
   const openAtRest = (h: Hand, to: HandPose, intoFan?: string) => {
@@ -4839,6 +4863,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (shape && h.rowPickup === shape.id && h.mode === "carry" && len(world.hands.more[side].v) < T.putDownMetresPerSecond) {
       const peer = recoveredPeer(world, side, h);
       if (peer) {
+        if (h.loosePickup && desktopCard(shape) && s[other(side)].mode === "latched" && TURNS[h.turn] === "down")
+          return endLook(world, side, h, shape);
         const grip = gripFor(side, shape);
         const p = wristFor(h.q, carriedAt(grip), peer.p);
         openAtRest(h, { p, q: h.q, ...closedFor(grip) });
@@ -5586,10 +5612,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         if (h.stackEye && !h.stackPress && s.button && s.buttonHand === side && world.hands[side].holds === h.holds &&
             ((desktopCard(item) && s[other(side)].holds === "fan.You") || layingFan(world, h)) &&
             !s.looking && !s.pressReach && !s.leanTo && !s.recline && !s.watchUp) h.stackEye = [...headAt];
-        // A distant press moved the shoulder before contact. Without a
-        // named stroke the arm must follow the drag to place the stack.
-        // Keep the last actual sightline while the shoulder catches up.
-        if ((!takesPlace() || !len(s.lean)) && h.stackPress && desktopStack(item) && s.button &&
+        // A fresh drag belongs to the eye the player actually sees from.
+        // Neither a duplicate point nor the shoulder moving is a drag.
+        if (h.stackPress && desktopStack(item) && s.button &&
             s.buttonHand === side && world.hands[side].holds === h.holds &&
             !s.pressReach && !s.leanTo && !s.recline && !s.looking && !s.watchUp &&
             (h.stackEye || !len(s.lean) || s.reachReturn === side) && !s[other(side)].holds) h.stackEye = [...headAt];
@@ -5597,9 +5622,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // A new drag belongs to the eye the player can see from now, not
         // the one at button-down. Keep that eye while the shoulder follows.
         if (HOVER.onArm && !BOUND.on && item?.kind === "roll" && item.owner === "You" &&
-            h.stackPress && h.cashMove === undefined && s.button && s.buttonHand === side &&
+            h.stackPress && s.button && s.buttonHand === side &&
             world.hands[side].holds === item.id && !s.pressReach && !s.leanTo && !s.recline &&
-            !s.looking && !s.watchUp && !s[other(side)].holds && (!len(s.lean) || s.reachReturn === side))
+            !s.looking && !s.watchUp && !s[other(side)].holds &&
+            (h.cashMove === undefined ? !len(s.lean) || s.reachReturn === side : !!h.stackEye))
           h.stackEye = [...headAt];
         if (item?.kind === "stack" || item?.kind === "roll") h.cashMove = s.tick;
       }
@@ -6861,9 +6887,24 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
                 !(o.kind === "card" && o.owner === "You" && o.flat) &&
                 outlinesMeet(footprint, outlineOf(o.p, o.q, o), 0))) continue;
             const goal = carry(world, side, h, true);
-            if (goal && dist(goal.p, shoulderOf(side, c)) > ARM_FULL_M &&
-                dist(goal.p, add(shoulderOf(side, c), leanFor(side, goal.p))) < ARM_FULL_M - 1e-6)
-              h.stackEye = [...headAt];
+            if (!goal || dist(goal.p, shoulderOf(side, c)) <= ARM_FULL_M ||
+                dist(goal.p, add(shoulderOf(side, c), leanFor(side, goal.p))) >= ARM_FULL_M - 1e-6) continue;
+            // A grazing edge can slide to adjacent felt. Check the laid grip
+            // against every neighbour; the table still owns the named place.
+            const now = world.hands[side].wrist, turn = qMul(goal.q, qConj(now.q));
+            const centre = add(goal.p, rot(turn, sub(card.p, now.p))), q = qMul(turn, card.q);
+            const asked = outlineOf(centre, q, card), layout = port.layout(world);
+            const blocks = everything(world).filter(o => o.where === "table" && o.id !== card.id)
+              .map(o => outlineOf(o.p, o.q, o));
+            let to = centre, flat = asked;
+            for (const block of blocks) {
+              const shift = offOutline(flat, block, ASIDE.clearM);
+              if (shift) flat = outlineOf(to = add(to, shift), q, card);
+            }
+            if (outlinesMeet(asked, flat, 0) && !pastHisLine(layout.lineRadius, to[0], to[2]) &&
+                Math.hypot(to[0], to[2]) + flat.far <= (layout.feltRadius ?? layout.tableRadius) &&
+                !blocks.some(o => outlinesMeet(flat, o, 0))) continue;
+            h.stackEye = [...headAt];
           }
           if (!h.stackEye) continue;
           if (s.leanTo || s.recline || s.pressReach || h.mode === "free" ||
@@ -6882,7 +6923,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           const roll = h.tookTurn === null && !!h.stackPress;
           if (grasp) followStack = roll ? s.lean : leanFor(side, grasp.p);
           else if (h.mode === "carry" && !h.sendTo && s.button) {
-            const goal = windingUp(world, h) ? null : carry(world, side, h, true);
+            const goal = windingUp(world, h) || (h.loosePickup && recoveredPeer(world, side, h)) ? null : carry(world, side, h, true);
             followStack = goal && h.cashMove !== undefined ? wagerLean(side, goal.p) : goal ? leanFor(side, goal.p) : [0, 0, 0];
             if (roll && !goal && manPointed(world) === null) followStack = s.lean;
             // Let the hand lead the eyes. Accelerate into a sustained

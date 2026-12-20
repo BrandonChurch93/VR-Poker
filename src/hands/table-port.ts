@@ -30,6 +30,7 @@ import { hitTestHouseCardUv } from "../shop/card";
 import { timing as roomTiming } from "../scenes/room/layout";
 import { CHAIN_THING, lampPlaces } from "../scenes/room/room";
 import { add, dist, qAxis, qMul, rot, scale, sub } from "./math";
+import { isSightPlate } from "./port";
 import type { PastTheLine, PlayerCard, Solid, TableLayout, TablePort, ThingShape, Upright } from "./port";
 import { moreOf } from "./system";
 import { exposedPrint } from "./print-pile";
@@ -311,6 +312,7 @@ const FURNITURE: readonly Upright[] = Object.freeze(
   ].map((one) => Object.freeze(one)),
 );
 export const realTablePort = (): TablePort => {
+  const noPlates: readonly ThingShape[] = Object.freeze([]);
   const shapeOf = (t: Thing): ThingShape => ({ id: t.id, kind: t.kind, p: t.p, q: t.q, radius: radiusOf(t), halfHeight: isFlat(t) ? Math.min(halfOf(t), 0.004) : halfOf(t), ...(isFlat(t) ? { flatHalf: [kindOf(t.kind).size[0] / 2, kindOf(t.kind).size[2] / 2] as [number, number] } : {}), ...(t.kind === "card" ? { halfLength: CARD_HALF_LONG_M } : {}), ...nonFlatSizeOf(t), flat: isFlat(t), where: t.where, owner: t.owner });
   // One pose per glass. Its rest is not a second target while he sips.
   const seenShapeOf = (world: Readonly<World>, t: Thing): ThingShape => {
@@ -507,6 +509,17 @@ export const realTablePort = (): TablePort => {
         .map((x) => x.s), lainFor[hand]);
     },
     all: (world, intent) => grabbableBy(world, null, intent),
+    airbornePlates: (world) => {
+      // Same eligibility as all("aim") for these kinds, including reserved paths.
+      let plates: ThingShape[] | undefined;
+      const list = world.things.list;
+      for (let i = 0; i < list.length; i++) {
+        const t = list[i];
+        if (t.where !== "air" || !isSightPlate(t.kind) || unavailable(world, t)) continue;
+        if (isFree(t) || t.data.path) (plates ??= []).push(shapeOf(t));
+      }
+      return plates ?? noPlates;
+    },
     theirs: (world) => {
       const out: ThingShape[] = [];
       // A card of a man's fan stands where it is drawn in his hand (src/scenes/table/fanhold.ts, the lead's B8309):

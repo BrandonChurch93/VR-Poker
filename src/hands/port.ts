@@ -5,6 +5,9 @@
 // Until src/scenes/table is merged, src/hands/fake-table.ts stands behind it.
 import type { HandSide, Pose, Quat, Vec3, World } from "../core/world";
 
+export const isSightPlate = (kind: string): boolean =>
+  kind === "house_card" || kind === "ranking_card" || kind === "stack" || kind === "bill";
+
 /** A thing as a hand meets it. */
 export interface ThingShape {
   /** Visible while aiming but not a possible hold: committed money, deck or discards. */
@@ -116,6 +119,8 @@ export interface TablePort {
    * in the hand). Read only. A port that does not say: none.
    */
   pulls?(world: Readonly<World>): { id: string; p: Vec3; grabM: number; pinchOn: number; pullM: number; pinchOff: number; maxPullM: number; heldBy: HandSide | null }[];
+  /** Current airborne opaque plates for sight only, never retained across ticks. Falls back to all("aim"). */
+  airbornePlates?(world: Readonly<World>): readonly ThingShape[];
   /** For picking, "aim" includes reserved shapes in the ranking. Never take a reserved winner. */
   all(world: Readonly<World>, intent?: "aim"): ThingShape[];
   pastTheLine(world: Readonly<World>): PastTheLine;
