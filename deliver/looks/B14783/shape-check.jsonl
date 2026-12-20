@@ -1,0 +1,15 @@
+{"grip":"single card","kind":"card","delta":{"radius":{"bench":0.032,"port":0.03175},"halfHeight":{"bench":0.0004,"port":0.00015},"flatHalf":{"bench":null,"port":[0.03175,0.0445]}},"portCore":"single card","sameRightGrip":true}
+{"grip":"banded stack","kind":"stack","delta":{},"portCore":"banded stack","sameRightGrip":true}
+{"grip":"roll","kind":"roll","delta":{"rollHalf":{"bench":null,"port":[0.033,0.027]}},"portCore":"roll","sameRightGrip":true}
+{"grip":"whiskey glass","kind":"glass","delta":{},"portCore":"whiskey glass","sameRightGrip":true}
+{"grip":"whiskey bottle","kind":"whiskey_bottle","delta":{},"portCore":"whiskey bottle","sameRightGrip":true}
+{"grip":"beer bottle","kind":"beer_bottle","delta":{},"portCore":"beer bottle","sameRightGrip":true}
+{"grip":"bottle opener","kind":"bottle_opener","delta":{},"portCore":"bottle opener","sameRightGrip":true}
+{"grip":"lighter","kind":"lighter","delta":{},"portCore":"lighter","sameRightGrip":true}
+{"grip":"peanut","kind":"peanut","delta":{},"portCore":"peanut","sameRightGrip":true}
+{"grip":"dice","kind":"die","delta":{},"portCore":"dice","sameRightGrip":true}
+{"grip":"car keys","kind":"keys","delta":{},"portCore":"car keys","sameRightGrip":true}
+{"grip":"ranking card","kind":"ranking_card","delta":{},"portCore":"ranking card","sameRightGrip":true}
+{"grip":"house card","kind":"house_card","delta":{},"portCore":"house card","sameRightGrip":true}
+{"grip":"cigar","kind":"cigar","delta":{},"portCore":"cigar","sameRightGrip":true}
+{"grip":"cigar cutter","kind":"cigar_cutter","delta":{},"portCore":"cigar cutter","sameRightGrip":true}
