@@ -1,0 +1,42 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/stereo14950[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/headset.resume-read.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 5599[2mms[22m[39m
+     [33m[2m✓[22m[39m tracked first frame [33m 2849[2mms[22m[39m
+     [33m[2m✓[22m[39m controller first frame [33m 430[2mms[22m[39m
+     [33m[2m✓[22m[39m controller session, then joints on both hands at once [33m 364[2mms[22m[39m
+     [33m[2m✓[22m[39m joints session, then controllers on both hands at once [33m 359[2mms[22m[39m
+     [33m[2m✓[22m[39m left missing on the first frame [33m 335[2mms[22m[39m
+     [33m[2m✓[22m[39m right missing on the first frame [33m 362[2mms[22m[39m
+     [33m[2m✓[22m[39m both missing on the first frame [33m 319[2mms[22m[39m
+     [33m[2m✓[22m[39m seen on the first frame, both missing on the second, back shut on the third [33m 314[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.xr-handover.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 3130[2mms[22m[39m
+   [33m[2m✓[22m[39m controller: explicit desktop break after empty survives save and same-tick load [33m 1827[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.entry.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/capture.headset.seatagain.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 6[2mms[22m[39m
+[90mstdout[2m | tests/desktop-field-b14919/live.test.ts[2m > [22m[2mlive eyes follow both resize directions immediately, without resetting the night
+[22m[39mdesktop fields [
+  [33m86.06707652310801[39m,
+  [33m36.19100665572153[39m,
+  [33m130.73607751523815[39m,
+  [33m36.19100665572153[39m
+]
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/desktop-field-b14919/live.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 2220[2mms[22m[39m
+   [33m[2m✓[22m[39m live eyes follow both resize directions immediately, without resetting the night [33m 593[2mms[22m[39m
+   [33m[2m✓[22m[39m a live farewell drops both fields even though it keeps the last pose [33m 1594[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/desktop-field-b14919/field.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+[90mstdout[2m | tests/headset.closed-on-seat.test.ts[2m > [22m[2mclosed joints on first seating must not take the stake; opening then closing may
+[22m[39minitial [33m0[39m [1mnull[22m [1mnull[22m
+resume [33m0[39m [1mnull[22m [1mnull[22m
+mouse [33m0[39m [1mnull[22m [1mnull[22m
+intentional [33m96[39m stack.You.14 [1mnull[22m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/headset.closed-on-seat.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 3249[2mms[22m[39m
+   [33m[2m✓[22m[39m closed joints on first seating must not take the stake; opening then closing may [33m 3248[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m      Tests [22m [1m[32m44 passed[39m[22m[90m (44)[39m
+[2m   Start at [22m 23:43:47
+[2m   Duration [22m 26.45s[2m (transform 6.90s, setup 0ms, import 10.93s, tests 14.25s, environment 1ms)[22m
+

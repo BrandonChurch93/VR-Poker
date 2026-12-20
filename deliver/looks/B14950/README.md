@@ -18,7 +18,7 @@ The external approved copy passed all 15 hashes and 14 config keys. Free space e
 - `node_modules/.bin/vitest run tests/stereo-view-b14950 --maxWorkers=1` — 2 files, 15/15. Independent Three homogeneous projection and inverse rigid transform at 48 room points per eye, shifted/rolled/canted views in reverse order, identity and one-eye overlap, numeric/partial failures, frame loss, movement, zero-step and catch-up, reseat, adapters, expiry and session boundaries. The renderer/session acknowledgements in these tests are synthetic.
 - `node_modules/.bin/vitest run tests/capture.headset.entry.test.ts tests/capture.headset.seatagain.test.ts tests/headset.resume-read.test.ts tests/desktop-field-b14919 tests/hands.xr-handover.test.ts tests/headset.closed-on-seat.test.ts --maxWorkers=1` — 7 files, 44/44.
 
-Local output digests (SHA-256, no pose logs):
+The three adjacent raw logs contain the original combined stdout and stderr, including runner colour sequences. They were captured outside the clean checkout at `ac7df6fc6f93e199eefe6d004325f8bb4f3a74ae` on 2026-12-20 UTC and copied byte for byte after proof, without rerunning. SHA-256 (no pose logs):
 
 ```
 898ed995a22fbf0d3179f4c1c73c769925cf6b4e6c10a32da5ee7cbcd567e6e1  types-1.log
