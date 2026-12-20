@@ -21,7 +21,7 @@ import { moneySpots, pileSpots } from "./layout";
 import { dieSnap } from "./dieface";
 import { SHORT_UNREAD, clearRailDrop, forgetLetGo, freeBesideStanding, isLetGoThing, letGo, letGoShortAt, sendTo, standingFor } from "./letgo";
 import { hyp2, hyp3 } from "./hyp";
-import { wholeFreeNear } from "./putplace";
+import { inItsLayer, MOST_PLACES_READ, wholeFreeNear } from "./putplace";
 
 /**
  * The hand as the table sees it. STAND-IN NUMBERS, not the config's: the hands unit (src/hands) owns the
@@ -840,6 +840,47 @@ const overStackObstacle = (things: ThingsSlice, t: Thing, speed: number): boolea
   }
   return false;
 };
+/**
+ * An obstacle can leave a stack's centre just off the edge of our pile with
+ * nowhere to slide its whole outline clear. Only then try resting ON that pile.
+ * Project onto the intersected stacks in their own axes, just inside the edge
+ * so the ordinary support rule sees it. Never move the neighbours or search
+ * a second set of rings. The remaining reads are shared with wholeFreeNear.
+ */
+const supportedObstacleLay = (things: ThingsSlice, t: Thing, place: Flat, yaw: number, read: number): Flat | null => {
+  if (read >= MOST_PLACES_READ || t.owner !== "You" ||
+      isPastLineOf("You", [t.p[0], t.p[2]]) || isPastLineOf("You", place)) return null;
+  const [x, z] = place;
+  const size = kindOf("stack").size;
+  const candidates: { at: Flat; distanceSq: number }[] = [];
+  read++;
+  for (const hit of inItsLayer(things.list, t, x, z, yaw)) {
+    if (hit.owner !== "You" || hit.data.spot !== "pile" || !hit.asleep) continue;
+    const angle = yawOf(hit.q), c = Math.cos(angle), s = Math.sin(angle);
+    const dx = x - hit.p[0], dz = z - hit.p[2];
+    const lx = dx * c - dz * s, lz = dx * s + dz * c;
+    const ex = Math.sign(lx) * Math.max(0, Math.abs(lx) - size[0] / 2 + SIM.eps);
+    const ez = Math.sign(lz) * Math.max(0, Math.abs(lz) - size[2] / 2 + SIM.eps);
+    const at: Flat = [x - ex * c - ez * s, z + ex * s - ez * c];
+    candidates.push({ at, distanceSq: ex * ex + ez * ez });
+  }
+  if (!candidates.length) return null;
+  candidates.sort((a, b) => a.distanceSq - b.distanceSq);
+  const only = new Set([t.id]);
+  const keptFree = [fanRowOutline()];
+  const ready = standingFor(things.list, only, keptFree, 0,
+    (g) => g.owner !== null && g.owner !== "You" && g.data.spot === "pile");
+  const laid = laidOne(t, x, z, qLying(yaw, true), { ...t.data, tip: false }, false);
+  const opts = { keptFree, ready, short: shortOfHisLine, askedOnly: true, one: true };
+  for (const { at } of candidates) {
+    if (read >= MOST_PLACES_READ) break;
+    read++;
+    if (freeBesideStanding(things.list, only, laid, at, opts) &&
+        !inItsLayer(things.list, t, at[0], at[1], yaw).length) return at;
+  }
+  return null;
+};
+
 const letFallToFreePlace = (things: ThingsSlice, t: Thing, v: Vec3, heads?: HeadsSaid): boolean => {
   if (t.kind !== "stack") return false;
   const speed = hyp3(v[0], v[1], v[2]);
@@ -852,8 +893,10 @@ const letFallToFreePlace = (things: ThingsSlice, t: Thing, v: Vec3, heads?: Head
   // does not support a corner in the stack next to it. Check the actual destination
   // in its own layer, just as for a direct fall (B11379, beer beside the die).
   const yaw = yawOf(t.q);
-  const free = wholeFreeNear(things.list, t, place[0], place[1], yaw);
-  return sendTo(things, t, free?.at ?? place, qLying(yaw, true), heads);
+  const work = { read: 0, same: 0 };
+  const free = wholeFreeNear(things.list, t, place[0], place[1], yaw, work);
+  const to = free?.at ?? supportedObstacleLay(things, t, place, yaw, work.read) ?? place;
+  return sendTo(things, t, to, qLying(yaw, true), heads);
 };
 
 /**
