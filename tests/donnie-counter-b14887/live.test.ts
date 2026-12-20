@@ -44,12 +44,12 @@ it("a blocked fist, a real pour and one answering peanut leave the draw and payo
   const glass = "glass.You", byId = (id: string) => w.things.list.find(t => t.id === id)!;
   const events: GameEvent[] = [], lines: SpokenLine[] = [], requests: number[] = [], releases: number[] = [];
   const acts = new Set<string>(), poses = new Set<string>(), spills: number[] = [], flows: number[] = [];
-  const lands: { tick: number; at: Vec3; on: string }[] = [], looks: number[] = [];
+  const lands: { tick: number; at: Vec3; on: string }[] = [], audience = new Set<string | null>();
   const stamp = (event: string) => shop.dispatchedEvents().filter(e => e.event === event);
   const cause = "hands.drink.donnie", answer = "temper.donnie.3";
   let guard = "", still = "", id = "", air = 0, nearest = Infinity, block = -1, hit = -1;
   const report = () => JSON.stringify({ tick: w.tick, pending: w.game.pending, stage: w.game.view?.stage,
-    block, hit, spills, flows, looks: [looks[0], looks.at(-1)], requests, acts: [...acts], poses: poses.size,
+    block, hit, spills, flows, audience: [...audience], requests, acts: [...acts], poses: poses.size,
     releases, air, nearest, lands, hands: [w.hands.left.holds, w.hands.right.holds], heard: shop.heardByHands(),
     lines: lines.map(l => [l.lineId, l.startTick, l.endTick, l.setOffTick]), replies: stamp(answer) });
   const wrists = () => JSON.stringify([w.hands.left.wrist, w.hands.right.wrist, w.hands.left.holds, w.hands.right.holds]);
@@ -63,7 +63,9 @@ it("a blocked fist, a real pour and one answering peanut leave the draw and payo
     if (still && still !== wrists()) throw Error("counter moved the player " + report());
     const b = w.hands.more.right.blockedBy;
     if (block < 0 && b?.man === "Donnie" && b.hand === "fist" && b.part === "face") block = t;
-    if (w.shop.temper.Donnie === 2 && w.men.Donnie.lookAt === "You") looks.push(t);
+    const warning = lines.find(l => l.lineId === "H1.06");
+    if (warning && w.tick > warning.startTick && w.tick < warning.endTick && w.shop.temper.Donnie === 2)
+      audience.add(w.men.Donnie.lookAt);
     if (byId(glass)?.data.pourTick === t) flows.push(t);
     if (w.things.happened.some(r => r.id === glass && r.what === "spill" && r.speed > 0)) spills.push(t);
     if (hit < 0 && w.shop.temper.Donnie === 3) {
@@ -130,7 +132,8 @@ it("a blocked fist, a real pour and one answering peanut leave the draw and payo
   for (let i = 0; i < 400; i++) step();
   const warning = lines.find(l => l.lineId === "H1.06")!;
   expect(warning?.setOffTick, report()).toBe(block);
-  expect(looks.filter(t => t >= warning.endTick && t < warning.endTick + 36)).toHaveLength(36);
+  // H1.06 is to the table, not the player-directed tail of a pat (tests/own-warning).
+  expect(audience, report()).toEqual(new Set(["Sal", "You", "Vince"]));
   expect(requests).toEqual([]);
   const g = byId(glass), fill = Number(g.data.fill), at: [number, number] = [g.p[0], g.p[2]];
   play({ do: "take", hand: "right", thing: glass }, { do: "wait", seconds: .3 });
