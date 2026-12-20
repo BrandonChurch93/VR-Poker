@@ -264,6 +264,9 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
 
   const system: System = {
     ...createSoundSystem({
+      observeReach(world) {
+        if (sat && world.mode !== "capture") player?.observeReach(world);
+      },
       guard(world) {
         // No game runs without its sound and without a word about it. A capture needs no sound to run:
         // nothing plays in it, and its log is the same with or without the files.

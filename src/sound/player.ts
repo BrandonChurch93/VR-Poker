@@ -1,5 +1,5 @@
 // LIVE PLAYING with the browser's own audio (kit/12-SOUND.md, section 8). It reads the rows of the
-// event log and nothing else, and gives nothing back: no state of the game, no pixel and no tick
+// event log (Sal's reach follows his matching arm), and gives nothing back: no state of the game, no pixel and no tick
 // depends on it. The audio clock is used only to say when a file starts on the sound card.
 //
 //   every sound from its source's place, heard from the player's head (a panner each; the listener
@@ -32,6 +32,7 @@ import { placeOf } from "./places";
 import { roomEars } from "./room";
 import { MOMENT } from "../talk/data";
 import { limiterCeilingDb, TUNING } from "./tuning";
+import { liveReach } from "./under";
 
 const db = gainOfDb;
 type Bus = "voice" | "effects" | "beds" | "radio";
@@ -543,6 +544,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
   };
 
   let running = false;
+  const reach = liveReach();
   // Started here, once everything it reads is made. It never rejects.
   const limiterReady: Promise<void> = loadLimiter();
   let events: readonly SoundEvent[] | null = null;
@@ -991,6 +993,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
   };
 
   const handle = (row: SoundEvent, world: Readonly<World>) => {
+    if (reach.take(row, world)) return;
     if (row.action === "play") return play(row, world.tick);
     if (row.key === null) return;
     if (row.action === "stop") {
@@ -1146,6 +1149,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     /** The night is over or the player left: the master closes over a short fade and every sound ends with it. */
     standUp() {
       running = false;
+      reach.leave();
       ramp(master.gain, 0, TUNING.stopFadeSeconds);
       // Freeze the file position before silence clears the voices. Use the actual audio
       // clock, not time away or wall time. A stopped, completed or superseded row stays
@@ -1165,6 +1169,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
       }
       ducked = false;
     },
+    observeReach: reach.step,
     /**
      * Once for each drawn frame of a live night: plays the rows the log has gained, moves the
      * listener with the player's head and the sources that are carried, and lets go of what has ended.
@@ -1179,6 +1184,8 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
       }
       hear(world);
       for (; cursor < world.sound.events.length; cursor++) handle(world.sound.events[cursor], world);
+      const under = reach.ready(world);
+      if (under) play(under, world.tick);
       askRows(world);
       // A held line's stop at a word's end: its fall was written on the audio clock when its row was read. Once
       // that time has come the voice gives up its key; let go where the voice ended by itself or gave way.
@@ -1202,6 +1209,10 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
         void loader.demand?.(row.id, pieceIndexOf(row));
       }
       for (const [key, row] of [...waiting]) {
+        if (reach.cancelled(row, world)) {
+          waiting.delete(key);
+          continue;
+        }
         const isOnDemand = key.startsWith(ON_DEMAND_PREFIX);
         // A line that waits for the held line before it (the tail, see `play`) is not started before its tick.
         const since = notBefore.get(key);
