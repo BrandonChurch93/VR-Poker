@@ -1,0 +1,123 @@
+{
+  "scope": "B14734, local player package only. No public probe, publish or hardware test.",
+  "commit": "a951fb86ba51bd598e413539e071c51be9aacb1d",
+  "tree": "691e1e0860863055c7cf556c6d96b478d4bc8a5a",
+  "build": "npm run build:play",
+  "stamp": {
+    "changes": "",
+    "index": "874e7ca7b53437c1333d29bc04e8b4cc69289c0f571b021b3b7f8e119d14f07f",
+    "embedded": true,
+    "lobbyStill": true
+  },
+  "output": "Default out/work link to an external evidence directory, excluded from status. No source diff.",
+  "manifest": "site.sha256",
+  "manifestSha256": "c37230af57d13a63dfbe278f98845c54a4f325a058536576f9e568d09db2cd4f",
+  "loopbackGet": {
+    "matched": 128,
+    "bytes": 143795391,
+    "missing": 0,
+    "mismatches": 0
+  },
+  "command": "npm run hostcheck -- --strict --skip-build --dist out/work/play/site",
+  "rawHostcheckSha256": "78d2daf3a47338231f6775a61493c9b55bb40340bd8f4ee7952d79ca2828077f",
+  "pass": true,
+  "files": 128,
+  "totalBytes": 143795391,
+  "largest": {
+    "file": "packs/audio-12.59ccbcad.bin",
+    "bytes": 8276780
+  },
+  "firstLoad": {
+    "files": 30,
+    "bytes": 7383614,
+    "ready": true,
+    "why": "",
+    "until": "button",
+    "seconds": 0.52
+  },
+  "untilReady": {
+    "files": 101,
+    "bytes": 70445554,
+    "seconds": 9.965,
+    "ready": true
+  },
+  "checks": [
+    {
+      "name": "the site has files",
+      "pass": true,
+      "detail": "128 files, index.html among them"
+    },
+    {
+      "name": "the whole site",
+      "pass": true,
+      "detail": "143.80 MB of budgets.site.totalMb 400 MB"
+    },
+    {
+      "name": "the largest file",
+      "pass": true,
+      "detail": "packs/audio-12.59ccbcad.bin, 8.28 MB of budgets.site.largestFileMb 10 MB"
+    },
+    {
+      "name": "the two limits on one file are the same number",
+      "pass": true,
+      "detail": "budgets.site.largestFileMb 10, repo.hostedFileMaxMb 10"
+    },
+    {
+      "name": "no shipped file over the hosted limit",
+      "pass": true,
+      "detail": "none over repo.hostedFileMaxMb 10 MB"
+    },
+    {
+      "name": "the first load",
+      "pass": true,
+      "detail": "30 files, 7.38 MB of budgets.site.firstLoadMb 25 MB, asked for until the Sit down button was in the page with its still shown (0.5 s)"
+    },
+    {
+      "name": "index.html asks only for relative paths",
+      "pass": true,
+      "detail": "every src and href is relative"
+    },
+    {
+      "name": "no outside call and no missing file",
+      "pass": true,
+      "detail": "101 files asked for, all from the site itself"
+    },
+    {
+      "name": "the headset permission xr-spatial-tracking, where the build is served as its own page",
+      "pass": true,
+      "detail": "allowed; the game is the top page; navigator.xr present; secure context true"
+    },
+    {
+      "name": "embedded pack integrity",
+      "pass": true,
+      "detail": "3817 pack-only members, with the face index and both decoder probes also checked on disk"
+    },
+    {
+      "name": "the sound that ships: the manifest, two sets, the start's decode file in each",
+      "pass": true,
+      "detail": "audio/manifest.json; sets first (audio/opus/decode-test.ogg) and second (audio/mp3/decode-test.mp3); 1890 named files, all in the site"
+    },
+    {
+      "name": "the music's credit lines are in the build",
+      "pass": true,
+      "detail": "10 files of music in the build; 5 of 5 credit lines in the built JavaScript's text, each with its title, author, licence and address"
+    },
+    {
+      "name": "No private attribution phrase",
+      "pass": true,
+      "detail": "65 text files read, none holds the words"
+    },
+    {
+      "name": "the deploy settings leave the headset permission alone",
+      "pass": true,
+      "detail": "vercel.json sets no Permissions-Policy header"
+    }
+  ],
+  "parts": {
+    "pass": false,
+    "total": 1838,
+    "passed": 1815,
+    "remaining": "tape.load and 22 F1 voice rows"
+  },
+  "limits": "Not a full test-suite pass. Seed 96 cash takeback second-press air control returned house_card instead of ranking_card. Local standalone XR permission does not establish permission on an embedding host."
+}

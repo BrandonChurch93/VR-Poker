@@ -1,0 +1,131 @@
+{
+  "what": "VR Poker B14740 • local desktop visitor evidence",
+  "commit": "a951fb86ba51bd598e413539e071c51be9aacb1d",
+  "tree": "691e1e0860863055c7cf556c6d96b478d4bc8a5a",
+  "siteSha256": "c37230af57d13a63dfbe278f98845c54a4f325a058536576f9e568d09db2cd4f",
+  "seed": 1987,
+  "capture": "1280x720 browser PNGs resized to the 640x360 game buffer, stripped, JPEG 4:4:4 quality 96. No added graphics.",
+  "runs": {
+    "original": "See visitor.json for the hand, leave and returns.",
+    "repeat": {
+      "command": "node tools/visitor.mjs --address '<local-site>/?w=640&h=360' --seed 1987 --storage-refused --every 600 --out <private-output>",
+      "rawVisitorSha256": "60621d275197a371b4a10b3afcf0e3fb044610288f6c9cbd0944a00c7eda4dca",
+      "passed": true,
+      "steps": [
+        {
+          "tick": 3930,
+          "stage": "ante",
+          "did": "ante: 1 stack carried past the line (stack.You.14)",
+          "plan": "ante"
+        },
+        {
+          "tick": 4828,
+          "stage": "before_draw",
+          "did": "check: Space knocks on the felt",
+          "plan": "check"
+        },
+        {
+          "tick": 5663,
+          "stage": "draw",
+          "did": "keep all five: Space knocks with the free hand while the other holds the cards",
+          "plan": "keep all five"
+        },
+        {
+          "tick": 7237,
+          "stage": "after_draw",
+          "did": "call: 2 stacks carried past the line (stack.You.12, stack.You.13)",
+          "plan": "call"
+        },
+        {
+          "tick": 8170,
+          "stage": "showdown",
+          "did": "show: the cards turned face up with F and laid on the felt",
+          "plan": "show"
+        },
+        {
+          "tick": 9570,
+          "stage": "ante",
+          "did": "the hand is over: hand 2 has started"
+        }
+      ],
+      "result": {
+        "endedBy": "showdown",
+        "winners": [
+          "Vince"
+        ],
+        "potStacks": 12,
+        "tie": null,
+        "shown": [
+          {
+            "seat": "Donnie",
+            "handKind": "pair",
+            "name": "pair of fives"
+          },
+          {
+            "seat": "You",
+            "handKind": "high_card",
+            "name": "seven high"
+          },
+          {
+            "seat": "Vince",
+            "handKind": "pair",
+            "name": "pair of tens"
+          },
+          {
+            "seat": "Sal",
+            "handKind": "pair",
+            "name": "pair of nines"
+          }
+        ]
+      }
+    }
+  },
+  "cashBothRuns": {
+    "potStacks": 12,
+    "potDollars": 120,
+    "totalBefore": 800,
+    "totalAfter": 800,
+    "eachSeatBefore": 200,
+    "atHandTwo": {
+      "Donnie": 170,
+      "You": 170,
+      "Vince": 290,
+      "Sal": 170
+    }
+  },
+  "ticks": "01 and 02 derived from the repeated visitor's forced waiting frames: first showdown wait after tick 8170, 120 ticks per step for frames 13 to 23, then frame 24 matches end.png at 9570. 03 and 04 read from the original visitor record.",
+  "images": [
+    {
+      "file": "VR Poker - B14740 01 - Vince takes it - 640x360.jpg",
+      "tick": 8530,
+      "run": "repeat",
+      "sha256": "3d4949203e2685e3c2ca9379f0f7a2ae1ca31d3d59926fdde6b2f6a73c42ea36",
+      "source": "p00015.png",
+      "pngSha256": "cab8fbe16a027533cffa298655db3eb9b30a67510f71fc2d5c52c0e97e4f379e"
+    },
+    {
+      "file": "VR Poker - B14740 02 - Twelve stacks for Vince - 640x360.jpg",
+      "tick": 9370,
+      "run": "repeat",
+      "sha256": "567910844ac860640ddd8f0a341e1d814a88de64b915150f8d55c0fff31319ec",
+      "source": "p00022.png",
+      "pngSha256": "94707109c197d5c92e07b7caf2e3081dd1d793e21a13f41b282166c8377a80fa"
+    },
+    {
+      "file": "VR Poker - B14740 03 - Hand two at the ante - 640x360.jpg",
+      "tick": 9566,
+      "run": "original",
+      "sha256": "6acd80ece59f0467a9c89bc6cea3d55c4749b57ddd12b0b99b6a3948de08d08f",
+      "source": "end.png",
+      "pngSha256": "39d769906adaf6ac0b5a95aa8b139621eaa0efa9c45ab25e5967d3af1da7c882"
+    },
+    {
+      "file": "VR Poker - B14740 04 - Watch guide after the payout - 640x360.jpg",
+      "tick": 9748,
+      "run": "original",
+      "sha256": "212f22cf6c72ebed4b59df24c5b27458ff36d9ddf73da88363d4298f56c62be0",
+      "source": "help.png",
+      "pngSha256": "7766600e0b2199fbf208189f40199a9fc1ea80c011e10cd9155172ea1ecd0de6"
+    }
+  ]
+}
