@@ -4849,7 +4849,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   // Filter exact places against one set of neighbours before asking the
   // table for a landing. Searching rings around the unreachable pointer,
   // then searching again for each fallback, cost seven searches on one up.
-  const besideServed = (world: Readonly<World>, side: HandSide, h: Hand, shape: ThingShape, first: Vec3): Vec3 => {
+  const besideServed = (world: Readonly<World>, side: HandSide, h: Hand, shape: ThingShape, first: Vec3): Vec3 | null => {
     const by = stoodBy(world, shape, feltY);
     const clear = (x: number, z: number): boolean =>
       by.every(o => Math.hypot(x - o.p[0], z - o.p[2]) >= o.radius + shape.radius + HELD_CLEAR_M);
@@ -4879,12 +4879,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         for (const direction of [-1, 1]) {
           const a = start + direction * i * step;
           const p = tidy3([radius * Math.cos(a), feltY, radius * Math.sin(a)]);
-          if (Math.hypot(p[0] - first[0], p[2] - first[2]) > 0.2) return first;
+          if (Math.hypot(p[0] - first[0], p[2] - first[2]) > 0.2) return null;
           if (reachable(p)) return p;
         }
       }
     }
-    return first;
+    return fits ? null : first;
   };
   // A ring left across the line BEFORE the offer was never a bet. Recovering
   // it with a stationary press must not make a new bet at that same spot.
@@ -4998,7 +4998,31 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     }
     const served = HOVER.onArm && !BOUND.on ? servedHeld(world, h) : null;
     const first = served && laidOnArm(world, side, h);
-    let servedPast = served && first ? besideServed(world, side, h, served, first) : null;
+    const beside = served && first ? besideServed(world, side, h, served, first) : null;
+    // B13698. No place on the arm that the table's exact test accepts: laid
+    // at the first one the thing lies in what stands there, and the table
+    // pushes that aside. Let go from where the hand is and name the table's
+    // own free place; its let-go brings the thing there on a computed way
+    // (B1908). A release with a place on the arm is as it was, and a glass
+    // keeps its own landing.
+    if (served && served.kind !== "glass" && first && beside === null && takesPlace()) {
+      const gave = port.freePlace?.(world, served.id, [first[0], first[2]]);
+      // Only a place this grip reaches: the arm at its length and the thing
+      // as far from the wrist as it is held now. Further, as it was.
+      const now = world.hands[side].wrist;
+      const lies = gave ? carry(world, side, h, true, [gave[0], feltY, gave[1]]) : null;
+      const centre = lies && add(lies.p, rot(lies.q, rot(qConj(now.q), sub(served.p, now.p))));
+      if (gave && centre && dist(centre, shoulderNow(side, c)) <= ARM_FULL_M + dist(served.p, now.p)) {
+        h.holds = null;
+        h.mode = "free";
+        h.pinch = 0;
+        h.curl = CURLS.open;
+        h.follow = 0;
+        h.named = [gave[0], gave[1]];
+        return;
+      }
+    }
+    let servedPast = served && first ? (beside ?? first) : null;
     let freed = layPoseAtFree(world, side, h, servedPast);
     // A table with no exact test can suggest a different place. Accept it
     // only if the hand still reaches and clears what stands beside it.
