@@ -1,0 +1,63 @@
+Sun Dec 20 23:52:12 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20625616896 5502185472  79% /
+static I/O candidate: src/talk/system.ts
+static I/O candidate: src/scenes/men/laughbeats.tool.ts
+static I/O candidate: src/capture/take.ts
+static I/O candidate: src/sound/testing/listread.ts
+static I/O candidate: tools/lib/paths.mjs
+static I/O candidate: tools/lib/package-version.mjs
+static I/O candidate: tools/lib/facts.mjs
+static I/O candidate: tools/lib/reference-setup.mjs
+static I/O candidate: vite.config.ts
+Static relative import files 504 missing [
+  'src/sound/testing/listread.ts -> src/sound/src/sound/testing/listread'
+]
+pipeline imports [
+  'pipeline/blender/sal/sal.json',
+  'pipeline/heads/vince/presets.json'
+]
+0
+Git public tree matches dependency donor
+24
+## HEAD (no branch)
+Sun Dec 20 23:52:15 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20625620992 5502181376  79% /
+12://   import { readTheList } from "../src/sound/testing/listread";
+src/talk/system.ts:27:    const fs = getBuiltin?.("node:fs") as { readFileSync: (p: string, enc: string) => string } | undefined;
+src/talk/system.ts:33:    const raw = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "public/audio/manifest.json"), "utf8"));
+src/capture/take.ts:66:export const sha256Hex = async (text: string) => {
+src/scenes/men/laughbeats.tool.ts:24:import { existsSync, readFileSync, writeFileSync } from "node:fs";
+src/scenes/men/laughbeats.tool.ts:64:  const f = JSON.parse(readFileSync(p, "utf8")) as {
+src/scenes/men/laughbeats.tool.ts:83:export const readTable = (): BeatTable => JSON.parse(readFileSync(TABLE, "utf8")) as BeatTable;
+src/sound/testing/listread.ts:19:import { readFileSync } from "node:fs";
+src/sound/testing/listread.ts:96:    const bytes = readFileSync(join(root, "public", MANIFEST_URL));
+27 test paths: references to buildSystems, GLB, sha256, file reads, third_reader
+Public GLB and checksum files in donor, Git blob match:
+public/assets/men/donnie-body.film.glb OK
+public/assets/men/donnie-body.rough.glb OK
+public/assets/men/donnie-head.film.glb OK
+public/assets/men/donnie-head.rough.glb OK
+public/assets/men/sal-body.film.glb OK
+public/assets/men/sal-body.rough.glb OK
+public/assets/men/sal-head.film.glb OK
+public/assets/men/sal-head.rough.glb OK
+public/assets/men/vince-body.film.glb OK
+public/assets/men/vince-body.rough.glb OK
+public/assets/men/vince-head.film.glb OK
+public/assets/men/vince-head.rough.glb OK
+public/models/hands/left-hand.film.glb OK
+public/models/hands/left-hand.rough.glb OK
+public/models/hands/right-hand.film.glb OK
+public/models/hands/right-hand.rough.glb OK
+public/models/room/room.film.glb OK
+public/models/room/room.rough.glb OK
+public/models/table/table.film.glb OK
+public/models/table/table.rough.glb OK
+public/models/table/table_props.film.glb OK
+public/models/table/table_props.rough.glb OK
+public/models/test/test-head.film.glb OK
+public/models/test/test-head.rough.glb OK
+Join manifest verified
+## HEAD (no branch)

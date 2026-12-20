@@ -1,0 +1,94 @@
+Sun Dec 20 23:51:46 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20625551360 5502251008  79% /
+## HEAD (no branch)
+8dbc489c426a2e03a72cf280bca3b5bd2347cb0d
+8d191fa03d1fb857b7c3bc7632c735e89f9946de
+Estimate 360s cap 720s; clean detached, 27 explicit filters
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=3 tests/ball-answer-b14927/answer.test.ts tests/ball-tidy-b14935/guards.test.ts tests/ball-tidy-b14935/live.test.ts tests/case-entry-b14839/closure.test.ts tests/case-placement/opener.test.ts tests/comeback-b14923/douse.test.ts tests/dart-hearing/flight.test.ts tests/dealt-drift-b14866/approach.test.ts tests/dice-hearing/provenance.test.ts tests/dice-recheck-b14841/launch.test.ts tests/dice-stamp-b14959/launch.test.ts tests/dice-tidy-b14946/guards.test.ts tests/dice-tidy-b14946/live.test.ts tests/dice-twin/throw.test.ts tests/empty-approach/guide.test.ts tests/keys-peanut-b14916/offer.test.ts tests/opener-cross-carry-b14883/trajectory.test.ts tests/opener-release-reach/night.test.ts tests/paid-flights-b14865/flight.test.ts tests/paid-peanut-b14895/live.test.ts tests/paid-peanut-b14895/receipt.test.ts tests/rank-arm/night.test.ts tests/rank-interrupt/night.test.ts tests/shop-release-intent/drop.test.ts tests/shop-release-intent/plates.test.ts tests/use-matrix-b14857/ball.test.ts tests/use-matrix-b14857/receipts.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/throw75clean
+
+ ❯ |unit| tests/opener-release-reach/night.test.ts (0 test)
+ ❯ |unit| tests/keys-peanut-b14916/offer.test.ts (0 test)
+ ❯ |unit| tests/rank-arm/night.test.ts (0 test)
+ ❯ |unit| tests/comeback-b14923/douse.test.ts (0 test)
+ ❯ |unit| tests/rank-interrupt/night.test.ts (0 test)
+ ❯ |unit| tests/use-matrix-b14857/ball.test.ts (0 test)
+ ❯ |unit| tests/use-matrix-b14857/receipts.test.ts (0 test)
+ ❯ |unit| tests/paid-peanut-b14895/live.test.ts (0 test)
+ ❯ |unit| tests/dealt-drift-b14866/approach.test.ts (0 test)
+ ❯ |unit| tests/paid-flights-b14865/flight.test.ts (0 test)
+ ❯ |unit| tests/ball-answer-b14927/answer.test.ts (0 test)
+ ❯ |unit| tests/opener-cross-carry-b14883/trajectory.test.ts (0 test)
+ ❯ |unit| tests/dice-hearing/provenance.test.ts (0 test)
+ ❯ |unit| tests/dice-tidy-b14946/guards.test.ts (0 test)
+ ❯ |unit| tests/dice-recheck-b14841/launch.test.ts (0 test)
+ ❯ |unit| tests/ball-tidy-b14935/guards.test.ts (0 test)
+ ❯ |unit| tests/shop-release-intent/drop.test.ts (0 test)
+ ❯ |unit| tests/ball-tidy-b14935/live.test.ts (0 test)
+ ❯ |unit| tests/dice-stamp-b14959/launch.test.ts (0 test)
+ ❯ |unit| tests/dice-tidy-b14946/live.test.ts (0 test)
+ ❯ |unit| tests/dart-hearing/flight.test.ts (0 test)
+ ❯ |unit| tests/paid-peanut-b14895/receipt.test.ts (0 test)
+ ❯ |unit| tests/empty-approach/guide.test.ts (0 test)
+ ❯ |unit| tests/dice-twin/throw.test.ts (0 test)
+ ❯ |unit| tests/case-entry-b14839/closure.test.ts (0 test)
+ ❯ |unit| tests/shop-release-intent/plates.test.ts (0 test)
+ ❯ |unit| tests/case-placement/opener.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 27 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/ball-answer-b14927/answer.test.ts [ tests/ball-answer-b14927/answer.test.ts ]
+ FAIL  |unit| tests/ball-tidy-b14935/guards.test.ts [ tests/ball-tidy-b14935/guards.test.ts ]
+ FAIL  |unit| tests/ball-tidy-b14935/live.test.ts [ tests/ball-tidy-b14935/live.test.ts ]
+ FAIL  |unit| tests/case-entry-b14839/closure.test.ts [ tests/case-entry-b14839/closure.test.ts ]
+ FAIL  |unit| tests/case-placement/opener.test.ts [ tests/case-placement/opener.test.ts ]
+ FAIL  |unit| tests/comeback-b14923/douse.test.ts [ tests/comeback-b14923/douse.test.ts ]
+ FAIL  |unit| tests/dart-hearing/flight.test.ts [ tests/dart-hearing/flight.test.ts ]
+ FAIL  |unit| tests/dealt-drift-b14866/approach.test.ts [ tests/dealt-drift-b14866/approach.test.ts ]
+ FAIL  |unit| tests/dice-hearing/provenance.test.ts [ tests/dice-hearing/provenance.test.ts ]
+ FAIL  |unit| tests/dice-recheck-b14841/launch.test.ts [ tests/dice-recheck-b14841/launch.test.ts ]
+ FAIL  |unit| tests/dice-stamp-b14959/launch.test.ts [ tests/dice-stamp-b14959/launch.test.ts ]
+ FAIL  |unit| tests/dice-tidy-b14946/guards.test.ts [ tests/dice-tidy-b14946/guards.test.ts ]
+ FAIL  |unit| tests/dice-tidy-b14946/live.test.ts [ tests/dice-tidy-b14946/live.test.ts ]
+ FAIL  |unit| tests/dice-twin/throw.test.ts [ tests/dice-twin/throw.test.ts ]
+ FAIL  |unit| tests/empty-approach/guide.test.ts [ tests/empty-approach/guide.test.ts ]
+ FAIL  |unit| tests/keys-peanut-b14916/offer.test.ts [ tests/keys-peanut-b14916/offer.test.ts ]
+ FAIL  |unit| tests/opener-cross-carry-b14883/trajectory.test.ts [ tests/opener-cross-carry-b14883/trajectory.test.ts ]
+ FAIL  |unit| tests/opener-release-reach/night.test.ts [ tests/opener-release-reach/night.test.ts ]
+ FAIL  |unit| tests/paid-flights-b14865/flight.test.ts [ tests/paid-flights-b14865/flight.test.ts ]
+ FAIL  |unit| tests/paid-peanut-b14895/live.test.ts [ tests/paid-peanut-b14895/live.test.ts ]
+ FAIL  |unit| tests/paid-peanut-b14895/receipt.test.ts [ tests/paid-peanut-b14895/receipt.test.ts ]
+ FAIL  |unit| tests/rank-arm/night.test.ts [ tests/rank-arm/night.test.ts ]
+ FAIL  |unit| tests/rank-interrupt/night.test.ts [ tests/rank-interrupt/night.test.ts ]
+ FAIL  |unit| tests/shop-release-intent/drop.test.ts [ tests/shop-release-intent/drop.test.ts ]
+ FAIL  |unit| tests/shop-release-intent/plates.test.ts [ tests/shop-release-intent/plates.test.ts ]
+ FAIL  |unit| tests/use-matrix-b14857/ball.test.ts [ tests/use-matrix-b14857/ball.test.ts ]
+ FAIL  |unit| tests/use-matrix-b14857/receipts.test.ts [ tests/use-matrix-b14857/receipts.test.ts ]
+Error: Cannot find module '../../pipeline/blender/sal/sal.json' imported from /home/user/workspace/throw75clean/src/faces/rest.ts
+ ❯ src/faces/rest.ts:4:1
+      2| // (pipeline/blender/<man>/<man>.json, presets.neutral): the same pose…
+      3| // end on (pipeline/faces/FORMAT.md, section 3). It is read here, neve…
+      4| import sal from "../../pipeline/blender/sal/sal.json";
+       | ^
+      5| import vincePresets from "../../pipeline/heads/vince/presets.json";
+      6| import { config as defaultConfig, shapeNames } from "../core/config";
+ ❯ src/faces/face.ts:16:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/27]⎯
+
+
+ Test Files  27 failed (27)
+      Tests  no tests
+   Start at  23:51:48
+   Duration  6.11s (transform 4.35s, setup 0ms, import 0ms, tests 0ms, environment 3ms)
+
+Exit 1
+Sun Dec 20 23:51:55 UTC 2026
+## HEAD (no branch)
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20625559552 5502242816  79% /

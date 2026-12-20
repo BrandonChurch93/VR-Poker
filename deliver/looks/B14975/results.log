@@ -1,0 +1,31 @@
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts (31 tests) 16ms
+ ✓ |unit| tests/case-entry-b14839/closure.test.ts (4 tests) 1296ms
+ ✓ |unit| tests/case-placement/opener.test.ts (3 tests) 619ms
+ ✓ |unit| tests/ball-answer-b14927/answer.test.ts (5 tests) 8968ms
+ ✓ |unit| tests/dart-hearing/flight.test.ts (23 tests) 19ms
+ ✓ |unit| tests/ball-tidy-b14935/live.test.ts (1 test) 10518ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts (19 tests) 27ms
+ ✓ |unit| tests/comeback-b14923/douse.test.ts (2 tests) 14102ms
+ ✓ |unit| tests/dice-stamp-b14959/launch.test.ts (10 tests) 48ms
+ ✓ |unit| tests/dice-tidy-b14946/guards.test.ts (35 tests) 23ms
+ ✓ |unit| tests/dealt-drift-b14866/approach.test.ts (2 tests) 10163ms
+ ✓ |unit| tests/dice-recheck-b14841/launch.test.ts (3 tests) 15861ms
+ ✓ |unit| tests/dice-twin/throw.test.ts (2 tests) 6816ms
+ ✓ |unit| tests/empty-approach/guide.test.ts (2 tests) 9359ms
+ ✓ |unit| tests/dice-tidy-b14946/live.test.ts (1 test) 21240ms
+ ✓ |unit| tests/opener-cross-carry-b14883/trajectory.test.ts (2 tests) 15121ms
+ ✓ |unit| tests/paid-flights-b14865/flight.test.ts (28 tests) 29ms
+ ✓ |unit| tests/keys-peanut-b14916/offer.test.ts (1 test) 28368ms
+ ✓ |unit| tests/paid-peanut-b14895/receipt.test.ts (17 tests) 17ms
+ ✓ |unit| tests/paid-peanut-b14895/live.test.ts (2 tests) 11273ms
+ ✓ |unit| tests/opener-release-reach/night.test.ts (2 tests) 27917ms
+ ✓ |unit| tests/shop-release-intent/drop.test.ts (1 test) 5255ms
+ ✓ |unit| tests/shop-release-intent/plates.test.ts (4 tests) 720ms
+ ✓ |unit| tests/rank-arm/night.test.ts (4 tests) 25562ms
+ ✓ |unit| tests/use-matrix-b14857/ball.test.ts (1 test) 7667ms
+ ✓ |unit| tests/use-matrix-b14857/receipts.test.ts (3 tests) 6685ms
+ ✓ |unit| tests/rank-interrupt/night.test.ts (14 tests) 46968ms
+ Test Files  27 passed (27)
+      Tests  222 passed (222)
+   Duration  120.54s (transform 7.88s, setup 0ms, import 30.01s, tests 274.66s, environment 2ms)
+Exit 0
