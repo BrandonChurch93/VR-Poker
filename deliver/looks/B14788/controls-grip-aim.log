@@ -1,0 +1,49 @@
+
+ RUN  v4.1.12 /home/user/workspace/empty
+
+stdout | tests/hands.aim-served.test.ts > a served thing held by the mouse from the seat (B8382, B8385) > the extinguisher: on the arm, its nozzle on the man the pointer is on, T squeezes and tips nothing, the button's up throws nothing
+extinguisher at Sal (tick 1354): nozzle 0.16 deg off the middle of his head as drawn, 1.361 m along; from the eyes the wrist is 36.1 deg and the thing 38.2 deg off the line to him; fingers 9.5 deg from the nozzle's way; wrist turned 42.2 deg from the take's
+  T: pinch 0.00 -> 1 on tick 0 -> 0.00; the thing's up.y 0.981 before, least 0.981 while squeezed
+extinguisher at Vince (tick 1480): nozzle 0.08 deg off the middle of his head as drawn, 1.156 m along; from the eyes the wrist is 92.2 deg and the thing 76.0 deg off the line to him; fingers 9.5 deg from the nozzle's way; wrist turned 93.0 deg from the take's
+  T: pinch 0.00 -> 1 on tick 0 -> 0.00; the thing's up.y 0.952 before, least 0.952 while squeezed
+extinguisher at Donnie (tick 1606): nozzle 0.11 deg off the middle of his head as drawn, 0.981 m along; from the eyes the wrist is 57.3 deg and the thing 45.2 deg off the line to him; fingers 9.5 deg from the nozzle's way; wrist turned 47.9 deg from the take's
+  T: pinch 0.00 -> 1 on tick 0 -> 0.00; the thing's up.y 0.952 before, least 0.952 while squeezed
+extinguisher at Sal (tick 1732): nozzle 0.36 deg off the middle of his head as drawn, 1.263 m along; from the eyes the wrist is 38.8 deg and the thing 38.9 deg off the line to him; fingers 9.5 deg from the nozzle's way; wrist turned 44.3 deg from the take's
+  T: pinch 0.00 -> 1 on tick 0 -> 0.00; the thing's up.y 0.980 before, least 0.980 while squeezed
+extinguisher: by T at Sal, Vince, Donnie, Sal the shop heard nothing | use.extinguisher.blast.vince | use.extinguisher.blast.donnie | use.extinguisher.blast.sal; the carried body's lowest point 48.5 mm over the felt
+extinguisher: wrist at most 0.552 m from the shoulder (arm 0.56 m), eyes at most 0.000 m from the seat; button up on Sal: laid 0.669 m from the shoulder, 0.287 m from the hand, fastest 2.91 m/s, up.y 1.000
+
+stdout | tests/hands.aim-served.test.ts > an aimed thing in either hand, where the other wrist stands in its way (B9179) > the extinguisher in the left hand (Tab): its nozzle's line on each man's head as drawn, read in the room; the wrists apart, the wrist on the arm, T heard at each man
+extinguisher in the left hand at Sal (tick 1386): nozzle 0.14 deg off the middle of his head as drawn, 1.322 m along; the wrists 0.5123 m apart; from the eyes the wrist is 41.4 deg and the thing 37.6 deg off the line to him; the wrist's whole bend 81.0 deg
+extinguisher in the left hand at Vince (tick 1512): nozzle 0.12 deg off the middle of his head as drawn, 0.936 m along; the wrists 0.3392 m apart; from the eyes the wrist is 55.1 deg and the thing 46.8 deg off the line to him; the wrist's whole bend 83.1 deg
+extinguisher in the left hand at Donnie (tick 1638): nozzle 0.21 deg off the middle of his head as drawn, 1.234 m along; the wrists 0.5670 m apart; from the eyes the wrist is 88.2 deg and the thing 75.2 deg off the line to him; the wrist's whole bend 33.2 deg
+extinguisher in the left hand at Sal (tick 1764): nozzle 0.06 deg off the middle of his head as drawn, 1.247 m along; the wrists 0.5098 m apart; from the eyes the wrist is 39.8 deg and the thing 36.5 deg off the line to him; the wrist's whole bend 80.6 deg
+extinguisher in the left hand: by T at Sal, Vince, Donnie, Sal the shop heard nothing | use.extinguisher.blast.vince | use.extinguisher.blast.donnie | use.extinguisher.blast.sal; the other wrist in the way at no man; over all ticks the wrists at least 0.3387 m apart, the wrist's longest step 24.99 mm (top 36.67) and largest turn 5.70 deg in a tick, at most 0.433 m from the shoulder (arm 0.56 m); the whole bend at most 83.1 deg (SLEEVE.wristBendMostDeg 75)
+
+ ✓ |unit| tests/hands.aim-served.test.ts (27 tests | 25 skipped) 11780ms
+     ✓ the extinguisher: on the arm, its nozzle on the man the pointer is on, T squeezes and tips nothing, the button's up throws nothing  7159ms
+     ✓ the extinguisher in the left hand (Tab): its nozzle's line on each man's head as drawn, read in the room; the wrists apart, the wrist on the arm, T heard at each man  4575ms
+stdout | tests/hands.served-lay-rise.test.ts > a served thing laid by the mouse: the hand's rise stays on the arm (B13588, B13604) > the extinguisher laid by the right hand with the pointer low ahead, high right and high left: the wrist never leaves the arm
+the extinguisher, right hand, pointer (0, -0.7): carried 0.4403 m from the shoulder; let go 1 ticks after the button's up; the wrist at most 0.5600 m (arm 0.56 m) at tick +61; laid at 0.171, 0.930, 0.241, up.y 1.000, asleep true
+the extinguisher, right hand, pointer (0.8, 0.5): carried 0.4298 m from the shoulder; let go 1 ticks after the button's up; the wrist at most 0.5354 m (arm 0.56 m) at tick +80; laid at 0.213, 0.930, 0.222, up.y 1.000, asleep true
+the extinguisher, right hand, pointer (-0.4, 0.5): carried 0.2908 m from the shoulder; let go 1 ticks after the button's up; the wrist at most 0.5507 m (arm 0.56 m) at tick +62; laid at 0.172, 0.930, 0.241, up.y 1.000, asleep true
+
+stdout | tests/hands.served-lay-rise.test.ts > a served thing laid by the mouse: the hand's rise stays on the arm (B13588, B13604) > the extinguisher laid by the left hand with the pointer low ahead, high right and high left: the wrist never leaves the arm
+the extinguisher, left hand, pointer (0, -0.7): carried 0.4746 m from the shoulder; let go 1 ticks after the button's up; the wrist at most 0.5600 m (arm 0.56 m) at tick +61; laid at 0.172, 0.930, 0.241, up.y 1.000, asleep true
+the extinguisher, left hand, pointer (0.8, 0.5): carried 0.3847 m from the shoulder; let go 1 ticks after the button's up; the wrist at most 0.4798 m (arm 0.56 m) at tick +61; laid at 0.171, 0.930, 0.241, up.y 1.000, asleep true
+the extinguisher, left hand, pointer (-0.4, 0.5): carried 0.2746 m from the shoulder; let go 22 ticks after the button's up; the wrist at most 0.5600 m (arm 0.56 m) at tick +100; laid at -0.001, 0.930, 0.420, up.y 1.000, asleep true
+
+ ✓ |unit| tests/hands.served-lay-rise.test.ts (2 tests) 22405ms
+     ✓ the extinguisher laid by the right hand with the pointer low ahead, high right and high left: the wrist never leaves the arm  12830ms
+     ✓ the extinguisher laid by the left hand with the pointer low ahead, high right and high left: the wrist never leaves the arm  9533ms
+ ✓ |unit| tests/hands.extinguisher-contact.test.ts (4 tests) 21857ms
+   ✓ seated extinguisher: opposing support, pin, squeeze, release right rough  6978ms
+   ✓ seated extinguisher: opposing support, pin, squeeze, release right film  5199ms
+   ✓ seated extinguisher: opposing support, pin, squeeze, release left rough  4904ms
+   ✓ seated extinguisher: opposing support, pin, squeeze, release left film  4721ms
+
+ Test Files  3 passed (3)
+      Tests  8 passed | 25 skipped (33)
+   Start at  21:35:30
+   Duration  63.04s (transform 4.14s, setup 0ms, import 6.51s, tests 56.04s, environment 0ms)
+
