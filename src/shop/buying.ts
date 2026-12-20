@@ -215,6 +215,8 @@ export interface ServeGate {
    * for the slide (src/game/dealerhands.ts), so no order stands under the table for good.
    */
   readonly gameStepDueInTicks?: number | null;
+  /** The other man's check or bet needs no dealer and this slide ends by his first puppet step. */
+  readonly slideBeforeResponse?: boolean;
 }
 
 /** The ticks his body has to begin "serve" from the tick a reach begins (his body steps every 4th tick; 4, MEASURED: reach 4244, his "serve" 4248). */
@@ -839,7 +841,7 @@ export const stepServeQueue = (
       // re-grip from its end, so that the slide begins with his hand back under the table. The order is paid and
       // stays the one in hand; the night's end gives its price back as it does for any reach.
       active.phaseSinceTick = safeTick - Math.max(0, Math.min(reached - 1, reachTicks - SERVE_REGRIP_TICKS - 1));
-    } else if (active.phase === "reaching_under" && reached >= reachTicks && typeof gate.gameStepDueInTicks === "number" && gate.gameStepDueInTicks <= slideTicks && (active.stepHeldTicks ?? 0) < SERVE_STEP_HOLD_MOST_TICKS) {
+    } else if (active.phase === "reaching_under" && reached >= reachTicks && typeof gate.gameStepDueInTicks === "number" && gate.gameStepDueInTicks <= slideTicks && !gate.slideBeforeResponse && (active.stepHeldTicks ?? 0) < SERVE_STEP_HOLD_MOST_TICKS) {
       // A step of the game's is dated before the slide could end: the thing waits under the table, one tick from
       // the reach's end, his hand on it. Counted, so that step after step holds no order for good.
       active.phaseSinceTick = safeTick - (reachTicks - 1);

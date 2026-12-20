@@ -295,6 +295,23 @@ const serveGateOf = (world: Readonly<World>, c: ShowcaseConfig, withRoom: boolea
   // present action has to be SAL_BODY_FOLLOWS_TICKS old before a serve begins in front of a due step of his.
   const hisStepDue = next !== null && next.actor === "Sal" && typeof dueTick === "number" && world.tick >= dueTick;
   const stepJustOrdered = next !== null && world.tick - world.game.waitingSince < SAL_BODY_FOLLOWS_TICKS;
+  // A man facing no bet checks or bets with his own hands (game/men.ts).
+  // His move still happens on time. The puppet first shows it at T = tick + 1
+  // rounded up to a puppet step (sal/puppet/system.ts). The whole delivery,
+  // including a floor route, must be over by that step. Never cross a possible
+  // fold, top-up, exchange or dealer move, or infer the player's next input.
+  const view = world.game.view;
+  const stride = c.clock.tickHz / c.clock.puppetStepHz;
+  const beforeResponse = sal.action === "serve" && sal.from.length > 0 &&
+    world.shop.serve?.phase === "reaching_under" && sal.args[0] === world.shop.serve.uid &&
+    next?.what === "turn" && (next.actor === "Donnie" || next.actor === "Vince") &&
+    view?.turn === next.actor && view.round && !view.keysHand && !view.player.allIn &&
+    view.toCallStacks === 0 && view.seats[next.actor].stacks >= view.betStacks &&
+    !stepJustOrdered && !salTakesMoney && !salDealing && !world.talk.speaking.length &&
+    !sal.queue.length && !sal.awaits.length && !sal.inbox.some(r => r.must || r.action) &&
+    typeof dueTick === "number" && dueTick > world.tick &&
+    // ShopEngine.step advances to the incoming tick before it starts a slide.
+    world.tick + 1 + secondsToTicks(c.shop.slideAcrossSeconds, c) <= Math.ceil((dueTick + 1) / stride) * stride;
   const tableWaitsOnSal =
     (hisStepDue && (salLine !== undefined || world.tick - sal.actionSince < SAL_BODY_FOLLOWS_TICKS)) ||
     stepJustOrdered;
@@ -372,6 +389,7 @@ const serveGateOf = (world: Readonly<World>, c: ShowcaseConfig, withRoom: boolea
     // tick (the talk): no date (MEASURED, night.first seed 1987: start_hand due behind the opening talk held a
     // beer under the table 1,532 ticks and more).
     gameStepDueInTicks: stepJustOrdered ? 0 : next !== null && typeof dueTick === "number" && world.tick - dueTick < SAL_BODY_FOLLOWS_TICKS ? Math.max(0, dueTick - world.tick) : null,
+    ...(beforeResponse ? { slideBeforeResponse: true } : {}),
     handTakes: {
       owed: (world.things.owed ?? []).some((row) => row.hand === "Sal" && row.stacks > 0 && row.aim !== null),
       ...(withRoom ? { room: priceRoomOf(world.things, "Sal") > 0 } : {}),
