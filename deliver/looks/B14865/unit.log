@@ -1,0 +1,21 @@
+Sun Dec 20 22:32:29 UTC 2026
+50a5e2c21bcd59df3be27a33af97037299cc2097
+Clean tree, estimate 30s, cap 60s: npm test -- --maxWorkers=1 tests/paid-flights-b14865/ tests/dart-hearing/
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8880590848 17247211520  34% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/paid-flights-b14865/ tests/dart-hearing/
+
+
+ RUN  v4.1.12 /home/user/workspace/flight
+
+ ✓  unit  tests/paid-flights-b14865/flight.test.ts (28 tests) 65ms
+ ✓  unit  tests/dart-hearing/flight.test.ts (23 tests) 29ms
+
+ Test Files  2 passed (2)
+      Tests  51 passed (51)
+   Start at  22:32:32
+   Duration  5.43s (transform 2.94s, setup 0ms, import 4.77s, tests 95ms, environment 0ms)
+
+Sun Dec 20 22:32:37 UTC 2026

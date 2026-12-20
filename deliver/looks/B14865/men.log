@@ -1,0 +1,264 @@
+Sun Dec 20 22:39:36 UTC 2026
+50a5e2c21bcd59df3be27a33af97037299cc2097
+Clean tree, estimate 180s, cap 360s: catch and interrupted price routes
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11320397824 14807404544  44% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/men.catches.test.ts tests/men.salballtake.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/flight
+
+stdout | tests/men.salballtake.test.ts > an object thrown at Sal while he takes a price, no serve of the shop's ready before his answer is over > ball, seed 1987, a hand played: one whole take, one price, one response, every line and the ante on its tick
+MEASURED set-up, the ball, a hand played: the scout's thing on its way 172 ticks (asked 970, hit 1142); the first thing lies still on 1446, so the lighter is pressed on step 1746; his take of its price with nothing thrown 1752 to 2052; so the toss is asked on 1810
+MEASURED the ball: lay still on 1446, take and toss asked on 1810, hit Sal on 1982, the game said it on 1983; his takes 36 to 336, 1752 to 2052 (nothing thrown: 36 to 336, 1752 to 2052); money on 156, 1872 (nothing thrown: 156, 1872); queued on 1983: [["answer","use.ball.hit.sal"]]; then answer.2 2052 to 2160 ["use.ball.hit.sal"], CUT on 2140 by knock; his ante 628 to 680, by the game 625, paid 625
+MEASURED wrists' longest step by action, mm: L take the money 10.1 (tick 40, since 36); R take the money 48.4 (tick 104, since 36); L serve 131.6 (tick 2510, since 2508); R serve 54.8 (tick 592, since 572); L ante 49.6 (tick 641, since 628); R ante 39.4 (tick 640, since 628); L answer 54.1 (tick 2084, since 2052); R answer 53.1 (tick 2080, since 2052)
+MEASURED Sal's orders take the money@36:336["purchase",1,-0.3302847503129393,0.785,0.28601299159331245,0,0.94,-0.499], call the ante@508:640[1], serve@572:812["bought.1","reaching_under"], ante@628:680[], serve@680:920["bought.1","reaching_under"], shuffle@688:916[], serve@916:1156["bought.1","reaching_under"], deal@928:1216["Donnie","You","Vince","Sal"], serve@1216:1456["bought.1","reaching_under"], look at his cards@1228:1308[], serve@1308:1548["bought.1","reaching_under"], puff his cigar@1508:1724[], take a fold@1684:1736["You"], take the money@1752:2052["purchase",2,-0.3289203580318928,0.773,0.2850106782349148,0,0.94,-0.499], answer@2052:2160["use.ball.hit.sal"], knock@2140:2180[], serve@2204:2444["bought.2","reaching_under"], deal the draw@2428:2508["Donnie",1], serve@2508:2748["bought.2","reaching_under"], deal the draw@2624:2704["Vince",3], dealer draws@2964:3044[3], turn to a man@3100:3244["Donnie",1,"after_draw"], square the deck@3308:3484[]
+NOTHING THROWN 1 start_hand:Sal@120, 507 ante:Donnie@536, 566 ante:Vince@595, 596 ante:Sal@625, 626 ante:You@null, 627 shuffle:Sal@686, 687 deal:Sal@926, 927 finish_deal:Sal@926, 928 open_round:Sal@1316, 1317 turn:Donnie@1500, 1682 turn:You@null, 1683 turn:Vince@1878, 1879 turn:Sal@2024, 2138 open_draw:Sal@2227, 2228 draw:Donnie@2425, 2426 draw:Vince@2621, 2622 draw:Sal@2767, 2963 open_round:Sal@3052, 3100 turn:Donnie@3219, 3240 turn:Vince@3368, 3396 turn:Sal@3577 paid [ 625 ] Donnie E3.04@12:130, Sal G1.01@130:506, Sal A1.01@506:565, Sal A2.01@686:828, Donnie G3.07@1457:1681, Donnie A6.08@1693:1733, Sal B1.13@1783:1847, Sal B4.07@1847:2137, Sal A6.01@2149:2198, Sal A5.01@2239:2328, Donnie A5.13@2437:2477, Sal G2.01@2614:2910, Vince A5.09@2910:2962, Sal A5.22@3000:3099, Sal A5.33@3144:3239, Donnie A6.27@3251:3395 | cut: none | things done: buy.card@31(happened 30), buy.ball@1446(happened 1445), buy.lighter@2603(happened 2602) | nudges:  | serves: bought.1 reach 570 held 648 slide 1367 gone 1445, bought.2 reach 2200 held 175 slide 2524 gone 2602
+THROWN 1 start_hand:Sal@120, 507 ante:Donnie@536, 566 ante:Vince@595, 596 ante:Sal@625, 626 ante:You@null, 627 shuffle:Sal@686, 687 deal:Sal@926, 927 finish_deal:Sal@926, 928 open_round:Sal@1316, 1317 turn:Donnie@1500, 1682 turn:You@null, 1683 turn:Vince@1878, 1879 turn:Sal@2024, 2138 open_draw:Sal@2227, 2228 draw:Donnie@2425, 2426 draw:Vince@2621, 2622 draw:Sal@2767, 2963 open_round:Sal@3052, 3100 turn:Donnie@3219, 3240 turn:Vince@3368, 3396 turn:Sal@3577 paid [ 625 ] Donnie E3.04@12:130, Sal G1.01@130:506, Sal A1.01@506:565, Sal A2.01@686:828, Donnie G3.07@1457:1681, Donnie A6.08@1693:1733, Sal B1.13@1783:1847, Sal B4.07@1847:2137, Sal A6.01@2149:2198, Sal A5.01@2239:2328, Donnie A5.13@2437:2477, Sal G2.01@2614:2910, Vince A5.09@2910:2962, Sal A5.22@3000:3099, Sal A5.33@3144:3239, Donnie A6.27@3251:3395 | cut: none | things done: buy.card@31(happened 30), buy.ball@1446(happened 1445), use.ball.hit.sal@1983(happened 1982), buy.lighter@2603(happened 2602) | nudges:  | serves: bought.1 reach 570 held 648 slide 1367 gone 1445, bought.2 reach 2200 held 175 slide 2524 gone 2602
+MEASURED his cards, thrown: 0: none, fan 0, row 0 | 928: none, fan 0, row 5 | 1227: held, fan 0, row 5 | 1544: held, fan 5, row 0 | 2204: held, fan 0, row 5 | 2740: held, fan 5, row 0 | 2963: held, fan 3, row 5 | 2964: held, fan 2, row 5 | 2965: held, fan 1, row 5 | 2966: held, fan 0, row 5 | 3080: held, fan 5, row 0
+MEASURED his cards, nothing thrown: 0: none, fan 0, row 0 | 928: none, fan 0, row 5 | 1227: held, fan 0, row 5 | 1544: held, fan 5, row 0 | 2204: held, fan 0, row 5 | 2740: held, fan 5, row 0 | 2963: held, fan 3, row 5 | 2964: held, fan 2, row 5 | 2965: held, fan 1, row 5 | 2966: held, fan 0, row 5 | 3080: held, fan 5, row 0
+MEASURED his right wrist's longest step in his take 48.4 mm and in his ante 39.4 mm (tick 640, since 628); limit 60 mm
+MEASURED, a hand played, the ball: what follows his take answer 2052 to 2160, then knock from 2140; his serve of the second order from 2204 with nothing thrown, from 2204 thrown; the lighter handed over on 2602 with nothing thrown, on 2602 thrown; the shop's clock: bought.1 reach 570 held 648 slide 1367, bought.2 reach 2200 held 175 slide 2524 (nothing thrown: bought.1 reach 570 held 648 slide 1367, bought.2 reach 2200 held 175 slide 2524)
+
+stdout | tests/men.salballtake.test.ts > an object thrown at Sal while he takes a price, no serve of the shop's ready before his answer is over > dart, seed 1987, a hand played: one whole take, one price, one response, every line and the ante on its tick
+MEASURED set-up, the dart, a hand played: the scout's thing on its way 153 ticks (asked 970, hit 1123); the first thing lies still on 1446, so the lighter is pressed on step 1746; his take of its price with nothing thrown 1752 to 2052; so the toss is asked on 1829
+MEASURED the dart: lay still on 1446, take and toss asked on 1829, hit Sal on 1982, the game said it on 1983; his takes 36 to 336, 1752 to 2052 (nothing thrown: 36 to 336, 1752 to 2052); money on 156, 1872 (nothing thrown: 156, 1872); queued on -1: ; then idle.0 2052 to 2068 [], played to its end; his ante 628 to 680, by the game 625, paid 625
+MEASURED wrists' longest step by action, mm: L take the money 10.1 (tick 40, since 36); R take the money 48.4 (tick 104, since 36); L serve 137.3 (tick 2709, since 2692); R serve 273.5 (tick 2709, since 2692); L ante 49.6 (tick 641, since 628); R ante 39.4 (tick 640, since 628)
+MEASURED Sal's orders take the money@36:336["purchase",1,-0.3302847503129393,0.785,0.28601299159331245,0,0.94,-0.499], call the ante@508:640[1], serve@572:812["bought.1","reaching_under"], ante@628:680[], serve@680:920["bought.1","reaching_under"], shuffle@688:916[], serve@916:1156["bought.1","reaching_under"], deal@928:1216["Donnie","You","Vince","Sal"], serve@1216:1456["bought.1","reaching_under"], look at his cards@1228:1308[], serve@1308:1548["bought.1","reaching_under"], take a fold@1504:1556["You"], take the money@1752:2052["purchase",2,-0.3289203580318928,0.773,0.2850106782349148,0,0.94,-0.499], knock@2324:2364[], serve@2384:2624["bought.2","reaching_under"], deal the draw@2612:2692["Donnie",1], serve@2692:2932["bought.2","reaching_under"], deal the draw@2808:2888["Vince",3], dealer draws@3148:3228[3], turn to a man@3284:3428["Donnie",1,"after_draw"]
+NOTHING THROWN 1 start_hand:Sal@120, 507 ante:Donnie@536, 566 ante:Vince@595, 596 ante:Sal@625, 626 ante:You@null, 627 shuffle:Sal@686, 687 deal:Sal@926, 927 finish_deal:Sal@926, 928 open_round:Sal@1316, 1317 turn:Donnie@1500, 1501 turn:You@null, 1502 turn:Vince@1697, 1837 turn:Sal@1982, 2127 open_draw:Sal@2216, 2217 draw:Donnie@2414, 2415 draw:Vince@2610, 2611 draw:Sal@2756, 2951 open_round:Sal@3040, 3088 turn:Donnie@3207, 3228 turn:Vince@3356, 3384 turn:Sal@3565 paid [ 625 ] Donnie E3.04@12:130, Sal G1.01@130:506, Sal A1.01@506:565, Sal A2.01@686:828, Sal G3.01@1457:1682, Donnie A6.08@1682:1722, Sal B1.13@1772:1836, Sal B4.07@1836:2126, Sal A6.01@2138:2187, Sal A5.01@2228:2317, Donnie A5.13@2426:2466, Sal G2.01@2602:2898, Vince A5.09@2898:2950, Sal A5.22@2988:3087, Sal A5.33@3132:3227, Donnie A6.27@3239:3383 | cut: none | things done: buy.card@31(happened 30), buy.darts@1446(happened 1445), buy.lighter@2591(happened 2590) | nudges:  | serves: bought.1 reach 570 held 648 slide 1367 gone 1445, bought.2 reach 2189 held 174 slide 2512 gone 2590
+THROWN 1 start_hand:Sal@120, 507 ante:Donnie@536, 566 ante:Vince@595, 596 ante:Sal@625, 626 ante:You@null, 627 shuffle:Sal@686, 687 deal:Sal@926, 927 finish_deal:Sal@926, 928 open_round:Sal@1316, 1317 turn:Donnie@1500, 1501 turn:You@null, 1502 turn:Vince@1697, 1837 turn:Sal@1982, 2321 open_draw:Sal@2410, 2411 draw:Donnie@2608, 2609 draw:Vince@2804, 2805 draw:Sal@2950, 3147 open_round:Sal@3236, 3284 turn:Donnie@3403 paid [ 625 ] Donnie E3.04@12:130, Sal G1.01@130:506, Sal A1.01@506:565, Sal A2.01@686:828, Sal G3.01@1457:1682, Donnie A6.08@1682:1722, Sal B1.13@1772:1836, Sal B4.07@1836:2126, Sal G3.04@2126:2320, Sal A6.01@2332:2381, Sal A5.01@2422:2511, Donnie A5.13@2620:2660, Sal G2.01@2798:3094, Vince A5.09@3094:3146, Sal A5.22@3184:3283, Sal A5.33@3328:3423 | cut: none | things done: buy.card@31(happened 30), buy.darts@1446(happened 1445), use.darts.hit.sal@1983(happened 1982), buy.lighter@2787(happened 2786) | nudges:  | serves: bought.1 reach 570 held 648 slide 1367 gone 1445, bought.2 reach 2383 held 176 slide 2708 gone 2786
+MEASURED his cards, thrown: 0: none, fan 0, row 0 | 928: none, fan 0, row 5 | 1227: held, fan 0, row 5 | 1540: held, fan 5, row 0 | 2384: held, fan 0, row 5 | 2924: held, fan 5, row 0 | 3147: held, fan 3, row 5 | 3148: held, fan 2, row 5 | 3149: held, fan 1, row 5 | 3150: held, fan 0, row 5 | 3264: held, fan 5, row 0
+MEASURED his cards, nothing thrown: 0: none, fan 0, row 0 | 928: none, fan 0, row 5 | 1227: held, fan 0, row 5 | 1540: held, fan 5, row 0 | 2192: held, fan 0, row 5 | 2728: held, fan 5, row 0 | 2951: held, fan 3, row 5 | 2952: held, fan 2, row 5 | 2953: held, fan 1, row 5 | 2954: held, fan 0, row 5 | 3068: held, fan 5, row 0
+MEASURED the dart at him: his cards "held", 5 in his fan (meant: a fan held); catch.palm on none; darts.bounce on 1982; held 0 ticks; sal_hold_L nearest the held dart - mm; catch motions 0
+MEASURED his right wrist's longest step in his take 48.4 mm and in his ante 39.4 mm (tick 640, since 628); limit 60 mm
+MEASURED, a hand played, the dart: what follows his take idle 2052 to 2068, then knock from 2324; his serve of the second order from 2192 with nothing thrown, from 2384 thrown; the lighter handed over on 2590 with nothing thrown, on 2786 thrown; the shop's clock: bought.1 reach 570 held 648 slide 1367, bought.2 reach 2383 held 176 slide 2708 (nothing thrown: bought.1 reach 570 held 648 slide 1367, bought.2 reach 2189 held 174 slide 2512)
+MEASURED, not held, a dart in a hand played: happenings of the game 31 against 35 with nothing thrown, not the same ticks
+
+stdout | tests/men.salballtake.test.ts > a dart at Sal on the last tick of his take and on the first ticks after it, a hand played > seed 1987, 'the take\'s last tick': a bounce off him while his right is on the money, his right hand's catch once it is not
+MEASURED the take's last tick: his take 1752 to 2052; hit on 2050; his action "take the money", his cards "held", 5 in his fan; catch.palm on none; darts.bounce on 2050; catch motions 0 (no hand); held 0 ticks; sal_hold_R nearest the held dart none mm, within 150 mm on 0 of them; his serve from 572, 680, 916, 1216, 1308, 2384; wrists' longest steps, mm: L idle 11.8 (tick 336, since 336); R idle 41.9 (tick 336, since 336); L take the money 10.1 (tick 40, since 36); R take the money 48.4 (tick 104, since 36); L call the ante 0.7 (tick 568, since 508); R call the ante 83.2 (tick 524, since 508); L serve 132.1 (tick 1368, since 1308); R serve 54.8 (tick 592, since 572); L ante 49.6 (tick 641, since 628); R ante 39.4 (tick 640, since 628); L shuffle 180.1 (tick 724, since 688); R shuffle 165.0 (tick 864, since 688); L deal 325.8 (tick 932, since 928); R deal 52.9 (tick 1088, since 928); L look at his cards 70.2 (tick 1240, since 1228); R look at his cards 24.4 (tick 1240, since 1228); L take a fold 9.5 (tick 1504, since 1504); R take a fold 0.6 (tick 1508, since 1504); L knock 0.6 (tick 2360, since 2324); R knock 45.5 (tick 2336, since 2324)
+
+stdout | tests/men.salballtake.test.ts > a dart at Sal on the last tick of his take and on the first ticks after it, a hand played > seed 1987, 'the first tick after the take': a bounce off him while his right is on the money, his right hand's catch once it is not
+MEASURED the first tick after the take: his take 1752 to 2052; hit on 2051; his action "idle", his cards "held", 5 in his fan; catch.palm on 2052; darts.bounce on none; catch motions 1 (R); held 60 ticks; sal_hold_R nearest the held dart 93.7 mm, within 150 mm on 44 of them; his serve from 572, 680, 916, 1216, 1308, 2384; wrists' longest steps, mm: L idle 11.8 (tick 336, since 336); R idle 41.9 (tick 336, since 336); L take the money 10.1 (tick 40, since 36); R take the money 48.4 (tick 104, since 36); L call the ante 0.7 (tick 568, since 508); R call the ante 83.2 (tick 524, since 508); L serve 132.1 (tick 1368, since 1308); R serve 54.8 (tick 592, since 572); L ante 49.6 (tick 641, since 628); R ante 39.4 (tick 640, since 628); L shuffle 180.1 (tick 724, since 688); R shuffle 165.0 (tick 864, since 688); L deal 325.8 (tick 932, since 928); R deal 52.9 (tick 1088, since 928); L look at his cards 70.2 (tick 1240, since 1228); R look at his cards 24.4 (tick 1240, since 1228); L take a fold 9.5 (tick 1504, since 1504); R take a fold 0.6 (tick 1508, since 1504); L answer 0.8 (tick 2160, since 2056); R answer 25.1 (tick 2120, since 2056); L knock 0.6 (tick 2360, since 2324); R knock 45.5 (tick 2336, since 2324)
+
+stdout | tests/men.salballtake.test.ts > a dart at Sal on the last tick of his take and on the first ticks after it, a hand played > seed 1987, 'the second tick after the take': a bounce off him while his right is on the money, his right hand's catch once it is not
+MEASURED the second tick after the take: his take 1752 to 2052; hit on 2052; his action "idle", his cards "held", 5 in his fan; catch.palm on 2053; darts.bounce on none; catch motions 1 (R); held 60 ticks; sal_hold_R nearest the held dart 93.7 mm, within 150 mm on 44 of them; his serve from 572, 680, 916, 1216, 1308, 2384; wrists' longest steps, mm: L idle 11.8 (tick 336, since 336); R idle 41.9 (tick 336, since 336); L take the money 10.1 (tick 40, since 36); R take the money 48.4 (tick 104, since 36); L call the ante 0.7 (tick 568, since 508); R call the ante 83.2 (tick 524, since 508); L serve 132.1 (tick 1368, since 1308); R serve 54.8 (tick 592, since 572); L ante 49.6 (tick 641, since 628); R ante 39.4 (tick 640, since 628); L shuffle 180.1 (tick 724, since 688); R shuffle 165.0 (tick 864, since 688); L deal 325.8 (tick 932, since 928); R deal 52.9 (tick 1088, since 928); L look at his cards 70.2 (tick 1240, since 1228); R look at his cards 24.4 (tick 1240, since 1228); L take a fold 9.5 (tick 1504, since 1504); R take a fold 0.6 (tick 1508, since 1504); L answer 0.8 (tick 2160, since 2056); R answer 19.6 (tick 2058, since 2056); L knock 0.6 (tick 2360, since 2324); R knock 45.5 (tick 2336, since 2324)
+
+stdout | tests/men.salballtake.test.ts > an object thrown at Sal while he takes the price of a second order, its serve to come > ball, seed 1987: the take, the whole answer, the serve after it and the two lines that wait for it
+MEASURED set-up, the ball: the scout's hit on 1142, so the lighter is pressed on step 912
+MEASURED the ball: lay still on 850, take and toss asked on 970, hit Sal on 1142, the game said it on 1143; his takes 36 to 336, 916 to 1216 (nothing thrown: 36 to 336, 916 to 1216); money on 156, 1036 (nothing thrown: 156, 1036); queued on 1143: [["answer","use.ball.hit.sal"]]; then answer.2 1216 to 1324 ["use.ball.hit.sal"], played to its end; his ante 628 to 680, by the game 625, paid 625
+MEASURED wrists' longest step by action, mm: L take the money 10.1 (tick 40, since 36); R take the money 48.4 (tick 104, since 36); L serve 79.4 (tick 772, since 680); R serve 54.8 (tick 592, since 572); L ante 49.6 (tick 641, since 628); R ante 39.4 (tick 640, since 628); L answer 53.6 (tick 1248, since 1216); R answer 53.3 (tick 1244, since 1216)
+MEASURED Sal's orders take the money@36:336["purchase",1,-0.3302847503129393,0.785,0.28601299159331245,0,0.94,-0.499], call the ante@508:640[1], serve@572:812["bought.1","reaching_under"], ante@628:680[], serve@680:920["bought.1","reaching_under"], take the money@916:1216["purchase",2,-0.3297368872706194,0.779,0.2837943616662245,0,0.94,-0.499], answer@1216:1324["use.ball.hit.sal"], serve@1324:1608["bought.2","reaching_under"], lean back@2008:2096[]
+NOTHING THROWN 1 start_hand:Sal@120, 507 ante:Donnie@536, 566 ante:Vince@595, 596 ante:Sal@625, 626 ante:You@null paid [ 625 ] Donnie E3.04@12:130, Sal G1.01@130:506, Sal A1.01@506:565, Donnie G3.07@861:1085, Sal A1.10@1085:1225, Sal G2.01@1466:1762, Sal A1.11@1762:1900 | cut: none | things done: buy.card@31(happened 30), buy.ball@850(happened 849), buy.lighter@1455(happened 1454) | nudges: ante.1@985, ante.2@1525 | serves: bought.1 reach 570 held 52 slide 771 gone 849, bought.2 reach 1227 held 0 slide 1376 gone 1454
+THROWN 1 start_hand:Sal@120, 507 ante:Donnie@536, 566 ante:Vince@595, 596 ante:Sal@625, 626 ante:You@null paid [ 625 ] Donnie E3.04@12:130, Sal G1.01@130:506, Sal A1.01@506:565, Donnie G3.07@861:1085, Sal A1.10@1085:1225, Sal A1.11@1525:1663, Sal G2.01@1663:1959 | cut: none | things done: buy.card@31(happened 30), buy.ball@850(happened 849), use.ball.hit.sal@1143(happened 1142), buy.lighter@1547(happened 1546) | nudges: ante.1@985, ante.2@1525 | serves: bought.1 reach 570 held 52 slide 771 gone 849, bought.2 reach 1227 held 92 slide 1468 gone 1546
+MEASURED his cards, thrown: 0: none, fan 0, row 0
+MEASURED his cards, nothing thrown: 0: none, fan 0, row 0
+MEASURED his right wrist's longest step in his take 48.4 mm and in his ante 39.4 mm (tick 640, since 628); limit 60 mm
+MEASURED THE SERVICE, the ball: the shop's reach from 1227 (thrown 1227); his serve 1228 to 1516, thrown 1324 to 1608: 96 ticks later; the reach's clock held 0 ticks, thrown 92; the slide from 1376, thrown 1468; handed over on 1454 (the game said it on 1455), thrown 1546 (1547): 92 ticks later; caught up 4 ticks; reach 149 ticks, slide 79 ticks
+MEASURED THE TWO LINES, the ball: nothing thrown G2.01: cause 1454, due 1466, said 1466 to 1762 (296 ticks), 0 ticks after it was due; nothing thrown A1.11: cause 1525, due 1525, said 1762 to 1900 (138 ticks), 237 ticks after it was due; thrown A1.11: cause 1525, due 1525, said 1525 to 1663 (138 ticks), 0 ticks after it was due; thrown G2.01: cause 1546, due 1558, said 1663 to 1959 (296 ticks), 105 ticks after it was due
+
+stdout | tests/men.salballtake.test.ts > an object thrown at Sal while he takes the price of a second order, its serve to come > dart, seed 1987: the take, the whole answer, the serve after it and the two lines that wait for it
+MEASURED set-up, the dart: the scout's hit on 1123, so the lighter is pressed on step 893
+MEASURED the dart: lay still on 850, take and toss asked on 970, hit Sal on 1123, the game said it on 1125; his takes 36 to 336, 916 to 1216 (nothing thrown: 36 to 336, 916 to 1216); money on 156, 1036 (nothing thrown: 156, 1036); queued on -1: ; then idle.0 1216 to 1232 [], played to its end; his ante 628 to 680, by the game 625, paid 625
+MEASURED wrists' longest step by action, mm: L take the money 35.3 (tick 1129, since 916); R take the money 48.4 (tick 104, since 36); L serve 143.9 (tick 1378, since 1232); R serve 137.4 (tick 1378, since 1232); L ante 49.6 (tick 641, since 628); R ante 39.4 (tick 640, since 628)
+MEASURED Sal's orders take the money@36:336["purchase",1,-0.3302847503129393,0.785,0.28601299159331245,0,0.94,-0.499], call the ante@508:640[1], serve@572:812["bought.1","reaching_under"], ante@628:680[], serve@680:920["bought.1","reaching_under"], take the money@916:1216["purchase",2,-0.3289203580318928,0.773,0.2850106782349148,0,0.94,-0.499], serve@1232:1516["bought.2","reaching_under"], nudge@1528:1576[], lean back@2196:2284[]
+NOTHING THROWN 1 start_hand:Sal@120, 507 ante:Donnie@536, 566 ante:Vince@595, 596 ante:Sal@625, 626 ante:You@null paid [ 625 ] Donnie E3.04@12:130, Sal G1.01@130:506, Sal A1.01@506:565, Sal G3.01@861:1086, Sal A1.10@1086:1226, Sal G2.01@1467:1763, Sal A1.11@1763:1901 | cut: none | things done: buy.card@31(happened 30), buy.darts@850(happened 849), buy.lighter@1456(happened 1455) | nudges: ante.1@985, ante.2@1525 | serves: bought.1 reach 570 held 52 slide 771 gone 849, bought.2 reach 1228 held 0 slide 1377 gone 1455
+THROWN 1 start_hand:Sal@120, 507 ante:Donnie@536, 566 ante:Vince@595, 596 ante:Sal@625, 626 ante:You@null paid [ 625 ] Donnie E3.04@12:130, Sal G1.01@130:506, Sal A1.01@506:565, Sal G3.01@861:1086, Sal A1.10@1086:1226, Sal G3.04@1226:1420, Sal G2.01@1467:1763, Sal A1.11@1763:1901 | cut: none | things done: buy.card@31(happened 30), buy.darts@850(happened 849), use.darts.hit.sal@1125(happened 1124), buy.lighter@1456(happened 1455) | nudges: ante.1@985, ante.2@1525 | serves: bought.1 reach 570 held 52 slide 771 gone 849, bought.2 reach 1228 held 0 slide 1377 gone 1455
+MEASURED his cards, thrown: 0: none, fan 0, row 0
+MEASURED his cards, nothing thrown: 0: none, fan 0, row 0
+MEASURED the dart at him: his cards "none", 0 in his fan (meant: no fan); catch.palm on 1124; darts.bounce on none; held 60 ticks; sal_hold_L nearest the held dart 104.3 mm; catch motions 1
+MEASURED his right wrist's longest step in his take 48.4 mm and in his ante 39.4 mm (tick 640, since 628); limit 60 mm
+MEASURED THE SERVICE, the dart: the shop's reach from 1228 (thrown 1228); his serve 1232 to 1516, thrown 1232 to 1516: 0 ticks later; the reach's clock held 0 ticks, thrown 0; the slide from 1377, thrown 1377; handed over on 1455 (the game said it on 1456), thrown 1455 (1456): 0 ticks later; caught up 0 ticks; reach 149 ticks, slide 79 ticks
+MEASURED THE TWO LINES, the dart: nothing thrown G2.01: cause 1455, due 1467, said 1467 to 1763 (296 ticks), 0 ticks after it was due; nothing thrown A1.11: cause 1525, due 1525, said 1763 to 1901 (138 ticks), 238 ticks after it was due; thrown G2.01: cause 1455, due 1467, said 1467 to 1763 (296 ticks), 0 ticks after it was due; thrown A1.11: cause 1525, due 1525, said 1763 to 1901 (138 ticks), 238 ticks after it was due
+
+ ✓ |unit| tests/men.salballtake.test.ts (7 tests) 74369ms
+     ✓ ball, seed 1987, a hand played: one whole take, one price, one response, every line and the ante on its tick  18585ms
+     ✓ dart, seed 1987, a hand played: one whole take, one price, one response, every line and the ante on its tick  14916ms
+     ✓ seed 1987, 'the take\'s last tick': a bounce off him while his right is on the money, his right hand's catch once it is not  10326ms
+     ✓ seed 1987, 'the first tick after the take': a bounce off him while his right is on the money, his right hand's catch once it is not  5563ms
+     ✓ seed 1987, 'the second tick after the take': a bounce off him while his right is on the money, his right hand's catch once it is not  5989ms
+     ✓ ball, seed 1987: the take, the whole answer, the serve after it and the two lines that wait for it  9724ms
+     ✓ dart, seed 1987: the take, the whole answer, the serve after it and the two lines that wait for it  9260ms
+stdout | tests/men.catches.test.ts > the reply belongs to the thrown object, not a line that may be late > rough: both wrists, hand to prop, recovery, time of speech and out-of-order seek
+MEASURED rough G3.04 {
+  hit: 1123,
+  word: 1226,
+  end: 1420,
+  letGo: 1184,
+  held: 15,
+  full: 10,
+  follow: true,
+  peak: 25.14020081073189,
+  at: 1192,
+  miss: 1.5363515252072092e-7,
+  low: 0.1563142052609784,
+  clearance: 0.0713142052609784
+}
+MEASURED rough G3.05 {
+  hit: 1126,
+  word: 1226,
+  end: 1288,
+  letGo: 1151,
+  held: 6,
+  full: 1,
+  follow: true,
+  peak: 39.299923152419495,
+  at: 1168,
+  miss: 2.773044683892167e-8,
+  low: 0.045721193680793304,
+  clearance: 0.10532306799216848
+}
+MEASURED rough G3.06 {
+  hit: 1100,
+  word: 1226,
+  end: 1466,
+  letGo: -1,
+  held: 0,
+  full: 0,
+  follow: false,
+  peak: 17.492688486530692,
+  at: 1208,
+  miss: 0,
+  low: 0.06041871451309522,
+  clearance: 0.0992687824691939
+}
+MEASURED rough G3.09 {
+  hit: 1142,
+  word: -1,
+  end: -1,
+  letGo: -1,
+  held: 0,
+  full: 0,
+  follow: false,
+  peak: 54.12979136658156,
+  at: 1176,
+  miss: 0,
+  low: 0.14574052235560186,
+  clearance: 0.07062364485307956
+}
+MEASURED rough G3.08 {
+  hit: 1124,
+  word: 1225,
+  end: 1479,
+  letGo: 1480,
+  held: 89,
+  full: 86,
+  follow: true,
+  peak: 36.82066531413191,
+  at: 1156,
+  miss: 0.004000012793825072,
+  low: 0.08842827414298426,
+  clearance: 0.1490572462864809
+}
+MEASURED rough G3.10 {
+  hit: 1145,
+  word: 1225,
+  end: 1315,
+  letGo: 1194,
+  held: 12,
+  full: 9,
+  follow: true,
+  peak: 51.421090088090864,
+  at: 1192,
+  miss: 0.003599315892547375,
+  low: 0.04199997502485897,
+  clearance: 0.10532306799196209
+}
+
+stdout | tests/men.catches.test.ts > the reply belongs to the thrown object, not a line that may be late > film: both wrists, hand to prop, recovery, time of speech and out-of-order seek
+MEASURED film G3.04 {
+  hit: 1123,
+  word: 1226,
+  end: 1420,
+  letGo: 1184,
+  held: 15,
+  full: 10,
+  follow: true,
+  peak: 25.14020081073189,
+  at: 1192,
+  miss: 1.5363515252072092e-7,
+  low: 0.1563142052609784,
+  clearance: 0.0713142052609784
+}
+MEASURED film G3.05 {
+  hit: 1126,
+  word: 1226,
+  end: 1288,
+  letGo: 1151,
+  held: 6,
+  full: 1,
+  follow: true,
+  peak: 39.299923152419495,
+  at: 1168,
+  miss: 2.773044683892167e-8,
+  low: 0.045721193680793304,
+  clearance: 0.10532306799216848
+}
+MEASURED film G3.06 {
+  hit: 1100,
+  word: 1226,
+  end: 1466,
+  letGo: -1,
+  held: 0,
+  full: 0,
+  follow: false,
+  peak: 17.49268849783758,
+  at: 1208,
+  miss: 0,
+  low: 0.06041871451309522,
+  clearance: 0.09926878246812401
+}
+MEASURED film G3.09 {
+  hit: 1142,
+  word: -1,
+  end: -1,
+  letGo: -1,
+  held: 0,
+  full: 0,
+  follow: false,
+  peak: 54.12979136658156,
+  at: 1176,
+  miss: 0,
+  low: 0.14574052235560186,
+  clearance: 0.07062364485307956
+}
+MEASURED film G3.08 {
+  hit: 1124,
+  word: 1225,
+  end: 1479,
+  letGo: 1480,
+  held: 89,
+  full: 86,
+  follow: true,
+  peak: 36.82066531413191,
+  at: 1156,
+  miss: 0.004000012793824972,
+  low: 0.08842827414298426,
+  clearance: 0.14905724628581174
+}
+MEASURED film G3.10 {
+  hit: 1145,
+  word: 1225,
+  end: 1315,
+  letGo: 1194,
+  held: 12,
+  full: 9,
+  follow: true,
+  peak: 51.421090088090864,
+  at: 1192,
+  miss: 0.003599315892547375,
+  low: 0.04199997502485897,
+  clearance: 0.10532306799196209
+}
+
+ ✓ |unit| tests/men.catches.test.ts (2 tests) 24331ms
+     ✓ rough: both wrists, hand to prop, recovery, time of speech and out-of-order seek  13297ms
+     ✓ film: both wrists, hand to prop, recovery, time of speech and out-of-order seek  10986ms
+
+ Test Files  2 passed (2)
+      Tests  9 passed (9)
+   Start at  22:39:39
+   Duration  105.24s (transform 4.27s, setup 0ms, import 6.14s, tests 98.70s, environment 0ms)
+
+Sun Dec 20 22:41:24 UTC 2026

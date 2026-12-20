@@ -1,0 +1,10 @@
+Sun Dec 20 22:32:29 UTC 2026
+50a5e2c21bcd59df3be27a33af97037299cc2097
+Clean tree, estimate 90s, cap 180s: npm run typecheck
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8880594944 17247207424  34% /
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+Sun Dec 20 22:32:40 UTC 2026

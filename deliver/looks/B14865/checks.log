@@ -1,0 +1,14 @@
+50a5e2c21bcd59df3be27a33af97037299cc2097
+862efa6ac64159049ceeaf0b5b30a370421c8d94
+ src/shop/hears.ts                        |  69 ++++++++----
+ tests/paid-flights-b14865/flight.test.ts | 182 +++++++++++++++++++++++++++++++
+ 2 files changed, 227 insertions(+), 24 deletions(-)
+26565ffa8589ad6c6dbccf48555ad61ade839407
+862efa6ac64159049ceeaf0b5b30a370421c8d94
+eeb50b1b7a69f337b3d084aba1e8fc17440df1f9d5e8c91b70af19daed6bad0c  ../frozen/tests/use-matrix-b14857/ball.test.ts
+1daab0d87b6fa83dc16f4a5357398f857e63ee0f951b898d8a7bef17b87735b6  ../frozen/tests/use-matrix-b14857/receipts.test.ts
+d82b9000200afd4a45cc44412d1b42e9ebbb3bd9bb8328ccfefa971de0e672e5  -
+PASS full single and overlap paths unchanged from 6bb687811; all 45 first-ball samples equal across modes. Entire single JSON unchanged.
+PASS only changed overlap fields: heard, events, game, sound, after
+PASS throw, event, game, sound, temper: [[{"tick":1705,"by":"throw","what":"ball.throw_at_man"}],[{"event":"use.ball.head.sal","man":"Sal","moment":"G3.m08","raisedTick":1705,"dispatchedTick":1705,"givenTick":1706}],[[1706,"use.ball.head.sal",1705]],[1705,"ball.head","Sal"],0,1]
+PASS all three dart receipts identical to c87d65f: [ 'single', 'same', 'earlier' ]

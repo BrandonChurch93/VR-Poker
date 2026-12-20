@@ -1,0 +1,28 @@
+Sun Dec 20 22:41:30 UTC 2026
+50a5e2c21bcd59df3be27a33af97037299cc2097
+Clean tree, estimate 60s, cap 120s: room.shaders rough tier, for explicit assertion result missing from interrupted combined log
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11290865664 14836936704  44% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/room.shaders.test.ts -t every rough room program
+
+
+ RUN  v4.1.12 /home/user/workspace/flight
+
+stdout | tests/room.shaders.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn
+[room.shaders] tier=rough compiled=142 linked=71 shaderErrors=0 consoleShaderErrors=0 wallRgb=[117,84,60] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ ✓ |browser| tests/room.shaders.test.ts (2 tests | 1 skipped) 28534ms
+     ✓ compiles and links every rough room program with walls and a developed photo drawn  28531ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 1 skipped (2)
+   Start at  22:41:32
+   Duration  34.12s (transform 3.00s, setup 0ms, import 5.42s, tests 28.53s, environment 0ms)
+
+Sun Dec 20 22:42:06 UTC 2026

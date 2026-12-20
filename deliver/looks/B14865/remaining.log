@@ -1,0 +1,47 @@
+Sun Dec 20 22:39:14 UTC 2026
+50a5e2c21bcd59df3be27a33af97037299cc2097
+Clean tree, estimate 60s, cap 120s: six files unreported at cap
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11320381440 14807420928  44% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/shop.ballback.listread.test.ts tests/shop.ballhead.test.ts tests/shop.bounces.test.ts tests/shop.temper.test.ts tests/table.ballback.test.ts tests/dice-hearing/
+
+
+ RUN  v4.1.12 /home/user/workspace/flight
+
+ ✓ |unit| tests/shop.temper.test.ts (5 tests) 28ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts (19 tests) 24ms
+ ✓ |unit| tests/table.ballback.test.ts (2 tests) 720ms
+     ✓ a ball that is away, named with a place and a speed, is in the air there on that step, going that way, with no spin, awake, in no hand, the player's; it flies on and comes to lie on the table  639ms
+stdout | tests/shop.bounces.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > the ball let fall on the felt from a hand's height: the table says it landed and ball.table is asked for, once for each bounce the table says
+MEASURED the ball let fall 0.3 m on the felt: the table's rows: hit on dice.0 at 2.37, landed on felt at 0.57, landed on felt at 0.39; sounds: G3.07@838, ball.table@850, ball.table@855, fan.tick@879, hit.body@917, fan.tick@959, A1.10@998
+
+stdout | tests/shop.bounces.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > the ball let fall beside the table: ball.floor is asked for
+MEASURED the ball let fall beside the table: the table's rows: landed on floor at 4.33, landed on floor at 3.21, landed on floor at 2.42, landed on floor at 1.78, landed on floor at 1.28, landed on floor at 0.92, left_table on floor at 0.69, landed on floor at 0.62, landed on floor at 0.44; sounds: G3.07@838, ball.floor@854, fan.tick@879, ball.floor@893, hit.body@917, ball.floor@923, ball.floor@945, fan.tick@959, ball.floor@961, ball.floor@972, ball.floor@980, ball.floor@986, A1.10@998, fan.tick@1039
+
+stdout | tests/shop.bounces.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > a dart let fall beside the table: darts.bounce is asked for
+MEASURED a dart let fall beside the table: the table's rows: landed on floor at 4.41, left_table on floor at 0.22; sounds: G3.01@838, darts.bounce@854, fan.tick@879, cloth.satin@906, chair.creak@912, darts.bounce@917, fan.tick@959, fan.tick@1039, A1.10@1042
+
+ ✓ |unit| tests/shop.bounces.test.ts (6 tests) 4724ms
+     ✓ the ball let fall on the felt from a hand's height: the table says it landed and ball.table is asked for, once for each bounce the table says  2937ms
+     ✓ the ball let fall beside the table: ball.floor is asked for  1021ms
+     ✓ a dart let fall beside the table: darts.bounce is asked for  760ms
+stdout | tests/shop.ballhead.test.ts > the ball off Sal's head > (2) a place on the head's top, and one a ball's radius and 20 mm over it, are on his head; 40 mm further out, and his chest, are not; a world with no drawn head has none
+MEASURED Sal's head as drawn, tick 30: middle -0.004 1.218 -0.707, half sizes 164 243 182 mm; on the head out to 303 mm over its middle
+
+ ✓ |unit| tests/shop.ballhead.test.ts (4 tests) 1232ms
+     ✓ (1) the ball's radius here is the table's kind's; Sal's head is written as drawn on tick 30  1008ms
+stdout | tests/shop.ballback.listread.test.ts > the ball at Donnie in the page's night (the list read) > he has it in his hand until he has said his line of the catch, which waits for Sal's lines; then he throws it
+MEASURED (the list read) caught 1125, given back 1480; the lines begun: Sal A1.10 1085 to 1225; Donnie G3.08 1225 to 1479
+MEASURED he has it 355 ticks (5.92 s); G3.08 began 100 ticks after the catch
+
+ ✓ |unit| tests/shop.ballback.listread.test.ts (1 test) 3268ms
+     ✓ he has it in his hand until he has said his line of the catch, which waits for Sal's lines; then he throws it  3266ms
+
+ Test Files  6 passed (6)
+      Tests  37 passed (37)
+   Start at  22:39:17
+   Duration  19.19s (transform 3.97s, setup 0ms, import 8.03s, tests 10.00s, environment 1ms)
+
+Sun Dec 20 22:39:36 UTC 2026
