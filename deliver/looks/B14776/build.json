@@ -1,0 +1,21 @@
+{
+  "task": "B14776",
+  "scope": "Local desktop guest; no live site or headset",
+  "publicEvidenceBase": "ee3ba0e0ab73ce2def8b40f6f450803cae3f4eb9",
+  "testedCommit": "802f114e207b3ee382032ad9355de4de2dd112cf",
+  "testedTree": "b8b7c1f291d4efbf9c901b0ff5a01db9542f629b",
+  "inputBundleSHA256": "68e9860b42081c27d40607ec921d17d7ca9ee5c166320aba68a9fbf4c1136016",
+  "externalManifestChecked": 15,
+  "configuredPicturesMatched": 14,
+  "build": "npm ci --no-audit --no-fund && npm run build:play",
+  "sparseSetup": "First compile lacked pipeline JSON. Included the character source data in the sparse checkout and built successfully without product edits.",
+  "cleanStamp": true,
+  "made": "Dec 20, 2026, 2:14 PM MT",
+  "buildSeconds": 21.880994732,
+  "files": 128,
+  "bytes": 143801270,
+  "siteHashAlgorithm": "tools/lib/frozen.mjs siteHash: SHA-256 of relative path, newline and body for each sorted file",
+  "siteHash": "f4fbc4d94d90ea32b999ca74a234d6330bbc4f0cb769231d9691123bfbff500d",
+  "indexSHA256": "973da2656f2945b032246e4c9507baf7d652de7caa46f38fa92e2430b39c56ff",
+  "buildFailuresInFinalReport": []
+}
