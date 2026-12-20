@@ -1,0 +1,40 @@
+ RUN  v4.1.12 <checkout>
+stdout | tests/rank-arm/night.test.ts > left ranking: from seated, F, reverse, drag, HOME, deliberate ante
+ ✓  unit  tests/rank-arm/night.test.ts > left ranking: from seated, F, reverse, drag, HOME, deliberate ante 10821ms
+stdout | tests/rank-arm/night.test.ts > left ranking: E held, F, reverse, drag, HOME, deliberate ante
+ ✓  unit  tests/rank-arm/night.test.ts > left ranking: E held, F, reverse, drag, HOME, deliberate ante 5872ms
+stdout | tests/rank-arm/night.test.ts > right ranking: from seated, F, reverse, drag, HOME, deliberate ante
+ ✓  unit  tests/rank-arm/night.test.ts > right ranking: from seated, F, reverse, drag, HOME, deliberate ante 5294ms
+stdout | tests/rank-arm/night.test.ts > right ranking: E held, F, reverse, drag, HOME, deliberate ante
+ ✓  unit  tests/rank-arm/night.test.ts > right ranking: E held, F, reverse, drag, HOME, deliberate ante 6737ms
+stdout | tests/rank-interrupt/night.test.ts > left tab
+ ✓  unit  tests/rank-interrupt/night.test.ts > left tab 5097ms
+stdout | tests/rank-interrupt/night.test.ts > left blur
+ ✓  unit  tests/rank-interrupt/night.test.ts > left blur 3591ms
+stdout | tests/rank-interrupt/night.test.ts > left E-tab
+ ✓  unit  tests/rank-interrupt/night.test.ts > left E-tab 3541ms
+stdout | tests/rank-interrupt/night.test.ts > left E-blur
+ ✓  unit  tests/rank-interrupt/night.test.ts > left E-blur 3496ms
+stdout | tests/rank-interrupt/night.test.ts > left E-blur-rising
+ ✓  unit  tests/rank-interrupt/night.test.ts > left E-blur-rising 3237ms
+stdout | tests/rank-interrupt/night.test.ts > left blur-empty
+ ✓  unit  tests/rank-interrupt/night.test.ts > left blur-empty 1889ms
+stdout | tests/rank-interrupt/night.test.ts > left blur-opening
+ ✓  unit  tests/rank-interrupt/night.test.ts > left blur-opening 2850ms
+stdout | tests/rank-interrupt/night.test.ts > right tab
+ ✓  unit  tests/rank-interrupt/night.test.ts > right tab 3218ms
+stdout | tests/rank-interrupt/night.test.ts > right blur
+ ✓  unit  tests/rank-interrupt/night.test.ts > right blur 3078ms
+stdout | tests/rank-interrupt/night.test.ts > right E-tab
+ ✓  unit  tests/rank-interrupt/night.test.ts > right E-tab 4424ms
+stdout | tests/rank-interrupt/night.test.ts > right E-blur
+ ✓  unit  tests/rank-interrupt/night.test.ts > right E-blur 3202ms
+stdout | tests/rank-interrupt/night.test.ts > right E-blur-rising
+ ✓  unit  tests/rank-interrupt/night.test.ts > right E-blur-rising 3121ms
+stdout | tests/rank-interrupt/night.test.ts > right blur-empty
+ ✓  unit  tests/rank-interrupt/night.test.ts > right blur-empty 1903ms
+stdout | tests/rank-interrupt/night.test.ts > right blur-opening
+ ✓  unit  tests/rank-interrupt/night.test.ts > right blur-opening 2775ms
+ Test Files  2 passed (2)
+      Tests  18 passed (18)
+   Duration  80.21s (transform 3.91s, setup 0ms, import 5.54s, tests 74.24s, environment 0ms)

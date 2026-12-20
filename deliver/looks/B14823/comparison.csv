@@ -1,0 +1,15 @@
+case,frames,priorBad,newBad,priorHeadMm,newHeadMm,newLatchedMinMm,eyeDriftMm,wristDriftMm,timingEqual,holdIdsEqual
+left/tab,1524,82,0,-13.009,160.756,160.756,0,0,true,true
+left/blur,1520,78,0,-13.009,160.756,160.756,0,0,true,true
+left/E-tab,1659,127,0,-93.636,106.411,160.756,0,0,true,true
+left/E-blur,1610,78,0,-22.517,106.411,160.756,0,0,true,true
+left/E-blur-rising,1527,0,0,118.949,106.411,123.604,0,0,true,true
+left/blur-empty,1043,0,0,284.092,284.092,,0,0,true,true
+left/blur-opening,1343,0,0,160.756,160.756,,0,0,true,true
+right/tab,1534,82,0,-13.009,160.756,160.756,0,0,true,true
+right/blur,1530,78,0,-13.009,160.756,160.756,0,0,true,true
+right/E-tab,1669,127,0,-93.636,102.917,160.756,0,0,true,true
+right/E-blur,1620,78,0,-22.517,102.917,160.756,0,0,true,true
+right/E-blur-rising,1537,0,0,110.758,102.917,112.222,0,0,true,true
+right/blur-empty,1053,0,0,284.092,284.092,,0,0,true,true
+right/blur-opening,1353,0,0,160.756,160.756,,0,0,true,true
