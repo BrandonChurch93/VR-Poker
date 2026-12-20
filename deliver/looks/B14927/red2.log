@@ -1,0 +1,73 @@
+Sun Dec 20 23:26:12 UTC 2026
+c76526d1d31bc4a0a28e2f4b03e612ec1f7ef266
+9d290fa9e854eb3a18cc5471957339ca30339907
+Clean tree 30s estimate 60s cap; two fixture corrections only
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20266852352 5860950016  78% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/ball-answer-b14927 -t a catch line only|a late previous
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/nut[39m
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/ball-answer-b14927/answer.test.ts [2m([22m[2m5 tests[22m[2m | [22m[31m2 failed[39m[2m | [22m[33m3 skipped[39m[2m)[22m[32m 16[2mms[22m[39m
+   [2m[90m↓[39m[22m another Donnie moment with the same stamp does not spend the catch
+[31m   [31m×[31m a catch line only belongs to its cause, not another ball held at the same time[39m[32m 12[2mms[22m[39m
+[31m   [31m×[31m a late previous throw cannot spend a new catch; older unstamped recordings keep the moment[39m[32m 3[2mms[22m[39m
+   [2m[90m↓[39m[22m unrelated speech postpones silence, cut lines and sounds do not, the cap stands
+   [2m[90m↓[39m[22m Donnie keeps the paid ball through his flare remark and throws it back after the catch reply
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/ball-answer-b14927/answer.test.ts[2m > [22ma catch line only belongs to its cause, not another ball held at the same time
+[31m[1mAssertionError[22m: expected { 'bought.2': 356, 'bought.1': 356 } to deeply equal { 'bought.1': 356, 'bought.2': 475 }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "bought.1": 356,[22m
+[32m-   "bought.2": 475,[39m
+[31m+   "bought.2": 356,[39m
+[2m  }[22m
+
+[36m [2m❯[22m tests/ball-answer-b14927/answer.test.ts:[2m42:35[22m[39m
+    [90m 40|[39m
+    [90m 41|[39m it("a catch line only belongs to its cause, not another ball held at t…
+    [90m 42|[39m   expect(returns([answer], true)).toEqual({ "bought.1": 356, "bought.2…
+    [90m   |[39m                                   [31m^[39m
+    [90m 43|[39m   expect(returns([{ ...answer, setOffTick: 116 }], true)).toEqual({ "b…
+    [90m 44|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/ball-answer-b14927/answer.test.ts[2m > [22ma late previous throw cannot spend a new catch; older unstamped recordings keep the moment
+[31m[1mAssertionError[22m: expected { 'bought.1': 356 } to deeply equal { 'bought.1': 475 }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "bought.1": 475,[39m
+[31m+   "bought.1": 356,[39m
+[2m  }[22m
+
+[36m [2m❯[22m tests/ball-answer-b14927/answer.test.ts:[2m47:52[22m[39m
+    [90m 45|[39m
+    [90m 46|[39m it("a late previous throw cannot spend a new catch; older unstamped re…
+    [90m 47|[39m   expect(returns([{ ...answer, setOffTick: 12 }])).toEqual({ "bought.1…
+    [90m   |[39m                                                    [31m^[39m
+    [90m 48|[39m   [35mconst[39m { setOffTick[33m,[39m [33m...[39mlegacy } [33m=[39m answer[33m;[39m
+    [90m 49|[39m   [34mexpect[39m([34mreturns[39m([legacy]))[33m.[39m[34mtoEqual[39m({ [32m"bought.1"[39m[33m:[39m [34m356[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[33m3 skipped[39m[90m (5)[39m
+[2m   Start at [22m 23:26:15
+[2m   Duration [22m 4.10s[2m (transform 3.13s, setup 0ms, import 3.92s, tests 16ms, environment 0ms)[22m
+
+Exit 1
+Sun Dec 20 23:26:19 UTC 2026

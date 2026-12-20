@@ -1,0 +1,28 @@
+Sun Dec 20 23:31:02 UTC 2026
+fcb58f0448cfb15327f9371f9b3284c4f62b51e1
+891786d4cb8f6f7d89576615d9bd77d21cedf4a2
+Clean tree 45s estimate 90s cap
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20266950656 5860851712  78% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/ball-answer-b14927/fallback.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/nut[39m
+
+[90mstdout[2m | tests/ball-answer-b14927/fallback.test.ts[2m > [22m[2ma full flare remark spans the initial silence deadline; no catch reply ever arrives
+[22m[39mG4.13 alone { since: [33m101[39m, deadline: [33m221[39m, last: [33m295[39m, result: [ [33m415[39m ] }
+
+[90mstdout[2m | tests/ball-answer-b14927/fallback.test.ts[2m > [22m[2ma cut after onset ends the recognized reply but not an unrelated wait
+[22m[39mcut after onset { cut: [33m235[39m, reply: [ [33m235[39m ], other: [ [33m354[39m ] }
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/ball-answer-b14927/fallback.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 23:31:04
+[2m   Duration [22m 366ms[2m (transform 157ms, setup 0ms, import 198ms, tests 10ms, environment 0ms)[22m
+
+Exit 0
+Sun Dec 20 23:31:05 UTC 2026

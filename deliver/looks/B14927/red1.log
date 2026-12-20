@@ -1,0 +1,132 @@
+Sun Dec 20 23:25:52 UTC 2026
+f1c95e13b74257adeeaf6608b8af4f0fe3966c80
+9d290fa9e854eb3a18cc5471957339ca30339907
+Clean tree 100s estimate 200s cap
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20266799104 5861003264  78% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/ball-answer-b14927
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/nut[39m
+
+[90mstdout[2m | tests/ball-answer-b14927/answer.test.ts[2m > [22m[2mDonnie keeps the paid ball through his flare remark and throws it back after the catch reply
+[22m[39mgrips [33m2009[39m bought.1 bought.2 bought.1 bought.2
+receipt {"flare":"bought.1","id":"bought.2","strike":2009,"toss":2147,"trace":[[2205,"hit","Donnie","idle"],[2430,"landed","floor","idle"],[2477,"landed","floor","play with his chain"],[2490,"hit","wall","play with his chain"],[2513,"landed","floor","play with his chain"],[2540,"landed","floor","idle"],[2540,"left_table","floor","idle"],[2560,"landed","floor","idle"],[2575,"landed","floor","idle"],[2585,"landed","floor","idle"],[2593,"landed","floor","idle"],[2598,"landed","floor","idle"]],"held":2206,"returnsAt":[2382],"air":2383,"words":[{"lineId":"E3.04","speaker":"Donnie","what":"line","startTick":12,"setOffTick":0,"endTick":96,"cutTick":null,"momentId":"E3.m01"},{"lineId":"G1.01","speaker":"Sal","what":"line","startTick":102,"setOffTick":30,"endTick":470,"cutTick":null,"momentId":"G1.m01"},{"lineId":"A1.01","speaker":"Sal","what":"line","startTick":470,"setOffTick":470,"endTick":542,"cutTick":null,"momentId":"A1.m01"},{"lineId":"A1.10","speaker":"Sal","what":"line","startTick":962,"setOffTick":962,"endTick":1094,"cutTick":null,"momentId":"A1.m02"},{"lineId":"A1.11","speaker":"Sal","what":"line","startTick":1502,"setOffTick":1502,"endTick":1658,"cutTick":null,"momentId":"A1.m03"},{"lineId":"G3.07","speaker":"Donnie","what":"line","startTick":1658,"setOffTick":1627,"endTick":1818,"cutTick":null,"momentId":"G3.m06"},{"lineId":"G4.12","speaker":"Sal","what":"line","startTick":2020,"setOffTick":2019,"endTick":2200,"cutTick":null,"momentId":"G4.m08"},{"lineId":"G4.13","speaker":"Donnie","what":"line","startTick":2245,"setOffTick":2019,"endTick":2381,"cutTick":null,"momentId":"G4.m08"},{"lineId":"G4.14","speaker":"Vince","what":"line","startTick":2426,"setOffTick":2019,"endTick":2510,"cutTick":null,"momentId":"G4.m08"},{"lineId":"G3.08","speaker":"Donnie","what":"line","startTick":2516,"setOffTick":2206,"endTick":2728,"cutTick":null,"momentId":"G3.m07"}],"events":[{"event":"buy.card","man":null,"moment":"G1.m01","raisedTick":30,"dispatchedTick":30,"givenTick":31},{"event":"buy.flare","man":null,"moment":null,"raisedTick":827,"dispatchedTick":826,"givenTick":827},{"event":"buy.ball","man":null,"moment":"G3.m06","raisedTick":1628,"dispatchedTick":1627,"givenTick":1628},{"event":"use.flare.strike","man":null,"moment":"G4.m08","raisedTick":2019,"dispatchedTick":2019,"givenTick":2020},{"event":"use.ball.catch.donnie","man":"Donnie","moment":"G3.m07","raisedTick":2206,"dispatchedTick":2206,"givenTick":2207}]}
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/ball-answer-b14927/answer.test.ts [2m([22m[2m5 tests[22m[2m | [22m[31m5 failed[39m[2m)[22m[33m 5997[2mms[22m[39m
+[31m   [31m×[31m another Donnie moment with the same stamp does not spend the catch[39m[32m 12[2mms[22m[39m
+[31m   [31m×[31m a catch line only belongs to its cause, not another ball held at the same time[39m[32m 3[2mms[22m[39m
+[31m   [31m×[31m a late previous throw cannot spend a new catch; older unstamped recordings keep the moment[39m[32m 2[2mms[22m[39m
+[31m   [31m×[31m unrelated speech postpones silence, cut lines and sounds do not, the cap stands[39m[32m 7[2mms[22m[39m
+[31m   [31m×[31m Donnie keeps the paid ball through his flare remark and throws it back after the catch reply[39m[33m 5971[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 5 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/ball-answer-b14927/answer.test.ts[2m > [22manother Donnie moment with the same stamp does not spend the catch
+[31m[1mAssertionError[22m: expected { 'bought.1': 201 } to deeply equal { 'bought.1': 356 }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "bought.1": 356,[39m
+[31m+   "bought.1": 201,[39m
+[2m  }[22m
+
+[36m [2m❯[22m tests/ball-answer-b14927/answer.test.ts:[2m38:36[22m[39m
+    [90m 36|[39m
+    [90m 37|[39m it("another Donnie moment with the same stamp does not spend the catch…
+    [90m 38|[39m   [34mexpect[39m([34mreturns[39m([other[33m,[39m answer]))[33m.[39m[34mtoEqual[39m({ [32m"bought.1"[39m[33m:[39m [34m356[39m })[33m;[39m
+    [90m   |[39m                                    [31m^[39m
+    [90m 39|[39m })[33m;[39m
+    [90m 40|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/ball-answer-b14927/answer.test.ts[2m > [22ma catch line only belongs to its cause, not another ball held at the same time
+[31m[1mAssertionError[22m: expected { 'bought.1': 221, 'bought.2': 236 } to deeply equal { 'bought.1': 356, 'bought.2': 475 }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "bought.1": 356,[39m
+[32m-   "bought.2": 475,[39m
+[31m+   "bought.1": 221,[39m
+[31m+   "bought.2": 236,[39m
+[2m  }[22m
+
+[36m [2m❯[22m tests/ball-answer-b14927/answer.test.ts:[2m42:35[22m[39m
+    [90m 40|[39m
+    [90m 41|[39m it("a catch line only belongs to its cause, not another ball held at t…
+    [90m 42|[39m   expect(returns([answer], true)).toEqual({ "bought.1": 356, "bought.2…
+    [90m   |[39m                                   [31m^[39m
+    [90m 43|[39m   expect(returns([{ ...answer, setOffTick: 116 }], true)).toEqual({ "b…
+    [90m 44|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/ball-answer-b14927/answer.test.ts[2m > [22ma late previous throw cannot spend a new catch; older unstamped recordings keep the moment
+[31m[1mAssertionError[22m: expected { 'bought.1': 221 } to deeply equal { 'bought.1': 475 }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "bought.1": 475,[39m
+[31m+   "bought.1": 221,[39m
+[2m  }[22m
+
+[36m [2m❯[22m tests/ball-answer-b14927/answer.test.ts:[2m47:52[22m[39m
+    [90m 45|[39m
+    [90m 46|[39m it("a late previous throw cannot spend a new catch; older unstamped re…
+    [90m 47|[39m   expect(returns([{ ...answer, setOffTick: 12 }])).toEqual({ "bought.1…
+    [90m   |[39m                                                    [31m^[39m
+    [90m 48|[39m   [35mconst[39m { setOffTick[33m,[39m [33m...[39mlegacy } [33m=[39m answer[33m;[39m
+    [90m 49|[39m   [34mexpect[39m([34mreturns[39m([legacy]))[33m.[39m[34mtoEqual[39m({ [32m"bought.1"[39m[33m:[39m [34m356[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/ball-answer-b14927/answer.test.ts[2m > [22munrelated speech postpones silence, cut lines and sounds do not, the cap stands
+[31m[1mAssertionError[22m: expected { 'bought.1': 201 } to deeply equal { 'bought.1': 320 }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "bought.1": 320,[39m
+[31m+   "bought.1": 201,[39m
+[2m  }[22m
+
+[36m [2m❯[22m tests/ball-answer-b14927/answer.test.ts:[2m54:28[22m[39m
+    [90m 52|[39m
+    [90m 53|[39m it("unrelated speech postpones silence, cut lines and sounds do not, t…
+    [90m 54|[39m   [34mexpect[39m([34mreturns[39m([other]))[33m.[39m[34mtoEqual[39m({ [32m"bought.1"[39m[33m:[39m [34m200[39m [33m+[39m wait })[33m;[39m
+    [90m   |[39m                            [31m^[39m
+    [90m 55|[39m   expect(returns([{ ...answer, startTick: 130, cutTick: 140 }, { ...an…
+    [90m 56|[39m     [33m.[39m[34mtoEqual[39m({ [32m"bought.1"[39m[33m:[39m [34m101[39m [33m+[39m wait })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/ball-answer-b14927/answer.test.ts[2m > [22mDonnie keeps the paid ball through his flare remark and throws it back after the catch reply
+[31m[1mAssertionError[22m: expected 2382 to be greater than 2728[39m
+[36m [2m❯[22m tests/ball-answer-b14927/answer.test.ts:[2m134:24[22m[39m
+    [90m132|[39m   expect(own.endTick + 2 - held).toBeLessThan(config.clock.tickHz * BA…
+    [90m133|[39m   [34mexpect[39m(returnsAt)[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m134|[39m   [34mexpect[39m(returnsAt[[34m0[39m])[33m.[39m[34mtoBeGreaterThan[39m(own[33m.[39mendTick)[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m135|[39m   [34mexpect[39m(returnsAt[[34m0[39m])[33m.[39m[34mtoBeLessThanOrEqual[39m(own[33m.[39mendTick [33m+[39m [34m2[39m)[33m;[39m
+    [90m136|[39m   [34mexpect[39m(air)[33m.[39m[34mtoBe[39m(returnsAt[[34m0[39m] [33m+[39m [34m1[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m5 failed[39m[22m[90m (5)[39m
+[2m   Start at [22m 23:25:55
+[2m   Duration [22m 10.18s[2m (transform 3.20s, setup 0ms, import 3.98s, tests 6.00s, environment 0ms)[22m
+
+Exit 1
+Sun Dec 20 23:26:05 UTC 2026

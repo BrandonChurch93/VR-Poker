@@ -1,0 +1,27 @@
+Sun Dec 20 23:26:29 UTC 2026
+51c863bfba6a425f1586e9c485e21898f0096734
+891786d4cb8f6f7d89576615d9bd77d21cedf4a2
+Clean tree 65s estimate 130s cap
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20266885120 5860917248  78% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/ball-answer-b14927
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/nut[39m
+
+[90mstdout[2m | tests/ball-answer-b14927/answer.test.ts[2m > [22m[2mDonnie keeps the paid ball through his flare remark and throws it back after the catch reply
+[22m[39mgrips [33m2009[39m bought.1 bought.2 bought.1 bought.2
+receipt {"flare":"bought.1","id":"bought.2","strike":2009,"toss":2147,"trace":[[2205,"hit","Donnie","idle"],[2777,"landed","floor","idle"],[2824,"landed","floor","idle"],[2837,"hit","wall","idle"],[2860,"landed","floor","idle"],[2887,"landed","floor","idle"],[2887,"left_table","floor","idle"],[2907,"landed","floor","idle"],[2922,"landed","floor","idle"],[2932,"landed","floor","idle"],[2940,"landed","floor","idle"],[2945,"landed","floor","idle"]],"held":2206,"returnsAt":[2729],"air":2730,"words":[{"lineId":"E3.04","speaker":"Donnie","what":"line","startTick":12,"setOffTick":0,"endTick":96,"cutTick":null,"momentId":"E3.m01"},{"lineId":"G1.01","speaker":"Sal","what":"line","startTick":102,"setOffTick":30,"endTick":470,"cutTick":null,"momentId":"G1.m01"},{"lineId":"A1.01","speaker":"Sal","what":"line","startTick":470,"setOffTick":470,"endTick":542,"cutTick":null,"momentId":"A1.m01"},{"lineId":"A1.10","speaker":"Sal","what":"line","startTick":962,"setOffTick":962,"endTick":1094,"cutTick":null,"momentId":"A1.m02"},{"lineId":"A1.11","speaker":"Sal","what":"line","startTick":1502,"setOffTick":1502,"endTick":1658,"cutTick":null,"momentId":"A1.m03"},{"lineId":"G3.07","speaker":"Donnie","what":"line","startTick":1658,"setOffTick":1627,"endTick":1818,"cutTick":null,"momentId":"G3.m06"},{"lineId":"G4.12","speaker":"Sal","what":"line","startTick":2020,"setOffTick":2019,"endTick":2200,"cutTick":null,"momentId":"G4.m08"},{"lineId":"G4.13","speaker":"Donnie","what":"line","startTick":2245,"setOffTick":2019,"endTick":2381,"cutTick":null,"momentId":"G4.m08"},{"lineId":"G4.14","speaker":"Vince","what":"line","startTick":2426,"setOffTick":2019,"endTick":2510,"cutTick":null,"momentId":"G4.m08"},{"lineId":"G3.08","speaker":"Donnie","what":"line","startTick":2516,"setOffTick":2206,"endTick":2728,"cutTick":null,"momentId":"G3.m07"}],"events":[{"event":"buy.card","man":null,"moment":"G1.m01","raisedTick":30,"dispatchedTick":30,"givenTick":31},{"event":"buy.flare","man":null,"moment":null,"raisedTick":827,"dispatchedTick":826,"givenTick":827},{"event":"buy.ball","man":null,"moment":"G3.m06","raisedTick":1628,"dispatchedTick":1627,"givenTick":1628},{"event":"use.flare.strike","man":null,"moment":"G4.m08","raisedTick":2019,"dispatchedTick":2019,"givenTick":2020},{"event":"use.ball.catch.donnie","man":"Donnie","moment":"G3.m07","raisedTick":2206,"dispatchedTick":2206,"givenTick":2207}]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/ball-answer-b14927/answer.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 6477[2mms[22m[39m
+   [33m[2m✓[22m[39m Donnie keeps the paid ball through his flare remark and throws it back after the catch reply [33m 6405[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 23:26:32
+[2m   Duration [22m 12.68s[2m (transform 4.98s, setup 0ms, import 5.98s, tests 6.48s, environment 0ms)[22m
+
+Exit 0
+Sun Dec 20 23:26:45 UTC 2026

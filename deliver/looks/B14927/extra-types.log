@@ -1,0 +1,22 @@
+Sun Dec 20 23:31:02 UTC 2026
+fcb58f0448cfb15327f9371f9b3284c4f62b51e1
+891786d4cb8f6f7d89576615d9bd77d21cedf4a2
+Clean tree 45s estimate 90s cap
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20266958848 5860843520  78% /
+[eval]:1
+const ts=require("typescript"),f="tests/ball-answer-b14927/fallback.test.ts",c=ts.parseJsonConfigFileContent(ts.readConfigFile("tsconfig.json",ts.sys.readFile).config,ts.sys,process.cwd()),p=ts.createProgram(c.fileNames,c.options),s=p.getSourceFile(f);if(!s)throw Error(f);let d=ts.getPreEmitDiagnostics(p,s);console.log(f,d.length,"diagnostics (new file only, project options)");for(const e of d)console.log(ts.flattenDiagnosticMessageText(e.messageText," "));process.exitCode=d.length?1:0
+                                                                                                                                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'readFile')
+    at [eval]:1:151
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:118:14
+    at [eval]-wrapper:6:24
+    at runScript (node:internal/process/execution:101:62)
+    at evalScript (node:internal/process/execution:133:3)
+    at node:internal/main/eval_string:51:3
+
+Node.js v20.20.2
+Exit 1
+Sun Dec 20 23:31:02 UTC 2026

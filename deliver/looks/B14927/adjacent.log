@@ -1,0 +1,315 @@
+Sun Dec 20 23:26:49 UTC 2026
+51c863bfba6a425f1586e9c485e21898f0096734
+891786d4cb8f6f7d89576615d9bd77d21cedf4a2
+Clean tree 300s estimate 600s cap
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20266848256 5860954112  78% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/shop.ballback.test.ts tests/shop.ballback.listread.test.ts tests/shop.ballplayed.test.ts tests/shop.ballhead.test.ts tests/shop.catch.test.ts tests/table.ballback.test.ts tests/men.catches.test.ts tests/flight-tracking/looseball.test.ts tests/paid-flights-b14865/ tests/use-matrix-b14857/ball.test.ts tests/shop.items.test.ts tests/shop.temper.test.ts tests/shop.laststep.test.ts tests/shop.flare-order.test.ts tests/purchase-speech/donnie.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/nut[39m
+
+[90mstdout[2m | tests/shop.ballback.test.ts[2m > [22m[2mthe catch and the giving back by their own steps (no night)[2m > [22m[2m(4a) Donnie: he gives it back when he has said his line (never before holdSeconds, never later than mostHoldSeconds); his throw reaches the place before the player's chest in flySeconds
+[22m[39mMEASURED Donnie's throw by the sum: from 0.45,1.03,0.14 at -0.83,2.61,1.02 m/s (2.92 m/s), its top 1.38 m over the floor, at 0, 0.98, 0.7 after 0.55 s
+
+[90mstdout[2m | tests/shop.ballback.test.ts[2m > [22m[2mVince's roll finds the way that runs farthest free[2m > [22m[2m(4e) THE SHORT ROLL (the lead's B8045): the felt's edge walled off and the player's reach handed in, Vince does not throw: he sets the ball down on a free place no farther than armM from his hand and rolls it a way that is free to shortM past its end, leastM long or longer, back toward the player, ending inside the reach, at the speed that stops it there; no reach in his reach, or no free place: he throws
+[22m[39mMEASURED the short roll behind the wall: from -0.36, -0.06 (298 mm from his hand) 220 mm at 0.80 m/s to -0.28, 0.15
+
+[90mstdout[2m | tests/shop.ballback.test.ts[2m > [22m[2mthe catch in the real night: the player's own hand throws the bought ball at a man[2m > [22m[2m(4) the ball at Donnie is named once and taken away, use.ball.catch.donnie once with catch.palm, it is drawn in his hand, the giving back is said once, and BY THE TABLE'S OWN READ it is in the air again on the next tick, where the shop said, a thing of the room; it is drawn in his hand no tick longer
+[22m[39mMEASURED a ball at Donnie: hit Donnie@1101 at 0.65, 0.89, 0.14 (he was "idle", cards none, carried nothing, hand handL 0.55, 0.79, 0.17); wall@1478 at -1.03, 0.15, 1.97; had by Donnie from 1102 over 0.55, 0.79, 0.17; named 1101; away from 1102; back said @1343 from 0.45, 1.03, 0.14 at -0.83, 2.61, 1.02 m/s; in the air again 1344; events use.ball.catch.donnie@1102; sounds catch.palm@1102, ball.floor@1391, ball.floor@1438, ball.floor@1474, ball.wall@1478, ball.floor@1501, ball.floor@1521, ball.floor@1536, ball.floor@1546, ball.floor@1554, ball.floor@1559; his lines G3.08@1130 to 1342; landed floor@1391, floor@1438, floor@1474, floor@1501, floor@1521, floor@1536, floor@1546, floor@1554, floor@1559; ends floor at -1.23, 0.03, 1.85
+
+[90mstdout[2m | tests/shop.ballback.test.ts[2m > [22m[2mthe catch in the real night: the player's own hand throws the bought ball at a man[2m > [22m[2m(5) Donnie catches it, has it in his hand while he says his line, then throws it: it comes over the table to the player's side and meets no man on the way
+[22m[39mMEASURED a ball at Donnie: hit Donnie@1101 at 0.65, 0.89, 0.14 (he was "idle", cards none, carried nothing, hand handL 0.55, 0.79, 0.17); wall@1478 at -1.03, 0.15, 1.97; had by Donnie from 1102 over 0.55, 0.79, 0.17; named 1101; away from 1102; back said @1343 from 0.45, 1.03, 0.14 at -0.83, 2.61, 1.02 m/s; in the air again 1344; events use.ball.catch.donnie@1102; sounds catch.palm@1102, ball.floor@1391, ball.floor@1438, ball.floor@1474, ball.wall@1478, ball.floor@1501, ball.floor@1521, ball.floor@1536, ball.floor@1546, ball.floor@1554, ball.floor@1559; his lines G3.08@1130 to 1342; landed floor@1391, floor@1438, floor@1474, floor@1501, floor@1521, floor@1536, floor@1546, floor@1554, floor@1559; ends floor at -1.23, 0.03, 1.85
+MEASURED Donnie has it 241 ticks (4.02 s); his line of the catch: G3.08 from 1130 to 1342
+MEASURED Donnie's throw in the night: 33 ticks on the ball is at 0.00, 0.96, 0.70 (air), 23 mm from 0, 0.98, 0.7; it ends floor at -1.23, 0.03, 1.85
+
+[90mstdout[2m | tests/shop.ballback.test.ts[2m > [22m[2mthe catch in the real night: the player's own hand throws the bought ball at a man[2m > [22m[2m(6) Vince catches it and has it holdSeconds; on this night's full felt no way from the felt's edge is free, so he rolls it the short way (the lead's B8045; script G3.m09): set on a free place his arm reaches, level, it runs on the felt, meets no man, moves nothing that stood by its way, and comes to rest on the table inside the player's reach
+[22m[39mMEASURED a ball at Vince: hit Vince@1122 at -0.64, 0.88, 0.11 (he was "idle", cards none, carried nothing, hand handR -0.55, 0.79, 0.17); had by Vince from 1123 over -0.55, 0.79, 0.17; named 1122; away from 1123; back said @1171 from -0.18, 0.77, 0.02 at 0.81, 0.00, 0.68 m/s; in the air again 1172; events use.ball.catch.vince@1123; sounds catch.palm@1123; his lines G3.10@1135 to 1207; landed nowhere; ends table at 0.16, 0.77, 0.30
+MEASURED Vince's roll in the night: 112 things stand on the felt; set down at -0.18, 0.77, 0.02, 399 mm from his hand, at 1.06 m/s for 380 mm to 0.11, 0.26; it ends table at 0.16, 0.77, 0.30, 61 mm from there, 441 mm run; 8 things stood within 0.12 m of its way, moved: none
+
+[90mstdout[2m | tests/shop.ballback.test.ts[2m > [22m[2mthe catch in the real night: the player's own hand throws the bought ball at a man[2m > [22m[2m(7) Sal never catches it: the ball at Sal is named to nobody and bounces off him as before
+[22m[39mMEASURED a ball at Sal: hit Sal@1119 at 0.02, 0.88, -0.61 (he was "idle", cards none, carried nothing, hand none); had by no man; named never; away from -1; back said never; in the air again -1; events use.ball.hit.sal@1119; sounds hit.body@1119, ball.table@1125, ball.table@1138, ball.table@1148, ball.table@1156, ball.table@1161; his lines A1.10@998 to 1130; landed rail@1125, rail@1138, felt@1148, felt@1156, felt@1161; ends table at 0.03, 0.77, -0.46
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.ballback.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 9750[2mms[22m[39m
+     [33m[2m✓[22m[39m (4e) THE SHORT ROLL (the lead's B8045): the felt's edge walled off and the player's reach handed in, Vince does not throw: he sets the ball down on a free place no farther than armM from his hand and rolls it a way that is free to shortM past its end, leastM long or longer, back toward the player, ending inside the reach, at the speed that stops it there; no reach in his reach, or no free place: he throws [33m 323[2mms[22m[39m
+     [33m[2m✓[22m[39m (4) the ball at Donnie is named once and taken away, use.ball.catch.donnie once with catch.palm, it is drawn in his hand, the giving back is said once, and BY THE TABLE'S OWN READ it is in the air again on the next tick, where the shop said, a thing of the room; it is drawn in his hand no tick longer [33m 3642[2mms[22m[39m
+     [33m[2m✓[22m[39m (5) Donnie catches it, has it in his hand while he says his line, then throws it: it comes over the table to the player's side and meets no man on the way [33m 2485[2mms[22m[39m
+     [33m[2m✓[22m[39m (6) Vince catches it and has it holdSeconds; on this night's full felt no way from the felt's edge is free, so he rolls it the short way (the lead's B8045; script G3.m09): set on a free place his arm reaches, level, it runs on the felt, meets no man, moves nothing that stood by its way, and comes to rest on the table inside the player's reach [33m 1876[2mms[22m[39m
+     [33m[2m✓[22m[39m (7) Sal never catches it: the ball at Sal is named to nobody and bounces off him as before [33m 1385[2mms[22m[39m
+[90mstdout[2m | tests/shop.catch.test.ts[2m > [22m[2mthe catch by its own steps (sticksStep; no night)[2m > [22m[2m(3) Vince: caught, held holdSeconds, then in the air flySeconds on the straight way from where he caught it, and it stands in the bull with its point in the face
+[22m[39mMEASURED Vince's throw: from -0.95, 1.25, -0.35 to the board 1.70 m in 12 ticks (8.5 m/s); held 24 ticks; hit to board 37 ticks (0.62 s; his line G3.05 lands "a beat", 0.75 s, after the hit)
+
+[90mstdout[2m | tests/shop.catch.test.ts[2m > [22m[2mthe catch in the real night: the player's own hand throws a bought dart at a man[2m > [22m[2m(4) the table AS IT IS (from the table's 519fbec2f8): the dart is named once and taken away, use.darts.hit.<man> once, and the catch is heard (catch.palm)
+[22m[39mMEASURED the table as it is, a dart at Sal: hit on Sal@1100; named on 1100; events use.darts.hit.sal@1101; sounds catch.palm@1101; the dart ended "away"
+MEASURED the table as it is, a dart at Vince: hit on Vince@1103; named on 1103; events use.darts.hit.vince@1104; sounds catch.palm@1104, darts.board@1140; the dart ended "away"
+
+[90mstdout[2m | tests/shop.catch.test.ts[2m > [22m[2mthe catch in the real night: the player's own hand throws a bought dart at a man[2m > [22m[2m(5) the table's half played: Sal catches it (catch.palm on the tick after the hit, use.darts.hit.sal once, no darts.bounce off him, the dart gone and not drawn again)
+[22m[39mMEASURED the table's half played, a dart at Sal: hit@1100; named on 1100; events use.darts.hit.sal@1101; sounds catch.palm@1101
+
+[90mstdout[2m | tests/shop.catch.test.ts[2m > [22m[2mthe catch in the real night: the player's own hand throws a bought dart at a man[2m > [22m[2m(6) the table's half played: Vince catches it and throws it into the bull (catch.palm, then darts.board when it stands; no use.darts.bull; drawn on its way and in the board)
+[22m[39mMEASURED the table's half played, a dart at Vince: hit@1103; named on 1103; events use.darts.hit.vince@1104; sounds catch.palm@1104, darts.board@1140; rows seen@1128 from tick 1128 stands 1140; drawn on 300 ticks from 1128
+MEASURED Vince's throw in the night: caught 2.21 m from where it stands; hit 1103, in the board 1140: 0.62 s
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.catch.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 8433[2mms[22m[39m
+     [33m[2m✓[22m[39m (4) the table AS IT IS (from the table's 519fbec2f8): the dart is named once and taken away, use.darts.hit.<man> once, and the catch is heard (catch.palm) [33m 5268[2mms[22m[39m
+     [33m[2m✓[22m[39m (5) the table's half played: Sal catches it (catch.palm on the tick after the hit, use.darts.hit.sal once, no darts.bounce off him, the dart gone and not drawn again) [33m 1676[2mms[22m[39m
+     [33m[2m✓[22m[39m (6) the table's half played: Vince catches it and throws it into the bull (catch.palm, then darts.board when it stands; no use.darts.bull; drawn on its way and in the board) [33m 1480[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.items.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 95[2mms[22m[39m
+[90mstdout[2m | tests/use-matrix-b14857/ball.test.ts
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[90mstdout[2m | tests/use-matrix-b14857/ball.test.ts[2m > [22m[2mthe first paid ball keeps its Sal hit when the same controller releases another paid ball in flight
+[22m[39mB14863-stock {"overlap":false,"receipts":[["ball",1,"house"],["ball",1,"house"]],"paid":[[194,"ball",1,"house"],[940,"ball",1,"house"]],"orders":[{"uid":"bought.1","item":"ball","tick":880},{"uid":"bought.2","item":"ball","tick":1527}],"balls":[["bought.1","bought.1",[0.21,0.77,0.12],"table",true],["bought.2","bought.2",[-0.18,0.77,0.07],"table",true]]}
+B14863 {"overlap":false,"receipts":[["ball",1,"house"],["ball",1,"house"]],"paid":[[194,"ball",1,"house"],[940,"ball",1,"house"]],"changes":[[1593,"bought.1"],[1680,null]],"flight":{"id":"bought.1","launch":1680,"from":[0,1.2176437499999997,0.38938390575520837],"v":[0,1.9177499999999998,-2.1367875593750005],"hit":{"what":"hit","id":"bought.1","at":[-0.00009590270177481375,1.1748937499999996,-0.46346812834808615],"speed":2.1194067474557894,"on":"Sal","tick":1705}},"release":["bought.1",1680],"other":null,"spareId":"bought.2","blend":0,"next":1700,"firstInAir":true,"latest":["bought.1",1680],"air":[],"tracking":true,"extent":0.48999999999999994,"peakStep":0.06629715303088067,"peakHead":0.004585970221529721,"contacts":[{"what":"hit","id":"bought.1","at":[-0.00009590270177481375,1.1748937499999996,-0.46346812834808615],"speed":2.1194067474557894,"on":"Sal","tick":1705},{"what":"landed","id":"bought.1","at":[-0.011236372871448587,0.7856,-0.3888434999139241],"speed":3.47775,"on":"felt","tick":1713},{"what":"landed","id":"bought.1","at":[-0.04508117620476654,0.77,-0.1621335105948555],"speed":2.7054375,"on":"felt","tick":1746},{"what":"landed","id":"bought.1","at":[-0.06591547589628852,0.77,-0.022574600648837026],"speed":2.058421875,"on":"felt","tick":1771},{"what":"landed","id":"bought.1","at":[-0.07803851403984263,0.77,0.05863177602802726],"speed":1.4809335937499999,"on":"felt","tick":1789}],"heard":[{"tick":1705,"by":"throw","what":"ball.throw_at_man"}],"events":[{"event":"use.ball.head.sal","man":"Sal","moment":"G3.m08","raisedTick":1705,"dispatchedTick":1705,"givenTick":1706}],"game":[[0,"stare.start",0],[51,"buy.card",50],[235,"stare.end",235],[407,"stare.start",407],[880,"buy.ball",879],[979,"stare.end",979],[1159,"stare.start",1159],[1527,"buy.again",1526],[1570,"stare.end",1570],[1634,"stare.start",1634],[1706,"use.ball.head.sal",1705]],"lines":[],"sound":[[1705,"ball.head","Sal"],[1713,"ball.table","ball"],[1746,"ball.table","ball"],[1771,"ball.table","ball"],[1789,"ball.table","ball"]],"before":0,"after":1}
+B14863-path {"overlap":false,"path":[[1676,"bought.1",1,null,["bought.1","hand",[0,1.04625,0.5675],[0,0,0]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1677,"bought.1",1,null,["bought.1","hand",[0,1.0925,0.52],[0,0,0]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1678,"bought.1",1,null,["bought.1","hand",[0,1.13875,0.4725],[0,0,0]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1679,"bought.1",1,null,["bought.1","hand",[0,1.185,0.425],[0,0,0]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1680,null,0,"bought.1",["bought.1","air",[0,1.2176437499999997,0.38938390575520837],[0,1.9177499999999998,-2.1367875593750005]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1681,null,0,"bought.1",["bought.1","air",[0,1.2475624999999995,0.35377968255249564],[0,1.7542499999999999,-2.136075356210419]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1682,null,0,"bought.1",["bought.1","air",[0,1.2747562499999994,0.3181873264351776],[0,1.5907499999999999,-2.1353633904271088]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1683,null,0,"bought.1",["bought.1","air",[0,1.2992249999999994,0.2826068334478889],[0,1.42725,-2.1346516619459495]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1684,null,0,"bought.1",["bought.1","air",[0,1.3209687499999996,0.2470381996365822],[0,1.26375,-2.133940170687847]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1685,null,0,"bought.1",["bought.1","air",[0,1.3399874999999999,0.2114814210485283],[0,1.10025,-2.1332289165737337]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1686,null,0,"bought.1",["bought.1","air",[0,1.3562812499999999,0.17593649373231549],[0,0.93675,-2.132517899524568]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1687,null,0,"bought.1",["bought.1","air",[0,1.36985,0.14040341373784898],[0,0.77325,-2.131807119461335]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1688,null,0,"bought.1",["bought.1","air",[0,1.3806937499999998,0.10488217711635062],[0,0.60975,-2.1310965763050453]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1689,null,0,"bought.1",["bought.1","air",[0,1.3888124999999998,0.0693727799203584],[0,0.44625000000000004,-2.1303862699767375]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1690,null,0,"bought.1",["bought.1","air",[0,1.3942062499999999,0.03387521820372603],[0,0.28275000000000006,-2.1296762003974754]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1691,null,0,"bought.1",["bought.1","air",[0,1.3968749999999999,-0.001610511978377513],[0,0.11925000000000006,-2.1289663674883488]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1692,null,0,"bought.1",["bought.1","air",[0,1.3968187499999998,-0.03708441456946841],[0,-0.04424999999999994,-2.128256771170474]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1693,null,0,"bought.1",["bought.1","air",[0,1.3940374999999998,-0.07254649351174847],[0,-0.20774999999999993,-2.127547411364994]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1694,null,0,"bought.1",["bought.1","air",[0,1.38853125,-0.10799675274610551],[0,-0.3712499999999999,-2.126838287993078]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1695,null,0,"bought.1",["bought.1","air",[0,1.3802999999999999,-0.14343519621211387],[0,-0.53475,-2.126129400975922]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1696,null,0,"bought.1",["bought.1","air",[0,1.3693437499999999,-0.17886182784803473],[0,-0.6982499999999999,-2.1254207502347464]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1697,null,0,"bought.1",["bought.1","air",[0,1.3556625,-0.2142766515908167],[0,-0.8617499999999999,-2.1247123356908]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1698,null,0,"bought.1",["bought.1","air",[0,1.3392562499999998,-0.24967967137609623],[0,-1.02525,-2.124004157265357]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1699,null,0,"bought.1",["bought.1","air",[0,1.320125,-0.2850708911381979],[0,-1.18875,-2.1232962148797174]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1700,null,0,"bought.1",["bought.1","air",[0,1.2982687499999996,-0.32045031481013503],[0,-1.35225,-2.122588508455208]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1701,null,0,"bought.1",["bought.1","air",[0,1.2736874999999994,-0.3558179463236099],[0,-1.51575,-2.1218810379131816]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1702,null,0,"bought.1",["bought.1","air",[0,1.2463812499999993,-0.39117378960901444],[0,-1.67925,-2.1211738031750174]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1703,null,0,"bought.1",["bought.1","air",[0,1.2163499999999994,-0.42651784859543057],[0,-1.8427499999999999,-2.1204668041621204]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1704,null,0,"bought.1",["bought.1","air",[0,1.1835937499999996,-0.46185012721063073],[0,-2.00625,-2.119760040795922]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1705,null,0,"bought.1",["bought.1","air",[-0.001080169318952965,1.1481124999999996,-0.4568750017144353],[-0.07873695436984193,-2.16975,0.527420824650804]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1706,null,0,"bought.1",["bought.1","air",[-0.002392123839366603,1.1099062499999997,-0.44808685210160315],[-0.07871071090552294,-2.33325,0.5272450323598322]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1707,null,0,"bought.1",["bought.1","air",[-0.0037036410780499508,1.0689749999999993,-0.43930163162785996],[-0.0786844761882964,-2.49675,0.5270692986614077]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1708,null,0,"bought.1",["bought.1","air",[-0.005014721180751438,1.0253187499999992,-0.43051933931690745],[-0.07865825021524686,-2.66025,0.5268936235360011]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1709,null,0,"bought.1",["bought.1","air",[-0.006325364293170916,0.9789374999999991,-0.42173997419277265],[-0.07863203298345985,-2.82375,0.5267180069640898]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1710,null,0,"bought.1",["bought.1","air",[-0.007635570560959676,0.9298312499999992,-0.412963535279808],[-0.07860582449002183,-2.98725,0.5265424489261575]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1711,null,0,"bought.1",["bought.1","air",[-0.00894534012972046,0.8779999999999992,-0.404190021602691],[-0.07857962473202029,-3.15075,0.5263669494026947]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1712,null,0,"bought.1",["bought.1","air",[-0.010254673145007477,0.8234437499999991,-0.3954194321864245],[-0.07855343370654363,-3.31425,0.526191508374198]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1713,null,0,"bought.1",["bought.1","air",[-0.011498130376150857,0.7964679687499999,-0.3870901128278535],[-0.06282180112854503,2.6083125,0.4208129006569366]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1714,null,0,"bought.1",["bought.1","air",[-0.012544898651997321,0.8378960937499998,-0.3800783177732469],[-0.06280086227321888,2.4448125,0.4206726413792982]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1715,null,0,"bought.1",["bought.1","air",[-0.013591318034162067,0.8765992187499999,-0.37306885978888643],[-0.06277993039692954,2.2813125,0.4205324288508563]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1716,null,0,"bought.1",["bought.1","air",[-0.014637388638933298,0.9125773437499999,-0.36606173809581355],[-0.06275900549735085,2.1178125,0.42039226305602906]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1717,null,0,"bought.1",["bought.1","air",[-0.015683110582560455,0.9458304687499999,-0.35905695191532944],[-0.06273808757215743,1.9543125,0.4202521439792399]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1718,null,0,"bought.1",["bought.1","air",[-0.016728483981254236,0.9763585937499999,-0.3520545004689948],[-0.0627171766190247,1.7908125,0.4201120716049175]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1719,null,0,"bought.1",["bought.1","air",[-0.017773508951186602,1.0041617187499998,-0.34505438297862967],[-0.06269627263562882,1.6273125,0.41997204591749565]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1720,null,0,"bought.1",["bought.1","air",[-0.018818185608490794,1.0292398437499997,-0.33805659866631366],[-0.06267537561964674,1.4638125,0.41983206690141334]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]]]}
+B14863-stock {"overlap":true,"receipts":[["ball",1,"house"],["ball",1,"house"]],"paid":[[194,"ball",1,"house"],[940,"ball",1,"house"]],"orders":[{"uid":"bought.1","item":"ball","tick":880},{"uid":"bought.2","item":"ball","tick":1527}],"balls":[["bought.1","bought.1",[0.21,0.77,0.12],"table",true],["bought.2","bought.2",[-0.18,0.77,0.07],"table",true]]}
+B14863 {"overlap":true,"receipts":[["ball",1,"house"],["ball",1,"house"]],"paid":[[194,"ball",1,"house"],[940,"ball",1,"house"]],"changes":[[1593,"bought.1"],[1680,null],[1693,"bought.2"],[1700,null]],"flight":{"id":"bought.1","launch":1680,"from":[0,1.2176437499999997,0.38938390575520837],"v":[0,1.9177499999999998,-2.1367875593750005],"hit":{"what":"hit","id":"bought.1","at":[-0.00009590270177481375,1.1748937499999996,-0.46346812834808615],"speed":2.1194067474557894,"on":"Sal","tick":1705}},"release":["bought.1",1680],"other":"bought.2","spareId":"bought.2","blend":1,"next":1700,"firstInAir":true,"latest":["bought.2",1700],"air":[1700,1701,1702,1703,1704,1705,1706,1707,1708,1709,1710,1711,1712,1713,1714,1716,1717,1718,1719,1720,1721,1722,1723,1724,1725,1726,1727,1728,1730,1731,1732,1733,1734,1735,1736,1737,1738,1740,1741,1742,1743,1744,1745,1747,1748,1749,1750,1752,1753,1754],"tracking":true,"extent":0.48999999999999994,"peakStep":0.06629715303088067,"peakHead":0.004585970221529721,"contacts":[{"what":"hit","id":"bought.1","at":[-0.00009590270177481375,1.1748937499999996,-0.46346812834808615],"speed":2.1194067474557894,"on":"Sal","tick":1705},{"what":"landed","id":"bought.1","at":[-0.011236372871448587,0.7856,-0.3888434999139241],"speed":3.47775,"on":"felt","tick":1713},{"what":"landed","id":"bought.2","at":[-0.18,0.77,0.07],"speed":1.566,"on":"felt","tick":1715},{"what":"landed","id":"bought.2","at":[-0.18,0.77,0.07],"speed":1.1144999999999998,"on":"felt","tick":1729},{"what":"landed","id":"bought.2","at":[-0.18,0.77,0.07],"speed":0.799125,"on":"felt","tick":1739},{"what":"landed","id":"bought.1","at":[-0.04508117620476654,0.77,-0.1621335105948555],"speed":2.7054375,"on":"felt","tick":1746},{"what":"landed","id":"bought.2","at":[-0.18,0.77,0.07],"speed":0.54515625,"on":"felt","tick":1746},{"what":"landed","id":"bought.2","at":[-0.18,0.77,0.07],"speed":0.40863281249999994,"on":"felt","tick":1751},{"what":"landed","id":"bought.1","at":[-0.06591547589628852,0.77,-0.022574600648837026],"speed":2.058421875,"on":"felt","tick":1771},{"what":"landed","id":"bought.1","at":[-0.07803851403984263,0.77,0.05863177602802726],"speed":1.4809335937499999,"on":"felt","tick":1789}],"heard":[{"tick":1705,"by":"throw","what":"ball.throw_at_man"}],"events":[{"event":"use.ball.head.sal","man":"Sal","moment":"G3.m08","raisedTick":1705,"dispatchedTick":1705,"givenTick":1706}],"game":[[0,"stare.start",0],[51,"buy.card",50],[235,"stare.end",235],[407,"stare.start",407],[880,"buy.ball",879],[979,"stare.end",979],[1159,"stare.start",1159],[1527,"buy.again",1526],[1570,"stare.end",1570],[1634,"stare.start",1634],[1706,"use.ball.head.sal",1705]],"lines":[],"sound":[[1705,"ball.head","Sal"],[1713,"ball.table","ball"],[1715,"ball.table","ball"],[1729,"ball.table","ball"],[1739,"ball.table","ball"],[1746,"ball.table","ball"],[1746,"ball.table","ball"],[1751,"ball.table","ball"],[1771,"ball.table","ball"],[1789,"ball.table","ball"]],"before":0,"after":1}
+B14863-path {"overlap":true,"path":[[1676,"bought.1",1,null,["bought.1","hand",[0,1.04625,0.5675],[0,0,0]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1677,"bought.1",1,null,["bought.1","hand",[0,1.0925,0.52],[0,0,0]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1678,"bought.1",1,null,["bought.1","hand",[0,1.13875,0.4725],[0,0,0]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1679,"bought.1",1,null,["bought.1","hand",[0,1.185,0.425],[0,0,0]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1680,null,0,"bought.1",["bought.1","air",[0,1.2176437499999997,0.38938390575520837],[0,1.9177499999999998,-2.1367875593750005]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1681,null,0,"bought.1",["bought.1","air",[0,1.2475624999999995,0.35377968255249564],[0,1.7542499999999999,-2.136075356210419]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1682,null,0,"bought.1",["bought.1","air",[0,1.2747562499999994,0.3181873264351776],[0,1.5907499999999999,-2.1353633904271088]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1683,null,0,"bought.1",["bought.1","air",[0,1.2992249999999994,0.2826068334478889],[0,1.42725,-2.1346516619459495]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1684,null,0,"bought.1",["bought.1","air",[0,1.3209687499999996,0.2470381996365822],[0,1.26375,-2.133940170687847]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1685,null,0,"bought.1",["bought.1","air",[0,1.3399874999999999,0.2114814210485283],[0,1.10025,-2.1332289165737337]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1686,null,0,"bought.1",["bought.1","air",[0,1.3562812499999999,0.17593649373231549],[0,0.93675,-2.132517899524568]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1687,null,0,"bought.1",["bought.1","air",[0,1.36985,0.14040341373784898],[0,0.77325,-2.131807119461335]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1688,null,0,"bought.1",["bought.1","air",[0,1.3806937499999998,0.10488217711635062],[0,0.60975,-2.1310965763050453]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1689,null,0,"bought.1",["bought.1","air",[0,1.3888124999999998,0.0693727799203584],[0,0.44625000000000004,-2.1303862699767375]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1690,null,0,"bought.1",["bought.1","air",[0,1.3942062499999999,0.03387521820372603],[0,0.28275000000000006,-2.1296762003974754]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1691,null,0,"bought.1",["bought.1","air",[0,1.3968749999999999,-0.001610511978377513],[0,0.11925000000000006,-2.1289663674883488]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1692,null,0,"bought.1",["bought.1","air",[0,1.3968187499999998,-0.03708441456946841],[0,-0.04424999999999994,-2.128256771170474]],["bought.2","table",[-0.18,0.77,0.07],[0,0,0]]],[1693,"bought.2",0.1428571,"bought.1",["bought.1","air",[0,1.3940374999999998,-0.07254649351174847],[0,-0.20774999999999993,-2.127547411364994]],["bought.2","hand",[-0.18,0.77,0.07],[0,0,0]]],[1694,"bought.2",0.2857143,"bought.1",["bought.1","air",[0,1.38853125,-0.10799675274610551],[0,-0.3712499999999999,-2.126838287993078]],["bought.2","hand",[-0.18,0.77,0.07],[0,0,0]]],[1695,"bought.2",0.4285714,"bought.1",["bought.1","air",[0,1.3802999999999999,-0.14343519621211387],[0,-0.53475,-2.126129400975922]],["bought.2","hand",[-0.18,0.77,0.07],[0,0,0]]],[1696,"bought.2",0.5714286,"bought.1",["bought.1","air",[0,1.3693437499999999,-0.17886182784803473],[0,-0.6982499999999999,-2.1254207502347464]],["bought.2","hand",[-0.18,0.77,0.07],[0,0,0]]],[1697,"bought.2",0.7142857,"bought.1",["bought.1","air",[0,1.3556625,-0.2142766515908167],[0,-0.8617499999999999,-2.1247123356908]],["bought.2","hand",[-0.18,0.7933333,0.07],[0,0,0]]],[1698,"bought.2",0.8571429,"bought.1",["bought.1","air",[0,1.3392562499999998,-0.24967967137609623],[0,-1.02525,-2.124004157265357]],["bought.2","hand",[-0.18,0.8166666,0.07],[0,0,0]]],[1699,"bought.2",1,"bought.1",["bought.1","air",[0,1.320125,-0.2850708911381979],[0,-1.18875,-2.1232962148797174]],["bought.2","hand",[-0.18,0.84,0.07],[0,0,0]]],[1700,null,0,"bought.2",["bought.1","air",[0,1.2982687499999996,-0.32045031481013503],[0,-1.35225,-2.122588508455208]],["bought.2","air",[-0.18,0.8554562499999999,0.07],[0,0.8864999999999998,0]]],[1701,null,0,"bought.2",["bought.1","air",[0,1.2736874999999994,-0.3558179463236099],[0,-1.51575,-2.1218810379131816]],["bought.2","air",[-0.18,0.8681874999999999,0.07],[0,0.7229999999999999,0]]],[1702,null,0,"bought.2",["bought.1","air",[0,1.2463812499999993,-0.39117378960901444],[0,-1.67925,-2.1211738031750174]],["bought.2","air",[-0.18,0.8781937499999999,0.07],[0,0.5594999999999999,0]]],[1703,null,0,"bought.2",["bought.1","air",[0,1.2163499999999994,-0.42651784859543057],[0,-1.8427499999999999,-2.1204668041621204]],["bought.2","air",[-0.18,0.8854749999999999,0.07],[0,0.3959999999999999,0]]],[1704,null,0,"bought.2",["bought.1","air",[0,1.1835937499999996,-0.46185012721063073],[0,-2.00625,-2.119760040795922]],["bought.2","air",[-0.18,0.8900312499999999,0.07],[0,0.23249999999999993,0]]],[1705,null,0,"bought.2",["bought.1","air",[-0.001080169318952965,1.1481124999999996,-0.4568750017144353],[-0.07873695436984193,-2.16975,0.527420824650804]],["bought.2","air",[-0.18,0.8918624999999999,0.07],[0,0.06899999999999994,0]]],[1706,null,0,"bought.2",["bought.1","air",[-0.002392123839366603,1.1099062499999997,-0.44808685210160315],[-0.07871071090552294,-2.33325,0.5272450323598322]],["bought.2","air",[-0.18,0.8909687499999999,0.07],[0,-0.09450000000000007,0]]],[1707,null,0,"bought.2",["bought.1","air",[-0.0037036410780499508,1.0689749999999993,-0.43930163162785996],[-0.0786844761882964,-2.49675,0.5270692986614077]],["bought.2","air",[-0.18,0.8873499999999999,0.07],[0,-0.25800000000000006,0]]],[1708,null,0,"bought.2",["bought.1","air",[-0.005014721180751438,1.0253187499999992,-0.43051933931690745],[-0.07865825021524686,-2.66025,0.5268936235360011]],["bought.2","air",[-0.18,0.8810062499999999,0.07],[0,-0.42150000000000004,0]]],[1709,null,0,"bought.2",["bought.1","air",[-0.006325364293170916,0.9789374999999991,-0.42173997419277265],[-0.07863203298345985,-2.82375,0.5267180069640898]],["bought.2","air",[-0.18,0.8719374999999999,0.07],[0,-0.5850000000000001,0]]],[1710,null,0,"bought.2",["bought.1","air",[-0.007635570560959676,0.9298312499999992,-0.412963535279808],[-0.07860582449002183,-2.98725,0.5265424489261575]],["bought.2","air",[-0.18,0.8601437499999999,0.07],[0,-0.7485,0]]],[1711,null,0,"bought.2",["bought.1","air",[-0.00894534012972046,0.8779999999999992,-0.404190021602691],[-0.07857962473202029,-3.15075,0.5263669494026947]],["bought.2","air",[-0.18,0.8456249999999998,0.07],[0,-0.912,0]]],[1712,null,0,"bought.2",["bought.1","air",[-0.010254673145007477,0.8234437499999991,-0.3954194321864245],[-0.07855343370654363,-3.31425,0.526191508374198]],["bought.2","air",[-0.18,0.8283812499999998,0.07],[0,-1.0755000000000001,0]]],[1713,null,0,"bought.2",["bought.1","air",[-0.011498130376150857,0.7964679687499999,-0.3870901128278535],[-0.06282180112854503,2.6083125,0.4208129006569366]],["bought.2","air",[-0.18,0.8084124999999999,0.07],[0,-1.239,0]]],[1714,null,0,"bought.2",["bought.1","air",[-0.012544898651997321,0.8378960937499998,-0.3800783177732469],[-0.06280086227321888,2.4448125,0.4206726413792982]],["bought.2","air",[-0.18,0.7857187499999999,0.07],[0,-1.4025,0]]],[1715,null,0,"bought.2",["bought.1","air",[-0.013591318034162067,0.8765992187499999,-0.37306885978888643],[-0.06277993039692954,2.2813125,0.4205324288508563]],["bought.2","table",[-0.18,0.77,0.07],[0,1.1745,0]]],[1716,null,0,"bought.2",["bought.1","air",[-0.014637388638933298,0.9125773437499999,-0.36606173809581355],[-0.06275900549735085,2.1178125,0.42039226305602906]],["bought.2","air",[-0.18,0.78753125,0.07],[0,1.0110000000000001,0]]],[1717,null,0,"bought.2",["bought.1","air",[-0.015683110582560455,0.9458304687499999,-0.35905695191532944],[-0.06273808757215743,1.9543125,0.4202521439792399]],["bought.2","air",[-0.18,0.8023375,0.07],[0,0.8475000000000001,0]]],[1718,null,0,"bought.2",["bought.1","air",[-0.016728483981254236,0.9763585937499999,-0.3520545004689948],[-0.0627171766190247,1.7908125,0.4201120716049175]],["bought.2","air",[-0.18,0.8144187500000001,0.07],[0,0.6840000000000002,0]]],[1719,null,0,"bought.2",["bought.1","air",[-0.017773508951186602,1.0041617187499998,-0.34505438297862967],[-0.06269627263562882,1.6273125,0.41997204591749565]],["bought.2","air",[-0.18,0.823775,0.07],[0,0.5205000000000002,0]]],[1720,null,0,"bought.2",["bought.1","air",[-0.018818185608490794,1.0292398437499997,-0.33805659866631366],[-0.06267537561964674,1.4638125,0.41983206690141334]],["bought.2","air",[-0.18,0.83040625,0.07],[0,0.3570000000000002,0]]]]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/use-matrix-b14857/ball.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 6670[2mms[22m[39m
+   [33m[2m✓[22m[39m the first paid ball keeps its Sal hit when the same controller releases another paid ball in flight [33m 6629[2mms[22m[39m
+[90mstdout[2m | tests/men.catches.test.ts[2m > [22m[2mthe reply belongs to the thrown object, not a line that may be late[2m > [22m[2mrough: both wrists, hand to prop, recovery, time of speech and out-of-order seek
+[22m[39mMEASURED rough G3.04 {
+  hit: [33m1123[39m,
+  word: [33m1226[39m,
+  end: [33m1420[39m,
+  letGo: [33m1184[39m,
+  held: [33m15[39m,
+  full: [33m10[39m,
+  follow: [33mtrue[39m,
+  peak: [33m25.14020081073189[39m,
+  at: [33m1192[39m,
+  miss: [33m1.5363515252072092e-7[39m,
+  low: [33m0.1563142052609784[39m,
+  clearance: [33m0.0713142052609784[39m
+}
+MEASURED rough G3.05 {
+  hit: [33m1126[39m,
+  word: [33m1226[39m,
+  end: [33m1288[39m,
+  letGo: [33m1151[39m,
+  held: [33m6[39m,
+  full: [33m1[39m,
+  follow: [33mtrue[39m,
+  peak: [33m39.299923152419495[39m,
+  at: [33m1168[39m,
+  miss: [33m2.773044683892167e-8[39m,
+  low: [33m0.045721193680793304[39m,
+  clearance: [33m0.10532306799216848[39m
+}
+MEASURED rough G3.06 {
+  hit: [33m1100[39m,
+  word: [33m1226[39m,
+  end: [33m1466[39m,
+  letGo: [33m-1[39m,
+  held: [33m0[39m,
+  full: [33m0[39m,
+  follow: [33mfalse[39m,
+  peak: [33m17.492688486530692[39m,
+  at: [33m1208[39m,
+  miss: [33m0[39m,
+  low: [33m0.06041871451309522[39m,
+  clearance: [33m0.0992687824691939[39m
+}
+MEASURED rough G3.09 {
+  hit: [33m1142[39m,
+  word: [33m-1[39m,
+  end: [33m-1[39m,
+  letGo: [33m-1[39m,
+  held: [33m0[39m,
+  full: [33m0[39m,
+  follow: [33mfalse[39m,
+  peak: [33m54.12979136658156[39m,
+  at: [33m1176[39m,
+  miss: [33m0[39m,
+  low: [33m0.14574052235560186[39m,
+  clearance: [33m0.07062364485307956[39m
+}
+MEASURED rough G3.08 {
+  hit: [33m1124[39m,
+  word: [33m1225[39m,
+  end: [33m1479[39m,
+  letGo: [33m1480[39m,
+  held: [33m89[39m,
+  full: [33m86[39m,
+  follow: [33mtrue[39m,
+  peak: [33m36.82066531413191[39m,
+  at: [33m1156[39m,
+  miss: [33m0.004000012793825072[39m,
+  low: [33m0.08842827414298426[39m,
+  clearance: [33m0.1490572462864809[39m
+}
+MEASURED rough G3.10 {
+  hit: [33m1145[39m,
+  word: [33m1225[39m,
+  end: [33m1315[39m,
+  letGo: [33m1194[39m,
+  held: [33m12[39m,
+  full: [33m9[39m,
+  follow: [33mtrue[39m,
+  peak: [33m51.421090088090864[39m,
+  at: [33m1192[39m,
+  miss: [33m0.003599315892547375[39m,
+  low: [33m0.04199997502485897[39m,
+  clearance: [33m0.10532306799196209[39m
+}
+
+[90mstdout[2m | tests/men.catches.test.ts[2m > [22m[2mthe reply belongs to the thrown object, not a line that may be late[2m > [22m[2mfilm: both wrists, hand to prop, recovery, time of speech and out-of-order seek
+[22m[39mMEASURED film G3.04 {
+  hit: [33m1123[39m,
+  word: [33m1226[39m,
+  end: [33m1420[39m,
+  letGo: [33m1184[39m,
+  held: [33m15[39m,
+  full: [33m10[39m,
+  follow: [33mtrue[39m,
+  peak: [33m25.14020081073189[39m,
+  at: [33m1192[39m,
+  miss: [33m1.5363515252072092e-7[39m,
+  low: [33m0.1563142052609784[39m,
+  clearance: [33m0.0713142052609784[39m
+}
+MEASURED film G3.05 {
+  hit: [33m1126[39m,
+  word: [33m1226[39m,
+  end: [33m1288[39m,
+  letGo: [33m1151[39m,
+  held: [33m6[39m,
+  full: [33m1[39m,
+  follow: [33mtrue[39m,
+  peak: [33m39.299923152419495[39m,
+  at: [33m1168[39m,
+  miss: [33m2.773044683892167e-8[39m,
+  low: [33m0.045721193680793304[39m,
+  clearance: [33m0.10532306799216848[39m
+}
+MEASURED film G3.06 {
+  hit: [33m1100[39m,
+  word: [33m1226[39m,
+  end: [33m1466[39m,
+  letGo: [33m-1[39m,
+  held: [33m0[39m,
+  full: [33m0[39m,
+  follow: [33mfalse[39m,
+  peak: [33m17.49268849783758[39m,
+  at: [33m1208[39m,
+  miss: [33m0[39m,
+  low: [33m0.06041871451309522[39m,
+  clearance: [33m0.09926878246812401[39m
+}
+MEASURED film G3.09 {
+  hit: [33m1142[39m,
+  word: [33m-1[39m,
+  end: [33m-1[39m,
+  letGo: [33m-1[39m,
+  held: [33m0[39m,
+  full: [33m0[39m,
+  follow: [33mfalse[39m,
+  peak: [33m54.12979136658156[39m,
+  at: [33m1176[39m,
+  miss: [33m0[39m,
+  low: [33m0.14574052235560186[39m,
+  clearance: [33m0.07062364485307956[39m
+}
+MEASURED film G3.08 {
+  hit: [33m1124[39m,
+  word: [33m1225[39m,
+  end: [33m1479[39m,
+  letGo: [33m1480[39m,
+  held: [33m89[39m,
+  full: [33m86[39m,
+  follow: [33mtrue[39m,
+  peak: [33m36.82066531413191[39m,
+  at: [33m1156[39m,
+  miss: [33m0.004000012793824972[39m,
+  low: [33m0.08842827414298426[39m,
+  clearance: [33m0.14905724628581174[39m
+}
+MEASURED film G3.10 {
+  hit: [33m1145[39m,
+  word: [33m1225[39m,
+  end: [33m1315[39m,
+  letGo: [33m1194[39m,
+  held: [33m12[39m,
+  full: [33m9[39m,
+  follow: [33mtrue[39m,
+  peak: [33m51.421090088090864[39m,
+  at: [33m1192[39m,
+  miss: [33m0.003599315892547375[39m,
+  low: [33m0.04199997502485897[39m,
+  clearance: [33m0.10532306799196209[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/men.catches.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 24040[2mms[22m[39m
+     [33m[2m✓[22m[39m rough: both wrists, hand to prop, recovery, time of speech and out-of-order seek [33m 13239[2mms[22m[39m
+     [33m[2m✓[22m[39m film: both wrists, hand to prop, recovery, time of speech and out-of-order seek [33m 10760[2mms[22m[39m
+[90mstdout[2m | tests/shop.ballplayed.test.ts[2m > [22m[2mshop.ballplayed: the bought ball thrown at Donnie by the player's own hand is answered once[2m > [22m[2ma bounce (the throw 1,000 ticks after the ball lies: he is in a sip, no hand of his free): one row of the table's, his startle on that tick, hit.body once and no catch, use.ball.hit.donnie once, no line of his for it, his temper one step; the cards and the money as in the same night with no throw
+[22m[39mMEASURED a bounce (the throw 1,000 ticks after the ball lies: he is in a sip, no hand of his free): hit 1981 ("sip"); startledAt 1981; F1.42 acted 71 ticks from 1981; sounds hit.body@1981; events use.ball.hit.donnie; his lines none; temper 0 to 1 (no throw: 0 to 0); money Donnie 19, You 19, Vince 19, Sal 19, pot 3; 0 happenings of the game's (no throw: 0)
+
+[90mstdout[2m | tests/shop.ballplayed.test.ts[2m > [22m[2mshop.ballplayed: the bought ball thrown at Donnie by the player's own hand is answered once[2m > [22m[2ma catch (the throw 120 ticks after the ball lies: he is at rest): one row of the table's, his startle on that tick, catch.palm once and no hit.body, use.ball.catch.donnie once, one line of G3.m07, his temper not moved; the cards and the money as in the same night with no throw
+[22m[39mMEASURED a catch (the throw 120 ticks after the ball lies: he is at rest): hit 1101 ("idle"); startledAt 1101; F1.42 acted 71 ticks from 1101; sounds catch.palm@1102; events use.ball.catch.donnie; his lines G3.m07 G3.08@1130; temper 0 to 0 (no throw: 0 to 0); money Donnie 19, You 19, Vince 19, Sal 19, pot 3; 2 happenings of the game's (no throw: 2)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.ballplayed.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 9200[2mms[22m[39m
+     [33m[2m✓[22m[39m a bounce (the throw 1,000 ticks after the ball lies: he is in a sip, no hand of his free): one row of the table's, his startle on that tick, hit.body once and no catch, use.ball.hit.donnie once, no line of his for it, his temper one step; the cards and the money as in the same night with no throw [33m 6249[2mms[22m[39m
+     [33m[2m✓[22m[39m a catch (the throw 120 ticks after the ball lies: he is at rest): one row of the table's, his startle on that tick, catch.palm once and no hit.body, use.ball.catch.donnie once, one line of G3.m07, his temper not moved; the cards and the money as in the same night with no throw [33m 2950[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.temper.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/paid-flights-b14865/flight.test.ts [2m([22m[2m28 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/flight-tracking/looseball.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 13940[2mms[22m[39m
+   [33m[2m✓[22m[39m Vince: one lost sample after release preserves the knock and return [33m 8355[2mms[22m[39m
+   [33m[2m✓[22m[39m Sal: one lost sample after release preserves the knock and return [33m 5539[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.ballback.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 745[2mms[22m[39m
+     [33m[2m✓[22m[39m a ball that is away, named with a place and a speed, is in the air there on that step, going that way, with no spin, awake, in no hand, the player's; it flies on and comes to lie on the table [33m 692[2mms[22m[39m
+[90mstdout[2m | tests/shop.ballhead.test.ts[2m > [22m[2mthe ball off Sal's head[2m > [22m[2m(2) a place on the head's top, and one a ball's radius and 20 mm over it, are on his head; 40 mm further out, and his chest, are not; a world with no drawn head has none
+[22m[39mMEASURED Sal's head as drawn, tick 30: middle -0.004 1.218 -0.707, half sizes 164 243 182 mm; on the head out to 303 mm over its middle
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.ballhead.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1083[2mms[22m[39m
+     [33m[2m✓[22m[39m (1) the ball's radius here is the table's kind's; Sal's head is written as drawn on tick 30 [33m 854[2mms[22m[39m
+[90mstdout[2m | tests/shop.ballback.listread.test.ts[2m > [22m[2mthe ball at Donnie in the page's night (the list read)[2m > [22m[2mhe has it in his hand until he has said his line of the catch, which waits for Sal's lines; then he throws it
+[22m[39mMEASURED (the list read) caught 1125, given back 1480; the lines begun: Sal A1.10 1085 to 1225; Donnie G3.08 1225 to 1479
+MEASURED he has it 355 ticks (5.92 s); G3.08 began 100 ticks after the catch
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.ballback.listread.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 3146[2mms[22m[39m
+     [33m[2m✓[22m[39m he has it in his hand until he has said his line of the catch, which waits for Sal's lines; then he throws it [33m 3144[2mms[22m[39m
+[90mstdout[2m | tests/purchase-speech/donnie.test.ts[2m > [22m[2mDonnie answers the ball in his hand with his voice already decoded
+[22m[39mseated toss { at: [33m0[39m, clips: [33m20[39m, payload: [33m592[39m, opus: [33m1975672[39m }
+seated toss { at: [33m31[39m, clips: [33m26[39m, payload: [33m799[39m, opus: [33m4996333[39m }
+seated toss { at: [33m1117[39m, clips: [33m173[39m, payload: [33m5466[39m, opus: [33m7899352[39m }
+seated toss { at: [33m1154[39m, clips: [33m178[39m, payload: [33m5616[39m, opus: [33m7944125[39m }
+{
+  seat: [33m127[39m,
+  intent: [33m31[39m,
+  occupied: [33m4[39m,
+  held: [33m32[39m,
+  bought: [ { uid: [32m'bought.1'[39m, item: [32m'ball'[39m, tick: [33m842[39m } ],
+  caught: [33m1117[39m,
+  reply: {
+    lineId: [32m'G3.08'[39m,
+    speaker: [32m'Donnie'[39m,
+    what: [32m'line'[39m,
+    startTick: [33m1217[39m,
+    setOffTick: [33m1117[39m,
+    endTick: [33m1471[39m,
+    cutTick: [1mnull[22m,
+    momentId: [32m'G3.m07'[39m
+  },
+  silent: [90mundefined[39m,
+  asked: [ [33m924[39m ],
+  ready: [33m954[39m,
+  starts: [33m1[39m,
+  files: [33m186[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/purchase-speech/donnie.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 4043[2mms[22m[39m
+   [33m[2m✓[22m[39m Donnie answers the ball in his hand with his voice already decoded [33m 4041[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.flare-order.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m15 passed[39m[22m[90m (15)[39m
+[2m      Tests [22m [1m[32m97 passed[39m[22m[90m (97)[39m
+[2m   Start at [22m 23:26:52
+[2m   Duration [22m 98.11s[2m (transform 4.30s, setup 0ms, import 13.99s, tests 81.25s, environment 1ms)[22m
+
+Exit 0
+Sun Dec 20 23:28:30 UTC 2026
