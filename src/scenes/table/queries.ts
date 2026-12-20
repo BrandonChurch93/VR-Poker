@@ -1389,12 +1389,24 @@ export const comeBack = (things: ThingsSlice, t: Thing, tick: number, clock: Clo
   // floor, §7's clock is already running: throw it back on pickup, without a new wait.
   const floorCard = t.where === "floor" && isFree(t) && isCard(t) && t.owner === "You" && t.data.seat === "You" &&
     (spotOf(t) === "loose" || spotOf(t) === "row" || spotOf(t) === "fan");
+  const most = Math.round(config.shop.returnSeconds * clock.tickHz);
+  const exit = t.kind === "stack" && t.owner === "You" && moneySpotOf(t) === "pile" && t.where === "floor" &&
+    isFree(t) && !cashNotForAHand(things, t) && typeof t.data.stackExit === "number" ? t.data.stackExit : tick;
+  // Borrow only the shortfall for pickup and travel, never free flight or
+  // floor time. A second grip contributes its own ticks, not the gap before it.
+  const carried = exit < tick && typeof t.data.stackHeldTicks === "number" ? t.data.stackHeldTicks : 0;
+  clearStackExit(t);
+  const pickup = 40;
+  const left = exit + most - tick;
+  const remaining = left + Math.min(carried, Math.max(0, 2 * pickup - left));
+  const holdTicks = Math.min(pickup, Math.floor(remaining / 2));
   if (!guide) t.p = [hold[0], hold[1], hold[2]];
   t.heldBy = null;
   t.data.tip = false;
   if ("leftTable" in t.data) delete t.data.leftTable;
   if (isCard(t) && t.data.seat !== "" && (spotOf(t) === "loose" || spotOf(t) === "fan")) t.data.spot = "row";
-  startPath(t, home.at, home.q, tick, clock, guide ? { waitsWith: "man", from: hold } : { waitsWith: "man" });
+  startPath(t, home.at, home.q, tick, clock, guide ? { waitsWith: "man", from: hold } :
+    exit < tick ? { waitsWith: "man", mostTicks: Math.max(2, remaining - holdTicks) } : { waitsWith: "man" });
   if (guide) {
     // It may have spent part of its three seconds skidding. Toss as soon as the lift finishes.
     t.data.pathT0 = tick + guideLiftTicks(t.p, hold);
@@ -1402,9 +1414,11 @@ export const comeBack = (things: ThingsSlice, t: Thing, tick: number, clock: Clo
     // Ordinary strays leave the hand as late as still lands them inside the time allowed.
     // A replacement has already waited for cleanup (stepBroken). Keep startPath's immediate
     // release, or it hangs above the table into the next hand (B10232).
-    const most = Math.round(config.shop.returnSeconds * clock.tickHz);
     const takes = pathEnd(t) - tick;
-    t.data.pathT0 = Math.max(tick + 1, tick + most - takes);
+    // A short toss may not need its whole allowance. Don't turn unused
+    // borrowed travel into extra time sitting in the man's hand.
+    const wait = carried > 0 ? Math.max(holdTicks, left - takes) : left - takes;
+    t.data.pathT0 = tick + Math.max(1, wait);
   }
   things.happened.push({ what: "came_back", id: t.id, at: from, speed: 0, on: man });
   return true;
@@ -1415,6 +1429,13 @@ export const placeBack = (things: ThingsSlice, id: string, tick: number, clock: 
   return t ? comeBack(things, t, tick, clock, by) : false;
 };
 
+function clearStackExit(t: Thing): void {
+  if (!("stackExit" in t.data)) return;
+  delete t.data.stackExit;
+  delete t.data.stackHeldTicks;
+  delete t.data.stackHeldUntil;
+}
+
 /** A settled guide beyond the player's reach is as lost as one on the floor.
  * Deliberately not a distance rule for other things on the felt: cards, money
  * and keys can all be valid plays, and seats across the table own pieces too. */
@@ -1422,6 +1443,21 @@ export const bringBackStrays = (things: ThingsSlice, tick: number, clock: ClockN
   const back: string[] = [];
   for (const t of things.list) {
     if (!t) continue;
+    // Sample after motion: §7 starts even if the hand is still carrying the
+    // stack. This stamp never authorizes a pickup or follows a payment or gift.
+    if (sweep !== "felt" && t.kind === "stack") {
+      if (t.owner === "You" && moneySpotOf(t) === "pile" && !t.data.path &&
+          (t.where === "hand" || t.where === "air" || t.where === "floor" || (t.where === "table" && !t.asleep)) &&
+          (Math.hypot(t.p[0], t.p[2]) > TABLE.radius || !insideReach([t.p[0], t.p[2]]))) {
+        t.data.stackExit ??= tick;
+        // The exclusive end of the last held sample only guards against a
+        // second sweep of this tick. Never subtract the exit from it.
+        if (t.where === "hand" && t.heldBy && t.data.stackHeldUntil !== tick + 1) {
+          t.data.stackHeldTicks = Number(t.data.stackHeldTicks ?? 0) + 1;
+          t.data.stackHeldUntil = tick + 1;
+        }
+      } else clearStackExit(t);
+    }
     if (t.where === "floor") {
       if (sweep === "felt") continue;
     } else if (sweep === "floor" || t.where !== "table" || (t.kind !== "house_card" && t.kind !== "ranking_card")
