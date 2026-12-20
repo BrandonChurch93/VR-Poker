@@ -148,6 +148,8 @@ interface Hand extends HandPose {
   tookTurn: number | null;
   /** Ticks left of a throw's follow-through: the hand goes on after the pointer before the idle hover brings it back onto the arm. */
   follow: number;
+  /** Wrist goal of a supported face-down throw. Not a place assigned to the cards. */
+  fanFollow?: Vec3;
   /** Ticks since a line gave the hand to the carry (CARRY_EASE_TICKS, below). */
   carried: number;
   /** The last stroke (ruling B1319, 2 c): the wrist's step each tick, and the ticks left with the thing in the hand. */
@@ -4966,6 +4968,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // waiting for the floor pickup to catch up with a parked pointer.
     const parked = (cash?.kind === "stack" || cash?.kind === "roll" || (floorLift && s.ejecting?.id !== h.holds)) && (s.moved === undefined || s.tick - s.moved >= ticks(FOLLOW_S));
     if (speed >= T.putDownMetresPerSecond && servedPast === null && !h.pastArm && !parked) {
+      // A supported throw is still travelling on the tick the fingers
+      // open. Read the wrist goal here, while the grip still exists.
+      if (h.stackEye && layingFan(world, h) && !windingUp(world, h))
+        h.fanFollow = carry(world, side, h, true)?.p;
       // thrown: let go now, the hand's own speed carries the thing
       // (no line is played: the hand goes on moving after the mouse, as a throwing hand follows through)
       h.holds = null;
@@ -6236,7 +6242,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     }
     // the idle hover stays on the arm (B1237, 2), also where going round the other hand would take it off
     const hovering = side === hoverSide && canHover(side);
+    // The shoulder can reach home before the empty wrist finishes
+    // following through. Keep the arm bound up to the first hover.
+    const followingFan = h.fanFollow && h.mode === "free" && h.follow > 0;
     if (h.follow > 0) h.follow--;
+    if (h.fanFollow && (!followingFan || !h.follow)) delete h.fanFollow;
     const wasOnArm = hovering && dist(h.p, shoulderNow(side, c)) <= ARM_FULL_M;
     // what it keeps clear of: where the other hand rests, when the other hand only rests (so the idle hover never
     // pushes the resting hand from its place, and the two never chase each other); else where the other hand is
@@ -6627,7 +6637,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // so wasOnArm can be false even when the previous pose was legal.
     const returningHover = hovering && !wasOnArm && s.leanMoved === s.tick &&
       dist(h.p, shoulderNow(side, c)) <= ARM_FULL_M - 1e-6 + top;
-    if (returningHover || s.reachReturn || s.pressReach?.kind === "roll" || presenting || layingFan(world, h) || (s.xrReturn && empty) || desktopStack(sentAs) || desktopCard(sentAs) || h.stackEye || s[other(side)].stackEye ||
+    if (returningHover || followingFan || s.reachReturn || s.pressReach?.kind === "roll" || presenting || layingFan(world, h) || (s.xrReturn && empty) || desktopStack(sentAs) || desktopCard(sentAs) || h.stackEye || s[other(side)].stackEye ||
         (s.pressReach?.kind === "keys" && side !== s.pressReach.side)) {
       const on = onArm(side, next);
       if (dist(h.p, on) <= top) next = on;
@@ -6910,6 +6920,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           if (s.leanTo || s.recline || s.pressReach || h.mode === "free" ||
               (h.holds === null && !h.line.some(p => typeof p.holds === "string"))) {
             if (h.stackPress && len(s.lean) && !s.leanTo && !s.recline && !s.pressReach && !h.holds) s.stackReturn = h.stackEye;
+            // Sitting back on the release tick reverses the wrist and
+            // sends the cards back towards the player.
+            if (h.fanFollow && h.mode === "free" && h.follow === ticks(FOLLOW_S) &&
+                seated && !s.leanTo && !s.recline && !s.pressReach && !s.looking && !s.watchUp) {
+              followStack = leanFor(side, h.fanFollow);
+              s.reachReturn = side;
+            }
             delete h.stackEye;
             if (len(s.lean)) s.reachReturn = side;
             continue;
