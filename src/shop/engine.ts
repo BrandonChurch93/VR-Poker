@@ -1660,6 +1660,19 @@ export class ShopEngine {
       }
     }
     shop.gone = keptEmpty(this.gone, shop.gone);
+    // A hand can catch a slide on the very tick Leave refunds it. The table
+    // respects that grip when it reads the one-tick gone. After the table
+    // steps, finish only that refund on release, without repeating gone.
+    if (this.givenBack.length && (world.game?.over || world.game?.view?.nightOver)) {
+      for (const refund of this.givenBack) {
+        if (refund.phase !== "sliding" || refund.tick >= this.tick || history.some(h => h.uid === refund.uid)) continue;
+        for (const t of world.things?.list ?? []) {
+          if (!inTheRoom(t) || t.data?.bought !== refund.uid || t.data.broken === true || t.heldBy !== null) continue;
+          if (HAND_SIDES.some(side => world.hands?.[side]?.holds === t.id)) continue;
+          takeAway(t);
+        }
+      }
+    }
     // An actual use or catch wins over cleanup, whichever request arrived first.
     const retire = this.excessQuarters?.length
       ? this.excessQuarters.filter(id => id !== usedUp && !this.dartsAsk.includes(id))
