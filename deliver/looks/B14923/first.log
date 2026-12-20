@@ -1,0 +1,59 @@
+
+ RUN  v4.1.12 <checkout>
+
+stdout | tests/comeback-b14923/douse.test.ts > flare at showdown: douse before payout and deal again
+{"item":"flare","man":"Sal","trace":[[292,1,"ante","ante","shop.buy:flare"],[293,1,"ante","ante","shop.buy:extinguisher"],[1640,1,"ante","ante","shop.use:{\"item\":\"extinguisher\",\"kind\":\"pull_pin\"}"],[1641,1,"ante","ante","shortcut:1060:4:1:5:ante:a"],[2704,1,"before_draw","turn","shortcut:1060:4:1:11:turn:a"],[3426,1,"draw","draw","shortcut:1060:4:1:16:draw:d"],[4211,1,"after_draw","turn","shortcut:1060:4:1:21:turn:a"],[5013,1,"showdown","show","shortcut:1060:4:1:26:show:s"],[5313,1,"showdown","name_pot","shop.use:{\"item\":\"flare\",\"kind\":\"strike\"}"],["before blast",5403,{"since":5313,"until":6513,"thing":"bought.1"},false,false],[5403,1,"pot","push_pot","shop.use:{\"item\":\"extinguisher\",\"kind\":\"blast\",\"men\":[\"Sal\"]}"]],"tick":5404,"stage":"pot","pending":{"actor":"Sal","what":"push_pot"},"charges":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"flare","tick":344,"hand":1},{"kind":"money_spent","to":"house","stacks":4,"dollars":40,"what":"extinguisher","tick":936,"hand":1}],"sales":[["flare","bought.1",876],["extinguisher","bought.2",1640]],"path":[["deal_started",2115],["deal_done",2116],["showdown_started",4872],["pot_ended",5402]],"pot":{"kind":"pot_ended","endedBy":"showdown","keysHand":false,"winners":["You"],"potStacks":16,"potDollars":160,"shares":{"You":16},"oddStacksLeft":0,"putInStacks":{"Donnie":4,"You":4,"Vince":4,"Sal":4},"lostAtTheEnd":["Donnie","Vince","Sal"],"tie":null,"lastBetOrRaiseBy":"Donnie","lastBetOrRaiseCalled":true,"winnerKind":"two_pair","winnerStrength":"strong","winnerWasBluffing":false,"tick":5402,"hand":1},"uses":[["use.flare.strike",5313,5314,"G4.m08",null],["use.extinguisher.blast.sal",5403,null,"G4.m14",null]],"refused":[]}
+
+stdout | tests/comeback-b14923/douse.test.ts > hairspray at showdown: douse before payout and deal again
+{"item":"hairspray","man":"Donnie","trace":[[292,1,"ante","ante","shop.buy:hairspray"],[293,1,"ante","ante","shop.buy:extinguisher"],[1640,1,"ante","ante","shop.use:{\"item\":\"extinguisher\",\"kind\":\"pull_pin\"}"],[1641,1,"ante","ante","shortcut:1060:4:1:5:ante:a"],[2704,1,"before_draw","turn","shortcut:1060:4:1:11:turn:a"],[3426,1,"draw","draw","shortcut:1060:4:1:16:draw:d"],[4211,1,"after_draw","turn","shortcut:1060:4:1:21:turn:a"],[4873,1,"showdown","show","shop.use:{\"item\":\"lighter\",\"kind\":\"flick\"}"],[5013,1,"showdown","show","shortcut:1060:4:1:26:show:s"],[5313,1,"showdown","name_pot","shop.use:{\"item\":\"hairspray\",\"kind\":\"spray_through_flame\",\"men\":[\"Donnie\"]}"],["before blast",5403,null,true,true],[5403,1,"pot","push_pot","shop.use:{\"item\":\"extinguisher\",\"kind\":\"blast\",\"men\":[\"Donnie\"]}"],["doused",5403,null,false,5703],[5404,1,"pot","push_pot","shop.use:{\"item\":\"extinguisher\",\"kind\":\"release\"}"],[7228,2,"ante","ante","shortcut:1060:4:2:36:ante:a"],["recovery",5702,5792,250,50]],"tick":8253,"stage":"before_draw","pending":{"actor":"You","what":"turn"},"charges":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"hairspray","tick":344,"hand":1},{"kind":"money_spent","to":"house","stacks":4,"dollars":40,"what":"extinguisher","tick":936,"hand":1}],"sales":[["hairspray","bought.1",876],["extinguisher","bought.2",1640]],"path":[["deal_started",2115],["deal_done",2116],["showdown_started",4872],["pot_ended",5402],["pot_pushed",5848],["hand_ended",5988],["deal_started",7697],["deal_done",7698]],"pot":{"kind":"pot_ended","endedBy":"showdown","keysHand":false,"winners":["You"],"potStacks":16,"potDollars":160,"shares":{"You":16},"oddStacksLeft":0,"putInStacks":{"Donnie":4,"You":4,"Vince":4,"Sal":4},"lostAtTheEnd":["Donnie","Vince","Sal"],"tie":null,"lastBetOrRaiseBy":"Donnie","lastBetOrRaiseCalled":true,"winnerKind":"two_pair","winnerStrength":"strong","winnerWasBluffing":false,"tick":5402,"hand":1},"end":{"kind":"hand_ended","dollarsAfter":{"Donnie":160,"You":260,"Vince":160,"Sal":160},"tick":5988,"hand":1},"uses":[["use.hairspray.fire",5313,5314,"G4.m04",7340],["use.hairspray.fire.donnie",5313,5314,"G4.m07",6892],["use.extinguisher.blast.donnie",5403,5404,"G4.m16",6738]],"refused":[]}
+
+ × |unit| tests/comeback-b14923/douse.test.ts > flare at showdown: douse before payout and deal again 4554ms
+   → expected 5404 to be 5403 // Object.is equality
+ × |unit| tests/comeback-b14923/douse.test.ts > hairspray at showdown: douse before payout and deal again 4747ms
+   → expected 5702 to be 5703 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/comeback-b14923/douse.test.ts > flare at showdown: douse before payout and deal again
+AssertionError: expected 5404 to be 5403 // Object.is equality
+
+- Expected
++ Received
+
+- 5403
++ 5404
+
+ ❯ tests/comeback-b14923/douse.test.ts:120:44
+    118|     blast=step(usePress({item:"extinguisher",kind:"blast",men:[man]}));
+    119|     expect(state().room).toMatchObject({extinguisherBlasting:true,flar…
+    120|     if (flare) expect(w.shop.flare?.until).toBe(blast);
+       |                                            ^
+    121|     expect(state().men[man].frostedUntilTick).toBe(blast+config.shop.f…
+    122|     expect(w.shop.marks?.[man]?.frostUntil).toBeGreaterThan(blast);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/comeback-b14923/douse.test.ts > hairspray at showdown: douse before payout and deal again
+AssertionError: expected 5702 to be 5703 // Object.is equality
+
+- Expected
++ Received
+
+- 5703
++ 5702
+
+ ❯ tests/comeback-b14923/douse.test.ts:130:18
+    128|       w.game.pending.actor==="You" && cardsOf(w.things).filter(t=>t.ow…
+    129|     trace.push(["recovery",thaw,fade,view().seats.You.dollars,view().p…
+    130|     expect(thaw).toBe(blast+config.shop.frostThawSeconds*hz);
+       |                  ^
+    131|     if (!flare) expect(fade).toBe(fire+config.shop.sootFadeSeconds*hz);
+    132|     expect(state().room.betweenHandsMess.scorch).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  23:25:38
+   Duration  12.92s (transform 2.66s, setup 0ms, import 3.36s, tests 9.34s, environment 0ms)
