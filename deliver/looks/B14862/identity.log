@@ -1,0 +1,12 @@
+80e8edded8b3ae80a6eaef1cef437c3bfdd13a62
+da2de69cdf2eb560c7e28160082d4b583b0f6519
+b9d1942220e0c52b4f73c750959b73efbf734d9c
+e74e4bf22b572a264858463aa1b4444554cc80ad
+:100644 100644 f6caffcdcc93ca48ec48c0cc40e57440d59dc1c5 3ccae07fbc3f4f0ad753a65ba1243d0abde05737 M	src/shop/hears.ts
+:000000 100644 0000000000000000000000000000000000000000 5d00091926a23f8519b0d31a0f411017ebf0a69d A	tests/dart-hearing/flight.test.ts
+:000000 100644 0000000000000000000000000000000000000000 c05b9090c31a4b56c70bbf9893ea40e59c5bcb14 A	tests/use-matrix-b14857/receipts.test.ts
+ src/shop/hears.ts                        |  47 ++++++++-
+ tests/dart-hearing/flight.test.ts        | 108 +++++++++++++++++++
+ tests/use-matrix-b14857/receipts.test.ts | 173 +++++++++++++++++++++++++++++++
+ 3 files changed, 326 insertions(+), 2 deletions(-)
+80e8edded8b3ae80a6eaef1cef437c3bfdd13a62
