@@ -5,9 +5,8 @@
 // move of the hold of the hand that lifts it, between the steps `grab` and `back` of the performance
 // (`salSipGlassPose`, src/scenes/table/glass.ts; each man's steps are in his built/glass.json, in the form of
 // src/scenes/sal/built/glass.json).
-// The fan's frame is the hold's pose with one fixed step and turn on it, so the cards ride the hand in every
-// pose of every action: the middle card of five stands where the middle card of the man's own fan mesh stood
-// (src/scenes/vince/puppet/props.ts, src/scenes/donnie/built/props.ts), to the millimetre.
+// Vince's fan uses his own fan mesh as its reference. Donnie's uses his posed fingers: the placeholder
+// fan's centre put the real cards through his palm. Both the drawer and the grab target call fanHoldOf.
 // No three.js is imported here.
 import type { ManState, Quat, Vec3 } from "../../core/world";
 import type { Pose } from "../../core/world";
@@ -85,8 +84,12 @@ interface OwnFan {
  * It is 0.09 rad (5.2 degrees) from his own fan's tilt.
  */
 const VINCE_FAN: OwnFan = { at: [0, 0.05, 0.02], euler: [-0.05, 0.16, 0.04], cardAt: [0, 0.036, 0], cardEuler: [0.08, 0, 0], backsOnPlusZ: false, turnedOver: true };
-/** Donnie's own fan (src/scenes/donnie/built/props.ts): backs on +z; the middle card 0.44 of its 88 mm above the pivot. */
-const DONNIE_FAN: OwnFan = { at: [0.014, 0.026, 0.01], euler: [0.16, 0.42, -0.2], cardAt: [0, 0.088 * 0.44, -0.0028], cardEuler: [0, 0, 0], backsOnPlusZ: true, turnedOver: false };
+// Rest the spread on the thumb side of the skinned left hand, clear of the betting hand. This is
+// the unlayered middle card, in the hold, rather than the pivot of the old seat-side prop.
+const DONNIE_FAN: OwnFan = {
+  at: [-0.057441, 0.009329, -0.069884], euler: [-0.585063, 0.285622, -0.634542],
+  cardAt: [0, 0, 0], cardEuler: [0, 0, 0], backsOnPlusZ: true, turnedOver: false,
+};
 
 /** The fixed step and turn from a left hold's frame to the table's fan frame (z the faces' way, y up the cards). */
 const fanInHold = (own: OwnFan): Pose => {
@@ -101,6 +104,36 @@ const fanInHold = (own: OwnFan): Pose => {
   return { p: [middle[0] - up[0] * FAN_PIVOT_BELOW_MIDDLE_M, middle[1] - up[1] * FAN_PIVOT_BELOW_MIDDLE_M, middle[2] - up[2] * FAN_PIVOT_BELOW_MIDDLE_M], q: qUnit(q) };
 };
 const FAN_IN_HOLD: Readonly<Record<HeldMan, Pose>> = { Vince: fanInHold(VINCE_FAN), Donnie: fanInHold(DONNIE_FAN) };
+
+// Donnie opens the thumb as he reaches into the table, looks at his cards or lowers the wrist.
+// Rock the spread about the thumb: a quadratic through the grips measured against the two skins
+// at rest, partway open and tipped forward over the felt. Only the last, steep tip needs the
+// full travel. Read it from the rise of the hold's x axis; neither a clip name nor a clock is
+// available to both the port and the drawer. All distances are room metres.
+const donnieFanInHold = (hold: Readonly<Pose>): Pose => {
+  const height = hold.p[1] - config.seat.tableHeightM;
+  const reach = Math.min(0.42, (0.503 - hold.p[0]) / 0.25);
+  const raised = Math.min(0.25, (height - 0.125) / 0.35);
+  const lowered = Math.min(0.3, (0.059 - height) / 0.25);
+  const tip = (qTurn(hold.q, [1, 0, 0])[1] - 0.01) / 0.3;
+  const open = Math.min(1, Math.max(0, reach, raised, lowered, tip));
+  if (open === 0) return FAN_IN_HOLD.Donnie;
+  const bow = 4 * open * (1 - open);
+  const [x, y, z] = DONNIE_FAN.euler;
+  return fanInHold({
+    ...DONNIE_FAN,
+    at: add(DONNIE_FAN.at, [
+      0.025929 * open - 0.012095 * bow,
+      0.076775 * open + 0.018661 * bow,
+      0.002182 * open + 0.003183 * bow,
+    ]),
+    euler: [
+      x + 0.474955 * open + 0.162938 * bow,
+      y + 0.660921 * open - 0.212393 * bow,
+      z - 0.690327 * open - 0.333642 * bow,
+    ],
+  });
+};
 
 /** The turn from one card to the next in a man's fan (FAN.step of src/scenes/table/cards.ts; a test holds the two equal). */
 export const FAN_STEP_RAD = 0.2;
@@ -163,11 +196,11 @@ export const fanTurnedAway = (fan: Readonly<Pose>): Pose => {
 /**
  * The frame of a man's fan of cards for `fanCardPose`, from the pose of his left hold (`readHoldLPose` of
  * `man.body.holds.L`), in the space that pose is in (the table's, in which the seat's box is tested). Pure: the
- * same step and turn on the hold in every pose, and where that would show the cards' faces to the seat's box,
+ * grip follows the hold, and where that would show the cards' faces to the seat's box,
  * turned away from it about the cards' upright (`fanTurnedAway`).
  */
 export const fanHoldOf = (man: HeldMan, holdL: Readonly<Pose>): Pose => {
-  const inHold = FAN_IN_HOLD[man];
+  const inHold = man === "Donnie" ? donnieFanInHold(holdL) : FAN_IN_HOLD[man];
   return fanTurnedAway({ p: add(holdL.p, qTurn(holdL.q, inHold.p)), q: qUnit(qMul(holdL.q, inHold.q)) });
 };
 

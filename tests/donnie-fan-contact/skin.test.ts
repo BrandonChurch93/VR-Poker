@@ -3,11 +3,14 @@
 // against the actual rounded triangles instead of that box's missing corners.
 import { Box3, BufferGeometry, Matrix4, Mesh, Quaternion, SkinnedMesh, Triangle, Vector3 } from "three";
 import { expect, it } from "vitest";
+import type { Pose } from "../../src/core/world";
 import { fanDownAt, fanFaceToSeat, fanHoldOf, FAN_KEPT_BACK_DEGREES } from "../../src/scenes/men/holds";
 import { joinHeld } from "../../src/scenes/men/holds.tool";
 import { parseGlb, repoPath } from "../../src/scenes/sal/built/testing";
 import { fanCardPose } from "../../src/scenes/table/cards";
 import { PROP_GLB_NAME } from "../../src/scenes/table/draw";
+import { holdLAt } from "../../src/scenes/table/fanhold";
+import donnieTable from "../../src/scenes/table/fanhold.donnie.json";
 import { groundAt } from "../../src/scenes/table/things";
 
 function faces(g: BufferGeometry, points: Vector3[]) {
@@ -61,21 +64,30 @@ for (const tier of ["rough", "film"] as const) {
       const m = new Matrix4(), inv = new Matrix4(), one = new Vector3(1, 1, 1), tmp = new Vector3();
       let pairs = 0, cuts = 0, air = 0, worst = 0, rest = Infinity, low = Infinity, least = 180;
       let firstCut = "", farthest = "", lowest = "", firstOther = "", otherCuts = 0;
+      let portError = 0;
+      const replay: { hand: Pose; fan: Pose }[] = [];
       for (const [name, clip] of man.clips) {
         for (let step = 0; step < clip.steps; step++) {
           if (fanDownAt("Donnie", { name, step, as: "PLAYS" }, man.clips)) continue;
           man.pose(name, step);
           man.root.updateMatrixWorld(true);
-          const fan = fanHoldOf("Donnie", {
+          const hand: Pose = {
             p: hold.getWorldPosition(new Vector3()).toArray(),
             q: hold.getWorldQuaternion(new Quaternion()).toArray(),
-          });
+          };
+          const fan = fanHoldOf("Donnie", hand);
+          replay.push({ hand, fan });
+          // The grab port reads a rounded table, not the skinned wrist. Check those two
+          // inputs separately, before the trunk and action mixes of table.fanaim.
+          const target = fanHoldOf("Donnie", holdLAt(donnieTable, { name, step, as: "PLAYS" }));
           least = Math.min(least, fanFaceToSeat(fan));
           for (const v of vertices) v.mesh.getVertexPosition(v.i, v.room).applyMatrix4(v.mesh.matrixWorld);
           let gap = Infinity;
           for (let i = 0; i < 5; i++) {
             pairs++;
             const pose = fanCardPose(fan, i, 5);
+            const aim = fanCardPose(target, i, 5);
+            portError = Math.max(portError, tmp.fromArray(pose.p).distanceTo(new Vector3(...aim.p)));
             m.compose(new Vector3(...pose.p), new Quaternion(...pose.q), one);
             inv.copy(m).invert();
             for (const p of paper) {
@@ -108,7 +120,9 @@ for (const tier of ["rough", "film"] as const) {
           if (gap > worst) { worst = gap; farthest = `${name}:${step}`; }
         }
       }
-      console.info({ tier, pairs, cuts, firstCut, otherCuts, firstOther, rest, air, worst, farthest, low, lowest, least });
+      console.info({ tier, pairs, cuts, firstCut, otherCuts, firstOther, rest, air, worst, farthest, low, lowest, least, portError });
+      for (const { hand, fan } of replay.reverse()) expect(fanHoldOf("Donnie", hand)).toEqual(fan);
+      expect(portError).toBeLessThan(0.001);
       expect(pairs).toBeGreaterThan(4500);
       expect(cuts, firstCut).toBe(0);
       expect(otherCuts, firstOther).toBe(0);
