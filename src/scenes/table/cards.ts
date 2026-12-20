@@ -17,6 +17,7 @@ import { sipGlassReturnSteps } from "../sal/built/walkhome";
 import { type HeadsSaid, HELD_ROUND, clampInRoom, groundAt, halfOf, heldRound, keepOut, layAt, makeThing, pileAt, pileUnder, thingById, wake } from "./things";
 import { stampMove, unstampMove, type MoveBy } from "./handsteps";
 import { hyp2, hyp3 } from "./hyp";
+import { stackLiftAt } from "./stack-lift";
 
 export const CARD_COUNT = 52;
 export const cardId = (index: number) => `card.${index}`;
@@ -148,6 +149,7 @@ export const startPath = (
   options: { slideOnly?: boolean; turns?: number; delayTicks?: number; waitsWith?: Thing["where"]; then?: "away"; from?: Vec3; by?: MoveBy; mostTicks?: number } = {},
 ) => {
   const safeTick = Number.isFinite(tick) ? tick : 0;
+  if ("stackLiftTicks" in t.data) delete t.data.stackLiftTicks;
   clearPathBend(t);
   // Whose hand moves it (B528): written from where the thing lies now, before anything of the way is. A way
   // that is nobody's hand's takes an older stamp off.
@@ -251,6 +253,9 @@ export const pathAt = (list: readonly Thing[], t: Thing, tick: number): { p: Vec
   const guide = "waitX" in t.data && (t.kind === "ranking_card" || t.kind === "house_card");
   if (n <= 0) {
     const waitP: Vec3 = "waitX" in t.data ? [fin(t.data.waitX, from[0]), fin(t.data.waitY, from[1]), fin(t.data.waitZ, from[2])] : from;
+    if (t.kind === "stack" && typeof t.data.stackLiftTicks === "number" && "waitX" in t.data) {
+      return { p: stackLiftAt(waitP, from, t.data.stackLiftTicks, n, HOME_WAY.stepM), q: qUnit(t.q), done: false };
+    }
     if (guide) {
       // A diagonal pickup cuts through the roll beside the card. Lift in place before crossing
       // to the hand. The two legs total at most sqrt(2) times the diagonal; with 1/6 ramps
@@ -494,6 +499,12 @@ export const stepPaths = (things: ThingsSlice, tick: number) => {
     // A way of letgo.ts is stepped there (stepGoWays), by its own count; a way off the table in Sal's hand in takeoff.ts (stepTakenOff).
     if (typeof t.data.goN === "number" || typeof t.data.takeSince === "number") continue;
     const at = pathAt(things.list, t, tick);
+    if ("stackLiftTicks" in t.data && tick >= Number(t.data.pathT0)) {
+      delete t.data.stackLiftTicks;
+      delete t.data.waitX;
+      delete t.data.waitY;
+      delete t.data.waitZ;
+    }
     if (at.done) {
       // A delayed sweep may still be drawing the card where it lay, even after this landing.
       if (t.data.mvKind !== "gather" && "gatherQw" in t.data) dropGatherTurn(t);

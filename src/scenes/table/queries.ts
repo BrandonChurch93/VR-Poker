@@ -1390,8 +1390,9 @@ export const comeBack = (things: ThingsSlice, t: Thing, tick: number, clock: Clo
   const floorCard = t.where === "floor" && isFree(t) && isCard(t) && t.owner === "You" && t.data.seat === "You" &&
     (spotOf(t) === "loose" || spotOf(t) === "row" || spotOf(t) === "fan");
   const most = Math.round(config.shop.returnSeconds * clock.tickHz);
-  const exit = t.kind === "stack" && t.owner === "You" && moneySpotOf(t) === "pile" && t.where === "floor" &&
-    isFree(t) && !cashNotForAHand(things, t) && typeof t.data.stackExit === "number" ? t.data.stackExit : tick;
+  const floorStack = t.kind === "stack" && t.owner === "You" && moneySpotOf(t) === "pile" && t.where === "floor" &&
+    isFree(t) && !cashNotForAHand(things, t);
+  const exit = floorStack && typeof t.data.stackExit === "number" ? t.data.stackExit : tick;
   // Borrow only the shortfall for pickup and travel, never free flight or
   // floor time. A second grip contributes its own ticks, not the gap before it.
   const carried = exit < tick && typeof t.data.stackHeldTicks === "number" ? t.data.stackHeldTicks : 0;
@@ -1400,13 +1401,16 @@ export const comeBack = (things: ThingsSlice, t: Thing, tick: number, clock: Clo
   const left = exit + most - tick;
   const remaining = left + Math.min(carried, Math.max(0, 2 * pickup - left));
   const holdTicks = Math.min(pickup, Math.floor(remaining / 2));
-  if (!guide) t.p = [hold[0], hold[1], hold[2]];
+  if (!guide && !floorStack) t.p = [hold[0], hold[1], hold[2]];
   t.heldBy = null;
   t.data.tip = false;
   if ("leftTable" in t.data) delete t.data.leftTable;
   if (isCard(t) && t.data.seat !== "" && (spotOf(t) === "loose" || spotOf(t) === "fan")) t.data.spot = "row";
-  startPath(t, home.at, home.q, tick, clock, guide ? { waitsWith: "man", from: hold } :
-    exit < tick ? { waitsWith: "man", mostTicks: Math.max(2, remaining - holdTicks) } : { waitsWith: "man" });
+  startPath(t, home.at, home.q, tick, clock, {
+    waitsWith: "man",
+    from: guide || floorStack ? hold : undefined,
+    mostTicks: exit < tick ? Math.max(2, remaining - holdTicks) : undefined,
+  });
   if (guide) {
     // It may have spent part of its three seconds skidding. Toss as soon as the lift finishes.
     t.data.pathT0 = tick + guideLiftTicks(t.p, hold);
@@ -1419,6 +1423,7 @@ export const comeBack = (things: ThingsSlice, t: Thing, tick: number, clock: Clo
     // borrowed travel into extra time sitting in the man's hand.
     const wait = carried > 0 ? Math.max(holdTicks, left - takes) : left - takes;
     t.data.pathT0 = tick + Math.max(1, wait);
+    if (floorStack) t.data.stackLiftTicks = t.data.pathT0 - tick;
   }
   things.happened.push({ what: "came_back", id: t.id, at: from, speed: 0, on: man });
   return true;
