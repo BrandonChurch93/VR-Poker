@@ -1649,6 +1649,7 @@ export const thingById = (things: ThingsSlice, id: string): Thing | undefined =>
 
 /** Sets a thing down at rest at a place, by rule: on the top under it and on any flat things there. */
 export const layAt = (things: ThingsSlice, t: Thing, x: number, z: number, q: Quat) => {
+  if ("stackLiftEnd" in t.data) delete t.data.stackLiftEnd;
   const r = radiusOf(t);
   const rx = Number.isFinite(x) ? x : (x === Infinity ? ROOM.x1 - r : x === -Infinity ? ROOM.x0 + r : 0);
   const rz = Number.isFinite(z) ? z : (z === Infinity ? ROOM.z1 - r : z === -Infinity ? ROOM.z0 + r : 0);
