@@ -2032,6 +2032,27 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     h.sendTo == null && TURNS[h.turn] === "down" && h.lift <= 1e-6 &&
     h.tookAt[1] >= feltY &&
     Math.hypot((s.x - h.stackPress[0]) * aspect, s.y - h.stackPress[1]) < 1e-6 ? h.tookAt : null;
+  // Use the eye at the drag, not the shoulder's position after leaning.
+  const highPickup = (h: Hand, shape: ThingShape) =>
+    h.tookAt != null && h.tookAt[1] > feltY + CARRY_ABOVE_FELT_M + shape.halfHeight;
+  const parkedBand = (h: Hand, shape: ThingShape): Vec3 | null => {
+    if (shape.kind !== "stack" || shape.owner !== "You" || !h.stackPress || h.mode !== "carry" ||
+        h.turn !== 0 || h.lift > 1e-6 || h.sendTo != null || s.moved === undefined ||
+        s.tick - s.moved < ticks(FOLLOW_S) || Math.hypot((s.x - h.stackPress[0]) * aspect, s.y - h.stackPress[1]) <= 0.02)
+      return null;
+    const base = feltY + CARRY_ABOVE_FELT_M;
+    return aim(highPickup(h, shape) ? base + shape.halfHeight + OVER_MONEY_M : base - shape.halfHeight, h.stackEye);
+  };
+  // The felt ray may run into a roll behind a clear gap. Check the whole
+  // turned band at the ordinary carry ray instead. Approach from above
+  // only when the gap really is obstructed or the top is on another stack.
+  // Use the same check at the up, before the high pinch changes seats.
+  const aboveMoney = (world: Readonly<World>, h: Hand, shape: ThingShape, hover: Vec3, turn: Quat) => {
+    const normal = highPickup(h, shape) ? aim(feltY + CARRY_ABOVE_FELT_M - shape.halfHeight, h.stackEye) : null;
+    return everything(world).some(o => o.id !== shape.id && o.owner === "You" && o.where === "table" &&
+      ((o.kind === "stack" && cashOver(shape, hover, turn, o)) ||
+       (normal && isCash(o) && cashOver(shape, normal, turn, o))));
+  };
   const carryPlain = (world: Readonly<World>, side: HandSide, h: Hand, onFelt = false, over: Vec3 | null = null): HandPose | null => {
     const shape = held(world, h);
     if (!shape) return null;
@@ -2119,8 +2140,28 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       // The opposite orientation of the band occupies the same footprint.
       pose = turnAtGrip(side, pose, carriedAt(grip), at, delta - Math.round(delta / Math.PI) * Math.PI);
     }
-    if (shape.kind === "stack" && !onFelt && !over && h.sendTo == null && turn === "down" && h.lift <= 1e-6)
+    if (shape.kind === "stack" && !onFelt && !over && h.sendTo == null && turn === "down" && h.lift <= 1e-6) {
+      // A ray through the top of a pile can meet the felt behind the pile.
+      // Follow that top while held, not just on release. Leave travel
+      // over clear felt, bets and active throws on their ordinary path.
+      const hover = h.stackEye && s.button && desktopStack(shape) && parkedBand(h, shape);
+      if (hover) {
+        const layout = port.layout(world);
+        const local = world.hands.more[side].thingInHand?.q ?? qMul(qConj(world.hands[side].wrist.q), shape.q);
+        const facing = qMul(pose.q, local);
+        if ([asked, hover].every(p => !pastHisLine(layout.lineRadius, p[0], p[2]) &&
+              Math.hypot(p[0], p[2]) < (layout.feltRadius ?? layout.tableRadius)) &&
+            aboveMoney(world, h, shape, hover, facing) &&
+            clearOfStanding(world, shape, asked, feltY) === asked && clearOfStanding(world, shape, hover, feltY) === hover) {
+          const top: Vec3 = [hover[0], y, hover[2]];
+          // Shift the level hold, not a fresh pickup pose. Otherwise
+          // turning level at the up lifts the stack off its support.
+          const seat = lowSeat(side, shape, world.hands[side].wrist);
+          return besideRoll(world, side, shape, top, { ...pose, p: wristFor(pose.q, seat, top) });
+        }
+      }
       return besideRoll(world, side, shape, [a[0], y, a[2]], pose);
+    }
     if (!onFelt || shape.kind !== "house_card" || turn !== "down") return pose;
     // THE HOUSE CARD IS LAID SQUARE TO HIS SEAT. The hand's turn is along the line from its shoulder to the place, and
     // the card lies as the hand is turned. MEASURED before this (tests/hands.house-card.test.ts): the right hand
@@ -4067,24 +4108,22 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const felt = aim(feltY, h.stackEye), r = port.layout(world).lineRadius;
       if (pastHisLine(r, lets[0], lets[2]) !== pastHisLine(r, felt[0], felt[2])) ask = felt;
     }
-    if (shape.kind === "stack" && shape.owner === "You" && h.stackPress && h.mode === "carry" &&
-        h.turn === 0 && h.lift <= 1e-6 && h.sendTo == null && s.moved !== undefined &&
-        s.tick - s.moved >= ticks(FOLLOW_S) && Math.hypot((s.x - h.stackPress[0]) * aspect, s.y - h.stackPress[1]) > 0.02) {
-      // An elevated bundle travels clear of the money supporting it. A
-      // low pickup approaches from below the carry plane instead. Use
-      // the original pickup height: the last obstacle crossed must not
-      // change which gap a parked pointer names at release.
-      const base = feltY + CARRY_ABOVE_FELT_M;
-      const fromPile = h.tookAt && h.tookAt[1] > base + shape.halfHeight;
-      const hover = aim(fromPile ? base + shape.halfHeight + OVER_MONEY_M : base - shape.halfHeight, h.stackEye);
+    const hover = parkedBand(h, shape);
+    if (hover) {
       const layout = port.layout(world);
       const local = world.hands.more[side].thingInHand?.q ?? qMul(qConj(now.q), shape.q);
       const turn = qMul(plain.q, local);
+      // A low bundle dragged across the body is seen from the extended
+      // shoulder. On that oblique ray, use the same carry plane even over
+      // bare felt: the offset of the high pinch can name a different gap.
+      const fromAbove = desktopStack(shape) && h.stackEye && h.tookAt &&
+        (aboveMoney(world, h, shape, hover, turn) ||
+         (h.tookAt[1] <= feltY + shape.halfHeight + OVER_MONEY_M && h.tookAt[0] * hover[0] < 0));
       if ([lets, aim(feltY, h.stackEye), hover].every(p => !pastHisLine(layout.lineRadius, p[0], p[2]) &&
           Math.hypot(p[0], p[2]) < (layout.feltRadius ?? layout.tableRadius)) &&
-          everything(world).some(o => o.id !== shape.id && o.owner === "You" && o.where === "table" &&
+          (fromAbove || everything(world).some(o => o.id !== shape.id && o.owner === "You" && o.where === "table" &&
             (o.kind === "stack" ? cashOver(shape, hover, turn, o) || cashOver(shape, lets, turn, o) :
-              o.kind === "roll" && cashOver(shape, hover, turn, o) && !cashOver(shape, lets, turn, o))) &&
+              o.kind === "roll" && cashOver(shape, hover, turn, o) && !cashOver(shape, lets, turn, o)))) &&
           clearOfStanding(world, shape, lets, feltY) === lets &&
           clearOfStanding(world, shape, hover, feltY) === hover) ask = hover;
     }
@@ -4982,7 +5021,19 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       // place off another pile. Finish the short reach with the shoulder
       // instead of flicking the money from a motionless hand. Keep the
       // existing stroke for a moving pointer and for distant targets.
-      if (put && (adding || (freed && world.game.view?.stage !== "ante")) && placedStack && shape &&
+      // A payout can still be in hand when the next ante starts. Keep
+      // its reachable landing on this side, without steering a wager.
+      const place = (askedNow as { gave: [number, number] | null } | null)?.gave;
+      const onThisSide = place && !pastHisLine(port.layout(world).lineRadius, place[0], place[1]);
+      // No drag has no cashMove. When the eye has already returned to
+      // the seat, the wrist can still hold the top ten but cannot lower
+      // it. Finish the reach only back at the same spot on our own pile.
+      const origin = shape && h.cashMove === undefined && stationaryCash(h, shape);
+      const backOnPile = shape && origin && place && onThisSide && freed && desktopStack(shape) && h.stackEye &&
+        origin[1] > feltY + shape.halfHeight && Math.hypot(place[0] - origin[0], place[1] - origin[2]) < 1e-4 &&
+        !s[other(side)].holds && !s.leanTo && !s.pressReach && !s.recline && !s.looking;
+      const finishDrag = placedStack && (adding || (freed && (onThisSide || world.game.view?.stage !== "ante")));
+      if (put && shape && (backOnPile || finishDrag) &&
           dist(put.p, shoulderNow(side, c)) > ARM_FULL_M - 5e-7) {
         const level = levelBand(put, carriedAt(gripFor(side, shape)));
         const reach = wagerLean(side, level.p), shoulder = add(shoulderOf(side, c), reach);
@@ -5661,7 +5712,14 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         delete h.regrab;
         h.mode = "carry";
       }
-      if ((event.x !== s.x || event.y !== s.y) && h.mode === "carry" && h.holds !== null) {
+      // The grip is real before the fixed pickup lift finishes. Remember a
+      // deliberate drag made then, using the eye at that event. Never steer
+      // the lift itself or start a stroke from movement before contact.
+      const liftingBand = h.mode === "reach" && h.line.at(-1)?.then === "carry" &&
+        h.holds !== null && world.hands[side].holds === h.holds && h.stackPress && s.button && s.buttonHand === side &&
+        !s.pressReach && !s.leanTo && !s.recline && !s.looking && !s.watchUp && !s[other(side)].holds &&
+        Math.hypot((event.x - h.stackPress[0]) * aspect, event.y - h.stackPress[1]) > 0.02 && desktopStack(held(world, h));
+      if ((event.x !== s.x || event.y !== s.y) && (h.mode === "carry" || liftingBand) && h.holds !== null) {
         const item = held(world, h);
         // A card picked up with shoulder support is dragged from the
         // current view. Keep that ray fixed until the next actual move.
@@ -5673,7 +5731,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         if (h.stackPress && desktopStack(item) && s.button &&
             s.buttonHand === side && world.hands[side].holds === h.holds &&
             !s.pressReach && !s.leanTo && !s.recline && !s.looking && !s.watchUp &&
-            (h.stackEye || !len(s.lean) || s.reachReturn === side) && !s[other(side)].holds) {
+            (liftingBand || h.stackEye || !len(s.lean) || s.reachReturn === side) && !s[other(side)].holds) {
           // A press on the raised bundle can resume the parked drag.
           // Only its own endpoint belongs to that eye, not a fresh aim.
           if (!regripping || !h.stackEye || h.stackAim?.[0] !== event.x || h.stackAim[1] !== event.y)
@@ -7007,7 +7065,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
             const returningCard = !h.rowPickup && !s[other(side)].holds && desktopCard(held(world, h));
             const goal = returningCard || windingUp(world, h) || (h.loosePickup && recoveredPeer(world, side, h)) ? null : carry(world, side, h, true);
             followStack = goal && h.cashMove !== undefined ? wagerLean(side, goal.p) : goal ? leanFor(side, goal.p) : [0, 0, 0];
-            if (roll && !goal && manPointed(world) === null) followStack = s.lean;
+            // While a stack is coming back from a reach, sitting back
+            // during one continuous drag moves the felt under the pointer.
+            // Keep the eye still during the sweep, just as for a roll.
+            // A stopped drag can lean in again; a throw at a man can wind up.
+            const returningBand = s.reachReturn === side && h.stackPress && h.tookTurn != null &&
+              h.cashMove !== undefined && desktopStack(held(world, h));
+            if ((roll || returningBand) && !goal && manPointed(world) === null) followStack = s.lean;
             // Let the hand lead the eyes. Accelerate into a sustained
             // drag, not the instant the pointer pauses over the pot:
             // the player may still be turning from the felt to a face.
@@ -7051,15 +7115,27 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
             }
           }
         } else if (returningCash && s.moved === s.tick) {
-          // While adding to a wager, steady the view during the sweep back
-          // to the money. Compare both points in this tick's view. No aim
-          // or target survives this step; only a live hit can start a dwell.
+          // With a wager down, keep the whole return sweep steady. When
+          // sorting, the fingers can finish opening halfway through a move
+          // to the next pile. Pause for that step only if the move heads
+          // for the narrow centre of a band, not merely across its ends.
+          // No target survives the step. Only a live hit can start a dwell.
           const money = port.playerMoney(world);
-          if (money.some(m => m.pastLine) && money.some(m => {
+          const adding = money.some(m => m.pastLine);
+          const dx = (s.x - beforeX) * aspect, dy = s.y - beforeY;
+          const step2 = dx * dx + dy * dy;
+          if (step2 > 0 && money.some(m => {
             const at = !m.pastLine && screenOf(m.p);
             if (!at || Math.abs(at[0]) > 1 || Math.abs(at[1]) > 1) return false;
-            const gap = (x: number, y: number) => Math.hypot((x - at[0]) * aspect, y - at[1]);
-            return gap(s.x, s.y) < gap(beforeX, beforeY);
+            const x = (at[0] - s.x) * aspect, y = at[1] - s.y;
+            if (adding) return Math.hypot(x, y) < Math.hypot(x + dx, y + dy);
+            const steps = (x * dx + y * dy) / step2;
+            if (steps < 0 || steps > ticks(FOLLOW_S)) return false;
+            const pile = everything(world).find(t => t.id === m.id);
+            if (!pile?.flatHalf || !desktopStack(pile) || pile.reserved) return false;
+            const depth = dot(sub(m.p, headAt), camera().forward);
+            const miss = Math.hypot(x - steps * dx, y - steps * dy) * depth * tanHalf;
+            return miss < Math.min(...pile.flatHalf) / 4;
           })) followStack = s.lean;
         }
         // Until the fixed lift ends the wrist cannot follow a returning shoulder.
