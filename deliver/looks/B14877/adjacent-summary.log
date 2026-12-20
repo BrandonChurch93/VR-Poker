@@ -1,0 +1,27 @@
+      2 tests/hands.house-card.test.ts
+      1 tests/hands.mouse-guide-draw.test.ts
+      1 tests/hands.mouse-second-pull.test.ts
+      4 tests/hands.mouse-switch-pickup.test.ts
+      5 tests/house-card-tap/desktop.test.ts
+      3 tests/house-contact/closed.test.ts
+      2 tests/house-contact/open.test.ts
+      2 tests/house-reconnect/controls.test.ts
+      2 tests/men.catches.test.ts
+      7 tests/men.salballtake.test.ts
+      1 tests/shop.ballback.listread.test.ts
+      4 tests/shop.ballhead.test.ts
+      6 tests/shop.bounces.test.ts
+     21 tests/shop.cardhands.test.ts
+      7 tests/shop.menu.test.ts
+      5 tests/shop.temper.test.ts
+      2 tests/table.ballback.test.ts
+
+ Test Files  17 passed (17)
+      Tests  75 passed (75)
+   Start at  15:59:58
+   Duration  243.13s (transform 3.87s, setup 0ms, import 14.62s, tests 225.75s, environment 2ms)
+
+exit=0 elapsed=246s
+2026-12-20T16:04:01-07:00
+CLEAN after
+964d72228eb1e51936c3e01a94477faf1e0182cac04ba3ee58b8a09ea79d62ea  adjacent.log
