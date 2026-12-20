@@ -59,6 +59,12 @@ it.each(["rough","preview"])("%s: same submitted Donnie, two strips, tonic",asyn
     expect(states.tonic).toEqual(states.virgin);
     expect(report.face.lip.geometry.head.leftTint).toBe(row.mustacheCutPoints);
     expect(report.face.lip.geometry.head.rightTint).toBe(0);
+    expect(report.face.lip.geometry.head.leftMoved).toBe(row.mustacheCutPoints);
+    expect(report.face.lip.geometry.head.rightMoved).toBe(0);
+    const nape = set==="rough"?"head":"hair";
+    for (const side of ["leftMoved","rightMoved"]) {
+      expect(report.back.both.geometry[nape][side]).toBeGreaterThan(report.back.lip.geometry[nape][side]);
+    }
     expect(report.face.lip.fromVirgin.over8).toBeGreaterThan(0);
     expect(report.back.both.fromLip.over8).toBeGreaterThan(0);
     for(const view of Object.values(report)){

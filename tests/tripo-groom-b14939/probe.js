@@ -32,12 +32,15 @@ export async function compare(states, expected) {
   const geometry = () => Object.fromEntries([...meshes].map(([name,m]) => {
     const [p,c] = rest.get(name);
     const pos = attr(m,"position"), color = attr(m,"color");
-    const counts = {points:p.length, leftMoved:0,rightMoved:0,leftTint:0,rightTint:0, maxMm:0};
+    const counts = {points:p.length, leftMoved:0,rightMoved:0,leftTint:0,rightTint:0,leftRaw:0,rightRaw:0,maxMm:0};
     p.forEach(([x,y,z],i) => {
       const side = x>0 ? "left" : "right";
       const d = 1000*Math.hypot(pos[i][0]-x,pos[i][1]-y,pos[i][2]-z);
       if (d) counts[side+"Moved"]++;
-      if (c && c[i].some((v,j)=>v!==color[i][j])) counts[side+"Tint"]++;
+      // keep() copies normalized unsigned short RGB through Float32Array before any tint.
+      // Compare exactly at that precision; also retain raw JS differences, including conversion.
+      if (c && c[i].some((v,j)=>v!==color[i][j])) counts[side+"Raw"]++;
+      if (c && c[i].some((v,j)=>Math.fround(v)!==Math.fround(color[i][j]))) counts[side+"Tint"]++;
       counts.maxMm = Math.max(counts.maxMm,d);
     });
     return [name,counts];
