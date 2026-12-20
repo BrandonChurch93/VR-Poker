@@ -1,0 +1,4355 @@
+{
+  "commit": "626ba4c19bfdf479abd8af30e520c2fad9c951af",
+  "passed": 125,
+  "failed": 1,
+  "counts": {
+    "start": {
+      "mouse": 27,
+      "scripted": 27,
+      "both": 27
+    },
+    "full": {
+      "mouse": 26,
+      "scripted": 26,
+      "both": 26
+    }
+  },
+  "rows": [
+    {
+      "code": "B2",
+      "subject": "Wins, wins big, wins several in a row",
+      "mouse": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "B2.01",
+          "B2.02",
+          "B2.03"
+        ],
+        "complete": [
+          "B2.01",
+          "B2.02",
+          "B2.03"
+        ],
+        "how": "Ante, bet ten, win uncalled",
+        "file": "tests/hands.qa5-bet-reply.test.ts",
+        "matches": [
+          {
+            "title": "mouse first win on an uncalled ten",
+            "mode": "live",
+            "seed": 268,
+            "until": 3367,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "B2.01",
+                "speaker": "Sal",
+                "moment": "B2.m01",
+                "cause": 2048,
+                "start": 2418,
+                "driver": "mouse",
+                "end": 2578,
+                "tick": 2418,
+                "ticks": 160,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "B2.02",
+                "speaker": "Donnie",
+                "moment": "B2.m01",
+                "cause": 2048,
+                "start": 2569,
+                "driver": "mouse",
+                "end": 2702,
+                "tick": 2569,
+                "ticks": 133,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "B2.03",
+                "speaker": "Vince",
+                "moment": "B2.m01",
+                "cause": 2048,
+                "start": 2747,
+                "driver": "mouse",
+                "end": 2862,
+                "tick": 2747,
+                "ticks": 115,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      },
+      "scripted": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "B2.01",
+          "B2.02",
+          "B2.03"
+        ],
+        "complete": [
+          "B2.01",
+          "B2.02",
+          "B2.03"
+        ],
+        "how": "Ante, bet ten, win uncalled",
+        "file": "tests/hands.qa5-bet-reply.test.ts",
+        "matches": [
+          {
+            "title": "scripted first win on an uncalled ten",
+            "mode": "live",
+            "seed": 268,
+            "until": 3315,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "B2.01",
+                "speaker": "Sal",
+                "moment": "B2.m01",
+                "cause": 1994,
+                "start": 2364,
+                "driver": "scripted",
+                "end": 2524,
+                "tick": 2364,
+                "ticks": 160,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "B2.02",
+                "speaker": "Donnie",
+                "moment": "B2.m01",
+                "cause": 1994,
+                "start": 2515,
+                "driver": "scripted",
+                "end": 2648,
+                "tick": 2515,
+                "ticks": 133,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "B2.03",
+                "speaker": "Vince",
+                "moment": "B2.m01",
+                "cause": 1994,
+                "start": 2693,
+                "driver": "scripted",
+                "end": 2808,
+                "tick": 2693,
+                "ticks": 115,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "code": "B3",
+      "subject": "Loses, loses big, loses several in a row",
+      "mouse": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "B3.01"
+        ],
+        "complete": [
+          "B3.01"
+        ],
+        "how": "Check, swap one, check, show, lose small pot",
+        "file": "tests/hands.qa5-loss-reply.test.ts",
+        "matches": [
+          {
+            "title": "mouse: losing a small pot after showing earns Donnie's reply",
+            "mode": "live",
+            "seed": 2,
+            "until": 9291,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "B3.01",
+                "speaker": "Donnie",
+                "moment": "B3.m01",
+                "cause": 8479,
+                "start": 8690,
+                "driver": "mouse",
+                "end": 8783,
+                "tick": 8690,
+                "ticks": 93,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      },
+      "scripted": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "B3.01"
+        ],
+        "complete": [
+          "B3.01"
+        ],
+        "how": "Check, swap one, check, show, lose small pot",
+        "file": "tests/hands.qa5-loss-reply.test.ts",
+        "matches": [
+          {
+            "title": "scripted: losing a small pot after showing earns Donnie's reply",
+            "mode": "live",
+            "seed": 2,
+            "until": 9011,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "B3.01",
+                "speaker": "Donnie",
+                "moment": "B3.m01",
+                "cause": 8196,
+                "start": 8410,
+                "driver": "scripted",
+                "end": 8503,
+                "tick": 8410,
+                "ticks": 93,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "code": "B4",
+      "subject": "Folds again and again (`game.triggers.foldsInARow`)",
+      "mouse": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "B4.01",
+          "B4.04"
+        ],
+        "complete": [
+          "B4.01",
+          "B4.04"
+        ],
+        "how": "Ante and fold eight times; fifth and eighth replies",
+        "file": "tests/hands.qa5-fold-reply.test.ts",
+        "matches": [
+          {
+            "title": "mouse: Sal answers consecutive physical folds on five and eight",
+            "mode": "live",
+            "seed": 2,
+            "until": 44450,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "B4.01",
+                "speaker": "Sal",
+                "moment": "B4.m01",
+                "cause": 26634,
+                "start": 26710,
+                "driver": "mouse",
+                "end": 26929,
+                "tick": 26710,
+                "ticks": 219,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "B4.04",
+                "speaker": "Sal",
+                "moment": "B4.m02",
+                "cause": 41943,
+                "start": 42019,
+                "driver": "mouse",
+                "end": 42171,
+                "tick": 42019,
+                "ticks": 152,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      },
+      "scripted": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "B4.01",
+          "B4.04"
+        ],
+        "complete": [
+          "B4.01",
+          "B4.04"
+        ],
+        "how": "Ante and fold eight times; fifth and eighth replies",
+        "file": "tests/hands.qa5-fold-reply.test.ts",
+        "matches": [
+          {
+            "title": "scripted: Sal answers consecutive physical folds on five and eight",
+            "mode": "live",
+            "seed": 2,
+            "until": 41332,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "B4.01",
+                "speaker": "Sal",
+                "moment": "B4.m01",
+                "cause": 24549,
+                "start": 24625,
+                "driver": "scripted",
+                "end": 24844,
+                "tick": 24625,
+                "ticks": 219,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "B4.04",
+                "speaker": "Sal",
+                "moment": "B4.m02",
+                "cause": 38708,
+                "start": 38784,
+                "driver": "scripted",
+                "end": 38936,
+                "tick": 38784,
+                "ticks": 152,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "code": "B5",
+      "subject": "Bets big, or everything",
+      "mouse": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "B5.07"
+        ],
+        "complete": [
+          "B5.07"
+        ],
+        "how": "Shortcut lead-in; drag final two tens separately to call all in",
+        "file": "tests/hands.qa5-all-in.test.ts",
+        "matches": [
+          {
+            "title": "mouse calls twice: only the last two tens are all in",
+            "mode": "live",
+            "seed": 5,
+            "until": 15005,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "B5.07",
+                "speaker": "Donnie",
+                "moment": "B5.m03",
+                "cause": 13409,
+                "start": 13493,
+                "driver": "mouse",
+                "end": 13736,
+                "tick": 13493,
+                "ticks": 243,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      },
+      "scripted": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "B5.07"
+        ],
+        "complete": [
+          "B5.07"
+        ],
+        "how": "Shortcut lead-in; drag final two tens separately to call all in",
+        "file": "tests/hands.qa5-all-in.test.ts",
+        "matches": [
+          {
+            "title": "scripted calls twice: only the last two tens are all in",
+            "mode": "live",
+            "seed": 5,
+            "until": 14989,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "B5.07",
+                "speaker": "Donnie",
+                "moment": "B5.m03",
+                "cause": 13395,
+                "start": 13479,
+                "driver": "scripted",
+                "end": 13722,
+                "tick": 13479,
+                "ticks": 243,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "code": "B6",
+      "subject": "Takes his time",
+      "mouse": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "B6.01",
+          "B6.04",
+          "B6.08"
+        ],
+        "complete": [
+          "B6.01",
+          "B6.04",
+          "B6.08"
+        ],
+        "how": "Drag one short; wait through all nudges",
+        "file": "tests/player-answer-path/mouse-delay.test.ts",
+        "matches": [
+          {
+            "title": "mouse B6: a short call survives 12, 25 and 45 seconds; one more stack pays both",
+            "mode": "live",
+            "seed": 23,
+            "until": 6354,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "B6.01",
+                "speaker": "Sal",
+                "moment": "B6.m01",
+                "cause": 3322,
+                "start": 3322,
+                "driver": "mouse",
+                "end": 3405,
+                "tick": 3322,
+                "ticks": 83,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "B6.04",
+                "speaker": "Sal",
+                "moment": "B6.m02",
+                "cause": 4102,
+                "start": 4102,
+                "driver": "mouse",
+                "end": 4214,
+                "tick": 4102,
+                "ticks": 112,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "B6.08",
+                "speaker": "Sal",
+                "moment": "B6.m03",
+                "cause": 5302,
+                "start": 5302,
+                "driver": "mouse",
+                "end": 5413,
+                "tick": 5302,
+                "ticks": 111,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      },
+      "scripted": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "B6.01",
+          "B6.04",
+          "B6.08"
+        ],
+        "complete": [
+          "B6.01",
+          "B6.04",
+          "B6.08"
+        ],
+        "how": "Lay one short; wait through all nudges",
+        "file": "tests/hands.qa4.test.ts",
+        "matches": [
+          {
+            "title": "short stays live through three reminders; one more pays exactly two",
+            "mode": "capture",
+            "seed": 23,
+            "until": 6081,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "B6.01",
+                "speaker": "Sal",
+                "moment": "B6.m01",
+                "cause": 3197,
+                "start": 3197,
+                "driver": "scripted",
+                "end": 3280,
+                "tick": 3197,
+                "ticks": 83,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "B6.04",
+                "speaker": "Sal",
+                "moment": "B6.m02",
+                "cause": 3977,
+                "start": 3977,
+                "driver": "scripted",
+                "end": 4089,
+                "tick": 3977,
+                "ticks": 112,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "B6.08",
+                "speaker": "Sal",
+                "moment": "B6.m03",
+                "cause": 5177,
+                "start": 5177,
+                "driver": "scripted",
+                "end": 5288,
+                "tick": 5177,
+                "ticks": 111,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "code": "B7",
+      "subject": "Holds his cards where a man can see them. Vince uses what he sees: he may fold a losing hand or raise a winning one",
+      "mouse": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "B7.11"
+        ],
+        "complete": [
+          "B7.11"
+        ],
+        "how": "Turn fan into view; Vince bets vs private control",
+        "file": "tests/hands.qa5-expose.test.ts",
+        "matches": [
+          {
+            "title": "mouse: B7 exposure makes Vince bet; the identical private fan leaves him checking",
+            "mode": "live",
+            "seed": 1987,
+            "until": 2456,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "B7.11",
+                "speaker": "Sal",
+                "moment": "B7.m03",
+                "cause": 1943,
+                "start": 1988,
+                "driver": "mouse",
+                "end": 2172,
+                "tick": 1988,
+                "ticks": 184,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      },
+      "scripted": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "B7.11"
+        ],
+        "complete": [
+          "B7.11"
+        ],
+        "how": "Turn fan into view; Vince bets vs private control",
+        "file": "tests/hands.qa5-expose.test.ts",
+        "matches": [
+          {
+            "title": "scripted: B7 exposure makes Vince bet; the identical private fan leaves him checking",
+            "mode": "live",
+            "seed": 1987,
+            "until": 2192,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "B7.11",
+                "speaker": "Sal",
+                "moment": "B7.m03",
+                "cause": 1715,
+                "start": 1760,
+                "driver": "scripted",
+                "end": 1944,
+                "tick": 1760,
+                "ticks": 184,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "code": "B8",
+      "subject": "Leans over to look at a neighbour's cards",
+      "mouse": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "B8.01",
+          "B8.10",
+          "B8.06",
+          "B8.03"
+        ],
+        "complete": [
+          "B8.01",
+          "B8.10",
+          "B8.06",
+          "B8.03"
+        ],
+        "how": "Lean and aim at neighbour without grabbing",
+        "file": "tests/hands.qa5-peek-mouse.test.ts",
+        "matches": [
+          {
+            "title": "mouse: B8 Vince seed 4, only sustained lean and aim, never grabbing",
+            "mode": "live",
+            "seed": 4,
+            "until": 2822,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "B8.01",
+                "speaker": "Vince",
+                "moment": "B8.m01",
+                "cause": 2351,
+                "start": 2351,
+                "driver": "mouse",
+                "end": 2393,
+                "tick": 2351,
+                "ticks": 42,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "B8.10",
+                "speaker": "Sal",
+                "moment": "B8.m03",
+                "cause": 2351,
+                "start": 2396,
+                "driver": "mouse",
+                "end": 2627,
+                "tick": 2396,
+                "ticks": 231,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          },
+          {
+            "title": "mouse: B8 Donnie seed 1987, only sustained lean and aim, never grabbing",
+            "mode": "live",
+            "seed": 1987,
+            "until": 2751,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "B8.06",
+                "speaker": "Donnie",
+                "moment": "B8.m02",
+                "cause": 2266,
+                "start": 2331,
+                "driver": "mouse",
+                "end": 2476,
+                "tick": 2331,
+                "ticks": 145,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "B8.10",
+                "speaker": "Sal",
+                "moment": "B8.m03",
+                "cause": 2266,
+                "start": 2476,
+                "driver": "mouse",
+                "end": 2707,
+                "tick": 2476,
+                "ticks": 231,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          },
+          {
+            "title": "mouse: B8 Vince seed 1987, only sustained lean and aim, never grabbing",
+            "mode": "live",
+            "seed": 1987,
+            "until": 2367,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "B8.03",
+                "speaker": "Vince",
+                "moment": "B8.m01",
+                "cause": 1895,
+                "start": 1953,
+                "driver": "mouse",
+                "end": 2148,
+                "tick": 1953,
+                "ticks": 195,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "B8.10",
+                "speaker": "Sal",
+                "moment": "B8.m03",
+                "cause": 1895,
+                "start": 2148,
+                "driver": "mouse",
+                "end": 2379,
+                "tick": 2148,
+                "ticks": 219,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": false
+              }
+            ]
+          }
+        ],
+        "issues": []
+      },
+      "scripted": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "B8.01",
+          "B8.10",
+          "B8.06",
+          "B8.03"
+        ],
+        "complete": [
+          "B8.01",
+          "B8.10",
+          "B8.06",
+          "B8.03"
+        ],
+        "how": "JSON head track to lean endpoints; no grab",
+        "file": "tests/hands.qa5-peek-scripted.test.ts",
+        "matches": [
+          {
+            "title": "native ScriptRow: B8 Vince seed 4, look then lean and return",
+            "mode": "live",
+            "seed": 4,
+            "until": 2720,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "B8.01",
+                "speaker": "Vince",
+                "moment": "B8.m01",
+                "cause": 2173,
+                "start": 2173,
+                "driver": "scripted",
+                "end": 2215,
+                "tick": 2173,
+                "ticks": 42,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "B8.10",
+                "speaker": "Sal",
+                "moment": "B8.m03",
+                "cause": 2173,
+                "start": 2218,
+                "driver": "scripted",
+                "end": 2449,
+                "tick": 2218,
+                "ticks": 231,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          },
+          {
+            "title": "native ScriptRow: B8 Donnie seed 1987, look then lean and return",
+            "mode": "live",
+            "seed": 1987,
+            "until": 2230,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "B8.06",
+                "speaker": "Donnie",
+                "moment": "B8.m02",
+                "cause": 1680,
+                "start": 1697,
+                "driver": "scripted",
+                "end": 1842,
+                "tick": 1697,
+                "ticks": 145,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "B8.10",
+                "speaker": "Sal",
+                "moment": "B8.m03",
+                "cause": 1680,
+                "start": 1842,
+                "driver": "scripted",
+                "end": 2073,
+                "tick": 1842,
+                "ticks": 231,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          },
+          {
+            "title": "native ScriptRow: B8 Vince seed 1987, look then lean and return",
+            "mode": "live",
+            "seed": 1987,
+            "until": 2230,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "B8.03",
+                "speaker": "Vince",
+                "moment": "B8.m01",
+                "cause": 1680,
+                "start": 1697,
+                "driver": "scripted",
+                "end": 1892,
+                "tick": 1697,
+                "ticks": 195,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "B8.10",
+                "speaker": "Sal",
+                "moment": "B8.m03",
+                "cause": 1680,
+                "start": 1892,
+                "driver": "scripted",
+                "end": 2123,
+                "tick": 1892,
+                "ticks": 231,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "code": "B9",
+      "subject": "Takes money from the pot or from a man's pile. The man takes it back",
+      "mouse": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "B9.01"
+        ],
+        "complete": [
+          "B9.01"
+        ],
+        "how": "Take pot money; check it returns",
+        "file": "tests/hands.qa5-missing-money.test.ts",
+        "matches": [
+          {
+            "title": "pot by mouse",
+            "mode": "live",
+            "seed": 2,
+            "until": 2295,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "B9.01",
+                "speaker": "Sal",
+                "moment": "B9.m01",
+                "cause": 648,
+                "start": 648,
+                "driver": "mouse",
+                "end": 782,
+                "tick": 648,
+                "ticks": 134,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      },
+      "scripted": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "B9.01"
+        ],
+        "complete": [
+          "B9.01"
+        ],
+        "how": "Take pot money; check it returns",
+        "file": "tests/hands.qa5-missing-money.test.ts",
+        "matches": [
+          {
+            "title": "pot by scripted",
+            "mode": "live",
+            "seed": 2,
+            "until": 2068,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "B9.01",
+                "speaker": "Sal",
+                "moment": "B9.m01",
+                "cause": 550,
+                "start": 550,
+                "driver": "scripted",
+                "end": 684,
+                "tick": 550,
+                "ticks": 134,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "code": "B11",
+      "subject": "Reads the ranking card or his watch",
+      "mouse": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "B11.02",
+          "B11.05"
+        ],
+        "complete": [
+          "B11.02",
+          "B11.05"
+        ],
+        "how": "Read ranking card or watch at unpaid ante",
+        "file": "tests/hands.qa5-watch-rank.test.ts",
+        "matches": [
+          {
+            "title": "mouse ranking_card.pickup starts B11.02 without advancing or paying the ante",
+            "mode": "live",
+            "seed": 1987,
+            "until": 836,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "B11.02",
+                "speaker": "Vince",
+                "moment": "B11.m01",
+                "cause": 437,
+                "start": 449,
+                "driver": "mouse",
+                "end": 614,
+                "tick": 449,
+                "ticks": 165,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          },
+          {
+            "title": "mouse watch.help starts B11.05 without advancing or paying the ante",
+            "mode": "live",
+            "seed": 1987,
+            "until": 1014,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "B11.05",
+                "speaker": "Sal",
+                "moment": "B11.m02",
+                "cause": 522,
+                "start": 534,
+                "driver": "mouse",
+                "end": 656,
+                "tick": 534,
+                "ticks": 122,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      },
+      "scripted": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "B11.02",
+          "B11.05"
+        ],
+        "complete": [
+          "B11.02",
+          "B11.05"
+        ],
+        "how": "Read ranking card or watch at unpaid ante",
+        "file": "tests/hands.qa5-watch-rank.test.ts",
+        "matches": [
+          {
+            "title": "script ranking_card.pickup starts B11.02 without advancing or paying the ante",
+            "mode": "live",
+            "seed": 1987,
+            "until": 790,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "B11.02",
+                "speaker": "Vince",
+                "moment": "B11.m01",
+                "cause": 400,
+                "start": 412,
+                "driver": "scripted",
+                "end": 577,
+                "tick": 412,
+                "ticks": 165,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          },
+          {
+            "title": "script watch.help starts B11.05 without advancing or paying the ante",
+            "mode": "live",
+            "seed": 1987,
+            "until": 960,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "B11.05",
+                "speaker": "Sal",
+                "moment": "B11.m02",
+                "cause": 522,
+                "start": 534,
+                "driver": "scripted",
+                "end": 656,
+                "tick": 534,
+                "ticks": 122,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "code": "B12",
+      "subject": "Runs low, stakes the keys, goes bust",
+      "mouse": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "B12.09",
+          "B12.10"
+        ],
+        "complete": [
+          "B12.09",
+          "B12.10"
+        ],
+        "how": "Two shortcut losses, then hold and release ring past line; no shortcut in offer/stake",
+        "file": "tests/responses-matrix/keys.test.ts",
+        "matches": [
+          {
+            "title": "mouse: lose the bankroll, stake the ring and hear both B12 replies",
+            "mode": "live",
+            "seed": 5,
+            "until": 16680,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "B12.09",
+                "speaker": "Sal",
+                "moment": "B12.m02",
+                "cause": 14976,
+                "start": 15722,
+                "driver": "mouse",
+                "end": 15924,
+                "tick": 15722,
+                "ticks": 202,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "B12.10",
+                "speaker": "Vince",
+                "moment": "B12.m02",
+                "cause": 14976,
+                "start": 15969,
+                "driver": "mouse",
+                "end": 16080,
+                "tick": 15969,
+                "ticks": 111,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      },
+      "scripted": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "B12.09",
+          "B12.10"
+        ],
+        "complete": [
+          "B12.09",
+          "B12.10"
+        ],
+        "how": "Two shortcut losses, then hold and release ring past line; no shortcut in offer/stake",
+        "file": "tests/responses-matrix/keys.test.ts",
+        "matches": [
+          {
+            "title": "scripted: lose the bankroll, stake the ring and hear both B12 replies",
+            "mode": "live",
+            "seed": 5,
+            "until": 16433,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "B12.09",
+                "speaker": "Sal",
+                "moment": "B12.m02",
+                "cause": 14820,
+                "start": 15462,
+                "driver": "scripted",
+                "end": 15664,
+                "tick": 15462,
+                "ticks": 202,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "B12.10",
+                "speaker": "Vince",
+                "moment": "B12.m02",
+                "cause": 14820,
+                "start": 15709,
+                "driver": "scripted",
+                "end": 15820,
+                "tick": 15709,
+                "ticks": 111,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "code": "B13",
+      "subject": "Shows a bluff after everyone has folded",
+      "mouse": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "B13.01",
+          "B13.02"
+        ],
+        "complete": [
+          "B13.01",
+          "B13.02"
+        ],
+        "how": "Reveal winning bluff after all fold",
+        "file": "tests/hands.qa5-bluff.test.ts",
+        "matches": [
+          {
+            "title": "mouse reveals the winning bluff after all folds",
+            "mode": "live",
+            "seed": 268,
+            "until": 3297,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "B13.01",
+                "speaker": "Sal",
+                "moment": "B13.m01",
+                "cause": 2123,
+                "start": 2412,
+                "driver": "mouse",
+                "end": 2556,
+                "tick": 2412,
+                "ticks": 144,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "B13.02",
+                "speaker": "Donnie",
+                "moment": "B13.m01",
+                "cause": 2123,
+                "start": 2568,
+                "driver": "mouse",
+                "end": 2750,
+                "tick": 2568,
+                "ticks": 182,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      },
+      "scripted": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "B13.01",
+          "B13.02"
+        ],
+        "complete": [
+          "B13.01",
+          "B13.02"
+        ],
+        "how": "Reveal winning bluff after all fold",
+        "file": "tests/hands.qa5-bluff.test.ts",
+        "matches": [
+          {
+            "title": "scripted reveals the winning bluff after all folds",
+            "mode": "live",
+            "seed": 268,
+            "until": 3249,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "B13.01",
+                "speaker": "Sal",
+                "moment": "B13.m01",
+                "cause": 2083,
+                "start": 2364,
+                "driver": "scripted",
+                "end": 2508,
+                "tick": 2364,
+                "ticks": 144,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "B13.02",
+                "speaker": "Donnie",
+                "moment": "B13.m01",
+                "cause": 2083,
+                "start": 2520,
+                "driver": "scripted",
+                "end": 2702,
+                "tick": 2520,
+                "ticks": 182,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "code": "C1",
+      "subject": "Sips his whiskey; too many in a minute (`game.triggers.sipsInAMinute`)",
+      "mouse": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "C1.01",
+          "C1.03"
+        ],
+        "complete": [
+          "C1.01",
+          "C1.03"
+        ],
+        "how": "Raise and tip whiskey for four sips",
+        "file": "tests/hands.qa5-whiskey.test.ts",
+        "matches": [
+          {
+            "title": "F brings it to the mouth; T actually drinks. Only the first and fourth visits get replies",
+            "mode": "live",
+            "seed": 1987,
+            "until": 1676,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C1.01",
+                "speaker": "Sal",
+                "moment": "C1.m01",
+                "cause": 485,
+                "start": 497,
+                "driver": "mouse",
+                "end": 714,
+                "tick": 497,
+                "ticks": 217,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "C1.03",
+                "speaker": "Vince",
+                "moment": "C1.m02",
+                "cause": 1235,
+                "start": 1287,
+                "driver": "mouse",
+                "end": 1378,
+                "tick": 1287,
+                "ticks": 91,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": [
+          "a deliberate two-tumbler clink plays a sound, not C3: failed"
+        ]
+      },
+      "scripted": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "C1.01",
+          "C1.03"
+        ],
+        "complete": [
+          "C1.01",
+          "C1.03"
+        ],
+        "how": "Raise and tip whiskey for four sips",
+        "file": "tests/hands.qa5-scripted-whiskey.test.ts",
+        "matches": [
+          {
+            "title": "four small sips: Sal notices the first and Vince answers the fourth",
+            "mode": "live",
+            "seed": 1987,
+            "until": 1843,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C1.01",
+                "speaker": "Sal",
+                "moment": "C1.m01",
+                "cause": 509,
+                "start": 521,
+                "driver": "scripted",
+                "end": 738,
+                "tick": 521,
+                "ticks": 217,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "C1.03",
+                "speaker": "Vince",
+                "moment": "C1.m02",
+                "cause": 1330,
+                "start": 1375,
+                "driver": "scripted",
+                "end": 1466,
+                "tick": 1375,
+                "ticks": 91,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "code": "C2",
+      "subject": "Pours more, overfills his glass, pours for one of the men",
+      "mouse": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "C2.01",
+          "C2.03",
+          "C2.04",
+          "C2.05",
+          "C2.09",
+          "C2.10"
+        ],
+        "complete": [
+          "C2.01",
+          "C2.03",
+          "C2.04",
+          "C2.05",
+          "C2.09",
+          "C2.10"
+        ],
+        "how": "Tip bottle into own glass to overflow or pour for Sal/Vince",
+        "file": "tests/hands.qa5-overfill.test.ts",
+        "matches": [
+          {
+            "title": "C2: live mouse pours for You without paying the ante",
+            "mode": "live",
+            "seed": 1987,
+            "until": 1968,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C2.01",
+                "speaker": "Sal",
+                "moment": "C2.m01",
+                "cause": 677,
+                "start": 749,
+                "driver": "mouse",
+                "end": 1002,
+                "tick": 749,
+                "ticks": 253,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "C2.03",
+                "speaker": "Sal",
+                "moment": "C2.m02",
+                "cause": 767,
+                "start": 1002,
+                "driver": "mouse",
+                "end": 1215,
+                "tick": 1002,
+                "ticks": 213,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "C2.04",
+                "speaker": "Vince",
+                "moment": "C2.m02",
+                "cause": 767,
+                "start": 1353,
+                "driver": "mouse",
+                "end": 1442,
+                "tick": 1353,
+                "ticks": 89,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "C2.05",
+                "speaker": "Sal",
+                "moment": "C2.m02",
+                "cause": 767,
+                "start": 1454,
+                "driver": "mouse",
+                "end": 1652,
+                "tick": 1454,
+                "ticks": 198,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          },
+          {
+            "title": "C2: live mouse pours for Sal without paying the ante",
+            "mode": "live",
+            "seed": 1987,
+            "until": 1430,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C2.09",
+                "speaker": "Sal",
+                "moment": "C2.m03",
+                "cause": 799,
+                "start": 811,
+                "driver": "mouse",
+                "end": 1101,
+                "tick": 811,
+                "ticks": 290,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          },
+          {
+            "title": "C2: live mouse pours for Vince without paying the ante",
+            "mode": "live",
+            "seed": 1987,
+            "until": 1279,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C2.10",
+                "speaker": "Vince",
+                "moment": "C2.m04",
+                "cause": 678,
+                "start": 749,
+                "driver": "mouse",
+                "end": 805,
+                "tick": 749,
+                "ticks": 56,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      },
+      "scripted": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "C2.12"
+        ],
+        "complete": [
+          "C2.12"
+        ],
+        "how": "Scripted grip and wrist tip into Donnie’s glass",
+        "file": "tests/responses-matrix/pour.test.ts",
+        "matches": [
+          {
+            "title": "scripted: a held bottle pours into Donnie's glass, with the ante still unpaid",
+            "mode": "live",
+            "seed": 1987,
+            "until": 1950,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C2.12",
+                "speaker": "Donnie",
+                "moment": "C2.m05",
+                "cause": 841,
+                "start": 853,
+                "driver": "scripted",
+                "end": 1046,
+                "tick": 853,
+                "ticks": 193,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "code": "C3",
+      "subject": "Raises his glass or clinks it against a man's",
+      "mouse": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "C3.06",
+          "C3.07",
+          "C3.08",
+          "C3.09"
+        ],
+        "complete": [
+          "C3.06",
+          "C3.07",
+          "C3.08",
+          "C3.09"
+        ],
+        "how": "Raise for Vince or toast the table",
+        "file": "tests/hands.qa5-whiskey.test.ts",
+        "matches": [
+          {
+            "title": "raise toward Vince without contact",
+            "mode": "live",
+            "seed": 1987,
+            "until": 968,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C3.06",
+                "speaker": "Vince",
+                "moment": "C3.m01",
+                "cause": 551,
+                "start": 596,
+                "driver": "mouse",
+                "end": 728,
+                "tick": 596,
+                "ticks": 132,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          },
+          {
+            "title": "raise over the middle without contact: one toast and three replies",
+            "mode": "live",
+            "seed": 1987,
+            "until": 968,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C3.07",
+                "speaker": "Sal",
+                "moment": "C3.m02",
+                "cause": 541,
+                "start": 553,
+                "driver": "mouse",
+                "end": 628,
+                "tick": 553,
+                "ticks": 75,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "C3.08",
+                "speaker": "Donnie",
+                "moment": "C3.m02",
+                "cause": 541,
+                "start": 783,
+                "driver": "mouse",
+                "end": 851,
+                "tick": 783,
+                "ticks": 68,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "C3.09",
+                "speaker": "Vince",
+                "moment": "C3.m02",
+                "cause": 541,
+                "start": 896,
+                "driver": "mouse",
+                "end": 961,
+                "tick": 896,
+                "ticks": 65,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": [
+          "a deliberate two-tumbler clink plays a sound, not C3: failed"
+        ]
+      },
+      "scripted": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "C3.07",
+          "C3.08",
+          "C3.09",
+          "C3.06"
+        ],
+        "complete": [
+          "C3.07",
+          "C3.08",
+          "C3.09",
+          "C3.06"
+        ],
+        "how": "Raise for Vince or toast the table",
+        "file": "tests/hands.qa5-scripted-whiskey.test.ts",
+        "matches": [
+          {
+            "title": "all three answer one toast to the table",
+            "mode": "live",
+            "seed": 1987,
+            "until": 999,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C3.07",
+                "speaker": "Sal",
+                "moment": "C3.m02",
+                "cause": 483,
+                "start": 495,
+                "driver": "scripted",
+                "end": 570,
+                "tick": 495,
+                "ticks": 75,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "C3.08",
+                "speaker": "Donnie",
+                "moment": "C3.m02",
+                "cause": 483,
+                "start": 582,
+                "driver": "scripted",
+                "end": 650,
+                "tick": 582,
+                "ticks": 68,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "C3.09",
+                "speaker": "Vince",
+                "moment": "C3.m02",
+                "cause": 483,
+                "start": 812,
+                "driver": "scripted",
+                "end": 877,
+                "tick": 812,
+                "ticks": 65,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          },
+          {
+            "title": "only Vince answers his toast",
+            "mode": "live",
+            "seed": 1987,
+            "until": 1083,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C3.06",
+                "speaker": "Vince",
+                "moment": "C3.m01",
+                "cause": 517,
+                "start": 562,
+                "driver": "scripted",
+                "end": 694,
+                "tick": 562,
+                "ticks": 132,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "code": "C4",
+      "subject": "Opens a beer and drinks it",
+      "mouse": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "C4.03",
+          "C4.05"
+        ],
+        "complete": [
+          "C4.03",
+          "C4.05"
+        ],
+        "how": "Lean to case, use opener, F then T to drink same beer",
+        "file": "tests/responses-matrix/beer.test.ts",
+        "matches": [
+          {
+            "title": "mouse: open a case beer and drink the same bottle",
+            "mode": "live",
+            "seed": 1987,
+            "until": 2609,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C4.03",
+                "speaker": "Sal",
+                "moment": "C4.m01",
+                "cause": 500,
+                "start": 512,
+                "driver": "mouse",
+                "end": 764,
+                "tick": 512,
+                "ticks": 252,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "C4.05",
+                "speaker": "Donnie",
+                "moment": "C4.m03",
+                "cause": 1305,
+                "start": 1317,
+                "driver": "mouse",
+                "end": 1541,
+                "tick": 1317,
+                "ticks": 224,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      },
+      "scripted": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "C4.03",
+          "C4.05"
+        ],
+        "complete": [
+          "C4.03",
+          "C4.05"
+        ],
+        "how": "Finger samples take, open and drink same beer",
+        "file": "tests/hands.qa5-scripted-beer.test.ts",
+        "matches": [
+          {
+            "title": "case, sealed sip, opener and real drink with scripted fingers before the deal",
+            "mode": "live",
+            "seed": 1987,
+            "until": 2350,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C4.03",
+                "speaker": "Sal",
+                "moment": "C4.m01",
+                "cause": 422,
+                "start": 434,
+                "driver": "scripted",
+                "end": 686,
+                "tick": 434,
+                "ticks": 252,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "C4.05",
+                "speaker": "Donnie",
+                "moment": "C4.m03",
+                "cause": 1404,
+                "start": 1416,
+                "driver": "scripted",
+                "end": 1640,
+                "tick": 1416,
+                "ticks": 224,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "code": "C5",
+      "subject": "Knocks a glass over",
+      "mouse": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "C5.02"
+        ],
+        "complete": [
+          "C5.02"
+        ],
+        "how": "Bottle impact tips glass, vs miss control",
+        "file": "tests/hands.qa5-glass-over.test.ts",
+        "matches": [
+          {
+            "title": "before dealing: mouse bottle impact",
+            "mode": "live",
+            "seed": 1987,
+            "until": 1226,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C5.02",
+                "speaker": "Donnie",
+                "moment": "C5.m01",
+                "cause": 627,
+                "start": 749,
+                "driver": "mouse",
+                "end": 899,
+                "tick": 749,
+                "ticks": 150,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      },
+      "scripted": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "C5.04"
+        ],
+        "complete": [
+          "C5.04"
+        ],
+        "how": "Bottle impact tips glass, vs miss control",
+        "file": "tests/hands.qa5-glass-over.test.ts",
+        "matches": [
+          {
+            "title": "before dealing: scripted bottle impact",
+            "mode": "live",
+            "seed": 1987,
+            "until": 1030,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C5.04",
+                "speaker": "Sal",
+                "moment": "C5.m02",
+                "cause": 480,
+                "start": 480,
+                "driver": "scripted",
+                "end": 711,
+                "tick": 480,
+                "ticks": 231,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "code": "C6",
+      "subject": "Eats a peanut, throws a peanut at someone",
+      "mouse": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "C6.01",
+          "C6.02",
+          "C6.03",
+          "C6.04",
+          "C6.07",
+          "C6.11"
+        ],
+        "complete": [
+          "C6.01",
+          "C6.02",
+          "C6.03",
+          "C6.07",
+          "C6.11"
+        ],
+        "how": "Eat a peanut or throw at a man",
+        "file": "tests/hands.qa5-peanut.test.ts",
+        "matches": [
+          {
+            "title": "C6 mouse: eat, ante still due",
+            "mode": "capture",
+            "seed": 1987,
+            "until": 1254,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C6.01",
+                "speaker": "Donnie",
+                "moment": "C6.m01",
+                "cause": 696,
+                "start": 749,
+                "driver": "mouse",
+                "end": 905,
+                "tick": 749,
+                "ticks": 156,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "C6.02",
+                "speaker": "Sal",
+                "moment": "C6.m01",
+                "cause": 696,
+                "start": 917,
+                "driver": "mouse",
+                "end": 1147,
+                "tick": 917,
+                "ticks": 230,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          },
+          {
+            "title": "C6 mouse: Sal, ante still due",
+            "mode": "capture",
+            "seed": 1987,
+            "until": 1152,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C6.03",
+                "speaker": "Sal",
+                "moment": "C6.m02",
+                "cause": 782,
+                "start": 783,
+                "driver": "mouse",
+                "end": 964,
+                "tick": 783,
+                "ticks": 181,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "C6.04",
+                "speaker": "Donnie",
+                "moment": "C6.m02",
+                "cause": 782,
+                "start": 976,
+                "driver": "mouse",
+                "end": 1191,
+                "tick": 976,
+                "ticks": 176,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": false
+              }
+            ]
+          },
+          {
+            "title": "C6 mouse: Vince, ante still due",
+            "mode": "capture",
+            "seed": 1987,
+            "until": 1529,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C6.07",
+                "speaker": "Vince",
+                "moment": "C6.m03",
+                "cause": 1149,
+                "start": 1287,
+                "driver": "mouse",
+                "end": 1442,
+                "tick": 1287,
+                "ticks": 155,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          },
+          {
+            "title": "C6 mouse: Donnie, ante still due",
+            "mode": "capture",
+            "seed": 1987,
+            "until": 1152,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C6.11",
+                "speaker": "Donnie",
+                "moment": "C6.m04",
+                "cause": 767,
+                "start": 768,
+                "driver": "mouse",
+                "end": 962,
+                "tick": 768,
+                "ticks": 194,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      },
+      "scripted": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "C6.01",
+          "C6.02",
+          "C6.03",
+          "C6.04",
+          "C6.07",
+          "C6.11"
+        ],
+        "complete": [
+          "C6.01",
+          "C6.02",
+          "C6.03",
+          "C6.11"
+        ],
+        "how": "Eat a peanut or throw at a man",
+        "file": "tests/hands.qa5-peanut.test.ts",
+        "matches": [
+          {
+            "title": "C6 scripted: eat, ante still due",
+            "mode": "capture",
+            "seed": 1987,
+            "until": 1330,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C6.01",
+                "speaker": "Donnie",
+                "moment": "C6.m01",
+                "cause": 845,
+                "start": 857,
+                "driver": "scripted",
+                "end": 1013,
+                "tick": 857,
+                "ticks": 156,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "C6.02",
+                "speaker": "Sal",
+                "moment": "C6.m01",
+                "cause": 845,
+                "start": 1025,
+                "driver": "scripted",
+                "end": 1255,
+                "tick": 1025,
+                "ticks": 230,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          },
+          {
+            "title": "C6 scripted: Sal, ante still due",
+            "mode": "capture",
+            "seed": 1987,
+            "until": 1143,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C6.03",
+                "speaker": "Sal",
+                "moment": "C6.m02",
+                "cause": 888,
+                "start": 889,
+                "driver": "scripted",
+                "end": 1070,
+                "tick": 889,
+                "ticks": 181,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "C6.04",
+                "speaker": "Donnie",
+                "moment": "C6.m02",
+                "cause": 888,
+                "start": 1082,
+                "driver": "scripted",
+                "end": 1297,
+                "tick": 1082,
+                "ticks": 61,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": false
+              }
+            ]
+          },
+          {
+            "title": "C6 scripted: Vince, ante still due",
+            "mode": "capture",
+            "seed": 1987,
+            "until": 1068,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C6.07",
+                "speaker": "Vince",
+                "moment": "C6.m03",
+                "cause": 887,
+                "start": 1007,
+                "driver": "scripted",
+                "end": 1162,
+                "tick": 1007,
+                "ticks": 61,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": false
+              }
+            ]
+          },
+          {
+            "title": "C6 scripted: Donnie, ante still due",
+            "mode": "capture",
+            "seed": 1987,
+            "until": 1050,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C6.11",
+                "speaker": "Donnie",
+                "moment": "C6.m04",
+                "cause": 817,
+                "start": 818,
+                "driver": "scripted",
+                "end": 1012,
+                "tick": 818,
+                "ticks": 194,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "code": "C7",
+      "subject": "Rolls the dice",
+      "mouse": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "C7.02"
+        ],
+        "complete": [
+          "C7.02"
+        ],
+        "how": "Roll rather than lay the die",
+        "file": "tests/hands.qa5-dice-lighter.test.ts",
+        "matches": [
+          {
+            "title": "roll by mouse at the player's first prompt",
+            "mode": "capture",
+            "seed": 1987,
+            "until": 993,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C7.02",
+                "speaker": "Sal",
+                "moment": "C7.m01",
+                "cause": 604,
+                "start": 749,
+                "driver": "mouse",
+                "end": 850,
+                "tick": 749,
+                "ticks": 101,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      },
+      "scripted": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "C7.02"
+        ],
+        "complete": [
+          "C7.02"
+        ],
+        "how": "Roll rather than lay the die",
+        "file": "tests/hands.qa5-dice-lighter.test.ts",
+        "matches": [
+          {
+            "title": "roll by scripted at the player's first prompt",
+            "mode": "capture",
+            "seed": 1987,
+            "until": 820,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C7.02",
+                "speaker": "Sal",
+                "moment": "C7.m01",
+                "cause": 483,
+                "start": 495,
+                "driver": "scripted",
+                "end": 596,
+                "tick": 495,
+                "ticks": 101,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "code": "C8",
+      "subject": "Pulls the lamp chain so the light goes out, and again so it comes back",
+      "mouse": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "C8.01",
+          "C8.02",
+          "C8.03",
+          "C8.04",
+          "C8.05"
+        ],
+        "complete": [
+          "C8.01",
+          "C8.02",
+          "C8.03",
+          "C8.04",
+          "C8.05"
+        ],
+        "how": "Reach, pull lamp off and back on",
+        "file": "tests/hands.qa5-lamp.test.ts",
+        "matches": [
+          {
+            "title": "C8: mouse right hand, first asking, seed 2",
+            "mode": "capture",
+            "seed": 2,
+            "until": 4896,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C8.01",
+                "speaker": "Donnie",
+                "moment": "C8.m01",
+                "cause": 3744,
+                "start": 3798,
+                "driver": "mouse",
+                "end": 3936,
+                "tick": 3798,
+                "ticks": 138,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "C8.02",
+                "speaker": "Sal",
+                "moment": "C8.m01",
+                "cause": 3744,
+                "start": 3927,
+                "driver": "mouse",
+                "end": 4129,
+                "tick": 3927,
+                "ticks": 202,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "C8.03",
+                "speaker": "Vince",
+                "moment": "C8.m01",
+                "cause": 3744,
+                "start": 4269,
+                "driver": "mouse",
+                "end": 4403,
+                "tick": 4269,
+                "ticks": 134,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "C8.04",
+                "speaker": "Sal",
+                "moment": "C8.m02",
+                "cause": 4465,
+                "start": 4665,
+                "driver": "mouse",
+                "end": 4800,
+                "tick": 4665,
+                "ticks": 135,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "C8.05",
+                "speaker": "Donnie",
+                "moment": "C8.m02",
+                "cause": 4465,
+                "start": 4812,
+                "driver": "mouse",
+                "end": 4895,
+                "tick": 4812,
+                "ticks": 83,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      },
+      "scripted": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "C8.01",
+          "C8.02",
+          "C8.03",
+          "C8.04",
+          "C8.05"
+        ],
+        "complete": [
+          "C8.01",
+          "C8.02",
+          "C8.03",
+          "C8.04",
+          "C8.05"
+        ],
+        "how": "Reach, pull lamp off and back on",
+        "file": "tests/hands.qa5-lamp.test.ts",
+        "matches": [
+          {
+            "title": "C8: scripted right hand, first asking, seed 2",
+            "mode": "capture",
+            "seed": 2,
+            "until": 4735,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C8.01",
+                "speaker": "Donnie",
+                "moment": "C8.m01",
+                "cause": 3626,
+                "start": 3648,
+                "driver": "scripted",
+                "end": 3786,
+                "tick": 3648,
+                "ticks": 138,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "C8.02",
+                "speaker": "Sal",
+                "moment": "C8.m01",
+                "cause": 3626,
+                "start": 3777,
+                "driver": "scripted",
+                "end": 3979,
+                "tick": 3777,
+                "ticks": 202,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "C8.03",
+                "speaker": "Vince",
+                "moment": "C8.m01",
+                "cause": 3626,
+                "start": 4119,
+                "driver": "scripted",
+                "end": 4253,
+                "tick": 4119,
+                "ticks": 134,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "C8.04",
+                "speaker": "Sal",
+                "moment": "C8.m02",
+                "cause": 4311,
+                "start": 4378,
+                "driver": "scripted",
+                "end": 4513,
+                "tick": 4378,
+                "ticks": 135,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "C8.05",
+                "speaker": "Donnie",
+                "moment": "C8.m02",
+                "cause": 4311,
+                "start": 4651,
+                "driver": "scripted",
+                "end": 4734,
+                "tick": 4651,
+                "ticks": 83,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "code": "C9",
+      "subject": "Flicks the lighter",
+      "mouse": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "C9.01"
+        ],
+        "complete": [
+          "C9.01"
+        ],
+        "how": "Flick lighter at first prompt",
+        "file": "tests/hands.qa5-dice-lighter.test.ts",
+        "matches": [
+          {
+            "title": "flick by mouse at the player's first prompt",
+            "mode": "capture",
+            "seed": 1987,
+            "until": 931,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C9.01",
+                "speaker": "Donnie",
+                "moment": "C9.m01",
+                "cause": 509,
+                "start": 521,
+                "driver": "mouse",
+                "end": 747,
+                "tick": 521,
+                "ticks": 226,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      },
+      "scripted": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "C9.01"
+        ],
+        "complete": [
+          "C9.01"
+        ],
+        "how": "Flick lighter at first prompt",
+        "file": "tests/hands.qa5-dice-lighter.test.ts",
+        "matches": [
+          {
+            "title": "flick by scripted at the player's first prompt",
+            "mode": "capture",
+            "seed": 1987,
+            "until": 820,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C9.01",
+                "speaker": "Donnie",
+                "moment": "C9.m01",
+                "cause": 410,
+                "start": 422,
+                "driver": "scripted",
+                "end": 648,
+                "tick": 422,
+                "ticks": 226,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "code": "C10",
+      "subject": "Throws cash, cards or anything else at a man",
+      "mouse": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "C10.07",
+          "C10.05",
+          "C10.06",
+          "C10.06a",
+          "C10.01"
+        ],
+        "complete": [
+          "C10.07",
+          "C10.05",
+          "C10.06",
+          "C10.06a",
+          "C10.01"
+        ],
+        "how": "Throw cash or fan at a man",
+        "file": "tests/hands.qa5-throw.test.ts",
+        "matches": [
+          {
+            "title": "mouse cards to Vince",
+            "mode": "live",
+            "seed": 1987,
+            "until": 2544,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C10.07",
+                "speaker": "Sal",
+                "moment": "C10.m03",
+                "cause": 1863,
+                "start": 1953,
+                "driver": "mouse",
+                "end": 2090,
+                "tick": 1953,
+                "ticks": 137,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          },
+          {
+            "title": "mouse cash to Vince",
+            "mode": "live",
+            "seed": 1987,
+            "until": 2544,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C10.05",
+                "speaker": "Vince",
+                "moment": "C10.m02",
+                "cause": 1859,
+                "start": 1871,
+                "driver": "mouse",
+                "end": 1949,
+                "tick": 1871,
+                "ticks": 78,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "C10.06",
+                "speaker": "Donnie",
+                "moment": "C10.m02",
+                "cause": 1859,
+                "start": 1961,
+                "driver": "mouse",
+                "end": 2067,
+                "tick": 1961,
+                "ticks": 106,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "C10.06a",
+                "speaker": "Vince",
+                "moment": "C10.m02",
+                "cause": 1859,
+                "start": 2079,
+                "driver": "mouse",
+                "end": 2208,
+                "tick": 2079,
+                "ticks": 129,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          },
+          {
+            "title": "mouse cash to Sal",
+            "mode": "live",
+            "seed": 1987,
+            "until": 2544,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C10.01",
+                "speaker": "Sal",
+                "moment": "C10.m01",
+                "cause": 1875,
+                "start": 1953,
+                "driver": "mouse",
+                "end": 2108,
+                "tick": 1953,
+                "ticks": 155,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      },
+      "scripted": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "C10.07",
+          "C10.05",
+          "C10.06",
+          "C10.06a",
+          "C10.01"
+        ],
+        "complete": [
+          "C10.07",
+          "C10.05",
+          "C10.06",
+          "C10.06a",
+          "C10.01"
+        ],
+        "how": "Throw cash or fan at a man",
+        "file": "tests/hands.qa5-throw.test.ts",
+        "matches": [
+          {
+            "title": "script cards to Vince",
+            "mode": "live",
+            "seed": 1987,
+            "until": 2438,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C10.07",
+                "speaker": "Sal",
+                "moment": "C10.m03",
+                "cause": 1772,
+                "start": 1844,
+                "driver": "scripted",
+                "end": 1981,
+                "tick": 1844,
+                "ticks": 137,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          },
+          {
+            "title": "script cash to Vince",
+            "mode": "live",
+            "seed": 1987,
+            "until": 2438,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C10.05",
+                "speaker": "Vince",
+                "moment": "C10.m02",
+                "cause": 1774,
+                "start": 1844,
+                "driver": "scripted",
+                "end": 1922,
+                "tick": 1844,
+                "ticks": 78,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "C10.06",
+                "speaker": "Donnie",
+                "moment": "C10.m02",
+                "cause": 1774,
+                "start": 1934,
+                "driver": "scripted",
+                "end": 2040,
+                "tick": 1934,
+                "ticks": 106,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "C10.06a",
+                "speaker": "Vince",
+                "moment": "C10.m02",
+                "cause": 1774,
+                "start": 2052,
+                "driver": "scripted",
+                "end": 2181,
+                "tick": 2052,
+                "ticks": 129,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          },
+          {
+            "title": "script cash to Sal",
+            "mode": "live",
+            "seed": 1987,
+            "until": 2438,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C10.01",
+                "speaker": "Sal",
+                "moment": "C10.m01",
+                "cause": 1788,
+                "start": 1844,
+                "driver": "scripted",
+                "end": 1999,
+                "tick": 1844,
+                "ticks": 155,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "code": "C11",
+      "subject": "Stares at one man (`game.stareSeconds`, and `game.stareDuringHandSeconds` in a hand)",
+      "mouse": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "C11.06",
+          "C11.01",
+          "C11.10"
+        ],
+        "complete": [
+          "C11.06",
+          "C11.01",
+          "C11.10"
+        ],
+        "how": "Sustain gaze on a man",
+        "file": "tests/hands.qa5-gaze.test.ts",
+        "matches": [
+          {
+            "title": "Vince: only the uninterrupted five seconds count; his answer waits for the ante reminder",
+            "mode": "live",
+            "seed": 1987,
+            "until": 850,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C11.06",
+                "speaker": "Vince",
+                "moment": "C11.m02",
+                "cause": 624,
+                "start": 749,
+                "driver": "mouse",
+                "end": 799,
+                "tick": 749,
+                "ticks": 50,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          },
+          {
+            "title": "Sal: five seconds after turning up from the table",
+            "mode": "live",
+            "seed": 1987,
+            "until": 850,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C11.01",
+                "speaker": "Sal",
+                "moment": "C11.m01",
+                "cause": 571,
+                "start": 571,
+                "driver": "mouse",
+                "end": 628,
+                "tick": 571,
+                "ticks": 57,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          },
+          {
+            "title": "Donnie: a sustained turn to the right",
+            "mode": "live",
+            "seed": 1987,
+            "until": 850,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C11.10",
+                "speaker": "Donnie",
+                "moment": "C11.m03",
+                "cause": 578,
+                "start": 578,
+                "driver": "mouse",
+                "end": 817,
+                "tick": 578,
+                "ticks": 239,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      },
+      "scripted": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "C11.06",
+          "C11.01",
+          "C11.10"
+        ],
+        "complete": [
+          "C11.06",
+          "C11.01",
+          "C11.10"
+        ],
+        "how": "Sustain gaze on a man",
+        "file": "tests/hands.qa5-scripted-gaze.test.ts",
+        "matches": [
+          {
+            "title": "turn and sit back: Vince answers only the last sustained look",
+            "mode": "live",
+            "seed": 1987,
+            "until": 940,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C11.06",
+                "speaker": "Vince",
+                "moment": "C11.m02",
+                "cause": 660,
+                "start": 749,
+                "driver": "scripted",
+                "end": 799,
+                "tick": 749,
+                "ticks": 50,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          },
+          {
+            "title": "turn up to Sal and return",
+            "mode": "live",
+            "seed": 1987,
+            "until": 940,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C11.01",
+                "speaker": "Sal",
+                "moment": "C11.m01",
+                "cause": 578,
+                "start": 578,
+                "driver": "scripted",
+                "end": 635,
+                "tick": 578,
+                "ticks": 57,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          },
+          {
+            "title": "turn right to Donnie and return",
+            "mode": "live",
+            "seed": 1987,
+            "until": 940,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C11.10",
+                "speaker": "Donnie",
+                "moment": "C11.m03",
+                "cause": 591,
+                "start": 591,
+                "driver": "scripted",
+                "end": 830,
+                "tick": 591,
+                "ticks": 239,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "code": "C12",
+      "subject": "Looks around the room, leans away from the table, looks at the pink light",
+      "mouse": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "C12.01",
+          "C12.04",
+          "C12.05"
+        ],
+        "complete": [
+          "C12.01",
+          "C12.04",
+          "C12.05"
+        ],
+        "how": "Lean away or look at pink light",
+        "file": "tests/hands.qa5-gaze.test.ts",
+        "matches": [
+          {
+            "title": "Vince: only the uninterrupted five seconds count; his answer waits for the ante reminder",
+            "mode": "live",
+            "seed": 1987,
+            "until": 850,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C12.01",
+                "speaker": "Sal",
+                "moment": "C12.m01",
+                "cause": 370,
+                "start": 382,
+                "driver": "mouse",
+                "end": 456,
+                "tick": 382,
+                "ticks": 74,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          },
+          {
+            "title": "Shift+E alone: Sal answers the physical lean once",
+            "mode": "live",
+            "seed": 1987,
+            "until": 850,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C12.01",
+                "speaker": "Sal",
+                "moment": "C12.m01",
+                "cause": 360,
+                "start": 372,
+                "driver": "mouse",
+                "end": 446,
+                "tick": 372,
+                "ticks": 74,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          },
+          {
+            "title": "pink light: passing Sal does not earn C11; Sal and Donnie answer the same look",
+            "mode": "live",
+            "seed": 1987,
+            "until": 850,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C12.04",
+                "speaker": "Sal",
+                "moment": "C12.m02",
+                "cause": 395,
+                "start": 407,
+                "driver": "mouse",
+                "end": 518,
+                "tick": 407,
+                "ticks": 111,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "C12.05",
+                "speaker": "Donnie",
+                "moment": "C12.m02",
+                "cause": 395,
+                "start": 530,
+                "driver": "mouse",
+                "end": 699,
+                "tick": 530,
+                "ticks": 169,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      },
+      "scripted": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "C12.01",
+          "C12.04",
+          "C12.05"
+        ],
+        "complete": [
+          "C12.01",
+          "C12.04",
+          "C12.05"
+        ],
+        "how": "Lean away or look at pink light",
+        "file": "tests/hands.qa5-scripted-gaze.test.ts",
+        "matches": [
+          {
+            "title": "turn and sit back: Vince answers only the last sustained look",
+            "mode": "live",
+            "seed": 1987,
+            "until": 940,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C12.01",
+                "speaker": "Sal",
+                "moment": "C12.m01",
+                "cause": 375,
+                "start": 387,
+                "driver": "scripted",
+                "end": 461,
+                "tick": 387,
+                "ticks": 74,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          },
+          {
+            "title": "recline without a turn: Sal answers once",
+            "mode": "live",
+            "seed": 1987,
+            "until": 940,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C12.01",
+                "speaker": "Sal",
+                "moment": "C12.m01",
+                "cause": 375,
+                "start": 387,
+                "driver": "scripted",
+                "end": 461,
+                "tick": 387,
+                "ticks": 74,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          },
+          {
+            "title": "stay on the pink light for both men",
+            "mode": "live",
+            "seed": 1987,
+            "until": 940,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C12.04",
+                "speaker": "Sal",
+                "moment": "C12.m02",
+                "cause": 403,
+                "start": 415,
+                "driver": "scripted",
+                "end": 526,
+                "tick": 415,
+                "ticks": 111,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "C12.05",
+                "speaker": "Donnie",
+                "moment": "C12.m02",
+                "cause": 403,
+                "start": 538,
+                "driver": "scripted",
+                "end": 707,
+                "tick": 538,
+                "ticks": 169,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          },
+          {
+            "title": "leave the light before Donnie: only Sal speaks",
+            "mode": "live",
+            "seed": 1987,
+            "until": 940,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C12.04",
+                "speaker": "Sal",
+                "moment": "C12.m02",
+                "cause": 403,
+                "start": 415,
+                "driver": "scripted",
+                "end": 526,
+                "tick": 415,
+                "ticks": 111,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "code": "C14",
+      "subject": "Gets too close: touches Sal's head or Vince's jacket",
+      "mouse": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "C14.01",
+          "C14.07"
+        ],
+        "complete": [
+          "C14.01"
+        ],
+        "how": "Touch Sal’s crown during delivery or Vince’s jacket; live mouse after setup",
+        "file": "tests/hands.qa5-land.test.ts",
+        "matches": [
+          {
+            "title": "mouse Sal land once and withdraw",
+            "mode": "live",
+            "seed": 1987,
+            "until": 1591,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C14.01",
+                "speaker": "Sal",
+                "moment": "C14.m01",
+                "cause": 1087,
+                "start": 1287,
+                "driver": "mouse",
+                "end": 1469,
+                "tick": 1287,
+                "ticks": 182,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          },
+          {
+            "title": "mouse Vince land once and withdraw",
+            "mode": "live",
+            "seed": 1987,
+            "until": 1559,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              },
+              {
+                "tick": 1297,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C14.07",
+                "speaker": "Vince",
+                "moment": "C14.m02",
+                "cause": 1417,
+                "start": 1488,
+                "driver": "mouse",
+                "end": 1600,
+                "tick": 1488,
+                "ticks": 71,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": false
+              }
+            ]
+          }
+        ],
+        "issues": []
+      },
+      "scripted": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "C14.01",
+          "C14.07"
+        ],
+        "complete": [
+          "C14.01"
+        ],
+        "how": "Touch Sal’s crown during delivery or Vince’s jacket; scripted joints compiled from mouse solver after setup",
+        "file": "tests/hands.qa5-land.test.ts",
+        "matches": [
+          {
+            "title": "ScriptRow Sal land once and withdraw",
+            "mode": "live",
+            "seed": 1987,
+            "until": 1591,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              },
+              {
+                "tick": 1056,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C14.01",
+                "speaker": "Sal",
+                "moment": "C14.m01",
+                "cause": 1087,
+                "start": 1287,
+                "driver": "scripted",
+                "end": 1469,
+                "tick": 1287,
+                "ticks": 182,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          },
+          {
+            "title": "ScriptRow Vince land once and withdraw",
+            "mode": "live",
+            "seed": 1987,
+            "until": 1559,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              },
+              {
+                "tick": 1297,
+                "driver": "mouse"
+              },
+              {
+                "tick": 1359,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C14.07",
+                "speaker": "Vince",
+                "moment": "C14.m02",
+                "cause": 1417,
+                "start": 1488,
+                "driver": "scripted",
+                "end": 1600,
+                "tick": 1488,
+                "ticks": 71,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": false
+              }
+            ]
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "code": "C15",
+      "subject": "Cuts, lights and smokes a cigar. Built last, after everything else works",
+      "mouse": {
+        "start": "NO",
+        "full": "NO",
+        "starts": [],
+        "complete": [],
+        "how": "Open box, cut, light and draw",
+        "file": "tests/cigar-noticed/notice.test.ts",
+        "matches": [],
+        "issues": [
+          "No matching test"
+        ]
+      },
+      "scripted": {
+        "start": "NO",
+        "full": "NO",
+        "starts": [],
+        "complete": [],
+        "how": "Finger samples open box, cut, light and draw",
+        "file": "tests/cigar-noticed/notice.test.ts",
+        "matches": [],
+        "issues": [
+          "No matching test"
+        ]
+      }
+    },
+    {
+      "code": "D3",
+      "subject": "Looks away while a man is telling a story",
+      "mouse": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "D3.23"
+        ],
+        "complete": [
+          "D3.23"
+        ],
+        "how": "Physical scripted lead-in; look away during Donnie’s story",
+        "file": "tests/hands.qa5-story-gaze.test.ts",
+        "matches": [
+          {
+            "title": "mouse turns away; Donnie asks if you are listening",
+            "mode": "live",
+            "seed": 1987,
+            "until": 32577,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              },
+              {
+                "tick": 31752,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "D3.23",
+                "speaker": "Donnie",
+                "moment": "D3.m05",
+                "cause": 32117,
+                "start": 32196,
+                "driver": "mouse",
+                "end": 32362,
+                "tick": 32196,
+                "ticks": 166,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      },
+      "scripted": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "D3.23"
+        ],
+        "complete": [
+          "D3.23"
+        ],
+        "how": "Physical scripted lead-in; look away during Donnie’s story",
+        "file": "tests/hands.qa5-story-gaze.test.ts",
+        "matches": [
+          {
+            "title": "scripted turns away; Donnie asks if you are listening",
+            "mode": "live",
+            "seed": 1987,
+            "until": 32577,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "D3.23",
+                "speaker": "Donnie",
+                "moment": "D3.m05",
+                "cause": 32140,
+                "start": 32196,
+                "driver": "scripted",
+                "end": 32362,
+                "tick": 32196,
+                "ticks": 166,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "code": "shop",
+      "subject": "Buys something, and uses it",
+      "mouse": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "G4.16",
+          "G4.17"
+        ],
+        "complete": [
+          "G4.16",
+          "G4.17"
+        ],
+        "how": "Buy firecrackers on house card; light string on felt",
+        "file": "tests/hands.mouse-string.test.ts",
+        "matches": [
+          {
+            "title": "lights a purchased string on the felt by mouse",
+            "mode": "capture",
+            "seed": 1987,
+            "until": 2716,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "G4.16",
+                "speaker": "Donnie",
+                "moment": "G4.m10",
+                "cause": 1942,
+                "start": 2016,
+                "driver": "mouse",
+                "end": 2225,
+                "tick": 2016,
+                "ticks": 209,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              },
+              {
+                "id": "G4.17",
+                "speaker": "Vince",
+                "moment": "G4.m10",
+                "cause": 1942,
+                "start": 2345,
+                "driver": "mouse",
+                "end": 2419,
+                "tick": 2345,
+                "ticks": 74,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      },
+      "scripted": {
+        "start": "YES",
+        "full": "YES",
+        "starts": [
+          "C9.01"
+        ],
+        "complete": [
+          "C9.01"
+        ],
+        "how": "Tap felt card, buy lighter, squeeze delivered item",
+        "file": "tests/hands.scripted-card.test.ts",
+        "matches": [
+          {
+            "title": "felt card: cancel, purchase, squeeze the delivered lighter, release and play the ante",
+            "mode": "live",
+            "seed": 1987,
+            "until": 2627,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "C9.01",
+                "speaker": "Donnie",
+                "moment": "C9.m01",
+                "cause": 1476,
+                "start": 1667,
+                "driver": "scripted",
+                "end": 1893,
+                "tick": 1667,
+                "ticks": 226,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": true
+              }
+            ]
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "code": "hands",
+      "subject": "Puts his hands on a man",
+      "mouse": {
+        "start": "YES",
+        "full": "NO",
+        "starts": [
+          "H1.09"
+        ],
+        "complete": [],
+        "how": "Pat Donnie; live mouse after setup",
+        "file": "tests/hands.qa5-land.test.ts",
+        "matches": [
+          {
+            "title": "mouse Donnie land once and withdraw",
+            "mode": "live",
+            "seed": 1987,
+            "until": 1558,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              },
+              {
+                "tick": 1297,
+                "driver": "mouse"
+              }
+            ],
+            "lines": [
+              {
+                "id": "H1.09",
+                "speaker": "Donnie",
+                "moment": "H1.m09",
+                "cause": 1416,
+                "start": 1488,
+                "driver": "mouse",
+                "end": 1630,
+                "tick": 1488,
+                "ticks": 70,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": false
+              }
+            ]
+          }
+        ],
+        "issues": []
+      },
+      "scripted": {
+        "start": "YES",
+        "full": "NO",
+        "starts": [
+          "H1.09"
+        ],
+        "complete": [],
+        "how": "Pat Donnie; scripted joints compiled from mouse solver after setup",
+        "file": "tests/hands.qa5-land.test.ts",
+        "matches": [
+          {
+            "title": "ScriptRow Donnie land once and withdraw",
+            "mode": "live",
+            "seed": 1987,
+            "until": 1558,
+            "sources": [
+              {
+                "tick": 0,
+                "driver": "scripted"
+              },
+              {
+                "tick": 1297,
+                "driver": "mouse"
+              },
+              {
+                "tick": 1358,
+                "driver": "scripted"
+              }
+            ],
+            "lines": [
+              {
+                "id": "H1.09",
+                "speaker": "Donnie",
+                "moment": "H1.m09",
+                "cause": 1416,
+                "start": 1488,
+                "driver": "scripted",
+                "end": 1630,
+                "tick": 1488,
+                "ticks": 70,
+                "unloaded": false,
+                "cut": null,
+                "play": true,
+                "full": false
+              }
+            ]
+          }
+        ],
+        "issues": []
+      }
+    }
+  ]
+}
