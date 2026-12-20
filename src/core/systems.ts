@@ -4,6 +4,7 @@
 import { gameSystem, type GameSetup } from "../game/system";
 import { gameNumbers, type GameNumbers } from "../game/numbers";
 import { handsSystem, movesSystem, tablePort } from "../hands";
+import { chainContact } from "../hands/system";
 import { system as donnie } from "../scenes/donnie";
 import { streetDoor, system as room } from "../scenes/room";
 import { system as sal } from "../scenes/sal";
@@ -111,6 +112,7 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
     vince, //                                src/scenes/vince (real)
     donnie, //                               src/scenes/donnie (real)
     room, //                                src/scenes/room (real)
+    chainContact(tablePort), //             hands finish the grip after the room swings the handle
     shop, //                                src/shop (real: buy menu, 18 items, comeback & temper)
     talk.system, //                         src/talk (real)
     sound, //                               src/sound (real: the log; it plays only in a live night, after "Sit down")

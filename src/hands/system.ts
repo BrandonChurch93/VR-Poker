@@ -393,6 +393,36 @@ const LEVEL_LAID = { fromM: 0.002, overM: 0.026, besideM: 0.005 } as const;
 const PRESHAPE_FROM = 0.14;
 const PRESHAPE_FULL = 0.04;
 
+/**
+ * Finish the held pose after the room has read the stroke and swung the lamp.
+ * The hands slot measures travel from the real wrist at take. The room needs
+ * that unchanged height, not the change in height of the swinging cord.
+ * Only the completed grip follows the new handle; never move the input,
+ * the release or the separate wrist catching up to this grip (shown).
+ */
+export const chainContact = (port: TablePort): System => ({
+  name: "hands.chain",
+  // First in the following slot: the room can be instrumented or replaced
+  // as a unit, and shop touch still reads this tick's completed hands.
+  slot: "shop",
+  init() {},
+  step(world) {
+    const more = moreOf(world);
+    if (!more.left.chain && !more.right.chain) return;
+    for (const pull of port.pulls?.(world) ?? []) {
+      const side = pull.heldBy;
+      if (!side) continue;
+      const hand = world.hands[side], m = more[side];
+      if (!m.chain || m.chain.id !== pull.id || hand.holds !== null || !hand.tracked ||
+          m.recoveryStep || m.recovering || m.awaitingOpen || !finiteBounded3(pull.p)) continue;
+      const q = m.chain.q;
+      const p = tidy3(sub(pull.p, rot(q, chainGripFor(side).thingInHand.p)));
+      hand.wrist = { p, q };
+      m.lag = tidy(dist(p, m.real.p));
+    }
+  },
+});
+
 /** The hands system over a table. `port` is how it reads the things (src/hands/port.ts). */
 export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsSystem => {
   const skipStill = options.skipStill !== false;
