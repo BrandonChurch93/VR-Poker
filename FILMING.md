@@ -34,7 +34,7 @@ Wait for `window.vrPoker.ready` (section 2). Check `vrPoker.info()`: expect `mod
 
 The rendering tools run a local copy in a headless browser. Recording inputs with `phase7take.mjs`, checking the result with `previewcheck.mjs` and mixing a saved take do not require a running site. The following commands are STATED unless marked MEASURED.
 
-- `npm run take -- --preset hand.whole --seed 1987`: the game run through once with no drawing; writes `out/work/takes/hand.whole.s1987.take.json`. MEASURED: 6,840 ticks, 112,307,356 characters, 17.0 s with the page load.
+- `npm run take -- --preset hand.whole --seed 1987`: run the game once without drawing. The default file is `out/work/takes/hand.whole.s1987.take.json`. Use `--out` with a fresh name to keep an earlier take. This preset and the scripted Preview 01 below are different recordings.
 - `npm run still -- --preset hand.whole --view eyes --tier film --format 1920x1080 --frame 30 --out FILE.png`: one frame, drawn alone. Flags: `--view`, `--tier`, `--format`, `--preset`, `--seed`, `--frame`, `--diagnostic`, `--out`. It prints the seconds the draw took.
 - `npm run seq -- --preset hand.whole --from 0 --to 240 --every 1 --view eyes --tier film --format 1920x1080 --name NAME`: a run of frames as PNG files in `out/work/seq/NAME/`. Also `--take FILE.take.json`, `--count n`, `--sheet`, `--cols n`.
 - `npm run clip -- --preset hand.whole --seconds 8 --view eyes --tier film --format 1920x1080 --no-captions --name NAME`: a video drawn frame by frame with its mixed sound, H.264 in MP4 with AAC, in chunks that can be stopped and run again. Also `--take`, `--from FRAME`, `--captions`, `--shipped`, `--chunk N`, `--max-chunks N`, `--fresh`, `--attached`, `--detached`, `--status NAME`.
@@ -57,7 +57,7 @@ The rendering tools run a local copy in a headless browser. Recording inputs wit
 - `node tools/unitstills.mjs`: one still of every unit at its fixed test view (kit/07, Judged views), film tier, the size of its approved picture, set beside a copy of that picture; with `--keep` each is kept under `export.files.unitStill`. It prints MADE or NOT MADE for each unit and never PASS: the number is the critics'. `--plan` prints what it would draw; `--unit a,b`, `--preset`, `--frame`, `--nn`, `--out`. The shop is drawn at its own moment, `--preset show.things --frame 4` (every thing of the shop in rows). `--tier rough` or `--tier preview` with `--format WIDTHxHEIGHT` is a TRIAL to see that a view frames what it should: every line and record says so, and `--keep` is refused for it.
 - `node tools/reading.mjs`: the reading test's frames (kit/07, R8): stills from the seat at the rough tier through a lens that holds `captions.readingPixelsPerDegree` pixels to a degree in the picture's middle, in `out/work/reading/s<seed>/frames/`, and beside that folder their key, which the reviewer is not given. A fresh reviewer writes what each frame says into a copy of `answers.template.json`; `--answers FILE.json` reads it back against the key: a wrong or missing word is a FAIL, and only a fresh reviewer's answers can PASS. `--machine` has tesseract read the frames: a measure, NOT MEASURED always. `--seed`, `--format WIDTHxHEIGHT`, `--out`.
 - `npm run mix -- --take FILE.take.json --out FILE.wav`: the offline mix of a take's sound events alone. Also `--from-tick N`, `--ticks N`, `--no-reverb`, `--no-duck`, `--shipped`.
-- `npm run determinism -- --preset hand.whole`: the proof that a take made twice is the same file and a frame drawn alone equals the same frame drawn in a run. MEASURED: with `--preset hand.whole` exit 0 in 64 s, every check passed (section 6).
+- `npm run determinism -- --preset hand.whole`: compare the full text of two takes by hash, then check whether replay order changes a sampled frame. Save the existing `out/work/determinism/determinism.json` before running it again. See section 6 for the measured result.
 
 Always supply a game `--preset` to `take`, `still`, `seq` and `clip`; their default is the `phase0.throw` test scene. For a line or chosen cards, use the address and `window.vrPoker`, then save `take.text` unchanged as a `.take.json` file. Both `seq` and `clip` accept `--take FILE` instead of a preset and seed.
 
@@ -111,7 +111,7 @@ One object on the page, `window.vrPoker` (`src/capture/api.ts`). STATED unless m
 | `await vrPoker.setTier("film")` | The tier. |
 | `vrPoker.setCaptions(false)` | Captions off in the picture; the address form is `captions=0`. |
 | `vrPoker.setDiagnostic("none")` | A diagnostic view: `none`, `standins`, `normals`, `linear`. |
-| `await vrPoker.makeTake({ preset, seed, cards, line, gag })` | Runs a take with no drawing; gives `{ text, sha256, ticks, bytes }`. With nothing given it takes the address's own preset, seed, cards, line and gag. |
+| `await vrPoker.makeTake({ preset, seed, cards, line, gag })` | Runs a take without drawing and returns `{ text, sha256, ticks, bytes }`. Defaults come from the address. Despite its name, `bytes` is JavaScript `text.length`, not a file size. Use `wc -c` on the saved file for UTF-8 bytes. |
 | `await vrPoker.loadTake(text)` | Loads a take; gives `{ preset, seed, ticks, frames }`. |
 | `await vrPoker.frame(i)` | Draws the loaded take and returns `{ index, tick }`. Zero-based frame `i` is tick `2 * i` relative to the start. Check the returned index: out-of-range requests are clamped. |
 | `vrPoker.png()` | The picture on the canvas as a PNG data address. |
@@ -282,6 +282,15 @@ What these figures are not:
 
 ## 6. MEASURED and UNKNOWN
 
+MEASURED December 20, 2026, on `015aba992e7f` (tree `fc2a4bed1eda`, `src` `b217c1160284`). The replay and frame check use seed 1987. Individual grip checks and guide examples use their own settings.
+
+- **Whole-hand replay:** `npm run determinism -- --preset hand.whole` passed all six checks in 76 seconds. Two fresh page loads produced 6,840 ticks and 104,506,190 characters each, both SHA-256 `40d4d42d893daabc7d76e52cabee130e0546a05e8712ce1bdccbf512f40465bc`. The tool read both takes in full, in chunks. Compare takes from the same revision and settings, not a newer recording against this hash.
+- **Frame check:** At 640x360 on the rough tier, frame 33 had identical PNG bytes on a fresh load, after frame 20, at the end of frames 30 to 33 and on a second consecutive draw. Frames 20 and 33 differed. This checks a sample, not every frame or the film tier.
+- **Controls and events:** `npm run hands` passed all 17 grip checks. `npx --no-install tsx tools/lib/gate-plays.ts --file FILMING.md` played all 36 distinct guide addresses with the shipped timing list. These are engine checks, not a headset visit.
+- **Parts:** `npm run parts` exited 1. Of 1,838 entries, 1,815 passed. The 23 remaining sound stand-ins are `sound.tape.load` and 22 F1 voices. On a sparse checkout include the tracked `pipeline/sound/reports/f1-rows-nights.tsv`; without it 12 additional performance entries fail for a missing file.
+
+### Earlier runs
+
 MEASURED December 18, 2026, on `05133cef0e9c` (tree `374d41577d5c`, `src` `9c5d04960024`): all 36 guide addresses played in 26,647 ticks, and all 125 targeted night and keys tests passed. With shipped audio timings, `gate-night.ts` passed seeds 1987, 1988 and 1989 in both `capture` and `autopilot`. The player left after 23, 16 and 17 hands respectively. Each mode ran 317,864 ticks with 52 distinct cards on every tick, no stuck turns and no prohibited line repeats. Separate replays balanced all four seats, the pot and net house receipts against the opening $800 plus recorded top-ups on every tick. `npm run parts` failed: 1,815 of 1,838 passed; `sound.tape.load` and 22 F1 voice entries were still marked `stand-in`. Earlier results below are historical. No headset was tested.
 
 MEASURED December 17, 2026, on the game at eb9c2a448: all 36 distinct addresses in this guide played, including the shop collection. The check stepped 26,647 ticks with the shipped audio timings. This was a game-engine check, not a browser or headset test.
@@ -298,5 +307,5 @@ UNKNOWN:
 - Real-headset frame rate, comfort, hand feel and picture quality. An emulator cannot establish these.
 - The cost of a frame on a machine with a graphics card: every measure here is software WebGL on a processor.
 - How any picture looks to an eye and how any sound is heard: a tool drew and mixed them; nobody judged them for this paper.
-- Whether a film of a whole night can be drawn in one piece: the take of one whole hand is 112 MB of text and a night is 13 to 17 times as many ticks; no take of a whole night was made through the page.
+- Whether a whole night fits in one browser take. A successful night in the engine does not establish that the page can store, transfer and replay that much text. For a long take, follow `tools/lib/takepieces.mjs`: keep the text in the page, read it in chunks and check the full length and hash before drawing.
 - Which stand-ins affect a given shot: check `npm run parts` for the build, then inspect `vrPoker.info()` and the `standins` view for that frame. An incomplete sound register does not by itself mean a visible part is missing.
