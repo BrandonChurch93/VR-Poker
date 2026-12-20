@@ -1730,3 +1730,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
   MEASURED: src/game, config, src/talk, src/sound trees byte-equal 48a7e2ca..b7105f709.
   MEASURED by diff: be21c57bd changed exported pressPose non-ready; 8fa70cb49 restores it; controller test helpers call it (530 vs 504 group). Run result on b7105f709 UNKNOWN.
   STATED: show_cards_to now needs five held and no whole-face screen; watch waitForClear has no timer. A real headset is UNKNOWN.
+
+- 8:08 PM MT B13718 join 9d5976795 (tree 13415e8db) laid in RAM store, bundle verified, approved copies hash 4af43bbc (MEASURED). No tests run: / is 12 MiB over the floor (MEASURED).
+  STATED by reading: c3da supportedObstacleLay keeps the 5 mm to standing things; no concrete bug found.
+  STATED candidate: mouse load() restores headAt but not BODY.withHead (tools/tests only; no src caller, MEASURED). Run result UNKNOWN. A real headset is UNKNOWN.
