@@ -105,7 +105,8 @@ it(driver + " physical flare, jacket guard at " + timing + " and next deal", ({t
     }
     const v = w.men.Vince;
     if (v.own?.jacket && dist(w.hands.more.left.real.p,v.own.jacket) <= .12) touches.push(t);
-    const g = gestureAt(v,t,k);
+    // Poses describe the new world tick; frame, game and talk use its predecessor.
+    const g = gestureAt(v,w.tick,k);
     if (v.gesture?.id==="C14.07" && w.tick%k===0) {
       const next = knownNextTick(w,"Vince",v,w.tick,config.clock.tickHz,false,true);
       reservation.push([w.tick,v.action,gestureFree(v,w.tick),Number.isFinite(next)?next-w.tick:"open",
@@ -114,9 +115,9 @@ it(driver + " physical flare, jacket guard at " + timing + " and next deal", ({t
     if (g?.id==="C14.07") {
       trace.guardSince = v.gesture!.since!;
       trace.guardCue = v.gesture!.cue;
-      const guard = guardPoseAt(w,"Vince",t,k);
-      if (guard?.id === g.id && g.share===1 && dist(guard.R.at,v.own!.jacket!) < .03) guards.push(t);
-    } else if (trace.guardSince>=0 && trace.guardExit<0) trace.guardExit = t;
+      const guard = guardPoseAt(w,"Vince",w.tick,k);
+      if (guard?.id === g.id && g.share===1 && dist(guard.R.at,v.own!.jacket!) < .03) guards.push(w.tick);
+    } else if (trace.guardSince>=0 && trace.guardExit<0) trace.guardExit = w.tick;
     for (const l of w.talk.started) {
       started.push([t,l.lineId,l.setOffTick,l.endTick]);
       if (ids.includes(l.lineId)) {
@@ -151,8 +152,10 @@ it(driver + " physical flare, jacket guard at " + timing + " and next deal", ({t
     const cash = moneyOf(w.things,"You").filter(a=>a.kind==="stack" && a.where==="table" && !a.data.path)
       .sort((a,b)=>b.p[1]-a.p[1] || a.p[0]-b.p[0])[0];
     if (desktop) {
-      use("right"); point(cash.p,20); button(true,1); step(95,()=>w.hands.right.holds===cash.id);
-      assert.equal(w.hands.right.holds,cash.id); step(14);
+      // Mouse auto-selects the nearer hand. Prove the real stack, not a preferred side.
+      const taken = () => w.hands.left.holds===cash.id || w.hands.right.holds===cash.id;
+      use("right"); point(cash.p,20); button(true,1); step(94,taken);
+      assert(taken()); assert.equal(cash.heldBy,w.hands.left.holds===cash.id?"left":"right"); step(14);
       point([-.065,config.seat.tableHeightM,.074],55); button(false,1);
     } else run({do:"take",hand:"left",thing:cash.id},{do:"put",hand:"left",at:[-.065,.074]},{do:"rest",hand:"left"});
     prompt("turn"); assert.equal(w.game.view!.seats.You.cards.length,5);
@@ -218,7 +221,7 @@ it(driver + " physical flare, jacket guard at " + timing + " and next deal", ({t
     trace.stage = "fold";
     if (desktop) {
       use("right"); point(cardsAt(w.things,"row","You")[2].p,20); button(true,60);
-      assert.equal(w.hands.right.holds,"fan.You");
+      assert([w.hands.left.holds,w.hands.right.holds].includes("fan.You"));
       point([0,config.seat.tableHeightM,.06],90); button(false,1);
     } else run({do:"take",hand:"right",thing:"fan.You"},{do:"put",hand:"right",at:[0,.06]},{do:"rest",hand:"right"});
     step(6000,()=>events.some(a=>a.kind==="hand_ended"));
@@ -251,11 +254,15 @@ it(driver + " physical flare, jacket guard at " + timing + " and next deal", ({t
       return same[0].raisedTick;
     };
     cause("buy.flare");
+    assert.equal(hits.find(a=>a.event==="buy.flare")!.moment,null);
     const contact = cause("hands.jacket.vince");
+    assert.equal(hits.find(a=>a.event==="hands.jacket.vince")!.moment,"C14.m02");
+    assert.equal(events.filter(a=>a.kind==="thing_done" && a.name==="hands.jacket.vince" && a.happenedTick===contact).length,1);
     assert(touches.length);
     assert.deepEqual(lines.map(l=>l.lineId),ids);
     for (const [i,l] of lines.entries()) {
       const id = l.lineId;
+      assert.equal(l.momentId,i===0?"G1.m01":i===4?"C14.m02":"G4.m08");
       assert.equal(l.speaker,["Sal","Sal","Donnie","Vince","Vince"][i]);
       assert.equal(l.setOffTick,i===0?cause("buy.card"):i===4?contact:cause("use.flare.strike"));
       assert.equal(l.cutTick,null); assert(!l.notLoaded);
@@ -272,7 +279,8 @@ it(driver + " physical flare, jacket guard at " + timing + " and next deal", ({t
     assert.deepEqual(w.sound.events.filter(a=>a.id.startsWith("flare.")).map(a=>[a.id,a.tick,a.action,!!a.silent]),
       [["flare.strike",fired.since,"play",false],["flare.burn",fired.since,"play",false],["flare.burn",fired.until-1,"stop",false]]);
     trace.stage = "guard";
-    assert.equal(trace.guardCue,contact); assert(guards.length);
+    assert.equal(trace.guardCue,contact,"no physical jacket stroke for hands.jacket.vince "+contact);
+    assert.equal(guards.length,9*k);
     assert.equal(trace.guardExit-trace.guardSince,32*k);
     trace.stage = "complete";
   } finally {
