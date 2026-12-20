@@ -6,16 +6,26 @@ type Purchases = Pick<ShopSlice, "orders" | "held" | "bought">;
 // The item, not the aim of a hand, is known early enough to help a catch. Include
 // every recipient's first answer before sequence followers (including cue files).
 const voices = new Map<string, { first: string[]; following: string[] }>();
+const buyLeads = new Map<string, string>();
 for (const { event, moment } of SHOP_EVENTS) {
   const [kind, item] = event.split(".");
   if (!moment || (kind !== "buy" && kind !== "use")) continue;
   const entries = MOMENT.get(moment)?.entries;
   if (!entries?.length) continue;
+  if (kind === "buy") buyLeads.set(item, entries[0].id);
   const lines = voices.get(item) ?? { first: [], following: [] };
   lines.first.push(entries[0].id);
   for (const entry of entries.slice(1)) lines.following.push(entry.id);
   voices.set(item, lines);
 }
+
+/** Only the first paid item's own buy line. Neither pending orders, repeated
+ * buys nor the use of an item without a buy line can supply a substitute. */
+export const paidLead = (shop: Purchases, night: number): string | undefined => {
+  if (!Number.isSafeInteger(night) || night <= 1) return;
+  const first = shop.bought[0] ?? shop.held[0];
+  return first && buyLeads.get(first.item);
+};
 
 /** The shop keeps unchanged arrays (keptRows). Rebuild only on a transition:
  *  Buy can wait or fall through; held can overlap orders; a draw can miss both. */

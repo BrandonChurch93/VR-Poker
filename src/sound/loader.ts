@@ -134,8 +134,9 @@ interface Job {
   file: string;
   rank: number;
   stage: Stage;
-  /** Still in ordinary background order, not the opening, a request or a retry. */
-  ordinary?: boolean;
+  /** Cleared on a request or retry. Only loose first-night introductions
+   * can yield a place before the ordinary background jobs. */
+  background?: "ordinary" | "intro";
   packRetryAtMs?: number;
 }
 
@@ -396,6 +397,8 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
   const buffers = new Map<string, BufferLike>();
   let queue: Job[] = [];
   let purchases: Job[] = [];
+  let lead: Job | undefined;
+  let introUsed = false;
   /** Music is long (a decoded piece is tens of megabytes): it stays here until it is wanted, and
    *  comes back here when it is let go. */
   let shelf: Job[] = [];
@@ -438,7 +441,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     const job = again.find((j) => mine(j) && packReady(j));
     if (!job) return null;
     again = again.filter((j) => j !== job);
-    job.ordinary = false;
+    job.background = undefined;
     askingAgain = keyOf(job.id, job.piece);
     return job;
   };
@@ -678,9 +681,10 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
       // Keep the whole opening prefix, including packed replies, PLAYED_AHEAD
       // and the loose early E1/D4 replies, ahead of optional shop speech.
       const ordinary = place > AHEAD_PLACE && !(place < 1 && PACKED_REPLIES.includes(LINE.get(id)?.block ?? ""));
+      const intro = !packedOpening && !openingLine && item.kind === "line" && item.firstLoad !== false && LINE.get(id)?.block === "E1";
       item.pieces.forEach((piece: Piece, i: number) => {
         state.set(keyOf(id, i), "waiting");
-        jobs.push({ id, piece: i, file: piece.file, rank, stage, n: n++, place, ordinary });
+        jobs.push({ id, piece: i, file: piece.file, rank, stage, n: n++, place, background: ordinary ? "ordinary" : intro ? "intro" : undefined });
       });
     }
     jobs.sort((a, b) => a.place - b.place || a.rank - b.rank || a.n - b.n);
@@ -747,14 +751,26 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
       if (next < 0) break;
       // Only spend an already-free ordinary slot. A real want or demand can have
       // moved or taken the candidate since the last draw.
-      if (!buttonLeft && queue[next].ordinary) {
+      if (!buttonLeft && queue[next].background === "ordinary") {
         while (purchases.length) {
           const voice = purchases.shift()!;
-          const at = voice.ordinary ? queue.indexOf(voice) : -1;
+          const at = voice.background === "ordinary" ? queue.indexOf(voice) : -1;
           if (at < 0) continue;
           next = at;
           break;
         }
+      } else if (!buttonLeft && queue[next].background === "intro" && lead?.background === "ordinary") {
+        // E1 is first-night only (talk/triggers.ts). On a return the first
+        // paid buy may take ONE of those loose slots. Keep the displaced
+        // intro just behind the protected prefix so D4 keeps its place.
+        const at = queue.indexOf(lead);
+        if (at > 0) {
+          const intro = queue.shift()!;
+          queue.splice(queue.findIndex((j) => j.background === "ordinary"), 0, intro);
+          next = at;
+          introUsed = true;
+        }
+        lead = undefined;
       }
       const job = queue.splice(next, 1)[0];
       running++;
@@ -1031,7 +1047,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     }
     const mine = queue.filter((j) => j.id === id);
     if (!mine.length) return;
-    for (const job of mine) job.ordinary = false;
+    for (const job of mine) job.background = undefined;
     mine.sort((a, b) => Number(b.piece === piece) - Number(a.piece === piece) || a.piece - b.piece);
     // Asked for again while it is at the front already: nothing moves.
     if (mine.every((j, i) => queue[i] === j)) return;
@@ -1067,13 +1083,15 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     fileState,
     // A withdrawable preference, not a want: no pump, decode, hold or change
     // to the queue. When an order disappears its unstarted files keep their places.
-    preferPurchases(ids: readonly string[]) {
+    preferPurchases(ids: readonly string[], paidBuy?: string) {
       purchases = [];
+      lead = undefined;
       if (!ids.length || !begun || !queue.length || deps.letGo?.()) return;
       for (const id of ids) {
         if (manifest.items[id]?.kind !== "line") continue;
-        const job = queue.find((j) => j.ordinary && j.id === id);
+        const job = queue.find((j) => j.background === "ordinary" && j.id === id);
         if (job) purchases.push(job);
+        if (!introUsed && id === paidBuy) lead = job;
       }
     },
     buffer: (id: string, piece = 0): BufferLike | undefined => {
@@ -1137,7 +1155,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
         return;
       }
       shelf = shelf.filter((j) => !wanted.includes(j));
-      for (const job of front) job.ordinary = false;
+      for (const job of front) job.background = undefined;
       queue = [...front, ...queue.filter((j) => !ids.includes(j.id))];
       if (begun) pump();
     },
