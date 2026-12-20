@@ -98,6 +98,21 @@ it.each(["awake","held","path","pending","command","grip","gift","potWait","take
     expect(w.things.happened).toEqual([]);
   });
 
+it("a past gift is not a claim on money later won back, but a new pending gift still is", () => {
+  const {w,t,sweep} = fixture();
+  const receipt = { keptBy:"Vince", keptTick:3, keptLeaves:25 };
+  Object.assign(t.data, receipt);
+  w.shop.spends.push({what:cashWhatOf(t.id),to:"Sal",stacks:1});
+  expect(sweep()).toEqual([]);
+  expect(t.where).toBe("floor");
+  w.shop.spends.pop();
+  expect(sweep(101)).toEqual([t.id]);
+  expect(t.where).toBe("table");
+  expect(t.data).toMatchObject(receipt);
+  expect(t.owner).toBe("You");
+  expect(w.things.happened.map(e=>e.what)).toEqual(["landed"]);
+});
+
 it("can clear the side with a known desktop field, but not an unknown width or partial exit", () => {
   const {sweep,input,look,t} = fixture();
   look(-.65);
