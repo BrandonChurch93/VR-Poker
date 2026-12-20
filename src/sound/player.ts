@@ -169,7 +169,7 @@ export interface PlayerDeps {
 /** The rule of levels a row falls under (src/sound/levels.ts): the same answer as the mixer's. */
 export const levelClassOf = (row: Pick<SoundEvent, "id" | "kind">): LevelClass => classOf(row, BED_IDS);
 
-/**
+/*
  * Which part of the graph a row goes through. It sets no level: every bus stands at 1.
  *   voice    a line: sent to the room
  *   radio    out of one small speaker (one channel, a narrow band), sent to the room: the music, the
@@ -177,14 +177,19 @@ export const levelClassOf = (row: Pick<SoundEvent, "id" | "kind">): LevelClass =
  *   beds     a bed: dry, and not turned down under a voice
  *   effects  a plain sound: sent to the room, turned down under a voice
  */
+const isTape = (row: Pick<SoundEvent, "id" | "source">) =>
+  row.id.startsWith("tape.") || (row.source !== null && row.source !== "radio" && row.source.startsWith("thing:"));
+
+// Both noises use the speaker bus, but only the radio's has a scheduled gap to fit.
+const speakerNoise = { static: "bed.radio_static", hiss: "tape.hiss" } as const;
+
 export const busOf = (row: Pick<SoundEvent, "id" | "kind">): Bus => {
   const cls = levelClassOf(row);
   if (cls === "voice") return "voice";
   if (turnedDownUnderVoice(row, BED_IDS)) return "effects";
-  if (cls === "radio" || row.id === "bed.radio_static" || row.id === "tape.hiss") return "radio";
+  if (cls === "radio" || row.id === speakerNoise.static || row.id === speakerNoise.hiss) return "radio";
   return "beds";
 };
-const isTape = (row: Pick<SoundEvent, "id" | "source">) => row.id.startsWith("tape.") || (row.source !== null && row.source !== "radio" && row.source.startsWith("thing:"));
 
 /**
  * THE BAND A ROW PLAYS THROUGH, in Hz, or null: what goes out of the one small speaker (the radio's
@@ -983,7 +988,11 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
       // The least fade of any stop row is TUNING.stopFadeSeconds (the lead's B3593 (2)(b)): a row that asks for
       // none, or for less, ended its voice on a step. A longer fade in a row stands as written.
       if (v && v.row.id === row.id) {
-        const fade = Math.max(row.fadeTicks / clock.tickHz, TUNING.stopFadeSeconds);
+        // B14717: the static stop names the time LEFT to the next song. In a grouped draw
+        // some of it has already passed (as in play, the first tick is on time). Never
+        // shorten another stop, move the song or cut below the click-prevention floor.
+        const elapsed = row.id === speakerNoise.static && row.key === speakerNoise.static ? Math.max(0, world.tick - row.tick - 1) : 0;
+        const fade = Math.max((row.fadeTicks - elapsed) / clock.tickHz, TUNING.stopFadeSeconds);
         // A HELD LINE'S CUT AT A WORD'S END (the lead's B11204 and B11221). A line that was held for its file
         // started at its own first sample and runs behind the night by its hold. A stop row marked `atWord` is
         // written on the tick the word being said ends BY THE NIGHT'S COUNT; the held voice is not at that place
