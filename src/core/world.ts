@@ -87,6 +87,8 @@ export interface HeadsetField {
 export interface Inputs {
   /** The tick these inputs are for. */
   tick: number;
+  /** Only the untracked break from a live headset to desktop. A fade may reuse this sample later. */
+  xrHandoverAt?: number;
   /** The player's head (the eyes), in room space. */
   head: Pose;
   /** Only present when the headset has supplied its projection. Never a browser object. */

@@ -204,6 +204,8 @@ export interface HandsMore {
    * the drawn shoulders stand under world.hands.head (built.ts, headLean). Absent on every other tick.
    */
   bodyWithHead?: true;
+  /** Only the break tick: the next desktop sample should ease back from this head. */
+  xrHandoverAt?: number;
   /** Strikes on the felt that landed THIS tick, for the table's event and the sound. Emptied each tick. */
   knocks: { side: HandSide; at: Vec3; speed: number }[];
   /**
