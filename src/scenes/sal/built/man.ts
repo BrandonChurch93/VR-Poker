@@ -1139,12 +1139,14 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const pose = (name: string, step: number): void => {
     if (disposed) return;
     poseRaw(name, step);
-    wristGuard.apply();
+    // The fit and grip refresh before reading world space; the intervening
+    // rail and sip adjustments work in local turns. The lift refreshes last.
+    wristGuard.apply("beforeRefresh");
     headFit.apply(name, step);
     restRightHandOnRail(name, step);
     clearSip3HandCross(name, step);
     applySipGrip?.(name, step);
-    wristGuard.apply();
+    wristGuard.apply("beforeRefresh");
     liftBlendClearance(undefined, 0, restRightWeightAt(name, step));
   };
   const sipRig = makeSipRig(root, body, head, clips, pose, k);
@@ -1377,7 +1379,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       turn.premultiply(root.getWorldQuaternion(parentTurn));
       hand.quaternion.copy(hand.parent!.getWorldQuaternion(parentTurn).invert()).multiply(turn);
     }
-    wristGuard.apply();
+    wristGuard.apply("beforeRefresh");
     liftBlendClearance();
   };
   const sameStroke = (a: DrawStroke | undefined, b: DrawStroke | undefined): boolean =>
@@ -2176,7 +2178,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         restRightHandOnRail(p.name, p.step);
         clearSip3HandCross(p.name, p.step);
         sipRig.applySipGrip(p.name, p.step);
-        wristGuard.apply();
+        wristGuard.apply("beforeRefresh");
         root.updateMatrixWorld(true);
         sipRig.apply(safeWorld, p);
         outOfGlass(p);

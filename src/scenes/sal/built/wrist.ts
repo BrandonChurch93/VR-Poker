@@ -34,8 +34,8 @@ export const WRIST_LIMITS = {
 } as const;
 
 export interface WristGuard {
-  /** Applies the anatomical wrist clamp and (when needed) forearm hand-clearance transfer. */
-  apply(): void;
+  /** Use "beforeRefresh" only when the caller refreshes the tree before reading other matrices. */
+  apply(mode?: "beforeRefresh"): void;
 }
 
 const collectHandBones = (hand: THREE.Object3D): THREE.Object3D[] => {
@@ -161,9 +161,8 @@ export const makeWristGuard = (root: THREE.Object3D): WristGuard => {
       qStep.copy(qId).slerp(invert ? qExLInv : qExL, alpha);
       forearmL.quaternion.copy(qBaseForeL).multiply(qStep);
     }
-    // Only the forearms were turned since the guard's own build of the whole body (in `apply`, before the first
-    // reading), so only the turned forearms' own subtrees are built again: the same arithmetic on the same
-    // numbers for every object under them, and no other object's numbers have changed. The whole body was built
+    // Only the forearms were turned since the first hand reading, which refreshed both forearms' parents.
+    // Only the turned forearms' own subtrees need building again. The whole body was built
     // here for each of up to 17 tries (the lead's B4187: 54.58 builds a draw on the draws of "shuffle (cut in)"
     // in the dearest 1,000 ticks of seed 2's night, film, 0.709 of the guard's 1.358 ms a draw there).
     if (clampedR) forearmR.updateMatrixWorld(true);
@@ -171,12 +170,15 @@ export const makeWristGuard = (root: THREE.Object3D): WristGuard => {
     return minHandDistSq();
   };
 
-  const apply = (): void => {
+  const apply = (mode?: "beforeRefresh"): void => {
     const clampedR = clampWrist(handR, true, qExR);
     const clampedL = clampWrist(handL, false, qExL);
     if (!clampedR && !clampedL) return;
 
-    root.updateMatrixWorld(true);
+    // sampleHand refreshes both ancestor chains and every bone it measures, even
+    // for disjoint boxes. Don't also visit the rest of the body in mid-pose
+    // when the caller will refresh it before the next world-space read.
+    if (mode !== "beforeRefresh") root.updateMatrixWorld(true);
     const d0 = minHandDistSq();
     if (d0 >= clearSq) return;
 
