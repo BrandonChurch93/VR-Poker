@@ -172,6 +172,12 @@ export interface ServeGate {
    * before a step of his comes due, are gaps, and he serves in them as before.
    */
   readonly tableWaitsOnSal?: boolean;
+  /** Only for an ordinary, as yet unasked price. Sal cannot start collecting it in this gap.
+   * Does not hold a debit already asked, a paid order, or a price required before clearing room. */
+  readonly holdNewPrice?: boolean;
+  /** Start of the take just finished in a gap while his own voice holds his turn.
+   * Only the order already paid before that take can continue into a reach. */
+  readonly paidTakeSince?: number;
   /**
    * THE DEALER'S HAND TAKES THE PRICE BEFORE HE REACHES UNDER (the lead's B9264 and B9278, Dec 16, 2026;
    * kit/13-SHOP.md, section 4: "Sal reaches over and takes them, breaks a roll and gives change when he has to,
@@ -528,7 +534,8 @@ export const settleTakingPayment = (
       const priceLeft = h?.priceOwed === true;
       if (taking.changeDue && (h?.owed || priceLeft)) taking.changeDue = false;
       const comes = h !== undefined && (priceLeft || taking.changeDue === true || (h.owed && safeTick - since < secondsToTicks(SHOP_WAIT_LIMIT_SECONDS, c)));
-      const kept = h?.busy === true || comes || gate.tableWaitsOnSal === true || gate.level1TalkActive === true || gate.salDealing === true;
+      const collected = gate.paidTakeSince !== undefined && gate.paidTakeSince >= since && gate.paidTakeSince < safeTick;
+      const kept = h?.busy === true || comes || (gate.tableWaitsOnSal === true && !collected) || gate.level1TalkActive === true || gate.salDealing === true;
       if (!gate.nightOver && safeTick > since) {
         if (!kept) beginReach();
         else if (gate.collectingPrice && h?.busy && !taking.clearedForPrice && cap) {
@@ -761,6 +768,8 @@ export const stepServeQueue = (
             short.push({ orderId: next.orderId, uid: next.uid, itemId: next.itemId });
             continue;
           }
+          // Keep the head in place, unpaid. Recheck the cap and the player's cash on the next tick.
+          if (gate.holdNewPrice) break;
           spends.push({ stacks: next.paidStacks, to: "house", what: next.itemId });
           next.phase = "taking_payment";
           next.phaseSinceTick = safeTick;

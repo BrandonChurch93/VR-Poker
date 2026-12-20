@@ -261,15 +261,34 @@ const serveGateOf = (world: Readonly<World>, c: ShowcaseConfig, withRoom: boolea
   // ordered (MEASURED, seed 93: shuffle_started on tick 1589, his shuffle begun on 1592).
   const next = world.game.pending;
   const dueTick = world.game.nextStepTick;
-  const salSpeaks = world.talk.speaking.some((line) => line.speaker === "Sal" && line.what === "line");
+  const salLine = world.talk.speaking.find((line) => line.speaker === "Sal" && line.what === "line");
   // And a step of his that is due on the tick his body ends an action: the game steps before the men in a tick,
   // so it was held by that action on this tick and comes on the next (MEASURED, seed 93, a press every 300
   // ticks: the peanuts' serve began on tick 1588 with his shuffle due, shuffle_started on 1589). His body's
   // present action has to be SAL_BODY_FOLLOWS_TICKS old before a serve begins in front of a due step of his.
   const hisStepDue = next !== null && next.actor === "Sal" && typeof dueTick === "number" && world.tick >= dueTick;
+  const stepJustOrdered = next !== null && world.tick - world.game.waitingSince < SAL_BODY_FOLLOWS_TICKS;
   const tableWaitsOnSal =
-    (hisStepDue && (salSpeaks || world.tick - sal.actionSince < SAL_BODY_FOLLOWS_TICKS)) ||
-    (next !== null && world.tick - world.game.waitingSince < SAL_BODY_FOLLOWS_TICKS);
+    (hisStepDue && (salLine !== undefined || world.tick - sal.actionSince < SAL_BODY_FOLLOWS_TICKS)) ||
+    stepJustOrdered;
+  // The puppet has already chosen the pose for the incoming tick. On the very step his hand
+  // comes home from a serve the queue can ask for the next price, even if he picked a rest
+  // gesture on that same step. Don't ask halfway through an unrelated puff or nudge.
+  const newPose = sal.actionSince === world.tick + 1;
+  const handBack = newPose && sal.before?.action === "serve" && sal.action !== "serve";
+  const holdNewPrice = !handBack && sal.action !== "idle" && world.tick < sal.actionUntil;
+  // At the end of a take, his own running line can independently hold a betting turn.
+  // Only the interruptible reach can use this gap: the turn still owns his hands when
+  // it starts, and the shop's clock stops until his hand returns to this order.
+  const speech = salLine?.momentId ? MOMENT.get(salLine.momentId) : undefined;
+  const afterTake = hisStepDue && next.what === "turn" && !stepJustOrdered &&
+    !salDealing && !salTakesMoney && !level1TalkActive &&
+    newPose && sal.action === "idle" && sal.before?.action === "take the money" &&
+    !sal.queue.length && !sal.awaits.length && !sal.inbox.some((r) => r.must || r.action) &&
+    salLine && salLine.cutTick === null && salLine.startTick <= world.tick &&
+    salLine.endTick > sal.actionSince && speech?.level === 2 &&
+    speech.entries.some((e) => e.id === salLine.lineId && e.lands !== "under the line")
+    ? sal.before.since : undefined;
   // An ante called and not yet put in by the player: the game's step in wait is an ante (the men ante first, the
   // player last: src/game/game.ts nextAnte), never in a keys hand (its step is "match_keys").
   const anteOwedDollars = next !== null && next.what === "ante" ? Math.min(c.game.anteStacks * c.game.stackValue, sanitizeSafeDollars(world.game.view?.seats?.You?.dollars, 0)) : 0;
@@ -288,6 +307,8 @@ const serveGateOf = (world: Readonly<World>, c: ShowcaseConfig, withRoom: boolea
     salTakesMoney,
     ...(sal.action === "take the money" && sal.args[0] === "purchase" && world.tick < sal.actionUntil ? { collectingPrice: true } : {}),
     tableWaitsOnSal,
+    ...(holdNewPrice ? { holdNewPrice: true } : {}),
+    ...(afterTake !== undefined ? { paidTakeSince: afterTake } : {}),
     anteOwedDollars,
     ...(atRisk > 0 ? { clearingBetDollars: atRisk } : {}),
     ...(playerBetDollars > 0 ? { playerBetDollars } : {}),
@@ -304,7 +325,7 @@ const serveGateOf = (world: Readonly<World>, c: ShowcaseConfig, withRoom: boolea
     // A step that stands past its tick for longer than his body takes to follow is held by something that has no
     // tick (the talk): no date (MEASURED, night.first seed 1987: start_hand due behind the opening talk held a
     // beer under the table 1,532 ticks and more).
-    gameStepDueInTicks: next !== null && world.tick - world.game.waitingSince < SAL_BODY_FOLLOWS_TICKS ? 0 : next !== null && typeof dueTick === "number" && world.tick - dueTick < SAL_BODY_FOLLOWS_TICKS ? Math.max(0, dueTick - world.tick) : null,
+    gameStepDueInTicks: stepJustOrdered ? 0 : next !== null && typeof dueTick === "number" && world.tick - dueTick < SAL_BODY_FOLLOWS_TICKS ? Math.max(0, dueTick - world.tick) : null,
     handTakes: {
       owed: (world.things.owed ?? []).some((row) => row.hand === "Sal" && row.stacks > 0 && row.aim !== null),
       ...(withRoom ? { room: priceRoomOf(world.things, "Sal") > 0 } : {}),
