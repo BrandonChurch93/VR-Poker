@@ -1,0 +1,290 @@
+{
+  "made": "Dec 20, 2026, 2:30 PM MT",
+  "agent": "pot-flight",
+  "commit": "e3d4a7570",
+  "configSha256": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "still",
+  "fullCommit": "e3d4a7570ba19a99133d120d137a8199e99e67ba",
+  "tree": "25377e799c875c945910363373b8f444bb4f95b2",
+  "utc": "2026-12-20T21:30:50.806Z",
+  "siteSha256": "ac12a6a25475ba207b40a700cba029a55accfe52a4301aa65c4d92fffcb43bea",
+  "pngSha256": "e2c00bee1ff029a95380ea4c7ae925243dc3c5fa9660b186a14e78454cffb2f4",
+  "worldSha256": "577613960bc8a45acb35b15add78265cf49110ff6d360e9ea8ed5fc43257cedf",
+  "mode": "capture",
+  "preset": "night.first",
+  "seed": 1987,
+  "input": "setAutoplay(true) at tick 0; page step through stamp and release, no take loaded",
+  "tickHz": 60,
+  "captureFps": 30,
+  "frame": 30542,
+  "view": "free camera via setCamera, still(eyes)",
+  "camera": {
+    "place": [
+      0.096,
+      1.23,
+      0.446
+    ],
+    "aim": [
+      -0.353,
+      0.91,
+      0.015
+    ],
+    "fieldOfView": 47
+  },
+  "diagnostic": "none",
+  "loadSeconds": 10.607734469,
+  "drawSeconds": 37.209122798,
+  "stamps": [
+    {
+      "id": "stack.Sal.12",
+      "first": 61009,
+      "since": 61012,
+      "nth": 0,
+      "touch": 61028,
+      "release": 61080,
+      "to": [
+        -0.06325,
+        0.779,
+        -0.0458
+      ]
+    },
+    {
+      "id": "stack.Vince.13",
+      "first": 61009,
+      "since": 61012,
+      "nth": 1,
+      "touch": 61028,
+      "release": 61080,
+      "to": [
+        0.04871,
+        0.779,
+        -0.05499
+      ]
+    },
+    {
+      "id": "stack.Vince.12",
+      "first": 61009,
+      "since": 61012,
+      "nth": 2,
+      "touch": 61028,
+      "release": 61080,
+      "to": [
+        0.01874,
+        0.779,
+        0.05699
+      ]
+    },
+    {
+      "id": "stack.Donnie.11",
+      "first": 61009,
+      "since": 61012,
+      "nth": 3,
+      "touch": 61036,
+      "release": 61080,
+      "to": [
+        -0.06722,
+        0.779,
+        -0.04406
+      ]
+    },
+    {
+      "id": "stack.You.8",
+      "first": 61009,
+      "since": 61012,
+      "nth": 4,
+      "touch": 61036,
+      "release": 61080,
+      "to": [
+        0.05035,
+        0.779,
+        -0.06063
+      ]
+    },
+    {
+      "id": "stack.You.11",
+      "first": 61009,
+      "since": 61012,
+      "nth": 5,
+      "touch": 61036,
+      "release": 61080,
+      "to": [
+        0.01475,
+        0.779,
+        0.06707
+      ]
+    }
+  ],
+  "release": 61080,
+  "offset": 4,
+  "poses": [
+    {
+      "id": "stack.Sal.12",
+      "p": [
+        -0.30629994069477473,
+        0.8130000000000001,
+        0.03280415550737888
+      ],
+      "q": [
+        0,
+        0.9286423026429406,
+        0,
+        0.37097637895426333
+      ],
+      "part": "goes"
+    },
+    {
+      "id": "stack.Vince.13",
+      "p": [
+        -0.27030824517535507,
+        0.807,
+        0.028962614937863826
+      ],
+      "q": [
+        0,
+        0.8450695594112645,
+        0,
+        0.5346563754005477
+      ],
+      "part": "goes"
+    },
+    {
+      "id": "stack.Vince.12",
+      "p": [
+        -0.28048281307428874,
+        0.801,
+        0.06332743318758988
+      ],
+      "q": [
+        0,
+        0.9471925057431784,
+        0,
+        0.32066549091531354
+      ],
+      "part": "goes"
+    },
+    {
+      "id": "stack.Donnie.11",
+      "p": [
+        -0.2796065212685097,
+        0.8310000000000001,
+        -0.011899328152928372
+      ],
+      "q": [
+        0,
+        0.9169886409132989,
+        0,
+        0.39891331443808814
+      ],
+      "part": "goes"
+    },
+    {
+      "id": "stack.You.8",
+      "p": [
+        -0.24046584230514964,
+        0.8250000000000001,
+        -0.016339187065310422
+      ],
+      "q": [
+        0,
+        0.8488876604358226,
+        0,
+        0.5285733061362402
+      ],
+      "part": "goes"
+    },
+    {
+      "id": "stack.You.11",
+      "p": [
+        -0.2524119662678138,
+        0.8190000000000001,
+        0.024583057016742627
+      ],
+      "q": [
+        0,
+        0.9454317991752874,
+        0,
+        0.32582006247034423
+      ],
+      "part": "goes"
+    }
+  ],
+  "missing": [],
+  "errors": [],
+  "tick": 61084,
+  "stats": {
+    "calls": 3976,
+    "triangles": 26002036,
+    "points": 0,
+    "lines": 0,
+    "samples": 16,
+    "geometries": 102,
+    "textures": 129,
+    "programs": 79,
+    "perSample": {
+      "calls": 247.4375,
+      "triangles": 1625125.125
+    }
+  },
+  "tier": "film",
+  "sceneTier": "film",
+  "samples": 16,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "men": {
+    "Sal": {
+      "drawn": "built",
+      "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+      "set": "film"
+    },
+    "Vince": {
+      "drawn": "built",
+      "why": "body ./assets/men/vince-body, head ./assets/men/vince-head",
+      "set": "film"
+    },
+    "Donnie": {
+      "drawn": "built",
+      "why": "body ./assets/men/donnie-body, head ./assets/men/donnie-head",
+      "set": "film"
+    }
+  },
+  "standIns": [],
+  "standInStatus": {
+    "registerKnown": true,
+    "registerRows": 1838,
+    "registerStandIns": 23,
+    "byUnit": {
+      "sound": 23
+    },
+    "flagged": [],
+    "flaggedNotInRegister": [],
+    "fellBack": [],
+    "units": [
+      "sound"
+    ],
+    "total": 23,
+    "continuing": true
+  },
+  "game": {
+    "startTick": 0,
+    "tick": 61084,
+    "autoplay": true,
+    "over": false,
+    "standInSystems": [
+      "moves"
+    ]
+  },
+  "format": {
+    "width": 960,
+    "height": 540
+  },
+  "captions": true
+}

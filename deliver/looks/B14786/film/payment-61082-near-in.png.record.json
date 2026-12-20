@@ -1,0 +1,290 @@
+{
+  "made": "Dec 20, 2026, 2:30 PM MT",
+  "agent": "pot-flight",
+  "commit": "e3d4a7570",
+  "configSha256": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "still",
+  "fullCommit": "e3d4a7570ba19a99133d120d137a8199e99e67ba",
+  "tree": "25377e799c875c945910363373b8f444bb4f95b2",
+  "utc": "2026-12-20T21:30:12.931Z",
+  "siteSha256": "ac12a6a25475ba207b40a700cba029a55accfe52a4301aa65c4d92fffcb43bea",
+  "pngSha256": "1b8aae58db6b9904934b1f14449e830badee98d9bfc060b496740754e9a521f6",
+  "worldSha256": "c0302b30c1a0bdb9e4530daea752eea5a6a7eb4714f474676ad8956da75188e2",
+  "mode": "capture",
+  "preset": "night.first",
+  "seed": 1987,
+  "input": "setAutoplay(true) at tick 0; page step through stamp and release, no take loaded",
+  "tickHz": 60,
+  "captureFps": 30,
+  "frame": 30541,
+  "view": "free camera via setCamera, still(eyes)",
+  "camera": {
+    "place": [
+      -0.06,
+      0.857,
+      0.409
+    ],
+    "aim": [
+      -0.349,
+      0.815,
+      0.036
+    ],
+    "fieldOfView": 16
+  },
+  "diagnostic": "none",
+  "loadSeconds": 10.607734469,
+  "drawSeconds": 46.728243656,
+  "stamps": [
+    {
+      "id": "stack.Sal.12",
+      "first": 61009,
+      "since": 61012,
+      "nth": 0,
+      "touch": 61028,
+      "release": 61080,
+      "to": [
+        -0.06325,
+        0.779,
+        -0.0458
+      ]
+    },
+    {
+      "id": "stack.Vince.13",
+      "first": 61009,
+      "since": 61012,
+      "nth": 1,
+      "touch": 61028,
+      "release": 61080,
+      "to": [
+        0.04871,
+        0.779,
+        -0.05499
+      ]
+    },
+    {
+      "id": "stack.Vince.12",
+      "first": 61009,
+      "since": 61012,
+      "nth": 2,
+      "touch": 61028,
+      "release": 61080,
+      "to": [
+        0.01874,
+        0.779,
+        0.05699
+      ]
+    },
+    {
+      "id": "stack.Donnie.11",
+      "first": 61009,
+      "since": 61012,
+      "nth": 3,
+      "touch": 61036,
+      "release": 61080,
+      "to": [
+        -0.06722,
+        0.779,
+        -0.04406
+      ]
+    },
+    {
+      "id": "stack.You.8",
+      "first": 61009,
+      "since": 61012,
+      "nth": 4,
+      "touch": 61036,
+      "release": 61080,
+      "to": [
+        0.05035,
+        0.779,
+        -0.06063
+      ]
+    },
+    {
+      "id": "stack.You.11",
+      "first": 61009,
+      "since": 61012,
+      "nth": 5,
+      "touch": 61036,
+      "release": 61080,
+      "to": [
+        0.01475,
+        0.779,
+        0.06707
+      ]
+    }
+  ],
+  "release": 61080,
+  "offset": 2,
+  "poses": [
+    {
+      "id": "stack.Sal.12",
+      "p": [
+        -0.3787297758604031,
+        0.8130000000000001,
+        0.05627714605159477
+      ],
+      "q": [
+        0,
+        0.9099630379779885,
+        0,
+        0.41468936508411913
+      ],
+      "part": "goes"
+    },
+    {
+      "id": "stack.Vince.13",
+      "p": [
+        -0.3654693003966332,
+        0.807,
+        0.05403597038563167
+      ],
+      "q": [
+        0,
+        0.8714454985553441,
+        0,
+        0.4904923475933419
+      ],
+      "part": "goes"
+    },
+    {
+      "id": "stack.Vince.12",
+      "p": [
+        -0.369720683274358,
+        0.801,
+        0.06517679031016498
+      ],
+      "q": [
+        0,
+        0.9184782219739179,
+        0,
+        0.3954715612526776
+      ],
+      "part": "goes"
+    },
+    {
+      "id": "stack.Donnie.11",
+      "p": [
+        -0.34286125453601296,
+        0.8310000000000001,
+        -0.002323147001151811
+      ],
+      "q": [
+        0,
+        0.8969126980788511,
+        0,
+        0.4422076571305789
+      ],
+      "part": "goes"
+    },
+    {
+      "id": "stack.You.8",
+      "p": [
+        -0.32718818048352466,
+        0.8250000000000001,
+        -0.003133427653837304
+      ],
+      "q": [
+        0,
+        0.8762518980912984,
+        0,
+        0.4818533086857417
+      ],
+      "part": "goes"
+    },
+    {
+      "id": "stack.You.11",
+      "p": [
+        -0.3320565966435724,
+        0.8190000000000001,
+        0.011823194591669925
+      ],
+      "q": [
+        0,
+        0.9099083122225564,
+        0,
+        0.41480943015835464
+      ],
+      "part": "goes"
+    }
+  ],
+  "missing": [],
+  "errors": [],
+  "tick": 61082,
+  "stats": {
+    "calls": 3880,
+    "triangles": 25074612,
+    "points": 0,
+    "lines": 0,
+    "samples": 16,
+    "geometries": 98,
+    "textures": 121,
+    "programs": 73,
+    "perSample": {
+      "calls": 241.4375,
+      "triangles": 1567161.125
+    }
+  },
+  "tier": "film",
+  "sceneTier": "film",
+  "samples": 16,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "men": {
+    "Sal": {
+      "drawn": "built",
+      "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+      "set": "film"
+    },
+    "Vince": {
+      "drawn": "built",
+      "why": "body ./assets/men/vince-body, head ./assets/men/vince-head",
+      "set": "film"
+    },
+    "Donnie": {
+      "drawn": "built",
+      "why": "body ./assets/men/donnie-body, head ./assets/men/donnie-head",
+      "set": "film"
+    }
+  },
+  "standIns": [],
+  "standInStatus": {
+    "registerKnown": true,
+    "registerRows": 1838,
+    "registerStandIns": 23,
+    "byUnit": {
+      "sound": 23
+    },
+    "flagged": [],
+    "flaggedNotInRegister": [],
+    "fellBack": [],
+    "units": [
+      "sound"
+    ],
+    "total": 23,
+    "continuing": true
+  },
+  "game": {
+    "startTick": 0,
+    "tick": 61082,
+    "autoplay": true,
+    "over": false,
+    "standInSystems": [
+      "moves"
+    ]
+  },
+  "format": {
+    "width": 960,
+    "height": 540
+  },
+  "captions": true
+}
