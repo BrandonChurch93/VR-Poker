@@ -66,7 +66,10 @@ export interface SoundStart {
 
 /** A packed site exhausted the shared pack request and has no loose copy.
  * Not a 404, an ordinary network error, or a decoder rejection. */
-export class PackedAudioUnavailable extends Error {}
+export class PackedAudioUnavailable extends Error {
+  declare readonly noRequest?: boolean;
+  declare readonly retryAtMs?: number;
+}
 
 export interface LoaderDeps {
   /** The bytes of a file of the site; null when the site does not have it. */
@@ -131,7 +134,12 @@ interface Job {
   file: string;
   rank: number;
   stage: Stage;
+  packRetryAtMs?: number;
 }
+
+// A persisted pageshow renews a file's asks, not its pack's cooldown. Check the pack's own clock,
+// not the loader's injectable seconds clock. Other packs can still take the one retry slot.
+const packReady = (job: Job) => job.packRetryAtMs === undefined || performance.now() >= job.packRetryAtMs;
 
 export const MANIFEST_URL = "audio/manifest.json";
 /**
@@ -424,7 +432,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     // B11692: a loader let go (the page shut down for good, its packs cleared) asks for no file again.
     if (deps.letGo?.() === true) return null;
     if (!again.length || askingAgain !== null || clock() < againNotBefore) return null;
-    const job = again.find(mine);
+    const job = again.find((j) => mine(j) && packReady(j));
     if (!job) return null;
     again = again.filter((j) => j !== job);
     askingAgain = keyOf(job.id, job.piece);
@@ -822,7 +830,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
       data = await deps.fetchBytes(url);
     } catch (e) {
       why = e instanceof Error && e.message ? e.message : "its fetch failed";
-      noRequest = e instanceof PackedAudioUnavailable && (e as { noRequest?: boolean }).noRequest === true;
+      noRequest = e instanceof PackedAudioUnavailable && e.noRequest === true;
       if (e instanceof PackedAudioUnavailable && options.separatePack && manifest.items[job.id].kind === "line" && deps.letGo?.() !== true) {
         const alt = set === "first" ? "second" : "first";
         const previous = result?.probes.find(p => p.set === alt);
@@ -835,6 +843,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
           return recover(job, url, other, probe, why);
         }
       }
+      if (e instanceof PackedAudioUnavailable) job.packRetryAtMs = e.retryAtMs;
     }
     return finishLoad(job, url, data, why, noRequest);
   };
@@ -876,6 +885,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
         if (i < 0 || wokenOnce.has(key) || state.get(key) !== "failed") continue;
         wokenOnce.add(key);
         givenUp.splice(i, 1);
+        job.packRetryAtMs = undefined;
         failures.delete(key);
         state.set(key, "waiting");
         // A loop or a piece of music waits where a piece of music waits (the shelf) until it is wanted: the player
@@ -914,8 +924,13 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
       }
       finishButton(job);
       job.stage = "night";
-      // Every failed ask holds the asking again of every file: by the last wait when this was a file's last ask.
-      againNotBefore = Math.max(againNotBefore, clock() + retryDelay(Math.max(asks, 1)));
+      // A fresh file budget after pageshow can meet a pack already on its longer wait. A real
+      // transfer failure holds the shared retry slot for that wait too. Otherwise a background
+      // retry can take the gap and push the wanted file back a full wait. A refused ask alone
+      // never renews the pack delay. Convert only the remaining duration between the two clocks.
+      const packWait = noRequest || job.packRetryAtMs === undefined ? 0 : (job.packRetryAtMs - performance.now()) / 1000;
+      const delay = Math.max(retryDelay(Math.max(asks, 1)), packWait);
+      againNotBefore = Math.max(againNotBefore, clock() + delay);
       if (asks >= LOAD_ASKS) {
         state.set(key, "failed");
         givenUp.push(job);
@@ -1077,7 +1092,8 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
           if (state.get(key) === "fetched") void decodeLine(key, id, urlOfFile(manifest, set, manifest.items[id].pieces[0].file, manifestUrl) as string, true);
         }
       const failed = begun ? takeAgain((j) => ids.includes(j.id)) : null;
-      const front = [...(failed ? [failed] : []), ...shelf, ...queue].filter((j) => ids.includes(j.id));
+      const wanted = shelf.filter((j) => ids.includes(j.id) && packReady(j));
+      const front = [...(failed ? [failed] : []), ...wanted, ...queue.filter((j) => ids.includes(j.id))];
       if (!front.length) {
         // B12440 (scratch trial F5c): a file whose fetch failed was asked again only from here when it was itself
         // wanted, or from `pump` when a load of the background ended. With every place of the background on a
@@ -1090,7 +1106,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
         if (begun && again.length && askingAgain === null && demanding === 0 && clock() >= againNotBefore) pump();
         return;
       }
-      shelf = shelf.filter((j) => !ids.includes(j.id));
+      shelf = shelf.filter((j) => !wanted.includes(j));
       queue = [...front, ...queue.filter((j) => !ids.includes(j.id))];
       if (begun) pump();
     },
@@ -1115,7 +1131,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
       const qi = queue.findIndex((j) => j.id === id && j.piece === piece);
       if (qi >= 0) job = queue.splice(qi, 1)[0];
       else {
-        const si = shelf.findIndex((j) => j.id === id && j.piece === piece);
+        const si = shelf.findIndex((j) => j.id === id && j.piece === piece && packReady(j));
         if (si >= 0) job = shelf.splice(si, 1)[0];
         // Its fetch failed before: asked again here when it may be, and by the next asking when it may not yet.
         else job = takeAgain((j) => j.id === id && j.piece === piece) ?? undefined;

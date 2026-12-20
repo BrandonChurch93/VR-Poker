@@ -20,6 +20,7 @@
 //   4. `?stats=1` and the text of `?mode=probe` show sound.statsLine().
 import format from "../../audio/FORMAT.json";
 import { clockNumbers, config as theConfig } from "../core/config";
+import type { AudioPackNotice } from "../core/packs";
 import { canFetchLooseAudio, fetchPackedAudio, getWatchedAudioTransfers, getWatchedListTransfers, hasPackedOpening, hasSeparateAudioPack, onPageBroughtBack, packListStills, packListStoodStill, packsGeneration, pageShutDown, probeStandsForNoPacks, watchAudioPackStalls, watchListStalls, watchPageShutdown } from "../core/packs";
 import type { FrameInfo, System, World } from "../core/world";
 import type { AudioLike } from "./audio-types";
@@ -310,8 +311,8 @@ export type Sound = ReturnType<typeof createSound>;
 
 /** What the browser's own fetch is here: given, so that a test can stand in for the site. */
 export interface SiteIo {
-  /** `told` (B13032, trial): filled by src/core/packs.ts for this ask alone: no request was made for it. */
-  packed(url: string, told?: { noRequest?: boolean }): Promise<ArrayBuffer | null>;
+  /** Transfer and wait information for this ask alone. */
+  packed(url: string, told?: AudioPackNotice): Promise<ArrayBuffer | null>;
   looseAllowed(url: string): Promise<boolean>;
   /** B12840, B12851 (trial). Not allowed, and asking again cannot mend it in this start: the list it needs stood
    * still. The number of asks made of that list; 0 when it is not so. */
@@ -334,7 +335,7 @@ export const siteFetch =
     const born = packsGeneration();
     const gone = () => pageShutDown() || packsGeneration() !== born;
     if (gone()) return null;
-    const told: { noRequest?: boolean } = {};
+    const told: AudioPackNotice = {};
     const packed = await io.packed(url, told);
     if (gone()) return null;
     if (packed) return packed;
@@ -344,7 +345,7 @@ export const siteFetch =
       const listAsks = (await io.listsOver?.(url)) ?? 0;
       if (gone()) return null;
       // The number is on this error alone (it is caught by the start and shown nowhere): no word of the page changes.
-      throw Object.assign(new PackedAudioUnavailable("no pack gave it: a pack or the list of packs did not come, or the file is in no pack"), listAsks > 0 ? { listsOver: true, listAsks } : {}, told.noRequest === true ? { noRequest: true } : {});
+      throw Object.assign(new PackedAudioUnavailable("no pack gave it: a pack or the list of packs did not come, or the file is in no pack"), listAsks > 0 ? { listsOver: true, listAsks } : {}, told);
     }
     const answer = await io.fetch(url);
     if (answer.status === 404 || answer.status === 410) return null;
@@ -456,7 +457,7 @@ const framesGiven = (): boolean => typeof (globalThis as { requestAnimationFrame
  * for good, or the pack caches were cleared.
  */
 const PROBE_FILE = /(^|\/)audio\/[^/]+\/decode-test\.[^/]+$/;
-const packedProbe = async (url: string, askOver: () => boolean, told?: { noRequest?: boolean }): Promise<ArrayBuffer | null> => {
+const packedProbe = async (url: string, askOver: () => boolean, told?: AudioPackNotice): Promise<ArrayBuffer | null> => {
   const born = packsGeneration();
   // A page that shut down, or caches that were cleared, answer null as they did (siteFetch then asks nothing);
   // an ask nobody waits for any more ends as a failed ask.
@@ -470,7 +471,7 @@ const packedProbe = async (url: string, askOver: () => boolean, told?: { noReque
   return fetchPackedAudio(url, told);
 };
 
-const waitedPacked = (url: string, startOver?: () => boolean, told?: { noRequest?: boolean }): Promise<ArrayBuffer | null> => {
+const waitedPacked = (url: string, startOver?: () => boolean, told?: AudioPackNotice): Promise<ArrayBuffer | null> => {
   // An ask that was let go of here (its list stood still) is over too: the loader has already taken it as failed.
   let letGo = false;
   const asked = startOver && PROBE_FILE.test(url.split("?")[0].split("#")[0]) ? packedProbe(url, () => letGo || startOver(), told) : fetchPackedAudio(url, told);

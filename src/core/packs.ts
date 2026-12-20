@@ -790,12 +790,16 @@ export const probeStandsForNoPacks = async (url: string): Promise<boolean> => {
   return !asked || !(await asked);
 };
 
+/** Facts about this ask only. A failed transfer starts a wait even for callers sharing that transfer. */
+export interface AudioPackNotice {
+  /** Only true when sharedAudio declined the ask without starting a request. */
+  noRequest?: boolean;
+  /** Earliest next request for this pack, in performance.now() milliseconds. */
+  retryAtMs?: number;
+}
+
 /** Fetches a single audio file's bytes from its binary pack if present; otherwise returns null. */
-/** `told` (B13032, trial): where given, this ask is told when NO request was made for it: its pack was refused a
- * moment before and the pack's wait (1 s, then 4 s) was not over. It is set where that refusal is made
- * (`sharedAudio`), for this ask alone; nothing is kept by a file's name, nothing is asked for by it, no wait is
- * changed, and the bytes answered are as they were. */
-export const fetchPackedAudio = async (url: string, told?: { noRequest?: boolean }): Promise<ArrayBuffer | null> => {
+export const fetchPackedAudio = async (url: string, told?: AudioPackNotice): Promise<ArrayBuffer | null> => {
   const key = audioRelKey(url);
   if (!key || key === "audio/manifest.json" || !packsAvailable()) return null;
   const base = baseFromUrl(url);
@@ -809,7 +813,12 @@ export const fetchPackedAudio = async (url: string, told?: { noRequest?: boolean
   const packUrl = `${base}${packRel}`;
   const pending = getAudioPackBuf(packUrl, index.bytes[packIdx], told);
   const buf = await pending;
-  if (!buf || generation !== packGeneration) return null;
+  if (generation !== packGeneration) return null;
+  if (!buf) {
+    const retryAt = audioRetryAt.get(packUrl);
+    if (told && !pageShut && retryAt !== undefined) told.retryAtMs = retryAt;
+    return null;
+  }
   const slice = buf.slice(offset, offset + length);
   if (releaseCompletedPacks && audioPackBufCache.get(packUrl) === pending) {
     let served = audioPackServedKeys.get(packUrl);
