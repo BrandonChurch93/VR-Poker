@@ -37,7 +37,15 @@ function aim(world: Readonly<World>, r: ShopReturn, tick: number, k: number, c: 
   const lean = Math.hypot(dx, dz);
   const allowance = speed * (remaining - (remaining % k) / 2);
   const fraction = Math.max(0, 1 - allowance / lean);
-  return [seat[0] + dx * fraction, at[1], seat[2] + dz * fraction];
+  const reserved: Vec3 = [seat[0] + dx * fraction, at[1], seat[2] + dz * fraction];
+  // The retreat allowance takes his fingers through a leaning player's
+  // cheek. Sweep low and outside for the last four drawings, easing out
+  // of the arc when the player will be seated well before contact.
+  const steps = Math.floor(remaining / k);
+  if (r.how !== "slap" || steps >= 5) return reserved;
+  const u = steps / 5;
+  const near = Math.max(0, Math.min(1, 1 + (lean - allowance) / (1.75 * k * speed)));
+  return add(reserved, scale([0.025, -0.038, 0.007], 4 * u * (1 - u) * near));
 }
 
 export function stepCounter(world: Readonly<World>, man: ManName, tick: number, k: number, c: ShowcaseConfig = config) {
