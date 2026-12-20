@@ -16,6 +16,13 @@ node_modules/.bin/vitest run tests/sal-serve-cut tests/scene.sal.serve*.test.ts 
 
 TypeScript exited 0. All 28 tests across 6 files passed (115.37 s): 26 unchanged tests plus both new tiers. The unchanged suites exercise normal serves, grip anchors, steps, head tracking and interrupted or ended service. The new test replays the live night.later seed 2 shop inputs and witnesses quarters, detached, with Sal changing from serve to read a hand. It checks the maximum hand-skin step (2 mm at 6280, 60 mm thereafter), positive vertex clearance against the nominal glass, and exact SHA-256 of all bone world matrices when revisiting every tick in reverse through the switch.
 
+The additional original draw-cost suite also passed on a995b1981: 5/5 (417.26 s). On seed 9 film averaged 1.452 ms/draw, rough 0.940 ms/draw. On night.first seed 2 film, the 71,057 draws had 11,388 standalone body builds (mean 0.160, limit 0.361), 10,164 draws with builds (floor >1,000), peak 4 (limit 111), and none above 16. The 33,316 repeated poses and 2,321 repeated omitted queries each had zero differences. That workload does not replace the separate night.later cold-seek measurement below.
+
+```sh
+df -h .
+node_modules/.bin/vitest run tests/scene.sal.draw-cost.test.ts --no-color
+```
+
 ## Measurements
 
 The published roll is clear before the cut. The early return still uses a carry orientation, so the old free-arm ease did not run. After the push ends, the fix reconstructs the last serving pose from the kept way and blends both arms into the guarded hold during the existing lean-out. It does not delay the action or use a saved previous draw as the starting pose.
