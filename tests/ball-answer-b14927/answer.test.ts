@@ -30,7 +30,7 @@ function returns(lines: SpokenLine[], second = false) {
 }
 
 const answer: SpokenLine = { lineId: "G3.08", momentId: "G3.m07", speaker: "Donnie", what: "line",
-  startTick: 240, endTick: 356, cutTick: null, setOffTick: 101 };
+  startTick: 215, endTick: 356, cutTick: null, setOffTick: 101 };
 const other: SpokenLine = { ...answer, lineId: "G4.13", momentId: "G4.m08", startTick: 113, endTick: 201 };
 const wait = Math.round(config.clock.tickHz * BALL_CATCH.lineWaitSeconds);
 
