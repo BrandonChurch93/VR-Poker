@@ -914,8 +914,13 @@ export class ShopEngine {
     const litBefore = this.recovery.room.lighterLit === true;
     const joining = action.item === "extinguisher" && action.kind === "squeeze" &&
       namedThing !== null && this.extinguisherBlasting;
+    const printHeld = action.item === "camera" ? (printId: string) => {
+      const made = this.printThings.get(printId);
+      return made !== undefined && !!this.roomThings?.some(t =>
+        t.kind === "print" && t.heldBy != null && t.data.made === made);
+    } : undefined;
     const effect = action.item === "boombox" ? this.deckUse(action, heldItem)
-      : applyItemUseAction(this.recovery, action, tick, heldItem, this.config, mounted);
+      : applyItemUseAction(this.recovery, action, tick, heldItem, this.config, mounted, printHeld);
     if (action.item === "extinguisher") {
       // Every squeeze has already applied its physical effects. Only the first starts
       // the shared voice. A handoff is decided below by followBlast, not by hand order.
