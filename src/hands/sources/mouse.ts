@@ -5142,6 +5142,30 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       h.follow = cash?.kind === "keys" ? 0 : ticks(FOLLOW_S);
       return;
     }
+    // The pointer's lay fits, but the table's replacement can put the wrist
+    // beyond the arm. Open at the settled grip and name that same answer;
+    // never reach after it or ask the table for a second place.
+    if (served && first === null && freed && speed < T.putDownMetresPerSecond && takesPlace() &&
+        served.id.startsWith(SERVED.id) && served.kind !== "glass" && !isThrown(served) && !isCash(served) &&
+        served.kind !== "boombox" && h.tookAt &&
+        h.mode === "carry" && world.hands[side].holds === served.id && world.hands[side].gripBlend === 1) {
+      // A pickup off the felt keeps its own return (backToFloor below).
+      const layout = port.layout(world);
+      const S = shoulderNow(side, c);
+      const told = askedNow as { id: string; gave: [number, number] | null } | null;
+      if (h.tookAt[1] >= layout.feltY && Math.hypot(h.tookAt[0], h.tookAt[2]) <= (layout.feltRadius ?? layout.tableRadius) &&
+          dist(world.hands[side].wrist.p, S) <= ARM_FULL_M &&
+          (dist(freed.p, S) > ARM_FULL_M || dist(add(freed.p, [0, PUT_UP_M + 0.006, 0]), S) > ARM_FULL_M) &&
+          told?.id === served.id && told.gave && port.standingLayTest?.(world, served.id)?.(...told.gave)) {
+        h.holds = null;
+        h.mode = "free";
+        h.pinch = 0;
+        h.curl = CURLS.open;
+        h.follow = 0;
+        h.named = [told.gave[0], told.gave[1]];
+        return;
+      }
+    }
     // THE FAN IS LAID IN HIS ROW'S OWN PLACE (the lead's B1572, 3: "the row goes back to its own place ..., never
     // onto a standing thing"; B1554, 4: "a fan let go by a hand at rest is laid in his row"). MEASURED before this,
     // tests/hands.mouse-fanrow.test.ts: the fan held at the pointer's place over his first card was laid where the
