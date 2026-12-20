@@ -1,0 +1,10 @@
+2026-12-20T14:13:43-07:00
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+PASS  seed 1987, capture: ended (left) after 23 hands, 121132 ticks (2018.9 s of the game); longest with no happening 779 ticks; cards 52, each once, on each of the 121132 ticks they were out; lines 645 said, none twice back to back, no once line twice
+PASS  seed 1988, capture: ended (left) after 16 hands, 94328 ticks (1572.1 s of the game); longest with no happening 779 ticks; cards 52, each once, on each of the 94328 ticks they were out; lines 507 said, none twice back to back, no once line twice
+PASS  seed 1989, capture: ended (left) after 17 hands, 102720 ticks (1712 s of the game); longest with no happening 779 ticks; cards 52, each once, on each of the 102720 ticks they were out; lines 549 said, none twice back to back, no once line twice
+2026-12-20T14:16:26-07:00
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+PASS  seed 1987, autopilot: ended (left) after 23 hands, 121132 ticks (2018.9 s of the game); longest with no happening 779 ticks; cards 52, each once, on each of the 121132 ticks they were out; lines 645 said, none twice back to back, no once line twice
+PASS  seed 1988, autopilot: ended (left) after 16 hands, 94328 ticks (1572.1 s of the game); longest with no happening 779 ticks; cards 52, each once, on each of the 94328 ticks they were out; lines 507 said, none twice back to back, no once line twice
+PASS  seed 1989, autopilot: ended (left) after 17 hands, 102720 ticks (1712 s of the game); longest with no happening 779 ticks; cards 52, each once, on each of the 102720 ticks they were out; lines 549 said, none twice back to back, no once line twice

@@ -17,11 +17,12 @@ for (const mode of ['capture','autopilot']) {
   results[mode] = gate.nights.map(({mode:actual, ...n}) => {
     assert.equal(actual, mode);
     const s = rows.find(r=>r.seed===n.seed && r.mode===mode);
-    assert.ok(s && s.counted>0 && s.end-s.first+1===s.counted);
+    // Strict observes the initial world before step(1); gate observes only after step(1).
+    assert.ok(s && s.first===0 && s.counted===s.end+1 && n.cardTicks===n.ticks);
     assert.ok(n.ended && !n.stuck && n.linesSaid>0 && n.happenings>0 && Number.isFinite(n.playerDollars));
     assert.deepEqual([n.cardsWrongAtTick,n.cardsWrong,n.linesTwice,n.threw],[null,null,[],null]);
     assert.deepEqual([n.ticks,n.reason,n.handsPlayed,n.linesSaid,n.longestQuietTicks,n.cardTicks],
-      [s.end,s.reason,s.hands,s.lines,s.longestQuiet,s.counted]);
+      [s.end,s.reason,s.hands,s.lines,s.longestQuiet,s.counted-1]);
     deckTicks += s.counted;
     return {...n, once:s.once, first:s.first};
   });

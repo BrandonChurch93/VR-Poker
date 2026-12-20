@@ -31,4 +31,33 @@ timeout 40m bash -ec 'for m in capture autopilot; do date -Is; ./node_modules/.b
 
 Both printed: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
 
-Checkpoint only. The strict proof requires its terminal passed: 6 record. Stock gate compares final event fields and numbers of happenings, not full event traces.
+## Results
+
+Strict passed 6/6 at 14:18:27 (4m53.032s, exit 0). Stock passed 6/6 at 14:18:58 (5m14.128s, exit 0). Clean status after both. Run `node compare.mjs` here to check all three pairs and the strict terminal record. The saved strict.jsonl, capture.json, autopilot.json and gate.log match the original successful outputs byte for byte (cmp). The checks compare end-event fields and counts of happenings, not full event traces.
+
+| Seed | End in both modes | Hands | End tick | Happenings | Player dollars | Lines | Once-only |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 1987 | left | 23 | 121132 | 1729 | 840 | 645 | 163 |
+| 1988 | left | 16 | 94328 | 1336 | 660 | 507 | 150 |
+| 1989 | left | 17 | 102720 | 1449 | 240 | 549 | 151 |
+
+Strict observed each legal rank/suit exactly once from tick 0 through each ending inclusive: 636,366 deck observations × 52 = 33,091,032 individual card observations. Stock checks after stepping, so its 636,360 deck observations exclude six initial worlds. The comparison checks both boundaries independently. Longest quiet interval 779 ticks in every run (limit 7200). No stuck turns, exceptions, deck faults, consecutive duplicate spoken lines or repeated once-only entries.
+
+## Original seed 96 checks
+
+14:14:16–14:15:52, 1m35.716s, exit 0, 17 GiB free before launch. Original Vitest fixtures, no injected sound loader or modified timing. The floor and air placements are synthetic, not captured user input.
+
+```sh
+timeout 20m ./node_modules/.bin/vitest run --maxWorkers=1 --no-file-parallelism --reporter=verbose tests/men.keyfloor.keysnight.test.ts tests/men.keyfloor.rollnight.test.ts tests/table.allin-keyed-night.test.ts
+```
+
+8/8 passed across three files. Each of four key cases and three roll cases recorded one stake or payment, none while away. The keyed all-in night ended lost_keys_hand at tick 31025, with Donnie's same-tick return at 25634 and zero seat/pot count discrepancies. See seed96.log (terminal formatting and local root normalized).
+
+SHA-256 of saved whole-night outputs:
+
+```
+46ee238285bfaf23ccacb0b47e6f7c8713138526a27860bd9fae352e57be7acc  autopilot.json
+0e1779373a54c3f6d6333e3d6eb40ec06b40456ac9013a072678f79af2ef0ab4  capture.json
+520131aee6befe42477b3c3b2f7b3af58268cf3df28665c9ff7aecfa8adae163  strict.jsonl
+6530f57ad288655ad810c5c9cd2a5ab47ba72f38eec16f67f7b9b70dd04caee8  gate.log
+```

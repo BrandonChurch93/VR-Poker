@@ -1,0 +1,8 @@
+{"timing":"THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept."}
+{"seed":1987,"mode":"capture","first":0,"end":121132,"counted":121133,"lines":645,"once":163,"longestQuiet":779,"reason":"left","hands":23}
+{"seed":1988,"mode":"capture","first":0,"end":94328,"counted":94329,"lines":507,"once":150,"longestQuiet":779,"reason":"left","hands":16}
+{"seed":1989,"mode":"capture","first":0,"end":102720,"counted":102721,"lines":549,"once":151,"longestQuiet":779,"reason":"left","hands":17}
+{"seed":1987,"mode":"autopilot","first":0,"end":121132,"counted":121133,"lines":645,"once":163,"longestQuiet":779,"reason":"left","hands":23}
+{"seed":1988,"mode":"autopilot","first":0,"end":94328,"counted":94329,"lines":507,"once":150,"longestQuiet":779,"reason":"left","hands":16}
+{"seed":1989,"mode":"autopilot","first":0,"end":102720,"counted":102721,"lines":549,"once":151,"longestQuiet":779,"reason":"left","hands":17}
+{"passed":6}

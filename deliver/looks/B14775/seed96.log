@@ -1,0 +1,102 @@
+ RUN  v4.1.12 <private-root>
+
+stdout | tests/men.keyfloor.rollnight.test.ts > a key that must break his roll pays from the table (B12109, B12126) > seed 96, at the first key payment that needs his roll, on the floor: nothing
+KEYFLOOR-ROLLNIGHT seed 96, on the floor nothing: the case came; presses at it 1; payments told 1; rolls broken: roll.You.0 was lies; told or broken while away: none; ticks a count is off 0; an id twice 0
+  the prompt "turn" in hand 2: the key pays 4, he has 1 loose and 1 roll(s); placed on the floor: nothing
+  press 1: TOLD
+
+ ✓  unit  tests/men.keyfloor.rollnight.test.ts > a key that must break his roll pays from the table (B12109, B12126) > seed 96, at the first key payment that needs his roll, on the floor: nothing 9941ms
+stdout | tests/men.keyfloor.rollnight.test.ts > a key that must break his roll pays from the table (B12109, B12126) > seed 96, at the first key payment that needs his roll, on the floor: his roll
+KEYFLOOR-ROLLNIGHT seed 96, on the floor his roll: the case came; presses at it 8; payments told 1; rolls broken: roll.You.0 was lies; told or broken while away: none; ticks a count is off 0; an id twice 0
+  the prompt "turn" in hand 2: the key pays 4, he has 1 loose and 1 roll(s); placed on the floor: roll.You.0
+  press 1 with roll.You.0 floor: not told
+  roll.You.0 floor
+  roll.You.0 man on a way
+  press 2 with roll.You.0 man on a way: not told
+  press 3 with roll.You.0 man on a way: not told
+  press 4 with roll.You.0 man on a way: not told
+  press 5 with roll.You.0 man on a way: not told
+  roll.You.0 air on a way
+  press 6 with roll.You.0 air on a way: not told
+  press 7 with roll.You.0 air on a way: not told
+  roll.You.0 lies
+  press 8 with roll.You.0 lies: TOLD
+
+ ✓  unit  tests/men.keyfloor.rollnight.test.ts > a key that must break his roll pays from the table (B12109, B12126) > seed 96, at the first key payment that needs his roll, on the floor: his roll 8125ms
+stdout | tests/men.keyfloor.rollnight.test.ts > a key that must break his roll pays from the table (B12109, B12126) > seed 96, at the first key payment that needs his roll, on the floor: a loose stack
+KEYFLOOR-ROLLNIGHT seed 96, on the floor a loose stack: the case came; presses at it 8; payments told 1; rolls broken: roll.You.0 was lies; told or broken while away: none; ticks a count is off 0; an id twice 0
+  the prompt "turn" in hand 2: the key pays 4, he has 1 loose and 1 roll(s); placed on the floor: stack.You.1
+  press 1 with stack.You.1 floor: not told
+  stack.You.1 floor
+  stack.You.1 man on a way
+  press 2 with stack.You.1 man on a way: not told
+  press 3 with stack.You.1 man on a way: not told
+  press 4 with stack.You.1 man on a way: not told
+  press 5 with stack.You.1 man on a way: not told
+  stack.You.1 air on a way
+  press 6 with stack.You.1 air on a way: not told
+  press 7 with stack.You.1 air on a way: not told
+  stack.You.1 lies
+  press 8 with stack.You.1 lies: TOLD
+
+ ✓  unit  tests/men.keyfloor.rollnight.test.ts > a key that must break his roll pays from the table (B12109, B12126) > seed 96, at the first key payment that needs his roll, on the floor: a loose stack 6594ms
+stdout | tests/men.keyfloor.keysnight.test.ts > Y stakes the keys only from his hand or where they lie (B12119) > seed 96, at the game's first stake prompt the keys: floor
+KEYFLOOR-KEYSNIGHT seed 96, the keys floor: the stake prompt came; Y presses 8; stakes 1 (after press 8, the keys were lies); told or staked while away: none; ticks a count is off 0
+  press 1 with the keys floor: not told
+  the keys floor
+  the keys man on a way
+  press 2 with the keys man on a way: not told
+  press 3 with the keys man on a way: not told
+  press 4 with the keys man on a way: not told
+  press 5 with the keys man on a way: not told
+  the keys air on a way
+  press 6 with the keys air on a way: not told
+  press 7 with the keys air on a way: not told
+  the keys lies
+  press 8 with the keys lies: TOLD
+  the keys air on a way
+  the keys lies
+
+ ✓  unit  tests/men.keyfloor.keysnight.test.ts > Y stakes the keys only from his hand or where they lie (B12119) > seed 96, at the game's first stake prompt the keys: floor 12651ms
+stdout | tests/men.keyfloor.keysnight.test.ts > Y stakes the keys only from his hand or where they lie (B12119) > seed 96, at the game's first stake prompt the keys: air
+KEYFLOOR-KEYSNIGHT seed 96, the keys air: the stake prompt came; Y presses 2; stakes 1 (after press 2, the keys were lies); told or staked while away: none; ticks a count is off 0
+  press 1 with the keys air: not told
+  the keys air
+  the keys lies
+  the keys air
+  the keys lies
+  press 2 with the keys lies: TOLD
+  the keys air on a way
+  the keys lies
+
+ ✓  unit  tests/men.keyfloor.keysnight.test.ts > Y stakes the keys only from his hand or where they lie (B12119) > seed 96, at the game's first stake prompt the keys: air 9473ms
+stdout | tests/men.keyfloor.keysnight.test.ts > Y stakes the keys only from his hand or where they lie (B12119) > seed 96, at the game's first stake prompt the keys: lies
+KEYFLOOR-KEYSNIGHT seed 96, the keys lies: the stake prompt came; Y presses 1; stakes 1 (after press 1, the keys were lies); told or staked while away: none; ticks a count is off 0
+  press 1 with the keys lies: TOLD
+  the keys lies
+  the keys air on a way
+  the keys lies
+
+ ✓  unit  tests/men.keyfloor.keysnight.test.ts > Y stakes the keys only from his hand or where they lie (B12119) > seed 96, at the game's first stake prompt the keys: lies 8382ms
+stdout | tests/men.keyfloor.keysnight.test.ts > Y stakes the keys only from his hand or where they lie (B12119) > seed 96, at the game's first stake prompt the keys: air, then his hand takes them
+KEYFLOOR-KEYSNIGHT seed 96, the keys air, then his hand takes them: the stake prompt came; Y presses 2; stakes 1 (after press 2, the keys were hand); told or staked while away: none; ticks a count is off 0
+  press 1 with the keys air: not told
+  the keys air
+  the keys lies
+  the keys air
+  the keys lies
+  the keys hand
+  press 2 with the keys hand: TOLD
+  the keys air on a way
+  the keys lies
+
+ ✓  unit  tests/men.keyfloor.keysnight.test.ts > Y stakes the keys only from his hand or where they lie (B12119) > seed 96, at the game's first stake prompt the keys: air, then his hand takes them 9908ms
+stdout | tests/table.allin-keyed-night.test.ts > the whole night by the keys: the table's counts are the game's on every tick > seed 96: a keyed call all in with a stack given back on the same tick leaves no seat's count and no pot off
+B11132 the night by the keys, seed 96: ended "lost_keys_hand" at tick 31025; keyed calls all in with a stack given back on the tick: 1 (t25634: move You 1, player_all_in, stacks_returned Donnie 1, turn_started Vince); ticks a count is off: 0
+
+ ✓  unit  tests/table.allin-keyed-night.test.ts > the whole night by the keys: the table's counts are the game's on every tick > seed 96: a keyed call all in with a stack given back on the same tick leaves no seat's count and no pot off 20844ms
+
+ Test Files  3 passed (3)
+      Tests  8 passed (8)
+   Start at  14:14:18
+   Duration  93.14s (transform 3.70s, setup 0ms, import 6.50s, tests 85.92s, environment 0ms)
