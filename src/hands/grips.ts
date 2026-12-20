@@ -705,10 +705,12 @@ function extinguisherGrip(side: HandSide): Grip {
   const thingInHand: Pose = right ? {
     p:[.00762051,-.23678798,-.07764036],q:[.04467201,.99556767,-.01624121,-.081152],
   } : {
-    p:[.02706284,-.23378147,-.05619662],q:[.04944459,.97533715,-.02447141,.21371436],
+    // Seat the left pads 6 mm lower along the tank's axis so its full bottom
+    // rim clears the felt when aimed. Ease the middle pad onto the lever's edge.
+    p:[.02770430,-.22781799,-.05635623],q:[.04944459,.97533715,-.02447141,.21371436],
   };
   const curl: FiveFingers = right ? [.54454654,.56269639,.54793061,.47998086,.4]
-    : [.55000334,.6211819,.54323478,.4202034,.4];
+    : [.55000334,.6211819,.5285,.4202034,.4];
   curl[1] -= extinguisherStroke;
   const tip = thumbChain(side,curl[0])[3]!;
   const local = rot(qConj(thingInHand.q),sub(tip,thingInHand.p));
