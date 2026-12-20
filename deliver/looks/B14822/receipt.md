@@ -19,4 +19,12 @@ timeout 16m ./node_modules/.bin/vitest run --maxWorkers=1 --no-file-parallelism 
 
 ## Stock
 
-Started 15:00:33 MT; pending at checkpoint.
+15:00:33–15:07:08 MT, exit 1, 395 s wall. 43 passed, 5 failed. Rankingput 21/21, buycard 1/1, mouse cash 16/16, sweep 4/4, reserve-payment 1/6. All five reserve failure detail lines match B14781 reserve.log exactly. Donnie seed 3 both tiers: at 62317 no stacks for mvSince 62316 vs 2. Vince seed 93: landed set empty vs 1 for window 78636 (not an assertion at tick 78636). Vince seed 1987 both tiers: at 61189 no stacks for mvSince 61188 vs 6. No new reserve divergence seen.
+
+Total 62 pass, 9 fail across the nine untouched files, no timeout or retry. Clean detached checkout on completion. Raw log SHA-256:
+
+```
+b15925652218def49db863c4e1d79f6fe999f83a8abf2f31a058ccebef0c0b06  cash.log
+b3a8cbe3a4faa849b9900d37b41d6ec28eb53b932ef11ecf8cc54b9060c13e14  hand.log
+6040e25f90019ccfdee94e199f80a5ffe0118674db50bdbc0e51774439d63299  stock.log
+```

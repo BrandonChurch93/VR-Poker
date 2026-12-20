@@ -1,0 +1,294 @@
+
+ RUN  v4.1.12 /home/user/workspace/ledger75/game
+
+ ✓ |unit| tests/table.rankingput.test.ts > the ranking card let go near its place lies at its place (queries.ts, B1235 1) > is laid at (0, 0.161) turned 90 degrees, 5.0 mm or more from every thing, from every gentle let-go nearer than 0.15 m 929ms
+stdout | tests/table.rankingput.test.ts > the ranking card let go near its place lies at its place (queries.ts, B1235 1) > THE BAR (B528, B1271 2): on its way home no step of the card is over 60 mm in a tick and no turn over 30 degrees: 116 let-goes, eight of them from 0.6 m over the felt
+MEASURED the ranking card's way home, 116 let-goes: the longest step 48.8 mm, the greatest turn in a tick 24.5 degrees, 6 to 19 ticks; the longest way 618.2 mm and the greatest whole turn 180.0 degrees (each one step before)
+
+ ✓ |unit| tests/table.rankingput.test.ts > the ranking card let go near its place lies at its place (queries.ts, B1235 1) > THE BAR (B528, B1271 2): on its way home no step of the card is over 60 mm in a tick and no turn over 30 degrees: 116 let-goes, eight of them from 0.6 m over the felt 184ms
+stdout | tests/table.rankingput.test.ts > the ranking card let go near its place lies at its place (queries.ts, B1235 1) > a hand takes the card out of the air on its way home and it is held; let go again it goes home anew; thrown from its way it flies as any thing
+[rankingput] thrown at 2.5 m/s toward the rail between Sal and Donnie: let fall at 0.70 of the throw (1.750 m/s); it comes to lie at (0.2888, -0.1610), 331 mm from the table's middle (the felt's edge 517)
+
+ ✓ |unit| tests/table.rankingput.test.ts > the ranking card let go near its place lies at its place (queries.ts, B1235 1) > a hand takes the card out of the air on its way home and it is held; let go again it goes home anew; thrown from its way it flies as any thing 84ms
+ ✓ |unit| tests/table.rankingput.test.ts > the ranking card let go near its place lies at its place (queries.ts, B1235 1) > is not laid there when it is thrown, let go farther off, let go over the rail, or when a thing stands in the place 66ms
+stdout | tests/table.rankingput.test.ts > no thing comes to lie on the ranking card or under it (things.ts, B1235 1) > the card put down over each thing on the felt, three turns each, slides out and lies clear; nothing else is moved
+the card over 109 things (ashtray, card, die, glass, house_card, roll, stack, whiskey_bottle), 327 put-downs, 0 of them laid at its place by the hand's rule: at rest in at most 82 ticks (over stack.You.0 at [-0.330, 0.285], turned 45); the longest step in a tick 49.9 mm; the least gap at rest 3.00 mm
+
+ ✓ |unit| tests/table.rankingput.test.ts > no thing comes to lie on the ranking card or under it (things.ts, B1235 1) > the card put down over each thing on the felt, three turns each, slides out and lies clear; nothing else is moved 3873ms
+stdout | tests/table.rankingput.test.ts > no thing comes to lie on the ranking card or under it (things.ts, B1235 1) > a glass, a die, the lighter, the keys, a card, a stack, a bottle and the house card put down on the card slide off; the card is not moved
+40 put-downs of 8 things on the card: at rest in at most 58 ticks (whiskey_bottle put down at [0, 0] from the card's middle); the longest step in a tick 49.8 mm; the gap to the card 3.00 to 271.42 mm
+
+ ✓ |unit| tests/table.rankingput.test.ts > no thing comes to lie on the ranking card or under it (things.ts, B1235 1) > a glass, a die, the lighter, the keys, a card, a stack, a bottle and the house card put down on the card slide off; the card is not moved 437ms
+stdout | tests/table.rankingput.test.ts > no thing comes to lie on the ranking card or under it (things.ts, B1235 1) > let go beside a pile with a part of it over the pile, the card comes out from under the pile; no other thing is moved sideways or turned
+beside a pile: 20 let-goes: at rest in at most 67 ticks; the longest step in a tick 49.8 mm; the least gap at rest 6.03 mm; 0 stacks lie at another height after them, the most 0.0 mm
+
+ ✓ |unit| tests/table.rankingput.test.ts > no thing comes to lie on the ranking card or under it (things.ts, B1235 1) > let go beside a pile with a part of it over the pile, the card comes out from under the pile; no other thing is moved sideways or turned 283ms
+stdout | tests/table.rankingput.test.ts > no thing comes to lie on the ranking card or under it (things.ts, B1235 1) > THE RULE'S LIMIT, written down: a bottle put on the card inside a ring of dice has no way out and is left on the card
+the limit: the bottle inside 36 dice: at rest after 10 ticks, on the card, nothing pushed
+
+stdout | tests/table.rankingput.test.ts > no thing comes to lie on the ranking card or under it (things.ts, B1235 1) > with no clear place within 0.6 m it is left where it fell and sleeps: bills over the whole felt
+walled in by 77 bills: at rest after 10 ticks, the longest step in a tick 9.4 mm
+
+ ✓ |unit| tests/table.rankingput.test.ts > no thing comes to lie on the ranking card or under it (things.ts, B1235 1) > THE RULE'S LIMIT, written down: a bottle put on the card inside a ring of dice has no way out and is left on the card 28ms
+ ✓ |unit| tests/table.rankingput.test.ts > no thing comes to lie on the ranking card or under it (things.ts, B1235 1) > a thing that slides across the card faster than the rule's speed goes on as it went, and one let go beside the card is not touched 16ms
+ ✓ |unit| tests/table.rankingput.test.ts > no thing comes to lie on the ranking card or under it (things.ts, B1235 1) > with no clear place within 0.6 m it is left where it fell and sleeps: bills over the whole felt 77ms
+stdout | tests/table.rankingput.test.ts > a thing shoved at the ranking card rides over it and lies where it would with no card; the card shoved stops at what lies beside it (things.ts, B1396 3, B1342 3) > the things that lie beside the card, shoved at it as they lie: the ashtray and a die
+MEASURED things beside the ranking card shoved at it, each against the same shove with no card:
+ashtray at 0.4 m/s: 1 thing(s) would have ended on a card's place (1 of them went back along the heading, 0 turned from it), the shoved thing 13.9 mm from its place with no card; the others at most 0.000 mm; under the card's top 0.000 mm, raised 0.00 mm; 9 ticks
+ashtray at 0.73 m/s: 1 thing(s) would have ended on a card's place (1 of them went back along the heading, 0 turned from it), the shoved thing 50.6 mm from its place with no card; the others at most 0.000 mm; under the card's top 0.000 mm, raised 1.00 mm; 18 ticks
+ashtray at 1.5 m/s: 1 thing(s) would have ended on a card's place (1 of them went back along the heading, 0 turned from it), the shoved thing 220.0 mm from its place with no card; the others at most 0.000 mm; under the card's top 0.000 mm, raised 1.00 mm; 62 ticks
+ashtray at 3 m/s: 0 thing(s) would have ended on a card's place (0 of them went back along the heading, 0 turned from it), the shoved thing 0.0 mm from its place with no card; the others at most 0.000 mm; under the card's top 0.000 mm, raised 1.00 mm; 45 ticks
+dice.0 at 0.4 m/s: 1 thing(s) would have ended on a card's place (1 of them went back along the heading, 0 turned from it), the shoved thing 20.6 mm from its place with no card; the others at most 0.000 mm; under the card's top 0.000 mm, raised 0.00 mm; 11 ticks
+dice.0 at 0.73 m/s: 1 thing(s) would have ended on a card's place (0 of them went back along the heading, 1 turned from it), the shoved thing 62.9 mm from its place with no card; the others at most 0.000 mm; under the card's top 0.000 mm, raised 0.80 mm; 25 ticks
+dice.0 at 1.5 m/s: 1 thing(s) would have ended on a card's place (0 of them went back along the heading, 0 turned from it), the shoved thing 43.3 mm from its place with no card; the others at most 0.000 mm; under the card's top 0.000 mm, raised 0.80 mm; 26 ticks
+dice.0 at 3 m/s: 0 thing(s) would have ended on a card's place (0 of them went back along the heading, 0 turned from it), the shoved thing 0.0 mm from its place with no card; the others at most 0.000 mm; under the card's top 0.000 mm, raised 0.80 mm; 28 ticks
+
+ ✓ |unit| tests/table.rankingput.test.ts > no thing comes to lie on the ranking card or under it (things.ts, B1235 1) > ends the same twice 19ms
+ ✓ |unit| tests/table.rankingput.test.ts > no thing comes to lie on the ranking card or under it (things.ts, B1235 1) > shapeAt and the card's box: the place is whole on the felt 0ms
+ ✓ |unit| tests/table.rankingput.test.ts > a thing shoved at the ranking card rides over it and lies where it would with no card; the card shoved stops at what lies beside it (things.ts, B1396 3, B1342 3) > the things that lie beside the card, shoved at it as they lie: the ashtray and a die 272ms
+stdout | tests/table.rankingput.test.ts > a thing shoved at the ranking card rides over it and lies where it would with no card; the card shoved stops at what lies beside it (things.ts, B1396 3, B1342 3) > seven kinds of thing put on the free felt 50 mm from the card's far side and shoved at it, straight and 35 degrees aslant
+MEASURED a thing laid back along its heading: how far it lies past the first place where its outline as it lies is 5.0 mm clear of both cards, mm, the most over the six shoves of each kind and speed (0.0: none lay past it): glass at 0.4 m/s 0.0; glass at 0.73 m/s 0.0; glass at 1.5 m/s 0.0; glass at 3 m/s 0.0; ashtray at 0.4 m/s 0.0; ashtray at 0.73 m/s 0.0; ashtray at 1.5 m/s 0.0; ashtray at 3 m/s 0.0; roll at 0.4 m/s 0.0; roll at 0.73 m/s 0.0; roll at 1.5 m/s 0.0; roll at 3 m/s 12.7; lighter at 0.4 m/s 0.0; lighter at 0.73 m/s 0.0; lighter at 1.5 m/s 0.0; lighter at 3 m/s 0.0; die at 0.4 m/s 0.0; die at 0.73 m/s 0.0; die at 1.5 m/s 0.0; die at 3 m/s 0.0; keys at 0.4 m/s 0.0; keys at 0.73 m/s 0.0; keys at 1.5 m/s 0.0; keys at 3 m/s 0.0; card at 0.4 m/s 0.0; card at 0.73 m/s 0.0; card at 1.5 m/s 0.0; card at 3 m/s 0.0. The worst: 12.7 mm (a roll 50 mm from the card's far side, 0 m along it, shoved 35 degrees aslant at 3 m/s)
+MEASURED 168 shoves at the ranking card from the free felt, each against the same shove with no card: in 87 a thing rode over the card; 51 thing(s) would have ended on a card's place: 26 went on along their heading to 5 mm clear of both cards, 21 back along it (on would not keep their side of the line, or a thing stands there), 4 turned from it (the nearest free way on their side, 2.999999 mm or more clear); every other thing lies within 0.000 mm of its place with no card (); the most under the card's top 0.000 mm, the most raised 1.00 mm
+
+ ✓ |unit| tests/table.rankingput.test.ts > a thing shoved at the ranking card rides over it and lies where it would with no card; the card shoved stops at what lies beside it (things.ts, B1396 3, B1342 3) > seven kinds of thing put on the free felt 50 mm from the card's far side and shoved at it, straight and 35 degrees aslant 4061ms
+stdout | tests/table.rankingput.test.ts > a thing shoved at the ranking card rides over it and lies where it would with no card; the card shoved stops at what lies beside it (things.ts, B1396 3, B1342 3) > a standing thing still on its way bars a way off the card where it comes to lie, not where it is: the keys knock a die on along their heading and go on after it (B1768, 4)
+MEASURED the house card at (0.010, 0.29); a keys 50 mm from the ranking card's far side, shoved 35 degrees aslant at 1.5 m/s: 1 thing(s) would have ended on a card's place, 1 went on along the heading, 0 back, 0 turned; the keys lie 94.5 mm from their place with no card; at rest in 37 ticks
+
+stdout | tests/table.rankingput.test.ts > a thing shoved at the ranking card rides over it and lies where it would with no card; the card shoved stops at what lies beside it (things.ts, B1396 3, B1342 3) > the ranking card itself shoved at what lies beside it: toward the dice, the ashtray, the house card and the free felt; the house card shoved at the ranking card
+MEASURED the ranking card shoved, and the house card shoved at it:
+toward the dice at 0.4 m/s: went 3.0 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 5 ticks
+toward the dice at 0.73 m/s: went 3.0 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 5 ticks
+toward the dice at 1.5 m/s: went 3.0 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 5 ticks
+toward the dice at 3 m/s: went 3.0 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 5 ticks
+toward the ashtray at 0.4 m/s: went 5.9 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 6 ticks
+toward the ashtray at 0.73 m/s: went 5.9 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 6 ticks
+toward the ashtray at 1.5 m/s: went 5.9 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 5 ticks
+toward the ashtray at 3 m/s: went 5.9 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 5 ticks
+toward the house card at 0.4 m/s: went 7.0 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 6 ticks
+toward the house card at 0.73 m/s: went 7.0 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 6 ticks
+toward the house card at 1.5 m/s: went 7.0 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 5 ticks
+toward the house card at 3 m/s: went 7.0 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 5 ticks
+toward the free felt at 0.4 m/s: went 14.7 mm, back 0.00 mm, at rest 6.03 mm from the nearest thing, 9 ticks
+toward the free felt at 0.73 m/s: went 51.3 mm, back 0.00 mm, at rest 6.34 mm from the nearest thing, 13 ticks
+toward the free felt at 1.5 m/s: went 223.1 mm, back 0.00 mm, at rest 137.05 mm from the nearest thing, 23 ticks
+toward the free felt at 3 m/s: went 428.0 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 15 ticks
+the house card toward the ranking card at 0.4 m/s: went 2.3 mm, back 0.00 mm, at rest 7.70 mm from the ranking card, 5 ticks
+the house card toward the ranking card at 0.73 m/s: went 2.3 mm, back 0.00 mm, at rest 7.70 mm from the ranking card, 5 ticks
+the house card toward the ranking card at 1.5 m/s: went 2.3 mm, back 0.00 mm, at rest 7.70 mm from the ranking card, 5 ticks
+the house card toward the ranking card at 3 m/s: went 2.3 mm, back 0.00 mm, at rest 7.70 mm from the ranking card, 5 ticks
+
+ ✓ |unit| tests/table.rankingput.test.ts > a thing shoved at the ranking card rides over it and lies where it would with no card; the card shoved stops at what lies beside it (things.ts, B1396 3, B1342 3) > a standing thing still on its way bars a way off the card where it comes to lie, not where it is: the keys knock a die on along their heading and go on after it (B1768, 4) 31ms
+ ✓ |unit| tests/table.rankingput.test.ts > a thing shoved at the ranking card rides over it and lies where it would with no card; the card shoved stops at what lies beside it (things.ts, B1396 3, B1342 3) > the ranking card itself shoved at what lies beside it: toward the dice, the ashtray, the house card and the free felt; the house card shoved at the ranking card 116ms
+stdout | tests/table.rankingput.test.ts > a round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4) > the ashtray, its outline 6.99 mm from the house card's at (0.010, 0.29), is 5 mm clear of the card and not 7.5 mm clear of it
+MEASURED the ashtray at (-0.150, 0.188) and the house card at (0.010, 0.290): outline to outline 6.99 mm
+
+stdout | tests/table.rankingput.test.ts > a round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4) > the house card laid at (0.008, 0.29) and woken lies within 1 mm of where it was laid when it has come to rest
+MEASURED the house card laid at (0.008, 0.29) and woken: at rest after 5 ticks, 0.000 mm from where it was laid
+
+stdout | tests/table.rankingput.test.ts > a round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4) > the house card laid at (0.01, 0.29) and woken lies within 1 mm of where it was laid when it has come to rest
+MEASURED the house card laid at (0.01, 0.29) and woken: at rest after 5 ticks, 0.000 mm from where it was laid
+
+stdout | tests/table.rankingput.test.ts > a round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4) > the house card laid at (0.012, 0.29) and woken lies within 1 mm of where it was laid when it has come to rest
+MEASURED the house card laid at (0.012, 0.29) and woken: at rest after 5 ticks, 0.000 mm from where it was laid
+
+stdout | tests/table.rankingput.test.ts > a round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4) > the ashtray set at every place of a 2 mm grid about the card: where it is read clear by a gap the outlines are that far apart or more, and where it is not they are less than the gap and 1.96 % of its radius apart; what it lacks is never more than it must move
+MEASURED the ashtray at 103113 places about the house card (gaps 3, 5 and 10 mm), 35558 read clear: the least the outlines were apart where it was read clear: 3.148 mm with 3 mm, 5.148 mm with 5 mm, 10.330 mm with 10 mm; read clear with the outlines nearer than the gap 0 times; read not clear with the outlines at most 1.224 mm over the gap, at (0.164, 0.396) with 3 mm (1.96 % of its radius is 1.352 mm)
+
+ ✓ |unit| tests/table.rankingput.test.ts > a round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4) > the ashtray, its outline 6.99 mm from the house card's at (0.010, 0.29), is 5 mm clear of the card and not 7.5 mm clear of it 2ms
+ ✓ |unit| tests/table.rankingput.test.ts > a round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4) > the house card laid at (0.008, 0.29) and woken lies within 1 mm of where it was laid when it has come to rest 5ms
+ ✓ |unit| tests/table.rankingput.test.ts > a round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4) > the house card laid at (0.01, 0.29) and woken lies within 1 mm of where it was laid when it has come to rest 4ms
+ ✓ |unit| tests/table.rankingput.test.ts > a round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4) > the house card laid at (0.012, 0.29) and woken lies within 1 mm of where it was laid when it has come to rest 4ms
+ ✓ |unit| tests/table.rankingput.test.ts > a round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4) > the ashtray set at every place of a 2 mm grid about the card: where it is read clear by a gap the outlines are that far apart or more, and where it is not they are less than the gap and 1.96 % of its radius apart; what it lacks is never more than it must move 1813ms
+stdout | tests/hands.buycard.test.ts > the buy card is not hidden by his resting hands (the lead's B1722, 3; B1865, 3; restated by B2289, 3) > at every tick of hand.whole on seeds 1987, 2, 5 and 9 on which a hand rests and the house card lies on the table, that hand hides from his eyes no point of the card's face that lies on a word, figure, tab, tile, badge or picture, at most 5 points in all and at most 1 on the border's line; no point is under it
+list read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/hands.buycard.test.ts > the buy card is not hidden by his resting hands (the lead's B1722, 3; B1865, 3; restated by B2289, 3) > at every tick of hand.whole on seeds 1987, 2, 5 and 9 on which a hand rests and the house card lies on the table, that hand hides from his eyes no point of the card's face that lies on a word, figure, tab, tile, badge or picture, at most 5 points in all and at most 1 on the border's line; no point is under it
+[buycard] the border as src/shop/draw3d.ts writes it, in parts of the card's width: inset 0.02, width 0.0055, corner 0.018; inset 0.032, width 0.0024, corner 0.012; 27 boxes of tabs and tiles over 3 categories
+[buycard] the shop's corner radius 6.0 mm (src/shop/draw3d.ts, HOUSE_CARD_CORNER_M): the cut to the face as drawn takes away 12 of 1014 points of the table's rectangle 190.0 by 125.0 mm; 1002 remain
+[buycard] seed 1987: the left hand rests on 8497 ticks while the card lies on the table (9300 of 9300); hides some of the card's face from his eyes on 0 of them, at the most 0 of 1002 points (0.0%); stands over it on 0, at the most 0 points; tick 31, the card at (0.0050, 0.2860), the wrist at (-0.1400, 0.8250, 0.5200), the eye at (0.000, 1.200, 0.900)
+[buycard] seed 1987: the right hand rests on 6209 ticks while the card lies on the table (9300 of 9300); hides some of the card's face from his eyes on 6209 of them, at the most 5 of 1002 points (0.5%), at the most 0 on a print and 1 on the border's line: (0.947, 0.00) on the ground, (0.974, 0.04) on the border's line, (1.000, 0.24) on the ground, (1.000, 0.20) on the ground, (1.000, 0.16) on the ground; stands over it on 0, at the most 0 points; ticks 31 to 8837; tick 31, the card at (0.0050, 0.2860), the wrist at (0.1400, 0.8250, 0.5200), the eye at (0.000, 1.200, 0.900)
+[buycard] seed 2: the left hand rests on 8060 ticks while the card lies on the table (9300 of 9300); hides some of the card's face from his eyes on 0 of them, at the most 0 of 1002 points (0.0%); stands over it on 0, at the most 0 points; tick 31, the card at (0.0050, 0.2860), the wrist at (-0.1400, 0.8250, 0.5200), the eye at (0.000, 1.200, 0.900)
+[buycard] seed 2: the right hand rests on 4684 ticks while the card lies on the table (9300 of 9300); hides some of the card's face from his eyes on 4684 of them, at the most 5 of 1002 points (0.5%), at the most 0 on a print and 1 on the border's line: (0.947, 0.00) on the ground, (0.974, 0.04) on the border's line, (1.000, 0.24) on the ground, (1.000, 0.20) on the ground, (1.000, 0.16) on the ground; stands over it on 0, at the most 0 points; ticks 31 to 8853; tick 31, the card at (0.0050, 0.2860), the wrist at (0.1400, 0.8250, 0.5200), the eye at (0.000, 1.200, 0.900)
+[buycard] seed 5: the left hand rests on 7391 ticks while the card lies on the table (9300 of 9300); hides some of the card's face from his eyes on 0 of them, at the most 0 of 1002 points (0.0%); stands over it on 0, at the most 0 points; tick 31, the card at (0.0050, 0.2860), the wrist at (-0.1400, 0.8250, 0.5200), the eye at (0.000, 1.200, 0.900)
+[buycard] seed 5: the right hand rests on 2824 ticks while the card lies on the table (9300 of 9300); hides some of the card's face from his eyes on 2824 of them, at the most 5 of 1002 points (0.5%), at the most 0 on a print and 1 on the border's line: (0.947, 0.00) on the ground, (0.974, 0.04) on the border's line, (1.000, 0.24) on the ground, (1.000, 0.20) on the ground, (1.000, 0.16) on the ground; stands over it on 0, at the most 0 points; ticks 31 to 2854; tick 31, the card at (0.0050, 0.2860), the wrist at (0.1400, 0.8250, 0.5200), the eye at (0.000, 1.200, 0.900)
+[buycard] seed 9: the left hand rests on 8030 ticks while the card lies on the table (9300 of 9300); hides some of the card's face from his eyes on 0 of them, at the most 0 of 1002 points (0.0%); stands over it on 0, at the most 0 points; tick 31, the card at (0.0050, 0.2860), the wrist at (-0.1400, 0.8250, 0.5200), the eye at (0.000, 1.200, 0.900)
+[buycard] seed 9: the right hand rests on 4137 ticks while the card lies on the table (9300 of 9300); hides some of the card's face from his eyes on 4137 of them, at the most 5 of 1002 points (0.5%), at the most 0 on a print and 1 on the border's line: (0.947, 0.00) on the ground, (0.974, 0.04) on the border's line, (1.000, 0.24) on the ground, (1.000, 0.20) on the ground, (1.000, 0.16) on the ground; stands over it on 0, at the most 0 points; ticks 31 to 9300; tick 31, the card at (0.0050, 0.2860), the wrist at (0.1400, 0.8250, 0.5200), the eye at (0.000, 1.200, 0.900)
+
+ ✓ |unit| tests/hands.buycard.test.ts > the buy card is not hidden by his resting hands (the lead's B1722, 3; B1865, 3; restated by B2289, 3) > at every tick of hand.whole on seeds 1987, 2, 5 and 9 on which a hand rests and the house card lies on the table, that hand hides from his eyes no point of the card's face that lies on a word, figure, tab, tile, badge or picture, at most 5 points in all and at most 1 on the border's line; no point is under it 71567ms
+ ✓ |unit| tests/men.reserve-payment.test.ts > two clear endpoint boxes can still cross through one another between draws 4ms
+ × |unit| tests/men.reserve-payment.test.ts > Donnie: both reserve piles, wrist and physical grip through release 33858ms
+   → Donnie at 62317: expected +0 to be 2 // Object.is equality
+ × |unit| tests/men.reserve-payment.test.ts > Donnie: both reserve piles, grip and landing on film 30595ms
+   → Donnie at 62317: expected +0 to be 2 // Object.is equality
+ × |unit| tests/men.reserve-payment.test.ts > Vince: both reserve piles, wrist and physical grip through release 39379ms
+   → every stack of 78636: expected +0 to be 1 // Object.is equality
+ × |unit| tests/men.reserve-payment.test.ts > Vince: separate right rail layers on the six-stack raise, rough 28683ms
+   → rough 61189: expected +0 to be 6 // Object.is equality
+ × |unit| tests/men.reserve-payment.test.ts > Vince: separate right rail layers on the six-stack raise, film 27953ms
+   → film 61189: expected +0 to be 6 // Object.is equality
+ ✓ |unit| tests/hands.mouse-cash-sweep.test.ts > hand two: a second stack after the first ten, press 27199ms
+ ✓ |unit| tests/hands.mouse-cash-sweep.test.ts > hand two: a second stack after the first ten, switch 25093ms
+ ✓ |unit| tests/hands.mouse-cash-sweep.test.ts > hand two: a second stack after the first ten, wait 24300ms
+ ✓ |unit| tests/hands.mouse-cash-sweep.test.ts > hand two: a second stack after the first ten, still 24317ms
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the mouse must drag cash to bet it > a stationary roll stays on the player's side through a lean, then can pay one ante 5812ms
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the mouse must drag cash to bet it > a stationary stack stays on the player's side through a lean, then can pay one ante 4180ms
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > Shift+click picks up just the stack, not a gift or a bet 1491ms
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > Shift+click picks up just the roll, not a gift or a bet 1247ms
+stdout | tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > stack to Sal: one real flight, hit, reaction and exact transfer, no ante
+stack Sal {
+  step: 0.05416662730085759,
+  reach: 0.5599990550412026,
+  releaseReach: 0.4475847940600975,
+  speed: 3.1239643724851427,
+  released: 1,
+  totalWrong: false
+} [ 'Sal' ] [ 'hands.cash.sal' ] [ 'C10.01' ] [ 20, 19, 19, 19, 3 ] [ 19, 20, 19, 19, 3 ] [ 19, 20, 19, 19, 3 ]
+
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > stack to Sal: one real flight, hit, reaction and exact transfer, no ante 1797ms
+stdout | tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > stack to Vince: one real flight, hit, reaction and exact transfer, no ante
+stack Vince {
+  step: 0.0414138672292265,
+  reach: 0.5599990559021416,
+  releaseReach: 0.43264894763719225,
+  speed: 2.390004590808302,
+  released: 1,
+  totalWrong: false
+} [ 'Vince' ] [ 'hands.cash.vince' ] [ 'C10.05', 'C10.06', 'C10.06a' ] [ 20, 19, 19, 19, 3 ] [ 19, 19, 20, 19, 3 ] [ 19, 19, 20, 19, 3 ]
+
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > stack to Vince: one real flight, hit, reaction and exact transfer, no ante 2111ms
+stdout | tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > stack to Donnie: one real flight, hit, reaction and exact transfer, no ante
+stack Donnie {
+  step: 0.04768621581348222,
+  reach: 0.5599990594509512,
+  releaseReach: 0.4483314153275565,
+  speed: 2.7647952747312634,
+  released: 1,
+  totalWrong: false
+} [ 'Donnie' ] [ 'hands.cash.donnie' ] [] [ 20, 19, 19, 19, 3 ] [ 19, 19, 19, 20, 3 ] [ 19, 19, 19, 20, 3 ]
+
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > stack to Donnie: one real flight, hit, reaction and exact transfer, no ante 1791ms
+stdout | tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > roll to Sal: one real flight, hit, reaction and exact transfer, no ante
+roll Sal {
+  step: 0.054166672906225365,
+  reach: 0.5599990544450766,
+  releaseReach: 0.44343534102723464,
+  speed: 3.143845832739368,
+  released: 1,
+  totalWrong: false
+} [ 'Sal' ] [ 'hands.cash.sal' ] [ 'C10.01' ] [ 20, 19, 19, 19, 3 ] [ 15, 24, 19, 19, 3 ] [ 15, 24, 19, 19, 3 ]
+
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > roll to Sal: one real flight, hit, reaction and exact transfer, no ante 1630ms
+stdout | tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > roll to Vince: one real flight, hit, reaction and exact transfer, no ante
+roll Vince {
+  step: 0.04331700619525783,
+  reach: 0.5599990481485214,
+  releaseReach: 0.4367842592420312,
+  speed: 2.5299520692760336,
+  released: 1,
+  totalWrong: false
+} [ 'Vince' ] [ 'hands.cash.vince' ] [ 'C10.05', 'C10.06', 'C10.06a' ] [ 20, 19, 19, 19, 3 ] [ 15, 19, 24, 19, 3 ] [ 15, 19, 24, 19, 3 ]
+
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > roll to Vince: one real flight, hit, reaction and exact transfer, no ante 1920ms
+stdout | tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > roll to Donnie: one real flight, hit, reaction and exact transfer, no ante
+roll Donnie {
+  step: 0.05000603061171725,
+  reach: 0.559999062350331,
+  releaseReach: 0.45252753537857776,
+  speed: 2.9320157062893535,
+  released: 1,
+  totalWrong: false
+} [ 'Donnie' ] [ 'hands.cash.donnie' ] [] [ 20, 19, 19, 19, 3 ] [ 15, 19, 19, 24, 3 ] [ 15, 19, 19, 24, 3 ]
+
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > roll to Donnie: one real flight, hit, reaction and exact transfer, no ante 1624ms
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > off target, plain T, page focus, and lost pointer never spend a roll 1973ms
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > the hand left holding a roll through Tab cannot give it away until a new press 1761ms
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > a fresh press after aiming, focus, Tab and release gives exactly one ante 2077ms
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > a fresh press after aiming, focus, Tab and release gives exactly one gift 2891ms
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > a stack aimed at Vince, then latched and picked up again, can still make the first betting move 4109ms
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > an ordinary stack dragged across the line is still one ante, not a gift 1486ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/men.reserve-payment.test.ts > Donnie: both reserve piles, wrist and physical grip through release
+ FAIL  |unit| tests/men.reserve-payment.test.ts > Donnie: both reserve piles, grip and landing on film
+AssertionError: Donnie at 62317: expected +0 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ checkPayments tests/men.reserve-payment.test.ts:137:34
+    135|         if (t <= since || landed.size === count) continue;
+    136|         const group = w.things.list.filter(o => o.kind === "stack" && …
+    137|         expect(group.length, at).toBe(count);
+       |                                  ^
+    138|         const held = t >= touch && t <= release;
+    139|         const pads = held ? skin() : [];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |unit| tests/men.reserve-payment.test.ts > Vince: both reserve piles, wrist and physical grip through release
+AssertionError: every stack of 78636: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ checkPayments tests/men.reserve-payment.test.ts:221:54
+    219|         }
+    220|       }
+    221|       expect(landed.size, "every stack of " + since).toBe(count);
+       |                                                      ^
+    222|     }
+    223|     // B9016: the slide after transfer belongs to the table. Report it
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |unit| tests/men.reserve-payment.test.ts > Vince: separate right rail layers on the six-stack raise, rough
+AssertionError: rough 61189: expected +0 to be 6 // Object.is equality
+
+- Expected
++ Received
+
+- 6
++ 0
+
+ ❯ tests/men.reserve-payment.test.ts:277:30
+    275|       if (t < 61189 || landed.size === 6) continue;
+    276|       const all = w.things.list.filter(o => o.kind === "stack" && o.da…
+    277|       expect(all.length, at).toBe(6);
+       |                              ^
+    278|       const pads = t >= 61204 && t <= 61256 ? skin() : [];
+    279|       const boxes: Box[] = [];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |unit| tests/men.reserve-payment.test.ts > Vince: separate right rail layers on the six-stack raise, film
+AssertionError: film 61189: expected +0 to be 6 // Object.is equality
+
+- Expected
++ Received
+
+- 6
++ 0
+
+ ❯ tests/men.reserve-payment.test.ts:277:30
+    275|       if (t < 61189 || landed.size === 6) continue;
+    276|       const all = w.things.list.filter(o => o.kind === "stack" && o.da…
+    277|       expect(all.length, at).toBe(6);
+       |                              ^
+    278|       const pads = t >= 61204 && t <= 61256 ? skin() : [];
+    279|       const boxes: Box[] = [];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  5 failed | 43 passed (48)
+   Start at  15:00:36
+   Duration  392.28s (transform 4.67s, setup 0ms, import 8.11s, tests 383.26s, environment 0ms)
+
