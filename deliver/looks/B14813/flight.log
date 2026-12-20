@@ -1,0 +1,145 @@
+
+ RUN  v4.1.12 /home/user/workspace/ledger75/game
+
+stdout | tests/pot-flight/payment.test.ts > Vince reserve raise, rough
+{
+  tier: 'rough',
+  who: 'Vince',
+  since: 61012,
+  touches: Set(2) { 61028, 61036 },
+  release: 61080,
+  land: Map(6) {
+    'stack.Donnie.11' => 61093,
+    'stack.You.8' => 61098,
+    'stack.You.11' => 61097,
+    'stack.Vince.12' => 61098,
+    'stack.Vince.13' => 61100,
+    'stack.Sal.12' => 61096
+  },
+  longest: 0.05922837157984339,
+  held: [],
+  props: [],
+  count: 0,
+  hits: [],
+  outside: [],
+  intervals: 0,
+  sweep: []
+}
+
+ ✓ |unit| tests/pot-flight/payment.test.ts > Vince reserve raise, rough 43110ms
+stdout | tests/pot-flight/payment.test.ts > Donnie reserve ante, rough
+{
+  tier: 'rough',
+  who: 'Donnie',
+  since: 81636,
+  touches: Set(1) { 81664 },
+  release: 81692,
+  land: Map(1) { 'stack.Vince.14' => 81711 },
+  longest: 0.05826272216144976,
+  held: [],
+  props: [],
+  count: 0,
+  hits: [],
+  outside: [],
+  intervals: 0,
+  sweep: []
+}
+
+ ✓ |unit| tests/pot-flight/payment.test.ts > Donnie reserve ante, rough 61000ms
+stdout | tests/pot-flight/payment.test.ts > Vince reserve raise, film
+{
+  tier: 'film',
+  who: 'Vince',
+  since: 61012,
+  touches: Set(2) { 61028, 61036 },
+  release: 61080,
+  land: Map(6) {
+    'stack.Donnie.11' => 61093,
+    'stack.You.8' => 61098,
+    'stack.You.11' => 61097,
+    'stack.Vince.12' => 61098,
+    'stack.Vince.13' => 61100,
+    'stack.Sal.12' => 61096
+  },
+  longest: 0.05922837157984339,
+  held: [],
+  props: [],
+  count: 0,
+  hits: [],
+  outside: [],
+  intervals: 0,
+  sweep: []
+}
+
+ ✓ |unit| tests/pot-flight/payment.test.ts > Vince reserve raise, film 34234ms
+stdout | tests/pot-flight/payment.test.ts > Donnie reserve ante, film
+{
+  tier: 'film',
+  who: 'Donnie',
+  since: 81636,
+  touches: Set(1) { 81664 },
+  release: 81692,
+  land: Map(1) { 'stack.Vince.14' => 81711 },
+  longest: 0.05825474454918953,
+  held: [],
+  props: [],
+  count: 0,
+  hits: [],
+  outside: [],
+  intervals: 0,
+  sweep: []
+}
+
+ ✓ |unit| tests/pot-flight/payment.test.ts > Donnie reserve ante, film 57270ms
+stdout | tests/pot-flight/single-grip.test.ts > Vince: single-grip reserve calls after release, rough
+{
+  tier: 'rough',
+  ids: [ 'stack.Donnie.39', 'stack.Sal.1' ],
+  release: 104620,
+  ends: Map(2) { 'stack.Sal.1' => 104632, 'stack.Donnie.39' => 104633 },
+  incoming: Map(2) {
+    'stack.Sal.1' => 0.05900000003040736,
+    'stack.Donnie.39' => 0.05900000003040736
+  }
+}
+{
+  tier: 'rough',
+  ids: [ 'stack.Sal.5', 'stack.Sal.13' ],
+  release: 110760,
+  ends: Map(2) { 'stack.Sal.5' => 110774, 'stack.Sal.13' => 110770 },
+  incoming: Map(2) {
+    'stack.Sal.5' => 0.056037362872251126,
+    'stack.Sal.13' => 0.056037362872251126
+  }
+}
+
+ ✓ |unit| tests/pot-flight/single-grip.test.ts > Vince: single-grip reserve calls after release, rough 72854ms
+stdout | tests/pot-flight/single-grip.test.ts > Vince: single-grip reserve calls after release, film
+{
+  tier: 'film',
+  ids: [ 'stack.Donnie.39', 'stack.Sal.1' ],
+  release: 104620,
+  ends: Map(2) { 'stack.Sal.1' => 104632, 'stack.Donnie.39' => 104633 },
+  incoming: Map(2) {
+    'stack.Sal.1' => 0.0590000000291897,
+    'stack.Donnie.39' => 0.0590000000291897
+  }
+}
+{
+  tier: 'film',
+  ids: [ 'stack.Sal.5', 'stack.Sal.13' ],
+  release: 110760,
+  ends: Map(2) { 'stack.Sal.5' => 110774, 'stack.Sal.13' => 110770 },
+  incoming: Map(2) {
+    'stack.Sal.5' => 0.05557992156410002,
+    'stack.Sal.13' => 0.05557992156410002
+  }
+}
+
+ ✓ |unit| tests/pot-flight/single-grip.test.ts > Vince: single-grip reserve calls after release, film 61171ms
+
+ Test Files  2 passed (2)
+      Tests  6 passed (6)
+   Start at  14:52:40
+   Duration  342.34s (transform 9.65s, setup 0ms, import 12.11s, tests 329.65s, environment 0ms)
+

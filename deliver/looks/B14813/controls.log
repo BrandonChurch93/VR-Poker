@@ -1,0 +1,202 @@
+
+ RUN  v4.1.12 /home/user/workspace/ledger75/game
+
+ ✓ |unit| tests/table.landing.test.ts > where a thing sent across the table lands > a lighter lands on the felt, inside the reach line, clear of everything 191ms
+ ✓ |unit| tests/table.landing.test.ts > where a thing sent across the table lands > a glass lands on the felt, inside the reach line, clear of everything 73ms
+ ✓ |unit| tests/table.landing.test.ts > where a thing sent across the table lands > a whiskey_bottle lands on the felt, inside the reach line, clear of everything 28ms
+ ✓ |unit| tests/table.landing.test.ts > where a thing sent across the table lands > a beer_bottle lands on the felt, inside the reach line, clear of everything 44ms
+ ✓ |unit| tests/table.landing.test.ts > where a thing sent across the table lands > a die lands on the felt, inside the reach line, clear of everything 28ms
+ ✓ |unit| tests/table.landing.test.ts > where a thing sent across the table lands > a peanut_bowl lands on the felt, inside the reach line, clear of everything 32ms
+ ✓ |unit| tests/table.landing.test.ts > where a thing sent across the table lands > a dart lands on the felt, inside the reach line, clear of everything 19ms
+ ✓ |unit| tests/table.landing.test.ts > where a thing sent across the table lands > a thing with no place as clear as wanted takes a tighter one before it goes by the floor 41ms
+ ✓ |unit| tests/table.landing.test.ts > where a thing sent across the table lands > the finer grid is used where it lowers the arc, and never raises it 15ms
+ ✓ |unit| tests/table.landing.test.ts > where a thing sent across the table lands > a stick 0.32 m long has a place on the felt and one 0.33 m long has none 49ms
+ ✓ |unit| tests/table.landing.test.ts > where a thing sent across the table lands > the same table gives the same place twice 160ms
+ ✓ |unit| tests/table.landing.test.ts > where a thing sent across the table lands > a box is tried in its turns: a long thin box finds a place a circle around it does not 28ms
+ ✓ |unit| tests/table.landing.test.ts > where a thing sent across the table lands > the second thing of one order is given a place clear of the first 59ms
+ ✓ |unit| tests/table.landing.test.ts > where a thing sent across the table lands > a thing too wide for any clear place on the felt goes by the floor, between the chair and the side table 5ms
+ ✓ |unit| tests/table.landing.test.ts > where a thing sent across the table lands > a felt with no clear place left sends even a glass by the floor 11ms
+stdout | tests/table.landing.test.ts > a thing's outline is the hull of its eight corners turned by qTurn, to the last bit > for every kind in 40 turns
+MEASURED 37 kinds in 40 turns each: 1074 outlines read corner by corner against qTurn's, 406 round ones by their count of corners.
+
+ ✓ |unit| tests/table.landing.test.ts > where a thing sent across the table lands > the hand boxes hold the hands' own rest pose 1ms
+ ✓ |unit| tests/table.landing.test.ts > a thing's outline is the hull of its eight corners turned by qTurn, to the last bit > for every kind in 40 turns 117ms
+stdout | tests/table.landing.test.ts > a thing's outline written into kept lists is footprintOf's, to the last bit > for every kind in 40 turns: the same numbers in the same order, in the one kept list
+MEASURED 37 kinds in 40 turns each: 1480 outlines written into one set of kept lists and read number by number against footprintOf's, 0 off by any bit; 406 of them round.
+
+stdout | tests/table.landing.test.ts > gapBetween gives the gap its written-out steps give, to the last bit > for 60,000 drawn pairs of outlines
+MEASURED 60000 drawn pairs of outlines, each asked both ways about: 120000 gaps read against the steps written out, 0 off by any bit; 22177 of the first askings 0 (touching, crossing, one in the other), 28446 apart, 9377 without end, 0 not a number; 1146 pairs with a number without end, a NaN or a zero put in.
+
+ ✓ |unit| tests/table.landing.test.ts > a thing's outline written into kept lists is footprintOf's, to the last bit > for every kind in 40 turns: the same numbers in the same order, in the one kept list 50ms
+ ✓ |unit| tests/table.landing.test.ts > a thing's outline written into kept lists is footprintOf's, to the last bit > the next asking writes over the outline given before; footprintOf asked after it gives a list of its own and writes nothing into the kept lists 9ms
+ ✓ |unit| tests/table.landing.test.ts > a thing's outline written into kept lists is footprintOf's, to the last bit > an asking that fails takes the kept lists with it: footprintOf asked next writes nothing into them 1ms
+ ✓ |unit| tests/table.landing.test.ts > gapBetween gives the gap its written-out steps give, to the last bit > for 60,000 drawn pairs of outlines 624ms
+stdout | tests/table.landing.test.ts > gapBetween gives the gap its written-out steps give, to the last bit > for every pair of kinds standing and lying at drawn places: the things' own outlines
+MEASURED 37 kinds by 37 kinds, 6 places each: 8214 gaps between things' outlines read against the steps written out, 0 off by any bit; 4197 of them 0.
+
+ ✓ |unit| tests/table.landing.test.ts > gapBetween gives the gap its written-out steps give, to the last bit > for every pair of kinds standing and lying at drawn places: the things' own outlines 191ms
+stdout | tests/table.landing.test.ts > hullOf gives the outline its written-out steps give: the same points in the same order > for 20,000 drawn sets of 0 to 128 points
+MEASURED hullOf against its written-out steps: 20,000 sets of 0 to 128 points, 102,114 corners (the most in one outline 18), 0 sets not the same points in the same order; the list handed in is left as it was and is not the list given back
+
+ ✓ |unit| tests/table.landing.test.ts > hullOf gives the outline its written-out steps give: the same points in the same order > for 20,000 drawn sets of 0 to 128 points 231ms
+ ✓ |unit| tests/table.landing.test.ts > hullOf gives the outline its written-out steps give: the same points in the same order > an outline given once is not changed by the next asking 0ms
+ ✓ |unit| tests/table.paidsametick.test.ts > the pot is the winner's on the tick the game pays it, by the made-up player's hands: night.later > seed 9: two hands, the table's money is the game's after every step, and no piece of the pot moves on the tick of its push 41675ms
+ ✓ |unit| tests/table.paidsametick.test.ts > the pot is the winner's on the tick the game pays it, by the made-up player's hands: night.later > seed 12: two hands, the table's money is the game's after every step, and no piece of the pot moves on the tick of its push 23490ms
+ ✓ |unit| tests/table.paidsametick.test.ts > the keys are the middle's on the tick the game takes the stake, and the keys hand's pot is paid on its tick: keys.offer seed 3 > staked by a move handed to the game: no tick where the table's money or keys are not the game's 85156ms
+stdout | tests/table.paid-call.test.ts > one immediate Call before pickup makes exactly one payment and delivers the lighter
+Call after purchase {
+  spent: 8716,
+  touch: 8840,
+  sent: 8725,
+  pay: 8726,
+  pushed: 1,
+  delivered: 1,
+  firstFault: undefined
+}
+
+ ✓ |unit| tests/table.paid-call.test.ts > one immediate Call before pickup makes exactly one payment and delivers the lighter 9562ms
+stdout | tests/table.paid-call.test.ts > one Call while Sal carries a paid price makes exactly one payment and delivers the lighter
+Call after purchase {
+  spent: 8716,
+  touch: 8840,
+  sent: 8841,
+  pay: 8842,
+  pushed: 1,
+  delivered: 1,
+  firstFault: undefined
+}
+
+ ✓ |unit| tests/table.paid-call.test.ts > one Call while Sal carries a paid price makes exactly one payment and delivers the lighter 6202ms
+ ✓ |unit| tests/floor-cash-visible/visible.test.ts > rough: the same ten is drawn once at every physical pose from floor through launch and rest 5652ms
+ ✓ |unit| tests/floor-cash-visible/visible.test.ts > rough: a seek to release needs no prior draw; unstamped top-ups stay hidden 592ms
+ ✓ |unit| tests/floor-cash-visible/visible.test.ts > film: the same ten is drawn once at every physical pose from floor through launch and rest 5735ms
+ ✓ |unit| tests/floor-cash-visible/visible.test.ts > film: a seek to release needs no prior draw; unstamped top-ups stay hidden 2753ms
+ ✓ |unit| tests/floor-cash-visible/visible.test.ts > no release marker survives payment, direct placement or a skipped launch step 2ms
+ ✓ |unit| tests/table.startmoney.test.ts > the money on the felt at the start is the night's own (B9736) > the shipped numbers: every seat's felt is the game's count at the start and on every tick to the first draw 3624ms
+ ✓ |unit| tests/table.startmoney.test.ts > the money on the felt at the start is the night's own (B9736) > no roll, 20 loose stacks: every seat's felt is the game's count at the start and on every tick to the first draw 2430ms
+ ✓ |unit| tests/table.startmoney.test.ts > the money on the felt at the start is the night's own (B9736) > one roll and no loose stack: every seat's felt is the game's count at the start and on every tick to the first draw 2149ms
+ ✓ |unit| tests/table.startmoney.test.ts > the money on the felt at the start is the night's own (B9736) > one roll and 30 loose stacks: every seat's felt is the game's count at the start and on every tick to the first draw 1916ms
+ ✓ |unit| tests/table.startmoney.test.ts > the money on the felt at the start is the night's own (B9736) > a caller that names no numbers has the shipped 15 stacks and 1 roll for every seat 32ms
+ ✓ |unit| tests/table.paidnow.test.ts > pays on acceptance; the first new grip takes from the pot and cannot bet the same stack twice 7648ms
+stdout | tests/table.moneydrop.test.ts > money let go that lands on the felt sounds (B3282, B3724 (3)) > once a landing: the player's roll, a banded stack and a loose bill let go at rest 100, 200 and 400 mm over the felt and tossed at 3 m/s; every landing said on the felt has one money.drop on its tick at its place, and there is no other
+MEASURED money let go that lands on the felt (12 landings in 12 let-goes, the most on one tick 1):
+  roll let go at rest 100 mm over the felt: landings said on the felt 1 (tick 38, 1.23 m/s); money.drop rows 1 (tick 38, gain 0.951)
+  roll let go at rest 200 mm over the felt: landings said on the felt 1 (tick 42, 1.88 m/s); money.drop rows 1 (tick 42, gain 0.951)
+  roll let go at rest 400 mm over the felt: landings said on the felt 1 (tick 47, 2.70 m/s); money.drop rows 1 (tick 47, gain 0.951)
+  roll tossed at 3 m/s from 0.25 m over the felt toward the middle: landings said on the felt 1 (tick 41, 2.17 m/s); money.drop rows 1 (tick 41, gain 0.951)
+  stack let go at rest 100 mm over the felt: landings said on the felt 1 (tick 39, 1.30 m/s); money.drop rows 1 (tick 39, gain 0.951)
+  stack let go at rest 200 mm over the felt: landings said on the felt 1 (tick 43, 1.78 m/s); money.drop rows 1 (tick 43, gain 0.951)
+  stack let go at rest 400 mm over the felt: landings said on the felt 1 (tick 49, 2.37 m/s); money.drop rows 1 (tick 49, gain 0.951)
+  stack tossed at 3 m/s from 0.25 m over the felt toward the middle: landings said on the felt 1 (tick 42, 1.99 m/s); money.drop rows 1 (tick 42, gain 0.951)
+  bill let go at rest 100 mm over the felt: landings said on the felt 1 (tick 41, 0.89 m/s); money.drop rows 1 (tick 41, gain 0.762)
+  bill let go at rest 200 mm over the felt: landings said on the felt 1 (tick 47, 1.03 m/s); money.drop rows 1 (tick 47, gain 0.951)
+  bill let go at rest 400 mm over the felt: landings said on the felt 1 (tick 58, 1.12 m/s); money.drop rows 1 (tick 58, gain 0.951)
+  bill tossed at 3 m/s from 0.25 m over the felt toward the middle: landings said on the felt 1 (tick 47, 1.08 m/s); money.drop rows 1 (tick 47, gain 0.951)
+
+ ✓ |unit| tests/table.moneydrop.test.ts > money let go that lands on the felt sounds (B3282, B3724 (3)) > once a landing: the player's roll, a banded stack and a loose bill let go at rest 100, 200 and 400 mm over the felt and tossed at 3 m/s; every landing said on the felt has one money.drop on its tick at its place, and there is no other 1816ms
+stdout | tests/table.moneydrop.test.ts > money let go that lands on the felt sounds (B3282, B3724 (3)) > the force is from the landing's speed: each money.drop's level is the level of that speed's force (1.0 m/s is full force) within the seeded spread, and a stack let go 30 mm over the felt sounds under one let go from 400 mm
+MEASURED the level of money.drop by the landing's speed:
+  stack let go at rest 30 mm over the felt: landed at 0.69 m/s, force 0.69, level -6.06 dB (the force's -5.63 dB, trim 0.00 dB, spread 1.5 dB)
+  stack let go at rest 400 mm over the felt: landed at 2.37 m/s, force 1.00, level -0.44 dB (the force's 0.00 dB, trim 0.00 dB, spread 1.5 dB)
+  bill let go at rest 30 mm over the felt: landed at 0.61 m/s, force 0.61, level -7.50 dB (the force's -7.07 dB, trim 0.00 dB, spread 1.5 dB)
+  roll let go at rest 100 mm over the felt: landed at 1.23 m/s, force 1.00, level -0.44 dB (the force's 0.00 dB, trim 0.00 dB, spread 1.5 dB)
+
+ ✓ |unit| tests/table.moneydrop.test.ts > money let go that lands on the felt sounds (B3282, B3724 (3)) > the force is from the landing's speed: each money.drop's level is the level of that speed's force (1.0 m/s is full force) within the seeded spread, and a stack let go 30 mm over the felt sounds under one let go from 400 mm 135ms
+stdout | tests/table.moneydrop.test.ts > money let go that lands on the felt sounds (B3282, B3724 (3)) > nothing else sounds it: the keys let go 200 mm over the felt land and make no money.drop, and a table nobody touches makes none in 300 ticks
+MEASURED: the keys let go 200 mm over the felt: landings said on the felt 1, money.drop rows 0
+
+ ✓ |unit| tests/table.moneydrop.test.ts > money let go that lands on the felt sounds (B3282, B3724 (3)) > nothing else sounds it: the keys let go 200 mm over the felt land and make no money.drop, and a table nobody touches makes none in 300 ticks 63ms
+ ✓ |unit| tests/table.allin-refunds.test.ts > a short all-in call and the other seats' excess > credits both seats in order, but next tick's stack identities, positions and paths are unchanged 809ms
+ ✓ |unit| tests/table.allin-refunds.test.ts > a short all-in call and the other seats' excess > does not advance a return without the matching accepted call, or across a state change 504ms
+stdout | tests/table.heldpush.test.ts > a push of the player's and the stack in his hand (B9045) > A. CONTROL, two of his lie beside the one he holds, a push of 1: a lying one goes; the held one stays his, in his hand
+HELDPUSH A: a push of 1; took stack.You.12; THE HELD STACK stack.You.14 TAKEN false; counts you 3 to 2, pot 0 to 1, at the end you 2 pot 1, ticks off 0; of 150 ticks after: not in his hand 0, not his 0, over 1 mm from his grip 0 (the most 0.0 mm); pot stacks lying at the end 1; the held stack at the end: held by left, where hand, owner You, spot pile
+
+ ✓ |unit| tests/table.heldpush.test.ts > a push of the player's and the stack in his hand (B9045) > A. CONTROL, two of his lie beside the one he holds, a push of 1: a lying one goes; the held one stays his, in his hand 664ms
+stdout | tests/table.heldpush.test.ts > a push of the player's and the stack in his hand (B9045) > B0. 0 of his lie, the change of a roll of his is on its way out of the dealer's hand, a push of 1: one of the change goes; the held one stays his, in his hand
+HELDPUSH B0: a push of 1; took stack.You.19; THE HELD STACK stack.You.14 TAKEN false; counts you 6 to 5, pot 0 to 1, at the end you 5 pot 1, ticks off 0; of 150 ticks after: not in his hand 0, not his 0, over 1 mm from his grip 0 (the most 0.0 mm); pot stacks lying at the end 1; the held stack at the end: held by left, where hand, owner You, spot pile
+
+stdout | tests/table.heldpush.test.ts > a push of the player's and the stack in his hand (B9045) > B1. 1 of his lie, the change of a roll of his is on its way out of the dealer's hand, a push of 2: the lying one and one of the change goes; the held one stays his, in his hand
+HELDPUSH B1: a push of 2; took stack.You.12, stack.You.19; THE HELD STACK stack.You.14 TAKEN false; counts you 7 to 5, pot 0 to 2, at the end you 5 pot 2, ticks off 0; of 150 ticks after: not in his hand 0, not his 0, over 1 mm from his grip 0 (the most 0.0 mm); pot stacks lying at the end 2; the held stack at the end: held by left, where hand, owner You, spot pile
+
+ ✓ |unit| tests/table.heldpush.test.ts > a push of the player's and the stack in his hand (B9045) > B0. 0 of his lie, the change of a roll of his is on its way out of the dealer's hand, a push of 1: one of the change goes; the held one stays his, in his hand 86ms
+ ✓ |unit| tests/table.heldpush.test.ts > a push of the player's and the stack in his hand (B9045) > B1. 1 of his lie, the change of a roll of his is on its way out of the dealer's hand, a push of 2: the lying one and one of the change goes; the held one stays his, in his hand 86ms
+stdout | tests/table.heldpush.test.ts > a push of the player's and the stack in his hand (B9045) > D. With no other way to pay, an all-in takes his last held stack exactly once
+HELDPUSH D: a push of 1; took stack.You.14; THE HELD STACK stack.You.14 TAKEN true; counts you 1 to 0, pot 0 to 1, at the end you 0 pot 1, ticks off 0; of 150 ticks after: not in his hand 150, not his 150, over 1 mm from his grip 149 (the most 548.2 mm); pot stacks lying at the end 1; the held stack at the end: held by null, where table, owner null, spot pot
+
+ ✓ |unit| tests/table.heldpush.test.ts > a push of the player's and the stack in his hand (B9045) > D. With no other way to pay, an all-in takes his last held stack exactly once 34ms
+stdout | tests/paid-stamps/payment-idle.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/paid-stamps/payment-idle.test.ts > Sal: the unread 'ante' as he finishes taking the price of 'ball'
+{
+  item: 'ball',
+  debits: [ 784 ],
+  take: 788,
+  end: 1088,
+  ordered: 1088,
+  previous: {
+    action: 'take the money',
+    variant: 0,
+    since: 788,
+    line: 'A1.06',
+    lineSince: 585,
+    span: 300
+  }
+}
+{"seed":7,"script":[{"tick":150,"presses":["shop.card.pick"]},{"tick":480,"presses":["shop.buy:ball"]}],"item":"ball","debits":[784],"take":788,"idleAndUnreadOrder":1088,"kind":"ante","stacksWithHandSteps":[["stack.Sal.14@1089",1092]],"checked":3}
+
+ ✓ |unit| tests/paid-stamps/payment-idle.test.ts > Sal: the unread 'ante' as he finishes taking the price of 'ball' 2067ms
+stdout | tests/paid-stamps/payment-idle.test.ts > Sal: the unread 'call' as he finishes taking the price of 'darts'
+{
+  item: 'darts',
+  debits: [ 2270 ],
+  take: 2272,
+  end: 2572,
+  ordered: 2572,
+  previous: {
+    action: 'take the money',
+    variant: 0,
+    since: 2272,
+    line: 'B1.06',
+    lineSince: 2096,
+    span: 300
+  }
+}
+{"seed":1987,"script":[{"tick":30,"presses":["shop.buy:ball"]},{"tick":2150,"presses":["shop.buy:darts"]}],"item":"darts","debits":[2270],"take":2272,"idleAndUnreadOrder":2572,"kind":"call","stacksWithHandSteps":[["stack.Sal.12@2573",2576]],"checked":6}
+
+ ✓ |unit| tests/paid-stamps/payment-idle.test.ts > Sal: the unread 'call' as he finishes taking the price of 'darts' 2986ms
+stdout | tests/paid-stamps/payment-idle.test.ts > Sal: the unread 'raise' as he finishes taking the price of 'dice'
+{
+  item: 'dice',
+  debits: [ 2577 ],
+  take: 2580,
+  end: 2880,
+  ordered: 2880,
+  previous: {
+    action: 'take the money',
+    variant: 0,
+    since: 2580,
+    line: 'B1.07',
+    lineSince: 2503,
+    span: 300
+  }
+}
+{"seed":16,"script":[{"tick":622,"presses":["shop.buy:ball"]},{"tick":1530,"presses":["shop.buy:darts"]},{"tick":2438,"presses":["shop.buy:dice"]}],"item":"dice","debits":[2577],"take":2580,"idleAndUnreadOrder":2880,"kind":"raise","stacksWithHandSteps":[["stack.Sal.12@2881",2884],["stack.Sal.13@2881",2884]],"checked":7}
+
+ ✓ |unit| tests/paid-stamps/payment-idle.test.ts > Sal: the unread 'raise' as he finishes taking the price of 'dice' 2548ms
+ ✓ |unit| tests/table.owed-reserve.test.ts > reserves the entire covered column, accepts a fresh grip on the lighter and pays once at the next touch 12ms
+ ✓ |unit| tests/table.owed-reserve.test.ts > a covered pile cannot free the only exposed stack; a true surplus can be lifted 12ms
+ ✓ |unit| tests/table.owed-reserve.test.ts > the covered stack is needed only if it improves what the particular creditors can collect 1ms
+ ✓ |unit| tests/table.owed-reserve.test.ts > an immovable cover, a prior hold, a travel path and the pot are not a payable column 1ms
+ ✓ |unit| tests/table.pot-glass.test.ts > money passing an upright glass > payout clears [0.22,0.7825,0.13] without changing the landing, timing or turn 47ms
+ ✓ |unit| tests/table.pot-glass.test.ts > money passing an upright glass > payout clears [0.215,0.7825,0.125] without changing the landing, timing or turn 10ms
+ ✓ |unit| tests/table.pot-glass.test.ts > money passing an upright glass > payout clears [0.22,0.7825,0.025] without changing the landing, timing or turn 10ms
+ ✓ |unit| tests/table.pot-glass.test.ts > money passing an upright glass > bet clears [0.22,0.7825,0.068] without changing the landing, timing or turn 17ms
+ ✓ |unit| tests/table.pot-glass.test.ts > money passing an upright glass > ante clears [-0.035,0.7825,0.22] without changing the landing, timing or turn 15ms
+ ✓ |unit| tests/table.pot-glass.test.ts > money passing an upright glass > leaves an open throw alone and forgets the previous bend on reuse 9ms
+
+ Test Files  12 passed (12)
+      Tests  62 passed (62)
+   Start at  14:53:07
+   Duration  230.86s (transform 5.69s, setup 0ms, import 14.40s, tests 213.94s, environment 1ms)
+

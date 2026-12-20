@@ -32,5 +32,10 @@ timeout 26m ./node_modules/.bin/vitest run --maxWorkers=1 --no-file-parallelism 
 
 - Typecheck: exit 0 in 18.864 s.
 - Empty approach: 2/2 pass, exit 0 in 26.575 s. Right wrist press 967 to hold 1027, left 979 to 1029. Both remained below 0.56 m reach and reported zero drift. Peak step 35.0314 mm right, 35.4635 mm left.
+- Room shaders: 2/2 pass in 355.952 s, exit 0. Rough 142 compiles, 71 links, wall RGB 117/84/60. Film 216 compiles, 108 links, wall RGB 116/83/59. Both reported zero shader, console shader or GL errors; six print slots and one fully drawn developed picture. The bundler deprecation warning is retained in shaders.log.
+- Pot-flight: 6/6 in 346.285 s, exit 0. On both tiers Vince's six-stack raise released at 61080 and landed from 61093 to 61100, maximum step 59.2284 mm. Donnie's ante released at 81692, landed at 81711 and peaked at 58.2627 mm rough, 58.2547 mm film. No held, collision, sweep, bounds or prop faults reported. Seed 93 two-stack calls agreed on both tiers: release 104620, ends 104632 and 104633; release 110760, ends 110770 and 110774. See flight.log for individual IDs and speeds.
+- Existing controls: 62/62 in 12 files, exit 0 in 234.220 s (controls.log), including landing, money drop, ante and payment timing, refunds, pot-glass, held pushes, reserves, stamps and floor visibility.
+
+Total 72/72 across 16 files, plus typecheck. All five command groups completed on first attempt. Last completion 14:58:32 MT; clean detached status after all five.
 
 The stock failures and timed-out checks at B14781 (55bc6a3e966b20872c87446f65138d084b904fa5) are not rerun or cleared here. The single-grip fixture checks two specific post-release calls, not the two earlier coincident in-hand calls flagged in its source.
