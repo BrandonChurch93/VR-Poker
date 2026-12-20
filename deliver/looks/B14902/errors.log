@@ -1,0 +1,66 @@
+added
+ × |unit| tests/held-drink-b14898/stream.test.ts > keeps each vessel independent and does not restart after a short break 9ms
+   → expected [] to match object [ Array(1) ]
+controls
+ × |unit| tests/hands.mouse-pour.test.ts > a drink is poured on a man by E and T, the mouse alone (B8591) > Sal, across the table: the arm is not made longer; a drink is heard on him only if the bottle came to his head 3355ms
+   → expected 0.47888196315631765 to be less than or equal to 0.4
+ × |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'glass' / 'stock' 5875ms
+   → {"item":"glass","grip":"stock","id":"glass.You","paid":["glass"],"tick":2486,"hit":-1,"release":-1,"retake":-1,"dodge":-1,"taken":[],"spills":[2468,2469,2470,2471,2472,2473],"flow":[2468,2469,2470,2471,2472,2473,2474,2475,2476,2477],"holds":"glass.You","where":"hand","temper":2,"pending":{"actor":"You","what":"turn"}}: expected -1 to be greater than or equal to 0
+ × |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'glass' / 'continuous' 3729ms
+   → {"item":"glass","grip":"continuous","id":"bought.1","paid":["glass"],"tick":2493,"hit":-1,"release":-1,"retake":-1,"dodge":-1,"taken":[],"spills":[2474,2475,2476,2477,2478,2479],"flow":[2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484],"holds":"bought.1","where":"hand","temper":2,"pending":{"actor":"You","what":"turn"}}: expected -1 to be greater than or equal to 0
+ × |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'glass' / 'release' 3325ms
+   → {"item":"glass","grip":"release","id":"bought.1","paid":["glass"],"tick":2493,"hit":-1,"release":-1,"retake":-1,"dodge":-1,"taken":[],"spills":[2474,2475,2476,2477,2478,2479],"flow":[2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484],"holds":"bought.1","where":"hand","temper":2,"pending":{"actor":"You","what":"turn"}}: expected -1 to be greater than or equal to 0
+ × |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'glass' / 'retake' 3119ms
+   → {"item":"glass","grip":"retake","id":"bought.1","paid":["glass"],"tick":2493,"hit":-1,"release":-1,"retake":-1,"dodge":-1,"taken":[],"spills":[2474,2475,2476,2477,2478,2479],"flow":[2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484],"holds":"bought.1","where":"hand","temper":2,"pending":{"actor":"You","what":"turn"}}: expected -1 to be greater than or equal to 0
+ × |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'whiskey_bottle' / 'continuous' 3169ms
+   → {"item":"whiskey_bottle","grip":"continuous","id":"bought.1","paid":["whiskey_bottle"],"tick":2472,"hit":-1,"release":-1,"retake":-1,"dodge":-1,"taken":[],"spills":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458],"flow":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458,2459,2460,2461,2462,2463,2464,2465,2466,2467,2468,2469],"holds":"bought.1","where":"hand","temper":2,"pending":{"actor":"You","what":"turn"}}: expected -1 to be greater than or equal to 0
+ × |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'whiskey_bottle' / 'retake' 3140ms
+   → {"item":"whiskey_bottle","grip":"retake","id":"bought.1","paid":["whiskey_bottle"],"tick":2472,"hit":-1,"release":-1,"retake":-1,"dodge":-1,"taken":[],"spills":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458],"flow":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458,2459,2460,2461,2462,2463,2464,2465,2466,2467,2468,2469],"holds":"bought.1","where":"hand","temper":2,"pending":{"actor":"You","what":"turn"}}: expected -1 to be greater than or equal to 0
+ × |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'beer' / 'retake' 3136ms
+   → {"item":"beer","grip":"retake","id":"bought.1","paid":["beer"],"tick":2632,"hit":-1,"release":-1,"retake":-1,"dodge":-1,"taken":[],"spills":[2608,2609,2610,2611,2612,2613,2614,2615,2616,2617,2618],"flow":[2608,2609,2610,2611,2612,2613,2614,2615,2616,2617,2618,2619,2620,2621,2622,2623,2624,2625,2626,2627,2628],"holds":"bought.1","where":"hand","temper":2,"pending":{"actor":"You","what":"turn"}}: expected -1 to be greater than or equal to 0
+ × |unit| tests/beer-source/pour.test.ts > Vince: 'case', spare 'none', release false → null 5701ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/beer-source/pour.test.ts > Vince: 'case', spare 'felt', release false → null 4867ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/beer-source/pour.test.ts > Vince: 'case', spare 'right', release false → null 5708ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/beer-source/pour.test.ts > Vince: 'case', spare 'right', release true → null 5371ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/beer-source/pour.test.ts > Vince: 'bought.1', spare 'none', release false → 'bought.1' 3220ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/beer-source/pour.test.ts > Vince: 'bought.1', spare 'none', release true → null 3184ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'felt', release false → 'bought.2' 3531ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'right', release false → 'bought.2' 4395ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'right', release true → null 4370ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/whiskey-source/pour.test.ts > Vince: 'whiskey_bottle', spare 'none', release false → null 4263ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/whiskey-source/pour.test.ts > Vince: 'whiskey_bottle', spare 'felt', release false → null 3824ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/whiskey-source/pour.test.ts > Vince: 'whiskey_bottle', spare 'right', release false → null 3923ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/whiskey-source/pour.test.ts > Vince: 'whiskey_bottle', spare 'right', release true → null 3639ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/whiskey-source/pour.test.ts > Vince: 'bought.1', spare 'none', release false → 'bought.1' 3311ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/whiskey-source/pour.test.ts > Vince: 'bought.1', spare 'none', release true → null 3264ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/whiskey-source/pour.test.ts > Vince: 'bought.2', spare 'felt', release false → 'bought.2' 3210ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/whiskey-source/pour.test.ts > Vince: 'bought.2', spare 'right', release false → 'bought.2' 4172ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/whiskey-source/pour.test.ts > Vince: 'bought.2', spare 'right', release true → null 4177ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/pour-hearing/spacing.test.ts > Vince, one grip: 'one tick short' 2547ms
+   → expected [] to deeply equal [ 1160 ]
+ × |unit| tests/pour-hearing/spacing.test.ts > Vince, one grip: 'exactly at spacing' 1816ms
+   → expected [] to deeply equal [ 1160, 1250 ]
+ × |unit| tests/pour-episodes/pour.test.ts > Vince, one grip: 'sustained' 2655ms
+   → expected [] to deeply equal [ 1160 ]
+ × |unit| tests/pour-episodes/pour.test.ts > Vince, one grip: 'below spacing' 1618ms
+   → expected [] to deeply equal [ 1160 ]
+ × |unit| tests/pour-episodes/pour.test.ts > Vince, one grip: 'separate' 1582ms
+   → expected [] to deeply equal [ 1160, 1292 ]

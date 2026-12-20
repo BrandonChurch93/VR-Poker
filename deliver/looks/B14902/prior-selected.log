@@ -1,0 +1,52 @@
+B14888 parent only, extracted from B14889/new.log
+{"item":"glass","grip":"stock","id":"glass.You","paid":["glass"],"tick":3275,"hit":2468,"release":-1,"retake":-1,"dodge":2674,"taken":[],"spills":[2468,2469,2470,2471,2472,2473],"flow":[2468,2469,2470,2471,2472,2473,2474,2475,2476,2477],"answer":{"tick":2674,"holds":"glass.You","heldBy":"left","where":"hand","fill":0.29739090615155034,"running":false},"holds":"glass.You","where":"hand","temper":3,"pending":{"actor":"You","what":"turn"}}
+ ✓ |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'glass' / 'stock' 8138ms
+{"item":"glass","grip":"continuous","id":"bought.1","paid":["glass"],"tick":3281,"hit":2474,"release":-1,"retake":-1,"dodge":-1,"taken":[[2680,"bought.1"]],"spills":[2474,2475,2476,2477,2478,2479],"flow":[2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484],"answer":{"tick":2680,"holds":"bought.1","heldBy":"left","where":"hand","fill":0.2708333333333333,"running":false},"holds":null,"where":"away","temper":3,"pending":{"actor":"You","what":"turn"}}
+ ✓ |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'glass' / 'continuous' 5166ms
+{"item":"glass","grip":"release","id":"bought.1","paid":["glass"],"tick":3281,"hit":2474,"release":2541,"retake":-1,"dodge":2680,"taken":[],"spills":[2474,2475,2476,2477,2478,2479],"flow":[2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484],"answer":{"tick":2680,"holds":null,"heldBy":null,"where":"table","fill":0.2708333333333333,"running":false},"holds":null,"where":"table","temper":3,"pending":{"actor":"You","what":"turn"}}
+ ✓ |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'glass' / 'release' 4685ms
+{"item":"glass","grip":"retake","id":"bought.1","paid":["glass"],"tick":3281,"hit":2474,"release":2541,"retake":2555,"dodge":2680,"taken":[],"spills":[2474,2475,2476,2477,2478,2479],"flow":[2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484],"answer":{"tick":2680,"holds":"bought.1","heldBy":"left","where":"hand","fill":0.2708333333333333,"running":false},"holds":"bought.1","where":"hand","temper":3,"pending":{"actor":"You","what":"turn"}}
+ ✓ |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'glass' / 'retake' 5226ms
+{"item":"whiskey_bottle","grip":"continuous","id":"bought.1","paid":["whiskey_bottle"],"tick":3255,"hit":2448,"release":-1,"retake":-1,"dodge":-1,"taken":[[2654,"bought.1"]],"spills":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458],"flow":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458,2459,2460,2461,2462,2463,2464,2465,2466,2467,2468,2469],"answer":{"tick":2654,"holds":"bought.1","heldBy":"left","where":"hand","fill":0.9710578935226225,"running":false},"holds":null,"where":"away","temper":3,"pending":{"actor":"You","what":"turn"}}
+ ✓ |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'whiskey_bottle' / 'continuous' 4656ms
+{"item":"whiskey_bottle","grip":"retake","id":"bought.1","paid":["whiskey_bottle"],"tick":3255,"hit":2448,"release":2520,"retake":2534,"dodge":2654,"taken":[],"spills":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458],"flow":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458,2459,2460,2461,2462,2463,2464,2465,2466,2467,2468,2469],"answer":{"tick":2654,"holds":"bought.1","heldBy":"left","where":"hand","fill":0.9710578935226225,"running":false},"holds":"bought.1","where":"hand","temper":3,"pending":{"actor":"You","what":"turn"}}
+ ✓ |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'whiskey_bottle' / 'retake' 4975ms
+{"item":"beer","grip":"retake","id":"bought.1","paid":["beer"],"tick":3415,"hit":2608,"release":2680,"retake":2694,"dodge":2814,"taken":[],"spills":[2608,2609,2610,2611,2612,2613,2614,2615,2616,2617,2618],"flow":[2608,2609,2610,2611,2612,2613,2614,2615,2616,2617,2618,2619,2620,2621,2622,2623,2624,2625,2626,2627,2628],"answer":{"tick":2814,"holds":"bought.1","heldBy":"left","where":"hand","fill":0.9515652727007244,"running":false},"holds":"bought.1","where":"hand","temper":3,"pending":{"actor":"You","what":"turn"}}
+ ✓ |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'beer' / 'retake' 5091ms
+ ✓ |unit| tests/paid-glass-b14881/source.test.ts > Vince has a spare glass in reach: continuous 5ms
+ ✓ |unit| tests/paid-glass-b14881/source.test.ts > Vince has a spare glass in reach: alias 1ms
+ ✓ |unit| tests/paid-glass-b14881/source.test.ts > Vince has a spare glass in reach: broken 1ms
+ ✓ |unit| tests/paid-glass-b14881/source.test.ts > Vince has a spare glass in reach: stale 1ms
+ ✓ |unit| tests/paid-glass-b14881/source.test.ts > Vince has a spare glass in reach: replaced 1ms
+ ✓ |unit| tests/paid-glass-b14881/source.test.ts > Vince has a spare glass in reach: switched 1ms
+ ✓ |unit| tests/paid-glass-b14881/source.test.ts > Vince has a spare glass in reach: regripped 0ms
+ ✓ |unit| tests/paid-glass-b14881/source.test.ts > Vince has a spare glass in reach: wrong sale 1ms
+ ✓ |unit| tests/paid-glass-b14881/source.test.ts > Vince has a spare glass in reach: missing sale 1ms
+ ✓ |unit| tests/paid-glass-b14881/source.test.ts > Vince has a spare glass in reach: already kept 1ms
+ ✓ |unit| tests/paid-glass-b14881/source.test.ts > Vince has a spare glass in reach: broken order 0ms
+ ✓ |unit| tests/paid-glass-b14881/source.test.ts > Vince has a spare glass in reach: thrown 0ms
+ ✓ |unit| tests/paid-glass-b14881/source.test.ts > Vince has a spare glass in reach: anonymous 0ms
+B14888 parent only, extracted from B14889/other.log.gz
+ ✓ |unit| tests/beer-source/pour.test.ts > Vince: 'case', spare 'none', release false → null 5618ms
+ ✓ |unit| tests/beer-source/pour.test.ts > Vince: 'case', spare 'felt', release false → null 4963ms
+ ✓ |unit| tests/beer-source/pour.test.ts > Vince: 'case', spare 'right', release false → null 5556ms
+ ✓ |unit| tests/beer-source/pour.test.ts > Vince: 'case', spare 'right', release true → null 5366ms
+ ✓ |unit| tests/beer-source/pour.test.ts > Vince: 'bought.1', spare 'none', release false → 'bought.1' 3115ms
+ ✓ |unit| tests/beer-source/pour.test.ts > Vince: 'bought.1', spare 'none', release true → null 2760ms
+ ✓ |unit| tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'felt', release false → 'bought.2' 3489ms
+ ✓ |unit| tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'right', release false → 'bought.2' 4951ms
+ ✓ |unit| tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'right', release true → null 4444ms
+ ✓ |unit| tests/beer-source/pour.test.ts > Vince: 'press', spare 'felt', release false → 'bought.1' 1580ms
+POUR {"name":"one tick short","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1249,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1249,"end":1260}],"dry":77,"events":[1160],"sounds":[[1160,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640}]}
+ ✓ |unit| tests/pour-hearing/spacing.test.ts > Vince, one grip: 'one tick short' 2545ms
+POUR {"name":"exactly at spacing","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1250,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1250,"end":1261}],"dry":78,"events":[1160,1250],"sounds":[[1160,"Vince"],[1250,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640},{"tick":1250,"temper":2,"wet":1730}]}
+ ✓ |unit| tests/pour-hearing/spacing.test.ts > Vince, one grip: 'exactly at spacing' 1763ms
+POUR {"name":"sustained","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"}],"flows":[{"start":1160,"end":1269}],"dry":0,"events":[1160],"sounds":[[1160,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640}]}
+ ✓ |unit| tests/pour-episodes/pour.test.ts > Vince, one grip: 'sustained' 2619ms
+POUR {"name":"below spacing","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1214,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1214,"end":1225}],"dry":42,"events":[1160],"sounds":[[1160,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640}]}
+ ✓ |unit| tests/pour-episodes/pour.test.ts > Vince, one grip: 'below spacing' 1652ms
+POUR {"name":"separate","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1292,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1292,"end":1303}],"dry":120,"events":[1160,1292],"sounds":[[1160,"Vince"],[1292,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640},{"tick":1292,"temper":2,"wet":1772}]}
+ ✓ |unit| tests/pour-episodes/pour.test.ts > Vince, one grip: 'separate' 1677ms
+ ✓ |unit| tests/pour-hearing/flow.test.ts > a continuous neck stream outlasts spacing, including regrip; a fresh spill after a full dry gap counts 8ms
+ ✓ |unit| tests/pour-hearing/flow.test.ts > two vessels maintain independent gaps; neck flow alone never chooses a new target 2ms
+ ✓ |unit| tests/pour-hearing/flow.test.ts > a released spill, a spill away from the men and flow without a spill give no attribution 0ms

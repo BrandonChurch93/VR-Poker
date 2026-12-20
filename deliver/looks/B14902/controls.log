@@ -1,0 +1,426 @@
+2026-12-20T16:19:43-07:00
+07fddeca7cceacc0bdf84c825ecbef0f880dc967
+6558cc81396c505f5fa04a864d5effa230dda070
+CLEAN before
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19680362496 6447439872  76% /
+Estimate 240 seconds, cutoff 480 seconds
+node_modules/.bin/vitest run --maxWorkers=1 --reporter=verbose tests/paid-glass-b14881/pour.test.ts tests/paid-glass-b14881/source.test.ts tests/pour-hearing/flow.test.ts tests/pour-hearing/spacing.test.ts tests/hands.mouse-pour.test.ts tests/pour-episodes/pour.test.ts tests/beer-source/pour.test.ts tests/whiskey-source/pour.test.ts tests/table.pour.test.ts tests/table.pourdraw.test.ts tests/controller-pour/served.test.ts 
+
+ RUN  v4.1.12 /home/user/workspace/runtime902
+
+stdout | tests/table.pour.test.ts > the pour fills a glass (B8051) > the player's own glass: the bottle leant over it fills it litre for litre at no more than the mouth's flow; one pour.own on the tick 0.03 l is in, none after; stood up, the pour ends on that tick and no drink is lost
+MEASURED the whiskey bottle (0.3000 l) leant 82.0 degrees over glass.You, mouth 0.00 mm off the place asked: in 60 ticks the glass went 0.500 to 0.676 of full, most in one tick 0.766 ml (the mouth lets 1.000); pour.own rows 1, at +41 ticks, on You, id whiskey_bottle; wet undefined.
+MEASURED stood up after 60 ticks: the glass 0.6763 then 0.6763 and 0.6763 after 90 more; the bottle's fill 0.3436, behind its mouth 0 l; the two hold 0.420000 l of 0.420000.
+
+ ✓ |unit| tests/table.pour.test.ts > the pour fills a glass (B8051) > the player's own glass: the bottle leant over it fills it litre for litre at no more than the mouth's flow; one pour.own on the tick 0.03 l is in, none after; stood up, the pour ends on that tick and no drink is lost 439ms
+stdout | tests/table.pour.test.ts > the pour fills a glass (B8051) > the flow follows the lean (B8200): past the lean where the bottle begins to lose by POUR.riseRad and more, the mouth's whole flow leaves each tick; nearer, the root of the lean's share of it; stood up a degree and a half a tick from 115 degrees, no tick lets more go than the one before, the last lets no more go than the rule gives one tick's turn past that lean and a tenth, none leaves once the lean holds it all, and the glass is not run over
+MEASURED the whiskey bottle 0.354 full at the end, beginning to lose at 75.3 degrees before and 76.9 after: at 115 degrees 1000 mm3 a tick (the whole flow 1000); stood up 1.5 degrees a tick, drink left on 25 ticks, 22.4 ml, the last at 77.5 degrees 231 mm3; the glass 0.643; ticks off the rule 0. Headset: UNKNOWN.
+
+stdout | tests/table.pour.test.ts > the pour fills a glass (B8051) > run over: the glass is never over full; one pour.overfill on the first tick it runs over; what ran over is wet at the glass's foot on the felt, and the litres add up
+MEASURED the bottle leant 100 degrees over glass.You for 420 ticks: the glass's fill at most 1, first ran over at +120; pour.overfill rows 1 at +120, on You; wet 0.1800 l on the felt at (0.238, 0.740, 0.328), the glass at (0.238, 0.328); bottle 0.0000 l, glass 0.2400 l, of 0.4200 l.
+
+ ✓ |unit| tests/table.pour.test.ts > the pour fills a glass (B8051) > the flow follows the lean (B8200): past the lean where the bottle begins to lose by POUR.riseRad and more, the mouth's whole flow leaves each tick; nearer, the root of the lean's share of it; stood up a degree and a half a tick from 115 degrees, no tick lets more go than the one before, the last lets no more go than the rule gives one tick's turn past that lean and a tenth, none leaves once the lean holds it all, and the glass is not run over 31ms
+ ✓ |unit| tests/table.pour.test.ts > the pour fills a glass (B8051) > run over: the glass is never over full; one pour.overfill on the first tick it runs over; what ran over is wet at the glass's foot on the felt, and the litres add up 72ms
+stdout | tests/table.pour.test.ts > the pour fills a glass (B8051) > for a man: over Vince's glass the row is pour.for on Vince, once; over Sal's and Donnie's the same with their names
+MEASURED the bottle leant 82 degrees over each man's glass for 90 ticks:
+  Vince: glass 0.500 to 0.753; rows pour.for on Vince
+  Sal: glass 0.500 to 0.753; rows pour.for on Sal
+  Donnie: glass 0.500 to 0.753; rows pour.for on Donnie
+
+stdout | tests/table.pour.test.ts > the pour fills a glass (B8051) > beside the glass: a stream 60 mm off the rim's middle fills nothing, lands wet on the felt under the mouth, and no row names a pour
+MEASURED the stream 60 mm beside glass.You for 60 ticks: the glass 0.5 to 0.5; wet 0.0423 l on the felt, 0.000 mm from under the mouth, last on tick 81 of 81; activity rows 0.
+
+stdout | tests/table.pour.test.ts > the pour fills a glass (B8051) > a sealed beer leant over the glass pours nothing; open, it fills the glass with beer; a broken glass takes nothing
+MEASURED a bought beer leant 100 degrees over the emptied glass.You: sealed 60 ticks, fill 1 kept, 0 spill rows, glass 0; open 60 ticks, glass 0.208 of beer; the glass broken 60 ticks, glass 0.000, wet on the felt.
+
+ ✓ |unit| tests/table.pour.test.ts > the pour fills a glass (B8051) > for a man: over Vince's glass the row is pour.for on Vince, once; over Sal's and Donnie's the same with their names 64ms
+ ✓ |unit| tests/table.pour.test.ts > the pour fills a glass (B8051) > beside the glass: a stream 60 mm off the rim's middle fills nothing, lands wet on the felt under the mouth, and no row names a pour 18ms
+ ✓ |unit| tests/table.pour.test.ts > the pour fills a glass (B8051) > a sealed beer leant over the glass pours nothing; open, it fills the glass with beer; a broken glass takes nothing 69ms
+ ✓ |unit| tests/table.pourdraw.test.ts > the pour as drawn (B8072, B8104) > nothing poured: the mesh is hidden with no corner written, the bottle upright in the hand 337ms
+stdout | tests/table.pourdraw.test.ts > the pour as drawn (B8072, B8104) > aimed: one stream from the bottle's mouth straight down into the glass, its foot at the top of the drink and rising; no wet place; stood up, no stream on the next draw; leant again, a stream again
+MEASURED aimed: stream from (0.238, 0.905, 0.328) down 122.0 mm into glass.You, 36 corners; foot rose 14.4 mm in 58 ticks; stood up: 0 streams on the next draw
+
+ ✓ |unit| tests/table.pourdraw.test.ts > the pour as drawn (B8072, B8104) > aimed: one stream from the bottle's mouth straight down into the glass, its foot at the top of the drink and rising; no wet place; stood up, no stream on the next draw; leant again, a stream again 123ms
+stdout | tests/table.pourdraw.test.ts > the pour as drawn (B8072, B8104) > missed by 60 mm: a stream to the felt and a wet place there that widens; stood up, the stream is gone and the place stays; the glass and the bottle moved, it has not moved; poured 0.2 m off, a second place; poured on the first again, it joins it
+MEASURED missed by 60 mm: stream down 165.0 mm to the felt; wet place radius 19.1 mm at +3 ticks, 82.1 mm at +60 (42.3 ml); unmoved after the glass went 150 mm and 120 ticks; second place 200.0 mm off; joined: 2 places, the first 63.0 ml, 87.0 ml wet in all
+
+stdout | tests/table.pourdraw.test.ts > the pour as drawn (B8072, B8104) > run over: on a tick the full glass runs over a second column stands outside its wall from the rim to the felt, with a wet place at the glass's foot
+MEASURED run over: second column 37.0 mm from the rim's middle, 85.0 mm tall; wet at the foot 30.9 mm wide at +5 ticks, 120.0 mm 120 ticks on
+
+ ✓ |unit| tests/table.pourdraw.test.ts > the pour as drawn (B8072, B8104) > missed by 60 mm: a stream to the felt and a wet place there that widens; stood up, the stream is gone and the place stays; the glass and the bottle moved, it has not moved; poured 0.2 m off, a second place; poured on the first again, it joins it 61ms
+ ✓ |unit| tests/table.pourdraw.test.ts > the pour as drawn (B8072, B8104) > run over: on a tick the full glass runs over a second column stands outside its wall from the rim to the felt, with a wet place at the glass's foot 86ms
+stdout | tests/table.pourdraw.test.ts > the pour as drawn (B8072, B8104) > empty: the stream ends with the bottle still leant; at his mouth: no stream and no wet place; cleared: a vessel put away takes its wet places with it
+MEASURED empty: a bottle with 15 ml: its stream ended +16 ticks from the lean, 15.00 ml wet; put away: 0 places; at his mouth: 44.5 ml drunk, 0 streams and 0 wet places drawn in 60 ticks
+
+ ✓ |unit| tests/table.pourdraw.test.ts > the pour as drawn (B8072, B8104) > empty: the stream ends with the bottle still leant; at his mouth: no stream and no wet place; cleared: a vessel put away takes its wet places with it 70ms
+stdout | tests/controller-pour/served.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/controller-pour/served.test.ts > buys whiskey by touch, overfills the standing glass, then antes and receives five cards
+pour {"sale":{"uid":"bought.1","item":"whiskey_bottle","tick":983},"home":[0.22,0.88,0.13],"firstFill":1273,"firstWet":1394,"lost":0.24205869629856283,"into":0.12,"wet":0.12205869629856261,"spots":[[0.238,0.328,0.12205869629856261,"felt"]]}
+after {"charges":[["whiskey_bottle",20,397]],"sales":[["buy.card",319],["buy.whiskey_bottle",983]],"cues":[["pour.own",1304],["pour.overfill",1394]],"moves":[["pour.own",1304],["pour.overfill",1394]],"events":[["pour.own",1304],["pour.overfill",1394]],"lines":[["C2.01","Sal",1304,1346],["C2.03","Sal",1394,1599],["C2.04","Vince",1394,1857],["C2.05","Sal",1394,1958]],"plays":[["pour.glug",1304],["C2.01",1346],["pour.overflow",1394],["C2.03",1599],["C2.04",1857],["C2.05",1958]],"pushes":[2904],"paid":[2904],"dealt":[3205],"cardsInHand":["card.22","card.10","card.3","card.6","card.14"],"initial":200,"cash":170}
+
+ ✓ |unit| tests/controller-pour/served.test.ts > buys whiskey by touch, overfills the standing glass, then antes and receives five cards 5932ms
+stdout | tests/hands.mouse-pour.test.ts > a drink is poured on a man by E and T, the mouse alone (B8591) > beer: the pointer on Donnie, E, T: the bottle at his head on the arm, the shop hears the drink on him
+beer on Donnie, MEASURED: the bottle from his head 0.747 m seated, 0.181 m leaned, 0.170 m at its least with T; the row 7 ticks after T went down, the bottle 0.178 m from his head then; rows hands.drink.donnie; the wrist 0.560 m from its shoulder at the most, the largest step 38.6 mm
+
+ ✓ |unit| tests/hands.mouse-pour.test.ts > a drink is poured on a man by E and T, the mouse alone (B8591) > the two bottles are things brought to the head the pointer is on 3ms
+ ✓ |unit| tests/hands.mouse-pour.test.ts > a drink is poured on a man by E and T, the mouse alone (B8591) > beer: the pointer on Donnie, E, T: the bottle at his head on the arm, the shop hears the drink on him 5928ms
+stdout | tests/hands.mouse-pour.test.ts > a drink is poured on a man by E and T, the mouse alone (B8591) > beer: the pointer on Vince, E, T: the bottle at his head on the arm, the shop hears the drink on him
+beer on Vince, MEASURED: the bottle from his head 0.978 m seated, 0.318 m leaned, 0.316 m at its least with T; the row 21 ticks after T went down, the bottle 0.318 m from his head then; rows hands.drink.vince; the wrist 0.560 m from its shoulder at the most, the largest step 47.9 mm
+
+ ✓ |unit| tests/hands.mouse-pour.test.ts > a drink is poured on a man by E and T, the mouse alone (B8591) > beer: the pointer on Vince, E, T: the bottle at his head on the arm, the shop hears the drink on him 3728ms
+stdout | tests/hands.mouse-pour.test.ts > a drink is poured on a man by E and T, the mouse alone (B8591) > whiskey_bottle: the pointer on Donnie, E, T: the bottle at his head on the arm, the shop hears the drink on him
+whiskey_bottle on Donnie, MEASURED: the bottle from his head 0.716 m seated, 0.298 m leaned, 0.291 m at its least with T; the row 18 ticks after T went down, the bottle 0.293 m from his head then; rows hands.drink.donnie; the wrist 0.560 m from its shoulder at the most, the largest step 49.5 mm
+
+ ✓ |unit| tests/hands.mouse-pour.test.ts > a drink is poured on a man by E and T, the mouse alone (B8591) > whiskey_bottle: the pointer on Donnie, E, T: the bottle at his head on the arm, the shop hears the drink on him 3868ms
+stdout | tests/hands.mouse-pour.test.ts > a drink is poured on a man by E and T, the mouse alone (B8591) > sat back (no E), the pointer on Donnie, T: the bottle is not at him and no drink is heard on a man
+beer, sat back, MEASURED: the bottle 0.752 m from his head, 0.681 m at its least with T; rows none
+
+ ✓ |unit| tests/hands.mouse-pour.test.ts > a drink is poured on a man by E and T, the mouse alone (B8591) > sat back (no E), the pointer on Donnie, T: the bottle is not at him and no drink is heard on a man 3248ms
+stdout | tests/hands.mouse-pour.test.ts > a drink is poured on a man by E and T, the mouse alone (B8591) > Sal, across the table: the arm is not made longer; a drink is heard on him only if the bottle came to his head
+beer on Sal, MEASURED: the bottle 0.562 m from his head leaned, 0.479 m at its least with T; rows hands.drink.sal; the wrist 0.560 m at the most
+
+ × |unit| tests/hands.mouse-pour.test.ts > a drink is poured on a man by E and T, the mouse alone (B8591) > Sal, across the table: the arm is not made longer; a drink is heard on him only if the bottle came to his head 3355ms
+   → expected 0.47888196315631765 to be less than or equal to 0.4
+ × |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'glass' / 'stock' 5875ms
+   → {"item":"glass","grip":"stock","id":"glass.You","paid":["glass"],"tick":2486,"hit":-1,"release":-1,"retake":-1,"dodge":-1,"taken":[],"spills":[2468,2469,2470,2471,2472,2473],"flow":[2468,2469,2470,2471,2472,2473,2474,2475,2476,2477],"holds":"glass.You","where":"hand","temper":2,"pending":{"actor":"You","what":"turn"}}: expected -1 to be greater than or equal to 0
+ × |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'glass' / 'continuous' 3729ms
+   → {"item":"glass","grip":"continuous","id":"bought.1","paid":["glass"],"tick":2493,"hit":-1,"release":-1,"retake":-1,"dodge":-1,"taken":[],"spills":[2474,2475,2476,2477,2478,2479],"flow":[2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484],"holds":"bought.1","where":"hand","temper":2,"pending":{"actor":"You","what":"turn"}}: expected -1 to be greater than or equal to 0
+ × |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'glass' / 'release' 3325ms
+   → {"item":"glass","grip":"release","id":"bought.1","paid":["glass"],"tick":2493,"hit":-1,"release":-1,"retake":-1,"dodge":-1,"taken":[],"spills":[2474,2475,2476,2477,2478,2479],"flow":[2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484],"holds":"bought.1","where":"hand","temper":2,"pending":{"actor":"You","what":"turn"}}: expected -1 to be greater than or equal to 0
+ × |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'glass' / 'retake' 3119ms
+   → {"item":"glass","grip":"retake","id":"bought.1","paid":["glass"],"tick":2493,"hit":-1,"release":-1,"retake":-1,"dodge":-1,"taken":[],"spills":[2474,2475,2476,2477,2478,2479],"flow":[2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484],"holds":"bought.1","where":"hand","temper":2,"pending":{"actor":"You","what":"turn"}}: expected -1 to be greater than or equal to 0
+ × |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'whiskey_bottle' / 'continuous' 3169ms
+   → {"item":"whiskey_bottle","grip":"continuous","id":"bought.1","paid":["whiskey_bottle"],"tick":2472,"hit":-1,"release":-1,"retake":-1,"dodge":-1,"taken":[],"spills":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458],"flow":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458,2459,2460,2461,2462,2463,2464,2465,2466,2467,2468,2469],"holds":"bought.1","where":"hand","temper":2,"pending":{"actor":"You","what":"turn"}}: expected -1 to be greater than or equal to 0
+ × |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'whiskey_bottle' / 'retake' 3140ms
+   → {"item":"whiskey_bottle","grip":"retake","id":"bought.1","paid":["whiskey_bottle"],"tick":2472,"hit":-1,"release":-1,"retake":-1,"dodge":-1,"taken":[],"spills":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458],"flow":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458,2459,2460,2461,2462,2463,2464,2465,2466,2467,2468,2469],"holds":"bought.1","where":"hand","temper":2,"pending":{"actor":"You","what":"turn"}}: expected -1 to be greater than or equal to 0
+ × |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'beer' / 'retake' 3136ms
+   → {"item":"beer","grip":"retake","id":"bought.1","paid":["beer"],"tick":2632,"hit":-1,"release":-1,"retake":-1,"dodge":-1,"taken":[],"spills":[2608,2609,2610,2611,2612,2613,2614,2615,2616,2617,2618],"flow":[2608,2609,2610,2611,2612,2613,2614,2615,2616,2617,2618,2619,2620,2621,2622,2623,2624,2625,2626,2627,2628],"holds":"bought.1","where":"hand","temper":2,"pending":{"actor":"You","what":"turn"}}: expected -1 to be greater than or equal to 0
+ × |unit| tests/beer-source/pour.test.ts > Vince: 'case', spare 'none', release false → null 5701ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/beer-source/pour.test.ts > Vince: 'case', spare 'felt', release false → null 4867ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/beer-source/pour.test.ts > Vince: 'case', spare 'right', release false → null 5708ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/beer-source/pour.test.ts > Vince: 'case', spare 'right', release true → null 5371ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/beer-source/pour.test.ts > Vince: 'bought.1', spare 'none', release false → 'bought.1' 3220ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/beer-source/pour.test.ts > Vince: 'bought.1', spare 'none', release true → null 3184ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'felt', release false → 'bought.2' 3531ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'right', release false → 'bought.2' 4395ms
+   → expected -1 to be greater than or equal to 0
+stdout | tests/beer-source/pour.test.ts > Vince: 'press', spare 'felt', release false → 'bought.1'
+{
+  source: 'press',
+  spare: 'felt',
+  release: false,
+  bottle: 'press',
+  hit: 1060,
+  response: 1374,
+  taken: [ 'bought.1' ],
+  dodge: false
+}
+
+ × |unit| tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'right', release true → null 4370ms
+   → expected -1 to be greater than or equal to 0
+ ✓ |unit| tests/beer-source/pour.test.ts > Vince: 'press', spare 'felt', release false → 'bought.1' 1567ms
+ × |unit| tests/whiskey-source/pour.test.ts > Vince: 'whiskey_bottle', spare 'none', release false → null 4263ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/whiskey-source/pour.test.ts > Vince: 'whiskey_bottle', spare 'felt', release false → null 3824ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/whiskey-source/pour.test.ts > Vince: 'whiskey_bottle', spare 'right', release false → null 3923ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/whiskey-source/pour.test.ts > Vince: 'whiskey_bottle', spare 'right', release true → null 3639ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/whiskey-source/pour.test.ts > Vince: 'bought.1', spare 'none', release false → 'bought.1' 3311ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/whiskey-source/pour.test.ts > Vince: 'bought.1', spare 'none', release true → null 3264ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/whiskey-source/pour.test.ts > Vince: 'bought.2', spare 'felt', release false → 'bought.2' 3210ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/whiskey-source/pour.test.ts > Vince: 'bought.2', spare 'right', release false → 'bought.2' 4172ms
+   → expected -1 to be greater than or equal to 0
+ × |unit| tests/whiskey-source/pour.test.ts > Vince: 'bought.2', spare 'right', release true → null 4177ms
+   → expected -1 to be greater than or equal to 0
+ ✓ |unit| tests/whiskey-source/pour.test.ts > Vince: 'press', spare 'felt', release false → 'bought.1' 1798ms
+stdout | tests/pour-hearing/spacing.test.ts > Vince, one grip: 'one tick short'
+POUR {"name":"one tick short","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1249,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1249,"end":1260}],"dry":77,"events":[],"sounds":[],"changes":[{"tick":1060,"temper":0,"wet":null}]}
+
+stdout | tests/pour-hearing/spacing.test.ts > Vince, one grip: 'exactly at spacing'
+POUR {"name":"exactly at spacing","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1250,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1250,"end":1261}],"dry":78,"events":[],"sounds":[],"changes":[{"tick":1060,"temper":0,"wet":null}]}
+
+ × |unit| tests/pour-hearing/spacing.test.ts > Vince, one grip: 'one tick short' 2547ms
+   → expected [] to deeply equal [ 1160 ]
+ × |unit| tests/pour-hearing/spacing.test.ts > Vince, one grip: 'exactly at spacing' 1816ms
+   → expected [] to deeply equal [ 1160, 1250 ]
+stdout | tests/pour-episodes/pour.test.ts > Vince, one grip: 'sustained'
+POUR {"name":"sustained","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"}],"flows":[{"start":1160,"end":1269}],"dry":0,"events":[],"sounds":[],"changes":[{"tick":1060,"temper":0,"wet":null}]}
+
+stdout | tests/pour-episodes/pour.test.ts > Vince, one grip: 'below spacing'
+POUR {"name":"below spacing","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1214,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1214,"end":1225}],"dry":42,"events":[],"sounds":[],"changes":[{"tick":1060,"temper":0,"wet":null}]}
+
+ × |unit| tests/pour-episodes/pour.test.ts > Vince, one grip: 'sustained' 2655ms
+   → expected [] to deeply equal [ 1160 ]
+stdout | tests/pour-episodes/pour.test.ts > Vince, one grip: 'separate'
+POUR {"name":"separate","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1292,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1292,"end":1303}],"dry":120,"events":[],"sounds":[],"changes":[{"tick":1060,"temper":0,"wet":null}]}
+
+ × |unit| tests/pour-episodes/pour.test.ts > Vince, one grip: 'below spacing' 1618ms
+   → expected [] to deeply equal [ 1160 ]
+ × |unit| tests/pour-episodes/pour.test.ts > Vince, one grip: 'separate' 1582ms
+   → expected [] to deeply equal [ 1160, 1292 ]
+ ✓ |unit| tests/paid-glass-b14881/source.test.ts > Vince has a spare glass in reach: continuous 6ms
+ ✓ |unit| tests/paid-glass-b14881/source.test.ts > Vince has a spare glass in reach: alias 1ms
+ ✓ |unit| tests/paid-glass-b14881/source.test.ts > Vince has a spare glass in reach: broken 1ms
+ ✓ |unit| tests/paid-glass-b14881/source.test.ts > Vince has a spare glass in reach: stale 1ms
+ ✓ |unit| tests/paid-glass-b14881/source.test.ts > Vince has a spare glass in reach: replaced 1ms
+ ✓ |unit| tests/paid-glass-b14881/source.test.ts > Vince has a spare glass in reach: switched 1ms
+ ✓ |unit| tests/paid-glass-b14881/source.test.ts > Vince has a spare glass in reach: regripped 0ms
+ ✓ |unit| tests/paid-glass-b14881/source.test.ts > Vince has a spare glass in reach: wrong sale 1ms
+ ✓ |unit| tests/paid-glass-b14881/source.test.ts > Vince has a spare glass in reach: missing sale 1ms
+ ✓ |unit| tests/paid-glass-b14881/source.test.ts > Vince has a spare glass in reach: already kept 1ms
+ ✓ |unit| tests/paid-glass-b14881/source.test.ts > Vince has a spare glass in reach: broken order 1ms
+ ✓ |unit| tests/paid-glass-b14881/source.test.ts > Vince has a spare glass in reach: thrown 1ms
+ ✓ |unit| tests/paid-glass-b14881/source.test.ts > Vince has a spare glass in reach: anonymous 1ms
+ ✓ |unit| tests/pour-hearing/flow.test.ts > a continuous neck stream outlasts spacing, including regrip; a fresh spill after a full dry gap counts 8ms
+ ✓ |unit| tests/pour-hearing/flow.test.ts > two vessels maintain independent gaps; neck flow alone never chooses a new target 4ms
+ ✓ |unit| tests/pour-hearing/flow.test.ts > a released spill, a spill away from the men and flow without a spill give no attribution 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 31 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/hands.mouse-pour.test.ts > a drink is poured on a man by E and T, the mouse alone (B8591) > Sal, across the table: the arm is not made longer; a drink is heard on him only if the bottle came to his head
+AssertionError: expected 0.47888196315631765 to be less than or equal to 0.4
+ ❯ tests/hands.mouse-pour.test.ts:230:47
+    228|     expect(r.n.read.wristMost, "no wrist past the arm").toBeLessThanOr…
+    229|     expect(r.n.read.stepMost, "no wrist step over 55 mm a tick").toBeL…
+    230|     if (r.drinks.length > 0) expect(r.tipped).toBeLessThanOrEqual(HEAD…
+       |                                               ^
+    231|   }, 240_000);
+    232| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/31]⎯
+
+ FAIL  |unit| tests/beer-source/pour.test.ts > Vince: 'case', spare 'none', release false → null
+ FAIL  |unit| tests/beer-source/pour.test.ts > Vince: 'case', spare 'felt', release false → null
+ FAIL  |unit| tests/beer-source/pour.test.ts > Vince: 'case', spare 'right', release false → null
+ FAIL  |unit| tests/beer-source/pour.test.ts > Vince: 'case', spare 'right', release true → null
+ FAIL  |unit| tests/beer-source/pour.test.ts > Vince: 'bought.1', spare 'none', release false → 'bought.1'
+ FAIL  |unit| tests/beer-source/pour.test.ts > Vince: 'bought.1', spare 'none', release true → null
+ FAIL  |unit| tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'felt', release false → 'bought.2'
+ FAIL  |unit| tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'right', release false → 'bought.2'
+ FAIL  |unit| tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'right', release true → null
+AssertionError: expected -1 to be greater than or equal to 0
+ ❯ tests/beer-source/pour.test.ts:166:15
+    164|     }
+    165|   }
+    166|   expect(hit).toBeGreaterThanOrEqual(0);
+       |               ^
+    167|   expect(response).toBeGreaterThan(hit + 90);
+    168|   expect(w.sound.events.filter(e => e.id === "liquid.poured").map(e =>…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/31]⎯
+
+ FAIL  |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'glass' / 'stock'
+AssertionError: {"item":"glass","grip":"stock","id":"glass.You","paid":["glass"],"tick":2486,"hit":-1,"release":-1,"retake":-1,"dodge":-1,"taken":[],"spills":[2468,2469,2470,2471,2472,2473],"flow":[2468,2469,2470,2471,2472,2473,2474,2475,2476,2477],"holds":"glass.You","where":"hand","temper":2,"pending":{"actor":"You","what":"turn"}}: expected -1 to be greater than or equal to 0
+ ❯ tests/paid-glass-b14881/pour.test.ts:128:25
+    126|   move(over, tip, 12);
+    127|   move(tip, over, 12);
+    128|   expect(hit, report()).toBeGreaterThanOrEqual(0);
+       |                         ^
+    129|   move(over, down, 40);
+    130|   move(down, down, 8);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/31]⎯
+
+ FAIL  |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'glass' / 'continuous'
+AssertionError: {"item":"glass","grip":"continuous","id":"bought.1","paid":["glass"],"tick":2493,"hit":-1,"release":-1,"retake":-1,"dodge":-1,"taken":[],"spills":[2474,2475,2476,2477,2478,2479],"flow":[2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484],"holds":"bought.1","where":"hand","temper":2,"pending":{"actor":"You","what":"turn"}}: expected -1 to be greater than or equal to 0
+ ❯ tests/paid-glass-b14881/pour.test.ts:128:25
+    126|   move(over, tip, 12);
+    127|   move(tip, over, 12);
+    128|   expect(hit, report()).toBeGreaterThanOrEqual(0);
+       |                         ^
+    129|   move(over, down, 40);
+    130|   move(down, down, 8);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/31]⎯
+
+ FAIL  |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'glass' / 'release'
+AssertionError: {"item":"glass","grip":"release","id":"bought.1","paid":["glass"],"tick":2493,"hit":-1,"release":-1,"retake":-1,"dodge":-1,"taken":[],"spills":[2474,2475,2476,2477,2478,2479],"flow":[2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484],"holds":"bought.1","where":"hand","temper":2,"pending":{"actor":"You","what":"turn"}}: expected -1 to be greater than or equal to 0
+ ❯ tests/paid-glass-b14881/pour.test.ts:128:25
+    126|   move(over, tip, 12);
+    127|   move(tip, over, 12);
+    128|   expect(hit, report()).toBeGreaterThanOrEqual(0);
+       |                         ^
+    129|   move(over, down, 40);
+    130|   move(down, down, 8);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/31]⎯
+
+ FAIL  |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'glass' / 'retake'
+AssertionError: {"item":"glass","grip":"retake","id":"bought.1","paid":["glass"],"tick":2493,"hit":-1,"release":-1,"retake":-1,"dodge":-1,"taken":[],"spills":[2474,2475,2476,2477,2478,2479],"flow":[2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484],"holds":"bought.1","where":"hand","temper":2,"pending":{"actor":"You","what":"turn"}}: expected -1 to be greater than or equal to 0
+ ❯ tests/paid-glass-b14881/pour.test.ts:128:25
+    126|   move(over, tip, 12);
+    127|   move(tip, over, 12);
+    128|   expect(hit, report()).toBeGreaterThanOrEqual(0);
+       |                         ^
+    129|   move(over, down, 40);
+    130|   move(down, down, 8);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/31]⎯
+
+ FAIL  |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'whiskey_bottle' / 'continuous'
+AssertionError: {"item":"whiskey_bottle","grip":"continuous","id":"bought.1","paid":["whiskey_bottle"],"tick":2472,"hit":-1,"release":-1,"retake":-1,"dodge":-1,"taken":[],"spills":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458],"flow":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458,2459,2460,2461,2462,2463,2464,2465,2466,2467,2468,2469],"holds":"bought.1","where":"hand","temper":2,"pending":{"actor":"You","what":"turn"}}: expected -1 to be greater than or equal to 0
+ ❯ tests/paid-glass-b14881/pour.test.ts:128:25
+    126|   move(over, tip, 12);
+    127|   move(tip, over, 12);
+    128|   expect(hit, report()).toBeGreaterThanOrEqual(0);
+       |                         ^
+    129|   move(over, down, 40);
+    130|   move(down, down, 8);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/31]⎯
+
+ FAIL  |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'whiskey_bottle' / 'retake'
+AssertionError: {"item":"whiskey_bottle","grip":"retake","id":"bought.1","paid":["whiskey_bottle"],"tick":2472,"hit":-1,"release":-1,"retake":-1,"dodge":-1,"taken":[],"spills":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458],"flow":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458,2459,2460,2461,2462,2463,2464,2465,2466,2467,2468,2469],"holds":"bought.1","where":"hand","temper":2,"pending":{"actor":"You","what":"turn"}}: expected -1 to be greater than or equal to 0
+ ❯ tests/paid-glass-b14881/pour.test.ts:128:25
+    126|   move(over, tip, 12);
+    127|   move(tip, over, 12);
+    128|   expect(hit, report()).toBeGreaterThanOrEqual(0);
+       |                         ^
+    129|   move(over, down, 40);
+    130|   move(down, down, 8);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/31]⎯
+
+ FAIL  |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'beer' / 'retake'
+AssertionError: {"item":"beer","grip":"retake","id":"bought.1","paid":["beer"],"tick":2632,"hit":-1,"release":-1,"retake":-1,"dodge":-1,"taken":[],"spills":[2608,2609,2610,2611,2612,2613,2614,2615,2616,2617,2618],"flow":[2608,2609,2610,2611,2612,2613,2614,2615,2616,2617,2618,2619,2620,2621,2622,2623,2624,2625,2626,2627,2628],"holds":"bought.1","where":"hand","temper":2,"pending":{"actor":"You","what":"turn"}}: expected -1 to be greater than or equal to 0
+ ❯ tests/paid-glass-b14881/pour.test.ts:128:25
+    126|   move(over, tip, 12);
+    127|   move(tip, over, 12);
+    128|   expect(hit, report()).toBeGreaterThanOrEqual(0);
+       |                         ^
+    129|   move(over, down, 40);
+    130|   move(down, down, 8);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/31]⎯
+
+ FAIL  |unit| tests/pour-episodes/pour.test.ts > Vince, one grip: 'sustained'
+ FAIL  |unit| tests/pour-episodes/pour.test.ts > Vince, one grip: 'below spacing'
+AssertionError: expected [] to deeply equal [ 1160 ]
+
+- Expected
++ Received
+
+- [
+-   1160,
+- ]
++ []
+
+ ❯ tests/pour-episodes/pour.test.ts:98:18
+     96|     else expect(flows[1]!.start - flows[0]!.start).toBeLessThan(spacin…
+     97|   }
+     98|   expect(events).toEqual(flows.slice(0, expected).map(f => f.start));
+       |                  ^
+     99| }, 120_000);
+    100|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/31]⎯
+
+ FAIL  |unit| tests/pour-episodes/pour.test.ts > Vince, one grip: 'separate'
+AssertionError: expected [] to deeply equal [ 1160, 1292 ]
+
+- Expected
++ Received
+
+- [
+-   1160,
+-   1292,
+- ]
++ []
+
+ ❯ tests/pour-episodes/pour.test.ts:98:18
+     96|     else expect(flows[1]!.start - flows[0]!.start).toBeLessThan(spacin…
+     97|   }
+     98|   expect(events).toEqual(flows.slice(0, expected).map(f => f.start));
+       |                  ^
+     99| }, 120_000);
+    100|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/31]⎯
+
+ FAIL  |unit| tests/pour-hearing/spacing.test.ts > Vince, one grip: 'one tick short'
+AssertionError: expected [] to deeply equal [ 1160 ]
+
+- Expected
++ Received
+
+- [
+-   1160,
+- ]
++ []
+
+ ❯ tests/pour-hearing/spacing.test.ts:96:18
+     94|   expect(dry).toBe(restart - duration);
+     95|   expect(dry).toBeGreaterThanOrEqual(Math.round(POUR.gapSeconds * conf…
+     96|   expect(events).toEqual(flows.slice(0, expected).map(f => f.start));
+       |                  ^
+     97|   expect(changes.slice(1).map(c => c.tick)).toEqual(events);
+     98|   expect(sounds).toEqual(events.map(t => [t, "Vince"]));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/31]⎯
+
+ FAIL  |unit| tests/pour-hearing/spacing.test.ts > Vince, one grip: 'exactly at spacing'
+AssertionError: expected [] to deeply equal [ 1160, 1250 ]
+
+- Expected
++ Received
+
+- [
+-   1160,
+-   1250,
+- ]
++ []
+
+ ❯ tests/pour-hearing/spacing.test.ts:96:18
+     94|   expect(dry).toBe(restart - duration);
+     95|   expect(dry).toBeGreaterThanOrEqual(Math.round(POUR.gapSeconds * conf…
+     96|   expect(events).toEqual(flows.slice(0, expected).map(f => f.start));
+       |                  ^
+     97|   expect(changes.slice(1).map(c => c.tick)).toEqual(events);
+     98|   expect(sounds).toEqual(events.map(t => [t, "Vince"]));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/31]⎯
+
+ FAIL  |unit| tests/whiskey-source/pour.test.ts > Vince: 'whiskey_bottle', spare 'none', release false → null
+ FAIL  |unit| tests/whiskey-source/pour.test.ts > Vince: 'whiskey_bottle', spare 'felt', release false → null
+ FAIL  |unit| tests/whiskey-source/pour.test.ts > Vince: 'whiskey_bottle', spare 'right', release false → null
+ FAIL  |unit| tests/whiskey-source/pour.test.ts > Vince: 'whiskey_bottle', spare 'right', release true → null
+ FAIL  |unit| tests/whiskey-source/pour.test.ts > Vince: 'bought.1', spare 'none', release false → 'bought.1'
+ FAIL  |unit| tests/whiskey-source/pour.test.ts > Vince: 'bought.1', spare 'none', release true → null
+ FAIL  |unit| tests/whiskey-source/pour.test.ts > Vince: 'bought.2', spare 'felt', release false → 'bought.2'
+ FAIL  |unit| tests/whiskey-source/pour.test.ts > Vince: 'bought.2', spare 'right', release false → 'bought.2'
+ FAIL  |unit| tests/whiskey-source/pour.test.ts > Vince: 'bought.2', spare 'right', release true → null
+AssertionError: expected -1 to be greater than or equal to 0
+ ❯ tests/whiskey-source/pour.test.ts:108:15
+    106|     }
+    107|   }
+    108|   expect(hit).toBeGreaterThanOrEqual(0);
+       |               ^
+    109|   expect(response).toBeGreaterThan(hit + 90);
+    110|   expect(w.sound.events.filter(e => e.id === "liquid.poured").map(e =>…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/31]⎯
+
+
+ Test Files  6 failed | 5 passed (11)
+      Tests  31 failed | 35 passed (66)
+   Start at  16:19:46
+   Duration  153.42s (transform 3.30s, setup 0ms, import 9.29s, tests 142.27s, environment 1ms)
+
+exit=1 elapsed=156s
+2026-12-20T16:22:19-07:00
+CLEAN after
