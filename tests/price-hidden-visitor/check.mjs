@@ -1,0 +1,37 @@
+// Offline checks against captured browser observations, never a new game.
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+const r=JSON.parse(readFileSync(process.argv[2],"utf8"));
+assert(r.complete && r.native && r.intent && r.cleanAtEnd && !r.errors.length && !r.faults.length);
+const hidden=r.dom.findIndex(([p,t,tr,,h])=>p==="game" && t==="visibilitychange" && tr && h);
+const up=r.dom.findIndex(([p,t,tr,f,h])=>p==="away" && t==="pointerup" && tr && f && !h);
+const visible=r.dom.findIndex(([p,t,tr,,h])=>p==="game" && t==="visibilitychange" && tr && !h);
+assert(0<hidden && hidden<up && up<visible);
+const prior=r.dom.slice(0,hidden).findLast(e=>e[1].startsWith("pointer"));
+const fresh=r.dom.slice(visible).find(e=>e[1].startsWith("pointer"));
+for(const e of [prior,fresh]) assert(e[0]==="game" && e[1]==="pointerdown" && e[2] && e[6]===1);
+const t=r.dom[hidden][5], n=t-prior[5];
+assert.equal(n,22);
+const sample=tick=>r.frames.find(e=>e.frame.tick===tick);
+const a=sample(t), b=sample(fresh[5]+n);
+assert(a.frame.phase==="press" && a.frame.hands.right.holds==="house_card" && a.frame.shop.card.selected==="lighter");
+assert(a.finger.hit.kind==="buy" && !a.finger.touching && a.finger.gapM<sample(t-1).finger.gapM);
+assert.deepEqual(a.finger,b.finger);
+const first=r.frames.find(e=>e.finger.touching);
+assert.equal(first.finger.hit.kind,"buy");
+assert.equal(first.frame.tick,fresh[5]+24);
+assert.equal(r.ledger[0][0],first.frame.tick);
+assert(r.frames.filter(e=>e.frame.tick<fresh[5]).every(e=>e.frame.cash===200 && e.frame.pot===30));
+const items=r.ledger.flatMap(([, ,q])=>[...q.orders,...q.held,...q.bought,...(q.serve?[q.serve]:[])]);
+assert(items.every(o=>o.uid==="bought.1" && o.item==="lighter"));
+const bought=r.ledger.find(([, ,q])=>q.bought.length);
+const charge=r.events.filter(([,e])=>e.kind==="money_spent");
+const ante=r.events.filter(([,e])=>e.kind==="ante_paid" && e.seat==="You");
+assert.equal(charge.length,1); assert.equal(ante.length,1);
+assert(charge[0][1].dollars===10 && charge[0][1].what==="lighter" && ante[0][1].dollars===10);
+assert(first.frame.tick<=charge[0][0] && charge[0][0]<bought[0] && bought[0]<ante[0][0]);
+const last=r.marks.at(-1);
+assert.deepEqual(last.goods.map(g=>g.slice(0,3)),[["bought.1","lighter","table"]]);
+assert(last.bought===1 && last.cash===180 && last.pot===40 && last.dealt===5 && last.pending.actor==="You");
+console.log({down:prior[5],hidden:t,gapMM:1000*a.finger.gapM,visible:r.dom[visible][5],fresh:fresh[5],
+  firstContact:first.frame.tick,charge:charge[0][0],delivery:bought[0],ante:ante[0][0],turn:last.tick});
