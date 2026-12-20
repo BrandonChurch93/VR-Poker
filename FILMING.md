@@ -196,7 +196,7 @@ vrPoker.setCamera(null);
 
 MEASURED (`node tools/lib/filming-check.mjs`, exit 0, on baa9cb42 with the changes that became d9651f8e; record `out/work/gate/filming-check.json`): opened at 1280x720 in the rough tier on `preset=hand.deal&line=E2.02`, frame 30 drawn through `setCamera([0.9, 1.35, 1.6], [0, 0.95, -0.6], 35)` is a different picture from the eyes' frame 30; after `setCamera(null)` the eyes' frame 30 comes back byte for byte; and the line E2.02 is among the take's sound events. `vrPoker.events()` gives the events up to the frame last drawn, so draw a frame before reading it.
 
-The free camera overrides fixed views. Call `setCamera` before each frame for a move, and `vrPoker.setCamera(null)` before a named `still`. With no override, `frame(i)` draws the seated eyes. Do not scrub with `step()`: it unloads the take.
+Section 5 gives the December 20 repeat of this check, including the two picture hashes. The free camera overrides fixed views. Call `setCamera` before each frame for a move, and `vrPoker.setCamera(null)` before a named `still`. With no override, `frame(i)` draws the seated eyes. Do not scrub with `step()`: it unloads the take.
 
 ## 3. Every event the game can be told to play
 
@@ -251,9 +251,32 @@ STATED: `npm run clip` mixes the take's sound events offline using `mix` in `con
 
 ## 5. What a frame costs
 
-Historical benchmark, December 15, 2026 (Journal, Status 536 and B8044). Current costs at both sizes are UNKNOWN. The original local JSON was not available for this audit. Before scheduling a render, measure again on the target machine and commit.
+### December 20, 2026: one frame from the seat
+
+MEASURED on clean commit `00b604d7f55381726b8322f3f995ce98c4a7d0b9`: frame 30 took **126.1 seconds at 1920x1080** and **355.1 seconds at 3840x2160**. Each film measurement was the first draw on a fresh page. The time for later frames, variation between runs and performance on a graphics card are UNKNOWN. Before scheduling a render, measure again on the target machine and revision.
+
+`node tools/lib/filming-check.mjs` built a fresh local copy and ran the three sizes in sequence. It exited 0 in 531.2 seconds wall time (530.6 seconds in the record). Each page used `hand.deal`, seed 1987, captions off. All three takes had the same SHA-256, 480 ticks and 241 frames. Line `E2.02` was in the sound events through frame 30 at every size. That checks the event, not audibility.
+
+| Size | Tier | Samples | Seat draw and PNG export | PNG bytes | Draw calls | Triangles |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| 1920x1080 | film | 16 | 126.091 s | 3,368,142 | 4,645 | 27,397,114 |
+| 3840x2160 | film | 16 | 355.056 s | 11,698,582 | 4,645 | 27,397,114 |
+| 1280x720 | rough | 4x MSAA, one pass | 15.894 s | 1,641,153 | 84 | 179,144 |
+
+The machine was `space-sandbox`, Intel Xeon at 2.90 GHz, 4 cores, 7.8 GB memory, Linux 6.1.155, Node 20.20.2. Chrome for Testing 159.0.8154.6 used ANGLE, Vulkan 1.3.0, SwiftShader Device (Subzero), in software.
+
+At 1280x720 only, `setCamera([0.9, 1.35, 1.6], [0, 0.95, -0.6], 35)` drew a different frame 30 in 3.734 seconds (1,583,932 bytes). After `setCamera(null)`, drawing frame 30 again returned the seat PNG byte for byte. The tool compares SHA-256 hashes (`freeDiffers` and `eyesComeBack` both true) and does not save a third picture or report a separate return time.
+
+- Seat and return SHA-256: `6b8d3455432f7dd69fd0fc87ace21bf147bc594e698c51d50640d11767ea7d61`.
+- Free camera SHA-256: `72e6ca30622c0841f7b4b24763850c1f74cfb05645de505bfc3244c943a397a9`.
+
+Local records only, not published: `out/work/gate/filming-check.json` (4,696 bytes, SHA-256 `419ea672ed4532d2f6b9c86e733d42c3038f43885abe4d8da6aab24fb27841c0`) and the PNGs beside it, `filming-check.<width>x<height>.eyes.png` and `filming-check.1280x720.free.png`. These paths are relative to the measurement checkout. The JSON includes the take and film PNG hashes.
 
 Preserve the previous records and pictures first. Run `node tools/lib/filming-check.mjs` without `--no-4k`. In `out/work/gate/filming-check.json`, check `pass`, `fourK` and three completed steps. Record the machine, commit, browser, renderer, samples and each film row’s `eyes.drawSeconds`. The timing includes drawing, PNG export, transfer and decoding the base64, not page load or take creation. The camera round trip is tested only at rough tier.
+
+### December 15, 2026: historical benchmark and projections
+
+The following figures are from Journal, Status 536 and B8044. The original December 15 local JSON was not available for this audit.
 
 The machine: 4 processors (Intel Xeon, 2.90 GHz), 7.8 GB of memory, no graphics card; headless Chrome for Testing 159.0.8154.6 drawing in software (SwiftShader); node 20.20.2. One frame, frame 30 of `preset=hand.deal&line=E2.02`, the eyes' view, captions off, by `node tools/lib/filming-check.mjs` (exit 0, 536 s for the three steps), on baa9cb42 with the changes that became d9651f8e:
 
@@ -265,7 +288,7 @@ The machine: 4 processors (Intel Xeon, 2.90 GHz), 7.8 GB of memory, no graphics 
 
 Besides the frame, MEASURED in the same run: the page loads in 5.6 to 6.9 s; a take of 480 ticks is made and loaded in 1.1 to 1.3 s.
 
-A film of 60 seconds at 30 pictures a second is 1,800 frames. Reckoned from the one frame above, not run:
+A film of 60 seconds at 30 pictures a second is 1,800 frames. These December 15 projections used the December 15 timings above. No such film was run:
 
 | Size | Tier | 1,800 frames on this machine |
 | --- | --- | --- |
