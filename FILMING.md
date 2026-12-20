@@ -209,7 +209,7 @@ A preset chooses where the night starts. MEASURED December 17, 2026, at eb9c2a44
 - The night: `?preset=night.first`, `?preset=night.later`, `?preset=night.later-after-bust`.
 - The moments of a hand: `?preset=hand.ante`, `?preset=hand.deal`, `?preset=hand.before-draw`, `?preset=hand.draw`, `?preset=hand.after-draw`, `?preset=hand.showdown`, `?preset=hand.pot`, and one whole hand: `?preset=hand.whole`.
 - The review hand and the keys: `?preset=review.hand`, `?preset=keys.offer`, `?preset=keys.hand`. In capture the review uses seed 27 even if another is supplied, with scripted decks, moves and dialogue for hand two. Omit `cards` to keep those decks. The keys presets default to seed 3.
-- The house card: `?preset=shop.card.in-hand`, `?preset=shop.card.held`, `?preset=shop.card.where-it-lies`.
+- The house card: `?preset=shop.card.in-hand`, `?preset=shop.card.held`, `?preset=shop.card.where-it-lies`. These presets supply their own hands and head. Only button presses from an added `script` are read. For a take with your own head or hand poses, use `night.later` with autoplay off instead.
 - All eighteen shop items in rows: `?preset=show.things`. To frame the whole collection use the `shop.things` camera at frame 4.
 
 A line: `line=` requests an ID from `script/lines.json` at the preset’s start (Sal 294, Vince 174, Donnie 189). The 657 rows include 598 lines, 12 cues and 47 sounds. Do not assume every ID produces a spoken caption.

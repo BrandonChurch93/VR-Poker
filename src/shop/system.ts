@@ -794,6 +794,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
     init(world: World, ctx: Ctx): void {
       delete world.shop.mountedImpact;
       delete world.shop.propFrost;
+      delete world.shop.salBareFeltAt;
       answers.clear();
       orders.clear();
       engine = withTheTablesAnswer(createShopEngine({
@@ -850,6 +851,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       for (const h of world.game.happenings) {
         if (h.kind === "night_started" && safeTick > 0) {
           answers.clear();
+          delete world.shop.salBareFeltAt;
           delete world.shop.propFrost;
           delete world.shop.sprayStream;
           workMemory.mist.left = workMemory.mist.right = null;
@@ -1078,8 +1080,10 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
 
       // Work on this tick, before the engine increments it. This also lets
       // keepStep, the spend reader and the table see each answer just once.
-      if (gate.nightOver) answers.clear();
-      else if (options.shopMomentPending) answers.advance(engine, world, options.shopMomentPending);
+      if (gate.nightOver) {
+        answers.clear();
+        delete world.shop.salBareFeltAt;
+      } else if (options.shopMomentPending) answers.advance(engine, world, options.shopMomentPending);
 
       // Step serve queue and recovery aligned with engine tick.
       engine.step(gate);

@@ -112,6 +112,12 @@ export class LastSteps {
         case "sal_fine":
           r.flight = { kind: "fine", since: tick };
           break;
+        case "sal_bare_felt":
+          // He saw no money after the original moment. Never retry this
+          // fine against a later payout or announce an act he didn't do.
+          world.shop.salBareFeltAt = tick;
+          this.queue.splice(i--, 1);
+          break;
         case "vince_take_item":
           if (held) r.flight = { kind: "take", since: tick, thing: held.id };
           else this.queue.splice(i--, 1);
@@ -128,7 +134,7 @@ export class LastSteps {
           break;
         }
         default:
-          // Bare felt, a protected or dropped item, or a dodge: no H2 line.
+          // A protected or dropped item, or a dodge: no H2 line.
           this.queue.splice(i--, 1);
       }
     }

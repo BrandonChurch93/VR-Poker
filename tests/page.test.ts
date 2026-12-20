@@ -264,6 +264,8 @@ describe("the page, by keyboard only", () => {
     expect(help).toMatch(/match what you owe.*add one more bet before the call settles/);
     expect(help).toMatch(/trigger to pinch.*squeeze the grip to make a fist.*either button to hold the house card in your left or right hand/);
     expect(help).toMatch(/other hand open.*Tap a category.*item tile.*Buy with your index finger.*Lift your finger between taps/);
+    expect(help).toMatch(/lighter, camera or hairspray.*hold the grip with the trigger up.*settles in your hand.*keep holding the grip and pull the trigger/);
+    expect(help).toMatch(/tracked hands.*last three fingers.*pinch your thumb and index finger/);
     expect(help).toContain("If the browser refuses the session, play on the page with a mouse.");
     expect(controls["Roll the dice"]).toMatch(/open felt.*press T.*button first/);
     expect(controls["Open a beer"]).toMatch(/open case.*opener.*cap pops/);

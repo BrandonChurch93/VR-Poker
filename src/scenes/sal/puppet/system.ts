@@ -1723,7 +1723,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const current = safeActionOf(s.action);
     // Addendum 001 §5.8. The shop runs after the men. Give his original reaction
     // up to three seconds to finish; never queue work or hold up a dealer beat.
-    const bareAt = me === "Sal" ? (world.shop as { salBareFeltAt?: number })?.salBareFeltAt : undefined;
+    const bareAt = me === "Sal" ? world.shop?.salBareFeltAt : undefined;
     const fresh = bareAt !== undefined && bareAt > (bareFeltSeen.get(world) ?? -1) && bareAt < T && T - bareAt <= 3 * second;
     const canGlance = (fresh || s.lookAt === "bare-felt") && bareAt !== undefined && !acting && !riding && !asked && s.lineId === null && !s.handback &&
       !s.queue.length && !s.awaits.length && !physical && !world.shop.serve && !priceWaitsFor(world, me, ctx.config);

@@ -11,7 +11,7 @@ const night = (gag?: string) =>
   startNight({ preset: "night.later", mode: "live", seed: 1987, autoplay: false, gag }).engine;
 // Only the producer's receipt is supplied. The live engine owns Sal, speech and the clock.
 const cue = (w: World, at = w.tick) => {
-  (w.shop as { salBareFeltAt?: number }).salBareFeltAt = at;
+  w.shop.salBareFeltAt = at;
 };
 
 describe("Sal cannot collect a fine (001, temper rule 8)", () => {

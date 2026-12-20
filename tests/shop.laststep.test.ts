@@ -36,13 +36,39 @@ function setup(step: LastStep = fine) {
 
 describe("a last step answers its particular incident only when it happened", () => {
   it("never fines the bare felt or takes the pot", () => {
-    const { engine, run, answers } = setup();
+    const { w, engine, run, answers } = setup();
     Object.assign(engine.wallet, { looseStacks: 0, rolls: 0, potDollars: 200 });
+    run(10);
+    expect(w.shop.salBareFeltAt).toBeUndefined();
     run(11);
+    expect(w.shop.salBareFeltAt).toBe(11);
     engine.wallet.looseStacks = 8;
     run(12);
+    expect(w.shop.salBareFeltAt).toBe(11);
+    expect(engine.wallet.looseStacks).toBe(8);
     expect(engine.pendingSpends).toEqual([]);
     expect(engine.wallet.potDollars).toBe(200);
+    expect(answers).toEqual([]);
+  });
+
+  it("waits for the incident's own line and Sal's hands, then sends just one silent look", () => {
+    const { w, engine, run, answers } = setup();
+    engine.mirrorWallet({ looseStacks: 0, rolls: 0, potDollars: 200 });
+    run(11, true);
+    expect(w.shop.salBareFeltAt).toBeUndefined();
+    w.men.Sal.busyUntil = 20;
+    run(18);
+    expect(w.shop.salBareFeltAt).toBeUndefined();
+    run(20);
+    engine.syncWorld(w);
+    expect(w.shop.salBareFeltAt).toBe(20);
+    run(21);
+    expect(w.shop.salBareFeltAt).toBe(20);
+    engine.mirrorWallet({ looseStacks: 8, rolls: 0, potDollars: 200 });
+    run(95);
+    expect(w.shop.salBareFeltAt).toBe(20);
+    expect(engine.wallet).toMatchObject({ looseStacks: 8, rolls: 0, potDollars: 200 });
+    expect(engine.pendingSpends).toEqual([]);
     expect(answers).toEqual([]);
   });
 
@@ -85,6 +111,7 @@ describe("a last step answers its particular incident only when it happened", ()
     expect(answers).toHaveLength(1);
     expect(answers[0]).toMatchObject({ event: "temper.sal.3", tick: 72, answerTo: { event: fine.event, tick: 10 } });
     expect(engine.pendingSpends).toHaveLength(1);
+    expect(w.shop.salBareFeltAt).toBeUndefined();
   });
 
   it.each(["protected", "dropped", "wrong order", "wrong object", "not taken", "hand ended", "caught"] as const)(

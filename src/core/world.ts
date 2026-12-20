@@ -1129,6 +1129,8 @@ export interface ShopSlice {
   lighterThing?: string;
   /** The active nozzle, even when the first sound row is older than the effects log. */
   sprayStream?: { thing: string | null; since: number };
+  /** Last time Sal found no stack to fine tonight. A silent look, not a debt. */
+  salBareFeltAt?: number;
   /** The extinguisher's blast, kept three seconds past its end while the cloud clears, or null. */
   blast: ShopBlast | null;
   /** The tick of the camera's last flash tonight, or null. */
