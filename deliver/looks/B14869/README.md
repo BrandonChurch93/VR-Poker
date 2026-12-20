@@ -24,3 +24,19 @@ shaders.log supersedes the early rough-partial.log snapshot of that same invocat
 | film | 216 | 108 | 116,83,59 | 177,478 |
 
 Fresh build:play stamped the exact SHA with an empty changes field. Strict local hostcheck passed 14/14; cleanBuild=false means --skip-build reused that immediately preceding build, not a different checkout. Site 143,808,632 bytes, first load 7,396,641 bytes, 101 files requested through game readiness, all local. No live deployment, no live-address XR claim. Stock determinism passed all six checks.
+
+## Changed paths
+
+Typecheck passed. The single worker ran all 15 selected changed files in one invocation: 97/97 passed, 172 seconds wall time. Alongside the two shader tests that makes 99/99 in the selected scope, not a claim about the entire suite. changed.log.gz is the unabridged log; changed-summary.log shows counts, final exit and SHA-256 of the uncompressed stream.
+
+| Group | Passing |
+|---|---:|
+| Beer-source and case-entry | 10 + 4 |
+| Dart hearing and controller receipts | 23 + 3 |
+| Dice hearing, recheck and twin | 19 + 3 + 2 |
+| Empty approach | 2 |
+| Pour episodes, flow and spacing | 3 + 3 + 2 |
+| Rank arm and interruptions | 4 + 14 |
+| Release drop and plates | 1 + 4 |
+
+The receipt tests use simulated controller samples, not hardware; case-entry verifies grip via simulated joints/controllers, not reach distance. Hearing units use constructed events. Scripted hands and explicit purchase or use presses such as the beer press control and dice-twin purchase are not physical input evidence. No tests were swapped in from the private join or from another branch.
