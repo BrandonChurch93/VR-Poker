@@ -549,3 +549,123 @@ MEASURED Sal HandSteps [top_up v0]: touchDist=18.6mm longest=52.7mm dur=0.93s ga
      [33m[2m✓[22m[39m film: on night.first seed 2 every pose copied back is the pose made again, number for number [33m 132078[2mms[22m[39m
      [33m[2m✓[22m[39m film: on night.first seed 2 every asking left out, made all the same, gives the six numbers kept [33m 122328[2mms[22m[39m
      [33m[2m✓[22m[39m film: on night.first seed 2 the body's tree is built by itself no more than 111 times in one draw and 0.361 times a draw over the night [33m 121065[2mms[22m[39m
+[90mstdout[2m | tests/men.rowswhole.test.ts[2m > [22m[2mthe rows whole: config.game.orderedRowsWhole[2m > [22m[2mwith the key true: Sal's ordered rows run whole, no order is dropped, the player's step is never held, and a row holds no step longer than its own length
+[22m[39mMEASURED key true, seed 2: 13 hands (key false 13), 99.7 s a hand between starts, mean (key false 87.9), last tick 75121 (66601); Sal's ordered actions with a built row 155, whole 155, the row longer than the engine's seconds in 143; rows that held a step 110, 148.4 s in all, the longest 3.07 s at Sal|deal the draw|7|64444; by seat {"Donnie":2029,"Sal":6112,"Vince":764}; orders that waited in his queue 5, 12.3 s in all, the longest 5.27 s; for the player 3, for a man take a fold Vince, call ; dropped 0
+MEASURED key true, seed 3: 18 hands (key false 18), 99.4 s a hand between starts, mean (key false 89), last tick 107945 (96393); Sal's ordered actions with a built row 231, whole 231, the row longer than the engine's seconds in 212; rows that held a step 176, 248.1 s in all, the longest 3.23 s at Sal|deal the draw|7|44672; by seat {"Donnie":3055,"Sal":10039,"Vince":1794}; orders that waited in his queue 7, 7.4 s in all, the longest 1.67 s; for the player 6, for a man take a fold Donnie; dropped 0
+MEASURED key true, seed 1987: 23 hands (key false 23), 94.5 s a hand between starts, mean (key false 82.7), last tick 130035 (114115); Sal's ordered actions with a built row 285, whole 285, the row longer than the engine's seconds in 259; rows that held a step 201, 271.3 s in all, the longest 3.32 s at Sal|deal the draw|7|49016; by seat {"Donnie":3555,"Sal":11205,"Vince":1520}; orders that waited in his queue 6, 6.4 s in all, the longest 3 s; for the player 5, for a man fold ; dropped 0
+
+ [31m❯[39m [30m[43m nights [49m[39m tests/men.rowswhole.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 337637[2mms[22m[39m
+     [32m✓[39m the key is false today[32m 2[2mms[22m[39m
+[31m     [31m×[31m with the key false the three nights are the standing ones, no step waits at the gate and nothing of it is written[39m[33m 37238[2mms[22m[39m
+     [33m[2m✓[22m[39m with the key true: Sal's ordered rows run whole, no order is dropped, the player's step is never held, and a row holds no step longer than its own length [33m 300395[2mms[22m[39m
+[90mstdout[2m | tests/men.lookstand.test.ts[2m > [22m[2mthe men: a new look and the stand-in's own from-point (lookFromStand)[2m > [22m[2mseed 2: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives
+[22m[39mMEASURED seed 2: last tick 66601; 2067 new looks, 305 begun under 0.6 s after the look before; of those, first step turning the drawn head over 0.5 rad: 34 (by the old rule 34); the largest such first step 1.3794 rad (Sal at tick 23804, 16 ticks after the look before began); looks whose lookFromStand is not the old slice's headPointNow: 0
+
+[90mstdout[2m | tests/men.lookstand.test.ts[2m > [22m[2mthe men: a new look and the stand-in's own from-point (lookFromStand)[2m > [22m[2mseed 3: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives
+[22m[39mMEASURED seed 3: last tick 96393; 3011 new looks, 466 begun under 0.6 s after the look before; of those, first step turning the drawn head over 0.5 rad: 42 (by the old rule 42); the largest such first step 1.3590 rad (Sal at tick 71964, 4 ticks after the look before began); looks whose lookFromStand is not the old slice's headPointNow: 0
+
+[90mstdout[2m | tests/men.lookstand.test.ts[2m > [22m[2mthe men: a new look and the stand-in's own from-point (lookFromStand)[2m > [22m[2mseed 1987: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives
+[22m[39mMEASURED seed 1987: last tick 114115; 3588 new looks, 545 begun under 0.6 s after the look before; of those, first step turning the drawn head over 0.5 rad: 50 (by the old rule 50); the largest such first step 1.2420 rad (Vince at tick 63056, 16 ticks after the look before began); looks whose lookFromStand is not the old slice's headPointNow: 0
+
+ [31m❯[39m [30m[43m nights [49m[39m tests/men.lookstand.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[33m 177222[2mms[22m[39m
+[31m     [31m×[31m seed 2: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives[39m[33m 42495[2mms[22m[39m
+[31m     [31m×[31m seed 3: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives[39m[33m 59302[2mms[22m[39m
+[31m     [31m×[31m seed 1987: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives[39m[33m 75424[2mms[22m[39m
+[90mstdout[2m | tests/world.hand.skin.seat.test.ts[2m > [22m[2mB2089 (3) player hand skin and cuffs from the seat vs H5[2m > [22m[2mkeeps player right hand skin and cuffs within H5 bars on rough from the seat
+[22m[39m[B2089 rough] right_hand={"pixels":7682,"median":[211,149,118],"over240RedPercent":2.9,"saturation":0.44,"luma5_50_95":[75,159,178],"lumaSpread":102} left_hand={"pixels":8279,"median":[219,159,127],"over240RedPercent":8.6,"saturation":0.41,"luma5_50_95":[92,169,211],"lumaSpread":119} cuffs={"pixels":12997,"median":[81,81,93],"over240RedPercent":0,"saturation":0.14,"luma5_50_95":[38,81,109],"lumaSpread":71} | H5 right_hand={"pixels":105340,"median":[212,148,121],"over240RedPercent":21.3,"saturation":0.42,"luma5_50_95":[76,159,201],"lumaSpread":125} H5 right_cuff={"pixels":129232,"median":[83,89,110],"over240RedPercent":0,"saturation":0.24,"luma5_50_95":[54,89,151],"lumaSpread":97}
+
+[90mstdout[2m | tests/world.hand.skin.seat.test.ts[2m > [22m[2mB2089 (3) player hand skin and cuffs from the seat vs H5[2m > [22m[2mkeeps player right hand skin and cuffs within H5 bars on film from the seat
+[22m[39m[B2089 film] right_hand={"pixels":7576,"median":[210,149,118],"over240RedPercent":3.2,"saturation":0.43,"luma5_50_95":[73,159,179],"lumaSpread":105} left_hand={"pixels":8394,"median":[218,159,127],"over240RedPercent":8.9,"saturation":0.41,"luma5_50_95":[93,169,211],"lumaSpread":118} cuffs={"pixels":12928,"median":[93,94,105],"over240RedPercent":0,"saturation":0.12,"luma5_50_95":[49,94,123],"lumaSpread":73} | H5 right_hand={"pixels":105340,"median":[212,148,121],"over240RedPercent":21.3,"saturation":0.42,"luma5_50_95":[76,159,201],"lumaSpread":125} H5 right_cuff={"pixels":129232,"median":[83,89,110],"over240RedPercent":0,"saturation":0.24,"luma5_50_95":[54,89,151],"lumaSpread":97}
+
+ [32m✓[39m [30m[43m nights [49m[39m tests/world.hand.skin.seat.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 24431[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps player right hand skin and cuffs within H5 bars on rough from the seat [33m 20946[2mms[22m[39m
+[90mstdout[2m | tests/scene.sal.b931-gather.test.ts[2m > [22m[2mB931 (2): Sal gathers the cards with his hand on them (list-read hand.whole seeds 2, 5, 9)[2m > [22m[2mhand.whole film seed 2: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60)
+[22m[39mMEASURED B931(2) gather (film, seed 2): moves=27, idleAtGather=0, noSteps=0, leftEarly=0, over60=0, longest=50.0mm | seed 2: pot=9119 hand_ended=9239 (+120) sal="gather the cards" [9240..9348] moves=27 | its own night; the rough man's giver asked beside: 144 moves, 0 answered otherwise
+
+[90mstdout[2m | tests/scene.sal.b931-gather.test.ts[2m > [22m[2mB931 (2): Sal gathers the cards with his hand on them (list-read hand.whole seeds 2, 5, 9)[2m > [22m[2mhand.whole film seed 5: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60)
+[22m[39mMEASURED B931(2) gather (film, seed 5): moves=27, idleAtGather=0, noSteps=0, leftEarly=0, over60=0, longest=50.0mm | seed 5: pot=11811 hand_ended=11949 (+138) sal="gather the cards" [11952..12060] moves=27 | its own night; the rough man's giver asked beside: 149 moves, 0 answered otherwise
+
+[90mstdout[2m | tests/scene.sal.b931-gather.test.ts[2m > [22m[2mB931 (2): Sal gathers the cards with his hand on them (list-read hand.whole seeds 2, 5, 9)[2m > [22m[2mhand.whole film seed 9: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60)
+[22m[39mMEASURED B931(2) gather (film, seed 9): moves=30, idleAtGather=0, noSteps=0, leftEarly=0, over60=0, longest=50.0mm | seed 9: pot=10375 hand_ended=10513 (+138) sal="gather the cards" [10516..10624] moves=30 | its own night; the rough man's giver asked beside: 137 moves, 0 answered otherwise
+
+[90mstdout[2m | tests/scene.sal.b931-gather.test.ts[2m > [22m[2mB931 (2): Sal gathers the cards with his hand on them (list-read hand.whole seeds 2, 5, 9)[2m > [22m[2mhand.whole rough seed 2: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60)
+[22m[39mMEASURED B931(2) gather (rough, seed 2): moves=27, idleAtGather=0, noSteps=0, leftEarly=0, over60=0, longest=50.0mm | seed 2: pot=9119 hand_ended=9239 (+120) sal="gather the cards" [9240..9348] moves=27 | the film row's night (read once): the rough man's giver answered all 144 moves asked in it as the film man's did
+
+[90mstdout[2m | tests/scene.sal.b931-gather.test.ts[2m > [22m[2mB931 (2): Sal gathers the cards with his hand on them (list-read hand.whole seeds 2, 5, 9)[2m > [22m[2mhand.whole rough seed 5: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60)
+[22m[39mMEASURED B931(2) gather (rough, seed 5): moves=27, idleAtGather=0, noSteps=0, leftEarly=0, over60=0, longest=50.0mm | seed 5: pot=11811 hand_ended=11949 (+138) sal="gather the cards" [11952..12060] moves=27 | its own night, always (B4379 (1)); the film man's giver asked beside: 149 moves, 0 answered otherwise | OWN NIGHT: moves=27, idleAtGather=0, noSteps=0, leftEarly=0, over60=0, longest=50.000000mm, seed 5: pot=11811 hand_ended=11949 (+138) sal="gather the cards" [11952..12060] moves=27 | BY THE REASONING (the film row's night, 149 moves asked, 0 answered otherwise): moves=27, idleAtGather=0, noSteps=0, leftEarly=0, over60=0, longest=50.000000mm, seed 5: pot=11811 hand_ended=11949 (+138) sal="gather the cards" [11952..12060] moves=27
+
+[90mstdout[2m | tests/scene.sal.b931-gather.test.ts[2m > [22m[2mB931 (2): Sal gathers the cards with his hand on them (list-read hand.whole seeds 2, 5, 9)[2m > [22m[2mhand.whole rough seed 9: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60)
+[22m[39mMEASURED B931(2) gather (rough, seed 9): moves=30, idleAtGather=0, noSteps=0, leftEarly=0, over60=0, longest=50.0mm | seed 9: pot=10375 hand_ended=10513 (+138) sal="gather the cards" [10516..10624] moves=30 | the film row's night (read once): the rough man's giver answered all 137 moves asked in it as the film man's did
+
+ [32m✓[39m [30m[43m nights [49m[39m tests/scene.sal.b931-gather.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 67366[2mms[22m[39m
+     [33m[2m✓[22m[39m hand.whole film seed 2: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60) [33m 15018[2mms[22m[39m
+     [33m[2m✓[22m[39m hand.whole film seed 5: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60) [33m 18741[2mms[22m[39m
+     [33m[2m✓[22m[39m hand.whole film seed 9: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60) [33m 14335[2mms[22m[39m
+     [33m[2m✓[22m[39m hand.whole rough seed 5: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60) [33m 18295[2mms[22m[39m
+[90mstdout[2m | tests/table.firstcall.test.ts[2m > [22m[2mthe first call of freePlaceNear inside a tick (warm.ts, warmFreePlace; B1768, 2)[2m > [22m[2mTHE BAR: the first call inside a tick costs no more than twice the median of 200 calls, one in each tick: the keys in the hand asked for (0.44, 0), in processes of their own
+[22m[39mthe keys asked (0.44, 0), no margin, one call in each of 200 ticks, in 3 processes of their own, MEASURED in Node (Headset: UNKNOWN): the first calls 3.78, 3.61, 3.60 ms, the medians 3.142, 3.143, 3.189 ms (the least first call is 1.15 times the middle median), the worst calls 4.18, 4.48, 3.91 ms, over 2.0 ms 200, 200, 200 of 200, the set-up 277, 315, 274 ms; answered (0.2414, 0.0368)
+
+[90mstdout[2m | tests/table.firstcall.test.ts[2m > [22m[2mthe first call of freePlaceNear inside a tick (warm.ts, warmFreePlace; B1768, 2)[2m > [22m[2mthe first call inside a tick makes anew no outline of a thing that lies as the table's set-up laid it: those are kept at the set-up, outside any tick
+[22m[39mthe first call inside a tick after the hand is dealt and the keys are taken, MEASURED in Node (Headset: UNKNOWN): 137 things, 21 of them not as the set-up laid them; outlines made anew in the call 20, of things that lie as the set-up laid them 0; kept outlines read 226
+
+[90mstdout[2m | tests/table.firstcall.test.ts[2m > [22m[2mthe first call of freePlaceNear inside a tick (warm.ts, warmFreePlace; B1768, 2)[2m > [22m[2mthe first call of each other form in this process, printed with its median; no bar is in these lines
+[22m[39mroll.You.0 asked (0.44, 0), margin 0 mm, MEASURED in Node (Headset: UNKNOWN): the first 3.91 ms, the median 3.591 ms (1.09 times), the worst 5.00 ms, 200 of 200 over 2.0 ms
+glass.You asked (-0.09, 0.34), margin 0 mm, MEASURED in Node (Headset: UNKNOWN): the first 1.43 ms, the median 1.193 ms (1.19 times), the worst 1.73 ms, 0 of 200 over 2.0 ms
+stack.You.0 asked (-0.09, 0.34), margin 0 mm, MEASURED in Node (Headset: UNKNOWN): the first 0.73 ms, the median 0.566 ms (1.28 times), the worst 0.79 ms, 0 of 200 over 2.0 ms
+house_card asked (0.3, 0.2), margin 0 mm, MEASURED in Node (Headset: UNKNOWN): the first 0.83 ms, the median 0.595 ms (1.39 times), the worst 1.89 ms, 0 of 200 over 2.0 ms
+keys asked (0.44, 0), margin 10 mm, MEASURED in Node (Headset: UNKNOWN): the first 0.97 ms, the median 0.754 ms (1.29 times), the worst 1.36 ms, 0 of 200 over 2.0 ms
+stack.You.0 asked (-0.09, 0.34), margin 10 mm, MEASURED in Node (Headset: UNKNOWN): the first 1.42 ms, the median 1.343 ms (1.05 times), the worst 1.95 ms, 0 of 200 over 2.0 ms
+
+ [32m✓[39m [30m[43m nights [49m[39m tests/table.firstcall.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 7819[2mms[22m[39m
+     [33m[2m✓[22m[39m THE BAR: the first call inside a tick costs no more than twice the median of 200 calls, one in each tick: the keys in the hand asked for (0.44, 0), in processes of their own [33m 5764[2mms[22m[39m
+     [33m[2m✓[22m[39m the first call of each other form in this process, printed with its median; no bar is in these lines [33m 1925[2mms[22m[39m
+[90mstdout[2m | tests/table.reserve-price.test.ts[2m > [22m[2mSal takes one ten directly from the rail for a lighter without breaking the player's roll
+[22m[39mRESERVE PRICE {
+  buy: [33m48568[39m,
+  events: [ [32m'money_spent'[39m ],
+  receipts: [ [32m'stack.Vince.6'[39m ],
+  touch: [33m48692[39m,
+  release: [33m48812[39m,
+  rides: [33m120[39m,
+  gap: [33m0.012000095691917618[39m,
+  flying: [33m49022[39m,
+  landed: [33m49101[39m,
+  through: [33m54168[39m
+}
+
+ [32m✓[39m [30m[43m nights [49m[39m tests/table.reserve-price.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 89519[2mms[22m[39m
+   [33m[2m✓[22m[39m Sal takes one ten directly from the rail for a lighter without breaking the player's roll [33m 89518[2mms[22m[39m
+[90mstdout[2m | tests/scene.sal.b798-holdsteps.test.ts[2m > [22m[2mB798 (3) & B815: Sal sip, look-at-his-cards, show-his-cards hold steps <= 60 mm/tick[2m > [22m[2mfilm and rough: every tick of sip, look-at-his-cards, and show-his-cards has hold step <= 60 mm and duration growth <= 0.30 s
+[22m[39mMEASURED B798 [film sal.action.sip.1]: steps=63 dur=4.200s (+0.200s), maxL=46.7mm@s32, maxR=52.9mm@s1
+MEASURED B798 [film sal.action.sip.2]: steps=75 dur=5.000s (+0.200s), maxL=58.8mm@s34, maxR=56.5mm@s53
+MEASURED B798 [film sal.action.sip.3]: steps=58 dur=3.867s (+1.067s), maxL=33.1mm@s16, maxR=59.7mm@s57
+MEASURED B798 [film sal.action.look-at-his-cards.1]: steps=53 dur=3.533s (+0.000s), maxL=42.0mm@s49, maxR=5.5mm@s5
+MEASURED B798 [film sal.action.look-at-his-cards.2]: steps=40 dur=2.667s (+0.000s), maxL=31.4mm@s2, maxR=35.7mm@s2
+MEASURED B798 [film sal.action.look-at-his-cards.3]: steps=53 dur=3.533s (+0.200s), maxL=42.0mm@s25, maxR=7.0mm@s4
+MEASURED B798 [film sal.action.show-his-cards.1]: steps=45 dur=3.000s (+0.000s), maxL=42.8mm@s8, maxR=20.8mm@s24
+MEASURED B798 [rough sal.action.sip.1]: steps=63 dur=4.200s (+0.200s), maxL=46.9mm@s32, maxR=52.9mm@s1
+MEASURED B798 [rough sal.action.sip.2]: steps=75 dur=5.000s (+0.200s), maxL=58.9mm@s34, maxR=56.5mm@s53
+MEASURED B798 [rough sal.action.sip.3]: steps=58 dur=3.867s (+1.067s), maxL=33.3mm@s16, maxR=59.7mm@s57
+MEASURED B798 [rough sal.action.look-at-his-cards.1]: steps=53 dur=3.533s (+0.000s), maxL=42.0mm@s49, maxR=5.5mm@s5
+MEASURED B798 [rough sal.action.look-at-his-cards.2]: steps=40 dur=2.667s (+0.000s), maxL=31.4mm@s2, maxR=35.7mm@s2
+MEASURED B798 [rough sal.action.look-at-his-cards.3]: steps=53 dur=3.533s (+0.200s), maxL=42.0mm@s25, maxR=7.0mm@s4
+MEASURED B798 [rough sal.action.show-his-cards.1]: steps=45 dur=3.000s (+0.000s), maxL=42.8mm@s8, maxR=20.8mm@s24
+
+[90mstdout[2m | tests/scene.sal.b798-holdsteps.test.ts[2m > [22m[2mB798 (3) & B815: Sal sip, look-at-his-cards, show-his-cards hold steps <= 60 mm/tick[2m > [22m[2mhand.whole seed 2 (list-read, rough): 0 hold steps > 60 mm/tick during sip, look at his cards, or show his cards
+[22m[39mMEASURED B798 hand.whole seed 2 (list-read): checkedTicks=341, over60=0, max=52.9mm (sip#0 R@6624)
+
+[90mstdout[2m | tests/scene.sal.b798-holdsteps.test.ts[2m > [22m[2mB798 (3) & B815: Sal sip, look-at-his-cards, show-his-cards hold steps <= 60 mm/tick[2m > [22m[2mhand.whole seed 5 (list-read, rough): 0 hold steps > 60 mm/tick during sip, look at his cards, or show his cards
+[22m[39mMEASURED B798 hand.whole seed 5 (list-read): checkedTicks=310, over60=0, max=59.4mm (sip#2 R@7080)
+
+[90mstdout[2m | tests/scene.sal.b798-holdsteps.test.ts[2m > [22m[2mB798 (3) & B815: Sal sip, look-at-his-cards, show-his-cards hold steps <= 60 mm/tick[2m > [22m[2mhand.whole seed 9 (list-read, rough): 0 hold steps > 60 mm/tick during sip, look at his cards, or show his cards
+[22m[39mMEASURED B798 hand.whole seed 9 (list-read): checkedTicks=82, over60=0, max=47.6mm (look at his cards#2 L@5064)
+
+ [32m✓[39m [30m[43m nights [49m[39m tests/scene.sal.b798-holdsteps.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 43211[2mms[22m[39m
+     [33m[2m✓[22m[39m hand.whole seed 2 (list-read, rough): 0 hold steps > 60 mm/tick during sip, look at his cards, or show his cards [33m 15368[2mms[22m[39m
+     [33m[2m✓[22m[39m hand.whole seed 5 (list-read, rough): 0 hold steps > 60 mm/tick during sip, look at his cards, or show his cards [33m 14395[2mms[22m[39m
+     [33m[2m✓[22m[39m hand.whole seed 9 (list-read, rough): 0 hold steps > 60 mm/tick during sip, look at his cards, or show his cards [33m 12602[2mms[22m[39m
+[90mstdout[2m | tests/faces.eased-step.test.ts[2m > [22m[2mB1298 (4): face easing between 15 Hz steps (mouth, lids, brows, laugh)[2m > [22m[2mmeasures per-frame CPU cost of eased vs stepped across all 3 men
+[22m[39mMEASURED B1298 (4) CPU cost (3 men / frame, 1200 frames): stepped=0.1852 ms, eased=0.1626 ms, delta=-0.0226 ms
+
+ [32m✓[39m [30m[43m nights [49m[39m tests/faces.eased-step.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 544[2mms[22m[39m
+     [33m[2m✓[22m[39m measures per-frame CPU cost of eased vs stepped across all 3 men [33m 420[2mms[22m[39m
