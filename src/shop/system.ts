@@ -45,6 +45,7 @@ import { rocketLiesOnTheFelt, shopRocketOf } from "./rocket";
 import { keepStep, newKeepMemory } from "./vincekeeps";
 import { crackerJolt, placeOfThing, rocketJolt } from "./jolt";
 import { stepMountedImpact } from "./impacts/flight";
+import { stepPropFrost } from "./propfrost";
 import { cigarStep, newCigarMemory } from "./cigar";
 import { askCatch, CATCH, newStickMemory, STICK, sticksStep } from "./stuck";
 import { coinsStep, newCoinMemory, writeCoins } from "./coins";
@@ -779,6 +780,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
     cardTouch: () => touch.last(),
     init(world: World, ctx: Ctx): void {
       delete world.shop.mountedImpact;
+      delete world.shop.propFrost;
       answers.clear();
       orders.clear();
       engine = withTheTablesAnswer(createShopEngine({
@@ -834,6 +836,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       for (const h of world.game.happenings) {
         if (h.kind === "night_started" && safeTick > 0) {
           answers.clear();
+          delete world.shop.propFrost;
           engine.onNewNight();
           flameOwner = undefined;
           coinMemory = newCoinMemory();
@@ -1099,6 +1102,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       // Mirror world.shop (including temper, vinceDodging, boomboxPlaying, spends) and new sound hooks.
       soundCursor = engine.syncWorld(world, soundCursor);
       stepMountedImpact(world, safeTick, engine.config.clock.tickHz);
+      // The visible blast starts and ends on the just-published tick (engine.step advanced it).
+      stepPropFrost(world, engine.tick, workMemory.squeezing, engine.config);
       // Snapshot only when the table needs to recount. Never expose the shop's mutable map to the world.
       if (world.shop.retireQuarters?.length && pendingPickups) world.shop.reservedQuarters = [...pendingPickups.keys()];
       else if (world.shop.reservedQuarters) delete world.shop.reservedQuarters;

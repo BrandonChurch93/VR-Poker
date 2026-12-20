@@ -1032,6 +1032,8 @@ export interface ShopCardFace {
 
 /** world.shop, owned by src/shop (Phase 6). */
 export interface ShopSlice {
+  /** Extinguisher contact on a loose prop. Point and normal are local to the thing; until is exclusive. */
+  propFrost?: { id: string; kind: string; at: Vec3; normal: Vec3; until: number }[];
   /** Mounted only. Each contact belongs to one segment; the table reads it on the next step. */
   mountedImpact?: {
     flight: ShopRocket;

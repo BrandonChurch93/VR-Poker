@@ -18,8 +18,8 @@
 //
 // NOT HERE (said, not hidden): no light falls on the room, the men or the hands from any of these (the flare's
 // light is the world light's; these are small or short); frost, soot and wet on a man and his hair are his own
-// model's (world.shop.marks, world.shop.hair: no man's drawer reads them yet); a thing the blast hits is not
-// frosted; nothing jumps when the string goes off and the rocket knocks into nothing (the table is the one writer
+// model's (world.shop.marks, world.shop.hair); the room draws the blast's frost on things (world.shop.propFrost).
+// Nothing jumps when the string goes off and the rocket knocks into nothing (the table is the one writer
 // of world.things). The cloud of the
 // extinguisher hangs before the horn where the extinguisher is NOW: the world keeps no place of the blast, so a
 // tank carried off within the three seconds takes its thinning cloud along.
