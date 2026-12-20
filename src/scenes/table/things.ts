@@ -2055,6 +2055,13 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
       t.v[1] = 0;
     }
     t.data.on = ground.name;
+    // A straight, spinless opener drop keeps the hand's tilt until sleep
+    // unless we settle it on contact. In between, the low-card check sees
+    // a bounding sphere instead of the resting box and can slide it sideways
+    // even when both the tilted and laid outlines are clear (B14849).
+    if (ground.name === "felt" && t.kind === "bottle_opener" &&
+        t.v[0] === 0 && t.v[2] === 0 && t.w[0] === 0 && t.w[1] === 0 && t.w[2] === 0 &&
+        (t.q[0] !== 0 || t.q[2] !== 0)) settleTurn(t, kind);
   }
   // The ceiling: the room's; the doorway's head and the alcove's are lower. Under a big thing (the shelf) it goes no higher than its underside.
   let ceiling = ceilingAt(z, r);
