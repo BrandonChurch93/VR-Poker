@@ -17,6 +17,7 @@ The top-level tests/shop.*.test.ts inventory is 203 paths. Of these, 191 are in 
 | A | Priority checks | 5/5 | 142/142 | 253.52 s |
 | B | a–d | 45/46 | 616/618, one expected failure, one unexpected failure | 704.51 s |
 | C | e–l | 44/44 | 442/442 | 490.49 s |
+| D | m–r | 48/49 | 413/431, three expected failures, 15 unexpected failures | 419.67 s |
 
 Group A: comeback 4, items 8, joined-comeback 73, reaction-matrix boundaries 5 and others 52. No failures or skips. The joined suite uses scripted purchase and item actions, checks protected pieces and balances after the hand, and requires the next deal. A green result does not establish mouse targeting for those scripted uses.
 
@@ -27,3 +28,7 @@ Group B, shop.broken-cap.test.ts:152 calling order at line 85, seed 7 (B12335). 
 The other two cases in this file passed, including seed 1987's queued lighter. The plate implementation (src/shop/plate.ts, plateFromWorld) returns BUY if no visible order or serve and no refusal badge are present. The output does not report wallet, pending poker decision or refusal reason at the fresh press. It cannot distinguish a game regression from a stale autoplay assumption. No retry. The separate expected failure is the existing shop.drawnhead-asks.test.ts B4501/B4556 case.
 
 Historical comparison only: [the main journal](https://github.com/BrandonChurch93/VR-Poker/blob/27af80417d6c9bef9e6599cce8eebe082e8df9ec/kit/PROGRESS.md) records B14332 (48f8bc7731a5) and B14559 (57ebd8933ef2). In that seed-7 route the unpaid lighter expired with $30 at 13087, the wallet emptied at 16264, shards were cleared at 17600 and the retry was refused at 17602. This matches the failing scenario, not evidence of a newly introduced regression. Those historical ticks and balances are not measurements from B.log.
+
+## No-money checks
+
+All 15 group D failures are assertions in shop.nomoney.test.ts (19/34 passed; SHA-256 a7eba83086cc846cace884485589b298d6dceecf6463dee8a243acf617dc4d92). In log order, the nine order/plate scenarios were seeds 18, 41, 198, 35, 22, 93, 122, 51, 30. The six reply scenarios were 18, 41, 198, 35, 22 and 166. The details differ by case: seed 18, for example, produced a boombox row instead of the expected hairspray. These are not 15 proven payment bugs. Compare B14294 and B14714 in [the main journal](https://github.com/BrandonChurch93/VR-Poker/blob/27af80417d6c9bef9e6599cce8eebe082e8df9ec/kit/PROGRESS.md): both recorded the same pass count. No claim that every historical value is identical. The three separately expected failures are shop.print.test.ts B2025 (two) and B2343. In group C the six shop.fuzz cases passed.
