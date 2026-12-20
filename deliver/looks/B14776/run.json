@@ -1,0 +1,4477 @@
+{
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "width": 960,
+  "height": 540,
+  "errors": [],
+  "rows": [
+    {
+      "before": {
+        "tick": 3569,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 1,
+        "stage": "ante",
+        "ask": {
+          "actor": "You",
+          "what": "ante"
+        },
+        "round": null,
+        "call": 0,
+        "pot": 30,
+        "total": 800,
+        "cash": {
+          "Donnie": 190,
+          "You": 200,
+          "Vince": 190,
+          "Sal": 190
+        },
+        "topups": 0,
+        "cards": [],
+        "kind": null,
+        "swapped": null,
+        "last": null,
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 5
+      },
+      "action": "mouse ante stack.You.14",
+      "release": [
+        458.0582976163834,
+        403.803681993821
+      ],
+      "after": {
+        "tick": 3922,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 1,
+        "stage": "ante",
+        "ask": {
+          "actor": "Sal",
+          "what": "deal"
+        },
+        "round": null,
+        "call": 0,
+        "pot": 40,
+        "total": 800,
+        "cash": {
+          "Donnie": 190,
+          "You": 190,
+          "Vince": 190,
+          "Sal": 190
+        },
+        "topups": 0,
+        "cards": [],
+        "kind": null,
+        "swapped": null,
+        "last": null,
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 7
+      }
+    },
+    {
+      "before": {
+        "tick": 5065,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 1,
+        "stage": "before_draw",
+        "ask": {
+          "actor": "You",
+          "what": "turn"
+        },
+        "round": "before_draw",
+        "call": 0,
+        "pot": 40,
+        "total": 800,
+        "cash": {
+          "Donnie": 190,
+          "You": 190,
+          "Vince": 190,
+          "Sal": 190
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 2,
+            "suit": "s"
+          },
+          {
+            "rank": 3,
+            "suit": "h"
+          },
+          {
+            "rank": 10,
+            "suit": "h"
+          },
+          {
+            "rank": 3,
+            "suit": "s"
+          },
+          {
+            "rank": 6,
+            "suit": "d"
+          }
+        ],
+        "kind": "pair of threes",
+        "swapped": null,
+        "last": {
+          "tick": 5064,
+          "seat": "Donnie",
+          "move": "check",
+          "stacks": 0,
+          "why": {
+            "code": "weak_checks",
+            "words": "he holds less than a pair and no bluff came up, so he checks"
+          }
+        },
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 11
+      },
+      "action": [
+        "KeyB"
+      ],
+      "after": {
+        "tick": 5069,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 1,
+        "stage": "before_draw",
+        "ask": {
+          "actor": "Vince",
+          "what": "turn"
+        },
+        "round": "before_draw",
+        "call": 10,
+        "pot": 50,
+        "total": 800,
+        "cash": {
+          "Donnie": 190,
+          "You": 180,
+          "Vince": 190,
+          "Sal": 190
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 2,
+            "suit": "s"
+          },
+          {
+            "rank": 3,
+            "suit": "h"
+          },
+          {
+            "rank": 10,
+            "suit": "h"
+          },
+          {
+            "rank": 3,
+            "suit": "s"
+          },
+          {
+            "rank": 6,
+            "suit": "d"
+          }
+        ],
+        "kind": "pair of threes",
+        "swapped": null,
+        "last": {
+          "tick": 5065,
+          "seat": "You",
+          "move": "bet",
+          "stacks": 1,
+          "why": null
+        },
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 12
+      }
+    },
+    {
+      "before": {
+        "tick": 6117,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 1,
+        "stage": "draw",
+        "ask": {
+          "actor": "You",
+          "what": "draw"
+        },
+        "round": null,
+        "call": 0,
+        "pot": 80,
+        "total": 800,
+        "cash": {
+          "Donnie": 180,
+          "You": 180,
+          "Vince": 180,
+          "Sal": 180
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 2,
+            "suit": "s"
+          },
+          {
+            "rank": 3,
+            "suit": "h"
+          },
+          {
+            "rank": 10,
+            "suit": "h"
+          },
+          {
+            "rank": 3,
+            "suit": "s"
+          },
+          {
+            "rank": 6,
+            "suit": "d"
+          }
+        ],
+        "kind": "pair of threes",
+        "swapped": null,
+        "last": {
+          "tick": 5791,
+          "seat": "Donnie",
+          "move": "call",
+          "stacks": 1,
+          "why": {
+            "code": "weak_calls",
+            "words": "he holds less than a pair and stays in: this is one of his loose hands"
+          }
+        },
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 17
+      },
+      "action": [
+        "Digit2",
+        "Digit4",
+        "KeyD"
+      ],
+      "after": {
+        "tick": 6129,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 1,
+        "stage": "draw",
+        "ask": {
+          "actor": "Vince",
+          "what": "draw"
+        },
+        "round": null,
+        "call": 0,
+        "pot": 80,
+        "total": 800,
+        "cash": {
+          "Donnie": 180,
+          "You": 180,
+          "Vince": 180,
+          "Sal": 180
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 2,
+            "suit": "s"
+          },
+          {
+            "rank": 3,
+            "suit": "c"
+          },
+          {
+            "rank": 10,
+            "suit": "h"
+          },
+          {
+            "rank": 9,
+            "suit": "c"
+          },
+          {
+            "rank": 6,
+            "suit": "d"
+          }
+        ],
+        "kind": "ten high",
+        "swapped": 2,
+        "last": {
+          "tick": 5791,
+          "seat": "Donnie",
+          "move": "call",
+          "stacks": 1,
+          "why": {
+            "code": "weak_calls",
+            "words": "he holds less than a pair and stays in: this is one of his loose hands"
+          }
+        },
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 18
+      }
+    },
+    {
+      "before": {
+        "tick": 7252,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 1,
+        "stage": "after_draw",
+        "ask": {
+          "actor": "You",
+          "what": "turn"
+        },
+        "round": "after_draw",
+        "call": 20,
+        "pot": 100,
+        "total": 800,
+        "cash": {
+          "Donnie": 160,
+          "You": 180,
+          "Vince": 180,
+          "Sal": 180
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 2,
+            "suit": "s"
+          },
+          {
+            "rank": 3,
+            "suit": "c"
+          },
+          {
+            "rank": 10,
+            "suit": "h"
+          },
+          {
+            "rank": 9,
+            "suit": "c"
+          },
+          {
+            "rank": 6,
+            "suit": "d"
+          }
+        ],
+        "kind": "ten high",
+        "swapped": 2,
+        "last": {
+          "tick": 7251,
+          "seat": "Donnie",
+          "move": "bet",
+          "stacks": 2,
+          "why": {
+            "code": "pair_bets",
+            "words": "he holds one pair and bets it: this is one of his loose hands"
+          }
+        },
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 22
+      },
+      "action": [
+        "KeyB"
+      ],
+      "after": {
+        "tick": 7256,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 1,
+        "stage": "after_draw",
+        "ask": {
+          "actor": "Vince",
+          "what": "turn"
+        },
+        "round": "after_draw",
+        "call": 40,
+        "pot": 140,
+        "total": 800,
+        "cash": {
+          "Donnie": 160,
+          "You": 140,
+          "Vince": 180,
+          "Sal": 180
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 2,
+            "suit": "s"
+          },
+          {
+            "rank": 3,
+            "suit": "c"
+          },
+          {
+            "rank": 10,
+            "suit": "h"
+          },
+          {
+            "rank": 9,
+            "suit": "c"
+          },
+          {
+            "rank": 6,
+            "suit": "d"
+          }
+        ],
+        "kind": "ten high",
+        "swapped": 2,
+        "last": {
+          "tick": 7252,
+          "seat": "You",
+          "move": "raise",
+          "stacks": 4,
+          "why": null
+        },
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 23
+      }
+    },
+    {
+      "before": {
+        "tick": 7982,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 1,
+        "stage": "showdown",
+        "ask": {
+          "actor": "You",
+          "what": "show"
+        },
+        "round": null,
+        "call": 0,
+        "pot": 240,
+        "total": 800,
+        "cash": {
+          "Donnie": 140,
+          "You": 140,
+          "Vince": 140,
+          "Sal": 140
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 2,
+            "suit": "s"
+          },
+          {
+            "rank": 3,
+            "suit": "c"
+          },
+          {
+            "rank": 10,
+            "suit": "h"
+          },
+          {
+            "rank": 9,
+            "suit": "c"
+          },
+          {
+            "rank": 6,
+            "suit": "d"
+          }
+        ],
+        "kind": "ten high",
+        "swapped": 2,
+        "last": {
+          "tick": 7771,
+          "seat": "Donnie",
+          "move": "call",
+          "stacks": 2,
+          "why": {
+            "code": "pair_calls",
+            "words": "he holds one pair and calls"
+          }
+        },
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 28
+      },
+      "action": [
+        "KeyS"
+      ],
+      "after": {
+        "tick": 7986,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 1,
+        "stage": "showdown",
+        "ask": {
+          "actor": "Vince",
+          "what": "show"
+        },
+        "round": null,
+        "call": 0,
+        "pot": 240,
+        "total": 800,
+        "cash": {
+          "Donnie": 140,
+          "You": 140,
+          "Vince": 140,
+          "Sal": 140
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 2,
+            "suit": "s"
+          },
+          {
+            "rank": 3,
+            "suit": "c"
+          },
+          {
+            "rank": 10,
+            "suit": "h"
+          },
+          {
+            "rank": 9,
+            "suit": "c"
+          },
+          {
+            "rank": 6,
+            "suit": "d"
+          }
+        ],
+        "kind": "ten high",
+        "swapped": 2,
+        "last": {
+          "tick": 7771,
+          "seat": "Donnie",
+          "move": "call",
+          "stacks": 2,
+          "why": {
+            "code": "pair_calls",
+            "words": "he holds one pair and calls"
+          }
+        },
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 29
+      }
+    },
+    {
+      "before": {
+        "tick": 9891,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 2,
+        "stage": "ante",
+        "ask": {
+          "actor": "You",
+          "what": "ante"
+        },
+        "round": null,
+        "call": 0,
+        "pot": 30,
+        "total": 800,
+        "cash": {
+          "Donnie": 130,
+          "You": 140,
+          "Vince": 370,
+          "Sal": 130
+        },
+        "topups": 0,
+        "cards": [],
+        "kind": null,
+        "swapped": null,
+        "last": null,
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 38
+      },
+      "action": [
+        "KeyA"
+      ],
+      "after": {
+        "tick": 9895,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 2,
+        "stage": "ante",
+        "ask": {
+          "actor": "Sal",
+          "what": "shuffle"
+        },
+        "round": null,
+        "call": 0,
+        "pot": 40,
+        "total": 800,
+        "cash": {
+          "Donnie": 130,
+          "You": 130,
+          "Vince": 370,
+          "Sal": 130
+        },
+        "topups": 0,
+        "cards": [],
+        "kind": null,
+        "swapped": null,
+        "last": null,
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 39
+      }
+    },
+    {
+      "before": {
+        "tick": 10767,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 2,
+        "stage": "before_draw",
+        "ask": {
+          "actor": "You",
+          "what": "turn"
+        },
+        "round": "before_draw",
+        "call": 0,
+        "pot": 40,
+        "total": 800,
+        "cash": {
+          "Donnie": 130,
+          "You": 130,
+          "Vince": 370,
+          "Sal": 130
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 2,
+            "suit": "d"
+          },
+          {
+            "rank": 6,
+            "suit": "s"
+          },
+          {
+            "rank": 8,
+            "suit": "c"
+          },
+          {
+            "rank": 12,
+            "suit": "s"
+          },
+          {
+            "rank": 5,
+            "suit": "h"
+          }
+        ],
+        "kind": "queen high",
+        "swapped": null,
+        "last": {
+          "tick": 10766,
+          "seat": "Donnie",
+          "move": "check",
+          "stacks": 0,
+          "why": {
+            "code": "weak_checks",
+            "words": "he holds less than a pair and no bluff came up, so he checks"
+          }
+        },
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 44
+      },
+      "action": [
+        "KeyX"
+      ],
+      "after": {
+        "tick": 10771,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 2,
+        "stage": "before_draw",
+        "ask": {
+          "actor": "Vince",
+          "what": "turn"
+        },
+        "round": "before_draw",
+        "call": 0,
+        "pot": 40,
+        "total": 800,
+        "cash": {
+          "Donnie": 130,
+          "You": 130,
+          "Vince": 370,
+          "Sal": 130
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 2,
+            "suit": "d"
+          },
+          {
+            "rank": 6,
+            "suit": "s"
+          },
+          {
+            "rank": 8,
+            "suit": "c"
+          },
+          {
+            "rank": 12,
+            "suit": "s"
+          },
+          {
+            "rank": 5,
+            "suit": "h"
+          }
+        ],
+        "kind": "queen high",
+        "swapped": null,
+        "last": {
+          "tick": 10767,
+          "seat": "You",
+          "move": "fold",
+          "stacks": 0,
+          "why": null
+        },
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 45
+      }
+    },
+    {
+      "before": {
+        "tick": 14338,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 3,
+        "stage": "ante",
+        "ask": {
+          "actor": "You",
+          "what": "ante"
+        },
+        "round": null,
+        "call": 0,
+        "pot": 30,
+        "total": 800,
+        "cash": {
+          "Donnie": 70,
+          "You": 130,
+          "Vince": 360,
+          "Sal": 210
+        },
+        "topups": 0,
+        "cards": [],
+        "kind": null,
+        "swapped": null,
+        "last": null,
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 66
+      },
+      "action": [
+        "KeyA"
+      ],
+      "after": {
+        "tick": 14342,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 3,
+        "stage": "ante",
+        "ask": {
+          "actor": "Sal",
+          "what": "shuffle"
+        },
+        "round": null,
+        "call": 0,
+        "pot": 40,
+        "total": 800,
+        "cash": {
+          "Donnie": 70,
+          "You": 120,
+          "Vince": 360,
+          "Sal": 210
+        },
+        "topups": 0,
+        "cards": [],
+        "kind": null,
+        "swapped": null,
+        "last": null,
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 67
+      }
+    },
+    {
+      "before": {
+        "tick": 15315,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 3,
+        "stage": "before_draw",
+        "ask": {
+          "actor": "You",
+          "what": "turn"
+        },
+        "round": "before_draw",
+        "call": 10,
+        "pot": 50,
+        "total": 800,
+        "cash": {
+          "Donnie": 60,
+          "You": 120,
+          "Vince": 360,
+          "Sal": 210
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 11,
+            "suit": "d"
+          },
+          {
+            "rank": 6,
+            "suit": "c"
+          },
+          {
+            "rank": 11,
+            "suit": "c"
+          },
+          {
+            "rank": 9,
+            "suit": "s"
+          },
+          {
+            "rank": 10,
+            "suit": "s"
+          }
+        ],
+        "kind": "pair of jacks",
+        "swapped": null,
+        "last": {
+          "tick": 15314,
+          "seat": "Donnie",
+          "move": "bet",
+          "stacks": 1,
+          "why": {
+            "code": "pair_bets",
+            "words": "he holds one pair and bets it: this is one of his loose hands"
+          }
+        },
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 72
+      },
+      "action": [
+        "KeyB"
+      ],
+      "after": {
+        "tick": 15319,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 3,
+        "stage": "before_draw",
+        "ask": {
+          "actor": "Vince",
+          "what": "turn"
+        },
+        "round": "before_draw",
+        "call": 20,
+        "pot": 70,
+        "total": 800,
+        "cash": {
+          "Donnie": 60,
+          "You": 100,
+          "Vince": 360,
+          "Sal": 210
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 11,
+            "suit": "d"
+          },
+          {
+            "rank": 6,
+            "suit": "c"
+          },
+          {
+            "rank": 11,
+            "suit": "c"
+          },
+          {
+            "rank": 9,
+            "suit": "s"
+          },
+          {
+            "rank": 10,
+            "suit": "s"
+          }
+        ],
+        "kind": "pair of jacks",
+        "swapped": null,
+        "last": {
+          "tick": 15315,
+          "seat": "You",
+          "move": "raise",
+          "stacks": 2,
+          "why": null
+        },
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 73
+      }
+    },
+    {
+      "before": {
+        "tick": 16017,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 3,
+        "stage": "draw",
+        "ask": {
+          "actor": "You",
+          "what": "draw"
+        },
+        "round": null,
+        "call": 0,
+        "pot": 100,
+        "total": 800,
+        "cash": {
+          "Donnie": 50,
+          "You": 100,
+          "Vince": 340,
+          "Sal": 210
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 11,
+            "suit": "d"
+          },
+          {
+            "rank": 6,
+            "suit": "c"
+          },
+          {
+            "rank": 11,
+            "suit": "c"
+          },
+          {
+            "rank": 9,
+            "suit": "s"
+          },
+          {
+            "rank": 10,
+            "suit": "s"
+          }
+        ],
+        "kind": "pair of jacks",
+        "swapped": null,
+        "last": {
+          "tick": 15719,
+          "seat": "Donnie",
+          "move": "call",
+          "stacks": 1,
+          "why": {
+            "code": "pair_calls",
+            "words": "he holds one pair and calls"
+          }
+        },
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 78
+      },
+      "action": [
+        "Digit2",
+        "Digit4",
+        "KeyD"
+      ],
+      "after": {
+        "tick": 16029,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 3,
+        "stage": "draw",
+        "ask": {
+          "actor": "Vince",
+          "what": "draw"
+        },
+        "round": null,
+        "call": 0,
+        "pot": 100,
+        "total": 800,
+        "cash": {
+          "Donnie": 50,
+          "You": 100,
+          "Vince": 340,
+          "Sal": 210
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 11,
+            "suit": "d"
+          },
+          {
+            "rank": 12,
+            "suit": "s"
+          },
+          {
+            "rank": 11,
+            "suit": "c"
+          },
+          {
+            "rank": 6,
+            "suit": "h"
+          },
+          {
+            "rank": 10,
+            "suit": "s"
+          }
+        ],
+        "kind": "pair of jacks",
+        "swapped": 2,
+        "last": {
+          "tick": 15719,
+          "seat": "Donnie",
+          "move": "call",
+          "stacks": 1,
+          "why": {
+            "code": "pair_calls",
+            "words": "he holds one pair and calls"
+          }
+        },
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 79
+      }
+    },
+    {
+      "before": {
+        "tick": 16643,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 3,
+        "stage": "after_draw",
+        "ask": {
+          "actor": "You",
+          "what": "turn"
+        },
+        "round": "after_draw",
+        "call": 20,
+        "pot": 120,
+        "total": 800,
+        "cash": {
+          "Donnie": 30,
+          "You": 100,
+          "Vince": 340,
+          "Sal": 210
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 11,
+            "suit": "d"
+          },
+          {
+            "rank": 12,
+            "suit": "s"
+          },
+          {
+            "rank": 11,
+            "suit": "c"
+          },
+          {
+            "rank": 6,
+            "suit": "h"
+          },
+          {
+            "rank": 10,
+            "suit": "s"
+          }
+        ],
+        "kind": "pair of jacks",
+        "swapped": 2,
+        "last": {
+          "tick": 16642,
+          "seat": "Donnie",
+          "move": "bet",
+          "stacks": 2,
+          "why": {
+            "code": "strong_bets",
+            "words": "he holds a strong hand and bets it"
+          }
+        },
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 82
+      },
+      "action": [
+        "KeyB"
+      ],
+      "after": {
+        "tick": 16647,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 3,
+        "stage": "after_draw",
+        "ask": {
+          "actor": "Vince",
+          "what": "turn"
+        },
+        "round": "after_draw",
+        "call": 40,
+        "pot": 160,
+        "total": 800,
+        "cash": {
+          "Donnie": 30,
+          "You": 60,
+          "Vince": 340,
+          "Sal": 210
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 11,
+            "suit": "d"
+          },
+          {
+            "rank": 12,
+            "suit": "s"
+          },
+          {
+            "rank": 11,
+            "suit": "c"
+          },
+          {
+            "rank": 6,
+            "suit": "h"
+          },
+          {
+            "rank": 10,
+            "suit": "s"
+          }
+        ],
+        "kind": "pair of jacks",
+        "swapped": 2,
+        "last": {
+          "tick": 16643,
+          "seat": "You",
+          "move": "raise",
+          "stacks": 4,
+          "why": null
+        },
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 83
+      }
+    },
+    {
+      "before": {
+        "tick": 17172,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 3,
+        "stage": "showdown",
+        "ask": {
+          "actor": "You",
+          "what": "show"
+        },
+        "round": null,
+        "call": 0,
+        "pot": 180,
+        "total": 800,
+        "cash": {
+          "Donnie": 10,
+          "You": 60,
+          "Vince": 340,
+          "Sal": 210
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 11,
+            "suit": "d"
+          },
+          {
+            "rank": 12,
+            "suit": "s"
+          },
+          {
+            "rank": 11,
+            "suit": "c"
+          },
+          {
+            "rank": 6,
+            "suit": "h"
+          },
+          {
+            "rank": 10,
+            "suit": "s"
+          }
+        ],
+        "kind": "pair of jacks",
+        "swapped": 2,
+        "last": {
+          "tick": 16961,
+          "seat": "Donnie",
+          "move": "call",
+          "stacks": 2,
+          "why": {
+            "code": "two_pair_calls",
+            "words": "he holds two pair and calls: the bet has been raised already"
+          }
+        },
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 87
+      },
+      "action": [
+        "KeyS"
+      ],
+      "after": {
+        "tick": 17176,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 3,
+        "stage": "showdown",
+        "ask": {
+          "actor": "Sal",
+          "what": "name_pot"
+        },
+        "round": null,
+        "call": 0,
+        "pot": 180,
+        "total": 800,
+        "cash": {
+          "Donnie": 10,
+          "You": 60,
+          "Vince": 340,
+          "Sal": 210
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 11,
+            "suit": "d"
+          },
+          {
+            "rank": 12,
+            "suit": "s"
+          },
+          {
+            "rank": 11,
+            "suit": "c"
+          },
+          {
+            "rank": 6,
+            "suit": "h"
+          },
+          {
+            "rank": 10,
+            "suit": "s"
+          }
+        ],
+        "kind": "pair of jacks",
+        "swapped": 2,
+        "last": {
+          "tick": 16961,
+          "seat": "Donnie",
+          "move": "call",
+          "stacks": 2,
+          "why": {
+            "code": "two_pair_calls",
+            "words": "he holds two pair and calls: the bet has been raised already"
+          }
+        },
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 88
+      }
+    },
+    {
+      "before": {
+        "tick": 18692,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 4,
+        "stage": "ante",
+        "ask": {
+          "actor": "You",
+          "what": "ante"
+        },
+        "round": null,
+        "call": 0,
+        "pot": 30,
+        "total": 800,
+        "cash": {
+          "Donnie": 180,
+          "You": 60,
+          "Vince": 330,
+          "Sal": 200
+        },
+        "topups": 0,
+        "cards": [],
+        "kind": null,
+        "swapped": null,
+        "last": null,
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 95
+      },
+      "action": [
+        "KeyA"
+      ],
+      "after": {
+        "tick": 18696,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 4,
+        "stage": "ante",
+        "ask": {
+          "actor": "Sal",
+          "what": "shuffle"
+        },
+        "round": null,
+        "call": 0,
+        "pot": 40,
+        "total": 800,
+        "cash": {
+          "Donnie": 180,
+          "You": 50,
+          "Vince": 330,
+          "Sal": 200
+        },
+        "topups": 0,
+        "cards": [],
+        "kind": null,
+        "swapped": null,
+        "last": null,
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 96
+      }
+    },
+    {
+      "before": {
+        "tick": 19515,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 4,
+        "stage": "before_draw",
+        "ask": {
+          "actor": "You",
+          "what": "turn"
+        },
+        "round": "before_draw",
+        "call": 10,
+        "pot": 50,
+        "total": 800,
+        "cash": {
+          "Donnie": 170,
+          "You": 50,
+          "Vince": 330,
+          "Sal": 200
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 5,
+            "suit": "d"
+          },
+          {
+            "rank": 11,
+            "suit": "h"
+          },
+          {
+            "rank": 2,
+            "suit": "d"
+          },
+          {
+            "rank": 8,
+            "suit": "d"
+          },
+          {
+            "rank": 6,
+            "suit": "h"
+          }
+        ],
+        "kind": "jack high",
+        "swapped": null,
+        "last": {
+          "tick": 19514,
+          "seat": "Donnie",
+          "move": "bet",
+          "stacks": 1,
+          "why": {
+            "code": "bluff_bets",
+            "words": "he holds less than a pair and bets anyway: his bluff came up"
+          }
+        },
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 101
+      },
+      "action": [
+        "KeyB"
+      ],
+      "after": {
+        "tick": 19519,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 4,
+        "stage": "before_draw",
+        "ask": {
+          "actor": "Vince",
+          "what": "turn"
+        },
+        "round": "before_draw",
+        "call": 20,
+        "pot": 70,
+        "total": 800,
+        "cash": {
+          "Donnie": 170,
+          "You": 30,
+          "Vince": 330,
+          "Sal": 200
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 5,
+            "suit": "d"
+          },
+          {
+            "rank": 11,
+            "suit": "h"
+          },
+          {
+            "rank": 2,
+            "suit": "d"
+          },
+          {
+            "rank": 8,
+            "suit": "d"
+          },
+          {
+            "rank": 6,
+            "suit": "h"
+          }
+        ],
+        "kind": "jack high",
+        "swapped": null,
+        "last": {
+          "tick": 19515,
+          "seat": "You",
+          "move": "raise",
+          "stacks": 2,
+          "why": null
+        },
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 102
+      }
+    },
+    {
+      "before": {
+        "tick": 20179,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 4,
+        "stage": "draw",
+        "ask": {
+          "actor": "You",
+          "what": "draw"
+        },
+        "round": null,
+        "call": 0,
+        "pot": 110,
+        "total": 800,
+        "cash": {
+          "Donnie": 170,
+          "You": 30,
+          "Vince": 310,
+          "Sal": 180
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 5,
+            "suit": "d"
+          },
+          {
+            "rank": 11,
+            "suit": "h"
+          },
+          {
+            "rank": 2,
+            "suit": "d"
+          },
+          {
+            "rank": 8,
+            "suit": "d"
+          },
+          {
+            "rank": 6,
+            "suit": "h"
+          }
+        ],
+        "kind": "jack high",
+        "swapped": null,
+        "last": {
+          "tick": 20025,
+          "seat": "Donnie",
+          "move": "fold",
+          "stacks": 0,
+          "why": {
+            "code": "weak_folds",
+            "words": "he holds less than a pair and this is not one of his loose hands, so he folds"
+          }
+        },
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 106
+      },
+      "action": [
+        "Digit2",
+        "Digit4",
+        "KeyD"
+      ],
+      "after": {
+        "tick": 20191,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 4,
+        "stage": "draw",
+        "ask": {
+          "actor": "Vince",
+          "what": "draw"
+        },
+        "round": null,
+        "call": 0,
+        "pot": 110,
+        "total": 800,
+        "cash": {
+          "Donnie": 170,
+          "You": 30,
+          "Vince": 310,
+          "Sal": 180
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 5,
+            "suit": "d"
+          },
+          {
+            "rank": 8,
+            "suit": "c"
+          },
+          {
+            "rank": 2,
+            "suit": "d"
+          },
+          {
+            "rank": 12,
+            "suit": "d"
+          },
+          {
+            "rank": 6,
+            "suit": "h"
+          }
+        ],
+        "kind": "queen high",
+        "swapped": 2,
+        "last": {
+          "tick": 20025,
+          "seat": "Donnie",
+          "move": "fold",
+          "stacks": 0,
+          "why": {
+            "code": "weak_folds",
+            "words": "he holds less than a pair and this is not one of his loose hands, so he folds"
+          }
+        },
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 107
+      }
+    },
+    {
+      "before": {
+        "tick": 20682,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 4,
+        "stage": "after_draw",
+        "ask": {
+          "actor": "You",
+          "what": "turn"
+        },
+        "round": "after_draw",
+        "call": 0,
+        "pot": 110,
+        "total": 800,
+        "cash": {
+          "Donnie": 170,
+          "You": 30,
+          "Vince": 310,
+          "Sal": 180
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 5,
+            "suit": "d"
+          },
+          {
+            "rank": 8,
+            "suit": "c"
+          },
+          {
+            "rank": 2,
+            "suit": "d"
+          },
+          {
+            "rank": 12,
+            "suit": "d"
+          },
+          {
+            "rank": 6,
+            "suit": "h"
+          }
+        ],
+        "kind": "queen high",
+        "swapped": 2,
+        "last": {
+          "tick": 20025,
+          "seat": "Donnie",
+          "move": "fold",
+          "stacks": 0,
+          "why": {
+            "code": "weak_folds",
+            "words": "he holds less than a pair and this is not one of his loose hands, so he folds"
+          }
+        },
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 110
+      },
+      "action": [
+        "KeyB"
+      ],
+      "after": {
+        "tick": 20686,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 4,
+        "stage": "after_draw",
+        "ask": {
+          "actor": "Vince",
+          "what": "turn"
+        },
+        "round": "after_draw",
+        "call": 20,
+        "pot": 130,
+        "total": 800,
+        "cash": {
+          "Donnie": 170,
+          "You": 10,
+          "Vince": 310,
+          "Sal": 180
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 5,
+            "suit": "d"
+          },
+          {
+            "rank": 8,
+            "suit": "c"
+          },
+          {
+            "rank": 2,
+            "suit": "d"
+          },
+          {
+            "rank": 12,
+            "suit": "d"
+          },
+          {
+            "rank": 6,
+            "suit": "h"
+          }
+        ],
+        "kind": "queen high",
+        "swapped": 2,
+        "last": {
+          "tick": 20682,
+          "seat": "You",
+          "move": "bet",
+          "stacks": 2,
+          "why": null
+        },
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 111
+      }
+    },
+    {
+      "before": {
+        "tick": 21009,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 4,
+        "stage": "after_draw",
+        "ask": {
+          "actor": "You",
+          "what": "turn"
+        },
+        "round": "after_draw",
+        "call": 20,
+        "pot": 210,
+        "total": 800,
+        "cash": {
+          "Donnie": 170,
+          "You": 10,
+          "Vince": 270,
+          "Sal": 140
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 5,
+            "suit": "d"
+          },
+          {
+            "rank": 8,
+            "suit": "c"
+          },
+          {
+            "rank": 2,
+            "suit": "d"
+          },
+          {
+            "rank": 12,
+            "suit": "d"
+          },
+          {
+            "rank": 6,
+            "suit": "h"
+          }
+        ],
+        "kind": "queen high",
+        "swapped": 2,
+        "last": {
+          "tick": 21008,
+          "seat": "Sal",
+          "move": "call",
+          "stacks": 4,
+          "why": {
+            "code": "pair_calls_two",
+            "words": "he holds one pair and calls a bet and a raise at once: this is one of his loose hands"
+          }
+        },
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 113
+      },
+      "action": [
+        "KeyB"
+      ],
+      "after": {
+        "tick": 21013,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 4,
+        "stage": "after_draw",
+        "ask": {
+          "actor": "Sal",
+          "what": "call_for_cards"
+        },
+        "round": null,
+        "call": 0,
+        "pot": 200,
+        "total": 800,
+        "cash": {
+          "Donnie": 170,
+          "You": 0,
+          "Vince": 280,
+          "Sal": 150
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 5,
+            "suit": "d"
+          },
+          {
+            "rank": 8,
+            "suit": "c"
+          },
+          {
+            "rank": 2,
+            "suit": "d"
+          },
+          {
+            "rank": 12,
+            "suit": "d"
+          },
+          {
+            "rank": 6,
+            "suit": "h"
+          }
+        ],
+        "kind": "queen high",
+        "swapped": 2,
+        "last": {
+          "tick": 21009,
+          "seat": "You",
+          "move": "call",
+          "stacks": 1,
+          "why": null
+        },
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 114
+      }
+    },
+    {
+      "before": {
+        "tick": 21267,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 4,
+        "stage": "showdown",
+        "ask": {
+          "actor": "You",
+          "what": "show"
+        },
+        "round": null,
+        "call": 0,
+        "pot": 200,
+        "total": 800,
+        "cash": {
+          "Donnie": 170,
+          "You": 0,
+          "Vince": 280,
+          "Sal": 150
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 5,
+            "suit": "d"
+          },
+          {
+            "rank": 8,
+            "suit": "c"
+          },
+          {
+            "rank": 2,
+            "suit": "d"
+          },
+          {
+            "rank": 12,
+            "suit": "d"
+          },
+          {
+            "rank": 6,
+            "suit": "h"
+          }
+        ],
+        "kind": "queen high",
+        "swapped": 2,
+        "last": {
+          "tick": 21009,
+          "seat": "You",
+          "move": "call",
+          "stacks": 1,
+          "why": null
+        },
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 115
+      },
+      "action": [
+        "KeyS"
+      ],
+      "after": {
+        "tick": 21271,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 4,
+        "stage": "showdown",
+        "ask": {
+          "actor": "Vince",
+          "what": "show"
+        },
+        "round": null,
+        "call": 0,
+        "pot": 200,
+        "total": 800,
+        "cash": {
+          "Donnie": 170,
+          "You": 0,
+          "Vince": 280,
+          "Sal": 150
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 5,
+            "suit": "d"
+          },
+          {
+            "rank": 8,
+            "suit": "c"
+          },
+          {
+            "rank": 2,
+            "suit": "d"
+          },
+          {
+            "rank": 12,
+            "suit": "d"
+          },
+          {
+            "rank": 6,
+            "suit": "h"
+          }
+        ],
+        "kind": "queen high",
+        "swapped": 2,
+        "last": {
+          "tick": 21009,
+          "seat": "You",
+          "move": "call",
+          "stacks": 1,
+          "why": null
+        },
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 116
+      }
+    },
+    {
+      "before": {
+        "tick": 22593,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 5,
+        "stage": "keys_offer",
+        "ask": {
+          "actor": "You",
+          "what": "stake_keys"
+        },
+        "round": null,
+        "call": 0,
+        "pot": 0,
+        "total": 800,
+        "cash": {
+          "Donnie": 170,
+          "You": 0,
+          "Vince": 480,
+          "Sal": 150
+        },
+        "topups": 0,
+        "cards": [],
+        "kind": null,
+        "swapped": null,
+        "last": null,
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 122
+      },
+      "action": [
+        "KeyY"
+      ],
+      "after": {
+        "tick": 22597,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 5,
+        "stage": "ante",
+        "ask": {
+          "actor": "Donnie",
+          "what": "match_keys"
+        },
+        "round": null,
+        "call": 0,
+        "pot": 0,
+        "total": 800,
+        "cash": {
+          "Donnie": 170,
+          "You": 0,
+          "Vince": 480,
+          "Sal": 150
+        },
+        "topups": 0,
+        "cards": [],
+        "kind": null,
+        "swapped": null,
+        "last": null,
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 123
+      }
+    },
+    {
+      "before": {
+        "tick": 24176,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 5,
+        "stage": "draw",
+        "ask": {
+          "actor": "You",
+          "what": "draw"
+        },
+        "round": null,
+        "call": 0,
+        "pot": 150,
+        "total": 800,
+        "cash": {
+          "Donnie": 120,
+          "You": 0,
+          "Vince": 430,
+          "Sal": 100
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 7,
+            "suit": "s"
+          },
+          {
+            "rank": 8,
+            "suit": "h"
+          },
+          {
+            "rank": 4,
+            "suit": "s"
+          },
+          {
+            "rank": 9,
+            "suit": "c"
+          },
+          {
+            "rank": 13,
+            "suit": "h"
+          }
+        ],
+        "kind": "king high",
+        "swapped": null,
+        "last": null,
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 132
+      },
+      "action": [
+        "Digit2",
+        "Digit4",
+        "KeyD"
+      ],
+      "after": {
+        "tick": 24188,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 5,
+        "stage": "draw",
+        "ask": {
+          "actor": "Vince",
+          "what": "draw"
+        },
+        "round": null,
+        "call": 0,
+        "pot": 150,
+        "total": 800,
+        "cash": {
+          "Donnie": 120,
+          "You": 0,
+          "Vince": 430,
+          "Sal": 100
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 7,
+            "suit": "s"
+          },
+          {
+            "rank": 14,
+            "suit": "d"
+          },
+          {
+            "rank": 4,
+            "suit": "s"
+          },
+          {
+            "rank": 6,
+            "suit": "c"
+          },
+          {
+            "rank": 13,
+            "suit": "h"
+          }
+        ],
+        "kind": "ace high",
+        "swapped": 2,
+        "last": null,
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 133
+      }
+    },
+    {
+      "before": {
+        "tick": 24971,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 5,
+        "stage": "showdown",
+        "ask": {
+          "actor": "You",
+          "what": "show"
+        },
+        "round": null,
+        "call": 0,
+        "pot": 150,
+        "total": 800,
+        "cash": {
+          "Donnie": 120,
+          "You": 0,
+          "Vince": 430,
+          "Sal": 100
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 7,
+            "suit": "s"
+          },
+          {
+            "rank": 14,
+            "suit": "d"
+          },
+          {
+            "rank": 4,
+            "suit": "s"
+          },
+          {
+            "rank": 6,
+            "suit": "c"
+          },
+          {
+            "rank": 13,
+            "suit": "h"
+          }
+        ],
+        "kind": "ace high",
+        "swapped": 2,
+        "last": null,
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 138
+      },
+      "action": [
+        "KeyS"
+      ],
+      "after": {
+        "tick": 24975,
+        "seed": 2452885425,
+        "night": 1,
+        "hand": 5,
+        "stage": "showdown",
+        "ask": {
+          "actor": "Vince",
+          "what": "show"
+        },
+        "round": null,
+        "call": 0,
+        "pot": 150,
+        "total": 800,
+        "cash": {
+          "Donnie": 120,
+          "You": 0,
+          "Vince": 430,
+          "Sal": 100
+        },
+        "topups": 0,
+        "cards": [
+          {
+            "rank": 7,
+            "suit": "s"
+          },
+          {
+            "rank": 14,
+            "suit": "d"
+          },
+          {
+            "rank": 4,
+            "suit": "s"
+          },
+          {
+            "rank": 6,
+            "suit": "c"
+          },
+          {
+            "rank": 13,
+            "suit": "h"
+          }
+        ],
+        "kind": "ace high",
+        "swapped": 2,
+        "last": null,
+        "showdown": null,
+        "nightOver": false,
+        "reason": null,
+        "over": false,
+        "seated": true,
+        "screen": "seated",
+        "memory": 0,
+        "step": 139
+      }
+    }
+  ],
+  "photos": {
+    "grip": {
+      "tick": 3678,
+      "seed": 2452885425,
+      "night": 1,
+      "hand": 1,
+      "stage": "ante",
+      "ask": {
+        "actor": "You",
+        "what": "ante"
+      },
+      "round": null,
+      "call": 0,
+      "pot": 30,
+      "total": 800,
+      "cash": {
+        "Donnie": 190,
+        "You": 200,
+        "Vince": 190,
+        "Sal": 190
+      },
+      "topups": 0,
+      "cards": [],
+      "kind": null,
+      "swapped": null,
+      "last": null,
+      "showdown": null,
+      "nightOver": false,
+      "reason": null,
+      "over": false,
+      "seated": true,
+      "screen": "seated",
+      "memory": 0,
+      "step": 5
+    },
+    "bet": {
+      "tick": 5069,
+      "seed": 2452885425,
+      "night": 1,
+      "hand": 1,
+      "stage": "before_draw",
+      "ask": {
+        "actor": "Vince",
+        "what": "turn"
+      },
+      "round": "before_draw",
+      "call": 10,
+      "pot": 50,
+      "total": 800,
+      "cash": {
+        "Donnie": 190,
+        "You": 180,
+        "Vince": 190,
+        "Sal": 190
+      },
+      "topups": 0,
+      "cards": [
+        {
+          "rank": 2,
+          "suit": "s"
+        },
+        {
+          "rank": 3,
+          "suit": "h"
+        },
+        {
+          "rank": 10,
+          "suit": "h"
+        },
+        {
+          "rank": 3,
+          "suit": "s"
+        },
+        {
+          "rank": 6,
+          "suit": "d"
+        }
+      ],
+      "kind": "pair of threes",
+      "swapped": null,
+      "last": {
+        "tick": 5065,
+        "seat": "You",
+        "move": "bet",
+        "stacks": 1,
+        "why": null
+      },
+      "showdown": null,
+      "nightOver": false,
+      "reason": null,
+      "over": false,
+      "seated": true,
+      "screen": "seated",
+      "memory": 0,
+      "step": 12
+    },
+    "draw": {
+      "tick": 6117,
+      "seed": 2452885425,
+      "night": 1,
+      "hand": 1,
+      "stage": "draw",
+      "ask": {
+        "actor": "You",
+        "what": "draw"
+      },
+      "round": null,
+      "call": 0,
+      "pot": 80,
+      "total": 800,
+      "cash": {
+        "Donnie": 180,
+        "You": 180,
+        "Vince": 180,
+        "Sal": 180
+      },
+      "topups": 0,
+      "cards": [
+        {
+          "rank": 2,
+          "suit": "s"
+        },
+        {
+          "rank": 3,
+          "suit": "h"
+        },
+        {
+          "rank": 10,
+          "suit": "h"
+        },
+        {
+          "rank": 3,
+          "suit": "s"
+        },
+        {
+          "rank": 6,
+          "suit": "d"
+        }
+      ],
+      "kind": "pair of threes",
+      "swapped": null,
+      "last": {
+        "tick": 5791,
+        "seat": "Donnie",
+        "move": "call",
+        "stacks": 1,
+        "why": {
+          "code": "weak_calls",
+          "words": "he holds less than a pair and stays in: this is one of his loose hands"
+        }
+      },
+      "showdown": null,
+      "nightOver": false,
+      "reason": null,
+      "over": false,
+      "seated": true,
+      "screen": "seated",
+      "memory": 0,
+      "step": 17
+    },
+    "replaced": {
+      "tick": 6129,
+      "seed": 2452885425,
+      "night": 1,
+      "hand": 1,
+      "stage": "draw",
+      "ask": {
+        "actor": "Vince",
+        "what": "draw"
+      },
+      "round": null,
+      "call": 0,
+      "pot": 80,
+      "total": 800,
+      "cash": {
+        "Donnie": 180,
+        "You": 180,
+        "Vince": 180,
+        "Sal": 180
+      },
+      "topups": 0,
+      "cards": [
+        {
+          "rank": 2,
+          "suit": "s"
+        },
+        {
+          "rank": 3,
+          "suit": "c"
+        },
+        {
+          "rank": 10,
+          "suit": "h"
+        },
+        {
+          "rank": 9,
+          "suit": "c"
+        },
+        {
+          "rank": 6,
+          "suit": "d"
+        }
+      ],
+      "kind": "ten high",
+      "swapped": 2,
+      "last": {
+        "tick": 5791,
+        "seat": "Donnie",
+        "move": "call",
+        "stacks": 1,
+        "why": {
+          "code": "weak_calls",
+          "words": "he holds less than a pair and stays in: this is one of his loose hands"
+        }
+      },
+      "showdown": null,
+      "nightOver": false,
+      "reason": null,
+      "over": false,
+      "seated": true,
+      "screen": "seated",
+      "memory": 0,
+      "step": 18
+    },
+    "show": {
+      "tick": 7982,
+      "seed": 2452885425,
+      "night": 1,
+      "hand": 1,
+      "stage": "showdown",
+      "ask": {
+        "actor": "You",
+        "what": "show"
+      },
+      "round": null,
+      "call": 0,
+      "pot": 240,
+      "total": 800,
+      "cash": {
+        "Donnie": 140,
+        "You": 140,
+        "Vince": 140,
+        "Sal": 140
+      },
+      "topups": 0,
+      "cards": [
+        {
+          "rank": 2,
+          "suit": "s"
+        },
+        {
+          "rank": 3,
+          "suit": "c"
+        },
+        {
+          "rank": 10,
+          "suit": "h"
+        },
+        {
+          "rank": 9,
+          "suit": "c"
+        },
+        {
+          "rank": 6,
+          "suit": "d"
+        }
+      ],
+      "kind": "ten high",
+      "swapped": 2,
+      "last": {
+        "tick": 7771,
+        "seat": "Donnie",
+        "move": "call",
+        "stacks": 2,
+        "why": {
+          "code": "pair_calls",
+          "words": "he holds one pair and calls"
+        }
+      },
+      "showdown": null,
+      "nightOver": false,
+      "reason": null,
+      "over": false,
+      "seated": true,
+      "screen": "seated",
+      "memory": 0,
+      "step": 28
+    },
+    "reveal": {
+      "tick": 7986,
+      "seed": 2452885425,
+      "night": 1,
+      "hand": 1,
+      "stage": "showdown",
+      "ask": {
+        "actor": "Vince",
+        "what": "show"
+      },
+      "round": null,
+      "call": 0,
+      "pot": 240,
+      "total": 800,
+      "cash": {
+        "Donnie": 140,
+        "You": 140,
+        "Vince": 140,
+        "Sal": 140
+      },
+      "topups": 0,
+      "cards": [
+        {
+          "rank": 2,
+          "suit": "s"
+        },
+        {
+          "rank": 3,
+          "suit": "c"
+        },
+        {
+          "rank": 10,
+          "suit": "h"
+        },
+        {
+          "rank": 9,
+          "suit": "c"
+        },
+        {
+          "rank": 6,
+          "suit": "d"
+        }
+      ],
+      "kind": "ten high",
+      "swapped": 2,
+      "last": {
+        "tick": 7771,
+        "seat": "Donnie",
+        "move": "call",
+        "stacks": 2,
+        "why": {
+          "code": "pair_calls",
+          "words": "he holds one pair and calls"
+        }
+      },
+      "showdown": null,
+      "nightOver": false,
+      "reason": null,
+      "over": false,
+      "seated": true,
+      "screen": "seated",
+      "memory": 0,
+      "step": 29
+    },
+    "keys5": {
+      "tick": 22593,
+      "seed": 2452885425,
+      "night": 1,
+      "hand": 5,
+      "stage": "keys_offer",
+      "ask": {
+        "actor": "You",
+        "what": "stake_keys"
+      },
+      "round": null,
+      "call": 0,
+      "pot": 0,
+      "total": 800,
+      "cash": {
+        "Donnie": 170,
+        "You": 0,
+        "Vince": 480,
+        "Sal": 150
+      },
+      "topups": 0,
+      "cards": [],
+      "kind": null,
+      "swapped": null,
+      "last": null,
+      "showdown": null,
+      "nightOver": false,
+      "reason": null,
+      "over": false,
+      "seated": true,
+      "screen": "seated",
+      "memory": 0,
+      "step": 122
+    },
+    "ending": {
+      "tick": 26417,
+      "seed": 2452885425,
+      "night": 1,
+      "hand": 5,
+      "stage": "none",
+      "ask": {
+        "actor": "Sal",
+        "what": "end_night"
+      },
+      "round": null,
+      "call": 0,
+      "pot": 0,
+      "total": 800,
+      "cash": {
+        "Donnie": 120,
+        "You": 0,
+        "Vince": 580,
+        "Sal": 100
+      },
+      "topups": 0,
+      "cards": [],
+      "kind": null,
+      "swapped": 2,
+      "last": null,
+      "showdown": {
+        "endedBy": "showdown",
+        "winners": [
+          "Vince"
+        ],
+        "potStacks": 15,
+        "tie": null,
+        "shown": [
+          {
+            "seat": "Donnie",
+            "handKind": "pair",
+            "name": "pair of twos"
+          },
+          {
+            "seat": "You",
+            "handKind": "high_card",
+            "name": "ace high"
+          },
+          {
+            "seat": "Vince",
+            "handKind": "pair",
+            "name": "pair of aces"
+          },
+          {
+            "seat": "Sal",
+            "handKind": "pair",
+            "name": "pair of queens"
+          }
+        ]
+      },
+      "nightOver": true,
+      "reason": "lost_keys_hand",
+      "over": false,
+      "seated": true,
+      "screen": "seated",
+      "memory": 1,
+      "step": 144
+    },
+    "farewell": {
+      "tick": 26775,
+      "seed": 2452885425,
+      "night": 1,
+      "hand": 5,
+      "stage": "over",
+      "ask": null,
+      "round": null,
+      "call": 0,
+      "pot": 0,
+      "total": 800,
+      "cash": {
+        "Donnie": 120,
+        "You": 0,
+        "Vince": 580,
+        "Sal": 100
+      },
+      "topups": 0,
+      "cards": [],
+      "kind": null,
+      "swapped": 2,
+      "last": null,
+      "showdown": {
+        "endedBy": "showdown",
+        "winners": [
+          "Vince"
+        ],
+        "potStacks": 15,
+        "tie": null,
+        "shown": [
+          {
+            "seat": "Donnie",
+            "handKind": "pair",
+            "name": "pair of twos"
+          },
+          {
+            "seat": "You",
+            "handKind": "high_card",
+            "name": "ace high"
+          },
+          {
+            "seat": "Vince",
+            "handKind": "pair",
+            "name": "pair of aces"
+          },
+          {
+            "seat": "Sal",
+            "handKind": "pair",
+            "name": "pair of queens"
+          }
+        ]
+      },
+      "nightOver": true,
+      "reason": "lost_keys_hand",
+      "over": true,
+      "seated": false,
+      "screen": "over",
+      "memory": 1,
+      "step": 145
+    },
+    "second": {
+      "tick": 280,
+      "seed": 1969051993,
+      "night": 2,
+      "hand": 1,
+      "stage": "ante",
+      "ask": {
+        "actor": "You",
+        "what": "ante"
+      },
+      "round": null,
+      "call": 0,
+      "pot": 30,
+      "total": 800,
+      "cash": {
+        "Donnie": 190,
+        "You": 200,
+        "Vince": 190,
+        "Sal": 190
+      },
+      "topups": 0,
+      "cards": [],
+      "kind": null,
+      "swapped": null,
+      "last": null,
+      "showdown": null,
+      "nightOver": false,
+      "reason": null,
+      "over": false,
+      "seated": true,
+      "screen": "seated",
+      "memory": 1,
+      "step": 5
+    },
+    "reload": {
+      "tick": 3768,
+      "seed": 4260067259,
+      "night": 1,
+      "hand": 1,
+      "stage": "ante",
+      "ask": {
+        "actor": "You",
+        "what": "ante"
+      },
+      "round": null,
+      "call": 0,
+      "pot": 30,
+      "total": 800,
+      "cash": {
+        "Donnie": 190,
+        "You": 200,
+        "Vince": 190,
+        "Sal": 190
+      },
+      "topups": 0,
+      "cards": [],
+      "kind": null,
+      "swapped": null,
+      "last": null,
+      "showdown": null,
+      "nightOver": false,
+      "reason": null,
+      "over": false,
+      "seated": true,
+      "screen": "seated",
+      "memory": 0,
+      "step": 5
+    }
+  },
+  "keys": [
+    "KeyB",
+    "Digit2",
+    "Digit4",
+    "KeyD",
+    "KeyB",
+    "KeyS",
+    "KeyA",
+    "KeyX",
+    "KeyA",
+    "KeyB",
+    "Digit2",
+    "Digit4",
+    "KeyD",
+    "KeyB",
+    "KeyS",
+    "KeyA",
+    "KeyB",
+    "Digit2",
+    "Digit4",
+    "KeyD",
+    "KeyB",
+    "KeyB",
+    "KeyS",
+    "KeyY",
+    "Digit2",
+    "Digit4",
+    "KeyD",
+    "KeyS"
+  ],
+  "events": [
+    {
+      "tick": 3508,
+      "kind": "ante_paid",
+      "seat": "Donnie",
+      "stacks": 1,
+      "dollars": 10,
+      "allIn": false,
+      "hand": 1
+    },
+    {
+      "tick": 3538,
+      "kind": "ante_paid",
+      "seat": "Vince",
+      "stacks": 1,
+      "dollars": 10,
+      "allIn": false,
+      "hand": 1
+    },
+    {
+      "tick": 3568,
+      "kind": "ante_paid",
+      "seat": "Sal",
+      "stacks": 1,
+      "dollars": 10,
+      "allIn": false,
+      "hand": 1
+    },
+    {
+      "tick": 5064,
+      "kind": "move",
+      "seat": "Donnie",
+      "round": "before_draw",
+      "move": "check",
+      "stacks": 0,
+      "dollars": 0,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "weak_checks",
+        "words": "he holds less than a pair and no bluff came up, so he checks"
+      },
+      "hand": 1
+    },
+    {
+      "tick": 5432,
+      "kind": "move",
+      "seat": "Vince",
+      "round": "before_draw",
+      "move": "call",
+      "stacks": 1,
+      "dollars": 10,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "pair_calls",
+        "words": "he holds one pair and calls"
+      },
+      "hand": 1
+    },
+    {
+      "tick": 5529,
+      "kind": "move",
+      "seat": "Sal",
+      "round": "before_draw",
+      "move": "call",
+      "stacks": 1,
+      "dollars": 10,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "pair_calls",
+        "words": "he holds one pair and calls"
+      },
+      "hand": 1
+    },
+    {
+      "tick": 5791,
+      "kind": "move",
+      "seat": "Donnie",
+      "round": "before_draw",
+      "move": "call",
+      "stacks": 1,
+      "dollars": 10,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "weak_calls",
+        "words": "he holds less than a pair and stays in: this is one of his loose hands"
+      },
+      "hand": 1
+    },
+    {
+      "tick": 6116,
+      "kind": "cards_swapped",
+      "seat": "Donnie",
+      "count": 1,
+      "why": {
+        "code": "any_straight",
+        "words": "he holds four toward a straight and takes one: he chases"
+      },
+      "hand": 1
+    },
+    {
+      "tick": 6603,
+      "kind": "cards_swapped",
+      "seat": "Vince",
+      "count": 3,
+      "why": {
+        "code": "pair",
+        "words": "he keeps his pair and takes three"
+      },
+      "hand": 1
+    },
+    {
+      "tick": 6780,
+      "kind": "cards_swapped",
+      "seat": "Sal",
+      "count": 3,
+      "why": {
+        "code": "pair",
+        "words": "he keeps his pair and takes three"
+      },
+      "hand": 1
+    },
+    {
+      "tick": 7251,
+      "kind": "move",
+      "seat": "Donnie",
+      "round": "after_draw",
+      "move": "bet",
+      "stacks": 2,
+      "dollars": 20,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "pair_bets",
+        "words": "he holds one pair and bets it: this is one of his loose hands"
+      },
+      "hand": 1
+    },
+    {
+      "tick": 7505,
+      "kind": "move",
+      "seat": "Vince",
+      "round": "after_draw",
+      "move": "call",
+      "stacks": 4,
+      "dollars": 40,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "two_pair_calls",
+        "words": "he holds two pair and calls: the bet has been raised already"
+      },
+      "hand": 1
+    },
+    {
+      "tick": 7682,
+      "kind": "move",
+      "seat": "Sal",
+      "round": "after_draw",
+      "move": "call",
+      "stacks": 4,
+      "dollars": 40,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "pair_calls_two",
+        "words": "he holds one pair and calls a bet and a raise at once: this is one of his loose hands"
+      },
+      "hand": 1
+    },
+    {
+      "tick": 7771,
+      "kind": "move",
+      "seat": "Donnie",
+      "round": "after_draw",
+      "move": "call",
+      "stacks": 2,
+      "dollars": 20,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "pair_calls",
+        "words": "he holds one pair and calls"
+      },
+      "hand": 1
+    },
+    {
+      "tick": 7981,
+      "kind": "hand_shown",
+      "seat": "Donnie",
+      "handKind": "pair",
+      "name": "pair of sixes",
+      "cards": [
+        {
+          "rank": 6,
+          "suit": "s"
+        },
+        {
+          "rank": 3,
+          "suit": "d"
+        },
+        {
+          "rank": 4,
+          "suit": "c"
+        },
+        {
+          "rank": 2,
+          "suit": "d"
+        },
+        {
+          "rank": 6,
+          "suit": "h"
+        }
+      ],
+      "hand": 1
+    },
+    {
+      "tick": 8175,
+      "kind": "hand_shown",
+      "seat": "Vince",
+      "handKind": "two_pair",
+      "name": "two pair, nines and sevens",
+      "cards": [
+        {
+          "rank": 7,
+          "suit": "c"
+        },
+        {
+          "rank": 12,
+          "suit": "h"
+        },
+        {
+          "rank": 9,
+          "suit": "d"
+        },
+        {
+          "rank": 9,
+          "suit": "s"
+        },
+        {
+          "rank": 7,
+          "suit": "s"
+        }
+      ],
+      "hand": 1
+    },
+    {
+      "tick": 8555,
+      "kind": "hand_shown",
+      "seat": "Sal",
+      "handKind": "pair",
+      "name": "pair of fives",
+      "cards": [
+        {
+          "rank": 14,
+          "suit": "d"
+        },
+        {
+          "rank": 5,
+          "suit": "h"
+        },
+        {
+          "rank": 10,
+          "suit": "d"
+        },
+        {
+          "rank": 4,
+          "suit": "s"
+        },
+        {
+          "rank": 5,
+          "suit": "c"
+        }
+      ],
+      "hand": 1
+    },
+    {
+      "tick": 8778,
+      "kind": "pot_ended",
+      "endedBy": "showdown",
+      "keysHand": false,
+      "winners": [
+        "Vince"
+      ],
+      "potStacks": 24,
+      "potDollars": 240,
+      "shares": {
+        "Vince": 24
+      },
+      "oddStacksLeft": 0,
+      "putInStacks": {
+        "Donnie": 6,
+        "You": 6,
+        "Vince": 6,
+        "Sal": 6
+      },
+      "lostAtTheEnd": [
+        "Donnie",
+        "You",
+        "Sal"
+      ],
+      "tie": null,
+      "lastBetOrRaiseBy": "You",
+      "lastBetOrRaiseCalled": true,
+      "winnerKind": "two_pair",
+      "winnerStrength": "strong",
+      "winnerWasBluffing": false,
+      "hand": 1
+    },
+    {
+      "tick": 9490,
+      "kind": "pot_pushed",
+      "to": [
+        "Vince"
+      ],
+      "hand": 1
+    },
+    {
+      "tick": 9830,
+      "kind": "ante_paid",
+      "seat": "Donnie",
+      "stacks": 1,
+      "dollars": 10,
+      "allIn": false,
+      "hand": 2
+    },
+    {
+      "tick": 9860,
+      "kind": "ante_paid",
+      "seat": "Vince",
+      "stacks": 1,
+      "dollars": 10,
+      "allIn": false,
+      "hand": 2
+    },
+    {
+      "tick": 9890,
+      "kind": "ante_paid",
+      "seat": "Sal",
+      "stacks": 1,
+      "dollars": 10,
+      "allIn": false,
+      "hand": 2
+    },
+    {
+      "tick": 10766,
+      "kind": "move",
+      "seat": "Donnie",
+      "round": "before_draw",
+      "move": "check",
+      "stacks": 0,
+      "dollars": 0,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "weak_checks",
+        "words": "he holds less than a pair and no bluff came up, so he checks"
+      },
+      "hand": 2
+    },
+    {
+      "tick": 10932,
+      "kind": "move",
+      "seat": "Vince",
+      "round": "before_draw",
+      "move": "check",
+      "stacks": 0,
+      "dollars": 0,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "weak_checks",
+        "words": "he holds less than a pair and no bluff came up, so he checks"
+      },
+      "hand": 2
+    },
+    {
+      "tick": 11313,
+      "kind": "move",
+      "seat": "Sal",
+      "round": "before_draw",
+      "move": "bet",
+      "stacks": 1,
+      "dollars": 10,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "strong_bets",
+        "words": "he holds a strong hand and bets it"
+      },
+      "hand": 2
+    },
+    {
+      "tick": 11423,
+      "kind": "move",
+      "seat": "Donnie",
+      "round": "before_draw",
+      "move": "call",
+      "stacks": 1,
+      "dollars": 10,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "weak_calls",
+        "words": "he holds less than a pair and stays in: this is one of his loose hands"
+      },
+      "hand": 2
+    },
+    {
+      "tick": 11566,
+      "kind": "move",
+      "seat": "Vince",
+      "round": "before_draw",
+      "move": "fold",
+      "stacks": 0,
+      "dollars": 0,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "weak_folds",
+        "words": "he holds less than a pair and this is not one of his loose hands, so he folds"
+      },
+      "hand": 2
+    },
+    {
+      "tick": 11829,
+      "kind": "cards_swapped",
+      "seat": "Donnie",
+      "count": 2,
+      "why": {
+        "code": "three_flush",
+        "words": "he holds three cards of one suit and takes two: he chases"
+      },
+      "hand": 2
+    },
+    {
+      "tick": 12019,
+      "kind": "cards_swapped",
+      "seat": "Sal",
+      "count": 2,
+      "why": {
+        "code": "three_of_a_kind",
+        "words": "he keeps his three of a kind and takes two"
+      },
+      "hand": 2
+    },
+    {
+      "tick": 12257,
+      "kind": "move",
+      "seat": "Donnie",
+      "round": "after_draw",
+      "move": "bet",
+      "stacks": 2,
+      "dollars": 20,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "strong_bets",
+        "words": "he holds a strong hand and bets it"
+      },
+      "hand": 2
+    },
+    {
+      "tick": 12420,
+      "kind": "move",
+      "seat": "Sal",
+      "round": "after_draw",
+      "move": "raise",
+      "stacks": 4,
+      "dollars": 40,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": "Donnie",
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "strong_raises",
+        "words": "he holds a strong hand and raises"
+      },
+      "hand": 2
+    },
+    {
+      "tick": 12567,
+      "kind": "move",
+      "seat": "Donnie",
+      "round": "after_draw",
+      "move": "call",
+      "stacks": 2,
+      "dollars": 20,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "two_pair_calls",
+        "words": "he holds two pair and calls: the bet has been raised already"
+      },
+      "hand": 2
+    },
+    {
+      "tick": 12797,
+      "kind": "hand_shown",
+      "seat": "Donnie",
+      "handKind": "two_pair",
+      "name": "two pair, sevens and sixes",
+      "cards": [
+        {
+          "rank": 3,
+          "suit": "d"
+        },
+        {
+          "rank": 6,
+          "suit": "c"
+        },
+        {
+          "rank": 6,
+          "suit": "d"
+        },
+        {
+          "rank": 7,
+          "suit": "s"
+        },
+        {
+          "rank": 7,
+          "suit": "d"
+        }
+      ],
+      "hand": 2
+    },
+    {
+      "tick": 12917,
+      "kind": "hand_shown",
+      "seat": "Sal",
+      "handKind": "three_of_a_kind",
+      "name": "three aces",
+      "cards": [
+        {
+          "rank": 14,
+          "suit": "d"
+        },
+        {
+          "rank": 14,
+          "suit": "c"
+        },
+        {
+          "rank": 12,
+          "suit": "h"
+        },
+        {
+          "rank": 14,
+          "suit": "s"
+        },
+        {
+          "rank": 8,
+          "suit": "d"
+        }
+      ],
+      "hand": 2
+    },
+    {
+      "tick": 13073,
+      "kind": "pot_ended",
+      "endedBy": "showdown",
+      "keysHand": false,
+      "winners": [
+        "Sal"
+      ],
+      "potStacks": 14,
+      "potDollars": 140,
+      "shares": {
+        "Sal": 14
+      },
+      "oddStacksLeft": 0,
+      "putInStacks": {
+        "Donnie": 6,
+        "You": 1,
+        "Vince": 1,
+        "Sal": 6
+      },
+      "lostAtTheEnd": [
+        "Donnie"
+      ],
+      "tie": null,
+      "lastBetOrRaiseBy": "Sal",
+      "lastBetOrRaiseCalled": true,
+      "winnerKind": "three_of_a_kind",
+      "winnerStrength": "strong",
+      "winnerWasBluffing": false,
+      "hand": 2
+    },
+    {
+      "tick": 13843,
+      "kind": "pot_pushed",
+      "to": [
+        "Sal"
+      ],
+      "hand": 2
+    },
+    {
+      "tick": 14277,
+      "kind": "ante_paid",
+      "seat": "Donnie",
+      "stacks": 1,
+      "dollars": 10,
+      "allIn": false,
+      "hand": 3
+    },
+    {
+      "tick": 14307,
+      "kind": "ante_paid",
+      "seat": "Vince",
+      "stacks": 1,
+      "dollars": 10,
+      "allIn": false,
+      "hand": 3
+    },
+    {
+      "tick": 14337,
+      "kind": "ante_paid",
+      "seat": "Sal",
+      "stacks": 1,
+      "dollars": 10,
+      "allIn": false,
+      "hand": 3
+    },
+    {
+      "tick": 15314,
+      "kind": "move",
+      "seat": "Donnie",
+      "round": "before_draw",
+      "move": "bet",
+      "stacks": 1,
+      "dollars": 10,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "pair_bets",
+        "words": "he holds one pair and bets it: this is one of his loose hands"
+      },
+      "hand": 3
+    },
+    {
+      "tick": 15551,
+      "kind": "move",
+      "seat": "Vince",
+      "round": "before_draw",
+      "move": "call",
+      "stacks": 2,
+      "dollars": 20,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "pair_calls",
+        "words": "he holds one pair and calls"
+      },
+      "hand": 3
+    },
+    {
+      "tick": 15634,
+      "kind": "move",
+      "seat": "Sal",
+      "round": "before_draw",
+      "move": "fold",
+      "stacks": 0,
+      "dollars": 0,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "weak_folds",
+        "words": "he holds less than a pair and this is not one of his loose hands, so he folds"
+      },
+      "hand": 3
+    },
+    {
+      "tick": 15719,
+      "kind": "move",
+      "seat": "Donnie",
+      "round": "before_draw",
+      "move": "call",
+      "stacks": 1,
+      "dollars": 10,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "pair_calls",
+        "words": "he holds one pair and calls"
+      },
+      "hand": 3
+    },
+    {
+      "tick": 16016,
+      "kind": "cards_swapped",
+      "seat": "Donnie",
+      "count": 3,
+      "why": {
+        "code": "pair",
+        "words": "he keeps his pair and takes three"
+      },
+      "hand": 3
+    },
+    {
+      "tick": 16405,
+      "kind": "cards_swapped",
+      "seat": "Vince",
+      "count": 3,
+      "why": {
+        "code": "pair",
+        "words": "he keeps his pair and takes three"
+      },
+      "hand": 3
+    },
+    {
+      "tick": 16642,
+      "kind": "move",
+      "seat": "Donnie",
+      "round": "after_draw",
+      "move": "bet",
+      "stacks": 2,
+      "dollars": 20,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "strong_bets",
+        "words": "he holds a strong hand and bets it"
+      },
+      "hand": 3
+    },
+    {
+      "tick": 16842,
+      "kind": "move",
+      "seat": "Vince",
+      "round": "after_draw",
+      "move": "fold",
+      "stacks": 0,
+      "dollars": 0,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "pair_folds_two",
+        "words": "he holds one pair, and a bet and a raise at once are too much for it"
+      },
+      "hand": 3
+    },
+    {
+      "tick": 16961,
+      "kind": "move",
+      "seat": "Donnie",
+      "round": "after_draw",
+      "move": "call",
+      "stacks": 2,
+      "dollars": 20,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "two_pair_calls",
+        "words": "he holds two pair and calls: the bet has been raised already"
+      },
+      "hand": 3
+    },
+    {
+      "tick": 17171,
+      "kind": "hand_shown",
+      "seat": "Donnie",
+      "handKind": "two_pair",
+      "name": "two pair, aces and eights",
+      "cards": [
+        {
+          "rank": 8,
+          "suit": "h"
+        },
+        {
+          "rank": 14,
+          "suit": "d"
+        },
+        {
+          "rank": 14,
+          "suit": "s"
+        },
+        {
+          "rank": 8,
+          "suit": "c"
+        },
+        {
+          "rank": 4,
+          "suit": "d"
+        }
+      ],
+      "hand": 3
+    },
+    {
+      "tick": 17345,
+      "kind": "pot_ended",
+      "endedBy": "showdown",
+      "keysHand": false,
+      "winners": [
+        "Donnie"
+      ],
+      "potStacks": 18,
+      "potDollars": 180,
+      "shares": {
+        "Donnie": 18
+      },
+      "oddStacksLeft": 0,
+      "putInStacks": {
+        "Donnie": 7,
+        "You": 7,
+        "Vince": 3,
+        "Sal": 1
+      },
+      "lostAtTheEnd": [
+        "You"
+      ],
+      "tie": null,
+      "lastBetOrRaiseBy": "You",
+      "lastBetOrRaiseCalled": true,
+      "winnerKind": "two_pair",
+      "winnerStrength": "strong",
+      "winnerWasBluffing": false,
+      "hand": 3
+    },
+    {
+      "tick": 18312,
+      "kind": "pot_pushed",
+      "to": [
+        "Donnie"
+      ],
+      "hand": 3
+    },
+    {
+      "tick": 18631,
+      "kind": "ante_paid",
+      "seat": "Donnie",
+      "stacks": 1,
+      "dollars": 10,
+      "allIn": false,
+      "hand": 4
+    },
+    {
+      "tick": 18661,
+      "kind": "ante_paid",
+      "seat": "Vince",
+      "stacks": 1,
+      "dollars": 10,
+      "allIn": false,
+      "hand": 4
+    },
+    {
+      "tick": 18691,
+      "kind": "ante_paid",
+      "seat": "Sal",
+      "stacks": 1,
+      "dollars": 10,
+      "allIn": false,
+      "hand": 4
+    },
+    {
+      "tick": 19514,
+      "kind": "move",
+      "seat": "Donnie",
+      "round": "before_draw",
+      "move": "bet",
+      "stacks": 1,
+      "dollars": 10,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "bluff_bets",
+        "words": "he holds less than a pair and bets anyway: his bluff came up"
+      },
+      "hand": 4
+    },
+    {
+      "tick": 19714,
+      "kind": "move",
+      "seat": "Vince",
+      "round": "before_draw",
+      "move": "call",
+      "stacks": 2,
+      "dollars": 20,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "two_pair_calls",
+        "words": "he holds two pair and calls: the bet has been raised already"
+      },
+      "hand": 4
+    },
+    {
+      "tick": 19884,
+      "kind": "move",
+      "seat": "Sal",
+      "round": "before_draw",
+      "move": "call",
+      "stacks": 2,
+      "dollars": 20,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "pair_calls",
+        "words": "he holds one pair and calls"
+      },
+      "hand": 4
+    },
+    {
+      "tick": 20025,
+      "kind": "move",
+      "seat": "Donnie",
+      "round": "before_draw",
+      "move": "fold",
+      "stacks": 0,
+      "dollars": 0,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "weak_folds",
+        "words": "he holds less than a pair and this is not one of his loose hands, so he folds"
+      },
+      "hand": 4
+    },
+    {
+      "tick": 20445,
+      "kind": "cards_swapped",
+      "seat": "Vince",
+      "count": 1,
+      "why": {
+        "code": "two_pair",
+        "words": "he keeps his two pair and takes one"
+      },
+      "hand": 4
+    },
+    {
+      "tick": 20570,
+      "kind": "cards_swapped",
+      "seat": "Sal",
+      "count": 3,
+      "why": {
+        "code": "pair",
+        "words": "he keeps his pair and takes three"
+      },
+      "hand": 4
+    },
+    {
+      "tick": 20903,
+      "kind": "move",
+      "seat": "Vince",
+      "round": "after_draw",
+      "move": "raise",
+      "stacks": 4,
+      "dollars": 40,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": "You",
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "strong_raises",
+        "words": "he holds a strong hand and raises"
+      },
+      "hand": 4
+    },
+    {
+      "tick": 21008,
+      "kind": "move",
+      "seat": "Sal",
+      "round": "after_draw",
+      "move": "call",
+      "stacks": 4,
+      "dollars": 40,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "pair_calls_two",
+        "words": "he holds one pair and calls a bet and a raise at once: this is one of his loose hands"
+      },
+      "hand": 4
+    },
+    {
+      "tick": 21691,
+      "kind": "hand_shown",
+      "seat": "Vince",
+      "handKind": "two_pair",
+      "name": "two pair, fives and threes",
+      "cards": [
+        {
+          "rank": 5,
+          "suit": "c"
+        },
+        {
+          "rank": 7,
+          "suit": "c"
+        },
+        {
+          "rank": 3,
+          "suit": "d"
+        },
+        {
+          "rank": 5,
+          "suit": "s"
+        },
+        {
+          "rank": 3,
+          "suit": "h"
+        }
+      ],
+      "hand": 4
+    },
+    {
+      "tick": 21811,
+      "kind": "hand_shown",
+      "seat": "Sal",
+      "handKind": "pair",
+      "name": "pair of jacks",
+      "cards": [
+        {
+          "rank": 13,
+          "suit": "d"
+        },
+        {
+          "rank": 11,
+          "suit": "c"
+        },
+        {
+          "rank": 11,
+          "suit": "s"
+        },
+        {
+          "rank": 6,
+          "suit": "s"
+        },
+        {
+          "rank": 10,
+          "suit": "h"
+        }
+      ],
+      "hand": 4
+    },
+    {
+      "tick": 21901,
+      "kind": "pot_ended",
+      "endedBy": "showdown",
+      "keysHand": false,
+      "winners": [
+        "Vince"
+      ],
+      "potStacks": 20,
+      "potDollars": 200,
+      "shares": {
+        "Vince": 20
+      },
+      "oddStacksLeft": 0,
+      "putInStacks": {
+        "Donnie": 2,
+        "You": 6,
+        "Vince": 6,
+        "Sal": 6
+      },
+      "lostAtTheEnd": [
+        "You",
+        "Sal"
+      ],
+      "tie": null,
+      "lastBetOrRaiseBy": "Vince",
+      "lastBetOrRaiseCalled": true,
+      "winnerKind": "two_pair",
+      "winnerStrength": "strong",
+      "winnerWasBluffing": false,
+      "hand": 4
+    },
+    {
+      "tick": 22335,
+      "kind": "pot_pushed",
+      "to": [
+        "Vince"
+      ],
+      "hand": 4
+    },
+    {
+      "tick": 22592,
+      "kind": "keys_offered",
+      "holdSeconds": 20,
+      "hand": 5
+    },
+    {
+      "tick": 24175,
+      "kind": "cards_swapped",
+      "seat": "Donnie",
+      "count": 3,
+      "why": {
+        "code": "pair",
+        "words": "he keeps his pair and takes three"
+      },
+      "hand": 5
+    },
+    {
+      "tick": 24442,
+      "kind": "cards_swapped",
+      "seat": "Vince",
+      "count": 3,
+      "why": {
+        "code": "two_highest",
+        "words": "he holds less than a pair, keeps his two highest cards and takes three"
+      },
+      "hand": 5
+    },
+    {
+      "tick": 24629,
+      "kind": "cards_swapped",
+      "seat": "Sal",
+      "count": 3,
+      "why": {
+        "code": "two_highest",
+        "words": "he holds less than a pair, keeps his two highest cards and takes three"
+      },
+      "hand": 5
+    },
+    {
+      "tick": 24970,
+      "kind": "hand_shown",
+      "seat": "Donnie",
+      "handKind": "pair",
+      "name": "pair of twos",
+      "cards": [
+        {
+          "rank": 9,
+          "suit": "h"
+        },
+        {
+          "rank": 2,
+          "suit": "s"
+        },
+        {
+          "rank": 3,
+          "suit": "s"
+        },
+        {
+          "rank": 2,
+          "suit": "h"
+        },
+        {
+          "rank": 8,
+          "suit": "d"
+        }
+      ],
+      "hand": 5
+    },
+    {
+      "tick": 25164,
+      "kind": "hand_shown",
+      "seat": "Vince",
+      "handKind": "pair",
+      "name": "pair of aces",
+      "cards": [
+        {
+          "rank": 13,
+          "suit": "s"
+        },
+        {
+          "rank": 14,
+          "suit": "s"
+        },
+        {
+          "rank": 10,
+          "suit": "h"
+        },
+        {
+          "rank": 14,
+          "suit": "h"
+        },
+        {
+          "rank": 11,
+          "suit": "s"
+        }
+      ],
+      "hand": 5
+    },
+    {
+      "tick": 25284,
+      "kind": "hand_shown",
+      "seat": "Sal",
+      "handKind": "pair",
+      "name": "pair of queens",
+      "cards": [
+        {
+          "rank": 12,
+          "suit": "c"
+        },
+        {
+          "rank": 11,
+          "suit": "d"
+        },
+        {
+          "rank": 13,
+          "suit": "c"
+        },
+        {
+          "rank": 12,
+          "suit": "h"
+        },
+        {
+          "rank": 5,
+          "suit": "h"
+        }
+      ],
+      "hand": 5
+    },
+    {
+      "tick": 25374,
+      "kind": "pot_ended",
+      "endedBy": "showdown",
+      "keysHand": true,
+      "winners": [
+        "Vince"
+      ],
+      "potStacks": 15,
+      "potDollars": 150,
+      "shares": {
+        "Vince": 15
+      },
+      "oddStacksLeft": 0,
+      "putInStacks": {
+        "Donnie": 5,
+        "You": 0,
+        "Vince": 5,
+        "Sal": 5
+      },
+      "lostAtTheEnd": [
+        "Donnie",
+        "You",
+        "Sal"
+      ],
+      "tie": null,
+      "lastBetOrRaiseBy": null,
+      "lastBetOrRaiseCalled": false,
+      "winnerKind": "pair",
+      "winnerStrength": "pair",
+      "winnerWasBluffing": false,
+      "hand": 5
+    },
+    {
+      "tick": 25752,
+      "kind": "pot_pushed",
+      "to": [
+        "Vince"
+      ],
+      "hand": 5
+    },
+    {
+      "tick": 25752,
+      "kind": "keys_lost",
+      "hand": 5
+    },
+    {
+      "tick": 26774,
+      "kind": "night_ended",
+      "reason": "lost_keys_hand",
+      "handsPlayed": 5,
+      "playerDollars": 0,
+      "hand": 5
+    },
+    {
+      "tick": 219,
+      "kind": "ante_paid",
+      "seat": "Donnie",
+      "stacks": 1,
+      "dollars": 10,
+      "allIn": false,
+      "hand": 1
+    },
+    {
+      "tick": 249,
+      "kind": "ante_paid",
+      "seat": "Vince",
+      "stacks": 1,
+      "dollars": 10,
+      "allIn": false,
+      "hand": 1
+    },
+    {
+      "tick": 279,
+      "kind": "ante_paid",
+      "seat": "Sal",
+      "stacks": 1,
+      "dollars": 10,
+      "allIn": false,
+      "hand": 1
+    },
+    {
+      "tick": 3508,
+      "kind": "ante_paid",
+      "seat": "Donnie",
+      "stacks": 1,
+      "dollars": 10,
+      "allIn": false,
+      "hand": 1
+    },
+    {
+      "tick": 3538,
+      "kind": "ante_paid",
+      "seat": "Vince",
+      "stacks": 1,
+      "dollars": 10,
+      "allIn": false,
+      "hand": 1
+    },
+    {
+      "tick": 3767,
+      "kind": "ante_paid",
+      "seat": "Sal",
+      "stacks": 1,
+      "dollars": 10,
+      "allIn": false,
+      "hand": 1
+    }
+  ],
+  "downs": [
+    {
+      "clientXY": [
+        292,
+        441
+      ],
+      "box": [
+        0,
+        0,
+        960,
+        540
+      ],
+      "window": [
+        960,
+        540
+      ],
+      "under": "canvas#view",
+      "onThePicture": true,
+      "tick": 3608
+    }
+  ],
+  "http": 200,
+  "held": [
+    "stack.You.14",
+    null
+  ],
+  "complete": true,
+  "missing": []
+}

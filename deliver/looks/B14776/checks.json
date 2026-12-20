@@ -1,0 +1,353 @@
+{
+  "balancedSnapshotsIncludingPhotoStates": 53,
+  "promptAdvances": 21,
+  "keyboardPresses": 28,
+  "mouseAntes": 1,
+  "actions": [
+    {
+      "hand": 1,
+      "tick": 3569,
+      "move": "ante",
+      "pay": 10,
+      "pot": [
+        30,
+        40
+      ]
+    },
+    {
+      "hand": 1,
+      "tick": 5065,
+      "move": "bet",
+      "pay": 10,
+      "pot": [
+        40,
+        50
+      ]
+    },
+    {
+      "hand": 1,
+      "tick": 6117,
+      "move": "draw",
+      "pay": 0,
+      "pot": [
+        80,
+        80
+      ]
+    },
+    {
+      "hand": 1,
+      "tick": 7252,
+      "move": "raise",
+      "pay": 40,
+      "pot": [
+        100,
+        140
+      ]
+    },
+    {
+      "hand": 1,
+      "tick": 7982,
+      "move": "show",
+      "pay": 0,
+      "pot": [
+        240,
+        240
+      ]
+    },
+    {
+      "hand": 2,
+      "tick": 9891,
+      "move": "ante",
+      "pay": 10,
+      "pot": [
+        30,
+        40
+      ]
+    },
+    {
+      "hand": 2,
+      "tick": 10767,
+      "move": "fold",
+      "pay": 0,
+      "pot": [
+        40,
+        40
+      ]
+    },
+    {
+      "hand": 3,
+      "tick": 14338,
+      "move": "ante",
+      "pay": 10,
+      "pot": [
+        30,
+        40
+      ]
+    },
+    {
+      "hand": 3,
+      "tick": 15315,
+      "move": "raise",
+      "pay": 20,
+      "pot": [
+        50,
+        70
+      ]
+    },
+    {
+      "hand": 3,
+      "tick": 16017,
+      "move": "draw",
+      "pay": 0,
+      "pot": [
+        100,
+        100
+      ]
+    },
+    {
+      "hand": 3,
+      "tick": 16643,
+      "move": "raise",
+      "pay": 40,
+      "pot": [
+        120,
+        160
+      ]
+    },
+    {
+      "hand": 3,
+      "tick": 17172,
+      "move": "show",
+      "pay": 0,
+      "pot": [
+        180,
+        180
+      ]
+    },
+    {
+      "hand": 4,
+      "tick": 18692,
+      "move": "ante",
+      "pay": 10,
+      "pot": [
+        30,
+        40
+      ]
+    },
+    {
+      "hand": 4,
+      "tick": 19515,
+      "move": "raise",
+      "pay": 20,
+      "pot": [
+        50,
+        70
+      ]
+    },
+    {
+      "hand": 4,
+      "tick": 20179,
+      "move": "draw",
+      "pay": 0,
+      "pot": [
+        110,
+        110
+      ]
+    },
+    {
+      "hand": 4,
+      "tick": 20682,
+      "move": "bet",
+      "pay": 20,
+      "pot": [
+        110,
+        130
+      ]
+    },
+    {
+      "hand": 4,
+      "tick": 21009,
+      "move": "call",
+      "pay": 10,
+      "pot": [
+        210,
+        200
+      ]
+    },
+    {
+      "hand": 4,
+      "tick": 21267,
+      "move": "show",
+      "pay": 0,
+      "pot": [
+        200,
+        200
+      ]
+    },
+    {
+      "hand": 5,
+      "tick": 22593,
+      "move": "stake_keys",
+      "pay": 0,
+      "pot": [
+        0,
+        0
+      ]
+    },
+    {
+      "hand": 5,
+      "tick": 24176,
+      "move": "draw",
+      "pay": 0,
+      "pot": [
+        150,
+        150
+      ]
+    },
+    {
+      "hand": 5,
+      "tick": 24971,
+      "move": "show",
+      "pay": 0,
+      "pot": [
+        150,
+        150
+      ]
+    }
+  ],
+  "draws": [
+    {
+      "hand": 1,
+      "was": [
+        "2s",
+        "3h",
+        "10h",
+        "3s",
+        "6d"
+      ],
+      "now": [
+        "2s",
+        "3c",
+        "10h",
+        "9c",
+        "6d"
+      ]
+    },
+    {
+      "hand": 3,
+      "was": [
+        "11d",
+        "6c",
+        "11c",
+        "9s",
+        "10s"
+      ],
+      "now": [
+        "11d",
+        "12s",
+        "11c",
+        "6h",
+        "10s"
+      ]
+    },
+    {
+      "hand": 4,
+      "was": [
+        "5d",
+        "11h",
+        "2d",
+        "8d",
+        "6h"
+      ],
+      "now": [
+        "5d",
+        "8c",
+        "2d",
+        "12d",
+        "6h"
+      ]
+    },
+    {
+      "hand": 5,
+      "was": [
+        "7s",
+        "8h",
+        "4s",
+        "9c",
+        "13h"
+      ],
+      "now": [
+        "7s",
+        "14d",
+        "4s",
+        "6c",
+        "13h"
+      ]
+    }
+  ],
+  "pots": [
+    {
+      "hand": 1,
+      "winner": "Vince",
+      "pot": 240,
+      "endingBalances": {
+        "Donnie": 140,
+        "You": 140,
+        "Vince": 380,
+        "Sal": 140
+      },
+      "shownCards": 20
+    },
+    {
+      "hand": 2,
+      "winner": "Sal",
+      "pot": 140,
+      "endingBalances": {
+        "Donnie": 80,
+        "You": 130,
+        "Vince": 370,
+        "Sal": 220
+      },
+      "shownCards": 10
+    },
+    {
+      "hand": 3,
+      "winner": "Donnie",
+      "pot": 180,
+      "endingBalances": {
+        "Donnie": 190,
+        "You": 60,
+        "Vince": 340,
+        "Sal": 210
+      },
+      "shownCards": 10
+    },
+    {
+      "hand": 4,
+      "winner": "Vince",
+      "pot": 200,
+      "endingBalances": {
+        "Donnie": 170,
+        "You": 0,
+        "Vince": 480,
+        "Sal": 150
+      },
+      "shownCards": 15
+    },
+    {
+      "hand": 5,
+      "winner": "Vince",
+      "pot": 150,
+      "endingBalances": {
+        "Donnie": 120,
+        "You": 0,
+        "Vince": 580,
+        "Sal": 100
+      },
+      "shownCards": 20
+    }
+  ],
+  "ending": "lost_keys_hand",
+  "secondSeatMemory": 1,
+  "reloadMemory": 0
+}
