@@ -111,7 +111,10 @@ export interface OwnBoombox {
  * What the reading keeps between ticks: the key each hand's fingertip was on, as "<thing id>:<key>", and in `own`
  * the boombox each hand holds or has just let go.
  */
-export type KeysOn = Record<HandSide, string | null> & { own: Record<HandSide, OwnBoombox | null> };
+export type KeysOn = Record<HandSide, string | null> & {
+  own: Record<HandSide, OwnBoombox | null>;
+  waitForClear?: Partial<Record<HandSide, boolean>>;
+};
 export const newKeysOn = (): KeysOn => ({ left: null, right: null, own: { left: null, right: null } });
 
 /**
@@ -157,6 +160,18 @@ export const keysPressed = (world: Readonly<World>, on: KeysOn, orders?: Map<Ite
       if (own.ticks > 0) own.ticks--;
       // Its ticks run out and the fingertip off its keys: the hand may press it again.
       if (own.ticks <= 0 && (under === null || under.thing !== own.thing)) own = owns[side] = null;
+    }
+    // A returning wrist can land on a key without a measured press. Keep
+    // the physical contact above, but require a tracked lift before this
+    // hand can press even an adjacent key. Leave ordinary slides alone.
+    const more = world.hands?.more?.[side];
+    if (world.hands?.[side]?.tracked === false || more?.recoveryStep || more?.awaitingOpen) {
+      if (under) (on.waitForClear ??= {})[side] = true;
+      continue;
+    }
+    if (on.waitForClear?.[side]) {
+      if (under) continue;
+      delete on.waitForClear[side];
     }
     if (under === null || name === was) continue;
     if (own !== null && under.thing === own.thing) continue;
