@@ -57,7 +57,7 @@ import { stepBeers } from "./beer";
 import { stepCracks } from "./crack";
 import { soundMoneyLanded } from "./moneydrop";
 import { endTopUpWaysWithAction } from "./topupways";
-import { endChangeWaysWithHand, endRollWaysWithHand, handOffHeldRolls, holdRollWaysWhileQueued, revertOwnBreaksWithNoHand } from "./rollways";
+import { endChangeWaysWithHand, endRollWaysWithHand, handOffHeldRolls, holdPurchaseBreak, holdRollWaysWhileQueued, revertOwnBreaksWithNoHand } from "./rollways";
 import { forgetSteps, stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
 import { stampPotShoulder } from "./onmove";
 
@@ -204,17 +204,21 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
       potTo(things, e.seat, e.stacks, tick, clock, { ...byOf(e.seat, "take_back"), to: e.seat });
       break;
     case "roll_broken": {
-      // Only the player's last roll, spent whole on one current order. Never a bet, fine or mixed payment.
+      // B14671: playerSpends emits the house debit immediately after its break.
+      // An ante or fine can break the roll before a later debit on the same tick.
+      const events = world.game.happenings;
+      const spend = events[events.indexOf(e) + 1];
       const held = world.shop?.held ?? [];
-      const price = held[0];
-      const moves = world.game.happenings.filter(h => MOVES_MONEY.has(h.kind));
-      const spend = moves.find(h => h.kind === "money_spent");
-      const whole = e.rollsLeft === 0 && e.looseStacks === config.game.rollValue / config.game.stackValue &&
-        moves.length === 2 && spend?.kind === "money_spent" && spend.tick === e.tick && spend.to === "house" &&
+      const price = spend?.kind === "money_spent" && spend.tick === e.tick && spend.to === "house" &&
+        held.find(h => h.item === spend.what && h.stacks === spend.stacks &&
+          world.shop.orders.some(o => o.uid === h.uid && o.item === h.item));
+      // Only the player's last roll, spent whole on one current order. Never a bet, fine or mixed payment.
+      const whole = !!price && e.rollsLeft === 0 && e.looseStacks === config.game.rollValue / config.game.stackValue &&
+        events.filter(h => MOVES_MONEY.has(h.kind)).length === 2 &&
         spend.dollars === config.game.rollValue && spend.stacks === e.looseStacks && !things.owed?.length &&
-        held.length === 1 && price?.item === spend.what && price.stacks === spend.stacks &&
-        world.shop.orders.length === 1 && world.shop.orders[0]?.uid === price.uid;
+        held.length === 1 && world.shop.orders.length === 1;
       breakRoll(things, "You", tick, clock, undefined, whole);
+      if (price) holdPurchaseBreak(things.list, tick, clock);
       break;
     }
     case "man_tops_up":
