@@ -32,6 +32,7 @@ import type { World } from "../../core/world";
 import { solveArm } from "../men/reach";
 import { ACTIONS } from "../sal/puppet/actions";
 import { mayCarryOn } from "../table/glasshold";
+import { TABLE } from "../table/layout";
 import { vinceBowlInHand, vinceBowlPalmAt, vinceBowlWay } from "../table/vincebowl";
 
 export const BOWL_HAND = {
@@ -44,6 +45,9 @@ export const BOWL_HAND = {
   palmOverM: 0.012,
   /** The most of his arm's length the wrist is asked to (the elbow never locks). */
   armMost: 0.985,
+  /** Room outside the rail for the open hand before turning down.
+   * The film fingertips projected 194 mm inward from the wrist at the turn. */
+  openHandM: 0.202,
 } as const;
 
 export interface BowlHanded {
@@ -87,6 +91,11 @@ export const bowlHandOffTick = (world: Readonly<World>, tick: number): number | 
   return tick >= way.letGoTick ? way.letGoTick : null;
 };
 
+const afterSip = (world: Readonly<World>, made: number) => {
+  const man = world.men?.Vince;
+  return man && (man.action === "sip" || (man.action === "idle" && man.cutOf?.action === "sip" && mayCarryOn(world, "Vince", made)));
+};
+
 /** How much of the way to the bowl his hand is on a tick: up from the tick it is made, whole while it is in his hand, down after. */
 export const bowlHandShareAt = (world: Readonly<World>, tick: number, k: number): number => {
   const way = vinceBowlWay(world as World);
@@ -98,8 +107,7 @@ export const bowlHandShareAt = (world: Readonly<World>, tick: number, k: number)
   const elapsed = tick - way.madeTick;
   const step = Math.floor(elapsed / k);
   let up = ease((step + 1) / BOWL_HAND.riseSteps);
-  if (step < BOWL_HAND.riseSteps - 1 && elapsed % k !== 0 && man &&
-      (man.action === "sip" || (man.action === "idle" && man.cutOf?.action === "sip" && mayCarryOn(world, "Vince", way.madeTick)))) {
+  if (step < BOWL_HAND.riseSteps - 1 && elapsed % k !== 0 && man && afterSip(world, way.madeTick)) {
     if ((way.madeTick - man.actionSince) % k === 0 || k <= 2) {
       up = ease((elapsed / k + 1) / BOWL_HAND.riseSteps);
     } else {
@@ -185,7 +193,37 @@ export const makeBowlHand = (root: THREE.Object3D, c: ShowcaseConfig): { apply(w
     const half = _f.distanceTo(_w) / 2;
     // The wrist that puts the palm's middle over the rim, by the share.
     _a.set(at[0], at[1] + BOWL_HAND.palmOverM, at[2]).addScaledVector(_want, -half);
-    _w.lerp(_a, to);
+    // The guarded pose can have its fingertips resting on the leather.
+    // A chord to the low bowl cuts through it. Retract at the pose's height
+    // until the open hand clears the edge, then descend onto the grip. The
+    // empty hand retraces those legs; neither the bowl nor the arm stretches.
+    const around = to < 1 && _a.y < TABLE.feltY && Math.hypot(_a.x, _a.z) > TABLE.radius && _w.y > _a.y;
+    let turn = 1;
+    if (around) {
+      _p.set(_a.x, 0, _a.z).clampLength(TABLE.radius + BOWL_HAND.openHandM, Infinity);
+      _p.y = _w.y;
+      const across = _w.distanceTo(_p), down = _w.y - _a.y;
+      // Put a whole body key on the corner, three steps on each leg.
+      // Ease only part of the travel to keep the middle step under 60 mm.
+      // From a sip the hand starts much farther in: divide its interleaved
+      // keys by distance instead, using the same end tick as the bowl.
+      const sip = off === null && afterSip(world, way.madeTick);
+      const elapsed = tick - way.madeTick;
+      const phase = off !== null ? 1 - (Math.floor((tick - off) / k) + 1) / BOWL_HAND.fallSteps
+        : sip ? elapsed / (way.riseTick - way.madeTick)
+        : (Math.floor(elapsed / k) + 1) / BOWL_HAND.riseSteps;
+      const travel = THREE.MathUtils.clamp(THREE.MathUtils.lerp(phase, to, sip ? 0.5 : 1 / 3), 0, 1);
+      const corner = sip && across > 0 ? across / (across + down) : 0.5;
+      if (travel <= corner) {
+        _w.lerp(_p, travel / corner);
+        turn = 0;
+      } else {
+        const drop = (travel - corner) / (1 - corner);
+        turn = ease(drop);
+        _w.lerpVectors(_p, _a, turn);
+        _w.y = _p.y - down * drop;
+      }
+    } else _w.lerp(_a, to);
     upper.getWorldPosition(_s);
     fore.getWorldPosition(_e);
     const most = (_e.distanceTo(_s) + hand.getWorldPosition(_p).distanceTo(_e)) * BOWL_HAND.armMost;
@@ -194,11 +232,13 @@ export const makeBowlHand = (root: THREE.Object3D, c: ShowcaseConfig): { apply(w
     hand.getWorldQuaternion(_q);
     solveArm(upper, fore, hand, _w, _q);
     // The hand hangs on the forearm as the pose had it, then its fingers are turned along the bowl's way.
-    hand.quaternion.copy(_local);
+    // Keep the guarded hand's world turn over the leather. Only once the
+    // fingers are outside can the hand hang and turn down onto the rim.
+    hand.quaternion.slerp(_local, turn);
     hand.updateMatrixWorld(true);
     hand.getWorldPosition(_p);
     finger.getWorldPosition(_f).sub(_p).normalize();
-    turnInRoom(hand, _q.identity().slerp(new THREE.Quaternion().setFromUnitVectors(_f, _want), ease(to * 2 - 1)));
+    turnInRoom(hand, _q.identity().slerp(new THREE.Quaternion().setFromUnitVectors(_f, _want), around ? turn : ease(to * 2 - 1)));
     root.updateMatrixWorld(true);
     hand.getWorldPosition(_p);
     finger.getWorldPosition(_f);
