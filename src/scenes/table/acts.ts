@@ -32,6 +32,8 @@ export const sayTaken = (things: ThingsSlice, id: string, tick: number): void =>
   // A pack can be served straight to the floor. Never sweep an untouched delivery.
   if (t.kind === "dart" && typeof t.data.bought === "string") t.data.takenTick = tick;
   if (t.data.spot === "pot" && (t.kind === "stack" || t.kind === "roll" || t.kind === "keys")) {
+    // Only a real pickup arms recovery. Acceptance of a bet is not a pickup.
+    if (t.kind !== "keys" && t.owner === null) t.data.potTakeRest = 0;
     const cue = "pot.take";
     things.happened.push({ what: "activity", cue, id: t.id, at: at3(t), speed: 0, on: "pot" });
   }

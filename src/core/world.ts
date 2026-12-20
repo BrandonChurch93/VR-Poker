@@ -1397,6 +1397,8 @@ export const addSound = (
 /** What src/main.ts gives src/ui (src/ui/index.ts exports `mountPage(page: Page): void`; main calls it once). */
 export interface Page {
   readonly mode: Mode;
+  /** Parsed address flag. Standalone page callers may omit it. */
+  readonly stats?: boolean;
   /** Resolves when everything the first frame needs is loaded. */
   readonly ready: Promise<unknown>;
   /** Resolves when the button's share of both sound and face files is in (B2250 (3)). */

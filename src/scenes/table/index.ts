@@ -918,7 +918,7 @@ export const system: System = {
     // A toss is not a fold or trade, even if a card bounces down on the betting line.
     stepCardThrows(things, safeTick, clock);
     // What the player let go and has come to lie where it may not stay goes on to its home (letgo.ts; B1295, 3).
-    stepLetGoRest(things, homeOf, headsOf(world.men));
+    stepLetGoRest(things, homeOf, headsOf(world.men), safeTick);
     // The dice: the pair's name, the face of each that lies, a thrown die's rest said once (dice.ts; B8055).
     stepDice(things, safeTick);
     // A peanut in his hand is cracked once on its way to his mouth, before it is eaten (crack.ts; B8124).

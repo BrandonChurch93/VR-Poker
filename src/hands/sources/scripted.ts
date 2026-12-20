@@ -16,6 +16,7 @@ import { BOUND, REACH, bodied, leanFor, rideShare, shoulderPull } from "../reach
 import { HAND, handPoints, jointsOf, pinchPointLocal, qFacing } from "../skeleton";
 import { elbowFor, shoulderOf } from "../sleeve";
 import { MOUSE_LEAN, mouseKeys } from "./mouse";
+import { cardStroke, type CardStep } from "./scripted-card";
 
 /** One line of a script. Places on the table are [x, z] in room metres. */
 export type ScriptStep =
@@ -46,6 +47,7 @@ export type ScriptStep =
   /** Pinch the card of this place (0 to 4) out of the fan the other hand holds. */
   | { do: "pull"; hand: HandSide; card: number }
   | { do: "rest"; hand: HandSide }
+  | CardStep
   /** Raise or lower the watch (left wrist); press one of its items with the right index for some seconds. */
   | { do: "watch"; up: boolean }
   | { do: "press"; item: "watch" | "seat" | "leave"; seconds: number };
@@ -66,6 +68,8 @@ interface Phase {
   /** Set when the phase begins: the fingers the phase's way starts from (letGo: as the grip had them). */
   fingers?: { pinch: number; curl: FiveFingers };
   gaze?: Vec3;
+  /** Forward body travel of a card tap, from/to in metres. The wrists stay in room space. */
+  cardLean?: [number, number];
   /** A round trip. The saved phase clock alone gives both head and wrists. */
   seated?: { turn?: Quat; back: number; travel: number };
   /** A two-way reach: first look, then lift. The head follows a long toast, not the idle wrist. */
@@ -437,6 +441,13 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         // A tall bottle can block even the highest return. Try the other side
         // of the same arc without changing the timing or drawing another reach.
         return [clearReach(world, step.hand, { ...way, bow: scale(way.bow, -1) }, "") ?? way];
+      }
+      case "tap_card":
+      case "squeeze": {
+        if (step.hand !== "left" && step.hand !== "right") return skip(step);
+        const phases = cardStroke(step, world, c, s[step.hand], heldShape(world, step.hand), ticks);
+        if (!phases) return skip(step);
+        return step.do === "tap_card" ? [eyesFirst(step.hand, phases[1]!.to.p), ...phases] : phases;
       }
       case "watch": {
         const pose = step.up ? watchPose(c, headAt) : restPose("left", c);
@@ -990,8 +1001,16 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     s.stream = stream.save();
   };
   const far = (v: Vec3) => Math.hypot(v[0], v[1], v[2]);
+  const cardLean = () => {
+    const ph = s.phases[0];
+    return !REACH.on && ph?.cardLean ? lerp(ph.cardLean[0], ph.cardLean[1], easeOf(ph.ease, s.phaseTick / ph.ticks)) : 0;
+  };
   /** Where the head is: over the seat, and leaned after a reach (on the flag of ../reach.ts). */
-  const headNow = (): Vec3 => (REACH.on && s.lean ? add(headAt, s.lean) : headAt);
+  const headNow = (): Vec3 => {
+    if (REACH.on && s.lean) return add(headAt, s.lean);
+    const forward = cardLean();
+    return forward ? add(headAt, [0, 0, -forward]) : headAt;
+  };
   /**
    * Where a hand's wrist is given: a hand held up goes with the body that leans for the other hand's reach
    * (../reach.ts, rideShare); a hand on the table, and the hand that reaches, stay where the script has them.
@@ -1012,7 +1031,7 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     if (!options.fingersOnly) out.holds = h.holds;
     if (named && named.hand === side) out.sentTo = [named.at[0], named.at[1]];
     // Move the shoulders on this tick only, never a global body flag.
-    return follow ? bodied(out) : out;
+    return follow || cardLean() ? bodied(out) : out;
   };
   const headTurn = (): Quat => qFacing(norm(sub(s.gaze, headNow())), [0, -1, 0.0001]);
 

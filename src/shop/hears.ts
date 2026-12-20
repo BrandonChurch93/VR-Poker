@@ -23,7 +23,7 @@ import { lensOf, manInLens } from "./printpicture";
 import { HELD_AT_AXIS } from "../scenes/table/things";
 import { flightStaysOverTheTop, ROCKET_FLIGHT } from "./rocket";
 import { manInStream } from "./stream";
-import { heldLitLighterOf } from "./things";
+import { boughtUidOf, heldLitLighterOf, pointOfThing, workingEnd } from "./things";
 
 /** What a thrown thing that hit a man is to the shop: a use of one of the eighteen, or a hand on a man. */
 export type HeardAct = { readonly use: ItemUseAction } | { readonly hand: HandOnManAction };
@@ -285,6 +285,12 @@ export const HEAD_REACH_M = 0.4;
 export const LEAVE_SEAM_M = 0.05;
 /** How near the lit lighter in the other hand a held thing is in its flame, metres. */
 export const FLAME_REACH_M = 0.15;
+
+// A loose string needs the wick at the fuse, not merely somewhere near its middle.
+// buildFirecrackers (props3d.ts) draws the fuse along local Z. Its +Z end (uses.ts)
+// is at the end of the fitted 150 mm box, about 1.2 mm above its middle.
+// Pointing the desktop lighter there puts the drawn wick 38 mm away.
+const FELT_FUSE_REACH_M = 0.04;
 
 const MEN: readonly ManName[] = ["Sal", "Vince", "Donnie"];
 const dist = (a: Vec3, b: readonly number[]) => Math.hypot(a[0] - b[0]!, a[1] - b[1]!, a[2] - b[2]!);
@@ -1197,6 +1203,21 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
       else if (mem.tonicWaited.get(id)?.man !== man) mem.tonicWaited.set(id, { man, way: mem.tonicGone.get(id)?.way ?? 0 });
     }
     mem.at.set(id, (waits ? null : man) ?? (cameTo !== null && stillAt(world, cameTo, here) ? cameTo : null));
+  }
+  // A string can stay where Sal slid it. Keep the two-hand uses above independent:
+  // only a lone held flame, not a second worked tool or an anonymous script flame.
+  if (flame && flame.id === mem.litHeld && flame.id === world.shop?.lighterThing && flame.heldBy && world.hands[other(flame.heldBy)]?.holds === null) {
+    const wick = workingEnd(flame)!.at;
+    for (const t of world.things.list) {
+      if (t?.kind !== "firecrackers" || t.where !== "table" || t.heldBy !== null || !t.asleep || t.data?.on !== "felt" || mem.on.has(t.id)) continue;
+      const order = boughtUidOf(t);
+      if (!order || !(dist(wick, pointOfThing(t, [0, 0.17, 1])) <= FELT_FUSE_REACH_M)) continue;
+      mem.on.add(t.id);
+      const use: WorkedUse = { item: "firecrackers", kind: "light_string" };
+      orders?.set(use, order);
+      out.push(use);
+      break;
+    }
   }
   // The boombox's keys under a fingertip (kit/13-SHOP.md, section 5: "Press play, stop, eject").
   const pressed = keysPressed(world, mem.keyOn);

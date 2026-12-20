@@ -430,6 +430,7 @@ started.catch((e) => {
 // The page of src/ui (in capture, autopilot and face modes it stays the bare picture).
 const page: Page = {
   mode,
+  stats: address.stats,
   ready: started,
   buttonReady: opening ? waitForSeat(started, opening, sound, facesButtonReady, portraitsButtonReady) : undefined,
   // navigator.xr.isSessionSupported("immersive-vr") (src/core/headset.ts). Never run on a headset: proven in the emulator only.

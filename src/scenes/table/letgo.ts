@@ -46,9 +46,9 @@ import { clockNumbers } from "../../core/config";
 import { LINE, REST_CLEAR_M, SEATS, TABLE, type Flat } from "./layout";
 import { type Kind, hasKind, kindOf, qLying, qTurn, qUnit, yawOf } from "./kinds";
 import { LANDING, blockersOf, depthBetween, footprintInto, footprintOf, gapBetween, keptFoot, keptOutlineOf, type Blocker, type KeptFoot } from "./landing";
-import { type HeadsSaid, MEN_SOLIDS, OFF_THE_CARD, PILE_TALLY, SIM, aheadBegins, aheadEnds, stepAloneInAir, topsBegin, clampVelocity, clearOfCard, deepInCard, depthInCard, footprintHolds, gapToCard, groundAt, groundYAt, halfOf, headTopOnLeg, isFlat, isLow, layAt, letFly, pileAt, radiusOf, standsYet, stepAlone, wake } from "./things";
+import { type HeadsSaid, MEN_SOLIDS, OFF_THE_CARD, PILE_TALLY, SIM, aheadBegins, aheadEnds, stepAloneInAir, topsBegin, clampVelocity, clearOfCard, deepInCard, depthInCard, footprintHolds, gapToCard, groundAt, groundYAt, halfOf, headTopOnLeg, isFlat, isLow, layAt, letFly, pileAt, pileUnder, radiusOf, standsYet, stepAlone, wake } from "./things";
 import { GO_WAY_KEYS, HOME_WAY, startHomeWay } from "./cards";
-import { isPastLineOf } from "./money";
+import { freePotPlace, isPastLineOf } from "./money";
 import { unstampMove } from "./handsteps";
 import { glassLift, type GlassArms } from "../../hands/glass-arms";
 import { hyp2, hyp3 } from "./hyp";
@@ -2605,13 +2605,51 @@ export const sendBrokenRollBack = (t: Thing): boolean => {
 /** A hand takes the thing again: it is no longer a thing let go. */
 export const forgetLetGo = (t: Thing): void => forget(t);
 
+// Return the piece itself, not a payment or a stamped action by a man. An award
+// supersedes this request; the floor and other active ways have their own rules.
+const returnTakenCash = (things: ThingsSlice, t: Thing, tick: number, heads: HeadsSaid): void => {
+  const d = t.data;
+  if (t.owner !== null || d.spot !== "pot" || t.where === "away" || t.where === "floor" || t.where === "man") {
+    delete d.potTakeRest;
+    return;
+  }
+  if (t.heldBy !== null || t.where !== "table" || !t.asleep || d.path || d.letGo || d.potWait !== undefined || d.potThen !== undefined) {
+    d.potTakeRest = 0;
+    return;
+  }
+  if (hyp2(t.p[0], t.p[2]) <= LINE.radius) {
+    delete d.potTakeRest;
+    return;
+  }
+  d.potTakeRest = Number(d.potTakeRest) + 1;
+  if (d.potTakeRest < LET_GO.restTicks) return;
+  d.potTakeRest = 0;
+  // Don't pull support out from under another piece, or plan over a heap still arriving.
+  const list = things.list;
+  for (const g of list) {
+    if (!g || g === t) continue;
+    if (g.data?.spot === "pot" && g.data.path) return;
+    if (!standsYet(g) || g.p[1] <= t.p[1] || !hasKind(g.kind)) continue;
+    // Overlapping corners of an adjacent pile do not necessarily hold it up.
+    if (gapBetween(footprintOf(t), footprintOf(g)) === 0 && pileUnder(list, g) > pileUnder(list.filter((x) => x !== t), g)) return;
+  }
+  const { at, yaw } = freePotPlace(things, t, 0);
+  const q = qLying(yaw);
+  const way = liftedWay(list, t, standingOf(list, t, true), at, q, heads);
+  const { hh, hr } = wayDimsOf(t, at, q, heads);
+  if (wayMeetsAHead(heads, t.p, way.pts, hh, hr)) return;
+  delete d.potTakeRest;
+  startGoWay(things, t, way.pts, q, way.turnOn);
+  d.pathT0 = tick;
+};
+
 /**
  * (iii) Every let-go thing that has come to lie this tick: it stays where it may (`liesFree`, its own home, or
  * the roll and the keys past the player's line), else it goes on to its home (or, with its home taken, to the
  * free place nearest it), the two cards by the way home of cards.ts where that
  * way passes no standing thing, the others by a slide on the felt. After `stepFreeThings`. The ids that went on.
  */
-export const stepLetGoRest = (things: ThingsSlice, homeOf: (things: ThingsSlice, t: Thing) => Home, heads?: HeadsSaid): string[] => {
+export const stepLetGoRest = (things: ThingsSlice, homeOf: (things: ThingsSlice, t: Thing) => Home, heads?: HeadsSaid, tick?: number): string[] => {
   const went: string[] = [];
   // Walked by its number and asked for its kind first: only the five kinds are ever marked let go (letGo,
   // liftedWay's caller, sendRefusedHome), and asking every thing of the list for `data.letGo` made 82 MB a
@@ -2619,6 +2657,9 @@ export const stepLetGoRest = (things: ThingsSlice, homeOf: (things: ThingsSlice,
   const all = things.list;
   for (let i = 0; i < all.length; i++) {
     const t = all[i];
+    if (t && tick !== undefined && heads && (t.kind === "stack" || t.kind === "roll") && typeof t.data?.potTakeRest === "number") {
+      returnTakenCash(things, t, tick, heads);
+    }
     if (!t || !KINDS_LET_GO.has(t.kind) || t.data?.letGo !== true || !hasKind(t.kind)) continue;
     // The trial (LET_GO_TRIAL): a fall is owed. One a tick, none on the tick it was let go (its first was played in it).
     if (t.data.letGoOwed !== undefined) {

@@ -167,8 +167,18 @@ export const buildPage = (): PageHandle => {
   creditsOpen.addEventListener("click", () => credits.showModal());
 
   // ---- the readout and the probe's text end ----
-  const stats = params.get("stats") === "1" ? el("output", { id: "stats", "aria-label": copy.stats.name }, copy.stats.waiting) : null;
-  if (stats) document.body.append(stats);
+  let stats: HTMLOutputElement | null = null;
+  const showStats = (enabled: boolean) => {
+    if (enabled && !stats) {
+      stats = el("output", { id: "stats", "aria-label": copy.stats.name }, copy.stats.waiting);
+      document.body.append(stats);
+    } else if (!enabled && stats) {
+      stats.remove();
+      stats = null;
+    }
+  };
+  // The lobby boots before main and can also run alone. At mount the parsed flag wins.
+  showStats(params.get("stats") === "1");
   const probeSay = el("p", { id: "probe-say", role: "status" }, copy.probe.running);
   const probeOut = el("textarea", { id: "probe-text", readonly: "", rows: "14", "aria-label": copy.probe.textName });
   const probeCopy = el("button", { id: "probe-copy", type: "button" }, copy.probe.copy);
@@ -375,6 +385,7 @@ export const buildPage = (): PageHandle => {
   return (built = {
     attach(given) {
       page = given;
+      if (given.stats !== undefined) showStats(given.stats);
       given.onSessionEnd(sessionEnded);
       given.canHeadset().then(
         (can) => void (headset = can),

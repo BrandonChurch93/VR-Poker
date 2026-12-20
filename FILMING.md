@@ -109,6 +109,18 @@ hands.add([
 
 Seconds are the hold at full tilt or height. A sip tips the vessel at the mouth, then lowers it. The angle needed to drink depends on the fill; the glass stops at 55 degrees. A toast keeps the glass upright over a point on the table (x and z in metres). Try `[-0.335, 0.09]` for Vince instead of the middle. Leave the other hand resting for the lean. Neither step orders a line or a drink from the game. Check `hands.skipped` for an unsettled grip or a point out of reach. See `tests/hands.qa5-scripted-whiskey.test.ts` for separate takes.
 
+To film the house card, give the free index a target on the visible face. This take opens the card on the felt, reads the lighter price and backs out without spending:
+
+```ts
+hands.add([
+  { do: "tap_card", hand: "right", target: "open" },
+  { do: "tap_card", hand: "right", target: { item: "lighter" } },
+  { do: "tap_card", hand: "right", target: "back" },
+]);
+```
+
+Use `{ category: id }` for a tab, or `"buy"` instead of `"back"` to press the printed price. When holding the card, tap with the other hand. Wait for the actual delivery before reaching for its id. With the new lighter secure in the right hand, `hands.add([{ do: "squeeze", hand: "right", seconds: 0.25 }])` flexes and releases the index while keeping the grip. Seconds are time fully down. These steps move fingers, not the shop ledger. Check `hands.skipped` for impossible targets and the order record for what was actually sold. See `tests/hands.scripted-card.test.ts` for a cancellation, a purchase and an ante.
+
 A free camera on a line, as the check runs it:
 
 ```js
