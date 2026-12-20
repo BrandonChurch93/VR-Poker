@@ -6,7 +6,7 @@
 // (src/core/world.ts, ThingHappening). The hands already say which thing a hand let go last and on which tick
 // (world.hands.more[side].lastHeld and letGoAt). This file reads the two together and names the use or the hand
 // on a man that a press would have named. The shop writes neither slice.
-import type { ShowcaseConfig } from "../core/config";
+import { config, type ShowcaseConfig } from "../core/config";
 import type { HandSide, Inputs, Thing, Vec3, World } from "../core/world";
 import type { ManName } from "../game/events";
 import { HEAD_GATE_LEAN } from "../hands/head-ball";
@@ -574,7 +574,7 @@ export interface WorkMemory {
   /** The zone of the hair the clippers were at on the last tick, by the thing; none while they are at no hair: a cut is heard when they come to his hair, and when they come to his mustache. */
   zoneAt: Map<string, ClippersZone>;
   /** Last observed outflow and men already reached in this vessel's current pour. */
-  poured: Map<string, { last: number; men: Set<ManName> }>;
+  poured: Map<string, { last: number; men: Set<ManName>; starts: Partial<Record<ManName, number>> }>;
   /** The man an empty hand is on, the tick it last came off one, and its speed on the tick before. */
   touching: Record<HandSide, ManName | null>;
   touchEndedAt: Record<HandSide, number>;
@@ -1446,16 +1446,21 @@ interface HeardPour {
  * The pours of this tick: every row of world.things.happened that says a glass or a bottle lost drink ("spill",
  * src/scenes/table/glass.ts) while a hand of the player held it at a man. One pour wets each man once.
  */
-export const poursHeard = (world: Readonly<World>, mem: WorkMemory, c?: ShowcaseConfig): HeardPour[] => {
+export const poursHeard = (world: Readonly<World>, mem: WorkMemory, c: ShowcaseConfig = config): HeardPour[] => {
   const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
   const out: HeardPour[] = [];
   // A spill loads the neck. It can keep flowing for many ticks without
   // another spill, even away from the target. As in stepPours, expire the
   // old stream BEFORE counting this tick's flow, after a full dry gap.
   const gap = secondsToTicks(POUR.gapSeconds, c);
+  const spacing = secondsToTicks(c.talk.betweenCausesSeconds, c);
   for (const [id, pour] of mem.poured) {
-    if (world.tick - pour.last > gap) mem.poured.delete(id);
-    else if (world.things.list.find(t => t.id === id)?.data.pourTick === world.tick) pour.last = world.tick;
+    const since = world.tick - pour.last;
+    if (since > gap) {
+      if (since >= spacing) { mem.poured.delete(id); continue; }
+      pour.men.clear();
+    }
+    if (world.things.list.find(t => t.id === id)?.data.pourTick === world.tick) pour.last = world.tick;
   }
   for (const row of rows) {
     if (!row || row.what !== "spill" || !(row.speed > 0)) continue;
@@ -1468,11 +1473,16 @@ export const poursHeard = (world: Readonly<World>, mem: WorkMemory, c?: Showcase
     if (man === null) continue;
     let pour = mem.poured.get(row.id);
     if (!pour) {
-      pour = { last: world.tick, men: new Set() };
+      pour = { last: world.tick, men: new Set(), starts: {} };
       mem.poured.set(row.id, pour);
     }
     if (pour.men.has(man)) continue;
     pour.men.add(man);
+    // Addendum 001 §4: merge rapid restarts before a use can wet or
+    // sound again. A suppressed restart still occupies this whole stream.
+    const previous = pour.starts[man];
+    if (previous !== undefined && world.tick - previous < spacing) continue;
+    pour.starts[man] = world.tick;
     const whiskey = thing.kind === "whiskey_bottle";
     const order = whiskey && thing.where === "hand" && thing.heldBy === side && !thing.data?.broken &&
       boughtUidOf(thing) === row.id ? row.id : null;

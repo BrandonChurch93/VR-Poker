@@ -95,4 +95,5 @@ it.each(cases)("Vince, one grip: $name", ({ name, duration, restart, expected })
   expect(dry).toBeGreaterThanOrEqual(Math.round(POUR.gapSeconds * config.clock.tickHz));
   expect(events).toEqual(flows.slice(0, expected).map(f => f.start));
   expect(changes.slice(1).map(c => c.tick)).toEqual(events);
+  expect(sounds).toEqual(events.map(t => [t, "Vince"]));
 }, 120_000);
