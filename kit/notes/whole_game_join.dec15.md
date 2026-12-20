@@ -1698,3 +1698,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 6:08 PM MT heartbeat, B13514 (MEASURED, private, RAM only): lead B13511 overlay applies clean on 48a7 + B13452 lays; mouse sha256 0b5582a1 matches. b500 on those bytes: tsc 0; mouse-roll 6/6; brokenroll 1/1; keys-offered 3/3; my release bench still shows the 39.136 mm one-tick wrist step.
 - Log-only probe (b501): the bench's one pointer move lands while the hand is still in mode reach, so the carry-move branch that arms the roll's eye and shoulder follow is skipped; lean stays [0,0,0], wrist 595.405 mm.
 - Private try A (b502, a probe, not a fix): standing pointer taken as first carry move once the carry begins: lean follows, wrist 505.101 mm, rest 0 mm from pointer; mouse-roll 6/6, brokenroll 1/1, roll-clearance 2/2 so far. No commit of code, no build, no capture.
+
+- 6:19 PM MT heartbeat (B13514, private, no production push). MEASURED on B13511 bytes: A+B keys/price controls b509 pass (5/5, 3/3, 12/12, 3/3, 11/11); early-up bench b512 0 ticks over 560 mm (stock b511 595.405/682.182 mm).
+- MEASURED bounds bench: idle pickup rows hash equal stock b513 vs A+B b514 (89778ce3e7e6 / fe18eac1a4b5); other hand parked: lean 0, parked roll moved 0, reach 559.999 mm on A+B (stock 595.405/682.182).
+- MEASURED small regression t23 (170dd8d55318b2ab, 16 cases): stock b515 12 failed | 4 passed; A+B b516 16 passed; tsc 0. Roll controls b507 running. UNKNOWN: cause of 1.796 mm two-move rest shift on A+B (probe b517 queued).
