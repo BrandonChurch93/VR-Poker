@@ -76,7 +76,14 @@ async function visit(lag: number, interrupt = false) {
   ]);
   expect(music.map((s) => s.tick)).toEqual([ready, stop + Math.max(lag, fade)]);
   expect(music[0].source.started!.offset).toBeCloseTo((events[0].offsetTicks + ready) / hz, 9);
-  expect(music[1].source.started!.offset).toBe(0);
+  const expectedWait = Math.max(0, floor - Math.max(fade - lag, 0) / hz);
+  if (expectedWait === 0) expect(music[1].source.started!.offset).toBe(0);
+  else {
+    const readAt = (music[1].tick + 1) / hz;
+    expect(noise.at(-1)!.source.stopped! - (stop + lag + 1) / hz).toBeCloseTo(floor, 9);
+    expect(music[1].source.started!.when).toBeCloseTo(readAt + expectedWait, 9);
+    expect(music[1].source.started!.offset).toBeCloseTo(expectedWait, 9);
+  }
   if (!interrupt) {
     for (const id of ["bed.room_tone", "bed.fan_motor", "bed.neon", "bed.street"]) {
       expect(starts.filter((s) => s.id === id).map((s) => s.tick)).toEqual([0]);
@@ -91,9 +98,9 @@ it.each([0, config.clock.maxCatchUpTicks - 1, 12, 15])("ends static exactly at t
   expect(await visit(lag)).toBeCloseTo(0, 9);
 });
 
-it("keeps the stop floor when even the entire remaining gap is too short", async () => {
-  expect(await visit(fade - 1)).toBeCloseTo(floor - 1 / hz, 9);
-  expect(await visit(fade + 3)).toBeCloseTo(floor, 9);
+it("keeps the stop floor and seeks past only the remaining fade if the gap is too short", async () => {
+  expect(await visit(fade - 1)).toBeCloseTo(0, 9);
+  expect(await visit(fade + 3)).toBeCloseTo(0, 9);
 });
 
 it("standing up in the gap and returning leaves one active fade, not two", async () => {
