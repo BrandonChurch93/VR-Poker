@@ -1,0 +1,42 @@
+ RUN  v4.1.12 <checkout>
+ ✓ |unit| tests/hands.extinguisher-contact.test.ts > seated extinguisher: opposing support, pin, squeeze, release right rough 7502ms
+ ✓ |unit| tests/hands.extinguisher-contact.test.ts > seated extinguisher: opposing support, pin, squeeze, release right film 5825ms
+ ✓ |unit| tests/hands.extinguisher-contact.test.ts > seated extinguisher: opposing support, pin, squeeze, release left rough 5030ms
+ ✓ |unit| tests/hands.extinguisher-contact.test.ts > seated extinguisher: opposing support, pin, squeeze, release left film 5160ms
+stdout | tests/empty-approach/guide.test.ts > keeps the empty right wrist on the arm through the leaned extinguisher pickup
+{
+  side: 'right',
+  press: 967,
+  hold: 1027,
+  steps: 60,
+  maxReach: 0.559998958562219,
+  peak: 1008,
+  past: [],
+  maxStep: 0.035031400000000046,
+  wrists: 0.3745991328691913,
+  hands: 0.26109163940577346,
+  head: 0.19018005685390718,
+  under: -0.04562255402500692,
+  drift: 0
+}
+ ✓ |unit| tests/empty-approach/guide.test.ts > keeps the empty right wrist on the arm through the leaned extinguisher pickup 5087ms
+stdout | tests/empty-approach/guide.test.ts > keeps the empty left wrist on the arm through the leaned extinguisher pickup
+{
+  side: 'left',
+  press: 979,
+  hold: 1029,
+  steps: 50,
+  maxReach: 0.559999047469931,
+  peak: 1010,
+  past: [],
+  maxStep: 0.035463508297121325,
+  wrists: 0.46094279192321685,
+  hands: 0.30983561879917865,
+  head: 0.16937499285398197,
+  under: -0.07706175739574994,
+  drift: 0
+}
+ ✓ |unit| tests/empty-approach/guide.test.ts > keeps the empty left wrist on the arm through the leaned extinguisher pickup 2891ms
+ Test Files  2 passed (2)
+      Tests  6 passed (6)
+   Duration  37.17s (transform 3.61s, setup 0ms, import 5.24s, tests 31.55s, environment 0ms)
