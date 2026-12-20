@@ -461,7 +461,22 @@ export const gatherTurn = (t: Thing, elapsed: number, ticks: number = FAN_WAY_TI
   if (elapsed <= 0) return from;
   const end = qLying(fin(d.toYaw), false);
   const duration = Math.max(1, Math.min(ticks, FAN_WAY_TICKS));
-  return elapsed >= duration ? end : qBetween(from, end, elapsed / duration);
+  if (elapsed >= duration) return end;
+  const s = elapsed / duration;
+  const [x, y, z, w] = from;
+  // Leave lying cards on their existing path. For a tilted fan, one shortest
+  // 3D rotation can carry its long edge past the deck heading and back again.
+  if (Math.abs(1 - 2 * (x * x + z * z)) >= 1 - 1e-10) return qBetween(from, end, s);
+  // Split the relative rotation into a swing of local +Z and a roll about it.
+  // The swing's horizontal projection stays between the two headings; the
+  // simultaneous roll turns the face down without changing that projection.
+  const [, , roll, real] = qMul([-x, -y, -z, w], end);
+  const norm = hyp2(roll, real);
+  if (norm < 1e-9) return qBetween(from, end, s); // opposite long edges, no unique swing
+  const sign = real < 0 ? -1 : 1;
+  const unrolled = qMul(end, [0, 0, -roll / norm, real / norm]);
+  const angle = 2 * Math.atan2(sign * roll, sign * real);
+  return qMul(qBetween(from, unrolled, s), qAxis([0, 0, 1], angle * s));
 };
 /** Moves every thing that is on a path to where it is at this tick, and lays it to rest when it arrives. */
 export const stepPaths = (things: ThingsSlice, tick: number) => {
