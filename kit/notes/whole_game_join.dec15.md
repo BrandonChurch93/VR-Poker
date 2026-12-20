@@ -1734,3 +1734,7 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 8:08 PM MT B13718 join 9d5976795 (tree 13415e8db) laid in RAM store, bundle verified, approved copies hash 4af43bbc (MEASURED). No tests run: / is 12 MiB over the floor (MEASURED).
   STATED by reading: c3da supportedObstacleLay keeps the 5 mm to standing things; no concrete bug found.
   STATED candidate: mouse load() restores headAt but not BODY.withHead (tools/tests only; no src caller, MEASURED). Run result UNKNOWN. A real headset is UNKNOWN.
+
+- 8:21 PM MT B13718 saved lean, RAM-only private copy of 9d5976795, / stayed 612 MiB (MEASURED): new private test red on 9d597 (expected false to be true, BODY.withHead after load),
+  1 passed with 2 private lines in load(); hands.xr-handover 12 passed with them (MEASURED). Patch mailed to the lead, nothing committed to a shared tree.
+  STATED: lead's seed 13 37.27 mm step is the tick after recovery ends (system.ts 1091), not the head obstruction. A real headset is UNKNOWN.
