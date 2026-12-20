@@ -1687,3 +1687,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 5:42 PM MT heartbeat (MEASURED, private, clean 48a7e2ca41, tests unchanged): b320 mouse 4ba15126 (c7c06707 + B13449), strict lays: tsc 0; cash 16/16; lean 5/5; lean-stack 2/2; hover 3/3; short-offer 8/8; hands.mouse 24/24; two-tens 2/2.
 - B13452 own bytes: roll/price/watch/xr sets pass (b385-b387); game.controller-swap-exit 1 failed|1 passed :49 on pristine 48a7, c7c06707 and B13452 alike (b393-b395).
 - Three 17/17/15-file jobs withdrawn unstarted and re-cut as six 2-3 file jobs b401-b406 on B13452 bytes; NOT RUN yet. No capture, build, fetch or push other than notes.
+
+- 5:55 PM MT heartbeat, end of stretch (MEASURED, private, clean 48a7e2ca41, tests unchanged): B13452 own bytes b401-b403: letgo 1/1; drop 9/9; regrab 3/3; drag-ante 3/3; contact 18/18; pile 1/1; hands.mouse-reach and reach-two hit my 150 s job guard (exit 124) = guard stop, not a test result.
+- hands.mouse-table is red on all three: pristine no lay 5 failed|4 passed (sane :457); c7c06707 and B13452 4 failed|5 passed (watchWager :362, push_stacks 1 vs 2).
+- game.controller-swap-exit exit=true: only line 49 fails (pinned input-sample hash); prefix hash matches; first differing sample NOT MEASURED (needs a checkout of the pin commit).
+- NOT RUN on B13452 bytes (withdrawn unstarted): pilepress free-return throw back clearway knockway press freeplace and the b397/b398 lists. Lane queue empty; no node process left; nothing pushed but notes.
