@@ -15,5 +15,12 @@ The top-level tests/shop.*.test.ts inventory is 203 paths. Of these, 191 are in 
 | Group | Scope | Files passed | Cases passed | Duration |
 |---|---|---:|---:|---:|
 | A | Priority checks | 5/5 | 142/142 | 253.52 s |
+| B | a–d | 45/46 | 616/618, one expected failure, one unexpected failure | 704.51 s |
 
 Group A: comeback 4, items 8, joined-comeback 73, reaction-matrix boundaries 5 and others 52. No failures or skips. The joined suite uses scripted purchase and item actions, checks protected pieces and balances after the hand, and requires the next deal. A green result does not establish mouse targeting for those scripted uses.
+
+## First unexpected failure
+
+Group B, shop.broken-cap.test.ts:152 calling order at line 85, seed 7 (B12335). The first lighter order reached TABLE'S FULL; no lighter or order remained and only the eight beers had been charged. All eight broken bottles then went away, and no extra payment was recorded through line 151. Three ticks after a fresh scripted shop.buy:lighter the plate read BUY, not ORDERED. This is an assertion at 25.71 s, not a timeout. The later delivery, zero balance and glass assertions were not reached.
+
+The other two cases in this file passed, including seed 1987's queued lighter. The plate implementation (src/shop/plate.ts, plateFromWorld) returns BUY if no visible order or serve and no refusal badge are present. The output does not report wallet, pending poker decision or refusal reason at the fresh press. It cannot distinguish a game regression from a stale autoplay assumption. No retry. The separate expected failure is the existing shop.drawnhead-asks.test.ts B4501/B4556 case.
