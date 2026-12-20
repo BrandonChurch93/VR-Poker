@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { config as defaultConfig } from "../../core/config";
 import type { Vec3, World } from "../../core/world";
+import { hasKind, KINDS } from "../table/kinds";
 
 export type RoomEffectsConfig = Pick<typeof defaultConfig, "shop" | "clock">;
 
@@ -194,6 +195,44 @@ export const makeRoomEffects = (parent: THREE.Object3D, cfg: RoomEffectsConfig =
     }
   }
 
+  // A small uneven cap of white on the struck face, not a cloud at the
+  // former world position. Reuse the room's frost material and puff geometry;
+  // do not tint the shared instances of every die or glass in the room.
+  const patches: THREE.Group[] = [];
+  const up = new THREE.Vector3(0, 1, 0), normal = new THREE.Vector3();
+  const surface = new THREE.Quaternion();
+  const propMarks = (world: Readonly<World>, tick: number, hz: number) => {
+    let count = 0;
+    for (const mark of world.shop?.propFrost ?? []) {
+      const share = shareOfUntil(mark.until, tick, Math.max(1, Math.round(cfg.shop.frostThawSeconds * hz)));
+      if (!share || !hasKind(mark.kind)) continue;
+      const t = world.things.list.find(row => row.id === mark.id && row.kind === mark.kind);
+      if (!t || t.where === "away" || t.where === "shards" || t.data.broken) continue;
+      let patch = patches[count++];
+      if (!patch) {
+        patch = new THREE.Group();
+        for (let i = 0; i < 6; i++) {
+          const grain = new THREE.Mesh(puffGeom, frostMat);
+          const a = i * 2.4, r = i ? .62 : 0, width = i ? .25 + .09 * (i % 3) : .78;
+          grain.position.set(r * Math.cos(a), i % 2 * .06, r * Math.sin(a));
+          grain.scale.set(width, .12 + .08 * width, width * .86);
+          patch.add(grain);
+        }
+        patches.push(patch);
+        group.add(patch);
+      }
+      patch.visible = true;
+      patch.name = "room.effect.propFrost." + t.id;
+      patch.quaternion.fromArray(t.q);
+      patch.position.fromArray(mark.at).applyQuaternion(patch.quaternion).add(normal.fromArray(t.p));
+      patch.quaternion.multiply(surface.setFromUnitVectors(up, normal.fromArray(mark.normal).normalize()));
+      const radius = Math.min(.029, .43 * Math.min(...KINDS[t.kind].size));
+      patch.scale.setScalar(radius * Math.sqrt(share));
+    }
+    for (let i = count; i < patches.length; i++) patches[i].visible = false;
+    return count;
+  };
+
   let disposed = false;
 
   const set = (
@@ -311,6 +350,7 @@ export const makeRoomEffects = (parent: THREE.Object3D, cfg: RoomEffectsConfig =
     }
 
     const anyActive =
+      propMarks(world, safeTick, tickHz) > 0 ||
       summary.blastActiveCount > 0 ||
       extinguishPuff.visible ||
       ROOM_EFFECT_MEN.some((man) => {
@@ -332,6 +372,7 @@ export const makeRoomEffects = (parent: THREE.Object3D, cfg: RoomEffectsConfig =
     disposed = true;
     group.removeFromParent();
     group.clear();
+    patches.length = 0;
     puffGeom.dispose();
     dripGeom.dispose();
     blastMat.dispose();
