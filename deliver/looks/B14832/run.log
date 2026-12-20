@@ -1,0 +1,18 @@
+014f63bad1ed56bd4f68047b59b9c05f631d55f6 1b5bb2b07a199379d85db6baf2bc50f7059f5fbc 52296c6269e4399e2a4c3c7991b70fd5dc9e57b7
+:000000 100644 0000000000000000000000000000000000000000 26f6fabf8840e1263643008960aae6f4d242d1ed A	tests/house-withdraw/night.test.ts
+
+added 123 packages in 6s
+
+real	0m5.822s
+user	0m5.071s
+sys	0m2.664s
+Sun Dec 20 22:11:44 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   14G   11G  56% /
+JSON report written to /home/user/workspace/control14832-out/out/eight.json
+
+real	0m18.327s
+user	0m23.714s
+sys	0m1.458s
+exit=1
+32c3a7d34a0d5bc0d00841910aca87ba34c82ed9911fb3115136a35cdf13d50d  /home/user/workspace/control14832-out/out/eight.json
