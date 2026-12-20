@@ -197,6 +197,8 @@ interface State {
   y: number;
   /** The tick of the last pointer event that changed the pointer's place (PARKED, at the button's up); none yet, or an older save: absent. */
   moved?: number;
+  /** Pointer positions at the start of recent drag ticks, only for the held glass. */
+  glassTrail?: { tick: number; x: number; y: number }[];
   /** The tick the lean last changed (the body moved: byPointer, below); none yet, or an older save: absent. */
   leanMoved?: number;
   button: boolean;
@@ -459,8 +461,8 @@ const broughtToHead = (shape: Pick<ThingShape, "kind">): boolean => isBrought(sh
  * A LOOSE QUARTER TOO, out of the roll cracked on the rail (STRIKE, below; tests/hands.mouse-roll.test.ts).
  * AND A GLASS (the lead's B8612, "Sal's pour"; B8064, "a thrown drink can hit a man, splash"): Sal is not poured on
  * within the arm and the lean (the bottle 0.458 m from his head at the nearest, the shop's bar 0.4). Thrown at
- * him the table says the hit and the drink on him; at Vince and Donnie the table does not let a glass fly
- * (src/scenes/table/letgo.ts) and it is stood on the felt with its drink (tests/hands.mouse-drink.test.ts).
+ * him the table says the hit and the drink on him. At a nearer seat the ordinary arc is too slow to throw
+ * a glass: flick directly onto the man and release for the faster stroke (tests/fast-drink).
  */
 /** The blow of a held roll on the rail (struckOnRail, below): lifted `upM` in `upS`, down in `downTicks` gaining speed, its underside `overM` over the rail's top, back in `backS`; the roll at least `inM` inside the leather's two edges. */
 export const STRIKE = { upM: 0.09, upS: 0.15, downTicks: 8, overM: 0.001, backS: 0.15, inM: 0.012 } as const;
@@ -4924,10 +4926,21 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       }
     }
     if (man === null) return null;
+    // A short arc needs less than the table's 3 m/s throw threshold. Only a
+    // fresh drag of at least 12% of the viewport height in 50 ms asks for
+    // the full stroke. Use displacement, not the number of pointer events.
+    const flick = shape.kind === "glass" && shape.owner === "You" && man !== "Sal" &&
+      s.buttonHand === side && s.glassTrail?.some(p => s.tick - p.tick <= ticks(0.05) &&
+        Math.hypot((s.x - p.x) * aspect, s.y - p.y) >= 0.24) && directlyPointed(world, d) === man;
     // his chest: under his eyes of the layout, over his seat (his head as drawn leans out over the felt when he serves)
     const eyes = port.layout(world).menEyes?.[man] ?? null;
     if (!eyes) return null;
-    const at: Vec3 = [eyes[0], eyes[1] - THROW.chestM, eyes[2]];
+    // Aim the brisk stroke at the table-facing side of the collar, not
+    // through the centre of his torso. The glass can rebound over the rail.
+    const at: Vec3 = flick
+      ? add([eyes[0], eyes[1] - THROW.chestM + 2 * shape.halfHeight, eyes[2]],
+          scale(norm([-eyes[0], 0, -eyes[2]]), 2 * shape.radius))
+      : [eyes[0], eyes[1] - THROW.chestM, eyes[2]];
     const S = shoulderNow(side, c);
     const flatFar = Math.hypot(at[0] - S[0], at[2] - S[2]);
     if (!(flatFar > 1e-6)) return null;
@@ -4940,7 +4953,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const H = at[1] - from[1];
       const f: Vec3 = [(at[0] - from[0]) / D, 0, (at[2] - from[2]) / D];
       const least = Math.sqrt(THROW.g * (H + Math.hypot(H, D)));
-      const v = Math.min(STROKE.mostSpeed, Math.max(STROKE.setSpeed, least * THROW.more));
+      const v = flick ? STROKE.mostSpeed : Math.min(STROKE.mostSpeed, Math.max(STROKE.setSpeed, least * THROW.more));
       const under = v ** 4 - THROW.g * (THROW.g * D * D + 2 * H * v * v);
       const tan = under >= 0 ? (v * v - Math.sqrt(under)) / (THROW.g * D) : (H + Math.hypot(H, D)) / D;
       const cos = 1 / Math.hypot(1, tan);
@@ -6191,6 +6204,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         s.pitch = clamp(s.pitch + (event.y - s.y) * ((N.lookPitchDegrees * Math.PI) / 180), (-N.lookPitchDegrees * Math.PI) / 180, (N.lookPitchDegrees * Math.PI) / 180);
       }
       if (event.x !== s.x || event.y !== s.y) {
+        if (s.button && s.buttonHand === side && h.mode === "carry" && h.holds &&
+            world.hands[side].holds === h.holds && held(world, h)?.kind === "glass") {
+          const trail = s.glassTrail ??= [];
+          while (trail.length && s.tick - trail[0].tick > ticks(0.05)) trail.shift();
+          if (trail.at(-1)?.tick !== s.tick) trail.push({ tick: s.tick, x: s.x, y: s.y });
+        }
         s.moved = s.tick;
         if (s.leanCamera) delete s.leanCamera;
       }
@@ -7458,6 +7477,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // A down may lend the pointer to the nearer hand. Remember it after that choice.
         if (event.type === "down" && s.button) s.buttonHand = s.active;
         if (event.type === "up" || event.type === "cancel") delete s.buttonHand;
+        if (event.type === "down" || event.type === "up" || event.type === "cancel") delete s.glassTrail;
       }
       // THE PRESS HELD OVER THE SLIDE (State.slidePress): made on the first tick his slide of the thing is over, and
       // on that tick only, where the thing lies in the picture with nothing before it (the pointer's own pick, read
