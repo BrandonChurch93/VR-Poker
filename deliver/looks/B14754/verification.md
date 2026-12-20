@@ -9,13 +9,41 @@ December 20, 2026, Mountain Time. This branch starts at public ee3ba0e0ab73ce2de
 - Node 20.20.2, npm ci --ignore-scripts --no-audit --no-fund from the root (123 packages), Vitest 4.1.12. No test, script, pin or product edits. At least 5 GiB free before each run.
 - npm run typecheck passed. First sparse setup omitted seven required JSON files (TS2307); included original body, Sal, Vince presets, FORMAT and PARTS JSON and reran without changing source.
 
+## Original shader run
+
+`./node_modules/.bin/vitest run tests/room.shaders.test.ts --maxWorkers=1`, without other files in its run, passed 2/2 in 305.62 s. Chrome for Testing 159.0.8154.6, software WebGL2. Unchanged test SHA-256 8d3a497fcef639116215e996905de6ac1c41d6b06126a00e573ada15528fea3a.
+
+| Tier | Compiled / linked | Wall RGB | Shader / console shader / GL errors | Active print slots |
+| --- | --- | --- | --- | --- |
+| Rough | 142 / 71 | 117,84,60 | 0 / 0 / 0 | 6 |
+| Film | 216 / 108 | 116,83,59 | 0 / 0 / 0 | 6 |
+
+Both reported print_1, made.1, picture true, share 1, drawn 1. This covers the tested room and photo paths, not every view.
+
 ## Focused run
 
 `./node_modules/.bin/vitest run --maxWorkers=1 tests/floor-cash-visible tests/return-lift tests/shop-under-live` passed 38/38 in four files, 24.25 s. Counts: visible 5, lift 13, schedule 10, reach 10. A preceding unsupported --silent invocation stopped at argument parsing before running tests.
 
 The two table tiers checked the original stack ID and one drawn instance at each of ticks 1509–1601, matching its physical centre within 1 micrometre. The fixture checks unchanged pending action, step, pot and player value. The last held pose is world tick 1557 (path step 1556); 1558 is airborne. A simultaneous unstamped top-up at the same coordinate was not drawn at release. These are instance checks, not pixel visibility or headset checks. Shop scheduling used fake audio, not a listening test.
 
+## Payment, input and unchanged comparison
+
+Here and below, Vitest means `./node_modules/.bin/vitest run --maxWorkers=1`. The 11-file run added these selectors: `tests/table.paidnow.test.ts tests/table.topupways.test.ts tests/table.topup-then-paid.test.ts tests/table.paid-call.test.ts tests/men.keyfloor tests/cash-takeback tests/landing-input`. Result: 57/58 in 336.56 s. Keyfloor 35/35 across five files, landing-input 6/6, the four paid/top-up files 6/6, withdrawal 10/11.
+
+The two failing files below are identical Git blobs across candidate and public base. Reran reserve-payment by itself on both clean commits, and withdrawal alone on the clean base. All six failures match on both commits. They remain failures; neither their cause nor a fix is established.
+
+| File and line | Check | Expected | Observed on both |
+| --- | --- | --- | --- |
+| cash-takeback/withdrawal.test.ts:135 | live second press: air | ranking_card | house_card |
+| men.reserve-payment.test.ts:137 | Donnie 62317, rough and film | 2 stacks | 0 |
+| men.reserve-payment.test.ts:221 | Vince 78636 | 1 landed | 0 |
+| men.reserve-payment.test.ts:277 | Vince rail 61189, rough and film | 6 stacks | 0 |
+
+Withdrawal blob f37aaabe419517825088085bfeb694ce4b6b5c67, 10/11 both. Reserve-payment blob f5afc9f666ae278e9e41bcded9db0ada07e802ac, 1/6 both. The air test stops at grip identity, before its later balance assertion.
+
 ## Independent path probes
+
+With one table drawer per tier, loaded the shipped table GLBs in Node and revisited the first pickup from cloned states in this order: L, L, L+1, L-1, L, end, L+1, L, end, L-1, L. Also read the fresh grab at both L+1 visits. Each tier produced 13/13 single rows matching the physical centre within 1 micrometre, with exact repeated matrices, and hid a simultaneous top-up for all 7/7 reads through launch. These are repeated state seeks, not a browser timeline or hand tracking test.
 
 Node with --import tsx, in memory, seed 1987. Started one loose player pile stack at height 0.003, exit 0, pickup 100, horizontal coordinates (1.667, 0.97), (-1.177657, 1.218568), (0.717031, -1.350301). Launch L was 140, 150, 140 respectively. From cloned pickup snapshots, direct stepPaths to L, L+1, L-1, L, end, L+1, L-1, L, end matched the complete stack after sequential stepping in 27/27 comparisons. The release flag was true at L only. A grab was denied through L and accepted after L. Each pre-grab balance was one stack and zero pot. An initial ad hoc assertion used dollars instead of stacks; corrected the probe's units, not the product or repository tests.
 
