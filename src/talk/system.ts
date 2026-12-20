@@ -307,7 +307,12 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
           wordCuts = wordCuts.filter((c) => c.tick > tick);
         }
         t.speaking = t.speaking.filter((line) => (line.cutTick === null || line.cutTick > tick || t.started.includes(line)) && line.endTick > tick);
-        if (world.game.view?.nightOver) t.memory = talk.memory();
+        if (world.game.view?.nightOver) {
+          // A held order can be refunded when the keys are kept or lost,
+          // without player_left. Pagehide may save before night_ended.
+          const memory = talk.memory();
+          t.memory = world.game.view.seats.You.dollars > 0 ? { ...memory, lastNightBust: false } : memory;
+        }
       },
     },
   };
