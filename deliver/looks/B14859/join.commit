@@ -1,0 +1,9 @@
+tree 7fea4207975a164fec257e8ccf578a1e6102d4aa
+parent 4ea8fb03a759efb347d27a660e211483316901d6
+parent b40c79d6a5ae70c5801ce084ef57c6ad5bd780c9
+author Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> 1797805505 +0000
+committer Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> 1797805505 +0000
+
+Join opener landing and reach for local verification only (B14859)
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>
