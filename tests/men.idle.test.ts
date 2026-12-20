@@ -7,6 +7,7 @@ import { startNight } from "../src/capture/worldtake";
 import { createRandom } from "../src/core/random";
 import type { World } from "../src/core/world";
 import { CHARACTERS, MEN } from "../src/scenes/sal/puppet/api";
+import { underRide } from "../src/scenes/sal/puppet/rides";
 import { IDLE_PICKS, idlePickAfter } from "../src/scenes/sal/puppet/system";
 
 const TICKS = 30_000;
@@ -18,11 +19,13 @@ const picksOf = (seed: number) => {
   // outside, and has drawn all the same: so the draws are read from the number itself, which never repeats.
   const note = (w: World) => {
     for (const m of MEN) {
-      const s = w.men[m];
+      // A drawn tail may cover a real idle start. Its removal reveals the same idle, not a new one.
+      const s = underRide(w.men[m]);
       const drew = got[m].length === 0 || s.idlePick !== got[m][got[m].length - 1];
       if (drew) got[m].push(s.idlePick);
-      // Every idle that is seen to begin has drawn on that step.
-      if (s.action === "idle" && s.actionSince !== since[m]) expect(drew, `${m}'s idle at tick ${w.tick} drew`).toBe(true);
+      if (s.action === "idle" && (drew || s.actionSince !== since[m])) {
+        expect(drew, `${m}'s idle at tick ${w.tick} drew`).toBe(s.actionSince !== since[m]);
+      }
       since[m] = s.action === "idle" ? s.actionSince : -1;
     }
   };
@@ -35,6 +38,24 @@ const picksOf = (seed: number) => {
 };
 
 describe("the idle's own draw (B237 (3))", () => {
+  it("Sal draws under the ante call at 1892 and does not redraw on reveal at 2000", () => {
+    const { engine } = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
+    const sal = () => engine.world.men.Sal;
+    for (let t = 0; t < 1891; t++) engine.step(1);
+    const before = sal().idlePick;
+    engine.step(1);
+    expect(sal().action).toBe("call the ante");
+    expect(underRide(sal())).toMatchObject({ action: "idle", actionSince: 1892 });
+    const chosen = sal().idlePick;
+    expect(chosen).not.toBe(before);
+    for (let t = 1893; t <= 2000; t++) {
+      engine.step(1);
+      expect(sal().action).toBe(t < 2000 ? "call the ante" : "idle");
+      expect(underRide(sal())).toMatchObject({ action: "idle", actionSince: 1892, idlePick: chosen });
+      expect(sal().idlePick).toBe(chosen);
+    }
+  });
+
   it("each idle that begins draws the next number of the stream <unit>.idle, and nothing else reads that stream", () => {
     const lines: string[] = [];
     for (const seed of [2, 1987, 3]) {

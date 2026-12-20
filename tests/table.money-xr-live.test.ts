@@ -16,8 +16,9 @@ import { jointsOf } from "../src/hands/skeleton";
 import { lerp3, qSlerp, add } from "../src/hands/math";
 import { tablePort } from "../src/hands/table-port";
 import { isPastLineOf } from "../src/scenes/table";
-import { halfOf } from "../src/scenes/table/things";
-import { OWN_PLACE_M } from "../src/scenes/table/queries";
+import { halfOf, radiusOf } from "../src/scenes/table/things";
+import { HAND, OWN_PLACE_M } from "../src/scenes/table/queries";
+import { LINE } from "../src/scenes/table/layout";
 import { depthBetween, footprintOf } from "../src/scenes/table/landing";
 
 const past = (p: Vec3) => isPastLineOf("You", [p[0], p[2]]);
@@ -45,7 +46,7 @@ const cases = [
   "tracking loss",
 ] as const;
 
-function play(mode: "tracked" | "controller", scenario: (typeof cases)[number]) {
+function play(mode: "tracked" | "controller", scenario: (typeof cases)[number], high = false) {
   const [label, below] = scenario.split(" -");
   const target = label.startsWith("beer") ? "beer" : label;
   const rise = below ? -Number(below) / 1000 : 0.006;
@@ -252,6 +253,26 @@ function play(mode: "tracked" | "controller", scenario: (typeof cases)[number]) 
     firstPast = false;
   const trace: unknown[] = [];
   let edge: unknown = null;
+  // B13810. Same release, two ways home. Observe the cash through the entire tail,
+  // independently of the reader, including any brush AFTER a premature bet.
+  const money = list().filter((g) => g.owner === "You" && (g.kind === "stack" || g.kind === "roll") && g !== obj);
+  const roll = money.find((g) => g.kind === "roll")!;
+  const initial = money.map((g) => ({ g, p: g.p.slice(), q: g.q.slice() }));
+  const moving = new Set<string>();
+  // Seed 2 physical offsets from the unchanged low traces. Neither the
+  // expected ownership change nor the motion deadline uses a reader flag.
+  const toSleep = toss ? 18 : 11;
+  const extra = high ? 0 : cross ? 47 : mode === "tracked" ? 35 : 34;
+  const due = start + toSleep + extra + 72;
+  let touch = -1, firstTravel = -1, firstMotion = -1, lastMotion = -1;
+  let settled: number[] = [];
+  if (cross || toss) {
+    expect(money.filter((g) => g.kind === "stack")).toHaveLength(before - 1);
+    expect(roll.id).toBe("roll.You.0");
+    expect(roll.asleep).toBe(true);
+    expect(roll.where).toBe("table");
+    expect(commit).toBe(72);
+  }
   observe = (t) => {
     if (release < 0 && obj.heldBy === null) {
       release = t;
@@ -267,21 +288,79 @@ function play(mode: "tracked" | "controller", scenario: (typeof cases)[number]) 
     if (release >= 0 && slept < 0 && obj.where === "table" && obj.asleep) {
       slept = t;
       firstPast = past(obj.p);
+      settled = [...obj.p, ...obj.q];
       trace.push({ slept, p: obj.p.slice(), firstPast });
+    }
+    if (!cross && !toss) return;
+    expect(count()).toBe(t < due ? before : before - 1);
+    expect(obj.data.spot).toBe(t < due ? "pile" : "pot");
+    if (slept >= 0) {
+      expect(obj.asleep && obj.where === "table" && obj.heldBy === null && past(obj.p)).toBe(true);
+      expect([...obj.p, ...obj.q]).toEqual(settled);
+    }
+    for (const { g, p, q } of initial) {
+      if (!g.asleep || g.p.some((x, i) => x !== p[i]) || g.q.some((x, i) => x !== q[i])) moving.add(g.id);
+    }
+    expect(roll.owner === "You" && roll.where === "table" && roll.heldBy === null).toBe(true);
+    expect(past(roll.p)).toBe(false);
+    expect(horizontal(roll.p) - radiusOf(roll)).toBeGreaterThan(LINE.radius);
+    expect(roll.p[2]).toBeGreaterThan(radiusOf(roll));
+    // pushWith records the empty grip point; the roll can already have slid this tick.
+    const { p, holds } = w.things.handWas.left;
+    const was = initial.find(({ g }) => g === roll)!.p;
+    const near = Math.hypot(p[0] - was[0], p[2] - was[2]) <= HAND.pushRadiusM + radiusOf(roll);
+    const low = Math.abs(p[1] - was[1]) <= HAND.palmBelowM + halfOf(roll);
+    if (high) expect(near && low).toBe(false);
+    if (touch < 0 && !roll.asleep) {
+      expect(holds).toBeNull();
+      expect([roll.data.byX, roll.data.byZ]).toEqual([p[0], p[2]]);
+      expect(near && low).toBe(true);
+      touch = t;
+    }
+    if (firstTravel < 0 && (roll.p[0] !== was[0] || roll.p[2] !== was[2])) firstTravel = t;
+    if (Math.hypot(...roll.v) > 1e-4) {
+      if (firstMotion < 0) firstMotion = t;
+      lastMotion = t;
     }
   };
   if (!lost) {
     step(12);
     go(up(h, 0.13), 12);
-    go(rest, 36);
+    go(high ? up(rest, 0.18) : rest, 36);
   }
   step(start + commit + 10 * hz - w.tick);
-  const note = JSON.stringify({ mode, scenario, aim, bottom, top, trace, reads, events });
+  const note = JSON.stringify({ mode, scenario, high, aim, bottom, top, trace, touch, firstTravel, firstMotion, lastMotion, moving: [...moving], reads, events });
   if (process.env.XR_RELEASE_TRACE === "1") console.log(note);
   expect(release, note).toBe(start);
   expect(slept, note).toBeGreaterThanOrEqual(release);
   if (cross || toss) {
     expect(firstPast, note).toBe(true);
+    expect(slept - release).toBe(toSleep);
+    // One common landing per throw in both input modes, low and high.
+    // Check the recorded position and quaternion, then exact stillness above.
+    const landing = toss
+      ? [-0.0693388211, 0.749, -0.0347113079, 0, -0.9758239421, 0, 0.2185580794]
+      : [-0.0000001, 0.755, 0.062277832, 0, -0.9950737311, 0, 0.0991376305];
+    landing.forEach((x, i) => expect(settled[i]).toBeCloseTo(x, 7));
+    expect(roll.asleep).toBe(true);
+    expect(obj.data.spot).toBe("pot");
+    if (!high) {
+      // Pin the original low path's second physical disturbance, not a moving
+      // deadline derived from a read. First gentle contact can stop in one tick.
+      expect([...moving], note).toEqual([roll.id]);
+      expect(touch - slept).toBe(toss ? 29 : 38);
+      expect(firstMotion - touch).toBe(toss ? 0 : 1);
+      expect(firstTravel).toBe(firstMotion);
+      expect(lastMotion - slept).toBe(extra);
+      expect(reads, note).toEqual([{ tick: lastMotion + commit, move: { do: "push_stacks", stacks: 1 } }]);
+      expect(events, note).toMatchObject([
+        { tick: lastMotion + commit, event: { kind: "move", move: "bet", seat: "You", dollars: 10, stacks: 1 } },
+      ]);
+      expect(count()).toBe(before - 1);
+      return;
+    }
+    expect([...moving], note).toEqual([]);
+    expect([touch, firstTravel, firstMotion, lastMotion]).toEqual([-1, -1, -1, -1]);
     expect(reads).toEqual([{ tick: slept + commit, move: { do: "push_stacks", stacks: 1 } }]);
     expect(events).toMatchObject([
       { tick: slept + commit, event: { kind: "move", move: "bet", seat: "You", dollars: 10, stacks: 1 } },
@@ -318,4 +397,6 @@ function play(mode: "tracked" | "controller", scenario: (typeof cases)[number]) 
 for (const mode of ["tracked", "controller"] as const)
   describe(mode + " live stake release", () => {
     for (const scenario of cases) it(scenario, { timeout: 300_000 }, () => play(mode, scenario));
+    for (const scenario of ["deliberate crossing", "fast throw"] as const)
+      it(scenario + " high withdrawal", { timeout: 300_000 }, () => play(mode, scenario, true));
   });
