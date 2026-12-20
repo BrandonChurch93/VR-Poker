@@ -11,7 +11,7 @@
 //      glass comes back to the felt, exactly one glass.down_felt at his seat on that tick, and no other such row at a
 //      man's seat. A whole sip: on the step `back` of its performance, counted from the tick it began. A sip cut with
 //      the glass in the hand: one row where he has walked it home. A sip cut before its
-//      `grab`: none.
+//      `grab`: none. A cut after the return cannot defer or repeat the sound.
 //   3. Cuts during the lift for every man and variant, even when the night no longer picks those interruptions.
 //      Compare the sound with the first unheld tick as read from the body, not the original scheduled return.
 //   4. The sound stepped alone on a man set by hand, his glass a copy of the night's own: a whole sip is one row on
@@ -107,31 +107,83 @@ describe("a man's glass set down sounds once, on the tick the glass drawn of him
   });
 
   it("seed 2, 32,000 ticks: every glass back on the felt is one row on that tick; whole sips on their `back` step; Sal's interrupted returns; no sound before a grab", () => {
-    const { sips, heard } = nightOf(2, 32000);
+    const { w, sips, heard } = nightOf(2, 32000);
+    // B14368: hand 3's draw wait (17354–18907) now gets B6.01 at 18074 and B6.06 at 18854.
+    // Withholding just those two reminders reproduced ca5717a48's 12 sips and 11 returns.
+    // The pot moves at 20594 instead of 20670; the first six sips agree, then Sal starts 76 ticks earlier.
+    const timeline = sips.map(({ man, since, until, name, up, down, cutAt }) => [man, since, until, name, up, down, cutAt]);
+    expect(timeline).toStrictEqual([
+      ["Sal", 5268, 5568, "sal.action.sip.2", 5328, 5380, 5355],
+      ["Donnie", 6760, 6912, "donnie.action.sip.3", 6788, 6884, null],
+      ["Donnie", 10168, 10312, "donnie.action.sip.1", 10196, 10284, null],
+      ["Sal", 10628, 10880, "sal.action.sip.1", 10680, 10808, 10751],
+      ["Donnie", 11564, 11700, "donnie.action.sip.2", 11588, 11676, null],
+      ["Vince", 17712, 17916, "vince.action.sip.3", 17764, 17868, null],
+      ["Sal", 20844, 21144, "", null, null, 20855],
+      ["Donnie", 21424, 21568, "donnie.action.sip.1", 21452, 21540, null],
+      ["Donnie", 22688, 22824, "donnie.action.sip.2", 22712, 22800, null],
+      ["Sal", 24440, 24672, "", null, null, 24447],
+      ["Vince", 24732, 24936, "vince.action.sip.1", 24784, 24888, 24931],
+      ["Donnie", 26464, 26608, "donnie.action.sip.1", 26492, 26580, null],
+      ["Sal", 27764, 28016, "sal.action.sip.1", 27816, 27820, 27819],
+      ["Donnie", 30544, 30680, "donnie.action.sip.2", 30568, 30656, null],
+      ["Vince", 31392, 31608, "vince.action.sip.2", 31444, 31548, null],
+    ]);
+    // Check all plays first: filtering by the three seats must not hide a misrouted row.
+    const plays = (w.sound.events as SoundEvent[]).filter((e) => e.action === "play" && e.id === "glass.down_felt");
+    expect(plays).toStrictEqual(heard);
+    const returns = heard.map((e) => [e.source, e.tick]);
+    const expected = [
+      ["seat:Sal", 5380], ["seat:Donnie", 6884], ["seat:Donnie", 10284], ["seat:Sal", 10808],
+      ["seat:Donnie", 11676], ["seat:Vince", 17868], ["seat:Donnie", 21540], ["seat:Donnie", 22800],
+      ["seat:Vince", 24888], ["seat:Donnie", 26580], ["seat:Sal", 27820], ["seat:Donnie", 30656], ["seat:Vince", 31548],
+    ];
+    expect(returns).toStrictEqual(expected);
+    expect(returns).toStrictEqual(sips.filter((x) => x.down !== null).map((x) => [`seat:${x.man}`, x.down]));
+    // Same number of rows: delay Vince's return, give it to Sal, or replace Donnie's next
+    // return with a second copy of Vince's at the interruption. None is the measured sequence.
+    for (const [tick, owner, replacement] of [[24888, "seat:Vince", 24931], [24888, "seat:Sal", 24888], [26580, "seat:Vince", 24931]] as const) {
+      const changed = returns.map((row) => row[1] === tick ? [owner, replacement] : row);
+      expect(changed).toHaveLength(13);
+      expect(changed).not.toStrictEqual(expected);
+    }
     const done = sips.filter((x) => x.up === null || x.down !== null);
     for (const man of MEN) expect(heard.filter((e) => e.source === `seat:${man}`).map((e) => e.tick), man).toEqual(done.filter((x) => x.man === man && x.down !== null).map((x) => x.down));
     const whole = done.filter((x) => x.cutAt === null && x.down !== null);
     const cutInHand = done.filter((x) => x.cutAt !== null && x.down !== null && x.cutAt < x.down);
-    const cutBefore = done.filter((x) => x.cutAt !== null && x.up === null);
+    const cutBefore = done.filter((x) => x.cutAt !== null && x.up === null && x.down === null);
+    const cutAfter = done.filter((x) => x.cutAt !== null && x.down !== null && x.down < x.cutAt);
     // A whole sip: the glass is back on the step `back` of its performance, counted from the tick the action began.
     for (const x of whole) expect(x.down! - x.since, `${x.man} ${x.name} of tick ${x.since}`).toBe(ROWS[x.man][x.name]!.back * K);
     expect(whole.map((x) => [x.man, x.since])).toEqual([
       ["Donnie", 6760], ["Donnie", 10168], ["Donnie", 11564], ["Vince", 17712],
-      ["Donnie", 21496], ["Donnie", 26420], ["Vince", 26768],
+      ["Donnie", 21424], ["Donnie", 22688], ["Donnie", 26464], ["Donnie", 30544], ["Vince", 31392],
     ]);
     // Only a cut BEFORE the glass comes down can change its return tick.
     for (const x of cutInHand) expect(x.down! > x.cutAt! && x.up! <= x.cutAt!, `${x.man} of tick ${x.since}`).toBe(true);
     expect(cutInHand.map((x) => [x.man, x.since, x.cutAt, x.down])).toEqual([
       ["Sal", 5268, 5355, 5380], ["Sal", 10628, 10751, 10808],
-      ["Sal", 23736, 23823, 23856], ["Sal", 24456, 24607, 24688],
+      ["Sal", 27764, 27819, 27820],
     ]);
     // Cut before the grab: the glass never left the felt, and no row of his is heard until his next sip.
-    expect(cutBefore.map((x) => [x.man, x.since, x.cutAt])).toEqual([["Sal", 20920, 20931]]);
-    expect(whole.length + cutInHand.length + cutBefore.length).toBe(sips.length);
+    expect(cutBefore.map((x) => [x.man, x.since, x.cutAt])).toEqual([["Sal", 20844, 20855], ["Sal", 24440, 24447]]);
+    expect(whole.length + cutInHand.length + cutBefore.length + cutAfter.length).toBe(sips.length);
+    expect(new Set([...whole, ...cutInHand, ...cutBefore, ...cutAfter]).size).toBe(15);
     for (const x of cutBefore) {
       const next = sips.find((y) => y.man === x.man && y.since > x.since)?.since ?? Infinity;
       expect(heard.filter((e) => e.source === `seat:${x.man}` && e.tick >= x.since && e.tick < next), `${x.man} of tick ${x.since}`).toEqual([]);
     }
+    // A cut strictly after the drawn return cannot cause a second set-down or move the first.
+    expect(cutAfter.map((x) => [x.man, x.since, x.down, x.cutAt])).toStrictEqual([["Vince", 24732, 24888, 24931]]);
+    for (const x of cutAfter) {
+      const row = ROWS[x.man][x.name]!;
+      expect(x.up).toBe(x.since + (row.grab + 1) * K);
+      expect(x.down).toBe(x.since + row.back * K);
+      expect(x.up! < x.down! && x.down! < x.cutAt! && x.cutAt! < x.until).toBe(true);
+      const next = sips.find((y) => y.man === x.man && y.since > x.since)?.since ?? Infinity;
+      expect(heard.filter((e) => e.source === `seat:${x.man}` && e.tick >= x.since && e.tick < next).map((e) => e.tick)).toStrictEqual([x.down]);
+    }
+    console.log("MEASURED seed 2 [seat name, since, until, performance, up, down, cut] and [source, tick]", JSON.stringify({ timeline, returns }));
     console.log(`MEASURED seed 2, 32,000 ticks: ${sips.length} sips; ${heard.length} glass.down_felt rows, each on the tick the drawn glass is back. Whole: ${whole.map((x) => `${x.man} ${short(x.name)} +${x.down! - x.since}`).join(", ")}. Cut in the hand: ${cutInHand.map((x) => `${x.man} ${short(x.name)} of ${x.since}, cut ${x.cutAt}, down ${x.down}`).join("; ")}. Cut before the grab, silent: ${cutBefore.map((x) => `${x.man} ${x.since} cut ${x.cutAt}`).join(", ")}`);
   }, 120_000);
 
