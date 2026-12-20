@@ -6,6 +6,7 @@
 // table can carry it and throw it.
 import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, Quat, System, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
+import { helpOnWrist, helpSheetAt } from "../ui/help";
 import { eggDepth } from "./egg";
 import { fingerDepthInFlat, highRollSeat, onExtinguisher } from "./grips";
 import { glassArms, type GlassArms } from "./glass-arms";
@@ -1299,6 +1300,12 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     let touching: string | null = null;
     if (tracked && (w.up || w.waitForClear || returning)) {
       const spot = touchedSpot(ctx.config, toLocal(left.wrist, tip), world.ui.helpOpen, left.wrist);
+      // A raised dial can still have a folded or unfolding card. Keep testing the
+      // standing pads for withdrawal, but never arm a hold through the animation.
+      const fold = world.ui.helpFold;
+      const hidden = world.ui.helpOpen && fold && (fold.foldedDown ||
+        helpSheetAt(world, ctx.config, tick)?.heightM !== helpOnWrist(ctx.config).heightM);
+      if (hidden && (spot === "seat" || spot === "leave")) w.waitForClear = true;
       if (returning || leave === "holding") {
         // A tracked pointing hand can keep the grab interlock closed indefinitely:
         // its last three fingers are curled. Only a fresh index crossing into the
@@ -1325,7 +1332,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
             // just above the label, then a fresh crossing by BOTH fingers in the
             // current wrist frame. Three touch radii admit the 50 mm withdrawal
             // but not a reach from rest. Losing either sample breaks the hold.
-            if (world.ui.helpOpen && pointing && left.holds === null && !more.left.recoveryStep &&
+            if (world.ui.helpOpen && !hidden && pointing && left.holds === null && !more.left.recoveryStep &&
                 !more.left.recovering && !more.right.recovering && !more.left.lag && !more.right.lag &&
                 dist(measured, tip) <= T.watchTouchM) {
               const label = watchSpots(ctx.config).leave;
