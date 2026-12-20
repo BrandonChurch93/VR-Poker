@@ -19,6 +19,7 @@ import { keysPressed, newKeysOn, type KeysOn } from "./boomkeys";
 import { isManName, secondsToTicks } from "./catalog";
 import { hairAt, salsPartAt, toAnotherPart } from "./clipzone";
 import type { ClippersZone, HandOnManAction, ItemUseAction } from "./items";
+import type { LooseShopItem } from "./buying";
 import { lensOf, manInLens } from "./printpicture";
 import { HELD_AT_AXIS } from "../scenes/table/things";
 import { rocketBottle } from "../scenes/table/rocket-bottle";
@@ -759,8 +760,9 @@ const motorAtWick = (world: Readonly<World>, flame: Thing, wick: Vec3, mem: Work
  * the tick's inputs; writes `mem` alone. `c` is the config of the engine the uses go to (left out: the default):
  * the rocket's flight is as many ticks long as that engine makes it (the lead's B6063 (5)).
  */
-export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | undefined, mem: WorkMemory, c?: ShowcaseConfig, orders?: Map<WorkedUse, string>, streams?: WorkedUse[]): WorkedUse[] => {
+export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | undefined, mem: WorkMemory, c?: ShowcaseConfig, orders?: Map<WorkedUse, string>, streams?: WorkedUse[], loose?: readonly LooseShopItem[]): WorkedUse[] => {
   const out: WorkedUse[] = [];
+  const wasBlasting = mem.squeezing.left !== null || mem.squeezing.right !== null;
   // A heartbeat is not another use. One keyed voice: prefer the same can until its hand lets go.
   let stream: { id: string; on: ManName | null; hit: Set<ManName> } | undefined;
   const placeOf = (side: HandSide, thing: Thing): Vec3 => {
@@ -812,7 +814,9 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     const spraying = mem.squeezing[side];
     const grip = world.hands.more?.[side];
     const device = thing?.kind === "extinguisher" || thing?.kind === "camera";
-    const lost = (device && (thing.where !== "hand" || thing.heldBy !== side || boughtUidOf(thing) !== thing.id ||
+    const lost = (thing?.kind === "extinguisher" && loose && !loose.some(l =>
+      l.uid === thing.id && l.itemId === "extinguisher" && !l.broken && !l.confiscatedByVince)) ||
+      (device && (thing.where !== "hand" || thing.heldBy !== side || boughtUidOf(thing) !== thing.id ||
       thing.data?.broken || inputs?.hands?.[side]?.tracked === false)) ||
       ((device || thing?.kind === "hairspray") && (!world.hands[side].tracked ||
       grip?.awaitingOpen || !Number.isFinite(inputs?.hands?.[side]?.pinch))) ||
@@ -824,10 +828,8 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     const mist = mem.mist[side];
     if (mist && (thing?.kind !== "hairspray" || thing.id !== mist.id || lost || !settled || pinch <= handsTuning.releasePinch))
       mem.mist[side] = null;
-    if (spraying && (thing?.id !== spraying.id || lost || !settled || pinch <= handsTuning.releasePinch)) {
+    if (spraying && (thing?.kind !== "extinguisher" || thing.id !== spraying.id || lost || !settled || pinch <= handsTuning.releasePinch)) {
       mem.squeezing[side] = null;
-      // Both hands share the room's one blast loop.
-      if (!mem.squeezing[other(side)]) out.push({ item: "extinguisher", kind: "release" });
     }
     if (thing === null || lost) {
       mem.armed[side] = null;
@@ -1033,7 +1035,8 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
         const active = mem.squeezing[side];
         if (!active) break;
         const on = aimedAt();
-        if (worked && !mem.squeezing[other(side)])
+        // A fresh squeeze puts fires out even when the shared voice is already running.
+        if (worked)
           out.push({ item: "extinguisher", kind: "squeeze", men: on ? [on] : [] });
         else if (on && !active.hit.has(on))
           out.push({ item: "extinguisher", kind: "sweep", men: [on] });
@@ -1292,6 +1295,9 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     }
     mem.at.set(id, (waits ? null : man) ?? (cameTo !== null && stillAt(world, cameTo, here) ? cameTo : null));
   }
+  // Only after both grips are known can the last horn have fallen silent.
+  if (wasBlasting && !mem.squeezing.left && !mem.squeezing.right)
+    out.push({ item: "extinguisher", kind: "release" });
   if (streams && stream) {
     const { id, on, hit } = stream;
     const men = on && !hit.has(on) ? [on] : [];

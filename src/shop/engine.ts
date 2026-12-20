@@ -318,6 +318,8 @@ export class ShopEngine {
   private showAsk: { things: ShownThing[]; feed: ShowFeed } | null = null;
   /** The extinguisher's blast as the world is told of it: kept past its end while its cloud clears. */
   private blastShown: ShopBlast | null = null;
+  /** The shared voice, not the two independent frost streams. Null for anonymous uses. */
+  private blastOwner: string | null = null;
   /** The play hooks of the loops stopped at a gag's end (onGagEnd), to be asked for again if the night goes on. */
   private heldOver: ShopSoundHook[] = [];
   /** The first tick past the gag's last tick: the tick the held-over loops are asked for again on, if it is stepped. */
@@ -628,7 +630,8 @@ export class ShopEngine {
       for (const h of this.heldOver) {
         if (h.key === SPRAY_STREAM_KEY && (this.recovery.room.sprayStreamAskedTick !== baseTick ||
             h.source !== spraySource(this.recovery.room.sprayStreamThing))) continue;
-        if (this.loopRuns(h.id)) this.sounds.push({ ...h, tick: this.tick });
+        if (this.loopRuns(h.id)) this.sounds.push(h.id === "ext.blast"
+          ? { ...h, tick: this.tick, source: this.blastSource() } : { ...h, tick: this.tick });
       }
       this.heldOver = [];
     }
@@ -834,7 +837,23 @@ export class ShopEngine {
       this.flareInHand(struck.id);
     }
     const litBefore = this.recovery.room.lighterLit === true;
+    const joining = action.item === "extinguisher" && action.kind === "squeeze" &&
+      namedThing !== null && this.extinguisherBlasting;
     const effect = applyItemUseAction(this.recovery, action, tick, heldItem, this.config, mounted);
+    if (action.item === "extinguisher") {
+      // Every squeeze has already applied its physical effects. Only the first starts
+      // the shared voice. A handoff is decided below by followBlast, not by hand order.
+      if (action.kind === "squeeze" && !joining) this.blastOwner = namedThing;
+      const horn = action.kind === "release" ? this.blastOwner : namedThing;
+      if (horn) {
+        for (let i = effect.sounds.length - 1; i >= 0; i--) {
+          const cue = effect.sounds[i]!;
+          if (joining && (cue.id === "ext.start" || cue.id === "ext.blast")) effect.sounds.splice(i, 1);
+          else if (cue.id.startsWith("ext.")) effect.sounds[i] = { ...cue, source: THING_SOURCE + horn };
+        }
+      }
+      if (action.kind === "release") this.blastOwner = null;
+    }
     if (effect.blocked !== true) this.noteWhatTheUseMakes(action, heldItem);
     // The string lit kicks what lies near it (src/shop/jolt.ts); the lighter's lid opened is said to the sound
     // (the lead's B8127: `lighter.open` on the tick the flame comes up). Both from where the thing held is.
@@ -917,6 +936,21 @@ export class ShopEngine {
   /** The extinguisher is being squeezed (it puts out the player's cigar too: src/shop/cigar.ts). */
   get extinguisherBlasting(): boolean {
     return this.recovery.room.extinguisherBlasting === true;
+  }
+
+  private blastSource(): string {
+    return this.blastOwner ? THING_SOURCE + this.blastOwner : "extinguisher";
+  }
+
+  /** Called once after both grips. Keep a working owner; a simultaneous start is left first. */
+  followBlast(left?: string, right?: string): void {
+    if (!this.extinguisherBlasting || this.blastOwner === left || this.blastOwner === right) return;
+    const next = left ?? right;
+    if (!next) return;
+    this.blastOwner = next;
+    // A paused gag resumes from the current horn; there is no open voice to move.
+    if (this.heldOver.length && this.heldOver.some(h => h.key === "ext.blast")) return;
+    this.sounds.push({ id: "ext.blast", tick: this.tick, source: this.blastSource(), key: "ext.blast", action: "set", loop: true });
   }
 
   /** Where the first thing of an order that is in the room is, as the world was last read (readWorld), or null. */
@@ -1193,8 +1227,9 @@ export class ShopEngine {
       room.radioDucked = false;
     }
     if (room.extinguisherBlasting) {
-      this.sounds.push({ id: "ext.blast", tick: this.tick, source: "extinguisher", action: "stop", key: "ext.blast" });
+      this.sounds.push({ id: "ext.blast", tick: this.tick, source: this.blastSource(), action: "stop", key: "ext.blast" });
       room.extinguisherBlasting = false;
+      this.blastOwner = null;
     }
     stopClippersCut(this.recovery, this.tick, this.sounds);
     stopClippersBuzz(this.recovery, this.tick, this.sounds);
@@ -1235,7 +1270,7 @@ export class ShopEngine {
   onGagEnd(ticksToGo = 0): void {
     const voices: readonly (readonly [string, string, string, boolean])[] = [
       ["tape.hiss", "boombox", "boombox.hiss", true],
-      ["ext.blast", "extinguisher", "ext.blast", false],
+      ["ext.blast", this.blastSource(), "ext.blast", false],
       ["clip.cut", "clippers", CLIPPERS_CUT_KEY, false],
       ["clip.buzz", "clippers", CLIPPERS_BUZZ_KEY, false],
       ["flare.burn", "flare", FLARE_BURN_KEY, false],
@@ -1287,7 +1322,7 @@ export class ShopEngine {
       this.sounds.push({
         id: "ext.blast",
         tick: this.tick,
-        source: "extinguisher",
+        source: this.blastSource(),
         action: "stop",
         key: "ext.blast",
       });
@@ -1353,6 +1388,7 @@ export class ShopEngine {
     this.rocketNamed = null;
     this.rocketSpentFor = null;
     this.blastShown = null;
+    this.blastOwner = null;
   }
 
   /** Exports a sanitized, JSON-serializable snapshot of the shop engine state. */
@@ -1488,6 +1524,7 @@ export class ShopEngine {
     this.temper.vinceDodgingThisHand = snap.vinceDodging;
 
     resetRecoveryForNewNight(this.recovery);
+    this.blastOwner = null;
     this.flareShown = null;
     this.flareStruckThing = null;
     this.recovery.room.boomboxPlaying = snap.boomboxPlaying;
@@ -1880,11 +1917,11 @@ export class ShopEngine {
       const atFlare = flare && world.things.list.some(t => t.id === flare && t.kind === "flare")
         ? THING_SOURCE + flare : null;
       const placement = resolveSoundPlacement(atFlare ?? s.source, world, this.config);
-      const atCan = (s.id === "spray.burst" || s.id === "spray.stream" || s.id === "fire.ball") &&
+      const namedSource = (s.id === "spray.burst" || s.id === "spray.stream" || s.id === "fire.ball" || s.id.startsWith("ext.")) &&
         s.source?.startsWith(THING_SOURCE) ? s.source : null;
       addSound(world, {
         id: s.id,
-        source: atFlare && s.id === "flare.burn" ? atFlare : atCan ?? placement.source,
+        source: atFlare && s.id === "flare.burn" ? atFlare : namedSource ?? placement.source,
         ...(placement.at ? { at: placement.at } : {}),
         ...(s.kind ? { kind: s.kind } : {}),
         ...(s.action ? { action: s.action } : {}),
