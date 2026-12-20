@@ -240,6 +240,8 @@ interface State {
    * picture, is the aim. E remains a separate, manually controlled lean. */
   pressReach?: { id: string; kind: "glass" | "stack" | "roll" | "keys"; side: HandSide; at: Vec3; lean: Vec3; begin: number; sent: boolean; x: number; y: number; offeredRing?: "reach" | "drag"; ownRing?: boolean };
   ringArm?: HandSide;
+  /** The shoulder supporting an offered ring when focus left during a drag. No press survives. */
+  pausedRing?: HandSide;
   /** Retiring the press must not leave either wrist behind as the shoulders come home. */
   reachReturn?: HandSide;
   /** The table-space aim of a cash drag stays put as the automatic lean unwinds. */
@@ -5753,6 +5755,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     grab(world, side, g);
   };
   const take = (world: Readonly<World>, event: MouseEvent) => {
+    const interrupted = event.type === "cancel" && s.pressReach?.offeredRing === "drag" ? s.pressReach : null;
     if (s.pressReach && event.type !== "move" && event.type !== "key" &&
         !(event.type === "up" && s.pressReach.kind === "keys" && s[s.pressReach.side].holds === s.pressReach.id)) stopPressReach();
     if (event.type === "down" || event.type === "cancel" || event.type === "wheel") cancelWait();
@@ -6079,6 +6082,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       // release stroke, or interrupt a release the player already made.
       if (h.mode === "carry" && !h.stroke && !h.sendTo) {
         latch(h);
+        if (interrupted?.side === side && interrupted.id === h.holds && world.game.view?.stage === "keys_offer")
+          s.pausedRing = side;
         // A latched wrist would otherwise keep pouring after the tip key
         // was let go. Stand the vessel back up where it is, not at the aim.
         const vessel = h.tip > 0 ? held(world, h) : null;
@@ -7233,9 +7238,16 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // backing away now would move the wind-up and its release point.
         const liftingRing = ring && s.reachReturn === s.ringArm && (ring.line.some(p => p.then === "carry") ||
           (ring.ownRing === ring.holds && (ring.sendTo || ring.stroke)));
+        // A blur cancels the pointer, not the offer. Sitting back would
+        // pull the latched grip across the line to stay within arm's reach.
+        // Preserve only the existing lean, never an aim or a release.
+        if (s.pausedRing && (!seated || world.game.over || world.game.view?.stage !== "keys_offer" ||
+            !world.game.view.player?.hasKeys || s.pausedRing !== s.ringArm || s.reachReturn !== s.pausedRing ||
+            !ring || ring.mode !== "latched" || !ring.holds || world.hands[s.pausedRing].holds !== ring.holds))
+          delete s.pausedRing;
         // Keep the existing stack lean through key dwell instead of backing out and reversing.
         const waitingRing = s.pressReach?.kind === "keys" && s.tick < s.pressReach.begin;
-        const auto = s.pressReach && s.tick >= s.pressReach.begin ? s.pressReach.lean : liftingRing || waitingRing ? s.lean : followStack;
+        const auto = s.pressReach && s.tick >= s.pressReach.begin ? s.pressReach.lean : liftingRing || s.pausedRing || waitingRing ? s.lean : followStack;
         const to: Vec3 = s.recline === "back" ? [0, 0, LEAN.mostM] : s.leanTo ? leanFor(s.active, s.leanTo) : auto ?? [0, 0, 0];
         const d = sub(to, s.lean);
         // Give a newly lifted tumbler time to come around the first glass.
