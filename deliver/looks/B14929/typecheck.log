@@ -1,0 +1,16 @@
+2026-12-20T16:46:59-07:00
+c7b76b5f02d38d0390f1b47365a909325e90fa76
+6ab437634d7f057d3e702de812cf3728d9702368
+CLEAN before
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20476178432 5651623936  79% /
+Estimate 30 seconds, cutoff 60 seconds
+npm run typecheck 
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+tests/faces.backed22.test.ts(13,26): error TS2307: Cannot find module '../kit/notes/third_reader/backed22' or its corresponding type declarations.
+exit=1 elapsed=9s
+2026-12-20T16:47:08-07:00
+CLEAN after

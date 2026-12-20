@@ -1,0 +1,887 @@
+2026-12-20T16:35:16-07:00
+c7b76b5f02d38d0390f1b47365a909325e90fa76
+6ab437634d7f057d3e702de812cf3728d9702368
+CLEAN before
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20469022720 5658779648  79% /
+Estimate 300 seconds, cutoff 600 seconds
+node_modules/.bin/vitest run --maxWorkers=1 --reporter=verbose tests/flight-tracking/looseball.test.ts tests/hands.mouse-peanut.test.ts tests/loose-cracker/flight.test.ts tests/paid-ready/packed.test.ts tests/paid-ready/resident.test.ts tests/shop.laststep.test.ts tests/shop.peanutsound.test.ts tests/shop.temper.test.ts tests/sound.peanutman.test.ts tests/table.peanut-stock.test.ts tests/table.peanutreplies.test.ts tests/men.catches.test.ts tests/men.salballtake.test.ts tests/shop.ballback.listread.test.ts tests/shop.ballhead.test.ts tests/shop.bounces.test.ts tests/table.ballback.test.ts tests/hands.mouse-throw.test.ts tests/shop.catch.test.ts tests/shop.dartserve.test.ts tests/shop.ballback.test.ts tests/shop.ballplayed.test.ts tests/shop.peanut-wire.test.ts tests/floor-cash-visible/visible.test.ts tests/hands.mouse-cash.test.ts tests/hands.mouse-cash-sweep.test.ts 
+
+ RUN  v4.1.12 /home/user/workspace/runtime929
+
+stdout | tests/shop.ballback.test.ts > the catch and the giving back by their own steps (no night) > (4a) Donnie: he gives it back when he has said his line (never before holdSeconds, never later than mostHoldSeconds); his throw reaches the place before the player's chest in flySeconds
+MEASURED Donnie's throw by the sum: from 0.45,1.03,0.14 at -0.83,2.61,1.02 m/s (2.92 m/s), its top 1.38 m over the floor, at 0, 0.98, 0.7 after 0.55 s
+
+stdout | tests/shop.ballback.test.ts > Vince's roll finds the way that runs farthest free > (4e) THE SHORT ROLL (the lead's B8045): the felt's edge walled off and the player's reach handed in, Vince does not throw: he sets the ball down on a free place no farther than armM from his hand and rolls it a way that is free to shortM past its end, leastM long or longer, back toward the player, ending inside the reach, at the speed that stops it there; no reach in his reach, or no free place: he throws
+MEASURED the short roll behind the wall: from -0.36, -0.06 (298 mm from his hand) 220 mm at 0.80 m/s to -0.28, 0.15
+
+ ✓ |unit| tests/shop.ballback.test.ts > the catch and the giving back by their own steps (no night) > (1) within reach of a free hand: Donnie and Vince, the nearer hand, no farther than reachM, idle; Sal never; a busy man, a man with no hands, a ball at his head: not caught 3ms
+ ✓ |unit| tests/shop.ballback.test.ts > the catch and the giving back by their own steps (no night) > (2) Vince: the ball is named on the tick it is asked; set away by the next, it is caught and in his hand; holdSeconds on it is given back: on the felt before him, level, at roll.mps toward the player; out of his hand once it is in the air 4ms
+ ✓ |unit| tests/shop.ballback.test.ts > the catch and the giving back by their own steps (no night) > (3) left where it is by the table, it is missed; a ball in a hand, a thing that is no ball, a ball not bought: not asked; a ball a man has is not asked again 1ms
+ ✓ |unit| tests/shop.ballback.test.ts > the catch and the giving back by their own steps (no night) > (4a) Donnie: he gives it back when he has said his line (never before holdSeconds, never later than mostHoldSeconds); his throw reaches the place before the player's chest in flySeconds 14ms
+ ✓ |unit| tests/shop.ballback.test.ts > Vince's roll finds the way that runs farthest free > (4b) freeRun, walked in steps of stepM: a thing on the way stops the run where the ball's edge and the kept clearance meet it; a thing beside the way, behind it or past `most` does not; a ball set on a thing runs 0; a box is met by its own outline, turned as it lies 3ms
+ ✓ |unit| tests/shop.ballback.test.ts > Vince's roll finds the way that runs farthest free > (4c) a bare felt: from before his hand straight at the place before the player; a thing on that way: he sets it down round the felt or aims to the side, where the way is free to farM; a card or a paper on the way is rolled over; what stands on the felt is read from the world (on the table, in no hand, within the felt, higher than overM) 4ms
+ ✓ |unit| tests/shop.ballback.test.ts > Vince's roll finds the way that runs farthest free > (4d) no way on the felt free to farM: Vince does not roll it, he throws it as Donnie does, from over the hand that had it to the place before the player's chest; one way free again and he rolls 7ms
+ ✓ |unit| tests/shop.ballback.test.ts > Vince's roll finds the way that runs farthest free > (4e) THE SHORT ROLL (the lead's B8045): the felt's edge walled off and the player's reach handed in, Vince does not throw: he sets the ball down on a free place no farther than armM from his hand and rolls it a way that is free to shortM past its end, leastM long or longer, back toward the player, ending inside the reach, at the speed that stops it there; no reach in his reach, or no free place: he throws 294ms
+stdout | tests/shop.ballback.test.ts > the catch in the real night: the player's own hand throws the bought ball at a man > (4) the ball at Donnie is named once and taken away, use.ball.catch.donnie once with catch.palm, it is drawn in his hand, the giving back is said once, and BY THE TABLE'S OWN READ it is in the air again on the next tick, where the shop said, a thing of the room; it is drawn in his hand no tick longer
+MEASURED a ball at Donnie: hit Donnie@1101 at 0.65, 0.89, 0.14 (he was "idle", cards none, carried nothing, hand handL 0.55, 0.79, 0.17); wall@1478 at -1.03, 0.15, 1.97; had by Donnie from 1102 over 0.55, 0.79, 0.17; named 1101; away from 1102; back said @1343 from 0.45, 1.03, 0.14 at -0.83, 2.61, 1.02 m/s; in the air again 1344; events use.ball.catch.donnie@1102; sounds catch.palm@1102, ball.floor@1391, ball.floor@1438, ball.floor@1474, ball.wall@1478, ball.floor@1501, ball.floor@1521, ball.floor@1536, ball.floor@1546, ball.floor@1554, ball.floor@1559; his lines G3.08@1130 to 1342; landed floor@1391, floor@1438, floor@1474, floor@1501, floor@1521, floor@1536, floor@1546, floor@1554, floor@1559; ends floor at -1.23, 0.03, 1.85
+
+ ✓ |unit| tests/shop.ballback.test.ts > the catch in the real night: the player's own hand throws the bought ball at a man > (4) the ball at Donnie is named once and taken away, use.ball.catch.donnie once with catch.palm, it is drawn in his hand, the giving back is said once, and BY THE TABLE'S OWN READ it is in the air again on the next tick, where the shop said, a thing of the room; it is drawn in his hand no tick longer 3159ms
+stdout | tests/shop.ballback.test.ts > the catch in the real night: the player's own hand throws the bought ball at a man > (5) Donnie catches it, has it in his hand while he says his line, then throws it: it comes over the table to the player's side and meets no man on the way
+MEASURED a ball at Donnie: hit Donnie@1101 at 0.65, 0.89, 0.14 (he was "idle", cards none, carried nothing, hand handL 0.55, 0.79, 0.17); wall@1478 at -1.03, 0.15, 1.97; had by Donnie from 1102 over 0.55, 0.79, 0.17; named 1101; away from 1102; back said @1343 from 0.45, 1.03, 0.14 at -0.83, 2.61, 1.02 m/s; in the air again 1344; events use.ball.catch.donnie@1102; sounds catch.palm@1102, ball.floor@1391, ball.floor@1438, ball.floor@1474, ball.wall@1478, ball.floor@1501, ball.floor@1521, ball.floor@1536, ball.floor@1546, ball.floor@1554, ball.floor@1559; his lines G3.08@1130 to 1342; landed floor@1391, floor@1438, floor@1474, floor@1501, floor@1521, floor@1536, floor@1546, floor@1554, floor@1559; ends floor at -1.23, 0.03, 1.85
+MEASURED Donnie has it 241 ticks (4.02 s); his line of the catch: G3.08 from 1130 to 1342
+MEASURED Donnie's throw in the night: 33 ticks on the ball is at 0.00, 0.96, 0.70 (air), 23 mm from 0, 0.98, 0.7; it ends floor at -1.23, 0.03, 1.85
+
+ ✓ |unit| tests/shop.ballback.test.ts > the catch in the real night: the player's own hand throws the bought ball at a man > (5) Donnie catches it, has it in his hand while he says his line, then throws it: it comes over the table to the player's side and meets no man on the way 2210ms
+stdout | tests/shop.ballback.test.ts > the catch in the real night: the player's own hand throws the bought ball at a man > (6) Vince catches it and has it holdSeconds; on this night's full felt no way from the felt's edge is free, so he rolls it the short way (the lead's B8045; script G3.m09): set on a free place his arm reaches, level, it runs on the felt, meets no man, moves nothing that stood by its way, and comes to rest on the table inside the player's reach
+MEASURED a ball at Vince: hit Vince@1122 at -0.64, 0.88, 0.11 (he was "idle", cards none, carried nothing, hand handR -0.55, 0.79, 0.17); had by Vince from 1123 over -0.55, 0.79, 0.17; named 1122; away from 1123; back said @1171 from -0.18, 0.77, 0.02 at 0.81, 0.00, 0.68 m/s; in the air again 1172; events use.ball.catch.vince@1123; sounds catch.palm@1123; his lines G3.10@1135 to 1207; landed nowhere; ends table at 0.16, 0.77, 0.30
+MEASURED Vince's roll in the night: 112 things stand on the felt; set down at -0.18, 0.77, 0.02, 399 mm from his hand, at 1.06 m/s for 380 mm to 0.11, 0.26; it ends table at 0.16, 0.77, 0.30, 61 mm from there, 441 mm run; 8 things stood within 0.12 m of its way, moved: none
+
+ ✓ |unit| tests/shop.ballback.test.ts > the catch in the real night: the player's own hand throws the bought ball at a man > (6) Vince catches it and has it holdSeconds; on this night's full felt no way from the felt's edge is free, so he rolls it the short way (the lead's B8045; script G3.m09): set on a free place his arm reaches, level, it runs on the felt, meets no man, moves nothing that stood by its way, and comes to rest on the table inside the player's reach 1763ms
+stdout | tests/shop.ballback.test.ts > the catch in the real night: the player's own hand throws the bought ball at a man > (7) Sal never catches it: the ball at Sal is named to nobody and bounces off him as before
+MEASURED a ball at Sal: hit Sal@1119 at 0.02, 0.88, -0.61 (he was "idle", cards none, carried nothing, hand none); had by no man; named never; away from -1; back said never; in the air again -1; events use.ball.hit.sal@1119; sounds hit.body@1119, ball.table@1125, ball.table@1138, ball.table@1148, ball.table@1156, ball.table@1161; his lines A1.10@998 to 1130; landed rail@1125, rail@1138, felt@1148, felt@1156, felt@1161; ends table at 0.03, 0.77, -0.46
+
+ ✓ |unit| tests/shop.ballback.test.ts > the catch in the real night: the player's own hand throws the bought ball at a man > (7) Sal never catches it: the ball at Sal is named to nobody and bounces off him as before 1320ms
+stdout | tests/men.salballtake.test.ts > an object thrown at Sal while he takes a price, no serve of the shop's ready before his answer is over > ball, seed 1987, a hand played: one whole take, one price, one response, every line and the ante on its tick
+MEASURED set-up, the ball, a hand played: the scout's thing on its way 172 ticks (asked 970, hit 1142); the first thing lies still on 1446, so the lighter is pressed on step 1746; his take of its price with nothing thrown 1752 to 2052; so the toss is asked on 1810
+MEASURED the ball: lay still on 1446, take and toss asked on 1810, hit Sal on 1982, the game said it on 1983; his takes 36 to 336, 1752 to 2052 (nothing thrown: 36 to 336, 1752 to 2052); money on 156, 1872 (nothing thrown: 156, 1872); queued on 1983: [["answer","use.ball.hit.sal"]]; then answer.2 2052 to 2160 ["use.ball.hit.sal"], CUT on 2140 by knock; his ante 628 to 680, by the game 625, paid 625
+MEASURED wrists' longest step by action, mm: L take the money 10.1 (tick 40, since 36); R take the money 48.4 (tick 104, since 36); L serve 131.6 (tick 2510, since 2508); R serve 54.8 (tick 592, since 572); L ante 49.6 (tick 641, since 628); R ante 39.4 (tick 640, since 628); L answer 54.1 (tick 2084, since 2052); R answer 53.1 (tick 2080, since 2052)
+MEASURED Sal's orders take the money@36:336["purchase",1,-0.3302847503129393,0.785,0.28601299159331245,0,0.94,-0.499], call the ante@508:640[1], serve@572:812["bought.1","reaching_under"], ante@628:680[], serve@680:920["bought.1","reaching_under"], shuffle@688:916[], serve@916:1156["bought.1","reaching_under"], deal@928:1216["Donnie","You","Vince","Sal"], serve@1216:1456["bought.1","reaching_under"], look at his cards@1228:1308[], serve@1308:1548["bought.1","reaching_under"], puff his cigar@1508:1724[], take a fold@1684:1736["You"], take the money@1752:2052["purchase",2,-0.3289203580318928,0.773,0.2850106782349148,0,0.94,-0.499], answer@2052:2160["use.ball.hit.sal"], knock@2140:2180[], serve@2204:2444["bought.2","reaching_under"], deal the draw@2428:2508["Donnie",1], serve@2508:2748["bought.2","reaching_under"], deal the draw@2624:2704["Vince",3], dealer draws@2964:3044[3], turn to a man@3100:3244["Donnie",1,"after_draw"], square the deck@3308:3484[]
+NOTHING THROWN 1 start_hand:Sal@120, 507 ante:Donnie@536, 566 ante:Vince@595, 596 ante:Sal@625, 626 ante:You@null, 627 shuffle:Sal@686, 687 deal:Sal@926, 927 finish_deal:Sal@926, 928 open_round:Sal@1316, 1317 turn:Donnie@1500, 1682 turn:You@null, 1683 turn:Vince@1878, 1879 turn:Sal@2024, 2138 open_draw:Sal@2227, 2228 draw:Donnie@2425, 2426 draw:Vince@2621, 2622 draw:Sal@2767, 2963 open_round:Sal@3052, 3100 turn:Donnie@3219, 3240 turn:Vince@3368, 3396 turn:Sal@3577 paid [ 625 ] Donnie E3.04@12:130, Sal G1.01@130:506, Sal A1.01@506:565, Sal A2.01@686:828, Donnie G3.07@1457:1681, Donnie A6.08@1693:1733, Sal B1.13@1783:1847, Sal B4.07@1847:2137, Sal A6.01@2149:2198, Sal A5.01@2239:2328, Donnie A5.13@2437:2477, Sal G2.01@2614:2910, Vince A5.09@2910:2962, Sal A5.22@3000:3099, Sal A5.33@3144:3239, Donnie A6.27@3251:3395 | cut: none | things done: buy.card@31(happened 30), buy.ball@1446(happened 1445), buy.lighter@2603(happened 2602) | nudges:  | serves: bought.1 reach 570 held 648 slide 1367 gone 1445, bought.2 reach 2200 held 175 slide 2524 gone 2602
+THROWN 1 start_hand:Sal@120, 507 ante:Donnie@536, 566 ante:Vince@595, 596 ante:Sal@625, 626 ante:You@null, 627 shuffle:Sal@686, 687 deal:Sal@926, 927 finish_deal:Sal@926, 928 open_round:Sal@1316, 1317 turn:Donnie@1500, 1682 turn:You@null, 1683 turn:Vince@1878, 1879 turn:Sal@2024, 2138 open_draw:Sal@2227, 2228 draw:Donnie@2425, 2426 draw:Vince@2621, 2622 draw:Sal@2767, 2963 open_round:Sal@3052, 3100 turn:Donnie@3219, 3240 turn:Vince@3368, 3396 turn:Sal@3577 paid [ 625 ] Donnie E3.04@12:130, Sal G1.01@130:506, Sal A1.01@506:565, Sal A2.01@686:828, Donnie G3.07@1457:1681, Donnie A6.08@1693:1733, Sal B1.13@1783:1847, Sal B4.07@1847:2137, Sal A6.01@2149:2198, Sal A5.01@2239:2328, Donnie A5.13@2437:2477, Sal G2.01@2614:2910, Vince A5.09@2910:2962, Sal A5.22@3000:3099, Sal A5.33@3144:3239, Donnie A6.27@3251:3395 | cut: none | things done: buy.card@31(happened 30), buy.ball@1446(happened 1445), use.ball.hit.sal@1983(happened 1982), buy.lighter@2603(happened 2602) | nudges:  | serves: bought.1 reach 570 held 648 slide 1367 gone 1445, bought.2 reach 2200 held 175 slide 2524 gone 2602
+MEASURED his cards, thrown: 0: none, fan 0, row 0 | 928: none, fan 0, row 5 | 1227: held, fan 0, row 5 | 1544: held, fan 5, row 0 | 2204: held, fan 0, row 5 | 2740: held, fan 5, row 0 | 2963: held, fan 3, row 5 | 2964: held, fan 2, row 5 | 2965: held, fan 1, row 5 | 2966: held, fan 0, row 5 | 3080: held, fan 5, row 0
+MEASURED his cards, nothing thrown: 0: none, fan 0, row 0 | 928: none, fan 0, row 5 | 1227: held, fan 0, row 5 | 1544: held, fan 5, row 0 | 2204: held, fan 0, row 5 | 2740: held, fan 5, row 0 | 2963: held, fan 3, row 5 | 2964: held, fan 2, row 5 | 2965: held, fan 1, row 5 | 2966: held, fan 0, row 5 | 3080: held, fan 5, row 0
+MEASURED his right wrist's longest step in his take 48.4 mm and in his ante 39.4 mm (tick 640, since 628); limit 60 mm
+MEASURED, a hand played, the ball: what follows his take answer 2052 to 2160, then knock from 2140; his serve of the second order from 2204 with nothing thrown, from 2204 thrown; the lighter handed over on 2602 with nothing thrown, on 2602 thrown; the shop's clock: bought.1 reach 570 held 648 slide 1367, bought.2 reach 2200 held 175 slide 2524 (nothing thrown: bought.1 reach 570 held 648 slide 1367, bought.2 reach 2200 held 175 slide 2524)
+
+ ✓ |unit| tests/men.salballtake.test.ts > an object thrown at Sal while he takes a price, no serve of the shop's ready before his answer is over > ball, seed 1987, a hand played: one whole take, one price, one response, every line and the ante on its tick 16164ms
+stdout | tests/men.salballtake.test.ts > an object thrown at Sal while he takes a price, no serve of the shop's ready before his answer is over > dart, seed 1987, a hand played: one whole take, one price, one response, every line and the ante on its tick
+MEASURED set-up, the dart, a hand played: the scout's thing on its way 153 ticks (asked 970, hit 1123); the first thing lies still on 1446, so the lighter is pressed on step 1746; his take of its price with nothing thrown 1752 to 2052; so the toss is asked on 1829
+MEASURED the dart: lay still on 1446, take and toss asked on 1829, hit Sal on 1982, the game said it on 1983; his takes 36 to 336, 1752 to 2052 (nothing thrown: 36 to 336, 1752 to 2052); money on 156, 1872 (nothing thrown: 156, 1872); queued on -1: ; then idle.0 2052 to 2068 [], played to its end; his ante 628 to 680, by the game 625, paid 625
+MEASURED wrists' longest step by action, mm: L take the money 10.1 (tick 40, since 36); R take the money 48.4 (tick 104, since 36); L serve 137.3 (tick 2709, since 2692); R serve 273.5 (tick 2709, since 2692); L ante 49.6 (tick 641, since 628); R ante 39.4 (tick 640, since 628)
+MEASURED Sal's orders take the money@36:336["purchase",1,-0.3302847503129393,0.785,0.28601299159331245,0,0.94,-0.499], call the ante@508:640[1], serve@572:812["bought.1","reaching_under"], ante@628:680[], serve@680:920["bought.1","reaching_under"], shuffle@688:916[], serve@916:1156["bought.1","reaching_under"], deal@928:1216["Donnie","You","Vince","Sal"], serve@1216:1456["bought.1","reaching_under"], look at his cards@1228:1308[], serve@1308:1548["bought.1","reaching_under"], take a fold@1504:1556["You"], take the money@1752:2052["purchase",2,-0.3289203580318928,0.773,0.2850106782349148,0,0.94,-0.499], knock@2324:2364[], serve@2384:2624["bought.2","reaching_under"], deal the draw@2612:2692["Donnie",1], serve@2692:2932["bought.2","reaching_under"], deal the draw@2808:2888["Vince",3], dealer draws@3148:3228[3], turn to a man@3284:3428["Donnie",1,"after_draw"]
+NOTHING THROWN 1 start_hand:Sal@120, 507 ante:Donnie@536, 566 ante:Vince@595, 596 ante:Sal@625, 626 ante:You@null, 627 shuffle:Sal@686, 687 deal:Sal@926, 927 finish_deal:Sal@926, 928 open_round:Sal@1316, 1317 turn:Donnie@1500, 1501 turn:You@null, 1502 turn:Vince@1697, 1837 turn:Sal@1982, 2127 open_draw:Sal@2216, 2217 draw:Donnie@2414, 2415 draw:Vince@2610, 2611 draw:Sal@2756, 2951 open_round:Sal@3040, 3088 turn:Donnie@3207, 3228 turn:Vince@3356, 3384 turn:Sal@3565 paid [ 625 ] Donnie E3.04@12:130, Sal G1.01@130:506, Sal A1.01@506:565, Sal A2.01@686:828, Sal G3.01@1457:1682, Donnie A6.08@1682:1722, Sal B1.13@1772:1836, Sal B4.07@1836:2126, Sal A6.01@2138:2187, Sal A5.01@2228:2317, Donnie A5.13@2426:2466, Sal G2.01@2602:2898, Vince A5.09@2898:2950, Sal A5.22@2988:3087, Sal A5.33@3132:3227, Donnie A6.27@3239:3383 | cut: none | things done: buy.card@31(happened 30), buy.darts@1446(happened 1445), buy.lighter@2591(happened 2590) | nudges:  | serves: bought.1 reach 570 held 648 slide 1367 gone 1445, bought.2 reach 2189 held 174 slide 2512 gone 2590
+THROWN 1 start_hand:Sal@120, 507 ante:Donnie@536, 566 ante:Vince@595, 596 ante:Sal@625, 626 ante:You@null, 627 shuffle:Sal@686, 687 deal:Sal@926, 927 finish_deal:Sal@926, 928 open_round:Sal@1316, 1317 turn:Donnie@1500, 1501 turn:You@null, 1502 turn:Vince@1697, 1837 turn:Sal@1982, 2321 open_draw:Sal@2410, 2411 draw:Donnie@2608, 2609 draw:Vince@2804, 2805 draw:Sal@2950, 3147 open_round:Sal@3236, 3284 turn:Donnie@3403 paid [ 625 ] Donnie E3.04@12:130, Sal G1.01@130:506, Sal A1.01@506:565, Sal A2.01@686:828, Sal G3.01@1457:1682, Donnie A6.08@1682:1722, Sal B1.13@1772:1836, Sal B4.07@1836:2126, Sal G3.04@2126:2320, Sal A6.01@2332:2381, Sal A5.01@2422:2511, Donnie A5.13@2620:2660, Sal G2.01@2798:3094, Vince A5.09@3094:3146, Sal A5.22@3184:3283, Sal A5.33@3328:3423 | cut: none | things done: buy.card@31(happened 30), buy.darts@1446(happened 1445), use.darts.hit.sal@1983(happened 1982), buy.lighter@2787(happened 2786) | nudges:  | serves: bought.1 reach 570 held 648 slide 1367 gone 1445, bought.2 reach 2383 held 176 slide 2708 gone 2786
+MEASURED his cards, thrown: 0: none, fan 0, row 0 | 928: none, fan 0, row 5 | 1227: held, fan 0, row 5 | 1540: held, fan 5, row 0 | 2384: held, fan 0, row 5 | 2924: held, fan 5, row 0 | 3147: held, fan 3, row 5 | 3148: held, fan 2, row 5 | 3149: held, fan 1, row 5 | 3150: held, fan 0, row 5 | 3264: held, fan 5, row 0
+MEASURED his cards, nothing thrown: 0: none, fan 0, row 0 | 928: none, fan 0, row 5 | 1227: held, fan 0, row 5 | 1540: held, fan 5, row 0 | 2192: held, fan 0, row 5 | 2728: held, fan 5, row 0 | 2951: held, fan 3, row 5 | 2952: held, fan 2, row 5 | 2953: held, fan 1, row 5 | 2954: held, fan 0, row 5 | 3068: held, fan 5, row 0
+MEASURED the dart at him: his cards "held", 5 in his fan (meant: a fan held); catch.palm on none; darts.bounce on 1982; held 0 ticks; sal_hold_L nearest the held dart - mm; catch motions 0
+MEASURED his right wrist's longest step in his take 48.4 mm and in his ante 39.4 mm (tick 640, since 628); limit 60 mm
+MEASURED, a hand played, the dart: what follows his take idle 2052 to 2068, then knock from 2324; his serve of the second order from 2192 with nothing thrown, from 2384 thrown; the lighter handed over on 2590 with nothing thrown, on 2786 thrown; the shop's clock: bought.1 reach 570 held 648 slide 1367, bought.2 reach 2383 held 176 slide 2708 (nothing thrown: bought.1 reach 570 held 648 slide 1367, bought.2 reach 2189 held 174 slide 2512)
+MEASURED, not held, a dart in a hand played: happenings of the game 31 against 35 with nothing thrown, not the same ticks
+
+ ✓ |unit| tests/men.salballtake.test.ts > an object thrown at Sal while he takes a price, no serve of the shop's ready before his answer is over > dart, seed 1987, a hand played: one whole take, one price, one response, every line and the ante on its tick 13872ms
+stdout | tests/men.salballtake.test.ts > a dart at Sal on the last tick of his take and on the first ticks after it, a hand played > seed 1987, 'the take\'s last tick': a bounce off him while his right is on the money, his right hand's catch once it is not
+MEASURED the take's last tick: his take 1752 to 2052; hit on 2050; his action "take the money", his cards "held", 5 in his fan; catch.palm on none; darts.bounce on 2050; catch motions 0 (no hand); held 0 ticks; sal_hold_R nearest the held dart none mm, within 150 mm on 0 of them; his serve from 572, 680, 916, 1216, 1308, 2384; wrists' longest steps, mm: L idle 11.8 (tick 336, since 336); R idle 41.9 (tick 336, since 336); L take the money 10.1 (tick 40, since 36); R take the money 48.4 (tick 104, since 36); L call the ante 0.7 (tick 568, since 508); R call the ante 83.2 (tick 524, since 508); L serve 132.1 (tick 1368, since 1308); R serve 54.8 (tick 592, since 572); L ante 49.6 (tick 641, since 628); R ante 39.4 (tick 640, since 628); L shuffle 180.1 (tick 724, since 688); R shuffle 165.0 (tick 864, since 688); L deal 325.8 (tick 932, since 928); R deal 52.9 (tick 1088, since 928); L look at his cards 70.2 (tick 1240, since 1228); R look at his cards 24.4 (tick 1240, since 1228); L take a fold 9.5 (tick 1504, since 1504); R take a fold 0.6 (tick 1508, since 1504); L knock 0.6 (tick 2360, since 2324); R knock 45.5 (tick 2336, since 2324)
+
+ ✓ |unit| tests/men.salballtake.test.ts > a dart at Sal on the last tick of his take and on the first ticks after it, a hand played > seed 1987, 'the take\'s last tick': a bounce off him while his right is on the money, his right hand's catch once it is not 9862ms
+stdout | tests/men.salballtake.test.ts > a dart at Sal on the last tick of his take and on the first ticks after it, a hand played > seed 1987, 'the first tick after the take': a bounce off him while his right is on the money, his right hand's catch once it is not
+MEASURED the first tick after the take: his take 1752 to 2052; hit on 2051; his action "idle", his cards "held", 5 in his fan; catch.palm on 2052; darts.bounce on none; catch motions 1 (R); held 60 ticks; sal_hold_R nearest the held dart 93.7 mm, within 150 mm on 44 of them; his serve from 572, 680, 916, 1216, 1308, 2384; wrists' longest steps, mm: L idle 11.8 (tick 336, since 336); R idle 41.9 (tick 336, since 336); L take the money 10.1 (tick 40, since 36); R take the money 48.4 (tick 104, since 36); L call the ante 0.7 (tick 568, since 508); R call the ante 83.2 (tick 524, since 508); L serve 132.1 (tick 1368, since 1308); R serve 54.8 (tick 592, since 572); L ante 49.6 (tick 641, since 628); R ante 39.4 (tick 640, since 628); L shuffle 180.1 (tick 724, since 688); R shuffle 165.0 (tick 864, since 688); L deal 325.8 (tick 932, since 928); R deal 52.9 (tick 1088, since 928); L look at his cards 70.2 (tick 1240, since 1228); R look at his cards 24.4 (tick 1240, since 1228); L take a fold 9.5 (tick 1504, since 1504); R take a fold 0.6 (tick 1508, since 1504); L answer 0.8 (tick 2160, since 2056); R answer 25.1 (tick 2120, since 2056); L knock 0.6 (tick 2360, since 2324); R knock 45.5 (tick 2336, since 2324)
+
+ ✓ |unit| tests/men.salballtake.test.ts > a dart at Sal on the last tick of his take and on the first ticks after it, a hand played > seed 1987, 'the first tick after the take': a bounce off him while his right is on the money, his right hand's catch once it is not 5557ms
+stdout | tests/men.salballtake.test.ts > a dart at Sal on the last tick of his take and on the first ticks after it, a hand played > seed 1987, 'the second tick after the take': a bounce off him while his right is on the money, his right hand's catch once it is not
+MEASURED the second tick after the take: his take 1752 to 2052; hit on 2052; his action "idle", his cards "held", 5 in his fan; catch.palm on 2053; darts.bounce on none; catch motions 1 (R); held 60 ticks; sal_hold_R nearest the held dart 93.7 mm, within 150 mm on 44 of them; his serve from 572, 680, 916, 1216, 1308, 2384; wrists' longest steps, mm: L idle 11.8 (tick 336, since 336); R idle 41.9 (tick 336, since 336); L take the money 10.1 (tick 40, since 36); R take the money 48.4 (tick 104, since 36); L call the ante 0.7 (tick 568, since 508); R call the ante 83.2 (tick 524, since 508); L serve 132.1 (tick 1368, since 1308); R serve 54.8 (tick 592, since 572); L ante 49.6 (tick 641, since 628); R ante 39.4 (tick 640, since 628); L shuffle 180.1 (tick 724, since 688); R shuffle 165.0 (tick 864, since 688); L deal 325.8 (tick 932, since 928); R deal 52.9 (tick 1088, since 928); L look at his cards 70.2 (tick 1240, since 1228); R look at his cards 24.4 (tick 1240, since 1228); L take a fold 9.5 (tick 1504, since 1504); R take a fold 0.6 (tick 1508, since 1504); L answer 0.8 (tick 2160, since 2056); R answer 19.6 (tick 2058, since 2056); L knock 0.6 (tick 2360, since 2324); R knock 45.5 (tick 2336, since 2324)
+
+ ✓ |unit| tests/men.salballtake.test.ts > a dart at Sal on the last tick of his take and on the first ticks after it, a hand played > seed 1987, 'the second tick after the take': a bounce off him while his right is on the money, his right hand's catch once it is not 5460ms
+stdout | tests/men.salballtake.test.ts > an object thrown at Sal while he takes the price of a second order, its serve to come > ball, seed 1987: the take, the whole answer, the serve after it and the two lines that wait for it
+MEASURED set-up, the ball: the scout's hit on 1142, so the lighter is pressed on step 912
+MEASURED the ball: lay still on 850, take and toss asked on 970, hit Sal on 1142, the game said it on 1143; his takes 36 to 336, 916 to 1216 (nothing thrown: 36 to 336, 916 to 1216); money on 156, 1036 (nothing thrown: 156, 1036); queued on 1143: [["answer","use.ball.hit.sal"]]; then answer.2 1216 to 1324 ["use.ball.hit.sal"], played to its end; his ante 628 to 680, by the game 625, paid 625
+MEASURED wrists' longest step by action, mm: L take the money 10.1 (tick 40, since 36); R take the money 48.4 (tick 104, since 36); L serve 79.4 (tick 772, since 680); R serve 54.8 (tick 592, since 572); L ante 49.6 (tick 641, since 628); R ante 39.4 (tick 640, since 628); L answer 53.6 (tick 1248, since 1216); R answer 53.3 (tick 1244, since 1216)
+MEASURED Sal's orders take the money@36:336["purchase",1,-0.3302847503129393,0.785,0.28601299159331245,0,0.94,-0.499], call the ante@508:640[1], serve@572:812["bought.1","reaching_under"], ante@628:680[], serve@680:920["bought.1","reaching_under"], take the money@916:1216["purchase",2,-0.3297368872706194,0.779,0.2837943616662245,0,0.94,-0.499], answer@1216:1324["use.ball.hit.sal"], serve@1324:1608["bought.2","reaching_under"], lean back@2008:2096[]
+NOTHING THROWN 1 start_hand:Sal@120, 507 ante:Donnie@536, 566 ante:Vince@595, 596 ante:Sal@625, 626 ante:You@null paid [ 625 ] Donnie E3.04@12:130, Sal G1.01@130:506, Sal A1.01@506:565, Donnie G3.07@861:1085, Sal A1.10@1085:1225, Sal G2.01@1466:1762, Sal A1.11@1762:1900 | cut: none | things done: buy.card@31(happened 30), buy.ball@850(happened 849), buy.lighter@1455(happened 1454) | nudges: ante.1@985, ante.2@1525 | serves: bought.1 reach 570 held 52 slide 771 gone 849, bought.2 reach 1227 held 0 slide 1376 gone 1454
+THROWN 1 start_hand:Sal@120, 507 ante:Donnie@536, 566 ante:Vince@595, 596 ante:Sal@625, 626 ante:You@null paid [ 625 ] Donnie E3.04@12:130, Sal G1.01@130:506, Sal A1.01@506:565, Donnie G3.07@861:1085, Sal A1.10@1085:1225, Sal A1.11@1525:1663, Sal G2.01@1663:1959 | cut: none | things done: buy.card@31(happened 30), buy.ball@850(happened 849), use.ball.hit.sal@1143(happened 1142), buy.lighter@1547(happened 1546) | nudges: ante.1@985, ante.2@1525 | serves: bought.1 reach 570 held 52 slide 771 gone 849, bought.2 reach 1227 held 92 slide 1468 gone 1546
+MEASURED his cards, thrown: 0: none, fan 0, row 0
+MEASURED his cards, nothing thrown: 0: none, fan 0, row 0
+MEASURED his right wrist's longest step in his take 48.4 mm and in his ante 39.4 mm (tick 640, since 628); limit 60 mm
+MEASURED THE SERVICE, the ball: the shop's reach from 1227 (thrown 1227); his serve 1228 to 1516, thrown 1324 to 1608: 96 ticks later; the reach's clock held 0 ticks, thrown 92; the slide from 1376, thrown 1468; handed over on 1454 (the game said it on 1455), thrown 1546 (1547): 92 ticks later; caught up 4 ticks; reach 149 ticks, slide 79 ticks
+MEASURED THE TWO LINES, the ball: nothing thrown G2.01: cause 1454, due 1466, said 1466 to 1762 (296 ticks), 0 ticks after it was due; nothing thrown A1.11: cause 1525, due 1525, said 1762 to 1900 (138 ticks), 237 ticks after it was due; thrown A1.11: cause 1525, due 1525, said 1525 to 1663 (138 ticks), 0 ticks after it was due; thrown G2.01: cause 1546, due 1558, said 1663 to 1959 (296 ticks), 105 ticks after it was due
+
+ ✓ |unit| tests/men.salballtake.test.ts > an object thrown at Sal while he takes the price of a second order, its serve to come > ball, seed 1987: the take, the whole answer, the serve after it and the two lines that wait for it 9157ms
+stdout | tests/men.salballtake.test.ts > an object thrown at Sal while he takes the price of a second order, its serve to come > dart, seed 1987: the take, the whole answer, the serve after it and the two lines that wait for it
+MEASURED set-up, the dart: the scout's hit on 1123, so the lighter is pressed on step 893
+MEASURED the dart: lay still on 850, take and toss asked on 970, hit Sal on 1123, the game said it on 1125; his takes 36 to 336, 916 to 1216 (nothing thrown: 36 to 336, 916 to 1216); money on 156, 1036 (nothing thrown: 156, 1036); queued on -1: ; then idle.0 1216 to 1232 [], played to its end; his ante 628 to 680, by the game 625, paid 625
+MEASURED wrists' longest step by action, mm: L take the money 35.3 (tick 1129, since 916); R take the money 48.4 (tick 104, since 36); L serve 143.9 (tick 1378, since 1232); R serve 137.4 (tick 1378, since 1232); L ante 49.6 (tick 641, since 628); R ante 39.4 (tick 640, since 628)
+MEASURED Sal's orders take the money@36:336["purchase",1,-0.3302847503129393,0.785,0.28601299159331245,0,0.94,-0.499], call the ante@508:640[1], serve@572:812["bought.1","reaching_under"], ante@628:680[], serve@680:920["bought.1","reaching_under"], take the money@916:1216["purchase",2,-0.3289203580318928,0.773,0.2850106782349148,0,0.94,-0.499], serve@1232:1516["bought.2","reaching_under"], nudge@1528:1576[], lean back@2196:2284[]
+NOTHING THROWN 1 start_hand:Sal@120, 507 ante:Donnie@536, 566 ante:Vince@595, 596 ante:Sal@625, 626 ante:You@null paid [ 625 ] Donnie E3.04@12:130, Sal G1.01@130:506, Sal A1.01@506:565, Sal G3.01@861:1086, Sal A1.10@1086:1226, Sal G2.01@1467:1763, Sal A1.11@1763:1901 | cut: none | things done: buy.card@31(happened 30), buy.darts@850(happened 849), buy.lighter@1456(happened 1455) | nudges: ante.1@985, ante.2@1525 | serves: bought.1 reach 570 held 52 slide 771 gone 849, bought.2 reach 1228 held 0 slide 1377 gone 1455
+THROWN 1 start_hand:Sal@120, 507 ante:Donnie@536, 566 ante:Vince@595, 596 ante:Sal@625, 626 ante:You@null paid [ 625 ] Donnie E3.04@12:130, Sal G1.01@130:506, Sal A1.01@506:565, Sal G3.01@861:1086, Sal A1.10@1086:1226, Sal G3.04@1226:1420, Sal G2.01@1467:1763, Sal A1.11@1763:1901 | cut: none | things done: buy.card@31(happened 30), buy.darts@850(happened 849), use.darts.hit.sal@1125(happened 1124), buy.lighter@1456(happened 1455) | nudges: ante.1@985, ante.2@1525 | serves: bought.1 reach 570 held 52 slide 771 gone 849, bought.2 reach 1228 held 0 slide 1377 gone 1455
+MEASURED his cards, thrown: 0: none, fan 0, row 0
+MEASURED his cards, nothing thrown: 0: none, fan 0, row 0
+MEASURED the dart at him: his cards "none", 0 in his fan (meant: no fan); catch.palm on 1124; darts.bounce on none; held 60 ticks; sal_hold_L nearest the held dart 104.3 mm; catch motions 1
+MEASURED his right wrist's longest step in his take 48.4 mm and in his ante 39.4 mm (tick 640, since 628); limit 60 mm
+MEASURED THE SERVICE, the dart: the shop's reach from 1228 (thrown 1228); his serve 1232 to 1516, thrown 1232 to 1516: 0 ticks later; the reach's clock held 0 ticks, thrown 0; the slide from 1377, thrown 1377; handed over on 1455 (the game said it on 1456), thrown 1455 (1456): 0 ticks later; caught up 0 ticks; reach 149 ticks, slide 79 ticks
+MEASURED THE TWO LINES, the dart: nothing thrown G2.01: cause 1455, due 1467, said 1467 to 1763 (296 ticks), 0 ticks after it was due; nothing thrown A1.11: cause 1525, due 1525, said 1763 to 1901 (138 ticks), 238 ticks after it was due; thrown G2.01: cause 1455, due 1467, said 1467 to 1763 (296 ticks), 0 ticks after it was due; thrown A1.11: cause 1525, due 1525, said 1763 to 1901 (138 ticks), 238 ticks after it was due
+
+ ✓ |unit| tests/men.salballtake.test.ts > an object thrown at Sal while he takes the price of a second order, its serve to come > dart, seed 1987: the take, the whole answer, the serve after it and the two lines that wait for it 8859ms
+ ✓ |unit| tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > the shop asks his body's own plan of the serve's way home: one function, not a copy (B12327) 2ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (1) Sal takes a price, five cards in his left: hit +153
+MEASURED (1) Sal takes a price, five cards in his left: hit +153
+  the toss asked on 1756, his take 1756 to 2056; the hit on 1909 (+153): his action "take the money" since 1756 to 2056, his cards "held", his fan 5, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: darts.bounce@1909[Sal]
+  events: use.darts.hit.sal@1908; the shop's temper of Sal: 0, steps 1909: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "table", asleep true, 136.4 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 0.0 mm (tick 1928), sal_hold_R 44.8 mm (tick 1936); over all 573 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 48.3 mm (tick 1824); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], G3.04@1984[Sal, G3.m03], B1.04@2178[Sal, B1.m02], G3.07@2296[Donnie, G3.m06]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+ ✓ |unit| tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (1) Sal takes a price, five cards in his left: hit +153 7290ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (2) Sal takes a price, five cards in his left: the toss 110 ticks later
+MEASURED (2) Sal takes a price, five cards in his left: the toss 110 ticks later
+  the toss asked on 1866, his take 1756 to 2056; the hit on 2019 (+263): his action "take the money" since 1756 to 2056, his cards "held", his fan 5, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: darts.bounce@2019[Sal]
+  events: use.darts.hit.sal@2018; the shop's temper of Sal: 0, steps 2019: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "table", asleep true, 136.4 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 19.6 mm (tick 2070), sal_hold_R 39.5 mm (tick 2056); over all 573 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 44.8 mm (tick 1936); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], G3.04@2077[Sal, G3.m03], B1.06@2271[Sal, B1.m02]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+ ✓ |unit| tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (2) Sal takes a price, five cards in his left: the toss 110 ticks later 5959ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (3) control: Sal idle, five cards in his left: his right hand catches
+MEASURED (3) control: Sal idle, five cards in his left: his right hand catches
+  the toss asked on 1752; the hit on 1905: his action "turn to the player" since 1792 to 1936, his cards "held", his fan 5, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: catch.palm@1906[Sal]
+  events: use.darts.hit.sal@1905; the shop's temper of Sal: 0, steps 1906: 0 to 1
+  the dart: held by Sal on 60 ticks from 1906 (side R; nearest sal_hold_L 285.9 mm, sal_hold_R 93.7 mm); away on 420 ticks after the hit; at the end "away", asleep false, 0.0 mm from where it hit; rows in a board 0; still held at the end 0
+  a hold at the dart (within 150.0 mm) on 44 of the 60 held ticks, first on 1922; the nearer hold 258.9 mm from it on the first held tick
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 2.4 mm (tick 1920), sal_hold_R 33.0 mm (tick 1910); over all 573 ticks read: sal_hold_L 18.0 mm (tick 2280), sal_hold_R 33.0 mm (tick 1910); not drawn on 0 ticks
+  his acts: 1753 "idle", 1792 "turn to the player", 1908 "answer use.darts.hit.sal", 2016 "idle"; his answer to the dart on 108 ticks from 1908; his fan when the take ended -1
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], G3.04@1984[Sal, G3.m03], B1.04@2178[Sal, B1.m02]
+  paid: bought ["darts"]; the shop's spends []; touches of his take 0 (); owed at the end 0
+  green
+
+ ✓ |unit| tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (3) control: Sal idle, five cards in his left: his right hand catches 5842ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (4) control: Sal takes a price, no card in his left: his left hand catches
+MEASURED (4) control: Sal takes a price, no card in his left: his left hand catches
+  the toss asked on 1084, his take 1084 to 1384; the hit on 1237 (+153): his action "take the money" since 1084 to 1384, his cards "none", his fan 0, carried [], left free true, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: catch.palm@1238[Sal]
+  events: use.darts.hit.sal@1237; the shop's temper of Sal: 0, steps 1238: 0 to 1
+  the dart: held by Sal on 60 ticks from 1238 (side L; nearest sal_hold_L 104.3 mm, sal_hold_R 236.7 mm); away on 420 ticks after the hit; at the end "away", asleep false, 0.0 mm from where it hit; rows in a board 0; still held at the end 0
+  a hold at the dart (within 150.0 mm) on 48 of the 60 held ticks, first on 1250; the nearer hold 259.8 mm from it on the first held tick
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 40.6 mm (tick 1242), sal_hold_R 44.8 mm (tick 1264); over all 573 ticks read: sal_hold_L 45.8 mm (tick 1612), sal_hold_R 103.5 mm (tick 1088); not drawn on 0 ticks
+  his acts: 1081 "idle", 1084 "take the money", 1384 "idle", 1436 "deal"; his answer to the dart on 0 ticks; his fan when the take ended 0
+  lines started: G3.04@1239[Sal, G3.m03]
+  paid: bought ["darts"]; the shop's spends [1082:ball:1:house]; touches of his take 1 (1204:ball:2); owed at the end 0
+  green
+
+ ✓ |unit| tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (4) control: Sal takes a price, no card in his left: his left hand catches 4173ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (5) control: Vince idle: he catches it and it stands in the bull
+MEASURED (5) control: Vince idle: he catches it and it stands in the bull
+  the toss asked on 1752; the hit on 1908: his action "turn to the player" since 1792 to 1936, his cards "held", his fan 5, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: catch.palm@1909[Vince], darts.board@1945[dart]
+  events: use.darts.hit.vince@1908; the shop's temper of Vince: 0, steps 1909: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 420 ticks after the hit; at the end "away", asleep false, 0.0 mm from where it hit; rows in a board 1 (by Vince); still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 2.9 mm (tick 1924), sal_hold_R 5.1 mm (tick 1916); over all 576 ticks read: sal_hold_L 21.3 mm (tick 2112), sal_hold_R 21.7 mm (tick 2112); not drawn on 0 ticks
+  his acts: 1753 "idle", 1792 "turn to the player", 1936 "idle"; his answer to the dart on 0 ticks; his fan when the take ended -1
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], G3.05@1984[Vince, G3.m04], D1.105@2074[Sal, D1.m11], B1.06@2167[Sal, B1.m02]
+  paid: bought ["darts"]; the shop's spends []; touches of his take 0 (); owed at the end 0
+  green
+
+ ✓ |unit| tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (5) control: Vince idle: he catches it and it stands in the bull 5153ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (6) Sal takes a price, five cards: the hit on the take's last tick but one
+MEASURED (6) Sal takes a price, five cards: the hit on the take's last tick but one
+  the toss asked on 1901, his take 1756 to 2056; the hit on 2054 (+298): his action "take the money" since 1756 to 2056, his cards "held", his fan 5, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: darts.bounce@2054[Sal]
+  events: use.darts.hit.sal@2053; the shop's temper of Sal: 0, steps 2054: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "table", asleep true, 136.4 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 19.6 mm (tick 2070), sal_hold_R 39.5 mm (tick 2056); over all 573 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 44.8 mm (tick 1936); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], G3.04@2077[Sal, G3.m03], B1.06@2271[Sal, B1.m02], G3.07@2440[Donnie, G3.m06]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+ ✓ |unit| tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (6) Sal takes a price, five cards: the hit on the take's last tick but one 5583ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (7) Sal takes a price, five cards: the hit on the take's last tick
+MEASURED (7) Sal takes a price, five cards: the hit on the take's last tick
+  the toss asked on 1902, his take 1756 to 2056; the hit on 2055 (+299): his action "take the money" since 1756 to 2056, his cards "held", his fan 5, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: darts.bounce@2055[Sal]
+  events: use.darts.hit.sal@2054; the shop's temper of Sal: 0, steps 2055: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "table", asleep true, 136.4 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 19.6 mm (tick 2070), sal_hold_R 39.5 mm (tick 2056); over all 573 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 44.8 mm (tick 1936); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], G3.04@2077[Sal, G3.m03], B1.06@2271[Sal, B1.m02], G3.07@2440[Donnie, G3.m06]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+ ✓ |unit| tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (7) Sal takes a price, five cards: the hit on the take's last tick 6122ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (8) Sal has taken a price, five cards: the hit on the first tick after the take, the tick the shop's reach begins
+MEASURED (8) Sal has taken a price, five cards: the hit on the first tick after the take, the tick the shop's reach begins
+  the toss asked on 1903, his take 1756 to 2056; the hit on 2056 (+300): his action "idle" since 2056 to 2072, his cards "held", his fan 5, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "reaching_under" after it
+  sounds: darts.bounce@2056[Sal]
+  events: use.darts.hit.sal@2055; the shop's temper of Sal: 0, steps 2056: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "table", asleep true, 136.4 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 19.6 mm (tick 2070), sal_hold_R 2.7 mm (tick 2066); over all 573 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 44.8 mm (tick 1936); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], G3.04@2077[Sal, G3.m03], B1.06@2271[Sal, B1.m02], G3.07@2440[Donnie, G3.m06]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+ ✓ |unit| tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (8) Sal has taken a price, five cards: the hit on the first tick after the take, the tick the shop's reach begins 6722ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (9) Sal has taken a price, the reach under begun, his body not yet in the serve
+MEASURED (9) Sal has taken a price, the reach under begun, his body not yet in the serve
+  the toss asked on 1904, his take 1756 to 2056; the hit on 2057 (+301): his action "idle" since 2056 to 2072, his cards "held", his fan 5, carried [], left free false, right free true, the shop's serve "reaching_under" before this tick's step and "reaching_under" after it
+  sounds: darts.bounce@2057[Sal]
+  events: use.darts.hit.sal@2056; the shop's temper of Sal: 0, steps 2057: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "table", asleep true, 136.4 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 19.6 mm (tick 2070), sal_hold_R 2.7 mm (tick 2066); over all 573 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 44.8 mm (tick 1936); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], G3.04@2077[Sal, G3.m03], B1.06@2271[Sal, B1.m02], G3.07@2440[Donnie, G3.m06]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+ ✓ |unit| tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (9) Sal has taken a price, the reach under begun, his body not yet in the serve 6626ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (10) Sal serves, the reach under
+MEASURED (10) Sal serves, the reach under
+  the toss asked on 1911, his take 1756 to 2056; the hit on 2064 (+308): his action "serve" since 2060 to 2300, his cards "held", his fan 0, carried [], left free false, right free true, the shop's serve "reaching_under" before this tick's step and "reaching_under" after it
+  sounds: darts.bounce@2064[Sal]
+  events: use.darts.hit.sal@2063; the shop's temper of Sal: 0, steps 2064: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "table", asleep true, 136.4 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 19.6 mm (tick 2070), sal_hold_R 2.7 mm (tick 2066); over all 573 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 44.8 mm (tick 1936); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], G3.04@2077[Sal, G3.m03], B1.06@2271[Sal, B1.m02], G3.07@2440[Donnie, G3.m06]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+ ✓ |unit| tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (10) Sal serves, the reach under 6751ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (11) Sal serves, the slide's last tick but one
+MEASURED (11) Sal serves, the slide's last tick but one
+  the toss asked on 2129, his take 1756 to 2056; the hit on 2283 (+527): his action "serve" since 2060 to 2300, his cards "held", his fan 0, carried [], left free false, right free true, the shop's serve "sliding" before this tick's step and "sliding" after it
+  sounds: darts.bounce@2283[Sal], darts.bounce@2304[floor]
+  events: use.darts.hit.sal@2282; the shop's temper of Sal: 0, steps 2283: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "floor", asleep true, 794.8 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 29.5 mm (tick 2304), sal_hold_R 5.8 mm (tick 2304); over all 574 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 47.3 mm (tick 2684); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle", 2676 "call"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], D1.106@2134[Vince, D1.m11], B1.06@2224[Sal, B1.m02], G3.04@2393[Sal, G3.m03], A6.38@2587[Vince, A6.m03], A6.33@2686[Sal, A6.m03]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+ ✓ |unit| tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (11) Sal serves, the slide's last tick but one 6838ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (12) Sal serves, the slide's last tick: the shop's serve over when a catch would begin, his hand not home
+MEASURED (12) Sal serves, the slide's last tick: the shop's serve over when a catch would begin, his hand not home
+  the toss asked on 2130, his take 1756 to 2056; the hit on 2284 (+528): his action "serve" since 2060 to 2300, his cards "held", his fan 0, carried [], left free false, right free true, the shop's serve "sliding" before this tick's step and "none" after it
+  sounds: darts.bounce@2284[Sal], darts.bounce@2305[floor]
+  events: use.darts.hit.sal@2283; the shop's temper of Sal: 0, steps 2284: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "floor", asleep true, 795.6 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 29.5 mm (tick 2304), sal_hold_R 5.8 mm (tick 2304); over all 574 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 47.3 mm (tick 2684); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle", 2676 "call"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], D1.106@2134[Vince, D1.m11], B1.06@2224[Sal, B1.m02], G3.04@2393[Sal, G3.m03], A6.38@2587[Vince, A6.m03], A6.33@2686[Sal, A6.m03]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+ ✓ |unit| tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (12) Sal serves, the slide's last tick: the shop's serve over when a catch would begin, his hand not home 6746ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (13) his body still in the serve, the shop's serve over, his hand not home
+MEASURED (13) his body still in the serve, the shop's serve over, his hand not home
+  the toss asked on 2142, his take 1756 to 2056; the hit on 2296 (+540): his action "serve" since 2060 to 2300, his cards "held", his fan 0, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: darts.bounce@2296[Sal], darts.bounce@2318[floor]
+  events: use.darts.hit.sal@2295; the shop's temper of Sal: 0, steps 2296: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "floor", asleep true, 813.5 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 29.5 mm (tick 2304), sal_hold_R 5.8 mm (tick 2304); over all 574 ticks read: sal_hold_L 69.0 mm (tick 2269), sal_hold_R 47.3 mm (tick 2684); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle", 2676 "call"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], D1.106@2134[Vince, D1.m11], B1.06@2224[Sal, B1.m02], G3.04@2393[Sal, G3.m03], A6.38@2587[Vince, A6.m03], A6.33@2686[Sal, A6.m03]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+ ✓ |unit| tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (13) his body still in the serve, the shop's serve over, his hand not home 6848ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (14) control: after the serve, idle: his right hand catches
+MEASURED (14) control: after the serve, idle: his right hand catches
+  the toss asked on 2203, his take 1756 to 2056; the hit on 2356 (+600): his action "idle" since 2344 to 2360, his cards "held", his fan 0, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: catch.palm@2357[Sal]
+  events: use.darts.hit.sal@2356; the shop's temper of Sal: 0, steps 2357: 0 to 1
+  the dart: held by Sal on 60 ticks from 2357 (side R; nearest sal_hold_L 287.5 mm, sal_hold_R 93.7 mm); away on 420 ticks after the hit; at the end "away", asleep false, 0.0 mm from where it hit; rows in a board 0; still held at the end 0
+  a hold at the dart (within 150.0 mm) on 44 of the 60 held ticks, first on 2373; the nearer hold 263.8 mm from it on the first held tick
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 0.8 mm (tick 2384), sal_hold_R 35.0 mm (tick 2361); over all 573 ticks read: sal_hold_L 136.5 mm (tick 2206), sal_hold_R 131.4 mm (tick 2206); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle", 2360 "answer use.darts.hit.sal", 2468 "idle", 2676 "call", 2728 "idle"; his answer to the dart on 108 ticks from 2360; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], D1.106@2134[Vince, D1.m11], B1.06@2224[Sal, B1.m02], G3.04@2393[Sal, G3.m03], A6.38@2587[Vince, A6.m03], A6.33@2686[Sal, A6.m03]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+ ✓ |unit| tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (14) control: after the serve, idle: his right hand catches 6835ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (15) his body still in the serve, the last tick the serve's plan has his hand out
+MEASURED (15) his body still in the serve, the last tick the serve's plan has his hand out
+  the toss asked on 2189, his take 1756 to 2056; the hit on 2342 (+586): his action "serve" since 2060 to 2344, his cards "held", his fan 0, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: darts.bounce@2342[Sal]
+  events: use.darts.hit.sal@2341; the shop's temper of Sal: 0, steps 2342: 0 to 1
+  the dart: held by Sal on 0 ticks; away on 0 ticks after the hit; at the end "table", asleep true, 136.4 mm from where it hit; rows in a board 0; still held at the end 0
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 7.6 mm (tick 2343), sal_hold_R 1.3 mm (tick 2343); over all 573 ticks read: sal_hold_L 136.5 mm (tick 2206), sal_hold_R 131.4 mm (tick 2206); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle", 2676 "call", 2728 "idle"; his answer to the dart on 0 ticks; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], D1.106@2134[Vince, D1.m11], B1.06@2224[Sal, B1.m02], G3.04@2393[Sal, G3.m03], A6.38@2587[Vince, A6.m03], A6.33@2686[Sal, A6.m03]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+ ✓ |unit| tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (15) his body still in the serve, the last tick the serve's plan has his hand out 7113ms
+stdout | tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (16) control: his body still in the serve, the first tick the serve's plan has his hand home: his right hand catches
+MEASURED (16) control: his body still in the serve, the first tick the serve's plan has his hand home: his right hand catches
+  the toss asked on 2190, his take 1756 to 2056; the hit on 2343 (+587): his action "serve" since 2060 to 2344, his cards "held", his fan 0, carried [], left free false, right free true, the shop's serve "none" before this tick's step and "none" after it
+  sounds: catch.palm@2344[Sal]
+  events: use.darts.hit.sal@2343; the shop's temper of Sal: 0, steps 2344: 0 to 1
+  the dart: held by Sal on 60 ticks from 2344 (side R; nearest sal_hold_L 287.3 mm, sal_hold_R 93.7 mm); away on 420 ticks after the hit; at the end "away", asleep false, 0.0 mm from where it hit; rows in a board 0; still held at the end 0
+  a hold at the dart (within 150.0 mm) on 44 of the 60 held ticks, first on 2360; the nearer hold 263.9 mm from it on the first held tick
+  his holds as drawn, one tick at most, from the hit to 100 ticks past it: sal_hold_L 0.8 mm (tick 2388), sal_hold_R 35.1 mm (tick 2348); over all 573 ticks read: sal_hold_L 136.5 mm (tick 2206), sal_hold_R 131.4 mm (tick 2206); not drawn on 0 ticks
+  his acts: 1753 "idle", 1756 "take the money", 2056 "idle", 2060 "serve", 2344 "idle", 2348 "answer use.darts.hit.sal", 2456 "idle", 2676 "call", 2728 "idle"; his answer to the dart on 108 ticks from 2348; his fan when the take ended 5
+  lines started: A6.08@1804[Donnie, A6.m01], A3.02@1894[Sal, A3.m01], D1.105@1984[Sal, D1.m11], D1.106@2134[Vince, D1.m11], B1.06@2224[Sal, B1.m02], G3.04@2393[Sal, G3.m03], A6.38@2587[Vince, A6.m03], A6.33@2686[Sal, A6.m03]
+  paid: bought ["darts","ball"]; the shop's spends [1754:ball:1:house]; touches of his take 1 (1876:ball:2); owed at the end 0
+  green
+
+ ✓ |unit| tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > (16) control: his body still in the serve, the first tick the serve's plan has his hand home: his right hand catches 7075ms
+ ✓ |unit| tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > the men's half: (1) Sal takes a price, five cards in his left: hit +153: no catch is played for a dart that was not caught 0ms
+ ✓ |unit| tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > the men's half: (2) Sal takes a price, five cards in his left: the toss 110 ticks later: no catch is played for a dart that was not caught 0ms
+ ✓ |unit| tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > the men's half: (6) Sal takes a price, five cards: the hit on the take's last tick but one: no catch is played for a dart that was not caught 0ms
+ ✓ |unit| tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > the men's half: (7) Sal takes a price, five cards: the hit on the take's last tick: no catch is played for a dart that was not caught 0ms
+ ✓ |unit| tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > the men's half: (8) Sal has taken a price, five cards: the hit on the first tick after the take, the tick the shop's reach begins: no catch is played for a dart that was not caught 0ms
+ ✓ |unit| tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > the men's half: (9) Sal has taken a price, the reach under begun, his body not yet in the serve: no catch is played for a dart that was not caught 0ms
+ ✓ |unit| tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > the men's half: (10) Sal serves, the reach under: no catch is played for a dart that was not caught 0ms
+ ✓ |unit| tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > the men's half: (11) Sal serves, the slide's last tick but one: no catch is played for a dart that was not caught 0ms
+ ✓ |unit| tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > the men's half: (12) Sal serves, the slide's last tick: the shop's serve over when a catch would begin, his hand not home: no catch is played for a dart that was not caught 0ms
+ ✓ |unit| tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > the men's half: (13) his body still in the serve, the shop's serve over, his hand not home: no catch is played for a dart that was not caught 0ms
+ ✓ |unit| tests/shop.dartserve.test.ts > a dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317) > the men's half: (15) his body still in the serve, the last tick the serve's plan has his hand out: no catch is played for a dart that was not caught 0ms
+stdout | tests/shop.catch.test.ts > the catch by its own steps (sticksStep; no night) > (3) Vince: caught, held holdSeconds, then in the air flySeconds on the straight way from where he caught it, and it stands in the bull with its point in the face
+MEASURED Vince's throw: from -0.95, 1.25, -0.35 to the board 1.70 m in 12 ticks (8.5 m/s); held 24 ticks; hit to board 37 ticks (0.62 s; his line G3.05 lands "a beat", 0.75 s, after the hit)
+
+stdout | tests/shop.catch.test.ts > the catch in the real night: the player's own hand throws a bought dart at a man > (4) the table AS IT IS (from the table's 519fbec2f8): the dart is named once and taken away, use.darts.hit.<man> once, and the catch is heard (catch.palm)
+MEASURED the table as it is, a dart at Sal: hit on Sal@1100; named on 1100; events use.darts.hit.sal@1101; sounds catch.palm@1101; the dart ended "away"
+MEASURED the table as it is, a dart at Vince: hit on Vince@1103; named on 1103; events use.darts.hit.vince@1104; sounds catch.palm@1104, darts.board@1140; the dart ended "away"
+
+ ✓ |unit| tests/shop.catch.test.ts > the catch by its own steps (sticksStep; no night) > (1) Sal: the dart is named on the tick it is asked; set away by the next, it is caught; left where it is, it is missed; a dart in a hand or away is not asked 5ms
+ ✓ |unit| tests/shop.catch.test.ts > the catch by its own steps (sticksStep; no night) > (2) Donnie catches nothing: a dart at him is not asked of the table 0ms
+ ✓ |unit| tests/shop.catch.test.ts > the catch by its own steps (sticksStep; no night) > (3) Vince: caught, held holdSeconds, then in the air flySeconds on the straight way from where he caught it, and it stands in the bull with its point in the face 3ms
+ ✓ |unit| tests/shop.catch.test.ts > the catch in the real night: the player's own hand throws a bought dart at a man > (4) the table AS IT IS (from the table's 519fbec2f8): the dart is named once and taken away, use.darts.hit.<man> once, and the catch is heard (catch.palm) 4242ms
+stdout | tests/shop.catch.test.ts > the catch in the real night: the player's own hand throws a bought dart at a man > (5) the table's half played: Sal catches it (catch.palm on the tick after the hit, use.darts.hit.sal once, no darts.bounce off him, the dart gone and not drawn again)
+MEASURED the table's half played, a dart at Sal: hit@1100; named on 1100; events use.darts.hit.sal@1101; sounds catch.palm@1101
+
+ ✓ |unit| tests/shop.catch.test.ts > the catch in the real night: the player's own hand throws a bought dart at a man > (5) the table's half played: Sal catches it (catch.palm on the tick after the hit, use.darts.hit.sal once, no darts.bounce off him, the dart gone and not drawn again) 1502ms
+stdout | tests/shop.catch.test.ts > the catch in the real night: the player's own hand throws a bought dart at a man > (6) the table's half played: Vince catches it and throws it into the bull (catch.palm, then darts.board when it stands; no use.darts.bull; drawn on its way and in the board)
+MEASURED the table's half played, a dart at Vince: hit@1103; named on 1103; events use.darts.hit.vince@1104; sounds catch.palm@1104, darts.board@1140; rows seen@1128 from tick 1128 stands 1140; drawn on 300 ticks from 1128
+MEASURED Vince's throw in the night: caught 2.21 m from where it stands; hit 1103, in the board 1140: 0.62 s
+
+ ✓ |unit| tests/shop.catch.test.ts > the catch in the real night: the player's own hand throws a bought dart at a man > (6) the table's half played: Vince catches it and throws it into the bull (catch.palm, then darts.board when it stands; no use.darts.bull; drawn on its way and in the board) 1339ms
+ ✓ |unit| tests/hands.mouse-cash-sweep.test.ts > hand two: a second stack after the first ten, press 26104ms
+ ✓ |unit| tests/hands.mouse-cash-sweep.test.ts > hand two: a second stack after the first ten, switch 24171ms
+ ✓ |unit| tests/hands.mouse-cash-sweep.test.ts > hand two: a second stack after the first ten, wait 23344ms
+ ✓ |unit| tests/hands.mouse-cash-sweep.test.ts > hand two: a second stack after the first ten, still 22728ms
+stdout | tests/sound.peanutman.test.ts > in the whole game (night.later, seed 1987): a peanut let go at a man from the player's seat at tick 300 > on Sal's bald head: peanut.head at the place of the hit on the tick of the hit; on Vince's and Donnie's hair: peanut.leather there, softer than on their jackets
+MEASURED Sal's head: hit at tick 317 (0.283 s after the throw), 3.30 m/s; peanut.head gain 0.790; other peanut rows of the stretch: none
+MEASURED Vince: head hit 2.84 m/s peanut.leather gain 0.276; jacket hit 2.84 m/s at height 1.057 m peanut.leather gain 0.551
+MEASURED Donnie: head hit 2.84 m/s peanut.leather gain 0.277; jacket hit 2.85 m/s at height 1.020 m peanut.leather gain 0.553
+
+ ✓ |unit| tests/sound.peanutman.test.ts > which peanut is on which part of a man (peanutsOnMen, pure) > on the drawn head down to its underside and half a peanut more; under that it is his body 4ms
+ ✓ |unit| tests/sound.peanutman.test.ts > which peanut is on which part of a man (peanutsOnMen, pure) > a head that is turned on its side reaches less far down: the same hit is then his body 1ms
+ ✓ |unit| tests/sound.peanutman.test.ts > which peanut is on which part of a man (peanutsOnMen, pure) > the row by the man and his hair: Sal bald peanut.head, with his new hair peanut.leather; Vince and Donnie peanut.leather, cut bare peanut.head; a body of leather or satin peanut.leather, Sal's peanut.land 1ms
+ ✓ |unit| tests/sound.peanutman.test.ts > which peanut is on which part of a man (peanutsOnMen, pure) > passes over a row with no speed, a thing that is no peanut, a thing it does not know, a name that is no man's and a row that is no hit; a man with no drawn head is hit on his body 1ms
+ ✓ |unit| tests/sound.peanutman.test.ts > the rows it writes (stepPeanutsOnMen) > on a head: the row peanutOnHead writes for that man, hair and speed, at the place of the hit, on the tick of the hit 2ms
+ ✓ |unit| tests/sound.peanutman.test.ts > the rows it writes (stepPeanutsOnMen) > on hair it is 6 dB under the same peanut on the same man's jacket (config mix.peanutOnHairDb), which is a plain peanut.leather row 1ms
+ ✓ |unit| tests/sound.peanutman.test.ts > the rows it writes (stepPeanutsOnMen) > on Sal's body: peanut.land at the place of the hit; nothing where the shop's own row of this tick, from him, stands in the log 1ms
+ ✓ |unit| tests/sound.peanutman.test.ts > the rows it writes (stepPeanutsOnMen) > a peanut that rattles on a man is said once: a second row of the same sound waits 9 ticks (0.15 s on the clock's 60 a second); another sound does not wait 1ms
+ ✓ |unit| tests/sound.peanutman.test.ts > the rows it writes (stepPeanutsOnMen) > a tick with no row of the table's writes nothing and draws nothing: the next row is the same with and without it 1ms
+ ✓ |unit| tests/sound.peanutman.test.ts > the rows it writes (stepPeanutsOnMen) > is called by the sound system each tick after the things, and not when a test gives the system its own table of things' sounds 4ms
+ ✓ |unit| tests/sound.peanutman.test.ts > in the whole game (night.later, seed 1987): a peanut let go at a man from the player's seat at tick 300 > on Sal's bald head: peanut.head at the place of the hit on the tick of the hit; on Vince's and Donnie's hair: peanut.leather there, softer than on their jackets 1662ms
+stdout | tests/sound.peanutman.test.ts > in the whole game (night.later, seed 1987): a peanut let go at a man from the player's seat at tick 300 > on Sal's body: one peanut.land on the tick of the hit and no other peanut row: the shop's own from Sal while the shop writes it, this file's at the hit when it does not
+MEASURED Sal's body: hit at tick 321, 3.30 m/s at height 0.783 m; peanut.land rows on that tick: 1 (the shop's, source Sal: 0)
+
+ ✓ |unit| tests/sound.peanutman.test.ts > in the whole game (night.later, seed 1987): a peanut let go at a man from the player's seat at tick 300 > on Sal's body: one peanut.land on the tick of the hit and no other peanut row: the shop's own from Sal while the shop writes it, this file's at the hit when it does not 227ms
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the mouse must drag cash to bet it > a stationary roll stays on the player's side through a lean, then can pay one ante 5603ms
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the mouse must drag cash to bet it > a stationary stack stays on the player's side through a lean, then can pay one ante 4023ms
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > Shift+click picks up just the stack, not a gift or a bet 1443ms
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > Shift+click picks up just the roll, not a gift or a bet 1161ms
+stdout | tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > stack to Sal: one real flight, hit, reaction and exact transfer, no ante
+stack Sal {
+  step: 0.05416662730085759,
+  reach: 0.5599990550412026,
+  releaseReach: 0.4475847940600975,
+  speed: 3.1239643724851427,
+  released: 1,
+  totalWrong: false
+} [ 'Sal' ] [ 'hands.cash.sal' ] [ 'C10.01' ] [ 20, 19, 19, 19, 3 ] [ 19, 20, 19, 19, 3 ] [ 19, 20, 19, 19, 3 ]
+
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > stack to Sal: one real flight, hit, reaction and exact transfer, no ante 1791ms
+stdout | tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > stack to Vince: one real flight, hit, reaction and exact transfer, no ante
+stack Vince {
+  step: 0.0414138672292265,
+  reach: 0.5599990559021416,
+  releaseReach: 0.43264894763719225,
+  speed: 2.390004590808302,
+  released: 1,
+  totalWrong: false
+} [ 'Vince' ] [ 'hands.cash.vince' ] [ 'C10.05', 'C10.06', 'C10.06a' ] [ 20, 19, 19, 19, 3 ] [ 19, 19, 20, 19, 3 ] [ 19, 19, 20, 19, 3 ]
+
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > stack to Vince: one real flight, hit, reaction and exact transfer, no ante 1967ms
+stdout | tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > stack to Donnie: one real flight, hit, reaction and exact transfer, no ante
+stack Donnie {
+  step: 0.04768621581348222,
+  reach: 0.5599990594509512,
+  releaseReach: 0.4483314153275565,
+  speed: 2.7647952747312634,
+  released: 1,
+  totalWrong: false
+} [ 'Donnie' ] [ 'hands.cash.donnie' ] [] [ 20, 19, 19, 19, 3 ] [ 19, 19, 19, 20, 3 ] [ 19, 19, 19, 20, 3 ]
+
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > stack to Donnie: one real flight, hit, reaction and exact transfer, no ante 1739ms
+stdout | tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > roll to Sal: one real flight, hit, reaction and exact transfer, no ante
+roll Sal {
+  step: 0.054166672906225365,
+  reach: 0.5599990544450766,
+  releaseReach: 0.44343534102723464,
+  speed: 3.143845832739368,
+  released: 1,
+  totalWrong: false
+} [ 'Sal' ] [ 'hands.cash.sal' ] [ 'C10.01' ] [ 20, 19, 19, 19, 3 ] [ 15, 24, 19, 19, 3 ] [ 15, 24, 19, 19, 3 ]
+
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > roll to Sal: one real flight, hit, reaction and exact transfer, no ante 1575ms
+stdout | tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > roll to Vince: one real flight, hit, reaction and exact transfer, no ante
+roll Vince {
+  step: 0.04331700619525783,
+  reach: 0.5599990481485214,
+  releaseReach: 0.4367842592420312,
+  speed: 2.5299520692760336,
+  released: 1,
+  totalWrong: false
+} [ 'Vince' ] [ 'hands.cash.vince' ] [ 'C10.05', 'C10.06', 'C10.06a' ] [ 20, 19, 19, 19, 3 ] [ 15, 19, 24, 19, 3 ] [ 15, 19, 24, 19, 3 ]
+
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > roll to Vince: one real flight, hit, reaction and exact transfer, no ante 1940ms
+stdout | tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > roll to Donnie: one real flight, hit, reaction and exact transfer, no ante
+roll Donnie {
+  step: 0.05000603061171725,
+  reach: 0.559999062350331,
+  releaseReach: 0.45252753537857776,
+  speed: 2.9320157062893535,
+  released: 1,
+  totalWrong: false
+} [ 'Donnie' ] [ 'hands.cash.donnie' ] [] [ 20, 19, 19, 19, 3 ] [ 15, 19, 19, 24, 3 ] [ 15, 19, 19, 24, 3 ]
+
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > roll to Donnie: one real flight, hit, reaction and exact transfer, no ante 1582ms
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > off target, plain T, page focus, and lost pointer never spend a roll 1831ms
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > the hand left holding a roll through Tab cannot give it away until a new press 1727ms
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > a fresh press after aiming, focus, Tab and release gives exactly one ante 2009ms
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > a fresh press after aiming, focus, Tab and release gives exactly one gift 2869ms
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > a stack aimed at Vince, then latched and picked up again, can still make the first betting move 4127ms
+ ✓ |unit| tests/hands.mouse-cash.test.ts > the player gives only the cash carried and only with Shift+T on a man > an ordinary stack dragged across the line is still one ante, not a gift 1481ms
+stdout | tests/hands.mouse-throw.test.ts > a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530) > a cracker pulled off the string by T, the pointer on Sal, the button's up: thrown, it hits him and the shop hears it
+cracker at Sal: left the right hand 24 ticks after the up at 3.14 m/s; wrist at most 0.560 m from its leaned shoulder (arm 0.56); largest wrist step 54.2 mm; least 0.254 m from his head; heard use.firecrackers.single.sal
+
+ ✓ |unit| tests/hands.mouse-throw.test.ts > a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530) > the things that are thrown are the cracker, the dart, the ball, the die, a peanut and a loose quarter 2ms
+ ✓ |unit| tests/hands.mouse-throw.test.ts > a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530) > a cracker pulled off the string by T, the pointer on Sal, the button's up: thrown, it hits him and the shop hears it 6307ms
+stdout | tests/hands.mouse-throw.test.ts > a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530) > a cracker pulled off the string by T, the pointer on Vince, the button's up: thrown, it hits him and the shop hears it
+cracker at Vince: left the right hand 26 ticks after the up at 2.94 m/s; wrist at most 0.560 m from its leaned shoulder (arm 0.56); largest wrist step 50.3 mm; least 0.368 m from his head; heard use.firecrackers.single.vince
+
+ ✓ |unit| tests/hands.mouse-throw.test.ts > a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530) > a cracker pulled off the string by T, the pointer on Vince, the button's up: thrown, it hits him and the shop hears it 4401ms
+stdout | tests/hands.mouse-throw.test.ts > a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530) > a cracker pulled off the string by T, the pointer on Donnie, the button's up: thrown, it hits him and the shop hears it
+cracker at Donnie: left the right hand 25 ticks after the up at 2.43 m/s; wrist at most 0.560 m from its leaned shoulder (arm 0.56); largest wrist step 41.7 mm; least 0.365 m from his head; heard use.firecrackers.single.donnie
+
+ ✓ |unit| tests/hands.mouse-throw.test.ts > a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530) > a cracker pulled off the string by T, the pointer on Donnie, the button's up: thrown, it hits him and the shop hears it 4476ms
+stdout | tests/hands.mouse-throw.test.ts > a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530) > the ball, the pointer on Sal, the button's up: thrown at him, and the shop hears it
+ball at Sal: left the right hand 24 ticks after the up at 3.14 m/s; wrist at most 0.560 m; largest wrist step 54.2 mm; least 0.247 m from his head; heard use.ball.head.sal
+
+ ✓ |unit| tests/hands.mouse-throw.test.ts > a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530) > the ball, the pointer on Sal, the button's up: thrown at him, and the shop hears it 3099ms
+stdout | tests/hands.mouse-throw.test.ts > a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530) > the ball, the pointer on Donnie, the button's up: thrown at him, and the shop hears it
+ball at Donnie: left the right hand 26 ticks after the up at 2.44 m/s; wrist at most 0.560 m; largest wrist step 41.8 mm; least 0.390 m from his head; heard use.ball.hit.donnie
+
+ ✓ |unit| tests/hands.mouse-throw.test.ts > a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530) > the ball, the pointer on Donnie, the button's up: thrown at him, and the shop hears it 3358ms
+stdout | tests/hands.mouse-throw.test.ts > a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530) > the darts, the pointer on Vince, the button's up: thrown at him, and the shop hears it
+darts at Vince: left the right hand 26 ticks after the up at 2.93 m/s; wrist at most 0.560 m; largest wrist step 50.1 mm; least 0.360 m from his head; heard use.darts.hit.vince
+
+ ✓ |unit| tests/hands.mouse-throw.test.ts > a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530) > the darts, the pointer on Vince, the button's up: thrown at him, and the shop hears it 3099ms
+stdout | tests/hands.mouse-throw.test.ts > a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530) > the darts, the pointer on Sal, the button's up: thrown at him, and the shop hears it
+darts at Sal: left the right hand 24 ticks after the up at 3.14 m/s; wrist at most 0.560 m; largest wrist step 54.2 mm; least 0.229 m from his head; heard use.darts.hit.sal
+
+ ✓ |unit| tests/hands.mouse-throw.test.ts > a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530) > the darts, the pointer on Sal, the button's up: thrown at him, and the shop hears it 3013ms
+stdout | tests/hands.mouse-throw.test.ts > a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530) > a die, the pointer on Sal, the button's up: thrown at him, and the shop hears the throw
+a die at Sal: left the right hand 24 ticks after the up at 3.14 m/s; wrist at most 0.560 m; largest wrist step 54.2 mm; least 0.247 m from his head; heard buy.card, buy.dice, hands.throw.sal
+
+ ✓ |unit| tests/hands.mouse-throw.test.ts > a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530) > a die, the pointer on Sal, the button's up: thrown at him, and the shop hears the throw 2930ms
+stdout | tests/hands.mouse-throw.test.ts > a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530) > a die, the pointer on Vince, the button's up: thrown at him, and the shop hears the throw
+a die at Vince: left the right hand 26 ticks after the up at 2.93 m/s; wrist at most 0.560 m; largest wrist step 50.0 mm; least 0.373 m from his head; heard buy.card, buy.dice, hands.throw.vince
+
+ ✓ |unit| tests/hands.mouse-throw.test.ts > a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530) > a die, the pointer on Vince, the button's up: thrown at him, and the shop hears the throw 2973ms
+stdout | tests/hands.mouse-throw.test.ts > a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530) > a die, the pointer on Donnie, the button's up: thrown at him, and the shop hears the throw
+a die at Donnie: left the right hand 25 ticks after the up at 2.41 m/s; wrist at most 0.560 m; largest wrist step 41.3 mm; least 0.380 m from his head; heard buy.card, buy.dice, hands.throw.donnie
+
+ ✓ |unit| tests/hands.mouse-throw.test.ts > a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530) > a die, the pointer on Donnie, the button's up: thrown at him, and the shop hears the throw 3273ms
+stdout | tests/hands.mouse-throw.test.ts > a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530) > the lighter lit by T, E and the pointer on Vince: the flame is brought to his head inside the arm, and the shop hears it
+the lit lighter at Vince: pointer on him true; 0.965 m from the middle of his head seated, 0.276 m leaned; in the right hand; wrist at most 0.560 m; largest wrist step 36.7 mm; heard use.lighter.flame.vince
+
+ ✓ |unit| tests/hands.mouse-throw.test.ts > a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530) > the lighter lit by T, E and the pointer on Vince: the flame is brought to his head inside the arm, and the shop hears it 3215ms
+stdout | tests/hands.mouse-throw.test.ts > a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530) > the lighter lit by T, E and the pointer on Donnie: the flame is brought to his head inside the arm, and the shop hears it
+the lit lighter at Donnie: pointer on him true; 0.784 m from the middle of his head seated, 0.175 m leaned; in the right hand; wrist at most 0.560 m; largest wrist step 36.7 mm; heard use.lighter.flame.donnie
+
+ ✓ |unit| tests/hands.mouse-throw.test.ts > a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530) > the lighter lit by T, E and the pointer on Donnie: the flame is brought to his head inside the arm, and the shop hears it 3375ms
+stdout | tests/hands.mouse-throw.test.ts > a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530) > the cracker, the pointer on the felt and on no man, the button's up: laid, not thrown, and the shop hears no use of it on a man
+firecrackers over the felt: left the hand 28 ticks after the up at 0.16 m/s; it lies at (0.204, 0.744, 0.407); heard 
+
+ ✓ |unit| tests/hands.mouse-throw.test.ts > a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530) > the cracker, the pointer on the felt and on no man, the button's up: laid, not thrown, and the shop hears no use of it on a man 3834ms
+stdout | tests/hands.mouse-throw.test.ts > a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530) > the ball, the pointer on the felt and on no man, the button's up: laid, not thrown, and the shop hears no use of it on a man
+ball over the felt: left the hand 28 ticks after the up at 0.00 m/s; it lies at (0.136, 0.770, 0.336); heard 
+
+ ✓ |unit| tests/hands.mouse-throw.test.ts > a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530) > the ball, the pointer on the felt and on no man, the button's up: laid, not thrown, and the shop hears no use of it on a man 2799ms
+stdout | tests/hands.mouse-peanut.test.ts > a peanut out of the bowl on the side table, the mouse alone (B8591) > the bowl is out of the seat's picture; a drag on empty space turns the eyes to it, and E and a press in it take one peanut
+the bowl at (0.816, 0.765, 0.896); a peanut in the right hand; head at most 0.175 m from its place (lean 0.45); wrist at most 0.560 m from its leaned shoulder (arm 0.56, and 0.08 of the shoulder); largest wrist step 36.7 mm
+
+ ✓ |unit| tests/hands.mouse-peanut.test.ts > a peanut out of the bowl on the side table, the mouse alone (B8591) > a peanut is one of the things thrown at a man 2ms
+ ✓ |unit| tests/hands.mouse-peanut.test.ts > a peanut out of the bowl on the side table, the mouse alone (B8591) > the bowl is out of the seat's picture; a drag on empty space turns the eyes to it, and E and a press in it take one peanut 1739ms
+stdout | tests/hands.mouse-peanut.test.ts > a peanut out of the bowl on the side table, the mouse alone (B8591) > the peanut carried, the pointer on Sal, the button's up: thrown at him, and the shop hears it
+a peanut at Sal: left the right hand 25 ticks after the up at 3.14 m/s; wrist at most 0.560 m; largest wrist step 54.2 mm; least 0.194 m from the middle of his head; heard hands.peanut.sal
+
+ ✓ |unit| tests/hands.mouse-peanut.test.ts > a peanut out of the bowl on the side table, the mouse alone (B8591) > the peanut carried, the pointer on Sal, the button's up: thrown at him, and the shop hears it 1964ms
+stdout | tests/hands.mouse-peanut.test.ts > a peanut out of the bowl on the side table, the mouse alone (B8591) > the peanut carried, the pointer on Donnie, the button's up: thrown at him, and the shop hears it
+a peanut at Donnie: left the right hand 25 ticks after the up at 2.42 m/s; wrist at most 0.560 m; largest wrist step 41.4 mm; least 0.330 m from the middle of his head; heard hands.peanut.donnie
+
+ ✓ |unit| tests/hands.mouse-peanut.test.ts > a peanut out of the bowl on the side table, the mouse alone (B8591) > the peanut carried, the pointer on Donnie, the button's up: thrown at him, and the shop hears it 2006ms
+stdout | tests/hands.mouse-peanut.test.ts > a peanut out of the bowl on the side table, the mouse alone (B8591) > the peanut laid on the felt, the eyes turned back, taken again, the pointer on Vince, the button's up: thrown at him, and the shop hears it
+a peanut at Vince by the felt: it lay at (0.193, 0.746, 0.400); left the right hand 26 ticks after the up at 2.94 m/s; wrist at most 0.560 m; least 0.377 m from the middle of his head; heard hands.peanut.vince
+
+ ✓ |unit| tests/hands.mouse-peanut.test.ts > a peanut out of the bowl on the side table, the mouse alone (B8591) > the peanut laid on the felt, the eyes turned back, taken again, the pointer on Vince, the button's up: thrown at him, and the shop hears it 2473ms
+stdout | tests/hands.mouse-peanut.test.ts > a peanut out of the bowl on the side table, the mouse alone (B8591) > the peanut turned to him (F) and tipped (T): eaten, and the shop says peanut.eat
+a peanut eaten: it is away; heard peanut.eat; wrist at most 0.560 m; largest wrist step 36.7 mm
+
+ ✓ |unit| tests/hands.mouse-peanut.test.ts > a peanut out of the bowl on the side table, the mouse alone (B8591) > the peanut turned to him (F) and tipped (T): eaten, and the shop says peanut.eat 1413ms
+stdout | tests/table.peanutreplies.test.ts > C6: the men's own peanut, from the player's release to the last contact > Donnie throws the same one back once, with only an actual landing on the near felt
+MEASURED Donnie: hit, poses, in-flight ticks, first landing 318 18 42 {
+  what: 'landed',
+  id: 'peanut.0',
+  at: [ 0.015282877317552946, 0.746, 0.32980520853069784 ],
+  speed: 2.835947727272727,
+  on: 'felt',
+  tick: 417
+}
+
+ ✓ |unit| tests/table.peanutreplies.test.ts > C6: the men's own peanut, from the player's release to the last contact > Donnie throws the same one back once, with only an actual landing on the near felt 1222ms
+stdout | tests/table.peanutreplies.test.ts > C6: the men's own peanut, from the player's release to the last contact > Vince follows the first bouncing peanut, not a closer one, then looks at the thrower before the line
+MEASURED Vince: first impact, different points tracked, turns 316 4 [ 'peanut', 'You' ]
+
+ ✓ |unit| tests/table.peanutreplies.test.ts > C6: the men's own peanut, from the player's release to the last contact > Vince follows the first bouncing peanut, not a closer one, then looks at the thrower before the line 483ms
+stdout | tests/table.peanutreplies.test.ts > C6: the men's own peanut, from the player's release to the last contact > only the third separate hit is caught, carried to Vince's mouth and crunched, never counted for the player
+MEASURED Vince: three hits, carry poses, crunch 316 434 549 17 {
+  what: 'eaten',
+  id: 'peanut.2',
+  at: [ -0.6699168884816249, 1.155525802093986, -0.005048222569471267 ],
+  speed: 0,
+  on: 'Vince',
+  tick: 618
+}
+
+ ✓ |unit| tests/table.peanutreplies.test.ts > C6: the men's own peanut, from the player's release to the last contact > only the third separate hit is caught, carried to Vince's mouth and crunched, never counted for the player 639ms
+ ✓ |unit| tests/table.peanutreplies.test.ts > C6: the men's own peanut, from the player's release to the last contact > an answer to a different provocation borrows a free slot, never a held nut, and cannot fall into a glass mid-carry 1ms
+stdout | tests/loose-cracker/flight.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/loose-cracker/flight.test.ts > answers the same Sal impact even after the throwing hand lets another single go
+{"target":"Sal","made":["made.1","made.2"],"launch":1128,"velocity":[0.22462515624999996,1.8615000000000004,-2.2462515625],"second":null,"hit":{"what":"hit","id":"made.1","at":[0.10954200257692571,0.980636619234432,-0.6907543257692572],"speed":3.467157273339957,"on":"Sal","tick":1156},"gone":["made.1"],"sounds":["Sal"],"events":["buy.card","buy.firecrackers","use.firecrackers.single.sal"]}
+{"target":"Sal","made":["made.1","made.2"],"launch":1128,"velocity":[0.22462515624999996,1.8615000000000004,-2.2462515625],"second":1150,"hit":{"what":"hit","id":"made.1","at":[0.10954200257692571,0.980636619234432,-0.6907543257692572],"speed":3.467157273339957,"on":"Sal","tick":1156},"gone":["made.1"],"sounds":["Sal"],"events":["buy.card","buy.firecrackers","use.firecrackers.single.sal"]}
+
+ ✓ |unit| tests/loose-cracker/flight.test.ts > answers the same Sal impact even after the throwing hand lets another single go 5450ms
+stdout | tests/loose-cracker/flight.test.ts > answers the same floor impact even after the throwing hand lets another single go
+{"target":"floor","made":["made.1","made.2"],"launch":1128,"velocity":[-1.5723760937500002,1.8615000000000004,0.4492503124999999],"second":null,"hit":{"what":"landed","id":"made.1","at":[-1.2656964290016826,0.004,0.9273211368576232],"speed":5.169000000000006,"on":"floor","tick":1171},"gone":["made.1"],"sounds":["firecracker"],"events":["buy.card","buy.firecrackers"]}
+{"target":"floor","made":["made.1","made.2"],"launch":1128,"velocity":[-1.5723760937500002,1.8615000000000004,0.4492503124999999],"second":1150,"hit":{"what":"landed","id":"made.1","at":[-1.2656964290016826,0.004,0.9273211368576232],"speed":5.169000000000006,"on":"floor","tick":1171},"gone":["made.1"],"sounds":["firecracker"],"events":["buy.card","buy.firecrackers"]}
+
+ ✓ |unit| tests/loose-cracker/flight.test.ts > answers the same floor impact even after the throwing hand lets another single go 2994ms
+stdout | tests/loose-cracker/flight.test.ts > a regrip cancels the old flight and tracking loss does not start another
+{"target":"regrip","made":["made.1","made.2"],"launch":1128,"velocity":[0,0.9615,0],"second":null,"hit":{"what":"hit","id":"made.1","at":[-0.1765764,0.7980001,0.2904297],"speed":2.53425,"on":"roll.You.0","tick":1190},"gone":[],"sounds":[],"events":["buy.card","buy.firecrackers"]}
+
+ ✓ |unit| tests/loose-cracker/flight.test.ts > a regrip cancels the old flight and tracking loss does not start another 1575ms
+stdout | tests/men.catches.test.ts > the reply belongs to the thrown object, not a line that may be late > rough: both wrists, hand to prop, recovery, time of speech and out-of-order seek
+MEASURED rough G3.04 {
+  hit: 1123,
+  word: 1226,
+  end: 1420,
+  letGo: 1184,
+  held: 15,
+  full: 10,
+  follow: true,
+  peak: 25.14020081073189,
+  at: 1192,
+  miss: 1.5363515252072092e-7,
+  low: 0.1563142052609784,
+  clearance: 0.0713142052609784
+}
+MEASURED rough G3.05 {
+  hit: 1126,
+  word: 1226,
+  end: 1288,
+  letGo: 1151,
+  held: 6,
+  full: 1,
+  follow: true,
+  peak: 39.299923152419495,
+  at: 1168,
+  miss: 2.773044683892167e-8,
+  low: 0.045721193680793304,
+  clearance: 0.10532306799216848
+}
+MEASURED rough G3.06 {
+  hit: 1100,
+  word: 1226,
+  end: 1466,
+  letGo: -1,
+  held: 0,
+  full: 0,
+  follow: false,
+  peak: 17.492688486530692,
+  at: 1208,
+  miss: 0,
+  low: 0.06041871451309522,
+  clearance: 0.0992687824691939
+}
+MEASURED rough G3.09 {
+  hit: 1142,
+  word: -1,
+  end: -1,
+  letGo: -1,
+  held: 0,
+  full: 0,
+  follow: false,
+  peak: 54.12979136658156,
+  at: 1176,
+  miss: 0,
+  low: 0.14574052235560186,
+  clearance: 0.07062364485307956
+}
+MEASURED rough G3.08 {
+  hit: 1124,
+  word: 1225,
+  end: 1479,
+  letGo: 1480,
+  held: 89,
+  full: 86,
+  follow: true,
+  peak: 36.82066531413191,
+  at: 1156,
+  miss: 0.004000012793825072,
+  low: 0.08842827414298426,
+  clearance: 0.1490572462864809
+}
+MEASURED rough G3.10 {
+  hit: 1145,
+  word: 1225,
+  end: 1315,
+  letGo: 1194,
+  held: 12,
+  full: 9,
+  follow: true,
+  peak: 51.421090088090864,
+  at: 1192,
+  miss: 0.003599315892547375,
+  low: 0.04199997502485897,
+  clearance: 0.10532306799196209
+}
+
+ ✓ |unit| tests/men.catches.test.ts > the reply belongs to the thrown object, not a line that may be late > rough: both wrists, hand to prop, recovery, time of speech and out-of-order seek 11818ms
+stdout | tests/men.catches.test.ts > the reply belongs to the thrown object, not a line that may be late > film: both wrists, hand to prop, recovery, time of speech and out-of-order seek
+MEASURED film G3.04 {
+  hit: 1123,
+  word: 1226,
+  end: 1420,
+  letGo: 1184,
+  held: 15,
+  full: 10,
+  follow: true,
+  peak: 25.14020081073189,
+  at: 1192,
+  miss: 1.5363515252072092e-7,
+  low: 0.1563142052609784,
+  clearance: 0.0713142052609784
+}
+MEASURED film G3.05 {
+  hit: 1126,
+  word: 1226,
+  end: 1288,
+  letGo: 1151,
+  held: 6,
+  full: 1,
+  follow: true,
+  peak: 39.299923152419495,
+  at: 1168,
+  miss: 2.773044683892167e-8,
+  low: 0.045721193680793304,
+  clearance: 0.10532306799216848
+}
+MEASURED film G3.06 {
+  hit: 1100,
+  word: 1226,
+  end: 1466,
+  letGo: -1,
+  held: 0,
+  full: 0,
+  follow: false,
+  peak: 17.49268849783758,
+  at: 1208,
+  miss: 0,
+  low: 0.06041871451309522,
+  clearance: 0.09926878246812401
+}
+MEASURED film G3.09 {
+  hit: 1142,
+  word: -1,
+  end: -1,
+  letGo: -1,
+  held: 0,
+  full: 0,
+  follow: false,
+  peak: 54.12979136658156,
+  at: 1176,
+  miss: 0,
+  low: 0.14574052235560186,
+  clearance: 0.07062364485307956
+}
+MEASURED film G3.08 {
+  hit: 1124,
+  word: 1225,
+  end: 1479,
+  letGo: 1480,
+  held: 89,
+  full: 86,
+  follow: true,
+  peak: 36.82066531413191,
+  at: 1156,
+  miss: 0.004000012793824972,
+  low: 0.08842827414298426,
+  clearance: 0.14905724628581174
+}
+MEASURED film G3.10 {
+  hit: 1145,
+  word: 1225,
+  end: 1315,
+  letGo: 1194,
+  held: 12,
+  full: 9,
+  follow: true,
+  peak: 51.421090088090864,
+  at: 1192,
+  miss: 0.003599315892547375,
+  low: 0.04199997502485897,
+  clearance: 0.10532306799196209
+}
+
+ ✓ |unit| tests/men.catches.test.ts > the reply belongs to the thrown object, not a line that may be late > film: both wrists, hand to prop, recovery, time of speech and out-of-order seek 9768ms
+stdout | tests/shop.ballplayed.test.ts > shop.ballplayed: the bought ball thrown at Donnie by the player's own hand is answered once > a bounce (the throw 1,000 ticks after the ball lies: he is in a sip, no hand of his free): one row of the table's, his startle on that tick, hit.body once and no catch, use.ball.hit.donnie once, no line of his for it, his temper one step; the cards and the money as in the same night with no throw
+MEASURED a bounce (the throw 1,000 ticks after the ball lies: he is in a sip, no hand of his free): hit 1981 ("sip"); startledAt 1981; F1.42 acted 71 ticks from 1981; sounds hit.body@1981; events use.ball.hit.donnie; his lines none; temper 0 to 1 (no throw: 0 to 0); money Donnie 19, You 19, Vince 19, Sal 19, pot 3; 0 happenings of the game's (no throw: 0)
+
+ ✓ |unit| tests/shop.ballplayed.test.ts > shop.ballplayed: the bought ball thrown at Donnie by the player's own hand is answered once > a bounce (the throw 1,000 ticks after the ball lies: he is in a sip, no hand of his free): one row of the table's, his startle on that tick, hit.body once and no catch, use.ball.hit.donnie once, no line of his for it, his temper one step; the cards and the money as in the same night with no throw 5754ms
+stdout | tests/shop.ballplayed.test.ts > shop.ballplayed: the bought ball thrown at Donnie by the player's own hand is answered once > a catch (the throw 120 ticks after the ball lies: he is at rest): one row of the table's, his startle on that tick, catch.palm once and no hit.body, use.ball.catch.donnie once, one line of G3.m07, his temper not moved; the cards and the money as in the same night with no throw
+MEASURED a catch (the throw 120 ticks after the ball lies: he is at rest): hit 1101 ("idle"); startledAt 1101; F1.42 acted 71 ticks from 1101; sounds catch.palm@1102; events use.ball.catch.donnie; his lines G3.m07 G3.08@1130; temper 0 to 0 (no throw: 0 to 0); money Donnie 19, You 19, Vince 19, Sal 19, pot 3; 2 happenings of the game's (no throw: 2)
+
+ ✓ |unit| tests/shop.ballplayed.test.ts > shop.ballplayed: the bought ball thrown at Donnie by the player's own hand is answered once > a catch (the throw 120 ticks after the ball lies: he is at rest): one row of the table's, his startle on that tick, catch.palm once and no hit.body, use.ball.catch.donnie once, one line of G3.m07, his temper not moved; the cards and the money as in the same night with no throw 2928ms
+ ✓ |unit| tests/shop.temper.test.ts > shop.temper — escalating hands-on-men reaction state machine > walks Sal from 0 -> 1 -> 2 -> 3 (fines 1 stack) and cools back down to 0 8ms
+ ✓ |unit| tests/shop.temper.test.ts > shop.temper — escalating hands-on-men reaction state machine > Sal lets fine go on bare felt when player has too little non-pot money (even with pot money) and does not raise temper.sal.3 1ms
+ ✓ |unit| tests/shop.temper.test.ts > shop.temper — escalating hands-on-men reaction state machine > Vince confiscates a held non-alwaysComeBack item at step 3 until hand ends, and dodges/blocks otherwise 4ms
+ ✓ |unit| tests/shop.temper.test.ts > shop.temper — escalating hands-on-men reaction state machine > Donnie answers back lightly at step 3 (returns slap/pat on bare hand or throws peanut otherwise) without moving view or injuring 3ms
+ ✓ |unit| tests/shop.temper.test.ts > shop.temper — escalating hands-on-men reaction state machine > deduplicates identical events within talk.betweenCausesSeconds and ignores temper 0 events for cooling 1ms
+ ✓ |unit| tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > never fines the bare felt or takes the pot 4ms
+ ✓ |unit| tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > waits for the incident's own line and Sal's hands, then sends just one silent look 2ms
+ ✓ |unit| tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > no reply after a refused debit, even with a later receipt 1ms
+ ✓ |unit| tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > no reply after a purchase debit, even with a later receipt 1ms
+ ✓ |unit| tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > no reply after a thrown debit, even with a later receipt 1ms
+ ✓ |unit| tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > no reply after a late debit, even with a later receipt 0ms
+ ✓ |unit| tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > ignores stale, partial, unrelated, empty and duplicate receipts, including another fine 1ms
+ ✓ |unit| tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > Vince: protected 1ms
+ ✓ |unit| tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > Vince: dropped 1ms
+ ✓ |unit| tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > Vince: wrong order 1ms
+ ✓ |unit| tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > Vince: wrong object 0ms
+ ✓ |unit| tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > Vince: not taken 0ms
+ ✓ |unit| tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > Vince: hand ended 0ms
+ ✓ |unit| tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > Vince: caught 1ms
+ ✓ |unit| tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > two pats still come back twice, even when the last words have already been spoken 1ms
+ ✓ |unit| tests/shop.laststep.test.ts > a last step answers its particular incident only when it happened > one named peanut, not two, and no answer before its release 1ms
+ ✓ |unit| tests/shop.peanut-wire.test.ts > the peanut's wire: a peanut in Sal's glass starts the men's lines about it > the talk's row C6.m05 waits for peanut.in_glass and for nothing else 2ms
+ ✓ |unit| tests/shop.peanut-wire.test.ts > the peanut's wire: a peanut in Sal's glass starts the men's lines about it > the peanuts used on Sal's glass: peanut.in_glass is sent once, the talk is told it once, and C6.19 starts 1947ms
+ ✓ |unit| tests/shop.peanut-wire.test.ts > the peanut's wire: a peanut in Sal's glass starts the men's lines about it > a second peanut in Sal's glass, after the six lines: it is sent again, the talk is told again, and no line of the row is said twice 1976ms
+ ✓ |unit| tests/shop.peanut-wire.test.ts > the peanut's wire: a peanut in Sal's glass starts the men's lines about it > the peanuts used on Vince's glass: the press is taken, and nothing is sent (the script has lines for Sal's glass alone) 351ms
+ ✓ |unit| tests/shop.peanut-wire.test.ts > the peanut's wire: a peanut in Sal's glass starts the men's lines about it > the peanuts used on Donnie's glass: the press is taken, and nothing is sent (the script has lines for Sal's glass alone) 321ms
+ ✓ |unit| tests/shop.peanut-wire.test.ts > the peanut's wire: a peanut in Sal's glass starts the men's lines about it > a press that names no man, or a man who is none of the three, is refused as no use 116ms
+ ✓ |unit| tests/flight-tracking/looseball.test.ts > Vince: one lost sample after release preserves the knock and return 7785ms
+ ✓ |unit| tests/flight-tracking/looseball.test.ts > Sal: one lost sample after release preserves the knock and return 4968ms
+ ✓ |unit| tests/flight-tracking/looseball.test.ts > tracking lost at release cannot seed a throw, even if tracking returns before the crossing 1ms
+ ✓ |unit| tests/flight-tracking/looseball.test.ts > the throwing hand can be lost on impact; Vince's own catch still wins 0ms
+ ✓ |unit| tests/flight-tracking/looseball.test.ts > a landing or other first impact ends the flight, including on a lost sample 1ms
+ ✓ |unit| tests/flight-tracking/looseball.test.ts > an impact on a different ball or a different release cannot complete this crossing 0ms
+ × |unit| tests/floor-cash-visible/visible.test.ts > rough: the same ten is drawn once at every physical pose from floor through launch and rest 3636ms
+   → Expected values to be strictly equal:
+
+'floor' !== 'man'
+
+ ✓ |unit| tests/floor-cash-visible/visible.test.ts > rough: a seek to release needs no prior draw; unstamped top-ups stay hidden 571ms
+ × |unit| tests/floor-cash-visible/visible.test.ts > film: the same ten is drawn once at every physical pose from floor through launch and rest 4324ms
+   → Expected values to be strictly equal:
+
+'floor' !== 'man'
+
+ ✓ |unit| tests/floor-cash-visible/visible.test.ts > film: a seek to release needs no prior draw; unstamped top-ups stay hidden 2458ms
+ ✓ |unit| tests/floor-cash-visible/visible.test.ts > no release marker survives payment, direct placement or a skipped launch step 1ms
+ ✓ |unit| tests/paid-ready/resident.test.ts > paid ball gets only its resident buy and catches while four effects wait (second=false) 132ms
+stderr | tests/paid-ready/resident.test.ts > a rejected decode neither latches the reader nor gets retried by later draws
+VR Poker sound: audio/opus/voice/G3.07.ogg does not decode: the game goes on without G3.07
+
+ ✓ |unit| tests/paid-ready/resident.test.ts > paid ball gets only its resident buy and catches while four effects wait (second=true) 6ms
+ ✓ |unit| tests/paid-ready/resident.test.ts > no next paid read on leave with a slice in flight 4ms
+ ✓ |unit| tests/paid-ready/resident.test.ts > no next paid read on shutdown with a slice in flight 3ms
+ ✓ |unit| tests/paid-ready/resident.test.ts > expires a missed opportunity until the next visit, not the next order 4ms
+ ✓ |unit| tests/paid-ready/resident.test.ts > a rejected decode neither latches the reader nor gets retried by later draws 6ms
+ ✓ |unit| tests/table.ballback.test.ts > a bought thing the shop gives back (world.shop.back) > a ball that is away, named with a place and a speed, is in the air there on that step, going that way, with no spin, awake, in no hand, the player's; it flies on and comes to lie on the table 357ms
+ ✓ |unit| tests/table.ballback.test.ts > a bought thing the shop gives back (world.shop.back) > a row is not read when its thing is not away, is not bought, is unknown, or its place or speed is no three finite numbers; a word that is no list changes nothing 33ms
+stdout | tests/shop.bounces.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > the ball let fall on the felt from a hand's height: the table says it landed and ball.table is asked for, once for each bounce the table says
+MEASURED the ball let fall 0.3 m on the felt: the table's rows: hit on dice.0 at 2.37, landed on felt at 0.57, landed on felt at 0.39; sounds: G3.07@838, ball.table@850, ball.table@855, fan.tick@879, hit.body@917, fan.tick@959, A1.10@998
+
+ ✓ |unit| tests/shop.bounces.test.ts > what the table says happened to the ball and to a dart > the ball on the floor, on the felt or the rail, off the wall: its three sounds; slower than ballSpeedMps, on a man or on anything else: none 4ms
+ ✓ |unit| tests/shop.bounces.test.ts > what the table says happened to the ball and to a dart > each of the four is a sound the sound's own list holds 0ms
+ ✓ |unit| tests/shop.bounces.test.ts > a thrown thing that hits a man, by its kind > one loose quarter is the quarters' own use; the paper roll thrown whole is any other thing 0ms
+ ✓ |unit| tests/shop.bounces.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > the ball let fall on the felt from a hand's height: the table says it landed and ball.table is asked for, once for each bounce the table says 1397ms
+stdout | tests/shop.bounces.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > the ball let fall beside the table: ball.floor is asked for
+MEASURED the ball let fall beside the table: the table's rows: landed on floor at 4.33, landed on floor at 3.21, landed on floor at 2.42, landed on floor at 1.78, landed on floor at 1.28, landed on floor at 0.92, left_table on floor at 0.69, landed on floor at 0.62, landed on floor at 0.44; sounds: G3.07@838, ball.floor@854, fan.tick@879, ball.floor@893, hit.body@917, ball.floor@923, ball.floor@945, fan.tick@959, ball.floor@961, ball.floor@972, ball.floor@980, ball.floor@986, A1.10@998, fan.tick@1039
+
+ ✓ |unit| tests/shop.bounces.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > the ball let fall beside the table: ball.floor is asked for 889ms
+stdout | tests/shop.bounces.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > a dart let fall beside the table: darts.bounce is asked for
+MEASURED a dart let fall beside the table: the table's rows: landed on floor at 4.41, left_table on floor at 0.22; sounds: G3.01@838, darts.bounce@854, fan.tick@879, cloth.satin@906, chair.creak@912, darts.bounce@917, fan.tick@959, fan.tick@1039, A1.10@1042
+
+ ✓ |unit| tests/shop.bounces.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > a dart let fall beside the table: darts.bounce is asked for 591ms
+ ✓ |unit| tests/shop.ballhead.test.ts > the ball off Sal's head > (1) the ball's radius here is the table's kind's; Sal's head is written as drawn on tick 30 551ms
+stdout | tests/shop.ballhead.test.ts > the ball off Sal's head > (2) a place on the head's top, and one a ball's radius and 20 mm over it, are on his head; 40 mm further out, and his chest, are not; a world with no drawn head has none
+MEASURED Sal's head as drawn, tick 30: middle -0.004 1.218 -0.707, half sizes 164 243 182 mm; on the head out to 303 mm over its middle
+
+ ✓ |unit| tests/shop.ballhead.test.ts > the ball off Sal's head > (2) a place on the head's top, and one a ball's radius and 20 mm over it, are on his head; 40 mm further out, and his chest, are not; a world with no drawn head has none 50ms
+ ✓ |unit| tests/shop.ballhead.test.ts > the ball off Sal's head > (3) the hands' throw: the ball that hit Sal on his head is heard with hitHead, on his chest without; on Vince's head without (the rule's row is Sal's) 38ms
+ ✓ |unit| tests/shop.ballhead.test.ts > the ball off Sal's head > (4) the rule: with hitHead the event is use.ball.head.sal, without it use.ball.hit.sal 2ms
+stdout | tests/shop.ballback.listread.test.ts > the ball at Donnie in the page's night (the list read) > he has it in his hand until he has said his line of the catch, which waits for Sal's lines; then he throws it
+MEASURED (the list read) caught 1125, given back 1480; the lines begun: Sal A1.10 1085 to 1225; Donnie G3.08 1225 to 1479
+MEASURED he has it 355 ticks (5.92 s); G3.08 began 100 ticks after the catch
+
+ ✓ |unit| tests/shop.ballback.listread.test.ts > the ball at Donnie in the page's night (the list read) > he has it in his hand until he has said his line of the catch, which waits for Sal's lines; then he throws it 2628ms
+ ✓ |unit| tests/table.peanut-stock.test.ts > one physical bowl, one debit per extraction, no more after the last even with two hands 569ms
+ ✓ |unit| tests/table.peanut-stock.test.ts > the E4.08 offer has its own full stock; a closed hand or a refused withdrawal costs nothing 84ms
+ ✓ |unit| tests/paid-ready/packed.test.ts > uses the real packed reader, then releases the last slice without another network ask 169ms
+ ✓ |unit| tests/shop.peanutsound.test.ts > a peanut on a man sounds once > (1) the peanut that flew and hit him: the act carries atHit 2ms
+ ✓ |unit| tests/shop.peanutsound.test.ts > a peanut on a man sounds once > (2) Sal, atHit: the event is raised and the shop asks for no sound 2ms
+ ✓ |unit| tests/shop.peanutsound.test.ts > a peanut on a man sounds once > (2) Vince, atHit: the event is raised and the shop asks for no sound 0ms
+ ✓ |unit| tests/shop.peanutsound.test.ts > a peanut on a man sounds once > (2) Donnie, atHit: the event is raised and the shop asks for no sound 1ms
+ ✓ |unit| tests/shop.peanutsound.test.ts > a peanut on a man sounds once > (3) Sal, no atHit (a gag's press): the event and peanut.land at the man, once 0ms
+ ✓ |unit| tests/shop.peanutsound.test.ts > a peanut on a man sounds once > (3) Vince, no atHit (a gag's press): the event and peanut.land at the man, once 0ms
+ ✓ |unit| tests/shop.peanutsound.test.ts > a peanut on a man sounds once > (3) Donnie, no atHit (a gag's press): the event and peanut.land at the man, once 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/floor-cash-visible/visible.test.ts > rough: the same ten is drawn once at every physical pose from floor through launch and rest
+ FAIL  |unit| tests/floor-cash-visible/visible.test.ts > film: the same ten is drawn once at every physical pose from floor through launch and rest
+AssertionError: Expected values to be strictly equal:
+
+'floor' !== 'man'
+
+
+Expected: "man"
+Received: "floor"
+
+ ❯ tests/floor-cash-visible/visible.test.ts:87:16
+     85|       if (w.tick === 1509) assert.equal(t.where, "floor");
+     86|       if (w.tick >= 1510 && w.tick <= 1557) {
+     87|         assert.equal(t.where, "man");
+       |                ^
+     88|         assert.equal(t.data.pathT0, 1556);
+     89|         assert.equal(w.men.Donnie.handback?.id, t.id);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed | 25 passed (26)
+      Tests  2 failed | 182 passed (184)
+   Start at  16:35:18
+   Duration  485.03s (transform 4.29s, setup 0ms, import 20.43s, tests 460.37s, environment 2ms)
+
+exit=1 elapsed=487s
+2026-12-20T16:43:23-07:00
+CLEAN after
