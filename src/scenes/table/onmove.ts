@@ -541,6 +541,21 @@ const notAtHold = (move: Readonly<HandMove>, steps: HandSteps): boolean => {
   const h = steps.holdAt(steps.touch);
   return hyp3(h[0] - move.from[0], h[1] - move.from[1], h[2] - move.from[2]) > STEPS.touchMostM;
 };
+// A flat ride allows 25 mm up to the next obstacle; a turning corner can
+// add another 14 mm in that tick. Reserve 40 mm up and the remaining 30
+// across on the 50 mm go. Clip distance along the same line, not time:
+// the slowing path meets this line with a smaller stride and lands as before.
+const GATHER_UP = STEPS.gatherFirstStepM;
+const GATHER_ACROSS = Math.sqrt(STEPS.goFirstStepM ** 2 - GATHER_UP ** 2);
+const gatherAcross = (p: Vec3, start: Vec3, n: number): void => {
+  const dx = p[0] - start[0], dz = p[2] - start[2];
+  const far = hyp2(dx, dz);
+  const limit = GATHER_ACROSS * n;
+  if (far > limit) {
+    p[0] = start[0] + dx * limit / far;
+    p[2] = start[2] + dz * limit / far;
+  }
+};
 /** The height such a card is drawn at on `tick` of its ride (`lands`: the tick it lands on). */
 const carriedOver = (list: readonly Thing[], t: Thing, move: Readonly<HandMove>, steps: HandSteps, tick: number, lands: number, tickHz: number, released?: Vec3): number => {
   const half = halfOf(t);
@@ -549,7 +564,14 @@ const carriedOver = (list: readonly Thing[], t: Thing, move: Readonly<HandMove>,
   const turn = turnOnWay(fin(t.data.toYaw, 0) + fin(t.data.turns, 0) * Math.PI * 2 - fromYaw, fin(t.data.turns, 0));
   const leaves = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : steps.letGo;
   const own = reachOf(t);
-  const here = placeOnMove(move, steps, tick, tickHz).p;
+  const startQ = move.kind === "gather" ? gatherTurn(t, 0) : null;
+  const start = startQ ? released ?? placeOnMove(move, steps, leaves, tickHz).p : null;
+  const point = (k: number): Vec3 => {
+    const p = placeOnMove(move, steps, k, tickHz).p;
+    if (start && k > leaves) gatherAcross(p, start, k - leaves);
+    return p;
+  };
+  const here = point(tick);
   const base = Math.max(here[1], groundAt(here[0], here[2]).y + half);
   // Only the ticks from which the highest thing can still be come down from, or up to, matter. The ticks
   // after the hold lets it go are read too, to the one before it lands: what stands at the start of its way
@@ -557,14 +579,13 @@ const carriedOver = (list: readonly Thing[], t: Thing, move: Readonly<HandMove>,
   // get over what stands a step away).
   // On release the card starts turning. Clear its low edge, not just its centre. Keep the
   // rise and fall within the remaining step budget and meet both ends of the same way.
-  const up = released ? Math.sqrt(STEPS.stepMostM ** 2 - STEPS.gatherFirstStepM ** 2) : RIDE_UP.mPerTick;
+  const up = released ? GATHER_UP : RIDE_UP.mPerTick;
   const span = Math.ceil(0.4 / up);
   const a = Math.max(released ? leaves + 1 : steps.touch, tick - span);
   const b = Math.min(lands - 1, tick + span);
-  const startQ = move.kind === "gather" ? gatherTurn(t, 0) : null;
   let need = base;
   for (let k = a; k <= b; k++) {
-    const p = k === tick ? here : placeOnMove(move, steps, k, tickHz).p;
+    const p = k === tick ? here : point(k);
     // A card that is still where it lay is lifted for nothing: it rises for a thing as it comes to it.
     if (hyp2(p[0] - move.from[0], p[2] - move.from[2]) <= RIDE_UP.stillM) continue;
     const u = Math.min(1, Math.max(0, (k - leaves) / Math.max(1, lands - leaves)));
@@ -1217,6 +1238,7 @@ const onMoveOwn = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<st
   let yawOnWay = fromYaw;
   const hadIt = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : steps.letGo;
   const turning = move.kind === "gather" ? gatherTurn(t, tick - hadIt, lands - hadIt) : null;
+  if (turning && at.part === "goes") gatherAcross(at.p, placeOnMove(move, steps, hadIt, tickHz).p, tick - hadIt);
   if (turning) q = turning;
   else if (at.part === "stands" || at.part === "rides") q = qLying(fromYaw, isCard ? t.data.mvFace === true : true);
   else if (at.part === "landed") q = qLying(toYaw, isCard ? t.data.toFaceUp === true : true);
