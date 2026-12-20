@@ -1738,3 +1738,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 8:21 PM MT B13718 saved lean, RAM-only private copy of 9d5976795, / stayed 612 MiB (MEASURED): new private test red on 9d597 (expected false to be true, BODY.withHead after load),
   1 passed with 2 private lines in load(); hands.xr-handover 12 passed with them (MEASURED). Patch mailed to the lead, nothing committed to a shared tree.
   STATED: lead's seed 13 37.27 mm step is the tick after recovery ends (system.ts 1091), not the head obstruction. A real headset is UNKNOWN.
+
+- 8:38 PM B13718 private RAM only. MEASURED overlay try 1 (system.ts) wider run: 12 files, 11 passed, 149 tests passed; engine.deck-hands 6 failed = ENOENT sal-body.rough.glb in the sparse RAM tree (setup, NOT RUN as a test).
+- 8:38 PM MEASURED my first release experiment never held the glass (lag 100.9 mm at return) and printed the same 16 rows on both system.ts; it says nothing about the extra ticks. Redoing. Tries used 1 of 3. A real headset is UNKNOWN.
