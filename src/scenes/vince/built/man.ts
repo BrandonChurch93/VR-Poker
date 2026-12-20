@@ -6,6 +6,7 @@ import { makeBowlHand, type BowlHanded } from "../bowlhand";
 import { makeHandAnswer, type HandAnswered } from "../../men/handanswer";
 import { markPainter } from "../../men/marks";
 import { makeLinePlay } from "../../men/lineplay";
+import { makePickPlay } from "../../men/pickplay";
 import { makeLeftCashHold } from "../../men/cashhold";
 import { makeCounter } from "../../men/counterdraw";
 import { lookTickBefore, makeReach, type Reach, type Reached } from "../../men/reach";
@@ -278,6 +279,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
 
   const marks = markPainter(root, "Vince");
   const linePlay = makeLinePlay(root, "Vince", k);
+  const pickPlay = makePickPlay(root, head, k);
   const cashHold = makeLeftCashHold(root, "Vince", k);
   const counter = makeCounter(root, k);
   // His right hand's own answer to a thing done to him (src/scenes/men/handanswer.ts; the lead's B8089).
@@ -673,6 +675,8 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
       // The breath act's dip of the head, on top of the face's own pitch (not on a face a bench or test gave); the neck takes its share in `applyBody`.
       if (breathAct > 0 && !o.face) face = { ...face, head: { ...face.head, pitch: face.head.pitch + BREATH_ACT_DIP_RAD * breathAct } };
       order.push("faceAt");
+      // Restore the mouth frame before the lip ride, even on a seek or cut.
+      if (head.own) head.own.node.position.fromArray(head.own.rest);
       applyFace(head, face);
       order.push("applyFace");
       applyHair(head, shopHairOf(world)); // the shop's clippers and tonic (src/faces/hair.ts); writes only when a flag of his changed
@@ -735,7 +739,9 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     // At the first ante a stack thrown at him is still at his hold point.
     // The right arm keeps its reach. Never take his fan to make the catch.
     const cashHeld = !bowl && !o.play && !off && !sips.has(drawn.name) && cashHold(world, tick);
-    if (cashHeld) order.push("cash");
+    const replacing = pickPlay(s, tick, !cashHeld && !bowl && !answered && !o.play && !reached && !off && !sips.has(drawn.name));
+    if (replacing) order.push("pick");
+    else if (cashHeld) order.push("cash");
     else if (!bowl && !o.play && !reached && !off) {
       // Blend the catch from the gesture he is actually finishing. Dropping
       // the pose at the last syllable snapped his wrist back to the rail.

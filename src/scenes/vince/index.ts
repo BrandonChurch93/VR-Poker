@@ -12,6 +12,7 @@ import { clipSteps, longestSteps, ownDrawnAt } from "./built/played";
 import { ownGiver, type OwnTable } from "../men/own";
 import { standsStill } from "../sal/puppet/respond";
 import { forgetStill, noteStill, vinceHeldStill } from "./still";
+import { pickHit, resetPick, stepPick } from "../men/toothpick";
 
 // What is drawn decides the length (the lead's ruling B520 (2)): each action lasts as long as the performance
 // of the body's file that is drawn for it, and a business he picks himself begins only if it can end before
@@ -34,10 +35,13 @@ const stillPuppet: typeof puppet = {
   init(world, ctx) {
     forgetStill(world);
     puppet.init(world, ctx);
+    resetPick(world);
   },
   step(world, inputs, tick, ctx) {
     noteStill(world, tick, (event, man) => standsStill("Vince", event, man));
+    const impact = pickHit(world, tick);
     puppet.step(world, inputs, tick, ctx);
+    stepPick(world, tick, ctx.clock.tickHz / ctx.clock.puppetStepHz, ctx.clock.tickHz, impact);
   },
 };
 export const system = withHeadDrawn(
@@ -47,4 +51,3 @@ export const system = withHeadDrawn(
   (world, tick, ctx) => headDrawnNextAt(world, tick, ctx.config),
   HEAD_DRAWN_SIZE,
 );
-

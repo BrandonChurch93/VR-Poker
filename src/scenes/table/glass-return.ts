@@ -1,0 +1,143 @@
+// Shop §§6–7. One playable glass throughout. The reach borrows idle time;
+// it never orders a move, delays a turn or writes to the man's state.
+import { config } from "../../core/config";
+import { staringBack } from "../../core/stare";
+import type { ClockNumbers } from "../../core/tick";
+import type { Thing, ThingsSlice, Vec3, World } from "../../core/world";
+import type { ManName } from "../../game/events";
+import { cashPoseAt } from "../men/cashplay";
+import { gestureFree } from "../men/gesture";
+import { knownNextTick } from "../men/known";
+import { hasPhysical } from "../men/physicals";
+import { carriedGlassOf, glassManOf } from "./glasshold";
+import { hyp2 } from "./hyp";
+import { kindOf, qUnit } from "./kinds";
+import { footprintOf, gapBetween, LANDING, shapeAt } from "./landing";
+import { placeOf, SEATS, TABLE } from "./layout";
+import { layAt, thingById } from "./things";
+
+// Ticks of approach, carrying and withdrawal, at the table clock.
+// Fit the set-down before even the next man's ante (30 ticks).
+const REACH = 10, CARRY = 19, RELEASE = 12;
+const ease = (v: number) => v <= 0 ? 0 : v >= 1 ? 1 : v * v * (3 - 2 * v);
+const upright = kindOf("glass");
+const side = (man: ManName): Vec3 => {
+  const [x, z] = SEATS[man].facing;
+  const [gx, gz] = placeOf("glass." + man).at;
+  return [x ? -x * (TABLE.radius + 0.06) : gx, TABLE.feltY - 0.06, z ? -z * (TABLE.radius + 0.06) : gz];
+};
+
+// A bowl can stop on the glass's old spot. Search only the immediate
+// neighbourhood, never another seat or the rail. Do not push a blocker.
+function restNear(things: ThingsSlice, glass: Thing, x: number, z: number) {
+  const blockers = things.list.filter(t => t !== glass && t.where === "table" &&
+    hyp2(t.p[0] - x, t.p[2] - z) < 0.4).map(footprintOf);
+  const delta = LANDING.clearLeastM;
+  for (let ring = 0; ring <= 6; ring++) {
+    for (let i = 0; i < (ring ? 16 : 1); i++) {
+      const a = i * Math.PI / 8;
+      const px = x + ring * 0.02 * Math.cos(a), pz = z + ring * 0.02 * Math.sin(a);
+      if (hyp2(px, pz) + upright.size[0] / 2 + delta > TABLE.feltRadius) continue;
+      const shape = shapeAt(upright, px, pz, 0);
+      if (blockers.every(b => gapBetween(shape, b) >= delta)) return { x: px, z: pz };
+    }
+  }
+  return null;
+}
+
+function ready(world: World, man: ManName, tick: number, clock: ClockNumbers, need: number) {
+  const s = world.men[man];
+  if (!s || world.game.over || s.action !== "idle" || !gestureFree(s, tick) || hasPhysical(s) ||
+      s.replacingPick?.since != null || s.replacingCigar?.since != null ||
+      s.handback || s.catchMotion || s.dip || s.counter || s.homing || s.showdownLoss ||
+      (s.gesture && !s.gesture.done) || s.inbox.some(r => r.action) || s.lineId ||
+      (s.faceLineUntil && s.faceLineUntil > tick) || staringBack(man, s, tick, config) ||
+      (man === config.game.dealer && world.game.view?.stage === "deal") ||
+      cashPoseAt(world, man, tick, clock.tickHz / clock.puppetStepHz)) return false;
+  if (world.talk.speaking.some(l => l.speaker === man && l.startTick <= tick && l.endTick > tick &&
+      (l.cutTick == null || l.cutTick > tick))) return false;
+  const until = tick + need;
+  if (s.from.length && s.nextBusinessAt <= until) return false;
+  return knownNextTick(world, man, s, tick, clock.tickHz, true, true) > until;
+}
+
+// Inert fragments have no Thing, grip, refill or second glass. Multiple
+// breaks can be visible before the player looks away between hands.
+interface Debris { p: Vec3; data: Thing["data"] }
+export function glassDebris(t: Thing): Debris[] {
+  if (typeof t.data.glassDebris !== "string") return [];
+  try {
+    const rows = JSON.parse(t.data.glassDebris);
+    return Array.isArray(rows) ? rows.filter(d => d?.data?.broken === true &&
+      Array.isArray(d.p) && d.p.length === 3 && d.p.every(Number.isFinite)) : [];
+  } catch { return []; }
+}
+
+function replace(t: Thing, man: ManName) {
+  const { tip, brokeTick, brokeFill, brokeOn } = t.data;
+  t.data.glassDebris = JSON.stringify([...glassDebris(t), { p: t.p, data: { broken: true, tip, brokeTick, brokeFill, brokeOn } }]);
+  delete t.data.broken;
+  delete t.data.brokeTick;
+  delete t.data.brokeOn;
+  delete t.data.brokeFill;
+  t.data.fill = 0;
+  t.data.tip = false;
+  t.p = side(man);
+  t.q = [0, 0, 0, 1];
+}
+
+export function glassReturnAt(things: ThingsSlice, man: ManName, tick: number) {
+  const g = thingById(things, "glass." + man);
+  const since = g?.data.glassSince;
+  if (!g || typeof since !== "number" || g.heldBy || g.owner !== man || g.data.path) return null;
+  const age = tick - since;
+  const share = ease(Math.min(age / REACH, (REACH + CARRY + RELEASE - age) / RELEASE));
+  return share > 0 ? { at: g.data.broken ? side(man) : g.p, share, since } : null;
+}
+
+export function stepGlassReturn(world: World, g: Thing, tick: number, clock: ClockNumbers) {
+  const man = glassManOf(g);
+  if (!man || g.owner !== man || g.data.bought) return;
+  const d = g.data;
+  const [homeX, homeZ] = placeOf(g.id).at;
+  const age = typeof d.glassSince === "number" ? tick - d.glassSince : 0;
+  if (age > REACH + CARRY) {
+    if (age >= REACH + CARRY + RELEASE || g.heldBy || !g.asleep || d.broken) delete d.glassSince;
+    return;
+  }
+  if (age <= REACH) {
+    if (!g.asleep || g.heldBy || d.path || (d.broken ? g.where !== "shards" :
+        g.where !== "floor" && (g.where !== "table" || (!d.tip &&
+          (hyp2(g.p[0] - homeX, g.p[2] - homeZ) < upright.size[0] / 2 ||
+           (g.p[0] === d.glassRestX && g.p[2] === d.glassRestZ))))) ||
+        !ready(world, man, tick, clock, REACH + CARRY - age) || carriedGlassOf(world, g, tick)) {
+      delete d.glassSince;
+      return;
+    }
+    if (!age) d.glassSince = tick;
+    if (age < REACH) return;
+    const down = restNear(world.things, g, homeX, homeZ);
+    if (!down) { delete d.glassSince; return; }
+    d.glassRestX = down.x; d.glassRestZ = down.z;
+    if (d.broken) replace(g, man);
+    g.where = "man";
+    d.glassX = g.p[0]; d.glassY = g.p[1]; d.glassZ = g.p[2];
+  }
+  // Once picked up, finish setting it down even if a new order takes
+  // priority over the overlay. No order can strand it in a man's hand.
+  const u = (age - REACH) / CARRY;
+  const x = Number(d.glassRestX), z = Number(d.glassRestZ);
+  const across = ease((u - 0.22) / 0.64);
+  const up = TABLE.feltY + 0.15;
+  const y = up - (up - Number(d.glassY)) * (1 - ease(u / 0.45)) -
+    (up - TABLE.feltY - upright.size[1] / 2) * ease((u - 0.65) / 0.35);
+  g.p = [Number(d.glassX) * (1 - across) + x * across, y, Number(d.glassZ) * (1 - across) + z * across];
+  const q = g.q, straighten = ease(u / 0.42);
+  g.q = qUnit([q[0] * (1 - straighten), q[1] * (1 - straighten), q[2] * (1 - straighten),
+    q[3] * (1 - straighten) + (q[3] < 0 ? -straighten : straighten)]);
+  if (u < 1) return;
+  delete d.glassX; delete d.glassY; delete d.glassZ;
+  d.tip = false;
+  layAt(world.things, g, x, z, [0, 0, 0, 1]);
+  world.things.happened.push({ what: "came_back", id: g.id, on: man, at: [...g.p], speed: 0 });
+}

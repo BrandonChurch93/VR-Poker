@@ -10,6 +10,7 @@ import { knownNextTick } from "../../men/known";
 import type { LinePose } from "../../men/lineplay";
 import { hasPhysical } from "../../men/physicals";
 import { holdPointOf } from "../../table/cards";
+import { glassReturnAt } from "../../table/glass-return";
 import { SEATS } from "../../table/layout";
 import { alwaysComesBack } from "../../table/queries";
 import { halfOf, thingById } from "../../table/things";
@@ -100,6 +101,14 @@ export function stepHandback(w: World, man: ManName, t: number, ctx: Ctx, player
 
 export function handbackPoseAt(w: Body, man: ManName, t: number, k: number): LinePose | null {
   const h = w.men[man].handback;
+  if (!h && w.things && free(w, man, t)) {
+    const glass = glassReturnAt(w.things, man, t);
+    if (glass) {
+      const [x, z] = SEATS[man].facing;
+      return { id: "handback", step: Math.floor((t - glass.since) / k),
+        R: { at: glass.at, along: norm([x + 0.4 * z, -0.25, z - 0.4 * x]), share: glass.share, lift: 0.045 } };
+    }
+  }
   if (!h?.rest || !w.things || !free(w, man, t) || !matches(thingById(w.things, h.id), man, h.leaves, t)) return null;
   const [x, z] = SEATS[man].facing;
   // Reach inward from his right. For a brief lift the palm turns up

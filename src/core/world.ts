@@ -414,6 +414,8 @@ export interface DrawnTrunk {
 export interface ManState {
   /** This step's drawn contact points in room metres. No point for an absent prop. */
   own?: { toothpick?: Vec3; chain?: Vec3; jacket?: Vec3 };
+  /** Vince: knocked free, first free step to replace it, then in his mouth through the hand's recovery. */
+  replacingPick?: { lost: number; since?: number; seated?: true };
   /** A direction can wait behind a deal, wager or guard. Only the system starts its body clock.
    * cue identifies the performance, since its first free step. A finished row cannot start twice. */
   gesture?: { id: string; cue: number; until: number; since?: number; done?: boolean; event?: string; thing?: string };
@@ -441,6 +443,8 @@ export interface ManState {
     id: string; since: number; leaves: number; at: Vec3; share: number; player?: Vec3;
     rest?: { lookAt: string | null; lookPoint: Vec3; handR?: Vec3 };
   };
+  /** Sal's own cigar, from the knock until his hand settles after replacing it. */
+  replacingCigar?: { lost: number; from: Vec3; since?: number; seated?: true };
   /** Donnie's last drawn reach when a poker move took his hand away
    * from the loose quarters. This is a pose, not a receipt. */
   coinFrom?: { at: Vec3; share: number };

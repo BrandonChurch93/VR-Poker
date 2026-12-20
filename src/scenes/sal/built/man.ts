@@ -9,6 +9,8 @@
 // The pose is a function of world.men.Sal, the seed and the tick alone: it changes only on a puppet step
 // (the face on its own step), so frames may be drawn in any order and twice.
 import { markPainter } from "../../men/marks";
+import { cigarRootOf, cigarTipOf } from "./measure";
+import { carryCigar } from "./cigarcarry";
 import { deckCut } from "../../table/packet";
 import dealRecord from "./record.seated.film.json";
 import { makeLinePlay } from "../../men/lineplay";
@@ -507,6 +509,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const head = options.head;
   const cigar = options.cigar ?? CIGAR;
   mountHead(body, head);
+  const cigarRoot = cigarRootOf(head), cigarTip = cigarTipOf(head);
   // VR frustum-culling safety: skinned meshes deform far outside bind-pose bounds (e.g. sal_ring, hands, jacket)
   // and morph-target head meshes deform beyond rest vertices; rigid meshes (eyes, cigar) keep valid finite bounds.
   // B1815 (2): collect body meshes carrying the `collarYield` morph target so Sal's collar wings and tie top
@@ -3624,6 +3627,11 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           reachWrist(arm, arm.at);
         }
       }
+    }
+    const right = reachArms[1]!;
+    if (s.replacingCigar && own && cigarRoot && cigarTip && right.hand) {
+      carryCigar(s.replacingCigar, safeTick, k, own.node, cigarRoot, cigarTip,
+        body.holds.R, right.hand, at => reachWrist(right, at));
     }
     // B1000 (2): while the cigar is still gliding from a hand toward the lips, it is NOT back in his mouth yet.
     return { now, face, cigar: cigarGlide ? cigarGlide.hand : want, look, order, mix: blendBase && blendChain.length > 0 ? { base: blendBase, chain: blendChain.map((c) => ({ pose: c.pose, weight: c.weight })) } : null };

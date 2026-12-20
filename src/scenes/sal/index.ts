@@ -1,6 +1,7 @@
 // The system of Sal: slot "men" (src/core/CONTRACT.md, G). The puppet all three men share is in src/scenes/sal/puppet.
 import { SAL } from "./character";
 import { builtSal } from "./built";
+import { salCigar } from "./built/knock";
 import { wholeSteps } from "./built/played";
 import type { System } from "../../core/world";
 import { HEAD_DRAWN_SIZE, headDrawnAt, headDrawnNextAt, type TakeOffSeen } from "./built/headdrawn";
@@ -27,9 +28,13 @@ const seeing: System = {
   init(world, ctx) {
     takeOffSeenOf.delete(world);
     sal.init(world, ctx);
+    delete world.men.Sal.replacingCigar;
+    salCigar.reset(world);
   },
   step(world, inputs, tick, ctx) {
+    const hit = salCigar.before(world, tick);
     sal.step(world, inputs, tick, ctx);
+    salCigar.after(world, tick, ctx, hit);
     const named = world.shop?.takeOff;
     if (!named) return;
     const seen = takeOffSeenOf.get(world);

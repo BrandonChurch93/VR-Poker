@@ -1408,11 +1408,12 @@ export const ownPlacesOf = (world: Readonly<World>): OwnPlace[] => {
     const r = turnedBy(h.q, v(h.halfM));
     return [h.p[0] + r[0], h.p[1] + r[1], h.p[2] + r[2]];
   };
-  const cigar = drawn("Sal")?.cigar?.p;
-  if (isPlace(cigar)) out.push({ man: "Sal", thing: "cigar", p: cigar, byBone: true });
+  const cigar = drawn("Sal")?.cigar?.p, lostCigar = world.men?.Sal?.replacingCigar;
+  if (isPlace(cigar) && (!lostCigar || lostCigar.seated)) out.push({ man: "Sal", thing: "cigar", p: cigar, byBone: true });
   const pick = ownOf("Vince", "toothpick") ?? (isPlace(drawn("Vince")?.mouth) ? (drawn("Vince")!.mouth as Vec3) : null);
   const pickSum = pick ?? sum("Vince", (half) => [0, -0.4 * half[1], half[2]]);
-  if (pickSum) out.push({ man: "Vince", thing: "toothpick", p: pickSum, byBone: pick !== null });
+  const lostPick = world.men?.Vince?.replacingPick;
+  if (pickSum && (!lostPick || lostPick.seated)) out.push({ man: "Vince", thing: "toothpick", p: pickSum, byBone: pick !== null });
   const chain = ownOf("Donnie", "chain");
   const chainSum = chain ?? sum("Donnie", (half) => [0, -(half[1] + 0.08), 0.5 * half[2]]);
   if (chainSum) out.push({ man: "Donnie", thing: "chain", p: chainSum, byBone: chain !== null });

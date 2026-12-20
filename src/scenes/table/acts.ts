@@ -19,7 +19,8 @@ import type { Pose, Thing, ThingsSlice, Vec3, World } from "../../core/world";
 import { hyp3, hyp4 } from "./hyp";
 import { kindOf, qTurn, qUnit } from "./kinds";
 import { tidyBrokenPours } from "./pour";
-import { comeBack, isMans } from "./queries";
+import { glassManOf } from "./glasshold";
+import { glassDebris, stepGlassReturn } from "./glass-return";
 import { takeAway } from "./bought";
 
 const at3 = (t: Thing): Vec3 => [t.p[0], t.p[1], t.p[2]];
@@ -91,7 +92,23 @@ export const stepBroken = (world: World, head: Pose | undefined, tick: number, c
       const radius = hyp3(size[0], size[1], size[2]) / 2;
       if (input?.outside(...t.p, radius) && hands?.outside(...t.p, radius)) takeAway(t);
     }
-    if (!t || !t.data || t.data.broken !== true) continue;
+    if (!t || !t.data) continue;
+    if (t.kind === "glass" && t.data.glassDebris && world.game.view?.stage === "none" && world.game.view.handNumber > 0) {
+      const input = sight(head, desktopFovY), hands = sight(world.hands?.head, desktopFovY);
+      if (input && hands) {
+        const old = glassDebris(t);
+        const keep = old.filter(({ p: [x, y, z], data }) => {
+          const ground = y - kindOf(t.kind).size[data.tip === true ? 0 : 1] / 2;
+          return !input.outside(x, ground, z, 0.24) || !hands.outside(x, ground, z, 0.24);
+        });
+        if (!keep.length) delete t.data.glassDebris;
+        else if (keep.length < old.length) t.data.glassDebris = JSON.stringify(keep);
+      }
+    }
+    if (t.data.broken !== true) {
+      if (t.kind === "glass") stepGlassReturn(world, t, tick, clock);
+      continue;
+    }
     if ("fill" in t.data && t.data.fill !== 0) t.data.fill = 0;
     const swept = t.where === "away";
     if ((swept && t.data.wetPending !== true) || t.where === "man" || t.heldBy !== null || t.data.path === true) continue;
@@ -99,7 +116,8 @@ export const stepBroken = (world: World, head: Pose | undefined, tick: number, c
     if (t.asleep && (t.where === "table" || t.where === "floor")) t.where = "shards";
     const since = typeof t.data.brokeTick === "number" ? tick - t.data.brokeTick : Infinity;
     if (since < Math.round(BROKEN.cleanSeconds * clock.tickHz)) continue;
-    if (t.kind !== "glass" || !isMans(t)) {
+    const man = glassManOf(t);
+    if (!man || man !== t.owner || t.data.bought) {
       const view = world.game.view;
       if (!t.asleep || (!swept && t.where !== "shards") || !Number.isFinite(since) || view?.stage !== "none" || !(view.handNumber > 0)) continue;
       const input = sight(head, desktopFovY), hands = sight(world.hands?.head, desktopFovY);
@@ -113,12 +131,6 @@ export const stepBroken = (world: World, head: Pose | undefined, tick: number, c
       if (tidyBrokenPours(t, input.bounded && hands.bounded, unseen)) t.where = "away";
       continue;
     }
-    if (swept) continue;
-    if (!comeBack(things, t, tick, clock)) continue;
-    delete t.data.broken;
-    delete t.data.brokeTick;
-    delete t.data.brokeOn;
-    delete t.data.brokeFill;
-    t.data.fill = BROKEN.fill.glass;
+    if (!swept) stepGlassReturn(world, t, tick, clock);
   }
 };

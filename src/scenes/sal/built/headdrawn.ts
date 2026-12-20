@@ -541,7 +541,7 @@ export interface HeadDrawn {
    * hand's own way while a cut pose is eased out, and the serve's lean (tests/scene.sal.cigar-drawn.test.ts
    * prints how far the drawn near end stands from `p`).
    */
-  cigar: { p: Vec3; atMouth: boolean };
+  cigar?: { p: Vec3; atMouth: boolean };
   /** The face player's turn the sum was made with (left out where a row gave a whole face). */
   turn?: HeadTurn;
 }
@@ -1090,7 +1090,8 @@ const drawnSumAt = (
       halfM: [HALF[0], HALF[1], HALF[2]],
       radiusM: Math.min(HALF[0], HALF[1], HALF[2]),
       mouth,
-      cigar: cigarDrawnOf(plan, mouth, toRoom),
+      cigar: s.replacingCigar && !s.replacingCigar.seated
+        ? undefined : cigarDrawnOf(plan, mouth, toRoom),
       ...(turnUsed ? { turn: turnUsed } : {}),
     },
     trunk: { chest: toRoom(C), yaw: yawRad, riseM: rise },

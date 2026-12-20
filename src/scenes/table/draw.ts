@@ -19,6 +19,7 @@ import { levelLiquidOf, levelLiquidRoom } from "./level";
 import { makePourDraw } from "./pourdraw";
 import { makeLighterDraw } from "./lighterdraw";
 import { isBrokenVessel, makeBrokenDraw } from "./brokendraw";
+import { glassDebris } from "./glass-return";
 import { peanutsLeft } from "./peanut";
 import { FAR, makeOneCaster } from "./farcast";
 import { rankingCardTexture } from "../../ui/words3d";
@@ -2188,6 +2189,9 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       if (t.kind === "lighter") {
         lighterDraw.put(t, pos, quat);
         continue;
+      }
+      if (t.kind === "glass" && t.data.glassDebris) for (const { p, data } of glassDebris(t)) {
+        brokenDraw.put({ id: t.id, kind: t.kind, where: "shards", heldBy: null, data }, p, t.q, frame.tick);
       }
       if (isBrokenVessel(t)) {
         brokenDraw.put(t, pos, quat, frame.tick);
