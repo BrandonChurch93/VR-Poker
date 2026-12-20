@@ -1814,8 +1814,16 @@ export const grabsHeard = (world: Readonly<World>, tick: number, tickHz: number,
   // man's is nearer). The shop measures no second time: a closing the table names on his cards or his money is that
   // hold, and is no hold of the glass that stands beside them.
   const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
+  // stepPeanuts calls sayGrabbed once per fresh close, left then right. Only TWO rows let us
+  // attribute one to each empty hand. In a mixed pair hear them in that order below: the paper
+  // rules out a nearby glass for its own wrist, not the glass named for the other wrist.
+  const pair = rows.length >= 2 && SIDES.every(side =>
+    world.hands?.[side]?.holds === null && world.hands.more?.[side]?.closedAt === tick)
+    ? rows.filter(r => r?.what === "grabbed").map(r => list.find(t => t.id === r.id)) : null;
+  const mixed = pair?.length === 2 && pair.some(t => t && mansPaper(t)) && pair.some(t => t && mansGlass(t));
   let tableSaysPaper = false;
   for (const row of rows) {
+    if (mixed) break;
     if (!row || row.what !== "grabbed") continue;
     const thing = list.find((t) => t.id === row.id);
     const paper = thing ? mansPaper(thing) : null;
@@ -1826,7 +1834,10 @@ export const grabsHeard = (world: Readonly<World>, tick: number, tickHz: number,
   for (const side of SIDES) {
     const st = world.hands?.[side];
     const holds = typeof st?.holds === "string" ? st.holds : null;
-    if (holds !== null && holds !== mem.heldWas[side]) {
+    const named = mixed ? pair[side === "left" ? 0 : 1] : null;
+    const paperHere = named && mansPaper(named);
+    if (paperHere) hearPaper(paperHere);
+    else if (holds !== null && holds !== mem.heldWas[side]) {
       const thing = list.find((t) => t.id === holds);
       const man = thing ? mansGlass(thing) : null;
       const paper = thing ? mansPaper(thing) : null;
@@ -1838,7 +1849,7 @@ export const grabsHeard = (world: Readonly<World>, tick: number, tickHz: number,
       // from is measured in his hand (`glassPlaceOf`), not at its rest on the felt.
       let best: Thing | null = null;
       let least = HAND_LENGTH_M;
-      for (const t of list) {
+      for (const t of named ? [named] : list) {
         if (mansGlass(t) === null || t.where === "away" || !isPlace(t.p)) continue;
         const d = dist(st.wrist.p, glassPlaceOf(world, t, tick));
         if (d <= least) {
