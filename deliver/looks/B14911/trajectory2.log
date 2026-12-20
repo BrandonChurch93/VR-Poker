@@ -1,0 +1,67 @@
+2026-12-20T16:23:15-07:00
+9257a1523d8280779be06ddcdb4a2d75d69e9e9b
+22f875d31461883f33e72dc37bfad459c8332045
+CLEAN
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20369645568 5758156800  78% /
+150 estimate 300 cap node_modules/.bin/vitest run --maxWorkers=1 --reporter=verbose tests/bottle-trajectory-b14904
+
+ RUN  v4.1.12 /home/user/workspace/h96
+
+stdout | tests/bottle-trajectory-b14904/mouse.test.ts > original right Donnie
+{"item":"original","side":"right","away":false,"man":"Donnie","visible":220,"fill":0.4,"end":0.3906302647720294,"arm":0.5599990707777737,"stride":0.04219588894122273,"out":11,"hits":10,"litres":0.006128784067042325,"near":0.2851231843207357,"first":{"tick":542,"d":[-0.1384859789997137,-0.06265380318618541,0.08006198400316794],"a":[0.22961984289912105,0.2473083314342026,-0.9413359214171175],"q":[-0.6000016243081063,-0.02315540093810404,-0.12784320517936298,0.7893782319803967],"dot":0.10716435022374986},"rows":["hands.drink.donnie"]}
+
+ ✓ |unit| tests/bottle-trajectory-b14904/mouse.test.ts > original right Donnie 3051ms
+stdout | tests/bottle-trajectory-b14904/mouse.test.ts > original right felt
+{"item":"original","side":"right","away":true,"man":"Donnie","visible":220,"fill":0.4,"end":0.39063025637148485,"arm":0.5599990588535485,"stride":0.024189198923899948,"out":11,"hits":0,"litres":0,"near":0.8598830900963286,"first":{"tick":542,"d":[-0.8262370512580448,-0.2133735476913372,0.1214392812514025],"a":[-0.24066004876363659,0.24730827393190624,-0.9385741092603747],"q":[-0.6130903682150654,0.1691050188153501,0.021588502402029423,0.7713997858292505],"dot":-0.08486248381632913},"rows":[]}
+
+ ✓ |unit| tests/bottle-trajectory-b14904/mouse.test.ts > original right felt 2877ms
+stdout | tests/bottle-trajectory-b14904/mouse.test.ts > original left Vince
+{"item":"original","side":"left","away":false,"man":"Vince","visible":220,"fill":0.4,"end":0.39063026393642697,"arm":0.5599990645906027,"stride":0.04835867319623231,"out":11,"hits":11,"litres":0.007027302047679768,"near":0.23519984453602963,"first":{"tick":555,"d":[0.08865053420233182,-0.07669791489460231,0.04313905178290195],"a":[-0.22927025943027543,0.24730830227632794,-0.9414211341190373],"q":[-0.6008322310678368,0.3379565174750577,-0.12388090640563469,0.7137503369066068],"dot":0.06093694602948055},"rows":["hands.drink.vince"]}
+
+ ✓ |unit| tests/bottle-trajectory-b14904/mouse.test.ts > original left Vince 1961ms
+stdout | tests/bottle-trajectory-b14904/mouse.test.ts > original left felt
+{"item":"original","side":"left","away":true,"man":"Vince","visible":220,"fill":0.4,"end":0.3906302579324695,"arm":0.55999904940722,"stride":0.024189198923899948,"out":11,"hits":0,"litres":0,"near":0.8508336669200804,"first":{"tick":555,"d":[0.8071881472923402,-0.2721169296019261,0.09223890471416694],"a":[0.2406601649683402,0.24730819221652334,-0.9385741009957639],"q":[-0.5528564543450015,0.15478271521492032,-0.2658865261362666,0.7744006761224828],"dot":-0.10768498561893032},"rows":[]}
+
+ ✓ |unit| tests/bottle-trajectory-b14904/mouse.test.ts > original left felt 1588ms
+stdout | tests/bottle-trajectory-b14904/mouse.test.ts > beer right Donnie
+{"item":"beer","side":"right","away":false,"man":"Donnie","visible":220,"fill":1,"end":0.8527397330785459,"arm":0.5599990543007193,"stride":0.038858194157474664,"out":70,"hits":64,"litres":0.05047888592890632,"near":0.17187387319720987,"first":{"tick":1674,"d":[-0.1021041138422576,0.05990728442183957,0.12796421355417079],"a":[0.001380698773874435,0.9999834142152377,-0.005591508323527006],"q":[-0.0028538998556558704,-0.10781549454692368,-0.0003848999805325851,0.9941667497171797],"dot":0.000856487989991274},"rows":["hands.drink.donnie"]}
+
+ ✓ |unit| tests/bottle-trajectory-b14904/mouse.test.ts > beer right Donnie 5571ms
+stdout | tests/bottle-trajectory-b14904/mouse.test.ts > beer right felt
+{"item":"beer","side":"right","away":true,"man":"Donnie","visible":220,"fill":1,"end":0.8527397265766418,"arm":0.5599990310220991,"stride":0.019143286662691928,"out":70,"hits":0,"litres":0,"near":0.9212165309397388,"first":{"tick":1674,"d":[-0.879785237990244,-0.26301911708589687,0.11207257054483684],"a":[-0.0014306515040876523,0.9999834133164922,-0.005579097433405419],"q":[-0.0028615999368410997,0.13804279695323193,0.000323399992862179,0.9904220781402114],"dot":-0.0006334022833230087},"rows":[]}
+
+ ✓ |unit| tests/bottle-trajectory-b14904/mouse.test.ts > beer right felt 4672ms
+stdout | tests/bottle-trajectory-b14904/mouse.test.ts > beer left Vince
+{"item":"beer","side":"left","away":false,"man":"Vince","visible":220,"fill":1,"end":0.8527397352611216,"arm":0.5599990632478059,"stride":0.03965660222560677,"out":70,"hits":60,"litres":0.04829992521809736,"near":0.18289149837892718,"first":{"tick":1687,"d":[0.11079991544550416,0.008323864299525141,0.16684020089095272],"a":[-0.0012823782813851721,0.9999834148769292,-0.005614755294642697],"q":[-0.002852599789371599,0.35395127386517694,-0.00039399997090808735,0.9352594309429247],"dot":0.001078854306458356},"rows":["hands.drink.vince"]}
+
+ ✓ |unit| tests/bottle-trajectory-b14904/mouse.test.ts > beer left Vince 4469ms
+stdout | tests/bottle-trajectory-b14904/mouse.test.ts > beer left felt
+{"item":"beer","side":"left","away":true,"man":"Vince","visible":220,"fill":1,"end":0.8527397268923262,"arm":0.5599990560577045,"stride":0.019143286662691928,"out":70,"hits":0,"litres":0,"near":0.8619687386293985,"first":{"tick":1687,"d":[0.793237455201878,-0.32745483843884315,0.11519842037238687],"a":[0.0014306153323143788,0.9999834132446311,-0.005579119588988227],"q":[-0.0026794998940970023,0.12385249510492592,-0.0010552999582909373,0.992296460781051],"dot":-0.000492111901857763},"rows":[]}
+
+ ✓ |unit| tests/bottle-trajectory-b14904/mouse.test.ts > beer left felt 4273ms
+stdout | tests/bottle-trajectory-b14904/mouse.test.ts > whiskey_bottle right Donnie
+{"item":"whiskey_bottle","side":"right","away":false,"man":"Donnie","visible":220,"fill":1,"end":0.9097871810562215,"arm":0.5599990520162422,"stride":0.040928050406658804,"out":73,"hits":33,"litres":0.03248374512403165,"near":0.19587606896064452,"first":{"tick":2007,"d":[-0.16214099181015929,0.05525005673630479,0.20777889241772599],"a":[0.0013649636732685681,0.9999834136444563,-0.00559547229024961],"q":[-0.002854499807570824,-0.10644489282427592,-0.0003807999743292941,0.9943144329707061],"dot":0.0013839375987907444},"rows":["hands.drink.donnie"]}
+
+ ✓ |unit| tests/bottle-trajectory-b14904/mouse.test.ts > whiskey_bottle right Donnie 6150ms
+stdout | tests/bottle-trajectory-b14904/mouse.test.ts > whiskey_bottle right felt
+{"item":"whiskey_bottle","side":"right","away":true,"man":"Donnie","visible":220,"fill":1,"end":0.9097871835362288,"arm":0.55999904940722,"stride":0.04303445048365318,"out":73,"hits":0,"litres":0,"near":0.8584242311283011,"first":{"tick":2007,"d":[-0.8624495657196052,-0.22316374119823545,0.10965580544218329],"a":[-0.0014306515040876523,0.9999834133164922,-0.005579097433405419],"q":[-0.0028615999368410997,0.13804279695323193,0.000323399992862179,0.9904220781402114],"dot":-0.0006220843456960068},"rows":[]}
+
+ ✓ |unit| tests/bottle-trajectory-b14904/mouse.test.ts > whiskey_bottle right felt 5639ms
+stdout | tests/bottle-trajectory-b14904/mouse.test.ts > whiskey_bottle left Vince
+{"item":"whiskey_bottle","side":"left","away":false,"man":"Vince","visible":220,"fill":1,"end":0.9097871805638534,"arm":0.5599990615519459,"stride":0.04908727903826006,"out":73,"hits":65,"litres":0.06390820586441513,"near":0.23112595780093875,"first":{"tick":2020,"d":[0.11876981010873311,0.04671637713145205,0.16640197657672925],"a":[-0.0013623763489547728,0.9999834134834102,-0.005596131588042193],"q":[-0.0028553997116201484,0.360753363565871,-0.0003740999622179371,0.9326568058067317],"dot":0.0010930165376956793},"rows":["hands.drink.vince"]}
+
+ ✓ |unit| tests/bottle-trajectory-b14904/mouse.test.ts > whiskey_bottle left Vince 5589ms
+stdout | tests/bottle-trajectory-b14904/mouse.test.ts > whiskey_bottle left felt
+{"item":"whiskey_bottle","side":"left","away":true,"man":"Vince","visible":220,"fill":1,"end":0.9097871846527669,"arm":0.5599990576928234,"stride":0.024189198923899948,"out":73,"hits":0,"litres":0,"near":0.8490684227676105,"first":{"tick":2020,"d":[0.8097339638520132,-0.2691306884980802,0.08231443152330928],"a":[0.0014306153323143788,0.9999834132446311,-0.005579119588988227],"q":[-0.0026794998940970023,0.12385249510492592,-0.0010552999582909373,0.992296460781051],"dot":-0.0006991757664142623},"rows":[]}
+
+ ✓ |unit| tests/bottle-trajectory-b14904/mouse.test.ts > whiskey_bottle left felt 5408ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  16:23:17
+   Duration  55.04s (transform 2.87s, setup 0ms, import 3.58s, tests 51.30s, environment 0ms)
+
+exit=0
+2026-12-20T16:24:12-07:00
+CLEAN

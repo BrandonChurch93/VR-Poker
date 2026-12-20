@@ -1,0 +1,35 @@
+2026-12-20T16:17:18-07:00
+f6f5e41ce5b28f121f954e0302c2e08f3f00765d
+d4bb8cf2237fa901737dcaca39e89f07068dd97e
+CLEAN
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20369186816 5758615552  78% /
+90 estimate 180 cap node_modules/.bin/vitest run --maxWorkers=1 --reporter=verbose tests/hands-whiskey-b14911
+
+ RUN  v4.1.12 /home/user/workspace/h96
+
+stdout | tests/hands-whiskey-b14911/carry.test.ts > left aims at Vince
+{"side":"left","lean":true,"held":431,"arm":0.5599995112519118,"armTick":293,"stride":0.04835867319623231,"strideTick":604,"flow":11,"hits":11,"rows":["hands.drink.vince"]}
+
+ ✓ |unit| tests/hands-whiskey-b14911/carry.test.ts > left aims at Vince 2840ms
+stdout | tests/hands-whiskey-b14911/carry.test.ts > left stays seated facing Vince
+{"side":"left","lean":false,"held":431,"arm":0.5599995112519118,"armTick":293,"stride":0.018295600871521,"strideTick":358,"flow":11,"hits":0,"rows":[]}
+
+ ✓ |unit| tests/hands-whiskey-b14911/carry.test.ts > left stays seated facing Vince 1947ms
+stdout | tests/hands-whiskey-b14911/carry.test.ts > right aims at Donnie
+{"side":"right","lean":true,"held":431,"arm":0.5599990753198795,"armTick":277,"stride":0.04219588894122273,"strideTick":589,"flow":11,"hits":10,"rows":["hands.drink.donnie"]}
+
+ ✓ |unit| tests/hands-whiskey-b14911/carry.test.ts > right aims at Donnie 2088ms
+stdout | tests/hands-whiskey-b14911/carry.test.ts > right stays seated facing Donnie
+{"side":"right","lean":false,"held":431,"arm":0.5599990753198795,"armTick":277,"stride":0.015544773552548139,"strideTick":272,"flow":11,"hits":0,"rows":[]}
+
+ ✓ |unit| tests/hands-whiskey-b14911/carry.test.ts > right stays seated facing Donnie 1758ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  16:17:21
+   Duration  12.49s (transform 2.94s, setup 0ms, import 3.66s, tests 8.67s, environment 0ms)
+
+exit=0
+2026-12-20T16:17:33-07:00
+CLEAN

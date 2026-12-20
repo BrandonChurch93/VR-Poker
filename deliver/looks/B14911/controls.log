@@ -1,0 +1,211 @@
+2026-12-20T16:17:50-07:00
+f6f5e41ce5b28f121f954e0302c2e08f3f00765d
+d4bb8cf2237fa901737dcaca39e89f07068dd97e
+CLEAN
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20369190912 5758611456  78% /
+300 estimate 600 cap node_modules/.bin/vitest run --maxWorkers=1 --reporter=verbose tests/table.mousepour.test.ts tests/table.mousepourback.test.ts tests/lighter-tidy/live.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/h96
+
+stdout | tests/table.mousepour.test.ts > the pour, the sip, the miss and the peanut by the real mouse (B8124, B8200) > 1. the bottle over his glass: a short pour, a pour stopped short of full, a pour stopped full with nothing spilt, and one run over, each by T held and let go
+MEASURED 1a short: T held 900 ticks; 0.0 ml in (0.0 after T was let go, the last 0 ticks after); rows []; clinks 0; wet 0
+
+stdout | tests/table.mousepour.test.ts > the pour, the sip, the miss and the peanut by the real mouse (B8124, B8200) > 2. the miss: the bottle tipped over bare felt wets the felt, fills nothing, and the stream ends when T is let go
+MEASURED 2 miss: T held 66 ticks; rows []; clinks 0; glass 0.5 to 0.5; wet [{"on":"felt","ml":15.4,"mm":63.4}]; the last drink left 5 ticks after T was let go; behind the mouth 0
+MEASURED 2 miss again: T held 62 ticks; wet [{"on":"felt","ml":24.5}]
+SEQUENCE 2:
++0..+23 pointer to (0.417, 0.182)
++34 KeyE down
++94..+111 pointer to (0.509, 0.037)
++122 button down
++185 KeyE up
++275..+314 pointer to (0.432, -0.218)
++355 KeyT down
++421 KeyT up
++571 KeyT down
++633 KeyT up
+
+ × |unit| tests/table.mousepour.test.ts > the pour, the sip, the miss and the peanut by the real mouse (B8124, B8200) > 1. the bottle over his glass: a short pour, a pour stopped short of full, a pour stopped full with nothing spilt, and one run over, each by T held and let go 8415ms
+   → litres in: expected 0 to be greater than or equal to 0.003
+ ✓ |unit| tests/table.mousepour.test.ts > the pour, the sip, the miss and the peanut by the real mouse (B8124, B8200) > 2. the miss: the bottle tipped over bare felt wets the felt, fills nothing, and the stream ends when T is let go 6322ms
+stdout | tests/table.mousepour.test.ts > the pour, the sip, the miss and the peanut by the real mouse (B8124, B8200) > 3. the sip, the empty glass and the refill: F and T at his mouth; an empty glass says nothing; filled again by the bottle it is drunk from again
+MEASURED 3 sip: T held 45 ticks; fill 0.5 to 0.273; rows ["sip glass.You on You"]; wet 0
+MEASURED 3 emptied: T held 64 ticks; fill 0.000; rows []; wet 0
+MEASURED 3 empty at his mouth: rows []
+MEASURED 3 put down: holds null; the glass at 0.234,0.782,0.331 where table, leaning 0.0 degrees
+MEASURED 3 refilled: T held 900 ticks; the glass 0.000 of undefined; rows []; wet 0; the bottle 0.400
+
+stdout | tests/table.mousepour.test.ts > the pour, the sip, the miss and the peanut by the real mouse (B8124, B8200) > 4. the peanut: the bowl comes into the picture by a look to the right; what a press on it takes is printed; a peanut in the hand brought to his mouth by F cracks once
+MEASURED 4 the peanut: the bowl in the picture at 3.54,-2.88, after the look at 0.47,-0.03; a press on the bowl: he holds nothing; a press on the bowl, leaning: he holds peanut;
+SEQUENCE 4:
++0..+11 pointer to (-0.900, 0.900)
++16 button down
++18..+47 pointer to (0.900, 0.900)
++50 button up
++70..+99 pointer to (0.480, 0.005)
++110 button down
++320 button up
++380..+409 pointer to (0.480, 0.005)
++420 KeyE down
++480..+497 pointer to (0.477, -0.017)
++508 button down
++658 KeyE up
+
+ × |unit| tests/table.mousepour.test.ts > the pour, the sip, the miss and the peanut by the real mouse (B8124, B8200) > 3. the sip, the empty glass and the refill: F and T at his mouth; an empty glass says nothing; filled again by the bottle it is drunk from again 10725ms
+   → expected [] to deeply equal [ 'pour.own whiskey_bottle on You' ]
+ ✓ |unit| tests/table.mousepour.test.ts > the pour, the sip, the miss and the peanut by the real mouse (B8124, B8200) > 4. the peanut: the bowl comes into the picture by a look to the right; what a press on it takes is printed; a peanut in the hand brought to his mouth by F cracks once 5765ms
+stdout | tests/table.mousepourback.test.ts > the way back from a pour by the real mouse (B8258) > 1. glass.You: T let go at 0.7, the stream ends with the turn back, the bottle comes away over the rim and down beside the glass
+MEASURED 1 glass.You: T held 500 ticks, let go at 0.500; 0.0 ml more, the last 0 ticks after; upright 1 ticks after; largest step 0.1 mm, largest turn 0.0 deg a tick; in the glass's solid 8.8 mm on 660 ticks; clinks 0; glass moved 0.0 mm; ends 76 mm off the glass's middle, its foot 55 mm under the rim; fill 0.500; rows []
+
+stdout | tests/table.mousepourback.test.ts > the way back from a pour by the real mouse (B8258) > 1. glass.Vince: T let go at 0.7, the stream ends with the turn back, the bottle comes away over the rim and down beside the glass
+MEASURED 1 glass.Vince: T held 500 ticks, let go at 0.500; 0.0 ml more, the last 0 ticks after; upright 1 ticks after; largest step 25.0 mm, largest turn 0.2 deg a tick; in the glass's solid 0.0 mm on 0 ticks; clinks 0; glass moved 0.0 mm; ends 569 mm off the glass's middle, its foot 55 mm under the rim; fill 0.500; rows []
+
+ × |unit| tests/table.mousepourback.test.ts > the way back from a pour by the real mouse (B8258) > 1. glass.You: T let go at 0.7, the stream ends with the turn back, the bottle comes away over the rim and down beside the glass 7664ms
+   → ticks with a point of the bottle inside the glass's solid: expected 660 to be +0 // Object.is equality
+stdout | tests/table.mousepourback.test.ts > the way back from a pour by the real mouse (B8258) > 1. glass.Donnie: T let go at 0.7, the stream ends with the turn back, the bottle comes away over the rim and down beside the glass
+MEASURED 1 glass.Donnie: T held 500 ticks, let go at 0.500; 0.0 ml more, the last 0 ticks after; upright 1 ticks after; largest step 0.0 mm, largest turn 0.0 deg a tick; in the glass's solid 0.0 mm on 0 ticks; clinks 0; glass moved 0.0 mm; ends 462 mm off the glass's middle, its foot 55 mm under the rim; fill 0.500; rows []
+
+ × |unit| tests/table.mousepourback.test.ts > the way back from a pour by the real mouse (B8258) > 1. glass.Vince: T let go at 0.7, the stream ends with the turn back, the bottle comes away over the rim and down beside the glass 6901ms
+   → expected [] to deeply equal [ 'pour.for whiskey_bottle on Vince' ]
+stdout | tests/table.mousepourback.test.ts > the way back from a pour by the real mouse (B8258) > 1. glass.Sal: T let go at 0.7, the stream ends with the turn back, the bottle comes away over the rim and down beside the glass
+MEASURED 1 glass.Sal: T held 500 ticks, let go at 0.500; 0.0 ml more, the last 0 ticks after; upright 1 ticks after; largest step 0.1 mm, largest turn 0.0 deg a tick; in the glass's solid 0.0 mm on 0 ticks; clinks 0; glass moved 0.0 mm; ends 706 mm off the glass's middle, its foot 55 mm under the rim; fill 0.500; rows []
+
+ × |unit| tests/table.mousepourback.test.ts > the way back from a pour by the real mouse (B8258) > 1. glass.Donnie: T let go at 0.7, the stream ends with the turn back, the bottle comes away over the rim and down beside the glass 6255ms
+   → expected [] to deeply equal [ 'pour.for whiskey_bottle on Donnie' ]
+stdout | tests/table.mousepourback.test.ts > the way back from a pour by the real mouse (B8258) > 5. at his mouth as before: his glass, F, T held and let go, comes back no faster than it went
+MEASURED 5 at his mouth: let go leaning 69.7 deg; largest turn after 1.50 deg a tick (the key's 1.50); upright 57 ticks after; rows ["sip"]
+
+ × |unit| tests/table.mousepourback.test.ts > the way back from a pour by the real mouse (B8258) > 1. glass.Sal: T let go at 0.7, the stream ends with the turn back, the bottle comes away over the rim and down beside the glass 6097ms
+   → expected [] to deeply equal [ 'pour.for whiskey_bottle on Sal' ]
+ ✓ |unit| tests/table.mousepourback.test.ts > the way back from a pour by the real mouse (B8258) > 5. at his mouth as before: his glass, F, T held and let go, comes back no faster than it went 4939ms
+stdout | tests/lighter-tidy/live.test.ts > sweeps the tossed lighter only in the unseen gap; both paid lighters and the new whiskey survive the next ante
+{
+  landed: 882,
+  swept: 8465,
+  gaps: 120,
+  antes: 2,
+  folds: 1,
+  paid: [ 'lighter', 'whiskey_bottle', 'lighter' ],
+  end: 10198
+}
+
+ ✓ |unit| tests/lighter-tidy/live.test.ts > sweeps the tossed lighter only in the unseen gap; both paid lighters and the new whiskey survive the next ante 26519ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.mousepour.test.ts > the pour, the sip, the miss and the peanut by the real mouse (B8124, B8200) > 1. the bottle over his glass: a short pour, a pour stopped short of full, a pour stopped full with nothing spilt, and one run over, each by T held and let go
+AssertionError: litres in: expected 0 to be greater than or equal to 0.003
+ ❯ tests/table.mousepour.test.ts:101:30
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |unit| tests/table.mousepour.test.ts > the pour, the sip, the miss and the peanut by the real mouse (B8124, B8200) > 3. the sip, the empty glass and the refill: F and T at his mouth; an empty glass says nothing; filled again by the bottle it is drunk from again
+AssertionError: expected [] to deeply equal [ 'pour.own whiskey_bottle on You' ]
+
+- Expected
++ Received
+
+- [
+-   "pour.own whiskey_bottle on You",
+- ]
++ []
+
+ ❯ tests/table.mousepour.test.ts:231:19
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |unit| tests/table.mousepourback.test.ts > the way back from a pour by the real mouse (B8258) > 1. glass.You: T let go at 0.7, the stream ends with the turn back, the bottle comes away over the rim and down beside the glass
+AssertionError: ticks with a point of the bottle inside the glass's solid: expected 660 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 660
+
+ ❯ clean tests/table.mousepourback.test.ts:137:84
+    135|   expect(r.up, "ticks after T to an upright bottle").toBeLessThanOrEqu…
+    136|   expect(r.clinks, "glass.clink rows from T down to the end").toBe(0);
+    137|   expect(r.deepTicks, "ticks with a point of the bottle inside the gla…
+       |                                                                                    ^
+    138|   expect(r.moved, "the glass, moved").toBeLessThan(0.0005);
+    139|   expect(r.step, "the bottle's largest step in a tick").toBeLessThanOr…
+ ❯ tests/table.mousepourback.test.ts:154:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |unit| tests/table.mousepourback.test.ts > the way back from a pour by the real mouse (B8258) > 1. glass.Vince: T let go at 0.7, the stream ends with the turn back, the bottle comes away over the rim and down beside the glass
+AssertionError: expected [] to deeply equal [ 'pour.for whiskey_bottle on Vince' ]
+
+- Expected
++ Received
+
+- [
+-   "pour.for whiskey_bottle on Vince",
+- ]
++ []
+
+ ❯ tests/table.mousepourback.test.ts:155:22
+    153|       console.log(say(`1 ${id}`, r));
+    154|       clean(r);
+    155|       expect(r.rows).toEqual([`${id === "glass.You" ? "pour.own" : "po…
+       |                      ^
+    156|       expect(r.fill, "the glass ends short of full").toBeLessThan(0.75…
+    157|       expect(n.wets().length, "wet places").toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |unit| tests/table.mousepourback.test.ts > the way back from a pour by the real mouse (B8258) > 1. glass.Donnie: T let go at 0.7, the stream ends with the turn back, the bottle comes away over the rim and down beside the glass
+AssertionError: expected [] to deeply equal [ 'pour.for whiskey_bottle on Donnie' ]
+
+- Expected
++ Received
+
+- [
+-   "pour.for whiskey_bottle on Donnie",
+- ]
++ []
+
+ ❯ tests/table.mousepourback.test.ts:155:22
+    153|       console.log(say(`1 ${id}`, r));
+    154|       clean(r);
+    155|       expect(r.rows).toEqual([`${id === "glass.You" ? "pour.own" : "po…
+       |                      ^
+    156|       expect(r.fill, "the glass ends short of full").toBeLessThan(0.75…
+    157|       expect(n.wets().length, "wet places").toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  |unit| tests/table.mousepourback.test.ts > the way back from a pour by the real mouse (B8258) > 1. glass.Sal: T let go at 0.7, the stream ends with the turn back, the bottle comes away over the rim and down beside the glass
+AssertionError: expected [] to deeply equal [ 'pour.for whiskey_bottle on Sal' ]
+
+- Expected
++ Received
+
+- [
+-   "pour.for whiskey_bottle on Sal",
+- ]
++ []
+
+ ❯ tests/table.mousepourback.test.ts:155:22
+    153|       console.log(say(`1 ${id}`, r));
+    154|       clean(r);
+    155|       expect(r.rows).toEqual([`${id === "glass.You" ? "pour.own" : "po…
+       |                      ^
+    156|       expect(r.fill, "the glass ends short of full").toBeLessThan(0.75…
+    157|       expect(n.wets().length, "wet places").toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  6 failed | 4 passed (10)
+   Start at  16:17:52
+   Duration  95.36s (transform 3.08s, setup 0ms, import 5.24s, tests 89.61s, environment 0ms)
+
+exit=1
+2026-12-20T16:19:28-07:00
+CLEAN

@@ -1,0 +1,27 @@
+2026-12-20T16:20:56-07:00
+d510746b4c62daffa0cd89a20b00315a3adb96a8
+ea853494f62a928ea7d19a9fbc40ce4f7be79045
+CLEAN
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20369539072 5758263296  78% /
+60 estimate 120 cap node_modules/.bin/vitest run --maxWorkers=1 --reporter=verbose tests/hands-whiskey-b14911/support.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/h96
+
+stdout | tests/hands-whiskey-b14911/support.test.ts > refills his own glass and sits back; measures the other upright requests from the same shoulder
+{"id":"glass.You","glass":[0.238,0.7825,0.328],"mid":[0.238,0.995,0.328],"S":[0.2,1.04,0.8999999999999999],"p":[0.2964236654381463,0.9219999999999999,0.41406204341503605],"distance":0.5092712645599571,"bestPossible":0.05927126455995707}
+{"id":"glass.Vince","glass":[-0.39,0.7825,-0.112],"mid":[-0.39,0.995,-0.112],"S":[0.2,1.04,0.8999999999999999],"p":[-0.2934102122995884,0.9219999999999999,-0.07339413371015469],"distance":1.0976674255633476,"bestPossible":0.6476674255633477}
+{"id":"glass.Donnie","glass":[0.398,0.7825,-0.143],"mid":[0.398,0.995,-0.143],"S":[0.2,1.04,0.8999999999999999],"p":[0.44558354399409755,0.9219999999999999,-0.050502398188051426],"distance":0.9887821226346774,"bestPossible":0.5387821226346774}
+{"id":"glass.Sal","glass":[0.219,0.7825,-0.38],"mid":[0.219,0.995,-0.38],"S":[0.2,1.04,0.8999999999999999],"p":[0.28177589695720984,0.9219999999999999,-0.2970591369636307],"distance":1.2056375386953029,"bestPossible":0.7556375386953029}
+{"arm":0.4775547624307082,"stride":0.03666649285083044,"lean":0.0750243881007368,"chair":0.011666562348867041,"initial":0.5,"end":0.7352269677378123,"back":1.1102230246251565e-16}
+
+ ✓ |unit| tests/hands-whiskey-b14911/support.test.ts > refills his own glass and sits back; measures the other upright requests from the same shoulder 6341ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  16:20:58
+   Duration  10.08s (transform 2.87s, setup 0ms, import 3.58s, tests 6.34s, environment 0ms)
+
+exit=0
+2026-12-20T16:21:08-07:00
+CLEAN
