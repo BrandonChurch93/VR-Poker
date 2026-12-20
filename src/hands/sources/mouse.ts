@@ -3803,6 +3803,40 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       { to: pullPose(side, one, one.pullM + PULL.pastM), ticks: ticks(0.12), then: "free" },
     ]);
   };
+  // The normal pickup puts the middle of the stack in a pinch. A leaned hand
+  // can still touch the near edge with its fingers out, even when it cannot
+  // take that grip. Require a real pad on the exposed top of the turned band.
+  const touchStackEdge = (world: Readonly<World>, side: HandSide, shape: ThingShape) => {
+    if (!shape.flatHalf || !port.settledOnTable?.(world, shape.id)) return;
+    const inv = qConj(shape.q);
+    const [x, z] = shape.flatHalf;
+    if (boxEntry(rot(inv, sub(headAt, shape.p)), rot(inv, ray()), [x, shape.halfHeight, z]) === null) return;
+    const band = outlineOf(shape.p, shape.q, shape);
+    if (aimTargets(world).some(o => o.where === "table" && o.kind === "stack" &&
+        o.p[1] > shape.p[1] && supportsStack(band, o))) return;
+    const shoulder = shoulderNow(side, c);
+    const local = rot(inv, sub(shoulder, shape.p));
+    const at = add(shape.p, rot(shape.q, [clamp(local[0], -x, x), shape.halfHeight + HAND.tipRadius, clamp(local[2], -z, z)]));
+    // Point along the sightline across the felt, descending from shoulder
+    // height. A straight extension from the nearer shoulder sweeps the palm
+    // sideways into the neighbouring glass while the tip is on the band.
+    const q = qFacing([shape.p[0] - headAt[0], at[1] - shoulder[1], shape.p[2] - headAt[2]], [0, -1, 0]);
+    const tip = handPoints(side, { p: [0, 0, 0], q }, 0, CURLS.open).tips[2];
+    const p = sub(at, tip);
+    if (dist(p, shoulder) > ARM_FULL_M) return;
+    // Leave the middle pad planted while thumb and index close. No hold
+    // is requested. Releasing E cancels a bare reach even during the pause.
+    const open = { p, q, pinch: 0, curl: CURLS.open };
+    const pinch = { ...open, pinch: 1 };
+    const h = s[side];
+    h.mode = "reach";
+    play(h, [
+      { bare: true, to: open, ticks: reachTicks(h.p, p), lift: 0.03 },
+      { bare: true, to: pinch, ticks: ticks(0.1) },
+      { bare: true, ticks: ticks(0.3) },
+      { bare: true, to: open, ticks: ticks(0.12), then: "free" },
+    ]);
+  };
   /** The reach for a thing in a man's hand: there, closed on it, held closed a moment, opened; nothing is held. */
   const touch = (side: HandSide, shape: ThingShape) => {
     const h = s[side];
@@ -6205,6 +6239,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         else if (by === s.lent) s.lent = null;
         s.active = by;
         grab(world, by, shape, false, 0, shape.kind === "quarter" && event.shift === true, eye);
+      } else if (!BOUND.on && s.leanTo && atEase(by) && shape.kind === "stack" && shape.where === "table" &&
+          (shape.owner === "Sal" || shape.owner === "Vince" || shape.owner === "Donnie")) {
+        touchStackEdge(world, by, shape);
       } else if (!BOUND.on && by === side && shape.kind === "glass" && shape.id.startsWith(SERVED.id) &&
           world.game.view?.stage === "ante" && !world.game.view.seats.You.cards.length &&
           shape.where === "table" && !slideEnds(world, shape.id) && !s.leanTo && !len(s.lean) &&
