@@ -1,7 +1,7 @@
 // Escalating hands-on-men & item-on-men temper reaction state machine
 // (kit/13-SHOP.md, section 6; kit/addenda/001-shop-lines.md, sections 4 & 5).
 import { config, type ShowcaseConfig } from "../core/config";
-import type { ShopSpend } from "../core/world";
+import type { ShopSlice, ShopSpend } from "../core/world";
 import type { ManName } from "../game/events";
 import { takePayment, type PlayerWallet } from "./buying";
 import {
@@ -36,6 +36,8 @@ export interface HeldItemContext {
 
 export interface TemperState {
   temper: Record<ManName, number>;
+  /** Transient performance cues only. Restoring the temper number must not replay a look. */
+  ownWarning: NonNullable<ShopSlice["ownWarning"]>;
   botheredThisHand: Record<ManName, boolean>;
   handsUnbothered: Record<ManName, number>;
   vinceDodgingThisHand: boolean;
@@ -119,6 +121,7 @@ export function answeredEvent(state: TemperState, man: ManName): string {
 
 export const createTemperState = (): TemperState => ({
   temper: { Sal: 0, Vince: 0, Donnie: 0 },
+  ownWarning: {},
   botheredThisHand: { Sal: false, Vince: false, Donnie: false },
   handsUnbothered: { Sal: 0, Vince: 0, Donnie: 0 },
   vinceDodgingThisHand: false,
@@ -298,6 +301,13 @@ export const resolveTemperEvent = (
   let answerBack: AnswerBackAct = { kind: "none" };
   let spend: ShopSpend | null = null;
 
+  // Only a counted, accepted incident gets here. A repeated contact inside the lockout or a gift
+  // must neither reissue a warning nor erase one whose line is still waiting to be spoken.
+  if (tier === "warn" && ownMomentGivesLine) {
+    state.ownWarning[man] = Object.freeze({ event: eventName, tick: safeTick });
+  } else {
+    delete state.ownWarning[man];
+  }
   if (tier === "warn") {
     // Temper rule 6: warning line temper.<man>.2 is added ONLY when the event's own moment gave no line.
     if (!ownMomentGivesLine) {
@@ -358,6 +368,7 @@ export const coolTempersOnHandEnd = (
       state.handsUnbothered[man] += 1;
       if (state.handsUnbothered[man] >= coolAfter && state.temper[man] > 0) {
         state.temper[man] = Math.max(0, state.temper[man] - 1);
+        delete state.ownWarning[man];
         state.handsUnbothered[man] = 0;
         cooledMen.push(man);
       }
@@ -377,6 +388,7 @@ export const coolTempersOnHandEnd = (
 export const resetTemperForNewNight = (state: TemperState): void => {
   for (const man of MEN_NAMES) {
     state.temper[man] = 0;
+    delete state.ownWarning[man];
     state.botheredThisHand[man] = false;
     state.handsUnbothered[man] = 0;
   }

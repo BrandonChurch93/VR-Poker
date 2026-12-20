@@ -1175,6 +1175,7 @@ export class ShopEngine {
    */
   onNightEnd(): void {
     this.heldOver = [];
+    for (const man of MEN_MARKED) delete this.temper.ownWarning[man];
     const from = this.sounds.length;
     const room = this.recovery.room;
     if (room.boomboxPlaying) {
@@ -1766,6 +1767,10 @@ export class ShopEngine {
     temper.Vince = this.temper.temper.Vince;
     temper.Donnie = this.temper.temper.Donnie;
     shop.temper = keptRecord(temper, shop.temper);
+    // The map is copied on change; its individual causes are frozen at the point of acceptance.
+    const warnings = this.temper.ownWarning;
+    if (warnings.Sal || warnings.Vince || warnings.Donnie) shop.ownWarning = keptRecord(warnings, shop.ownWarning);
+    else if (shop.ownWarning) delete shop.ownWarning;
     shop.vinceDodging = this.temper.vinceDodgingThisHand;
     shop.boomboxPlaying = this.recovery.room.boomboxPlaying;
     shop.tapeDoorOpen = this.recovery.room.tapeDoorOpen;

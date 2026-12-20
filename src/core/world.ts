@@ -1105,6 +1105,8 @@ export interface ShopSlice {
   held: ShopHeld[];
   /** Current temper step for each man, read by each man's scene to update world.men.<man>.temper (CONTRACT.md:18). */
   temper: Record<ManName, number>;
+  /** Step two with the incident's own line. Match its cause, not the tick speech happens to start. */
+  ownWarning?: Partial<Record<ManName, Readonly<{ event: string; tick: number }>>>;
   /** True while Vince is dodging/blocking every reach toward him for the rest of this hand (kit/13-SHOP.md:104). */
   vinceDodging: boolean;
   /** True while Donnie's tape is playing on the boombox (kit/13-SHOP.md:69). */

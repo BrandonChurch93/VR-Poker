@@ -795,6 +795,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       delete world.shop.mountedImpact;
       delete world.shop.propFrost;
       delete world.shop.salBareFeltAt;
+      delete world.shop.ownWarning;
       answers.clear();
       orders.clear();
       engine = withTheTablesAnswer(createShopEngine({
