@@ -22,9 +22,9 @@ import type { Face, Performance } from "../../../faces/types";
 import { VINCE } from "../character";
 import { attachVinceProps, type VinceSeatProps } from "../puppet/props";
 import { faceBodyOf, frameOf, poseOf } from "../../sal/puppet/pose";
-import { enteredBeforeOf, enteredOf, drawnCutOfStart, HOME_PERFORMANCE, lateOfStart, performanceAt, playedFor, type Now } from "./played";
+import { enteredBeforeOf, enteredOf, drawnCutOfStart, HOME_PERFORMANCE, lateOfStart, PART_OF, performanceAt, playedFor, type Now } from "./played";
 import { BREATH_ACT_CHEST_M, BREATH_ACT_DIP_RAD, breathActAt } from "../../men/breathact";
-import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
+import { OVER_MOST_STEPS, SHOULDERS_BAND_MOST_RAD, SHOULDERS_FREE_RAD, shouldersBandAt } from "../../men/drawn";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
 import { sinceBodyStep, withShouldersHeld, yawKeptIn } from "../../men/lookhold";
 import { makePoser } from "../../men/mix";
@@ -240,6 +240,24 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     if (bone.parent) bone.parent.getWorldQuaternion(_parent);
     else _parent.identity();
     bone.quaternion.copy(_parent.invert()).multiply(_want);
+  };
+
+  // On the pull both the clip and the look carry the left arm across the felt. The look's band
+  // limits total turn since the join, not the turn on this step: 2.05 degrees on top of a 46 mm
+  // pull carried the wrist over 60 mm. Let the upper arm give back a quarter of that yaw, at
+  // most one free shoulder step. Turn the hand back to preserve its aim. Neither joint moves
+  // off its socket; the chest, head, right arm and the guard's solve are still the drawer's.
+  const pullArm = options.body.getObjectByName("upper_arm_L");
+  const pullHand = options.body.getObjectByName("hand_L");
+  const bracePull = (d: Now, yaw: number): void => {
+    if (!pullArm || !pullHand || !yaw || d.as !== "PLAYS" || d.from || !d.name.startsWith(PART_OF["pull in the pot"] + ".")) return;
+    // At either end the correction goes to zero over the join's span. No previous draw is read.
+    const last = clips.get(d.name)!.steps - 1;
+    const weight = Math.min(1, d.step / OVER_MOST_STEPS, (last - d.step) / OVER_MOST_STEPS);
+    if (weight <= 0) return;
+    const give = weight * THREE.MathUtils.clamp(yaw / 4, -SHOULDERS_FREE_RAD, SHOULDERS_FREE_RAD);
+    yawOnTop(pullArm, -give);
+    yawOnTop(pullHand, give);
   };
 
   const riseOnTop = (bone: THREE.Object3D, m: number): void => {
@@ -686,6 +704,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
       // off the head's and the eyes' turns, so without it the eyes stop that much short of their aim.
       if (guard) guard.mark(drawn);
       yawOnTop(chest, face.shoulders.yaw);
+      if (!o.play && s.action === "pull in the pot") bracePull(drawn, face.shoulders.yaw);
       order.push("shoulders");
     }
 
