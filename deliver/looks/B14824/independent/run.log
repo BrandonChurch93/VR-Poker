@@ -1,0 +1,42 @@
+1d9e1e434ddb0d62ea1eaf8afc8775c9f8477a4e ec7f4466615b92e7e7905236cb9b48a05efe2962 d5fe7e2f6a21610dec5d3b4ebc1711878df8294f
+:000000 100644 0000000000000000000000000000000000000000 de30a18ebbc172bb0ae09e33a3740c6370428635 A	tests/house-expiry/night.test.ts
+:000000 100644 0000000000000000000000000000000000000000 0c0a2b21a9e42266847a866a3d5e8d1e457fc3a7 A	tests/house-expiry/regrab.test.ts
+Sun Dec 20 22:01:37 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   12G   13G  49% /
+night
+JSON report written to /home/user/workspace/house14824-out/out/house.json
+
+real	0m20.350s
+user	0m27.478s
+sys	0m1.589s
+exit=1
+Sun Dec 20 22:01:58 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   12G   13G  49% /
+regrab
+JSON report written to /home/user/workspace/house14824-out/out/regrab.json
+
+real	0m10.843s
+user	0m14.820s
+sys	0m1.187s
+exit=0
+Sun Dec 20 22:02:08 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   12G   13G  49% /
+types
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+tests/house-expiry/regrab.test.ts(57,15): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'HandsSlice'.
+  No index signature with a parameter of type 'string' was found on type 'HandsSlice'.
+tests/house-expiry/regrab.test.ts(88,12): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'HandsSlice'.
+  No index signature with a parameter of type 'string' was found on type 'HandsSlice'.
+
+real	0m8.419s
+user	0m26.692s
+sys	0m4.009s
+exit=1
+9adac9c6a8b658ec0f713e2d40bb3b4310c0f9d9082798f63dd88dcbfcf5502f  /home/user/workspace/house14824-out/out/house.json
+28d32af54b3528da6c245b2853a35aeb39bc534d4b37c4b3aac1513d246493f6  /home/user/workspace/house14824-out/out/regrab.json

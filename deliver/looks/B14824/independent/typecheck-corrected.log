@@ -1,0 +1,16 @@
+Sun Dec 20 22:02:48 UTC 2026
+1bc3e7c718d78a513704ec7bb333b9602cbffde3 0e928d4591cb6e5062e65bdd78a08fd1d731bbe2 1d9e1e434ddb0d62ea1eaf8afc8775c9f8477a4e
+:100644 100644 0c0a2b21a9e42266847a866a3d5e8d1e457fc3a7 d204d0ff49887af162cddd7312ddad43523eac12 M	tests/house-expiry/regrab.test.ts
+A	tests/house-expiry/night.test.ts
+A	tests/house-expiry/regrab.test.ts
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   12G   13G  49% /
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+
+real	0m8.517s
+user	0m28.045s
+sys	0m2.891s
+exit=0
