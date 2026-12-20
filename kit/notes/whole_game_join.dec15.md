@@ -1725,3 +1725,8 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 - 7:29 PM heartbeat. B13651/B13667/B13668 (beer, stack.You.12 in stack.You.0): two private diffs mailed to the lead, NOT RUN (STATED: an on-top-of-pile variant, not proposed for production under B13668). No run on this machine. Now reading why the bounded search misses a same-height site. Free / 616 MiB, /dev/shm 881 MiB (MEASURED 7:27 PM). A real headset is UNKNOWN.
 
 - 7:39 PM heartbeat. B13691 advice mailed, read-only: of the three named, the let-go's 5 mm (letgo.ts:1079, :1243, :1300) bars the nearer place (STATED by reading; gaps MEASURED by the XR verifier, not by me); the fan outline no by distance; the own-money exemption admits the place in his pile. Rings and on-top drafts cancelled by the lead, NOT RUN, private. No run on this machine. Free / 616 MiB, /dev/shm 881 MiB (MEASURED). A real headset is UNKNOWN.
+
+- 7:56 PM MT B13711 source triage, no runs (STATED by reading unless marked). Base b7105f709 in RAM only.
+  MEASURED: src/game, config, src/talk, src/sound trees byte-equal 48a7e2ca..b7105f709.
+  MEASURED by diff: be21c57bd changed exported pressPose non-ready; 8fa70cb49 restores it; controller test helpers call it (530 vs 504 group). Run result on b7105f709 UNKNOWN.
+  STATED: show_cards_to now needs five held and no whole-face screen; watch waitForClear has no timer. A real headset is UNKNOWN.
