@@ -182,6 +182,8 @@ interface Hand extends HandPose {
   stackPress?: [number, number];
   // Use the eye at the press or last actual drag, not the moving camera.
   stackEye?: Vec3;
+  /** Screen endpoint paired with the sightline of this held stack. */
+  stackAim?: [number, number];
 }
 interface State {
   tick: number;
@@ -3006,6 +3008,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     h.tookTurn = shape.kind === "boombox" || shape.kind === "stack" ? yawAbout(shape.q) : null;
     const lift = shape.kind === "boombox" && shape.where === "table" ? boomLift(world) : 0.012;
     delete h.cashMove;
+    delete h.stackAim;
     if (isCash(shape)) h.stackPress = [s.x, s.y];
     else delete h.stackPress;
     // A visible roll taken during a wager return is in the same reach.
@@ -5610,6 +5613,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       }
       // Use the same slop as an inspected card. The first real drag is a
       // carry move too, including its cash stroke timing.
+      const regripping = !!h.regrab;
       if (h.regrab && s.button && Math.hypot((clamp(event.x, -1, 1) - h.regrab.x) * aspect, clamp(event.y, -1, 1) - h.regrab.y) > 0.02) {
         delete h.regrab;
         h.mode = "carry";
@@ -5626,7 +5630,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         if (h.stackPress && desktopStack(item) && s.button &&
             s.buttonHand === side && world.hands[side].holds === h.holds &&
             !s.pressReach && !s.leanTo && !s.recline && !s.looking && !s.watchUp &&
-            (h.stackEye || !len(s.lean) || s.reachReturn === side) && !s[other(side)].holds) h.stackEye = [...headAt];
+            (h.stackEye || !len(s.lean) || s.reachReturn === side) && !s[other(side)].holds) {
+          // A press on the raised bundle can resume the parked drag.
+          // Only its own endpoint belongs to that eye, not a fresh aim.
+          if (!regripping || !h.stackEye || h.stackAim?.[0] !== event.x || h.stackAim[1] !== event.y)
+            h.stackEye = [...headAt];
+          h.stackAim = [event.x, event.y];
+        }
         // A roll reached for from the seat has finished its pickup lean.
         // A new drag belongs to the eye the player can see from now, not
         // the one at button-down. Keep that eye while the shoulder follows.
