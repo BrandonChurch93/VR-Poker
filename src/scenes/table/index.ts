@@ -968,7 +968,7 @@ export const tableSystem = ({ namedMoveReplay = false, startMoney }: {
     // A glass held up, a clink, a man's sip out of his own glass (drinks.ts; B8051).
     stepDrinks(world, safeTick, clock.tickHz);
     // Settled debris waits for a safe gap, never holding up the next hand.
-    stepBroken(world, inputs?.head, safeTick, clock, inputs?.headsetField ? undefined : inputs?.desktopFovYDegrees);
+    stepBroken(world, inputs?.head, safeTick, clock, inputs?.headsetField ? undefined : inputs?.desktopFovYDegrees, inputs?.hands);
     restoreMountedProps(world, inputs, safeTick);
     bringBackStrays(things, safeTick, clock, "floor");
     checkRockets(things, lifted);

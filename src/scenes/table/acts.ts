@@ -15,7 +15,8 @@
 //   Kit 13 §§5–7: a new player vessel is a purchase, not a stray. A man's own glass is his to replace.
 //   Until tidied between hands, brokendraw.ts draws the pieces, even for purchases.
 import type { ClockNumbers } from "../../core/tick";
-import type { Pose, Thing, ThingsSlice, Vec3, World } from "../../core/world";
+import type { Inputs, Pose, Thing, ThingsSlice, Vec3, World } from "../../core/world";
+import { litLighterOf } from "../../shop/things";
 import { hyp3, hyp4 } from "./hyp";
 import { kindOf, qTurn, qUnit } from "./kinds";
 import { tidyBrokenPours, tidyIntactPours } from "./pour";
@@ -30,8 +31,8 @@ const byId = (things: ThingsSlice, id: string): Thing | undefined => things.list
 export const sayTaken = (things: ThingsSlice, id: string, tick: number): void => {
   const t = byId(things, id);
   if (!t || t.heldBy === null || !t.data) return;
-  // A pack can be served straight to the floor. Never sweep an untouched delivery.
-  if (t.kind === "dart" && typeof t.data.bought === "string") t.data.takenTick = tick;
+  // A delivery can go straight to the floor. Only a pickup arms this particular piece.
+  if (t.kind === "lighter" || (t.kind === "dart" && typeof t.data.bought === "string")) t.data.takenTick = tick;
   if (t.data.spot === "pot" && (t.kind === "stack" || t.kind === "roll" || t.kind === "keys")) {
     // Only a real pickup arms recovery. Acceptance of a bet is not a pickup.
     if (t.kind !== "keys" && t.owner === null) t.data.potTakeRest = 0;
@@ -86,8 +87,23 @@ function unseenOnFloor(world: World, t: Thing, head?: Pose, fovY?: number) {
   return !!sight(head, fovY)?.outside(...t.p, radius) && !!sight(world.hands?.head, fovY)?.outside(...t.p, radius);
 }
 
+// A dropped lighter isn't a free return. A new reach can already be on its way even
+// though the fingers haven't closed. Keep the flame's own lighter, not every spare.
+function abandonedLighter(world: World, t: Thing, hands?: Inputs["hands"]): boolean {
+  const { id, data } = t, shop = world.shop;
+  if (t.owner !== "You" || !Number.isFinite(data.takenTick) || data.path || data.open ||
+      data.takeSince != null || data.jolt != null || data.scripted || data.script ||
+      shop.takeOff?.thing === id || shop.kept?.some(k => k.id === id) || shop.taken?.includes(id)) return false;
+  if (data.bought === undefined ? id !== "lighter" : data.bought !== id || data.item !== "lighter") return false;
+  for (const side of ["left", "right"] as const) {
+    if (world.hands[side].holds === id || hands?.[side].pendingPickup === id || hands?.[side].holds === id) return false;
+  }
+  return !shop.lighterLit || (shop.lighterThing !== id && litLighterOf(world) !== t);
+}
+
 /** Broken and fallen things (kit/13 §7), after the free things step and before the strays come back. */
-export const stepBroken = (world: World, head: Pose | undefined, tick: number, clock: ClockNumbers, desktopFovY?: number): void => {
+export const stepBroken = (world: World, head: Pose | undefined, tick: number, clock: ClockNumbers,
+  desktopFovY?: number, handsInput?: Inputs["hands"]): void => {
   const things = world.things;
   for (const t of things.list) {
     // Only this fallen dart, not its order. Keep it playable through the hand
@@ -96,6 +112,8 @@ export const stepBroken = (world: World, head: Pose | undefined, tick: number, c
         typeof t.data?.bought === "string" && Number.isFinite(t.data.takenTick) && !t.data.path &&
         unseenOnFloor(world, t, head, desktopFovY)) takeAway(t);
     if (!t || !t.data) continue;
+    if (t.kind === "lighter" && t.where === "floor" && t.asleep && t.heldBy === null &&
+        unseenOnFloor(world, t, head, desktopFovY) && abandonedLighter(world, t, handsInput)) takeAway(t);
     if (t.kind === "glass" && t.data.glassDebris && world.game.view?.stage === "none" && world.game.view.handNumber > 0) {
       const input = sight(head, desktopFovY), hands = sight(world.hands?.head, desktopFovY);
       if (input && hands) {
