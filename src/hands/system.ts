@@ -1112,7 +1112,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
         m.shown = { p: m.shown?.p ?? was.wrist.p, q: m.shown?.q ?? was.wrist.q, since: tick };
       }
     }
-    if (!m.chain && st.holds === null)
+    if (!m.chain && st.holds === null && !m.recoveryStep && !m.recovering && !m.awaitingOpen)
       for (const one of pullsNow) {
         if (one.heldBy !== null || inPinch < one.pinchOn || dist(st.wrist.p, one.p) > one.grabM) continue;
         const up = rot(m.real.q, rot(chainGripFor(side).thingInHand.q, [0, 1, 0]));

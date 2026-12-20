@@ -345,19 +345,29 @@ const stepLamp = (world: World, inputs: Inputs, tick: number, ctx: Ctx, rows: Ro
 
   // The chain. A hand has hold of it when the hands system says so, or when it pinches at the handle.
   const holdsChain = (side: HandSide) => world.hands[side].holds === CHAIN_THING;
+  const canPull = (side: HandSide) => {
+    const m = world.hands.more[side];
+    return world.hands[side].tracked && !m.recoveryStep && !m.recovering && !m.awaitingOpen;
+  };
   if (l.chainHeldBy === null) {
     const handle = lampPlaces(room).handle;
     for (const side of HAND_SIDES) {
       const h = world.hands[side];
-      if (!isFiniteVec3(h.wrist.p)) continue;
+      if (!canPull(side) || !isFiniteVec3(h.wrist.p)) continue;
       const pinchOk = Number.isFinite(h.pinch) && h.pinch >= T.pinchOn;
-      if (holdsChain(side) || (h.tracked && h.holds === null && pinchOk && distance(h.wrist.p, handle) <= T.grabM)) {
+      if (holdsChain(side) || (h.holds === null && pinchOk && distance(h.wrist.p, handle) <= T.grabM)) {
         l.chainHeldBy = side;
         l.chainGrabY = h.wrist.p[1];
         l.chainPull = 0;
         break;
       }
     }
+  } else if (!canPull(l.chainHeldBy)) {
+    // Wrist correction isn't a stroke or a deliberate release. Cancel without a swing or sound.
+    l.chainHeldBy = null;
+    l.chainGrabY = 0;
+    l.chainPull = 0;
+    l.chainArmed = true;
   } else {
     const h = world.hands[l.chainHeldBy];
     if (!holdsChain(l.chainHeldBy) && (!Number.isFinite(h.pinch) || h.pinch < T.pinchOff)) chainLetGo(world, tick, ctx);
