@@ -1,0 +1,38 @@
+
+ RUN  v4.1.12 /home/user/workspace/privateHouse
+
+stdout | tests/house-cancel/night.test.ts > right holds the house card, left selects lighter and backs out; sleep at home before one ante
+HOUSE_CANCEL {"trace":[{"tick":250,"phase":"waiting","p":[0.005,0.7404999999999999,0.286],"q":[0,0,0,1],"asleep":true,"gapM":0,"cash":200,"pot":30,"pending":{"actor":"You","what":"ante"}},[280,"shop.card.pick","lying",null,null,"right",null,0.002674217582693015,[0.3948228491319145,0.17516236455174639],"grid",null],[405,"shop.tile:lighter","held","right","house_card","left","shop.tile:lighter",0.00338283446544628,[0.19600021946961294,0.6727498365465392],"detail","lighter"],[507,"shop.back","held","right","house_card","left","shop.back",0.0033828257511934363,[0.6999997774047999,0.3475000255410594],"grid",null],[594,"shop.card.put","open on the felt",null,null,null,null,null,null,"grid",null],{"tick":594,"phase":"return","p":[0.005,0.7601281442524417,0.286],"q":[0.15299172635929886,-0.02235326637880021,0.9871661468709133,0.03996075099187334],"asleep":false,"gapM":0,"cash":200,"pot":30,"pending":{"actor":"You","what":"ante"}},{"tick":604,"phase":"return","p":[0.005,0.7404999999999999,0.286],"q":[0,0,0,1],"asleep":true,"gapM":0,"cash":200,"pot":30,"pending":{"actor":"You","what":"ante"}},{"tick":809,"phase":"return","p":[0.005,0.7404999999999999,0.286],"q":[0,0,0,1],"asleep":true,"gapM":0,"cash":200,"pot":30,"pending":{"actor":"You","what":"ante"},"lagM":0},[987,"ante","ante",10]],"stats":{"hands":0.005969192106036084,"head":0.2044551455603468,"under":0,"arm":0.5797559284756475,"skin":0.0017666045411280067,"thumb":0,"blend":6,"held":313,"seated":307,"touch":24,"lift":0.3021575999999999,"sleepDrift":0},"reach":{"take:left:take":{"tick":251,"arm":0.4407096549884062,"wrist":[-0.14,0.825,0.52],"head":[0,1.2,0.9],"over":0},"take:right:take":{"tick":302,"arm":0.5797559284756475,"wrist":[0.0466697,0.7660931,0.4125764],"head":[0,1.2,0.9],"over":42},"take:left:idle":{"tick":312,"arm":0.4407096549884062,"wrist":[-0.14,0.825,0.52],"head":[0,1.2,0.9],"over":0},"take:right:idle":{"tick":312,"arm":0.5786636961097007,"wrist":[0.0457087,0.7660931,0.4141802],"head":[0,1.2,0.9],"over":1},"take:left:look":{"tick":313,"arm":0.4407096549884062,"wrist":[-0.14,0.825,0.52],"head":[0,1.2,0.9],"over":0},"take:right:look":{"tick":313,"arm":0.5786636961097007,"wrist":[0.0457087,0.7660931,0.4141802],"head":[0,1.2,0.9],"over":11},"take:left:wait":{"tick":337,"arm":0.4407096549884062,"wrist":[-0.14,0.825,0.52],"head":[0,1.2,0.9],"over":0},"take:right:wait":{"tick":337,"arm":0.48836461788299124,"wrist":[0.1,0.91,0.44],"head":[0,1.2,0.9],"over":0},"use:left:tap_card":{"tick":361,"arm":0.4407096549884062,"wrist":[-0.14,0.825,0.52],"head":[0,1.2,0.9],"over":0},"use:right:tap_card":{"tick":361,"arm":0.48836461788299124,"wrist":[0.1,0.91,0.44],"head":[0,1.2,0.9],"over":0},"use:left:idle":{"tick":461,"arm":0.4407096549884062,"wrist":[-0.14,0.825,0.52],"head":[0,1.2,0.9],"over":0},"use:right:idle":{"tick":461,"arm":0.48836461788299124,"wrist":[0.1,0.91,0.44],"head":[0,1.2,0.9],"over":0},"return:left:put":{"tick":564,"arm":0.4407096549884062,"wrist":[-0.14,0.825,0.52],"head":[0,1.2,0.9],"over":0},"return:right:put":{"tick":594,"arm":0.5787077702327229,"wrist":[0.0457087,0.766,0.4141802],"head":[0,1.2,0.9],"over":24},"return:left:idle":{"tick":612,"arm":0.4407096549884062,"wrist":[-0.14,0.825,0.52],"head":[0,1.2,0.9],"over":0},"return:right:idle":{"tick":612,"arm":0.5455530118488395,"wrist":[0.0457087,0.7829969,0.4441802],"head":[0,1.2,0.9],"over":0},"return:left:rest":{"tick":613,"arm":0.4407096549884062,"wrist":[-0.14,0.825,0.52],"head":[0,1.2,0.9],"over":0},"return:right:rest":{"tick":613,"arm":0.5452320373248899,"wrist":[0.0458859,0.7833258,0.444319],"head":[0,1.2,0.9],"over":0}},"proxies":{},"grab":281,"release":594,"slept":604,"beforeAnte":[{"do":"thing","name":"buy.card","man":null,"happenedTick":279}],"payments":[10],"moves":[{"do":"push_stacks","stacks":1}],"skipped":[],"faults":{"reach":270},"final":{"tick":1861,"phase":"ante","p":[0.005,0.7404999999999999,0.286],"q":[0,0,0,1],"asleep":true,"gapM":0,"cash":190,"pot":40,"pending":{"actor":"You","what":"turn"}}}
+
+ ❯ |unit| tests/house-cancel/night.test.ts (1 test | 1 failed) 8989ms
+   × right holds the house card, left selects lighter and backs out; sleep at home before one ante 8887ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/house-cancel/night.test.ts > right holds the house card, left selects lighter and backs out; sleep at home before one ante
+AssertionError: expected { reach: 270 } to deeply equal {}
+
+- Expected
++ Received
+
+- {}
++ {
++   "reach": 270,
++ }
+
+ ❯ tests/house-cancel/night.test.ts:180:20
+    178|     expect(stats.seated).toBeGreaterThan(0);
+    179|     expect(stats.touch).toBeGreaterThanOrEqual(2);
+    180|     expect(faults).toEqual({});
+       |                    ^
+    181|   } finally {
+    182|     console.log("HOUSE_CANCEL", JSON.stringify({ trace, stats, reach, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  21:49:58
+   Duration  17.07s (transform 6.67s, setup 0ms, import 7.78s, tests 8.99s, environment 0ms)
+

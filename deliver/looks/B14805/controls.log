@@ -1,0 +1,18 @@
+
+ RUN  v4.1.12 /home/user/workspace/house
+
+stdout | tests/hands.scripted-card.test.ts > felt card: cancel, purchase, squeeze the delivered lighter, release and play the ante
+CARD {"trace":[[298,"shop.card.pick","lying","right","shop.tile:dice",0.0033827922309527005],[400,"shop.tile:lighter","open on the felt","right","shop.tile:lighter",0.0033827790886691075],[505,"shop.back","open on the felt","right","shop.back",0.003382807646888744],[606,"shop.tile:lighter","open on the felt","right","shop.tile:lighter",0.0033827790886691075],[708,"shop.buy","open on the felt","right","shop.buy",0.003382864746551773],[810,"shop.back","open on the felt","right","shop.back",0.003382807646888744],[828,"spent",10],[1361,"delivery","bought.1",[0.23,0.7746999999999999,0.13],"right"],[1477,"lit"],[1572,"released",[0.23,0.7746999999999999,0.13]]],"arm":0.540000058347182,"lean":0.16017019999999993,"spent":[["lighter","house",10]],"bought":[{"uid":"bought.1","item":"lighter","tick":1360}],"lit":true,"paid":1,"pending":{"actor":"You","what":"turn"},"tick":2627,"skipped":[],"left":null,"right":null}
+
+stdout | tests/hands.scripted-card.test.ts > held card: only the other index can select and cancel; bad targets and timings skip
+CARD {"trace":[[281,"shop.card.pick","lying","left",null,0.002674213522299216],[407,"shop.tile:lighter","held","right","shop.tile:lighter",0.0033828615590267563],[509,"shop.back","held","right","shop.back",0.00338278090666895],[596,"shop.card.put","open on the felt",null,null,null]],"arm":0.48836461788299124,"lean":1.1102230246251565e-16,"spent":[],"bought":[],"lit":false,"paid":0,"pending":{"actor":"You","what":"ante"},"tick":631,"skipped":["250: {\"do\":\"tap_card\",\"hand\":\"right\",\"target\":\"buy\"}","250: {\"do\":\"tap_card\",\"hand\":\"right\",\"target\":{\"item\":\"missing\"}}","250: {\"do\":\"squeeze\",\"hand\":\"right\",\"seconds\":-1}","361: {\"do\":\"tap_card\",\"hand\":\"left\",\"target\":{\"item\":\"lighter\"}}","361: {\"do\":\"tap_card\",\"hand\":\"right\",\"target\":{\"item\":\"missing\"}}","361: {\"do\":\"tap_card\",\"hand\":\"right\",\"target\":\"buy\"}"],"left":null,"right":null}
+
+ ✓ |unit| tests/hands.scripted-card.test.ts (2 tests) 7132ms
+   ✓ felt card: cancel, purchase, squeeze the delivered lighter, release and play the ante  5923ms
+   ✓ held card: only the other index can select and cancel; bad targets and timings skip  1168ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  21:50:15
+   Duration  11.23s (transform 3.09s, setup 0ms, import 3.90s, tests 7.13s, environment 0ms)
+
