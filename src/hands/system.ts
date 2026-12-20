@@ -1261,9 +1261,11 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
   };
 
   /** The watch on the left wrist: up when its back faces the eyes; a fingertip of the right hand presses it. */
-  const stepWatch = (world: World, tick: number, ctx: Ctx) => {
+  const stepWatch = (world: World, tick: number, ctx: Ctx, inputs: Inputs) => {
     const more = moreOf(world);
     const w = more.watch;
+    const clearIndex = w.clearIndex;
+    if (clearIndex) delete w.clearIndex;
     const left = world.hands.left;
     const head = world.hands.head;
     const valid = finiteBounded3(head.p) && finiteBounded3(left.wrist.p) && finiteBounded3(world.hands.right.wrist.p);
@@ -1286,6 +1288,26 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     if (tracked && (w.up || w.waitForClear || returning)) {
       const spot = touchedSpot(ctx.config, toLocal(left.wrist, tip), world.ui.helpOpen, left.wrist);
       if (returning) {
+        // A tracked pointing hand can keep the grab interlock closed indefinitely:
+        // its last three fingers are curled. Only a fresh index crossing into the
+        // dial counts. Check both samples against the CURRENT real wrist, so
+        // neither catch-up nor moving the watch onto a still finger can tap it.
+        // Never arm a hold, a controller or a grab through this path.
+        const r = inputs.hands.right;
+        if (w.up && !more.right.recoveryStep && world.hands.right.holds === null &&
+            inputs.hands.left?.joints?.length === 25 * 7 && r?.joints?.length === 25 * 7) {
+          const measured = jointPlace(r.joints, JOINT["index-finger-tip"]);
+          const dial = more.left.real;
+          if (finiteBounded3(measured)) {
+            const actual = touchedSpot(ctx.config, toLocal(dial, measured), world.ui.helpOpen, dial);
+            if (!spot && !actual) {
+              delete w.waitForClear;
+              w.clearIndex = measured;
+            } else if (clearIndex && !w.waitForClear && !more.left.recovering && spot === "watch" && actual === "watch" &&
+                     r.pinch <= T.releasePinch && r.curl?.[1] <= T.releaseFist &&
+                     !touchedSpot(ctx.config, toLocal(dial, clearIndex), world.ui.helpOpen, dial)) touching = "watch";
+          }
+        }
         if (spot) w.waitForClear = true;
       } else {
         if (!spot) delete w.waitForClear;
@@ -1364,7 +1386,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       }
       // the watch reads the two hands, the head and whether the help is open; with none of them changed and no held press running, it stays as it is
       const w = more.watch;
-      if (!(allSkipped && headStill && w.helpOpen === world.ui.helpOpen && (w.touching === null || w.given))) stepWatch(world, safeTick, ctx);
+      // Joint positions (and loss of joint input) can change without changing the wrist or the five curls.
+      const sampling = w.clearIndex || (w.up && (more.left.awaitingOpen || more.right.awaitingOpen) && inputs.hands.right?.joints);
+      if (sampling || !(allSkipped && headStill && w.helpOpen === world.ui.helpOpen && (w.touching === null || w.given))) stepWatch(world, safeTick, ctx, inputs);
     },
     // Drawing (three.js is loaded in ./built and ./draw, not here). In a browser: the two built clay hands of the
     // tier (./built.ts). A file that does not load is an error thrown from here, by name: no stand-in is drawn in

@@ -143,6 +143,8 @@ export interface WatchMore {
   touchingSince: number;
   /** A lost watch contact cannot count again until the tracked fingertip leaves the controls. */
   waitForClear?: boolean;
+  /** Last measured right index, only while both it and the drawn finger were clear of the raised watch during recovery. */
+  clearIndex?: Vec3;
   /** A held item has already been given for this touch. */
   given: boolean;
   /** The tick of the last accepted watch.help tap (-1 before any), for tap debounce. */
