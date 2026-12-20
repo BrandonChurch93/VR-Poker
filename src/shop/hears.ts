@@ -1331,13 +1331,19 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
   return out;
 };
 
+interface HeardPour {
+  man: ManName;
+  act: HeardAct;
+  order: string | null;
+}
+
 /**
  * The pours of this tick: every row of world.things.happened that says a glass or a bottle lost drink ("spill",
  * src/scenes/table/glass.ts) while a hand of the player held it at a man. One hold of one thing wets one man once.
  */
-export const poursHeard = (world: Readonly<World>, mem: WorkMemory): { man: ManName; act: HeardAct }[] => {
+export const poursHeard = (world: Readonly<World>, mem: WorkMemory): HeardPour[] => {
   const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
-  const out: { man: ManName; act: HeardAct }[] = [];
+  const out: HeardPour[] = [];
   for (const row of rows) {
     if (!row || row.what !== "spill") continue;
     const side = SIDES.find((s) => world.hands?.[s]?.holds === row.id);
@@ -1350,7 +1356,10 @@ export const poursHeard = (world: Readonly<World>, mem: WorkMemory): { man: ManN
     const key = `${row.id}@${world.hands?.more?.[side]?.grabbedAt ?? -1}@${man}`;
     if (mem.poured.has(key)) continue;
     mem.poured.add(key);
-    out.push({ man, act: thing.kind === "whiskey_bottle" ? { use: { item: "whiskey_bottle", kind: "pour_on_man", man } } : { hand: { kind: "drink_splash", man, soundId: "liquid.poured" } } });
+    const whiskey = thing.kind === "whiskey_bottle";
+    const order = whiskey && thing.where === "hand" && thing.heldBy === side && !thing.data?.broken &&
+      boughtUidOf(thing) === row.id ? row.id : null;
+    out.push({ man, order, act: whiskey ? { use: { item: "whiskey_bottle", kind: "pour_on_man", man } } : { hand: { kind: "drink_splash", man, soundId: "liquid.poured" } } });
   }
   return out;
 };

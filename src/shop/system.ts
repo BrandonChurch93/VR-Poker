@@ -1113,11 +1113,16 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           engine.raiseTableName("peanut.eat");
         }
         // A glass or a bottle the hand poured out at a man: the table's own row "spill".
-        for (const { man, act } of poursHeard(world, workMemory)) {
+        for (const { man, act, order } of poursHeard(world, workMemory)) {
           note("pour", "hand" in act ? act.hand : act.use);
           if ("hand" in act) engine.handOnMan(act.hand);
-          else if (usableNow(engine, act.use.item)) giveUse(engine, act.use);
-          else engine.handOnMan({ kind: "drink_splash", man, soundId: "liquid.poured" });
+          else if (usableNow(engine, act.use.item)) {
+            // Unlike a scripted use, a spill has a known source. Stock or stale bottles still wet the
+            // man, but never let Vince take a different purchase in place of the one that poured.
+            const loose = order === null ? null : engine.buying.looseItems.find(l =>
+              l.uid === order && l.itemId === act.use.item && !l.confiscatedByVince && !l.broken);
+            engine.useItem(act.use, loose ? { uid: loose.uid, kind: loose.itemId } : null);
+          } else engine.handOnMan({ kind: "drink_splash", man, soundId: "liquid.poured" });
         }
       }
 
