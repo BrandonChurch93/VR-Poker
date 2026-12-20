@@ -1,0 +1,24 @@
+     10 ✓ tests/beer-source/pour.test.ts
+      4 ✓ tests/case-entry-b14839/closure.test.ts
+      2 ✓ tests/dealt-drift-b14866/approach.test.ts
+      2 ✓ tests/empty-approach/guide.test.ts
+      2 ✓ tests/hands.mouse-beer.test.ts
+      1 ✓ tests/hands.qa5-beer-case.test.ts
+      1 ✓ tests/hands.qa5-scripted-beer.test.ts
+      4 ✓ tests/rank-arm/night.test.ts
+     14 ✓ tests/rank-interrupt/night.test.ts
+      1 ✓ tests/shop-release-intent/drop.test.ts
+      4 ✓ tests/shop-release-intent/plates.test.ts
+      4 ✓ tests/table.beer.test.ts
+      4 ✓ tests/table.beercap.test.ts
+ ✓ |unit| tests/shop-release-intent/plates.test.ts > right release cannot back; first fresh stroke can 15ms
+
+ Test Files  13 passed (13)
+      Tests  53 passed (53)
+   Start at  15:57:38
+   Duration  166.78s (transform 3.81s, setup 0ms, import 12.17s, tests 152.33s, environment 1ms)
+
+exit=0 elapsed=169s
+2026-12-20T16:00:24-07:00
+CLEAN after
+1ab52e14f4337a84c8687876ecdc4aab6e8b3de6b9de4adcd33c4ff65962dcd0  ../out/B14880/logs/adjacent.log

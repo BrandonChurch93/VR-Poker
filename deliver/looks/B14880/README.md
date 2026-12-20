@@ -20,3 +20,11 @@ Detached 478354a5b860175f1e2cdcd91d4d7bb4d22059d6 from lead/join-b14879, tree 23
 | Right | 1912 | 2239 | 2248 | 2664 | 182.00 mm | 0 |
 
 The opener settled at a free position away from the obstructed pointer. Seven left-route and six right-route proxy entries remain in the log. These cases do not establish exact pointer placement, no proxy contacts, a headset trial or clearance of a separate strict gate. No parked money, house-tab or other fault reruns.
+
+## Remaining checks
+
+Both room shader tests passed on the same clean SHA. Rough compiled 142 and linked 71 (29,169 ms); film compiled 216 and linked 108 (179,054 ms). Each had zero shader, console shader and GL errors, visible wall color and the developed print drawn.
+
+The adjacent invocation passed 53/53 across 13 files. Mouse beer and the two QA5 beer cases 4; table beer and cap 8; beer-source 10; case-entry 4; drift 2; empty approach 2; ranking arm and interruptions 18; shop release intent 5. The scripted and high-level purchase/use paths are controls, not evidence of physical input. Full verbose adjacent.log.gz verified by decompression and byte comparison.
+
+Total **60/60 selected tests** across 16 files, not a full-suite clearance. Typecheck passed. Fresh build:play stamped the exact SHA with no changes. Strict localhost hostcheck 14/14 on that package, first load 7,398,410 bytes and total 143,810,401 bytes. cleanBuild=false denotes --skip-build reusing this immediately preceding build. No publication or live-host test. Stock determinism 6/6. No test, build or install retry, resource failure or threshold override.
