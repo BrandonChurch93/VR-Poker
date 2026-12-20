@@ -1,0 +1,60 @@
+> vr-poker@0.0.0 test
+> vitest run tests/fuse-comeback-b14861/night.test.ts --reporter=verbose
+
+
+ RUN  v4.1.12 /home/user/workspace/case
+
+stdout | tests/fuse-comeback-b14861/night.test.ts > printed orders, a held lighter at a resting fuse, real returns, fold, payout and next ante
+FUSE {"tick":4388,"holds":["bought.2",null],"pending":{"actor":"You","what":"turn"},"shop":["buy.card","buy.firecrackers","buy.lighter"],"heard":[],"marks":[[792,"carried stack.You.14",[null,null],null],[1703,"before orders",[null,null],{"hand":1,"pot":40,"money":190,"row":["card.22","card.10","card.3","card.6","card.14"]}],[2105,"shop.category:Bad ideas",[null,"house_card"],190],[2233,"shop.tile:firecrackers",[null,"house_card"],190],[2361,"shop.buy",[null,"house_card"],170],[2489,"shop.back",[null,"house_card"],170],[2617,"shop.category:Buy it again",[null,"house_card"],170],[2745,"shop.tile:lighter",[null,"house_card"],170],[2873,"shop.buy",[null,"house_card"],160],[3001,"shop.back",[null,"house_card"],160],[3417,"served",[null,null],[[0.21,0.74715,0.15],[-0.17,0.7746999999999999,0.04]]],[3417,"dealt",[null,null],{"hand":1,"pot":40,"money":160,"row":["card.22","card.10","card.3","card.6","card.14"]}],[3661,"take firecrackers",[null,"bought.1"],[0.2781662,0.7770632,0.3123044]],[4117,"laid",[null,null],[-0.11775265811226612,0.74745,0.4083463290508229]],[4388,"take lighter",["bought.2",null],[-0.2617207,0.8046999,0.2668967]]],"jolts":[],"returns":[],"changes":[[1770,"card.3",[0.0017024578389552892,0.74015,0.44171783026300787],[0,0.418],[null,"house_card"],[0.0004643,0.7612751,0.2717184]],[1770,"card.6",[0.07569233026437756,0.74015,0.44141938630173266],[0.074,0.418],[null,"house_card"],[0.0004643,0.7612751,0.2717184]]],"burned":[[1,[]]],"gone":[],"game":[{"kind":"ante_paid","seat":"Donnie","stacks":1,"dollars":10,"allIn":false,"tick":192,"hand":1},{"kind":"ante_paid","seat":"Vince","stacks":1,"dollars":10,"allIn":false,"tick":222,"hand":1},{"kind":"ante_paid","seat":"Sal","stacks":1,"dollars":10,"allIn":false,"tick":252,"hand":1},{"kind":"ante_paid","seat":"You","stacks":1,"dollars":10,"allIn":false,"tick":768,"hand":1},{"kind":"deal_started","tick":1068,"hand":1},{"kind":"deal_done","seatsDealt":["Donnie","You","Vince","Sal"],"tick":1069,"hand":1},{"kind":"move","seat":"Donnie","round":"before_draw","move":"check","stacks":0,"dollars":0,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":{"code":"weak_checks","words":"he holds less than a pair and no bluff came up, so he checks"},"tick":1642,"hand":1},{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"firecrackers","tick":2291,"hand":1},{"kind":"money_spent","to":"house","stacks":1,"dollars":10,"what":"lighter","tick":2884,"hand":1}],"inputs":[[313,"Tab",true],[315,"Tab",false],[327,"point",-0.39176825282485633,-0.634456620908233,60,50,true],[437,"button",true],[529,"point",-0.058415832468065525,-0.4920730313512661,85,50,true],[664,"button",false],[1703,"Tab",true],[1705,"Tab",false],[1715,"point",0.005863083491253875,-0.7185403580024775,24,10,false],[1749,"button",true],[1851,"KeyF",true],[1853,"KeyF",false],[1923,"Tab",true],[1925,"Tab",false],[1935,"button",false],[1977,"point",0.2794406631242197,-0.12100063201848714,24,10,false],[2011,"button",true],[2013,"button",false],[2105,"point",0.20761179033660995,-0.19056720279138242,24,10,false],[2139,"button",true],[2141,"button",false],[2233,"point",0.23627636005299835,-0.2568271215276201,24,10,false],[2267,"button",true],[2269,"button",false],[2361,"point",0.23425819821099103,-0.31257534817760185,24,10,false],[2395,"button",true],[2397,"button",false],[2489,"point",0.06549666406480714,-0.10108387100230944,24,10,false],[2523,"button",true],[2525,"button",false],[2617,"point",0.0652679139674743,-0.17457575791719437,24,10,false],[2651,"button",true],[2653,"button",false],[2745,"point",0.23627636005299835,-0.2568271215276201,24,10,false],[2779,"button",true],[2781,"button",false],[2873,"point",0.23425819821099103,-0.31257534817760185,24,10,false],[2907,"button",true],[2909,"button",false],[3001,"Tab",true],[3003,"Tab",false],[3013,"button",true],[3015,"KeyF",true],[3017,"KeyF",false],[3027,"KeyF",true],[3029,"KeyF",false],[3039,"KeyF",true],[3041,"KeyF",false],[3051,"point",0.005863083491253875,-0.7185403580024775,24,10,false],[3085,"button",false],[3417,"point",0.20628445940112922,-0.5488344949625056,24,10,false],[3451,"KeyE",true],[3511,"point",0.3195150390093238,-0.7020425563189862,18,10,false],[3539,"point",0.3195150390093238,-0.7020425563189862,6,10,false],[3555,"button",true],[3571,"KeyE",false],[3661,"point",-0.15743597438032492,-0.8353506880566434,24,10,false],[3695,"button",false],[4117,"Tab",true],[4119,"Tab",false],[4129,"point",-0.148238166187814,-0.4152422327138437,24,10,false],[4163,"KeyE",true],[4223,"point",-0.28106960355228877,-0.5962825817383534,18,10,false],[4251,"point",-0.28106960355228877,-0.5962825817383534,6,10,false],[4267,"button",true],[4298,"KeyE",false],[4388,"point",-0.14731728297898486,-1.0700126161591317,24,10,false]]}
+
+ ×  unit  tests/fuse-comeback-b14861/night.test.ts > printed orders, a held lighter at a resting fuse, real returns, fold, payout and next ante 13388ms
+   → dealt card.3: expected 0.023778852686331887 to be less than or equal to 0.001
+   → dealt card.6: expected 0.023480452220379245 to be less than or equal to 0.001
+   → in view -0.09065486924103672,0.7486522727272726,0.4782799392700178: expected 1.0700126161591317 to be less than or equal to 1
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/fuse-comeback-b14861/night.test.ts > printed orders, a held lighter at a resting fuse, real returns, fold, payout and next ante
+AssertionError: dealt card.3: expected 0.023778852686331887 to be less than or equal to 0.001
+ ❯ agree tests/fuse-comeback-b14861/night.test.ts:124:65
+    122|       expect([t.asleep,t.where,t.data.faceUp]).toEqual([true,"table",f…
+    123|       const [a,b]=homeOf(w.things,t)!.at;
+    124|       expect.soft(Math.hypot(t.p[0]-a,t.p[2]-b),label+" "+t.id).toBeLe…
+       |                                                                 ^
+    125|     }
+    126|     mark(label,{hand:view().handNumber,pot:view().potDollars,money:vie…
+ ❯ tests/fuse-comeback-b14861/night.test.ts:159:46
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL   unit  tests/fuse-comeback-b14861/night.test.ts > printed orders, a held lighter at a resting fuse, real returns, fold, payout and next ante
+AssertionError: dealt card.6: expected 0.023480452220379245 to be less than or equal to 0.001
+ ❯ agree tests/fuse-comeback-b14861/night.test.ts:124:65
+    122|       expect([t.asleep,t.where,t.data.faceUp]).toEqual([true,"table",f…
+    123|       const [a,b]=homeOf(w.things,t)!.at;
+    124|       expect.soft(Math.hypot(t.p[0]-a,t.p[2]-b),label+" "+t.id).toBeLe…
+       |                                                                 ^
+    125|     }
+    126|     mark(label,{hand:view().handNumber,pot:view().potDollars,money:vie…
+ ❯ tests/fuse-comeback-b14861/night.test.ts:159:46
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL   unit  tests/fuse-comeback-b14861/night.test.ts > printed orders, a held lighter at a resting fuse, real returns, fold, payout and next ante
+AssertionError: in view -0.09065486924103672,0.7486522727272726,0.4782799392700178: expected 1.0700126161591317 to be less than or equal to 1
+ ❯ point tests/fuse-comeback-b14861/night.test.ts:74:61
+     72|     const [a,b] = mouse.screenOf(p)!;
+     73|     inputs.push([w.tick,"point",a,b,n,rest,smooth]);
+     74|     expect(Math.max(Math.abs(a),Math.abs(b)), "in view "+p).toBeLessTh…
+       |                                                             ^
+     75|     const x0=x,y0=y;
+     76|     for(let i=1;i<=n;i++) {
+ ❯ tests/fuse-comeback-b14861/night.test.ts:169:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  22:28:36
+   Duration  20.01s (transform 5.33s, setup 0ms, import 6.28s, tests 13.39s, environment 0ms)

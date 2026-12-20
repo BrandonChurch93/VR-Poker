@@ -1,0 +1,32 @@
+> vr-poker@0.0.0 test
+> vitest run tests/fuse-comeback-b14861/ --reporter=verbose
+
+
+ RUN  v4.1.12 /home/user/workspace/case
+
+stdout | tests/fuse-comeback-b14861/night.test.ts > printed orders, both hands light a held string, real returns, fold, payout and next ante
+FUSE {"tick":3417,"holds":[null,null],"pending":{"actor":"You","what":"turn"},"shop":["buy.card","buy.firecrackers","buy.lighter"],"heard":[],"marks":[[792,"carried stack.You.14",[null,null],null],[1703,"before orders",[null,null],{"hand":1,"pot":40,"money":190,"row":["card.22","card.10","card.3","card.6","card.14"]}],[2105,"shop.category:Bad ideas",[null,"house_card"],190],[2233,"shop.tile:firecrackers",[null,"house_card"],190],[2361,"shop.buy",[null,"house_card"],170],[2489,"shop.back",[null,"house_card"],170],[2617,"shop.category:Buy it again",[null,"house_card"],170],[2745,"shop.tile:lighter",[null,"house_card"],170],[2873,"shop.buy",[null,"house_card"],160],[3001,"shop.back",[null,"house_card"],160],[3417,"served",[null,null],[[0.21,0.74715,0.15],[-0.17,0.7746999999999999,0.04]]]],"jolts":[],"returns":[],"game":[{"kind":"ante_paid","seat":"Donnie","stacks":1,"dollars":10,"allIn":false,"tick":192,"hand":1},{"kind":"ante_paid","seat":"Vince","stacks":1,"dollars":10,"allIn":false,"tick":222,"hand":1},{"kind":"ante_paid","seat":"Sal","stacks":1,"dollars":10,"allIn":false,"tick":252,"hand":1},{"kind":"ante_paid","seat":"You","stacks":1,"dollars":10,"allIn":false,"tick":768,"hand":1},{"kind":"deal_started","tick":1068,"hand":1},{"kind":"deal_done","seatsDealt":["Donnie","You","Vince","Sal"],"tick":1069,"hand":1},{"kind":"move","seat":"Donnie","round":"before_draw","move":"check","stacks":0,"dollars":0,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":{"code":"weak_checks","words":"he holds less than a pair and no bluff came up, so he checks"},"tick":1642,"hand":1},{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"firecrackers","tick":2291,"hand":1},{"kind":"money_spent","to":"house","stacks":1,"dollars":10,"what":"lighter","tick":2884,"hand":1}],"inputs":[[313,"Tab",true],[315,"Tab",false],[327,"point",-0.39176825282485633,-0.634456620908233,60,50,true],[437,"button",true],[529,"point",-0.058415832468065525,-0.4920730313512661,85,50,true],[664,"button",false],[1703,"Tab",true],[1705,"Tab",false],[1715,"point",0.005863083491253875,-0.7185403580024775,24,10,false],[1749,"button",true],[1851,"KeyF",true],[1853,"KeyF",false],[1923,"Tab",true],[1925,"Tab",false],[1935,"button",false],[1977,"point",0.2794406631242197,-0.12100063201848714,24,10,false],[2011,"button",true],[2013,"button",false],[2105,"point",0.20761179033660995,-0.19056720279138242,24,10,false],[2139,"button",true],[2141,"button",false],[2233,"point",0.23627636005299835,-0.2568271215276201,24,10,false],[2267,"button",true],[2269,"button",false],[2361,"point",0.23425819821099103,-0.31257534817760185,24,10,false],[2395,"button",true],[2397,"button",false],[2489,"point",0.06549666406480714,-0.10108387100230944,24,10,false],[2523,"button",true],[2525,"button",false],[2617,"point",0.0652679139674743,-0.17457575791719437,24,10,false],[2651,"button",true],[2653,"button",false],[2745,"point",0.23627636005299835,-0.2568271215276201,24,10,false],[2779,"button",true],[2781,"button",false],[2873,"point",0.23425819821099103,-0.31257534817760185,24,10,false],[2907,"button",true],[2909,"button",false],[3001,"Tab",true],[3003,"Tab",false],[3013,"button",true],[3015,"KeyF",true],[3017,"KeyF",false],[3027,"KeyF",true],[3029,"KeyF",false],[3039,"KeyF",true],[3041,"KeyF",false],[3051,"point",0.005863083491253875,-0.7185403580024775,24,10,false],[3085,"button",false]]}
+
+ ×  unit  tests/fuse-comeback-b14861/night.test.ts > printed orders, both hands light a held string, real returns, fold, payout and next ante 11564ms
+   → expected 0.023778852686331887 to be less than or equal to 0.001
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/fuse-comeback-b14861/night.test.ts > printed orders, both hands light a held string, real returns, fold, payout and next ante
+AssertionError: expected 0.023778852686331887 to be less than or equal to 0.001
+ ❯ agree tests/fuse-comeback-b14861/night.test.ts:105:45
+    103|       expect([t.asleep,t.where,t.data.faceUp]).toEqual([true,"table",f…
+    104|       const [a,b]=homeOf(w.things,t)!.at;
+    105|       expect(Math.hypot(t.p[0]-a,t.p[2]-b)).toBeLessThanOrEqual(.001);
+       |                                             ^
+    106|     }
+    107|     mark(label,{hand:view().handNumber,pot:view().potDollars,money:vie…
+ ❯ tests/fuse-comeback-b14861/night.test.ts:140:46
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  22:27:44
+   Duration  17.79s (transform 4.88s, setup 0ms, import 5.87s, tests 11.57s, environment 0ms)

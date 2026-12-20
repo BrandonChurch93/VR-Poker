@@ -1,0 +1,109 @@
+> vr-poker@0.0.0 test
+> vitest run tests/hands.mouse-string.test.ts tests/shop.section7-joined.test.ts tests/shop.seated-18.test.ts --maxWorkers=1 --reporter=verbose -t lights a purchased string|firecrackers by the guide|bought by the card.s press, laid
+
+
+ RUN  v4.1.12 /home/user/workspace/case
+
+stdout | tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > firecrackers by the guide's Light a fuse row: each sentence of the row is one step given here, in its order, and the fuse catches
+SEATED firecrackers (by the guide's Light a fuse row)
+  LAY: bought.1 firecrackers on hand at (0.271, 0.777, 0.312); bought.2 lighter on hand at (0.173, 0.883, 0.367)
+  NOT LEANED: not played
+  BY THE GUIDE: see USE
+  SAT BACK: see USE
+  USE "For the bottle rocket or the firecrackers." the firecrackers bought.1 and the lighter bought.2 served and at rest
+  USE "Hold E, press on it with the right hand and let go of E." held bought.1 by the right hand; sat back: right bought.1, left nothing
+  USE "Switch to your left hand with Tab and release the button." right bought.1, left nothing; the source: active left
+  USE "Hold E, press on the lighter and let go of E." held bought.2 by the left hand; sat back: right bought.1, left bought.2
+  USE "Press T to light it." lighter.flick@1967, table:activity bought.2 on You@1967; the lighter lit; the fuse not caught
+  USE "Point at the fuse." not caught in 120 ticks; the two 542 mm apart at the start, 159 mm at the least (the flame's reach 150 mm); wrists 229 mm apart; nothing; right bought.1, left bought.2
+  USE "The bottle rocket goes off." use.firecrackers.string not heard; right bought.1, left bought.2
+  USE "For the firecrackers, Tab back, release the button and press again." right bought.1, left bought.2; the source: active right, right carry, left latched; the string not caught
+  USE "Point at your left hand until the string catches." not caught in 240 ticks; the two 163 mm apart at the start, 155 mm at the least (the flame's reach 150 mm); wrists 233 mm apart; nothing; right bought.1, left bought.2
+  REACH: wrist at most 0.560 m from the shoulder carried by the head (the right wrist on 1645, holding bought.1, the head 0.000 m from the seat's; there h.mode carry, key E up or not told, wrist (0.265, 0.825, 0.387), shoulder by the head (0.200, 1.040, 0.900), shoulder by the source's lean (0.200, 1.040, 0.900) (its lean 0.000 m), from that shoulder 0.5600 m), 0.5600 m from the shoulder carried by the source's own lean (the right wrist on 1645, h.mode carry, holding bought.1, wrist (0.265, 0.825, 0.387), shoulder (0.200, 1.040, 0.900) (the source's lean 0.000 m, the head's 0.000 m)) against BOUND_FULL_M 0.790 m (reachM 0.71 + leanMostM 0.08), 0 wrist-ticks past BOUND_FULL_M from that shoulder (arm 0.56 m), 0 wrist-ticks more than 2 mm past the arm, lean at most 0.400 m, largest step of a wrist 36.7 mm; BOUND.on false, REACH.on false, HOVER.onArm true
+  INPUTS: E or Shift+E down@1456, button down@1560, E or Shift+E up@1576, Tab or Q down@1666, Tab or Q up@1668, button up@1678, E or Shift+E down@1742, button down@1846, E or Shift+E up@1877, T or tap G down@1967, T or tap G up@1987, Tab or Q down@2147, Tab or Q up@2149, button up@2159, button down@2169
+
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > lighter: E held and a press takes it, he sits back with it; T, T, F and T, and the button let go on Vince are printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > whiskey_bottle: E held and a press takes it, he sits back with it; T, T, F and T, and the button let go on Vince are printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > glass: E held and a press takes it, he sits back with it; T, T, F and T, and the button let go on Vince are printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > beer: E held and a press takes it, he sits back with it; T, T, F and T, and the button let go on Vince are printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > darts: E held and a press takes it, he sits back with it; T, T, F and T, and the button let go on Vince are printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > ball: E held and a press takes it, he sits back with it; T, T, F and T, and the button let go on Vince are printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > camera: E held and a press takes it, he sits back with it; T, T, F and T, and the button let go on Vince are printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > hairspray: E held and a press takes it, he sits back with it; T, T, F and T, and the button let go on Vince are printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > flare: E held and a press takes it, he sits back with it; T, T, F and T, and the button let go on Vince are printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > firecrackers: E held and a press takes it, he sits back with it; T, T, F and T, and the button let go on Vince are printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > bottle_rocket: E held and a press takes it, he sits back with it; T, T, F and T, and the button let go on Vince are printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > extinguisher: E held and a press takes it, he sits back with it; T, T, F and T, and the button let go on Vince are printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > clippers: E held and a press takes it, he sits back with it; the guide's Hold E and T at Donnie, then at Vince, nothing pressed before
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > tonic: E held and a press takes it, he sits back with it; the guide's Hold E and T at Donnie, then at Vince, nothing pressed before
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > clippers in the left hand: the guide's Hold E and T at Vince, nothing pressed before, is heard as use.clippers.hair.vince; then at the other man, printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > clippers in the right hand: the guide's Hold E and T at Donnie, nothing pressed before, is heard as use.clippers.mullet.donnie; then at the other man, printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > lighter by the LEFT hand (Tab first): E held and a press, he sits back; what the left hand took is printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > whiskey_bottle by the LEFT hand (Tab first): E held and a press, he sits back; what the left hand took is printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > glass by the LEFT hand (Tab first): E held and a press, he sits back; what the left hand took is printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > beer by the LEFT hand (Tab first): E held and a press, he sits back; what the left hand took is printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > dice by the LEFT hand (Tab first): E held and a press, he sits back; what the left hand took is printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > peanuts by the LEFT hand (Tab first): E held and a press, he sits back; what the left hand took is printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > darts by the LEFT hand (Tab first): E held and a press, he sits back; what the left hand took is printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > ball by the LEFT hand (Tab first): E held and a press, he sits back; what the left hand took is printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > quarters by the LEFT hand (Tab first): E held and a press, he sits back; what the left hand took is printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > camera by the LEFT hand (Tab first): E held and a press, he sits back; what the left hand took is printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > boombox by the LEFT hand (Tab first): E held and a press, he sits back; what the left hand took is printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > hairspray by the LEFT hand (Tab first): E held and a press, he sits back; what the left hand took is printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > flare by the LEFT hand (Tab first): E held and a press, he sits back; what the left hand took is printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > firecrackers by the LEFT hand (Tab first): E held and a press, he sits back; what the left hand took is printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > bottle_rocket by the LEFT hand (Tab first): E held and a press, he sits back; what the left hand took is printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > extinguisher by the LEFT hand (Tab first): E held and a press, he sits back; what the left hand took is printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > clippers by the LEFT hand (Tab first): E held and a press, he sits back; what the left hand took is printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > tonic by the LEFT hand (Tab first): E held and a press, he sits back; what the left hand took is printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > quarters: E held and a press takes the roll, he sits back with it; over the rail at his right T strikes it
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > dice: E held and a press on a die, he sits back; over open felt T
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > peanuts, a press on what is in the bowl: one peanut is made and held, the bowl is in no hand; F and T are printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > peanuts, a press on the bowl's rim: the bowl is taken and no peanut is made; he sits back with it
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > boombox: out of the picture from the seat; a drag on empty space, the pointer on its top, E and a press take it; T, T, Shift and T, T, F, Shift and T, T are printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > bottle_rocket in the right hand and the lighter in the left (Tab), both served: T flicks the lighter; the pointer brought to the other hand's thing is printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > firecrackers in the right hand and the lighter in the left (Tab), both served: T flicks the lighter; the pointer brought to the other hand's thing is printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > flare in the right hand and the lighter in the left (Tab), both served: T flicks the lighter; the pointer brought to the other hand's thing is printed
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > bottle_rocket by the guide's Light a fuse row: each sentence of the row is one step given here, in its order, and the fuse catches
+ ×  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > firecrackers by the guide's Light a fuse row: each sentence of the row is one step given here, in its order, and the fuse catches 8104ms
+   → use.firecrackers.string heard: expected -1 to be greater than or equal to 0
+ ↓  unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > every one of the eighteen has its row above
+stdout | tests/shop.section7-joined.test.ts > the string of firecrackers lit beside the player's own cards and money in a hand that is being played (kit/13-SHOP.md, section 5: "Cards and money near it jump"; section 7) > bought by the card's press, laid by the right hand between his row and his pile, lit: his real cards, stacks and roll jump, each is handed back by a man to its own place inside shop.returnSeconds of his taking it, the game's cards and pot are as they were, and the hand is played to its payout and the next deal
+MEASURED the string lit at (-0.132, 0.747, 0.372) on tick 1848, the hand at before_draw: 20 things lay within 0.25 m; 4 of the player's row cards, 12 of his stacks and 1 roll jumped more than 50 mm (the most 735.3 mm); other things that moved more than 50 mm: bought.1 (firecrackers, owner You, spot undefined) 68.5 mm, now 0.0 mm off, where away
+MEASURED the 17 jumped things of the player's all lay at their places again; the last 224 ticks (3.73 s) after the bang; shop.returnSeconds is 3 s, counted by the table from the man's taking each (its came_back row)
+MEASURED the hand played out: hand 1 ended on tick 5299 with Donnie $160, You $160, Vince $180, Sal $280; hand 2 lay dealt on tick 6491
+
+ ✓  unit  tests/shop.section7-joined.test.ts > the string of firecrackers lit beside the player's own cards and money in a hand that is being played (kit/13-SHOP.md, section 5: "Cards and money near it jump"; section 7) > bought by the card's press, laid by the right hand between his row and his pile, lit: his real cards, stacks and roll jump, each is handed back by a man to its own place inside shop.returnSeconds of his taking it, the game's cards and pot are as they were, and the hand is played to its payout and the next deal 7499ms
+ ↓  unit  tests/shop.section7-joined.test.ts > ordinary gags of the room by the hands in a hand that is being played: a bought ball at a man, and the player's own keys, ranking card, house card, a stack of his pile and a stack of the pot thrown off the table (kit/13-SHOP.md, sections 5, 6 and 7) > the ball is caught by Donnie (use.ball.catch.donnie, once); each thrown thing of shop.alwaysComeBack lies at its own place again inside shop.returnSeconds of leaving the hand or of a man's taking it; the game's cards and pot change only by the game's own draw and moves, and the hand is played to its payout and the next deal
+ ↓  unit  tests/shop.section7-joined.test.ts > ordinary gags of the room by the hands in a hand that is being played: a bought ball at a man, and the player's own keys, ranking card, house card, a stack of his pile and a stack of the pot thrown off the table (kit/13-SHOP.md, sections 5, 6 and 7) > takes and returns all three things even with only half a second between returns and reaches
+ ↓  unit  tests/shop.section7-joined.test.ts > ordinary gags of the room by the hands in a hand that is being played: a bought ball at a man, and the player's own keys, ranking card, house card, a stack of his pile and a stack of the pot thrown off the table (kit/13-SHOP.md, sections 5, 6 and 7) > returns a house card shoved outside reach on the felt by an open hand, without charging for it
+ ↓  unit  tests/shop.section7-joined.test.ts > which things on the far felt belong back at the player's seat > returns only an unheld, settled house_card, never wagers, stakes, or dealt cards
+ ↓  unit  tests/shop.section7-joined.test.ts > which things on the far felt belong back at the player's seat > returns only an unheld, settled ranking_card, never wagers, stakes, or dealt cards
+stdout | tests/hands.mouse-string.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/hands.mouse-string.test.ts > lights a purchased string on the felt by mouse
+{"flick":1778,"unlit":0.03770298302601063,"away":0.3131725400012667,"middle":0.10146994212771948,"approach":1914,"near":0.03770343809876588,"events":["buy.card","buy.firecrackers","lighter.flick","use.firecrackers.string"],"jolts":[{"tick":1942,"at":[0.21,0.74715,0.15],"gap":0.03955152922869524,"holds":[null,"lighter"]}],"spends":[2]}
+{"replies":["G4.16","G4.17"],"uses":["use.firecrackers.string"],"heard":["lighter.flick","firecrackers.light_string"],"turn":5,"now":5}
+
+ ✓  unit  tests/hands.mouse-string.test.ts > lights a purchased string on the felt by mouse 9713ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/shop.seated-18.test.ts > each of the eighteen served by Sal: taken from the seat by the guide's own inputs and worked (B10233) > firecrackers by the guide's Light a fuse row: each sentence of the row is one step given here, in its order, and the fuse catches
+AssertionError: use.firecrackers.string heard: expected -1 to be greater than or equal to 0
+ ❯ tests/shop.seated-18.test.ts:655:42
+    653|       expect(mark.active, "the right hand is the pointer's").toBe("rig…
+    654|     }
+    655|     expect(mark.caught, `${fuse} heard`).toBeGreaterThanOrEqual(0);
+       |                                          ^
+    656|     expect(mark.on, "the step it was heard on").toBe(item === "firecra…
+    657|     // the guide holds these steps and no other, word for word
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 2 passed | 49 skipped (52)
+   Start at  22:26:57
+   Duration  31.26s (transform 3.21s, setup 0ms, import 5.35s, tests 25.36s, environment 0ms)
