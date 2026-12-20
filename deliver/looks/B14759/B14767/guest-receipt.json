@@ -1,0 +1,66 @@
+{
+  "commit": "802f114e207b3ee382032ad9355de4de2dd112cf",
+  "tree": "b8b7c1f291d4efbf9c901b0ff5a01db9542f629b",
+  "bundleSha256": "68e9860b42081c27d40607ec921d17d7ca9ee5c166320aba68a9fbf4c1136016",
+  "manifestSha256": "bbcab12561378c72cda19d783c93700a9f8aadd873d3c6b51198b4450adfe08c",
+  "lengthsSha256": "76097d045ab66cc466e4165ee8e334ce46857b6956a29e38a9398acf46314fd5",
+  "hostcheckSha256": "5a1df3aa65f6adbb776b7d0f6e7290f71c59c40e9e4a84a0b644ab49a316ffb3",
+  "visitorSha256": "15868907b6af5a5ef80b749df2f7af0a009b342c0e5f2a6d4032ef70d893ab83",
+  "referenceTree": "4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798",
+  "referenceCopy": {
+    "verified": 15,
+    "configured": 14
+  },
+  "scope": "Local npm run build:play. Strict hostcheck --skip-build on this exact package. Normal desktop guest visit, no developer moves; not a headset, deployment or live URL test.",
+  "command": "node tools/visitor.mjs --address <local-play>/?w=800&h=450 --seed 1987 --again --storage-refused --every 0 --out out/work/B14767/guest",
+  "missing": [],
+  "states": [
+    {
+      "file": "state.before.json",
+      "sha256": "afb9470c78a2f8bb5bdf997a9227c8a68971c7091ac2ba844f4243f04f7f3679",
+      "gzipSha256": "dba88ac960b90d5141a41192cd1324d260e1cb45f6ba9ce51bfb5778dda2de09",
+      "tick": 8,
+      "hand": 0,
+      "stage": "none",
+      "pot": 0,
+      "seats": {
+        "Donnie": 200,
+        "You": 200,
+        "Vince": 200,
+        "Sal": 200
+      }
+    },
+    {
+      "file": "state.after.json",
+      "sha256": "cd913061fe4c02bf6582827dc40341fa52d36328380e77d772ce3c61cc25677d",
+      "gzipSha256": "36eb1a0540a076ecea7119c7658587cfe59a14f5f80545bba698c1877bb3a332",
+      "tick": 9562,
+      "hand": 2,
+      "stage": "ante",
+      "pot": 0,
+      "seats": {
+        "Donnie": 170,
+        "You": 170,
+        "Vince": 290,
+        "Sal": 170
+      }
+    }
+  ],
+  "images": [
+    {
+      "file": "VR Poker - B14767 01 - Hand two after Vince wins - 800x450.jpg",
+      "sha256": "1fbd63e509b67bf3f6210a302a7c1f9a08e7cb6a1283297790ffc71267b056d3",
+      "original": "out/work/B14767/guest/end.png",
+      "originalSha256": "0cff21acdb859ca8e62da3202e6dfa129561f756364732eec3b35e66da356ec4",
+      "tick": 9562
+    },
+    {
+      "file": "VR Poker - B14767 02 - Help at the watch - 800x450.jpg",
+      "sha256": "648d76c5e34a643516203ea64cbb1e674489ff8a5a7ac8e4b2bc6c11ad4f9731",
+      "original": "out/work/B14767/guest/help.png",
+      "originalSha256": "4be154576df38554eb049c4e698c2bc69cc529c813365f70ab748783c5c1a73c",
+      "tick": 9744
+    }
+  ],
+  "tickBasis": "Nearby state sample, not frame-locked. The game advances in stepped ticks after seating."
+}
