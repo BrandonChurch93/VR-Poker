@@ -4,7 +4,18 @@ This measures the local IWER Meta Quest 3 profile, not a live URL or physical he
 
 ## Status
 
-Attempt 1 in progress. The individual mode JSON files are rolling partial observations, not a pass. Stills keep their original basenames; absolute paths in the records are the external capture paths.
+MEASURED: **6/6 PASS** on the first attempt, exit 0. The run lasted about 65 minutes, ending Dec 20, 2026, 3:24 PM MT. No failed or repeated runs. Both trusted clicks started a granted `immersive-vr` session requiring `local-floor`; the page showed seated with one placement. The emulated eyes were 0.46000004768371583 m above the felt against a 0.46 m target.
+
+| Input | Scripted ticks [start, end) | Frames | Left + right readings | Ante | Check | Fold | Hand ended |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Tracked | [1865, 8061) | 6196 | 12392 tracked | 3921 | 5167 | 5943 | 8060 |
+| Controllers | [1876, 8269) | 6393 | 12786 controller | 3921 | 5375 | 6151 | 8268 |
+
+Both first placement snapshots show left and right as `lost` before the scripted input starts. Both report the correct kind after 40 ticks and for every sampled side during play: zero lost ticks, zero page or console errors. Maximum wrist errors were 12.19 mm tracked and 23.75 mm controller. The controller run has its own calibration, different start and later action times. This is not a claim of identical timing or physical tracking accuracy.
+
+The scripted actions in both logs were pushing one stack, knocking and sliding all five cards past the line. The player folded, and both runs continued until the game emitted `hand_ended`; neither proves a player staying in through showdown. The final event is visible in each final state snapshot independently of the runner's stop field.
+
+`emulator_seat.json` is the unedited combined runner result. Recomputing `seatLines` and `lastLine` from those sessions and the source config matched all six lines. The final `hand.json` and `controller.json` checkpoints match each corresponding played record; each includes state snapshots and the full filtered error log. Four distinct 256×144 stereo JPEGs were checked and opened, two per input. Stills keep their original basenames; absolute paths in the records are the external capture paths.
 
 ## Method
 

@@ -1,0 +1,1290 @@
+{
+ "what": "kit/09-QA-GAUNTLET.md, row 14, in the WebXR emulator (iwer, Meta Quest 3 profile) on the game's own page: Sit down, the seat, a whole hand by emulated tracked hands and again by emulated controllers. The emulator is not a headset: what a real Quest 3 does is UNKNOWN.",
+ "label": "MEASURED via external copy of tools/emulator/seat.mjs, viewport 256x144 after the real click, with checkpoints and click logs",
+ "when": "Dec 20, 2026, 3:23 PM MT",
+ "commit": "802f114e2",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "browser": {
+  "path": "/home/user/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+  "version": "Google Chrome for Testing 159.0.8154.6"
+ },
+ "seed": 8,
+ "lines": [
+  {
+   "state": "PASS",
+   "name": "\"Sit down\" starts an immersive session (tracked-hand input)",
+   "words": "a real click on \"Sit down\"; the page asked for \"immersive-vr\" (local-floor) and presents it; the page shows \"seated\""
+  },
+  {
+   "state": "PASS",
+   "name": "the table sits `seat.eyeAboveTableM` below the eyes (tracked-hand input)",
+   "words": "the felt is 0.46000 m below the emulated eyes (set 1.55 m up, turned 30 degrees); seat.eyeAboveTableM is 0.46; off by 0.0000 mm"
+  },
+  {
+   "state": "PASS",
+   "name": "a scripted hand plays a whole hand with tracked-hand input",
+   "words": "the hand ended at tick 8060 (3921:ante_paid 5167:move:check 5943:move:fold 8060:hand_ended); 6196 ticks, one frame of the session each, every hand on every tick tracked; 2 stills"
+  },
+  {
+   "state": "PASS",
+   "name": "\"Sit down\" starts an immersive session (controllers)",
+   "words": "a real click on \"Sit down\"; the page asked for \"immersive-vr\" (local-floor) and presents it; the page shows \"seated\""
+  },
+  {
+   "state": "PASS",
+   "name": "the table sits `seat.eyeAboveTableM` below the eyes (controllers)",
+   "words": "the felt is 0.46000 m below the emulated eyes (set 1.55 m up, turned 30 degrees); seat.eyeAboveTableM is 0.46; off by 0.0000 mm"
+  },
+  {
+   "state": "PASS",
+   "name": "a scripted hand plays a whole hand with controllers",
+   "words": "the hand ended at tick 8268 (3921:ante_paid 5375:move:check 6151:move:fold 8268:hand_ended); 6393 ticks, one frame of the session each, every hand on every tick controller; 2 stills"
+  }
+ ],
+ "last": "Emulator seat: PASS, 6 lines (an emulator, not a headset).",
+ "sessions": [
+  {
+   "input": "hand",
+   "seed": 8,
+   "stills": [
+    "/home/user/workspace/out/run14777/seat.hand.seated.jpg",
+    "/home/user/workspace/out/run14777/seat.hand.hand-end.jpg"
+   ],
+   "firstFramePumps": 1,
+   "profile": "Meta Quest 3",
+   "what": "the WebXR emulator (iwer), not a headset",
+   "before": {
+    "on": false,
+    "page": "first",
+    "tick": 1865
+   },
+   "click": [
+    "log: B14777 trusted #sit=true"
+   ],
+   "viewport": {
+    "width": 256,
+    "height": 144
+   },
+   "asked": {
+    "mode": "immersive-vr",
+    "requiredFeatures": [
+     "local-floor"
+    ],
+    "optionalFeatures": [
+     "hand-tracking"
+    ],
+    "given": true,
+    "visibility": "visible",
+    "blend": "opaque"
+   },
+   "state": {
+    "on": true,
+    "presenting": true,
+    "seated": 1,
+    "seat": {
+     "p": [
+      -0.049999986795389084,
+      0.3499999523162842,
+      -1.0794228795093335
+     ],
+     "q": [
+      0,
+      0.25881904061374555,
+      0,
+      0.965925827491832
+     ]
+    },
+    "head": {
+     "p": [
+      5.1619135632563484e-9,
+      1.2000000476837158,
+      0.8999999761581421
+     ],
+     "q": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "hands": {
+     "left": "lost",
+     "right": "lost"
+    }
+   },
+   "page": "seated",
+   "headSet": {
+    "p": [
+     0.4,
+     1.55,
+     -0.3
+    ],
+    "q": [
+     0,
+     0.25881904510252074,
+     0,
+     0.9659258262890683
+    ]
+   },
+   "eyesAboveFeltM": 0.46000004768371583,
+   "eyeAboveTableM": 0.46,
+   "handsAfter40": {
+    "left": "tracked",
+    "right": "tracked"
+   },
+   "snapshots": [
+    {
+     "tick": 1905,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "tracked",
+      "right": "tracked"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 16,
+      "waitingSince": 1864,
+      "stepNumber": 2,
+      "over": false,
+      "nextStepTick": 1894
+     },
+     "events": []
+    },
+    {
+     "tick": 2205,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "tracked",
+      "right": "tracked"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 18,
+      "waitingSince": 1864,
+      "stepNumber": 2,
+      "over": false,
+      "nextStepTick": 1894
+     },
+     "events": []
+    },
+    {
+     "tick": 2505,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "tracked",
+      "right": "tracked"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 20,
+      "waitingSince": 1864,
+      "stepNumber": 2,
+      "over": false,
+      "nextStepTick": 1894
+     },
+     "events": []
+    },
+    {
+     "tick": 2805,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "tracked",
+      "right": "tracked"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 21,
+      "waitingSince": 1864,
+      "stepNumber": 2,
+      "over": false,
+      "nextStepTick": 1894
+     },
+     "events": []
+    },
+    {
+     "tick": 3105,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "tracked",
+      "right": "tracked"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 23,
+      "waitingSince": 1864,
+      "stepNumber": 2,
+      "over": false,
+      "nextStepTick": 1894
+     },
+     "events": []
+    },
+    {
+     "tick": 3405,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "tracked",
+      "right": "tracked"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 26,
+      "waitingSince": 3305,
+      "stepNumber": 4,
+      "over": false,
+      "nextStepTick": 3335
+     },
+     "events": []
+    },
+    {
+     "tick": 3705,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "tracked",
+      "right": "tracked"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 27,
+      "waitingSince": 3534,
+      "stepNumber": 5,
+      "over": false,
+      "nextNudgeTick": 3894
+     },
+     "events": []
+    },
+    {
+     "tick": 4005,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "tracked",
+      "right": "tracked"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 30,
+      "waitingSince": 3981,
+      "stepNumber": 7,
+      "over": false,
+      "nextStepTick": 4221
+     },
+     "events": []
+    },
+    {
+     "tick": 4305,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "tracked",
+      "right": "tracked"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 34,
+      "waitingSince": 4246,
+      "stepNumber": 9,
+      "over": false,
+      "nextStepTick": 4635
+     },
+     "events": []
+    },
+    {
+     "tick": 4605,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "tracked",
+      "right": "tracked"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 34,
+      "waitingSince": 4246,
+      "stepNumber": 9,
+      "over": false,
+      "nextStepTick": 4635
+     },
+     "events": []
+    },
+    {
+     "tick": 4905,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "tracked",
+      "right": "tracked"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 39,
+      "waitingSince": 4820,
+      "stepNumber": 11,
+      "over": false,
+      "nextNudgeTick": 5540
+     },
+     "events": []
+    },
+    {
+     "tick": 5205,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "tracked",
+      "right": "tracked"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 42,
+      "waitingSince": 5167,
+      "stepNumber": 12,
+      "over": false,
+      "nextStepTick": 5345
+     },
+     "events": []
+    },
+    {
+     "tick": 5505,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "tracked",
+      "right": "tracked"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 50,
+      "waitingSince": 5492,
+      "stepNumber": 15,
+      "over": false,
+      "nextNudgeTick": 6212
+     },
+     "events": []
+    },
+    {
+     "tick": 5805,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "tracked",
+      "right": "tracked"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 52,
+      "waitingSince": 5492,
+      "stepNumber": 15,
+      "over": false,
+      "nextNudgeTick": 6212
+     },
+     "events": []
+    },
+    {
+     "tick": 6105,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "tracked",
+      "right": "tracked"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 58,
+      "waitingSince": 6033,
+      "stepNumber": 17,
+      "over": false,
+      "nextStepTick": 6205
+     },
+     "events": []
+    },
+    {
+     "tick": 6405,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "tracked",
+      "right": "tracked"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 64,
+      "waitingSince": 6337,
+      "stepNumber": 19,
+      "over": false,
+      "nextStepTick": 6427
+     },
+     "events": []
+    },
+    {
+     "tick": 6705,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "tracked",
+      "right": "tracked"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 70,
+      "waitingSince": 6588,
+      "stepNumber": 21,
+      "over": false,
+      "nextStepTick": 6745
+     },
+     "events": []
+    },
+    {
+     "tick": 7005,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "tracked",
+      "right": "tracked"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 77,
+      "waitingSince": 6925,
+      "stepNumber": 23,
+      "over": false,
+      "nextStepTick": 7133
+     },
+     "events": []
+    },
+    {
+     "tick": 7305,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "tracked",
+      "right": "tracked"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 82,
+      "waitingSince": 7230,
+      "stepNumber": 25,
+      "over": false,
+      "nextStepTick": 7350
+     },
+     "events": []
+    },
+    {
+     "tick": 7605,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "tracked",
+      "right": "tracked"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 86,
+      "waitingSince": 7487,
+      "stepNumber": 27,
+      "over": false,
+      "nextStepTick": 7577
+     },
+     "events": []
+    },
+    {
+     "tick": 7905,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "tracked",
+      "right": "tracked"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 90,
+      "waitingSince": 7624,
+      "stepNumber": 28,
+      "over": false,
+      "nextStepTick": 7774
+     },
+     "events": []
+    },
+    {
+     "tick": 8061,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "tracked",
+      "right": "tracked"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 91,
+      "waitingSince": 8060,
+      "stepNumber": 30,
+      "over": false,
+      "nextStepTick": 8180
+     },
+     "events": [
+      "tell_stops",
+      "tell_stops",
+      "hand_ended"
+     ]
+    },
+    {
+     "tick": 8061,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "tracked",
+      "right": "tracked"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 91,
+      "waitingSince": 8060,
+      "stepNumber": 30,
+      "over": false,
+      "nextStepTick": 8180
+     },
+     "events": [
+      "tell_stops",
+      "tell_stops",
+      "hand_ended"
+     ]
+    }
+   ],
+   "played": {
+    "from": 1865,
+    "to": 8061,
+    "frames": 6196,
+    "happenings": [
+     "3921:ante_paid",
+     "5167:move:check",
+     "5943:move:fold",
+     "8060:hand_ended"
+    ],
+    "read": [
+     "3921:{\"do\":\"push_stacks\",\"stacks\":1}",
+     "5167:{\"do\":\"knock\"}",
+     "5943:{\"do\":\"cards_past_line\",\"cards\":[0,1,2,3,4]}"
+    ],
+    "lostTicks": 0,
+    "maxWristErrorM": 0.012190600000820357,
+    "maxHeadErrorM": 5.356133208458254e-8,
+    "kinds": {
+     "tracked": 12392
+    },
+    "stopped": "hand_ended"
+   },
+   "handPlayed": true,
+   "errors": [],
+   "console": []
+  },
+  {
+   "input": "controller",
+   "seed": 8,
+   "stills": [
+    "/home/user/workspace/out/run14777/seat.controller.seated.jpg",
+    "/home/user/workspace/out/run14777/seat.controller.hand-end.jpg"
+   ],
+   "firstFramePumps": 1,
+   "profile": "Meta Quest 3",
+   "what": "the WebXR emulator (iwer), not a headset",
+   "before": {
+    "on": false,
+    "page": "first",
+    "tick": 1865
+   },
+   "click": [
+    "log: B14777 trusted #sit=true"
+   ],
+   "viewport": {
+    "width": 256,
+    "height": 144
+   },
+   "asked": {
+    "mode": "immersive-vr",
+    "requiredFeatures": [
+     "local-floor"
+    ],
+    "optionalFeatures": [
+     "hand-tracking"
+    ],
+    "given": true,
+    "visibility": "visible",
+    "blend": "opaque"
+   },
+   "state": {
+    "on": true,
+    "presenting": true,
+    "seated": 1,
+    "seat": {
+     "p": [
+      -0.049999986795389084,
+      0.3499999523162842,
+      -1.0794228795093335
+     ],
+     "q": [
+      0,
+      0.25881904061374555,
+      0,
+      0.965925827491832
+     ]
+    },
+    "head": {
+     "p": [
+      5.1619135632563484e-9,
+      1.2000000476837158,
+      0.8999999761581421
+     ],
+     "q": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "hands": {
+     "left": "lost",
+     "right": "lost"
+    }
+   },
+   "page": "seated",
+   "headSet": {
+    "p": [
+     0.4,
+     1.55,
+     -0.3
+    ],
+    "q": [
+     0,
+     0.25881904510252074,
+     0,
+     0.9659258262890683
+    ]
+   },
+   "eyesAboveFeltM": 0.46000004768371583,
+   "eyeAboveTableM": 0.46,
+   "calibration": {
+    "left": {
+     "gripFromSetPose": {
+      "p": [
+       -0.003979802131652832,
+       -0.01585787534713745,
+       0.049641883373260476
+      ],
+      "q": [
+       0.3819696001449764,
+       0.05640149850190611,
+       -0.023362250951463992,
+       0.922156332062144
+      ]
+     },
+     "checkGripErrorM": 2.811545473147e-8,
+     "checkGripTurnRad": 0,
+     "triggerSet": 0.5,
+     "triggerRead": 0.5,
+     "squeezeSet": 0.25,
+     "squeezeRead": 0.25
+    },
+    "right": {
+     "gripFromSetPose": {
+      "p": [
+       0.00397983193397522,
+       -0.01585787534713745,
+       0.0496418237686157
+      ],
+      "q": [
+       0.38196962551886,
+       -0.05640150157329469,
+       0.023362250680609223,
+       0.9221563213709464
+      ]
+     },
+     "checkGripErrorM": 2.9108799596610586e-8,
+     "checkGripTurnRad": 0.00012002296959772871,
+     "triggerSet": 0.5,
+     "triggerRead": 0.5,
+     "squeezeSet": 0.25,
+     "squeezeRead": 0.25
+    }
+   },
+   "handsAfter40": {
+    "left": "controller",
+    "right": "controller"
+   },
+   "snapshots": [
+    {
+     "tick": 1916,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "controller",
+      "right": "controller"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 17,
+      "waitingSince": 1864,
+      "stepNumber": 2,
+      "over": false,
+      "nextStepTick": 1894
+     },
+     "events": []
+    },
+    {
+     "tick": 2216,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "controller",
+      "right": "controller"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 18,
+      "waitingSince": 1864,
+      "stepNumber": 2,
+      "over": false,
+      "nextStepTick": 1894
+     },
+     "events": []
+    },
+    {
+     "tick": 2516,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "controller",
+      "right": "controller"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 20,
+      "waitingSince": 1864,
+      "stepNumber": 2,
+      "over": false,
+      "nextStepTick": 1894
+     },
+     "events": []
+    },
+    {
+     "tick": 2816,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "controller",
+      "right": "controller"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 21,
+      "waitingSince": 1864,
+      "stepNumber": 2,
+      "over": false,
+      "nextStepTick": 1894
+     },
+     "events": []
+    },
+    {
+     "tick": 3116,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "controller",
+      "right": "controller"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 23,
+      "waitingSince": 1864,
+      "stepNumber": 2,
+      "over": false,
+      "nextStepTick": 1894
+     },
+     "events": []
+    },
+    {
+     "tick": 3416,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "controller",
+      "right": "controller"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 26,
+      "waitingSince": 3305,
+      "stepNumber": 4,
+      "over": false,
+      "nextStepTick": 3335
+     },
+     "events": []
+    },
+    {
+     "tick": 3716,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "controller",
+      "right": "controller"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 27,
+      "waitingSince": 3534,
+      "stepNumber": 5,
+      "over": false,
+      "nextNudgeTick": 3894
+     },
+     "events": []
+    },
+    {
+     "tick": 4016,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "controller",
+      "right": "controller"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 30,
+      "waitingSince": 3981,
+      "stepNumber": 7,
+      "over": false,
+      "nextStepTick": 4221
+     },
+     "events": []
+    },
+    {
+     "tick": 4316,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "controller",
+      "right": "controller"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 32,
+      "waitingSince": 3981,
+      "stepNumber": 7,
+      "over": false,
+      "nextStepTick": 4221
+     },
+     "events": []
+    },
+    {
+     "tick": 4616,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "controller",
+      "right": "controller"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 35,
+      "waitingSince": 4455,
+      "stepNumber": 9,
+      "over": false,
+      "nextStepTick": 4844
+     },
+     "events": []
+    },
+    {
+     "tick": 4916,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "controller",
+      "right": "controller"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 37,
+      "waitingSince": 4844,
+      "stepNumber": 10,
+      "over": false,
+      "nextStepTick": 5029
+     },
+     "events": []
+    },
+    {
+     "tick": 5216,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "controller",
+      "right": "controller"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 41,
+      "waitingSince": 5029,
+      "stepNumber": 11,
+      "over": false,
+      "nextNudgeTick": 5749
+     },
+     "events": []
+    },
+    {
+     "tick": 5516,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "controller",
+      "right": "controller"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 44,
+      "waitingSince": 5375,
+      "stepNumber": 12,
+      "over": false,
+      "nextStepTick": 5553
+     },
+     "events": []
+    },
+    {
+     "tick": 5816,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "controller",
+      "right": "controller"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 53,
+      "waitingSince": 5700,
+      "stepNumber": 15,
+      "over": false,
+      "nextNudgeTick": 6420
+     },
+     "events": []
+    },
+    {
+     "tick": 6116,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "controller",
+      "right": "controller"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 53,
+      "waitingSince": 5700,
+      "stepNumber": 15,
+      "over": false,
+      "nextNudgeTick": 6420
+     },
+     "events": []
+    },
+    {
+     "tick": 6416,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "controller",
+      "right": "controller"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 61,
+      "waitingSince": 6413,
+      "stepNumber": 18,
+      "over": false,
+      "nextStepTick": 6545
+     },
+     "events": []
+    },
+    {
+     "tick": 6716,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "controller",
+      "right": "controller"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 68,
+      "waitingSince": 6662,
+      "stepNumber": 20,
+      "over": false,
+      "nextStepTick": 6796
+     },
+     "events": []
+    },
+    {
+     "tick": 7016,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "controller",
+      "right": "controller"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 73,
+      "waitingSince": 6995,
+      "stepNumber": 22,
+      "over": false,
+      "nextStepTick": 7133
+     },
+     "events": []
+    },
+    {
+     "tick": 7316,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "controller",
+      "right": "controller"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 78,
+      "waitingSince": 7133,
+      "stepNumber": 23,
+      "over": false,
+      "nextStepTick": 7341
+     },
+     "events": []
+    },
+    {
+     "tick": 7616,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "controller",
+      "right": "controller"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 85,
+      "waitingSince": 7558,
+      "stepNumber": 26,
+      "over": false,
+      "nextStepTick": 7678
+     },
+     "events": []
+    },
+    {
+     "tick": 7916,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "controller",
+      "right": "controller"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 89,
+      "waitingSince": 7832,
+      "stepNumber": 28,
+      "over": false,
+      "nextStepTick": 7982
+     },
+     "events": []
+    },
+    {
+     "tick": 8216,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "controller",
+      "right": "controller"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 92,
+      "waitingSince": 8129,
+      "stepNumber": 29,
+      "over": false,
+      "nextStepTick": 8249
+     },
+     "events": []
+    },
+    {
+     "tick": 8269,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "controller",
+      "right": "controller"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 92,
+      "waitingSince": 8268,
+      "stepNumber": 30,
+      "over": false,
+      "nextStepTick": 8388
+     },
+     "events": [
+      "tell_stops",
+      "tell_stops",
+      "hand_ended"
+     ]
+    },
+    {
+     "tick": 8269,
+     "seed": 8,
+     "on": true,
+     "presenting": true,
+     "seated": 1,
+     "hands": {
+      "left": "controller",
+      "right": "controller"
+     },
+     "game": {
+      "started": true,
+      "happeningsBefore": 92,
+      "waitingSince": 8268,
+      "stepNumber": 30,
+      "over": false,
+      "nextStepTick": 8388
+     },
+     "events": [
+      "tell_stops",
+      "tell_stops",
+      "hand_ended"
+     ]
+    }
+   ],
+   "played": {
+    "from": 1876,
+    "to": 8269,
+    "frames": 6393,
+    "happenings": [
+     "3921:ante_paid",
+     "5375:move:check",
+     "6151:move:fold",
+     "8268:hand_ended"
+    ],
+    "read": [
+     "3921:{\"do\":\"push_stacks\",\"stacks\":1}",
+     "5375:{\"do\":\"knock\"}",
+     "6151:{\"do\":\"cards_past_line\",\"cards\":[0,1,2,3,4]}"
+    ],
+    "lostTicks": 0,
+    "maxWristErrorM": 0.02374720000000008,
+    "maxHeadErrorM": 5.356133208458254e-8,
+    "kinds": {
+     "controller": 12786
+    },
+    "stopped": "hand_ended"
+   },
+   "handPlayed": true,
+   "errors": [],
+   "console": []
+  }
+ ]
+}
