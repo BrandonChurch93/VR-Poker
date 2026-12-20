@@ -6,10 +6,12 @@
 import * as THREE from "three";
 import type { Thing, World } from "../core/world";
 import { BOOM_KEYS, BOOM_KEY_NAMES, keyUnder, type BoomKey } from "./boomkeys";
+import { SHOP_CAP } from "./cap";
+import { deckPlaying, deliveredDeck, previewDeck } from "./decks";
 
 export const BOOM_KEYS_NAME = "shop.boombox.keys";
 /** The most boomboxes whose keys are drawn at once. */
-export const BOOM_KEYS_MOST = 2;
+export const BOOM_KEYS_MOST = SHOP_CAP.things;
 
 const KEY_COLOUR = new THREE.Color(0xb9b4a8);
 const SIGN_COLOUR = new THREE.Color(0x1c1a19);
@@ -140,16 +142,17 @@ export const buildBoomKeys = (parent: THREE.Object3D): BoomKeysDrawer => {
       const list = world.things?.list;
       if (!Array.isArray(list)) return;
       let fingers: ({ thing: string; key: BoomKey } | null)[] | null = null;
-      let n = 0;
+      let n = 0, previews = 0;
       for (let i = 0; i < list.length && n < BOOM_KEYS_MOST; i++) {
         const t = list[i] as Thing | undefined;
         if (!t || t.kind !== "boombox" || t.where === "away") continue;
         if (!(t.p.every(Number.isFinite) && t.q.every(Number.isFinite))) continue;
+        if (!deliveredDeck(world, t) && (!previewDeck(world, t) || ++previews > 2)) continue;
         const keys = made[n++];
         fingers ??= sides.map((side) => keyUnder(world, side));
         const row: { thing: string; down: BoomKey[] } = { thing: t.id, down: [] };
         for (const key of BOOM_KEY_NAMES) {
-          const down = (key === "play" && world.shop?.boomboxPlaying === true) || fingers.some((f) => f !== null && f.thing === t.id && f.key === key);
+          const down = (key === "play" && deckPlaying(world.shop, t.id)) || fingers.some((f) => f !== null && f.thing === t.id && f.key === key);
           setDown(keys, key, down);
           if (down) row.down.push(key);
         }

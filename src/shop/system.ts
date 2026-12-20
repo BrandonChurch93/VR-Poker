@@ -454,7 +454,7 @@ const giveUse = (engine: ShopEngine, action: ItemUseAction, named: string | null
   // A cap struck by hand is never an anonymous strike on the newest spare.
   if ((action.item === "flare" || action.item === "firecrackers") && exact !== null && !loose) return;
   if ((action.item === "firecrackers" || action.item === "hairspray") && !scripted && (exact === null || !loose || loose.broken)) return;
-  if (!scripted && (action.item === "camera" || (action.item === "extinguisher" && action.kind !== "release")) &&
+  if (!scripted && (action.item === "boombox" || action.item === "camera" || (action.item === "extinguisher" && action.kind !== "release")) &&
       (!exact || !loose || loose.broken)) return;
   if (mounted && (!loose || loose.uid !== named || order !== named || !engine.recovery.room.lighterLit)) return;
   engine.useItem(action, loose ? { uid: loose.uid, kind: loose.itemId, ...(scripted ? { scripted: true } : {}) } : null, named, mounted);

@@ -6,11 +6,13 @@
 // tapeDoorMovedAtTick and tapeDoorOpenAtMove; the share of a tick is doorShareOf). Laid on the thing where the table has it.
 import * as THREE from "three";
 import type { Thing, World } from "../core/world";
-import { BOOM_DOOR, doorShareOf } from "./boomdoor";
+import { BOOM_DOOR, doorShare } from "./boomdoor";
+import { SHOP_CAP } from "./cap";
+import { deliveredDeck, hingeOf, previewDeck } from "./decks";
 
 export const BOOM_DOOR_NAME = "shop.boombox.door";
 /** The most boomboxes whose door is drawn at once (as many as have keys: src/shop/boomkeys3d.ts). */
-export const BOOM_DOOR_MOST = 2;
+export const BOOM_DOOR_MOST = SHOP_CAP.things;
 export const BOOM_DOOR_TRIANGLES = 80;
 
 const WELL = new THREE.Color(0x141211);
@@ -142,14 +144,15 @@ export const buildBoomDoor = (parent: THREE.Object3D): BoomDoorDrawer => {
       told.shown.length = 0;
       const list = world.things?.list;
       if (!Array.isArray(list)) return;
-      let share = -1;
-      let n = 0;
+      let n = 0, previews = 0;
       for (let i = 0; i < list.length && n < BOOM_DOOR_MOST; i++) {
         const t = list[i] as Thing | undefined;
         if (!t || t.kind !== "boombox" || t.where === "away") continue;
         if (!(t.p.every(Number.isFinite) && t.q.every(Number.isFinite))) continue;
+        if (!deliveredDeck(world, t) && (!previewDeck(world, t) || ++previews > 2)) continue;
         const door = made[n++];
-        if (share < 0) share = doorShareOf(world);
+        const hinge = hingeOf(world.shop, t.id);
+        const share = doorShare(hinge.tapeDoorOpen, hinge.tapeDoorMovedAtTick, hinge.tapeDoorOpenAtMove, world.tick);
         setShare(door, share);
         door.mesh.position.set(t.p[0], t.p[1], t.p[2]);
         door.mesh.quaternion.set(t.q[0], t.q[1], t.q[2], t.q[3]);

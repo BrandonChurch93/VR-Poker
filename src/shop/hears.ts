@@ -16,6 +16,7 @@ import { carriedGlassOf, GLASS_ID, mayCarryOn } from "../scenes/table/glasshold"
 import { kindOf } from "../scenes/table/kinds";
 import { eyesOf } from "../scenes/table/layout";
 import { keysPressed, newKeysOn, type KeysOn } from "./boomkeys";
+import { deckPlaying, deliveredDeck, previewDeck } from "./decks";
 import { isManName, secondsToTicks } from "./catalog";
 import { hairAt, salsPartAt, toAnotherPart } from "./clipzone";
 import type { ClippersZone, HandOnManAction, ItemUseAction } from "./items";
@@ -960,7 +961,8 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
         if (worked) out.push({ item: "camera", kind: "snap", centerMan: manBeforeLens(world, heldPose(side, thing)) });
         break;
       case "boombox":
-        if (worked) out.push({ item: "boombox", kind: world.shop?.boomboxPlaying === true ? "stop" : "play" });
+        if (worked && (deliveredDeck(world, thing) || previewDeck(world, thing)))
+          out.push({ item: "boombox", kind: deckPlaying(world.shop, id) ? "stop" : "play" });
         break;
       case "hairspray": {
         // kit/13 §5: the first contact can occur during the puff or the held
@@ -1326,7 +1328,7 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     }
   }
   // The boombox's keys under a fingertip (kit/13-SHOP.md, section 5: "Press play, stop, eject").
-  const pressed = keysPressed(world, mem.keyOn);
+  const pressed = keysPressed(world, mem.keyOn, orders);
   for (let i = 0; i < pressed.length; i++) out.push(pressed[i]);
   return out;
 };

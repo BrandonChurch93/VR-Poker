@@ -2,6 +2,7 @@
 // Orchestrates the house card menu, buying & Sal serve queue, always-come-back & physical recovery,
 // all 18 shop items, and escalating hands-on-men temper reactions.
 import { config, type ShowcaseConfig } from "../core/config";
+import type { Decks, DeckShop } from "./decks";
 import type { HandSide, Quat, ShopBlast, ShopBought, ShopCardFace, ShopFlare, ShopHair, ShopHeld, ShopMade, ShopManMarks, ShopOrder, ShopPrint, ShopServe, ShopSpend, SpokenLine, Thing, Vec3, World } from "../core/world";
 import { addSound, HAND_SIDES, type ShopBurningString } from "../core/world";
 import type { ManName } from "../game/events";
@@ -210,6 +211,75 @@ export const QUARTERS_OUT_OF_A_ROLL = 40;
 export const CRACKERS_ON_A_STRING = USES_LOOK.stringPops;
 
 export class ShopEngine {
+  private decks?: Decks;
+
+  private get tapeSource(): string {
+    return this.decks?.focus ? THING_SOURCE + this.decks.focus : "boombox";
+  }
+
+  /** An eviction, a new player and the end of a night all retire the same two keys. */
+  private finishTape(): void {
+    const end = applyItemUseAction(this.recovery, { item: "boombox", kind: "tape_end" }, this.tick, null, this.config);
+    for (const sound of end.sounds) this.sounds.push({ ...sound, source: this.tapeSource });
+  }
+
+  private deckUse(action: Extract<ItemUseAction, { item: "boombox" }>, held: HeldItemContext | null): ActionEffect {
+    const physical = held && !held.scripted;
+    const uid = physical ? held.uid : this.decks?.focus ?? (held && this.canUseDeck(held.uid) ? held.uid : null);
+    if (physical && (held.kind !== "boombox" || !this.canUseDeck(held.uid))) {
+      return { events: [], sounds: [], notes: ["boombox_unavailable"], blocked: true };
+    }
+    if (!uid) return applyItemUseAction(this.recovery, action, this.tick, held, this.config);
+    const room = this.recovery.room;
+    const single = !this.decks && this.buying.purchaseHistory.filter(h => h.itemId === "boombox").length === 1;
+    const otherPlaying = room.boomboxPlaying && !single && this.decks?.focus !== uid;
+    if (otherPlaying && action.kind === "play") this.finishTape();
+    const prior = this.decks?.doors.find(d => d.uid === uid);
+    const hinge = prior ?? (single ? room : undefined);
+    // Operate the real item against this deck's hinge. A key on a silent
+    // machine must not unduck the radio or rewrite the running tape's deadline.
+    const local = { ...room, boomboxPlaying: room.boomboxPlaying && !otherPlaying,
+      tapeDoorOpen: hinge?.tapeDoorOpen ?? false, tapeDoorMovedAtTick: hinge?.tapeDoorMovedAtTick ?? null,
+      tapeDoorOpenAtMove: hinge?.tapeDoorOpenAtMove ?? 0 };
+    const result = applyItemUseAction({ ...this.recovery, room: local }, action, this.tick, held, this.config);
+    const inactive = otherPlaying && action.kind !== "play";
+    const doors = this.decks?.doors.filter(d => d.uid !== uid) ?? [];
+    doors.push({ uid, tapeDoorOpen: local.tapeDoorOpen, tapeDoorMovedAtTick: local.tapeDoorMovedAtTick,
+      tapeDoorOpenAtMove: local.tapeDoorOpenAtMove });
+    if (!inactive) Object.assign(room, local);
+    this.decks = { focus: inactive ? this.decks?.focus ?? null : uid, doors };
+    return { ...result, sounds: result.sounds.map(s => ({ ...s, source: THING_SOURCE + uid })),
+      notes: inactive ? result.notes.filter(n => n !== "radio_restored") : result.notes };
+  }
+
+  private canUseDeck(uid: string): boolean {
+    if (!uid || this.gone.includes(uid)) return false;
+    let sold = false, loose = false, present = false;
+    for (const h of this.buying.purchaseHistory) if (h.uid === uid) {
+      if (sold || h.itemId !== "boombox") return false;
+      sold = true;
+    }
+    for (const l of this.buying.looseItems) if (l.uid === uid) {
+      if (loose || l.itemId !== "boombox" || l.broken || l.confiscatedByVince) return false;
+      loose = true;
+    }
+    if (this.roomThings) for (const t of this.roomThings) if (t?.id === uid && t.where !== "away") {
+      if (present || t.kind !== "boombox" || t.data?.bought !== uid || t.data.broken) return false;
+      present = true;
+    }
+    return sold && loose && present;
+  }
+
+  private savedDecks(): ShopMemorySnapshot["decks"] {
+    if (!this.decks?.focus) return;
+    const ticks = new Map(this.buying.purchaseHistory.filter(h => h.itemId === "boombox").map(h => [h.uid, h.tick]));
+    const focus = ticks.get(this.decks.focus);
+    if (focus === undefined) return;
+    return { focus, doors: this.decks.doors.flatMap(({ uid, ...door }) => {
+      const boughtAt = ticks.get(uid);
+      return boughtAt === undefined ? [] : [{ ...door, boughtAt }];
+    }) };
+  }
   private readonly deferAnswer?: (step: LastStep) => void;
   readonly config: ShowcaseConfig;
   tick: number;
@@ -626,6 +696,7 @@ export class ShopEngine {
     // gag. The loops stopped there whose source still runs are asked for again, each under its key.
     if (this.heldOver.length > 0 && this.tick >= this.heldOverFrom) {
       for (const h of this.heldOver) {
+        if (h.key === "boombox.hiss" && h.source !== this.tapeSource) continue;
         if (h.key === SPRAY_STREAM_KEY && (this.recovery.room.sprayStreamAskedTick !== baseTick ||
             h.source !== spraySource(this.recovery.room.sprayStreamThing))) continue;
         if (this.loopRuns(h.id)) this.sounds.push({ ...h, tick: this.tick });
@@ -677,7 +748,11 @@ export class ShopEngine {
     // is out: burnt down (stepRecovery, just above), put out by the extinguisher, or gone from the room (readWorld).
     if (this.recovery.room.flareBurnSounding && this.recovery.room.flareLitUntilTick === null) stopFlareBurn(this.recovery, this.tick, this.sounds);
     // Donnie's tape runs out after its own length (src/shop/items.ts, stepTape): the radio comes back, nothing is raised.
+    if (this.decks?.focus && this.recovery.room.boomboxPlaying && this.gone.includes(this.decks.focus)) this.finishTape();
+    const beforeTape = this.sounds.length;
     stepTape(this.recovery, this.tick, this.sounds, this.config);
+    if (this.decks) for (let i = beforeTape; i < this.sounds.length; i++)
+      this.sounds[i] = { ...this.sounds[i], source: this.tapeSource };
     // The spray's stream ends on the first tick it was not asked for (the nozzle is held down no more).
     const sprayAsked = this.recovery.room.sprayStreamAskedTick;
     if (sprayAsked !== null && sprayAsked < baseTick) stopSprayStream(this.recovery, this.tick, this.sounds);
@@ -834,7 +909,8 @@ export class ShopEngine {
       this.flareInHand(struck.id);
     }
     const litBefore = this.recovery.room.lighterLit === true;
-    const effect = applyItemUseAction(this.recovery, action, tick, heldItem, this.config, mounted);
+    const effect = action.item === "boombox" ? this.deckUse(action, heldItem)
+      : applyItemUseAction(this.recovery, action, tick, heldItem, this.config, mounted);
     if (effect.blocked !== true) this.noteWhatTheUseMakes(action, heldItem);
     // The string lit kicks what lies near it (src/shop/jolt.ts); the lighter's lid opened is said to the sound
     // (the lead's B8127: `lighter.open` on the tick the flame comes up). Both from where the thing held is.
@@ -1185,13 +1261,7 @@ export class ShopEngine {
     for (const man of MEN_MARKED) delete this.temper.ownWarning[man];
     const from = this.sounds.length;
     const room = this.recovery.room;
-    if (room.boomboxPlaying) {
-      this.sounds.push({ id: this.config.music.tape.id, tick: this.tick, source: "boombox", kind: "music", action: "stop", key: "boombox.tape" });
-      this.sounds.push({ id: "tape.hiss", tick: this.tick, source: "boombox", action: "stop", key: "boombox.hiss" });
-      room.boomboxPlaying = false;
-      room.tapeEndsAtTick = null;
-      room.radioDucked = false;
-    }
+    if (room.boomboxPlaying) this.finishTape();
     if (room.extinguisherBlasting) {
       this.sounds.push({ id: "ext.blast", tick: this.tick, source: "extinguisher", action: "stop", key: "ext.blast" });
       room.extinguisherBlasting = false;
@@ -1234,7 +1304,7 @@ export class ShopEngine {
    */
   onGagEnd(ticksToGo = 0): void {
     const voices: readonly (readonly [string, string, string, boolean])[] = [
-      ["tape.hiss", "boombox", "boombox.hiss", true],
+      ["tape.hiss", this.tapeSource, "boombox.hiss", true],
       ["ext.blast", "extinguisher", "ext.blast", false],
       ["clip.cut", "clippers", CLIPPERS_CUT_KEY, false],
       ["clip.buzz", "clippers", CLIPPERS_BUZZ_KEY, false],
@@ -1266,23 +1336,8 @@ export class ShopEngine {
   /** Resets night-scoped state (Sal bald again, cut hair whole, tempers 0, bought history cleared). */
   onNewNight(): void {
     this.heldOver = [];
-    if (this.recovery.room.boomboxPlaying) {
-      this.sounds.push({
-        id: this.config.music.tape.id,
-        tick: this.tick,
-        source: "boombox",
-        kind: "music",
-        action: "stop",
-        key: "boombox.tape",
-      });
-      this.sounds.push({
-        id: "tape.hiss",
-        tick: this.tick,
-        source: "boombox",
-        action: "stop",
-        key: "boombox.hiss",
-      });
-    }
+    if (this.recovery.room.boomboxPlaying) this.finishTape();
+    this.decks = undefined;
     if (this.recovery.room.extinguisherBlasting) {
       this.sounds.push({
         id: "ext.blast",
@@ -1390,6 +1445,7 @@ export class ShopEngine {
         tapeDoorMovedAtTick: this.recovery.room.tapeDoorMovedAtTick,
         tapeDoorOpenAtMove: this.recovery.room.tapeDoorOpenAtMove,
         tapeEndsAtTick: this.recovery.room.tapeEndsAtTick,
+        decks: this.savedDecks(),
         hair: {
           salBald: this.recovery.hair.salBald,
           donnieMustacheWhole: this.recovery.hair.donnieMustacheWhole,
@@ -1496,6 +1552,12 @@ export class ShopEngine {
     this.recovery.room.tapeDoorMovedAtTick = snap.tapeDoorMovedAtTick;
     this.recovery.room.tapeDoorOpenAtMove = snap.tapeDoorOpenAtMove;
     this.recovery.room.tapeEndsAtTick = snap.tapeEndsAtTick;
+    this.decks = undefined;
+    if (snap.decks) {
+      const ids = new Map(this.buying.purchaseHistory.filter(h => h.itemId === "boombox").map(h => [h.tick, h.uid]));
+      this.decks = { focus: ids.get(snap.decks.focus)!,
+        doors: snap.decks.doors.map(({ boughtAt, ...door }) => ({ ...door, uid: ids.get(boughtAt)! })) };
+    }
     this.recovery.hair.salBald = snap.hair.salBald;
     this.recovery.hair.donnieMustacheWhole = snap.hair.donnieMustacheWhole;
 
@@ -1508,6 +1570,7 @@ export class ShopEngine {
     this.roomThings = Array.isArray(world.things?.list) ? world.things.list : null;
     this.roomHead = world.hands?.head ?? null;
     readLooseFromWorld(this.buying, world.things?.list, world.hands?.head);
+    if (this.decks?.focus && this.recovery.room.boomboxPlaying && !this.canUseDeck(this.decks.focus)) this.finishTape();
     // B11105: this only nominates coins. The table rechecks after both grips with the next head pose.
     this.excessQuarters = madeToRetire(this.roomThings, this.roomHead, "quarter", this.config.shop.maxLooseOfAKind, pendingPickups);
     // A burning flare that has left the room is gone (kit/13-SHOP.md, section 5: "A bought thing that leaves the
@@ -1798,6 +1861,8 @@ export class ShopEngine {
     else if (shop.ownWarning) delete shop.ownWarning;
     shop.vinceDodging = this.temper.vinceDodgingThisHand;
     shop.boomboxPlaying = this.recovery.room.boomboxPlaying;
+    if (this.decks) (shop as DeckShop).decks = this.decks;
+    else delete (shop as DeckShop).decks;
     shop.tapeDoorOpen = this.recovery.room.tapeDoorOpen;
     shop.tapeDoorMovedAtTick = this.recovery.room.tapeDoorMovedAtTick;
     shop.tapeDoorOpenAtMove = this.recovery.room.tapeDoorOpenAtMove;
@@ -1897,7 +1962,8 @@ export class ShopEngine {
         s.source?.startsWith(THING_SOURCE) ? s.source : null;
       addSound(world, {
         id: s.id,
-        source: atFlare && s.id === "flare.burn" ? atFlare : atCan ?? placement.source,
+        source: atFlare && s.id === "flare.burn" ? atFlare :
+          s.source?.startsWith(THING_SOURCE) && (s.id.startsWith("tape.") || s.key === "boombox.tape") ? s.source : atCan ?? placement.source,
         ...(placement.at ? { at: placement.at } : {}),
         ...(s.kind ? { kind: s.kind } : {}),
         ...(s.action ? { action: s.action } : {}),

@@ -20,6 +20,7 @@ import type { HandSide, Quat, Thing, Vec3, World } from "../core/world";
 import { HAND } from "../hands/skeleton";
 import type { ItemUseAction } from "./items";
 import { indexTipOf } from "./touch";
+import { deckPlaying, deliveredDeck, previewDeck } from "./decks";
 
 export type BoomKey = "play" | "stop" | "eject";
 export const BOOM_KEY_NAMES: readonly BoomKey[] = ["play", "stop", "eject"];
@@ -87,6 +88,7 @@ export const keyUnder = (world: Readonly<World>, side: HandSide): { thing: strin
   for (let i = 0; i < list.length; i++) {
     const t = list[i];
     if (!isBoombox(t) || hand.holds === t.id) continue;
+    if (!deliveredDeck(world, t) && !previewDeck(world, t)) continue;
     if (tip === null) {
       tip = indexTipOf(side, hand.wrist, hand.pinch, hand.curl, tipScratch);
       if (!finite(tip, 3)) return null;
@@ -138,7 +140,7 @@ const heldBoombox = (world: Readonly<World>, side: HandSide): string | null => {
  * pressed while the tape plays is no use (the key is down already). A hand gives no use of the boombox it holds or
  * has just let go (LET_GO_TICKS). Writes `on` alone.
  */
-export const keysPressed = (world: Readonly<World>, on: KeysOn): ItemUseAction[] => {
+export const keysPressed = (world: Readonly<World>, on: KeysOn, orders?: Map<ItemUseAction, string>): ItemUseAction[] => {
   let out: ItemUseAction[] | null = null;
   const owns = (on.own ??= { left: null, right: null });
   for (const side of SIDES) {
@@ -158,8 +160,10 @@ export const keysPressed = (world: Readonly<World>, on: KeysOn): ItemUseAction[]
     }
     if (under === null || name === was) continue;
     if (own !== null && under.thing === own.thing) continue;
-    if (under.key === "play" && world.shop?.boomboxPlaying === true) continue;
-    (out ??= []).push({ item: "boombox", kind: under.key });
+    if (under.key === "play" && deckPlaying(world.shop, under.thing)) continue;
+    const use: ItemUseAction = { item: "boombox", kind: under.key };
+    orders?.set(use, under.thing);
+    (out ??= []).push(use);
   }
   return out ?? NONE;
 };

@@ -8,6 +8,7 @@ import type { Mode } from "../core/world";
 import type { ManName } from "../game/events";
 import { MEN_NAMES, type ShopCategory, type ShopItem, type ShopItemId } from "./catalog";
 import type { HouseCardDetailFocus, HouseCardView } from "./menu";
+import type { Hinge } from "./decks";
 
 export const SHOP_STORAGE_KEY = "vr-poker.shop.memory";
 export const SHOP_MEMORY_VERSION = 1;
@@ -46,6 +47,8 @@ export interface ShopMemorySnapshot {
   readonly tapeDoorMovedAtTick: number | null;
   readonly tapeDoorOpenAtMove: number;
   readonly tapeEndsAtTick: number | null;
+  /** UIDs are not stable across restore. Only a unique boombox receipt can own a hinge. */
+  readonly decks?: { focus: number; doors: readonly (Hinge & { boughtAt: number })[] };
   readonly hair: {
     readonly salBald: boolean;
     readonly donnieMustacheWhole: boolean;
@@ -237,6 +240,24 @@ export const sanitizeShopMemory = (
   const latestEnd = tick + 1 + Math.round(c.music.tape.seconds * c.clock.tickHz);
   const tapeEndsAtTick = boomboxPlaying && isValidTick(end) && Number.isInteger(end)
     && end > tick && end <= latestEnd ? end : null;
+  let decks: ShopMemorySnapshot["decks"];
+  const saved = raw.decks;
+  if (isPlainRecord(saved) && isValidTick(saved.focus) && Array.isArray(saved.doors)) {
+    const eligible = new Set(bought.filter(b => b.item === "boombox" && b.tick <= tick).map(b => b.tick));
+    const doors: (Hinge & { boughtAt: number })[] = [];
+    for (const d of saved.doors) {
+      if (!isPlainRecord(d) || !isValidTick(d.boughtAt) || !eligible.delete(d.boughtAt)) continue;
+      if (d.boughtAt === saved.focus) {
+        doors.push({ boughtAt: saved.focus, tapeDoorOpen, tapeDoorMovedAtTick, tapeDoorOpenAtMove });
+        continue;
+      }
+      const moved = d.tapeDoorMovedAtTick, from = d.tapeDoorOpenAtMove;
+      if (typeof d.tapeDoorOpen !== "boolean" || typeof from !== "number" || !(from >= 0 && from <= 1) ||
+          (moved !== null && !(isValidTick(moved) && Number.isInteger(moved) && moved >= d.boughtAt && moved <= tick))) continue;
+      doors.push({ boughtAt: d.boughtAt, tapeDoorOpen: d.tapeDoorOpen, tapeDoorMovedAtTick: moved, tapeDoorOpenAtMove: moved === null ? 0 : from });
+    }
+    if (doors.some(d => d.boughtAt === saved.focus)) decks = { focus: saved.focus, doors };
+  }
 
   const rawHair = isPlainRecord(raw.hair) ? raw.hair : null;
   const hair = {
@@ -271,6 +292,7 @@ export const sanitizeShopMemory = (
     tapeDoorMovedAtTick,
     tapeDoorOpenAtMove,
     tapeEndsAtTick,
+    ...(decks ? { decks } : {}),
     hair,
     nextOrderSeq,
     nextItemSeq,
