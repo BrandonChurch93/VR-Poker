@@ -1,0 +1,106 @@
+ RUN  v4.1.12 <checkout>
+stdout | tests/hands.house-card.test.ts > the house card in the hand > the grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands
+house card's grip, MEASURED (left, rough): points between the faces 0; through none; skin off the card, mm: thumb pad 0.33, index 0.32, middle 0.38, ring 0.26, little 0.40, palm 2.21
+stdout | tests/hands.house-card.test.ts > the house card in the hand > the grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands
+house card's grip, MEASURED (left, film): points between the faces 0; through none; skin off the card, mm: thumb pad 0.33, index 0.32, middle 0.38, ring 0.26, little 0.32, palm 2.13
+stdout | tests/hands.house-card.test.ts > the house card in the hand > the grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands
+house card's grip, MEASURED (right, rough): points between the faces 0; through none; skin off the card, mm: thumb pad 0.46, index 0.43, middle 0.37, ring 0.25, little 0.52, palm 2.39
+stdout | tests/hands.house-card.test.ts > the house card in the hand > the grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands
+house card's grip, MEASURED (right, film): points between the faces 0; through none; skin off the card, mm: thumb pad 0.39, index 0.31, middle 0.37, ring 0.25, little 0.30, palm 2.11
+ ✓  unit  tests/hands.house-card.test.ts > the house card in the hand > the grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands 609ms
+ ✓  unit  tests/hands.mouse-price.test.ts > a price picked by the mouse on the house card he holds > moving off Buy before contact (off card) cancels the reach, not the next purchase 11179ms
+stdout | tests/hands.house-card.test.ts > the house card in the hand > at the hold and through a carry on the real table, either hand: no point of the skin between the card's two faces at any tick the grip is blended in, on both tiers
+house card carried, MEASURED (the mouse on the left hand, taken by right and left): 475 ticks in the blended grip (12 more while it blends in), 2 different states of the hand, carried 0.301 m from where it lay; most points between the faces on either tier 0; through: none
+ ×  unit  tests/hands.house-card.test.ts > the house card in the hand > at the hold and through a carry on the real table, either hand: no point of the skin between the card's two faces at any tick the grip is blended in, on both tiers 17537ms
+   → expected 0.18572072669395304 to be greater than 0.2
+ ✓  unit  tests/hands.mouse-price.test.ts > a price picked by the mouse on the house card he holds > moving off Buy before contact (over Back) cancels the reach, not the next purchase 8043ms
+ ✓  unit  tests/hands.mouse-price.test.ts > a price picked by the mouse on the house card he holds > moving off Buy before contact (after Tab) cancels the reach, not the next purchase 8000ms
+stdout | tests/house-card-tap/desktop.test.ts > tap on the felt, abort Buy, then buy exactly once: at ante
+{"fan":false,"control":"shop.category:Fun and games","down":3719,"ndc":[0.005495762558719214,-0.6542090912137419],"presses":["shop.card.pick"],"when":[3752],"grips":0,"lost":0,"longest":0.5599991468980913,"longestAt":3817,"nearest":-0.02206475397171062,"peakLean":0.13315001384566205}
+{"fan":false,"control":"shop.category:Fun and games","down":3877,"ndc":[0,-0.545495853513926],"presses":["shop.card.pick","shop.category:Fun and games"],"when":[3752,3910],"grips":0,"lost":0,"longest":0.5599991556536937,"longestAt":3978,"nearest":0.0010000357209040845,"peakLean":0.15531018651678968}
+{"fan":false,"control":"shop.tile:ball","down":4035,"ndc":[0,-0.5805549064110386],"presses":["shop.card.pick","shop.category:Fun and games","shop.tile:ball"],"when":[3752,3910,4068],"grips":0,"lost":0,"longest":0.5599991556536937,"longestAt":3978,"nearest":0.0017865478279311588,"peakLean":0.1381299497786776}
+{"fan":false,"control":"shop.buy","down":4854,"ndc":[0.03617246605093873,-0.6115413240509058],"presses":["shop.card.pick","shop.category:Fun and games","shop.tile:ball","shop.buy"],"when":[3752,3910,4068,4887],"grips":0,"lost":0,"longest":0.5599991771361543,"longestAt":4747,"nearest":0.0009999901302266707,"peakLean":0.11535727144428305}
+ ✓  unit  tests/house-card-tap/desktop.test.ts > tap on the felt, abort Buy, then buy exactly once: at ante 9148ms
+ ✓  unit  tests/hands.mouse-price.test.ts > a price picked by the mouse on the house card he holds > moving off Buy before contact (while held) cancels the reach, not the next purchase 7751ms
+ ✓  unit  tests/hands.mouse-price.test.ts > a price picked by the mouse on the house card he holds > losing the pointer before the finger reaches Buy does not buy; a fresh tap still works 5719ms
+stdout | tests/house-card-tap/desktop.test.ts > tap on the felt, abort Buy, then buy exactly once: right hand holding the fan
+{"fan":true,"control":"shop.category:Fun and games","down":5290,"ndc":[0.005262989565689379,-0.47263751006471355],"presses":["shop.card.pick"],"when":[5323],"grips":0,"lost":0,"longest":0.5599991110806248,"longestAt":5388,"nearest":-0.022064759966656737,"peakLean":0.13591977838287558}
+{"fan":true,"control":"shop.category:Fun and games","down":5448,"ndc":[0,-0.3721343814244414],"presses":["shop.card.pick","shop.category:Fun and games"],"when":[5323,5481],"grips":0,"lost":0,"longest":0.5599991556536937,"longestAt":5549,"nearest":0.0010000357209040845,"peakLean":0.15531018651678968}
+{"fan":true,"control":"shop.tile:ball","down":5606,"ndc":[0,-0.40472236255742106],"presses":["shop.card.pick","shop.category:Fun and games","shop.tile:ball"],"when":[5323,5481,5639],"grips":0,"lost":0,"longest":0.5599991556536937,"longestAt":5549,"nearest":0.0017865478279311588,"peakLean":0.1381299497786776}
+{"fan":true,"control":"shop.buy","down":6425,"ndc":[0.03474948076066291,-0.4333843462851811],"presses":["shop.card.pick","shop.category:Fun and games","shop.tile:ball","shop.buy"],"when":[5323,5481,5639,6458],"grips":0,"lost":0,"longest":0.5599991781995577,"longestAt":6526,"nearest":0.0010000002737990156,"peakLean":0.13371955012342057}
+ ✓  unit  tests/house-card-tap/desktop.test.ts > tap on the felt, abort Buy, then buy exactly once: right hand holding the fan 13692ms
+ ✓  unit  tests/hands.mouse-price.test.ts > a price picked by the mouse on the house card he holds > losing the pointer before the finger reaches Buy after Tab does not buy; a fresh tap still works 5988ms
+ ✓  unit  tests/house-card-tap/desktop.test.ts > a quick up on the unprinted border is not a tap; holding there takes the card 5246ms
+ ✓  unit  tests/hands.mouse-price.test.ts > a price picked by the mouse on the house card he holds > an interrupted reach takes nothing; a held card stays put until deliberately carried again 4840ms
+ ✓  unit  tests/house-card-tap/desktop.test.ts > one touch per tap where the tile becomes Buy; obscuring Buy cancels the approaching finger 5639ms
+ ✓  unit  tests/hands.mouse-price.test.ts > a price picked by the mouse on the house card he holds > an interrupted reach after Tab takes nothing; a held card stays put until deliberately carried again 5107ms
+stdout | tests/house-card-tap/desktop.test.ts > holding a printed tab moves immediately and grips on the same tick as the held-only port
+{"heldOnly":16,"enabled":16}
+ ✓  unit  tests/house-card-tap/desktop.test.ts > holding a printed tab moves immediately and grips on the same tick as the held-only port 9483ms
+stdout | tests/hands.mouse-price.test.ts > a price picked by the mouse on the house card he holds > press on the card, F, Tab, let go: the card stays in the hand, its print to his eyes; four presses on the print open a tag and a thing, buy it and go back
+the house card read by mouse, MEASURED: in the right hand, the mouse on the left; its print 25.6 degrees off square to the eyes, 0.472 m from them
+four presses of the pointer on the print, MEASURED: the card changed 24, 24, 24, 24 ticks after the button went down (tag, thing, Buy, Back); $200 to $180
+ ✓  unit  tests/hands.mouse-price.test.ts > a price picked by the mouse on the house card he holds > press on the card, F, Tab, let go: the card stays in the hand, its print to his eyes; four presses on the print open a tag and a thing, buy it and go back 5861ms
+stdout | tests/house-reconnect/controls.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+stdout | tests/house-reconnect/controls.test.ts > held card: reconnect and slide, trigger down
+Dealt 52 180 {"down":true,"tick":3011,"finger":{"side":"left","uv":null,"gapM":0.02602104690845073,"touching":false,"hit":{"kind":"none"},"tip":[-0.266,0.9202512320484777,0.4750233645615718]},"presses":["shop.card.pick","shop.category:Fun and games","shop.tile:ball","shop.back","shop.tile:ball","shop.buy","shop.back"],"spent":[10],"moves":["ante:10"],"trace":[[433,"shop.card.pick",0,false,false],[561,"shop.category:Fun and games",0,false,false],[651,"contact","shop.tile:darts",1,-0.0019999677904126104],[671,"contact","shop.tile:ball",1,-0.001999958225292243],[697,"contact","shop.tile:ball",1,-0.001999958225292243],[751,"shop.tile:ball",0,false,false],[841,"contact","shop.buy",1,-0.0019999562077738734],[861,"contact","shop.back",1,-0.002000047254681855],[887,"contact","shop.back",1,-0.002000047254681855],[941,"shop.back",0,false,false],[996,"shop.tile:ball",0,false,false],[1086,"contact","shop.back",1,-0.002000047254681855],[1106,"contact","shop.buy",1,-0.0019999562077738734],[1132,"contact","shop.buy",1,-0.0019999562077738734],[1186,"shop.buy",0,false,false],[1285,"ball",10],[1898,"shop.back",0,false,false]]}
+ ✓  unit  tests/house-reconnect/controls.test.ts > held card: reconnect and slide, trigger down 7653ms
+stdout | tests/house-reconnect/controls.test.ts > held card: reconnect and slide, trigger up
+Dealt 52 180 {"down":false,"tick":3011,"finger":{"side":"left","uv":null,"gapM":0.02602104690845073,"touching":false,"hit":{"kind":"none"},"tip":[-0.266,0.9202512320484777,0.4750233645615718]},"presses":["shop.card.pick","shop.category:Fun and games","shop.tile:ball","shop.back","shop.tile:ball","shop.buy","shop.back"],"spent":[10],"moves":["ante:10"],"trace":[[433,"shop.card.pick",0,false,false],[561,"shop.category:Fun and games",0,false,false],[651,"contact","shop.tile:darts",0,-0.002000017285329579],[671,"contact","shop.tile:ball",0,-0.0020000077202092063],[725,"shop.tile:ball",0,false,false],[815,"contact","shop.buy",0,-0.0019999881828129742],[835,"contact","shop.back",0,-0.00199998647858423],[889,"shop.back",0,false,false],[944,"shop.tile:ball",0,false,false],[1034,"contact","shop.back",0,-0.00199998647858423],[1054,"contact","shop.buy",0,-0.0019999881828129742],[1108,"shop.buy",0,false,false],[1285,"ball",10],[1898,"shop.back",0,false,false]]}
+ ✓  unit  tests/house-reconnect/controls.test.ts > held card: reconnect and slide, trigger up 6017ms
+stdout | tests/hands.mouse-price.test.ts > a price picked by the mouse on the house card he holds > one press of the pointer on Buy buys once: three quick presses within 20 ticks buy once, and so does a button held 300 ticks; a later press of its own buys again (the shop's rule)
+Buy by the pointer, MEASURED (quick): $200 to $180 for three presses within 20 ticks; a later press of its own: $180 to $160
+Buy by the pointer, MEASURED (held): $200 to $180 for a button held 300 ticks; a later press of its own: $180 to $160
+ ✓  unit  tests/hands.mouse-price.test.ts > a price picked by the mouse on the house card he holds > one press of the pointer on Buy buys once: three quick presses within 20 ticks buy once, and so does a button held 300 ticks; a later press of its own buys again (the shop's rule) 14705ms
+ ✓  unit  tests/hands.mouse-price.test.ts > a price picked by the mouse on the house card he holds > a press beside the print is no press on it: the card's face stays as it is and the card stays in the hand 5662ms
+stdout | tests/hands.mouse-readhand.test.ts > which hand takes a card he reads, by the mouse > the house card: a press on it, F: the nearer hand holds it and has the mouse, the other holds nothing
+house_card, right chosen: lay at x 0.005; its take 0.5911 m from the left shoulder, 0.5884 m from the right; held by the right hand, 16 ticks after the button went down; the mouse on the right
+  moved 0.00 mm along the felt before the hold
+ ✓  unit  tests/hands.mouse-readhand.test.ts > which hand takes a card he reads, by the mouse > the house card: a press on it, F: the nearer hand holds it and has the mouse, the other holds nothing 7027ms
+ ✓  unit  tests/house-expiry/regrab.test.ts > left returns ranking card; fresh other-hand pickup at HOME 5878ms
+stdout | tests/hands.mouse-readhand.test.ts > which hand takes a card he reads, by the mouse > 0 ticks after Tab: the house card: Tab, a press on it, F: the nearer hand holds it and has the mouse, the other holds nothing
+house_card, left chosen: lay at x 0.005; its take 0.5911 m from the left shoulder, 0.5884 m from the right; held by the right hand, 22 ticks after the button went down; the mouse on the right
+  moved 0.00 mm along the felt before the hold
+ ✓  unit  tests/hands.mouse-readhand.test.ts > which hand takes a card he reads, by the mouse > 0 ticks after Tab: the house card: Tab, a press on it, F: the nearer hand holds it and has the mouse, the other holds nothing 8309ms
+ ✓  unit  tests/house-expiry/regrab.test.ts > right returns ranking card; fresh other-hand pickup at HOME 3450ms
+ ✓  unit  tests/shop.tracking-return.test.ts > Donnie's return follows the player, never the other way around > slap: back early on every clock phase 94ms
+ ✓  unit  tests/shop.tracking-return.test.ts > Donnie's return follows the player, never the other way around > slap: moving at contact on every clock phase 37ms
+ ✓  unit  tests/shop.tracking-return.test.ts > Donnie's return follows the player, never the other way around > slap: just seated on every clock phase 31ms
+ ✓  unit  tests/shop.tracking-return.test.ts > Donnie's return follows the player, never the other way around > slap: held lean on every clock phase 28ms
+ ✓  unit  tests/shop.tracking-return.test.ts > Donnie's return follows the player, never the other way around > pat: back early on every clock phase 29ms
+ ✓  unit  tests/shop.tracking-return.test.ts > Donnie's return follows the player, never the other way around > pat: moving at contact on every clock phase 27ms
+ ✓  unit  tests/shop.tracking-return.test.ts > Donnie's return follows the player, never the other way around > pat: just seated on every clock phase 26ms
+ ✓  unit  tests/shop.tracking-return.test.ts > Donnie's return follows the player, never the other way around > pat: held lean on every clock phase 23ms
+ ✓  unit  tests/shop.tracking-return.test.ts > Donnie's return follows the player, never the other way around > uses the same bounded fallback for the hand and sound after a bad head sample 1ms
+stdout | tests/hands.mouse-readhand.test.ts > which hand takes a card he reads, by the mouse > 6 ticks after Tab: the house card: Tab, a press on it, F: the nearer hand holds it and has the mouse, the other holds nothing
+house_card, left chosen: lay at x 0.005; its take 0.5911 m from the left shoulder, 0.5884 m from the right; held by the right hand, 22 ticks after the button went down; the mouse on the right
+  moved 0.00 mm along the felt before the hold
+ ✓  unit  tests/hands.mouse-readhand.test.ts > which hand takes a card he reads, by the mouse > 6 ticks after Tab: the house card: Tab, a press on it, F: the nearer hand holds it and has the mouse, the other holds nothing 4494ms
+stdout | tests/hands.mouse-readhand.test.ts > which hand takes a card he reads, by the mouse > the ranking card: a press on it, F: the right hand holds it, the other holds nothing
+ranking_card, right chosen: lay at x 0.000; its take 0.6872 m from the left shoulder, 0.6872 m from the right; held by the right hand, 22 ticks after the button went down; the mouse on the right
+  moved 0.00 mm along the felt before the hold
+ ✓  unit  tests/hands.mouse-readhand.test.ts > which hand takes a card he reads, by the mouse > the ranking card: a press on it, F: the right hand holds it, the other holds nothing 4272ms
+stdout | tests/hands.mouse-readhand.test.ts > which hand takes a card he reads, by the mouse > 0 ticks after Tab: the ranking card: Tab, a press on it, F: the left hand holds it, the other holds nothing
+ranking_card, left chosen: lay at x 0.000; its take 0.6872 m from the left shoulder, 0.6872 m from the right; held by the left hand, 22 ticks after the button went down; the mouse on the left
+  moved 0.00 mm along the felt before the hold
+ ✓  unit  tests/hands.mouse-readhand.test.ts > which hand takes a card he reads, by the mouse > 0 ticks after Tab: the ranking card: Tab, a press on it, F: the left hand holds it, the other holds nothing 4333ms
+stdout | tests/hands.mouse-readhand.test.ts > which hand takes a card he reads, by the mouse > 6 ticks after Tab: the ranking card: Tab, a press on it, F: the left hand holds it, the other holds nothing
+ranking_card, left chosen: lay at x 0.000; its take 0.6872 m from the left shoulder, 0.6872 m from the right; held by the left hand, 22 ticks after the button went down; the mouse on the left
+  moved 0.00 mm along the felt before the hold
+ ✓  unit  tests/hands.mouse-readhand.test.ts > which hand takes a card he reads, by the mouse > 6 ticks after Tab: the ranking card: Tab, a press on it, F: the left hand holds it, the other holds nothing 4319ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL   unit  tests/hands.house-card.test.ts > the house card in the hand > at the hold and through a carry on the real table, either hand: no point of the skin between the card's two faces at any tick the grip is blended in, on both tiers
+AssertionError: expected 0.18572072669395304 to be greater than 0.2
+ ❯ tests/hands.house-card.test.ts:259:24
+    257|       ).toEqual(["left", "right"]);
+    258|       expect(heldTicks).toBeGreaterThan(hz * 2);
+    259|       expect(carriedM).toBeGreaterThan(0.2);
+       |                        ^
+    260|       let most = 0;
+    261|       const through = new Set<string>();
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 36 passed (37)
+   Duration  115.14s (transform 6.54s, setup 0ms, import 12.40s, tests 200.44s, environment 1ms)
+JSON report written to /home/user/workspace/out/guards25a.json
