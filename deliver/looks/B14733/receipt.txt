@@ -1,0 +1,36 @@
+VR Poker | B14733 | 20 Dec 2026 MT | Desktop, night.first, seed 96
+Played ad70e6fa87343f1944f051416168ad0d4702edc1 clean, tree c53ce49f5f76424e0fdb2070ee0959c68bccfd77.
+One continuous mouse and keyboard run, Sit down through the second hand.
+You / pot in dollars. An event at t is complete at state t+1. Photos use state ticks.
+
+Hand 1: replayed the B14726 inputs. t8823 Sal won 310. t9918 pot pushed to Sal, 100/0.
+Hand 2 started t10158. Donnie, Vince and Sal anted, 100/30.
+10301 A: stack.You.5 entered the pot, 90/40. Landed 10334.
+11066 mouse 640,697; 11101 down; 11206 F. Right hand fan.You, 90/40.
+11290 release. 11440 B: 80/50. 12035 A: called 10, 70/110.
+12475 draw prompt 70/120. Keys 1 at 12475 and 4 at 12479 selected both diamonds.
+12518 D: cards_swapped You, zero-based slots 0 and 3. Still 70/120.
+13285 Donnie bet 20; 13286 You to act, 70/140. Pile stack.You.0, stack.You.1, roll.You.0.
+
+Cards in slot order (card ID / face):
+Before 11290: card.5 3d | card.15 5s | card.23 7s | card.25 8d | card.39 Js
+After  13286: card.30 9h | card.15 5s | card.23 7s | card.19 6s | card.39 Js
+
+13286 mouse 840,545; W 13321, H 13425; watch.help 13473.
+13569 mouse 640,697; down 13604; F 13709. At 13808 the watch is up and the new fan reads "jack high".
+13808 release; W 13958. X 14072 facing 20: all five past line. Vince to act, 70/140.
+No observed driver or page errors, duplicate focused stack IDs, or wallet/pot mismatches.
+Full 1280x720 desktop frames reduced to 640x360 JPEG. Recommended status picture: redraw.jpg.
+
+State tick | file | bytes | SHA-256
+11290 fan.jpg 61996 f3ac465e3c3faf08bc3d51dedaba4b001d0467f7c7e999a0ac88e8f3dcf85e75
+12536 draw.jpg 63389 3b2d46a6050671cb85342ac2b5b365a687a241794f4c45e3925cb47aeeef1665
+13569 help.jpg 64800 dfd1223a5d4812c6e2039660795282fa25287d8ec19739d98c0b8d039f2cdb88
+13808 redraw.jpg 64264 02fdc5e8b11cd45cdf39e9444d765ba4eb7a022ba89869340c87a8efb1e9ab42
+
+Raw observations (subset)
+{"tick":10304,"hand":2,"stage":"ante","prompt":["Sal","shuffle"],"bank":90,"pot":40,"call":0,"watch":false,"mismatches":0,"reads":0,"dupes":0,"hands":[null,null],"cash":["air",null,"pot",true,false,-0.253,0.775,0.323],"spot":[438,614],"stacks":[["stack.You.2",[395,612]],["stack.You.3",[417,646]],["stack.You.0",[392,617]],["stack.You.1",[419,650]]],"trace":[[10301,"cash",["air",null,"pot",true,false,-0.272,0.755,0.346]],[10301,"ante_paid","You",null,1,10,null],[10301,"input",{"do":"push_stacks","stacks":1}]]}
+{"tick":12521,"hand":2,"stage":"draw","prompt":["Vince","draw"],"bank":70,"pot":120,"call":0,"watch":false,"mismatches":0,"reads":0,"dupes":0,"hands":[null,null],"cash":["table",null,"pot",false,true,0.058,0.749,-0.058],"spot":[669,499],"stacks":[["stack.You.0",[392,617]],["stack.You.1",[419,650]]],"trace":[[12518,"cards_swapped","You",null,null,null,null],[12518,"input",{"do":"cards_past_line","cards":[0,3]}]]}
+{"tick":13569,"hand":2,"stage":"after_draw","prompt":["You","turn"],"bank":70,"pot":140,"call":2,"watch":true,"mismatches":0,"reads":0,"dupes":0,"hands":[null,null],"cash":["table",null,"pot",false,true,0.058,0.749,-0.058],"spot":[669,499],"stacks":[["stack.You.0",[392,617]],["stack.You.1",[419,650]]],"trace":[[13473,"input",{"do":"thing","name":"watch.help","man":null,"happenedTick":13473}]]}
+{"tick":13808,"hand":2,"stage":"after_draw","prompt":["You","turn"],"bank":70,"pot":140,"call":2,"watch":true,"mismatches":0,"reads":0,"dupes":0,"hands":[null,"fan.You"],"cash":["table",null,"pot",false,true,0.058,0.749,-0.058],"spot":[669,499],"stacks":[["stack.You.0",[392,617]],["stack.You.1",[419,650]]],"trace":[]}
+{"tick":14075,"hand":2,"stage":"after_draw","prompt":["Vince","turn"],"bank":70,"pot":140,"call":2,"watch":true,"mismatches":0,"reads":0,"dupes":0,"hands":[null,null],"cash":["table",null,"pot",false,true,0.058,0.749,-0.058],"spot":[669,499],"stacks":[["stack.You.0",[392,617]],["stack.You.1",[419,650]]],"trace":[[14072,"move","You",null,0,0,null],[14072,"input",{"do":"cards_past_line","cards":[0,1,2,3,4]}]]}
