@@ -1,0 +1,9 @@
+# B14807 · Ranking-card arm and reading
+
+Frozen before product changes: `1b994f170c591477e718334c3568ceeafb64d458` on public `802f114e207b3ee382032ad9355de4de2dd112cf`. Derived tests/rank-arm/night.test.ts from B14804 b5525acc5. No edits to that original or any existing test. Approved external reference copy: identical subtree 4af43bbcb, 15/15 SHA-256. Typecheck passed. Run: `./node_modules/.bin/vitest run tests/rank-arm --maxWorkers=1 --reporter=verbose`. Original numeric RANK rows in red.log; metres for positions and mm for summary distances.
+
+## Trial 1: strict red, four failures
+
+The left seated input matches B14804: room.v1 16:9 live byHands night.later 1987, no autoplay, pointer to centre, Tab, down 298, grip 320. First excess 303 and peak 678.934 mm at 352. The active wrist and sleeve draw shoulder both exceed the 560 mm two-segment length. Right seated also peaks at 678.934 at 352, first excess 299. The seated fault persists through reverse (675.492 mm) and release (659.267 left, 619.217 right). It is not an unreachable final reading pose: both settle at the KeyF target facing the eye. An unmodified grip is too far from the seated shoulder; clipping the wrist there would lose contact.
+
+With E held from before the press through release, both sides stay within arm length but hit the head proxy going into read (left 458, right 457; worst gap −30.711 mm for each). These are bench ball clearances, not mesh measurements. The regression checks arm and head every tick, both hands, through an intentional left-hand $10 ante after HOME. Proximity probes against unrelated table objects are diagnostics, including pre-input overlaps. The separate unsolicited buy.card opening (B14806) is reported in firstMenu, contacts and moves, not scored as a failed arm or allowed to place an order. It occurs at 587 seated and 677 leaned. No fixture, timing or balance changes between trials.
