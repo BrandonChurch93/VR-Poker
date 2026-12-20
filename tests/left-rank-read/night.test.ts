@@ -10,7 +10,7 @@ import { genericGripFor, gripFor } from "../../src/hands/grips";
 import { add, dist, dot, norm, qAngle, rot, sub } from "../../src/hands/math";
 import { lookPose } from "../../src/hands/poses";
 import { HAND, handPoints } from "../../src/hands/skeleton";
-import { shoulderOf, SLEEVE } from "../../src/hands/sleeve";
+import { headLean, shoulderFor, shoulderOf, SLEEVE } from "../../src/hands/sleeve";
 import { mouseHands, mouseKeys } from "../../src/hands/sources/mouse";
 import { moreOf } from "../../src/hands/system";
 import { tablePort } from "../../src/hands/table-port";
@@ -18,6 +18,7 @@ import { footprintOf, gapBetween } from "../../src/scenes/table/landing";
 import { REST_CLEAR_M } from "../../src/scenes/table/layout";
 import { freePlaceNear, gripPointOf, homeOf, RANKING_PLACE_NEAR_M, reachOf } from "../../src/scenes/table/queries";
 import { readTheList } from "../../src/sound/testing/listread";
+import { cardStateOfWorld } from "../../src/shop/touch";
 
 beforeAll(async () => { await readTheList(); });
 const mm = (m:number) => Math.round(m*1e6)/1000;
@@ -44,6 +45,10 @@ it("left ranking centre, read and reverse, drag +80/+50, home through one paid a
   let read=0, closestRead=Infinity, face=-1, releaseOffset=-1, atUp=-1, carried=0, beforeCarry: Vec3|undefined;
   let first: number|undefined, previous = HAND_SIDES.map(s=>w.hands[s].wrist.p.slice() as Vec3);
   let before = "", paying=false;
+  let drawn=0, far:unknown, farAt=-1, firstMenu=-1;
+  const contacts:unknown[]=[];
+  const recent:unknown[]=[];
+  let lastRank:Vec3|undefined;
   const offset = () => Math.hypot(card().p[0]-home.at[0],card().p[2]-home.at[1]);
   const snap = () => {
     const t=card();
@@ -64,13 +69,29 @@ it("left ranking centre, read and reverse, drag +80/+50, home through one paid a
       n.engine.step(1);
       const h=w.hands, l=h.left, t=card(), more=moreOf(w), gaps=clearances(w);
       if(h.autoplay || h.presses.length || w.shop.serve) bad("not manual");
-      if(h.moves.length && !paying) bad("unexpected move");
+      // The rank pickup itself is required (core/activity.ts), not a bet.
+      for(const m of h.moves) if(!paying && !(m.do==="thing" && m.name==="ranking_card.pickup"))
+        bad("unexpected move",m);
       moves.push(...h.moves);
       for(const e of w.game.happenings) {
         if(e.kind==="move_refused") bad("refused");
         if(e.kind==="ante_paid" && e.seat==="You") { paid=w.tick; payments.push(e.dollars); trace.push(snap()); }
       }
       const ids=[l.holds,h.right.holds].join("/");
+      const menu=cardStateOfWorld(w,config), touch=n.set.shop.cardTouch();
+      if(phase==="release" || touch.presses.length || menu.open){
+        if(touch.presses.length || (menu.open && firstMenu<0)){
+          contacts.push(...recent,{...snap(),touch,menu:structuredClone(menu),lastRank,
+            input:{presses:n.engine.lastInputs?.presses,moves:h.moves},orders:w.shop.orders.length,bought:w.shop.bought.length});
+        }
+        if(menu.open && firstMenu<0) {firstMenu=w.tick;bad("unasked menu");}
+        if(firstMenu>=0 && (w.tick-firstMenu===1 || w.tick-firstMenu===10 || paid===w.tick))
+          contacts.push({...snap(),touch,menu:structuredClone(menu)});
+        if(w.shop.orders.length || w.shop.bought.length) bad("order");
+      }
+      recent.push({tick:w.tick,holds:l.holds,rank:t.p.slice(),fingers:touch.fingers,presses:touch.presses});
+      if(recent.length>3) recent.shift();
+      lastRank=[...t.p];
       if(ids!==before) { before=ids; trace.push(snap()); }
       handGap=Math.min(handGap,gaps.hands); headGap=Math.min(headGap,gaps.head);
       under=Math.max(under,underFelt(w,table));
@@ -81,7 +102,13 @@ it("left ranking centre, read and reverse, drag +80/+50, home through one paid a
       for(const [j,s] of HAND_SIDES.entries()){
         const a=h[s];
         if(!a.tracked) bad("untracked");
-        arm=Math.max(arm,dist(a.wrist.p,add(shoulderOf(s,config),sub(h.head.p,seat))));
+        const at=add(shoulderOf(s,config),sub(h.head.p,seat)), lean=headLean(w);
+        const drawnAt=shoulderFor(s,lean?{...a.wrist,lean,withHead:true}:a.wrist);
+        drawn=Math.max(drawn,dist(a.wrist.p,drawnAt));
+        if(dist(a.wrist.p,at)>arm){
+          arm=dist(a.wrist.p,at); farAt=w.tick;
+          far={...snap(),s,at,drawnAt,input:n.engine.lastInputs?.hands[s].wrist.p.slice()};
+        }
         speed=Math.max(speed,dist(a.wrist.p,previous[j]!)*hz);
         if(arm>SLEEVE.upperArmM+SLEEVE.forearmM+1e-6) bad("arm",arm);
         if(speed>2.2+1e-5) bad("speed",speed);
@@ -183,8 +210,9 @@ it("left ranking centre, read and reverse, drag +80/+50, home through one paid a
     pushed:mm(pushed),high:mm(high),read,closestRead:mm(closestRead),face,carried:mm(carried),up,
     upMm:mm(atUp),release,releaseMm:mm(releaseOffset),rest,maxRest:mm(maxRest),final:mm(offset()),
     handGap:mm(handGap),headGap:mm(headGap),under:mm(under),arm:mm(arm),speed,minOther:mm(minOther),closest,
-    moves,payments,paid,stop:w.tick,errors,trace}));
+    farAt,far,drawn:mm(drawn),firstMenu,contacts,menuEnd:cardStateOfWorld(w,config),
+    orders:w.shop.orders.length,bought:w.shop.bought.length,moves,payments,paid,stop:w.tick,errors,trace}));
   expect(errors).toEqual({});
-  expect(moves).toEqual([{do:"push_stacks",stacks:1}]);
+  expect(moves).toEqual([{do:"thing",name:"ranking_card.pickup",man:null,happenedTick:grab-1},{do:"push_stacks",stacks:1}]);
   expect(payments).toEqual([10]);
 });
