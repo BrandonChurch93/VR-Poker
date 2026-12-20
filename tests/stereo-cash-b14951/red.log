@@ -1,0 +1,215 @@
+
+ RUN  v4.1.12 .
+
+ ❯ |unit| tests/stereo-cash-b14951/eyes.test.ts (25 tests | 24 failed) 78ms
+   × requires both endpoints in all four exclusions (all 256 visibility masks) 52ms
+   × missing current or previous eye fails closed for every one of 16 availability masks 2ms
+   × rejects null even when the old depth fallback would allow a landing 1ms
+   × rejects handover even when the old depth fallback would allow a landing 1ms
+   × rejects desktopX even when the old depth fallback would allow a landing 1ms
+   × rejects desktopY even when the old depth fallback would allow a landing 1ms
+   × rejects stale even when the old depth fallback would allow a landing 1ms
+   × rejects input even when the old depth fallback would allow a landing 1ms
+   × rejects retagged even when the old depth fallback would allow a landing 1ms
+   × rejects raw even when the old depth fallback would allow a landing 1ms
+   × rejects world even when the old depth fallback would allow a landing 1ms
+   × rejects missing even when the old depth fallback would allow a landing 1ms
+   × rejects badPrior even when the old depth fallback would allow a landing 1ms
+   × rejects zeroQ even when the old depth fallback would allow a landing 1ms
+   × rejects nan even when the old depth fallback would allow a landing 1ms
+   × rejects infinite even when the old depth fallback would allow a landing 1ms
+   × rejects nonunit even when the old depth fallback would allow a landing 1ms
+   × rejects short even when the old depth fallback would allow a landing 1ms
+   × rejects sparse even when the old depth fallback would allow a landing 1ms
+   × rejects extra even when the old depth fallback would allow a landing 2ms
+   × centre outside, tangent and 0.1 µm beyond are not full reliable exclusions at either endpoint 1ms
+   × a real engine catch-up keeps the same last-drawn wide projection, then allows one unpriced landing 2ms
+   ✓ pending claim, held stack, path, gift, wrong owner and object blocking the actual landing still veto 2ms
+   × a level XR viewer uses its actual projection, not the desktop fallback or common caption cone 1ms
+   × B14944 frozen both-out projection clears even the actual supported home without the old depth veto 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 24 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/stereo-cash-b14951/eyes.test.ts > requires both endpoints in all four exclusions (all 256 visibility masks)
+AssertionError: 11111111: expected [] to deeply equal [ 'stack.0' ]
+
+- Expected
++ Received
+
+- [
+-   "stack.0",
+- ]
++ []
+
+ ❯ tests/stereo-cash-b14951/eyes.test.ts:48:35
+     46|   for (let m=0;m<256;m++) {
+     47|     const {t,w,sweep,home} = fixture(pair(m));
+     48|     expect(sweep(),m.toString(2)).toEqual(m===255?[t.id]:[]);
+       |                                   ^
+     49|     expect(t.p).toEqual(m===255?home:floor);
+     50|     expect(w.things.happened.map(e=>e.what)).toEqual(m===255?["landed"…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/24]⎯
+
+ FAIL  |unit| tests/stereo-cash-b14951/eyes.test.ts > missing current or previous eye fails closed for every one of 16 availability masks
+AssertionError: 1111: expected [] to deeply equal [ 'stack.0' ]
+
+- Expected
++ Received
+
+- [
+-   "stack.0",
+- ]
++ []
+
+ ❯ tests/stereo-cash-b14951/eyes.test.ts:61:35
+     59|       if (!(m & (2<<(2*i)))) Reflect.deleteProperty(v,"right");
+     60|     }
+     61|     expect(sweep(),m.toString(2)).toEqual(m===15?[t.id]:[]);
+       |                                   ^
+     62|   }
+     63| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/24]⎯
+
+ FAIL  |unit| tests/stereo-cash-b14951/eyes.test.ts > rejects null even when the old depth fallback would allow a landing
+ FAIL  |unit| tests/stereo-cash-b14951/eyes.test.ts > rejects handover even when the old depth fallback would allow a landing
+ FAIL  |unit| tests/stereo-cash-b14951/eyes.test.ts > rejects desktopX even when the old depth fallback would allow a landing
+ FAIL  |unit| tests/stereo-cash-b14951/eyes.test.ts > rejects desktopY even when the old depth fallback would allow a landing
+ FAIL  |unit| tests/stereo-cash-b14951/eyes.test.ts > rejects stale even when the old depth fallback would allow a landing
+ FAIL  |unit| tests/stereo-cash-b14951/eyes.test.ts > rejects input even when the old depth fallback would allow a landing
+ FAIL  |unit| tests/stereo-cash-b14951/eyes.test.ts > rejects retagged even when the old depth fallback would allow a landing
+ FAIL  |unit| tests/stereo-cash-b14951/eyes.test.ts > rejects raw even when the old depth fallback would allow a landing
+ FAIL  |unit| tests/stereo-cash-b14951/eyes.test.ts > rejects world even when the old depth fallback would allow a landing
+ FAIL  |unit| tests/stereo-cash-b14951/eyes.test.ts > rejects missing even when the old depth fallback would allow a landing
+ FAIL  |unit| tests/stereo-cash-b14951/eyes.test.ts > rejects badPrior even when the old depth fallback would allow a landing
+ FAIL  |unit| tests/stereo-cash-b14951/eyes.test.ts > rejects zeroQ even when the old depth fallback would allow a landing
+ FAIL  |unit| tests/stereo-cash-b14951/eyes.test.ts > rejects nan even when the old depth fallback would allow a landing
+ FAIL  |unit| tests/stereo-cash-b14951/eyes.test.ts > rejects infinite even when the old depth fallback would allow a landing
+ FAIL  |unit| tests/stereo-cash-b14951/eyes.test.ts > rejects nonunit even when the old depth fallback would allow a landing
+ FAIL  |unit| tests/stereo-cash-b14951/eyes.test.ts > rejects short even when the old depth fallback would allow a landing
+ FAIL  |unit| tests/stereo-cash-b14951/eyes.test.ts > rejects sparse even when the old depth fallback would allow a landing
+ FAIL  |unit| tests/stereo-cash-b14951/eyes.test.ts > rejects extra even when the old depth fallback would allow a landing
+AssertionError: expected [ 'stack.0' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "stack.0",
++ ]
+
+ ❯ tests/stereo-cash-b14951/eyes.test.ts:92:21
+     90|       case "extra": last.push(last[0]); break;
+     91|     }
+     92|     expect(sweep()).toEqual([]);
+       |                     ^
+     93|     expect(t.p).toEqual(floor);
+     94|     expect(w.things.happened).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/24]⎯
+
+ FAIL  |unit| tests/stereo-cash-b14951/eyes.test.ts > centre outside, tangent and 0.1 µm beyond are not full reliable exclusions at either endpoint
+AssertionError: floor:0.0001: expected [] to deeply equal [ 'stack.0' ]
+
+- Expected
++ Received
+
+- [
+-   "stack.0",
+- ]
++ []
+
+ ❯ tests/stereo-cash-b14951/eyes.test.ts:103:40
+    101|     const plane=view.previous.left[where==="floor"?2:3];
+    102|     plane[3]=-radius-residual-plane[0]*p[0]-plane[1]*p[1]-plane[2]*p[2…
+    103|     expect(sweep(),where+":"+residual).toEqual(residual>.00001?[t.id]:…
+       |                                        ^
+    104|   }
+    105| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/24]⎯
+
+ FAIL  |unit| tests/stereo-cash-b14951/eyes.test.ts > a real engine catch-up keeps the same last-drawn wide projection, then allows one unpriced landing
+AssertionError: expected [ [ 4, 'floor', true, +0 ], …(1) ] to deeply equal [ [ 4, 'table', true, 1 ], …(1) ]
+
+- Expected
++ Received
+
+  [
+    [
+      4,
+-     "table",
++     "floor",
+      true,
+-     1,
++     0,
+    ],
+    [
+      5,
+-     "table",
+-     false,
++     "floor",
++     true,
+      0,
+    ],
+  ]
+
+ ❯ tests/stereo-cash-b14951/eyes.test.ts:124:25
+    122|   view.previous=sample(15); // successful draw between callbacks, no c…
+    123|   expect(engine.follow(34)).toBe(2);
+    124|   expect(seen.slice(4)).toEqual([[4,"table",true,1],[5,"table",false,0…
+       |                         ^
+    125|   expect(t.owner).toBe("You");
+    126|   expect(t.data.spot).toBe("pile");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/24]⎯
+
+ FAIL  |unit| tests/stereo-cash-b14951/eyes.test.ts > a level XR viewer uses its actual projection, not the desktop fallback or common caption cone
+AssertionError: expected [] to deeply equal [ 'stack.0' ]
+
+- Expected
++ Received
+
+- [
+-   "stack.0",
+- ]
++ []
+
+ ❯ tests/stereo-cash-b14951/eyes.test.ts:165:19
+    163|   expect(sweep()).toEqual([]);
+    164|   frame.previous=level(.2);
+    165|   expect(sweep()).toEqual([t.id]);
+       |                   ^
+    166| });
+    167|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/24]⎯
+
+ FAIL  |unit| tests/stereo-cash-b14951/eyes.test.ts > B14944 frozen both-out projection clears even the actual supported home without the old depth veto
+AssertionError: expected [] to deeply equal [ 'stack.0' ]
+
+- Expected
++ Received
+
+- [
+-   "stack.0",
+- ]
++ []
+
+ ❯ tests/stereo-cash-b14951/eyes.test.ts:190:19
+    188|     layAt(w.things,base,...h.at,h.q);
+    189|   }
+    190|   expect(sweep()).toEqual([t.id]);
+       |                   ^
+    191|   expect(t.p[1]).toBeCloseTo(.779,9);
+    192|   const point=new Vector3(...t.p);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/24]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  24 failed | 1 passed (25)
+   Start at  23:42:51
+   Duration  2.65s (transform 1.84s, setup 0ms, import 2.36s, tests 78ms, environment 0ms)

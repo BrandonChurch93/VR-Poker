@@ -1,0 +1,15 @@
+
+ RUN  v4.1.12 .
+
+stdout | tests/stereo-cash-b14951/eyes.test.ts > a real engine catch-up keeps the same last-drawn wide projection, then allows one unpriced landing
+catch-up [[0,"floor",true,0],[1,"floor",true,0],[2,"floor",true,0],[3,"floor",true,0],[4,"table",true,1],[5,"table",false,0]]
+
+stdout | tests/stereo-cash-b14951/eyes.test.ts > B14944 frozen both-out projection clears even the actual supported home without the old depth veto
+stationary projection {"margins":[0.007008996233169196,0.059428160274257125],"home":[-0.3276,0.779,0.2859]}
+
+ ✓ |unit| tests/stereo-cash-b14951/eyes.test.ts (25 tests) 139ms
+
+ Test Files  1 passed (1)
+      Tests  25 passed (25)
+   Start at  23:43:08
+   Duration  3.94s (transform 2.78s, setup 0ms, import 3.47s, tests 139ms, environment 0ms)
