@@ -1,0 +1,10 @@
+# B14792 | Night grip loops
+
+Base for both public branches: 802f114e207b3ee382032ad9355de4de2dd112cf. Runs are on detached e3d4a7570ba19a99133d120d137a8199e99e67ba plus only tests/seat-grip-loop/night.test.ts. The command lines, local commit IDs and tree IDs are in each log. No product edits, purchase presses, inventory changes, manual wrist adjustments or play moves submitted. The verified reference copy, not the originals, was used.
+
+## Initial checks
+
+- night1.log: 822783132c811fe7d334e845dc2b8bd6c4204e98 applied locally as 5db46c70. Priority six, 3/6. Both house cards and right cutter green. Left cutter hands cross from tick 279. Actual cigar from box: left hands cross at 605 and glass.You proxy from 607; right glass.You proxy from 600.
+- night2.log: 117db5b37980722a5a48c194cbcc7445ead5e884 applied locally as 739e1573. Only the 24 additional cases selected, 2/24 green (left opener, right die). Six prior rows filtered, not disabled. Initial full-project tsc lacked sparse imports (tsc.log); after including the imported three TS files and PARTS.json, npm run typecheck passed (tsc2.log).
+- Read NIGHT lines as millimetres, ticks and IDs. Standard checks are head, hands, felt, expected actual core, full blend, depth, thumb, scripted lift for inspection and return to intended X/Z after release and 180 settling ticks. Additional strict other-object check uses wrist, knuckle and tip spheres against reachOf for other table objects, not triangle meshes. A proxy hit is a diagnostic, not visual proof. Arm distance is measured, not included in hands.checks.
+- All measured reaches use scriptedHands with fingersOnly and the game's tablePort in night.later, seed 1987. The normal playerHands plays the ante in dealt setups. For cigar, beer and peanut the normal mouse obtains the item from the actual container before scripted measurement; acquisition is not a measured grip loop. The original peanut setup ended away rather than on the felt; not evidence of a pickup failure. A full dealt row is exposed as the fan, not five loose targets (src/hands/table-port.ts, grabbableBy).

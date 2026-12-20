@@ -1,0 +1,654 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  7.7G   17G  32% /
+739e1573d26f7a00f961616a10d6fb67390cf1cf 5db46c7071669aa3ab5e8e8fd8a9612eb2e303b2 6126e87618e30313cac4f9d81068cbcc7fdd41e1
+
+> vr-poker@0.0.0 test
+> vitest run tests/seat-grip-loop/ --reporter=verbose -t ^more 
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/VR-Poker[39m
+
+[90mstdout[2m | tests/seat-grip-loop/night.test.ts[2m > [22m[2mmore single card left
+[22m[39mNIGHT {"core":"single card","side":"left","id":"card.22","source":"scripted:fingersOnly","setup":"playerHands","start":1199,"stop":1588,"from":[-0.148,0.74015,0.418],"aim":[-0.148,0.418],"grab":-1,"release":-1,"held":0,"looked":0,"full":0,"blend":0,"grips":[],"lift":0,"hands":137.256,"head":337.263,"deep":null,"thumb":0,"under":0,"closest":15.044,"near":"left:card.10@1219","arm":488.365,"farAt":1285,"armLength":560,"where":"table","asleep":true,"rest":0,"lag":0,"skipped":[],"errors":{"emptyLook":1262,"hold":1588,"rest":1588},"first":{"key":"emptyLook","tick":1262,"action":"look","holds":null,"wrist":[-0.1953814,0.7927501,0.5215604],"object":[-0.148,0.74015,0.418]}}
+
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mnight house card left
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mnight cigar cutter left
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mnight cigar left
+[90mstdout[2m | tests/seat-grip-loop/night.test.ts[2m > [22m[2mmore banded stack left
+[22m[39mNIGHT {"core":"banded stack","side":"left","id":"stack.You.14","source":"scripted:fingersOnly","setup":"seat","start":60,"stop":450,"from":[-0.3302847503129393,0.785,0.28601299159331245],"aim":[-0.3302847503129393,0.28601299159331245],"grab":92,"release":234,"held":142,"looked":23,"full":136,"blend":6,"grips":["banded stack"],"lift":256.728,"hands":141.331,"head":365.465,"deep":-0.006,"thumb":0.143,"under":-21.771,"closest":-9.5,"near":"left:stack.You.10@91","arm":567.653,"farAt":85,"armLength":560,"where":"table","asleep":true,"rest":0,"lag":0,"skipped":[],"errors":{"other:left:stack.You.6":91,"other:left:stack.You.8":91,"other:left:stack.You.10":91,"other:left:stack.You.12":91},"first":{"key":"other:left:stack.You.6","tick":91,"action":"take","holds":null,"wrist":[-0.3366852,0.8117524,0.3985517],"object":[-0.33821069336851217,0.785,0.28001368102137186]}}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore single card left[33m 4384[2mms[22m[39m
+[31m   → expected { emptyLook: 1262, hold: 1588, …(1) } to deeply equal {}[39m
+[90mstdout[2m | tests/seat-grip-loop/night.test.ts[2m > [22m[2mmore roll left
+[22m[39mNIGHT {"core":"roll","side":"left","id":"roll.You.0","source":"scripted:fingersOnly","setup":"seat","start":60,"stop":442,"from":[-0.165,0.767,0.292],"aim":[-0.165,0.292],"grab":91,"release":227,"held":136,"looked":23,"full":130,"blend":6,"grips":["roll"],"lift":202.941,"hands":141.331,"head":349.68,"deep":-0.002,"thumb":6.228,"under":-2,"closest":-16,"near":"left:stack.You.13@84","arm":613.203,"farAt":84,"armLength":560,"where":"table","asleep":true,"rest":0,"lag":0,"skipped":[],"errors":{"other:left:stack.You.13":78,"other:left:stack.You.9":79,"other:left:stack.You.11":79,"other:left:ashtray":81,"other:left:stack.You.7":219,"other:left:stack.You.3":220,"other:left:stack.You.5":220,"other:left:stack.You.1":221},"first":{"key":"other:left:stack.You.13","tick":78,"action":"take","holds":null,"wrist":[-0.2023018,0.8272735,0.3854503],"object":[-0.165,0.767,0.292]}}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore banded stack left[33m 1851[2mms[22m[39m
+[31m   → expected { 'other:left:stack.You.6': 91, …(3) } to deeply equal {}[39m
+[90mstdout[2m | tests/seat-grip-loop/night.test.ts[2m > [22m[2mmore car keys left
+[22m[39mNIGHT {"core":"car keys","side":"left","id":"keys","source":"scripted:fingersOnly","setup":"seat","start":60,"stop":458,"from":[-0.39,0.744,0.2],"aim":[-0.39,0.2],"grab":100,"release":241,"held":141,"looked":26,"full":135,"blend":6,"grips":["car keys"],"lift":249.954,"hands":141.331,"head":377.61,"deep":-0.042,"thumb":0,"under":-1.205,"closest":-22.813,"near":"left:stack.You.14@93","arm":695.514,"farAt":93,"armLength":560,"where":"table","asleep":true,"rest":0,"lag":0,"skipped":[],"errors":{"other:left:stack.You.14":87,"other:left:stack.You.10":88,"other:left:stack.You.12":88,"other:left:stack.You.8":90},"first":{"key":"other:left:stack.You.14","tick":87,"action":"take","holds":null,"wrist":[-0.3622432,0.8083687,0.2996939],"object":[-0.39,0.744,0.2]}}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore roll left[33m 1785[2mms[22m[39m
+[31m   → expected { 'other:left:stack.You.13': 78, …(7) } to deeply equal {}[39m
+[90mstdout[2m | tests/seat-grip-loop/night.test.ts[2m > [22m[2mmore whiskey glass left
+[22m[39mNIGHT {"core":"whiskey glass","side":"left","id":"glass.You","source":"scripted:fingersOnly","setup":"seat","start":60,"stop":493,"from":[0.238,0.7825,0.328],"aim":[0.238,0.328],"grab":117,"release":277,"held":160,"looked":26,"full":154,"blend":6,"grips":["whiskey glass"],"lift":241.597,"hands":-0.986,"head":346.899,"deep":-0.038,"thumb":3.95,"under":-2,"closest":29.711,"near":"right:glass.You@299","arm":694.718,"farAt":110,"armLength":560,"where":"table","asleep":true,"rest":48.783,"lag":0,"skipped":[],"errors":{"hands":267,"return":493},"first":{"key":"hands","tick":267,"action":"put","holds":"glass.You","wrist":[0.1272388,0.819469,0.3661028],"object":[0.2189619,0.8229212,0.3463494]}}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore car keys left[33m 1666[2mms[22m[39m
+[31m   → expected { 'other:left:stack.You.14': 87, …(3) } to deeply equal {}[39m
+[90mstdout[2m | tests/seat-grip-loop/night.test.ts[2m > [22m[2mmore whiskey bottle left
+[22m[39mNIGHT {"core":"whiskey bottle","side":"left","id":"whiskey_bottle","source":"scripted:fingersOnly","setup":"seat","start":60,"stop":538,"from":[0.328,0.88,0.199],"aim":[0.328,0.199],"grab":134,"release":314,"held":180,"looked":34,"full":174,"blend":6,"grips":["whiskey bottle"],"lift":351.214,"hands":90.993,"head":349.287,"deep":-0.036,"thumb":2.478,"under":-17,"closest":-9.5,"near":"left:stack.Donnie.10@125","arm":831.485,"farAt":127,"armLength":560,"where":"table","asleep":true,"rest":48.783,"lag":0,"skipped":[],"errors":{"other:left:stack.Donnie.14":123,"other:left:stack.Donnie.10":124,"other:left:stack.Donnie.12":124,"other:left:stack.Donnie.6":125,"other:left:stack.Donnie.8":125,"return":538},"first":{"key":"other:left:stack.Donnie.14","tick":123,"action":"take","holds":null,"wrist":[0.2275444,0.8319271,0.225994],"object":[0.328,0.88,0.199]}}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore whiskey glass left[33m 2471[2mms[22m[39m
+[31m   → expected { hands: 267, return: 493 } to deeply equal {}[39m
+[90mstdout[2m | tests/seat-grip-loop/night.test.ts[2m > [22m[2mmore beer bottle left
+[22m[39mNIGHT {"core":"beer bottle","side":"left","id":"beer_bottle.0","source":"scripted:fingersOnly","setup":"mouse","start":681,"stop":1104,"from":[-0.215594,0.855,0.4044223],"aim":[-0.215594,0.4044223],"grab":-1,"release":-1,"held":0,"looked":0,"full":0,"blend":0,"grips":[],"lift":0,"hands":141.331,"head":331.158,"deep":null,"thumb":0,"under":-17,"closest":-9.5,"near":"left:stack.You.13@724","arm":491.264,"farAt":727,"armLength":560,"where":"table","asleep":true,"rest":166.285,"lag":0,"skipped":[],"errors":{"other:left:stack.You.11":724,"other:left:stack.You.13":724,"other:left:stack.You.7":725,"other:left:stack.You.9":725,"emptyLook":776,"hold":1104,"rest":1104,"return":1104},"first":{"key":"other:left:stack.You.11","tick":724,"action":"take","holds":null,"wrist":[-0.2614945,0.8184473,0.4718993],"object":[-0.2780189395859327,0.855,0.38784791249020345]}}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore whiskey bottle left[33m 1720[2mms[22m[39m
+[31m   → expected { …(6) } to deeply equal {}[39m
+[90mstdout[2m | tests/seat-grip-loop/night.test.ts[2m > [22m[2mmore bottle opener left
+[22m[39mNIGHT {"core":"bottle opener","side":"left","id":"bottle_opener","source":"scripted:fingersOnly","setup":"seat","start":60,"stop":495,"from":[-0.559,0.452,0.916],"aim":[-0.12,0.39],"grab":119,"release":279,"held":160,"looked":48,"full":154,"blend":6,"grips":["bottle opener"],"lift":557.04,"hands":90.596,"head":293.905,"deep":2.002,"thumb":0,"under":0,"closest":23.346,"near":"left:house_card@280","arm":599.277,"farAt":112,"armLength":560,"where":"table","asleep":true,"rest":0,"lag":0,"skipped":[],"errors":{}}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore beer bottle left[33m 2627[2mms[22m[39m
+[31m   → expected { Object (other:left:stack.You.11, other:left:stack.You.13, ...) } to deeply equal {}[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore bottle opener left[33m 2296[2mms[22m[39m
+[90mstdout[2m | tests/seat-grip-loop/night.test.ts[2m > [22m[2mmore lighter left
+[22m[39mNIGHT {"core":"lighter","side":"left","id":"lighter","source":"scripted:fingersOnly","setup":"seat","start":60,"stop":491,"from":[0.408,0.7746999999999999,0.264],"aim":[0.408,0.264],"grab":112,"release":265,"held":153,"looked":32,"full":147,"blend":6,"grips":["lighter"],"lift":257.426,"hands":59.083,"head":332.375,"deep":0.965,"thumb":0,"under":-45.623,"closest":-9.5,"near":"left:whiskey_bottle@92","arm":803.617,"farAt":125,"armLength":560,"where":"table","asleep":true,"rest":0,"lag":0,"skipped":[],"errors":{"other:left:whiskey_bottle":92},"first":{"key":"other:left:whiskey_bottle","tick":92,"action":"take","holds":null,"wrist":[0.2076344,0.8934386,0.3433561],"object":[0.408,0.7746999999999999,0.264]}}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore lighter left[33m 1376[2mms[22m[39m
+[31m   → expected { 'other:left:whiskey_bottle': 92 } to deeply equal {}[39m
+[90mstdout[2m | tests/seat-grip-loop/night.test.ts[2m > [22m[2mmore dice left
+[22m[39mNIGHT {"core":"dice","side":"left","id":"dice.0","source":"scripted:fingersOnly","setup":"seat","start":60,"stop":452,"from":[0.088,0.748,0.158],"aim":[0.088,0.158],"grab":100,"release":236,"held":136,"looked":23,"full":130,"blend":6,"grips":["dice"],"lift":249.048,"hands":100.648,"head":342.855,"deep":0.767,"thumb":0,"under":0,"closest":-0.8,"near":"left:ranking_card@104","arm":753.519,"farAt":93,"armLength":560,"where":"table","asleep":true,"rest":0.643,"lag":0,"skipped":[],"errors":{"other:left:ranking_card":103},"first":{"key":"other:left:ranking_card","tick":103,"action":"take","holds":"dice.0","wrist":[0.0382916,0.7950515,0.2284285],"object":[0.0880001,0.748,0.158]}}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore peanut left[33m 1498[2mms[22m[39m
+[31m   → mouse set-down at 615: expected 'away' to be 'table' // Object.is equality[39m
+[90mstdout[2m | tests/seat-grip-loop/night.test.ts[2m > [22m[2mmore ranking card left
+[22m[39mNIGHT {"core":"ranking card","side":"left","id":"ranking_card","source":"scripted:fingersOnly","setup":"seat","start":60,"stop":451,"from":[0,0.7404,0.161],"aim":[0,0.161],"grab":-1,"release":-1,"held":0,"looked":0,"full":0,"blend":0,"grips":[],"lift":0,"hands":95.699,"head":368.099,"deep":null,"thumb":0,"under":0,"closest":-1,"near":"left:house_card@82","arm":680.285,"farAt":114,"armLength":560,"where":"table","asleep":true,"rest":4.908,"lag":0,"skipped":[],"errors":{"other:left:house_card":82,"wrong:house_card":93,"emptyLook":125,"hold":451,"rest":451,"return":451},"first":{"key":"other:left:house_card","tick":82,"action":"take","holds":null,"wrist":[-0.0472252,0.766,0.3139673],"object":[0.0013495846397957281,0.7404,0.15927150270115062]}}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore dice left[33m 1212[2mms[22m[39m
+[31m   → expected { 'other:left:ranking_card': 103 } to deeply equal {}[39m
+[90mstdout[2m | tests/seat-grip-loop/night.test.ts[2m > [22m[2mmore single card right
+[22m[39mNIGHT {"core":"single card","side":"right","id":"card.22","source":"scripted:fingersOnly","setup":"playerHands","start":1199,"stop":1588,"from":[-0.148,0.74015,0.418],"aim":[-0.148,0.418],"grab":-1,"release":-1,"held":0,"looked":0,"full":0,"blend":0,"grips":[],"lift":0,"hands":-12.322,"head":327.913,"deep":null,"thumb":0,"under":0,"closest":-0.3,"near":"right:card.10@1270","arm":559.472,"farAt":1223,"armLength":560,"where":"table","asleep":true,"rest":8.518,"lag":0,"skipped":[],"errors":{"hands":1217,"other:right:card.10":1230,"emptyLook":1262,"hold":1588,"rest":1588,"return":1588},"first":{"key":"hands","tick":1217,"action":"take","holds":null,"wrist":[-0.0100837,0.8080296,0.500778],"object":[-0.148,0.74015,0.418]}}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore ranking card left[33m 1165[2mms[22m[39m
+[31m   → expected { 'other:left:house_card': 82, …(5) } to deeply equal {}[39m
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mnight house card right
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mnight cigar cutter right
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mnight cigar right
+[90mstdout[2m | tests/seat-grip-loop/night.test.ts[2m > [22m[2mmore banded stack right
+[22m[39mNIGHT {"core":"banded stack","side":"right","id":"stack.You.14","source":"scripted:fingersOnly","setup":"seat","start":60,"stop":479,"from":[-0.3302847503129393,0.785,0.28601299159331245],"aim":[-0.3302847503129393,0.28601299159331245],"grab":105,"release":257,"held":152,"looked":28,"full":146,"blend":6,"grips":["banded stack"],"lift":268.261,"hands":9.1,"head":335.293,"deep":-0.006,"thumb":0.143,"under":-21.771,"closest":-9.5,"near":"right:stack.You.10@104","arm":739.267,"farAt":98,"armLength":560,"where":"table","asleep":true,"rest":0,"lag":0,"skipped":[],"errors":{"other:right:stack.You.6":104,"other:right:stack.You.8":104,"other:right:stack.You.10":104,"other:right:stack.You.12":104},"first":{"key":"other:right:stack.You.6","tick":104,"action":"take","holds":null,"wrist":[-0.2367785,0.8117524,0.3489614],"object":[-0.3389034715998933,0.785,0.28146245153310523]}}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore single card right[33m 2354[2mms[22m[39m
+[31m   → expected { hands: 1217, …(5) } to deeply equal {}[39m
+[90mstdout[2m | tests/seat-grip-loop/night.test.ts[2m > [22m[2mmore roll right
+[22m[39mNIGHT {"core":"roll","side":"right","id":"roll.You.0","source":"scripted:fingersOnly","setup":"seat","start":60,"stop":449,"from":[-0.165,0.767,0.292],"aim":[-0.165,0.292],"grab":98,"release":234,"held":136,"looked":23,"full":130,"blend":6,"grips":["roll"],"lift":205.998,"hands":17.471,"head":349.68,"deep":-0.002,"thumb":6.228,"under":-2,"closest":-9.5,"near":"right:ashtray@86","arm":705.694,"farAt":91,"armLength":560,"where":"table","asleep":true,"rest":0,"lag":0,"skipped":[],"errors":{"other:right:ashtray":85},"first":{"key":"other:right:ashtray","tick":85,"action":"take","holds":null,"wrist":[-0.0794823,0.8121583,0.3375594],"object":[-0.17311553845093308,0.767,0.2937345550754527]}}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore banded stack right[33m 1285[2mms[22m[39m
+[31m   → expected { Object (other:right:stack.You.6, other:right:stack.You.8, ...) } to deeply equal {}[39m
+[90mstdout[2m | tests/seat-grip-loop/night.test.ts[2m > [22m[2mmore car keys right
+[22m[39mNIGHT {"core":"car keys","side":"right","id":"keys","source":"scripted:fingersOnly","setup":"seat","start":60,"stop":502,"from":[-0.39,0.744,0.2],"aim":[-0.39,0.2],"grab":115,"release":273,"held":158,"looked":35,"full":152,"blend":6,"grips":["car keys"],"lift":278.069,"hands":22.163,"head":342.545,"deep":-0.042,"thumb":0,"under":-1.205,"closest":-22.082,"near":"right:stack.You.14@107","arm":875.713,"farAt":108,"armLength":560,"where":"table","asleep":true,"rest":0,"lag":0,"skipped":[],"errors":{"other:right:stack.You.14":99,"other:right:stack.You.12":100,"other:right:stack.You.10":101,"other:right:stack.You.8":103},"first":{"key":"other:right:stack.You.14","tick":99,"action":"take","holds":null,"wrist":[-0.3025387,0.8110258,0.278129],"object":[-0.39,0.744,0.2]}}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore roll right[33m 1112[2mms[22m[39m
+[31m   → expected { 'other:right:ashtray': 85 } to deeply equal {}[39m
+[90mstdout[2m | tests/seat-grip-loop/night.test.ts[2m > [22m[2mmore whiskey glass right
+[22m[39mNIGHT {"core":"whiskey glass","side":"right","id":"glass.You","source":"scripted:fingersOnly","setup":"seat","start":60,"stop":478,"from":[0.238,0.7825,0.328],"aim":[0.238,0.328],"grab":108,"release":264,"held":156,"looked":26,"full":150,"blend":6,"grips":["whiskey glass"],"lift":241.217,"hands":141.331,"head":347.073,"deep":-0.038,"thumb":3.95,"under":-2,"closest":20.682,"near":"right:whiskey_bottle@267","arm":559.488,"farAt":259,"armLength":560,"where":"table","asleep":true,"rest":61.006,"lag":0,"skipped":[],"errors":{"return":478},"first":{"key":"return","tick":478,"holds":null,"wrist":[0.14,0.825,0.52],"object":[0.17977840888178506,0.7825,0.346219900579797]}}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore car keys right[33m 1337[2mms[22m[39m
+[31m   → expected { Object (other:right:stack.You.14, other:right:stack.You.12, ...) } to deeply equal {}[39m
+[90mstdout[2m | tests/seat-grip-loop/night.test.ts[2m > [22m[2mmore whiskey bottle right
+[22m[39mNIGHT {"core":"whiskey bottle","side":"right","id":"whiskey_bottle","source":"scripted:fingersOnly","setup":"seat","start":60,"stop":512,"from":[0.328,0.88,0.199],"aim":[0.328,0.199],"grab":126,"release":296,"held":170,"looked":30,"full":164,"blend":6,"grips":["whiskey bottle"],"lift":350.018,"hands":141.331,"head":352.196,"deep":-0.036,"thumb":2.478,"under":-17,"closest":1.299,"near":"right:stack.Donnie.13@119","arm":675.299,"farAt":119,"armLength":560,"where":"table","asleep":true,"rest":15.317,"lag":0,"skipped":[],"errors":{"return":512},"first":{"key":"return","tick":512,"holds":null,"wrist":[0.14,0.825,0.52],"object":[0.31396207932648196,0.88,0.20512841685759672]}}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore whiskey glass right[33m 1237[2mms[22m[39m
+[31m   → expected { return: 478 } to deeply equal {}[39m
+[90mstdout[2m | tests/seat-grip-loop/night.test.ts[2m > [22m[2mmore beer bottle right
+[22m[39mNIGHT {"core":"beer bottle","side":"right","id":"beer_bottle.0","source":"scripted:fingersOnly","setup":"mouse","start":681,"stop":1113,"from":[-0.215594,0.855,0.4044223],"aim":[-0.215594,0.4044223],"grab":741,"release":899,"held":158,"looked":26,"full":152,"blend":6,"grips":["beer bottle"],"lift":293.88,"hands":-20.262,"head":302.315,"deep":-0.026,"thumb":3.236,"under":-17,"closest":-9.5,"near":"right:stack.You.13@731","arm":627.607,"farAt":734,"armLength":560,"where":"table","asleep":true,"rest":48.783,"lag":0,"skipped":[],"errors":{"hands":729,"other:right:stack.You.11":731,"other:right:stack.You.13":731,"other:right:stack.You.7":732,"other:right:stack.You.9":732,"return":1113},"first":{"key":"hands","tick":729,"action":"take","holds":null,"wrist":[-0.1364056,0.849892,0.4241504],"object":[-0.215594,0.855,0.4044223]}}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore whiskey bottle right[33m 1362[2mms[22m[39m
+[31m   → expected { return: 512 } to deeply equal {}[39m
+[90mstdout[2m | tests/seat-grip-loop/night.test.ts[2m > [22m[2mmore bottle opener right
+[22m[39mNIGHT {"core":"bottle opener","side":"right","id":"bottle_opener","source":"scripted:fingersOnly","setup":"seat","start":60,"stop":518,"from":[-0.559,0.452,0.916],"aim":[-0.12,0.39],"grab":134,"release":302,"held":168,"looked":56,"full":162,"blend":6,"grips":["bottle opener"],"lift":559.836,"hands":-18.52,"head":239.783,"deep":2.002,"thumb":0,"under":0,"closest":32.865,"near":"right:stack.You.13@304","arm":849.049,"farAt":127,"armLength":560,"where":"table","asleep":true,"rest":0,"lag":0,"skipped":[],"errors":{"hands":292},"first":{"key":"hands","tick":292,"action":"put","holds":"bottle_opener","wrist":[-0.0263586,0.8536936,0.4839215],"object":[-0.125413,0.8352232,0.4263823]}}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore beer bottle right[33m 2595[2mms[22m[39m
+[31m   → expected { hands: 729, …(5) } to deeply equal {}[39m
+[90mstdout[2m | tests/seat-grip-loop/night.test.ts[2m > [22m[2mmore lighter right
+[22m[39mNIGHT {"core":"lighter","side":"right","id":"lighter","source":"scripted:fingersOnly","setup":"seat","start":60,"stop":457,"from":[0.408,0.7746999999999999,0.264],"aim":[0.408,0.264],"grab":99,"release":241,"held":142,"looked":26,"full":136,"blend":6,"grips":["lighter"],"lift":208.289,"hands":141.331,"head":342.855,"deep":0.965,"thumb":0,"under":-30.327,"closest":-9.5,"near":"right:whiskey_bottle@83","arm":629.838,"farAt":92,"armLength":560,"where":"table","asleep":true,"rest":0,"lag":0,"skipped":[],"errors":{"other:right:whiskey_bottle":82},"first":{"key":"other:right:whiskey_bottle","tick":82,"action":"take","holds":null,"wrist":[0.3252929,0.877253,0.3891545],"object":[0.408,0.7746999999999999,0.264]}}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore bottle opener right[33m 1195[2mms[22m[39m
+[31m   → expected { hands: 292 } to deeply equal {}[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore lighter right[33m 1152[2mms[22m[39m
+[31m   → expected { 'other:right:whiskey_bottle': 82 } to deeply equal {}[39m
+[90mstdout[2m | tests/seat-grip-loop/night.test.ts[2m > [22m[2mmore dice right
+[22m[39mNIGHT {"core":"dice","side":"right","id":"dice.0","source":"scripted:fingersOnly","setup":"seat","start":60,"stop":447,"from":[0.088,0.748,0.158],"aim":[0.088,0.158],"grab":96,"release":232,"held":136,"looked":23,"full":130,"blend":6,"grips":["dice"],"lift":246.721,"hands":130.021,"head":342.855,"deep":0.767,"thumb":0,"under":0,"closest":3.251,"near":"right:dice.1@95","arm":710.638,"farAt":89,"armLength":560,"where":"table","asleep":true,"rest":0.643,"lag":0,"skipped":[],"errors":{}}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore peanut right[33m 1414[2mms[22m[39m
+[31m   → mouse set-down at 615: expected 'away' to be 'table' // Object.is equality[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore dice right[33m 1068[2mms[22m[39m
+[90mstdout[2m | tests/seat-grip-loop/night.test.ts[2m > [22m[2mmore ranking card right
+[22m[39mNIGHT {"core":"ranking card","side":"right","id":"ranking_card","source":"scripted:fingersOnly","setup":"seat","start":60,"stop":451,"from":[0,0.7404,0.161],"aim":[0,0.161],"grab":-1,"release":-1,"held":0,"looked":0,"full":0,"blend":0,"grips":[],"lift":0,"hands":85.428,"head":368.098,"deep":null,"thumb":0,"under":0,"closest":-1,"near":"right:house_card@82","arm":679.827,"farAt":114,"armLength":560,"where":"table","asleep":true,"rest":18.882,"lag":0,"skipped":[],"errors":{"other:right:house_card":82,"wrong:house_card":93,"emptyLook":125,"hold":451,"rest":451,"return":451},"first":{"key":"other:right:house_card","tick":82,"action":"take","holds":null,"wrist":[0.0419232,0.766,0.3164378],"object":[-0.003731897584017595,0.7404,0.14975854995279467]}}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore ranking card right[33m 1044[2mms[22m[39m
+[31m   → expected { 'other:right:house_card': 82, …(5) } to deeply equal {}[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 22 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore single card left
+[31m[1mAssertionError[22m: expected { emptyLook: 1262, hold: 1588, …(1) } to deeply equal {}[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- {}[39m
+[31m+ {[39m
+[31m+   "emptyLook": 1262,[39m
+[31m+   "hold": 1588,[39m
+[31m+   "rest": 1588,[39m
+[31m+ }[39m
+
+[36m [2m❯[22m inspect tests/seat-grip-loop/night.test.ts:[2m218:18[22m[39m
+    [90m216|[39m     arm: mm(arm), farAt, armLength: mm(SLEEVE.upperArmM + SLEEVE.forea…
+    [90m217|[39m     where: end?.where, asleep: end?.asleep, rest: mm(rest), lag: mm(la…
+    [90m218|[39m   [34mexpect[39m(errors)[33m.[39m[34mtoEqual[39m({})[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m219|[39m }
+    [90m220|[39m
+[90m [2m❯[22m tests/seat-grip-loop/night.test.ts:[2m225:34[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/22]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore banded stack left
+[31m[1mAssertionError[22m: expected { 'other:left:stack.You.6': 91, …(3) } to deeply equal {}[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- {}[39m
+[31m+ {[39m
+[31m+   "other:left:stack.You.10": 91,[39m
+[31m+   "other:left:stack.You.12": 91,[39m
+[31m+   "other:left:stack.You.6": 91,[39m
+[31m+   "other:left:stack.You.8": 91,[39m
+[31m+ }[39m
+
+[36m [2m❯[22m inspect tests/seat-grip-loop/night.test.ts:[2m218:18[22m[39m
+    [90m216|[39m     arm: mm(arm), farAt, armLength: mm(SLEEVE.upperArmM + SLEEVE.forea…
+    [90m217|[39m     where: end?.where, asleep: end?.asleep, rest: mm(rest), lag: mm(la…
+    [90m218|[39m   [34mexpect[39m(errors)[33m.[39m[34mtoEqual[39m({})[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m219|[39m }
+    [90m220|[39m
+[90m [2m❯[22m tests/seat-grip-loop/night.test.ts:[2m225:34[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/22]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore roll left
+[31m[1mAssertionError[22m: expected { 'other:left:stack.You.13': 78, …(7) } to deeply equal {}[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- {}[39m
+[31m+ {[39m
+[31m+   "other:left:ashtray": 81,[39m
+[31m+   "other:left:stack.You.1": 221,[39m
+[31m+   "other:left:stack.You.11": 79,[39m
+[31m+   "other:left:stack.You.13": 78,[39m
+[31m+   "other:left:stack.You.3": 220,[39m
+[31m+   "other:left:stack.You.5": 220,[39m
+[31m+   "other:left:stack.You.7": 219,[39m
+[31m+   "other:left:stack.You.9": 79,[39m
+[31m+ }[39m
+
+[36m [2m❯[22m inspect tests/seat-grip-loop/night.test.ts:[2m218:18[22m[39m
+    [90m216|[39m     arm: mm(arm), farAt, armLength: mm(SLEEVE.upperArmM + SLEEVE.forea…
+    [90m217|[39m     where: end?.where, asleep: end?.asleep, rest: mm(rest), lag: mm(la…
+    [90m218|[39m   [34mexpect[39m(errors)[33m.[39m[34mtoEqual[39m({})[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m219|[39m }
+    [90m220|[39m
+[90m [2m❯[22m tests/seat-grip-loop/night.test.ts:[2m225:34[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/22]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore car keys left
+[31m[1mAssertionError[22m: expected { 'other:left:stack.You.14': 87, …(3) } to deeply equal {}[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- {}[39m
+[31m+ {[39m
+[31m+   "other:left:stack.You.10": 88,[39m
+[31m+   "other:left:stack.You.12": 88,[39m
+[31m+   "other:left:stack.You.14": 87,[39m
+[31m+   "other:left:stack.You.8": 90,[39m
+[31m+ }[39m
+
+[36m [2m❯[22m inspect tests/seat-grip-loop/night.test.ts:[2m218:18[22m[39m
+    [90m216|[39m     arm: mm(arm), farAt, armLength: mm(SLEEVE.upperArmM + SLEEVE.forea…
+    [90m217|[39m     where: end?.where, asleep: end?.asleep, rest: mm(rest), lag: mm(la…
+    [90m218|[39m   [34mexpect[39m(errors)[33m.[39m[34mtoEqual[39m({})[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m219|[39m }
+    [90m220|[39m
+[90m [2m❯[22m tests/seat-grip-loop/night.test.ts:[2m225:34[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/22]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore whiskey glass left
+[31m[1mAssertionError[22m: expected { hands: 267, return: 493 } to deeply equal {}[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- {}[39m
+[31m+ {[39m
+[31m+   "hands": 267,[39m
+[31m+   "return": 493,[39m
+[31m+ }[39m
+
+[36m [2m❯[22m inspect tests/seat-grip-loop/night.test.ts:[2m218:18[22m[39m
+    [90m216|[39m     arm: mm(arm), farAt, armLength: mm(SLEEVE.upperArmM + SLEEVE.forea…
+    [90m217|[39m     where: end?.where, asleep: end?.asleep, rest: mm(rest), lag: mm(la…
+    [90m218|[39m   [34mexpect[39m(errors)[33m.[39m[34mtoEqual[39m({})[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m219|[39m }
+    [90m220|[39m
+[90m [2m❯[22m tests/seat-grip-loop/night.test.ts:[2m225:34[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/22]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore whiskey bottle left
+[31m[1mAssertionError[22m: expected { …(6) } to deeply equal {}[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- {}[39m
+[31m+ {[39m
+[31m+   "other:left:stack.Donnie.10": 124,[39m
+[31m+   "other:left:stack.Donnie.12": 124,[39m
+[31m+   "other:left:stack.Donnie.14": 123,[39m
+[31m+   "other:left:stack.Donnie.6": 125,[39m
+[31m+   "other:left:stack.Donnie.8": 125,[39m
+[31m+   "return": 538,[39m
+[31m+ }[39m
+
+[36m [2m❯[22m inspect tests/seat-grip-loop/night.test.ts:[2m218:18[22m[39m
+    [90m216|[39m     arm: mm(arm), farAt, armLength: mm(SLEEVE.upperArmM + SLEEVE.forea…
+    [90m217|[39m     where: end?.where, asleep: end?.asleep, rest: mm(rest), lag: mm(la…
+    [90m218|[39m   [34mexpect[39m(errors)[33m.[39m[34mtoEqual[39m({})[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m219|[39m }
+    [90m220|[39m
+[90m [2m❯[22m tests/seat-grip-loop/night.test.ts:[2m225:34[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/22]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore beer bottle left
+[31m[1mAssertionError[22m: expected { Object (other:left:stack.You.11, other:left:stack.You.13, ...) } to deeply equal {}[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- {}[39m
+[31m+ {[39m
+[31m+   "emptyLook": 776,[39m
+[31m+   "hold": 1104,[39m
+[31m+   "other:left:stack.You.11": 724,[39m
+[31m+   "other:left:stack.You.13": 724,[39m
+[31m+   "other:left:stack.You.7": 725,[39m
+[31m+   "other:left:stack.You.9": 725,[39m
+[31m+   "rest": 1104,[39m
+[31m+   "return": 1104,[39m
+[31m+ }[39m
+
+[36m [2m❯[22m inspect tests/seat-grip-loop/night.test.ts:[2m218:18[22m[39m
+    [90m216|[39m     arm: mm(arm), farAt, armLength: mm(SLEEVE.upperArmM + SLEEVE.forea…
+    [90m217|[39m     where: end?.where, asleep: end?.asleep, rest: mm(rest), lag: mm(la…
+    [90m218|[39m   [34mexpect[39m(errors)[33m.[39m[34mtoEqual[39m({})[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m219|[39m }
+    [90m220|[39m
+[90m [2m❯[22m tests/seat-grip-loop/night.test.ts:[2m225:34[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/22]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore lighter left
+[31m[1mAssertionError[22m: expected { 'other:left:whiskey_bottle': 92 } to deeply equal {}[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- {}[39m
+[31m+ {[39m
+[31m+   "other:left:whiskey_bottle": 92,[39m
+[31m+ }[39m
+
+[36m [2m❯[22m inspect tests/seat-grip-loop/night.test.ts:[2m218:18[22m[39m
+    [90m216|[39m     arm: mm(arm), farAt, armLength: mm(SLEEVE.upperArmM + SLEEVE.forea…
+    [90m217|[39m     where: end?.where, asleep: end?.asleep, rest: mm(rest), lag: mm(la…
+    [90m218|[39m   [34mexpect[39m(errors)[33m.[39m[34mtoEqual[39m({})[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m219|[39m }
+    [90m220|[39m
+[90m [2m❯[22m tests/seat-grip-loop/night.test.ts:[2m225:34[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/22]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore peanut left
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore peanut right
+[31m[1mAssertionError[22m: mouse set-down at 615: expected 'away' to be 'table' // Object.is equality[39m
+
+Expected: [32m"table"[39m
+Received: [31m"away"[39m
+
+[36m [2m❯[22m fromBox tests/seat-grip-loop/night.test.ts:[2m90:56[22m[39m
+    [90m 88|[39m   step(40); point([beer ? -0.12 : 0.2, tablePort.layout(w).feltY, 0.35…
+    [90m 89|[39m   [34mstep[39m([34m60[39m)[33m;[39m [34mbutton[39m([32m"up"[39m)[33m;[39m [34mstep[39m([34m90[39m)[33m;[39m
+    [90m 90|[39m   [34mexpect[39m([34mmade[39m()[33m?.[39mwhere[33m,[39m [32m"mouse set-down at "[39m [33m+[39m w[33m.[39mtick)[33m.[39m[34mtoBe[39m([32m"table"[39m)[33m;[39m
+    [90m   |[39m                                                        [31m^[39m
+    [90m 91|[39m   [35mreturn[39m [34mmade[39m()[33m![39m[33m.[39mid[33m;[39m
+    [90m 92|[39m }
+[90m [2m❯[22m inspect tests/seat-grip-loop/night.test.ts:[2m109:26[22m[39m
+[90m [2m❯[22m tests/seat-grip-loop/night.test.ts:[2m225:34[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/22]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore dice left
+[31m[1mAssertionError[22m: expected { 'other:left:ranking_card': 103 } to deeply equal {}[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- {}[39m
+[31m+ {[39m
+[31m+   "other:left:ranking_card": 103,[39m
+[31m+ }[39m
+
+[36m [2m❯[22m inspect tests/seat-grip-loop/night.test.ts:[2m218:18[22m[39m
+    [90m216|[39m     arm: mm(arm), farAt, armLength: mm(SLEEVE.upperArmM + SLEEVE.forea…
+    [90m217|[39m     where: end?.where, asleep: end?.asleep, rest: mm(rest), lag: mm(la…
+    [90m218|[39m   [34mexpect[39m(errors)[33m.[39m[34mtoEqual[39m({})[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m219|[39m }
+    [90m220|[39m
+[90m [2m❯[22m tests/seat-grip-loop/night.test.ts:[2m225:34[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/22]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore ranking card left
+[31m[1mAssertionError[22m: expected { 'other:left:house_card': 82, …(5) } to deeply equal {}[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- {}[39m
+[31m+ {[39m
+[31m+   "emptyLook": 125,[39m
+[31m+   "hold": 451,[39m
+[31m+   "other:left:house_card": 82,[39m
+[31m+   "rest": 451,[39m
+[31m+   "return": 451,[39m
+[31m+   "wrong:house_card": 93,[39m
+[31m+ }[39m
+
+[36m [2m❯[22m inspect tests/seat-grip-loop/night.test.ts:[2m218:18[22m[39m
+    [90m216|[39m     arm: mm(arm), farAt, armLength: mm(SLEEVE.upperArmM + SLEEVE.forea…
+    [90m217|[39m     where: end?.where, asleep: end?.asleep, rest: mm(rest), lag: mm(la…
+    [90m218|[39m   [34mexpect[39m(errors)[33m.[39m[34mtoEqual[39m({})[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m219|[39m }
+    [90m220|[39m
+[90m [2m❯[22m tests/seat-grip-loop/night.test.ts:[2m225:34[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/22]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore single card right
+[31m[1mAssertionError[22m: expected { hands: 1217, …(5) } to deeply equal {}[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- {}[39m
+[31m+ {[39m
+[31m+   "emptyLook": 1262,[39m
+[31m+   "hands": 1217,[39m
+[31m+   "hold": 1588,[39m
+[31m+   "other:right:card.10": 1230,[39m
+[31m+   "rest": 1588,[39m
+[31m+   "return": 1588,[39m
+[31m+ }[39m
+
+[36m [2m❯[22m inspect tests/seat-grip-loop/night.test.ts:[2m218:18[22m[39m
+    [90m216|[39m     arm: mm(arm), farAt, armLength: mm(SLEEVE.upperArmM + SLEEVE.forea…
+    [90m217|[39m     where: end?.where, asleep: end?.asleep, rest: mm(rest), lag: mm(la…
+    [90m218|[39m   [34mexpect[39m(errors)[33m.[39m[34mtoEqual[39m({})[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m219|[39m }
+    [90m220|[39m
+[90m [2m❯[22m tests/seat-grip-loop/night.test.ts:[2m225:34[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/22]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore banded stack right
+[31m[1mAssertionError[22m: expected { Object (other:right:stack.You.6, other:right:stack.You.8, ...) } to deeply equal {}[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- {}[39m
+[31m+ {[39m
+[31m+   "other:right:stack.You.10": 104,[39m
+[31m+   "other:right:stack.You.12": 104,[39m
+[31m+   "other:right:stack.You.6": 104,[39m
+[31m+   "other:right:stack.You.8": 104,[39m
+[31m+ }[39m
+
+[36m [2m❯[22m inspect tests/seat-grip-loop/night.test.ts:[2m218:18[22m[39m
+    [90m216|[39m     arm: mm(arm), farAt, armLength: mm(SLEEVE.upperArmM + SLEEVE.forea…
+    [90m217|[39m     where: end?.where, asleep: end?.asleep, rest: mm(rest), lag: mm(la…
+    [90m218|[39m   [34mexpect[39m(errors)[33m.[39m[34mtoEqual[39m({})[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m219|[39m }
+    [90m220|[39m
+[90m [2m❯[22m tests/seat-grip-loop/night.test.ts:[2m225:34[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/22]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore roll right
+[31m[1mAssertionError[22m: expected { 'other:right:ashtray': 85 } to deeply equal {}[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- {}[39m
+[31m+ {[39m
+[31m+   "other:right:ashtray": 85,[39m
+[31m+ }[39m
+
+[36m [2m❯[22m inspect tests/seat-grip-loop/night.test.ts:[2m218:18[22m[39m
+    [90m216|[39m     arm: mm(arm), farAt, armLength: mm(SLEEVE.upperArmM + SLEEVE.forea…
+    [90m217|[39m     where: end?.where, asleep: end?.asleep, rest: mm(rest), lag: mm(la…
+    [90m218|[39m   [34mexpect[39m(errors)[33m.[39m[34mtoEqual[39m({})[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m219|[39m }
+    [90m220|[39m
+[90m [2m❯[22m tests/seat-grip-loop/night.test.ts:[2m225:34[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/22]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore car keys right
+[31m[1mAssertionError[22m: expected { Object (other:right:stack.You.14, other:right:stack.You.12, ...) } to deeply equal {}[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- {}[39m
+[31m+ {[39m
+[31m+   "other:right:stack.You.10": 101,[39m
+[31m+   "other:right:stack.You.12": 100,[39m
+[31m+   "other:right:stack.You.14": 99,[39m
+[31m+   "other:right:stack.You.8": 103,[39m
+[31m+ }[39m
+
+[36m [2m❯[22m inspect tests/seat-grip-loop/night.test.ts:[2m218:18[22m[39m
+    [90m216|[39m     arm: mm(arm), farAt, armLength: mm(SLEEVE.upperArmM + SLEEVE.forea…
+    [90m217|[39m     where: end?.where, asleep: end?.asleep, rest: mm(rest), lag: mm(la…
+    [90m218|[39m   [34mexpect[39m(errors)[33m.[39m[34mtoEqual[39m({})[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m219|[39m }
+    [90m220|[39m
+[90m [2m❯[22m tests/seat-grip-loop/night.test.ts:[2m225:34[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/22]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore whiskey glass right
+[31m[1mAssertionError[22m: expected { return: 478 } to deeply equal {}[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- {}[39m
+[31m+ {[39m
+[31m+   "return": 478,[39m
+[31m+ }[39m
+
+[36m [2m❯[22m inspect tests/seat-grip-loop/night.test.ts:[2m218:18[22m[39m
+    [90m216|[39m     arm: mm(arm), farAt, armLength: mm(SLEEVE.upperArmM + SLEEVE.forea…
+    [90m217|[39m     where: end?.where, asleep: end?.asleep, rest: mm(rest), lag: mm(la…
+    [90m218|[39m   [34mexpect[39m(errors)[33m.[39m[34mtoEqual[39m({})[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m219|[39m }
+    [90m220|[39m
+[90m [2m❯[22m tests/seat-grip-loop/night.test.ts:[2m225:34[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/22]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore whiskey bottle right
+[31m[1mAssertionError[22m: expected { return: 512 } to deeply equal {}[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- {}[39m
+[31m+ {[39m
+[31m+   "return": 512,[39m
+[31m+ }[39m
+
+[36m [2m❯[22m inspect tests/seat-grip-loop/night.test.ts:[2m218:18[22m[39m
+    [90m216|[39m     arm: mm(arm), farAt, armLength: mm(SLEEVE.upperArmM + SLEEVE.forea…
+    [90m217|[39m     where: end?.where, asleep: end?.asleep, rest: mm(rest), lag: mm(la…
+    [90m218|[39m   [34mexpect[39m(errors)[33m.[39m[34mtoEqual[39m({})[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m219|[39m }
+    [90m220|[39m
+[90m [2m❯[22m tests/seat-grip-loop/night.test.ts:[2m225:34[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/22]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore beer bottle right
+[31m[1mAssertionError[22m: expected { hands: 729, …(5) } to deeply equal {}[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- {}[39m
+[31m+ {[39m
+[31m+   "hands": 729,[39m
+[31m+   "other:right:stack.You.11": 731,[39m
+[31m+   "other:right:stack.You.13": 731,[39m
+[31m+   "other:right:stack.You.7": 732,[39m
+[31m+   "other:right:stack.You.9": 732,[39m
+[31m+   "return": 1113,[39m
+[31m+ }[39m
+
+[36m [2m❯[22m inspect tests/seat-grip-loop/night.test.ts:[2m218:18[22m[39m
+    [90m216|[39m     arm: mm(arm), farAt, armLength: mm(SLEEVE.upperArmM + SLEEVE.forea…
+    [90m217|[39m     where: end?.where, asleep: end?.asleep, rest: mm(rest), lag: mm(la…
+    [90m218|[39m   [34mexpect[39m(errors)[33m.[39m[34mtoEqual[39m({})[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m219|[39m }
+    [90m220|[39m
+[90m [2m❯[22m tests/seat-grip-loop/night.test.ts:[2m225:34[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/22]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore bottle opener right
+[31m[1mAssertionError[22m: expected { hands: 292 } to deeply equal {}[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- {}[39m
+[31m+ {[39m
+[31m+   "hands": 292,[39m
+[31m+ }[39m
+
+[36m [2m❯[22m inspect tests/seat-grip-loop/night.test.ts:[2m218:18[22m[39m
+    [90m216|[39m     arm: mm(arm), farAt, armLength: mm(SLEEVE.upperArmM + SLEEVE.forea…
+    [90m217|[39m     where: end?.where, asleep: end?.asleep, rest: mm(rest), lag: mm(la…
+    [90m218|[39m   [34mexpect[39m(errors)[33m.[39m[34mtoEqual[39m({})[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m219|[39m }
+    [90m220|[39m
+[90m [2m❯[22m tests/seat-grip-loop/night.test.ts:[2m225:34[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/22]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore lighter right
+[31m[1mAssertionError[22m: expected { 'other:right:whiskey_bottle': 82 } to deeply equal {}[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- {}[39m
+[31m+ {[39m
+[31m+   "other:right:whiskey_bottle": 82,[39m
+[31m+ }[39m
+
+[36m [2m❯[22m inspect tests/seat-grip-loop/night.test.ts:[2m218:18[22m[39m
+    [90m216|[39m     arm: mm(arm), farAt, armLength: mm(SLEEVE.upperArmM + SLEEVE.forea…
+    [90m217|[39m     where: end?.where, asleep: end?.asleep, rest: mm(rest), lag: mm(la…
+    [90m218|[39m   [34mexpect[39m(errors)[33m.[39m[34mtoEqual[39m({})[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m219|[39m }
+    [90m220|[39m
+[90m [2m❯[22m tests/seat-grip-loop/night.test.ts:[2m225:34[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/22]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/seat-grip-loop/night.test.ts[2m > [22mmore ranking card right
+[31m[1mAssertionError[22m: expected { 'other:right:house_card': 82, …(5) } to deeply equal {}[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- {}[39m
+[31m+ {[39m
+[31m+   "emptyLook": 125,[39m
+[31m+   "hold": 451,[39m
+[31m+   "other:right:house_card": 82,[39m
+[31m+   "rest": 451,[39m
+[31m+   "return": 451,[39m
+[31m+   "wrong:house_card": 93,[39m
+[31m+ }[39m
+
+[36m [2m❯[22m inspect tests/seat-grip-loop/night.test.ts:[2m218:18[22m[39m
+    [90m216|[39m     arm: mm(arm), farAt, armLength: mm(SLEEVE.upperArmM + SLEEVE.forea…
+    [90m217|[39m     where: end?.where, asleep: end?.asleep, rest: mm(rest), lag: mm(la…
+    [90m218|[39m   [34mexpect[39m(errors)[33m.[39m[34mtoEqual[39m({})[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m219|[39m }
+    [90m220|[39m
+[90m [2m❯[22m tests/seat-grip-loop/night.test.ts:[2m225:34[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/22]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m22 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[2m | [22m[33m6 skipped[39m[90m (30)[39m
+[2m   Start at [22m 21:37:21
+[2m   Duration [22m 45.07s[2m (transform 2.91s, setup 0ms, import 3.64s, tests 41.26s, environment 0ms)[22m
+
+
+real	0m47.467s
+user	0m55.867s
+sys	0m1.807s
