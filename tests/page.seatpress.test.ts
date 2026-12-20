@@ -10,6 +10,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createServer, type ViteDevServer } from "vite";
 import type { Browser, Frame, Page as BrowserPage } from "playwright-core";
 import { config } from "../src/core/config";
+import { copy } from "../src/copy";
 import type { FrameInterface } from "../src/capture/api";
 import type { Visitor } from "./page.session.helpers";
 // @ts-expect-error plain JavaScript helpers shared with the tools
@@ -138,6 +139,8 @@ describe("the seated page at a desktop", () => {
   it("B2821 (2): player page hides builder's text and fills width at 16:9; ` toggles the note cleanly under the picture", async () => {
     try {
     for (const [width, height] of [
+      [821, 720],
+      [864, 640],
       [1280, 720],
       [1670, 940],
       [1920, 1080],
@@ -159,6 +162,8 @@ describe("the seated page at a desktop", () => {
     // Toggle the builder's note open with ` and verify it sits cleanly under the picture.
     await page.keyboard.press("Backquote");
     for (const [width, height] of [
+      [821, 720],
+      [864, 640],
       [1280, 720],
       [1920, 1080],
     ] as const) {
@@ -211,6 +216,29 @@ describe("the seated page at a desktop", () => {
       expect(got.note.top, at).toBeGreaterThanOrEqual(got.view.bottom - 0.5);
       // The pointer goes through it (5e557e4).
       expect(got.pointer, at).toBe("none");
+      // Reproduce the visitor's longer tick 5942 note without editing the game or advancing the deal.
+      // At 864px the previous fixed height hid "offered." and the note could not take a scroll.
+      const draw = [
+        copy.seated.stillBeingBuilt,
+        "Hand 1, draw | pot $100 | you $170 | Qs Qd 7c 6h 2d | Sal: draw | Sal: Pinch the cards you don't want and slide 'em to me,",
+        copy.seated.keys,
+      ].join("\n");
+      const wrap = await page.evaluate((text) => {
+        const note = document.getElementById("note")!;
+        const canvas = document.getElementById("view")!;
+        const original = note.textContent;
+        const height = () => canvas.getBoundingClientRect().height;
+        const before = height();
+        note.textContent = text;
+        const during = height();
+        const overflow = note.scrollHeight - note.clientHeight;
+        note.textContent = original;
+        return { before, during, after: height(), overflow };
+      }, draw);
+      expect(wrap.overflow, `all keys visible during the draw at ${at}`).toBe(0);
+      expect(wrap.during, at).toBe(wrap.before);
+      expect(wrap.after, at).toBe(wrap.before);
+      expect((got.view.right - got.view.left) / wrap.during, at).toBeCloseTo(16 / 9, 2);
       console.log(`${at}: the picture ${Math.round(got.view.right - got.view.left)}x${Math.round(got.view.bottom - got.view.top)}, rows ${Math.round(got.view.top)} to ${Math.round(got.view.bottom)}; the note rows ${Math.round(got.note.top)} to ${Math.round(got.note.bottom)}; the cards rows ${Math.round(got.cards!.top)} to ${Math.round(got.cards!.bottom)}`);
     }
     // Toggle back off.

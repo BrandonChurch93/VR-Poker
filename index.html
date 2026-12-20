@@ -19,10 +19,13 @@
       /* The bare picture: capture, autopilot and face modes, and the game once the player sits. */
       #stage { flex: 1 1 0; min-height: 0; position: relative; overflow: hidden; container-type: size; display: flex; align-items: center; justify-content: center; }
       #view { width: min(100cqw, calc(100cqh * 16 / 9)); height: min(100cqh, calc(100cqw * 9 / 16)); max-width: 100%; max-height: 100%; display: block; }
-      /* The note keeps one height whatever its words, so the picture never changes size as they change; words
-         past its rows are reached by scrolling it. --note-rows is set by src/main.ts (more with ?stats=1).
+      /* The note takes no pointer. Reserve two wrap rows on narrow desktops for the turn and keys.
+         Size by window, never by the current caption. src/main.ts sets the base rows (more with ?stats=1).
          B2821 (2): hidden by default on the player's page (toggled with ` or ?stats=1). */
-      #note { flex: none; box-sizing: border-box; height: calc(var(--note-rows, 5) * 1.4em + 13px); overflow-y: auto; font-size: 15px; line-height: 1.4; color: var(--ink); background: var(--wall); border-top: 1px solid var(--edge); padding: 6px 12px; }
+      #note { flex: none; box-sizing: border-box; height: calc((var(--note-rows, 5) + var(--wrap-rows, 0)) * 1.4em + 13px); overflow-y: auto; font-size: 15px; line-height: 1.4; color: var(--ink); background: var(--wall); border-top: 1px solid var(--edge); padding: 6px 12px; }
+      @media (min-width: 821px) and (max-width: 1100px) {
+        #note { --wrap-rows: 2; }
+      }
       #note:empty { display: none; }
       #still, #panel { display: none; }
 
