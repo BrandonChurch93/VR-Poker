@@ -1549,10 +1549,9 @@ export const poursHeard = (world: Readonly<World>, mem: WorkMemory, c: ShowcaseC
     pour.starts[man] = world.tick;
     const whiskey = thing.kind === "whiskey_bottle";
     const beer = SHOP_MODEL_OF_KIND[thing.kind] === "beer";
-    const order = (whiskey || beer) && thing.where === "hand" && thing.heldBy === side && !thing.data?.broken &&
+    const order = (whiskey || beer || thing.kind === "glass") && thing.where === "hand" && thing.heldBy === side && !thing.data?.broken &&
       boughtUidOf(thing) === row.id ? row.id : null;
-    // Only a paid beer with this exact grip can claim a purchase. Case
-    // beer and glasses stay ordinary splashes, even with a spare in hand.
+    // A glass stays a hand splash even when it has an order: its item use is a throw.
     const item = whiskey ? "whiskey_bottle" : beer && order ? "beer" : null;
     out.push({ man, order, act: item ? { use: { item, kind: "pour_on_man", man } } : { hand: { kind: "drink_splash", man, soundId: "liquid.poured" } } });
   }

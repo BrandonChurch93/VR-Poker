@@ -52,9 +52,14 @@ const fineOnFelt = (engine: ShopEngine, world: World): boolean => {
   return rolls >= breaks && stacks + breaks * perRoll >= owed + need;
 };
 
-const stillHeld = (world: World, step: LastStep) => {
+const stillHeld = (engine: ShopEngine, world: World, step: LastStep) => {
   const item = step.heldItem;
   if (!item) return undefined;
+  if (item.pouredGlass) {
+    const then = item.pouredGlass, now = engine.heldPourGlass(world, item.uid);
+    return now && now.thing === then.thing && now.side === then.side && now.grabbedAt === then.grabbedAt
+      ? now.thing : undefined;
+  }
   if (item.uid === CUTTER || item.kind === CUTTER)
     return step.event === "hands.cutter.vince" && item.uid === CUTTER && item.kind === CUTTER && !item.scripted
       ? heldCutter(world) : undefined;
@@ -125,7 +130,7 @@ export class LastSteps {
       const { man, event, tick: raised } = r.step;
       // Dropping it while the man is still busy ends this hold. Picking it
       // up again later cannot turn the old response into a take.
-      if (man === "Vince" && !r.flight && r.step.heldItem && !r.step.heldItem.scripted && !stillHeld(world, r.step))
+      if (man === "Vince" && !r.flight && r.step.heldItem && !r.step.heldItem.scripted && !stillHeld(engine, world, r.step))
         r.step = { ...r.step, heldItem: null };
       if (seen.has(man)) continue;
       seen.add(man);
@@ -145,7 +150,7 @@ export class LastSteps {
       // claiming his throwing hand here would itself keep the guard from starting.
       if (man === "Donnie" && (handReplyPending(s) || world.things.peanutActs?.some(a => a.man === man))) continue;
       if (man === "Sal" && (s.action === "take the money" || s.action === "serve" || world.shop.serve)) continue;
-      const held = man === "Vince" ? stillHeld(world, r.step) : undefined;
+      const held = man === "Vince" ? stillHeld(engine, world, r.step) : undefined;
       const step = man === "Vince" && !held ? { ...r.step, heldItem: null } : r.step;
       const act = man === "Sal" && !fineOnFelt(engine, world)
         ? { kind: "sal_bare_felt" } as const : engine.beginAnswer(step);

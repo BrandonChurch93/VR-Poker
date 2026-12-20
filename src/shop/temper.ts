@@ -1,7 +1,7 @@
 // Escalating hands-on-men & item-on-men temper reaction state machine
 // (kit/13-SHOP.md, section 6; kit/addenda/001-shop-lines.md, sections 4 & 5).
 import { config, type ShowcaseConfig } from "../core/config";
-import type { ShopSlice, ShopSpend } from "../core/world";
+import type { HandSide, ShopSlice, ShopSpend, Thing } from "../core/world";
 import type { ManName } from "../game/events";
 import { takePayment, type PlayerWallet } from "./buying";
 import {
@@ -32,6 +32,8 @@ export interface HeldItemContext {
   readonly kind: string;
   /** A named use in a scripted gag stands for the hand holding the thing. */
   readonly scripted?: boolean;
+  /** A physical pour belongs to one uninterrupted grip, not just the order number. */
+  readonly pouredGlass?: { readonly thing: Thing; readonly side: HandSide; readonly grabbedAt: number };
 }
 
 export interface TemperState {

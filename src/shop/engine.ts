@@ -800,7 +800,21 @@ export class ShopEngine {
 
   // ---- Hands on men & 18 shop items ----
 
-  handOnMan(action: HandOnManAction, world?: Readonly<World>): ShopActionOutcome {
+  heldPourGlass(world: Readonly<World>, uid: string) {
+    // keepStep takes the whole order. A tumbler must be its only physical member.
+    const members = world.things.list.filter(t => t.id === uid || t.data?.bought === uid);
+    const glass = members[0];
+    if (members.length !== 1 || glass.id !== uid || glass.data.bought !== uid || glass.kind !== "glass" ||
+        glass.data.broken || glass.where !== "hand" || !glass.heldBy || world.hands[glass.heldBy].holds !== uid) return;
+    const sales = this.buying.purchaseHistory.filter(h => h.uid === uid);
+    const loose = this.buying.looseItems.filter(l => l.uid === uid);
+    if (sales.length !== 1 || sales[0].itemId !== "glass" || loose.length !== 1 || loose[0].itemId !== "glass" ||
+        loose[0].broken || loose[0].confiscatedByVince || this.gone.includes(uid)) return;
+    const side = glass.heldBy, grabbedAt = world.hands.more[side].grabbedAt;
+    if (grabbedAt >= 0 && grabbedAt <= this.tick) return { thing: glass, side, grabbedAt };
+  }
+
+  handOnMan(action: HandOnManAction, world?: Readonly<World>, pourOrder?: string | null): ShopActionOutcome {
     const tick = this.ensureValidTick();
     this.ensureValidWallet();
     if (!action || typeof action !== "object") {
@@ -823,6 +837,11 @@ export class ShopEngine {
     // authorise taking a stock prop that happens to be held at the time.
     if (action.kind === CUTTER && action.man === "Vince" && this.deferAnswer && world && heldCutter(world) && effect.events[0]) {
       effect.events[0] = { ...effect.events[0], heldItem: { uid: CUTTER, kind: CUTTER } };
+    }
+    if (action.kind === "drink_splash" && action.soundId === "liquid.poured" && action.man === "Vince" &&
+        this.deferAnswer && world && pourOrder && effect.events[0]) {
+      const pouredGlass = this.heldPourGlass(world, pourOrder);
+      if (pouredGlass) effect.events[0] = { ...effect.events[0], heldItem: { uid: pourOrder, kind: "glass", pouredGlass } };
     }
     const resolutions = this.resolveEffectEvents(effect);
     for (const s of effect.sounds) {
