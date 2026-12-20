@@ -61,4 +61,39 @@ export const clearThrough = (a: Box, b: Box, nextA: Box, nextB: Box, depthLeft =
   return clearThrough(a, b, midA, midB, depthLeft - 1) && clearThrough(midA, midB, nextA, nextB, depthLeft - 1);
 };
 
-    89
+// Independent upright glass vs flat stack witness. Positive values are
+// separations; both must be negative for volume intersection. Project the
+// stack onto its own horizontal axes, not onto the glass's bounding square.
+const [diameter, tall] = kindOf("glass").size;
+export function glassGap(stack: Box, glass: Box) {
+  const d = glass.center.clone().sub(stack.center);
+  const x = new THREE.Vector3(1, 0, 0).applyQuaternion(stack.turn);
+  const z = new THREE.Vector3(0, 0, 1).applyQuaternion(stack.turn);
+  const radial = Math.hypot(Math.max(Math.abs(d.dot(x)) - width / 2, 0),
+    Math.max(Math.abs(d.dot(z)) - depth / 2, 0)) - diameter / 2;
+  const vertical = Math.abs(d.y) - (height + tall) / 2;
+  return { radial, vertical, hit: radial < -1e-9 && vertical < -1e-9 };
+}
+
+// Linear centre travel and shortest-arc rotation. A witnessed penetration
+// is distinct from an interval we cannot certify before subdivision stops.
+// The bound covers both relative centre travel and the stack corner arc.
+export function glassSweep(a: Box, g: Box, b: Box, h: Box) {
+  const at = (p: Box, q: Box, u: number) => ({
+    id: p.id, center: p.center.clone().lerp(q.center, u), turn: p.turn.clone().slerp(q.turn, u),
+  });
+  const delta = b.center.clone().sub(a.center).sub(h.center).add(g.center);
+  const speed = Math.hypot(delta.x, delta.z) + Math.hypot(width, depth) / 2 * a.turn.angleTo(b.turn);
+  function visit(lo: number, hi: number, depthLeft: number): "clear" | "unresolved" | number {
+    const mid = (lo + hi) / 2, half = (hi - lo) / 2;
+    const gap = glassGap(at(a, b, mid), at(g, h, mid));
+    if (gap.hit) return mid;
+    if (gap.radial > speed * half || gap.vertical > Math.abs(delta.y) * half) return "clear";
+    if (!depthLeft) return "unresolved";
+    const left = visit(lo, mid, depthLeft - 1);
+    if (typeof left === "number") return left;
+    const right = visit(mid, hi, depthLeft - 1);
+    return right === "clear" ? left : right;
+  }
+  return visit(0, 1, 12);
+}

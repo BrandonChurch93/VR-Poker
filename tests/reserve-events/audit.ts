@@ -1,18 +1,22 @@
 // B14778. Follow the money first, then ask which hand moved it. No seek,
 // replacement time, or matching by amount. Run every night through game.over.
 import { Quaternion, Vector3 } from "three";
-import { it, expect } from "vitest";
+import { expect } from "vitest";
 import { startNight } from "../../src/capture/worldtake";
 import { config } from "../../src/core/config";
 import type { Thing, World } from "../../src/core/world";
 import { REACH } from "../../src/scenes/men/reach";
+import { seatThree } from "../../src/scenes/men/nightwrists.tool";
+import { registerSalHandSteps } from "../../src/scenes/sal/built/handsteps";
+import { hasGiver } from "../../src/scenes/table/handsteps";
+import { carriedGlassOf } from "../../src/scenes/table/glasshold";
 import { kindOf } from "../../src/scenes/table/kinds";
 import { pileSpots, TABLE } from "../../src/scenes/table/layout";
 import { drawnOnMove, stepsOnMove } from "../../src/scenes/table/onmove";
 import { halfOf, tipped } from "../../src/scenes/table/things";
 import { readTheList } from "../../src/sound/testing/listread";
 import { seatMen, type Man, type Tier } from "../men.reach.helpers";
-import { type Box, clearThrough, depth, height, outlinesMeet, overlap, skinOf, width } from "./geometry";
+import { type Box, clearThrough, depth, glassGap, glassSweep, height, outlinesMeet, overlap, skinOf, width } from "./geometry";
 
 // Coverage, NOT selection: hand / round / payment / source pile / stack count.
 // Repeated calls in one round count separately. Any additional events are also
@@ -42,9 +46,14 @@ type Row = {
   touch: number; release: number; landed: Record<string, number>; held: number; gaps: number;
 };
 
-async function audit(who: Man, seed: number, tier: Tier) {
-  const seat = await seatMen(tier);
+export async function audit(who: Man, seed: number, tier: Tier, rig: "partial" | "full") {
+  const seat = rig === "full" ? await seatThree(tier) : await seatMen(tier);
+  // seatThree registers only Sal's fine, not his ordinary money giver.
+  const off = "Sal" in seat.men ? registerSalHandSteps(seat.men.Sal as Parameters<typeof registerSalHandSteps>[0], config) : null;
   try {
+    const givers = () => [hasGiver("Sal"), hasGiver("Vince"), hasGiver("Donnie")];
+    const registered = givers();
+    expect(registered).toEqual([rig === "full", true, true]);
     const list = await readTheList();
     const { engine } = startNight({ preset: "night.first", mode: "capture", seed, autoplay: true });
     const w = engine.world as World;
@@ -54,6 +63,9 @@ async function audit(who: Man, seed: number, tier: Tier) {
     const missing = [...required[who]], rows: Row[] = [];
     const misses: Record<string, number> = {}, earliest: Record<string, unknown> = {};
     const maxima = { wristM: 0, stackM: 0, padM: 0, holdM: 0, gapErrorM: 0 };
+    const glass = { size: kindOf("glass").size, stack: kindOf("stack").size, endpoints: 0, intervals: 0,
+      heldHits: 0, releaseHits: 0, laterHits: 0, interiorHits: 0, unresolved: 0, evidence: [] as unknown[] };
+    const salAtLanding: unknown[] = [];
     let at = "", stacks = 0, landed = 0, held = 0, gaps = 0, releaseProps = 0, postPairs = 0;
     const check = (ok: boolean, reason: string, detail?: unknown) => {
       if (ok) return;
@@ -79,6 +91,7 @@ async function audit(who: Man, seed: number, tier: Tier) {
             return false;
           }
           row.since = d.mvSince;
+          expect(givers()).toEqual(registered);
           row.end = Number(d.mvUntil);
           const on = stepsOnMove(w.things.list, group[0]!);
           check(!!on && row.since <= t && t <= on.steps.touch && on.steps.touch < on.steps.letGo &&
@@ -160,13 +173,41 @@ async function audit(who: Man, seed: number, tier: Tier) {
         }
         // Original outside-stack gate applies to Donnie. Do not count
         // contacts against props on the release tick as slide failures.
-        if (who === "Donnie" && t >= row.release) for (const o of w.things.list) {
+        if (who === "Donnie" && t >= row.touch) for (const o of w.things.list) {
+          if (t < row.release && o.id !== "glass.Donnie") continue;
           if (group.includes(o) || o.where === "away") continue;
           const draw = drawnOnMove(w, o, t);
           if (draw?.hidden || (!draw && o.where === "man")) continue;
           const b = box(o, draw), { shape, size } = kindOf(o.kind);
           for (const a of boxes) {
             const pair = [a.id, b.id];
+            if (o.kind === "stack" && o.data.mvSeat === "Sal" && o.data.mvKind === "ante" &&
+                Number(o.data.mvSince) > row.since && row.landed[a.id] === t)
+              salAtLanding.push({ t, pair, since: o.data.mvSince, part: draw?.part ?? o.where, center: b.center.toArray() });
+            if (o.id === "glass.Donnie") {
+              const upright = (v: Box) => Math.abs(v.turn.x) + Math.abs(v.turn.z) < 1e-7;
+              check(!carriedGlassOf(w, o, t) && !tipped(o) && upright(a) && upright(b), "unsupported glass or stack tilt", pair);
+              const gap = glassGap(a, b);
+              glass.endpoints++;
+              if (gap.hit) {
+                if (t < row.release) glass.heldHits++;
+                else if (t === row.release) glass.releaseHits++;
+                else glass.laterHits++;
+              }
+              const previous = prior.get(b.id);
+              let witness: number | string | null = null;
+              if (t > row.touch && previous) {
+                glass.intervals++;
+                witness = glassSweep(prior.get(a.id)!, previous, a, b);
+                if (typeof witness === "number") glass.interiorHits++;
+                if (witness === "unresolved") glass.unresolved++;
+              }
+              if (gap.hit || (witness !== null && witness !== "clear") || (t >= row.release - 1 && t <= row.release + 2)) {
+                glass.evidence.push({ pair, t, release: row.release, gap, witness, stack: a.center.toArray(),
+                  turn: a.turn.toArray(), glass: b.center.toArray(), glassTurn: b.turn.toArray() });
+              }
+              if (t < row.release) continue;
+            }
             if (o.kind === "stack" && t > row.release && prior.has(b.id))
               check(clearThrough(prior.get(a.id)!, prior.get(b.id)!, a, b), "outside sweep", pair);
             if (Math.abs(a.center.y - b.center.y) >= height / 2 + halfOf(o) - 1e-9) continue;
@@ -180,7 +221,7 @@ async function audit(who: Man, seed: number, tier: Tier) {
             else if (t === row.release) releaseProps++;
             else check(false, "post prop", pair); // no grandfathered wall-clock exception
           }
-          if (o.kind === "stack") prior.set(b.id, b);
+          if (o.kind === "stack" || o.id === "glass.Donnie") prior.set(b.id, b);
         }
         for (const b of boxes) prior.set(b.id, b);
         if (t < row.end + k) return false;
@@ -237,19 +278,17 @@ async function audit(who: Man, seed: number, tier: Tier) {
       if (active?.()) active = undefined;
     }
     at = "night end";
+    if (who === "Donnie") check(glass.endpoints > 0 && glass.intervals > 0 && !glass.laterHits && !glass.unresolved,
+      "glass post-release or coverage", [glass.laterHits, glass.unresolved]);
     check(!active && !missing.length && stacks === landed, "coverage", { missing, stacks, landed });
     for (const row of rows) {
       const duration = row.release - row.touch + 1;
       check(row.touch > row.since && row.gaps === duration && row.held === duration * row.ids.length &&
         Object.keys(row.landed).length === row.ids.length, "incomplete observation", row.key);
     }
-    console.log("RESERVE", JSON.stringify({ who, seed, tier, list: list.said, end: w.tick, groups: rows.length,
+    if (who === "Donnie") console.log("GLASS", JSON.stringify({ rig, tier, salAtLanding, glass }));
+    console.log("RESERVE", JSON.stringify({ who, seed, tier, rig, registered, list: list.said, end: w.tick, groups: rows.length,
       stacks, held, gaps, landed, releaseProps, postPairs, maxima, missing, misses, earliest, rows }));
     expect(misses, JSON.stringify(earliest)).toEqual({});
-  } finally { seat.leave(); }
-}
-
-for (const tier of ["rough", "film"] as const) {
-  it("Donnie seed 3: reserve to pot, " + tier, () => audit("Donnie", 3, tier), 600_000);
-  it("Vince seed 93: reserve to pot, " + tier, () => audit("Vince", 93, tier), 600_000);
+  } finally { off?.(); seat.leave(); }
 }
