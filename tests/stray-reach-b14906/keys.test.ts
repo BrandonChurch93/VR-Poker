@@ -19,9 +19,11 @@ const V=(p: Vec3)=>new THREE.Vector3(...p);
 const pos=(bone: THREE.Object3D)=>bone.getWorldPosition(new THREE.Vector3());
 const aspect=16/9;
 const camera=new THREE.PerspectiveCamera(eyesFovDegrees(config,aspect),aspect,.05,60);
-const keyRadius=.065; // half-diagonal including full depth and thickness
+const radius=.075; // stack bounding sphere, half-diagonal including full depth and thickness
 
-it("keys leave the player's seat: measure both arms of every seated man at the physical return",async()=>{
+// The first instrument (57fff01a) threw keys. Their separate let-go rule never reached
+// the floor. Use the same six-arm measurement on a freely thrown banded stack.
+it("cash leaves the player's seat: measure both arms of every seated man at the physical return",async()=>{
   await readTheList();
   const seated=await seatThree("rough");
   try {
@@ -42,7 +44,8 @@ it("keys leave the player's seat: measure both arms of every seated man at the p
     wait(()=>w.game.pending?.actor==="You"&&w.game.pending.what==="ante");
     hands.add(scriptFor(config,tablePort,w,{do:"push_stacks",stacks:config.game.anteStacks},false)!);
     wait(()=>hands.idle()&&w.game.pending?.actor==="You"&&w.game.pending.what==="turn");
-    const t=w.things.list.find(x=>x.id==="keys")!;
+    const t=moneyOf(w.things,"You").filter(t=>t.kind==="stack"&&t.where==="table"&&t.asleep)
+      .sort((a,b)=>b.p[1]-a.p[1])[0]!;
     expect(alwaysComesBack(t)).toBe(true);
     const [x,z]=homeOf(w.things,t)!.at;
     const home:Vec3=[x,t.p[1],z];
@@ -65,7 +68,7 @@ it("keys leave the player's seat: measure both arms of every seated man at the p
       const bounds=new THREE.Frustum().setFromProjectionMatrix(
         new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
       const clearance=Math.min(...bounds.planes.map(p=>p.distanceToPoint(V(home))));
-      return {ndc:V(home).project(camera).toArray(),clearance,inside:clearance>keyRadius,out:clearance< -keyRadius};
+      return {ndc:V(home).project(camera).toArray(),clearance,inside:clearance>radius,out:clearance< -radius};
     };
     const arms=(point:Vec3)=>{
       const loss=V(point);
@@ -87,17 +90,18 @@ it("keys leave the player's seat: measure both arms of every seated man at the p
           }
           chain(hand,0);
           // Give even a straight arm its longest finger chain, an extra
-          // 100 mm of soft tissue/grip, and any point of the keys' bounding ball.
+          // 100 mm of soft tissue/grip, and any point of the stack's bounding ball.
           const full=shoulder.distanceTo(elbow)+elbow.distanceTo(wrist)+palm;
           return {man,side,shoulder:shoulder.toArray(),wrist:wrist.toArray(),palm,full,
             shoulderM:shoulder.distanceTo(loss),wristM:wrist.distanceTo(loss),nearest,
-            shortM:shoulder.distanceTo(loss)-full-.1-keyRadius,
+            shortM:shoulder.distanceTo(loss)-full-.1-radius,
             handback:w.men[man].handback?.id??null,look:w.men[man].lookAt};
         });
       });
     };
-    const toward:[number,number]=[-.52,1.13];
-    hands.add([{do:"take",hand:"left",thing:t.id},{do:"toss",hand:"left",toward},{do:"rest",hand:"left"}]);
+    const toward:[number,number]=[.35,1.36];
+    hands.add([{do:"take",hand:"right",thing:t.id},{do:"toss",hand:"right",toward},{do:"rest",hand:"right"}]);
+    let state="",minShort=Infinity,nearestWrist=Infinity,nearestPlayer=Infinity;
     for(let i=0;i<620;i++){
       const tick=w.tick, last:Vec3=[...t.p];
       engine.step(1);
@@ -110,19 +114,25 @@ it("keys leave the player's seat: measure both arms of every seated man at the p
       });
       const note=(what:string,extra:object={})=>points.push({tick,what,where:t.where,p:[...t.p],step,
         v:[...t.v],owner:t.owner,held:t.heldBy,eye:[...w.hands.head.p],view:v,player,...extra});
-      if(grip<0&&t.heldBy==="left"&&w.hands.left.holds===t.id){grip=tick;note("grip");}
+      if(grip<0&&t.heldBy==="right"&&w.hands.right.holds===t.id){grip=tick;note("grip");}
       if(grip<0)continue;
-      if(release<0)peakPlayer=Math.max(peakPlayer,player[0].arm);
+      if(release<0)peakPlayer=Math.max(peakPlayer,player[1].arm);
       if(edge<0&&Math.hypot(t.p[0],t.p[2])>TABLE.radius){edge=tick;note("edge");}
       if(reach<0&&!insideReach([t.p[0],t.p[2]])){reach=tick;note("reach");}
       if(edge>=0||reach>=0){
+        const now=v.inside?"in":v.out?"out":"partial";
+        if(now!==state){state=now;note("home-"+state);}
         if(firstOutside<0&&v.out)firstOutside=tick;
         if(firstVisible<0&&v.inside)firstVisible=tick;
       }
       if(release<0&&!t.heldBy){release=tick;note("release");}
       if(release<0)continue;
-      if(floor<0&&(t.where==="floor"||events.some(e=>e.what==="landed"&&e.on==="floor"))){
-        floor=tick;note("floor",{arms:arms([...t.p]),events});
+      if(t.where==="floor"||events.some(e=>e.what==="landed"&&e.on==="floor")){
+        const a=arms([...t.p]);
+        minShort=Math.min(minShort,...a.map(r=>r.shortM));
+        nearestWrist=Math.min(nearestWrist,...a.map(r=>r.wristM));
+        nearestPlayer=Math.min(nearestPlayer,...player.map(r=>r.gap));
+        if(floor<0){floor=tick;note("floor",{arms:a,events});}
       }
       if(floor>=0&&returnTick<0&&!v.inside)uninterrupted=false;
       if(step>largest)largest=step;
@@ -140,7 +150,7 @@ it("keys leave the player's seat: measure both arms of every seated man at the p
       }
     }
     const exit=Math.min(...[edge,reach].filter(n=>n>=0));
-    console.log("KEYS06",JSON.stringify({start,home,toward,limit,grip,release,edge,reach,exit,floor,
+    console.log("CASH06",JSON.stringify({start,id:t.id,home,toward,limit,grip,release,edge,reach,exit,floor,minShort,nearestWrist,nearestPlayer,
       pickup,actor,launch,returnTick,elapsed:returnTick-exit,fromPickup:returnTick-pickup,peakPlayer,
       armM:SLEEVE.upperArmM+SLEEVE.forearmM,largest,firstVisible,firstOutside,uninterrupted,
       final:[...t.p],where:t.where,skipped:hands.skipped,before,after:poker(),points}));
