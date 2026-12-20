@@ -1,0 +1,408 @@
+{
+  "joined": "0478770680be9e9eeaf1b556298faa28dbbace31",
+  "edges": [
+    {
+      "leave": null,
+      "refunds": [],
+      "order": {
+        "id": "order_4",
+        "uid": "bought.4",
+        "item": "dice",
+        "from": 931,
+        "paid": 3309,
+        "reach": 3612,
+        "arm": 3696,
+        "break": 3824,
+        "slide": 4084,
+        "end": 4163,
+        "served": true
+      },
+      "starts": {
+        "steady": [
+          [3696, 0, null]
+        ],
+        "resumeWait": [],
+        "resumeArm": [
+          [
+            3696,
+            0,
+            61.65
+          ]
+        ],
+        "resumeNormal": [
+          [3696, 0, null]
+        ],
+        "otherNight": [],
+        "resetLog": [],
+        "jankFirst": [
+          [3697, 0, null]
+        ],
+        "jankPending": [
+          [3700, 0, null]
+        ],
+        "jankAcross": [],
+        "twoSync": [
+          [3696, 0, null]
+        ],
+        "stopped": [],
+        "load5": [
+          [3701, 0, null]
+        ],
+        "load16": []
+      },
+      "late": {
+        "load16": [
+          "came too late"
+        ]
+      }
+    },
+    {
+      "leave": 3620,
+      "refunds": [
+        {
+          "uid": "bought.4",
+          "item": "dice",
+          "stacks": 1,
+          "dollars": 10,
+          "tick": 3621,
+          "phase": "reaching_under"
+        }
+      ],
+      "order": {
+        "id": "order_4",
+        "uid": "bought.4",
+        "item": "dice",
+        "from": 931,
+        "paid": 3309,
+        "reach": 3612,
+        "end": 3621,
+        "served": false
+      },
+      "starts": {
+        "steady": [],
+        "resumeWait": [],
+        "resumeArm": [],
+        "resumeNormal": [],
+        "otherNight": [],
+        "resetLog": [],
+        "jankFirst": [],
+        "jankPending": [],
+        "jankAcross": [],
+        "twoSync": [],
+        "stopped": [],
+        "load5": [],
+        "load16": []
+      },
+      "late": {}
+    },
+    {
+      "leave": 3695,
+      "refunds": [
+        {
+          "uid": "bought.4",
+          "item": "dice",
+          "stacks": 1,
+          "dollars": 10,
+          "tick": 3696,
+          "phase": "reaching_under"
+        }
+      ],
+      "order": {
+        "id": "order_4",
+        "uid": "bought.4",
+        "item": "dice",
+        "from": 931,
+        "paid": 3309,
+        "reach": 3612,
+        "end": 3696,
+        "served": false
+      },
+      "starts": {
+        "steady": [],
+        "resumeWait": [],
+        "resumeArm": [],
+        "resumeNormal": [],
+        "otherNight": [],
+        "resetLog": [],
+        "jankFirst": [],
+        "jankPending": [],
+        "jankAcross": [],
+        "twoSync": [],
+        "stopped": [],
+        "load5": [],
+        "load16": []
+      },
+      "late": {}
+    },
+    {
+      "leave": 3698,
+      "refunds": [
+        {
+          "uid": "bought.4",
+          "item": "dice",
+          "stacks": 1,
+          "dollars": 10,
+          "tick": 3699,
+          "phase": "reaching_under"
+        }
+      ],
+      "order": {
+        "id": "order_4",
+        "uid": "bought.4",
+        "item": "dice",
+        "from": 931,
+        "paid": 3309,
+        "reach": 3612,
+        "arm": 3696,
+        "end": 3699,
+        "served": false
+      },
+      "starts": {
+        "steady": [
+          [3696, 0, null]
+        ],
+        "resumeWait": [],
+        "resumeArm": [
+          [
+            3696,
+            0,
+            61.65
+          ]
+        ],
+        "resumeNormal": [
+          [3696, 0, null]
+        ],
+        "otherNight": [],
+        "resetLog": [],
+        "jankFirst": [
+          [3697, 0, null]
+        ],
+        "jankPending": [],
+        "jankAcross": [],
+        "twoSync": [
+          [3696, 0, null]
+        ],
+        "stopped": [],
+        "load5": [],
+        "load16": []
+      },
+      "late": {}
+    },
+    {
+      "leave": 3702,
+      "refunds": [
+        {
+          "uid": "bought.4",
+          "item": "dice",
+          "stacks": 1,
+          "dollars": 10,
+          "tick": 3703,
+          "phase": "reaching_under"
+        }
+      ],
+      "order": {
+        "id": "order_4",
+        "uid": "bought.4",
+        "item": "dice",
+        "from": 931,
+        "paid": 3309,
+        "reach": 3612,
+        "arm": 3696,
+        "end": 3703,
+        "served": false
+      },
+      "starts": {
+        "steady": [
+          [3696, 0, null]
+        ],
+        "resumeWait": [],
+        "resumeArm": [
+          [
+            3696,
+            0,
+            61.65
+          ]
+        ],
+        "resumeNormal": [
+          [3696, 0, null]
+        ],
+        "otherNight": [],
+        "resetLog": [],
+        "jankFirst": [
+          [3697, 0, null]
+        ],
+        "jankPending": [
+          [3700, 0, null]
+        ],
+        "jankAcross": [],
+        "twoSync": [
+          [3696, 0, null]
+        ],
+        "stopped": [],
+        "load5": [
+          [3701, 0, null]
+        ],
+        "load16": []
+      },
+      "late": {}
+    },
+    {
+      "leave": 4100,
+      "refunds": [
+        {
+          "uid": "bought.4",
+          "item": "dice",
+          "stacks": 1,
+          "dollars": 10,
+          "tick": 4101,
+          "phase": "sliding"
+        }
+      ],
+      "order": {
+        "id": "order_4",
+        "uid": "bought.4",
+        "item": "dice",
+        "from": 931,
+        "paid": 3309,
+        "reach": 3612,
+        "arm": 3696,
+        "break": 3824,
+        "slide": 4084,
+        "end": 4101,
+        "served": false
+      },
+      "starts": {
+        "steady": [
+          [3696, 0, null]
+        ],
+        "resumeWait": [],
+        "resumeArm": [
+          [
+            3696,
+            0,
+            61.65
+          ]
+        ],
+        "resumeNormal": [
+          [3696, 0, null]
+        ],
+        "otherNight": [],
+        "resetLog": [],
+        "jankFirst": [
+          [3697, 0, null]
+        ],
+        "jankPending": [
+          [3700, 0, null]
+        ],
+        "jankAcross": [],
+        "twoSync": [
+          [3696, 0, null]
+        ],
+        "stopped": [],
+        "load5": [
+          [3701, 0, null]
+        ],
+        "load16": []
+      },
+      "late": {
+        "load16": [
+          "came too late"
+        ]
+      }
+    }
+  ],
+  "loader": [
+    {
+      "delay": 0,
+      "cancel": "none",
+      "held": 0,
+      "starts": [
+        [85, 0, null],
+        [110, 0, null]
+      ],
+      "late": [],
+      "waiting": 0
+    },
+    {
+      "delay": 1,
+      "cancel": "none",
+      "held": 1,
+      "starts": [
+        [86, 0, null],
+        [110, 0, null]
+      ],
+      "late": [],
+      "waiting": 0
+    },
+    {
+      "delay": 15,
+      "cancel": "none",
+      "held": 1,
+      "starts": [
+        [100, 0, null],
+        [110, 0, null]
+      ],
+      "late": [],
+      "waiting": 0
+    },
+    {
+      "delay": 16,
+      "cancel": "none",
+      "held": 1,
+      "starts": [
+        [110, 0, null]
+      ],
+      "late": [
+        {
+          "id": "shop.under",
+          "key": null,
+          "tick": 84,
+          "why": "came too late",
+          "intoSeconds": 0.26666666666666666,
+          "fileSeconds": null
+        }
+      ],
+      "waiting": 0
+    },
+    {
+      "delay": 7,
+      "cancel": "refund",
+      "held": 1,
+      "starts": [
+        [110, 0, null]
+      ],
+      "late": [],
+      "waiting": 0
+    },
+    {
+      "delay": 7,
+      "cancel": "leave",
+      "held": 1,
+      "starts": [
+        [110, 0, null]
+      ],
+      "late": [],
+      "waiting": 0
+    },
+    {
+      "delay": 7,
+      "cancel": "reset",
+      "held": 1,
+      "starts": [
+        [110, 0, null]
+      ],
+      "late": [],
+      "waiting": 0
+    },
+    {
+      "delay": 7,
+      "cancel": "night",
+      "held": 1,
+      "starts": [
+        [110, 0, null]
+      ],
+      "late": [],
+      "waiting": 0
+    }
+  ]
+}

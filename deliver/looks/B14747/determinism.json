@@ -1,0 +1,50 @@
+{
+  "joined": "0478770680be9e9eeaf1b556298faa28dbbace31",
+  "command": "npm run determinism",
+  "originalSHA256": "a28d5f4ddc2a3145acc70ac6b031eb7f49a73f39f788ed77034acec3a20f24fc",
+  "preset": "phase0.throw",
+  "seed": 1987,
+  "format": {
+    "width": 640,
+    "height": 360,
+    "name": "640x360"
+  },
+  "tiers": ["rough"],
+  "frameA": 20,
+  "frameB": 33,
+  "ticks": 97,
+  "seconds": 32.128233718,
+  "pass": true,
+  "checks": [
+    {
+      "name": "ticks one at a time and in one group",
+      "pass": true,
+      "detail": "97 ticks, state 93567f4d99f1 and 93567f4d99f1 (274 characters)"
+    },
+    {
+      "name": "a take made twice on two fresh loads",
+      "pass": true,
+      "detail": "240 ticks, 34,713 characters, sha256 8fec524b2f73a435a2e93e5fa3bf33cf27a68aa04e2026beaff39a0cf9a92436 and 8fec524b2f73a435a2e93e5fa3bf33cf27a68aa04e2026beaff39a0cf9a92436"
+    },
+    {
+      "name": "frame 33 after frame 20 equals frame 33 on a fresh load",
+      "pass": true,
+      "detail": "tier rough, 640x360, PNG ea0d417b1261 and ea0d417b1261"
+    },
+    {
+      "name": "frame 33 at the end of a run equals the frame drawn alone",
+      "pass": true,
+      "detail": "tier rough, 640x360, run 30 to 33, PNG ea0d417b1261 and ea0d417b1261"
+    },
+    {
+      "name": "frame 33 drawn twice in a row",
+      "pass": true,
+      "detail": "tier rough, 640x360, PNG ea0d417b1261 and ea0d417b1261"
+    },
+    {
+      "name": "frames 20 and 33 are different pictures",
+      "pass": true,
+      "detail": "tier rough, 640x360, so the comparison is not of two blank frames"
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "ids": {
+    "frozen": "6570ac30ca9a180de80399275a30221fa2952422",
+    "gate": "c2fd23250e46c3c09b76f3dda61f2e7ae58bee36",
+    "joined": "0478770680be9e9eeaf1b556298faa28dbbace31",
+    "joinedTree": "5f930e6e67c084ebe43133bba2dd069878b7de60",
+    "bundle": "f95acc8b7b7f45e556ad05f6e80921ff2744d2afa09535921d30d7cc5da6f04a"
+  },
+  "ledgerSHA256": "cc4ddcda08502baa269b92b55c13f5f9d02c4ea17183503f580d6830c73b84a6",
+  "receipts": [
+    {
+      "name": "proof-live-1--1.json",
+      "bytes": 19387,
+      "gateSHA256": "7e65364d14377127f07b1ef03b8eed498954c14282d4ea2590b1aadf084336ad",
+      "joinedSHA256": "7e65364d14377127f07b1ef03b8eed498954c14282d4ea2590b1aadf084336ad",
+      "equal": true
+    },
+    {
+      "name": "proof-live-2--1.json",
+      "bytes": 9133,
+      "gateSHA256": "c7d184a2302155d5aabf605960bd16d845b9429062391f4ebc8cdad021729558",
+      "joinedSHA256": "c7d184a2302155d5aabf605960bd16d845b9429062391f4ebc8cdad021729558",
+      "equal": true
+    },
+    {
+      "name": "proof-live-3--1.json",
+      "bytes": 7169,
+      "gateSHA256": "fd9cba3eff8ddfa0f908341317b1de4cb3eb0b5a0cc00ee9f6761699ec5cf661",
+      "joinedSHA256": "fd9cba3eff8ddfa0f908341317b1de4cb3eb0b5a0cc00ee9f6761699ec5cf661",
+      "equal": true
+    },
+    {
+      "name": "proof-capture-1--1.json",
+      "bytes": 13185,
+      "gateSHA256": "eaace583ced9ac635ad0af1044e015e009ab31050061cbd32b98138200e79410",
+      "joinedSHA256": "eaace583ced9ac635ad0af1044e015e009ab31050061cbd32b98138200e79410",
+      "equal": true
+    },
+    {
+      "name": "proof-capture-2--1.json",
+      "bytes": 5801,
+      "gateSHA256": "eb3ce02e50d73f002655001b22ae4ce261867d51ae9f4cfacc78c9c7c8b0937c",
+      "joinedSHA256": "eb3ce02e50d73f002655001b22ae4ce261867d51ae9f4cfacc78c9c7c8b0937c",
+      "equal": true
+    },
+    {
+      "name": "proof-capture-3--1.json",
+      "bytes": 4385,
+      "gateSHA256": "8fb5cd6cd510953494c15a2fce2fa39e37c7f94745da6a508b8393770f3c5308",
+      "joinedSHA256": "8fb5cd6cd510953494c15a2fce2fa39e37c7f94745da6a508b8393770f3c5308",
+      "equal": true
+    },
+    {
+      "name": "proofrep-live-1--1.json",
+      "bytes": 5823,
+      "gateSHA256": "044326f62a7c2ea56915a80c6fe031b2a02509e5721b04dc1a70f97f90e2d9a3",
+      "joinedSHA256": "044326f62a7c2ea56915a80c6fe031b2a02509e5721b04dc1a70f97f90e2d9a3",
+      "equal": true
+    },
+    {
+      "name": "proofedge-live-1--1.json",
+      "bytes": 15431,
+      "gateSHA256": "5b4fcb50d3e525471ed58127809bc5efa4be9546cdb2437ee363e15aa6a1acc4",
+      "joinedSHA256": "5b4fcb50d3e525471ed58127809bc5efa4be9546cdb2437ee363e15aa6a1acc4",
+      "equal": true
+    },
+    {
+      "name": "proofedge-live-1-3620.json",
+      "bytes": 14132,
+      "gateSHA256": "1403080454e6f0280e9edf00b9dbf4fc539fcd7bc5d7cc2f21512d46a9adb576",
+      "joinedSHA256": "1403080454e6f0280e9edf00b9dbf4fc539fcd7bc5d7cc2f21512d46a9adb576",
+      "equal": true
+    },
+    {
+      "name": "proofedge-live-1-3695.json",
+      "bytes": 15230,
+      "gateSHA256": "f43889f3f588c90613db2d9c77ef45db66aa0d056c40ccc0e604c31305a1715b",
+      "joinedSHA256": "f43889f3f588c90613db2d9c77ef45db66aa0d056c40ccc0e604c31305a1715b",
+      "equal": true
+    },
+    {
+      "name": "proofedge-live-1-3698.json",
+      "bytes": 15516,
+      "gateSHA256": "47a35ed61b638b04afc1b4e95adcb951cb9ed39ab7562b058970326fc19aed50",
+      "joinedSHA256": "47a35ed61b638b04afc1b4e95adcb951cb9ed39ab7562b058970326fc19aed50",
+      "equal": true
+    },
+    {
+      "name": "proofedge-live-1-3702.json",
+      "bytes": 15633,
+      "gateSHA256": "9dbf9f8fc29675c91ab74ae0b0eadc509ac2d3db76d331adb2ea6a3392d8c5f6",
+      "joinedSHA256": "9dbf9f8fc29675c91ab74ae0b0eadc509ac2d3db76d331adb2ea6a3392d8c5f6",
+      "equal": true
+    },
+    {
+      "name": "proofedge-live-1-4100.json",
+      "bytes": 15764,
+      "gateSHA256": "bd048e4fdf4354e26d081d3c6214ee1529d4a360b6cac34a08593bf46a0df720",
+      "joinedSHA256": "bd048e4fdf4354e26d081d3c6214ee1529d4a360b6cac34a08593bf46a0df720",
+      "equal": true
+    },
+    {
+      "name": "proofload-receipt.json",
+      "bytes": 824,
+      "gateSHA256": "6b42887d2753a035b16387224982b598b67cd0f274c52e8fcc7bb3e07e02103a",
+      "joinedSHA256": "6b42887d2753a035b16387224982b598b67cd0f274c52e8fcc7bb3e07e02103a",
+      "equal": true
+    }
+  ],
+  "columns": [
+    "order",
+    "item",
+    "dollars",
+    "debitTick",
+    "recordedRowTick",
+    "takeIndex",
+    "armWorldTick",
+    "firstInterruptionWorldTick",
+    "frozen1",
+    "frozen7",
+    "frozen16",
+    "joined1",
+    "joined7",
+    "joined16"
+  ],
+  "nights": [
+    {
+      "scenario": 1,
+      "seed": 1,
+      "ticks": 47533,
+      "orders": 34,
+      "served": 27,
+      "dollars": 430,
+      "cancelled": ["order_10", "order_16", "order_17", "order_23", "order_24", "order_25", "order_33"],
+      "postArmInterruptions": 18,
+      "gameSHA256": "70d1630fa061544298989f3c212362e523eaba057c373714d4b79c093c6e80fa",
+      "soundSHA256": "1ea6202052defc3a5b0641f85773393804094cb2091416d934b1a30150473888",
+      "matchedFrozenAndJoined": true,
+      "captureCompared": true,
+      "rows": [
+        ["order_1", "whiskey_bottle", 20, 31, 764, 0, 768, 824, 765, 770, 768, 765, 770, 768],
+        ["order_2", "glass", 10, 1276, 1871, 0, 1876, 1884, 1872, 1876, 1872, 1872, 1876, 1872],
+        ["order_3", "beer", 10, 2244, 2755, 0, 2760, 2904, 2756, 2758, 2768, 2756, 2758, 2768],
+        ["order_4", "dice", 10, 3308, 3611, 0, 3696, 3824, 3612, 3612, 3616, 3696, 3696, 3696],
+        ["order_5", "peanuts", 10, 4305, 4655, 0, 4660, 4764, 4656, 4662, 4656, 4656, 4662, 4656],
+        ["order_6", "darts", 20, 6237, 6595, 0, 6600, 6760, 6596, 6601, 6608, 6596, 6601, 6608],
+        ["order_7", "ball", 10, 8147, 8538, 0, 8540, null, 8539, 8540, 8544, 8539, 8540, 8544],
+        ["order_8", "quarters", 10, 9088, 9391, 0, 9396, null, 9392, 9394, 9392, 9392, 9394, 9392],
+        ["order_9", "camera", 40, 9758, 10461, 0, 10464, null, 10462, 10465, 10464, 10462, 10465, 10464],
+        ["order_11", "beer", 10, 11870, 12171, 0, 12176, null, 12172, 12173, 12176, 12172, 12173, 12176],
+        ["order_12", "hairspray", 20, 14052, 14419, 0, 14424, 14476, 14420, 14420, 14432, 14420, 14420, 14432],
+        ["order_13", "flare", 20, 14762, 15295, 0, 15300, 15308, 15296, 15302, 15296, 15296, 15302, 15296],
+        ["order_14", "firecrackers", 20, 16904, 17264, 0, 17268, 17384, 17265, 17269, 17280, 17265, 17269, 17280],
+        ["order_15", "bottle_rocket", 30, 18204, 18994, 0, 18996, null, 18995, 18998, 19008, 18995, 18998, 19008],
+        ["order_18", "whiskey_bottle", 20, 21788, 22178, 0, 22180, 22236, 22179, 22183, 22192, 22179, 22183, 22192],
+        ["order_19", "glass", 10, 22460, 22995, 0, 23000, 23008, 22996, 23002, 23008, 22996, 23002, 23008],
+        ["order_20", "beer", 10, 23636, 24070, 0, 24072, null, 24071, 24073, 24080, 24071, 24073, 24080],
+        ["order_21", "dice", 10, 25283, 25640, 0, 25644, 25760, 25641, 25641, 25648, 25641, 25641, 25648],
+        ["order_22", "peanuts", 10, 26652, 26977, 0, 26980, null, 26978, 26978, 26992, 26978, 26978, 26992],
+        ["order_26", "dice", 10, 33694, 34227, 0, 34232, 34240, 34228, 34230, 34240, 34228, 34230, 34240],
+        ["order_27", "peanuts", 10, 35102, 35435, 0, 35440, 35472, 35436, 35441, 35440, 35436, 35441, 35440],
+        ["order_28", "darts", 20, 37232, 37540, 0, 37544, null, 37541, 37541, 37552, 37541, 37541, 37552],
+        ["order_29", "ball", 10, 37944, 38322, 0, 38324, 38352, 38323, 38325, 38336, 38323, 38325, 38336],
+        ["order_30", "quarters", 10, 39108, 39572, 0, 39576, null, 39573, 39578, 39584, 39573, 39578, 39584],
+        ["order_31", "camera", 40, 40097, 40811, 0, 40816, 40824, 40812, 40817, 40816, 40812, 40817, 40816],
+        ["order_32", "hairspray", 20, 41248, 41783, 0, 41788, 41796, 41784, 41790, 41792, 41784, 41790, 41792],
+        ["order_34", "lighter", 10, 42931, 43235, 0, 43320, 43368, 43236, 43239, 43248, 43320, 43323, 43328]
+      ]
+    },
+    {
+      "scenario": 2,
+      "seed": 2,
+      "ticks": 24915,
+      "orders": 14,
+      "served": 12,
+      "dollars": 240,
+      "cancelled": ["order_10", "order_11"],
+      "postArmInterruptions": 5,
+      "gameSHA256": "49f65f68e9247db306eae6db3314c027ded19679b06f6a4cb36ff24db79e37c6",
+      "soundSHA256": "693a6f7e523e46ee36159fb770f144428b9897d4e7a66366a856c1c86c5462c4",
+      "matchedFrozenAndJoined": true,
+      "captureCompared": true,
+      "rows": [
+        ["order_1", "glass", 10, 31, 704, 0, 708, 764, 705, 707, 720, 705, 707, 720],
+        ["order_2", "beer", 10, 1884, 2192, 0, 2196, null, 2193, 2198, 2208, 2193, 2198, 2208],
+        ["order_3", "dice", 10, 2696, 2999, 0, 3004, null, 3000, 3003, 3008, 3000, 3003, 3008],
+        ["order_4", "peanuts", 10, 3430, 3731, 0, 3816, null, 3732, 3738, 3744, 3816, 3822, 3824],
+        ["order_5", "darts", 20, 4208, 4642, 0, 4644, null, 4643, 4648, 4656, 4643, 4648, 4656],
+        ["order_6", "ball", 10, 4872, 5175, 0, 5180, null, 5176, 5180, 5184, 5176, 5180, 5184],
+        ["order_7", "quarters", 10, 5533, 5905, 0, 5908, 5960, 5906, 5908, 5920, 5906, 5908, 5920],
+        ["order_8", "camera", 40, 7016, 7431, 0, 7436, 7444, 7432, 7434, 7440, 7432, 7434, 7440],
+        ["order_9", "boombox", 50, 8349, 9735, 0, 9740, null, 9736, 9737, 9744, 9736, 9737, 9744],
+        ["order_12", "flare", 20, 14045, 14403, 0, 14408, 14604, 14404, 14406, 14416, 14404, 14406, 14416],
+        ["order_13", "firecrackers", 20, 16416, 16776, 0, 16780, 16948, 16777, 16779, 16784, 16777, 16779, 16784],
+        ["order_14", "bottle_rocket", 30, 18210, 18587, 0, 18592, null, 18588, 18592, 18592, 18588, 18592, 18592]
+      ]
+    },
+    {
+      "scenario": 3,
+      "seed": 3,
+      "ticks": 17263,
+      "orders": 10,
+      "served": 9,
+      "dollars": 180,
+      "cancelled": ["order_10"],
+      "postArmInterruptions": 7,
+      "gameSHA256": "47760bfd58a18073fa806dc65b6ce59d4fff35580fbb86cc8f37fe73d56514ab",
+      "soundSHA256": "9170bae8bdb981974dfdaa0356dad88a00b6a809685e0d36166e080b7b0ee68e",
+      "matchedFrozenAndJoined": true,
+      "captureCompared": true,
+      "rows": [
+        ["order_1", "beer", 10, 31, 741, 0, 744, 800, 742, 742, 752, 742, 742, 752],
+        ["order_2", "dice", 10, 1252, 1576, 0, 1580, 1696, 1577, 1582, 1584, 1577, 1582, 1584],
+        ["order_3", "peanuts", 10, 2296, 2888, 0, 2892, null, 2889, 2891, 2896, 2889, 2891, 2896],
+        ["order_4", "darts", 20, 3172, 3596, 0, 3600, 3752, 3597, 3598, 3600, 3597, 3598, 3600],
+        ["order_5", "ball", 10, 4056, 4475, 0, 4480, null, 4476, 4480, 4480, 4476, 4480, 4480],
+        ["order_6", "quarters", 10, 4829, 5378, 0, 5380, 5432, 5379, 5383, 5392, 5379, 5383, 5392],
+        ["order_7", "camera", 40, 6941, 7475, 0, 7480, 7488, 7476, 7476, 7488, 7476, 7476, 7488],
+        ["order_8", "boombox", 50, 8349, 9592, 0, 9596, 9740, 9593, 9597, 9600, 9593, 9597, 9600],
+        ["order_9", "hairspray", 20, 10905, 11294, 0, 11296, 11300, 11295, 11298, 11296, 11295, 11298, 11296]
+      ]
+    },
+    {
+      "scenario": "repeat",
+      "seed": 1,
+      "ticks": 9500,
+      "orders": 7,
+      "served": 7,
+      "dollars": 70,
+      "cancelled": [],
+      "postArmInterruptions": 6,
+      "gameSHA256": "d524a7271b264f22a1afa4f3d17b3334787ede8a78729a73aaa5540c06707fa7",
+      "soundSHA256": "a6bcbeef9cc589c002bf0231360dfdf9d7afd9e1bd95c10d305235c425108228",
+      "matchedFrozenAndJoined": true,
+      "captureCompared": false,
+      "rows": [
+        ["order_1", "beer", 10, 31, 764, 0, 768, 824, 765, 770, 768, 765, 770, 768],
+        ["order_2", "beer", 10, 1668, 1976, 0, 1980, null, 1977, 1981, 1984, 1977, 1981, 1984],
+        ["order_3", "beer", 10, 2264, 2751, 0, 2756, 2900, 2752, 2758, 2752, 2752, 2758, 2752],
+        ["order_4", "beer", 10, 3140, 3443, 0, 3528, 3644, 3444, 3444, 3456, 3528, 3528, 3536],
+        ["order_5", "beer", 10, 4125, 4483, 0, 4488, 4520, 4484, 4487, 4496, 4484, 4487, 4496],
+        ["order_6", "beer", 10, 5520, 5935, 0, 5940, 5948, 5936, 5936, 5936, 5936, 5936, 5936],
+        ["order_7", "beer", 10, 6192, 6551, 0, 6556, 6716, 6552, 6552, 6560, 6552, 6552, 6560]
+      ]
+    }
+  ]
+}
