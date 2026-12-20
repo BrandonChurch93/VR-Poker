@@ -1081,6 +1081,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       }
     }
     const opening = liveGlass && letGo && was.holds !== null && port.shape(world, was.holds)?.kind === "glass";
+    const cutBack = recovering && toward !== m.real.p && dist(kept.p, curWristP) > most - CATCH_UP_ROOM_M;
     kept = shorten(kept, offsets, (liveGlass && glass) || opening || following);
     st.wrist = { p: tidy3(kept.p), q: tidyQ(m.real.q) };
     m.lag = tidy(dist(kept.p, m.real.p));
@@ -1088,7 +1089,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     else if (m.glassLag) delete m.glassLag;
     if (recovering) {
       // Once within one step, any remaining obstruction is ordinary collision lag.
-      if (len(gap) > most && m.lag > CATCH_UP_ROOM_M) m.recovering = true;
+      if ((len(gap) > most || cutBack) && m.lag > CATCH_UP_ROOM_M) m.recovering = true;
       else delete m.recovering;
     }
     // THE LAMP'S CHAIN IN THE HAND (config hands.coreGrips, "lamp chain"; the lead's B8045 and his mail of Dec 15,
