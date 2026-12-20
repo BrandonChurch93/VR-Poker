@@ -1,0 +1,670 @@
+{
+  "seed": 1987,
+  "mode": "Loopback play package, click Sit down, real mouse and keyboard, vrPoker.step ticks, state read only.",
+  "errors": [],
+  "steps": [
+    {
+      "name": "ante",
+      "tick": 3694,
+      "hand": 1,
+      "stage": "ante",
+      "actor": "You",
+      "what": "ante",
+      "pot": 30,
+      "seats": {
+        "Donnie": 190,
+        "You": 200,
+        "Vince": 190,
+        "Sal": 190
+      },
+      "holds": [
+        null,
+        null
+      ],
+      "cards": [],
+      "sal": [
+        0.043734739973531556,
+        1.2238832876855215,
+        -0.7181529822836752
+      ],
+      "help": false
+    },
+    {
+      "name": "cash",
+      "tick": 3830,
+      "hand": 1,
+      "stage": "ante",
+      "actor": "You",
+      "what": "ante",
+      "pot": 30,
+      "seats": {
+        "Donnie": 190,
+        "You": 200,
+        "Vince": 190,
+        "Sal": 190
+      },
+      "holds": [
+        "stack.You.14",
+        null
+      ],
+      "cards": [],
+      "sal": [
+        -0.042296473471092735,
+        1.2154249525791627,
+        -0.7211337729492209
+      ],
+      "help": false
+    },
+    {
+      "name": "dealt",
+      "tick": 5085,
+      "hand": 1,
+      "stage": "before_draw",
+      "actor": "You",
+      "what": "turn",
+      "pot": 40,
+      "seats": {
+        "Donnie": 190,
+        "You": 190,
+        "Vince": 190,
+        "Sal": 190
+      },
+      "holds": [
+        null,
+        null
+      ],
+      "cards": [
+        {
+          "id": "card.22",
+          "spot": "row",
+          "where": "table",
+          "p": [
+            -0.148,
+            0.74015,
+            0.418
+          ],
+          "slot": 0,
+          "held": null,
+          "asleep": true
+        },
+        {
+          "id": "card.10",
+          "spot": "row",
+          "where": "table",
+          "p": [
+            -0.074,
+            0.74015,
+            0.418
+          ],
+          "slot": 1,
+          "held": null,
+          "asleep": true
+        },
+        {
+          "id": "card.3",
+          "spot": "row",
+          "where": "table",
+          "p": [
+            0,
+            0.74015,
+            0.418
+          ],
+          "slot": 2,
+          "held": null,
+          "asleep": true
+        },
+        {
+          "id": "card.6",
+          "spot": "row",
+          "where": "table",
+          "p": [
+            0.074,
+            0.74015,
+            0.418
+          ],
+          "slot": 3,
+          "held": null,
+          "asleep": true
+        },
+        {
+          "id": "card.14",
+          "spot": "row",
+          "where": "table",
+          "p": [
+            0.148,
+            0.74015,
+            0.418
+          ],
+          "slot": 4,
+          "held": null,
+          "asleep": true
+        }
+      ],
+      "sal": [
+        -0.003531232470219518,
+        1.217677460360759,
+        -0.7082115662466617
+      ],
+      "help": false
+    },
+    {
+      "name": "fan",
+      "tick": 5221,
+      "hand": 1,
+      "stage": "before_draw",
+      "actor": "You",
+      "what": "turn",
+      "pot": 40,
+      "seats": {
+        "Donnie": 190,
+        "You": 190,
+        "Vince": 190,
+        "Sal": 190
+      },
+      "holds": [
+        null,
+        "fan.You"
+      ],
+      "cards": [
+        {
+          "id": "card.22",
+          "spot": "fan",
+          "where": "hand",
+          "p": [
+            0.029499461554054737,
+            0.7771177414198778,
+            0.3689444053319472
+          ],
+          "slot": 0,
+          "held": "right",
+          "asleep": false
+        },
+        {
+          "id": "card.10",
+          "spot": "fan",
+          "where": "hand",
+          "p": [
+            0.005005160366785747,
+            0.7782734715760281,
+            0.3664792212700234
+          ],
+          "slot": 1,
+          "held": "right",
+          "asleep": false
+        },
+        {
+          "id": "card.3",
+          "spot": "fan",
+          "where": "hand",
+          "p": [
+            -0.019010889671089066,
+            0.7782849669664779,
+            0.3720121087386004
+          ],
+          "slot": 2,
+          "held": "right",
+          "asleep": false
+        },
+        {
+          "id": "card.6",
+          "spot": "fan",
+          "where": "hand",
+          "p": [
+            -0.0399606963590242,
+            0.7770869649356162,
+            0.3849370468884658
+          ],
+          "slot": 3,
+          "held": "right",
+          "asleep": false
+        },
+        {
+          "id": "card.14",
+          "spot": "fan",
+          "where": "hand",
+          "p": [
+            -0.05558716210714294,
+            0.7747447261205576,
+            0.4038502994078436
+          ],
+          "slot": 4,
+          "held": "right",
+          "asleep": false
+        }
+      ],
+      "sal": [
+        -0.003531232470219518,
+        1.2216315822241193,
+        -0.7082115662466617
+      ],
+      "help": false
+    },
+    {
+      "name": "aim",
+      "tick": 5267,
+      "hand": 1,
+      "stage": "before_draw",
+      "actor": "You",
+      "what": "turn",
+      "pot": 40,
+      "seats": {
+        "Donnie": 190,
+        "You": 190,
+        "Vince": 190,
+        "Sal": 190
+      },
+      "holds": [
+        null,
+        "fan.You"
+      ],
+      "cards": [
+        {
+          "id": "card.22",
+          "spot": "fan",
+          "where": "hand",
+          "p": [
+            0.1369815679511972,
+            0.7771178737024507,
+            0.26584988497694284
+          ],
+          "slot": 0,
+          "held": "right",
+          "asleep": false
+        },
+        {
+          "id": "card.10",
+          "spot": "fan",
+          "where": "hand",
+          "p": [
+            0.11391645034170433,
+            0.7782736044853832,
+            0.2572447544536277
+          ],
+          "slot": 1,
+          "held": "right",
+          "asleep": false
+        },
+        {
+          "id": "card.3",
+          "spot": "fan",
+          "where": "hand",
+          "p": [
+            0.0892826474372423,
+            0.7782850954562318,
+            0.25649691909249994
+          ],
+          "slot": 2,
+          "held": "right",
+          "asleep": false
+        },
+        {
+          "id": "card.6",
+          "spot": "fan",
+          "where": "hand",
+          "p": [
+            0.06573720785753193,
+            0.7770870844418466,
+            0.2636774956649812
+          ],
+          "slot": 3,
+          "held": "right",
+          "asleep": false
+        },
+        {
+          "id": "card.14",
+          "spot": "fan",
+          "where": "hand",
+          "p": [
+            0.0458197291535076,
+            0.7747448330543197,
+            0.27800200388753504
+          ],
+          "slot": 4,
+          "held": "right",
+          "asleep": false
+        }
+      ],
+      "sal": [
+        -0.0034361645450274375,
+        1.2242159313503997,
+        -0.7082207373853571
+      ],
+      "help": false
+    },
+    {
+      "name": "flight",
+      "tick": 5301,
+      "hand": 1,
+      "stage": "before_draw",
+      "actor": "You",
+      "what": "turn",
+      "pot": 40,
+      "seats": {
+        "Donnie": 190,
+        "You": 190,
+        "Vince": 190,
+        "Sal": 190
+      },
+      "holds": [
+        null,
+        null
+      ],
+      "cards": [
+        {
+          "id": "card.22",
+          "spot": "loose",
+          "where": "air",
+          "p": [
+            0.11052208671040564,
+            1.2157998242767427,
+            -0.023085732992672244
+          ],
+          "slot": 0,
+          "held": null,
+          "asleep": false
+        },
+        {
+          "id": "card.10",
+          "spot": "loose",
+          "where": "air",
+          "p": [
+            0.1330208152492952,
+            1.1969571427271781,
+            -0.06609941775390676
+          ],
+          "slot": 1,
+          "held": null,
+          "asleep": false
+        },
+        {
+          "id": "card.3",
+          "spot": "loose",
+          "where": "air",
+          "p": [
+            0.04931253382301705,
+            1.2102185535758796,
+            -0.06270905366846531
+          ],
+          "slot": 2,
+          "held": null,
+          "asleep": false
+        },
+        {
+          "id": "card.6",
+          "spot": "loose",
+          "where": "air",
+          "p": [
+            0.08540285672121754,
+            1.2112083269385139,
+            -0.05690738301710245
+          ],
+          "slot": 3,
+          "held": null,
+          "asleep": false
+        },
+        {
+          "id": "card.14",
+          "spot": "loose",
+          "where": "air",
+          "p": [
+            -0.02338776803268046,
+            1.1961953998253114,
+            -0.04278147029931763
+          ],
+          "slot": 4,
+          "held": null,
+          "asleep": false
+        }
+      ],
+      "sal": [
+        0.025684576931407438,
+        1.2179851214724464,
+        -0.7087275215820462
+      ],
+      "help": false
+    },
+    {
+      "name": "strike",
+      "tick": 5321,
+      "hand": 1,
+      "stage": "before_draw",
+      "actor": "You",
+      "what": "turn",
+      "pot": 40,
+      "seats": {
+        "Donnie": 190,
+        "You": 190,
+        "Vince": 190,
+        "Sal": 190
+      },
+      "holds": [
+        null,
+        null
+      ],
+      "cards": [
+        {
+          "id": "card.22",
+          "spot": "loose",
+          "where": "air",
+          "p": [
+            0.05769080556864041,
+            0.8410652131242882,
+            -0.5429821642250667
+          ],
+          "slot": 0,
+          "held": null,
+          "asleep": false
+        },
+        {
+          "id": "card.10",
+          "spot": "loose",
+          "where": "air",
+          "p": [
+            0.14114111890022576,
+            0.7967112764307027,
+            -0.6320247971219953
+          ],
+          "slot": 1,
+          "held": null,
+          "asleep": false
+        },
+        {
+          "id": "card.3",
+          "spot": "row",
+          "where": "air",
+          "p": [
+            -0.02302862461346352,
+            0.8268151408358386,
+            -0.6054616402710565
+          ],
+          "slot": 2,
+          "held": null,
+          "asleep": false
+        },
+        {
+          "id": "card.6",
+          "spot": "loose",
+          "where": "air",
+          "p": [
+            0.09427400011757427,
+            0.830615240920815,
+            -0.6191416053055897
+          ],
+          "slot": 3,
+          "held": null,
+          "asleep": false
+        },
+        {
+          "id": "card.14",
+          "spot": "loose",
+          "where": "air",
+          "p": [
+            -0.13340384674684821,
+            0.7994353580651771,
+            -0.6052813574026003
+          ],
+          "slot": 4,
+          "held": null,
+          "asleep": false
+        }
+      ],
+      "sal": [
+        0.028919680459164557,
+        1.2080628788179177,
+        -0.6931855756525295
+      ],
+      "help": false
+    },
+    {
+      "name": "return",
+      "tick": 5357,
+      "hand": 1,
+      "stage": "before_draw",
+      "actor": "You",
+      "what": "turn",
+      "pot": 40,
+      "seats": {
+        "Donnie": 190,
+        "You": 190,
+        "Vince": 190,
+        "Sal": 190
+      },
+      "holds": [
+        null,
+        null
+      ],
+      "cards": [
+        {
+          "id": "card.22",
+          "spot": "row",
+          "where": "table",
+          "p": [
+            -0.148,
+            0.74015,
+            0.418
+          ],
+          "slot": 0,
+          "held": null,
+          "asleep": true
+        },
+        {
+          "id": "card.10",
+          "spot": "row",
+          "where": "table",
+          "p": [
+            -0.074,
+            0.74015,
+            0.418
+          ],
+          "slot": 1,
+          "held": null,
+          "asleep": true
+        },
+        {
+          "id": "card.3",
+          "spot": "row",
+          "where": "table",
+          "p": [
+            0,
+            0.74015,
+            0.418
+          ],
+          "slot": 2,
+          "held": null,
+          "asleep": true
+        },
+        {
+          "id": "card.6",
+          "spot": "row",
+          "where": "table",
+          "p": [
+            0.074,
+            0.74015,
+            0.418
+          ],
+          "slot": 3,
+          "held": null,
+          "asleep": true
+        },
+        {
+          "id": "card.14",
+          "spot": "row",
+          "where": "table",
+          "p": [
+            0.148,
+            0.74015,
+            0.418
+          ],
+          "slot": 4,
+          "held": null,
+          "asleep": true
+        }
+      ],
+      "sal": [
+        -0.003628968229404979,
+        1.2223346892176885,
+        -0.7621115455598518
+      ],
+      "help": false
+    }
+  ],
+  "events": [
+    {
+      "tick": 5321,
+      "hit": {
+        "what": "hit",
+        "id": "card.3",
+        "at": [
+          -0.02043624601144171,
+          0.8445767186703628,
+          -0.6080808449939307
+        ],
+        "speed": 1.3976309510599505,
+        "on": "Sal",
+        "cardThrow": {
+          "held": "fan.You",
+          "tick": 5290
+        }
+      }
+    },
+    {
+      "tick": 5322,
+      "hit": {
+        "what": "hit",
+        "id": "card.6",
+        "at": [
+          0.09617281785648889,
+          0.8125864967478327,
+          -0.6263439199042015
+        ],
+        "speed": 1.3636261266852354,
+        "on": "Sal",
+        "cardThrow": {
+          "held": "fan.You",
+          "tick": 5290
+        }
+      }
+    },
+    {
+      "tick": 5322,
+      "hit": {
+        "what": "hit",
+        "id": "card.10",
+        "at": [
+          0.14335840985698117,
+          0.7597207196778049,
+          -0.6520545269321462
+        ],
+        "speed": 1.358823506647159,
+        "on": "Sal",
+        "cardThrow": {
+          "held": "fan.You",
+          "tick": 5290
+        }
+      }
+    }
+  ],
+  "pass": true,
+  "missing": [],
+  "console": []
+}

@@ -1,0 +1,90 @@
+{
+  "commit": "89fd02bb8188027a36b78f6c3de1671979faebee",
+  "tree": "66f538769584bf6612109c292039eac122cff837",
+  "bundleSha256": "fdf67201388766b5bcdb219a5df29d5a8a0add6e562c4d303bd8989506898ea5",
+  "manifestSha256": "7b58acc0982e20e8d483a158d5cda6f8b8c435834d0876aa9b7779a940241031",
+  "lengthsSha256": "036ee015e7e4ed1d07e38237c4cad1f266c906ddb3bebfaad0b38a88d11d31ba",
+  "scope": "B14759, clean B14757 npm run build:play. Local packaged guest, no deployment or headset. hostcheck --strict --skip-build used this exact package instead of rebuilding the non-player site.",
+  "references": {
+    "tree": "4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798",
+    "approvedCopyVerified": 15,
+    "configured": 14
+  },
+  "states": [
+    {
+      "file": "guest/state.before.json",
+      "sha256": "afb9470c78a2f8bb5bdf997a9227c8a68971c7091ac2ba844f4243f04f7f3679",
+      "tick": 8,
+      "stage": "none",
+      "hand": 0,
+      "seats": {
+        "Donnie": 200,
+        "You": 200,
+        "Vince": 200,
+        "Sal": 200
+      },
+      "pot": 0
+    },
+    {
+      "file": "guest/state.after.json",
+      "sha256": "4783d21b577adeef3f1374997f4bb0a79a9aa3f32348ad7e8bac8df5046b1c0e",
+      "tick": 9577,
+      "stage": "ante",
+      "hand": 2,
+      "seats": {
+        "Donnie": 170,
+        "You": 170,
+        "Vince": 290,
+        "Sal": 170
+      },
+      "pot": 0
+    }
+  ],
+  "images": [
+    {
+      "file": "VR Poker - B14759 01 - Five cards in flight - 800x450.jpg",
+      "tick": 5301,
+      "input": "throw2/flight.png",
+      "original": "1280x720",
+      "originalSha256": "1557932da2444fd6c0feb4f34c1df92d5b0dd921696dcc59546995a5f62fb9da",
+      "sha256": "f7a31ae7f0e0795d7528791a7ef73dc2f8d14e1d0679ef5f6a155e9d3502e586"
+    },
+    {
+      "file": "VR Poker - B14759 02 - All five back on the felt - 800x450.jpg",
+      "tick": 5357,
+      "input": "throw2/return.png",
+      "original": "1280x720",
+      "originalSha256": "dfe5d51765789eb2e1e9227c89206bcac4df8a78283c4a8f63e22c300bd8bab9",
+      "sha256": "f4e7e4492042f0e3eb947f0e75d4bcb247d4cffcfed7668dbf4bd65faf4ad504"
+    },
+    {
+      "file": "VR Poker - B14759 03 - Hand two at the ante - 800x450.jpg",
+      "tick": 9577,
+      "input": "guest/end.png",
+      "original": "1280x720",
+      "originalSha256": "4ab391d6c3ca210aa6444981aabb6039979b73764f2171af510dee7d4f4c5f56",
+      "sha256": "eb4697dc50802f688e320654fcb34bf615fb22783d962eb0fe89ba615b5d42e1"
+    },
+    {
+      "file": "VR Poker - B14759 04 - Watch after the showdown - 800x450.jpg",
+      "tick": 9759,
+      "input": "guest/help.png",
+      "original": "1280x720",
+      "originalSha256": "33fd90fc063c15b5b5391a7c64ad3e59d22b7f475eaaba7bb664275427a0e2d4",
+      "sha256": "5b3ce5d3afdda310cc1441058c517254e6ea501d8832cad4397032dcfe94dd6e"
+    }
+  ],
+  "ticks": "Visitor ticks are nearest state samples. Separate fan visit verifies equal ticks before and after each screenshot, with no image edits except resizing and encoding.",
+  "visitor": {
+    "command": "node tools/visitor.mjs --address <local-play>/?w=800&h=450 --seed 1987 --again --storage-refused --every 0 --out out/work/B14759/guest",
+    "sha256": "9b43f028bb61b73b007b2c2b0748ba16546a5079e7d79fc042039beffc1a1f82",
+    "missing": []
+  },
+  "throw": {
+    "command": "Copy fan.mjs to out/work/B14759/ then run node out/work/B14759/fan.mjs throw2 from the clean game root.",
+    "sha256": "f72ad19425a0c2ad52c472e5a6c89bc24c4ce9c65af5a98ab3500a5f46148e74",
+    "firstAttempt": "800px viewport activated the phone layout (threshold 820); Sit down was hidden, timeout. Retried with 1280x720 desktop viewport, same game canvas 800x450.",
+    "firstAttemptLogSha256": "8a1c8e51e5750b391c7168d9d7fa95d22feaa33e314c0a8e02b36ff23b4ae58f"
+  },
+  "hostcheckSha256": "0610ce64f5bd981bd2791d370cff89317f81c86728f799f0bd2dcdb0288b4def"
+}
