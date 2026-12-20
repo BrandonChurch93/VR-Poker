@@ -1,0 +1,122 @@
+2026-12-20T16:45:22-07:00
+4814e0dad006e4983e8726fdf13fe219ed9f58e9
+2b515451e3ffb35279490a4ef19f1061e34b3614
+CLEAN
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20376846336 5750956032  78% /
+40s estimate 80s cap node_modules/.bin/vitest run --maxWorkers=1 --reporter=verbose tests/dice-stamp-b14959
+
+ RUN  v4.1.12 /home/user/workspace/h96
+
+stdout | tests/dice-stamp-b14959/launch.test.ts > after a real pair launch led by primary the primary may be put back alone
+gap {"route":"primary","tick":39,"dice":[["bought.1","hand","right",{"rest":0,"on":"felt","bought":"bought.1","item":"dice","pair":"bought.1","orderOf":2,"orderN":0,"path":false,"tip":false,"lastLandTick":30,"lastLandOn":"felt"}],["bought.1.2","floor",null,{"rest":6,"on":"floor","bought":"bought.1","item":"dice","pair":"bought.1","orderOf":2,"orderN":1,"path":false,"throwTick":20,"lastLandTick":30,"lastLandOn":"floor","leftTable":true,"face":5,"restTick":38}]]}
+gap {"route":"primary","tick":40,"dice":[["bought.1","table",null,{"rest":0,"on":"felt","bought":"bought.1","item":"dice","pair":"bought.1","orderOf":2,"orderN":0,"path":false,"tip":false,"lastLandTick":30,"lastLandOn":"felt"}],["bought.1.2","floor",null,{"rest":6,"on":"floor","bought":"bought.1","item":"dice","pair":"bought.1","orderOf":2,"orderN":1,"path":false,"throwTick":20,"lastLandTick":30,"lastLandOn":"floor","leftTable":true,"face":5,"restTick":38}]]}
+gap {"route":"primary","tick":41,"dice":[["bought.1","table",null,{"rest":0,"on":"felt","bought":"bought.1","item":"dice","pair":"bought.1","orderOf":2,"orderN":0,"path":false,"tip":false,"lastLandTick":30,"lastLandOn":"felt"}],["bought.1.2","floor",null,{"rest":6,"on":"floor","bought":"bought.1","item":"dice","pair":"bought.1","orderOf":2,"orderN":1,"path":false,"throwTick":20,"lastLandTick":30,"lastLandOn":"floor","leftTable":true,"face":5,"restTick":38}]]}
+
+stdout | tests/dice-stamp-b14959/launch.test.ts > after a real pair launch led by companion the primary may be put back alone
+gap {"route":"companion","tick":39,"dice":[["bought.1","hand","right",{"rest":0,"on":"felt","bought":"bought.1","item":"dice","pair":"bought.1","orderOf":2,"orderN":0,"path":false,"lastLandTick":30,"lastLandOn":"felt","tip":false}],["bought.1.2","floor",null,{"rest":6,"on":"floor","bought":"bought.1","item":"dice","pair":"bought.1","orderOf":2,"orderN":1,"path":false,"tip":false,"throwTick":20,"lastLandTick":30,"lastLandOn":"floor","leftTable":true,"face":6,"restTick":38}]]}
+gap {"route":"companion","tick":40,"dice":[["bought.1","table",null,{"rest":0,"on":"felt","bought":"bought.1","item":"dice","pair":"bought.1","orderOf":2,"orderN":0,"path":false,"lastLandTick":30,"lastLandOn":"felt","tip":false}],["bought.1.2","floor",null,{"rest":6,"on":"floor","bought":"bought.1","item":"dice","pair":"bought.1","orderOf":2,"orderN":1,"path":false,"tip":false,"throwTick":20,"lastLandTick":30,"lastLandOn":"floor","leftTable":true,"face":6,"restTick":38}]]}
+gap {"route":"companion","tick":41,"dice":[["bought.1","table",null,{"rest":0,"on":"felt","bought":"bought.1","item":"dice","pair":"bought.1","orderOf":2,"orderN":0,"path":false,"lastLandTick":30,"lastLandOn":"felt","tip":false}],["bought.1.2","floor",null,{"rest":6,"on":"floor","bought":"bought.1","item":"dice","pair":"bought.1","orderOf":2,"orderN":1,"path":false,"tip":false,"throwTick":20,"lastLandTick":30,"lastLandOn":"floor","leftTable":true,"face":6,"restTick":38}]]}
+
+stdout | tests/dice-stamp-b14959/launch.test.ts > does not mistake two simultaneous individual releases for one paired launch
+gap {"route":"split","tick":39,"dice":[["bought.1","table",null,{"rest":6,"on":"felt","bought":"bought.1","item":"dice","pair":"bought.1","orderOf":2,"orderN":0,"path":false,"tip":false,"throwTick":20,"lastLandTick":30,"lastLandOn":"felt","face":6,"restTick":38}],["bought.1.2","away",null,{"rest":0,"on":"floor","bought":"bought.1","item":"dice","pair":"bought.1","orderOf":2,"orderN":1,"path":false,"tip":false,"throwTick":20,"lastLandTick":30,"lastLandOn":"floor","leftTable":true,"face":6,"restTick":38}]]}
+
+stdout | tests/dice-stamp-b14959/launch.test.ts > a separate new throw of the primary must finish before the companion can go
+gap {"route":"primary","tick":39,"dice":[["bought.1","air",null,{"rest":0,"on":"felt","bought":"bought.1","item":"dice","pair":"bought.1","orderOf":2,"orderN":0,"path":false,"tip":false,"lastLandTick":30,"lastLandOn":"felt","thrown":true,"throwTick":38}],["bought.1.2","floor",null,{"rest":6,"on":"floor","bought":"bought.1","item":"dice","pair":"bought.1","orderOf":2,"orderN":1,"path":false,"throwTick":20,"lastLandTick":30,"lastLandOn":"floor","leftTable":true,"face":5,"restTick":38}]]}
+gap {"route":"primary","tick":51,"dice":[["bought.1","table",null,{"rest":6,"on":"felt","bought":"bought.1","item":"dice","pair":"bought.1","orderOf":2,"orderN":0,"path":false,"tip":false,"lastLandTick":30,"lastLandOn":"felt","throwTick":38,"face":2,"restTick":50}],["bought.1.2","floor",null,{"rest":6,"on":"floor","bought":"bought.1","item":"dice","pair":"bought.1","orderOf":2,"orderN":1,"path":false,"throwTick":20,"lastLandTick":30,"lastLandOn":"floor","leftTable":true,"face":5,"restTick":38}]]}
+
+stdout | tests/dice-stamp-b14959/launch.test.ts > the fallen piece's own direct regrip cancels the witness
+gap {"route":"primary","tick":39,"dice":[["bought.1","table",null,{"rest":0,"on":"felt","bought":"bought.1","item":"dice","pair":"bought.1","orderOf":2,"orderN":0,"path":false,"tip":false,"throwTick":20,"lastLandTick":30,"lastLandOn":"felt","face":6,"restTick":38}],["bought.1.2","floor",null,{"rest":0,"on":"floor","bought":"bought.1","item":"dice","pair":"bought.1","orderOf":2,"orderN":1,"path":false,"lastLandTick":30,"lastLandOn":"floor","tip":false}]]}
+
+stdout | tests/dice-stamp-b14959/launch.test.ts > the fallen piece's own beside regrip cancels the witness
+gap {"route":"primary","tick":39,"dice":[["bought.1","table",null,{"rest":0,"on":"felt","bought":"bought.1","item":"dice","pair":"bought.1","orderOf":2,"orderN":0,"path":false,"tip":false,"lastLandTick":30,"lastLandOn":"felt"}],["bought.1.2","floor",null,{"rest":0,"on":"floor","bought":"bought.1","item":"dice","pair":"bought.1","orderOf":2,"orderN":1,"path":false,"lastLandTick":30,"lastLandOn":"floor"}]]}
+
+ × |unit| tests/dice-stamp-b14959/launch.test.ts > after a real pair launch led by primary the primary may be put back alone 27ms
+   → expected [ 'table', 'floor' ] to deeply equal [ 'table', 'away' ]
+ × |unit| tests/dice-stamp-b14959/launch.test.ts > after a real pair launch led by companion the primary may be put back alone 4ms
+   → expected [ 'table', 'floor' ] to deeply equal [ 'table', 'away' ]
+ × |unit| tests/dice-stamp-b14959/launch.test.ts > does not mistake two simultaneous individual releases for one paired launch 3ms
+   → expected [ 'table', 'away' ] to deeply equal [ 'table', 'floor' ]
+ × |unit| tests/dice-stamp-b14959/launch.test.ts > a separate new throw of the primary must finish before the companion can go 5ms
+   → expected [ 'table', 'floor' ] to deeply equal [ 'table', 'away' ]
+ ✓ |unit| tests/dice-stamp-b14959/launch.test.ts > the fallen piece's own direct regrip cancels the witness 10ms
+ ✓ |unit| tests/dice-stamp-b14959/launch.test.ts > the fallen piece's own beside regrip cancels the witness 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/dice-stamp-b14959/launch.test.ts > after a real pair launch led by primary the primary may be put back alone
+ FAIL  |unit| tests/dice-stamp-b14959/launch.test.ts > after a real pair launch led by companion the primary may be put back alone
+AssertionError: expected [ 'table', 'floor' ] to deeply equal [ 'table', 'away' ]
+
+- Expected
++ Received
+
+  [
+    "table",
+-   "away",
++   "floor",
+  ]
+
+ ❯ tests/dice-stamp-b14959/launch.test.ts:76:29
+     74|   delete i.hands.left.pendingPickup;
+     75|   gap();
+     76|   expect([a.where,b.where]).toEqual(["table","away"]);
+       |                             ^
+     77| });
+     78|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |unit| tests/dice-stamp-b14959/launch.test.ts > does not mistake two simultaneous individual releases for one paired launch
+AssertionError: expected [ 'table', 'away' ] to deeply equal [ 'table', 'floor' ]
+
+- Expected
++ Received
+
+  [
+    "table",
+-   "floor",
++   "away",
+  ]
+
+ ❯ tests/dice-stamp-b14959/launch.test.ts:82:29
+     80|   const {a,b,gap}=journey("split");
+     81|   gap();
+     82|   expect([a.where,b.where]).toEqual(["table","floor"]);
+       |                             ^
+     83| });
+     84|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |unit| tests/dice-stamp-b14959/launch.test.ts > a separate new throw of the primary must finish before the companion can go
+AssertionError: expected [ 'table', 'floor' ] to deeply equal [ 'table', 'away' ]
+
+- Expected
++ Received
+
+  [
+    "table",
+-   "away",
++   "floor",
+  ]
+
+ ❯ tests/dice-stamp-b14959/launch.test.ts:92:29
+     90|   run(); expect(a.data.restTick).toBeGreaterThan(20);
+     91|   gap();
+     92|   expect([a.where,b.where]).toEqual(["table","away"]);
+       |                             ^
+     93| });
+     94|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+   Start at  16:45:25
+   Duration  3.30s (transform 2.37s, setup 0ms, import 2.93s, tests 58ms, environment 0ms)
+
+EXIT:1
+2026-12-20T16:45:28-07:00
+CLEAN

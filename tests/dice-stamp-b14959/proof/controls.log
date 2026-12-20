@@ -1,0 +1,113 @@
+2026-12-20T16:46:05-07:00
+1204d8773acaaebd5cbe4dba4b9580a2e1a6c776
+f76ce5cf394d9cee6308875437d6b634f7b28af4
+CLEAN
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20400189440 5727612928  79% /
+120s estimate 240s cap node_modules/.bin/vitest run --maxWorkers=1 --reporter=verbose tests/table.dice.test.ts tests/dice-hearing/provenance.test.ts tests/dice-twin/throw.test.ts tests/ball-tidy-b14935/guards.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/h96
+
+stdout | tests/dice-twin/throw.test.ts > control: the primary hits Donnie and the shop answers once
+Donnie 1080 bought.1.2 [ 0.6541421799058973, 0.8807758513011421, 0.10408028068115806 ] 1.135616047750334 lastHeld bought.1 1080
+Donnie 1081 bought.1 [ 0.6621849972456376, 0.8767776500000001, 0.11845300630130834 ] 1.0891810965227255 lastHeld bought.1 1080
+result {
+  target: [ 0.857, 0 ],
+  release: 1080,
+  hits: [ 'bought.1.2', 'bought.1' ],
+  read: [ 'bought.1.2' ],
+  throws: [ { tick: 1080, by: 'throw', what: 'dice.throw_at_man' } ],
+  events: [ 'hands.throw.donnie' ],
+  rests: [ 1146, 1145 ]
+}
+
+ ✓ |unit| tests/dice-twin/throw.test.ts > control: the primary hits Donnie and the shop answers once 3573ms
+stdout | tests/dice-twin/throw.test.ts > the bought companion alone hits Donnie: the same throw is heard once
+Donnie 1092 bought.1.2 [ 0.8605133065229523, 0.6715877998302779, 0.22797292970279562 ] 1.1235012491178287 lastHeld bought.1 1082
+result {
+  target: [ 0.857, 0.26 ],
+  release: 1082,
+  hits: [ 'bought.1.2' ],
+  read: [ 'bought.1.2' ],
+  throws: [ { tick: 1092, by: 'throw', what: 'dice.throw_at_man' } ],
+  events: [ 'hands.throw.donnie' ],
+  rests: [ 1156, 1157 ]
+}
+
+ ✓ |unit| tests/dice-twin/throw.test.ts > the bought companion alone hits Donnie: the same throw is heard once 2176ms
+stdout | tests/table.dice.test.ts > which face of a die looks up (dieface.ts) > a tumbled die is laid on the face nearest down: of 2000 even turns, each laid one shows the same face it showed, with that face's normal straight up to 1e-9; no face's normal was tilted further than 54.74 degrees (a cube's corner) before it was laid
+[dice] 2000 even turns laid flat: the most any up face was tilted 54.49 deg; the most any die turned in being laid 56.3 deg (a measure); faces 1..6 seen 332, 321, 343, 329, 338, 337
+
+stdout | tests/table.dice.test.ts > the house's pair taken up and thrown by one hand (dice.ts) > the hand that takes dice.0 takes dice.1 with it (it lies 45 mm off); thrown at 1.2 m/s both leave on one tick with one throwTick and pair "dice", tumble, and each says one die.rest with its face on the tick it lies
+[dice] taken 45 mm apart, held 17.0 mm apart; thrown at tick 128: dice.0 face 1 at rest tick 167 on felt at (0.100, -0.224); dice.1 face 2 at rest tick 167 on felt at (0.154, -0.224)
+
+ ✓ |unit| tests/table.dice.test.ts > which face of a die looks up (dieface.ts) > each of the die's six sides turned up reads the face of the mesh's maker: +y 6, -y 1, +x 5, -x 2, +z 3, -z 4; opposite faces add to 7 3ms
+ ✓ |unit| tests/table.dice.test.ts > which face of a die looks up (dieface.ts) > a tumbled die is laid on the face nearest down: of 2000 even turns, each laid one shows the same face it showed, with that face's normal straight up to 1e-9; no face's normal was tilted further than 54.74 degrees (a cube's corner) before it was laid 68ms
+ ✓ |unit| tests/table.dice.test.ts > the house's pair taken up and thrown by one hand (dice.ts) > the hand that takes dice.0 takes dice.1 with it (it lies 45 mm off); thrown at 1.2 m/s both leave on one tick with one throwTick and pair "dice", tumble, and each says one die.rest with its face on the tick it lies 532ms
+stdout | tests/table.dice.test.ts > the house's pair taken up and thrown by one hand (dice.ts) > 24 throws of the pair at 0.6 to 1.75 m/s: every face is one of 1..6 read from the die as it lies; the two dice show different faces in some throws and at least four different faces come up
+[dice] 24 throws, 0.6 to 1.75 m/s: 3+4 4+4 6+6 2+3 2+3 4+5 6+5 3+6 2+2 6+1 6+3 3+3 1+2 4+4 6+6 2+3 4+1 4+5 3+3 6+1 5+1 4+4 3+1 1+6; the two differ in 16; faces seen 1,2,3,4,5,6; dice not on the table at rest 0
+
+ ✓ |unit| tests/table.dice.test.ts > the house's pair taken up and thrown by one hand (dice.ts) > 24 throws of the pair at 0.6 to 1.75 m/s: every face is one of 1..6 read from the die as it lies; the two dice show different faces in some throws and at least four different faces come up 577ms
+stdout | tests/table.dice.test.ts > the house's pair taken up and thrown by one hand (dice.ts) > a bought pair beside the house's: the hand that takes a bought die takes the bought pair's other die and not a house die that lies nearer; the bought dice carry the buy's id as their pair
+[dice] bought.7 taken: the house die 42 mm off stays, its own second die 45 mm off comes along
+
+ ✓ |unit| tests/table.dice.test.ts > the house's pair taken up and thrown by one hand (dice.ts) > a bought pair beside the house's: the hand that takes a bought die takes the bought pair's other die and not a house die that lies nearer; the bought dice carry the buy's id as their pair 29ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > records the striker, once per man per grip, in either order 6ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > separate grips of the same pair released on the same tick count independently 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > a retained throwTick is not a throw after rest, regrip or a slow put-down 3ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > a later real grip, even reversed, can be heard again 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > a launched mate survives the primary's rest and a later unrelated release 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > regripping the striker cancels it but not the other die in flight 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects unheld 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects loss 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects other order 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects missing pair 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects wrong tick 0ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects primary stopped 0ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects mate stopped 0ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects away 1ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects path 0ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects reheld 0ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects stale 0ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects future 0ms
+ ✓ |unit| tests/dice-hearing/provenance.test.ts > rejects expired 0ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > releases one loose slot, not a delivery, stock, a held ball or another order on the felt 5ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > requires a real hand gap and two good views fully outside the ball plus margin 1ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: waking 0ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: rolling 0ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: spinning 1ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: path 0ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: air 0ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: actor 0ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: grip 0ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: hand 0ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: pickup 0ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: command 0ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: gift 0ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: unowned 0ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: missing 0ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: wrongOrder 0ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: wrongItem 0ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: notDelivered 0ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: heldPrice 0ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: serving 0ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: actorReach 0ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: takeOff 0ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: taken 0ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: gone 0ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: catchRequest 0ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: caught 0ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: back 0ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: kept 0ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: jolt 0ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: script 0ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts > does not sweep a competing role: rocketReturn 0ms
+
+ Test Files  4 passed (4)
+      Tests  57 passed (57)
+   Start at  16:46:08
+   Duration  13.41s (transform 3.68s, setup 0ms, import 5.76s, tests 7.00s, environment 0ms)
+
+EXIT:0
+2026-12-20T16:46:21-07:00
+CLEAN
