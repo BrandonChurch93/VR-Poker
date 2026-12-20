@@ -150,6 +150,7 @@ export const startPath = (
 ) => {
   const safeTick = Number.isFinite(tick) ? tick : 0;
   if ("stackLiftTicks" in t.data) delete t.data.stackLiftTicks;
+  if ("stackLiftEnd" in t.data) delete t.data.stackLiftEnd;
   clearPathBend(t);
   // Whose hand moves it (B528): written from where the thing lies now, before anything of the way is. A way
   // that is nobody's hand's takes an older stamp off.
@@ -499,7 +500,12 @@ export const stepPaths = (things: ThingsSlice, tick: number) => {
     // A way of letgo.ts is stepped there (stepGoWays), by its own count; a way off the table in Sal's hand in takeoff.ts (stepTakenOff).
     if (typeof t.data.goN === "number" || typeof t.data.takeSince === "number") continue;
     const at = pathAt(things.list, t, tick);
+    // At pathT0 the stack is still his, exactly at the hold point. The
+    // lift inputs expire now; identify this one visible pose independently
+    // of whether any earlier pose was drawn. A skipped tick leaves no stamp.
+    if ("stackLiftEnd" in t.data && tick > Number(t.data.pathT0)) delete t.data.stackLiftEnd;
     if ("stackLiftTicks" in t.data && tick >= Number(t.data.pathT0)) {
+      if (tick === t.data.pathT0) t.data.stackLiftEnd = true;
       delete t.data.stackLiftTicks;
       delete t.data.waitX;
       delete t.data.waitY;
