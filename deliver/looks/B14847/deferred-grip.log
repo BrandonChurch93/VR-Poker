@@ -1,0 +1,32 @@
+Sun Dec 20 22:17:31 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   15G   11G  59% /
+deferred-grip
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/beer14847[39m
+
+[90mstdout[2m | tests/deferred-grip/vince.test.ts[2m > [22m[2mVince's deferred answer: continuous
+[22m[39mdeferred {"mode":"continuous","uid":"bought.1","tick":3222,"held":null,"released":-1,"retaken":-1,"speaking":2570,"lastWord":2620,"taken":[[2621,"bought.1"]],"away":2622,"dodge":-1,"h2":[2753],"hits":[2450],"replies":[[2669,{"event":"use.extinguisher.blast.vince","tick":2450}]],"seen":["fist.Vince","extinguisher.pull_pin","extinguisher.squeeze","extinguisher.release"],"pending":{"actor":"You","what":"turn"}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/deferred-grip/vince.test.ts[2m > [22mVince's deferred answer: continuous[33m 9117[2mms[22m[39m
+[90mstdout[2m | tests/deferred-grip/vince.test.ts[2m > [22m[2mVince's deferred answer: release
+[22m[39mdeferred {"mode":"release","uid":"bought.1","tick":3222,"held":null,"released":2571,"retaken":-1,"speaking":2570,"lastWord":2620,"taken":[],"away":-1,"dodge":2621,"h2":[],"hits":[2450],"replies":[],"seen":["fist.Vince","extinguisher.pull_pin","extinguisher.squeeze","extinguisher.release"],"pending":{"actor":"You","what":"turn"}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/deferred-grip/vince.test.ts[2m > [22mVince's deferred answer: release[33m 5322[2mms[22m[39m
+[90mstdout[2m | tests/deferred-grip/vince.test.ts[2m > [22m[2mVince's deferred answer: retake
+[22m[39mpickup {"where":"table","at":[0.22,0.9299999999999999,0.13],"down":[0.19041524666906215,1.1619865614673963,0.21638068542765532],"pick":[0.19041524666906215,1.1619865614673963,0.21638068542765532],"wrist":[0.1904152,1.1619866,0.2163807]}
+deferred {"mode":"retake","uid":"bought.1","tick":3222,"held":"bought.1","released":2571,"retaken":2584,"speaking":2570,"lastWord":2620,"taken":[],"away":-1,"dodge":2621,"h2":[],"hits":[2450],"replies":[],"seen":["fist.Vince","extinguisher.pull_pin","extinguisher.squeeze","extinguisher.release"],"pending":{"actor":"You","what":"turn"}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/deferred-grip/vince.test.ts[2m > [22mVince's deferred answer: retake[33m 5426[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 22:17:34
+[2m   Duration [22m 25.40s[2m (transform 4.36s, setup 0ms, import 5.30s, tests 19.91s, environment 0ms)[22m
+
+JSON report written to /home/user/workspace/beer14847-out/out/deferred-grip.json
+
+real	0m27.969s
+user	0m33.657s
+sys	0m1.617s
+exit=0

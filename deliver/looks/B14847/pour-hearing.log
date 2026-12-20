@@ -1,0 +1,30 @@
+Sun Dec 20 22:17:19 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   15G   11G  59% /
+pour-hearing
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/beer14847[39m
+
+[90mstdout[2m | tests/pour-hearing/spacing.test.ts[2m > [22m[2mVince, one grip: 'one tick short'
+[22m[39mPOUR {"name":"one tick short","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1249,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1249,"end":1260}],"dry":77,"events":[1160],"sounds":[[1160,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640}]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/pour-hearing/spacing.test.ts[2m > [22mVince, one grip: 'one tick short'[33m 2659[2mms[22m[39m
+[90mstdout[2m | tests/pour-hearing/spacing.test.ts[2m > [22m[2mVince, one grip: 'exactly at spacing'
+[22m[39mPOUR {"name":"exactly at spacing","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1250,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1250,"end":1261}],"dry":78,"events":[1160,1250],"sounds":[[1160,"Vince"],[1250,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640},{"tick":1250,"temper":2,"wet":1730}]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/pour-hearing/spacing.test.ts[2m > [22mVince, one grip: 'exactly at spacing'[33m 1949[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/pour-hearing/flow.test.ts[2m > [22ma continuous neck stream outlasts spacing, including regrip; a fresh spill after a full dry gap counts[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/pour-hearing/flow.test.ts[2m > [22mtwo vessels maintain independent gaps; neck flow alone never chooses a new target[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/pour-hearing/flow.test.ts[2m > [22ma released spill, a spill away from the men and flow without a spill give no attribution[32m 0[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 22:17:21
+[2m   Duration [22m 9.89s[2m (transform 3.59s, setup 0ms, import 4.85s, tests 4.66s, environment 0ms)[22m
+
+JSON report written to /home/user/workspace/beer14847-out/out/pour-hearing.json
+
+real	0m12.335s
+user	0m15.836s
+sys	0m1.258s
+exit=0

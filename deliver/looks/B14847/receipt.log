@@ -1,0 +1,14 @@
+5eb4eb058386e8f200f4d9ddf2dc040c354dc768 e2ebdce9dcedfa7a4b7d0129ee02356277752aaf 09338b03e7c89e74d9cdca4331576a9b451a3f8a
+0c18dbf130e80121a76ad83aa7a34ebe1111077e fdac3aa1e87d4eab85c70ee2ce147f8909a08411 11690489726864200b92bbb196fdc9a1879d107a
+ed3a21be4c22fa5bfab5ac8fd839e61fb5c3da5e
+tree ea3227a1980862e984e4c7e9fb26fb3cb117980e
+parent fdac3aa1e87d4eab85c70ee2ce147f8909a08411
+parent 38e997c594931fa304039cd215a06a8a0c700400
+author Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> 1797804950 +0000
+committer Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> 1797804950 +0000
+
+B14847: verify beer attribution on private dice and pour join
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>
+:100644 100644 a5f2dce5318e49c34ae6c83ab5f693273dd15740 f6caffcdcc93ca48ec48c0cc40e57440d59dc1c5 M	src/shop/hears.ts
+:000000 100644 0000000000000000000000000000000000000000 dbf68e053b1da7ac7ffba335b3108734490aebba A	tests/beer-source/pour.test.ts
