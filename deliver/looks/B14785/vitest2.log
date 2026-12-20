@@ -1,0 +1,54 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/hands.mouse-free-return.test.ts (11 tests) 238840ms
+   ✓ right fan: inspect, return, trade 4,0, show and ante again  23333ms
+   ✓ right fan: inspect, return, trade 0,4, show and ante again  20524ms
+   ✓ right fan: inspect, return, trade 4,2,0, show and ante again  23383ms
+   ✓ right fan: inspect, return, trade 0,2,4, show and ante again  25958ms
+   ✓ left fan: inspect, return, trade 4,0, show and ante again  25490ms
+   ✓ left fan: inspect, return, trade 0,4, show and ante again  23209ms
+   ✓ left fan: inspect, return, trade 4,2,0, show and ante again  22903ms
+   ✓ left fan: inspect, return, trade 0,2,4, show and ante again  21568ms
+   ✓ left fan: a third card outside the ring is not traded  15949ms
+   ✓ left fan: offer a missed discard back, then pick up all five  19497ms
+   ✓ left fan: move the missed discard away before releasing  16959ms
+stdout | tests/dealt-card-return/free-return.test.ts > lands one dealt card with one floor cue and returns it free to its slot without playing a move
+MEASURED: free return {
+  id: 'card.3',
+  held: 1443,
+  released: 1615,
+  floor: 1643,
+  back: 1655,
+  home: 1691,
+  cues: [ { tick: 1643, gain: 1 } ]
+}
+
+ ✓ |unit| tests/dealt-card-return/free-return.test.ts (2 tests) 8347ms
+   ✓ rejects a scripted grip and toss of card.51 in the dealer's deck without a floor cue  3746ms
+   ✓ lands one dealt card with one floor cue and returns it free to its slot without playing a move  4595ms
+stdout | tests/stray-card-deadline/deadline.test.ts > returns the tossed middle card to its row within §7 time from first exit, including flight and floor time
+{
+  id: 'card.3',
+  held: 1443,
+  release: 1615,
+  edge: 1549,
+  reach: 1559,
+  floors: [ 1643 ],
+  notices: [ 1643 ],
+  cues: [ 1643 ],
+  returns: [ 1655 ],
+  landings: [ 1691 ],
+  home: 1691,
+  elapsed: 142,
+  limit: 180
+}
+
+ ✓ |unit| tests/stray-card-deadline/deadline.test.ts (1 test) 7233ms
+   ✓ returns the tossed middle card to its row within §7 time from first exit, including flight and floor time  7231ms
+
+ Test Files  3 passed (3)
+      Tests  14 passed (14)
+   Start at  21:24:38
+   Duration  261.62s (transform 3.65s, setup 0ms, import 6.51s, tests 254.42s, environment 0ms)
+

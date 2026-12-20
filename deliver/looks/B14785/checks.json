@@ -1,0 +1,16 @@
+{
+  "scope": "B14785 local desktop visitor only. No headset, hosted, real-time performance or quality signoff.",
+  "build": "e3d4a7570ba19a99133d120d137a8199e99e67ba",
+  "tree": "25377e799c875c945910363373b8f444bb4f95b2",
+  "cleanBeforeAndAfter": true,
+  "bundleVerifiedSHA256": "9262d37ba180a187959b026483ca74f97bea3c624ecf38057f505a3d9830f65d",
+  "referenceCheck": "Git archive of 802f114e2 subtree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798, unchanged in proof tree; 15 manifest checks and all 14 config key files on the external copy.",
+  "setup": "npm ci --no-audit --no-fund. First build:play unresolved import ../../audio/FORMAT.json in src/sound/index.ts; initial tests failed collection for the same sparse omission (vitest.log). Included tracked /audio/FORMAT.json and /out/night/, then npm run build:play passed (build2.log).",
+  "originalTests": "node_modules/.bin/vitest run tests/hands.mouse-free-return.test.ts tests/dealt-card-return/free-return.test.ts tests/stray-card-deadline/deadline.test.ts --maxWorkers=1",
+  "testResult": "14/14 in vitest2.log. Unit floor case card.3: edge 1549, floor and one cue 1643, home 1691; 142 of 180 ticks.",
+  "visitor": "Fresh Chrome desktop. Sit down click, real mouse and keyboard (receipt.json input). Seed 2 as in the original mouse test, diagnostic state(), mouseAt() and step() like tools/visitor.mjs. No cards or outcomes set. No game move injection. Normal player gestures; time stepped, not real time.",
+  "stills": "Four whole 960x540 JPGs viewed. Receipt marks keyed by filename stem.",
+  "browserThrow": "Shift+T toward Vince with only card.11 in left hand. In air beyond table radius 0.60 m at ticks 6380–6397, peak radius 0.712887 m, hit Vince 6391. No floor contact in this visitor. Resting in row slot 2 at 6415, picked up at 6724, offered back into fan at 6879. All five IDs unchanged, $190 player, $40 pot throughout.",
+  "trade": "Deliberately dragged card.26 (8 hearts) to x -0.07, z 0.085 on felt, released. One player swap at 7200. Slot 1 became card.9 (4 diamonds); card.11 (4 spades) stayed in slot 2.",
+  "finish": "Showdown pair at 9124, hand ended 9962 ($190 player, $230 Sal). Next player ante $10 at 10758, five cards and player turn at 11607 ($180, pot $40)."
+}

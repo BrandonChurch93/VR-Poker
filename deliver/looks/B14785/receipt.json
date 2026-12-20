@@ -208,6 +208,90 @@
         327.41502484261497,
         445.6838077255793
       ]
+    ],
+    [
+      8056,
+      "Tab"
+    ],
+    [
+      8066,
+      "move",
+      [
+        0,
+        0.74,
+        0.42
+      ],
+      [
+        480,
+        464.6050185139487
+      ]
+    ],
+    [
+      8088,
+      "down"
+    ],
+    [
+      8188,
+      "up"
+    ],
+    [
+      8288,
+      "Space"
+    ],
+    [
+      8912,
+      "move",
+      "card.11",
+      [
+        480,
+        463.5225828415407
+      ]
+    ],
+    [
+      8944,
+      "down"
+    ],
+    [
+      9054,
+      "f"
+    ],
+    [
+      9124,
+      "f"
+    ],
+    [
+      9224,
+      "up"
+    ],
+    [
+      10392,
+      "move",
+      "stack.You.13",
+      [
+        320.5538514899889,
+        411.97469815666125
+      ]
+    ],
+    [
+      10424,
+      "down"
+    ],
+    [
+      10534,
+      "move",
+      [
+        0,
+        0.74,
+        0.1
+      ],
+      [
+        480,
+        358.2928803779713
+      ]
+    ],
+    [
+      10669,
+      "up"
     ]
   ],
   "events": [
@@ -387,6 +471,134 @@
         "words": "he holds less than a pair and no bluff came up, so he checks"
       },
       "hand": 1
+    },
+    {
+      "tick": 8309,
+      "kind": "move",
+      "seat": "You",
+      "round": "after_draw",
+      "move": "check",
+      "stacks": 0,
+      "dollars": 0,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": null,
+      "hand": 1
+    },
+    {
+      "tick": 8470,
+      "kind": "move",
+      "seat": "Vince",
+      "round": "after_draw",
+      "move": "check",
+      "stacks": 0,
+      "dollars": 0,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "weak_checks",
+        "words": "he holds less than a pair and no bluff came up, so he checks"
+      },
+      "hand": 1
+    },
+    {
+      "tick": 8606,
+      "kind": "move",
+      "seat": "Sal",
+      "round": "after_draw",
+      "move": "check",
+      "stacks": 0,
+      "dollars": 0,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "pair_checks",
+        "words": "he holds one pair and checks: this is not one of his loose hands"
+      },
+      "hand": 1
+    },
+    {
+      "tick": 9962,
+      "kind": "hand_ended",
+      "dollarsAfter": {
+        "Donnie": 190,
+        "You": 190,
+        "Vince": 190,
+        "Sal": 230
+      },
+      "hand": 1
+    },
+    {
+      "tick": 10082,
+      "kind": "hand_started",
+      "phase": "early",
+      "keysHand": false,
+      "carriedStacks": 0,
+      "hand": 2
+    },
+    {
+      "tick": 10141,
+      "kind": "ante_paid",
+      "seat": "Donnie",
+      "stacks": 1,
+      "dollars": 10,
+      "allIn": false,
+      "hand": 2
+    },
+    {
+      "tick": 10171,
+      "kind": "ante_paid",
+      "seat": "Vince",
+      "stacks": 1,
+      "dollars": 10,
+      "allIn": false,
+      "hand": 2
+    },
+    {
+      "tick": 10201,
+      "kind": "ante_paid",
+      "seat": "Sal",
+      "stacks": 1,
+      "dollars": 10,
+      "allIn": false,
+      "hand": 2
+    },
+    {
+      "tick": 10758,
+      "kind": "ante_paid",
+      "seat": "You",
+      "stacks": 1,
+      "dollars": 10,
+      "allIn": false,
+      "hand": 2
+    },
+    {
+      "tick": 11511,
+      "kind": "move",
+      "seat": "Donnie",
+      "round": "before_draw",
+      "move": "check",
+      "stacks": 0,
+      "dollars": 0,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "weak_checks",
+        "words": "he holds less than a pair and no bluff came up, so he checks"
+      },
+      "hand": 2
     }
   ],
   "trail": [
@@ -5427,8 +5639,519 @@
         }
       ],
       "stack": "stack.You.13"
+    },
+    {
+      "label": "fan-down",
+      "tick": 8288,
+      "seed": 2,
+      "hand": 1,
+      "stage": "after_draw",
+      "prompt": "You:turn",
+      "cash": {
+        "Donnie": 190,
+        "You": 190,
+        "Vince": 190,
+        "Sal": 190
+      },
+      "pot": 40,
+      "total": 800,
+      "call": 0,
+      "holds": [
+        null,
+        null
+      ],
+      "cards": [
+        {
+          "id": "card.15",
+          "rank": 5,
+          "suit": "s",
+          "p": [
+            -0.148,
+            0.74015,
+            0.418
+          ],
+          "slot": 0,
+          "held": null,
+          "where": "table",
+          "spot": "row",
+          "rest": true
+        },
+        {
+          "id": "card.9",
+          "rank": 4,
+          "suit": "d",
+          "p": [
+            -0.074,
+            0.74015,
+            0.418
+          ],
+          "slot": 1,
+          "held": null,
+          "where": "table",
+          "spot": "row",
+          "rest": true
+        },
+        {
+          "id": "card.11",
+          "rank": 4,
+          "suit": "s",
+          "p": [
+            0,
+            0.74015,
+            0.418
+          ],
+          "slot": 2,
+          "held": null,
+          "where": "table",
+          "spot": "row",
+          "rest": true
+        },
+        {
+          "id": "card.45",
+          "rank": 13,
+          "suit": "d",
+          "p": [
+            0.074,
+            0.74015,
+            0.418
+          ],
+          "slot": 3,
+          "held": null,
+          "where": "table",
+          "spot": "row",
+          "rest": true
+        },
+        {
+          "id": "card.42",
+          "rank": 12,
+          "suit": "h",
+          "p": [
+            0.148,
+            0.74015,
+            0.418
+          ],
+          "slot": 4,
+          "held": null,
+          "where": "table",
+          "spot": "row",
+          "rest": true
+        }
+      ],
+      "logical": [
+        {
+          "rank": 5,
+          "suit": "s"
+        },
+        {
+          "rank": 4,
+          "suit": "d"
+        },
+        {
+          "rank": 4,
+          "suit": "s"
+        },
+        {
+          "rank": 13,
+          "suit": "d"
+        },
+        {
+          "rank": 12,
+          "suit": "h"
+        }
+      ],
+      "stack": "stack.You.13"
+    },
+    {
+      "label": "showdown",
+      "tick": 8912,
+      "seed": 2,
+      "hand": 1,
+      "stage": "showdown",
+      "prompt": "You:show",
+      "cash": {
+        "Donnie": 190,
+        "You": 190,
+        "Vince": 190,
+        "Sal": 190
+      },
+      "pot": 40,
+      "total": 800,
+      "call": 0,
+      "holds": [
+        null,
+        null
+      ],
+      "cards": [
+        {
+          "id": "card.15",
+          "rank": 5,
+          "suit": "s",
+          "p": [
+            -0.148,
+            0.74015,
+            0.418
+          ],
+          "slot": 0,
+          "held": null,
+          "where": "table",
+          "spot": "row",
+          "rest": true
+        },
+        {
+          "id": "card.9",
+          "rank": 4,
+          "suit": "d",
+          "p": [
+            -0.074,
+            0.74015,
+            0.418
+          ],
+          "slot": 1,
+          "held": null,
+          "where": "table",
+          "spot": "row",
+          "rest": true
+        },
+        {
+          "id": "card.11",
+          "rank": 4,
+          "suit": "s",
+          "p": [
+            0,
+            0.74015,
+            0.418
+          ],
+          "slot": 2,
+          "held": null,
+          "where": "table",
+          "spot": "row",
+          "rest": true
+        },
+        {
+          "id": "card.45",
+          "rank": 13,
+          "suit": "d",
+          "p": [
+            0.074,
+            0.74015,
+            0.418
+          ],
+          "slot": 3,
+          "held": null,
+          "where": "table",
+          "spot": "row",
+          "rest": true
+        },
+        {
+          "id": "card.42",
+          "rank": 12,
+          "suit": "h",
+          "p": [
+            0.148,
+            0.74015,
+            0.418
+          ],
+          "slot": 4,
+          "held": null,
+          "where": "table",
+          "spot": "row",
+          "rest": true
+        }
+      ],
+      "logical": [
+        {
+          "rank": 5,
+          "suit": "s"
+        },
+        {
+          "rank": 4,
+          "suit": "d"
+        },
+        {
+          "rank": 4,
+          "suit": "s"
+        },
+        {
+          "rank": 13,
+          "suit": "d"
+        },
+        {
+          "rank": 12,
+          "suit": "h"
+        }
+      ],
+      "stack": "stack.You.13"
+    },
+    {
+      "label": "04-show-pair",
+      "tick": 9124,
+      "seed": 2,
+      "hand": 1,
+      "stage": "showdown",
+      "prompt": "You:show",
+      "cash": {
+        "Donnie": 190,
+        "You": 190,
+        "Vince": 190,
+        "Sal": 190
+      },
+      "pot": 40,
+      "total": 800,
+      "call": 0,
+      "holds": [
+        null,
+        "fan.You"
+      ],
+      "cards": [
+        {
+          "id": "card.15",
+          "rank": 5,
+          "suit": "s",
+          "p": [
+            0.2051755378354206,
+            0.9939690488474561,
+            0.48708831765857374
+          ],
+          "slot": 0,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        },
+        {
+          "id": "card.9",
+          "rank": 4,
+          "suit": "d",
+          "p": [
+            0.2263854141877829,
+            1.0049239387852906,
+            0.4809633550568038
+          ],
+          "slot": 1,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        },
+        {
+          "id": "card.11",
+          "rank": 4,
+          "suit": "s",
+          "p": [
+            0.25011186548864695,
+            1.0115852233304268,
+            0.4812210994691703
+          ],
+          "slot": 2,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        },
+        {
+          "id": "card.45",
+          "rank": 13,
+          "suit": "d",
+          "p": [
+            0.273781570201875,
+            1.013284232959419,
+            0.4878725715148777
+          ],
+          "slot": 3,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        },
+        {
+          "id": "card.42",
+          "rank": 12,
+          "suit": "h",
+          "p": [
+            0.2948273306170926,
+            1.0098878035993086,
+            0.5002388106947047
+          ],
+          "slot": 4,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        }
+      ],
+      "logical": [
+        {
+          "rank": 5,
+          "suit": "s"
+        },
+        {
+          "rank": 4,
+          "suit": "d"
+        },
+        {
+          "rank": 4,
+          "suit": "s"
+        },
+        {
+          "rank": 13,
+          "suit": "d"
+        },
+        {
+          "rank": 12,
+          "suit": "h"
+        }
+      ],
+      "stack": "stack.You.13",
+      "still": "04-show-pair.jpg"
+    },
+    {
+      "label": "hand-two",
+      "tick": 10297,
+      "seed": 2,
+      "hand": 2,
+      "stage": "ante",
+      "prompt": "You:ante",
+      "cash": {
+        "Donnie": 180,
+        "You": 190,
+        "Vince": 180,
+        "Sal": 220
+      },
+      "pot": 30,
+      "total": 800,
+      "call": 0,
+      "holds": [
+        null,
+        null
+      ],
+      "cards": [],
+      "logical": [],
+      "stack": "stack.You.13"
+    },
+    {
+      "label": "second-deal",
+      "tick": 11607,
+      "seed": 2,
+      "hand": 2,
+      "stage": "before_draw",
+      "prompt": "You:turn",
+      "cash": {
+        "Donnie": 180,
+        "You": 180,
+        "Vince": 180,
+        "Sal": 220
+      },
+      "pot": 40,
+      "total": 800,
+      "call": 0,
+      "holds": [
+        null,
+        null
+      ],
+      "cards": [
+        {
+          "id": "card.51",
+          "rank": 14,
+          "suit": "s",
+          "p": [
+            -0.148,
+            0.74015,
+            0.418
+          ],
+          "slot": 0,
+          "held": null,
+          "where": "table",
+          "spot": "row",
+          "rest": true
+        },
+        {
+          "id": "card.29",
+          "rank": 9,
+          "suit": "d",
+          "p": [
+            -0.074,
+            0.74015,
+            0.418
+          ],
+          "slot": 1,
+          "held": null,
+          "where": "table",
+          "spot": "row",
+          "rest": true
+        },
+        {
+          "id": "card.9",
+          "rank": 4,
+          "suit": "d",
+          "p": [
+            0,
+            0.74015,
+            0.418
+          ],
+          "slot": 2,
+          "held": null,
+          "where": "table",
+          "spot": "row",
+          "rest": true
+        },
+        {
+          "id": "card.27",
+          "rank": 8,
+          "suit": "s",
+          "p": [
+            0.074,
+            0.74015,
+            0.418
+          ],
+          "slot": 3,
+          "held": null,
+          "where": "table",
+          "spot": "row",
+          "rest": true
+        },
+        {
+          "id": "card.1",
+          "rank": 2,
+          "suit": "d",
+          "p": [
+            0.148,
+            0.74015,
+            0.418
+          ],
+          "slot": 4,
+          "held": null,
+          "where": "table",
+          "spot": "row",
+          "rest": true
+        }
+      ],
+      "logical": [
+        {
+          "rank": 14,
+          "suit": "s"
+        },
+        {
+          "rank": 9,
+          "suit": "d"
+        },
+        {
+          "rank": 4,
+          "suit": "d"
+        },
+        {
+          "rank": 8,
+          "suit": "s"
+        },
+        {
+          "rank": 2,
+          "suit": "d"
+        }
+      ],
+      "stack": "stack.You.12"
     }
   ],
   "errors": [],
-  "url": "http://127.0.0.1:39045/?seed=2"
+  "url": "http://127.0.0.1:39045/?seed=2",
+  "consoleErrors": [],
+  "cleanAtEnd": true
 }
