@@ -326,6 +326,10 @@ const usableNow = (engine: ShopEngine, item: ShopItemId): boolean =>
   (item === "quarters" && engine.looseQuartersMade > 0) ||
   (item === "bottle_rocket" && engine.rocketLaunchedTonight);
 
+const canUse = (engine: ShopEngine, action: ItemUseAction): boolean =>
+  action.item === "firecrackers" && action.kind === "throw_single" && action.cracker !== undefined
+    ? engine.hasLooseCracker(action.cracker) : usableNow(engine, action.item);
+
 /**
  * Has the man a hand free to catch a dart on this tick (the lead's B12242; kit/13-SHOP.md, `darts`: "he catches it,
  * or it bounces off his jacket")? Sal's catching hand is the men's own choice (src/scenes/men/catch.ts): his left
@@ -370,13 +374,19 @@ const dartHandFree = (world: Readonly<World>, man: ManName, tick: number, config
  * `named` identifies a hand's launched rocket or flicked lighter. A press names nothing.
  */
 const giveUse = (engine: ShopEngine, action: ItemUseAction, named: string | null = null, order?: string, scripted = false, mounted = false): void => {
+  if (action.item === "firecrackers" && action.kind === "throw_single" && action.cracker !== undefined) {
+    // Already detached: no parent order is needed, and a spare must not be named in its place.
+    engine.useItem(action);
+    return;
+  }
   const mine = (l: { itemId: string; confiscatedByVince?: boolean }): boolean => l.itemId === action.item && l.confiscatedByVince !== true;
   // A named table lighter has no order. Never substitute a bought spare for its opening sound.
   const exact = order ?? (action.item === "lighter" || action.item === "bottle_rocket" ? named : null);
   const loose = exact !== null ? engine.buying.looseItems.find(l => l.uid === exact && mine(l))
     : (named !== null ? engine.buying.looseItems.find((l) => l.uid === named && mine(l)) : undefined) ?? engine.buying.looseItems.find(mine);
   // A cap struck by hand is never an anonymous strike on the newest spare.
-  if (action.item === "flare" && exact !== null && !loose) return;
+  if ((action.item === "flare" || action.item === "firecrackers") && exact !== null && !loose) return;
+  if (action.item === "firecrackers" && !scripted && exact === null) return;
   if (mounted && (!loose || loose.uid !== named || order !== named || !engine.recovery.room.lighterLit)) return;
   engine.useItem(action, loose ? { uid: loose.uid, kind: loose.itemId, ...(scripted ? { scripted: true } : {}) } : null, named, mounted);
 };
@@ -393,7 +403,7 @@ const handlePress = (engine: ShopEngine, press: string, refused?: RefusedShopPre
     // A use of a thing, as a script or a gag gives it (src/shop/gags.ts). What it does is the engine's useItem.
     const action = useOfPress(press);
     if (!action) refused?.push({ press, tick: engine.tick, why: "not a use" });
-    else if (!usableNow(engine, action.item)) refused?.push({ press, tick: engine.tick, why: "not served tonight" });
+    else if (!canUse(engine, action)) refused?.push({ press, tick: engine.tick, why: "not served tonight" });
     // A launch is not taken unless the rocket lies on the felt (the lead's B4028 (1); src/shop/rocket.ts).
     else if (world && action.item === "bottle_rocket" && action.kind === "launch" && !rocketLiesOnTheFelt(world, newestRocket(engine))) refused?.push({ press, tick: engine.tick, why: "the rocket does not lie on the felt" });
     else giveUse(engine, action, null, undefined, true);
@@ -924,13 +934,17 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           // The ball within reach of a free hand of Donnie's or Vince's (src/shop/ballback.ts): asked of the table on
           // this tick; the use is given on the next, caught or not, when the table has answered.
           else if (thrown.act.use.item === "ball" && thrown.act.use.kind === "throw_at_man" && usableNow(engine, "ball") && (ballHand = ballCatchHand(world, thrown.man, ballHitAt(world, thrown.thing, thrown.man))) !== null) askBallCatch(ballMemory, thrown.thing, thrown.man, ballHand);
+          else if (thrown.act.use.item === "firecrackers") {
+            // A repeated hit on a spent single isn't a second throw of an ordinary object either.
+            if (canUse(engine, thrown.act.use)) giveUse(engine, thrown.act.use);
+          }
           else if (usableNow(engine, thrown.act.use.item)) giveUse(engine, thrown.act.use);
           else engine.handOnMan({ kind: "throw_other", man: thrown.man });
         }
         // A pulled-off cracker the hand threw that came down on anything but a man: it goes off where it is.
         for (const cracker of crackersLanded(world, safeTick, engine.config.clock.tickHz, heardThrows)) {
+          if (!engine.crackerWentOff(cracker.made, cracker.thing)) continue;
           byHands.push({ tick: safeTick, by: "throw", what: "firecrackers.single_lands" });
-          engine.crackerWentOff(cracker.made, cracker.thing);
           engine.joltOfTick(crackerJolt(placeOfThing(world, cracker.thing)));
         }
         // An empty hand of the player's that landed on a man.

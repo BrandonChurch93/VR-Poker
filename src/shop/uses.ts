@@ -6,6 +6,7 @@
 // READ FROM THE WORLD ALONE, as the card and the flare are (a take is played back by another night's systems,
 // whose own engine never saw the take's presses):
 //   world.shop.lighterLit, world.shop.blast, world.shop.flashTick   the shop's own rows (src/shop/engine.ts);
+//   world.shop.burningStrings   remaining counts and positions when each fuse caught; older takes use sound rows.
 //   world.shop.rocket    the shop's word of a launched rocket (src/shop/rocket.ts): its fire, pop and smoke are laid
 //                        on the path that word gives, on the ticks it gives;
 //   world.sound.events   the night's sound rows: the shop asks for `spray.burst`, `spray.stream` (a loop under one
@@ -102,7 +103,7 @@ export const USES_LOOK = {
   rocketPopPuffWideM: 0.3,
 } as const;
 
-/** How many pieces one frame can hold at the most: for the shape that draws them. */
+/** One of every use at once. The drawing shape also allows for overlapping strings. */
 export const USES_MOST_PIECES = 5 + USES_LOOK.sprayPuffs + (USES_LOOK.fireLobes + 3) + 3 + 2 * USES_LOOK.stringPops + 4 + USES_LOOK.blastPuffs + USES_LOOK.cloudSheets + (4 + USES_LOOK.rocketTrailPuffs) + 8;
 
 /** How far back in the night's sound rows a use is looked for: the longest of what is shown, and a held stream. */
@@ -350,20 +351,24 @@ export const usePieces = (world: Readonly<World>, now: number, put: PutPiece, c:
     const s = age / L.popPuffSeconds;
     put(`${name}.puff`, x + (hash01(seed, 13) - 0.5) * 0.03, y + 0.02 + 0.16 * s, z + (hash01(seed, 17) - 0.5) * 0.03, 0.03 + L.popPuffWideM * s, 0.3 * (1 - s) * Math.min(1, s * 8), 0.72 * grey, 0.7 * grey, 0.68 * grey, 1, false);
   };
-  if (rows.string) {
+  const drawString = (since: number, count: number, at: Vec3, along: Vec3): void => {
+    if (now < since || now - since >= (L.stringSeconds + L.popPuffSeconds + 1) * hz) return;
+    for (let i = 0; i < count && i < L.stringPops; i++) {
+      const t = stringPopTick(since, i, hz);
+      // Each pull leaves one fewer place on the string, not a full row of more widely spaced flashes.
+      const k = (i / (L.stringPops - 1) - 0.5) * 0.13;
+      const off = (hash01(i + 41, since) - 0.5) * 0.03;
+      pop(`shop.firecrackers.pop.${i}`, at[0] + along[0] * k + along[2] * off, at[1] + along[1] * k, at[2] + along[2] * k - along[0] * off, (now - t) / hz, i + since);
+    }
+  };
+  const burning = world.shop.burningStrings;
+  if (burning !== undefined) {
+    for (const s of burning) drawString(s.since, s.count, s.at, s.along);
+  } else if (rows.string) {
+    // Pre-count captures have only a sound row. Never play that row a second time over a live string.
     const lies = thingOfUse(world, "firecrackers", rows.string.at ?? null);
     const at: Vec3 | null = lies ? lies.p : finite3(rows.string.at) ? rows.string.at : null;
-    if (at && now - rows.string.tick < (L.stringSeconds + L.popPuffSeconds + 1) * hz) {
-      const end = lies ? workingEnd(lies) : null;
-      const along: Vec3 = end ? end.toward : [0, 0, 1];
-      for (let i = 0; i < L.stringPops; i++) {
-        const t = stringPopTick(rows.string.tick, i, hz);
-        // Along the string, from its far end to the fuse's, each a little off the line.
-        const k = (i / (L.stringPops - 1) - 0.5) * 0.13;
-        const off = (hash01(i + 41, rows.string.tick) - 0.5) * 0.03;
-        pop(`shop.firecrackers.pop.${i}`, at[0] + along[0] * k + along[2] * off, at[1], at[2] + along[2] * k - along[0] * off, (now - t) / hz, i + rows.string.tick);
-      }
-    }
+    if (at) drawString(rows.string.tick, L.stringPops, at, (lies && workingEnd(lies)?.toward) ?? [0, 0, 1]);
   }
   if (rows.single) {
     // One cracker goes off where the row was asked for: at the man it was thrown at, a hand over the table's top; or

@@ -1030,8 +1030,18 @@ export interface ShopCardFace {
   dollars: number;
 }
 
+/** A fuse that caught: the remaining row of pops stays at the ignition pose, not on another order. */
+export interface ShopBurningString {
+  thing: string;
+  since: number;
+  count: number;
+  at: Vec3;
+  along: Vec3;
+}
+
 /** world.shop, owned by src/shop (Phase 6). */
 export interface ShopSlice {
+  burningStrings?: readonly ShopBurningString[];
   /** Extinguisher contact on a loose prop. Point and normal are local to the thing; until is exclusive. */
   propFrost?: { id: string; kind: string; at: Vec3; normal: Vec3; until: number }[];
   /** Mounted only. Each contact belongs to one segment; the table reads it on the next step. */

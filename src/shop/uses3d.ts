@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { config, type ShowcaseConfig } from "../core/config";
 import type { FrameInfo, World } from "../core/world";
 import { buildFlatPieces } from "./pieces3d";
-import { USES_MOST_PIECES, usePieces, type PutPiece, type UsesShown } from "./uses";
+import { USES_LOOK, USES_MOST_PIECES, usePieces, type PutPiece, type UsesShown } from "./uses";
 
 export interface UsesFx {
   readonly group: THREE.Group;
@@ -29,7 +29,9 @@ export const buildUsesFx = (parent: THREE.Object3D, pictures: { readonly soft: T
   const group = new THREE.Group();
   group.name = "shop.uses";
   parent.add(group);
-  const flat = buildFlatPieces("shop.uses.pieces", USES_MOST_PIECES, pictures.soft, pictures.lumpy);
+  // Light, glow and smoke can overlap for separate purchases. Keep them in the same draw.
+  const extraStrings = Math.max(0, cfg.shop.maxLooseOfAKind - 1);
+  const flat = buildFlatPieces("shop.uses.pieces", USES_MOST_PIECES + extraStrings * 3 * USES_LOOK.stringPops, pictures.soft, pictures.lumpy);
   group.add(flat.mesh);
   // THE SHAPE STAYS IN THE DRAW AND IS LEFT OUT BY THE LENS WHEN IT LOOKS AWAY (tests/shop.vr-and-perf.test.ts: the
   // count of the shop's shapes in the draw does not move while things are used, and every shape in the draw has

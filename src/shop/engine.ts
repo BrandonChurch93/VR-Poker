@@ -3,7 +3,7 @@
 // all 18 shop items, and escalating hands-on-men temper reactions.
 import { config, type ShowcaseConfig } from "../core/config";
 import type { HandSide, Quat, ShopBlast, ShopBought, ShopCardFace, ShopFlare, ShopHair, ShopHeld, ShopMade, ShopManMarks, ShopOrder, ShopPrint, ShopServe, ShopSpend, SpokenLine, Thing, Vec3, World } from "../core/world";
-import { addSound, HAND_SIDES } from "../core/world";
+import { addSound, HAND_SIDES, type ShopBurningString } from "../core/world";
 import type { ManName } from "../game/events";
 import { places as roomPlaces, shell as roomShell } from "../scenes/room/index";
 import { releaseHold } from "../hands/release";
@@ -19,6 +19,8 @@ import type { DartHeld, StuckDart } from "./stuck";
 import type { BallBack, BallHeld } from "./ballback";
 import type { VinceKept } from "./vincekeeps";
 import { stringJolt, type JoltRow } from "./jolt";
+import { inTheRoom, workingEnd } from "./things";
+import { USES_LOOK } from "./uses";
 import { RETURN_SOUND, RETURNS, type ShopReturn } from "./returns";
 import { clearMarkHeld, markHeldStep, newMarkHeld, type MarkHeld } from "./markhold";
 import { PRINT_OUT, type PrintOut } from "./printout";
@@ -203,7 +205,7 @@ const keptEmpty = <T>(list: T[], was: T[] | undefined): T[] =>
 export const THING_SOURCE = "thing:";
 export const QUARTERS_OUT_OF_A_ROLL = 40;
 /** How many crackers one string holds: as many as go off when it is lit (src/shop/uses.ts, USES_LOOK.stringPops). */
-export const CRACKERS_ON_A_STRING = 14;
+export const CRACKERS_ON_A_STRING = USES_LOOK.stringPops;
 
 export class ShopEngine {
   private readonly deferAnswer?: (step: LastStep) => void;
@@ -256,6 +258,9 @@ export class ShopEngine {
   private quartersMade = 0;
   /** How many crackers were pulled off each string tonight, by the string's id in world.things. */
   private readonly crackersPulled = new Map<string, number>();
+  private readonly looseCrackers = new Set<string>();
+  private readonly litStrings: Omit<ShopBurningString, "since">[] = [];
+  private burningStrings: readonly ShopBurningString[] = [];
   /** The `made` name of each kept print's thing, by the print's id: a print no longer kept is named in `gone`. */
   private readonly printThings = new Map<string, string>();
   private flareShown: ShopFlare | null = null;
@@ -753,6 +758,22 @@ export class ShopEngine {
     if (!action || typeof action !== "object") {
       return { effect: { events: [], sounds: [], notes: [] }, resolutions: [] };
     }
+    // Reject an empty or stale string before it can startle the room, spend another order, or move any cards.
+    // A named single has already left the string. Its own lifetime continues even after that order is gone.
+    let string: Thing | undefined;
+    if (action.item === "firecrackers") {
+      if (action.kind === "throw_single" && action.cracker !== undefined) {
+        if (!this.looseCrackers.has(action.cracker))
+          return { effect: { events: [], sounds: [], notes: ["cracker_unavailable"], blocked: true }, resolutions: [] };
+      } else if (heldItem) {
+        const uid = heldItem.uid;
+        const live = heldItem.kind === action.item && this.buying.looseItems.some(l =>
+          l.uid === uid && l.itemId === action.item && !l.confiscatedByVince && !l.broken);
+        string = this.roomThings?.find(t => inTheRoom(t) && t.kind === action.item && t.id === uid && t.data?.bought === uid);
+        if (!live || (this.crackersPulled.get(uid) ?? 0) >= CRACKERS_ON_A_STRING || (this.roomThings && !string))
+          return { effect: { events: [], sounds: [], notes: ["string_unavailable"], blocked: true }, resolutions: [] };
+      }
+    }
     // Decide Vince's dodge BEFORE applying any physical mark (hair cut, frost, wet, etc.) or sound (kit/13-SHOP.md:104).
     if (this.temper.vinceDodgingThisHand) {
       const dodgedEvent = vinceReachEventForItem(action);
@@ -797,7 +818,17 @@ export class ShopEngine {
     if (effect.blocked !== true) this.noteWhatTheUseMakes(action, heldItem);
     // The string lit kicks what lies near it (src/shop/jolt.ts); the lighter's lid opened is said to the sound
     // (the lead's B8127: `lighter.open` on the tick the flame comes up). Both from where the thing held is.
-    if (effect.blocked !== true && action.item === "firecrackers" && action.kind === "light_string") this.joltOfTick(stringJolt(this.placeOfBought(heldItem?.uid ?? null)?.p ?? null));
+    if (effect.blocked !== true && action.item === "firecrackers" && action.kind === "light_string" && heldItem) {
+      const uid = heldItem.uid;
+      const count = CRACKERS_ON_A_STRING - (this.crackersPulled.get(uid) ?? 0);
+      this.crackersPulled.set(uid, CRACKERS_ON_A_STRING);
+      this.buying.looseItems = this.buying.looseItems.filter(l => l.uid !== uid);
+      if (string) {
+        const at: Vec3 = [...string.p];
+        this.litStrings.push({ thing: string.id, count, at, along: workingEnd(string)?.toward ?? [0, 0, 1] });
+        this.joltOfTick(stringJolt(at));
+      }
+    }
     const miss = effect.notes.includes("lighter_missed");
     if (miss || (!litBefore && this.recovery.room.lighterLit === true)) {
       // The lighter the flame is on: the bought one, else the one the use names, else one a hand holds (the table's
@@ -811,7 +842,7 @@ export class ShopEngine {
     }
     const resolutions = this.resolveEffectEvents(effect);
     for (const s of effect.sounds) {
-      this.sounds.push(s);
+      this.sounds.push(string && action.kind === "light_string" ? { ...s, source: THING_SOURCE + string.id } : s);
     }
     return { effect, resolutions };
   }
@@ -983,11 +1014,17 @@ export class ShopEngine {
    * bang is asked for from the cracker itself, the room hears a bang on this tick (world.shop.bangTick), and the
    * cracker is sent away (world.shop.gone names the row that made it). No man is named, so no event is raised.
    */
-  crackerWentOff(made: string, thing: string): void {
+  hasLooseCracker(made: string): boolean {
+    return this.looseCrackers.has(made);
+  }
+
+  crackerWentOff(made: string, thing: string): boolean {
+    if (thing !== made || !this.looseCrackers.delete(made)) return false;
     const tick = this.ensureValidTick();
     this.sounds.push({ id: "crackers.single", tick, source: `${THING_SOURCE}${thing}` });
     this.recovery.room.startledAtTick = tick;
     this.gone.push(made);
+    return true;
   }
 
   /**
@@ -1039,6 +1076,10 @@ export class ShopEngine {
    * three is its order's `uid`. The cracked roll itself is sent away (`gone`) on the same tick.
    */
   private noteWhatTheUseMakes(action: ItemUseAction, held: HeldItemContext | null): void {
+    if (action.item === "firecrackers" && action.kind === "throw_single" && action.cracker !== undefined) {
+      if (this.looseCrackers.delete(action.cracker)) this.gone.push(action.cracker);
+      return;
+    }
     if (!held || typeof held.uid !== "string" || held.kind !== action.item) return;
     const from = held.uid;
     const at = this.buying.looseItems.findIndex((l) => l.uid === from && l.itemId === action.item);
@@ -1073,12 +1114,17 @@ export class ShopEngine {
       const pulled = this.crackersPulled.get(from) ?? 0;
       if (pulled >= CRACKERS_ON_A_STRING) return;
       this.crackersPulled.set(from, pulled + 1);
-      this.made.push({ id: `made.${this.nextMadeSeq++}`, kind: "firecracker", count: 1, from });
+      const id = `made.${this.nextMadeSeq++}`;
+      this.looseCrackers.add(id);
+      this.made.push({ id, kind: "firecracker", count: 1, from });
+      if (pulled + 1 === CRACKERS_ON_A_STRING) {
+        // stepBought makes the last single at the string's pose before it takes the empty string away.
+        this.buying.looseItems.splice(at, 1);
+        this.gone.push(from);
+      }
     } else if (action.item === "firecrackers" && action.kind === "throw_single") {
-      // A cracker the hand threw (it names the row that made it) went off at the man: that one is sent away and no
-      // other is made. A use that names none (a press) makes the one it throws.
-      if (typeof action.cracker === "string" && action.cracker.length > 0) this.gone.push(action.cracker);
-      else this.made.push({ id: `made.${this.nextMadeSeq++}`, kind: "firecracker", count: 1, from });
+      // An anonymous gag makes the one it throws. It is not an unused single.
+      this.made.push({ id: `made.${this.nextMadeSeq++}`, kind: "firecracker", count: 1, from });
     }
   }
 
@@ -1265,6 +1311,9 @@ export class ShopEngine {
     this.activities.length = 0;
     this.quartersMade = 0;
     this.crackersPulled.clear();
+    this.looseCrackers.clear();
+    this.litStrings.length = 0;
+    this.burningStrings = [];
     this.printThings.clear();
     this.lastBuyShortTick = null;
     this.fullAt.clear();
@@ -1383,6 +1432,9 @@ export class ShopEngine {
     this.activities.length = 0;
     this.quartersMade = 0;
     this.crackersPulled.clear();
+    this.looseCrackers.clear();
+    this.litStrings.length = 0;
+    this.burningStrings = [];
     this.printThings.clear();
     for (const entry of snap.bought) {
       const item = getShopItem(entry.item, this.config);
@@ -1461,6 +1513,24 @@ export class ShopEngine {
    */
   syncWorld(world: World, fromSoundIndex = 0): number {
     const shop = world.shop;
+    // Use the same clock as addSound. Keep a snapshot for each burning order, not just the most recent sound.
+    if (this.litStrings.length) {
+      this.burningStrings = [...this.burningStrings, ...this.litStrings.map(s => ({ ...s, since: world.tick }))];
+      this.litStrings.length = 0;
+    }
+    if (this.burningStrings.length) {
+      const lifetime = Math.ceil((USES_LOOK.stringSeconds + USES_LOOK.popPuffSeconds + 1) * this.config.clock.tickHz);
+      for (const s of this.burningStrings) {
+        if (world.tick - s.since < lifetime) continue;
+        const t = world.things.list.find(t => t.id === s.thing);
+        // Let the table take the spent string when no hand holds it. If picked up between ticks, try on release.
+        if (inTheRoom(t)) {
+          if (t.heldBy === null && !this.dartsAsk.includes(s.thing)) this.dartsAsk.push(s.thing);
+        } else this.burningStrings = this.burningStrings.filter(row => row !== s);
+      }
+    }
+    // An explicit empty list after cleanup/reset prevents the previous sound from relighting a spent string.
+    if (this.burningStrings.length || shop.burningStrings !== undefined) shop.burningStrings = this.burningStrings;
     shop.cardOpen = this.menu.open;
     const card = this.nowCard;
     card.view = this.menu.view;
