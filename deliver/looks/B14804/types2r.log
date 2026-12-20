@@ -1,0 +1,13 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  7.7G   17G  32% /
+df530205ab30d2f30fd7c2826457c534486dcd45 1cf507932e23f17236105b937c89ddf5cd614392 928834ea69fb1eb5205a387d13052f2c067e7e9a
+tests/left-rank-read/night.test.ts
+af7f59e9f5b47c2097d27f00c537252185d1a5fa
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+
+real	0m8.916s
+user	0m28.706s
+sys	0m4.076s
