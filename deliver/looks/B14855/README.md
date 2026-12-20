@@ -1,0 +1,11 @@
+# B14855 — side entry during an opener put-down
+
+No shop change. Baseline 2923f78db383ff7588622d5b9379e4a47b585257 and B14854 b40c79d6a5ae70c5801ce084ef57c6ad5bd780c9 differ only in src/hands/sources/mouse.ts. The original right retake regression already prohibits menu activity. The separate observer imports that suite and the real desktop order test, adds a strict no-open assertion on return, and does not replace any inputs, tick counts or expectations. Stored outside discovery to avoid replaying both suites in normal runs.
+
+To reproduce on either revision put observe.test.ts.txt (blob 181ec6daf69e29c71c7e8b85fd3bd39670e96d99) at tests/house-intent/observe.test.ts and use vitest run --maxWorkers=1 tests/house-intent/observe.test.ts -t 'right retake|once: at ante'. Baseline failed right only. Both passed on B14854; npm run typecheck exited 0 there. Logs retain selected contact ticks, release summaries without large wrist/proxy arrays, deliberate tap results and suite counts. Game tick is before step; reported world tick afterward is one larger.
+
+- Baseline: mouse up 2211, still holding opener through 2237. Empty at 2238, gap 5.154 mm outside card. At 2239 the free right index uncurls across the stationary paper at 0.770 m/s sideways, 0.149 down. Gap 2.674 mm, UV (0.988575, 0.153142), no tile, no feltTap intent, no manual press. Left clear. The 4 mm touch and 0.03 m/s toward thresholds in src/shop/touch.ts are met, so shop.card.pick opens it and raises buy.card at 2239 (world 2240). No serving, orders or spend. The only wager remains the $10 ante.
+- B14854: same release timing, same 2.674 mm vertical gap at 2239 but outside the face. At 2240 over paper already 29.671 mm high and withdrawing 1.62 m/s. No open. This isolates the automatic wrist path, not a separate defect in shop hearing.
+- Intent control on both: button down 3719, up 3727, pending feltTap target Fun and games, actual contact 3751. Down 0.257 m/s, transverse zero, gap 1.787 mm. Card opens once and the original abort and purchase checks pass. Requiring a button to remain down at contact would break the valid case.
+
+History: aa6d41f79 deliberate mouse taps, de3923435 relaxed controller pad and ae14d2c6d recovery do not address this opener return. No controller or general shop guard warranted.

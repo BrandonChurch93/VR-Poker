@@ -1,0 +1,57 @@
+// B14855: load both original suites unchanged; select right retake and at ante.
+import { vi, expect } from "vitest";
+import { config } from "../../src/core/config";
+import type { Vec3 } from "../../src/core/world";
+import { rot, sub, dist } from "../../src/hands/math";
+import type { mouseHands } from "../../src/hands/sources/mouse";
+import "../opener-release-reach/night.test";
+import "../house-card-tap/desktop.test";
+
+vi.mock("../../src/capture/worldtake", async importOriginal => {
+  const real = await importOriginal<typeof import("../../src/capture/worldtake")>();
+  return { ...real, startNight: (...args: Parameters<typeof real.startNight>) => {
+    const night = real.startNight(...args), w = night.engine.world;
+    const set = night.setSource.bind(night), step = night.engine.step.bind(night.engine);
+    let mouse: ReturnType<typeof mouseHands> | undefined;
+    night.setSource = source => {
+      if (source.name === "mouse") mouse = source as ReturnType<typeof mouseHands>;
+      return set(source);
+    };
+    let last = night.set.shop.cardTouch(), lastInput = -1;
+    let first = true;
+    night.engine.step = (...a) => {
+      const tick = w.tick;
+      const state = mouse?.save() as { queue: { tick:number; event:unknown }[]; s:unknown } | undefined;
+      if (state?.queue.length) lastInput = tick;
+      const result = step(...a);
+      const seen = night.set.shop.cardTouch(), pose = seen.pose;
+      const fired = seen.presses.includes("shop.card.pick");
+      const relay = args[0]?.preset === "night.later";
+      if (pose && (fired || (relay && tick >= 2180 && tick <= 2244) ||
+          (!relay && first && seen.fingers.some(f => f.uv && f.gapM < .04)))) {
+        const s = (mouse!.save() as {s: { button:boolean; feltTap?:unknown; active:string;
+          right:{line:unknown[]}; left:{line:unknown[]} }}).s;
+        const hz = config.clock.tickHz;
+        const fingers = seen.fingers.map(f => {
+          const before = last.fingers.find(b => b.side === f.side)?.tip;
+          const d = before && f.tip ? sub(before, f.tip) : [0,0,0] as Vec3;
+          const normal = rot(pose.q,[0,1,0]);
+          const down = d.reduce((v,x,i) => v+x*normal[i],0)*hz;
+          return { ...f, down, across:Math.sqrt(Math.max(0,(Math.hypot(...d)*hz)**2-down**2)),
+            holds:w.hands[f.side].holds, curl:w.hands[f.side].curl, wrist:w.hands[f.side].wrist.p,
+            line:s[f.side].line[0] };
+        });
+        console.log("CARD",JSON.stringify({tick,relay,lastInput,events:state?.queue,button:s.button,active:s.active,
+          feltTap:s.feltTap??null,pose,cardSpeed:last.pose?dist(last.pose.p,pose.p)*hz:null,fingers,
+          presses:seen.presses,manual:w.hands.presses,open:w.shop.cardOpen,orders:w.shop.orders,
+          spends:w.shop.spends,serve:w.shop.serve,bought:w.shop.bought,
+          raised:night.set.shop.engine().raisedEvents.filter(e=>e.event==="buy.card")}));
+        if (fired) first=false;
+        if (relay) expect.soft(seen.presses,"no menu on opener return").not.toContain("shop.card.pick");
+      }
+      last = seen;
+      return result;
+    };
+    return night;
+  } };
+});
