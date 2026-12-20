@@ -43,7 +43,11 @@ function setup(split = false) {
     things.happened = [{ what: "hit", id: d.id, on, speed: 2, at: [...d.p] }];
     return throwsHeard(world, tick, config.clock.tickHz, heard, flights).map(h => [h.thing, h.man, h.letGoAt]);
   };
-  return { a, b, things, hands, hit, lift, toss };
+  const observe = (tick = 20) => {
+    things.happened = [];
+    expect(throwsHeard(world, tick, config.clock.tickHz, heard, flights)).toEqual([]);
+  };
+  return { a, b, things, hands, hit, lift, toss, observe };
 }
 
 it("records the striker, once per man per grip, in either order", () => {
@@ -58,13 +62,15 @@ it("records the striker, once per man per grip, in either order", () => {
 });
 
 it("separate grips of the same pair released on the same tick count independently", () => {
-  const { a, b, hit } = setup(true);
+  const { a, b, hit, observe } = setup(true);
+  observe();
   expect(hit(b)).toEqual([["blue", "Donnie", 20]]);
   expect(hit(a)).toEqual([["amber", "Donnie", 20]]);
 });
 
 it("a retained throwTick is not a throw after rest, regrip or a slow put-down", () => {
-  const { a, b, things, hit, lift, toss } = setup();
+  const { a, b, things, hit, lift, toss, observe } = setup();
+  observe();
   for (const d of [a,b]) { d.where = "table"; d.asleep = true; }
   stepDice(things, 21);
   expect(b.data.throwTick).toBe(20);
@@ -75,23 +81,51 @@ it("a retained throwTick is not a throw after rest, regrip or a slow put-down", 
   expect(hit(a)).toEqual([]);
   expect(hit(b)).toEqual([]);
   toss(b, "right", 24, 0);
+  observe(24);
   expect(hit(b, "Vince", 25)).toEqual([]);
   expect(hit(a, "Vince", 25)).toEqual([]);
 });
 
 it("a later real grip, even reversed, can be heard again", () => {
-  const { a, b, hit, lift, toss } = setup();
+  const { a, b, hit, lift, toss, observe } = setup();
+  observe();
   expect(hit(b)).toEqual([["blue", "Donnie", 20]]);
   for (const d of [a,b]) { d.where = "table"; d.asleep = true; }
   expect(lift(b, "right")).toBe(a);
   toss(b, "right", 25);
+  observe(25);
   expect(hit(a, "Donnie", 26)).toEqual([["amber", "Donnie", 25]]);
   expect(hit(b, "Donnie", 27)).toEqual([]);
 });
 
+it("a launched mate survives the primary's rest and a later unrelated release", () => {
+  const { a, b, hands, hit, things, observe } = setup();
+  observe();
+  a.where = "table";
+  a.asleep = true;
+  stepDice(things, 21);
+  expect(a.data.restTick).toBe(21);
+  expect(hit(a, "Donnie", 21)).toEqual([]);
+  expect(hit(b, "Donnie", 21)).toEqual([["blue", "Donnie", 20]]);
+  hands.more.left.lastHeld = "different";
+  hands.more.left.letGoAt = 22;
+  observe(22);
+  expect(hit(b, "Sal", 23)).toEqual([["blue", "Sal", 20]]);
+  expect(hit(b, "Donnie", 24)).toEqual([]);
+});
+
+it("regripping the striker cancels it but not the other die in flight", () => {
+  const { a, b, hit, lift, observe } = setup();
+  observe();
+  expect(lift(b, "right")).toBeNull();
+  observe(21);
+  expect(hit(b)).toEqual([]);
+  expect(hit(a)).toEqual([["amber", "Donnie", 20]]);
+});
+
 it.each(["unheld", "loss", "other order", "missing pair", "wrong tick", "primary stopped",
   "mate stopped", "away", "path", "reheld", "stale", "future", "expired"])("rejects %s", why => {
-  const { a, b, hands, hit } = setup();
+  const { a, b, hands, hit, observe } = setup();
   let tick = 23;
   switch (why) {
     case "unheld": hands.more.left.lastHeld = null; break;
@@ -108,6 +142,7 @@ it.each(["unheld", "loss", "other order", "missing pair", "wrong tick", "primary
     case "future": tick = 19; break;
     case "expired": tick = 21 + FLIGHT_SECONDS * config.clock.tickHz; break;
   }
+  if (tick >= 20) observe();
   expect(hit(b, "Sal", tick)).toEqual([]);
   if (["unheld", "loss", "primary stopped", "reheld", "stale", "future", "expired"].includes(why))
     expect(hit(a, "Vince", tick)).toEqual([]);

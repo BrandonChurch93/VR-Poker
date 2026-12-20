@@ -111,6 +111,35 @@ const releasedAt = (world: Readonly<World>, id: string, flights?: ReadonlyMap<st
   }));
 };
 
+// dieLetGo removes data.with, but stamps both members of the grip. Capture
+// that evidence on release, not on impact: the other die may already be at
+// rest, and the same hand may have let go of something else by then.
+const flyingDie = (die: Thing, at: number): boolean =>
+  die.kind === "die" && die.data.throwTick === at && die.data.thrown === true &&
+  die.data.restTick === undefined && !die.data.path && !die.asleep && die.heldBy === null &&
+  (die.where === "air" || die.where === "table" || die.where === "floor");
+
+// The night already owns one hearing set. A launch receipt is valid only
+// for this member's current throwTick (takeMateAlong clears it on regrip).
+const dieReceipt = (die: Thing, side: HandSide, at: number) =>
+  JSON.stringify(["die", side, at, die.data.pair, die.id]);
+
+const recordDice = (world: Readonly<World>, tick: number, heard: Set<string>): void => {
+  for (const side of SIDES) {
+    const more = world.hands?.more?.[side];
+    if (more?.letGoAt !== tick || !more.lastHeld || !world.hands[side].tracked) continue;
+    const first = world.things.list.find(t => t.id === more.lastHeld);
+    if (!first || !flyingDie(first, tick)) continue;
+    heard.add(dieReceipt(first, side, tick));
+    const pair = first.data.pair;
+    if (typeof pair !== "string" || !pair) continue;
+    const mate = world.things.list.find(t => t !== first && t.data.pair === pair && flyingDie(t, tick));
+    // Even dice of the same pair can leave two different hands together.
+    if (!mate || SIDES.some(s => world.hands.more[s].lastHeld === mate.id && world.hands.more[s].letGoAt === tick)) continue;
+    heard.add(dieReceipt(mate, side, tick));
+  }
+};
+
 /**
  * The throws of this tick: every row of world.things.happened that says a thing hit a man, where the thing is
  * one a hand of the player let go no longer than FLIGHT_SECONDS ago. A thing a man threw, a card Sal
@@ -119,6 +148,7 @@ const releasedAt = (world: Readonly<World>, id: string, flights?: ReadonlyMap<st
  * checked the release. Keep the physical card for the act but count the grip once, even across ticks.
  */
 export const throwsHeard = (world: Readonly<World>, tick: number, tickHz: number, heard: Set<string>, flights?: Map<string, number>): HeardThrow[] => {
+  recordDice(world, tick, heard);
   const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
   const out: HeardThrow[] = [];
   for (const row of rows) {
@@ -128,9 +158,26 @@ export const throwsHeard = (world: Readonly<World>, tick: number, tickHz: number
     // keeping the actual striking id below. A cancelled flight (-1) stays cancelled.
     const coin = thing?.kind === "quarter" ? thing.data : undefined;
     const singles = thing?.kind === "firecracker" && thing.data?.made === row.id ? flights : undefined;
-    const letGoAt = typeof coin?.quarterAt === "number" ? coin.quarterAt : row.cardThrow?.tick ?? releasedAt(world, row.id, singles);
+    let letGoAt = typeof coin?.quarterAt === "number" ? coin.quarterAt : row.cardThrow?.tick ?? releasedAt(world, row.id, singles);
+    let dieSide: HandSide | undefined;
+    if (thing?.kind === "die") {
+      const at = thing.data.throwTick;
+      if (typeof at === "number" && flyingDie(thing, at)) {
+        dieSide = SIDES.find(side => heard.has(dieReceipt(thing, side, at)));
+        if (!dieSide) continue;
+        letGoAt = at;
+      } else {
+        // Standalone, unmarked direct-hit reads predate the table's flight
+        // stamps. Never infer a mate this way or accept a cancelled flight.
+        if (flights || at !== undefined || thing.data.restTick !== undefined || thing.data.thrown !== undefined ||
+            thing.heldBy !== null || thing.where !== "table" || !thing.asleep ||
+            !SIDES.some(s => world.hands[s].tracked && world.hands.more[s].lastHeld === thing.id &&
+              world.hands.more[s].letGoAt === letGoAt)) continue;
+      }
+    }
     if (!Number.isInteger(letGoAt) || letGoAt < 0 || letGoAt > tick || tick - letGoAt > FLIGHT_SECONDS * tickHz) continue;
-    const key = typeof coin?.quarterThrow === "string" ? `${coin.quarterThrow}@${letGoAt}:${row.on}` : `${row.cardThrow?.held ?? row.id}@${letGoAt}`;
+    const key = dieSide ? `dice:${dieSide}@${letGoAt}:${row.on}` :
+      typeof coin?.quarterThrow === "string" ? `${coin.quarterThrow}@${letGoAt}:${row.on}` : `${row.cardThrow?.held ?? row.id}@${letGoAt}`;
     if (heard.has(key)) continue;
     let act = thing ? actOfThrownThing(thing, row.on) : null;
     if (!act) continue;
