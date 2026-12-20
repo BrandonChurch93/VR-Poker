@@ -1235,8 +1235,19 @@ const paymentFan = (world: Readonly<World>, t: Thing, move: HandMove, leaves: nu
     const incoming = Math.min(OVER.stepM, hyp3(at[0] - prior[0], at[1] - prior[1], at[2] - prior[2])) - 1e-9;
     rows.push({ piece, at, incoming, touch: on.steps.touch, to: on.move.to, end: landingTickOf(on.move, on.steps, hz) });
   }
-  if (rows.length !== move.of || rows.every(r => r.touch === rows[0]!.touch)) return null;
+  if (rows.length !== move.of) return null;
   const h = kindOf("stack").size[1];
+  const column = rows.every(r => r.touch === rows[0]!.touch);
+  // A single grip can also split onto two level places. Its two independent
+  // rises would squeeze out the lower layer. Only carry a real column, and
+  // only when the bottom settles first; never repair a coincident hold here.
+  if (column) {
+    if (rows.length !== 2) return null;
+    const [bottom, top] = rows.slice().sort((a, b) => a.at[1] - b.at[1]);
+    if (Math.abs(top!.at[1] - bottom!.at[1] - h) > 1e-9 || top!.to[1] !== bottom!.to[1] ||
+        bottom!.end >= top!.end || !stacksMeet(bottom!.at[0], bottom!.at[2], fin(bottom!.piece.data.fromYaw),
+          top!.at[0], top!.at[2], fin(top!.piece.data.fromYaw))) return null;
+  }
   const first = Math.min(...rows.map(r => r.end));
   const span = first - leaves - 2; // from the separating step to above the heap
   if (span <= 0) return null;
@@ -1252,7 +1263,7 @@ const paymentFan = (world: Readonly<World>, t: Thing, move: HandMove, leaves: nu
   const rise = Math.min(cruise, ...rows.map((r, i) => r.at[1] + Math.sqrt(Math.max(0, r.incoming ** 2 - launch ** 2)) - i * h));
   // Carry all layers high over the roll, then let the common base
   // approach the heap before closing up the gaps between columns.
-  const approach = Math.max(...rows.map((r, i) => r.to[1] - i * h));
+  const approach = Math.max(...rows.map((r, i) => r.to[1] - i * h)) + (column ? h : 0);
   const up = Math.max(cruise - rise, 2 * (cruise - approach) / span);
   let ease = 1;
   // Reject an incompatible permutation (two touching layers would have
@@ -1287,9 +1298,12 @@ const paymentFan = (world: Readonly<World>, t: Thing, move: HandMove, leaves: nu
   const axis = (k: 0 | 2, dir: number) => tick >= first ? row.to[k] - dir * drift :
     (row.at[k] + dir * launch) * (1 - u) + (row.to[k] - dir * tail) * u;
   const base = tick === leaves + 1 ? rise : cruise - Math.max(0, 2 * s - 1) * (cruise - approach);
-  const y = tick >= first ? row.to[1] : base + rank * h;
+  // The upper stack keeps one layer of clearance while turning into its
+  // own place. Its original rotation runs to its own landing, not the first.
+  const y = tick >= first ? row.to[1] + (column ? rank * h : 0) : base + rank * h;
   const yaw = fin(t.data.fromYaw);
-  return { p: [axis(0, dx), y, axis(2, dz)], q: qLying(yaw + u * turnOnWay(fin(t.data.toYaw) - yaw, 0), true) };
+  const turn = column ? 1 - (1 - (tick - leaves) / (row.end - leaves)) ** 2 : u;
+  return { p: [axis(0, dx), y, axis(2, dz)], q: qLying(yaw + turn * turnOnWay(fin(t.data.toYaw) - yaw, 0), true) };
 };
 
 /** More than 0 while `changeLandsAt` reads the drawing ahead for the tick a stack lies. */
