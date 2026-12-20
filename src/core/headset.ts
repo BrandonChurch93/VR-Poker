@@ -16,6 +16,7 @@
 import type { ShowcaseConfig } from "./config";
 import type { HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "./world";
 import { controllerHand } from "../hands/sources/controllers";
+import { handsTuning } from "../hands/tuning";
 import { poseFromXR, jointsFromXR, trackedHand, type XRFrameLike, type XRHandLike } from "../hands/sources/tracked";
 import { commonField } from "./eyes";
 
@@ -124,6 +125,21 @@ export const headsetSource = (read: (tick: number, world: Readonly<World>) => He
   let last = first;
   const kinds: Record<HandSide, "tracked" | "controller" | "lost"> = { left: "lost", right: "lost" };
   const kindOf = (h: HeadsetHand) => (h.joints && h.joints.length >= 25 * 7 ? "tracked" : h.grip ? "controller" : "lost");
+  const waitForOpen = { left: false, right: false };
+  const sample = (side: HandSide, given: HeadsetHand, world: Readonly<World>) => {
+    const previous = last.hands[side];
+    const hand = headsetHand(side, given, previous);
+    const before = kinds[side];
+    kinds[side] = kindOf(given);
+    // A closed trigger taking over from joints (or vice versa) is not a fresh
+    // press on a held thing. Keep a trigger-only grip in the gap between let-go
+    // and work until the new source opens. Never interrupt an ongoing press.
+    const { releasePinch, grabPinch } = handsTuning;
+    if (!hand.tracked || hand.pinch <= releasePinch || !world.hands?.[side]?.holds) waitForOpen[side] = false;
+    else if (before !== "lost" && before !== kinds[side] && previous.pinch < grabPinch) waitForOpen[side] = true;
+    if (waitForOpen[side]) hand.pinch = Math.min(hand.pinch, (releasePinch + grabPinch) / 2);
+    return hand;
+  };
   return {
     // The name is the kind the tick's hands were: the contract has no name for a mix, and the tracked hand wins.
     get name() {
@@ -132,10 +148,8 @@ export const headsetSource = (read: (tick: number, world: Readonly<World>) => He
     kinds: () => ({ ...kinds }),
     at(tick, world) {
       const f = read(tick, world) ?? { head: null, left: noHeadsetHand(), right: noHeadsetHand() };
-      kinds.left = kindOf(f.left);
-      kinds.right = kindOf(f.right);
       const field = f.headsetField ?? last.headsetField;
-      last = { tick, head: f.head ?? last.head, hands: { left: headsetHand("left", f.left, last.hands.left), right: headsetHand("right", f.right, last.hands.right) }, presses: [] };
+      last = { tick, head: f.head ?? last.head, hands: { left: sample("left", f.left, world), right: sample("right", f.right, world) }, presses: [] };
       if (field) last.headsetField = field;
       return last;
     },
@@ -165,8 +179,13 @@ export const readHeadsetFrame = (frame: XRHeadsetFrameLike, sources: Iterable<XR
   for (const source of sources) {
     if (source.handedness !== "left" && source.handedness !== "right") continue;
     const hand = out[source.handedness];
-    const joints = jointsFromXR(frame, source.hand, space);
-    if (joints) hand.joints = joints;
+    if (source.hand) {
+      const joints = jointsFromXR(frame, source.hand, space);
+      if (joints) hand.joints = joints;
+      // A palm grip can outlive a missing fingertip. It is not an open
+      // controller: only a separate source may supply the fallback grip.
+      continue;
+    }
     const pose = source.gripSpace && frame.getPose ? frame.getPose(source.gripSpace, space) : null;
     if (pose) {
       const { position: p, orientation: q } = pose.transform;
