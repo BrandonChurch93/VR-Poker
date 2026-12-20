@@ -137,11 +137,12 @@ for (const route of ["tap","abort","back","switch","E-before","E-after","far","h
           if(!state().houseReach)fail("missed withdrawal");
           key("Tab");
         }
+        expected.push("shop.card.put");
         rest();
         if(route==="rank"||route==="house"){
           const o=route==="rank"?rank:house;
           phase="recenter";point([...o.p]);if(had)fail("early grip");
-          if(o===house)expected.push("shop.card.pick");
+          if(o===house)expected.push("shop.card.pick","shop.card.put");
           take(o);push({type:"up"});rest();
         }
       }
