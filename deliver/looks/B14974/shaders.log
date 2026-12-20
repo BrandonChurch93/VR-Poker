@@ -1,0 +1,50 @@
+Sun Dec 20 16:51:34 MST 2026
+8dbc489c426a2e03a72cf280bca3b5bd2347cb0d
+Filesystem     1K-blocks    Used Available Use% Mounted on
+/dev/root       25793428 8561244  16954188  34% /
+npm test -- tests/room.shaders.test.ts estimate 4m cap 8m clean
+
+> vr-poker@0.0.0 test
+> vitest run tests/room.shaders.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B14974[39m
+
+[90mstdout[2m | tests/room.shaders.test.ts
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+[90mstdout[2m | tests/room.shaders.test.ts[2m > [22m[2mroom WebGL2 shader compile and link check (M178)[2m > [22m[2mcompiles and links every rough room program with walls and a developed photo drawn
+[22m[39m[room.shaders] tier=rough compiled=142 linked=71 shaderErrors=0 consoleShaderErrors=0 wallRgb=[117,84,60] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ [31m❯[39m [30m[46m browser [49m[39m tests/room.shaders.test.ts [2m([22m[2m2 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 398401[2mms[22m[39m
+     [33m[2m✓[22m[39m compiles and links every rough room program with walls and a developed photo drawn [33m 38365[2mms[22m[39m
+[31m     [31m×[31m compiles and links every film room program with walls and a developed photo drawn[39m[33m 360033[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[46m browser [49m[39m tests/room.shaders.test.ts[2m > [22mroom WebGL2 shader compile and link check (M178)[2m > [22mcompiles and links every film room program with walls and a developed photo drawn
+[31m[1mError[22m: Test timed out in 360000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".[39m
+[36m [2m❯[22m tests/room.shaders.test.ts:[2m162:5[22m[39m
+    [90m160|[39m   // its own deadline so a slow first boot never eats the other's test…
+    [90m161|[39m   [35mfor[39m ([35mconst[39m tier [35mof[39m [[32m"rough"[39m[33m,[39m [32m"film"[39m] [35mas[39m [33mTier[39m[]) {
+    [90m162|[39m     it(`compiles and links every ${tier} room program with walls and a…
+    [90m   |[39m     [31m^[39m
+    [90m163|[39m       [35mconst[39m r [33m=[39m [35mawait[39m [34mcheckTier[39m(tier)[33m;[39m
+    [90m164|[39m       console[33m.[39m[34mlog[39m(
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 16:51:40
+[2m   Duration [22m 408.42s[2m (transform 6.13s, setup 0ms, import 9.63s, tests 398.40s, environment 0ms)[22m
+
+
+real	6m53.916s
+user	0m16.694s
+sys	0m4.057s
+exit=1
+Sun Dec 20 16:58:29 MST 2026

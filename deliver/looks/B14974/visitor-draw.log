@@ -1,0 +1,10 @@
+Sun Dec 20 16:52:33 MST 2026
+8dbc489c426a2e03a72cf280bca3b5bd2347cb0d
+Filesystem     1K-blocks    Used Available Use% Mounted on
+/dev/root       25793428 8741372  16774060  35% /
+tools/visitor.mjs --address http://127.0.0.1:17474/site/ --seed 1987 --out ../guest74 estimate 10m cap 20m clean
+visitor: http://127.0.0.1:17474/site/?seed=1987
+  first view after 10.9 s, seated after 24.9 s (measures of this machine); seed 1987
+  tick   3923  ante: ante: 1 stack carried past the line (stack.You.14)
+  tick   4821  before_draw: check: Space knocks on the felt
+  tick   5656  draw: keep all five: Space knocks with the free hand while the other holds the cards
