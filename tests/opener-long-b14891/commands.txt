@@ -1,0 +1,10 @@
+[["move",[-0.83,0.15],22],["down",2],["move",[-0.08,0.95],45],["up",22],["key","Tab",2,12]]
+[["move","stack.You.14",80],["down",95],["move",[-0.065,0.74,0.074],130],["up",160],["step",2600,"prompt"],["mark","ante-result"]]
+[["step",60],["key","Tab",2,10],["move","card.3",50],["down",90],["key","KeyF",3,65],["key","Tab",2,10],["up",15],["shot","04-fan"]]
+[["move",[-0.1,0.74,0.30],36],["key","Space",3,75],["step",2500,"prompt"],["move","card.10",39],["down",65],["mark","picked"]]
+[["go",[-0.04,0.74,0.08],5,9,30],["up",30],["shot","05-discard"],["move",[-0.24,0.74,0.38],180],["step",2900,"prompt"],["mark","drawn"]]
+[["step",130],["move","stack.You.12",40],["down",65],["mark","chips1"],["move",[-0.05,0.74,0.08],85],["up",35],["move","stack.You.13",45],["down",65],["mark","chips2"]]
+[["move",[0.03,0.74,0.08],80],["up",32],["move",[-0.24,0.74,0.38],150],["step",2100,"prompt"],["mark","paid"]]
+[["key","Tab",2,10],["move","card.6",50],["down",20],["move",[0.08,0.74,0.40],70],["up",115],["mark","fan-rest"]]
+[["move","card.3",40],["down",85],["key","KeyF",3,37],["key","KeyF",3,37],["key","KeyF",3,37],["move",[0,0.74,0.30],70],["up",50],["move",[0.25,0.74,0.38],130],["shot","06-show"],["step",3500,"prompt"],["mark","end"]]
+done
