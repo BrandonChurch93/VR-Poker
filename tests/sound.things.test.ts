@@ -12,7 +12,7 @@ import { createEngine } from "../src/core/engine";
 import { createRandom } from "../src/core/random";
 import { makeSystems } from "../src/core/systems";
 import { emptyWorld, noTurn, stillInputs, type Ctx, type SoundEvent, type Thing, type ThingHappening, type Vec3, type World } from "../src/core/world";
-import { HAND, TABLE, hold, kindOf, makeThing, release, system as tableSystem } from "../src/scenes/table";
+import { HAND, TABLE, cardOfThing, dealCard, hold, kindOf, makeThing, pathEnd, release, reservedForDealer, system as tableSystem } from "../src/scenes/table";
 import { mouthOf } from "../src/scenes/table/peanut";
 import { SOUND } from "../src/sound/book";
 import { PLAYED_AHEAD, PLAYED_BY_A_LOOSE_THING, loadRank } from "../src/sound/loader";
@@ -114,7 +114,6 @@ const CASES: Case[] = [
   { name: "a die tossed onto the felt (it lands three times)", go: (r) => r.letGo(r.own("die"), [0.1, Y + 0.2, 0.4], [-0.2, -0.3, -1.5]), hears: ["dice.roll"] },
   { name: "a die pushed off the table's edge", go: (r) => r.letGo(r.own("die"), [0, Y + 0.3, 0.5], OFF_EDGE), hears: ["dice.floor"] },
   { name: "a die thrown at the wall", go: (r) => r.letGo(r.own("die"), [0, Y + 0.5, 0.5], [0, 2, 8]), hears: ["drop.wall", "dice.floor"] },
-  { name: "a card of the deck thrown off the table", go: (r) => r.letGo(r.any("card"), [0, Y + 0.3, 0.6], [0, 1, 4]), hears: ["cards.floor"] },
   { name: "a second glass let go over the rail", go: (r) => r.letGo(r.made("glass", { fill: 0.5 }), [0, Y + 0.2, TABLE.radius - 0.04], [0, 0, 0]), hears: ["glass.down_wood"] },
   { name: "a second glass let go over the felt", go: (r) => r.letGo(r.made("glass", { fill: 0.5 }), [0, Y + 0.15, 0.1], [0, 0, 0]), hears: ["glass.down_felt"] },
   // The table breaks a glass that meets the floor at BREAK.hardMps or more (src/scenes/table/things.ts, Dec 15, 2026):
@@ -168,6 +167,49 @@ describe("a loose thing sounds where it lands (src/sound/things.ts)", () => {
       expect(silent.said.length, "the table says the same with and without the sounds").toBe(r.said.length);
     });
   }
+
+  it("a card still in the dealer's deck cannot be held or thrown and makes no floor sound", () => {
+    const r = room();
+    const card = r.any("card");
+    const position = [...card.p];
+    expect(card.data.spot).toBe("deck");
+    expect(reservedForDealer(r.world.things, card)).toBe(true);
+    expect(() => r.letGo(card, [0, Y + 0.3, 0.6], [0, 1, 4])).toThrowError(`${card.id} cannot be held`);
+    r.step(300);
+    expect(card).toMatchObject({ heldBy: null, where: "table", p: position, data: { spot: "deck" } });
+    expect(r.said.filter(({ h }) => h.id === card.id && h.what === "landed" && h.on === "floor")).toEqual([]);
+    expect(r.heard()).toEqual([]);
+  });
+
+  it("a dealt card thrown off the table: cards.floor once at the landing tick, position and force", () => {
+    const toss = (r: Room) => {
+      // Deal the same card the deck test could not lift. Let the table finish its flight and slide.
+      const card = r.any("card");
+      expect(dealCard(r.world.things, cardOfThing(card), "You", 2, r.now(), clock)).toBe(card);
+      r.step(pathEnd(card) - r.now() + 1);
+      expect(card).toMatchObject({ owner: "You", where: "table", asleep: true, data: { spot: "row", slot: 2 } });
+      expect(reservedForDealer(r.world.things, card)).toBe(false);
+      const start = r.now();
+      r.letGo(card, [0, Y + 0.3, 0.6], [0, 1, 4]);
+      const floors = r.said.filter(({ tick, h }) => tick >= start && h.id === card.id && h.what === "landed" && h.on === "floor");
+      expect(floors).toHaveLength(1);
+      expect(floors[0]!.h.speed).toBeGreaterThan(0);
+      return floors[0]!;
+    };
+    const r = room();
+    const floor = toss(r);
+    line("a dealt card thrown off the table", r);
+    const heard = r.heard();
+    expect(heard.map(h => h.id)).toEqual(["cards.floor"]);
+    expect(heard[0]).toMatchObject({ tick: floor.tick, at: floor.h.at });
+    expect(r.world.sound.events.filter(e => e.id === "cards.floor").map(e => e.action)).toEqual(["play"]);
+    levelHolds(heard[0]!, floor.h.speed);
+    eachOnItsRow(r);
+    const silent = room([]);
+    expect(toss(silent)).toEqual(floor);
+    expect(silent.heard()).toEqual([]);
+    expect(silent.said).toEqual(r.said);
+  });
 
   it("a peanut brought to the player's mouth: peanut.crunch on the tick it is eaten, at his mouth, at plain force", () => {
     const r = room();
