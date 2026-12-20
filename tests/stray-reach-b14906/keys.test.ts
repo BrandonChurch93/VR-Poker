@@ -37,7 +37,7 @@ it("cash leaves the player's seat: measure both arms of every seated man at the 
     const ease=(x:number)=>{const u=Math.max(0,Math.min(1,x));return u*u*(3-2*u);};
     const watch=new THREE.Quaternion();
     const rightward=new THREE.Quaternion().setFromEuler(new THREE.Euler(-.26,-1.46,0,"YXZ"));
-    setSource({name:"seat and joints",at(tick,world){
+    setSource({name:hands.name,at(tick,world){
       const input=hands.at(tick,world);
       if(input.presses.length || input.hands.left.holds!==undefined || input.hands.right.holds!==undefined)
         throw Error("not a finger-only input");
