@@ -61,4 +61,18 @@ timeout 21m ./node_modules/.bin/vitest run --maxWorkers=1 --no-file-parallelism 
 timeout 21m ./node_modules/.bin/vitest run --maxWorkers=1 --no-file-parallelism --reporter=verbose tests/table.{pot*,bought-pot,slideback}.test.ts
 ```
 
-Stock batches still underway. No result inferred from progress.
+## Stock checks: failures retained
+
+**Not all green.** The 14:29:55 pot and obstacle run passed 74/74 in eight files, exit 0 in 486.225 s (pot.log). This includes potstep, pot-glass, potfree, potheap, potpushed, potsplit, bought-pot and slideback. The separate reserve suite reported five failures in the unchanged tests/men.reserve-payment.test.ts:
+
+- Donnie, both rough and film: expected two stacks at tick 62317; found zero.
+- Vince, seed 93: expected one landed stack for the 78636 case; found zero.
+- Vince, seed 1987, both rough and film: expected six stacks at tick 61189 with mvSince 61188; found zero. The event-located payment proof for these IDs observed mvSince 61012. These tests use different setups; the latter does not prove the former or explain all failures.
+
+No expectations were moved or disabled. Raw interim stock logs include these messages. Additional ledger-only subset started 14:38:09 within the original cash window because the earlier batch was still exercising lengthy award and hand scenarios:
+
+```sh
+timeout 13m ./node_modules/.bin/vitest run --maxWorkers=1 --no-file-parallelism --reporter=verbose tests/table.{startmoney,moneydrop,paid*,allin-refunds,change-call,changelands,debit-tick,owed-reserve,far-wager,heldpush,pilesapart}.test.ts tests/cash-takeback tests/floor-cash-visible tests/replay-order
+```
+
+Other stock batches still underway. Partial logs are not full passes.
