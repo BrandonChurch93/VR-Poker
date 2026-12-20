@@ -91,6 +91,8 @@ export interface RoomTransientState {
   flareBurnSounding: boolean;
   /** The spray's one voice (spray.stream) sounds: the tick the stream was last asked for; null while it does not sound (the lead's B3537 (3)). */
   sprayStreamAskedTick: number | null;
+  sprayStreamThing: string | null;
+  sprayStreamSince: number | null;
   prints: CameraPrint[];
   nextPrintSeq: number;
   lastCameraFlashTick: number | null;
@@ -158,6 +160,8 @@ export const createRecoveryState = (): RecoveryState => ({
     clippersCutting: false,
     flareBurnSounding: false,
     sprayStreamAskedTick: null,
+    sprayStreamThing: null,
+    sprayStreamSince: null,
     prints: [],
     nextPrintSeq: 1,
     lastCameraFlashTick: null,
@@ -348,6 +352,8 @@ export const resetRecoveryForNewNight = (state: RecoveryState): void => {
     clippersCutting: false,
     flareBurnSounding: false,
     sprayStreamAskedTick: null,
+    sprayStreamThing: null,
+    sprayStreamSince: null,
     prints: [],
     nextPrintSeq: 1,
     lastCameraFlashTick: null,

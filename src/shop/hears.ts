@@ -23,7 +23,7 @@ import { lensOf, manInLens } from "./printpicture";
 import { HELD_AT_AXIS } from "../scenes/table/things";
 import { rocketBottle } from "../scenes/table/rocket-bottle";
 import { flightStaysOverTheTop, launchPartAvailable, rocketBusy, ROCKET_FLIGHT } from "./rocket";
-import { manInStream } from "./stream";
+import { manInStream, SPRAY_EMIT_SECONDS } from "./stream";
 import { boughtUidOf, heldLitLighterOf, pointOfThing, workingEnd } from "./things";
 
 /** What a thrown thing that hit a man is to the shop: a use of one of the eighteen, or a hand on a man. */
@@ -471,6 +471,8 @@ export interface WorkMemory {
   armed: Record<HandSide, string | null>;
   /** One hit per man per uninterrupted squeeze, even when the stream crosses him again. */
   squeezing: Record<HandSide, { id: string; hit: Set<ManName> } | null>;
+  /** Plain spray only. A squeeze through a flame is a single puff, not a repeating ignition. */
+  mist: Record<HandSide, { id: string; afterBurst: number; hit: Set<ManName> } | null>;
   /** Things switched on, opened, or with the pin pulled or the fuse lit, by id. */
   on: Set<string>;
   /** The clippers that run, by id: when no hand holds them any more they are off and their voice ends. */
@@ -536,6 +538,7 @@ export interface WorkMemory {
 export const newWorkMemory = (): WorkMemory => ({
   armed: { left: null, right: null },
   squeezing: { left: null, right: null },
+  mist: { left: null, right: null },
   on: new Set(),
   buzzing: new Set(),
   lighterAt: new Map(),
@@ -753,8 +756,10 @@ const motorAtWick = (world: Readonly<World>, flame: Thing, wick: Vec3, mem: Work
  * the tick's inputs; writes `mem` alone. `c` is the config of the engine the uses go to (left out: the default):
  * the rocket's flight is as many ticks long as that engine makes it (the lead's B6063 (5)).
  */
-export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | undefined, mem: WorkMemory, c?: ShowcaseConfig, orders?: Map<WorkedUse, string>): WorkedUse[] => {
+export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | undefined, mem: WorkMemory, c?: ShowcaseConfig, orders?: Map<WorkedUse, string>, streams?: WorkedUse[]): WorkedUse[] => {
   const out: WorkedUse[] = [];
+  // A heartbeat is not another use. One keyed voice: prefer the same can until its hand lets go.
+  let stream: { id: string; on: ManName | null; hit: Set<ManName> } | undefined;
   const placeOf = (side: HandSide, thing: Thing): Vec3 => {
     const held = world.hands?.more?.[side]?.thing?.p;
     return isPlace(held) ? held : thing.p;
@@ -798,8 +803,17 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     const pinch = Number.isFinite(raw) ? raw : 0;
     const settled = Number(world.hands?.[side]?.gripBlend) >= 1;
     const spraying = mem.squeezing[side];
-    const lost = thing?.kind === "extinguisher" && (!world.hands[side].tracked ||
-      world.hands.more?.[side]?.awaitingOpen || !Number.isFinite(inputs?.hands?.[side]?.pinch));
+    const grip = world.hands.more?.[side];
+    const lost = ((thing?.kind === "extinguisher" || thing?.kind === "hairspray") && (!world.hands[side].tracked ||
+      grip?.awaitingOpen || !Number.isFinite(inputs?.hands?.[side]?.pinch))) ||
+      (thing?.kind === "hairspray" && (inputs?.hands?.[side]?.tracked === false || thing.heldBy !== side || thing.where !== "hand" ||
+        boughtUidOf(thing) !== thing.id || thing.data?.broken ||
+        grip?.recovering || grip?.recoveryStep || !isPlace(grip?.thing?.p) || !Array.isArray(grip?.thing?.q) ||
+        grip.thing.q.length !== 4 || !grip.thing.q.every(Number.isFinite) || Math.abs(Math.hypot(...grip.thing.q) - 1) > 1e-5 ||
+        !Number.isFinite(world.hands[side].gripBlend)));
+    const mist = mem.mist[side];
+    if (mist && (thing?.kind !== "hairspray" || thing.id !== mist.id || lost || !settled || pinch <= handsTuning.releasePinch))
+      mem.mist[side] = null;
     if (spraying && (thing?.id !== spraying.id || lost || !settled || pinch <= handsTuning.releasePinch)) {
       mem.squeezing[side] = null;
       // Both hands share the room's one blast loop.
@@ -914,7 +928,7 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     }
     // THE HAIRSPRAY AND THE EXTINGUISHER ARE AIMED (the lead's B8380; src/shop/stream.ts): the man is the one the
     // stream from the nozzle is on, as the hand holds the thing on this tick, and not the one the thing is near.
-    // A burst is aimed on closing; the extinguisher continues to follow the held horn.
+    // A burst is aimed on closing; a continuing stream follows the held nozzle.
     const aimedAt = (): ManName | null => {
       const held = heldPose(side, thing);
       return manInStream(world, { kind: thing.kind, p: held.p, q: held.q });
@@ -941,7 +955,23 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
       case "hairspray":
         if (worked) {
           const on = aimedAt();
+          mem.mist[side] = inFlame ? null : {
+            id, afterBurst: world.tick + secondsToTicks(SPRAY_EMIT_SECONDS, c), hit: new Set(on ? [on] : []),
+          };
           out.push(inFlame ? { item: "hairspray", kind: "spray_through_flame", men: on ? [on] : [] } : { item: "hairspray", kind: "spray", men: on ? [on] : [] });
+        } else if (streams && mist && mem.mist[side] === mist) {
+          // The first puff can sweep across another face before the continuous sound starts.
+          if (world.tick < mist.afterBurst) {
+            const on = aimedAt();
+            if (on && !mist.hit.has(on)) {
+              mist.hit.add(on);
+              const contact: WorkedUse = { item: "hairspray", kind: "spray", men: [on], contactOnly: true };
+              orders?.set(contact, id);
+              streams.push(contact);
+            }
+          } else if (!stream || world.shop?.sprayStream?.thing === id) {
+            stream = { id, on: aimedAt(), hit: mist.hit };
+          }
         }
         break;
       case "flare":
@@ -1236,6 +1266,14 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
       else if (mem.tonicWaited.get(id)?.man !== man) mem.tonicWaited.set(id, { man, way: mem.tonicGone.get(id)?.way ?? 0 });
     }
     mem.at.set(id, (waits ? null : man) ?? (cameTo !== null && stillAt(world, cameTo, here) ? cameTo : null));
+  }
+  if (streams && stream) {
+    const { id, on, hit } = stream;
+    const men = on && !hit.has(on) ? [on] : [];
+    if (on) hit.add(on);
+    const use: WorkedUse = { item: "hairspray", kind: "spray", stream: true, men };
+    orders?.set(use, id);
+    streams.push(use);
   }
   // A string can stay where Sal slid it. Keep the two-hand uses above independent:
   // only a lone held flame, not a second worked tool or an anonymous script flame.

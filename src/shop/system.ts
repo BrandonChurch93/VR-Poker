@@ -386,7 +386,7 @@ const giveUse = (engine: ShopEngine, action: ItemUseAction, named: string | null
     : (named !== null ? engine.buying.looseItems.find((l) => l.uid === named && mine(l)) : undefined) ?? engine.buying.looseItems.find(mine);
   // A cap struck by hand is never an anonymous strike on the newest spare.
   if ((action.item === "flare" || action.item === "firecrackers") && exact !== null && !loose) return;
-  if (action.item === "firecrackers" && !scripted && exact === null) return;
+  if ((action.item === "firecrackers" || action.item === "hairspray") && !scripted && (exact === null || !loose || loose.broken)) return;
   if (mounted && (!loose || loose.uid !== named || order !== named || !engine.recovery.room.lighterLit)) return;
   engine.useItem(action, loose ? { uid: loose.uid, kind: loose.itemId, ...(scripted ? { scripted: true } : {}) } : null, named, mounted);
 };
@@ -670,6 +670,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   const baseConfig = options.config ?? defaultConfig;
   const answers = new LastSteps();
   const orders = new Map<WorkedUse, string>();
+  const streams: WorkedUse[] = [];
   // A standalone shop without the game's hook has neither lines nor physical confirmations.
   const deferAnswer = options.shopMomentPending ? answers.add : undefined;
   let engine: ShopEngine = withTheTablesAnswer(createShopEngine({ config: baseConfig, startTick: 0, deferAnswer }));
@@ -826,6 +827,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       touch = createCardTouchReader(ctx.config);
       soundCursor = engine.syncWorld(world, soundCursor);
       delete world.shop.lighterThing;
+      delete world.shop.sprayStream;
     },
     step(world: World, inputs: Inputs, tick: number): void {
       // Sync live player money from the game's real table pile every tick (kit/13-SHOP.md:39-40).
@@ -849,6 +851,9 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         if (h.kind === "night_started" && safeTick > 0) {
           answers.clear();
           delete world.shop.propFrost;
+          delete world.shop.sprayStream;
+          workMemory.mist.left = workMemory.mist.right = null;
+          workMemory.armed.left = workMemory.armed.right = null;
           engine.onNewNight();
           flameOwner = undefined;
           coinMemory = newCoinMemory();
@@ -964,7 +969,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         }
         // What the hand that holds a thing did with it: the index finger closed on it anew, or it came to a man.
         orders.clear();
-        for (const heard of worksHeard(world, inputs, workMemory, engine.config, orders)) {
+        streams.length = 0;
+        for (const heard of worksHeard(world, inputs, workMemory, engine.config, orders, streams)) {
           // The launch's name of the thing held to the flame goes beside the use, not in it (B6023 (3)).
           const named = heard.item === "bottle_rocket" && heard.kind === "launch" && typeof heard.thing === "string" ? heard.thing : null;
           const use: ItemUseAction = named === null ? heard : { item: "bottle_rocket", kind: "launch" };
@@ -986,6 +992,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
             if (use.item === "lighter" && use.kind === "flick") engine.raiseTableName("lighter.flick");
           }
         }
+        // Continue the loop without recording hundreds of new trigger presses.
+        for (const use of streams) if (usableNow(engine, use.item)) giveUse(engine, use, null, orders.get(use));
         // A roll of quarters the hand brought down on the table's rail: the table's own row "struck" on "rail".
         // The roll that was struck is the one cracked (its order's id), where it is loose and Vince has not taken it.
         for (const roll of strikesHeard(world)) {

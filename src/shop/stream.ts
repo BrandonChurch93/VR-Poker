@@ -28,6 +28,9 @@ export const STREAM: Readonly<Record<"hairspray" | "extinguisher", { readonly ra
   hairspray: { rangeM: 1.6, halfDeg: 6 },
   extinguisher: { rangeM: 2.0, halfDeg: 8 },
 };
+/** The burst emits for 0.2 s, then its last puffs drift. Only a longer press needs a sustained voice. */
+export const SPRAY_BURST_SECONDS = 0.6;
+export const SPRAY_EMIT_SECONDS = SPRAY_BURST_SECONDS / 3;
 /** How wide each stream is at the end of its range, metres across (what is drawn of it ends that wide: src/shop/uses.ts). */
 export const STREAM_WIDE_M: Readonly<Record<"hairspray" | "extinguisher", number>> = {
   hairspray: 2 * STREAM.hairspray.rangeM * Math.tan((STREAM.hairspray.halfDeg * Math.PI) / 180),

@@ -88,6 +88,7 @@ import {
   CLIPPERS_CUT_KEY,
   FLARE_BURN_KEY,
   SPRAY_STREAM_KEY,
+  spraySource,
   stopClippersBuzz,
   stopClippersCut,
   stopFlareBurn,
@@ -623,7 +624,11 @@ export class ShopEngine {
     // THE NIGHT WENT ON PAST A GAG'S LAST TICK (onGagEnd; the lead's B3586 (1)): the take is named longer than the
     // gag. The loops stopped there whose source still runs are asked for again, each under its key.
     if (this.heldOver.length > 0 && this.tick >= this.heldOverFrom) {
-      for (const h of this.heldOver) if (this.loopRuns(h.id)) this.sounds.push({ ...h, tick: this.tick });
+      for (const h of this.heldOver) {
+        if (h.key === SPRAY_STREAM_KEY && (this.recovery.room.sprayStreamAskedTick !== baseTick ||
+            h.source !== spraySource(this.recovery.room.sprayStreamThing))) continue;
+        if (this.loopRuns(h.id)) this.sounds.push({ ...h, tick: this.tick });
+      }
       this.heldOver = [];
     }
     this.stepTheTakeOff(gate);
@@ -773,6 +778,15 @@ export class ShopEngine {
         if (!live || (this.crackersPulled.get(uid) ?? 0) >= CRACKERS_ON_A_STRING || (this.roomThings && !string))
           return { effect: { events: [], sounds: [], notes: ["string_unavailable"], blocked: true }, resolutions: [] };
       }
+    }
+    if (action.item === "hairspray" && heldItem && !heldItem.scripted && this.roomThings) {
+      const uid = heldItem.uid;
+      const owned = heldItem.kind === action.item && this.buying.looseItems.some(l =>
+        l.uid === uid && l.itemId === action.item && !l.broken && !l.confiscatedByVince);
+      if (!owned || !this.roomThings.some(t => inTheRoom(t) && t.kind === action.item &&
+          t.id === uid && t.data?.bought === uid && !t.data.broken && t.where === "hand" &&
+          (t.heldBy === "left" || t.heldBy === "right")))
+        return { effect: { events: [], sounds: [], notes: ["can_unavailable"], blocked: true }, resolutions: [] };
     }
     // Decide Vince's dodge BEFORE applying any physical mark (hair cut, frost, wet, etc.) or sound (kit/13-SHOP.md:104).
     if (this.temper.vinceDodgingThisHand) {
@@ -1217,7 +1231,7 @@ export class ShopEngine {
       ["clip.cut", "clippers", CLIPPERS_CUT_KEY, false],
       ["clip.buzz", "clippers", CLIPPERS_BUZZ_KEY, false],
       ["flare.burn", "flare", FLARE_BURN_KEY, false],
-      ["spray.stream", "hairspray", SPRAY_STREAM_KEY, false],
+      ["spray.stream", spraySource(this.recovery.room.sprayStreamThing), SPRAY_STREAM_KEY, false],
     ];
     const toGo = Number.isFinite(ticksToGo) ? Math.max(0, Math.floor(ticksToGo)) : 0;
     const from = this.tick + toGo + 1;
@@ -1797,6 +1811,10 @@ export class ShopEngine {
     nowHair.vinceHairCut = hair.vinceHairCut;
     shop.hair = keptRecord(nowHair, shop.hair);
     shop.lighterLit = this.recovery.room.lighterLit;
+    // Keep long squeezes drawable after their play row leaves the renderer's bounded lookback.
+    const { sprayStreamSince: since, sprayStreamThing: thing } = this.recovery.room;
+    if (since === null || this.heldOver.some(h => h.key === SPRAY_STREAM_KEY)) delete shop.sprayStream;
+    else if (shop.sprayStream?.since !== since || shop.sprayStream.thing !== thing) shop.sprayStream = { since, thing };
     if (this.recovery.room.extinguisherBlasting) {
       if (!this.blastShown || this.blastShown.until !== null) this.blastShown = { since: this.tick, until: null };
     } else if (this.blastShown && this.blastShown.until === null) {
@@ -1840,14 +1858,16 @@ export class ShopEngine {
     for (let i = fromSoundIndex; i < this.sounds.length; i++) {
       const s = this.sounds[i];
       // The strike starts at the very same flare as the light. Keep the burn's moving source for the
-      // player, including a resumed loop. Other shop sounds keep their existing source-kind contract.
+      // player, including a resumed loop. A named spray keeps its exact can even on a one-shot or a stop.
       const flare = (s.id === "flare.burn" || s.id === "flare.strike") && shop.flare?.thing;
       const atFlare = flare && world.things.list.some(t => t.id === flare && t.kind === "flare")
         ? THING_SOURCE + flare : null;
       const placement = resolveSoundPlacement(atFlare ?? s.source, world, this.config);
+      const atCan = (s.id === "spray.burst" || s.id === "spray.stream" || s.id === "fire.ball") &&
+        s.source?.startsWith(THING_SOURCE) ? s.source : null;
       addSound(world, {
         id: s.id,
-        source: atFlare && s.id === "flare.burn" ? atFlare : placement.source,
+        source: atFlare && s.id === "flare.burn" ? atFlare : atCan ?? placement.source,
         ...(placement.at ? { at: placement.at } : {}),
         ...(s.kind ? { kind: s.kind } : {}),
         ...(s.action ? { action: s.action } : {}),

@@ -1127,6 +1127,8 @@ export interface ShopSlice {
   lighterLit: boolean;
   /** Which held lighter owns that flame, when known. Absent for a script with no hand flick. */
   lighterThing?: string;
+  /** The active nozzle, even when the first sound row is older than the effects log. */
+  sprayStream?: { thing: string | null; since: number };
   /** The extinguisher's blast, kept three seconds past its end while the cloud clears, or null. */
   blast: ShopBlast | null;
   /** The tick of the camera's last flash tonight, or null. */

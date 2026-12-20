@@ -7,6 +7,7 @@
 // whose own engine never saw the take's presses):
 //   world.shop.lighterLit, world.shop.blast, world.shop.flashTick   the shop's own rows (src/shop/engine.ts);
 //   world.shop.burningStrings   remaining counts and positions when each fuse caught; older takes use sound rows.
+//   world.shop.sprayStream      the active nozzle and its start, even after a minute of uninterrupted spray.
 //   world.shop.rocket    the shop's word of a launched rocket (src/shop/rocket.ts): its fire, pop and smoke are laid
 //                        on the path that word gives, on the ticks it gives;
 //   world.sound.events   the night's sound rows: the shop asks for `spray.burst`, `spray.stream` (a loop under one
@@ -28,7 +29,7 @@ import { config, type ShowcaseConfig } from "../core/config";
 import type { SoundEvent, Thing, Vec3, World } from "../core/world";
 import { BLAST_CLOUD_CLEAR_SECONDS, hash01 } from "./flare";
 import { ROCKET_FLIGHT, rocketPoseAt, shopRocketOf, type ShopRocket } from "./rocket";
-import { STREAM, STREAM_WIDE_M } from "./stream";
+import { SPRAY_BURST_SECONDS, SPRAY_EMIT_SECONDS, STREAM, STREAM_WIDE_M } from "./stream";
 import { axisOfThing, inTheRoom, litLighterOf, pointOfThing, WORKING_END, workingEnd } from "./things";
 export { litLighterOf };
 
@@ -49,7 +50,7 @@ export const USES_LOOK = {
   flameGlowM: 0.2,
   flameGlowAlpha: 0.1,
   /** One burst of spray: how long its mist is seen, how far it reaches, how wide it ends. */
-  burstSeconds: 0.6,
+  burstSeconds: SPRAY_BURST_SECONDS,
   // (the reach and the width at its end are the rule's own: src/shop/stream.ts, the lead's B8380. Before it the mist
   // went 0.34 m and ended 0.15 wide, and the man was the one the can was near.)
   sprayReachM: STREAM.hairspray.rangeM,
@@ -133,6 +134,13 @@ export const thingOfUse = (world: Readonly<World>, kind: string, near: Vec3 | nu
   return best;
 };
 
+// A named can never falls back to an unrelated spare. Unnamed, recorded gags keep their original placement.
+const sprayCan = (world: Readonly<World>, row: SoundEvent | null, owner?: string | null): Thing | null => {
+  const id = owner ?? (row?.source?.startsWith("thing:") ? row.source.slice(6) : null);
+  if (id === null) return thingOfUse(world, "hairspray", row?.at ?? null);
+  return world.things?.list?.find(t => inTheRoom(t) && t.id === id && t.kind === "hairspray" && !t.data?.broken) ?? null;
+};
+
 /** Where the lighter's flame stands (the top of the wick of the lit lighter), or null when no flame is up. */
 export const flameAtOf = (world: Readonly<World>): Vec3 | null => {
   const t = litLighterOf(world);
@@ -161,7 +169,8 @@ const lookBack = (world: Readonly<World>, now: number, hz: number): Found => {
     if (row.tick > now) continue;
     switch (row.id) {
       case "spray.burst":
-        if (row.action === "play" && !found.burst) found.burst = row;
+        // A stopped stream has already consumed its opening burst. Do not resurrect that burst on release.
+        if (row.action === "play" && !streamSeen && !found.burst) found.burst = row;
         break;
       case "spray.stream":
         if (!streamSeen) {
@@ -248,13 +257,15 @@ export const usePieces = (world: Readonly<World>, now: number, put: PutPiece, c:
 
   // ---- the hairspray's mist: one burst, or the stream while the nozzle is held down ----
   const burstAge = rows.burst ? (now - rows.burst.tick) / hz : Infinity;
-  const streaming = rows.streamSince !== null;
+  const live = world.shop.sprayStream && world.shop.sprayStream.since <= now ? world.shop.sprayStream : null;
+  const streaming = live !== null || rows.streamSince !== null;
   if (streaming || burstAge < L.burstSeconds) {
     const row = streaming ? rows.streamSince : rows.burst;
-    const can = thingOfUse(world, "hairspray", row?.at ?? null);
+    const can = sprayCan(world, row, live?.thing);
     const end = can ? workingEnd(can) : null;
     if (end) {
-      const since = (now - (row as SoundEvent).tick) / hz;
+      const since = (now - (live?.since ?? row!.tick)) / hz +
+        (live?.thing ? Math.round(hz * SPRAY_EMIT_SECONDS) / hz : 0);
       const life = 0.4;
       for (let i = 0; i < L.sprayPuffs; i++) {
         const offset = (i / L.sprayPuffs) * life;
@@ -262,7 +273,7 @@ export const usePieces = (world: Readonly<World>, now: number, put: PutPiece, c:
         if (round < 0) continue;
         const born = offset + round * life;
         // A burst sends mist out for a third of its time; what is out then drifts on and thins.
-        if (!streaming && born > L.burstSeconds / 3) continue;
+        if (!streaming && born > SPRAY_EMIT_SECONDS) continue;
         const u = (since - born) / life;
         if (u < 0 || u >= 1) continue;
         const far = L.sprayReachM * (1 - (1 - u) * (1 - u));
@@ -290,7 +301,7 @@ export const usePieces = (world: Readonly<World>, now: number, put: PutPiece, c:
   if (rows.fire) {
     const age = (now - rows.fire.tick) / hz;
     if (age >= 0 && age < L.fireSmokeSeconds) {
-      const can = thingOfUse(world, "hairspray", rows.fire.at ?? null);
+      const can = sprayCan(world, rows.fire);
       const end = can ? workingEnd(can) : null;
       // It starts at the flame it was sprayed through when that flame is still up, else at the nozzle.
       const from = flameAtOf(world) ?? (end ? end.at : finite3(rows.fire.at) ? rows.fire.at : null);
