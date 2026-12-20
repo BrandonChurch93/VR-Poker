@@ -19,6 +19,7 @@ import { PEANUT_REPLY, peanutMeet } from "../table/peanut";
 import { coinStepAt, coverOf, gestureAt, gestureFree, gestureStep, handFree, stroke } from "./gesture";
 import { FAN_WAY_TICKS, fanUpOf } from "../table/cards";
 import { cashPoseAt } from "./cashplay";
+import { handbackPoseAt } from "../sal/puppet/handback";
 import { guardPoseAt } from "./guardplay";
 import { directionFor } from "./physicals";
 import { contactPlace } from "./contactbeats";
@@ -284,7 +285,7 @@ export function linePoseAt(world: Readonly<BodyWorld>, man: ManName, tick: numbe
     const caught = caughtAtPot(world, tick, k);
     if (caught) return caught;
   }
-  return spoken(world, man, tick, k);
+  return spoken(world, man, tick, k) ?? handbackPoseAt(world, man, tick, k);
 }
 
 const bone = (root: THREE.Object3D, name: string) => {

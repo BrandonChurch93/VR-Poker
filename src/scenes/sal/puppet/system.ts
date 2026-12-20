@@ -46,6 +46,7 @@ import { ACTIONS, LOOK_VARIANTS, PLAIN_MOVE, PUSH_LEAST_TICKS, pushVariantFor, r
 import { drawRoundOf, placeAndCount, rowSeconds } from "./rowseconds";
 import { HOMING_STEPS, type Character } from "./character";
 import { forgetRest, keepRest, keptRest } from "./rides";
+import { uncoverHandback, stepHandback } from "./handback";
 import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "./pose";
 import { lateWhy, limitOf, noteDrawn, within, type Timer } from "./limit";
 import { seatedHead } from "./rest";
@@ -955,6 +956,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     delete s.gesture;
     delete s.replies;
     delete s.catchMotion;
+    delete s.handback;
     delete s.coinFrom;
     delete s.dip;
     delete s.startledBefore;
@@ -1936,9 +1938,13 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
 
   return { name: ch.unit, slot: "men", init, build, draw,
     step(world, inputs, tick, ctx) {
+      const s = world.men[me];
+      if (s.handback) uncoverHandback(s);
       step(world, inputs, tick, ctx);
       if (me !== "Vince") stepWitness(world, me, tick + 1, ctx.config,
         me === "Donnie" ? ticksToFiller(world) : null, sirenStartTick(world) !== null);
+      if (s.handback || world.things.happened.some(e => e.what === "came_back" && e.on === me))
+        stepHandback(world, me, tick + 1, ctx, () => lookPointOf("You", ch, s, world, ctx));
     },
   };
 };

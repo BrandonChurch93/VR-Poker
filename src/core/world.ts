@@ -436,6 +436,11 @@ export interface ManState {
     id: string; kind: "dart" | "roll" | "throw"; side: "L" | "R"; since: number;
     release?: { at: Vec3; tick: number };
   };
+  /** A free hand on a returning stray. Keep his ordinary aim underneath for the next simulation step. */
+  handback?: {
+    id: string; since: number; leaves: number; at: Vec3; share: number; player?: Vec3;
+    rest?: { lookAt: string | null; lookPoint: Vec3; handR?: Vec3 };
+  };
   /** Donnie's last drawn reach when a poker move took his hand away
    * from the loose quarters. This is a pose, not a receipt. */
   coinFrom?: { at: Vec3; share: number };

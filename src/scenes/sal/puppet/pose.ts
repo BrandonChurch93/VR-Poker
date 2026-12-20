@@ -484,6 +484,7 @@ export const poseOf = (s: ManState, tick: number, seed: number, ch: Character, c
   const sz = sizesOf(ch, c);
   const me = index(ch.name);
   const told = toldAt(s, bt, ch, c);
+  if (s.handback?.rest && s.handR) told.R = s.handR;
   const quiet = s.tells.includes("donnie_goes_quiet");
 
   // The idle life, laid on top: a shift of weight now and then, the breath, a restless knee.
