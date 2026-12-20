@@ -86,14 +86,38 @@ export const actOfThrownThing = (thing: Pick<Thing, "kind" | "data">, man: ManNa
 
 const SIDES: readonly HandSide[] = ["left", "right"];
 
+// A hand may release another thing before its single lands. Read the release on its own tick,
+// never again from a stale lastHeld. At most two entries can start per tick; expire even misses.
+export const trackCrackerFlights = (world: Readonly<World>, tick: number, tickHz: number, flights: Map<string, number>): void => {
+  for (const [id, at] of flights) {
+    if (at > tick || tick - at > FLIGHT_SECONDS * tickHz) flights.delete(id);
+  }
+  for (const side of SIDES) {
+    const hand = world.hands?.[side], more = world.hands?.more?.[side];
+    if (hand?.holds) flights.delete(hand.holds);
+    if (!hand?.tracked || more?.letGoAt !== tick || !more.lastHeld) continue;
+    const t = world.things.list.find(t => t.id === more.lastHeld);
+    if (t?.kind === "firecracker" && t.data?.made === t.id && t.heldBy === null && t.where !== "away") flights.set(t.id, tick);
+  }
+};
+
+// Single-tick readers without flight history still see the hand's own last release.
+const releasedAt = (world: Readonly<World>, id: string, flights?: ReadonlyMap<string, number>): number => {
+  if (flights) return flights.get(id) ?? -1;
+  return Math.max(...SIDES.map(side => {
+    const more = world.hands?.more?.[side];
+    return more && more.lastHeld === id && Number.isInteger(more.letGoAt) && more.letGoAt >= 0 ? more.letGoAt : -1;
+  }));
+};
+
 /**
  * The throws of this tick: every row of world.things.happened that says a thing hit a man, where the thing is
- * the one a hand of the player let go last, no longer than FLIGHT_SECONDS ago. A thing a man threw, a card Sal
+ * one a hand of the player let go no longer than FLIGHT_SECONDS ago. A thing a man threw, a card Sal
  * dealt and a thing that fell by itself are no throw of the player's. `heard` holds the flights already
  * answered ("<thing>@<tick let go>") and is added to here. For a thrown fan the table has already
  * checked the release. Keep the physical card for the act but count the grip once, even across ticks.
  */
-export const throwsHeard = (world: Readonly<World>, tick: number, tickHz: number, heard: Set<string>): HeardThrow[] => {
+export const throwsHeard = (world: Readonly<World>, tick: number, tickHz: number, heard: Set<string>, flights?: Map<string, number>): HeardThrow[] => {
   const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
   const out: HeardThrow[] = [];
   for (const row of rows) {
@@ -102,12 +126,8 @@ export const throwsHeard = (world: Readonly<World>, tick: number, tickHz: number
     // Each member can hit independently. Count one answer per man for a handful,
     // keeping the actual striking id below. A cancelled flight (-1) stays cancelled.
     const coin = thing?.kind === "quarter" ? thing.data : undefined;
-    const letGoAt = typeof coin?.quarterAt === "number" ? coin.quarterAt : row.cardThrow?.tick ?? Math.max(
-      ...SIDES.map((side) => {
-        const more = world.hands?.more?.[side];
-        return more && more.lastHeld === row.id && Number.isInteger(more.letGoAt) && more.letGoAt >= 0 ? more.letGoAt : -1;
-      }),
-    );
+    const singles = thing?.kind === "firecracker" && thing.data?.made === row.id ? flights : undefined;
+    const letGoAt = typeof coin?.quarterAt === "number" ? coin.quarterAt : row.cardThrow?.tick ?? releasedAt(world, row.id, singles);
     if (!Number.isInteger(letGoAt) || letGoAt < 0 || letGoAt > tick || tick - letGoAt > FLIGHT_SECONDS * tickHz) continue;
     const key = typeof coin?.quarterThrow === "string" ? `${coin.quarterThrow}@${letGoAt}:${row.on}` : `${row.cardThrow?.held ?? row.id}@${letGoAt}`;
     if (heard.has(key)) continue;
@@ -127,7 +147,8 @@ export const throwsHeard = (world: Readonly<World>, tick: number, tickHz: number
     // The ball off Sal's HEAD is its own row of the rule (use.ball.head.sal; src/shop/items.ts): the place the
     // table says it hit him is on his head as drawn, grown by the ball's own radius and BALL_ON_HEAD_M.
     if ("use" in act && act.use.item === "ball" && act.use.kind === "throw_at_man" && row.on === "Sal" && ballOnHead(world, "Sal", row.at)) act = { use: { ...act.use, hitHead: true } };
-    heard.add(key);
+    if (singles) singles.delete(row.id);
+    else heard.add(key);
     out.push({ thing: row.id, letGoAt, man: row.on, act });
   }
   return out;
@@ -146,11 +167,11 @@ export const CRACKER_GOES_OFF_MPS = 2;
 /**
  * The crackers of this tick that the player threw and that came down on the floor, the table, a wall or a thing
  * ("pull one off and throw it", kit/13-SHOP.md, section 5): every row "landed" or "hit" of world.things.happened,
- * not on a man, of a pulled-off cracker a hand of the player let go last, no longer than FLIGHT_SECONDS ago, at
+ * not on a man, of a pulled-off cracker a hand of the player let go no longer than FLIGHT_SECONDS ago, at
  * CRACKER_GOES_OFF_MPS or faster. One set down or let fall a finger's width is not thrown. `heard` is the same
- * memory as throwsHeard's: one flight is answered once, at a man or where it came down.
+ * memory as throwsHeard's for standalone reads. In play both consume the same live flight.
  */
-export const crackersLanded = (world: Readonly<World>, tick: number, tickHz: number, heard: Set<string>): HeardCracker[] => {
+export const crackersLanded = (world: Readonly<World>, tick: number, tickHz: number, heard: Set<string>, flights?: Map<string, number>): HeardCracker[] => {
   const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
   const out: HeardCracker[] = [];
   for (const row of rows) {
@@ -159,16 +180,12 @@ export const crackersLanded = (world: Readonly<World>, tick: number, tickHz: num
     const thing = world.things.list.find((t) => t.id === row.id);
     const made = thing?.data?.made;
     if (!thing || thing.kind !== "firecracker" || thing.where === "away" || typeof made !== "string" || made.length === 0) continue;
-    const letGoAt = Math.max(
-      ...SIDES.map((side) => {
-        const more = world.hands?.more?.[side];
-        return more && more.lastHeld === row.id && Number.isInteger(more.letGoAt) && more.letGoAt >= 0 ? more.letGoAt : -1;
-      }),
-    );
-    if (letGoAt < 0 || tick - letGoAt > FLIGHT_SECONDS * tickHz) continue;
+    const letGoAt = releasedAt(world, row.id, flights);
+    if (letGoAt < 0 || letGoAt > tick || tick - letGoAt > FLIGHT_SECONDS * tickHz) continue;
     const key = `${row.id}@${letGoAt}`;
     if (heard.has(key)) continue;
-    heard.add(key);
+    if (flights) flights.delete(row.id);
+    else heard.add(key);
     out.push({ thing: row.id, made });
   }
   return out;

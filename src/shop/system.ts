@@ -39,7 +39,7 @@ import type { WorkedUse } from "./hears";
 import { cameraAtSnap } from "./printpicture";
 import * as tableScene from "../scenes/table";
 import { handsOfPress, HANDS_PRESS, IN_THE_ROOM_FROM_THE_START, SHOP_GAGS, USE_PRESS, useOfPress, type GagStep } from "./gags";
-import { crackersLanded, cutterHeard, grabsHeard, newNoiseMemory, newWorkMemory, noisesHeard, peanutsEatenCount, peanutsInGlassHeard, poursHeard, strikesHeard, throwsHeard, touchesHeard, worksHeard } from "./hears";
+import { crackersLanded, cutterHeard, grabsHeard, newNoiseMemory, newWorkMemory, noisesHeard, peanutsEatenCount, peanutsInGlassHeard, poursHeard, strikesHeard, throwsHeard, touchesHeard, trackCrackerFlights, worksHeard } from "./hears";
 import { cashSpendOf } from "../scenes/table/cashkept";
 import { HAND_CUTS, stopClippersBuzz, stopClippersCut, type ItemUseAction } from "./items";
 import { rocketLiesOnTheFelt, shopRocketOf } from "./rocket";
@@ -755,6 +755,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   let byHands: HeardByHands[] = [];
   /** The flights of thrown things already answered (src/shop/hears.ts): "<thing id>@<tick the hand let go>". */
   let heardThrows = new Set<string>();
+  const crackerFlights = new Map<string, number>();
   let workMemory = newWorkMemory();
   let noiseMemory = newNoiseMemory();
   let stickMemory = newStickMemory();
@@ -886,6 +887,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       refused = [];
       byHands = [];
       heardThrows = new Set();
+      crackerFlights.clear();
       workMemory = newWorkMemory();
       noiseMemory = newNoiseMemory();
       stickMemory = newStickMemory();
@@ -943,6 +945,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           workMemory.cuttingVoices.clear();
           workMemory.clipKept.clear();
           engine.onNewNight();
+          crackerFlights.clear();
           flameOwner = undefined;
           coinMemory = newCoinMemory();
           vincePeanuts = 0;
@@ -992,11 +995,12 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       }
 
       // What the player's hands threw at a man (src/shop/hears.ts): the table's own row "hit" on a man's name, of
-      // the thing a hand let go last. It is given to the engine as the press of that use or hand would have been.
+      // a thing a hand let go. It is given to the engine as the press of that use or hand would have been.
       if (!gate.nightOver) {
         const note = (by: HeardByHands["by"], act: ItemUseAction | { kind: string; man: ManName }) => byHands.push({ tick: safeTick, by, what: "item" in act ? `${act.item}.${act.kind}` : `${act.kind}.${act.man}` });
         let ballHand: Vec3 | null = null;
-        for (const thrown of throwsHeard(world, safeTick, engine.config.clock.tickHz, heardThrows)) {
+        trackCrackerFlights(world, safeTick, engine.config.clock.tickHz, crackerFlights);
+        for (const thrown of throwsHeard(world, safeTick, engine.config.clock.tickHz, heardThrows, crackerFlights)) {
           note("throw", "hand" in thrown.act ? thrown.act.hand : thrown.act.use);
           if ("hand" in thrown.act) {
             const outcome = engine.handOnMan(thrown.act.hand);
@@ -1035,7 +1039,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           else engine.handOnMan({ kind: "throw_other", man: thrown.man });
         }
         // A pulled-off cracker the hand threw that came down on anything but a man: it goes off where it is.
-        for (const cracker of crackersLanded(world, safeTick, engine.config.clock.tickHz, heardThrows)) {
+        for (const cracker of crackersLanded(world, safeTick, engine.config.clock.tickHz, heardThrows, crackerFlights)) {
           if (!engine.crackerWentOff(cracker.made, cracker.thing)) continue;
           byHands.push({ tick: safeTick, by: "throw", what: "firecrackers.single_lands" });
           engine.joltOfTick(crackerJolt(placeOfThing(world, cracker.thing)));

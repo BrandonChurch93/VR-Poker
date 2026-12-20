@@ -4,7 +4,7 @@ import { config } from "../../src/core/config";
 import { headsetSource } from "../../src/core/headset";
 import { stillInputs, type HandSide, type ThingHappening, type Pose, type Vec3 } from "../../src/core/world";
 import { add, sub, dist, scale, norm, lerp3, qSlerp, rot, qMul, qAxis } from "../../src/hands/math";
-import { CRACKER_GOES_OFF_MPS, FLIGHT_SECONDS } from "../../src/shop/hears";
+import { CRACKER_GOES_OFF_MPS, FLIGHT_SECONDS, trackCrackerFlights } from "../../src/shop/hears";
 import { HAND } from "../../src/hands/skeleton";
 import { cardPoseOfWorld, cardStateOfWorld, cardPointOfUv, indexTipOf, fingerOnCard } from "../../src/shop/touch";
 import { getHouseCardLayout } from "../../src/shop/card";
@@ -141,6 +141,14 @@ const play = (target: "Sal" | "floor" | "regrip", intervene: boolean) => {
     trigger.left = 0;
     step(1);
     expect(w.hands.more.left).toMatchObject({ lastHeld: b.id, letGoAt: second });
+    // Replay the observed release into a separate reader. A stale lastHeld cannot renew it.
+    const flights = new Map<string, number>(), hz = config.clock.tickHz;
+    const last = second + FLIGHT_SECONDS * hz;
+    trackCrackerFlights(w, second, hz, flights);
+    trackCrackerFlights(w, last, hz, flights);
+    expect(flights.get(b.id)).toBe(second);
+    trackCrackerFlights(w, last + 1, hz, flights);
+    expect(flights.size).toBe(0);
   }
   step(60);
   const hit = contacts.find(h => h.id === a.id && (h.what === "hit" || h.what === "landed"))!;
