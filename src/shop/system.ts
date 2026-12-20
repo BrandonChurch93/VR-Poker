@@ -1133,7 +1133,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           engine.raiseTableName("peanut.eat");
         }
         // A glass or a bottle the hand poured out at a man: the table's own row "spill".
-        for (const { man, act, order } of poursHeard(world, workMemory)) {
+        for (const { man, act, order } of poursHeard(world, workMemory, engine.config)) {
           note("pour", "hand" in act ? act.hand : act.use);
           if ("hand" in act) engine.handOnMan(act.hand);
           else if (usableNow(engine, act.use.item)) {

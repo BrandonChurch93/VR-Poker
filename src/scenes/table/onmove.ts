@@ -1212,6 +1212,100 @@ const potShoulder = (t: Thing, leaves: number, tick: number, p: Vec3): void => {
   p[along] -= Math.sign(axis) * Math.min(by / 2, (8 - n) * STEPS.stepMostM / 20);
   p[along === 0 ? 2 : 0] += Math.sign(shift) * by;
 };
+// A payment gathered in separate grips can leave as adjacent columns.
+// Independent obstacle rises flatten those columns into a single layer.
+// Keep a rigid translation until the columns separate vertically; only then
+// turn and fan out. A lower place in the heap can have a LATER landing:
+// bring the lower stack under its cover before that cover touches down,
+// leaving the last small slide to finish on the original tick.
+const paymentFan = (world: Readonly<World>, t: Thing, move: HandMove, leaves: number, tick: number): Pose | null => {
+  const list = world.things.list;
+  const hz = config.clock.tickHz;
+  const rows: { piece: Thing; at: Vec3; incoming: number; touch: number; to: Vec3; end: number }[] = [];
+  for (const piece of list) {
+    const d = piece.data;
+    if (piece.kind !== "stack" || d.mvSeat !== move.seat || d.mvKind !== move.kind ||
+        d.mvFirst !== move.first || d.mvSince !== move.actionSince) continue;
+    const on = withNamedTouch(world, piece, stepsOnMove(list, piece), tick);
+    if (!on || on.alone || on.move.fromHand || on.move.ownBreak !== undefined || on.steps.letGo !== leaves ||
+        on.steps.touch >= leaves || on.steps.arriveBy !== undefined || (on.move.cutAt !== null && on.move.cutAt < leaves) ||
+        hyp2(on.move.from[0], on.move.from[2]) <= TABLE.feltRadius || fin(d.turns) !== 0) return null;
+    const at = placeOnMove(on.move, on.steps, leaves, hz).p;
+    const prior = placeOnMove(on.move, on.steps, leaves - 1, hz).p;
+    const incoming = Math.min(OVER.stepM, hyp3(at[0] - prior[0], at[1] - prior[1], at[2] - prior[2])) - 1e-9;
+    rows.push({ piece, at, incoming, touch: on.steps.touch, to: on.move.to, end: landingTickOf(on.move, on.steps, hz) });
+  }
+  if (rows.length !== move.of) return null;
+  const h = kindOf("stack").size[1];
+  const column = rows.every(r => r.touch === rows[0]!.touch);
+  // A single grip can also split onto two level places. Its two independent
+  // rises would squeeze out the lower layer. Only carry a real column, and
+  // only when the bottom settles first; never repair a coincident hold here.
+  if (column) {
+    if (rows.length !== 2) return null;
+    const [bottom, top] = rows.slice().sort((a, b) => a.at[1] - b.at[1]);
+    if (Math.abs(top!.at[1] - bottom!.at[1] - h) > 1e-9 || top!.to[1] !== bottom!.to[1] ||
+        bottom!.end >= top!.end || !stacksMeet(bottom!.at[0], bottom!.at[2], fin(bottom!.piece.data.fromYaw),
+          top!.at[0], top!.at[2], fin(top!.piece.data.fromYaw))) return null;
+  }
+  const first = Math.min(...rows.map(r => r.end));
+  const span = first - leaves - 2; // from the separating step to above the heap
+  if (span <= 0) return null;
+  rows.sort((a, b) => a.to[1] - b.to[1] || a.at[1] - b.at[1] || a.touch - b.touch);
+  const center = rows[0]!.at;
+  const dist = hyp2(center[0], center[2]);
+  if (!dist) return null;
+  const dx = -center[0] / dist, dz = -center[2] / dist;
+  const launch = STEPS.goLeastFirstStepM;
+  // Less than the gap between distinct places in the heap (HEAP.gapM).
+  const tail = OVER.sideM / 2;
+  const cruise = Math.max(TABLE.feltY + kindOf("roll").size[1] + h / 2 + OVER.clearM, ...rows.map(r => r.to[1]));
+  const rise = Math.min(cruise, ...rows.map((r, i) => r.at[1] + Math.sqrt(Math.max(0, r.incoming ** 2 - launch ** 2)) - i * h));
+  // Carry all layers high over the roll, then let the common base
+  // approach the heap before closing up the gaps between columns.
+  const approach = Math.max(...rows.map((r, i) => r.to[1] - i * h)) + (column ? h : 0);
+  const up = Math.max(cruise - rise, 2 * (cruise - approach) / span);
+  let ease = 1;
+  // Reject an incompatible permutation (two touching layers would have
+  // to exchange order), or a short route that cannot fit the step budget.
+  for (const [i, r] of rows.entries()) {
+    for (let j = 0; j < i; j++) {
+      const lower = rows[j]!;
+      if (lower.at[1] + h > r.at[1] + 1e-9 &&
+          stacksMeet(lower.at[0], lower.at[2], fin(lower.piece.data.fromYaw), r.at[0], r.at[2], fin(r.piece.data.fromYaw))) return null;
+      if (lower.to[1] + h > r.to[1] + 1e-9 &&
+          stacksMeet(lower.to[0], lower.to[2], fin(lower.piece.data.toYaw), r.to[0], r.to[2], fin(r.piece.data.toYaw))) return null;
+    }
+    const length = whole2(r.at, r.to);
+    const speed = (length + launch + tail) / span;
+    if (r.incoming < launch || rise + i * h < r.at[1] ||
+        hyp2(speed, up) > OVER.stepM || hyp2(tail, approach + i * h - r.to[1]) > OVER.stepM) return null;
+    ease = Math.min(ease, Math.sqrt(OVER.stepM ** 2 - up ** 2) / speed - 1);
+    // Keep the ordinary route around taller standing obstacles, e.g. a
+    // drink moved into the payment lane. The fan only clears a roll.
+    const start = fin(r.piece.data.fromYaw);
+    const turn = turnOnWay(fin(r.piece.data.toYaw) - start, 0);
+    if (list.some(g => g.where === "table" && !g.data.path && g.heldBy === null &&
+        g.p[1] + halfOf(g) + h / 2 > cruise + i * h && !rows.some(row => row.piece === g) &&
+        comesOverOnWay(r.at, r.to, length, start, turn, g, reachOf(r.piece), kindOf("stack").size))) return null;
+  }
+  const rank = rows.findIndex(r => r.piece.id === t.id);
+  if (rank < 0) return null;
+  const row = rows[rank]!;
+  const s = Math.min(1, (tick - leaves - 1) / span);
+  const u = s + ease * s * (1 - s);
+  const drift = tail * ((row.end - tick) / (row.end - first + 1)) ** 2;
+  const axis = (k: 0 | 2, dir: number) => tick >= first ? row.to[k] - dir * drift :
+    (row.at[k] + dir * launch) * (1 - u) + (row.to[k] - dir * tail) * u;
+  const base = tick === leaves + 1 ? rise : cruise - Math.max(0, 2 * s - 1) * (cruise - approach);
+  // The upper stack keeps one layer of clearance while turning into its
+  // own place. Its original rotation runs to its own landing, not the first.
+  const y = tick >= first ? row.to[1] + (column ? rank * h : 0) : base + rank * h;
+  const yaw = fin(t.data.fromYaw);
+  const turn = column ? 1 - (1 - (tick - leaves) / (row.end - leaves)) ** 2 : u;
+  return { p: [axis(0, dx), y, axis(2, dz)], q: qLying(yaw + turn * turnOnWay(fin(t.data.toYaw) - yaw, 0), true) };
+};
+
 /** More than 0 while `changeLandsAt` reads the drawing ahead for the tick a stack lies. */
 let planning = 0;
 const onMoveOwn = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<string, DrawnOnMove | null>, bare = false): DrawnOnMove | null => {
@@ -1230,6 +1324,12 @@ const onMoveOwn = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<st
   const late = !bare && tick >= lands && comesDownLate(t, move, tick, lands);
   if (tick >= lands && worldDone && !late) return null;
   const at = placeOnMove(move, steps, tick, tickHz);
+  if (!bare && at.part === "goes" && t.kind === "stack" && move.of > 1 && !on.alone &&
+      (move.kind === "ante" || move.kind === "bet" || move.kind === "raise" || move.kind === "call") &&
+      !move.fromHand && move.ownBreak === undefined && tick > steps.letGo && hyp2(move.from[0], move.from[2]) > TABLE.feltRadius) {
+    const fan = paymentFan(world, t, move, steps.letGo, tick);
+    if (fan) return { ...fan, part: "goes", hidden: false };
+  }
   const isCard = t.kind === "card";
   const toYaw = fin(t.data.toYaw, 0);
   const aligned = move.fromHand && steps.split && tick >= steps.touch && (move.cutAt === null || move.cutAt >= steps.touch);

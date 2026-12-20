@@ -6,7 +6,7 @@
 // (src/core/world.ts, ThingHappening). The hands already say which thing a hand let go last and on which tick
 // (world.hands.more[side].lastHeld and letGoAt). This file reads the two together and names the use or the hand
 // on a man that a press would have named. The shop writes neither slice.
-import type { ShowcaseConfig } from "../core/config";
+import { config, type ShowcaseConfig } from "../core/config";
 import type { HandSide, Inputs, Thing, Vec3, World } from "../core/world";
 import type { ManName } from "../game/events";
 import { HEAD_GATE_LEAN } from "../hands/head-ball";
@@ -16,6 +16,7 @@ import donnieHead from "../scenes/donnie/built/head.json";
 import { carriedGlassOf, GLASS_ID, mayCarryOn } from "../scenes/table/glasshold";
 import { kindOf } from "../scenes/table/kinds";
 import { eyesOf } from "../scenes/table/layout";
+import { POUR } from "../scenes/table/pour";
 import { keysPressed, newKeysOn, type KeysOn } from "./boomkeys";
 import { deckPlaying, deliveredDeck, previewDeck } from "./decks";
 import { isManName, secondsToTicks } from "./catalog";
@@ -27,7 +28,7 @@ import { HELD_AT_AXIS, insideASolid } from "../scenes/table/things";
 import { rocketBottle } from "../scenes/table/rocket-bottle";
 import { flightStaysOverTheTop, launchPartAvailable, rocketBusy, ROCKET_FLIGHT } from "./rocket";
 import { manInStream, nozzleOf, SPRAY_EMIT_SECONDS, STREAM, streamRead } from "./stream";
-import { boughtUidOf, heldLitLighterOf, inTheRoom, pointOfThing, workingEnd } from "./things";
+import { boughtUidOf, heldLitLighterOf, inTheRoom, pointOfThing, SHOP_MODEL_OF_KIND, workingEnd } from "./things";
 
 /** What a thrown thing that hit a man is to the shop: a use of one of the eighteen, or a hand on a man. */
 export type HeardAct = { readonly use: ItemUseAction } | { readonly hand: HandOnManAction };
@@ -111,6 +112,67 @@ const releasedAt = (world: Readonly<World>, id: string, flights?: ReadonlyMap<st
   }));
 };
 
+// Unlike cards and dice, a dart has no table flight stamp. The table does
+// stamp each purchased piece at pickup (sayTaken). Witness the same grip
+// through release, before another release can replace the hand's lastHeld.
+// Structured keys are separate from the cracker's plain made-row ids.
+const dartKey = (t: Thing, grip?: HandSide) =>
+  JSON.stringify(["dart", t.id, boughtUidOf(t), t.data.takenTick, grip ?? null]);
+
+const recordDarts = (world: Readonly<World>, tick: number, flights: Map<string, number>): void => {
+  for (const t of world.things.list) {
+    if (t.kind !== "dart" || !boughtUidOf(t) || typeof t.data.takenTick !== "number") continue;
+    const key = dartKey(t);
+    if (t.owner !== "You" || !Number.isSafeInteger(t.data.takenTick) || t.data.takenTick < 0 || t.data.takenTick > tick) {
+      flights.delete(key);
+      continue;
+    }
+    const free = t.where === "air" && !t.asleep && !t.data.path && t.heldBy === null &&
+      !SIDES.some(s => world.hands[s].holds === t.id);
+    if (!free) flights.delete(key);
+    for (const side of SIDES) {
+      const hand = world.hands[side], more = world.hands.more[side];
+      if (!hand.tracked || more.recovering || more.recoveryStep || more.grabbedAt !== t.data.takenTick) continue;
+      if (hand.holds === t.id && t.where === "hand" && t.heldBy === side) {
+        flights.set(dartKey(t, side), tick);
+      } else if (free && hand.holds === null && more.lastHeld === t.id && more.letGoAt === tick &&
+          more.sentTo?.tick !== tick && flights.get(dartKey(t, side)) === tick - 1) {
+        flights.delete(dartKey(t, side));
+        flights.set(key, tick);
+      }
+    }
+  }
+};
+
+// dieLetGo removes data.with, but stamps both members of the grip. Capture
+// that evidence on release, not on impact: the other die may already be at
+// rest, and the same hand may have let go of something else by then.
+const flyingDie = (die: Thing, at: number): boolean =>
+  die.kind === "die" && die.data.throwTick === at && die.data.thrown === true &&
+  die.data.restTick === undefined && !die.data.path && !die.asleep && die.heldBy === null &&
+  (die.where === "air" || die.where === "table" || die.where === "floor");
+
+// The night already owns one hearing set. A launch receipt is valid only
+// for this member's current throwTick (takeMateAlong clears it on regrip).
+const dieReceipt = (die: Thing, side: HandSide, at: number) =>
+  JSON.stringify(["die", side, at, die.data.pair, die.id]);
+
+const recordDice = (world: Readonly<World>, tick: number, heard: Set<string>): void => {
+  for (const side of SIDES) {
+    const more = world.hands?.more?.[side];
+    if (more?.letGoAt !== tick || !more.lastHeld || !world.hands[side].tracked) continue;
+    const first = world.things.list.find(t => t.id === more.lastHeld);
+    if (!first || !flyingDie(first, tick)) continue;
+    heard.add(dieReceipt(first, side, tick));
+    const pair = first.data.pair;
+    if (typeof pair !== "string" || !pair) continue;
+    const mate = world.things.list.find(t => t !== first && t.data.pair === pair && flyingDie(t, tick));
+    // Even dice of the same pair can leave two different hands together.
+    if (!mate || SIDES.some(s => world.hands.more[s].lastHeld === mate.id && world.hands.more[s].letGoAt === tick)) continue;
+    heard.add(dieReceipt(mate, side, tick));
+  }
+};
+
 /**
  * The throws of this tick: every row of world.things.happened that says a thing hit a man, where the thing is
  * one a hand of the player let go no longer than FLIGHT_SECONDS ago. A thing a man threw, a card Sal
@@ -119,18 +181,47 @@ const releasedAt = (world: Readonly<World>, id: string, flights?: ReadonlyMap<st
  * checked the release. Keep the physical card for the act but count the grip once, even across ticks.
  */
 export const throwsHeard = (world: Readonly<World>, tick: number, tickHz: number, heard: Set<string>, flights?: Map<string, number>): HeardThrow[] => {
+  recordDice(world, tick, heard);
+  if (flights) recordDarts(world, tick, flights);
   const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
   const out: HeardThrow[] = [];
   for (const row of rows) {
-    if (!row || row.what !== "hit" || !isManName(row.on)) continue;
+    if (!row || (row.what !== "hit" && row.what !== "landed")) continue;
     const thing = world.things.list.find((t) => t.id === row.id);
+    // Consume only this dart's first contact, even on a miss. A later
+    // bounce must not fall back to a stale lastHeld.
+    let dartAt: number | undefined;
+    if (flights && thing?.kind === "dart" && boughtUidOf(thing)) {
+      const key = dartKey(thing);
+      dartAt = flights.get(key);
+      flights.delete(key);
+      if (dartAt === undefined) continue;
+    }
+    if (row.what !== "hit" || !isManName(row.on)) continue;
     // Each member can hit independently. Count one answer per man for a handful,
     // keeping the actual striking id below. A cancelled flight (-1) stays cancelled.
     const coin = thing?.kind === "quarter" ? thing.data : undefined;
     const singles = thing?.kind === "firecracker" && thing.data?.made === row.id ? flights : undefined;
-    const letGoAt = typeof coin?.quarterAt === "number" ? coin.quarterAt : row.cardThrow?.tick ?? releasedAt(world, row.id, singles);
+    let letGoAt = typeof coin?.quarterAt === "number" ? coin.quarterAt : dartAt ?? row.cardThrow?.tick ?? releasedAt(world, row.id, singles);
+    let dieSide: HandSide | undefined;
+    if (thing?.kind === "die") {
+      const at = thing.data.throwTick;
+      if (typeof at === "number" && flyingDie(thing, at)) {
+        dieSide = SIDES.find(side => heard.has(dieReceipt(thing, side, at)));
+        if (!dieSide) continue;
+        letGoAt = at;
+      } else {
+        // Standalone, unmarked direct-hit reads predate the table's flight
+        // stamps. Never infer a mate this way or accept a cancelled flight.
+        if (flights || at !== undefined || thing.data.restTick !== undefined || thing.data.thrown !== undefined ||
+            thing.heldBy !== null || thing.where !== "table" || !thing.asleep ||
+            !SIDES.some(s => world.hands[s].tracked && world.hands.more[s].lastHeld === thing.id &&
+              world.hands.more[s].letGoAt === letGoAt)) continue;
+      }
+    }
     if (!Number.isInteger(letGoAt) || letGoAt < 0 || letGoAt > tick || tick - letGoAt > FLIGHT_SECONDS * tickHz) continue;
-    const key = typeof coin?.quarterThrow === "string" ? `${coin.quarterThrow}@${letGoAt}:${row.on}` : `${row.cardThrow?.held ?? row.id}@${letGoAt}`;
+    const key = dieSide ? `dice:${dieSide}@${letGoAt}:${row.on}` :
+      typeof coin?.quarterThrow === "string" ? `${coin.quarterThrow}@${letGoAt}:${row.on}` : `${row.cardThrow?.held ?? row.id}@${letGoAt}`;
     if (heard.has(key)) continue;
     let act = thing ? actOfThrownThing(thing, row.on) : null;
     if (!act) continue;
@@ -525,8 +616,8 @@ export interface WorkMemory {
   tonicShook: Map<string, Partial<Record<ManName, Vec3>>>;
   /** The zone of the hair the clippers were at on the last tick, by the thing; none while they are at no hair: a cut is heard when they come to his hair, and when they come to his mustache. */
   zoneAt: Map<string, ClippersZone>;
-  /** Pours already answered: "<thing>@<tick the hold began>@<man>". */
-  poured: Set<string>;
+  /** Last observed outflow and men already reached in this vessel's current pour. */
+  poured: Map<string, { last: number; men: Set<ManName>; starts: Partial<Record<ManName, number>> }>;
   /** The man an empty hand is on, the tick it last came off one, and its speed on the tick before. */
   touching: Record<HandSide, ManName | null>;
   touchEndedAt: Record<HandSide, number>;
@@ -577,7 +668,7 @@ export const newWorkMemory = (): WorkMemory => ({
   tonicWaited: new Map(),
   tonicShook: new Map(),
   zoneAt: new Map(),
-  poured: new Set(),
+  poured: new Map(),
   touching: { left: null, right: null },
   touchEndedAt: { left: -1e9, right: -1e9 },
   speedWas: { left: 0, right: 0 },
@@ -1396,13 +1487,26 @@ interface HeardPour {
 
 /**
  * The pours of this tick: every row of world.things.happened that says a glass or a bottle lost drink ("spill",
- * src/scenes/table/glass.ts) while a hand of the player held it at a man. One hold of one thing wets one man once.
+ * src/scenes/table/glass.ts) while a hand of the player held it at a man. One pour wets each man once.
  */
-export const poursHeard = (world: Readonly<World>, mem: WorkMemory): HeardPour[] => {
+export const poursHeard = (world: Readonly<World>, mem: WorkMemory, c: ShowcaseConfig = config): HeardPour[] => {
   const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
   const out: HeardPour[] = [];
+  // A spill loads the neck. It can keep flowing for many ticks without
+  // another spill, even away from the target. As in stepPours, expire the
+  // old stream BEFORE counting this tick's flow, after a full dry gap.
+  const gap = secondsToTicks(POUR.gapSeconds, c);
+  const spacing = secondsToTicks(c.talk.betweenCausesSeconds, c);
+  for (const [id, pour] of mem.poured) {
+    const since = world.tick - pour.last;
+    if (since > gap) {
+      if (since >= spacing) { mem.poured.delete(id); continue; }
+      pour.men.clear();
+    }
+    if (world.things.list.find(t => t.id === id)?.data.pourTick === world.tick) pour.last = world.tick;
+  }
   for (const row of rows) {
-    if (!row || row.what !== "spill") continue;
+    if (!row || row.what !== "spill" || !(row.speed > 0)) continue;
     const side = SIDES.find((s) => world.hands?.[s]?.holds === row.id);
     if (side === undefined) continue;
     const thing = world.things.list.find((t) => t.id === row.id);
@@ -1410,13 +1514,26 @@ export const poursHeard = (world: Readonly<World>, mem: WorkMemory): HeardPour[]
     const held = world.hands?.more?.[side]?.thing?.p;
     const man = manAt(world, isPlace(held) ? held : thing.p);
     if (man === null) continue;
-    const key = `${row.id}@${world.hands?.more?.[side]?.grabbedAt ?? -1}@${man}`;
-    if (mem.poured.has(key)) continue;
-    mem.poured.add(key);
+    let pour = mem.poured.get(row.id);
+    if (!pour) {
+      pour = { last: world.tick, men: new Set(), starts: {} };
+      mem.poured.set(row.id, pour);
+    }
+    if (pour.men.has(man)) continue;
+    pour.men.add(man);
+    // Addendum 001 §4: merge rapid restarts before a use can wet or
+    // sound again. A suppressed restart still occupies this whole stream.
+    const previous = pour.starts[man];
+    if (previous !== undefined && world.tick - previous < spacing) continue;
+    pour.starts[man] = world.tick;
     const whiskey = thing.kind === "whiskey_bottle";
-    const order = whiskey && thing.where === "hand" && thing.heldBy === side && !thing.data?.broken &&
+    const beer = SHOP_MODEL_OF_KIND[thing.kind] === "beer";
+    const order = (whiskey || beer) && thing.where === "hand" && thing.heldBy === side && !thing.data?.broken &&
       boughtUidOf(thing) === row.id ? row.id : null;
-    out.push({ man, order, act: whiskey ? { use: { item: "whiskey_bottle", kind: "pour_on_man", man } } : { hand: { kind: "drink_splash", man, soundId: "liquid.poured" } } });
+    // Only a paid beer with this exact grip can claim a purchase. Case
+    // beer and glasses stay ordinary splashes, even with a spare in hand.
+    const item = whiskey ? "whiskey_bottle" : beer && order ? "beer" : null;
+    out.push({ man, order, act: item ? { use: { item, kind: "pour_on_man", man } } : { hand: { kind: "drink_splash", man, soundId: "liquid.poured" } } });
   }
   return out;
 };

@@ -379,7 +379,10 @@ export const createCardTouchReader = (c: ShowcaseConfig = defaultConfig): CardTo
           l.tipBefore[2] = f.tip[2];
           l.hasTipBefore = true;
         } else l.hasTipBefore = false;
-        if (f.gapM >= TOUCH.armM) l.armed = true;
+        // Clearance during a grip belongs to the carry, not a tap. A hand
+        // releasing across the print must clear it empty before it can tap.
+        if (world.hands?.[side]?.holds) l.armed = false;
+        else if (f.gapM >= TOUCH.armM) l.armed = true;
         const cardStill = cardSpeed <= TOUCH.cardStillMetresPerSecond;
         let stillOnThePlate = false;
         if (plateTapped && plateTapped.side === side) {
@@ -395,8 +398,6 @@ export const createCardTouchReader = (c: ShowcaseConfig = defaultConfig): CardTo
         if ((!f.touching && !middle) || !l.armed) continue;
         // a touch: the finger has to leave the face before the next one counts, tap or not
         l.armed = false;
-        // a hand with something in it does not tap
-        if (world.hands?.[side]?.holds) continue;
         if (tick - l.lastTapTick < again || toward < TOUCH.tipTowardMetresPerSecond || !cardStill) continue;
         l.lastTapTick = tick;
         // One tap a tick: a second finger landing on the same tick is not read.
