@@ -1,0 +1,14 @@
+
+ RUN  v4.1.12 .
+
+stdout | tests/ball-tidy-b14935/live.test.ts > one paid and picked-up pink ball: a free drop, no contact, hidden gap, second ante
+BALL35 {"tick":6349,"grip":907,"released":1026,"floor":1051,"still":1188,"hidden":4821,"swept":4821,"gaps":120,"paid":["ball"],"antes":[1189,5083],"folds":[2064],"contacts":[],"where":"away","p":[0.34,0.03,0.86],"velocity":[0,0,0],"spin":[0,0,0],"owner":"You","data":{"rest":0,"on":"floor","bought":"bought.1","item":"ball","orderN":0,"orderOf":1,"stepX":0,"stepZ":0,"path":false,"pathT0":771,"pathFly":62,"pathSlide":17,"fromX":0.19101825004738598,"fromY":0.87,"fromZ":-0.5248183287089299,"landX":0.20794027696835016,"landZ":0.05003030984038237,"toX":0.21,"toZ":0.12,"arc":0.08901171854268236,"fromYaw":0,"toYaw":0,"toFaceUp":true,"turns":0,"pathThen":"","tip":false,"ballGripTick":907,"atRail":false,"lastLandTick":1180,"lastLandOn":"floor","leftTable":true},"orders":[{"uid":"bought.1","item":"ball","tick":850}],"loose":[],"hand":2,"pending":{"actor":"You","what":"turn"},"bank":170,"physical":17,"skipped":[]}
+
+ ✓ |unit| tests/ball-tidy-b14935/live.test.ts (1 test) 11071ms
+   ✓ one paid and picked-up pink ball: a free drop, no contact, hidden gap, second ante  11069ms
+ ✓ |unit| tests/ball-tidy-b14935/guards.test.ts (31 tests) 17ms
+
+ Test Files  2 passed (2)
+      Tests  32 passed (32)
+   Start at  23:33:20
+   Duration  17.27s (transform 4.20s, setup 0ms, import 5.71s, tests 11.09s, environment 0ms)

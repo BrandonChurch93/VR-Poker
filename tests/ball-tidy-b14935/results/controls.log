@@ -1,0 +1,256 @@
+
+ RUN  v4.1.12 .
+
+stdout | tests/shop.ballback.test.ts > the catch and the giving back by their own steps (no night) > (4a) Donnie: he gives it back when he has said his line (never before holdSeconds, never later than mostHoldSeconds); his throw reaches the place before the player's chest in flySeconds
+MEASURED Donnie's throw by the sum: from 0.45,1.03,0.14 at -0.83,2.61,1.02 m/s (2.92 m/s), its top 1.38 m over the floor, at 0, 0.98, 0.7 after 0.55 s
+
+stdout | tests/shop.ballback.test.ts > Vince's roll finds the way that runs farthest free > (4e) THE SHORT ROLL (the lead's B8045): the felt's edge walled off and the player's reach handed in, Vince does not throw: he sets the ball down on a free place no farther than armM from his hand and rolls it a way that is free to shortM past its end, leastM long or longer, back toward the player, ending inside the reach, at the speed that stops it there; no reach in his reach, or no free place: he throws
+MEASURED the short roll behind the wall: from -0.36, -0.06 (298 mm from his hand) 220 mm at 0.80 m/s to -0.28, 0.15
+
+stdout | tests/shop.ballback.test.ts > the catch in the real night: the player's own hand throws the bought ball at a man > (4) the ball at Donnie is named once and taken away, use.ball.catch.donnie once with catch.palm, it is drawn in his hand, the giving back is said once, and BY THE TABLE'S OWN READ it is in the air again on the next tick, where the shop said, a thing of the room; it is drawn in his hand no tick longer
+MEASURED a ball at Donnie: hit Donnie@1101 at 0.65, 0.89, 0.14 (he was "idle", cards none, carried nothing, hand handL 0.55, 0.79, 0.17); wall@1478 at -1.03, 0.15, 1.97; had by Donnie from 1102 over 0.55, 0.79, 0.17; named 1101; away from 1102; back said @1343 from 0.45, 1.03, 0.14 at -0.83, 2.61, 1.02 m/s; in the air again 1344; events use.ball.catch.donnie@1102; sounds catch.palm@1102, ball.floor@1391, ball.floor@1438, ball.floor@1474, ball.wall@1478, ball.floor@1501, ball.floor@1521, ball.floor@1536, ball.floor@1546, ball.floor@1554, ball.floor@1559; his lines G3.08@1130 to 1342; landed floor@1391, floor@1438, floor@1474, floor@1501, floor@1521, floor@1536, floor@1546, floor@1554, floor@1559; ends floor at -1.23, 0.03, 1.85
+
+stdout | tests/shop.ballback.test.ts > the catch in the real night: the player's own hand throws the bought ball at a man > (5) Donnie catches it, has it in his hand while he says his line, then throws it: it comes over the table to the player's side and meets no man on the way
+MEASURED a ball at Donnie: hit Donnie@1101 at 0.65, 0.89, 0.14 (he was "idle", cards none, carried nothing, hand handL 0.55, 0.79, 0.17); wall@1478 at -1.03, 0.15, 1.97; had by Donnie from 1102 over 0.55, 0.79, 0.17; named 1101; away from 1102; back said @1343 from 0.45, 1.03, 0.14 at -0.83, 2.61, 1.02 m/s; in the air again 1344; events use.ball.catch.donnie@1102; sounds catch.palm@1102, ball.floor@1391, ball.floor@1438, ball.floor@1474, ball.wall@1478, ball.floor@1501, ball.floor@1521, ball.floor@1536, ball.floor@1546, ball.floor@1554, ball.floor@1559; his lines G3.08@1130 to 1342; landed floor@1391, floor@1438, floor@1474, floor@1501, floor@1521, floor@1536, floor@1546, floor@1554, floor@1559; ends floor at -1.23, 0.03, 1.85
+MEASURED Donnie has it 241 ticks (4.02 s); his line of the catch: G3.08 from 1130 to 1342
+MEASURED Donnie's throw in the night: 33 ticks on the ball is at 0.00, 0.96, 0.70 (air), 23 mm from 0, 0.98, 0.7; it ends floor at -1.23, 0.03, 1.85
+
+stdout | tests/shop.ballback.test.ts > the catch in the real night: the player's own hand throws the bought ball at a man > (6) Vince catches it and has it holdSeconds; on this night's full felt no way from the felt's edge is free, so he rolls it the short way (the lead's B8045; script G3.m09): set on a free place his arm reaches, level, it runs on the felt, meets no man, moves nothing that stood by its way, and comes to rest on the table inside the player's reach
+MEASURED a ball at Vince: hit Vince@1122 at -0.64, 0.88, 0.11 (he was "idle", cards none, carried nothing, hand handR -0.55, 0.79, 0.17); had by Vince from 1123 over -0.55, 0.79, 0.17; named 1122; away from 1123; back said @1171 from -0.18, 0.77, 0.02 at 0.81, 0.00, 0.68 m/s; in the air again 1172; events use.ball.catch.vince@1123; sounds catch.palm@1123; his lines G3.10@1135 to 1207; landed nowhere; ends table at 0.16, 0.77, 0.30
+MEASURED Vince's roll in the night: 112 things stand on the felt; set down at -0.18, 0.77, 0.02, 399 mm from his hand, at 1.06 m/s for 380 mm to 0.11, 0.26; it ends table at 0.16, 0.77, 0.30, 61 mm from there, 441 mm run; 8 things stood within 0.12 m of its way, moved: none
+
+stdout | tests/shop.ballback.test.ts > the catch in the real night: the player's own hand throws the bought ball at a man > (7) Sal never catches it: the ball at Sal is named to nobody and bounces off him as before
+MEASURED a ball at Sal: hit Sal@1119 at 0.02, 0.88, -0.61 (he was "idle", cards none, carried nothing, hand none); had by no man; named never; away from -1; back said never; in the air again -1; events use.ball.hit.sal@1119; sounds hit.body@1119, ball.table@1125, ball.table@1138, ball.table@1148, ball.table@1156, ball.table@1161; his lines A1.10@998 to 1130; landed rail@1125, rail@1138, felt@1148, felt@1156, felt@1161; ends table at 0.03, 0.77, -0.46
+
+ ✓ |unit| tests/shop.ballback.test.ts (12 tests) 12466ms
+     ✓ (4e) THE SHORT ROLL (the lead's B8045): the felt's edge walled off and the player's reach handed in, Vince does not throw: he sets the ball down on a free place no farther than armM from his hand and rolls it a way that is free to shortM past its end, leastM long or longer, back toward the player, ending inside the reach, at the speed that stops it there; no reach in his reach, or no free place: he throws  435ms
+     ✓ (4) the ball at Donnie is named once and taken away, use.ball.catch.donnie once with catch.palm, it is drawn in his hand, the giving back is said once, and BY THE TABLE'S OWN READ it is in the air again on the next tick, where the shop said, a thing of the room; it is drawn in his hand no tick longer  4984ms
+     ✓ (5) Donnie catches it, has it in his hand while he says his line, then throws it: it comes over the table to the player's side and meets no man on the way  3359ms
+     ✓ (6) Vince catches it and has it holdSeconds; on this night's full felt no way from the felt's edge is free, so he rolls it the short way (the lead's B8045; script G3.m09): set on a free place his arm reaches, level, it runs on the felt, meets no man, moves nothing that stood by its way, and comes to rest on the table inside the player's reach  2098ms
+     ✓ (7) Sal never catches it: the ball at Sal is named to nobody and bounces off him as before  1545ms
+stdout | tests/shop.mounted-impact.test.ts > real launch, descent and next step: displaces a legal resting die once, misses the other, keeps spent
+mounted die {
+  home: [ 1.092742502961232, 0.008, -1.3743210164641093 ],
+  afterLaunch: 178,
+  speed: 1.6101188232420411,
+  movement: 0.24460236810659358,
+  missMovement: 0
+}
+
+stdout | tests/shop.mounted-impact.test.ts > waits for the real solver, the hand break, clear destination and both views missing both poses
+mounted return {
+  moved: [ 1.3788042377457175, 0.008, -1.7812162961633946 ],
+  displacement: 0.4973882635823536,
+  error: 0
+}
+
+stdout | tests/shop.mounted-impact.test.ts > final open segment through table.step: both views, a new hand claim and shop retirements
+table recovery {
+  settledAfterEnd: 39,
+  moved: [ 1.3788042377457175, 0.008, -1.7812162961633946 ],
+  restored: [ 1.092742502961232, 0.008, -1.3743210164641093 ],
+  release: [ 1.3788042377457175, 0.008, -1.7812162961633946 ],
+  afterReleaseM: 0.4973882635823536,
+  error: 0
+}
+
+ ✓ |unit| tests/shop.mounted-impact.test.ts (33 tests) 882ms
+   ✓ real launch, descent and next step: displaces a legal resting die once, misses the other, keeps spent  661ms
+ ✓ |unit| tests/table.bought.test.ts (27 tests) 1649ms
+     ✓ nothing is made while Sal takes the price or reaches under; the thing is made as the slide begins  528ms
+stdout | tests/shop.darts-live-gap.test.ts > buy and throw during a turn; tidy only unseen fallen darts in the gap, ante and buy again
+MEASURED {
+  shots: [
+    { id: 'bought.1', tick: 2937, speed: 3.1439249864899805 },
+    { id: 'bought.1.2', tick: 3393, speed: 2.9347440309072526 },
+    { id: 'bought.1.3', tick: 3805, speed: 2.416204370310121 },
+    { id: 'bought.2', tick: 5160, speed: 7.922148592919263 },
+    { id: 'bought.2.2', tick: 5572, speed: 1.1221924463589095 },
+    { id: 'bought.3', tick: 11756, speed: 2.3614204801794982 }
+  ],
+  contact: [
+    {
+      id: 'bought.1',
+      what: 'hit',
+      on: 'Sal',
+      speed: 2.424492759214355,
+      tick: 2959
+    },
+    {
+      id: 'bought.1.2',
+      what: 'hit',
+      on: 'Vince',
+      speed: 2.6708334154077473,
+      tick: 3408
+    },
+    {
+      id: 'bought.1.3',
+      what: 'hit',
+      on: 'Donnie',
+      speed: 2.2369091797230665,
+      tick: 3816
+    },
+    {
+      id: 'bought.1.3',
+      what: 'landed',
+      on: 'floor',
+      speed: 4.501560000000002,
+      tick: 3838
+    },
+    {
+      id: 'bought.1.3',
+      what: 'left_table',
+      on: 'floor',
+      speed: 0.44359489206899255,
+      tick: 3841
+    },
+    {
+      id: 'bought.2',
+      what: 'hit',
+      on: 'wall',
+      speed: 7.238018732239235,
+      tick: 5181
+    },
+    {
+      id: 'bought.2.2',
+      what: 'landed',
+      on: 'rail',
+      speed: 2.1509549999999997,
+      tick: 5581
+    },
+    {
+      id: 'bought.2.2',
+      what: 'landed',
+      on: 'floor',
+      speed: 3.84225,
+      tick: 5610
+    },
+    {
+      id: 'bought.2.2',
+      what: 'left_table',
+      on: 'floor',
+      speed: 0.3377948311173281,
+      tick: 5612
+    },
+    {
+      id: 'bought.3',
+      what: 'landed',
+      on: 'rail',
+      speed: 3.083054975,
+      tick: 11761
+    }
+  ],
+  seen: 40,
+  mixed: 12,
+  swept: [ [ 'bought.2.2', 8767 ], [ 'bought.1.3', 8783 ] ],
+  antes: 2,
+  paid: 3
+}
+
+stdout | tests/shop.darts-live-gap.test.ts > re-grab a floor dart and throw it into the bull; a fast throw sticks in the rail
+MEASURED recovery {
+  shots: [
+    { id: 'bought.1', tick: 2956, speed: 1.3828547417328658 },
+    { id: 'bought.1', tick: 3597, speed: 7.922162250105043 },
+    { id: 'bought.1.2', tick: 4013, speed: 2.3614207356883328 }
+  ],
+  contact: [
+    {
+      id: 'bought.1',
+      what: 'landed',
+      on: 'floor',
+      speed: 4.4128453750000025,
+      tick: 2979
+    },
+    {
+      id: 'bought.1',
+      what: 'left_table',
+      on: 'floor',
+      speed: 0.9263213081640712,
+      tick: 2982
+    },
+    {
+      id: 'bought.1',
+      what: 'hit',
+      on: 'wall',
+      speed: 7.238033477368285,
+      tick: 3618
+    },
+    {
+      id: 'bought.1.2',
+      what: 'landed',
+      on: 'rail',
+      speed: 3.08305475,
+      tick: 4018
+    }
+  ]
+}
+
+ ❯ |unit| tests/shop.darts-live-gap.test.ts (2 tests | 1 failed) 41162ms
+   × buy and throw during a turn; tidy only unseen fallen darts in the gap, ante and buy again 31343ms
+   ✓ re-grab a floor dart and throw it into the bull; a fast throw sticks in the rail  9818ms
+stdout | tests/shop.ballplayed.test.ts > shop.ballplayed: the bought ball thrown at Donnie by the player's own hand is answered once > a bounce (the throw 1,000 ticks after the ball lies: he is in a sip, no hand of his free): one row of the table's, his startle on that tick, hit.body once and no catch, use.ball.hit.donnie once, no line of his for it, his temper one step; the cards and the money as in the same night with no throw
+MEASURED a bounce (the throw 1,000 ticks after the ball lies: he is in a sip, no hand of his free): hit 1981 ("sip"); startledAt 1981; F1.42 acted 71 ticks from 1981; sounds hit.body@1981; events use.ball.hit.donnie; his lines none; temper 0 to 1 (no throw: 0 to 0); money Donnie 19, You 19, Vince 19, Sal 19, pot 3; 0 happenings of the game's (no throw: 0)
+
+stdout | tests/shop.ballplayed.test.ts > shop.ballplayed: the bought ball thrown at Donnie by the player's own hand is answered once > a catch (the throw 120 ticks after the ball lies: he is at rest): one row of the table's, his startle on that tick, catch.palm once and no hit.body, use.ball.catch.donnie once, one line of G3.m07, his temper not moved; the cards and the money as in the same night with no throw
+MEASURED a catch (the throw 120 ticks after the ball lies: he is at rest): hit 1101 ("idle"); startledAt 1101; F1.42 acted 71 ticks from 1101; sounds catch.palm@1102; events use.ball.catch.donnie; his lines G3.m07 G3.08@1130; temper 0 to 0 (no throw: 0 to 0); money Donnie 19, You 19, Vince 19, Sal 19, pot 3; 2 happenings of the game's (no throw: 2)
+
+ ✓ |unit| tests/shop.ballplayed.test.ts (2 tests) 9287ms
+     ✓ a bounce (the throw 1,000 ticks after the ball lies: he is in a sip, no hand of his free): one row of the table's, his startle on that tick, hit.body once and no catch, use.ball.hit.donnie once, no line of his for it, his temper one step; the cards and the money as in the same night with no throw  6184ms
+     ✓ a catch (the throw 120 ticks after the ball lies: he is at rest): one row of the table's, his startle on that tick, catch.palm once and no hit.body, use.ball.catch.donnie once, one line of G3.m07, his temper not moved; the cards and the money as in the same night with no throw  3101ms
+stdout | tests/ball-answer-b14927/answer.test.ts > Donnie keeps the paid ball through his flare remark and throws it back after the catch reply
+grips 2009 bought.1 bought.2 bought.1 bought.2
+receipt {"flare":"bought.1","id":"bought.2","strike":2009,"toss":2147,"trace":[[2205,"hit","Donnie","idle"],[2777,"landed","floor","idle"],[2824,"landed","floor","idle"],[2837,"hit","wall","idle"],[2860,"landed","floor","idle"],[2887,"landed","floor","idle"],[2887,"left_table","floor","idle"],[2907,"landed","floor","idle"],[2922,"landed","floor","idle"],[2932,"landed","floor","idle"],[2940,"landed","floor","idle"],[2945,"landed","floor","idle"]],"held":2206,"returnsAt":[2729],"air":2730,"words":[{"lineId":"E3.04","speaker":"Donnie","what":"line","startTick":12,"setOffTick":0,"endTick":96,"cutTick":null,"momentId":"E3.m01"},{"lineId":"G1.01","speaker":"Sal","what":"line","startTick":102,"setOffTick":30,"endTick":470,"cutTick":null,"momentId":"G1.m01"},{"lineId":"A1.01","speaker":"Sal","what":"line","startTick":470,"setOffTick":470,"endTick":542,"cutTick":null,"momentId":"A1.m01"},{"lineId":"A1.10","speaker":"Sal","what":"line","startTick":962,"setOffTick":962,"endTick":1094,"cutTick":null,"momentId":"A1.m02"},{"lineId":"A1.11","speaker":"Sal","what":"line","startTick":1502,"setOffTick":1502,"endTick":1658,"cutTick":null,"momentId":"A1.m03"},{"lineId":"G3.07","speaker":"Donnie","what":"line","startTick":1658,"setOffTick":1627,"endTick":1818,"cutTick":null,"momentId":"G3.m06"},{"lineId":"G4.12","speaker":"Sal","what":"line","startTick":2020,"setOffTick":2019,"endTick":2200,"cutTick":null,"momentId":"G4.m08"},{"lineId":"G4.13","speaker":"Donnie","what":"line","startTick":2245,"setOffTick":2019,"endTick":2381,"cutTick":null,"momentId":"G4.m08"},{"lineId":"G4.14","speaker":"Vince","what":"line","startTick":2426,"setOffTick":2019,"endTick":2510,"cutTick":null,"momentId":"G4.m08"},{"lineId":"G3.08","speaker":"Donnie","what":"line","startTick":2516,"setOffTick":2206,"endTick":2728,"cutTick":null,"momentId":"G3.m07"}],"events":[{"event":"buy.card","man":null,"moment":"G1.m01","raisedTick":30,"dispatchedTick":30,"givenTick":31},{"event":"buy.flare","man":null,"moment":null,"raisedTick":827,"dispatchedTick":826,"givenTick":827},{"event":"buy.ball","man":null,"moment":"G3.m06","raisedTick":1628,"dispatchedTick":1627,"givenTick":1628},{"event":"use.flare.strike","man":null,"moment":"G4.m08","raisedTick":2019,"dispatchedTick":2019,"givenTick":2020},{"event":"use.ball.catch.donnie","man":"Donnie","moment":"G3.m07","raisedTick":2206,"dispatchedTick":2206,"givenTick":2207}]}
+
+ ✓ |unit| tests/ball-answer-b14927/answer.test.ts (5 tests) 6193ms
+   ✓ Donnie keeps the paid ball through his flare remark and throws it back after the catch reply  6171ms
+stdout | tests/lighter-tidy/live.test.ts > sweeps the tossed lighter only in the unseen gap; both paid lighters and the new whiskey survive the next ante
+{
+  landed: 882,
+  swept: 8465,
+  gaps: 120,
+  antes: 2,
+  folds: 1,
+  paid: [ 'lighter', 'whiskey_bottle', 'lighter' ],
+  end: 10198
+}
+
+ ✓ |unit| tests/lighter-tidy/live.test.ts (1 test) 28973ms
+   ✓ sweeps the tossed lighter only in the unseen gap; both paid lighters and the new whiskey survive the next ante  28971ms
+ ✓ |unit| tests/table.ballback.test.ts (2 tests) 552ms
+     ✓ a ball that is away, named with a place and a speed, is in the air there on that step, going that way, with no spin, awake, in no hand, the player's; it flies on and comes to lie on the table  528ms
+stdout | tests/shop.bounces.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > the ball let fall on the felt from a hand's height: the table says it landed and ball.table is asked for, once for each bounce the table says
+MEASURED the ball let fall 0.3 m on the felt: the table's rows: hit on dice.0 at 2.37, landed on felt at 0.57, landed on felt at 0.39; sounds: G3.07@838, ball.table@850, ball.table@855, fan.tick@879, hit.body@917, fan.tick@959, A1.10@998
+
+stdout | tests/shop.bounces.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > the ball let fall beside the table: ball.floor is asked for
+MEASURED the ball let fall beside the table: the table's rows: landed on floor at 4.33, landed on floor at 3.21, landed on floor at 2.42, landed on floor at 1.78, landed on floor at 1.28, landed on floor at 0.92, left_table on floor at 0.69, landed on floor at 0.62, landed on floor at 0.44; sounds: G3.07@838, ball.floor@854, fan.tick@879, ball.floor@893, hit.body@917, ball.floor@923, ball.floor@945, fan.tick@959, ball.floor@961, ball.floor@972, ball.floor@980, ball.floor@986, A1.10@998, fan.tick@1039
+
+stdout | tests/shop.bounces.test.ts > through the game: the table drops the thing, the shop asks for its sound in the night's sound rows > a dart let fall beside the table: darts.bounce is asked for
+MEASURED a dart let fall beside the table: the table's rows: landed on floor at 4.41, left_table on floor at 0.22; sounds: G3.01@838, darts.bounce@854, fan.tick@879, cloth.satin@906, chair.creak@912, darts.bounce@917, fan.tick@959, fan.tick@1039, A1.10@1042
+
+ ✓ |unit| tests/shop.bounces.test.ts (6 tests) 3420ms
+     ✓ the ball let fall on the felt from a hand's height: the table says it landed and ball.table is asked for, once for each bounce the table says  1726ms
+     ✓ the ball let fall beside the table: ball.floor is asked for  971ms
+     ✓ a dart let fall beside the table: darts.bounce is asked for  716ms
+ ✓ |unit| tests/lighter-tidy/guards.test.ts (3 tests) 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/shop.darts-live-gap.test.ts > buy and throw during a turn; tidy only unseen fallen darts in the gap, ante and buy again
+Error: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/shop.darts-live-gap.test.ts:229:1
+    227| }
+    228|
+    229| it("buy and throw during a turn; tidy only unseen fallen darts in the …
+       | ^
+    230| it("re-grab a floor dart and throw it into the bull; a fast throw stic…
+    231|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 9 passed (10)
+      Tests  1 failed | 92 passed (93)
+   Start at  23:33:20
+   Duration  118.11s (transform 4.63s, setup 0ms, import 11.55s, tests 104.59s, environment 1ms)
