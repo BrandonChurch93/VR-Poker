@@ -25,12 +25,14 @@ export function miss(t: Thing, tick: number): void {
  * Find the first intersection along the arc (12 chords, <=0.2 mm sag each).
  * No extra liquid is displaced: the ordinary mouth flow supplies the jet. */
 export function deliver(w: Readonly<World>, t: Thing, m: Vec3, litres: number): boolean {
+  if (!(litres > 0) || !Number.isFinite(litres)) return false;
   const a = qTurn(qUnit(t.q), [0, 1, 0]);
   const speed = Math.sqrt(2 * SIM.gravity * kindOf(t.kind).size[1]);
   const vx = speed * a[0], vz = speed * a[2], vy = speed * Math.min(0, a[1]);
   const horizontal = hyp2(vx, vz);
-  if (!(horizontal > 1e-6)) return false;
-  const duration = Math.min(FLIGHT, SPAN / horizontal);
+  const vertical = horizontal <= 1e-6;
+  if (vertical && vy >= 0) return false;
+  const duration = vertical ? FLIGHT : Math.min(FLIGHT, SPAN / horizontal);
   let first = Infinity, who = "";
   for (const man of MEN) {
     const h = w.men?.[man]?.headDrawn;
@@ -40,9 +42,12 @@ export function deliver(w: Readonly<World>, t: Thing, m: Vec3, litres: number): 
     const [x, y, z, s] = pose.q;
     const dx = m[0] - pose.p[0], dy = m[1] - pose.p[1], dz = m[2] - pose.p[2];
     const radius = Math.max(rx, ry, rz);
+    // No horizontal bearing exists directly overhead or when fully inverted.
+    // Only a descending jet from above can enter that way, never an upright grip.
+    const overhead = dy > 0 && vy < 0 && (vertical || hyp2(dx, dz) <= 1e-6);
     if (!(rx > 0 && ry > 0 && rz > 0) || !Number.isFinite(radius + dx + dy + dz + x + y + z + s) ||
         !(x*x + y*y + z*z + s*s > 1e-12) || dy < -radius ||
-        dx * vx + dz * vz >= 0 || hyp2(dx, dz) > radius + horizontal * duration) continue;
+        (!overhead && dx * vx + dz * vz >= 0) || hyp2(dx, dz) > radius + horizontal * duration) continue;
     // Transform the ballistic coefficients to unit sphere space once per head.
     const inv = qUnit([-x, -y, -z, s]);
     const p = qTurn(inv, [dx, dy, dz]);
