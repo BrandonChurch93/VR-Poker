@@ -37,6 +37,7 @@ for (const uid of ["bought.6", "bought.7"]) {
       prev = way.from;
     }
     const delta = (p: number[]) => 1000*Math.hypot(...p.map((v,i) => v-o.p[i]));
+    assert(prev);
     const step = delta(prev);
     maxStep = Math.max(maxStep,step);
     if (o.data.path === true) maxError = Math.max(maxError,delta(servePoseAt(w.things.list,o,t-1).p));
