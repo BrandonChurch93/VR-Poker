@@ -6002,6 +6002,14 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     h.stay = { p: h.p, q: h.q, pinch: h.pinch, curl: h.curl };
     h.mode = "latched";
   };
+  const latchCarry = (world: Readonly<World>, side: HandSide, h: Hand) => {
+    latch(h);
+    // A latched wrist would otherwise keep pouring after the tip key
+    // was let go. Stand the vessel back up where it is, not at the aim.
+    const vessel = h.tip > 0 ? held(world, h) : null;
+    h.tipping = false;
+    if (vessel && !vessel.flat) h.stay = carryPose(side, c, vessel, vessel.p);
+  };
   // A hand switch can fall on either side of contact. Stop the outgoing
   // pickup now, before a queued close can acquire anything in the background.
   // An object already in the fingers stays there until a fresh press.
@@ -6544,14 +6552,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       // Like switching hands, but keep this hand active. Do not start a
       // release stroke, or interrupt a release the player already made.
       if (h.mode === "carry" && !h.stroke && !h.sendTo) {
-        latch(h);
+        latchCarry(world, side, h);
         if (interrupted?.side === side && interrupted.id === h.holds && world.game.view?.stage === "keys_offer")
           s.pausedRing = side;
-        // A latched wrist would otherwise keep pouring after the tip key
-        // was let go. Stand the vessel back up where it is, not at the aim.
-        const vessel = h.tip > 0 ? held(world, h) : null;
-        h.tipping = false;
-        if (vessel && !vessel.flat) h.stay = carryPose(side, c, vessel, vessel.p);
       } else if (h.mode === "reach" && !h.upWaiting && (h.calls || h.line.some((p) => p.then === "carry" || p.tap || p.cigar))) {
         stopPickup(world, side);
       }
@@ -6630,7 +6633,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
               h.line.some(p => p.then === "carry")) h.switchedAway = true;
           else stopPickup(world, side);
         }
-        else if (h.holds !== null && !h.line.length && !h.stroke && !h.sendTo) latch(h);
+        else if (h.holds !== null && !h.line.length && !h.stroke && !h.sendTo) {
+          if (h.mode === "carry") latchCarry(world, side, h);
+          else latch(h);
+        }
         s.active = other(side);
         s.lent = null; // his own choice of hand stands
       } else if (what === "knock") {
