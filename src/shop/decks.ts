@@ -13,17 +13,17 @@ export type DeckShop = ShopSlice & { decks?: Decks };
 
 export const deliveredDeck = (world: Readonly<World>, t: Thing): boolean =>
   t.kind === "boombox" && t.where !== "away" && !t.data?.broken && t.data?.bought === t.id &&
-  world.shop?.bought?.some(b => b.uid === t.id && b.item === "boombox") === true;
+  world.shop?.bought?.some(b => b?.uid === t.id && b?.item === "boombox") === true;
 
 /** Only anonymous preview models share the old two shapes. A stale receipt is not a preview. */
 export const previewDeck = (world: Readonly<World>, t: Thing): boolean =>
-  t.data?.bought == null && !world.shop?.bought?.some(b => b.item === "boombox");
+  t.data?.bought == null && !world.shop?.bought?.some(b => b?.item === "boombox");
 
 // Older single-deck takes have no focus. Never project their globals on
 // several delivered units at once.
 const shared = (shop: DeckShop): boolean => {
   let count = 0;
-  if (shop?.bought) for (const b of shop.bought) if (b.item === "boombox" && ++count > 1) return false;
+  if (shop?.bought) for (const b of shop.bought) if (b?.item === "boombox" && ++count > 1) return false;
   return true;
 };
 
