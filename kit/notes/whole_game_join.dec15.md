@@ -1717,3 +1717,5 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 7:02 PM MT B13590 (private, RAM, log-only probes). MEASURED: a first carry move with the head already leaning is reached by real presses (27.9, 74.6, 142.0, 228.6 mm); the eye is at the head after it in 320 of 320; guard base f4659e14 own-side bets 44 of 144 and 48 of 144 on two benches, pointer hunk 0 of 144 twice, across 70 mm bets 48 of 48.
 - B13600 diff did not apply (I lack b71a1c86; told lead). B13605 diff applied over f4659e14 gives mouse sha256 f891e0bc (matches the lead's); roll benches and a throw/wager measure on it are running. Full-game files NOT RUN (disk guard). A real headset is UNKNOWN.
+
+- 7:10 PM MT B13621/B13626: no more test runs (disk under 5 GiB); 2 unstarted jobs withdrawn, NOT RUN. MEASURED stock hands.mouse on private mouse f891e0bc: 1 failed | 23 passed, line 226 got -0.0649032. STATED by reading: layingFan is read at 4 places the guard base lacks; which one moves the fan back is UNKNOWN. Receipt mailed (8,629 B, sha 7080b14f07eeadd7). Private only; nothing called MET.
