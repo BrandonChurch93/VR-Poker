@@ -354,13 +354,17 @@ export const buildFlatPieces = (name: string, most: number, first: THREE.Texture
       return true;
     },
     end(): number {
-      for (let k = 0; k < n; k++) order[k] = k;
-      writeOrder(n);
-      position.needsUpdate = true;
-      size.needsUpdate = true;
-      colour.needsUpdate = true;
-      kind.needsUpdate = true;
-      thin.needsUpdate = true;
+      // The uses mesh stays visible at rest. An empty draw has no rows to
+      // send again for each lens sample. Its owner clears any old bounds.
+      if (n > 0) {
+        for (let k = 0; k < n; k++) order[k] = k;
+        writeOrder(n);
+        position.needsUpdate = true;
+        size.needsUpdate = true;
+        colour.needsUpdate = true;
+        kind.needsUpdate = true;
+        thin.needsUpdate = true;
+      }
       geometry.setDrawRange(0, n * 6);
       mesh.visible = n > 0;
       mesh.updateMatrixWorld(true);
