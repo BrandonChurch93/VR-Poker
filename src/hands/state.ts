@@ -145,6 +145,8 @@ export interface WatchMore {
   waitForClear?: boolean;
   /** Last measured right index, only while both it and the drawn finger were clear of the raised watch during recovery. */
   clearIndex?: Vec3;
+  /** The drawn tip paired with clearIndex just off Leave, or a fresh tracked hold in progress. */
+  returnLeave?: Vec3 | "holding";
   /** A held item has already been given for this touch. */
   given: boolean;
   /** The tick of the last accepted watch.help tap (-1 before any), for tap debounce. */

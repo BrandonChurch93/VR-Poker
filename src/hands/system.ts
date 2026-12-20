@@ -16,7 +16,7 @@ import type { Solid, TablePort, ThingShape } from "./port";
 import { HAND, handPoints, JOINT, jointPlace, palmPointLocal, pinchPointLocal, shownCurls } from "./skeleton";
 import { releaseHold } from "./release";
 import { emptyHandsMore, type HandMore, type HandsMore, type HeldBackBy, type ManPart } from "./state";
-import { touchedSpot } from "./watch";
+import { farFromSpot, touchedSpot, watchSpots } from "./watch";
 import { landPad, lyingCards, overThing, struckThing } from "./bare";
 import { handsTuning as T } from "./tuning";
 import { BOUND, REACH, STROKE_BACK, isBodied } from "./reach";
@@ -1266,6 +1266,8 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     const w = more.watch;
     const clearIndex = w.clearIndex;
     if (clearIndex) delete w.clearIndex;
+    const leave = w.returnLeave;
+    if (leave) delete w.returnLeave;
     const left = world.hands.left;
     const head = world.hands.head;
     const valid = finiteBounded3(head.p) && finiteBounded3(left.wrist.p) && finiteBounded3(world.hands.right.wrist.p);
@@ -1287,12 +1289,12 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     let touching: string | null = null;
     if (tracked && (w.up || w.waitForClear || returning)) {
       const spot = touchedSpot(ctx.config, toLocal(left.wrist, tip), world.ui.helpOpen, left.wrist);
-      if (returning) {
+      if (returning || leave === "holding") {
         // A tracked pointing hand can keep the grab interlock closed indefinitely:
         // its last three fingers are curled. Only a fresh index crossing into the
         // dial counts. Check both samples against the CURRENT real wrist, so
         // neither catch-up nor moving the watch onto a still finger can tap it.
-        // Never arm a hold, a controller or a grab through this path.
+        // Leave needs its own local withdrawal below. Never bypass Seat or a grip.
         const r = inputs.hands.right;
         if (w.up && !more.right.recoveryStep && world.hands.right.holds === null &&
             inputs.hands.left?.joints?.length === 25 * 7 && r?.joints?.length === 25 * 7) {
@@ -1300,12 +1302,38 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
           const dial = more.left.real;
           if (finiteBounded3(measured)) {
             const actual = touchedSpot(ctx.config, toLocal(dial, measured), world.ui.helpOpen, dial);
-            if (!spot && !actual) {
+            const pointing = r.pinch <= T.releasePinch && r.curl?.[1] <= T.releaseFist;
+            const clear = !spot && !actual;
+            if (clear) {
               delete w.waitForClear;
               w.clearIndex = measured;
             } else if (clearIndex && !w.waitForClear && !more.left.recovering && spot === "watch" && actual === "watch" &&
-                     r.pinch <= T.releasePinch && r.curl?.[1] <= T.releaseFist &&
+                     pointing &&
                      !touchedSpot(ctx.config, toLocal(dial, clearIndex), world.ui.helpOpen, dial)) touching = "watch";
+
+            // A return onto Leave cannot start its timer. Require a settled point
+            // just above the label, then a fresh crossing by BOTH fingers in the
+            // current wrist frame. Three touch radii admit the 50 mm withdrawal
+            // but not a reach from rest. Losing either sample breaks the hold.
+            if (world.ui.helpOpen && pointing && left.holds === null && !more.left.recoveryStep &&
+                !more.left.recovering && !more.right.recovering && !more.left.lag && !more.right.lag &&
+                dist(measured, tip) <= T.watchTouchM) {
+              const label = watchSpots(ctx.config).leave;
+              const near = 3 * T.watchTouchM;
+              const withdrawn = (pose: Pose, p: Vec3) => {
+                const local = toLocal(pose, p);
+                return local[1] > label.at[1] + T.watchTouchM && farFromSpot(local, label) <= near;
+              };
+              if (clear && withdrawn(dial, measured) && withdrawn(left.wrist, tip)) {
+                w.returnLeave = tip;
+              } else if (spot === "leave" && actual === "leave" &&
+                  (leave === "holding" || (leave && clearIndex && !w.waitForClear &&
+                   withdrawn(dial, clearIndex) && withdrawn(left.wrist, leave) &&
+                   dist(clearIndex, measured) <= near && dist(leave, tip) <= near))) {
+                w.returnLeave = "holding";
+                touching = "leave";
+              }
+            }
           }
         }
         if (spot) w.waitForClear = true;
@@ -1387,7 +1415,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       // the watch reads the two hands, the head and whether the help is open; with none of them changed and no held press running, it stays as it is
       const w = more.watch;
       // Joint positions (and loss of joint input) can change without changing the wrist or the five curls.
-      const sampling = w.clearIndex || (w.up && (more.left.awaitingOpen || more.right.awaitingOpen) && inputs.hands.right?.joints);
+      const sampling = w.clearIndex || w.returnLeave || (w.up && (more.left.awaitingOpen || more.right.awaitingOpen) && inputs.hands.right?.joints);
       if (sampling || !(allSkipped && headStill && w.helpOpen === world.ui.helpOpen && (w.touching === null || w.given))) stepWatch(world, safeTick, ctx, inputs);
     },
     // Drawing (three.js is loaded in ./built and ./draw, not here). In a browser: the two built clay hands of the
