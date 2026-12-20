@@ -43,10 +43,10 @@ it.each(["rough","preview"])("%s: same submitted Donnie, two strips, tonic",asyn
     page.on("response",r=>{if(r.url().includes("donnie-head.")) urls.push([r.status(),new URL(r.url()).pathname]);});
     await page.goto("http://127.0.0.1:14939/?mode=capture&preset=hand.before-draw&seed=1987&tier="+tier+"&w=480&h=400&dart=0",{waitUntil:"domcontentloaded"});
     await page.waitForFunction(()=>!!window.vrPoker?.ready,null,{timeout:90000});
-    const {report,photos}=await page.evaluate(async ([states,count])=>{
-      const mod=await import("/tests/tripo-groom-b14939/probe.js");
-      return mod.compare(states,count);
-    },[states,row.points]);
+    // Leave this browser-only dynamic import out of Vitest's SSR transform.
+    const {report,photos}=await page.evaluate(
+      'import("/tests/tripo-groom-b14939/probe.js").then(m=>m.compare('+JSON.stringify(states)+','+row.points+'))'
+    );
     const out=process.env.GROOM_OUT;
     if(out){
       mkdirSync(out,{recursive:true});
