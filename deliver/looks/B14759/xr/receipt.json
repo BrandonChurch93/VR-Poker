@@ -1,0 +1,29 @@
+{
+  "commit": "89fd02bb8188027a36b78f6c3de1671979faebee",
+  "tree": "66f538769584bf6612109c292039eac122cff837",
+  "scope": "LOCAL EMULATOR. Separate game source visits (Vite, iwer), not play package, hardware or a whole hand. Read handPlayed: false for each run; the raw tool description refers to the full suite, not the selected scope.",
+  "command": "node tools/emulator/seat.mjs --seed 1987 --inputs hand,controller --no-hand --out out/work/B14759/xr/",
+  "rawSha256": "f1750b0801c884be3a0e1234922b76f64dbee50ab011c2c7533843886618cebc",
+  "images": [
+    {
+      "file": "VR Poker - B14759 - Emulated hand seat - 1280x720.jpg",
+      "sha256": "de856f98748d09737dec7d3053c7e297f42175eddd8fd7b2e549cc66fe789e35",
+      "input": "hand",
+      "raw": "out/work/B14759/xr/seat.hand.seated.jpg",
+      "frames": 40,
+      "trackingLost": 0,
+      "start": 1865,
+      "end": 1905
+    },
+    {
+      "file": "VR Poker - B14759 - Emulated controller seat - 1280x720.jpg",
+      "sha256": "833b4853f84ae24b17fb044c9b2af61cbb771af02c11a98a8a4075d23709645d",
+      "input": "controller",
+      "raw": "out/work/B14759/xr/seat.controller.seated.jpg",
+      "frames": 40,
+      "trackingLost": 0,
+      "start": 1877,
+      "end": 1917
+    }
+  ]
+}
