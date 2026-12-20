@@ -1,0 +1,61 @@
+VR Poker | B14751 | 20 Dec 2026 MT | returning ten, before and after visibility fix
+
+Two untouched 1152 x 720 sRGB PNGs from vrPoker.still("eyes", 14), film tier.
+Frame 14 of a take beginning at state 1503 = world state 1531, after event
+step 1530. Both use the same fixed observer, NOT the player's own viewpoint.
+Look just right of the side table: before, bare boards; after, the ten on
+its way up. This is a free lift toward the hand, not a bend to the floor.
+Compared as decoded 8-bit RGB: 1,674 pixels differ, all within x=784..830,
+y=390..449 inclusive from upper left (47 x 60). No image overlays, masks,
+composites, retouching, rescaling, or re-encoding. No actor or object posing.
+
+File | bytes | SHA-256
+before-1531.png 1343637 5f360588d514af6870361962f77b8de4b8b7a4ef468f719ae2a60ece1f120775
+after-1531.png  1345237 70bdf51873017d3e92a1c5f53d6db75d583e88559e0d3df8d7abc836000603d4
+
+Source commits (clean; the looks branch itself is not the product)
+Before 85786c85bb2ed5c8618d098415b9d77b5a1422fa tree 90378d98bb789834bb7baf1df2b8f85f71ec1968
+After  7756259563b7f0c85070ea550dd4313e6551cd8a tree e0c0c9aabf9c4ecd22f76e0f169bd4b17c404981
+Both use the shipped Sal, Vince and Donnie models with Tripo heads;
+public/assets/men tree 6e058b53f86ef6042cb16dca6e057697a6d1b2fc,
+public/models/table tree d789e13eeeb59fc68cb3f6f4de63a247d6f41830.
+No asset, shader, camera implementation, clock, action or trajectory edits.
+
+Reproduction
+readTheList; startNight night.later, seed 1987, live, byHands, no autoplay,
+captions off. On You ante, use scriptFor push_stacks of the ante. At You turn
+with hands idle, right take highest sleeping table ten of You, toss toward
+[1.4,0.9], rest. stack.You.12. Record every TAKE_SLICES entry and sound count
+at every state 1503..1603, with sound events at the end. Serialize with
+worldTakeText, openPage on each clean build (16-sample film), loadTake,
+setCamera([0.73,2.38,1.68],[0.74,0.55,0.42],43), then still as above.
+Each PNG is pngOf the data URL for the first requested still on its page.
+
+Take SHA-256, 101 states including wagers, hands, actors and sound
+Before 030ab439b7fb00a2c207e9665ef1ba915a5eb160a509cf6a835dfa92385c6285
+After  efcf72db58c03e212ccdaeddac0dfac0a9fcd33453bfa5d9293fb0828424c397
+Excluding just the 20 bytes ,"stackLiftEnd":true from after, the hash is
+030ab439b7fb00a2c207e9665ef1ba915a5eb160a509cf6a835dfa92385c6285.
+This marker occurs only at state 1557, not at the compared state 1531.
+The physical ten's 101 STATE lines (format in B14746) have the same hash:
+e8cf0a39cc292e657ffc59f04093fd6111db91362e9430621973a8bc53a515ea
+
+Position checks, state tick and centre in metres (same on both builds)
+1509 floor and 1510 first man state  [1.667381,0.003000,0.969704]
+1531 rising beside the side table    [1.245192,0.664073,0.659724]
+1557 last held state, pathT0 1556   [0.497000,0.940000,0.000000]
+1558 first air state                [0.467828,0.952259,0.010114]
+1600 at rest after step 1599        [-0.327600,0.779000,0.285900]
+Donnie's handbackPoseAt at 1557: right only, share 1, target [0.497,0.943,0],
+the top of that stack. These coordinates are not a skin-contact measurement.
+
+Before: draw.ts skipped all 48 man states. After: tests/floor-cash-visible
+reads the actual shipped GLB table instance rows, exactly one copy of this
+ID within 1 micrometre of world position at all 93 states 1509..1601 per
+tier (rough and film). A simultaneous top-up at the identical hold point
+stays hidden. Direct seek, skipped launch, catch, payment and layAt checked.
+Typecheck passed. New 5/5 and untouched B14730 launch tests 13/13 passed.
+Original suite: 47/48 at first complete run (table.ownbreak:211 exceeded
+30 s under concurrent film loads); all 8 in that file passed unchanged on
+rerun, including that test in 27.734 s. All 48 selected originals passed
+across the two runs. This is not a full-suite or headset claim.
