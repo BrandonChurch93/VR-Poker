@@ -45,4 +45,26 @@ timeout 300s npm run typecheck 2>&1 | tee ../out/b14806/typecheck.log
 
 stock.json exit 0: 69 passed in 10 files, zero skipped. Desktop 5 (felt tap at ante and with right fan, leave/return, blur cancel, leave after up and Tab, border hold pickup); shop.cardhands 21; touch-controls 8; scripted-card 2 (including left holds/right cancels); controller-price-loss 2 (either holder, loss over Buy, partial withdrawal insufficient, clear then tap); mixed-contact-return 20; finger-alloc 4; house-contact 5; house-reconnect 2. Typecheck exit 0. App/browser event dispatch was not tested; desktop cancel is a source event.
 
-Free disk was 8.6 GiB at launch. During stock, preparing a separate detached checkout for B14805 temporarily reduced free space below 5 GB. No further tests started. That new worktree excluded pipeline by sparse configuration; archive setup was stopped, with no B14805 execution or fixture edits. The opposite scripted cancellation fc32c19c4757e38b2027e8355d2eef805a791f63 remains unverified here; both controller hands and staged plates do not stand in for it. No render, manual QA signoff or full-suite claim.
+Free disk was 8.6 GiB at launch. During stock, preparing a separate detached checkout for B14805 temporarily reduced free space below 5 GB. No tests started below the floor. That new worktree excluded pipeline by sparse configuration; initial archive setup was stopped before execution. No render, manual QA signoff or full-suite claim.
+
+## Opposite-hand cancellation follow-up — still RED on reach
+
+After the first checkpoint, 7.5 GiB free and the external manifest reverified. Detached 939250a2ccf78a185ab4d295bd6a0de587724226, no further sparse changes. The exact untracked test from fc32c19c4757e38b2027e8355d2eef805a791f63 had the same blob 77a9e6af8b0ac656064470f6de57511e35f60e57 before and after. Local node_modules linked to the original fixed checkout. First collection failed before tests: missing pipeline/blender/sal/sal.json in src/faces/rest.ts (cancel.log, exit 1). Linked the unmodified same-commit pipeline directory to supply imports; no product or fixture edits. cancel-ready.log is the single executed test (exit 1, no retry).
+
+~~~sh
+git archive fc32c19c4757e38b2027e8355d2eef805a791f63:tests/house-cancel --prefix=tests/house-cancel/ | tar -x -C .
+git hash-object tests/house-cancel/night.test.ts
+df -h .
+VRPOKER_REFERENCE_COPY="$PWD/../out/matrix-refs" timeout 180s node_modules/.bin/vitest run --retry=0 --reporter=verbose tests/house-cancel/night.test.ts
+~~~
+
+Live night.later 1987, fingers-only scripted hands. At the ante prompt, right take house_card, look, wait .4 s; left tap lighter then Back; right put at [.005,.286], rest, wait 180 ticks; push one stack. Right index opened from lying t280 at 2.674 mm before right grip t281. Left selected lighter t405 and Back t507. Put t594, asleep t604, zero sleep drift, $10 ante t987, next turn t1861 with $190. Only the four intended shop presses, no order or purchase. The strict assertion at line 180 still fails on reach first at t270, peak right arm 579.756 mm t302. No retest.
+
+The complete HOUSE_CANCEL payload matches the earlier public run at 8fb0524747199cb5a2b56e2070547d9236af8967, including the reach failure. Both commands return fee377588d876256760cc61ed72ebc7f2fa7f1f5d016cc4f8b6397cf76d52c74 (strip terminal prefix, retain newline):
+
+~~~sh
+git show 8fb052474:deliver/looks/B14805/public.log | rg -o 'HOUSE_CANCEL \{.*' | sha256sum
+rg -o 'HOUSE_CANCEL \{.*' deliver/looks/B14806/cancel-ready.log | sha256sum
+~~~
+
+Fresh approach after release is distinct from a trigger press. In the passed stock house-reconnect cases (trigger down and up), a lost left controller returns on the print, slides, and when held down even withdraws to 50 mm and returns without action. Trigger 0 and 20 ticks do not press. A fresh approach to 60 mm over 25 ticks, then −2 mm over 9, hold 6 and retreat 15 produces the requested single action, including Back and Buy; one ball, $190 left. In controller-price-loss with either holder, 8 mm rebound and return cause no purchase; 60 mm withdrawal then deliberate tap buys one $20 flare. These are headset/controller frame inputs, not a hardware session. For an actual object release, the immediate next 25→2 mm Buy/Back strokes were isolated reader controls, not that same mouse night.
