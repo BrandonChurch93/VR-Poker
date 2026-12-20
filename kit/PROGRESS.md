@@ -6,7 +6,9 @@ Volume 2 starts with Status 931. [Volume 1: Status 1 through 930](journal/PROGRE
 
 ## Status
 
-Dec 19, 2026, 6:25 PM MT. Gameplay first, working directly with Brandon. Use only Brandon's supplied Tripo men. Visual passes and judging wait. No public change since T8. No new public address, purchase or approval.
+Dec 19, 2026, 6:35 PM MT. Gameplay first, working directly with Brandon. Use only Brandon's supplied Tripo men. Visual passes and judging wait. No public change since T8. No new public address, purchase or approval.
+
+- Status 955. MEASURED four private desktop visits, both entry routes normal and after two failed loads: one seat, one 10 dollar ante, all four at 190 and 40 in the pot, 800 conserved to the first turn. This checks startup, not the rest of the night or a new release. The left-hand fan replay still lost sight of its next target on the base build.
 
 - Status 954. MEASURED in the private controller replay: showing the two of spades alone did not let Vince learn the hand. He checked at 2512. In a separate run he saw five turned toward him at 1537. A full fan behind another object is still a different case. Original left fan free-return path failed, and two clippers contact assertions remain open. No phase or review moved.
 
@@ -97,6 +99,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Dec 19, 6:33:10.557 PM MT. Status 955 attached VR Poker - Working Looks 2799 Try again after an interrupted start (756cd155), 2800 Back to Sit down (99e56fd2), 2801 Four antes after retry (3c6e2d5d), 2802 Facing the first bet (8f7c5dab), private 608x342 JPGs in B12503.JVF0uGZ3/Status955. VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (6a5c812f) attached again, earlier footage, not the startup replay.
+
 - Dec 19, 6:22:56.667 PM MT. Status 954 attached VR Poker - Working Looks 2796 Showing only the two of spades (0742549c), 2797 Vince checks (6000131f), 2798 Showing all five to Vince (93e1c1fc), private 640x360 JPGs in B12503.JVF0uGZ3/Status954. Frames 1721, 2513, then 1538 in a different run. Attached VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (6a5c812f) is the earlier whole hand, not footage of this correction.
 
 - Dec 19, 6:12:48.638 PM MT. Status 953 attached VR Poker - Working Looks 2791 The wager is refused (07de8250, before), 2793 Grip on the replay (0b15f0d8), 2794 Raising forty dollars (fe517e41), 2795 Calling twenty dollars (3d1e32e2), 560x315. Newest finished VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (6a5c812f, 167 s) is earlier footage. No new preview or accepted render.
@@ -157,15 +161,17 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 19, 2026, 6:25 PM MT
+- Tick: Dec 19, 2026, 6:35 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 317 h 56 min (open); phase 4 317 h 56 min (open); phase 5 317 h 56 min (open); phase 6 93 h 11 min (open); phase 7 93 h 11 min (open).
-- Last status: Dec 19, 2026, 6:22 PM MT, 3 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 318 h 05 min (open); phase 4 318 h 05 min (open); phase 5 318 h 05 min (open); phase 6 93 h 21 min (open); phase 7 93 h 21 min (open).
+- Last status: Dec 19, 2026, 6:33 PM MT, 2 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
+
+Dec 19, 6:35 PM MT. Phases 0 to 2 complete, 3 quality paused, 4 to 7 active, 8 pending. Entry retries passed the separate desktop check only. No new review, score, freeze or phase completion.
 
 Dec 19, 6:25 PM MT. Phases 0 to 2 complete; 3 quality paused; 4 through 7 gameplay active; 8 pending. The partial-hand check is private. Nothing accepted or scored on its own.
 
@@ -572,6 +578,17 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 - B13546. Hold 8bed650f and the cleaned equivalent bec4c7df. STATED right-hand extinguisher reaches 564.78 mm vs 562 permitted including tolerance. Compare exact authored grip and hose-only variants.
 - B13547. Include empty-palm, rank card, house card and cash controls. Do not infer a solid palm from an outline around the spread fingers. Keep revealed and partial-hand positives, draw, propagation and showdown intact.
 - B13548. Check fresh startup, two failures then real retries, one seat and first deliberate ante in both packed routes. No change to game defaults.
+- B13549. Keep the partial fan, hidden whole fan, and all five honestly exposed distinct. Require visible geometry checks and an empty-palm control in both hands. Keep the time requirement.
+- B13550. Review the independent witness null guard in src/faces/witness.ts (40cc4a6a patch). When no action is pending nobody should witness a pot award. Test the case and its positive before joining.
+- B13551 to B13553. Keep the moving roll and face-down fan support on desktop separate from the cash stroke. Reviewed patches: both cap the opening wrist but only a roll reads the planned roll lean; fan crossing has its own actual sightline. Keep original test files and the new two-sided whole-fan checks.
+- B13554. STATED Chrome 159 got 38/38 trusted events to the broken left-fan path. Five of spades card.15 still held at 6947, next target [.25,.74,.38] 12.858 px off the bottom at 7007. Not a missing card. Replay B13545 with the very same inputs.
+- B13555. Preserve lab changes as small linear private commits from 524ec5e8, including witness and the separate mouse guard. Lead to verify objects and original tests before any join.
+- B13556. STATED inscribed palm 40 by 48 mm inside the built contour blocks 405/405 each side and none when lowered. Verify finger gaps, held object dimensions and unchanged stock checks; not proof on a headset.
+- B13557 and B13558. MEASURED receipt B13557-baseline.gz: 7 targeted failures and 19 unselected, 127.58 s. Same six gathered-card clearance cases and three Math.hypot uses in one test on the bare 517be503 per lab. Keep seeds 2, 5 and 9; split table arithmetic from clearance work.
+- B13559 and B13560. STATED 9/9 original return cases after excluding our own flat cards, but a mirrored extra reaches the ashtray. Keep both. Diagnose the feasible physical placement and shoulder; no special prop name, seed, or looser screen check.
+- B13561. Table-only hyp.patch ec2c2169 to the isolated lab, separate from the guard. Keep shader and original bench checks on the exact clean commits.
+- B13562. Recheck the moving-roll change 12c735ba with both approaches and the short arm. Do not turn a before-grip move into a wager.
+- B13548 result. MEASURED e58dfd0d retained receipt. Both default and Play had [200] vs [503,503,200]. Each had one seat, one payment, [190,190,190,190,40] after the ante, minimum and maximum total 800, zero reported faults. On the default route the pot was 50 by the first player turn; on Play it was 40. Only compare retries within a route.
 
 [Earlier decisions made by the builder: Volume 1](journal/PROGRESS-0001-0930.md#decisions-made-by-the-builder).
 
@@ -615,6 +632,8 @@ none
 none
 
 ## Open items
+
+- Dec 19, 6:35 PM MT. Combine B13545, B13552 and B13553 on the typed source. Confirm left fan and reflected obstacle separately; full fan, roll, sight, genuine clipper contact, extinguisher, payout/siren and gathered-card issues stay open. Then full tests, parts, clean nights, shaders, freeze, existing site signed out, previews and comparison stills, sound files and ledger, FILMING.md, README, QA and review. No spending. Actual Quest unknown.
 
 - Dec 19, 6:25 PM MT. Next: left fan 7007 and the blocked queen together, folded and moving cash reach, keeping covered cards private, clippers contact and right-hand extinguisher. Verify the new boot recovery on the actual build, complete siren/payout traces, clean checker, shader, original gameplay suite and complete-night proof. No public change until the joined gates. Embedded XR permission, physical Quest, 23 remaining sound rows, ledger overrun, freeze, signed-out visitor, comparison stills, hand preview, docs, final QA and Brandon's closing review remain open.
 
@@ -690,6 +709,8 @@ none
 
 ## Running jobs
 
+- Dec 19, 6:35 PM MT. B13548 complete. B13557 targeted baseline complete. B13518 paired replay archive received, verify. Lead disk about 6.3 MiB and shared memory 3.1 MiB available: no lead build, render, large copy or destructive cleanup. Source-only diagnostics expected 60 s each, hard stop 120 s. Lab with space handles clean tests, room shaders and integration. B13554 private Chrome rerun expected 150 s, hard stop 300 s per batch.
+
 - Dec 19, 6:25 PM MT. No lead build, render, large copy or destructive cleanup. Root 8,216 KiB and shared memory 3,204 KiB free. Low-write source diagnostics only, normally under 60 s, stop at 120 s. Isolated B13548 two boot routes 150 s expected, 300 s maximum; B13518 48/60 replays STATED; lab and gameplay checks in short isolated batches per limits below.
 
 - Dec 19, 6:15 PM MT. Lead 70757, 19629, 29845 and 39069 ended; see B13522, B13529. Paired source traces normally under one minute, stop at two. Lab original checker and pack checks, release 3a1d6c2b, opening/cache control (65 s expected, 130 max), XR partial disclosure and grouped gameplay checks in isolated workspaces per limits below. No local builds or renders: df 9348 KiB on root and 3204 KiB shm.
@@ -741,6 +762,8 @@ none
 [Earlier running jobs: Volume 1](journal/PROGRESS-0001-0930.md#running-jobs).
 
 ## Running agents
+
+- Dec 19, 6:35 PM MT. Nine running plus lead. PM MT limits: desktop_release_verifier B13558 8:25, shop_builder B13546 7:26, deal_path_builder B13559/60 7:35, release_gate_builder B13552 7:05, wager_browser_tester B13554 7:32, integration_lab_engineer B13550/55/57/61 8:25, whole_game_joiner B13551/53/62 7:32, combined_xr_verifier B13547/49/56 7:25, clippers_gameplay_builder B13544 7:25. Checkpoint every 20 minutes, no additional workers.
 
 - Dec 19, 6:25 PM MT. Nine assigned plus lead. PM MT limits: desktop_release_verifier B13518 7:55, shop_builder B13546 7:26, deal_path_builder B13545 7:08, release_gate_builder B13537 7:05, wager_browser_tester B13548 7:05, integration_lab_engineer B13536/27/28/42/43 7:44, whole_game_joiner B13514 7:32, clippers_gameplay_builder B13540/44 7:25, combined_xr_verifier B13538/47 7:25. Checkpoint every 20 minutes or sooner; no new slot.
 
@@ -853,6 +876,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 19, 6:35 PM MT. Fetched main, ff-only check at e20e69bd23d2f712a1b417148cc93d20bdd51b7e for Status 954. Status 955 sends only the journal and clock. Gameplay candidates remain private.
+
 - Dec 19, 6:25 PM MT. Fetched and ff-only checked the Status 953 journal at origin/main 6771ae582e589ee966b1bb7f7caa3dfe8a7bf463. Status 954 sends clock and journal only. No public gameplay push.
 
 - Dec 19, 6:15 PM MT. Fetched and ff-only confirmed Status 952 at origin/main 571937a7d09a465ba06b5451e4eaa6b0a10b265f. Status 953 sends only clock and journal; 517be503 and successors remain private. No overwrite of other worktrees.
@@ -906,6 +931,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 [Earlier push log: Volume 1](journal/PROGRESS-0001-0930.md#push-log).
 
 ## Session log
+
+- Dec 19, 6:35 PM MT. Status 955 sent once at 6:33:10.557 PM MT directly with four pictures and the latest whole-hand preview. Routine notification suppressed, none held. Next window 6:43:10.557 to 7:03:10.557 PM MT. MEASURED refcheck933.3dd0l6Bh copy 15/15 manifest, 14/14 keys, 16/16 Git blobs, tree 4af43bbc on HEAD, origin/main and 524ec5e8. Clock 0/36 h, 18 h held, unjudged. No cost, decision, approval or release. Continue the private mouse combination and original replays now.
 
 - Dec 19, 6:25 PM MT. Status 954 delivered once at 6:22:56.667 PM MT, three pictures and latest finished preview. Next window 6:32:56.667 to 6:52:56.667 PM MT. Routine notification suppressed, none held. Checked the out copy again, 15/15 manifest, 16/16 Git blobs, 14/14 configured names, tree 4af43bbc. Clock still 0 of 36 quality hours with 18 held. Direct communication with Brandon. No approval or spend. Continue B13545 and B13539 integration while the other jobs run.
 
