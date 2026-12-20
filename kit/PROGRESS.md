@@ -6,7 +6,9 @@ Volume 2 starts with Status 931. [Volume 1: Status 1 through 930](journal/PROGRE
 
 ## Status
 
-Dec 19, 2026, 5:11 PM MT. Gameplay first, working directly with Brandon. Use only Brandon's supplied Tripo men. Visual passes and judging wait. No public change since T8. No new public address, purchase or approval.
+Dec 19, 2026, 5:25 PM MT. Gameplay first, working directly with Brandon. Use only Brandon's supplied Tripo men. Visual passes and judging wait. No public change since T8. No new public address, purchase or approval.
+
+- Status 949. MEASURED a drop before Sal asked did not stake the keys. Taking them back up and deliberately letting go over the line gave one wager in Chrome. Different test: a stationary click must not stake them either. The new source replay returns them to the player, who can then make a real bet. Browser and full-suite confirmation still open. After delivery: rough and film shader checks both passed on private 517be503.
 
 - Status 948. MEASURED the intended second ten came up and the desktop run reached hand three. Interrupted Leave in the controller emulator now needs a new hold. After delivery: the deliberate second drop of the keys passed in Chrome, but a stationary click also staked the keys in a separate input replay. Keep the latter open. A physical Quest is UNKNOWN.
 
@@ -85,6 +87,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Dec 19, 5:20:24.172 PM MT. Status 949 attached VR Poker - Working Looks 2780 Sal offers the keys hand (9c2af857), 2781 Picking the keys back up (c8a56e4e), 2782 Letting go over the line (ef811c46), 2783 One wager accepted (240b3f01). Chrome, 384x216 JPGs in B12503.JVF0uGZ3/Status949. Attached VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (6a5c812f), the earlier finished preview, not a recording of this test.
+
 - Dec 19, 5:09:57.145 PM MT. Status 948 attached VR Poker - Working Looks 2776 Picking up the intended ten (26fe3a21), 2777 The third hand on desktop (3163b8af), 2778 Still seated after tracking returns (83315fa3), 2779 Holding Leave again (33309be9). Desktop 800x450 and stereo 768x432 in B12503.JVF0uGZ3/Status948. Attached VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (6a5c812f), an earlier preview.
 
 - Dec 19, 4:59:19.607 PM MT. Status 947 attached VR Poker - Working Looks 2773 Opening Help in stereo (6cf4f653), 2774 Holding Leave on the watch (794420cc), 2775 Before the draw from your seat (cd66036f), 768x432 stereo and 960x540 desktop JPGs in B12503.JVF0uGZ3/Status947. Attached earlier VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (6a5c812f), not new footage.
@@ -133,13 +137,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 19, 2026, 5:11 PM MT
+- Tick: Dec 19, 2026, 5:24 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 316 h 41 min (open); phase 4 316 h 41 min (open); phase 5 316 h 41 min (open); phase 6 91 h 57 min (open); phase 7 91 h 57 min (open).
-- Last status: Dec 19, 2026, 5:09 PM MT, 1 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 316 h 55 min (open); phase 4 316 h 55 min (open); phase 5 316 h 55 min (open); phase 6 92 h 10 min (open); phase 7 92 h 10 min (open).
+- Last status: Dec 19, 2026, 5:20 PM MT, 4 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -194,6 +198,8 @@ Dec 16, 3:33 AM MT, MEASURED at b36a6909d on the gameplay branch. 1,716 built an
 Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 37 Sal, 85 Vince, 72 Donnie, 4 player hands and 101 sound still marked stand-in. The entries include action and audio work and entries that need real proof before their state changes. No line is made built for being silent. Do not use this list as a quality score or as confirmation of a working full night.
 
 ## Sound
+
+- Dec 19, 5:25 PM MT. MEASURED 517be503: 842 rows and all running totals correct, 501 eleven_v4 charges (16,909) and 341 effects (8,498) = 25,407 of 25,000, already 407 over. Last use check: 4,162 of that total on 117 charges not kept, not a refund. This breakdown was omitted in Status 949. Include it with each credits line (007 §3.5). No new spending or substitution.
 
 - Dec 19, 2:12 PM MT. MEASURED 48a7e2ca41 ledger SHA-256 8d34d6f9376e64ccf448e17f4a6ff58234d7269398cf2d975af9e770638846fc. Every running total matched: 501 eleven_v4 voice rows (16,909) plus 341 effects (8,498) = 25,407. The existing excess over 25,000 is 407, no new calls. No lower sound specification or silent reactions counted as recordings.
 
@@ -480,6 +486,13 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 - B13475. MEASURED still mouse release at 14981 unintentionally staked at 15077. Early up, cancel, hand switch and carrying back behaved differently. A stationary pickup over the line must use a real lay on the player's side, not set the keys back at the point of pickup. Preserve deliberate drag.
 - B13476 and B13477. STATED proposed strict regression for the same early carry sees raw, solved and drawn wrists past the .56 m sleeve, peak .709999 m before the offer. Keep both the sleeve and the wider interaction tests. Independent pre-offer change on scratch only while lead repairs stationary return.
 
+- B13478 and B13479. Keep the deliberate drop but return a stationary regrip on the far side to the player's side. MEASURED obs.log.gz (09d67dff), no bet at 14644, offer 14669, left held 15116, released 15144, one bet 15221, still just one at 15316. B13479: 12 source diagnostics. Only drag staked, at 15221. Still, slop, long press, grip up, lift, switch, back, cancel, moving cancel, early cancel and early up gave zero. Do not infer a browser pass for the new code.
+- B13480 to B13482. Join the returned-card peer and pre-offer sleeve changes on private scratch; keep the strict checks and all six original page.bust cases. The browser result is not a wrist check. B13482 stationary regrip then wager peak .70999876 m exceeds the .56 m sleeve. Missing player information must not throw. No change to game logic, release delay or test thresholds.
+- B13483 and B13484. Move the remaining clipper contact test to isolated storage, same third trial only. Measure the forearm on return as well as entry. Verify the clean 517be503 game separately from experimental input overlays. Only Brandon's Tripo files, identical public/assets/men trees at 4d61a52c and 517be503.
+- B13485. Keep the zero-lean path close to a ring, bound the earlier reach and let a stationary pickup come home. B13485-joined.diff.gz (9ffa6a47, inflated 7d71b9ac) against 517be503 has mouse be7225f3 and new hands.mouse-keys-offered 068d47fb. MEASURED source diagnostic: stationary rest 15035, grip again 15226, deliberate release 15454, rest 15466, single stake 15538 (+72); direct rest 15148, stake 15220; home rest 15136, zero stakes. Raw/drawn peak .55999914 m. Not Vitest. First browser observer stopped for RAM, no pass claimed.
+- B13486. Sent B13472.bundle (93debe83), B13486-cash.diff.gz (e3760254), B13485-joined.diff.gz to the card return builder. B13485 includes B13468, never apply it twice. Leave +0 and +6 misses visible separately from +18; no fourth variant. Trace the gathered wager's earlier read on unchanged 633 inputs and assertions.
+- B13487. MEASURED shader517.tgz: original room.shaders test SHA-256 8d3a497f on 517be503, 2/2 passed in 207.66 s. Rough and film 142/71 and 216/108 compiled/linked, wall RGB 117/84/60 and 116/83/59, zero shader, console shader and WebGL errors. Run original whole nights one at a time on the same commit. This does not clear a later join.
+
 [Earlier decisions made by the builder: Volume 1](journal/PROGRESS-0001-0930.md#decisions-made-by-the-builder).
 
 ## Calls by the manager
@@ -522,6 +535,8 @@ none
 none
 
 ## Open items
+
+- Dec 19, 5:25 PM MT. Check B13485 in Chrome, strict wrist cases, original Vitest and no-emit TypeScript. Preserve the gathered wager's first deadline, deal, payout, lockout and list-read checks. Further work: short retarget after free return, cash roll, shop contact, clippers, full nights and original release suite together. No sign-off on the 23 missing sounds, gameplay, visual quality or physical Quest.
 
 - Dec 19, 5:11 PM MT. Pre-offer wrist and stationary keys wager, full browser cases, roll discontinuity, returning card with fan, clippers and shop contact, payout and speech timing. Still owe combined original tests, whole-night proof, sound gaps, release freeze and final review. Quest hardware UNKNOWN. No spend or page update.
 
@@ -585,6 +600,8 @@ none
 
 ## Running jobs
 
+- Dec 19, 5:25 PM MT. Lead 90289, 70527, 72865 ended. 14,016 KiB free on disk, 3,204 KiB on shm. Tiny source diagnostics only, no local build, render, large copy or cleanup. Shader retry on isolated storage ended. Capture gate for 1987/1988/1989 started 5:24:39 PM MT on the verifier; autopilot follows serially. B13485 strict rows, browser, card and shop tests on separate machines.
+
 - Dec 19, 5:11 PM MT. Lead 10859, 99703 and 13274 ended; B13470-reach.gz and B13475-*.gz. Other machines running card returns, watch, Chrome, shop, wrists and keys. Film shader stopped at memory guard, not a pass. Lead disk 16,684 KiB and shm 3,204 KiB free. Only small source diagnostics here. No cleanup, builds, renders or large copies.
 
 - Dec 19, 5:03 PM MT. Lead 11702 ended (cash 4-case diagnostic); 10859 private source-only replay, no render (check B13470-reach.gz). Clean control logs and joined sweep received. Lead disk 20,800 KiB free, /dev/shm 3,204 KiB: no build, render, cleanup or large copy. Use isolated machines with >5 GB free for that work.
@@ -624,6 +641,8 @@ none
 [Earlier running jobs: Volume 1](journal/PROGRESS-0001-0930.md#running-jobs).
 
 ## Running agents
+
+- Dec 19, 5:25 PM MT. Seven running plus lead, checked by name. PM MT limits: desktop_release_verifier 6:50 (whole night), whole_game_joiner 6:09 (roll and suites), deal_path_builder 7:08 (free return without F), shop_builder 5:58 (glass, tank and ignition), release_gate_builder 7:05 (B13485 Vitest/tsc), wager_browser_tester 7:05 (Chrome keys), clippers_gameplay_builder 7:20 (withdrawal and original checks). table_builder_twenty, talk_builder and combined_xr_verifier idle. Lead handles the gathered cash timing and integration.
 
 - Dec 19, 5:11 PM MT. Eight running plus lead. PM MT limits: desktop_release_verifier 6:50 (Chrome, determinism), combined_xr_verifier 5:48 (watch), whole_game_joiner 6:09 (roll and suites), table_builder_twenty 5:55 (clippers), deal_path_builder 5:50 (return to fan), shop_builder 5:58 (glass, extinguisher, ignition), release_gate_builder 7:05 (early carry), wager_browser_tester 7:05 (original bust cases). Lead owns stationary release and integration. talk_builder idle.
 
@@ -724,6 +743,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 19, 5:25 PM MT. Fetched and ff-only checked origin/main a4a5fd26975c8d6844c4dd7010308e8323de910d. Status 949 journal and clock only. Gameplay private at 517be503 plus uncommitted overlays. T8 unchanged.
+
 - Dec 19, 5:11 PM MT. Fetched origin/main d803e513fe043db44bfd2a061cc02c9e2dcdf74d and checked ff-only. Status 948 journal and clock only to main. Private fixes are not on the live page.
 
 - Dec 19, 5:03 PM MT. Fetched and ff-only checked 61505b713da9ddc860777fbf87dd0e449dbf7cbb. Statuses 946 and 947 journal and clock only to main. Code tests and candidate remain private.
@@ -765,6 +786,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 [Earlier push log: Volume 1](journal/PROGRESS-0001-0930.md#push-log).
 
 ## Session log
+
+- Dec 19, 5:25 PM MT. Status 949 delivered directly with five attachments; stamp 5:20:24.172 PM MT. Next window 5:30:24.172 to 5:50:24.172 PM MT. Routine suppression, none held. Rechecked 15/15 hashes, 14/14 configured names, 16/16 blobs on working copies against 4af43bbc. No phase or score change. Clock 0/36 h, 18 reserved. No paid calls, deployment or manager mail.
 
 - Dec 19, 5:11 PM MT. Status 948 delivered directly, stamp 5:09:57.145 PM MT. Next 5:19:57.145 to 5:39:57.145 PM MT. Routine suppression, none held. Rechecked copies 15/15 hashes, 14/14 configured names, 16/16 blobs at 4af43bbc. Private audio/LEDGER.csv 842 charges, 501 eleven_v4 voices 16,909 and 341 effects 8,498 = 25,407 of 25,000. No new call.
 
