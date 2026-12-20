@@ -510,6 +510,7 @@ export const realTablePort = (): TablePort => {
         .map((x) => x.s), lainFor[hand]);
     },
     all: (world, intent) => grabbableBy(world, null, intent),
+    settledOnTable: (world, id) => world.things.list.some(t => t.id === id && t.asleep && lies(t)),
     airbornePlates: (world) => {
       // Same eligibility as all("aim") for these kinds, including reserved paths.
       let plates: ThingShape[] | undefined;

@@ -104,6 +104,8 @@ export interface TablePort {
   layout(world: Readonly<World>): TableLayout;
   /** The shape of a thing, or null if there is none of that id. */
   shape(world: Readonly<World>, id: string): ThingShape | null;
+  /** At rest on the felt, not held or following a path. Unknown is not a confirmed rest. */
+  settledOnTable?(world: Readonly<World>, id: string): boolean;
   /** What this hand can grab within `reach` of a point, nearest first. Things in the other hand are left out, except single cards of a fan it holds. */
   near(world: Readonly<World>, point: Vec3, reach: number, side: HandSide, intent?: "aim"): ThingShape[];
   /**

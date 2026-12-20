@@ -210,6 +210,8 @@ interface State {
   /** Ease from the last measured head position after a break in XR. */
   xrReturn?: true;
   leanTo: Vec3 | null;
+  /** The first stationary press after leaning to a bought camera may still name it. */
+  leanCamera?: { id: string; side: HandSide };
   /** The head a tool is brought to (BROUGHT, broughtOut): its middle as last read, the tick it was last seen to move on, and how far it moved then. */
   headCame?: { man: string; p: Vec3; by: Vec3; tick: number };
   recline?: "back" | "return";
@@ -884,8 +886,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     return [p[0] * k, planeY, Math.min(p[2] * k, 0.56)];
   };
   /** The thing the pointer is on, nearest the eyes first. */
-  const pointedFrom = (world: Readonly<World>, side: HandSide, eye: Vec3): ThingShape | null => {
-    const d = ray();
+  const pointedFrom = (world: Readonly<World>, side: HandSide, eye: Vec3, d = ray()): ThingShape | null => {
     const cards = port.playerCards(world);
     let best: { shape: ThingShape; t: number; off: number } | null = null;
     let loose: { shape: ThingShape; t: number; off: number } | null = null;
@@ -1160,8 +1161,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
    * port says the men hold (TablePort.theirs) that the pointer's line passes within its own size of. It is reached
    * for and closed on (touch, below), never taken: the hand names no hold, and the table says the contact.
    */
-  const theirsPointed = (world: Readonly<World>): ThingShape | null => {
-    const d = ray();
+  const theirsPointed = (world: Readonly<World>, d = ray()): ThingShape | null => {
     let best: ThingShape | null = null;
     let bestT = Number.POSITIVE_INFINITY;
     for (const shape of port.theirs?.(world) ?? []) {
@@ -1180,8 +1180,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
    * PULL.pointM of it. A press there sends the hand to pinch it and draw it down once (pull, below).
    */
   type Pull = NonNullable<ReturnType<NonNullable<TablePort["pulls"]>>>[number];
-  const pullPointed = (world: Readonly<World>): Pull | null => {
-    const d = ray();
+  const pullPointed = (world: Readonly<World>, d = ray()): Pull | null => {
     for (const one of port.pulls?.(world) ?? []) {
       const to = sub(one.p, headAt);
       const t = dot(to, d);
@@ -3187,6 +3186,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       }
       planAcross(h.p, over.p, phase, hz, false);
     }
+    // Leaning can leave the free hand low and past the camera. Budget
+    // the sideways part of the approach after the rise, just as for the
+    // held fan. Keep the clearance, descent and button-to-grip time.
+    if (!back && over && down && !up && s.leanTo && restingCamera(world, shape))
+      planAcross(h.p, over.p, h.line[0]!, hz, false);
     let pastRim = false;
     if (!back && shape.kind === "boombox" && shape.where === "floor" && over && !up && h.p[1] > feltY && over.p[1] < feltY && over.p[2] > h.p[2] + 0.025) {
       const seat = port.furniture?.(world).find(o => o.name === "chair, seat");
@@ -3466,11 +3470,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   };
   // ---- a price on the card the other hand holds (the lead's B8224) ----
   /** Where the pointer's ray meets the print of the card the OTHER hand holds latched, and the print's own way out; null when it does not. */
-  const facePointed = (world: Readonly<World>, side: HandSide) => {
+  const facePointed = (world: Readonly<World>, side: HandSide, direction?: Vec3) => {
     const face = port.pressFace?.(world);
     const o = s[other(side)];
     if (!face || face.heldBy !== other(side) || o.mode !== "latched" || o.holds === null || s[side].holds !== null) return null;
-    const d = ray();
+    const d = direction ?? ray();
     const normal = rot(face.q, [0, 1, 0]);
     const toward = dot(d, normal);
     if (toward > -1e-6) return null; // the eyes are behind the print
@@ -5853,7 +5857,41 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (kind === "keys") s.ringArm = side;
     grab(world, side, g);
   };
+  const freeForCamera = (side: HandSide) => {
+    const hand = s[side];
+    return s.active === side && s.lent === null && !s.watchUp && !s.recline && !s.looking &&
+      hand.mode === "free" && hand.holds === null && !hand.line.length && !hand.follow;
+  };
+  const restingCamera = (world: Readonly<World>, shape: ThingShape) =>
+    shape.kind === "camera" && shape.id.startsWith("bought.") && !shape.reserved &&
+    shape.where === "table" && port.settledOnTable?.(world, shape.id) === true;
+  // E moves the eye, not the pointer. On a miss only, try the same camera
+  // from the new eye. Never move the actual cursor or enlarge a catch.
+  const cameraAfterLean = (world: Readonly<World>, side: HandSide, id: string): ThingShape | null => {
+    if (!s.leanTo || !freeForCamera(side) || world.ui.screen !== "seated" || world.game.over) return null;
+    const targets = aimTargets(world);
+    const shape = targets.find(o => o.id === id);
+    if (!shape || !restingCamera(world, shape) || dist(shape.p, s.leanTo) > 1e-7 ||
+        dist(graspPose(side, c, shape).p, shoulderNow(side, c)) > ARM_FULL_M) return null;
+    const at = screenOf(shape.p);
+    if (!at || Math.abs(at[0]) > 1 || Math.abs(at[1]) > 1) return null;
+    const to = sub(shape.p, headAt), d = norm(to);
+    if (pointedFrom(world, side, headAt, d)?.id !== id || pullPointed(world, d) ||
+        theirsPointed(world, d) || facePointed(world, side, d)) return null;
+    // Include reserved objects and the corners of boxes the picker ranks
+    // by centre. Even a stationary press cannot take through another prop.
+    const depth = len(to);
+    for (const o of targets) {
+      if (o.id === id) continue;
+      const q = qConj(o.q), [x, z] = o.flatHalf ?? o.rollHalf ?? [o.radius, o.halfLength ?? o.radius];
+      const hit = boxEntry(rot(q, sub(headAt, o.p)), rot(q, d), o.boxHalf ?? [x, o.halfHeight, z]);
+      if (hit !== null && hit <= depth) return null;
+    }
+    return shape;
+  };
   const take = (world: Readonly<World>, event: MouseEvent) => {
+    const leanCamera = event.type === "down" && !s.button ? s.leanCamera : undefined;
+    if (s.leanCamera && event.type !== "move" && event.type !== "key") delete s.leanCamera;
     const interrupted = event.type === "cancel" && s.pressReach?.offeredRing === "drag" ? s.pressReach : null;
     if (s.pressReach && event.type !== "move" && event.type !== "key" &&
         !(event.type === "up" && s.pressReach.kind === "keys" && s[s.pressReach.side].holds === s.pressReach.id)) stopPressReach();
@@ -5870,7 +5908,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         s.yaw = clamp(s.yaw - (event.x - s.x) * ((N.lookYawDegrees * Math.PI) / 180), (-N.lookYawDegrees * Math.PI) / 180, (N.lookYawDegrees * Math.PI) / 180);
         s.pitch = clamp(s.pitch + (event.y - s.y) * ((N.lookPitchDegrees * Math.PI) / 180), (-N.lookPitchDegrees * Math.PI) / 180, (N.lookPitchDegrees * Math.PI) / 180);
       }
-      if (event.x !== s.x || event.y !== s.y) s.moved = s.tick;
+      if (event.x !== s.x || event.y !== s.y) {
+        s.moved = s.tick;
+        if (s.leanCamera) delete s.leanCamera;
+      }
       // THE PRESS HELD OVER THE SLIDE (State.slidePress) ends where he moves the pointer onto another thing: one that
       // was not under it before this move (a thing the slide left under a still pointer is not his aim).
       if ((s.slidePress !== undefined || s.pressReach) && (event.x !== s.x || event.y !== s.y)) {
@@ -5988,7 +6029,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         tap(side, spot);
         return;
       }
-      const { shape, eye } = pressTarget(world, side);
+      const { shape: direct, eye } = pressTarget(world, side);
+      const shape = direct ?? (leanCamera?.side === side && !pullPointed(world) && !theirsPointed(world)
+        ? cameraAfterLean(world, side, leanCamera.id) : null);
       // HIS OWN THINGS GO TO THE HAND NEARER THEM (rulings B1275, 5 and B1286, 1). The keys lie at the player's left
       // (0.70 m from the left shoulder, 0.88 m from the right), his stacks and his roll too, his glass at his right.
       // When the other hand's grasp is the nearer and that hand is free, it becomes the hand the mouse moves and
@@ -6234,6 +6277,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
             const back = (["left", "right"] as const).find((k) => s[k].holds !== null && s[k].holds!.startsWith(SERVED.id) && held(world, s[k])?.kind === "glass");
             if (back) s.reachReturn = back;
           }
+          delete s.leanCamera;
           s.leanTo = null;
           for (const hand of [s.left, s.right]) if (hand.line[0]?.bare) {
             hand.mode = "free";
@@ -6245,6 +6289,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         return;
       }
       if (!mouseTakesKey(world, event.code, event.focused === true)) return;
+      if (s.leanCamera && (what !== "lean" || event.shift)) delete s.leanCamera;
       if (s.pressReach) stopPressReach();
       delete s.glassDown;
       if (what !== "watch" && what !== "help" && what !== "seat" && what !== "leave") cancelWait();
@@ -6308,7 +6353,16 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           return;
         }
         // toward the thing the pointer is on, or the place on the felt it points at; kept while the key is down
-        if (s.leanTo === null) s.leanTo = pullPointed(world)?.p ?? pointed(world, s.active)?.p ?? theirsPointed(world)?.p ?? aim();
+        if (s.leanTo === null) {
+          const pull = pullPointed(world);
+          const target = pull ? null : pointed(world, side);
+          s.leanTo = pull?.p ?? target?.p ?? theirsPointed(world)?.p ?? aim();
+          if (target && restingCamera(world, target) && !s.button && freeForCamera(side) &&
+              !facePointed(world, side) && !theirsPointed(world) && world.ui.screen === "seated" && !world.game.over) {
+            s.leanTo = [...target.p];
+            s.leanCamera = { id: target.id, side };
+          }
+        }
       }
       else if (what === "watch") {
         if (s.watchWaits) delete s.watchWaits;
@@ -7149,6 +7203,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // the lean follows its keys, no faster than LEAN.mPerSecond; the eyes and the shoulders go with it
         const seated = world.ui.screen === "seated";
         if (!seated) {
+          delete s.leanCamera;
           s.leanTo = null;
           if (s.recline) s.recline = "return";
         }
