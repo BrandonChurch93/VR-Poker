@@ -1,0 +1,62 @@
+{
+  "scope": "B14931 desktop head only, fixed source and destination; no XR measurements",
+  "width": 480,
+  "height": 400,
+  "fy": 70,
+  "threshold": 0.1340962212261867,
+  "floor": 1484,
+  "actualLanding": 1724,
+  "through": 1795,
+  "samples": 312,
+  "firstDesktop": 1724,
+  "bothPassDepthOnly": 0,
+  "maxSourceBack": -0.5787167290983917,
+  "maxDestBack": -0.4957877916535405,
+  "edges": [
+    {
+      "tick": 1723,
+      "source": {
+        "margin": 0.4510750554517097,
+        "back": -0.5840845121457157,
+        "passesDepthOnly": false
+      },
+      "dest": {
+        "margin": -0.010237758849543699,
+        "back": -0.5162730735198149,
+        "passesDepthOnly": false
+      },
+      "desktop": false,
+      "depthOnly": false
+    },
+    {
+      "tick": 1724,
+      "source": {
+        "margin": 0.4491321146074008,
+        "back": -0.585806635350559,
+        "passesDepthOnly": false
+      },
+      "dest": {
+        "margin": 0.014706383294100234,
+        "back": -0.4957877916535405,
+        "passesDepthOnly": false
+      },
+      "desktop": true,
+      "depthOnly": false
+    },
+    {
+      "tick": 1795,
+      "source": {
+        "margin": 0.4571311208106927,
+        "back": -0.5787167290983917,
+        "passesDepthOnly": false
+      },
+      "dest": {
+        "margin": -0.31539853378850063,
+        "back": -0.6964317942695135,
+        "passesDepthOnly": false
+      },
+      "desktop": false,
+      "depthOnly": false
+    }
+  ]
+}

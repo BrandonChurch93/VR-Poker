@@ -1,0 +1,28 @@
+# B14940 · Can the desktop return expose an XR pop?
+
+Not demonstrated. In the recorded desktop visit the two positions were both in front of the viewer when they cleared the desktop edges. With those same poses the depth-only test would never authorize a return. No headset, emulator, invented XR sample, live replay or rendering was used. This is not evidence of what was visible on any real device.
+
+## One offline measurement
+
+Clean joined checkout c7b76b5f02d38d0390f1b47365a909325e90fa76, tree 6ab437634d7f057d3e702de812cf3728d9702368. Separate committed checker 851fb86bb4057e6b0eff18448783dda2e43ceecc. Input records from 5e67b7539d766dc74459a7f730f6f4cbf33b2861, deliver/looks/B14931: run.jsonl blob 47374244cb250898b2dec55eb1e522498056d5bb and ticks.jsonl.gz blob aa4866f8c04516a9afcc2d588b4c588c30ccbe5f. Both SHA256 values checked in the probe. Output written externally, then copied here as depth.json. No code or shader join.
+
+From the original joined checkout with installed dependencies, the command is `node /path/to/tests/view-return-b14940/depth.mjs /path/to/deliver/looks/B14931`. It compares fixed points (settled floor and eventual home) using only the logged world head, not a second raw input pose. Each point must pass on its own, so a failure here already rules out the two-pose authorization for that geometry. It does not predict a new trajectory after landing.
+
+- 312 consecutive world ticks, floor settlement 1484 through 1795 before B. At 1723 the home sphere still clips the left plane by 10.238 mm. Both whole spheres first clear the desktop frustum at 1724, matching the recorded receipt.
+- Frame 1724: source and home clear desktop edges by 449.132 and 14.706 mm. In head space their Z values are −585.807 and −495.788 mm; the depth-only threshold is strictly greater than +134.096 mm. Zero of 312 poses qualify. This difference is consistent with waiting longer without a reliable projection, not a demonstrated early pop.
+
+## Which guards actually apply
+
+- src/capture/api.ts:286–311 and src/capture/views.ts:163–174 strip both desktop fields during XR, including a mouse fallback. The interruption branch in src/capture/headset.ts:49–68 emits missing hands, not desktop angles.
+- src/core/headset.ts:174–178 derives a common field through src/core/eyes.ts:17–55. This is a centred area for captions that fits all supplied views, not the outer boundary of both eyes. One usable view alone can give a cone. Neither a partial cone nor a stale cone makes an object outside both eyes.
+- src/scenes/table/hidden-cash.ts:63–85 ignores the common cone for geometry. With a headset field or no valid desktop Y it uses only back > bounding radius + 60 mm, independently for floor and laid destination, for input and world head. Invalid head and unturned identity fail closed. The hands system copies the sanitized current head at src/hands/system.ts:1405–1411; the two samples are not left and right eyes or independent freshness checks.
+- src/capture/api.ts:614–645 holds for context loss, compilation, no active session when one is expected, missing XRFrame or rejected session frame. src/capture/headset.ts:188–206 requires a head for first placement or reseating and skips the placement frame. After placement, missing viewer data alone does not reject that XRFrame. src/core/headset.ts:149–154 retains prior head/field while separately processing the hands. A missing hand is not by itself a missing viewer. Repeated catch-up ticks may share a single frame.
+- Three's installed WebXRManager.js:987–1054,1144 updates the actual eye matrices only with a viewer pose and invokes the application callback outside that check. src/capture/api.ts:659–667 draws through the XR renderer. This does not establish what a compositor displayed during tracking loss.
+
+## Prior work and decision
+
+627fd4fc8 addressed caption fit, including canted projections (tests/engine.stereo.test.ts). B8022's seat-again loss guard is in tests/capture.headset.seatagain.test.ts. tests/engine.headset.test.ts:98 explicitly describes retained head pose. B11157 and B12041 (5c57d2b77, 2ad69d740) concerned reconnect/grip behavior, not cash frusta. B14918 tests/hidden-cash-b14918/eligibility.test.ts:39–61 already rejects common-cone exclusion and expects the behind-head fallback. None of these are new headset observations.
+
+No behavioral change recommended on this evidence. The behind-head depth allowance is not a universal proof for arbitrary eye offsets or canted fields; conversely, a narrow fully hidden side exit might wait. Neither an actual one-eye exposure nor a missed safe XR opportunity was observed. To establish either, retain authorized, synchronized real viewer and eye transforms, projections, frame/session validity, and the same cash endpoints around an actual transition. Do not infer exposure from the common field.
+
+Only if warranted: carry a separate transient current-frame XR visibility sample, distinguishing non-XR from unavailable XR. In a stereo session require complete fresh labelled views, finite valid transforms and projections, and reject missing, duplicate, stale, interrupted or frozen samples without changing pose retention for hands or captions. For each point require full sphere exclusion by a normalized plane in every actual view; one eye still intersecting blocks the return. Keep source and settled destination checks, desktop and non-XR behavior, ownership, collisions and receipts. Verify against paired real-eye records including one-eye overlap, tracking interruption and first fully hidden restoration, with existing desktop and non-XR guards preserved. No such change or trial was made here.
