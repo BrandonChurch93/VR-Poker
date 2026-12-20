@@ -91,6 +91,8 @@ function run(press: boolean) {
   const reach=HAND.pushRadiusM+Math.min(width,length)/2;
   const pushes: string[]=[];
   const actions:string[]=[];
+  const approach: {tick:number; grip:Vec3; speed:number; turn:number; reach:number}[]=[];
+  const knocks:number[]=[];
   let freePeak=0, freeStep=0, stepPeak=0, turnPeak=0, held=0, drift=0;
   let was=structuredClone(w.things.handWas.right);
   let wrist=structuredClone(w.hands.right.wrist);
@@ -109,9 +111,13 @@ function run(press: boolean) {
       assert.equal(night.set.shop.dispatchedEvents().length,startEvents);
       drift=Math.max(drift,dist(house.p,start));
       freeStep=Math.max(freeStep,speed);
-      freePeak=Math.max(freePeak,dist(shoulderOf("right",config),raw.wrist.p),dist(shoulderOf("right",config),hand.wrist.p));
-      turnPeak=Math.max(turnPeak,qAngle(input.q,raw.wrist.q),qAngle(wrist.q,hand.wrist.q));
+      const extent=Math.max(dist(shoulderOf("right",config),raw.wrist.p),dist(shoulderOf("right",config),hand.wrist.p));
+      const turn=Math.max(qAngle(input.q,raw.wrist.q),qAngle(wrist.q,hand.wrist.q));
+      freePeak=Math.max(freePeak,extent);
+      turnPeak=Math.max(turnPeak,turn);
+      if (raw.pendingPickup) approach.push({tick:w.tick,grip:[...grip.p],speed,turn,reach:extent});
     }
+    if (w.things.happened.some(e=>e.what==="knock")) knocks.push(w.tick);
     for (const p of w.hands.presses) if (p.startsWith("shop.")) actions.push(p);
     for (const e of w.game.happenings) assert.notEqual(e.kind,"move");
     assert.equal(row().length,5);
@@ -134,7 +140,7 @@ function run(press: boolean) {
   if (press) send({type:"down"});
   step(2); step(100);
   const events=night.set.shop.dispatchedEvents().slice(startEvents).map(e=>e.event);
-  console.log(JSON.stringify({press,before,button,held,end:w.tick,freeStep,freePeak,turnPeak,stepPeak,drift,actions,events,pushes,deal}));
+  console.log(JSON.stringify({press,before,button,held,end:w.tick,freeStep,freePeak,turnPeak,stepPeak,drift,actions,events,pushes,deal,knocks,approach}));
   verify();
   assert.equal(held,press ? button+16 : 0);
   assert.equal(w.hands.right.holds,press ? "house_card" : null);
@@ -150,6 +156,8 @@ function run(press: boolean) {
   assert(drift<=.001);
   for (const r of deal) assert(r.peak<=.001,r.id+" displaced "+r.peak+" m");
   assert.deepEqual(pushes,[]);
+  assert.deepEqual(knocks,[]);
+  assert.equal(approach.length,press ? held-button-1 : 0);
 }
 it("hovering over the house card leaves all five dealt cards undisturbed",()=>run(false),60000);
 it("taking the house card crosses above the dealt row without a shove or a wager",()=>run(true),60000);
