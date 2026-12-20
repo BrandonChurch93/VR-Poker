@@ -7,6 +7,7 @@ import { handReplyPending } from "../scenes/men/physicals";
 import type { ShopEngine } from "./engine";
 import { KEPT } from "./kept";
 import { RETURNS } from "./returns";
+import { CUTTER, heldCutter, keptCutter } from "./stockcutter";
 import type { LastStep } from "./temper";
 
 type Flight =
@@ -23,6 +24,9 @@ interface Reply {
 const stillHeld = (world: World, step: LastStep) => {
   const item = step.heldItem;
   if (!item) return undefined;
+  if (item.uid === CUTTER || item.kind === CUTTER)
+    return step.event === "hands.cutter.vince" && item.uid === CUTTER && item.kind === CUTTER && !item.scripted
+      ? heldCutter(world) : undefined;
   return world.things.list.find(t => t.data.bought === item.uid && t.where !== "away" &&
     (item.scripted || (t.heldBy !== null && world.hands[t.heldBy].holds === t.id)));
 };
@@ -37,6 +41,7 @@ const progress = (world: World, flight: Flight, tick: number): "done" | "wait" |
       const item = world.shop.kept?.find(k => k.since === flight.since && k.id === flight.thing);
       if (!item) return "cancel";
       if (tick < flight.since + KEPT.catchTicks) return "wait";
+      if (flight.thing === CUTTER && (item.man !== "Vince" || !keptCutter(world, flight.since))) return "cancel";
       return item.away ? "done" : "cancel";
     }
     case "peanut": {
@@ -87,6 +92,10 @@ export class LastSteps {
     for (let i = 0; i < this.queue.length; i++) {
       const r = this.queue[i]!;
       const { man, event, tick: raised } = r.step;
+      // Dropping it while the man is still busy ends this hold. Picking it
+      // up again later cannot turn the old response into a take.
+      if (!r.flight && r.step.heldItem?.uid === CUTTER && !stillHeld(world, r.step))
+        r.step = { ...r.step, heldItem: null };
       if (seen.has(man)) continue;
       seen.add(man);
       if (r.flight) {

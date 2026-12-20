@@ -19,6 +19,7 @@
 import type { Thing, Vec3, World } from "../core/world";
 import { ballBackOf, feltThingsOf, type BallBack, type FeltKinds } from "./ballback";
 import { keptRestOf } from "./kept";
+import { CUTTER, heldCutter, keptCutter } from "./stockcutter";
 
 /** Ticks between two things given back: no two are set in the air in one another. */
 export const KEEP = { betweenTicks: 12, awayWithinTicks: 3 } as const;
@@ -69,7 +70,7 @@ export const vinceGivingHand = (world: Readonly<World>): Vec3 | null => {
 };
 
 /**
- * One tick of what Vince keeps. `took`: the ORDERS (uids) his step 3 took on this tick; `handOver`: the hand's end
+ * One tick of what Vince keeps. `took`: the orders (uids) or stock cutter id he asked for this tick; `handOver`: the hand's end
  * gave his things back on this tick (both the engine's). Reads the world and `mem`; writes only `mem`.
  */
 export const keepStep = (world: Readonly<World>, tick: number, mem: KeepMemory, took: readonly string[], handOver: boolean, feltY: number, feltRadius: number, kinds?: FeltKinds): KeepOfTick => {
@@ -83,23 +84,25 @@ export const keepStep = (world: Readonly<World>, tick: number, mem: KeepMemory, 
   for (const k of mem.kept) {
     if (k.away) continue;
     const t = list.find((x) => x && x.id === k.id);
-    if (t && t.where === "away") {
+    if (t && t.where === "away" && (k.id !== CUTTER || keptCutter(world, k.since) === t)) {
       k.away = true;
       changed = true;
     }
   }
   for (const uid of took) {
     if (typeof uid !== "string") continue;
+    const stock = uid === CUTTER ? heldCutter(world) : undefined;
     for (const t of list) {
       // Every thing of the order that is in the world: one away already (a stuck dart, a launched rocket) is not his to take.
-      if (!t || t.data?.bought !== uid || t.where === "away" || mem.kept.some((k) => k.id === t.id)) continue;
+      if (!t || t.where === "away" || mem.kept.some((k) => k.id === t.id)) continue;
+      if (uid === CUTTER ? t !== stock : t.id === CUTTER || t.kind === CUTTER || t.data?.bought !== uid) continue;
       // The first place of rest none of his things has.
       let slot = 0;
       while (mem.kept.some((k) => k.slot === slot)) slot++;
       const rest = keptRestOf(slot, feltY);
       mem.kept.push({ id: t.id, man: "Vince", since: tick, away: false, source: finite3(t.p) ? [t.p[0], t.p[1], t.p[2]] : rest, p: rest, slot });
       (taken ??= []).push(t.id);
-      if (!(orders ??= []).includes(uid)) orders.push(uid);
+      if (uid !== CUTTER && !(orders ??= []).includes(uid)) orders.push(uid);
       changed = true;
     }
   }
@@ -110,6 +113,11 @@ export const keepStep = (world: Readonly<World>, tick: number, mem: KeepMemory, 
   }
   for (let i = 0; i < mem.kept.length; i++) {
     const k = mem.kept[i]!;
+    if (k.id === CUTTER && !k.away && tick - k.since > KEEP.awayWithinTicks) {
+      mem.kept.splice(i--, 1);
+      changed = true;
+      continue;
+    }
     if (k.dueAt === undefined || tick < k.dueAt) continue;
     if (!k.away) {
       // Asked of the table a tick or two ago: it is given back once it is away. One the table never took is dropped.

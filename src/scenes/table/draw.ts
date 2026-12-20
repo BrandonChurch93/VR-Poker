@@ -6,6 +6,7 @@
 import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { loadGlb } from "../../core/prefetch";
+import { cutterInFlight } from "../../shop/stockcutter";
 import type { Ctx, FrameInfo, Pose, Stage, Thing, World } from "../../core/world";
 import { CRATE, LINE, REACH_LINE, ROOM, SEATS, SEAT_HEIGHT_M, SEAT_NAMES, SIDE_TABLE, TABLE, VIEW_FROM_ABOVE, VIEW_FROM_SEAT } from "./layout";
 import { KINDS, hasKind, kindOf, qTurn } from "./kinds";
@@ -2162,7 +2163,9 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     shapesAwake.clear();
     if (oneCaster && glb) casterMembers.push(glb.tableScene);
     for (const t of list) {
-      if (!t || typeof t !== "object" || t.where === "away" || !hasKind(t.kind)) continue;
+      if (!t || typeof t !== "object" || !hasKind(t.kind)) continue;
+      const cutter = t.where === "away" ? cutterInFlight(world, t) : null;
+      if (t.where === "away" && !cutter) continue;
       if (shopDrawsBought && typeof t.data?.bought === "string" && t.data.bought.length > 0 && !(sharedBowls && t.kind === "peanut_bowl") && !isBrokenVessel(t)) continue;
       // What a use of a bought thing made (bought.ts, WHAT A USE MAKES: a loose quarter, a print, one cracker)
       // carries `data.made` and no `data.bought`; it is the shop's to draw as well. The same words as madeRowOf
@@ -2176,7 +2179,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       // at his hold point, 1 to 77 ticks, each of a top up's 20 in the one place (the lead's B8025 item 4 (ii)).
       if (!onMove && !salPropPoses.has(t.id) && t.kind === "stack" && t.where === "man") continue;
       // A card the game turns face up where it lies in a man's row is drawn on its turn (cards.ts, `showTurnOf`).
-      const override = salPropPoses.get(t.id) ?? onMove ?? (t.kind === "card" ? showTurnOf(t) : null);
+      const override = cutter ?? salPropPoses.get(t.id) ?? onMove ?? (t.kind === "card" ? showTurnOf(t) : null);
       const pos = sanitizeDrawPos(override ? override.p : t.p);
       const quat = sanitizeDrawQuat(override ? override.q : t.q);
       // At rest: in no hand, on no man's move, not in the air, and not moved by the world itself either (on a path,

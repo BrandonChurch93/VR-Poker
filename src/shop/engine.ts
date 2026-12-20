@@ -18,6 +18,7 @@ import type { HeardNoise } from "./hears";
 import type { DartHeld, StuckDart } from "./stuck";
 import type { BallBack, BallHeld } from "./ballback";
 import type { VinceKept } from "./vincekeeps";
+import { CUTTER, heldCutter } from "./stockcutter";
 import { stringJolt, type JoltRow } from "./jolt";
 import { inTheRoom, workingEnd } from "./things";
 import { USES_LOOK } from "./uses";
@@ -721,7 +722,7 @@ export class ShopEngine {
 
   // ---- Hands on men & 18 shop items ----
 
-  handOnMan(action: HandOnManAction): ShopActionOutcome {
+  handOnMan(action: HandOnManAction, world?: Readonly<World>): ShopActionOutcome {
     const tick = this.ensureValidTick();
     this.ensureValidWallet();
     if (!action || typeof action !== "object") {
@@ -740,6 +741,11 @@ export class ShopEngine {
       }
     }
     const effect = applyHandOnManAction(this.recovery, action, tick, this.config);
+    // Only the physical reader supplies a world. An anonymous press cannot
+    // authorise taking a stock prop that happens to be held at the time.
+    if (action.kind === CUTTER && action.man === "Vince" && this.deferAnswer && world && heldCutter(world) && effect.events[0]) {
+      effect.events[0] = { ...effect.events[0], heldItem: { uid: CUTTER, kind: CUTTER } };
+    }
     const resolutions = this.resolveEffectEvents(effect);
     for (const s of effect.sounds) {
       this.sounds.push(s);
@@ -940,7 +946,7 @@ export class ShopEngine {
     this.dartsHeld = held;
   }
 
-  /** The orders Vince's step 3 took since this was last asked (src/shop/vincekeeps.ts); the list is emptied. */
+  /** Orders or the stock cutter id requested by Vince since this was last asked (src/shop/vincekeeps.ts). */
   drainVinceTook(): string[] {
     return this.vinceTook.splice(0, this.vinceTook.length);
   }
@@ -957,7 +963,7 @@ export class ShopEngine {
       this.vinceHas.add(uid);
     }
     for (const id of taken) {
-      if (!this.dartsAsk.includes(id)) this.dartsAsk.push(id);
+      if (id !== CUTTER && !this.dartsAsk.includes(id)) this.dartsAsk.push(id);
       if (!this.takenNow.includes(id)) this.takenNow.push(id);
     }
     for (const row of back) this.ballsBack.push({ id: row.id, p: [row.p[0], row.p[1], row.p[2]], v: [row.v[0], row.v[1], row.v[2]] });
@@ -1156,6 +1162,7 @@ export class ShopEngine {
   onHandEnd(): { readonly returnedVinceUids: string[]; readonly cooledMen: ManName[] } {
     const cooled = coolTempersOnHandEnd(this.temper, this.config);
     for (const uid of cooled.returnedVinceUids) {
+      if (uid === CUTTER) continue;
       // One whose things he has in the world keeps its mark until they are given back (keptOfTick).
       if (this.vinceHas.has(uid)) continue;
       const item = this.buying.looseItems.find((l) => l.uid === uid);
@@ -1994,9 +2001,9 @@ export class ShopEngine {
       this.returns.push({ man: "Donnie", how, at: null, since, impactTick: since + RETURNS.impactTicks });
       this.returnsChanged = true;
     } else if (act.kind === "vince_take_item") {
-      const loose = this.buying.looseItems.find(l => l.uid === act.itemUid);
+      const loose = act.itemUid !== CUTTER && this.buying.looseItems.find(l => l.uid === act.itemUid);
       if (loose) loose.confiscatedByVince = true;
-      if (loose && !this.vinceTook.includes(act.itemUid)) this.vinceTook.push(act.itemUid);
+      if ((loose || act.itemUid === CUTTER) && !this.vinceTook.includes(act.itemUid)) this.vinceTook.push(act.itemUid);
     }
     return how;
   }

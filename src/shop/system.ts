@@ -974,7 +974,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         // The table's cigar cutter held to a man's finger, cigar or toothpick.
         for (const act of cutterHeard(world, safeTick, engine.config.clock.tickHz, workMemory)) {
           note("touch", act);
-          engine.handOnMan(act);
+          engine.handOnMan(act, world);
         }
         // What the hand that holds a thing did with it: the index finger closed on it anew, or it came to a man.
         orders.clear();

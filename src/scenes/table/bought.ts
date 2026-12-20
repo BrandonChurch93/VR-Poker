@@ -42,6 +42,7 @@ import type { ClockNumbers } from "../../core/tick";
 import { config } from "../../core/config";
 import { madeToRetire } from "../../shop/loose";
 import { litLighterOf } from "../../shop/things";
+import { CUTTER, heldCutter, keptCutter } from "../../shop/stockcutter";
 import { BOUGHT, hasKind, kindOf, qTurn, qUnit, type Kind } from "./kinds";
 import { insideReach, SEATS, TABLE, type Flat } from "./layout";
 import { pathAt, startPath } from "./cards";
@@ -627,9 +628,10 @@ export const stepBought = (world: World, tick: number, clock: ClockNumbers): voi
   const usedUp = Array.isArray(requested) && requested.length ? named.filter(id => !requested.includes(id)) : named;
   for (const row of made) makeMade(things, row, Boolean(row) && gone.includes(row.from));
   for (const uid of gone) {
+    if (uid === CUTTER) continue; // A stock id is neither an order nor the result of a use.
     for (const t of things.list) {
       // `gone` names an order (every thing of it goes) or a row of `made` (every thing it made goes).
-      if (!t || (t.data?.bought !== uid && t.data?.made !== uid)) continue;
+      if (!t || t.id === CUTTER || t.kind === CUTTER || (t.data?.bought !== uid && t.data?.made !== uid)) continue;
       // The slide for a floor delivery starts under the table, still marked away. When the order
       // is refunded before handoff, cancel this path too or the item will emerge later (B11374).
       if (t.where === "away" && !(t.data.path === true && t.data.bought === uid)) continue;
@@ -650,9 +652,10 @@ export const stepBought = (world: World, tick: number, clock: ClockNumbers): voi
   // one by one (the shop's builder's ask, Dec 15, 2026, 11:57 PM MT, by the lead's B8185 and B8211: Donnie
   // gathers thrown quarters). `gone` with the made row's id would take all the roll's quarters, held ones too.
   for (const id of usedUp) {
-    if (typeof id !== "string") continue;
+    if (typeof id !== "string" || id === CUTTER) continue;
     const t = things.list.find((x) => x && x.id === id);
-    if (!t || t.where === "away" || t.heldBy !== null || (typeof t.data?.bought !== "string" && typeof t.data?.made !== "string")) continue;
+    if (!t || t.kind === CUTTER || t.data?.bought === CUTTER || t.data?.made === CUTTER || t.where === "away" ||
+        t.heldBy !== null || (typeof t.data?.bought !== "string" && typeof t.data?.made !== "string")) continue;
     takeAway(t);
   }
   // A BOUGHT THING A MAN TAKES OUT OF THE PLAYER'S HAND AND KEEPS (the shop's builder's ask, Dec 15, 2026, 10:38 PM
@@ -663,8 +666,23 @@ export const stepBought = (world: World, tick: number, clock: ClockNumbers): voi
   const taken: readonly string[] = Array.isArray(feed.taken) ? feed.taken : NONE;
   for (const id of taken) {
     if (typeof id !== "string") continue;
+    if (id === CUTTER) {
+      // Stock only: require Vince's fresh, unacknowledged request AND the
+      // same player's physical grip. Never manufacture an order for this.
+      if (!Array.isArray(world.shop.kept) || !Number.isSafeInteger(tick) || tick < 1) continue;
+      const rows = world.shop.kept.filter(k => k?.id === CUTTER);
+      const row = rows[0];
+      if (rows.length !== 1 || row.man !== "Vince" || row.away !== false || row.since !== tick - 1 ||
+          !finite3(row.source) || !finite3(row.p)) continue;
+      const cutter = heldCutter(world);
+      if (cutter) {
+        takeAway(cutter);
+        cutter.data.vinceCutterSince = row.since;
+      }
+      continue;
+    }
     const t = things.list.find((x) => x && x.id === id);
-    if (!t || t.where === "away" || typeof t.data?.bought !== "string") continue;
+    if (!t || t.kind === CUTTER || t.where === "away" || typeof t.data?.bought !== "string" || t.data.bought === CUTTER) continue;
     takeAway(t);
   }
   // A BOUGHT THING THE SHOP GIVES BACK COMES BACK INTO THE WORLD (the shop's builder's ask, Dec 15, 2026, 1:17 and
@@ -678,7 +696,11 @@ export const stepBought = (world: World, tick: number, clock: ClockNumbers): voi
       const row = back[i];
       if (!row || typeof row.id !== "string" || !finite3(row.p) || !finite3(row.v)) continue;
       const t = things.list.find((x) => x && x.id === row.id);
-      if (!t || t.where !== "away" || typeof t.data?.bought !== "string") continue;
+      if (!t || t.where !== "away") continue;
+      if (row.id === CUTTER) {
+        if (keptCutter(world) !== t || world.shop.kept?.some(k => k?.id === CUTTER)) continue;
+        delete t.data.vinceCutterSince;
+      } else if (t.kind === CUTTER || typeof t.data?.bought !== "string" || t.data.bought === CUTTER) continue;
       t.where = "air";
       t.p = [row.p[0], row.p[1], row.p[2]];
       t.v = [row.v[0], row.v[1], row.v[2]];

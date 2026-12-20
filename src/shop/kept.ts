@@ -73,7 +73,8 @@ export const placeKeptInList = (list: Thing[], kept: readonly (KeptPlaces & { id
   for (const row of kept) {
     if (!row || !finite3(row.p) || list.length >= most || list.some((t) => t.id === row.id)) continue;
     const t = all.find((x) => x && x.id === row.id);
-    if (!t || t.where !== "away") continue;
+    // The stock cutter has only a table mesh, even during the catch.
+    if (!t || t.where !== "away" || t.kind === "cigar_cutter") continue;
     list.push({ ...t, p: keptAt(row, tick), v: [0, 0, 0], w: [0, 0, 0], heldBy: null, asleep: true, where: "floor" } as Thing);
     put += 1;
   }
