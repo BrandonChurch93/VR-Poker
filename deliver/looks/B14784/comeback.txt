@@ -1,0 +1,8 @@
+ RUN  v4.1.12 <checkout>
+ ✓  unit  tests/shop.comeback.test.ts > shop.comeback — always-come-back rule, state recovery, and Section 7 gauntlet > automatically returns all 5 shop.alwaysComeBack kinds within shop.returnSeconds 10ms
+ ✓  unit  tests/shop.comeback.test.ts > shop.comeback — always-come-back rule, state recovery, and Section 7 gauntlet > returns unreachable protected objects when their home spot is out of the player's view 3ms
+ ✓  unit  tests/shop.comeback.test.ts > shop.comeback — always-come-back rule, state recovery, and Section 7 gauntlet > recovers frost, soot, wet, and flare cleanly over their configured durations 9ms
+ ✓  unit  tests/shop.comeback.test.ts > shop.comeback — always-come-back rule, state recovery, and Section 7 gauntlet > kit/13-SHOP.md section 7 gauntlet: fires items at every man mid-hand, recovers all protected objects, and finishes the poker hand cleanly 14ms
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Duration  3.28s (transform 2.39s, setup 0ms, import 3.05s, tests 37ms, environment 0ms)

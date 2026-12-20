@@ -1,0 +1,349 @@
+item,stage,event,cue,givenTick,man,moment,status,wait,named,receipt,gesture
+lighter,ante,buy.card,30,31,,G1.m01,started,100,0,,
+lighter,ante,buy.lighter,849,850,,G2.m01,started,12,0,,
+lighter,ante,use.lighter.flame.sal,1000,1001,Sal,C9.m02,started,297,1,C9.03,0
+lighter,ante,use.lighter.flame.vince,1186,1187,Vince,C9.m03,started,371,1,C9.04,1
+lighter,ante,use.lighter.flame.donnie,1372,1373,Donnie,,no moment,,1,heat.donnie,1
+lighter,before_draw,buy.card,30,31,,G1.m01,started,100,0,,
+lighter,before_draw,buy.lighter,849,850,,G2.m01,started,143,0,,
+lighter,before_draw,use.lighter.flame.sal,1350,1351,Sal,C9.m02,started,12,1,C9.03,0
+lighter,before_draw,use.lighter.flame.vince,1536,1537,Vince,C9.m03,started,86,1,C9.04,1
+lighter,before_draw,use.lighter.flame.donnie,1722,1723,Donnie,,no moment,,1,heat.donnie,1
+lighter,draw,buy.card,30,31,,G1.m01,started,100,0,,
+lighter,draw,buy.lighter,849,850,,G2.m01,started,143,0,,
+lighter,draw,use.lighter.flame.sal,2996,2997,Sal,C9.m02,started,41,1,C9.03,0
+lighter,draw,use.lighter.flame.vince,3182,3183,Vince,C9.m03,started,385,1,C9.04,1
+lighter,draw,use.lighter.flame.donnie,3368,3369,Donnie,,no moment,,1,heat.donnie,1
+lighter,after_draw,buy.card,30,31,,G1.m01,started,100,0,,
+lighter,after_draw,buy.lighter,849,850,,G2.m01,started,143,0,,
+lighter,after_draw,use.lighter.flame.sal,3818,3819,Sal,C9.m02,started,50,1,C9.03,0
+lighter,after_draw,use.lighter.flame.vince,4004,4005,Vince,C9.m03,started,124,1,C9.04,1
+lighter,after_draw,use.lighter.flame.donnie,4190,4191,Donnie,,no moment,,1,heat.donnie,1
+whiskey_bottle,ante,buy.card,30,31,,G1.m01,started,100,0,,
+whiskey_bottle,ante,buy.whiskey_bottle,849,850,,G2.m02,started,12,0,,
+whiskey_bottle,ante,hands.drink.sal,1000,1001,Sal,H1.m10,started,215,1,,0
+whiskey_bottle,ante,hands.drink.vince,1186,1187,Vince,H1.m11,started,831,1,,0
+whiskey_bottle,ante,hands.drink.donnie,1372,1373,Donnie,H1.m12,started,178,1,H1.12,1
+whiskey_bottle,before_draw,buy.card,30,31,,G1.m01,started,100,0,,
+whiskey_bottle,before_draw,buy.whiskey_bottle,849,850,,G2.m02,started,143,0,,
+whiskey_bottle,before_draw,hands.drink.sal,1268,1269,Sal,H1.m10,started,120,1,,0
+whiskey_bottle,before_draw,hands.drink.vince,1454,1455,Vince,H1.m11,started,594,1,,0
+whiskey_bottle,before_draw,hands.drink.donnie,1640,1641,Donnie,H1.m12,started,83,1,H1.12,1
+whiskey_bottle,draw,buy.card,30,31,,G1.m01,started,100,0,,
+whiskey_bottle,draw,buy.whiskey_bottle,849,850,,G2.m02,started,143,0,,
+whiskey_bottle,draw,hands.drink.sal,2914,2915,Sal,H1.m10,started,120,1,,0
+whiskey_bottle,draw,hands.drink.vince,3100,3101,Vince,H1.m11,started,1083,1,,0
+whiskey_bottle,draw,hands.drink.donnie,3286,3287,Donnie,H1.m12,started,473,1,H1.12,1
+whiskey_bottle,after_draw,buy.card,30,31,,G1.m01,started,100,0,,
+whiskey_bottle,after_draw,buy.whiskey_bottle,849,850,,G2.m02,started,143,0,,
+whiskey_bottle,after_draw,hands.drink.sal,3736,3737,Sal,H1.m10,started,190,1,,0
+whiskey_bottle,after_draw,hands.drink.vince,3922,3923,Vince,H1.m11,started,1168,1,,0
+whiskey_bottle,after_draw,hands.drink.donnie,4108,4109,Donnie,H1.m12,started,387,1,H1.12,1
+glass,ante,buy.card,30,31,,G1.m01,started,100,0,,
+glass,ante,buy.glass,849,850,,G2.m03,started,12,0,,
+glass,ante,hands.drink.sal,1000,1001,Sal,H1.m10,started,267,1,,0
+glass,ante,hands.drink.vince,1186,1187,Vince,H1.m11,started,883,1,,0
+glass,ante,hands.drink.donnie,1372,1373,Donnie,H1.m12,started,230,1,H1.12,1
+glass,before_draw,buy.card,30,31,,G1.m01,started,100,0,,
+glass,before_draw,buy.glass,849,850,,G2.m03,started,143,0,,
+glass,before_draw,hands.drink.sal,1320,1321,Sal,H1.m10,started,120,1,,0
+glass,before_draw,hands.drink.vince,1506,1507,Vince,H1.m11,started,594,1,,0
+glass,before_draw,hands.drink.donnie,1692,1693,Donnie,H1.m12,started,83,1,H1.12,1
+glass,draw,buy.card,30,31,,G1.m01,started,100,0,,
+glass,draw,buy.glass,849,850,,G2.m03,started,143,0,,
+glass,draw,hands.drink.sal,2966,2967,Sal,H1.m10,started,120,1,,0
+glass,draw,hands.drink.vince,3152,3153,Vince,H1.m11,started,1083,1,,0
+glass,draw,hands.drink.donnie,3338,3339,Donnie,H1.m12,started,473,1,H1.12,1
+glass,after_draw,buy.card,30,31,,G1.m01,started,100,0,,
+glass,after_draw,buy.glass,849,850,,G2.m03,started,143,0,,
+glass,after_draw,hands.drink.sal,3788,3789,Sal,H1.m10,started,190,1,,0
+glass,after_draw,hands.drink.vince,3974,3975,Vince,H1.m11,started,1168,1,,0
+glass,after_draw,hands.drink.donnie,4160,4161,Donnie,H1.m12,started,387,1,H1.12,1
+beer,ante,buy.card,30,31,,G1.m01,started,100,0,,
+beer,ante,buy.beer,849,850,,G2.m04,started,12,0,,
+beer,ante,hands.drink.sal,1000,1001,Sal,H1.m10,started,198,1,,0
+beer,ante,hands.drink.vince,1186,1187,Vince,H1.m11,started,814,1,,0
+beer,ante,hands.drink.donnie,1372,1373,Donnie,H1.m12,started,161,1,H1.12,1
+beer,before_draw,buy.card,30,31,,G1.m01,started,100,0,,
+beer,before_draw,buy.beer,849,850,,G2.m04,started,143,0,,
+beer,before_draw,hands.drink.sal,1152,1153,Sal,H1.m10,started,120,1,,0
+beer,before_draw,hands.drink.vince,1338,1339,Vince,H1.m11,started,594,1,,0
+beer,before_draw,hands.drink.donnie,1524,1525,Donnie,H1.m12,started,83,1,H1.12,1
+beer,draw,buy.card,30,31,,G1.m01,started,100,0,,
+beer,draw,buy.beer,849,850,,G2.m04,started,143,0,,
+beer,draw,hands.drink.sal,2798,2799,Sal,H1.m10,started,120,1,,0
+beer,draw,hands.drink.vince,2984,2985,Vince,H1.m11,started,1083,1,,0
+beer,draw,hands.drink.donnie,3170,3171,Donnie,H1.m12,started,473,1,H1.12,1
+beer,after_draw,buy.card,30,31,,G1.m01,started,100,0,,
+beer,after_draw,buy.beer,849,850,,G2.m04,started,143,0,,
+beer,after_draw,hands.drink.sal,3620,3621,Sal,H1.m10,started,190,1,,0
+beer,after_draw,hands.drink.vince,3806,3807,Vince,H1.m11,started,1168,1,,0
+beer,after_draw,hands.drink.donnie,3992,3993,Donnie,H1.m12,started,387,1,H1.12,1
+dice,ante,buy.card,30,31,,G1.m01,started,100,0,,
+dice,ante,buy.dice,849,850,,G2.m05,started,12,0,,
+dice,ante,hands.throw.sal,1000,1001,Sal,,no moment,,1,,0
+dice,ante,hands.throw.vince,1186,1187,Vince,,no moment,,1,brush.vince,1
+dice,ante,hands.throw.donnie,1372,1373,Donnie,,no moment,,1,brush.donnie,1
+dice,before_draw,buy.card,30,31,,G1.m01,started,100,0,,
+dice,before_draw,buy.dice,849,850,,G2.m05,started,143,0,,
+dice,before_draw,hands.throw.sal,1258,1259,Sal,,no moment,,1,,0
+dice,before_draw,hands.throw.vince,1444,1445,Vince,,no moment,,1,brush.vince,1
+dice,before_draw,hands.throw.donnie,1630,1631,Donnie,,no moment,,1,brush.donnie,1
+dice,draw,buy.card,30,31,,G1.m01,started,100,0,,
+dice,draw,buy.dice,849,850,,G2.m05,started,143,0,,
+dice,draw,hands.throw.sal,2904,2905,Sal,,no moment,,1,,0
+dice,draw,hands.throw.vince,3090,3091,Vince,,no moment,,1,brush.vince,1
+dice,draw,hands.throw.donnie,3276,3277,Donnie,,no moment,,1,brush.donnie,1
+dice,after_draw,buy.card,30,31,,G1.m01,started,100,0,,
+dice,after_draw,buy.dice,849,850,,G2.m05,started,143,0,,
+dice,after_draw,hands.throw.sal,3726,3727,Sal,,no moment,,1,,0
+dice,after_draw,hands.throw.vince,3912,3913,Vince,,no moment,,1,brush.vince,0
+dice,after_draw,hands.throw.donnie,4098,4099,Donnie,,no moment,,1,brush.donnie,1
+peanuts,ante,buy.card,30,31,,G1.m01,started,100,0,,
+peanuts,ante,buy.peanuts,849,850,,G2.m06,started,12,0,,
+peanuts,ante,hands.peanut.sal,1000,1001,Sal,C6.m02,started,246,1,,0
+peanuts,ante,hands.peanut.vince,1186,1187,Vince,C6.m03,started,577,1,,0
+peanuts,ante,hands.peanut.donnie,1372,1373,Donnie,C6.m04,started,55,1,,0
+peanuts,before_draw,buy.card,30,31,,G1.m01,started,100,0,,
+peanuts,before_draw,buy.peanuts,849,850,,G2.m06,started,143,0,,
+peanuts,before_draw,hands.peanut.sal,1152,1153,Sal,C6.m02,started,85,1,,0
+peanuts,before_draw,hands.peanut.vince,1338,1339,Vince,C6.m03,started,501,1,,0
+peanuts,before_draw,hands.peanut.donnie,1524,1525,Donnie,C6.m04,started,121,1,,0
+peanuts,draw,buy.card,30,31,,G1.m01,started,100,0,,
+peanuts,draw,buy.peanuts,849,850,,G2.m06,started,143,0,,
+peanuts,draw,hands.peanut.sal,2798,2799,Sal,C6.m02,started,41,1,,0
+peanuts,draw,hands.peanut.vince,2984,2985,Vince,C6.m03,started,934,1,,0
+peanuts,draw,hands.peanut.donnie,3170,3171,Donnie,C6.m04,started,30,1,,0
+peanuts,after_draw,buy.card,30,31,,G1.m01,started,100,0,,
+peanuts,after_draw,buy.peanuts,849,850,,G2.m06,started,143,0,,
+peanuts,after_draw,hands.peanut.sal,3620,3621,Sal,C6.m02,started,50,1,,0
+peanuts,after_draw,hands.peanut.vince,3806,3807,Vince,C6.m03,started,594,1,,0
+peanuts,after_draw,hands.peanut.donnie,3992,3993,Donnie,C6.m04,started,214,1,,0
+darts,ante,buy.card,30,31,,G1.m01,started,100,0,,
+darts,ante,buy.darts,849,850,,G3.m01,started,12,0,,
+darts,ante,use.darts.hit.sal,1000,1001,Sal,G3.m03,started,226,1,,0
+darts,ante,use.darts.hit.vince,1186,1187,Vince,G3.m04,started,616,1,,0
+darts,ante,use.darts.hit.donnie,1372,1373,Donnie,G3.m05,started,48,1,,0
+darts,before_draw,buy.card,30,31,,G1.m01,started,100,0,,
+darts,before_draw,buy.darts,849,850,,G3.m01,started,143,0,,
+darts,before_draw,use.darts.hit.sal,1279,1280,Sal,G3.m03,started,1,1,,0
+darts,before_draw,use.darts.hit.vince,1465,1466,Vince,G3.m04,started,45,1,,0
+darts,before_draw,use.darts.hit.donnie,1651,1652,Donnie,G3.m05,started,1,1,,0
+darts,draw,buy.card,30,31,,G1.m01,started,100,0,,
+darts,draw,buy.darts,849,850,,G3.m01,started,143,0,,
+darts,draw,use.darts.hit.sal,2925,2926,Sal,G3.m03,started,41,1,,0
+darts,draw,use.darts.hit.vince,3111,3112,Vince,G3.m04,started,679,1,,0
+darts,draw,use.darts.hit.donnie,3297,3298,Donnie,G3.m05,started,43,1,,0
+darts,after_draw,buy.card,30,31,,G1.m01,started,100,0,,
+darts,after_draw,buy.darts,849,850,,G3.m01,started,143,0,,
+darts,after_draw,use.darts.hit.sal,3747,3748,Sal,G3.m03,started,50,1,,0
+darts,after_draw,use.darts.hit.vince,3933,3934,Vince,G3.m04,started,58,1,,0
+darts,after_draw,use.darts.hit.donnie,4119,4120,Donnie,G3.m05,started,57,1,,0
+ball,ante,buy.card,30,31,,G1.m01,started,100,0,,
+ball,ante,buy.ball,849,850,,G3.m06,started,12,0,,
+ball,ante,use.ball.hit.sal,1000,1001,Sal,,no moment,,1,,0
+ball,ante,use.ball.hit.vince,1186,1187,Vince,,no moment,,1,bounce.vince,1
+ball,ante,use.ball.hit.donnie,1372,1373,Donnie,,no moment,,1,bounce.donnie,1
+ball,before_draw,buy.card,30,31,,G1.m01,started,100,0,,
+ball,before_draw,buy.ball,849,850,,G3.m06,started,143,0,,
+ball,before_draw,use.ball.hit.sal,1152,1153,Sal,,no moment,,1,,0
+ball,before_draw,use.ball.hit.vince,1338,1339,Vince,,no moment,,1,bounce.vince,1
+ball,before_draw,use.ball.hit.donnie,1524,1525,Donnie,,no moment,,1,bounce.donnie,1
+ball,draw,buy.card,30,31,,G1.m01,started,100,0,,
+ball,draw,buy.ball,849,850,,G3.m06,started,143,0,,
+ball,draw,use.ball.hit.sal,2798,2799,Sal,,no moment,,1,,0
+ball,draw,use.ball.hit.vince,2984,2985,Vince,,no moment,,1,bounce.vince,1
+ball,draw,use.ball.hit.donnie,3170,3171,Donnie,,no moment,,1,bounce.donnie,1
+ball,after_draw,buy.card,30,31,,G1.m01,started,100,0,,
+ball,after_draw,buy.ball,849,850,,G3.m06,started,143,0,,
+ball,after_draw,use.ball.hit.sal,3620,3621,Sal,,no moment,,1,,0
+ball,after_draw,use.ball.hit.vince,3806,3807,Vince,,no moment,,1,bounce.vince,0
+ball,after_draw,use.ball.hit.donnie,3992,3993,Donnie,,no moment,,1,bounce.donnie,1
+quarters,ante,buy.card,30,31,,G1.m01,started,100,0,,
+quarters,ante,buy.quarters,849,850,,G3.m10,started,12,0,,
+quarters,ante,use.quarters.hit.sal,1000,1001,Sal,,no moment,,1,,0
+quarters,ante,use.quarters.hit.vince,1186,1187,Vince,,no moment,,1,change.vince,1
+quarters,ante,use.quarters.hit.donnie,1372,1373,Donnie,G3.m11,started,12,1,,0
+quarters,before_draw,buy.card,30,31,,G1.m01,started,100,0,,
+quarters,before_draw,buy.quarters,849,850,,G3.m10,started,143,0,,
+quarters,before_draw,use.quarters.hit.sal,1219,1220,Sal,,no moment,,1,,0
+quarters,before_draw,use.quarters.hit.vince,1405,1406,Vince,,no moment,,1,change.vince,1
+quarters,before_draw,use.quarters.hit.donnie,1591,1592,Donnie,G3.m11,started,12,1,,0
+quarters,draw,buy.card,30,31,,G1.m01,started,100,0,,
+quarters,draw,buy.quarters,849,850,,G3.m10,started,143,0,,
+quarters,draw,use.quarters.hit.sal,2865,2866,Sal,,no moment,,1,,0
+quarters,draw,use.quarters.hit.vince,3051,3052,Vince,,no moment,,1,change.vince,1
+quarters,draw,use.quarters.hit.donnie,3237,3238,Donnie,G3.m11,started,12,1,,0
+quarters,after_draw,buy.card,30,31,,G1.m01,started,100,0,,
+quarters,after_draw,buy.quarters,849,850,,G3.m10,started,143,0,,
+quarters,after_draw,use.quarters.hit.sal,3687,3688,Sal,,no moment,,1,,0
+quarters,after_draw,use.quarters.hit.vince,3873,3874,Vince,,no moment,,1,change.vince,0
+quarters,after_draw,use.quarters.hit.donnie,4059,4060,Donnie,G3.m11,started,64,1,,0
+camera,ante,buy.card,30,31,,G1.m01,started,100,0,,
+camera,ante,buy.camera,849,850,,G3.m12,started,12,0,,
+camera,ante,use.camera.shot.sal,1000,1001,Sal,G3.m13,started,276,1,,0
+camera,ante,use.camera.shot.vince,1186,1187,Vince,G3.m14,started,388,1,G3.15,1
+camera,ante,use.camera.shot.donnie,1372,1373,Donnie,G3.m15,started,450,1,G3.16,1
+camera,before_draw,buy.card,30,31,,G1.m01,started,100,0,,
+camera,before_draw,buy.camera,849,850,,G3.m12,started,143,0,,
+camera,before_draw,use.camera.shot.sal,1329,1330,Sal,G3.m13,started,12,1,,0
+camera,before_draw,use.camera.shot.vince,1515,1516,Vince,G3.m14,started,124,1,G3.15,1
+camera,before_draw,use.camera.shot.donnie,1701,1702,Donnie,G3.m15,started,44,1,G3.16,1
+camera,draw,buy.card,30,31,,G1.m01,started,100,0,,
+camera,draw,buy.camera,849,850,,G3.m12,started,143,0,,
+camera,draw,use.camera.shot.sal,2975,2976,Sal,G3.m13,started,41,1,,0
+camera,draw,use.camera.shot.vince,3161,3162,Vince,G3.m14,started,554,1,G3.15,1
+camera,draw,use.camera.shot.donnie,3347,3348,Donnie,G3.m15,started,573,1,G3.16,1
+camera,after_draw,buy.card,30,31,,G1.m01,started,100,0,,
+camera,after_draw,buy.camera,849,850,,G3.m12,started,143,0,,
+camera,after_draw,use.camera.shot.sal,3797,3798,Sal,G3.m13,started,50,1,,0
+camera,after_draw,use.camera.shot.vince,3983,3984,Vince,G3.m14,started,162,1,G3.15,0
+camera,after_draw,use.camera.shot.donnie,4169,4170,Donnie,G3.m15,started,177,1,G3.16,0
+boombox,ante,buy.card,30,31,,G1.m01,started,100,0,,
+boombox,ante,buy.boombox,849,850,,G3.m16,started,1,0,,
+boombox,ante,use.boombox.play,940,941,,G3.m17,started,252,1,,0
+boombox,ante,use.boombox.stop,1420,1421,,G3.m18,started,110,1,,0
+boombox,before_draw,buy.card,30,31,,G1.m01,started,100,0,,
+boombox,before_draw,buy.boombox,849,850,,G3.m16,started,1,0,,
+boombox,before_draw,use.boombox.play,1380,1381,,G3.m17,started,12,1,,0
+boombox,before_draw,use.boombox.stop,1860,1861,,G3.m18,started,5,1,,0
+boombox,draw,buy.card,30,31,,G1.m01,started,100,0,,
+boombox,draw,buy.boombox,849,850,,G3.m16,started,1,0,,
+boombox,draw,use.boombox.play,3026,3027,,G3.m17,started,101,1,,0
+boombox,draw,use.boombox.stop,3506,3507,,G3.m18,started,15,1,,0
+boombox,after_draw,buy.card,30,31,,G1.m01,started,100,0,,
+boombox,after_draw,buy.boombox,849,850,,G3.m16,started,1,0,,
+boombox,after_draw,use.boombox.play,3848,3849,,G3.m17,started,110,1,,0
+boombox,after_draw,use.boombox.stop,4328,4329,,G3.m18,started,285,1,,0
+hairspray,ante,buy.card,30,31,,G1.m01,started,100,0,,
+hairspray,ante,buy.hairspray,849,850,,G4.m01,started,45,0,,
+hairspray,ante,use.hairspray.spray.sal,1000,1001,Sal,G4.m03,started,184,1,,0
+hairspray,ante,use.hairspray.spray.vince,1186,1187,Vince,,no moment,,1,spray.vince,1
+hairspray,ante,use.hairspray.spray.donnie,1372,1373,Donnie,G4.m02,started,12,1,G4.03,1
+hairspray,before_draw,buy.card,30,31,,G1.m01,started,100,0,,
+hairspray,before_draw,buy.hairspray,849,850,,G4.m01,started,143,0,,
+hairspray,before_draw,use.hairspray.spray.sal,1152,1153,Sal,G4.m03,started,71,1,,0
+hairspray,before_draw,use.hairspray.spray.vince,1338,1339,Vince,,no moment,,1,spray.vince,1
+hairspray,before_draw,use.hairspray.spray.donnie,1524,1525,Donnie,G4.m02,started,12,1,G4.03,1
+hairspray,draw,buy.card,30,31,,G1.m01,started,100,0,,
+hairspray,draw,buy.hairspray,849,850,,G4.m01,started,143,0,,
+hairspray,draw,use.hairspray.spray.sal,2798,2799,Sal,G4.m03,started,41,1,,0
+hairspray,draw,use.hairspray.spray.vince,2984,2985,Vince,,no moment,,1,spray.vince,0
+hairspray,draw,use.hairspray.spray.donnie,3170,3171,Donnie,G4.m02,started,12,1,G4.03,1
+hairspray,after_draw,buy.card,30,31,,G1.m01,started,100,0,,
+hairspray,after_draw,buy.hairspray,849,850,,G4.m01,started,143,0,,
+hairspray,after_draw,use.hairspray.spray.sal,3620,3621,Sal,G4.m03,started,50,1,,0
+hairspray,after_draw,use.hairspray.spray.vince,3806,3807,Vince,,no moment,,1,spray.vince,1
+hairspray,after_draw,use.hairspray.spray.donnie,3992,3993,Donnie,G4.m02,started,214,1,G4.03,1
+flare,ante,buy.card,30,31,,G1.m01,started,100,0,,
+flare,ante,buy.flare,849,850,,,no moment,,0,,
+flare,ante,use.flare.strike,940,941,,G4.m08,started,1,1,,0
+flare,before_draw,buy.card,30,31,,G1.m01,started,100,0,,
+flare,before_draw,buy.flare,849,850,,,no moment,,0,,
+flare,before_draw,use.flare.strike,1092,1093,,G4.m08,started,1,1,,0
+flare,draw,buy.card,30,31,,G1.m01,started,100,0,,
+flare,draw,buy.flare,849,850,,,no moment,,0,,
+flare,draw,use.flare.strike,2738,2739,,G4.m08,started,101,1,,0
+flare,after_draw,buy.card,30,31,,G1.m01,started,100,0,,
+flare,after_draw,buy.flare,849,850,,,no moment,,0,,
+flare,after_draw,use.flare.strike,3560,3561,,G4.m08,started,110,1,,0
+firecrackers,ante,buy.card,30,31,,G1.m01,started,100,0,,
+firecrackers,ante,buy.firecrackers,849,850,,G4.m09,started,12,0,,
+firecrackers,ante,use.firecrackers.single.sal,1000,1001,Sal,,no moment,,1,,0
+firecrackers,ante,use.firecrackers.single.vince,1186,1187,Vince,,no moment,,1,pop.vince,1
+firecrackers,ante,use.firecrackers.single.donnie,1372,1373,Donnie,,no moment,,1,pop.donnie,1
+firecrackers,before_draw,buy.card,30,31,,G1.m01,started,100,0,,
+firecrackers,before_draw,buy.firecrackers,849,850,,G4.m09,started,143,0,,
+firecrackers,before_draw,use.firecrackers.single.sal,1301,1302,Sal,,no moment,,1,,0
+firecrackers,before_draw,use.firecrackers.single.vince,1487,1488,Vince,,no moment,,1,pop.vince,1
+firecrackers,before_draw,use.firecrackers.single.donnie,1673,1674,Donnie,,no moment,,1,pop.donnie,1
+firecrackers,draw,buy.card,30,31,,G1.m01,started,100,0,,
+firecrackers,draw,buy.firecrackers,849,850,,G4.m09,started,143,0,,
+firecrackers,draw,use.firecrackers.single.sal,2947,2948,Sal,,no moment,,1,,0
+firecrackers,draw,use.firecrackers.single.vince,3133,3134,Vince,,no moment,,1,pop.vince,0
+firecrackers,draw,use.firecrackers.single.donnie,3319,3320,Donnie,,no moment,,1,pop.donnie,1
+firecrackers,after_draw,buy.card,30,31,,G1.m01,started,100,0,,
+firecrackers,after_draw,buy.firecrackers,849,850,,G4.m09,started,143,0,,
+firecrackers,after_draw,use.firecrackers.single.sal,3769,3770,Sal,,no moment,,1,,0
+firecrackers,after_draw,use.firecrackers.single.vince,3955,3956,Vince,,no moment,,1,pop.vince,0
+firecrackers,after_draw,use.firecrackers.single.donnie,4141,4142,Donnie,,no moment,,1,pop.donnie,1
+bottle_rocket,ante,buy.card,30,31,,G1.m01,started,100,0,,
+bottle_rocket,ante,buy.bottle_rocket,849,850,,G4.m09,started,12,0,,
+bottle_rocket,ante,use.bottle_rocket.launch,940,941,,G4.m11,started,168,1,,0
+bottle_rocket,ante,use.bottle_rocket.spent,1120,1121,,G4.m12,started,608,0,,
+bottle_rocket,before_draw,buy.card,30,31,,G1.m01,started,100,0,,
+bottle_rocket,before_draw,buy.bottle_rocket,849,850,,G4.m09,started,143,0,,
+bottle_rocket,before_draw,use.bottle_rocket.launch,1241,1242,,G4.m11,started,1,1,,0
+bottle_rocket,before_draw,use.bottle_rocket.spent,1421,1422,,G4.m12,started,311,0,,
+bottle_rocket,draw,buy.card,30,31,,G1.m01,started,100,0,,
+bottle_rocket,draw,buy.bottle_rocket,849,850,,G4.m09,started,143,0,,
+bottle_rocket,draw,use.bottle_rocket.launch,2887,2888,,G4.m11,started,101,1,,0
+bottle_rocket,draw,use.bottle_rocket.spent,3067,3068,,G4.m12,started,801,0,,
+bottle_rocket,after_draw,buy.card,30,31,,G1.m01,started,100,0,,
+bottle_rocket,after_draw,buy.bottle_rocket,849,850,,G4.m09,started,143,0,,
+bottle_rocket,after_draw,use.bottle_rocket.launch,3709,3710,,G4.m11,started,110,1,,0
+bottle_rocket,after_draw,use.bottle_rocket.spent,3889,3890,,G4.m12,started,827,0,,
+extinguisher,ante,buy.card,30,31,,G1.m01,started,100,0,,
+extinguisher,ante,buy.extinguisher,849,850,,G4.m13,started,12,0,,
+extinguisher,ante,use.extinguisher.blast.sal,1000,1001,Sal,G4.m14,started,225,1,,0
+extinguisher,ante,use.extinguisher.blast.vince,1186,1187,Vince,G4.m15,started,593,1,,0
+extinguisher,ante,use.extinguisher.blast.donnie,1372,1373,Donnie,G4.m16,started,20,1,G4.24,1
+extinguisher,before_draw,buy.card,30,31,,G1.m01,started,100,0,,
+extinguisher,before_draw,buy.extinguisher,849,850,,G4.m13,started,143,0,,
+extinguisher,before_draw,use.extinguisher.blast.sal,1278,1279,Sal,G4.m14,started,120,1,,0
+extinguisher,before_draw,use.extinguisher.blast.vince,1464,1465,Vince,G4.m15,started,120,1,,0
+extinguisher,before_draw,use.extinguisher.blast.donnie,1650,1651,Donnie,G4.m16,started,24,1,G4.24,1
+extinguisher,draw,buy.card,30,31,,G1.m01,started,100,0,,
+extinguisher,draw,buy.extinguisher,849,850,,G4.m13,started,143,0,,
+extinguisher,draw,use.extinguisher.blast.sal,2924,2925,Sal,G4.m14,started,120,1,,0
+extinguisher,draw,use.extinguisher.blast.vince,3110,3111,Vince,G4.m15,started,809,1,,0
+extinguisher,draw,use.extinguisher.blast.donnie,3296,3297,Donnie,G4.m16,started,189,1,G4.24,1
+extinguisher,after_draw,buy.card,30,31,,G1.m01,started,100,0,,
+extinguisher,after_draw,buy.extinguisher,849,850,,G4.m13,started,143,0,,
+extinguisher,after_draw,use.extinguisher.blast.sal,3746,3747,Sal,G4.m14,started,190,1,,0
+extinguisher,after_draw,use.extinguisher.blast.vince,3932,3933,Vince,G4.m15,started,1029,1,,0
+extinguisher,after_draw,use.extinguisher.blast.donnie,4118,4119,Donnie,G4.m16,started,219,1,G4.24,1
+clippers,ante,buy.card,30,31,,G1.m01,started,100,0,,
+clippers,ante,buy.clippers,849,850,,G5.m01,started,12,0,,
+clippers,ante,use.clippers.sides.sal,1000,1001,Sal,G5.m05,started,216,1,,0
+clippers,ante,use.clippers.hair.vince,1186,1187,Vince,G5.m04,started,1054,1,G5.06,1
+clippers,ante,use.clippers.mullet.donnie,1372,1373,Donnie,G5.m02,started,31,1,G5.03,1
+clippers,before_draw,buy.card,30,31,,G1.m01,started,100,0,,
+clippers,before_draw,buy.clippers,849,850,,G5.m01,started,143,0,,
+clippers,before_draw,use.clippers.sides.sal,1269,1270,Sal,G5.m05,started,147,1,,0
+clippers,before_draw,use.clippers.hair.vince,1455,1456,Vince,G5.m04,started,148,1,G5.06,1
+clippers,before_draw,use.clippers.mullet.donnie,1641,1642,Donnie,G5.m02,started,52,1,G5.03,0
+clippers,draw,buy.card,30,31,,G1.m01,started,100,0,,
+clippers,draw,buy.clippers,849,850,,G5.m01,started,143,0,,
+clippers,draw,use.clippers.sides.sal,2915,2916,Sal,G5.m05,started,41,1,,0
+clippers,draw,use.clippers.hair.vince,3101,3102,Vince,G5.m04,started,1226,1,G5.06,1
+clippers,draw,use.clippers.mullet.donnie,3287,3288,Donnie,G5.m02,started,36,1,G5.03,1
+clippers,after_draw,buy.card,30,31,,G1.m01,started,100,0,,
+clippers,after_draw,buy.clippers,849,850,,G5.m01,started,143,0,,
+clippers,after_draw,use.clippers.sides.sal,3737,3738,Sal,G5.m05,started,50,1,,0
+clippers,after_draw,use.clippers.hair.vince,3923,3924,Vince,G5.m04,started,1480,1,G5.06,1
+clippers,after_draw,use.clippers.mullet.donnie,4109,4110,Donnie,G5.m02,started,5,1,G5.03,0
+tonic,ante,buy.card,30,31,,G1.m01,started,100,0,,
+tonic,ante,buy.tonic,849,850,,G5.m08,started,12,0,,
+tonic,ante,use.tonic.grow.sal,1000,1001,Sal,G5.m11,started,303,1,,0
+tonic,ante,use.tonic.nothing.vince,1186,1187,Vince,G5.m14,started,793,1,G5.17,1
+tonic,ante,use.tonic.nothing.donnie,1372,1373,Donnie,G5.m13,started,697,1,G5.16,1
+tonic,ante,use.tonic.shuffle,1580,1581,,G5.m12,started,701,0,,
+tonic,before_draw,buy.card,30,31,,G1.m01,started,100,0,,
+tonic,before_draw,buy.tonic,849,850,,G5.m08,started,143,0,,
+tonic,before_draw,use.tonic.grow.sal,1356,1357,Sal,G5.m11,started,12,1,,0
+tonic,before_draw,use.tonic.nothing.vince,1542,1543,Vince,G5.m14,started,372,1,G5.17,1
+tonic,before_draw,use.tonic.nothing.donnie,1728,1729,Donnie,G5.m13,started,456,1,G5.16,0
+tonic,before_draw,use.tonic.shuffle,6492,6493,,G5.m12,started,91,0,,
+tonic,draw,buy.card,30,31,,G1.m01,started,100,0,,
+tonic,draw,buy.tonic,849,850,,G5.m08,started,143,0,,
+tonic,draw,use.tonic.grow.sal,3002,3003,Sal,G5.m11,started,41,1,,0
+tonic,draw,use.tonic.nothing.vince,3188,3189,Vince,G5.m14,started,848,1,G5.17,1
+tonic,draw,use.tonic.nothing.donnie,3374,3375,Donnie,G5.m13,started,847,1,G5.16,1
+tonic,draw,use.tonic.shuffle,6930,6931,,G5.m12,started,105,0,,
+tonic,after_draw,buy.card,30,31,,G1.m01,started,100,0,,
+tonic,after_draw,buy.tonic,849,850,,G5.m08,started,143,0,,
+tonic,after_draw,use.tonic.grow.sal,3824,3825,Sal,G5.m11,started,50,1,,0
+tonic,after_draw,use.tonic.nothing.vince,4010,4011,Vince,G5.m14,started,861,1,G5.17,1
+tonic,after_draw,use.tonic.nothing.donnie,4196,4197,Donnie,G5.m13,started,1066,1,G5.16,0
+tonic,after_draw,use.tonic.shuffle,7050,7051,,G5.m12,started,105,0,,
