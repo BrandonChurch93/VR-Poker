@@ -16,9 +16,9 @@
     "src/world/look.ts": "46d47b227862ed8559d7bb13de6b95a763e35111aa49d0725acc7b89c2d725f9",
     "src/world/materials.ts": "a1e354a57a94af94458a1384972d810d4480c8f43fe9f210bfe60a5f208ea8b6",
     "src/hands/built.ts": "9c9b417094c673f1b6171a983e3cb6d6d03b3a500dff40860755dbdcccf53f89",
-    "src/hands/sleeve.ts": "27b2c5b7df88d45a20d8bd71d02eaa90ee8c2cea12fa4203c6baa2d5610975e3",
-    "src/scenes/sal/built/man.ts": "eb8c999ff08c9d9330b1b54e82ebc7be753a9922e1b0b774caaf44bce7da4bee",
-    "src/scenes/sal/puppet/system.ts": "f7f3b0732276fae63c3a401120b6014d37f955ff20d37cd2ba65b52930f758fd",
+    "src/hands/sleeve.ts": "9f5665478ac7219090fa48031131e2a2530cef48b4888e62b526c4fc3cf812a5",
+    "src/scenes/sal/built/man.ts": "a61fbab10e575e8b12fd71cdfc153538316ff6b7b86dde31c14f46bfd4a63e06",
+    "src/scenes/sal/puppet/system.ts": "15cf9c60845626eeec7f0ac8e8bc6d4ca63a5b8a1e9625b0f4e1be7501fbcd4d",
     "src/capture/focus.ts": "8200c0bed1534ca11d8d44df15cf7fc86947b559a1c23b76dfd688614712d5eb"
   },
   "salBodymask": {
