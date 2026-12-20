@@ -66,8 +66,11 @@ it.each(["flare","hairspray"] as const)("%s at showdown: douse before payout and
       const f=faces[Number(t.data.index)];
       return !f || f.id!==t.id || f.rank!==t.data.rank || f.suit!==t.data.suit;
     })) throw Error("deck changed at "+tick);
-    if (blast>=0 && thaw<0 && state().men[man].frostedUntilTick===null) thaw=tick;
-    if (!flare && fire>=0 && fade<0 && state().men.Donnie.sootyUntilTick===null) fade=tick;
+    // The input stamp belongs to the action. Recovery and the flare mirror
+    // publish after engine.step advances (src/shop/system.ts:1208,1250).
+    if (w.tick!==tick+1 || w.tick!==shop.engine().tick) throw Error("published tick mismatch at "+tick);
+    if (blast>=0 && thaw<0 && state().men[man].frostedUntilTick===null) thaw=w.tick;
+    if (!flare && fire>=0 && fade<0 && state().men.Donnie.sootyUntilTick===null) fade=w.tick;
     return tick;
   };
   const until = (done:()=>boolean, play=false) => {
@@ -117,7 +120,11 @@ it.each(["flare","hairspray"] as const)("%s at showdown: douse before payout and
     else expect(state().room.sootFireActive).toBe(true);
     blast=step(usePress({item:"extinguisher",kind:"blast",men:[man]}));
     expect(state().room).toMatchObject({extinguisherBlasting:true,flareLitUntilTick:null,sootFireActive:false,lighterLit:false,cigarLit:false});
-    if (flare) expect(w.shop.flare?.until).toBe(blast);
+    if (flare) {
+      expect(w.shop.flare?.until).toBe(w.tick);
+      expect(w.shop.flare!.until-1).toBe(blast);
+      expect(state().room.flareBurnSounding).toBe(false);
+    }
     expect(state().men[man].frostedUntilTick).toBe(blast+config.shop.frostThawSeconds*hz);
     expect(w.shop.marks?.[man]?.frostUntil).toBeGreaterThan(blast);
     for (const other of MEN_NAMES) if (other!==man) expect(state().men[other].frostedUntilTick).toBeNull();
