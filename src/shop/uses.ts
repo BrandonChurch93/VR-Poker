@@ -198,6 +198,10 @@ const lookBack = (world: Readonly<World>, now: number, hz: number): Found => {
         break;
     }
   }
+  // A crossing during the opening puff consumes that can's burst before a
+  // loop can start. Never fall back to an older burst from another can.
+  if (found.burst?.source?.startsWith("thing:") && found.fire?.source === found.burst.source &&
+      found.fire.tick >= found.burst.tick) found.burst = null;
   return found;
 };
 

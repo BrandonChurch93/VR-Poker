@@ -472,7 +472,7 @@ export interface WorkMemory {
   /** One hit per man per uninterrupted squeeze, even when the stream crosses him again. */
   squeezing: Record<HandSide, { id: string; hit: Set<ManName> } | null>;
   /** Plain spray only. A squeeze through a flame is a single puff, not a repeating ignition. */
-  mist: Record<HandSide, { id: string; afterBurst: number; hit: Set<ManName> } | null>;
+  mist: Record<HandSide, { id: string; afterBurst: number; hit: Set<ManName>; atFlame: boolean } | null>;
   /** Things switched on, opened, or with the pin pulled or the fuse lit, by id. */
   on: Set<string>;
   /** The clippers that run, by id: when no hand holds them any more they are off and their voice ends. */
@@ -955,14 +955,28 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
       case "boombox":
         if (worked) out.push({ item: "boombox", kind: world.shop?.boomboxPlaying === true ? "stop" : "play" });
         break;
-      case "hairspray":
-        if (worked) {
+      case "hairspray": {
+        // kit/13 §5: the first contact can occur during the puff or the held
+        // stream. A lost hand's last pose is not a flame in a live grip.
+        const opposite = other(side);
+        const wick = world.hands.more?.[opposite];
+        const through = inFlame && flame.where === "hand" && !flame.data?.broken &&
+          world.hands[opposite].tracked && inputs?.hands?.[opposite]?.tracked !== false &&
+          world.hands[opposite].gripBlend >= 1 && isPlace(wick?.thing?.p) &&
+          !wick.awaitingOpen && !wick.recovering && !wick.recoveryStep;
+        const flowing = mist !== null && mem.mist[side] === mist;
+        if (worked || (through && flowing && !mist.atFlame)) {
           const on = aimedAt();
-          mem.mist[side] = inFlame ? null : {
-            id, afterBurst: world.tick + secondsToTicks(SPRAY_EMIT_SECONDS, c), hit: new Set(on ? [on] : []),
+          // Consume this squeeze before any wet contact or loop heartbeat.
+          // Only a new opening of this finger can arm the next one.
+          mem.mist[side] = through ? null : {
+            id, afterBurst: world.tick + secondsToTicks(SPRAY_EMIT_SECONDS, c), hit: new Set(on ? [on] : []), atFlame: inFlame,
           };
-          out.push(inFlame ? { item: "hairspray", kind: "spray_through_flame", men: on ? [on] : [] } : { item: "hairspray", kind: "spray", men: on ? [on] : [] });
-        } else if (streams && mist && mem.mist[side] === mist) {
+          out.push(through ? { item: "hairspray", kind: "spray_through_flame", men: on ? [on] : [] } : { item: "hairspray", kind: "spray", men: on ? [on] : [] });
+        } else if (flowing) {
+          // Resuming tracking at the same overlap isn't a new crossing.
+          mist.atFlame = inFlame;
+          if (!streams) break;
           // The first puff can sweep across another face before the continuous sound starts.
           if (world.tick < mist.afterBurst) {
             const on = aimedAt();
@@ -977,6 +991,7 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
           }
         }
         break;
+      }
       case "flare":
         if (worked && !world.shop?.flare) out.push({ item: "flare", kind: "strike" });
         break;

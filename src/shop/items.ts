@@ -552,6 +552,8 @@ export const applyItemUseAction = (
         return { events, sounds, notes };
       }
       // Spray through lighter's flame: use.hairspray.fire FIRST, then use.hairspray.fire.<man> for each man.
+      // A continuing squeeze changes over now, before the one-shot, not at the next missed heartbeat.
+      if (can !== null && recovery.room.sprayStreamThing === can) stopSprayStream(recovery, tick, sounds);
       sounds.push({ id: "fire.ball", tick, source });
       recovery.room.sootFireActive = true;
       recovery.room.betweenHandsMess.scorch = true;
