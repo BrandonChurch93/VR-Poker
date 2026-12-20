@@ -49,9 +49,8 @@ const pick = (row: { reachM: number; mps: number }): { reachM: number; mps: numb
  * where the rocket as the shop shows it (rocketPoseAt) is within the felt's round and no higher than lowM over it.
  */
 export const rocketJolt = (rocket: ShopRocket | null | undefined, tick: number, feltY: number, feltRadius: number): JoltRow | null => {
-  if (!rocket || !JOLT.rocket.afterTicks.includes(tick - rocket.since)) return null;
+  if (!rocket || rocket.mounted || !JOLT.rocket.afterTicks.includes(tick - rocket.since)) return null;
   const p = rocketPoseAt(rocket, tick).p;
   if (!finite3(p) || p[1] - feltY > JOLT.rocket.lowM || p[1] < feltY - 0.01 || Math.hypot(p[0], p[2]) > feltRadius) return null;
   return { p: [p[0], p[1], p[2]], reachM: JOLT.rocket.reachM, mps: JOLT.rocket.mps };
 };
-

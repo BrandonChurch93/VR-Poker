@@ -31,6 +31,8 @@ import { MAX_DRAWN_THINGS } from "./things";
 export interface ShopRocket {
   /** The id in world.things of the rocket that was lit. */
   thing: string;
+  /** A stick seated in an empty bottle lifts vertically before it turns. */
+  mounted?: boolean;
   /** The tick of the launch: the last tick it is drawn where it lay. */
   since: number;
   /** The tick the flight ends: from then it is drawn at rest at the path's end. */
@@ -65,6 +67,29 @@ const MOVED_M = 0.001;
 const finite3 = (v: unknown): v is Vec3 => Array.isArray(v) && v.length >= 3 && Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(v[2]);
 const finite4 = (v: unknown): v is Quat => Array.isArray(v) && v.length >= 4 && Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(v[2]) && Number.isFinite(v[3]);
 
+/** A live part of a launch, not a duplicate, unpaid order or pending removal. */
+export const launchPartAvailable = (world: Readonly<World>, t: Readonly<Thing>): boolean => {
+  const { shop, things } = world;
+  if (!t.id || !t.data || t.where === "away" || t.data.broken || t.data.path || !finite3(t.p) || !finite4(t.q) ||
+      Math.abs(Math.hypot(...t.q) - 1) > 1e-5 || things.list.filter(x => x?.id === t.id).length !== 1) return false;
+  const order = t.data.bought;
+  if (t.kind === "bottle_rocket" && (order !== t.id || t.owner !== "You" || t.data.item !== t.kind)) return false;
+  if (typeof order === "string") {
+    const rows = shop.bought.filter(x => x.uid === order);
+    if (rows.length !== 1 || rows[0]!.item !== t.data.item || shop.held.some(x => x.uid === order) ||
+        things.list.some(x => x !== t && x?.data?.bought === order)) return false;
+  }
+  const leaving = (id: string) => shop.gone.includes(id) || shop.usedUp?.includes(id) ||
+    shop.taken?.includes(id) || shop.takeOff?.thing === id;
+  return !leaving(t.id) && !(typeof order === "string" && order !== t.id && leaving(order));
+};
+
+/** Let the last flight register its spent tick before reusing the drawing slot. */
+export const rocketBusy = (world: Readonly<World>): boolean => {
+  const flight = shopRocketOf(world);
+  return flight !== null && world.tick <= flight.until;
+};
+
 /**
  * THE GUARD ON A PRESS (the lead's B4028 (1), Dec 8, 2026: "a press is not taken unless the rocket lies on the
  * felt"). True when the thing `id` is in the room, on the table as the table says it (`where`), in no hand, and
@@ -77,12 +102,16 @@ const finite4 = (v: unknown): v is Quat => Array.isArray(v) && v.length >= 4 && 
  */
 export const rocketLiesOnTheFelt = (world: Readonly<World> | null | undefined, id: string | null): boolean => {
   const list = world?.things?.list;
-  if (id === null || !Array.isArray(list)) return false;
-  for (const t of list) {
-    if (!t || t.id !== id || t.where === "away") continue;
-    return t.where === "table" && (t.heldBy ?? null) === null && finite3(t.p) && groundAt(t.p[0], t.p[2]).name === "felt";
-  }
-  return false;
+  if (!world || !id || !Array.isArray(list) || rocketBusy(world)) return false;
+  const t = list.find(x => x?.id === id);
+  // An approaching palm can wake a flat rocket without lifting it. The felt
+  // press needs contact, not sleep; only a stick in a bottle must settle first.
+  if (!t || t.kind !== "bottle_rocket" || t.where !== "table" || t.heldBy !== null ||
+      t.data?.on !== "felt" || t.data.rocketBottle !== undefined || !launchPartAvailable(world, t) ||
+      world.hands.left.holds === id || world.hands.right.holds === id) return false;
+  const ground = groundAt(t.p[0], t.p[2]);
+  return ground.name === "felt" && Math.abs(turned(t.q, NOSE)[1]) < 1e-6 &&
+    Math.abs(t.p[1] - ground.y - KINDS.bottle_rocket.size[1] / 2) < 1e-6;
 };
 
 /** The world's word of a launched rocket, or null: none tonight, or a row that is not whole. */
@@ -148,14 +177,17 @@ const placeAt = (r: ShopRocket, u: number): Vec3 => {
   const h = rocketHeading(r);
   const p0 = r.from.p;
   const edge = F.skitterSeconds / F.seconds;
+  // Climb clear of the neck first. Keep the pop and landing on their old ticks.
+  const lift = r.mounted ? 0.24 : 0;
   if (u <= edge) {
-    // Along the felt, from rest, faster and faster.
+    // From rest, faster and faster, up the neck or along the felt.
     const k = u / edge;
+    if (r.mounted) return [p0[0], p0[1] + lift * k * k, p0[2]];
     const d = F.skitterM * k * k;
     return [p0[0] + h[0] * d, p0[1], p0[2] + h[2] * d];
   }
   const v = (u - edge) / (1 - edge);
-  const d = F.skitterM + (F.runM - F.skitterM) * v;
+  const d = r.mounted ? F.runM * v * v * (2 - v) : F.skitterM + (F.runM - F.skitterM) * v;
   const endY = FLOOR_Y + Math.min(...KINDS.bottle_rocket.size) / 2;
   // Up to the pop it climbs, quick off the felt and slower toward the top; from the pop it falls, slow at the
   // top and faster toward the floor. The top stands topM over the straight line from start to end.
@@ -163,7 +195,7 @@ const placeAt = (r: ShopRocket, u: number): Vec3 => {
   const topY = p0[1] + (endY - p0[1]) * vTop + F.topM;
   const up = 1 - v / vTop;
   const down = (v - vTop) / (1 - vTop);
-  const y = v <= vTop ? topY - (topY - p0[1]) * up * up : topY - (topY - endY) * down * down;
+  const y = v <= vTop ? topY - (topY - p0[1] - lift) * up * up : topY - (topY - endY) * down * down;
   return [p0[0] + h[0] * d, y, p0[2] + h[2] * d];
 };
 
@@ -221,10 +253,10 @@ export const rocketPoseAt = (r: ShopRocket, tick: number): RocketPose => {
   const b = placeAt(r, Math.min(1, Math.min(u, 1 - step) + step));
   const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
   const along: Vec3 = len > 1e-9 ? [(b[0] - a[0]) / len, (b[1] - a[1]) / len, (b[2] - a[2]) / len] : rocketHeading(r);
-  const flying = noseTo(tailLast(r, u, p, along));
   const edge = ROCKET_FLIGHT.skitterSeconds / ROCKET_FLIGHT.seconds;
+  const flying = noseTo(r.mounted ? (u <= edge ? [0, 1, 0] : along) : tailLast(r, u, p, along));
   // Come down, it lies flat, its nose the way it went.
-  const q = tick >= r.until ? noseTo(rocketHeading(r)) : u < edge ? slerp(r.from.q, flying, u / edge) : flying;
+  const q = tick >= r.until ? noseTo(rocketHeading(r)) : u < edge && !r.mounted ? slerp(r.from.q, flying, u / edge) : flying;
   return { phase: tick >= r.until ? "ended" : "flight", p, q };
 };
 
@@ -244,9 +276,9 @@ export const rocketPoseAt = (r: ShopRocket, tick: number): RocketPose => {
  * A pose that is not whole is not let. src/shop/hears.ts (worksHeard) asks it of the thing's own pose in
  * world.things on the step of the launch, which is the pose the engine takes for its word on that same step.
  */
-export const flightStaysOverTheTop = (from: { readonly p: Vec3; readonly q: Quat }, span: number): boolean => {
+export const flightStaysOverTheTop = (from: { readonly p: Vec3; readonly q: Quat }, span: number, mounted = false): boolean => {
   if (!from || !finite3(from.p) || !finite4(from.q) || !Number.isFinite(span) || !(span > 0)) return false;
-  const r: ShopRocket = { thing: "", since: 0, until: span, from: { p: from.p, q: from.q } };
+  const r: ShopRocket = { thing: "", since: 0, until: span, mounted, from: { p: from.p, q: from.q } };
   const half = Math.max(...KINDS.bottle_rocket.size) / 2;
   const thick = Math.min(...KINDS.bottle_rocket.size) / 2;
   for (let tick = 1; tick <= span; tick++) {

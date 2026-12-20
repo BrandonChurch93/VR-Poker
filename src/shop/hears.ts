@@ -21,7 +21,8 @@ import { hairAt, salsPartAt, toAnotherPart } from "./clipzone";
 import type { ClippersZone, HandOnManAction, ItemUseAction } from "./items";
 import { lensOf, manInLens } from "./printpicture";
 import { HELD_AT_AXIS } from "../scenes/table/things";
-import { flightStaysOverTheTop, ROCKET_FLIGHT } from "./rocket";
+import { rocketBottle } from "../scenes/table/rocket-bottle";
+import { flightStaysOverTheTop, launchPartAvailable, rocketBusy, ROCKET_FLIGHT } from "./rocket";
 import { manInStream } from "./stream";
 import { boughtUidOf, heldLitLighterOf, pointOfThing, workingEnd } from "./things";
 
@@ -723,7 +724,28 @@ const manBeforeLens = (world: Readonly<World>, camera: Readonly<Pick<Thing, "p" 
  * (the lead's B6023 (3), Dec 10, 2026): with two rockets in the room the shop launched the newest one bought,
  * lying on the felt, and the one in the hand stayed there (tests/shop.rockettwo.test.ts). No other use names a thing.
  */
-export type WorkedUse = ItemUseAction & { readonly thing?: string };
+export type WorkedUse = ItemUseAction & { readonly thing?: string; readonly mounted?: true };
+
+/** A wick at one settled motor. The table, not the shop, owns the fit in the neck. */
+const motorAtWick = (world: Readonly<World>, flame: Thing, wick: Vec3, mem: WorkMemory): Thing | null => {
+  const side = flame.heldBy;
+  if (!side || world.game.over || flame.where !== "hand" || rocketBusy(world)) return null;
+  const hand = world.hands[side], grip = world.hands.more?.[side];
+  if (!hand.tracked || !(hand.gripBlend >= 1) || !grip?.thing || grip.awaitingOpen ||
+      grip.recoveryStep || grip.recovering || !launchPartAvailable(world, flame)) return null;
+  const list = world.things.list;
+  let found: Thing | null = null;
+  for (const t of list) {
+    if (t?.kind !== "bottle_rocket" || t.data?.rocketBottle === undefined || !isPlace(t.p) ||
+        !(dist(wick, workingEnd(t)!.at) <= FELT_FUSE_REACH_M)) continue;
+    if (found || mem.on.has(t.id) || !launchPartAvailable(world, t)) return null;
+    const b = rocketBottle(world.things, t);
+    if (!b || !launchPartAvailable(world, b) ||
+        list.some(x => x !== t && x.data?.rocketBottle === b.id)) return null;
+    found = t;
+  }
+  return found;
+};
 
 /**
  * The uses of this tick that the hands worked: one for each closing of the index finger on a held thing, and one
@@ -941,7 +963,7 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
         // remembered as lit: brought, still in the flame, to where its flight stays over the top, it launches.
         // Nothing tells the player why it does not go: no sound and no word (the lead's, UNKNOWN in the headset).
         // The flight's length is the engine's own (src/shop/engine.ts: three seconds of its config), so `c`.
-        if (inFlame && !mem.on.has(id) && flightStaysOverTheTop(thing, secondsToTicks(ROCKET_FLIGHT.seconds, c))) {
+        if (inFlame && !mem.on.has(id) && !rocketBusy(world) && flightStaysOverTheTop(thing, secondsToTicks(ROCKET_FLIGHT.seconds, c))) {
           mem.on.add(id);
           out.push({ item: "bottle_rocket", kind: "launch", thing: id });
         }
@@ -1219,15 +1241,25 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
   // only a lone held flame, not a second worked tool or an anonymous script flame.
   if (flame && flame.id === mem.litHeld && flame.id === world.shop?.lighterThing && flame.heldBy && world.hands[other(flame.heldBy)]?.holds === null) {
     const wick = workingEnd(flame)!.at;
+    let stringAtWick = false;
     for (const t of world.things.list) {
-      if (t?.kind !== "firecrackers" || t.where !== "table" || t.heldBy !== null || !t.asleep || t.data?.on !== "felt" || mem.on.has(t.id)) continue;
+      if (t?.kind !== "firecrackers" || t.where !== "table" || t.heldBy !== null || !t.asleep || t.data?.on !== "felt") continue;
       const order = boughtUidOf(t);
       if (!order || !(dist(wick, pointOfThing(t, [0, 0.17, 1])) <= FELT_FUSE_REACH_M)) continue;
+      stringAtWick = true;
+      if (mem.on.has(t.id)) continue;
       mem.on.add(t.id);
       const use: WorkedUse = { item: "firecrackers", kind: "light_string" };
       orders?.set(use, order);
       out.push(use);
       break;
+    }
+    const motor = stringAtWick ? null : motorAtWick(world, flame, wick, mem);
+    if (motor && flightStaysOverTheTop(motor, secondsToTicks(ROCKET_FLIGHT.seconds, c), true)) {
+      const use: WorkedUse = { item: "bottle_rocket", kind: "launch", thing: motor.id, mounted: true };
+      mem.on.add(motor.id);
+      orders?.set(use, motor.id);
+      out.push(use);
     }
   }
   // The boombox's keys under a fingertip (kit/13-SHOP.md, section 5: "Press play, stop, eject").

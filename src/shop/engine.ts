@@ -269,7 +269,7 @@ export class ShopEngine {
    * kept from the use to the one look for the launched rocket in `syncWorld`. Null: no thing was named (a press),
    * and the newest rocket bought tonight is the one.
    */
-  private rocketNamed: string | null = null;
+  private rocketNamed: { id: string; mounted: boolean } | null = null;
   /**
    * The launch (its tick) whose rocket was already said spent: use.bottle_rocket.spent is said once for one launch,
    * by the flight's end (src/shop/system.ts) or by a press, whichever comes first (the lead's B8059).
@@ -737,7 +737,17 @@ export class ShopEngine {
     return { effect, resolutions };
   }
 
-  useItem(action: ItemUseAction, heldItem: HeldItemContext | null = null, namedThing: string | null = null): ShopActionOutcome {
+  // A bottle can hold an older order. The table's last snapshot and a different
+  // loose rocket are not proof that this particular motor can still be used.
+  private canLaunchMounted(uid: string | null, held: HeldItemContext | null): boolean {
+    if (!uid || held?.uid !== uid || held.kind !== "bottle_rocket") return false;
+    const orders = this.buying.purchaseHistory.filter(row => row.uid === uid);
+    const loose = this.buying.looseItems.filter(row => row.uid === uid);
+    return orders.length === 1 && orders[0].itemId === held.kind &&
+      loose.length === 1 && loose[0].itemId === held.kind && !loose[0].confiscatedByVince && !loose[0].broken;
+  }
+
+  useItem(action: ItemUseAction, heldItem: HeldItemContext | null = null, namedThing: string | null = null, mounted = false): ShopActionOutcome {
     const tick = this.ensureValidTick();
     this.ensureValidWallet();
     if (!action || typeof action !== "object") {
@@ -762,13 +772,20 @@ export class ShopEngine {
         };
       }
     }
+    if (action.item === "bottle_rocket" && action.kind === "launch") {
+      const last = this.recovery.room.rocketLaunchedAtTick;
+      if ((last !== null && tick <= last + secondsToTicks(ROCKET_FLIGHT.seconds, this.config)) ||
+          (mounted && !this.canLaunchMounted(namedThing, heldItem))) {
+        return { effect: { events: [], sounds: [], notes: ["rocket_unavailable"], blocked: true }, resolutions: [] };
+      }
+    }
     if (action.item === "bottle_rocket" && action.kind === "spent") {
       const launched = this.recovery.room.rocketLaunchedAtTick;
       if (launched !== null && this.rocketSpentFor === launched) return { effect: { events: [], sounds: [], notes: ["rocket_already_said_spent"], blocked: true }, resolutions: [] };
       this.rocketSpentFor = launched;
     }
     const litBefore = this.recovery.room.lighterLit === true;
-    const effect = applyItemUseAction(this.recovery, action, tick, heldItem, this.config);
+    const effect = applyItemUseAction(this.recovery, action, tick, heldItem, this.config, mounted);
     if (effect.blocked !== true) this.noteWhatTheUseMakes(action, heldItem);
     // The string lit kicks what lies near it (src/shop/jolt.ts); the lighter's lid opened is said to the sound
     // (the lead's B8127: `lighter.open` on the tick the flame comes up). Both from where the thing held is.
@@ -781,7 +798,9 @@ export class ShopEngine {
       if (lighter !== null) this.activity(miss ? "lighter.miss" : "lighter.open", lighter.id, lighter.p);
     }
     // A launch that names its thing (the hands'; B6023 (3)) is said for that thing; one that names none, for the newest bought.
-    if (effect.blocked !== true && action.item === "bottle_rocket" && action.kind === "launch") this.rocketNamed = typeof namedThing === "string" && namedThing !== "" ? namedThing : null;
+    if (effect.blocked !== true && action.item === "bottle_rocket" && action.kind === "launch") {
+      this.rocketNamed = namedThing ? { id: namedThing, mounted } : null;
+    }
     const resolutions = this.resolveEffectEvents(effect);
     for (const s of effect.sounds) {
       this.sounds.push(s);
@@ -1505,14 +1524,15 @@ export class ShopEngine {
       this.rocketShown = null;
       // Which rocket: the one the launch named (the thing the hand held to the flame; B6023 (3)), kept for this
       // one look; with no name, the newest one bought tonight.
-      let uid: string | null = this.rocketNamed;
+      let uid = this.rocketNamed?.id ?? null;
+      const mounted = this.rocketNamed?.mounted === true;
       this.rocketNamed = null;
       if (uid === null) for (const h of this.buying.purchaseHistory) if (h.itemId === "bottle_rocket") uid = h.uid;
       const things = world.things?.list;
       if (uid !== null && Array.isArray(things)) {
         for (const t of things) {
           if (t.id !== uid || t.where === "away") continue;
-          this.rocketShown = { thing: uid, since: launched, until: launched + secondsToTicks(ROCKET_FLIGHT.seconds, this.config), from: { p: [t.p[0], t.p[1], t.p[2]], q: [t.q[0], t.q[1], t.q[2], t.q[3]] } };
+          this.rocketShown = { thing: uid, ...(mounted ? { mounted: true } : {}), since: launched, until: launched + secondsToTicks(ROCKET_FLIGHT.seconds, this.config), from: { p: [t.p[0], t.p[1], t.p[2]], q: [t.q[0], t.q[1], t.q[2], t.q[3]] } };
         }
         if (this.rocketShown !== null) {
           this.gone.push(uid);
@@ -1714,7 +1734,7 @@ export class ShopEngine {
     if (shownRocket === null) {
       if (withRocket.rocket !== undefined) delete withRocket.rocket;
     } else if (!withRocket.rocket || withRocket.rocket.since !== shownRocket.since || withRocket.rocket.thing !== shownRocket.thing) {
-      withRocket.rocket = { thing: shownRocket.thing, since: shownRocket.since, until: shownRocket.until, from: { p: [shownRocket.from.p[0], shownRocket.from.p[1], shownRocket.from.p[2]], q: [shownRocket.from.q[0], shownRocket.from.q[1], shownRocket.from.q[2], shownRocket.from.q[3]] } };
+      withRocket.rocket = { ...shownRocket, from: { p: [shownRocket.from.p[0], shownRocket.from.p[1], shownRocket.from.p[2]], q: [shownRocket.from.q[0], shownRocket.from.q[1], shownRocket.from.q[2], shownRocket.from.q[3]] } };
     }
     const prints = this.recovery.room.prints;
     for (let i = 0; i < prints.length; i++) {

@@ -367,13 +367,14 @@ const dartHandFree = (world: Readonly<World>, man: ManName, tick: number, config
  * A use of a thing that can be used now is given to the engine, with the loose one of its kind as the thing held.
  * `named` identifies a hand's launched rocket or flicked lighter. A press names nothing.
  */
-const giveUse = (engine: ShopEngine, action: ItemUseAction, named: string | null = null, order?: string, scripted = false): void => {
+const giveUse = (engine: ShopEngine, action: ItemUseAction, named: string | null = null, order?: string, scripted = false, mounted = false): void => {
   const mine = (l: { itemId: string; confiscatedByVince?: boolean }): boolean => l.itemId === action.item && l.confiscatedByVince !== true;
   // A named table lighter has no order. Never substitute a bought spare for its opening sound.
-  const exact = order ?? (action.item === "lighter" ? named : null);
+  const exact = order ?? (action.item === "lighter" || action.item === "bottle_rocket" ? named : null);
   const loose = exact !== null ? engine.buying.looseItems.find(l => l.uid === exact && mine(l))
     : (named !== null ? engine.buying.looseItems.find((l) => l.uid === named && mine(l)) : undefined) ?? engine.buying.looseItems.find(mine);
-  engine.useItem(action, loose ? { uid: loose.uid, kind: loose.itemId, ...(scripted ? { scripted: true } : {}) } : null, named);
+  if (mounted && (!loose || loose.uid !== named || order !== named || !engine.recovery.room.lighterLit)) return;
+  engine.useItem(action, loose ? { uid: loose.uid, kind: loose.itemId, ...(scripted ? { scripted: true } : {}) } : null, named, mounted);
 };
 
 /** The rocket a launch is said for: the newest one bought tonight (as src/shop/engine.ts says it to the world). */
@@ -951,7 +952,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
             const flick = use.item === "lighter" && use.kind === "flick";
             const before = engine.recovery.room.lighterLit;
             const source = flick ? workMemory.litHeld : named;
-            giveUse(engine, use, source, orders.get(heard));
+            giveUse(engine, use, source, orders.get(heard), false, heard.mounted);
             if (flick && !before && engine.recovery.room.lighterLit) flameOwner = source ?? undefined;
             // THE SNAP'S OWN CAMERA AT THE FLASH (the lead's B9519): the pose the snap's man was read on, kept for the print's picture.
             if (use.item === "camera" && use.kind === "snap") {

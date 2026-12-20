@@ -234,6 +234,7 @@ export const applyItemUseAction = (
   tick: number,
   heldItem: HeldItemContext | null = null,
   c: ShowcaseConfig = config,
+  fromBottle = false,
 ): ActionEffect => {
   const safeTick = sanitizeTick(tick, 0);
   const sounds: ShopSoundHook[] = [];
@@ -595,7 +596,7 @@ export const applyItemUseAction = (
     case "bottle_rocket":
       if (action.kind === "launch") {
         sounds.push({ id: "rocket.launch", tick, source: "bottle_rocket" });
-        sounds.push({ id: "rocket.skitter", tick, source: "bottle_rocket" });
+        if (!fromBottle) sounds.push({ id: "rocket.skitter", tick, source: "bottle_rocket" });
         recovery.room.startledAtTick = tick;
         recovery.room.rocketLaunchedAtTick = tick;
         recovery.room.betweenHandsMess.knockedOver = true;
