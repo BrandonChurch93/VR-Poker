@@ -468,8 +468,8 @@ const stillAt = (world: Readonly<World>, man: ManName, p: Vec3): boolean => {
 export interface WorkMemory {
   /** The thing a hand held with its index finger open: the next closing works it. */
   armed: Record<HandSide, string | null>;
-  /** The extinguisher a hand is squeezing: its opening is the release. */
-  squeezing: Record<HandSide, string | null>;
+  /** One hit per man per uninterrupted squeeze, even when the stream crosses him again. */
+  squeezing: Record<HandSide, { id: string; hit: Set<ManName> } | null>;
   /** Things switched on, opened, or with the pin pulled or the fuse lit, by id. */
   on: Set<string>;
   /** The clippers that run, by id: when no hand holds them any more they are off and their voice ends. */
@@ -774,21 +774,25 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     const thing = heldBy(side);
     const raw = Number(inputs?.hands?.[side]?.pinch);
     const pinch = Number.isFinite(raw) ? raw : 0;
-    if (thing === null) {
-      mem.armed[side] = null;
-      if (mem.squeezing[side] !== null) out.push({ item: "extinguisher", kind: "release" });
+    const settled = Number(world.hands?.[side]?.gripBlend) >= 1;
+    const spraying = mem.squeezing[side];
+    const lost = thing?.kind === "extinguisher" && (!world.hands[side].tracked ||
+      world.hands.more?.[side]?.awaitingOpen || !Number.isFinite(inputs?.hands?.[side]?.pinch));
+    if (spraying && (thing?.id !== spraying.id || lost || !settled || pinch <= handsTuning.releasePinch)) {
       mem.squeezing[side] = null;
+      // Both hands share the room's one blast loop.
+      if (!mem.squeezing[other(side)]) out.push({ item: "extinguisher", kind: "release" });
+    }
+    if (thing === null || lost) {
+      mem.armed[side] = null;
       continue;
     }
     const id = thing.id;
     let worked = false;
     // The hold has settled when the fingers are wholly in the grip (world.hands[side].gripBlend at 1). Before that
     // the fingers are still closing on the thing: that closing took it and works nothing.
-    const settled = Number(world.hands?.[side]?.gripBlend) >= 1;
     if (!settled) mem.armed[side] = null;
     else if (pinch <= handsTuning.releasePinch) {
-      if (mem.squeezing[side] !== null) out.push({ item: "extinguisher", kind: "release" });
-      mem.squeezing[side] = null;
       mem.armed[side] = id;
     } else if (pinch >= handsTuning.grabPinch && mem.armed[side] === id) {
       worked = true;
@@ -888,7 +892,7 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     }
     // THE HAIRSPRAY AND THE EXTINGUISHER ARE AIMED (the lead's B8380; src/shop/stream.ts): the man is the one the
     // stream from the nozzle is on, as the hand holds the thing on this tick, and not the one the thing is near.
-    // Asked on the closing tick alone.
+    // A burst is aimed on closing; the extinguisher continues to follow the held horn.
     const aimedAt = (): ManName | null => {
       const held = heldPose(side, thing);
       return manInStream(world, { kind: thing.kind, p: held.p, q: held.q });
@@ -942,16 +946,23 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
           out.push({ item: "bottle_rocket", kind: "launch", thing: id });
         }
         break;
-      case "extinguisher":
+      case "extinguisher": {
         if (worked && !mem.on.has(id)) {
           mem.on.add(id);
           out.push({ item: "extinguisher", kind: "pull_pin" });
-        } else if (worked) {
-          mem.squeezing[side] = id;
-          const on = aimedAt();
-          out.push({ item: "extinguisher", kind: "squeeze", men: on ? [on] : [] });
+          break;
         }
+        if (worked) mem.squeezing[side] = { id, hit: new Set() };
+        const active = mem.squeezing[side];
+        if (!active) break;
+        const on = aimedAt();
+        if (worked && !mem.squeezing[other(side)])
+          out.push({ item: "extinguisher", kind: "squeeze", men: on ? [on] : [] });
+        else if (on && !active.hit.has(on))
+          out.push({ item: "extinguisher", kind: "sweep", men: [on] });
+        if (on) active.hit.add(on);
         break;
+      }
       case "clippers":
         if (worked) {
           if (mem.on.has(id)) mem.on.delete(id);

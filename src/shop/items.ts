@@ -86,6 +86,8 @@ export type ItemUseAction =
   | { readonly item: "bottle_rocket"; readonly kind: "launch" }
   | { readonly item: "bottle_rocket"; readonly kind: "spent" }
   | { readonly item: "extinguisher"; readonly kind: "pull_pin" }
+  /** Contact during a live squeeze, not another pull of the handle or a scripted press. */
+  | { readonly item: "extinguisher"; readonly kind: "sweep"; readonly men: readonly ManName[] }
   | {
       readonly item: "extinguisher";
       readonly kind: "squeeze" | "blast";
@@ -601,7 +603,7 @@ export const applyItemUseAction = (
       }
       return { events: [{ event: "use.bottle_rocket.spent" }], sounds, notes };
 
-    case "extinguisher":
+    case "extinguisher": {
       // kit/13-SHOP.md:79: two acts — "Pull the pin, squeeze", then release; the hand gives the times and no delay is invented.
       if (action.kind === "pull_pin") {
         sounds.push({ id: "ext.pin", tick, source: "extinguisher" });
@@ -613,6 +615,12 @@ export const applyItemUseAction = (
         sounds.push({ id: "ext.end", tick, source: "extinguisher" });
         return { events: [], sounds, notes: ["extinguisher_released"] };
       }
+      const frost = () => (Array.isArray(action.men) ? action.men.filter(isManName) : []).map(man => {
+        applyFrost(recovery, man, tick, c);
+        return { event: `use.extinguisher.blast.${manKey(man)}`, heldItem };
+      });
+      if (action.kind === "sweep")
+        return { events: recovery.room.extinguisherBlasting ? frost() : [], sounds, notes };
       recovery.room.extinguisherBlasting = true;
       sounds.push({ id: "ext.start", tick, source: "extinguisher" });
       // A loop (sound/sounds.json), so it carries loop: a squeeze held longer than its file went on in silence (B3517 (5)).
@@ -626,15 +634,12 @@ export const applyItemUseAction = (
       for (const obj of action.displacedProtected ?? []) {
         registerDisplacedObject(recovery, obj.id, obj.kind, tick, { manCanReach: true }, c);
       }
-      const validBlastMen = Array.isArray(action.men) ? action.men.filter(isManName) : [];
       return {
-        events: validBlastMen.map((man) => {
-          applyFrost(recovery, man, tick, c);
-          return { event: `use.extinguisher.blast.${manKey(man)}`, heldItem };
-        }),
+        events: frost(),
         sounds,
         notes: ["extinguished_all_flames", "cards_and_money_protected"],
       };
+    }
 
     case "clippers":
       if (action.kind === "switch_on") {
