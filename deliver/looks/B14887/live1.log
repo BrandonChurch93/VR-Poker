@@ -1,0 +1,43 @@
+Sun Dec 20 23:03:05 UTC 2026
+b871c9d8cf7d789e9a3dbf7676041b47be1585b0
+36235f00e2d8ad11839705fa45f29d115e7ffbb4
+Clean tree 90s estimate 180s cap
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 14144536576 11983265792  55% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/donnie-counter-b14887/
+
+
+ RUN  v4.1.12 /home/user/workspace/counter
+
+ ❯ |unit| tests/donnie-counter-b14887/live.test.ts (1 test | 1 failed) 3595ms
+   × a blocked fist, a real pour and one answering peanut leave the draw and payout to the players 3554ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/donnie-counter-b14887/live.test.ts > a blocked fist, a real pour and one answering peanut leave the draw and payout to the players
+AssertionError: expected [ 1703, 1704, 1705, 1706, 1707, …(7) ] to have a length of 36 but got 12
+
+- Expected
++ Received
+
+- 36
++ 12
+
+ ❯ tests/donnie-counter-b14887/live.test.ts:133:79
+    131|   const warning = lines.find(l => l.lineId === "H1.06")!;
+    132|   expect(warning?.setOffTick, report()).toBe(block);
+    133|   expect(looks.filter(t => t >= warning.endTick && t < warning.endTick…
+       |                                                                               ^
+    134|   expect(requests).toEqual([]);
+    135|   const g = byId(glass), fill = Number(g.data.fill), at: [number, numb…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  23:03:08
+   Duration  10.15s (transform 5.24s, setup 0ms, import 6.19s, tests 3.60s, environment 0ms)
+

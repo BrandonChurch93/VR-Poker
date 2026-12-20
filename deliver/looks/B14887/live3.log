@@ -1,0 +1,46 @@
+Sun Dec 20 23:03:59 UTC 2026
+be2dd10df371fa3c795e727630c9640ae3a9128c
+36235f00e2d8ad11839705fa45f29d115e7ffbb4
+Clean tree 90s estimate 180s cap
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 14144675840 11983126528  55% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/donnie-counter-b14887/
+
+
+ RUN  v4.1.12 /home/user/workspace/counter
+
+ ❯ |unit| tests/donnie-counter-b14887/live.test.ts (1 test | 1 failed) 2441ms
+   × a blocked fist, a real pour and one answering peanut leave the draw and payout to the players 2402ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/donnie-counter-b14887/live.test.ts > a blocked fist, a real pour and one answering peanut leave the draw and payout to the players
+AssertionError: expected { event: 'hands.fist.donnie', …(1) } to deeply equal { event: 'hands.fist.donnie', …(1) }
+
+- Expected
++ Received
+
+  {
+    "event": "hands.fist.donnie",
+-   "tick": 1304,
++   "tick": 1303,
+  }
+
+ ❯ tests/donnie-counter-b14887/live.test.ts:136:37
+    134|   expect(block, report()).toBeGreaterThan(0);
+    135|   expect(w.shop.temper.Donnie).toBe(2);
+    136|   expect(w.shop.ownWarning?.Donnie).toEqual({ event: "hands.fist.donni…
+       |                                     ^
+    137|   for (let i = 0; i < 400; i++) step();
+    138|   const warning = lines.find(l => l.lineId === "H1.06")!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  23:04:01
+   Duration  6.09s (transform 2.79s, setup 0ms, import 3.49s, tests 2.44s, environment 0ms)
+
