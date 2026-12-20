@@ -1,0 +1,50 @@
+item	target	event	moment	candidate IDs:speaker:act (not guaranteed)	ante	before_draw	draw	after_draw	deal	showdown	pot	keys_offer	observed primary only (red route)
+lighter	Sal	use.lighter.flame.sal	C9.m02	C9.03:Sal:he leans in	J	J	J	J	R	R	R	?	-
+lighter	Vince	use.lighter.flame.vince	C9.m03	C9.04:Vince:-	J	J	J	J	R	R	R	?	-
+lighter	Donnie	use.lighter.flame.donnie	nonverbal	-	J	J	J	J	R	R	R	?	-
+beer	Sal	hands.drink.sal	H1.m10	H1.10:Sal:dripping, he has not moved	J	J	J	J	R	R	R	?	-
+beer	Vince	hands.drink.vince	H1.m11	H1.11:Vince:dripping, he has not moved	J	J	J	J	R	R	R	?	-
+beer	Donnie	hands.drink.donnie	H1.m12	H1.12:Donnie:-	J	J	J	J	R	R	R	?	-
+glass	Sal	hands.drink.sal	H1.m10	H1.10:Sal:dripping, he has not moved	J	J	J	J	R	R	R	?	-
+glass	Vince	hands.drink.vince	H1.m11	H1.11:Vince:dripping, he has not moved	J	J	J	J	R	R	R	?	-
+glass	Donnie	hands.drink.donnie	H1.m12	H1.12:Donnie:-	J	J	J	J	R	R	R	?	-
+whiskey_bottle	Sal	hands.drink.sal	H1.m10	H1.10:Sal:dripping, he has not moved	J	J	J	J	R	R	R	?	-
+whiskey_bottle	Vince	hands.drink.vince	H1.m11	H1.11:Vince:dripping, he has not moved	J	J	J	J	R	R	R	?	-
+whiskey_bottle	Donnie	hands.drink.donnie	H1.m12	H1.12:Donnie:-	J	J	J	J	R	R	R	?	-
+dice	Sal	hands.throw.sal	nonverbal	-	J	J	J	J	R	R	R	?	-
+dice	Vince	hands.throw.vince	nonverbal	-	J	J	J	J	R	R	R	?	-
+dice	Donnie	hands.throw.donnie	nonverbal	-	J	J	J	J	R	R	R	?	-
+peanuts	Sal	hands.peanut.sal	C6.m02	C6.03:Sal:- | C6.04:Donnie:laughing	J	J	J	J	R	R	R	?	-
+peanuts	Vince	hands.peanut.vince	C6.m03	C6.07:Vince:1st time; he looks at the peanut, then at you | C6.09:Vince:- | C6.10:Vince:3rd time; he catches it without looking and eats it	J	J	J	J	R	R	R	?	-
+peanuts	Donnie	hands.peanut.donnie	C6.m04	C6.11:Donnie:1st time; he throws one back at you	J	J	J	J	R	R	R	?	-
+darts	Sal	use.darts.hit.sal	G3.m03	G3.04:Sal:he catches it	J	J	J	J	R	R	R	?	-
+darts	Vince	use.darts.hit.vince	G3.m04	G3.05:Vince:he catches it and throws it into the bullseye without looking, then says it	J	J	J	J	R	R	R	?	-
+darts	Donnie	use.darts.hit.donnie	G3.m05	G3.06:Donnie:it bounces off his jacket	J	J	J	J	R	R	R	?	-
+ball	Sal	use.ball.hit.sal	nonverbal	-	J	J	J	J	R	R	R	?	-
+ball	Vince	use.ball.hit.vince	nonverbal	-	J	J	J	J	R	R	R	?	-
+ball	Donnie	use.ball.hit.donnie	nonverbal	-	J	J	J	J	R	R	R	?	-
+quarters	Sal	use.quarters.hit.sal	nonverbal	-	J	J	J	J	R	R	R	?	-
+quarters	Vince	use.quarters.hit.vince	nonverbal	-	J	J	J	J	R	R	R	?	-
+quarters	Donnie	use.quarters.hit.donnie	G3.m11	G3.12:Donnie:he gathers them up	J	J	J	J	R	R	R	?	-
+camera	Sal	use.camera.shot.sal	G3.m13	G3.14:Sal:he turns his head the other way	J	J	J	J	R	R	R	?	-
+camera	Vince	use.camera.shot.vince	G3.m14	G3.15:Vince:he holds out his hand for the print	J	J	J	J	R	R	R	K	-
+camera	Donnie	use.camera.shot.donnie	G3.m15	G3.16:Donnie:he strikes a pose	J	J	J	J	R	R	R	?	-
+hairspray	Sal	use.hairspray.spray.sal	G4.m03	G4.04:Sal:-	J	J	J	J	R	R	R	?	-
+hairspray	Vince	use.hairspray.spray.vince	nonverbal	-	J	J	J	J	R	R	R	?	-
+hairspray	Donnie	use.hairspray.spray.donnie	G4.m02	G4.03:Donnie:he turns his head for it	J	J	J	J	R	R	R	?	-
+firecrackers	Sal	use.firecrackers.single.sal	nonverbal	-	J	J	J	J	R	R	R	?	-
+firecrackers	Vince	use.firecrackers.single.vince	nonverbal	-	J	J	J	J	R	R	R	?	-
+firecrackers	Donnie	use.firecrackers.single.donnie	nonverbal	-	J	J	J	J	R	R	R	?	-
+extinguisher	Sal	use.extinguisher.blast.sal	G4.m14	G4.22:Sal:frosted white, his cigar is out	J	J	J	J	B	B	B	K	-
+extinguisher	Vince	use.extinguisher.blast.vince	G4.m15	G4.23:Vince:frosted white, he has not moved	J	J	J	J	B	B	B	?	-
+extinguisher	Donnie	use.extinguisher.blast.donnie	G4.m16	G4.24:Donnie:frosted white, shivering	J	J	J	J	B	B	B	?	-
+clippers	Sal	use.clippers.sides.sal	G5.m05	G5.07:Sal:a hand goes to the side of his head	J	J	J	J	R	R	R	NEW-red	G5.07:144active/140pose
+clippers	Vince	use.clippers.hair.vince	G5.m04	G5.06:Vince:he turns the other side of his head to you	J	J	J	J	R	R	R	NEW-red	G5.06:168active/168pose
+clippers	Donnie	use.clippers.mullet.donnie	G5.m02	G5.03:Donnie:both hands go to the back of his head | G5.r01:Sal:cue | G5.04:Sal:wiping his eyes	J	J	J	J	R	R	R	NEW-red	G5.03:184active/180pose
+tonic	Sal	use.tonic.grow.sal	G5.m11	G5.13:Sal:both hands go up to it | G5.r02:Vince:cue | G5.14:Donnie:-	J	J	J	J	R	R	R	?	-
+tonic	Vince	use.tonic.nothing.vince	G5.m14	G5.17:Vince:-	J	J	J	J	R	R	R	?	-
+tonic	Donnie	use.tonic.nothing.donnie	G5.m13	G5.16:Donnie:-	J	J	J	J	R	R	R	?	-
+flare	ROOM	use.flare.strike	G4.m08	G4.12:Sal:- | G4.13:Donnie:- | G4.14:Vince:-	J	J	J	J	R	R	R	?	-
+boombox	ROOM	use.boombox.play	G3.m17	G3.19:Donnie:- | G3.20:Sal:- | G3.21:Vince:-	J	J	J	J	R	R	R	?	-
+boombox	ROOM	use.boombox.stop	G3.m18	G3.22:Donnie:- | G3.23:Vince:-	J	J	J	J	R	R	R	?	-
+bottle_rocket	ROOM	use.bottle_rocket.launch	G4.m11	G4.18:Donnie:ducking | G4.19:Sal:-	J	J	J	J	R	R	R	?	-
