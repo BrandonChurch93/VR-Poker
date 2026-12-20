@@ -32,6 +32,7 @@ import { assetsOf, builtUnits, manInfoOf, registerOf, standInStatusOf, standInUn
 import { mouthsIn, type Mouth } from "./mouths";
 import { plateBoxesIn, platesIn, type PlateBox } from "./plates";
 import { tierScenes } from "./tierscenes";
+import * as studyLibrary from "./studies";
 import { builtState } from "../scenes/sal/built";
 import { builtState as builtVinceState } from "../scenes/vince/built";
 import { builtDonnieState } from "../scenes/donnie/built";
@@ -65,6 +66,11 @@ export const stubModeNames: Mode[] = ["face"];
 export const tierNames: Tier[] = playOnly() ? ["rough"] : ["rough", "preview", "film"];
 /** The diagnostic views built so far; the full list is kit/04-LOOK.md, section 9. */
 export const diagnostics = ["none", "standins", "normals", "linear"];
+
+// Use the build's literal here, not a runtime call: the player must not package
+// the optional model loaders or their study chunks, even as lazy imports.
+declare const __VR_POKER_PLAY_ONLY__: boolean;
+const captureStudies = typeof __VR_POKER_PLAY_ONLY__ !== "undefined" && __VR_POKER_PLAY_ONLY__ ? null : studyLibrary;
 
 export interface StageOptions {
   canvas: HTMLCanvasElement;
@@ -210,6 +216,11 @@ export const createStage = (o: StageOptions) => {
   let night: StartedNight | null = null;
   let worldTake: WorldTake | null = null;
   let gameScene: GameScene | null = null;
+  const studies = captureStudies && o.mode === "capture"
+    ? captureStudies.studySlot(captureStudies.loadStudy, config, new URL(import.meta.env.BASE_URL, document.baseURI).href)
+    : null;
+  if (studies) onPageShutdown(studies.clear);
+  const canStudy = () => Boolean(studies && (worldTake || (night && !take)) && gameScene);
   /** `info().plates`: set by every capture frame's draw; null before the first. */
   let platesDrawn: number | null = null;
   /** `info().plateBoxes`: where each plate lay in the last capture frame, px, and the share of it inside the frame; null before the first. */
@@ -420,6 +431,31 @@ export const createStage = (o: StageOptions) => {
     if (sync) gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
     const r = renderer.info.render;
     last = { calls: r.calls, triangles: r.triangles, points: r.points, lines: r.lines, samples, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, programs: renderer.info.programs?.length ?? 0 };
+  };
+
+  // A study has its own camera and static poses. Do not apply free/seat camera placement,
+  // live captions or shutter-time game movement to a layout authored by the study builder.
+  const drawStudy = (name: string) => {
+    if (!studies || !canStudy()) throw new Error(`Study ${name} needs a game preset in capture mode.`);
+    if (diagnostic !== "none" && diagnostic !== "linear") throw new Error(`Study ${name} does not support diagnostic ${diagnostic}.`);
+    const study = studies.get(name, tier);
+    study.frame(width / height);
+    const { scene, camera } = study;
+    const samples = tier === "rough" ? 1 : config.tiers[tier].samples;
+    const useSeed = worldTake?.seed ?? seed;
+    sampler.setSize(width, height);
+    renderer.info.reset();
+    sampler.render({
+      scene, camera, samples,
+      msaaSamples: tier === "rough" ? config.tiers.rough.samples : 0,
+      grade: grade(),
+      lens: { ...look.lens, focusM: camera.focus },
+      rotate: [valueAt(useSeed, 31, frameIndex), valueAt(useSeed, 32, frameIndex), valueAt(useSeed, 33, frameIndex)],
+    });
+    platesDrawn = platesIn(scene);
+    plateBoxesDrawn = plateBoxesIn(scene, camera, width, height);
+    mouthsDrawn = mouthsIn(scene);
+    count(samples);
   };
 
   /** Draws one frame of the game: every system's draw() for every sample, each at its place in the open shutter. */
@@ -804,7 +840,9 @@ export const createStage = (o: StageOptions) => {
         men: gameMen,
         standInSystems: night ? night.set.standIns : (worldTake?.standIns ?? null),
       }),
-      views: (night || worldTake) && gameScene ? Object.keys(gameScene.views) : stage ? Object.keys(stage.views) : [],
+      views: (night || worldTake) && gameScene
+        ? [...Object.keys(gameScene.views), ...(canStudy() && captureStudies ? captureStudies.studyViews : [])]
+        : stage ? Object.keys(stage.views) : [],
       headFile: stage?.headFile,
       shapes: stage?.shapes,
       built: stage?.built,
@@ -830,6 +868,7 @@ export const createStage = (o: StageOptions) => {
         note(`tier ${String(t)} does not exist; kept ${tier}.`);
         return tier;
       }
+      if (t !== tier) studies?.clear();
       tier = t;
       // What the systems build reads the tier (the look's materials, a built man's files): the game's scene
       // is built again at this tier if it was built at another (B208, 2a).
@@ -857,6 +896,7 @@ export const createStage = (o: StageOptions) => {
     /** Loads a take (the object or its text). Everything it needs is loaded before a frame is drawn. */
     loadTake: async (t: Take | WorldTake | string) => {
       const given: unknown = typeof t === "string" ? JSON.parse(t) : t;
+      studies?.clear();
       frameIndex = 0;
       if (isWorldTake(given)) {
         // A take of the game: every frame is read from it and from nothing else.
@@ -891,6 +931,12 @@ export const createStage = (o: StageOptions) => {
       draw(tick, null);
       return { index: i, tick };
     },
+    /** Before still("sal.sheet"), for example, await prepareStudy("sal.sheet") once at this tier. */
+    prepareStudy: async (name: string) => {
+      await ready;
+      if (!studies || !canStudy()) throw new Error(`Study ${name} needs a game preset in capture mode.`);
+      await studies.prepare(name, tier);
+    },
     /** Draws a fixed view at the current tick and returns it as a PNG data address. */
     still: (viewName: string, index?: number) => {
       const s = night || worldTake ? gameScene : stage;
@@ -898,11 +944,12 @@ export const createStage = (o: StageOptions) => {
       if (loaded && Number.isInteger(index)) frameIndex = Math.min(Math.max(index as number, 0), Math.floor(loaded.ticks / ticksPerFrame(clock)));
       if (!s) throw new Error("The scene is not loaded yet: wait for vrPoker.ready.");
       let name = viewName;
-      if (!s.views[name] && name !== "eyes") {
+      const study = captureStudies?.studyViews.includes(name);
+      if (!study && !s.views[name] && name !== "eyes") {
         note(`view ${String(viewName)} does not exist; drew room.v1.`);
         name = "room.v1";
       }
-      view = name;
+      if (!study) view = name;
       // B5093 (3): a frame that is not drawn is not handed on as a picture. A draw asked while the context is lost
       // draws nothing (three's render returns at once), and a context lost in the middle of a draw leaves a canvas
       // that is not the frame; the canvas would still give a PNG. So the call throws, with the frame's number, and
@@ -910,7 +957,8 @@ export const createStage = (o: StageOptions) => {
       // (src/core/sampler.ts), so a drawn still holds 1 call at the least. No second try and no wait here.
       const lostNow = () => renderer.getContext().isContextLost();
       if (lostNow()) throw new Error(`still(): frame ${frameIndex} is not drawn: the WebGL context is lost. No picture is returned.`);
-      draw(currentTick(), name === "eyes" ? null : name);
+      if (study) drawStudy(name);
+      else draw(currentTick(), name === "eyes" ? null : name);
       if (lostNow()) throw new Error(`still(): frame ${frameIndex} is not drawn whole: the WebGL context was lost during its draw. No picture is returned.`);
       if (last.calls === 0) throw new Error(`still(): frame ${frameIndex} is not drawn: its draw made 0 draw calls. No picture is returned.`);
       return o.canvas.toDataURL("image/png");
@@ -941,6 +989,7 @@ export const createStage = (o: StageOptions) => {
     },
     /** Starts the game's state again at tick 0, with a seed and a preset if given. */
     reset: (newSeed?: number, newPreset?: string) => {
+      studies?.clear();
       markIdleDirty();
       if (Number.isInteger(newSeed) && (newSeed as number) >= 0) seed = newSeed as number;
       take = null;

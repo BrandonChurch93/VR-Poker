@@ -9,6 +9,7 @@ import { args, formatOf, openPage, pngOf, now, seconds, writeRecord } from "./li
 import { root, config, workDir } from "./lib/paths.mjs";
 import { costWords, drawnWords, shapesWords } from "./lib/words.mjs";
 import { viewRefusal } from "./lib/stillview.mjs";
+import studies from "../src/capture/studies/names.json" with { type: "json" };
 
 const a = args();
 const cfg = config();
@@ -16,7 +17,8 @@ const tier = a.flag("tier", "film");
 const format = formatOf(a.flag("format", "seatStill"), cfg);
 const view = a.flag("view", "eyes");
 const frame = Number(a.flag("frame", "33"));
-const preset = a.flag("preset", "phase0.throw");
+const study = studies.actors.includes(view) || studies.grips.includes(view);
+const preset = a.flag("preset", study ? "hand.before-draw" : "phase0.throw");
 const seed = Number(a.flag("seed", cfg.seed));
 const diagnostic = a.flag("diagnostic", "none");
 const out = a.flag("out") ? resolve(a.flag("out")) : join(workDir("stills"), `still.${preset}.s${seed}.f${String(frame).padStart(4, "0")}.${view}.${tier}.${format.width}x${format.height}${diagnostic === "none" ? "" : "." + diagnostic}.png`);
@@ -36,6 +38,7 @@ try {
   if (refused) throw new Error(refused);
   if (diagnostic !== "none") await page.evaluate((d) => window.vrPoker.setDiagnostic(d), diagnostic);
   const started = now();
+  if (study) await page.evaluate((name) => window.vrPoker.prepareStudy(name), view);
   const dataUrl = await page.evaluate(({ view, frame }) => window.vrPoker.still(view, frame), { view, frame });
   const drawSeconds = seconds(started);
   const stats = await page.evaluate(() => window.vrPoker.stats());
