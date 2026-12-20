@@ -216,6 +216,7 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
         soundingSpan: options.soundingSpan,
         // The shop publishes this only between counting a price and reaching for that order.
         paidOrderWaits: () => typeof (world.shop as { priceDue?: string } | undefined)?.priceDue === "string",
+        boomboxPlaying: () => world.shop?.boomboxPlaying,
         salBald: options.salBald,
         donnieMustacheWhole: options.donnieMustacheWhole,
       });

@@ -17,6 +17,8 @@ export interface TalkOptions {
   view?: TableView;
   /** A counted price waits for Sal's reach. Absent for nights on paper. */
   paidOrderWaits?: () => boolean;
+  /** The shop's tape state. A night on paper has no deck to ask. */
+  boomboxPlaying?: () => boolean;
   /** Extra ticks the dealer's physical payout has held the next hand, zero on paper. */
   payoutTicks?: () => number;
   /** What is remembered from earlier nights. Left out, this is a first night. */
@@ -1061,8 +1063,21 @@ export const createTalk = (options: TalkOptions): Talk => {
     return speaker !== undefined && heldByOwnVoice.get(speaker) === now - 1;
   };
 
+  // B14699: release the reservation even behind another voice, before a fresh Play can
+  // inherit it. A started exchange does not resume; its live voice still finishes.
+  const tapeStopped = () => {
+    for (let i = queue.length - 1; i >= 0; i--) {
+      const p = queue[i];
+      if (p.moment.id !== "G3.m17") continue;
+      if (p.started) cut(p, "the tape stopped before the rest of the exchange");
+      else drop(p, "the tape stopped before the first line");
+    }
+  };
+
   /** The next entry of the play at the head of the queue starts, if its time has come and the floor is free. */
   const tryStart = () => {
+    // A tape that runs out raises no event (addendum 001 §4).
+    if (queue.length && options.boomboxPlaying?.() === false) tapeStopped();
     for (let guard = 0; guard < 64; guard++) {
       let head: Play | null = null;
       // Within a level: a moment whose first line cuts in and has not started, then an answer that goes ahead,
@@ -1528,6 +1543,10 @@ export const createTalk = (options: TalkOptions): Talk => {
         sips = [...sips.filter((t) => now - t < ticks(TUNING.sipWindowSeconds)), now];
         n.sips = (n.sips ?? 0) + 1;
         n.sipsInAMinute = sips.length;
+        break;
+      case "use.boombox.stop":
+        // A Stop or Eject followed by Play in the same step leaves the deck playing.
+        if (options.boomboxPlaying) tapeStopped();
         break;
       case "lamp.out":
         n.lampOuts = (n.lampOuts ?? 0) + 1;
