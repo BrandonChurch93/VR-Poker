@@ -213,6 +213,44 @@ describe("the moves of kit/02, by mouse hands", () => {
     expect(only(d)).toEqual([]);
   });
 
+  for (const side of ["left", "right"] as const) {
+    for (const withdraw of [false, true]) {
+      it(`face-down fan in the ${side} hand: ${withdraw ? "pulling it back keeps all five" : "one fast forward release folds once"}`, () => {
+        const d = drive(cards);
+        if (d.mouse.active() !== side) d.key("switch");
+        d.grab("fan.You");
+        const port = d.bench.table.port;
+        const before = port.playerCards(d.world).map(c => c.id).sort();
+        expect(new Set(before).size).toBe(5);
+        d.to([0, feltY, 0.02], 0.22);
+        expect(moreOf(d.world)[side].v[2]).toBeLessThan(-0.35);
+        if (withdraw) {
+          d.to([0, feltY, 0.41], 0.22);
+          expect(moreOf(d.world)[side].v[2]).toBeGreaterThan(0.35);
+        }
+        expect(d.world.hands[side].holds).toBe("fan.You");
+        expect(only(d)).toEqual([]);
+        const z = port.shape(d.world, "fan.You")!.p[2];
+        d.up();
+        d.settle();
+        sane(d);
+        expect(d.world.hands[side].holds).toBe(null);
+        const after = port.playerCards(d.world);
+        expect(after.map(c => c.id).sort()).toEqual(before);
+        expect(only(d)).toEqual(withdraw ? [] : [{ do: "cards_past_line", cards: [0, 1, 2, 3, 4] }]);
+        if (withdraw) {
+          expect(after.every(c => !c.heldBy && !c.pastLine)).toBe(true);
+          d.grab("fan.You");
+          expect(port.playerCards(d.world).every(c => c.heldBy === side)).toBe(true);
+          expect(only(d)).toEqual([]);
+          sane(d);
+        } else {
+          expect(z - port.shape(d.world, "fan.You")!.p[2]).toBeGreaterThan(0.03);
+        }
+      });
+    }
+  }
+
   it("a release while the hand moves fast throws: the thing goes on past where the hand let go", () => {
     const d = drive(cards);
     d.grab("fan.You");
