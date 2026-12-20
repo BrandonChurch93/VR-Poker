@@ -1,0 +1,12 @@
+❯  unit  tests/shop.dartserve.test.ts (28 tests | 27 failed) 81ms
+ ✓  unit  tests/shop.stuck.test.ts (9 tests) 5593ms
+ ❯  unit  tests/shop.darts-live-gap.test.ts (2 tests | 1 failed) 42291ms
+   × buy and throw during a turn; tidy only unseen fallen darts in the gap, ante and buy again 32034ms
+   ✓ re-grab a floor dart and throw it into the bull; a fast throw sticks in the rail  10255ms
+ ✓  unit  tests/loose-cracker/flight.test.ts (3 tests) 10817ms
+ ✓  unit  tests/table.quarter-flight.test.ts (7 tests) 12ms
+ ✓  unit  tests/dice-hearing/provenance.test.ts (19 tests) 24ms
+Error: Test timed out in 30000ms.
+Error: Built Sal failed to load (a built file was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/dart/public/assets/men/sal-body.rough.glb')
+ Test Files  2 failed | 4 passed (6)
+      Tests  28 failed | 40 passed (68)

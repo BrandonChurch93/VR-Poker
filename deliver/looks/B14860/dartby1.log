@@ -1,0 +1,23 @@
+RUN  v4.1.12 /home/user/workspace/dart
+
+stdout | tests/shop.by-hands.test.ts > each of the eighteen things, bought, taken in the hand and thrown at Vince by the hands' own take and toss: the shop hears it (kit/13-SHOP.md, sections 5 and 6) > darts: the shop raises use.darts.hit.vince once
+MEASURED darts (bought.1): held 110 ticks in pinch
+ROUTE darts thrown at Vince: Buy pressed on tick 31, it lay still on 828, the take asked on 948, use.darts.hit.vince on tick 1105
+
+stdout | tests/shop.by-hands.test.ts > thrown at Sal and at Donnie, and the bare hand on each of the three men, by the hands (the lead's B8295 and B8302, Dec 16, 2026) > the darts, bought, taken and tossed at Sal: the table writes its hit on him and the shop hears use.darts.hit.sal, once, and nothing on another man
+MEASURED darts (bought.1): held 109 ticks in pinch
+ROUTE darts thrown at Sal: Buy pressed on tick 31, it lay still on 828, the take asked on 948, use.darts.hit.sal on tick 1102
+
+stdout | tests/shop.by-hands.test.ts > thrown at Sal and at Donnie, and the bare hand on each of the three men, by the hands (the lead's B8295 and B8302, Dec 16, 2026) > the darts, bought, taken and tossed at Donnie: the table writes its hit on him and the shop hears use.darts.hit.donnie, once, and nothing on another man
+MEASURED darts (bought.1): held 85 ticks in pinch
+ROUTE darts thrown at Donnie: Buy pressed on tick 31, it lay still on 828, the take asked on 948, use.darts.hit.donnie on tick 1078
+
+ ✓  unit  tests/shop.by-hands.test.ts (166 tests | 163 skipped) 5968ms
+     ✓ darts: the shop raises use.darts.hit.vince once  2632ms
+     ✓ the darts, bought, taken and tossed at Sal: the table writes its hit on him and the shop hears use.darts.hit.sal, once, and nothing on another man  1762ms
+     ✓ the darts, bought, taken and tossed at Donnie: the table writes its hit on him and the shop hears use.darts.hit.donnie, once, and nothing on another man  1571ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed | 163 skipped (166)
+   Start at  22:26:24
+   Duration  10.25s (transform 3.32s, setup 0ms, import 4.11s, tests 5.97s, environment 0ms)

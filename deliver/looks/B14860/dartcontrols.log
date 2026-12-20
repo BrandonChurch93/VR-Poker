@@ -1,0 +1,30 @@
+RUN  v4.1.12 /home/user/workspace/dart
+
+ ✓  unit  tests/dart-hearing/flight.test.ts > hears an immediate impact only once, even with repeated reads 6ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > a second grip need not be empty at first impact; each dart retains its own launch 1ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > does not launch: no prior grip 1ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > does not launch: wrong pickup 1ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > does not launch: loss 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > does not launch: recovering 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > does not launch: correction 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > does not launch: sent 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > does not launch: handoff 1ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > does not launch: replacement 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > does not launch: stale 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > does not launch: untracked grip 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > does not launch: no release 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > cancels the old flight: regrip 1ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > cancels the old flight: rest 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > cancels the old flight: floor 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > cancels the old flight: away 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > cancels the old flight: path 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > cancels the old flight: wall 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > cancels the old flight: land 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > cancels the old flight: reset 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > cancels the old flight: expired 0ms
+ ✓  unit  tests/dart-hearing/flight.test.ts > a new release after regrip starts a different flight, including the exact expiry boundary 0ms
+
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+   Start at  22:27:03
+   Duration  2.89s (transform 2.16s, setup 0ms, import 2.69s, tests 18ms, environment 0ms)
