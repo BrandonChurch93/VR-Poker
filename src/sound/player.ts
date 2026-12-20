@@ -36,6 +36,14 @@ import { limiterCeilingDb, TUNING } from "./tuning";
 const db = gainOfDb;
 type Bus = "voice" | "effects" | "beds" | "radio";
 
+const movingSource = (source: string | null) =>
+  source?.startsWith("thing:") || source?.startsWith("hand:") ? source : null;
+
+// A set with no named source keeps following the same hand or thing, even if it gives a position.
+const changedRow = (play: SoundEvent, change: SoundEvent): SoundEvent => ({
+  ...play, gain: change.gain, rate: change.rate, at: change.at ?? play.at, source: change.source ?? play.source,
+});
+
 interface Voice {
   row: SoundEvent;
   source: SourceLike;
@@ -827,7 +835,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     ramp(gain.gain, row.gain * level, fade);
     source.start(startAt, offset);
     if (row.kind === "line" && !row.loop && row.key !== null) spoken.set(row, null);
-    const voice: Voice = { row, source, gain, panner, nodes, level, bus, endsAt, moves: row.source !== null && (row.source.startsWith("thing:") || row.source.startsWith("hand:")) ? row.source : null, behindTicks: bookmark == null && fromFirstSample && !row.loop ? lateTicks + (putOff ? Math.ceil((startAt - now) * clock.tickHz - 1e-6) : 0) : 0, startedAt: startAt, into: offset, under, furtherDb };
+    const voice: Voice = { row, source, gain, panner, nodes, level, bus, endsAt, moves: movingSource(row.source), behindTicks: bookmark == null && fromFirstSample && !row.loop ? lateTicks + (putOff ? Math.ceil((startAt - now) * clock.tickHz - 1e-6) : 0) : 0, startedAt: startAt, into: offset, under, furtherDb };
     if (row.key !== null) {
       const before = keyed.get(row.key);
       // A key names one playing sound: what sounded under it ends as the new one starts. Where the new one's
@@ -1041,15 +1049,16 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     }
     const v = keyed.get(row.key);
     const held = waiting.get(row.key);
-    if (held) waiting.set(row.key, { ...held, gain: row.gain, rate: row.rate, at: row.at ?? held.at, source: row.source ?? held.source });
+    if (held) waiting.set(row.key, changedRow(held, row));
     const kept = givenUp.get(row.key);
-    if (kept) givenUp.set(row.key, { ...kept, gain: row.gain, rate: row.rate, at: row.at ?? kept.at, source: row.source ?? kept.source });
+    if (kept) givenUp.set(row.key, changedRow(kept, row));
     if (!v) return;
     const seconds = row.fadeTicks / clock.tickHz;
     ramp(v.gain.gain, row.gain * v.level, seconds);
     ramp(v.source.playbackRate, row.rate, seconds);
     if (row.at && v.panner) place(v.panner, row.at);
-    v.row = { ...v.row, gain: row.gain, rate: row.rate };
+    v.row = changedRow(v.row, row);
+    v.moves = movingSource(v.row.source);
   };
 
   const hear = (world: Readonly<World>) => {
