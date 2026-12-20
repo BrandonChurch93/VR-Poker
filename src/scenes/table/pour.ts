@@ -17,7 +17,8 @@
 //     (`data.wet0X`, `wet0Y`, `wet0Z`, `wet0L`, `wet0T`, `wet0On`, and 1 to 3 the same), in the room: a place
 //     does not move with the vessel or with a glass that stood on it. What lands within `WET.joinM` of a place
 //     the vessel made wet, on the same ground, adds to it; a fifth place takes the oldest's. `wetSpotsOf` is
-//     the one reading of them for the drawer, the room and the shop. A vessel taken out of the world takes its
+//     the one reading of them for the drawer, the room and the shop. Between hands, unseen places of an intact
+//     vessel are wiped after the pour stops. A vessel taken out of the world takes its
 //     places with it, except a broken vessel whose pieces were swept while an earlier pour was still in view.
 //   THE ROWS (src/core/CONTRACT.md, "An action with a thing"): one `{what:"activity"}` a pour, on the tick
 //     `POUR.saidAtL` litres have gone into one glass from a vessel in the player's hand: `pour.own` (the glass
@@ -104,6 +105,16 @@ const visitWet = (t: Thing, each: WetReader): void => {
     if (typeof litres !== "number" || !(litres > 0)) continue;
     each(num(t.data[k.x]), num(t.data[k.y]), num(t.data[k.z]), litres, num(t.data[k.t]), String(t.data[k.on] ?? ""), t, k.l);
   }
+};
+
+/** Wipe only drawing slots. Keep the last landing and the pour's litre count for the other readers.
+ * Wait for a whole quiet gap even if the stream has moved to another spot or into a glass. */
+export const tidyIntactPours = (t: Thing, tick: number, tickHz: number, unseen: (x: number, y: number, z: number, radius: number) => boolean): void => {
+  const quietBefore = tick - Math.round(POUR.gapSeconds * tickHz);
+  if (typeof t.data.pourTick !== "number" || !(t.data.pourTick < quietBefore)) return;
+  visitWet(t, (x, y, z, litres, last, _on, _from, volumeKey) => {
+    if (last < quietBefore && unseen(x, y, z, wetRadiusOf(litres))) t.data[volumeKey] = 0;
+  });
 };
 
 /** Can the broken vessel go away? Without a measured desktop picture, keep the cluster together.

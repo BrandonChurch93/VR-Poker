@@ -18,7 +18,7 @@ import type { ClockNumbers } from "../../core/tick";
 import type { Pose, Thing, ThingsSlice, Vec3, World } from "../../core/world";
 import { hyp3, hyp4 } from "./hyp";
 import { kindOf, qTurn, qUnit } from "./kinds";
-import { tidyBrokenPours } from "./pour";
+import { tidyBrokenPours, tidyIntactPours } from "./pour";
 import { glassManOf } from "./glasshold";
 import { glassDebris, stepGlassReturn } from "./glass-return";
 import { takeAway } from "./bought";
@@ -106,6 +106,11 @@ export const stepBroken = (world: World, head: Pose | undefined, tick: number, c
       }
     }
     if (t.data.broken !== true) {
+      if (typeof t.data.wet0L === "number" && t.where !== "away" && world.game.view?.stage === "none" && world.game.view.handNumber > 0) {
+        const input = sight(head, desktopFovY), hands = sight(world.hands?.head, desktopFovY);
+        if (input && hands) tidyIntactPours(t, tick, clock.tickHz, (x, y, z, r) =>
+          input.outside(x, y, z, r) && hands.outside(x, y, z, r));
+      }
       if (t.kind === "glass") stepGlassReturn(world, t, tick, clock);
       continue;
     }
