@@ -1392,11 +1392,16 @@ export const comeBack = (things: ThingsSlice, t: Thing, tick: number, clock: Clo
   const most = Math.round(config.shop.returnSeconds * clock.tickHz);
   const exit = t.kind === "stack" && t.owner === "You" && moneySpotOf(t) === "pile" && t.where === "floor" &&
     isFree(t) && !cashNotForAHand(things, t) && typeof t.data.stackExit === "number" ? t.data.stackExit : tick;
+  // Only an uninterrupted carry from the crossing can borrow time. Keep the
+  // original deadline unless it would squeeze the pickup and the same length
+  // of travel; borrow only the shortfall, never the free throw or floor time.
+  const carried = exit < tick && typeof t.data.stackHeldUntil === "number" ? t.data.stackHeldUntil - exit : 0;
   if ("stackExit" in t.data) delete t.data.stackExit;
-  // Keep the visible pickup (including the 40th tick with the man). On a long
-  // throw trim the flight and slide together, not the time before it was free.
-  const remaining = exit + most - tick;
-  const holdTicks = Math.min(40, Math.floor(remaining / 2));
+  if ("stackHeldUntil" in t.data) delete t.data.stackHeldUntil;
+  const pickup = 40;
+  const left = exit + most - tick;
+  const remaining = left + Math.min(carried, Math.max(0, 2 * pickup - left));
+  const holdTicks = Math.min(pickup, Math.floor(remaining / 2));
   if (!guide) t.p = [hold[0], hold[1], hold[2]];
   t.heldBy = null;
   t.data.tip = false;
@@ -1412,7 +1417,10 @@ export const comeBack = (things: ThingsSlice, t: Thing, tick: number, clock: Clo
     // A replacement has already waited for cleanup (stepBroken). Keep startPath's immediate
     // release, or it hangs above the table into the next hand (B10232).
     const takes = pathEnd(t) - tick;
-    t.data.pathT0 = Math.max(tick + 1, exit + most - takes);
+    // A short toss may not need its whole allowance. Don't turn unused
+    // borrowed travel into extra time sitting in the man's hand.
+    const wait = carried > 0 ? Math.max(holdTicks, left - takes) : left - takes;
+    t.data.pathT0 = tick + Math.max(1, wait);
   }
   things.happened.push({ what: "came_back", id: t.id, at: from, speed: 0, on: man });
   return true;
@@ -1437,7 +1445,13 @@ export const bringBackStrays = (things: ThingsSlice, tick: number, clock: ClockN
           (t.where === "hand" || t.where === "air" || t.where === "floor" || (t.where === "table" && !t.asleep)) &&
           (Math.hypot(t.p[0], t.p[2]) > TABLE.radius || !insideReach([t.p[0], t.p[2]]))) {
         t.data.stackExit ??= tick;
-      } else if ("stackExit" in t.data) delete t.data.stackExit;
+        if (t.where === "hand" && t.heldBy && (t.data.stackExit === tick || t.data.stackHeldUntil === tick)) {
+          t.data.stackHeldUntil = tick + 1;
+        }
+      } else if ("stackExit" in t.data) {
+        delete t.data.stackExit;
+        delete t.data.stackHeldUntil;
+      }
     }
     if (t.where === "floor") {
       if (sweep === "felt") continue;
