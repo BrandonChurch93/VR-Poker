@@ -1,0 +1,50 @@
+Sun Dec 20 23:38:37 UTC 2026
+1c22307d41f0673f0d1a07374fc0a4d901be3376
+54726d5ed72f5a631d9683f92b01d23b4016afb7
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20430213120 5697589248  79% /
+Clean tree 120s estimate 240s cap
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/beer-pair-b14942/
+
+
+ RUN  v4.1.12 /home/user/workspace/nut
+
+stdout | tests/beer-pair-b14942/paid.test.ts > Vince takes only the pouring second beer, then gives it back at hand end
+SERVE {"pair":[["bought.2","table",null,1,null,[-0.18,0.855,0.07]],["bought.1","table",null,1,null,[0.22,0.855,0.13]]],"paid":[{"kind":"money_spent","to":"house","stacks":1,"dollars":10,"what":"beer","tick":367,"hand":1},{"kind":"money_spent","to":"house","stacks":1,"dollars":10,"what":"beer","tick":1016,"hand":1}],"limits":{"arm":0.4789808634045642,"lean":0.26,"speed":1.1345939658106639},"initial":200,"wallet":[1,5,"ante",30,180,190,190,190]}
+PAIR {"tick":3419,"turn":"[{\"actor\":\"You\",\"what\":\"turn\"},11,40,170]","limits":{"arm":0.555,"lean":0.4149461755278708,"speed":2.133333333333335},"paid":[{"kind":"money_spent","to":"house","stacks":1,"dollars":10,"what":"beer","tick":367,"hand":1},{"kind":"money_spent","to":"house","stacks":1,"dollars":10,"what":"beer","tick":1016,"hand":1}],"antes":[{"kind":"ante_paid","seat":"You","stacks":1,"dollars":10,"allIn":false,"tick":2184,"hand":1}],"played":[],"changes":[[0,[[null,null],null,null,0,null,1],[null,null],[0,1,"none",0,200,200,200,200]],[120,[[null,null],null,null,0,null,2],[null,null],[1,2,"ante",0,200,200,200,200]],[189,[[null,null],null,null,0,null,3],[null,null],[1,3,"ante",10,200,200,200,190]],[219,[[null,null],null,null,0,null,4],[null,null],[1,4,"ante",20,200,200,190,190]],[249,[[null,null],null,null,0,null,5],[null,null],[1,5,"ante",30,200,190,190,190]],[876,[[null,null],null,"air",0,null,5],[null,["bought.1","air",null,1,null,[0.19101825004738598,0.955,-0.5248183287089299]]],[1,5,"ante",30,190,190,190,190]],[955,[[null,null],null,"table",0,null,5],[null,["bought.1","table",null,1,null,[0.22,0.855,0.13]]],[1,5,"ante",30,190,190,190,190]],[1704,[[null,null],"air","table",0,null,5],[["bought.2","air",null,1,null,[-0.19101825004738598,0.955,-0.5248183287089299]],["bought.1","table",null,1,null,[0.22,0.855,0.13]]],[1,5,"ante",30,180,190,190,190]],[1783,[[null,null],"table","table",0,null,5],[["bought.2","table",null,1,null,[-0.18,0.855,0.07]],["bought.1","table",null,1,null,[0.22,0.855,0.13]]],[1,5,"ante",30,180,190,190,190]],[1981,[["stack.You.13",null],"table","table",0,null,5],[["bought.2","table",null,1,null,[-0.18,0.855,0.07]],["bought.1","table",null,1,null,[0.22,0.855,0.13]]],[1,5,"ante",30,180,190,190,190]],[2095,[[null,null],"table","table",0,null,5],[["bought.2","table",null,1,null,[-0.18,0.855,0.07]],["bought.1","table",null,1,null,[0.22,0.855,0.13]]],[1,5,"ante",30,180,190,190,190]],[2184,[[null,null],"table","table",0,null,6],[["bought.2","table",null,1,null,[-0.18,0.855,0.07]],["bought.1","table",null,1,null,[0.22,0.855,0.13]]],[1,6,"ante",40,170,190,190,190]],[2412,[[null,null],"table","table",0,null,7],[["bought.2","table",null,1,null,[-0.18,0.855,0.07]],["bought.1","table",null,1,null,[0.22,0.855,0.13]]],[1,7,"ante",40,170,190,190,190]],[2652,[[null,null],"table","table",0,null,8],[["bought.2","table",null,1,null,[-0.18,0.855,0.07]],["bought.1","table",null,1,null,[0.22,0.855,0.13]]],[1,8,"deal",40,170,190,190,190]],[2653,[[null,null],"table","table",0,null,9],[["bought.2","table",null,1,null,[-0.18,0.855,0.07]],["bought.1","table",null,1,null,[0.22,0.855,0.13]]],[1,9,"before_draw",40,170,190,190,190]],[3042,[[null,null],"table","table",0,null,10],[["bought.2","table",null,1,null,[-0.18,0.855,0.07]],["bought.1","table",null,1,null,[0.22,0.855,0.13]]],[1,10,"before_draw",40,170,190,190,190]],[3226,[[null,null],"table","table",0,null,11],[["bought.2","table",null,1,null,[-0.18,0.855,0.07]],["bought.1","table",null,1,null,[0.22,0.855,0.13]]],[1,11,"before_draw",40,170,190,190,190]],[3278,[[null,null],"table","table",2,null,11],[["bought.2","table",null,1,null,[-0.18,0.855,0.07]],["bought.1","table",null,1,null,[0.22,0.855,0.13]]],[1,11,"before_draw",40,170,190,190,190]]],"flow":[],"contacts":[],"spareFlow":[],"grip":-1,"spareGrip":-1,"dodge":-1,"taken":[],"back":[],"shots":[],"answers":[],"pair":[["bought.2","table",null,1,null,[-0.18,0.855,0.07]],["bought.1","table",null,1,null,[0.2541072087702206,0.855,0.04131588748807726]]],"holds":[null,null],"wallet":[1,11,"before_draw",40,170,190,190,190],"now":"[{\"actor\":\"You\",\"what\":\"turn\"},11,40,170]","temper":2}
+
+ ❯ |unit| tests/beer-pair-b14942/paid.test.ts (1 test | 1 failed) 5962ms
+   × Vince takes only the pouring second beer, then gives it back at hand end 5919ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/beer-pair-b14942/paid.test.ts > Vince takes only the pouring second beer, then gives it back at hand end
+AssertionError: expected null to be 'bought.1' // Object.is equality
+
+- Expected:
+"bought.1"
+
++ Received:
+null
+
+ ❯ take tests/beer-pair-b14942/paid.test.ts:150:30
+    148|     hands[s]={...down,...closedFor(gripFor(s,shape))};
+    149|     step(28);
+    150|     expect(w.hands[s].holds).toBe(t.id);
+       |                              ^
+    151|     go(s,up(hands[s],.16),18);
+    152|     return {shape,down};
+ ❯ tests/beer-pair-b14942/paid.test.ts:213:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  23:38:40
+   Duration  9.70s (transform 2.84s, setup 0ms, import 3.57s, tests 5.96s, environment 0ms)
+
+Exit 1
+Sun Dec 20 23:38:50 UTC 2026
