@@ -201,7 +201,8 @@ export const stepDrinks = (world: World, tick: number, tickHz: number): void => 
     const since = state.actionSince;
     if (!(tick >= since + (state.actionUntil - since) / 2)) continue;
     const g = list.find((x) => x?.kind === "glass" && x.owner === man && x.id === `glass.${man}`);
-    if (!g || !isVessel(g) || g.data.manSip === since) continue;
+    // A scheduled sip cannot draw from a glass left on the floor.
+    if (!g || g.where === "floor" || !isVessel(g) || g.data.manSip === since) continue;
     g.data.manSip = since;
     const before = num(g.data.fill);
     if (man === "Sal") {

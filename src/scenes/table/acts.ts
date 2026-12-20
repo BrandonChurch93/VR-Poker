@@ -78,6 +78,14 @@ export const sight = (head: Pose | undefined, fovY?: number) => {
   return { outside, bounded: bottom !== null };
 };
 
+// A fallen object must clear both views in its entirety, not just by its centre.
+function unseenOnFloor(world: World, t: Thing, head?: Pose, fovY?: number) {
+  const view = world.game.view;
+  if (t.where !== "floor" || view?.stage !== "none" || !(view.handNumber > 0)) return false;
+  const radius = hyp3(...kindOf(t.kind).size) / 2;
+  return !!sight(head, fovY)?.outside(...t.p, radius) && !!sight(world.hands?.head, fovY)?.outside(...t.p, radius);
+}
+
 /** Broken and fallen things (kit/13 §7), after the free things step and before the strays come back. */
 export const stepBroken = (world: World, head: Pose | undefined, tick: number, clock: ClockNumbers, desktopFovY?: number): void => {
   const things = world.things;
@@ -86,12 +94,7 @@ export const stepBroken = (world: World, head: Pose | undefined, tick: number, c
     // and while in view; a missing eye sample never means it is safe to tidy.
     if (t?.kind === "dart" && t.where === "floor" && t.asleep && t.heldBy === null &&
         typeof t.data?.bought === "string" && Number.isFinite(t.data.takenTick) && !t.data.path &&
-        world.game.view?.stage === "none" && world.game.view.handNumber > 0) {
-      const input = sight(head, desktopFovY), hands = sight(world.hands?.head, desktopFovY);
-      const size = kindOf(t.kind).size;
-      const radius = hyp3(size[0], size[1], size[2]) / 2;
-      if (input?.outside(...t.p, radius) && hands?.outside(...t.p, radius)) takeAway(t);
-    }
+        unseenOnFloor(world, t, head, desktopFovY)) takeAway(t);
     if (!t || !t.data) continue;
     if (t.kind === "glass" && t.data.glassDebris && world.game.view?.stage === "none" && world.game.view.handNumber > 0) {
       const input = sight(head, desktopFovY), hands = sight(world.hands?.head, desktopFovY);
@@ -111,7 +114,7 @@ export const stepBroken = (world: World, head: Pose | undefined, tick: number, c
         if (input && hands) tidyIntactPours(t, tick, clock.tickHz, (x, y, z, r) =>
           input.outside(x, y, z, r) && hands.outside(x, y, z, r));
       }
-      if (t.kind === "glass") stepGlassReturn(world, t, tick, clock);
+      if (t.kind === "glass") stepGlassReturn(world, t, tick, clock, unseenOnFloor(world, t, head, desktopFovY));
       continue;
     }
     if ("fill" in t.data && t.data.fill !== 0) t.data.fill = 0;

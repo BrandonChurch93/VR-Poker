@@ -130,12 +130,14 @@ export function glassReturnAt(things: ThingsSlice, man: ManName, tick: number) {
     ? [glassGripX, 0, glassGripZ] : wall(g, man);
   const { hinge, angle } = tiltFrame(g);
   const n = qTurn(qAxis(hinge, angle), grip);
-  const r = plainRadius(upright), p = g.data.broken ? side(man) : g.p;
+  // Approach below the rail, never down to the floor. The original glass
+  // stays put until the pickup tick, so a change of view can still cancel.
+  const r = plainRadius(upright), p = g.data.broken || g.where === "floor" ? side(man) : g.p;
   const at: Vec3 = [p[0] + r * n[0], p[1] + r * n[1], p[2] + r * n[2]];
   return { at, share, since };
 }
 
-export function stepGlassReturn(world: World, g: Thing, tick: number, clock: ClockNumbers) {
+export function stepGlassReturn(world: World, g: Thing, tick: number, clock: ClockNumbers, floorUnseen = false) {
   const man = glassManOf(g);
   if (!man || g.owner !== man || g.data.bought) return;
   const d = g.data;
@@ -148,10 +150,10 @@ export function stepGlassReturn(world: World, g: Thing, tick: number, clock: Clo
     return;
   }
   if (age <= REACH) {
-    if (!g.asleep || g.heldBy || d.path || (d.broken ? g.where !== "shards" :
-        g.where !== "floor" && (g.where !== "table" || (!d.tip &&
-          (hyp2(g.p[0] - homeX, g.p[2] - homeZ) < upright.size[0] / 2 ||
-           (g.p[0] === d.glassRestX && g.p[2] === d.glassRestZ))))) ||
+    const displaced = d.broken ? g.where === "shards" : g.where === "floor" ? floorUnseen :
+      g.where === "table" && (d.tip || (hyp2(g.p[0] - homeX, g.p[2] - homeZ) >= upright.size[0] / 2 &&
+        (g.p[0] !== d.glassRestX || g.p[2] !== d.glassRestZ)));
+    if (!g.asleep || g.heldBy || d.path || !displaced ||
         !ready(world, man, tick, clock, REACH + CARRY - age) || carriedGlassOf(world, g, tick)) {
       delete d.glassSince;
       return;
@@ -162,6 +164,7 @@ export function stepGlassReturn(world: World, g: Thing, tick: number, clock: Clo
     if (!down) { delete d.glassSince; return; }
     d.glassRestX = down.x; d.glassRestZ = down.z;
     if (d.broken) replace(g, man);
+    else if (g.where === "floor") g.p = side(man);
     const grip = wall(g, man);
     d.glassGripX = grip[0]; d.glassGripZ = grip[2];
     g.where = "man";
