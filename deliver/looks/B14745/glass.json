@@ -1,0 +1,166 @@
+{
+  "commit": "0478770680be9e9eeaf1b556298faa28dbbace31",
+  "tree": "5f930e6e67c084ebe43133bba2dd069878b7de60",
+  "manifestSha256": "ff69c2cf4d5d9d1f620aa174bb012242e7f75560efa906822ac793bdd190d5e7",
+  "scope": "B14745. Local play build; no deployment, remote page or hardware test.",
+  "seed": 1987,
+  "rawLogSha256": "05f70c8bc78b3f10cb5204dc7f13dd37e8edbaf35a6c60ceeb96fbb869bc620d",
+  "method": "Fresh browser; Sit down, tick-step until player ante, pointer down on house card, F, Tab, release. Click glass, click Buy, wait for delivery. The first probe checked too early (360 ticks after the buy check); the second saw delivery but still held the card when attempting to use the watch. The watch needs an empty right hand.",
+  "rows": [
+    {
+      "action": "start",
+      "tick": 3608,
+      "night": 1,
+      "stage": "ante",
+      "cash": 200,
+      "holds": [
+        null,
+        null
+      ],
+      "bought": [],
+      "shop": {
+        "card": {
+          "view": "grid",
+          "category": "Buy it again",
+          "selected": null,
+          "hovered": null,
+          "focus": null,
+          "dollars": 200
+        },
+        "cardOpen": false
+      }
+    },
+    {
+      "action": "held",
+      "tick": 3802,
+      "night": 1,
+      "stage": "ante",
+      "cash": 200,
+      "holds": [
+        null,
+        "house_card"
+      ],
+      "bought": [],
+      "shop": {
+        "card": {
+          "view": "grid",
+          "category": "Buy it again",
+          "selected": null,
+          "hovered": null,
+          "focus": null,
+          "dollars": 200
+        },
+        "cardOpen": true
+      }
+    },
+    {
+      "action": "shop.tile:glass",
+      "tick": 3930,
+      "night": 1,
+      "stage": "ante",
+      "cash": 200,
+      "holds": [
+        null,
+        "house_card"
+      ],
+      "bought": [],
+      "shop": {
+        "card": {
+          "view": "detail",
+          "category": "Buy it again",
+          "selected": "glass",
+          "hovered": null,
+          "focus": null,
+          "dollars": 200
+        },
+        "cardOpen": true
+      }
+    },
+    {
+      "action": "shop.buy",
+      "tick": 4058,
+      "night": 1,
+      "stage": "ante",
+      "cash": 190,
+      "holds": [
+        null,
+        "house_card"
+      ],
+      "bought": [],
+      "shop": {
+        "card": {
+          "view": "detail",
+          "category": "Buy it again",
+          "selected": "glass",
+          "hovered": null,
+          "focus": null,
+          "dollars": 190
+        },
+        "cardOpen": true
+      }
+    },
+    {
+      "action": "ordered",
+      "tick": 4758,
+      "night": 1,
+      "stage": "ante",
+      "cash": 190,
+      "holds": [
+        null,
+        "house_card"
+      ],
+      "bought": [
+        "bought.1"
+      ],
+      "shop": {
+        "card": {
+          "view": "detail",
+          "category": "Buy it again",
+          "selected": "glass",
+          "hovered": null,
+          "focus": null,
+          "dollars": 190
+        },
+        "cardOpen": true
+      }
+    },
+    {
+      "action": "delivered",
+      "items": [
+        {
+          "id": "bought.1",
+          "kind": "glass",
+          "where": "table"
+        }
+      ]
+    },
+    {
+      "action": "next",
+      "tick": 258,
+      "night": 2,
+      "stage": "ante",
+      "cash": 200,
+      "holds": [
+        null,
+        null
+      ],
+      "bought": [],
+      "shop": {
+        "card": {
+          "view": "grid",
+          "category": "Buy it again",
+          "selected": null,
+          "hovered": null,
+          "focus": null,
+          "dollars": 200
+        },
+        "cardOpen": false
+      }
+    }
+  ],
+  "finish": "Tab, take the card, F, set it down. W, H, hold L, then Sit down. No page errors or missing responses.",
+  "freeHands": [
+    null,
+    null
+  ]
+}

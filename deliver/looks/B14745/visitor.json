@@ -1,0 +1,199 @@
+{
+  "commit": "0478770680be9e9eeaf1b556298faa28dbbace31",
+  "tree": "5f930e6e67c084ebe43133bba2dd069878b7de60",
+  "manifestSha256": "ff69c2cf4d5d9d1f620aa174bb012242e7f75560efa906822ac793bdd190d5e7",
+  "scope": "B14745. Local play build; no deployment, remote page or hardware test.",
+  "command": "node tools/visitor.mjs --address <loopback>/?w=640&h=360 --seed 1987 --again --storage-refused --every 0 --out <external>",
+  "rawVisitorSha256": "b55b3a73e23adccd3a05583854109d8cad397b4027cc71d6ae5b08658631b911",
+  "what": "visitor",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "hand": 1,
+  "lineRadius": 0.16,
+  "commitSeconds": 1.2,
+  "storageRefused": true,
+  "httpStatus": 200,
+  "firstViewSeconds": 11.9,
+  "sitButton": {
+    "words": "Sit down",
+    "shown": true,
+    "disabled": false
+  },
+  "seatedSeconds": 20.7,
+  "seed": 1987,
+  "standInsDrawn": {
+    "built": [
+      "sal",
+      "vince",
+      "donnie"
+    ],
+    "fellBack": [],
+    "flagged": 0,
+    "standIns": 23,
+    "registerKnown": true,
+    "continuing": true
+  },
+  "help": {
+    "opened": true,
+    "tick": 9763,
+    "pictureChanged": true
+  },
+  "left": {
+    "nightOver": true,
+    "reason": "left",
+    "tick": 10525,
+    "sitDownShownAgain": true,
+    "farewellTicks": 540,
+    "gameOver": true,
+    "seated": false
+  },
+  "again": {
+    "kept": null,
+    "writes": 0,
+    "storageRefused": true,
+    "sat": {
+      "sitShown": true,
+      "seated": true,
+      "night": 2,
+      "firstLine": {
+        "lineId": "E3.04",
+        "moment": "E3.m01",
+        "speaker": "Donnie",
+        "tick": 13
+      },
+      "ticks": 5,
+      "nightOver": false
+    },
+    "keptAtReload": null,
+    "reloaded": {
+      "sitShown": true,
+      "seated": true,
+      "night": 1,
+      "firstLine": {
+        "lineId": "E1.01",
+        "moment": "E1.m01",
+        "speaker": "Donnie",
+        "tick": 1
+      },
+      "ticks": 1,
+      "nightOver": false
+    },
+    "faults": []
+  },
+  "ticks": {
+    "from": 12,
+    "to": 9581
+  },
+  "money": {
+    "before": 800,
+    "after": 800,
+    "held": true
+  },
+  "showdown": {
+    "endedBy": "showdown",
+    "winners": [
+      "Vince"
+    ],
+    "potStacks": 12,
+    "tie": null,
+    "shown": [
+      {
+        "seat": "Donnie",
+        "handKind": "pair",
+        "name": "pair of fives"
+      },
+      {
+        "seat": "You",
+        "handKind": "high_card",
+        "name": "seven high"
+      },
+      {
+        "seat": "Vince",
+        "handKind": "pair",
+        "name": "pair of tens"
+      },
+      {
+        "seat": "Sal",
+        "handKind": "pair",
+        "name": "pair of nines"
+      }
+    ]
+  },
+  "keysPressed": [
+    "Space",
+    "Space",
+    "KeyF",
+    "KeyF",
+    "KeyF",
+    "KeyW",
+    "KeyH",
+    "KeyL"
+  ],
+  "moveKeysPressed": [],
+  "pageErrors": [],
+  "standInsDrawnAtEnd": {
+    "built": [
+      "sal",
+      "vince",
+      "donnie"
+    ],
+    "fellBack": [],
+    "flagged": 0,
+    "standIns": 23,
+    "registerKnown": true,
+    "continuing": true
+  },
+  "played": [
+    "ante",
+    "check",
+    "keep all five",
+    "call",
+    "show"
+  ],
+  "passed": true,
+  "whole": true,
+  "steps": [
+    {
+      "tick": 3931,
+      "stage": "ante",
+      "did": "ante: 1 stack carried past the line (stack.You.14)",
+      "plan": "ante"
+    },
+    {
+      "tick": 4829,
+      "stage": "before_draw",
+      "did": "check: Space knocks on the felt",
+      "plan": "check"
+    },
+    {
+      "tick": 5664,
+      "stage": "draw",
+      "did": "keep all five: Space knocks with the free hand while the other holds the cards",
+      "plan": "keep all five"
+    },
+    {
+      "tick": 7238,
+      "stage": "after_draw",
+      "did": "call: 2 stacks carried past the line (stack.You.12, stack.You.13)",
+      "plan": "call"
+    },
+    {
+      "tick": 8171,
+      "stage": "showdown",
+      "did": "show: the cards turned face up with F and laid on the felt",
+      "plan": "show"
+    },
+    {
+      "tick": 9581,
+      "stage": "ante",
+      "did": "the hand is over: hand 2 has started"
+    }
+  ],
+  "distinctFiles": 103,
+  "missing": [],
+  "balancesAfter": {
+    "Donnie": 170,
+    "You": 170,
+    "Vince": 290,
+    "Sal": 170
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "commit": "0478770680be9e9eeaf1b556298faa28dbbace31",
+  "tree": "5f930e6e67c084ebe43133bba2dd069878b7de60",
+  "manifestSha256": "ff69c2cf4d5d9d1f620aa174bb012242e7f75560efa906822ac793bdd190d5e7",
+  "scope": "B14745. Local play build; no deployment, remote page or hardware test.",
+  "bundleSha256": "f95acc8b7b7f45e556ad05f6e80921ff2744d2afa09535921d30d7cc5da6f04a",
+  "lengthTable": "site.tsv: path relative to site root, tab, bytes. No header.",
+  "lengthsSha256": "a7e6df0960847a27fd8d3e210ea07da4115494132b35c871f9031ccafd77ee69",
+  "dimensions": "640x360",
+  "images": [
+    {
+      "file": "VR Poker - B14745 01 - Hand two at the ante - 640x360.jpg",
+      "input": "guest/end.png",
+      "original": "1280x720",
+      "originalSha256": "8d600072bf00bebb57f8b8fdaaf86ece6500c443425ae2af3d2cc4603edf6780",
+      "sha256": "c94007f628a57c387e7da9b44e28f1aa513156d2d95f37c469cd70f016e69c18",
+      "tick": 9581,
+      "cash": 170
+    },
+    {
+      "file": "VR Poker - B14745 02 - Watch guide after the payout - 640x360.jpg",
+      "input": "guest/help.png",
+      "original": "1280x720",
+      "originalSha256": "fa72333adc94ea06eb012dee72e74bf4d3863e8ed2afff688ebc75fb8a0fc25e",
+      "sha256": "f9f6531b192dca516cafccb7c6008654041d75435cfc8d0564dc11a0939c903e",
+      "tick": 9763,
+      "cash": 170
+    },
+    {
+      "file": "VR Poker - B14745 03 - Glass bought and served - 640x360.jpg",
+      "input": "paid.png",
+      "original": "960x540",
+      "originalSha256": "68baba6bc1c20c6421aa71fc7f56ac5f69cf5ec3c24a889dcc483edaae2d41fc",
+      "sha256": "c8e912f5269a13c3777f13906d40dd853bf84657b186eb4a6e26338828cfce16",
+      "tick": 4758,
+      "cash": 190
+    },
+    {
+      "file": "VR Poker - B14745 04 - New night after the order - 640x360.jpg",
+      "input": "newnight.png",
+      "original": "960x540",
+      "originalSha256": "cdbb667bf144c04c05d193465cdbec12d2776e6fd6d7eb99d5df1bcd963305f6",
+      "sha256": "8a74a351b28c97fdc11c4cd881e9160cea5f242b120375f1050d6f9a1c55a189",
+      "tick": 258,
+      "cash": 200
+    }
+  ],
+  "stockClient": {
+    "sha256": "e999134c183bc0d0d05ebdc56287e2b2b2a9dbf0a61c0e1c303a5e10bd06e055",
+    "screenshotSha256": "df35e787b757f81570527df1eadf71742672d8035c3146035e23b5d303f3b546",
+    "errorFiles": [],
+    "first": "Selector #sit timed out at five seconds while loading; exit 0 with no missing files. Not counted as a successful click.",
+    "retry": {
+      "args": "--click 530,636 --iterations 2 --pause-ms 18000",
+      "shots": [
+        "df35e787b757f81570527df1eadf71742672d8035c3146035e23b5d303f3b546",
+        "706576b2d66be4d01375803367a3fb9918cd18e215e267bcd3a5a9259b84efef"
+      ],
+      "errorFiles": []
+    }
+  },
+  "tickBasis": "State sample immediately before the screenshot, not a frame-locked capture. Cash is the player seat in dollars; guest/ images are the hand, paid and newnight are one distinct purchase visit."
+}

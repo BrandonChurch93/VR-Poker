@@ -1,0 +1,137 @@
+{
+  "commit": "0478770680be9e9eeaf1b556298faa28dbbace31",
+  "tree": "5f930e6e67c084ebe43133bba2dd069878b7de60",
+  "manifestSha256": "ff69c2cf4d5d9d1f620aa174bb012242e7f75560efa906822ac793bdd190d5e7",
+  "scope": "B14745. Local play build; no deployment, remote page or hardware test.",
+  "stamp": {
+    "lobbyStill": true,
+    "made": "Dec 20, 2026, 1:34 PM MT",
+    "commit": "0478770680be9e9eeaf1b556298faa28dbbace31",
+    "changes": "",
+    "index": "c37edbaecea34486d4adea11f08eb23fe17db5d276f64392a2cedf2502cb1447",
+    "embedded": true
+  },
+  "build": "npm run build:play",
+  "command": "npm run hostcheck -- --strict --skip-build --dist out/work/play/site",
+  "rawHostcheckSha256": "bfb0dcdfd17f0210f9df2f9c3c1f6bb330162dc38bfd2c20795144e91179096f",
+  "pass": true,
+  "files": 128,
+  "totalBytes": 143800832,
+  "largest": [
+    {
+      "file": "packs/audio-12.59ccbcad.bin",
+      "bytes": 8276780
+    },
+    {
+      "file": "packs/audio-18.700acfad.bin",
+      "bytes": 8154472
+    },
+    {
+      "file": "packs/audio-6.97409e0f.bin",
+      "bytes": 7596035
+    },
+    {
+      "file": "packs/audio-2.58815cdf.bin",
+      "bytes": 7290503
+    },
+    {
+      "file": "packs/audio-16.f45a11ff.bin",
+      "bytes": 6794516
+    },
+    {
+      "file": "packs/audio-11.0c8c2b44.bin",
+      "bytes": 6646600
+    }
+  ],
+  "lines": [
+    {
+      "name": "the site has files",
+      "pass": true,
+      "detail": "128 files, index.html among them"
+    },
+    {
+      "name": "the whole site",
+      "pass": true,
+      "detail": "143.80 MB of budgets.site.totalMb 400 MB"
+    },
+    {
+      "name": "the largest file",
+      "pass": true,
+      "detail": "packs/audio-12.59ccbcad.bin, 8.28 MB of budgets.site.largestFileMb 10 MB"
+    },
+    {
+      "name": "the two limits on one file are the same number",
+      "pass": true,
+      "detail": "budgets.site.largestFileMb 10, repo.hostedFileMaxMb 10"
+    },
+    {
+      "name": "no shipped file over the hosted limit",
+      "pass": true,
+      "detail": "none over repo.hostedFileMaxMb 10 MB"
+    },
+    {
+      "name": "the first load",
+      "pass": true,
+      "detail": "30 files, 7.39 MB of budgets.site.firstLoadMb 25 MB, asked for until the Sit down button was in the page with its still shown (0.6 s)"
+    },
+    {
+      "name": "index.html asks only for relative paths",
+      "pass": true,
+      "detail": "every src and href is relative"
+    },
+    {
+      "name": "no outside call and no missing file",
+      "pass": true,
+      "detail": "101 files asked for, all from the site itself"
+    },
+    {
+      "name": "the headset permission xr-spatial-tracking, where the build is served as its own page",
+      "pass": true,
+      "detail": "allowed; the game is the top page; navigator.xr present; secure context true"
+    },
+    {
+      "name": "embedded pack integrity",
+      "pass": true,
+      "detail": "3817 pack-only members, with the face index and both decoder probes also checked on disk"
+    },
+    {
+      "name": "the sound that ships: the manifest, two sets, the start's decode file in each",
+      "pass": true,
+      "detail": "audio/manifest.json; sets first (audio/opus/decode-test.ogg) and second (audio/mp3/decode-test.mp3); 1890 named files, all in the site"
+    },
+    {
+      "name": "the music's credit lines are in the build",
+      "pass": true,
+      "detail": "10 files of music in the build; 5 of 5 credit lines in the built JavaScript's text, each with its title, author, licence and address"
+    },
+    {
+      "name": "no file of the build says \"supplied by Brandon Church\"",
+      "pass": true,
+      "detail": "65 text files read, none holds the words"
+    },
+    {
+      "name": "the deploy settings leave the headset permission alone",
+      "pass": true,
+      "detail": "vercel.json sets no Permissions-Policy header"
+    }
+  ],
+  "firstLoad": {
+    "files": 30,
+    "bytes": 7389052,
+    "seconds": 0.572,
+    "ready": true,
+    "until": "button"
+  },
+  "untilReady": {
+    "files": 101,
+    "bytes": 70450995,
+    "seconds": 10.237,
+    "ready": true
+  },
+  "loopbackGet": {
+    "matched": 128,
+    "bytes": 143800832,
+    "missing": 0,
+    "mismatches": 0
+  }
+}
