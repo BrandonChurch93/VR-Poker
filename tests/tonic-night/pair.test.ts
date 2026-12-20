@@ -29,6 +29,7 @@ it("one pair clips all four areas, restores each man separately, carries Sal's h
   const events: GameEvent[] = [], lines: SpokenLine[] = [];
   const starts = new Map<string, number>();
   const salActions = new Set<string>();
+  const salGrowth = new Set<number>();
   let input: string | undefined;
   night.setSource({ name: "scripted", at(tick) {
     const frame = stillInputs(tick, config);
@@ -43,6 +44,7 @@ it("one pair clips all four areas, restores each man separately, carries Sal's h
     lines.push(...w.talk.started);
     const sal = w.men.Sal;
     if (sal.lineId?.startsWith("G5.")) salActions.add([sal.lineId, sal.action, sal.gesture?.id ?? "-"].join(":"));
+    if (sal.action === "answer" && sal.args[0] === "use.tonic.grow.sal") salGrowth.add(sal.actionSince);
     for (const man of men) {
       const g = w.men[man].gesture;
       if (g?.event && g.since != null && g.cue != null) starts.set(g.event + "@" + g.cue, g.since);
@@ -155,7 +157,13 @@ it("one pair clips all four areas, restores each man separately, carries Sal's h
   expect(shop.engine().recovery.hair.salShufflePending).toBe(false);
   until(shuffle, () => lines.some(l => l.lineId === "G5.15" && l.setOffTick === callback.dispatchedTick));
   expect(lines.filter(l => l.lineId === "G5.15")).toHaveLength(1);
-  console.log("SHUFFLE", JSON.stringify({ shuffles: shuffles.map(e => e.tick), callback, salActions: [...salActions] }));
+  // Sal's cut is a line gesture, his growth a whole-body answer, neither a
+  // shop-cued gesture on the route sampled for the other two men.
+  expect([...salActions].some(s => s.startsWith("G5.07:") && s.endsWith(":G5.07"))).toBe(true);
+  expect(salGrowth.size).toBe(1);
+  expect([...salGrowth][0]).toBeGreaterThanOrEqual(uses().at(-2)!.dispatchedTick);
+  console.log("SHUFFLE", JSON.stringify({ shuffles: shuffles.map(e => e.tick), callback,
+    salGrowth: [...salGrowth], salActions: [...salActions] }));
   for (const seat of seats) {
     expect(worthOf(moneyOf(w.things, seat))).toBe(w.game.view!.seats[seat].stacks);
     expect(w.things.list.filter(t => t.kind === "card" && t.owner === seat)).toHaveLength(5);
