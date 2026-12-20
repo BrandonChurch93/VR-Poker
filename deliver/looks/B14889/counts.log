@@ -1,0 +1,34 @@
+      2 ✓ tests/opener-cross-carry-b14883/trajectory.test.ts
+      7 ✓ tests/paid-glass-b14881/pour.test.ts
+     13 ✓ tests/paid-glass-b14881/source.test.ts
+      2 ✓ tests/room.shaders.test.ts
+     10 ✓ tests/beer-source/pour.test.ts
+      4 ✓ tests/case-entry-b14839/closure.test.ts
+      3 ✓ tests/case-placement/opener.test.ts
+     23 ✓ tests/dart-hearing/flight.test.ts
+      2 ✓ tests/dealt-drift-b14866/approach.test.ts
+     19 ✓ tests/dice-hearing/provenance.test.ts
+      3 ✓ tests/dice-recheck-b14841/launch.test.ts
+      2 ✓ tests/dice-twin/throw.test.ts
+      2 ✓ tests/empty-approach/guide.test.ts
+      2 ✓ tests/opener-release-reach/night.test.ts
+     28 ✓ tests/paid-flights-b14865/flight.test.ts
+      3 ✓ tests/pour-episodes/pour.test.ts
+      3 ✓ tests/pour-hearing/flow.test.ts
+      2 ✓ tests/pour-hearing/spacing.test.ts
+      4 ✓ tests/rank-arm/night.test.ts
+     14 ✓ tests/rank-interrupt/night.test.ts
+      1 ✓ tests/shop-release-intent/drop.test.ts
+      4 ✓ tests/shop-release-intent/plates.test.ts
+      1 ✓ tests/use-matrix-b14857/ball.test.ts
+      3 ✓ tests/use-matrix-b14857/receipts.test.ts
+
+ Test Files  20 passed (20)
+      Tests  133 passed (133)
+   Start at  16:09:37
+   Duration  213.58s (transform 3.51s, setup 0ms, import 15.76s, tests 194.13s, environment 2ms)
+
+exit=0 elapsed=216s
+2026-12-20T16:13:11-07:00
+CLEAN after
+7ce1254de698bfba5369cb40e13bbeb94dc62433aab6b612a0c3be606d7d30a3  ../out/B14889/logs/other.log
