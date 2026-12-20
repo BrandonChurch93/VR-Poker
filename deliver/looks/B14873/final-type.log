@@ -1,0 +1,11 @@
+estimate 75s cap 150s: npm run typecheck
+Sun Dec 20 22:47:32 UTC 2026
+c0f56f73d5e2043948a3c1b8ff100dbe1e3ef15d
+Filesystem     1K-blocks     Used Available Use% Mounted on
+/dev/root       25793428 17823168   7692264  70% /
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+EXIT=0
+Sun Dec 20 22:47:48 UTC 2026

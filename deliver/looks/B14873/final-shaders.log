@@ -1,0 +1,23 @@
+estimate 90s cap 180s: npm test -- tests/room.shaders.test.ts --maxWorkers=1 --reporter=verbose
+Sun Dec 20 22:47:38 UTC 2026
+c0f56f73d5e2043948a3c1b8ff100dbe1e3ef15d
+2fb2084325d3d290102f5b715d45ab35b1020eef
+Filesystem     1K-blocks     Used Available Use% Mounted on
+/dev/root       25793428 17840956   7674476  70% /
+
+> vr-poker@0.0.0 test
+> vitest run tests/room.shaders.test.ts --maxWorkers=1 --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/b14873[39m
+
+[90mstdout[2m | tests/room.shaders.test.ts
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+[90mstdout[2m | tests/room.shaders.test.ts[2m > [22m[2mroom WebGL2 shader compile and link check (M178)[2m > [22m[2mcompiles and links every rough room program with walls and a developed photo drawn
+[22m[39m[room.shaders] tier=rough compiled=142 linked=71 shaderErrors=0 consoleShaderErrors=0 wallRgb=[117,84,60] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ [32m✓[39m [30m[46m browser [49m[39m tests/room.shaders.test.ts[2m > [22mroom WebGL2 shader compile and link check (M178)[2m > [22mcompiles and links every rough room program with walls and a developed photo drawn[33m 37971[2mms[22m[39m
+EXIT=124
+Sun Dec 20 22:50:39 UTC 2026

@@ -1,0 +1,12 @@
+estimate 75s cap 150s: npm run typecheck
+Sun Dec 20 22:44:48 UTC 2026
+f6502480be1aa0b1a08372bab19a2f240b109f99
+Filesystem     1K-blocks     Used Available Use% Mounted on
+/dev/root       25793428 17822952   7692480  70% /
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+tests/bar-placement-b14873/observe.ts(48,7): error TS2322: Type 'number' is not assignable to type '0.517'.
+EXIT=1
+Sun Dec 20 22:45:00 UTC 2026

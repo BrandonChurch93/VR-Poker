@@ -1,0 +1,133 @@
+estimate 90s cap 180s: npm test -- --config tests/bar-placement-b14873/life.config.mjs --maxWorkers=1 --reporter=verbose
+Sun Dec 20 22:47:32 UTC 2026
+c0f56f73d5e2043948a3c1b8ff100dbe1e3ef15d
+Filesystem     1K-blocks     Used Available Use% Mounted on
+/dev/root       25793428 17823172   7692260  70% /
+
+> vr-poker@0.0.0 test
+> vitest run --config tests/bar-placement-b14873/life.config.mjs --maxWorkers=1 --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/b14873[39m
+
+[90mstdout[2m | out/work/night.test.ts[2m > [22m[2msealed case take and opener pop through release, sleep and physical ante: original
+[22m[39mprompt [33m250[39m [{"actor":"You","what":"ante"},5,200,30]
+near miss [33m538[39m
+PLACEMENT {"id":"beer_bottle.0","at":[-0.15,0.38],"room":0,"answer":[-0.21558648074998332,0.4044624925719369],"yaw":-1.4757866781103426,"dimensions":[0.06,0.23,0.06],"row":[[-0.17975,0.3735],[0.17975,0.3735],[0.17975,0.46249999999999997],[-0.17975,0.46249999999999997]],"extent":70,"first":[-0.21558648074998332,0.4044624925719369],"barred":{"kept free":12941,"roll.You.0":1418,"stack.You.1":911,"stack.You.9":10,"house_card":121,"stack.You.3":2},"requestedMm":[["kept free",-37.087734746249545],["stack.You.3",20.708146206737425],["stack.You.13",20.742763349566754],["stack.You.9",21.09139976267598],["stack.You.1",21.265200068393177],["stack.You.11",21.65532677591491]],"answerMm":[["kept free",5.24874600373379],["stack.You.3",6.822641986464724],["stack.You.13",8.02666575118278],["stack.You.5",9.400997390707388],["stack.You.1",9.51317268456072],["stack.You.11",9.567497379220757]]}
+MOUSE {"tick":905,"id":"beer_bottle.0","at":[-0.1500000386889335,0.3800000227759963],"answer":[-0.21558651943891682,0.4044625153479332]}
+PLACEMENT {"id":"bottle_opener","at":[-0.025,0.405],"room":0,"answer":[0.14148070809350433,0.3220531867237481],"yaw":2.121040757813226,"dimensions":[0.09,0.004,0.03],"row":[[-0.17975,0.3735],[0.17975,0.3735],[0.17975,0.46249999999999997],[-0.17975,0.46249999999999997]],"extent":186,"first":[0.14148070809350433,0.3220531867237481],"barred":{"kept free":49532,"felt edge":34898,"house_card":17157,"roll.You.0":1972,"ashtray":5540,"stack.You.9":29,"stack.You.1":126,"stack.You.7":4,"cap.3":19},"requestedMm":[["kept free",-77.70128705423485],["house_card",10.298712945765232],["edge",65.57356637769219],["roll.You.0",99.13484761799232],["beer_bottle.0",127.15409630331898],["stack.You.1",135.930704534606]],"answerMm":[["house_card",5.164455205374438],["kept free",5.245526222017071],["glass.You",25.260220548139184],["cap.3",65.17439001323113],["ranking_card",83.49551140815834],["edge",118.52311733481635]]}
+MOUSE {"tick":1640,"id":"bottle_opener","at":[-0.024999990408464703,0.40499994771944736],"answer":[0.14148071768503961,0.32205313444319544]}
+LIFE {"route":"original","stop":2348,"phase":"ante","bottle":{"core":"beer bottle","goal":[-0.15,0.38],"grab":685,"up":905,"release":933,"sleep":938,"held":248,"full":242,"blend":6,"depth":0,"thumb":3.2363570484691633,"error":69.99992693717617,"drift":0,"rest":[-0.2155864,0.855,0.4044625]},"tool":{"core":"bottle opener","goal":[-0.025,0.405],"grab":1257,"up":1640,"release":1668,"sleep":1679,"held":411,"full":405,"blend":6,"depth":2.002076478087589,"thumb":3.469446951953614e-15,"error":194.0939585064019,"drift":0,"rest":[0.15047728203125,0.742,0.3220531]},"hands":0.05041277477883881,"head":0.22799566363743776,"felt":4.4843022961593704e-8,"arm":0.6179473745628263,"speed":2.199989917044164,"closest":0.01836162177368871,"near":15,"arms":{"left":0.6179473745628263,"right":0.5238265206901518},"heldRight":[],"limit":0.56,"before":"[{\"actor\":\"You\",\"what\":\"ante\"},5,200,30]","end":"[{\"actor\":\"Sal\",\"what\":\"deal\"},7,190,40]","pop":1489,"payUp":1988,"payment":2081,"paid":[10],"moves":[{"do":"thing","name":"beer.take","man":null,"happenedTick":684},{"do":"thing","name":"beer.pop","man":null,"happenedTick":1489},{"do":"push_stacks","stacks":1}],"cues":[["beer.take","beer_bottle.0",684],["beer.pop","beer_bottle.0",1489]],"told":[["beer.take",684,684],["beer.pop",1489,1489]],"events":[[685,"take","beer_bottle.0",[-0.8419082,0.7511167,0.7474524]],[685,"closure","beer_bottle.0",0.1428571,-0.06599155704515615,true,[0.0011167,-0.048,-0.1382785],[0.33725,0.065,0.045,0.07,0.3]],[686,"closure","beer_bottle.0",0.2857143,-0.08528275528406522,true,[0.0069457,-0.048,-0.1292921],[0.33725,0.055,0.055,0.06,0.17]],[687,"closure","beer_bottle.0",0.4285714,-0.07211832357260917,true,[0.0176584,-0.048,-0.1127767],[0.04,0.08,0.09,0.085,0.1]],[688,"closure","beer_bottle.0",0.5714286,-0.038145834591597066,true,[0.0303416,-0.048,-0.0932233],[0.2,0.165,0.185,0.17,0.15]],[689,"closure","beer_bottle.0",0.7142857,-0.023299698394945237,true,[0.0410543,-0.048,-0.0767079],[0.31,0.33,0.355,0.325,0.275]],[690,"closure","beer_bottle.0",0.8571429,-0.05186009726305951,true,[0.0468833,-0.048,-0.0677215],[0.335,0.44,0.47,0.425,0.36]],[691,"closure","beer_bottle.0",1,-0.02623629860314461,true,[0.048,-0.048,-0.066],[0.33725,0.46075,0.48925,0.44175,0.38]],[692,"closure","beer_bottle.0",1,-0.02623629860314461,true,[0.048,-0.048,-0.066],[0.33725,0.46075,0.48925,0.44175,0.38]],[693,"closure","beer_bottle.0",1,-0.02623629860314461,true,[0.048,-0.048,-0.066],[0.33725,0.46075,0.48925,0.44175,0.38]],[905,"up","beer_bottle.0",[-0.1500002,0.8850002,0.3800002],[-0.15,0.38],[-0.21558648074998332,0.4044624925719369]],[933,"release","beer_bottle.0",[-0.2155864,0.855,0.4044625],69.99992693717617],[938,"sleep","beer_bottle.0",[-0.2155864,0.855,0.4044625],69.99992693717617],[1257,"take","bottle_opener",[-0.559,0.452,0.916]],[1257,"closure","bottle_opener",0.1428571,-28.035487059636843,false,[-0.007638,-0.0600341,-0.0990012],[0.1289317,0.1767382,0.1901916,0.1872836,0.1901916]],[1258,"closure","bottle_opener",0.2857143,-0.16226198709401624,false,[-0.007638,-0.0600341,-0.0990013],[0.3669312,0.4819635,0.465,0.375,0.4]],[1259,"closure","bottle_opener",0.4285714,-0.4039330250793314,false,[-0.007638,-0.0600341,-0.0990013],[0.5106744,0.6777059,0.5,0.375,0.5]],[1260,"closure","bottle_opener",0.5714286,-0.1354371041662767,false,[-0.007638,-0.0600341,-0.0990013],[0.5558541,0.7152847,0.5,0.375,0.5]],[1261,"closure","bottle_opener",0.7142857,0.934449363666363,false,[-0.007638,-0.0600341,-0.0990013],[0.5826358,0.7242119,0.5,0.375,0.5]],[1262,"closure","bottle_opener",0.8571429,1.9647196590915472,false,[-0.007638,-0.0600341,-0.0990013],[0.595,0.7290694,0.5,0.375,0.5]],[1263,"closure","bottle_opener",1,2.002076478087589,false,[-0.007638,-0.0600341,-0.0990013],[0.6,0.73,0.5,0.375,0.5]],[1264,"closure","bottle_opener",1,2.002076478087589,false,[-0.007638,-0.0600341,-0.0990013],[0.6,0.73,0.5,0.375,0.5]],[1265,"closure","bottle_opener",1,2.002076478087589,false,[-0.007638,-0.0600341,-0.0990013],[0.6,0.73,0.5,0.375,0.5]],[1489,"pop",[-0.2181623,0.9886692,0.406106],[-0.2155864,0.855,0.4044625],15],[1640,"up","bottle_opener",[0.0116649,0.9427612,0.4072184],[-0.025,0.405],[0.14148070809350433,0.3220531867237481]],[1668,"release","bottle_opener",[0.1414807,0.75867085,0.3220531],186.0000314303737],[1679,"sleep","bottle_opener",[0.15047728203125,0.742,0.3220531],194.0939585064019],[1896,"ante grasp","stack.You.14"],[2081,"payment","[{\"actor\":\"Sal\",\"what\":\"shuffle\"},6,190,40]"]],"faults":{"beer bottle blocked target":{"tick":905,"phase":"case","info":[-0.21558648074998332,0.4044624925719369]},"beer bottle target":{"tick":933,"phase":"case","info":69.99992693717617},"bottle opener blocked target":{"tick":1640,"phase":"lay","info":[0.14148070809350433,0.3220531867237481]},"reach left lay":{"tick":1650,"phase":"lay","info":{"reach":0.5621117203567099,"p":[0.0897769,0.9873266,0.4212261],"hold":"bottle_opener"}},"bottle opener target":{"tick":1668,"phase":"lay","info":186.0000314303737}},"proxy":{"left:stack.You.13":{"tick":922,"phase":"case","name":"tip4","gap":-0.0025777747458805714},"left:stack.You.11":{"tick":923,"phase":"case","name":"tip4","gap":-0.0006715063107254719},"left:stack.You.9":{"tick":925,"phase":"case","name":"tip4","gap":-0.0023949451849528524},"left:stack.You.7":{"tick":927,"phase":"case","name":"tip4","gap":-0.0013936136808703134},"left:beer_bottle.0":{"tick":933,"phase":"case","name":"tip0","gap":-0.00853578913392562},"left:glass.You":{"tick":1671,"phase":"lay","name":"tip1","gap":-0.0005900450932209058},"left:stack.You.14":{"tick":1824,"phase":"ante","name":"tip0","gap":-0.00028539363129291735}}}
+
+[90mstdout[2m | out/work/night.test.ts[2m > [22m[2msealed case take and opener pop through release, sleep and physical ante: free
+[22m[39mprompt [33m250[39m [{"actor":"You","what":"ante"},5,200,30]
+near miss [33m538[39m
+PLACEMENT {"id":"beer_bottle.0","at":[-0.15,0.38],"room":0.012,"answer":[-0.23785244564998692,0.10152926941361307],"yaw":-1.0349907694662333,"dimensions":[0.06,0.23,0.06],"row":[[-0.17975,0.3735],[0.17975,0.3735],[0.17975,0.46249999999999997],[-0.17975,0.46249999999999997]],"extent":292,"first":[-0.23785244564998692,0.10152926941361307],"barred":{"kept free":48446,"stack.You.1":5487,"roll.You.0":2408,"stack.You.9":22,"felt edge":115116,"ashtray":40092,"house_card":24132,"stack.You.0":14429,"keys":9852,"stack.You.2":1,"stack.You.12":81,"stack.Vince.1":3168,"ranking_card":2434,"stack.Vince.14":1323,"dice.0":1388},"requestedMm":[["kept free",-37.087734746249545],["stack.You.3",20.708146206737425],["stack.You.13",20.742763349566754],["stack.You.9",21.09139976267598],["stack.You.1",21.265200068393177],["stack.You.11",21.65532677591491]],"answerMm":[["ashtray",17.090842242956555],["stack.Vince.5",17.099811539214997],["stack.Vince.1",17.44755833608946],["stack.Vince.7",17.664669771172807],["stack.Vince.3",17.696409011841254],["stack.Vince.9",18.02465662902573]]}
+MOUSE {"tick":905,"id":"beer_bottle.0","at":[-0.2378524773056602,0.10152930017760281],"answer":[-0.2378524773056602,0.10152930017760281]}
+PLACEMENT {"id":"bottle_opener","at":[-0.025,0.405],"room":0.012,"answer":[0.16305381980782324,0.2574982682959731],"yaw":2.5704461918143844,"dimensions":[0.09,0.004,0.03],"row":[[-0.17975,0.3735],[0.17975,0.3735],[0.17975,0.46249999999999997],[-0.17975,0.46249999999999997]],"extent":239,"first":[0.16305381980782324,0.2574982682959731],"barred":{"kept free":57466,"felt edge":69841,"house_card":24073,"roll.You.0":1453,"ashtray":17605,"stack.You.9":25,"stack.You.1":2672,"stack.You.3":7,"stack.You.7":2,"glass.You":3019,"stack.You.0":2954,"dice.0":931,"ranking_card":113},"requestedMm":[["kept free",-68.44608687006587],["house_card",19.55391312993421],["edge",75.0284012597438],["roll.You.0",100.92387475831629],["stack.You.9",130.3422420555472],["stack.You.1",130.35531955311794]],"answerMm":[["house_card",17.0871873380186],["glass.You",17.22282760378244],["ranking_card",54.798347550858246],["dice.1",65.68188119319824],["dice.0",65.92351075828473],["kept free",80.12592537638287]]}
+MOUSE {"tick":1806,"id":"bottle_opener","at":[0.1630538212050553,0.2574981833674119],"answer":[0.1630538212050553,0.2574981833674119]}
+LIFE {"route":"free","stop":2514,"phase":"ante","bottle":{"core":"beer bottle","goal":[-0.23785244564998692,0.10152926941361307],"grab":685,"up":905,"release":921,"sleep":926,"held":236,"full":230,"blend":6,"depth":0,"thumb":3.2363570484691633,"error":0.00005494950748210342,"drift":0,"rest":[-0.2378524,0.855,0.1015293]},"tool":{"core":"bottle opener","goal":[0.16305381980782324,0.2574982682959731],"grab":1257,"up":1806,"release":1822,"sleep":1831,"held":565,"full":559,"blend":6,"depth":2.002076478087589,"thumb":3.469446951953614e-15,"error":0.00007111040573058234,"drift":0,"rest":[0.1630538,0.742,0.2574982]},"hands":0.02941737658336102,"head":0.22799566363743776,"felt":4.733846914461992e-8,"arm":0.9897706648919435,"speed":2.199990978737867,"closest":0.21700627671982203,"near":0,"arms":{"left":0.9897706648919435,"right":0.5238265206901518},"heldRight":[],"limit":0.56,"before":"[{\"actor\":\"You\",\"what\":\"ante\"},5,200,30]","end":"[{\"actor\":\"Sal\",\"what\":\"deal\"},7,190,40]","pop":-1,"payUp":2154,"payment":2247,"paid":[10],"moves":[{"do":"thing","name":"beer.take","man":null,"happenedTick":684},{"do":"push_stacks","stacks":1}],"cues":[["beer.take","beer_bottle.0",684]],"told":[["beer.take",684,684]],"events":[[685,"take","beer_bottle.0",[-0.8419082,0.7511167,0.7474524]],[685,"closure","beer_bottle.0",0.1428571,-0.06599155704515615,true,[0.0011167,-0.048,-0.1382785],[0.33725,0.065,0.045,0.07,0.3]],[686,"closure","beer_bottle.0",0.2857143,-0.08528275528406522,true,[0.0069457,-0.048,-0.1292921],[0.33725,0.055,0.055,0.06,0.17]],[687,"closure","beer_bottle.0",0.4285714,-0.07211832357260917,true,[0.0176584,-0.048,-0.1127767],[0.04,0.08,0.09,0.085,0.1]],[688,"closure","beer_bottle.0",0.5714286,-0.038145834591597066,true,[0.0303416,-0.048,-0.0932233],[0.2,0.165,0.185,0.17,0.15]],[689,"closure","beer_bottle.0",0.7142857,-0.023299698394945237,true,[0.0410543,-0.048,-0.0767079],[0.31,0.33,0.355,0.325,0.275]],[690,"closure","beer_bottle.0",0.8571429,-0.05186009726305951,true,[0.0468833,-0.048,-0.0677215],[0.335,0.44,0.47,0.425,0.36]],[691,"closure","beer_bottle.0",1,-0.02623629860314461,true,[0.048,-0.048,-0.066],[0.33725,0.46075,0.48925,0.44175,0.38]],[692,"closure","beer_bottle.0",1,-0.02623629860314461,true,[0.048,-0.048,-0.066],[0.33725,0.46075,0.48925,0.44175,0.38]],[693,"closure","beer_bottle.0",1,-0.02623629860314461,true,[0.048,-0.048,-0.066],[0.33725,0.46075,0.48925,0.44175,0.38]],[785,"plan","beer_bottle.0",[-0.15,0.38],[-0.23785244564998692,0.10152926941361307]],[905,"up","beer_bottle.0",[-0.2378527,0.8850002,0.1015295],[-0.23785244564998692,0.10152926941361307],[-0.23785244564998692,0.10152926941361307]],[921,"release","beer_bottle.0",[-0.2378524,0.855,0.1015293],0.00005494950748210342],[926,"sleep","beer_bottle.0",[-0.2378524,0.855,0.1015293],0.00005494950748210342],[1257,"take","bottle_opener",[-0.559,0.452,0.916]],[1257,"closure","bottle_opener",0.1428571,-28.035487059636843,false,[-0.007638,-0.0600341,-0.0990012],[0.1289317,0.1767382,0.1901916,0.1872836,0.1901916]],[1258,"closure","bottle_opener",0.2857143,-0.16226198709401624,false,[-0.007638,-0.0600341,-0.0990013],[0.3669312,0.4819635,0.465,0.375,0.4]],[1259,"closure","bottle_opener",0.4285714,-0.4039330250793314,false,[-0.007638,-0.0600341,-0.0990013],[0.5106744,0.6777059,0.5,0.375,0.5]],[1260,"closure","bottle_opener",0.5714286,-0.1354371041662767,false,[-0.007638,-0.0600341,-0.0990013],[0.5558541,0.7152847,0.5,0.375,0.5]],[1261,"closure","bottle_opener",0.7142857,0.934449363666363,false,[-0.007638,-0.0600341,-0.0990013],[0.5826358,0.7242119,0.5,0.375,0.5]],[1262,"closure","bottle_opener",0.8571429,1.9647196590915472,false,[-0.007638,-0.0600341,-0.0990013],[0.595,0.7290694,0.5,0.375,0.5]],[1263,"closure","bottle_opener",1,2.002076478087589,false,[-0.007638,-0.0600341,-0.0990013],[0.6,0.73,0.5,0.375,0.5]],[1264,"closure","bottle_opener",1,2.002076478087589,false,[-0.007638,-0.0600341,-0.0990013],[0.6,0.73,0.5,0.375,0.5]],[1265,"closure","bottle_opener",1,2.002076478087589,false,[-0.007638,-0.0600341,-0.0990013],[0.6,0.73,0.5,0.375,0.5]],[1686,"plan","bottle_opener",[-0.025,0.405],[0.16305381980782324,0.2574982682959731]],[1806,"up","bottle_opener",[0.158774,0.8426545,0.2264852],[0.16305381980782324,0.2574982682959731],[0.16305381980782324,0.2574982682959731]],[1822,"release","bottle_opener",[0.1630538,0.75867085,0.2574982],0.00007111040573058234],[1831,"sleep","bottle_opener",[0.1630538,0.742,0.2574982],0.00007111040573058234],[2062,"ante grasp","stack.You.14"],[2247,"payment","[{\"actor\":\"Sal\",\"what\":\"shuffle\"},6,190,40]"]],"faults":{"reach left case":{"tick":831,"phase":"case","info":{"reach":0.565603983838286,"p":[-0.4080963,0.8370002,0.4148249],"hold":"beer_bottle.0"}},"reach left opener":{"tick":1469,"phase":"opener","info":{"reach":0.5692533234319498,"p":[-0.3012882,0.8165652,0.3863202],"hold":"bottle_opener"}},"cap did not come off standing beer":{"tick":1656,"phase":"opener"},"reach left lay":{"tick":1687,"phase":"lay","info":{"reach":0.9866541977288396,"p":[-0.2948903,0.8165652,-0.0563259],"hold":"bottle_opener"}},"order":{"tick":2514,"phase":"ante"}},"proxy":{"left:stack.You.14":{"tick":836,"phase":"case","name":"knuckle3","gap":-0.0009997962529067345},"left:stack.Vince.13":{"tick":910,"phase":"case","name":"knuckle3","gap":-0.003394785096767867},"left:stack.Vince.11":{"tick":911,"phase":"case","name":"knuckle3","gap":-0.0022980266564143915},"left:stack.Vince.9":{"tick":912,"phase":"case","name":"knuckle3","gap":-0.0009407282306929544},"left:stack.Vince.7":{"tick":914,"phase":"case","name":"knuckle3","gap":-0.0017470834279032874},"left:beer_bottle.0":{"tick":921,"phase":"case","name":"tip0","gap":-0.008535803115091877},"left:roll.Vince.0":{"tick":923,"phase":"case","name":"tip3","gap":-0.004231330864516639},"left:stack.You.9":{"tick":1465,"phase":"opener","name":"tip2","gap":-0.0027018552056321974},"left:stack.You.11":{"tick":1465,"phase":"opener","name":"tip2","gap":-0.008701855205632204},"left:stack.You.13":{"tick":1465,"phase":"opener","name":"tip2","gap":-0.0095},"left:stack.You.3":{"tick":1467,"phase":"opener","name":"tip0","gap":-0.0007148542313121665},"left:stack.You.5":{"tick":1467,"phase":"opener","name":"tip0","gap":-0.006714854231312173},"left:stack.You.7":{"tick":1467,"phase":"opener","name":"tip0","gap":-0.0095},"left:stack.You.8":{"tick":1468,"phase":"opener","name":"tip2","gap":-0.0034166742365000944},"left:stack.You.10":{"tick":1468,"phase":"opener","name":"tip2","gap":-0.0094166742365001},"left:stack.You.12":{"tick":1468,"phase":"opener","name":"tip2","gap":-0.0095},"left:stack.You.2":{"tick":1469,"phase":"opener","name":"tip0","gap":-0.00020825336724833096},"left:stack.You.4":{"tick":1469,"phase":"opener","name":"tip0","gap":-0.006027365051265104},"left:stack.You.6":{"tick":1469,"phase":"opener","name":"tip0","gap":-0.008527984879356262},"left:stack.Vince.3":{"tick":1474,"phase":"opener","name":"tip0","gap":-0.0007148493782769706},"left:stack.Vince.5":{"tick":1474,"phase":"opener","name":"tip0","gap":-0.006714849378276977},"left:glass.Vince":{"tick":1481,"phase":"opener","name":"tip4","gap":-0.001086555610575057},"left:glass.You":{"tick":1824,"phase":"lay","name":"tip0","gap":-0.0095}}}
+
+ [31m×[39m out/work/night.test.ts[2m > [22msealed case take and opener pop through release, sleep and physical ante: original[33m 16478[2mms[22m[39m
+[31m   → expected { …(5) } to deeply equal {}[39m
+ [31m×[39m out/work/night.test.ts[2m > [22msealed case take and opener pop through release, sleep and physical ante: free[33m 11880[2mms[22m[39m
+[31m   → expected [ [ 'beer.take', …(2) ] ] to deeply equal [ [ 'beer.take', …(2) ], …(1) ][39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m out/work/night.test.ts[2m > [22msealed case take and opener pop through release, sleep and physical ante: original
+[31m[1mAssertionError[22m: expected { …(5) } to deeply equal {}[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- {}[39m
+[31m+ {[39m
+[31m+   "beer bottle blocked target": {[39m
+[31m+     "info": [[39m
+[31m+       -0.21558648074998332,[39m
+[31m+       0.4044624925719369,[39m
+[31m+     ],[39m
+[31m+     "phase": "case",[39m
+[31m+     "tick": 905,[39m
+[31m+   },[39m
+[31m+   "beer bottle target": {[39m
+[31m+     "info": 69.99992693717617,[39m
+[31m+     "phase": "case",[39m
+[31m+     "tick": 933,[39m
+[31m+   },[39m
+[31m+   "bottle opener blocked target": {[39m
+[31m+     "info": [[39m
+[31m+       0.14148070809350433,[39m
+[31m+       0.3220531867237481,[39m
+[31m+     ],[39m
+[31m+     "phase": "lay",[39m
+[31m+     "tick": 1640,[39m
+[31m+   },[39m
+[31m+   "bottle opener target": {[39m
+[31m+     "info": 186.0000314303737,[39m
+[31m+     "phase": "lay",[39m
+[31m+     "tick": 1668,[39m
+[31m+   },[39m
+[31m+   "reach left lay": {[39m
+[31m+     "info": {[39m
+[31m+       "hold": "bottle_opener",[39m
+[31m+       "p": [[39m
+[31m+         0.0897769,[39m
+[31m+         0.9873266,[39m
+[31m+         0.4212261,[39m
+[31m+       ],[39m
+[31m+       "reach": 0.5621117203567099,[39m
+[31m+     },[39m
+[31m+     "phase": "lay",[39m
+[31m+     "tick": 1650,[39m
+[31m+   },[39m
+[31m+ }[39m
+
+[36m [2m❯[22m out/work/night.test.ts:[2m376:20[22m[39m
+    [90m374|[39m       {do:"thing",name:"beer.pop",happenedTick:beer.data.poppedTick,ma…
+    [90m375|[39m     [34mexpect[39m(paid)[33m.[39m[34mtoEqual[39m([[34m10[39m])[33m;[39m
+    [90m376|[39m     [34mexpect[39m(faults)[33m.[39m[34mtoEqual[39m({})[33m;[39m
+    [90m   |[39m                    [31m^[39m
+    [90m377|[39m     [34mexpect[39m(proxy)[33m.[39m[34mtoEqual[39m({})[33m;[39m
+    [90m378|[39m   } [35mfinally[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m out/work/night.test.ts[2m > [22msealed case take and opener pop through release, sleep and physical ante: free
+[31m[1mAssertionError[22m: expected [ [ 'beer.take', …(2) ] ] to deeply equal [ [ 'beer.take', …(2) ], …(1) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -2,11 +2,6 @@[39m
+[2m    [[22m
+[2m      "beer.take",[22m
+[2m      "beer_bottle.0",[22m
+[2m      684,[22m
+[2m    ],[22m
+[32m-   [[39m
+[32m-     "beer.pop",[39m
+[32m-     "beer_bottle.0",[39m
+[32m-     undefined,[39m
+[32m-   ],[39m
+[2m  ][22m
+
+[36m [2m❯[22m out/work/night.test.ts:[2m368:18[22m[39m
+    [90m366|[39m     }
+    [90m367|[39m     if(!(bottle.sleep<tool.grab && tool.grab<=pop && pop<tool.up && to…
+    [90m368|[39m     expect(cues).toEqual([["beer.take",beer.id,beer.data.takenTick],["…
+    [90m   |[39m                  [31m^[39m
+    [90m369|[39m     [34mexpect[39m(told)[33m.[39m[34mtoEqual[39m([[32m"beer.take"[39m[33m,[39m[32m"beer.pop"[39m][33m.[39m[34mmap[39m((name[33m,[39mi)[33m=>[39m{
+    [90m370|[39m       [35mconst[39m t[33m=[39mi[33m?[39mbeer[33m.[39mdata[33m.[39mpoppedTick[33m:[39mbeer[33m.[39mdata[33m.[39mtakenTick[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m   Start at [22m 22:47:33
+[2m   Duration [22m 37.04s[2m (transform 7.15s, setup 5.04s, import 3.28s, tests 28.43s, environment 0ms)[22m
+
+EXIT=1
+Sun Dec 20 22:48:11 UTC 2026

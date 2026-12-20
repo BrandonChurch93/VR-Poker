@@ -1,0 +1,386 @@
+estimate 180s cap 360s: npm test -- tests/table.freeplace.test.ts tests/hands.mouse-freeplace.test.ts tests/hands.mouse-beer.test.ts tests/hands.qa5-beer-case.test.ts tests/table.beer.test.ts tests/table.beercap.test.ts --maxWorkers=1 --reporter=verbose
+Sun Dec 20 22:47:32 UTC 2026
+c0f56f73d5e2043948a3c1b8ff100dbe1e3ef15d
+Filesystem     1K-blocks     Used Available Use% Mounted on
+/dev/root       25793428 17823180   7692252  70% /
+
+> vr-poker@0.0.0 test
+> vitest run tests/table.freeplace.test.ts tests/hands.mouse-freeplace.test.ts tests/hands.mouse-beer.test.ts tests/hands.qa5-beer-case.test.ts tests/table.beer.test.ts tests/table.beercap.test.ts --maxWorkers=1 --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/b14873[39m
+
+[90mstdout[2m | tests/hands.mouse-freeplace.test.ts[2m > [22m[2ma thing laid by the mouse where another stands (the lead's B1545, 3)[2m > [22m[2mthe hand asks the table's free place at release and lays the thing there: it lies within 1 mm of the answer, 5 mm or more clear of what stands, and no standing thing moves
+[22m[39mlist read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+stack.You.14 in the left hand, laid at (0.2, 0.3) by glass.You: the table's rule that sent it on by a way: none
+stack.You.14 in the left hand, laid at (0.2, 0.3) by glass.You (the table's own call): laid, the hand asked 1 times, the last 3.1 mm from the pointer's place, answered (0.1982, 0.2470), 50.00 mm from the asked place; first still at (0.1982, 0.7430, 0.2470), 0.00 mm from the answer, 19.76 mm clear of the nearest standing thing; the standing thing moved most 0.000 mm ; his glass 0.00 mm; the largest step of a wrist 36.67 mm, of the stroke 0.00 mm; inside a standing thing at the button's up 0.00 mm , then on 0 ticks, deepest 0.00 mm , deeper than the tick before on 0 ticks; nearest other thing of any kind glass.You, 19.76 mm by the two radii, moved 0.000 mm; any other thing moved most 0.000 mm 
+keys in the left hand, laid at (0.2, 0.3) by glass.You: the table's rule that sent it on by a way: none
+keys in the left hand, laid at (0.2, 0.3) by glass.You (the table's own call): laid, the hand asked 1 times, the last 0.0 mm from the pointer's place, answered (0.1590, 0.2771), 47.00 mm from the asked place; first still at (0.1590, 0.7440, 0.2771), 0.00 mm from the answer, 10.02 mm clear of the nearest standing thing; the standing thing moved most 0.000 mm ; his glass 0.00 mm; the largest step of a wrist 36.67 mm, of the stroke 0.00 mm; inside a standing thing at the button's up 0.00 mm , then on 0 ticks, deepest 0.00 mm , deeper than the tick before on 0 ticks; nearest other thing of any kind glass.You, 10.02 mm by the two radii, moved 0.000 mm; any other thing moved most 0.000 mm 
+stack.You.14 in the left hand, laid at (0.3, 0.2) by whiskey_bottle: the table's rule that sent it on by a way: none
+stack.You.14 in the left hand, laid at (0.3, 0.2) by whiskey_bottle (the table's own call): laid, the hand asked 1 times, the last 0.0 mm from the pointer's place, answered (0.2094, 0.1920), 91.00 mm from the asked place; first still at (0.2094, 0.7430, 0.1920), 0.00 mm from the answer, 41.35 mm clear of the nearest standing thing; the standing thing moved most 0.000 mm ; his glass 0.00 mm; the largest step of a wrist 36.67 mm, of the stroke 0.00 mm; inside a standing thing at the button's up 0.00 mm , then on 0 ticks, deepest 0.00 mm , deeper than the tick before on 0 ticks; nearest other thing of any kind whiskey_bottle, 41.35 mm by the two radii, moved 0.000 mm; any other thing moved most 0.000 mm 
+keys in the left hand, laid at (0.3, 0.2) by whiskey_bottle: the table's rule that sent it on by a way: none
+keys in the left hand, laid at (0.3, 0.2) by whiskey_bottle (the table's own call): sent by the stroke, the pointer's place named bare, the hand asked 0 times, the table asked by the bench at the place named 0.0 mm from the pointer's place, answered (0.2297, 0.2231), 74.00 mm from the asked place; first still at (0.2297, 0.7440, 0.2231), 0.00 mm from the answer, 10.21 mm clear of the nearest standing thing; the standing thing moved most 0.000 mm ; his glass 0.00 mm; the largest step of a wrist 36.67 mm, of the stroke 0.00 mm; inside a standing thing at the button's up 0.00 mm , then on 0 ticks, deepest 0.00 mm , deeper than the tick before on 0 ticks; nearest other thing of any kind whiskey_bottle, 10.21 mm by the two radii, moved 0.000 mm; any other thing moved most 0.000 mm 
+keys in the left hand, sent to (0, -0.15): the table's rule that sent it on by a way: the game refused it past the player's line
+keys in the left hand, sent to (0, -0.15) (the table's own call): sent by the stroke, the pointer's place named bare, the hand asked 0 times, the table asked by the bench at the place named 0.0 mm from the pointer's place, answered (-0.0019, -0.1546), 5.00 mm from the asked place; first still at (-0.0019, 0.7440, -0.1546), 0.00 mm from the answer, 231.59 mm clear of the nearest standing thing; the standing thing moved most 0.000 mm ; his glass 0.00 mm; the largest step of a wrist 36.67 mm, of the stroke 0.00 mm; inside a standing thing at the button's up 0.00 mm , then on 0 ticks, deepest 0.00 mm , deeper than the tick before on 0 ticks; nearest other thing of any kind stack.Donnie.14, 12.49 mm by the two radii, moved 0.000 mm; any other thing moved most 0.000 mm 
+keys in the left hand, sent to (0.44, 0): the table's rule that sent it on by a way: none
+keys in the left hand, sent to (0.44, 0) (the table's own call): sent by the stroke, the pointer's place named bare, the hand asked 0 times, the table asked by the bench at the place named 0.0 mm from the pointer's place, answered (0.2416, 0.0378), 202.00 mm from the asked place; first still at (0.2416, 0.7440, 0.0378), 0.00 mm from the answer, 91.96 mm clear of the nearest standing thing; the standing thing moved most 0.000 mm ; his glass 0.00 mm; the largest step of a wrist 36.67 mm, of the stroke 0.00 mm; inside a standing thing at the button's up 0.00 mm , then on 0 ticks, deepest 0.00 mm , deeper than the tick before on 0 ticks; nearest other thing of any kind stack.Donnie.12, 19.57 mm by the two radii, moved 0.000 mm; any other thing moved most 0.000 mm 
+stack.You.14 in the left hand, sent to (0.44, 0): the table's rule that sent it on by a way: none
+stack.You.14 in the left hand, sent to (0.44, 0) (the table's own call): sent by the stroke, the pointer's place named bare, the hand asked 0 times, the table asked by the bench at the place named 0.0 mm from the pointer's place, answered (0.2250, 0.0015), 215.00 mm from the asked place; first still at (0.2250, 0.7430, 0.0015), 0.00 mm from the answer, 145.24 mm clear of the nearest standing thing; the standing thing moved most 0.000 mm ; his glass 0.00 mm; the largest step of a wrist 36.67 mm, of the stroke 0.00 mm; inside a standing thing at the button's up 0.00 mm , then on 0 ticks, deepest 0.00 mm , deeper than the tick before on 0 ticks; nearest other thing of any kind stack.Donnie.12, 64.54 mm by the two radii, moved 0.000 mm; any other thing moved most 0.000 mm 
+
+[90mstdout[2m | tests/hands.mouse-freeplace.test.ts[2m > [22m[2ma thing laid by the mouse where another stands (the lead's B1545, 3)[2m > [22m[2ma glass let go over his row is laid outside it, and the fan then lies in its row 0.0 mm from its place (the lead's B1603, 4)
+[22m[39mlist read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+his glass (stood at (0.2380, 0.3280)) held at (0.0000, 0.8125, 0.4180) and let go over the middle of his row (0, 0.418) (the table's own call: asked at (0.0000, 0.4180), answered (0.1501, 0.3224), the answer's outline 12.12 mm from the row's outline): first stood still at (0.1501, 0.7825, 0.3224) 29 ticks after the button's up; 300 ticks after it lies at (0.1501, 0.7825, 0.3224), its outline 12.12 mm from the row's outline (x -0.1797 to 0.1797, z 0.3735 to 0.4625; under 0 is inside it); his cards dealt after: 5 in his row, from the fan's place 0.00, 0.00, 0.00, 0.00, 0.00 mm, the glass moved by the deal 0.000 mm; the fan taken up (in the hands: , fan.You) and let go at rest: 5 in his row, from the fan's place 0.00, 0.00, 0.00, 0.00, 0.00 mm, the glass moved 0.000 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-freeplace.test.ts[2m > [22ma thing laid by the mouse where another stands (the lead's B1545, 3)[2m > [22mthe hand asks the table's free place at release and lays the thing there: it lies within 1 mm of the answer, 5 mm or more clear of what stands, and no standing thing moves[33m 42522[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-freeplace.test.ts[2m > [22m[2ma thing laid by the mouse where another stands (the lead's B1545, 3)[2m > [22m[2mthe take of each of his own things moves no other thing on the table over 5 mm
+[22m[39mlist read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+ranking_card taken by the left hand (the left hand first): the most another thing moved 0.00 mm (none)
+house_card taken by the right hand (the left hand first): the most another thing moved 0.00 mm (none)
+keys taken by the left hand (the left hand first): the most another thing moved 0.00 mm (none)
+roll.You.0 taken by the left hand (the left hand first): the most another thing moved 0.00 mm (none)
+glass.You taken by the right hand (the left hand first): the most another thing moved 0.00 mm (none)
+stack.You.14 taken by the left hand (the left hand first): the most another thing moved 0.00 mm (none)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-freeplace.test.ts[2m > [22ma thing laid by the mouse where another stands (the lead's B1545, 3)[2m > [22ma glass let go over his row is laid outside it, and the fan then lies in its row 0.0 mm from its place (the lead's B1603, 4)[33m 14305[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-freeplace.test.ts[2m > [22m[2ma thing laid by the mouse where another stands (the lead's B1545, 3)[2m > [22m[2ma thing let go over a place just past the bound, where the table's answer is past the bound too: the hand asks once, names the answer, and the thing lies within 10 mm of the place the table's let-go takes
+[22m[39mlist read: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+stack.You.14 in the left hand, let go at (-0.1, 0.04): the hand asked the table 1 times, 1 of them on the tick of the button's up; it named (-0.1045, 0.0241), 16.6 mm from the pointer's place; the table's let-go takes (-0.1045, 0.0241); it lies (-0.1045, 0.0241), 0.00 mm from that place and 16.6 mm from the pointer's; the largest step of a wrist 36.67 mm; his glass moved 0.00 mm
+stack.You.14 in the left hand, let go at (-0.1, 0.04): the table told the hand (-0.1045, 0.0241), 16.6 mm from the pointer's place; read as a stroke to the place told (the place named); the farthest a wrist stood from its shoulder 0.6863 m
+keys in the left hand, let go at (-0.1, 0.07): the hand asked the table 1 times, 1 of them on the tick of the button's up; it named (-0.1056, 0.0700), 5.6 mm from the pointer's place; the table's let-go takes (-0.1056, 0.0700); it lies (-0.1056, 0.0700), 0.00 mm from that place and 5.6 mm from the pointer's; the largest step of a wrist 36.67 mm; his glass moved 0.00 mm
+keys in the left hand, let go at (-0.1, 0.07): the table told the hand (-0.1056, 0.0700), 5.6 mm from the pointer's place; read as a stroke to the place told (the place named); the farthest a wrist stood from its shoulder 0.7100 m
+stack.You.14 in the left hand, let go at (-0.4, 0.06): the hand asked the table 1 times, 1 of them on the tick of the button's up; it named no place; the table's let-go takes (-0.2160, 0.0580); it lies (-0.2160, 0.0580), 0.00 mm from that place and 184.0 mm from the pointer's; the largest step of a wrist 36.67 mm; his glass moved 0.00 mm
+stack.You.14 in the left hand, let go at (-0.4, 0.06): the table told the hand (-0.2160, 0.0580), 184.0 mm from the pointer's place; read as a laying at the place told (no place named); the farthest a wrist stood from its shoulder 0.6852 m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-freeplace.test.ts[2m > [22ma thing laid by the mouse where another stands (the lead's B1545, 3)[2m > [22mthe take of each of his own things moves no other thing on the table over 5 mm[33m 27409[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-freeplace.test.ts[2m > [22ma thing laid by the mouse where another stands (the lead's B1545, 3)[2m > [22ma thing let go over a place just past the bound, where the table's answer is past the bound too: the hand asks once, names the answer, and the thing lies within 10 mm of the place the table's let-go takes[33m 16335[2mms[22m[39m
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2ma stack asked for a place at the player's glass (0.2, 0.3) is laid at the nearest free place beside it and no standing thing moves
+[22m[39ma stack asked for a place at the player's glass:
+  seed 1987: answer (0.1859, 0.2636), 39.00 mm from the asked place (by rays 39.00), 5.10 mm clear; laid there the standing thing that moved the most moved 0.000 mm and the stack lies 0.00 mm from the answer; laid at the asked place glass.You moved 6.00 mm
+  seed 2: answer (0.1859, 0.2636), 39.00 mm from the asked place (by rays 39.00), 5.10 mm clear; laid there the standing thing that moved the most moved 0.000 mm and the stack lies 0.00 mm from the answer; laid at the asked place glass.You moved 6.00 mm
+  seed 5: answer (0.1859, 0.2636), 39.00 mm from the asked place (by rays 39.00), 5.10 mm clear; laid there the standing thing that moved the most moved 0.000 mm and the stack lies 0.00 mm from the answer; laid at the asked place glass.You moved 6.00 mm
+  seed 9: answer (0.1859, 0.2636), 39.00 mm from the asked place (by rays 39.00), 5.10 mm clear; laid there the standing thing that moved the most moved 0.000 mm and the stack lies 0.00 mm from the answer; laid at the asked place glass.You moved 6.00 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22ma stack asked for a place at the player's glass (0.2, 0.3) is laid at the nearest free place beside it and no standing thing moves[33m 2404[2mms[22m[39m
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2ma stack asked for a place at the bottle (0.3, 0.2) is laid at the nearest free place beside it and no standing thing moves
+[22m[39ma stack asked for a place at the bottle:
+  seed 1987: answer (0.2147, 0.2346), 92.00 mm from the asked place (by rays 91.50), 5.08 mm clear; laid there the standing thing that moved the most moved 0.000 mm and the stack lies 0.00 mm from the answer; laid at the asked place whiskey_bottle moved 6.00 mm
+  seed 2: answer (0.2147, 0.2346), 92.00 mm from the asked place (by rays 91.50), 5.08 mm clear; laid there the standing thing that moved the most moved 0.000 mm and the stack lies 0.00 mm from the answer; laid at the asked place whiskey_bottle moved 6.00 mm
+  seed 5: answer (0.2147, 0.2346), 92.00 mm from the asked place (by rays 91.50), 5.08 mm clear; laid there the standing thing that moved the most moved 0.000 mm and the stack lies 0.00 mm from the answer; laid at the asked place whiskey_bottle moved 6.00 mm
+  seed 9: answer (0.2147, 0.2346), 92.00 mm from the asked place (by rays 91.50), 5.08 mm clear; laid there the standing thing that moved the most moved 0.000 mm and the stack lies 0.00 mm from the answer; laid at the asked place whiskey_bottle moved 6.00 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22ma stack asked for a place at the bottle (0.3, 0.2) is laid at the nearest free place beside it and no standing thing moves[33m 1975[2mms[22m[39m
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2ma free place asked for is the answer itself; what lies flat and the fixed places do not bar it (a stack into the pot, a stack onto his other stacks, beside the roll that stands there); the house card does
+[22m[39ma stack asked onto his other stack's place: 14.75 mm from what stands there; the answer is 0.00 mm beside it and 14.75 mm clear
+a stack asked onto the house card's middle: answer 175.00 mm from it (by rays 174.50), 0.00 mm clear; laid there it lies 0.00 mm from the answer and the thing that moved the most moved 0.000 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22ma free place asked for is the answer itself; what lies flat and the fixed places do not bar it (a stack into the pot, a stack onto his other stacks, beside the roll that stands there); the house card does[33m 4456[2mms[22m[39m
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2mthe player's glass asked for a place at the bottle stands beside it; a die asked for a place in the ashtray lies beside it
+[22m[39mglass.You asked for the whiskey_bottle's middle: answer 95.00 mm from it (by rays 95.00), 10.00 mm clear
+dice.0 asked for the ashtray's middle: answer 83.00 mm from it (by rays 82.50), 5.05 mm clear
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22mthe player's glass asked for a place at the bottle stands beside it; a die asked for a place in the ashtray lies beside it[33m 3896[2mms[22m[39m
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2mthe fan asked for its own row's middle: the row's middle when the row is free; with the player's glass standing in the row, another place, and laid there the glass moves 0 mm
+[22m[39mthe fan asked for its own row's middle with the glass standing there: answer (-0.0000, 0.0590), 359.00 mm from the row's middle; laid there the row's middle lies 0.00 mm from the answer, the cards' least gap to a standing thing or a card of words 5.00 mm, the thing that moved the most moved 0.000 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22mthe fan asked for its own row's middle: the row's middle when the row is free; with the player's glass standing in the row, another place, and laid there the glass moves 0 mm[33m 1188[2mms[22m[39m
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2mthe fan's row is kept free (B1603, 4): a ashtray asked for the row's middle is answered outside the row with 5 mm about it
+[22m[39mashtray (ashtray) asked for the row's middle: the answer lies 255.0 mm from it, 70.08 mm outside the row
+
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2mthe fan's row is kept free (B1603, 4): a beer_case asked for the row's middle is answered outside the row with 5 mm about it
+[22m[39mbeer_case (beer_case) asked for the row's middle: the answer lies 415.0 mm from it, 270.02 mm outside the row
+
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2mthe fan's row is kept free (B1603, 4): a bottle_opener asked for the row's middle is answered outside the row with 5 mm about it
+[22m[39mbottle_opener (bottle_opener) asked for the row's middle: the answer lies 184.0 mm from it, 24.62 mm outside the row
+
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2mthe fan's row is kept free (B1603, 4): a cap asked for the row's middle is answered outside the row with 5 mm about it
+[22m[39mcap (caps.0) asked for the row's middle: the answer lies 63.0 mm from it, 5.05 mm outside the row
+
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2mthe fan's row is kept free (B1603, 4): a card asked for the row's middle is answered outside the row with 5 mm about it
+[22m[39mcard (card.0) asked for the row's middle: the answer lies 167.0 mm from it, 6.72 mm outside the row
+
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2mthe fan's row is kept free (B1603, 4): a cigar_box asked for the row's middle is answered outside the row with 5 mm about it
+[22m[39mcigar_box (cigar_box) asked for the row's middle: the answer lies 386.0 mm from it, 270.01 mm outside the row
+
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2mthe fan's row is kept free (B1603, 4): a cigar_cutter asked for the row's middle is answered outside the row with 5 mm about it
+[22m[39mcigar_cutter (cigar_cutter) asked for the row's middle: the answer lies 149.0 mm from it, 5.14 mm outside the row
+
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2mthe fan's row is kept free (B1603, 4): a die asked for the row's middle is answered outside the row with 5 mm about it
+[22m[39mdie (dice.0) asked for the row's middle: the answer lies 59.0 mm from it, 5.04 mm outside the row
+
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2mthe fan's row is kept free (B1603, 4): a glass asked for the row's middle is answered outside the row with 5 mm about it
+[22m[39mglass (glass.You) asked for the row's middle: the answer lies 178.0 mm from it, 11.36 mm outside the row
+
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2mthe fan's row is kept free (B1603, 4): a house_card asked for the row's middle is answered outside the row with 5 mm about it
+[22m[39mhouse_card (house_card) asked for the row's middle: the answer lies 118.0 mm from it, 10.99 mm outside the row
+
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2mthe fan's row is kept free (B1603, 4): a keys asked for the row's middle is answered outside the row with 5 mm about it
+[22m[39mkeys (keys) asked for the row's middle: the answer lies 208.0 mm from it, 46.94 mm outside the row
+
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2mthe fan's row is kept free (B1603, 4): a lighter asked for the row's middle is answered outside the row with 5 mm about it
+[22m[39mlighter (lighter) asked for the row's middle: the answer lies 66.0 mm from it, 5.03 mm outside the row
+
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2mthe fan's row is kept free (B1603, 4): a matchbook asked for the row's middle is answered outside the row with 5 mm about it
+[22m[39mmatchbook (matchbook) asked for the row's middle: the answer lies 151.0 mm from it, 5.04 mm outside the row
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22mthe number is 5 mm and stands in one place (B1603, 2)[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22mthe kinds of thing on the table are the 18 the rows below ask with[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22mthe fan's row is kept free (B1603, 4): a ashtray asked for the row's middle is answered outside the row with 5 mm about it[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22mthe fan's row is kept free (B1603, 4): a beer_case asked for the row's middle is answered outside the row with 5 mm about it[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22mthe fan's row is kept free (B1603, 4): a bottle_opener asked for the row's middle is answered outside the row with 5 mm about it[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22mthe fan's row is kept free (B1603, 4): a cap asked for the row's middle is answered outside the row with 5 mm about it[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22mthe fan's row is kept free (B1603, 4): a card asked for the row's middle is answered outside the row with 5 mm about it[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22mthe fan's row is kept free (B1603, 4): a cigar_box asked for the row's middle is answered outside the row with 5 mm about it[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22mthe fan's row is kept free (B1603, 4): a cigar_cutter asked for the row's middle is answered outside the row with 5 mm about it[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22mthe fan's row is kept free (B1603, 4): a die asked for the row's middle is answered outside the row with 5 mm about it[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22mthe fan's row is kept free (B1603, 4): a glass asked for the row's middle is answered outside the row with 5 mm about it[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22mthe fan's row is kept free (B1603, 4): a house_card asked for the row's middle is answered outside the row with 5 mm about it[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22mthe fan's row is kept free (B1603, 4): a keys asked for the row's middle is answered outside the row with 5 mm about it[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22mthe fan's row is kept free (B1603, 4): a lighter asked for the row's middle is answered outside the row with 5 mm about it[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22mthe fan's row is kept free (B1603, 4): a matchbook asked for the row's middle is answered outside the row with 5 mm about it[32m 4[2mms[22m[39m
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2mthe fan's row is kept free (B1603, 4): a peanut_bowl asked for the row's middle is answered outside the row with 5 mm about it
+[22m[39mpeanut_bowl (peanut_bowl) asked for the row's middle: the answer lies 245.0 mm from it, 65.94 mm outside the row
+
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2mthe fan's row is kept free (B1603, 4): a ranking_card asked for the row's middle is answered outside the row with 5 mm about it
+[22m[39mranking_card (ranking_card) asked for the row's middle: the answer lies 257.0 mm from it, 160.00 mm outside the row
+
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2mthe fan's row is kept free (B1603, 4): a roll asked for the row's middle is answered outside the row with 5 mm about it
+[22m[39mroll (roll.Donnie.0) asked for the row's middle: the answer lies 169.0 mm from it, 10.22 mm outside the row
+
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2mthe fan's row is kept free (B1603, 4): a stack asked for the row's middle is answered outside the row with 5 mm about it
+[22m[39mstack (stack.Donnie.0) asked for the row's middle: the answer lies 181.0 mm from it, 5.63 mm outside the row
+
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2mthe fan's row is kept free (B1603, 4): a whiskey_bottle asked for the row's middle is answered outside the row with 5 mm about it
+[22m[39mwhiskey_bottle (whiskey_bottle) asked for the row's middle: the answer lies 194.0 mm from it, 29.08 mm outside the row
+
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2mthe house card can still bar the row where the flat of the hand has shoved it: within 5 mm of the row the fan is answered another place (B1606, 2)
+[22m[39mthe house card at its place is 25.00 mm from the row; moved 21 mm toward the player (4.00 mm from the row) the fan asked for its row's middle is answered another place
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22mthe fan's row is kept free (B1603, 4): a peanut_bowl asked for the row's middle is answered outside the row with 5 mm about it[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22mthe fan's row is kept free (B1603, 4): a ranking_card asked for the row's middle is answered outside the row with 5 mm about it[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22mthe fan's row is kept free (B1603, 4): a roll asked for the row's middle is answered outside the row with 5 mm about it[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22mthe fan's row is kept free (B1603, 4): a stack asked for the row's middle is answered outside the row with 5 mm about it[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22mthe fan's row is kept free (B1603, 4): a whiskey_bottle asked for the row's middle is answered outside the row with 5 mm about it[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22mthe house card can still bar the row where the flat of the hand has shoved it: within 5 mm of the row the fan is answered another place (B1606, 2)[33m 1326[2mms[22m[39m
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2ma place not wholly on the felt is answered the nearest free place wholly on the felt (B1606, 3)
+[22m[39mstack 470 out: answer 29.0 mm off, farthest corner 515.8; stack 520 out: answer 77.0 mm off, farthest corner 515.9; stack 560 out: answer 117.0 mm off, farthest corner 515.9; stack 630 out: answer 187.0 mm off, farthest corner 516.0; stack 900 out: answer 457.0 mm off, farthest corner 516.0; die 470 out: answer 7.0 mm off, farthest corner 482.4; die 520 out: answer 15.0 mm off, farthest corner 515.8; die 560 out: answer 55.0 mm off, farthest corner 516.0; die 630 out: answer 125.0 mm off, farthest corner 515.9; die 900 out: answer 395.0 mm off, farthest corner 516.0; the stack laid at its answer for 520 out lies 0.00 mm from it, farthest corner 509.5 mm out (felt 517)
+
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2mthe house card and the ranking card, laid 5.000 mm apart as the layout had them, asked over their own places are answered their own places (a tie is not under the bar)
+[22m[39mthe house card at its place and the ranking card laid at (0.000, 0.166) lie 5.000000 mm apart
+
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2mroll.You.0 asked over its own place is answered its own place, 0 mm off, while ashtray stands at its own home; with ashtray 1 mm off its home toward it, the 5 mm count
+[22m[39mroll.You.0 at its place, 4.30 mm from ashtray at its home: answered 0.00 mm off its place; with ashtray 1 mm off its home (3.31 mm apart): answered 7.00 mm off
+
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2mashtray asked over its own place is answered its own place, 0 mm off, while roll.You.0 stands at its own home; with roll.You.0 1 mm off its home toward it, the 5 mm count
+[22m[39mashtray at its place, 4.30 mm from roll.You.0 at its home: answered 0.00 mm off its place; with roll.You.0 1 mm off its home (3.31 mm apart): answered 2.00 mm off
+
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2mhouse_card asked over its own place is answered its own place, 0 mm off, while ranking_card stands at its own home; with ranking_card 1 mm off its home toward it, the 5 mm count
+[22m[39mhouse_card at its place, 5.00 mm from ranking_card at its home: answered 0.00 mm off its place; with ranking_card 1 mm off its home (4.00 mm apart): answered 7.00 mm off
+
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2mranking_card asked over its own place is answered its own place, 0 mm off, while house_card stands at its own home; with house_card 1 mm off its home toward it, the 5 mm count
+[22m[39mranking_card at its place, 5.00 mm from house_card at its home: answered 0.00 mm off its place; with house_card 1 mm off its home (4.00 mm apart): answered 190.00 mm off
+
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhere the hand lays a thing down (B1545, 3)[2m > [22m[2mthe ranking card held near its own place is answered its own place, where release lays it turned as it lay; no other thing moves
+[22m[39mthe ranking card held 90 degrees from its turn, 36.1 mm from its place: the answer lies 0.00 mm from its place; let go, it lies 0.00 mm from the answer, turned 0.00 degrees from its turn; the thing that moved the most () moved 0.000 mm
+
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mthe call says where release lays the five let-go things (B1658, 1)[2m > [22m[2mthe player's glass over the middle of his row: laid at the answer it lies there to 1 mm and no other thing moves
+[22m[39mthe player's glass over the middle of his row:
+  seed 1987: answer (0.1501, 0.3224), 178.00 mm from the asked place; laid there it lies 0.00 mm from the answer; the other thing that moved the most moved 0.000 mm
+  seed 2: answer (0.1501, 0.3224), 178.00 mm from the asked place; laid there it lies 0.00 mm from the answer; the other thing that moved the most moved 0.000 mm
+  seed 5: answer (0.1501, 0.3224), 178.00 mm from the asked place; laid there it lies 0.00 mm from the answer; the other thing that moved the most moved 0.000 mm
+  seed 9: answer (0.1501, 0.3224), 178.00 mm from the asked place; laid there it lies 0.00 mm from the answer; the other thing that moved the most moved 0.000 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22ma place not wholly on the felt is answered the nearest free place wholly on the felt (B1606, 3)[32m 40[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22mthe house card and the ranking card, laid 5.000 mm apart as the layout had them, asked over their own places are answered their own places (a tie is not under the bar)[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22mroll.You.0 asked over its own place is answered its own place, 0 mm off, while ashtray stands at its own home; with ashtray 1 mm off its home toward it, the 5 mm count[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22mashtray asked over its own place is answered its own place, 0 mm off, while roll.You.0 stands at its own home; with roll.You.0 1 mm off its home toward it, the 5 mm count[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22mhouse_card asked over its own place is answered its own place, 0 mm off, while ranking_card stands at its own home; with ranking_card 1 mm off its home toward it, the 5 mm count[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22mranking_card asked over its own place is answered its own place, 0 mm off, while house_card stands at its own home; with house_card 1 mm off its home toward it, the 5 mm count[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhere the hand lays a thing down (B1545, 3)[2m > [22mthe ranking card held near its own place is answered its own place, where release lays it turned as it lay; no other thing moves[32m 32[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mthe call says where release lays the five let-go things (B1658, 1)[2m > [22mthe player's glass over the middle of his row: laid at the answer it lies there to 1 mm and no other thing moves[32m 134[2mms[22m[39m
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mthe call says where release lays the five let-go things (B1658, 1)[2m > [22m[2mthe keys at (0.44, 0): laid at the answer it lies there to 1 mm and no other thing moves
+[22m[39mthe keys at (0.44, 0):
+  seed 1987: answer (0.2414, 0.0368), 202.00 mm from the asked place; laid there it lies 0.00 mm from the answer; the other thing that moved the most moved 0.000 mm
+  seed 2: answer (0.2414, 0.0368), 202.00 mm from the asked place; laid there it lies 0.00 mm from the answer; the other thing that moved the most moved 0.000 mm
+  seed 5: answer (0.2414, 0.0368), 202.00 mm from the asked place; laid there it lies 0.00 mm from the answer; the other thing that moved the most moved 0.000 mm
+  seed 9: answer (0.2414, 0.0368), 202.00 mm from the asked place; laid there it lies 0.00 mm from the answer; the other thing that moved the most moved 0.000 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mthe call says where release lays the five let-go things (B1658, 1)[2m > [22mthe keys at (0.44, 0): laid at the answer it lies there to 1 mm and no other thing moves[32m 126[2mms[22m[39m
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mthe call says where release lays the five let-go things (B1658, 1)[2m > [22m[2mthe player's roll at (0.44, 0): laid at the answer it lies there to 1 mm and no other thing moves
+[22m[39mthe player's roll at (0.44, 0):
+  seed 1987: answer (0.2537, 0.0249), 188.00 mm from the asked place; laid there it lies 0.00 mm from the answer; the other thing that moved the most moved 0.000 mm
+  seed 2: answer (0.2537, 0.0249), 188.00 mm from the asked place; laid there it lies 0.00 mm from the answer; the other thing that moved the most moved 0.000 mm
+  seed 5: answer (0.2537, 0.0249), 188.00 mm from the asked place; laid there it lies 0.00 mm from the answer; the other thing that moved the most moved 0.000 mm
+  seed 9: answer (0.2537, 0.0249), 188.00 mm from the asked place; laid there it lies 0.00 mm from the answer; the other thing that moved the most moved 0.000 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mthe call says where release lays the five let-go things (B1658, 1)[2m > [22mthe player's roll at (0.44, 0): laid at the answer it lies there to 1 mm and no other thing moves[32m 127[2mms[22m[39m
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mthe call says where release lays the five let-go things (B1658, 1)[2m > [22m[2mthe player's glass asked for 16 places about the felt: laid at each answer it lies there to 1 mm and no other thing moves
+[22m[39mthe player's glass, 16 asked places: the answer lies 285.00 mm from the asked place at the most; laid at the answer it lies 0.00 mm from it at the most (asked (0.401, 0.124)); another thing moved 0.000 mm at the most
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mthe call says where release lays the five let-go things (B1658, 1)[2m > [22mthe player's glass asked for 16 places about the felt: laid at each answer it lies there to 1 mm and no other thing moves[33m 369[2mms[22m[39m
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mthe call says where release lays the five let-go things (B1658, 1)[2m > [22m[2mthe player's roll asked for 16 places about the felt: laid at each answer it lies there to 1 mm and no other thing moves
+[22m[39mthe player's roll, 16 asked places: the answer lies 141.00 mm from the asked place at the most; laid at the answer it lies 0.00 mm from it at the most (asked (0.401, 0.124)); another thing moved 0.000 mm at the most
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mthe call says where release lays the five let-go things (B1658, 1)[2m > [22mthe player's roll asked for 16 places about the felt: laid at each answer it lies there to 1 mm and no other thing moves[33m 387[2mms[22m[39m
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mthe call says where release lays the five let-go things (B1658, 1)[2m > [22m[2mthe keys asked for 16 places about the felt: laid at each answer it lies there to 1 mm and no other thing moves
+[22m[39mthe keys, 16 asked places: the answer lies 305.00 mm from the asked place at the most; laid at the answer it lies 0.00 mm from it at the most (asked (0.401, 0.124)); another thing moved 0.000 mm at the most
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mthe call says where release lays the five let-go things (B1658, 1)[2m > [22mthe keys asked for 16 places about the felt: laid at each answer it lies there to 1 mm and no other thing moves[33m 415[2mms[22m[39m
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mthe call says where release lays the five let-go things (B1658, 1)[2m > [22m[2mthe house card asked for 16 places about the felt: laid at each answer it lies there to 1 mm and no other thing moves
+[22m[39mthe house card, 16 asked places: the answer lies 565.00 mm from the asked place at the most; laid at the answer it lies 0.00 mm from it at the most (asked (0.250, 0.000)); another thing moved 0.000 mm at the most
+the house card: 8 returns, 8 kept in place; latest arrival 54 ticks after rest, greatest step 55.200 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mthe call says where release lays the five let-go things (B1658, 1)[2m > [22mthe house card asked for 16 places about the felt: laid at each answer it lies there to 1 mm and no other thing moves[33m 700[2mms[22m[39m
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mthe call says where release lays the five let-go things (B1658, 1)[2m > [22m[2mthe ranking card asked for 16 places about the felt: laid at each answer it lies there to 1 mm and no other thing moves
+[22m[39mthe ranking card, 16 asked places: the answer lies 576.00 mm from the asked place at the most; laid at the answer it lies 0.00 mm from it at the most (asked (0.196, 0.371)); another thing moved 0.000 mm at the most
+the ranking card: 8 returns, 8 kept in place; latest arrival 50 ticks after rest, greatest step 52.987 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mthe call says where release lays the five let-go things (B1658, 1)[2m > [22mthe ranking card asked for 16 places about the felt: laid at each answer it lies there to 1 mm and no other thing moves[33m 554[2mms[22m[39m
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mthe call says where release lays the five let-go things (B1658, 1)[2m > [22m[2ma place asked within 1 mm of home is home: each of the five asked 0.66 mm from its own place is answered its own place, 0 mm off
+[22m[39masked within 1 mm of home:
+  seed 1987, the player's glass: asked 0.66 mm from its place, answered 0.00 mm from its place
+  seed 1987, the player's roll: asked 0.66 mm from its place, answered 0.00 mm from its place
+  seed 1987, the keys: asked 0.66 mm from its place, answered 0.00 mm from its place
+  seed 1987, the house card: asked 0.66 mm from its place, answered 0.00 mm from its place
+  seed 1987, the ranking card: asked 0.66 mm from its place, answered 0.00 mm from its place
+  seed 5, the player's glass: asked 0.66 mm from its place, answered 0.00 mm from its place
+  seed 5, the player's roll: asked 0.66 mm from its place, answered 0.00 mm from its place
+  seed 5, the keys: asked 0.66 mm from its place, answered 0.00 mm from its place
+  seed 5, the house card: asked 0.66 mm from its place, answered 0.00 mm from its place
+  seed 5, the ranking card: asked 0.66 mm from its place, answered 0.00 mm from its place
+
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2ma place with room about it for a thing that will be sent (B1711, 2)[2m > [22m[2mthe keys beside Donnie's piles, seed 2: asked for (0.44, 0) with a margin of 10 mm it is answered a place where it stays, and stays at 8 points on the circle of 10 mm about it
+[22m[39mthe keys beside Donnie's piles, seed 2, asked (0.44, 0), MEASURED:
+  with no margin: answer (0.2414, 0.0368), 202.00 mm from the asked place; let go at it and at 8 points 10 mm about it, it lies 0.0, 661.8, 657.3, 0.0, 0.0, 0.0, 647.1, 654.7, 660.8 mm from where it was let go (5 of 9 do not stay)
+  with 10 mm: answer (0.2312, 0.0471), 214.00 mm from the asked place; it lies 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000 mm from where it was let go (0 of 9 do not stay)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mthe call says where release lays the five let-go things (B1658, 1)[2m > [22ma place asked within 1 mm of home is home: each of the five asked 0.66 mm from its own place is answered its own place, 0 mm off[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22ma place with room about it for a thing that will be sent (B1711, 2)[2m > [22mthe keys beside Donnie's piles, seed 2: asked for (0.44, 0) with a margin of 10 mm it is answered a place where it stays, and stays at 8 points on the circle of 10 mm about it[32m 187[2mms[22m[39m
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2ma place with room about it for a thing that will be sent (B1711, 2)[2m > [22m[2mthe keys beside Donnie's piles, seed 2: the answer with the margin lies no more than 10 mm farther from the asked place than the nearest such place found by a plain search over a 5 mm grid (B1735, 2; B1747, 4)
+[22m[39mthe keys beside Donnie's piles, seed 2, asked (0.44, 0) with 10 mm, MEASURED: the call answers (0.2312, 0.0471), 214.00 mm from the asked place; the nearest by the 5 mm grid is (0.2300, 0.0500), 215.87 mm from the asked place (29 places let go at); the answer is -1.87 mm farther from the asked place than it (place to place 3.16 mm, which holds no bar)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22ma place with room about it for a thing that will be sent (B1711, 2)[2m > [22mthe keys beside Donnie's piles, seed 2: the answer with the margin lies no more than 10 mm farther from the asked place than the nearest such place found by a plain search over a 5 mm grid (B1735, 2; B1747, 4)[33m 1862[2mms[22m[39m
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2ma place with room about it for a thing that will be sent (B1711, 2)[2m > [22m[2mthe keys beside Donnie's piles, seed 2: the call with the margin reads fewer places than the rings it goes out over, and what 100 calls cost is printed (B1735, 2; B1747, 5)
+[22m[39mthe keys beside Donnie's piles, seed 2: freePlaceNear with 10 mm, answer 214.00 mm from the asked place: 214 rings gone out over, 109 places read. 100 calls, MEASURED in Node beside whatever else the machine runs: first 2.67 ms, worst 26.40 ms, median 0.86 ms, least 0.80 ms. Headset: UNKNOWN. (The stroke's bar of B1732 (3) is 2.0 ms; no ms is held here, where other files run beside this one.)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22ma place with room about it for a thing that will be sent (B1711, 2)[2m > [22mthe keys beside Donnie's piles, seed 2: the call with the margin reads fewer places than the rings it goes out over, and what 100 calls cost is printed (B1735, 2; B1747, 5)[32m 148[2mms[22m[39m
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2ma place with room about it for a thing that will be sent (B1711, 2)[2m > [22m[2mthe keys beside Donnie's piles, seed 1987: asked for (0.44, 0) with a margin of 10 mm it is answered a place where it stays, and stays at 8 points on the circle of 10 mm about it
+[22m[39mthe keys beside Donnie's piles, seed 1987, asked (0.44, 0), MEASURED:
+  with no margin: answer (0.2414, 0.0368), 202.00 mm from the asked place; let go at it and at 8 points 10 mm about it, it lies 0.0, 661.8, 657.3, 0.0, 0.0, 0.0, 647.1, 654.7, 660.8 mm from where it was let go (5 of 9 do not stay)
+  with 10 mm: answer (0.2312, 0.0471), 214.00 mm from the asked place; it lies 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000 mm from where it was let go (0 of 9 do not stay)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22ma place with room about it for a thing that will be sent (B1711, 2)[2m > [22mthe keys beside Donnie's piles, seed 1987: asked for (0.44, 0) with a margin of 10 mm it is answered a place where it stays, and stays at 8 points on the circle of 10 mm about it[32m 132[2mms[22m[39m
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2ma place with room about it for a thing that will be sent (B1711, 2)[2m > [22m[2mthe keys beside Donnie's piles, seed 1987: the answer with the margin lies no more than 10 mm farther from the asked place than the nearest such place found by a plain search over a 5 mm grid (B1735, 2; B1747, 4)
+[22m[39mthe keys beside Donnie's piles, seed 1987, asked (0.44, 0) with 10 mm, MEASURED: the call answers (0.2312, 0.0471), 214.00 mm from the asked place; the nearest by the 5 mm grid is (0.2300, 0.0500), 215.87 mm from the asked place (29 places let go at); the answer is -1.87 mm farther from the asked place than it (place to place 3.16 mm, which holds no bar)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22ma place with room about it for a thing that will be sent (B1711, 2)[2m > [22mthe keys beside Donnie's piles, seed 1987: the answer with the margin lies no more than 10 mm farther from the asked place than the nearest such place found by a plain search over a 5 mm grid (B1735, 2; B1747, 4)[33m 1666[2mms[22m[39m
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2ma place with room about it for a thing that will be sent (B1711, 2)[2m > [22m[2mthe keys beside Donnie's piles, seed 1987: the call with the margin reads fewer places than the rings it goes out over, and what 100 calls cost is printed (B1735, 2; B1747, 5)
+[22m[39mthe keys beside Donnie's piles, seed 1987: freePlaceNear with 10 mm, answer 214.00 mm from the asked place: 214 rings gone out over, 109 places read. 100 calls, MEASURED in Node beside whatever else the machine runs: first 0.80 ms, worst 0.93 ms, median 0.77 ms, least 0.74 ms. Headset: UNKNOWN. (The stroke's bar of B1732 (3) is 2.0 ms; no ms is held here, where other files run beside this one.)
+
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2ma place with room about it for a thing that will be sent (B1711, 2)[2m > [22m[2mthe player's roll at the bottle, seed 2: asked for (0.3, 0.2) with a margin of 10 mm it is answered a place where it stays, and stays at 8 points on the circle of 10 mm about it
+[22m[39mthe player's roll at the bottle, seed 2, asked (0.3, 0.2), MEASURED:
+  with no margin: answer (0.2415, 0.2206), 62.00 mm from the asked place; let go at it and at 8 points 10 mm about it, it lies 0.0, 422.6, 418.6, 0.0, 0.0, 0.0, 0.0, 414.6, 421.0 mm from where it was let go (4 of 9 do not stay)
+  with 10 mm: answer (0.2318, 0.2231), 72.00 mm from the asked place; it lies 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000 mm from where it was let go (0 of 9 do not stay)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22ma place with room about it for a thing that will be sent (B1711, 2)[2m > [22mthe keys beside Donnie's piles, seed 1987: the call with the margin reads fewer places than the rings it goes out over, and what 100 calls cost is printed (B1735, 2; B1747, 5)[32m 97[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22ma place with room about it for a thing that will be sent (B1711, 2)[2m > [22mthe player's roll at the bottle, seed 2: asked for (0.3, 0.2) with a margin of 10 mm it is answered a place where it stays, and stays at 8 points on the circle of 10 mm about it[32m 84[2mms[22m[39m
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2ma place with room about it for a thing that will be sent (B1711, 2)[2m > [22m[2mthe player's roll at the bottle, seed 2: the answer with the margin lies no more than 10 mm farther from the asked place than the nearest such place found by a plain search over a 5 mm grid (B1735, 2; B1747, 4)
+[22m[39mthe player's roll at the bottle, seed 2, asked (0.3, 0.2) with 10 mm, MEASURED: the call answers (0.2318, 0.2231), 72.00 mm from the asked place; the nearest by the 5 mm grid is (0.2300, 0.1850), 71.59 mm from the asked place (11 places let go at); the answer is 0.41 mm farther from the asked place than it (place to place 38.10 mm, which holds no bar)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22ma place with room about it for a thing that will be sent (B1711, 2)[2m > [22mthe player's roll at the bottle, seed 2: the answer with the margin lies no more than 10 mm farther from the asked place than the nearest such place found by a plain search over a 5 mm grid (B1735, 2; B1747, 4)[33m 580[2mms[22m[39m
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2ma place with room about it for a thing that will be sent (B1711, 2)[2m > [22m[2mthe player's roll at the bottle, seed 2: the call with the margin reads fewer places than the rings it goes out over, and what 100 calls cost is printed (B1735, 2; B1747, 5)
+[22m[39mthe player's roll at the bottle, seed 2: freePlaceNear with 10 mm, answer 72.00 mm from the asked place: 72 rings gone out over, 14 places read. 100 calls, MEASURED in Node beside whatever else the machine runs: first 0.31 ms, worst 0.31 ms, median 0.25 ms, least 0.25 ms. Headset: UNKNOWN. (The stroke's bar of B1732 (3) is 2.0 ms; no ms is held here, where other files run beside this one.)
+
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2ma place with room about it for a thing that will be sent (B1711, 2)[2m > [22m[2mthe player's roll at the bottle, seed 1987: asked for (0.3, 0.2) with a margin of 10 mm it is answered a place where it stays, and stays at 8 points on the circle of 10 mm about it
+[22m[39mthe player's roll at the bottle, seed 1987, asked (0.3, 0.2), MEASURED:
+  with no margin: answer (0.2415, 0.2206), 62.00 mm from the asked place; let go at it and at 8 points 10 mm about it, it lies 0.0, 422.6, 418.6, 0.0, 0.0, 0.0, 0.0, 414.6, 421.0 mm from where it was let go (4 of 9 do not stay)
+  with 10 mm: answer (0.2318, 0.2231), 72.00 mm from the asked place; it lies 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000 mm from where it was let go (0 of 9 do not stay)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22ma place with room about it for a thing that will be sent (B1711, 2)[2m > [22mthe player's roll at the bottle, seed 2: the call with the margin reads fewer places than the rings it goes out over, and what 100 calls cost is printed (B1735, 2; B1747, 5)[32m 44[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22ma place with room about it for a thing that will be sent (B1711, 2)[2m > [22mthe player's roll at the bottle, seed 1987: asked for (0.3, 0.2) with a margin of 10 mm it is answered a place where it stays, and stays at 8 points on the circle of 10 mm about it[32m 97[2mms[22m[39m
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2ma place with room about it for a thing that will be sent (B1711, 2)[2m > [22m[2mthe player's roll at the bottle, seed 1987: the answer with the margin lies no more than 10 mm farther from the asked place than the nearest such place found by a plain search over a 5 mm grid (B1735, 2; B1747, 4)
+[22m[39mthe player's roll at the bottle, seed 1987, asked (0.3, 0.2) with 10 mm, MEASURED: the call answers (0.2318, 0.2231), 72.00 mm from the asked place; the nearest by the 5 mm grid is (0.2300, 0.1850), 71.59 mm from the asked place (11 places let go at); the answer is 0.41 mm farther from the asked place than it (place to place 38.10 mm, which holds no bar)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22ma place with room about it for a thing that will be sent (B1711, 2)[2m > [22mthe player's roll at the bottle, seed 1987: the answer with the margin lies no more than 10 mm farther from the asked place than the nearest such place found by a plain search over a 5 mm grid (B1735, 2; B1747, 4)[33m 604[2mms[22m[39m
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2ma place with room about it for a thing that will be sent (B1711, 2)[2m > [22m[2mthe player's roll at the bottle, seed 1987: the call with the margin reads fewer places than the rings it goes out over, and what 100 calls cost is printed (B1735, 2; B1747, 5)
+[22m[39mthe player's roll at the bottle, seed 1987: freePlaceNear with 10 mm, answer 72.00 mm from the asked place: 72 rings gone out over, 14 places read. 100 calls, MEASURED in Node beside whatever else the machine runs: first 0.35 ms, worst 1.17 ms, median 0.27 ms, least 0.26 ms. Headset: UNKNOWN. (The stroke's bar of B1732 (3) is 2.0 ms; no ms is held here, where other files run beside this one.)
+
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mthe call's answers are the ones every point read gave (B1747, 5)[2m > [22m[2m64 calls (8 things, 4 asked places, with no margin and with 10 mm) answer the same places to 1e-12 m
+[22m[39mthe call's answers against the pinned ones, 64 calls, MEASURED: the most any differs is 3.72e-13 mm; 11283 rings gone out over in all, 6328 places read
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22ma place with room about it for a thing that will be sent (B1711, 2)[2m > [22mthe player's roll at the bottle, seed 1987: the call with the margin reads fewer places than the rings it goes out over, and what 100 calls cost is printed (B1735, 2; B1747, 5)[32m 51[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mthe call's answers are the ones every point read gave (B1747, 5)[2m > [22m64 calls (8 things, 4 asked places, with no margin and with 10 mm) answer the same places to 1e-12 m[33m 993[2mms[22m[39m
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mthe stack asked by a man's money is answered the nearest place it may lie (B2100, 2)[2m > [22m[2mseed 2, after the deal, a stack asked (0.44, 0): the answer is no farther than the nearest free place by rays, to 1 mm, and than the nearest of a 5 mm grid
+[22m[39mMEASURED seed 2, after the deal, a stack asked (0.44, 0) by Donnie's money: answered (0.2254, 0.0135), 215.0 mm from the asked place, 5.06 mm clear; the nearest free place by rays 215.0 mm; the nearest free place of a 5 mm grid (0.225, 0), 215.0 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mthe last millimetre of a bounded set-down search (B11394)[2m > [22mincludes the point at exactly 9 mm, never the next ring[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mthe last millimetre of a bounded set-down search (B11394)[2m > [22mincludes the point at exactly 13 mm, never the next ring[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mthe last millimetre of a bounded set-down search (B11394)[2m > [22mincludes the point at exactly 215 mm, never the next ring[32m 69[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mthe stack asked by a man's money is answered the nearest place it may lie (B2100, 2)[2m > [22mseed 2, after the deal, a stack asked (0.44, 0): the answer is no farther than the nearest free place by rays, to 1 mm, and than the nearest of a 5 mm grid[33m 2087[2mms[22m[39m
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2ma place is on the felt by groundAt exactly when it is no farther from the middle than the felt's radius[2m > [22m[2mfor 200,000 drawn places, the edge itself and the numbers next to it
+[22m[39mMEASURED 200242 places read by groundAt and by hyp2 against the felt's radius: 0 on which the two part; 117401 on the felt, 24 at the radius to the last bit.
+
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mwhether a corner of an outline lies past a bound from the middle: cornerBeyond answers what the walk with hyp2 answered[2m > [22m[2mfor 200,000 drawn outlines, and the odd numbers in every place of an outline
+[22m[39mMEASURED 203873 outlines read by the walk with hyp2 and by cornerBeyond: 0 on which the two part; 159380 with a corner past the bound.
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22ma place is on the felt by groundAt exactly when it is no farther from the middle than the felt's radius[2m > [22mfor 200,000 drawn places, the edge itself and the numbers next to it[32m 50[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mwhether a corner of an outline lies past a bound from the middle: cornerBeyond answers what the walk with hyp2 answered[2m > [22mfor 200,000 drawn outlines, and the odd numbers in every place of an outline[32m 239[2mms[22m[39m
+[90mstdout[2m | tests/table.freeplace.test.ts[2m > [22m[2mhow far a laid thing's outline reaches and how far it lies out over the felt's edge: the numbers the ring search read before, to the last bit[2m > [22m[2m200,000 drawn outlines of 0 to 12 corners (some with a corner that is no number, some endless, some of 0 and -0), a drawn middle and a drawn edge, some edges under 0: both numbers the same, and the things of night.first at their places
+[22m[39mMEASURED 200274 outlines read both ways (200,000 drawn, 18472 of them with an odd corner; 137 things of seed 2 after the deal, twice each): 0 with a number off by any bit; 128507 lay out over the edge.
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.freeplace.test.ts[2m > [22mhow far a laid thing's outline reaches and how far it lies out over the felt's edge: the numbers the ring search read before, to the last bit[2m > [22m200,000 drawn outlines of 0 to 12 corners (some with a corner that is no number, some endless, some of 0 and -0), a drawn middle and a drawn edge, some edges under 0: both numbers the same, and the things of night.first at their places[32m 260[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-beer.test.ts[2m > [22m[2ma beer out of the case and its cap off by the mouse alone[2m > [22m[2mno lean: nothing; leaning, a press on the case's open top takes a sealed beer standing in the hand; stood on the felt; the opener at its cap pops it; the opener laid and taken again; a second beer
+[22m[39mbeer by the mouse, MEASURED: a sealed beer in the left hand 38 ticks after the press on the case, standing 1.000 in the hand; cap off 14 ticks after the pointer came on the beer, the opener (left) 18.4 mm from the cap at its nearest (the table's bar 55), its wrist 0.386 m from the shoulder there; the opener taken again by the left hand; a second beer in the left hand 38 ticks after its press, standing 1.000; over the whole run the largest wrist step 36.7 mm, the wrists 0.201 m apart at the least
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-beer.test.ts[2m > [22ma beer out of the case and its cap off by the mouse alone[2m > [22mthe beer the hand closes on is the table's bottle, and the opener's place is inside the table's bar[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-beer.test.ts[2m > [22ma beer out of the case and its cap off by the mouse alone[2m > [22mno lean: nothing; leaning, a press on the case's open top takes a sealed beer standing in the hand; stood on the felt; the opener at its cap pops it; the opener laid and taken again; a second beer[33m 8337[2mms[22m[39m
+[90mstdout[2m | tests/hands.qa5-beer-case.test.ts
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[90mstdout[2m | tests/hands.qa5-beer-case.test.ts[2m > [22m[2msealed case take and opener pop before the first deal
+[22m[39mprompt [33m250[39m [{"actor":"You","what":"ante"},5,200,30]
+near miss [33m538[39m
+{"tick":2076,"wager":"[{\"actor\":\"You\",\"what\":\"ante\"},5,200,30]","cues":[["beer.take","beer_bottle.0",684],["beer.pop","beer_bottle.0",1489]],"told":[["beer.take",684,684],["beer.pop",1489,1489]],"lines":[["C4.03","Sal","C4.m01",684,749],["C4.05","Donnie","C4.m03",1489,1501]]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.qa5-beer-case.test.ts[2m > [22msealed case take and opener pop before the first deal[33m 7130[2mms[22m[39m
+[90mstdout[2m | tests/table.beercap.test.ts[2m > [22m[2ma beer is taken from the case (B8053, batch 4; C4.m01)[2m > [22m[2man empty hand that closes in the case's open top is given a full beer with its cap on, and its hold of it says beer.take once; a hand that closes beside the case makes none; the case gives twelve a night
+[22m[39m[beercap] the hand closed in the case's top: beer_bottle.0 made on tick 15, sealed, fill 1; beer.take on tick 16; 11 left in the case
+[beercap] beers the case gave in the night: 12; left 0; beer.take rows 12
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.beercap.test.ts[2m > [22ma beer is taken from the case (B8053, batch 4; C4.m01)[2m > [22man empty hand that closes in the case's open top is given a full beer with its cap on, and its hold of it says beer.take once; a hand that closes beside the case makes none; the case gives twelve a night[33m 971[2mms[22m[39m
+[90mstdout[2m | tests/table.beercap.test.ts[2m > [22m[2mthe cap (B8053, batch 4; C4.m02, C4.m03)[2m > [22m[2mthe struggle: the beer in the right hand and the left hand, empty and closed, at its cap: no row before 4 s, one beer.struggle row at 4 s, none after; the cap stays on, and leant over it pours nothing
+[22m[39m[beercap] the left hand at the cap: beer.struggle on tick 420, 240 ticks after it closed there; the cap on; leant 120 degrees sealed: fill 1, no spill row
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.beercap.test.ts[2m > [22mthe cap (B8053, batch 4; C4.m02, C4.m03)[2m > [22mthe struggle: the beer in the right hand and the left hand, empty and closed, at its cap: no row before 4 s, one beer.struggle row at 4 s, none after; the cap stays on, and leant over it pours nothing[32m 130[2mms[22m[39m
+[90mstdout[2m | tests/table.beercap.test.ts[2m > [22m[2mthe cap (B8053, batch 4; C4.m02, C4.m03)[2m > [22m[2mthe pop: the opener in the left hand at the cap of the beer in the right hand for 0.25 s: one beer.pop row, the cap off, a cap thing leaves the mouth upward and comes to rest; the opened beer leant over pours; the opener 150 mm from the cap pops nothing
+[22m[39m[beercap] the opener at the cap: beer.pop on tick 129, 15 ticks after it came there; the cap cap.3 came to rest where "floor" on "floor" at (0.122, 0.003, 0.750), 372 mm from the mouth in plan
+[beercap] the opened beer leant 120 degrees for 2 s: fill 0.000; rows of it: spill
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.beercap.test.ts[2m > [22mthe cap (B8053, batch 4; C4.m02, C4.m03)[2m > [22mthe pop: the opener in the left hand at the cap of the beer in the right hand for 0.25 s: one beer.pop row, the cap off, a cap thing leaves the mouth upward and comes to rest; the opened beer leant over pours; the opener 150 mm from the cap pops nothing[32m 119[2mms[22m[39m
+[90mstdout[2m | tests/table.beercap.test.ts[2m > [22m[2mthe cap (B8053, batch 4; C4.m02, C4.m03)[2m > [22m[2ma sealed beer standing on the felt is opened by the opener held at its cap, and a beer whose cap is off says no struggle
+[22m[39m[beercap] standing on the felt: popped by the held opener, beer.pop rows 1; open, the other hand at its mouth 5 s: beer.struggle rows 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.beercap.test.ts[2m > [22mthe cap (B8053, batch 4; C4.m02, C4.m03)[2m > [22ma sealed beer standing on the felt is opened by the opener held at its cap, and a beer whose cap is off says no struggle[32m 124[2mms[22m[39m
+[90mstdout[2m | tests/table.beer.test.ts[2m > [22m[2ma bought beer holds beer (B2817, 5)[2m > [22m[2mmade full: the bought beer is a thing that holds liquid, its fill the one the table names for it, over 0; the bought whiskey bottle and the bought glass as before
+[22m[39mMEASURED the bought beer: kind beer_bottle, fill 1, where table; the bought whiskey bottle: fill 1.
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.beer.test.ts[2m > [22ma bought beer holds beer (B2817, 5)[2m > [22mmade full: the bought beer is a thing that holds liquid, its fill the one the table names for it, over 0; the bought whiskey bottle and the bought glass as before[33m 685[2mms[22m[39m
+[90mstdout[2m | tests/table.beer.test.ts[2m > [22m[2ma bought beer holds beer (B2817, 5)[2m > [22m[2mit pours: held upright it loses nothing; leant 45, 80 and 120 degrees it loses beer at each lean, a spill row names it each time, its fill is the most a bottle of its shape holds at that lean, and past the level it is empty; the rows' amounts sum to what it lost
+[22m[39mMEASURED a bought beer held at (0.1, 1.0, 0.45), full 1:
+  leant 45 degrees (read 45.0): fill 1.000 to 0.870, the most at that lean 0.870; 1 spill rows, 0.130 in all
+  leant 80 degrees (read 80.0): fill 0.870 to 0.338, the most at that lean 0.338; 1 spill rows, 0.532 in all
+  leant 120 degrees (read 120.0): fill 0.338 to 0.000, the most at that lean 0.000; 1 spill rows, 0.338 in all
+
+[90mstdout[2m | tests/table.beer.test.ts[2m > [22m[2ma bought beer holds beer (B2817, 5)[2m > [22m[2mit spills: a full beer put on its side on the felt writes a tipped row and one spill row of its whole fill, and is empty; an empty one writes no spill row
+[22m[39mMEASURED a bought beer, fill 1, put on its side: 1 tipped rows, 1 spill rows (1.000) on felt; its fill after 0.
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.beer.test.ts[2m > [22ma bought beer holds beer (B2817, 5)[2m > [22mit pours: held upright it loses nothing; leant 45, 80 and 120 degrees it loses beer at each lean, a spill row names it each time, its fill is the most a bottle of its shape holds at that lean, and past the level it is empty; the rows' amounts sum to what it lost[32m 67[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.beer.test.ts[2m > [22ma bought beer holds beer (B2817, 5)[2m > [22mit spills: a full beer put on its side on the felt writes a tipped row and one spill row of its whole fill, and is empty; an empty one writes no spill row[32m 64[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.beer.test.ts[2m > [22ma bought beer holds beer (B2817, 5)[2m > [22mthe table draws no whiskey in it: the level column of the glass and the whiskey bottle is not drawn for a beer bottle, which is brown glass[32m 28[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[32m77 passed[39m[22m[90m (77)[39m
+[2m   Start at [22m 22:47:36
+[2m   Duration [22m 160.59s[2m (transform 8.11s, setup 0ms, import 13.55s, tests 145.84s, environment 1ms)[22m
+
+EXIT=0
+Sun Dec 20 22:50:17 UTC 2026
