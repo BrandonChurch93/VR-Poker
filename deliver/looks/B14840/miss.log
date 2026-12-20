@@ -1,0 +1,28 @@
+windows [
+  {
+    windowId: 1290515057,
+    targetId: 'E0141E49DC8E7D364CEB3F5FDFD6C50F'
+  },
+  {
+    windowId: 1290515057,
+    targetId: '73F84B4D5280AA6CF8B9611E03883235'
+  }
+]
+ready {"stack":"stack.You.14","cards":[],"hand":1,"stage":"ante","call":0,"dealt":0,"tick":3569,"seed":2,"pending":{"actor":"You","what":"ante"},"left":null,"right":null,"open":false,"view":"grid","selected":null,"cash":200,"pot":30,"orders":0,"bought":0,"spends":0,"reserved":0,"serve":false,"card":{"p":[0,0.7404,0.161],"q":[0,0.7071067811865475,0,0.7071067811865476],"holder":null,"where":"table","asleep":true},"focus":true,"hidden":false}
+01-read {"stack":"stack.You.14","cards":[],"hand":1,"stage":"ante","call":0,"dealt":0,"tick":3769,"seed":2,"pending":{"actor":"You","what":"ante"},"left":"ranking_card","right":null,"open":false,"view":"grid","selected":null,"cash":200,"pot":30,"orders":0,"bought":0,"spends":0,"reserved":0,"serve":false,"card":{"p":[-0.030797,1.0935028,0.6316279],"q":[-0.41401692064714446,-0.05195540259103106,0.02367760118080887,-0.908476745306],"holder":"left","where":"hand","asleep":false},"focus":true,"hidden":false}
+blur {"stack":"stack.You.14","cards":[],"hand":1,"stage":"ante","call":0,"dealt":0,"tick":3770,"seed":2,"pending":{"actor":"You","what":"ante"},"left":"ranking_card","right":null,"open":false,"view":"grid","selected":null,"cash":200,"pot":30,"orders":0,"bought":0,"spends":0,"reserved":0,"serve":false,"card":{"p":[-0.030797,1.0935028,0.6316279],"q":[-0.41401692064714446,-0.05195540259103106,0.02367760118080887,-0.908476745306],"holder":"left","where":"hand","asleep":false},"focus":false,"hidden":false}
+02-return {"stack":"stack.You.14","cards":[],"hand":1,"stage":"ante","call":0,"dealt":0,"tick":3920,"seed":2,"pending":{"actor":"You","what":"ante"},"left":"ranking_card","right":null,"open":false,"view":"grid","selected":null,"cash":200,"pot":30,"orders":0,"bought":0,"spends":0,"reserved":0,"serve":false,"card":{"p":[-0.030797,1.0935028,0.6316279],"q":[-0.41401692064714446,-0.05195540259103106,0.02367760118080887,-0.908476745306],"holder":"left","where":"hand","asleep":false},"focus":true,"hidden":false}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: no trusted hidden → away release → visible
+    at file:///home/user/workspace/tab/tests/rank-tab-visitor/visibility.mjs:143:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '=='
+}
+
+Node.js v20.20.2
