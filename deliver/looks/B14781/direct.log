@@ -1,0 +1,200 @@
+
+ RUN  v4.1.12 /home/user/workspace/ledger75/game
+
+stdout | tests/table.debit-tick.test.ts > the visible balance after a debit (B9627) > the engine's night with one thing ordered late: one tick of offset at the player's seat, closed by the table's row; the stack leaves only at the dealer's touch
+B9627 night: 11400 ticks, the order pressed on tick 10571; debits t10688 1 to house; ticks off with the row counted 1: t10688: felt 18 16 14 23 9 owed 0, game 17 16 14 23 9; ticks off with the row NOT counted 124 (t10688 to t10811); takes t10812 row 1 purchase to house spent 10688 left 0: stack.You.10, cue said 1
+B9627 t10571: game You 18, felt You 18, owed 0; rows: none
+B9627 t10572: game You 18, felt You 18, owed 0; rows: none
+B9627 t10573: game You 18, felt You 18, owed 0; rows: none
+B9627 t10695: game You 17, felt You 18, owed 1; rows: 1 purchase to house stacks 1 since 10689 spent 10688
+B9627 t10696: game You 17, felt You 18, owed 1; rows: 1 purchase to house stacks 1 since 10689 spent 10688
+
+ × |unit| tests/table.debit-tick.test.ts > the visible balance after a debit (B9627) > the engine's night with one thing ordered late: one tick of offset at the player's seat, closed by the table's row; the stack leaves only at the dealer's touch 12701ms
+   → expected [ { tick: 10688, to: 'house', …(3) } ] to deeply equal [ { tick: 10572, to: 'house', …(3) } ]
+stdout | tests/table.moneydrop.test.ts > money let go that lands on the felt sounds (B3282, B3724 (3)) > once a landing: the player's roll, a banded stack and a loose bill let go at rest 100, 200 and 400 mm over the felt and tossed at 3 m/s; every landing said on the felt has one money.drop on its tick at its place, and there is no other
+MEASURED money let go that lands on the felt (12 landings in 12 let-goes, the most on one tick 1):
+  roll let go at rest 100 mm over the felt: landings said on the felt 1 (tick 38, 1.23 m/s); money.drop rows 1 (tick 38, gain 0.951)
+  roll let go at rest 200 mm over the felt: landings said on the felt 1 (tick 42, 1.88 m/s); money.drop rows 1 (tick 42, gain 0.951)
+  roll let go at rest 400 mm over the felt: landings said on the felt 1 (tick 47, 2.70 m/s); money.drop rows 1 (tick 47, gain 0.951)
+  roll tossed at 3 m/s from 0.25 m over the felt toward the middle: landings said on the felt 1 (tick 41, 2.17 m/s); money.drop rows 1 (tick 41, gain 0.951)
+  stack let go at rest 100 mm over the felt: landings said on the felt 1 (tick 39, 1.30 m/s); money.drop rows 1 (tick 39, gain 0.951)
+  stack let go at rest 200 mm over the felt: landings said on the felt 1 (tick 43, 1.78 m/s); money.drop rows 1 (tick 43, gain 0.951)
+  stack let go at rest 400 mm over the felt: landings said on the felt 1 (tick 49, 2.37 m/s); money.drop rows 1 (tick 49, gain 0.951)
+  stack tossed at 3 m/s from 0.25 m over the felt toward the middle: landings said on the felt 1 (tick 42, 1.99 m/s); money.drop rows 1 (tick 42, gain 0.951)
+  bill let go at rest 100 mm over the felt: landings said on the felt 1 (tick 41, 0.89 m/s); money.drop rows 1 (tick 41, gain 0.762)
+  bill let go at rest 200 mm over the felt: landings said on the felt 1 (tick 47, 1.03 m/s); money.drop rows 1 (tick 47, gain 0.951)
+  bill let go at rest 400 mm over the felt: landings said on the felt 1 (tick 58, 1.12 m/s); money.drop rows 1 (tick 58, gain 0.951)
+  bill tossed at 3 m/s from 0.25 m over the felt toward the middle: landings said on the felt 1 (tick 47, 1.08 m/s); money.drop rows 1 (tick 47, gain 0.951)
+
+ ✓ |unit| tests/table.moneydrop.test.ts > money let go that lands on the felt sounds (B3282, B3724 (3)) > once a landing: the player's roll, a banded stack and a loose bill let go at rest 100, 200 and 400 mm over the felt and tossed at 3 m/s; every landing said on the felt has one money.drop on its tick at its place, and there is no other 2061ms
+stdout | tests/table.moneydrop.test.ts > money let go that lands on the felt sounds (B3282, B3724 (3)) > the force is from the landing's speed: each money.drop's level is the level of that speed's force (1.0 m/s is full force) within the seeded spread, and a stack let go 30 mm over the felt sounds under one let go from 400 mm
+MEASURED the level of money.drop by the landing's speed:
+  stack let go at rest 30 mm over the felt: landed at 0.69 m/s, force 0.69, level -6.06 dB (the force's -5.63 dB, trim 0.00 dB, spread 1.5 dB)
+  stack let go at rest 400 mm over the felt: landed at 2.37 m/s, force 1.00, level -0.44 dB (the force's 0.00 dB, trim 0.00 dB, spread 1.5 dB)
+  bill let go at rest 30 mm over the felt: landed at 0.61 m/s, force 0.61, level -7.50 dB (the force's -7.07 dB, trim 0.00 dB, spread 1.5 dB)
+  roll let go at rest 100 mm over the felt: landed at 1.23 m/s, force 1.00, level -0.44 dB (the force's 0.00 dB, trim 0.00 dB, spread 1.5 dB)
+
+ ✓ |unit| tests/table.moneydrop.test.ts > money let go that lands on the felt sounds (B3282, B3724 (3)) > the force is from the landing's speed: each money.drop's level is the level of that speed's force (1.0 m/s is full force) within the seeded spread, and a stack let go 30 mm over the felt sounds under one let go from 400 mm 196ms
+stdout | tests/table.moneydrop.test.ts > money let go that lands on the felt sounds (B3282, B3724 (3)) > nothing else sounds it: the keys let go 200 mm over the felt land and make no money.drop, and a table nobody touches makes none in 300 ticks
+MEASURED: the keys let go 200 mm over the felt: landings said on the felt 1, money.drop rows 0
+
+ ✓ |unit| tests/table.moneydrop.test.ts > money let go that lands on the felt sounds (B3282, B3724 (3)) > nothing else sounds it: the keys let go 200 mm over the felt land and make no money.drop, and a table nobody touches makes none in 300 ticks 87ms
+ ✓ |unit| tests/table.paidsametick.test.ts > the pot is the winner's on the tick the game pays it, by the made-up player's hands: night.later > seed 9: two hands, the table's money is the game's after every step, and no piece of the pot moves on the tick of its push 33123ms
+ ✓ |unit| tests/table.paidsametick.test.ts > the pot is the winner's on the tick the game pays it, by the made-up player's hands: night.later > seed 12: two hands, the table's money is the game's after every step, and no piece of the pot moves on the tick of its push 26174ms
+ ✓ |unit| tests/table.paidsametick.test.ts > the keys are the middle's on the tick the game takes the stake, and the keys hand's pot is paid on its tick: keys.offer seed 3 > staked by a move handed to the game: no tick where the table's money or keys are not the game's 92024ms
+stdout | tests/table.heldpush.test.ts > a push of the player's and the stack in his hand (B9045) > A. CONTROL, two of his lie beside the one he holds, a push of 1: a lying one goes; the held one stays his, in his hand
+HELDPUSH A: a push of 1; took stack.You.12; THE HELD STACK stack.You.14 TAKEN false; counts you 3 to 2, pot 0 to 1, at the end you 2 pot 1, ticks off 0; of 150 ticks after: not in his hand 0, not his 0, over 1 mm from his grip 0 (the most 0.0 mm); pot stacks lying at the end 1; the held stack at the end: held by left, where hand, owner You, spot pile
+
+ ✓ |unit| tests/table.heldpush.test.ts > a push of the player's and the stack in his hand (B9045) > A. CONTROL, two of his lie beside the one he holds, a push of 1: a lying one goes; the held one stays his, in his hand 799ms
+stdout | tests/table.heldpush.test.ts > a push of the player's and the stack in his hand (B9045) > B0. 0 of his lie, the change of a roll of his is on its way out of the dealer's hand, a push of 1: one of the change goes; the held one stays his, in his hand
+HELDPUSH B0: a push of 1; took stack.You.19; THE HELD STACK stack.You.14 TAKEN false; counts you 6 to 5, pot 0 to 1, at the end you 5 pot 1, ticks off 0; of 150 ticks after: not in his hand 0, not his 0, over 1 mm from his grip 0 (the most 0.0 mm); pot stacks lying at the end 1; the held stack at the end: held by left, where hand, owner You, spot pile
+
+ ✓ |unit| tests/table.heldpush.test.ts > a push of the player's and the stack in his hand (B9045) > B0. 0 of his lie, the change of a roll of his is on its way out of the dealer's hand, a push of 1: one of the change goes; the held one stays his, in his hand 204ms
+stdout | tests/table.heldpush.test.ts > a push of the player's and the stack in his hand (B9045) > B1. 1 of his lie, the change of a roll of his is on its way out of the dealer's hand, a push of 2: the lying one and one of the change goes; the held one stays his, in his hand
+HELDPUSH B1: a push of 2; took stack.You.12, stack.You.19; THE HELD STACK stack.You.14 TAKEN false; counts you 7 to 5, pot 0 to 2, at the end you 5 pot 2, ticks off 0; of 150 ticks after: not in his hand 0, not his 0, over 1 mm from his grip 0 (the most 0.0 mm); pot stacks lying at the end 2; the held stack at the end: held by left, where hand, owner You, spot pile
+
+stdout | tests/table.heldpush.test.ts > a push of the player's and the stack in his hand (B9045) > D. With no other way to pay, an all-in takes his last held stack exactly once
+HELDPUSH D: a push of 1; took stack.You.14; THE HELD STACK stack.You.14 TAKEN true; counts you 1 to 0, pot 0 to 1, at the end you 0 pot 1, ticks off 0; of 150 ticks after: not in his hand 150, not his 150, over 1 mm from his grip 149 (the most 548.2 mm); pot stacks lying at the end 1; the held stack at the end: held by null, where table, owner null, spot pot
+
+ ✓ |unit| tests/table.heldpush.test.ts > a push of the player's and the stack in his hand (B9045) > B1. 1 of his lie, the change of a roll of his is on its way out of the dealer's hand, a push of 2: the lying one and one of the change goes; the held one stays his, in his hand 56ms
+ ✓ |unit| tests/table.heldpush.test.ts > a push of the player's and the stack in his hand (B9045) > D. With no other way to pay, an all-in takes his last held stack exactly once 26ms
+ ✓ |unit| tests/table.startmoney.test.ts > the money on the felt at the start is the night's own (B9736) > the shipped numbers: every seat's felt is the game's count at the start and on every tick to the first draw 4439ms
+ ✓ |unit| tests/table.startmoney.test.ts > the money on the felt at the start is the night's own (B9736) > no roll, 20 loose stacks: every seat's felt is the game's count at the start and on every tick to the first draw 2025ms
+ ✓ |unit| tests/table.startmoney.test.ts > the money on the felt at the start is the night's own (B9736) > one roll and no loose stack: every seat's felt is the game's count at the start and on every tick to the first draw 2425ms
+ ✓ |unit| tests/table.startmoney.test.ts > the money on the felt at the start is the night's own (B9736) > one roll and 30 loose stacks: every seat's felt is the game's count at the start and on every tick to the first draw 1880ms
+ ✓ |unit| tests/table.startmoney.test.ts > the money on the felt at the start is the night's own (B9736) > a caller that names no numbers has the shipped 15 stacks and 1 roll for every seat 7ms
+ ✓ |unit| tests/floor-cash-visible/visible.test.ts > rough: the same ten is drawn once at every physical pose from floor through launch and rest 7665ms
+ ✓ |unit| tests/floor-cash-visible/visible.test.ts > rough: a seek to release needs no prior draw; unstamped top-ups stay hidden 639ms
+ ✓ |unit| tests/floor-cash-visible/visible.test.ts > film: the same ten is drawn once at every physical pose from floor through launch and rest 5720ms
+ ✓ |unit| tests/floor-cash-visible/visible.test.ts > film: a seek to release needs no prior draw; unstamped top-ups stay hidden 2959ms
+ ✓ |unit| tests/floor-cash-visible/visible.test.ts > no release marker survives payment, direct placement or a skipped launch step 1ms
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > the first withdrawal tick: retake 540ms
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > the first withdrawal tick: cancel 94ms
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > the first withdrawal tick: pause 87ms
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > the first withdrawal tick: early up 119ms
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > the first withdrawal tick: no click 88ms
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > the first withdrawal tick: late 110ms
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > the first withdrawal tick: hold 91ms
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > the first withdrawal tick: empty tap 125ms
+ × |unit| tests/cash-takeback/withdrawal.test.ts > live second press: air 9289ms
+   → expected [ 'house_card' ] to deeply equal [ 'ranking_card' ]
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > live second press: card 7691ms
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > live second press: settled stack 6206ms
+stdout | tests/table.paid-call.test.ts > one immediate Call before pickup makes exactly one payment and delivers the lighter
+Call after purchase {
+  spent: 8716,
+  touch: 8840,
+  sent: 8725,
+  pay: 8726,
+  pushed: 1,
+  delivered: 1,
+  firstFault: undefined
+}
+
+ ✓ |unit| tests/table.paid-call.test.ts > one immediate Call before pickup makes exactly one payment and delivers the lighter 10390ms
+stdout | tests/table.paid-call.test.ts > one Call while Sal carries a paid price makes exactly one payment and delivers the lighter
+Call after purchase {
+  spent: 8716,
+  touch: 8840,
+  sent: 8841,
+  pay: 8842,
+  pushed: 1,
+  delivered: 1,
+  firstFault: undefined
+}
+
+ ✓ |unit| tests/table.paid-call.test.ts > one Call while Sal carries a paid price makes exactly one payment and delivers the lighter 7776ms
+stdout | tests/table.change-call.test.ts > accepts the first 'call' during Sal's change once and shows the payment on the same tick
+Change on the felt {
+  seed: 4,
+  sent: 22236,
+  before: 17,
+  paid: 22298,
+  pushes: 1,
+  replies: [],
+  resumed: true,
+  through: 22430,
+  discrepancies: 0
+}
+
+ ✓ |unit| tests/table.change-call.test.ts > accepts the first 'call' during Sal's change once and shows the payment on the same tick 18984ms
+stdout | tests/table.change-call.test.ts > accepts the first 'raise' during Sal's change once and shows the payment on the same tick
+Change on the felt {
+  seed: 12,
+  sent: 23079,
+  before: 18,
+  paid: 23234,
+  pushes: 1,
+  replies: [ 'Donnie fold @23469' ],
+  resumed: true,
+  through: 23935,
+  discrepancies: 0
+}
+
+ ✓ |unit| tests/table.change-call.test.ts > accepts the first 'raise' during Sal's change once and shows the payment on the same tick 14525ms
+ ✓ |unit| tests/table.paidnow.test.ts > pays on acceptance; the first new grip takes from the pot and cannot bet the same stack twice 9264ms
+ ✓ |unit| tests/table.owed-reserve.test.ts > reserves the entire covered column, accepts a fresh grip on the lighter and pays once at the next touch 19ms
+ ✓ |unit| tests/table.owed-reserve.test.ts > a covered pile cannot free the only exposed stack; a true surplus can be lifted 3ms
+ ✓ |unit| tests/table.owed-reserve.test.ts > the covered stack is needed only if it improves what the particular creditors can collect 6ms
+ ✓ |unit| tests/table.owed-reserve.test.ts > an immovable cover, a prior hold, a travel path and the pot are not a payable column 1ms
+ ✓ |unit| tests/table.allin-refunds.test.ts > a short all-in call and the other seats' excess > credits both seats in order, but next tick's stack identities, positions and paths are unchanged 828ms
+ ✓ |unit| tests/table.allin-refunds.test.ts > a short all-in call and the other seats' excess > does not advance a return without the matching accepted call, or across a state change 399ms
+ ✓ |unit| tests/replay-order/opening.test.ts > a capture by named moves starts with the autoplay table before the first input 1047ms
+ ✓ |unit| tests/replay-order/opening.test.ts > first arrivals keep the fifteen backs outside the pile for player, mixed and empty scripts 148ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.debit-tick.test.ts > the visible balance after a debit (B9627) > the engine's night with one thing ordered late: one tick of offset at the player's seat, closed by the table's row; the stack leaves only at the dealer's touch
+AssertionError: expected [ { tick: 10688, to: 'house', …(3) } ] to deeply equal [ { tick: 10572, to: 'house', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "dollars": 10,
+      "stacks": 1,
+-     "tick": 10572,
++     "tick": 10688,
+      "to": "house",
+      "what": "lighter",
+    },
+  ]
+
+ ❯ tests/table.debit-tick.test.ts:99:20
+     97|     for (const t of [D - 1, D, R, T - 1, T]) console.log(`B9627 t${t}:…
+     98|     // The one debit of the night, to the house.
+     99|     expect(debits).toEqual([{ tick: D, to: "house", what: "lighter", s…
+       |                    ^
+    100|     expect([youAt.get(D - 1)!.game, youAt.get(D)!.game]).toEqual([18, …
+    101|     // 1. ACCOUNTING: one tick off, the debit's own, at the player's s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/cash-takeback/withdrawal.test.ts > live second press: air
+AssertionError: expected [ 'house_card' ] to deeply equal [ 'ranking_card' ]
+
+- Expected
++ Received
+
+  [
+-   "ranking_card",
++   "house_card",
+  ]
+
+ ❯ tests/cash-takeback/withdrawal.test.ts:135:24
+    133|   // leaned view. Never keep a claim on the money while it is in fligh…
+    134|   const recovered = action === "settled stack";
+    135|   expect([...d.grips]).toEqual([recovered ? id : "ranking_card"]);
+       |                        ^
+    136|   expect(w.hands.left.holds).toBe(recovered ? id : "ranking_card");
+    137|   expect(d.bets).toHaveLength(recovered ? 0 : 1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 11 passed (13)
+      Tests  2 failed | 43 passed (45)
+   Start at  14:44:44
+   Duration  301.58s (transform 5.27s, setup 0ms, import 15.51s, tests 283.23s, environment 1ms)
+

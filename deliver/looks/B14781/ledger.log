@@ -1,3 +1,33 @@
 
  RUN  v4.1.12 /home/user/workspace/ledger75/game
 
+stdout | tests/table.pilesapart.test.ts > a seat's two piles lie apart and clear of what else T lays (B8025 4 i) > T's lay with 120 more stacks at each seat: its piles are 3 mm or more apart, and every stack is 2 mm or more from the felt's edge and from every other thing and row
+[piles apart] Donnie: 134 stacks; spots' outlines 7.0 mm apart; piles 3.4; felt's edge 46.2; the line 136.8; nearest roll.Donnie.0 7.2, whiskey_bottle 8.6, lighter 11.0, row.Donnie 23.1
+[piles apart] Donnie: stacks to a pile 0: 34, 1: 34, 2: 33, 3: 33; on its reserve piles 66, the rail's edges 3.1 mm
+[piles apart] You: 134 stacks; spots' outlines 8.0 mm apart; piles 5.2; felt's edge 3.6; the line 198.1; nearest roll.You.0 11.1, keys 18.4, cards (row) 20.1, row.You 20.1
+[piles apart] You: stacks to a pile 0: 34, 1: 34, 2: 33, 3: 33; on its reserve piles 66, the rail's edges 3.2 mm
+[piles apart] Vince: 134 stacks; spots' outlines 7.2 mm apart; piles 6.0; felt's edge 58.3; the line 147.1; nearest roll.Vince.0 8.6, stack.You.0 11.8, stack.You.10 13.0, stack.You.12 13.2
+[piles apart] Vince: stacks to a pile 0: 34, 1: 34, 2: 33, 3: 33; on its reserve piles 66, the rail's edges 3.4 mm
+[piles apart] Sal: 134 stacks; spots' outlines 9.0 mm apart; piles 4.8; felt's edge 18.0; the line 194.2; nearest roll.Sal.0 11.5, row.Vince 26.4, glass.Sal 47.2, row.Sal 80.4
+[piles apart] Sal: stacks to a pile 0: 34, 1: 34, 2: 33, 3: 33; on its reserve piles 66, the rail's edges 3.0 mm
+
+ ✓ |unit| tests/table.pilesapart.test.ts > a seat's two piles lie apart and clear of what else T lays (B8025 4 i) > T's lay with 120 more stacks at each seat: its piles are 3 mm or more apart, and every stack is 2 mm or more from the felt's edge and from every other thing and row 604ms
+stdout | tests/table.pilesapart.test.ts > a seat's two piles lie apart and clear of what else T lays (B8025 4 i) > T's lay with 120 more stacks at each seat: its roll, read as the box it is from above, is 2 mm or more from every stack of its two piles
+[piles apart] the rolls as boxes: Donnie: 134 stacks, the nearest 4.1 mm from the roll's box; You: 134 stacks, the nearest 6.0 mm from the roll's box; Vince: 134 stacks, the nearest 3.5 mm from the roll's box; Sal: 134 stacks, the nearest 2.6 mm from the roll's box
+
+ ✓ |unit| tests/table.pilesapart.test.ts > a seat's two piles lie apart and clear of what else T lays (B8025 4 i) > T's lay with 120 more stacks at each seat: its roll, read as the box it is from above, is 2 mm or more from every stack of its two piles 128ms
+stdout | tests/table.pilesapart.test.ts > no pile or stack stands in another and no banded stack rests in the air (B8025 4 i, ii) > night.first, seed 2, the world alone, every tick: 0 pairs of stacks at rest in one another, 0 stacks at rest in the air or half in the air, no pile over 25 stacks
+[piles apart] night.first seed 2: 71057 ticks, 130.4 s (a measure); in one another 0 pairs; in the air 0 stacks; half in the air 0 stacks; stack-ticks where "man" 1884
+  the most stacks at rest in one pile: 12 (You's pile 0 at tick 14900), 72 mm; the most on reserve piles at once: 36
+
+ ✓ |unit| tests/table.pilesapart.test.ts > no pile or stack stands in another and no banded stack rests in the air (B8025 4 i, ii) > night.first, seed 2, the world alone, every tick: 0 pairs of stacks at rest in one another, 0 stacks at rest in the air or half in the air, no pile over 25 stacks 130403ms
+stdout | tests/table.pilesapart.test.ts > no pile or stack stands in another and no banded stack rests in the air (B8025 4 i, ii) > night.later, seed 1987, the world alone, every tick: 0 pairs of stacks at rest in one another, 0 stacks at rest in the air or half in the air, no pile over 25 stacks
+[piles apart] night.later seed 1987: 119072 ticks, 386.5 s (a measure); in one another 0 pairs; in the air 0 stacks; half in the air 0 stacks; stack-ticks where "man" 5368
+  the most stacks at rest in one pile: 23 (You's pile 0 at tick 93020), 138 mm; the most on reserve piles at once: 78
+
+ ✓ |unit| tests/table.pilesapart.test.ts > no pile or stack stands in another and no banded stack rests in the air (B8025 4 i, ii) > night.later, seed 1987, the world alone, every tick: 0 pairs of stacks at rest in one another, 0 stacks at rest in the air or half in the air, no pile over 25 stacks 386465ms
+stdout | tests/table.pilesapart.test.ts > no pile or stack stands in another and no banded stack rests in the air (B8025 4 i, ii) > night.first, seed 5, the world alone, every tick: 0 pairs of stacks at rest in one another, 0 stacks at rest in the air or half in the air, no pile over 25 stacks
+[piles apart] night.first seed 5: 98836 ticks, 177.4 s (a measure); in one another 0 pairs; in the air 0 stacks; half in the air 0 stacks; stack-ticks where "man" 2247
+  the most stacks at rest in one pile: 12 (Donnie's pile 0 at tick 10240), 72 mm; the most on reserve piles at once: 48
+
+ ✓ |unit| tests/table.pilesapart.test.ts > no pile or stack stands in another and no banded stack rests in the air (B8025 4 i, ii) > night.first, seed 5, the world alone, every tick: 0 pairs of stacks at rest in one another, 0 stacks at rest in the air or half in the air, no pile over 25 stacks 177419ms

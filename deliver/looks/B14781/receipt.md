@@ -75,4 +75,27 @@ No expectations were moved or disabled. Raw interim stock logs include these mes
 timeout 13m ./node_modules/.bin/vitest run --maxWorkers=1 --no-file-parallelism --reporter=verbose tests/table.{startmoney,moneydrop,paid*,allin-refunds,change-call,changelands,debit-tick,owed-reserve,far-wager,heldpush,pilesapart}.test.ts tests/cash-takeback tests/floor-cash-visible tests/replay-order
 ```
 
-Other stock batches still underway. Partial logs are not full passes.
+## Closeout at 14:52:14 MT
+
+The short direct controls below started at 14:44:41 while the long suites were on other cases. No pins, fixtures or code were altered.
+
+```sh
+timeout 7m ./node_modules/.bin/vitest run --maxWorkers=1 --no-file-parallelism --reporter=verbose tests/table.{startmoney,moneydrop,paid*,allin-refunds,change-call,debit-tick,owed-reserve,heldpush}.test.ts tests/cash-takeback tests/floor-cash-visible tests/replay-order
+```
+
+| Raw log | Exit | Seconds | Passed | Failed | Status |
+|---|---:|---:|---:|---:|---|
+| focus.log | 0 | 197.980 | 7 | 0 | 4 new pot-flight + 3 existing paid stamps |
+| pot.log | 0 | 486.225 | 74 | 0 | 8 stock files |
+| reserve.log | 1 | 1296.234 | 164 | 5 | 15 stock files passed, reserve-payment failed |
+| direct.log | 1 | 304.684 | 43 | 2 | 11 stock files passed, 2 failed |
+| cash.log | 124 | 1920.121 | 148 | 0 observed | 32-minute cap, incomplete |
+| money.log | 124 | 1260.106 | 53 | 0 observed | 21-minute cap, incomplete |
+| ledger.log | 124 | 780.081 | 5 | 0 observed | 13-minute cap, incomplete |
+
+All three partial runs stopped within table.pilesapart.test.ts. Batches overlap: do not sum them. No credit for any unfinished suite. The two other original failures:
+
+- tests/table.debit-tick.test.ts:99:20 expected house lighter debit at tick 10572; observed 10688, one stack, 10 dollars. Later assertions were not reached.
+- tests/cash-takeback/withdrawal.test.ts:135:24, live second press: air. Seed 96 ante, stack.You.14, immediate second press followed by 120 ticks. Expected ranking_card; grip recorded house_card. Subsequent assertions were not reached.
+
+No private checkout edits. Clean status after guards. No retests of failed assertions.

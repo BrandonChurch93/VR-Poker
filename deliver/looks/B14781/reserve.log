@@ -515,3 +515,367 @@ ROLLROUTES withdrawn, the limit outwaited: roll.You.0: withdrawn for the break 5
    → rough 61189: expected +0 to be 6 // Object.is equality
  × |unit| tests/men.reserve-payment.test.ts > Vince: separate right rail layers on the six-stack raise, film 31697ms
    → film 61189: expected +0 to be 6 // Object.is equality
+stdout | tests/table.topuppay.test.ts > every payment of a man's is touched by his hand where it lies > night.first, seed 1987: the pushes of Sal, Vince and Donnie, the ones after a top up too
+TOPUPPAY seed 1987 to tick 75000: game events 1047; top ups Donnie 39306 then call of 4; Sal 63146 then ante of 1; Vince 68285 then ante of 1
+TOPUPPAY stacks pushed by the three men 184 (Sal 59, Vince 55, Donnie 70): after a top up's wait 6; with a hand's steps 184, alone 0, none 0; not lying when sent 7
+TOPUPPAY at the touch, all: hold most 24.0 mm, nearest bone most 57.8 mm, drawn off its place before the touch most 0.0 mm
+TOPUPPAY WAITED Donnie call sent 39393 (waited for the top up of 39306, +87) stack.Donnie.36: lay true, steps hand, touch +23, drawn off its place before the touch 0.0 mm, hold at touch 11.2 mm, nearest hand bone 46.2 mm, lies in the pot +67
+TOPUPPAY WAITED Donnie call sent 39393 (waited for the top up of 39306, +87) stack.Donnie.37: lay true, steps hand, touch +23, drawn off its place before the touch 0.0 mm, hold at touch 8.9 mm, nearest hand bone 32.6 mm, lies in the pot +59
+TOPUPPAY WAITED Donnie call sent 39393 (waited for the top up of 39306, +87) stack.Donnie.38: lay true, steps hand, touch +23, drawn off its place before the touch 0.0 mm, hold at touch 4.7 mm, nearest hand bone 39.8 mm, lies in the pot +62
+TOPUPPAY WAITED Donnie call sent 39393 (waited for the top up of 39306, +87) stack.Donnie.39: lay true, steps hand, touch +23, drawn off its place before the touch 0.0 mm, hold at touch 4.3 mm, nearest hand bone 29.0 mm, lies in the pot +59
+TOPUPPAY WAITED Sal ante sent 63308 (waited for the top up of 63146, +162) stack.Sal.39: lay true, steps hand, touch +24, drawn off its place before the touch 0.0 mm, hold at touch 6.0 mm, nearest hand bone 38.7 mm, lies in the pot +63
+TOPUPPAY WAITED Vince ante sent 68393 (waited for the top up of 68285, +108) stack.Vince.39: lay true, steps hand, touch +19, drawn off its place before the touch 0.0 mm, hold at touch 2.7 mm, nearest hand bone 30.5 mm, lies in the pot +55
+TOPUPPAY Sal: 59 stacks, hand not at it on the touch tick (hold over 30 mm or nearest bone over 60 mm) 0; action cut before the touch 0; hold most 24.0 mm, bone most 57.8 mm
+TOPUPPAY Vince: 55 stacks, hand not at it on the touch tick (hold over 30 mm or nearest bone over 60 mm) 0; action cut before the touch 0; hold most 12.5 mm, bone most 53.5 mm
+TOPUPPAY Donnie: 70 stacks, hand not at it on the touch tick (hold over 30 mm or nearest bone over 60 mm) 0; action cut before the touch 0; hold most 11.2 mm, bone most 52.9 mm
+TOPUPPAY not standing until the touch (did not lie, no hand's steps, or drawn off its place) 0 of 184; of those that waited for a top up: held 6 of 6; hand ends with felt not the game's: 0
+TOPUPPAY betting events 307, sha1 206d4472dc203e07a644d317ad87c6e0353a39a0, order 703a8bf900a08c81e787c0b92626e98ef1781bc0
+
+ ✓ |unit| tests/table.topuppay.test.ts > every payment of a man's is touched by his hand where it lies > night.first, seed 1987: the pushes of Sal, Vince and Donnie, the ones after a top up too 72990ms
+stdout | tests/table.topupante.test.ts > a man's top up and the payment after it > night.first seed 1987: each top up, the stacks its payment takes, and felt against game for two hands after
+TOPUP Donnie game tick 36379 hand 7: 20 stacks, then his call of 4; the table made 20 [stack.Donnie.20,stack.Donnie.21,stack.Donnie.22,stack.Donnie.23,stack.Donnie.24,stack.Donnie.25,stack.Donnie.26,stack.Donnie.27,stack.Donnie.28,stack.Donnie.29,stack.Donnie.30,stack.Donnie.31,stack.Donnie.32,stack.Donnie.33,stack.Donnie.34,stack.Donnie.35,stack.Donnie.36,stack.Donnie.37,stack.Donnie.38,stack.Donnie.39] on tick 36379; sent to the pot: stack.Donnie.36 (top_up) on tick 36379, before: NEW on this tick (out of his hand) | stack.Donnie.37 (top_up) on tick 36379, before: NEW on this tick (out of his hand) | stack.Donnie.38 (top_up) on tick 36379, before: NEW on this tick (out of his hand) | stack.Donnie.39 (top_up) on tick 36379, before: NEW on this tick (out of his hand)
+TOPUP Donnie 36379: before it 3 of his lay; new stacks made 20; on that tick felt 19 game 19; its payment's own out of the hand: stack.Donnie.36 made at [0.497,0.94,0] (200 mm over the felt), not drawn to +never hidden, first drawn elsewhere +47, lies in the pot +76; ticks with a hand's steps 0, alone 0 | stack.Donnie.37 made at [0.497,0.94,0] (200 mm over the felt), not drawn to +never hidden, first drawn elsewhere +50, lies in the pot +79; ticks with a hand's steps 0, alone 0 | stack.Donnie.38 made at [0.497,0.94,0] (200 mm over the felt), not drawn to +never hidden, first drawn elsewhere +53, lies in the pot +82; ticks with a hand's steps 0, alone 0 | stack.Donnie.39 made at [0.497,0.94,0] (200 mm over the felt), not drawn to +never hidden, first drawn elsewhere +56, lies in the pot +85; ticks with a hand's steps 0, alone 0
+TOPUP Donnie 36379 PAY tick 36379 top_up stack.Donnie.36: NEW out of his hand; hand's steps none; his action top up since 36380
+TOPUP Donnie 36379 PAY tick 36379 top_up stack.Donnie.37: NEW out of his hand; hand's steps none; his action top up since 36380
+TOPUP Donnie 36379 PAY tick 36379 top_up stack.Donnie.38: NEW out of his hand; hand's steps none; his action top up since 36380
+TOPUP Donnie 36379 PAY tick 36379 top_up stack.Donnie.39: NEW out of his hand; hand's steps none; his action top up since 36380
+TOPUP Donnie 36379 PAY tick 38036 ante stack.Donnie.35: table pile 0 at [0.331,0.797,0.073], 0 of his lying over it on that pile, 0 lying higher anywhere; hand's steps none; his action idle since 37824
+TOPUP Donnie 36379 PAY tick 39062 bet stack.Donnie.33: table pile 0 at [0.332,0.791,0.071], 0 of his lying over it on that pile, 0 lying higher anywhere; hand's steps none; his action idle since 38944
+TOPUP Donnie 36379 PAY tick 40481 bet stack.Donnie.31: table pile 0 at [0.333,0.785,0.073], 0 of his lying over it on that pile, 1 lying higher anywhere; hand's steps none; his action idle since 40200
+TOPUP Donnie 36379 PAY tick 40481 bet stack.Donnie.34: table pile 1 at [0.409,0.791,0.082], 0 of his lying over it on that pile, 0 lying higher anywhere; hand's steps none; his action idle since 40200
+TOPUP Donnie 36379: hand 7 ended on game tick 37820: You felt 38 game 38, Sal felt 23 game 23, Vince felt 20 game 20, Donnie felt 19 game 19; pot felt 0 game 0
+TOPUP Donnie 36379: hand 8 ended on game tick 41192: You felt 36 game 36, Sal felt 22 game 22, Vince felt 19 game 19, Donnie felt 23 game 23; pot felt 0 game 0
+TOPUP Donnie 36379: ticks with felt != game over the two hands {}, furthest {}
+TOPUP Sal game tick 58144 hand 12: 20 stacks, then his ante of 1; the table made 20 [stack.Sal.20,stack.Sal.21,stack.Sal.22,stack.Sal.23,stack.Sal.24,stack.Sal.25,stack.Sal.26,stack.Sal.27,stack.Sal.28,stack.Sal.29,stack.Sal.30,stack.Sal.31,stack.Sal.32,stack.Sal.33,stack.Sal.34,stack.Sal.35,stack.Sal.36,stack.Sal.37,stack.Sal.38,stack.Sal.39] on tick 58144; sent to the pot: stack.Sal.39 (top_up) on tick 58144, before: NEW on this tick (out of his hand)
+TOPUP Sal 58144: before it 0 of his lay; new stacks made 20; on that tick felt 19 game 19; its payment's own out of the hand: stack.Sal.39 made at [0,0.94,-0.499] (200 mm over the felt), not drawn to +never hidden, first drawn elsewhere +79, lies in the pot +108; ticks with a hand's steps 0, alone 0
+TOPUP Sal 58144 PAY tick 58144 top_up stack.Sal.39: NEW out of his hand; hand's steps none; his action call the ante since 58012
+TOPUP Sal 58144 PAY tick 59812 call stack.Sal.36: table pile 0 at [-0.31,0.791,-0.338], 1 of his lying over it on that pile, 1 lying higher anywhere; hand's steps none; his action idle since 59084
+TOPUP Sal 58144 PAY tick 59812 call stack.Sal.38: table pile 0 at [-0.312,0.797,-0.336], 0 of his lying over it on that pile, 0 lying higher anywhere; hand's steps none; his action idle since 59084
+TOPUP Sal 58144 PAY tick 61959 call stack.Sal.34: table pile 0 at [-0.309,0.785,-0.338], 0 of his lying over it on that pile, 1 lying higher anywhere; hand's steps none; his action call since 61960
+TOPUP Sal 58144 PAY tick 61959 call stack.Sal.37: table pile 1 at [-0.262,0.791,-0.282], 0 of his lying over it on that pile, 0 lying higher anywhere; hand's steps none; his action call since 61960
+TOPUP Sal 58144 PAY tick 63606 ante stack.Sal.35: table pile 1 at [-0.26,0.785,-0.281], 0 of his lying over it on that pile, 0 lying higher anywhere; hand's steps none; his action idle since 63448
+TOPUP Sal 58144 PAY tick 65275 call stack.Sal.32: table pile 0 at [-0.312,0.779,-0.337], 0 of his lying over it on that pile, 0 lying higher anywhere; hand's steps none; his action call since 65276
+TOPUP Sal 58144 PAY tick 66700 raise stack.Sal.28: table pile 0 at [-0.313,0.767,-0.337], 1 of his lying over it on that pile, 3 lying higher anywhere; hand's steps none; his action idle since 66440
+TOPUP Sal 58144 PAY tick 66700 raise stack.Sal.30: table pile 0 at [-0.313,0.773,-0.337], 0 of his lying over it on that pile, 1 lying higher anywhere; hand's steps none; his action idle since 66440
+TOPUP Sal 58144 PAY tick 66700 raise stack.Sal.31: table pile 1 at [-0.259,0.773,-0.283], 1 of his lying over it on that pile, 1 lying higher anywhere; hand's steps none; his action idle since 66440
+TOPUP Sal 58144 PAY tick 66700 raise stack.Sal.33: table pile 1 at [-0.261,0.779,-0.282], 0 of his lying over it on that pile, 0 lying higher anywhere; hand's steps none; his action idle since 66440
+TOPUP Sal 58144 PAY tick 67330 call stack.Sal.26: table pile 0 at [-0.309,0.761,-0.337], 0 of his lying over it on that pile, 1 lying higher anywhere; hand's steps none; his action idle since 66956
+TOPUP Sal 58144 PAY tick 67330 call stack.Sal.29: table pile 1 at [-0.258,0.767,-0.284], 0 of his lying over it on that pile, 0 lying higher anywhere; hand's steps none; his action idle since 66956
+TOPUP Sal 58144: hand 12 ended on game tick 63300: You felt 49 game 49, Sal felt 15 game 15, Vince felt 0 game 0, Donnie felt 56 game 56; pot felt 0 game 0
+TOPUP Sal 58144: hand 13 ended on game tick 68388: You felt 60 game 60, Sal felt 7 game 7, Vince felt 19 game 19, Donnie felt 54 game 54; pot felt 0 game 0
+TOPUP Sal 58144: ticks with felt != game over the two hands {}, furthest {}
+TOPUP Vince game tick 63522 hand 13: 20 stacks, then his ante of 1; the table made 20 [stack.Vince.20,stack.Vince.21,stack.Vince.22,stack.Vince.23,stack.Vince.24,stack.Vince.25,stack.Vince.26,stack.Vince.27,stack.Vince.28,stack.Vince.29,stack.Vince.30,stack.Vince.31,stack.Vince.32,stack.Vince.33,stack.Vince.34,stack.Vince.35,stack.Vince.36,stack.Vince.37,stack.Vince.38,stack.Vince.39] on tick 63522; sent to the pot: stack.Vince.39 (top_up) on tick 63522, before: NEW on this tick (out of his hand)
+TOPUP Vince 63522: before it 0 of his lay; new stacks made 20; on that tick felt 19 game 19; its payment's own out of the hand: stack.Vince.39 made at [-0.499,0.94,0] (200 mm over the felt), not drawn to +never hidden, first drawn elsewhere +77, lies in the pot +106; ticks with a hand's steps 0, alone 0
+TOPUP Vince 63522 PAY tick 63522 top_up stack.Vince.39: NEW out of his hand; hand's steps none; his action idle since 63304
+TOPUP Vince 63522 PAY tick 68614 ante stack.Vince.38: table pile 0 at [-0.413,0.797,0.03], 0 of his lying over it on that pile, 0 lying higher anywhere; hand's steps none; his action idle since 68440
+TOPUP Vince 63522 PAY tick 70195 call stack.Vince.36: table pile 0 at [-0.414,0.791,0.03], 0 of his lying over it on that pile, 0 lying higher anywhere; hand's steps none; his action call since 70196
+TOPUP Vince 63522 PAY tick 73322 call stack.Vince.34: table pile 0 at [-0.414,0.785,0.029], 0 of his lying over it on that pile, 1 lying higher anywhere; hand's steps none; his action idle since 72652
+TOPUP Vince 63522 PAY tick 73322 call stack.Vince.37: table pile 1 at [-0.323,0.791,0.09], 0 of his lying over it on that pile, 0 lying higher anywhere; hand's steps none; his action idle since 72652
+TOPUP Vince 63522: hand 13 ended on game tick 68388: You felt 60 game 60, Sal felt 7 game 7, Vince felt 19 game 19, Donnie felt 54 game 54; pot felt 0 game 0
+TOPUP Vince 63522: hand 14 ended on game tick 74840: You felt 72 game 72, Sal felt 1 game 1, Vince felt 15 game 15, Donnie felt 52 game 52; pot felt 0 game 0
+TOPUP Vince 63522: ticks with felt != game over the two hands {}, furthest {}
+TOPUP: 3 top ups to tick 74841
+
+ ✓ |unit| tests/table.topupante.test.ts > a man's top up and the payment after it > night.first seed 1987: each top up, the stacks its payment takes, and felt against game for two hands after 56858ms
+stdout | tests/table.glassplace.test.ts > the player's glass asked with no margin (the lead's B1865, 4) > seed 1987: a free asked place is taken within 10 mm
+MEASURED seed 1987, the glass in the hand, no margin: 213 places asked, 25 of them free by the oracle; of those 0 answered farther than 10 mm; the worst 0.0 mm: asked (0.2380, 0.3280) answered (0.2380, 0.3280)
+
+ ✓ |unit| tests/table.glassplace.test.ts > the player's glass asked with no margin (the lead's B1865, 4) > seed 1987: a free asked place is taken within 10 mm 1031ms
+stdout | tests/table.glassplace.test.ts > the player's glass asked with no margin (the lead's B1865, 4) > seed 1987: a taken place is answered no farther than the oracle's nearest free place (5 mm grid) and 20 mm
+MEASURED seed 1987: 188 taken places asked (the oracle's grid holds 4011 free places); 0 answered farther than the oracle's place and 20 mm; the worst: asked (-0.1600, 0.2800) answered (-0.2358, 0.0949) 200.0 mm off, the oracle's (-0.2350, 0.0950) 199.6 mm off, 0.4 mm over; the farthest answer 331.0 mm: asked (-0.1600, 0.4400) answered (0.1498, 0.3236), the oracle's (0.1500, 0.3200) 332.4 mm off; from ask to answer over the 188: the middle 119.0 mm, the 90th in 100 230.0 mm, the worst 331.0 mm; 0 of the 213 asks lie over the rail or off the felt
+
+stdout | tests/table.glassplace.test.ts > the player's glass asked with no margin (the lead's B1865, 4) > seed 1987: the oracle's free is the let-go's: let go with no speed 5 mm over each oracle's place the glass comes to rest within 10 mm of it
+MEASURED seed 1987: 60 oracle's places let go over; 0 rest farther than 10 mm; the worst 0.0 mm
+
+ ✓ |unit| tests/table.glassplace.test.ts > the player's glass asked with no margin (the lead's B1865, 4) > seed 1987: a taken place is answered no farther than the oracle's nearest free place (5 mm grid) and 20 mm 1ms
+ ✓ |unit| tests/table.glassplace.test.ts > the player's glass asked with no margin (the lead's B1865, 4) > seed 1987: the oracle's free is the let-go's: let go with no speed 5 mm over each oracle's place the glass comes to rest within 10 mm of it 341ms
+stdout | tests/table.glassplace.test.ts > the player's glass asked with no margin (the lead's B1865, 4) > seed 2: a free asked place is taken within 10 mm
+MEASURED seed 2, the glass in the hand, no margin: 213 places asked, 25 of them free by the oracle; of those 0 answered farther than 10 mm; the worst 0.0 mm: asked (0.2380, 0.3280) answered (0.2380, 0.3280)
+
+ ✓ |unit| tests/table.glassplace.test.ts > the player's glass asked with no margin (the lead's B1865, 4) > seed 2: a free asked place is taken within 10 mm 766ms
+stdout | tests/table.glassplace.test.ts > the player's glass asked with no margin (the lead's B1865, 4) > seed 2: a taken place is answered no farther than the oracle's nearest free place (5 mm grid) and 20 mm
+MEASURED seed 2: 188 taken places asked (the oracle's grid holds 4011 free places); 0 answered farther than the oracle's place and 20 mm; the worst: asked (-0.1600, 0.2800) answered (-0.2358, 0.0949) 200.0 mm off, the oracle's (-0.2350, 0.0950) 199.6 mm off, 0.4 mm over; the farthest answer 331.0 mm: asked (-0.1600, 0.4400) answered (0.1498, 0.3236), the oracle's (0.1500, 0.3200) 332.4 mm off; from ask to answer over the 188: the middle 119.0 mm, the 90th in 100 230.0 mm, the worst 331.0 mm; 0 of the 213 asks lie over the rail or off the felt
+
+stdout | tests/table.glassplace.test.ts > the player's glass asked with no margin (the lead's B1865, 4) > seed 2: the oracle's free is the let-go's: let go with no speed 5 mm over each oracle's place the glass comes to rest within 10 mm of it
+MEASURED seed 2: 60 oracle's places let go over; 0 rest farther than 10 mm; the worst 0.0 mm
+
+ ✓ |unit| tests/table.glassplace.test.ts > the player's glass asked with no margin (the lead's B1865, 4) > seed 2: a taken place is answered no farther than the oracle's nearest free place (5 mm grid) and 20 mm 1ms
+ ✓ |unit| tests/table.glassplace.test.ts > the player's glass asked with no margin (the lead's B1865, 4) > seed 2: the oracle's free is the let-go's: let go with no speed 5 mm over each oracle's place the glass comes to rest within 10 mm of it 163ms
+stdout | tests/table.glassplace.test.ts > the player's glass asked with no margin (the lead's B1865, 4) > seed 5: a free asked place is taken within 10 mm
+MEASURED seed 5, the glass in the hand, no margin: 213 places asked, 25 of them free by the oracle; of those 0 answered farther than 10 mm; the worst 0.0 mm: asked (0.2380, 0.3280) answered (0.2380, 0.3280)
+
+ ✓ |unit| tests/table.glassplace.test.ts > the player's glass asked with no margin (the lead's B1865, 4) > seed 5: a free asked place is taken within 10 mm 468ms
+stdout | tests/table.glassplace.test.ts > the player's glass asked with no margin (the lead's B1865, 4) > seed 5: a taken place is answered no farther than the oracle's nearest free place (5 mm grid) and 20 mm
+MEASURED seed 5: 188 taken places asked (the oracle's grid holds 4011 free places); 0 answered farther than the oracle's place and 20 mm; the worst: asked (-0.1600, 0.2800) answered (-0.2358, 0.0949) 200.0 mm off, the oracle's (-0.2350, 0.0950) 199.6 mm off, 0.4 mm over; the farthest answer 331.0 mm: asked (-0.1600, 0.4400) answered (0.1498, 0.3236), the oracle's (0.1500, 0.3200) 332.4 mm off; from ask to answer over the 188: the middle 119.0 mm, the 90th in 100 230.0 mm, the worst 331.0 mm; 0 of the 213 asks lie over the rail or off the felt
+
+stdout | tests/table.glassplace.test.ts > the player's glass asked with no margin (the lead's B1865, 4) > seed 5: the oracle's free is the let-go's: let go with no speed 5 mm over each oracle's place the glass comes to rest within 10 mm of it
+MEASURED seed 5: 60 oracle's places let go over; 0 rest farther than 10 mm; the worst 0.0 mm
+
+ ✓ |unit| tests/table.glassplace.test.ts > the player's glass asked with no margin (the lead's B1865, 4) > seed 5: a taken place is answered no farther than the oracle's nearest free place (5 mm grid) and 20 mm 1ms
+ ✓ |unit| tests/table.glassplace.test.ts > the player's glass asked with no margin (the lead's B1865, 4) > seed 5: the oracle's free is the let-go's: let go with no speed 5 mm over each oracle's place the glass comes to rest within 10 mm of it 141ms
+stdout | tests/table.glassplace.test.ts > the player's glass asked with no margin (the lead's B1865, 4) > seed 9: a free asked place is taken within 10 mm
+MEASURED seed 9, the glass in the hand, no margin: 213 places asked, 25 of them free by the oracle; of those 0 answered farther than 10 mm; the worst 0.0 mm: asked (0.2380, 0.3280) answered (0.2380, 0.3280)
+
+ ✓ |unit| tests/table.glassplace.test.ts > the player's glass asked with no margin (the lead's B1865, 4) > seed 9: a free asked place is taken within 10 mm 517ms
+stdout | tests/table.glassplace.test.ts > the player's glass asked with no margin (the lead's B1865, 4) > seed 9: a taken place is answered no farther than the oracle's nearest free place (5 mm grid) and 20 mm
+MEASURED seed 9: 188 taken places asked (the oracle's grid holds 4011 free places); 0 answered farther than the oracle's place and 20 mm; the worst: asked (-0.1600, 0.2800) answered (-0.2358, 0.0949) 200.0 mm off, the oracle's (-0.2350, 0.0950) 199.6 mm off, 0.4 mm over; the farthest answer 331.0 mm: asked (-0.1600, 0.4400) answered (0.1498, 0.3236), the oracle's (0.1500, 0.3200) 332.4 mm off; from ask to answer over the 188: the middle 119.0 mm, the 90th in 100 230.0 mm, the worst 331.0 mm; 0 of the 213 asks lie over the rail or off the felt
+
+stdout | tests/table.glassplace.test.ts > the player's glass asked with no margin (the lead's B1865, 4) > seed 9: the oracle's free is the let-go's: let go with no speed 5 mm over each oracle's place the glass comes to rest within 10 mm of it
+MEASURED seed 9: 60 oracle's places let go over; 0 rest farther than 10 mm; the worst 0.0 mm
+
+ ✓ |unit| tests/table.glassplace.test.ts > the player's glass asked with no margin (the lead's B1865, 4) > seed 9: a taken place is answered no farther than the oracle's nearest free place (5 mm grid) and 20 mm 1ms
+ ✓ |unit| tests/table.glassplace.test.ts > the player's glass asked with no margin (the lead's B1865, 4) > seed 9: the oracle's free is the let-go's: let go with no speed 5 mm over each oracle's place the glass comes to rest within 10 mm of it 183ms
+stdout | tests/table.refund-column.test.ts > returns the collected price once, with no intersection from grip through landing
+REFUND COLUMN {
+  charges: [ [ 806, 50 ], [ 1584, 50 ], [ 2631, 50 ], [ 3291, 50 ] ],
+  refunds: [ [ 3859, 50 ] ],
+  taken: [
+    'stack.You.19',
+    'stack.You.18',
+    'stack.You.17',
+    'stack.You.16',
+    'stack.You.15'
+  ],
+  back: [
+    'stack.You.15',
+    'stack.You.16',
+    'stack.You.17',
+    'stack.You.18',
+    'stack.You.19'
+  ],
+  out: 600,
+  held: 75,
+  flights: 67,
+  stride: 0.04783139741229114,
+  overlap: 0
+}
+
+ ✓ |unit| tests/table.refund-column.test.ts > returns the collected price once, with no intersection from grip through landing 22793ms
+stdout | tests/table.reserve-price.test.ts > Sal takes one ten directly from the rail for a lighter without breaking the player's roll
+RESERVE PRICE {
+  buy: 48568,
+  events: [ 'money_spent' ],
+  receipts: [ 'stack.Vince.6' ],
+  touch: 48692,
+  release: 48812,
+  rides: 120,
+  gap: 0.012000095691917618,
+  flying: 49022,
+  landed: 49101,
+  through: 54168
+}
+
+ ✓ |unit| tests/table.reserve-price.test.ts > Sal takes one ten directly from the rail for a lighter without breaking the player's roll 111294ms
+ ✓ |unit| tests/table.quarter-flight.test.ts > one close, no chain across a gap, no money/cards/keys, no other hand or occupied piece 4ms
+ ✓ |unit| tests/table.quarter-flight.test.ts > a mate alone hits first, repeats across ticks, distinct men, a miss and a new release 4ms
+ ✓ |unit| tests/table.quarter-flight.test.ts > a regrip or rest cancels provenance despite the hand's stale lastHeld 5ms
+ ✓ |unit| tests/table.quarter-flight.test.ts > if the primary vanishes no secondary stays held or inherits a throw 1ms
+ ✓ |unit| tests/table.quarter-flight.test.ts > early sleep of the primary cannot replay its hit or silence a still-flying mate 1ms
+ ✓ |unit| tests/table.quarter-flight.test.ts > early regrip of the primary cannot replay its hit or silence a still-flying mate 1ms
+ ✓ |unit| tests/table.quarter-flight.test.ts > passive hits after lost tracking cannot use even a same-tick lastHeld 1ms
+stdout | tests/bowl-clearance/rail.test.ts > rough: Vince takes his right hand around the rail both ways without losing his bowl
+rough 73898 wrist mm -684.0,809.2,206.1 step, top gap, outside gap mm 33.938 0.521 Infinity
+rough 73901 wrist mm -727.2,809.2,206.1 step, top gap, outside gap mm 43.193 0.521 Infinity
+rough 73905 wrist mm -775.1,809.2,206.1 step, top gap, outside gap mm 47.821 Infinity Infinity
+rough 73909 wrist mm -767.8,755.8,204.2 step, top gap, outside gap mm 53.900 Infinity 7.141
+rough 73913 wrist mm -756.8,707.6,201.2 step, top gap, outside gap mm 49.537 Infinity 12.364
+rough 74223 wrist mm -756.8,708.7,201.2 step, top gap, outside gap mm 39.136 Infinity 13.257
+rough 74226 wrist mm -767.8,758.3,204.2 step, top gap, outside gap mm 50.889 Infinity 9.058
+rough 74228 wrist mm -767.8,758.5,204.2 step, top gap, outside gap mm 0.127 Infinity 8.963
+rough 74230 wrist mm -775.1,813.5,206.1 step, top gap, outside gap mm 55.516 Infinity Infinity
+rough 74234 wrist mm -721.2,813.6,199.4 step, top gap, outside gap mm 54.229 4.959 Infinity
+rough 74238 wrist mm -672.6,813.8,193.4 step, top gap, outside gap mm 48.981 5.101 Infinity
+{
+  tier: 'rough',
+  vertices: 722,
+  first: 73888,
+  end: 74248,
+  under: 0,
+  minMM: 0.5206502490275982,
+  worst: 73901,
+  peakMM: 55.51588304291634,
+  peakAt: 74230,
+  carry: 305,
+  offMM: 0.00006416136670110001,
+  returned: true,
+  swept: 0,
+  lengthChangeMM: 0.00003171553736303068
+}
+
+ ✓ |unit| tests/bowl-clearance/rail.test.ts > rough: Vince takes his right hand around the rail both ways without losing his bowl 51176ms
+stdout | tests/bowl-clearance/rail.test.ts > film: Vince takes his right hand around the rail both ways without losing his bowl
+film 73898 wrist mm -684.0,809.2,206.1 step, top gap, outside gap mm 33.938 0.521 Infinity
+film 73901 wrist mm -727.2,809.2,206.1 step, top gap, outside gap mm 43.193 0.521 Infinity
+film 73905 wrist mm -775.1,809.2,206.1 step, top gap, outside gap mm 47.821 Infinity Infinity
+film 73909 wrist mm -767.8,755.8,204.2 step, top gap, outside gap mm 53.900 Infinity 7.132
+film 73913 wrist mm -756.8,707.6,201.2 step, top gap, outside gap mm 49.537 Infinity 12.978
+film 74223 wrist mm -756.8,708.7,201.2 step, top gap, outside gap mm 39.136 Infinity 13.934
+film 74226 wrist mm -767.8,758.3,204.2 step, top gap, outside gap mm 50.889 Infinity 8.620
+film 74228 wrist mm -767.8,758.5,204.2 step, top gap, outside gap mm 0.127 Infinity 8.544
+film 74230 wrist mm -775.1,813.5,206.1 step, top gap, outside gap mm 55.516 Infinity Infinity
+film 74234 wrist mm -721.2,813.6,199.4 step, top gap, outside gap mm 54.229 4.959 Infinity
+film 74238 wrist mm -672.6,813.8,193.4 step, top gap, outside gap mm 48.981 5.101 Infinity
+{
+  tier: 'film',
+  vertices: 1264,
+  first: 73888,
+  end: 74248,
+  under: 0,
+  minMM: 0.5206502490275982,
+  worst: 73901,
+  peakMM: 55.51588304291634,
+  peakAt: 74230,
+  carry: 305,
+  offMM: 0.00006416136670110001,
+  returned: true,
+  swept: 0,
+  lengthChangeMM: 0.00003171553736303068
+}
+
+ ✓ |unit| tests/bowl-clearance/rail.test.ts > film: Vince takes his right hand around the rail both ways without losing his bowl 41485ms
+stdout | tests/table.price-grip.test.ts > the lighter's price stays visible in Sal's palm through his release, once
+PRICE GRIP {
+  spends: [ 10 ],
+  receipts: [ 'stack.You.14' ],
+  touch: 900,
+  release: 1020,
+  away: 1021,
+  rides: 120,
+  missing: 0,
+  gripMm: 12.000098681024436
+}
+
+ ✓ |unit| tests/table.price-grip.test.ts > the lighter's price stays visible in Sal's palm through his release, once 12184ms
+ ✓ |unit| tests/table.reserve-wager.test.ts > after winning a reserve pile, the next mouse ante takes the exact ten from the felt 25907ms
+ ✓ |unit| tests/table.reserve-wager.test.ts > after winning a reserve pile, the next mouse ante takes the exact ten from the rail 21082ms
+stdout | tests/stray-stack-deadline/deadline.test.ts > returns loose $10 within §7 from first exit: right toward 1.4, 0.9
+{
+  hand: 'right',
+  x: 1.4,
+  z: 0.9,
+  exit: 1419,
+  floor: 1500,
+  pickup: 1509,
+  flight: 1557,
+  stable: 1599,
+  elapsed: 180,
+  limit: 180
+}
+
+ ✓ |unit| tests/stray-stack-deadline/deadline.test.ts > returns loose $10 within §7 from first exit: right toward 1.4, 0.9 5792ms
+stdout | tests/stray-stack-deadline/deadline.test.ts > returns loose $10 within §7 from first exit: left toward -1.4, 1.1
+{
+  hand: 'left',
+  x: -1.4,
+  z: 1.1,
+  exit: 1383,
+  floor: 1462,
+  pickup: 1469,
+  flight: 1534,
+  stable: 1563,
+  elapsed: 180,
+  limit: 180
+}
+
+ ✓ |unit| tests/stray-stack-deadline/deadline.test.ts > returns loose $10 within §7 from first exit: left toward -1.4, 1.1 2807ms
+stdout | tests/stray-stack-deadline/deadline.test.ts > returns loose $10 within §7 from first exit: right toward 0.6, -1.1
+{
+  hand: 'right',
+  x: 0.6,
+  z: -1.1,
+  exit: 1408,
+  floor: 1497,
+  pickup: 1506,
+  flight: 1547,
+  stable: 1588,
+  elapsed: 180,
+  limit: 180
+}
+
+ ✓ |unit| tests/stray-stack-deadline/deadline.test.ts > returns loose $10 within §7 from first exit: right toward 0.6, -1.1 2181ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/men.reserve-payment.test.ts > Donnie: both reserve piles, wrist and physical grip through release
+ FAIL  |unit| tests/men.reserve-payment.test.ts > Donnie: both reserve piles, grip and landing on film
+AssertionError: Donnie at 62317: expected +0 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ checkPayments tests/men.reserve-payment.test.ts:137:34
+    135|         if (t <= since || landed.size === count) continue;
+    136|         const group = w.things.list.filter(o => o.kind === "stack" && …
+    137|         expect(group.length, at).toBe(count);
+       |                                  ^
+    138|         const held = t >= touch && t <= release;
+    139|         const pads = held ? skin() : [];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |unit| tests/men.reserve-payment.test.ts > Vince: both reserve piles, wrist and physical grip through release
+AssertionError: every stack of 78636: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ checkPayments tests/men.reserve-payment.test.ts:221:54
+    219|         }
+    220|       }
+    221|       expect(landed.size, "every stack of " + since).toBe(count);
+       |                                                      ^
+    222|     }
+    223|     // B9016: the slide after transfer belongs to the table. Report it
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |unit| tests/men.reserve-payment.test.ts > Vince: separate right rail layers on the six-stack raise, rough
+AssertionError: rough 61189: expected +0 to be 6 // Object.is equality
+
+- Expected
++ Received
+
+- 6
++ 0
+
+ ❯ tests/men.reserve-payment.test.ts:277:30
+    275|       if (t < 61189 || landed.size === 6) continue;
+    276|       const all = w.things.list.filter(o => o.kind === "stack" && o.da…
+    277|       expect(all.length, at).toBe(6);
+       |                              ^
+    278|       const pads = t >= 61204 && t <= 61256 ? skin() : [];
+    279|       const boxes: Box[] = [];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |unit| tests/men.reserve-payment.test.ts > Vince: separate right rail layers on the six-stack raise, film
+AssertionError: film 61189: expected +0 to be 6 // Object.is equality
+
+- Expected
++ Received
+
+- 6
++ 0
+
+ ❯ tests/men.reserve-payment.test.ts:277:30
+    275|       if (t < 61189 || landed.size === 6) continue;
+    276|       const all = w.things.list.filter(o => o.kind === "stack" && o.da…
+    277|       expect(all.length, at).toBe(6);
+       |                              ^
+    278|       const pads = t >= 61204 && t <= 61256 ? skin() : [];
+    279|       const boxes: Box[] = [];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+
+ Test Files  1 failed | 15 passed (16)
+      Tests  5 failed | 164 passed (169)
+   Start at  14:22:59
+   Duration  1293.62s (transform 6.80s, setup 0ms, import 20.69s, tests 1269.24s, environment 2ms)
+
