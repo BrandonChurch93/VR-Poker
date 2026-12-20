@@ -1,0 +1,90 @@
+ RUN  v4.1.12 <checkout>
+stdout | tests/pot-flight/payment.test.ts > Vince reserve raise, rough
+{
+  tier: 'rough',
+  who: 'Vince',
+  since: 61012,
+  touches: Set(2) { 61028, 61036 },
+  release: 61080,
+  land: Map(6) {
+    'stack.Donnie.11' => 61093,
+    'stack.You.8' => 61098,
+    'stack.You.11' => 61097,
+    'stack.Vince.12' => 61098,
+    'stack.Vince.13' => 61100,
+    'stack.Sal.12' => 61096
+  },
+  longest: 0.05922837157984339,
+  held: [],
+  props: [],
+  count: 0,
+  hits: [],
+  outside: [],
+  intervals: 0,
+  sweep: []
+}
+ ✓ |unit| tests/pot-flight/payment.test.ts > Vince reserve raise, rough 36433ms
+stdout | tests/pot-flight/payment.test.ts > Donnie reserve ante, rough
+{
+  tier: 'rough',
+  who: 'Donnie',
+  since: 81636,
+  touches: Set(1) { 81664 },
+  release: 81692,
+  land: Map(1) { 'stack.Vince.14' => 81711 },
+  longest: 0.05826272216144976,
+  held: [],
+  props: [],
+  count: 0,
+  hits: [],
+  outside: [],
+  intervals: 0,
+  sweep: []
+}
+ ✓ |unit| tests/pot-flight/payment.test.ts > Donnie reserve ante, rough 57832ms
+stdout | tests/pot-flight/payment.test.ts > Vince reserve raise, film
+{
+  tier: 'film',
+  who: 'Vince',
+  since: 61012,
+  touches: Set(2) { 61028, 61036 },
+  release: 61080,
+  land: Map(6) {
+    'stack.Donnie.11' => 61093,
+    'stack.You.8' => 61098,
+    'stack.You.11' => 61097,
+    'stack.Vince.12' => 61098,
+    'stack.Vince.13' => 61100,
+    'stack.Sal.12' => 61096
+  },
+  longest: 0.05922837157984339,
+  held: [],
+  props: [],
+  count: 0,
+  hits: [],
+  outside: [],
+  intervals: 0,
+  sweep: []
+}
+ ✓ |unit| tests/pot-flight/payment.test.ts > Vince reserve raise, film 30540ms
+stdout | tests/pot-flight/payment.test.ts > Donnie reserve ante, film
+{
+  tier: 'film',
+  who: 'Donnie',
+  since: 81636,
+  touches: Set(1) { 81664 },
+  release: 81692,
+  land: Map(1) { 'stack.Vince.14' => 81711 },
+  longest: 0.05825474454918953,
+  held: [],
+  props: [],
+  count: 0,
+  hits: [],
+  outside: [],
+  intervals: 0,
+  sweep: []
+}
+ ✓ |unit| tests/pot-flight/payment.test.ts > Donnie reserve ante, film 51947ms
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Duration  182.58s (transform 4.52s, setup 0ms, import 5.64s, tests 176.75s, environment 0ms)
