@@ -32,6 +32,7 @@ it.each(["mouse", "scripted"])("%s: lose the bankroll, stake the ring and hear b
   const ring = w.things.list.find(t => t.kind === "keys")!;
   const moves: number[] = [], events: GameEvent[] = [];
   const answer = replies(w, "B12");
+  let total = config.game.startMoney + 3 * config.game.menStartMoney;
   let caught = -1, released = -1, settled = -1, physical = false;
   function step(count: number, stop = () => false) {
     for (let i = 0; i < count && !stop(); i++) {
@@ -39,7 +40,13 @@ it.each(["mouse", "scripted"])("%s: lose the bankroll, stake the ring and hear b
       e.step(1);
       if (w.hands.autoplay || (physical && e.lastInputs!.presses.length))
         throw Error("Non-hand input at " + tick);
-      if (w.game.view!.totalDollars !== 800) throw Error("Cash at " + tick);
+      for (const a of w.game.happenings) if (a.kind === "man_tops_up") {
+        expect(a.dollars).toBe(config.game.menTopUp);
+        total += a.dollars;
+      }
+      const v = w.game.view!;
+      if (v.totalDollars !== total || Object.values(v.seats).reduce((s, p) => s + p.dollars, v.potDollars) !== total)
+        throw Error("Cash at " + tick);
       for (const m of w.hands.moves) if (m.do === "stake_keys") moves.push(tick);
       events.push(...w.game.happenings);
       answer.sample();
@@ -98,7 +105,7 @@ it.each(["mouse", "scripted"])("%s: lose the bankroll, stake the ring and hear b
     answer.verify("B12.10", moves[0]);
   } finally {
     console.log(JSON.stringify({ driver, caught, released, settled, moves, tick: w.tick,
-      events: events.filter(a => /^(keys_|out_of_money|hand_ended|move_refused)/.test(a.kind)),
+      events: events.filter(a => /^(keys_|man_tops_up|out_of_money|hand_ended|move_refused)/.test(a.kind)),
       answers: answer.report(), pending: w.game.pending, skipped: script.skipped }));
   }
 }, 120_000);
