@@ -163,6 +163,19 @@ it("printed orders, a held lighter at a resting fuse, real returns, fold, payout
     point([-.12,config.seat.tableHeightM,.36]);button(false);step(420);
     mark("laid",a.p.slice());
     expect(a).toMatchObject({asleep:true,where:"table",heldBy:null,data:{on:"felt"}});
+    // With the long fuse pointing towards the seat the tip is below the
+    // picture. Look down by dragging empty space, before taking the lighter.
+    function moveTo(a:number,b:number,n:number) {
+      const sx=x,sy=y;
+      inputs.push([w.tick,"look",a,b,n]);
+      for(let i=1;i<=n;i++) {
+        x=sx+(a-sx)*i/n;y=sy+(b-sy)*i/n;
+        send({type:"move",x,y});step(1);
+      }
+    }
+    moveTo(.9,.95,5);button(true);moveTo(.9,.77,20);button(false,5);
+    mark("look",mouse.screenOf(gap().fuse));
+    expect(holds()).toEqual([null,null]);
     tap("switch");take("lighter","left");
     expect(holds()).toEqual([b.id,null]);expect(jolts).toHaveLength(0);
     const far:Vec3=[...b.p], served:Vec3=[...a.p];
