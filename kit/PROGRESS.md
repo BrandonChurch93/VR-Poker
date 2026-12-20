@@ -8,6 +8,8 @@ Volume 3 starts at Status 1021. [Volume 2: Status 931 to 1020](journal/PROGRESS-
 
 ## Status
 
+Status 1055, Dec 20, 2026, 12:23 PM MT. Decision needed: None. Delivered directly with Working Looks 3139 and 3140 and Preview 01. Sal refused one ten on a twenty-dollar call; the player took it back. The fast path paid exactly once, but on the slow retry one ten missed the line. Private desktop test, not a change to live T8. Routine notification suppressed, none held.
+
 Status 1054, Dec 20, 2026, 12:12 PM MT. Decision needed: None. Delivered directly with Working Looks 3137 and 3138 and Preview 01. One card traded, a short call refused without taking the turn, a single $20 retry, Sal's nines won $140, then the next ante. Desktop development build, not a public update or hardware test. Routine notification suppressed. Nothing held.
 
 Status 1053, Dec 20, 2026, 12:02 PM MT. Decision needed: None. Delivered directly with Working Looks 3134 to 3136 and Preview 01. Quarters, a single ante, then picking out the two of spades. The two payment orders proved why the handoff as well as the balance matters. Local gameplay, not a public refresh or a Quest test. No further charge or held notice.
@@ -122,6 +124,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 1055. VR Poker - Working Look 3139 - Sal waves back a short bet (72da4da9e9e5), 3140 - One ten outside the line (9296fa234f2e), B14684 on 4b3d4901c, 800x450 JPGs, ticks 9410 and 10095. Attached VR Poker - Preview 01 - One Whole Hand - 1280x720, 167 s, earlier play, not this test.
+
 - Status 1054. VR Poker - Working Look 3137 - The ten of diamonds after the draw (185d09d8717d) and 3138 - Sal wins with nines (eb75a98b4417), B14674 4b3d4901c, 896x504 JPGs. Attached earlier VR Poker - Preview 01 - One Whole Hand - 1280x720, not a recording of this test.
 
 - Status 1053. VR Poker - Working Look 3134 - Quarters loose on the felt (92f1de47ecd8) and 3135 - Five cards after one ante (2867748df466), B14665 ec7b7ff50, 800x450. 3136 - Picking out the two of spades (bdf86b7e29e0), B14674 4b3d4901c, 896x504. Desktop JPGs across two visits. Also attached VR Poker - Preview 01 - One Whole Hand - 1280x720, earlier footage.
@@ -197,13 +201,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 20, 2026, 12:13 PM MT
+- Tick: Dec 20, 2026, 12:27 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 335 h 44 min (open); phase 4 335 h 44 min (open); phase 5 335 h 44 min (open); phase 6 110 h 59 min (open); phase 7 110 h 59 min (open).
-- Last status: Dec 20, 2026, 12:12 PM MT, 1 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 335 h 58 min (open); phase 4 335 h 58 min (open); phase 5 335 h 58 min (open); phase 6 111 h 13 min (open); phase 7 111 h 13 min (open).
+- Last status: Dec 20, 2026, 12:23 PM MT, 3 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -260,6 +264,8 @@ Dec 16, 3:33 AM MT, MEASURED at b36a6909d on the gameplay branch. 1,716 built an
 Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 37 Sal, 85 Vince, 72 Donnie, 4 player hands and 101 sound still marked stand-in. The entries include action and audio work and entries that need real proof before their state changes. No line is made built for being silent. Do not use this list as a quality score or as confirmation of a working full night.
 
 ## Sound
+
+- Dec 20, 12:25 PM MT. Gameplay 102296ac9 ledger: 842 records, 501 eleven_v4 calls for 16,909 plus 341 effects for 8,498. Total 25,407 of 25,000, 407 over. The older 757-row main ledger is not the total, nor is the 26,400 in config spending authority. No further charges. Still 22 wordless F1 pieces and tape.load outstanding.
 
 - Dec 20, 9:01 AM MT. MEASURED B14447 ledger df6b06200: parsed quoted CSV; 842 records, 0 discrepancies against every running total. 501 eleven_v4 voice charges for 16,909; 341 effects for 8,498. Total 25,407 of 25,000, 407 over. Includes 4,162 credits for 117 unused takes per audio/records/PHASE5-GATE.md:77. No paid call; 26,400 in the gameplay configuration is not authority. B14431 tries earlier loading of an existing line, with no new recording.
 
@@ -411,6 +417,9 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 [Earlier look lock: Volume 1](journal/PROGRESS-0001-0930.md#look-lock).
 
 ## Decisions made by the Builder
+
+- B14683 to 86. Recheck Donnie's mustache at the actual beginning of each line in D1.m04. Cancel the unspoken tail only, return the reservation if it never began and leave live speech to the existing interruption rules. Retain the script and addendum 014. Independently check both missed lines through two whole nights. Do not count a refused short bet as a completed retry or a sparse, time-limited run as release evidence.
+- B14687 to 91. Time a lost player card from the first crossing, not just pickup; protect a held card, intentional moves and the deck. B14688 replay a refused call with both tens well within the line through the next ante. Split original full-input nights, live sound and browser seat checks across independent machines; preserve every original assertion and timeout.
 
 - B14681 and B14682, Dec 20, 12:14 PM MT. Test the mustache exchange with a cut and a restoration before the draw, then at the actual line boundaries. Distinguish an already playing line (normal word-end interruption) from words that must not start. Independently verify the two unsaid Sal replies on c775a43e7 before taking them to gameplay. Do not change the script, delays or original tests.
 
@@ -651,6 +660,11 @@ His words, with the date and where they came from: this chat, or the manager quo
 
 ## Probe results
 
+- B14591 MEASURED 7fbc86e34, external 113-minute cutoff at 12:22:42 PM MT, npm test exit 124 (raw ac9c22c00547, inputs cd55b526e56b, inventory f86e7caf9ce8). Deduplicated 241 rows to 221 of 1,780 files: 201 green, 19 red and one Vince collection error. 4,037 cases: 60 failed, 14 skipped, 3 todo, 3,960 passes by subtraction. No result for 1,559 files including all 33 nights and 93 browser tests. Sparse checkout missed kit/07, out/night and Tripo metadata. Keep failures until reproduced or resolved with inputs.
+- B14681 seed 2 receipt 204a736efac3: cut at 6672, G5.05 6685 to 6896 followed by stale D1.11 at 6896; cut at 6871 between lines followed by stale D1.12 at 6872. B14682 fac5e031947f on c775a43e7: clean typecheck, 74/74 dialogue, 5/5 shop.wiring and shaders 2/2. Stress wait 133.38 s, boombox 571 ticks vs 228 remains open. B14683 bundle 4e68293e855c / report e869220ae5aa: all seven new tests failed before the change; 92/92 after, plus a selected 014 siren check, not the whole siren suite.
+- B14684 ec50fc1faf38, Chrome 159, seed 1987 on clean 4b3d4901c. Trusted inputs 136/136 fast and 157/157 recovery. Pickup 9342 and one call 9546, wallet $170 to $150, pot $100 to $120. Short refusal 9374 kept turn and cash; Sal gesture 9376 to 9423, nudge 9616. E reclaimed that ten at 9621 and both by 9830. Reoffer .11 at radius .16932 outside .160, .10 inside; no debit through 10215. Only fast path completed. B14685 1d5d2fa23b57: 153/153; lighter and tonic refunded at 3258; held roll reserved $10 at 8224.
+- B14686 MEASURED 7d6d19a9e922 clean 102296ac9, typecheck exit zero 14.403 s, 81/81 in seven files. Room shaders 2/2: rough 142 compiled, 71 linked; film 216/108; zero shader/console/GL errors. Two scripted seed 2 nights, 12 hands each, kept_keys at 67305 and 65977; no refused inputs or stale speech. Cut at 6672 prevented the exchange; after D1.11 ran 6635 to 6827, cut 6871 prevented D1.12 without erasing the first line.
+
 - B14680 MEASURED 57a197e9f13d, bundle bc48c6560f14. On seed 1987 before the change: spray at 1560, growth 1562, false bald remark G4.04 at 1649; clippers 1516, growth 1560, G5.01 and G5.02 still began at 2195 and 2422. Red 3 failures, 2 controls passed. Four lines in src/talk/triggers.ts check salBald before the first line; five new cases in tests/tonic-replies/queued.test.ts. Builder logs tsc exit 0, 74/74 across six files, 3 selected shop cases passed (15 outside selection). Both stale starts gone; controls, once-only reservations and a begun exchange checked. B14682 independent repeat open.
 - B14679 MEASURED fd343fb3651f on 4b3d4901c with inputs restored: original tools.gate 32/32 and table.touchlate 6/6, but faces.head.vince 32 passes, 5 expected failures and 10 genuine failures on toothpick checks, film and rough. No longer a collection error on this run. Keep for the Tripo quality round; no change of head, model or test.
 
@@ -832,6 +846,8 @@ none
 
 ## Open items
 
+- Dec 20, 12:27 PM MT. B14687 STATED lost card back in 142 of 180 ticks vs 286 before; check neighbors, clean tree and shaders before integration. B14690 STATED original livesound.played 17/17 with inputs, sound.things 33/34, card.0 cannot be held at step 3. Verify an actual dealt card without relaxing the deck. Original suite red/incomplete, shop timing, siren, acting and reach, 23 sound rows, signed-out immersive entry and physical headset, comparisons, recording guide and reviews remain open. No fourth attempt at closed trials. No local builds, renders, disk removal, paid work or change of public address.
+
 - Dec 20, 12:14 PM MT. B14681 STATED that a cut between two lines can let D1.12 start with Donnie's mustache already cut; check trace and resolve before a new exchange line can start. B14678 pickup, B14682 independent verification and B14591 full original run still open. No release or review claim. Latest parts inventory 1,815 built of 1,838, not an overall score.
 
 - Dec 20, 12:10 PM MT. B14674 completed but second pickup needs B14678. No commerce mismatch shown by B14676, and no lost history shown by B14677. Neither result turns the original failures green. Require full-input logs for B14679 and a pre-change witness for B14680. Keep the unrelated 120 s original timeout, visual issues and old timings visible. B14591 still running and red. T8 unchanged.
@@ -935,6 +951,8 @@ none
 7. Asked Dec 4, 2026, about 2:40 PM MT (Status 106; B349, 4), ANSWERED by Brandon on Dec 4, 2026, 3:55 PM MT, as (c): he makes the models in Tripo himself from nine stand-alone pictures and sends the files back in this chat (Notes from Brandon; B356; Status 110). What follows is the question as it stood. It holds nothing: the trial runs on free open models meanwhile. Which way may the build use his Tripo subscription? (a) He adds Tripo Studio's connector (`https://msapi.tripo3d.ai/mcp`) to Perplexity as a custom connector and signs in; STATED by Tripo: it spends the Studio credits he already pays for, on a personal account. The lead recommends this. (b) He buys API credits (STATED by Tripo: Studio credits cannot be used for the API; about $0.20 to $0.40 a model) and enters the key in the secure form the lead opens, never in chat. (c) He makes the models himself in Tripo Studio from the pictures the lead attached with Status 107 (the files of Working Look 253 in one zip: front and back of each man in the multi-view box) and sends the model files back in this chat. New Dec 4, 2026, 3:18 PM MT (Status 108): the free demos shut after three shape-only meshes of Sal (STATED by the trial builder from the demo's own message: about 24 hours until its allowance returns), and no Tripo or Hugging Face credential is saved for this account and no Tripo connector is connected (MEASURED by the lead, 3:14 PM MT). So trial meshes of Vince and Donnie wait on this choice or on that day; Sal's trial and the hand-built road for all three men carry on. New fact, Dec 4, 2026, 3:46 PM MT (Status 109; B354): the free open model the trial runs on (Tencent's Hunyuan3D-2mv) may not have its output used or shown outside a territory that leaves out the European Union, the United Kingdom and South Korea (its licence, clauses 1(l) and 5(c), read by the lead), so nothing made from it can go on the public page; a generated starting point for a shipped man therefore needs his Tripo answer or another generator whose licence allows it. Tripo's own pages, read by the lead at 3:51 PM MT (STATED by Tripo): paid users hold the rights to use, modify, distribute and commercialise what they generate (https://www.tripo3d.ai/help/privacy-policy/how-to-use-tripo-models-commercially), with full commercial use and ownership of the output when the model is set to private (https://www.tripo3d.ai/product-doc/getting-started/pricing-credits); output of the free plan is not cleared for it; output may not be used to build a product that competes with Tripo's.
 
 ## Running jobs
+
+- Dec 20, 12:27 PM MT. B14591 stopped with exit 124. B14678 to 86 returned. B14687 isolated free-return change 829d2e053 under test; B14688 Chrome slow call retry; B14689 original 33 nights and separate game.night; B14690 original sounds and actual dealt-card playback; B14691 original seated browser subset. No lead build or render.
 
 - Dec 20, 12:14 PM MT. B14679 and 80 returned. B14591 unfiltered npm test on 7fbc86e34 still running (12:10 STATED 181 file rows, 3,410 cases, 56 failures); B14678 desktop pickup replay, B14681 D1.m04 input sequence, B14682 exact c775a43e7 typecheck, dialogue tests and isolated room shaders. No local builds or renders.
 
@@ -1043,6 +1061,8 @@ none
 [Earlier running jobs: Volume 2](journal/PROGRESS-0931-1020.md#running-jobs). [Earlier running jobs: Volume 1](journal/PROGRESS-0001-0930.md#running-jobs).
 
 ## Running agents
+
+- Dec 20, 12:27 PM MT, supersedes prior. Five plus lead. Check / stop MT or earlier cumulative cap: stray_card_builder B14687 12:43 / 1:31 PM, sole src/scenes/table and tests/stray-card-deadline on agent/stray-card-deadline; cash_browser_player B14688 12:40 / 12:50; roll_join_verifier B14689 12:42 / 1:45; reply_merge_runner B14690 12:42 / 1:04; seat_join_reviewer B14691 12:43 / 1:26. Last four read-only in separate sandboxes. unit_bridge_runner expired.
 
 - Dec 20, 12:14 PM MT, supersedes earlier. Four running plus lead. Check / stop or earlier cumulative cap: unit_bridge_runner B14591 12:16 / 12:23 (report by 12:29); cash_browser_player B14678 12:17 / 12:30; reply_merge_runner B14681 12:23 / 12:34; seat_join_reviewer B14682 12:23 / 12:33. roll_join_verifier idle after B14680. No open product writers.
 
@@ -1211,6 +1231,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 20, 12:25 PM MT. Journal 4add30f41859e83347ca6922aab5befd45926a6d. Gameplay fast-forward 4b3d4901c to B14680 c775a43e742576f751b1a4d056a806cb7a8d5fab at 12:19 then B14683 102296ac908477df9dd7aa1b2b77af571e6607ff tree 34e3b3ccb2eb505e1f7f9dfc9555bc1a117f12ba at 12:24:27, fetched and checked remotely 12:25:39. No gameplay join on main or replacement of T8.
+
 - Dec 20, 12:14 PM MT. Main b3f47ee4e8de12efaf8645b657e22151b73c45c7 before journal. B14680 local verification only c775a43e742576f751b1a4d056a806cb7a8d5fab tree 8495bf38193c408918c13639d8fef12e2b5cdd36, direct child of remote gameplay 4b3d4901ca6ea3753f75c2f5e083ce7616d703e4. No public replacement.
 
 - Dec 20, 12:10 PM MT. MEASURED fetched journal b3f47ee4e8de12efaf8645b657e22151b73c45c7 and gameplay 4b3d4901ca6ea3753f75c2f5e083ce7616d703e4. No product promoted to main or public replacement.
@@ -1298,6 +1320,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 [Earlier push log: Volume 2](journal/PROGRESS-0931-1020.md#push-log). [Earlier push log: Volume 1](journal/PROGRESS-0001-0930.md#push-log).
 
 ## Session log
+
+- Dec 20, 12:27 PM MT. Status 1055 at 12:23:59.644 PM MT, routine suppressed, nothing held. Next 12:34 to 12:53:59. Approved tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798 both lines, copy 15/15 at 12:26:54. No quality time used. Root 1,068 KiB free, /run 1,367,196 KiB free; journal and tiny receipts only, independent machines for builds and renders.
 
 - Dec 20, 12:14 PM MT. Status 1054 stamped 12:12:55.472, routine, none held. Next eligible 12:22:56, due by 12:42:55. Both branches and B14680 have approved tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. The out copy passed all 15 checks. Overnight build continues with isolated work only, no paid calls, no disk removal, no quality time used.
 
