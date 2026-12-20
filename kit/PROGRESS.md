@@ -8,6 +8,8 @@ Volume 3 starts at Status 1021. [Volume 2: Status 931 to 1020](journal/PROGRESS-
 
 ## Status
 
+Status 1031, Dec 20, 2026, 8:05 AM MT. Decision needed: None. Working Looks 3058 to 3060 and the prior Preview 01 delivered directly. The flare is not lit when the early assertion expects it. Checking the actual browser replay separately from the engine. Private a1607d7e6 combines the key pickup, immediate cash withdrawal and left extinguisher grip. Not a public update. Physical Quest 3 UNKNOWN. No phase completion or quality start.
+
 Status 1030, Dec 20, 2026, 7:54 AM MT. Decision needed: None. Delivered here with Working Looks 3054 through 3057 and earlier Preview 01. MEASURED the left hand can clear the full extinguisher rim in all six aim checks. Keys following a win and the extinguisher are separate candidates pending the combined checks. Sal's interrupted draw and the immediate cash take-back remain open. Public desktop T8 unchanged, real Quest 3 UNKNOWN. No phase completion or quality start.
 
 Status 1029, Dec 20, 2026, 7:43 AM MT. Decision needed: None. Delivered in chat. MEASURED a thrown player card returns free on ee080249a, one floor sound, same five. The protected deck case still fails as written. Cash take-back and keys are separate checks. Public T8 unchanged, physical Quest 3 UNKNOWN. No phase completion, paid call or grade.
@@ -74,6 +76,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Dec 20, 8:05 AM MT. Status 1031: VR Poker - Working Look 3058 - Sal takes payment; 3059 - Road flare lights the table; 3060 - Smoke after the flare burns out. Full 512x288 JPEGs, SHA-256 dac1c94ab0b4, 9e5ead1316e0, 9538f0b0c45c. Seed 1987, private Tripo d02b2c427, browser ticks 380, 950 and 2140. No claim these are from the cash candidate. Latest finished VR Poker - Preview 01 - One Whole Hand - 1280x720 also attached, earlier 167 s, 5010 frames and audio.
+
 - Dec 20, 7:54 AM MT. Status 1030 attached 3054 Left hand over the keys, 3055 Keys down beside the cash (560x315, SHA-256 3da52595c96e, 135ab9e1190b); 3056 Aiming the extinguisher at Sal, 3057 Aiming the extinguisher at Donnie (800x450, 4236b330bd5c, 39348223dbd2). Private Tripo checks, not a public refresh. The hand hides the ring in 3054. Preview 01 One Whole Hand at 1280x720, earlier, not from this change. 3053 held as the opening frame of the same test.
 
 - Dec 20, 7:43 AM MT. Status 1029. No newer frames at delivery. Earlier Working Looks 3050 Sal, 3051 Vince and 3052 Donnie expressions, 480x360 each, SHA-256 prefixes a5d32efa6523, f7d0b825626c, e9931ad7ab81. Reattached with VR Poker - Preview 01 - One Whole Hand - 1280x720 (167 s, 6a5c812fd63a). None shows the new card check.
@@ -102,13 +106,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 20, 2026, 7:55 AM MT
+- Tick: Dec 20, 2026, 8:05 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 331 h 26 min (open); phase 4 331 h 26 min (open); phase 5 331 h 26 min (open); phase 6 106 h 41 min (open); phase 7 106 h 41 min (open).
-- Last status: Dec 20, 2026, 7:54 AM MT, 1 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 331 h 35 min (open); phase 4 331 h 35 min (open); phase 5 331 h 35 min (open); phase 6 106 h 51 min (open); phase 7 106 h 51 min (open).
+- Last status: Dec 20, 2026, 8:05 AM MT, 0 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -165,6 +169,8 @@ Dec 16, 3:33 AM MT, MEASURED at b36a6909d on the gameplay branch. 1,716 built an
 Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 37 Sal, 85 Vince, 72 Donnie, 4 player hands and 101 sound still marked stand-in. The entries include action and audio work and entries that need real proof before their state changes. No line is made built for being silent. Do not use this list as a quality score or as confirmation of a working full night.
 
 ## Sound
+
+- Dec 20, 8:05 AM MT. MEASURED a1607d7e6, not main: 842 rows, no sum mismatch; V4 501 / 16,909 and effects 341 / 8,498 = 25,407 of 25,000 (407 over). Includes 4,162 on 117 unkept rows per audio/records/PHASE5-GATE.md:77. No new call. Recounted the register: 1,815 built and 23 stand-ins of 1,838, not a percentage of completion.
 
 - Dec 20, 7:55 AM MT. Recounted the gameplay ledger at 2f74c7f16, not main: 842 entries, 501 V4 calls at 16,909 and 341 effects at 8,498, zero running-total differences. Total 25,407 of 25,000 (407 over), including 4,162 in 117 unkept rows per audio/records/PHASE5-GATE.md:77. 26,400 in config is not authority. No new call.
 
@@ -307,6 +313,16 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 
 ## Decisions made by the Builder
 
+- B14338. Join the first-tick cash retake only for verification. a1607d7e65829ad52b90f0362bd37669abb88545 tree 455882758eb34106d217dbe7ac89d8531f7106e1 parents 2f74c7f16 (key grip + left extinguisher) and ad670a9a5. Four paths relative to ee080249a: grips.ts, sources/mouse.ts and the two additive test folders. B14326-base, B14328-fit, B14338-cash incremental bundles 2077fed0c1d8, 0f77f910c30e, 7b8ba20c537b. Both new behaviours must keep working in the same game: a deliberate cash re-grip and an undisturbed real bet. No advance until clean combined tests, browser and both room shader checks.
+- B14337. Keep seed 7's no-money refusal and prove a separate genuine re-buy with cash after an unpaid expiry. Use a legal player action, not injected money. The distinct orderId at buying.ts:427 is not the provisional uid at 428. An unpaid order can release an unused bought.9. Check both fields, no receipt on the old order, one charge and delivery for the new one, the original glass refusal and the item cap. STATED first probe 1987 expired after 5325 ticks; not accepted as the required long wait.
+- B14336. #1245. Review a test-only split of immediate Call and Call with Sal already carrying the price. Keep all original physical-overlap checks and require both timings independently. No change to gameplay. Approved patch 9233023a2b12 for a separate local commit pending clean typecheck and evidence.
+- B14335. #27. Keep the unchanged failure at 380 and all renderer limits. Establish the live strike, last lit tick, burnout, last smoke and clear state with separate engine and browser readings. Do not make a flare appear before delivery just to meet an old recording cue.
+- B14334. Original #994 wants the displaced glass still away after 160 ticks. Check distance at the crossing, then the owner's pickup and return separately; never disable the normal recovery or declare a miss just because it came home later.
+- B14333. Investigate original #1447 and #1494 on the real controllers trajectory. Track the first permitted collection, pending draw, actual scheduled tick, first moving card, landing, sound, exit and refund. Test the two sides of the actual launch boundary without changing any existing tick, digest or deadline. Keep no-exit and exit results distinct. Delay and cancellation are different faults.
+- B14332. The ninth slot goes to unit_upper_runner after sal_walk_builder closes B14329. Read-only first: #1007 expired purchase, #1245 paid Call and #1030 controller clippers on 2f74c7f16. No pre-approved game change.
+- B14331. Accept measured interrupted-drink data only if the stock writer checks the same rows. Before proposing the separate inventory assertion, record the unchanged failure. Require all 36 original action names plus answer, both turns and the 14 act cues, exact 53 and 81 variants, both tiers. Retain the 2 mm bound, durations and B2906 expected failure. Demonstrate that a missing or swapped name fails. No generator edits.
+- B14329 result. End this method after the third correction. No fourth attempt and no merge. The new #199 observation runs in the opposite direction (deal, short idle, then sip) and must not be counted as fixed by the interrupted-sip contact sweep.
+
 - B14330. Separate clean test machines for the exact combined commit 2f74c7f1663e7f8d6a433adbe8b0e482ca885c59 (tree 2378aeff51196e6afe7895a8f98bd24f0854182c). Test original #55, #67, #207 and page.bust on the second. No new checkout, no alteration of the originals. Do not include B14322 yet.
 - B14329. Separate instrumentation from original tests of the Tripo Sal interrupted draw. A comparison such as 96/35 is observed motion vs ordinary motion in mm, not observed vs limit. Cut 8 flags over 60 mm and more than 60 above ordinary; cut 35 uses 30 above ordinary. Corrections 1 and 2 both failed. Compare film vectors with and without the turn before one last general fix. No fourth try, no old heads, test changes or retiming.
 
@@ -437,6 +453,15 @@ His words, with the date and where they came from: this chat, or the manager quo
 
 ## Probe results
 
+- Dec 20, 8:05 AM MT. MEASURED B14336 bundle ccc09253f5ee verifies against 2f74c7f16, one test path, +29/-8, one trailer, no whitespace errors. Commit 59aefcf96435339ec7f74831944a489a2c7aeede full diff d7d546e8dafb matches decompressed 9233023a2b12 exactly. Immediate Call still required at turn start +1, distinct carry Call required at collection +1. Both require the physical path, lossless books, single payment and delivery. Reread 1f285ac6dff5, old 0/1 and both cases 2/2. Typecheck no messages, exit 0 STATED. Await integrated receipts; not in gameplay yet.
+- Dec 20, 8:05 AM MT. B14335 correction STATED: the browser strike is 940, not the independent engine's 917. First lit state 941, dark at 2140, smoke zero at 2740. Verify fade and shape tail before judging #27. MEASURED approved copy 14 names, 15/15 checksums, 16/16 Git blobs. Same 4af43bbcb tree on main, ee080249a and a1607d7e6.
+
+- Dec 20, 8:03 AM MT. MEASURED B14321 ada8e3c5c630. All nine originals match d02b2c427. Raw browser results #27 to 31 and #12 to 15: 65 ordinary passes, four explicit skips in #29, one failed assertion, no suite/setup failure. #27 line 85 expected a visible flare at tick 380. Engine trace: ordered 30, paid state 32, delivered 827, struck 917, until 2117, zero light and smoke at 2717. The early failure is real. B14335 checks actual boundaries.
+- Dec 20, 8:03 AM MT. MEASURED B14332 diagnostics 48f8bc7731a5. Seed 7: eight $10 beers, unpaid lighter expires at 13087 with $30, wallet empty 16264, glass swept 17600, refused lighter 17602 and glass 19335. Seed 1987's ordinary cleanup 10238, debit 10349 and arrival 11106 do not prove re-buy after expiry. B14336 1f285ac6dff5 original red; proposed pair 2/2: debit 8716, collection 8840, Call at 8725 or 8841 paid next tick, one push and one delivery each. #1030 08e49f76cab4, two sets of 300 positions, smallest reported lower bounds for the current approach 178.224 and 129.836 mm; not all possible reaches.
+- Dec 20, 8:03 AM MT. MEASURED B14317 bad5944289cb acae30e63 typecheck 0, #55/67/207 28/28, page.bust 6/6, 40 adjacent and shaders 2/2 (rough 142/71, film 216/108, no shader errors); original #264 27/28. B14320 876e5bb57be9: six files 19 passes, 1119 farewell observations without early writing or standing; over at 842 and stood at 877. Not a physical headset. B14318 03671c5d4b92 #301 to 350: 48 files passed, 2 failed, 623 passes including 2 declared expected failures, 6 failed, 0 skipped. #312 discard count and #342 reserve payment remain red.
+- Dec 20, 7:59 AM MT. MEASURED B14327 d02b2c427: seven receipts, every original file SHA-256 matched. Browser remainder #47 to #53: far 6, wholehand 7, tools bed 3, browser 3, page 3, words pass 5 3, words3d 8; 33 passes, no failures, xfails, skips, todos or timeouts. Not the newer combined tree or a headset.
+- Dec 20, 7:58 AM MT. MEASURED B14324 receipt 09a7358221a2 #197 to #200: 7, 11, 5 and 13 pass, both failures in scene.sal.idle-start. Left wrist 96.3, 76.8, 76.1 and 75.2 mm, with corresponding ordinary motion 13.6, 13.2, 13.2 and 13.2. B14329 v3.log.gz 3705bb768e03: 2/2 failed in 5.74 s. At cut 8, turned sip.1 step +3: rough 107.6/40.9, film 110.7/40.9 mm. Straight sip.3 +4 film 124.7/58.3. Nothing from v1 through v3 applied.
+
 - Dec 20, 7:55 AM MT. MEASURED all 14 files on the out/ copy, 15/15 manifest hashes, 16/16 blobs matching tree 4af43bbcb (main and 2f74c7f16). Only mouse.ts, grips.ts and a new keys test differ from ee080249a. Final B14323 e089918ef06b supersedes interim: ee080249a original 8 pass/3 fail, cbc84e8c4 11/11 in 53.84 s, worst lower rim gap -4.122 to +0.912 mm, 3 aims with 401 blocked samples each to zero blocked in all 6. Both shaders pass. Typecheck STATED exit 0. Contact 65/65 and adjacent 30/30 on corresponding bytes before commit. B14317 agent reports seed 96 hand 4 empty then left held keys then released at 20576/20696/20916, $150 untouched. acae30e63 #55/67/207 28/28 and page.bust 6/6 STATED, awaiting logs.
 - Dec 20, 7:55 AM MT. B14329 v2 patch b1ca19d5a1c8, man e41be2b8dee7 and probe 571050e6614c. MEASURED +3 cut 8 turned: rough sip.1 107.6/40.9, film sip.1 110.7/40.9 and sip.3 121.4/40.9. Previous +5 and +26 no longer red. Film diagnostic 2d5a2a81a598: 288 samples. B14319 STATED 19m17s to regenerate Vince/Donnie rows, 41,796 + 6,192 cuts across two tiers, none beyond 2 mm; independent check pending.
 
@@ -477,6 +502,8 @@ none
 none
 
 ## Open items
+
+- Dec 20, 7:59 AM MT. #142, #288 and #199 remain open. B14284 on d02b2c427: #1447 1 pass, 8 failed before card.33 got its path at 3137; #1494 2 failed on a $10 debit at 2837 vs 2802. #994 10 pass and 1 failure at line 135: final glass displacement 0 vs more than 78 mm. In browser #27 distinguish the delivered flare from its strike, shape, room glow and smoke. Use ignition time as observed, not the test comment, for the extra witness; keep the original.
 
 - Dec 20, 7:55 AM MT. Original #264: withdrawal release 207, press 208, bet at 279 reported. Preserve the 72-tick commit window and don't intercept a fresh target. Await combined keys and extinguisher checks, Vince and Donnie row replay, #142/#288 and full browser receipts including #27 (flare missing). Preserve #131 timing, scripts, payouts and deck protection. No local builds or renders, 11,356 KiB free. Prior open list stands.
 
@@ -522,6 +549,11 @@ none
 
 ## Running jobs
 
+- Dec 20, 8:05 AM MT. B14325 solo film 9 still live at 466 s at 8:04:46; then rough 9, then browser 4 to 11. B14336 paired log received, owedbooks pending. B14337 last probe by 8:14, no further retry. Original bounds on the other jobs unchanged. Disk here 10,452 KiB available; keep work on the isolated machines.
+
+- Dec 20, 8:03 AM MT. B14321 originals finished. B14335 checks by 8:10. B14328 typecheck reported clean after restoring the tracked backed22.ts, seven unit files and shaders then B14334 by 8:33. B14338 cash branch retests and fresh control stills on one machine, independent key/card return checks after B14330/33 on another. B14336 sparse typecheck in progress, B14337 second route by 8:14. B14320 check 8:07; B14330/33 8:10; B14317/22/38, B14319/31 and B14332/36 8:12; B14327 by 8:18. No local render or build.
+- Dec 20, 7:59 AM MT. B14324 and B14329 finished. B14325 film 9 solo started 7:57, check 8:02; B14318/28 check 8:04; B14327 second group #54 to #60 started 7:58, check by 8:18, end 9:43. B14320 check 8:07, B14321 and B14330 8:10, B14317/22 and B14319/31 8:12. B14332 check 8:12, estimate 8:15, cutoff 8:33, end 9:46. No lead builds or renders, 11,136 KiB free, no cleanup.
+
 - Dec 20, 7:55 AM MT. B14318 then 28 check 8:04, stop 8:33. B14330 on same tree: allow 12 min each for #55/page.bust, 6 each #67/207; stop at twice or disk limit, check 8:10, end 9:44. B14317 acae30e63 remaining adjacent/shaders then B14322 check 8:12, fix end 8:42. B14329 film diagnostic finished 7:55, final patch expected by 8:00. B14319 check started 7:54:17, ETA 8:15 to 8:18, check 8:12, stop 9:30. B14324/25 check 8:02, B14327 8:05, B14320 8:07, B14321 8:10, original limits.
 
 - Dec 20, 7:51 AM MT. B14285, B14313, B14304, B14302 and B14314 reports received. B14318 #301 to 350 check by 8:04 end 8:33. B14324 due around 8:05, then B14325, check 8:02 end 9:22. B14319 sweeps, 56 min maximum each, rough STATED finished, film pending, end 9:30. B14320 restart/wrist/headset check by 8:07 end 9:29. B14321 shop/room check requested 7:51, end 9:27. B14327 table #48 started, first group 30 min, second 25 min, check 8:05 end 9:43. B14317 joined checks ETA 8:04 then B14322 by 8:42. B14323 final stream receipt pending; B14328 reassignment. B14326 probe and v1 received, check 8:02 fix by 8:40 end 9:42. No local builds or renders; 11,516 KiB free, shared memory full.
@@ -565,6 +597,11 @@ none
 [Earlier running jobs: Volume 2](journal/PROGRESS-0931-1020.md#running-jobs). [Earlier running jobs: Volume 1](journal/PROGRESS-0001-0930.md#running-jobs).
 
 ## Running agents
+
+- Dec 20, 8:05 AM MT. MEASURED the nine helpers in the 7:59 list all running. Only the lead clocks and pushes main. No retired agent restarted.
+
+- Dec 20, 8:03 AM MT. MEASURED all nine named in the preceding update running, ten including lead. B14333 goes to dealt_return_builder, B14334 to unit_bridge_runner. Only fuse_reach_builder owns mouse.ts. No change of assignment limit.
+- Dec 20, 7:59 AM MT. Lead plus unit_bridge_runner, unit_gap_runner, unit_upper_runner, session_browser_runner, shop_browser_runner, table_browser_runner, sip_contact_recorder, fuse_reach_builder and dealt_return_builder. Sal's B14329 ended without a commit. B14333/34 are lead investigations until a slot opens.
 
 - Dec 20, 7:55 AM MT. Eight continuous helpers: unit_bridge_runner, unit_gap_runner, session_browser_runner, shop_browser_runner, table_browser_runner, sip_contact_recorder, fuse_reach_builder, dealt_return_builder (B14323 done, now B14330 verification). Alternate the ninth slot between sal_walk_builder (only author, end 9:42) and unit_upper_runner (isolated verifier, end 9:46); one idle before the other starts. Only the lead clocks and pushes main.
 
@@ -667,6 +704,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 20, 8:05 AM MT. MEASURED remote main bc94e02e6 and gameplay ee080249a. Only the journal and clock go to main for Status 1031. a1607d7e6 and 59aefcf96 still local.
+
 - Dec 20, 7:55 AM MT. Remote main 57c66a397 and gameplay ee080249a verified. Main receives the record and clock only. Combined 2f74c7f16 stays local pending proof.
 
 - Dec 20, 7:43 AM MT. Verified remote main 4f354f86d and private gameplay ee080249a. e9b3e147b (keys) not yet joined. Main receives the Status 1029 record and clock only.
@@ -698,6 +737,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 [Earlier push log: Volume 2](journal/PROGRESS-0931-1020.md#push-log). [Earlier push log: Volume 1](journal/PROGRESS-0001-0930.md#push-log).
 
 ## Session log
+
+- Dec 20, 8:05 AM MT. Status 1031 directly delivered, clocked 8:05:00.700 AM MT. Routine suppression confirmed, nothing held. Next window 8:15:00.700 to 8:35:00.700 MT. Continued from the sparse journal and out/ copy. No review, publication, payment or grade.
 
 - Dec 20, 7:55 AM MT. Status 1030 delivered directly and clocked 7:54:25.042 AM MT; no resend. Routine suppression recorded, nothing held. Next window 8:04:25 to 8:24:25 MT. Rechecked the references via the safe copy; read the kit, clock and open assignments again. Lead journal only in the sparse checkout. No publish, change of review state, paid activity or quality start.
 
