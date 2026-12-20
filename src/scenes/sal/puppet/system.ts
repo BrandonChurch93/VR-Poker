@@ -203,6 +203,7 @@ const glassAtHand = (world: World, me: ManName): boolean => {
   const g = world.things.list.find(t => t.id === `glass.${me}`);
   if (!g || g.kind !== "glass" || g.owner !== me || g.where !== "table" || g.heldBy !== null ||
       g.data.on !== "felt" || g.data.broken || g.data.tip || g.data.path || tiltOf(g) >= 0.25) return false;
+  if (typeof g.data.fill !== "number" || !Number.isFinite(g.data.fill) || g.data.fill <= 0) return false;
   const [x, z] = placeOf(g.id).at;
   return hyp2(g.p[0] - x, g.p[2] - z) < kindOf("glass").size[0] / 2 ||
     (g.p[0] === g.data.glassRestX && g.p[2] === g.data.glassRestZ);
