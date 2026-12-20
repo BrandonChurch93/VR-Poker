@@ -19,7 +19,8 @@
 //      rim's lowest point at its nearest to the lips' point, and the glass's tilt. The lips' point is read twice:
 //      (a) from pipeline/blender/donnie/sip_aim.record.json, the build's own record of what it aimed at (it names
 //          the lips' file it read, that file's sha256 and where the copy came from, and each body file's sha256,
-//          which is checked against the file here);
+//          which is checked against the original export here. Vince's later variant pass is also replayed
+//          and compared byte for byte with the shipped files, including its fitted wrists and third sip);
 //      (b) from src/scenes/men/lips.measured.json when the tree has it (a joined tree, or the holds' own): then a
 //          head that moved the mouth and a body not built again since fail here by the bar.
 //      The bars' own numbers (B1195, B1266; said here, not tuned toward, B843 (2)): 6 mm and 60 degrees.
@@ -31,6 +32,7 @@
 //
 // It fails on the files before (e2b74020's bodies and actions.json, read by this same test on a scratch merge with
 // the heads' e8f72fa8 and the holds' 8a27c3bc, Dec 5, 2026, MEASURED; the record is beside the proofs).
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import * as THREE from "three";
@@ -65,7 +67,7 @@ type Man = "Donnie" | "Vince";
 /** Each man: his build's folder, the pose at the lips, how many sips his file holds, and the game's own join and seat. */
 const MEN: Record<Man, { folder: string; pose: string; sips: number; join: (a: never) => unknown; seat: (m: never, c: typeof config) => void }> = {
   Donnie: { folder: "donnie", pose: "glass_sip", sips: 3, join: joinDonnie as never, seat: seatDonnie as never },
-  Vince: { folder: "vince", pose: "sip_mouth", sips: 2, join: joinVince as never, seat: seatVince as never },
+  Vince: { folder: "vince", pose: "sip_mouth", sips: 3, join: joinVince as never, seat: seatVince as never },
 };
 const actionsOf = (who: Man) => JSON.parse(readFileSync(repoPath("pipeline", "blender", MEN[who].folder, "actions.json"), "utf8")) as { poses: Record<string, { R: Hand }> };
 const LIPS_FILE = repoPath("src", "scenes", "men", "lips.measured.json");
@@ -75,6 +77,73 @@ const recordOf = (who: Man): Record_ | null => {
   const f = repoPath("pipeline", "blender", MEN[who].folder, "sip_aim.record.json");
   return existsSync(f) ? (JSON.parse(readFileSync(f, "utf8")) as Record_) : null;
 };
+
+// variants.mjs (dde7be670) appends tracks and redirects the two original right wrists.
+// Undo just that pass in memory to verify make_body.sh's unchanged sip_aim.record.json.
+// No Git history, second copy of the models or writes to public/ needed in a fresh checkout.
+interface VariantTail {
+  bytes: number; views: number; accessors: number; added: number; wrists: Record<string, number>;
+}
+interface VariantBody {
+  animations: {
+    name: string; extras?: { vinceVariants?: VariantTail };
+    channels: { target: { node: number; path: string }; sampler: number }[];
+    samplers: { output: number }[];
+  }[];
+  nodes: { name: string }[]; buffers: { byteLength: number }[];
+  bufferViews: unknown[]; accessors: unknown[];
+}
+
+function vinceExport(body: Buffer, tier: Tier): Buffer {
+  const n = body.readUInt32LE(12);
+  const doc: VariantBody = JSON.parse(body.subarray(20, 20 + n).toString("utf8"));
+  const first = doc.animations.findIndex(a => a.extras?.vinceVariants !== undefined);
+  expect(first).toBeGreaterThan(0);
+  const tail = doc.animations.splice(first);
+  const base = tail[0].extras!.vinceVariants!;
+  expect(tail.map(a => a.name)).toContain("vince.action.sip.3");
+  for (const clip of tail) expect(clip.extras?.vinceVariants).toEqual(base);
+  expect(doc.accessors.length).toBe(base.accessors + base.added);
+  expect(doc.bufferViews.length).toBe(base.views + base.added);
+  expect(Object.keys(base.wrists).sort()).toEqual(["vince.action.sip.1", "vince.action.sip.2"]);
+  for (const [name, original] of Object.entries(base.wrists)) {
+    const clip = doc.animations.find(a => a.name === name)!;
+    const wrist = clip.channels.find(c => c.target.path === "rotation" && doc.nodes[c.target.node].name === "hand_R")!;
+    const sampler = clip.samplers[wrist.sampler];
+    expect(sampler.output).toBeGreaterThanOrEqual(base.accessors);
+    expect(original).toBeLessThan(base.accessors);
+    sampler.output = original;
+  }
+  doc.bufferViews.length = base.views;
+  doc.accessors.length = base.accessors;
+  doc.buffers[0].byteLength = base.bytes;
+  let json = JSON.stringify(doc);
+  // Film is Blender's JSON, rough had already been packed by Node. Restore the exporter's
+  // float spellings, lost on JSON.parse, before hashing the whole GLB (including padding).
+  if (tier === "film") {
+    json = json.replace(/e-(\d)(?=[,\]}])/g, "e-0$1")
+      .replaceAll('"sheenColorFactor":[1,1,1]', '"sheenColorFactor":[1.0,1.0,1.0]')
+      .replace(/"type":"SCALAR","min":\[0\],"max":\[([^\]]+)\]/g, (_, max: string) =>
+        '"type":"SCALAR","min":[0.0],"max":[' + max + (/^\d+$/.test(max) ? ".0" : "") + "]");
+  }
+  const padding = (4 - Buffer.byteLength(json) % 4) % 4;
+  const chunk = Buffer.from(json + " ".repeat(padding));
+  const header = Buffer.from(body.subarray(0, 20));
+  const bin = Buffer.from(body.subarray(20 + n, 28 + n));
+  header.writeUInt32LE(28 + chunk.length + base.bytes, 8);
+  header.writeUInt32LE(chunk.length, 12);
+  bin.writeUInt32LE(base.bytes, 0);
+  return Buffer.concat([header, chunk, bin, body.subarray(28 + n, 28 + n + base.bytes)]);
+}
+
+it("Vince's two shipped bodies are exact replay outputs of the variant pass", () => {
+  // Without --write the producer restores the source, rebuilds every track twice and
+  // asserts equality with both shipped files. A change even in the appended tail fails.
+  const output = execFileSync(process.execPath, ["pipeline/blender/vince/variants.mjs"], {
+    cwd: repoPath(), encoding: "utf8", timeout: 10_000,
+  });
+  for (const tier of ["rough", "film"]) expect(output).toContain("vince-body." + tier + ".glb");
+});
 
 const built = async (who: Man, tier: Tier) => {
   const b = await parseGlb(repoPath("public", "assets", "men", `${MEN[who].folder}-body.${tier}.glb`));
@@ -129,7 +198,11 @@ for (const who of ["Donnie", "Vince"] as const) describe(`${who}'s sip is aimed 
       const rest = new THREE.Matrix4().compose(new THREE.Vector3(...(glass.p as [number, number, number])), new THREE.Quaternion(...(glass.q as [number, number, number, number])), new THREE.Vector3(1, 1, 1));
       const mat = (o: THREE.Object3D) => { o.updateWorldMatrix(true, false); return o.matrixWorld.clone(); };
       expect(man.sips.size).toBe(MEN[who].sips);
+      const names = [1, 2, 3].map(i => MEN[who].folder + ".action.sip." + i);
+      expect([...man.sips.keys()].sort()).toEqual(names);
+      expect(Object.keys(file![who][tier].sips).sort()).toEqual(names);
       for (const [name, row] of man.sips) {
+        if (who === "Vince") expect([row.grab, row.back]).toEqual([12, 39]);
         const inRoom = (a: Aim) => man.root.localToWorld(new THREE.Vector3(a[0], a[2], -a[1]));
         const lips = aimed ? inRoom(aimed.lipsM) : null;
         const ofFile = file ? file[who][tier].sips[name] : undefined;
@@ -154,13 +227,15 @@ for (const who of ["Donnie", "Vince"] as const) describe(`${who}'s sip is aimed 
           if (d < least) { least = d; tiltThere = tilt; stepThere = s; }
           if (lipsOfFile) leastOfFile = Math.min(leastOfFile, low.distanceTo(lipsOfFile) * 1000);
         }
-        console.log(`MEASURED ${who} ${tier} ${name} (the file's own steps): the rim's lowest point at its nearest ${least.toFixed(1)} mm from ${record && level ? `the lips' point the build's record names (lips' file sha256 ${record.lipsFile.sha256.slice(0, 12)}, of the head ${level.headOfTheLipsFile.slice(0, 12)}` : "the lips' point of this tree's lips.measured.json (NO RECORD of the build"}; step ${stepThere}), tilt there ${tiltThere.toFixed(1)} degrees, the most over the held steps ${mostTilt.toFixed(1)}; ${file ? `${leastOfFile.toFixed(1)} mm from the lips' point of this tree's lips.measured.json (head ${file.Donnie[tier].head.slice(0, 12)})` : "this tree has no lips.measured.json"}`);
+        console.log(`MEASURED ${who} ${tier} ${name} (the file's own steps): the rim's lowest point at its nearest ${least.toFixed(1)} mm from ${record && level ? `the lips' point the build's record names (lips' file sha256 ${record.lipsFile.sha256.slice(0, 12)}, of the head ${level.headOfTheLipsFile.slice(0, 12)}` : "the lips' point of this tree's lips.measured.json (NO RECORD of the build"}; step ${stepThere}), tilt there ${tiltThere.toFixed(1)} degrees, the most over the held steps ${mostTilt.toFixed(1)}; ${file ? `${leastOfFile.toFixed(1)} mm from the lips' point of this tree's lips.measured.json (head ${file[who][tier].head.slice(0, 12)})` : "this tree has no lips.measured.json"}`);
         expect(least, `${name}: the rim's lowest point from the lips' point${aimed ? " of the build's record" : ""}, mm`).toBeLessThanOrEqual(LIPS_MM);
         if (file) expect(leastOfFile, `${name}: the rim's lowest point from the lips' point of this tree's lips.measured.json, mm`).toBeLessThanOrEqual(LIPS_MM);
         expect(mostTilt, `${name}: the glass's tilt, degrees`).toBeLessThanOrEqual(TILT_DEG);
       }
       expect(aimed, `pipeline/blender/${MEN[who].folder}/sip_aim.record.json names what ${POSE} was aimed at`).toBeDefined();
-      expect(createHash("sha256").update(readFileSync(repoPath("public", "assets", "men", `${MEN[who].folder}-body.${tier}.glb`))).digest("hex"), "the record is of this body file").toBe(level!.bodySha256);
+      const shipped = readFileSync(repoPath("public", "assets", "men", MEN[who].folder + "-body." + tier + ".glb"));
+      const exported = who === "Vince" ? vinceExport(shipped, tier) : shipped;
+      expect(createHash("sha256").update(exported).digest("hex"), "the record is of the original body export").toBe(level!.bodySha256);
     });
   }
 });
