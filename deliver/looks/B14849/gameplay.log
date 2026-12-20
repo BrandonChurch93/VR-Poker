@@ -1,0 +1,233 @@
+> vr-poker@0.0.0 test
+> vitest run tests/case-placement/ tests/case-entry-b14839/ tests/hands.mouse-beer.test.ts tests/hands.qa5-beer-case.test.ts tests/hands.qa5-scripted-beer.test.ts tests/table.beer.test.ts tests/table.beercap.test.ts tests/table.rankingput.test.ts tests/table.offcardhand.test.ts tests/table.far.test.ts --maxWorkers=1 --reporter=verbose
+
+
+ RUN  v4.1.12 /home/user/workspace/case
+
+ ✓  unit  tests/table.rankingput.test.ts > the ranking card let go near its place lies at its place (queries.ts, B1235 1) > is laid at (0, 0.161) turned 90 degrees, 5.0 mm or more from every thing, from every gentle let-go nearer than 0.15 m 1842ms
+stdout | tests/table.rankingput.test.ts > the ranking card let go near its place lies at its place (queries.ts, B1235 1) > THE BAR (B528, B1271 2): on its way home no step of the card is over 60 mm in a tick and no turn over 30 degrees: 116 let-goes, eight of them from 0.6 m over the felt
+MEASURED the ranking card's way home, 116 let-goes: the longest step 48.8 mm, the greatest turn in a tick 24.5 degrees, 6 to 19 ticks; the longest way 618.2 mm and the greatest whole turn 180.0 degrees (each one step before)
+
+ ✓  unit  tests/table.rankingput.test.ts > the ranking card let go near its place lies at its place (queries.ts, B1235 1) > THE BAR (B528, B1271 2): on its way home no step of the card is over 60 mm in a tick and no turn over 30 degrees: 116 let-goes, eight of them from 0.6 m over the felt 485ms
+stdout | tests/table.rankingput.test.ts > the ranking card let go near its place lies at its place (queries.ts, B1235 1) > a hand takes the card out of the air on its way home and it is held; let go again it goes home anew; thrown from its way it flies as any thing
+[rankingput] thrown at 2.5 m/s toward the rail between Sal and Donnie: let fall at 0.70 of the throw (1.750 m/s); it comes to lie at (0.2888, -0.1610), 331 mm from the table's middle (the felt's edge 517)
+
+ ✓  unit  tests/table.rankingput.test.ts > the ranking card let go near its place lies at its place (queries.ts, B1235 1) > a hand takes the card out of the air on its way home and it is held; let go again it goes home anew; thrown from its way it flies as any thing 442ms
+ ✓  unit  tests/table.rankingput.test.ts > the ranking card let go near its place lies at its place (queries.ts, B1235 1) > is not laid there when it is thrown, let go farther off, let go over the rail, or when a thing stands in the place 102ms
+stdout | tests/table.rankingput.test.ts > no thing comes to lie on the ranking card or under it (things.ts, B1235 1) > the card put down over each thing on the felt, three turns each, slides out and lies clear; nothing else is moved
+the card over 109 things (ashtray, card, die, glass, house_card, roll, stack, whiskey_bottle), 327 put-downs, 0 of them laid at its place by the hand's rule: at rest in at most 82 ticks (over stack.You.0 at [-0.330, 0.285], turned 45); the longest step in a tick 49.9 mm; the least gap at rest 3.00 mm
+
+ ✓  unit  tests/table.rankingput.test.ts > no thing comes to lie on the ranking card or under it (things.ts, B1235 1) > the card put down over each thing on the felt, three turns each, slides out and lies clear; nothing else is moved 6245ms
+stdout | tests/table.rankingput.test.ts > no thing comes to lie on the ranking card or under it (things.ts, B1235 1) > a glass, a die, the lighter, the keys, a card, a stack, a bottle and the house card put down on the card slide off; the card is not moved
+40 put-downs of 8 things on the card: at rest in at most 58 ticks (whiskey_bottle put down at [0, 0] from the card's middle); the longest step in a tick 49.8 mm; the gap to the card 3.00 to 271.42 mm
+
+ ✓  unit  tests/table.rankingput.test.ts > no thing comes to lie on the ranking card or under it (things.ts, B1235 1) > a glass, a die, the lighter, the keys, a card, a stack, a bottle and the house card put down on the card slide off; the card is not moved 620ms
+stdout | tests/table.rankingput.test.ts > no thing comes to lie on the ranking card or under it (things.ts, B1235 1) > let go beside a pile with a part of it over the pile, the card comes out from under the pile; no other thing is moved sideways or turned
+beside a pile: 20 let-goes: at rest in at most 67 ticks; the longest step in a tick 49.8 mm; the least gap at rest 6.03 mm; 0 stacks lie at another height after them, the most 0.0 mm
+
+ ✓  unit  tests/table.rankingput.test.ts > no thing comes to lie on the ranking card or under it (things.ts, B1235 1) > let go beside a pile with a part of it over the pile, the card comes out from under the pile; no other thing is moved sideways or turned 324ms
+stdout | tests/table.rankingput.test.ts > no thing comes to lie on the ranking card or under it (things.ts, B1235 1) > THE RULE'S LIMIT, written down: a bottle put on the card inside a ring of dice has no way out and is left on the card
+the limit: the bottle inside 36 dice: at rest after 10 ticks, on the card, nothing pushed
+
+stdout | tests/table.rankingput.test.ts > no thing comes to lie on the ranking card or under it (things.ts, B1235 1) > with no clear place within 0.6 m it is left where it fell and sleeps: bills over the whole felt
+walled in by 77 bills: at rest after 10 ticks, the longest step in a tick 9.4 mm
+
+ ✓  unit  tests/table.rankingput.test.ts > no thing comes to lie on the ranking card or under it (things.ts, B1235 1) > THE RULE'S LIMIT, written down: a bottle put on the card inside a ring of dice has no way out and is left on the card 44ms
+ ✓  unit  tests/table.rankingput.test.ts > no thing comes to lie on the ranking card or under it (things.ts, B1235 1) > a thing that slides across the card faster than the rule's speed goes on as it went, and one let go beside the card is not touched 16ms
+ ✓  unit  tests/table.rankingput.test.ts > no thing comes to lie on the ranking card or under it (things.ts, B1235 1) > with no clear place within 0.6 m it is left where it fell and sleeps: bills over the whole felt 121ms
+stdout | tests/table.rankingput.test.ts > a thing shoved at the ranking card rides over it and lies where it would with no card; the card shoved stops at what lies beside it (things.ts, B1396 3, B1342 3) > the things that lie beside the card, shoved at it as they lie: the ashtray and a die
+MEASURED things beside the ranking card shoved at it, each against the same shove with no card:
+ashtray at 0.4 m/s: 1 thing(s) would have ended on a card's place (1 of them went back along the heading, 0 turned from it), the shoved thing 13.9 mm from its place with no card; the others at most 0.000 mm; under the card's top 0.000 mm, raised 0.00 mm; 9 ticks
+ashtray at 0.73 m/s: 1 thing(s) would have ended on a card's place (1 of them went back along the heading, 0 turned from it), the shoved thing 50.6 mm from its place with no card; the others at most 0.000 mm; under the card's top 0.000 mm, raised 1.00 mm; 18 ticks
+ashtray at 1.5 m/s: 1 thing(s) would have ended on a card's place (1 of them went back along the heading, 0 turned from it), the shoved thing 220.0 mm from its place with no card; the others at most 0.000 mm; under the card's top 0.000 mm, raised 1.00 mm; 62 ticks
+ashtray at 3 m/s: 0 thing(s) would have ended on a card's place (0 of them went back along the heading, 0 turned from it), the shoved thing 0.0 mm from its place with no card; the others at most 0.000 mm; under the card's top 0.000 mm, raised 1.00 mm; 45 ticks
+dice.0 at 0.4 m/s: 1 thing(s) would have ended on a card's place (1 of them went back along the heading, 0 turned from it), the shoved thing 20.6 mm from its place with no card; the others at most 0.000 mm; under the card's top 0.000 mm, raised 0.00 mm; 11 ticks
+dice.0 at 0.73 m/s: 1 thing(s) would have ended on a card's place (0 of them went back along the heading, 1 turned from it), the shoved thing 62.9 mm from its place with no card; the others at most 0.000 mm; under the card's top 0.000 mm, raised 0.80 mm; 25 ticks
+dice.0 at 1.5 m/s: 1 thing(s) would have ended on a card's place (0 of them went back along the heading, 0 turned from it), the shoved thing 43.3 mm from its place with no card; the others at most 0.000 mm; under the card's top 0.000 mm, raised 0.80 mm; 26 ticks
+dice.0 at 3 m/s: 0 thing(s) would have ended on a card's place (0 of them went back along the heading, 0 turned from it), the shoved thing 0.0 mm from its place with no card; the others at most 0.000 mm; under the card's top 0.000 mm, raised 0.80 mm; 28 ticks
+
+ ✓  unit  tests/table.rankingput.test.ts > no thing comes to lie on the ranking card or under it (things.ts, B1235 1) > ends the same twice 30ms
+ ✓  unit  tests/table.rankingput.test.ts > no thing comes to lie on the ranking card or under it (things.ts, B1235 1) > shapeAt and the card's box: the place is whole on the felt 0ms
+ ✓  unit  tests/table.rankingput.test.ts > a thing shoved at the ranking card rides over it and lies where it would with no card; the card shoved stops at what lies beside it (things.ts, B1396 3, B1342 3) > the things that lie beside the card, shoved at it as they lie: the ashtray and a die 264ms
+stdout | tests/table.rankingput.test.ts > a thing shoved at the ranking card rides over it and lies where it would with no card; the card shoved stops at what lies beside it (things.ts, B1396 3, B1342 3) > seven kinds of thing put on the free felt 50 mm from the card's far side and shoved at it, straight and 35 degrees aslant
+MEASURED a thing laid back along its heading: how far it lies past the first place where its outline as it lies is 5.0 mm clear of both cards, mm, the most over the six shoves of each kind and speed (0.0: none lay past it): glass at 0.4 m/s 0.0; glass at 0.73 m/s 0.0; glass at 1.5 m/s 0.0; glass at 3 m/s 0.0; ashtray at 0.4 m/s 0.0; ashtray at 0.73 m/s 0.0; ashtray at 1.5 m/s 0.0; ashtray at 3 m/s 0.0; roll at 0.4 m/s 0.0; roll at 0.73 m/s 0.0; roll at 1.5 m/s 0.0; roll at 3 m/s 12.7; lighter at 0.4 m/s 0.0; lighter at 0.73 m/s 0.0; lighter at 1.5 m/s 0.0; lighter at 3 m/s 0.0; die at 0.4 m/s 0.0; die at 0.73 m/s 0.0; die at 1.5 m/s 0.0; die at 3 m/s 0.0; keys at 0.4 m/s 0.0; keys at 0.73 m/s 0.0; keys at 1.5 m/s 0.0; keys at 3 m/s 0.0; card at 0.4 m/s 0.0; card at 0.73 m/s 0.0; card at 1.5 m/s 0.0; card at 3 m/s 0.0. The worst: 12.7 mm (a roll 50 mm from the card's far side, 0 m along it, shoved 35 degrees aslant at 3 m/s)
+MEASURED 168 shoves at the ranking card from the free felt, each against the same shove with no card: in 87 a thing rode over the card; 51 thing(s) would have ended on a card's place: 26 went on along their heading to 5 mm clear of both cards, 21 back along it (on would not keep their side of the line, or a thing stands there), 4 turned from it (the nearest free way on their side, 2.999999 mm or more clear); every other thing lies within 0.000 mm of its place with no card (); the most under the card's top 0.000 mm, the most raised 1.00 mm
+
+ ✓  unit  tests/table.rankingput.test.ts > a thing shoved at the ranking card rides over it and lies where it would with no card; the card shoved stops at what lies beside it (things.ts, B1396 3, B1342 3) > seven kinds of thing put on the free felt 50 mm from the card's far side and shoved at it, straight and 35 degrees aslant 4750ms
+stdout | tests/table.rankingput.test.ts > a thing shoved at the ranking card rides over it and lies where it would with no card; the card shoved stops at what lies beside it (things.ts, B1396 3, B1342 3) > a standing thing still on its way bars a way off the card where it comes to lie, not where it is: the keys knock a die on along their heading and go on after it (B1768, 4)
+MEASURED the house card at (0.010, 0.29); a keys 50 mm from the ranking card's far side, shoved 35 degrees aslant at 1.5 m/s: 1 thing(s) would have ended on a card's place, 1 went on along the heading, 0 back, 0 turned; the keys lie 94.5 mm from their place with no card; at rest in 37 ticks
+
+stdout | tests/table.rankingput.test.ts > a thing shoved at the ranking card rides over it and lies where it would with no card; the card shoved stops at what lies beside it (things.ts, B1396 3, B1342 3) > the ranking card itself shoved at what lies beside it: toward the dice, the ashtray, the house card and the free felt; the house card shoved at the ranking card
+MEASURED the ranking card shoved, and the house card shoved at it:
+toward the dice at 0.4 m/s: went 3.0 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 5 ticks
+toward the dice at 0.73 m/s: went 3.0 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 5 ticks
+toward the dice at 1.5 m/s: went 3.0 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 5 ticks
+toward the dice at 3 m/s: went 3.0 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 5 ticks
+toward the ashtray at 0.4 m/s: went 5.9 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 6 ticks
+toward the ashtray at 0.73 m/s: went 5.9 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 6 ticks
+toward the ashtray at 1.5 m/s: went 5.9 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 5 ticks
+toward the ashtray at 3 m/s: went 5.9 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 5 ticks
+toward the house card at 0.4 m/s: went 7.0 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 6 ticks
+toward the house card at 0.73 m/s: went 7.0 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 6 ticks
+toward the house card at 1.5 m/s: went 7.0 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 5 ticks
+toward the house card at 3 m/s: went 7.0 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 5 ticks
+toward the free felt at 0.4 m/s: went 14.7 mm, back 0.00 mm, at rest 6.03 mm from the nearest thing, 9 ticks
+toward the free felt at 0.73 m/s: went 51.3 mm, back 0.00 mm, at rest 6.34 mm from the nearest thing, 13 ticks
+toward the free felt at 1.5 m/s: went 223.1 mm, back 0.00 mm, at rest 137.05 mm from the nearest thing, 23 ticks
+toward the free felt at 3 m/s: went 428.0 mm, back 0.00 mm, at rest 3.00 mm from the nearest thing, 15 ticks
+the house card toward the ranking card at 0.4 m/s: went 2.3 mm, back 0.00 mm, at rest 7.70 mm from the ranking card, 5 ticks
+the house card toward the ranking card at 0.73 m/s: went 2.3 mm, back 0.00 mm, at rest 7.70 mm from the ranking card, 5 ticks
+the house card toward the ranking card at 1.5 m/s: went 2.3 mm, back 0.00 mm, at rest 7.70 mm from the ranking card, 5 ticks
+the house card toward the ranking card at 3 m/s: went 2.3 mm, back 0.00 mm, at rest 7.70 mm from the ranking card, 5 ticks
+
+ ✓  unit  tests/table.rankingput.test.ts > a thing shoved at the ranking card rides over it and lies where it would with no card; the card shoved stops at what lies beside it (things.ts, B1396 3, B1342 3) > a standing thing still on its way bars a way off the card where it comes to lie, not where it is: the keys knock a die on along their heading and go on after it (B1768, 4) 61ms
+ ✓  unit  tests/table.rankingput.test.ts > a thing shoved at the ranking card rides over it and lies where it would with no card; the card shoved stops at what lies beside it (things.ts, B1396 3, B1342 3) > the ranking card itself shoved at what lies beside it: toward the dice, the ashtray, the house card and the free felt; the house card shoved at the ranking card 195ms
+stdout | tests/table.rankingput.test.ts > a round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4) > the ashtray, its outline 6.99 mm from the house card's at (0.010, 0.29), is 5 mm clear of the card and not 7.5 mm clear of it
+MEASURED the ashtray at (-0.150, 0.188) and the house card at (0.010, 0.290): outline to outline 6.99 mm
+
+stdout | tests/table.rankingput.test.ts > a round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4) > the house card laid at (0.008, 0.29) and woken lies within 1 mm of where it was laid when it has come to rest
+MEASURED the house card laid at (0.008, 0.29) and woken: at rest after 5 ticks, 0.000 mm from where it was laid
+
+stdout | tests/table.rankingput.test.ts > a round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4) > the house card laid at (0.01, 0.29) and woken lies within 1 mm of where it was laid when it has come to rest
+MEASURED the house card laid at (0.01, 0.29) and woken: at rest after 5 ticks, 0.000 mm from where it was laid
+
+stdout | tests/table.rankingput.test.ts > a round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4) > the house card laid at (0.012, 0.29) and woken lies within 1 mm of where it was laid when it has come to rest
+MEASURED the house card laid at (0.012, 0.29) and woken: at rest after 5 ticks, 0.000 mm from where it was laid
+
+stdout | tests/table.rankingput.test.ts > a round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4) > the ashtray set at every place of a 2 mm grid about the card: where it is read clear by a gap the outlines are that far apart or more, and where it is not they are less than the gap and 1.96 % of its radius apart; what it lacks is never more than it must move
+MEASURED the ashtray at 103113 places about the house card (gaps 3, 5 and 10 mm), 35558 read clear: the least the outlines were apart where it was read clear: 3.148 mm with 3 mm, 5.148 mm with 5 mm, 10.330 mm with 10 mm; read clear with the outlines nearer than the gap 0 times; read not clear with the outlines at most 1.224 mm over the gap, at (0.164, 0.396) with 3 mm (1.96 % of its radius is 1.352 mm)
+
+ ✓  unit  tests/table.rankingput.test.ts > a round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4) > the ashtray, its outline 6.99 mm from the house card's at (0.010, 0.29), is 5 mm clear of the card and not 7.5 mm clear of it 3ms
+ ✓  unit  tests/table.rankingput.test.ts > a round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4) > the house card laid at (0.008, 0.29) and woken lies within 1 mm of where it was laid when it has come to rest 6ms
+ ✓  unit  tests/table.rankingput.test.ts > a round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4) > the house card laid at (0.01, 0.29) and woken lies within 1 mm of where it was laid when it has come to rest 4ms
+ ✓  unit  tests/table.rankingput.test.ts > a round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4) > the house card laid at (0.012, 0.29) and woken lies within 1 mm of where it was laid when it has come to rest 5ms
+ ✓  unit  tests/table.rankingput.test.ts > a round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4) > the ashtray set at every place of a 2 mm grid about the card: where it is read clear by a gap the outlines are that far apart or more, and where it is not they are less than the gap and 1.96 % of its radius apart; what it lacks is never more than it must move 2056ms
+stdout | tests/hands.mouse-beer.test.ts > a beer out of the case and its cap off by the mouse alone > no lean: nothing; leaning, a press on the case's open top takes a sealed beer standing in the hand; stood on the felt; the opener at its cap pops it; the opener laid and taken again; a second beer
+beer by the mouse, MEASURED: a sealed beer in the left hand 38 ticks after the press on the case, standing 1.000 in the hand; cap off 14 ticks after the pointer came on the beer, the opener (left) 18.4 mm from the cap at its nearest (the table's bar 55), its wrist 0.386 m from the shoulder there; the opener taken again by the left hand; a second beer in the left hand 38 ticks after its press, standing 1.000; over the whole run the largest wrist step 36.7 mm, the wrists 0.201 m apart at the least
+
+ ✓  unit  tests/hands.mouse-beer.test.ts > a beer out of the case and its cap off by the mouse alone > the beer the hand closes on is the table's bottle, and the opener's place is inside the table's bar 2ms
+ ✓  unit  tests/hands.mouse-beer.test.ts > a beer out of the case and its cap off by the mouse alone > no lean: nothing; leaning, a press on the case's open top takes a sealed beer standing in the hand; stood on the felt; the opener at its cap pops it; the opener laid and taken again; a second beer 8893ms
+stdout | tests/hands.qa5-scripted-beer.test.ts > case, sealed sip, opener and real drink with scripted fingers before the deal
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+enter 396 [ -0.7899999551064544, 0.7499999995178503, 0.7859999741253672 ] null undefined
+{"sealed":true,"tick":813,"fill":1,"after":1,"litres":0,"drinks":[],"transfers":0,"missed":[],"sipGap":0.06600000000000006,"dipped":0.08715575548121057,"up":1,"held":"left"}
+place 903 [ -0.17653151871290518, 0.807999997969386, 0.3633843294648576 ] beer_bottle.0 [ -0.15, 0.856, 0.38 ]
+tool 1171 [ -0.534594144695592, 0.488745036944992, 0.9072666974086048 ] null [ -0.15, 0.855, 0.38 ]
+cap 1397 [ -0.144767931230134, 1.0267450356644388, 0.4053878249110976 ] bottle_opener [ -0.15, 0.855, 0.38 ]
+bottle drift 0 made 421 cap [ -0.15, 0.97, 0.38 ]
+regrasp 2003 [ -0.17653151871290518, 0.806999997969386, 0.3633843294648576 ] beer_bottle.0 [ -0.15, 0.855, 0.38 ]
+{"sealed":false,"tick":2282,"fill":1,"after":0.8012566000108773,"litres":0.07055390699613856,"sipL":0.07055390699613799,"sipTick":2218,"drinks":[2129],"transfers":57,"missed":[],"sipGap":0.06600000000000006,"dipped":0.08715575548121057,"up":1,"held":"left"}
+{"phase":"eyes down","tick":2350,"cardsChecked":2100,"deck":52,"wager":"[{\"actor\":\"You\",\"what\":\"ante\"},5,200,30]","drinks":[2129],"transfers":57,"missed":[],"speaking":["C4.03","C4.05"],"changes":[[422,"close","beer_bottle.0",[-0.7899999551064544,0.7499999995178503,0.7859999741253672],[-0.8419082,0.7511167,0.7474524]],[918,"release",null,[-0.17653151871290518,0.807999997969386,0.3633843294648576],[-0.15,0.855,0.38]],[1177,"grasp","bottle_opener",[-0.534594144695592,0.488745036944992,0.9072666974086048],[-0.15,0.855,0.38]],[1823,"open",null,[-0.534594144695592,0.488745036944992,0.9072666974086048],[-0.15,0.855,0.38]],[1999,"regrasp","beer_bottle.0",[-0.17653151871290518,0.806999997969386,0.3633843294648576],[-0.15,0.855,0.38]]],"cues":[["beer.take",422],["beer.pop",1404],["beer.drink",2129]],"news":[["beer.take",422,422],["beer.pop",1404,1404]],"lines":[["C4.03","Sal",422,434],["C4.05","Donnie",1404,1416]],"capMin":0.02000000000025002,"longest":54,"peaks":{"raw lean":[0.2836811590500857,334,"lean"],"raw reach":[0.5146770078007221,1993,"touch"],"raw sleeve":[0.5146770078007221,1993,"touch"],"solved lean":[0.2836811590500857,334,"lean"],"solved reach":[0.5146770085390739,1993,"touch"],"solved sleeve":[0.5146770085390739,1993,"touch"],"collision":[-0.07853077836014125,717,"tip"],"under":[-0.017000003908932082,1993,"touch"],"raw head mps":[0.69291160338922,312,"lean"],"raw left mps":[1.57033955555556,1868,"retract"],"raw right mps":[0,252,"look"],"solved head mps":[0.6929101342511903,312,"lean"],"solved left mps":[1.5703380000000022,1156,"tool"],"solved right mps":[0,252,"look"],"gap":[7.47682180266205e-8,704,"tip"]},"faults":{}}
+
+ ✓  unit  tests/hands.qa5-scripted-beer.test.ts > case, sealed sip, opener and real drink with scripted fingers before the deal 8334ms
+stdout | tests/table.beercap.test.ts > a beer is taken from the case (B8053, batch 4; C4.m01) > an empty hand that closes in the case's open top is given a full beer with its cap on, and its hold of it says beer.take once; a hand that closes beside the case makes none; the case gives twelve a night
+[beercap] the hand closed in the case's top: beer_bottle.0 made on tick 15, sealed, fill 1; beer.take on tick 16; 11 left in the case
+[beercap] beers the case gave in the night: 12; left 0; beer.take rows 12
+
+ ✓  unit  tests/table.beercap.test.ts > a beer is taken from the case (B8053, batch 4; C4.m01) > an empty hand that closes in the case's open top is given a full beer with its cap on, and its hold of it says beer.take once; a hand that closes beside the case makes none; the case gives twelve a night 1497ms
+stdout | tests/table.beercap.test.ts > the cap (B8053, batch 4; C4.m02, C4.m03) > the struggle: the beer in the right hand and the left hand, empty and closed, at its cap: no row before 4 s, one beer.struggle row at 4 s, none after; the cap stays on, and leant over it pours nothing
+[beercap] the left hand at the cap: beer.struggle on tick 420, 240 ticks after it closed there; the cap on; leant 120 degrees sealed: fill 1, no spill row
+
+ ✓  unit  tests/table.beercap.test.ts > the cap (B8053, batch 4; C4.m02, C4.m03) > the struggle: the beer in the right hand and the left hand, empty and closed, at its cap: no row before 4 s, one beer.struggle row at 4 s, none after; the cap stays on, and leant over it pours nothing 339ms
+stdout | tests/table.beercap.test.ts > the cap (B8053, batch 4; C4.m02, C4.m03) > the pop: the opener in the left hand at the cap of the beer in the right hand for 0.25 s: one beer.pop row, the cap off, a cap thing leaves the mouth upward and comes to rest; the opened beer leant over pours; the opener 150 mm from the cap pops nothing
+[beercap] the opener at the cap: beer.pop on tick 129, 15 ticks after it came there; the cap cap.3 came to rest where "floor" on "floor" at (0.122, 0.003, 0.750), 372 mm from the mouth in plan
+[beercap] the opened beer leant 120 degrees for 2 s: fill 0.000; rows of it: spill
+
+ ✓  unit  tests/table.beercap.test.ts > the cap (B8053, batch 4; C4.m02, C4.m03) > the pop: the opener in the left hand at the cap of the beer in the right hand for 0.25 s: one beer.pop row, the cap off, a cap thing leaves the mouth upward and comes to rest; the opened beer leant over pours; the opener 150 mm from the cap pops nothing 191ms
+stdout | tests/table.beercap.test.ts > the cap (B8053, batch 4; C4.m02, C4.m03) > a sealed beer standing on the felt is opened by the opener held at its cap, and a beer whose cap is off says no struggle
+[beercap] standing on the felt: popped by the held opener, beer.pop rows 1; open, the other hand at its mouth 5 s: beer.struggle rows 0
+
+ ✓  unit  tests/table.beercap.test.ts > the cap (B8053, batch 4; C4.m02, C4.m03) > a sealed beer standing on the felt is opened by the opener held at its cap, and a beer whose cap is off says no struggle 243ms
+stdout | tests/table.far.test.ts > the table's lamp's pass on the rough tier (B886, B967) > as it stands: 6 draws or fewer, one of them the caster, and the six kinds of B967 and B1045 cast nothing at rest
+MEASURED rough, picture T at rest, no page: the lamp's pass of the table 3 draws: lighter.body, lighter.lid, table.caster; the caster 12190 triangles
+
+stdout | tests/table.far.test.ts > the table's lamp's pass on the rough tier (B886, B967) > with both asked off (?tableOneCaster=0&tableRestNoShadow=none) it is more than 8: the count before the change
+MEASURED rough, both asked off: the lamp's pass of the table 20 draws
+
+ ✓  unit  tests/table.far.test.ts > the table's lamp's pass on the rough tier (B886, B967) > as it stands: 6 draws or fewer, one of them the caster, and the six kinds of B967 and B1045 cast nothing at rest 2031ms
+stdout | tests/table.far.test.ts > the table's lamp's pass on the rough tier (B886, B967) > a kind casts again while one of it is in a hand, and a lifted ashtray leaves the caster and casts by itself
+MEASURED rough: the caster 12190 triangles with the ashtray at rest, 11824 with it in a hand; the lamp's pass 3 draws at rest, 4 lifted
+
+ ✓  unit  tests/table.far.test.ts > the table's lamp's pass on the rough tier (B886, B967) > with both asked off (?tableOneCaster=0&tableRestNoShadow=none) it is more than 8: the count before the change 732ms
+stdout | tests/table.far.test.ts > the table's lamp's pass on the rough tier (B886, B967) > a thing the world itself moves is not at rest: a pushed ashtray is out of the caster from the first moving tick to the tick it sleeps; a pushed cap, peanut bowl and cigar box cast for as long
+MEASURED rough: a ashtray pushed at 0.73 m/s went 51.3 mm in 13 moving ticks and slept on tick 14
+MEASURED rough: a cap pushed at 0.64 m/s went 49.6 mm in 14 moving ticks and slept on tick 15
+MEASURED rough: a peanut_bowl pushed at 0.7 m/s went 47.1 mm in 13 moving ticks and slept on tick 14
+MEASURED rough: a cigar_box pushed at 0.7 m/s went 47.1 mm in 13 moving ticks and slept on tick 14
+
+ ✓  unit  tests/table.far.test.ts > the table's lamp's pass on the rough tier (B886, B967) > a kind casts again while one of it is in a hand, and a lifted ashtray leaves the caster and casts by itself 754ms
+ ✓  unit  tests/table.far.test.ts > the table's lamp's pass on the rough tier (B886, B967) > a thing the world itself moves is not at rest: a pushed ashtray is out of the caster from the first moving tick to the tick it sleeps; a pushed cap, peanut bowl and cigar box cast for as long 928ms
+ ✓  unit  tests/table.far.test.ts > the table's lamp's pass on the rough tier (B886, B967) > film: no caster is built and the six kinds cast at rest 3042ms
+stdout | tests/hands.qa5-beer-case.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/hands.qa5-beer-case.test.ts > sealed case take and opener pop before the first deal
+prompt 250 [{"actor":"You","what":"ante"},5,200,30]
+near miss 538
+{"tick":2076,"wager":"[{\"actor\":\"You\",\"what\":\"ante\"},5,200,30]","cues":[["beer.take","beer_bottle.0",684],["beer.pop","beer_bottle.0",1489]],"told":[["beer.take",684,684],["beer.pop",1489,1489]],"lines":[["C4.03","Sal","C4.m01",684,749],["C4.05","Donnie","C4.m03",1489,1501]]}
+
+ ✓  unit  tests/hands.qa5-beer-case.test.ts > sealed case take and opener pop before the first deal 7298ms
+stdout | tests/table.beer.test.ts > a bought beer holds beer (B2817, 5) > made full: the bought beer is a thing that holds liquid, its fill the one the table names for it, over 0; the bought whiskey bottle and the bought glass as before
+MEASURED the bought beer: kind beer_bottle, fill 1, where table; the bought whiskey bottle: fill 1.
+
+ ✓  unit  tests/table.beer.test.ts > a bought beer holds beer (B2817, 5) > made full: the bought beer is a thing that holds liquid, its fill the one the table names for it, over 0; the bought whiskey bottle and the bought glass as before 460ms
+stdout | tests/table.beer.test.ts > a bought beer holds beer (B2817, 5) > it pours: held upright it loses nothing; leant 45, 80 and 120 degrees it loses beer at each lean, a spill row names it each time, its fill is the most a bottle of its shape holds at that lean, and past the level it is empty; the rows' amounts sum to what it lost
+MEASURED a bought beer held at (0.1, 1.0, 0.45), full 1:
+  leant 45 degrees (read 45.0): fill 1.000 to 0.870, the most at that lean 0.870; 1 spill rows, 0.130 in all
+  leant 80 degrees (read 80.0): fill 0.870 to 0.338, the most at that lean 0.338; 1 spill rows, 0.532 in all
+  leant 120 degrees (read 120.0): fill 0.338 to 0.000, the most at that lean 0.000; 1 spill rows, 0.338 in all
+
+stdout | tests/table.beer.test.ts > a bought beer holds beer (B2817, 5) > it spills: a full beer put on its side on the felt writes a tipped row and one spill row of its whole fill, and is empty; an empty one writes no spill row
+MEASURED a bought beer, fill 1, put on its side: 1 tipped rows, 1 spill rows (1.000) on felt; its fill after 0.
+
+ ✓  unit  tests/table.beer.test.ts > a bought beer holds beer (B2817, 5) > it pours: held upright it loses nothing; leant 45, 80 and 120 degrees it loses beer at each lean, a spill row names it each time, its fill is the most a bottle of its shape holds at that lean, and past the level it is empty; the rows' amounts sum to what it lost 40ms
+ ✓  unit  tests/table.beer.test.ts > a bought beer holds beer (B2817, 5) > it spills: a full beer put on its side on the felt writes a tipped row and one spill row of its whole fill, and is empty; an empty one writes no spill row 32ms
+ ✓  unit  tests/table.beer.test.ts > a bought beer holds beer (B2817, 5) > the table draws no whiskey in it: the level column of the glass and the whiskey bottle is not drawn for a beer bottle, which is brown glass 19ms
+stdout | tests/table.offcardhand.test.ts > a thing that slides off a card does not pass through a still open hand (B4033 (3)) > a bought beer standing over the house card's edge, pushed by an open hand that comes level at 0.2 and 0.6 m/s and stops at its place: from the tick the hand stops, the beer's axis comes no nearer the hand's grip point than it was then or than the reach a hand pushes it from (1 mm of room)
+MEASURED a bought beer over the house card's edge, an open hand led level to its place and stopped there (the reach a hand pushes it from: 75.0 mm):
+  0.2 m/s: the hand stopped on tick 181 with the beer's axis 53.0 mm from its grip point; after that the axis came to 55.5 mm from it (tick 182); the beer slid 45.0 mm off the card and stands -68.1 mm toward the player and 41.6 mm east of where it stood, upright 1.000
+  0.6 m/s: the hand stopped on tick 66 with the beer's axis 62.9 mm from its grip point; after that the axis came to 70.5 mm from it (tick 67); the beer slid 33.1 mm off the card and stands -79.4 mm toward the player and 33.1 mm east of where it stood, upright 1.000
+
+ ✓  unit  tests/table.offcardhand.test.ts > a thing that slides off a card does not pass through a still open hand (B4033 (3)) > a bought beer standing over the house card's edge, pushed by an open hand that comes level at 0.2 and 0.6 m/s and stops at its place: from the tick the hand stops, the beer's axis comes no nearer the hand's grip point than it was then or than the reach a hand pushes it from (1 mm of room) 639ms
+stdout | tests/case-entry-b14839/closure.test.ts > tracked left: case close to seated wrap
+{"source":"tracked","side":"left","madeAt":88,"taken":89,"depths":[-0.06599155704515615,-0.08528275528406522,-0.07211832357260917,-0.038145834591597066,-0.023299698394945237,-0.05186009726305951,-0.02623629860314461],"thumbMm":3.2363570484691633}
+
+ ✓  unit  tests/case-entry-b14839/closure.test.ts > tracked left: case close to seated wrap 821ms
+stdout | tests/case-entry-b14839/closure.test.ts > tracked right: case close to seated wrap
+{"source":"tracked","side":"right","madeAt":88,"taken":89,"depths":[-0.06599477696335627,-0.0852853157393852,-0.07212146663022195,-0.038148181366996076,-0.023303506559090373,-0.051864664930956206,-0.02623792226675789],"thumbMm":3.2363570484691633}
+
+ ✓  unit  tests/case-entry-b14839/closure.test.ts > tracked right: case close to seated wrap 153ms
+stdout | tests/case-entry-b14839/closure.test.ts > controller left: case close to seated wrap
+{"source":"controller","side":"left","madeAt":88,"taken":89,"depths":[-0.06599155704515615,-0.08528275528406522,-0.07211832357260917,-0.038145834591597066,-0.023299698394945237,-0.05186009726305951,-0.02623629860314461],"thumbMm":3.2363570484691633}
+
+ ✓  unit  tests/case-entry-b14839/closure.test.ts > controller left: case close to seated wrap 104ms
+stdout | tests/case-entry-b14839/closure.test.ts > controller right: case close to seated wrap
+{"source":"controller","side":"right","madeAt":88,"taken":89,"depths":[-0.06599477696335627,-0.0852853157393852,-0.07212146663022195,-0.038148181366996076,-0.023303506559090373,-0.051864664930956206,-0.02623792226675789],"thumbMm":3.2363570484691633}
+
+ ✓  unit  tests/case-entry-b14839/closure.test.ts > controller right: case close to seated wrap 51ms
+stdout | tests/case-placement/opener.test.ts > a left-hand vertical opener drop clear of the house card stays put
+{
+  side: 'left',
+  tilted: 0.022442857703103253,
+  laid: 0.01172272752893315,
+  drift: 0,
+  speed: 0
+}
+
+ ✓  unit  tests/case-placement/opener.test.ts > a left-hand vertical opener drop clear of the house card stays put 362ms
+stdout | tests/case-placement/opener.test.ts > a right-hand vertical opener drop clear of the house card stays put
+{
+  side: 'right',
+  tilted: 0.022442857703103253,
+  laid: 0.01172272752893315,
+  drift: 0,
+  speed: 0
+}
+
+ ✓  unit  tests/case-placement/opener.test.ts > a right-hand vertical opener drop clear of the house card stays put 24ms
+ ✓  unit  tests/case-placement/opener.test.ts > a genuine overlap still slides off the house card 23ms
+
+ Test Files  10 passed (10)
+      Tests  46 passed (46)
+   Start at  22:21:29
+   Duration  69.97s (transform 7.25s, setup 0ms, import 13.07s, tests 54.69s, environment 1ms)

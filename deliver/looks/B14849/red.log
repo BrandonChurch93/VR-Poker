@@ -1,0 +1,57 @@
+> vr-poker@0.0.0 test
+> vitest run tests/case-placement/ --reporter=verbose
+
+
+ RUN  v4.1.12 /home/user/workspace/case
+
+stdout | tests/case-placement/opener.test.ts > a left-hand vertical opener drop clear of the house card stays put
+{
+  side: 'left',
+  tilted: 0.022442857703103253,
+  laid: 0.01172272752893315,
+  drift: 0.008996582031250006,
+  speed: 0.3
+}
+
+stdout | tests/case-placement/opener.test.ts > a right-hand vertical opener drop clear of the house card stays put
+{
+  side: 'right',
+  tilted: 0.022442857703103253,
+  laid: 0.01172272752893315,
+  drift: 0.008996582031250006,
+  speed: 0.3
+}
+
+ ×  unit  tests/case-placement/opener.test.ts > a left-hand vertical opener drop clear of the house card stays put 333ms
+   → expected 0.008996582031250006 to be +0 // Object.is equality
+ ×  unit  tests/case-placement/opener.test.ts > a right-hand vertical opener drop clear of the house card stays put 22ms
+   → expected 0.008996582031250006 to be +0 // Object.is equality
+ ✓  unit  tests/case-placement/opener.test.ts > a genuine overlap still slides off the house card 20ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/case-placement/opener.test.ts > a left-hand vertical opener drop clear of the house card stays put
+ FAIL   unit  tests/case-placement/opener.test.ts > a right-hand vertical opener drop clear of the house card stays put
+AssertionError: expected 0.008996582031250006 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 0.008996582031250006
+
+ ❯ tests/case-placement/opener.test.ts:39:17
+     37|   expect(footprintOf(house)).toEqual(card);
+     38|   expect(yawOf(opener.q)).toBeCloseTo(yaw, 12);
+     39|   expect(drift).toBe(0);
+       |                 ^
+     40|   expect(speed).toBe(0);
+     41| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  22:21:01
+   Duration  2.87s (transform 1.80s, setup 0ms, import 2.31s, tests 376ms, environment 0ms)

@@ -1,0 +1,59 @@
+// Run beside the unchanged B14827 test via a diagnostic-only entry point.
+// Forward the original calls, preserving the preset's own after-tick listener.
+import { afterAll, vi } from "vitest";
+import * as engine from "../../src/core/engine";
+import { config } from "../../src/core/config";
+import type { Thing, World, Vec3 } from "../../src/core/world";
+import { tablePort } from "../../src/hands/table-port";
+import { shoulderOf } from "../../src/hands/sleeve";
+import { add, dist, sub } from "../../src/hands/math";
+import { moreOf } from "../../src/hands/system";
+import { depthBetween, footprintOf, gapBetween } from "../../src/scenes/table/landing";
+import { qLying, yawOf } from "../../src/scenes/table/kinds";
+import { fanRowOutline, standingLayTest } from "../../src/scenes/table/queries";
+
+type Point = [number, number];
+const head: Vec3 = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + .3];
+const log = (row: unknown) => console.log("OBSERVE", JSON.stringify(row));
+const clear = (w: Readonly<World>, t: Thing, at: Point) => {
+  const laid = footprintOf({ ...t, p: [at[0], t.p[1], at[1]], q: qLying(yawOf(t.q)) });
+  const neighbours = [
+    { id: "fanRow", poly: fanRowOutline() },
+    ...w.things.list.filter(g => g.id !== t.id && !g.heldBy && g.where === "table")
+      .map(g => ({ id: g.id, poly: footprintOf(g) })),
+  ].map(({ id, poly }) => ({ id, gap: gapBetween(laid, poly), depth: depthBetween(laid, poly) }))
+    .filter(n => n.gap < .02).sort((a,b) => a.gap - b.gap || b.depth - a.depth);
+  return { at, allowed: standingLayTest(w.things, t.id)?.(...at), neighbours };
+};
+const answers = new Map<string, Point>();
+const free = tablePort.freePlace!;
+const call = vi.spyOn(tablePort, "freePlace").mockImplementation((w, id, at, ...rest) => {
+  const gave = free(w, id, at, ...rest);
+  const t = w.things.list.find(g => g.id === id)!;
+  if (gave && (t.kind === "beer_bottle" || t.kind === "bottle_opener")) {
+    answers.set(id, [...gave]);
+    log({ askTick: w.tick, id, yaw: yawOf(t.q), ask: clear(w,t,[...at]), gave: clear(w,t,gave) });
+  }
+  return gave;
+});
+const create = engine.createEngine;
+const watch = vi.spyOn(engine, "createEngine").mockImplementation(options => {
+  if (options.mode !== "live") return create(options);
+  const game = create({ ...options, after(w) {
+    options.after?.(w);
+    const tick = w.tick;
+    if (!(tick >= 905 && tick <= 940 || tick >= 1640 && tick <= 1682)) return;
+    const t = w.things.list.find(t => t.kind === (tick < 950 ? "beer_bottle" : "bottle_opener"))!;
+    const answer = answers.get(t.id), m = moreOf(w).left;
+    const wrist = w.hands.left.wrist.p, input = game.lastInputs!.hands.left;
+    const shoulder = add(shoulderOf("left", config), sub(w.hands.head.p, head));
+    log({ tick, id:t.id, held:t.heldBy, where:t.where, sleep:t.asleep, p:t.p, v:t.v,
+      q:t.q, yaw:yawOf(t.q), spin:t.w, wrist, raw:input.wrist.p, shoulder, rawReach:dist(input.wrist.p,shoulder),
+      reach:dist(wrist,shoulder), sent:input.sentTo, named:m.sentTo,
+      releasing:"releasing" in input ? input.releasing : undefined, data:t.data,
+      atAnswer:answer && clear(w,t,answer), here:clear(w,t,[t.p[0],t.p[2]]),
+      events:w.things.happened.filter(r => r.id === t.id || r.on === t.id) });
+  } });
+  return game;
+});
+afterAll(() => { watch.mockRestore(); call.mockRestore(); });
