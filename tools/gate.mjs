@@ -10,6 +10,7 @@ import { pathToFileURL } from "node:url";
 import { args } from "./lib/page.mjs";
 import { root, at, git, config } from "./lib/paths.mjs";
 import { verifiedNames } from "./lib/facts.mjs";
+import { prepareReferences } from "./lib/reference-setup.mjs";
 import { laterPhase, lastLine } from "./lib/gate3.mjs";
 import { testsLine, testsRunLine, failedRowsOf, determinismLine, hostcheckLine, captureLine, emulatorFresh, emulatorLine, asItWas, liveLine, partsLine, judgedLine, sectionOf, statusLine } from "./lib/gate2.mjs";
 
@@ -134,7 +135,12 @@ const run = (what, cmd, cmdArgs) => {
 };
 
 // Fail before starting any subprocess that could load assets without a copy.
-const checked = approvedLine(process.env.VRPOKER_REFERENCE_COPY);
+let checked;
+try {
+  checked = approvedLine(prepareReferences());
+} catch (error) {
+  checked = { ok: false, detail: error.message };
+}
 const approved = () => say(checked.ok, "the approved pictures", checked.detail);
 if (!checked.ok) {
   approved();

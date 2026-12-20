@@ -2,6 +2,11 @@ import { readFileSync } from "node:fs";
 import { defineConfig, type Plugin } from "vite";
 // @ts-expect-error plain JavaScript helper shared with the tools
 import { pageFacts } from "./tools/lib/facts.mjs";
+// @ts-expect-error plain JavaScript helper shared with the tools
+import { prepareReferences } from "./tools/lib/reference-setup.mjs";
+
+// Direct Vite and Vitest launches do not pass through tools/build.mjs.
+prepareReferences();
 
 // Tells the page which of the files the config names exist, with the commit and the config's hash,
 // so startup validation can fail on a missing approved picture without the page shipping the pictures.

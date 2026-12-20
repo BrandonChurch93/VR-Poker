@@ -31,6 +31,7 @@
 // The record is out/work/hostcheck/hostcheck.json. Exit 0 when every line passes, 1 when one fails.
 import { createServer } from "node:http";
 import { embeddedMembers } from "./lib/embedded-packs.mjs";
+import { prepareReferences } from "./lib/reference-setup.mjs";
 import { existsSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { extname, join, normalize, relative, resolve, sep } from "node:path";
@@ -325,6 +326,7 @@ const run = async (argv) => {
   let build = { ran: false };
   if (!o["skip-build"]) {
     if (o.dist) throw new UsageError("--dist is checked as it stands: give --skip-build with it.");
+    prepareReferences();
     rmSync(dist, { recursive: true, force: true });
     const r = spawnSync(process.execPath, [at("tools", "build.mjs")], { cwd: root, encoding: "utf8", maxBuffer: 1 << 26 });
     const tail = ((r.stdout || "") + (r.stderr || "")).trim().split("\n").filter((x) => x.trim()).slice(-1)[0] || "";

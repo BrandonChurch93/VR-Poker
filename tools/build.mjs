@@ -9,6 +9,7 @@ import { join, relative } from "node:path";
 import { build, createServer } from "vite";
 import { root, config, at, workDir, commit, mountainTime } from "./lib/paths.mjs";
 import { diskFacts } from "./lib/facts.mjs";
+import { prepareReferences } from "./lib/reference-setup.mjs";
 import { STAMP_NAME, clearDistStamp, treeMark, writeDistStamp } from "./lib/diststamp.mjs";
 import { captureLobbyStill } from "./lobby-still.mjs";
 import { packDistAssets } from "./pack-assets.mjs";
@@ -16,6 +17,7 @@ import { embeddedMembers } from "./lib/embedded-packs.mjs";
 import { playerAssets, playerAudioList, playerOpening } from "./lib/play-site.mjs";
 import { soundRow } from "./hostcheck.mjs";
 
+prepareReferences();
 const cfg = config();
 // This host accepts no browser storage API, including the test emulator's
 // persistent anchors. Do not ship the emulator there. Native WebXR stays in.

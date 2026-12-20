@@ -103,7 +103,7 @@ export const determinismLine = (file, { preset, head, exit }) => {
 };
 
 /** The files of the working tree that go into the built site: a change in one of them makes a record of "HEAD+changes" a record of another site. */
-export const SITE_SOURCES = /^(src\/|public\/|config\/|index\.html$|vite\.config\.|package\.json$|package-lock\.json$|tools\/build\.mjs$|tools\/hostcheck\.mjs$|tools\/lib\/(facts|paths)\.mjs$)/;
+export const SITE_SOURCES = /^(src\/|public\/|config\/|index\.html$|vite\.config\.|package\.json$|package-lock\.json$|tools\/build\.mjs$|tools\/hostcheck\.mjs$|tools\/lib\/(facts|paths|reference-setup)\.mjs$)/;
 
 /**
  * e. hostcheck's record, out/work/hostcheck/hostcheck.json: pass, cleanBuild, and the commit HEAD.

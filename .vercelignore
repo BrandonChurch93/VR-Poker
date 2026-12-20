@@ -1,12 +1,13 @@
 # What must not ship (kit/05-ARCHITECTURE.md, Hosting and the live address). Each folder rule starts with a slash.
-# The build reads config/, src/, public/, script/, sound/, tools/lib/, the names in references/approved/ and
-# audio/music/source/ (startup validation fails on a missing approved picture), so those stay.
+# Build in the Git checkout, then host only the prebuilt site. Neither working
+# originals nor local verification copies belong in an upload.
 /kit/
 /tests/
 /pipeline/
 /out/
 /deliver/
 /dist/
+/references/approved/
 /references/drafts/
 /references/cache/
 /.tools/

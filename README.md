@@ -11,12 +11,16 @@ Every claim below is MEASURED (run and seen; the last section names the commit),
 
 ## Run
 
-Node 20 or later.
+Start in a full Git clone, not a downloaded source archive. Use Node 20.19 or later in the 20.x line, or Node 22.12 or later.
 
 ```bash
 npm ci
 npx vite          # the page, served from the source; open the address it prints
 ```
+
+No picture setup is needed. The first build, local page, test or phase gate copies the approved pictures from local Git objects to an ignored directory under `out/work/`. It checks those copies against the current commit and the SHA-256 manifest. Later runs check the same files again.
+
+To supply your own copy, set `VRPOKER_REFERENCE_COPY` to its directory under `out/` or `deliver/`, including `MANIFEST.sha256`. An empty setting, missing file or changed copy stops the command. Unset the variable to go back to automatic setup. If the automatic copy is damaged, use a clean clone. Never edit or upload the originals.
 
 The page opens on the first view and waits for "Sit down". The mouse hands play in a desktop browser; a headset is asked for from the same press where the browser has one.
 
@@ -60,17 +64,17 @@ At a desktop, the mouse hands:
 | Crack the roll of quarters | Pick up the roll. Hold it over the padded rail on your right and press T to break it open. Over the felt it stays in one piece. |
 | Take loose quarters | Click and hold for one quarter. Shift+click and hold for a handful of nearby quarters. Aim at a man and release to throw. |
 | Drop a quarter or peanut into a glass | Pick up a loose quarter or a peanut. Point at the opening of an upright glass within reach and release the mouse button. No T needed. To toss a peanut into a glass beyond reach, point at the glass, hold E to lean in, aim again inside the rim and release the mouse button while still holding E. |
-| Tab or Q | Switch hands without passing the item. To draw, hold the fan, press Tab and release the button. Use your free hand to drag cards past the line one at a time. To buy, hold the house card, press F, then Tab, release and click a price. With both hands full, switch hands, release the button and press again to carry what that hand holds. |
+| Tab or Q | Switch hands without passing the item. To draw, hold the fan, press Tab and release the button. Use your free hand to drag cards past the line one at a time. To buy, hold the house card, press F, then Tab and release the button. Choose a category, click an item, then click Buy. With both hands full, switch hands, release the button and press again to carry what that hand holds. |
 | Space or K | Knocks on the felt with a free hand: check, or keep all five. |
 | F | Turns what you hold. With a newly picked-up fan, press F once to see your cards. Press F again to show them to the men. With the boombox, press F once to see the cassette door. |
 | Up arrow | Lifts what the hand holds, as the wheel does. |
 | Down arrow | Lowers what the hand holds. |
 | Hold T | Tips a bottle to pour where the mouse points. Turn a glass, bottle or peanut toward you (F), then press T to drink or eat. Aim a spray can or extinguisher and press T to squeeze. The extinguisher's first squeeze pulls its pin; the next one sprays. T works the clippers, camera and flare, and opens the tonic on its first press. With the boombox in your hand, T plays or stops the tape. Shift+T presses its Eject key with your other hand, which must be empty: the tape door opens. The next T shuts it and plays the tape. |
 | Hold E or Shift+E | Point at what you want, then hold E to lean up to 0.45 m toward it. The lean keeps that aim. To change targets, release E, point again and hold E. For low items, drag on empty space to look down first. Let go of E to sit back with what you took. If you set something down beyond reach, your hand puts it on the felt within reach. With E held and the pointer on Vince or Donnie, a bottle in your hand is brought over his head, and T pours it on him. Sal is too far for that: throw a glass at him. To lean back, start with both hands empty and the mouse button up. Hold Shift, then hold E. Release either key to return before reaching again. |
-| W | Raise or lower the watch. Press W, then H to open Help, or click the raised watch face instead of pressing H. With Help open, hold L to leave the table. |
+| W | With both hands empty, press W, then H to open Help, or click the raised watch face instead of pressing H. Press W again to lower the watch. |
 | H | Opens or closes help with the watch up. To see what your hand is called, press W then H with both hands empty. Pick up your five cards with the right hand and press F. Press W to lower the watch. You can now check with Space or K while holding the cards. |
-| Hold R | With help open, hold R until your finger touches Set my seat again, then keep holding for one second. |
-| Hold L | With help open, hold L until your finger touches Leave the table, then keep holding for one second. |
+| Hold R | Set everything down and release the mouse button. With the watch up and Help open, hold R until your finger touches Set my seat again, then keep holding for one second. |
+| Hold L | Set everything down and release the mouse button. With the watch up and Help open, hold L until your finger touches Leave the table, then keep holding for one second. |
 <!-- keys:end -->
 
 ### Your first hand at a desktop
@@ -84,7 +88,7 @@ At a desktop, the mouse hands:
 
 To read your hand, start with both hands empty. Raise the watch with `W`, then press `H` or click the watch face to open Help. Take the fan in your right hand and turn the cards toward you. The name of your hand appears below them. Lower the watch with `W` to free your left hand for a check.
 
-To reset your seat, hold `R` with Help open. To leave, hold `L` instead. Either action takes one second; let go early to cancel. Wait for the farewell and the light to fade, then choose **Sit down** to play another night.
+To reset your seat or leave, set everything down and release the mouse button. If the watch is down, raise it with `W`. Press `H` only if Help is closed. Hold `R` to reset your seat or `L` to leave. Once your finger touches the label, keep holding for one second. Let go early to cancel. After leaving, wait for the farewell and the light to fade, then choose **Sit down** to play another night.
 
 Switching browser tabs is different from pressing the game's `Tab` key. If you return still holding something, press and hold again to move it. Release slowly on your own side of the felt to set it down.
 
@@ -101,12 +105,14 @@ Open the game in the headset browser and press Sit down. The game uses tracked h
 
 ## Build
 
+The build uses Chrome or Chromium to capture the opening picture. If the tools cannot find the browser, set `VRPOKER_BROWSER` to its executable path.
+
 ```bash
 npm run build     # the whole static site into dist/, relative paths, no server code
 npm run hostcheck # a clean build against budgets.site, the headset permission, the sound that ships
 ```
 
-`dist/` is for standalone static hosting. That version can remember past nights on this device when the browser allows it.
+For standalone static hosting, build locally and upload only the contents of `dist/`, not the repository or the verification copies. The prebuilt game needs neither Git nor Node on the host. That version can remember past nights on this device when the browser allows it.
 
 For the embedded preview, run `npm run build:embedded`, then `npm run hostcheck -- --skip-build --strict --dist out/work/embedded/site`. Upload only `out/work/embedded/site/`. This build omits the test emulator and browser storage, not native WebXR. Sit down again on the same page to start the next night. Reloading the preview starts a first night. A frame that denies headset tracking cannot start an immersive session.
 
@@ -179,7 +185,7 @@ Added to the address after `?`, joined by `&`. They are never shown on the page.
 | Parameter | What it does | One example |
 | --- | --- | --- |
 | `tier` | The quality tier: `rough`, `preview` or `film` | `?tier=film` |
-| `seed` | The seed of the night, 0 to 4294967295; with none, live play draws one at "Sit down" | `?seed=1987` |
+| `seed` | The seed of the night, 0 to 4294967295. Omit it for a fresh seed each night in live play. | `?seed=1987` |
 | `preset` | Where the night stands at the start: `night.first`, `hand.whole`, `review.hand`, `keys.hand`, `shop.flare`, `gag.use.darts.bull` and the rest (`FILMING.md`, section 3) | `?preset=hand.whole` |
 | `cards` | Your first five cards in each hand. A tie for the keys gets a fresh deal without these preset cards. | `?cards=As,Kd,10h,9c,2s` |
 | `line` | One row of `script/lines.json`, said at the start | `?line=A1.01` |
@@ -188,7 +194,11 @@ Added to the address after `?`, joined by `&`. They are never shown on the page.
 | `stats` | `1` shows what a frame costs under the picture | `?stats=1` |
 | `view` | A diagnostic view: `none`, `standins`, `normals`, `linear` | `?view=standins` |
 
-Besides the kit's nine, the page reads `mode` (`?mode=capture`, also `live` and `autopilot`), `camera` (a fixed view, `?camera=room.v1`), `w` and `h` (the picture's size, `?w=1920&h=1080`) and, in a test build only, `xr` (`?xr=emulator`).
+The page opens in `live` mode. Use `?mode=autopilot` to watch a scripted player or `?mode=capture` to step through frames. Set a fixed view with `?camera=room.v1` and the picture size with `?w=1920&h=1080`.
+
+For a frame-time report, open `?mode=probe`, choose **Sit down** and keep the tab in front. When it finishes, choose **Copy the text**. For the face viewer, try `?mode=face&man=Sal&line=D1.79&stepped=1`. Change `stepped` to `0` for smooth motion.
+
+For headset tests, `?xr=emulator` loads the emulator in the default standalone build. Building with `VITE_XR_EMULATOR=off` leaves it out. The embedded and smaller player builds always leave it out.
 
 ## Credits
 

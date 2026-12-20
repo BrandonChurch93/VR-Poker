@@ -6,14 +6,13 @@ root="$(git rev-parse --show-toplevel)"
 cd "$root"
 
 # 1. Nothing under references/approved/ may change. The manager alone restores it.
-if [ -n "$(git status --short -- references/approved)" ]; then
+if ! changes="$(git status --short --untracked-files=all -- references/approved)" || [ -n "$changes" ]; then
   echo "COMMIT REFUSED: references/approved/ has changes. Never edit, attach or hand to a tool a file in that folder." >&2
-  echo "Restore it with: git checkout origin/main -- references/approved" >&2
-  git status --short -- references/approved >&2
+  printf '%s\n' "$changes" >&2
   exit 1
 fi
-if ! (cd references/approved && sha256sum --quiet -c MANIFEST.sha256 >/dev/null 2>&1); then
-  echo "COMMIT REFUSED: a file in references/approved/ does not match MANIFEST.sha256 (stop condition 1)." >&2
+if ! node --input-type=module -e 'import { prepareReferences } from "./tools/lib/reference-setup.mjs"; prepareReferences();'; then
+  echo "COMMIT REFUSED: the reference copy could not be verified against HEAD (stop condition 1)." >&2
   exit 1
 fi
 

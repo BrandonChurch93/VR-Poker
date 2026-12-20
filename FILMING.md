@@ -22,7 +22,9 @@ The numbers, from `config/showcase.json` (STATED):
 | Named formats (`formats`) | `preview` 1280x720, `seatStill` 2720x1530, `sheetStill` 2400x1792; any `WIDTHxHEIGHT` from 16 to 8192 each way |
 | The eyes' upright field of view (`formats.seatFovDegrees`) | 70 degrees |
 
-Use Node 20 or newer, a WebGL2 browser and the full Tripo assets. The local tools use Chrome or Chromium (`VRPOKER_BROWSER` selects the executable); clips also need FFmpeg and ffprobe. No headset is needed. Before validation, set `VRPOKER_REFERENCE_COPY` to a verified directory under `out/` or `deliver/` containing the copied files and `MANIFEST.sha256` (`tools/lib/facts.mjs`).
+Use Node 20.19 or later in the 20.x line, or Node 22.12 or later. You need a WebGL2 browser and the full Tripo assets. The build and local tools use Chrome or Chromium (`VRPOKER_BROWSER` selects the executable); clips also need FFmpeg and ffprobe. No headset is needed.
+
+Build from a full Git clone. The build automatically prepares and verifies an independent picture copy under `out/work/` using local Git objects. Leave `VRPOKER_REFERENCE_COPY` unset unless you already have a verified copy for this commit under `out/` or `deliver/` (see **Run** in `README.md`). A missing or damaged copy stops the build. Serve only the prebuilt `dist/` contents.
 
 By address. Run `npm ci`, then `npm run build`. Serve `dist/` locally, for example with `npx --no-install vite preview --host 127.0.0.1`, and append this query to the local root:
 
