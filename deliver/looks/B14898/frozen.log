@@ -1,0 +1,114 @@
+Sun Dec 20 23:11:21 UTC 2026
+b5f82389552b5e5c337aee2a9b671269378f560d
+2fd8132a39bcbe0cd7a1b40a27065e63c6646000
+Clean tree 180s estimate 360s cap
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 16223715328 9904087040  63% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/paid-glass-b14881/pour.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/splash
+
+ ❯ |unit| tests/paid-glass-b14881/pour.test.ts (7 tests | 7 failed) 35689ms
+   × Vince at the live turn: 'glass' / 'stock' 9104ms
+   × Vince at the live turn: 'glass' / 'continuous' 6191ms
+   × Vince at the live turn: 'glass' / 'release' 3998ms
+   × Vince at the live turn: 'glass' / 'retake' 4500ms
+   × Vince at the live turn: 'whiskey_bottle' / 'continuous' 4075ms
+   × Vince at the live turn: 'whiskey_bottle' / 'retake' 3721ms
+   × Vince at the live turn: 'beer' / 'retake' 4021ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'glass' / 'stock'
+AssertionError: {"item":"glass","grip":"stock","id":"glass.You","paid":["glass"],"tick":2486,"hit":-1,"release":-1,"retake":-1,"dodge":-1,"taken":[],"spills":[2468,2469,2470,2471,2472,2473],"flow":[2468,2469,2470,2471,2472,2473,2474,2475,2476,2477],"holds":"glass.You","where":"hand","temper":2,"pending":{"actor":"You","what":"turn"}}: expected -1 to be greater than or equal to 0
+ ❯ tests/paid-glass-b14881/pour.test.ts:128:25
+    126|   move(over, tip, 12);
+    127|   move(tip, over, 12);
+    128|   expect(hit, report()).toBeGreaterThanOrEqual(0);
+       |                         ^
+    129|   move(over, down, 40);
+    130|   move(down, down, 8);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'glass' / 'continuous'
+AssertionError: {"item":"glass","grip":"continuous","id":"bought.1","paid":["glass"],"tick":2493,"hit":-1,"release":-1,"retake":-1,"dodge":-1,"taken":[],"spills":[2474,2475,2476,2477,2478,2479],"flow":[2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484],"holds":"bought.1","where":"hand","temper":2,"pending":{"actor":"You","what":"turn"}}: expected -1 to be greater than or equal to 0
+ ❯ tests/paid-glass-b14881/pour.test.ts:128:25
+    126|   move(over, tip, 12);
+    127|   move(tip, over, 12);
+    128|   expect(hit, report()).toBeGreaterThanOrEqual(0);
+       |                         ^
+    129|   move(over, down, 40);
+    130|   move(down, down, 8);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'glass' / 'release'
+AssertionError: {"item":"glass","grip":"release","id":"bought.1","paid":["glass"],"tick":2493,"hit":-1,"release":-1,"retake":-1,"dodge":-1,"taken":[],"spills":[2474,2475,2476,2477,2478,2479],"flow":[2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484],"holds":"bought.1","where":"hand","temper":2,"pending":{"actor":"You","what":"turn"}}: expected -1 to be greater than or equal to 0
+ ❯ tests/paid-glass-b14881/pour.test.ts:128:25
+    126|   move(over, tip, 12);
+    127|   move(tip, over, 12);
+    128|   expect(hit, report()).toBeGreaterThanOrEqual(0);
+       |                         ^
+    129|   move(over, down, 40);
+    130|   move(down, down, 8);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'glass' / 'retake'
+AssertionError: {"item":"glass","grip":"retake","id":"bought.1","paid":["glass"],"tick":2493,"hit":-1,"release":-1,"retake":-1,"dodge":-1,"taken":[],"spills":[2474,2475,2476,2477,2478,2479],"flow":[2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484],"holds":"bought.1","where":"hand","temper":2,"pending":{"actor":"You","what":"turn"}}: expected -1 to be greater than or equal to 0
+ ❯ tests/paid-glass-b14881/pour.test.ts:128:25
+    126|   move(over, tip, 12);
+    127|   move(tip, over, 12);
+    128|   expect(hit, report()).toBeGreaterThanOrEqual(0);
+       |                         ^
+    129|   move(over, down, 40);
+    130|   move(down, down, 8);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'whiskey_bottle' / 'continuous'
+AssertionError: {"item":"whiskey_bottle","grip":"continuous","id":"bought.1","paid":["whiskey_bottle"],"tick":2472,"hit":-1,"release":-1,"retake":-1,"dodge":-1,"taken":[],"spills":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458],"flow":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458,2459,2460,2461,2462,2463,2464,2465,2466,2467,2468,2469],"holds":"bought.1","where":"hand","temper":2,"pending":{"actor":"You","what":"turn"}}: expected -1 to be greater than or equal to 0
+ ❯ tests/paid-glass-b14881/pour.test.ts:128:25
+    126|   move(over, tip, 12);
+    127|   move(tip, over, 12);
+    128|   expect(hit, report()).toBeGreaterThanOrEqual(0);
+       |                         ^
+    129|   move(over, down, 40);
+    130|   move(down, down, 8);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'whiskey_bottle' / 'retake'
+AssertionError: {"item":"whiskey_bottle","grip":"retake","id":"bought.1","paid":["whiskey_bottle"],"tick":2472,"hit":-1,"release":-1,"retake":-1,"dodge":-1,"taken":[],"spills":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458],"flow":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458,2459,2460,2461,2462,2463,2464,2465,2466,2467,2468,2469],"holds":"bought.1","where":"hand","temper":2,"pending":{"actor":"You","what":"turn"}}: expected -1 to be greater than or equal to 0
+ ❯ tests/paid-glass-b14881/pour.test.ts:128:25
+    126|   move(over, tip, 12);
+    127|   move(tip, over, 12);
+    128|   expect(hit, report()).toBeGreaterThanOrEqual(0);
+       |                         ^
+    129|   move(over, down, 40);
+    130|   move(down, down, 8);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  |unit| tests/paid-glass-b14881/pour.test.ts > Vince at the live turn: 'beer' / 'retake'
+AssertionError: {"item":"beer","grip":"retake","id":"bought.1","paid":["beer"],"tick":2632,"hit":-1,"release":-1,"retake":-1,"dodge":-1,"taken":[],"spills":[2608,2609,2610,2611,2612,2613,2614,2615,2616,2617,2618],"flow":[2608,2609,2610,2611,2612,2613,2614,2615,2616,2617,2618,2619,2620,2621,2622,2623,2624,2625,2626,2627,2628],"holds":"bought.1","where":"hand","temper":2,"pending":{"actor":"You","what":"turn"}}: expected -1 to be greater than or equal to 0
+ ❯ tests/paid-glass-b14881/pour.test.ts:128:25
+    126|   move(over, tip, 12);
+    127|   move(tip, over, 12);
+    128|   expect(hit, report()).toBeGreaterThanOrEqual(0);
+       |                         ^
+    129|   move(over, down, 40);
+    130|   move(down, down, 8);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed (7)
+   Start at  23:11:27
+   Duration  44.96s (transform 7.44s, setup 0ms, import 8.81s, tests 35.69s, environment 0ms)
+

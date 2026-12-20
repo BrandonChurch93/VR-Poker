@@ -1,0 +1,84 @@
+Sun Dec 20 23:10:36 UTC 2026
+b5f82389552b5e5c337aee2a9b671269378f560d
+2fd8132a39bcbe0cd7a1b40a27065e63c6646000
+Clean tree 180s estimate 360s cap
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 16144883712 9982918656  62% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/held-drink-b14898/
+
+
+ RUN  v4.1.12 /home/user/workspace/splash
+
+stdout | tests/held-drink-b14898/aim.test.ts > actual paid stream vs away: away
+{"item":"glass","grip":"away","id":"bought.1","paid":["glass"],"tick":2733,"hit":-1,"release":-1,"retake":-1,"dodge":-1,"taken":[],"receipt":[[2474,"",0,"rail",0.4245756113528943],[2475,"",0,"rail",0.30866296862562403],[2476,"",0,"rail",0.21235505963244244],[2477,"",0,"floor",0.12835872979393764],[2478,"",0,"floor",0.0522567891991057],[2479,"",0,"floor",0],[2480,"",0,"floor",0],[2481,"",0,"floor",0],[2482,"",0,"floor",0.0522567891991057],[2483,"",0,"floor",0.12835872979393764],[2484,"",0,"rail",0.21235505963244244]],"spills":[2474,2475,2476,2477,2478,2479],"flow":[2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484],"holds":"bought.1","where":"hand","temper":2,"pending":{"actor":"You","what":"turn"}}
+
+stdout | tests/held-drink-b14898/aim.test.ts > actual paid stream vs away: continuous
+{"item":"glass","grip":"continuous","id":"bought.1","paid":["glass"],"tick":3280,"hit":2473,"release":-1,"retake":-1,"dodge":-1,"taken":[[2679,"bought.1"]],"receipt":[[2473,"Vince",0.005,null,0.45720180010121686],[2474,"Vince",0.005,null,0.3145818388547099],[2475,"Vince",0.005,null,0.19831705948166933],[2476,"Vince",0.005,null,0.09607554240544537],[2477,"Vince",0.005,null,4.833001760106839e-9],[2478,"Vince",0.005,null,0],[2479,"Vince",0.005,null,0],[2480,"Vince",0.005,null,0],[2481,"Vince",0.005,null,0],[2482,"Vince",0.005,null,0],[2483,"Vince",0.005,null,4.833001760106839e-9],[2484,"Vince",0.005,null,0.09607554240544537],[2485,"Vince",0.005,null,0.19831705948166933]],"spills":[2473,2474,2475,2476,2477,2478],"flow":[2473,2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484,2485],"answer":{"tick":2679,"holds":"bought.1","heldBy":"left","where":"hand","fill":0.22916666666666655,"running":false},"holds":null,"where":"away","temper":3,"pending":{"actor":"You","what":"turn"}}
+
+stdout | tests/held-drink-b14898/aim.test.ts > actual paid stream vs away: release
+{"item":"glass","grip":"release","id":"bought.1","paid":["glass"],"tick":3280,"hit":2473,"release":2541,"retake":-1,"dodge":2679,"taken":[],"receipt":[[2473,"Vince",0.005,null,0.45720180010121686],[2474,"Vince",0.005,null,0.3145818388547099],[2475,"Vince",0.005,null,0.19831705948166933],[2476,"Vince",0.005,null,0.09607554240544537],[2477,"Vince",0.005,null,4.833001760106839e-9],[2478,"Vince",0.005,null,0],[2479,"Vince",0.005,null,0],[2480,"Vince",0.005,null,0],[2481,"Vince",0.005,null,0],[2482,"Vince",0.005,null,0],[2483,"Vince",0.005,null,4.833001760106839e-9],[2484,"Vince",0.005,null,0.09607554240544537],[2485,"Vince",0.005,null,0.19831705948166933]],"spills":[2473,2474,2475,2476,2477,2478],"flow":[2473,2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484,2485],"answer":{"tick":2679,"holds":null,"heldBy":null,"where":"table","fill":0.22916666666666655,"running":false},"holds":null,"where":"table","temper":3,"pending":{"actor":"You","what":"turn"}}
+
+stdout | tests/held-drink-b14898/aim.test.ts > actual paid stream vs away: retake
+{"item":"glass","grip":"retake","id":"bought.1","paid":["glass"],"tick":3280,"hit":2473,"release":2541,"retake":2555,"dodge":2679,"taken":[],"receipt":[[2473,"Vince",0.005,null,0.45720180010121686],[2474,"Vince",0.005,null,0.3145818388547099],[2475,"Vince",0.005,null,0.19831705948166933],[2476,"Vince",0.005,null,0.09607554240544537],[2477,"Vince",0.005,null,4.833001760106839e-9],[2478,"Vince",0.005,null,0],[2479,"Vince",0.005,null,0],[2480,"Vince",0.005,null,0],[2481,"Vince",0.005,null,0],[2482,"Vince",0.005,null,0],[2483,"Vince",0.005,null,4.833001760106839e-9],[2484,"Vince",0.005,null,0.09607554240544537],[2485,"Vince",0.005,null,0.19831705948166933]],"spills":[2473,2474,2475,2476,2477,2478],"flow":[2473,2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484,2485],"answer":{"tick":2679,"holds":"bought.1","heldBy":"left","where":"hand","fill":0.22916666666666655,"running":false},"holds":"bought.1","where":"hand","temper":3,"pending":{"actor":"You","what":"turn"}}
+
+stdout | tests/held-drink-b14898/aim.test.ts > actual paid stream vs away: stock
+{"item":"glass","grip":"stock","id":"glass.You","paid":["glass"],"tick":3273,"hit":2466,"release":-1,"retake":-1,"dodge":2672,"taken":[],"receipt":[[2466,"Vince",0.005,null,0.4572016431391538],[2467,"Vince",0.005,null,0.31458185277524015],[2468,"Vince",0.005,null,0.1983170582452978],[2469,"Vince",0.005,null,0.09607560162287455],[2470,"Vince",0.005,null,0],[2471,"Vince",0.005,null,0],[2472,"Vince",0.005,null,0],[2473,"Vince",0.005,null,0],[2474,"Vince",0.005,null,0],[2475,"Vince",0.005,null,0],[2476,"Vince",0.005,null,0],[2477,"Vince",0.005,null,0.09607560162287455],[2478,"Vince",0.005,null,0.1983170582452978]],"spills":[2466,2467,2468,2469,2470],"flow":[2466,2467,2468,2469,2470,2471,2472,2473,2474,2475,2476,2477,2478],"answer":{"tick":2672,"holds":"glass.You","heldBy":"left","where":"hand","fill":0.2291666666666665,"running":false},"holds":"glass.You","where":"hand","temper":3,"pending":{"actor":"You","what":"turn"}}
+
+ ✓ |unit| tests/held-drink-b14898/aim.test.ts (5 tests) 41474ms
+   ✓ actual paid stream vs away: away  12127ms
+   ✓ actual paid stream vs away: continuous  7808ms
+   ✓ actual paid stream vs away: release  6806ms
+   ✓ actual paid stream vs away: retake  8356ms
+   ✓ actual paid stream vs away: stock  6142ms
+ ❯ |unit| tests/held-drink-b14898/stream.test.ts (16 tests | 1 failed) 22ms
+   ✓ no nearest fallback on a measured spill: {"deliveryMan":""} 3ms
+   ✓ no nearest fallback on a measured spill: {"deliveryMan":"vince"} 0ms
+   ✓ no nearest fallback on a measured spill: {"deliveryMan":"You"} 0ms
+   ✓ no nearest fallback on a measured spill: {"deliveryMan":"rail"} 0ms
+   ✓ no nearest fallback on a measured spill: {"deliveryL":0} 0ms
+   ✓ no nearest fallback on a measured spill: {"deliveryL":-1} 0ms
+   ✓ no nearest fallback on a measured spill: {"deliveryL":null} 0ms
+   ✓ no nearest fallback on a measured spill: {"deliveryL":null} 0ms
+   ✓ no nearest fallback on a measured spill: {"deliveryL":"1"} 0ms
+   ✓ no nearest fallback on a measured spill: {"deliveryTick":8} 0ms
+   ✓ no nearest fallback on a measured spill: {"deliveryTick":10} 0ms
+   ✓ no nearest fallback on a measured spill: {"pourTick":8} 0ms
+   ✓ no nearest fallback on a measured spill: {"broken":true} 0ms
+   ✓ zero delivered on displacement, then first contact on drainage, exact man not nearest 1ms
+   × keeps each vessel independent and does not restart after a short break 12ms
+   ✓ requires both sides of the grip for a measured jet 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/held-drink-b14898/stream.test.ts > keeps each vessel independent and does not restart after a short break
+AssertionError: expected [] to match object [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "man": "Donnie",
+-     "order": "bought.2",
+-   },
+- ]
++ []
+
+ ❯ tests/held-drink-b14898/stream.test.ts:71:29
+     69|   }
+     70|   deliver(glass, spacing + 1, "Donnie"); deliver(beer, spacing + 1, "D…
+     71|   expect(hear(spacing + 1)).toMatchObject([{ man:"Donnie", order:beer.…
+       |                             ^
+     72| });
+     73|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 20 passed (21)
+   Start at  23:10:40
+   Duration  54.87s (transform 10.17s, setup 0ms, import 12.58s, tests 41.50s, environment 0ms)
+

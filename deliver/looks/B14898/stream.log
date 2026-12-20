@@ -1,0 +1,37 @@
+Sun Dec 20 23:13:24 UTC 2026
+e84b66da0b7aa8d5f055f21d3616a6ae8632c456
+5706186b07609daa67ae127804df2931fff2c3b6
+Clean tree 60s estimate 120s cap
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 17195646976 8932155392  66% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/held-drink-b14898/stream.test.ts --reporter=verbose
+
+
+ RUN  v4.1.12 /home/user/workspace/joint
+
+ ✓ |unit| tests/held-drink-b14898/stream.test.ts > no nearest fallback on a measured spill: {"deliveryMan":""} 3ms
+ ✓ |unit| tests/held-drink-b14898/stream.test.ts > no nearest fallback on a measured spill: {"deliveryMan":"vince"} 0ms
+ ✓ |unit| tests/held-drink-b14898/stream.test.ts > no nearest fallback on a measured spill: {"deliveryMan":"You"} 0ms
+ ✓ |unit| tests/held-drink-b14898/stream.test.ts > no nearest fallback on a measured spill: {"deliveryMan":"rail"} 0ms
+ ✓ |unit| tests/held-drink-b14898/stream.test.ts > no nearest fallback on a measured spill: {"deliveryL":0} 1ms
+ ✓ |unit| tests/held-drink-b14898/stream.test.ts > no nearest fallback on a measured spill: {"deliveryL":-1} 0ms
+ ✓ |unit| tests/held-drink-b14898/stream.test.ts > no nearest fallback on a measured spill: {"deliveryL":null} 0ms
+ ✓ |unit| tests/held-drink-b14898/stream.test.ts > no nearest fallback on a measured spill: {"deliveryL":null} 0ms
+ ✓ |unit| tests/held-drink-b14898/stream.test.ts > no nearest fallback on a measured spill: {"deliveryL":"1"} 0ms
+ ✓ |unit| tests/held-drink-b14898/stream.test.ts > no nearest fallback on a measured spill: {"deliveryTick":8} 0ms
+ ✓ |unit| tests/held-drink-b14898/stream.test.ts > no nearest fallback on a measured spill: {"deliveryTick":10} 0ms
+ ✓ |unit| tests/held-drink-b14898/stream.test.ts > no nearest fallback on a measured spill: {"pourTick":8} 0ms
+ ✓ |unit| tests/held-drink-b14898/stream.test.ts > no nearest fallback on a measured spill: {"broken":true} 0ms
+ ✓ |unit| tests/held-drink-b14898/stream.test.ts > zero delivered on displacement, then first contact on drainage, exact man not nearest 1ms
+ ✓ |unit| tests/held-drink-b14898/stream.test.ts > keeps each vessel independent: only the dry beer restarts at tick 91 3ms
+ ✓ |unit| tests/held-drink-b14898/stream.test.ts > suppressed beer restart at 61 occupies that stream at 91; only a full dry gap releases it 4ms
+ ✓ |unit| tests/held-drink-b14898/stream.test.ts > requires both sides of the grip for a measured jet 0ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  23:13:27
+   Duration  3.03s (transform 2.27s, setup 0ms, import 2.81s, tests 18ms, environment 0ms)
+
+Exit 0

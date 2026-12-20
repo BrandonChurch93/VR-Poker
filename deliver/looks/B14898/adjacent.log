@@ -1,0 +1,132 @@
+Sun Dec 20 23:10:44 UTC 2026
+b5f82389552b5e5c337aee2a9b671269378f560d
+2fd8132a39bcbe0cd7a1b40a27065e63c6646000
+Clean tree 180s estimate 360s cap
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 16156508160 9971294208  62% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/paid-ready/ tests/deferred-grip/ tests/pour-hearing/ tests/paid-glass-b14881/source.test.ts tests/shop.drinksound.test.ts tests/sound.drinks.test.ts tests/table.drinks.test.ts tests/shop.temper.test.ts tests/shop.laststep.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/splash
+
+stdout | tests/table.drinks.test.ts > the player drinks (B8051) > a glass at his mouth: one sip on the first tick drink goes in, at his mouth, on You; what left the glass is drunk and nothing is wet; held there and leant further, no second row; lowered and brought back, a second sip
+MEASURED glass.You (fill 0.5) with its mouth 30.0 mm from the player's: leant 60 degrees its fill 0.3146 (the most at that lean 0.3146), sip rows 1 at +0, on You, speed 0.300 l/s; leant 75 its fill 0.1460, sip rows 1, drunk in the visit 84.96 ml of 84.96 lost; lowered 60 ticks and back at 85: sip rows 2; wet undefined; spill rows 3.
+
+stdout | tests/table.drinks.test.ts > the player drinks (B8051) > the whiskey bottle at his mouth says drink.bottle, a beer says beer.drink, once each; an empty glass at his mouth says nothing
+MEASURED at the player's mouth, leant 100 degrees:
+  whiskey_bottle: fill 0.4 to 0.000 with 0.180 l behind its mouth, drunk 120.0 ml in 120 ticks; rows drink.bottle on You; wet undefined
+  beer_bottle: fill 1 to 0.000 with 0.255 l behind its mouth, drunk 100.0 ml in 120 ticks; rows beer.drink on You; wet undefined
+  glass: fill 0 to 0.000 with 0.000 l behind its mouth, drunk 0.0 ml in 120 ticks; rows none; wet undefined
+
+stdout | tests/table.drinks.test.ts > the glass held up (B8053: by the talk's measures) > over the middle: no row before 0.5 s, one glass.up on middle on that tick, none more while it stays; under 0.25 m over the felt none; brought down and up near Vince's glass, one on Vince
+MEASURED glass.You held up: 0.240 m over the felt at the middle for 90 ticks, 0 rows; 0.26 m: glass.up on middle at +30 ticks, 1 row in 151; then 0.300 m over the felt, 0.351 m from the middle and 0.364 m from glass.Vince: rows middle, Vince.
+
+stdout | tests/table.drinks.test.ts > the clink > two glasses in his two hands brought together at 0.3 m/s: one glass.clink on the tick they meet, of one of them on the other, at the closing speed, between the two; held together, none more; parted and met again, a second
+MEASURED two glasses in two hands closed at 0.3 m/s: met (3 mm) on tick 151; glass.clink rows 1 on tick 151, id bought.1 on glass.You, speed 0.300 m/s, at (0.000, 1.097, 0.600); held together 60 ticks: 1 rows; parted to 50 mm and met again: 2 rows.
+
+stdout | tests/table.drinks.test.ts > a man's sip > half way through a sip of Vince's his glass holds MAN_SIP_L less, once; a cut sip takes nothing
+MEASURED Vince's sip of 120 ticks: his glass 0.5 for the first 60 ticks (0.5), 0.4750 on tick +60, 0.4750 200 ticks on; a cut sip: 0.4750; MAN_SIP_L 0.006.
+
+ ✓ |unit| tests/table.drinks.test.ts (5 tests) 1638ms
+     ✓ a glass at his mouth: one sip on the first tick drink goes in, at his mouth, on You; what left the glass is drunk and nothing is wet; held there and leant further, no second row; lowered and brought back, a second sip  936ms
+     ✓ the whiskey bottle at his mouth says drink.bottle, a beer says beer.drink, once each; an empty glass at his mouth says nothing  318ms
+stdout | tests/deferred-grip/vince.test.ts > Vince's deferred answer: continuous
+deferred {"mode":"continuous","uid":"bought.1","tick":3222,"held":null,"released":-1,"retaken":-1,"speaking":2570,"lastWord":2620,"taken":[[2621,"bought.1"]],"away":2622,"dodge":-1,"h2":[2753],"hits":[2450],"replies":[[2669,{"event":"use.extinguisher.blast.vince","tick":2450}]],"seen":["fist.Vince","extinguisher.pull_pin","extinguisher.squeeze","extinguisher.release"],"pending":{"actor":"You","what":"turn"}}
+
+stdout | tests/deferred-grip/vince.test.ts > Vince's deferred answer: release
+deferred {"mode":"release","uid":"bought.1","tick":3222,"held":null,"released":2571,"retaken":-1,"speaking":2570,"lastWord":2620,"taken":[],"away":-1,"dodge":2621,"h2":[],"hits":[2450],"replies":[],"seen":["fist.Vince","extinguisher.pull_pin","extinguisher.squeeze","extinguisher.release"],"pending":{"actor":"You","what":"turn"}}
+
+stdout | tests/deferred-grip/vince.test.ts > Vince's deferred answer: retake
+pickup {"where":"table","at":[0.22,0.9299999999999999,0.13],"down":[0.19041524666906215,1.1619865614673963,0.21638068542765532],"pick":[0.19041524666906215,1.1619865614673963,0.21638068542765532],"wrist":[0.1904152,1.1619866,0.2163807]}
+deferred {"mode":"retake","uid":"bought.1","tick":3222,"held":"bought.1","released":2571,"retaken":2584,"speaking":2570,"lastWord":2620,"taken":[],"away":-1,"dodge":2621,"h2":[],"hits":[2450],"replies":[],"seen":["fist.Vince","extinguisher.pull_pin","extinguisher.squeeze","extinguisher.release"],"pending":{"actor":"You","what":"turn"}}
+
+ ✓ |unit| tests/deferred-grip/vince.test.ts (3 tests) 29561ms
+   ✓ Vince's deferred answer: continuous  13363ms
+   ✓ Vince's deferred answer: release  8423ms
+   ✓ Vince's deferred answer: retake  7715ms
+ ✓ |unit| tests/shop.temper.test.ts (5 tests) 63ms
+ ✓ |unit| tests/shop.laststep.test.ts (16 tests) 17ms
+stderr | tests/paid-ready/resident.test.ts > a rejected decode neither latches the reader nor gets retried by later draws
+VR Poker sound: audio/opus/voice/G3.07.ogg does not decode: the game goes on without G3.07
+
+ ✓ |unit| tests/paid-ready/resident.test.ts (6 tests) 211ms
+stdout | tests/pour-hearing/spacing.test.ts > Vince, one grip: 'one tick short'
+POUR {"name":"one tick short","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1249,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1249,"end":1260}],"dry":77,"events":[],"sounds":[],"changes":[{"tick":1060,"temper":0,"wet":null}]}
+
+stdout | tests/pour-hearing/spacing.test.ts > Vince, one grip: 'exactly at spacing'
+POUR {"name":"exactly at spacing","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1250,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1250,"end":1261}],"dry":78,"events":[],"sounds":[],"changes":[{"tick":1060,"temper":0,"wet":null}]}
+
+ ❯ |unit| tests/pour-hearing/spacing.test.ts (2 tests | 2 failed) 8065ms
+   × Vince, one grip: 'one tick short' 5473ms
+   × Vince, one grip: 'exactly at spacing' 2542ms
+ ✓ |unit| tests/paid-glass-b14881/source.test.ts (13 tests) 16ms
+stdout | tests/sound.drinks.test.ts > a drink on a man sounds > hands.drink.sal, the whole night of the gag: one play row of the drink's sound, at Sal, with a gain and a piece of the list
+MEASURED, hands.drink.sal: liquid.thrown on tick 917 of 1740, source Sal, gain 1.000, piece 0 of 2, at (0.00, 0.74, -0.40)
+
+stdout | tests/sound.drinks.test.ts > a drink on a man sounds > hands.drink.vince, the whole night of the gag: one play row of the drink's sound, at Vince, with a gain and a piece of the list
+MEASURED, hands.drink.vince: liquid.poured on tick 917 of 1740, source Vince, gain 1.000, piece 0 of 1, at (-0.40, 0.74, 0.00)
+
+stdout | tests/sound.drinks.test.ts > a drink on a man sounds > hands.drink.donnie, the whole night of the gag: one play row of the drink's sound, at Donnie, with a gain and a piece of the list
+MEASURED, hands.drink.donnie: liquid.poured on tick 917 of 1740, source Donnie, gain 1.000, piece 0 of 1, at (0.40, 0.74, 0.00)
+
+ ✓ |unit| tests/sound.drinks.test.ts (4 tests) 6677ms
+     ✓ hands.drink.sal, the whole night of the gag: one play row of the drink's sound, at Sal, with a gain and a piece of the list  3701ms
+     ✓ hands.drink.vince, the whole night of the gag: one play row of the drink's sound, at Vince, with a gain and a piece of the list  1787ms
+     ✓ hands.drink.donnie, the whole night of the gag: one play row of the drink's sound, at Donnie, with a gain and a piece of the list  1183ms
+ ✓ |unit| tests/pour-hearing/flow.test.ts (3 tests) 14ms
+ ✓ |unit| tests/paid-ready/packed.test.ts (1 test) 169ms
+ ✓ |unit| tests/shop.drinksound.test.ts (4 tests) 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/pour-hearing/spacing.test.ts > Vince, one grip: 'one tick short'
+AssertionError: expected [] to deeply equal [ 1160 ]
+
+- Expected
++ Received
+
+- [
+-   1160,
+- ]
++ []
+
+ ❯ tests/pour-hearing/spacing.test.ts:96:18
+     94|   expect(dry).toBe(restart - duration);
+     95|   expect(dry).toBeGreaterThanOrEqual(Math.round(POUR.gapSeconds * conf…
+     96|   expect(events).toEqual(flows.slice(0, expected).map(f => f.start));
+       |                  ^
+     97|   expect(changes.slice(1).map(c => c.tick)).toEqual(events);
+     98|   expect(sounds).toEqual(events.map(t => [t, "Vince"]));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/pour-hearing/spacing.test.ts > Vince, one grip: 'exactly at spacing'
+AssertionError: expected [] to deeply equal [ 1160, 1250 ]
+
+- Expected
++ Received
+
+- [
+-   1160,
+-   1250,
+- ]
++ []
+
+ ❯ tests/pour-hearing/spacing.test.ts:96:18
+     94|   expect(dry).toBe(restart - duration);
+     95|   expect(dry).toBeGreaterThanOrEqual(Math.round(POUR.gapSeconds * conf…
+     96|   expect(events).toEqual(flows.slice(0, expected).map(f => f.start));
+       |                  ^
+     97|   expect(changes.slice(1).map(c => c.tick)).toEqual(events);
+     98|   expect(sounds).toEqual(events.map(t => [t, "Vince"]));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 10 passed (11)
+      Tests  2 failed | 60 passed (62)
+   Start at  23:10:53
+   Duration  67.32s (transform 7.62s, setup 0ms, import 16.83s, tests 46.44s, environment 1ms)
+

@@ -1,0 +1,53 @@
+Sun Dec 20 23:09:50 UTC 2026
+47a07916462da9e7a6a73d0d5dab3f13a3c42ab5
+65195f4814020dd3fc63cf9954899a0417542dee
+Clean tree 100s estimate 200s cap
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 16140365824 9987436544  62% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/held-drink-b14898/ -t away: (away|continuous)$
+
+
+ RUN  v4.1.12 /home/user/workspace/splash
+
+stdout | tests/held-drink-b14898/aim.test.ts > actual paid stream vs away: away
+{"item":"glass","grip":"away","id":"bought.1","paid":["glass"],"tick":2733,"hit":2474,"release":-1,"retake":-1,"dodge":-1,"taken":[[2680,"bought.1"]],"receipt":[[2474,"",0,"rail",0.4245756113528943],[2475,"",0,"rail",0.30866296862562403],[2476,"",0,"rail",0.21235505963244244],[2477,"",0,"floor",0.12835872979393764],[2478,"",0,"floor",0.0522567891991057],[2479,"",0,"floor",0],[2480,"",0,"floor",0],[2481,"",0,"floor",0],[2482,"",0,"floor",0.0522567891991057],[2483,"",0,"floor",0.12835872979393764],[2484,"",0,"rail",0.21235505963244244]],"spills":[2474,2475,2476,2477,2478,2479],"flow":[2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484],"answer":{"tick":2680,"holds":"bought.1","heldBy":"left","where":"hand","fill":0.2708333333333333,"running":false},"holds":null,"where":"away","temper":3,"pending":{"actor":"You","what":"turn"}}
+
+stdout | tests/held-drink-b14898/aim.test.ts > actual paid stream vs away: continuous
+{"item":"glass","grip":"continuous","id":"bought.1","paid":["glass"],"tick":3280,"hit":2473,"release":-1,"retake":-1,"dodge":-1,"taken":[[2679,"bought.1"]],"receipt":[[2473,"Vince",0.005,null,0.45720180010121686],[2474,"Vince",0.005,null,0.3145818388547099],[2475,"Vince",0.005,null,0.19831705948166933],[2476,"Vince",0.005,null,0.09607554240544537],[2477,"Vince",0.005,null,4.833001760106839e-9],[2478,"Vince",0.005,null,0],[2479,"Vince",0.005,null,0],[2480,"Vince",0.005,null,0],[2481,"Vince",0.005,null,0],[2482,"Vince",0.005,null,0],[2483,"Vince",0.005,null,4.833001760106839e-9],[2484,"Vince",0.005,null,0.09607554240544537],[2485,"Vince",0.005,null,0.19831705948166933]],"spills":[2473,2474,2475,2476,2477,2478],"flow":[2473,2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484,2485],"answer":{"tick":2679,"holds":"bought.1","heldBy":"left","where":"hand","fill":0.22916666666666655,"running":false},"holds":null,"where":"away","temper":3,"pending":{"actor":"You","what":"turn"}}
+
+ ❯ |unit| tests/held-drink-b14898/aim.test.ts (5 tests | 1 failed | 3 skipped) 13543ms
+   × actual paid stream vs away: away 8305ms
+   ✓ actual paid stream vs away: continuous  5171ms
+   ↓ actual paid stream vs away: release
+   ↓ actual paid stream vs away: retake
+   ↓ actual paid stream vs away: stock
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/held-drink-b14898/aim.test.ts > actual paid stream vs away: away
+AssertionError: {"item":"glass","grip":"away","id":"bought.1","paid":["glass"],"tick":2733,"hit":2474,"release":-1,"retake":-1,"dodge":-1,"taken":[[2680,"bought.1"]],"receipt":[[2474,"",0,"rail",0.4245756113528943],[2475,"",0,"rail",0.30866296862562403],[2476,"",0,"rail",0.21235505963244244],[2477,"",0,"floor",0.12835872979393764],[2478,"",0,"floor",0.0522567891991057],[2479,"",0,"floor",0],[2480,"",0,"floor",0],[2481,"",0,"floor",0],[2482,"",0,"floor",0.0522567891991057],[2483,"",0,"floor",0.12835872979393764],[2484,"",0,"rail",0.21235505963244244]],"spills":[2474,2475,2476,2477,2478,2479],"flow":[2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484],"answer":{"tick":2680,"holds":"bought.1","heldBy":"left","where":"hand","fill":0.2708333333333333,"running":false},"holds":null,"where":"away","temper":3,"pending":{"actor":"You","what":"turn"}}: expected 2474 to be -1 // Object.is equality
+
+- Expected
++ Received
+
+- -1
++ 2474
+
+ ❯ tests/held-drink-b14898/aim.test.ts:141:27
+    139|     expect(receipt.length).toBeGreaterThan(0);
+    140|     for (const r of receipt) expect(r).toMatchObject({ 1: "", 2: 0 });
+    141|     expect(hit, report()).toBe(-1);
+       |                           ^
+    142|     expect(drinks()).toEqual([]);
+    143|     expect(taken).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 3 skipped (5)
+   Start at  23:09:53
+   Duration  18.14s (transform 3.55s, setup 0ms, import 4.37s, tests 13.54s, environment 0ms)
+
