@@ -1265,7 +1265,10 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     const w = more.watch;
     const left = world.hands.left;
     const head = world.hands.head;
-    if (!finiteBounded3(head.p) || !finiteBounded3(left.wrist.p) || !finiteBounded3(world.hands.right.wrist.p)) {
+    const valid = finiteBounded3(head.p) && finiteBounded3(left.wrist.p) && finiteBounded3(world.hands.right.wrist.p);
+    const tracked = valid && left.tracked && world.hands.right.tracked;
+    if (!tracked && w.touching) w.waitForClear = true;
+    if (!valid) {
       w.up = false;
       w.touching = null;
       w.given = false;
@@ -1275,8 +1278,10 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     w.up = left.tracked && len(toEyes) <= T.watchWithinM && dot(rot(left.wrist.q, [0, 1, 0]), norm(toEyes)) >= T.watchFacing;
     const tip = handPoints("right", world.hands.right.wrist, world.hands.right.pinch, world.hands.right.curl).tips[1];
     let touching: string | null = null;
-    if (w.up && left.tracked && world.hands.right.tracked) {
-      touching = touchedSpot(ctx.config, toLocal(left.wrist, tip), world.ui.helpOpen, left.wrist);
+    if (tracked && (w.up || w.waitForClear)) {
+      const spot = touchedSpot(ctx.config, toLocal(left.wrist, tip), world.ui.helpOpen, left.wrist);
+      if (!spot) delete w.waitForClear;
+      if (w.up && !w.waitForClear) touching = spot;
     }
     w.helpOpen = world.ui.helpOpen;
     if (touching !== w.touching) {

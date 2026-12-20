@@ -141,6 +141,8 @@ export interface WatchMore {
   /** What a fingertip of the other hand rests on now: "watch", "seat", "leave" or null; and since which tick. */
   touching: string | null;
   touchingSince: number;
+  /** A lost watch contact cannot count again until the tracked fingertip leaves the controls. */
+  waitForClear?: boolean;
   /** A held item has already been given for this touch. */
   given: boolean;
   /** The tick of the last accepted watch.help tap (-1 before any), for tap debounce. */

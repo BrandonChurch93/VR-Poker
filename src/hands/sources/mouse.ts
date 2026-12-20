@@ -105,6 +105,10 @@ export const TURNS = ["down", "you", "men", "up"] as const;
 interface Hand extends HandPose {
   /** Empty return from the last tracked pose, until settled or given a gesture. */
   fromXR?: true;
+  /** Switched away from after contact: finish the lift, then hold; no release on that button's up. */
+  switchedAway?: true;
+  /** The lean at which a switched-away hold was latched: the hold stays with the shoulder, not out over the felt in the other hand's way. */
+  stayLean?: Vec3;
   holds: string | null;
   lowKeys?: string;
   /** The loose fifth card taken from beside the four still held (B9872). */
@@ -227,7 +231,7 @@ interface State {
   reachReturn?: HandSide;
   /** The table-space aim of a cash drag stays put as the automatic lean unwinds. */
   stackReturn?: Vec3;
-  /** One short pause in a return while the pointer settles on a visible pile. Never a stored grab. */
+  /** End of the last short pause when moving over exposed cash. Never a stored grab. */
   stackAimUntil?: number;
   watchAway?: boolean;
   /** The hand the mouse was on when a nearer hand was lent it for one of his own things (B1286, 1); a press on any other thing goes back to it. */
@@ -2333,6 +2337,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const readingFan = side === "left" && (s.right.mode === "carry" || s.right.mode === "latched") &&
         TURNS[s.right.turn] === "you" && held(world, s.right)?.kind === "fan";
       return watchPose(c, headAt, readingFan);
+    }
+    if (h.mode === "latched" && h.stay && h.stayLean) {
+      // Held still at the body, level: the shoulders carry it as he leans.
+      // The pointer does not move it. The wrist's own lag and step cap apply.
+      const d = sub(s.lean, h.stayLean);
+      return { ...h.stay, p: tidy3(onArm(side, [h.stay.p[0] + d[0], h.stay.p[1], h.stay.p[2] + d[2]])) };
     }
     if (h.mode === "latched" || h.mode === "press") return h.stay ?? h;
     if (h.mode === "carry") return carry(world, side, h) ?? hover(world, side);
@@ -4504,6 +4514,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     play(h, [{ to: thrown.back, ticks: Math.max(ticks(0.2), reachTicks(h.p, thrown.back.p)), ease: "both" }, { ticks: ticks(0.05), throws: thrown.step }]);
     return true;
   };
+  // A card recovered from the row can be offered to the held fan. Use
+  // the same target during the drag and when the fingers actually open.
+  const recoveredPeer = (world: Readonly<World>, side: HandSide, h: Hand) => {
+    if (!h.holds || h.rowPickup !== h.holds || h.mode !== "carry" || s[other(side)].holds !== "fan.You") return null;
+    const peer = pointed(world, side);
+    return peer?.kind === "card" && port.playerCards(world).some(k => k.id === peer.id && k.inFan && k.heldBy === other(side)) ? peer : null;
+  };
   const openAtRest = (h: Hand, to: HandPose, intoFan?: string) => {
     h.mode = "reach";
     play(h, [
@@ -4648,11 +4665,15 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // Letting the recovered card go *on* the held fan brings it to the fan
     // before the fingers open. The table checks actual contact at release.
     if (shape && h.rowPickup === shape.id && h.mode === "carry" && len(world.hands.more[side].v) < T.putDownMetresPerSecond) {
-      const peer = pointed(world, side);
-      if (peer?.kind === "card" && port.playerCards(world).some(k => k.id === peer.id && k.inFan && k.heldBy === other(side))) {
+      const peer = recoveredPeer(world, side, h);
+      if (peer) {
         const grip = gripFor(side, shape);
         const p = wristFor(h.q, carriedAt(grip), peer.p);
         openAtRest(h, { p, q: h.q, ...closedFor(grip) });
+        // Withdraw the empty thumb toward its own side as it opens.
+        // Dropping straight to hover crosses the holding index finger.
+        const opening = h.line.at(-1)!;
+        if (opening.to) opening.to.p = onArm(side, add(p, [side === "left" ? -0.04 : 0.04, 0, 0.02]));
         return;
       }
     }
@@ -5183,6 +5204,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   };
   const latch = (h: Hand) => {
     delete h.regrab;
+    delete h.switchedAway;
+    delete h.stayLean;
     h.stay = { p: h.p, q: h.q, pinch: h.pinch, curl: h.curl };
     h.mode = "latched";
   };
@@ -5191,6 +5214,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   // An object already in the fingers stays there until a fresh press.
   const stopPickup = (world: Readonly<World>, side: HandSide) => {
     const h = s[side];
+    delete h.switchedAway;
     play(h, []);
     if (h.nut || h.calls) h.holds = world.hands[side].holds;
     h.calls = null;
@@ -5381,6 +5405,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       }
       if (s.glassDown) return;
       s.button = true;
+      delete h.switchedAway; // a fresh press is his word again
       // a hand that is only coming away from a put-down may be sent again at once (a fumble taken back)
       const comingAway = h.holds === null && !s.watchUp && h.line.length > 0 && h.line.every((p, i) => p.holds === undefined || (i === 0 && h.lineTick > 0 && p.holds === null));
       if (h.mode === "watch" || h.mode === "press" || (h.line.length > 0 && !comingAway)) {
@@ -5599,7 +5624,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           delete h.inspect;
           play(h, []);
           h.mode = "free";
-        } else h.upWaiting = true;
+        } else if (!h.switchedAway) h.upWaiting = true;
       }
     } else if (event.type === "wheel") {
       if (!Number.isFinite(event.dy)) return;
@@ -5646,7 +5671,14 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         if (s.watchUp) return; // the left hand is showing the watch
         // A tap on a control and a committed put-down still run to completion.
         if (s.button && s.buttonHand === side && h.mode === "reach" && !h.upWaiting &&
-            (h.calls || h.line.some(p => p.then === "carry" || p.cigar))) stopPickup(world, side);
+            (h.calls || h.line.some(p => p.then === "carry" || p.cigar))) {
+          // Before contact the pickup is called off. A thing already in the
+          // fingers is not stopped low over the felt, in the other hand's
+          // way: it finishes its lift and is held there until a fresh press.
+          if (h.holds !== null && !h.nut && !h.calls && world.hands[side].holds === h.holds &&
+              h.line.some(p => p.then === "carry")) h.switchedAway = true;
+          else stopPickup(world, side);
+        }
         else if (h.holds !== null && !h.line.length && !h.stroke && !h.sendTo) latch(h);
         s.active = other(side);
         s.lent = null; // his own choice of hand stands
@@ -5854,6 +5886,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         if (ph.then) h.mode = ph.then;
         if (ph.throws && h.holds !== null) h.stroke = { step: ph.throws, left: STROKE.ticks, thrown: true };
         if (ph.then === "carry") h.carried = 0;
+        if (ph.then === "carry" && h.switchedAway) {
+          h.upWaiting = false;
+          latch(h);
+          h.stayLean = s.lean;
+        }
         if (ph.then === "carry" && h.upWaiting) {
           h.upWaiting = false;
           release(world, side);
@@ -6004,7 +6041,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       }
       goal = onArm(side, goal, R);
     }
-    if (sent && (h.sendTo !== null || (!carryingKeys && dist(to.p, shoulderNow(side, c)) > strokeReach(sent) - 5e-7))) {
+    // Do not wind up a slide towards the felt behind the held fan.
+    if (sent && (h.sendTo !== null || (!carryingKeys && dist(to.p, shoulderNow(side, c)) > strokeReach(sent) - 5e-7 &&
+        !recoveredPeer(world, side, h)))) {
       const a = h.sendTo ?? stationaryCash(h, sent) ?? aim(feltY, h.stackEye);
       const D = Math.hypot(a[0] - sent.p[0], a[2] - sent.p[2]);
       if (D > 1e-6) {
@@ -6334,7 +6373,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // The shoulder can retreat while the other hand is in charge. Keep
     // the reachable position, not the old target out over the pot, or
     // the wrist will spring back there as soon as the lean ends.
-    if (s.reachReturn === side && h.mode === "latched" && h.stay) {
+    if (s.reachReturn === side && h.mode === "latched" && h.stay && !h.stayLean) {
       const thing = held(world, h);
       if (s.ringArm === side || (thing && isCash(thing) && thing.owner === "You")) h.stay.p = h.p;
     }
@@ -6574,8 +6613,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
             !s.button && !s.looking && !s.leanTo && !s.pressReach && !s.recline && !s.watchUp &&
             !s.left.holds && !s.right.holds && (s.moved === s.tick || s.stackAimUntil !== undefined) &&
             onRestingCash(world, pointed(world, s.active))) {
-          s.stackAimUntil ??= s.tick + ticks(2 * FOLLOW_S);
-          if (s.tick < s.stackAimUntil) {
+          // A sweep can cross another pile first. Time the pause from
+          // the last real pointer movement over a visible pile. A gap
+          // lets the eyes move, but never extends the pause on its own.
+          if (s.moved === s.tick) s.stackAimUntil = s.tick + ticks(2 * FOLLOW_S);
+          if (s.stackAimUntil !== undefined && s.tick < s.stackAimUntil) {
             followStack = s.lean;
             // A press lends a visible roll to the nearer empty hand. Let
             // that hand hover instead of crossing both arms on the press.
