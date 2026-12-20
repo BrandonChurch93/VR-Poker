@@ -2,6 +2,7 @@
 // scripted shop presses, NOT physical targeting. Poker is played with the
 // desktop keys. boundaries.test.ts covers the extinguisher with fingers.
 import { beforeAll, expect, it } from "vitest";
+import { replyWaits } from "../shop-replies/waits";
 import { startNight } from "../../src/capture/worldtake";
 import { config } from "../../src/core/config";
 import { stillInputs } from "../../src/core/world";
@@ -51,6 +52,7 @@ function aim(item: Aimed, stage: Stage, man: ManName): Shot {
 function play(item: ShopItemId, shots: Shot[]) {
   const n = startNight({ preset: "night.later", seed: 1060, mode: "live", byHands: true, autoplay: false });
   const { engine } = n, w = engine.world, shop = n.set.shop, keys = pokerKeys();
+  const replies = replyWaits(n);
   const price = SHOP_ITEMS.find(x => x.id === item)!.price;
   const choices: Record<string, string> = { ante: "a", turn: "ab", draw: "d", show: "s" };
   const events: GameEvent[] = [];
@@ -105,6 +107,7 @@ function play(item: ShopItemId, shots: Shot[]) {
   for (let i = 0; i < 20000 && !w.game.over; i++) {
     const tick = w.tick;
     engine.step(1);
+    replies.sample();
     if (served < 0 && w.shop.bought.some(b => b.item === item)) served = w.tick;
     if (sent.at(-1)?.tick === tick && item === "boombox") {
       const playing = shots[sent.length - 1].action.kind === "play";
@@ -188,6 +191,7 @@ function play(item: ShopItemId, shots: Shot[]) {
   expect(shop.engine().recovery.displaced).toEqual([]);
   expect(w.things.list.filter(t => alwaysComesBack(t) && t.data.spot !== "gone" &&
     ["away", "floor", "hand"].includes(t.where)).map(t => t.id)).toEqual([]);
+  replies.report("short/" + item + "/" + shots.map(s => s.stage + (s.man ?? "")).join("-"));
 }
 
 // One opponent per boundary, rotating across three nights. Each paid

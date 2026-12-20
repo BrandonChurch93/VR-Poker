@@ -3,6 +3,7 @@
 // These are scripted shop presses, NOT measured controller input. shop.by-hands covers contacts;
 // shop.section7-joined covers actual throws of keys, both cards, pile and pot and the firecracker jolt.
 import { beforeAll, describe, expect, it } from "vitest";
+import { replyWaits } from "./shop-replies/waits";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import { stillInputs } from "../src/core/world";
@@ -73,6 +74,7 @@ beforeAll(async () => { console.log((await readTheList()).said); });
 function play(item: ShopItemId, stage: Stage) {
   const night = startNight({ preset: "night.later", seed: 1987, autoplay: true });
   const w = night.engine.world;
+  const replies = replyWaits(night);
   const shop = night.set.shop;
   const steps = uses(item);
   const lastUse = Math.max(...steps.map(s => s.at));
@@ -124,6 +126,7 @@ function play(item: ShopItemId, stage: Stage) {
       w.hands.autoplay = start >= 0 && w.tick > start + lastUse;
     }
     night.engine.step(1);
+    replies.sample();
     const view = w.game.view;
     if (served < 0 && w.shop.bought.some(b => b.item === item)) served = w.tick;
     if (view?.handNumber === 1) seen.add(view.stage);
@@ -202,6 +205,7 @@ function play(item: ShopItemId, stage: Stage) {
     { tick: buy, press: `shop.buy:${item}`, hand: 0, stage: "none" },
     ...steps.map(s => ({ tick: start + s.at, press: usePress(s.action), hand: 1, stage })),
   ]);
+  replies.report("joined/" + item + "/" + stage);
 }
 
 describe("section 7: a paid use through end_hand and the next deal", () => {

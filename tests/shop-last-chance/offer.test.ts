@@ -2,6 +2,7 @@
 // using the earlier orders while Sal waits for the keys. Scripted shop
 // buttons; the bare reaches are wrist/finger frames and poker uses keys.
 import { expect, it } from "vitest";
+import { replyWaits } from "../shop-replies/waits";
 import { startNight } from "../../src/capture/worldtake";
 import { config } from "../../src/core/config";
 import { stillInputs, type Vec3 } from "../../src/core/world";
@@ -19,6 +20,7 @@ it("uses the paid tank and camera at zero cash, then stakes the same ring despit
   await readTheList();
   const n = startNight({ mode: "live", seed: 1, byHands: true, autoplay: false });
   const w = n.engine.world, shop = n.set.shop, keys = pokerKeys();
+  const replies = replyWaits(n);
   const ring = w.things.list.find(t => t.kind === "keys")!;
   const orders = ["boombox", "camera", "extinguisher", "clippers", "tonic"];
   const queue: string[] = [], played: string[] = [];
@@ -54,6 +56,7 @@ it("uses the paid tank and camera at zero cash, then stakes the same ring despit
     path: events.filter(e => e.kind.startsWith("keys_") || e.kind === "hand_ended" || e.kind === "night_ended").map(e => [e.kind, e.tick]) });
   const step = () => {
     n.engine.step(1);
+    replies.sample();
     const deck = cardsOf(w.things);
     if (deck.length !== 52 || new Set(deck.map(t => t.id)).size !== 52 ||
         new Set(deck.map(t => t.data.rank + ":" + t.data.suit)).size !== 52) throw Error("deck " + trace());
@@ -154,4 +157,5 @@ it("uses the paid tank and camera at zero cash, then stakes the same ring despit
   expect(ring).toMatchObject({ owner: "Sal", where: "table", heldBy: null, asleep: true });
   expect(worthOf(potOf(w.things))).toBe(0);
   expect(moneyOf(w.things, "You")).toEqual([]);
+  replies.report("keys/offer");
 });

@@ -2,6 +2,7 @@
 // same trigger down across the physical deal. Also catch the men showing and
 // gathering: a late blast must survive the hand boundary but not fire twice.
 import { beforeAll, expect, it } from "vitest";
+import { replyWaits } from "../shop-replies/waits";
 import { startNight } from "../../src/capture/worldtake";
 import { config } from "../../src/core/config";
 import type { HandSide, Quat, Vec3 } from "../../src/core/world";
@@ -32,6 +33,7 @@ it.each([
 ])("$stage: paid stream on $first then both other men through payout and redeal", ({ stage, first }) => {
   const night = startNight({ preset: "night.later", seed: 1060, mode: "live", byHands: true, autoplay: false });
   const { engine } = night, w = engine.world, shop = night.set.shop;
+  const replies = replyWaits(night);
   const hands = scriptedHands(config, tablePort, engine.ctx.random, [], { fingersOnly: true });
   const keys = pokerKeys();
   const choices: Record<string, string> = { ante: "a", turn: "ab", draw: "d", show: "s" };
@@ -70,6 +72,7 @@ it.each([
   const step = () => {
     const v = w.game.view, tick = w.tick;
     engine.step(1);
+    replies.sample();
     for (const e of w.things.happened)
       if (e.what === "dealt" && !e.draw && v?.handNumber === 1 && e.leaveTick != null && e.restTick != null)
         deal.push({ leave: e.leaveTick, rest: e.restTick });
@@ -208,4 +211,5 @@ it.each([
   }
   expect(w.shop.blast).toBeNull();
   expect(shop.engine().recovery.displaced).toEqual([]);
+  replies.report("stream/" + stage + "/" + first);
 });
