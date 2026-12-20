@@ -1,0 +1,1366 @@
+[
+  {
+    "who": "Donnie",
+    "seed": 3,
+    "tier": "rough",
+    "rig": "full",
+    "registered": [
+      true,
+      true,
+      true
+    ],
+    "list": "THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.",
+    "end": 101237,
+    "groups": 16,
+    "stacks": 24,
+    "held": 652,
+    "gaps": 436,
+    "landed": 24,
+    "releaseProps": 19,
+    "postPairs": 0,
+    "maxima": {
+      "wristM": 0.05910505397699752,
+      "stackM": 0.058298930960412804,
+      "padM": 0.012220959714993465,
+      "holdM": 0.011590223618865473,
+      "gapErrorM": 2.280136580071375e-7
+    },
+    "missing": [],
+    "misses": {
+      "post prop": 1,
+      "glass post-release or coverage": 1
+    },
+    "earliest": {
+      "post prop": {
+        "tick": 62197,
+        "at": "11/after_draw/call/2/2 stack.You.14,stack.You.13",
+        "detail": [
+          "stack.You.13",
+          "glass.Donnie"
+        ]
+      },
+      "glass post-release or coverage": {
+        "tick": 101237,
+        "at": "night end",
+        "detail": [
+          1,
+          0
+        ]
+      }
+    },
+    "rows": [
+      {
+        "key": "11/after_draw/call/2/2",
+        "ids": [
+          "stack.You.14",
+          "stack.You.13"
+        ],
+        "first": 62147,
+        "action": "call",
+        "since": 62148,
+        "end": 62240,
+        "touch": 62172,
+        "release": 62196,
+        "landed": {
+          "stack.You.14": 62211,
+          "stack.You.13": 62213
+        },
+        "held": 50,
+        "gaps": 25
+      },
+      {
+        "key": "12/-/ante/2/1",
+        "ids": [
+          "stack.You.10"
+        ],
+        "first": 63903,
+        "action": "ante",
+        "since": 63904,
+        "end": 64000,
+        "touch": 63928,
+        "release": 63956,
+        "landed": {
+          "stack.You.10": 63974
+        },
+        "held": 29,
+        "gaps": 29
+      },
+      {
+        "key": "12/before_draw/bet/2/1",
+        "ids": [
+          "stack.Sal.8"
+        ],
+        "first": 65529,
+        "action": "push a bet",
+        "since": 65532,
+        "end": 65628,
+        "touch": 65556,
+        "release": 65584,
+        "landed": {
+          "stack.Sal.8": 65600
+        },
+        "held": 29,
+        "gaps": 29
+      },
+      {
+        "key": "12/after_draw/bet/2/2",
+        "ids": [
+          "stack.Vince.4",
+          "stack.Donnie.14"
+        ],
+        "first": 67292,
+        "action": "push a bet",
+        "since": 67292,
+        "end": 67384,
+        "touch": 67312,
+        "release": 67340,
+        "landed": {
+          "stack.Donnie.14": 67355,
+          "stack.Vince.4": 67359
+        },
+        "held": 58,
+        "gaps": 29
+      },
+      {
+        "key": "12/after_draw/call/2/2",
+        "ids": [
+          "stack.Vince.5",
+          "stack.Vince.11"
+        ],
+        "first": 68056,
+        "action": "call",
+        "since": 68056,
+        "end": 68132,
+        "touch": 68076,
+        "release": 68100,
+        "landed": {
+          "stack.Vince.11": 68115,
+          "stack.Vince.5": 68119
+        },
+        "held": 50,
+        "gaps": 25
+      },
+      {
+        "key": "13/-/ante/2/1",
+        "ids": [
+          "stack.Sal.14"
+        ],
+        "first": 69076,
+        "action": "ante",
+        "since": 69076,
+        "end": 69168,
+        "touch": 69096,
+        "release": 69124,
+        "landed": {
+          "stack.Sal.14": 69142
+        },
+        "held": 29,
+        "gaps": 29
+      },
+      {
+        "key": "13/before_draw/call/2/2",
+        "ids": [
+          "stack.Sal.13",
+          "stack.Vince.8"
+        ],
+        "first": 70876,
+        "action": "call",
+        "since": 70876,
+        "end": 70960,
+        "touch": 70896,
+        "release": 70920,
+        "landed": {
+          "stack.Sal.13": 70935,
+          "stack.Vince.8": 70938
+        },
+        "held": 50,
+        "gaps": 25
+      },
+      {
+        "key": "13/after_draw/bet/3/2",
+        "ids": [
+          "stack.Vince.34",
+          "stack.Sal.12"
+        ],
+        "first": 72505,
+        "action": "push a bet",
+        "since": 72508,
+        "end": 72604,
+        "touch": 72536,
+        "release": 72564,
+        "landed": {
+          "stack.Vince.34": 72580,
+          "stack.Sal.12": 72580
+        },
+        "held": 58,
+        "gaps": 29
+      },
+      {
+        "key": "13/after_draw/call/3/2",
+        "ids": [
+          "stack.Vince.0",
+          "stack.Vince.3"
+        ],
+        "first": 73130,
+        "action": "call",
+        "since": 73132,
+        "end": 73208,
+        "touch": 73160,
+        "release": 73184,
+        "landed": {
+          "stack.Vince.3": 73200,
+          "stack.Vince.0": 73204
+        },
+        "held": 50,
+        "gaps": 25
+      },
+      {
+        "key": "14/-/ante/2/1",
+        "ids": [
+          "stack.You.12"
+        ],
+        "first": 74739,
+        "action": "ante",
+        "since": 74740,
+        "end": 74824,
+        "touch": 74760,
+        "release": 74784,
+        "landed": {
+          "stack.You.12": 74802
+        },
+        "held": 25,
+        "gaps": 25
+      },
+      {
+        "key": "14/before_draw/raise/3/2",
+        "ids": [
+          "stack.You.11",
+          "stack.Vince.12"
+        ],
+        "first": 76768,
+        "action": "raise",
+        "since": 76768,
+        "end": 76868,
+        "touch": 76796,
+        "release": 76824,
+        "landed": {
+          "stack.Vince.12": 76839,
+          "stack.You.11": 76843
+        },
+        "held": 58,
+        "gaps": 29
+      },
+      {
+        "key": "14/before_draw/call/3/1",
+        "ids": [
+          "stack.Vince.15"
+        ],
+        "first": 77541,
+        "action": "call",
+        "since": 77544,
+        "end": 77636,
+        "touch": 77572,
+        "release": 77596,
+        "landed": {
+          "stack.Vince.15": 77616
+        },
+        "held": 25,
+        "gaps": 25
+      },
+      {
+        "key": "14/after_draw/bet/3/2",
+        "ids": [
+          "stack.Sal.7",
+          "stack.You.2"
+        ],
+        "first": 78969,
+        "action": "push a bet",
+        "since": 78972,
+        "end": 79064,
+        "touch": 79000,
+        "release": 79028,
+        "landed": {
+          "stack.Sal.7": 79044,
+          "stack.You.2": 79048
+        },
+        "held": 58,
+        "gaps": 29
+      },
+      {
+        "key": "15/-/ante/3/1",
+        "ids": [
+          "stack.Vince.14"
+        ],
+        "first": 81635,
+        "action": "ante",
+        "since": 81636,
+        "end": 81732,
+        "touch": 81664,
+        "release": 81692,
+        "landed": {
+          "stack.Vince.14": 81711
+        },
+        "held": 29,
+        "gaps": 29
+      },
+      {
+        "key": "15/before_draw/bet/3/1",
+        "ids": [
+          "stack.Vince.7"
+        ],
+        "first": 82866,
+        "action": "push a bet",
+        "since": 82868,
+        "end": 82964,
+        "touch": 82896,
+        "release": 82924,
+        "landed": {
+          "stack.Vince.7": 82940
+        },
+        "held": 29,
+        "gaps": 29
+      },
+      {
+        "key": "15/before_draw/call/3/1",
+        "ids": [
+          "stack.Sal.11"
+        ],
+        "first": 83599,
+        "action": "call",
+        "since": 83600,
+        "end": 83684,
+        "touch": 83628,
+        "release": 83652,
+        "landed": {
+          "stack.Sal.11": 83671
+        },
+        "held": 25,
+        "gaps": 25
+      }
+    ]
+  },
+  {
+    "who": "Vince",
+    "seed": 93,
+    "tier": "rough",
+    "rig": "full",
+    "registered": [
+      true,
+      true,
+      true
+    ],
+    "list": "THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.",
+    "end": 112223,
+    "groups": 16,
+    "stacks": 20,
+    "held": 704,
+    "gaps": 560,
+    "landed": 20,
+    "releaseProps": 0,
+    "postPairs": 14,
+    "maxima": {
+      "wristM": 0.12348023869455259,
+      "stackM": 0.05900000003167692,
+      "padM": 0.01799438691100258,
+      "holdM": 0.006821490596869617,
+      "gapErrorM": 0.006549356139688486
+    },
+    "missing": [],
+    "misses": {
+      "top gap": 179,
+      "release height": 7,
+      "layer spacing": 54,
+      "held overlap": 54,
+      "wristM": 4
+    },
+    "earliest": {
+      "top gap": {
+        "tick": 77976,
+        "at": "15/-/ante/2/1 stack.Donnie.5",
+        "detail": 0.000045558743168746824
+      },
+      "release height": {
+        "tick": 78012,
+        "at": "15/-/ante/2/1 stack.Donnie.5",
+        "detail": 0.7882608087598916
+      },
+      "layer spacing": {
+        "tick": 83516,
+        "at": "15/after_draw/call/2/2 stack.Donnie.6,stack.Sal.14"
+      },
+      "held overlap": {
+        "tick": 83516,
+        "at": "15/after_draw/call/2/2 stack.Donnie.6,stack.Sal.14"
+      },
+      "wristM": {
+        "tick": 100076,
+        "at": "19/-/ante/3/1 stack.Donnie.18",
+        "detail": 0.12348023869455259
+      }
+    },
+    "rows": [
+      {
+        "key": "14/-/ante/2/1",
+        "ids": [
+          "stack.Sal.2"
+        ],
+        "first": 72857,
+        "action": "ante",
+        "since": 72860,
+        "end": 72984,
+        "touch": 72876,
+        "release": 72900,
+        "landed": {
+          "stack.Sal.2": 72913
+        },
+        "held": 25,
+        "gaps": 25
+      },
+      {
+        "key": "15/-/ante/2/1",
+        "ids": [
+          "stack.Donnie.5"
+        ],
+        "first": 77946,
+        "action": "ante",
+        "since": 77948,
+        "end": 78052,
+        "touch": 77964,
+        "release": 78012,
+        "landed": {
+          "stack.Donnie.5": 78024
+        },
+        "held": 49,
+        "gaps": 49
+      },
+      {
+        "key": "15/before_draw/call/2/1",
+        "ids": [
+          "stack.Donnie.10"
+        ],
+        "first": 79367,
+        "action": "call",
+        "since": 79368,
+        "end": 79464,
+        "touch": 79384,
+        "release": 79416,
+        "landed": {
+          "stack.Donnie.10": 79430
+        },
+        "held": 33,
+        "gaps": 33
+      },
+      {
+        "key": "15/before_draw/call/2/1",
+        "ids": [
+          "stack.You.13"
+        ],
+        "first": 81594,
+        "action": "call",
+        "since": 81596,
+        "end": 81700,
+        "touch": 81612,
+        "release": 81660,
+        "landed": {
+          "stack.You.13": 81672
+        },
+        "held": 49,
+        "gaps": 49
+      },
+      {
+        "key": "15/after_draw/call/2/2",
+        "ids": [
+          "stack.Donnie.6",
+          "stack.Sal.14"
+        ],
+        "first": 83493,
+        "action": "call",
+        "since": 83496,
+        "end": 83592,
+        "touch": 83512,
+        "release": 83544,
+        "landed": {
+          "stack.Sal.14": 83554,
+          "stack.Donnie.6": 83556
+        },
+        "held": 66,
+        "gaps": 33
+      },
+      {
+        "key": "16/-/ante/2/1",
+        "ids": [
+          "stack.Vince.14"
+        ],
+        "first": 84833,
+        "action": "ante",
+        "since": 84836,
+        "end": 84960,
+        "touch": 84852,
+        "release": 84876,
+        "landed": {
+          "stack.Vince.14": 84889
+        },
+        "held": 25,
+        "gaps": 25
+      },
+      {
+        "key": "17/-/ante/2/1",
+        "ids": [
+          "stack.Donnie.14"
+        ],
+        "first": 91056,
+        "action": "ante",
+        "since": 91056,
+        "end": 91144,
+        "touch": 91072,
+        "release": 91100,
+        "landed": {
+          "stack.Donnie.14": 91112
+        },
+        "held": 29,
+        "gaps": 29
+      },
+      {
+        "key": "17/before_draw/bet/2/1",
+        "ids": [
+          "stack.You.14"
+        ],
+        "first": 92698,
+        "action": "push a bet",
+        "since": 92700,
+        "end": 92824,
+        "touch": 92716,
+        "release": 92740,
+        "landed": {
+          "stack.You.14": 92753
+        },
+        "held": 25,
+        "gaps": 25
+      },
+      {
+        "key": "17/after_draw/call/2/2",
+        "ids": [
+          "stack.You.12",
+          "stack.Donnie.12"
+        ],
+        "first": 94531,
+        "action": "call",
+        "since": 94532,
+        "end": 94620,
+        "touch": 94548,
+        "release": 94576,
+        "landed": {
+          "stack.You.12": 94586,
+          "stack.Donnie.12": 94590
+        },
+        "held": 58,
+        "gaps": 29
+      },
+      {
+        "key": "18/-/ante/2/1",
+        "ids": [
+          "stack.Vince.13"
+        ],
+        "first": 95473,
+        "action": "ante",
+        "since": 95476,
+        "end": 95580,
+        "touch": 95492,
+        "release": 95540,
+        "landed": {
+          "stack.Vince.13": 95552
+        },
+        "held": 49,
+        "gaps": 49
+      },
+      {
+        "key": "19/-/ante/3/1",
+        "ids": [
+          "stack.Donnie.18"
+        ],
+        "first": 99970,
+        "action": "ante",
+        "since": 99972,
+        "end": 100096,
+        "touch": 100004,
+        "release": 100028,
+        "landed": {
+          "stack.Donnie.18": 100043
+        },
+        "held": 25,
+        "gaps": 25
+      },
+      {
+        "key": "19/before_draw/call/3/1",
+        "ids": [
+          "stack.Sal.3"
+        ],
+        "first": 102437,
+        "action": "call",
+        "since": 102440,
+        "end": 102544,
+        "touch": 102472,
+        "release": 102520,
+        "landed": {
+          "stack.Sal.3": 102534
+        },
+        "held": 49,
+        "gaps": 49
+      },
+      {
+        "key": "19/after_draw/call/3/2",
+        "ids": [
+          "stack.Donnie.39",
+          "stack.Sal.1"
+        ],
+        "first": 104554,
+        "action": "call",
+        "since": 104556,
+        "end": 104652,
+        "touch": 104588,
+        "release": 104620,
+        "landed": {
+          "stack.Sal.1": 104632,
+          "stack.Donnie.39": 104633
+        },
+        "held": 66,
+        "gaps": 33
+      },
+      {
+        "key": "20/-/ante/3/1",
+        "ids": [
+          "stack.Donnie.11"
+        ],
+        "first": 105809,
+        "action": "ante",
+        "since": 105812,
+        "end": 105900,
+        "touch": 105844,
+        "release": 105872,
+        "landed": {
+          "stack.Donnie.11": 105886
+        },
+        "held": 29,
+        "gaps": 29
+      },
+      {
+        "key": "20/before_draw/call/3/1",
+        "ids": [
+          "stack.Donnie.38"
+        ],
+        "first": 109188,
+        "action": "call",
+        "since": 109188,
+        "end": 109276,
+        "touch": 109220,
+        "release": 109248,
+        "landed": {
+          "stack.Donnie.38": 109262
+        },
+        "held": 29,
+        "gaps": 29
+      },
+      {
+        "key": "20/after_draw/call/3/2",
+        "ids": [
+          "stack.Sal.5",
+          "stack.Sal.13"
+        ],
+        "first": 110678,
+        "action": "call",
+        "since": 110680,
+        "end": 110784,
+        "touch": 110712,
+        "release": 110760,
+        "landed": {
+          "stack.Sal.13": 110770,
+          "stack.Sal.5": 110774
+        },
+        "held": 98,
+        "gaps": 49
+      }
+    ]
+  },
+  {
+    "who": "Donnie",
+    "seed": 3,
+    "tier": "film",
+    "rig": "full",
+    "registered": [
+      true,
+      true,
+      true
+    ],
+    "list": "THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.",
+    "end": 101237,
+    "groups": 16,
+    "stacks": 24,
+    "held": 652,
+    "gaps": 436,
+    "landed": 24,
+    "releaseProps": 19,
+    "postPairs": 0,
+    "maxima": {
+      "wristM": 0.059110134590505806,
+      "stackM": 0.058291378482975865,
+      "padM": 0.012298931554448804,
+      "holdM": 0.011574099024929639,
+      "gapErrorM": 2.2785645309138583e-7
+    },
+    "missing": [],
+    "misses": {
+      "post prop": 1,
+      "glass post-release or coverage": 1
+    },
+    "earliest": {
+      "post prop": {
+        "tick": 62197,
+        "at": "11/after_draw/call/2/2 stack.You.14,stack.You.13",
+        "detail": [
+          "stack.You.13",
+          "glass.Donnie"
+        ]
+      },
+      "glass post-release or coverage": {
+        "tick": 101237,
+        "at": "night end",
+        "detail": [
+          1,
+          0
+        ]
+      }
+    },
+    "rows": [
+      {
+        "key": "11/after_draw/call/2/2",
+        "ids": [
+          "stack.You.14",
+          "stack.You.13"
+        ],
+        "first": 62147,
+        "action": "call",
+        "since": 62148,
+        "end": 62240,
+        "touch": 62172,
+        "release": 62196,
+        "landed": {
+          "stack.You.14": 62211,
+          "stack.You.13": 62213
+        },
+        "held": 50,
+        "gaps": 25
+      },
+      {
+        "key": "12/-/ante/2/1",
+        "ids": [
+          "stack.You.10"
+        ],
+        "first": 63903,
+        "action": "ante",
+        "since": 63904,
+        "end": 64000,
+        "touch": 63928,
+        "release": 63956,
+        "landed": {
+          "stack.You.10": 63974
+        },
+        "held": 29,
+        "gaps": 29
+      },
+      {
+        "key": "12/before_draw/bet/2/1",
+        "ids": [
+          "stack.Sal.8"
+        ],
+        "first": 65529,
+        "action": "push a bet",
+        "since": 65532,
+        "end": 65628,
+        "touch": 65556,
+        "release": 65584,
+        "landed": {
+          "stack.Sal.8": 65600
+        },
+        "held": 29,
+        "gaps": 29
+      },
+      {
+        "key": "12/after_draw/bet/2/2",
+        "ids": [
+          "stack.Vince.4",
+          "stack.Donnie.14"
+        ],
+        "first": 67292,
+        "action": "push a bet",
+        "since": 67292,
+        "end": 67384,
+        "touch": 67312,
+        "release": 67340,
+        "landed": {
+          "stack.Donnie.14": 67355,
+          "stack.Vince.4": 67359
+        },
+        "held": 58,
+        "gaps": 29
+      },
+      {
+        "key": "12/after_draw/call/2/2",
+        "ids": [
+          "stack.Vince.5",
+          "stack.Vince.11"
+        ],
+        "first": 68056,
+        "action": "call",
+        "since": 68056,
+        "end": 68132,
+        "touch": 68076,
+        "release": 68100,
+        "landed": {
+          "stack.Vince.11": 68115,
+          "stack.Vince.5": 68119
+        },
+        "held": 50,
+        "gaps": 25
+      },
+      {
+        "key": "13/-/ante/2/1",
+        "ids": [
+          "stack.Sal.14"
+        ],
+        "first": 69076,
+        "action": "ante",
+        "since": 69076,
+        "end": 69168,
+        "touch": 69096,
+        "release": 69124,
+        "landed": {
+          "stack.Sal.14": 69142
+        },
+        "held": 29,
+        "gaps": 29
+      },
+      {
+        "key": "13/before_draw/call/2/2",
+        "ids": [
+          "stack.Sal.13",
+          "stack.Vince.8"
+        ],
+        "first": 70876,
+        "action": "call",
+        "since": 70876,
+        "end": 70960,
+        "touch": 70896,
+        "release": 70920,
+        "landed": {
+          "stack.Sal.13": 70935,
+          "stack.Vince.8": 70938
+        },
+        "held": 50,
+        "gaps": 25
+      },
+      {
+        "key": "13/after_draw/bet/3/2",
+        "ids": [
+          "stack.Vince.34",
+          "stack.Sal.12"
+        ],
+        "first": 72505,
+        "action": "push a bet",
+        "since": 72508,
+        "end": 72604,
+        "touch": 72536,
+        "release": 72564,
+        "landed": {
+          "stack.Vince.34": 72580,
+          "stack.Sal.12": 72580
+        },
+        "held": 58,
+        "gaps": 29
+      },
+      {
+        "key": "13/after_draw/call/3/2",
+        "ids": [
+          "stack.Vince.0",
+          "stack.Vince.3"
+        ],
+        "first": 73130,
+        "action": "call",
+        "since": 73132,
+        "end": 73208,
+        "touch": 73160,
+        "release": 73184,
+        "landed": {
+          "stack.Vince.3": 73200,
+          "stack.Vince.0": 73204
+        },
+        "held": 50,
+        "gaps": 25
+      },
+      {
+        "key": "14/-/ante/2/1",
+        "ids": [
+          "stack.You.12"
+        ],
+        "first": 74739,
+        "action": "ante",
+        "since": 74740,
+        "end": 74824,
+        "touch": 74760,
+        "release": 74784,
+        "landed": {
+          "stack.You.12": 74802
+        },
+        "held": 25,
+        "gaps": 25
+      },
+      {
+        "key": "14/before_draw/raise/3/2",
+        "ids": [
+          "stack.You.11",
+          "stack.Vince.12"
+        ],
+        "first": 76768,
+        "action": "raise",
+        "since": 76768,
+        "end": 76868,
+        "touch": 76796,
+        "release": 76824,
+        "landed": {
+          "stack.Vince.12": 76839,
+          "stack.You.11": 76843
+        },
+        "held": 58,
+        "gaps": 29
+      },
+      {
+        "key": "14/before_draw/call/3/1",
+        "ids": [
+          "stack.Vince.15"
+        ],
+        "first": 77541,
+        "action": "call",
+        "since": 77544,
+        "end": 77636,
+        "touch": 77572,
+        "release": 77596,
+        "landed": {
+          "stack.Vince.15": 77616
+        },
+        "held": 25,
+        "gaps": 25
+      },
+      {
+        "key": "14/after_draw/bet/3/2",
+        "ids": [
+          "stack.Sal.7",
+          "stack.You.2"
+        ],
+        "first": 78969,
+        "action": "push a bet",
+        "since": 78972,
+        "end": 79064,
+        "touch": 79000,
+        "release": 79028,
+        "landed": {
+          "stack.Sal.7": 79044,
+          "stack.You.2": 79048
+        },
+        "held": 58,
+        "gaps": 29
+      },
+      {
+        "key": "15/-/ante/3/1",
+        "ids": [
+          "stack.Vince.14"
+        ],
+        "first": 81635,
+        "action": "ante",
+        "since": 81636,
+        "end": 81732,
+        "touch": 81664,
+        "release": 81692,
+        "landed": {
+          "stack.Vince.14": 81711
+        },
+        "held": 29,
+        "gaps": 29
+      },
+      {
+        "key": "15/before_draw/bet/3/1",
+        "ids": [
+          "stack.Vince.7"
+        ],
+        "first": 82866,
+        "action": "push a bet",
+        "since": 82868,
+        "end": 82964,
+        "touch": 82896,
+        "release": 82924,
+        "landed": {
+          "stack.Vince.7": 82940
+        },
+        "held": 29,
+        "gaps": 29
+      },
+      {
+        "key": "15/before_draw/call/3/1",
+        "ids": [
+          "stack.Sal.11"
+        ],
+        "first": 83599,
+        "action": "call",
+        "since": 83600,
+        "end": 83684,
+        "touch": 83628,
+        "release": 83652,
+        "landed": {
+          "stack.Sal.11": 83671
+        },
+        "held": 25,
+        "gaps": 25
+      }
+    ]
+  },
+  {
+    "who": "Vince",
+    "seed": 93,
+    "tier": "film",
+    "rig": "full",
+    "registered": [
+      true,
+      true,
+      true
+    ],
+    "list": "THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.",
+    "end": 112223,
+    "groups": 16,
+    "stacks": 20,
+    "held": 704,
+    "gaps": 560,
+    "landed": 20,
+    "releaseProps": 0,
+    "postPairs": 14,
+    "maxima": {
+      "wristM": 0.12355417549937574,
+      "stackM": 0.05900000003028198,
+      "padM": 0.01761355346715242,
+      "holdM": 0.006821490525504814,
+      "gapErrorM": 0.0069837579269594295
+    },
+    "missing": [],
+    "misses": {
+      "top gap": 155,
+      "release height": 7,
+      "layer spacing": 54,
+      "held overlap": 54,
+      "wristM": 4
+    },
+    "earliest": {
+      "top gap": {
+        "tick": 77984,
+        "at": "15/-/ante/2/1 stack.Donnie.5",
+        "detail": 0.000008788550446117965
+      },
+      "release height": {
+        "tick": 78012,
+        "at": "15/-/ante/2/1 stack.Donnie.5",
+        "detail": 0.7868081067199232
+      },
+      "layer spacing": {
+        "tick": 83516,
+        "at": "15/after_draw/call/2/2 stack.Donnie.6,stack.Sal.14"
+      },
+      "held overlap": {
+        "tick": 83516,
+        "at": "15/after_draw/call/2/2 stack.Donnie.6,stack.Sal.14"
+      },
+      "wristM": {
+        "tick": 100076,
+        "at": "19/-/ante/3/1 stack.Donnie.18",
+        "detail": 0.12355417549937574
+      }
+    },
+    "rows": [
+      {
+        "key": "14/-/ante/2/1",
+        "ids": [
+          "stack.Sal.2"
+        ],
+        "first": 72857,
+        "action": "ante",
+        "since": 72860,
+        "end": 72984,
+        "touch": 72876,
+        "release": 72900,
+        "landed": {
+          "stack.Sal.2": 72913
+        },
+        "held": 25,
+        "gaps": 25
+      },
+      {
+        "key": "15/-/ante/2/1",
+        "ids": [
+          "stack.Donnie.5"
+        ],
+        "first": 77946,
+        "action": "ante",
+        "since": 77948,
+        "end": 78052,
+        "touch": 77964,
+        "release": 78012,
+        "landed": {
+          "stack.Donnie.5": 78025
+        },
+        "held": 49,
+        "gaps": 49
+      },
+      {
+        "key": "15/before_draw/call/2/1",
+        "ids": [
+          "stack.Donnie.10"
+        ],
+        "first": 79367,
+        "action": "call",
+        "since": 79368,
+        "end": 79464,
+        "touch": 79384,
+        "release": 79416,
+        "landed": {
+          "stack.Donnie.10": 79430
+        },
+        "held": 33,
+        "gaps": 33
+      },
+      {
+        "key": "15/before_draw/call/2/1",
+        "ids": [
+          "stack.You.13"
+        ],
+        "first": 81594,
+        "action": "call",
+        "since": 81596,
+        "end": 81700,
+        "touch": 81612,
+        "release": 81660,
+        "landed": {
+          "stack.You.13": 81672
+        },
+        "held": 49,
+        "gaps": 49
+      },
+      {
+        "key": "15/after_draw/call/2/2",
+        "ids": [
+          "stack.Donnie.6",
+          "stack.Sal.14"
+        ],
+        "first": 83493,
+        "action": "call",
+        "since": 83496,
+        "end": 83592,
+        "touch": 83512,
+        "release": 83544,
+        "landed": {
+          "stack.Sal.14": 83554,
+          "stack.Donnie.6": 83556
+        },
+        "held": 66,
+        "gaps": 33
+      },
+      {
+        "key": "16/-/ante/2/1",
+        "ids": [
+          "stack.Vince.14"
+        ],
+        "first": 84833,
+        "action": "ante",
+        "since": 84836,
+        "end": 84960,
+        "touch": 84852,
+        "release": 84876,
+        "landed": {
+          "stack.Vince.14": 84889
+        },
+        "held": 25,
+        "gaps": 25
+      },
+      {
+        "key": "17/-/ante/2/1",
+        "ids": [
+          "stack.Donnie.14"
+        ],
+        "first": 91056,
+        "action": "ante",
+        "since": 91056,
+        "end": 91144,
+        "touch": 91072,
+        "release": 91100,
+        "landed": {
+          "stack.Donnie.14": 91113
+        },
+        "held": 29,
+        "gaps": 29
+      },
+      {
+        "key": "17/before_draw/bet/2/1",
+        "ids": [
+          "stack.You.14"
+        ],
+        "first": 92698,
+        "action": "push a bet",
+        "since": 92700,
+        "end": 92824,
+        "touch": 92716,
+        "release": 92740,
+        "landed": {
+          "stack.You.14": 92753
+        },
+        "held": 25,
+        "gaps": 25
+      },
+      {
+        "key": "17/after_draw/call/2/2",
+        "ids": [
+          "stack.You.12",
+          "stack.Donnie.12"
+        ],
+        "first": 94531,
+        "action": "call",
+        "since": 94532,
+        "end": 94620,
+        "touch": 94548,
+        "release": 94576,
+        "landed": {
+          "stack.You.12": 94586,
+          "stack.Donnie.12": 94590
+        },
+        "held": 58,
+        "gaps": 29
+      },
+      {
+        "key": "18/-/ante/2/1",
+        "ids": [
+          "stack.Vince.13"
+        ],
+        "first": 95473,
+        "action": "ante",
+        "since": 95476,
+        "end": 95580,
+        "touch": 95492,
+        "release": 95540,
+        "landed": {
+          "stack.Vince.13": 95553
+        },
+        "held": 49,
+        "gaps": 49
+      },
+      {
+        "key": "19/-/ante/3/1",
+        "ids": [
+          "stack.Donnie.18"
+        ],
+        "first": 99970,
+        "action": "ante",
+        "since": 99972,
+        "end": 100096,
+        "touch": 100004,
+        "release": 100028,
+        "landed": {
+          "stack.Donnie.18": 100043
+        },
+        "held": 25,
+        "gaps": 25
+      },
+      {
+        "key": "19/before_draw/call/3/1",
+        "ids": [
+          "stack.Sal.3"
+        ],
+        "first": 102437,
+        "action": "call",
+        "since": 102440,
+        "end": 102544,
+        "touch": 102472,
+        "release": 102520,
+        "landed": {
+          "stack.Sal.3": 102534
+        },
+        "held": 49,
+        "gaps": 49
+      },
+      {
+        "key": "19/after_draw/call/3/2",
+        "ids": [
+          "stack.Donnie.39",
+          "stack.Sal.1"
+        ],
+        "first": 104554,
+        "action": "call",
+        "since": 104556,
+        "end": 104652,
+        "touch": 104588,
+        "release": 104620,
+        "landed": {
+          "stack.Sal.1": 104632,
+          "stack.Donnie.39": 104633
+        },
+        "held": 66,
+        "gaps": 33
+      },
+      {
+        "key": "20/-/ante/3/1",
+        "ids": [
+          "stack.Donnie.11"
+        ],
+        "first": 105809,
+        "action": "ante",
+        "since": 105812,
+        "end": 105900,
+        "touch": 105844,
+        "release": 105872,
+        "landed": {
+          "stack.Donnie.11": 105886
+        },
+        "held": 29,
+        "gaps": 29
+      },
+      {
+        "key": "20/before_draw/call/3/1",
+        "ids": [
+          "stack.Donnie.38"
+        ],
+        "first": 109188,
+        "action": "call",
+        "since": 109188,
+        "end": 109276,
+        "touch": 109220,
+        "release": 109248,
+        "landed": {
+          "stack.Donnie.38": 109262
+        },
+        "held": 29,
+        "gaps": 29
+      },
+      {
+        "key": "20/after_draw/call/3/2",
+        "ids": [
+          "stack.Sal.5",
+          "stack.Sal.13"
+        ],
+        "first": 110678,
+        "action": "call",
+        "since": 110680,
+        "end": 110784,
+        "touch": 110712,
+        "release": 110760,
+        "landed": {
+          "stack.Sal.13": 110770,
+          "stack.Sal.5": 110774
+        },
+        "held": 98,
+        "gaps": 49
+      }
+    ]
+  }
+]

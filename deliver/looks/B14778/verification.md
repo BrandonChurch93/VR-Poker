@@ -2,6 +2,8 @@
 
 Dec 20, 2026, Mountain Time. Evidence only, based on B14767, 802f114e207b3ee382032ad9355de4de2dd112cf. No product, original-test, asset or timing changes. No shader or product join, imagery generation, headset assessment or deployment.
 
+**Three-giver result: all required groups and landings observed, but all four full-night tests failed.** Donnie's right-rail call crossed his glass while held, independently confirmed against both shipped meshes. Vince's night has grip, spacing, release-height and wrist violations. Sal's absent hand in a two-giver setup explains a separate stack collision not seen with all three registered.
+
 ## Setup
 
 Sparse partial clone of lead/gameplay-096ef406 with no checkout. The first archive was extracted outside the checkout, 15/15 manifest entries passed and the 14 configured names existed. References were excluded physically. For Vitest use an absolute external path with an actual out/ component: an initial attempt with a folder ending in -out was rejected before any test ran. A fresh archive under out/fresh passed the manifest; consulted the external contact sheet. Read the B14754 record at 583785758c2dda90ce4b1842bc1b7e51315ca269, not its candidate times as fixtures.
@@ -35,6 +37,32 @@ The last command is a separate diagnostic, NOT the full-rig configuration. The m
 
 For the full-night checks: seatThree(tier) registers Vince and Donnie with their real reaches but Sal's fine alone. registerSalHandSteps adds Sal's full giver. All three checked true before startNight and at each payment. Original bodies and heads from public/assets/men. All nights read 772 sound items, 635 of 657 lines timed, 597 word rows retained, then stepped once per tick through game.over. Early and late pose reads do not move the simulation clock.
 
+## Three-giver full nights
+
+full.json contains all four RESERVE outputs. Measured at a48c92ccab28a899fbe5ca65a1d99640d8f39756, tree 16408a96ab670644de059f34d7bbb851aa0bb7dc. The later b85d7496b adds only the isolated held-glass spec. The full command exited 1 in 532.59 s. Donnie ended at 101237, Vince at 112223. No missing coverage keys. The per-event records, including ordered IDs, action times, touch, release and individual landings, matched the two-giver control for each tier; that does NOT guarantee matching trajectories of other stacks.
+
+| Seat and seed | Tier | Groups | Landed | Held stack-ticks | Gap reads | Max wrist mm | Max stack mm | Max fingertip distance mm |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Donnie 3 | Rough | 16 | 24/24 | 652 | 436 | 59.105 | 58.299 | 12.221 |
+| Donnie 3 | Film | 16 | 24/24 | 652 | 436 | 59.110 | 58.291 | 12.299 |
+| Vince 93 | Rough | 16 | 20/20 | 704 | 560 | 123.480 | 59.000 | 17.994 |
+| Vince 93 | Film | 16 | 20/20 | 704 | 560 | 123.554 | 59.000 | 17.614 |
+
+Donnie: no grip, wrist, outside-stack or internal-stack failure in the three-giver runs. Both failed on one post-release glass proxy contact at 62197. The end-of-night glass summary assertion reports this same contact, not another hit. Held-mesh failures are measured separately below.
+
+Vince: 179 rough and 155 film fingertip top-gap errors, first on hand 15 ante stack.Donnie.5 at 77976 rough / 77984 film. Maximum absolute errors relative to the 0.5 mm target were 6.549 and 6.984 mm. Seven release-height misses per tier, first 78012. Both tiers showed 54 held pair overlaps and 54 spacing misses. The first was the hand 15 after-draw call, stack.Donnie.6 and stack.Sal.14, at 83516: four ticks after touch and **28 ticks before release**. The overlap is not exclusively a flight issue.
+
+Vince's wrist exceeded the 60 mm bound on four reads per tier, first at 100076 during hand 19's left-rail ante, stack.Donnie.18. This is 48 ticks after release (100028) but still within the recovery action ending at 100096. The metric is the larger of the one-tick and one-puppet-step distances. Four failing reads do not establish four distinct jumps.
+
+Both tiers counted 14 post-release pair-ticks separately from held ticks. These are the only candidate pairs and windows. The observer saved only an aggregate post count, not a per-pair post trace, so it cannot say which of the 14 continued through let-go or began afterward. Do not attribute all 14 to the first held overlap.
+
+| Hand | Ordered stack IDs | Touch | Let-go | Last landing |
+| --- | --- | ---: | ---: | ---: |
+| 15 | stack.Donnie.6, stack.Sal.14 | 83512 | 83544 | 83556 |
+| 17 | stack.You.12, stack.Donnie.12 | 94548 | 94576 | 94590 |
+| 19 | stack.Donnie.39, stack.Sal.1 | 104588 | 104620 | 104633 |
+| 20 | stack.Sal.5, stack.Sal.13 | 110712 | 110760 | 110774 |
+
 ## Two-giver control: not a production verdict
 
 partial.json keeps the four original RESERVE records. Four failed, 507.07 s. Donnie rough/film: no missing payments or landing failures, one post-release prop contact at 62197 and three external stack overlaps plus three uncleared intervals beginning 81709. Hand 15, ante from left rail, stack.Vince.14, release 81692, landed 81711. The other stack is Sal's stack.Vince.29. In the three-giver run it still stood at (-260.813, 809, -282.932) mm on 81711 and no outside stack failure occurred. Do not change a production path to remove this partial-rig symptom.
@@ -55,3 +83,20 @@ Signed horizontal gaps at release + 1 in mm from actual instance positions, nega
 | Film | +22.168 | -3.471 | -11.604 |
 
 The game proxies are 134 × 6 × 63 mm for a stack and 78 mm diameter × 85 mm tall for an upright glass. A full-width disc ignores the taper at the base. Negative proxy clearance is not itself evidence of visible mesh penetration. The direct gate enforces the held geometry independently from the stricter post-release proxy gate.
+
+## Glass interval audit and independent slab check
+
+full-glass.json records both complete GLASS outputs, including only the witness and release-neighborhood samples the observer emitted. first-rough.json is an earlier extract: its counts cover the whole rough run, its evidence array the first payment alone. With P set to this proof folder, from the caller's clean test checkout:
+
+    node --import tsx "$P/mesh.mjs" "$P/full-glass.json"
+
+mesh-witnesses.json contains that output. Input poses are from the three-giver full-night observer. This offline tool reads original table_props GLBs and checks both directions of strict edge/triangle crossing. The source mesh extents (x, y, z in mm) were:
+
+| Tier | Banded stack | Glass |
+| --- | --- | --- |
+| Rough | 134.575, 6.350, 63.499 | 78.000, 85.000, 76.815 |
+| Film | 134.966, 6.350, 63.281 | 78.000, 85.000, 78.000 |
+
+Each tier has 1,092 stack/glass endpoint tests and 1,068 swept intervals from first contact through last landing in each group. A group continues to count both members after the earlier landing, until both have landed. Eight of eight right-rail payments had box/glass contacts; zero of eight left-rail payments did. Per tier: 144 pre-release pair-ticks, seven on release, one after. The original prop checks also see other props at release (19 total, not an extra 19 glass hits). There are 164 intervals with a strict interior witness, zero unresolved. Each numeric witness is a fraction of the interval ending at t, not a timestamp. The sweep is bounded by relative center travel and maximum corner arc, with linear translation and shortest-arc interpolation, not a separate physics simulation.
+
+For stack.You.13 the coarse proxy still intersects the glass at 62197, but the actual mesh does not. Clipping each glass triangle to the stack's vertical slab and checking projection gaps yields separation of 3.256 mm rough / 3.141 mm film. This is a separating-axis certificate at that endpoint, not a minimum Euclidean distance. The mesh did cross on both tiers at release, at interpolated 62196.5 and as late as 62196.875. Thus a clear endpoint does not clear its approach. Interpolated samples are geometric witnesses, not additional rendered frames.
