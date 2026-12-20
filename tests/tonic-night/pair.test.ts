@@ -28,6 +28,7 @@ it("one pair clips all four areas, restores each man separately, carries Sal's h
   const w = night.engine.world, shop = night.set.shop;
   const events: GameEvent[] = [], lines: SpokenLine[] = [];
   const starts = new Map<string, number>();
+  const salActions = new Set<string>();
   let input: string | undefined;
   night.setSource({ name: "scripted", at(tick) {
     const frame = stillInputs(tick, config);
@@ -40,6 +41,8 @@ it("one pair clips all four areas, restores each man separately, carries Sal's h
     night.engine.step(1);
     events.push(...w.game.happenings);
     lines.push(...w.talk.started);
+    const sal = w.men.Sal;
+    if (sal.lineId?.startsWith("G5.")) salActions.add([sal.lineId, sal.action, sal.gesture?.id ?? "-"].join(":"));
     for (const man of men) {
       const g = w.men[man].gesture;
       if (g?.event && g.since != null && g.cue != null) starts.set(g.event + "@" + g.cue, g.since);
@@ -77,7 +80,7 @@ it("one pair clips all four areas, restores each man separately, carries Sal's h
     expect(worthOf(moneyOf(w.things, "You"))).toBe(w.game.view!.seats.You.stacks);
   }
   const names: string[] = [];
-  function act(action: ItemUseAction, name: string, line: string, patch: Partial<ShopHair>) {
+  function act(action: Extract<ItemUseAction, { kind: "cut" | "shake_on_man" }>, name: string, line: string, patch: Partial<ShopHair>) {
     expect(w.game.view).toMatchObject({ handNumber: 1, stage: "ante" });
     const cue = w.tick;
     step(usePress(action));
@@ -87,11 +90,12 @@ it("one pair clips all four areas, restores each man separately, carries Sal's h
     names.push(name);
     expect(uses().map(e => e.event)).toEqual(names);
     const event = uses().at(-1)!;
-    expect(event.dispatchedTick).toBe(cue);
+    expect(event).toMatchObject({ dispatchedTick: cue, man: action.man });
     const response = () => lines.find(l => l.setOffTick === cue && l.lineId === line);
     until(name, () => (response()?.endTick ?? Infinity) <= w.tick);
     expect(response()!.momentId).toBe(event.moment);
     expect(event.givenTick).toBe(cue + 1);
+    if (action.man !== "Sal") expect(starts.get(name + "@" + cue), name).toBeGreaterThanOrEqual(cue);
     expect(events.filter(e => e.kind === "thing_done" && e.name === name && e.happenedTick === cue)).toHaveLength(1);
     checkHair();
     console.log("PAIR", JSON.stringify({ name, cue, line, start: response()!.startTick,
@@ -142,9 +146,16 @@ it("one pair clips all four areas, restores each man separately, carries Sal's h
   expect(flow.map(e => e.kind)).toEqual(["pot_ended", "pot_pushed", "hand_ended", "shuffle_started", "deal_started", "deal_done"]);
   expect(uses().map(e => e.event)).toEqual([...names, shuffle]);
   const callback = uses().at(-1)!;
-  expect(callback).toMatchObject({ moment: "G5.m12", raisedTick: flow[3].tick });
+  // We grew the hair during ante, before the first deal. The first shuffle with
+  // hair is hand one's; hand two is a chance to catch a repeated callback.
+  const shuffles = events.filter(e => e.kind === "shuffle_started");
+  expect(shuffles.map(e => e.hand)).toEqual([1, 2]);
+  expect(shuffles[0].tick).toBeGreaterThan(uses().at(-2)!.dispatchedTick);
+  expect(callback).toMatchObject({ moment: "G5.m12", raisedTick: shuffles[0].tick });
   expect(shop.engine().recovery.hair.salShufflePending).toBe(false);
   until(shuffle, () => lines.some(l => l.lineId === "G5.15" && l.setOffTick === callback.dispatchedTick));
+  expect(lines.filter(l => l.lineId === "G5.15")).toHaveLength(1);
+  console.log("SHUFFLE", JSON.stringify({ shuffles: shuffles.map(e => e.tick), callback, salActions: [...salActions] }));
   for (const seat of seats) {
     expect(worthOf(moneyOf(w.things, seat))).toBe(w.game.view!.seats[seat].stacks);
     expect(w.things.list.filter(t => t.kind === "card" && t.owner === seat)).toHaveLength(5);
