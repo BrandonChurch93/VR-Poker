@@ -1,0 +1,77 @@
+2026-12-20T16:10:55-07:00
+ddea0b095bd487620e85380acf839c981b616d31
+5c8e07df52b631e308a105442779d26fd96607af
+CLEAN
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20355837952 5771964416  78% /
+300 estimate 600 cap node_modules/.bin/vitest run --maxWorkers=1 --reporter=verbose tests/hands.mouse-drink.test.ts tests/hands.mouse-bought-glass.test.ts tests/fast-drink/
+
+ RUN  v4.1.12 /home/user/workspace/h96
+
+stdout | tests/hands.mouse-drink.test.ts > a drink is thrown at Sal by the button's up, the mouse alone (B8612) > a glass Sal served, the pointer on Sal, the button's up: it hits him and the drink is on him
+bought.1 at Sal, MEASURED: held by the right hand with 0.5 of its drink; it left the hand 24 ticks after the up at 3.15 m/s, the wrist 0.447 m from its shoulder then, the stroke's last step 54.2 mm; hit tick 48 at 2.52 m/s; drink on him 0.50; the shop said hands.drink.sal; the wrist 0.560 m at the most, its largest step 54.2 mm, the glass's largest step 54.2 mm
+
+ ✓ |unit| tests/hands.mouse-drink.test.ts > a drink is thrown at Sal by the button's up, the mouse alone (B8612) > a glass is one of the things thrown at the man pointed 2ms
+ ✓ |unit| tests/hands.mouse-drink.test.ts > a drink is thrown at Sal by the button's up, the mouse alone (B8612) > a glass Sal served, the pointer on Sal, the button's up: it hits him and the drink is on him 5174ms
+stdout | tests/hands.mouse-drink.test.ts > a drink is thrown at Sal by the button's up, the mouse alone (B8612) > his own glass, the pointer on Sal, the button's up: it hits him and the drink is on him
+glass.You at Sal, MEASURED: held by the right hand with 0.5 of its drink; it left the hand 24 ticks after the up at 3.15 m/s, the wrist 0.448 m from its shoulder then, the stroke's last step 54.2 mm; hit tick 46 at 2.53 m/s; drink on him 0.50; the shop said hands.drink.sal; the wrist 0.560 m at the most, its largest step 54.2 mm, the glass's largest step 54.2 mm; the press that took it at its home, the wrist 0.5604 m; before it the served glass carried and laid, the wrist 0.5600 m
+
+ ✓ |unit| tests/hands.mouse-drink.test.ts > a drink is thrown at Sal by the button's up, the mouse alone (B8612) > his own glass, the pointer on Sal, the button's up: it hits him and the drink is on him 4030ms
+stdout | tests/hands.mouse-drink.test.ts > a drink is thrown at Sal by the button's up, the mouse alone (B8612) > his own glass carried with the pointer far over the felt stays on the arm, and let go there it stands within reach (B8622)
+his own glass, the pointer at (0, 0.74, -0.35), MEASURED: the wrist 0.560 m from its shoulder there, 0.560 m at the most; let go it stands at (0.265, 0.782, 0.332), 0.571 m from the shoulder on the plan; the glass's largest step 29.5 mm; drink 0.5 before, 0.5 after; the press that took it at its home, the wrist 0.5604 m; before it the served glass carried and laid, the wrist 0.5600 m
+
+ ✓ |unit| tests/hands.mouse-drink.test.ts > a drink is thrown at Sal by the button's up, the mouse alone (B8612) > his own glass carried with the pointer far over the felt stays on the arm, and let go there it stands within reach (B8622) 3674ms
+stdout | tests/hands.mouse-drink.test.ts > a drink is thrown at Sal by the button's up, the mouse alone (B8612) > a glass Sal served, the pointer on Vince, the button's up: the table does not let it fly; it stands with its drink
+glass at Vince, MEASURED: it left the hand 27 ticks after the up at 0.00 m/s; rows on a man 0; drink 0.5 before, 0.5 after; it stands at (-0.237, 0.794, 0.506); the shop said nothing; the wrist 0.560 m at the most, the glass's largest step 49.8 mm
+
+ ✓ |unit| tests/hands.mouse-drink.test.ts > a drink is thrown at Sal by the button's up, the mouse alone (B8612) > a glass Sal served, the pointer on Vince, the button's up: the table does not let it fly; it stands with its drink 2883ms
+stdout | tests/hands.mouse-drink.test.ts > a drink is thrown at Sal by the button's up, the mouse alone (B8612) > a glass Sal served, the pointer on Donnie, the button's up: the table does not let it fly; it stands with its drink
+glass at Donnie, MEASURED: it left the hand 25 ticks after the up at 0.00 m/s; rows on a man 0; drink 0.5 before, 0.5 after; it stands at (0.350, 0.794, 0.435); the shop said nothing; the wrist 0.560 m at the most, the glass's largest step 46.8 mm
+
+ ✓ |unit| tests/hands.mouse-drink.test.ts > a drink is thrown at Sal by the button's up, the mouse alone (B8612) > a glass Sal served, the pointer on Donnie, the button's up: the table does not let it fly; it stands with its drink 3178ms
+stdout | tests/hands.mouse-drink.test.ts > a glass is drunk from and put down, the mouse alone (B12329) > a glass Sal served: F and T at his mouth is a sip, turned down again by the wheel and the button's up it stands with the rest of its drink, the wrist on the arm all the way
+bought.1 drunk from and put down, MEASURED: the right hand; F turned it "you"; T for 41 ticks: fill 0.5 to 0.349, 1 "sip" row(s), 8 "spill" row(s) while tipped (on: felt); 1 notch(es) of Shift and the wheel back to "down"; the button's up over (0.200, 0.740, 0.400): it left the hand 28 ticks after, stands at (0.230, 0.782, 0.416), its up 1.0000, fill 0.349; 0 spill or hit row(s) after the sip; the hand "free"; the wrist 0.5600 m from its shoulder at the most (the arm 0.56), its largest step 49.0 mm, the glass's largest step let go 49.0 mm
+
+ ✓ |unit| tests/hands.mouse-drink.test.ts > a glass is drunk from and put down, the mouse alone (B12329) > a glass Sal served: F and T at his mouth is a sip, turned down again by the wheel and the button's up it stands with the rest of its drink, the wrist on the arm all the way 3678ms
+stdout | tests/hands.mouse-drink.test.ts > a glass is drunk from and put down, the mouse alone (B12329) > his own glass where it stands: F and T at his mouth is a sip, turned down again by the wheel and the button's up it stands with the rest of its drink, the wrist on the arm all the way
+glass.You drunk from and put down, MEASURED: the right hand; (before: the served glass carried and laid, the wrist 0.5600 m at the most; the press on his own, 0.5604 m) F turned it "you"; T for 41 ticks: fill 0.5 to 0.349, 1 "sip" row(s), 8 "spill" row(s) while tipped (on: felt); 1 notch(es) of Shift and the wheel back to "down"; the button's up over (0.238, 0.782, 0.328): it left the hand 16 ticks after, stands at (0.284, 0.782, 0.341), its up 1.0000, fill 0.349; 0 spill or hit row(s) after the sip; the hand "free"; the wrist 0.5600 m from its shoulder at the most (the arm 0.56), its largest step 49.0 mm, the glass's largest step let go 7.5 mm
+
+ ✓ |unit| tests/hands.mouse-drink.test.ts > a glass is drunk from and put down, the mouse alone (B12329) > his own glass where it stands: F and T at his mouth is a sip, turned down again by the wheel and the button's up it stands with the rest of its drink, the wrist on the arm all the way 4327ms
+stdout | tests/fast-drink/mouse.test.ts > a flick onto Vince throws the player's drink
+{"aim":"Vince","travel":4,"pause":0,"from":[0.10329647910658879,-0.8181059015507126],"to":[-0.6987466246337677,0.4273551206395385],"up":541,"left":569,"air":30,"speed":3.1922846870441113,"wristSpeed":3.2500005558799536,"reach":0.5599990361576082,"largest":0.054166675931332564,"glassStep":0.054166675931332564,"hits":[[581,"Vince",3.0076983944563125]],"spills":[[581,"Vince",0.5]],"events":["hands.drink.vince"],"thrown":1,"wet":1061,"before":["You","ante",30,200,0],"after":["You","ante",30,200,0],"fill":0,"where":"table"}
+
+ ✓ |unit| tests/fast-drink/mouse.test.ts > a flick onto Vince throws the player's drink 2689ms
+stdout | tests/fast-drink/mouse.test.ts > pausing over Vince keeps the drink
+{"aim":"Vince","travel":4,"pause":20,"from":[0.10329647910658879,-0.8181059015507126],"to":[-0.6987466246337677,0.4273551206395385],"up":561,"left":587,"air":21,"speed":0,"wristSpeed":2.9323143671864407,"reach":0.5599990361576082,"largest":0.04887190611977401,"glassStep":0.04887190611977402,"hits":[],"spills":[],"events":[],"thrown":0,"wet":null,"before":["You","ante",30,200,0],"after":["You","ante",30,200,0],"fill":0.5,"where":"table"}
+
+ ✓ |unit| tests/fast-drink/mouse.test.ts > pausing over Vince keeps the drink 1894ms
+stdout | tests/fast-drink/mouse.test.ts > a slow approach to Vince keeps the drink
+{"aim":"Vince","travel":60,"pause":0,"from":[0.10329647910658879,-0.8181059015507126],"to":[-0.6987466246337677,0.4273551206395385],"up":597,"left":623,"air":21,"speed":0,"wristSpeed":2.9316243322629165,"reach":0.5599990548804257,"largest":0.04886040553771539,"glassStep":0.04886040553771532,"hits":[],"spills":[],"events":[],"thrown":0,"wet":null,"before":["You","ante",30,200,0],"after":["You","ante",30,200,0],"fill":0.5,"where":"table"}
+
+ ✓ |unit| tests/fast-drink/mouse.test.ts > a slow approach to Vince keeps the drink 1579ms
+stdout | tests/fast-drink/mouse.test.ts > a flick onto Donnie throws the player's drink
+{"aim":"Donnie","travel":4,"pause":0,"from":[0.10329647910658879,-0.8181059015507126],"to":[0.7920791848728168,0.3690722057689555],"up":541,"left":568,"air":22,"speed":3.2139974525485835,"wristSpeed":3.2500018756283846,"reach":0.5599990326041467,"largest":0.05416669792713975,"glassStep":0.054166697927139726,"hits":[[575,"Donnie",3.148289632757442]],"spills":[[575,"Donnie",0.5]],"events":["hands.drink.donnie"],"thrown":1,"wet":1055,"before":["You","ante",30,200,0],"after":["You","ante",30,200,0],"fill":0,"where":"table"}
+
+ ✓ |unit| tests/fast-drink/mouse.test.ts > a flick onto Donnie throws the player's drink 1599ms
+stdout | tests/fast-drink/mouse.test.ts > pausing over Donnie keeps the drink
+{"aim":"Donnie","travel":4,"pause":20,"from":[0.10329647910658879,-0.8181059015507126],"to":[0.7920791848728168,0.3690722057689555],"up":561,"left":585,"air":11,"speed":0,"wristSpeed":2.466444101040199,"reach":0.5599990449779447,"largest":0.04110740168400339,"glassStep":0.047761574361771864,"hits":[],"spills":[],"events":[],"thrown":0,"wet":null,"before":["You","ante",30,200,0],"after":["You","ante",30,200,0],"fill":0.5,"where":"table"}
+
+ ✓ |unit| tests/fast-drink/mouse.test.ts > pausing over Donnie keeps the drink 1546ms
+stdout | tests/fast-drink/mouse.test.ts > a slow approach to Donnie keeps the drink
+{"aim":"Donnie","travel":60,"pause":0,"from":[0.10329647910658879,-0.8181059015507126],"to":[0.7920791848728168,0.3690722057689555],"up":597,"left":621,"air":11,"speed":0,"wristSpeed":2.467788793016129,"reach":0.5599990573261174,"largest":0.04112981321693548,"glassStep":0.047743879274155576,"hits":[],"spills":[],"events":[],"thrown":0,"wet":null,"before":["You","ante",30,200,0],"after":["You","ante",30,200,0],"fill":0.5,"where":"table"}
+
+ ✓ |unit| tests/fast-drink/mouse.test.ts > a slow approach to Donnie keeps the drink 1626ms
+stdout | tests/fast-drink/mouse.test.ts > a quick drag onto clear felt does not target a man
+{"aim":"felt","travel":4,"pause":0,"from":[0.10329647910658879,-0.8181059015507126],"to":[-0.21858178705272313,-0.7542594815839839],"up":541,"left":556,"air":0,"speed":0,"wristSpeed":0,"reach":0.5599990308032149,"largest":0.03665935170103259,"glassStep":0.03643945057132446,"hits":[],"spills":[],"events":[],"thrown":0,"wet":null,"before":["You","ante",30,200,0],"after":["You","ante",30,200,0],"fill":0.5,"where":"table"}
+
+ ✓ |unit| tests/fast-drink/mouse.test.ts > a quick drag onto clear felt does not target a man 1401ms
+ ✓ |unit| tests/hands.mouse-bought-glass.test.ts > brings the bought glass to a clear support before opening the hand beside the house card 9428ms
+
+ Test Files  3 passed (3)
+      Tests  16 passed (16)
+   Start at  16:10:58
+   Duration  54.38s (transform 2.98s, setup 0ms, import 5.09s, tests 48.79s, environment 0ms)
+
+exit=0
+2026-12-20T16:11:52-07:00
+CLEAN

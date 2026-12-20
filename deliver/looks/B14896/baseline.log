@@ -1,0 +1,79 @@
+2026-12-20T16:08:57-07:00
+72f68bb6c3c709d20d78796c403e0c862b10e9f2
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20355518464 5772283904  78% /
+
+ RUN  v4.1.12 /home/user/workspace/h96
+
+stdout | tests/hands-glass-b14896/aim.test.ts > glass.You right Donnie aim
+{"id":"glass.You","mode":"aim","tick":492,"S":[0.3018519,0.9334167,0.4748339],"head":[0.8261044663056953,1.2606210349168052,-0.0019568010098869743],"wrist":[0.4075397,0.8916,0.333],"q":[-0.40750765679883605,-0.07663869187529207,-0.06181869344640655,0.9078780037530073],"a":[0.17470937149394192,0.6602319175818026,-0.7304590683388412],"d":[-0.45180265018761406,-0.42759701754687907,0.22888560451985346],"dot":0.24612572248731995,"miss":4.45248462793586}
+{"id":"glass.You","mode":"aim","seen":56,"arm":0.5600025797105671,"step":0.03667496705301863,"angle":0.1015650385284518,"hits":0,"spills":25,"best":3.8006504218050967}
+
+stdout | tests/hands-glass-b14896/aim.test.ts > glass.You right Donnie away
+{"id":"glass.You","mode":"away","tick":492,"S":[0.12163680000000002,0.9226119000000002,0.6104478],"head":[0.8743558255728108,1.2642348500714964,-0.001038640043065038],"wrist":[0.0797503,0.9177752,0.2015345],"q":[-0.4104142561860437,0.14395898463159465,0.03800299594297329,0.899662003956183],"a":[-0.18654534217053612,0.6602318212372297,-0.7275264789272267],"d":[-0.8735218203217926,-0.4050356395910869,0.12429105594623877],"dot":-0.07252639257064435,"miss":6.587408539732624}
+{"id":"glass.You","mode":"away","seen":226,"arm":0.559999064049834,"step":0.029925726439303017,"angle":0.10156508230995141,"hits":0,"spills":25,"best":6.583162089060883}
+
+ × |unit| tests/hands-glass-b14896/aim.test.ts > glass.You right Donnie aim 2783ms
+   → expected 0.5600025797105671 to be less than or equal to 0.56
+ ✓ |unit| tests/hands-glass-b14896/aim.test.ts > glass.You right Donnie away 2729ms
+stdout | tests/hands-glass-b14896/aim.test.ts > glass.You right Donnie seated
+{"id":"glass.You","mode":"seated","tick":492,"S":[0.2,1.04,0.9],"head":[0.8683012732290848,1.2645718533023549,-0.006903658473367531],"wrist":[0.3518806,0.8884696,0.3827286],"q":[-0.40749976833785817,-0.07675609403616264,-0.06187149519267443,0.9078680294599688],"a":[0.1748984859171408,0.6602317137744296,-0.7304139947662364],"d":[-0.5496310364785596,-0.4346782505065161,0.2835524967506781],"dot":0.30324034797077193,"miss":4.76031619694826}
+{"id":"glass.You","mode":"seated","seen":226,"arm":0.5599990609309984,"step":0.007681479082832895,"angle":0.10156498214741132,"hits":0,"spills":25,"best":4.734125799563792}
+
+ ✓ |unit| tests/hands-glass-b14896/aim.test.ts > glass.You right Donnie seated 1693ms
+stdout | tests/hands-glass-b14896/aim.test.ts > bought.1 left Vince aim
+{"id":"bought.1","mode":"aim","tick":3122,"S":[-0.29108710000000004,0.9358449,0.4718005],"head":[-0.8024139335148139,1.3174092954821675,0.026574217707574118],"wrist":[-0.5086941,0.8544807,-0.0261467],"q":[-0.40844947245608215,0.32512017807541915,-0.05525469627388228,0.8511244426041571],"a":[-0.1715330853047248,0.6602318939800584,-0.7312114925364256],"d":[0.3274183511915423,-0.5215045797999815,-0.15864671805726965],"dot":-0.05984122353139048,"miss":3.8101447202429317}
+{"id":"bought.1","mode":"aim","seen":64,"arm":0.5599990508666778,"step":0.0375873708090896,"angle":0.11768383025198355,"hits":0,"spills":25,"best":3.6008413592427626}
+
+stdout | tests/hands-glass-b14896/aim.test.ts > bought.1 left Vince away
+{"id":"bought.1","mode":"away","tick":3122,"S":[-0.12163680000000002,0.9226119000000002,0.6104478],"head":[-0.8070572654184269,1.3187800863466281,0.02724769895861959],"wrist":[-0.0797503,0.9177752,0.2015345],"q":[-0.38350084834158976,0.11284348479973368,-0.15103357965544364,0.9040919782168162],"a":[0.18654535131467595,0.6602319142754874,-0.727526392150147],"d":[0.8062232621731618,-0.45958086921313357,0.09600471787764306],"dot":-0.08055123565324218,"miss":5.928697494933653}
+{"id":"bought.1","mode":"away","seen":226,"arm":0.5599990601088095,"step":0.015398636560747815,"angle":0.10156508230995141,"hits":0,"spills":25,"best":5.928638380201316}
+
+ × |unit| tests/hands-glass-b14896/aim.test.ts > bought.1 left Vince aim 7514ms
+   → expected false to be true // Object.is equality
+ ✓ |unit| tests/hands-glass-b14896/aim.test.ts > bought.1 left Vince away 7079ms
+stdout | tests/hands-glass-b14896/aim.test.ts > bought.1 left Vince seated
+{"id":"bought.1","mode":"seated","tick":3122,"S":[-0.2,1.04,0.9],"head":[-0.8230820951006761,1.3221744461590668,0.03174898499968888],"wrist":[-0.3509734,0.8883662,0.3824934],"q":[-0.4085338133199082,0.32642641064286404,-0.05462760178108792,0.850624327733905],"a":[-0.17377731853501222,0.6602318969958827,-0.7306813845664876],"d":[0.505481829562566,-0.4923842302612218,0.24471572204064834],"dot":0.2666504995154034,"miss":4.391459271147055}
+{"id":"bought.1","mode":"seated","seen":226,"arm":0.5599990554403731,"step":0.030707860801104308,"angle":0.11768383025198355,"hits":0,"spills":25,"best":4.384124319793224}
+
+ ✓ |unit| tests/hands-glass-b14896/aim.test.ts > bought.1 left Vince seated 6622ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/hands-glass-b14896/aim.test.ts > glass.You right Donnie aim
+AssertionError: expected 0.5600025797105671 to be less than or equal to 0.56
+ ❯ tests/hands-glass-b14896/aim.test.ts:97:17
+     95|     advance(90);
+     96|     console.log(JSON.stringify({id, mode, seen, arm, step, angle, hits…
+     97|     expect(arm).toBeLessThanOrEqual(.560);
+       |                 ^
+     98|     expect(step).toBeLessThanOrEqual(.055);
+     99|     expect(spills).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/hands-glass-b14896/aim.test.ts > bought.1 left Vince aim
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/hands-glass-b14896/aim.test.ts:100:22
+     98|     expect(step).toBeLessThanOrEqual(.055);
+     99|     expect(spills).toBeGreaterThan(0);
+    100|     expect(hits > 0).toBe(mode === "aim");
+       |                      ^
+    101|   }, 120000);
+    102| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  16:08:59
+   Duration  32.17s (transform 2.85s, setup 0ms, import 3.58s, tests 28.42s, environment 0ms)
+
