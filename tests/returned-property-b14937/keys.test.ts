@@ -75,7 +75,7 @@ function visit(hidden: boolean) {
       throw Error("expected fingers only");
     if (begin < 0) return raw;
     const dt = t-begin, u = carry < 0 ? -1 : t-carry;
-    const lean = .24*ease(dt/30)-.38*ease(u/90);
+    const lean = .24*ease(dt/30)-.34*ease(u/90);
     const q = new THREE.Quaternion(...raw.head.q).slerp(watch,ease(dt/35))
       .slerp(away,ease((u-(hidden ? 65 : 390))/75));
     rawHead = {p:[0,config.seat.eyeHeightM,.9-lean],q:q.toArray()};
@@ -127,7 +127,9 @@ function visit(hidden: boolean) {
   for (let i=0; i<710; i++) {
     const tick = w.tick;
     engine.step(1);
-    expect(w.things.list.filter(o=>o.id===ring.id)).toHaveLength(1);
+    expect(w.things.list.filter(o=>o.kind==="keys")).toHaveLength(1);
+    expect(Object.values(w.men).some(m=>m.handback?.id===ring.id)).toBe(false);
+    expect(w.game.happenings.some(e=>e.kind==="keys_offered"||e.kind==="keys_staked")).toBe(false);
     expect(w.things.list.find(o=>o.id===ring.id)).toBe(ring);
     expect(ring.owner).toBe("You");
     expect(state()).toEqual(before);
@@ -159,6 +161,7 @@ function visit(hidden: boolean) {
       if(homeAt<0) peak=Math.max(peak,step);
       if(ring.data.path) path++;
       const views=[rawHead!,w.hands.head].map(h=>[clearance(h,source!),clearance(h,home),clearance(h,ring.p)]);
+      if(homeAt<0) expect(views.every(v=>hidden ? v[0]>radius && v[1]>radius : v[1]<-radius)).toBe(true);
       if(unseen<0 && views.every(a=>a[0]>radius && a[1]>radius)) unseen=tick;
       if(homeAt<0 && ring.where==="table" && ring.asleep && !ring.data.path) homeAt=tick;
       if(tick<=release+3 || tick===homeAt || tick===unseen || tick===floor || tick===back || ring.data.path)
@@ -176,6 +179,10 @@ function visit(hidden: boolean) {
   expect(unseen).toBeGreaterThanOrEqual(release);
   expect(hidden ? unseen===release : unseen>release).toBe(true);
   expect(homeAt).toBeGreaterThan(release);
+  expect([floor,back]).toEqual([-1,-1]);
+  expect(path).toBe(homeAt-release);
+  expect(peak).toBeLessThan(radius);
+  expect(planner.skipped).toEqual([]);
   expect(V(ring.p).distanceTo(V(home))).toBeLessThan(.001);
   next=true;
   const nextTurn=()=>paid>=0 && w.game.pending?.actor==="You" && w.game.pending.what==="turn";
@@ -209,5 +216,5 @@ it("ordinary first betting turn: hold beyond all six arms, open the left fingers
   expect(Math.max(film,rough)).toBeLessThanOrEqual(radius);
   const watched=visit(false),hidden=visit(true);
   console.log("PAIR",JSON.stringify({watched,hidden}));
-  expect(watched.source).toEqual(hidden.source);
+  expect(watched).toEqual(hidden);
 },90000);
