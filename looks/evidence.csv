@@ -1,0 +1,14 @@
+check,result,detail
+reference copy,PASS,15 digests and 14 configured keys
+typecheck,PASS,Unmodified source with tracked fixtures present
+build:play,PASS,126 files and 143771350 bytes
+strict hostcheck,PASS,14 of 14 on out/work/play/site with --skip-build
+largest file,PASS,8276780 bytes
+first load,PASS,30 files and 7360064 bytes to Sit down with still
+ready,PASS,100 files and 70421513 bytes with zero outside or missing
+pack integrity,PASS,3817 pack-only members plus direct face index and both decoder probes
+guest visit,PASS,102 distinct paths including 11 pack paths served with matching digests
+guest errors,PASS,Zero missing files or page errors or console entries
+roster,OBSERVED,Sal Vince Donnie built and zero fallbacks but 23 register stand-ins
+XR,LOCAL ONLY,Top-level permission allowed but hosting frame and headset not tested
+post-visit checksums,PASS,126 of 126 relative to site root
