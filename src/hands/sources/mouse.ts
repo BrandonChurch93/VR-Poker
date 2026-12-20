@@ -6814,6 +6814,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       if (s.tick === world.tick && s.watchKey === "seat" && world.hands.presses.includes("watch.seat")) {
         s.seatReturn = { yaw: s.yaw, pitch: s.pitch, start: s.tick };
       }
+      const beforeX = s.x, beforeY = s.y;
       while (queue.length > 0 && queue[0].tick <= s.tick) {
         const event = queue.shift()!.event;
         take(world, event);
@@ -7002,12 +7003,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
             if (rollLean && arm.holds && arm.stackEye) followStack = rollLean;
           }
         }
-        // Don't move a visible pile out from under the pointer between aiming
-        // and pressing. Only an actual move onto the top pile can pause the
-        // return. Recheck the current ray on every tick, including the press.
-        if (seated && !world.game.over && s.stackReturn && s.reachReturn && !followStack &&
+        const returningCash = seated && !world.game.over && s.stackReturn && s.reachReturn && !followStack &&
             !s.button && !s.looking && !s.leanTo && !s.pressReach && !s.recline && !s.watchUp &&
-            !s.left.holds && !s.right.holds && (s.moved === s.tick || s.stackAimUntil !== undefined) &&
+            !s.left.holds && !s.right.holds;
+        if (returningCash && (s.moved === s.tick || s.stackAimUntil !== undefined) &&
             steadyCashAim(world, pointed(world, s.active))) {
           // A sweep can cross another pile first. Time the pause from
           // the last real pointer movement over a visible pile. A gap
@@ -7024,6 +7023,17 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
               if (from(away) < from(s.active) - 1e-9) hoverSide = away;
             }
           }
+        } else if (returningCash && s.moved === s.tick) {
+          // While adding to a wager, steady the view during the sweep back
+          // to the money. Compare both points in this tick's view. No aim
+          // or target survives this step; only a live hit can start a dwell.
+          const money = port.playerMoney(world);
+          if (money.some(m => m.pastLine) && money.some(m => {
+            const at = !m.pastLine && screenOf(m.p);
+            if (!at || Math.abs(at[0]) > 1 || Math.abs(at[1]) > 1) return false;
+            const gap = (x: number, y: number) => Math.hypot((x - at[0]) * aspect, y - at[1]);
+            return gap(s.x, s.y) < gap(beforeX, beforeY);
+          })) followStack = s.lean;
         }
         // Until the fixed lift ends the wrist cannot follow a returning shoulder.
         const ring = s.ringArm && s[s.ringArm];
