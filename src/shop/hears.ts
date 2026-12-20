@@ -984,17 +984,21 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
           // Resuming tracking at the same overlap isn't a new crossing.
           mist.atFlame = inFlame;
           if (!streams) break;
-          // The first puff can sweep across another face before the continuous sound starts.
-          if (world.tick < mist.afterBurst) {
-            const on = aimedAt();
-            if (on && !mist.hit.has(on)) {
-              mist.hit.add(on);
-              const contact: WorkedUse = { item: "hairspray", kind: "spray", men: [on], contactOnly: true };
-              orders?.set(contact, id);
-              streams.push(contact);
-            }
-          } else if (!stream || world.shop?.sprayStream?.thing === id) {
-            stream = { id, on: aimedAt(), hit: mist.hit };
+          // Only the voice is shared. A puff, a second can or a candidate
+          // displaced by the returning owner still wets its own first contacts.
+          const candidate = { id, on: aimedAt(), hit: mist.hit };
+          let silent = candidate;
+          if (world.tick >= mist.afterBurst && (!stream || world.shop?.sprayStream?.thing === id)) {
+            const previous = stream;
+            stream = candidate;
+            if (!previous) break;
+            silent = previous;
+          }
+          if (silent.on && !silent.hit.has(silent.on)) {
+            silent.hit.add(silent.on);
+            const contact: WorkedUse = { item: "hairspray", kind: "spray", men: [silent.on], contactOnly: true };
+            orders?.set(contact, silent.id);
+            streams.push(contact);
           }
         }
         break;
