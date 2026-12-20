@@ -1,0 +1,88 @@
+> vr-poker@0.0.0 test
+> vitest run tests/case-entry-b14839/ tests/hands.mouse-beer.test.ts tests/hands.qa5-beer-case.test.ts tests/hands.qa5-scripted-beer.test.ts tests/table.beer.test.ts tests/table.beercap.test.ts --maxWorkers=1 --reporter=verbose
+
+
+ RUN  v4.1.12 /home/user/workspace/case
+
+stdout | tests/hands.mouse-beer.test.ts > a beer out of the case and its cap off by the mouse alone > no lean: nothing; leaning, a press on the case's open top takes a sealed beer standing in the hand; stood on the felt; the opener at its cap pops it; the opener laid and taken again; a second beer
+beer by the mouse, MEASURED: a sealed beer in the left hand 38 ticks after the press on the case, standing 1.000 in the hand; cap off 14 ticks after the pointer came on the beer, the opener (left) 18.4 mm from the cap at its nearest (the table's bar 55), its wrist 0.386 m from the shoulder there; the opener taken again by the left hand; a second beer in the left hand 38 ticks after its press, standing 1.000; over the whole run the largest wrist step 36.7 mm, the wrists 0.201 m apart at the least
+
+ ✓  unit  tests/hands.mouse-beer.test.ts > a beer out of the case and its cap off by the mouse alone > the beer the hand closes on is the table's bottle, and the opener's place is inside the table's bar 2ms
+ ✓  unit  tests/hands.mouse-beer.test.ts > a beer out of the case and its cap off by the mouse alone > no lean: nothing; leaning, a press on the case's open top takes a sealed beer standing in the hand; stood on the felt; the opener at its cap pops it; the opener laid and taken again; a second beer 11528ms
+stdout | tests/hands.qa5-scripted-beer.test.ts > case, sealed sip, opener and real drink with scripted fingers before the deal
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+enter 396 [ -0.7899999551064544, 0.7499999995178503, 0.7859999741253672 ] null undefined
+{"sealed":true,"tick":813,"fill":1,"after":1,"litres":0,"drinks":[],"transfers":0,"missed":[],"sipGap":0.06600000000000006,"dipped":0.08715575548121057,"up":1,"held":"left"}
+place 903 [ -0.17653151871290518, 0.807999997969386, 0.3633843294648576 ] beer_bottle.0 [ -0.15, 0.856, 0.38 ]
+tool 1171 [ -0.534594144695592, 0.488745036944992, 0.9072666974086048 ] null [ -0.15, 0.855, 0.38 ]
+cap 1397 [ -0.144767931230134, 1.0267450356644388, 0.4053878249110976 ] bottle_opener [ -0.15, 0.855, 0.38 ]
+bottle drift 0 made 421 cap [ -0.15, 0.97, 0.38 ]
+regrasp 2003 [ -0.17653151871290518, 0.806999997969386, 0.3633843294648576 ] beer_bottle.0 [ -0.15, 0.855, 0.38 ]
+{"sealed":false,"tick":2282,"fill":1,"after":0.8012566000108773,"litres":0.07055390699613856,"sipL":0.07055390699613799,"sipTick":2218,"drinks":[2129],"transfers":57,"missed":[],"sipGap":0.06600000000000006,"dipped":0.08715575548121057,"up":1,"held":"left"}
+{"phase":"eyes down","tick":2350,"cardsChecked":2100,"deck":52,"wager":"[{\"actor\":\"You\",\"what\":\"ante\"},5,200,30]","drinks":[2129],"transfers":57,"missed":[],"speaking":["C4.03","C4.05"],"changes":[[422,"close","beer_bottle.0",[-0.7899999551064544,0.7499999995178503,0.7859999741253672],[-0.8419082,0.7511167,0.7474524]],[918,"release",null,[-0.17653151871290518,0.807999997969386,0.3633843294648576],[-0.15,0.855,0.38]],[1177,"grasp","bottle_opener",[-0.534594144695592,0.488745036944992,0.9072666974086048],[-0.15,0.855,0.38]],[1823,"open",null,[-0.534594144695592,0.488745036944992,0.9072666974086048],[-0.15,0.855,0.38]],[1999,"regrasp","beer_bottle.0",[-0.17653151871290518,0.806999997969386,0.3633843294648576],[-0.15,0.855,0.38]]],"cues":[["beer.take",422],["beer.pop",1404],["beer.drink",2129]],"news":[["beer.take",422,422],["beer.pop",1404,1404]],"lines":[["C4.03","Sal",422,434],["C4.05","Donnie",1404,1416]],"capMin":0.02000000000025002,"longest":54,"peaks":{"raw lean":[0.2836811590500857,334,"lean"],"raw reach":[0.5146770078007221,1993,"touch"],"raw sleeve":[0.5146770078007221,1993,"touch"],"solved lean":[0.2836811590500857,334,"lean"],"solved reach":[0.5146770085390739,1993,"touch"],"solved sleeve":[0.5146770085390739,1993,"touch"],"collision":[-0.07853077836014125,717,"tip"],"under":[-0.017000003908932082,1993,"touch"],"raw head mps":[0.69291160338922,312,"lean"],"raw left mps":[1.57033955555556,1868,"retract"],"raw right mps":[0,252,"look"],"solved head mps":[0.6929101342511903,312,"lean"],"solved left mps":[1.5703380000000022,1156,"tool"],"solved right mps":[0,252,"look"],"gap":[7.47682180266205e-8,704,"tip"]},"faults":{}}
+
+ ✓  unit  tests/hands.qa5-scripted-beer.test.ts > case, sealed sip, opener and real drink with scripted fingers before the deal 8082ms
+stdout | tests/table.beercap.test.ts > a beer is taken from the case (B8053, batch 4; C4.m01) > an empty hand that closes in the case's open top is given a full beer with its cap on, and its hold of it says beer.take once; a hand that closes beside the case makes none; the case gives twelve a night
+[beercap] the hand closed in the case's top: beer_bottle.0 made on tick 15, sealed, fill 1; beer.take on tick 16; 11 left in the case
+[beercap] beers the case gave in the night: 12; left 0; beer.take rows 12
+
+ ✓  unit  tests/table.beercap.test.ts > a beer is taken from the case (B8053, batch 4; C4.m01) > an empty hand that closes in the case's open top is given a full beer with its cap on, and its hold of it says beer.take once; a hand that closes beside the case makes none; the case gives twelve a night 955ms
+stdout | tests/table.beercap.test.ts > the cap (B8053, batch 4; C4.m02, C4.m03) > the struggle: the beer in the right hand and the left hand, empty and closed, at its cap: no row before 4 s, one beer.struggle row at 4 s, none after; the cap stays on, and leant over it pours nothing
+[beercap] the left hand at the cap: beer.struggle on tick 420, 240 ticks after it closed there; the cap on; leant 120 degrees sealed: fill 1, no spill row
+
+ ✓  unit  tests/table.beercap.test.ts > the cap (B8053, batch 4; C4.m02, C4.m03) > the struggle: the beer in the right hand and the left hand, empty and closed, at its cap: no row before 4 s, one beer.struggle row at 4 s, none after; the cap stays on, and leant over it pours nothing 168ms
+stdout | tests/table.beercap.test.ts > the cap (B8053, batch 4; C4.m02, C4.m03) > the pop: the opener in the left hand at the cap of the beer in the right hand for 0.25 s: one beer.pop row, the cap off, a cap thing leaves the mouth upward and comes to rest; the opened beer leant over pours; the opener 150 mm from the cap pops nothing
+[beercap] the opener at the cap: beer.pop on tick 129, 15 ticks after it came there; the cap cap.3 came to rest where "floor" on "floor" at (0.122, 0.003, 0.750), 372 mm from the mouth in plan
+[beercap] the opened beer leant 120 degrees for 2 s: fill 0.000; rows of it: spill
+
+ ✓  unit  tests/table.beercap.test.ts > the cap (B8053, batch 4; C4.m02, C4.m03) > the pop: the opener in the left hand at the cap of the beer in the right hand for 0.25 s: one beer.pop row, the cap off, a cap thing leaves the mouth upward and comes to rest; the opened beer leant over pours; the opener 150 mm from the cap pops nothing 219ms
+stdout | tests/table.beercap.test.ts > the cap (B8053, batch 4; C4.m02, C4.m03) > a sealed beer standing on the felt is opened by the opener held at its cap, and a beer whose cap is off says no struggle
+[beercap] standing on the felt: popped by the held opener, beer.pop rows 1; open, the other hand at its mouth 5 s: beer.struggle rows 0
+
+ ✓  unit  tests/table.beercap.test.ts > the cap (B8053, batch 4; C4.m02, C4.m03) > a sealed beer standing on the felt is opened by the opener held at its cap, and a beer whose cap is off says no struggle 187ms
+stdout | tests/hands.qa5-beer-case.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/hands.qa5-beer-case.test.ts > sealed case take and opener pop before the first deal
+prompt 250 [{"actor":"You","what":"ante"},5,200,30]
+near miss 538
+{"tick":2076,"wager":"[{\"actor\":\"You\",\"what\":\"ante\"},5,200,30]","cues":[["beer.take","beer_bottle.0",684],["beer.pop","beer_bottle.0",1489]],"told":[["beer.take",684,684],["beer.pop",1489,1489]],"lines":[["C4.03","Sal","C4.m01",684,749],["C4.05","Donnie","C4.m03",1489,1501]]}
+
+ ✓  unit  tests/hands.qa5-beer-case.test.ts > sealed case take and opener pop before the first deal 6765ms
+stdout | tests/table.beer.test.ts > a bought beer holds beer (B2817, 5) > made full: the bought beer is a thing that holds liquid, its fill the one the table names for it, over 0; the bought whiskey bottle and the bought glass as before
+MEASURED the bought beer: kind beer_bottle, fill 1, where table; the bought whiskey bottle: fill 1.
+
+ ✓  unit  tests/table.beer.test.ts > a bought beer holds beer (B2817, 5) > made full: the bought beer is a thing that holds liquid, its fill the one the table names for it, over 0; the bought whiskey bottle and the bought glass as before 488ms
+stdout | tests/table.beer.test.ts > a bought beer holds beer (B2817, 5) > it pours: held upright it loses nothing; leant 45, 80 and 120 degrees it loses beer at each lean, a spill row names it each time, its fill is the most a bottle of its shape holds at that lean, and past the level it is empty; the rows' amounts sum to what it lost
+MEASURED a bought beer held at (0.1, 1.0, 0.45), full 1:
+  leant 45 degrees (read 45.0): fill 1.000 to 0.870, the most at that lean 0.870; 1 spill rows, 0.130 in all
+  leant 80 degrees (read 80.0): fill 0.870 to 0.338, the most at that lean 0.338; 1 spill rows, 0.532 in all
+  leant 120 degrees (read 120.0): fill 0.338 to 0.000, the most at that lean 0.000; 1 spill rows, 0.338 in all
+
+stdout | tests/table.beer.test.ts > a bought beer holds beer (B2817, 5) > it spills: a full beer put on its side on the felt writes a tipped row and one spill row of its whole fill, and is empty; an empty one writes no spill row
+MEASURED a bought beer, fill 1, put on its side: 1 tipped rows, 1 spill rows (1.000) on felt; its fill after 0.
+
+ ✓  unit  tests/table.beer.test.ts > a bought beer holds beer (B2817, 5) > it pours: held upright it loses nothing; leant 45, 80 and 120 degrees it loses beer at each lean, a spill row names it each time, its fill is the most a bottle of its shape holds at that lean, and past the level it is empty; the rows' amounts sum to what it lost 48ms
+ ✓  unit  tests/table.beer.test.ts > a bought beer holds beer (B2817, 5) > it spills: a full beer put on its side on the felt writes a tipped row and one spill row of its whole fill, and is empty; an empty one writes no spill row 35ms
+ ✓  unit  tests/table.beer.test.ts > a bought beer holds beer (B2817, 5) > the table draws no whiskey in it: the level column of the glass and the whiskey bottle is not drawn for a beer bottle, which is brown glass 20ms
+stdout | tests/case-entry-b14839/closure.test.ts > tracked left: case close to seated wrap
+{"source":"tracked","side":"left","madeAt":88,"taken":89,"depths":[-0.06599155704515615,-0.08528275528406522,-0.07211832357260917,-0.038145834591597066,-0.023299698394945237,-0.05186009726305951,-0.02623629860314461],"thumbMm":3.2363570484691633}
+
+ ✓  unit  tests/case-entry-b14839/closure.test.ts > tracked left: case close to seated wrap 795ms
+stdout | tests/case-entry-b14839/closure.test.ts > tracked right: case close to seated wrap
+{"source":"tracked","side":"right","madeAt":88,"taken":89,"depths":[-0.06599477696335627,-0.0852853157393852,-0.07212146663022195,-0.038148181366996076,-0.023303506559090373,-0.051864664930956206,-0.02623792226675789],"thumbMm":3.2363570484691633}
+
+ ✓  unit  tests/case-entry-b14839/closure.test.ts > tracked right: case close to seated wrap 201ms
+stdout | tests/case-entry-b14839/closure.test.ts > controller left: case close to seated wrap
+{"source":"controller","side":"left","madeAt":88,"taken":89,"depths":[-0.06599155704515615,-0.08528275528406522,-0.07211832357260917,-0.038145834591597066,-0.023299698394945237,-0.05186009726305951,-0.02623629860314461],"thumbMm":3.2363570484691633}
+
+ ✓  unit  tests/case-entry-b14839/closure.test.ts > controller left: case close to seated wrap 161ms
+stdout | tests/case-entry-b14839/closure.test.ts > controller right: case close to seated wrap
+{"source":"controller","side":"right","madeAt":88,"taken":89,"depths":[-0.06599477696335627,-0.0852853157393852,-0.07212146663022195,-0.038148181366996076,-0.023303506559090373,-0.051864664930956206,-0.02623792226675789],"thumbMm":3.2363570484691633}
+
+ ✓  unit  tests/case-entry-b14839/closure.test.ts > controller right: case close to seated wrap 61ms
+
+ Test Files  6 passed (6)
+      Tests  16 passed (16)
+   Start at  22:13:27
+   Duration  44.92s (transform 9.09s, setup 0ms, import 13.85s, tests 29.77s, environment 1ms)

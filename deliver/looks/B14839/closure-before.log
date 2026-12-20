@@ -1,0 +1,60 @@
+> vr-poker@0.0.0 test
+> vitest run tests/case-entry-b14839/ --reporter=verbose
+
+
+ RUN  v4.1.12 /home/user/workspace/case
+
+stdout | tests/case-entry-b14839/closure.test.ts > tracked left: case close to seated wrap
+{"source":"tracked","side":"left","madeAt":88,"taken":89,"depths":[31.332301277474613,27.62355025988342,18.57930239426369,8.88937713040645,1.5904191154870149,-0.008475609445600732,-0.02623629860314461],"thumbMm":3.2363570484691633}
+
+stdout | tests/case-entry-b14839/closure.test.ts > tracked right: case close to seated wrap
+{"source":"tracked","side":"right","madeAt":88,"taken":89,"depths":[31.33230047935263,27.62364116348384,18.579232307570248,8.889375177227137,1.5904171392482105,-0.00848003926241965,-0.02623792226675789],"thumbMm":3.2363570484691633}
+
+ ×  unit  tests/case-entry-b14839/closure.test.ts > tracked left: case close to seated wrap 626ms
+   → expected 31.332301277474613 to be less than or equal to 4
+stdout | tests/case-entry-b14839/closure.test.ts > controller left: case close to seated wrap
+{"source":"controller","side":"left","madeAt":88,"taken":89,"depths":[31.332301277474613,27.62355025988342,18.57930239426369,8.88937713040645,1.5904191154870149,-0.008475609445600732,-0.02623629860314461],"thumbMm":3.2363570484691633}
+
+stdout | tests/case-entry-b14839/closure.test.ts > controller right: case close to seated wrap
+{"source":"controller","side":"right","madeAt":88,"taken":89,"depths":[31.33230047935263,27.62364116348384,18.579232307570248,8.889375177227137,1.5904171392482105,-0.00848003926241965,-0.02623792226675789],"thumbMm":3.2363570484691633}
+
+ ×  unit  tests/case-entry-b14839/closure.test.ts > tracked right: case close to seated wrap 116ms
+   → expected 31.33230047935263 to be less than or equal to 4
+ ×  unit  tests/case-entry-b14839/closure.test.ts > controller left: case close to seated wrap 93ms
+   → expected 31.332301277474613 to be less than or equal to 4
+ ×  unit  tests/case-entry-b14839/closure.test.ts > controller right: case close to seated wrap 49ms
+   → expected 31.33230047935263 to be less than or equal to 4
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/case-entry-b14839/closure.test.ts > tracked left: case close to seated wrap
+ FAIL   unit  tests/case-entry-b14839/closure.test.ts > controller left: case close to seated wrap
+AssertionError: expected 31.332301277474613 to be less than or equal to 4
+ ❯ tests/case-entry-b14839/closure.test.ts:83:33
+     81|     expect(bottles()).toHaveLength(1);
+     82|     expect(1000 * thumb!).toBeLessThanOrEqual(checks.thumbSeatMm);
+     83|     expect(Math.max(...depths)).toBeLessThanOrEqual(checks.skinDeepMm);
+       |                                 ^
+     84|   });
+     85| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL   unit  tests/case-entry-b14839/closure.test.ts > tracked right: case close to seated wrap
+ FAIL   unit  tests/case-entry-b14839/closure.test.ts > controller right: case close to seated wrap
+AssertionError: expected 31.33230047935263 to be less than or equal to 4
+ ❯ tests/case-entry-b14839/closure.test.ts:83:33
+     81|     expect(bottles()).toHaveLength(1);
+     82|     expect(1000 * thumb!).toBeLessThanOrEqual(checks.thumbSeatMm);
+     83|     expect(Math.max(...depths)).toBeLessThanOrEqual(checks.skinDeepMm);
+       |                                 ^
+     84|   });
+     85| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  22:12:45
+   Duration  3.77s (transform 2.16s, setup 0ms, import 2.72s, tests 886ms, environment 0ms)
