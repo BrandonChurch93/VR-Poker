@@ -93,8 +93,6 @@ export const KEYS_TAKE = {
   mendMore: 4,
   mendMoreGain: 0.7,
   mendNearM: 0.002,
-  /** His other wrist on its way to rest goes over an arc this high at the most (the slide back's). */
-  otherLiftM: 0.06,
 } as const;
 
 /** One take of the keys, as the ring and his action say it. */

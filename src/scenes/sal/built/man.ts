@@ -2592,15 +2592,24 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           // (MEASURED riding it, seed 1: a bone of that hand 36.9 mm inside the glass's wall).
           if (servePlan) {
             const otherSide = servePlan.side === "L" ? "R" : "L";
-            const other = slideRest[otherSide];
-            for (let i = 0; i < other.bones.length; i++) other.bones[i]!.quaternion.slerp(other.q[i]!, servePlan.armWeight);
+            // The keys solve the reaching arm at full weight from the second tick. His other arm
+            // is already mixing to idle in his body's steps; keep that wrist, not a snap to rest.
+            if (!took) {
+              const other = slideRest[otherSide];
+              for (let i = 0; i < other.bones.length; i++) other.bones[i]!.quaternion.slerp(other.q[i]!, servePlan.armWeight);
+            }
             const hand = reachArms[otherSide === "L" ? 0 : 1]!.hand;
             if (hand) {
               root.updateMatrixWorld(true);
               hand.getWorldPosition(_slideOtherP);
-              // On the way to its rest it goes over an arc, none at either end (MEASURED without, seed 1: a
-              // bone of a finger 14.5 mm inside the glass's wall under its rim on 5 ticks of the way).
-              if (safeTick < back.touch) _slideOtherP.y += (took ? KEYS_TAKE.otherLiftM : SLIDE_BACK.otherLiftM) * Math.sin(Math.PI * servePlan.armWeight);
+              // Keep the left wrist's ordinary rise over the rail, too: the plan bypasses riseLeft below.
+              if (took) {
+                if (otherSide === "L") _slideOtherP.y += REST_RISE_M * restRiseShare();
+              } else if (safeTick < back.touch) {
+                // On the way to rest it goes over an arc, none at either end (without, seed 1:
+                // a bone of a finger 14.5 mm inside the glass's wall under its rim on 5 ticks of the way).
+                _slideOtherP.y += SLIDE_BACK.otherLiftM * Math.sin(Math.PI * servePlan.armWeight);
+              }
               hand.getWorldQuaternion(_slideOtherQ);
               slideOtherKept = true;
               slideOtherByWeight = slid !== null;
@@ -3420,79 +3429,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         }
       }
     }
-    // Smooth cigar hand-to-mouth return glide when a hand-held cigar clip is cut mid-action.
-    // (Before it, with every hand where this drawing leaves it:) the laugh laid over the action he is in (the
-    // lead's B1581 (2), (3); src/scenes/men/laughover.ts, the men's builder's): the trunk takes the laugh's turns
-    // and both arms are solved back to where the hands stand. `order` is left as it was (tests/scene.sal.joined reads it whole); the size laid is in `noteLaid`.
-    {
-      let laidSize = 0;
-      // The clip: the one the laugh he was in played (`beforeNowAt`'s own rule: the line's act where it began with its line), else the puppet's laugh.
-      const whole =
-        !play && o.laughOver !== false
-          ? laidOverOf(
-              s,
-              safeTick,
-              k,
-              (v, was) =>
-                (was && was.line != null && was.lineSince !== undefined
-                  ? actFor({ action: was.action, actionSince: was.since, lineId: was.line, lineSince: was.lineSince, lastLineId: was.line }, k, names)
-                  : null) ?? playedFor("laugh", v, names).name,
-            )
-          : null;
-      // Round the cigar's take and through a sip the trunk is the clip's, as the head is (`look`): his hand is at his mouth where the clip has both.
-      const laid = whole && look > 0 ? { ...whole, size: whole.size * Math.min(1, look) } : null;
-      if (laid) {
-        // The laugh poses the drawn pose still holds a share of (a going-over out of the laugh).
-        const carried: { name: string; step: number; share: number }[] = [];
-        if (blendBase && blendChain.length > 0) {
-          let left = 1;
-          for (const seg of blendChain) {
-            if (isLaughClip(seg.pose.name)) carried.push({ name: seg.pose.name, step: seg.pose.step, share: left * seg.weight });
-            left *= 1 - seg.weight;
-          }
-          if (isLaughClip(blendBase.name)) carried.push({ name: blendBase.name, step: blendBase.step, share: left });
-        }
-        laughOverBody ??= makeLaughOver({ root, bones }, pose, new Map([...clips].filter(([n]) => isLaughClip(n)).map(([n, cl]) => [n, cl.steps])), { name: HOME_PERFORMANCE, step: 0 });
-        laidSize = laughOverBody ? laughOverBody.over(laid, carried) : 0;
-      }
-      noteLaid(root, laidSize);
-    }
-    if (cigarGlide && own && own.heldBy === null) {
-      _m1.copy(body.holds[cigarGlide.hand].matrixWorld).multiply(cigarGlide.mat);
-      _m1.decompose(_p0, _q0, _s0);
-      own.node.matrixWorld.decompose(_p1, _q1, _s1);
-      _p0.lerp(_p1, cigarGlide.weight);
-      _q0.slerp(_q1, cigarGlide.weight);
-      _s0.lerp(_s1, cigarGlide.weight);
-      _m1.compose(_p0, _q0, _s0);
-      _m2.copy(own.home.matrixWorld).invert().multiply(_m1);
-      _m2.decompose(own.node.position, own.node.quaternion, own.node.scale);
-      own.node.updateMatrixWorld(true);
-    }
-    // B1815 (2): drive the `collarYield` morph target from Sal's downward head pitch (both world and relative to
-    // chest) and his jaw opening (`jawOpen`), staying strictly 0 mm at rest and during level speech.
-    if (collarYieldMeshes.length > 0) {
-      body.head.getWorldQuaternion(_cyHeadQ);
-      _cyFwd.set(0, 0, 1).applyQuaternion(_cyHeadQ);
-      const worldPitchDeg = (Math.atan2(-_cyFwd.y, Math.hypot(_cyFwd.x, _cyFwd.z)) * 180) / Math.PI;
-      chest.getWorldQuaternion(_cyChestQ);
-      _cyChestQ.invert().multiply(_cyHeadQ);
-      _cyFwd.set(0, 0, 1).applyQuaternion(_cyChestQ);
-      const relPitchDeg = (Math.atan2(-_cyFwd.y, Math.hypot(_cyFwd.x, _cyFwd.z)) * 180) / Math.PI;
-      const relT = Math.max(0, Math.min(1, relPitchDeg / 4.5));
-      const worldT = Math.max(0, Math.min(1, (worldPitchDeg - 12) / 12));
-      const pitchT = Math.min(relT, worldT);
-      const pitchW = pitchT * pitchT * (3 - 2 * pitchT);
-      const jawOpen = Math.max(0, face.shapes.jawOpen ?? 0);
-      const jawGateT = Math.max(0, Math.min(1, (worldPitchDeg - 8) / 8));
-      const jawGate = jawGateT * jawGateT * (3 - 2 * jawGateT);
-      const jawW = Math.min(1, jawOpen / 0.55) * jawGate;
-      const yieldW = Math.max(0, Math.min(1, Math.max(pitchW, jawW)));
-      for (let i = 0; i < collarYieldMeshes.length; i++) {
-        const entry = collarYieldMeshes[i]!;
-        entry.mesh.morphTargetInfluences![entry.index] = yieldW;
-      }
-    }
+    let carryHeld = 0;
     // The deck rides his left hold while he deals (./dealride.ts; the lead's B8585): his left arm alone is held
     // to the table's own line for the cards, on every tick from the pick to the last let go. Last, so that his
     // hold is on it.
@@ -3591,7 +3528,87 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         liftBlendClearance(carrying ? "R" : undefined, salStacksTopY, restRightNow);
         root.updateMatrixWorld(true);
       }
-      if (carrying && held > 0) rideDealHand(dealKeys, now.step, dealRideShare(now.name, now.step, safeTick, s.actionSince, k), held);
+      if (carrying) carryHeld = held;
+    }
+    // The laugh (B1581) must see the deal's finished right hand: interpolating its local turns
+    // under a laughing shoulder would rotate the fingers off the grip even with the wrist on target.
+    // Keep the left's tick-level ride AFTER this solve, or its changing reach would modulate the
+    // laugh's size and move the head between body steps. No new entry in `order`.
+    {
+      let laidSize = 0;
+      // The clip: the one the laugh he was in played (`beforeNowAt`'s own rule: the line's act where it began with its line), else the puppet's laugh.
+      const whole =
+        !play && o.laughOver !== false
+          ? laidOverOf(
+              s,
+              safeTick,
+              k,
+              (v, was) =>
+                (was && was.line != null && was.lineSince !== undefined
+                  ? actFor({ action: was.action, actionSince: was.since, lineId: was.line, lineSince: was.lineSince, lastLineId: was.line }, k, names)
+                  : null) ?? playedFor("laugh", v, names).name,
+            )
+          : null;
+      // Round the cigar's take and through a sip the trunk is the clip's, as the head is (`look`): his hand is at his mouth where the clip has both.
+      const laid = whole && look > 0 ? { ...whole, size: whole.size * Math.min(1, look) } : null;
+      if (laid) {
+        // The laugh poses the drawn pose still holds a share of (a going-over out of the laugh).
+        const carried: { name: string; step: number; share: number }[] = [];
+        if (blendBase && blendChain.length > 0) {
+          let left = 1;
+          for (const seg of blendChain) {
+            if (isLaughClip(seg.pose.name)) carried.push({ name: seg.pose.name, step: seg.pose.step, share: left * seg.weight });
+            left *= 1 - seg.weight;
+          }
+          if (isLaughClip(blendBase.name)) carried.push({ name: blendBase.name, step: blendBase.step, share: left });
+        }
+        laughOverBody ??= makeLaughOver({ root, bones }, pose, new Map([...clips].filter(([n]) => isLaughClip(n)).map(([n, cl]) => [n, cl.steps])), { name: HOME_PERFORMANCE, step: 0 });
+        laidSize = laughOverBody ? laughOverBody.over(laid, carried) : 0;
+      }
+      if (dealKeys && carryHeld > 0) {
+        // Let the deck's reach start at the laughing shoulder rather than undoing its turn.
+        const collar = reachArms[0]!.upper?.parent;
+        if (laidSize > 0 && collar) dealCollarWas.copy(collar.quaternion);
+        rideDealHand(dealKeys, now.step, dealRideShare(now.name, now.step, safeTick, s.actionSince, k), carryHeld);
+      }
+      noteLaid(root, laidSize);
+    }
+    // Smooth cigar hand-to-mouth return glide when a hand-held cigar clip is cut mid-action.
+    if (cigarGlide && own && own.heldBy === null) {
+      _m1.copy(body.holds[cigarGlide.hand].matrixWorld).multiply(cigarGlide.mat);
+      _m1.decompose(_p0, _q0, _s0);
+      own.node.matrixWorld.decompose(_p1, _q1, _s1);
+      _p0.lerp(_p1, cigarGlide.weight);
+      _q0.slerp(_q1, cigarGlide.weight);
+      _s0.lerp(_s1, cigarGlide.weight);
+      _m1.compose(_p0, _q0, _s0);
+      _m2.copy(own.home.matrixWorld).invert().multiply(_m1);
+      _m2.decompose(own.node.position, own.node.quaternion, own.node.scale);
+      own.node.updateMatrixWorld(true);
+    }
+    // B1815 (2): drive the `collarYield` morph target from Sal's downward head pitch (both world and relative to
+    // chest) and his jaw opening (`jawOpen`), staying strictly 0 mm at rest and during level speech.
+    if (collarYieldMeshes.length > 0) {
+      body.head.getWorldQuaternion(_cyHeadQ);
+      _cyFwd.set(0, 0, 1).applyQuaternion(_cyHeadQ);
+      const worldPitchDeg = (Math.atan2(-_cyFwd.y, Math.hypot(_cyFwd.x, _cyFwd.z)) * 180) / Math.PI;
+      chest.getWorldQuaternion(_cyChestQ);
+      _cyChestQ.invert().multiply(_cyHeadQ);
+      _cyFwd.set(0, 0, 1).applyQuaternion(_cyChestQ);
+      const relPitchDeg = (Math.atan2(-_cyFwd.y, Math.hypot(_cyFwd.x, _cyFwd.z)) * 180) / Math.PI;
+      const relT = Math.max(0, Math.min(1, relPitchDeg / 4.5));
+      const worldT = Math.max(0, Math.min(1, (worldPitchDeg - 12) / 12));
+      const pitchT = Math.min(relT, worldT);
+      const pitchW = pitchT * pitchT * (3 - 2 * pitchT);
+      const jawOpen = Math.max(0, face.shapes.jawOpen ?? 0);
+      const jawGateT = Math.max(0, Math.min(1, (worldPitchDeg - 8) / 8));
+      const jawGate = jawGateT * jawGateT * (3 - 2 * jawGateT);
+      const jawW = Math.min(1, jawOpen / 0.55) * jawGate;
+      const yieldW = Math.max(0, Math.min(1, Math.max(pitchW, jawW)));
+      for (let i = 0; i < collarYieldMeshes.length; i++) {
+        const entry = collarYieldMeshes[i]!;
+        entry.mesh.morphTargetInfluences![entry.index] = yieldW;
+      }
     }
     // First plant both arms on the moving body. A physical catch on the
     // spare left hand starts at that planted wrist, never at the bent
