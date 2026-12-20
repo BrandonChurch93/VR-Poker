@@ -1,0 +1,13 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  7.7G   17G  32% /
+d1fd8be10cfda88df2eb356279cb0506ce7f9a8e c88a9c0bb7669f33e25b11aca78bf5e21094f120 f1e80fc55164bd144a78808dc2ebcb6e3579e156
+tests/drink-mouse-release/night.test.ts
+c465c6d65c706f2d6fd6415a86a4e0b75c37ac7a
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+
+real	0m8.210s
+user	0m26.796s
+sys	0m3.726s
