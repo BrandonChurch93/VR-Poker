@@ -1,4 +1,4 @@
-import { Box3, Triangle, Vector3 } from "three";
+import { Box3, Ray, Triangle, Vector3 } from "three";
 
 // In metres. Roundoff guard for plane/interval predicates only, NOT a
 // tolerated penetration depth. A point touch, a coincident edge or coplanar
@@ -88,6 +88,20 @@ export class Tree {
     if (this.children) for (const child of this.children) this.box.union(child.refit());
     else for (const f of this.leaves!) this.box.union(bounds(f));
     return this.box;
+  }
+
+  /** Secondary check only: is the intersection on the exterior envelope?
+   * The ray is double-sided and starts at a proven 3D crossing, not a pixel. */
+  blocks(ray: Ray, except: Facet): boolean {
+    if (!ray.intersectsBox(this.box)) return false;
+    if (this.children) return this.children[0].blocks(ray, except) || this.children[1].blocks(ray, except);
+    const point = new Vector3();
+    for (const f of this.leaves!) {
+      if (f === except || !ray.intersectsBox(f.box)) continue;
+      const { a, b, c } = f.tri;
+      if (ray.intersectTriangle(a, b, c, false, point)) return true;
+    }
+    return false;
   }
 
   crosses(other: Tree, hit: (a: Facet, b: Facet, result: Crossing) => void): void {
