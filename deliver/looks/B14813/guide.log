@@ -1,0 +1,45 @@
+
+ RUN  v4.1.12 /home/user/workspace/ledger75/game
+
+stdout | tests/empty-approach/guide.test.ts > keeps the empty right wrist on the arm through the leaned extinguisher pickup
+{
+  side: 'right',
+  press: 967,
+  hold: 1027,
+  steps: 60,
+  maxReach: 0.559998958562219,
+  peak: 1008,
+  past: [],
+  maxStep: 0.035031400000000046,
+  wrists: 0.3745991328691913,
+  hands: 0.26109163940577346,
+  head: 0.19018005685390718,
+  under: -0.04562255402500692,
+  drift: 0
+}
+
+ ✓ |unit| tests/empty-approach/guide.test.ts > keeps the empty right wrist on the arm through the leaned extinguisher pickup 8876ms
+stdout | tests/empty-approach/guide.test.ts > keeps the empty left wrist on the arm through the leaned extinguisher pickup
+{
+  side: 'left',
+  press: 979,
+  hold: 1029,
+  steps: 50,
+  maxReach: 0.559999047469931,
+  peak: 1010,
+  past: [],
+  maxStep: 0.035463508297121325,
+  wrists: 0.46094279192321685,
+  hands: 0.30983561879917865,
+  head: 0.16937499285398197,
+  under: -0.07706175739574994,
+  drift: 0
+}
+
+ ✓ |unit| tests/empty-approach/guide.test.ts > keeps the empty left wrist on the arm through the leaned extinguisher pickup 3945ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  14:52:40
+   Duration  22.57s (transform 8.09s, setup 0ms, import 9.39s, tests 12.83s, environment 0ms)
+
