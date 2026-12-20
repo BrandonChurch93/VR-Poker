@@ -1,0 +1,5 @@
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+OK 7b780a235055f2dec1545513a6445cbe37535b64

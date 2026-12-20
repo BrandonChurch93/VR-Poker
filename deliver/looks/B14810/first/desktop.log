@@ -1,0 +1,18 @@
+ready {"tick":3689,"seed":1987,"pending":{"actor":"You","what":"ante"},"left":null,"right":null,"open":false,"view":"grid","selected":null,"cash":200,"pot":30,"orders":0,"bought":0,"spends":0,"reserved":0,"serve":false,"card":{"p":[0.005,0.7404999999999999,0.286],"q":[0,0,0,1],"holder":null,"where":"table","asleep":true},"focus":true,"hidden":false}
+reading {"tick":3911,"seed":1987,"pending":{"actor":"You","what":"ante"},"left":null,"right":"house_card","open":true,"view":"grid","selected":null,"cash":200,"pot":30,"orders":0,"bought":0,"spends":0,"reserved":0,"serve":false,"card":{"p":[0.0945758,1.0421574,0.4649501],"q":[0.7388924140153891,-0.07148070135585345,0.07938770150583428,0.6653015126195091],"holder":"right","where":"hand","asleep":false},"focus":true,"hidden":false}
+01-detail {"tick":4001,"seed":1987,"pending":{"actor":"You","what":"ante"},"left":null,"right":"house_card","open":true,"view":"detail","selected":"lighter","cash":200,"pot":30,"orders":0,"bought":0,"spends":0,"reserved":0,"serve":false,"card":{"p":[0.0945758,1.0421574,0.4649501],"q":[0.7388924140153891,-0.07148070135585345,0.07938770150583428,0.6653015126195091],"holder":"right","where":"hand","asleep":false},"focus":true,"hidden":false}
+away {"tick":4002,"seed":1987,"pending":{"actor":"You","what":"ante"},"left":null,"right":"house_card","open":true,"view":"detail","selected":"lighter","cash":200,"pot":30,"orders":0,"bought":0,"spends":0,"reserved":0,"serve":false,"card":{"p":[0.0945758,1.0421574,0.4649501],"q":[0.7388924140153891,-0.07148070135585345,0.07938770150583428,0.6653015126195091],"holder":"right","where":"hand","asleep":false},"focus":true,"hidden":false}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: false == true
+    at file:///home/user/workspace/resume/tests/house-resume/desktop.mjs:112:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '=='
+}
+
+Node.js v20.20.2

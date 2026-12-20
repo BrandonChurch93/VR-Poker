@@ -1,0 +1,34 @@
+
+ RUN  v4.1.12 /home/user/workspace/resume
+
+stdout | tests/hands.mouse-price.test.ts > a price picked by the mouse on the house card he holds > press on the card, F, Tab, let go: the card stays in the hand, its print to his eyes; four presses on the print open a tag and a thing, buy it and go back
+the house card read by mouse, MEASURED: in the right hand, the mouse on the left; its print 25.6 degrees off square to the eyes, 0.472 m from them
+four presses of the pointer on the print, MEASURED: the card changed 24, 24, 24, 24 ticks after the button went down (tag, thing, Buy, Back); $200 to $180
+
+stdout | tests/hands.mouse-price.test.ts > a price picked by the mouse on the house card he holds > one press of the pointer on Buy buys once: three quick presses within 20 ticks buy once, and so does a button held 300 ticks; a later press of its own buys again (the shop's rule)
+Buy by the pointer, MEASURED (quick): $200 to $180 for three presses within 20 ticks; a later press of its own: $180 to $160
+Buy by the pointer, MEASURED (held): $200 to $180 for a button held 300 ticks; a later press of its own: $180 to $160
+
+ ✓ |unit| tests/hands.mouse-price.test.ts (11 tests) 91876ms
+     ✓ moving off Buy before contact (off card) cancels the reach, not the next purchase  15692ms
+     ✓ moving off Buy before contact (over Back) cancels the reach, not the next purchase  10557ms
+     ✓ moving off Buy before contact (after Tab) cancels the reach, not the next purchase  9137ms
+     ✓ moving off Buy before contact (while held) cancels the reach, not the next purchase  7345ms
+     ✓ losing the pointer before the finger reaches Buy does not buy; a fresh tap still works  5986ms
+     ✓ losing the pointer before the finger reaches Buy after Tab does not buy; a fresh tap still works  6074ms
+     ✓ an interrupted reach takes nothing; a held card stays put until deliberately carried again  4818ms
+     ✓ an interrupted reach after Tab takes nothing; a held card stays put until deliberately carried again  5331ms
+     ✓ press on the card, F, Tab, let go: the card stays in the hand, its print to his eyes; four presses on the print open a tag and a thing, buy it and go back  6230ms
+     ✓ one press of the pointer on Buy buys once: three quick presses within 20 ticks buy once, and so does a button held 300 ticks; a later press of its own buys again (the shop's rule)  14356ms
+     ✓ a press beside the print is no press on it: the card's face stays as it is and the card stays in the hand  6341ms
+stdout | tests/house-resume/night.test.ts > interrupt Detail with the tile still down; keep the card, back out and play one ante
+HOUSE_RESUME {"trace":[[1,"sit","/"],{"label":"ready","tick":370,"active":"right","holder":null,"p":[0.005,0.7404999999999999,0.286],"sleeping":true,"open":false,"view":"grid","item":null,"cash":200,"pot":30,"pending":{"actor":"You","what":"ante"}},[416,"ready","/house_card"],[416,"shop.card.pick","right",null,null,null],{"label":"read","tick":592,"active":"left","holder":"right","p":[0.0945758,1.0421574,0.4649501],"sleeping":false,"open":true,"view":"grid","item":null,"cash":200,"pot":30,"pending":{"actor":"You","what":"ante"}},[592,"shop.tile:lighter",[0.19599999999999998,0.67275],[0.037485589058480026,1.0635492090837293,0.45566322981459695]],[646,"shop.tile:lighter","right","left","shop.tile:lighter",0.0033828296270791668],{"label":"detail","tick":682,"active":"left","holder":"right","p":[0.0945758,1.0421574,0.4649501],"sleeping":false,"open":true,"view":"detail","item":"lighter","cash":200,"pot":30,"pending":{"actor":"You","what":"ante"}},{"label":"cancel","tick":683,"active":"left","holder":"right","p":[0.0945758,1.0421574,0.4649501],"sleeping":false,"open":true,"view":"detail","item":"lighter","cash":200,"pot":30,"pending":{"actor":"You","what":"ante"}},{"label":"return","tick":863,"active":"left","holder":"right","p":[0.0945758,1.0421574,0.4649501],"sleeping":false,"open":true,"view":"detail","item":"lighter","cash":200,"pot":30,"pending":{"actor":"You","what":"ante"}},[863,"shop.back",[0.7,0.34750000000000003],[0.1319627748840866,1.0231157199737186,0.47185281229614817]],[917,"shop.back","right","left","shop.back",0.0033828447956540542],{"label":"grid","tick":1001,"active":"left","holder":"right","p":[0.0945758,1.0421574,0.4649501],"sleeping":false,"open":true,"view":"grid","item":null,"cash":200,"pot":30,"pending":{"actor":"You","what":"ante"}},[1222,"grid","/"],[1222,"shop.card.put",null,null,null,null],{"label":"released","tick":1386,"active":"right","holder":null,"p":[0.005,0.7404999999999999,0.286],"sleeping":true,"open":false,"view":"grid","item":null,"cash":200,"pot":30,"pending":{"actor":"You","what":"ante"}},[1438,"released","stack.You.14/"],[1676,"released","/"],[1750,"ante",10],{"label":"played","tick":2624,"active":"left","holder":null,"p":[0.005,0.7404999999999999,0.286],"sleeping":true,"open":false,"view":"grid","item":null,"cash":190,"pot":40,"pending":{"actor":"You","what":"turn"}},{"label":"end","tick":2624,"active":"left","holder":null,"p":[0.005,0.7404999999999999,0.286],"sleeping":true,"open":false,"view":"grid","item":null,"cash":190,"pot":40,"pending":{"actor":"You","what":"turn"}}],"moves":[{"do":"thing","name":"buy.card","man":null,"happenedTick":415},{"do":"push_stacks","stacks":1}],"payments":[10],"presses":["shop.card.pick","shop.tile:lighter","shop.back","shop.card.put"],"faults":{}}
+
+ ✓ |unit| tests/house-resume/night.test.ts (1 test) 10719ms
+   ✓ interrupt Detail with the tile still down; keep the card, back out and play one ante  10645ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  21:52:44
+   Duration  109.13s (transform 4.25s, setup 0ms, import 6.08s, tests 102.59s, environment 0ms)
+

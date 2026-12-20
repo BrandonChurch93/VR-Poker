@@ -1,0 +1,871 @@
+{
+  "stamp": {
+    "lobbyStill": true,
+    "made": "Dec 20, 2026, 2:51 PM MT",
+    "commit": "94cf328739c0421fe0f631a038c46d816e3c13c6",
+    "changes": "",
+    "index": "f5f63cc7ed32c16505905e3fd25798cbaf0e6eb566b66ca65549cde9528203ac",
+    "embedded": true
+  },
+  "chrome": "Google Chrome for Testing 159.0.8154.6",
+  "mode": "Headless Chrome; tab activation, focus emulation disabled. Diagnostic step/state and mouseAt. No move or press API.",
+  "marks": [
+    {
+      "label": "ready",
+      "tick": 3689,
+      "seed": 1987,
+      "pending": {
+        "actor": "You",
+        "what": "ante"
+      },
+      "left": null,
+      "right": null,
+      "open": false,
+      "view": "grid",
+      "selected": null,
+      "cash": 200,
+      "pot": 30,
+      "orders": 0,
+      "bought": 0,
+      "spends": 0,
+      "reserved": 0,
+      "serve": false,
+      "card": {
+        "p": [
+          0.005,
+          0.7404999999999999,
+          0.286
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "holder": null,
+        "where": "table",
+        "asleep": true
+      },
+      "focus": true,
+      "hidden": false
+    },
+    {
+      "label": "reading",
+      "tick": 3911,
+      "seed": 1987,
+      "pending": {
+        "actor": "You",
+        "what": "ante"
+      },
+      "left": null,
+      "right": "house_card",
+      "open": true,
+      "view": "grid",
+      "selected": null,
+      "cash": 200,
+      "pot": 30,
+      "orders": 0,
+      "bought": 0,
+      "spends": 0,
+      "reserved": 0,
+      "serve": false,
+      "card": {
+        "p": [
+          0.0945758,
+          1.0421574,
+          0.4649501
+        ],
+        "q": [
+          0.7388924140153891,
+          -0.07148070135585345,
+          0.07938770150583428,
+          0.6653015126195091
+        ],
+        "holder": "right",
+        "where": "hand",
+        "asleep": false
+      },
+      "focus": true,
+      "hidden": false
+    },
+    {
+      "label": "01-detail",
+      "tick": 4001,
+      "seed": 1987,
+      "pending": {
+        "actor": "You",
+        "what": "ante"
+      },
+      "left": null,
+      "right": "house_card",
+      "open": true,
+      "view": "detail",
+      "selected": "lighter",
+      "cash": 200,
+      "pot": 30,
+      "orders": 0,
+      "bought": 0,
+      "spends": 0,
+      "reserved": 0,
+      "serve": false,
+      "card": {
+        "p": [
+          0.0945758,
+          1.0421574,
+          0.4649501
+        ],
+        "q": [
+          0.7388924140153891,
+          -0.07148070135585345,
+          0.07938770150583428,
+          0.6653015126195091
+        ],
+        "holder": "right",
+        "where": "hand",
+        "asleep": false
+      },
+      "focus": true,
+      "hidden": false
+    },
+    {
+      "label": "away",
+      "tick": 4002,
+      "seed": 1987,
+      "pending": {
+        "actor": "You",
+        "what": "ante"
+      },
+      "left": null,
+      "right": "house_card",
+      "open": true,
+      "view": "detail",
+      "selected": "lighter",
+      "cash": 200,
+      "pot": 30,
+      "orders": 0,
+      "bought": 0,
+      "spends": 0,
+      "reserved": 0,
+      "serve": false,
+      "card": {
+        "p": [
+          0.0945758,
+          1.0421574,
+          0.4649501
+        ],
+        "q": [
+          0.7388924140153891,
+          -0.07148070135585345,
+          0.07938770150583428,
+          0.6653015126195091
+        ],
+        "holder": "right",
+        "where": "hand",
+        "asleep": false
+      },
+      "focus": false,
+      "hidden": false
+    },
+    {
+      "label": "02-return",
+      "tick": 4182,
+      "seed": 1987,
+      "pending": {
+        "actor": "You",
+        "what": "ante"
+      },
+      "left": null,
+      "right": "house_card",
+      "open": true,
+      "view": "detail",
+      "selected": "lighter",
+      "cash": 200,
+      "pot": 30,
+      "orders": 0,
+      "bought": 0,
+      "spends": 0,
+      "reserved": 0,
+      "serve": false,
+      "card": {
+        "p": [
+          0.0945758,
+          1.0421574,
+          0.4649501
+        ],
+        "q": [
+          0.7388924140153891,
+          -0.07148070135585345,
+          0.07938770150583428,
+          0.6653015126195091
+        ],
+        "holder": "right",
+        "where": "hand",
+        "asleep": false
+      },
+      "focus": true,
+      "hidden": false
+    },
+    {
+      "label": "03-back",
+      "tick": 4320,
+      "seed": 1987,
+      "pending": {
+        "actor": "You",
+        "what": "ante"
+      },
+      "left": null,
+      "right": "house_card",
+      "open": true,
+      "view": "grid",
+      "selected": null,
+      "cash": 200,
+      "pot": 30,
+      "orders": 0,
+      "bought": 0,
+      "spends": 0,
+      "reserved": 0,
+      "serve": false,
+      "card": {
+        "p": [
+          0.0945758,
+          1.0421574,
+          0.4649501
+        ],
+        "q": [
+          0.7388924140153891,
+          -0.07148070135585345,
+          0.07938770150583428,
+          0.6653015126195091
+        ],
+        "holder": "right",
+        "where": "hand",
+        "asleep": false
+      },
+      "focus": true,
+      "hidden": false
+    },
+    {
+      "label": "04-release",
+      "tick": 4705,
+      "seed": 1987,
+      "pending": {
+        "actor": "You",
+        "what": "ante"
+      },
+      "left": null,
+      "right": null,
+      "open": false,
+      "view": "grid",
+      "selected": null,
+      "cash": 200,
+      "pot": 30,
+      "orders": 0,
+      "bought": 0,
+      "spends": 0,
+      "reserved": 0,
+      "serve": false,
+      "card": {
+        "p": [
+          0.005,
+          0.7404999999999999,
+          0.286
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "holder": null,
+        "where": "table",
+        "asleep": true
+      },
+      "focus": true,
+      "hidden": false
+    },
+    {
+      "label": "05-turn",
+      "tick": 5943,
+      "seed": 1987,
+      "pending": {
+        "actor": "You",
+        "what": "turn"
+      },
+      "left": null,
+      "right": null,
+      "open": false,
+      "view": "grid",
+      "selected": null,
+      "cash": 190,
+      "pot": 40,
+      "orders": 0,
+      "bought": 0,
+      "spends": 0,
+      "reserved": 0,
+      "serve": false,
+      "card": {
+        "p": [
+          0.005,
+          0.7404999999999999,
+          0.286
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "holder": null,
+        "where": "table",
+        "asleep": true
+      },
+      "focus": true,
+      "hidden": false
+    }
+  ],
+  "events": [
+    [
+      3509,
+      {
+        "kind": "ante_paid",
+        "seat": "Donnie",
+        "stacks": 1,
+        "dollars": 10,
+        "allIn": false,
+        "tick": 3508,
+        "hand": 1
+      }
+    ],
+    [
+      3539,
+      {
+        "kind": "ante_paid",
+        "seat": "Vince",
+        "stacks": 1,
+        "dollars": 10,
+        "allIn": false,
+        "tick": 3538,
+        "hand": 1
+      }
+    ],
+    [
+      3569,
+      {
+        "kind": "ante_paid",
+        "seat": "Sal",
+        "stacks": 1,
+        "dollars": 10,
+        "allIn": false,
+        "tick": 3568,
+        "hand": 1
+      }
+    ],
+    [
+      3736,
+      {
+        "do": "thing",
+        "name": "buy.card",
+        "man": null,
+        "happenedTick": 3734
+      }
+    ],
+    [
+      5069,
+      {
+        "kind": "ante_paid",
+        "seat": "You",
+        "stacks": 1,
+        "dollars": 10,
+        "allIn": false,
+        "tick": 5068,
+        "hand": 1
+      }
+    ],
+    [
+      5069,
+      {
+        "do": "push_stacks",
+        "stacks": 1
+      }
+    ]
+  ],
+  "input": [
+    [
+      3689,
+      "move",
+      "house_card",
+      [
+        482.81428007580183,
+        464.005896660669
+      ]
+    ],
+    [
+      3719,
+      "down"
+    ],
+    [
+      3809,
+      "f"
+    ],
+    [
+      3869,
+      "Tab"
+    ],
+    [
+      3881,
+      "up"
+    ],
+    [
+      3911,
+      "move",
+      [
+        0.196,
+        0.67275
+      ],
+      [
+        511.3285929792377,
+        317.1354668181606
+      ]
+    ],
+    [
+      3941,
+      "down on lighter tile"
+    ],
+    [
+      4002,
+      "up on other tab"
+    ],
+    [
+      4182,
+      "move",
+      [
+        0.7,
+        0.3475
+      ],
+      [
+        592.443943928233,
+        354.3953375303562
+      ]
+    ],
+    [
+      4212,
+      "down"
+    ],
+    [
+      4220,
+      "up"
+    ],
+    [
+      4320,
+      "Tab"
+    ],
+    [
+      4340,
+      "move",
+      [
+        0.005,
+        0.74,
+        0.286
+      ],
+      [
+        482.813919853604,
+        464.25809395573555
+      ]
+    ],
+    [
+      4370,
+      "down"
+    ],
+    [
+      4400,
+      "f"
+    ],
+    [
+      4460,
+      "move",
+      [
+        0.005,
+        0.74,
+        0.286
+      ],
+      [
+        482.813919853604,
+        464.25809395573555
+      ]
+    ],
+    [
+      4525,
+      "up"
+    ],
+    [
+      4705,
+      "move",
+      "stack.You.14",
+      [
+        291.951238644069,
+        441.3032876452229
+      ]
+    ],
+    [
+      4735,
+      "down"
+    ],
+    [
+      4845,
+      "move",
+      [
+        0,
+        0.74,
+        0.1
+      ],
+      [
+        480,
+        408.80166865559767
+      ]
+    ],
+    [
+      4980,
+      "up"
+    ]
+  ],
+  "dom": [
+    [
+      "game",
+      "pointerdown",
+      true,
+      true,
+      false,
+      3719,
+      1
+    ],
+    [
+      "game",
+      "pointerup",
+      true,
+      true,
+      false,
+      3881,
+      0
+    ],
+    [
+      "game",
+      "lostpointercapture",
+      true,
+      true,
+      false,
+      3881,
+      0
+    ],
+    [
+      "game",
+      "pointerdown",
+      true,
+      true,
+      false,
+      3941,
+      1
+    ],
+    [
+      "game",
+      "blur",
+      true,
+      false,
+      false,
+      4001,
+      null
+    ],
+    [
+      "away",
+      "focus",
+      true,
+      true,
+      false,
+      null,
+      null
+    ],
+    [
+      "away",
+      "pointerup",
+      true,
+      true,
+      false,
+      null,
+      0
+    ],
+    [
+      "away",
+      "blur",
+      true,
+      false,
+      false,
+      null,
+      null
+    ],
+    [
+      "game",
+      "focus",
+      true,
+      true,
+      false,
+      4092,
+      null
+    ],
+    [
+      "game",
+      "pointerdown",
+      true,
+      true,
+      false,
+      4212,
+      1
+    ],
+    [
+      "game",
+      "pointerup",
+      true,
+      true,
+      false,
+      4220,
+      0
+    ],
+    [
+      "game",
+      "lostpointercapture",
+      true,
+      true,
+      false,
+      4220,
+      0
+    ],
+    [
+      "game",
+      "pointerdown",
+      true,
+      true,
+      false,
+      4370,
+      1
+    ],
+    [
+      "game",
+      "pointerup",
+      true,
+      true,
+      false,
+      4525,
+      0
+    ],
+    [
+      "game",
+      "lostpointercapture",
+      true,
+      true,
+      false,
+      4525,
+      0
+    ],
+    [
+      "game",
+      "pointerdown",
+      true,
+      true,
+      false,
+      4735,
+      1
+    ],
+    [
+      "game",
+      "pointerup",
+      true,
+      true,
+      false,
+      4980,
+      0
+    ],
+    [
+      "game",
+      "lostpointercapture",
+      true,
+      true,
+      false,
+      4980,
+      0
+    ]
+  ],
+  "changes": [
+    [
+      3509,
+      {
+        "left": null,
+        "right": null,
+        "open": false,
+        "view": "grid",
+        "selected": null,
+        "cash": 200,
+        "pot": 10,
+        "orders": 0,
+        "bought": 0,
+        "spends": 0,
+        "reserved": 0,
+        "serve": false
+      }
+    ],
+    [
+      3539,
+      {
+        "left": null,
+        "right": null,
+        "open": false,
+        "view": "grid",
+        "selected": null,
+        "cash": 200,
+        "pot": 20,
+        "orders": 0,
+        "bought": 0,
+        "spends": 0,
+        "reserved": 0,
+        "serve": false
+      }
+    ],
+    [
+      3569,
+      {
+        "left": null,
+        "right": null,
+        "open": false,
+        "view": "grid",
+        "selected": null,
+        "cash": 200,
+        "pot": 30,
+        "orders": 0,
+        "bought": 0,
+        "spends": 0,
+        "reserved": 0,
+        "serve": false
+      }
+    ],
+    [
+      3735,
+      {
+        "left": null,
+        "right": "house_card",
+        "open": true,
+        "view": "grid",
+        "selected": null,
+        "cash": 200,
+        "pot": 30,
+        "orders": 0,
+        "bought": 0,
+        "spends": 0,
+        "reserved": 0,
+        "serve": false
+      }
+    ],
+    [
+      3965,
+      {
+        "left": null,
+        "right": "house_card",
+        "open": true,
+        "view": "detail",
+        "selected": "lighter",
+        "cash": 200,
+        "pot": 30,
+        "orders": 0,
+        "bought": 0,
+        "spends": 0,
+        "reserved": 0,
+        "serve": false
+      }
+    ],
+    [
+      4236,
+      {
+        "left": null,
+        "right": "house_card",
+        "open": true,
+        "view": "grid",
+        "selected": null,
+        "cash": 200,
+        "pot": 30,
+        "orders": 0,
+        "bought": 0,
+        "spends": 0,
+        "reserved": 0,
+        "serve": false
+      }
+    ],
+    [
+      4541,
+      {
+        "left": null,
+        "right": null,
+        "open": false,
+        "view": "grid",
+        "selected": null,
+        "cash": 200,
+        "pot": 30,
+        "orders": 0,
+        "bought": 0,
+        "spends": 0,
+        "reserved": 0,
+        "serve": false
+      }
+    ],
+    [
+      4757,
+      {
+        "left": "stack.You.14",
+        "right": null,
+        "open": false,
+        "view": "grid",
+        "selected": null,
+        "cash": 200,
+        "pot": 30,
+        "orders": 0,
+        "bought": 0,
+        "spends": 0,
+        "reserved": 0,
+        "serve": false
+      }
+    ],
+    [
+      4995,
+      {
+        "left": null,
+        "right": null,
+        "open": false,
+        "view": "grid",
+        "selected": null,
+        "cash": 200,
+        "pot": 30,
+        "orders": 0,
+        "bought": 0,
+        "spends": 0,
+        "reserved": 0,
+        "serve": false
+      }
+    ],
+    [
+      5069,
+      {
+        "left": null,
+        "right": null,
+        "open": false,
+        "view": "grid",
+        "selected": null,
+        "cash": 190,
+        "pot": 40,
+        "orders": 0,
+        "bought": 0,
+        "spends": 0,
+        "reserved": 0,
+        "serve": false
+      }
+    ]
+  ],
+  "errors": [],
+  "faults": [],
+  "complete": true,
+  "cleanAtEnd": true
+}
