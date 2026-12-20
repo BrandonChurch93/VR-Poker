@@ -1389,12 +1389,21 @@ export const comeBack = (things: ThingsSlice, t: Thing, tick: number, clock: Clo
   // floor, §7's clock is already running: throw it back on pickup, without a new wait.
   const floorCard = t.where === "floor" && isFree(t) && isCard(t) && t.owner === "You" && t.data.seat === "You" &&
     (spotOf(t) === "loose" || spotOf(t) === "row" || spotOf(t) === "fan");
+  const most = Math.round(config.shop.returnSeconds * clock.tickHz);
+  const exit = t.kind === "stack" && t.owner === "You" && moneySpotOf(t) === "pile" && t.where === "floor" &&
+    isFree(t) && !cashNotForAHand(things, t) && typeof t.data.stackExit === "number" ? t.data.stackExit : tick;
+  if ("stackExit" in t.data) delete t.data.stackExit;
+  // Keep the visible pickup (including the 40th tick with the man). On a long
+  // throw trim the flight and slide together, not the time before it was free.
+  const remaining = exit + most - tick;
+  const holdTicks = Math.min(40, Math.floor(remaining / 2));
   if (!guide) t.p = [hold[0], hold[1], hold[2]];
   t.heldBy = null;
   t.data.tip = false;
   if ("leftTable" in t.data) delete t.data.leftTable;
   if (isCard(t) && t.data.seat !== "" && (spotOf(t) === "loose" || spotOf(t) === "fan")) t.data.spot = "row";
-  startPath(t, home.at, home.q, tick, clock, guide ? { waitsWith: "man", from: hold } : { waitsWith: "man" });
+  startPath(t, home.at, home.q, tick, clock, guide ? { waitsWith: "man", from: hold } :
+    exit < tick ? { waitsWith: "man", mostTicks: Math.max(2, remaining - holdTicks) } : { waitsWith: "man" });
   if (guide) {
     // It may have spent part of its three seconds skidding. Toss as soon as the lift finishes.
     t.data.pathT0 = tick + guideLiftTicks(t.p, hold);
@@ -1402,9 +1411,8 @@ export const comeBack = (things: ThingsSlice, t: Thing, tick: number, clock: Clo
     // Ordinary strays leave the hand as late as still lands them inside the time allowed.
     // A replacement has already waited for cleanup (stepBroken). Keep startPath's immediate
     // release, or it hangs above the table into the next hand (B10232).
-    const most = Math.round(config.shop.returnSeconds * clock.tickHz);
     const takes = pathEnd(t) - tick;
-    t.data.pathT0 = Math.max(tick + 1, tick + most - takes);
+    t.data.pathT0 = Math.max(tick + 1, exit + most - takes);
   }
   things.happened.push({ what: "came_back", id: t.id, at: from, speed: 0, on: man });
   return true;
@@ -1422,6 +1430,15 @@ export const bringBackStrays = (things: ThingsSlice, tick: number, clock: ClockN
   const back: string[] = [];
   for (const t of things.list) {
     if (!t) continue;
+    // Sample after motion: §7 starts even if the hand is still carrying the
+    // stack. This stamp never authorizes a pickup or follows a payment or gift.
+    if (sweep !== "felt" && t.kind === "stack") {
+      if (t.owner === "You" && moneySpotOf(t) === "pile" && !t.data.path &&
+          (t.where === "hand" || t.where === "air" || t.where === "floor" || (t.where === "table" && !t.asleep)) &&
+          (Math.hypot(t.p[0], t.p[2]) > TABLE.radius || !insideReach([t.p[0], t.p[2]]))) {
+        t.data.stackExit ??= tick;
+      } else if ("stackExit" in t.data) delete t.data.stackExit;
+    }
     if (t.where === "floor") {
       if (sweep === "felt") continue;
     } else if (sweep === "floor" || t.where !== "table" || (t.kind !== "house_card" && t.kind !== "ranking_card")
