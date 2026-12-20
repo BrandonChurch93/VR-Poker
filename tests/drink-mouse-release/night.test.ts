@@ -19,7 +19,7 @@ beforeAll(async () => { await readTheList(); });
 const mm = (m: number) => Math.round(m * 1e6) / 1000;
 const cores = { glass: "whiskey glass", whiskey_bottle: "whiskey bottle", beer_bottle: "beer bottle" };
 const seed = 1987;
-function route(kind: keyof typeof cores, side: HandSide) {
+function route(kind: keyof typeof cores, side: HandSide, stay = false) {
   const n = startNight({ preset: "night.later", mode: "live", seed, byHands: true, autoplay: false });
   const w = n.engine.world, { aim, from } = gameViews["room.v1"], aspect = 16 / 9;
   const mouse = mouseHands(config, tablePort, { aspect, ahead: sub(aim, from), fovDegrees: eyesFovDegrees(config, aspect) });
@@ -154,7 +154,7 @@ function route(kind: keyof typeof cores, side: HandSide) {
     if (lean) { key("lean",true); run(60); point(p,10); }
     button("down"); run(120);
     if (!(bottle ? w.hands.right.holds==="whiskey_bottle" : target()?.heldBy)) throw Error("not taken");
-    if (lean) { key("lean",false); run(90); }
+    if (lean && !(stay && !bottle)) { key("lean",false); run(90); }
   }
   try {
     while (w.tick<4800 && w.game.pending?.actor !== "You") run(1);
@@ -178,7 +178,9 @@ function route(kind: keyof typeof cores, side: HandSide) {
     take(home,kind === "whiskey_bottle" || latch || (beer && side==="right"));
     phase = "put";
     point([home[0],felt,home[2]],60); run(60);
-    free(home,"home"); snap("up"); up=w.tick; button("up"); run(180); snap("withdrawn");
+    if (!free(home,"home")) bad("blocked home");
+    snap("up"); up=w.tick; button("up"); run(180); snap("withdrawn");
+    if (stay) { key("lean",false); run(90); snap("seated"); }
     if (latch) {
       phase = "unlatch"; tab(); button("down"); run(60);
       point([.328,felt,.199],60); run(60); button("up"); run(180);
@@ -192,7 +194,7 @@ function route(kind: keyof typeof cores, side: HandSide) {
     if (!full || high <= 0 || released < 0 || rest < 0 || !target()?.asleep || target()?.where !== "table") bad("incomplete");
     if (w.hands.left.holds || w.hands.right.holds) bad("not empty");
   } catch (e) { bad(String(e)); }
-  console.log("DRINK", JSON.stringify({kind,side,active,grabbed,up,released,rest,stop:w.tick,phase,
+  console.log("DRINK", JSON.stringify({kind,side,stay,active,grabbed,up,released,rest,stop:w.tick,phase,
     max:mm(max),after:mm(after),high:mm(high),depth:mm(depth),thumb:mm(thumb),full,blend,
     hands:mm(hands),head:mm(head),worst,moves,paid,errors,trace}));
   expect(errors).toEqual({});
@@ -204,3 +206,4 @@ function route(kind: keyof typeof cores, side: HandSide) {
 }
 for (const side of HAND_SIDES)
   it.each(["glass","whiskey_bottle","beer_bottle"] as const)("release then ante "+side+" %s", kind => route(kind,side));
+it("left glass staying leaned through release", () => route("glass","left",true));
