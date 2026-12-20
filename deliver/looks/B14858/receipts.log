@@ -1,0 +1,197 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/darts[39m
+
+[90mstdout[2m | tests/use-matrix-b14857/receipts.test.ts
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[90mstdout[2m | tests/use-matrix-b14857/receipts.test.ts[2m > [22m[2mone release: the first paid dart is caught on the control schedule
+[22m[39mB14857 {"mode":"single","lines":[["A1.01",120,130],["G1.01",50,220],["C11.01",707,707],["G3.01",879,891],["A1.10",956,1116]],"game":[[1076,"use.darts.hit.sal",1075]],"receipts":[["darts",2,"house"]],"id":"bought.1.2","launch":1052,"from":[0.00004636255208333249,1.1941892499999995,0.3204421744791666],"v":[0.22492500624999998,1.8615000000000004,-2.2492500625],"spare":{"p":[0.14370270301190147,0.7935170618559292,0.21206719192167328],"q":[0.0726924935487361,-0.24185381328008643,0.018173123387184027,0.9674152531203455],"pinch":0,"curl":[0.05,0.08,0.1,0.1,0.1]},"changes":[[986,"bought.1.2"],[1052,null]],"other":null,"blend":0,"second":null,"lastRelease":["bought.1.2",1052],"extent":0.4899999999999999,"peakStep":0.06745368781616026,"peakHead":0.01448469199018168,"tracking":true,"contacts":[{"what":"hit","id":"bought.1.2","at":[0.08457844751989929,1.20230175,-0.4962587652625088],"speed":2.243950830809357,"on":"Sal","tick":1074}],"hit":{"what":"hit","id":"bought.1.2","at":[0.08457844751989929,1.20230175,-0.4962587652625088],"speed":2.243950830809357,"on":"Sal","tick":1074},"heard":[{"tick":1074,"by":"throw","what":"darts.throw_at_man"}],"events":[{"event":"use.darts.hit.sal","man":"Sal","moment":"G3.m03","raisedTick":1075,"dispatchedTick":1075,"givenTick":1076}],"sound":[[1075,"catch.palm","Sal"]],"caught":["bought.1.2"],"before":0,"after":1,"where":"away"}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/use-matrix-b14857/receipts.test.ts[2m > [22mone release: the first paid dart is caught on the control schedule[33m 4711[2mms[22m[39m
+[90mstdout[2m | tests/use-matrix-b14857/receipts.test.ts[2m > [22m[2msame: preserve the first dart receipt after another paid dart is released
+[22m[39mB14857 {"mode":"same","lines":[["A1.01",120,130],["G1.01",50,220],["C11.01",707,707],["G3.01",879,891],["A1.10",956,1116]],"game":[],"receipts":[["darts",2,"house"]],"id":"bought.1.2","launch":1052,"from":[0.00004636255208333249,1.1941892499999995,0.3204421744791666],"v":[0.22492500624999998,1.8615000000000004,-2.2492500625],"spare":{"p":[0.14370270301190147,0.7935170618559292,0.21206719192167328],"q":[0.0726924935487361,-0.24185381328008643,0.018173123387184027,0.9674152531203455],"pinch":0,"curl":[0.05,0.08,0.1,0.1,0.1]},"changes":[[986,"bought.1.2"],[1052,null],[1067,"bought.1"],[1074,null]],"other":"bought.1","blend":1,"second":1074,"lastRelease":["bought.1",1074],"extent":0.4899999999999999,"peakStep":0.06745368781616026,"peakHead":0.01448469199018168,"tracking":true,"contacts":[{"what":"hit","id":"bought.1.2","at":[0.08457844751989929,1.20230175,-0.4962587652625088],"speed":2.243950830809357,"on":"Sal","tick":1074},{"what":"landed","id":"bought.1","at":[0.2,0.746,0.15],"speed":0.4905,"on":"felt","tick":1076},{"what":"landed","id":"bought.1.2","at":[0.5577571998383976,0.006,-0.5906710326472483],"speed":5.169000000000006,"on":"floor","tick":1095},{"what":"left_table","id":"bought.1.2","at":[0.6150661031113331,0.006,-0.60210574621547],"speed":1.1067612314548387,"on":"floor","tick":1098}],"hit":{"what":"hit","id":"bought.1.2","at":[0.08457844751989929,1.20230175,-0.4962587652625088],"speed":2.243950830809357,"on":"Sal","tick":1074},"heard":[],"events":[],"sound":[[1095,"darts.bounce","floor"]],"caught":[],"before":0,"after":0,"where":"floor"}
+
+[90mstdout[2m | tests/use-matrix-b14857/receipts.test.ts[2m > [22m[2mearlier: preserve the first dart receipt after another paid dart is released
+[22m[39mB14857 {"mode":"earlier","lines":[["A1.01",120,130],["G1.01",50,220],["C11.01",707,707],["G3.01",879,891],["A1.10",956,1116]],"game":[],"receipts":[["darts",2,"house"]],"id":"bought.1.2","launch":1052,"from":[0.00004636255208333249,1.1941892499999995,0.3204421744791666],"v":[0.22492500624999998,1.8615000000000004,-2.2492500625],"spare":{"p":[0.14370270301190147,0.7935170618559292,0.21206719192167328],"q":[0.0726924935487361,-0.24185381328008643,0.018173123387184027,0.9674152531203455],"pinch":0,"curl":[0.05,0.08,0.1,0.1,0.1]},"changes":[[986,"bought.1.2"],[1052,null],[1065,"bought.1"],[1072,null]],"other":"bought.1","blend":1,"second":1072,"lastRelease":["bought.1",1072],"extent":0.4899999999999999,"peakStep":0.06745368781616026,"peakHead":0.01448469199018168,"tracking":true,"contacts":[{"what":"landed","id":"bought.1","at":[0.2,0.746,0.15],"speed":0.4905,"on":"felt","tick":1074},{"what":"hit","id":"bought.1.2","at":[0.08457844751989929,1.20230175,-0.4962587652625088],"speed":2.243950830809357,"on":"Sal","tick":1074},{"what":"landed","id":"bought.1.2","at":[0.5577571998383976,0.006,-0.5906710326472483],"speed":5.169000000000006,"on":"floor","tick":1095},{"what":"left_table","id":"bought.1.2","at":[0.6150661031113331,0.006,-0.60210574621547],"speed":1.1067612314548387,"on":"floor","tick":1098}],"hit":{"what":"hit","id":"bought.1.2","at":[0.08457844751989929,1.20230175,-0.4962587652625088],"speed":2.243950830809357,"on":"Sal","tick":1074},"heard":[],"events":[],"sound":[[1095,"darts.bounce","floor"]],"caught":[],"before":0,"after":0,"where":"floor"}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/use-matrix-b14857/receipts.test.ts[2m > [22msame: preserve the first dart receipt after another paid dart is released[33m 1659[2mms[22m[39m
+[31m   → expected [] to deeply equal [ { tick: 1074, by: 'throw', …(1) } ][39m
+[31m   → expected [] to deeply equal [ 'bought.1.2' ][39m
+[31m   → expected [] to deeply equal [ Array(1) ][39m
+[31m   → expected [] to deeply equal [ [ 1076, 'use.darts.hit.sal', 1075 ] ][39m
+[31m   → expected [] to deeply equal [ [ 1075, 'catch.palm', 'Sal' ] ][39m
+[31m   → expected [ +0, +0 ] to deeply equal [ +0, 1 ][39m
+ [31m×[39m [30m[42m unit [49m[39m tests/use-matrix-b14857/receipts.test.ts[2m > [22mearlier: preserve the first dart receipt after another paid dart is released[33m 1290[2mms[22m[39m
+[31m   → expected [] to deeply equal [ { tick: 1074, by: 'throw', …(1) } ][39m
+[31m   → expected [] to deeply equal [ 'bought.1.2' ][39m
+[31m   → expected [] to deeply equal [ Array(1) ][39m
+[31m   → expected [] to deeply equal [ [ 1076, 'use.darts.hit.sal', 1075 ] ][39m
+[31m   → expected [] to deeply equal [ [ 1075, 'catch.palm', 'Sal' ] ][39m
+[31m   → expected [ +0, +0 ] to deeply equal [ +0, 1 ][39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/use-matrix-b14857/receipts.test.ts[2m > [22msame: preserve the first dart receipt after another paid dart is released
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/use-matrix-b14857/receipts.test.ts[2m > [22mearlier: preserve the first dart receipt after another paid dart is released
+[31m[1mAssertionError[22m: expected [] to deeply equal [ { tick: 1074, by: 'throw', …(1) } ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   {[39m
+[32m-     "by": "throw",[39m
+[32m-     "tick": 1074,[39m
+[32m-     "what": "darts.throw_at_man",[39m
+[32m-   },[39m
+[32m- ][39m
+[31m+ [][39m
+
+[36m [2m❯[22m requireCatch tests/use-matrix-b14857/receipts.test.ts:[2m156:24[22m[39m
+    [90m154|[39m type [33mProbe[39m [33m=[39m [33mReturnType[39m[33m<[39m[35mtypeof[39m play[33m>[39m[33m;[39m
+    [90m155|[39m [35mfunction[39m [34mrequireCatch[39m(r[33m:[39m[33mProbe[39m) {
+    [90m156|[39m   expect.soft(r.heard).toEqual([{tick:1074,by:"throw",what:"darts.thro…
+    [90m   |[39m                        [31m^[39m
+    [90m157|[39m   expect[33m.[39m[34msoft[39m(r[33m.[39mcaught)[33m.[39m[34mtoEqual[39m([[32m"bought.1.2"[39m])[33m;[39m
+    [90m158|[39m   expect.soft(r.events.map(e=>[e.event,e.man,e.moment,e.raisedTick,e.d…
+[90m [2m❯[22m tests/use-matrix-b14857/receipts.test.ts:[2m172:3[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/use-matrix-b14857/receipts.test.ts[2m > [22msame: preserve the first dart receipt after another paid dart is released
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/use-matrix-b14857/receipts.test.ts[2m > [22mearlier: preserve the first dart receipt after another paid dart is released
+[31m[1mAssertionError[22m: expected [] to deeply equal [ 'bought.1.2' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "bought.1.2",[39m
+[32m- ][39m
+[31m+ [][39m
+
+[36m [2m❯[22m requireCatch tests/use-matrix-b14857/receipts.test.ts:[2m157:25[22m[39m
+    [90m155|[39m [35mfunction[39m [34mrequireCatch[39m(r[33m:[39m[33mProbe[39m) {
+    [90m156|[39m   expect.soft(r.heard).toEqual([{tick:1074,by:"throw",what:"darts.thro…
+    [90m157|[39m   expect[33m.[39m[34msoft[39m(r[33m.[39mcaught)[33m.[39m[34mtoEqual[39m([[32m"bought.1.2"[39m])[33m;[39m
+    [90m   |[39m                         [31m^[39m
+    [90m158|[39m   expect.soft(r.events.map(e=>[e.event,e.man,e.moment,e.raisedTick,e.d…
+    [90m159|[39m     [33m.[39m[34mtoEqual[39m([[[32m"use.darts.hit.sal"[39m[33m,[39m[32m"Sal"[39m[33m,[39m[32m"G3.m03"[39m[33m,[39m[34m1075[39m[33m,[39m[34m1075[39m[33m,[39m[34m1076[39m]])[33m;[39m
+[90m [2m❯[22m tests/use-matrix-b14857/receipts.test.ts:[2m172:3[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/use-matrix-b14857/receipts.test.ts[2m > [22msame: preserve the first dart receipt after another paid dart is released
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/use-matrix-b14857/receipts.test.ts[2m > [22mearlier: preserve the first dart receipt after another paid dart is released
+[31m[1mAssertionError[22m: expected [] to deeply equal [ Array(1) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   [[39m
+[32m-     "use.darts.hit.sal",[39m
+[32m-     "Sal",[39m
+[32m-     "G3.m03",[39m
+[32m-     1075,[39m
+[32m-     1075,[39m
+[32m-     1076,[39m
+[32m-   ],[39m
+[32m- ][39m
+[31m+ [][39m
+
+[36m [2m❯[22m requireCatch tests/use-matrix-b14857/receipts.test.ts:[2m159:6[22m[39m
+    [90m157|[39m   expect[33m.[39m[34msoft[39m(r[33m.[39mcaught)[33m.[39m[34mtoEqual[39m([[32m"bought.1.2"[39m])[33m;[39m
+    [90m158|[39m   expect.soft(r.events.map(e=>[e.event,e.man,e.moment,e.raisedTick,e.d…
+    [90m159|[39m     [33m.[39m[34mtoEqual[39m([[[32m"use.darts.hit.sal"[39m[33m,[39m[32m"Sal"[39m[33m,[39m[32m"G3.m03"[39m[33m,[39m[34m1075[39m[33m,[39m[34m1075[39m[33m,[39m[34m1076[39m]])[33m;[39m
+    [90m   |[39m      [31m^[39m
+    [90m160|[39m   expect[33m.[39m[34msoft[39m(r[33m.[39mgame)[33m.[39m[34mtoEqual[39m([[[34m1076[39m[33m,[39m[32m"use.darts.hit.sal"[39m[33m,[39m[34m1075[39m]])[33m;[39m
+    [90m161|[39m   expect.soft(r.sound.filter(s=>s[2]==="Sal")).toEqual([[1075,"catch.p…
+[90m [2m❯[22m tests/use-matrix-b14857/receipts.test.ts:[2m172:3[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/use-matrix-b14857/receipts.test.ts[2m > [22msame: preserve the first dart receipt after another paid dart is released
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/use-matrix-b14857/receipts.test.ts[2m > [22mearlier: preserve the first dart receipt after another paid dart is released
+[31m[1mAssertionError[22m: expected [] to deeply equal [ [ 1076, 'use.darts.hit.sal', 1075 ] ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   [[39m
+[32m-     1076,[39m
+[32m-     "use.darts.hit.sal",[39m
+[32m-     1075,[39m
+[32m-   ],[39m
+[32m- ][39m
+[31m+ [][39m
+
+[36m [2m❯[22m requireCatch tests/use-matrix-b14857/receipts.test.ts:[2m160:23[22m[39m
+    [90m158|[39m   expect.soft(r.events.map(e=>[e.event,e.man,e.moment,e.raisedTick,e.d…
+    [90m159|[39m     [33m.[39m[34mtoEqual[39m([[[32m"use.darts.hit.sal"[39m[33m,[39m[32m"Sal"[39m[33m,[39m[32m"G3.m03"[39m[33m,[39m[34m1075[39m[33m,[39m[34m1075[39m[33m,[39m[34m1076[39m]])[33m;[39m
+    [90m160|[39m   expect[33m.[39m[34msoft[39m(r[33m.[39mgame)[33m.[39m[34mtoEqual[39m([[[34m1076[39m[33m,[39m[32m"use.darts.hit.sal"[39m[33m,[39m[34m1075[39m]])[33m;[39m
+    [90m   |[39m                       [31m^[39m
+    [90m161|[39m   expect.soft(r.sound.filter(s=>s[2]==="Sal")).toEqual([[1075,"catch.p…
+    [90m162|[39m   expect[33m.[39m[34msoft[39m([r[33m.[39mbefore[33m,[39mr[33m.[39mafter])[33m.[39m[34mtoEqual[39m([[34m0[39m[33m,[39m[34m1[39m])[33m;[39m
+[90m [2m❯[22m tests/use-matrix-b14857/receipts.test.ts:[2m172:3[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/use-matrix-b14857/receipts.test.ts[2m > [22msame: preserve the first dart receipt after another paid dart is released
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/use-matrix-b14857/receipts.test.ts[2m > [22mearlier: preserve the first dart receipt after another paid dart is released
+[31m[1mAssertionError[22m: expected [] to deeply equal [ [ 1075, 'catch.palm', 'Sal' ] ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   [[39m
+[32m-     1075,[39m
+[32m-     "catch.palm",[39m
+[32m-     "Sal",[39m
+[32m-   ],[39m
+[32m- ][39m
+[31m+ [][39m
+
+[36m [2m❯[22m requireCatch tests/use-matrix-b14857/receipts.test.ts:[2m161:48[22m[39m
+    [90m159|[39m     [33m.[39m[34mtoEqual[39m([[[32m"use.darts.hit.sal"[39m[33m,[39m[32m"Sal"[39m[33m,[39m[32m"G3.m03"[39m[33m,[39m[34m1075[39m[33m,[39m[34m1075[39m[33m,[39m[34m1076[39m]])[33m;[39m
+    [90m160|[39m   expect[33m.[39m[34msoft[39m(r[33m.[39mgame)[33m.[39m[34mtoEqual[39m([[[34m1076[39m[33m,[39m[32m"use.darts.hit.sal"[39m[33m,[39m[34m1075[39m]])[33m;[39m
+    [90m161|[39m   expect.soft(r.sound.filter(s=>s[2]==="Sal")).toEqual([[1075,"catch.p…
+    [90m   |[39m                                                [31m^[39m
+    [90m162|[39m   expect[33m.[39m[34msoft[39m([r[33m.[39mbefore[33m,[39mr[33m.[39mafter])[33m.[39m[34mtoEqual[39m([[34m0[39m[33m,[39m[34m1[39m])[33m;[39m
+    [90m163|[39m }
+[90m [2m❯[22m tests/use-matrix-b14857/receipts.test.ts:[2m172:3[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/use-matrix-b14857/receipts.test.ts[2m > [22msame: preserve the first dart receipt after another paid dart is released
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/use-matrix-b14857/receipts.test.ts[2m > [22mearlier: preserve the first dart receipt after another paid dart is released
+[31m[1mAssertionError[22m: expected [ +0, +0 ] to deeply equal [ +0, 1 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    0,[22m
+[32m-   1,[39m
+[31m+   0,[39m
+[2m  ][22m
+
+[36m [2m❯[22m requireCatch tests/use-matrix-b14857/receipts.test.ts:[2m162:35[22m[39m
+    [90m160|[39m   expect[33m.[39m[34msoft[39m(r[33m.[39mgame)[33m.[39m[34mtoEqual[39m([[[34m1076[39m[33m,[39m[32m"use.darts.hit.sal"[39m[33m,[39m[34m1075[39m]])[33m;[39m
+    [90m161|[39m   expect.soft(r.sound.filter(s=>s[2]==="Sal")).toEqual([[1075,"catch.p…
+    [90m162|[39m   expect[33m.[39m[34msoft[39m([r[33m.[39mbefore[33m,[39mr[33m.[39mafter])[33m.[39m[34mtoEqual[39m([[34m0[39m[33m,[39m[34m1[39m])[33m;[39m
+    [90m   |[39m                                   [31m^[39m
+    [90m163|[39m }
+    [90m164|[39m [35mlet[39m control[33m:[39m[33mProbe[39m[33m;[39m
+[90m [2m❯[22m tests/use-matrix-b14857/receipts.test.ts:[2m172:3[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 22:25:00
+[2m   Duration [22m 13.91s[2m (transform 4.89s, setup 0ms, import 5.92s, tests 7.72s, environment 0ms)[22m
+

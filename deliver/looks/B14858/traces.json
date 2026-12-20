@@ -1,0 +1,1299 @@
+{
+  "strict": [
+    {
+      "mode": "hold",
+      "receipts": [
+        [
+          "darts",
+          2,
+          "house"
+        ]
+      ],
+      "id": "bought.1.2",
+      "launch": 1052,
+      "from": [
+        -0.0037027,
+        1.162483,
+        0.3579328
+      ],
+      "v": [
+        0,
+        0,
+        0
+      ],
+      "spare": {
+        "p": [
+          0.14370270301190147,
+          0.7935170618559292,
+          0.21206719192167328
+        ],
+        "q": [
+          0.0726924935487361,
+          -0.24185381328008643,
+          0.018173123387184027,
+          0.9674152531203455
+        ],
+        "pinch": 0,
+        "curl": [
+          0.05,
+          0.08,
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      "changes": [
+        [
+          986,
+          "bought.1.2"
+        ]
+      ],
+      "other": null,
+      "blend": 0,
+      "second": null,
+      "lastRelease": [
+        null,
+        -1
+      ],
+      "extent": 0.34073450074801637,
+      "peakStep": 0.06745368781616026,
+      "peakHead": 0,
+      "tracking": true,
+      "contacts": [],
+      "heard": [],
+      "events": [],
+      "sound": [],
+      "caught": [],
+      "before": 0,
+      "after": 0,
+      "where": "hand"
+    },
+    {
+      "mode": "throw",
+      "receipts": [
+        [
+          "darts",
+          2,
+          "house"
+        ]
+      ],
+      "id": "bought.1.2",
+      "launch": 1052,
+      "from": [
+        0.00004636255208333249,
+        1.1941892499999995,
+        0.3204421744791666
+      ],
+      "v": [
+        0.22492500624999998,
+        1.8615000000000004,
+        -2.2492500625
+      ],
+      "spare": {
+        "p": [
+          0.14370270301190147,
+          0.7935170618559292,
+          0.21206719192167328
+        ],
+        "q": [
+          0.0726924935487361,
+          -0.24185381328008643,
+          0.018173123387184027,
+          0.9674152531203455
+        ],
+        "pinch": 0,
+        "curl": [
+          0.05,
+          0.08,
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      "changes": [
+        [
+          986,
+          "bought.1.2"
+        ],
+        [
+          1052,
+          null
+        ]
+      ],
+      "other": null,
+      "blend": 0,
+      "second": null,
+      "lastRelease": [
+        "bought.1.2",
+        1052
+      ],
+      "extent": 0.4899999999999999,
+      "peakStep": 0.06745368781616026,
+      "peakHead": 0.01448469199018168,
+      "tracking": true,
+      "contacts": [
+        {
+          "what": "hit",
+          "id": "bought.1.2",
+          "at": [
+            0.08457844751989929,
+            1.20230175,
+            -0.4962587652625088
+          ],
+          "speed": 2.243950830809357,
+          "on": "Sal",
+          "tick": 1074
+        }
+      ],
+      "hit": {
+        "what": "hit",
+        "id": "bought.1.2",
+        "at": [
+          0.08457844751989929,
+          1.20230175,
+          -0.4962587652625088
+        ],
+        "speed": 2.243950830809357,
+        "on": "Sal",
+        "tick": 1074
+      },
+      "heard": [
+        {
+          "tick": 1074,
+          "by": "throw",
+          "what": "darts.throw_at_man"
+        }
+      ],
+      "events": [
+        {
+          "event": "use.darts.hit.sal",
+          "man": "Sal",
+          "moment": "G3.m03",
+          "raisedTick": 1075,
+          "dispatchedTick": 1075,
+          "givenTick": 1076
+        }
+      ],
+      "sound": [
+        [
+          1075,
+          "catch.palm",
+          "Sal"
+        ]
+      ],
+      "caught": [
+        "bought.1.2"
+      ],
+      "before": 0,
+      "after": 1,
+      "where": "away"
+    },
+    {
+      "mode": "second",
+      "receipts": [
+        [
+          "darts",
+          2,
+          "house"
+        ]
+      ],
+      "id": "bought.1.2",
+      "launch": 1052,
+      "from": [
+        0.00004636255208333249,
+        1.1941892499999995,
+        0.3204421744791666
+      ],
+      "v": [
+        0.22492500624999998,
+        1.8615000000000004,
+        -2.2492500625
+      ],
+      "spare": {
+        "p": [
+          0.14370270301190147,
+          0.7935170618559292,
+          0.21206719192167328
+        ],
+        "q": [
+          0.0726924935487361,
+          -0.24185381328008643,
+          0.018173123387184027,
+          0.9674152531203455
+        ],
+        "pinch": 0,
+        "curl": [
+          0.05,
+          0.08,
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      "changes": [
+        [
+          986,
+          "bought.1.2"
+        ],
+        [
+          1052,
+          null
+        ],
+        [
+          1067,
+          "bought.1"
+        ],
+        [
+          1074,
+          null
+        ]
+      ],
+      "other": "bought.1",
+      "blend": 1,
+      "second": 1074,
+      "lastRelease": [
+        "bought.1",
+        1074
+      ],
+      "extent": 0.4899999999999999,
+      "peakStep": 0.06745368781616026,
+      "peakHead": 0.01448469199018168,
+      "tracking": true,
+      "contacts": [
+        {
+          "what": "hit",
+          "id": "bought.1.2",
+          "at": [
+            0.08457844751989929,
+            1.20230175,
+            -0.4962587652625088
+          ],
+          "speed": 2.243950830809357,
+          "on": "Sal",
+          "tick": 1074
+        },
+        {
+          "what": "landed",
+          "id": "bought.1",
+          "at": [
+            0.2,
+            0.746,
+            0.15
+          ],
+          "speed": 0.4905,
+          "on": "felt",
+          "tick": 1076
+        },
+        {
+          "what": "landed",
+          "id": "bought.1.2",
+          "at": [
+            0.5577571998383976,
+            0.006,
+            -0.5906710326472483
+          ],
+          "speed": 5.169000000000006,
+          "on": "floor",
+          "tick": 1095
+        },
+        {
+          "what": "left_table",
+          "id": "bought.1.2",
+          "at": [
+            0.6150661031113331,
+            0.006,
+            -0.60210574621547
+          ],
+          "speed": 1.1067612314548387,
+          "on": "floor",
+          "tick": 1098
+        }
+      ],
+      "hit": {
+        "what": "hit",
+        "id": "bought.1.2",
+        "at": [
+          0.08457844751989929,
+          1.20230175,
+          -0.4962587652625088
+        ],
+        "speed": 2.243950830809357,
+        "on": "Sal",
+        "tick": 1074
+      },
+      "heard": [],
+      "events": [],
+      "sound": [
+        [
+          1095,
+          "darts.bounce",
+          "floor"
+        ]
+      ],
+      "caught": [],
+      "before": 0,
+      "after": 0,
+      "where": "floor"
+    }
+  ],
+  "receipts": [
+    {
+      "mode": "single",
+      "lines": [
+        [
+          "A1.01",
+          120,
+          130
+        ],
+        [
+          "G1.01",
+          50,
+          220
+        ],
+        [
+          "C11.01",
+          707,
+          707
+        ],
+        [
+          "G3.01",
+          879,
+          891
+        ],
+        [
+          "A1.10",
+          956,
+          1116
+        ]
+      ],
+      "game": [
+        [
+          1076,
+          "use.darts.hit.sal",
+          1075
+        ]
+      ],
+      "receipts": [
+        [
+          "darts",
+          2,
+          "house"
+        ]
+      ],
+      "id": "bought.1.2",
+      "launch": 1052,
+      "from": [
+        0.00004636255208333249,
+        1.1941892499999995,
+        0.3204421744791666
+      ],
+      "v": [
+        0.22492500624999998,
+        1.8615000000000004,
+        -2.2492500625
+      ],
+      "spare": {
+        "p": [
+          0.14370270301190147,
+          0.7935170618559292,
+          0.21206719192167328
+        ],
+        "q": [
+          0.0726924935487361,
+          -0.24185381328008643,
+          0.018173123387184027,
+          0.9674152531203455
+        ],
+        "pinch": 0,
+        "curl": [
+          0.05,
+          0.08,
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      "changes": [
+        [
+          986,
+          "bought.1.2"
+        ],
+        [
+          1052,
+          null
+        ]
+      ],
+      "other": null,
+      "blend": 0,
+      "second": null,
+      "lastRelease": [
+        "bought.1.2",
+        1052
+      ],
+      "extent": 0.4899999999999999,
+      "peakStep": 0.06745368781616026,
+      "peakHead": 0.01448469199018168,
+      "tracking": true,
+      "contacts": [
+        {
+          "what": "hit",
+          "id": "bought.1.2",
+          "at": [
+            0.08457844751989929,
+            1.20230175,
+            -0.4962587652625088
+          ],
+          "speed": 2.243950830809357,
+          "on": "Sal",
+          "tick": 1074
+        }
+      ],
+      "hit": {
+        "what": "hit",
+        "id": "bought.1.2",
+        "at": [
+          0.08457844751989929,
+          1.20230175,
+          -0.4962587652625088
+        ],
+        "speed": 2.243950830809357,
+        "on": "Sal",
+        "tick": 1074
+      },
+      "heard": [
+        {
+          "tick": 1074,
+          "by": "throw",
+          "what": "darts.throw_at_man"
+        }
+      ],
+      "events": [
+        {
+          "event": "use.darts.hit.sal",
+          "man": "Sal",
+          "moment": "G3.m03",
+          "raisedTick": 1075,
+          "dispatchedTick": 1075,
+          "givenTick": 1076
+        }
+      ],
+      "sound": [
+        [
+          1075,
+          "catch.palm",
+          "Sal"
+        ]
+      ],
+      "caught": [
+        "bought.1.2"
+      ],
+      "before": 0,
+      "after": 1,
+      "where": "away"
+    },
+    {
+      "mode": "same",
+      "lines": [
+        [
+          "A1.01",
+          120,
+          130
+        ],
+        [
+          "G1.01",
+          50,
+          220
+        ],
+        [
+          "C11.01",
+          707,
+          707
+        ],
+        [
+          "G3.01",
+          879,
+          891
+        ],
+        [
+          "A1.10",
+          956,
+          1116
+        ]
+      ],
+      "game": [],
+      "receipts": [
+        [
+          "darts",
+          2,
+          "house"
+        ]
+      ],
+      "id": "bought.1.2",
+      "launch": 1052,
+      "from": [
+        0.00004636255208333249,
+        1.1941892499999995,
+        0.3204421744791666
+      ],
+      "v": [
+        0.22492500624999998,
+        1.8615000000000004,
+        -2.2492500625
+      ],
+      "spare": {
+        "p": [
+          0.14370270301190147,
+          0.7935170618559292,
+          0.21206719192167328
+        ],
+        "q": [
+          0.0726924935487361,
+          -0.24185381328008643,
+          0.018173123387184027,
+          0.9674152531203455
+        ],
+        "pinch": 0,
+        "curl": [
+          0.05,
+          0.08,
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      "changes": [
+        [
+          986,
+          "bought.1.2"
+        ],
+        [
+          1052,
+          null
+        ],
+        [
+          1067,
+          "bought.1"
+        ],
+        [
+          1074,
+          null
+        ]
+      ],
+      "other": "bought.1",
+      "blend": 1,
+      "second": 1074,
+      "lastRelease": [
+        "bought.1",
+        1074
+      ],
+      "extent": 0.4899999999999999,
+      "peakStep": 0.06745368781616026,
+      "peakHead": 0.01448469199018168,
+      "tracking": true,
+      "contacts": [
+        {
+          "what": "hit",
+          "id": "bought.1.2",
+          "at": [
+            0.08457844751989929,
+            1.20230175,
+            -0.4962587652625088
+          ],
+          "speed": 2.243950830809357,
+          "on": "Sal",
+          "tick": 1074
+        },
+        {
+          "what": "landed",
+          "id": "bought.1",
+          "at": [
+            0.2,
+            0.746,
+            0.15
+          ],
+          "speed": 0.4905,
+          "on": "felt",
+          "tick": 1076
+        },
+        {
+          "what": "landed",
+          "id": "bought.1.2",
+          "at": [
+            0.5577571998383976,
+            0.006,
+            -0.5906710326472483
+          ],
+          "speed": 5.169000000000006,
+          "on": "floor",
+          "tick": 1095
+        },
+        {
+          "what": "left_table",
+          "id": "bought.1.2",
+          "at": [
+            0.6150661031113331,
+            0.006,
+            -0.60210574621547
+          ],
+          "speed": 1.1067612314548387,
+          "on": "floor",
+          "tick": 1098
+        }
+      ],
+      "hit": {
+        "what": "hit",
+        "id": "bought.1.2",
+        "at": [
+          0.08457844751989929,
+          1.20230175,
+          -0.4962587652625088
+        ],
+        "speed": 2.243950830809357,
+        "on": "Sal",
+        "tick": 1074
+      },
+      "heard": [],
+      "events": [],
+      "sound": [
+        [
+          1095,
+          "darts.bounce",
+          "floor"
+        ]
+      ],
+      "caught": [],
+      "before": 0,
+      "after": 0,
+      "where": "floor"
+    },
+    {
+      "mode": "earlier",
+      "lines": [
+        [
+          "A1.01",
+          120,
+          130
+        ],
+        [
+          "G1.01",
+          50,
+          220
+        ],
+        [
+          "C11.01",
+          707,
+          707
+        ],
+        [
+          "G3.01",
+          879,
+          891
+        ],
+        [
+          "A1.10",
+          956,
+          1116
+        ]
+      ],
+      "game": [],
+      "receipts": [
+        [
+          "darts",
+          2,
+          "house"
+        ]
+      ],
+      "id": "bought.1.2",
+      "launch": 1052,
+      "from": [
+        0.00004636255208333249,
+        1.1941892499999995,
+        0.3204421744791666
+      ],
+      "v": [
+        0.22492500624999998,
+        1.8615000000000004,
+        -2.2492500625
+      ],
+      "spare": {
+        "p": [
+          0.14370270301190147,
+          0.7935170618559292,
+          0.21206719192167328
+        ],
+        "q": [
+          0.0726924935487361,
+          -0.24185381328008643,
+          0.018173123387184027,
+          0.9674152531203455
+        ],
+        "pinch": 0,
+        "curl": [
+          0.05,
+          0.08,
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      "changes": [
+        [
+          986,
+          "bought.1.2"
+        ],
+        [
+          1052,
+          null
+        ],
+        [
+          1065,
+          "bought.1"
+        ],
+        [
+          1072,
+          null
+        ]
+      ],
+      "other": "bought.1",
+      "blend": 1,
+      "second": 1072,
+      "lastRelease": [
+        "bought.1",
+        1072
+      ],
+      "extent": 0.4899999999999999,
+      "peakStep": 0.06745368781616026,
+      "peakHead": 0.01448469199018168,
+      "tracking": true,
+      "contacts": [
+        {
+          "what": "landed",
+          "id": "bought.1",
+          "at": [
+            0.2,
+            0.746,
+            0.15
+          ],
+          "speed": 0.4905,
+          "on": "felt",
+          "tick": 1074
+        },
+        {
+          "what": "hit",
+          "id": "bought.1.2",
+          "at": [
+            0.08457844751989929,
+            1.20230175,
+            -0.4962587652625088
+          ],
+          "speed": 2.243950830809357,
+          "on": "Sal",
+          "tick": 1074
+        },
+        {
+          "what": "landed",
+          "id": "bought.1.2",
+          "at": [
+            0.5577571998383976,
+            0.006,
+            -0.5906710326472483
+          ],
+          "speed": 5.169000000000006,
+          "on": "floor",
+          "tick": 1095
+        },
+        {
+          "what": "left_table",
+          "id": "bought.1.2",
+          "at": [
+            0.6150661031113331,
+            0.006,
+            -0.60210574621547
+          ],
+          "speed": 1.1067612314548387,
+          "on": "floor",
+          "tick": 1098
+        }
+      ],
+      "hit": {
+        "what": "hit",
+        "id": "bought.1.2",
+        "at": [
+          0.08457844751989929,
+          1.20230175,
+          -0.4962587652625088
+        ],
+        "speed": 2.243950830809357,
+        "on": "Sal",
+        "tick": 1074
+      },
+      "heard": [],
+      "events": [],
+      "sound": [
+        [
+          1095,
+          "darts.bounce",
+          "floor"
+        ]
+      ],
+      "caught": [],
+      "before": 0,
+      "after": 0,
+      "where": "floor"
+    }
+  ],
+  "knock": [
+    {
+      "man": "Sal",
+      "events": [
+        {
+          "kind": "ante_paid",
+          "seat": "Donnie",
+          "stacks": 1,
+          "dollars": 10,
+          "allIn": false,
+          "tick": 324,
+          "hand": 1
+        },
+        {
+          "kind": "ante_paid",
+          "seat": "Vince",
+          "stacks": 1,
+          "dollars": 10,
+          "allIn": false,
+          "tick": 354,
+          "hand": 1
+        },
+        {
+          "kind": "ante_paid",
+          "seat": "Sal",
+          "stacks": 1,
+          "dollars": 10,
+          "allIn": false,
+          "tick": 384,
+          "hand": 1
+        },
+        {
+          "kind": "ante_paid",
+          "seat": "You",
+          "stacks": 1,
+          "dollars": 10,
+          "allIn": false,
+          "tick": 790,
+          "hand": 1
+        },
+        {
+          "kind": "move",
+          "seat": "Donnie",
+          "round": "before_draw",
+          "move": "check",
+          "stacks": 0,
+          "dollars": 0,
+          "lastRaiseAllowed": false,
+          "allIn": false,
+          "raisedWhose": null,
+          "foldedWhenCheckWasFree": false,
+          "stacksSlidBack": 0,
+          "why": {
+            "code": "weak_checks",
+            "words": "he holds less than a pair and no bluff came up, so he checks"
+          },
+          "tick": 1605,
+          "hand": 1
+        },
+        {
+          "kind": "money_spent",
+          "to": "house",
+          "stacks": 2,
+          "dollars": 20,
+          "what": "darts",
+          "tick": 2139,
+          "hand": 1
+        },
+        {
+          "kind": "move",
+          "seat": "You",
+          "round": "before_draw",
+          "move": "check",
+          "stacks": 0,
+          "dollars": 0,
+          "lastRaiseAllowed": false,
+          "allIn": false,
+          "raisedWhose": null,
+          "foldedWhenCheckWasFree": false,
+          "stacksSlidBack": 0,
+          "why": null,
+          "tick": 3137,
+          "hand": 1
+        },
+        {
+          "kind": "move",
+          "seat": "Vince",
+          "round": "before_draw",
+          "move": "check",
+          "stacks": 0,
+          "dollars": 0,
+          "lastRaiseAllowed": false,
+          "allIn": false,
+          "raisedWhose": null,
+          "foldedWhenCheckWasFree": false,
+          "stacksSlidBack": 0,
+          "why": {
+            "code": "weak_checks",
+            "words": "he holds less than a pair and no bluff came up, so he checks"
+          },
+          "tick": 3312,
+          "hand": 1
+        },
+        {
+          "kind": "move",
+          "seat": "Sal",
+          "round": "before_draw",
+          "move": "check",
+          "stacks": 0,
+          "dollars": 0,
+          "lastRaiseAllowed": false,
+          "allIn": false,
+          "raisedWhose": null,
+          "foldedWhenCheckWasFree": false,
+          "stacksSlidBack": 0,
+          "why": {
+            "code": "pair_checks",
+            "words": "he holds one pair and checks: this is not one of his loose hands"
+          },
+          "tick": 3474,
+          "hand": 1
+        },
+        {
+          "kind": "cards_swapped",
+          "seat": "Donnie",
+          "count": 1,
+          "why": {
+            "code": "open_straight",
+            "words": "he holds four in a row, open at both ends, and takes one for the straight"
+          },
+          "tick": 3756,
+          "hand": 1
+        }
+      ],
+      "moves": [
+        [
+          791,
+          {
+            "do": "push_stacks",
+            "stacks": 1
+          }
+        ],
+        [
+          1684,
+          {
+            "do": "thing",
+            "name": "buy.card",
+            "man": null,
+            "happenedTick": 1682
+          }
+        ],
+        [
+          2631,
+          {
+            "do": "thing",
+            "name": "stare.start",
+            "man": "Sal",
+            "happenedTick": 2630
+          }
+        ],
+        [
+          2670,
+          {
+            "do": "thing",
+            "name": "stare.end",
+            "man": "Sal",
+            "happenedTick": 2669
+          }
+        ],
+        [
+          2673,
+          {
+            "do": "thing",
+            "name": "buy.darts",
+            "man": null,
+            "happenedTick": 2671
+          }
+        ],
+        [
+          3041,
+          {
+            "do": "thing",
+            "name": "use.darts.hit.sal",
+            "man": "Sal",
+            "happenedTick": 3039
+          }
+        ],
+        [
+          3138,
+          {
+            "do": "knock"
+          }
+        ]
+      ],
+      "shots": [
+        [
+          3013,
+          "bought.1"
+        ]
+      ],
+      "hits": [
+        [
+          3039,
+          "bought.1",
+          "Sal"
+        ]
+      ],
+      "uses": [
+        "use.darts.hit.sal"
+      ],
+      "sound": "catch.palm",
+      "audible": true,
+      "atKnock": {
+        "tick": 3116,
+        "cards": "5:s,8:h,4:s,13:d,12:h",
+        "pot": 40,
+        "money": 170,
+        "call": 0
+      },
+      "draw": {
+        "tick": 3757,
+        "cards": "5:s,8:h,4:s,13:d,12:h",
+        "pot": 40,
+        "money": 170
+      },
+      "pass": true
+    },
+    {
+      "man": "Donnie",
+      "events": [
+        {
+          "kind": "ante_paid",
+          "seat": "Donnie",
+          "stacks": 1,
+          "dollars": 10,
+          "allIn": false,
+          "tick": 324,
+          "hand": 1
+        },
+        {
+          "kind": "ante_paid",
+          "seat": "Vince",
+          "stacks": 1,
+          "dollars": 10,
+          "allIn": false,
+          "tick": 354,
+          "hand": 1
+        },
+        {
+          "kind": "ante_paid",
+          "seat": "Sal",
+          "stacks": 1,
+          "dollars": 10,
+          "allIn": false,
+          "tick": 384,
+          "hand": 1
+        },
+        {
+          "kind": "ante_paid",
+          "seat": "You",
+          "stacks": 1,
+          "dollars": 10,
+          "allIn": false,
+          "tick": 790,
+          "hand": 1
+        },
+        {
+          "kind": "move",
+          "seat": "Donnie",
+          "round": "before_draw",
+          "move": "check",
+          "stacks": 0,
+          "dollars": 0,
+          "lastRaiseAllowed": false,
+          "allIn": false,
+          "raisedWhose": null,
+          "foldedWhenCheckWasFree": false,
+          "stacksSlidBack": 0,
+          "why": {
+            "code": "weak_checks",
+            "words": "he holds less than a pair and no bluff came up, so he checks"
+          },
+          "tick": 1605,
+          "hand": 1
+        },
+        {
+          "kind": "money_spent",
+          "to": "house",
+          "stacks": 2,
+          "dollars": 20,
+          "what": "darts",
+          "tick": 2139,
+          "hand": 1
+        },
+        {
+          "kind": "move",
+          "seat": "You",
+          "round": "before_draw",
+          "move": "check",
+          "stacks": 0,
+          "dollars": 0,
+          "lastRaiseAllowed": false,
+          "allIn": false,
+          "raisedWhose": null,
+          "foldedWhenCheckWasFree": false,
+          "stacksSlidBack": 0,
+          "why": null,
+          "tick": 3122,
+          "hand": 1
+        },
+        {
+          "kind": "move",
+          "seat": "Vince",
+          "round": "before_draw",
+          "move": "check",
+          "stacks": 0,
+          "dollars": 0,
+          "lastRaiseAllowed": false,
+          "allIn": false,
+          "raisedWhose": null,
+          "foldedWhenCheckWasFree": false,
+          "stacksSlidBack": 0,
+          "why": {
+            "code": "weak_checks",
+            "words": "he holds less than a pair and no bluff came up, so he checks"
+          },
+          "tick": 3343,
+          "hand": 1
+        },
+        {
+          "kind": "move",
+          "seat": "Sal",
+          "round": "before_draw",
+          "move": "check",
+          "stacks": 0,
+          "dollars": 0,
+          "lastRaiseAllowed": false,
+          "allIn": false,
+          "raisedWhose": null,
+          "foldedWhenCheckWasFree": false,
+          "stacksSlidBack": 0,
+          "why": {
+            "code": "pair_checks",
+            "words": "he holds one pair and checks: this is not one of his loose hands"
+          },
+          "tick": 3505,
+          "hand": 1
+        },
+        {
+          "kind": "cards_swapped",
+          "seat": "Donnie",
+          "count": 1,
+          "why": {
+            "code": "open_straight",
+            "words": "he holds four in a row, open at both ends, and takes one for the straight"
+          },
+          "tick": 3787,
+          "hand": 1
+        }
+      ],
+      "moves": [
+        [
+          791,
+          {
+            "do": "push_stacks",
+            "stacks": 1
+          }
+        ],
+        [
+          1684,
+          {
+            "do": "thing",
+            "name": "buy.card",
+            "man": null,
+            "happenedTick": 1682
+          }
+        ],
+        [
+          2631,
+          {
+            "do": "thing",
+            "name": "stare.start",
+            "man": "Sal",
+            "happenedTick": 2630
+          }
+        ],
+        [
+          2670,
+          {
+            "do": "thing",
+            "name": "stare.end",
+            "man": "Sal",
+            "happenedTick": 2669
+          }
+        ],
+        [
+          2673,
+          {
+            "do": "thing",
+            "name": "buy.darts",
+            "man": null,
+            "happenedTick": 2671
+          }
+        ],
+        [
+          3026,
+          {
+            "do": "thing",
+            "name": "use.darts.hit.donnie",
+            "man": "Donnie",
+            "happenedTick": 3024
+          }
+        ],
+        [
+          3123,
+          {
+            "do": "knock"
+          }
+        ]
+      ],
+      "shots": [
+        [
+          3014,
+          "bought.1"
+        ]
+      ],
+      "hits": [
+        [
+          3025,
+          "bought.1",
+          "Donnie"
+        ]
+      ],
+      "uses": [
+        "use.darts.hit.donnie"
+      ],
+      "sound": "darts.bounce",
+      "audible": true,
+      "atKnock": {
+        "tick": 3077,
+        "cards": "5:s,8:h,4:s,13:d,12:h",
+        "pot": 40,
+        "money": 170,
+        "call": 0
+      },
+      "draw": {
+        "tick": 3788,
+        "cards": "5:s,8:h,4:s,13:d,12:h",
+        "pot": 40,
+        "money": 170
+      },
+      "pass": true
+    }
+  ]
+}
