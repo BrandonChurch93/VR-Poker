@@ -1741,3 +1741,6 @@ B9136: 210d1bf0b3 is in that ancestry and on the lead's exclusion list; a consol
 
 - 8:38 PM B13718 private RAM only. MEASURED overlay try 1 (system.ts) wider run: 12 files, 11 passed, 149 tests passed; engine.deck-hands 6 failed = ENOENT sal-body.rough.glb in the sparse RAM tree (setup, NOT RUN as a test).
 - 8:38 PM MEASURED my first release experiment never held the glass (lag 100.9 mm at return) and printed the same 16 rows on both system.ts; it says nothing about the extra ticks. Redoing. Tries used 1 of 3. A real headset is UNKNOWN.
+
+- 8:49 PM B13738 pack laid in RAM store: 06bd6f3f9f61850443fa8018338ffbabf51f3300, tree 6d65ab35, approved 4af43bbc; my RAM tree's 649 src+helper files match it by blob hash (MEASURED).
+- 8:49 PM MEASURED seed 13 exit arc on that base, print-only, 8 rows (lean x +/-0.11 m, joints/controller, explicit/raw): stock joints +0.11 left hand 37.272 mm in one tick (explicit t172, raw t171); with the try-1 system.ts diff peak 36.074, none over; the other 6 rows identical on both; run-again, input replay and mouse load at ticks 1-7 all without a first difference. Private RAM only. A real headset is UNKNOWN.
