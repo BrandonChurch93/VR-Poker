@@ -25,7 +25,8 @@ const cuts = [
 const k = config.clock.tickHz/config.clock.puppetStepHz;
 const name = (man:string,zone:string) => "use.clippers."+zone+"."+man.toLowerCase();
 
-it("uses delivered clippers at zero cash, observes the three acts and plays the keys hand out", async ({task}) => {
+for (const route of ["three men","Donnie only"] as const)
+it(route+": uses delivered clippers at zero cash and plays the keys hand out", async ({task}) => {
   await readTheList();
   const n = startNight({mode:"live",seed:1,byHands:true,autoplay:false});
   const w = n.engine.world, shop = n.set.shop, keys = pokerKeys();
@@ -34,12 +35,12 @@ it("uses delivered clippers at zero cash, observes the three acts and plays the 
   const queue:string[] = [], inputs:[number,string,string|undefined][] = [];
   const events:GameEvent[] = [], lines:SpokenLine[] = [], other:[number,string,number|undefined,number][] = [];
   const speech = new Map<string,number[]>(), captions = new Map<string,number[]>(), placed = new Map<string,number[]>();
-  const actions = cuts.map(([man,zone,moment,id,steps])=>({
+  const actions = cuts.slice(0,route==="three men"?3:1).map(([man,zone,moment,id,steps])=>({
     man,zone,moment,id,steps,event:name(man,zone),receipt:-1,active:[] as number[],peak:[] as number[],
     poses:[] as number[],both:[] as number[],bookings:[] as unknown[],seenAt:-1,
   }));
-  const sal:unknown[] = [], played:string[] = [];
-  const trace = {seed:w.seed,inputs,other,played,sal,offer:-1,through:-1,ringInPot:-1,stage:"orders"};
+  const sal:number[] = [], played:string[] = [], body:[number,string,number,number][] = [];
+  const trace = {route,seed:w.seed,inputs,other,played,sal,body,offer:-1,through:-1,ringInPot:-1,stage:"orders"};
   Object.assign(task.meta,{trace});
   let play = false;
   n.setSource({name:"scripted",at(tick,world) {
@@ -77,8 +78,8 @@ it("uses delivered clippers at zero cash, observes the three acts and plays the 
     }
     if (trace.offer<0) return;
     const s = w.men.Sal;
-    if (s.action==="act G5.04" && s.actionSince===w.tick)
-      sal.push([s.action,s.actionSince,s.actionUntil]);
+    if(body.at(-1)?.[2]!==s.actionSince) body.push([w.tick,s.action,s.actionSince,s.actionUntil]);
+    if(s.action==="act G5.04") sal.push(w.tick);
     for (const a of actions) {
       const state = w.men[a.man], g = state.gesture;
       if (state.replies?.seen[a.id]!=null) a.receipt=state.replies.seen[a.id];
@@ -126,16 +127,20 @@ it("uses delivered clippers at zero cash, observes the three acts and plays the 
     assert.equal(w.game.view!.seats.You.dollars,0);
     assert.equal(w.game.pending?.what,"stake_keys");
     trace.stage="cut";
-    queue.push(usePress({item:"clippers",kind:"switch_on"})); step();
-    for(const a of actions) {
+    // Public shop.use accepts switch_on, cut and switch_off. Keep the same
+    // 240-tick cadence and stake tick, including empty slots in the control.
+    for(let slot=0;slot<3;slot++) {
+      const a=actions[slot];
+      if(!a) { for(let i=0;i<240;i++) step(); continue; }
+      queue.push(usePress({item:"clippers",kind:"switch_on"})); step();
       assert.equal(w.game.view!.stage,"keys_offer");
       queue.push(usePress({item:"clippers",kind:"cut",man:a.man,zone:a.zone}));
       step();
       for(let i=0;i<18;i++) step();
-      queue.push(usePress({item:"clippers",kind:"left_hair"})); step();
-      for(let i=0;i<220;i++) step();
+      queue.push(usePress({item:"clippers",kind:"switch_off"})); step();
+      for(let i=0;i<219;i++) step();
     }
-    queue.push(usePress({item:"clippers",kind:"switch_off"})); step();
+    step(); step();
     Object.assign(trace,{hair:{...shop.engine().recovery.hair},temper:{...w.shop.temper}});
     assert.equal(w.game.view!.stage,"keys_offer");
     trace.stage="play-out";
@@ -183,12 +188,14 @@ it("uses delivered clippers at zero cash, observes the three acts and plays the 
     }
     check(sal.length>0,"G5.04 eye wipe");
     const hair=shop.engine().recovery.hair;
-    check(hair.donnieMulletCut && hair.vinceHairCut && hair.salSidesCut,"hair cut");
+    check(hair.donnieMulletCut && hair.vinceHairCut===(route==="three men") &&
+      hair.salSidesCut===(route==="three men"),"hair cut");
     Object.assign(trace,{errors});
     assert.deepEqual(errors,[]);
     trace.stage="complete";
   } finally {
     Object.assign(trace,{
+      talkNotes:n.set.talk.talk()!.takeNotes().filter(a=>a.moment?.startsWith("G5.")),
       actions:actions.map(a=>({...a,active:span(a.active),peak:span(a.peak),poses:span(a.poses),both:span(a.both)})),
       events:events.filter(a=>a.kind!=="line_said"),dispatched:shop.dispatchedEvents(),refused:shop.refusedPresses(),
       lines:lines.map(l=>({...l,speech:span(speech.get(l.lineId)!),captions:span(captions.get(l.lineId)!),placed:span(placed.get(l.lineId)!)})),
