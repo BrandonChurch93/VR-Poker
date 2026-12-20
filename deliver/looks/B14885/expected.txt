@@ -1,0 +1,20 @@
+EXPECTED
+478354a5b860175f1e2cdcd91d4d7bb4d22059d6
+5c0297f9eb154ed45ef79b54274ec324c58abd4e
+02c4f13a514960058089a25beaec80b9059605d0
+:100644 100644 7558ea5b2fd14c9b2c83629befb3113582c49819 bd188f308074e8a65f676fc582ac2215614eba97 M	src/shop/engine.ts
+:100644 100644 14d7760a2df67d65fcbbedc4a3b446bc0bca5519 7615891219917ff1b16a77188278ff4aabf57a03 M	src/shop/hears.ts
+:100644 100644 8bcf49a89d0015f7838ea92f716eeda6fc327479 d8377dca91bddd232e1357d23e5980a61648a2c8 M	src/shop/laststep.ts
+:100644 100644 094ee54a013f7e3f52c9d38610bc5a4d05ca5416 95908d58a93e60e98d70f0c02930d0fa45c03187 M	src/shop/system.ts
+:100644 100644 73b57446d32638cb458d5098322d363186513131 33fffa9374a10994e00c40cb63afe4f83a912d2e M	src/shop/temper.ts
+:000000 100644 0000000000000000000000000000000000000000 efa3ba99e5b56019d7e17bc5ee22b547d3aef185 A	tests/paid-glass-b14881/pour.test.ts
+:000000 100644 0000000000000000000000000000000000000000 3eb31dc6e103ca1ff725aa2c1886de0bc1daccdf A	tests/paid-glass-b14881/source.test.ts
+be1eb8c547f088e14ba5b55b80b507572fba4526
+ src/shop/engine.ts                     |  21 +++-
+ src/shop/hears.ts                      |   5 +-
+ src/shop/laststep.ts                   |  11 ++-
+ src/shop/system.ts                     |   2 +-
+ src/shop/temper.ts                     |   4 +-
+ tests/paid-glass-b14881/pour.test.ts   | 175 +++++++++++++++++++++++++++++++++
+ tests/paid-glass-b14881/source.test.ts |  64 ++++++++++++
+ 7 files changed, 273 insertions(+), 9 deletions(-)

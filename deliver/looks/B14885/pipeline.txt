@@ -1,0 +1,21 @@
+Filesystem     1K-blocks     Used Available Use% Mounted on
+/dev/root       25793428 19533640   5981792  77% /
+fb08a312a129f62582215b04d46df89723c2fa95
+07ba380a699e6a1ae25d1da392dbaebce936b754
+c0f56f73d5e2043948a3c1b8ff100dbe1e3ef15d
+07ba380a699e6a1ae25d1da392dbaebce936b754
+audio
+config
+kit
+out/night
+parts
+pipeline
+public
+script
+scripts
+sound
+src
+tests
+tools
+11730 0
+Sun Dec 20 23:00:31 UTC 2026
