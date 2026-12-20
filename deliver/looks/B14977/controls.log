@@ -1,0 +1,37 @@
+2026-12-20T16:55:18-07:00
+86d319eccf78dbb874e4fa969b08b30b5405ec88
+3236c82aa7d0dfc60281ccc95e43ff902ba14a10
+CLEAN
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20377567232 5750235136  78% /
+120s estimate 240s cap node_modules/.bin/vitest run --maxWorkers=1 --reporter=verbose tests/floor-cash-visible/visible.test.ts tests/return-lift/probe.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/h96
+
+ ✓ |unit| tests/floor-cash-visible/visible.test.ts > rough: the same ten is drawn once at every physical pose from floor through launch and rest 3982ms
+ ✓ |unit| tests/floor-cash-visible/visible.test.ts > rough: a seek to release needs no prior draw; unstamped top-ups stay hidden 541ms
+ ✓ |unit| tests/floor-cash-visible/visible.test.ts > film: the same ten is drawn once at every physical pose from floor through launch and rest 4745ms
+ ✓ |unit| tests/floor-cash-visible/visible.test.ts > film: a seek to release needs no prior draw; unstamped top-ups stay hidden 2727ms
+ ✓ |unit| tests/floor-cash-visible/visible.test.ts > no release marker survives payment, direct placement or a skipped launch step 2ms
+ ✓ |unit| tests/return-lift/probe.test.ts > a free ten lifts from (1.667381, 0.969704) to the unchanged throw 12ms
+ ✓ |unit| tests/return-lift/probe.test.ts > a free ten lifts from (-1.177657, 1.218568) to the unchanged throw 6ms
+ ✓ |unit| tests/return-lift/probe.test.ts > a free ten lifts from (0.717031, -1.350301) to the unchanged throw 4ms
+ ✓ |unit| tests/return-lift/probe.test.ts > a free ten lifts from (1.643951, 0.965057) to the unchanged throw 4ms
+ ✓ |unit| tests/return-lift/probe.test.ts > a free ten lifts from (0.4, 0.55) to the unchanged throw 4ms
+ ✓ |unit| tests/return-lift/probe.test.ts > a free ten lifts from (-0.4, 0.55) to the unchanged throw 4ms
+ ✓ |unit| tests/return-lift/probe.test.ts > a free ten lifts from (0.33, 0.94) to the unchanged throw 3ms
+ ✓ |unit| tests/return-lift/probe.test.ts > a free ten lifts from (-0.33, 0.94) to the unchanged throw 3ms
+ ✓ |unit| tests/return-lift/probe.test.ts > a free ten lifts from (-0.55, -0.39) to the unchanged throw 4ms
+ ✓ |unit| tests/return-lift/probe.test.ts > a free ten lifts from (-1, 1.08) to the unchanged throw 5ms
+ ✓ |unit| tests/return-lift/probe.test.ts > a free ten lifts from (2.361112, 1.915639) to the unchanged throw 4ms
+ ✓ |unit| tests/return-lift/probe.test.ts > a free ten lifts from (-1.159818, 1.91155) to the unchanged throw 5ms
+ ✓ |unit| tests/return-lift/probe.test.ts > slides an overhanging corner out along the boards before lifting it over the rail 12ms
+
+ Test Files  2 passed (2)
+      Tests  18 passed (18)
+   Start at  16:55:20
+   Duration  16.71s (transform 3.11s, setup 0ms, import 4.26s, tests 12.11s, environment 0ms)
+
+EXIT:0
+2026-12-20T16:55:37-07:00
+CLEAN

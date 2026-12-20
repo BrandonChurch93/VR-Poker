@@ -1,0 +1,38 @@
+8dbc489c426a2e03a72cf280bca3b5bd2347cb0d
+100644 blob e60f726690e427bc37037cfca85d5cfeb566a658	tests/floor-cash-visible/visible.test.ts
+100644 blob 83a5d1c2b393bb4390d7d4cffc90e63c3b9a6614	tests/men.return-hand.test.ts
+100644 blob 0d5d8c6373bf4df11b94b3cd6f33b4880cf004ed	tests/return-lift/probe.test.ts
+100644 blob 2fb2084325d3d290102f5b715d45ab35b1020eef	tests/room.shaders.test.ts
+81da318dac8be5fe94ceabc0c887db557b8eeb94
+100644 blob 6463a932f9f90aea1c8409720f6bb65911b72cc9	tests/B14977/precontact.test.ts
+100644 blob e60f726690e427bc37037cfca85d5cfeb566a658	tests/floor-cash-visible/visible.test.ts
+100644 blob 83a5d1c2b393bb4390d7d4cffc90e63c3b9a6614	tests/men.return-hand.test.ts
+100644 blob 0d5d8c6373bf4df11b94b3cd6f33b4880cf004ed	tests/return-lift/probe.test.ts
+100644 blob 2fb2084325d3d290102f5b715d45ab35b1020eef	tests/room.shaders.test.ts
+86d319eccf78dbb874e4fa969b08b30b5405ec88
+100644 blob 6463a932f9f90aea1c8409720f6bb65911b72cc9	tests/B14977/precontact.test.ts
+100644 blob f1e64ea75ed883f6cfadc7d97abd7c9e5dc2da08	tests/B14977/reservation.test.ts
+100644 blob e60f726690e427bc37037cfca85d5cfeb566a658	tests/floor-cash-visible/visible.test.ts
+100644 blob 83a5d1c2b393bb4390d7d4cffc90e63c3b9a6614	tests/men.return-hand.test.ts
+100644 blob 0d5d8c6373bf4df11b94b3cd6f33b4880cf004ed	tests/return-lift/probe.test.ts
+100644 blob 2fb2084325d3d290102f5b715d45ab35b1020eef	tests/room.shaders.test.ts
+    77	      assert.equal(w.things.list.filter(o => o.id === t.id).length, 1);
+    78	      assert(!w.hands.left.holds && !w.hands.right.holds && !t.heldBy);
+    79	      const rows = draw(w, t.id);
+    80	      assert.equal(rows.length, 1, "visible rows at " + w.tick);
+    81	      const [x, y, z] = rows[0]!;
+    82	      assert(Math.hypot(x - t.p[0], y - t.p[1], z - t.p[2]) < 1e-6);
+    83	      assert(Math.hypot(x - last[0], y - last[1], z - last[2]) < 0.051);
+    84	      last = [x, y, z];
+    85	      if (w.tick === 1509) assert.equal(t.where, "floor");
+    86	      if (w.tick >= 1510 && w.tick <= 1557) {
+    87	        assert.equal(t.where, "man");
+    88	        assert.equal(t.data.pathT0, 1556);
+    89	        assert.equal(w.men.Donnie.handback?.id, t.id);
+    90	      }
+    91	      assert.equal(t.data.stackLiftEnd, w.tick === 1557 ? true : undefined);
+    92	      if (w.tick === 1557) expect(t.p).toEqual([t.data.fromX, t.data.fromY, t.data.fromZ]);
+    93	      if (w.tick === 1558) assert.equal(t.where, "air");
+    94	      if (w.tick === 1600) assert(t.where === "table" && t.asleep);
+    95	    }
+diff-check:0

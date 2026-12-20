@@ -1,0 +1,24 @@
+2026-12-20T16:56:04-07:00
+86d319eccf78dbb874e4fa969b08b30b5405ec88
+3236c82aa7d0dfc60281ccc95e43ff902ba14a10
+CLEAN
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20402130944 5725671424  79% /
+60s estimate 120s cap node_modules/.bin/vitest run --maxWorkers=1 --reporter=verbose tests/men.return-hand.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/h96
+
+ ✓ |unit| tests/men.return-hand.test.ts > Sal never lends the same arm to two returns 429ms
+ ✓ |unit| tests/men.return-hand.test.ts > Vince never lends the same arm to two returns 41ms
+ ✓ |unit| tests/men.return-hand.test.ts > Sal puts the glass down before reaching for a stray, without delaying the card 29ms
+ ✓ |unit| tests/men.return-hand.test.ts > Vince puts the glass down before reaching for a stray, without delaying the card 11ms
+ ✓ |unit| tests/men.return-hand.test.ts > Donnie puts the glass down before reaching for a stray, without delaying the card 18ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  16:56:07
+   Duration  3.87s (transform 2.50s, setup 0ms, import 3.10s, tests 531ms, environment 0ms)
+
+EXIT:0
+2026-12-20T16:56:11-07:00
+CLEAN

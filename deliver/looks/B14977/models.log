@@ -1,0 +1,39 @@
+Sun Dec 20 23:55:02 UTC 2026
+86d319eccf78dbb874e4fa969b08b30b5405ec88
+3236c82aa7d0dfc60281ccc95e43ff902ba14a10
+100644 000a00befef02b7f31ce916487317b25dd964ad0 0	public/assets/men/vince-body.film.glb
+100644 d5e9b31128f21b48d5b007da7c3d808ba3a89549 0	public/assets/men/vince-body.rough.glb
+100644 4bcaaff2541e780a61e9c549424e8c0e0a355568 0	public/assets/men/vince-head.film.glb
+100644 b8de1b3f95d5de4ba7b3567688b892013957f8fc 0	public/assets/men/vince-head.rough.glb
+61eb41df97b45f790b5b9bff88ea70a9288e5a5c07bcb204dbf1a563de1bd5b7  public/assets/men/vince-body.film.glb
+968dadd0f8a57101db1a9c90291b3c24121e2c27530958b3ba929958c6cd67dd  public/assets/men/vince-body.rough.glb
+29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843  public/assets/men/vince-head.film.glb
+cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f  public/assets/men/vince-head.rough.glb
+public/assets/men/vince-body.film.glb { generator: 'Khronos glTF Blender I/O v5.3.43', version: '2.0' } [
+  'vince_belt',
+  'vince_body',
+  'vince_buckle',
+  'vince_buttons',
+  'vince_jacket',
+  'vince_shoes',
+  'vince_standin_head',
+  'vince_trousers',
+  'vince_turtleneck'
+]
+public/assets/men/vince-body.rough.glb { generator: 'Khronos glTF Blender I/O v5.3.43', version: '2.0' } [ 'vince_standin_head', 'vince_jacket', 'vince_body' ]
+public/assets/men/vince-head.film.glb { version: '2.0', generator: 'pipeline/heads/vince/tripo/fit_head.py' } [ 'eyeball_L', 'eyeball_R', 'toothpick', 'head' ]
+public/assets/men/vince-head.rough.glb { version: '2.0', generator: 'pipeline/heads/vince/tripo/fit_head.py' } [ 'eyeball_L', 'eyeball_R', 'toothpick', 'head' ]
+export const seatThree = async (tier: Tier, reach = true): Promise<SeatedMen> => {
+  const held = new Map<string, unknown>();
+  const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
+  const file = (man: string, part: string): string => repoPath("public", "assets", "men", `${man}-${part}.${tier}.glb`);
+  const sal = await joinFromDisk(tier);
+  seatSal(sal, config);
+  const vb = await parseGlb(file("vince", "body")), vh = await parseGlb(file("vince", "head"));
+  const vince = joinVince({ config, body: vb.scene, animations: vb.animations, tier, head: headOf("Vince", tier, vh.scene), lines } as never);
+  seatVince(vince, config);
+  standinHead: THREE.Object3D;
+  const standinHead = options.body.getObjectByName(STANDIN_HEAD_NAME);
+  if (!standinHead) throw new Error(`built Vince: the body's file holds no stand-in head named ${STANDIN_HEAD_NAME}`);
+    standinHead.removeFromParent();
+  const man: BuiltVince = { root, body, head, standinHead, stepped: options.stepped !== false, reach: null, props, names, sips, clips, bones, drawAt, pose, showNow: poseDrawn, dispose };
