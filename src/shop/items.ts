@@ -636,8 +636,13 @@ export const applyItemUseAction = (
         applyFrost(recovery, man, tick, c);
         return { event: `use.extinguisher.blast.${manKey(man)}`, heldItem };
       });
-      if (action.kind === "sweep")
+      if (action.kind === "sweep") {
+        // A physical sweep with no man is contact with the burning tip.
+        // Do not replay the squeeze, frost a bystander or raise a new event.
+        if (recovery.room.extinguisherBlasting && action.men?.length === 0)
+          recovery.room.flareLitUntilTick = null;
         return { events: recovery.room.extinguisherBlasting ? frost() : [], sounds, notes };
+      }
       recovery.room.extinguisherBlasting = true;
       sounds.push({ id: "ext.start", tick, source: "extinguisher" });
       // A loop (sound/sounds.json), so it carries loop: a squeeze held longer than its file went on in silence (B3517 (5)).
