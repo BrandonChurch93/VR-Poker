@@ -1,0 +1,32 @@
+{
+  id: 'beer_bottle.0',
+  pop: 4712,
+  cap: 'cap.3',
+  contactTicks: 15,
+  maxGapMM: 53.42518588914781,
+  lastGapMM: 18.84859052794136
+}
+{
+  hand: 'left',
+  grab: 5122,
+  free: 5449,
+  asleep: 5458,
+  at: [ 0.1507989, 0.742, 0.2794981 ]
+}
+{ hand: 'left', retake: 5241, checked: 7837, ticks: 7824 }
+{
+  id: 'beer_bottle.0',
+  pop: 4712,
+  cap: 'cap.3',
+  contactTicks: 15,
+  maxGapMM: 53.42518588914781,
+  lastGapMM: 18.84859052794136
+}
+{
+  hand: 'right',
+  grab: 5134,
+  free: 5461,
+  asleep: 5470,
+  at: [ 0.1399381, 0.742, 0.3212122 ]
+}
+{ hand: 'right', retake: 5253, checked: 7861, ticks: 7853 }
