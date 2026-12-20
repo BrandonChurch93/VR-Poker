@@ -24,7 +24,7 @@ import type { AudioPackNotice } from "../core/packs";
 import { canFetchLooseAudio, fetchPackedAudio, getWatchedAudioTransfers, getWatchedListTransfers, hasPackedOpening, hasSeparateAudioPack, onPageBroughtBack, packListStills, packListStoodStill, packsGeneration, pageShutDown, probeStandsForNoPacks, watchAudioPackStalls, watchListStalls, watchPageShutdown } from "../core/packs";
 import type { FrameInfo, System, World } from "../core/world";
 import type { AudioLike } from "./audio-types";
-import { purchaseReader } from "./purchases";
+import { paidLead, purchaseReader } from "./purchases";
 import { createLoader, MANIFEST_URL, PackedAudioUnavailable, statsLine as lineOf, type Loader, type LoaderDeps, type SoundStart } from "./loader";
 import { lineSecondsFrom, lineTimingFrom, readManifest, type LineTiming, type Manifest } from "./manifest";
 import { checkBands, createPlayer, type Player } from "./player";
@@ -223,7 +223,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     const held = loader;
     if (sat && world.mode === "live") {
       const lines = purchaseLines(world.shop);
-      if (lines) held.preferPurchases(lines);
+      if (lines) held.preferPurchases(lines, lines.length ? paidLead(world.shop, world.game?.view?.nightNumber ?? 0) : undefined);
     }
     const wanted = pageWants(world, { fileState: (id) => held.fileState(id), clock, config: c, linesSetOff, soundsWanted });
     if (wanted.length) loader.want(wanted);
