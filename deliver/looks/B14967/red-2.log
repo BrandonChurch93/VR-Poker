@@ -1,0 +1,43 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/reset14967[39m
+
+[90mstdout[2m | tests/stereo-reset-b14967/context.test.ts[2m > [22m[2mloss and restoration between XR callbacks invalidate both edges before a new pair can reach TABLE
+[22m[39mB14967 synthetic transitions {"onLoss":0,"onRestore":0,"resumedNull":false,"freshPair":true}
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/stereo-reset-b14967/context.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 587[2mms[22m[39m
+[31m   [31m×[31m loss and restoration between XR callbacks invalidate both edges before a new pair can reach TABLE[39m[33m 586[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/stereo-reset-b14967/context.test.ts[2m > [22mloss and restoration between XR callbacks invalidate both edges before a new pair can reach TABLE
+[31m[1mAssertionError[22m: expected { onLoss: +0, onRestore: +0, …(2) } to deeply equal { onLoss: 1, onRestore: 1, …(2) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "freshPair": true,[22m
+[32m-   "onLoss": 1,[39m
+[32m-   "onRestore": 1,[39m
+[32m-   "resumedNull": true,[39m
+[31m+   "onLoss": 0,[39m
+[31m+   "onRestore": 0,[39m
+[31m+   "resumedNull": false,[39m
+[2m  }[22m
+
+[36m [2m❯[22m tests/stereo-reset-b14967/context.test.ts:[2m98:18[22m[39m
+    [90m 96|[39m     fresh?.previous.head.p[0] === .3 && fresh.head.p[0] === .4 && fres…
+    [90m 97|[39m   console[33m.[39m[34mlog[39m([32m"B14967 synthetic transitions"[39m[33m,[39m [33mJSON[39m[33m.[39m[34mstringify[39m(result))[33m;[39m
+    [90m 98|[39m   expect(result).toEqual({ onLoss: 1, onRestore: 1, resumedNull: true,…
+    [90m   |[39m                  [31m^[39m
+    [90m 99|[39m })[33m;[39m
+    [90m100|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m   Start at [22m 23:46:31
+[2m   Duration [22m 5.59s[2m (transform 3.96s, setup 0ms, import 4.81s, tests 587ms, environment 0ms)[22m
+

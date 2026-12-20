@@ -1,0 +1,17 @@
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+tests/faces.backed22.test.ts(13,26): error TS2307: Cannot find module '../kit/notes/third_reader/backed22' or its corresponding type declarations.
+tests/faces.blind-sheet-tool.test.ts(11,8): error TS7016: Could not find a declaration file for module '../tools/lib/blind-sheet.mjs'. '/home/user/workspace/reset14967/tools/lib/blind-sheet.mjs' implicitly has an 'any' type.
+tests/page.b2821.test.ts(11,45): error TS7016: Could not find a declaration file for module '../tools/lib/diststamp.mjs'. '/home/user/workspace/reset14967/tools/lib/diststamp.mjs' implicitly has an 'any' type.
+tests/page.b3131-idlewire.test.ts(1,45): error TS7016: Could not find a declaration file for module '../tools/lib/diststamp.mjs'. '/home/user/workspace/reset14967/tools/lib/diststamp.mjs' implicitly has an 'any' type.
+tests/page.b3153-facespack.test.ts(1,45): error TS7016: Could not find a declaration file for module '../tools/lib/diststamp.mjs'. '/home/user/workspace/reset14967/tools/lib/diststamp.mjs' implicitly has an 'any' type.
+tests/page.b3198-portraits.test.ts(1,45): error TS7016: Could not find a declaration file for module '../tools/lib/diststamp.mjs'. '/home/user/workspace/reset14967/tools/lib/diststamp.mjs' implicitly has an 'any' type.
+tests/page.b3389-unreadstrings.test.ts(38,35): error TS7016: Could not find a declaration file for module '../tools/lib/configreads.mjs'. '/home/user/workspace/reset14967/tools/lib/configreads.mjs' implicitly has an 'any' type.
+tests/page.b3531-worker.test.ts(38,45): error TS7016: Could not find a declaration file for module '../tools/lib/diststamp.mjs'. '/home/user/workspace/reset14967/tools/lib/diststamp.mjs' implicitly has an 'any' type.
+tests/page.b3635-reload.test.ts(277,45): error TS7016: Could not find a declaration file for module '../tools/lib/diststamp.mjs'. '/home/user/workspace/reset14967/tools/lib/diststamp.mjs' implicitly has an 'any' type.
+tests/page.b4045-reloadparts.test.ts(147,45): error TS7016: Could not find a declaration file for module '../tools/lib/diststamp.mjs'. '/home/user/workspace/reset14967/tools/lib/diststamp.mjs' implicitly has an 'any' type.
+tests/page.b4797-uploads.test.ts(124,33): error TS7016: Could not find a declaration file for module '../tools/lib/diststamp.mjs'. '/home/user/workspace/reset14967/tools/lib/diststamp.mjs' implicitly has an 'any' type.
+tests/page.b4837-diststamp.test.ts(43,83): error TS7016: Could not find a declaration file for module '../tools/lib/diststamp.mjs'. '/home/user/workspace/reset14967/tools/lib/diststamp.mjs' implicitly has an 'any' type.
+tests/page.b5071-heldframe.test.ts(93,33): error TS7016: Could not find a declaration file for module '../tools/lib/diststamp.mjs'. '/home/user/workspace/reset14967/tools/lib/diststamp.mjs' implicitly has an 'any' type.
