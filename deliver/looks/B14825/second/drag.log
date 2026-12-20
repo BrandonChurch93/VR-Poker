@@ -1,0 +1,37 @@
+ RUN  v4.1.12 <checkout>
+stdout | tests/hands.house-card.test.ts > the house card in the hand > the grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands
+house card's grip, MEASURED (left, rough): points between the faces 0; through none; skin off the card, mm: thumb pad 0.33, index 0.32, middle 0.38, ring 0.26, little 0.40, palm 2.21
+stdout | tests/hands.house-card.test.ts > the house card in the hand > the grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands
+house card's grip, MEASURED (left, film): points between the faces 0; through none; skin off the card, mm: thumb pad 0.33, index 0.32, middle 0.38, ring 0.26, little 0.32, palm 2.13
+stdout | tests/hands.house-card.test.ts > the house card in the hand > the grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands
+house card's grip, MEASURED (right, rough): points between the faces 0; through none; skin off the card, mm: thumb pad 0.46, index 0.43, middle 0.37, ring 0.25, little 0.52, palm 2.39
+stdout | tests/hands.house-card.test.ts > the house card in the hand > the grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands
+house card's grip, MEASURED (right, film): points between the faces 0; through none; skin off the card, mm: thumb pad 0.39, index 0.31, middle 0.37, ring 0.25, little 0.30, palm 2.11
+ ✓  unit  tests/hands.house-card.test.ts > the house card in the hand > the grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands 1227ms
+ ✓  unit  tests/house-withdraw/night.test.ts > withdraw tap 5894ms
+ ✓  unit  tests/house-withdraw/night.test.ts > withdraw abort 3053ms
+ ↓  unit  tests/house-withdraw/night.test.ts > withdraw back
+ ✓  unit  tests/house-withdraw/night.test.ts > withdraw switch 2831ms
+ ✓  unit  tests/house-withdraw/night.test.ts > withdraw E-before 2540ms
+ ✓  unit  tests/house-withdraw/night.test.ts > withdraw E-after 2283ms
+ ✓  unit  tests/house-withdraw/night.test.ts > withdraw far 2681ms
+ ✓  unit  tests/house-withdraw/night.test.ts > withdraw house 2842ms
+ ✓  unit  tests/house-withdraw/night.test.ts > withdraw rank 2368ms
+ ✓  unit  tests/house-expiry/night.test.ts > seated no Tab 1915ms
+ ✓  unit  tests/house-expiry/night.test.ts > seated Tab+0 1276ms
+stdout | tests/hands.house-card.test.ts > the house card in the hand > at the hold and through a carry on the real table, either hand: no point of the skin between the card's two faces at any tick the grip is blended in, on both tiers
+house card carried, MEASURED (the mouse on the left hand, taken by right and left): 505 ticks in the blended grip (12 more while it blends in), 2 different states of the hand, carried 0.306 m from where it lay; most points between the faces on either tier 0; through: none
+stdout | tests/hands.house-card.test.ts > the house card in the hand > at the hold and through a carry on the real table, either hand: no point of the skin between the card's two faces at any tick the grip is blended in, on both tiers
+house card carried, MEASURED (the mouse on the right hand, taken by right and left): 505 ticks in the blended grip (12 more while it blends in), 2 different states of the hand, carried 0.306 m from where it lay; most points between the faces on either tier 0; through: none
+ ✓  unit  tests/hands.house-card.test.ts > the house card in the hand > at the hold and through a carry on the real table, either hand: no point of the skin between the card's two faces at any tick the grip is blended in, on both tiers 28699ms
+ ✓  unit  tests/house-expiry/night.test.ts > seated Tab+6 986ms
+ ✓  unit  tests/house-expiry/night.test.ts > E held no Tab 1387ms
+ ✓  unit  tests/house-expiry/night.test.ts > E held Tab+0 904ms
+ ✓  unit  tests/house-expiry/night.test.ts > E held Tab+6 1274ms
+ ✓  unit  tests/house-expiry/regrab.test.ts > left returns ranking card; fresh other-hand pickup at HOME 3576ms
+ ✓  unit  tests/house-expiry/regrab.test.ts > right returns ranking card; fresh other-hand pickup at HOME 2530ms
+ ✓  unit  tests/house-expiry/night.test.ts > left takes with right fan 8862ms
+ Test Files  4 passed (4)
+      Tests  19 passed | 1 skipped (20)
+   Duration  47.94s (transform 7.91s, setup 0ms, import 12.21s, tests 77.33s, environment 0ms)
+JSON report written to /home/user/workspace/out/drag25b.json
