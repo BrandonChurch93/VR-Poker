@@ -1,0 +1,440 @@
+Sun Dec 20 22:59:43 UTC 2026
+estimate 360s cap 720s; npm test -- tests/paid-glass-b14881/ tests/beer-source/ tests/whiskey-source/ tests/pour-hearing/ tests/pour-episodes/ tests/deferred-grip/ tests/replacement-orders/ tests/shop.buying.test.ts tests/shop.temper.test.ts tests/shop.items.test.ts tests/shop.laststep.test.ts tests/shop.lateorder.test.ts tests/shop.vincekeeps.test.ts --maxWorkers=1 --reporter=verbose
+fb08a312a129f62582215b04d46df89723c2fa95
+be1eb8c547f088e14ba5b55b80b507572fba4526
+Filesystem     1K-blocks     Used Available Use% Mounted on
+/dev/root       25793428 19462360   6053072  77% /
+
+> vr-poker@0.0.0 test
+> vitest run tests/paid-glass-b14881/ tests/beer-source/ tests/whiskey-source/ tests/pour-hearing/ tests/pour-episodes/ tests/deferred-grip/ tests/replacement-orders/ tests/shop.buying.test.ts tests/shop.temper.test.ts tests/shop.items.test.ts tests/shop.laststep.test.ts tests/shop.lateorder.test.ts tests/shop.vincekeeps.test.ts --maxWorkers=1 --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/b14884[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.lateorder.test.ts[2m > [22mthe guard and an order paid for (B907, 2a; B1650, 4): the reach on the tick its free ticks reach the limit[2m > [22mthe stretches Sal is kept lie before the due tick, and the due tick is the press, the limit and the kept ticks[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.lateorder.test.ts[2m > [22mthe guard and an order paid for (B907, 2a; B1650, 4): the reach on the tick its free ticks reach the limit[2m > [22mthe night goes on: paid once while it waits, waiting on every tick before the due tick, the reach on the due tick, handed over once, nothing given back[32m 142[2mms[22m[39m
+[90mstdout[2m | tests/shop.lateorder.test.ts[2m > [22m[2mthe joined engine: his last paid order at the night's end ends in one way, once (B1345, 2; B1379)[2m > [22m[2mthe last boombox held by the head to the night's end: every price asked once and before the end, on no tick two paid for and not handed over, 50 given back once, 3 handed over, the one pressed behind never paid for, the money whole on every tick
+[22m[39mMEASURED the last boombox held by the head to the night's end: 243 money_spent boombox 50; 1129 money_spent boombox 50; 2220 money_spent boombox 50; 2981 money_spent boombox 50; 2981 out_of_money; 2981 keys_offered; 4181 keys_kept; 4650 night_ended kept_keys playerDollars 50 givenBack 50; bought.4: queued > taking_payment > waiting; the queue on the tick before the end: ["bought.4 waiting paid"]; the end on 4181; given back [{"uid":"bought.4","item":"boombox","stacks":5,"dollars":50,"tick":4181,"phase":"waiting"}]; in the room bought.1 bought.2 bought.3
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.lateorder.test.ts[2m > [22mthe guard and an order paid for (B907, 2a; B1650, 4): the reach on the tick its free ticks reach the limit[2m > [22mthe night ends one tick before the due tick: the price given back once, from "waiting", one price asked, never handed over, no reach after[32m 25[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.lateorder.test.ts[2m > [22mthe guard and an order paid for (B907, 2a; B1650, 4): the reach on the tick its free ticks reach the limit[2m > [22mthe night ends on the due tick: the price given back once, from "waiting", one price asked, never handed over, no reach after[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.lateorder.test.ts[2m > [22mthe guard and an order paid for (B907, 2a; B1650, 4): the reach on the tick its free ticks reach the limit[2m > [22mthe night ends one tick after the due tick: the price given back once, from "reaching_under", one price asked, never handed over, no reach after[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.lateorder.test.ts[2m > [22mtwo orders in the queue: one price at a time, and the night's end[2m > [22mroom for both: the second price is asked only after the first thing is handed over; on no tick are two paid for and not handed over[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.lateorder.test.ts[2m > [22mtwo orders in the queue: one price at a time, and the night's end[2m > [22mthe first paid for and held for room: the second is never asked its price behind it; the night's end gives the first back once and drops the second[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.lateorder.test.ts[2m > [22mtwo orders in the queue: one price at a time, and the night's end[2m > [22mA FORCED QUEUE, not a night: the first in its slide and the second marked paid by this file's hand; the night's end gives each back once and names the thing in its slide[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.lateorder.test.ts[2m > [22mthe joined engine: his last paid order at the night's end ends in one way, once (B1345, 2; B1379)[2m > [22mthe pile pays for one boombox more than lie by the floor[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.lateorder.test.ts[2m > [22mthe joined engine: his last paid order at the night's end ends in one way, once (B1345, 2; B1379)[2m > [22mthe last boombox held by the head to the night's end: every price asked once and before the end, on no tick two paid for and not handed over, 50 given back once, 3 handed over, the one pressed behind never paid for, the money whole on every tick[33m 6182[2mms[22m[39m
+[90mstdout[2m | tests/shop.lateorder.test.ts[2m > [22m[2mthe joined engine: his last paid order at the night's end ends in one way, once (B1345, 2; B1379)[2m > [22m[2mthe last boombox in the reach at the night's end: every price asked once and before the end, on no tick two paid for and not handed over, 50 given back once, 3 handed over, the one pressed behind never paid for, the money whole on every tick
+[22m[39mMEASURED the last boombox in the reach at the night's end: 243 money_spent boombox 50; 1129 money_spent boombox 50; 2220 money_spent boombox 50; 2981 money_spent boombox 50; 2981 out_of_money; 2981 keys_offered; 4181 keys_kept; 4650 night_ended kept_keys playerDollars 50 givenBack 50; bought.4: queued > taking_payment > waiting > reaching_under; the queue on the tick before the end: ["bought.4 reaching_under paid"]; the end on 4181; given back [{"uid":"bought.4","item":"boombox","stacks":5,"dollars":50,"tick":4181,"phase":"reaching_under"}]; in the room bought.1 bought.3
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.lateorder.test.ts[2m > [22mthe joined engine: his last paid order at the night's end ends in one way, once (B1345, 2; B1379)[2m > [22mthe last boombox in the reach at the night's end: every price asked once and before the end, on no tick two paid for and not handed over, 50 given back once, 3 handed over, the one pressed behind never paid for, the money whole on every tick[33m 4543[2mms[22m[39m
+[90mstdout[2m | tests/shop.lateorder.test.ts[2m > [22m[2mthe joined engine: his last paid order at the night's end ends in one way, once (B1345, 2; B1379)[2m > [22m[2mthe last boombox handed over before the night's end: every price asked once and before the end, on no tick two paid for and not handed over, 0 given back once, 4 handed over, the one pressed behind never paid for, the money whole on every tick
+[22m[39mMEASURED the last boombox handed over before the night's end: 243 money_spent boombox 50; 1129 money_spent boombox 50; 2220 money_spent boombox 50; 2981 money_spent boombox 50; 2981 out_of_money; 2981 keys_offered; 4181 keys_kept; 4650 night_ended kept_keys playerDollars 0 givenBack undefined; bought.4: queued > taking_payment > reaching_under > sliding; the queue on the tick before the end: []; the end on 4181; given back []; in the room bought.2 bought.3 bought.4
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.lateorder.test.ts[2m > [22mthe joined engine: his last paid order at the night's end ends in one way, once (B1345, 2; B1379)[2m > [22mthe last boombox handed over before the night's end: every price asked once and before the end, on no tick two paid for and not handed over, 0 given back once, 4 handed over, the one pressed behind never paid for, the money whole on every tick[33m 3102[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.items.test.ts[2m > [22mshop.items — all 18 items and 125 script/shop_events.json parity[2m > [22mhandles darts without ever sticking in a man and separates player bullseye[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.items.test.ts[2m > [22mshop.items — all 18 items and 125 script/shop_events.json parity[2m > [22mhandles rubber ball: Donnie/Vince catch with free hand (temper 0), Sal never catches, head bounce is specific[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.items.test.ts[2m > [22mshop.items — all 18 items and 125 script/shop_events.json parity[2m > [22mhandles camera recharge, printsKept cap, and center-man targeting[32m 39[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.items.test.ts[2m > [22mshop.items — all 18 items and 125 script/shop_events.json parity[2m > [22mhandles boombox play/stop/eject/tape-end and wires music.tape[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.items.test.ts[2m > [22mshop.items — all 18 items and 125 script/shop_events.json parity[2m > [22mhandles hairspray fire ordering, flare, firecrackers, bottle rocket, and extinguisher extinguishing all flames[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.items.test.ts[2m > [22mshop.items — all 18 items and 125 script/shop_events.json parity[2m > [22mhandles clippers and hair tonic across Sal, Donnie, and Vince including new-night reset[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.items.test.ts[2m > [22mshop.items — all 18 items and 125 script/shop_events.json parity[2m > [22mcan raise every single one of the 125 events declared in script/shop_events.json (1:1 parity)[32m 104[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.items.test.ts[2m > [22mshop.items — all 18 items and 125 script/shop_events.json parity[2m > [22mwets a man on drink splash from bottle, glass, or beer and dries off after dryOffSeconds[32m 3[2mms[22m[39m
+[90mstdout[2m | tests/shop.vincekeeps.test.ts[2m > [22m[2mVince's step 3 with a thing in the player's hand, played by the hands in a real night (kit/13-SHOP.md, section 6)[2m > [22m[2mthree sprays at Vince raise temper.vince.3 on the third, and on that tick the can is named: world.shop.taken, gone and usedUp, for one tick
+[22m[39mMEASURE the take: tick 1955; away from tick 1956; hand_ended tick 5825; back tick 5825; at rest tick 5852 at (-0.151, 0.828, 0.044) on table
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.vincekeeps.test.ts[2m > [22mVince's step 3 with a thing in the player's hand, played by the hands in a real night (kit/13-SHOP.md, section 6)[2m > [22mthree sprays at Vince raise temper.vince.3 on the third, and on that tick the can is named: world.shop.taken, gone and usedUp, for one tick[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.vincekeeps.test.ts[2m > [22mVince's step 3 with a thing in the player's hand, played by the hands in a real night (kit/13-SHOP.md, section 6)[2m > [22mthe table takes it out of his hand on its next step: the thing is away, the left hand holds nothing, and the shop takes no use of it while Vince has it[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.vincekeeps.test.ts[2m > [22mVince's step 3 with a thing in the player's hand, played by the hands in a real night (kit/13-SHOP.md, section 6)[2m > [22mon the tick the game ends the hand it is given back: world.shop.back for one tick from his hand, the row of world.shop.kept gone, the mark off; it comes to lie on the felt[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.vincekeeps.test.ts[2m > [22mVince's step 3 with a thing in the player's hand, played by the hands in a real night (kit/13-SHOP.md, section 6)[2m > [22mplayed again from the start the same ticks are read (a clean replay), and a new night has nothing of it[33m 22410[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.vincekeeps.test.ts[2m > [22mwhat he keeps by its own step (src/shop/vincekeeps.ts, keepStep; no night)[2m > [22man order of three darts, one of them stuck in the board (away): the two in the room are taken, the stuck one is not; they are given back 12 ticks apart[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.vincekeeps.test.ts[2m > [22mwhat he keeps by its own step (src/shop/vincekeeps.ts, keepStep; no night)[2m > [22mthe hand ends on the tick after the take, before the table has set it away: it is given back once it is away, not lost[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.vincekeeps.test.ts[2m > [22mwhat he keeps by its own step (src/shop/vincekeeps.ts, keepStep; no night)[2m > [22ma thing the table never set away is not given back: its row is dropped after the hand's end and nothing is said[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.vincekeeps.test.ts[2m > [22mwhat he keeps by its own step (src/shop/vincekeeps.ts, keepStep; no night)[2m > [22man order with nothing in the room, and a world where his system writes no hand: nothing is taken; a thing given back with no hand comes down over the felt before the player[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/replacement-orders/again.test.ts[2m > [22mrejects cards, money, keys and noncatalog names without a request, order or debit[33m 1605[2mms[22m[39m
+[90mstdout[2m | tests/replacement-orders/again.test.ts[2m > [22m[2mreplaces lost dice with one new paid order
+[22m[39mdice bought.1 [ [32m'order_1'[39m ] {
+  paid: [33m32[39m,
+  taken: [ { tick: [33m157[39m, spent: [33m31[39m, item: [32m'dice'[39m, stacks: [33m1[39m } ],
+  reach: [33m547[39m,
+  slide: [33m748[39m,
+  tick: [33m827[39m
+}
+dice after toss [
+  [
+    [32m'floor'[39m,
+    [90mundefined[39m,
+    [ [33m2.09244054025281[39m, [33m0.008[39m, [33m1.4258508551176676[39m ]
+  ],
+  [
+    [32m'floor'[39m,
+    [90mundefined[39m,
+    [ [33m2.1659212904205725[39m, [33m0.008[39m, [33m1.3838442317822852[39m ]
+  ]
+]
+dice bought.2 [ [32m'order_1'[39m, [32m'order_2'[39m ] {
+  paid: [33m1433[39m,
+  taken: [ { tick: [33m1557[39m, spent: [33m1432[39m, item: [32m'dice'[39m, stacks: [33m1[39m } ],
+  reach: [33m1736[39m,
+  slide: [33m1885[39m,
+  tick: [33m1964[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/replacement-orders/again.test.ts[2m > [22mreplaces lost dice with one new paid order[33m 4054[2mms[22m[39m
+[90mstdout[2m | tests/replacement-orders/again.test.ts[2m > [22m[2mreplaces lost whiskey_bottle with one new paid order
+[22m[39mwhiskey_bottle bought.1 [ [32m'order_1'[39m ] {
+  paid: [33m32[39m,
+  taken: [ { tick: [33m157[39m, spent: [33m31[39m, item: [32m'whiskey_bottle'[39m, stacks: [33m2[39m } ],
+  reach: [33m547[39m,
+  slide: [33m748[39m,
+  tick: [33m827[39m
+}
+whiskey_bottle after toss [
+  [ [32m'shards'[39m, [33mtrue[39m, [ [33m2.1587549689988936[39m, [33m0.046[39m, [33m1.4698559838563332[39m ] ]
+]
+whiskey_bottle bought.2 [ [32m'order_1'[39m, [32m'order_2'[39m ] {
+  paid: [33m1479[39m,
+  taken: [ { tick: [33m1601[39m, spent: [33m1478[39m, item: [32m'whiskey_bottle'[39m, stacks: [33m2[39m } ],
+  reach: [33m1780[39m,
+  slide: [33m1929[39m,
+  tick: [33m2008[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/replacement-orders/again.test.ts[2m > [22mreplaces lost whiskey_bottle with one new paid order[33m 3349[2mms[22m[39m
+[90mstdout[2m | tests/replacement-orders/again.test.ts[2m > [22m[2mreplaces lost glass with one new paid order
+[22m[39mglass bought.1 [ [32m'order_1'[39m ] {
+  paid: [33m32[39m,
+  taken: [ { tick: [33m157[39m, spent: [33m31[39m, item: [32m'glass'[39m, stacks: [33m1[39m } ],
+  reach: [33m547[39m,
+  slide: [33m748[39m,
+  tick: [33m827[39m
+}
+glass after toss [ [ [32m'shards'[39m, [33mtrue[39m, [ [33m2.281991473028084[39m, [33m0.0425[39m, [33m0.5445449[39m ] ] ]
+glass bought.2 [ [32m'order_1'[39m, [32m'order_2'[39m ] {
+  paid: [33m1661[39m,
+  taken: [ { tick: [33m1785[39m, spent: [33m1660[39m, item: [32m'glass'[39m, stacks: [33m1[39m } ],
+  reach: [33m1964[39m,
+  slide: [33m2113[39m,
+  tick: [33m2192[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/replacement-orders/again.test.ts[2m > [22mreplaces lost glass with one new paid order[33m 2695[2mms[22m[39m
+[90mstdout[2m | tests/replacement-orders/again.test.ts[2m > [22m[2mreplaces lost beer with one new paid order
+[22m[39mbeer bought.1 [ [32m'order_1'[39m ] {
+  paid: [33m32[39m,
+  taken: [ { tick: [33m157[39m, spent: [33m31[39m, item: [32m'beer'[39m, stacks: [33m1[39m } ],
+  reach: [33m547[39m,
+  slide: [33m748[39m,
+  tick: [33m827[39m
+}
+beer after toss [ [ [32m'shards'[39m, [33mtrue[39m, [ [33m2.005685242956639[39m, [33m0.03[39m, [33m1.3930175626076062[39m ] ] ]
+beer bought.2 [ [32m'order_1'[39m, [32m'order_2'[39m ] {
+  paid: [33m1473[39m,
+  taken: [ { tick: [33m1597[39m, spent: [33m1472[39m, item: [32m'beer'[39m, stacks: [33m1[39m } ],
+  reach: [33m1776[39m,
+  slide: [33m1925[39m,
+  tick: [33m2004[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/replacement-orders/again.test.ts[2m > [22mreplaces lost beer with one new paid order[33m 2757[2mms[22m[39m
+[90mstdout[2m | tests/replacement-orders/again.test.ts[2m > [22m[2mreplaces lost lighter with one new paid order
+[22m[39mlighter bought.1 [ [32m'order_1'[39m ] {
+  paid: [33m32[39m,
+  taken: [ { tick: [33m157[39m, spent: [33m31[39m, item: [32m'lighter'[39m, stacks: [33m1[39m } ],
+  reach: [33m547[39m,
+  slide: [33m748[39m,
+  tick: [33m827[39m
+}
+lighter after toss [
+  [
+    [32m'floor'[39m,
+    [90mundefined[39m,
+    [ [33m1.8019339937740957[39m, [33m0.0347[39m, [33m1.2945676826432637[39m ]
+  ]
+]
+lighter bought.2 [ [32m'order_1'[39m, [32m'order_2'[39m ] {
+  paid: [33m1433[39m,
+  taken: [ { tick: [33m1557[39m, spent: [33m1432[39m, item: [32m'lighter'[39m, stacks: [33m1[39m } ],
+  reach: [33m1736[39m,
+  slide: [33m1885[39m,
+  tick: [33m1964[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/replacement-orders/again.test.ts[2m > [22mreplaces lost lighter with one new paid order[33m 2247[2mms[22m[39m
+[90mstdout[2m | tests/replacement-orders/again.test.ts[2m > [22m[2mreplaces lost peanuts with one new paid order
+[22m[39mpeanuts bought.1 [ [32m'order_1'[39m ] {
+  paid: [33m32[39m,
+  taken: [ { tick: [33m157[39m, spent: [33m31[39m, item: [32m'peanuts'[39m, stacks: [33m1[39m } ],
+  reach: [33m547[39m,
+  slide: [33m748[39m,
+  tick: [33m827[39m
+}
+peanuts after toss [
+  [
+    [32m'floor'[39m,
+    [90mundefined[39m,
+    [ [33m1.734883388447327[39m, [33m0.025[39m, [33m1.2625955695600164[39m ]
+  ]
+]
+peanuts bought.2 [ [32m'order_1'[39m, [32m'order_2'[39m ] {
+  paid: [33m1433[39m,
+  taken: [ { tick: [33m1557[39m, spent: [33m1432[39m, item: [32m'peanuts'[39m, stacks: [33m1[39m } ],
+  reach: [33m1736[39m,
+  slide: [33m1885[39m,
+  tick: [33m1964[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/replacement-orders/again.test.ts[2m > [22mreplaces lost peanuts with one new paid order[33m 2136[2mms[22m[39m
+[90mstdout[2m | tests/deferred-grip/vince.test.ts[2m > [22m[2mVince's deferred answer: continuous
+[22m[39mdeferred {"mode":"continuous","uid":"bought.1","tick":3222,"held":null,"released":-1,"retaken":-1,"speaking":2570,"lastWord":2620,"taken":[[2621,"bought.1"]],"away":2622,"dodge":-1,"h2":[2753],"hits":[2450],"replies":[[2669,{"event":"use.extinguisher.blast.vince","tick":2450}]],"seen":["fist.Vince","extinguisher.pull_pin","extinguisher.squeeze","extinguisher.release"],"pending":{"actor":"You","what":"turn"}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/deferred-grip/vince.test.ts[2m > [22mVince's deferred answer: continuous[33m 9433[2mms[22m[39m
+[90mstdout[2m | tests/deferred-grip/vince.test.ts[2m > [22m[2mVince's deferred answer: release
+[22m[39mdeferred {"mode":"release","uid":"bought.1","tick":3222,"held":null,"released":2571,"retaken":-1,"speaking":2570,"lastWord":2620,"taken":[],"away":-1,"dodge":2621,"h2":[],"hits":[2450],"replies":[],"seen":["fist.Vince","extinguisher.pull_pin","extinguisher.squeeze","extinguisher.release"],"pending":{"actor":"You","what":"turn"}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/deferred-grip/vince.test.ts[2m > [22mVince's deferred answer: release[33m 6277[2mms[22m[39m
+[90mstdout[2m | tests/deferred-grip/vince.test.ts[2m > [22m[2mVince's deferred answer: retake
+[22m[39mpickup {"where":"table","at":[0.22,0.9299999999999999,0.13],"down":[0.19041524666906215,1.1619865614673963,0.21638068542765532],"pick":[0.19041524666906215,1.1619865614673963,0.21638068542765532],"wrist":[0.1904152,1.1619866,0.2163807]}
+deferred {"mode":"retake","uid":"bought.1","tick":3222,"held":"bought.1","released":2571,"retaken":2584,"speaking":2570,"lastWord":2620,"taken":[],"away":-1,"dodge":2621,"h2":[],"hits":[2450],"replies":[],"seen":["fist.Vince","extinguisher.pull_pin","extinguisher.squeeze","extinguisher.release"],"pending":{"actor":"You","what":"turn"}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/deferred-grip/vince.test.ts[2m > [22mVince's deferred answer: retake[33m 5547[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.buying.test.ts[2m > [22mshop.buying — payment, roll breaking, Sal serve queue, and maxLooseOfAKind[2m > [22mbuys all 18 items, raises buy.<id> first time and buy.again on repeat[32m 47[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.buying.test.ts[2m > [22mshop.buying — payment, roll breaking, Sal serve queue, and maxLooseOfAKind[2m > [22mtakes payment when Sal reaches for the money (not at Buy tap) and breaks rolls without touching the pot[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.buying.test.ts[2m > [22mshop.buying — payment, roll breaking, Sal serve queue, and maxLooseOfAKind[2m > [22memits exact spend stacks for the game's own running-out rule without touching pot money[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.buying.test.ts[2m > [22mshop.buying — payment, roll breaking, Sal serve queue, and maxLooseOfAKind[2m > [22mqueues Sal's serve until level-1 talk gap and never serves while dealing[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.buying.test.ts[2m > [22mshop.buying — payment, roll breaking, Sal serve queue, and maxLooseOfAKind[2m > [22mnever skips the player's turn in an active poker hand[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.buying.test.ts[2m > [22mshop.buying — payment, roll breaking, Sal serve queue, and maxLooseOfAKind[2m > [22mrespects shop.maxLooseOfAKind: never evicts inView items, evicts oldest out-of-view item once out of view[32m 10[2mms[22m[39m
+[90mstdout[2m | tests/paid-glass-b14881/pour.test.ts[2m > [22m[2mVince at the live turn: 'glass' / 'stock'
+[22m[39m{"item":"glass","grip":"stock","id":"glass.You","paid":["glass"],"tick":3275,"hit":2468,"release":-1,"retake":-1,"dodge":2674,"taken":[],"spills":[2468,2469,2470,2471,2472,2473],"flow":[2468,2469,2470,2471,2472,2473,2474,2475,2476,2477],"answer":{"tick":2674,"holds":"glass.You","heldBy":"left","where":"hand","fill":0.29739090615155034,"running":false},"holds":"glass.You","where":"hand","temper":3,"pending":{"actor":"You","what":"turn"}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/paid-glass-b14881/pour.test.ts[2m > [22mVince at the live turn: 'glass' / 'stock'[33m 10080[2mms[22m[39m
+[90mstdout[2m | tests/paid-glass-b14881/pour.test.ts[2m > [22m[2mVince at the live turn: 'glass' / 'continuous'
+[22m[39m{"item":"glass","grip":"continuous","id":"bought.1","paid":["glass"],"tick":3281,"hit":2474,"release":-1,"retake":-1,"dodge":-1,"taken":[[2680,"bought.1"]],"spills":[2474,2475,2476,2477,2478,2479],"flow":[2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484],"answer":{"tick":2680,"holds":"bought.1","heldBy":"left","where":"hand","fill":0.2708333333333333,"running":false},"holds":null,"where":"away","temper":3,"pending":{"actor":"You","what":"turn"}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/paid-glass-b14881/pour.test.ts[2m > [22mVince at the live turn: 'glass' / 'continuous'[33m 6213[2mms[22m[39m
+[90mstdout[2m | tests/paid-glass-b14881/pour.test.ts[2m > [22m[2mVince at the live turn: 'glass' / 'release'
+[22m[39m{"item":"glass","grip":"release","id":"bought.1","paid":["glass"],"tick":3281,"hit":2474,"release":2541,"retake":-1,"dodge":2680,"taken":[],"spills":[2474,2475,2476,2477,2478,2479],"flow":[2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484],"answer":{"tick":2680,"holds":null,"heldBy":null,"where":"table","fill":0.2708333333333333,"running":false},"holds":null,"where":"table","temper":3,"pending":{"actor":"You","what":"turn"}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/paid-glass-b14881/pour.test.ts[2m > [22mVince at the live turn: 'glass' / 'release'[33m 5516[2mms[22m[39m
+[90mstdout[2m | tests/paid-glass-b14881/pour.test.ts[2m > [22m[2mVince at the live turn: 'glass' / 'retake'
+[22m[39m{"item":"glass","grip":"retake","id":"bought.1","paid":["glass"],"tick":3281,"hit":2474,"release":2541,"retake":2555,"dodge":2680,"taken":[],"spills":[2474,2475,2476,2477,2478,2479],"flow":[2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484],"answer":{"tick":2680,"holds":"bought.1","heldBy":"left","where":"hand","fill":0.2708333333333333,"running":false},"holds":"bought.1","where":"hand","temper":3,"pending":{"actor":"You","what":"turn"}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/paid-glass-b14881/pour.test.ts[2m > [22mVince at the live turn: 'glass' / 'retake'[33m 5854[2mms[22m[39m
+[90mstdout[2m | tests/paid-glass-b14881/pour.test.ts[2m > [22m[2mVince at the live turn: 'whiskey_bottle' / 'continuous'
+[22m[39m{"item":"whiskey_bottle","grip":"continuous","id":"bought.1","paid":["whiskey_bottle"],"tick":3255,"hit":2448,"release":-1,"retake":-1,"dodge":-1,"taken":[[2654,"bought.1"]],"spills":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458],"flow":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458,2459,2460,2461,2462,2463,2464,2465,2466,2467,2468,2469],"answer":{"tick":2654,"holds":"bought.1","heldBy":"left","where":"hand","fill":0.9710578935226225,"running":false},"holds":null,"where":"away","temper":3,"pending":{"actor":"You","what":"turn"}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/paid-glass-b14881/pour.test.ts[2m > [22mVince at the live turn: 'whiskey_bottle' / 'continuous'[33m 4651[2mms[22m[39m
+[90mstdout[2m | tests/paid-glass-b14881/pour.test.ts[2m > [22m[2mVince at the live turn: 'whiskey_bottle' / 'retake'
+[22m[39m{"item":"whiskey_bottle","grip":"retake","id":"bought.1","paid":["whiskey_bottle"],"tick":3255,"hit":2448,"release":2520,"retake":2534,"dodge":2654,"taken":[],"spills":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458],"flow":[2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458,2459,2460,2461,2462,2463,2464,2465,2466,2467,2468,2469],"answer":{"tick":2654,"holds":"bought.1","heldBy":"left","where":"hand","fill":0.9710578935226225,"running":false},"holds":"bought.1","where":"hand","temper":3,"pending":{"actor":"You","what":"turn"}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/paid-glass-b14881/pour.test.ts[2m > [22mVince at the live turn: 'whiskey_bottle' / 'retake'[33m 5381[2mms[22m[39m
+[90mstdout[2m | tests/paid-glass-b14881/pour.test.ts[2m > [22m[2mVince at the live turn: 'beer' / 'retake'
+[22m[39m{"item":"beer","grip":"retake","id":"bought.1","paid":["beer"],"tick":3415,"hit":2608,"release":2680,"retake":2694,"dodge":2814,"taken":[],"spills":[2608,2609,2610,2611,2612,2613,2614,2615,2616,2617,2618],"flow":[2608,2609,2610,2611,2612,2613,2614,2615,2616,2617,2618,2619,2620,2621,2622,2623,2624,2625,2626,2627,2628],"answer":{"tick":2814,"holds":"bought.1","heldBy":"left","where":"hand","fill":0.9515652727007244,"running":false},"holds":"bought.1","where":"hand","temper":3,"pending":{"actor":"You","what":"turn"}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/paid-glass-b14881/pour.test.ts[2m > [22mVince at the live turn: 'beer' / 'retake'[33m 5263[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.temper.test.ts[2m > [22mshop.temper — escalating hands-on-men reaction state machine[2m > [22mwalks Sal from 0 -> 1 -> 2 -> 3 (fines 1 stack) and cools back down to 0[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.temper.test.ts[2m > [22mshop.temper — escalating hands-on-men reaction state machine[2m > [22mSal lets fine go on bare felt when player has too little non-pot money (even with pot money) and does not raise temper.sal.3[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.temper.test.ts[2m > [22mshop.temper — escalating hands-on-men reaction state machine[2m > [22mVince confiscates a held non-alwaysComeBack item at step 3 until hand ends, and dodges/blocks otherwise[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.temper.test.ts[2m > [22mshop.temper — escalating hands-on-men reaction state machine[2m > [22mDonnie answers back lightly at step 3 (returns slap/pat on bare hand or throws peanut otherwise) without moving view or injuring[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.temper.test.ts[2m > [22mshop.temper — escalating hands-on-men reaction state machine[2m > [22mdeduplicates identical events within talk.betweenCausesSeconds and ignores temper 0 events for cooling[32m 1[2mms[22m[39m
+[90mstdout[2m | tests/beer-source/pour.test.ts[2m > [22m[2mVince: 'case', spare 'none', release false → null
+[22m[39m{
+  source: [32m'case'[39m,
+  spare: [32m'none'[39m,
+  release: [33mfalse[39m,
+  bottle: [32m'beer_bottle.0'[39m,
+  hit: [33m2100[39m,
+  response: [33m2306[39m,
+  taken: [],
+  dodge: [33mtrue[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/beer-source/pour.test.ts[2m > [22mVince: 'case', spare 'none', release false → null[33m 6750[2mms[22m[39m
+[90mstdout[2m | tests/beer-source/pour.test.ts[2m > [22m[2mVince: 'case', spare 'felt', release false → null
+[22m[39m{
+  source: [32m'case'[39m,
+  spare: [32m'felt'[39m,
+  release: [33mfalse[39m,
+  bottle: [32m'beer_bottle.1'[39m,
+  hit: [33m2100[39m,
+  response: [33m2306[39m,
+  taken: [],
+  dodge: [33mtrue[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/beer-source/pour.test.ts[2m > [22mVince: 'case', spare 'felt', release false → null[33m 5777[2mms[22m[39m
+[90mstdout[2m | tests/beer-source/pour.test.ts[2m > [22m[2mVince: 'case', spare 'right', release false → null
+[22m[39m{
+  source: [32m'case'[39m,
+  spare: [32m'right'[39m,
+  release: [33mfalse[39m,
+  bottle: [32m'beer_bottle.1'[39m,
+  hit: [33m2250[39m,
+  response: [33m2456[39m,
+  taken: [],
+  dodge: [33mtrue[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/beer-source/pour.test.ts[2m > [22mVince: 'case', spare 'right', release false → null[33m 5981[2mms[22m[39m
+[90mstdout[2m | tests/beer-source/pour.test.ts[2m > [22m[2mVince: 'case', spare 'right', release true → null
+[22m[39m{
+  source: [32m'case'[39m,
+  spare: [32m'right'[39m,
+  release: [33mtrue[39m,
+  bottle: [32m'beer_bottle.1'[39m,
+  hit: [33m2250[39m,
+  response: [33m2456[39m,
+  taken: [],
+  dodge: [33mtrue[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/beer-source/pour.test.ts[2m > [22mVince: 'case', spare 'right', release true → null[33m 5565[2mms[22m[39m
+[90mstdout[2m | tests/beer-source/pour.test.ts[2m > [22m[2mVince: 'bought.1', spare 'none', release false → 'bought.1'
+[22m[39m{
+  source: [32m'bought.1'[39m,
+  spare: [32m'none'[39m,
+  release: [33mfalse[39m,
+  bottle: [32m'bought.1'[39m,
+  hit: [33m1160[39m,
+  response: [33m1374[39m,
+  taken: [ [32m'bought.1'[39m ],
+  dodge: [33mfalse[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/beer-source/pour.test.ts[2m > [22mVince: 'bought.1', spare 'none', release false → 'bought.1'[33m 3428[2mms[22m[39m
+[90mstdout[2m | tests/beer-source/pour.test.ts[2m > [22m[2mVince: 'bought.1', spare 'none', release true → null
+[22m[39m{
+  source: [32m'bought.1'[39m,
+  spare: [32m'none'[39m,
+  release: [33mtrue[39m,
+  bottle: [32m'bought.1'[39m,
+  hit: [33m1160[39m,
+  response: [33m1374[39m,
+  taken: [],
+  dodge: [33mtrue[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/beer-source/pour.test.ts[2m > [22mVince: 'bought.1', spare 'none', release true → null[33m 2810[2mms[22m[39m
+[90mstdout[2m | tests/beer-source/pour.test.ts[2m > [22m[2mVince: 'bought.2', spare 'felt', release false → 'bought.2'
+[22m[39m{
+  source: [32m'bought.2'[39m,
+  spare: [32m'felt'[39m,
+  release: [33mfalse[39m,
+  bottle: [32m'bought.2'[39m,
+  hit: [33m1754[39m,
+  response: [33m2029[39m,
+  taken: [ [32m'bought.2'[39m ],
+  dodge: [33mfalse[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/beer-source/pour.test.ts[2m > [22mVince: 'bought.2', spare 'felt', release false → 'bought.2'[33m 3682[2mms[22m[39m
+[90mstdout[2m | tests/beer-source/pour.test.ts[2m > [22m[2mVince: 'bought.2', spare 'right', release false → 'bought.2'
+[22m[39m{
+  source: [32m'bought.2'[39m,
+  spare: [32m'right'[39m,
+  release: [33mfalse[39m,
+  bottle: [32m'bought.2'[39m,
+  hit: [33m1904[39m,
+  response: [33m2110[39m,
+  taken: [ [32m'bought.2'[39m ],
+  dodge: [33mfalse[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/beer-source/pour.test.ts[2m > [22mVince: 'bought.2', spare 'right', release false → 'bought.2'[33m 6563[2mms[22m[39m
+[90mstdout[2m | tests/beer-source/pour.test.ts[2m > [22m[2mVince: 'bought.2', spare 'right', release true → null
+[22m[39m{
+  source: [32m'bought.2'[39m,
+  spare: [32m'right'[39m,
+  release: [33mtrue[39m,
+  bottle: [32m'bought.2'[39m,
+  hit: [33m1904[39m,
+  response: [33m2110[39m,
+  taken: [],
+  dodge: [33mtrue[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/beer-source/pour.test.ts[2m > [22mVince: 'bought.2', spare 'right', release true → null[33m 5508[2mms[22m[39m
+[90mstdout[2m | tests/beer-source/pour.test.ts[2m > [22m[2mVince: 'press', spare 'felt', release false → 'bought.1'
+[22m[39m{
+  source: [32m'press'[39m,
+  spare: [32m'felt'[39m,
+  release: [33mfalse[39m,
+  bottle: [32m'press'[39m,
+  hit: [33m1060[39m,
+  response: [33m1374[39m,
+  taken: [ [32m'bought.1'[39m ],
+  dodge: [33mfalse[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/beer-source/pour.test.ts[2m > [22mVince: 'press', spare 'felt', release false → 'bought.1'[33m 1625[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mnever fines the bare felt or takes the pot[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mwaits for the incident's own line and Sal's hands, then sends just one silent look[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mno reply after a refused debit, even with a later receipt[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mno reply after a purchase debit, even with a later receipt[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mno reply after a thrown debit, even with a later receipt[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mno reply after a late debit, even with a later receipt[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mignores stale, partial, unrelated, empty and duplicate receipts, including another fine[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mVince: protected[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mVince: dropped[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mVince: wrong order[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mVince: wrong object[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mVince: not taken[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mVince: hand ended[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mVince: caught[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mtwo pats still come back twice, even when the last words have already been spoken[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mone named peanut, not two, and no answer before its release[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/whiskey-source/pour.test.ts[2m > [22mVince: 'whiskey_bottle', spare 'none', release false → null[33m 5481[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/whiskey-source/pour.test.ts[2m > [22mVince: 'whiskey_bottle', spare 'felt', release false → null[33m 4513[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/whiskey-source/pour.test.ts[2m > [22mVince: 'whiskey_bottle', spare 'right', release false → null[33m 4974[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/whiskey-source/pour.test.ts[2m > [22mVince: 'whiskey_bottle', spare 'right', release true → null[33m 4251[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/whiskey-source/pour.test.ts[2m > [22mVince: 'bought.1', spare 'none', release false → 'bought.1'[33m 4110[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/whiskey-source/pour.test.ts[2m > [22mVince: 'bought.1', spare 'none', release true → null[33m 3465[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/whiskey-source/pour.test.ts[2m > [22mVince: 'bought.2', spare 'felt', release false → 'bought.2'[33m 3071[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/whiskey-source/pour.test.ts[2m > [22mVince: 'bought.2', spare 'right', release false → 'bought.2'[33m 5115[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/whiskey-source/pour.test.ts[2m > [22mVince: 'bought.2', spare 'right', release true → null[33m 4816[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/whiskey-source/pour.test.ts[2m > [22mVince: 'press', spare 'felt', release false → 'bought.1'[33m 1728[2mms[22m[39m
+[90mstdout[2m | tests/pour-hearing/spacing.test.ts[2m > [22m[2mVince, one grip: 'one tick short'
+[22m[39mPOUR {"name":"one tick short","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1249,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1249,"end":1260}],"dry":77,"events":[1160],"sounds":[[1160,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640}]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/pour-hearing/spacing.test.ts[2m > [22mVince, one grip: 'one tick short'[33m 3544[2mms[22m[39m
+[90mstdout[2m | tests/pour-hearing/spacing.test.ts[2m > [22m[2mVince, one grip: 'exactly at spacing'
+[22m[39mPOUR {"name":"exactly at spacing","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1250,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1250,"end":1261}],"dry":78,"events":[1160,1250],"sounds":[[1160,"Vince"],[1250,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640},{"tick":1250,"temper":2,"wet":1730}]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/pour-hearing/spacing.test.ts[2m > [22mVince, one grip: 'exactly at spacing'[33m 2847[2mms[22m[39m
+[90mstdout[2m | tests/pour-episodes/pour.test.ts[2m > [22m[2mVince, one grip: 'sustained'
+[22m[39mPOUR {"name":"sustained","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"}],"flows":[{"start":1160,"end":1269}],"dry":0,"events":[1160],"sounds":[[1160,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640}]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/pour-episodes/pour.test.ts[2m > [22mVince, one grip: 'sustained'[33m 4113[2mms[22m[39m
+[90mstdout[2m | tests/pour-episodes/pour.test.ts[2m > [22m[2mVince, one grip: 'below spacing'
+[22m[39mPOUR {"name":"below spacing","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1214,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1214,"end":1225}],"dry":42,"events":[1160],"sounds":[[1160,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640}]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/pour-episodes/pour.test.ts[2m > [22mVince, one grip: 'below spacing'[33m 2004[2mms[22m[39m
+[90mstdout[2m | tests/pour-episodes/pour.test.ts[2m > [22m[2mVince, one grip: 'separate'
+[22m[39mPOUR {"name":"separate","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1292,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1292,"end":1303}],"dry":120,"events":[1160,1292],"sounds":[[1160,"Vince"],[1292,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640},{"tick":1292,"temper":2,"wet":1772}]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/pour-episodes/pour.test.ts[2m > [22mVince, one grip: 'separate'[33m 1607[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/paid-glass-b14881/source.test.ts[2m > [22mVince has a spare glass in reach: continuous[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/paid-glass-b14881/source.test.ts[2m > [22mVince has a spare glass in reach: alias[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/paid-glass-b14881/source.test.ts[2m > [22mVince has a spare glass in reach: broken[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/paid-glass-b14881/source.test.ts[2m > [22mVince has a spare glass in reach: stale[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/paid-glass-b14881/source.test.ts[2m > [22mVince has a spare glass in reach: replaced[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/paid-glass-b14881/source.test.ts[2m > [22mVince has a spare glass in reach: switched[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/paid-glass-b14881/source.test.ts[2m > [22mVince has a spare glass in reach: regripped[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/paid-glass-b14881/source.test.ts[2m > [22mVince has a spare glass in reach: wrong sale[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/paid-glass-b14881/source.test.ts[2m > [22mVince has a spare glass in reach: missing sale[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/paid-glass-b14881/source.test.ts[2m > [22mVince has a spare glass in reach: already kept[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/paid-glass-b14881/source.test.ts[2m > [22mVince has a spare glass in reach: broken order[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/paid-glass-b14881/source.test.ts[2m > [22mVince has a spare glass in reach: thrown[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/paid-glass-b14881/source.test.ts[2m > [22mVince has a spare glass in reach: anonymous[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/pour-hearing/flow.test.ts[2m > [22ma continuous neck stream outlasts spacing, including regrip; a fresh spill after a full dry gap counts[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/pour-hearing/flow.test.ts[2m > [22mtwo vessels maintain independent gaps; neck flow alone never chooses a new target[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/pour-hearing/flow.test.ts[2m > [22ma released spill, a spill away from the men and flow without a spill give no attribution[32m 0[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m15 passed[39m[22m[90m (15)[39m
+[2m      Tests [22m [1m[32m113 passed[39m[22m[90m (113)[39m
+[2m   Start at [22m 22:59:51
+[2m   Duration [22m 264.30s[2m (transform 7.08s, setup 0ms, import 36.85s, tests 223.53s, environment 1ms)[22m
+
+EXIT=0
+Sun Dec 20 23:04:15 UTC 2026
+clean after

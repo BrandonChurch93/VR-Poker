@@ -1,0 +1,17 @@
+Sun Dec 20 23:09:21 UTC 2026
+fb08a312a129f62582215b04d46df89723c2fa95
+be1eb8c547f088e14ba5b55b80b507572fba4526
+478354a5b860175f1e2cdcd91d4d7bb4d22059d6
+Clean candidate.
+ee56c05e0d14c1f006b3c167199b21855b056f10
+efa3ba99e5b56019d7e17bc5ee22b547d3aef185
+efa3ba99e5b56019d7e17bc5ee22b547d3aef185
+100644 blob 7b84061c3074f54f0df7d995588ed4e25c4b9473	tests/case-placement/opener.test.ts
+100644 blob 867379069b5ae75d10d647b5a058bc58b8522162	tests/opener-release-reach/night.test.ts
+100644 blob efa3ba99e5b56019d7e17bc5ee22b547d3aef185	tests/paid-glass-b14881/pour.test.ts
+100644 blob 3eb31dc6e103ca1ff725aa2c1886de0bc1daccdf	tests/paid-glass-b14881/source.test.ts
+100644 blob 2fb2084325d3d290102f5b715d45ab35b1020eef	tests/room.shaders.test.ts
+100644 blob c6067cc6b60521d4149e2e88b43b6b7ec4f67c49	tests/shop.by-hands.test.ts
+574ff22ad1017b639f80fbe203476ee1646af835f2d7b6429005a7d50cb54d9f  out/work/play/site/index.html
+Filesystem     1K-blocks     Used Available Use% Mounted on
+/dev/root       25793428 19668572   5846860  78% /
