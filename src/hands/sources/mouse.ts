@@ -2084,6 +2084,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // carried and thrown on the arm whoever's it is; the press that takes his own reaches as it did.)
     return shape && (shape.kind === "glass" || !pressReachesAsNow(port, world, shape)) ? shape : null;
   };
+  // The starting whiskey has no bought ID. Its wrist must already be on the
+  // arm before E moves the shoulder, not snapped back on the first lean tick.
+  // Share the served carry bound, not the served placement or release rules.
+  const carryOnArm = (world: Readonly<World>, h: Hand): boolean =>
+    h.holds === "whiskey_bottle" || servedHeld(world, h) !== null;
   /** The place on the felt nearest the pointer's at which the hand that lays the held thing is on its arm; null where it is there at the pointer's own. */
   const laidOnArm = (world: Readonly<World>, side: HandSide, h: Hand): Vec3 | null => {
     const S = shoulderNow(side, c);
@@ -7050,7 +7055,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // past where the hand stood at its arm's length, by his roll; the hand stood 26 mm higher there, over a roll it
     // does not come to, and the wheel's lift from there was 94.0 mm where that test asks over 100.)
     if (h.mode === "carry" && h.holds !== null) {
-      const stands = !HOVER.onArm ? goal : BOUND.on ? onArm(side, goal, BOUND_FULL_M) : servedHeld(world, h) || windingUp(world, h) ? onArm(side, goal) : goal;
+      const stands = !HOVER.onArm ? goal : BOUND.on ? onArm(side, goal, BOUND_FULL_M) : carryOnArm(world, h) || windingUp(world, h) ? onArm(side, goal) : goal;
       const over = wayOverMoney(world, side, h, stands, to.q)[1] - stands[1];
       if (over > 0) goal = [goal[0], goal[1] + over, goal[2]];
     }
@@ -7382,7 +7387,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // and brought back onto it no faster than a tick's top step (he sits back from a lean with it in his hand)
     h.pastArm = false;
     if (HOVER.onArm && !BOUND.on && h.mode === "carry" && dist(next, shoulderNow(side, c)) > ARM_FULL_M - 5e-7 &&
-        (servedHeld(world, h) || windingUp(world, h))) {
+        (carryOnArm(world, h) || windingUp(world, h))) {
       const on = onArm(side, next);
       next = dist(on, h.p) <= top + 1e-9 ? on : add(h.p, scale(norm(sub(on, h.p)), top));
       h.pastArm = true;
@@ -7390,7 +7395,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       // arm's bound and the bound drew the wrist back in). It goes round, and where the way round is past the arm
       // the wrist waits where it is. MEASURED before this (tests/hands.mouse-drink.test.ts, the pointer on Donnie):
       // the hands kept the tumbler beside his own glass and the wrist stood 0.5651 m from its shoulder on 31 ticks.
-      if (servedHeld(world, h)) {
+      if (carryOnArm(world, h)) {
         const S = shoulderNow(side, c);
         const round = heldClear(world, side, h, next, qSlerp(h.q, to.q, 0.22), top);
         if (dist(round, next) > 1e-9) {
