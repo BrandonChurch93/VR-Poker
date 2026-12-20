@@ -1,0 +1,4978 @@
+{
+  "stamp": {
+    "lobbyStill": true,
+    "made": "Dec 20, 2026, 2:24 PM MT",
+    "commit": "e3d4a7570ba19a99133d120d137a8199e99e67ba",
+    "changes": "",
+    "index": "999e83b04edc0b062757b4320f0b474dceda732f39644cf844feca65e95018c1",
+    "embedded": true
+  },
+  "tree": "25377e799c875c945910363373b8f444bb4f95b2",
+  "Chrome": "Google Chrome for Testing 159.0.8154.6",
+  "mode": "Local build:play. Fresh desktop headless, SwiftShader, real Playwright mouse and keyboard. Diagnostic clock step, state and mouseAt. No poker move calls.",
+  "input": [
+    [
+      "click",
+      "#sit"
+    ],
+    [
+      3664,
+      "move",
+      "stack.You.14",
+      [
+        291.951238644069,
+        441.3032876452229
+      ]
+    ],
+    [
+      3696,
+      "down"
+    ],
+    [
+      3806,
+      "move",
+      [
+        0,
+        0.74,
+        0.1
+      ],
+      [
+        480,
+        408.80166865559767
+      ]
+    ],
+    [
+      3941,
+      "up"
+    ],
+    [
+      5173,
+      "move",
+      [
+        0,
+        0.94
+      ],
+      [
+        480,
+        16.200000000000014
+      ]
+    ],
+    [
+      5173,
+      "down"
+    ],
+    [
+      5175,
+      "move",
+      [
+        0,
+        0.71
+      ],
+      [
+        480,
+        78.30000000000001
+      ]
+    ],
+    [
+      5210,
+      "up"
+    ],
+    [
+      5230,
+      "Space"
+    ],
+    [
+      5960,
+      "Tab"
+    ],
+    [
+      5970,
+      "move",
+      "card.11",
+      [
+        480,
+        463.5225828415407
+      ]
+    ],
+    [
+      6002,
+      "down"
+    ],
+    [
+      6112,
+      "f"
+    ],
+    [
+      6182,
+      "Tab"
+    ],
+    [
+      6188,
+      "up"
+    ],
+    [
+      6200,
+      "move",
+      "card.11",
+      [
+        691.698022597091,
+        318.8614675783394
+      ]
+    ],
+    [
+      6232,
+      "down"
+    ],
+    [
+      6342,
+      "move",
+      "Vince",
+      [
+        91.94193931599257,
+        89.20895107891961
+      ]
+    ],
+    [
+      6360,
+      "Shift+t"
+    ],
+    [
+      6360,
+      "up"
+    ],
+    [
+      6582,
+      "move",
+      "card.11",
+      [
+        480,
+        463.5225828415407
+      ]
+    ],
+    [
+      6614,
+      "down"
+    ],
+    [
+      6724,
+      "move",
+      "card.26",
+      [
+        691.7002918430971,
+        318.86314526701557
+      ]
+    ],
+    [
+      6779,
+      "up"
+    ]
+  ],
+  "events": [
+    {
+      "tick": 2077,
+      "kind": "hand_started",
+      "phase": "early",
+      "keysHand": false,
+      "carriedStacks": 0,
+      "hand": 1
+    },
+    {
+      "tick": 3508,
+      "kind": "ante_paid",
+      "seat": "Donnie",
+      "stacks": 1,
+      "dollars": 10,
+      "allIn": false,
+      "hand": 1
+    },
+    {
+      "tick": 3538,
+      "kind": "ante_paid",
+      "seat": "Vince",
+      "stacks": 1,
+      "dollars": 10,
+      "allIn": false,
+      "hand": 1
+    },
+    {
+      "tick": 3568,
+      "kind": "ante_paid",
+      "seat": "Sal",
+      "stacks": 1,
+      "dollars": 10,
+      "allIn": false,
+      "hand": 1
+    },
+    {
+      "tick": 4029,
+      "kind": "ante_paid",
+      "seat": "You",
+      "stacks": 1,
+      "dollars": 10,
+      "allIn": false,
+      "hand": 1
+    },
+    {
+      "tick": 5077,
+      "kind": "move",
+      "seat": "Donnie",
+      "round": "before_draw",
+      "move": "check",
+      "stacks": 0,
+      "dollars": 0,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "weak_checks",
+        "words": "he holds less than a pair and no bluff came up, so he checks"
+      },
+      "hand": 1
+    },
+    {
+      "tick": 5251,
+      "kind": "move",
+      "seat": "You",
+      "round": "before_draw",
+      "move": "check",
+      "stacks": 0,
+      "dollars": 0,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": null,
+      "hand": 1
+    },
+    {
+      "tick": 5354,
+      "kind": "move",
+      "seat": "Vince",
+      "round": "before_draw",
+      "move": "check",
+      "stacks": 0,
+      "dollars": 0,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "weak_checks",
+        "words": "he holds less than a pair and no bluff came up, so he checks"
+      },
+      "hand": 1
+    },
+    {
+      "tick": 5516,
+      "kind": "move",
+      "seat": "Sal",
+      "round": "before_draw",
+      "move": "check",
+      "stacks": 0,
+      "dollars": 0,
+      "lastRaiseAllowed": false,
+      "allIn": false,
+      "raisedWhose": null,
+      "foldedWhenCheckWasFree": false,
+      "stacksSlidBack": 0,
+      "why": {
+        "code": "pair_checks",
+        "words": "he holds one pair and checks: this is not one of his loose hands"
+      },
+      "hand": 1
+    },
+    {
+      "tick": 5864,
+      "kind": "cards_swapped",
+      "seat": "Donnie",
+      "count": 1,
+      "why": {
+        "code": "open_straight",
+        "words": "he holds four in a row, open at both ends, and takes one for the straight"
+      },
+      "hand": 1
+    }
+  ],
+  "trail": [
+    {
+      "tick": 6361,
+      "id": "card.11",
+      "p": [
+        -0.26302769866938713,
+        0.7849208990251104,
+        0.4733356997867923
+      ],
+      "where": "hand",
+      "held": "left",
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6362,
+      "id": "card.11",
+      "p": [
+        -0.2649017986693872,
+        0.7790132990251104,
+        0.47660579978679235
+      ],
+      "where": "hand",
+      "held": "left",
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6363,
+      "id": "card.11",
+      "p": [
+        -0.2690944986693872,
+        0.7891803990251105,
+        0.48392129978679227
+      ],
+      "where": "hand",
+      "held": "left",
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6364,
+      "id": "card.11",
+      "p": [
+        -0.27565029866938723,
+        0.8050778990251104,
+        0.49536009978679235
+      ],
+      "where": "hand",
+      "held": "left",
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6365,
+      "id": "card.11",
+      "p": [
+        -0.28407879866938723,
+        0.8255165990251105,
+        0.5100663997867924
+      ],
+      "where": "hand",
+      "held": "left",
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6366,
+      "id": "card.11",
+      "p": [
+        -0.2935326986693872,
+        0.8484421990251105,
+        0.5265620997867924
+      ],
+      "where": "hand",
+      "held": "left",
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6367,
+      "id": "card.11",
+      "p": [
+        -0.3029866986693872,
+        0.8713676990251105,
+        0.5430577997867924
+      ],
+      "where": "hand",
+      "held": "left",
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6368,
+      "id": "card.11",
+      "p": [
+        -0.3114151986693872,
+        0.8918063990251104,
+        0.5577640997867923
+      ],
+      "where": "hand",
+      "held": "left",
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6369,
+      "id": "card.11",
+      "p": [
+        -0.3179709986693872,
+        0.9077038990251105,
+        0.5692028997867923
+      ],
+      "where": "hand",
+      "held": "left",
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6370,
+      "id": "card.11",
+      "p": [
+        -0.3221636986693872,
+        0.9178709990251104,
+        0.5765183997867923
+      ],
+      "where": "hand",
+      "held": "left",
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6371,
+      "id": "card.11",
+      "p": [
+        -0.3240377986693872,
+        0.9224156990251104,
+        0.5797884997867924
+      ],
+      "where": "hand",
+      "held": "left",
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6372,
+      "id": "card.11",
+      "p": [
+        -0.3243513986693872,
+        0.9231761990251104,
+        0.5803356997867923
+      ],
+      "where": "hand",
+      "held": "left",
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6373,
+      "id": "card.11",
+      "p": [
+        -0.3243513986693872,
+        0.9231761990251104,
+        0.5803356997867923
+      ],
+      "where": "hand",
+      "held": "left",
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6374,
+      "id": "card.11",
+      "p": [
+        -0.3243513986693872,
+        0.9231761990251104,
+        0.5803356997867923
+      ],
+      "where": "hand",
+      "held": "left",
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6375,
+      "id": "card.11",
+      "p": [
+        -0.3243513986693872,
+        0.9231761990251104,
+        0.5803356997867923
+      ],
+      "where": "hand",
+      "held": "left",
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6376,
+      "id": "card.11",
+      "p": [
+        -0.34938389866938724,
+        0.9400833990251105,
+        0.5531640997867924
+      ],
+      "where": "hand",
+      "held": "left",
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6377,
+      "id": "card.11",
+      "p": [
+        -0.3744163986693872,
+        0.9569905990251104,
+        0.5259924997867923
+      ],
+      "where": "hand",
+      "held": "left",
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6378,
+      "id": "card.11",
+      "p": [
+        -0.3994488986693872,
+        0.9738977990251105,
+        0.4988208997867923
+      ],
+      "where": "hand",
+      "held": "left",
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6379,
+      "id": "card.11",
+      "p": [
+        -0.4244813986693872,
+        0.9908049990251104,
+        0.4716492997867923
+      ],
+      "where": "hand",
+      "held": "left",
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6380,
+      "id": "card.11",
+      "p": [
+        -0.4491396627943872,
+        1.0056684490251104,
+        0.4448839152067923
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6381,
+      "id": "card.11",
+      "p": [
+        -0.47330722746329973,
+        1.0178068990251106,
+        0.41865116177993433
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6382,
+      "id": "card.11",
+      "p": [
+        -0.49699385759530085,
+        1.0272203490251104,
+        0.39294044014627083
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6383,
+      "id": "card.11",
+      "p": [
+        -0.5202091237876753,
+        1.0339087990251103,
+        0.3677413618731172
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6384,
+      "id": "card.11",
+      "p": [
+        -0.5429624061828213,
+        1.0378722490251104,
+        0.3430437452575993
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6385,
+      "id": "card.11",
+      "p": [
+        -0.565262898258304,
+        1.0391106990251104,
+        0.31883761121273024
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6386,
+      "id": "card.11",
+      "p": [
+        -0.5871196105414845,
+        1.0376617719651102,
+        0.2951131792353541
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6387,
+      "id": "card.11",
+      "p": [
+        -0.6085413742502298,
+        1.0336264274166862,
+        0.27186086345432775
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6388,
+      "id": "card.11",
+      "p": [
+        -0.629536844861171,
+        1.02710708751238,
+        0.2490712687573438
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6389,
+      "id": "card.11",
+      "p": [
+        -0.6501145056069545,
+        1.0182021184682841,
+        0.22673518699482986
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6390,
+      "id": "card.11",
+      "p": [
+        -0.6702826709038969,
+        1.0070059911983344,
+        0.20484359325938994
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "loose",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6391,
+      "id": "card.11",
+      "p": [
+        -0.6884231718674206,
+        0.9936094355682747,
+        0.18515293193527482
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "row",
+      "rest": false,
+      "events": [
+        [
+          "hit",
+          "Vince"
+        ]
+      ],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6392,
+      "id": "card.11",
+      "p": [
+        -0.6849372327737633,
+        0.9923260038198821,
+        0.18633198971627388
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "row",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6393,
+      "id": "card.11",
+      "p": [
+        -0.6748778085320662,
+        0.9886223864888064,
+        0.1897344135985854
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "row",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6394,
+      "id": "card.11",
+      "p": [
+        -0.6588424887012424,
+        0.9827186004462004,
+        0.195158079391181
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "row",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6395,
+      "id": "card.11",
+      "p": [
+        -0.6374288628402043,
+        0.9748346625632174,
+        0.20240086290303225
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "row",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6396,
+      "id": "card.11",
+      "p": [
+        -0.6112345205078646,
+        0.9651905897110101,
+        0.21126063994311076
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "row",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6397,
+      "id": "card.11",
+      "p": [
+        -0.5808570512631361,
+        0.9540063987607318,
+        0.22153528632038813
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "row",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6398,
+      "id": "card.11",
+      "p": [
+        -0.5468940446649315,
+        0.9415021065835354,
+        0.23302267784383596
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "row",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6399,
+      "id": "card.11",
+      "p": [
+        -0.5099430902721634,
+        0.9278977300505739,
+        0.2455206903224258
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "row",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6400,
+      "id": "card.11",
+      "p": [
+        -0.47060177764374456,
+        0.9134132860330003,
+        0.2588271995651293
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "row",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6401,
+      "id": "card.11",
+      "p": [
+        -0.4294676963385876,
+        0.8982687914019677,
+        0.272740081380918
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "row",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6402,
+      "id": "card.11",
+      "p": [
+        -0.3871384359156053,
+        0.882684263028629,
+        0.2870572115787635
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "row",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6403,
+      "id": "card.11",
+      "p": [
+        -0.3442115859337103,
+        0.8668797177841374,
+        0.30157646596763743
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "row",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6404,
+      "id": "card.11",
+      "p": [
+        -0.3012847359518154,
+        0.8510751725396457,
+        0.3160957203565113
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "row",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6405,
+      "id": "card.11",
+      "p": [
+        -0.2589554755288329,
+        0.835490644166307,
+        0.3304128505543569
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "row",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6406,
+      "id": "card.11",
+      "p": [
+        -0.21782139422367608,
+        0.8203461495352744,
+        0.3443257323701455
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "row",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6407,
+      "id": "card.11",
+      "p": [
+        -0.1784800815952572,
+        0.8058617055177009,
+        0.357632241612849
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "row",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6408,
+      "id": "card.11",
+      "p": [
+        -0.1415291272024891,
+        0.7922573289847393,
+        0.37013025409143885
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "row",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6409,
+      "id": "card.11",
+      "p": [
+        -0.1075661206042845,
+        0.7797530368075429,
+        0.38161764561488665
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "row",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6410,
+      "id": "card.11",
+      "p": [
+        -0.077188651359556,
+        0.7685688458572646,
+        0.391892291992164
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "row",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6411,
+      "id": "card.11",
+      "p": [
+        -0.050994309027216245,
+        0.7589247730050573,
+        0.4007520690322426
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "row",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6412,
+      "id": "card.11",
+      "p": [
+        -0.029580683166178234,
+        0.7510408351220743,
+        0.40799485254409384
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "row",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6413,
+      "id": "card.11",
+      "p": [
+        -0.013545363335354388,
+        0.7451370490794683,
+        0.4134185183366894
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "row",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6414,
+      "id": "card.11",
+      "p": [
+        -0.003485939093657353,
+        0.7414334317483926,
+        0.41682094221900096
+      ],
+      "where": "air",
+      "held": null,
+      "spot": "row",
+      "rest": false,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6415,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6416,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6417,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6418,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6419,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6420,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6421,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6422,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6423,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6424,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6425,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6426,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6427,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6428,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6429,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6430,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6431,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6432,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6433,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6434,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6435,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6436,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6437,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6438,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6439,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6440,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6441,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6442,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6443,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6444,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6445,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6446,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6447,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6448,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6449,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6450,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6451,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6452,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6453,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6454,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6455,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6456,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6457,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6458,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6459,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6460,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6461,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6462,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6463,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6464,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6465,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6466,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6467,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6468,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6469,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6470,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6471,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6472,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6473,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6474,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6475,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6476,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6477,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6478,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6479,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6480,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6481,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6482,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6483,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6484,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6485,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6486,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6487,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6488,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6489,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6490,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6491,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6492,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6493,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6494,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6495,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6496,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6497,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6498,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6499,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6500,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6501,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6502,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6503,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6504,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6505,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6506,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6507,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6508,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6509,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6510,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6511,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6512,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6513,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6514,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6515,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6516,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6517,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6518,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6519,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6520,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6521,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6522,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6523,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6524,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6525,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6526,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6527,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6528,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6529,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6530,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6531,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6532,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6533,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6534,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6535,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6536,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6537,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6538,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6539,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6540,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6541,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6542,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6543,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6544,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6545,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6546,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6547,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6548,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6549,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6550,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6551,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6552,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6553,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6554,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6555,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6556,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6557,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6558,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6559,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6560,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6561,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6562,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6563,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6564,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6565,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6566,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6567,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6568,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6569,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6570,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6571,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6572,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6573,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6574,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6575,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6576,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6577,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6578,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6579,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6580,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6581,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    },
+    {
+      "tick": 6582,
+      "id": "card.11",
+      "p": [
+        0,
+        0.74015,
+        0.418
+      ],
+      "where": "table",
+      "held": null,
+      "spot": "row",
+      "rest": true,
+      "events": [],
+      "cash": 190,
+      "pot": 40
+    }
+  ],
+  "marks": [
+    {
+      "label": "seated",
+      "tick": 12,
+      "seed": 2,
+      "hand": 0,
+      "stage": "none",
+      "prompt": "Sal:start_hand",
+      "cash": {
+        "Donnie": 200,
+        "You": 200,
+        "Vince": 200,
+        "Sal": 200
+      },
+      "pot": 0,
+      "total": 800,
+      "call": 0,
+      "holds": [
+        null,
+        null
+      ],
+      "cards": [],
+      "logical": [],
+      "stack": "stack.You.14"
+    },
+    {
+      "label": "before-draw",
+      "tick": 5173,
+      "seed": 2,
+      "hand": 1,
+      "stage": "before_draw",
+      "prompt": "You:turn",
+      "cash": {
+        "Donnie": 190,
+        "You": 190,
+        "Vince": 190,
+        "Sal": 190
+      },
+      "pot": 40,
+      "total": 800,
+      "call": 0,
+      "holds": [
+        null,
+        null
+      ],
+      "cards": [
+        {
+          "id": "card.15",
+          "rank": 5,
+          "suit": "s",
+          "p": [
+            -0.148,
+            0.74015,
+            0.418
+          ],
+          "slot": 0,
+          "held": null,
+          "where": "table",
+          "spot": "row",
+          "rest": true
+        },
+        {
+          "id": "card.26",
+          "rank": 8,
+          "suit": "h",
+          "p": [
+            -0.074,
+            0.74015,
+            0.418
+          ],
+          "slot": 1,
+          "held": null,
+          "where": "table",
+          "spot": "row",
+          "rest": true
+        },
+        {
+          "id": "card.11",
+          "rank": 4,
+          "suit": "s",
+          "p": [
+            0,
+            0.74015,
+            0.418
+          ],
+          "slot": 2,
+          "held": null,
+          "where": "table",
+          "spot": "row",
+          "rest": true
+        },
+        {
+          "id": "card.45",
+          "rank": 13,
+          "suit": "d",
+          "p": [
+            0.074,
+            0.74015,
+            0.418
+          ],
+          "slot": 3,
+          "held": null,
+          "where": "table",
+          "spot": "row",
+          "rest": true
+        },
+        {
+          "id": "card.42",
+          "rank": 12,
+          "suit": "h",
+          "p": [
+            0.148,
+            0.74015,
+            0.418
+          ],
+          "slot": 4,
+          "held": null,
+          "where": "table",
+          "spot": "row",
+          "rest": true
+        }
+      ],
+      "logical": [
+        {
+          "rank": 5,
+          "suit": "s"
+        },
+        {
+          "rank": 8,
+          "suit": "h"
+        },
+        {
+          "rank": 4,
+          "suit": "s"
+        },
+        {
+          "rank": 13,
+          "suit": "d"
+        },
+        {
+          "rank": 12,
+          "suit": "h"
+        }
+      ],
+      "stack": "stack.You.13"
+    },
+    {
+      "label": "draw",
+      "tick": 5960,
+      "seed": 2,
+      "hand": 1,
+      "stage": "draw",
+      "prompt": "You:draw",
+      "cash": {
+        "Donnie": 190,
+        "You": 190,
+        "Vince": 190,
+        "Sal": 190
+      },
+      "pot": 40,
+      "total": 800,
+      "call": 0,
+      "holds": [
+        null,
+        null
+      ],
+      "cards": [
+        {
+          "id": "card.15",
+          "rank": 5,
+          "suit": "s",
+          "p": [
+            -0.148,
+            0.74015,
+            0.418
+          ],
+          "slot": 0,
+          "held": null,
+          "where": "table",
+          "spot": "row",
+          "rest": true
+        },
+        {
+          "id": "card.26",
+          "rank": 8,
+          "suit": "h",
+          "p": [
+            -0.074,
+            0.74015,
+            0.418
+          ],
+          "slot": 1,
+          "held": null,
+          "where": "table",
+          "spot": "row",
+          "rest": true
+        },
+        {
+          "id": "card.11",
+          "rank": 4,
+          "suit": "s",
+          "p": [
+            0,
+            0.74015,
+            0.418
+          ],
+          "slot": 2,
+          "held": null,
+          "where": "table",
+          "spot": "row",
+          "rest": true
+        },
+        {
+          "id": "card.45",
+          "rank": 13,
+          "suit": "d",
+          "p": [
+            0.074,
+            0.74015,
+            0.418
+          ],
+          "slot": 3,
+          "held": null,
+          "where": "table",
+          "spot": "row",
+          "rest": true
+        },
+        {
+          "id": "card.42",
+          "rank": 12,
+          "suit": "h",
+          "p": [
+            0.148,
+            0.74015,
+            0.418
+          ],
+          "slot": 4,
+          "held": null,
+          "where": "table",
+          "spot": "row",
+          "rest": true
+        }
+      ],
+      "logical": [
+        {
+          "rank": 5,
+          "suit": "s"
+        },
+        {
+          "rank": 8,
+          "suit": "h"
+        },
+        {
+          "rank": 4,
+          "suit": "s"
+        },
+        {
+          "rank": 13,
+          "suit": "d"
+        },
+        {
+          "rank": 12,
+          "suit": "h"
+        }
+      ],
+      "stack": "stack.You.13"
+    },
+    {
+      "label": "01-fan",
+      "tick": 6200,
+      "seed": 2,
+      "hand": 1,
+      "stage": "draw",
+      "prompt": "You:draw",
+      "cash": {
+        "Donnie": 190,
+        "You": 190,
+        "Vince": 190,
+        "Sal": 190
+      },
+      "pot": 40,
+      "total": 800,
+      "call": 0,
+      "holds": [
+        null,
+        "fan.You"
+      ],
+      "cards": [
+        {
+          "id": "card.15",
+          "rank": 5,
+          "suit": "s",
+          "p": [
+            0.2051755378354206,
+            0.9939690488474561,
+            0.48708831765857374
+          ],
+          "slot": 0,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        },
+        {
+          "id": "card.26",
+          "rank": 8,
+          "suit": "h",
+          "p": [
+            0.2263854141877829,
+            1.0049239387852906,
+            0.4809633550568038
+          ],
+          "slot": 1,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        },
+        {
+          "id": "card.11",
+          "rank": 4,
+          "suit": "s",
+          "p": [
+            0.25011186548864695,
+            1.0115852233304268,
+            0.4812210994691703
+          ],
+          "slot": 2,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        },
+        {
+          "id": "card.45",
+          "rank": 13,
+          "suit": "d",
+          "p": [
+            0.273781570201875,
+            1.013284232959419,
+            0.4878725715148777
+          ],
+          "slot": 3,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        },
+        {
+          "id": "card.42",
+          "rank": 12,
+          "suit": "h",
+          "p": [
+            0.2948273306170926,
+            1.0098878035993086,
+            0.5002388106947047
+          ],
+          "slot": 4,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        }
+      ],
+      "logical": [
+        {
+          "rank": 5,
+          "suit": "s"
+        },
+        {
+          "rank": 8,
+          "suit": "h"
+        },
+        {
+          "rank": 4,
+          "suit": "s"
+        },
+        {
+          "rank": 13,
+          "suit": "d"
+        },
+        {
+          "rank": 12,
+          "suit": "h"
+        }
+      ],
+      "stack": "stack.You.13",
+      "still": "01-fan.jpg"
+    },
+    {
+      "label": "pulled",
+      "tick": 6342,
+      "seed": 2,
+      "hand": 1,
+      "stage": "draw",
+      "prompt": "You:draw",
+      "cash": {
+        "Donnie": 190,
+        "You": 190,
+        "Vince": 190,
+        "Sal": 190
+      },
+      "pot": 40,
+      "total": 800,
+      "call": 0,
+      "holds": [
+        "card.11",
+        "fan.You"
+      ],
+      "cards": [
+        {
+          "id": "card.15",
+          "rank": 5,
+          "suit": "s",
+          "p": [
+            0.22638753941122255,
+            1.0049224546583164,
+            0.4809648830325015
+          ],
+          "slot": 0,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        },
+        {
+          "id": "card.26",
+          "rank": 8,
+          "suit": "h",
+          "p": [
+            0.2501139882920433,
+            1.0115837483556798,
+            0.4812226136843721
+          ],
+          "slot": 1,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        },
+        {
+          "id": "card.11",
+          "rank": 4,
+          "suit": "s",
+          "p": [
+            -0.09992919951741336,
+            1.0750231946038948,
+            0.539987196049536
+          ],
+          "slot": 2,
+          "held": "left",
+          "where": "hand",
+          "spot": "loose",
+          "rest": false
+        },
+        {
+          "id": "card.45",
+          "rank": 13,
+          "suit": "d",
+          "p": [
+            0.2737836959907023,
+            1.013282767864796,
+            0.48787407258248866
+          ],
+          "slot": 3,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        },
+        {
+          "id": "card.42",
+          "rank": 12,
+          "suit": "h",
+          "p": [
+            0.29482946447660136,
+            1.009886348046093,
+            0.5002403006476145
+          ],
+          "slot": 4,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        }
+      ],
+      "logical": [
+        {
+          "rank": 5,
+          "suit": "s"
+        },
+        {
+          "rank": 8,
+          "suit": "h"
+        },
+        {
+          "rank": 4,
+          "suit": "s"
+        },
+        {
+          "rank": 13,
+          "suit": "d"
+        },
+        {
+          "rank": 12,
+          "suit": "h"
+        }
+      ],
+      "stack": "stack.You.13"
+    },
+    {
+      "label": "aimed",
+      "tick": 6360,
+      "seed": 2,
+      "hand": 1,
+      "stage": "draw",
+      "prompt": "You:draw",
+      "cash": {
+        "Donnie": 190,
+        "You": 190,
+        "Vince": 190,
+        "Sal": 190
+      },
+      "pot": 40,
+      "total": 800,
+      "call": 0,
+      "holds": [
+        "card.11",
+        "fan.You"
+      ],
+      "cards": [
+        {
+          "id": "card.15",
+          "rank": 5,
+          "suit": "s",
+          "p": [
+            0.22638753941122255,
+            1.0049224546583164,
+            0.4809648830325015
+          ],
+          "slot": 0,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        },
+        {
+          "id": "card.26",
+          "rank": 8,
+          "suit": "h",
+          "p": [
+            0.2501139882920433,
+            1.0115837483556798,
+            0.4812226136843721
+          ],
+          "slot": 1,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        },
+        {
+          "id": "card.11",
+          "rank": 4,
+          "suit": "s",
+          "p": [
+            -0.26271409866938716,
+            0.7849208990251104,
+            0.4727884997867923
+          ],
+          "slot": 2,
+          "held": "left",
+          "where": "hand",
+          "spot": "loose",
+          "rest": false
+        },
+        {
+          "id": "card.45",
+          "rank": 13,
+          "suit": "d",
+          "p": [
+            0.2737836959907023,
+            1.013282767864796,
+            0.48787407258248866
+          ],
+          "slot": 3,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        },
+        {
+          "id": "card.42",
+          "rank": 12,
+          "suit": "h",
+          "p": [
+            0.29482946447660136,
+            1.009886348046093,
+            0.5002403006476145
+          ],
+          "slot": 4,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        }
+      ],
+      "logical": [
+        {
+          "rank": 5,
+          "suit": "s"
+        },
+        {
+          "rank": 8,
+          "suit": "h"
+        },
+        {
+          "rank": 4,
+          "suit": "s"
+        },
+        {
+          "rank": 13,
+          "suit": "d"
+        },
+        {
+          "rank": 12,
+          "suit": "h"
+        }
+      ],
+      "stack": "stack.You.13"
+    },
+    {
+      "label": "02-over-edge",
+      "tick": 6394,
+      "seed": 2,
+      "hand": 1,
+      "stage": "draw",
+      "prompt": "You:draw",
+      "cash": {
+        "Donnie": 190,
+        "You": 190,
+        "Vince": 190,
+        "Sal": 190
+      },
+      "pot": 40,
+      "total": 800,
+      "call": 0,
+      "holds": [
+        null,
+        "fan.You"
+      ],
+      "cards": [
+        {
+          "id": "card.15",
+          "rank": 5,
+          "suit": "s",
+          "p": [
+            0.22638753941122255,
+            1.0049224546583164,
+            0.4809648830325015
+          ],
+          "slot": 0,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        },
+        {
+          "id": "card.26",
+          "rank": 8,
+          "suit": "h",
+          "p": [
+            0.2501139882920433,
+            1.0115837483556798,
+            0.4812226136843721
+          ],
+          "slot": 1,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        },
+        {
+          "id": "card.11",
+          "rank": 4,
+          "suit": "s",
+          "p": [
+            -0.6588424887012424,
+            0.9827186004462004,
+            0.195158079391181
+          ],
+          "slot": 2,
+          "held": null,
+          "where": "air",
+          "spot": "row",
+          "rest": false
+        },
+        {
+          "id": "card.45",
+          "rank": 13,
+          "suit": "d",
+          "p": [
+            0.2737836959907023,
+            1.013282767864796,
+            0.48787407258248866
+          ],
+          "slot": 3,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        },
+        {
+          "id": "card.42",
+          "rank": 12,
+          "suit": "h",
+          "p": [
+            0.29482946447660136,
+            1.009886348046093,
+            0.5002403006476145
+          ],
+          "slot": 4,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        }
+      ],
+      "logical": [
+        {
+          "rank": 5,
+          "suit": "s"
+        },
+        {
+          "rank": 8,
+          "suit": "h"
+        },
+        {
+          "rank": 4,
+          "suit": "s"
+        },
+        {
+          "rank": 13,
+          "suit": "d"
+        },
+        {
+          "rank": 12,
+          "suit": "h"
+        }
+      ],
+      "stack": "stack.You.13",
+      "still": "02-over-edge.jpg"
+    },
+    {
+      "label": "returned",
+      "tick": 6582,
+      "seed": 2,
+      "hand": 1,
+      "stage": "draw",
+      "prompt": "You:draw",
+      "cash": {
+        "Donnie": 190,
+        "You": 190,
+        "Vince": 190,
+        "Sal": 190
+      },
+      "pot": 40,
+      "total": 800,
+      "call": 0,
+      "holds": [
+        null,
+        "fan.You"
+      ],
+      "cards": [
+        {
+          "id": "card.15",
+          "rank": 5,
+          "suit": "s",
+          "p": [
+            0.22638753941122255,
+            1.0049224546583164,
+            0.4809648830325015
+          ],
+          "slot": 0,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        },
+        {
+          "id": "card.26",
+          "rank": 8,
+          "suit": "h",
+          "p": [
+            0.2501139882920433,
+            1.0115837483556798,
+            0.4812226136843721
+          ],
+          "slot": 1,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        },
+        {
+          "id": "card.11",
+          "rank": 4,
+          "suit": "s",
+          "p": [
+            0,
+            0.74015,
+            0.418
+          ],
+          "slot": 2,
+          "held": null,
+          "where": "table",
+          "spot": "row",
+          "rest": true
+        },
+        {
+          "id": "card.45",
+          "rank": 13,
+          "suit": "d",
+          "p": [
+            0.2737836959907023,
+            1.013282767864796,
+            0.48787407258248866
+          ],
+          "slot": 3,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        },
+        {
+          "id": "card.42",
+          "rank": 12,
+          "suit": "h",
+          "p": [
+            0.29482946447660136,
+            1.009886348046093,
+            0.5002403006476145
+          ],
+          "slot": 4,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        }
+      ],
+      "logical": [
+        {
+          "rank": 5,
+          "suit": "s"
+        },
+        {
+          "rank": 8,
+          "suit": "h"
+        },
+        {
+          "rank": 4,
+          "suit": "s"
+        },
+        {
+          "rank": 13,
+          "suit": "d"
+        },
+        {
+          "rank": 12,
+          "suit": "h"
+        }
+      ],
+      "stack": "stack.You.13"
+    },
+    {
+      "label": "picked-back-up",
+      "tick": 6724,
+      "seed": 2,
+      "hand": 1,
+      "stage": "draw",
+      "prompt": "You:draw",
+      "cash": {
+        "Donnie": 190,
+        "You": 190,
+        "Vince": 190,
+        "Sal": 190
+      },
+      "pot": 40,
+      "total": 800,
+      "call": 0,
+      "holds": [
+        "card.11",
+        "fan.You"
+      ],
+      "cards": [
+        {
+          "id": "card.15",
+          "rank": 5,
+          "suit": "s",
+          "p": [
+            0.22638753941122255,
+            1.0049224546583164,
+            0.4809648830325015
+          ],
+          "slot": 0,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        },
+        {
+          "id": "card.26",
+          "rank": 8,
+          "suit": "h",
+          "p": [
+            0.2501139882920433,
+            1.0115837483556798,
+            0.4812226136843721
+          ],
+          "slot": 1,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        },
+        {
+          "id": "card.11",
+          "rank": 4,
+          "suit": "s",
+          "p": [
+            -1.0120875189312262e-7,
+            0.7716944995232008,
+            0.4178429997234213
+          ],
+          "slot": 2,
+          "held": "left",
+          "where": "hand",
+          "spot": "loose",
+          "rest": false
+        },
+        {
+          "id": "card.45",
+          "rank": 13,
+          "suit": "d",
+          "p": [
+            0.2737836959907023,
+            1.013282767864796,
+            0.48787407258248866
+          ],
+          "slot": 3,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        },
+        {
+          "id": "card.42",
+          "rank": 12,
+          "suit": "h",
+          "p": [
+            0.29482946447660136,
+            1.009886348046093,
+            0.5002403006476145
+          ],
+          "slot": 4,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        }
+      ],
+      "logical": [
+        {
+          "rank": 5,
+          "suit": "s"
+        },
+        {
+          "rank": 8,
+          "suit": "h"
+        },
+        {
+          "rank": 4,
+          "suit": "s"
+        },
+        {
+          "rank": 13,
+          "suit": "d"
+        },
+        {
+          "rank": 12,
+          "suit": "h"
+        }
+      ],
+      "stack": "stack.You.13"
+    },
+    {
+      "label": "03-recovered",
+      "tick": 6879,
+      "seed": 2,
+      "hand": 1,
+      "stage": "draw",
+      "prompt": "You:draw",
+      "cash": {
+        "Donnie": 190,
+        "You": 190,
+        "Vince": 190,
+        "Sal": 190
+      },
+      "pot": 40,
+      "total": 800,
+      "call": 0,
+      "holds": [
+        null,
+        "fan.You"
+      ],
+      "cards": [
+        {
+          "id": "card.15",
+          "rank": 5,
+          "suit": "s",
+          "p": [
+            0.2051755378354206,
+            0.9939690488474561,
+            0.48708831765857374
+          ],
+          "slot": 0,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        },
+        {
+          "id": "card.26",
+          "rank": 8,
+          "suit": "h",
+          "p": [
+            0.2263854141877829,
+            1.0049239387852906,
+            0.4809633550568038
+          ],
+          "slot": 1,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        },
+        {
+          "id": "card.11",
+          "rank": 4,
+          "suit": "s",
+          "p": [
+            0.25011186548864695,
+            1.0115852233304268,
+            0.4812210994691703
+          ],
+          "slot": 2,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        },
+        {
+          "id": "card.45",
+          "rank": 13,
+          "suit": "d",
+          "p": [
+            0.273781570201875,
+            1.013284232959419,
+            0.4878725715148777
+          ],
+          "slot": 3,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        },
+        {
+          "id": "card.42",
+          "rank": 12,
+          "suit": "h",
+          "p": [
+            0.2948273306170926,
+            1.0098878035993086,
+            0.5002388106947047
+          ],
+          "slot": 4,
+          "held": "right",
+          "where": "hand",
+          "spot": "fan",
+          "rest": false
+        }
+      ],
+      "logical": [
+        {
+          "rank": 5,
+          "suit": "s"
+        },
+        {
+          "rank": 8,
+          "suit": "h"
+        },
+        {
+          "rank": 4,
+          "suit": "s"
+        },
+        {
+          "rank": 13,
+          "suit": "d"
+        },
+        {
+          "rank": 12,
+          "suit": "h"
+        }
+      ],
+      "stack": "stack.You.13"
+    }
+  ],
+  "errors": [],
+  "url": "http://127.0.0.1:39045/?seed=2"
+}
