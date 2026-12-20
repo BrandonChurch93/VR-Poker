@@ -17,14 +17,23 @@ export interface NightKeeper {
   kept(): "storage" | "page" | null;
 }
 
+// A stepped finish and "Sit down" can be one synchronous operation. Reuse
+// the bytes just written only for that restart, never for a later task or
+// for the read at completion. A different keeper's write supersedes them.
+let justSaved: { store: Store; text: string } | null = null;
+
 export const nightKeeper = (mode: Mode, store: () => Store | null): NightKeeper => {
   let done = false;
   let carried: TalkMemory | null = null;
   let where: "storage" | "page" | null = null;
   return {
     start: () => {
+      const again = done;
       done = false;
-      return carried ?? loadMemory(mode, store());
+      if (carried) return carried;
+      const target = store();
+      if (mode === "live" && again && justSaved?.store === target) return readMemory(justSaved.text);
+      return loadMemory(mode, target);
     },
     keep: (world, reason) => {
       const departing = reason === "pagehide" && mode === "live" && world.game.view?.nightOver;
@@ -32,7 +41,22 @@ export const nightKeeper = (mode: Mode, store: () => Store | null): NightKeeper 
       done = true;
       if (mode === "capture") return true;
       const memory = world.talk.memory;
-      const stored = saveMemory(mode, store(), memory);
+      const target = store();
+      // Talk already counted this night. If another tab has since reached
+      // that number (or passed it), add just this finish to its history.
+      // The last finish supplies bust. Never rewrite the world's snapshot.
+      const latest = mode === "live" && target ? loadMemory(mode, target) : null;
+      const next = latest && latest.nightsPlayed >= memory.nightsPlayed ? {
+        nightsPlayed: latest.nightsPlayed + 1,
+        lastNightBust: memory.lastNightBust,
+        heard: [...new Set([...latest.heard, ...memory.heard])].sort(),
+      } : memory;
+      const stored = saveMemory(mode, target, next);
+      if (mode === "live" && stored && target) {
+        const saved = { store: target, text: writeMemory(next) };
+        justSaved = saved;
+        queueMicrotask(() => { if (justSaved === saved) justSaved = null; });
+      }
       // Kept as the storage would have given it back: the same text, read the same way.
       carried = stored ? null : readMemory(writeMemory(memory));
       where = stored ? "storage" : "page";
