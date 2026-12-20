@@ -33,7 +33,7 @@ import { refuseGrip } from "../../hands/release";
 import { reservedForDealer } from "./queries";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
 import { handsTuning } from "../../hands/tuning";
-import { setTable } from "./setup";
+import { setArrival, setTable } from "./setup";
 import { warmFreePlace } from "./warm";
 import { stepLiquids } from "./glass";
 import { carriedGlassesIn } from "./glasshold";
@@ -146,6 +146,18 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
   const things = world.things;
   const view = world.game.view;
   switch (e.kind) {
+    case "line_said": {
+      // E1.m02 starts only on hand_started. Sal knocks on the felt for ante_called on that same
+      // event pair: gather at his house rules, on the first line clear of that knock, never in a pause.
+      // E2's first lesson is the fallback if the house rules are cut.
+      if (e.hand !== 1 || (e.line.momentId !== "E1.m02" && e.line.momentId !== "E2.m01")) break;
+      if (!cardsAt(things, "arrival").length) break;
+      const dealer = config.game.dealer as ManName;
+      const sal = world.men[dealer];
+      if (sal.action === "call the ante" || sal.inbox.some(q => q.action === "call the ante")) break;
+      gatherCards(things, tick, clock, dealer);
+      break;
+    }
     case "ante_paid":
     case "move": {
       if (e.kind === "move" && e.move === "fold") {
@@ -677,6 +689,10 @@ export const system: System = {
     delete world.things.owedTakes;
     // The night's own starting money (ctx.config.game), so the felt holds what the game counts (the lead's B9736).
     setTable(world.things, ctx.config.game);
+    if ((world.mode === "live" || world.mode === "capture") && world.preset === "night.first" &&
+        !world.hands.autoplay && world.talk.memory.nightsPlayed === 0) {
+      setArrival(world.things);
+    }
     // A new night: no hand's steps of the night before are kept (handsteps.ts; the lead's B844, 1).
     forgetSteps();
     for (const side of HAND_SIDES) world.things.handWas[side] = { p: safeVec3(handPoint(world, side)), holds: null };

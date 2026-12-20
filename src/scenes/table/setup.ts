@@ -57,6 +57,22 @@ export const setTable = (things: ThingsSlice, numbers: StartNumbers = game): voi
   settlePiles(things);
 };
 
+/** The hand the player walks in on (kit/02:181). Leave seat empty: these backs aren't a dealt hand. */
+export const setArrival = (things: ThingsSlice): void => {
+  const deck = deckCards(things);
+  for (const seat of SEAT_NAMES) {
+    if (seat === "You") continue;
+    for (let slot = 0; slot < 5; slot++) {
+      const t = deck.pop()!;
+      const [x, z] = rowPlace(seat, slot);
+      t.data.spot = "arrival";
+      // Leave Sal's right fist room to knock at x = -60 mm. His opening five lie close on his left.
+      const atX = seat === "Sal" ? 0.054 - slot * 0.008 : x;
+      layAt(things, t, atX, z, qLying(ROWS[seat].yaw, false));
+    }
+  }
+};
+
 /**
  * The table as picture T shows it: five cards in the player's row, the men with theirs in hand, three
  * discards past the line, the antes in the pot. Set by rule from the start of a night (the top cards of the

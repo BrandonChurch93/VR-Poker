@@ -29,10 +29,10 @@ export const cardsOf = (things: ThingsSlice): Thing[] => things.list.filter(isCa
  * Where a card is in the game: "deck", "discards", "row" (dealt, lying in front of a seat), "fan" (held by
  * a seat), "loose" (thrown, dropped, laid somewhere by a hand), "flying" (on its way).
  */
-export type CardSpot = "deck" | "discards" | "row" | "fan" | "loose" | "flying";
+export type CardSpot = "deck" | "discards" | "row" | "fan" | "loose" | "flying" | "arrival";
 export const spotOf = (t: Thing): CardSpot => t.data.spot as CardSpot;
-/** The deck and dead discards are Sal's piles, even though their owner is null. */
-export const dealersPile = (t: Thing): boolean => isCard(t) && (spotOf(t) === "deck" || spotOf(t) === "discards");
+/** Sal keeps the deck, dead discards and opening backs, even though their owner is null. */
+export const dealersPile = (t: Thing): boolean => isCard(t) && (spotOf(t) === "deck" || spotOf(t) === "discards" || spotOf(t) === "arrival");
 
 const THICK = kindOf("card").size[1];
 const CARD_LONG = kindOf("card").size[2];
@@ -645,6 +645,7 @@ export const gatherCards = (things: ThingsSlice, tick: number, clock: ClockNumbe
   for (const t of deckCards(things)) t.data.slot = n++;
   for (const t of cards) {
     if (spotOf(t) === "deck") continue;
+    const fromVince = spotOf(t) === "arrival" && t.p[0] < deckAt[0];
     lieForPath(things, t);
     const inFan = spotOf(t) === "fan" && t.data.seat !== "You" && t.heldBy === null ? cardsAt(things, "fan", t.data.seat as SeatName).sort((a, b) => Number(a.data.slot) - Number(b.data.slot)) : null;
     const fanI = inFan ? inFan.indexOf(t) : -1;
@@ -675,6 +676,13 @@ export const gatherCards = (things: ThingsSlice, tick: number, clock: ClockNumbe
     }
     const startQ = qUnit(t.q);
     startPath(t, deckAt, qLying(0, false), tick, clock, { slideOnly: onTable, ...(dealer ? { by: { seat: dealer, kind: "gather", nth: nth++, of } } : {}), ...(mostTicks !== undefined ? { mostTicks } : {}) });
+    // Vince's opening row passes to the right of Sal's roll (-155, -340 mm), then squares to
+    // the deck. At the closest corner (-122, -313), leave room for a turning half-diagonal.
+    if (fromVince) {
+      t.data.bendAxis = 2;
+      t.data.bendM = 0.064;
+      t.data.bendIn = t.data.bendOut = 0.103;
+    }
     rideOn(t, tick);
     [t.data.gatherQx, t.data.gatherQy, t.data.gatherQz, t.data.gatherQw] = startQ;
   }
