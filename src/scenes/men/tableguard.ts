@@ -47,6 +47,7 @@
 // fades (src/scenes/men/drawn.ts, `Drawn.from` and `mix`), so the hand does not jump back at the cut.
 // Nothing is kept from one drawing to the next: a still at any tick shows what the running page shows.
 import * as THREE from "three";
+import { TABLE } from "../table/layout";
 import type { Drawn } from "./drawn";
 import { solveArm } from "./reach";
 import { TABLE_NEAR_ROWS } from "./tableguard.near";
@@ -104,6 +105,42 @@ const SIDES = ["R", "L"] as const;
 const _at = new THREE.Vector3();
 const _q = new THREE.Quaternion();
 const _turn = new THREE.Quaternion();
+
+// In Vince's second lean the shoulders carry his wrist 28 mm but swing the little
+// fingertip farther than the near row's 30 mm sample. In Donnie's swap into his
+// chain gesture the same pad dips below both endpoint poses as the bones turn.
+// Project just that pad with the row's move. Cache indices, never posed points.
+const littlePad = (root: THREE.Object3D) => {
+  const pads: { mesh: THREE.SkinnedMesh; indices: number[] }[] = [];
+  root.traverse(o => {
+    const mesh = o as THREE.SkinnedMesh;
+    if (!mesh.isSkinnedMesh) return;
+    const tip = mesh.skeleton.bones.findIndex(b => b.name === "little_3_R" || b.name === "pinky_3_R");
+    if (tip < 0) return;
+    const ids = mesh.geometry.getAttribute("skinIndex"), weights = mesh.geometry.getAttribute("skinWeight");
+    const indices: number[] = [];
+    for (let i = 0; i < ids.count; i++) {
+      let best = 0;
+      for (let k = 1; k < 4; k++) if (weights.getComponent(i, k) > weights.getComponent(i, best)) best = k;
+      if (ids.getComponent(i, best) === tip) indices.push(i);
+    }
+    if (indices.length) pads.push({ mesh, indices });
+  });
+  const p = new THREE.Vector3();
+  return (move: THREE.Vector3, lift: number): number => {
+    let under = 0;
+    for (const { mesh, indices } of pads) {
+      for (const i of indices) {
+        mesh.getVertexPosition(i, p).applyMatrix4(mesh.matrixWorld).add(move);
+        const r = Math.hypot(p.x, p.z);
+        if (r >= TABLE.radius) continue;
+        const top = r < TABLE.feltRadius ? TABLE.feltY : TABLE.feltY + TABLE.railRise;
+        under = Math.max(under, top - p.y);
+      }
+    }
+    return under > lift ? under + NEAR_OVER_M : lift;
+  };
+};
 
 /** A man's guard, or null where the rows name none of his clips or he has no such bones. */
 export const makeGuard = (man: GuardBody, clips: ReadonlySet<string> | ReadonlyMap<string, unknown>, rows: GuardRows = TABLE_GUARD_ROWS, near: NearRows = rows === TABLE_GUARD_ROWS ? TABLE_NEAR_ROWS : {}): Guard | null => {
@@ -190,6 +227,7 @@ export const makeGuard = (man: GuardBody, clips: ReadonlySet<string> | ReadonlyM
       has[side] = true;
     }
   };
+  let clearPad: ReturnType<typeof littlePad> | undefined;
   const apply = (d: Readonly<Drawn>, sinkM = 0): boolean => {
     const from = { L: has.L, R: has.R };
     has.L = false; has.R = false;
@@ -202,11 +240,19 @@ export const makeGuard = (man: GuardBody, clips: ReadonlySet<string> | ReadonlyM
       if (!from[side] && !moved(side) && !(liftFor(side, -Math.max(0, sinkM), 0) > 0)) continue;
       if (!solved) { man.root.updateMatrixWorld(true); man.root.getWorldQuaternion(_q); }
       arm.hand.getWorldPosition(_at);
-      const up = from[side]
+      let up = from[side]
         ? liftFor(side, _at.y - marked[side].y, Math.hypot(_at.x - marked[side].x, _at.z - marked[side].z))
         : liftFor(side, -Math.max(0, sinkM), 0);
+      const move = by[side].applyQuaternion(_q);
+      if (side === "R" && from[side] && (
+        (d.name === "vince.action.lean-back.2" && !d.from) ||
+        (d.name === "donnie.action.idle-at-the-table.3" && d.from?.name === "donnie.action.swap-cards.1")
+      )) {
+        clearPad ??= littlePad(man.root);
+        up = clearPad(move, up);
+      }
       if (!moved(side) && !(up > 0)) continue;
-      _at.add(by[side].applyQuaternion(_q));
+      _at.add(move);
       _at.y += up;
       arm.hand.getWorldQuaternion(_turn);
       solveArm(arm.upper, arm.fore, arm.hand, _at, _turn);
