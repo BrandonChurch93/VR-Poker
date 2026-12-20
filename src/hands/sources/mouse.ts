@@ -1117,18 +1117,43 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         onRestingStack(world, o, headAt) && supportsStack(outlineOf(shape.p, shape.q, shape), o);
     });
     if (!supported || pullPointed(world) || theirsPointed(world)) return false;
+    return clearStackTop(shape, targets, d);
+  };
+  const clearStackTop = (shape: ThingShape, targets: readonly ThingShape[], d: Vec3, behind?: ThingShape | null) => {
+    if (!shape.flatHalf) return false;
     // The live ray must enter the upper face first, not another item.
     const inv = qConj(shape.q), local = rot(inv, sub(headAt, shape.p)), dir = rot(inv, d);
     if (dir[1] >= -1e-9) return false;
     const hit = (shape.halfHeight - local[1]) / dir[1];
     if (hit <= 0 || Math.abs(local[0] + hit * dir[0]) > shape.flatHalf[0] ||
         Math.abs(local[2] + hit * dir[2]) > shape.flatHalf[1]) return false;
+    if (behind && dot(sub(behind.p, headAt), d) - behind.radius <= hit) return false;
     return !targets.some(o => {
       if (o.id === shape.id) return false;
       const q = qConj(o.q), [x, z] = o.flatHalf ?? o.rollHalf ?? [o.radius, o.halfLength ?? o.radius];
       const at = boxEntry(rot(q, sub(headAt, o.p)), rot(q, d), o.boxHalf ?? [x, o.halfHeight, z]);
       return at !== null && at <= hit;
     });
+  };
+  // B14217: the ends of a turned note extend outside its short-radius
+  // pickup circle. On button-down only, a press on the actual upper face
+  // can fill a miss or beat the keys behind it. Never pull out a support.
+  const noteEnd = (world: Readonly<World>, pick: ThingShape | null): ThingShape | null => {
+    if (!HOVER.onArm || BOUND.on || s.watchUp || s.looking || s.recline || world.ui.screen !== "seated" ||
+        world.game.over || (pick && (pick.kind !== "keys" || pick.reserved || pick.where !== "table")) ||
+        pullPointed(world) || theirsPointed(world)) return null;
+    const targets = aimTargets(world), d = ray();
+    if (d[1] >= 0) return null;
+    const money = port.playerMoney(world);
+    for (const stack of targets) {
+      if (!desktopStack(stack) || stack.where !== "table" || stack.reserved || !stack.flatHalf ||
+          !money.some(m => m.id === stack.id && !m.pastLine) || !port.settledOnTable?.(world, stack.id) ||
+          !clearStackTop(stack, targets, d, pick)) continue;
+      const band = outlineOf(stack.p, stack.q, stack);
+      if (!targets.some(o => o.kind === "stack" && o.where === "table" && o.p[1] > stack.p[1] &&
+          supportsStack(band, o))) return stack;
+    }
+    return null;
   };
   // Keep a second drag in the first press's coordinates as we sit back
   // only on a direct hit on the top of a resting pile. The current view
@@ -6076,8 +6101,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         return;
       }
       const { shape: direct, eye } = pressTarget(world, side);
-      const shape = direct ?? (leanCamera?.side === side && !pullPointed(world) && !theirsPointed(world)
+      const pick = direct ?? (leanCamera?.side === side && !pullPointed(world) && !theirsPointed(world)
         ? cameraAfterLean(world, side, leanCamera.id) : null);
+      const shape = noteEnd(world, pick) ?? pick;
       // HIS OWN THINGS GO TO THE HAND NEARER THEM (rulings B1275, 5 and B1286, 1). The keys lie at the player's left
       // (0.70 m from the left shoulder, 0.88 m from the right), his stacks and his roll too, his glass at his right.
       // When the other hand's grasp is the nearer and that hand is free, it becomes the hand the mouse moves and
