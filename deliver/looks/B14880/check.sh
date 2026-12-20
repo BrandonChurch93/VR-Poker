@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Invoke from the root of a clean detached tree, passing a fresh log name,
+# expected seconds and the exact command. B14880_OUT is outside every tree.
+set -euo pipefail
+export TZ=America/Boise NO_COLOR=1 VRPOKER_AGENT=sal_input_referee
+: "${B14880_OUT:?}" "${VRPOKER_REFERENCE_COPY:?}" "${EXPECTED_TREE:?}"
+name=$1; estimate=$2; shift 2
+log="$B14880_OUT/$name.log"
+[[ "$name" =~ ^[a-zA-Z0-9._-]+$ && ! -e "$log" && "$estimate" =~ ^[0-9]+$ ]]
+check() {
+  test "$(git rev-parse HEAD)" = "${EXPECTED_SHA:?}"
+  test "$(git show -s --format=%P HEAD)" = 5c0297f9eb154ed45ef79b54274ec324c58abd4e
+  test "$EXPECTED_TREE" = 23acd77f3005f82551d368aaced661399f4bd5ea
+  test "$(git rev-parse HEAD^{tree})" = "$EXPECTED_TREE"
+  test -z "$(git status --porcelain)"
+  echo "CLEAN $1"
+}
+{
+  date -Iseconds
+  git rev-parse HEAD HEAD^{tree}
+  check before
+  df -B1 .
+  test "$(df -B1 --output=avail . | tail -1)" -ge 5368709120
+  echo "Estimate $estimate seconds, cutoff $((2*estimate)) seconds"
+  printf '%q ' "$@"; echo
+  started=$SECONDS
+  rc=0
+  timeout -k 10 "$((2*estimate))" "$@" || rc=$?
+  echo "exit=$rc elapsed=$((SECONDS-started))s"
+  date -Iseconds
+  check after
+  exit "$rc"
+} 2>&1 | tee "$log"
