@@ -65,7 +65,7 @@ Both tiers counted 14 post-release pair-ticks separately from held ticks. These 
 
 ### Independent split supplied by B14790
 
-STATED by the pot-flight engineer, Dec 20 at 2:35 PM MT, for the fully registered **rough** runs on 802f114e2 and e3d4a7570. These per-tick splits come from that independent probe, not a rerun or an inference from B14778's totals. Ranges are inclusive.
+VERIFIED against the [four saved B14790 traces](https://github.com/BrandonChurch93/VR-Poker/tree/c1b3b9dc14073eb5b38f62074383d2ec3e06bcc1/deliver/looks/B14790), supplied Dec 20 at 2:36 PM MT. Compared hand, IDs, release, held and post arrays across both tiers and both commits (802f114e2 and e3d4a7570). All matched. These per-tick splits come from that independent probe, not a rerun or an inference from B14778's totals. Ranges are inclusive.
 
 | Hand | Held overlap | After release | Interpretation |
 | --- | --- | --- | --- |
@@ -74,7 +74,7 @@ STATED by the pot-flight engineer, Dec 20 at 2:35 PM MT, for the fully registere
 | 19 | None | 104621, 104622, 104624 | Began after 104620 let-go, 3 ticks, not continuous |
 | 20 | None | 110761–110762 | Began after 110760 let-go, 2 ticks |
 
-This accounts for 29 + 25 = 54 held pair-ticks, 7 + 2 = 9 post-release continuations and 3 + 2 = 5 post-release pair-ticks in groups with clear holds. B14790 additionally reported ten contacts with roll.Vince.0, separate from the stack-pair count. B14778's full film totals match the rough counts, but matching totals alone do not establish identical per-tick splits.
+This accounts for 29 + 25 = 54 held pair-ticks, 7 + 2 = 9 post-release continuations and 3 + 2 = 5 post-release pair-ticks in groups with clear holds. The stack-pair count is separate from ten post-release contacts with roll.Vince.0: both stacks at 83545 and 83546, then both at 94577, 104621 and 110761. Hands 19 and 20 are clear of intra-pair overlap through release; this does not establish clearance against other objects.
 
 ## Two-giver control: not a production verdict
 
