@@ -626,7 +626,14 @@ export const realTablePort = (): TablePort => {
       let loose = 0, lying = 0, rolls = 0, rollsLying = 0;
       for (const t of world.things.list) {
         if (t.owner !== "You" || !isMoney(t) || t.data.spot !== "pile" || isBrokenRoll(t)) continue;
-        const away = t.where === "floor" || t.where === "man";
+        // stepPaths lays a return down between input and moves. Its receipt lasts
+        // just this step. Sal's ordinary change has its own stamp and may finish
+        // a deferred payment; comeBack starts an unstamped path, even for a
+        // stack that was once change.
+        const returned = t.data.mvKind === undefined && world.things.happened.some(
+          h => h.what === "landed" && h.id === t.id && h.speed === 0);
+        const change = t.data.path === true && t.data.mvKind === "change_out" && t.data.mvSeat === config.game.dealer;
+        const away = returned || t.where === "floor" || (t.where === "man" && !change);
         if (t.kind === "stack") { loose++; if (!away) lying++; }
         else { rolls++; if (!away) rollsLying++; }
       }

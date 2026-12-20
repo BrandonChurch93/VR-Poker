@@ -325,14 +325,14 @@ export const movesSystem = (port: TablePort): System => {
           const call = v.toCallStacks, bank = v.seats.You.stacks;
           const physical = r.toldStacks || past.money.length || v.player.stacksPastTheLine;
           if (resume && (physical || move.stacks !== resume.stacks || call !== resume.call || bank !== resume.bank)) break;
+          // Do not keep a key for Sal's change if it also needs money that
+          // was still away at keydown, even if that piece just landed.
+          if (port.keyPaymentAway?.(world, move.stacks)) break;
           if (moneyBusy) {
             if (!physical && port.onlyDealerChangeMoving?.(world) && inputs.presses.every(p => p === press))
               r.afterChange = resume ?? { press, stacks: move.stacks, call, bank };
             break;
           }
-          // A key pays from the table: not while the money it would take lies on the floor or a man is
-          // putting it back (port.ts, keyPaymentAway; B12083). The key is not kept: he presses again.
-          if (port.keyPaymentAway?.(world, move.stacks)) break;
           if (resume) r.shortcutPaymentTick = tick;
         }
         if (move.do === "stake_keys" && port.keyStakeAway?.(world)) break;

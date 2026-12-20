@@ -143,7 +143,8 @@ export interface TablePort {
   /**
    * A KEY PAYS FROM THE TABLE (the lead's B12083, Dec 18, 2026). True when a payment of `stacks` made by a desktop
    * key would have to take money of the player's that is not on the table: it lies on the floor, or a man has it
-   * and is putting it back. Only what the payment needs: a stack on the floor that the payment leaves alone does
+   * and is putting it back, including the tick that return lands. Ordinary dealer change is checked separately.
+   * Only what the payment needs: a stack on the floor that the payment leaves alone does
    * not count. Money in his hand, in the air or still moving is `playerThingsBusy`, as before. Absent means never.
    */
   keyPaymentAway?(world: Readonly<World>, stacks: number): boolean;
