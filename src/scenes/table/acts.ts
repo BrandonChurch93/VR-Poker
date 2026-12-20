@@ -120,6 +120,33 @@ function abandonedBall(w: World, t: Thing, tick: number, hands?: Inputs["hands"]
   return !shop.back?.some(row => row.id === id);
 }
 
+// The loose ledger names the primary for BOTH dice (shop/buying.ts).
+// Retire only the fallen second piece of a completed throw, never its
+// order or a floor delivery. takeMateAlong clears both stamps on regrip.
+function fallenCompanion(w: World, t: Thing, tick: number, hands?: Inputs["hands"]): boolean {
+  const { bought, throwTick, lastLandTick, restTick } = t.data;
+  if (typeof bought !== "string" || t.id !== bought + ".2" || t.data.orderN !== 1 ||
+      typeof throwTick !== "number" || !Number.isSafeInteger(throwTick) ||
+      typeof lastLandTick !== "number" || !Number.isSafeInteger(lastLandTick) ||
+      typeof restTick !== "number" || t.data.on !== "floor" || t.data.lastLandOn !== "floor" ||
+      lastLandTick <= throwTick || lastLandTick > restTick || w.game.over || w.game.view?.nightOver) return false;
+  const first = byId(w.things, bought);
+  if (!first || first.kind !== "die" || first.where !== "table" || first.data.on !== "felt" ||
+      first.data.orderN !== 0 || !w.shop.bought.some(b => b.uid === bought && b.tick >= 0 && b.tick < throwTick)) return false;
+  for (const die of [first, t]) {
+    const { id, data } = die;
+    if (data.bought !== bought || data.pair !== bought || data.orderOf !== 2 || data.throwTick !== throwTick ||
+        typeof data.restTick !== "number" || !Number.isSafeInteger(data.restTick) || data.restTick <= throwTick ||
+        data.restTick >= tick || data.thrown || data.with || !die.asleep || !unclaimedProp(w, die) ||
+        die.v.some(v => v !== 0) || die.w.some(v => v !== 0) ||
+        w.things.mountedReturns?.some(h => h.id === id)) return false;
+    for (const side of ["left", "right"] as const) {
+      if (hands?.[side].pendingPickup === id || hands?.[side].holds === id) return false;
+    }
+  }
+  return true;
+}
+
 /** Broken and fallen things (kit/13 §7), after the free things step and before the strays come back. */
 export const stepBroken = (world: World, head: Pose | undefined, tick: number, clock: ClockNumbers,
   desktopFovY?: number, handsInput?: Inputs["hands"]): void => {
@@ -131,6 +158,8 @@ export const stepBroken = (world: World, head: Pose | undefined, tick: number, c
         typeof t.data?.bought === "string" && Number.isFinite(t.data.takenTick) && !t.data.path &&
         unseenOnFloor(world, t, head, desktopFovY)) takeAway(t);
     if (!t || !t.data) continue;
+    if (t.kind === "die" && t.where === "floor" && t.asleep && t.heldBy === null &&
+        unseenOnFloor(world, t, head, desktopFovY) && fallenCompanion(world, t, tick, handsInput)) takeAway(t);
     if (t.kind === "ball" && t.where === "floor" && t.asleep && t.heldBy === null &&
         unseenOnFloor(world, t, head, desktopFovY) && abandonedBall(world, t, tick, handsInput)) takeAway(t);
     if (t.kind === "lighter" && t.where === "floor" && t.asleep && t.heldBy === null &&
