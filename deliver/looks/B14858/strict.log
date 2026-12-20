@@ -1,0 +1,41 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/darts[39m
+
+[90mstdout[2m | tests/use-matrix-b14857/darts.test.ts
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[90mstdout[2m | tests/use-matrix-b14857/darts.test.ts[2m > [22m[2mno throw: the paid dart stays in the hand and raises no hit
+[22m[39mB14857 {"mode":"hold","receipts":[["darts",2,"house"]],"id":"bought.1.2","launch":1052,"from":[-0.0037027,1.162483,0.3579328],"v":[0,0,0],"spare":{"p":[0.14370270301190147,0.7935170618559292,0.21206719192167328],"q":[0.0726924935487361,-0.24185381328008643,0.018173123387184027,0.9674152531203455],"pinch":0,"curl":[0.05,0.08,0.1,0.1,0.1]},"changes":[[986,"bought.1.2"]],"other":null,"blend":0,"second":null,"lastRelease":[null,-1],"extent":0.34073450074801637,"peakStep":0.06745368781616026,"peakHead":0,"tracking":true,"contacts":[],"heard":[],"events":[],"sound":[],"caught":[],"before":0,"after":0,"where":"hand"}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/use-matrix-b14857/darts.test.ts[2m > [22mno throw: the paid dart stays in the hand and raises no hit[33m 4617[2mms[22m[39m
+[90mstdout[2m | tests/use-matrix-b14857/darts.test.ts[2m > [22m[2msingle throw: a table hit on Sal is heard and answered
+[22m[39mB14857 {"mode":"throw","receipts":[["darts",2,"house"]],"id":"bought.1.2","launch":1052,"from":[0.00004636255208333249,1.1941892499999995,0.3204421744791666],"v":[0.22492500624999998,1.8615000000000004,-2.2492500625],"spare":{"p":[0.14370270301190147,0.7935170618559292,0.21206719192167328],"q":[0.0726924935487361,-0.24185381328008643,0.018173123387184027,0.9674152531203455],"pinch":0,"curl":[0.05,0.08,0.1,0.1,0.1]},"changes":[[986,"bought.1.2"],[1052,null]],"other":null,"blend":0,"second":null,"lastRelease":["bought.1.2",1052],"extent":0.4899999999999999,"peakStep":0.06745368781616026,"peakHead":0.01448469199018168,"tracking":true,"contacts":[{"what":"hit","id":"bought.1.2","at":[0.08457844751989929,1.20230175,-0.4962587652625088],"speed":2.243950830809357,"on":"Sal","tick":1074}],"hit":{"what":"hit","id":"bought.1.2","at":[0.08457844751989929,1.20230175,-0.4962587652625088],"speed":2.243950830809357,"on":"Sal","tick":1074},"heard":[{"tick":1074,"by":"throw","what":"darts.throw_at_man"}],"events":[{"event":"use.darts.hit.sal","man":"Sal","moment":"G3.m03","raisedTick":1075,"dispatchedTick":1075,"givenTick":1076}],"sound":[[1075,"catch.palm","Sal"]],"caught":["bought.1.2"],"before":0,"after":1,"where":"away"}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/use-matrix-b14857/darts.test.ts[2m > [22msingle throw: a table hit on Sal is heard and answered[33m 1594[2mms[22m[39m
+[90mstdout[2m | tests/use-matrix-b14857/darts.test.ts[2m > [22m[2msame flight: a later release by the same hand cannot erase the first dart
+[22m[39mB14857 {"mode":"second","receipts":[["darts",2,"house"]],"id":"bought.1.2","launch":1052,"from":[0.00004636255208333249,1.1941892499999995,0.3204421744791666],"v":[0.22492500624999998,1.8615000000000004,-2.2492500625],"spare":{"p":[0.14370270301190147,0.7935170618559292,0.21206719192167328],"q":[0.0726924935487361,-0.24185381328008643,0.018173123387184027,0.9674152531203455],"pinch":0,"curl":[0.05,0.08,0.1,0.1,0.1]},"changes":[[986,"bought.1.2"],[1052,null],[1067,"bought.1"],[1074,null]],"other":"bought.1","blend":1,"second":1074,"lastRelease":["bought.1",1074],"extent":0.4899999999999999,"peakStep":0.06745368781616026,"peakHead":0.01448469199018168,"tracking":true,"contacts":[{"what":"hit","id":"bought.1.2","at":[0.08457844751989929,1.20230175,-0.4962587652625088],"speed":2.243950830809357,"on":"Sal","tick":1074},{"what":"landed","id":"bought.1","at":[0.2,0.746,0.15],"speed":0.4905,"on":"felt","tick":1076},{"what":"landed","id":"bought.1.2","at":[0.5577571998383976,0.006,-0.5906710326472483],"speed":5.169000000000006,"on":"floor","tick":1095},{"what":"left_table","id":"bought.1.2","at":[0.6150661031113331,0.006,-0.60210574621547],"speed":1.1067612314548387,"on":"floor","tick":1098}],"hit":{"what":"hit","id":"bought.1.2","at":[0.08457844751989929,1.20230175,-0.4962587652625088],"speed":2.243950830809357,"on":"Sal","tick":1074},"heard":[],"events":[],"sound":[[1095,"darts.bounce","floor"]],"caught":[],"before":0,"after":0,"where":"floor"}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/use-matrix-b14857/darts.test.ts[2m > [22msame flight: a later release by the same hand cannot erase the first dart[33m 1420[2mms[22m[39m
+[31m   → expected 1074 to be greater than 1074[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/use-matrix-b14857/darts.test.ts[2m > [22msame flight: a later release by the same hand cannot erase the first dart
+[31m[1mAssertionError[22m: expected 1074 to be greater than 1074[39m
+[36m [2m❯[22m play tests/use-matrix-b14857/darts.test.ts:[2m148:21[22m[39m
+    [90m146|[39m   } [35melse[39m [34mexpect[39m(lastRelease)[33m.[39m[34mtoEqual[39m([id[33m,[39mlaunch])[33m;[39m
+    [90m147|[39m   [34mexpect[39m(hit)[33m.[39m[34mtoBeDefined[39m()[33m;[39m
+    [90m148|[39m   [34mexpect[39m(hit[33m![39m[33m.[39mtick)[33m.[39m[34mtoBeGreaterThan[39m(second [33m??[39m launch)[33m;[39m
+    [90m   |[39m                     [31m^[39m
+    [90m149|[39m   [34mexpect[39m(hit[33m![39m[33m.[39mtick[33m-[39mlaunch)[33m.[39m[34mtoBeLessThanOrEqual[39m([33mFLIGHT_SECONDS[39m[33m*[39mhz)[33m;[39m
+    [90m150|[39m   return {id,launch,v,from,hit,heard,events,sound,before,after:w.shop.…
+[90m [2m❯[22m tests/use-matrix-b14857/darts.test.ts:[2m166:13[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 22:23:45
+[2m   Duration [22m 14.26s[2m (transform 5.27s, setup 0ms, import 6.29s, tests 7.71s, environment 0ms)[22m
+
