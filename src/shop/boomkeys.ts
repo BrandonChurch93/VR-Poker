@@ -4,7 +4,7 @@
 // The boombox stands where Sal put it (on the floor by the player's chair: no place on the felt is wide enough) or
 // is held by its handle. Its three keys are on the top bar, in front of the handle. A key is pressed by the index
 // fingertip of a hand that does not hold that boombox: the fingertip comes onto the key's top and the key's use is
-// heard ONCE; the fingertip has to leave the keys before it presses again.
+// heard ONCE; both eligible fingertips must be off that key before it rises again.
 // A hand that has just let the boombox go does not press it either, until LET_GO_TICKS have gone by and its
 // fingertip has been off its keys (the opening hand's finger lies over them: the lead's B9608, B9621).
 //   play   the tape plays (src/shop/items.ts, the boombox's row). Pressed while it plays: nothing, the key is down.
@@ -108,7 +108,7 @@ export interface OwnBoombox {
   ticks: number;
 }
 /**
- * What the reading keeps between ticks: the key each hand's fingertip was on, as "<thing id>:<key>", and in `own`
+ * What the reading keeps between ticks: the key each eligible fingertip held down, as "<thing id>:<key>", and in `own`
  * the boombox each hand holds or has just let go.
  */
 export type KeysOn = Record<HandSide, string | null> & {
@@ -139,18 +139,17 @@ const heldBoombox = (world: Readonly<World>, side: HandSide): string | null => {
 };
 
 /**
- * The presses of this tick: one use for each fingertip that came onto a key it was not on the tick before. Play
+ * The presses of this tick: one use for each physical key that went from no eligible tips to at least one. Play
  * pressed while the tape plays is no use (the key is down already). A hand gives no use of the boombox it holds or
  * has just let go (LET_GO_TICKS). Writes `on` alone.
  */
 export const keysPressed = (world: Readonly<World>, on: KeysOn, orders?: Map<ItemUseAction, string>): ItemUseAction[] => {
   let out: ItemUseAction[] | null = null;
   const owns = (on.own ??= { left: null, right: null });
+  const wasLeft = on.left, wasRight = on.right;
   for (const side of SIDES) {
     const under = keyUnder(world, side);
-    const name = under === null ? null : `${under.thing}:${under.key}`;
-    const was = on[side];
-    on[side] = name;
+    on[side] = null;
     const holds = heldBoombox(world, side);
     let own = owns[side];
     if (holds !== null) {
@@ -161,9 +160,8 @@ export const keysPressed = (world: Readonly<World>, on: KeysOn, orders?: Map<Ite
       // Its ticks run out and the fingertip off its keys: the hand may press it again.
       if (own.ticks <= 0 && (under === null || under.thing !== own.thing)) own = owns[side] = null;
     }
-    // A returning wrist can land on a key without a measured press. Keep
-    // the physical contact above, but require a tracked lift before this
-    // hand can press even an adjacent key. Leave ordinary slides alone.
+    // A returning wrist needs a tracked lift before even an adjacent key.
+    // Its unmeasured contact must not hold a key down for the other hand.
     const more = world.hands?.more?.[side];
     if (world.hands?.[side]?.tracked === false || more?.recoveryStep || more?.awaitingOpen) {
       if (under) (on.waitForClear ??= {})[side] = true;
@@ -173,8 +171,12 @@ export const keysPressed = (world: Readonly<World>, on: KeysOn, orders?: Map<Ite
       if (under) continue;
       delete on.waitForClear[side];
     }
-    if (under === null || name === was) continue;
-    if (own !== null && under.thing === own.thing) continue;
+    if (under === null || under.thing === own?.thing) continue;
+    // Keep both contacts even when only the first tip issues a command:
+    // lifting either tip alone must not re-arm a shared key.
+    const name = `${under.thing}:${under.key}`;
+    on[side] = name;
+    if (name === wasLeft || name === wasRight || (side === "right" && name === on.left)) continue;
     if (under.key === "play" && deckPlaying(world.shop, under.thing)) continue;
     const use: ItemUseAction = { item: "boombox", kind: under.key };
     orders?.set(use, under.thing);
