@@ -39,7 +39,9 @@ export function possibleCollector([x, y, z]: Vec3): ManName | null {
 
 export function cashClaimed(w: World, input: Inputs, t: Thing, tick: number): boolean {
   const { id, data: d } = t;
-  if (d.broken || d.keptBy || d.potWait != null || d.potThen != null ||
+  // keptBy survives a completed gift. Current owner and path exclude a
+  // man's cash; the named spend below protects a gift still awaiting transfer.
+  if (d.broken || d.potWait != null || d.potThen != null ||
       d.takeSince != null || d.goN != null || d.homeN != null || d.fineGripThrough != null ||
       (typeof d.mvUntil === "number" && d.mvCut == null && tick < d.mvUntil) ||
       w.shop?.spends?.some(s => s.what === cashWhatOf(id)) ||
