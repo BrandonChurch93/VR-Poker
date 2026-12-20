@@ -1,0 +1,66 @@
+Sun Dec 20 22:07:19 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   13G   12G  52% /
+hands.mouse-readhand.test.ts
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/latch14826[39m
+
+[90mstdout[2m | tests/hands.mouse-readhand.test.ts[2m > [22m[2mwhich hand takes a card he reads, by the mouse[2m > [22m[2mthe house card: a press on it, F: the nearer hand holds it and has the mouse, the other holds nothing
+[22m[39mhouse_card, right chosen: lay at x 0.005; its take 0.5911 m from the left shoulder, 0.5884 m from the right; held by the right hand, 16 ticks after the button went down; the mouse on the right
+  moved 0.00 mm along the felt before the hold
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-readhand.test.ts[2m > [22mwhich hand takes a card he reads, by the mouse[2m > [22mthe house card: a press on it, F: the nearer hand holds it and has the mouse, the other holds nothing[33m 5979[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-readhand.test.ts[2m > [22m[2mwhich hand takes a card he reads, by the mouse[2m > [22m[2m0 ticks after Tab: the house card: Tab, a press on it, F: the nearer hand holds it and has the mouse, the other holds nothing
+[22m[39mhouse_card, left chosen: lay at x 0.005; its take 0.5911 m from the left shoulder, 0.5884 m from the right; held by the right hand, 22 ticks after the button went down; the mouse on the right
+  moved 1.61 mm along the felt before the hold
+
+[90mstdout[2m | tests/hands.mouse-readhand.test.ts[2m > [22m[2mwhich hand takes a card he reads, by the mouse[2m > [22m[2m6 ticks after Tab: the house card: Tab, a press on it, F: the nearer hand holds it and has the mouse, the other holds nothing
+[22m[39mhouse_card, left chosen: lay at x 0.005; its take 0.5911 m from the left shoulder, 0.5884 m from the right; held by the right hand, 22 ticks after the button went down; the mouse on the right
+  moved 1.61 mm along the felt before the hold
+
+ [31m×[39m [30m[42m unit [49m[39m tests/hands.mouse-readhand.test.ts[2m > [22mwhich hand takes a card he reads, by the mouse[2m > [22m0 ticks after Tab: the house card: Tab, a press on it, F: the nearer hand holds it and has the mouse, the other holds nothing[33m 5302[2mms[22m[39m
+[31m   → expected 1.6149376029896476 to be less than or equal to 1[39m
+[90mstdout[2m | tests/hands.mouse-readhand.test.ts[2m > [22m[2mwhich hand takes a card he reads, by the mouse[2m > [22m[2mthe ranking card: a press on it, F: the right hand holds it, the other holds nothing
+[22m[39mranking_card, right chosen: lay at x 0.000; its take 0.6872 m from the left shoulder, 0.6872 m from the right; held by the right hand, 22 ticks after the button went down; the mouse on the right
+  moved 0.00 mm along the felt before the hold
+
+ [31m×[39m [30m[42m unit [49m[39m tests/hands.mouse-readhand.test.ts[2m > [22mwhich hand takes a card he reads, by the mouse[2m > [22m6 ticks after Tab: the house card: Tab, a press on it, F: the nearer hand holds it and has the mouse, the other holds nothing[33m 4822[2mms[22m[39m
+[31m   → expected 1.6149376029896476 to be less than or equal to 1[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-readhand.test.ts[2m > [22mwhich hand takes a card he reads, by the mouse[2m > [22mthe ranking card: a press on it, F: the right hand holds it, the other holds nothing[33m 4242[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-readhand.test.ts[2m > [22m[2mwhich hand takes a card he reads, by the mouse[2m > [22m[2m0 ticks after Tab: the ranking card: Tab, a press on it, F: the left hand holds it, the other holds nothing
+[22m[39mranking_card, left chosen: lay at x 0.000; its take 0.6872 m from the left shoulder, 0.6872 m from the right; held by the left hand, 22 ticks after the button went down; the mouse on the left
+  moved 0.00 mm along the felt before the hold
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-readhand.test.ts[2m > [22mwhich hand takes a card he reads, by the mouse[2m > [22m0 ticks after Tab: the ranking card: Tab, a press on it, F: the left hand holds it, the other holds nothing[33m 4525[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-readhand.test.ts[2m > [22m[2mwhich hand takes a card he reads, by the mouse[2m > [22m[2m6 ticks after Tab: the ranking card: Tab, a press on it, F: the left hand holds it, the other holds nothing
+[22m[39mranking_card, left chosen: lay at x 0.000; its take 0.6872 m from the left shoulder, 0.6872 m from the right; held by the left hand, 22 ticks after the button went down; the mouse on the left
+  moved 0.00 mm along the felt before the hold
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-readhand.test.ts[2m > [22mwhich hand takes a card he reads, by the mouse[2m > [22m6 ticks after Tab: the ranking card: Tab, a press on it, F: the left hand holds it, the other holds nothing[33m 4451[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.mouse-readhand.test.ts[2m > [22mwhich hand takes a card he reads, by the mouse[2m > [22m0 ticks after Tab: the house card: Tab, a press on it, F: the nearer hand holds it and has the mouse, the other holds nothing
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/hands.mouse-readhand.test.ts[2m > [22mwhich hand takes a card he reads, by the mouse[2m > [22m6 ticks after Tab: the house card: Tab, a press on it, F: the nearer hand holds it and has the mouse, the other holds nothing
+[31m[1mAssertionError[22m: expected 1.6149376029896476 to be less than or equal to 1[39m
+[36m [2m❯[22m tests/hands.mouse-readhand.test.ts:[2m104:24[22m[39m
+    [90m102|[39m         // (the hand that comes for it moves it nowhere before it has …
+    [90m103|[39m         console.log(`  moved ${pushed.toFixed(2)} mm along the felt be…
+    [90m104|[39m         [34mexpect[39m(pushed)[33m.[39m[34mtoBeLessThanOrEqual[39m([33mPUSHED_MM[39m)[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m105|[39m         [34mexpect[39m(t[33m.[39mmouse[33m.[39m[34mactive[39m())[33m.[39m[34mtoBe[39m(want)[33m;[39m
+    [90m106|[39m       })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m4 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 22:07:22
+[2m   Duration [22m 33.81s[2m (transform 3.44s, setup 0ms, import 4.30s, tests 29.33s, environment 0ms)[22m
+
+
+real	0m36.349s
+user	0m41.433s
+sys	0m1.523s
+exit=1

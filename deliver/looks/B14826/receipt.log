@@ -1,0 +1,48 @@
+52296c6269e4399e2a4c3c7991b70fd5dc9e57b7
+tree 10a0eb5e26310d0a01c82b4a15769ffd00c6ee00
+parent d5fe7e2f6a21610dec5d3b4ebc1711878df8294f
+parent 4bc10f3d7bf1f3fba724b9d0b443e48c8eb36a0d
+author Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> 1797804301 +0000
+committer Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> 1797804301 +0000
+
+B14826: verify rank latch on private B14816 join
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>
+:100644 100644 0d5b0f59c2cf29fdbc325e944de9ce106455ad40 5fa2dacc817d10de9e6cd63c2caf433d1e655e64 M	src/hands/sources/mouse.ts
+:000000 100644 0000000000000000000000000000000000000000 d1a717cfdcb53cc31dd644d4b44a19036a863b9d A	tests/rank-interrupt/night.test.ts
+040000 tree 95ec20ea7b61b47760a44a7d79d0bdea3d640728	references
+040000 tree fccd5becb8bf53fec0035526593176fd1f682b8a	src
+040000 tree 4877219daa15246322081d3cd666623e5ac9e840	tests
+100644 blob 0c06297d7d32b596d605af34c4dc64f3fc407934	src/hands/bare.ts
+100644 blob a0629d8bde617d2f7db59097efdb14af5da58a36	src/hands/bench.ts
+100644 blob b547f04417cd3d433592c15630809dd4223ebd15	src/hands/built.ts
+100644 blob e450e4a001627d808d995f567686b6de9e940be5	src/hands/clay-pose.ts
+100644 blob 34361d7232db4794b70fea6eb2858c2f10a1277f	src/hands/draw.ts
+100644 blob dc653d39b61fda714dc795f8780517de33f33d27	src/hands/egg.ts
+100644 blob 89d77925774aa353d87a1c93d3622066824a2a44	src/hands/fake-table.ts
+100644 blob 155864df550f408ce51657e0ed0565aaedaf8c88	src/hands/felt-outline.ts
+100644 blob b77f356dbee1257fb21bbc2920f0ebd1a6f6a317	src/hands/glass-arms.ts
+100644 blob 95ec736ae7efb0f1253e8936e1cdf37aaea2d93b	src/hands/grips.ts
+100644 blob f12db02c739ea514ba94e8cff202aedcfc8b19cd	src/hands/head-ball.ts
+100644 blob 3607f0f4116161b9e976bc50e1cdab4708fa7b36	src/hands/index.ts
+100644 blob a8c9607a70bc88f640c8bca1c3e1e413735c3682	src/hands/math.ts
+100644 blob 1a5992cbfa7d198fa38edf2b15fb41d7dab323fa	src/hands/mouse-keys.json
+100644 blob b3564a3e548e2181e52dc7a45998ac2cb5cffef0	src/hands/moves.ts
+100644 blob 78dc64d82c20c9fa58f1e6266d052d47eae6d415	src/hands/player-script.ts
+100644 blob 1b7842553dff1dff65ec26ca1c65bc14a28c1ca1	src/hands/port.ts
+100644 blob f5194b709b7cc6a8a3e225178f5ddec46ea8bf1e	src/hands/poses.ts
+100644 blob 17903a92e85217edd0f04c0cddef5701e1e5c485	src/hands/print-pile.ts
+100644 blob ffe0b4c9e5bb01306b2ddf34c085dd5eaeefa0f3	src/hands/reach.ts
+100644 blob 7ed6aeb1607d59dce4bf0e863321d98cb4a6c14b	src/hands/release.ts
+100644 blob 88b53f70008e077e3f8102c086e45d1e7ae8f6ab	src/hands/shortcuts.ts
+100644 blob 78cd9070ff6031a28ab79301e969ecd89da4fbac	src/hands/skeleton.ts
+100644 blob be92eeafd351d24bf1ce489bc9a4bcdf9be80247	src/hands/sleeve.ts
+040000 tree 76824c99c45f953b5de29c3c5c77e1104a3f5239	src/hands/sources
+100644 blob 429c34338c4c136f37e0776b67df68da25417fbe	src/hands/stack-pile.ts
+100644 blob 0d067121a9f5e02c431dde70a4df54e686406c9f	src/hands/state.ts
+100644 blob 8c301c85889bf9bc5ea30579995aa43c86763235	src/hands/system.ts
+100644 blob 200e2a182bfb70c880db21f9a3545fd5e2427b63	src/hands/table-port.ts
+100644 blob 55afbe1afc733ea15ed1d181fcc8da13cf832d91	src/hands/tuning.ts
+100644 blob 5ff5a399b1a5e656c06d1ba6b1a17a1f7324f571	src/hands/watch-seat.ts
+100644 blob bf2f3516de80d2ac74b14021f4ce930df8202711	src/hands/watch.ts
+040000 tree 7af9c8767e4836776c4515d239a681c6bdcbe652	tests/rank-interrupt

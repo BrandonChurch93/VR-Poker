@@ -1,0 +1,38 @@
+Sun Dec 20 22:09:48 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   13G   12G  52% /
+house-card-tap
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/latch14826[39m
+
+[90mstdout[2m | tests/house-card-tap/desktop.test.ts[2m > [22m[2mtap on the felt, abort Buy, then buy exactly once: at ante
+[22m[39m{"fan":false,"control":"shop.category:Fun and games","down":3719,"ndc":[0.005495762558719214,-0.6542090912137419],"presses":["shop.card.pick"],"when":[3752],"grips":0,"lost":0,"longest":0.5599991468980913,"longestAt":3817,"nearest":-0.02206475397171062,"peakLean":0.13315001384566205}
+{"fan":false,"control":"shop.category:Fun and games","down":3877,"ndc":[0,-0.545495853513926],"presses":["shop.card.pick","shop.category:Fun and games"],"when":[3752,3910],"grips":0,"lost":0,"longest":0.5599991556536937,"longestAt":3978,"nearest":0.0010000357209040845,"peakLean":0.15531018651678968}
+{"fan":false,"control":"shop.tile:ball","down":4035,"ndc":[0,-0.5805549064110386],"presses":["shop.card.pick","shop.category:Fun and games","shop.tile:ball"],"when":[3752,3910,4068],"grips":0,"lost":0,"longest":0.5599991556536937,"longestAt":3978,"nearest":0.0017865478279311588,"peakLean":0.1381299497786776}
+{"fan":false,"control":"shop.buy","down":4854,"ndc":[0.03617246605093873,-0.6115413240509058],"presses":["shop.card.pick","shop.category:Fun and games","shop.tile:ball","shop.buy"],"when":[3752,3910,4068,4887],"grips":0,"lost":0,"longest":0.5599991556536937,"longestAt":3978,"nearest":0.0009999901302266707,"peakLean":0.11535727144428305}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/house-card-tap/desktop.test.ts[2m > [22mtap on the felt, abort Buy, then buy exactly once: at ante[33m 10755[2mms[22m[39m
+[90mstdout[2m | tests/house-card-tap/desktop.test.ts[2m > [22m[2mtap on the felt, abort Buy, then buy exactly once: right hand holding the fan
+[22m[39m{"fan":true,"control":"shop.category:Fun and games","down":5290,"ndc":[0.005262989565689379,-0.47263751006471355],"presses":["shop.card.pick"],"when":[5323],"grips":0,"lost":0,"longest":0.5599991110806248,"longestAt":5388,"nearest":-0.022064759966656737,"peakLean":0.13591977838287558}
+{"fan":true,"control":"shop.category:Fun and games","down":5448,"ndc":[0,-0.3721343814244414],"presses":["shop.card.pick","shop.category:Fun and games"],"when":[5323,5481],"grips":0,"lost":0,"longest":0.5599991556536937,"longestAt":5549,"nearest":0.0010000357209040845,"peakLean":0.15531018651678968}
+{"fan":true,"control":"shop.tile:ball","down":5606,"ndc":[0,-0.40472236255742106],"presses":["shop.card.pick","shop.category:Fun and games","shop.tile:ball"],"when":[5323,5481,5639],"grips":0,"lost":0,"longest":0.5599991556536937,"longestAt":5549,"nearest":0.0017865478279311588,"peakLean":0.1381299497786776}
+{"fan":true,"control":"shop.buy","down":6425,"ndc":[0.03474948076066291,-0.4333843462851811],"presses":["shop.card.pick","shop.category:Fun and games","shop.tile:ball","shop.buy"],"when":[5323,5481,5639,6458],"grips":0,"lost":0,"longest":0.5599991781995577,"longestAt":6526,"nearest":0.0010000002737990156,"peakLean":0.13371955012342057}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/house-card-tap/desktop.test.ts[2m > [22mtap on the felt, abort Buy, then buy exactly once: right hand holding the fan[33m 13738[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/house-card-tap/desktop.test.ts[2m > [22ma quick up on the unprinted border is not a tap; holding there takes the card[33m 5300[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/house-card-tap/desktop.test.ts[2m > [22mone touch per tap where the tile becomes Buy; obscuring Buy cancels the approaching finger[33m 5935[2mms[22m[39m
+[90mstdout[2m | tests/house-card-tap/desktop.test.ts[2m > [22m[2mholding a printed tab moves immediately and grips on the same tick as the held-only port
+[22m[39m{"heldOnly":16,"enabled":16}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/house-card-tap/desktop.test.ts[2m > [22mholding a printed tab moves immediately and grips on the same tick as the held-only port[33m 9776[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 22:09:51
+[2m   Duration [22m 50.57s[2m (transform 3.98s, setup 0ms, import 4.84s, tests 45.55s, environment 0ms)[22m
+
+
+real	0m53.489s
+user	1m1.588s
+sys	0m1.809s
+exit=0

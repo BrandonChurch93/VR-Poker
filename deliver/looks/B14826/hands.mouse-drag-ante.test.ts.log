@@ -1,0 +1,21 @@
+Sun Dec 20 22:09:32 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   13G   12G  52% /
+hands.mouse-drag-ante.test.ts
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/latch14826[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-drag-ante.test.ts[2m > [22mpays one ante when a continuous drag bends across the betting line[33m 3686[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-drag-ante.test.ts[2m > [22mkeeps the same ten after cancel at the bend and ignores the stale up[33m 2771[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-drag-ante.test.ts[2m > [22mcarries the ten over the glass without moving it or betting on cancel[33m 2319[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 22:09:34
+[2m   Duration [22m 13.71s[2m (transform 3.76s, setup 0ms, import 4.68s, tests 8.82s, environment 0ms)[22m
+
+
+real	0m16.532s
+user	0m18.054s
+sys	0m1.290s
+exit=0

@@ -1,0 +1,54 @@
+Sun Dec 20 22:07:02 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   13G   12G  52% /
+empty-approach
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/latch14826[39m
+
+[90mstdout[2m | tests/empty-approach/guide.test.ts[2m > [22m[2mkeeps the empty right wrist on the arm through the leaned extinguisher pickup
+[22m[39m{
+  side: [32m'right'[39m,
+  press: [33m967[39m,
+  hold: [33m1027[39m,
+  steps: [33m60[39m,
+  maxReach: [33m0.559998958562219[39m,
+  peak: [33m1008[39m,
+  past: [],
+  maxStep: [33m0.035031400000000046[39m,
+  wrists: [33m0.3745991328691913[39m,
+  hands: [33m0.26109163940577346[39m,
+  head: [33m0.19018005685390718[39m,
+  under: [33m-0.04562255402500692[39m,
+  drift: [33m0[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/empty-approach/guide.test.ts[2m > [22mkeeps the empty right wrist on the arm through the leaned extinguisher pickup[33m 5819[2mms[22m[39m
+[90mstdout[2m | tests/empty-approach/guide.test.ts[2m > [22m[2mkeeps the empty left wrist on the arm through the leaned extinguisher pickup
+[22m[39m{
+  side: [32m'left'[39m,
+  press: [33m979[39m,
+  hold: [33m1029[39m,
+  steps: [33m50[39m,
+  maxReach: [33m0.559999047469931[39m,
+  peak: [33m1010[39m,
+  past: [],
+  maxStep: [33m0.035463508297121325[39m,
+  wrists: [33m0.46094279192321685[39m,
+  hands: [33m0.30983561879917865[39m,
+  head: [33m0.16937499285398197[39m,
+  under: [33m-0.07706175739574994[39m,
+  drift: [33m0[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/empty-approach/guide.test.ts[2m > [22mkeeps the empty left wrist on the arm through the leaned extinguisher pickup[33m 3733[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 22:07:04
+[2m   Duration [22m 14.70s[2m (transform 4.07s, setup 0ms, import 4.94s, tests 9.55s, environment 0ms)[22m
+
+
+real	0m17.446s
+user	0m18.065s
+sys	0m1.362s
+exit=0

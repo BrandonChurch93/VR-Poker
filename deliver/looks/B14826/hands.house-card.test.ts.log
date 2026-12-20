@@ -1,0 +1,37 @@
+Sun Dec 20 22:08:16 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   13G   12G  52% /
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/latch14826[39m
+
+[90mstdout[2m | tests/hands.house-card.test.ts[2m > [22m[2mthe house card in the hand[2m > [22m[2mthe grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands
+[22m[39mhouse card's grip, MEASURED (left, rough): points between the faces 0; through none; skin off the card, mm: thumb pad 0.33, index 0.32, middle 0.38, ring 0.26, little 0.40, palm 2.21
+
+[90mstdout[2m | tests/hands.house-card.test.ts[2m > [22m[2mthe house card in the hand[2m > [22m[2mthe grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands
+[22m[39mhouse card's grip, MEASURED (left, film): points between the faces 0; through none; skin off the card, mm: thumb pad 0.33, index 0.32, middle 0.38, ring 0.26, little 0.32, palm 2.13
+
+[90mstdout[2m | tests/hands.house-card.test.ts[2m > [22m[2mthe house card in the hand[2m > [22m[2mthe grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands
+[22m[39mhouse card's grip, MEASURED (right, rough): points between the faces 0; through none; skin off the card, mm: thumb pad 0.46, index 0.43, middle 0.37, ring 0.25, little 0.52, palm 2.39
+
+[90mstdout[2m | tests/hands.house-card.test.ts[2m > [22m[2mthe house card in the hand[2m > [22m[2mthe grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands
+[22m[39mhouse card's grip, MEASURED (right, film): points between the faces 0; through none; skin off the card, mm: thumb pad 0.39, index 0.31, middle 0.37, ring 0.25, little 0.30, palm 2.11
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.house-card.test.ts[2m > [22mthe house card in the hand[2m > [22mthe grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands[33m 922[2mms[22m[39m
+[90mstdout[2m | tests/hands.house-card.test.ts[2m > [22m[2mthe house card in the hand[2m > [22m[2mat the hold and through a carry on the real table, either hand: no point of the skin between the card's two faces at any tick the grip is blended in, on both tiers
+[22m[39mhouse card carried, MEASURED (the mouse on the left hand, taken by right and left): 505 ticks in the blended grip (12 more while it blends in), 2 different states of the hand, carried 0.306 m from where it lay; most points between the faces on either tier 0; through: none
+
+[90mstdout[2m | tests/hands.house-card.test.ts[2m > [22m[2mthe house card in the hand[2m > [22m[2mat the hold and through a carry on the real table, either hand: no point of the skin between the card's two faces at any tick the grip is blended in, on both tiers
+[22m[39mhouse card carried, MEASURED (the mouse on the right hand, taken by right and left): 505 ticks in the blended grip (12 more while it blends in), 2 different states of the hand, carried 0.306 m from where it lay; most points between the faces on either tier 0; through: none
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.house-card.test.ts[2m > [22mthe house card in the hand[2m > [22mat the hold and through a carry on the real table, either hand: no point of the skin between the card's two faces at any tick the grip is blended in, on both tiers[33m 19763[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 22:08:19
+[2m   Duration [22m 26.23s[2m (transform 4.41s, setup 0ms, import 5.32s, tests 20.69s, environment 0ms)[22m
+
+
+real	0m29.065s
+user	0m30.082s
+sys	0m1.908s
+exit=0

@@ -1,0 +1,19 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   13G   13G  51% /
+
+added 123 packages in 5s
+
+real	0m5.532s
+user	0m4.928s
+sys	0m2.944s
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   13G   12G  52% /
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+
+real	0m8.797s
+user	0m27.667s
+sys	0m4.037s
+exit=0
