@@ -1064,7 +1064,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (shape.owner !== "You" || shape.where !== "table" || shape.reserved ||
         !port.playerMoney(world).some(m => m.id === shape.id) || pullPointed(world) || theirsPointed(world)) return false;
     const d = ray(), v = sub(shape.p, headAt), t = dot(v, d);
-    const r = Math.min(shape.radius, shape.halfHeight, ...(shape.rollHalf ?? []));
+    const r = Math.min(shape.radius, shape.halfHeight, ...(shape.rollHalf ?? [] as number[]));
     const gap = r * r - dist(v, scale(d, t)) ** 2;
     if (t <= r || gap <= 0) return false;
     const hit = t - Math.sqrt(gap);
@@ -6924,7 +6924,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
             // or a place still on its line, would leave the arm by this
             // step; the carry brings the wrist in afterwards (reachReturn).
             const leaves = (side: HandSide) => (s[side].mode === "reach" || s[side].line.length > 0) &&
-              [s[side].p, ...s[side].line.flatMap(p => p.to ? [p.to.p] : [])].some(p =>
+              [s[side].p, ...s[side].line.flatMap(p => p.to ? [p.to.p] : [] as Vec3[])].some(p =>
                 dist(p, shoulderNow(side, c)) <= ARM_FULL_M && dist(p, add(shoulderOf(side, c), next)) > ARM_FULL_M - 5e-7);
             if (!leaves("left") && !leaves("right")) s.lean = next;
           } else if (headClear(world, add(seatHead, next))) s.lean = next;

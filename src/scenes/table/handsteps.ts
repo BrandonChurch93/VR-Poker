@@ -324,7 +324,7 @@ const asked = new Map<string, HandSteps | null>();
 // Everything of a move a giver may read but `cutAt` (it must answer the same after a cut): two moves of two
 // nights played in one process that share a thing, a tick and an action's start are still two moves when
 // his action, its variant or the places differ (the lead's B844, 1).
-const keyOf = (m: Readonly<HandMove>) => `${m.seat}|${m.kind}|${m.thing}|${m.first}|${m.nth}|${m.of}|${m.action}|${m.variant}|${m.actionSince}|${m.from.join(",")}|${m.to.join(",")}|${(m.top ?? m.from).join(",")}|${m.ride ?? 0}|${m.returnLift ?? 0}|${m.actionUntil ?? ""}|${m.args ? m.args.join(",") : ""}|${m.ownBreak ?? ""}|${(m.ownRoll ?? []).join(",")}|${m.ownLying ?? ""}`;
+const keyOf = (m: Readonly<HandMove>) => `${m.seat}|${m.kind}|${m.thing}|${m.first}|${m.nth}|${m.of}|${m.action}|${m.variant}|${m.actionSince}|${m.from.join(",")}|${m.to.join(",")}|${(m.top ?? m.from).join(",")}|${m.ride ?? 0}|${m.returnLift ?? 0}|${m.actionUntil ?? ""}|${m.args ? m.args.join(",") : ""}|${m.ownBreak ?? ""}|${(m.ownRoll ?? [] as number[]).join(",")}|${m.ownLying ?? ""}`;
 /** A new night begins (the table's `init`): no answer of the night before is kept. The givers stay. */
 export const forgetSteps = () => {
   asked.clear();

@@ -2307,7 +2307,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     root.getWorldQuaternion(_rootQ);
     // Each number whole, as JavaScript writes it: two plans share a hold only if they are the same to the last bit.
     const n = (v: number): string => String(v);
-    const key = [plan.side, g.thingKind, g.family, ...held.target.map(n), ...held.thingCenter.map(n), ...held.thingQuat.map(n), ...(held.palm ?? []).map(n), n(held.leanRad), ..._rootP.toArray().map(n), ..._rootQ.toArray().map(n)].join(",");
+    const key = [plan.side, g.thingKind, g.family, ...held.target.map(n), ...held.thingCenter.map(n), ...held.thingQuat.map(n), ...(held.palm ?? [] as number[]).map(n), n(held.leanRad), ..._rootP.toArray().map(n), ..._rootQ.toArray().map(n)].join(",");
     const hit = keptHolds.get(key);
     if (hit) return hit;
     for (let i = 0; i < allBones.length; i++) {

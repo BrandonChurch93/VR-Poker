@@ -681,17 +681,17 @@ const sharedAudio = <T>(
 // pack-assets writes consecutive, non-overlapping slices, without padding.
 // Check the whole directory once, before prefetch or the first slice. A 200
 // with just the first file is not a successful download of the pack.
-const checkedIndex = (raw: AudioPackIndex | null, m: PackManifest): CheckedIndex | null => {
-  if (raw?.v !== 1 || !isRecord(raw.entries) || !Array.isArray(raw.packs) || !raw.packs.length ||
-      !Array.isArray(m.audioPacks) || m.audioPacks.length !== raw.packs.length ||
-      raw.packs.some((file, i) => typeof file !== "string" || !file || file !== m.audioPacks[i]) ||
-      new Set(raw.packs).size !== raw.packs.length) return null;
-  const n = raw.firstLoadPacks;
-  if (n !== undefined && (!Number.isSafeInteger(n) || n < 0 || n > raw.packs.length)) return null;
-  const opening = raw.openingPacks;
-  if (opening !== undefined && (!Number.isSafeInteger(opening) || opening < 0 || opening > (n ?? raw.packs.length))) return null;
-  const rows = raw.packs.map(() => [] as [number, number, number][]);
-  for (const entry of Object.values(raw.entries)) {
+const checkedIndex = (audioIndex: AudioPackIndex | null, m: PackManifest): CheckedIndex | null => {
+  if (audioIndex?.v !== 1 || !isRecord(audioIndex.entries) || !Array.isArray(audioIndex.packs) || !audioIndex.packs.length ||
+      !Array.isArray(m.audioPacks) || m.audioPacks.length !== audioIndex.packs.length ||
+      audioIndex.packs.some((file, i) => typeof file !== "string" || !file || file !== m.audioPacks[i]) ||
+      new Set(audioIndex.packs).size !== audioIndex.packs.length) return null;
+  const n = audioIndex.firstLoadPacks;
+  if (n !== undefined && (!Number.isSafeInteger(n) || n < 0 || n > audioIndex.packs.length)) return null;
+  const opening = audioIndex.openingPacks;
+  if (opening !== undefined && (!Number.isSafeInteger(opening) || opening < 0 || opening > (n ?? audioIndex.packs.length))) return null;
+  const rows = audioIndex.packs.map(() => [] as [number, number, number][]);
+  for (const entry of Object.values(audioIndex.entries)) {
     if (!Array.isArray(entry) || entry.length !== 3 || !entry.every(Number.isSafeInteger)) return null;
     const [i, offset, length] = entry;
     if (!rows[i] || offset < 0 || length <= 0 || !Number.isSafeInteger(offset + length)) return null;
@@ -704,11 +704,11 @@ const checkedIndex = (raw: AudioPackIndex | null, m: PackManifest): CheckedIndex
       if (offset !== end) return null;
       end += length;
     }
-    const declared = m.sizes?.[raw.packs[i]];
+    const declared = m.sizes?.[audioIndex.packs[i]];
     if (!end || (declared !== undefined && end !== declared)) return null;
     bytes.push(end);
   }
-  return { ...raw, bytes, counts: rows.map(group => group.length) };
+  return { ...audioIndex, bytes, counts: rows.map(group => group.length) };
 };
 
 const getAudioIndex = (base: string): Promise<CheckedIndex | null> => {

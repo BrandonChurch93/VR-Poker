@@ -372,7 +372,7 @@ const OUT_OF_CHAIR: Readonly<Partial<Record<ManName, { action: string; at: Vec3 
   MEN.flatMap((man) => {
     const lean = HEAD_GATE_LEAN[man];
     const e = eyesOf(man);
-    return lean ? [[man, { action: lean.action, at: [e[0] + lean.fromEyes[0], e[1] + lean.fromEyes[1], e[2] + lean.fromEyes[2]] as Vec3 }]] : [];
+    return lean ? [[man, { action: lean.action, at: [e[0] + lean.fromEyes[0], e[1] + lean.fromEyes[1], e[2] + lean.fromEyes[2]] as Vec3 }]] : [] as [ManName, { action: string; at: Vec3 }][];
   }),
 );
 /** The second middle of a man's look (OUT_OF_CHAIR) while his row names its action, or null. */

@@ -10,7 +10,7 @@ const seats = {
   Sal: { clip: 3, leaf: 35, hold: 10 },
 } as const;
 
-const releases = [[], [14], [12, 17], [10, 14, 18]] as const;
+const releases = [[] as readonly never[], [14], [12, 17], [10, 14, 18]] as const;
 const makeDraw = (seat: keyof typeof seats, count: number) => {
   const { clip, leaf, hold } = seats[seat];
   const name = count === 0 ? "sal.action.check.1" : `sal.action.deal-the-draw.${clip}`;
