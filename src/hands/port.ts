@@ -225,6 +225,8 @@ export interface TablePort {
   freePlace?(world: Readonly<World>, id: string, at: [number, number]): [number, number] | null;
   /** Exact fit only, with the current neighbours. Discard at the end of the release. */
   standingLayTest?(world: Readonly<World>, id: string): ((x: number, z: number) => boolean) | null;
+  /** Mouth of an available, drained bottle for this held rocket. Not a place command. */
+  rocketMouth?(world: Readonly<World>, rocketId: string, bottleId: string): Vec3 | null;
   /** A stable place and crossing height for a bought glass, in metres, checked against the current grip. */
   boughtGlassPlace?(world: Readonly<World>, id: string, near: [number, number],
     reaches: (centre: Vec3, overY: number) => boolean): { centre: Vec3; overY: number } | null;

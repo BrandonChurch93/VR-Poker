@@ -131,6 +131,8 @@ interface Hand extends HandPose {
   from: HandPose | null;
   /** Where a latched hand stays. */
   stay: HandPose | null;
+  /** The bottle under a raised stick. The table owns the actual support, after the fingers open. */
+  stand?: { rocket: string; bottle: string; lip: Vec3; peak: number; up: Quat; phase: "lift" | "turn" | "lower" | "withdraw" | "level" };
   lift: number;
   turn: number;
   /** How far the held thing is tipped now, radians, and whether the key that tips it is down (poses.ts, USE). */
@@ -3302,6 +3304,88 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     }
     return null;
   };
+  // B13995, kit/13 §5. The normal carry projects the pointer onto the felt
+  // far behind a neck. Test the visible bottle itself instead. The nearer
+  // bottle wins even if it proves sealed, full or otherwise unavailable.
+  const bottleUnder = (world: Readonly<World>, side: HandSide, h: Hand) => {
+    if (!port.rocketMouth || !h.holds || s.active !== side || s[other(side)].holds || world.hands[other(side)].holds ||
+        world.shop?.lighterLit || s.watchUp || s.looking || s.leanTo || len(s.lean) || h.turn || h.tipping || h.tip > 0 ||
+        h.sendTo || h.stroke || world.hands[side].holds !== h.holds || world.hands[side].gripBlend !== 1) return null;
+    const d = ray();
+    let bottle: ThingShape | undefined, near = Infinity;
+    for (const b of everything(world)) {
+      if (b.where !== "table" || (b.kind !== "whiskey_bottle" && b.kind !== "beer_bottle")) continue;
+      const to = sub(b.p, headAt);
+      const t = (to[0] * d[0] + to[2] * d[2]) / Math.max(1e-9, 1 - d[1] * d[1]);
+      const y = d[1] * t - to[1];
+      if (t <= 0 || t >= near || Math.abs(y) > b.halfHeight + USE.neckM ||
+          Math.hypot(to[0] - t * d[0], to[2] - t * d[2]) > (y > b.halfHeight * 0.5 ? USE.neckM : b.radius)) continue;
+      bottle = b;
+      near = t;
+    }
+    const lip = bottle && port.rocketMouth(world, h.holds, bottle.id);
+    return bottle && lip ? { bottle: bottle.id, lip } : null;
+  };
+  // Bring the long axis upright *in the existing pinch*. Either end can
+  // arrive at the thumb. Roll about the upright so that the wrist is on
+  // the shoulder side; neither the hand-local pose nor the arm is extended.
+  const standRocket = (world: Readonly<World>, side: HandSide, h: Hand): HandPose | null => {
+    if (!port.rocketMouth || !h.holds || (!h.stand && h.lift < 0.30)) return null;
+    const r = held(world, h), local = world.hands.more[side].thingInHand;
+    if (!r?.boxHalf || r.kind !== "bottle_rocket" || !local) return null;
+    const aim = bottleUnder(world, side, h);
+    const half = r.boxHalf[0], high = half + r.halfHeight, low = half - N.wheelMetresPerNotch;
+    if (!h.stand) {
+      if (!aim || !s.button || s.buttonHand !== side) return null;
+      const S = shoulderNow(side, c);
+      const vertical = qMul(qAxis([0, 0, 1], Math.PI / 2), qConj(local.q));
+      const a = rot(vertical, local.p), b = sub(aim.lip, S);
+      const yaw = Math.atan2(a[2] * b[0] - a[0] * b[2], a[0] * b[0] + a[2] * b[2]);
+      const up = qNorm(qMul(qAxis([0, 1, 0], yaw), vertical));
+      for (const y of [high, low]) {
+        const p = wristFor(up, local.p, add(aim.lip, [0, y, 0]));
+        if (dist(p, S) > ARM_FULL_M - 1e-6 || dist(p, s[other(side)].p) < APART_M + MEET.clearM) return null;
+      }
+      h.stand = { ...aim, rocket: r.id, peak: h.lift, up, phase: "lift" };
+    }
+    const m = h.stand;
+    if (m.phase !== "level" && (!aim || aim.bottle !== m.bottle || dist(aim.lip, m.lip) > 1e-6))
+      m.phase = m.phase === "lift" ? "level" : "withdraw";
+    const above = add(m.lip, [0, high, 0]);
+    const level = carryPose(side, c, r, above);
+    const lifted = r.p[1] >= above[1] - 0.001;
+    if (lifted && m.phase === "lift") m.phase = "turn";
+    if (lifted && m.phase === "withdraw") m.phase = "level";
+    let turn = m.phase === "lift" ? h.q : m.up;
+    let middle = above;
+    if (m.phase === "level") {
+      // Latch clearance: the wrist's arc back to level can dip slightly.
+      // A button-up during withdrawal waits until the stick is clear.
+      turn = level.q;
+      if (qAngle(qNorm(h.q), turn) < 0.005) {
+        delete h.stand;
+        if (h.upWaiting) {
+          h.upWaiting = false;
+          release(world, side);
+          return { p: h.p, q: h.q, pinch: h.pinch, curl: h.curl };
+        }
+        return null;
+      }
+    } else if (m.phase !== "withdraw") {
+      m.peak = Math.max(m.peak, h.lift);
+      if (m.phase === "turn" && dist(r.p, above) < 0.001 && qAngle(qNorm(h.q), m.up) < 0.005) m.phase = "lower";
+      // The lift only offers the stick OVER the opening. A distinct
+      // downward wheel movement must put the tail inside it.
+      if (m.phase === "lower") middle = add(m.lip, [0, Math.max(low, high - (m.peak - h.lift)), 0]);
+    }
+    // The ordinary 22% carry easing, collision and arm checks still apply.
+    // Limit the request as well: turn about the middle rather than let a
+    // long stick whip round the wrist on the first tick.
+    const q = qSlerp(h.q, turn, Math.min(1, 4 / (hz * 0.22 * Math.max(1e-6, qAngle(qNorm(h.q), turn)))));
+    const pace = m.phase === "lower" || m.phase === "withdraw" ? 0.24 : 0.75;
+    const at = lerp3(r.p, middle, Math.min(1, pace / (hz * 0.22 * Math.max(1e-6, dist(r.p, middle)))));
+    return { ...level, q, p: wristFor(q, local.p, at) };
+  };
   const meetPose = (world: Readonly<World>, side: HandSide, shape: ThingShape): HandPose | null => {
     const cuts = shape.kind === "cigar_cutter";
     // THE LIGHTER THAT BURNS (the lead's B10959, B10992): where the shop writes which lighter is lit
@@ -4979,6 +5063,20 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // the pose over the table's free place, where that is another than the pointer's (laidAtFree, above)
     askedNow = null;
     const shape = held(world, h);
+    if (h.stand && shape?.id === h.stand.rocket && shape.boxHalf) {
+      const m = h.stand, aim = bottleUnder(world, side, h);
+      const tail = add(shape.p, rot(shape.q, [-shape.boxHalf[0], 0, 0]));
+      if (m.phase === "lower" && aim?.bottle === m.bottle && dist(aim.lip, m.lip) < 1e-6 &&
+          tail[1] < m.lip[1] && Math.hypot(tail[0] - m.lip[0], tail[2] - m.lip[2]) < 0.002) {
+        delete h.stand;
+        // No destination, no correction: pause where the hand already is
+        // and open it. The table alone can accept the actual released pose.
+        return openAtRest(h, { p: h.p, q: h.q, pinch: h.pinch, curl: h.curl });
+      }
+      if (m.phase !== "level") m.phase = m.phase === "lift" ? "level" : "withdraw";
+      h.upWaiting = true;
+      return;
+    }
     if (s.pressReach?.offeredRing === "drag" && s.pressReach.side === side) stopPressReach();
     if (shape && s.pressReach?.kind === "keys" && s.pressReach.id === shape.id && h.tookAt) {
       if (!s.pressReach.ownRing && s.pressReach.offeredRing === "reach" && s.pressReach.side === side)
@@ -6404,7 +6502,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // keep the ring at the end of its lift rather than sending it across.
     if (h.mode === "carry" && s.pressReach?.kind === "keys" && s.pressReach.offeredRing !== "drag" && h.holds === s.pressReach.id) return;
     // follow the aim: a first-order lag with a top speed, so a hand never jumps
-    const to = target(world, side, hoverSide);
+    const to = (h.mode === "carry" && standRocket(world, side, h)) || target(world, side, hoverSide);
     const o = s[other(side)];
     let goal = to.p;
     // (his cash is asked no lower than over the lying money under it or on its way: wayOverMoney, B10234)
@@ -6895,6 +6993,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const gone = !port.shape(world, h.holds);
       const dropped = h.line.length === 0 && (h.mode === "carry" || h.mode === "latched") && world.hands[side].holds !== h.holds;
       if (gone || dropped) {
+        delete h.stand;
         delete h.regrab;
         delete h.inspect;
         h.stroke = null;
