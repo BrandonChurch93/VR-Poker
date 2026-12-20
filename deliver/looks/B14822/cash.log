@@ -1,0 +1,45 @@
+
+ RUN  v4.1.12 /home/user/workspace/ledger75/game
+
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > the first withdrawal tick: retake 245ms
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > the first withdrawal tick: cancel 89ms
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > the first withdrawal tick: pause 83ms
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > the first withdrawal tick: early up 76ms
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > the first withdrawal tick: no click 79ms
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > the first withdrawal tick: late 82ms
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > the first withdrawal tick: hold 78ms
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > the first withdrawal tick: empty tap 78ms
+ × |unit| tests/cash-takeback/withdrawal.test.ts > live second press: air 6254ms
+   → expected [ 'house_card' ] to deeply equal [ 'ranking_card' ]
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > live second press: card 5774ms
+ ✓ |unit| tests/cash-takeback/withdrawal.test.ts > live second press: settled stack 5593ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/cash-takeback/withdrawal.test.ts > live second press: air
+AssertionError: expected [ 'house_card' ] to deeply equal [ 'ranking_card' ]
+
+- Expected
++ Received
+
+  [
+-   "ranking_card",
++   "house_card",
+  ]
+
+ ❯ tests/cash-takeback/withdrawal.test.ts:135:24
+    133|   // leaned view. Never keep a claim on the money while it is in fligh…
+    134|   const recovered = action === "settled stack";
+    135|   expect([...d.grips]).toEqual([recovered ? id : "ranking_card"]);
+       |                        ^
+    136|   expect(w.hands.left.holds).toBe(recovered ? id : "ranking_card");
+    137|   expect(d.bets).toHaveLength(recovered ? 0 : 1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  14:59:11
+   Duration  22.62s (transform 3.19s, setup 0ms, import 3.98s, tests 18.47s, environment 0ms)
+

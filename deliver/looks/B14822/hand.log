@@ -1,0 +1,127 @@
+
+ RUN  v4.1.12 /home/user/workspace/ledger75/game
+
+stdout | tests/men.handback.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/men.handback.test.ts > hands an actual stray back, steps clear for poker and never borrows the other man's turn
+HANDBACK {"side":null,"id":"stack.You.12","first":991,"released":-1,"taken":-1,"landed":-1,"firstReach":-1,"firstLook":-1,"moves":0,"minGap":null,"worst":0,"worstAt":-1,"schedule":"3de1f5b40f44b38a10f0d69b136b8fc25eef8968c289f34868c72311731576ae","random":"259f4ea4d3deff3135c0f60d13c1baa16d5bc22675e41af8a0b8b4e43540caa3","trace":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","changes":[]}
+
+stdout | tests/men.handback.test.ts > hands an actual stray back, steps clear for poker and never borrows the other man's turn
+HANDBACK {"side":"left","id":"stack.You.12","first":991,"released":1152,"taken":1186,"landed":1262,"firstReach":1188,"firstLook":-1,"moves":72,"minGap":0.0029999795505679548,"worst":40.12348758958219,"worstAt":1256,"schedule":"3de1f5b40f44b38a10f0d69b136b8fc25eef8968c289f34868c72311731576ae","random":"b916af905452834cb817c9949049396d86045abf1c007377450cdcc5e6cb7f08","trace":"e12289dc6919589a815f643492e18f5df3575145ce6eb5874ea9a6a459c490e6","changes":[[1152,"air","idle",null,"Donnie","Donnie","Donnie",null],[1179,"floor","idle",null,"Donnie","Donnie","Donnie",null],[1184,"floor","idle",null,"You","Donnie","Donnie",null],[1186,"man","idle",null,"You","Donnie","Donnie",null],[1188,"man","idle",null,"stack.You.12","Donnie","Donnie","handback"],[1212,"man","idle",null,"You","Donnie","Donnie","handback"],[1233,"air","idle",null,"You","Donnie","Donnie","handback"],[1260,"air","idle",null,"You","Donnie","Donnie",null],[1262,"table","idle",null,"You","Donnie","Donnie",null],[1281,"table","idle",null,"You","You","You",null]]}
+HANDBACK {"side":"right","id":"stack.You.12","first":991,"released":1207,"taken":1243,"landed":1323,"firstReach":1244,"firstLook":-1,"moves":36,"minGap":0.14458211669155616,"worst":50.216159337057064,"worstAt":1276,"schedule":"3de1f5b40f44b38a10f0d69b136b8fc25eef8968c289f34868c72311731576ae","random":"b916af905452834cb817c9949049396d86045abf1c007377450cdcc5e6cb7f08","trace":"f23063bddbc2700fa0a81e544b94aa3c179db8469822e0153317d70de389da84","changes":[[1207,"air","idle",null,"cards","Donnie","Donnie",null],[1234,"floor","idle",null,"cards","Donnie","Donnie",null],[1243,"man","idle",null,"cards","Donnie","Donnie",null],[1244,"man","idle",null,"stack.You.12","Donnie","Donnie","handback"],[1268,"man","idle",null,"You","Donnie","Donnie","handback"],[1280,"man","idle",null,"cards","Donnie","Donnie",null],[1281,"man","idle",null,"cards","You","You",null],[1284,"air","knock",null,"pot","You","You",null],[1296,"air","knock","A6.08","pot","You","You",null],[1323,"table","knock","A6.08","pot","You","You",null],[1332,"table","knock",null,"pot","You","You",null],[1368,"table","eat a peanut",null,"You","You","You",null]]}
+
+ × |unit| tests/men.handback.test.ts > hands an actual stray back, steps clear for poker and never borrows the other man's turn 7544ms
+   → expected 76 to be 180 // Object.is equality
+ ✓ |unit| tests/men.handback.test.ts > shares one reach for two strays at the same hand, not across seats; guards and speech win immediately 953ms
+stdout | tests/men.handback.test.ts > lets the dealer finish his turn before reaching, then frees his hand ahead of the next turn
+DEALER { moves: 36, worst: 55.72299500178252 }
+
+ ✓ |unit| tests/men.handback.test.ts > lets the dealer finish his turn before reaching, then frees his hand ahead of the next turn 1539ms
+stdout | tests/hands.qa5-scripted-whiskey.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/hands.qa5-scripted-whiskey.test.ts > four small sips: Sal notices the first and Vince answers the fourth
+QA5 {
+  cues: [ '509 sip You', '789 sip You', '1064 sip You', '1330 sip You' ],
+  lines: [ '509 521 Sal C1.m01 C1.01', '1330 1375 Vince C1.m02 C1.03' ],
+  arm: 0.5555551085527789,
+  fill: 0.4203951697210769
+}
+
+ ✓ |unit| tests/hands.qa5-scripted-whiskey.test.ts > four small sips: Sal notices the first and Vince answers the fourth 5304ms
+stdout | tests/hands.qa5-scripted-whiskey.test.ts > all three answer one toast to the table
+QA5 {
+  cues: [ '483 glass.up middle' ],
+  lines: [
+    '483 495 Sal C3.m02 C3.07',
+    '483 582 Donnie C3.m02 C3.08',
+    '483 812 Vince C3.m02 C3.09'
+  ],
+  arm: 0.5555551085527789,
+  fill: 0.5
+}
+
+ ✓ |unit| tests/hands.qa5-scripted-whiskey.test.ts > all three answer one toast to the table 3243ms
+stdout | tests/hands.qa5-scripted-whiskey.test.ts > only Vince answers his toast
+QA5 {
+  cues: [ '517 glass.up Vince' ],
+  lines: [ '517 562 Vince C3.m01 C3.06' ],
+  arm: 0.5555551085527789,
+  fill: 0.5
+}
+
+ ✓ |unit| tests/hands.qa5-scripted-whiskey.test.ts > only Vince answers his toast 2347ms
+stdout | tests/hands.mouse-readhand.test.ts > which hand takes a card he reads, by the mouse > the house card: a press on it, F: the nearer hand holds it and has the mouse, the other holds nothing
+house_card, right chosen: lay at x 0.005; its take 0.5911 m from the left shoulder, 0.5884 m from the right; held by the right hand, 16 ticks after the button went down; the mouse on the right
+  moved 0.00 mm along the felt before the hold
+
+ ✓ |unit| tests/hands.mouse-readhand.test.ts > which hand takes a card he reads, by the mouse > the house card: a press on it, F: the nearer hand holds it and has the mouse, the other holds nothing 5482ms
+stdout | tests/hands.mouse-readhand.test.ts > which hand takes a card he reads, by the mouse > 0 ticks after Tab: the house card: Tab, a press on it, F: the nearer hand holds it and has the mouse, the other holds nothing
+house_card, left chosen: lay at x 0.005; its take 0.5911 m from the left shoulder, 0.5884 m from the right; held by the right hand, 22 ticks after the button went down; the mouse on the right
+  moved 1.61 mm along the felt before the hold
+
+stdout | tests/hands.mouse-readhand.test.ts > which hand takes a card he reads, by the mouse > 6 ticks after Tab: the house card: Tab, a press on it, F: the nearer hand holds it and has the mouse, the other holds nothing
+house_card, left chosen: lay at x 0.005; its take 0.5911 m from the left shoulder, 0.5884 m from the right; held by the right hand, 22 ticks after the button went down; the mouse on the right
+  moved 1.61 mm along the felt before the hold
+
+ × |unit| tests/hands.mouse-readhand.test.ts > which hand takes a card he reads, by the mouse > 0 ticks after Tab: the house card: Tab, a press on it, F: the nearer hand holds it and has the mouse, the other holds nothing 5034ms
+   → expected 1.6149376029896476 to be less than or equal to 1
+stdout | tests/hands.mouse-readhand.test.ts > which hand takes a card he reads, by the mouse > the ranking card: a press on it, F: the right hand holds it, the other holds nothing
+ranking_card, right chosen: lay at x 0.000; its take 0.6872 m from the left shoulder, 0.6872 m from the right; held by the right hand, 22 ticks after the button went down; the mouse on the right
+  moved 0.00 mm along the felt before the hold
+
+ × |unit| tests/hands.mouse-readhand.test.ts > which hand takes a card he reads, by the mouse > 6 ticks after Tab: the house card: Tab, a press on it, F: the nearer hand holds it and has the mouse, the other holds nothing 4637ms
+   → expected 1.6149376029896476 to be less than or equal to 1
+ ✓ |unit| tests/hands.mouse-readhand.test.ts > which hand takes a card he reads, by the mouse > the ranking card: a press on it, F: the right hand holds it, the other holds nothing 4254ms
+stdout | tests/hands.mouse-readhand.test.ts > which hand takes a card he reads, by the mouse > 0 ticks after Tab: the ranking card: Tab, a press on it, F: the left hand holds it, the other holds nothing
+ranking_card, left chosen: lay at x 0.000; its take 0.6872 m from the left shoulder, 0.6872 m from the right; held by the left hand, 22 ticks after the button went down; the mouse on the left
+  moved 0.00 mm along the felt before the hold
+
+ ✓ |unit| tests/hands.mouse-readhand.test.ts > which hand takes a card he reads, by the mouse > 0 ticks after Tab: the ranking card: Tab, a press on it, F: the left hand holds it, the other holds nothing 4942ms
+stdout | tests/hands.mouse-readhand.test.ts > which hand takes a card he reads, by the mouse > 6 ticks after Tab: the ranking card: Tab, a press on it, F: the left hand holds it, the other holds nothing
+ranking_card, left chosen: lay at x 0.000; its take 0.6872 m from the left shoulder, 0.6872 m from the right; held by the left hand, 22 ticks after the button went down; the mouse on the left
+  moved 0.00 mm along the felt before the hold
+
+ ✓ |unit| tests/hands.mouse-readhand.test.ts > which hand takes a card he reads, by the mouse > 6 ticks after Tab: the ranking card: Tab, a press on it, F: the left hand holds it, the other holds nothing 4675ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/hands.mouse-readhand.test.ts > which hand takes a card he reads, by the mouse > 0 ticks after Tab: the house card: Tab, a press on it, F: the nearer hand holds it and has the mouse, the other holds nothing
+ FAIL  |unit| tests/hands.mouse-readhand.test.ts > which hand takes a card he reads, by the mouse > 6 ticks after Tab: the house card: Tab, a press on it, F: the nearer hand holds it and has the mouse, the other holds nothing
+AssertionError: expected 1.6149376029896476 to be less than or equal to 1
+ ❯ tests/hands.mouse-readhand.test.ts:104:24
+    102|         // (the hand that comes for it moves it nowhere before it has …
+    103|         console.log(`  moved ${pushed.toFixed(2)} mm along the felt be…
+    104|         expect(pushed).toBeLessThanOrEqual(PUSHED_MM);
+       |                        ^
+    105|         expect(t.mouse.active()).toBe(want);
+    106|       });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |unit| tests/men.handback.test.ts > hands an actual stray back, steps clear for poker and never borrows the other man's turn
+AssertionError: expected 76 to be 180 // Object.is equality
+
+- Expected
++ Received
+
+- 180
++ 76
+
+ ❯ tests/men.handback.test.ts:132:38
+    130|     for (const row of runs) {
+    131|       expect(row.taken).toBeGreaterThan(row.released);
+    132|       expect(row.landed - row.taken).toBe(config.clock.tickHz * config…
+       |                                      ^
+    133|       expect(row.schedule).toBe(quiet.schedule);
+    134|       expect(row.moves).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  3 failed | 9 passed (12)
+   Start at  14:59:37
+   Duration  56.20s (transform 3.40s, setup 0ms, import 5.62s, tests 50.06s, environment 0ms)
+
