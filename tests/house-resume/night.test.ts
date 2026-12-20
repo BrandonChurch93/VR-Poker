@@ -109,7 +109,7 @@ it("interrupt Detail with the tile still down; keep the card, back out and play 
     move(stack.p); button("down", 110);
     expect([w.hands.left.holds,w.hands.right.holds]).toContain(stack.id);
     move([0,y,.1],135); button("up", 1);
-    for (let j = 0; j < 4000 && w.game.pending?.what !== "turn"; j++) step(1);
+    for (let j = 0; j < 4000 && !(w.game.pending?.actor === "You" && w.game.pending.what === "turn"); j++) step(1);
     mark("played");
     expect(w.game.pending).toEqual({ actor: "You", what: "turn" });
     expect(payments).toEqual([10]);
