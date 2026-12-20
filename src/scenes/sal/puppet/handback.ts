@@ -31,9 +31,12 @@ const free = (w: Body, man: ManName, t: number) => {
 // For a guide being lifted, the target is where it meets his hand, not
 // its changing position out on the felt. Never follow a throw into the air.
 function matches(o: Thing | undefined, man: ManName, leaves: number, t: number): o is Thing {
-  if (!o || o.heldBy || o.data.keptBy || o.data.broken || !alwaysComesBack(o) ||
+  if (!o || o.heldBy || o.data.broken || !alwaysComesBack(o) ||
       o.data.path !== true || o.data.pathT0 !== leaves || o.data.mvKind ||
       o.where !== (t <= leaves + 1 ? "man" : "air")) return false;
+  // The catch receipt survives a later pot win. Only a stack back in
+  // the player's pile can be his stray again despite that receipt.
+  if (o.data.keptBy && !(o.kind === "stack" && o.owner === "You" && o.data.spot === "pile")) return false;
   const [x, y, z] = holdPointOf(man);
   return o.data.fromX === x && o.data.fromY === y && o.data.fromZ === z;
 }
