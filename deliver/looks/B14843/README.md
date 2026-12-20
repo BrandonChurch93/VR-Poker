@@ -1,0 +1,10 @@
+# B14843 — which beer did Vince take?
+
+Clean product 38e997c594931fa304039cd215a06a8a0c700400 (src tree 4af8d681e71cc22c3e886e5be506266332cd413b). Only src/shop/hears.ts changed from 956d098fbc5dc965d37c8110d719f48010fc8b5d, which adds just tests/beer-source/pour.test.ts to d7736904576f080921a73463f92395986826870e. The test blob dbf68e053b1da7ac7ffba335b3108734490aebba matches B14835 4e7ba906382513a57c3859200d8233128eb1d985.
+
+- paidred.log: unchanged test at 956d098fb failed all five physical paid cases. Two drops got the eventual dodge right but the wrong attribution at the spill. The other three got both wrong.
+- paidgreen1.log: all 35 passed on the clean product. Vitest run --maxWorkers=1 tests/beer-source/ tests/whiskey-source/ tests/pour-hearing/ tests/table.beer.test.ts tests/table.pour.test.ts. npm run typecheck exited 0 (paidtypes1.log).
+- The same first bottle hit 1160, response 1374: uninterrupted take vs released dodge. Second bottle with spare on felt 1754 → 2029: second taken. With spare held right 1904 → 2110: second taken vs released dodge, right spare stays. All four case routes dodge. The scripted order still resolves as before. Each route checks the single sound, drink event, wetting, answer and final custody.
+- paidinterrupt.log: separate fingers-only live control. On the clean product add ONLY tests/vessel-answer/pour.test.ts from B14844 95d7396087b785ef6a0d053c6df9baa97eba4a2d (blob efa3ba99e5b56019d7e17bc5ee22b547d3aef185); same src tree verified. Vitest run --maxWorkers=1 tests/vessel-answer/pour.test.ts -t beer. Only the beer retake was selected, not the open glass parity question. Flow 2608–2628, released 2680, reheld 2694, dodge 2814, no take, player's turn preserved.
+
+A positive held spill, matching hand and intact matching purchase are required for physical beer attribution. The existing system validates the loose order. The delayed answer does not demand ongoing flow. laststep.ts observes continuous custody at tick boundaries, not the original side; an unobserved within-tick interruption cannot be inferred. No glass, whiskey, timing, line, or answer edits.

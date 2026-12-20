@@ -1,0 +1,386 @@
+RUN  v4.1.12 /home/user/workspace/paid
+
+stdout | tests/beer-source/pour.test.ts > Vince: 'case', spare 'none', release false → null
+{
+  source: 'case',
+  spare: 'none',
+  release: false,
+  bottle: 'beer_bottle.0',
+  hit: 2100,
+  response: 2306,
+  taken: [],
+  dodge: true
+}
+
+stdout | tests/beer-source/pour.test.ts > Vince: 'case', spare 'felt', release false → null
+{
+  source: 'case',
+  spare: 'felt',
+  release: false,
+  bottle: 'beer_bottle.1',
+  hit: 2100,
+  response: 2306,
+  taken: [],
+  dodge: true
+}
+
+stdout | tests/beer-source/pour.test.ts > Vince: 'case', spare 'right', release false → null
+{
+  source: 'case',
+  spare: 'right',
+  release: false,
+  bottle: 'beer_bottle.1',
+  hit: 2250,
+  response: 2456,
+  taken: [],
+  dodge: true
+}
+
+stdout | tests/beer-source/pour.test.ts > Vince: 'case', spare 'right', release true → null
+{
+  source: 'case',
+  spare: 'right',
+  release: true,
+  bottle: 'beer_bottle.1',
+  hit: 2250,
+  response: 2456,
+  taken: [],
+  dodge: true
+}
+
+stdout | tests/beer-source/pour.test.ts > Vince: 'bought.1', spare 'none', release false → 'bought.1'
+{
+  source: 'bought.1',
+  spare: 'none',
+  release: false,
+  bottle: 'bought.1',
+  hit: 1160,
+  response: 1374,
+  taken: [],
+  dodge: true
+}
+
+stdout | tests/beer-source/pour.test.ts > Vince: 'bought.1', spare 'none', release true → null
+{
+  source: 'bought.1',
+  spare: 'none',
+  release: true,
+  bottle: 'bought.1',
+  hit: 1160,
+  response: 1374,
+  taken: [],
+  dodge: true
+}
+
+stdout | tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'felt', release false → 'bought.2'
+{
+  source: 'bought.2',
+  spare: 'felt',
+  release: false,
+  bottle: 'bought.2',
+  hit: 1754,
+  response: 2029,
+  taken: [],
+  dodge: true
+}
+
+stdout | tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'right', release false → 'bought.2'
+{
+  source: 'bought.2',
+  spare: 'right',
+  release: false,
+  bottle: 'bought.2',
+  hit: 1904,
+  response: 2110,
+  taken: [],
+  dodge: true
+}
+
+stdout | tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'right', release true → null
+{
+  source: 'bought.2',
+  spare: 'right',
+  release: true,
+  bottle: 'bought.2',
+  hit: 1904,
+  response: 2110,
+  taken: [],
+  dodge: true
+}
+
+stdout | tests/beer-source/pour.test.ts > Vince: 'press', spare 'felt', release false → 'bought.1'
+{
+  source: 'press',
+  spare: 'felt',
+  release: false,
+  bottle: 'press',
+  hit: 1060,
+  response: 1374,
+  taken: [ 'bought.1' ],
+  dodge: false
+}
+
+ ❯  unit  tests/beer-source/pour.test.ts (10 tests | 5 failed) 48009ms
+   ✓ Vince: 'case', spare 'none', release false → null  7218ms
+   ✓ Vince: 'case', spare 'felt', release false → null  6513ms
+   ✓ Vince: 'case', spare 'right', release false → null  6770ms
+   ✓ Vince: 'case', spare 'right', release true → null  5933ms
+   × Vince: 'bought.1', spare 'none', release false → 'bought.1' 3947ms
+   × Vince: 'bought.1', spare 'none', release true → null 2917ms
+   × Vince: 'bought.2', spare 'felt', release false → 'bought.2' 3825ms
+   × Vince: 'bought.2', spare 'right', release false → 'bought.2' 4448ms
+   × Vince: 'bought.2', spare 'right', release true → null 4588ms
+   ✓ Vince: 'press', spare 'felt', release false → 'bought.1'  1806ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/beer-source/pour.test.ts > Vince: 'bought.1', spare 'none', release false → 'bought.1'
+ FAIL   unit  tests/beer-source/pour.test.ts > Vince: 'bought.1', spare 'none', release true → null
+AssertionError: expected [ [ 'Vince', null ] ] to deeply equal [ [ 'Vince', 'bought.1' ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      "Vince",
+-     "bought.1",
++     null,
+    ],
+  ]
+
+ ❯ tests/beer-source/pour.test.ts:148:71
+    146|       if (source !== "press") {
+    147|         expect(w.things.list.find(t => t.id === bottle)).toMatchObject…
+    148|         expect.soft(poursHeard(w, memory).map(r => [r.man, r.order])).…
+       |                                                                       ^
+    149|         expect(w.things.happened).toContainEqual(expect.objectContaini…
+    150|         expect(w.hands.left.holds).toBe(bottle);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/20]⎯
+
+ FAIL   unit  tests/beer-source/pour.test.ts > Vince: 'bought.1', spare 'none', release false → 'bought.1'
+AssertionError: expected [] to deeply equal [ 'bought.1' ]
+
+- Expected
++ Received
+
+- [
+-   "bought.1",
+- ]
++ []
+
+ ❯ tests/beer-source/pour.test.ts:162:58
+    160|       expect(w.hands.right.holds).toBe(spare === "right" ? first : nul…
+    161|       console.log({ source, spare, release, bottle, hit, response, tak…
+    162|       expect.soft([...shop.temper.vinceConfiscatedUids]).toEqual(take …
+       |                                                          ^
+    163|       expect.soft(shop.temper.vinceDodgingThisHand).toBe(!take);
+    164|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/20]⎯
+
+ FAIL   unit  tests/beer-source/pour.test.ts > Vince: 'bought.1', spare 'none', release false → 'bought.1'
+ FAIL   unit  tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'felt', release false → 'bought.2'
+ FAIL   unit  tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'right', release false → 'bought.2'
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/beer-source/pour.test.ts:163:53
+    161|       console.log({ source, spare, release, bottle, hit, response, tak…
+    162|       expect.soft([...shop.temper.vinceConfiscatedUids]).toEqual(take …
+    163|       expect.soft(shop.temper.vinceDodgingThisHand).toBe(!take);
+       |                                                     ^
+    164|     }
+    165|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/20]⎯
+
+ FAIL   unit  tests/beer-source/pour.test.ts > Vince: 'bought.1', spare 'none', release false → 'bought.1'
+AssertionError: expected [] to deeply equal [ 1160 ]
+
+- Expected
++ Received
+
+- [
+-   1160,
+- ]
++ []
+
+ ❯ tests/beer-source/pour.test.ts:170:103
+    168|   expect(w.sound.events.filter(e => e.id === "liquid.poured").map(e =>…
+    169|   expect(shop.raisedEvents.filter(e => e.event === "hands.drink.vince"…
+    170|   expect.soft(shop.raisedEvents.filter(e => e.event === "temper.vince.…
+       |                                                                                                       ^
+    171|   expect.soft(w.shop.kept?.map(r => [r.id, r.away]) ?? []).toEqual(tak…
+    172|   if (take) expect.soft(where(take)).toBe("away");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/20]⎯
+
+ FAIL   unit  tests/beer-source/pour.test.ts > Vince: 'bought.1', spare 'none', release false → 'bought.1'
+AssertionError: expected [] to deeply equal [ [ 'bought.1', true ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "bought.1",
+-     true,
+-   ],
+- ]
++ []
+
+ ❯ tests/beer-source/pour.test.ts:171:60
+    169|   expect(shop.raisedEvents.filter(e => e.event === "hands.drink.vince"…
+    170|   expect.soft(shop.raisedEvents.filter(e => e.event === "temper.vince.…
+    171|   expect.soft(w.shop.kept?.map(r => [r.id, r.away]) ?? []).toEqual(tak…
+       |                                                            ^
+    172|   if (take) expect.soft(where(take)).toBe("away");
+    173|   if (spare === "right") expect(w.hands.right.holds).toBe(first);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/20]⎯
+
+ FAIL   unit  tests/beer-source/pour.test.ts > Vince: 'bought.1', spare 'none', release false → 'bought.1'
+ FAIL   unit  tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'felt', release false → 'bought.2'
+ FAIL   unit  tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'right', release false → 'bought.2'
+AssertionError: expected 'hand' to be 'away' // Object.is equality
+
+Expected: "away"
+Received: "hand"
+
+ ❯ tests/beer-source/pour.test.ts:172:38
+    170|   expect.soft(shop.raisedEvents.filter(e => e.event === "temper.vince.…
+    171|   expect.soft(w.shop.kept?.map(r => [r.id, r.away]) ?? []).toEqual(tak…
+    172|   if (take) expect.soft(where(take)).toBe("away");
+       |                                      ^
+    173|   if (spare === "right") expect(w.hands.right.holds).toBe(first);
+    174|   if (spare === "felt" && source !== "press") expect(where(first)).toB…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/20]⎯
+
+ FAIL   unit  tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'felt', release false → 'bought.2'
+ FAIL   unit  tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'right', release false → 'bought.2'
+ FAIL   unit  tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'right', release true → null
+AssertionError: expected [ [ 'Vince', null ] ] to deeply equal [ [ 'Vince', 'bought.2' ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      "Vince",
+-     "bought.2",
++     null,
+    ],
+  ]
+
+ ❯ tests/beer-source/pour.test.ts:148:71
+    146|       if (source !== "press") {
+    147|         expect(w.things.list.find(t => t.id === bottle)).toMatchObject…
+    148|         expect.soft(poursHeard(w, memory).map(r => [r.man, r.order])).…
+       |                                                                       ^
+    149|         expect(w.things.happened).toContainEqual(expect.objectContaini…
+    150|         expect(w.hands.left.holds).toBe(bottle);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/20]⎯
+
+ FAIL   unit  tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'felt', release false → 'bought.2'
+ FAIL   unit  tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'right', release false → 'bought.2'
+AssertionError: expected [] to deeply equal [ 'bought.2' ]
+
+- Expected
++ Received
+
+- [
+-   "bought.2",
+- ]
++ []
+
+ ❯ tests/beer-source/pour.test.ts:162:58
+    160|       expect(w.hands.right.holds).toBe(spare === "right" ? first : nul…
+    161|       console.log({ source, spare, release, bottle, hit, response, tak…
+    162|       expect.soft([...shop.temper.vinceConfiscatedUids]).toEqual(take …
+       |                                                          ^
+    163|       expect.soft(shop.temper.vinceDodgingThisHand).toBe(!take);
+    164|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/20]⎯
+
+ FAIL   unit  tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'felt', release false → 'bought.2'
+AssertionError: expected [] to deeply equal [ 1754 ]
+
+- Expected
++ Received
+
+- [
+-   1754,
+- ]
++ []
+
+ ❯ tests/beer-source/pour.test.ts:170:103
+    168|   expect(w.sound.events.filter(e => e.id === "liquid.poured").map(e =>…
+    169|   expect(shop.raisedEvents.filter(e => e.event === "hands.drink.vince"…
+    170|   expect.soft(shop.raisedEvents.filter(e => e.event === "temper.vince.…
+       |                                                                                                       ^
+    171|   expect.soft(w.shop.kept?.map(r => [r.id, r.away]) ?? []).toEqual(tak…
+    172|   if (take) expect.soft(where(take)).toBe("away");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/20]⎯
+
+ FAIL   unit  tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'felt', release false → 'bought.2'
+ FAIL   unit  tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'right', release false → 'bought.2'
+AssertionError: expected [] to deeply equal [ [ 'bought.2', true ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "bought.2",
+-     true,
+-   ],
+- ]
++ []
+
+ ❯ tests/beer-source/pour.test.ts:171:60
+    169|   expect(shop.raisedEvents.filter(e => e.event === "hands.drink.vince"…
+    170|   expect.soft(shop.raisedEvents.filter(e => e.event === "temper.vince.…
+    171|   expect.soft(w.shop.kept?.map(r => [r.id, r.away]) ?? []).toEqual(tak…
+       |                                                            ^
+    172|   if (take) expect.soft(where(take)).toBe("away");
+    173|   if (spare === "right") expect(w.hands.right.holds).toBe(first);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/20]⎯
+
+ FAIL   unit  tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'right', release false → 'bought.2'
+AssertionError: expected [] to deeply equal [ 1904 ]
+
+- Expected
++ Received
+
+- [
+-   1904,
+- ]
++ []
+
+ ❯ tests/beer-source/pour.test.ts:170:103
+    168|   expect(w.sound.events.filter(e => e.id === "liquid.poured").map(e =>…
+    169|   expect(shop.raisedEvents.filter(e => e.event === "hands.drink.vince"…
+    170|   expect.soft(shop.raisedEvents.filter(e => e.event === "temper.vince.…
+       |                                                                                                       ^
+    171|   expect.soft(w.shop.kept?.map(r => [r.id, r.away]) ?? []).toEqual(tak…
+    172|   if (take) expect.soft(where(take)).toBe("away");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/20]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 5 passed (10)
+   Start at  22:12:08
+   Duration  54.17s (transform 4.89s, setup 0ms, import 5.90s, tests 48.01s, environment 0ms)

@@ -1,0 +1,197 @@
+RUN  v4.1.12 /home/user/workspace/paid
+
+stdout | tests/table.pour.test.ts > the pour fills a glass (B8051) > the player's own glass: the bottle leant over it fills it litre for litre at no more than the mouth's flow; one pour.own on the tick 0.03 l is in, none after; stood up, the pour ends on that tick and no drink is lost
+MEASURED the whiskey bottle (0.3000 l) leant 82.0 degrees over glass.You, mouth 0.00 mm off the place asked: in 60 ticks the glass went 0.500 to 0.676 of full, most in one tick 0.766 ml (the mouth lets 1.000); pour.own rows 1, at +41 ticks, on You, id whiskey_bottle; wet undefined.
+MEASURED stood up after 60 ticks: the glass 0.6763 then 0.6763 and 0.6763 after 90 more; the bottle's fill 0.3436, behind its mouth 0 l; the two hold 0.420000 l of 0.420000.
+
+stdout | tests/table.pour.test.ts > the pour fills a glass (B8051) > the flow follows the lean (B8200): past the lean where the bottle begins to lose by POUR.riseRad and more, the mouth's whole flow leaves each tick; nearer, the root of the lean's share of it; stood up a degree and a half a tick from 115 degrees, no tick lets more go than the one before, the last lets no more go than the rule gives one tick's turn past that lean and a tenth, none leaves once the lean holds it all, and the glass is not run over
+MEASURED the whiskey bottle 0.354 full at the end, beginning to lose at 75.3 degrees before and 76.9 after: at 115 degrees 1000 mm3 a tick (the whole flow 1000); stood up 1.5 degrees a tick, drink left on 25 ticks, 22.4 ml, the last at 77.5 degrees 231 mm3; the glass 0.643; ticks off the rule 0. Headset: UNKNOWN.
+
+stdout | tests/table.pour.test.ts > the pour fills a glass (B8051) > run over: the glass is never over full; one pour.overfill on the first tick it runs over; what ran over is wet at the glass's foot on the felt, and the litres add up
+MEASURED the bottle leant 100 degrees over glass.You for 420 ticks: the glass's fill at most 1, first ran over at +120; pour.overfill rows 1 at +120, on You; wet 0.1800 l on the felt at (0.238, 0.740, 0.328), the glass at (0.238, 0.328); bottle 0.0000 l, glass 0.2400 l, of 0.4200 l.
+
+stdout | tests/table.pour.test.ts > the pour fills a glass (B8051) > for a man: over Vince's glass the row is pour.for on Vince, once; over Sal's and Donnie's the same with their names
+MEASURED the bottle leant 82 degrees over each man's glass for 90 ticks:
+  Vince: glass 0.500 to 0.753; rows pour.for on Vince
+  Sal: glass 0.500 to 0.753; rows pour.for on Sal
+  Donnie: glass 0.500 to 0.753; rows pour.for on Donnie
+
+stdout | tests/table.pour.test.ts > the pour fills a glass (B8051) > beside the glass: a stream 60 mm off the rim's middle fills nothing, lands wet on the felt under the mouth, and no row names a pour
+MEASURED the stream 60 mm beside glass.You for 60 ticks: the glass 0.5 to 0.5; wet 0.0423 l on the felt, 0.000 mm from under the mouth, last on tick 81 of 81; activity rows 0.
+
+stdout | tests/table.pour.test.ts > the pour fills a glass (B8051) > a sealed beer leant over the glass pours nothing; open, it fills the glass with beer; a broken glass takes nothing
+MEASURED a bought beer leant 100 degrees over the emptied glass.You: sealed 60 ticks, fill 1 kept, 0 spill rows, glass 0; open 60 ticks, glass 0.208 of beer; the glass broken 60 ticks, glass 0.000, wet on the felt.
+
+ ✓  unit  tests/table.pour.test.ts (6 tests) 939ms
+     ✓ the player's own glass: the bottle leant over it fills it litre for litre at no more than the mouth's flow; one pour.own on the tick 0.03 l is in, none after; stood up, the pour ends on that tick and no drink is lost  589ms
+stdout | tests/beer-source/pour.test.ts > Vince: 'case', spare 'none', release false → null
+{
+  source: 'case',
+  spare: 'none',
+  release: false,
+  bottle: 'beer_bottle.0',
+  hit: 2100,
+  response: 2306,
+  taken: [],
+  dodge: true
+}
+
+stdout | tests/beer-source/pour.test.ts > Vince: 'case', spare 'felt', release false → null
+{
+  source: 'case',
+  spare: 'felt',
+  release: false,
+  bottle: 'beer_bottle.1',
+  hit: 2100,
+  response: 2306,
+  taken: [],
+  dodge: true
+}
+
+stdout | tests/beer-source/pour.test.ts > Vince: 'case', spare 'right', release false → null
+{
+  source: 'case',
+  spare: 'right',
+  release: false,
+  bottle: 'beer_bottle.1',
+  hit: 2250,
+  response: 2456,
+  taken: [],
+  dodge: true
+}
+
+stdout | tests/beer-source/pour.test.ts > Vince: 'case', spare 'right', release true → null
+{
+  source: 'case',
+  spare: 'right',
+  release: true,
+  bottle: 'beer_bottle.1',
+  hit: 2250,
+  response: 2456,
+  taken: [],
+  dodge: true
+}
+
+stdout | tests/beer-source/pour.test.ts > Vince: 'bought.1', spare 'none', release false → 'bought.1'
+{
+  source: 'bought.1',
+  spare: 'none',
+  release: false,
+  bottle: 'bought.1',
+  hit: 1160,
+  response: 1374,
+  taken: [ 'bought.1' ],
+  dodge: false
+}
+
+stdout | tests/beer-source/pour.test.ts > Vince: 'bought.1', spare 'none', release true → null
+{
+  source: 'bought.1',
+  spare: 'none',
+  release: true,
+  bottle: 'bought.1',
+  hit: 1160,
+  response: 1374,
+  taken: [],
+  dodge: true
+}
+
+stdout | tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'felt', release false → 'bought.2'
+{
+  source: 'bought.2',
+  spare: 'felt',
+  release: false,
+  bottle: 'bought.2',
+  hit: 1754,
+  response: 2029,
+  taken: [ 'bought.2' ],
+  dodge: false
+}
+
+stdout | tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'right', release false → 'bought.2'
+{
+  source: 'bought.2',
+  spare: 'right',
+  release: false,
+  bottle: 'bought.2',
+  hit: 1904,
+  response: 2110,
+  taken: [ 'bought.2' ],
+  dodge: false
+}
+
+stdout | tests/beer-source/pour.test.ts > Vince: 'bought.2', spare 'right', release true → null
+{
+  source: 'bought.2',
+  spare: 'right',
+  release: true,
+  bottle: 'bought.2',
+  hit: 1904,
+  response: 2110,
+  taken: [],
+  dodge: true
+}
+
+stdout | tests/beer-source/pour.test.ts > Vince: 'press', spare 'felt', release false → 'bought.1'
+{
+  source: 'press',
+  spare: 'felt',
+  release: false,
+  bottle: 'press',
+  hit: 1060,
+  response: 1374,
+  taken: [ 'bought.1' ],
+  dodge: false
+}
+
+ ✓  unit  tests/beer-source/pour.test.ts (10 tests) 48988ms
+   ✓ Vince: 'case', spare 'none', release false → null  6787ms
+   ✓ Vince: 'case', spare 'felt', release false → null  5584ms
+   ✓ Vince: 'case', spare 'right', release false → null  5989ms
+   ✓ Vince: 'case', spare 'right', release true → null  6098ms
+   ✓ Vince: 'bought.1', spare 'none', release false → 'bought.1'  3587ms
+   ✓ Vince: 'bought.1', spare 'none', release true → null  3592ms
+   ✓ Vince: 'bought.2', spare 'felt', release false → 'bought.2'  4377ms
+   ✓ Vince: 'bought.2', spare 'right', release false → 'bought.2'  6194ms
+   ✓ Vince: 'bought.2', spare 'right', release true → null  5068ms
+   ✓ Vince: 'press', spare 'felt', release false → 'bought.1'  1649ms
+stdout | tests/table.beer.test.ts > a bought beer holds beer (B2817, 5) > made full: the bought beer is a thing that holds liquid, its fill the one the table names for it, over 0; the bought whiskey bottle and the bought glass as before
+MEASURED the bought beer: kind beer_bottle, fill 1, where table; the bought whiskey bottle: fill 1.
+
+stdout | tests/table.beer.test.ts > a bought beer holds beer (B2817, 5) > it pours: held upright it loses nothing; leant 45, 80 and 120 degrees it loses beer at each lean, a spill row names it each time, its fill is the most a bottle of its shape holds at that lean, and past the level it is empty; the rows' amounts sum to what it lost
+MEASURED a bought beer held at (0.1, 1.0, 0.45), full 1:
+  leant 45 degrees (read 45.0): fill 1.000 to 0.870, the most at that lean 0.870; 1 spill rows, 0.130 in all
+  leant 80 degrees (read 80.0): fill 0.870 to 0.338, the most at that lean 0.338; 1 spill rows, 0.532 in all
+  leant 120 degrees (read 120.0): fill 0.338 to 0.000, the most at that lean 0.000; 1 spill rows, 0.338 in all
+
+stdout | tests/table.beer.test.ts > a bought beer holds beer (B2817, 5) > it spills: a full beer put on its side on the felt writes a tipped row and one spill row of its whole fill, and is empty; an empty one writes no spill row
+MEASURED a bought beer, fill 1, put on its side: 1 tipped rows, 1 spill rows (1.000) on felt; its fill after 0.
+
+ ✓  unit  tests/table.beer.test.ts (4 tests) 893ms
+     ✓ made full: the bought beer is a thing that holds liquid, its fill the one the table names for it, over 0; the bought whiskey bottle and the bought glass as before  650ms
+ ✓  unit  tests/whiskey-source/pour.test.ts (10 tests) 44325ms
+   ✓ Vince: 'whiskey_bottle', spare 'none', release false → null  6408ms
+   ✓ Vince: 'whiskey_bottle', spare 'felt', release false → null  4852ms
+   ✓ Vince: 'whiskey_bottle', spare 'right', release false → null  4271ms
+   ✓ Vince: 'whiskey_bottle', spare 'right', release true → null  3999ms
+   ✓ Vince: 'bought.1', spare 'none', release false → 'bought.1'  3947ms
+   ✓ Vince: 'bought.1', spare 'none', release true → null  3457ms
+   ✓ Vince: 'bought.2', spare 'felt', release false → 'bought.2'  3877ms
+   ✓ Vince: 'bought.2', spare 'right', release false → 'bought.2'  5988ms
+   ✓ Vince: 'bought.2', spare 'right', release true → null  5088ms
+   ✓ Vince: 'press', spare 'felt', release false → 'bought.1'  2394ms
+stdout | tests/pour-hearing/spacing.test.ts > Vince, one grip: 'one tick short'
+POUR {"name":"one tick short","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1249,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1249,"end":1260}],"dry":77,"events":[1160],"sounds":[[1160,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640}]}
+
+stdout | tests/pour-hearing/spacing.test.ts > Vince, one grip: 'exactly at spacing'
+POUR {"name":"exactly at spacing","spacing":90,"grip":981,"spills":[{"tick":1160,"share":0.33457300756412506,"target":"Vince"},{"tick":1250,"share":0.31857300756412504,"target":"Vince"}],"flows":[{"start":1160,"end":1171},{"start":1250,"end":1261}],"dry":78,"events":[1160,1250],"sounds":[[1160,"Vince"],[1250,"Vince"]],"changes":[{"tick":1060,"temper":0,"wet":null},{"tick":1160,"temper":1,"wet":1640},{"tick":1250,"temper":2,"wet":1730}]}
+
+ ✓  unit  tests/pour-hearing/spacing.test.ts (2 tests) 6061ms
+   ✓ Vince, one grip: 'one tick short'  3640ms
+   ✓ Vince, one grip: 'exactly at spacing'  2348ms
+ ✓  unit  tests/pour-hearing/flow.test.ts (3 tests) 12ms
+
+ Test Files  6 passed (6)
+      Tests  35 passed (35)
+   Start at  22:13:42
+   Duration  111.09s (transform 4.03s, setup 0ms, import 8.37s, tests 101.22s, environment 1ms)

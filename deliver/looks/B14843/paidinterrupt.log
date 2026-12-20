@@ -1,0 +1,12 @@
+RUN  v4.1.12 /home/user/workspace/paid
+
+stdout | tests/vessel-answer/pour.test.ts > Vince at the live turn: 'beer' / 'retake'
+{"item":"beer","grip":"retake","id":"bought.1","paid":["beer"],"tick":3415,"hit":2608,"release":2680,"retake":2694,"dodge":2814,"taken":[],"spills":[2608,2609,2610,2611,2612,2613,2614,2615,2616,2617,2618],"flow":[2608,2609,2610,2611,2612,2613,2614,2615,2616,2617,2618,2619,2620,2621,2622,2623,2624,2625,2626,2627,2628],"answer":{"tick":2814,"holds":"bought.1","heldBy":"left","where":"hand","fill":0.9515652727007244,"running":false},"holds":"bought.1","where":"hand","temper":3,"pending":{"actor":"You","what":"turn"}}
+
+ ✓  unit  tests/vessel-answer/pour.test.ts (7 tests | 6 skipped) 11586ms
+   ✓ Vince at the live turn: 'beer' / 'retake'  11525ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 6 skipped (7)
+   Start at  22:15:53
+   Duration  17.79s (transform 4.93s, setup 0ms, import 5.96s, tests 11.59s, environment 0ms)
