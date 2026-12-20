@@ -120,21 +120,23 @@ it("one paid peanut during the keys decision, one return and one settled ring", 
     expect(planner.skipped).toEqual([]);
   }
   until(()=>w.game.pending?.what==="ante" && w.game.pending.actor==="You");
-  const basket = [["peanuts","Buy it again",10],["boombox","Fun and games",50],
-    ["camera","Fun and games",40],["extinguisher","Bad ideas",40],["tonic","Bad ideas",30],
-    ["clippers","Bad ideas",30]] as const;
+  // Three floor orders first. Leave felt space for the bowl, and don't
+  // wait out the decision while Sal serves the final purchase.
+  const box = ["boombox","Fun and games",50] as const;
+  const basket = [box,box,box,["peanuts","Buy it again",10],["extinguisher","Bad ideas",40]] as const;
   act(tap("open"));
-  for (const [item,category] of basket) {
+  for (const [i,[item,category]] of basket.entries()) {
     if (w.shop.card.category !== category) act(tap({category}));
     act(tap({item}),tap("buy"),tap("back"));
-    until(()=>w.shop.bought.some(b=>b.item===item) && !w.shop.serve && !w.shop.held.length);
+    if (i === basket.length-1) break;
+    until(()=>w.shop.bought.length === i+1 && !w.shop.serve && !w.shop.held.length);
     console.log("served",w.tick,item,w.shop.bought.at(-1),offer);
   }
   until(()=>offer>=0);
+  console.log("decision",JSON.stringify({offer,tick:w.tick,sale,items:w.things.list.filter(t=>t.data.bought).map(t=>[t.id,t.kind,t.where,t.p])}));
   expect(sale).toEqual(basket.map(([item,,price])=>[item,price,"house"]));
   expect(spent).toBe(rules.startMoney);
-  expect(w.shop.bought.map(b=>b.item)).toEqual(basket.map(b=>b[0]));
-  const bowl = byId(w.shop.bought[0].uid);
+  const bowl = byId(w.shop.bought.find(b=>b.item==="peanuts")!.uid);
   expect(bowl).toMatchObject({ kind: "peanut_bowl", where: "table", data: { bought: bowl.id } });
   const full = config.shop.peanutsPerBowl;
   expect(peanutsLeft(bowl)).toBe(full);
@@ -199,6 +201,7 @@ it("one paid peanut during the keys decision, one return and one settled ring", 
   expect(sounds.filter(e=>e.tick>=returned && e.id==="peanut.land").map(e=>[e.tick,e.at])).toEqual([[land.tick,land.at]]);
   expect(lines.filter(l=>Array.isArray(l) && l[0]==="C6.11")).toEqual([["C6.11",hit]]);
   expect(w.game.pending).toMatchObject({actor:"You",what:"stake_keys"});
+  until(()=>w.tick>=offer+16*config.clock.tickHz);
   keysEnabled = true;
   until(()=>w.game.over,16000);
   const path = ["out_of_money","keys_offered","keys_staked",...MEN_NAMES.map(()=>"keys_matched"),
@@ -216,6 +219,7 @@ it("one paid peanut during the keys decision, one return and one settled ring", 
   expect(pot).toMatchObject({keysHand:true,endedBy:"showdown",potStacks:MEN_NAMES.length*rules.keysMatchStacks});
   expect(events.find(e=>e.kind==="pot_pushed")!.to).toEqual(pot.winners);
   expect(n.set.shop.engine().givenBack).toEqual([]);
+  expect(w.shop.bought.map(b=>b.item)).toEqual(basket.map(b=>b[0]));
   expect(worthOf(potOf(w.things))).toBe(0);
   for (const seat of seats) {
     const initial = seat==="You" ? 0 : rules.menStartMoney/rules.stackValue;
