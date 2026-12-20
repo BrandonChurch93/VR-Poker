@@ -1,13 +1,12 @@
-// LOADING THE BUILT SAL (src/scenes/sal/built/index.ts). The public page ships none of his four built
-// files today (ruling B91: they are written at the Look lock). Held here: while that is so, the page
-// asks for no file and draws the stand-in exactly as before; a file that is not found, or that does
-// not join, gives the stand-in and throws nothing; the word in shipped.ts is true to the disk; and the
-// puppet's system without a drawer builds the stand-in as it did.
+// LOADING THE BUILT SAL (src/scenes/sal/built/index.ts). Check the shipped files against disk.
+// The game's drawer fails loudly on missing files; it must not silently switch to a stand-in.
+// The puppet can still be used without that drawer on a bench.
 import { existsSync, readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { config } from "../src/core/config";
+import { clockNumbers, config } from "../src/core/config";
 import type { Ctx, Stage } from "../src/core/world";
 import { builtSal, builtState, shippedFiles, type Drawer } from "../src/scenes/sal/built";
+import { wholeSteps } from "../src/scenes/sal/built/played";
 import { BUILT_FILES, BUILT_FILES_ON_MAIN } from "../src/scenes/sal/built/shipped";
 import { SAL } from "../src/scenes/sal/character";
 import { shippedHeadUrl } from "../src/faces/names";
@@ -51,9 +50,15 @@ describe("loading the built Sal", () => {
     expect(loads).toBe(0);
     expect(fetched).toEqual([]);
     expect(builtState().drawn).toBe("not built yet");
-    // and the game's own line gives no option that names a file
+    // The game's drawer still takes no file override. The extra hook reads the ante
+    // lengths even without a loaded body; it must not start a file request of its own.
     const index = readFileSync("src/scenes/sal/index.ts", "utf8");
-    expect(index).toContain("makeManSystem(SAL, { drawer: builtSal() })");
+    expect(index.split("\n")).toContain('import { wholeSteps } from "./built/played";');
+    expect(index.split("\n")).toContain("const sal = makeManSystem(SAL, { drawer: builtSal(), rideSteps: wholeSteps });");
+    const k = clockNumbers(config).tickHz / config.clock.puppetStepHz;
+    expect([0, 1, 2].map((variant) => wholeSteps({ action: "call the ante", variant }, k))).toEqual([33, 40, 34]);
+    expect(wholeSteps({ action: "idle", variant: 0 }, k)).toBeNull();
+    expect(fetched).toEqual([]);
   });
 
   it("a file that is not found, or that does not join, fails loudly instead of drawing a silent stand-in (B441 #3)", async () => {
