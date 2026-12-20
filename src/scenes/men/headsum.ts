@@ -36,6 +36,7 @@ import { faceRowWorld } from "./facerow";
 import { bendAt, bentPoint } from "./dip";
 import { lossAt, lossPoint, LOSS_TURNS } from "../donnie/loss";
 import { counterLean, leaned } from "./counter";
+import { sidePose } from "../table/side-reach";
 import lips from "./lips.measured.json";
 import { lateDrawn, type LateTable, type LateWorld } from "./latestep";
 import { laidOverOf, type OverBefore } from "./laughs";
@@ -581,13 +582,14 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
       lower = qMul(qAbout([0, 0, 1], down * (LOSS_TURNS[0] + LOSS_TURNS[1] + LOSS_TURNS[2])), base);
     }
     const folded = bend ? qMul(qAbout([1, 0, 0], bend), lower) : lower;
-    const q = lean ? qMul(lean.q, folded) : folded;
+    const reach = man === "Vince" ? sidePose(world, tick) : undefined;
+    const q = reach ? qMul(reach.q, folded) : lean ? qMul(lean.q, folded) : folded;
     const n = Math.hypot(q[0], q[1], q[2], q[3]) || 1;
     const p = toRoom(add(end.M, qTurn(end.Wm, MIDDLE))), mouth = toRoom(add(end.M, qTurn(end.Wm, LIPS)));
     const move = (v: Vec3) => {
       const l = chestAt ? lossPoint(v, down, chestAt, neck) : v;
       const b = bend ? bentPoint(l, bend) : l;
-      return lean ? leaned(b, lean) : b;
+      return reach ? reach.move(b) : lean ? leaned(b, lean) : b;
     };
     return { p: move(p), mouth: move(mouth),
       q: [q[0] / n, q[1] / n, q[2] / n, q[3] / n], halfM: [half[0], half[1], half[2]], radiusM: size.radiusM };
