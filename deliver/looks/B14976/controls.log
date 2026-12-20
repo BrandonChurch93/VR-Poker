@@ -1,0 +1,606 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/controls14976[39m
+
+[90mstdout[2m | tests/shop.ballback.test.ts[2m > [22m[2mthe catch and the giving back by their own steps (no night)[2m > [22m[2m(4a) Donnie: he gives it back when he has said his line (never before holdSeconds, never later than mostHoldSeconds); his throw reaches the place before the player's chest in flySeconds
+[22m[39mMEASURED Donnie's throw by the sum: from 0.45,1.03,0.14 at -0.83,2.61,1.02 m/s (2.92 m/s), its top 1.38 m over the floor, at 0, 0.98, 0.7 after 0.55 s
+
+[90mstdout[2m | tests/shop.ballback.test.ts[2m > [22m[2mVince's roll finds the way that runs farthest free[2m > [22m[2m(4e) THE SHORT ROLL (the lead's B8045): the felt's edge walled off and the player's reach handed in, Vince does not throw: he sets the ball down on a free place no farther than armM from his hand and rolls it a way that is free to shortM past its end, leastM long or longer, back toward the player, ending inside the reach, at the speed that stops it there; no reach in his reach, or no free place: he throws
+[22m[39mMEASURED the short roll behind the wall: from -0.36, -0.06 (298 mm from his hand) 220 mm at 0.80 m/s to -0.28, 0.15
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.ballback.test.ts[2m > [22mthe catch and the giving back by their own steps (no night)[2m > [22m(1) within reach of a free hand: Donnie and Vince, the nearer hand, no farther than reachM, idle; Sal never; a busy man, a man with no hands, a ball at his head: not caught[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.ballback.test.ts[2m > [22mthe catch and the giving back by their own steps (no night)[2m > [22m(2) Vince: the ball is named on the tick it is asked; set away by the next, it is caught and in his hand; holdSeconds on it is given back: on the felt before him, level, at roll.mps toward the player; out of his hand once it is in the air[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.ballback.test.ts[2m > [22mthe catch and the giving back by their own steps (no night)[2m > [22m(3) left where it is by the table, it is missed; a ball in a hand, a thing that is no ball, a ball not bought: not asked; a ball a man has is not asked again[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.ballback.test.ts[2m > [22mthe catch and the giving back by their own steps (no night)[2m > [22m(4a) Donnie: he gives it back when he has said his line (never before holdSeconds, never later than mostHoldSeconds); his throw reaches the place before the player's chest in flySeconds[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.ballback.test.ts[2m > [22mVince's roll finds the way that runs farthest free[2m > [22m(4b) freeRun, walked in steps of stepM: a thing on the way stops the run where the ball's edge and the kept clearance meet it; a thing beside the way, behind it or past `most` does not; a ball set on a thing runs 0; a box is met by its own outline, turned as it lies[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.ballback.test.ts[2m > [22mVince's roll finds the way that runs farthest free[2m > [22m(4c) a bare felt: from before his hand straight at the place before the player; a thing on that way: he sets it down round the felt or aims to the side, where the way is free to farM; a card or a paper on the way is rolled over; what stands on the felt is read from the world (on the table, in no hand, within the felt, higher than overM)[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.ballback.test.ts[2m > [22mVince's roll finds the way that runs farthest free[2m > [22m(4d) no way on the felt free to farM: Vince does not roll it, he throws it as Donnie does, from over the hand that had it to the place before the player's chest; one way free again and he rolls[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.ballback.test.ts[2m > [22mVince's roll finds the way that runs farthest free[2m > [22m(4e) THE SHORT ROLL (the lead's B8045): the felt's edge walled off and the player's reach handed in, Vince does not throw: he sets the ball down on a free place no farther than armM from his hand and rolls it a way that is free to shortM past its end, leastM long or longer, back toward the player, ending inside the reach, at the speed that stops it there; no reach in his reach, or no free place: he throws[33m 369[2mms[22m[39m
+[90mstdout[2m | tests/shop.ballback.test.ts[2m > [22m[2mthe catch in the real night: the player's own hand throws the bought ball at a man[2m > [22m[2m(4) the ball at Donnie is named once and taken away, use.ball.catch.donnie once with catch.palm, it is drawn in his hand, the giving back is said once, and BY THE TABLE'S OWN READ it is in the air again on the next tick, where the shop said, a thing of the room; it is drawn in his hand no tick longer
+[22m[39mMEASURED a ball at Donnie: hit Donnie@1101 at 0.65, 0.89, 0.14 (he was "idle", cards none, carried nothing, hand handL 0.55, 0.79, 0.17); wall@1478 at -1.03, 0.15, 1.97; had by Donnie from 1102 over 0.55, 0.79, 0.17; named 1101; away from 1102; back said @1343 from 0.45, 1.03, 0.14 at -0.83, 2.61, 1.02 m/s; in the air again 1344; events use.ball.catch.donnie@1102; sounds catch.palm@1102, ball.floor@1391, ball.floor@1438, ball.floor@1474, ball.wall@1478, ball.floor@1501, ball.floor@1521, ball.floor@1536, ball.floor@1546, ball.floor@1554, ball.floor@1559; his lines G3.08@1130 to 1342; landed floor@1391, floor@1438, floor@1474, floor@1501, floor@1521, floor@1536, floor@1546, floor@1554, floor@1559; ends floor at -1.23, 0.03, 1.85
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.ballback.test.ts[2m > [22mthe catch in the real night: the player's own hand throws the bought ball at a man[2m > [22m(4) the ball at Donnie is named once and taken away, use.ball.catch.donnie once with catch.palm, it is drawn in his hand, the giving back is said once, and BY THE TABLE'S OWN READ it is in the air again on the next tick, where the shop said, a thing of the room; it is drawn in his hand no tick longer[33m 3239[2mms[22m[39m
+[90mstdout[2m | tests/shop.ballback.test.ts[2m > [22m[2mthe catch in the real night: the player's own hand throws the bought ball at a man[2m > [22m[2m(5) Donnie catches it, has it in his hand while he says his line, then throws it: it comes over the table to the player's side and meets no man on the way
+[22m[39mMEASURED a ball at Donnie: hit Donnie@1101 at 0.65, 0.89, 0.14 (he was "idle", cards none, carried nothing, hand handL 0.55, 0.79, 0.17); wall@1478 at -1.03, 0.15, 1.97; had by Donnie from 1102 over 0.55, 0.79, 0.17; named 1101; away from 1102; back said @1343 from 0.45, 1.03, 0.14 at -0.83, 2.61, 1.02 m/s; in the air again 1344; events use.ball.catch.donnie@1102; sounds catch.palm@1102, ball.floor@1391, ball.floor@1438, ball.floor@1474, ball.wall@1478, ball.floor@1501, ball.floor@1521, ball.floor@1536, ball.floor@1546, ball.floor@1554, ball.floor@1559; his lines G3.08@1130 to 1342; landed floor@1391, floor@1438, floor@1474, floor@1501, floor@1521, floor@1536, floor@1546, floor@1554, floor@1559; ends floor at -1.23, 0.03, 1.85
+MEASURED Donnie has it 241 ticks (4.02 s); his line of the catch: G3.08 from 1130 to 1342
+MEASURED Donnie's throw in the night: 33 ticks on the ball is at 0.00, 0.96, 0.70 (air), 23 mm from 0, 0.98, 0.7; it ends floor at -1.23, 0.03, 1.85
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.ballback.test.ts[2m > [22mthe catch in the real night: the player's own hand throws the bought ball at a man[2m > [22m(5) Donnie catches it, has it in his hand while he says his line, then throws it: it comes over the table to the player's side and meets no man on the way[33m 2326[2mms[22m[39m
+[90mstdout[2m | tests/shop.ballback.test.ts[2m > [22m[2mthe catch in the real night: the player's own hand throws the bought ball at a man[2m > [22m[2m(6) Vince catches it and has it holdSeconds; on this night's full felt no way from the felt's edge is free, so he rolls it the short way (the lead's B8045; script G3.m09): set on a free place his arm reaches, level, it runs on the felt, meets no man, moves nothing that stood by its way, and comes to rest on the table inside the player's reach
+[22m[39mMEASURED a ball at Vince: hit Vince@1122 at -0.64, 0.88, 0.11 (he was "idle", cards none, carried nothing, hand handR -0.55, 0.79, 0.17); had by Vince from 1123 over -0.55, 0.79, 0.17; named 1122; away from 1123; back said @1171 from -0.18, 0.77, 0.02 at 0.81, 0.00, 0.68 m/s; in the air again 1172; events use.ball.catch.vince@1123; sounds catch.palm@1123; his lines G3.10@1135 to 1207; landed nowhere; ends table at 0.16, 0.77, 0.30
+MEASURED Vince's roll in the night: 112 things stand on the felt; set down at -0.18, 0.77, 0.02, 399 mm from his hand, at 1.06 m/s for 380 mm to 0.11, 0.26; it ends table at 0.16, 0.77, 0.30, 61 mm from there, 441 mm run; 8 things stood within 0.12 m of its way, moved: none
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.ballback.test.ts[2m > [22mthe catch in the real night: the player's own hand throws the bought ball at a man[2m > [22m(6) Vince catches it and has it holdSeconds; on this night's full felt no way from the felt's edge is free, so he rolls it the short way (the lead's B8045; script G3.m09): set on a free place his arm reaches, level, it runs on the felt, meets no man, moves nothing that stood by its way, and comes to rest on the table inside the player's reach[33m 1810[2mms[22m[39m
+[90mstdout[2m | tests/shop.ballback.test.ts[2m > [22m[2mthe catch in the real night: the player's own hand throws the bought ball at a man[2m > [22m[2m(7) Sal never catches it: the ball at Sal is named to nobody and bounces off him as before
+[22m[39mMEASURED a ball at Sal: hit Sal@1119 at 0.02, 0.88, -0.61 (he was "idle", cards none, carried nothing, hand none); had by no man; named never; away from -1; back said never; in the air again -1; events use.ball.hit.sal@1119; sounds hit.body@1119, ball.table@1125, ball.table@1138, ball.table@1148, ball.table@1156, ball.table@1161; his lines A1.10@998 to 1130; landed rail@1125, rail@1138, felt@1148, felt@1156, felt@1161; ends table at 0.03, 0.77, -0.46
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.ballback.test.ts[2m > [22mthe catch in the real night: the player's own hand throws the bought ball at a man[2m > [22m(7) Sal never catches it: the ball at Sal is named to nobody and bounces off him as before[33m 1300[2mms[22m[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/men.salballtake.test.ts[2m > [22man object thrown at Sal while he takes a price, no serve of the shop's ready before his answer is over[2m > [22mball, seed 1987, a hand played: one whole take, one price, one response, every line and the ante on its tick[32m 55[2mms[22m[39m
+[31m   → ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb'[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/men.salballtake.test.ts[2m > [22man object thrown at Sal while he takes a price, no serve of the shop's ready before his answer is over[2m > [22mdart, seed 1987, a hand played: one whole take, one price, one response, every line and the ante on its tick[32m 2[2mms[22m[39m
+[31m   → ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb'[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/men.salballtake.test.ts[2m > [22ma dart at Sal on the last tick of his take and on the first ticks after it, a hand played[2m > [22mseed 1987, 'the take\'s last tick': a bounce off him while his right is on the money, his right hand's catch once it is not[33m 6541[2mms[22m[39m
+[31m   → ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb'[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/men.salballtake.test.ts[2m > [22ma dart at Sal on the last tick of his take and on the first ticks after it, a hand played[2m > [22mseed 1987, 'the first tick after the take': a bounce off him while his right is on the money, his right hand's catch once it is not[32m 1[2mms[22m[39m
+[31m   → ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb'[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/men.salballtake.test.ts[2m > [22ma dart at Sal on the last tick of his take and on the first ticks after it, a hand played[2m > [22mseed 1987, 'the second tick after the take': a bounce off him while his right is on the money, his right hand's catch once it is not[32m 0[2mms[22m[39m
+[31m   → ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb'[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/men.salballtake.test.ts[2m > [22man object thrown at Sal while he takes the price of a second order, its serve to come[2m > [22mball, seed 1987: the take, the whole answer, the serve after it and the two lines that wait for it[32m 2[2mms[22m[39m
+[31m   → ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb'[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/men.salballtake.test.ts[2m > [22man object thrown at Sal while he takes the price of a second order, its serve to come[2m > [22mdart, seed 1987: the take, the whole answer, the serve after it and the two lines that wait for it[32m 1[2mms[22m[39m
+[31m   → ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb'[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22mthe shop asks his body's own plan of the serve's way home: one function, not a copy (B12327)[32m 2[2mms[22m[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(1) Sal takes a price, five cards in his left: hit +153[32m 46[2mms[22m[39m
+[31m   → Built Sal failed to load (a built file was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb')[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(2) Sal takes a price, five cards in his left: the toss 110 ticks later[32m 2[2mms[22m[39m
+[31m   → Built Sal failed to load (a built file was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb')[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(3) control: Sal idle, five cards in his left: his right hand catches[32m 2[2mms[22m[39m
+[31m   → Built Sal failed to load (a built file was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb')[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(4) control: Sal takes a price, no card in his left: his left hand catches[32m 8[2mms[22m[39m
+[31m   → Built Sal failed to load (a built file was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb')[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(5) control: Vince idle: he catches it and it stands in the bull[32m 2[2mms[22m[39m
+[31m   → Built Sal failed to load (a built file was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb')[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(6) Sal takes a price, five cards: the hit on the take's last tick but one[32m 1[2mms[22m[39m
+[31m   → Built Sal failed to load (a built file was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb')[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(7) Sal takes a price, five cards: the hit on the take's last tick[32m 1[2mms[22m[39m
+[31m   → Built Sal failed to load (a built file was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb')[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(8) Sal has taken a price, five cards: the hit on the first tick after the take, the tick the shop's reach begins[32m 2[2mms[22m[39m
+[31m   → Built Sal failed to load (a built file was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb')[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(9) Sal has taken a price, the reach under begun, his body not yet in the serve[32m 1[2mms[22m[39m
+[31m   → Built Sal failed to load (a built file was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb')[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(10) Sal serves, the reach under[32m 1[2mms[22m[39m
+[31m   → Built Sal failed to load (a built file was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb')[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(11) Sal serves, the slide's last tick but one[32m 1[2mms[22m[39m
+[31m   → Built Sal failed to load (a built file was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb')[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(12) Sal serves, the slide's last tick: the shop's serve over when a catch would begin, his hand not home[32m 1[2mms[22m[39m
+[31m   → Built Sal failed to load (a built file was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb')[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(13) his body still in the serve, the shop's serve over, his hand not home[32m 1[2mms[22m[39m
+[31m   → Built Sal failed to load (a built file was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb')[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(14) control: after the serve, idle: his right hand catches[32m 1[2mms[22m[39m
+[31m   → Built Sal failed to load (a built file was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb')[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(15) his body still in the serve, the last tick the serve's plan has his hand out[32m 1[2mms[22m[39m
+[31m   → Built Sal failed to load (a built file was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb')[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(16) control: his body still in the serve, the first tick the serve's plan has his hand home: his right hand catches[32m 1[2mms[22m[39m
+[31m   → Built Sal failed to load (a built file was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb')[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22mthe men's half: (1) Sal takes a price, five cards in his left: hit +153: no catch is played for a dart that was not caught[32m 0[2mms[22m[39m
+[31m   → Built Sal failed to load (a built file was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb')[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22mthe men's half: (2) Sal takes a price, five cards in his left: the toss 110 ticks later: no catch is played for a dart that was not caught[32m 0[2mms[22m[39m
+[31m   → Built Sal failed to load (a built file was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb')[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22mthe men's half: (6) Sal takes a price, five cards: the hit on the take's last tick but one: no catch is played for a dart that was not caught[32m 0[2mms[22m[39m
+[31m   → Built Sal failed to load (a built file was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb')[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22mthe men's half: (7) Sal takes a price, five cards: the hit on the take's last tick: no catch is played for a dart that was not caught[32m 0[2mms[22m[39m
+[31m   → Built Sal failed to load (a built file was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb')[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22mthe men's half: (8) Sal has taken a price, five cards: the hit on the first tick after the take, the tick the shop's reach begins: no catch is played for a dart that was not caught[32m 0[2mms[22m[39m
+[31m   → Built Sal failed to load (a built file was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb')[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22mthe men's half: (9) Sal has taken a price, the reach under begun, his body not yet in the serve: no catch is played for a dart that was not caught[32m 0[2mms[22m[39m
+[31m   → Built Sal failed to load (a built file was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb')[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22mthe men's half: (10) Sal serves, the reach under: no catch is played for a dart that was not caught[32m 0[2mms[22m[39m
+[31m   → Built Sal failed to load (a built file was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb')[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22mthe men's half: (11) Sal serves, the slide's last tick but one: no catch is played for a dart that was not caught[32m 0[2mms[22m[39m
+[31m   → Built Sal failed to load (a built file was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb')[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22mthe men's half: (12) Sal serves, the slide's last tick: the shop's serve over when a catch would begin, his hand not home: no catch is played for a dart that was not caught[32m 0[2mms[22m[39m
+[31m   → Built Sal failed to load (a built file was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb')[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22mthe men's half: (13) his body still in the serve, the shop's serve over, his hand not home: no catch is played for a dart that was not caught[32m 0[2mms[22m[39m
+[31m   → Built Sal failed to load (a built file was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb')[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22mthe men's half: (15) his body still in the serve, the last tick the serve's plan has his hand out: no catch is played for a dart that was not caught[32m 0[2mms[22m[39m
+[31m   → Built Sal failed to load (a built file was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb')[39m
+[90mstdout[2m | tests/shop.catch.test.ts[2m > [22m[2mthe catch by its own steps (sticksStep; no night)[2m > [22m[2m(3) Vince: caught, held holdSeconds, then in the air flySeconds on the straight way from where he caught it, and it stands in the bull with its point in the face
+[22m[39mMEASURED Vince's throw: from -0.95, 1.25, -0.35 to the board 1.70 m in 12 ticks (8.5 m/s); held 24 ticks; hit to board 37 ticks (0.62 s; his line G3.05 lands "a beat", 0.75 s, after the hit)
+
+[90mstdout[2m | tests/shop.catch.test.ts[2m > [22m[2mthe catch in the real night: the player's own hand throws a bought dart at a man[2m > [22m[2m(4) the table AS IT IS (from the table's 519fbec2f8): the dart is named once and taken away, use.darts.hit.<man> once, and the catch is heard (catch.palm)
+[22m[39mMEASURED the table as it is, a dart at Sal: hit on Sal@1100; named on 1100; events use.darts.hit.sal@1101; sounds catch.palm@1101; the dart ended "away"
+MEASURED the table as it is, a dart at Vince: hit on Vince@1103; named on 1103; events use.darts.hit.vince@1104; sounds catch.palm@1104, darts.board@1140; the dart ended "away"
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.catch.test.ts[2m > [22mthe catch by its own steps (sticksStep; no night)[2m > [22m(1) Sal: the dart is named on the tick it is asked; set away by the next, it is caught; left where it is, it is missed; a dart in a hand or away is not asked[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.catch.test.ts[2m > [22mthe catch by its own steps (sticksStep; no night)[2m > [22m(2) Donnie catches nothing: a dart at him is not asked of the table[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.catch.test.ts[2m > [22mthe catch by its own steps (sticksStep; no night)[2m > [22m(3) Vince: caught, held holdSeconds, then in the air flySeconds on the straight way from where he caught it, and it stands in the bull with its point in the face[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.catch.test.ts[2m > [22mthe catch in the real night: the player's own hand throws a bought dart at a man[2m > [22m(4) the table AS IT IS (from the table's 519fbec2f8): the dart is named once and taken away, use.darts.hit.<man> once, and the catch is heard (catch.palm)[33m 4307[2mms[22m[39m
+[90mstdout[2m | tests/shop.catch.test.ts[2m > [22m[2mthe catch in the real night: the player's own hand throws a bought dart at a man[2m > [22m[2m(5) the table's half played: Sal catches it (catch.palm on the tick after the hit, use.darts.hit.sal once, no darts.bounce off him, the dart gone and not drawn again)
+[22m[39mMEASURED the table's half played, a dart at Sal: hit@1100; named on 1100; events use.darts.hit.sal@1101; sounds catch.palm@1101
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.catch.test.ts[2m > [22mthe catch in the real night: the player's own hand throws a bought dart at a man[2m > [22m(5) the table's half played: Sal catches it (catch.palm on the tick after the hit, use.darts.hit.sal once, no darts.bounce off him, the dart gone and not drawn again)[33m 1431[2mms[22m[39m
+[90mstdout[2m | tests/shop.catch.test.ts[2m > [22m[2mthe catch in the real night: the player's own hand throws a bought dart at a man[2m > [22m[2m(6) the table's half played: Vince catches it and throws it into the bull (catch.palm, then darts.board when it stands; no use.darts.bull; drawn on its way and in the board)
+[22m[39mMEASURED the table's half played, a dart at Vince: hit@1103; named on 1103; events use.darts.hit.vince@1104; sounds catch.palm@1104, darts.board@1140; rows seen@1128 from tick 1128 stands 1140; drawn on 300 ticks from 1128
+MEASURED Vince's throw in the night: caught 2.21 m from where it stands; hit 1103, in the board 1140: 0.62 s
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.catch.test.ts[2m > [22mthe catch in the real night: the player's own hand throws a bought dart at a man[2m > [22m(6) the table's half played: Vince catches it and throws it into the bull (catch.palm, then darts.board when it stands; no use.darts.bull; drawn on its way and in the board)[33m 1332[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-cash-sweep.test.ts[2m > [22mhand two: a second stack after the first ten, press[33m 27161[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-cash-sweep.test.ts[2m > [22mhand two: a second stack after the first ten, switch[33m 24262[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-cash-sweep.test.ts[2m > [22mhand two: a second stack after the first ten, wait[33m 23519[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-cash-sweep.test.ts[2m > [22mhand two: a second stack after the first ten, still[33m 23015[2mms[22m[39m
+[90mstdout[2m | tests/sound.peanutman.test.ts[2m > [22m[2min the whole game (night.later, seed 1987): a peanut let go at a man from the player's seat at tick 300[2m > [22m[2mon Sal's bald head: peanut.head at the place of the hit on the tick of the hit; on Vince's and Donnie's hair: peanut.leather there, softer than on their jackets
+[22m[39mMEASURED Sal's head: hit at tick 317 (0.283 s after the throw), 3.30 m/s; peanut.head gain 0.790; other peanut rows of the stretch: none
+MEASURED Vince: head hit 2.84 m/s peanut.leather gain 0.276; jacket hit 2.84 m/s at height 1.057 m peanut.leather gain 0.551
+MEASURED Donnie: head hit 2.84 m/s peanut.leather gain 0.277; jacket hit 2.85 m/s at height 1.020 m peanut.leather gain 0.553
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.peanutman.test.ts[2m > [22mwhich peanut is on which part of a man (peanutsOnMen, pure)[2m > [22mon the drawn head down to its underside and half a peanut more; under that it is his body[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.peanutman.test.ts[2m > [22mwhich peanut is on which part of a man (peanutsOnMen, pure)[2m > [22ma head that is turned on its side reaches less far down: the same hit is then his body[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.peanutman.test.ts[2m > [22mwhich peanut is on which part of a man (peanutsOnMen, pure)[2m > [22mthe row by the man and his hair: Sal bald peanut.head, with his new hair peanut.leather; Vince and Donnie peanut.leather, cut bare peanut.head; a body of leather or satin peanut.leather, Sal's peanut.land[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.peanutman.test.ts[2m > [22mwhich peanut is on which part of a man (peanutsOnMen, pure)[2m > [22mpasses over a row with no speed, a thing that is no peanut, a thing it does not know, a name that is no man's and a row that is no hit; a man with no drawn head is hit on his body[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.peanutman.test.ts[2m > [22mthe rows it writes (stepPeanutsOnMen)[2m > [22mon a head: the row peanutOnHead writes for that man, hair and speed, at the place of the hit, on the tick of the hit[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.peanutman.test.ts[2m > [22mthe rows it writes (stepPeanutsOnMen)[2m > [22mon hair it is 6 dB under the same peanut on the same man's jacket (config mix.peanutOnHairDb), which is a plain peanut.leather row[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.peanutman.test.ts[2m > [22mthe rows it writes (stepPeanutsOnMen)[2m > [22mon Sal's body: peanut.land at the place of the hit; nothing where the shop's own row of this tick, from him, stands in the log[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.peanutman.test.ts[2m > [22mthe rows it writes (stepPeanutsOnMen)[2m > [22ma peanut that rattles on a man is said once: a second row of the same sound waits 9 ticks (0.15 s on the clock's 60 a second); another sound does not wait[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.peanutman.test.ts[2m > [22mthe rows it writes (stepPeanutsOnMen)[2m > [22ma tick with no row of the table's writes nothing and draws nothing: the next row is the same with and without it[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.peanutman.test.ts[2m > [22mthe rows it writes (stepPeanutsOnMen)[2m > [22mis called by the sound system each tick after the things, and not when a test gives the system its own table of things' sounds[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.peanutman.test.ts[2m > [22min the whole game (night.later, seed 1987): a peanut let go at a man from the player's seat at tick 300[2m > [22mon Sal's bald head: peanut.head at the place of the hit on the tick of the hit; on Vince's and Donnie's hair: peanut.leather there, softer than on their jackets[33m 1746[2mms[22m[39m
+[90mstdout[2m | tests/sound.peanutman.test.ts[2m > [22m[2min the whole game (night.later, seed 1987): a peanut let go at a man from the player's seat at tick 300[2m > [22m[2mon Sal's body: one peanut.land on the tick of the hit and no other peanut row: the shop's own from Sal while the shop writes it, this file's at the hit when it does not
+[22m[39mMEASURED Sal's body: hit at tick 321, 3.30 m/s at height 0.783 m; peanut.land rows on that tick: 1 (the shop's, source Sal: 0)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.peanutman.test.ts[2m > [22min the whole game (night.later, seed 1987): a peanut let go at a man from the player's seat at tick 300[2m > [22mon Sal's body: one peanut.land on the tick of the hit and no other peanut row: the shop's own from Sal while the shop writes it, this file's at the hit when it does not[32m 188[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-cash.test.ts[2m > [22mthe mouse must drag cash to bet it[2m > [22ma stationary roll stays on the player's side through a lean, then can pay one ante[33m 5841[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-cash.test.ts[2m > [22mthe mouse must drag cash to bet it[2m > [22ma stationary stack stays on the player's side through a lean, then can pay one ante[33m 4193[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-cash.test.ts[2m > [22mthe player gives only the cash carried and only with Shift+T on a man[2m > [22mShift+click picks up just the stack, not a gift or a bet[33m 1372[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-cash.test.ts[2m > [22mthe player gives only the cash carried and only with Shift+T on a man[2m > [22mShift+click picks up just the roll, not a gift or a bet[33m 1175[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-cash.test.ts[2m > [22m[2mthe player gives only the cash carried and only with Shift+T on a man[2m > [22m[2mstack to Sal: one real flight, hit, reaction and exact transfer, no ante
+[22m[39mstack Sal {
+  step: [33m0.05416662730085759[39m,
+  reach: [33m0.5599990550412026[39m,
+  releaseReach: [33m0.4475847940600975[39m,
+  speed: [33m3.1239643724851427[39m,
+  released: [33m1[39m,
+  totalWrong: [33mfalse[39m
+} [ [32m'Sal'[39m ] [ [32m'hands.cash.sal'[39m ] [ [32m'C10.01'[39m ] [ [33m20[39m, [33m19[39m, [33m19[39m, [33m19[39m, [33m3[39m ] [ [33m19[39m, [33m20[39m, [33m19[39m, [33m19[39m, [33m3[39m ] [ [33m19[39m, [33m20[39m, [33m19[39m, [33m19[39m, [33m3[39m ]
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-cash.test.ts[2m > [22mthe player gives only the cash carried and only with Shift+T on a man[2m > [22mstack to Sal: one real flight, hit, reaction and exact transfer, no ante[33m 1796[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-cash.test.ts[2m > [22m[2mthe player gives only the cash carried and only with Shift+T on a man[2m > [22m[2mstack to Vince: one real flight, hit, reaction and exact transfer, no ante
+[22m[39mstack Vince {
+  step: [33m0.0414138672292265[39m,
+  reach: [33m0.5599990559021416[39m,
+  releaseReach: [33m0.43264894763719225[39m,
+  speed: [33m2.390004590808302[39m,
+  released: [33m1[39m,
+  totalWrong: [33mfalse[39m
+} [ [32m'Vince'[39m ] [ [32m'hands.cash.vince'[39m ] [ [32m'C10.05'[39m, [32m'C10.06'[39m, [32m'C10.06a'[39m ] [ [33m20[39m, [33m19[39m, [33m19[39m, [33m19[39m, [33m3[39m ] [ [33m19[39m, [33m19[39m, [33m20[39m, [33m19[39m, [33m3[39m ] [ [33m19[39m, [33m19[39m, [33m20[39m, [33m19[39m, [33m3[39m ]
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-cash.test.ts[2m > [22mthe player gives only the cash carried and only with Shift+T on a man[2m > [22mstack to Vince: one real flight, hit, reaction and exact transfer, no ante[33m 1978[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-cash.test.ts[2m > [22m[2mthe player gives only the cash carried and only with Shift+T on a man[2m > [22m[2mstack to Donnie: one real flight, hit, reaction and exact transfer, no ante
+[22m[39mstack Donnie {
+  step: [33m0.04768621581348222[39m,
+  reach: [33m0.5599990594509512[39m,
+  releaseReach: [33m0.4483314153275565[39m,
+  speed: [33m2.7647952747312634[39m,
+  released: [33m1[39m,
+  totalWrong: [33mfalse[39m
+} [ [32m'Donnie'[39m ] [ [32m'hands.cash.donnie'[39m ] [] [ [33m20[39m, [33m19[39m, [33m19[39m, [33m19[39m, [33m3[39m ] [ [33m19[39m, [33m19[39m, [33m19[39m, [33m20[39m, [33m3[39m ] [ [33m19[39m, [33m19[39m, [33m19[39m, [33m20[39m, [33m3[39m ]
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-cash.test.ts[2m > [22mthe player gives only the cash carried and only with Shift+T on a man[2m > [22mstack to Donnie: one real flight, hit, reaction and exact transfer, no ante[33m 1744[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-cash.test.ts[2m > [22m[2mthe player gives only the cash carried and only with Shift+T on a man[2m > [22m[2mroll to Sal: one real flight, hit, reaction and exact transfer, no ante
+[22m[39mroll Sal {
+  step: [33m0.054166672906225365[39m,
+  reach: [33m0.5599990544450766[39m,
+  releaseReach: [33m0.44343534102723464[39m,
+  speed: [33m3.143845832739368[39m,
+  released: [33m1[39m,
+  totalWrong: [33mfalse[39m
+} [ [32m'Sal'[39m ] [ [32m'hands.cash.sal'[39m ] [ [32m'C10.01'[39m ] [ [33m20[39m, [33m19[39m, [33m19[39m, [33m19[39m, [33m3[39m ] [ [33m15[39m, [33m24[39m, [33m19[39m, [33m19[39m, [33m3[39m ] [ [33m15[39m, [33m24[39m, [33m19[39m, [33m19[39m, [33m3[39m ]
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-cash.test.ts[2m > [22mthe player gives only the cash carried and only with Shift+T on a man[2m > [22mroll to Sal: one real flight, hit, reaction and exact transfer, no ante[33m 1593[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-cash.test.ts[2m > [22m[2mthe player gives only the cash carried and only with Shift+T on a man[2m > [22m[2mroll to Vince: one real flight, hit, reaction and exact transfer, no ante
+[22m[39mroll Vince {
+  step: [33m0.04331700619525783[39m,
+  reach: [33m0.5599990481485214[39m,
+  releaseReach: [33m0.4367842592420312[39m,
+  speed: [33m2.5299520692760336[39m,
+  released: [33m1[39m,
+  totalWrong: [33mfalse[39m
+} [ [32m'Vince'[39m ] [ [32m'hands.cash.vince'[39m ] [ [32m'C10.05'[39m, [32m'C10.06'[39m, [32m'C10.06a'[39m ] [ [33m20[39m, [33m19[39m, [33m19[39m, [33m19[39m, [33m3[39m ] [ [33m15[39m, [33m19[39m, [33m24[39m, [33m19[39m, [33m3[39m ] [ [33m15[39m, [33m19[39m, [33m24[39m, [33m19[39m, [33m3[39m ]
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-cash.test.ts[2m > [22mthe player gives only the cash carried and only with Shift+T on a man[2m > [22mroll to Vince: one real flight, hit, reaction and exact transfer, no ante[33m 1825[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-cash.test.ts[2m > [22m[2mthe player gives only the cash carried and only with Shift+T on a man[2m > [22m[2mroll to Donnie: one real flight, hit, reaction and exact transfer, no ante
+[22m[39mroll Donnie {
+  step: [33m0.05000603061171725[39m,
+  reach: [33m0.559999062350331[39m,
+  releaseReach: [33m0.45252753537857776[39m,
+  speed: [33m2.9320157062893535[39m,
+  released: [33m1[39m,
+  totalWrong: [33mfalse[39m
+} [ [32m'Donnie'[39m ] [ [32m'hands.cash.donnie'[39m ] [] [ [33m20[39m, [33m19[39m, [33m19[39m, [33m19[39m, [33m3[39m ] [ [33m15[39m, [33m19[39m, [33m19[39m, [33m24[39m, [33m3[39m ] [ [33m15[39m, [33m19[39m, [33m19[39m, [33m24[39m, [33m3[39m ]
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-cash.test.ts[2m > [22mthe player gives only the cash carried and only with Shift+T on a man[2m > [22mroll to Donnie: one real flight, hit, reaction and exact transfer, no ante[33m 1624[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-cash.test.ts[2m > [22mthe player gives only the cash carried and only with Shift+T on a man[2m > [22moff target, plain T, page focus, and lost pointer never spend a roll[33m 1978[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-cash.test.ts[2m > [22mthe player gives only the cash carried and only with Shift+T on a man[2m > [22mthe hand left holding a roll through Tab cannot give it away until a new press[33m 1732[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-cash.test.ts[2m > [22mthe player gives only the cash carried and only with Shift+T on a man[2m > [22ma fresh press after aiming, focus, Tab and release gives exactly one ante[33m 2028[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-cash.test.ts[2m > [22mthe player gives only the cash carried and only with Shift+T on a man[2m > [22ma fresh press after aiming, focus, Tab and release gives exactly one gift[33m 2874[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-cash.test.ts[2m > [22mthe player gives only the cash carried and only with Shift+T on a man[2m > [22ma stack aimed at Vince, then latched and picked up again, can still make the first betting move[33m 4036[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-cash.test.ts[2m > [22mthe player gives only the cash carried and only with Shift+T on a man[2m > [22man ordinary stack dragged across the line is still one ante, not a gift[33m 1450[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-throw.test.ts[2m > [22m[2ma thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)[2m > [22m[2ma cracker pulled off the string by T, the pointer on Sal, the button's up: thrown, it hits him and the shop hears it
+[22m[39mcracker at Sal: left the right hand 24 ticks after the up at 3.14 m/s; wrist at most 0.560 m from its leaned shoulder (arm 0.56); largest wrist step 54.2 mm; least 0.254 m from his head; heard use.firecrackers.single.sal
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-throw.test.ts[2m > [22ma thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)[2m > [22mthe things that are thrown are the cracker, the dart, the ball, the die, a peanut and a loose quarter[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-throw.test.ts[2m > [22ma thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)[2m > [22ma cracker pulled off the string by T, the pointer on Sal, the button's up: thrown, it hits him and the shop hears it[33m 6296[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-throw.test.ts[2m > [22m[2ma thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)[2m > [22m[2ma cracker pulled off the string by T, the pointer on Vince, the button's up: thrown, it hits him and the shop hears it
+[22m[39mcracker at Vince: left the right hand 26 ticks after the up at 2.94 m/s; wrist at most 0.560 m from its leaned shoulder (arm 0.56); largest wrist step 50.3 mm; least 0.368 m from his head; heard use.firecrackers.single.vince
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-throw.test.ts[2m > [22ma thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)[2m > [22ma cracker pulled off the string by T, the pointer on Vince, the button's up: thrown, it hits him and the shop hears it[33m 4487[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-throw.test.ts[2m > [22m[2ma thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)[2m > [22m[2ma cracker pulled off the string by T, the pointer on Donnie, the button's up: thrown, it hits him and the shop hears it
+[22m[39mcracker at Donnie: left the right hand 25 ticks after the up at 2.43 m/s; wrist at most 0.560 m from its leaned shoulder (arm 0.56); largest wrist step 41.7 mm; least 0.365 m from his head; heard use.firecrackers.single.donnie
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-throw.test.ts[2m > [22ma thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)[2m > [22ma cracker pulled off the string by T, the pointer on Donnie, the button's up: thrown, it hits him and the shop hears it[33m 4449[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-throw.test.ts[2m > [22m[2ma thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)[2m > [22m[2mthe ball, the pointer on Sal, the button's up: thrown at him, and the shop hears it
+[22m[39mball at Sal: left the right hand 24 ticks after the up at 3.14 m/s; wrist at most 0.560 m; largest wrist step 54.2 mm; least 0.247 m from his head; heard use.ball.head.sal
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-throw.test.ts[2m > [22ma thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)[2m > [22mthe ball, the pointer on Sal, the button's up: thrown at him, and the shop hears it[33m 3065[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-throw.test.ts[2m > [22m[2ma thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)[2m > [22m[2mthe ball, the pointer on Donnie, the button's up: thrown at him, and the shop hears it
+[22m[39mball at Donnie: left the right hand 26 ticks after the up at 2.44 m/s; wrist at most 0.560 m; largest wrist step 41.8 mm; least 0.390 m from his head; heard use.ball.hit.donnie
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-throw.test.ts[2m > [22ma thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)[2m > [22mthe ball, the pointer on Donnie, the button's up: thrown at him, and the shop hears it[33m 3387[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-throw.test.ts[2m > [22m[2ma thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)[2m > [22m[2mthe darts, the pointer on Vince, the button's up: thrown at him, and the shop hears it
+[22m[39mdarts at Vince: left the right hand 26 ticks after the up at 2.93 m/s; wrist at most 0.560 m; largest wrist step 50.1 mm; least 0.360 m from his head; heard use.darts.hit.vince
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-throw.test.ts[2m > [22ma thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)[2m > [22mthe darts, the pointer on Vince, the button's up: thrown at him, and the shop hears it[33m 3223[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-throw.test.ts[2m > [22m[2ma thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)[2m > [22m[2mthe darts, the pointer on Sal, the button's up: thrown at him, and the shop hears it
+[22m[39mdarts at Sal: left the right hand 24 ticks after the up at 3.14 m/s; wrist at most 0.560 m; largest wrist step 54.2 mm; least 0.229 m from his head; heard use.darts.hit.sal
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-throw.test.ts[2m > [22ma thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)[2m > [22mthe darts, the pointer on Sal, the button's up: thrown at him, and the shop hears it[33m 3040[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-throw.test.ts[2m > [22m[2ma thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)[2m > [22m[2ma die, the pointer on Sal, the button's up: thrown at him, and the shop hears the throw
+[22m[39ma die at Sal: left the right hand 24 ticks after the up at 3.14 m/s; wrist at most 0.560 m; largest wrist step 54.2 mm; least 0.247 m from his head; heard buy.card, buy.dice, hands.throw.sal
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-throw.test.ts[2m > [22ma thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)[2m > [22ma die, the pointer on Sal, the button's up: thrown at him, and the shop hears the throw[33m 2922[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-throw.test.ts[2m > [22m[2ma thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)[2m > [22m[2ma die, the pointer on Vince, the button's up: thrown at him, and the shop hears the throw
+[22m[39ma die at Vince: left the right hand 26 ticks after the up at 2.93 m/s; wrist at most 0.560 m; largest wrist step 50.0 mm; least 0.373 m from his head; heard buy.card, buy.dice, hands.throw.vince
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-throw.test.ts[2m > [22ma thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)[2m > [22ma die, the pointer on Vince, the button's up: thrown at him, and the shop hears the throw[33m 3033[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-throw.test.ts[2m > [22m[2ma thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)[2m > [22m[2ma die, the pointer on Donnie, the button's up: thrown at him, and the shop hears the throw
+[22m[39ma die at Donnie: left the right hand 25 ticks after the up at 2.41 m/s; wrist at most 0.560 m; largest wrist step 41.3 mm; least 0.380 m from his head; heard buy.card, buy.dice, hands.throw.donnie
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-throw.test.ts[2m > [22ma thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)[2m > [22ma die, the pointer on Donnie, the button's up: thrown at him, and the shop hears the throw[33m 3179[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-throw.test.ts[2m > [22m[2ma thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)[2m > [22m[2mthe lighter lit by T, E and the pointer on Vince: the flame is brought to his head inside the arm, and the shop hears it
+[22m[39mthe lit lighter at Vince: pointer on him true; 0.965 m from the middle of his head seated, 0.276 m leaned; in the right hand; wrist at most 0.560 m; largest wrist step 36.7 mm; heard use.lighter.flame.vince
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-throw.test.ts[2m > [22ma thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)[2m > [22mthe lighter lit by T, E and the pointer on Vince: the flame is brought to his head inside the arm, and the shop hears it[33m 3212[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-throw.test.ts[2m > [22m[2ma thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)[2m > [22m[2mthe lighter lit by T, E and the pointer on Donnie: the flame is brought to his head inside the arm, and the shop hears it
+[22m[39mthe lit lighter at Donnie: pointer on him true; 0.784 m from the middle of his head seated, 0.175 m leaned; in the right hand; wrist at most 0.560 m; largest wrist step 36.7 mm; heard use.lighter.flame.donnie
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-throw.test.ts[2m > [22ma thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)[2m > [22mthe lighter lit by T, E and the pointer on Donnie: the flame is brought to his head inside the arm, and the shop hears it[33m 3321[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-throw.test.ts[2m > [22m[2ma thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)[2m > [22m[2mthe cracker, the pointer on the felt and on no man, the button's up: laid, not thrown, and the shop hears no use of it on a man
+[22m[39mfirecrackers over the felt: left the hand 28 ticks after the up at 0.16 m/s; it lies at (0.204, 0.744, 0.407); heard 
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-throw.test.ts[2m > [22ma thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)[2m > [22mthe cracker, the pointer on the felt and on no man, the button's up: laid, not thrown, and the shop hears no use of it on a man[33m 3796[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-throw.test.ts[2m > [22m[2ma thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)[2m > [22m[2mthe ball, the pointer on the felt and on no man, the button's up: laid, not thrown, and the shop hears no use of it on a man
+[22m[39mball over the felt: left the hand 28 ticks after the up at 0.00 m/s; it lies at (0.136, 0.770, 0.336); heard 
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-throw.test.ts[2m > [22ma thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)[2m > [22mthe ball, the pointer on the felt and on no man, the button's up: laid, not thrown, and the shop hears no use of it on a man[33m 2770[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-peanut.test.ts[2m > [22m[2ma peanut out of the bowl on the side table, the mouse alone (B8591)[2m > [22m[2mthe bowl is out of the seat's picture; a drag on empty space turns the eyes to it, and E and a press in it take one peanut
+[22m[39mthe bowl at (0.816, 0.765, 0.896); a peanut in the right hand; head at most 0.175 m from its place (lean 0.45); wrist at most 0.560 m from its leaned shoulder (arm 0.56, and 0.08 of the shoulder); largest wrist step 36.7 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-peanut.test.ts[2m > [22ma peanut out of the bowl on the side table, the mouse alone (B8591)[2m > [22ma peanut is one of the things thrown at a man[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-peanut.test.ts[2m > [22ma peanut out of the bowl on the side table, the mouse alone (B8591)[2m > [22mthe bowl is out of the seat's picture; a drag on empty space turns the eyes to it, and E and a press in it take one peanut[33m 1786[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-peanut.test.ts[2m > [22m[2ma peanut out of the bowl on the side table, the mouse alone (B8591)[2m > [22m[2mthe peanut carried, the pointer on Sal, the button's up: thrown at him, and the shop hears it
+[22m[39ma peanut at Sal: left the right hand 25 ticks after the up at 3.14 m/s; wrist at most 0.560 m; largest wrist step 54.2 mm; least 0.194 m from the middle of his head; heard hands.peanut.sal
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-peanut.test.ts[2m > [22ma peanut out of the bowl on the side table, the mouse alone (B8591)[2m > [22mthe peanut carried, the pointer on Sal, the button's up: thrown at him, and the shop hears it[33m 1861[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-peanut.test.ts[2m > [22m[2ma peanut out of the bowl on the side table, the mouse alone (B8591)[2m > [22m[2mthe peanut carried, the pointer on Donnie, the button's up: thrown at him, and the shop hears it
+[22m[39ma peanut at Donnie: left the right hand 25 ticks after the up at 2.42 m/s; wrist at most 0.560 m; largest wrist step 41.4 mm; least 0.330 m from the middle of his head; heard hands.peanut.donnie
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-peanut.test.ts[2m > [22ma peanut out of the bowl on the side table, the mouse alone (B8591)[2m > [22mthe peanut carried, the pointer on Donnie, the button's up: thrown at him, and the shop hears it[33m 2001[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-peanut.test.ts[2m > [22m[2ma peanut out of the bowl on the side table, the mouse alone (B8591)[2m > [22m[2mthe peanut laid on the felt, the eyes turned back, taken again, the pointer on Vince, the button's up: thrown at him, and the shop hears it
+[22m[39ma peanut at Vince by the felt: it lay at (0.193, 0.746, 0.400); left the right hand 26 ticks after the up at 2.94 m/s; wrist at most 0.560 m; least 0.377 m from the middle of his head; heard hands.peanut.vince
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-peanut.test.ts[2m > [22ma peanut out of the bowl on the side table, the mouse alone (B8591)[2m > [22mthe peanut laid on the felt, the eyes turned back, taken again, the pointer on Vince, the button's up: thrown at him, and the shop hears it[33m 2667[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-peanut.test.ts[2m > [22m[2ma peanut out of the bowl on the side table, the mouse alone (B8591)[2m > [22m[2mthe peanut turned to him (F) and tipped (T): eaten, and the shop says peanut.eat
+[22m[39ma peanut eaten: it is away; heard peanut.eat; wrist at most 0.560 m; largest wrist step 36.7 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-peanut.test.ts[2m > [22ma peanut out of the bowl on the side table, the mouse alone (B8591)[2m > [22mthe peanut turned to him (F) and tipped (T): eaten, and the shop says peanut.eat[33m 1566[2mms[22m[39m
+[90mstdout[2m | tests/table.peanutreplies.test.ts[2m > [22m[2mC6: the men's own peanut, from the player's release to the last contact[2m > [22m[2mDonnie throws the same one back once, with only an actual landing on the near felt
+[22m[39mMEASURED Donnie: hit, poses, in-flight ticks, first landing [33m318[39m [33m18[39m [33m42[39m {
+  what: [32m'landed'[39m,
+  id: [32m'peanut.0'[39m,
+  at: [ [33m0.015282877317552946[39m, [33m0.746[39m, [33m0.32980520853069784[39m ],
+  speed: [33m2.835947727272727[39m,
+  on: [32m'felt'[39m,
+  tick: [33m417[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.peanutreplies.test.ts[2m > [22mC6: the men's own peanut, from the player's release to the last contact[2m > [22mDonnie throws the same one back once, with only an actual landing on the near felt[33m 1055[2mms[22m[39m
+[90mstdout[2m | tests/table.peanutreplies.test.ts[2m > [22m[2mC6: the men's own peanut, from the player's release to the last contact[2m > [22m[2mVince follows the first bouncing peanut, not a closer one, then looks at the thrower before the line
+[22m[39mMEASURED Vince: first impact, different points tracked, turns [33m316[39m [33m4[39m [ [32m'peanut'[39m, [32m'You'[39m ]
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.peanutreplies.test.ts[2m > [22mC6: the men's own peanut, from the player's release to the last contact[2m > [22mVince follows the first bouncing peanut, not a closer one, then looks at the thrower before the line[33m 492[2mms[22m[39m
+[90mstdout[2m | tests/table.peanutreplies.test.ts[2m > [22m[2mC6: the men's own peanut, from the player's release to the last contact[2m > [22m[2monly the third separate hit is caught, carried to Vince's mouth and crunched, never counted for the player
+[22m[39mMEASURED Vince: three hits, carry poses, crunch [33m316[39m [33m434[39m [33m549[39m [33m17[39m {
+  what: [32m'eaten'[39m,
+  id: [32m'peanut.2'[39m,
+  at: [ [33m-0.6699168884816249[39m, [33m1.155525802093986[39m, [33m-0.005048222569471267[39m ],
+  speed: [33m0[39m,
+  on: [32m'Vince'[39m,
+  tick: [33m618[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.peanutreplies.test.ts[2m > [22mC6: the men's own peanut, from the player's release to the last contact[2m > [22monly the third separate hit is caught, carried to Vince's mouth and crunched, never counted for the player[33m 629[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.peanutreplies.test.ts[2m > [22mC6: the men's own peanut, from the player's release to the last contact[2m > [22man answer to a different provocation borrows a free slot, never a held nut, and cannot fall into a glass mid-carry[32m 1[2mms[22m[39m
+[90mstdout[2m | tests/loose-cracker/flight.test.ts
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[90mstdout[2m | tests/loose-cracker/flight.test.ts[2m > [22m[2manswers the same Sal impact even after the throwing hand lets another single go
+[22m[39m{"target":"Sal","made":["made.1","made.2"],"launch":1128,"velocity":[0.22462515624999996,1.8615000000000004,-2.2462515625],"second":null,"hit":{"what":"hit","id":"made.1","at":[0.10954200257692571,0.980636619234432,-0.6907543257692572],"speed":3.467157273339957,"on":"Sal","tick":1156},"gone":["made.1"],"sounds":["Sal"],"events":["buy.card","buy.firecrackers","use.firecrackers.single.sal"]}
+{"target":"Sal","made":["made.1","made.2"],"launch":1128,"velocity":[0.22462515624999996,1.8615000000000004,-2.2462515625],"second":1150,"hit":{"what":"hit","id":"made.1","at":[0.10954200257692571,0.980636619234432,-0.6907543257692572],"speed":3.467157273339957,"on":"Sal","tick":1156},"gone":["made.1"],"sounds":["Sal"],"events":["buy.card","buy.firecrackers","use.firecrackers.single.sal"]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/loose-cracker/flight.test.ts[2m > [22manswers the same Sal impact even after the throwing hand lets another single go[33m 5398[2mms[22m[39m
+[90mstdout[2m | tests/loose-cracker/flight.test.ts[2m > [22m[2manswers the same floor impact even after the throwing hand lets another single go
+[22m[39m{"target":"floor","made":["made.1","made.2"],"launch":1128,"velocity":[-1.5723760937500002,1.8615000000000004,0.4492503124999999],"second":null,"hit":{"what":"landed","id":"made.1","at":[-1.2656964290016826,0.004,0.9273211368576232],"speed":5.169000000000006,"on":"floor","tick":1171},"gone":["made.1"],"sounds":["firecracker"],"events":["buy.card","buy.firecrackers"]}
+{"target":"floor","made":["made.1","made.2"],"launch":1128,"velocity":[-1.5723760937500002,1.8615000000000004,0.4492503124999999],"second":1150,"hit":{"what":"landed","id":"made.1","at":[-1.2656964290016826,0.004,0.9273211368576232],"speed":5.169000000000006,"on":"floor","tick":1171},"gone":["made.1"],"sounds":["firecracker"],"events":["buy.card","buy.firecrackers"]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/loose-cracker/flight.test.ts[2m > [22manswers the same floor impact even after the throwing hand lets another single go[33m 2911[2mms[22m[39m
+[90mstdout[2m | tests/loose-cracker/flight.test.ts[2m > [22m[2ma regrip cancels the old flight and tracking loss does not start another
+[22m[39m{"target":"regrip","made":["made.1","made.2"],"launch":1128,"velocity":[0,0.9615,0],"second":null,"hit":{"what":"hit","id":"made.1","at":[-0.1765764,0.7980001,0.2904297],"speed":2.53425,"on":"roll.You.0","tick":1190},"gone":[],"sounds":[],"events":["buy.card","buy.firecrackers"]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/loose-cracker/flight.test.ts[2m > [22ma regrip cancels the old flight and tracking loss does not start another[33m 1514[2mms[22m[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/men.catches.test.ts[2m > [22mthe reply belongs to the thrown object, not a line that may be late[2m > [22mrough: both wrists, hand to prop, recovery, time of speech and out-of-order seek[32m 8[2mms[22m[39m
+[31m   → ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb'[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/men.catches.test.ts[2m > [22mthe reply belongs to the thrown object, not a line that may be late[2m > [22mfilm: both wrists, hand to prop, recovery, time of speech and out-of-order seek[32m 1[2mms[22m[39m
+[31m   → ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.film.glb'[39m
+[90mstdout[2m | tests/shop.ballplayed.test.ts[2m > [22m[2mshop.ballplayed: the bought ball thrown at Donnie by the player's own hand is answered once[2m > [22m[2ma bounce (the throw 1,000 ticks after the ball lies: he is in a sip, no hand of his free): one row of the table's, his startle on that tick, hit.body once and no catch, use.ball.hit.donnie once, no line of his for it, his temper one step; the cards and the money as in the same night with no throw
+[22m[39mMEASURED a bounce (the throw 1,000 ticks after the ball lies: he is in a sip, no hand of his free): hit 1981 ("sip"); startledAt 1981; F1.42 acted 71 ticks from 1981; sounds hit.body@1981; events use.ball.hit.donnie; his lines none; temper 0 to 1 (no throw: 0 to 0); money Donnie 19, You 19, Vince 19, Sal 19, pot 3; 0 happenings of the game's (no throw: 0)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.ballplayed.test.ts[2m > [22mshop.ballplayed: the bought ball thrown at Donnie by the player's own hand is answered once[2m > [22ma bounce (the throw 1,000 ticks after the ball lies: he is in a sip, no hand of his free): one row of the table's, his startle on that tick, hit.body once and no catch, use.ball.hit.donnie once, no line of his for it, his temper one step; the cards and the money as in the same night with no throw[33m 5978[2mms[22m[39m
+[90mstdout[2m | tests/shop.ballplayed.test.ts[2m > [22m[2mshop.ballplayed: the bought ball thrown at Donnie by the player's own hand is answered once[2m > [22m[2ma catch (the throw 120 ticks after the ball lies: he is at rest): one row of the table's, his startle on that tick, catch.palm once and no hit.body, use.ball.catch.donnie once, one line of G3.m07, his temper not moved; the cards and the money as in the same night with no throw
+[22m[39mMEASURED a catch (the throw 120 ticks after the ball lies: he is at rest): hit 1101 ("idle"); startledAt 1101; F1.42 acted 71 ticks from 1101; sounds catch.palm@1102; events use.ball.catch.donnie; his lines G3.m07 G3.08@1130; temper 0 to 0 (no throw: 0 to 0); money Donnie 19, You 19, Vince 19, Sal 19, pot 3; 2 happenings of the game's (no throw: 2)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.ballplayed.test.ts[2m > [22mshop.ballplayed: the bought ball thrown at Donnie by the player's own hand is answered once[2m > [22ma catch (the throw 120 ticks after the ball lies: he is at rest): one row of the table's, his startle on that tick, catch.palm once and no hit.body, use.ball.catch.donnie once, one line of G3.m07, his temper not moved; the cards and the money as in the same night with no throw[33m 3107[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.temper.test.ts[2m > [22mshop.temper — escalating hands-on-men reaction state machine[2m > [22mwalks Sal from 0 -> 1 -> 2 -> 3 (fines 1 stack) and cools back down to 0[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.temper.test.ts[2m > [22mshop.temper — escalating hands-on-men reaction state machine[2m > [22mSal lets fine go on bare felt when player has too little non-pot money (even with pot money) and does not raise temper.sal.3[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.temper.test.ts[2m > [22mshop.temper — escalating hands-on-men reaction state machine[2m > [22mVince confiscates a held non-alwaysComeBack item at step 3 until hand ends, and dodges/blocks otherwise[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.temper.test.ts[2m > [22mshop.temper — escalating hands-on-men reaction state machine[2m > [22mDonnie answers back lightly at step 3 (returns slap/pat on bare hand or throws peanut otherwise) without moving view or injuring[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.temper.test.ts[2m > [22mshop.temper — escalating hands-on-men reaction state machine[2m > [22mdeduplicates identical events within talk.betweenCausesSeconds and ignores temper 0 events for cooling[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mnever fines the bare felt or takes the pot[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mwaits for the incident's own line and Sal's hands, then sends just one silent look[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mno reply after a refused debit, even with a later receipt[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mno reply after a purchase debit, even with a later receipt[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mno reply after a thrown debit, even with a later receipt[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mno reply after a late debit, even with a later receipt[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mignores stale, partial, unrelated, empty and duplicate receipts, including another fine[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mVince: protected[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mVince: dropped[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mVince: wrong order[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mVince: wrong object[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mVince: not taken[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mVince: hand ended[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mVince: caught[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mtwo pats still come back twice, even when the last words have already been spoken[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.laststep.test.ts[2m > [22ma last step answers its particular incident only when it happened[2m > [22mone named peanut, not two, and no answer before its release[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.peanut-wire.test.ts[2m > [22mthe peanut's wire: a peanut in Sal's glass starts the men's lines about it[2m > [22mthe talk's row C6.m05 waits for peanut.in_glass and for nothing else[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.peanut-wire.test.ts[2m > [22mthe peanut's wire: a peanut in Sal's glass starts the men's lines about it[2m > [22mthe peanuts used on Sal's glass: peanut.in_glass is sent once, the talk is told it once, and C6.19 starts[33m 1989[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.peanut-wire.test.ts[2m > [22mthe peanut's wire: a peanut in Sal's glass starts the men's lines about it[2m > [22ma second peanut in Sal's glass, after the six lines: it is sent again, the talk is told again, and no line of the row is said twice[33m 2019[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.peanut-wire.test.ts[2m > [22mthe peanut's wire: a peanut in Sal's glass starts the men's lines about it[2m > [22mthe peanuts used on Vince's glass: the press is taken, and nothing is sent (the script has lines for Sal's glass alone)[33m 341[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.peanut-wire.test.ts[2m > [22mthe peanut's wire: a peanut in Sal's glass starts the men's lines about it[2m > [22mthe peanuts used on Donnie's glass: the press is taken, and nothing is sent (the script has lines for Sal's glass alone)[33m 338[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.peanut-wire.test.ts[2m > [22mthe peanut's wire: a peanut in Sal's glass starts the men's lines about it[2m > [22ma press that names no man, or a man who is none of the three, is refused as no use[32m 122[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/flight-tracking/looseball.test.ts[2m > [22mVince: one lost sample after release preserves the knock and return[33m 8181[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/flight-tracking/looseball.test.ts[2m > [22mSal: one lost sample after release preserves the knock and return[33m 5104[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/flight-tracking/looseball.test.ts[2m > [22mtracking lost at release cannot seed a throw, even if tracking returns before the crossing[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/flight-tracking/looseball.test.ts[2m > [22mthe throwing hand can be lost on impact; Vince's own catch still wins[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/flight-tracking/looseball.test.ts[2m > [22ma landing or other first impact ends the flight, including on a lost sample[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/flight-tracking/looseball.test.ts[2m > [22man impact on a different ball or a different release cannot complete this crossing[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/floor-cash-visible/visible.test.ts[2m > [22mrough: the same ten is drawn once at every physical pose from floor through launch and rest[33m 3901[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/floor-cash-visible/visible.test.ts[2m > [22mrough: a seek to release needs no prior draw; unstamped top-ups stay hidden[33m 599[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/floor-cash-visible/visible.test.ts[2m > [22mfilm: the same ten is drawn once at every physical pose from floor through launch and rest[33m 4965[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/floor-cash-visible/visible.test.ts[2m > [22mfilm: a seek to release needs no prior draw; unstamped top-ups stay hidden[33m 2582[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/floor-cash-visible/visible.test.ts[2m > [22mno release marker survives payment, direct placement or a skipped launch step[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/paid-ready/resident.test.ts[2m > [22mpaid ball gets only its resident buy and catches while four effects wait (second=false)[32m 133[2mms[22m[39m
+[90mstderr[2m | tests/paid-ready/resident.test.ts[2m > [22m[2ma rejected decode neither latches the reader nor gets retried by later draws
+[22m[39mVR Poker sound: audio/opus/voice/G3.07.ogg does not decode: the game goes on without G3.07
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/paid-ready/resident.test.ts[2m > [22mpaid ball gets only its resident buy and catches while four effects wait (second=true)[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/paid-ready/resident.test.ts[2m > [22mno next paid read on leave with a slice in flight[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/paid-ready/resident.test.ts[2m > [22mno next paid read on shutdown with a slice in flight[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/paid-ready/resident.test.ts[2m > [22mexpires a missed opportunity until the next visit, not the next order[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/paid-ready/resident.test.ts[2m > [22ma rejected decode neither latches the reader nor gets retried by later draws[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.ballback.test.ts[2m > [22ma bought thing the shop gives back (world.shop.back)[2m > [22ma ball that is away, named with a place and a speed, is in the air there on that step, going that way, with no spin, awake, in no hand, the player's; it flies on and comes to lie on the table[33m 350[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.ballback.test.ts[2m > [22ma bought thing the shop gives back (world.shop.back)[2m > [22ma row is not read when its thing is not away, is not bought, is unknown, or its place or speed is no three finite numbers; a word that is no list changes nothing[32m 30[2mms[22m[39m
+[90mstdout[2m | tests/shop.bounces.test.ts[2m > [22m[2mthrough the game: the table drops the thing, the shop asks for its sound in the night's sound rows[2m > [22m[2mthe ball let fall on the felt from a hand's height: the table says it landed and ball.table is asked for, once for each bounce the table says
+[22m[39mMEASURED the ball let fall 0.3 m on the felt: the table's rows: hit on dice.0 at 2.37, landed on felt at 0.57, landed on felt at 0.39; sounds: G3.07@838, ball.table@850, ball.table@855, fan.tick@879, hit.body@917, fan.tick@959, A1.10@998
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.bounces.test.ts[2m > [22mwhat the table says happened to the ball and to a dart[2m > [22mthe ball on the floor, on the felt or the rail, off the wall: its three sounds; slower than ballSpeedMps, on a man or on anything else: none[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.bounces.test.ts[2m > [22mwhat the table says happened to the ball and to a dart[2m > [22meach of the four is a sound the sound's own list holds[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.bounces.test.ts[2m > [22ma thrown thing that hits a man, by its kind[2m > [22mone loose quarter is the quarters' own use; the paper roll thrown whole is any other thing[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.bounces.test.ts[2m > [22mthrough the game: the table drops the thing, the shop asks for its sound in the night's sound rows[2m > [22mthe ball let fall on the felt from a hand's height: the table says it landed and ball.table is asked for, once for each bounce the table says[33m 1506[2mms[22m[39m
+[90mstdout[2m | tests/shop.bounces.test.ts[2m > [22m[2mthrough the game: the table drops the thing, the shop asks for its sound in the night's sound rows[2m > [22m[2mthe ball let fall beside the table: ball.floor is asked for
+[22m[39mMEASURED the ball let fall beside the table: the table's rows: landed on floor at 4.33, landed on floor at 3.21, landed on floor at 2.42, landed on floor at 1.78, landed on floor at 1.28, landed on floor at 0.92, left_table on floor at 0.69, landed on floor at 0.62, landed on floor at 0.44; sounds: G3.07@838, ball.floor@854, fan.tick@879, ball.floor@893, hit.body@917, ball.floor@923, ball.floor@945, fan.tick@959, ball.floor@961, ball.floor@972, ball.floor@980, ball.floor@986, A1.10@998, fan.tick@1039
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.bounces.test.ts[2m > [22mthrough the game: the table drops the thing, the shop asks for its sound in the night's sound rows[2m > [22mthe ball let fall beside the table: ball.floor is asked for[33m 889[2mms[22m[39m
+[90mstdout[2m | tests/shop.bounces.test.ts[2m > [22m[2mthrough the game: the table drops the thing, the shop asks for its sound in the night's sound rows[2m > [22m[2ma dart let fall beside the table: darts.bounce is asked for
+[22m[39mMEASURED a dart let fall beside the table: the table's rows: landed on floor at 4.41, left_table on floor at 0.22; sounds: G3.01@838, darts.bounce@854, fan.tick@879, cloth.satin@906, chair.creak@912, darts.bounce@917, fan.tick@959, fan.tick@1039, A1.10@1042
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.bounces.test.ts[2m > [22mthrough the game: the table drops the thing, the shop asks for its sound in the night's sound rows[2m > [22ma dart let fall beside the table: darts.bounce is asked for[33m 672[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.ballhead.test.ts[2m > [22mthe ball off Sal's head[2m > [22m(1) the ball's radius here is the table's kind's; Sal's head is written as drawn on tick 30[33m 575[2mms[22m[39m
+[90mstdout[2m | tests/shop.ballhead.test.ts[2m > [22m[2mthe ball off Sal's head[2m > [22m[2m(2) a place on the head's top, and one a ball's radius and 20 mm over it, are on his head; 40 mm further out, and his chest, are not; a world with no drawn head has none
+[22m[39mMEASURED Sal's head as drawn, tick 30: middle -0.004 1.218 -0.707, half sizes 164 243 182 mm; on the head out to 303 mm over its middle
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.ballhead.test.ts[2m > [22mthe ball off Sal's head[2m > [22m(2) a place on the head's top, and one a ball's radius and 20 mm over it, are on his head; 40 mm further out, and his chest, are not; a world with no drawn head has none[32m 57[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.ballhead.test.ts[2m > [22mthe ball off Sal's head[2m > [22m(3) the hands' throw: the ball that hit Sal on his head is heard with hitHead, on his chest without; on Vince's head without (the rule's row is Sal's)[32m 45[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.ballhead.test.ts[2m > [22mthe ball off Sal's head[2m > [22m(4) the rule: with hitHead the event is use.ball.head.sal, without it use.ball.hit.sal[32m 4[2mms[22m[39m
+[90mstdout[2m | tests/shop.ballback.listread.test.ts[2m > [22m[2mthe ball at Donnie in the page's night (the list read)[2m > [22m[2mhe has it in his hand until he has said his line of the catch, which waits for Sal's lines; then he throws it
+[22m[39mMEASURED (the list read) caught 1125, given back 1480; the lines begun: Sal A1.10 1085 to 1225; Donnie G3.08 1225 to 1479
+MEASURED he has it 355 ticks (5.92 s); G3.08 began 100 ticks after the catch
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.ballback.listread.test.ts[2m > [22mthe ball at Donnie in the page's night (the list read)[2m > [22mhe has it in his hand until he has said his line of the catch, which waits for Sal's lines; then he throws it[33m 2736[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.peanut-stock.test.ts[2m > [22mone physical bowl, one debit per extraction, no more after the last even with two hands[33m 496[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.peanut-stock.test.ts[2m > [22mthe E4.08 offer has its own full stock; a closed hand or a refused withdrawal costs nothing[32m 93[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/paid-ready/packed.test.ts[2m > [22muses the real packed reader, then releases the last slice without another network ask[32m 168[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.peanutsound.test.ts[2m > [22ma peanut on a man sounds once[2m > [22m(1) the peanut that flew and hit him: the act carries atHit[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.peanutsound.test.ts[2m > [22ma peanut on a man sounds once[2m > [22m(2) Sal, atHit: the event is raised and the shop asks for no sound[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.peanutsound.test.ts[2m > [22ma peanut on a man sounds once[2m > [22m(2) Vince, atHit: the event is raised and the shop asks for no sound[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.peanutsound.test.ts[2m > [22ma peanut on a man sounds once[2m > [22m(2) Donnie, atHit: the event is raised and the shop asks for no sound[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.peanutsound.test.ts[2m > [22ma peanut on a man sounds once[2m > [22m(3) Sal, no atHit (a gag's press): the event and peanut.land at the man, once[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.peanutsound.test.ts[2m > [22ma peanut on a man sounds once[2m > [22m(3) Vince, no atHit (a gag's press): the event and peanut.land at the man, once[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.peanutsound.test.ts[2m > [22ma peanut on a man sounds once[2m > [22m(3) Donnie, no atHit (a gag's press): the event and peanut.land at the man, once[32m 0[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 36 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/men.catches.test.ts[2m > [22mthe reply belongs to the thrown object, not a line that may be late[2m > [22mrough: both wrists, hand to prop, recovery, time of speech and out-of-order seek
+[31m[1mError[22m: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb'[39m
+[36m [2m❯[22m src/scenes/sal/built/testing.ts:[2m45:15[22m[39m
+    [90m 43|[39m   [34mensureNodeGlbEnv[39m()[33m;[39m
+    [90m 44|[39m   [35mreturn[39m [35mnew[39m [33mPromise[39m((ok[33m,[39m no) [33m=>[39m {
+    [90m 45|[39m     [35mconst[39m b [33m=[39m [34mreadFileSync[39m(file)[33m;[39m
+    [90m   |[39m               [31m^[39m
+    [90m 46|[39m     new GLTFLoader().parse(b.buffer.slice(b.byteOffset, b.byteOffset +…
+    [90m 47|[39m   })[33m;[39m
+[90m [2m❯[22m parseGlb src/scenes/sal/built/testing.ts:[2m44:10[22m[39m
+[90m [2m❯[22m joinFromDisk src/scenes/sal/built/testing.ts:[2m59:47[22m[39m
+[90m [2m❯[22m seatThree src/scenes/men/nightwrists.tool.ts:[2m63:21[22m[39m
+[90m [2m❯[22m tests/men.catches.test.ts:[2m33:27[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ errno: -2, code: 'ENOENT', syscall: 'open', path: '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb' }[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/36]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/men.catches.test.ts[2m > [22mthe reply belongs to the thrown object, not a line that may be late[2m > [22mfilm: both wrists, hand to prop, recovery, time of speech and out-of-order seek
+[31m[1mError[22m: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.film.glb'[39m
+[36m [2m❯[22m src/scenes/sal/built/testing.ts:[2m45:15[22m[39m
+    [90m 43|[39m   [34mensureNodeGlbEnv[39m()[33m;[39m
+    [90m 44|[39m   [35mreturn[39m [35mnew[39m [33mPromise[39m((ok[33m,[39m no) [33m=>[39m {
+    [90m 45|[39m     [35mconst[39m b [33m=[39m [34mreadFileSync[39m(file)[33m;[39m
+    [90m   |[39m               [31m^[39m
+    [90m 46|[39m     new GLTFLoader().parse(b.buffer.slice(b.byteOffset, b.byteOffset +…
+    [90m 47|[39m   })[33m;[39m
+[90m [2m❯[22m parseGlb src/scenes/sal/built/testing.ts:[2m44:10[22m[39m
+[90m [2m❯[22m joinFromDisk src/scenes/sal/built/testing.ts:[2m59:47[22m[39m
+[90m [2m❯[22m seatThree src/scenes/men/nightwrists.tool.ts:[2m63:21[22m[39m
+[90m [2m❯[22m tests/men.catches.test.ts:[2m33:27[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ errno: -2, code: 'ENOENT', syscall: 'open', path: '/home/user/workspace/controls14976/public/assets/men/sal-body.film.glb' }[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/36]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/men.salballtake.test.ts[2m > [22man object thrown at Sal while he takes a price, no serve of the shop's ready before his answer is over[2m > [22mball, seed 1987, a hand played: one whole take, one price, one response, every line and the ante on its tick
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/men.salballtake.test.ts[2m > [22man object thrown at Sal while he takes a price, no serve of the shop's ready before his answer is over[2m > [22mdart, seed 1987, a hand played: one whole take, one price, one response, every line and the ante on its tick
+[31m[1mError[22m: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb'[39m
+[36m [2m❯[22m src/scenes/sal/built/testing.ts:[2m45:15[22m[39m
+    [90m 43|[39m   [34mensureNodeGlbEnv[39m()[33m;[39m
+    [90m 44|[39m   [35mreturn[39m [35mnew[39m [33mPromise[39m((ok[33m,[39m no) [33m=>[39m {
+    [90m 45|[39m     [35mconst[39m b [33m=[39m [34mreadFileSync[39m(file)[33m;[39m
+    [90m   |[39m               [31m^[39m
+    [90m 46|[39m     new GLTFLoader().parse(b.buffer.slice(b.byteOffset, b.byteOffset +…
+    [90m 47|[39m   })[33m;[39m
+[90m [2m❯[22m parseGlb src/scenes/sal/built/testing.ts:[2m44:10[22m[39m
+[90m [2m❯[22m joinFromDisk src/scenes/sal/built/testing.ts:[2m59:47[22m[39m
+[90m [2m❯[22m seatThree src/scenes/men/nightwrists.tool.ts:[2m63:21[22m[39m
+[90m [2m❯[22m tests/men.salballtake.test.ts:[2m399:26[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ errno: -2, code: 'ENOENT', syscall: 'open', path: '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb' }[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/36]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/men.salballtake.test.ts[2m > [22ma dart at Sal on the last tick of his take and on the first ticks after it, a hand played[2m > [22mseed 1987, 'the take\'s last tick': a bounce off him while his right is on the money, his right hand's catch once it is not
+[31m[1mError[22m: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb'[39m
+[36m [2m❯[22m src/scenes/sal/built/testing.ts:[2m45:15[22m[39m
+    [90m 43|[39m   [34mensureNodeGlbEnv[39m()[33m;[39m
+    [90m 44|[39m   [35mreturn[39m [35mnew[39m [33mPromise[39m((ok[33m,[39m no) [33m=>[39m {
+    [90m 45|[39m     [35mconst[39m b [33m=[39m [34mreadFileSync[39m(file)[33m;[39m
+    [90m   |[39m               [31m^[39m
+    [90m 46|[39m     new GLTFLoader().parse(b.buffer.slice(b.byteOffset, b.byteOffset +…
+    [90m 47|[39m   })[33m;[39m
+[90m [2m❯[22m parseGlb src/scenes/sal/built/testing.ts:[2m44:10[22m[39m
+[90m [2m❯[22m joinFromDisk src/scenes/sal/built/testing.ts:[2m59:47[22m[39m
+[90m [2m❯[22m seatThree src/scenes/men/nightwrists.tool.ts:[2m63:21[22m[39m
+[90m [2m❯[22m tests/men.salballtake.test.ts:[2m504:28[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ errno: -2, code: 'ENOENT', syscall: 'open', path: '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb' }[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/36]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/men.salballtake.test.ts[2m > [22ma dart at Sal on the last tick of his take and on the first ticks after it, a hand played[2m > [22mseed 1987, 'the first tick after the take': a bounce off him while his right is on the money, his right hand's catch once it is not
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/men.salballtake.test.ts[2m > [22ma dart at Sal on the last tick of his take and on the first ticks after it, a hand played[2m > [22mseed 1987, 'the second tick after the take': a bounce off him while his right is on the money, his right hand's catch once it is not
+[31m[1mError[22m: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb'[39m
+[36m [2m❯[22m src/scenes/sal/built/testing.ts:[2m45:15[22m[39m
+    [90m 43|[39m   [34mensureNodeGlbEnv[39m()[33m;[39m
+    [90m 44|[39m   [35mreturn[39m [35mnew[39m [33mPromise[39m((ok[33m,[39m no) [33m=>[39m {
+    [90m 45|[39m     [35mconst[39m b [33m=[39m [34mreadFileSync[39m(file)[33m;[39m
+    [90m   |[39m               [31m^[39m
+    [90m 46|[39m     new GLTFLoader().parse(b.buffer.slice(b.byteOffset, b.byteOffset +…
+    [90m 47|[39m   })[33m;[39m
+[90m [2m❯[22m parseGlb src/scenes/sal/built/testing.ts:[2m44:10[22m[39m
+[90m [2m❯[22m joinFromDisk src/scenes/sal/built/testing.ts:[2m59:47[22m[39m
+[90m [2m❯[22m seatThree src/scenes/men/nightwrists.tool.ts:[2m63:21[22m[39m
+[90m [2m❯[22m tests/men.salballtake.test.ts:[2m504:28[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ errno: -2, code: 'ENOENT', syscall: 'open', path: '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb' }[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/36]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/men.salballtake.test.ts[2m > [22man object thrown at Sal while he takes the price of a second order, its serve to come[2m > [22mball, seed 1987: the take, the whole answer, the serve after it and the two lines that wait for it
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/men.salballtake.test.ts[2m > [22man object thrown at Sal while he takes the price of a second order, its serve to come[2m > [22mdart, seed 1987: the take, the whole answer, the serve after it and the two lines that wait for it
+[31m[1mError[22m: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb'[39m
+[36m [2m❯[22m src/scenes/sal/built/testing.ts:[2m45:15[22m[39m
+    [90m 43|[39m   [34mensureNodeGlbEnv[39m()[33m;[39m
+    [90m 44|[39m   [35mreturn[39m [35mnew[39m [33mPromise[39m((ok[33m,[39m no) [33m=>[39m {
+    [90m 45|[39m     [35mconst[39m b [33m=[39m [34mreadFileSync[39m(file)[33m;[39m
+    [90m   |[39m               [31m^[39m
+    [90m 46|[39m     new GLTFLoader().parse(b.buffer.slice(b.byteOffset, b.byteOffset +…
+    [90m 47|[39m   })[33m;[39m
+[90m [2m❯[22m parseGlb src/scenes/sal/built/testing.ts:[2m44:10[22m[39m
+[90m [2m❯[22m joinFromDisk src/scenes/sal/built/testing.ts:[2m59:47[22m[39m
+[90m [2m❯[22m seatThree src/scenes/men/nightwrists.tool.ts:[2m63:21[22m[39m
+[90m [2m❯[22m tests/men.salballtake.test.ts:[2m562:26[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ errno: -2, code: 'ENOENT', syscall: 'open', path: '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb' }[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/36]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(1) Sal takes a price, five cards in his left: hit +153
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(2) Sal takes a price, five cards in his left: the toss 110 ticks later
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(3) control: Sal idle, five cards in his left: his right hand catches
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(4) control: Sal takes a price, no card in his left: his left hand catches
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(5) control: Vince idle: he catches it and it stands in the bull
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(6) Sal takes a price, five cards: the hit on the take's last tick but one
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(7) Sal takes a price, five cards: the hit on the take's last tick
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(8) Sal has taken a price, five cards: the hit on the first tick after the take, the tick the shop's reach begins
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(9) Sal has taken a price, the reach under begun, his body not yet in the serve
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(10) Sal serves, the reach under
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(11) Sal serves, the slide's last tick but one
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(12) Sal serves, the slide's last tick: the shop's serve over when a catch would begin, his hand not home
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(13) his body still in the serve, the shop's serve over, his hand not home
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(14) control: after the serve, idle: his right hand catches
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(15) his body still in the serve, the last tick the serve's plan has his hand out
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22m(16) control: his body still in the serve, the first tick the serve's plan has his hand home: his right hand catches
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22mthe men's half: (1) Sal takes a price, five cards in his left: hit +153: no catch is played for a dart that was not caught
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22mthe men's half: (2) Sal takes a price, five cards in his left: the toss 110 ticks later: no catch is played for a dart that was not caught
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22mthe men's half: (6) Sal takes a price, five cards: the hit on the take's last tick but one: no catch is played for a dart that was not caught
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22mthe men's half: (7) Sal takes a price, five cards: the hit on the take's last tick: no catch is played for a dart that was not caught
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22mthe men's half: (8) Sal has taken a price, five cards: the hit on the first tick after the take, the tick the shop's reach begins: no catch is played for a dart that was not caught
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22mthe men's half: (9) Sal has taken a price, the reach under begun, his body not yet in the serve: no catch is played for a dart that was not caught
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22mthe men's half: (10) Sal serves, the reach under: no catch is played for a dart that was not caught
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22mthe men's half: (11) Sal serves, the slide's last tick but one: no catch is played for a dart that was not caught
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22mthe men's half: (12) Sal serves, the slide's last tick: the shop's serve over when a catch would begin, his hand not home: no catch is played for a dart that was not caught
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22mthe men's half: (13) his body still in the serve, the shop's serve over, his hand not home: no catch is played for a dart that was not caught
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/shop.dartserve.test.ts[2m > [22ma dart at a man with no hand free to catch it bounces off him (B12242, B12260, B12317)[2m > [22mthe men's half: (15) his body still in the serve, the last tick the serve's plan has his hand out: no catch is played for a dart that was not caught
+[31m[1mError[22m: Built Sal failed to load (a built file was not found or did not join: ENOENT: no such file or directory, open '/home/user/workspace/controls14976/public/assets/men/sal-body.rough.glb')[39m
+[36m [2m❯[22m failLoudly src/scenes/sal/built/index.ts:[2m68:14[22m[39m
+    [90m 66|[39m       state[33m.[39mman [33m=[39m [35mnull[39m[33m;[39m
+    [90m 67|[39m       liveCigarTip [33m=[39m [35mnull[39m[33m;[39m
+    [90m 68|[39m       [35mreturn[39m [35mnew[39m [33mError[39m([32m`Built Sal failed to load ([39m[36m${[39mwhy[36m}[39m[32m)`[39m)[33m;[39m
+    [90m   |[39m              [31m^[39m
+    [90m 69|[39m     }[33m;[39m
+    [90m 70|[39m     [35mconst[39m site [33m=[39m options[33m.[39msite [33m??[39m [35mimport[39m[33m.[39mmeta[33m.[39menv[33m.[39m[33mBASE_URL[39m[33m;[39m
+[90m [2m❯[22m src/scenes/sal/built/index.ts:[2m79:13[22m[39m
+[90m [2m❯[22m play tests/shop.dartserve.test.ts:[2m94:16[22m[39m
+[90m [2m❯[22m tests/shop.dartserve.test.ts:[2m363:19[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/36]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m23 passed[39m[22m[90m (26)[39m
+[2m      Tests [22m [1m[31m36 failed[39m[22m[2m | [22m[1m[32m148 passed[39m[22m[90m (184)[39m
+[2m   Start at [22m 23:51:40
+[2m   Duration [22m 304.61s[2m (transform 4.29s, setup 0ms, import 20.60s, tests 279.50s, environment 2ms)[22m
+

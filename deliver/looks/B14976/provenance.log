@@ -1,0 +1,12 @@
+Sun Dec 20 23:51:37 UTC 2026
+8dbc489c426a2e03a72cf280bca3b5bd2347cb0d 776ddf6af681ece7465be73595f6b19f37aa83d8 802f114e207b3ee382032ad9355de4de2dd112cf
+CLEAN-before
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20746268672 5381533696  80% /
+node_modules/.bin/vitest run --maxWorkers=1 --reporter=verbose tests/flight-tracking/looseball.test.ts tests/hands.mouse-peanut.test.ts tests/loose-cracker/flight.test.ts tests/paid-ready/packed.test.ts tests/paid-ready/resident.test.ts tests/shop.laststep.test.ts tests/shop.peanutsound.test.ts tests/shop.temper.test.ts tests/sound.peanutman.test.ts tests/table.peanut-stock.test.ts tests/table.peanutreplies.test.ts tests/men.catches.test.ts tests/men.salballtake.test.ts tests/shop.ballback.listread.test.ts tests/shop.ballhead.test.ts tests/shop.bounces.test.ts tests/table.ballback.test.ts tests/hands.mouse-throw.test.ts tests/shop.catch.test.ts tests/shop.dartserve.test.ts tests/shop.ballback.test.ts tests/shop.ballplayed.test.ts tests/shop.peanut-wire.test.ts tests/floor-cash-visible/visible.test.ts tests/hands.mouse-cash.test.ts tests/hands.mouse-cash-sweep.test.ts 
+Sun Dec 20 23:56:44 UTC 2026
+EXIT=1
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20746354688 5381447680  80% /
+CLEAN-after
+8dbc489c426a2e03a72cf280bca3b5bd2347cb0d 776ddf6af681ece7465be73595f6b19f37aa83d8 802f114e207b3ee382032ad9355de4de2dd112cf
