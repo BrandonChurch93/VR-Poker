@@ -35,3 +35,14 @@ Filesystem      Size  Used Avail Use% Mounted on
 /dev/root        25G  8.3G   17G  35% /
 ## HEAD (no branch)
 adjacent estimate 240s: timeout 480s ./node_modules/.bin/vitest run --maxWorkers=1 --no-file-parallelism --reporter=verbose tests/shop.drinksound.test.ts tests/shop.wetglass.test.ts tests/shop.temper.test.ts tests/shop.by-hands.test.ts tests/shop.usetick.test.ts tests/whiskey-source/pour.test.ts tests/table.quarter-flight.test.ts tests/table.pour.test.ts
+adjacent exit 0 elapsed 337
+2026-12-20T15:19:30-07:00
+## HEAD (no branch)
+2026-12-20T15:19:30-07:00
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  8.3G   17G  35% /
+## HEAD (no branch)
+shaders estimate 360s: timeout 720s ./node_modules/.bin/vitest run --maxWorkers=1 --no-file-parallelism --reporter=verbose tests/room.shaders.test.ts
+shaders exit 0 elapsed 217
+2026-12-20T15:23:07-07:00
+## HEAD (no branch)

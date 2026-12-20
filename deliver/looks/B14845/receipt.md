@@ -20,4 +20,16 @@ Verified external copy (15 manifest entries, 14 configured images); VRPOKER_REFE
 - Typecheck exit 0 in 10 s.
 - Joined tests exit 0 in 38 s. All 32 passed: dice-twin 2, dice-hearing 19, dice-recheck-b14841 3, pour-episodes 3, pour-hearing flow 3 and spacing 2. Same-grip B14834 now raises events and sounds at 1160 and 1292 with 120 upright dry ticks, temper 0→1→2 and wetUntil 1640→1772. Starts 89 ticks apart give one, 90 ticks apart give two. Prior red remains in B14834.
 - build:play exit 0 in 23 s, clean stamp at fdac3aa1e. Strict local hostcheck of that stamped player package exit 0 in 18 s, 14/14. 128 files, 143.81 MB; first load to button 7.40 MB, not the 70.46 MB to full readiness. No live address tested.
-- Original adjacent controls and room shaders pending at checkpoint.
+- Original adjacent controls exit 0 in 337 s. All 210 passed: shop.by-hands 166, shop.drinksound 4, shop.temper 5, shop.usetick 7, shop.wetglass 5, table.pour 6, table.quarter-flight 7 and whiskey-source 10.
+- Room shaders exit 0 in 217 s, 2/2. Rough compiled 142, linked 71, wall RGB 117/84/60. Film compiled 216, linked 108, wall RGB 116/83/59. Both reported zero shader, console shader and GL errors; six print slots and a fully drawn developed print. The bundler deprecation warning is retained. This tests program compilation/linking and specified draws, not visual or hardware approval.
+
+Completed 15:23:07 MT, clean detached fdac3aa1e. All six commands exited 0. Total 244/244 selected Vitest checks across 15 files, no retries. Not a full suite; earlier red controls outside this selection were not retested or reclassified.
+
+Raw log SHA-256:
+
+```
+2a9103c610e78cdc93a55b0ddbbe2b156eb3b887e2dbb817d37adf4fadc0c87a  joined.log
+a7677448f65b1ffaa98f6c54bc509f515e89a456cfd51ae61ec601f04b5e30f9  adjacent.log
+275452543cffa8436ddca8f88ce309df3043a7d12ed2ac1cac644aafb9162092  shaders.log
+2021b8b80857ec16764632f836b0bbf2f3f04ec94652e34df3f228951c294ee3  session.log
+```
