@@ -1115,6 +1115,17 @@ export const createTalk = (options: TalkOptions): Talk => {
       const item = head.items[head.idx];
       const due = dueOf(head, item);
       if (now < due) return;
+      // Addendum 001 §6: the clippers can land before Donnie starts or
+      // between replies. D1.r03 is a right-away cue, not under a line.
+      // Leave any live voice alone. Only an exchange begun counts tonight.
+      if (head.moment.id === "D1.m04" && !view.donnieMustacheWhole()) {
+        if (head.started) cut(head, "Donnie's mustache is cut: the rest of the exchange is dropped for the night");
+        else {
+          counts.set(head.moment.id, Math.max(0, (counts.get(head.moment.id) ?? 1) - 1));
+          drop(head, "not started: Donnie's mustache is cut; the exchange can be drawn again after it grows back");
+        }
+        continue;
+      }
       // B1421 (4): a moment with a test of its own for the tick its words begin is dropped unsaid when that fails.
       if (!head.started && head.startIf && !head.startIf(view)) {
         drop(head, "not said: what it says is no longer true on the tick its first line would begin");
