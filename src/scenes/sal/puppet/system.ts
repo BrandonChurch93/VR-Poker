@@ -41,6 +41,7 @@ import { supplyOwedReach } from "../../table/owed";
 import { serveWayOf } from "../../table/bought";
 import { SERVE_PUSH_TICKS, serveAfterOf, servedThingOf } from "../built/serve";
 import { FINE, TAKE_ACTION, canTakeMoney, fineArgs, fineAskOf, makeSalFineGiver } from "../built/fine";
+import { KEYS_ACTION } from "../built/keys";
 import { ROLL_BREAK_ACTION, makeSalRollHomeGiver, rollBreakAgainWaits, rollBreakChangeIsHis, rollBreakHomeArgs, rollBreakHomeHolds } from "../built/rollbreak";
 import { rollBreakReachAt } from "../built/rollbreak";
 
@@ -1394,6 +1395,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       answerMem.delete(world);
       if (!standsBusy && !(T < s.actionUntil && sameAnswerGoing(s.action, s.variant, waits.action, waits.args))) may = { action: waits.action, args: waits.args, ...(waits.look !== undefined ? { look: waits.look } : {}) };
     }
+    // Sal can lean into the player's gaze as he reaches for the keys. Keep the stare, but drop its
+    // body answer (even one waiting from the pot push) rather than cut the reach or carry. The take
+    // still sets no game wait and a new order can still cut it.
+    if (me === "Sal" && s.action === KEYS_ACTION && T < s.actionUntil && may?.action === "lean in" &&
+        (may.args?.[0] === "stare.start" || may.args?.[0] === "stare.end")) may = null;
     const dealFirst = me === "Sal" && s.queue.length > 0 && dealsCards(s.queue[0]);
     const responseFirst = s.queue[0]?.cardOrderedAt !== undefined;
     const holdFirst = (dealFirst && dealWaits) || (responseFirst && carrying);
