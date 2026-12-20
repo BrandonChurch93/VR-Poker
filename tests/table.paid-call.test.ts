@@ -9,7 +9,11 @@ import { pokerKeys } from "../src/hands/shortcuts";
 import { moneyOf, potOf, worthOf } from "../src/scenes/table/money";
 import { owedBackOf } from "../src/scenes/table/owedback";
 
-it("one Call while Sal carries a paid price makes exactly one payment and delivers the lighter", () => {
+// The player's turn now opens after the debit but before the pickup. Keep
+// the immediate response and exercise the physical overlap in a fresh game.
+for (const carrying of [false, true]) it(carrying
+  ? "one Call while Sal carries a paid price makes exactly one payment and delivers the lighter"
+  : "one immediate Call before pickup makes exactly one payment and delivers the lighter", () => {
   const { systems } = makeSystems({ playerByHands: true });
   const engine = createEngine({ seed: 3, mode: "live", preset: "night.first", autoplay: false, systems });
   const w = engine.world;
@@ -21,11 +25,18 @@ it("one Call while Sal carries a paid price makes exactly one payment and delive
   const off: string[] = [];
   const buy = 8572;
   let price = "", priorBank = -1, priorBack = 0;
+  const checkRide = () => {
+    const stack = w.things.list.find(t => t.id === price);
+    expect(stack?.heldBy).toBeNull();
+    expect(stack?.data).toMatchObject({ spot: "gone", path: true, pathThen: "away", mvKind: "purchase",
+      mvSeat: config.game.dealer, owedKind: "purchase", owedSpent: spent, owedTick: touch, mvFirst: touch });
+  };
   const late: number[] = [];
   while (!w.game.over && w.tick <= buy + 30 * config.clock.tickHz) {
     const p = w.game.pending;
     if (w.tick === buy) queue.push("shop.buy:lighter");
-    if (p?.actor === "You" && w.game.stepNumber !== step && sent < 0) {
+    if (p?.actor === "You" && w.game.stepNumber !== step && sent < 0 &&
+        (w.tick < buy || !carrying || touch >= 0)) {
       const press = [...(choices[p.what] ?? "")].map(k => keys.press(w, k)).find(Boolean);
       if (press) {
         step = w.game.stepNumber;
@@ -36,13 +47,19 @@ it("one Call while Sal carries a paid price makes exactly one payment and delive
           call = v.toCallStacks;
           bank = v.seats.You.stacks;
           pot = v.potStacks;
-          const stack = w.things.list.find(t => t.id === price);
           expect(p.what).toBe("turn");
+          expect(v.turn).toBe("You");
           expect(press.endsWith(":a")).toBe(true);
           expect([call, bank, pot]).toEqual([1, 14, 5]);
-          expect(stack?.heldBy).toBeNull();
-          expect(stack?.data).toMatchObject({ spot: "gone", path: true, pathThen: "away", mvKind: "purchase",
-            mvSeat: config.game.dealer, owedKind: "purchase", owedSpent: spent, owedTick: touch, mvFirst: touch });
+          if (carrying) {
+            expect(sent).toBe(touch + 1);
+            checkRide();
+          } else {
+            expect(v.turnStartedTick).toBe(sent - 1);
+            expect(touch).toBe(-1);
+            expect(w.things.owed).toMatchObject([{ kind: "purchase", what: "lighter", hand: config.game.dealer,
+              to: "house", stacks: 1, spent }]);
+          }
         }
       }
     }
@@ -51,9 +68,10 @@ it("one Call while Sal carries a paid price makes exactly one payment and delive
     for (const e of w.game.happenings) {
       if (e.kind === "money_spent") {
         expect(spent).toBe(-1);
-        expect(e).toMatchObject({ what: "lighter", to: "house", stacks: 1 });
+        expect(e).toMatchObject({ what: "lighter", to: "house", stacks: 1, dollars: config.game.stackValue });
         spent = e.tick;
       }
+      if (w.tick > buy && e.kind === "move_refused") throw new Error(`Refused ${e.tried}: ${e.reason}`);
       if (sent >= 0 && e.kind === "move" && e.seat === "You") {
         expect(pay).toBe(-1);
         pay = w.tick;
@@ -70,6 +88,7 @@ it("one Call while Sal carries a paid price makes exactly one payment and delive
       expect(receipt.things).toHaveLength(1);
       price = receipt.things[0];
       touch = receipt.tick;
+      checkRide();
     }
     if (sent >= 0) pushed += w.hands.moves.filter(m => m.do === "push_stacks").length;
     if (w.tick < buy) continue;
@@ -91,7 +110,9 @@ it("one Call while Sal carries a paid price makes exactly one payment and delive
   console.log("Call after purchase", { spent, touch, sent, pay, pushed, delivered: w.shop.bought.length, firstFault: off[0] });
   expect(spent).toBeGreaterThanOrEqual(buy);
   expect(touch).toBeGreaterThan(spent);
-  expect(sent).toBeGreaterThan(touch);
+  expect(sent).toBeGreaterThan(spent);
+  if (carrying) expect(sent).toBeGreaterThan(touch);
+  else expect(sent).toBeLessThan(touch);
   expect(pay).toBe(sent + 1);
   expect(pushed).toBe(1);
   expect(late.length).toBeLessThanOrEqual(1);
