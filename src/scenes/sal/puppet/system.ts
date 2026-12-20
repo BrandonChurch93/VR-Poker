@@ -46,6 +46,7 @@ import { ACTIONS, LOOK_VARIANTS, PLAIN_MOVE, PUSH_LEAST_TICKS, pushVariantFor, r
 import { drawRoundOf, placeAndCount, rowSeconds } from "./rowseconds";
 import { HOMING_STEPS, type Character } from "./character";
 import { forgetRest, keepRest, keptRest } from "./rides";
+import { ownWarning } from "./ownwarning";
 import { uncoverHandback, stepHandback } from "./handback";
 import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "./pose";
 import { lateWhy, limitOf, noteDrawn, within, type Timer } from "./limit";
@@ -582,7 +583,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     return false;
   };
 
-  const look = (s: ManState, target: string | null, T: number, holdTicks: number, world: World, ctx: Ctx, k: number): void => {
+  const look = (s: ManState, target: string | null, T: number, holdTicks: number, world: World, ctx: Ctx, k: number, picked?: number): void => {
     const safeHold = Number.isFinite(holdTicks) ? Math.max(0, Math.min(1e9, holdTicks)) : 0;
     const ahead = aheadOf(ch, ctx.config);
     const rawPoint = lookPointOf(target, ch, s, world, ctx);
@@ -618,7 +619,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     s.lookUntil = T + safeHold;
     // Three ways of turning to look, never the same twice running.
     const stream = ctx.random.stream(`${ch.unit}.look`);
-    let v = stream.int(LOOK_VARIANTS);
+    let v = picked ?? stream.int(LOOK_VARIANTS);
     if (v === s.lookVariant) v = (v + 1) % LOOK_VARIANTS;
     s.lookVariant = v;
   };
@@ -947,12 +948,14 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   // the most. An order of the game cuts it as it cuts any reaction; nothing of the game waits for it.
   const answerBehindTake = new WeakMap<World, number>();
   const bareFeltSeen = new WeakMap<World, number>();
+  const warning = ownWarning(me);
   const init = (world: World, ctx: Ctx): void => {
     forgetRest(world.men?.[me]);
     riding = null;
     answerMem.delete(world);
     answerBehindTake.delete(world);
     bareFeltSeen.delete(world);
+    warning.reset(world);
     laughMem.set(world, { lastLaughRow: null, pendingLaugh: false, laughsThisNight: 0, lastLaughRowAt: new Map(), seenScriptedStarts: new Set() });
     const s = world.men[me];
     const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
@@ -1721,6 +1724,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       : coming && comingTo !== null ? spokenLook(s, coming.lineId, T - coming.startTick, coming.endTick - coming.startTick, coming.setOffTick)
       : comingTo === null ? answeringLook(world, me, T, ownLineLead) : null);
     const current = safeActionOf(s.action);
+    const beat = warning.step(world, T, second, mine, saidTo === "You",
+      !directed && !comingTo && lookTo === undefined && !contest && !physical && !s.dip && !s.counter &&
+      !s.handback && !s.catchMotion && !riding && !asked && !musts.length && !s.queue.length && !s.awaits.length &&
+      (!acting || (current.kind === "business" && !current.look)) && view?.turn !== me &&
+      !(me === ctx.config.game.dealer && (view?.stage === "deal" || view?.stage === "pot" || shopServe)));
     // Addendum 001 §5.8. The shop runs after the men. Give his original reaction
     // up to three seconds to finish; never queue work or hold up a dealer beat.
     const bareAt = me === "Sal" ? world.shop?.salBareFeltAt : undefined;
@@ -1774,6 +1782,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     } else if (fresh && canGlance && s.lookAt !== "bare-felt") {
       bareFeltSeen.set(world, bareAt);
       look(s, "bare-felt", T, second, world, ctx, k);
+    } else if (beat?.turn) {
+      // Only the start of the idle turn waits. Keep its original end and
+      // its random draw. A higher-priority request discards it altogether.
+      if (!beat.until) look(s, beat.turn.target, T, Math.max(k, beat.turn.until - T), world, ctx, k, beat.turn.variant);
+      else s.lookUntil = T + k;
     } else if (T >= s.lookUntil && !acting) {
       // Nothing asks for his eyes: the speaker, the player when his hands are at work, his cards on his turn, the pot, another man.
       const speaker = world.talk.speaking.find((l) => l.speaker !== me && l.cutTick === null && l.endTick > T);
@@ -1792,7 +1805,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         target = lookStream.pick(wander);
         if (target === s.lookAt) target = wander[(wander.indexOf(target) + 1) % wander.length];
       }
-      look(s, target, T, ticksOf(lookStream.range(1.2, 3.2) * ch.tempo, ctx), world, ctx, k);
+      const duration = ticksOf(lookStream.range(1.2, 3.2) * ch.tempo, ctx);
+      if (beat && target !== "You") {
+        beat.turn = { target, until: T + duration, variant: lookStream.int(LOOK_VARIANTS) };
+        s.lookUntil = T + k;
+      } else look(s, target, T, duration, world, ctx, k);
       void second;
     }
 
