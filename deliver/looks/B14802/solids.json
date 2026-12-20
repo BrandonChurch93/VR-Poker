@@ -1,0 +1,4128 @@
+[
+  {
+    "tier": "rough",
+    "dims": [
+      [
+        56,
+        134.574935,
+        6.35,
+        63.49903
+      ],
+      [
+        280,
+        66.000007,
+        54.000005,
+        52.646108
+      ]
+    ],
+    "events": [
+      {
+        "hand": 15,
+        "ids": [
+          "stack.Donnie.6",
+          "stack.Sal.14"
+        ],
+        "rolls": [
+          "roll.You.0",
+          "roll.Vince.0"
+        ],
+        "touch": 83512,
+        "release": 83544,
+        "maxWrist": 49.63944142934275,
+        "maxStack": 55.08260078870827,
+        "maxPad": 10.357972220717405,
+        "maxHold": 0.6544946968497469,
+        "poses": [
+          {
+            "t": 83497,
+            "end": 83511,
+            "wrist": 0,
+            "gap": null,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 0,
+                  "j": 5,
+                  "xyz": [
+                    -452.181947,
+                    794,
+                    375.112958
+                  ]
+                }
+              },
+              {
+                "nominal": -195.816418,
+                "support": -183.249814,
+                "witness": null
+              },
+              {
+                "nominal": -195.716943,
+                "support": -183.696521,
+                "witness": null
+              },
+              {
+                "nominal": -281.483942,
+                "support": -258.418631,
+                "witness": null
+              },
+              {
+                "nominal": -287.691696,
+                "support": -270.021721,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 83512,
+            "end": 83515,
+            "wrist": 44.671472,
+            "gap": 0.499922,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 0,
+                  "j": 5,
+                  "xyz": [
+                    -452.181947,
+                    794,
+                    375.112958
+                  ]
+                }
+              },
+              {
+                "nominal": -195.816418,
+                "support": -183.249814,
+                "witness": null
+              },
+              {
+                "nominal": -195.716943,
+                "support": -183.696521,
+                "witness": null
+              },
+              {
+                "nominal": -281.483942,
+                "support": -258.418631,
+                "witness": null
+              },
+              {
+                "nominal": -287.691696,
+                "support": -270.021721,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 83516,
+            "end": 83519,
+            "wrist": 42.928337,
+            "gap": 0.500039,
+            "contacts": [
+              {
+                "nominal": 0.857143,
+                "support": 1.207143,
+                "witness": {
+                  "i": 2,
+                  "edge": 0,
+                  "j": 32,
+                  "xyz": [
+                    -431.525581,
+                    785.81782,
+                    348.985466
+                  ]
+                }
+              },
+              {
+                "nominal": -175.536605,
+                "support": -172.666632,
+                "witness": null
+              },
+              {
+                "nominal": -175.347356,
+                "support": -172.763262,
+                "witness": null
+              },
+              {
+                "nominal": -243.423951,
+                "support": -226.526472,
+                "witness": null
+              },
+              {
+                "nominal": -249.384228,
+                "support": -236.203747,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 83520,
+            "end": 83523,
+            "wrist": 42.928844,
+            "gap": 0.500037,
+            "contacts": [
+              {
+                "nominal": 1.714286,
+                "support": 2.064286,
+                "witness": {
+                  "i": 2,
+                  "edge": 0,
+                  "j": 33,
+                  "xyz": [
+                    -425.047839,
+                    777.63564,
+                    302.542854
+                  ]
+                }
+              },
+              {
+                "nominal": -162.275374,
+                "support": -162.083663,
+                "witness": null
+              },
+              {
+                "nominal": -162.142665,
+                "support": -161.830217,
+                "witness": null
+              },
+              {
+                "nominal": -206.655136,
+                "support": -194.634404,
+                "witness": null
+              },
+              {
+                "nominal": -212.384063,
+                "support": -202.38585,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 83524,
+            "end": 83527,
+            "wrist": 42.929278,
+            "gap": 0.500036,
+            "contacts": [
+              {
+                "nominal": 2.571429,
+                "support": 2.921428,
+                "witness": {
+                  "i": 2,
+                  "edge": 0,
+                  "j": 36,
+                  "xyz": [
+                    -419.416498,
+                    769.45346,
+                    254.887669
+                  ]
+                }
+              },
+              {
+                "nominal": -157.504184,
+                "support": -151.500908,
+                "witness": null
+              },
+              {
+                "nominal": -157.597951,
+                "support": -150.897386,
+                "witness": null
+              },
+              {
+                "nominal": -171.873917,
+                "support": -162.742427,
+                "witness": null
+              },
+              {
+                "nominal": -177.378384,
+                "support": -168.568029,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 83528,
+            "end": 83531,
+            "wrist": 43.085563,
+            "gap": 0.779119,
+            "contacts": [
+              {
+                "nominal": 3.428571,
+                "support": 3.778571,
+                "witness": {
+                  "i": 2,
+                  "edge": 1,
+                  "j": 36,
+                  "xyz": [
+                    -401.929242,
+                    762.269279,
+                    211.660622
+                  ]
+                }
+              },
+              {
+                "nominal": -155.5817,
+                "support": -133.339674,
+                "witness": null
+              },
+              {
+                "nominal": -156.120267,
+                "support": -133.431566,
+                "witness": null
+              },
+              {
+                "nominal": -132.833188,
+                "support": -124.060371,
+                "witness": null
+              },
+              {
+                "nominal": -136.978604,
+                "support": -128.168249,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 83532,
+            "end": 83535,
+            "wrist": 43.432988,
+            "gap": 1.479019,
+            "contacts": [
+              {
+                "nominal": 4.285714,
+                "support": 4.635714,
+                "witness": {
+                  "i": 2,
+                  "edge": 1,
+                  "j": 36,
+                  "xyz": [
+                    -373.045406,
+                    760.546335,
+                    169.246034
+                  ]
+                }
+              },
+              {
+                "nominal": -157.114208,
+                "support": -146.12192,
+                "witness": null
+              },
+              {
+                "nominal": -158.354505,
+                "support": -148.988389,
+                "witness": null
+              },
+              {
+                "nominal": -85.35623,
+                "support": -76.583413,
+                "witness": null
+              },
+              {
+                "nominal": -88.10357,
+                "support": -79.293215,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 83536,
+            "end": 83539,
+            "wrist": 43.640955,
+            "gap": -6.049354,
+            "contacts": [
+              {
+                "nominal": 5.142857,
+                "support": 5.492857,
+                "witness": {
+                  "i": 2,
+                  "edge": 1,
+                  "j": 36,
+                  "xyz": [
+                    -343.09973,
+                    767.305638,
+                    128.258982
+                  ]
+                }
+              },
+              {
+                "nominal": -169.702779,
+                "support": -162.593916,
+                "witness": null
+              },
+              {
+                "nominal": -170.520876,
+                "support": -162.766666,
+                "witness": null
+              },
+              {
+                "nominal": -37.825543,
+                "support": -29.066181,
+                "witness": null
+              },
+              {
+                "nominal": -39.274821,
+                "support": -30.498443,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 83540,
+            "end": 83543,
+            "wrist": 43.564354,
+            "gap": -3.827594,
+            "contacts": [
+              {
+                "nominal": 6,
+                "support": 6.35,
+                "witness": {
+                  "i": 0,
+                  "edge": 0,
+                  "j": 32,
+                  "xyz": [
+                    -299.514801,
+                    782.759393,
+                    115.282938
+                  ]
+                }
+              },
+              {
+                "nominal": -188.940688,
+                "support": -181.831825,
+                "witness": null
+              },
+              {
+                "nominal": -187.462864,
+                "support": -179.683521,
+                "witness": null
+              },
+              {
+                "nominal": 2.995453,
+                "support": 10.037586,
+                "witness": {
+                  "i": 20,
+                  "edge": 1,
+                  "j": 37,
+                  "xyz": [
+                    -286.869611,
+                    783.086551,
+                    29.43032
+                  ]
+                }
+              },
+              {
+                "nominal": 3.010261,
+                "support": 9.946347,
+                "witness": {
+                  "i": 20,
+                  "edge": 1,
+                  "j": 37,
+                  "xyz": [
+                    -286.544044,
+                    783.064637,
+                    29.435535
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "t": 83544,
+            "end": 83544,
+            "wrist": 49.639441,
+            "gap": -2.256537,
+            "contacts": [
+              {
+                "nominal": 6,
+                "support": 6.35,
+                "witness": {
+                  "i": 0,
+                  "edge": 0,
+                  "j": 32,
+                  "xyz": [
+                    -245.091278,
+                    791.235253,
+                    114.706007
+                  ]
+                }
+              },
+              {
+                "nominal": -160.937825,
+                "support": -151.157142,
+                "witness": null
+              },
+              {
+                "nominal": -159.969812,
+                "support": -149.699833,
+                "witness": null
+              },
+              {
+                "nominal": 8.739191,
+                "support": 8.739194,
+                "witness": {
+                  "i": 8,
+                  "edge": 1,
+                  "j": 40,
+                  "xyz": [
+                    -278.373119,
+                    791.446553,
+                    18.464672
+                  ]
+                }
+              },
+              {
+                "nominal": 8.739191,
+                "support": 8.739194,
+                "witness": {
+                  "i": 8,
+                  "edge": 1,
+                  "j": 40,
+                  "xyz": [
+                    -280.453862,
+                    791.440673,
+                    18.628558
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hand": 17,
+        "ids": [
+          "stack.You.12",
+          "stack.Donnie.12"
+        ],
+        "rolls": [
+          "roll.You.0",
+          "roll.Vince.0"
+        ],
+        "touch": 94548,
+        "release": 94576,
+        "maxWrist": 50.13820277199598,
+        "maxStack": 58.61067945816666,
+        "maxPad": 11.939278087636398,
+        "maxHold": 0.6544946968496332,
+        "poses": [
+          {
+            "t": 94533,
+            "end": 94547,
+            "wrist": 0,
+            "gap": null,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 0,
+                  "j": 4,
+                  "xyz": [
+                    -453.802429,
+                    764,
+                    372.944522
+                  ]
+                }
+              },
+              {
+                "nominal": -195.132324,
+                "support": -181.947391,
+                "witness": null
+              },
+              {
+                "nominal": -198.942718,
+                "support": -186.548662,
+                "witness": null
+              },
+              {
+                "nominal": -282.699409,
+                "support": -259.546511,
+                "witness": null
+              },
+              {
+                "nominal": -286.807246,
+                "support": -266.781736,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 94548,
+            "end": 94551,
+            "wrist": 42.867424,
+            "gap": 0.499919,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 0,
+                  "j": 4,
+                  "xyz": [
+                    -453.802429,
+                    764,
+                    372.944522
+                  ]
+                }
+              },
+              {
+                "nominal": -195.132324,
+                "support": -181.947391,
+                "witness": null
+              },
+              {
+                "nominal": -198.942718,
+                "support": -186.548662,
+                "witness": null
+              },
+              {
+                "nominal": -282.699409,
+                "support": -259.546511,
+                "witness": null
+              },
+              {
+                "nominal": -286.807246,
+                "support": -266.781736,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 94552,
+            "end": 94555,
+            "wrist": 49.648698,
+            "gap": 0.500036,
+            "contacts": [
+              {
+                "nominal": 1,
+                "support": 1.35,
+                "witness": {
+                  "i": 2,
+                  "edge": 0,
+                  "j": 49,
+                  "xyz": [
+                    -420.617548,
+                    759.454123,
+                    355.054087
+                  ]
+                }
+              },
+              {
+                "nominal": -171.863463,
+                "support": -169.781587,
+                "witness": null
+              },
+              {
+                "nominal": -175.336649,
+                "support": -173.493509,
+                "witness": null
+              },
+              {
+                "nominal": -238.145012,
+                "support": -222.119237,
+                "witness": null
+              },
+              {
+                "nominal": -242.076743,
+                "support": -228.039166,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 94556,
+            "end": 94559,
+            "wrist": 49.649336,
+            "gap": 0.500035,
+            "contacts": [
+              {
+                "nominal": 2,
+                "support": 2.35,
+                "witness": {
+                  "i": 2,
+                  "edge": 0,
+                  "j": 49,
+                  "xyz": [
+                    -408.119326,
+                    754.908246,
+                    307.869043
+                  ]
+                }
+              },
+              {
+                "nominal": -158.656031,
+                "support": -157.616061,
+                "witness": null
+              },
+              {
+                "nominal": -161.634147,
+                "support": -160.438634,
+                "witness": null
+              },
+              {
+                "nominal": -195.498037,
+                "support": -184.692081,
+                "witness": null
+              },
+              {
+                "nominal": -199.226682,
+                "support": -189.296706,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 94560,
+            "end": 94563,
+            "wrist": 49.737602,
+            "gap": 0.779117,
+            "contacts": [
+              {
+                "nominal": 3,
+                "support": 3.35,
+                "witness": {
+                  "i": 2,
+                  "edge": 0,
+                  "j": 49,
+                  "xyz": [
+                    -388.04395,
+                    751.360369,
+                    259.668943
+                  ]
+                }
+              },
+              {
+                "nominal": -150.906722,
+                "support": -137.873382,
+                "witness": null
+              },
+              {
+                "nominal": -153.263766,
+                "support": -139.806606,
+                "witness": null
+              },
+              {
+                "nominal": -149.282894,
+                "support": -140.48991,
+                "witness": null
+              },
+              {
+                "nominal": -152.658226,
+                "support": -143.85198,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 94564,
+            "end": 94567,
+            "wrist": 49.975955,
+            "gap": 1.47902,
+            "contacts": [
+              {
+                "nominal": 4,
+                "support": 4.35,
+                "witness": {
+                  "i": 2,
+                  "edge": 0,
+                  "j": 49,
+                  "xyz": [
+                    -357.642369,
+                    753.273728,
+                    210.892267
+                  ]
+                }
+              },
+              {
+                "nominal": -150.158298,
+                "support": -136.693451,
+                "witness": null
+              },
+              {
+                "nominal": -151.88203,
+                "support": -139.149407,
+                "witness": null
+              },
+              {
+                "nominal": -96.302355,
+                "support": -87.520055,
+                "witness": null
+              },
+              {
+                "nominal": -98.558146,
+                "support": -89.751899,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 94568,
+            "end": 94571,
+            "wrist": 50.138203,
+            "gap": -6.049355,
+            "contacts": [
+              {
+                "nominal": 5,
+                "support": 5.35,
+                "witness": {
+                  "i": 2,
+                  "edge": 0,
+                  "j": 33,
+                  "xyz": [
+                    -344.027991,
+                    763.669335,
+                    138.274605
+                  ]
+                }
+              },
+              {
+                "nominal": -164.966981,
+                "support": -157.789306,
+                "witness": null
+              },
+              {
+                "nominal": -166.015154,
+                "support": -158.596049,
+                "witness": null
+              },
+              {
+                "nominal": -43.293118,
+                "support": -34.510818,
+                "witness": null
+              },
+              {
+                "nominal": -44.454726,
+                "support": -35.64848,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 94572,
+            "end": 94575,
+            "wrist": 50.096184,
+            "gap": -3.827595,
+            "contacts": [
+              {
+                "nominal": 6,
+                "support": 6.35,
+                "witness": {
+                  "i": 0,
+                  "edge": 0,
+                  "j": 32,
+                  "xyz": [
+                    -301.067458,
+                    782.76587,
+                    116.510552
+                  ]
+                }
+              },
+              {
+                "nominal": -188.853951,
+                "support": -181.676276,
+                "witness": null
+              },
+              {
+                "nominal": -188.387407,
+                "support": -180.968302,
+                "witness": null
+              },
+              {
+                "nominal": 3.014129,
+                "support": 10.050711,
+                "witness": {
+                  "i": 20,
+                  "edge": 1,
+                  "j": 37,
+                  "xyz": [
+                    -286.813188,
+                    783.084032,
+                    29.430608
+                  ]
+                }
+              },
+              {
+                "nominal": 3.004311,
+                "support": 10.013265,
+                "witness": {
+                  "i": 20,
+                  "edge": 1,
+                  "j": 37,
+                  "xyz": [
+                    -286.707611,
+                    783.076262,
+                    29.432619
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "t": 94576,
+            "end": 94576,
+            "wrist": 49.617844,
+            "gap": -2.256535,
+            "contacts": [
+              {
+                "nominal": 6,
+                "support": 6.35,
+                "witness": {
+                  "i": 0,
+                  "edge": 0,
+                  "j": 32,
+                  "xyz": [
+                    -246.653344,
+                    791.24173,
+                    115.965055
+                  ]
+                }
+              },
+              {
+                "nominal": -160.829206,
+                "support": -150.734099,
+                "witness": null
+              },
+              {
+                "nominal": -160.457229,
+                "support": -149.226474,
+                "witness": null
+              },
+              {
+                "nominal": 8.739191,
+                "support": 8.739194,
+                "witness": {
+                  "i": 8,
+                  "edge": 1,
+                  "j": 40,
+                  "xyz": [
+                    -278.570794,
+                    791.446017,
+                    18.480142
+                  ]
+                }
+              },
+              {
+                "nominal": 8.739191,
+                "support": 8.739194,
+                "witness": {
+                  "i": 8,
+                  "edge": 1,
+                  "j": 40,
+                  "xyz": [
+                    -279.305012,
+                    791.443984,
+                    18.53779
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hand": 19,
+        "ids": [
+          "stack.Donnie.39",
+          "stack.Sal.1"
+        ],
+        "rolls": [
+          "roll.You.0",
+          "roll.Vince.0"
+        ],
+        "touch": 104588,
+        "release": 104620,
+        "maxWrist": 55.08669331551764,
+        "maxStack": 59.00000003040735,
+        "maxPad": 17.55158938441603,
+        "maxHold": 6.078148434917607,
+        "poses": [
+          {
+            "t": 104557,
+            "end": 104587,
+            "wrist": 0,
+            "gap": null,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 1,
+                  "j": 40,
+                  "xyz": [
+                    -473.716134,
+                    806,
+                    -348.21057
+                  ]
+                }
+              },
+              {
+                "nominal": -593.215925,
+                "support": -533.130648,
+                "witness": null
+              },
+              {
+                "nominal": -591.162919,
+                "support": -525.024858,
+                "witness": null
+              },
+              {
+                "nominal": -299.393088,
+                "support": -279.275942,
+                "witness": null
+              },
+              {
+                "nominal": -297.173337,
+                "support": -274.865384,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 104588,
+            "end": 104591,
+            "wrist": 54.3153,
+            "gap": 0.499928,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 1,
+                  "j": 40,
+                  "xyz": [
+                    -473.716134,
+                    806,
+                    -348.21057
+                  ]
+                }
+              },
+              {
+                "nominal": -593.215925,
+                "support": -533.130648,
+                "witness": null
+              },
+              {
+                "nominal": -591.162919,
+                "support": -525.024858,
+                "witness": null
+              },
+              {
+                "nominal": -299.393088,
+                "support": -279.275942,
+                "witness": null
+              },
+              {
+                "nominal": -297.173337,
+                "support": -274.865384,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 104592,
+            "end": 104595,
+            "wrist": 47.16905,
+            "gap": 0.500003,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 1,
+                  "j": 40,
+                  "xyz": [
+                    -464.213398,
+                    797.428571,
+                    -302.533029
+                  ]
+                }
+              },
+              {
+                "nominal": -548.750608,
+                "support": -497.555523,
+                "witness": null
+              },
+              {
+                "nominal": -546.667789,
+                "support": -490.134422,
+                "witness": null
+              },
+              {
+                "nominal": -257.907964,
+                "support": -243.700817,
+                "witness": null
+              },
+              {
+                "nominal": -255.625574,
+                "support": -239.974947,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 104596,
+            "end": 104599,
+            "wrist": 47.168702,
+            "gap": 0.499998,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 1,
+                  "j": 40,
+                  "xyz": [
+                    -454.710877,
+                    788.857143,
+                    -256.855636
+                  ]
+                }
+              },
+              {
+                "nominal": -504.656852,
+                "support": -461.980657,
+                "witness": null
+              },
+              {
+                "nominal": -502.540733,
+                "support": -455.244244,
+                "witness": null
+              },
+              {
+                "nominal": -218.243567,
+                "support": -208.125952,
+                "witness": null
+              },
+              {
+                "nominal": -215.894794,
+                "support": -205.08477,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 104600,
+            "end": 104603,
+            "wrist": 47.168434,
+            "gap": 0.500037,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 1,
+                  "j": 40,
+                  "xyz": [
+                    -445.208569,
+                    780.285714,
+                    -211.178391
+                  ]
+                }
+              },
+              {
+                "nominal": -461.034101,
+                "support": -426.406051,
+                "witness": null
+              },
+              {
+                "nominal": -458.880766,
+                "support": -420.354326,
+                "witness": null
+              },
+              {
+                "nominal": -181.363195,
+                "support": -172.551345,
+                "witness": null
+              },
+              {
+                "nominal": -179.00488,
+                "support": -170.194852,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 104604,
+            "end": 104607,
+            "wrist": 47.01006,
+            "gap": 0.500058,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 1,
+                  "j": 40,
+                  "xyz": [
+                    -428.127782,
+                    771.714286,
+                    -166.50671
+                  ]
+                }
+              },
+              {
+                "nominal": -414.469087,
+                "support": -385.472273,
+                "witness": null
+              },
+              {
+                "nominal": -412.290277,
+                "support": -379.984525,
+                "witness": null
+              },
+              {
+                "nominal": -140.429417,
+                "support": -131.617567,
+                "witness": null
+              },
+              {
+                "nominal": -138.634441,
+                "support": -129.82505,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 104608,
+            "end": 104611,
+            "wrist": 46.808969,
+            "gap": 0.499964,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 1,
+                  "j": 40,
+                  "xyz": [
+                    -400.720818,
+                    763.142857,
+                    -122.406627
+                  ]
+                }
+              },
+              {
+                "nominal": -362.623337,
+                "support": -336.745365,
+                "witness": null
+              },
+              {
+                "nominal": -360.437503,
+                "support": -331.671339,
+                "witness": null
+              },
+              {
+                "nominal": -91.70251,
+                "support": -82.89066,
+                "witness": null
+              },
+              {
+                "nominal": -90.321255,
+                "support": -81.511864,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 104612,
+            "end": 104615,
+            "wrist": 49.67128,
+            "gap": 0.499935,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 1,
+                  "j": 40,
+                  "xyz": [
+                    -372.252014,
+                    754.571429,
+                    -76.879008
+                  ]
+                }
+              },
+              {
+                "nominal": -309.021898,
+                "support": -286.303386,
+                "witness": null
+              },
+              {
+                "nominal": -306.827157,
+                "support": -281.654104,
+                "witness": null
+              },
+              {
+                "nominal": -41.26053,
+                "support": -32.44868,
+                "witness": null
+              },
+              {
+                "nominal": -40.30402,
+                "support": -32.119615,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 104616,
+            "end": 104619,
+            "wrist": 55.086693,
+            "gap": 0.500058,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 1,
+                  "j": 40,
+                  "xyz": [
+                    -350.868344,
+                    746,
+                    -29.779413
+                  ]
+                }
+              },
+              {
+                "nominal": -258.464714,
+                "support": -240.483265,
+                "witness": null
+              },
+              {
+                "nominal": -256.235301,
+                "support": -236.382836,
+                "witness": null
+              },
+              {
+                "nominal": 4.559591,
+                "support": 9.075712,
+                "witness": {
+                  "i": 24,
+                  "edge": 1,
+                  "j": 51,
+                  "xyz": [
+                    -284.370162,
+                    752.076845,
+                    -13.949604
+                  ]
+                }
+              },
+              {
+                "nominal": 4.967248,
+                "support": 4.455312,
+                "witness": {
+                  "i": 24,
+                  "edge": 1,
+                  "j": 53,
+                  "xyz": [
+                    -288.356265,
+                    746.14989,
+                    -8.052281
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "t": 104620,
+            "end": 104620,
+            "wrist": 54.991987,
+            "gap": 0.500001,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 1,
+                  "j": 40,
+                  "xyz": [
+                    -292.232269,
+                    746,
+                    -23.236419
+                  ]
+                }
+              },
+              {
+                "nominal": -221.029952,
+                "support": -197.642239,
+                "witness": null
+              },
+              {
+                "nominal": -218.994536,
+                "support": -196.452968,
+                "witness": null
+              },
+              {
+                "nominal": 12,
+                "support": 12.350002,
+                "witness": {
+                  "i": 0,
+                  "edge": 1,
+                  "j": 4,
+                  "xyz": [
+                    -294.399432,
+                    751.847338,
+                    29.269225
+                  ]
+                }
+              },
+              {
+                "nominal": 6,
+                "support": 6.350002,
+                "witness": {
+                  "i": 0,
+                  "edge": 1,
+                  "j": 31,
+                  "xyz": [
+                    -287.83681,
+                    745.82883,
+                    23.637377
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hand": 20,
+        "ids": [
+          "stack.Sal.5",
+          "stack.Sal.13"
+        ],
+        "rolls": [
+          "roll.You.0",
+          "roll.Vince.0"
+        ],
+        "touch": 110712,
+        "release": 110760,
+        "maxWrist": 53.928473216498155,
+        "maxStack": 56.03736287225112,
+        "maxPad": 17.99438691100258,
+        "maxHold": 6.8214905968696256,
+        "poses": [
+          {
+            "t": 110681,
+            "end": 110711,
+            "wrist": 0,
+            "gap": null,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 1,
+                  "j": 37,
+                  "xyz": [
+                    -471.950051,
+                    782,
+                    -349.53953
+                  ]
+                }
+              },
+              {
+                "nominal": -592.621595,
+                "support": -529.633445,
+                "witness": null
+              },
+              {
+                "nominal": -591.623685,
+                "support": -525.382353,
+                "witness": null
+              },
+              {
+                "nominal": -298.366485,
+                "support": -276.896888,
+                "witness": null
+              },
+              {
+                "nominal": -296.581081,
+                "support": -268.600512,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 110712,
+            "end": 110715,
+            "wrist": 53.928473,
+            "gap": 0.499934,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 1,
+                  "j": 37,
+                  "xyz": [
+                    -471.950051,
+                    782,
+                    -349.53953
+                  ]
+                }
+              },
+              {
+                "nominal": -592.621595,
+                "support": -529.633445,
+                "witness": null
+              },
+              {
+                "nominal": -591.623685,
+                "support": -525.382353,
+                "witness": null
+              },
+              {
+                "nominal": -298.366485,
+                "support": -276.896888,
+                "witness": null
+              },
+              {
+                "nominal": -296.581081,
+                "support": -268.600512,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 110716,
+            "end": 110719,
+            "wrist": 34.856419,
+            "gap": 0.500001,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 1,
+                  "j": 37,
+                  "xyz": [
+                    -465.07297,
+                    778.727273,
+                    -315.340733
+                  ]
+                }
+              },
+              {
+                "nominal": -559.363375,
+                "support": -503.34232,
+                "witness": null
+              },
+              {
+                "nominal": -558.266967,
+                "support": -491.183556,
+                "witness": null
+              },
+              {
+                "nominal": -267.171528,
+                "support": -250.605763,
+                "witness": null
+              },
+              {
+                "nominal": -265.115376,
+                "support": -243.462289,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 110720,
+            "end": 110723,
+            "wrist": 34.856227,
+            "gap": 0.499998,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 1,
+                  "j": 37,
+                  "xyz": [
+                    -458.195984,
+                    775.454545,
+                    -281.142001
+                  ]
+                }
+              },
+              {
+                "nominal": -526.303297,
+                "support": -477.05131,
+                "witness": null
+              },
+              {
+                "nominal": -525.097057,
+                "support": -462.738631,
+                "witness": null
+              },
+              {
+                "nominal": -236.881289,
+                "support": -224.314754,
+                "witness": null
+              },
+              {
+                "nominal": -234.498841,
+                "support": -218.324182,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 110724,
+            "end": 110727,
+            "wrist": 35.771931,
+            "gap": 0.500025,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 1,
+                  "j": 37,
+                  "xyz": [
+                    -451.43719,
+                    772.181818,
+                    -246.888232
+                  ]
+                }
+              },
+              {
+                "nominal": -493.494054,
+                "support": -450.820483,
+                "witness": null
+              },
+              {
+                "nominal": -492.16331,
+                "support": -437.66629,
+                "witness": null
+              },
+              {
+                "nominal": -207.886651,
+                "support": -198.083926,
+                "witness": null
+              },
+              {
+                "nominal": -205.105997,
+                "support": -193.251841,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 110728,
+            "end": 110731,
+            "wrist": 37.047963,
+            "gap": 0.500048,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 1,
+                  "j": 37,
+                  "xyz": [
+                    -444.907797,
+                    768.909091,
+                    -212.571487
+                  ]
+                }
+              },
+              {
+                "nominal": -461.046555,
+                "support": -424.733179,
+                "witness": null
+              },
+              {
+                "nominal": -459.572927,
+                "support": -412.746582,
+                "witness": null
+              },
+              {
+                "nominal": -180.809932,
+                "support": -171.996622,
+                "witness": null
+              },
+              {
+                "nominal": -177.54779,
+                "support": -168.332133,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 110732,
+            "end": 110735,
+            "wrist": 36.999878,
+            "gap": 0.500038,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 1,
+                  "j": 37,
+                  "xyz": [
+                    -438.496911,
+                    765.636364,
+                    -178.259746
+                  ]
+                }
+              },
+              {
+                "nominal": -429.033568,
+                "support": -398.742892,
+                "witness": null
+              },
+              {
+                "nominal": -427.396984,
+                "support": -387.927112,
+                "witness": null
+              },
+              {
+                "nominal": -154.819645,
+                "support": -146.006335,
+                "witness": null
+              },
+              {
+                "nominal": -152.279666,
+                "support": -143.512663,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 110736,
+            "end": 110739,
+            "wrist": 35.738581,
+            "gap": 0.50004,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 1,
+                  "j": 37,
+                  "xyz": [
+                    -431.870371,
+                    762.363636,
+                    -144.012594
+                  ]
+                }
+              },
+              {
+                "nominal": -397.392927,
+                "support": -372.620962,
+                "witness": null
+              },
+              {
+                "nominal": -395.573627,
+                "support": -362.967224,
+                "witness": null
+              },
+              {
+                "nominal": -128.697715,
+                "support": -119.884405,
+                "witness": null
+              },
+              {
+                "nominal": -127.319779,
+                "support": -118.552775,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 110740,
+            "end": 110743,
+            "wrist": 34.869735,
+            "gap": 0.500044,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 1,
+                  "j": 37,
+                  "xyz": [
+                    -424.994345,
+                    759.090909,
+                    -109.815909
+                  ]
+                }
+              },
+              {
+                "nominal": -366.175039,
+                "support": -346.331961,
+                "witness": null
+              },
+              {
+                "nominal": -364.149694,
+                "support": -337.831072,
+                "witness": null
+              },
+              {
+                "nominal": -102.408715,
+                "support": -93.595405,
+                "witness": null
+              },
+              {
+                "nominal": -102.183627,
+                "support": -93.416623,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 110744,
+            "end": 110747,
+            "wrist": 34.869593,
+            "gap": 0.500049,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 1,
+                  "j": 37,
+                  "xyz": [
+                    -418.118411,
+                    755.818182,
+                    -75.619292
+                  ]
+                }
+              },
+              {
+                "nominal": -335.614731,
+                "support": -320.043074,
+                "witness": null
+              },
+              {
+                "nominal": -333.352116,
+                "support": -312.695034,
+                "witness": null
+              },
+              {
+                "nominal": -76.119828,
+                "support": -67.306518,
+                "witness": null
+              },
+              {
+                "nominal": -77.047589,
+                "support": -68.280585,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 110748,
+            "end": 110751,
+            "wrist": 33.780723,
+            "gap": 0.500009,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 1,
+                  "j": 37,
+                  "xyz": [
+                    -399.414251,
+                    752.545455,
+                    -42.709846
+                  ]
+                }
+              },
+              {
+                "nominal": -298.660549,
+                "support": -285.159636,
+                "witness": null
+              },
+              {
+                "nominal": -296.2754,
+                "support": -278.572276,
+                "witness": null
+              },
+              {
+                "nominal": -41.23639,
+                "support": -32.50269,
+                "witness": null
+              },
+              {
+                "nominal": -42.924831,
+                "support": -35.159123,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 110752,
+            "end": 110755,
+            "wrist": 34.206418,
+            "gap": 0.499993,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 1,
+                  "j": 37,
+                  "xyz": [
+                    -367.379265,
+                    749.272727,
+                    -9.725871
+                  ]
+                }
+              },
+              {
+                "nominal": -252.695096,
+                "support": -239.660487,
+                "witness": null
+              },
+              {
+                "nominal": -250.337445,
+                "support": -233.452086,
+                "witness": null
+              },
+              {
+                "nominal": 4.26276,
+                "support": 10.871234,
+                "witness": {
+                  "i": 24,
+                  "edge": 1,
+                  "j": 265,
+                  "xyz": [
+                    -298.499999,
+                    755.322082,
+                    3.854585
+                  ]
+                }
+              },
+              {
+                "nominal": 2.195359,
+                "support": 5.891824,
+                "witness": {
+                  "i": 24,
+                  "edge": 1,
+                  "j": 265,
+                  "xyz": [
+                    -298.499999,
+                    749.35149,
+                    1.64508
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "t": 110756,
+            "end": 110759,
+            "wrist": 45.907668,
+            "gap": 0.500035,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 1,
+                  "j": 37,
+                  "xyz": [
+                    -341.561369,
+                    746,
+                    25.377405
+                  ]
+                }
+              },
+              {
+                "nominal": -209.426609,
+                "support": -197.799662,
+                "witness": null
+              },
+              {
+                "nominal": -206.972432,
+                "support": -192.233359,
+                "witness": null
+              },
+              {
+                "nominal": 12,
+                "support": 12.215115,
+                "witness": {
+                  "i": 8,
+                  "edge": 1,
+                  "j": 253,
+                  "xyz": [
+                    -298.5,
+                    752.191304,
+                    20.784659
+                  ]
+                }
+              },
+              {
+                "nominal": 6,
+                "support": 6.241816,
+                "witness": {
+                  "i": 8,
+                  "edge": 1,
+                  "j": 253,
+                  "xyz": [
+                    -298.5,
+                    746.199104,
+                    18.587264
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "t": 110760,
+            "end": 110760,
+            "wrist": 51.293959,
+            "gap": 0.499832,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 1,
+                  "j": 37,
+                  "xyz": [
+                    -285.527795,
+                    746,
+                    24.725804
+                  ]
+                }
+              },
+              {
+                "nominal": -175.235071,
+                "support": -153.766469,
+                "witness": null
+              },
+              {
+                "nominal": -173.89375,
+                "support": -151.117019,
+                "witness": null
+              },
+              {
+                "nominal": 12,
+                "support": 12.350002,
+                "witness": {
+                  "i": 5,
+                  "edge": 1,
+                  "j": 32,
+                  "xyz": [
+                    -278.723778,
+                    752.35,
+                    29.988573
+                  ]
+                }
+              },
+              {
+                "nominal": 6,
+                "support": 6.350002,
+                "witness": {
+                  "i": 5,
+                  "edge": 1,
+                  "j": 31,
+                  "xyz": [
+                    -283.377316,
+                    746.35,
+                    24.185248
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tier": "film",
+    "dims": [
+      [
+        108,
+        134.96612,
+        6.35,
+        63.281152
+      ],
+      [
+        480,
+        66.000007,
+        54.000005,
+        54.000001
+      ]
+    ],
+    "events": [
+      {
+        "hand": 15,
+        "ids": [
+          "stack.Donnie.6",
+          "stack.Sal.14"
+        ],
+        "rolls": [
+          "roll.You.0",
+          "roll.Vince.0"
+        ],
+        "touch": 83512,
+        "release": 83544,
+        "maxWrist": 49.67644179724028,
+        "maxStack": 54.7103585151021,
+        "maxPad": 9.824791175769786,
+        "maxHold": 0.10271117555427817,
+        "poses": [
+          {
+            "t": 83497,
+            "end": 83511,
+            "wrist": 0,
+            "gap": null,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 0,
+                  "j": 8,
+                  "xyz": [
+                    -458.328072,
+                    794,
+                    366.306727
+                  ]
+                }
+              },
+              {
+                "nominal": -195.816418,
+                "support": -183.249814,
+                "witness": null
+              },
+              {
+                "nominal": -195.716943,
+                "support": -183.696521,
+                "witness": null
+              },
+              {
+                "nominal": -281.483942,
+                "support": -258.046012,
+                "witness": null
+              },
+              {
+                "nominal": -287.691696,
+                "support": -269.619744,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 83512,
+            "end": 83515,
+            "wrist": 44.55203,
+            "gap": 0.499921,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 6,
+                  "edge": 0,
+                  "j": 8,
+                  "xyz": [
+                    -458.328072,
+                    794,
+                    366.306727
+                  ]
+                }
+              },
+              {
+                "nominal": -195.816418,
+                "support": -183.249814,
+                "witness": null
+              },
+              {
+                "nominal": -195.716943,
+                "support": -183.696521,
+                "witness": null
+              },
+              {
+                "nominal": -281.483942,
+                "support": -258.046012,
+                "witness": null
+              },
+              {
+                "nominal": -287.691696,
+                "support": -269.619744,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 83516,
+            "end": 83519,
+            "wrist": 42.945561,
+            "gap": 0.500034,
+            "contacts": [
+              {
+                "nominal": 0.857143,
+                "support": 1.207143,
+                "witness": {
+                  "i": 2,
+                  "edge": 0,
+                  "j": 73,
+                  "xyz": [
+                    -432.642594,
+                    785.827822,
+                    347.13364
+                  ]
+                }
+              },
+              {
+                "nominal": -175.344794,
+                "support": -172.46632,
+                "witness": null
+              },
+              {
+                "nominal": -175.154907,
+                "support": -172.562951,
+                "witness": null
+              },
+              {
+                "nominal": -243.319003,
+                "support": -226.009996,
+                "witness": null
+              },
+              {
+                "nominal": -249.277424,
+                "support": -235.666224,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 83520,
+            "end": 83523,
+            "wrist": 42.946069,
+            "gap": 0.500031,
+            "contacts": [
+              {
+                "nominal": 1.714286,
+                "support": 2.064286,
+                "witness": {
+                  "i": 2,
+                  "edge": 1,
+                  "j": 76,
+                  "xyz": [
+                    -424.027662,
+                    777.655644,
+                    303.117858
+                  ]
+                }
+              },
+              {
+                "nominal": -161.87259,
+                "support": -161.683042,
+                "witness": null
+              },
+              {
+                "nominal": -161.739233,
+                "support": -161.429596,
+                "witness": null
+              },
+              {
+                "nominal": -206.418765,
+                "support": -193.974072,
+                "witness": null
+              },
+              {
+                "nominal": -212.14433,
+                "support": -201.712784,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 83524,
+            "end": 83527,
+            "wrist": 42.946504,
+            "gap": 0.500031,
+            "contacts": [
+              {
+                "nominal": 2.571429,
+                "support": 2.921428,
+                "witness": {
+                  "i": 2,
+                  "edge": 1,
+                  "j": 76,
+                  "xyz": [
+                    -412.876289,
+                    769.483465,
+                    262.335707
+                  ]
+                }
+              },
+              {
+                "nominal": -156.895481,
+                "support": -150.899979,
+                "witness": null
+              },
+              {
+                "nominal": -156.989925,
+                "support": -150.296457,
+                "witness": null
+              },
+              {
+                "nominal": -171.469144,
+                "support": -161.93824,
+                "witness": null
+              },
+              {
+                "nominal": -176.971753,
+                "support": -167.759421,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 83528,
+            "end": 83531,
+            "wrist": 43.116615,
+            "gap": 0.585024,
+            "contacts": [
+              {
+                "nominal": 3.428571,
+                "support": 3.778571,
+                "witness": {
+                  "i": 2,
+                  "edge": 1,
+                  "j": 76,
+                  "xyz": [
+                    -394.639377,
+                    762.52105,
+                    220.657628
+                  ]
+                }
+              },
+              {
+                "nominal": -155.191009,
+                "support": -133.031377,
+                "witness": null
+              },
+              {
+                "nominal": -155.728418,
+                "support": -132.531619,
+                "witness": null
+              },
+              {
+                "nominal": -132.724739,
+                "support": -123.579303,
+                "witness": null
+              },
+              {
+                "nominal": -136.891864,
+                "support": -127.679532,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 83532,
+            "end": 83535,
+            "wrist": 43.480289,
+            "gap": 1.068003,
+            "contacts": [
+              {
+                "nominal": 4.285714,
+                "support": 4.635714,
+                "witness": {
+                  "i": 2,
+                  "edge": 1,
+                  "j": 76,
+                  "xyz": [
+                    -366.856759,
+                    760.957171,
+                    178.512553
+                  ]
+                }
+              },
+              {
+                "nominal": -157.325618,
+                "support": -145.614963,
+                "witness": null
+              },
+              {
+                "nominal": -158.551321,
+                "support": -148.554523,
+                "witness": null
+              },
+              {
+                "nominal": -86.270774,
+                "support": -77.125339,
+                "witness": null
+              },
+              {
+                "nominal": -89.015211,
+                "support": -79.802879,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 83536,
+            "end": 83539,
+            "wrist": 43.692635,
+            "gap": -6.483757,
+            "contacts": [
+              {
+                "nominal": 5.142857,
+                "support": 5.492857,
+                "witness": {
+                  "i": 2,
+                  "edge": 1,
+                  "j": 76,
+                  "xyz": [
+                    -338.217188,
+                    767.235899,
+                    137.714071
+                  ]
+                }
+              },
+              {
+                "nominal": -170.321612,
+                "support": -162.679839,
+                "witness": null
+              },
+              {
+                "nominal": -171.254444,
+                "support": -162.989066,
+                "witness": null
+              },
+              {
+                "nominal": -39.884768,
+                "support": -30.965911,
+                "witness": null
+              },
+              {
+                "nominal": -41.29602,
+                "support": -32.222602,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 83540,
+            "end": 83543,
+            "wrist": 43.610886,
+            "gap": -3.06644,
+            "contacts": [
+              {
+                "nominal": 6,
+                "support": 6.35,
+                "witness": {
+                  "i": 0,
+                  "edge": 0,
+                  "j": 72,
+                  "xyz": [
+                    -302.330242,
+                    781.789152,
+                    115.973773
+                  ]
+                }
+              },
+              {
+                "nominal": -189.988431,
+                "support": -182.346657,
+                "witness": null
+              },
+              {
+                "nominal": -188.637475,
+                "support": -180.371067,
+                "witness": null
+              },
+              {
+                "nominal": 0.279297,
+                "support": 7.949021,
+                "witness": {
+                  "i": 56,
+                  "edge": 1,
+                  "j": 16,
+                  "xyz": [
+                    -289.802082,
+                    782.099956,
+                    30.075815
+                  ]
+                }
+              },
+              {
+                "nominal": 0.357271,
+                "support": 7.978004,
+                "witness": {
+                  "i": 56,
+                  "edge": 1,
+                  "j": 16,
+                  "xyz": [
+                    -289.466109,
+                    782.067572,
+                    30.149739
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "t": 83544,
+            "end": 83544,
+            "wrist": 49.676442,
+            "gap": -2.351849,
+            "contacts": [
+              {
+                "nominal": 6,
+                "support": 6.35,
+                "witness": {
+                  "i": 0,
+                  "edge": 0,
+                  "j": 72,
+                  "xyz": [
+                    -248.210556,
+                    789.779401,
+                    115.311299
+                  ]
+                }
+              },
+              {
+                "nominal": -161.753902,
+                "support": -151.916014,
+                "witness": null
+              },
+              {
+                "nominal": -160.721453,
+                "support": -148.413092,
+                "witness": null
+              },
+              {
+                "nominal": 10.191893,
+                "support": 10.191895,
+                "witness": {
+                  "i": 16,
+                  "edge": 1,
+                  "j": 19,
+                  "xyz": [
+                    -292.676855,
+                    789.951043,
+                    21.412097
+                  ]
+                }
+              },
+              {
+                "nominal": 10.191893,
+                "support": 10.191895,
+                "witness": {
+                  "i": 16,
+                  "edge": 1,
+                  "j": 20,
+                  "xyz": [
+                    -295.938512,
+                    789.956697,
+                    20.506056
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hand": 17,
+        "ids": [
+          "stack.You.12",
+          "stack.Donnie.12"
+        ],
+        "rolls": [
+          "roll.You.0",
+          "roll.Vince.0"
+        ],
+        "touch": 94548,
+        "release": 94576,
+        "maxWrist": 50.19135332597094,
+        "maxStack": 57.70320752350749,
+        "maxPad": 10.926163069259848,
+        "maxHold": 0.10271117555427817,
+        "poses": [
+          {
+            "t": 94533,
+            "end": 94547,
+            "wrist": 0,
+            "gap": null,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 10,
+                  "edge": 0,
+                  "j": 8,
+                  "xyz": [
+                    -459.946925,
+                    764,
+                    364.243172
+                  ]
+                }
+              },
+              {
+                "nominal": -195.132324,
+                "support": -181.947391,
+                "witness": null
+              },
+              {
+                "nominal": -198.942718,
+                "support": -186.548662,
+                "witness": null
+              },
+              {
+                "nominal": -282.699409,
+                "support": -259.170961,
+                "witness": null
+              },
+              {
+                "nominal": -286.807246,
+                "support": -266.395565,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 94548,
+            "end": 94551,
+            "wrist": 42.740221,
+            "gap": 0.499919,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 10,
+                  "edge": 0,
+                  "j": 8,
+                  "xyz": [
+                    -459.946925,
+                    764,
+                    364.243172
+                  ]
+                }
+              },
+              {
+                "nominal": -195.132324,
+                "support": -181.947391,
+                "witness": null
+              },
+              {
+                "nominal": -198.942718,
+                "support": -186.548662,
+                "witness": null
+              },
+              {
+                "nominal": -282.699409,
+                "support": -259.170961,
+                "witness": null
+              },
+              {
+                "nominal": -286.807246,
+                "support": -266.395565,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 94552,
+            "end": 94555,
+            "wrist": 49.668982,
+            "gap": 0.50003,
+            "contacts": [
+              {
+                "nominal": 1,
+                "support": 1.35,
+                "witness": {
+                  "i": 2,
+                  "edge": 0,
+                  "j": 97,
+                  "xyz": [
+                    -420.383855,
+                    759.465792,
+                    355.095661
+                  ]
+                }
+              },
+              {
+                "nominal": -171.637854,
+                "support": -169.547894,
+                "witness": null
+              },
+              {
+                "nominal": -175.110303,
+                "support": -173.259816,
+                "witness": null
+              },
+              {
+                "nominal": -238.021381,
+                "support": -221.576774,
+                "witness": null
+              },
+              {
+                "nominal": -241.949849,
+                "support": -227.489515,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 94556,
+            "end": 94559,
+            "wrist": 49.669622,
+            "gap": 0.500029,
+            "contacts": [
+              {
+                "nominal": 2,
+                "support": 2.35,
+                "witness": {
+                  "i": 2,
+                  "edge": 0,
+                  "j": 97,
+                  "xyz": [
+                    -407.651942,
+                    754.931584,
+                    307.952192
+                  ]
+                }
+              },
+              {
+                "nominal": -158.182688,
+                "support": -157.148678,
+                "witness": null
+              },
+              {
+                "nominal": -161.16058,
+                "support": -159.971251,
+                "witness": null
+              },
+              {
+                "nominal": -195.212304,
+                "support": -183.982706,
+                "witness": null
+              },
+              {
+                "nominal": -198.93543,
+                "support": -188.583579,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 94560,
+            "end": 94563,
+            "wrist": 49.770808,
+            "gap": 0.585022,
+            "contacts": [
+              {
+                "nominal": 3,
+                "support": 3.35,
+                "witness": {
+                  "i": 2,
+                  "edge": 0,
+                  "j": 97,
+                  "xyz": [
+                    -387.835679,
+                    751.607139,
+                    259.903918
+                  ]
+                }
+              },
+              {
+                "nominal": -150.626559,
+                "support": -137.665111,
+                "witness": null
+              },
+              {
+                "nominal": -152.983097,
+                "support": -139.598335,
+                "witness": null
+              },
+              {
+                "nominal": -149.251956,
+                "support": -140.079773,
+                "witness": null
+              },
+              {
+                "nominal": -152.629935,
+                "support": -143.437517,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 94564,
+            "end": 94567,
+            "wrist": 50.02468,
+            "gap": 1.068005,
+            "contacts": [
+              {
+                "nominal": 4,
+                "support": 4.35,
+                "witness": {
+                  "i": 2,
+                  "edge": 0,
+                  "j": 97,
+                  "xyz": [
+                    -358.473654,
+                    753.68123,
+                    211.384094
+                  ]
+                }
+              },
+              {
+                "nominal": -150.48572,
+                "support": -136.240353,
+                "witness": null
+              },
+              {
+                "nominal": -152.207351,
+                "support": -138.723358,
+                "witness": null
+              },
+              {
+                "nominal": -97.265103,
+                "support": -88.107253,
+                "witness": null
+              },
+              {
+                "nominal": -99.51913,
+                "support": -90.326712,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 94568,
+            "end": 94571,
+            "wrist": 50.191353,
+            "gap": -6.483758,
+            "contacts": [
+              {
+                "nominal": 5,
+                "support": 5.35,
+                "witness": {
+                  "i": 2,
+                  "edge": 1,
+                  "j": 76,
+                  "xyz": [
+                    -341.003032,
+                    763.597928,
+                    145.795868
+                  ]
+                }
+              },
+              {
+                "nominal": -165.619528,
+                "support": -157.911,
+                "witness": null
+              },
+              {
+                "nominal": -166.709496,
+                "support": -158.767201,
+                "witness": null
+              },
+              {
+                "nominal": -45.37364,
+                "support": -36.255952,
+                "witness": null
+              },
+              {
+                "nominal": -46.521675,
+                "support": -37.35122,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 94572,
+            "end": 94575,
+            "wrist": 50.144447,
+            "gap": -3.06644,
+            "contacts": [
+              {
+                "nominal": 6,
+                "support": 6.35,
+                "witness": {
+                  "i": 0,
+                  "edge": 0,
+                  "j": 72,
+                  "xyz": [
+                    -303.890077,
+                    781.797641,
+                    117.205396
+                  ]
+                }
+              },
+              {
+                "nominal": -189.915586,
+                "support": -182.207058,
+                "witness": null
+              },
+              {
+                "nominal": -189.503459,
+                "support": -181.561163,
+                "witness": null
+              },
+              {
+                "nominal": 0.303185,
+                "support": 7.973281,
+                "witness": {
+                  "i": 56,
+                  "edge": 1,
+                  "j": 16,
+                  "xyz": [
+                    -289.743246,
+                    782.096193,
+                    30.087297
+                  ]
+                }
+              },
+              {
+                "nominal": 0.315314,
+                "support": 7.978397,
+                "witness": {
+                  "i": 56,
+                  "edge": 1,
+                  "j": 16,
+                  "xyz": [
+                    -289.635921,
+                    782.084749,
+                    30.111755
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "t": 94576,
+            "end": 94576,
+            "wrist": 49.654971,
+            "gap": -2.351846,
+            "contacts": [
+              {
+                "nominal": 6,
+                "support": 6.35,
+                "witness": {
+                  "i": 0,
+                  "edge": 0,
+                  "j": 72,
+                  "xyz": [
+                    -249.779919,
+                    789.78789,
+                    116.573145
+                  ]
+                }
+              },
+              {
+                "nominal": -161.639055,
+                "support": -151.511077,
+                "witness": null
+              },
+              {
+                "nominal": -161.24413,
+                "support": -149.973304,
+                "witness": null
+              },
+              {
+                "nominal": 10.191893,
+                "support": 10.191895,
+                "witness": {
+                  "i": 16,
+                  "edge": 1,
+                  "j": 19,
+                  "xyz": [
+                    -292.953446,
+                    789.951495,
+                    21.358857
+                  ]
+                }
+              },
+              {
+                "nominal": 10.191893,
+                "support": 10.191895,
+                "witness": {
+                  "i": 16,
+                  "edge": 1,
+                  "j": 20,
+                  "xyz": [
+                    -294.049882,
+                    789.953358,
+                    21.086028
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hand": 19,
+        "ids": [
+          "stack.Donnie.39",
+          "stack.Sal.1"
+        ],
+        "rolls": [
+          "roll.You.0",
+          "roll.Vince.0"
+        ],
+        "touch": 104588,
+        "release": 104620,
+        "maxWrist": 55.416451273874536,
+        "maxStack": 59.00000002918972,
+        "maxPad": 17.423007744068443,
+        "maxHold": 6.078148436953392,
+        "poses": [
+          {
+            "t": 104557,
+            "end": 104587,
+            "wrist": 0,
+            "gap": null,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 10,
+                  "edge": 1,
+                  "j": 84,
+                  "xyz": [
+                    -473.721198,
+                    806,
+                    -348.214517
+                  ]
+                }
+              },
+              {
+                "nominal": -593.215925,
+                "support": -532.730459,
+                "witness": null
+              },
+              {
+                "nominal": -591.162919,
+                "support": -524.636245,
+                "witness": null
+              },
+              {
+                "nominal": -299.393088,
+                "support": -278.875754,
+                "witness": null
+              },
+              {
+                "nominal": -297.173337,
+                "support": -274.47677,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 104588,
+            "end": 104591,
+            "wrist": 54.297707,
+            "gap": 0.499928,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 10,
+                  "edge": 1,
+                  "j": 84,
+                  "xyz": [
+                    -473.721198,
+                    806,
+                    -348.214517
+                  ]
+                }
+              },
+              {
+                "nominal": -593.215925,
+                "support": -532.730459,
+                "witness": null
+              },
+              {
+                "nominal": -591.162919,
+                "support": -524.636245,
+                "witness": null
+              },
+              {
+                "nominal": -299.393088,
+                "support": -278.875754,
+                "witness": null
+              },
+              {
+                "nominal": -297.173337,
+                "support": -274.47677,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 104592,
+            "end": 104595,
+            "wrist": 47.380462,
+            "gap": 0.500003,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 10,
+                  "edge": 1,
+                  "j": 84,
+                  "xyz": [
+                    -464.015602,
+                    797.428571,
+                    -302.355973
+                  ]
+                }
+              },
+              {
+                "nominal": -548.49234,
+                "support": -496.884062,
+                "witness": null
+              },
+              {
+                "nominal": -546.409705,
+                "support": -489.475008,
+                "witness": null
+              },
+              {
+                "nominal": -257.638264,
+                "support": -243.029356,
+                "witness": null
+              },
+              {
+                "nominal": -255.355974,
+                "support": -239.315533,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 104596,
+            "end": 104599,
+            "wrist": 47.380117,
+            "gap": 0.499998,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 10,
+                  "edge": 1,
+                  "j": 84,
+                  "xyz": [
+                    -454.310221,
+                    788.857143,
+                    -256.497576
+                  ]
+                }
+              },
+              {
+                "nominal": -504.13589,
+                "support": -461.037925,
+                "witness": null
+              },
+              {
+                "nominal": -502.020119,
+                "support": -454.314031,
+                "witness": null
+              },
+              {
+                "nominal": -217.700167,
+                "support": -207.183219,
+                "witness": null
+              },
+              {
+                "nominal": -215.351444,
+                "support": -204.154557,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 104600,
+            "end": 104603,
+            "wrist": 47.379852,
+            "gap": 0.500037,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 10,
+                  "edge": 1,
+                  "j": 84,
+                  "xyz": [
+                    -444.605056,
+                    780.285714,
+                    -210.639327
+                  ]
+                }
+              },
+              {
+                "nominal": -460.245577,
+                "support": -425.192048,
+                "witness": null
+              },
+              {
+                "nominal": -458.09272,
+                "support": -419.153315,
+                "witness": null
+              },
+              {
+                "nominal": -180.549381,
+                "support": -171.337342,
+                "witness": null
+              },
+              {
+                "nominal": -178.19232,
+                "support": -168.993841,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 104604,
+            "end": 104607,
+            "wrist": 47.217188,
+            "gap": 0.500058,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 10,
+                  "edge": 1,
+                  "j": 84,
+                  "xyz": [
+                    -427.814352,
+                    771.714286,
+                    -165.677004
+                  ]
+                }
+              },
+              {
+                "nominal": -413.602785,
+                "support": -384.308395,
+                "witness": null
+              },
+              {
+                "nominal": -411.423461,
+                "support": -378.84275,
+                "witness": null
+              },
+              {
+                "nominal": -139.665728,
+                "support": -130.453689,
+                "witness": null
+              },
+              {
+                "nominal": -137.88128,
+                "support": -128.683276,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 104608,
+            "end": 104611,
+            "wrist": 46.972742,
+            "gap": 0.499964,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 10,
+                  "edge": 1,
+                  "j": 84,
+                  "xyz": [
+                    -401.477942,
+                    763.142857,
+                    -121.181678
+                  ]
+                }
+              },
+              {
+                "nominal": -362.054328,
+                "support": -336.182887,
+                "witness": null
+              },
+              {
+                "nominal": -359.864945,
+                "support": -331.152525,
+                "witness": null
+              },
+              {
+                "nominal": -91.54022,
+                "support": -82.328181,
+                "witness": null
+              },
+              {
+                "nominal": -90.191055,
+                "support": -80.993051,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 104612,
+            "end": 104615,
+            "wrist": 49.868786,
+            "gap": 0.499935,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 10,
+                  "edge": 1,
+                  "j": 84,
+                  "xyz": [
+                    -374.284578,
+                    754.571429,
+                    -75.339759
+                  ]
+                }
+              },
+              {
+                "nominal": -308.960056,
+                "support": -286.553665,
+                "witness": null
+              },
+              {
+                "nominal": -306.757583,
+                "support": -281.970948,
+                "witness": null
+              },
+              {
+                "nominal": -41.910998,
+                "support": -33.083427,
+                "witness": null
+              },
+              {
+                "nominal": -41.009477,
+                "support": -32.782008,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 104616,
+            "end": 104619,
+            "wrist": 54.413468,
+            "gap": 0.500058,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 10,
+                  "edge": 1,
+                  "j": 84,
+                  "xyz": [
+                    -353.682535,
+                    746,
+                    -28.070553
+                  ]
+                }
+              },
+              {
+                "nominal": -258.843201,
+                "support": -241.245766,
+                "witness": null
+              },
+              {
+                "nominal": -256.603054,
+                "support": -237.225525,
+                "witness": null
+              },
+              {
+                "nominal": 3.396901,
+                "support": 8.497352,
+                "witness": {
+                  "i": 60,
+                  "edge": 1,
+                  "j": 454,
+                  "xyz": [
+                    -298.499998,
+                    752.20293,
+                    2.228106
+                  ]
+                }
+              },
+              {
+                "nominal": 3.735945,
+                "support": 4.439469,
+                "witness": {
+                  "i": 60,
+                  "edge": 1,
+                  "j": 455,
+                  "xyz": [
+                    -298.499997,
+                    746.223051,
+                    3.424703
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "t": 104620,
+            "end": 104620,
+            "wrist": 55.416451,
+            "gap": 0.5,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 10,
+                  "edge": 1,
+                  "j": 84,
+                  "xyz": [
+                    -295.028082,
+                    746,
+                    -21.694418
+                  ]
+                }
+              },
+              {
+                "nominal": -220.997554,
+                "support": -195.419344,
+                "witness": null
+              },
+              {
+                "nominal": -218.945564,
+                "support": -194.230074,
+                "witness": null
+              },
+              {
+                "nominal": 12,
+                "support": 12.35,
+                "witness": {
+                  "i": 4,
+                  "edge": 1,
+                  "j": 433,
+                  "xyz": [
+                    -298.499999,
+                    751.863893,
+                    15.493809
+                  ]
+                }
+              },
+              {
+                "nominal": 6,
+                "support": 6.35,
+                "witness": {
+                  "i": 4,
+                  "edge": 1,
+                  "j": 433,
+                  "xyz": [
+                    -298.499999,
+                    745.861213,
+                    18.177919
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hand": 20,
+        "ids": [
+          "stack.Sal.5",
+          "stack.Sal.13"
+        ],
+        "rolls": [
+          "roll.You.0",
+          "roll.Vince.0"
+        ],
+        "touch": 110712,
+        "release": 110760,
+        "maxWrist": 53.90962752665392,
+        "maxStack": 55.579921564100054,
+        "maxPad": 17.61355346715242,
+        "maxHold": 6.82149052550481,
+        "poses": [
+          {
+            "t": 110681,
+            "end": 110711,
+            "wrist": 0,
+            "gap": null,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 10,
+                  "edge": 1,
+                  "j": 80,
+                  "xyz": [
+                    -471.949549,
+                    782,
+                    -349.539144
+                  ]
+                }
+              },
+              {
+                "nominal": -592.621595,
+                "support": -529.23678,
+                "witness": null
+              },
+              {
+                "nominal": -591.623685,
+                "support": -524.705406,
+                "witness": null
+              },
+              {
+                "nominal": -298.366485,
+                "support": -276.500223,
+                "witness": null
+              },
+              {
+                "nominal": -296.581081,
+                "support": -268.229526,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 110712,
+            "end": 110715,
+            "wrist": 53.909628,
+            "gap": 0.499934,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 10,
+                  "edge": 1,
+                  "j": 80,
+                  "xyz": [
+                    -471.949549,
+                    782,
+                    -349.539144
+                  ]
+                }
+              },
+              {
+                "nominal": -592.621595,
+                "support": -529.23678,
+                "witness": null
+              },
+              {
+                "nominal": -591.623685,
+                "support": -524.705406,
+                "witness": null
+              },
+              {
+                "nominal": -298.366485,
+                "support": -276.500223,
+                "witness": null
+              },
+              {
+                "nominal": -296.581081,
+                "support": -268.229526,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 110716,
+            "end": 110719,
+            "wrist": 34.901261,
+            "gap": 0.500001,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 10,
+                  "edge": 1,
+                  "j": 80,
+                  "xyz": [
+                    -464.944992,
+                    778.727273,
+                    -315.317638
+                  ]
+                }
+              },
+              {
+                "nominal": -559.280968,
+                "support": -502.830739,
+                "witness": null
+              },
+              {
+                "nominal": -558.185537,
+                "support": -490.4839,
+                "witness": null
+              },
+              {
+                "nominal": -267.073065,
+                "support": -250.094183,
+                "witness": null
+              },
+              {
+                "nominal": -265.018477,
+                "support": -242.973607,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 110720,
+            "end": 110723,
+            "wrist": 34.901069,
+            "gap": 0.499998,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 10,
+                  "edge": 1,
+                  "j": 80,
+                  "xyz": [
+                    -457.940531,
+                    775.454545,
+                    -281.096196
+                  ]
+                }
+              },
+              {
+                "nominal": -526.134669,
+                "support": -476.424814,
+                "witness": null
+              },
+              {
+                "nominal": -524.93046,
+                "support": -462.132252,
+                "witness": null
+              },
+              {
+                "nominal": -236.674532,
+                "support": -223.688258,
+                "witness": null
+              },
+              {
+                "nominal": -234.295243,
+                "support": -217.717803,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 110724,
+            "end": 110727,
+            "wrist": 35.774351,
+            "gap": 0.500026,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 10,
+                  "edge": 1,
+                  "j": 80,
+                  "xyz": [
+                    -451.064179,
+                    772.181818,
+                    -246.823541
+                  ]
+                }
+              },
+              {
+                "nominal": -493.243187,
+                "support": -450.089265,
+                "witness": null
+              },
+              {
+                "nominal": -491.915536,
+                "support": -436.952544,
+                "witness": null
+              },
+              {
+                "nominal": -207.569495,
+                "support": -197.352708,
+                "witness": null
+              },
+              {
+                "nominal": -204.793363,
+                "support": -192.538095,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 110728,
+            "end": 110731,
+            "wrist": 36.991453,
+            "gap": 0.500048,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 10,
+                  "edge": 1,
+                  "j": 80,
+                  "xyz": [
+                    -444.429419,
+                    768.909091,
+                    -212.492458
+                  ]
+                }
+              },
+              {
+                "nominal": -460.718884,
+                "support": -423.909677,
+                "witness": null
+              },
+              {
+                "nominal": -459.249391,
+                "support": -411.938077,
+                "witness": null
+              },
+              {
+                "nominal": -180.383096,
+                "support": -171.17312,
+                "witness": null
+              },
+              {
+                "nominal": -177.124886,
+                "support": -167.523628,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 110732,
+            "end": 110735,
+            "wrist": 36.944616,
+            "gap": 0.500038,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 10,
+                  "edge": 1,
+                  "j": 80,
+                  "xyz": [
+                    -437.913469,
+                    765.636364,
+                    -178.166289
+                  ]
+                }
+              },
+              {
+                "nominal": -428.623748,
+                "support": -397.82729,
+                "witness": null
+              },
+              {
+                "nominal": -426.992394,
+                "support": -387.024046,
+                "witness": null
+              },
+              {
+                "nominal": -154.300709,
+                "support": -145.090733,
+                "witness": null
+              },
+              {
+                "nominal": -151.747587,
+                "support": -142.609597,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 110736,
+            "end": 110739,
+            "wrist": 35.740981,
+            "gap": 0.50004,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 10,
+                  "edge": 1,
+                  "j": 80,
+                  "xyz": [
+                    -431.169691,
+                    762.363636,
+                    -143.900199
+                  ]
+                }
+              },
+              {
+                "nominal": -396.88403,
+                "support": -371.600861,
+                "witness": null
+              },
+              {
+                "nominal": -395.071199,
+                "support": -361.957025,
+                "witness": null
+              },
+              {
+                "nominal": -128.07428,
+                "support": -118.864305,
+                "witness": null
+              },
+              {
+                "nominal": -126.680565,
+                "support": -117.542576,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 110740,
+            "end": 110743,
+            "wrist": 34.914012,
+            "gap": 0.500044,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 10,
+                  "edge": 1,
+                  "j": 80,
+                  "xyz": [
+                    -424.166158,
+                    759.090909,
+                    -109.680899
+                  ]
+                }
+              },
+              {
+                "nominal": -365.550329,
+                "support": -345.196977,
+                "witness": null
+              },
+              {
+                "nominal": -363.532798,
+                "support": -336.703204,
+                "witness": null
+              },
+              {
+                "nominal": -101.670396,
+                "support": -92.460421,
+                "witness": null
+              },
+              {
+                "nominal": -101.426745,
+                "support": -92.288755,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 110744,
+            "end": 110747,
+            "wrist": 34.913872,
+            "gap": 0.500049,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 10,
+                  "edge": 1,
+                  "j": 80,
+                  "xyz": [
+                    -417.162718,
+                    755.818182,
+                    -75.461664
+                  ]
+                }
+              },
+              {
+                "nominal": -334.864855,
+                "support": -318.793207,
+                "witness": null
+              },
+              {
+                "nominal": -332.611365,
+                "support": -311.449497,
+                "witness": null
+              },
+              {
+                "nominal": -75.266626,
+                "support": -66.056651,
+                "witness": null
+              },
+              {
+                "nominal": -76.173038,
+                "support": -67.035048,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 110748,
+            "end": 110751,
+            "wrist": 33.838227,
+            "gap": 0.500009,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 10,
+                  "edge": 1,
+                  "j": 80,
+                  "xyz": [
+                    -399.045227,
+                    752.545455,
+                    -42.362617
+                  ]
+                }
+              },
+              {
+                "nominal": -298.155663,
+                "support": -284.259423,
+                "witness": null
+              },
+              {
+                "nominal": -295.771144,
+                "support": -277.700813,
+                "witness": null
+              },
+              {
+                "nominal": -40.732841,
+                "support": -32.070667,
+                "witness": null
+              },
+              {
+                "nominal": -42.424354,
+                "support": -34.589386,
+                "witness": null
+              }
+            ]
+          },
+          {
+            "t": 110752,
+            "end": 110755,
+            "wrist": 34.246544,
+            "gap": 0.499993,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 10,
+                  "edge": 1,
+                  "j": 80,
+                  "xyz": [
+                    -368.652948,
+                    749.272727,
+                    -9.114529
+                  ]
+                }
+              },
+              {
+                "nominal": -253.110979,
+                "support": -239.901881,
+                "witness": null
+              },
+              {
+                "nominal": -250.727763,
+                "support": -233.780067,
+                "witness": null
+              },
+              {
+                "nominal": 3.624701,
+                "support": 10.37957,
+                "witness": {
+                  "i": 64,
+                  "edge": 1,
+                  "j": 454,
+                  "xyz": [
+                    -298.499999,
+                    755.296632,
+                    2.728068
+                  ]
+                }
+              },
+              {
+                "nominal": 1.496392,
+                "support": 5.631148,
+                "witness": {
+                  "i": 64,
+                  "edge": 1,
+                  "j": 454,
+                  "xyz": [
+                    -298.499999,
+                    749.295852,
+                    0.19618
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "t": 110756,
+            "end": 110759,
+            "wrist": 45.84491,
+            "gap": 0.500035,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 10,
+                  "edge": 1,
+                  "j": 80,
+                  "xyz": [
+                    -344.233249,
+                    746,
+                    26.064591
+                  ]
+                }
+              },
+              {
+                "nominal": -210.789156,
+                "support": -199.103502,
+                "witness": null
+              },
+              {
+                "nominal": -208.281832,
+                "support": -193.66713,
+                "witness": null
+              },
+              {
+                "nominal": 12,
+                "support": 12.213747,
+                "witness": {
+                  "i": 20,
+                  "edge": 1,
+                  "j": 454,
+                  "xyz": [
+                    -298.499999,
+                    752.148665,
+                    0.723261
+                  ]
+                }
+              },
+              {
+                "nominal": 6,
+                "support": 6.244806,
+                "witness": {
+                  "i": 20,
+                  "edge": 1,
+                  "j": 43,
+                  "xyz": [
+                    -295.388476,
+                    746.130349,
+                    -7.608445
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "t": 110760,
+            "end": 110760,
+            "wrist": 51.08326,
+            "gap": 0.499831,
+            "contacts": [
+              {
+                "nominal": 0,
+                "support": 0.35,
+                "witness": {
+                  "i": 10,
+                  "edge": 1,
+                  "j": 80,
+                  "xyz": [
+                    -288.658103,
+                    746,
+                    25.335984
+                  ]
+                }
+              },
+              {
+                "nominal": -176.417879,
+                "support": -155.480729,
+                "witness": null
+              },
+              {
+                "nominal": -174.994867,
+                "support": -149.830278,
+                "witness": null
+              },
+              {
+                "nominal": 12,
+                "support": 12.350001,
+                "witness": {
+                  "i": 9,
+                  "edge": 1,
+                  "j": 55,
+                  "xyz": [
+                    -282.149974,
+                    752.35,
+                    30.365635
+                  ]
+                }
+              },
+              {
+                "nominal": 6,
+                "support": 6.350001,
+                "witness": {
+                  "i": 9,
+                  "edge": 1,
+                  "j": 53,
+                  "xyz": [
+                    -286.229385,
+                    746.35,
+                    24.986524
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
