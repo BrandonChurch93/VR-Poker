@@ -5,7 +5,7 @@ import type { ManState, Vec3, World } from "../../core/world";
 export const LOSS_ARG = "shown loss";
 // Body steps. Leave more of each turn to the live look while he turns to
 // the winner. A full return uses these same poses in reverse.
-const FULL = [0, .08, .18, .28, .38, .48, .58, .67, .745, .82, .92, 1];
+const FULL = [0, .09, .19, .28, .38, .48, .58, .67, .745, .82, .92, 1];
 const SHORT = [0, .08, .18, .28, .36, .43, .5];
 const SHORT_RETURN = [.45, .37, .27, .17, .07];
 
