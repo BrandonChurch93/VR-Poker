@@ -46,12 +46,15 @@ interface AudioPackIndex {
   openingPacks?: number;
   /** Voice-only groups in either set, excluding anything marked firstLoad: false. */
   laterVoicePacks?: number[];
+  /** A subset of laterVoicePacks: at most one small first-reply group per codec. */
+  purchaseVoicePacks?: number[];
   entries: Record<string, [number, number, number]>;
 }
 
 interface CheckedIndex extends AudioPackIndex {
   bytes: number[];
   counts: number[];
+  purchaseKeys: Map<number, string[]>;
 }
 
 const normBase = (base: string): string => (base.endsWith("/") ? base : `${base}/`);
@@ -62,6 +65,8 @@ const facesPackCache = new Map<string, Promise<FacesPack | null>>();
 const facesLaterPackCache = new Map<string, Promise<FacesLaterPack | null>>();
 const audioIndexCache = new Map<string, Promise<CheckedIndex | null>>();
 const audioPackBufCache = new Map<string, Promise<ArrayBuffer | null>>();
+// Names only. The normal pack cache remains the sole owner of the bytes.
+const residentPurchases = new Set<string>();
 const audioRetryAt = new Map<string, number>();
 const manifestRetryAt = new Map<string, number>();
 const manifestAsks = new Map<string, number>();
@@ -710,7 +715,19 @@ const checkedIndex = (audioIndex: AudioPackIndex | null, m: PackManifest): Check
     if (!end || (declared !== undefined && end !== declared)) return null;
     bytes.push(end);
   }
-  return { ...audioIndex, bytes, counts: rows.map(group => group.length) };
+  const checked: CheckedIndex = { ...audioIndex, bytes, counts: rows.map(group => group.length), purchaseKeys: new Map() };
+  const hints = audioIndex.purchaseVoicePacks;
+  if (Array.isArray(hints) && hints.length <= 2) {
+    // Reuse the later-voice checks for the first-load boundary and for every
+    // member's path and codec. A stale hint must never warm a music pack.
+    for (const set of ["first", "second"] as const) {
+      const groups = laterVoices(checked, set).filter(i => hints.includes(i));
+      if (groups.length !== 1 || bytes[groups[0]] > 1024 * 1024) continue;
+      const [i] = groups;
+      checked.purchaseKeys.set(i, Object.keys(checked.entries).filter(key => checked.entries[key][0] === i));
+    }
+  }
+  return checked;
 };
 
 const getAudioIndex = (base: string): Promise<CheckedIndex | null> => {
@@ -730,20 +747,33 @@ const getAudioIndex = (base: string): Promise<CheckedIndex | null> => {
   });
 };
 
-const getAudioPackBuf = (packUrl: string, expected: number, told?: { noRequest?: boolean }): Promise<ArrayBuffer | null> =>
-  sharedAudio(audioPackBufCache, packUrl, async (reload) => {
+const getAudioPackBuf = (base: string, index: CheckedIndex, i: number, told?: { noRequest?: boolean }): Promise<ArrayBuffer | null> => {
+  const packUrl = base + index.packs[i];
+  const generation = packGeneration;
+  return sharedAudio(audioPackBufCache, packUrl, async (reload) => {
     const bytes = await fetchBytesSafe(packUrl, reload, undefined, true);
-    if (!bytes || bytes.byteLength !== expected) return null;
+    if (!bytes || bytes.byteLength !== index.bytes[i]) return null;
+    if (!pageShut && generation === packGeneration) {
+      for (const key of index.purchaseKeys.get(i) ?? []) residentPurchases.add(base + key);
+    }
     return bytes.byteOffset === 0 && bytes.byteLength === bytes.buffer.byteLength
       ? (bytes.buffer as ArrayBuffer)
       : (bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer);
   }, told);
+};
 
 /** Returns the repo-relative key (e.g. "audio/opus/voice/C1.01.ogg") for a URL if it lives under audio/. */
 export const audioRelKey = (url: string): string | null => {
   const clean = url.split("?")[0].split("#")[0];
   const idx = clean.indexOf("audio/");
   return idx >= 0 ? clean.slice(idx) : null;
+};
+
+/** No acquisition, retries or decoding. Take the usual slice with fetchPackedAudio. */
+export const isPurchaseAudioReady = (url: string): boolean => {
+  if (pageShut || !residentPurchases.size || !packsAvailable()) return false;
+  const key = audioRelKey(url);
+  return !!key && residentPurchases.has(normBase(baseFromUrl(url)) + key);
 };
 
 /** B12362: only a distinct, known pack can cover a failed one. Consult the
@@ -811,7 +841,7 @@ export const fetchPackedAudio = async (url: string, told?: AudioPackNotice): Pro
   const [packIdx, offset, length] = entry;
   const packRel = index.packs[packIdx];
   const packUrl = `${base}${packRel}`;
-  const pending = getAudioPackBuf(packUrl, index.bytes[packIdx], told);
+  const pending = getAudioPackBuf(base, index, packIdx, told);
   const buf = await pending;
   if (generation !== packGeneration) return null;
   if (!buf) {
@@ -828,6 +858,7 @@ export const fetchPackedAudio = async (url: string, told?: AudioPackNotice): Pro
     }
     served.add(key);
     if (served.size >= index.counts[packIdx]) {
+      for (const name of index.purchaseKeys.get(packIdx) ?? []) residentPurchases.delete(base + name);
       audioPackBufCache.delete(packUrl);
       audioPackServedKeys.delete(packUrl);
     }
@@ -890,20 +921,24 @@ export const prefetchDeferredPacks = async (base = "./", maxAudioPackIndex?: num
   const generation = packGeneration;
   const audio = set && getAudioIndex(b).then(async (idx) => {
     if (!idx || pageShut || generation !== packGeneration) return;
-    const warm = (indices: number[]) => Promise.all(indices.map(i =>
-      getAudioPackBuf(`${b}${idx.packs[i]}`, idx.bytes[i])));
+    const warm = (indices: number[]) => Promise.all(indices.map(i => getAudioPackBuf(b, idx, i)));
     // The biggest transfer must not compete with the welcome. The count
     // bounds the primary set; use the same clip mapping for split MP3 packs
     // and never start the same group twice. Old indexes without the count
     // keep their opening-only default rather than warming the whole night.
     if (maxAudioPackIndex === "first-night") {
       const opening = deferredAudio(idx, undefined, set);
-      await warm(opening);
+      const welcomeReady = (await warm(opening)).every(Boolean);
       if (idx.firstLoadPacks === undefined || pageShut || generation !== packGeneration) return;
+      // Start one selected group alongside the larger transfers, never ahead
+      // of the welcome. A slow shop group cannot hold the other stories.
+      const later = laterVoices(idx, set);
+      const early = opening.length && welcomeReady ? later.filter(i => idx.purchaseKeys.has(i)) : [];
+      const replies = warm(early).then(() => {});
       const rest = deferredAudio(idx, idx.firstLoadPacks - 1, set);
       await warm(rest.filter(i => !opening.includes(i)));
       if (pageShut || generation !== packGeneration) return;
-      await warm(laterVoices(idx, set).filter(i => !rest.includes(i)));
+      await Promise.all([replies, warm(later.filter(i => !rest.includes(i) && !early.includes(i)))]);
     } else {
       await warm(deferredAudio(idx, maxAudioPackIndex, set));
     }
@@ -921,6 +956,7 @@ export const resetPackCaches = (): void => {
   facesLaterPackCache.clear();
   audioIndexCache.clear();
   audioPackBufCache.clear();
+  residentPurchases.clear();
   audioRetryAt.clear();
   manifestRetryAt.clear();
   manifestAsks.clear();

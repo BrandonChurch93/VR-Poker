@@ -10,6 +10,12 @@ const MAX_AUDIO_PACK_BYTES = 8 * 1024 * 1024; // 8 MB (< 10 MB budgets.site.larg
 // can have several takes and need not be a loop or have a bed.* file name.
 const roomSounds = new Set(JSON.parse(readFileSync(new URL("../sound/sounds.json", import.meta.url), "utf8"))
   .sounds.filter(row => row.order <= 1 && row.group !== "shop").map(row => row.id));
+// First responses only. A catch is a separate play, not the second line of a sale.
+const leads = new Map(JSON.parse(readFileSync(new URL("../script/moments.json", import.meta.url), "utf8"))
+  .moments.map(m => [m.id, m.entries[0]?.id]));
+const purchaseReplies = new Set(JSON.parse(readFileSync(new URL("../script/shop_events.json", import.meta.url), "utf8"))
+  .events.filter(row => row.moment && /^(?:buy\.|use\.[^.]+\.catch\.)/.test(row.event))
+  .map(row => leads.get(row.moment)).filter(Boolean));
 
 const sha8 = (buf) => createHash("sha256").update(buf).digest("hex").slice(0, 8);
 const posix = (p) => p.split(sep).join("/");
@@ -253,6 +259,7 @@ export const packDistAssets = ({ distDir, commitSha, compact = false, holdForWor
   //    Tier 1: opening voices (A1.*, E1.*, E2.*, E3.*, D4.*, D5.* and B12.22)
   //    Tier 2: remaining first-night voice lines (parts A, B, C; blocks D1, E9)
   //    Tier 3: remaining game sfx (sfx/*)
+  //    Tier 3.5: one small group after the opening, outside the button's share
   //    Tier 4: later-night voice lines
   //    Tier 5: music (firstLoad: false) -> isolated packs at the end, never pulled on cold load
   const opusDir = join(distDir, "audio", "opus");
@@ -271,6 +278,7 @@ export const packDistAssets = ({ distDir, commitSha, compact = false, holdForWor
   // Separate from the loading bar. Only these later groups can be fetched
   // in the background, after the chosen decoder's first-night transfers.
   const laterVoicePacks = [];
+  const purchaseVoicePacks = [];
   let openingPacks = 0;
   if (oggFiles.length) {
     // Also respect firstLoad: false from audio/manifest.json if present.
@@ -301,6 +309,7 @@ export const packDistAssets = ({ distDir, commitSha, compact = false, holdForWor
         const id = rel.slice("voice/".length, -".ogg".length);
         if (isOpeningVoiceId(id)) return 1;
         if (isFirstNightId(id)) return 2;
+        if (purchaseReplies.has(id)) return 3.5;
         return 4;
       }
       if (rel.startsWith("sfx/")) return 3;
@@ -327,7 +336,12 @@ export const packDistAssets = ({ distDir, commitSha, compact = false, holdForWor
       const hash = sha8(buf);
       const rel = `packs/audio-${audioPacks.length}.${hash}.bin`;
       writeFileSync(join(distDir, rel), buf);
-      if (voicesOnly && (curTier === 4 || curTier === 10)) laterVoicePacks.push(audioPacks.length);
+      const purchase = curTier === 3.5 || curTier === 9.5;
+      if (purchase) {
+        if (!voicesOnly || buf.length > 1024 * 1024) throw new Error("Invalid first purchase voice group");
+        purchaseVoicePacks.push(audioPacks.length);
+      }
+      if (voicesOnly && (purchase || curTier === 4 || curTier === 10)) laterVoicePacks.push(audioPacks.length);
       audioPacks.push(rel);
       if (curTier !== null && curTier <= 1) openingPacks++;
       if (curTier !== null && curTier <= 3) firstLoadAudioPacks.add(rel);
@@ -355,6 +369,7 @@ export const packDistAssets = ({ distDir, commitSha, compact = false, holdForWor
     const indexBuf = Buffer.from(JSON.stringify({
       v: 1, packs: audioPacks, entries, openingPacks,
       firstLoadPacks: firstLoadAudioPacks.size, laterVoicePacks,
+      ...(purchaseVoicePacks.length ? { purchaseVoicePacks } : {}),
     }));
     const indexHash = sha8(indexBuf);
     audioIndexRel = `packs/audio-index.${indexHash}.json`;
