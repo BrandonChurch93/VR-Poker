@@ -21,7 +21,7 @@
 import format from "../../audio/FORMAT.json";
 import { clockNumbers, config as theConfig } from "../core/config";
 import type { AudioPackNotice } from "../core/packs";
-import { canFetchLooseAudio, fetchPackedAudio, getWatchedAudioTransfers, getWatchedListTransfers, hasPackedOpening, hasSeparateAudioPack, onPageBroughtBack, packListStills, packListStoodStill, packsGeneration, pageShutDown, probeStandsForNoPacks, watchAudioPackStalls, watchListStalls, watchPageShutdown } from "../core/packs";
+import { canFetchLooseAudio, fetchPackedAudio, getWatchedAudioTransfers, getWatchedListTransfers, hasPackedOpening, hasSeparateAudioPack, isPurchaseAudioReady, onPageBroughtBack, packListStills, packListStoodStill, packsGeneration, pageShutDown, probeStandsForNoPacks, watchAudioPackStalls, watchListStalls, watchPageShutdown } from "../core/packs";
 import type { FrameInfo, System, World } from "../core/world";
 import type { AudioLike } from "./audio-types";
 import { paidLead, purchaseReader } from "./purchases";
@@ -81,6 +81,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
   let preparing: Promise<SoundStart> | null = null;
   let sat = false;
   const purchaseLines = purchaseReader();
+  const paid = new Set<string>();
   const visibility = soundVisibility(() => (sat && player && !pageShutDown() ? audio : null));
   let list: Manifest | null = null;
   let listing: Promise<Manifest | null> | null = null;
@@ -177,6 +178,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
         {
           manifestUrl: options.manifestUrl,
           packedOpening: deps.fetchBytes ? undefined : hasPackedOpening,
+          purchaseReady: deps.fetchBytes ? undefined : isPurchaseAudioReady,
           separatePack: deps.fetchBytes ? undefined : hasSeparateAudioPack,
           decodedLinesMb: options.decodedLinesMb,
           // A line is decoded at the context's rate, in the channels of audio/FORMAT.json's talk (one).
@@ -222,8 +224,10 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     // of the plays that are set off, where the talk's reader has been handed in (`setLinesSetOff`).
     const held = loader;
     if (sat && world.mode === "live") {
-      const lines = purchaseLines(world.shop);
-      if (lines) held.preferPurchases(lines, lines.length ? paidLead(world.shop, world.game?.view?.nightNumber ?? 0) : undefined);
+      const lines = purchaseLines(world.shop, paid);
+      if (lines) held.preferPurchases(lines, lines.length ? paidLead(world.shop, world.game?.view?.nightNumber ?? 0) : undefined, paid);
+      // The transfer can finish between draws with no change in the shop.
+      if (paid.size) held.readPaidReply();
     }
     const wanted = pageWants(world, { fileState: (id) => held.fileState(id), clock, config: c, linesSetOff, soundsWanted });
     if (wanted.length) loader.want(wanted);
@@ -272,7 +276,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     /** The night ended or the player left: silent again. */
     standUp() {
       sat = false;
-      purchaseLines(null);
+      purchaseLines(null, paid);
       loader?.preferPurchases([]);
       visibility.leave();
       player?.standUp();

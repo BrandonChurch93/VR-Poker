@@ -5,7 +5,7 @@ type Purchases = Pick<ShopSlice, "orders" | "held" | "bought">;
 
 // The item, not the aim of a hand, is known early enough to help a catch. Include
 // every recipient's first answer before sequence followers (including cue files).
-const voices = new Map<string, { first: string[]; following: string[] }>();
+const voices = new Map<string, { first: string[]; following: string[]; replies: string[] }>();
 const buyLeads = new Map<string, string>();
 for (const { event, moment } of SHOP_EVENTS) {
   const [kind, item] = event.split(".");
@@ -13,8 +13,9 @@ for (const { event, moment } of SHOP_EVENTS) {
   const entries = MOMENT.get(moment)?.entries;
   if (!entries?.length) continue;
   if (kind === "buy") buyLeads.set(item, entries[0].id);
-  const lines = voices.get(item) ?? { first: [], following: [] };
+  const lines = voices.get(item) ?? { first: [], following: [], replies: [] };
   lines.first.push(entries[0].id);
+  if (kind === "buy" || event.includes(".catch.")) lines.replies.push(entries[0].id);
   for (const entry of entries.slice(1)) lines.following.push(entry.id);
   voices.set(item, lines);
 }
@@ -31,14 +32,16 @@ export const paidLead = (shop: Purchases, night: number): string | undefined => 
  *  Buy can wait or fall through; held can overlap orders; a draw can miss both. */
 export const purchaseReader = () => {
   let previous: Purchases | null = null;
-  return (shop: Purchases | null): string[] | null => {
+  return (shop: Purchases | null, paid?: Set<string>): string[] | null => {
     if (!shop) {
       previous = null;
+      paid?.clear();
       return [];
     }
     const { orders, held, bought } = shop;
     if (previous?.orders === orders && previous.held === held && previous.bought === bought) return null;
     previous = { orders, held, bought };
+    paid?.clear();
     const seen = new Set<string>();
     const items = new Set<string>();
     const first = new Set<string>();
@@ -50,6 +53,9 @@ export const purchaseReader = () => {
         const lines = voices.get(items.has(item) ? "again" : item);
         items.add(item);
         if (!lines) continue;
+        // The shop can show a paid uid in orders too. Only held/bought
+        // qualify, never a tap, a follower or an unrelated use of the item.
+        if (paid && group !== orders) for (const id of lines.replies) paid.add(id);
         for (const id of lines.first) first.add(id);
         for (const id of lines.following) following.add(id);
       }

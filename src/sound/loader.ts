@@ -89,6 +89,8 @@ export interface LoaderOptions {
   manifestUrl?: string;
   /** True when this set brings the introduction and its replies in the same pack. */
   packedOpening?: (set: SetName) => boolean;
+  /** Synchronous check only: the chosen set's entire purchase pack is resident. */
+  purchaseReady?: (url: string) => boolean;
   /** Does the site's checked index place this copy in a different pack? */
   separatePack?: (url: string, alternative: string) => Promise<boolean>;
   config?: ShowcaseConfig;
@@ -397,6 +399,10 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
   const buffers = new Map<string, BufferLike>();
   let queue: Job[] = [];
   let purchases: Job[] = [];
+  // One window per paid reply this visit, never renewed by later orders.
+  const paidUntil = new Map<string, number>();
+  const paidReplies = new Map<Job, { url: string; until: number }>();
+  let readingPaid = false;
   let lead: Job | undefined;
   let introUsed = false;
   /** Music is long (a decoded piece is tens of megabytes): it stays here until it is wanted, and
@@ -1083,15 +1089,50 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     fileState,
     // A withdrawable preference, not a want: no pump, decode, hold or change
     // to the queue. When an order disappears its unstarted files keep their places.
-    preferPurchases(ids: readonly string[], paidBuy?: string) {
+    preferPurchases(ids: readonly string[], paidBuy?: string, paid?: ReadonlySet<string>) {
       purchases = [];
+      paidReplies.clear();
+      for (const id of paidUntil.keys()) if (!paid?.has(id)) paidUntil.delete(id);
       lead = undefined;
       if (!ids.length || !begun || !queue.length || deps.letGo?.()) return;
       for (const id of ids) {
         if (manifest.items[id]?.kind !== "line") continue;
-        const job = queue.find((j) => j.background === "ordinary" && j.id === id);
-        if (job) purchases.push(job);
-        if (!introUsed && id === paidBuy) lead = job;
+        const job = queue.find((j) => j.id === id);
+        if (!job) continue;
+        if (job.background === "ordinary") {
+          purchases.push(job);
+          if (!introUsed && id === paidBuy) lead = job;
+        }
+        if (paid?.has(id) && options.purchaseReady && result?.set && manifest.items[id].firstLoad !== false) {
+          const url = urlOfFile(manifest, result.set, job.file, manifestUrl);
+          const now = clock();
+          const until = paidUntil.get(id) ?? now + WANTED_HOLD_SECONDS;
+          paidUntil.set(id, until);
+          if (url && until > now) paidReplies.set(job, { url, until });
+        }
+      }
+    },
+    // One resident slice at a time, beside (not instead of) the four background
+    // loads. Remove its original job, so demand joins load's inFlight promise.
+    // Never chase evicted lines, retries or old buys. No continuation on leave.
+    readPaidReply() {
+      if (!paidReplies.size || readingPaid || buttonLeft || !result?.set || deps.letGo?.()) return;
+      const now = clock();
+      for (const [job, { url, until }] of paidReplies) {
+        const key = keyOf(job.id, job.piece);
+        if (now >= until || state.get(key) !== "waiting" || inFlight.has(key) || failures.has(key)) {
+          paidReplies.delete(job);
+          continue;
+        }
+        if (!options.purchaseReady?.(url)) continue;
+        paidReplies.delete(job);
+        const at = queue.indexOf(job);
+        if (at < 0) continue;
+        queue.splice(at, 1);
+        readingPaid = true;
+        const done = () => { readingPaid = false; settle(); };
+        void load(job, result.set).then(done, done);
+        return;
       }
     },
     buffer: (id: string, piece = 0): BufferLike | undefined => {
