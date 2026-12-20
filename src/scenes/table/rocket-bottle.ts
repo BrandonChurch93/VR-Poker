@@ -2,6 +2,7 @@
 // is an ordinary thing throughout. Only the released rocket records its support.
 import type { HandSide, Thing, ThingsSlice, Vec3, World } from "../../core/world";
 import { forgetFloorPickup } from "./floor-pickup";
+import { hyp2, hyp3 } from "./hyp";
 import { KINDS, qTurn } from "./kinds";
 import { POUR, isOpen, mouthPointOf, placed } from "./pour";
 import { SIM, groundAt, letFly, tipped } from "./things";
@@ -30,7 +31,7 @@ function fits(b: Thing, r: Readonly<Thing>): boolean {
   // Both ends of the stick fit, not just the part currently at the lip. The
   // tail must already be inside. Neither X/Z nor the hand's turn will change.
   return r.p[1] >= lip - SIM.eps && r.p[1] + tail[1] < lip &&
-    Math.hypot(dx, dz) <= clearance && Math.hypot(dx + tail[0], dz + tail[2]) <= clearance;
+    hyp2(dx, dz) <= clearance && hyp2(dx + tail[0], dz + tail[2]) <= clearance;
 }
 
 const support = (things: Readonly<ThingsSlice>, r: Readonly<Thing>): Thing | null => {
@@ -77,7 +78,7 @@ export function rocketMouth(world: Readonly<World>, rocketId: string, bottleId: 
 /** Called only on an intentional live release. Reject throws, upward pulls and spinning tips. */
 export function lowerRocket(world: World, id: string, side: HandSide, v: Vec3, w: Vec3): boolean {
   const r = liveRocket(world, id);
-  if (!r || r.heldBy !== side || !(v[1] <= SIM.restSpeed && Math.hypot(...v) + half * Math.hypot(...w) < SIM.tipSpeed)) return false;
+  if (!r || r.heldBy !== side || !(v[1] <= SIM.restSpeed && hyp3(...v) + half * hyp3(...w) < SIM.tipSpeed)) return false;
   const b = world.things.list.find(t => fits(t, r));
   if (!b || !available(world, b)) return false;
   r.data.rocketBottle = b.id;
