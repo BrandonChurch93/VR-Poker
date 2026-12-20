@@ -75,6 +75,8 @@ interface Phase {
   then?: Mode;
   /** Last phase of a normal put-down, naming the only grip W may wait out. */
   putDownEnd?: string;
+  /** Support a displaced opener through the empty hand's rise and withdrawal. */
+  openerLean?: Vec3;
   /** The rest of a roll's reach, only on the way across. */
   rollLean?: Vec3;
   /** Keep room for the card hand until it has withdrawn, even after the fan splits into five. */
@@ -217,6 +219,8 @@ interface State {
   /** Ease from the last measured head position after a break in XR. */
   xrReturn?: true;
   leanTo: Vec3 | null;
+  /** Support the ranking grip through the empty approach and the opening fingers. */
+  rankReach?: { side: HandSide; lean: Vec3 };
   /** The first stationary press after leaning to a bought camera may still name it. */
   leanCamera?: { id: string; side: HandSide };
   /** The head a tool is brought to (BROUGHT, broughtOut): its middle as last read, the tick it was last seen to move on, and how far it moved then. */
@@ -2170,6 +2174,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const shown = boomToHim(world, side, shape, grip);
       if (shown) return shown;
     }
+    if (turn === "you" && s.rankReach?.side === side && shape.kind === "ranking_card") {
+      // The lamp pose is fixed in the room. Coming straight to it from
+      // a deep E lean puts the fingers through the face. Bring it back
+      // with the eyes, arriving at the authored pose as he sits upright.
+      const read = lookPose(side, c, grip, headAt, shape.kind);
+      return { ...read, p: [read.p[0], read.p[1] + s.lean[1], read.p[2] + s.lean[2]] };
+    }
     if (turn === "you") return lookPose(side, c, grip, headAt, shape.kind);
     if (turn === "men") return showPose(side, c, grip);
     // a thing that is aimed: held on the arm, its nozzle at what the pointer is on (AIM)
@@ -3207,6 +3218,100 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       { ticks: ticks(c.hands.checks.blendInSeconds * (shape.flat ? 2 : 1)) },
       ...(over && !down ? [{ to: { ...over, ...closed }, ticks: ticks(0.25), then: "carry" as Mode }] : [{ to: { ...pose, ...closed, p: add(pose.p, [0, lift, 0]) }, ticks: lift > 0.012 ? Math.max(ticks(0.35),reachTicks(pose.p, add(pose.p,[0,lift,0]))) : ticks(0.1), then: "carry" as Mode }]),
     ]);
+    // A high handle can already be near the top of a standing purchase.
+    // The usual half-height extra rise can put the empty wrist beyond the
+    // leaned shoulder. Keep the horizontal target and the original clock:
+    // shorten only the excess height, not the final vertical grip or lift.
+    if (!back && over && down && !comesIn && s.leanTo && HOVER.onArm && !BOUND.on &&
+        shape.where === "table" && shape.id.startsWith(SERVED.id) && standsTall(shape)) {
+      const shoulder = shoulderNow(side, c);
+      const [x, y, z] = sub(over.p, shoulder);
+      const room = Math.sqrt(Math.max(0, (ARM_FULL_M - 1e-6) ** 2 - x * x - z * z));
+      if (room > 0 && y > room) {
+        const top = { ...over, p: tidy3([over.p[0], shoulder[1] + room, over.p[2]]) };
+        const across = h.line[up ? 1 : 0]!;
+        const from = up ?? h;
+        const flat = add(top.p, rot(top.q, PUSH.grip));
+        // Without a separate rise, lowering the endpoint also lowers the
+        // palm on the way past the cylinder. Preserve the old midpoint:
+        // linear height loses half the drop there and the sine is one.
+        const arc = (across.lift ?? 0) + (up ? 0 : (over.p[1] - top.p[1]) / 2);
+        let previous = from.p;
+        let fits = true;
+        for (let i = 1; i <= across.ticks && fits; i++) {
+          const e = easeOf(across.ease, i / across.ticks);
+          const p = tidy3(add(lerp3(from.p, top.p, e), [0, arc * Math.sin(Math.PI * e), 0]));
+          fits = dist(p, shoulder) <= ARM_FULL_M && dist(p, previous) <= wristStep(hz);
+          previous = p;
+        }
+        if (fits && top.p[1] > pose.p[1] && flat[1] - PUSH.belowM >= shape.p[1] + shape.halfHeight + PUSH.overM &&
+            !flatOn([shape], from, top, arc, FLAT_STEP_M).hit &&
+            !flatOn(standsOn(world, shape.id), from, top, arc).hit) {
+          across.to = top;
+          across.lift = arc;
+        }
+      }
+    }
+    // Both reading hands need the same low pinch, beyond the resting
+    // arm. Move the shoulder along the pressed ray: without a drag the
+    // pointer stays on the same spot. Never shorten the actual pinch.
+    if (!back && HOVER.onArm && !BOUND.on && shape.kind === "ranking_card" && shape.where === "table" &&
+        !s.pressReach && !s.recline && !s.watchUp && !s[other(side)].holds && world.ui.screen === "seated") {
+      const shoulder = shoulderOf(side, c);
+      const by = scale(ray(), len(leanFor(side, pose.p)));
+      if (dist(pose.p, shoulder) > ARM_FULL_M && dist(pose.p, add(shoulder, by)) < ARM_FULL_M - 1e-6 &&
+          headClear(world, add(seatHead, by))) {
+        s.rankReach = { side, lean: by };
+        // Budget the empty crossing for the shoulder as well. Keep the
+        // original over, descent, close and blend, even on a short press.
+        if (!s.leanTo && over && !up) {
+          const first = h.line[0]!, travel = dist(s.lean, by);
+          const pace = LEAN.mPerSecond / hz - 2e-7;
+          for (let i = 1; i <= first.ticks && i * pace < travel; i++) {
+            const e = easeOf(first.ease, i / first.ticks);
+            const p = add(lerp3(h.p, over.p, e), [0, (first.lift ?? 0) * Math.sin(Math.PI * e), 0]);
+            const support = add(shoulder, lerp3(s.lean, by, i * pace / travel));
+            if (dist(p, support) > ARM_FULL_M - 1e-6) {
+              first.ticks = Math.max(first.ticks, Math.ceil(travel / pace));
+              break;
+            }
+          }
+        }
+      }
+    }
+    // A short press on the printed house card can still cross his deal.
+    // READ_ACROSS_M measures the unbounded wrist. A pending felt tap
+    // projects it onto the arm each tick, sweeping the palm back toward
+    // the row as it descends. Finish that sideways travel and turn above
+    // the cards, then descend to the same projected wrist in the same time.
+    if (!over && !up && !back && !len(s.lean) && !s.leanTo && !s.recline &&
+        shape.kind === "house_card" && shape.where === "table" && s.feltTap?.side === side &&
+        s.feltTap.id === shape.id && h.holds === null && s[other(side)].holds === null) {
+      const row: ThingShape[] = [];
+      for (const card of port.playerCards(world)) {
+        if (!card.inFan || !card.onFelt || !card.atRest || card.heldBy !== null) continue;
+        const o = port.shape(world, card.id);
+        // The table pushes a flat with the smaller half side, not its diagonal.
+        if (o?.flatHalf) row.push({ ...o, radius: Math.min(...o.flatHalf) });
+      }
+      const first = h.line[0]!;
+      const end = { ...pose, p: tidy3(onArm(side, pose.p)) };
+      if (row.length && flatOn(row, h, end, first.lift ?? 0, 0).hit) {
+        const top = Math.max(...row.map(o => o.p[1] + o.halfHeight));
+        const rise = top + PUSH.belowM + PUSH.overM - add(end.p, rot(end.q, PUSH.grip))[1];
+        const high = { ...end, p: tidy3(add(end.p, [0, rise, 0])) };
+        const fall = Math.ceil(EASE_BOTH_TOP * rise / wristStep(hz));
+        const cross = first.ticks - fall;
+        // Both legs fit inside the arm by convexity. Leave the existing
+        // approach alone if either leg lacks room or would hit a neighbour.
+        if (fall > 0 && cross > 0 && h.p[1] >= high.p[1] &&
+            dist(high.p, shoulderNow(side, c)) <= ARM_FULL_M &&
+            EASE_BOTH_TOP * dist(h.p, high.p) <= cross * wristStep(hz) &&
+            !flatOn([...row, ...standsOn(world, shape.id)], h, high, 0, 0).hit) {
+          h.line.splice(0, 1, { to: high, ticks: cross }, { to: end, ticks: fall });
+        }
+      }
+    }
     // The close stays at the original pinch. Unpitch in the existing
     // lift, interpolating the point in the grip rather than the wrist.
     const rise = h.line[h.line.length - 1];
@@ -4517,6 +4622,15 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       pose = carry(world, side, h, true, at);
     }
     const local = world.hands.more[side].thingInHand;
+    // The free place was tested with the opener as it is in the hand.
+    // Facing the wrist toward the *new* place swings the handle across
+    // the gap and can put the opening index finger on the house card.
+    // Translate the settled grip instead, at the ordinary laying height.
+    if (pose && shape.kind === "bottle_opener" && h.turn === 0 && !h.sendTo &&
+        world.hands[side].holds === shape.id && world.hands[side].gripBlend === 1) {
+      const p = wristFor(now.q, inHand, [free[0], feltY + shape.halfHeight + 0.002, free[1]]);
+      return { ...pose, p, q: now.q };
+    }
     if (pose && local && desktopStack(shape) && h.turn === 0 && h.lift <= 1e-6 &&
         !pastHisLine(port.layout(world).lineRadius, free[0], free[1])) {
       // freePlace searched at the carried yaw. Turning the wrist to face
@@ -5829,6 +5943,23 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         ...(side === "right" && TURNS[h.turn] === "up" && laidThing?.kind === "fan" ? { showFan: true } : {}),
         ...(floorLift && back && h.tookAt && laidThing ? {floorPlace: floorPlaceOf(h, down, laidThing.p, h.tookAt[1])} : {}) },
     ]);
+    // A clear gap for the opener can be beyond the seated shoulder.
+    // Follow the actual down pose with the body, not a shorter wrist
+    // path to a different (possibly occupied) patch of felt.
+    const last = h.line.at(-1);
+    // A drag may already be supported before release. Keep that same
+    // shoulder through the empty hand's vertical clearance and withdrawal.
+    if (laidThing?.kind === "bottle_opener" && h.stackEye && last && len(s.lean)) {
+      last.openerLean = s.lean;
+    } else if (laidThing?.kind === "bottle_opener" && laid === freed && last && HOVER.onArm && !BOUND.on &&
+        !s.leanTo && !s.pressReach && !s.recline && !s.looking && !len(s.lean) &&
+        !s[other(side)].holds && !s[other(side)].line.length &&
+        dist(down.p, shoulderNow(side, c)) > ARM_FULL_M) {
+      const by = leanFor(side, down.p), shoulder = add(shoulderOf(side, c), by);
+      if (headClear(world, add(seatHead, by)) &&
+          h.line.every(step => !step.to || dist(step.to.p, shoulder) <= ARM_FULL_M - 1e-6))
+        last.openerLean = by;
+    }
   };
   /** The ticks over which a carry that a line has just begun comes up to its lag (0.2 s). */
   const CARRY_EASE_TICKS = 12;
@@ -7336,7 +7467,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // so wasOnArm can be false even when the previous pose was legal.
     const returningHover = hovering && !wasOnArm && s.leanMoved === s.tick &&
       dist(h.p, shoulderNow(side, c)) <= ARM_FULL_M - 1e-6 + top;
-    if (returningHover || followingFan || s.reachReturn || s.pressReach?.kind === "roll" || presenting || layingFan(world, h) || (s.xrReturn && empty) || desktopStack(sentAs) || desktopCard(sentAs) || h.stackEye || s[other(side)].stackEye ||
+    if (returningHover || followingFan || s.reachReturn || s.rankReach?.side === side || s.pressReach?.kind === "roll" || presenting || layingFan(world, h) || (s.xrReturn && empty) || desktopStack(sentAs) || desktopCard(sentAs) || h.stackEye || s[other(side)].stackEye ||
         ((s.pressReach?.kind === "keys" || s.pressReach?.beside) && side !== s.pressReach.side)) {
       const on = onArm(side, next);
       if (dist(h.p, on) <= top) next = on;
@@ -7574,6 +7705,22 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         let dragPace = 1;
         for (const side of ["left", "right"] as const) {
           const h = s[side];
+          // Even a *clear* patch of felt can be beyond the seated arm.
+          // Start following the drag before the wrist reaches its limit;
+          // retain the seated sightline, not a new aim on each lean tick.
+          // Leave cap contact and the player's own E lean in control.
+          if (HOVER.onArm && !BOUND.on && !h.stackEye && seated && s.button && s.buttonHand === side &&
+              h.mode === "carry" && h.holds && world.hands[side].holds === h.holds && h.turn === 0 &&
+              !h.sendTo && !h.lift && !s.leanTo && !s.pressReach && !s.recline && !s.looking &&
+              !s.watchUp && !len(s.lean) && !s[other(side)].holds && !s[other(side)].line.length && byPointer(h)) {
+            const item = held(world, h);
+            if (item?.kind === "bottle_opener" && !capPose(world, side, item)) {
+              const goal = carry(world, side, h, true);
+              if (goal && dist(goal.p, shoulderNow(side, c)) > ARM_FULL_M &&
+                  dist(goal.p, add(shoulderOf(side, c), leanFor(side, goal.p))) < ARM_FULL_M - 1e-6)
+                h.stackEye = [...headAt];
+            }
+          }
           // The whole fan has no named slide. Follow a deliberate crossing
           // with the shoulder, preserving the last actual sightline.
           if (!h.stackEye && seated && s.button && s.buttonHand === side && layingFan(world, h) &&
@@ -7650,7 +7797,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
             // seated release stroke. Keep the last drag ray as he sits back.
             const returningCard = !h.rowPickup && !s[other(side)].holds && desktopCard(held(world, h));
             const goal = returningCard || windingUp(world, h) || (h.loosePickup && recoveredPeer(world, side, h)) ? null : carry(world, side, h, true);
-            followStack = goal && h.cashMove !== undefined ? wagerLean(side, goal.p) : goal ? leanFor(side, goal.p) : [0, 0, 0];
+            const alongRay = h.cashMove !== undefined || held(world, h)?.kind === "bottle_opener";
+            followStack = goal && alongRay ? wagerLean(side, goal.p) : goal ? leanFor(side, goal.p) : [0, 0, 0];
             // While a stack is coming back from a reach, sitting back
             // during one continuous drag moves the felt under the pointer.
             // Keep the eye still during the sweep, just as for a roll.
@@ -7676,6 +7824,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           for (const arm of [s.left, s.right]) {
             const rollLean = arm.line[0]?.rollLean;
             if (rollLean && arm.holds && arm.stackEye) followStack = rollLean;
+            const openerLean = arm.line.at(-1)?.openerLean;
+            if (openerLean) followStack = openerLean;
           }
         }
         const returningCash = seated && !world.game.over && s.stackReturn && s.reachReturn && !followStack &&
@@ -7740,7 +7890,24 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // Keep the existing stack lean through key dwell instead of backing out and reversing.
         const waitingRing = s.pressReach?.kind === "keys" && s.tick < s.pressReach.begin;
         const auto = s.feltTap?.lean ?? (s.pressReach && s.tick >= s.pressReach.begin ? s.pressReach.lean : liftingRing || s.pausedRing || waitingRing ? s.lean : followStack);
-        const to: Vec3 = s.recline === "back" ? [0, 0, LEAN.mostM] : s.leanTo ? leanFor(s.active, s.leanTo) : auto ?? [0, 0, 0];
+        let to: Vec3 = s.recline === "back" ? [0, 0, LEAN.mostM] : s.leanTo ? leanFor(s.active, s.leanTo) : auto ?? [0, 0, 0];
+        if (s.rankReach) {
+          const { side, lean } = s.rankReach, rank = s[side];
+          if (!seated || world.game.over || s.recline || (!rank.holds && !rank.line.length) ||
+              (rank.holds && held(world, rank)?.kind !== "ranking_card")) {
+            if (len(s.lean) && !s.leanTo && !rank.holds) s.reachReturn = side;
+            delete s.rankReach;
+          } else if (!auto) {
+            // F reads from the seat. Reverse restores the original
+            // press support (or the player's E lean) before laying down.
+            // Tab or blur pins this wrist in the room, including mid-lift.
+            // Keep its current support too: neither the pickup lean nor E
+            // on the other hand should take the eyes through those fingers.
+            if (rank.mode === "latched" && TURNS[rank.turn] === "you") to = s.lean;
+            else if (rank.mode === "carry" && TURNS[rank.turn] === "you") to = [0, 0, 0];
+            else if (!s.leanTo) to = lean;
+          }
+        }
         const d = sub(to, s.lean);
         // Give a newly lifted tumbler time to come around the first glass.
         // It cannot follow the shoulders through its neighbour on the felt.
@@ -7757,7 +7924,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
             // before the shoulders move farther than the arms can span.
             const within = (side: HandSide) => dist(s[side].p, add(shoulderOf(side, c), next)) <= ARM_FULL_M;
             if (within("left") && within("right") && headClear(world, add(seatHead, next))) s.lean = next;
-          } else if (!s.xrReturn && !s.leanTo && !auto) {
+          } else if (!s.xrReturn && !s.leanTo && !auto && !s.rankReach) {
             // A press made during the sit-back sends the hand from the
             // leaning shoulder. Hold the shoulder while that hand's wrist,
             // or a place still on its line, would leave the arm by this

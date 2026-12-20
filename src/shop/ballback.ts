@@ -23,6 +23,7 @@
 // NOT HERE: no man's arm moves for the catch or the throw (the men's); which of his hands holds a thing of his own
 // is not read (a hand at rest on the rail is taken as free).
 import type { Thing, Vec3, World } from "../core/world";
+import { SHOP_EVENT } from "../talk/data";
 
 const finite3 = (v: unknown): v is Vec3 => Array.isArray(v) && v.length >= 3 && Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(v[2]);
 
@@ -403,17 +404,22 @@ export interface BallsOfTick {
 }
 const NOTHING: BallsOfTick = { ask: NO_IDS, caught: NO_CATCHES, missed: NO_CATCHES, back: NO_BACKS, changed: false };
 
-/** Whether this man's line of the catch is coming or under way: a line of his, not cut, that began on `since` or later. */
+// Accepted catches dispatch on the very tick the held row starts. Only that
+// catch's answer completes the wait, not his part in another exchange. Older
+// recordings lack the cause tick but still identify the moment.
+const catchMoment = SHOP_EVENT.get("use.ball.catch.donnie")?.moment;
 const saysCatchLine = (world: Readonly<World>, man: string, since: number): boolean => {
   const talk = world.talk as World["talk"] | undefined;
-  if (!talk) return false;
+  if (!talk || !catchMoment) return false;
   for (const list of [talk.coming, talk.speaking, talk.started]) {
     if (!Array.isArray(list)) continue;
-    for (const line of list) if (line && line.speaker === man && line.what === "line" && line.cutTick === null && line.startTick >= since) return true;
+    for (const line of list) {
+      if (line && line.speaker === man && line.what === "line" && line.cutTick === null && line.startTick >= since &&
+          line.momentId === catchMoment && (line.setOffTick === undefined || line.setOffTick === since)) return true;
+    }
   }
   return false;
 };
-/** Whether this man has a line under way on this tick (any line of his, begun before the catch or after). */
 /** A line of any man's is under way (not cut): his line of the catch waits for it. */
 const lineUnderWay = (world: Readonly<World>): boolean => {
   const list = (world.talk as World["talk"] | undefined)?.speaking;

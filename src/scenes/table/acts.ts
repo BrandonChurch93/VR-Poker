@@ -23,6 +23,7 @@ import { tidyBrokenPours, tidyIntactPours } from "./pour";
 import { glassManOf } from "./glasshold";
 import { glassDebris, stepGlassReturn } from "./glass-return";
 import { takeAway } from "./bought";
+import { available as unclaimedProp } from "./mounted/target";
 
 const at3 = (t: Thing): Vec3 => [t.p[0], t.p[1], t.p[2]];
 const byId = (things: ThingsSlice, id: string): Thing | undefined => things.list.find((t) => t && t.id === id);
@@ -33,6 +34,8 @@ export const sayTaken = (things: ThingsSlice, id: string, tick: number): void =>
   if (!t || t.heldBy === null || !t.data) return;
   // A delivery can go straight to the floor. Only a pickup arms this particular piece.
   if (t.kind === "lighter" || (t.kind === "dart" && typeof t.data.bought === "string")) t.data.takenTick = tick;
+  // Keep this receipt separate from takenTick, part of SHOP's flight key.
+  if (t.kind === "ball" && t.owner === "You" && t.data.bought === id && t.data.item === "ball") t.data.ballGripTick = tick;
   if (t.data.spot === "pot" && (t.kind === "stack" || t.kind === "roll" || t.kind === "keys")) {
     // Only a real pickup arms recovery. Acceptance of a bet is not a pickup.
     if (t.kind !== "keys" && t.owner === null) t.data.potTakeRest = 0;
@@ -101,6 +104,58 @@ function abandonedLighter(world: World, t: Thing, hands?: Inputs["hands"]): bool
   return !shop.lighterLit || (shop.lighterThing !== id && litLighterOf(world) !== t);
 }
 
+// A missed delivery is not a discarded ball. Match this grip to this order,
+// not a sibling. The common prop check owns the serve, take-off, catch,
+// confiscation and hand claims. A one-tick return can outlive the catch.
+function abandonedBall(w: World, t: Thing, tick: number, hands?: Inputs["hands"]): boolean {
+  const { id, data } = t, grip = data.ballGripTick;
+  if (typeof grip !== "number" || !Number.isSafeInteger(grip) || grip < 0 || grip >= tick ||
+      data.bought !== id || !unclaimedProp(w, t) || !w.shop.bought.some(b => b.uid === id && b.tick <= grip) ||
+      t.v.some(v => v !== 0) || t.w.some(v => v !== 0) || w.game.over || w.game.view?.nightOver ||
+      w.things.mountedReturns?.some(h => h.id === id)) return false;
+  for (const side of ["left", "right"] as const) {
+    if (hands?.[side].pendingPickup === id || hands?.[side].holds === id) return false;
+  }
+  const shop = w.shop as typeof w.shop & { back?: { id: string }[] };
+  return !shop.back?.some(row => row.id === id);
+}
+
+// The loose ledger names the primary for BOTH dice (shop/buying.ts).
+// Retire only the fallen second piece of a completed throw, never its
+// order or a floor delivery. takeMateAlong clears both stamps on regrip.
+function fallenCompanion(w: World, t: Thing, tick: number, hands?: Inputs["hands"]): boolean {
+  const { bought, throwTick, lastLandTick, restTick } = t.data;
+  if (typeof bought !== "string" || t.id !== bought + ".2" || t.data.orderN !== 1 ||
+      typeof throwTick !== "number" || !Number.isSafeInteger(throwTick) ||
+      typeof lastLandTick !== "number" || !Number.isSafeInteger(lastLandTick) ||
+      typeof restTick !== "number" || t.data.on !== "floor" || t.data.lastLandOn !== "floor" ||
+      lastLandTick <= throwTick || lastLandTick > restTick || w.game.over || w.game.view?.nightOver) return false;
+  const first = byId(w.things, bought);
+  if (!first || first.kind !== "die" || first.where !== "table" || first.data.on !== "felt" ||
+      first.data.orderN !== 0 || !w.shop.bought.some(b => b.uid === bought && b.tick >= 0 && b.tick < throwTick)) return false;
+  // Only older, unmarked throws rely on both surviving sets of stamps.
+  // False is an explicit individual release, even if the two ticks match.
+  const witness = t.data.pairLaunchTick;
+  if (witness === undefined ? first.data.throwTick !== throwTick : witness !== throwTick) return false;
+  for (const die of [first, t]) {
+    const { id, data } = die;
+    if (data.bought !== bought || data.pair !== bought || data.orderOf !== 2 ||
+        data.thrown || data.with || !die.asleep || !unclaimedProp(w, die) ||
+        die.v.some(v => v !== 0) || die.w.some(v => v !== 0) ||
+        w.things.mountedReturns?.some(h => h.id === id)) return false;
+    // A re-used primary can have no throw (quiet placement), or a later
+    // completed one. Its new flight must not erase the second die's history.
+    const placed = die === first && witness === throwTick && data.throwTick === undefined && data.restTick === undefined;
+    if (!placed && (typeof data.throwTick !== "number" || !Number.isSafeInteger(data.throwTick) ||
+        data.throwTick < throwTick || typeof data.restTick !== "number" || !Number.isSafeInteger(data.restTick) ||
+        data.restTick <= data.throwTick || data.restTick >= tick)) return false;
+    for (const side of ["left", "right"] as const) {
+      if (hands?.[side].pendingPickup === id || hands?.[side].holds === id) return false;
+    }
+  }
+  return true;
+}
+
 /** Broken and fallen things (kit/13 §7), after the free things step and before the strays come back. */
 export const stepBroken = (world: World, head: Pose | undefined, tick: number, clock: ClockNumbers,
   desktopFovY?: number, handsInput?: Inputs["hands"]): void => {
@@ -112,6 +167,10 @@ export const stepBroken = (world: World, head: Pose | undefined, tick: number, c
         typeof t.data?.bought === "string" && Number.isFinite(t.data.takenTick) && !t.data.path &&
         unseenOnFloor(world, t, head, desktopFovY)) takeAway(t);
     if (!t || !t.data) continue;
+    if (t.kind === "die" && t.where === "floor" && t.asleep && t.heldBy === null &&
+        unseenOnFloor(world, t, head, desktopFovY) && fallenCompanion(world, t, tick, handsInput)) takeAway(t);
+    if (t.kind === "ball" && t.where === "floor" && t.asleep && t.heldBy === null &&
+        unseenOnFloor(world, t, head, desktopFovY) && abandonedBall(world, t, tick, handsInput)) takeAway(t);
     if (t.kind === "lighter" && t.where === "floor" && t.asleep && t.heldBy === null &&
         unseenOnFloor(world, t, head, desktopFovY) && abandonedLighter(world, t, handsInput)) takeAway(t);
     if (t.kind === "glass" && t.data.glassDebris && world.game.view?.stage === "none" && world.game.view.handNumber > 0) {
