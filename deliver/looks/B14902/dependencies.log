@@ -1,0 +1,18 @@
+2026-12-20T16:14:01-07:00
+07fddeca7cceacc0bdf84c825ecbef0f880dc967
+6558cc81396c505f5fa04a864d5effa230dda070
+CLEAN before
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19664285696 6463516672  76% /
+Estimate 45 seconds, cutoff 90 seconds
+bash -ec test\ \"\$\(git\ -C\ ../runtime89\ rev-parse\ HEAD\)\"\ =\ \"\$\(git\ rev-parse\ HEAD\^\)\"\;\ git\ diff\ --exit-code\ HEAD\^\ HEAD\ --\ package.json\ package-lock.json\;\ sha256sum\ package\{\,-lock\}.json\ ../runtime89/package\{\,-lock\}.json\;\ node\ -v\;\ npm\ -v\;\ mkdir\ node_modules\;\ cp\ -al\ ../runtime89/node_modules/\{\*\,.bin\,.package-lock.json\}\ node_modules/\;\ test\ \!\ -e\ node_modules/.vite\;\ node_modules/.bin/vitest\ --version 
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  ../runtime89/package.json
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  ../runtime89/package-lock.json
+v20.20.2
+10.8.2
+vitest/4.1.12 linux-x64 node-v20.20.2
+exit=0 elapsed=1s
+2026-12-20T16:14:02-07:00
+CLEAN after
