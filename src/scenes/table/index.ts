@@ -17,6 +17,7 @@ import { DEALER_HANDS_WAIT_MOST_TICKS, dealerHandsBusy, dealerHandsWaitForTest }
 import { config, type ShowcaseConfig } from "../../core/config";
 import { SIM, clampVelocity, headsOf, repairTableThings, sanitizeSpin, stepFreeThings } from "./things";
 import { yawOf } from "./kinds";
+import { hyp3 } from "./hyp";
 import { wholeFreeNear } from "./putplace";
 import { DEAL_GAP_SECONDS, beginShowTurn, cancelUnstartedDeals, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, holdSalShow, layFanOnItsWay, layPlayerShow, leavesOf, salLaysCardsDown, showRowOnItsWay, startHomeWay, stepSalShow, spotOf, stepFaceDownLines, stepFanWays, takeRowUp, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
 import { holdSalSwap, keepSalSwapFan, salGivesUp, stepSalSwap } from "./salswap";
@@ -757,7 +758,7 @@ export const system: System = {
       const thrown = throwOf(was.moved, [more.v[0], more.v[1], more.v[2]]);
       if (thrown.record.length === 0) return null;
       const v = clampVelocity(thrown.v, SIM.maxSpeed);
-      return { id: was.holds, speed: Math.hypot(v[0], v[1], v[2]) };
+      return { id: was.holds, speed: hyp3(v[0], v[1], v[2]) };
     };
     const leftGo = letGoNow("left"), rightGo = letGoNow("right");
     const asOne = leftGo !== null && rightGo !== null && laidAsOne(things, leftGo, rightGo);
@@ -765,7 +766,7 @@ export const system: System = {
       HAND_SIDES.every(side => {
         // A flick on the opening sample can hide in the four-tick mean.
         const recent = things.handWas[side].moved, now = world.hands.more?.[side].v;
-        return recent?.length && now && [...recent, now].every(v => Math.hypot(...v) < 0.35);
+        return recent?.length && now && [...recent, now].every(v => hyp3(v[0], v[1], v[2]) < 0.35);
       });
     // The card is of the fan for this tick's lay; the fan's own let-go then lays five as it lays a fan
     // (queries.ts, laidAsOne: one tick, within the card's radius of a fan card, none past his line).

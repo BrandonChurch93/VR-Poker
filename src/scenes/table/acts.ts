@@ -16,7 +16,7 @@
 //   Until tidied between hands, brokendraw.ts draws the pieces, even for purchases.
 import type { ClockNumbers } from "../../core/tick";
 import type { Pose, Thing, ThingsSlice, Vec3, World } from "../../core/world";
-import { hyp4 } from "./hyp";
+import { hyp3, hyp4 } from "./hyp";
 import { kindOf, qTurn, qUnit } from "./kinds";
 import { tidyBrokenPours } from "./pour";
 import { comeBack, isMans } from "./queries";
@@ -85,7 +85,8 @@ export const stepBroken = (world: World, head: Pose | undefined, tick: number, c
         typeof t.data?.bought === "string" && Number.isFinite(t.data.takenTick) && !t.data.path &&
         world.game.view?.stage === "none" && world.game.view.handNumber > 0) {
       const input = sight(head, desktopFovY), hands = sight(world.hands?.head, desktopFovY);
-      const radius = Math.hypot(...kindOf(t.kind).size) / 2;
+      const size = kindOf(t.kind).size;
+      const radius = hyp3(size[0], size[1], size[2]) / 2;
       if (input?.outside(...t.p, radius) && hands?.outside(...t.p, radius)) takeAway(t);
     }
     if (!t || !t.data || t.data.broken !== true) continue;
