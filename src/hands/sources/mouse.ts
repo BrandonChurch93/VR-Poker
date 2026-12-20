@@ -3207,6 +3207,26 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       { ticks: ticks(c.hands.checks.blendInSeconds * (shape.flat ? 2 : 1)) },
       ...(over && !down ? [{ to: { ...over, ...closed }, ticks: ticks(0.25), then: "carry" as Mode }] : [{ to: { ...pose, ...closed, p: add(pose.p, [0, lift, 0]) }, ticks: lift > 0.012 ? Math.max(ticks(0.35),reachTicks(pose.p, add(pose.p,[0,lift,0]))) : ticks(0.1), then: "carry" as Mode }]),
     ]);
+    // A high handle can already be near the top of a standing purchase.
+    // The usual half-height extra rise can put the empty wrist beyond the
+    // leaned shoulder. Keep the horizontal target and the original clock:
+    // shorten only the excess height, not the final vertical grip or lift.
+    if (!back && over && down && !comesIn && s.leanTo && HOVER.onArm && !BOUND.on &&
+        shape.where === "table" && shape.id.startsWith(SERVED.id) && standsTall(shape)) {
+      const shoulder = shoulderNow(side, c);
+      const [x, y, z] = sub(over.p, shoulder);
+      const room = Math.sqrt(Math.max(0, (ARM_FULL_M - 1e-6) ** 2 - x * x - z * z));
+      if (room > 0 && y > room) {
+        const top = { ...over, p: tidy3([over.p[0], shoulder[1] + room, over.p[2]]) };
+        const across = h.line[up ? 1 : 0]!;
+        const from = up ?? h;
+        const flat = add(top.p, rot(top.q, PUSH.grip));
+        if (top.p[1] > pose.p[1] && flat[1] - PUSH.belowM >= shape.p[1] + shape.halfHeight + PUSH.overM &&
+            !flatOn([shape], from, top, across.lift ?? 0, FLAT_STEP_M).hit &&
+            !flatOn(standsOn(world, shape.id), from, top, across.lift ?? 0).hit)
+          across.to = top;
+      }
+    }
     // The close stays at the original pinch. Unpitch in the existing
     // lift, interpolating the point in the grip rather than the wrist.
     const rise = h.line[h.line.length - 1];
