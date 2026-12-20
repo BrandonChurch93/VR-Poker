@@ -6,7 +6,9 @@ Volume 2 starts with Status 931. [Volume 1: Status 1 through 930](journal/PROGRE
 
 ## Status
 
-Dec 19, 2026, 6:55 PM MT. Gameplay first, working directly with Brandon. Use only Brandon's supplied Tripo men. Visual passes and judging wait. No public change since T8. No new public address, purchase or approval.
+Dec 19, 2026, 7:08 PM MT. Gameplay first, working directly with Brandon. Use only Brandon's supplied Tripo men. Visual passes and judging wait. No public change since T8. No new public address, purchase or approval.
+
+- Status 958. MEASURED on the private desktop: withdrawing a loose card before letting go kept it on our side, not traded. In a separate replay the hand reached the next deal with all 800 accounted for. New combined tree 6d2d1ca72 repeats the free return into the left hand. Do not call it ready: the fast toss of the whole hand and a return from XR fail stock checks, and a cancelled bet can still catch on the next pile.
 
 - Status 957. MEASURED in private Chrome: after trading only two cards the loose card rejoined the left hand on the original offer. All five held together for king high. Vince won the 40 dollar pot; hand two dealt, 800 intact. The 68 passing lab checks precede this last handoff change. Do not infer a clean packed page, a new release, a physical Quest or a verified whole night.
 
@@ -103,6 +105,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Dec 19, 7:04:32.632 PM MT. Status 958 attached VR Poker - Working Look 2811 - Holding a card over the other hand (2a0fe26c), 2812 - Pulling the card back (f5b74316), 2813 - Setting it down without a trade (f2a66971), 2814 - Five dealt on hand two (b8280dd9), private desktop JPEGs at 512x288 in B12503.JVF0uGZ3/Status958. First three a602, last b602, different runs. Also VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (earlier finished preview, 6a5c812f, not this build).
+
 - Dec 19, 6:54:30.990 PM MT. Status 957 attached VR Poker - Working Look 2807 - Before, the loose card misses the hand (480x270, 6ea40201), 2808 - After, the same card reaches the fan (1e8d4c2f), 2809 - Three together and two face down (fa47e7d0), 2810 - All five in the left hand (946bafdf), last three 640x360, private desktop JPEGs, and VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (earlier recording, 6a5c812f). Not whole-film or frozen-commit proof.
 
 - Dec 19, 6:43:36.137 PM MT. Status 956 attached VR Poker - Working Looks 2803 Before, the drop point slips out of view (bd1db381) and 2804 After, the drop stays in view (df5bfbef) at 576x324, then 2805 Four in hand and one on the felt (c616d6c8) and 2806 Showing all five with both hands (8e506427) at 480x270. Four private Chrome JPGs in B12503.JVF0uGZ3/Status956. VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4 (6a5c812f) attached again, earlier whole hand, not this replay.
@@ -169,15 +173,17 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 19, 2026, 6:55 PM MT
+- Tick: Dec 19, 2026, 7:08 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 318 h 26 min (open); phase 4 318 h 26 min (open); phase 5 318 h 26 min (open); phase 6 93 h 41 min (open); phase 7 93 h 41 min (open).
-- Last status: Dec 19, 2026, 6:54 PM MT, 1 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 318 h 39 min (open); phase 4 318 h 39 min (open); phase 5 318 h 39 min (open); phase 6 93 h 54 min (open); phase 7 93 h 54 min (open).
+- Last status: Dec 19, 2026, 7:04 PM MT, 4 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
+
+Dec 19, 7:08 PM MT. 0 to 2 complete; 3 visuals paused; 4 through 7 gameplay and checks in progress; 8 pending. No new phase, score, approval or freeze. Desktop play on private A is not a signed-out or headset check.
 
 Dec 19, 6:55 PM MT. Phases 0 to 2 complete, 3 visual work paused, 4 through 7 gameplay and checks active, 8 pending. One private Chrome path now gathers the loose card. No phase, review, score or freeze advanced.
 
@@ -238,6 +244,8 @@ Dec 16, 3:33 AM MT, MEASURED at b36a6909d on the gameplay branch. 1,716 built an
 Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 37 Sal, 85 Vince, 72 Donnie, 4 player hands and 101 sound still marked stand-in. The entries include action and audio work and entries that need real proof before their state changes. No line is made built for being silent. Do not use this list as a quality score or as confirmation of a working full night.
 
 ## Sound
+
+- Dec 19, 7:07 PM MT. MEASURED 6d2d1ca72 ledger 8d34d6f9: 842 entries, every running total agrees. 501 eleven_v4 charges for 16,909 and 341 effects for 8,498: 25,407 against 25,000 authorized, 407 over. Last use audit: 4,162 on 117 charges not kept; this is included, not refunded. paidCallsOpen false. No new cost. MEASURED parts: 1,815/1,838 marked built by row count only; 23 still say stand-in, tape.load and 22 F1. Do not count this as closed work or use the older main ledger as the current total.
 
 - Dec 19, 6:55 PM MT. MEASURED again at 06c26a99: all 842 running totals agree. Voices 501 eleven_v4 charges for 16,909, effects 341 for 8,498. Total 25,407 of 25,000 authorized, 407 over, of which 4,162 on 117 not-kept charges per last use audit (supplied immediately after Status 957; keep this in the credits line). paidCallsOpen false. No new call. 1,815/1,838 rows marked built by direct count; sound.tape.load and 22 sound.voice.F1 rows remain stand-ins. Not a rating or a gate.
 
@@ -621,6 +629,15 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 - B13585 and B13586. Verified cumulative bundle f3ef93e4 from 524ec5e8 through private baa41fb7 (tree 7d16df5f), 3db70bfe and 06c26a99 verified in its ancestry. Mouse b71a1c86. MEASURED receipt c9a82128: 68/68 over seven files before the handoff change. STATED offer fails at 177 while moving away passes on baseline. Original-plus-additive cases, type checks and shaders ongoing. Older private tests and the historical event 836 comparison are separate from these.
 - B13587 and B13588. Check actual smooth and stepped Tripo Sal, grey hair and housing versus working blade. A hit in the stepped scene is not proof of smooth contact. Preserve face, cheek, jacket and stationary negatives. Test right-hand spray at Sal along the actual nozzle. Neither an air cut nor a missing original is an acceptable pass.
 - B13589 to B13591. Require second browser replay, cancel-away and resource identification; verify the first already-leaning drag independently, withdrawal, intentional crossing, throws and cash controls before moving the stock source. No publication.
+- B13592 to B13598. Hold the clean tests apart from supplemental poses. B13593, MEASURED in proof.log: the payout timing change at 0fd09e0b7 excludes 17 ticks from the lockout. Quiet seed 2 diverges at event 836 (A1.02 to A1.01), first corresponding sound split at 2374. Four stock failures at livesound.listread:233 and talk.siren:530/544/545. Keep those checks, the script and addendum 014 in force. No alteration of the payout or the talk to recreate a stale timing.
+- B13599 to B13605. Combined the clear-sight rule, loose-card offer d2292849, opposite edge, repeat stack and roll drags, then separated a pickup in the row from a genuinely loose card. MEASURED private Chrome a602: 44/44 events matched on tick; card.15 loose on own felt at 8270, 26 and 45 kept in hand, replacements 9 and 36. b602: 57/57, hand two at 11204, 180 + 180 + 220 + 180 + 40 = 800. Three failed requests on the bare folder: worker and lobby still JSON/PNG. Verify the packed route separately. Keep B13604 right-hand spray pointed down the nozzle.
+- B13606 to B13609. Verified bundle 67748f62, private lead/verify-b13606 at 6d2d1ca7235cc5dd14768f37f27d3ced06856063 on baa41fb7, tree e9bd866c1a1b4aba84a2adf149353c5d66de2348. Nine files +652/-24, mouse f891e0bc. MEASURED on the receipt: 141 mouse, 11 free return, 85 sight and a repeat of two focused cases. Do not count a repeat as two new tests. a608: 61/61 events, zero tick error, five cards in fan.You at showdown 9237, hand two 11564. Minimum hand gap 2.241 mm overall, 3.143 mm on the offer. No headset inference.
+- B13610 and B13617. Verify the clipper's cutting edge on the actual grey Tripo hair, not case or skin. B13610.tar.xz c1d8f19c, scratch only, expected hears.ts 61f45fba, hairmap d56fe8b0. STATED second tonic on intact hair at 4984, second legal grasp after an earlier 41 degree bend failed. Recheck regrowth and actual contact. Independent run moved off XR lab at the disk guard.
+- B13611, B13612, B13616 and B13620. Keep A immutable for broad checks including both shaders. STATED 1,586 test files: 1,460 unit, 33 nights, 93 browser. Clean build 20.8 s / 3,915 files / 284.98 MB, largest 9.99 MB, not yet a release. Keep the real post-split interruptions in the historical comparison. STATED Vince sip.3 still red, 884 starts / 7,072 draws, 7.53 vs 2.00. Sal's roll grab at 63328, not 62980. Require independent trace and the original failures.
+- B13613, B13618 and B13619. STATED 25 card-on-top, 9 table and 8 strict cases pass in isolation. The arm opposite a held die still reaches 0.859171 m. Inward felt movement exposes the card behind a right fan where waiting alone does not. No auto aim. Repeat the timed-out right 4,0 case unchanged. Chrome withdrawal on f891e0bc and packed resources are distinct checks.
+- B13614, B13615 and B13621. Last two tens after cancelling: three paths passed before and only two after a8577507; the left hand could keep stack.You.16 for 900 ticks. STATED needs 39.298 mm clearance and descends after a 30 mm lift. Trial 9733d26a remembers height earned in the actual stroke, clears on release or stale grip, restored 3/3 in one pilot. Hold for original controls, restored state, speed, withdrawal and the other hand. Do not change a wager.
+- B13622. STATED pristine A: fast throw of fan.You, unchanged hands.mouse.test.ts 92c060bb line 226, -0.0649032 instead of >0.03 m; other 23 passed. Tracked alone fails hands.xr-shoulder:121 as well as controllers; line 78 in a joint run may be residual. Both are open. Trace the throw on each side of baa41fb7 and the first mouse tick after the XR session.
+- B13623 to B13627. Require motor and leading blade on regrown hair, not a requirement that a guard never brush hair. XR handover b4d11160 under review for replay and restore. B13625 blade proof to shop if space permits. B13626 source-only cash controls; lead handles fast fan throw. B13627 immutable suite and receipts continue, no edits to original tests or timeouts.
 
 [Earlier decisions made by the builder: Volume 1](journal/PROGRESS-0001-0930.md#decisions-made-by-the-builder).
 
@@ -664,6 +681,8 @@ none
 none
 
 ## Open items
+
+- Dec 19, 7:08 PM MT. Resolve speed on fast fan throw vs slow lay, held-die reach, XR exit and live cash cases, cancelled final tens, packed resources and browser withdrawal. Verify blade, tonic and extinguisher from real controls, history vs 014 and Vince. Still owe full untouched suite and nights, both shaders, clean whole film still at shader joins, parts and sound reconciliation, freeze, signed-out proof at existing address, current hand and comparisons, ledger, samplers, final FILMING.md and README, QA and Review 3. No new Sal on main before Look lock.
 
 - Dec 19, 6:55 PM MT. Retest left-hand offer with all changes, cancellation and three failed browser requests. Combine roll, stack and ashtray only after original controls. Confirm occlusion, right hose, Sal's blade, payout and 014 versus pinned nights. Full clean tests, parts, shaders, film still, freeze, existing-address signed-out proof, current hand and comparisons, audio tests, ledger, FILMING.md, README, QA and review still owed. No real Quest measurement. No further spending.
 
@@ -745,6 +764,8 @@ none
 
 ## Running jobs
 
+- Dec 19, 7:08 PM MT. Private A build done; original tests and shaders in space-checked lab, 350 s expected / 700 s stop per broad batch. Chrome withdrawal and resource check 150 s / 300 s each. Lead source-only throw comparison expected 60 s / 120 s stop per run. Lead root 8,784 KiB and shared 3,204 KiB free; no builds, renders, cleanup or large copies here. XR lab reported under its 5 GiB guard: no unpack/build there.
+
 - Dec 19, 6:55 PM MT. 29895 done. Lead free root 10,216 KiB, shared memory 3,204 KiB. No lead build or render; no destructive cleanup. Keep checks and recording in space-checked labs. B13585 broad batch (expected 350 s, stop at 700), B13589 Chrome (150 s, stop 300 per batch); independent source receipts, tests and contact comparisons within each brief.
 
 - Dec 19, 6:45 PM MT. Lead free root 11,992 KiB and shared memory 3,204 KiB. No lead builds, renders, cleanup or large copies. Source-only recovery diagnostic expected 60 s, stop at 120 s. Chrome A573 negative; B and observation shots in the space-checked browser lab, 150 s expected, 300 s stop each. Cumulative original tests, nightly gate and shaders only in space-checked labs.
@@ -802,6 +823,8 @@ none
 [Earlier running jobs: Volume 1](journal/PROGRESS-0001-0930.md#running-jobs).
 
 ## Running agents
+
+- Dec 19, 7:08 PM MT. Nine running checked plus lead; checkpoints every 20 minutes. Limits PM MT: desktop_release_verifier B13611/16 8:25, shop_builder B13604/25 8:37, deal_path_builder B13613/18 8:15, release_gate_builder B13614 8:05, wager_browser_tester B13608/19 7:55, integration_lab_engineer B13620/22/27 8:25, whole_game_joiner B13615/21/26 7:52, combined_xr_verifier B13609/24 8:05, clippers_gameplay_builder B13610/23 8:15. B13617 handed to B13625. Limits are not a reason to stop the build.
 
 - Dec 19, 6:55 PM MT. Nine running confirmed plus lead; checkpoints every 20 min. PM MT limits: desktop_release_verifier B13572 8:25, shop_builder B13588 8:37, deal_path_builder B13583 8:15, release_gate_builder B13581/91 8:05, wager_browser_tester B13584/89 7:55, integration_lab_engineer B13585 8:25, whole_game_joiner B13582/90 7:52, combined_xr_verifier B13575 8:05, clippers_gameplay_builder B13587 8:15. No more agents.
 
@@ -920,6 +943,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 19, 7:08 PM MT. MEASURED fetched main, ff-only checked and 0/0 at 51bda2c62a2ae37b1d91ebc58113ec850cf8d723 (Status 957). Status 958 journal and clock only to main. Retain 6d2d1ca72 privately; not a release.
+
 - Dec 19, 6:55 PM MT. MEASURED fetched, ff-only checked and 0/0 on 5c0c6fa245e99b526fa90778be884ec7fa33f2e4 for Status 956. Status 957 clock and journal only on main. Imported private baa41fb7 for verification, not a release.
 
 - Dec 19, 6:45 PM MT. MEASURED fetched and ff-only checked be34babd620800d201d98988b0c4a4af16a75ea3 on main for Status 955. Status 956 journal and clock only. Private f42e0cb6 and f516a137 received, not pushed to main.
@@ -979,6 +1004,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 [Earlier push log: Volume 1](journal/PROGRESS-0001-0930.md#push-log).
 
 ## Session log
+
+- Dec 19, 7:08 PM MT. Status 958 sent at 7:05 PM MT, stamp 7:04:32.632 PM MT, four JPEGs and the earlier whole hand. Routine notice suppressed, none held. Next window 7:14:32.632 to 7:34:32.632 PM MT. MEASURED out copy refcheck933.3dd0l6Bh: 15/15 manifest, 14/14 keys, 16/16 Git blobs; tree 4af43bbc same at HEAD, origin/main, baa41fb7 and 6d2d1ca72. Clock 0/36 h used, 18 reserved. Continue with fast throw, handover and other original failures. No new review or approval.
 
 - Dec 19, 6:55 PM MT. Status 957 stamped 6:54:30.990 PM MT, four JPEGs and latest finished preview sent directly; routine suppression confirmed, none held. Next window 7:04:30.990 to 7:24:30.990 PM MT. MEASURED out/refcheck933.3dd0l6Bh copy 15/15 manifest rows, all 14 keys and 16/16 blobs, same tree 4af43bbc on HEAD, origin/main and 06c26a99. Quality 0/36 h used, 18 reserved. Keep working on the private cash and card combination. No score, cost, decision, approval or publication.
 
