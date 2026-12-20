@@ -242,7 +242,52 @@ interface FingerLatch {
   tipBefore: Vec3;
   /** There was a fingertip on the tick before. */
   hasTipBefore: boolean;
+  middleArmed: boolean;
+  middleBefore: Vec3;
+  middleTick: number;
 }
+
+// B14184: with both controller buttons released the middle pad can stop the
+// solid hand at the felt while the index is still 8 mm above the closed card.
+// Only this pad hitting the paper on the felt can stand in for the index.
+// Never supply a UV, a menu selection or a purchase from the middle finger.
+const middleTip: Vec3 = [0, 0, 0];
+const middleLocal: Vec3 = [0, 0, 0];
+const middleOnFelt = (world: Readonly<World>, side: HandSide, pose: CardPose, f: FingerOnCard,
+  l: FingerLatch, tick: number, c: ShowcaseConfig): boolean => {
+  const h = world.hands[side], m = world.hands.more?.[side];
+  const consecutive = l.middleTick === tick - 1;
+  l.middleTick = -Infinity;
+  if (!consecutive) l.middleArmed = false;
+  // Only the headset's relaxed controller pose (controllerHand), not a
+  // scripted point, a fist closing around a thing or a hand catching up.
+  if (!world.hands.more?.bodyWithHead || !m || m.recovering || !h.tracked || h.holds || h.pinch !== 0 ||
+      h.curl[0] !== 0.3 || h.curl[1] !== 0.25 || h.curl[2] !== 0.3 || h.curl[3] !== 0.3 || h.curl[4] !== 0.3 ||
+      !f.uv || !f.tip || f.touching || f.gapM <= TOUCH.touchM || pose.how !== "lying") return false;
+  const felt = c.seat.tableHeightM;
+  if (pose.p[1] < felt || pose.p[1] > felt + CARD_THICKNESS_M || Math.abs(pose.q[0]) + Math.abs(pose.q[2]) > 1e-5) return false;
+  // shownCurls leaves the relaxed middle curl unchanged. Reuse the chain
+  // and scratch points just as indexTipOf does; only the latch survives.
+  toRoom(h.wrist, fingerChain(side, 2, h.curl[2], INDEX_CHAIN)[3], middleTip);
+  const a = cardLocal(pose, middleTip, middleLocal);
+  if (Math.abs(a[0]) + HAND.tipRadius > CARD_WIDTH_M / 2 || Math.abs(a[2]) + HAND.tipRadius > CARD_HEIGHT_M / 2) return false;
+  const gap = a[1] - CARD_THICKNESS_M / 2 - HAND.tipRadius;
+  const last = l.middleBefore, down = last[1] - middleTip[1];
+  const across = Math.hypot(last[0] - middleTip[0], last[2] - middleTip[2]);
+  last[0] = middleTip[0]; last[1] = middleTip[1]; last[2] = middleTip[2];
+  l.middleTick = tick;
+  if (gap >= TOUCH.armM) l.middleArmed = true;
+  if (!l.middleArmed || gap > 0) return false;
+  // Record the actual crossing of the printed face, not the last fraction
+  // of the stroke after the pad is already in the paper and the felt stops it.
+  l.middleArmed = false;
+  if (middleTip[1] - HAND.tipRadius < felt - 1e-6 || f.gapM >= TOUCH.armM ||
+      down * c.clock.tickHz < TOUCH.tipTowardMetresPerSecond || across > down) return false;
+  for (const thing of world.things.list) {
+    if (thing.kind === "house_card") return thing.where === "table" && thing.asleep && thing.data.on === "felt";
+  }
+  return false;
+};
 /** A copy of an answer that stands whatever is read later. */
 const copyOfFinger = (f: FingerOnCard): FingerOnCard => ({ side: f.side, uv: f.uv ? [f.uv[0], f.uv[1]] : null, gapM: f.gapM, touching: f.touching, hit: f.hit, tip: f.tip ? [f.tip[0], f.tip[1], f.tip[2]] : null });
 export interface CardTouchReader {
@@ -257,7 +302,9 @@ export interface CardTouchReader {
 }
 
 export const createCardTouchReader = (c: ShowcaseConfig = defaultConfig): CardTouchReader => {
-  const fresh = (): Record<HandSide, FingerLatch> => ({ left: { armed: false, lastTapTick: -Infinity, tipBefore: [0, 0, 0], hasTipBefore: false }, right: { armed: false, lastTapTick: -Infinity, tipBefore: [0, 0, 0], hasTipBefore: false } });
+  const newLatch = (): FingerLatch => ({ armed: false, lastTapTick: -Infinity, tipBefore: [0, 0, 0], hasTipBefore: false,
+    middleArmed: false, middleBefore: [0, 0, 0], middleTick: -Infinity });
+  const fresh = (): Record<HandSide, FingerLatch> => ({ left: newLatch(), right: newLatch() });
   let cardBefore: Vec3 | null = null;
   let latch = fresh();
   // Each hand's answer is kept and written anew on each tick (B2078, 4): `fingerOnCard` makes nothing for it. What
@@ -344,7 +391,8 @@ export const createCardTouchReader = (c: ShowcaseConfig = defaultConfig): CardTo
           overFace = true;
           if (f.hit.kind === "tile" && f.hit.id && !stillOnThePlate) pointedAt = f.hit.id;
         }
-        if (!f.touching || !l.armed) continue;
+        const middle = !open && !state.open && middleOnFelt(world, side, pose, f, l, tick, c);
+        if ((!f.touching && !middle) || !l.armed) continue;
         // a touch: the finger has to leave the face before the next one counts, tap or not
         l.armed = false;
         // a hand with something in it does not tap
