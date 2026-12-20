@@ -369,9 +369,9 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
             loadFromSrc(url);
           }
         });
-      portraitLoads.push(loadPortrait("Sal", "/assets/ui/portrait-sal.png"));
-      portraitLoads.push(loadPortrait("Vince", "/assets/ui/portrait-vince.png"));
-      portraitLoads.push(loadPortrait("Donnie", "/assets/ui/portrait-donnie.png"));
+      portraitLoads.push(loadPortrait("Sal", "./assets/ui/portrait-sal.png"));
+      portraitLoads.push(loadPortrait("Vince", "./assets/ui/portrait-vince.png"));
+      portraitLoads.push(loadPortrait("Donnie", "./assets/ui/portrait-donnie.png"));
     }
     return Promise.all(portraitLoads).then(() => undefined);
   };
