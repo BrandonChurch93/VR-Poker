@@ -75,3 +75,38 @@ Product Git blobs: onmove.ts 70697175410d6d0af56314d30adb74910a14117d, geometry.
 ## Separate Donnie observation
 
 In the two-giver setup, stack.Vince.14 was touched by Donnie at 81664 and released at 81692. Sal's next ante, stack.Vince.29, had a world path from 81695 and action stamp 81696. Without Sal's giver, that stack crossed Donnie's at 81709–81711, including Donnie's landing, leaving three positive-volume pair-ticks and three uncleared intervals. This partial setup remains unresolved. With Sal's actual hand registered, .29 still stood at approximately (-261, 809, -283) mm during Donnie's landing. The two bodies did not cross then. No production exception for this fixture. Historical reserve tests and their timing pins remain untouched.
+
+## Unmodified controls and remaining red cases
+
+On 05e1634f7 the final review ran 93 distinct Vitest cases in 14 files: **87 passed and 6 failed**, counting the four new cases once. No claim of a full-suite pass. The 25 tests in the separate scratch join are not added to that count.
+
+Final controls on 05e1634f7, 72/72 passed in 218.59 s:
+
+```sh
+node_modules/.bin/vitest run --maxWorkers=1 tests/table.awardride.test.ts tests/table.heldaward.test.ts tests/table.paid-call.test.ts tests/table.drawto.test.ts tests/hands.reader-pickup.test.ts tests/table.moneydrop.test.ts tests/game.night.test.ts tests/core.test.ts tests/table.paidnow.test.ts tests/landing-input tests/table.startmoney.test.ts
+```
+
+The award control reported 20 Vince raise stacks, all 20 with a hand's steps and none alone. No step over 60 mm (largest 59.2 mm), no touch or ride bone further than 60 mm (largest 46.5 and 49.2 mm), no hold further than 30 mm (largest 12.5 mm). Counts by file in command order: 1, 16, 2, 1, 5, 3, 23, 9, 1, 6 and 5. The 23 night tests include the same-seed byte comparison. During development an earlier 12-file run with table.handsteps and held-stack-return instead of hands.reader-pickup passed 91/92 in 407.13 s: the retained night fixture was omitted from the sparse checkout (ENOENT out/night/nights.json). Restoring the four committed files under out/night resolved that setup problem, without editing or regenerating any fixture. That development run is excluded from the final total.
+
+Unmodified historical controls on 05e1634f7, 11/17 passed and 6 failed in 222.96 s:
+
+```sh
+node_modules/.bin/vitest run --maxWorkers=1 tests/men.reserve-payment.test.ts tests/cash-takeback/withdrawal.test.ts
+```
+
+| File and line | Observed, not repinned |
+| --- | --- |
+| men.reserve-payment:137 | Donnie at 62317, both tiers: 0 stacks instead of 2 |
+| men.reserve-payment:221 | Vince action 78636: 0 landed instead of 1 |
+| men.reserve-payment:277 | Vince 61189, both tiers: 0 stacks instead of 6 |
+| cash-takeback/withdrawal:135 | live second press in air: house_card instead of ranking_card |
+
+These match the earlier B14754 baseline record; the two test files still have Git blobs f5afc9f666ae278e9e41bcded9db0ada07e802ac and f37aaabe419517825088085bfeb694ce4b6b5c67. This comparison does not prove the cause of those failures. The current physical checks do not replace those assertions.
+
+Private B14769 plus 05e1634f7 in the detached worktree, 25/25 passed in 285.12 s:
+
+```sh
+node_modules/.bin/vitest run tests/pot-flight tests/floor-cash-visible tests/return-lift tests/lift-path tests/handback-lift --maxWorkers=1
+```
+
+The five files passed 4, 5, 13, 1 and 2 cases respectively. The joined release and landing stamps matched the product test. These are measured fixtures and bounded paths, not a proof of clearance for every possible hand, action cut, moved prop or seed.
