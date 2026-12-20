@@ -56,7 +56,7 @@ it("only the second paid deck plays through the keys wager and stops with the ni
   const sale: unknown[] = [], lines: SpokenLine[] = [], states: unknown[] = [];
   const room = () => n.set.shop.engine().recovery.room;
   const receipts = () => w.shop.bought.filter(b => b.item === "boombox").map(b => b.uid);
-  let ids: string[] = [], play = -1, deadline = -1, prior = "", activeTicks = 0;
+  let ids: string[] = [], play = -1, deadline = -1, prior = "", activeTicks = 0, gate = -1;
   const contacts: number[] = [], lastWord = new Map<SpokenLine,number>();
   const step = (count = 1) => {
     for (let i = 0; i < count; i++) {
@@ -104,7 +104,11 @@ it("only the second paid deck plays through the keys wager and stops with the ni
         deadline = tapeEndsAtTick ?? -1;
         console.log("first play",JSON.stringify({tick,key,ids,deadline,states}));
       }
-      if (play >= 0 && !w.game.view!.nightOver && !w.game.over) {
+      // The shop sees the game's terminal view before the farewell is over.
+      if (gate < 0 && (w.game.view!.nightOver || w.game.over)) gate = tick;
+      if (gate >= 0 && (playing.some(Boolean) || boomboxPlaying || radioDucked || tapeEndsAtTick !== null))
+        throw Error(JSON.stringify({tick,gate,states}));
+      if (play >= 0 && gate < 0) {
         if (!playing[1] || playing[0] || playing[2] || !boomboxPlaying || !radioDucked ||
             tapeEndsAtTick !== deadline || tick >= deadline || receipts().join() !== ids.join())
           throw Error(JSON.stringify({tick,states,ids}));
@@ -193,7 +197,7 @@ it("only the second paid deck plays through the keys wager and stops with the ni
   const sound = w.sound.events.filter(e=>e.key?.startsWith("boombox.") || e.id==="tape.buttons");
   const dispatch = n.set.shop.dispatchedEvents().filter(e=>e.event.startsWith("use.boombox."));
   const game = events.filter(e=>e.kind==="thing_done" && e.name.startsWith("use.boombox."));
-  console.log("playback",JSON.stringify({reach,contacts,dispatch,game,states,activeTicks,deadline,hooks,sound,
+  console.log("playback",JSON.stringify({reach,contacts,dispatch,game,states,activeTicks,gate,deadline,hooks,sound,
     lines:lines.map(l=>({...l,lastSpeaking:lastWord.get(l)}))}));
   expect(dispatch).toMatchObject([{event:"use.boombox.play",raisedTick:contacts[0]}]);
   expect(game).toMatchObject([{name:"use.boombox.play",happenedTick:contacts[0]}]);
@@ -203,11 +207,17 @@ it("only the second paid deck plays through the keys wager and stops with the ni
   expect(sound.filter(e=>e.id==="tape.buttons")).toMatchObject([{source,action:"play"}]);
   for (const key of ["boombox.tape","boombox.hiss"]) {
     expect(hooks.filter(e=>e.key===key && e.action==="stop")).toMatchObject([{source,cause:"night ended"}]);
-    expect(sound.filter(e=>e.key===key)).toMatchObject([{source,action:"play"},{source,action:"stop"}]);
+    expect(sound.filter(e=>e.key===key)).toMatchObject([
+      {source,action:"play",tick:play,at:units[1].p},
+      {source,action:"stop",tick:gate,at:units[1].p}
+    ]);
   }
   expect(deadline).toBe(play+1+Math.round(config.music.tape.seconds*config.clock.tickHz));
   expect(w.tick).toBeLessThan(deadline);
-  expect(activeTicks).toBeGreaterThan(events.find(e=>e.kind==="hand_ended")!.tick-play);
+  expect(gate).toBe(events.find(e=>e.kind==="hand_ended")!.tick);
+  expect(gate).toBeGreaterThan(events.find(e=>e.kind==="pot_pushed")!.tick);
+  expect(gate).toBeLessThan(events.find(e=>e.kind==="night_ended")!.tick);
+  expect(activeTicks).toBe(gate-play);
   expect(room()).toMatchObject({boomboxPlaying:false,radioDucked:false,tapeEndsAtTick:null});
   expect(w.shop.boomboxPlaying).toBe(false);
   expect(receipts()).toEqual(ids);
@@ -233,5 +243,13 @@ it("only the second paid deck plays through the keys wager and stops with the ni
     expect(pot.putInStacks[seat]).toBe(stake);
     expect(w.game.view!.seats[seat].stacks).toBe(initial-stake+(pot.shares[seat]??0));
     expect(worthOf(moneyOf(w.things, seat))).toBe(w.game.view!.seats[seat].stacks);
+  }
+  // Report speech separately; a cue alone is not a completed reply.
+  const replies = lines.filter(l=>l.momentId==="G3.m17");
+  expect(replies.map(l=>l.lineId)).toEqual(["G3.19","G3.20","G3.21"]);
+  for (const line of replies) {
+    expect(line.setOffTick).toBe(play);
+    expect(line.cutTick).toBeNull();
+    expect(lastWord.get(line)).toBe(line.endTick-1);
   }
 }, 180_000);
