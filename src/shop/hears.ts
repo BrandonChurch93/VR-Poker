@@ -23,7 +23,7 @@ import { deckPlaying, deliveredDeck, previewDeck } from "./decks";
 import { isManName, secondsToTicks } from "./catalog";
 import { hairAt, salsPartAt, toAnotherPart } from "./clipzone";
 import type { ClippersZone, HandOnManAction, ItemUseAction } from "./items";
-import type { LooseShopItem } from "./buying";
+import { orderUidOfThing, type LooseShopItem } from "./buying";
 import { lensOf, manInLens } from "./printpicture";
 import { HELD_AT_AXIS, insideASolid } from "../scenes/table/things";
 import { rocketBottle } from "../scenes/table/rocket-bottle";
@@ -113,13 +113,27 @@ const releasedAt = (world: Readonly<World>, id: string, flights?: ReadonlyMap<st
   }));
 };
 
-// Unlike cards and dice, neither of these has a table flight stamp. sayTaken
-// stamps darts only; witness the actual hand's pickup tick for both. Consume
+// Unlike cards and dice, these have no table flight stamp. sayTaken
+// stamps darts only; witness the actual hand's pickup tick for each. Consume
 // the grip at launch, before a later release can replace that hand's lastHeld.
 // The night clears this map on reset; trackCrackerFlights ages out misses.
-const paidProjectile = (t: Thing) => (t.kind === "dart" || t.kind === "ball") && !!boughtUidOf(t);
-const flightKey = (t: Thing) =>
-  JSON.stringify([t.kind, t.id, boughtUidOf(t), t.data.takenTick]);
+const paidProjectile = (t: Thing) => t.kind === "peanut"
+  ? typeof t.data?.from === "string" && orderUidOfThing(t.data.from) !== null
+  : (t.kind === "dart" || t.kind === "ball") && !!boughtUidOf(t);
+const flightKey = (t: Thing) => t.kind === "peanut"
+  ? JSON.stringify([t.kind, t.id, t.data.from, t.data.madeAt])
+  : JSON.stringify([t.kind, t.id, boughtUidOf(t), t.data.takenTick]);
+
+// The bowl carries the order; the table gives each withdrawal its own
+// identity. A later throw of the same nut needs a fresh player grip, even
+// when it has no owner after Donnie returned it.
+const fromPaidBowl = (world: Readonly<World>, t: Thing, grabbedAt: number) => {
+  const { from, madeAt } = t.data;
+  if (typeof madeAt !== "number" || !Number.isSafeInteger(madeAt) || madeAt < 0 || madeAt > grabbedAt) return false;
+  const bowl = world.things.list.find(b => b.id === from);
+  return bowl?.kind === "peanut_bowl" && boughtUidOf(bowl) === from &&
+    world.shop.bought.some(b => b.uid === from && b.item === "peanuts" && b.tick <= madeAt);
+};
 
 // The table has already stepped gravity and collisions. Read its release
 // samples, not the speed of a later bounce. Don't add a minimum throw
@@ -136,7 +150,7 @@ const recordPaidFlights = (world: Readonly<World>, tick: number, flights: Map<st
   for (const t of world.things.list) {
     if (!paidProjectile(t)) continue;
     const key = flightKey(t);
-    if (t.owner !== "You") {
+    if (t.owner !== "You" && !(t.kind === "peanut" && t.owner === null)) {
       flights.delete(key);
       continue;
     }
@@ -152,6 +166,7 @@ const recordPaidFlights = (world: Readonly<World>, tick: number, flights: Map<st
           (t.kind === "dart" && more.grabbedAt !== t.data.takenTick)) continue;
       const grip = `${key}:${side}:${more.grabbedAt}`;
       if (hand.holds === t.id && t.where === "hand" && t.heldBy === side) {
+        if (t.kind === "peanut" && !fromPaidBowl(world, t, more.grabbedAt)) continue;
         flights.set(grip, tick);
       } else if (free && hand.holds === null && more.lastHeld === t.id && more.letGoAt === tick &&
           more.sentTo?.tick !== tick) {
@@ -208,7 +223,7 @@ export const throwsHeard = (world: Readonly<World>, tick: number, tickHz: number
   for (const row of rows) {
     if (!row || (row.what !== "hit" && row.what !== "landed")) continue;
     const thing = world.things.list.find((t) => t.id === row.id);
-    // First contact for a dart, first man for a ball. Neither can fall
+    // First contact for a dart or nut, first man for a ball. None can fall
     // back to a stale lastHeld after a miss, a catch or a second bounce.
     let paidAt: number | undefined;
     if (flights && thing && paidProjectile(thing)) {
