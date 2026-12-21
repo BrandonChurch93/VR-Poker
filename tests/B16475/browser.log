@@ -1,0 +1,34 @@
+2026-12-21T14:40:42.638Z frozenSite fc1164091fe81c60d171cccecaf7be814e37b436 free 6910660608 projected MiB 384
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+site b7e3236931495eb099bbe79675194818c82dc9afbc117dad14dc1a57dbd6e259 http://127.0.0.1:45431/
+2026-12-21T14:40:44.909Z local browser fc1164091fe81c60d171cccecaf7be814e37b436 free 6903496704 projected MiB 768
+159.0.8154.6
+Credits
+Close
+
+VR Poker is a poker night in the back room of a bar, made like a stop-motion film with clay puppets.
+
+Made by Brandon Church with Perplexity Computer.
+
+Sal, Vince and Donnie are made-up men. Their voices are made with ElevenLabs and imitate no one.
+
+"Last Kiss Goodnight" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/
+
+"In Your Arms" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/
+
+"Apero Hour" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/
+
+"Nile's Blues" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/
+
+"Two Finger Johnny" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/
+
+Built on three.js and Meta's Immersive Web SDK.
+2026-12-21T14:40:47.262Z capture desktop fc1164091fe81c60d171cccecaf7be814e37b436 free 6902460416 projected MiB 128
+{"viewport":[1280,960],"overflow":"auto","top":0,"max":0,"xOverflow":0,"box":{"x":320,"y":172.5,"width":640,"height":615,"top":172.5,"right":960,"bottom":787.5,"left":320},"lines":[{"start":"VR Poker is a poker ni","bottom":289.5,"visible":true},{"start":"Made by Brandon Church","bottom":323.5,"visible":true},{"start":"Sal, Vince and Donnie ","bottom":381.5,"visible":true},{"start":"\"Last Kiss Goodnight\" ","bottom":463.5,"visible":true},{"start":"\"In Your Arms\" Kevin M","bottom":521.5,"visible":true},{"start":"\"Apero Hour\" Kevin Mac","bottom":579.5,"visible":true},{"start":"\"Nile's Blues\" Kevin M","bottom":637.5,"visible":true},{"start":"\"Two Finger Johnny\" Ke","bottom":719.5,"visible":true},{"start":"Built on three.js and ","bottom":753.5,"visible":true}]}
+2026-12-21T14:40:47.780Z compact viewport fc1164091fe81c60d171cccecaf7be814e37b436 free 6902325248 projected MiB 384
+{"viewport":[1280,540],"overflow":"auto","top":0,"max":107,"xOverflow":0,"box":{"x":320,"y":16,"width":640,"height":508,"top":16,"right":960,"bottom":524,"left":320},"lines":[{"start":"VR Poker is a poker ni","bottom":133,"visible":true},{"start":"Made by Brandon Church","bottom":167,"visible":true},{"start":"Sal, Vince and Donnie ","bottom":225,"visible":true},{"start":"\"Last Kiss Goodnight\" ","bottom":307,"visible":true},{"start":"\"In Your Arms\" Kevin M","bottom":365,"visible":true},{"start":"\"Apero Hour\" Kevin Mac","bottom":423,"visible":true},{"start":"\"Nile's Blues\" Kevin M","bottom":481,"visible":true},{"start":"\"Two Finger Johnny\" Ke","bottom":563,"visible":false},{"start":"Built on three.js and ","bottom":597,"visible":false}]}
+2026-12-21T14:40:48.583Z capture after wheel fc1164091fe81c60d171cccecaf7be814e37b436 free 6901522432 projected MiB 128
+{"viewport":[1280,540],"overflow":"auto","top":107,"max":107,"xOverflow":0,"box":{"x":320,"y":16,"width":640,"height":508,"top":16,"right":960,"bottom":524,"left":320},"lines":[{"start":"VR Poker is a poker ni","bottom":26,"visible":false},{"start":"Made by Brandon Church","bottom":60,"visible":true},{"start":"Sal, Vince and Donnie ","bottom":118,"visible":true},{"start":"\"Last Kiss Goodnight\" ","bottom":200,"visible":true},{"start":"\"In Your Arms\" Kevin M","bottom":258,"visible":true},{"start":"\"Apero Hour\" Kevin Mac","bottom":316,"visible":true},{"start":"\"Nile's Blues\" Kevin M","bottom":374,"visible":true},{"start":"\"Two Finger Johnny\" Ke","bottom":456,"visible":true},{"start":"Built on three.js and ","bottom":490,"visible":true}]}
+PASS five exact customer credits, all desktop fragments unobscured, final music URL and closing line visible at compact scroll end

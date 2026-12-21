@@ -1,0 +1,93 @@
+import {execFileSync as run} from "node:child_process";
+import {readFileSync as read,readdirSync,statSync,statfsSync} from "node:fs";
+import {createHash} from "node:crypto";
+import {strict as assert} from "node:assert";
+import {resolve} from "node:path";
+const git=(...args)=>run("git",args,{encoding:"utf8"}).trim();
+const json=f=>JSON.parse(read(f));
+const sha=f=>createHash("sha256").update(read(f)).digest("hex");
+const gate=(label,mib)=>{
+  assert.equal(git("rev-parse","HEAD"),"fc1164091fe81c60d171cccecaf7be814e37b436");
+  assert.equal(git("status","--porcelain"),"");
+  const {bavail,bsize}=statfsSync(".");
+  console.log(new Date().toISOString(),label,git("rev-parse","HEAD"),"free",bavail*bsize,"projected MiB",mib);
+  assert(bavail*bsize>=(5120+mib)*1048576);
+};
+const cfg=json("config/showcase.json").music,m=json("public/audio/manifest.json");
+const rows=[...cfg.radio,cfg.tape];
+const md=read("CREDITS.md","utf8").split("\n").filter(l=>l.startsWith('- "')).map(l=>l.slice(2));
+const titles=["Last Kiss Goodnight","In Your Arms","Apero Hour","Nile's Blues","Two Finger Johnny"];
+const credits=titles.map(t=>'"'+t+'" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/');
+if(process.argv[2]==="static"){
+  gate("static",64);
+  assert.deepEqual(md,credits);
+  assert.deepEqual(rows.map(r=>r.title),titles);
+  assert.deepEqual(readdirSync(cfg.sourceDir).sort(),rows.map(r=>r.file).sort());
+  assert.deepEqual(m.record.music.map(r=>r.id),rows.map(r=>r.id));
+  assert.deepEqual(Object.keys(m.items).filter(k=>m.items[k].kind==="music").sort(),rows.map(r=>r.id).sort());
+  for(const [i,r] of rows.entries()){
+    const rec=m.record.music[i],it=m.items[r.id],file=cfg.sourceDir+"/"+r.file;
+    const blob=git("hash-object",file);
+    assert.equal(blob,git("rev-parse","HEAD:"+file));
+    assert.equal(sha(file),r.sha256);assert.equal(rec.sourceSha256,r.sha256);
+    assert.equal(it.pieces.length,1);assert.equal(it.pieces[0].source,file);assert.equal(rec.source,file);
+    for(const e of [rec,it]){assert.equal(e.title,r.title);assert.equal(e.credit,credits[i]);}
+    assert.equal(cfg.creditPattern.replace("<Title>",r.title),credits[i]);
+    const tags=JSON.parse(run("ffprobe",["-v","error","-show_entries","format_tags=artist,title,composer","-of","json",file])).format.tags;
+    console.log(JSON.stringify({id:r.id,file,blob,sha256:r.sha256,tags,credit:credits[i],page:r.page}));
+    for(const set of Object.values(m.sets)){
+      const f=rec.files[set.dir];
+      assert.equal(f.file,"public/audio/"+set.dir+"/"+it.pieces[0].file+"."+set.ext);
+      assert.equal(sha(f.file),f.sha256);assert.equal(statSync(f.file).size,f.bytes);
+      console.log(f.file,f.sha256,f.bytes);
+    }
+  }
+  console.log("PASS five clean Git sources + manifest items/record + ten encodes + config + CREDITS.md");
+}else{
+  const {frozenSite,serveDirs}=await import(resolve("tools/lib/frozen.mjs"));
+  const {launch}=await import(resolve("tools/lib/browser.mjs"));
+  gate("frozenSite",384);
+  const site=await frozenSite();
+  const served=await serveDirs([site.dir,site.publicDir]);
+  console.log("site",site.sha256,served.address);
+  let session;
+  try{
+    gate("local browser",768);
+    session=await launch({width:1280,height:960});
+    const {page,browser}=session;
+    console.log(browser.version());
+    page.on("pageerror",e=>console.log("pageerror",e.message));
+    await page.goto(served.address,{waitUntil:"load"});
+    await page.locator("#credits-open").click({timeout:90000});
+    const box=page.locator("dialog#credits-box[open]");
+    await box.waitFor({state:"visible"});
+    await page.evaluate(()=>document.fonts.ready);
+    const lines=await box.locator("p").allInnerTexts();
+    console.log(await box.innerText());
+    const inspect=()=>box.evaluate(b=>{
+      const p=[...b.querySelectorAll("p")], d=b.getBoundingClientRect();
+      return {viewport:[innerWidth,innerHeight],overflow:getComputedStyle(b).overflowY,top:b.scrollTop,max:b.scrollHeight-b.clientHeight,xOverflow:b.scrollWidth-b.clientWidth,box:d.toJSON(),lines:p.map(el=>{
+        const range=document.createRange();range.selectNodeContents(el);
+        const rects=[...range.getClientRects()];
+        return {start:el.innerText.slice(0,22),bottom:rects.at(-1)?.bottom,visible:rects.length>0&&rects.every(r=>r.left>=Math.max(0,d.left)&&r.right<=Math.min(innerWidth,d.right)&&r.top>=Math.max(0,d.top)&&r.bottom<=Math.min(innerHeight,d.bottom)&&[r.left+1,(r.left+r.right)/2,r.right-1].every(x=>el.contains(document.elementFromPoint(x,(r.top+r.bottom)/2))))};
+      })};
+    });
+    gate("capture desktop",128);
+    const desktop=await inspect();console.log(JSON.stringify(desktop));
+    await page.screenshot({path:"../B16475/desktop.png"});
+    gate("compact viewport",384);
+    await page.setViewportSize({width:1280,height:540});
+    await box.hover();
+    const before=await inspect();console.log(JSON.stringify(before));
+    await page.mouse.wheel(0,1800);
+    await page.waitForFunction(()=>{const b=document.querySelector("#credits-box");return b.scrollHeight-b.clientHeight-b.scrollTop<=1;},null,{timeout:5000}).catch(()=>{});
+    gate("capture after wheel",128);
+    const end=await inspect();console.log(JSON.stringify(end));
+    await page.screenshot({path:"../B16475/compact-end.png"});
+    assert.deepEqual(lines.slice(3,-1),credits);assert.deepEqual(md,credits);
+    assert(desktop.lines.every(l=>l.visible));assert.equal(desktop.xOverflow,0);
+    assert(end.top>before.top && end.max-end.top<=1);assert.equal(end.xOverflow,0);
+    assert(end.lines.slice(-2).every(l=>l.visible));
+    console.log("PASS five exact customer credits, all desktop fragments unobscured, final music URL and closing line visible at compact scroll end");
+  } finally {await session?.close();await served.close();}
+}

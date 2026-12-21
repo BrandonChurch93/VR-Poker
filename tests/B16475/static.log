@@ -1,0 +1,23 @@
+2026-12-21T14:40:29.483Z static fc1164091fe81c60d171cccecaf7be814e37b436 free 6910676992 projected MiB 64
+{"id":"radio.last_kiss_goodnight","file":"audio/music/source/Last Kiss Goodnight.mp3","blob":"7892eb9042b9d9c633464a00dc5a0507007f40b2","sha256":"087e60b07fd1a34c4e51788672b20d8a04831125eed8730b66cf69da016eabbf","tags":{"title":"Last Kiss Goodnight","artist":"Kevin MacLeod"},"credit":"\"Last Kiss Goodnight\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/","page":"https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100611"}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '3b59adf44e12c018e68d5a7962aca48c096da67a3f61b9a723060356990de9e9'
+- '3b59adf44e12c018'
+    at file://<workspace>/B16475/verify.mjs:41:14
+    at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+    at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '3b59adf44e12c018e68d5a7962aca48c096da67a3f61b9a723060356990de9e9',
+  expected: '3b59adf44e12c018',
+  operator: 'strictEqual'
+}
+
+Node.js v20.20.2

@@ -1,0 +1,37 @@
+import {execFileSync as run} from "node:child_process";
+import {readFileSync as read,readdirSync,statfsSync} from "node:fs";
+import {createHash} from "node:crypto";
+import {strict as assert} from "node:assert";
+const git=(...args)=>run("git",args,{encoding:"utf8"}).trim();
+const {bavail,bsize}=statfsSync(".");
+console.log(new Date().toISOString(),git("rev-parse","HEAD"),"free",bavail*bsize,"projection MiB 64");
+assert(bavail*bsize>=5184*1048576);
+assert.equal(git("rev-parse","HEAD"),"fc1164091fe81c60d171cccecaf7be814e37b436");
+assert.equal(git("status","--porcelain"),"");
+const c=JSON.parse(read("config/showcase.json")).music,m=JSON.parse(read("public/audio/manifest.json"));
+const md=read("CREDITS.md","utf8").split("\n").filter(l=>l.startsWith('- "')).map(l=>l.slice(2));
+const rows=[...c.radio,c.tape];
+const sha=b=>createHash("sha256").update(b).digest("hex");
+assert.equal(rows.length,5);assert.equal(md.length,5);
+assert.deepEqual(readdirSync(c.sourceDir).sort(),rows.map(r=>r.file).sort());
+assert.deepEqual(m.record.music.map(r=>r.id),rows.map(r=>r.id));
+assert.deepEqual(Object.keys(m.items).filter(k=>m.items[k].kind==="music").sort(),rows.map(r=>r.id).sort());
+for(const [i,r] of rows.entries()){
+  const rec=m.record.music[i],it=m.items[r.id],file=c.sourceDir+"/"+r.file;
+  const blob=git("hash-object",file),digest=sha(read(file));
+  const tags=JSON.parse(run("ffprobe",["-v","error","-show_entries","format_tags=artist,title,composer","-of","json",file])).format.tags;
+  const credit='"'+r.title+'" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/';
+  console.log(JSON.stringify({file,blob,digest,tags,credit,id:r.id,page:r.page}));
+  assert.equal(blob,git("rev-parse","HEAD:"+file));
+  assert.equal(digest,r.sha256);assert.equal(rec.sourceSha256,digest);
+  assert.equal(it.pieces.length,1);assert.equal(it.pieces[0].source,file);assert.equal(rec.source,file);
+  for(const e of [rec,it]){assert.equal(e.title,r.title);assert.equal(e.credit,credit);}
+  assert.equal(md[i],credit);assert.equal(c.creditPattern.replace("<Title>",r.title),credit);
+  for(const set of Object.values(m.sets)){
+    const f=rec.files[set.dir],bytes=read(f.file),full=sha(bytes);
+    console.log(f.file,full,f.sha256,bytes.length);
+    assert.equal(f.file,"public/audio/"+set.dir+"/"+it.pieces[0].file+"."+set.ext);
+    assert.equal(full.slice(0,16),f.sha256);assert.equal(bytes.length,f.bytes);
+  }
+}
+console.log("PASS 5 Git sources and full source digests, 5 credits, 10 shipped sizes and 16-hex prefixes");
