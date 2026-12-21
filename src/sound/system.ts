@@ -25,6 +25,7 @@
 //                   marks, at his seat (the lead's mail B4173 (7), Dec 8, 2026). An id the list does not
 //                   hold is asked for and stays silent (kit/12-SOUND.md, section 3).
 import type { GameEvent, ManName } from "../game/events";
+import { takeKeyOrigin } from "../core/key-payment";
 import { addSound, type Ctx, type Inputs, type SoundEvent, type System, type Vec3, type World } from "../core/world";
 import { bedGain } from "../scenes/room/index";
 import { actionMarks, MEN } from "../scenes/sal/puppet/api";
@@ -918,6 +919,8 @@ export const createSoundSystem = (options: SoundSystemOptions = {}): System => (
 function placePayment(world: Readonly<World>, inputs: Inputs, e: GameEvent, sound: ReturnType<typeof soundOfHappening>) {
   if (!sound || (e.kind !== "ante_paid" && e.kind !== "move") || e.seat !== "You" || e.tick !== world.tick ||
       e.stacks <= 0 || (e.kind === "move" && (e.stacksSlidBack !== 0 || e.move === "fold" || e.move === "check"))) return sound;
+  const keyed = takeKeyOrigin(world, inputs, e);
+  if (keyed) return { ...sound, at: keyed };
   const early = world.things?.shownEarly, events = world.game.happenings;
   const hands = world.hands, r = hands?.more?.reader;
   if (!early || early.tick !== world.tick + 1 || !r || hands.autoplay || r.shortcutPaymentTick === world.tick ||

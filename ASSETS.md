@@ -108,6 +108,8 @@ Each request links to its production notes. The first column identifies the orig
 
 The tables below describe [the indexed revision](https://github.com/BrandonChurch93/VR-Poker/commit/6a079079debe33207f3134b72289507f734b856f). To verify a link against that snapshot, use its path at that revision. File identifiers are the first 12 hexadecimal characters of Git blob IDs, not audio fingerprints.
 
+Dec 21, 2026 · B16136 (on Y `be61dcd31b38`): from this correction forward, only the W inventory's `ext.blast` cut entry is superseded. The [cut](audio/sfx/cuts/ext.blast.piece1.wav) is now `6a6a73affa27`, [Opus](public/audio/opus/sfx/ext.blast.ogg) `97d5859d9498`, [MP3](public/audio/mp3/sfx/ext.blast.mp3) `4cdf04c514db`. See [public/audio/manifest.json](public/audio/manifest.json) and the [row record with SHA-256](audio/records/ext.blast.md). Same take and ledger row 349.
+
 ### Voice requests
 
 ElevenLabs `eleven_v4` · 501 requests · 16,909 credits. Both the zero-charge mustache entry and its retry are included. A scene row represents the request, not a count of voices or finished cuts.
