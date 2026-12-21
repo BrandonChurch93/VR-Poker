@@ -37,3 +37,30 @@
 - `ext.blast`: its own lossless cut, holding what ships (the loop alone, 8 s, without the 0.5 s the shipped files carry in front and behind; the level): `audio/sfx/cuts/ext.blast.piece1.wav` (1536044 bytes, sha256 47a816e0b0959dcb); both sets are encoded from it with no filter added
 - Listening: UNKNOWN (nobody in the build can hear)
 <!-- end of shipped -->
+
+## Current shipment · Dec 21, 2026 · B16136
+
+This supersedes the Dec 2 shipment above for this row only. On Y (`be61dcd31b388503a3d80c32b745618ba23bf5f3`), the loudest decoded native sample was −0.502337 dBFS (Opus R; MP3 maximum −1.110777). B59 uses the file peak rounded to tenths: 0.5 dB over −1 plus 0.1 dB margin. One uniform −0.6 dB step on the verified lossless cut brings total gain to −1.3 dB. The original take, timing and plain-sound level rules are unchanged. No generation or credits.
+
+FFmpeg 8.0.1-3ubuntu2, `volume=-0.6dB` to stereo PCM16, 384000 frames at 48000 Hz. As in `pipeline/sound/lib/ship.mjs`, prepend the last 24000 frames and append the first 24000. Encode this wrap without further filtering to libopus in Ogg at 128 kb/s and libmp3lame at 192 kb/s, stereo 48000 Hz, metadata stripped and bitexact flags throughout. Each decoded to 432000 frames (9 s); loop frames [24000, 408000), 0.5 to 8.5 s. This is a row correction, not a change to the ship command: a fresh whole ship from the take would need the loop hold reapplied.
+
+| File | Bytes | SHA-256 |
+|---|---:|---|
+| Y cut before correction | 1536044 | `47a816e0b0959dcb023e10bb02004ccb1ded201c7b08a427ec83a236990ce7ad` |
+| [Corrected cut](../sfx/cuts/ext.blast.piece1.wav) | 1536044 | `444d708cac6519045bb9ccfc2ebae7141187d116cda96ba139ca0f37ef7f6da3` |
+| [Opus](../../public/audio/opus/sfx/ext.blast.ogg) | 132682 | `21a7d065645128fa3408309804e61e265d0f07ab24095318436dde7d088e4441` |
+| [MP3](../../public/audio/mp3/sfx/ext.blast.mp3) | 217172 | `5e417ab3dc5cdc08ae1b3b431cfe8ed52c2b8a9194ccb24aa2ed21a3af37e9c7` |
+
+MEASURED with the stock `checkLoop` on the 8 s stretch and `checkReadBack` on each full decode. The cut reference was Y's cut at −0.6 dB; the codec reference was the corrected wrap at unity. All passed. Full and inner sample peaks matched in each column below. Manifest `peakDb` is the highest native channel sample in dBFS rounded to tenths, not the fold, intersample true peak or LUFS. The item reports the first set; the file records report both. No loudness normalization, listening or browser test.
+
+| Decode | Peak dBFS | Join step / local max | First / last second RMS dB | Worst part loss dB |
+|---|---:|---|---|---:|
+| Cut L | −1.900311 | 0.11823 / 0.28775 | −14.2 / −13.8 | 0.0 |
+| Cut R | −1.646408 | 0.02686 / 0.36740 | −14.7 / −14.4 | 0.0 |
+| Cut fold | −2.590620 | 0.04568 / 0.28105 | −15.9 / −15.5 | 0.0 |
+| Opus L | −1.198063 | 0.13626 / 0.30262 | −14.1 / −13.8 | 0.0 |
+| Opus R | −1.328595 | 0.02585 / 0.33240 | −14.7 / −14.4 | 0.0 |
+| Opus fold | −2.474488 | 0.05521 / 0.28693 | −15.8 / −15.4 | 0.0 |
+| MP3 L | −1.901632 | 0.08808 / 0.27005 | −14.4 / −14.0 | 0.2 |
+| MP3 R | −1.731326 | 0.01693 / 0.37070 | −14.9 / −14.6 | 0.2 |
+| MP3 fold | −2.484165 | 0.03558 / 0.28956 | −16.1 / −15.7 | 0.3 |

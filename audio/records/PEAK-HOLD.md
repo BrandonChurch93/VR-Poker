@@ -64,3 +64,11 @@ Written by `node pipeline/sound/sound.mjs ship`, Dec 8, 2026, 11:10:43 PM MT. No
 | `H1.06` | opus -0.8, mp3 -1.2 | 0.7 | 2 | opus -1.7, mp3 -2 | -0.7 |
 | `H1.12` | opus -0.8, mp3 -1.3 | 0.3 | 1 | opus -1.3, mp3 -1.5 | -0.3 |
 | `H1.13` | opus -2, mp3 -0.8 | 0.3 | 1 | opus -2.5, mp3 -2.2 | -0.3 |
+
+## Dec 21, 2026 · B16136 correction
+
+The Dec 8 statement that no loop exceeded the limit was incorrect: its next line lists [ext.blast](ext.blast.md). B59 now holds that loop too, in one step. This adds one held piece per set to the historical 54; of the two listed exceptions only `glass.tip.1` remains (M30). No other row was remeasured or changed.
+
+| File | Before (dB) | Turned down (dB) | Steps | After (dB) | The cut's whole gain now (dB) |
+|---|---|---|---|---|---|
+| `ext.blast` | opus -0.5, mp3 -1.1 | 0.6 | 1 | opus -1.2, mp3 -1.7 | -1.3 |
