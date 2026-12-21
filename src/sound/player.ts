@@ -181,6 +181,8 @@ export interface PlayerStats {
 
 export interface PlayerDeps {
   audio: AudioLike;
+  /** The seat still owns this page and pack generation after a retry. */
+  canResumeBed?: () => boolean;
   ownsPause?: (() => boolean) & {
     refusedWake?: () => boolean;
     onWakeRefusal?: (check: (audio: AudioLike) => void) => void;
@@ -382,7 +384,7 @@ export const restOfWord = (timing: { passed: boolean; words: readonly { start: n
   return 0;
 };
 
-export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = true, tableAtLoad = true }: PlayerDeps) => {
+export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResumeBed, guard = true, tableAtLoad = true }: PlayerDeps) => {
   const mix = config.mix;
   // THE TABLE OF HEAD SHAPES, ASKED FOR AT LOAD (the lead, 2 December 2026). A browser may load the
   // table a placed sound needs only when the first panner asks for it, and may give nothing at the
@@ -1448,12 +1450,21 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
       // A kept row whose file the loader has taken up again is held once more, as a row whose
       // file is on its way is; a piece of music the night has passed the end of is let go and not asked for.
       for (const [key, row] of [...givenUp]) {
-        if (!canCome(row)) continue;
+        // A background completion after pageshow can take a bed straight
+        // from failed to loaded between draws. Keep the ordinary loop seek
+        // below, but never ask for that buffer again. Stops and replacements
+        // have already withdrawn their keys while reading this draw's rows.
+        const recovered = row.loop && row.kind === "sound" && key === row.id && BED_IDS.has(row.id) &&
+          !radioNoise(row) && loader.fileState(row.id, pieceIndexOf(row)) === "loaded" &&
+          world.mode === "live" && !world.game?.over && !world.game?.view?.nightOver &&
+          audio.state === "running" && canResumeBed?.();
+        if (!recovered && !canCome(row)) continue;
         givenUp.delete(key);
         if (waiting.has(key) || keyed.has(key)) continue;
         const seconds = row.loop ? 0 : (loader.pieces(row.id)[pieceIndexOf(row)]?.seconds ?? 0);
         if (seconds > 0 && ((row.offsetTicks + Math.max(0, world.tick - row.tick - 1)) / clock.tickHz) * row.rate >= seconds) continue;
         waiting.set(key, row);
+        if (recovered) continue;
         loader.want([row.id]);
         void loader.demand?.(row.id, pieceIndexOf(row));
       }

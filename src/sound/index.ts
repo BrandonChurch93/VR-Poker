@@ -176,6 +176,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
       // when the pack caches are cleared after it began: from then on it makes no request. A request the browser
       // interrupts while the page lives is not this: it is a failed ask, asked again.
       const born = packsGeneration();
+      const letGo = () => pageShutDown() || deps.letGo?.() === true || packsGeneration() !== born;
       stillsAtStart = packListStills();
       watchPageShutdown();
       loader = createLoader(
@@ -184,7 +185,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
           decode: deps.decode ?? ((bytes) => context.decodeAudioData(bytes)),
           log: deps.log,
           now: deps.now,
-          letGo: () => pageShutDown() || deps.letGo?.() === true || packsGeneration() !== born,
+          letGo,
         },
         {
           manifestUrl: options.manifestUrl,
@@ -218,7 +219,8 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
           }
         }
         // Made at load, and silent: its master level is 0 and the context is not resumed before the press.
-        player = createPlayer({ audio: context, loader, config: c, clock, ownsPause: visibility.ownsPause });
+        player = createPlayer({ audio: context, loader, config: c, clock, ownsPause: visibility.ownsPause,
+          canResumeBed: () => sat && !visibility.isHidden() && !letGo() });
         if (!prepareOptions?.deferLoad) loader.begin();
       }
       return start;
