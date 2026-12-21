@@ -1,0 +1,29 @@
+
+ RUN  v4.1.12 /home/user/workspace/referee199/X15324
+
+stdout | tests/B15319/floor.test.ts > one handled quarter below overflow: keep through play and both sight vetoes; tidy in the first safe gap
+B15319 {"log":[["crack",229,"bought.1",[190,190,200,200,200,190,0],[{"id":"made.1","kind":"quarter","count":9,"from":"bought.1"}]],["scoop","right",230,["made.1","made.1.2"]],["single release",233,"made.1",[0.4,1.06,1.35],233],["rest",260,278,"floor",true,[0.4,0.000875,1.35],[0,0,0],[0,0,0],{"rest":6,"on":"floor","made":"made.1","from":"bought.1","path":false,"tip":false,"quarterAt":-1,"lastLandTick":271,"lastLandOn":"floor","leftTable":true}],["eyes",{"p":[0.4,1.2,0.8],"q":[0,0.8416964758124749,0.539950963148377,0]},{"p":[0.4,1.2,0.8],"q":[0,0,0,1]},0.01720495931410476,0.47279504068589534],["pre-hand",279,true,true,"floor",[9,9,9,9,0,0]],["during pot",280,true,true,"floor",[9,9,9,9,0,0]],["both see",281,false,false,"floor",[9,9,9,9,0,0]],["input sees",282,false,true,"floor",[9,9,9,9,0,0]],["tracked sees",283,true,false,"floor",[9,9,9,9,0,0]],["no reliable head",284,null,true,"floor",[9,9,9,9,0,0]],["left pending",285,true,true,"floor",[9,9,9,9,0,0]],["right pending",286,true,true,"floor",[9,9,9,9,0,0]],["left grip claims",287,true,true,"floor",[9,9,9,9,0,0]],["right input claims",288,true,true,"floor",[9,9,9,9,0,0]],["reserved",289,true,true,"floor",[9,9,9,9,0,0]],["eligible",290,true,true,"away",[9,8,9,9,0,0]],["repeat",291,true,true,"away",[9,8,9,9,0,0]]],"cash":[190,190,200,200,200,190,0],"counts":[9,8,9,9,0,0],"tick":291}
+
+ ✓ |unit| tests/B15319/floor.test.ts > one handled quarter below overflow: keep through play and both sight vetoes; tidy in the first safe gap 56ms
+stdout | tests/B15318/whiskey.test.ts > XR whiskey: 'empty fist'
+{"name":"empty fist","metres":{"palm":{"radius":0.1499999983504131,"height":1.3303119716923106e-9,"lateralGap":0.10399999835041311,"endGap":-0.13999999866968804},"tipGaps":[0.10729912899114351,0.11751209162435601,0.10992852871282317,0.11133437265877454,0.11682248961432208],"sphereGap":0.009999998350413097,"drift":0,"lift":0},"first":null,"ticksHeld":0,"carried":null,"released":null}
+
+ ✓ |unit| tests/B15318/whiskey.test.ts > XR whiskey: 'empty fist' 1565ms
+stdout | tests/B15318/whiskey.test.ts > XR whiskey: 'near wall'
+{"name":"near wall","metres":{"palm":{"radius":0.06199999835041309,"height":1.3303119716923106e-9,"lateralGap":0.01599999835041309,"endGap":-0.13999999866968804},"tipGaps":[-0.02287807664663143,0.04558595540269933,0.04286272674923207,0.03916080968082114,0.03697649265776526],"sphereGap":-0.07800000164958691,"drift":0.0844274836768217,"lift":0.19600000000000006},"first":"whiskey_bottle","ticksHeld":24,"carried":"whiskey_bottle","released":null}
+
+ ✓ |unit| tests/B15318/whiskey.test.ts > XR whiskey: 'near wall' 905ms
+stdout | tests/B15318/whiskey.test.ts > XR whiskey: 'neck'
+{"name":"neck","metres":{"palm":{"radius":0.04999999835041313,"height":0.10700000133031196,"lateralGap":0.003999998350413134,"endGap":-0.03299999866968806},"tipGaps":[0.012964449708326865,0.038178130487867945,0.03681235276023412,0.031883004674708795,0.02754465834752326],"sphereGap":-0.021894114796390973,"drift":0.18536720314014554,"lift":0.30300000000000005},"first":"whiskey_bottle","ticksHeld":24,"carried":"whiskey_bottle","released":null}
+
+ ✓ |unit| tests/B15318/whiskey.test.ts > XR whiskey: 'neck' 787ms
+stdout | tests/B15318/whiskey.test.ts > XR whiskey: 'tilted wrist'
+{"name":"tilted wrist","metres":{"palm":{"radius":0.062000036873473496,"height":-1.2434338003686207e-8,"lateralGap":0.016000036873473497,"endGap":-0.139999987565662},"tipGaps":[-0.03699690925642972,0.03962575992330708,0.04140906698525383,0.041539165474043335,0.0444508540710187],"sphereGap":-0.07799996312652527,"drift":0.06957729890316239,"lift":0.1840928999999999},"first":"whiskey_bottle","ticksHeld":24,"carried":"whiskey_bottle","released":null}
+
+ ✓ |unit| tests/B15318/whiskey.test.ts > XR whiskey: 'tilted wrist' 773ms
+
+ Test Files  2 passed (2)
+      Tests  5 passed (5)
+   Start at  20:20:37
+   Duration  8.69s (transform 3.06s, setup 0ms, import 4.26s, tests 4.13s, environment 0ms)
+
