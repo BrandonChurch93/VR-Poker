@@ -1,0 +1,14 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/lighter15222[39m
+
+[90mstdout[2m | tests/B15299/cleanup.test.ts[2m > [22m[2mwaits for observed clearance and respects each pending dart reach at payout
+[22m[39mB15299 {"paid":[20],"broke":130,"trace":[["missing",5960,"shards","table","table","table","floor"],["repaired",5961,"shards","table","table","table","floor"],["missed callback",5962,"shards","table","table","table","floor"],["handover",5963,"shards","floor","table","table","floor"],["fade replay",5964,"shards","floor","table","table","floor"],["looking",5965,"shards","floor","table","table","floor"],["observed away",5966,"away","away","table","table","floor"],["pending 11",5967,"away","away","floor","floor","floor"],["pending 01",5968,"away","away","away","floor","floor"],["pending 00",5969,"away","away","away","away","floor"]]}
+
+ [32m✓[39m tests/B15299/cleanup.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 9334[2mms[22m[39m
+   [33m[2m✓[22m[39m waits for observed clearance and respects each pending dart reach at payout [33m 9333[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 03:02:42
+[2m   Duration [22m 12.96s[2m (transform 2.78s, setup 0ms, import 3.46s, tests 9.33s, environment 0ms)[22m
+

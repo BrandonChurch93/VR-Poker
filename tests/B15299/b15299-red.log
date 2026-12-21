@@ -1,0 +1,262 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/lighter15222[39m
+
+[90mstdout[2m | tests/B15299/cleanup.test.ts[2m > [22m[2mwaits for observed clearance and respects each pending dart reach at payout
+[22m[39mB15299 {"paid":[20],"broke":130,"trace":[["missing",5960,"away","table","table","table","floor"],["repaired",5961,"away","table","table","table","floor"],["missed callback",5962,"away","table","table","table","floor"],["handover",5963,"away","away","table","table","floor"],["fade replay",5964,"away","away","table","table","floor"],["looking",5965,"away","away","table","table","floor"],["observed away",5966,"away","away","table","table","floor"],["pending 11",5967,"away","away","away","away","floor"],["pending 01",5968,"away","away","away","away","floor"],["pending 00",5969,"away","away","away","away","floor"]]}
+
+ [31m❯[39m tests/B15299/cleanup.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 8513[2mms[22m[39m
+[31m   [31m×[31m waits for observed clearance and respects each pending dart reach at payout[39m[33m 8511[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/B15299/cleanup.test.ts[2m > [22mwaits for observed clearance and respects each pending dart reach at payout
+[31m[1mAssertionError[22m: missing: expected [ 'away', false, 'floor' ] to deeply equal [ 'shards', true, 'floor' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "shards",[39m
+[32m-   true,[39m
+[31m+   "away",[39m
+[31m+   false,[39m
+[2m    "floor",[22m
+[2m  ][22m
+
+[36m [2m❯[22m keep tests/B15299/cleanup.test.ts:[2m70:76[22m[39m
+    [90m 68|[39m   [35mconst[39m keep [33m=[39m (name[33m:[39m string) [33m=>[39m {
+    [90m 69|[39m     [34mcheck[39m(name)[33m;[39m
+    [90m 70|[39m     expect.soft([bottle.where, isBrokenVessel(bottle), spare.where], n…
+    [90m   |[39m                                                                            [31m^[39m
+    [90m 71|[39m   }[33m;[39m
+    [90m 72|[39m   frame [33m=[39m [34mread[39m([35mnull[39m)[33m;[39m
+[90m [2m❯[22m tests/B15299/cleanup.test.ts:[2m73:3[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/B15299/cleanup.test.ts[2m > [22mwaits for observed clearance and respects each pending dart reach at payout
+[31m[1mAssertionError[22m: repaired: expected [ 'away', false, 'floor' ] to deeply equal [ 'shards', true, 'floor' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "shards",[39m
+[32m-   true,[39m
+[31m+   "away",[39m
+[31m+   false,[39m
+[2m    "floor",[22m
+[2m  ][22m
+
+[36m [2m❯[22m keep tests/B15299/cleanup.test.ts:[2m70:76[22m[39m
+    [90m 68|[39m   [35mconst[39m keep [33m=[39m (name[33m:[39m string) [33m=>[39m {
+    [90m 69|[39m     [34mcheck[39m(name)[33m;[39m
+    [90m 70|[39m     expect.soft([bottle.where, isBrokenVessel(bottle), spare.where], n…
+    [90m   |[39m                                                                            [31m^[39m
+    [90m 71|[39m   }[33m;[39m
+    [90m 72|[39m   frame [33m=[39m [34mread[39m([35mnull[39m)[33m;[39m
+[90m [2m❯[22m tests/B15299/cleanup.test.ts:[2m78:3[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/B15299/cleanup.test.ts[2m > [22mwaits for observed clearance and respects each pending dart reach at payout
+[31m[1mAssertionError[22m: missed callback: expected [ 'away', false, 'floor' ] to deeply equal [ 'shards', true, 'floor' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "shards",[39m
+[32m-   true,[39m
+[31m+   "away",[39m
+[31m+   false,[39m
+[2m    "floor",[22m
+[2m  ][22m
+
+[36m [2m❯[22m keep tests/B15299/cleanup.test.ts:[2m70:76[22m[39m
+    [90m 68|[39m   [35mconst[39m keep [33m=[39m (name[33m:[39m string) [33m=>[39m {
+    [90m 69|[39m     [34mcheck[39m(name)[33m;[39m
+    [90m 70|[39m     expect.soft([bottle.where, isBrokenVessel(bottle), spare.where], n…
+    [90m   |[39m                                                                            [31m^[39m
+    [90m 71|[39m   }[33m;[39m
+    [90m 72|[39m   frame [33m=[39m [34mread[39m([35mnull[39m)[33m;[39m
+[90m [2m❯[22m tests/B15299/cleanup.test.ts:[2m81:3[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/B15299/cleanup.test.ts[2m > [22mwaits for observed clearance and respects each pending dart reach at payout
+[31m[1mAssertionError[22m: handover: expected [ 'away', false, 'floor' ] to deeply equal [ 'shards', true, 'floor' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "shards",[39m
+[32m-   true,[39m
+[31m+   "away",[39m
+[31m+   false,[39m
+[2m    "floor",[22m
+[2m  ][22m
+
+[36m [2m❯[22m keep tests/B15299/cleanup.test.ts:[2m70:76[22m[39m
+    [90m 68|[39m   [35mconst[39m keep [33m=[39m (name[33m:[39m string) [33m=>[39m {
+    [90m 69|[39m     [34mcheck[39m(name)[33m;[39m
+    [90m 70|[39m     expect.soft([bottle.where, isBrokenVessel(bottle), spare.where], n…
+    [90m   |[39m                                                                            [31m^[39m
+    [90m 71|[39m   }[33m;[39m
+    [90m 72|[39m   frame [33m=[39m [34mread[39m([35mnull[39m)[33m;[39m
+[90m [2m❯[22m tests/B15299/cleanup.test.ts:[2m86:3[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/B15299/cleanup.test.ts[2m > [22mwaits for observed clearance and respects each pending dart reach at payout
+[31m[1mAssertionError[22m: unobserved stock lighter: expected 'away' to be 'floor' // Object.is equality[39m
+
+Expected: [32m"floor"[39m
+Received: [31m"away"[39m
+
+[36m [2m❯[22m tests/B15299/cleanup.test.ts:[2m88:58[22m[39m
+    [90m 86|[39m   [34mkeep[39m([32m"handover"[39m)[33m;[39m
+    [90m 87|[39m   [34mexpect[39m(e[33m.[39mlastInputs[33m?.[39mxrHandoverAt)[33m.[39m[34mtoBe[39m(w[33m.[39mtick [33m-[39m [34m1[39m)[33m;[39m
+    [90m 88|[39m   expect[33m.[39m[34msoft[39m(lighter[33m.[39mwhere[33m,[39m [32m"unobserved stock lighter"[39m)[33m.[39m[34mtoBe[39m([32m"floor"[39m)[33m;[39m
+    [90m   |[39m                                                          [31m^[39m
+    [90m 89|[39m   [90m// Replay the live fade's frozen input shape (capture/api.ts); the[39m
+    [90m 90|[39m   // sample tick is new but its handover marker still names the old ti…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/B15299/cleanup.test.ts[2m > [22mwaits for observed clearance and respects each pending dart reach at payout
+[31m[1mAssertionError[22m: fade replay: expected [ 'away', false, 'floor' ] to deeply equal [ 'shards', true, 'floor' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "shards",[39m
+[32m-   true,[39m
+[31m+   "away",[39m
+[31m+   false,[39m
+[2m    "floor",[22m
+[2m  ][22m
+
+[36m [2m❯[22m keep tests/B15299/cleanup.test.ts:[2m70:76[22m[39m
+    [90m 68|[39m   [35mconst[39m keep [33m=[39m (name[33m:[39m string) [33m=>[39m {
+    [90m 69|[39m     [34mcheck[39m(name)[33m;[39m
+    [90m 70|[39m     expect.soft([bottle.where, isBrokenVessel(bottle), spare.where], n…
+    [90m   |[39m                                                                            [31m^[39m
+    [90m 71|[39m   }[33m;[39m
+    [90m 72|[39m   frame [33m=[39m [34mread[39m([35mnull[39m)[33m;[39m
+[90m [2m❯[22m tests/B15299/cleanup.test.ts:[2m95:3[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/B15299/cleanup.test.ts[2m > [22mwaits for observed clearance and respects each pending dart reach at payout
+[31m[1mAssertionError[22m: expected 'away' to be 'floor' // Object.is equality[39m
+
+Expected: [32m"floor"[39m
+Received: [31m"away"[39m
+
+[36m [2m❯[22m tests/B15299/cleanup.test.ts:[2m97:30[22m[39m
+    [90m 95|[39m   [34mkeep[39m([32m"fade replay"[39m)[33m;[39m
+    [90m 96|[39m   [34mexpect[39m(e[33m.[39mlastInputs[33m?.[39mxrHandoverAt)[33m.[39m[34mtoBe[39m(w[33m.[39mtick [33m-[39m [34m2[39m)[33m;[39m
+    [90m 97|[39m   expect[33m.[39m[34msoft[39m(lighter[33m.[39mwhere)[33m.[39m[34mtoBe[39m([32m"floor"[39m)[33m;[39m
+    [90m   |[39m                              [31m^[39m
+    [90m 98|[39m   night[33m.[39m[34msetSource[39m(session)[33m;[39m
+    [90m 99|[39m   frame [33m=[39m [34mread[39m(toward)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/B15299/cleanup.test.ts[2m > [22mwaits for observed clearance and respects each pending dart reach at payout
+[31m[1mAssertionError[22m: looking: expected [ 'away', false, 'floor' ] to deeply equal [ 'shards', true, 'floor' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "shards",[39m
+[32m-   true,[39m
+[31m+   "away",[39m
+[31m+   false,[39m
+[2m    "floor",[22m
+[2m  ][22m
+
+[36m [2m❯[22m keep tests/B15299/cleanup.test.ts:[2m70:76[22m[39m
+    [90m 68|[39m   [35mconst[39m keep [33m=[39m (name[33m:[39m string) [33m=>[39m {
+    [90m 69|[39m     [34mcheck[39m(name)[33m;[39m
+    [90m 70|[39m     expect.soft([bottle.where, isBrokenVessel(bottle), spare.where], n…
+    [90m   |[39m                                                                            [31m^[39m
+    [90m 71|[39m   }[33m;[39m
+    [90m 72|[39m   frame [33m=[39m [34mread[39m([35mnull[39m)[33m;[39m
+[90m [2m❯[22m tests/B15299/cleanup.test.ts:[2m100:3[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/B15299/cleanup.test.ts[2m > [22mwaits for observed clearance and respects each pending dart reach at payout
+[31m[1mAssertionError[22m: expected 'away' to be 'floor' // Object.is equality[39m
+
+Expected: [32m"floor"[39m
+Received: [31m"away"[39m
+
+[36m [2m❯[22m tests/B15299/cleanup.test.ts:[2m102:30[22m[39m
+    [90m100|[39m   [34mkeep[39m([32m"looking"[39m)[33m;[39m
+    [90m101|[39m   [34mexpect[39m(e[33m.[39mlastInputs[33m?.[39mxrViewerGap)[33m.[39m[34mtoBeUndefined[39m()[33m;[39m
+    [90m102|[39m   expect[33m.[39m[34msoft[39m(lighter[33m.[39mwhere)[33m.[39m[34mtoBe[39m([32m"floor"[39m)[33m;[39m
+    [90m   |[39m                              [31m^[39m
+    [90m103|[39m   frame [33m=[39m [34mread[39m(away)[33m;[39m
+    [90m104|[39m   [34mcheck[39m([32m"observed away"[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/B15299/cleanup.test.ts[2m > [22mwaits for observed clearance and respects each pending dart reach at payout
+[31m[1mAssertionError[22m: expected [ 'away', 'away', 'floor' ] to deeply equal [ 'floor', 'floor', 'floor' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "floor",[39m
+[32m-   "floor",[39m
+[31m+   "away",[39m
+[31m+   "away",[39m
+[2m    "floor",[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B15299/cleanup.test.ts:[2m122:40[22m[39m
+    [90m120|[39m   [90m// their first out-of-view sample.[39m
+    [90m121|[39m   [34mpending[39m([35mtrue[39m[33m,[39m [35mtrue[39m)[33m;[39m
+    [90m122|[39m   expect.soft(darts.map(d => d.where)).toEqual(["floor", "floor", "flo…
+    [90m   |[39m                                        [31m^[39m
+    [90m123|[39m   [34mpending[39m([35mfalse[39m[33m,[39m [35mtrue[39m)[33m;[39m
+    [90m124|[39m   expect.soft(darts.map(d => d.where)).toEqual(["away", "floor", "floo…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/B15299/cleanup.test.ts[2m > [22mwaits for observed clearance and respects each pending dart reach at payout
+[31m[1mAssertionError[22m: expected [ 'away', 'away', 'floor' ] to deeply equal [ 'away', 'floor', 'floor' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "away",[22m
+[32m-   "floor",[39m
+[31m+   "away",[39m
+[2m    "floor",[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B15299/cleanup.test.ts:[2m124:40[22m[39m
+    [90m122|[39m   expect.soft(darts.map(d => d.where)).toEqual(["floor", "floor", "flo…
+    [90m123|[39m   [34mpending[39m([35mfalse[39m[33m,[39m [35mtrue[39m)[33m;[39m
+    [90m124|[39m   expect.soft(darts.map(d => d.where)).toEqual(["away", "floor", "floo…
+    [90m   |[39m                                        [31m^[39m
+    [90m125|[39m   [34mpending[39m([35mfalse[39m[33m,[39m [35mfalse[39m)[33m;[39m
+    [90m126|[39m   [34mexpect[39m(darts[33m.[39m[34mmap[39m(d [33m=>[39m d[33m.[39mwhere))[33m.[39m[34mtoEqual[39m([[32m"away"[39m[33m,[39m [32m"away"[39m[33m,[39m [32m"floor"[39m])[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m   Start at [22m 03:02:21
+[2m   Duration [22m 12.34s[2m (transform 2.93s, setup 0ms, import 3.65s, tests 8.51s, environment 0ms)[22m
+
