@@ -1,0 +1,411 @@
+{
+  "base": "12ae87145f6eddabe405728a8561f56d80172ce5",
+  "node": "v20.20.2",
+  "options": {
+    "seed": 1987,
+    "lean": true,
+    "checkSound": false
+  },
+  "cold": {
+    "lines": 657,
+    "linesTimed": 0
+  },
+  "list": {
+    "timed": "the list read",
+    "items": 772,
+    "lines": 657,
+    "linesTimed": 635,
+    "wordRows": 635,
+    "wordKept": 597,
+    "wordTimes": true,
+    "said": "THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept."
+  },
+  "manifest": "60d0b0e2e7afceccb073d47b763ac649ac61261e0c2e0b62c8e1078801c8870a",
+  "expanded": "4b89ba5ad3602cd3411ccb3de7e4447f156bb9f071d3630b6582110afe3aa322",
+  "gzip": "eabf1a6129b41d24efd5211d17d7e18ad425508d3c0a97bc17ac1d3227a6f785",
+  "bytes": 50206079,
+  "gzipBytes": 5569023,
+  "measures": {
+    "shot": "extinguisher-sal",
+    "what": "Right index buys the extinguisher on the card; Sal slides it over; left hand grabs it, aims at Sal, and blasts him with frost.",
+    "seed": 1987,
+    "ticks": 2290,
+    "seconds": 38.17,
+    "boughtItem": "extinguisher",
+    "boughtTick": 1184,
+    "servedTick": 1185,
+    "boughtThingId": "bought.1",
+    "heldTicks": 821,
+    "heldFromTick": 1469,
+    "notHeldTicks": 0,
+    "useTriggeredTick": 1576,
+    "recoveredTick": 2162,
+    "maxMarkUntil": 3675,
+    "aimedNozzle": true,
+    "usedHand": "right",
+    "targetMan": "Sal",
+    "work": {
+      "place": {
+        "p": [
+          0.1528,
+          1.1651,
+          0.4607
+        ],
+        "fromShoulderM": 0.4592
+      },
+      "kept": {
+        "p": [
+          0.1597,
+          1.182,
+          0.5248
+        ],
+        "fromShoulderM": 0.4032
+      },
+      "turnDeg": 14.2,
+      "closings": [
+        {
+          "tick": 1544,
+          "thingToHeadM": 1.0362,
+          "leanM": 0.0002,
+          "eyesOffDeg": 0.3,
+          "wristFromShoulderM": 0.459,
+          "nozzle": {
+            "alongM": 1.0107,
+            "offDeg": 0.01,
+            "inside": true
+          },
+          "named": "Sal"
+        },
+        {
+          "tick": 1576,
+          "thingToHeadM": 1.0681,
+          "leanM": 0,
+          "eyesOffDeg": 0,
+          "wristFromShoulderM": 0.4592,
+          "nozzle": {
+            "alongM": 1.0427,
+            "offDeg": 0,
+            "inside": true
+          },
+          "named": "Sal"
+        }
+      ],
+      "lowestOverFeltMm": 0,
+      "lowestOverFeltTick": 1470,
+      "lowestByShapeMm": 0,
+      "lowestByShapeTick": 1470
+    },
+    "reach": {
+      "armM": 0.56,
+      "left": {
+        "mostM": 0.5511,
+        "tick": 0,
+        "ticksPastArm": 0,
+        "runsPastArm": []
+      },
+      "right": {
+        "mostM": 0.5511,
+        "tick": 0,
+        "ticksPastArm": 0,
+        "runsPastArm": []
+      },
+      "ledMostM": 0.4592,
+      "ledTick": 1574,
+      "eyesMovedM": 0.332489,
+      "lean": true,
+      "leanMostM": 0.35,
+      "pageAsks": null
+    },
+    "handSliceChanges": 1415,
+    "thingsSliceChanges": 970,
+    "linesSaid": 8,
+    "events": [
+      "buy.card",
+      "buy.extinguisher",
+      "use.extinguisher.blast.sal"
+    ],
+    "soundEvents": 77,
+    "cardSkipped": [],
+    "marksEnd": {
+      "Sal": {
+        "frostUntil": null,
+        "sootUntil": null,
+        "wetUntil": null
+      },
+      "Vince": {
+        "frostUntil": null,
+        "sootUntil": null,
+        "wetUntil": null
+      },
+      "Donnie": {
+        "frostUntil": null,
+        "sootUntil": null,
+        "wetUntil": null
+      }
+    },
+    "soundCheck": null,
+    "faults": []
+  },
+  "errors": [],
+  "lines": [
+    {
+      "lineId": "E3.04",
+      "speaker": "Donnie",
+      "what": "line",
+      "startTick": 12,
+      "setOffTick": 0,
+      "endTick": 130,
+      "cutTick": null,
+      "momentId": "E3.m01",
+      "duration": 1.96,
+      "ticks": 118,
+      "plays": 1,
+      "finalWord": 113.82000000000001,
+      "until": 122.4,
+      "sameKeyLimit": 2290,
+      "cutObserved": false
+    },
+    {
+      "lineId": "A1.01",
+      "speaker": "Sal",
+      "what": "line",
+      "startTick": 130,
+      "setOffTick": 120,
+      "endTick": 189,
+      "cutTick": null,
+      "momentId": "A1.m01",
+      "duration": 0.98,
+      "ticks": 59,
+      "plays": 1,
+      "finalWord": 165.51999999999998,
+      "until": 170.2,
+      "sameKeyLimit": 220,
+      "next": [
+        "play",
+        "G1.01",
+        220
+      ],
+      "cutObserved": false
+    },
+    {
+      "lineId": "G1.01",
+      "speaker": "Sal",
+      "what": "line",
+      "startTick": 220,
+      "setOffTick": 56,
+      "endTick": 596,
+      "cutTick": null,
+      "momentId": "G1.m01",
+      "duration": 6.27,
+      "ticks": 376,
+      "plays": 1,
+      "finalWord": 581.8,
+      "until": 590.2,
+      "sameKeyLimit": 956,
+      "next": [
+        "play",
+        "A1.10",
+        956
+      ],
+      "cutObserved": false
+    },
+    {
+      "lineId": "A1.10",
+      "speaker": "Sal",
+      "what": "line",
+      "startTick": 956,
+      "setOffTick": 956,
+      "endTick": 1096,
+      "cutTick": null,
+      "momentId": "A1.m02",
+      "duration": 2.33,
+      "ticks": 140,
+      "plays": 1,
+      "finalWord": 1077.2,
+      "until": 1088.6,
+      "sameKeyLimit": 1195,
+      "next": [
+        "play",
+        "G4.21",
+        1195
+      ],
+      "cutObserved": false
+    },
+    {
+      "lineId": "G4.21",
+      "speaker": "Sal",
+      "what": "line",
+      "startTick": 1195,
+      "setOffTick": 1183,
+      "endTick": 1419,
+      "cutTick": null,
+      "momentId": "G4.m13",
+      "duration": 3.74,
+      "ticks": 224,
+      "plays": 1,
+      "finalWord": 1406.14,
+      "until": 1415.8,
+      "sameKeyLimit": 1496,
+      "next": [
+        "play",
+        "A1.11",
+        1496
+      ],
+      "cutObserved": false
+    },
+    {
+      "lineId": "A1.11",
+      "speaker": "Sal",
+      "what": "line",
+      "startTick": 1496,
+      "setOffTick": 1496,
+      "endTick": 1634,
+      "cutTick": null,
+      "momentId": "A1.m03",
+      "duration": 2.3,
+      "ticks": 138,
+      "plays": 1,
+      "finalWord": 1624.34,
+      "until": 1626.8,
+      "sameKeyLimit": 1695,
+      "next": [
+        "play",
+        "G4.22",
+        1695
+      ],
+      "cutObserved": false
+    },
+    {
+      "lineId": "G4.22",
+      "speaker": "Sal",
+      "what": "line",
+      "startTick": 1695,
+      "setOffTick": 1575,
+      "endTick": 1862,
+      "cutTick": null,
+      "momentId": "G4.m14",
+      "duration": 2.79,
+      "ticks": 167,
+      "plays": 1,
+      "finalWord": 1845.6,
+      "until": 1855.2,
+      "sameKeyLimit": 1862,
+      "next": [
+        "play",
+        "C11.01",
+        1862
+      ],
+      "cutObserved": false
+    },
+    {
+      "lineId": "C11.01",
+      "speaker": "Sal",
+      "what": "line",
+      "startTick": 1862,
+      "setOffTick": 1775,
+      "endTick": 1919,
+      "cutTick": null,
+      "momentId": "C11.m01",
+      "duration": 0.95,
+      "ticks": 57,
+      "plays": 1,
+      "finalWord": 1905.68,
+      "until": 1911.8,
+      "sameKeyLimit": 2290,
+      "cutObserved": false
+    }
+  ],
+  "alignment": {
+    "words": 52,
+    "intersections": [],
+    "absent": []
+  },
+  "path": {
+    "paid": [
+      {
+        "kind": "money_spent",
+        "to": "house",
+        "stacks": 4,
+        "dollars": 40,
+        "what": "extinguisher",
+        "tick": 652,
+        "hand": 1
+      }
+    ],
+    "done": [
+      {
+        "kind": "thing_done",
+        "name": "buy.extinguisher",
+        "man": null,
+        "happenedTick": 1183,
+        "tick": 1184,
+        "hand": 1
+      },
+      {
+        "kind": "thing_done",
+        "name": "use.extinguisher.blast.sal",
+        "man": "Sal",
+        "happenedTick": 1575,
+        "tick": 1576,
+        "hand": 1
+      }
+    ],
+    "presses": [],
+    "pins": [
+      {
+        "tick": 1543,
+        "action": "play",
+        "id": "ext.pin",
+        "kind": "sound",
+        "at": [
+          0.1667295,
+          0.9620085,
+          0.316719
+        ],
+        "source": "thing:bought.1",
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": null,
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      }
+    ],
+    "hand": "right",
+    "heldId": "bought.1",
+    "tracked": true,
+    "heldBy": "right",
+    "item": "extinguisher",
+    "bought": [
+      {
+        "uid": "bought.1",
+        "item": "extinguisher",
+        "tick": 1184
+      }
+    ],
+    "mark": {
+      "frostUntil": 3675,
+      "sootUntil": null,
+      "wetUntil": null
+    }
+  },
+  "replay": {
+    "format": "vr-poker-world-take",
+    "version": 1,
+    "hz": 60,
+    "samples": 2291,
+    "end": 2290,
+    "sounds": 77,
+    "slices": {
+      "game": 38,
+      "things": 970,
+      "hands": 1415,
+      "men": 521,
+      "room": 2291,
+      "talk": 23,
+      "ui": 114,
+      "shop": 19
+    }
+  }
+}
