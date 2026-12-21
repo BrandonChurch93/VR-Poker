@@ -31,6 +31,7 @@ import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseO
 import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
 import { glassArms } from "../../hands/glass-arms";
 import { isBodied } from "../../hands/reach";
+import { isOpen } from "../../hands/system";
 import { refuseGrip } from "../../hands/release";
 import { reservedForDealer } from "./queries";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
@@ -235,8 +236,12 @@ const feltReceipt = (world: World, inputs: Inputs, tick: number, clock: Clock, s
         !h.tracked || h.holds !== was.holds || m.recoveryStep || m.recovering || m.awaitingOpen ||
         m.sentTo || (m.slide && inputs.tick <= m.slide.until)) return;
     if (h.holds === FAN_ID) {
+      // A relaxed trigger need not release a squeezed fan. Validate
+      // every sample (including holes) before using the hands' release rule.
+      const valid = (n: number) => Number.isFinite(n) && n >= 0 && n <= 1;
       if (fan || !was.byGrip || h.grip !== "pinch" || !m.thing || !m.thingInHand ||
-          !(raw.pinch >= handsTuning.releasePinch && raw.pinch <= 1)) return;
+          !valid(raw.pinch) || !Array.isArray(raw.curl) || raw.curl.length !== 5 ||
+          !Array.from(raw.curl).every(valid) || isOpen(raw)) return;
       fan = side;
     } else if (h.holds !== null || h.grip !== null || m.thing) return;
   }
