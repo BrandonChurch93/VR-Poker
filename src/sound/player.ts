@@ -25,6 +25,7 @@ import type { SoundEvent, Vec3, World } from "../core/world";
 import type { AnalyserLike, AudioLike, BufferLike, GainLike, NodeLike, PannerLike, ParamLike, SourceLike } from "./audio-types";
 import { BED_IDS } from "./book";
 import { brushPlace } from "./brush";
+import { cardFanPlace } from "./card-fan";
 import { classOf, fallsWithDistance, furtherUnderVoiceDb, gainDbOf, gainOfDb, isDeckMusic, turnedDownUnderVoice, type LevelAnswer, type LevelClass, type LevelPiece, type MixLevels } from "./levels";
 import type { Loader } from "./loader";
 import type { Manifest } from "./manifest";
@@ -905,7 +906,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
       const sleeve = brushPlace(row);
       if (sleeve) place(panner, sleeve);
       else if (row.id === "money.jacket" && audio.state === "running") place(panner, jackets.origin(row, world) ?? row.at);
-      else place(panner, lineMouth(row, world) ?? row.at);
+      else place(panner, cardFanPlace(row) ?? lineMouth(row, world) ?? row.at);
       out.connect(panner);
       out = panner;
       nodes.push(panner);
@@ -1532,6 +1533,9 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
           if (at) place(v.panner, at);
         } else if (v.moves && v.panner) {
           const at = placeOf(v.moves, world, config);
+          if (at) place(v.panner, at);
+        } else if (v.panner && v.row.id === "cards.pickup") {
+          const at = cardFanPlace(v.row);
           if (at) place(v.panner, at);
         } else if (v.panner && (v.row.id === "rocket.launch" || v.row.id === "rocket.skitter")) {
           const at = flights.get(v.row)?.(world.tick, world.shop);
