@@ -1,0 +1,337 @@
+Mon Dec 21 00:48:07 UTC 2026
+0400f69da12acf40f970f99134dcc52422129481
+28bc8fad31072b95219619fdf1d7b2ce1660be57
+## agent/checks-b15021
+d1692c5475870600846aa55efff77592053a9b28 tests/table.dice.test.ts
+1e674bdfe04936f4cee23ca5a542a8f42acea817 tests/hands.mouse-dice.test.ts
+a898bbb02e411d56ece997b75b12ca939848d24e tests/hands.qa5-throw.test.ts
+917b0646efd1e68f05ca2552965e701ed97a0a51 tests/talk.cutsin.test.ts
+64aa578dc9c0705183f3ab0dc86fbdd69e91c47a tests/talk-moments.test.ts
+a50da34b5aa2fbf5a30823c7be936667a32ef6fa tests/hands.qa5-all-in.test.ts
+87a396da488b4ac0606efee4156685279a6d42fc tests/engine.last-stack.test.ts
+d4b46f35826b4e5ed00c2e759bef46c992451a03 tests/table.allin-refunds.test.ts
+90a0d7c51d0bc252e3e0b3bf4145cfd1d64e4f6a tests/table.money-sameside-live.test.ts
+55fa425b3288a332a1df95dcdd99df0f53254f7c tests/table.money-xr-regrab.test.ts
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8713826304 17413976064  34% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=2 --reporter=verbose tests/table.dice.test.ts tests/hands.mouse-dice.test.ts tests/hands.qa5-throw.test.ts tests/talk.cutsin.test.ts tests/talk-moments.test.ts tests/hands.qa5-all-in.test.ts tests/engine.last-stack.test.ts tests/table.allin-refunds.test.ts tests/table.money-sameside-live.test.ts tests/table.money-xr-regrab.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/vr
+
+stdout | tests/talk.cutsin.test.ts > a first line that lands "cuts in" (ruling B394, point 3) > drink.bottle during C2.03: C1.07 starts as C2.03 ends, before the exchange's next entry, and the rest of C2.m02 is not said that night
+MEASURED pour.overfill then drink.bottle: C2.03 ticks 555 to 723, event at 559, C1.07 at 723 (2.73 s after the event), C2.04, C2.05 not said
+
+ ✓  unit  tests/talk.cutsin.test.ts > a first line that lands "cuts in" (ruling B394, point 3) > a catch while Sal's warning is waiting keeps both lines in order (addendum 001 §4) 26ms
+ ✓  unit  tests/talk.cutsin.test.ts > a first line that lands "cuts in" (ruling B394, point 3) > no warning: a catch is silent and does not spend Sal's answer 28ms
+ ✓  unit  tests/talk.cutsin.test.ts > a first line that lands "cuts in" (ruling B394, point 3) > drink.bottle during C2.03: C1.07 starts as C2.03 ends, before the exchange's next entry, and the rest of C2.m02 is not said that night 47ms
+stdout | tests/talk.cutsin.test.ts > a first line that lands "cuts in" (ruling B394, point 3) > move.out_of_turn during C2.03: B10.01 starts as C2.03 ends, before the exchange's next entry, and the rest of C2.m02 is not said that night
+MEASURED pour.overfill then move.out_of_turn: C2.03 ticks 555 to 723, event at 559, B10.01 at 723 (2.73 s after the event), C2.04, C2.05 not said
+
+stdout | tests/talk.cutsin.test.ts > a first line that lands "cuts in" (ruling B394, point 3) > drink.bottle during C8.01: C1.07 starts as C8.01 ends, before the exchange's next entry, and the rest of C8.m01 is not said that night
+MEASURED lamp.out then drink.bottle: C8.01 ticks 555 to 679, event at 559, C1.07 at 679 (2.00 s after the event), C8.03 not said
+
+ ✓  unit  tests/talk.cutsin.test.ts > a first line that lands "cuts in" (ruling B394, point 3) > move.out_of_turn during C2.03: B10.01 starts as C2.03 ends, before the exchange's next entry, and the rest of C2.m02 is not said that night 35ms
+ ✓  unit  tests/talk.cutsin.test.ts > a first line that lands "cuts in" (ruling B394, point 3) > drink.bottle during C8.01: C1.07 starts as C8.01 ends, before the exchange's next entry, and the rest of C8.m01 is not said that night 23ms
+ ✓  unit  tests/talk.cutsin.test.ts > a first line that lands "cuts in" (ruling B394, point 3) > with no moment cutting in, the exchange is said whole 13ms
+ ✓  unit  tests/talk.cutsin.test.ts > a first line that lands "cuts in" (ruling B394, point 3) > it goes before every waiting moment of level 2, whether that moment goes ahead or not, and two that cut in keep their order 10ms
+ ✓  unit  tests/talk.cutsin.test.ts > a first line that lands "cuts in" (ruling B394, point 3) > a level 1 line that is due, and the rest of a level 1 exchange, are said first; the line that cuts in starts as the last of them ends 15ms
+ ✓  unit  tests/talk.cutsin.test.ts > a first line that lands "cuts in" (ruling B394, point 3) > a story that is being told pauses for it between two entries, is not broken in a line, and goes on afterwards 22ms
+ ✓  unit  tests/talk.cutsin.test.ts > a man's own answer and the exchange of the same use (ruling B394, point 2 (c)) > Donnie's own answer cuts in: G4.05, G4.10, G4.11, and then the rest of the exchange, G4.06, G4.07, said and not dropped 7ms
+ ✓  unit  tests/talk.cutsin.test.ts > a man's own answer and the exchange of the same use (ruling B394, point 2 (c)) > Sal's and Vince's own answers land "long pause": they wait for the whole exchange, whichever was set off first 25ms
+ ✓  unit  tests/talk.cutsin.test.ts > a man's own answer and the exchange of the same use (ruling B394, point 2 (c)) > a line that cuts in from another use does drop the rest of the exchange on the hairspray's fire 4ms
+ ✓  unit  tests/talk.cutsin.test.ts > the words on a buy that have not started (ruling B394, point 2 (1)) > the thing is used before the words on buying it have started: they are dropped unsaid for the night 27ms
+ ✓  unit  tests/talk.cutsin.test.ts > the words on a buy that have not started (ruling B394, point 2 (1)) > the words on the boombox, whose first line cuts in, do not go in front of the answer to the boombox being played: the answer starts as the line being said ends and they are dropped unsaid 13ms
+ ✓  unit  tests/talk.cutsin.test.ts > the words on a buy that have not started (ruling B394, point 2 (1)) > a use of another thing, or a thing done with the hands, drops no words that have not started; nor are the words on the card, on too little money or on buying again ever dropped unsaid 22ms
+ ✓  unit  tests/talk.cutsin.test.ts > `buy.short` and `temper.*` go ahead, in order, and drop nothing (ruling B394, points 2 (2a) and (2b)) > the rows: `buy.short` and the six `temper.*` go ahead and do not overtake; the other `buy.*` give way; `use.*` and `hands.*` go ahead and overtake 3ms
+ ✓  unit  tests/talk.cutsin.test.ts > `buy.short` and `temper.*` go ahead, in order, and drop nothing (ruling B394, points 2 (2a) and (2b)) > `buy.short` is answered as the line being said ends, before the waiting words on a buy, and the rest of the exchange being said is still said 7ms
+ ✓  unit  tests/talk.cutsin.test.ts > `buy.short` and `temper.*` go ahead, in order, and drop nothing (ruling B394, points 2 (2a) and (2b)) > a man who has had enough answers after the answer to the event that raised it, and before the waiting words on a buy 16ms
+ ✓  unit  tests/talk.cutsin.test.ts > the wait before a first line counts from the tick the thing happened on (rulings B421, point 2, and B429, point 2) > a `thing_done` said on tick 600 that carries the tick of the use: a first line that lands "long pause" starts 2.0 s after the carried tick, whatever it is 11ms
+ ✓  unit  tests/talk.cutsin.test.ts > the wait before a first line counts from the tick the thing happened on (rulings B421, point 2, and B429, point 2) > a `thing_done` that carries no tick is counted from the tick it is said on: the adapter takes nothing off 3ms
+ ✓  unit  tests/talk.cutsin.test.ts > the wait before a first line counts from the tick the thing happened on (rulings B421, point 2, and B429, point 2) > a carried tick that is still to come is not believed: the wait counts from the tick the talk is told 3ms
+ ✓  unit  tests/talk.cutsin.test.ts > the wait before a first line counts from the tick the thing happened on (rulings B421, point 2, and B429, point 2) > in the engine: told with no earlier tick the wait counts from the tick told, as before; told with one, from it, and `setOffTick` names it 13ms
+ ✓  unit  tests/talk-moments.test.ts > every moment can be set off > the engine set off 279 of the 279 moments (266 in twenty-four paper nights, the rest by a case made for them) 2ms
+ ✓  unit  tests/talk-moments.test.ts > every moment can be set off > every moment that cannot be set off yet is listed by name with its reason 0ms
+ ✓  unit  tests/talk-moments.test.ts > every moment can be set off > every line id that was said is a row of lines.json 0ms
+ ✓  unit  tests/talk-moments.test.ts > every moment can be set off > no line was said by a man who is not its speaker 0ms
+ ✓  unit  tests/talk-moments.test.ts > every event in every state (rule 14) > the list of events is whole: every name of the talk's own and all 125 shop events 0ms
+ ✓  unit  tests/talk-moments.test.ts > every event in every state (rule 14) > before the night has started: each of the 191 events, with its fields and bare, breaks nothing 125ms
+ ✓  unit  tests/talk-moments.test.ts > every event in every state (rule 14) > the night has started and no hand has: each of the 191 events, with its fields and bare, breaks nothing 199ms
+ ✓  unit  tests/talk-moments.test.ts > every event in every state (rule 14) > the first night's house rules are being said: each of the 191 events, with its fields and bare, breaks nothing 603ms
+ ✓  unit  tests/talk-moments.test.ts > every event in every state (rule 14) > the ante is due: each of the 191 events, with its fields and bare, breaks nothing 146ms
+ ✓  unit  tests/talk-moments.test.ts > every event in every state (rule 14) > Sal is shuffling: each of the 191 events, with its fields and bare, breaks nothing 155ms
+ ✓  unit  tests/talk-moments.test.ts > every event in every state (rule 14) > a man's turn before the draw: each of the 191 events, with its fields and bare, breaks nothing 202ms
+ ✓  unit  tests/talk-moments.test.ts > every event in every state (rule 14) > the bet is on the player for the first time: each of the 191 events, with its fields and bare, breaks nothing 143ms
+ ✓  unit  tests/talk-moments.test.ts > every event in every state (rule 14) > the draw, on the player's turn: each of the 191 events, with its fields and bare, breaks nothing 183ms
+ ✓  unit  tests/talk-moments.test.ts > every event in every state (rule 14) > the second betting round: each of the 191 events, with its fields and bare, breaks nothing 181ms
+ ✓  unit  tests/talk-moments.test.ts > every event in every state (rule 14) > the showdown: each of the 191 events, with its fields and bare, breaks nothing 177ms
+ ✓  unit  tests/talk-moments.test.ts > every event in every state (rule 14) > the pot has just ended: each of the 191 events, with its fields and bare, breaks nothing 350ms
+ ✓  unit  tests/talk-moments.test.ts > every event in every state (rule 14) > between two hands: each of the 191 events, with its fields and bare, breaks nothing 514ms
+ ✓  unit  tests/talk-moments.test.ts > every event in every state (rule 14) > a man is in the middle of a line of level 3 or 4: each of the 191 events, with its fields and bare, breaks nothing 843ms
+ ✓  unit  tests/talk-moments.test.ts > every event in every state (rule 14) > the keys have been offered: each of the 191 events, with its fields and bare, breaks nothing 585ms
+ ✓  unit  tests/talk-moments.test.ts > every event in every state (rule 14) > the night has ended: each of the 191 events, with its fields and bare, breaks nothing 223ms
+ ✓  unit  tests/talk-moments.test.ts > every event in every state (rule 14) > the state with a level 3 or 4 line in the middle really has one 2ms
+stdout | tests/hands.mouse-dice.test.ts > the dice are rolled out on the felt by T, the mouse alone (B8726; kit/02, C7) > carried over the felt, the pointer on no man, T: both dice leave the hand, roll and lie on the felt with a face; the table says each rest and the talk hears dice.roll; the wrist on the arm
+MEASURED the dice rolled out by T from the right hand: left it 20 ticks after the key at 1.01 m/s; dice.0 from (0.054, 0.778, 0.318) to (0.006, 0.754, 0.089), 0.235 m, 0.090 m from the table's middle (felt 0.517), face 5; dice.1 from (0.043, 0.776, 0.331) to (-0.025, 0.754, 0.089), 0.252 m, 0.093 m from the table's middle (felt 0.517), face 1; rests dice.0 on felt tick 475, dice.1 on felt tick 481; the talk was given dice.roll; wrist at most 0.560 m (arm 0.560); largest wrist step 16.7 mm
+
+ ✓  unit  tests/hands.mouse-dice.test.ts > the dice are rolled out on the felt by T, the mouse alone (B8726; kit/02, C7) > the die is the thing rolled out, and it is still one of the things thrown at a man 3ms
+ ✓  unit  tests/hands.mouse-dice.test.ts > the dice are rolled out on the felt by T, the mouse alone (B8726; kit/02, C7) > carried over the felt, the pointer on no man, T: both dice leave the hand, roll and lie on the felt with a face; the table says each rest and the talk hears dice.roll; the wrist on the arm 3753ms
+ ✓  unit  tests/table.money-sameside-live.test.ts > his money set down on his side of his line (B11361, B11369) > a stack of his set down short of his line stays his and is no bet: 1. his turn, flag off, over another man's roll 9921ms
+stdout | tests/hands.mouse-dice.test.ts > the dice are rolled out on the felt by T, the mouse alone (B8726; kit/02, C7) > the button's up over the felt lays them as before: no rest is said and the talk hears no roll
+MEASURED the dice laid by the button's up: dice.0 at (0.124, 0.748, 0.322) table; dice.1 at (0.139, 0.748, 0.338) table; rests 0; the talk was given nothing
+
+ ✓  unit  tests/hands.mouse-dice.test.ts > the dice are rolled out on the felt by T, the mouse alone (B8726; kit/02, C7) > the button's up over the felt lays them as before: no rest is said and the talk hears no roll 1608ms
+stdout | tests/hands.mouse-dice.test.ts > the dice are rolled out on the felt by T, the mouse alone (B8726; kit/02, C7) > the button still down after the roll, the pointer brought onto a die that lies: no hand takes it and it is not pushed; the button's up and a new press takes it (B8743)
+MEASURED the button still down after the roll, the pointer on dice.0 at (0.006, 0.754, 0.089) for 180 ticks: a hand held a thing on 0 of them; the die moved 0.0 mm at most; after the button's up and a new press (E held) the right hand took it in 16 ticks
+
+ ✓  unit  tests/hands.mouse-dice.test.ts > the dice are rolled out on the felt by T, the mouse alone (B8726; kit/02, C7) > the button still down after the roll, the pointer brought onto a die that lies: no hand takes it and it is not pushed; the button's up and a new press takes it (B8743) 2017ms
+ ✓  unit  tests/hands.mouse-dice.test.ts > the dice are rolled out on the felt by T, the mouse alone (B8726; kit/02, C7) > the pointer on Vince, T: not rolled out; the dice are still in the hand 1268ms
+stdout | tests/table.dice.test.ts > which face of a die looks up (dieface.ts) > a tumbled die is laid on the face nearest down: of 2000 even turns, each laid one shows the same face it showed, with that face's normal straight up to 1e-9; no face's normal was tilted further than 54.74 degrees (a cube's corner) before it was laid
+[dice] 2000 even turns laid flat: the most any up face was tilted 54.49 deg; the most any die turned in being laid 56.3 deg (a measure); faces 1..6 seen 332, 321, 343, 329, 338, 337
+
+stdout | tests/table.dice.test.ts > the house's pair taken up and thrown by one hand (dice.ts) > the hand that takes dice.0 takes dice.1 with it (it lies 45 mm off); thrown at 1.2 m/s both leave on one tick with one throwTick and pair "dice", tumble, and each says one die.rest with its face on the tick it lies
+[dice] taken 45 mm apart, held 17.0 mm apart; thrown at tick 128: dice.0 face 1 at rest tick 167 on felt at (0.100, -0.224); dice.1 face 2 at rest tick 167 on felt at (0.154, -0.224)
+
+ ✓  unit  tests/table.dice.test.ts > which face of a die looks up (dieface.ts) > each of the die's six sides turned up reads the face of the mesh's maker: +y 6, -y 1, +x 5, -x 2, +z 3, -z 4; opposite faces add to 7 3ms
+ ✓  unit  tests/table.dice.test.ts > which face of a die looks up (dieface.ts) > a tumbled die is laid on the face nearest down: of 2000 even turns, each laid one shows the same face it showed, with that face's normal straight up to 1e-9; no face's normal was tilted further than 54.74 degrees (a cube's corner) before it was laid 63ms
+ ✓  unit  tests/table.dice.test.ts > the house's pair taken up and thrown by one hand (dice.ts) > the hand that takes dice.0 takes dice.1 with it (it lies 45 mm off); thrown at 1.2 m/s both leave on one tick with one throwTick and pair "dice", tumble, and each says one die.rest with its face on the tick it lies 443ms
+stdout | tests/table.dice.test.ts > the house's pair taken up and thrown by one hand (dice.ts) > 24 throws of the pair at 0.6 to 1.75 m/s: every face is one of 1..6 read from the die as it lies; the two dice show different faces in some throws and at least four different faces come up
+[dice] 24 throws, 0.6 to 1.75 m/s: 3+4 4+4 6+6 2+3 2+3 4+5 6+5 3+6 2+2 6+1 6+3 3+3 1+2 4+4 6+6 2+3 4+1 4+5 3+3 6+1 5+1 4+4 3+1 1+6; the two differ in 16; faces seen 1,2,3,4,5,6; dice not on the table at rest 0
+
+ ✓  unit  tests/table.dice.test.ts > the house's pair taken up and thrown by one hand (dice.ts) > 24 throws of the pair at 0.6 to 1.75 m/s: every face is one of 1..6 read from the die as it lies; the two dice show different faces in some throws and at least four different faces come up 543ms
+stdout | tests/table.dice.test.ts > the house's pair taken up and thrown by one hand (dice.ts) > a bought pair beside the house's: the hand that takes a bought die takes the bought pair's other die and not a house die that lies nearer; the bought dice carry the buy's id as their pair
+[dice] bought.7 taken: the house die 42 mm off stays, its own second die 45 mm off comes along
+
+ ✓  unit  tests/table.dice.test.ts > the house's pair taken up and thrown by one hand (dice.ts) > a bought pair beside the house's: the hand that takes a bought die takes the bought pair's other die and not a house die that lies nearer; the bought dice carry the buy's id as their pair 28ms
+stdout | tests/hands.qa5-throw.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+ ✓  unit  tests/table.money-sameside-live.test.ts > his money set down on his side of his line (B11361, B11369) > a stack of his set down short of his line stays his and is no bet: 2. his turn, flag on, over another man's roll 8894ms
+stdout | tests/hands.qa5-throw.test.ts > script cards to Vince
+{
+  id: 'fan.You',
+  side: 'left',
+  paid: 539,
+  release: 1763,
+  pickupM: 0.46074630939425876,
+  peak: 0.5042818035861892,
+  stride: 0.040672576217520344,
+  flights: [ 'card.3', 'card.6', 'card.10', 'card.14', 'card.22' ],
+  hits: [ 1772, 1774, 1776, 1778, 1778 ],
+  sounds: [ 1772 ],
+  back: 1802,
+  spent: [],
+  lines: [ [ 'C10.07', 'Sal', 1772, 1844 ] ],
+  heard: [ 'hands.cards.vince' ],
+  want: [ 19, 19, 19, 19, 4 ]
+}
+
+ ✓  unit  tests/hands.qa5-throw.test.ts > script cards to Vince 4460ms
+stdout | tests/hands.qa5-throw.test.ts > script cash to Vince
+{
+  id: 'stack.You.12',
+  side: 'left',
+  paid: 539,
+  release: 1763,
+  pickupM: 0.5708461868531137,
+  peak: 0.5004523249561939,
+  stride: 0.03732631174948846,
+  flights: [ 'stack.You.12' ],
+  hits: [ 1774 ],
+  sounds: [],
+  back: -1,
+  spent: [ 1775 ],
+  lines: [
+    [ 'C10.05', 'Vince', 1774, 1844 ],
+    [ 'C10.06', 'Donnie', 1774, 1934 ],
+    [ 'C10.06a', 'Vince', 1774, 2052 ]
+  ],
+  heard: [ 'hands.cash.vince' ],
+  want: [ 18, 20, 19, 19, 4 ]
+}
+
+ ✓  unit  tests/hands.qa5-throw.test.ts > script cash to Vince 3235ms
+ ✓  unit  tests/table.money-sameside-live.test.ts > his money set down on his side of his line (B11361, B11369) > a stack of his set down short of his line stays his and is no bet: 3. his turn, flag off, over the top of another man's pile of stacks 8214ms
+stdout | tests/hands.qa5-throw.test.ts > script cash to Sal
+{
+  id: 'stack.You.12',
+  side: 'right',
+  paid: 539,
+  release: 1763,
+  pickupM: 0.7436389331645366,
+  peak: 0.5161329425757378,
+  stride: 0.0536666764677114,
+  flights: [ 'stack.You.12' ],
+  hits: [ 1788 ],
+  sounds: [],
+  back: -1,
+  spent: [ 1789 ],
+  lines: [ [ 'C10.01', 'Sal', 1788, 1844 ] ],
+  heard: [ 'hands.cash.sal' ],
+  want: [ 18, 19, 20, 19, 4 ]
+}
+
+ ✓  unit  tests/hands.qa5-throw.test.ts > script cash to Sal 3065ms
+stdout | tests/hands.qa5-throw.test.ts > script die to Vince
+{
+  id: 'dice.0',
+  side: 'left',
+  paid: 539,
+  release: 1763,
+  pickupM: 0.7497040548743615,
+  peak: 0.5037726763388224,
+  stride: 0.04066767354717989,
+  flights: [ 'dice.0' ],
+  hits: [ 1774, 1798 ],
+  sounds: [ 1774 ],
+  back: -1,
+  spent: [],
+  lines: [],
+  heard: [ 'hands.throw.vince' ],
+  want: [ 19, 19, 19, 19, 4 ]
+}
+
+ ✓  unit  tests/hands.qa5-throw.test.ts > script die to Vince 2910ms
+stdout | tests/hands.qa5-throw.test.ts > mouse cards to Vince
+{
+  id: 'fan.You',
+  side: 'right',
+  paid: 648,
+  release: 1849,
+  pickupM: 0.55999903322496,
+  peak: 0.5594913758190826,
+  stride: 0.04894310896387767,
+  flights: [ 'card.3', 'card.6', 'card.10', 'card.14', 'card.22' ],
+  hits: [ 1863, 1864, 1866, 1866, 1866 ],
+  sounds: [ 1863 ],
+  back: 1892,
+  spent: [],
+  lines: [ [ 'C10.07', 'Sal', 1863, 1953 ] ],
+  heard: [ 'hands.cards.vince' ],
+  want: [ 19, 19, 19, 19, 4 ]
+}
+
+ ✓  unit  tests/hands.qa5-throw.test.ts > mouse cards to Vince 4177ms
+ ✓  unit  tests/table.money-sameside-live.test.ts > his money set down on his side of his line (B11361, B11369) > a stack of his set down short of his line stays his and is no bet: 4. his turn, seed 5, flag off, over another man's roll 7813ms
+stdout | tests/hands.qa5-throw.test.ts > mouse cash to Vince
+{
+  id: 'stack.You.12',
+  side: 'left',
+  paid: 648,
+  release: 1848,
+  pickupM: 0.5599989902622413,
+  peak: 0.5594271157633137,
+  stride: 0.04141412763647213,
+  flights: [ 'stack.You.12' ],
+  hits: [ 1859 ],
+  sounds: [],
+  back: -1,
+  spent: [ 1860 ],
+  lines: [
+    [ 'C10.05', 'Vince', 1859, 1871 ],
+    [ 'C10.06', 'Donnie', 1859, 1961 ],
+    [ 'C10.06a', 'Vince', 1859, 2079 ]
+  ],
+  heard: [ 'hands.cash.vince' ],
+  want: [ 18, 20, 19, 19, 4 ]
+}
+
+ ✓  unit  tests/hands.qa5-throw.test.ts > mouse cash to Vince 4386ms
+stdout | tests/hands.qa5-throw.test.ts > mouse cash to Sal
+{
+  id: 'stack.You.12',
+  side: 'left',
+  paid: 648,
+  release: 1847,
+  pickupM: 0.5599990013765561,
+  peak: 0.559346909084416,
+  stride: 0.05416663330630776,
+  flights: [ 'stack.You.12' ],
+  hits: [ 1875 ],
+  sounds: [],
+  back: -1,
+  spent: [ 1876 ],
+  lines: [ [ 'C10.01', 'Sal', 1875, 1953 ] ],
+  heard: [ 'hands.cash.sal' ],
+  want: [ 18, 19, 20, 19, 4 ]
+}
+
+ ✓  unit  tests/hands.qa5-throw.test.ts > mouse cash to Sal 3967ms
+ ✓  unit  tests/table.money-sameside-live.test.ts > his money set down on his side of his line (B11361, B11369) > a stack of his set down short of his line stays his and is no bet: 5. his turn, seed 9, flag off, over another man's roll 8370ms
+stdout | tests/hands.qa5-throw.test.ts > mouse die to Vince
+{
+  id: 'dice.0',
+  side: 'right',
+  paid: 648,
+  release: 2091,
+  pickupM: 0.5599990260492511,
+  peak: 0.5594905625447939,
+  stride: 0.05000792443163387,
+  flights: [ 'dice.0' ],
+  hits: [ 2106 ],
+  sounds: [ 2106 ],
+  back: -1,
+  spent: [],
+  lines: [],
+  heard: [ 'hands.throw.vince' ],
+  want: [ 19, 19, 19, 19, 4 ]
+}
+
+ ✓  unit  tests/hands.qa5-throw.test.ts > mouse die to Vince 5699ms
+ ✓  unit  tests/table.money-sameside-live.test.ts > his money set down on his side of his line (B11361, B11369) > a stack of his set down short of his line stays his and is no bet: 6. out of turn, the cards being dealt, flag off, over another man's roll 6507ms
+ ✓  unit  tests/table.money-xr-regrab.test.ts > tracked loss and re-grab > displaced 7920ms
+ ✓  unit  tests/table.money-sameside-live.test.ts > his money set down on his side of his line (B11361, B11369) > a stack of his set down short of his line stays his and is no bet: 7. out of turn, after his own bet of the turn, flag off, over another man's roll 8822ms
+ ✓  unit  tests/table.money-xr-regrab.test.ts > tracked loss and re-grab > clear 5880ms
+ ✓  unit  tests/table.money-sameside-live.test.ts > his money set down on his side of his line (B11361, B11369) > a stack of his set down short of his line stays his and is no bet: 11. his turn, flag off, on bare felt on his side 8132ms
+ ✓  unit  tests/table.money-xr-regrab.test.ts > tracked loss and re-grab > clear then brush roll 5104ms
+ ✓  unit  tests/table.money-xr-regrab.test.ts > tracked loss and re-grab > displaced then brush roll 4784ms
+ ✓  unit  tests/table.money-xr-regrab.test.ts > controller loss and re-grab > displaced 4278ms
+ ✓  unit  tests/table.money-sameside-live.test.ts > his money set down on his side of his line (B11361, B11369) > 8. taken up again from where it came to lie and set down there again it stays his; carried past his line after, it is his bet 12048ms
+ ✓  unit  tests/table.money-xr-regrab.test.ts > controller loss and re-grab > clear 4116ms
+ ✓  unit  tests/table.money-xr-regrab.test.ts > controller loss and re-grab > clear then brush roll 3789ms
+ ✓  unit  tests/table.money-sameside-live.test.ts > his money set down on his side of his line (B11361, B11369) > a deliberate crossing is his bet as before: 9. flag off 7973ms
+ ✓  unit  tests/table.money-xr-regrab.test.ts > controller loss and re-grab > displaced then brush roll 3857ms
+stdout | tests/hands.qa5-all-in.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+ ✓  unit  tests/table.money-sameside-live.test.ts > his money set down on his side of his line (B11361, B11369) > a deliberate crossing is his bet as before: 10. flag on 7412ms
+ ✓  unit  tests/table.money-sameside-live.test.ts > his money set down on his side of his line (B11361, B11369) > 12. his roll set down over another man's money short of his line makes no move of his 7867ms
+stdout | tests/hands.qa5-all-in.test.ts > scripted calls twice: only the last two tens are all in
+lay scripted 7087 stack.You.7 [ -0.25, 0.743, -0.12 ] 1 [ 12, 10, 19, 10, 29 ] { actor: 'You', what: 'turn' }
+lay scripted 7279 stack.You.4 [ 0.0649998, 0.803, 0.066445168359375 ] 2 [ 10, 10, 19, 10, 31 ] { actor: 'Sal', what: 'call_for_cards' }
+{"driver":"scripted","hand":1,"before":[12,10,19,10,29],"short":7087,"call":7279,"after":[10,10,19,10,31],"settled":{"kind":"hand_ended","dollarsAfter":{"Donnie":410,"You":100,"Vince":190,"Sal":100},"tick":9112,"hand":1},"checked":9113,"replies":[["B1.09","Sal",7279,7350,7488]]}
+lay scripted 13203 stack.You.16 [ -0.25, 0.743, -0.1199999 ] 3 [ 2, 31, 11, 0, 36 ] { actor: 'You', what: 'turn' }
+lay scripted 13395 stack.You.15 [ 0.0649999, 0.8150000000000001, 0.066445068359375 ] 4 [ 0, 31, 11, 0, 38 ] { actor: 'Vince', what: 'turn' }
+{"driver":"scripted","hand":2,"before":[2,31,11,0,36],"short":13203,"call":13395,"after":[0,31,11,0,38],"settled":{"kind":"hand_ended","dollarsAfter":{"Donnie":310,"You":0,"Vince":490,"Sal":0},"tick":14988,"hand":2},"checked":14989,"replies":[["B1.07","Sal",13395,13407,13479],["B5.07","Donnie",13395,13479,13722]]}
+
+ ✓  unit  tests/hands.qa5-all-in.test.ts > scripted calls twice: only the last two tens are all in 16451ms
+ ✓  unit  tests/table.money-sameside-live.test.ts > his money set down on his side of his line (B11361, B11369) > 13. his car keys set down over another man's money short of his line makes no move of his 8449ms
+ ✓  unit  tests/table.money-sameside-live.test.ts > his money set down on his side of his line (B11361, B11369) > 14. a real toss: a stack let go on a fast sweep toward the middle is read by the side it comes to rest on 7618ms
+stdout | tests/hands.qa5-all-in.test.ts > mouse calls twice: only the last two tens are all in
+lay mouse 7099 stack.You.7 [ -0.25222848929500663, 0.743, -0.12214089274891639 ] 1 [ 12, 10, 19, 10, 29 ] { actor: 'You', what: 'turn' }
+lay mouse 7297 stack.You.4 [ 0.06069979097751323, 0.803, 0.06310451637458503 ] 2 [ 10, 10, 19, 10, 31 ] { actor: 'Sal', what: 'call_for_cards' }
+{"driver":"mouse","hand":1,"before":[12,10,19,10,29],"short":7099,"call":7297,"after":[10,10,19,10,31],"settled":{"kind":"hand_ended","dollarsAfter":{"Donnie":410,"You":100,"Vince":190,"Sal":100},"tick":9112,"hand":1},"checked":9113,"replies":[["B1.09","Sal",7297,7350,7488]]}
+lay mouse 13216 stack.You.16 [ -0.2522285221668202, 0.743, -0.12214084029099086 ] 3 [ 2, 31, 11, 0, 36 ] { actor: 'You', what: 'turn' }
+lay mouse 13409 stack.You.15 [ 0.060699790977513254, 0.8150000000000001, 0.0631045163745849 ] 4 [ 0, 31, 11, 0, 38 ] { actor: 'Vince', what: 'turn' }
+{"driver":"mouse","hand":2,"before":[2,31,11,0,36],"short":13216,"call":13409,"after":[0,31,11,0,38],"settled":{"kind":"hand_ended","dollarsAfter":{"Donnie":310,"You":0,"Vince":490,"Sal":0},"tick":15004,"hand":2},"checked":15005,"replies":[["B1.07","Sal",13409,13421,13493],["B5.07","Donnie",13409,13493,13736]]}
+
+ ✓  unit  tests/hands.qa5-all-in.test.ts > mouse calls twice: only the last two tens are all in 28221ms
+ ✓  unit  tests/table.allin-refunds.test.ts > a short all-in call and the other seats' excess > credits both seats in order, but next tick's stack identities, positions and paths are unchanged 588ms
+ ✓  unit  tests/table.allin-refunds.test.ts > a short all-in call and the other seats' excess > does not advance a return without the matching accepted call, or across a state change 348ms
+ ✓  unit  tests/engine.last-stack.test.ts > last stack: spend facing bet, then sit again 18491ms
+ ✓  unit  tests/engine.last-stack.test.ts > last stack: call, then sit again 15559ms
+ ✓  unit  tests/engine.last-stack.test.ts > last stack: spend before ante, then sit again 6275ms
+ ✓  unit  tests/engine.last-stack.test.ts > last stack: leave, then sit again 7504ms
+
+ Test Files  10 passed (10)
+      Tests  91 passed (91)
+   Start at  00:48:09
+   Duration  171.54s (transform 4.54s, setup 0ms, import 12.86s, tests 298.10s, environment 1ms)
+
+Mon Dec 21 00:51:01 UTC 2026
+## agent/checks-b15021
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8713875456 17413926912  34% /
+rc=0
