@@ -1,0 +1,22 @@
+ticks 2640 engine 2640 scheduler 2639 clock/scheduler errors 0 original composite errors retained 11
+E3.04 12 12 Donnie.mouth silent true talk/sound agree true
+E3.07 141 141 Vince.mouth silent false talk/sound agree true
+A1.02 420 420 Sal.mouth silent false talk/sound agree true
+A7.07 885 885 Sal.mouth silent false talk/sound agree true
+A10.22 1067 1067 Donnie.mouth silent false talk/sound agree true
+A10.22a 1262 1262 Vince.mouth silent false talk/sound agree true
+A10.38 1327 1327 Vince.mouth silent false talk/sound agree true
+A1.06 1500 1500 Sal.mouth silent false talk/sound agree true
+A7.06 1965 1965 Sal.mouth silent false talk/sound agree true
+A10.20 2028 2028 Donnie.mouth silent false talk/sound agree true
+A10.39 2192 2192 Vince.mouth silent false talk/sound agree true
+A10.22 requested 850432 PCM threshold 1265
+source first 850432 delay 0 -45dB frame 851697 ms after request 26.354166666666668
+panner first 850688 delay 256 -45dB frame 851997 ms after request 32.604166666666664
+A10.22a requested 1004672 PCM threshold 1445
+source first 1004800 delay 128 -45dB frame 1006245 ms after request 32.770833333333336
+panner first 1005056 delay 384 -45dB frame 1006459 ms after request 37.229166666666664
+A10.20 requested 1610496 PCM threshold 1384
+source first 1610496 delay 0 -45dB frame 1611880 ms after request 28.833333333333332
+panner first 1610752 delay 256 -45dB frame 1612176 ms after request 35
+buffer hits [ 'A10.22', 'A10.22a', 'A10.20' ] target demands 0 singleton admissions 0 peak 100619712 headroom 43584
