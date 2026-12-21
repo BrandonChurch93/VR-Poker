@@ -1,0 +1,1172 @@
+{
+  "base": "38b065a970f7f1f2a908da40ab3e6cd4b804015d",
+  "tree": "36da0f28c816cb65581df3c699bbafd348f63392",
+  "manifest": {
+    "file": "public/audio/manifest.json",
+    "blob": "c6816c8153126ecab13ea1157950b1a9bbeb37aa",
+    "sha256": "82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f"
+  },
+  "node": "v20.20.2",
+  "vite": "8.4.1",
+  "buildFree": 15804514304,
+  "results": [
+    {
+      "id": "camera.shot.1",
+      "set": "first",
+      "input": {
+        "file": "public/audio/opus/sfx/camera.shot.1.ogg",
+        "blob": "e3bc6896874071a6d2e7d0a5fc72badb7753f86d",
+        "sha256": "305a06d04b290dcc8f53d95d2710a3a41b0b3ba5945efc9943e2164e637dae99"
+      },
+      "free": 15800360960,
+      "options": {
+        "room": true,
+        "guard": true,
+        "set": "first"
+      },
+      "result": {
+        "preset": "made-up",
+        "seed": 1987,
+        "ticks": 600,
+        "seconds": 11,
+        "frames": 528000,
+        "rows": 1,
+        "files": 1,
+        "notOnList": [],
+        "notFetched": [],
+        "stats": {
+          "running": true,
+          "started": 1,
+          "playing": 0,
+          "waitingForFile": 0,
+          "waitingForLine": 0,
+          "notLoaded": 0,
+          "late": 0,
+          "unknown": 0,
+          "noLevel": 0,
+          "skipped": [],
+          "lateRows": [],
+          "heldUnheard": 0,
+          "unheardRows": [],
+          "heldByPeak": 0,
+          "guardHolds": 1,
+          "guardHeldSeconds": 0.0025416666666666665,
+          "guardDeepestDb": -1.056217664331229,
+          "guardUnseenSeconds": 0,
+          "guardWatched": true,
+          "limiter": "on",
+          "limiterWhy": null
+        },
+        "samplePeakDb": [
+          -1.349999077534153,
+          -9.705264410730528
+        ],
+        "peakTick": 407,
+        "soundingAtPeak": [],
+        "overFullScale": 0
+      },
+      "ears": [
+        {
+          "ear": "L",
+          "float32Sha256": "bcb1b17063150001322fd63eae7d759feb7daf739047a9916599c4ce43ea798d",
+          "sampleDb": -1.3499990775341528,
+          "frame": 325637,
+          "samplesOver": 0,
+          "truePeakDb": -1.311114560707153
+        },
+        {
+          "ear": "R",
+          "float32Sha256": "2fc10ebad3b02d3dceeef450a7b7e56f50adc2d138bffef22e2d54a5350a08ab",
+          "sampleDb": -9.705264410730528,
+          "frame": 325692,
+          "samplesOver": 0,
+          "truePeakDb": -9.701811238251617
+        }
+      ],
+      "truePeakDb": -1.311114560707153,
+      "topSampleDb": -1.3499990775341528,
+      "strict": true,
+      "verdict": {
+        "rule": "the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb",
+        "faults": [],
+        "overTakeDb": -0.31111456070715304,
+        "sampleOverDb": -0.3499990775341528,
+        "hair": false,
+        "exit": 0
+      }
+    },
+    {
+      "id": "camera.shot.1",
+      "set": "second",
+      "input": {
+        "file": "public/audio/mp3/sfx/camera.shot.1.mp3",
+        "blob": "8bcd6c2abe6af7be847cfb73e941051b1e1d3339",
+        "sha256": "668980f9adf7cbb920b0a0c95bcfefb6a80a78e54e52c68cd1dd73a0ec974561"
+      },
+      "free": 15800348672,
+      "options": {
+        "room": true,
+        "guard": true,
+        "set": "second"
+      },
+      "result": {
+        "preset": "made-up",
+        "seed": 1987,
+        "ticks": 600,
+        "seconds": 11,
+        "frames": 528000,
+        "rows": 1,
+        "files": 1,
+        "notOnList": [],
+        "notFetched": [],
+        "stats": {
+          "running": true,
+          "started": 1,
+          "playing": 0,
+          "waitingForFile": 0,
+          "waitingForLine": 0,
+          "notLoaded": 0,
+          "late": 0,
+          "unknown": 0,
+          "noLevel": 0,
+          "skipped": [],
+          "lateRows": [],
+          "heldUnheard": 0,
+          "unheardRows": [],
+          "heldByPeak": 0,
+          "guardHolds": 1,
+          "guardHeldSeconds": 0.0025,
+          "guardDeepestDb": -1.0743923357686644,
+          "guardUnseenSeconds": 0,
+          "guardWatched": true,
+          "limiter": "on",
+          "limiterWhy": null
+        },
+        "samplePeakDb": [
+          -1.3500002870857264,
+          -10.030107388558472
+        ],
+        "peakTick": 407,
+        "soundingAtPeak": [],
+        "overFullScale": 0
+      },
+      "ears": [
+        {
+          "ear": "L",
+          "float32Sha256": "23cb485073cd66ac2eb298e6dc4cc0f7067ccffe7bb46fbf9790d33cf4ca3c4f",
+          "sampleDb": -1.3500002870857264,
+          "frame": 325637,
+          "samplesOver": 0,
+          "truePeakDb": -1.3430369554595813
+        },
+        {
+          "ear": "R",
+          "float32Sha256": "73c32ae2ee7ddaf40c942456de0aae01eee2e2dc17bd07e7c4e80c3e0bf48b0d",
+          "sampleDb": -10.030107388558472,
+          "frame": 325692,
+          "samplesOver": 0,
+          "truePeakDb": -10.030107388558472
+        }
+      ],
+      "truePeakDb": -1.3430369554595813,
+      "topSampleDb": -1.3500002870857264,
+      "strict": true,
+      "verdict": {
+        "rule": "the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb",
+        "faults": [],
+        "overTakeDb": -0.34303695545958135,
+        "sampleOverDb": -0.3500002870857264,
+        "hair": false,
+        "exit": 0
+      }
+    },
+    {
+      "id": "money.drop.3",
+      "set": "first",
+      "input": {
+        "file": "public/audio/opus/sfx/money.drop.3.ogg",
+        "blob": "944450eac243bf37bff36c03fc6b5df41c557d44",
+        "sha256": "bcdafb0f4c2cf734af4e53ea9ff6e7a739e523adb439f1175cd5a1bb49bf1c19"
+      },
+      "free": 15800344576,
+      "options": {
+        "room": true,
+        "guard": true,
+        "set": "first"
+      },
+      "result": {
+        "preset": "made-up",
+        "seed": 1987,
+        "ticks": 600,
+        "seconds": 11,
+        "frames": 528000,
+        "rows": 1,
+        "files": 1,
+        "notOnList": [],
+        "notFetched": [],
+        "stats": {
+          "running": true,
+          "started": 1,
+          "playing": 0,
+          "waitingForFile": 0,
+          "waitingForLine": 0,
+          "notLoaded": 0,
+          "late": 0,
+          "unknown": 0,
+          "noLevel": 0,
+          "skipped": [],
+          "lateRows": [],
+          "heldUnheard": 0,
+          "unheardRows": [],
+          "heldByPeak": 0,
+          "guardHolds": 0,
+          "guardHeldSeconds": 0,
+          "guardDeepestDb": 0,
+          "guardUnseenSeconds": 0,
+          "guardWatched": true,
+          "limiter": "on",
+          "limiterWhy": null
+        },
+        "samplePeakDb": [
+          -4.268563505757109,
+          -3.8735747500030144
+        ],
+        "peakTick": 355,
+        "soundingAtPeak": [],
+        "overFullScale": 0
+      },
+      "ears": [
+        {
+          "ear": "L",
+          "float32Sha256": "7c5dd6641dbc29cbe6164dd4179809eec666599e86f85ee55e0155bfe3e66144",
+          "sampleDb": -4.268563505757109,
+          "frame": 284678,
+          "samplesOver": 0,
+          "truePeakDb": -4.268563505757109
+        },
+        {
+          "ear": "R",
+          "float32Sha256": "b6768c7c24fb6d57984a396d02c870310677f5cc9b6264f09c5782507c24088e",
+          "sampleDb": -3.8735747500030144,
+          "frame": 284678,
+          "samplesOver": 0,
+          "truePeakDb": -3.8735747500030144
+        }
+      ],
+      "truePeakDb": -3.8735747500030144,
+      "topSampleDb": -3.8735747500030144,
+      "strict": true,
+      "verdict": {
+        "rule": "the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb",
+        "faults": [],
+        "overTakeDb": -2.8735747500030144,
+        "sampleOverDb": -2.8735747500030144,
+        "hair": false,
+        "exit": 0
+      }
+    },
+    {
+      "id": "money.drop.3",
+      "set": "second",
+      "input": {
+        "file": "public/audio/mp3/sfx/money.drop.3.mp3",
+        "blob": "dbc0a97cd2191bbd831c478cf2b64b58add1a3bc",
+        "sha256": "b467314e5333a1d0d768d45d316bdb2599f67e5c9abf5cf01078924c6818172f"
+      },
+      "free": 15800299520,
+      "options": {
+        "room": true,
+        "guard": true,
+        "set": "second"
+      },
+      "result": {
+        "preset": "made-up",
+        "seed": 1987,
+        "ticks": 600,
+        "seconds": 11,
+        "frames": 528000,
+        "rows": 1,
+        "files": 1,
+        "notOnList": [],
+        "notFetched": [],
+        "stats": {
+          "running": true,
+          "started": 1,
+          "playing": 0,
+          "waitingForFile": 0,
+          "waitingForLine": 0,
+          "notLoaded": 0,
+          "late": 0,
+          "unknown": 0,
+          "noLevel": 0,
+          "skipped": [],
+          "lateRows": [],
+          "heldUnheard": 0,
+          "unheardRows": [],
+          "heldByPeak": 0,
+          "guardHolds": 0,
+          "guardHeldSeconds": 0,
+          "guardDeepestDb": 0,
+          "guardUnseenSeconds": 0,
+          "guardWatched": true,
+          "limiter": "on",
+          "limiterWhy": null
+        },
+        "samplePeakDb": [
+          -4.278402195873443,
+          -4.04296701559989
+        ],
+        "peakTick": 355,
+        "soundingAtPeak": [],
+        "overFullScale": 0
+      },
+      "ears": [
+        {
+          "ear": "L",
+          "float32Sha256": "15ed7460620f8ca3c5cd23f91012a889462d8d837e9f896a6b9f7c9782e12a01",
+          "sampleDb": -4.278402195873442,
+          "frame": 284678,
+          "samplesOver": 0,
+          "truePeakDb": -4.206005789465977
+        },
+        {
+          "ear": "R",
+          "float32Sha256": "c966857c2d2621c786d34cadad3a193110e0861d2bf9c3d69938a419b95a74a1",
+          "sampleDb": -4.042967015599889,
+          "frame": 284678,
+          "samplesOver": 0,
+          "truePeakDb": -4.042967015599889
+        }
+      ],
+      "truePeakDb": -4.042967015599889,
+      "topSampleDb": -4.042967015599889,
+      "strict": true,
+      "verdict": {
+        "rule": "the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb",
+        "faults": [],
+        "overTakeDb": -3.0429670155998894,
+        "sampleOverDb": -3.0429670155998894,
+        "hair": false,
+        "exit": 0
+      }
+    },
+    {
+      "id": "money.rake.2",
+      "set": "first",
+      "input": {
+        "file": "public/audio/opus/sfx/money.rake.2.ogg",
+        "blob": "54846df9402f2ca223500c6d0fc0c68a0d05dfff",
+        "sha256": "2ae153531d53df1154f94270af3fd19e3560ef632f3c3922ae56b75fa7028415"
+      },
+      "free": 15800291328,
+      "options": {
+        "room": true,
+        "guard": true,
+        "set": "first"
+      },
+      "result": {
+        "preset": "made-up",
+        "seed": 1987,
+        "ticks": 600,
+        "seconds": 11,
+        "frames": 528000,
+        "rows": 1,
+        "files": 1,
+        "notOnList": [],
+        "notFetched": [],
+        "stats": {
+          "running": true,
+          "started": 1,
+          "playing": 0,
+          "waitingForFile": 0,
+          "waitingForLine": 0,
+          "notLoaded": 0,
+          "late": 0,
+          "unknown": 0,
+          "noLevel": 0,
+          "skipped": [],
+          "lateRows": [],
+          "heldUnheard": 0,
+          "unheardRows": [],
+          "heldByPeak": 0,
+          "guardHolds": 0,
+          "guardHeldSeconds": 0,
+          "guardDeepestDb": 0,
+          "guardUnseenSeconds": 0,
+          "guardWatched": true,
+          "limiter": "on",
+          "limiterWhy": null
+        },
+        "samplePeakDb": [
+          -15.311199224656987,
+          -16.307355952189006
+        ],
+        "peakTick": 439,
+        "soundingAtPeak": [],
+        "overFullScale": 0
+      },
+      "ears": [
+        {
+          "ear": "L",
+          "float32Sha256": "4f64cb152728bfec1247680a69535c6180e5c4d33573f1dc3940c0535aba3435",
+          "sampleDb": -15.311199224656987,
+          "frame": 351628,
+          "samplesOver": 0,
+          "truePeakDb": -15.19975083668157
+        },
+        {
+          "ear": "R",
+          "float32Sha256": "0b1559fabf9010149bb5a9cadf0e595e5a59c5533c61ce651212eb8d3e12c8fe",
+          "sampleDb": -16.307355952189006,
+          "frame": 351623,
+          "samplesOver": 0,
+          "truePeakDb": -16.300491767658013
+        }
+      ],
+      "truePeakDb": -15.19975083668157,
+      "topSampleDb": -15.311199224656987,
+      "strict": true,
+      "verdict": {
+        "rule": "the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb",
+        "faults": [],
+        "overTakeDb": -14.19975083668157,
+        "sampleOverDb": -14.311199224656987,
+        "hair": false,
+        "exit": 0
+      }
+    },
+    {
+      "id": "money.rake.2",
+      "set": "second",
+      "input": {
+        "file": "public/audio/mp3/sfx/money.rake.2.mp3",
+        "blob": "79e890dd8505537f8d64c3a45704cab0a500beb1",
+        "sha256": "076597d0643710909c79e11ba28d0b5f52f3fbfbf24a92ae34734388f348bfe3"
+      },
+      "free": 15800287232,
+      "options": {
+        "room": true,
+        "guard": true,
+        "set": "second"
+      },
+      "result": {
+        "preset": "made-up",
+        "seed": 1987,
+        "ticks": 600,
+        "seconds": 11,
+        "frames": 528000,
+        "rows": 1,
+        "files": 1,
+        "notOnList": [],
+        "notFetched": [],
+        "stats": {
+          "running": true,
+          "started": 1,
+          "playing": 0,
+          "waitingForFile": 0,
+          "waitingForLine": 0,
+          "notLoaded": 0,
+          "late": 0,
+          "unknown": 0,
+          "noLevel": 0,
+          "skipped": [],
+          "lateRows": [],
+          "heldUnheard": 0,
+          "unheardRows": [],
+          "heldByPeak": 0,
+          "guardHolds": 0,
+          "guardHeldSeconds": 0,
+          "guardDeepestDb": 0,
+          "guardUnseenSeconds": 0,
+          "guardWatched": true,
+          "limiter": "on",
+          "limiterWhy": null
+        },
+        "samplePeakDb": [
+          -15.852650174044463,
+          -16.349878033867526
+        ],
+        "peakTick": 439,
+        "soundingAtPeak": [],
+        "overFullScale": 0
+      },
+      "ears": [
+        {
+          "ear": "L",
+          "float32Sha256": "cc36f289cae6ed45d5dbdb7a464cbfd21c6ed4d87469a35b543a525d50b48e42",
+          "sampleDb": -15.852650174044463,
+          "frame": 351628,
+          "samplesOver": 0,
+          "truePeakDb": -15.705253170776272
+        },
+        {
+          "ear": "R",
+          "float32Sha256": "b53a1fe9544adc0580cb79be61d6ea3a2350aad7d45c8110efd5903f927c4e15",
+          "sampleDb": -16.349878033867526,
+          "frame": 351623,
+          "samplesOver": 0,
+          "truePeakDb": -16.31756483344884
+        }
+      ],
+      "truePeakDb": -15.705253170776272,
+      "topSampleDb": -15.852650174044463,
+      "strict": true,
+      "verdict": {
+        "rule": "the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb",
+        "faults": [],
+        "overTakeDb": -14.705253170776272,
+        "sampleOverDb": -14.852650174044463,
+        "hair": false,
+        "exit": 0
+      }
+    },
+    {
+      "id": "peanut.crack.2",
+      "set": "first",
+      "input": {
+        "file": "public/audio/opus/sfx/peanut.crack.2.ogg",
+        "blob": "578d60d15f787e3a61668a0982212f5e55a6e96f",
+        "sha256": "53fa7a16df2f583f4131109e278839e438a3caa6b46576866143d6b2315e0477"
+      },
+      "free": 15800283136,
+      "options": {
+        "room": true,
+        "guard": true,
+        "set": "first"
+      },
+      "result": {
+        "preset": "made-up",
+        "seed": 1987,
+        "ticks": 600,
+        "seconds": 11,
+        "frames": 528000,
+        "rows": 1,
+        "files": 1,
+        "notOnList": [],
+        "notFetched": [],
+        "stats": {
+          "running": true,
+          "started": 1,
+          "playing": 0,
+          "waitingForFile": 0,
+          "waitingForLine": 0,
+          "notLoaded": 0,
+          "late": 0,
+          "unknown": 0,
+          "noLevel": 0,
+          "skipped": [],
+          "lateRows": [],
+          "heldUnheard": 0,
+          "unheardRows": [],
+          "heldByPeak": 0,
+          "guardHolds": 0,
+          "guardHeldSeconds": 0,
+          "guardDeepestDb": 0,
+          "guardUnseenSeconds": 0,
+          "guardWatched": true,
+          "limiter": "on",
+          "limiterWhy": null
+        },
+        "samplePeakDb": [
+          -15.419488588016566,
+          -12.032570626264887
+        ],
+        "peakTick": 355,
+        "soundingAtPeak": [],
+        "overFullScale": 0
+      },
+      "ears": [
+        {
+          "ear": "L",
+          "float32Sha256": "322eb812a0ca19f12bacfc7b693a61c08c3da9175f18b3d82d2ca7d1fa4ac044",
+          "sampleDb": -15.419488588016566,
+          "frame": 284081,
+          "samplesOver": 0,
+          "truePeakDb": -15.307575426132074
+        },
+        {
+          "ear": "R",
+          "float32Sha256": "9b75e62be108611664a0ba54f3511f5df3faf7368e49767fadf7b30eb7a7bb26",
+          "sampleDb": -12.032570626264887,
+          "frame": 284152,
+          "samplesOver": 0,
+          "truePeakDb": -12.032570626264887
+        }
+      ],
+      "truePeakDb": -12.032570626264887,
+      "topSampleDb": -12.032570626264887,
+      "strict": true,
+      "verdict": {
+        "rule": "the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb",
+        "faults": [],
+        "overTakeDb": -11.032570626264887,
+        "sampleOverDb": -11.032570626264887,
+        "hair": false,
+        "exit": 0
+      }
+    },
+    {
+      "id": "peanut.crack.2",
+      "set": "second",
+      "input": {
+        "file": "public/audio/mp3/sfx/peanut.crack.2.mp3",
+        "blob": "df67fe63dc719866a992ba45d8c167ec4aa8854c",
+        "sha256": "dd60012dd3d2ff7ab97b334b5dbf24f08e24bf51f11057ca86820aa0ce8efaf2"
+      },
+      "free": 15800279040,
+      "options": {
+        "room": true,
+        "guard": true,
+        "set": "second"
+      },
+      "result": {
+        "preset": "made-up",
+        "seed": 1987,
+        "ticks": 600,
+        "seconds": 11,
+        "frames": 528000,
+        "rows": 1,
+        "files": 1,
+        "notOnList": [],
+        "notFetched": [],
+        "stats": {
+          "running": true,
+          "started": 1,
+          "playing": 0,
+          "waitingForFile": 0,
+          "waitingForLine": 0,
+          "notLoaded": 0,
+          "late": 0,
+          "unknown": 0,
+          "noLevel": 0,
+          "skipped": [],
+          "lateRows": [],
+          "heldUnheard": 0,
+          "unheardRows": [],
+          "heldByPeak": 0,
+          "guardHolds": 0,
+          "guardHeldSeconds": 0,
+          "guardDeepestDb": 0,
+          "guardUnseenSeconds": 0,
+          "guardWatched": true,
+          "limiter": "on",
+          "limiterWhy": null
+        },
+        "samplePeakDb": [
+          -16.017696931605126,
+          -12.411996732040462
+        ],
+        "peakTick": 355,
+        "soundingAtPeak": [],
+        "overFullScale": 0
+      },
+      "ears": [
+        {
+          "ear": "L",
+          "float32Sha256": "42f497fa3ceb47dffc11b4f430d60b396a5b2f23d29a40f0602cc073a706a53f",
+          "sampleDb": -16.017696931605126,
+          "frame": 284081,
+          "samplesOver": 0,
+          "truePeakDb": -15.97376580199758
+        },
+        {
+          "ear": "R",
+          "float32Sha256": "702a3691089015ea220fce570b40eae2c9d9788608aad28e2c8307e484feee90",
+          "sampleDb": -12.411996732040462,
+          "frame": 284152,
+          "samplesOver": 0,
+          "truePeakDb": -12.411996732040462
+        }
+      ],
+      "truePeakDb": -12.411996732040462,
+      "topSampleDb": -12.411996732040462,
+      "strict": true,
+      "verdict": {
+        "rule": "the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb",
+        "faults": [],
+        "overTakeDb": -11.411996732040462,
+        "sampleOverDb": -11.411996732040462,
+        "hair": false,
+        "exit": 0
+      }
+    },
+    {
+      "id": "rocket.launch.1",
+      "set": "first",
+      "input": {
+        "file": "public/audio/opus/sfx/rocket.launch.1.ogg",
+        "blob": "f301471fdf8bf664c69e180d02892e98b6572439",
+        "sha256": "17b724f2cc72986e2e3d2911def06c35269ef2910dcc6339d985c54a4ef76380"
+      },
+      "free": 15800274944,
+      "options": {
+        "room": true,
+        "guard": true,
+        "set": "first"
+      },
+      "result": {
+        "preset": "made-up",
+        "seed": 1987,
+        "ticks": 600,
+        "seconds": 11,
+        "frames": 528000,
+        "rows": 1,
+        "files": 1,
+        "notOnList": [],
+        "notFetched": [],
+        "stats": {
+          "running": true,
+          "started": 1,
+          "playing": 0,
+          "waitingForFile": 0,
+          "waitingForLine": 0,
+          "notLoaded": 0,
+          "late": 0,
+          "unknown": 0,
+          "noLevel": 0,
+          "skipped": [],
+          "lateRows": [],
+          "heldUnheard": 0,
+          "unheardRows": [],
+          "heldByPeak": 0,
+          "guardHolds": 0,
+          "guardHeldSeconds": 0,
+          "guardDeepestDb": 0,
+          "guardUnseenSeconds": 0,
+          "guardWatched": true,
+          "limiter": "on",
+          "limiterWhy": null
+        },
+        "samplePeakDb": [
+          -3.861357821549049,
+          -3.644542320169615
+        ],
+        "peakTick": 458,
+        "soundingAtPeak": [],
+        "overFullScale": 0
+      },
+      "ears": [
+        {
+          "ear": "L",
+          "float32Sha256": "8ec5cc70285030b1bead08db93fc04d5836a38b0730e22f42f09b5d1f5e3422b",
+          "sampleDb": -3.861357821549049,
+          "frame": 366863,
+          "samplesOver": 0,
+          "truePeakDb": -3.861357821549049
+        },
+        {
+          "ear": "R",
+          "float32Sha256": "e3edbfba0c1be9b2be9e5af891b2d844aa34c7ff7ab60d3680eab32db14f8a71",
+          "sampleDb": -3.644542320169615,
+          "frame": 366858,
+          "samplesOver": 0,
+          "truePeakDb": -3.642511606356478
+        }
+      ],
+      "truePeakDb": -3.642511606356478,
+      "topSampleDb": -3.644542320169615,
+      "strict": true,
+      "verdict": {
+        "rule": "the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb",
+        "faults": [],
+        "overTakeDb": -2.642511606356478,
+        "sampleOverDb": -2.644542320169615,
+        "hair": false,
+        "exit": 0
+      }
+    },
+    {
+      "id": "rocket.launch.1",
+      "set": "second",
+      "input": {
+        "file": "public/audio/mp3/sfx/rocket.launch.1.mp3",
+        "blob": "3e817980efbb786996085f01faa919ae3be567df",
+        "sha256": "07eb0f151c07bdf386085c817c96ebf556cbf9fdcff3529b25fa0946d9271df6"
+      },
+      "free": 15800270848,
+      "options": {
+        "room": true,
+        "guard": true,
+        "set": "second"
+      },
+      "result": {
+        "preset": "made-up",
+        "seed": 1987,
+        "ticks": 600,
+        "seconds": 11,
+        "frames": 528000,
+        "rows": 1,
+        "files": 1,
+        "notOnList": [],
+        "notFetched": [],
+        "stats": {
+          "running": true,
+          "started": 1,
+          "playing": 0,
+          "waitingForFile": 0,
+          "waitingForLine": 0,
+          "notLoaded": 0,
+          "late": 0,
+          "unknown": 0,
+          "noLevel": 0,
+          "skipped": [],
+          "lateRows": [],
+          "heldUnheard": 0,
+          "unheardRows": [],
+          "heldByPeak": 0,
+          "guardHolds": 0,
+          "guardHeldSeconds": 0,
+          "guardDeepestDb": 0,
+          "guardUnseenSeconds": 0,
+          "guardWatched": true,
+          "limiter": "on",
+          "limiterWhy": null
+        },
+        "samplePeakDb": [
+          -4.376604005705981,
+          -4.152839204480375
+        ],
+        "peakTick": 458,
+        "soundingAtPeak": [],
+        "overFullScale": 0
+      },
+      "ears": [
+        {
+          "ear": "L",
+          "float32Sha256": "ae1f1b74571cc1b9c99b6ac48972494dd17c0b884885844789c918d626a4b40c",
+          "sampleDb": -4.37660400570598,
+          "frame": 366863,
+          "samplesOver": 0,
+          "truePeakDb": -4.37660400570598
+        },
+        {
+          "ear": "R",
+          "float32Sha256": "08555ef422fb16c5295f1e934cd04466907d18132a57af326303ba1ee490cbdd",
+          "sampleDb": -4.152839204480375,
+          "frame": 366858,
+          "samplesOver": 0,
+          "truePeakDb": -4.126291931314138
+        }
+      ],
+      "truePeakDb": -4.126291931314138,
+      "topSampleDb": -4.152839204480375,
+      "strict": true,
+      "verdict": {
+        "rule": "the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb",
+        "faults": [],
+        "overTakeDb": -3.126291931314138,
+        "sampleOverDb": -3.152839204480375,
+        "hair": false,
+        "exit": 0
+      }
+    }
+  ],
+  "launchFree": 15802019840,
+  "chromium": "159.0.8154.6",
+  "hrtfFree": 15800979456,
+  "hrtfMs": 1.8999999985098839,
+  "limits": {
+    "takeMaxDb": -1,
+    "pageTruePeakMaxDb": -1,
+    "hairDb": 0.00001
+  },
+  "fixtures": [
+    {
+      "input": {
+        "source": "camera",
+        "at": [
+          -0.3,
+          1.2,
+          0.9
+        ]
+      },
+      "force": null,
+      "ranked": [
+        1,
+        0
+      ],
+      "eligible": [
+        1,
+        0
+      ],
+      "naturalTake": 1,
+      "proofTake": 0,
+      "method": "shopPlayback + addSound",
+      "take": {
+        "head": {
+          "p": [
+            0,
+            1.2,
+            0.9
+          ],
+          "q": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "ticks": 600,
+        "rows": [
+          {
+            "tick": 350,
+            "action": "play",
+            "id": "camera.shot",
+            "kind": "sound",
+            "at": [
+              -0.3,
+              1.2,
+              0.9
+            ],
+            "source": "camera",
+            "gain": 1,
+            "take": 0,
+            "rate": 1,
+            "loop": false,
+            "key": null,
+            "offsetTicks": 0,
+            "fadeTicks": 0
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "speed": 1,
+        "at": [
+          0,
+          0.74,
+          0.1
+        ]
+      },
+      "force": 1,
+      "ranked": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "eligible": [
+        2,
+        2,
+        3
+      ],
+      "naturalTake": 3,
+      "proofTake": 2,
+      "method": "sounding",
+      "take": {
+        "head": {
+          "p": [
+            0,
+            1.2,
+            0.9
+          ],
+          "q": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "ticks": 600,
+        "rows": [
+          {
+            "tick": 350,
+            "action": "play",
+            "id": "money.drop",
+            "kind": "sound",
+            "at": [
+              0,
+              0.74,
+              0.1
+            ],
+            "source": null,
+            "gain": 0.95105,
+            "take": 2,
+            "rate": 1,
+            "loop": false,
+            "key": null,
+            "offsetTicks": 0,
+            "fadeTicks": 0
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "source": "table",
+        "force": 0.5
+      },
+      "force": 0.5,
+      "ranked": [
+        0,
+        1
+      ],
+      "eligible": [
+        1,
+        1,
+        0
+      ],
+      "naturalTake": 0,
+      "proofTake": 1,
+      "method": "sounding",
+      "take": {
+        "head": {
+          "p": [
+            0,
+            1.2,
+            0.9
+          ],
+          "q": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "ticks": 600,
+        "rows": [
+          {
+            "tick": 350,
+            "action": "play",
+            "id": "money.rake",
+            "kind": "sound",
+            "at": [
+              0,
+              0.74,
+              0
+            ],
+            "source": "table",
+            "gain": 0.310904,
+            "take": 1,
+            "rate": 1,
+            "loop": false,
+            "key": null,
+            "offsetTicks": 0,
+            "fadeTicks": 0
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "at": [
+          0,
+          1.11,
+          0.7
+        ]
+      },
+      "force": 0.5,
+      "ranked": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "eligible": [
+        1,
+        1,
+        0,
+        3
+      ],
+      "naturalTake": 0,
+      "proofTake": 1,
+      "method": "sounding",
+      "take": {
+        "head": {
+          "p": [
+            0,
+            1.2,
+            0.9
+          ],
+          "q": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "ticks": 600,
+        "rows": [
+          {
+            "tick": 350,
+            "action": "play",
+            "id": "peanut.crack",
+            "kind": "sound",
+            "at": [
+              0,
+              1.11,
+              0.7
+            ],
+            "source": null,
+            "gain": 0.411141,
+            "take": 1,
+            "rate": 1,
+            "loop": false,
+            "key": null,
+            "offsetTicks": 0,
+            "fadeTicks": 0
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "source": "bottle_rocket",
+        "at": [
+          0.2,
+          0.76,
+          0.14
+        ]
+      },
+      "force": null,
+      "ranked": [
+        0
+      ],
+      "eligible": [
+        0
+      ],
+      "naturalTake": 0,
+      "proofTake": 0,
+      "method": "addSound defaults",
+      "take": {
+        "head": {
+          "p": [
+            0,
+            1.2,
+            0.9
+          ],
+          "q": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "ticks": 600,
+        "rows": [
+          {
+            "tick": 350,
+            "action": "play",
+            "id": "rocket.launch",
+            "kind": "sound",
+            "at": [
+              0.2,
+              0.76,
+              0.14
+            ],
+            "source": "bottle_rocket",
+            "gain": 1,
+            "take": 0,
+            "rate": 1,
+            "loop": false,
+            "key": null,
+            "offsetTicks": 0,
+            "fadeTicks": 0
+          }
+        ]
+      }
+    }
+  ],
+  "elapsedMs": 11281
+}
