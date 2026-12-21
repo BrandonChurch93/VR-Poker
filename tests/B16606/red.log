@@ -1,0 +1,119 @@
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8159698944 17968103424  32% /
+2f16a2aa3622615c021ce373d4ef43791072f4b3
+++ NO_COLOR=1
+++ timeout -k 1 89 node --input-type=module -e 'import {startVitest} from "vitest/node"; const v=await startVitest("test",["tests/B16606/quarter.test.ts"],{config:false,watch:false,run:true,maxWorkers:2,silent:false,reporters:["verbose"],testTimeout:80000}); await v.close()'
+
+ RUN  v4.1.12 /home/user/workspace
+
+stdout | tests/B16606/quarter.test.ts > mouse: glass
+glass released 1755 made.1 1755 undefined 1755 undefined
+glass {"rows":[{"what":"landed","id":"made.1","at":[0.2251161,0.825,0.3249523],"speed":0.6515522627940272,"on":"glass.You","tick":1758}],"sounds":[],"atRest":[0.2251161,0.8508241257503218,0.3249523],"on":"rail"}
+
+stdout | tests/B16606/quarter.test.ts > mouse: felt
+felt released 1736 made.1 1736 undefined 1736 undefined
+felt {"rows":[{"what":"landed","id":"made.1","at":[0.11775,0.740875,0.3225],"speed":0.6515522627940272,"on":"felt","tick":1739}],"sounds":[],"atRest":[0.11775,0.740875,0.3225],"on":"felt"}
+
+ × tests/B16606/quarter.test.ts > mouse: glass 6875ms
+   → expected [] to have a length of 1 but got +0
+stdout | tests/B16606/quarter.test.ts > mouse: Donnie
+Donnie released 1745 made.1 1745 undefined 1745 undefined
+Donnie {"rows":[{"what":"hit","id":"made.1","at":[0.700348360408557,1.0018343512343109,0.171329758983408],"speed":2.185892575563944,"on":"Donnie","tick":1756},{"what":"landed","id":"made.1","at":[0.5663995573365448,0.000875,0.3178303103806256],"speed":4.4388877749492535,"on":"floor","tick":1778},{"what":"landed","id":"made.1","at":[0.5159440651322279,0.000875,0.3730137630089894],"speed":0.8251301946146371,"on":"floor","tick":1788},{"what":"left_table","id":"made.1","at":[0.5159440651322279,0.000875,0.3730137630089894],"speed":0.3782894398184289,"on":"floor","tick":1788}],"sounds":[{"tick":1756,"action":"play","id":"coins.single","kind":"sound","at":[0.39999999999999997,0.74,0],"source":"Donnie","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"atRest":[0.4978943896959233,0.000875,0.3927547934871627],"on":"floor"}
+
+ × tests/B16606/quarter.test.ts > mouse: felt 4449ms
+   → expected [] to have a length of 1 but got +0
+ ✓ tests/B16606/quarter.test.ts > mouse: Donnie 4729ms
+stdout | tests/B16606/quarter.test.ts > mouse: handful
+handful released 1745 made.1 1745 undefined 1745 made.1
+handful {"rows":[{"what":"hit","id":"made.1","at":[0.700348360408557,1.0018343512343109,0.171329758983408],"speed":2.185892575563944,"on":"Donnie","tick":1756},{"what":"landed","id":"made.1","at":[0.5663995573365448,0.000875,0.3178303103806256],"speed":4.4388877749492535,"on":"floor","tick":1778},{"what":"landed","id":"made.1","at":[0.5159440651322279,0.000875,0.3730137630089894],"speed":0.8251301946146371,"on":"floor","tick":1788},{"what":"left_table","id":"made.1","at":[0.5159440651322279,0.000875,0.3730137630089894],"speed":0.3782894398184289,"on":"floor","tick":1788}],"sounds":[{"tick":1756,"action":"play","id":"coins.single","kind":"sound","at":[0.39999999999999997,0.74,0],"source":"Donnie","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"atRest":[0.4978943896959233,0.000875,0.3927547934871627],"on":"floor"}
+
+ ✓ tests/B16606/quarter.test.ts > mouse: handful 4640ms
+stdout | tests/B16606/quarter.test.ts > physical releases: one sound at first felt or wood contact; no stream draw or immediate repeat
+drop quarter.0 [{"what":"landed","id":"quarter.0","at":[0.05,0.740875,0.3],"speed":1.8615619031322101,"on":"felt","tick":15},{"what":"landed","id":"quarter.0","at":[0.05,0.740875,0.3],"speed":0.36260536625957446,"on":"felt","tick":19}] felt
+drop quarter.1 [{"what":"landed","id":"quarter.1","at":[1.6,0.000875,0.3],"speed":4.158439922660579,"on":"floor","tick":120},{"what":"landed","id":"quarter.1","at":[1.6,0.000875,0.3],"speed":0.7996922828753626,"on":"floor","tick":130}] floor
+drop quarter.2 [{"what":"landed","id":"quarter.2","at":[0.05,0.740875,0.3],"speed":1.8615619031322101,"on":"felt","tick":197},{"what":"landed","id":"quarter.2","at":[0.05,0.740875,0.3],"speed":0.36260536625957446,"on":"felt","tick":201}] felt
+drop quarter.3 [{"what":"landed","id":"quarter.3","at":[1.6,0.002625,0.3],"speed":4.158439922660579,"on":"floor","tick":302},{"what":"landed","id":"quarter.3","at":[1.6,0.002625,0.3],"speed":0.7996922828753626,"on":"floor","tick":312}] floor
+
+ × tests/B16606/quarter.test.ts > physical releases: one sound at first felt or wood contact; no stream draw or immediate repeat 97ms
+   → expected [] to have a length of 1 but got +0
+   → expected [] to have a length of 1 but got +0
+   → expected [] to have a length of 1 but got +0
+   → expected [] to have a length of 1 but got +0
+   → expected +0 to be 3 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/B16606/quarter.test.ts > mouse: glass
+ FAIL  tests/B16606/quarter.test.ts > mouse: felt
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/B16606/quarter.test.ts:83:18
+     81|   const sounds = w.sound.events.filter(e => e.id === single);
+     82|   console.log(target, JSON.stringify({ rows, sounds, atRest: coin.p, o…
+     83|   expect(sounds).toHaveLength(1);
+       |                  ^
+     84|   if (target === "Donnie" || target === "handful") {
+     85|     expect(rows.some(h => h.what === "hit" && h.on === "Donnie")).toBe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/B16606/quarter.test.ts > physical releases: one sound at first felt or wood contact; no stream draw or immediate repeat
+ FAIL  tests/B16606/quarter.test.ts > physical releases: one sound at first felt or wood contact; no stream draw or immediate repeat
+ FAIL  tests/B16606/quarter.test.ts > physical releases: one sound at first felt or wood contact; no stream draw or immediate repeat
+ FAIL  tests/B16606/quarter.test.ts > physical releases: one sound at first felt or wood contact; no stream draw or immediate repeat
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/B16606/quarter.test.ts:133:25
+    131|     const events = w.sound.events.slice(start).filter(e => e.id === si…
+    132|     expect.soft(hits[0]?.on).toBe(x < 1 ? "felt" : "floor");
+    133|     expect.soft(events).toHaveLength(1);
+       |                         ^
+    134|     if (!events[0] || !hits[0]) continue;
+    135|     expect(events[0]).toMatchObject({ tick: hits[0].tick, at: hits[0].…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/B16606/quarter.test.ts > physical releases: one sound at first felt or wood contact; no stream draw or immediate repeat
+AssertionError: expected +0 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 0
+
+ ❯ tests/B16606/quarter.test.ts:141:31
+    139|     takes.push(events[0].take);
+    140|   }
+    141|   expect(new Set(takes).size).toBe(3);
+       |                               ^
+    142|   for (const stream of ["sound.piece.", "sound.level."]) {
+    143|     expect(ctx.random.stream(stream + single).next()).toBe(ctxOf(1987)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 2 passed (5)
+   Start at  15:26:36
+   Duration  25.42s (transform 3.45s, setup 0ms, import 4.29s, tests 20.84s, environment 0ms)
+
+
+real	0m25.845s
+user	0m35.343s
+sys	0m1.594s
+++ rc=1
+++ set +x
+exit=1
