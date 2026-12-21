@@ -8,6 +8,8 @@ Volume 3 starts at Status 1021. [Volume 2: Status 931 to 1020](journal/PROGRESS-
 
 ## Status
 
+Status 1127, Dec 21, 2:12 AM MT. Decision needed: approve 26,400 ElevenLabs credits total? Not assumed. MEASURED: all 44 measured lines cleared the full-line speech target in the [offline R hand](https://github.com/BrandonChurch93/VR-Poker/blob/6bf574cfae0da3ddb22a7b3e688c02a2b69689e6/tests/B16025/README.md). The [controller retry](https://github.com/BrandonChurch93/VR-Poker/blob/d0b906ede6ed6633991877bf0643a9bbf6ab170c/tests/B16028/GREEN.md) and floating money changes are private, not on [public X](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg). STATED: finish audio at full quality. UNKNOWN: word clarity under the spray, physical Quest, final date.
+
 Status 1126, Dec 21, 1:59 AM MT. Decision needed: approve 26,400 ElevenLabs credits total? Not assumed. MEASURED: Vince took the $120 pot with tens in the [desktop visit](https://github.com/BrandonChurch93/VR-Poker/blob/0921c18fe693d0afb2c50eb2a7a99525d79b7536/tests/B15981/RESULT.md); in the [return visit](https://github.com/BrandonChurch93/VR-Poker/blob/69447c49d407e87fcd039517c469a7df91ab7c74/tests/B15999/RESULT.md) all four native room loops ended at the lobby. UNKNOWN: the fresh four on sitting again, physical Quest and signoff by ear. The [public game](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg) stays on X.
 
 Status 1125, Dec 21, 1:49 AM MT. Decision needed: approve 26,400 ElevenLabs credits total? No increase assumed. MEASURED: the [captioned listening edit](https://github.com/BrandonChurch93/VR-Poker/blob/f1d420d79da0987732dfdfdee0bb57382488ba72/tests/B15976/README.md) covers the draw and bet in the private J hand. The [natural desktop run](https://github.com/BrandonChurch93/VR-Poker/blob/edf51d9686a9870bb22cbb516395fd18cdf0d060/tests/B15970/natural/RESULT.md) started nine of nine scheduled sources but stopped in the greeting at about an eighth speed. STATED: finish the gameplay and use the available audio without reducing quality. UNKNOWN: actual Quest playback, acceptance of the mix and completion date. The [public game](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg) is still X.
@@ -236,7 +238,7 @@ Status 1019, Dec 20, 2026, 5:51 AM MT. Decision needed: None. Working Looks 3031
 - Review stop 3 (Phase 7, holds `BUILD COMPLETE`): not reached
 - Quality check: not reached
 - Wake-up: set. MEASURED Dec 1, 2026, 9:07 PM MT: one repeating automation in this chat, "VR Poker build wake-up", id `7afda3d3-5e1b-4379-bea9-a7c505cb2c74`, every 30 minutes (`work.statusMaxGapMinutes`), first fire 9:36 PM MT. Every status is delivered in the chat. It notifies Brandon's phone or the web only when a status carries a decision, a review stop, a finished phase or a blocker (Decision B1), and never between 9:00 PM and 7:00 AM MT unless Brandon has written in this chat within the last hour (the manager's call, Dec 1, 9:22 PM MT). What was held is notified once with the first status after 7:00 AM MT. Its prompt was edited to say so at 9:24 PM MT (MEASURED: saved).
-- Held notifications (quiet hours): 1104 (Dec 20, 9:12 PM MT, AD uploaded once, T4 won $100, private Vince 7/7; no decision); 1105 (9:24 PM, signed-out AD Sit and Help, tracking denied); 1106 (9:43 PM, private AJ T4 payout and Leave; lobby not proven); 1107 (9:54 PM, T4 reached night two, AK emulator left the held $10 unpaid); 1108 (10:05 PM, AO in place, private one-card T4 trade and call); 1109 (10:16 PM, guest greeting delay and Help, private T4 showdown and payout); 1110 (10:29 PM, three throws and one hand, private night awaiting verification); 1111 (10:43 PM, sixteen hands and a separate timed opening); 1112 (10:55 PM, two live hands); 1113 (11:11 PM, proposed 26,400 total); 1114 (11:28 PM, stereo greeting); 1115 (11:43 PM, held voice and wake); 1116 (11:56 PM, card laydown); 1117 (Dec 21, 12:08 AM, three goodbyes, delayed file overlap not proven); 1118 (12:18 AM, T4 hand and stereo cassette handoff, code held for real samples); 1119 (12:32 AM, stereo greeting and a deliberate fold into hand two); 1120 (12:43 AM, signed-out BN and listening guide, menu playback under test); 1121 (12:55 AM, private camera, Buy and shop sound corrections); 1122 (1:11 AM, signed-out X lobby through Help; private cassette and tonic changes); 1123 (1:28 AM, five free card returns, Vince browser trace and Sal playback check). Chat only. Numerical approval pending.
+- Held notifications (quiet hours): 1104 (Dec 20, 9:12 PM MT, AD uploaded once, T4 won $100, private Vince 7/7; no decision); 1105 (9:24 PM, signed-out AD Sit and Help, tracking denied); 1106 (9:43 PM, private AJ T4 payout and Leave; lobby not proven); 1107 (9:54 PM, T4 reached night two, AK emulator left the held $10 unpaid); 1108 (10:05 PM, AO in place, private one-card T4 trade and call); 1109 (10:16 PM, guest greeting delay and Help, private T4 showdown and payout); 1110 (10:29 PM, three throws and one hand, private night awaiting verification); 1111 (10:43 PM, sixteen hands and a separate timed opening); 1112 (10:55 PM, two live hands); 1113 (11:11 PM, proposed 26,400 total); 1114 (11:28 PM, stereo greeting); 1115 (11:43 PM, held voice and wake); 1116 (11:56 PM, card laydown); 1117 (Dec 21, 12:08 AM, three goodbyes, delayed file overlap not proven); 1118 (12:18 AM, T4 hand and stereo cassette handoff, code held for real samples); 1119 (12:32 AM, stereo greeting and a deliberate fold into hand two); 1120 (12:43 AM, signed-out BN and listening guide, menu playback under test); 1121 (12:55 AM, private camera, Buy and shop sound corrections); 1122 (1:11 AM, signed-out X lobby through Help; private cassette and tonic changes); 1123 (1:28 AM, five free card returns, Vince browser trace and Sal playback check); 1124 (1:38 AM, J payment and recorded hand); 1125 (1:49 AM, captioned excerpt and natural run); 1126 (1:59 AM, K mouse and L lobby); 1127 (2:12 AM, R stereo hand, S fixes, no authorization change). Chat only. Numerical approval pending.
 - Dec 19, 7:00 AM MT. Status 892, morning recap for 845 through 891, delivered directly once. T8 on desktop; private full-night event equality and 39 cash and wager checks; one $20 call into hand two; delayed bets, hand reach and VR re-entry still open. No new audio charges or decision. Prior individual notes retained in f16222b8b. The earlier wake-up had been suppressed and the overlapping wake-up did not start, so one consolidated in-app notice was used. Do not send again.
 - Dec 18, 7:06 AM MT. First morning notice, Status 771, delivered directly without suppression. Recap 721 through 770: signed-out S, play across visits, a free card recovery, paid replacements and loss of hand tracking, stakes and refunds, glass and cash interference, playback after a browser interruption, whole-hand picture packets. Individual notices remain in 32a8d3ff3 and their dated entries. No decision or new approval.
 - Dec 17, 7:06 AM MT. First morning status 653 delivered directly without suppressing the notification. It carried the overnight 598 through 652 roll-up: Build O signed out, controller draws and the keys both ways, restarts, camera, refunds and waits over 90 seconds, cassette, drink, broken glass and its paid replacement, Table Tests 28 to 35. No new approval, no manager.
@@ -274,6 +276,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 ```
 
 ## Latest pictures
+
+- 1127: [3397–3400](https://github.com/BrandonChurch93/VR-Poker/blob/69447c49d407e87fcd039517c469a7df91ab7c74/tests/B15999/RESULT.md) L first seat, Help, goodbye, lobby. Attached R 167 s stereo WAV (SHA-256 9baf894ee670bf7f201a804976269855b69c7e49400f9265c318bb0e04f80fb5), the earlier [J captioned edit](https://github.com/BrandonChurch93/VR-Poker/blob/f1d420d79da0987732dfdfdee0bb57382488ba72/tests/B15976/README.md) and earlier Preview 01. Different recordings. Next: [B16027](https://github.com/BrandonChurch93/VR-Poker/blob/be0354686ca5971c00fbe632cc87aac3f85295fd/tests/B16027/XR.md).
 
 - 1126: [K mouse hand](https://github.com/BrandonChurch93/VR-Poker/blob/0921c18fe693d0afb2c50eb2a7a99525d79b7536/tests/B15981/RESULT.md), 1280 × 720 PNGs 3393 Donnie greets you at the table, 3394 The pot clears after Vince wins, 3395 Wrist guide before leaving, 3396 Back in the lobby. Reattached [Draw and bet](https://github.com/BrandonChurch93/VR-Poker/blob/f1d420d79da0987732dfdfdee0bb57382488ba72/tests/B15976/README.md), unchanged listening copy, and Preview 01, the earlier whole hand. Both stereo. No new mix.
 
@@ -490,15 +494,17 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 21, 2026, 1:59 AM MT
+- Tick: Dec 21, 2026, 2:13 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 349 h 30 min (open); phase 4 349 h 30 min (open); phase 5 349 h 30 min (open); phase 6 124 h 45 min (open); phase 7 124 h 45 min (open).
-- Last status: Dec 21, 2026, 1:59 AM MT, 0 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 349 h 44 min (open); phase 4 349 h 44 min (open); phase 5 349 h 44 min (open); phase 6 124 h 59 min (open); phase 7 124 h 59 min (open).
+- Last status: Dec 21, 2026, 2:12 AM MT, 1 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
+
+- 1127: 0–2 done; 3 Tripo finish deferred; 4 physical hands, cash, show; 5 playback, missing recordings and listening; 6 physical reactions; 7 common build, full night, release gates and freeze; 8 QA and handoff later. Overall and lowest unjudged. Quality 0/36 h used, 18 h reserved.
 
 - 1126: 0–2 complete. 3 Tripo polish deferred. 4 grips and recovery. 5 audio sources, playback and review. 6 shop reactions. 7 combined game and freeze. 8 QA and handoff not started. Overall and lowest scene unjudged. Quality 0/36 hours, 18 reserved.
 
@@ -620,6 +626,8 @@ Dec 16, 3:33 AM MT, MEASURED at b36a6909d on the gameplay branch. 1,716 built an
 Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 37 Sal, 85 Vince, 72 Donnie, 4 player hands and 101 sound still marked stand-in. The entries include action and audio work and entries that need real proof before their state changes. No line is made built for being silent. Do not use this list as a quality score or as confirmation of a working full night.
 
 ## Sound
+
+- 1127: [S ledger](https://github.com/BrandonChurch93/VR-Poker/blob/1bd7c8a5c0f5495a0f7215bfbebd81e563a4f206/audio/LEDGER.csv) 501 eleven_v4 16,909 + 341 effects 8,498 = 25,407. 407 over 25,000. Paid calls closed. [Queue](https://github.com/BrandonChurch93/VR-Poker/blob/5533471b7f706cc6604c90f23486e1ffbaa88b34/out/B15727/QUEUE.md#L15-L55) still 22 wordless and tape.load; both tape takes used. B16025 346 plays from 116 files, no skips, 44/44 at least +10 dB, lowest G4.21 +11.14. −18.80 LUFS, −1.01 dBTP; ends of two cash sounds and a fan tick extend beyond the WAV. Kevin MacLeod [In Your Arms](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500042) and [Nile's Blues](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100610) excerpted, level-adjusted, filtered, spatialized and mixed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 - 1126: [P ledger](https://github.com/BrandonChurch93/VR-Poker/blob/b77881f3bf6f14286ebb38533b6c5f55719c441f/audio/LEDGER.csv) re-added: 501 V4 rows 16,909 plus 341 effect rows 8,498, all 842 running totals correct; 25,407 spent, 407 over cap. No increase or calls. [22 wordless rows plus tape.load](https://github.com/BrandonChurch93/VR-Poker/blob/5533471b7f706cc6604c90f23486e1ffbaa88b34/out/B15727/QUEUE.md#L15-L55) open. [P voice recovery](https://github.com/BrandonChurch93/VR-Poker/blob/531d232d32b678ca099fa9dd8ee578d35a2f7785/tests/B15995/README.md) 10/13 to 13/13 on controlled playback: 3653, not 3664, after the cut. Real compressed audio, not a listening test.
 
@@ -810,6 +818,8 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 [Earlier look lock: Volume 1](journal/PROGRESS-0001-0930.md#look-lock).
 
 ## Decisions made by the Builder
+
+- 1127: [R](https://github.com/BrandonChurch93/VR-Poker/commit/3aac0ae8f17139aab6d6deba5c8840052cbc8451) then [S](https://github.com/BrandonChurch93/VR-Poker/commit/1bd7c8a5c0f5495a0f7215bfbebd81e563a4f206), not Q. No forced browser-refusal claim. Hold B16031 #2 for explicit speech-priority guard and no F1.27. Review physical recovery before accepting B16030. Keep the known-good source, script, tests and host separate from trials.
 
 - 1126: carry P separately from Q. The latter [places four non-player cash sounds](https://github.com/BrandonChurch93/VR-Poker/blob/1bbdf0d327f75a3e7fdaae244f1a3319e33992bd/tests/B16001/final.md#L98-L116), preserving non-position fields in that slice. It changes ordinary serialized rows. Hold off the release line and leave the original anchors untouched. B16001 closed. Prefer native identity from two visits to another Credits run. M45 active headset loss is separate from XR document hiding.
 
@@ -1226,6 +1236,8 @@ His words, with the date and where they came from: this chat, or the manager quo
 - Dec 15, 2026, 9:12 PM MT, Brandon in this chat: "I’m not sure why you stopped, I’ve switched you to Astra. If you were still working on quality, let’s pause that for just a moment. Let’s build the rest of the game. Once everything’s built, we’ll come back for a quality round. Go ahead and start now and don’t stop until you’re finished" This resumes the build. No cosmetic pass now.
 
 ## Probe results
+
+- 1127: [R local gates](https://github.com/BrandonChurch93/VR-Poker/blob/8a2e5dcf6552acba5d634bb6905f92eb2075ff45/tests/B16023/README.md) typecheck on #2 after omitted imports, shaders 2/2 and standard strict host 14/14. B16027 12/12 after emulator graphics loss, four native room loops held and restored; not midword or headset. [S play](https://github.com/BrandonChurch93/VR-Poker/blob/2808664783d603c06031cbff09f42571e0c5f925/tests/B16034/PACKAGE.md) tsc + seal OK; lead recounted [inventory](https://github.com/BrandonChurch93/VR-Poker/blob/2808664783d603c06031cbff09f42571e0c5f925/tests/B16034/S.tsv) 128 files, 143,894,553 bytes. Separate [B16030 #2](https://github.com/BrandonChurch93/VR-Poker/blob/bc71a612d1b58c8ab48f344b0784ced77b4daaa9/tests/B16030/checked.md) 43/43; at the same 79 ticks beyond the table, no premature show. [B16031 #2](https://github.com/BrandonChurch93/VR-Poker/blob/c0e0a94d8b8bb108eab70e0a1e359a660a687c85/tests/B16031/green.txt) 23 passed, six filtered.
 
 - 1126: L [host](https://github.com/BrandonChurch93/VR-Poker/blob/0f55a2061251e787e399b3d905d9cb521dc38225/tests/B15994/README.md) 14/14 including policy, [rough/film shaders](https://github.com/BrandonChurch93/VR-Poker/blob/da97d4f0fb9992d0fbab0d85ac03a78ddaaea480/tests/B15998/README.md) 2/2. L Left 3822, three E9 lines, lobby 4469, four ended sources, Credits matched five music entries and close had focus. Observer exit 2 on image timeout; no dismissal or second Sit proven. [Q tonic](https://github.com/BrandonChurch93/VR-Poker/blob/801a4dc0388c4d1f977bcb52bceee9af5bb990d3/tests/B16003/README.md) 1/1 Sal answers second dose with no further hair. [P package](https://github.com/BrandonChurch93/VR-Poker/blob/3447162bc2be975c9cfeab8cf29c9a8d05cd9391/tests/B16010/PACKAGE.md) typecheck, build and seal passed; 128 files, 143,892,751 B. No release inferred.
 
@@ -1658,6 +1670,8 @@ none
 
 ## Open items
 
+- 1127: show after an errant card settles past the line, failed quiet gesture retry while speech waits, physical quarter and slap coordinates. R playback inside a real headset and finished tape/wordless assets unresolved. No more BN termination retries or GPU launch until stop status is resolved. Previous closed efforts stay closed.
+
 - 1126: [B16012](https://github.com/BrandonChurch93/VR-Poker/blob/999d72f5042e13ba6802770350d56164dc14e515/tests/B16012/red.log#L14-L28) on P, physical game drop. Landing [1.15,.006,.9] clatters at [0,.02,.3], 1.297 m out; tick, ante and next deal correct. Authorized exact impact fix and unchanged assertion. [B16006](https://github.com/BrandonChurch93/VR-Poker/tree/599c3205b92b25f31491d79fc703cbbef89f17c6/tests/B16006) hard timeout #1 after clean Y. No other claim. B15987, B15999 remain closed. No paid take, GPU launch, main product or public change.
 
 - 1125: [loose things](https://github.com/BrandonChurch93/VR-Poker/tree/c62669fde88f35ac0e29c83dc768a196dbb23afa/tests/B15987) final 10/11. Keg and peanut no longer reported. stack.You.2 rested 5.9 mm above support at 5696. No fourth run. Slow desktop [voice and picture clocks](https://github.com/BrandonChurch93/VR-Poker/blob/edf51d9686a9870bb22cbb516395fd18cdf0d060/tests/B15970/natural/CLOCK.md) diverge. No new GPU while prior stop remains unconfirmed. No same-tree suite, freeze, headset sign-off or approval inferred.
@@ -1937,6 +1951,8 @@ none
 
 ## Running jobs
 
+- 1127: R B16023 typecheck #2 9.636 s; shaders 224.113 s; host 39.197 s. B16025 capture 62.664 s. B16027 final XR 46.115 s. B16034 8.545/12.218/24.755/1.205 s. B16030 #2 26.467 s, B16031 #2 15.736 s. B16035 S guide 90/175,120/235,10/19. B16031 #3 15/30,35/70. B16036 25/50,45/90,110/220. B16037 45/90,20/40. Five GiB minimum; no builds or tests on the full lead machine.
+
 - 1126: B15994 38.717 s, B15998 216.000 s, B15999 209.820 s exit 2. P B16010 7.041/9.412/22.164/1.005 s. B16006 45/90 timed out 90.064 s; stray worker stopped, remaining smaller home then Y #2 85/170 subreaper. B16009 seated audio #2 100/200, B16011 shaders 240/480, B16012 10.326 s red then 30/60, B16013 cold resident 20/40, B16014 outgoing song 10/20 and 20/40, B16015 XR loss 30/60. Lead disk floor absent, no lead builds.
 
 - 1125: B15981 host 18.638 s (60/120), visit 323.050 s (420/840), exits 0. B15986 6.012 s red and 5.525 s green (15/30 each). B15987 44.828, 18.030 and 45.365 s red. After delivery B15994 L full root standard hostcheck 60/120 s, B15995 interrupted voice 15/30 s each, B15998 joined shaders 240/480 s, B15999 return and Credits 180/360 s authorized on agents. No lead render or build.
@@ -2208,6 +2224,8 @@ none
 [Earlier running jobs: Volume 2](journal/PROGRESS-0931-1020.md#running-jobs). [Earlier running jobs: Volume 1](journal/PROGRESS-0001-0930.md#running-jobs).
 
 ## Running agents
+
+- 1127: lead, page package to 03:05, joined shader 03:15, current hand + wordless 03:18, Vince flight 03:34, program level 03:45, candidate night and candidate program 04:04 MT. Retired mix referee still counts to 03:03.
 
 - 1126: lead, page package (03:05), joined shader (03:15), current hand and wordless timing (03:18), Vince flight (03:34) and program level (03:45 MT); retired mix referee counts to 03:03.
 
@@ -2542,6 +2560,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- 1127: journal and clock on [1126](https://github.com/BrandonChurch93/VR-Poker/commit/c2121124460fb9e7eebdfa1e3428c399846d85ce). B16021 R tree d3a34ff4f60c0de48e1e2493ddf4e00e2af204e2. B16032 S lead/join-b16032 tree c37167be2676b8d499c251dcb299f5814af715ca, five product paths only. No deploy.
+
 - 1126: parent [1125](https://github.com/BrandonChurch93/VR-Poker/commit/fa5ffb9fbbcc66b1571ffd60312e370a91fbef35), only journal and clock on main. [P](https://github.com/BrandonChurch93/VR-Poker/commit/b77881f3bf6f14286ebb38533b6c5f55719c441f) tree 32d0dbaed52761cbe55b52151a0fa79ae377cb89, player only over L. [Q](https://github.com/BrandonChurch93/VR-Poker/commit/38f3f0079e3f834d7da943bcdeb6d644fd063203) tree d3c09f969ecb2869e9b3ce3837b3b3a7ad509a8f, system only over P. Both private.
 
 - 1125: [1124 parent](https://github.com/BrandonChurch93/VR-Poker/commit/c9257e76dd0e4b34efa72e8c858dd0f2d9bc2bff). Main clock and journal only. [K](https://github.com/BrandonChurch93/VR-Poker/commit/099d9cb764aa6362d695fb55b127674687781539) tree 3ab7d8f6e4fad7a44c0e6c12a6622334b716ad6f lead/join-b15980, then [L](https://github.com/BrandonChurch93/VR-Poker/commit/523e2e362b92d322c562bceb0fb756d1af6750e0) at 01:51 MT tree cb266575090286439eaa57deafca68a98a8518e5 lead/join-b15996. Both private.
@@ -2791,6 +2811,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 [Earlier push log: Volume 2](journal/PROGRESS-0931-1020.md#push-log). [Earlier push log: Volume 1](journal/PROGRESS-0001-0930.md#push-log).
 
 ## Session log
+
+- Dec 21, 02:12 MT. Status 1127 plus seven attachments in chat, one stamp 02:12:38.763. Next eligible 02:22:38.763, due 02:42:38.763. Rechecked stereo WAV SHA-256. B16038 journal continuity through 04:13 MT. No manager contact, paid action or quality clock start.
 
 - Dec 21, 1:59 AM MT. Status 1126 and six attachments delivered. Stamp 01:59:57.197 once; quiet hours, chat only. Reverified 15 external reference copies. No lock, freeze, approval, audio purchase or added quality time.
 
