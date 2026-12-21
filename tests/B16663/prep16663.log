@@ -1,0 +1,31 @@
+B16663 #1 setup 120s cap 240s 5+1 GiB
+Mon Dec 21 15:50:12 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 13526003712 12601798656  52% /
+Preparing worktree (detached HEAD e55813b0b)
+HEAD is now at e55813b0b Keep returned purchases visible when Vince releases them
+e55813b0bd0dc8cfcc6dc042a731a515947b0840
+77a93e77bfd7a6a5407b559e05746ea44e855fc7
+040000 tree 610f1c1c50c24ab6bd045a2c91a2388fb961e3d6	config
+040000 tree 36126f62b77ddde4c0d78d257e7be4cc1716c721	public
+040000 tree 392a6a1fded9d7e8b7176278505237823fb9b70a	script
+040000 tree a6d8c91c03b579b80fe2a5cec7fc12c6b69be006	sound
+040000 tree daca50acde1e4735ff2191509744698662f9228d	src
+040000 tree ba0582e4dc1fcbe6004b330787a95ed7bfe2f61c	tools
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+6591b93e64bea48df5628f01f330eccb2d6e19e491106e4e7d727ab32c2f806c  vite.config.ts
+3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591  config/showcase.json
+ce38e3b98b1b21c53908dc7bfceed0ebc6fae0accec9c0b2ee2579b318acb40b  tests/shop-last-chance/offer.test.ts
+816edc8267456f0c9a3e544c07e07b8a75958e5d0972cc6cae1bffb5829bef4e  tests/shop-reaction-matrix/others.test.ts
+fe651bbca4e64fca10b9e987404aa0828462fbcb56b014b051948b853e31d555  src/sound/testing/listread.ts
+f81144197fe219eae00b8507d2757f45c8b9c5e9fbb5d63620864f1ba7033300  src/shop/gags.ts
+d9677a4a05eb75b434dcb5a16e21c3a5fcfb1a030d0a2563bf37e1f92514cd36  src/shop/items.ts
+538647833c7825c1905274312fed10088d9ac2a83102f2f175d16854644f84b6  src/shop/system.ts
+checked=15
+v20.20.2
+10.8.2
+clean
+Mon Dec 21 15:50:19 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 14429536256 11698266112  56% /
