@@ -1,0 +1,11 @@
+{
+  "command_id": "94705",
+  "exit_code": 0,
+  "stdout": "Filesystem       1B-blocks       Used   Available Use% Mounted on\n/dev/root      26412470272 8000389120 18127413248  31% /\n\n RUN  v4.1.12 /home/user/workspace\n\n ✓ tests/shop.touch-again.test.ts (4 tests) 4983ms\n     ✓ a hand that rests on Donnie's crown, comes off him and is on him again inside half a second is ONE act: the shop hears one ruffle and raises hands.hair.donnie once  1740ms\n     ✓ a hand that rests on Donnie's crown, comes off him and is on him again two seconds later is a SECOND act: the shop hears two ruffles and raises hands.hair.donnie twice  1209ms\n     ✓ a hand that is on Donnie's crown again about a second after its first landing: the second ruffle SOUNDS and no second line starts (hair.ruffle twice, hands.hair.donnie once, one line of its moment)  1309ms\n     ✓ a hand that comes to rest on Donnie's crown and drifts there at 0.03 m a second is heard WHILE it rests, not when it leaves: hands.hair.donnie within 20 ticks of its coming  723ms\n ✓ tests/livesound.log.test.ts (17 tests) 318ms\n ✓ tests/shop.noises.test.ts (7 tests) 3285ms\n     ✓ the extinguisher let fall on the felt: the table says it landed and ext.down is asked for from where it is  1722ms\n     ✓ the hairspray let fall beside the table: the table says it came to the floor and drop.can_floor is asked for  879ms\n     ✓ the hairspray let fall on the felt: spray.shake is asked for  671ms\n ✓ tests/B16539/touch-sound.test.ts (3 tests) 1710ms\n   ✓ Donnie's second ruffle gets the other buffer while the answer is still locked out  1702ms\n ✓ tests/B16180/rocket-sound.test.ts (5 tests) 12ms\n ✓ tests/touch-answers/live.test.ts (1 test) 24635ms\n   ✓ answers the actual wrist, leaves the same bet open, then settles and deals again (§6)  24592ms\n\n Test Files  6 passed (6)\n      Tests  37 passed (37)\n   Start at  15:08:51\n   Duration  29.10s (transform 6.87s, setup 0ms, import 11.62s, tests 34.94s, environment 1ms)\n\nFilesystem       1B-blocks       Used   Available Use% Mounted on\n/dev/root      26412470272 8000389120 18127413248  31% /\n",
+  "stderr": "",
+  "tsc": {
+    "stdout": "",
+    "stderr": "",
+    "exit_code": 0
+  }
+}
