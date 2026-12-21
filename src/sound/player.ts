@@ -1076,7 +1076,12 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
     const putOff = notBeforeAudio !== undefined && !row.loop && into === 0 && before0 !== undefined && cut0 !== undefined && cut0.v === before0 && (notBeforeAudio - now) * clock.tickHz > 1e-6;
     const reply = row.kind === "line" && (!before0 || before0.endsAt <= now) && into === 0 && bookmark === undefined
       ? replyTicks(row, world, now, buffer.duration, before0) : 0;
-    if (reply && before0) drop(before0);
+    // The same-key tail can also land on the very draw that retires the
+    // old file. Sweep that expired chain member instead of stopping it again.
+    if (before0 && before0.endsAt <= now && !putOff) {
+      const old = heldSpeech.get(before0.row), next = heldSpeech.get(row);
+      if (old && next && old.raised === next.raised && old.moment === next.moment) drop(before0);
+    }
     const startAt = putOff ? notBeforeAudio : radioAt + reply / clock.tickHz;
     if (putOff || reply) endsAt = startAt + buffer.duration / Math.max(row.rate, 1e-6);
     // A sound that starts inside its file comes in over a short fade, so that it does not start on a step.
