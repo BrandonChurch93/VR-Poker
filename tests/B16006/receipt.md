@@ -1,3 +1,11 @@
+## Second invocation • home then Y only • RED
+
+Dec 21 2026 02:00:29–02:01:46 MT, unchanged fixture at 599c3205b92b25f31491d79fc703cbbef89f17c6, clean P plus evidence only. External archive rechecked 15/15; 5,870,043,136 bytes free. Estimate 85s / hard 170s, Linux child subreaper and process group kill set at 169s. All children reaped at 76.811s, rc1. Exact command in home.log. Y and past filtered out, not new results.
+
+Seed 5 actual offer 49517; left mouse pickup confirmed 49659. Placed keys.drop at 49821 (null source, own side). At 49881 ring still You, unheld and at rest, offer pending, no pending hand reading, keysDownHeard true. Stamped Y produced one stake at 49881; cash zero unchanged, sole ring in pot at 50091. No keys.drop at or after Y versus expected seat:You on 49881 (line 125). Missing logged confirmation, not a cash error or speaker measurement.
+
+SHA256 home.log 978e54d0139860ee0ed760ca255c253f1b588140488531df2f278379255bf83e; home.json 1dcbe645f4207397e29e96da1d10c4d29e0d003dca1994ff4b56d71361205efd.
+
 # B16006 • P • first invocation incomplete
 
 Evidence only on [P](https://github.com/BrandonChurch93/VR-Poker/commit/b77881f3bf6f14286ebb38533b6c5f55719c441f), tree 32d0dbaed52761cbe55b52151a0fa79ae377cb89. External archive of P:references, 15/15 manifest entries verified from copy before checkout, clean parent, existing dependencies. Initial prep shell option error before operations (prep.log), then actual prep 1.89s (60/120s), 6,217,240,576 bytes free (verified.log). No install.

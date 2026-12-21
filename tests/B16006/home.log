@@ -1,0 +1,70 @@
+2026-12-21T02:00:29-07:00
+599c3205b92b25f31491d79fc703cbbef89f17c6
+b77881f3bf6f14286ebb38533b6c5f55719c441f
+free=5870043136
+PR_SET_CHILD_SUBREAPER ./node_modules/.bin/vitest run --project unit tests/B16006/keys-feedback.test.ts -t 'home then Y: one stake, one cue for that stake$' --maxWorkers=1 --retry=0 --reporter=verbose --reporter=json --outputFile=../out/B16006/home.json --no-color
+
+ RUN  v4.1.12 /home/user/workspace/b15956
+
+stdout | tests/B16006/keys-feedback.test.ts > home then Y: one stake, one cue for that stake
+{"route":"home then Y","start":49517,"bank":0,"inputs":[49881],"stakes":[49881],"y":49881,"drops":[{"tick":49821,"source":null,"at":[-0.2901419,0.744,0.2075418]}],"other":[],"trace":[{"what":"offer","tick":49547,"where":"table","held":null,"asleep":true,"at":[-0.39,0.744,0.2],"over":false,"owner":"You","heard":false},{"what":"pickup","tick":49659,"where":"hand","held":"left","asleep":false,"at":[-0.3899358,0.7576223,0.2002366],"over":false,"owner":"You","heard":false},{"what":"held","tick":49794,"where":"hand","held":"left","asleep":false,"at":[-0.2991162,0.8165169,0.1863649],"over":false,"owner":"You","heard":false},{"what":"drop","tick":49822,"where":"table","held":null,"asleep":false,"at":[-0.2901419,0.744,0.2075418],"over":false,"owner":"You","heard":true},{"what":"prior to Y","tick":49881,"where":"table","held":null,"asleep":true,"at":[-0.2901419,0.744,0.2075418],"over":false,"owner":"You","heard":true},{"what":"after","tick":50091,"where":"table","held":null,"asleep":true,"at":[-0.105,0.744,0.032],"over":true,"owner":null,"spot":"pot","heard":false}]}
+
+ ↓ |unit| tests/B16006/keys-feedback.test.ts > Y: one stake, one cue for that stake
+ ↓ |unit| tests/B16006/keys-feedback.test.ts > past: one stake, one cue for that stake
+ × |unit| tests/B16006/keys-feedback.test.ts > home then Y: one stake, one cue for that stake 70340ms
+   → Expected values to be strictly deep-equal:
++ actual - expected
+
++ []
+- [
+-   [
+-     49881,
+-     'seat:You'
+-   ]
+- ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16006/keys-feedback.test.ts > home then Y: one stake, one cue for that stake
+AssertionError: Expected values to be strictly deep-equal:
++ actual - expected
+
++ []
+- [
+-   [
+-     49881,
+-     'seat:You'
+-   ]
+- ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   [[39m
+[32m-     49881,[39m
+[32m-     "seat:You",[39m
+[32m-   ],[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ tests/B16006/keys-feedback.test.ts:125:14
+    123|     } else {
+    124|       assert.deepEqual(stakes, [y]);
+    125|       assert.deepEqual(drops.filter(e => e.tick >= y).map(e => [e.tick…
+       |              ^
+    126|       assert.equal(drops.length, route === "Y" ? 1 : 2);
+    127|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 skipped (3)
+   Start at  02:00:31
+   Duration  74.49s (transform 3.13s, setup 0ms, import 3.93s, tests 70.38s, environment 0ms)
+
+JSON report written to /home/user/workspace/out/B16006/home.json
+all children reaped, seconds 76.81084912999995
+rc=1
+2026-12-21T02:01:46-07:00
