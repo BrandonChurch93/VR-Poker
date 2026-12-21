@@ -1,0 +1,223 @@
+{
+  "base": "040c519d711d85da188bb381cffe4427f0b5aeef",
+  "scope": "Private audition only; sound UNKNOWN, no approval.",
+  "gainDb": 0,
+  "rate": 48000,
+  "fps": 24,
+  "templateSha256": "b75118ba5d2813903a46f06cbdee7087d00caba77da3481f2cd06eed67a6fcc0",
+  "movies": [
+    {
+      "file": "Sal-Private.mp4",
+      "sha256": "5ac0323df35cb78f4c2799385168eec442743f3b9b7d53b888ebec04b3a489e7",
+      "duration": 24.0,
+      "frames": 576,
+      "decodedPeakDbfs": -2.0848,
+      "decoded4xPeakDbfs": -2.0829,
+      "allFramesMatched": true,
+      "noShortening": true,
+      "cards": [
+        {
+          "card": [
+            0,
+            4
+          ],
+          "audio": [
+            1.0,
+            1.78
+          ],
+          "row": "F1.07",
+          "label": "Take 1",
+          "direction": "a loud \"bah\"",
+          "source": "audio/voice/cuts/F1.07.wav",
+          "sha256": "5f2aa93077b04da938dda4e2c5e02eca4977349cf7aa815b19015214bbdae19d",
+          "samples": 37440,
+          "decodedPeakDbfs": -2.4457,
+          "inputPeakDbfs": -2.4417,
+          "correlation": 0.999973,
+          "rmsDeltaDb": -0.01071,
+          "worstFrameMeanLumaError": 0.969
+        },
+        {
+          "card": [
+            4,
+            8
+          ],
+          "audio": [
+            5.0,
+            6.07
+          ],
+          "row": "F1.09",
+          "label": "Take 1",
+          "direction": "\"ohh\", watching someone else lose",
+          "source": "audio/voice/cuts/F1.09.wav",
+          "sha256": "8e1b0a9a2e8b52e4fea91c3757865547995fc85eeca360aff4953567db43b8c2",
+          "samples": 51360,
+          "decodedPeakDbfs": -2.4689,
+          "inputPeakDbfs": -2.448,
+          "correlation": 0.99999,
+          "rmsDeltaDb": -0.00485,
+          "worstFrameMeanLumaError": 0.959
+        },
+        {
+          "card": [
+            8,
+            12
+          ],
+          "audio": [
+            9.0,
+            9.77
+          ],
+          "row": "F1.10",
+          "label": "Take 1",
+          "direction": "clearing his throat before a big statement",
+          "source": "audio/voice/cuts/F1.10.wav",
+          "sha256": "0e4e6ee25da8a3cbe43b4745261a5f7084da2f79d862f7a0488948d86574fa0e",
+          "samples": 36960,
+          "decodedPeakDbfs": -2.1416,
+          "inputPeakDbfs": -2.1252,
+          "correlation": 0.99999,
+          "rmsDeltaDb": -0.00618,
+          "worstFrameMeanLumaError": 0.956
+        },
+        {
+          "card": [
+            12,
+            16
+          ],
+          "audio": [
+            13.0,
+            13.86
+          ],
+          "row": "F1.11",
+          "label": "Take 1",
+          "direction": "a short smoker's cough",
+          "source": "audio/voice/cuts/F1.11.wav",
+          "sha256": "687a4dd09695c97758ba9f453f922f8fff5bccde5e9c2b8da3d88f86a4339002",
+          "samples": 41280,
+          "decodedPeakDbfs": -2.0848,
+          "inputPeakDbfs": -2.0722,
+          "correlation": 0.999978,
+          "rmsDeltaDb": -0.00729,
+          "worstFrameMeanLumaError": 0.962
+        },
+        {
+          "card": [
+            16,
+            20
+          ],
+          "audio": [
+            17.0,
+            18.31
+          ],
+          "row": "F1.12",
+          "label": "Take 1",
+          "direction": "one slow puff and a long breath out",
+          "source": "audio/voice/cuts/F1.12.wav",
+          "sha256": "5795a641342d00138527170ecffd71cd2aad3ff001139a0f22a8d198861f57e3",
+          "samples": 62880,
+          "decodedPeakDbfs": -7.4846,
+          "inputPeakDbfs": -7.4769,
+          "correlation": 0.999981,
+          "rmsDeltaDb": -0.00785,
+          "worstFrameMeanLumaError": 0.958
+        },
+        {
+          "card": [
+            20,
+            24
+          ],
+          "audio": [
+            21.0,
+            22.22
+          ],
+          "row": "F1.14",
+          "label": "Take 1",
+          "direction": "a happy \"ahh\" after a drink",
+          "source": "audio/voice/cuts/F1.14.wav",
+          "sha256": "80a0c96e8025f6c64797e49f66929972c426d75bec13c188b49fe9afd43fcb83",
+          "samples": 58560,
+          "decodedPeakDbfs": -4.1141,
+          "inputPeakDbfs": -4.0871,
+          "correlation": 0.999954,
+          "rmsDeltaDb": -0.01233,
+          "worstFrameMeanLumaError": 0.961
+        }
+      ]
+    },
+    {
+      "file": "Donnie-Private.mp4",
+      "sha256": "5f3dd231cd050384381d76b6e6a7fbc3ea847d332fb18cedd7f6c28f03be905d",
+      "duration": 12.0,
+      "frames": 288,
+      "decodedPeakDbfs": -6.4522,
+      "decoded4xPeakDbfs": -6.3518,
+      "allFramesMatched": true,
+      "noShortening": true,
+      "cards": [
+        {
+          "card": [
+            0,
+            4
+          ],
+          "audio": [
+            1.0,
+            3.16
+          ],
+          "row": "F1.41",
+          "label": "Whole take",
+          "direction": "a groan with his head on the table",
+          "source": "audio/voice/source/F1.41.take1.wav",
+          "sha256": "f37cb4d355ed87db58fdad38d6dbe5230dc247c5e5783ee1f2a71f0d29e45db4",
+          "samples": 103680,
+          "decodedPeakDbfs": -6.4522,
+          "inputPeakDbfs": -6.4526,
+          "correlation": 0.999974,
+          "rmsDeltaDb": -0.00761,
+          "worstFrameMeanLumaError": 0.96
+        },
+        {
+          "card": [
+            4,
+            8
+          ],
+          "audio": [
+            5.0,
+            6.005
+          ],
+          "row": "F1.41",
+          "label": "First part  /  Proposal",
+          "direction": "a groan with his head on the table",
+          "source": "tests/B16882/F1.41.wav",
+          "sha256": "bc285e395e0b937efc5e51f815f25e5fa8e3045b73e958ba5098200939e0a232",
+          "samples": 48240,
+          "decodedPeakDbfs": -6.4713,
+          "inputPeakDbfs": -6.4526,
+          "correlation": 0.999983,
+          "rmsDeltaDb": -0.00714,
+          "worstFrameMeanLumaError": 0.953
+        },
+        {
+          "card": [
+            8,
+            12
+          ],
+          "audio": [
+            9.0,
+            10.055
+          ],
+          "row": "F1.41",
+          "label": "Second part  /  Comparison",
+          "direction": "a groan with his head on the table",
+          "source": "tests/B16882/second.wav",
+          "sha256": "97087cb7d06e4abef43b67402d9e2a8a863287e36384fcda91de64ff3d67bc3e",
+          "samples": 50640,
+          "decodedPeakDbfs": -12.802,
+          "inputPeakDbfs": -12.7858,
+          "correlation": 0.999935,
+          "rmsDeltaDb": -0.01395,
+          "worstFrameMeanLumaError": 0.951
+        }
+      ]
+    }
+  ]
+}
