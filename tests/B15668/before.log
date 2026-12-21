@@ -1,0 +1,33 @@
+B15668 before bytes free 9623355392
+Mon Dec 21 05:47:58 UTC 2026
+ae547450c817231b93483d11f12d13d0944c5ea8
+29b5e9bf896eec9ce2c1ab5956e611d3de2da1c4
+73f3151c9ec23e3e3c698b8f007cd4aaed16ff22ceae17a7883fafcf81045cd1  tests/B15668/layout.test.ts
+48a25289ac7357f66c9ade9ebe2d66a8338f727afca8ef4fcd62b27ac40309da  src/main.ts
+
+ RUN  v4.1.12 /home/user/workspace/B15661
+
+ ❯ |unit| tests/B15668/layout.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B15668/layout.test.ts [ tests/B15668/layout.test.ts ]
+TypeError: Cannot read properties of undefined (reading 'ES2022')
+ ❯ tests/B15668/layout.test.ts:34:48
+     32|     mouse:e=>{window.eventsSeen.push(e); return true;}};
+     33|   ` + main.slice(start,end),
+     34|   { compilerOptions: { target: ts.ScriptTarget.ES2022 } }
+       |                                                ^
+     35| ).outputText;
+     36|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  05:48:01
+   Duration  6.77s (transform 4.34s, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+
+worker exit 1
+Mon Dec 21 05:48:08 UTC 2026
