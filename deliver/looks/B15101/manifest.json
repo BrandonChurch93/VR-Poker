@@ -1,0 +1,1735 @@
+{
+  "base": "47fb7b45d2ce6a8bf06e8ec5a4a7e8418abf6be0",
+  "checkedTicks": 44177,
+  "red": {
+    "phase": "ante",
+    "uid": "bought.1",
+    "taps": [
+      "shop.card.pick",
+      "shop.category:Bad ideas",
+      "shop.tile:flare",
+      "shop.buy",
+      "shop.back"
+    ],
+    "paid": [
+      {
+        "kind": "money_spent",
+        "to": "house",
+        "stacks": 2,
+        "dollars": 20,
+        "what": "flare",
+        "tick": 580,
+        "hand": 1
+      }
+    ],
+    "served": 1112,
+    "ready": 1362,
+    "grip": {
+      "held": "bought.1",
+      "tracked": true,
+      "blend": 1,
+      "wrist": [
+        -0.29,
+        1.12,
+        0.54
+      ],
+      "stage": "ante"
+    },
+    "strike": 1362,
+    "heard": [
+      {
+        "tick": 1362,
+        "by": "work",
+        "what": "flare.strike"
+      }
+    ],
+    "sent": [
+      {
+        "event": "use.flare.strike",
+        "man": null,
+        "moment": "G4.m08",
+        "raisedTick": 1362,
+        "dispatchedTick": 1362,
+        "givenTick": 1363
+      }
+    ],
+    "told": [
+      {
+        "kind": "thing_done",
+        "name": "use.flare.strike",
+        "man": null,
+        "happenedTick": 1362,
+        "tick": 1363,
+        "hand": 1
+      }
+    ],
+    "lines": [
+      {
+        "id": "G4.12",
+        "tick": 1363,
+        "cause": 1362,
+        "stage": "ante"
+      },
+      {
+        "id": "G4.13",
+        "tick": 1715,
+        "cause": 1362,
+        "stage": "ante"
+      },
+      {
+        "id": "G4.14",
+        "tick": 1921,
+        "cause": 1362,
+        "stage": "before_draw"
+      }
+    ],
+    "exposures": [
+      {
+        "tick": 0,
+        "stage": "none",
+        "state": "[null,null,false,false,false,false]"
+      },
+      {
+        "tick": 1362,
+        "stage": "ante",
+        "state": "[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},2562,true,true,true,false]"
+      },
+      {
+        "tick": 1901,
+        "stage": "before_draw",
+        "state": "[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},2562,true,true,true,true]"
+      },
+      {
+        "tick": 2561,
+        "stage": "before_draw",
+        "state": "[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},null,false,false,true,true]"
+      },
+      {
+        "tick": 2562,
+        "stage": "before_draw",
+        "state": "[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},null,false,false,true,false]"
+      },
+      {
+        "tick": 3161,
+        "stage": "draw",
+        "state": "[null,null,false,false,false,false]"
+      }
+    ],
+    "sounds": [
+      {
+        "id": "flare.strike",
+        "tick": 1362,
+        "action": "play",
+        "source": "flare"
+      },
+      {
+        "id": "flare.burn",
+        "tick": 1362,
+        "action": "play",
+        "source": "thing:bought.1"
+      },
+      {
+        "id": "flare.burn",
+        "tick": 2561,
+        "action": "stop",
+        "source": "thing:bought.1"
+      }
+    ],
+    "light": 1199,
+    "smoke": 1799,
+    "fullSmoke": 661,
+    "visible": 1799,
+    "failures": [
+      [
+        1362,
+        "[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},2562,true,true,true,false]"
+      ],
+      [
+        1363,
+        "[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},2562,true,true,true,false]"
+      ],
+      [
+        1364,
+        "[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},2562,true,true,true,false]"
+      ],
+      [
+        1365,
+        "[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},2562,true,true,true,false]"
+      ],
+      [
+        1366,
+        "[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},2562,true,true,true,false]"
+      ],
+      [
+        1367,
+        "[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},2562,true,true,true,false]"
+      ]
+    ],
+    "atEnd": {
+      "tick": 6165,
+      "flare": null
+    },
+    "checked": 6195,
+    "held": "bought.1",
+    "released": null,
+    "ledger": true,
+    "money": true,
+    "shortcuts": [
+      [
+        1362,
+        "shortcut:1987:4:1:5:ante:a"
+      ],
+      [
+        2388,
+        "shortcut:1987:4:1:11:turn:b"
+      ],
+      [
+        3263,
+        "shortcut:1987:4:1:17:draw:d"
+      ],
+      [
+        4072,
+        "shortcut:1987:4:1:22:turn:a"
+      ],
+      [
+        4752,
+        "shortcut:1987:4:1:27:show:s"
+      ]
+    ],
+    "pot": {
+      "kind": "pot_ended",
+      "endedBy": "showdown",
+      "keysHand": false,
+      "winners": [
+        "Vince"
+      ],
+      "potStacks": 16,
+      "potDollars": 160,
+      "shares": {
+        "Vince": 16
+      },
+      "oddStacksLeft": 0,
+      "putInStacks": {
+        "Donnie": 4,
+        "You": 4,
+        "Vince": 4,
+        "Sal": 4
+      },
+      "lostAtTheEnd": [
+        "Donnie",
+        "You",
+        "Sal"
+      ],
+      "tie": null,
+      "lastBetOrRaiseBy": "Donnie",
+      "lastBetOrRaiseCalled": true,
+      "winnerKind": "pair",
+      "winnerStrength": "pair",
+      "winnerWasBluffing": false,
+      "tick": 5155,
+      "hand": 1
+    },
+    "pushed": 6025,
+    "end": 6164,
+    "dollars": {
+      "Donnie": 160,
+      "You": 140,
+      "Vince": 320,
+      "Sal": 160
+    }
+  },
+  "passed": [
+    {
+      "phase": "ante",
+      "uid": "bought.1",
+      "taps": [
+        "shop.card.pick",
+        "shop.category:Bad ideas",
+        "shop.tile:flare",
+        "shop.buy",
+        "shop.back"
+      ],
+      "paid": [
+        {
+          "kind": "money_spent",
+          "to": "house",
+          "stacks": 2,
+          "dollars": 20,
+          "what": "flare",
+          "tick": 580,
+          "hand": 1
+        }
+      ],
+      "served": 1112,
+      "ready": 1362,
+      "grip": {
+        "held": "bought.1",
+        "tracked": true,
+        "blend": 1,
+        "wrist": [
+          -0.29,
+          1.12,
+          0.54
+        ],
+        "stage": "ante"
+      },
+      "strike": 1362,
+      "heard": [
+        {
+          "tick": 1362,
+          "by": "work",
+          "what": "flare.strike"
+        }
+      ],
+      "sent": [
+        {
+          "event": "use.flare.strike",
+          "man": null,
+          "moment": "G4.m08",
+          "raisedTick": 1362,
+          "dispatchedTick": 1362,
+          "givenTick": 1363
+        }
+      ],
+      "told": [
+        {
+          "kind": "thing_done",
+          "name": "use.flare.strike",
+          "man": null,
+          "happenedTick": 1362,
+          "tick": 1363,
+          "hand": 1
+        }
+      ],
+      "lines": [
+        {
+          "id": "G4.12",
+          "tick": 1363,
+          "cause": 1362,
+          "stage": "ante"
+        },
+        {
+          "id": "G4.13",
+          "tick": 1715,
+          "cause": 1362,
+          "stage": "ante"
+        },
+        {
+          "id": "G4.14",
+          "tick": 1921,
+          "cause": 1362,
+          "stage": "before_draw"
+        }
+      ],
+      "exposures": [
+        {
+          "tick": 0,
+          "stage": "none",
+          "state": "[null,null,false,false,false,false]"
+        },
+        {
+          "tick": 1362,
+          "stage": "ante",
+          "state": "[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},2562,true,true,true,false]"
+        },
+        {
+          "tick": 1901,
+          "stage": "before_draw",
+          "state": "[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},2562,true,true,true,true]"
+        },
+        {
+          "tick": 2561,
+          "stage": "before_draw",
+          "state": "[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},null,false,false,true,true]"
+        },
+        {
+          "tick": 2562,
+          "stage": "before_draw",
+          "state": "[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},null,false,false,true,false]"
+        },
+        {
+          "tick": 3161,
+          "stage": "draw",
+          "state": "[null,null,false,false,false,false]"
+        }
+      ],
+      "sounds": [
+        {
+          "id": "flare.strike",
+          "tick": 1362,
+          "action": "play",
+          "source": "flare"
+        },
+        {
+          "id": "flare.burn",
+          "tick": 1362,
+          "action": "play",
+          "source": "thing:bought.1"
+        },
+        {
+          "id": "flare.burn",
+          "tick": 2561,
+          "action": "stop",
+          "source": "thing:bought.1"
+        }
+      ],
+      "light": 1199,
+      "smoke": 1799,
+      "fullSmoke": 661,
+      "visible": 1799,
+      "failures": [],
+      "atEnd": {
+        "tick": 6165,
+        "flare": null
+      },
+      "checked": 6195,
+      "held": "bought.1",
+      "released": null,
+      "ledger": true,
+      "money": true,
+      "shortcuts": [
+        [
+          1362,
+          "shortcut:1987:4:1:5:ante:a"
+        ],
+        [
+          2388,
+          "shortcut:1987:4:1:11:turn:b"
+        ],
+        [
+          3263,
+          "shortcut:1987:4:1:17:draw:d"
+        ],
+        [
+          4072,
+          "shortcut:1987:4:1:22:turn:a"
+        ],
+        [
+          4752,
+          "shortcut:1987:4:1:27:show:s"
+        ]
+      ],
+      "pot": {
+        "kind": "pot_ended",
+        "endedBy": "showdown",
+        "keysHand": false,
+        "winners": [
+          "Vince"
+        ],
+        "potStacks": 16,
+        "potDollars": 160,
+        "shares": {
+          "Vince": 16
+        },
+        "oddStacksLeft": 0,
+        "putInStacks": {
+          "Donnie": 4,
+          "You": 4,
+          "Vince": 4,
+          "Sal": 4
+        },
+        "lostAtTheEnd": [
+          "Donnie",
+          "You",
+          "Sal"
+        ],
+        "tie": null,
+        "lastBetOrRaiseBy": "Donnie",
+        "lastBetOrRaiseCalled": true,
+        "winnerKind": "pair",
+        "winnerStrength": "pair",
+        "winnerWasBluffing": false,
+        "tick": 5155,
+        "hand": 1
+      },
+      "pushed": 6025,
+      "end": 6164,
+      "dollars": {
+        "Donnie": 160,
+        "You": 140,
+        "Vince": 320,
+        "Sal": 160
+      }
+    },
+    {
+      "phase": "deal",
+      "uid": "bought.1",
+      "taps": [
+        "shop.card.pick",
+        "shop.category:Bad ideas",
+        "shop.tile:flare",
+        "shop.buy",
+        "shop.back"
+      ],
+      "paid": [
+        {
+          "kind": "money_spent",
+          "to": "house",
+          "stacks": 2,
+          "dollars": 20,
+          "what": "flare",
+          "tick": 580,
+          "hand": 1
+        }
+      ],
+      "served": 1112,
+      "ready": 1362,
+      "grip": {
+        "held": "bought.1",
+        "tracked": true,
+        "blend": 1,
+        "wrist": [
+          -0.29,
+          1.12,
+          0.54
+        ],
+        "stage": "deal"
+      },
+      "strike": 1663,
+      "heard": [
+        {
+          "tick": 1663,
+          "by": "work",
+          "what": "flare.strike"
+        }
+      ],
+      "sent": [
+        {
+          "event": "use.flare.strike",
+          "man": null,
+          "moment": "G4.m08",
+          "raisedTick": 1663,
+          "dispatchedTick": 1663,
+          "givenTick": 1664
+        }
+      ],
+      "told": [
+        {
+          "kind": "thing_done",
+          "name": "use.flare.strike",
+          "man": null,
+          "happenedTick": 1663,
+          "tick": 1664,
+          "hand": 1
+        }
+      ],
+      "lines": [
+        {
+          "id": "G4.12",
+          "tick": 1664,
+          "cause": 1663,
+          "stage": "before_draw"
+        },
+        {
+          "id": "G4.13",
+          "tick": 1919,
+          "cause": 1663,
+          "stage": "before_draw"
+        },
+        {
+          "id": "G4.14",
+          "tick": 2125,
+          "cause": 1663,
+          "stage": "before_draw"
+        }
+      ],
+      "exposures": [
+        {
+          "tick": 0,
+          "stage": "none",
+          "state": "[null,null,false,false,false,false]"
+        },
+        {
+          "tick": 1663,
+          "stage": "deal",
+          "state": "[{\"since\":1663,\"until\":2863,\"thing\":\"bought.1\"},2863,true,true,true,false]"
+        },
+        {
+          "tick": 2202,
+          "stage": "before_draw",
+          "state": "[{\"since\":1663,\"until\":2863,\"thing\":\"bought.1\"},2863,true,true,true,true]"
+        },
+        {
+          "tick": 2862,
+          "stage": "before_draw",
+          "state": "[{\"since\":1663,\"until\":2863,\"thing\":\"bought.1\"},null,false,false,true,true]"
+        },
+        {
+          "tick": 2863,
+          "stage": "before_draw",
+          "state": "[{\"since\":1663,\"until\":2863,\"thing\":\"bought.1\"},null,false,false,true,false]"
+        },
+        {
+          "tick": 3462,
+          "stage": "draw",
+          "state": "[null,null,false,false,false,false]"
+        }
+      ],
+      "sounds": [
+        {
+          "id": "flare.strike",
+          "tick": 1663,
+          "action": "play",
+          "source": "flare"
+        },
+        {
+          "id": "flare.burn",
+          "tick": 1663,
+          "action": "play",
+          "source": "thing:bought.1"
+        },
+        {
+          "id": "flare.burn",
+          "tick": 2862,
+          "action": "stop",
+          "source": "thing:bought.1"
+        }
+      ],
+      "light": 1199,
+      "smoke": 1799,
+      "fullSmoke": 661,
+      "visible": 1799,
+      "failures": [],
+      "atEnd": {
+        "tick": 6013,
+        "flare": null
+      },
+      "checked": 6043,
+      "held": "bought.1",
+      "released": null,
+      "ledger": true,
+      "money": true,
+      "shortcuts": [
+        [
+          1362,
+          "shortcut:1987:4:1:5:ante:a"
+        ],
+        [
+          2237,
+          "shortcut:1987:4:1:11:turn:b"
+        ],
+        [
+          3112,
+          "shortcut:1987:4:1:17:draw:d"
+        ],
+        [
+          3921,
+          "shortcut:1987:4:1:22:turn:a"
+        ],
+        [
+          4601,
+          "shortcut:1987:4:1:27:show:s"
+        ]
+      ],
+      "pot": {
+        "kind": "pot_ended",
+        "endedBy": "showdown",
+        "keysHand": false,
+        "winners": [
+          "Vince"
+        ],
+        "potStacks": 16,
+        "potDollars": 160,
+        "shares": {
+          "Vince": 16
+        },
+        "oddStacksLeft": 0,
+        "putInStacks": {
+          "Donnie": 4,
+          "You": 4,
+          "Vince": 4,
+          "Sal": 4
+        },
+        "lostAtTheEnd": [
+          "Donnie",
+          "You",
+          "Sal"
+        ],
+        "tie": null,
+        "lastBetOrRaiseBy": "Donnie",
+        "lastBetOrRaiseCalled": true,
+        "winnerKind": "pair",
+        "winnerStrength": "pair",
+        "winnerWasBluffing": false,
+        "tick": 5004,
+        "hand": 1
+      },
+      "pushed": 5874,
+      "end": 6012,
+      "dollars": {
+        "Donnie": 160,
+        "You": 140,
+        "Vince": 320,
+        "Sal": 160
+      }
+    },
+    {
+      "phase": "before_draw",
+      "uid": "bought.1",
+      "taps": [
+        "shop.card.pick",
+        "shop.category:Bad ideas",
+        "shop.tile:flare",
+        "shop.buy",
+        "shop.back"
+      ],
+      "paid": [
+        {
+          "kind": "money_spent",
+          "to": "house",
+          "stacks": 2,
+          "dollars": 20,
+          "what": "flare",
+          "tick": 580,
+          "hand": 1
+        }
+      ],
+      "served": 1112,
+      "ready": 1362,
+      "grip": {
+        "held": "bought.1",
+        "tracked": true,
+        "blend": 1,
+        "wrist": [
+          -0.29,
+          1.12,
+          0.54
+        ],
+        "stage": "before_draw"
+      },
+      "strike": 1664,
+      "heard": [
+        {
+          "tick": 1664,
+          "by": "work",
+          "what": "flare.strike"
+        }
+      ],
+      "sent": [
+        {
+          "event": "use.flare.strike",
+          "man": null,
+          "moment": "G4.m08",
+          "raisedTick": 1664,
+          "dispatchedTick": 1664,
+          "givenTick": 1665
+        }
+      ],
+      "told": [
+        {
+          "kind": "thing_done",
+          "name": "use.flare.strike",
+          "man": null,
+          "happenedTick": 1664,
+          "tick": 1665,
+          "hand": 1
+        }
+      ],
+      "lines": [
+        {
+          "id": "G4.12",
+          "tick": 1665,
+          "cause": 1664,
+          "stage": "before_draw"
+        },
+        {
+          "id": "G4.13",
+          "tick": 1920,
+          "cause": 1664,
+          "stage": "before_draw"
+        },
+        {
+          "id": "G4.14",
+          "tick": 2126,
+          "cause": 1664,
+          "stage": "before_draw"
+        }
+      ],
+      "exposures": [
+        {
+          "tick": 0,
+          "stage": "none",
+          "state": "[null,null,false,false,false,false]"
+        },
+        {
+          "tick": 1664,
+          "stage": "before_draw",
+          "state": "[{\"since\":1664,\"until\":2864,\"thing\":\"bought.1\"},2864,true,true,true,false]"
+        },
+        {
+          "tick": 2203,
+          "stage": "before_draw",
+          "state": "[{\"since\":1664,\"until\":2864,\"thing\":\"bought.1\"},2864,true,true,true,true]"
+        },
+        {
+          "tick": 2863,
+          "stage": "before_draw",
+          "state": "[{\"since\":1664,\"until\":2864,\"thing\":\"bought.1\"},null,false,false,true,true]"
+        },
+        {
+          "tick": 2864,
+          "stage": "before_draw",
+          "state": "[{\"since\":1664,\"until\":2864,\"thing\":\"bought.1\"},null,false,false,true,false]"
+        },
+        {
+          "tick": 3463,
+          "stage": "draw",
+          "state": "[null,null,false,false,false,false]"
+        }
+      ],
+      "sounds": [
+        {
+          "id": "flare.strike",
+          "tick": 1664,
+          "action": "play",
+          "source": "flare"
+        },
+        {
+          "id": "flare.burn",
+          "tick": 1664,
+          "action": "play",
+          "source": "thing:bought.1"
+        },
+        {
+          "id": "flare.burn",
+          "tick": 2863,
+          "action": "stop",
+          "source": "thing:bought.1"
+        }
+      ],
+      "light": 1199,
+      "smoke": 1799,
+      "fullSmoke": 661,
+      "visible": 1799,
+      "failures": [],
+      "atEnd": {
+        "tick": 6013,
+        "flare": null
+      },
+      "checked": 6043,
+      "held": "bought.1",
+      "released": null,
+      "ledger": true,
+      "money": true,
+      "shortcuts": [
+        [
+          1362,
+          "shortcut:1987:4:1:5:ante:a"
+        ],
+        [
+          2237,
+          "shortcut:1987:4:1:11:turn:b"
+        ],
+        [
+          3112,
+          "shortcut:1987:4:1:17:draw:d"
+        ],
+        [
+          3921,
+          "shortcut:1987:4:1:22:turn:a"
+        ],
+        [
+          4601,
+          "shortcut:1987:4:1:27:show:s"
+        ]
+      ],
+      "pot": {
+        "kind": "pot_ended",
+        "endedBy": "showdown",
+        "keysHand": false,
+        "winners": [
+          "Vince"
+        ],
+        "potStacks": 16,
+        "potDollars": 160,
+        "shares": {
+          "Vince": 16
+        },
+        "oddStacksLeft": 0,
+        "putInStacks": {
+          "Donnie": 4,
+          "You": 4,
+          "Vince": 4,
+          "Sal": 4
+        },
+        "lostAtTheEnd": [
+          "Donnie",
+          "You",
+          "Sal"
+        ],
+        "tie": null,
+        "lastBetOrRaiseBy": "Donnie",
+        "lastBetOrRaiseCalled": true,
+        "winnerKind": "pair",
+        "winnerStrength": "pair",
+        "winnerWasBluffing": false,
+        "tick": 5004,
+        "hand": 1
+      },
+      "pushed": 5874,
+      "end": 6012,
+      "dollars": {
+        "Donnie": 160,
+        "You": 140,
+        "Vince": 320,
+        "Sal": 160
+      }
+    },
+    {
+      "phase": "draw",
+      "uid": "bought.1",
+      "taps": [
+        "shop.card.pick",
+        "shop.category:Bad ideas",
+        "shop.tile:flare",
+        "shop.buy",
+        "shop.back"
+      ],
+      "paid": [
+        {
+          "kind": "money_spent",
+          "to": "house",
+          "stacks": 2,
+          "dollars": 20,
+          "what": "flare",
+          "tick": 580,
+          "hand": 1
+        }
+      ],
+      "served": 1112,
+      "ready": 1362,
+      "grip": {
+        "held": "bought.1",
+        "tracked": true,
+        "blend": 1,
+        "wrist": [
+          -0.29,
+          1.12,
+          0.54
+        ],
+        "stage": "draw"
+      },
+      "strike": 2916,
+      "heard": [
+        {
+          "tick": 2916,
+          "by": "work",
+          "what": "flare.strike"
+        }
+      ],
+      "sent": [
+        {
+          "event": "use.flare.strike",
+          "man": null,
+          "moment": "G4.m08",
+          "raisedTick": 2916,
+          "dispatchedTick": 2916,
+          "givenTick": 2917
+        }
+      ],
+      "told": [
+        {
+          "kind": "thing_done",
+          "name": "use.flare.strike",
+          "man": null,
+          "happenedTick": 2916,
+          "tick": 2917,
+          "hand": 1
+        }
+      ],
+      "lines": [
+        {
+          "id": "G4.12",
+          "tick": 3017,
+          "cause": 2916,
+          "stage": "draw"
+        },
+        {
+          "id": "G4.13",
+          "tick": 3617,
+          "cause": 2916,
+          "stage": "draw"
+        },
+        {
+          "id": "G4.14",
+          "tick": 3967,
+          "cause": 2916,
+          "stage": "after_draw"
+        }
+      ],
+      "exposures": [
+        {
+          "tick": 0,
+          "stage": "none",
+          "state": "[null,null,false,false,false,false]"
+        },
+        {
+          "tick": 2916,
+          "stage": "draw",
+          "state": "[{\"since\":2916,\"until\":4116,\"thing\":\"bought.1\"},4116,true,true,true,false]"
+        },
+        {
+          "tick": 3455,
+          "stage": "draw",
+          "state": "[{\"since\":2916,\"until\":4116,\"thing\":\"bought.1\"},4116,true,true,true,true]"
+        },
+        {
+          "tick": 4115,
+          "stage": "after_draw",
+          "state": "[{\"since\":2916,\"until\":4116,\"thing\":\"bought.1\"},null,false,false,true,true]"
+        },
+        {
+          "tick": 4116,
+          "stage": "after_draw",
+          "state": "[{\"since\":2916,\"until\":4116,\"thing\":\"bought.1\"},null,false,false,true,false]"
+        },
+        {
+          "tick": 4715,
+          "stage": "after_draw",
+          "state": "[null,null,false,false,false,false]"
+        }
+      ],
+      "sounds": [
+        {
+          "id": "flare.strike",
+          "tick": 2916,
+          "action": "play",
+          "source": "flare"
+        },
+        {
+          "id": "flare.burn",
+          "tick": 2916,
+          "action": "play",
+          "source": "thing:bought.1"
+        },
+        {
+          "id": "flare.burn",
+          "tick": 4115,
+          "action": "stop",
+          "source": "thing:bought.1"
+        }
+      ],
+      "light": 1199,
+      "smoke": 1799,
+      "fullSmoke": 661,
+      "visible": 1799,
+      "failures": [],
+      "atEnd": {
+        "tick": 6273,
+        "flare": null
+      },
+      "checked": 6303,
+      "held": "bought.1",
+      "released": null,
+      "ledger": true,
+      "money": true,
+      "shortcuts": [
+        [
+          1362,
+          "shortcut:1987:4:1:5:ante:a"
+        ],
+        [
+          2237,
+          "shortcut:1987:4:1:11:turn:b"
+        ],
+        [
+          3112,
+          "shortcut:1987:4:1:17:draw:d"
+        ],
+        [
+          4181,
+          "shortcut:1987:4:1:22:turn:a"
+        ],
+        [
+          4861,
+          "shortcut:1987:4:1:27:show:s"
+        ]
+      ],
+      "pot": {
+        "kind": "pot_ended",
+        "endedBy": "showdown",
+        "keysHand": false,
+        "winners": [
+          "Vince"
+        ],
+        "potStacks": 16,
+        "potDollars": 160,
+        "shares": {
+          "Vince": 16
+        },
+        "oddStacksLeft": 0,
+        "putInStacks": {
+          "Donnie": 4,
+          "You": 4,
+          "Vince": 4,
+          "Sal": 4
+        },
+        "lostAtTheEnd": [
+          "Donnie",
+          "You",
+          "Sal"
+        ],
+        "tie": null,
+        "lastBetOrRaiseBy": "Donnie",
+        "lastBetOrRaiseCalled": true,
+        "winnerKind": "pair",
+        "winnerStrength": "pair",
+        "winnerWasBluffing": false,
+        "tick": 5264,
+        "hand": 1
+      },
+      "pushed": 6134,
+      "end": 6272,
+      "dollars": {
+        "Donnie": 160,
+        "You": 140,
+        "Vince": 320,
+        "Sal": 160
+      }
+    },
+    {
+      "phase": "after_draw",
+      "uid": "bought.1",
+      "taps": [
+        "shop.card.pick",
+        "shop.category:Bad ideas",
+        "shop.tile:flare",
+        "shop.buy",
+        "shop.back"
+      ],
+      "paid": [
+        {
+          "kind": "money_spent",
+          "to": "house",
+          "stacks": 2,
+          "dollars": 20,
+          "what": "flare",
+          "tick": 580,
+          "hand": 1
+        }
+      ],
+      "served": 1112,
+      "ready": 1362,
+      "grip": {
+        "held": "bought.1",
+        "tracked": true,
+        "blend": 1,
+        "wrist": [
+          -0.29,
+          1.12,
+          0.54
+        ],
+        "stage": "after_draw"
+      },
+      "strike": 3670,
+      "heard": [
+        {
+          "tick": 3670,
+          "by": "work",
+          "what": "flare.strike"
+        }
+      ],
+      "sent": [
+        {
+          "event": "use.flare.strike",
+          "man": null,
+          "moment": "G4.m08",
+          "raisedTick": 3670,
+          "dispatchedTick": 3670,
+          "givenTick": 3671
+        }
+      ],
+      "told": [
+        {
+          "kind": "thing_done",
+          "name": "use.flare.strike",
+          "man": null,
+          "happenedTick": 3670,
+          "tick": 3671,
+          "hand": 1
+        }
+      ],
+      "lines": [
+        {
+          "id": "G4.12",
+          "tick": 3780,
+          "cause": 3670,
+          "stage": "after_draw"
+        },
+        {
+          "id": "G4.13",
+          "tick": 4130,
+          "cause": 3670,
+          "stage": "after_draw"
+        },
+        {
+          "id": "G4.14",
+          "tick": 4537,
+          "cause": 3670,
+          "stage": "after_draw"
+        }
+      ],
+      "exposures": [
+        {
+          "tick": 0,
+          "stage": "none",
+          "state": "[null,null,false,false,false,false]"
+        },
+        {
+          "tick": 3670,
+          "stage": "after_draw",
+          "state": "[{\"since\":3670,\"until\":4870,\"thing\":\"bought.1\"},4870,true,true,true,false]"
+        },
+        {
+          "tick": 4209,
+          "stage": "after_draw",
+          "state": "[{\"since\":3670,\"until\":4870,\"thing\":\"bought.1\"},4870,true,true,true,true]"
+        },
+        {
+          "tick": 4869,
+          "stage": "after_draw",
+          "state": "[{\"since\":3670,\"until\":4870,\"thing\":\"bought.1\"},null,false,false,true,true]"
+        },
+        {
+          "tick": 4870,
+          "stage": "after_draw",
+          "state": "[{\"since\":3670,\"until\":4870,\"thing\":\"bought.1\"},null,false,false,true,false]"
+        },
+        {
+          "tick": 5469,
+          "stage": "pot",
+          "state": "[null,null,false,false,false,false]"
+        }
+      ],
+      "sounds": [
+        {
+          "id": "flare.strike",
+          "tick": 3670,
+          "action": "play",
+          "source": "flare"
+        },
+        {
+          "id": "flare.burn",
+          "tick": 3670,
+          "action": "play",
+          "source": "thing:bought.1"
+        },
+        {
+          "id": "flare.burn",
+          "tick": 4869,
+          "action": "stop",
+          "source": "thing:bought.1"
+        }
+      ],
+      "light": 1199,
+      "smoke": 1799,
+      "fullSmoke": 661,
+      "visible": 1799,
+      "failures": [],
+      "atEnd": {
+        "tick": 6413,
+        "flare": null
+      },
+      "checked": 6443,
+      "held": "bought.1",
+      "released": null,
+      "ledger": true,
+      "money": true,
+      "shortcuts": [
+        [
+          1362,
+          "shortcut:1987:4:1:5:ante:a"
+        ],
+        [
+          2237,
+          "shortcut:1987:4:1:11:turn:b"
+        ],
+        [
+          3112,
+          "shortcut:1987:4:1:17:draw:d"
+        ],
+        [
+          4292,
+          "shortcut:1987:4:1:22:turn:a"
+        ],
+        [
+          5000,
+          "shortcut:1987:4:1:27:show:s"
+        ]
+      ],
+      "pot": {
+        "kind": "pot_ended",
+        "endedBy": "showdown",
+        "keysHand": false,
+        "winners": [
+          "Vince"
+        ],
+        "potStacks": 16,
+        "potDollars": 160,
+        "shares": {
+          "Vince": 16
+        },
+        "oddStacksLeft": 0,
+        "putInStacks": {
+          "Donnie": 4,
+          "You": 4,
+          "Vince": 4,
+          "Sal": 4
+        },
+        "lostAtTheEnd": [
+          "Donnie",
+          "You",
+          "Sal"
+        ],
+        "tie": null,
+        "lastBetOrRaiseBy": "Donnie",
+        "lastBetOrRaiseCalled": true,
+        "winnerKind": "pair",
+        "winnerStrength": "pair",
+        "winnerWasBluffing": false,
+        "tick": 5403,
+        "hand": 1
+      },
+      "pushed": 6273,
+      "end": 6412,
+      "dollars": {
+        "Donnie": 160,
+        "You": 140,
+        "Vince": 320,
+        "Sal": 160
+      }
+    },
+    {
+      "phase": "showdown",
+      "uid": "bought.1",
+      "taps": [
+        "shop.card.pick",
+        "shop.category:Bad ideas",
+        "shop.tile:flare",
+        "shop.buy",
+        "shop.back"
+      ],
+      "paid": [
+        {
+          "kind": "money_spent",
+          "to": "house",
+          "stacks": 2,
+          "dollars": 20,
+          "what": "flare",
+          "tick": 580,
+          "hand": 1
+        }
+      ],
+      "served": 1112,
+      "ready": 1362,
+      "grip": {
+        "held": "bought.1",
+        "tracked": true,
+        "blend": 1,
+        "wrist": [
+          -0.29,
+          1.12,
+          0.54
+        ],
+        "stage": "showdown"
+      },
+      "strike": 4481,
+      "heard": [
+        {
+          "tick": 4481,
+          "by": "work",
+          "what": "flare.strike"
+        }
+      ],
+      "sent": [
+        {
+          "event": "use.flare.strike",
+          "man": null,
+          "moment": "G4.m08",
+          "raisedTick": 4481,
+          "dispatchedTick": 4481,
+          "givenTick": 4482
+        }
+      ],
+      "told": [
+        {
+          "kind": "thing_done",
+          "name": "use.flare.strike",
+          "man": null,
+          "happenedTick": 4481,
+          "tick": 4482,
+          "hand": 1
+        }
+      ],
+      "lines": [
+        {
+          "id": "G4.12",
+          "tick": 4582,
+          "cause": 4481,
+          "stage": "showdown"
+        },
+        {
+          "id": "G4.13",
+          "tick": 4974,
+          "cause": 4481,
+          "stage": "showdown"
+        },
+        {
+          "id": "G4.14",
+          "tick": 5815,
+          "cause": 4481,
+          "stage": "pot"
+        }
+      ],
+      "exposures": [
+        {
+          "tick": 0,
+          "stage": "none",
+          "state": "[null,null,false,false,false,false]"
+        },
+        {
+          "tick": 4481,
+          "stage": "showdown",
+          "state": "[{\"since\":4481,\"until\":5681,\"thing\":\"bought.1\"},5681,true,true,true,false]"
+        },
+        {
+          "tick": 5020,
+          "stage": "showdown",
+          "state": "[{\"since\":4481,\"until\":5681,\"thing\":\"bought.1\"},5681,true,true,true,true]"
+        },
+        {
+          "tick": 5680,
+          "stage": "pot",
+          "state": "[{\"since\":4481,\"until\":5681,\"thing\":\"bought.1\"},null,false,false,true,true]"
+        },
+        {
+          "tick": 5681,
+          "stage": "pot",
+          "state": "[{\"since\":4481,\"until\":5681,\"thing\":\"bought.1\"},null,false,false,true,false]"
+        },
+        {
+          "tick": 6280,
+          "stage": "none",
+          "state": "[null,null,false,false,false,false]"
+        }
+      ],
+      "sounds": [
+        {
+          "id": "flare.strike",
+          "tick": 4481,
+          "action": "play",
+          "source": "flare"
+        },
+        {
+          "id": "flare.burn",
+          "tick": 4481,
+          "action": "play",
+          "source": "thing:bought.1"
+        },
+        {
+          "id": "flare.burn",
+          "tick": 5680,
+          "action": "stop",
+          "source": "thing:bought.1"
+        }
+      ],
+      "light": 1199,
+      "smoke": 1799,
+      "fullSmoke": 661,
+      "visible": 1799,
+      "failures": [],
+      "atEnd": {
+        "tick": 6261,
+        "flare": {
+          "since": 4481,
+          "until": 5681,
+          "thing": "bought.1"
+        }
+      },
+      "checked": 6313,
+      "held": "bought.1",
+      "released": null,
+      "ledger": true,
+      "money": true,
+      "shortcuts": [
+        [
+          1362,
+          "shortcut:1987:4:1:5:ante:a"
+        ],
+        [
+          2237,
+          "shortcut:1987:4:1:11:turn:b"
+        ],
+        [
+          3112,
+          "shortcut:1987:4:1:17:draw:d"
+        ],
+        [
+          3921,
+          "shortcut:1987:4:1:22:turn:a"
+        ],
+        [
+          4601,
+          "shortcut:1987:4:1:27:show:s"
+        ]
+      ],
+      "pot": {
+        "kind": "pot_ended",
+        "endedBy": "showdown",
+        "keysHand": false,
+        "winners": [
+          "Vince"
+        ],
+        "potStacks": 16,
+        "potDollars": 160,
+        "shares": {
+          "Vince": 16
+        },
+        "oddStacksLeft": 0,
+        "putInStacks": {
+          "Donnie": 4,
+          "You": 4,
+          "Vince": 4,
+          "Sal": 4
+        },
+        "lostAtTheEnd": [
+          "Donnie",
+          "You",
+          "Sal"
+        ],
+        "tie": null,
+        "lastBetOrRaiseBy": "Donnie",
+        "lastBetOrRaiseCalled": true,
+        "winnerKind": "pair",
+        "winnerStrength": "pair",
+        "winnerWasBluffing": false,
+        "tick": 5272,
+        "hand": 1
+      },
+      "pushed": 5815,
+      "end": 6260,
+      "dollars": {
+        "Donnie": 160,
+        "You": 140,
+        "Vince": 320,
+        "Sal": 160
+      }
+    },
+    {
+      "phase": "pot",
+      "uid": "bought.1",
+      "taps": [
+        "shop.card.pick",
+        "shop.category:Bad ideas",
+        "shop.tile:flare",
+        "shop.buy",
+        "shop.back"
+      ],
+      "paid": [
+        {
+          "kind": "money_spent",
+          "to": "house",
+          "stacks": 2,
+          "dollars": 20,
+          "what": "flare",
+          "tick": 580,
+          "hand": 1
+        }
+      ],
+      "served": 1112,
+      "ready": 1362,
+      "grip": {
+        "held": "bought.1",
+        "tracked": true,
+        "blend": 1,
+        "wrist": [
+          -0.29,
+          1.12,
+          0.54
+        ],
+        "stage": "pot"
+      },
+      "strike": 5005,
+      "heard": [
+        {
+          "tick": 5005,
+          "by": "work",
+          "what": "flare.strike"
+        }
+      ],
+      "sent": [
+        {
+          "event": "use.flare.strike",
+          "man": null,
+          "moment": "G4.m08",
+          "raisedTick": 5005,
+          "dispatchedTick": 5005,
+          "givenTick": 5006
+        }
+      ],
+      "told": [
+        {
+          "kind": "thing_done",
+          "name": "use.flare.strike",
+          "man": null,
+          "happenedTick": 5005,
+          "tick": 5006,
+          "hand": 1
+        }
+      ],
+      "lines": [
+        {
+          "id": "G4.12",
+          "tick": 5547,
+          "cause": 5005,
+          "stage": "pot"
+        },
+        {
+          "id": "G4.13",
+          "tick": 5802,
+          "cause": 5005,
+          "stage": "pot"
+        },
+        {
+          "id": "G4.14",
+          "tick": 6008,
+          "cause": 5005,
+          "stage": "none"
+        }
+      ],
+      "exposures": [
+        {
+          "tick": 0,
+          "stage": "none",
+          "state": "[null,null,false,false,false,false]"
+        },
+        {
+          "tick": 5005,
+          "stage": "pot",
+          "state": "[{\"since\":5005,\"until\":6205,\"thing\":\"bought.1\"},6205,true,true,true,false]"
+        },
+        {
+          "tick": 5544,
+          "stage": "pot",
+          "state": "[{\"since\":5005,\"until\":6205,\"thing\":\"bought.1\"},6205,true,true,true,true]"
+        },
+        {
+          "tick": 6204,
+          "stage": "ante",
+          "state": "[{\"since\":5005,\"until\":6205,\"thing\":\"bought.1\"},null,false,false,true,true]"
+        },
+        {
+          "tick": 6205,
+          "stage": "ante",
+          "state": "[{\"since\":5005,\"until\":6205,\"thing\":\"bought.1\"},null,false,false,true,false]"
+        },
+        {
+          "tick": 6804,
+          "stage": "ante",
+          "state": "[null,null,false,false,false,false]"
+        }
+      ],
+      "sounds": [
+        {
+          "id": "flare.strike",
+          "tick": 5005,
+          "action": "play",
+          "source": "flare"
+        },
+        {
+          "id": "flare.burn",
+          "tick": 5005,
+          "action": "play",
+          "source": "thing:bought.1"
+        },
+        {
+          "id": "flare.burn",
+          "tick": 6204,
+          "action": "stop",
+          "source": "thing:bought.1"
+        }
+      ],
+      "light": 1199,
+      "smoke": 1799,
+      "fullSmoke": 661,
+      "visible": 1799,
+      "failures": [],
+      "atEnd": {
+        "tick": 5897,
+        "flare": {
+          "since": 5005,
+          "until": 6205,
+          "thing": "bought.1"
+        }
+      },
+      "checked": 6837,
+      "held": "bought.1",
+      "released": null,
+      "ledger": true,
+      "money": true,
+      "shortcuts": [
+        [
+          1362,
+          "shortcut:1987:4:1:5:ante:a"
+        ],
+        [
+          2237,
+          "shortcut:1987:4:1:11:turn:b"
+        ],
+        [
+          3112,
+          "shortcut:1987:4:1:17:draw:d"
+        ],
+        [
+          3921,
+          "shortcut:1987:4:1:22:turn:a"
+        ],
+        [
+          4601,
+          "shortcut:1987:4:1:27:show:s"
+        ]
+      ],
+      "pot": {
+        "kind": "pot_ended",
+        "endedBy": "showdown",
+        "keysHand": false,
+        "winners": [
+          "Vince"
+        ],
+        "potStacks": 16,
+        "potDollars": 160,
+        "shares": {
+          "Vince": 16
+        },
+        "oddStacksLeft": 0,
+        "putInStacks": {
+          "Donnie": 4,
+          "You": 4,
+          "Vince": 4,
+          "Sal": 4
+        },
+        "lostAtTheEnd": [
+          "Donnie",
+          "You",
+          "Sal"
+        ],
+        "tie": null,
+        "lastBetOrRaiseBy": "Donnie",
+        "lastBetOrRaiseCalled": true,
+        "winnerKind": "pair",
+        "winnerStrength": "pair",
+        "winnerWasBluffing": false,
+        "tick": 5004,
+        "hand": 1
+      },
+      "pushed": 5757,
+      "end": 5896,
+      "dollars": {
+        "Donnie": 160,
+        "You": 140,
+        "Vince": 320,
+        "Sal": 160
+      }
+    }
+  ]
+}

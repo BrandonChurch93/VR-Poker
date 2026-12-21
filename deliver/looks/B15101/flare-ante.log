@@ -1,0 +1,67 @@
+
+ RUN  v4.1.12 /home/user/workspace/tape
+
+stdout | tests/B15101/flare.test.ts > paid flare ante
+B15101 {"phase":"ante","uid":"bought.1","taps":["shop.card.pick","shop.category:Bad ideas","shop.tile:flare","shop.buy","shop.back"],"paid":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"flare","tick":580,"hand":1}],"served":1112,"ready":1362,"grip":{"held":"bought.1","tracked":true,"blend":1,"wrist":[-0.29,1.12,0.54],"stage":"ante"},"strike":1362,"heard":[{"tick":1362,"by":"work","what":"flare.strike"}],"sent":[{"event":"use.flare.strike","man":null,"moment":"G4.m08","raisedTick":1362,"dispatchedTick":1362,"givenTick":1363}],"told":[{"kind":"thing_done","name":"use.flare.strike","man":null,"happenedTick":1362,"tick":1363,"hand":1}],"lines":[{"id":"G4.12","tick":1363,"cause":1362,"stage":"ante"},{"id":"G4.13","tick":1715,"cause":1362,"stage":"ante"},{"id":"G4.14","tick":1921,"cause":1362,"stage":"before_draw"}],"exposures":[{"tick":0,"stage":"none","state":"[null,null,false,false,false,false]"},{"tick":1362,"stage":"ante","state":"[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},2562,true,true,true,false]"},{"tick":1901,"stage":"before_draw","state":"[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},2562,true,true,true,true]"},{"tick":2561,"stage":"before_draw","state":"[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},null,false,false,true,true]"},{"tick":2562,"stage":"before_draw","state":"[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},null,false,false,true,false]"},{"tick":3161,"stage":"draw","state":"[null,null,false,false,false,false]"}],"sounds":[{"id":"flare.strike","tick":1362,"action":"play","source":"flare"},{"id":"flare.burn","tick":1362,"action":"play","source":"thing:bought.1"},{"id":"flare.burn","tick":2561,"action":"stop","source":"thing:bought.1"}],"light":1199,"smoke":1799,"fullSmoke":661,"visible":1799,"failures":[[1362,"[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},2562,true,true,true,false]"],[1363,"[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},2562,true,true,true,false]"],[1364,"[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},2562,true,true,true,false]"],[1365,"[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},2562,true,true,true,false]"],[1366,"[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},2562,true,true,true,false]"],[1367,"[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},2562,true,true,true,false]"]],"atEnd":{"tick":6165,"flare":null},"checked":6195,"held":"bought.1","released":null,"ledger":true,"money":true,"shortcuts":[[1362,"shortcut:1987:4:1:5:ante:a"],[2388,"shortcut:1987:4:1:11:turn:b"],[3263,"shortcut:1987:4:1:17:draw:d"],[4072,"shortcut:1987:4:1:22:turn:a"],[4752,"shortcut:1987:4:1:27:show:s"]],"pot":{"kind":"pot_ended","endedBy":"showdown","keysHand":false,"winners":["Vince"],"potStacks":16,"potDollars":160,"shares":{"Vince":16},"oddStacksLeft":0,"putInStacks":{"Donnie":4,"You":4,"Vince":4,"Sal":4},"lostAtTheEnd":["Donnie","You","Sal"],"tie":null,"lastBetOrRaiseBy":"Donnie","lastBetOrRaiseCalled":true,"winnerKind":"pair","winnerStrength":"pair","winnerWasBluffing":false,"tick":5155,"hand":1},"pushed":6025,"end":6164,"dollars":{"Donnie":160,"You":140,"Vince":320,"Sal":160}}
+
+ × |unit| tests/B15101/flare.test.ts > paid flare ante 14362ms
+   → expected [ Array(6) ] to deeply equal []
+ ↓ |unit| tests/B15101/flare.test.ts > paid flare deal
+ ↓ |unit| tests/B15101/flare.test.ts > paid flare before_draw
+ ↓ |unit| tests/B15101/flare.test.ts > paid flare draw
+ ↓ |unit| tests/B15101/flare.test.ts > paid flare after_draw
+ ↓ |unit| tests/B15101/flare.test.ts > paid flare showdown
+ ↓ |unit| tests/B15101/flare.test.ts > paid flare pot
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B15101/flare.test.ts > paid flare ante
+AssertionError: expected [ Array(6) ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   [[39m
+[31m+     1362,[39m
+[31m+     "[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},2562,true,true,true,false]",[39m
+[31m+   ],[39m
+[31m+   [[39m
+[31m+     1363,[39m
+[31m+     "[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},2562,true,true,true,false]",[39m
+[31m+   ],[39m
+[31m+   [[39m
+[31m+     1364,[39m
+[31m+     "[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},2562,true,true,true,false]",[39m
+[31m+   ],[39m
+[31m+   [[39m
+[31m+     1365,[39m
+[31m+     "[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},2562,true,true,true,false]",[39m
+[31m+   ],[39m
+[31m+   [[39m
+[31m+     1366,[39m
+[31m+     "[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},2562,true,true,true,false]",[39m
+[31m+   ],[39m
+[31m+   [[39m
+[31m+     1367,[39m
+[31m+     "[{\"since\":1362,\"until\":2562,\"thing\":\"bought.1\"},2562,true,true,true,false]",[39m
+[31m+   ],[39m
+[31m+ ][39m
+
+ ❯ tests/B15101/flare.test.ts:174:20
+    172|   expect(told).toMatchObject([{happenedTick:strike,tick:strike+1}]);
+    173|   expect(lines.filter(l=>l.id==="G4.12"&&l.cause===strike)).toHaveLeng…
+    174|   expect(failures).toEqual([]);
+       |                    ^
+    175|   expect([light,smoke,visible]).toEqual([burn-1,burn+clear-1,burn+clea…
+    176|   expect(fullSmoke).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (7)
+   Start at  01:36:36
+   Duration  18.32s (transform 2.98s, setup 0ms, import 3.74s, tests 14.41s, environment 0ms)
+
