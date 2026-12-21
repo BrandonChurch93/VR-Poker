@@ -1,0 +1,861 @@
+Mon Dec 21 04:58:20 MST 2026
+0cec9b999f0f0692eb5121ed3f165f98d9c6786a
+Available bytes: 6505136128
+
+ RUN  v4.1.12 <repo>
+
+ × |unit| tests/B16331/contact.test.ts > tracks the pressed scripted wrist in night.later, not the wrist lifted before the next draw 1010ms
+   → expected [ -0.202, 0.7793772, 0.3 ] to deeply equal [ -0.202, 0.74, 0.3 ]
+   → expected [ -0.194, 0.7793772, 0.3 ] to deeply equal [ -0.194, 0.74, 0.3 ]
+   → expected [ -0.186, 0.7793772, 0.3 ] to deeply equal [ -0.186, 0.74, 0.3 ]
+   → expected [ -0.178, 0.7793772, 0.3 ] to deeply equal [ -0.178, 0.74, 0.3 ]
+   → expected [ -0.17, 0.7793772, 0.3 ] to deeply equal [ -0.17, 0.74, 0.3 ]
+   → expected [ -0.162, 0.7793772, 0.3 ] to deeply equal [ -0.162, 0.74, 0.3 ]
+   → expected [ -0.154, 0.7793772, 0.3 ] to deeply equal [ -0.154, 0.74, 0.3 ]
+   → expected [ -0.146, 0.7793772, 0.3 ] to deeply equal [ -0.146, 0.74, 0.3 ]
+   → expected [ -0.138, 0.7793772, 0.3 ] to deeply equal [ -0.138, 0.74, 0.3 ]
+   → expected [ -0.13, 0.7793772, 0.3 ] to deeply equal [ -0.13, 0.74, 0.3 ]
+   → expected [ -0.122, 0.7793772, 0.3 ] to deeply equal [ -0.122, 0.74, 0.3 ]
+   → expected [ -0.114, 0.7793772, 0.3 ] to deeply equal [ -0.114, 0.74, 0.3 ]
+   → expected [ -0.106, 0.7793772, 0.3 ] to deeply equal [ -0.106, 0.74, 0.3 ]
+   → expected [ -0.098, 0.7793772, 0.3 ] to deeply equal [ -0.098, 0.74, 0.3 ]
+   → expected [ -0.09, 0.7793772, 0.3 ] to deeply equal [ -0.09, 0.74, 0.3 ]
+   → expected [ -0.082, 0.7793772, 0.3 ] to deeply equal [ -0.082, 0.74, 0.3 ]
+   → expected [ -0.074, 0.7793772, 0.3 ] to deeply equal [ -0.074, 0.74, 0.3 ]
+   → expected [ -0.066, 0.7793772, 0.3 ] to deeply equal [ -0.066, 0.74, 0.3 ]
+   → expected [ -0.058, 0.7793772, 0.3 ] to deeply equal [ -0.058, 0.74, 0.3 ]
+   → expected [ -0.05, 0.7793772, 0.3 ] to deeply equal [ -0.05, 0.74, 0.3 ]
+   → expected [ -0.042, 0.7793772, 0.3 ] to deeply equal [ -0.042, 0.74, 0.3 ]
+   → expected [ 0.062, 0.7793772, 0.3 ] to deeply equal [ -0.042, 0.74, 0.3 ]
+   → expected [ 0.07, 0.7793772, 0.3 ] to deeply equal [ -0.042, 0.74, 0.3 ]
+   → expected [ 0.078, 0.7793772, 0.3 ] to deeply equal [ -0.042, 0.74, 0.3 ]
+   → expected [ 0.086, 0.7793772, 0.3 ] to deeply equal [ -0.042, 0.74, 0.3 ]
+   → expected [ 0.094, 0.7793772, 0.3 ] to deeply equal [ -0.042, 0.74, 0.3 ]
+   → expected null to be truthy
+ × |unit| tests/B16331/contact.test.ts > seals a right-hand brush across lift even during decode and a skipped draw 10ms
+   → expected [ 0.06, 0.74, 0.2 ] to deeply equal [ 0.07, 0.74, 0.2 ]
+   → expected [ 0.1, 0.775, 0.2 ] to deeply equal [ 0.07, 0.74, 0.2 ]
+   → expected undefined to deeply equal [ 0.07, 0.74, 0.2 ]
+ × |unit| tests/B16331/contact.test.ts > seals a right-hand brush across lost even during decode and a skipped draw 3ms
+   → expected [ 0.06, 0.74, 0.2 ] to deeply equal [ 0.07, 0.74, 0.2 ]
+   → expected [ 0.1, 0.775, 0.2 ] to deeply equal [ 0.07, 0.74, 0.2 ]
+   → expected undefined to deeply equal [ 0.07, 0.74, 0.2 ]
+ × |unit| tests/B16331/contact.test.ts > seals a right-hand brush across rest even during decode and a skipped draw 4ms
+   → expected [ 0.06, 0.74, 0.2 ] to deeply equal [ 0.07, 0.74, 0.2 ]
+   → expected [ 0.1, 0.775, 0.2 ] to deeply equal [ 0.07, 0.74, 0.2 ]
+   → expected undefined to deeply equal [ 0.07, 0.74, 0.2 ]
+ × |unit| tests/B16331/contact.test.ts > seals a right-hand brush across recovery even during decode and a skipped draw 3ms
+   → expected [ 0.06, 0.74, 0.2 ] to deeply equal [ 0.07, 0.74, 0.2 ]
+   → expected [ 0.1, 0.775, 0.2 ] to deeply equal [ 0.07, 0.74, 0.2 ]
+   → expected undefined to deeply equal [ 0.07, 0.74, 0.2 ]
+ × |unit| tests/B16331/contact.test.ts > seals a right-hand brush across jump even during decode and a skipped draw 3ms
+   → expected [ 0.06, 0.74, 0.2 ] to deeply equal [ 0.07, 0.74, 0.2 ]
+   → expected [ 0.1, 0.775, 0.2 ] to deeply equal [ 0.07, 0.74, 0.2 ]
+   → expected undefined to deeply equal [ 0.07, 0.74, 0.2 ]
+ × |unit| tests/B16331/contact.test.ts > seals a right-hand brush across owner even during decode and a skipped draw 3ms
+   → expected [ 0.06, 0.74, 0.2 ] to deeply equal [ 0.07, 0.74, 0.2 ]
+   → expected [ 0.1, 0.775, 0.2 ] to deeply equal [ 0.07, 0.74, 0.2 ]
+   → expected undefined to deeply equal [ 0.07, 0.74, 0.2 ]
+ × |unit| tests/B16331/contact.test.ts > seals a right-hand brush across edge even during decode and a skipped draw 3ms
+   → expected [ 0.06, 0.74, 0.2 ] to deeply equal [ 0.07, 0.74, 0.2 ]
+   → expected [ 0.1, 0.775, 0.2 ] to deeply equal [ 0.07, 0.74, 0.2 ]
+   → expected undefined to deeply equal [ 0.07, 0.74, 0.2 ]
+ × |unit| tests/B16331/contact.test.ts > a new stroke cannot carry its predecessor; missing history never guesses 4ms
+   → expected [ 0.16, 0.775, 0.2 ] to deeply equal [ 0.07, 0.74, 0.2 ]
+   → expected [ 0.16, 0.775, 0.2 ] to deeply equal [ 0.16, 0.74, 0.2 ]
+   → expected undefined to deeply equal [ 0.07, 0.74, 0.2 ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > tracks the pressed scripted wrist in night.later, not the wrist lifted before the next draw
+AssertionError: expected [ -0.202, 0.7793772, 0.3 ] to deeply equal [ -0.202, 0.74, 0.3 ]
+
+- Expected
++ Received
+
+  [
+    -0.202,
+-   0.74,
++   0.7793772,
+    0.3,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:85:30
+     83|     if (step<27 || step>=39) {
+     84|       live.sync(w);
+     85|       expect.soft(live.at()).toEqual(last);
+       |                              ^
+     86|     }
+     87|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > tracks the pressed scripted wrist in night.later, not the wrist lifted before the next draw
+AssertionError: expected [ -0.194, 0.7793772, 0.3 ] to deeply equal [ -0.194, 0.74, 0.3 ]
+
+- Expected
++ Received
+
+  [
+    -0.194,
+-   0.74,
++   0.7793772,
+    0.3,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:85:30
+     83|     if (step<27 || step>=39) {
+     84|       live.sync(w);
+     85|       expect.soft(live.at()).toEqual(last);
+       |                              ^
+     86|     }
+     87|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > tracks the pressed scripted wrist in night.later, not the wrist lifted before the next draw
+AssertionError: expected [ -0.186, 0.7793772, 0.3 ] to deeply equal [ -0.186, 0.74, 0.3 ]
+
+- Expected
++ Received
+
+  [
+    -0.186,
+-   0.74,
++   0.7793772,
+    0.3,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:85:30
+     83|     if (step<27 || step>=39) {
+     84|       live.sync(w);
+     85|       expect.soft(live.at()).toEqual(last);
+       |                              ^
+     86|     }
+     87|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > tracks the pressed scripted wrist in night.later, not the wrist lifted before the next draw
+AssertionError: expected [ -0.178, 0.7793772, 0.3 ] to deeply equal [ -0.178, 0.74, 0.3 ]
+
+- Expected
++ Received
+
+  [
+    -0.178,
+-   0.74,
++   0.7793772,
+    0.3,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:85:30
+     83|     if (step<27 || step>=39) {
+     84|       live.sync(w);
+     85|       expect.soft(live.at()).toEqual(last);
+       |                              ^
+     86|     }
+     87|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > tracks the pressed scripted wrist in night.later, not the wrist lifted before the next draw
+AssertionError: expected [ -0.17, 0.7793772, 0.3 ] to deeply equal [ -0.17, 0.74, 0.3 ]
+
+- Expected
++ Received
+
+  [
+    -0.17,
+-   0.74,
++   0.7793772,
+    0.3,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:85:30
+     83|     if (step<27 || step>=39) {
+     84|       live.sync(w);
+     85|       expect.soft(live.at()).toEqual(last);
+       |                              ^
+     86|     }
+     87|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > tracks the pressed scripted wrist in night.later, not the wrist lifted before the next draw
+AssertionError: expected [ -0.162, 0.7793772, 0.3 ] to deeply equal [ -0.162, 0.74, 0.3 ]
+
+- Expected
++ Received
+
+  [
+    -0.162,
+-   0.74,
++   0.7793772,
+    0.3,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:85:30
+     83|     if (step<27 || step>=39) {
+     84|       live.sync(w);
+     85|       expect.soft(live.at()).toEqual(last);
+       |                              ^
+     86|     }
+     87|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > tracks the pressed scripted wrist in night.later, not the wrist lifted before the next draw
+AssertionError: expected [ -0.154, 0.7793772, 0.3 ] to deeply equal [ -0.154, 0.74, 0.3 ]
+
+- Expected
++ Received
+
+  [
+    -0.154,
+-   0.74,
++   0.7793772,
+    0.3,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:85:30
+     83|     if (step<27 || step>=39) {
+     84|       live.sync(w);
+     85|       expect.soft(live.at()).toEqual(last);
+       |                              ^
+     86|     }
+     87|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > tracks the pressed scripted wrist in night.later, not the wrist lifted before the next draw
+AssertionError: expected [ -0.146, 0.7793772, 0.3 ] to deeply equal [ -0.146, 0.74, 0.3 ]
+
+- Expected
++ Received
+
+  [
+    -0.146,
+-   0.74,
++   0.7793772,
+    0.3,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:85:30
+     83|     if (step<27 || step>=39) {
+     84|       live.sync(w);
+     85|       expect.soft(live.at()).toEqual(last);
+       |                              ^
+     86|     }
+     87|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > tracks the pressed scripted wrist in night.later, not the wrist lifted before the next draw
+AssertionError: expected [ -0.138, 0.7793772, 0.3 ] to deeply equal [ -0.138, 0.74, 0.3 ]
+
+- Expected
++ Received
+
+  [
+    -0.138,
+-   0.74,
++   0.7793772,
+    0.3,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:85:30
+     83|     if (step<27 || step>=39) {
+     84|       live.sync(w);
+     85|       expect.soft(live.at()).toEqual(last);
+       |                              ^
+     86|     }
+     87|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > tracks the pressed scripted wrist in night.later, not the wrist lifted before the next draw
+AssertionError: expected [ -0.13, 0.7793772, 0.3 ] to deeply equal [ -0.13, 0.74, 0.3 ]
+
+- Expected
++ Received
+
+  [
+    -0.13,
+-   0.74,
++   0.7793772,
+    0.3,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:85:30
+     83|     if (step<27 || step>=39) {
+     84|       live.sync(w);
+     85|       expect.soft(live.at()).toEqual(last);
+       |                              ^
+     86|     }
+     87|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > tracks the pressed scripted wrist in night.later, not the wrist lifted before the next draw
+AssertionError: expected [ -0.122, 0.7793772, 0.3 ] to deeply equal [ -0.122, 0.74, 0.3 ]
+
+- Expected
++ Received
+
+  [
+    -0.122,
+-   0.74,
++   0.7793772,
+    0.3,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:85:30
+     83|     if (step<27 || step>=39) {
+     84|       live.sync(w);
+     85|       expect.soft(live.at()).toEqual(last);
+       |                              ^
+     86|     }
+     87|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > tracks the pressed scripted wrist in night.later, not the wrist lifted before the next draw
+AssertionError: expected [ -0.114, 0.7793772, 0.3 ] to deeply equal [ -0.114, 0.74, 0.3 ]
+
+- Expected
++ Received
+
+  [
+    -0.114,
+-   0.74,
++   0.7793772,
+    0.3,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:85:30
+     83|     if (step<27 || step>=39) {
+     84|       live.sync(w);
+     85|       expect.soft(live.at()).toEqual(last);
+       |                              ^
+     86|     }
+     87|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > tracks the pressed scripted wrist in night.later, not the wrist lifted before the next draw
+AssertionError: expected [ -0.106, 0.7793772, 0.3 ] to deeply equal [ -0.106, 0.74, 0.3 ]
+
+- Expected
++ Received
+
+  [
+    -0.106,
+-   0.74,
++   0.7793772,
+    0.3,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:85:30
+     83|     if (step<27 || step>=39) {
+     84|       live.sync(w);
+     85|       expect.soft(live.at()).toEqual(last);
+       |                              ^
+     86|     }
+     87|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > tracks the pressed scripted wrist in night.later, not the wrist lifted before the next draw
+AssertionError: expected [ -0.098, 0.7793772, 0.3 ] to deeply equal [ -0.098, 0.74, 0.3 ]
+
+- Expected
++ Received
+
+  [
+    -0.098,
+-   0.74,
++   0.7793772,
+    0.3,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:85:30
+     83|     if (step<27 || step>=39) {
+     84|       live.sync(w);
+     85|       expect.soft(live.at()).toEqual(last);
+       |                              ^
+     86|     }
+     87|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > tracks the pressed scripted wrist in night.later, not the wrist lifted before the next draw
+AssertionError: expected [ -0.09, 0.7793772, 0.3 ] to deeply equal [ -0.09, 0.74, 0.3 ]
+
+- Expected
++ Received
+
+  [
+    -0.09,
+-   0.74,
++   0.7793772,
+    0.3,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:85:30
+     83|     if (step<27 || step>=39) {
+     84|       live.sync(w);
+     85|       expect.soft(live.at()).toEqual(last);
+       |                              ^
+     86|     }
+     87|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > tracks the pressed scripted wrist in night.later, not the wrist lifted before the next draw
+AssertionError: expected [ -0.082, 0.7793772, 0.3 ] to deeply equal [ -0.082, 0.74, 0.3 ]
+
+- Expected
++ Received
+
+  [
+    -0.082,
+-   0.74,
++   0.7793772,
+    0.3,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:85:30
+     83|     if (step<27 || step>=39) {
+     84|       live.sync(w);
+     85|       expect.soft(live.at()).toEqual(last);
+       |                              ^
+     86|     }
+     87|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > tracks the pressed scripted wrist in night.later, not the wrist lifted before the next draw
+AssertionError: expected [ -0.074, 0.7793772, 0.3 ] to deeply equal [ -0.074, 0.74, 0.3 ]
+
+- Expected
++ Received
+
+  [
+    -0.074,
+-   0.74,
++   0.7793772,
+    0.3,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:85:30
+     83|     if (step<27 || step>=39) {
+     84|       live.sync(w);
+     85|       expect.soft(live.at()).toEqual(last);
+       |                              ^
+     86|     }
+     87|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > tracks the pressed scripted wrist in night.later, not the wrist lifted before the next draw
+AssertionError: expected [ -0.066, 0.7793772, 0.3 ] to deeply equal [ -0.066, 0.74, 0.3 ]
+
+- Expected
++ Received
+
+  [
+    -0.066,
+-   0.74,
++   0.7793772,
+    0.3,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:85:30
+     83|     if (step<27 || step>=39) {
+     84|       live.sync(w);
+     85|       expect.soft(live.at()).toEqual(last);
+       |                              ^
+     86|     }
+     87|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > tracks the pressed scripted wrist in night.later, not the wrist lifted before the next draw
+AssertionError: expected [ -0.058, 0.7793772, 0.3 ] to deeply equal [ -0.058, 0.74, 0.3 ]
+
+- Expected
++ Received
+
+  [
+    -0.058,
+-   0.74,
++   0.7793772,
+    0.3,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:85:30
+     83|     if (step<27 || step>=39) {
+     84|       live.sync(w);
+     85|       expect.soft(live.at()).toEqual(last);
+       |                              ^
+     86|     }
+     87|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > tracks the pressed scripted wrist in night.later, not the wrist lifted before the next draw
+AssertionError: expected [ -0.05, 0.7793772, 0.3 ] to deeply equal [ -0.05, 0.74, 0.3 ]
+
+- Expected
++ Received
+
+  [
+    -0.05,
+-   0.74,
++   0.7793772,
+    0.3,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:85:30
+     83|     if (step<27 || step>=39) {
+     84|       live.sync(w);
+     85|       expect.soft(live.at()).toEqual(last);
+       |                              ^
+     86|     }
+     87|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > tracks the pressed scripted wrist in night.later, not the wrist lifted before the next draw
+AssertionError: expected [ -0.042, 0.7793772, 0.3 ] to deeply equal [ -0.042, 0.74, 0.3 ]
+
+- Expected
++ Received
+
+  [
+    -0.042,
+-   0.74,
++   0.7793772,
+    0.3,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:85:30
+     83|     if (step<27 || step>=39) {
+     84|       live.sync(w);
+     85|       expect.soft(live.at()).toEqual(last);
+       |                              ^
+     86|     }
+     87|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > tracks the pressed scripted wrist in night.later, not the wrist lifted before the next draw
+AssertionError: expected [ 0.062, 0.7793772, 0.3 ] to deeply equal [ -0.042, 0.74, 0.3 ]
+
+- Expected
++ Received
+
+  [
+-   -0.042,
+-   0.74,
++   0.062,
++   0.7793772,
+    0.3,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:85:30
+     83|     if (step<27 || step>=39) {
+     84|       live.sync(w);
+     85|       expect.soft(live.at()).toEqual(last);
+       |                              ^
+     86|     }
+     87|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > tracks the pressed scripted wrist in night.later, not the wrist lifted before the next draw
+AssertionError: expected [ 0.07, 0.7793772, 0.3 ] to deeply equal [ -0.042, 0.74, 0.3 ]
+
+- Expected
++ Received
+
+  [
+-   -0.042,
+-   0.74,
++   0.07,
++   0.7793772,
+    0.3,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:85:30
+     83|     if (step<27 || step>=39) {
+     84|       live.sync(w);
+     85|       expect.soft(live.at()).toEqual(last);
+       |                              ^
+     86|     }
+     87|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > tracks the pressed scripted wrist in night.later, not the wrist lifted before the next draw
+AssertionError: expected [ 0.078, 0.7793772, 0.3 ] to deeply equal [ -0.042, 0.74, 0.3 ]
+
+- Expected
++ Received
+
+  [
+-   -0.042,
+-   0.74,
++   0.078,
++   0.7793772,
+    0.3,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:85:30
+     83|     if (step<27 || step>=39) {
+     84|       live.sync(w);
+     85|       expect.soft(live.at()).toEqual(last);
+       |                              ^
+     86|     }
+     87|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > tracks the pressed scripted wrist in night.later, not the wrist lifted before the next draw
+AssertionError: expected [ 0.086, 0.7793772, 0.3 ] to deeply equal [ -0.042, 0.74, 0.3 ]
+
+- Expected
++ Received
+
+  [
+-   -0.042,
+-   0.74,
++   0.086,
++   0.7793772,
+    0.3,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:85:30
+     83|     if (step<27 || step>=39) {
+     84|       live.sync(w);
+     85|       expect.soft(live.at()).toEqual(last);
+       |                              ^
+     86|     }
+     87|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > tracks the pressed scripted wrist in night.later, not the wrist lifted before the next draw
+AssertionError: expected [ 0.094, 0.7793772, 0.3 ] to deeply equal [ -0.042, 0.74, 0.3 ]
+
+- Expected
++ Received
+
+  [
+-   -0.042,
+-   0.74,
++   0.094,
++   0.7793772,
+    0.3,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:85:30
+     83|     if (step<27 || step>=39) {
+     84|       live.sync(w);
+     85|       expect.soft(live.at()).toEqual(last);
+       |                              ^
+     86|     }
+     87|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > tracks the pressed scripted wrist in night.later, not the wrist lifted before the next draw
+AssertionError: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ tests/B16331/contact.test.ts:93:17
+     91|   expect(rows).toHaveLength(1);
+     92|   const track=sourceTrackOf(take,config)(rows[0]);
+     93|   expect(track).toBeTruthy();
+       |                 ^
+     94|   expect(live.first[0]).toEqual(rows[0].at);
+     95|   expect(Math.abs(rows[0].at[0]-last![0])).toBeGreaterThan(0.05);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > seals a right-hand brush across lift even during decode and a skipped draw
+ FAIL  |unit| tests/B16331/contact.test.ts > seals a right-hand brush across lost even during decode and a skipped draw
+ FAIL  |unit| tests/B16331/contact.test.ts > seals a right-hand brush across rest even during decode and a skipped draw
+ FAIL  |unit| tests/B16331/contact.test.ts > seals a right-hand brush across recovery even during decode and a skipped draw
+ FAIL  |unit| tests/B16331/contact.test.ts > seals a right-hand brush across jump even during decode and a skipped draw
+ FAIL  |unit| tests/B16331/contact.test.ts > seals a right-hand brush across owner even during decode and a skipped draw
+ FAIL  |unit| tests/B16331/contact.test.ts > seals a right-hand brush across edge even during decode and a skipped draw
+AssertionError: expected [ 0.06, 0.74, 0.2 ] to deeply equal [ 0.07, 0.74, 0.2 ]
+
+- Expected
++ Received
+
+  [
+-   0.07,
++   0.06,
+    0.74,
+    0.2,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:137:32
+    135|     live.sync(w);
+    136|     const frozen=[0.07,y,0.2];
+    137|     expect.soft(live.first[0]).toEqual(frozen);
+       |                                ^
+    138|     expect.soft(live.at()).toEqual(frozen);
+    139|     expect(play).toEqual(original);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > seals a right-hand brush across lift even during decode and a skipped draw
+ FAIL  |unit| tests/B16331/contact.test.ts > seals a right-hand brush across lost even during decode and a skipped draw
+ FAIL  |unit| tests/B16331/contact.test.ts > seals a right-hand brush across rest even during decode and a skipped draw
+ FAIL  |unit| tests/B16331/contact.test.ts > seals a right-hand brush across recovery even during decode and a skipped draw
+ FAIL  |unit| tests/B16331/contact.test.ts > seals a right-hand brush across jump even during decode and a skipped draw
+ FAIL  |unit| tests/B16331/contact.test.ts > seals a right-hand brush across owner even during decode and a skipped draw
+ FAIL  |unit| tests/B16331/contact.test.ts > seals a right-hand brush across edge even during decode and a skipped draw
+AssertionError: expected [ 0.1, 0.775, 0.2 ] to deeply equal [ 0.07, 0.74, 0.2 ]
+
+- Expected
++ Received
+
+  [
+-   0.07,
+-   0.74,
++   0.1,
++   0.775,
+    0.2,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:138:28
+    136|     const frozen=[0.07,y,0.2];
+    137|     expect.soft(live.first[0]).toEqual(frozen);
+    138|     expect.soft(live.at()).toEqual(frozen);
+       |                            ^
+    139|     expect(play).toEqual(original);
+    140|     const take=rec.take(), row=soundLogOf(take)[0], track=sourceTrackO…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > seals a right-hand brush across lift even during decode and a skipped draw
+ FAIL  |unit| tests/B16331/contact.test.ts > seals a right-hand brush across lost even during decode and a skipped draw
+ FAIL  |unit| tests/B16331/contact.test.ts > seals a right-hand brush across rest even during decode and a skipped draw
+ FAIL  |unit| tests/B16331/contact.test.ts > seals a right-hand brush across recovery even during decode and a skipped draw
+ FAIL  |unit| tests/B16331/contact.test.ts > seals a right-hand brush across jump even during decode and a skipped draw
+ FAIL  |unit| tests/B16331/contact.test.ts > seals a right-hand brush across owner even during decode and a skipped draw
+ FAIL  |unit| tests/B16331/contact.test.ts > seals a right-hand brush across edge even during decode and a skipped draw
+AssertionError: expected undefined to deeply equal [ 0.07, 0.74, 0.2 ]
+
+- Expected:
+[
+  0.07,
+  0.74,
+  0.2,
+]
+
++ Received:
+undefined
+
+ ❯ tests/B16331/contact.test.ts:141:32
+    139|     expect(play).toEqual(original);
+    140|     const take=rec.take(), row=soundLogOf(take)[0], track=sourceTrackO…
+    141|     expect(track?.at(10,null)).toEqual(frozen);
+       |                                ^
+    142|     expect(track.at(6,null)).toEqual(original.at);
+    143|     expect(track.at(7,null)).toEqual(frozen);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > a new stroke cannot carry its predecessor; missing history never guesses
+AssertionError: expected [ 0.16, 0.775, 0.2 ] to deeply equal [ 0.07, 0.74, 0.2 ]
+
+- Expected
++ Received
+
+  [
+-   0.07,
+-   0.74,
++   0.16,
++   0.775,
+    0.2,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:155:27
+    153|   live.sync(w);
+    154|   expect(w.sound.events).toHaveLength(2);
+    155|   expect.soft(live.at(0)).toEqual([0.07,y,0.2]);
+       |                           ^
+    156|   expect.soft(live.at(1)).toEqual([0.16,y,0.2]);
+    157|   const take=rec.take(), [a,b]=soundLogOf(take), track=sourceTrackOf(t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > a new stroke cannot carry its predecessor; missing history never guesses
+AssertionError: expected [ 0.16, 0.775, 0.2 ] to deeply equal [ 0.16, 0.74, 0.2 ]
+
+- Expected
++ Received
+
+  [
+    0.16,
+-   0.74,
++   0.775,
+    0.2,
+  ]
+
+ ❯ tests/B16331/contact.test.ts:156:27
+    154|   expect(w.sound.events).toHaveLength(2);
+    155|   expect.soft(live.at(0)).toEqual([0.07,y,0.2]);
+    156|   expect.soft(live.at(1)).toEqual([0.16,y,0.2]);
+       |                           ^
+    157|   const take=rec.take(), [a,b]=soundLogOf(take), track=sourceTrackOf(t…
+    158|   expect(track(a)?.at(16,null)).toEqual([0.07,y,0.2]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/51]⎯
+
+ FAIL  |unit| tests/B16331/contact.test.ts > a new stroke cannot carry its predecessor; missing history never guesses
+AssertionError: expected undefined to deeply equal [ 0.07, 0.74, 0.2 ]
+
+- Expected:
+[
+  0.07,
+  0.74,
+  0.2,
+]
+
++ Received:
+undefined
+
+ ❯ tests/B16331/contact.test.ts:158:33
+    156|   expect.soft(live.at(1)).toEqual([0.16,y,0.2]);
+    157|   const take=rec.take(), [a,b]=soundLogOf(take), track=sourceTrackOf(t…
+    158|   expect(track(a)?.at(16,null)).toEqual([0.07,y,0.2]);
+       |                                 ^
+    159|   expect(track(b)?.at(16,null)).toEqual([0.16,y,0.2]);
+    160|   for(const bad of [{source:"hand:other"},{loop:true},{key:id},{kind:"…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/51]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed (9)
+   Start at  04:58:22
+   Duration  5.54s (transform 3.46s, setup 0ms, import 4.31s, tests 1.04s, environment 0ms)
+
+
+real	0m7.794s
+user	0m8.785s
+sys	0m1.595s
+Mon Dec 21 04:58:28 MST 2026
+exit: 1
