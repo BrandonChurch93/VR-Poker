@@ -1,0 +1,46 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/lighter15222[39m
+
+[90mstdout[2m | tests/B15417/heat.test.ts[2m > [22m[2ma real flame aimed at lit Sal heats both built embers briefly, not on delayed G4.08
+[22m[39mB15417 live {"id":"bought.1","hit":1403,"line":2376,"peaks":[[0],[0]],"trace":[{"aim":"Sal","gap":0.0858680883398483,"cash":180},{"age":1,"gains":[[0],[0]]},{"age":10,"gains":[[0],[0]]},{"age":21,"gains":[[0],[0]]},{"age":42,"gains":[[0],[0]]},{"age":54,"gains":[[0],[0]]}]}
+
+[90mstdout[2m | tests/B15417/heat.test.ts[2m > [22m[2mno spill, stale warmth, reset carry or heat revived by release, dry-off or thaw
+[22m[39mB15417 controls [["room",2,false,null,[0]],["other",3,false,null,[0]],["already wet",6,true,null,[0]],["dry",486,false,null,[0]],["frozen",490,true,null,[0]],["thawed",2890,false,null,[0]],["out before application",2893,false,null,[0]],["simultaneous wet",2895,true,null,[0]],["miss",2898,true,null,[0]],["miss cleared",2899,false,null,[0]],["wet cancels",2902,true,null,[0]],["later dry",3382,false,null,[0]],["frost cancels",3385,true,null,[0]],["later thaw",5785,false,null,[0]],["next night",5788,false,null,[0]],["fresh",5789,null,[0]],["idle",5831,false,null,[0]],["still sooty",5873,false,null,[0]]]
+
+ [31m×[39m tests/B15417/heat.test.ts[2m > [22ma real flame aimed at lit Sal heats both built embers briefly, not on delayed G4.08[33m 7921[2mms[22m[39m
+[31m   → expected 0 to be greater than 1[39m
+ [31m×[39m tests/B15417/heat.test.ts[2m > [22mno spill, stale warmth, reset carry or heat revived by release, dry-off or thaw[32m 271[2mms[22m[39m
+[31m   → expected 0 to be greater than 1[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/B15417/heat.test.ts[2m > [22ma real flame aimed at lit Sal heats both built embers briefly, not on delayed G4.08
+[31m[1mAssertionError[22m: expected 0 to be greater than 1[39m
+[36m [2m❯[22m tests/B15417/heat.test.ts:[2m159:51[22m[39m
+    [90m157|[39m     }
+    [90m158|[39m     [34mexpect[39m(line)[33m.[39m[34mtoBeGreaterThan[39m(hit [33m+[39m width)[33m;[39m
+    [90m159|[39m     [35mfor[39m ([35mconst[39m gain [35mof[39m peaks[33m.[39m[34mflat[39m()) [34mexpect[39m(gain)[33m.[39m[34mtoBeGreaterThan[39m([34m1[39m)[33m;[39m
+    [90m   |[39m                                                   [31m^[39m
+    [90m160|[39m     [34mexpect[39m(first)[33m.[39m[34mtoBe[39m(hit)[33m;[39m
+    [90m161|[39m   } [35mfinally[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/B15417/heat.test.ts[2m > [22mno spill, stale warmth, reset carry or heat revived by release, dry-off or thaw
+[31m[1mAssertionError[22m: expected 0 to be greater than 1[39m
+[36m [2m❯[22m tests/B15417/heat.test.ts:[2m217:44[22m[39m
+    [90m215|[39m     [34madvance[39m(width)[33m;[39m [34mordinary[39m([32m"still sooty"[39m)[33m;[39m
+    [90m216|[39m     [34mexpect[39m(w[33m.[39mshop[33m.[39mmarks[33m.[39m[33mSal[39m[33m.[39msootUntil)[33m.[39m[34mtoBeGreaterThan[39m(w[33m.[39mtick)[33m;[39m
+    [90m217|[39m     [35mfor[39m ([35mconst[39m gain [35mof[39m gains) [34mexpect[39m(gain)[33m.[39m[34mtoBeGreaterThan[39m([34m1[39m)[33m;[39m
+    [90m   |[39m                                            [31m^[39m
+    [90m218|[39m   } [35mfinally[39m {
+    [90m219|[39m     console[33m.[39m[34mlog[39m([32m"B15417 controls"[39m[33m,[39m [33mJSON[39m[33m.[39m[34mstringify[39m(trace))[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m   Start at [22m 03:50:33
+[2m   Duration [22m 12.52s[2m (transform 3.31s, setup 0ms, import 4.13s, tests 8.23s, environment 0ms)[22m
+
