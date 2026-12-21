@@ -1,0 +1,1 @@
+75379 and 72355: focused tsc --strict --noEmit and fixture, base dd763f5 + b86c4b8 delta, no type diagnostics, both exit=0.

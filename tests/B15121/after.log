@@ -1,0 +1,28 @@
+
+ RUN  v4.1.12 /home/user/workspace/cards-b15069
+
+stdout | tests/B15121/rear.test.ts > a stationary supported ten prices immediately after the last drawn pair clears
+211 [] floor [ 0.347, 0.003, 1.837 ] []
+212 [] floor [ 0.347, 0.003, 1.837 ] []
+213 [] floor [ 0.347, 0.003, 1.837 ] []
+214 [] floor [ 0.347, 0.003, 1.837 ] []
+215 [ 'stack.0' ] table [ -0.27, 0.749, 0.344 ] [ [ 'landed', 'felt' ] ]
+216 [] table [ -0.27, 0.749, 0.344 ] []
+
+stdout | tests/B15121/rear.test.ts > a real obstruction, unstable support, fresh claim and duplicated identity each defer the same recovery
+211 [] floor [ 0.347, 0.003, 1.837 ] []
+212 [] floor [ 0.347, 0.003, 1.837 ] []
+213 [] floor [ 0.347, 0.003, 1.837 ] []
+214 [] floor [ 0.347, 0.003, 1.837 ] []
+215 [] floor [ 0.347, 0.003, 1.837 ] []
+216 [ 'stack.0' ] table [ -0.27, 0.749, 0.344 ] [ [ 'landed', 'felt' ] ]
+
+stdout | tests/B15121/rear.test.ts > a floor ten beside Donnie is still his ordinary lift
+211 [ 'stack.0' ] man [ 0.75, 0.003, 0.295 ] [ [ 'came_back', 'Donnie' ] ]
+
+ ✓ |unit| tests/B15121/rear.test.ts (3 tests) 19ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  01:49:37
+   Duration  2.76s (transform 1.99s, setup 0ms, import 2.57s, tests 19ms, environment 0ms)

@@ -1,0 +1,72 @@
+
+ RUN  v4.1.12 /home/user/workspace/cards-b15069
+
+stdout | tests/B15121/rear.test.ts > a stationary supported ten prices immediately after the last drawn pair clears
+211 [ 'stack.0' ] man [ 0.347, 0.003, 1.837 ] [ [ 'came_back', 'Donnie' ] ]
+
+stdout | tests/B15121/rear.test.ts > a real obstruction, unstable support, fresh claim and duplicated identity each defer the same recovery
+211 [ 'stack.0' ] man [ 0.347, 0.003, 1.837 ] [ [ 'came_back', 'Donnie' ] ]
+
+stdout | tests/B15121/rear.test.ts > a floor ten beside Donnie is still his ordinary lift
+211 [ 'stack.0' ] man [ 0.75, 0.003, 0.295 ] [ [ 'came_back', 'Donnie' ] ]
+
+ ❯ |unit| tests/B15121/rear.test.ts (3 tests | 2 failed) 20ms
+   × a stationary supported ten prices immediately after the last drawn pair clears 15ms
+   × a real obstruction, unstable support, fresh claim and duplicated identity each defer the same recovery 2ms
+   ✓ a floor ten beside Donnie is still his ordinary lift 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B15121/rear.test.ts > a stationary supported ten prices immediately after the last drawn pair clears
+AssertionError: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'stack.0'
++ ]
+- []
+
+- Expected
++ Received
+
+- []
++ [
++   "stack.0",
++ ]
+
+ ❯ tests/B15121/rear.test.ts:56:10
+     54|   const away = () => tablePort.keyPaymentAway!(w,2);
+     55|   assert(away());
+     56|   assert.deepEqual(sweep(right,forward),[]);
+       |          ^
+     57|   assert.deepEqual(sweep(right,back),[]);
+     58|   assert.deepEqual(sweep(back,right),[]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/B15121/rear.test.ts > a real obstruction, unstable support, fresh claim and duplicated identity each defer the same recovery
+AssertionError: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'stack.0'
++ ]
+- []
+
+- Expected
++ Received
+
+- []
++ [
++   "stack.0",
++ ]
+
+ ❯ tests/B15121/rear.test.ts:75:10
+     73|   const {w,lost,support,sweep} = setup();
+     74|   const other = makeThing(w.things,"glass",[support.p[0],support.p[1]+…
+     75|   assert.deepEqual(sweep(),[]);
+       |          ^
+     76|   other.where = "away";
+     77|   support.asleep = false;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯

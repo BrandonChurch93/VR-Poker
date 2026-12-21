@@ -1,0 +1,21 @@
+# B15121 · One lost ten behind the chair
+
+Product b86c4b8817ae2fef5576f4edb0c116e514b4cf42, tree 7ce030e91e51092136945f244e926962d34d7246. Parent 97653627fa1407c404cd51bd1855c84557396813 (B15123 on K 12ae87145f6eddabe405728a8561f56d80172ce5). This is local simulation. No game build, renderer, device, deployment or actual headset assertion.
+
+The scope is only an asleep, free player stack in the pile, wholly beyond the rear-most point of T's reach line, outside all six conservative seated arm bounds. The generic collector is never selected there in a live sweep. No timer, path, extra money or man's hand. An eligible stack waits until both its real location and the actual supported landing clear the views. A zero-speed landing is the existing payment interlock, not a change to poker. A player who continues inspecting either place can defer that return. No claim for side strays, pot, rolls, keys, cards or gifts in another owner's possession.
+
+## Measurements
+
+- before.log: K before product. Both right-rear fixtures report Donnie immediately at [.347, .003, 1.837]; both assertions failed, the ordinary near-Donnie case passed. Preview pipeline cut the footer (141) after both failure details. No red retry.
+- after.log: same three tests 3/3, source delta on dd763f5837440f6e70cc38461da879d5aafbfc16 (contract only). The two-pair check covers a prior view of each location, a current view of each location and then both clear. Reuses the original ten exactly on a second stack; one landing, price unavailable on this tick, available next tick without moving. The obstruction sequence includes unstable support, pending gift, hand claim, duplicate identity and reuse after a historic gift. Control still sends an ordinary near-side stack to Donnie. Not a claim of IK contact.
+- live1.log: 2/2 on the final product tree with the two tests present. Independent desktop and controller visits. Each executed once.
+- Desktop: night.later 799 ante, floor placement fixture only. Actual mouseHands empty-space drag with desktopEyesInput at 1600×900. The independent Three frustum first misses both whole spheres at tick 597 (start 387), exactly one landing. Stake remains stationary and fresh A from pokerKeys pays once; game and physical player 20→19, pot 3→4. Not a claim this payment needed that specific ten. This base has current desktop fields, not a last-drawn desktop pair.
+- Controller: night.later 1987, real finger-plan controller decoding through headsetSource. Ante and knock to player draw; no direct world writes or named input. Stereo samples are simulated perspective pairs through stereoSample with one sample per tick, not actual submitted frames. stack.You.13 picked up 2001, opened 2102, floor 2129, asleep 2140 at [.342, .003, 1.794573]. First simultaneous clearance of both locations for current and previous pairs = sole restoration at 2385, [−.27, .779, .344]. No man, no order, wager, exchange or action. Step 16, 52 unique card ids, same five slots, pot 4, every seat 19 confirmed through 2479. Peak arm .540 m, head travel .160753 m, peak wrist speed 1.579 m/s. No renewed checks of B14906/B15043.
+
+## Reproduction record
+
+Vitest unit selections were tests/B15121/rear.test.ts before and after, then tests/B15121/mouse.test.ts and tests/B15121/draw.test.ts together. No stock test or clock changed. Final blank lines trimmed in the console logs. Focused TypeScript emitted no output and exited 0 for the fixture and then for all three files, using:
+
+    node_modules/.bin/tsc --ignoreConfig --strict --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM,DOM.Iterable --skipLibCheck --resolveJsonModule --isolatedModules --types node,vite/client tests/B15121/*.ts
+
+History: B14906 8c03ee6da3b7f136a3bbeaa20010c4a89d4e879c established the impossible rear collector. B14918 303b54990c54ad0332102f22f7d65b1a1fe94010 and B14951 3c0c798844c7de0fb335a53c34a3ce132c1ff20e supply the seated measurements, claim checks and visibility math. The old admission policy applied to other lanes too and conflicted with the named pickup in B14929 floor-cash-visible. This change deliberately does not replace pickups alongside the table or alter anyone's hand timing. This is not a rerun of the conflicting stock suites.

@@ -1,0 +1,1 @@
+46473: tsc --strict --noEmit on tests/B15121/*.ts, base 9765362 + b86c4b8 delta, no diagnostics, exit=0.
