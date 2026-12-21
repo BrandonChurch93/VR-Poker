@@ -1,0 +1,14 @@
+B16370 3/3 offline evidence audit 30s estimate cutoff 60s
+2026-12-21T05:46:05,081626945-07:00
+ec1ae6db99ab41a1a05ff7e6ecb04c64c1e4c37b 2da2f58b2829fbba125e46687223602d44b9e7ff
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 17032683520 9095118848  66% /
+normal verified 11 requests 35463888 bytes 28 speech rows 5 native signals
+slow verified 10 requests 24599487 bytes 28 speech rows 5 native signals
+mp3 verified 12 requests 24439644 bytes 28 speech rows 5 native signals
+
+real	0m0.306s
+user	0m0.186s
+sys	0m0.081s
+exit=0
+2026-12-21T05:46:05,410784015-07:00
