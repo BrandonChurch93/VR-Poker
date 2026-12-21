@@ -1,0 +1,71 @@
+Mon Dec 21 03:26:54 MST 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9783595008 16344207360  38% /
+prep_PGID= 7493
+05715a6692cdd1bdd87539dad0bbc3156bfc9887
+50ffd7563bc808ea76a05ad76a4a5c136582f5a8
+fffec78379fea5477cce471036f6b5d3d8c29512
+862a7e155ab49a70c169ed2262f1b7c2d59941185bee83d1379d0be18fe95f83  MANIFEST.sha256
+15
+HEAD is now at 05715a6 B16174 Refresh generated sound placement indexes after contact changes
+/*
+!/*/
+/src/
+/config/
+/script/
+/sound/
+/parts/
+/tools/
+/public/audio/
+/audio/
+/kit/*.md
+/kit/notes/third_reader/backed22.ts
+/pipeline/sound/
+/tests/sound.music.test.ts
+/tests/sound.ledger.test.ts
+/tests/sound.ledgercheck.test.ts
+audio 3651
+audio/music/source 5
+audio/sfx/source 340
+audio/voice/source 1002
+audio/records 582
+public/audio 3163
+pipeline/sound 1136
+311fe9aedbe1735f976057892739a223459a5644
+841b22884a039c2b6c726156057367c02434f6a5
+v20.20.2
+10.8.2
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11324944384 14802857984  44% /
+
+> vr-poker@0.0.0 prepare
+> git config core.hooksPath tools/hooks 2>/dev/null || true
+
+
+added 123 packages in 6s
+vr-poker@0.0.0 /home/user/workspace/music
++-- @iwsdk/core@1.1.0
++-- @types/node@20.19.43
++-- iwer@2.9.2
++-- playwright-core@1.65.2
++-- three@npm:super-three@0.185.0
++-- tsx@4.23.15
++-- typescript@7.0.2
++-- vite@8.4.1
+`-- vitest@4.1.12
+
+external copy verified
+e94430a9e2649574e2b777e75d57ab6352a66159138fd2548bf07bf2ebdb28f9  CREDITS.md
+c6854c9174e12e1330a96e28f6b406b90a0ee31da76bb8f2cc508de0e47d6e91  ASSETS.md
+82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f  public/audio/manifest.json
+8d34d6f9376e64ccf448e17f4a6ff58234d7269398cf2d975af9e770638846fc  audio/LEDGER.csv
+8718aad273bbfe60f6bc1868bdc33ca02b998040f47ca76d3429fbbe319eab62  audio/FORMAT.json
+3a2b2d0619e1218d8d19869efc315491e2b8da001dcad7c1273042d45b08ba9c  pipeline/sound/row-languages.json
+e8d961e9e09bb948239eff2e92736fbffb37f32bab9d0a80b06c93521cb627ef  tests/sound.music.test.ts
+50127f8890d4120ad1bcf24aa3aa009343decdbf27f8a841a3f575136f2592a8  tests/sound.ledger.test.ts
+4d5da2823a8624fff15e64e7b05d01c5d3238ddc4e4f92043be3f49a068e2dbb  tests/sound.ledgercheck.test.ts
+Mon Dec 21 03:27:28 MST 2026
+
+real	0m33.259s
+user	0m19.875s
+sys	0m10.121s

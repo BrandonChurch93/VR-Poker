@@ -1,0 +1,67 @@
+05715a6692cdd1bdd87539dad0bbc3156bfc9887
+50ffd7563bc808ea76a05ad76a4a5c136582f5a8
+clean-before
+Mon Dec 21 03:27:36 MST 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11693641728 14434160640  45% /
+PGID= 7996
++ exec node_modules/.bin/vitest run --project unit --maxWorkers=1 tests/sound.music.test.ts tests/sound.ledger.test.ts tests/sound.ledgercheck.test.ts
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/music[39m
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/sound.music.test.ts [2m([22m[2m0 test[22m[2m)[22m
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.ledger.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [31m❯[39m [30m[42m unit [49m[39m tests/sound.ledgercheck.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 2287[2mms[22m[39m
+[31m     [31m×[31m adds up: every kept file has a closed row, and a folder of kept cuts is not read as a file[39m[33m 2286[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Suites 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/sound.music.test.ts[2m [ tests/sound.music.test.ts ][22m
+[31m[1mError[22m: Cannot find module '../../pipeline/blender/sal/sal.json' imported from /home/user/workspace/music/src/faces/rest.ts[39m
+[36m [2m❯[22m src/faces/rest.ts:[2m4:1[22m[39m
+    [90m  2|[39m // (pipeline/blender/<man>/<man>.json, presets.neutral): the same pose…
+    [90m  3|[39m // end on (pipeline/faces/FORMAT.md, section 3). It is read here, neve…
+    [90m  4|[39m [35mimport[39m sal [35mfrom[39m [32m"../../pipeline/blender/sal/sal.json"[39m[33m;[39m
+    [90m   |[39m [31m^[39m
+    [90m  5|[39m [35mimport[39m vincePresets [35mfrom[39m [32m"../../pipeline/heads/vince/presets.json"[39m[33m;[39m
+    [90m  6|[39m [35mimport[39m { config [35mas[39m defaultConfig[33m,[39m shapeNames } [35mfrom[39m [32m"../core/config"[39m[33m;[39m
+[90m [2m❯[22m src/faces/face.ts:[2m17:1[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/sound.ledgercheck.test.ts[2m > [22mthe ledger's check on the tree[2m > [22madds up: every kept file has a closed row, and a folder of kept cuts is not read as a file
+[31m[1mAssertionError[22m: expected '' to contain 'The ledger adds up.'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- The ledger adds up.[39m
+
+[36m [2m❯[22m tests/sound.ledgercheck.test.ts:[2m16:24[22m[39m
+    [90m 14|[39m     const faults = run.stdout.split("\n").filter((l) => l.includes("FA…
+    [90m 15|[39m     [34mexpect[39m(faults[33m,[39m faults[33m.[39m[34mjoin[39m([32m"\n"[39m))[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m 16|[39m     [34mexpect[39m(run[33m.[39mstdout)[33m.[39m[34mtoContain[39m([32m"The ledger adds up."[39m)[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m 17|[39m     [34mexpect[39m(run[33m.[39mstdout)[33m.[39m[34mtoContain[39m([32m"842 rows, 25407 of 25000 credits"[39m)[33m;[39m
+    [90m 18|[39m     [34mexpect[39m(run[33m.[39mstdout)[33m.[39m[34mtoContain[39m([32m"407 over."[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m10 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 03:27:38
+[2m   Duration [22m 4.68s[2m (transform 1.47s, setup 0ms, import 31ms, tests 2.30s, environment 0ms)[22m
+
+
+real	0m6.712s
+user	0m7.598s
+sys	0m1.222s
+exit=1
+Mon Dec 21 03:27:43 MST 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11712491520 14415310848  45% /
+clean-after

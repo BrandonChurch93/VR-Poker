@@ -1,0 +1,40 @@
+Mon Dec 21 03:28:13 MST 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11712503808 14415298560  45% /
+PGID= 8465
+05715a6692cdd1bdd87539dad0bbc3156bfc9887
+50ffd7563bc808ea76a05ad76a4a5c136582f5a8
+clean-before
+100644 blob 7774e3a66d562fa32108892ca3b1ed3288d63e31	pipeline/blender/donnie/body.json
+100644 blob c6f9ff9993e585bb621c619e1e321c854b794bb7	pipeline/blender/sal/body.json
+100644 blob 7e7ba138056f32391b296e71f7a1a1c7bfbdccfa	pipeline/blender/sal/sal.json
+100644 blob 40d0c1f2e93463f7cee49f068b786fbe5b8f161e	pipeline/blender/vince/body.json
+100644 blob 743de1d9656cd1f633bac61201ce3d2aa567c49f	pipeline/heads/vince/presets.json
+clean-before-vitest
+e8d961e9e09bb948239eff2e92736fbffb37f32bab9d0a80b06c93521cb627ef  tests/sound.music.test.ts
+4d5da2823a8624fff15e64e7b05d01c5d3238ddc4e4f92043be3f49a068e2dbb  tests/sound.ledgercheck.test.ts
+Mon Dec 21 03:28:14 MST 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11712704512 14415097856  45% /
++ exec node_modules/.bin/vitest run --project unit --maxWorkers=1 tests/sound.music.test.ts tests/sound.ledgercheck.test.ts
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/music[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.ledgercheck.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1098[2mms[22m[39m
+     [33m[2m✓[22m[39m adds up: every kept file has a closed row, and a folder of kept cuts is not read as a file [33m 1096[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.music.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 106[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m19 passed[39m[22m[90m (19)[39m
+[2m   Start at [22m 03:28:16
+[2m   Duration [22m 5.94s[2m (transform 3.50s, setup 0ms, import 4.41s, tests 1.20s, environment 0ms)[22m
+
+
+real	0m9.016s
+user	0m9.272s
+sys	0m1.919s
+exit=0
+Mon Dec 21 03:28:22 MST 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11712872448 14414929920  45% /
+clean-after
