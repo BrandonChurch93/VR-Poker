@@ -1,0 +1,40 @@
+set -euo pipefail
+git(){ command git -c gc.auto=0 -c maintenance.auto=false "$@"; }
+export GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=gc.auto GIT_CONFIG_VALUE_0=0 GIT_CONFIG_KEY_1=maintenance.auto GIT_CONFIG_VALUE_1=false
+export VRPOKER_REFERENCE_COPY=/home/user/workspace/out/copy-join14
+check14(){
+  TZ=America/Boise date +%FT%T%Z
+  free=$(df --output=avail -B1 .|tail -1)
+  echo "free=$free projected=1 GiB"
+  ((free>9600798720-2*1073741824))
+  ((free>6*1073741824))
+  git rev-parse HEAD HEAD^{tree}
+  test "$(git rev-parse HEAD)" = 955273a9832406cf65a41f410c07c4dd4d153f99
+  test "$(git rev-parse HEAD^{tree})" = eaf4a8d8efc4d9f0d0210d042dacd3960d7237cb
+  test -z "$(git status --porcelain --untracked-files=all)"
+  echo clean
+  (cd "$VRPOKER_REFERENCE_COPY"; sha256sum -c --strict MANIFEST.sha256)
+}
+run14(){
+  check14
+  git ls-tree HEAD "$@"
+  sha256sum "$@"
+  v=0
+  time node_modules/.bin/vitest run "$@" --no-file-parallelism --maxWorkers=1 --reporter=verbose --no-color || v=$?
+  echo "vitest rc=$v"
+  check14
+  if ((v!=0)); then rc=1; fi
+}
+rc=0
+cd out/join14
+if [[ $1 = units ]]; then
+  check14
+  time npm run typecheck || rc=$?
+  echo "typecheck rc=$rc"
+  run14 tests/{B16810/review-levels,tools.{sampler,talkreview,room,cardswhole,radiosampler},B16808/interrupted,B16812/expiry,B16432/frozen-seat,B16436/frozen-graph,B16784/wake,B16788/lead,livesound.{player,return,visibility},talk.{heldolder,wordend-player},B16809/can,B16811/natural,B16785/release,shop.{vincekeeps,kept,onecopy},B16653/return-draw,B16798/follow}.test.ts
+else
+  test "$1" = shaders
+  run14 tests/room.shaders.test.ts
+fi
+echo "combined rc=$rc"
+exit "$rc"

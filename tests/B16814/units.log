@@ -1,0 +1,660 @@
+2026-12-21T10:50:07MST
+free=8317341696 projected=1 GiB
+955273a9832406cf65a41f410c07c4dd4d153f99
+eaf4a8d8efc4d9f0d0210d042dacd3960d7237cb
+clean
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+
+real	0m10.514s
+user	0m33.255s
+sys	0m4.368s
+typecheck rc=0
+2026-12-21T10:50:18MST
+free=8317382656 projected=1 GiB
+955273a9832406cf65a41f410c07c4dd4d153f99
+eaf4a8d8efc4d9f0d0210d042dacd3960d7237cb
+clean
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+100644 blob af76f2a9399e5bc6dc5a00364c0c54d008609081	tests/B16432/frozen-seat.test.ts
+100644 blob 7688714829423282e34110c3e29eb16cd99f59f6	tests/B16436/frozen-graph.test.ts
+100644 blob 2fa320d14573a71fe7d95217e5d55a650779fca7	tests/B16653/return-draw.test.ts
+100644 blob d9810bb564e6183c0b21ed403ccaeffb8b1dd7bb	tests/B16784/wake.test.ts
+100644 blob 1670c96dfd2b960262543d9c89a9f30a7731f2be	tests/B16785/release.test.ts
+100644 blob 1fb74674809ed9f52bdf5c48c65a3926f608b7da	tests/B16788/lead.test.ts
+100644 blob c0de06b39abf0d280a0944f3aa5928aa36de5f90	tests/B16798/follow.test.ts
+100644 blob 30d665f3757ed28de75bccf898ae3d11b2d58b3b	tests/B16808/interrupted.test.ts
+100644 blob c8c0b8ce066eee2612702fe46cba4736563b69d8	tests/B16809/can.test.ts
+100644 blob cc222cdbe83fd9dc2c8bed48e586a6beffc98a96	tests/B16810/review-levels.test.ts
+100644 blob 609bde17cf51fb38bbc6c062024da27154aef61b	tests/B16811/natural.test.ts
+100644 blob 076a795fce243c135bb21017a8ec98e5c941fa94	tests/B16812/expiry.test.ts
+100644 blob ffa25c14bf29cc3cdb4b3c0eceba80e9ad35563e	tests/livesound.player.test.ts
+100644 blob 359394c6cb967208569e61ea4f4bd0ea5e05b538	tests/livesound.return.test.ts
+100644 blob 8ff616b72c876bdd24b068315901427e459c1afa	tests/livesound.visibility.test.ts
+100644 blob ad14c3d24643015f9c43ebd8572587553cb27936	tests/shop.kept.test.ts
+100644 blob 5e37bb089235915b81d6ea3201708564e0c94967	tests/shop.onecopy.test.ts
+100644 blob 8620a371c869cb1eee458ab07e81998bd133f418	tests/shop.vincekeeps.test.ts
+100644 blob 00537136ff68ab0dbfa343c8b7c9d07c8fc1d8cc	tests/talk.heldolder.test.ts
+100644 blob 4683226760c81061470e6122e8b5c67b62b50134	tests/talk.wordend-player.test.ts
+100644 blob eff779619302195d01f9abbbba6ae69649009a7d	tests/tools.cardswhole.test.ts
+100644 blob 433cdc96af971998067fb2583c4b26a6123ebc7b	tests/tools.radiosampler.test.ts
+100644 blob 954b4e0e13959eb52c32981a44abb26cc852341d	tests/tools.room.test.ts
+100644 blob 659cde09bdcddae170c2dd4f54867e873e0de1d0	tests/tools.sampler.test.ts
+100644 blob 92d85ba39804a2ecef49b328317c0c125b50433c	tests/tools.talkreview.test.ts
+96cb13bf6934c2f694eb223fbf616b60791d5aad8897ad7e42aefc851e1e4e45  tests/B16810/review-levels.test.ts
+53f10ff73d8aa7626799d5f9166df5c048b69f5cd778fc0f2c59e9b8dc7677ba  tests/tools.sampler.test.ts
+9ccdca5aaef90136cbcccbe4473b0ef50721625de9a2aefd5e8da90413b8d6aa  tests/tools.talkreview.test.ts
+c0d791c2d271e4ecfb009442a7d7b3e6ac9b9cf111b61b6527480bde55e6b1d0  tests/tools.room.test.ts
+6340d61ff8364d17d020f58979ca08e45945040e958e8b8108408a7b1d26c6b8  tests/tools.cardswhole.test.ts
+b53d790a9162ed6159e5878faf588a3d3dff01bc33160a7d3974749f75ea3a91  tests/tools.radiosampler.test.ts
+a93141c36d3f43b7897d33b380667ae8fb1ea0fdc9a8f32db01bbdfc22a4e65c  tests/B16808/interrupted.test.ts
+1663db097a2dfa667cea898536cc681b0de0dc0f41c12c07f661cbf9de84a333  tests/B16812/expiry.test.ts
+a7cf5264714bc4f76093bbc4c23b65c1d8a7705f4b292fac482c8b19da82afd7  tests/B16432/frozen-seat.test.ts
+e6944f5d60a18b8bef6dc00ae9f0be841041da4a24431d21e675caf4c03ee61e  tests/B16436/frozen-graph.test.ts
+58624f794e6b8d1d78a7a7dfe50e473cbd32ea1d25918d4a8691b1640d5bb40c  tests/B16784/wake.test.ts
+6e0d083f3c45d828594013cd1a6feb3b949a3150c9b83e6fb04c8e67977024ba  tests/B16788/lead.test.ts
+8acef131c558fd5bece3c368070a51b33a0fedf10716975a0eb33cf468c8ade1  tests/livesound.player.test.ts
+7aa6bb1efa9456074a46920b0ce07c5a2748360e796b82ad4299c2ae25cc0abc  tests/livesound.return.test.ts
+b033286e7ad7729a044fe9483ede8a6cba0d21545fa36e0ed9910f9eac42eb2f  tests/livesound.visibility.test.ts
+957abe9c0c27d3e4b4714f2962bcbddac3120999811b58b955dd812363628c42  tests/talk.heldolder.test.ts
+efd4950bcf91365d62a64f6fabeb103a5ea90d6cb799b8bc06189044b497878b  tests/talk.wordend-player.test.ts
+df085edca61654f43fceb02191e68f64e9b9c7e3d13ad3f12fab66786bda9f47  tests/B16809/can.test.ts
+4ca9edeee12213d777aaa2cb75b766248ceffdbbcb714689f790e65038e77dfb  tests/B16811/natural.test.ts
+6cec95cd3e9db7446c437a547cd7b55b4d987eac931faee84235bb4358a63e6b  tests/B16785/release.test.ts
+c8d90b8317ce9a315d0cb4812208e1b53202bf79a56c857696901133f2e99ea4  tests/shop.vincekeeps.test.ts
+f680339cfabb8c0d243eb1e4c15ab7ff1841e42f3e2222330ad1abef90108ba6  tests/shop.kept.test.ts
+3b9e1d64bef1abfd2fc74a13fd50e0ac4be7c8a8b6fe42829f77b1e01f9785ba  tests/shop.onecopy.test.ts
+394077b78a7fd889da148209dbe5fe7cd02514e73bf91e6c88b6d5b18969ce81  tests/B16653/return-draw.test.ts
+53c6441e0b79330373296dcdc407b96823ffa25737b81817bc3613358a1fa5e3  tests/B16798/follow.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/out/join14
+
+ ✓ |unit| tests/tools.sampler.test.ts > the samplers: what is in each and in which order > one sampler for each group with a kept sound, numbered in the order of the groups 3ms
+ ✓ |unit| tests/tools.sampler.test.ts > the samplers: what is in each and in which order > those to listen to first come first, in the list's order; then the rest by row and piece 1ms
+ ✓ |unit| tests/tools.sampler.test.ts > the samplers: what is in each and in which order > the file played is the shipped one of the first set; a loop plays its stretch once 1ms
+ ✓ |unit| tests/tools.sampler.test.ts > the samplers: what is in each and in which order > nothing that does not ship is in a sampler: a row without an item, a line, a group with nothing kept 1ms
+ ✓ |unit| tests/tools.sampler.test.ts > the samplers: what is in each and in which order > the names are those of export.files.soundSampler 1ms
+ ✓ |unit| tests/tools.sampler.test.ts > the samplers of the sounds that ship today > every group with a kept sound has one, in the order of sound/sounds.json, and no other 1ms
+ ✓ |unit| tests/tools.sampler.test.ts > the samplers of the sounds that ship today > every shipped sound of a group is in its sampler once, and nothing that is not shipped 10ms
+ ✓ |unit| tests/tools.sampler.test.ts > the samplers of the sounds that ship today > those the list names to listen to first are the head of each sampler, in the list's order 6ms
+ ✓ |unit| tests/tools.sampler.test.ts > the samplers: the cards' times and the levels > every card and every start is on a whole frame; no sound runs past its card 2ms
+ ✓ |unit| tests/tools.sampler.test.ts > the samplers: the cards' times and the levels > one gain for the whole video: the differences between the sounds are kept, and a bed is set by the mix 2023ms
+ ✓ |unit| tests/tools.sampler.test.ts > the samplers: the cards' times and the levels > a bed is levelled by the list's loudness of its piece, as in the take's mix; a list's number that is not of the sound as played is left out and named 2589ms
+ ✓ |unit| tests/tools.sampler.test.ts > the samplers: the cards' times and the levels > the opening card and the record say what was reached: the loudness, the gain, held by the peak, the beds 3ms
+ ✓ |unit| tests/tools.sampler.test.ts > the peak limit is held on the finished file's sound, not on what is handed to the coder > takes nothing off while the peak read back holds, and the overshoot with a margin when it does not 0ms
+ ✓ |unit| tests/tools.sampler.test.ts > the peak limit is held on the finished file's sound, not on what is handed to the coder > lowers the one gain of the whole sound until the peak read back after the coder is at or under the limit 158ms
+ ✓ |unit| tests/tools.sampler.test.ts > a long note is never cut: it runs on to a next card (the lead's B145) > the tool's words are the block that runs on, and the next card says whose words it carries on 1ms
+ ✓ |unit| tests/tools.sampler.test.ts > a long note is never cut: it runs on to a next card (the lead's B145) > the cards after the first take what the first could not hold, in order, until nothing is left 1ms
+ ✓ |unit| tests/tools.sampler.test.ts > a long note is never cut: it runs on to a next card (the lead's B145) > a sound with more cards is up for the least time of each of them; its time is shared among them to the frame 1ms
+ ✓ |unit| tests/tools.sampler.test.ts > a long note is never cut: it runs on to a next card (the lead's B145) > drawn by the real card drawer: every word of a long note is on the sound's cards, in order, and no card is shortened 2586ms
+ ✓ |unit| tests/tools.sampler.test.ts > a long note is never cut: it runs on to a next card (the lead's B145) > the samplers of the sounds that ship today: no card is shortened and every note is whole on its cards 9381ms
+ ✓ |unit| tests/tools.sampler.test.ts > the samplers' numbers, written once (Decision B166) > holds the eight delivered names and the ninth, with the sounds that ship today 3ms
+ ✓ |unit| tests/tools.sampler.test.ts > the samplers' numbers, written once (Decision B166) > gives a group the same number whichever other groups have kept sounds 5ms
+ ✓ |unit| tests/tools.sampler.test.ts > the samplers' numbers, written once (Decision B166) > fails when a new group would take a number: it has none until one is written for it 1ms
+ ✓ |unit| tests/tools.sampler.test.ts > the samplers' numbers, written once (Decision B166) > fails when two samplers would share a number, and when a number is not a whole number from 1 to 99 1ms
+ ✓ |unit| tests/tools.sampler.test.ts > the rows of a group with no kept file (M48): found by the tool, named on one silent card > finds a held row: a row of the group with no piece in the list of what ships 0ms
+ ✓ |unit| tests/tools.sampler.test.ts > the rows of a group with no kept file (M48): found by the tool, named on one silent card > reads what a held row cost and which check it failed from the ledger's text 1ms
+ ✓ |unit| tests/tools.sampler.test.ts > the rows of a group with no kept file (M48): found by the tool, named on one silent card > writes the row's words from the ledger alone: waiting, the check, the cost 1ms
+ ✓ |unit| tests/tools.sampler.test.ts > the rows of a group with no kept file (M48): found by the tool, named on one silent card > draws one card for them, at the end, with every row named, and says so on the opening card 1ms
+ ✓ |unit| tests/tools.sampler.test.ts > the rows of a group with no kept file (M48): found by the tool, named on one silent card > with the sounds that ship today: the shop's one held row, read from the ledger, and none in the seven delivered groups 25ms
+ ✓ |unit| tests/tools.sampler.test.ts > the rows of a group with no kept file (M48): found by the tool, named on one silent card > names the bought take on a card's foot where the list names one, and only there 3ms
+ ✓ |unit| tests/tools.sampler.test.ts > the list of a video's cards, as text beside its record > has one line a card in the order played, with the numbers of the record, and the silent card last 1ms
+ ✓ |unit| tests/tools.sampler.test.ts > the sampler of the seven cut pieces, by name (kit/addenda/013, section 3.6; M59, M61 to M63) > is named Sound Sampler 11 - Remade Pieces and holds the seven named pieces, each once, in the order named 3ms
+ ✓ |unit| tests/tools.sampler.test.ts > the sampler of the seven cut pieces, by name (kit/addenda/013, section 3.6; M59, M61 to M63) > stops on a named piece that does not ship, and on a piece named twice 1ms
+ ✓ |unit| tests/tools.sampler.test.ts > the sampler of the seven cut pieces, by name (kit/addenda/013, section 3.6; M59, M61 to M63) > every card's foot names the file the piece was made from, and the opening card says what the film is 1ms
+ ✓ |unit| tests/tools.sampler.test.ts > the sampler of the seven cut pieces, by name (kit/addenda/013, section 3.6; M59, M61 to M63) > plays the pieces named, by name and in the list's order, each with the line of its record; no finder by the take's name 1ms
+ ✓ |unit| tests/tools.sampler.test.ts > the sampler of the seven cut pieces, by name (kit/addenda/013, section 3.6; M59, M61 to M63) > a piece with no line stops the tool: it names the piece, writes no line of its own and makes nothing 2ms
+ ✓ |unit| tests/tools.sampler.test.ts > the sampler of the seven cut pieces, by name (kit/addenda/013, section 3.6; M59, M61 to M63) > drawn by the real card drawer: a line that fits is on its card whole, character for character; a line too long stops the tool, which names the piece and how many characters fit 832ms
+ ✓ |unit| tests/tools.sampler.test.ts > the sampler of the seven cut pieces, by name (kit/addenda/013, section 3.6; M59, M61 to M63) > the checks: every piece is one of the seven by name, every card shows its line whole, and the line is the record's character for character 148ms
+ ✓ |unit| tests/tools.sampler.test.ts > the sampler of the seven cut pieces, by name (kit/addenda/013, section 3.6; M59, M61 to M63) > the seven of tonight's rows, with made-up lines as long as a card is asked to hold: every card holds its line whole; with no line the tool stops and names all seven 503ms
+ ✓ |unit| tests/tools.sampler.test.ts > the sampler of the seven cut pieces, by name (kit/addenda/013, section 3.6; M59, M61 to M63) > M76: an answer of the blind tool that describes no sound is not printed; the card says so in the manager's words, and which answers those are is the record's mark or the tool's list, never read off the words 86ms
+ ✓ |unit| tests/tools.sampler.test.ts > the sampler of the seven cut pieces, by name (kit/addenda/013, section 3.6; M59, M61 to M63) > knows a take bought on a note by its name, and nothing else as one 0ms
+ ✓ |unit| tests/tools.talkreview.test.ts > the test talking, by rules of its own > puts the rows of one sequence as far apart as the game does, and an action's silence between the others 3ms
+ ✓ |unit| tests/tools.talkreview.test.ts > the test talking, by rules of its own > starts a sound under the line part of the way through the line before it, and the next row follows the line 1ms
+ ✓ |unit| tests/tools.talkreview.test.ts > the test talking, by rules of its own > makes no piece of a row that does not ship, and says which 4ms
+ ✓ |unit| tests/tools.talkreview.test.ts > the test talking, by rules of its own > brings each voice to the level the game's mix sets a voice, then the whole file to the program level 529ms
+ ✓ |unit| tests/tools.talkreview.test.ts > the eight pieces of script/review_set.json as they ship today > names them by export.files.reviewTalk, 01 to 08 in the set's order 1ms
+ ✓ |unit| tests/tools.talkreview.test.ts > the eight pieces of script/review_set.json as they ship today > holds every row of a piece once, in the set's order, and nothing that is not a row of it 1ms
+ ✓ |unit| tests/tools.talkreview.test.ts > the eight pieces of script/review_set.json as they ship today > plays only voice files that ship: each row's file is the one the list names, and a piece with a missing row is not planned 5ms
+ ✓ |unit| tests/tools.talkreview.test.ts > the eight pieces of script/review_set.json as they ship today > waits for an action between every two rows of the hand, and by the game's own gaps inside a story 3ms
+ ✓ |unit| tests/tools.talkreview.test.ts > the eight pieces of script/review_set.json as they ship today > shows every spoken row's caption in the engine's own parts and times, and no caption for a sound without words 41ms
+ ✓ |unit| tests/tools.talkreview.test.ts > talkreview --take: the rows of a take against the rows of the piece > keeps the voice rows inside the take's stretch, by tick and then by their place in the log 1ms
+ ✓ |unit| tests/tools.talkreview.test.ts > talkreview --take: the rows of a take against the rows of the piece > says nothing when the take's rows are the piece's in order, and names every place that differs 0ms
+ ✓ |unit| tests/tools.talkreview.test.ts > talkreview --take: the rows of a take against the rows of the piece > a laugh of the game's own beside the piece's rows (B8035 (2)) > the pool is each man's rows and the script's cues whose sound is one of his rows, and nothing else 0ms
+ ✓ |unit| tests/tools.talkreview.test.ts > talkreview --take: the rows of a take against the rows of the piece > a laugh of the game's own beside the piece's rows (B8035 (2)) > the tree's own pool holds the cue the review take says: D2.r04, Vince's, for his F1.17 1ms
+ ✓ |unit| tests/tools.talkreview.test.ts > talkreview --take: the rows of a take against the rows of the piece > a laugh of the game's own beside the piece's rows (B8035 (2)) > an extra row of the pool is admitted, named, and stands outside the piece's rows 1ms
+ ✓ |unit| tests/tools.talkreview.test.ts > talkreview --take: the rows of a take against the rows of the piece > a laugh of the game's own beside the piece's rows (B8035 (2)) > any other extra row still fails, by name; so does a missing row, with a laugh there or not 1ms
+ ✓ |unit| tests/tools.talkreview.test.ts > talkreview --take: the rows of a take against the rows of the piece > a laugh of the game's own beside the piece's rows (B8035 (2)) > a row that is the piece's next row is the piece's, pooled or not 0ms
+ ✓ |unit| tests/tools.talkreview.test.ts > talkreview --take: the rows of a take against the rows of the piece > the piece the take is held against is the review set's hand, 23 rows 0ms
+ ✓ |unit| tests/tools.talkreview.test.ts > the one gain of the nine files of test talking (M38) > is the smallest of the files' own gains, each less what the peak hold took off it 2ms
+ ✓ |unit| tests/tools.talkreview.test.ts > the one gain of the nine files of test talking (M38) > says so in one sentence, with the number, on the dry cards and on the ninth's 1ms
+ ✓ |unit| tests/tools.talkreview.test.ts > the one gain of the nine files of test talking (M38) > makes nothing without the ninth's take, and never the nine and one piece at once 135ms
+ ✓ |unit| tests/tools.talkreview.test.ts > the sentences of the ninth file's levels card > says by how much and how fast the table's sounds are turned down under a line (M35), with the mix's numbers 0ms
+ ✓ |unit| tests/tools.talkreview.test.ts > the sentences of the ninth file's levels card > says what a file held by the peak reads and names the row at its highest sample (B75), in the file's own seconds 1ms
+ ✓ |unit| tests/tools.talkreview.test.ts > the sentences of the ninth file's levels card > leads the levels block with the mark, and adds no block for it 6ms
+ ✓ |unit| tests/tools.talkreview.test.ts > a file of test talking made again: its new number and the gain given > the numbers are written once: 10 the hand in the room, 11 the peanut; none is one of the nine's 1ms
+ ✓ |unit| tests/tools.talkreview.test.ts > a file of test talking made again: its new number and the gain given > a film keeps its kind and its words; only the number is new 0ms
+ ✓ |unit| tests/tools.talkreview.test.ts > a file of test talking made again: its new number and the gain given > the one gain is the smaller of the gain given and the own gain of the hand in the room; both files are made with it 1ms
+ ✓ |unit| tests/tools.talkreview.test.ts > a file of test talking made again: its new number and the gain given > where the gain given is the smaller, what the peak hold took off the hand at that gain comes off the one gain of both files 1ms
+ ✓ |unit| tests/tools.talkreview.test.ts > a file of test talking made again: its new number and the gain given > makes nothing where the hand's own gain is more than 0.5 dB under the gain given, or a dry piece's own is under the shared one 0ms
+ ✓ |unit| tests/tools.talkreview.test.ts > a file of test talking made again: its new number and the gain given > the command asks for the gain as a number and for the take, for one file, and keeps a trial under out/work/ 44ms
+ ✓ |unit| tests/tools.talkreview.test.ts > the laugh's two cuts for Brandon's ear (M75): Test Talk 11 and Test Talk 12 > the numbers and the folders are written once: short is 11, whole is 12, the row is C6.21 of the peanut 0ms
+ ✓ |unit| tests/tools.talkreview.test.ts > the laugh's two cuts for Brandon's ear (M75): Test Talk 11 and Test Talk 12 > reads the file, its sha256, its seconds and its listed numbers from the cut's record, never from the list 2ms
+ ✓ |unit| tests/tools.talkreview.test.ts > the laugh's two cuts for Brandon's ear (M75): Test Talk 11 and Test Talk 12 > makes nothing from a record that is not whole, and never from a file under public/audio 1ms
+ ✓ |unit| tests/tools.talkreview.test.ts > the laugh's two cuts for Brandon's ear (M75): Test Talk 11 and Test Talk 12 > the card's words are the manager's (M75, point 7); every number in them is the cut's record's 1ms
+ ✓ |unit| tests/tools.talkreview.test.ts > the laugh's two cuts for Brandon's ear (M75): Test Talk 11 and Test Talk 12 > the laugh has a card of its own after the opening card, in silence; the opening card is the one of every dry file 3ms
+ ✓ |unit| tests/tools.talkreview.test.ts > the laugh's two cuts for Brandon's ear (M75): Test Talk 11 and Test Talk 12 > the command: --laugh goes with --again --piece peanut only, and the peanut is not made again without it 38ms
+ ✓ |unit| tests/tools.talkreview.test.ts > a dry piece made again under a number given on the command line (--number, the lead's mail of Dec 5, 2026) > the numbers written in the tool are 1 to 12 today, and a number given is a whole number above them 1ms
+ ✓ |unit| tests/tools.talkreview.test.ts > a dry piece made again under a number given on the command line (--number, the lead's mail of Dec 5, 2026) > with the number alone the piece keeps the rows that ship, and its name carries the number 0ms
+ ✓ |unit| tests/tools.talkreview.test.ts > a dry piece made again under a number given on the command line (--number, the lead's mail of Dec 5, 2026) > a cut's record given by its path: under audio/trials/ only, with a few words on what the cut is 2ms
+ ✓ |unit| tests/tools.talkreview.test.ts > a dry piece made again under a number given on the command line (--number, the lead's mail of Dec 5, 2026) > the command: --number goes with --again --piece only, never with --laugh short or whole, and --laugh-record needs it 117ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > plays nothing, and does not wake the audio, before the press 191ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > wakes the audio in the press and plays from then on 31ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > opens the master to mix.pageMasterDb, which is 0 dB today: one number in the config, and no other (M41, point 2) 11ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > is silent again when the player stands up, and plays again at the next press 20ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > holds a browser's audio that runs without a press until the press 4ms
+ ✓ |unit| tests/livesound.player.test.ts > in capture nothing plays > starts no source for a capture's world, though the log is written all the same 23ms
+ ✓ |unit| tests/livesound.player.test.ts > in capture nothing plays > makes no audio context at all where the page never asks for the sound, as a capture does not 11ms
+ ✓ |unit| tests/livesound.player.test.ts > in capture nothing plays > reads a line's length for a capture from the list alone, the same as live play has it 4ms
+ ✓ |unit| tests/livesound.player.test.ts > in capture nothing plays > leaves the log untouched: the night played live gives the log of the night captured 63ms
+ ✓ |unit| tests/livesound.player.test.ts > every sound from its place, heard from the player's head > places a voice at the man's mouth and the beds at their things; the room tone is everywhere 22ms
+ ✓ |unit| tests/livesound.player.test.ts > every sound from its place, heard from the player's head > moves the listener with the player's head 14ms
+ ✓ |unit| tests/livesound.player.test.ts > every sound from its place, heard from the player's head > follows a sound carried in a hand 15ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > sets no level on a bus: the four stand at 1, and the row's own gain carries the level of its class 12ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > brings a bed to mix.bedsBelowVoiceDb under mix.voiceLufs by its listed loudness, wherever it is 7ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > holds a line under mix.truePeakMaxDb by its listed peak, and counts it (decision B50) 20ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > turns the table's sounds down by mix.voiceOverRestMinDb while a voice sounds, and back after 25ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > brings a line to mix.voiceLufs from its measured loudness, and plays a sound at the level in its row 22ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > plays the piece the row names 32ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > loops a bed between the list's loop points 15ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > stops a line that is cut off, and lets go of what has ended 37ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > holds a line that is fetched and not decoded, decodes it, and starts it at its own first sample 18ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > makes the same man's next line wait for a held line by its lag: held nine ticks, the next starts nine ticks behind the night at its own first sample, and is counted as waiting for a line, not for a file 9ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > skips a sound whose file is not loaded, counts it, and goes on 13ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > plays the radio as one small speaker: one channel, a narrow band, from its place 20ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > plays the static of the radio's gap through the same small speaker, at the beds' level less its trim (M57) 382ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > plays Donnie's tape from the thing that plays it, through a wider band than the radio's and above it 26ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > feeds the voices, the table and the radio to one room of mix.roomReverbSeconds; the beds stay dry (M36) 164ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > takes a sound's feed to the room before its place: the panner never runs into the room (M36 point 4) 4ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > names each row it counts late, with why: past its file's end, or read too long after its tick (the manager's call 191, M101) 9ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard at the master (decision B74) > gives a sample under mix.truePeakMaxDb back as it is, and never passes its ceiling 104ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard at the master (decision B74) > starts to work at mix.truePeakMaxDb and not under it, by one sample over the other (M41: when the guard works it does not bend the wave: the limiter in front turns the sum down); the curve's ceiling is over that and under full scale 0ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard at the master (decision B74) > is one fixed table between the master and the output, made from the config and the tuning alone 12ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where the browser cannot run it, the graph is master -> curve as before, and the stats line says so 4ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where it loads before "Sit down", the graph is master -> limiter -> curve -> output, with nothing round it 5ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where its program does not load, the graph is master -> curve as before, and the stats line says why 7ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where its program fails on the sound's thread, it is taken out at once and the curve stands alone 22ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where it loads only after "Sit down", it is not put in under a sound: the curve alone until the next "Sit down" 4ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts nothing under the threshold, and nothing at it 0ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts one hold for samples close together, how long it lasted, and how deep the highest sample was taken 1ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts two holds when the samples lie TUNING.guardHoldJoinSeconds apart or more, across two stretches 1ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts a stretch handed over twice once, and says how much it never saw 1ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > reads the master's two sides just before the guard at every drawn frame, and hands the counts out in the stats and the stats line 6ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > M37: the stats take a reading of their own when they are asked for: what came since the last drawn frame is counted, or told as not seen 4ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > keeps no count on a player made without the guard, and says so 1ms
+ ✓ |unit| tests/tools.radiosampler.test.ts > the radio sampler > plays the four pieces of music.radio in the config's order, 20 s of each from one quarter of its length, 3 s of static alone between two 5ms
+ ✓ |unit| tests/tools.radiosampler.test.ts > the radio sampler > writes no row itself: it tells the game's sound system which piece plays at each tick and keeps the radio's rows that system writes (M57) 72ms
+ ✓ |unit| tests/tools.radiosampler.test.ts > the radio sampler > the rows the game's own sound system writes: each piece on the radio's key at the radio's place from its offset, and the static by the rule of the tree 61ms
+ ✓ |unit| tests/tools.radiosampler.test.ts > the radio sampler > says where the static sounds from the rows, and holds it with four checks (M57; the lead's word of Dec 2, 2026, 1:31 PM MT) 1ms
+ ✓ |unit| tests/tools.radiosampler.test.ts > the radio sampler > the cards say of the static what the rows say: only in the gaps with M57, silence under the opening card, none after the last piece 2ms
+ ✓ |unit| tests/tools.radiosampler.test.ts > the radio sampler > its number is 10, a number of its own: 08 stays the film of before M57 1ms
+ ✓ |unit| tests/tools.radiosampler.test.ts > the radio sampler > gives each piece one card with its title, its seconds and its credit line by music.creditPattern, and says the game's level and the gain on the opening card 1ms
+ ✓ |unit| tests/tools.radiosampler.test.ts > the radio sampler > says on the opening card how far the static plays under its music, from the levels the mix sets, and leads that block with the mark 1ms
+ ✓ |unit| tests/tools.radiosampler.test.ts > the radio sampler > the beds are the ten rows of group beds and no others (Decision B60) 3ms
+ ✓ |unit| tests/tools.radiosampler.test.ts > the radio sampler's card after M39 (kit/addenda/011) > gives the rule in one sentence and the five numbers, each the loudness after the band less the loudness before it 1ms
+stdout | tests/B16785/release.test.ts > makes a new claim only on the actual hand-end step after the original single wakes and settles
+{
+  id: [32m'bought.1'[39m,
+  cancellation: [33m2781[39m,
+  returned: [33m5824[39m,
+  back: {
+    id: [32m'bought.1'[39m,
+    p: [ [33m-0.45479996880050855[39m, [33m1.03[39m, [33m0.13956343519332465[39m ],
+    v: [ [33m0.8269090341827428[39m, [33m2.6068409090909097[39m, [33m1.0189755723757734[39m ],
+    overflow: { id: [32m'made.48'[39m, kind: [32m'firecracker'[39m, made: [32m'made.48'[39m },
+    returnedAt: [33m5824[39m
+  },
+  asleep: [33m48[39m,
+  visible: [33m1[39m
+}
+
+ ✓ |unit| tests/B16785/release.test.ts > makes a new claim only on the actual hand-end step after the original single wakes and settles 15721ms
+ ✓ |unit| tests/B16785/release.test.ts > requires a preceding clear observation and consumes the new right once 11ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on allActive 5ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on reused 4ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on missing 4ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on waking 5ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on translation 3ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on spin 3ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on grip 3ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on handOnly 3ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on path 3ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on print 3ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on newMember 3ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on newOwner 4ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on sourceCollision 6ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on memberCollision 2ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on sourceReassigned 2ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on competing 2ms
+ ✓ |unit| tests/B16785/release.test.ts > never recovers after a one-step ownership break even when the roster is restored 2ms
+ ✓ |unit| tests/B16785/release.test.ts > a promoted single or stale return at draw time cannot consume the slot 81ms
+ ✓ |unit| tests/B16785/release.test.ts > can end on the release itself; the previous clear observation survives a plain data copy but not a new night 41ms
+ ✓ |unit| tests/B16785/release.test.ts > an order with no original omission cannot acquire one on any later wake 2ms
+ ✓ |unit| tests/B16785/release.test.ts > discards the observation after new order even if pressure looks clear later 3ms
+ ✓ |unit| tests/B16785/release.test.ts > discards the observation after owner even if pressure looks clear later 2ms
+ ✓ |unit| tests/B16785/release.test.ts > discards the observation after missed tick even if pressure looks clear later 2ms
+ ✓ |unit| tests/B16785/release.test.ts > discards the observation after foreign back even if pressure looks clear later 2ms
+ ✓ |unit| tests/B16785/release.test.ts > discards the observation after other hand even if pressure looks clear later 2ms
+ ✓ |unit| tests/B16785/release.test.ts > discards the observation after other man even if pressure looks clear later 3ms
+ ✓ |unit| tests/B16785/release.test.ts > discards the observation after different made row even if pressure looks clear later 2ms
+stdout | tests/shop.vincekeeps.test.ts > Vince's step 3 with a thing in the player's hand, played by the hands in a real night (kit/13-SHOP.md, section 6) > three sprays at Vince raise temper.vince.3 on the third, and on that tick the can is named: world.shop.taken, gone and usedUp, for one tick
+MEASURE the take: tick 1955; away from tick 1956; hand_ended tick 5825; back tick 5825; at rest tick 5852 at (-0.151, 0.828, 0.044) on table
+
+ ✓ |unit| tests/shop.vincekeeps.test.ts > Vince's step 3 with a thing in the player's hand, played by the hands in a real night (kit/13-SHOP.md, section 6) > three sprays at Vince raise temper.vince.3 on the third, and on that tick the can is named: world.shop.taken, gone and usedUp, for one tick 5ms
+ ✓ |unit| tests/shop.vincekeeps.test.ts > Vince's step 3 with a thing in the player's hand, played by the hands in a real night (kit/13-SHOP.md, section 6) > the table takes it out of his hand on its next step: the thing is away, the left hand holds nothing, and the shop takes no use of it while Vince has it 1ms
+ ✓ |unit| tests/shop.vincekeeps.test.ts > Vince's step 3 with a thing in the player's hand, played by the hands in a real night (kit/13-SHOP.md, section 6) > on the tick the game ends the hand it is given back: world.shop.back for one tick from his hand, the row of world.shop.kept gone, the mark off; it comes to lie on the felt 0ms
+ ✓ |unit| tests/shop.vincekeeps.test.ts > Vince's step 3 with a thing in the player's hand, played by the hands in a real night (kit/13-SHOP.md, section 6) > played again from the start the same ticks are read (a clean replay), and a new night has nothing of it 12275ms
+ ✓ |unit| tests/shop.vincekeeps.test.ts > what he keeps by its own step (src/shop/vincekeeps.ts, keepStep; no night) > an order of three darts, one of them stuck in the board (away): the two in the room are taken, the stuck one is not; they are given back 12 ticks apart 2ms
+ ✓ |unit| tests/shop.vincekeeps.test.ts > what he keeps by its own step (src/shop/vincekeeps.ts, keepStep; no night) > the hand ends on the tick after the take, before the table has set it away: it is given back once it is away, not lost 1ms
+ ✓ |unit| tests/shop.vincekeeps.test.ts > what he keeps by its own step (src/shop/vincekeeps.ts, keepStep; no night) > a thing the table never set away is not given back: its row is dropped after the hand's end and nothing is said 0ms
+ ✓ |unit| tests/shop.vincekeeps.test.ts > what he keeps by its own step (src/shop/vincekeeps.ts, keepStep; no night) > an order with nothing in the room, and a world where his system writes no hand: nothing is taken; a thing given back with no hand comes down over the felt before the player 0ms
+stdout | tests/talk.wordend-player.test.ts > a spoken line stopped at the end of its word, through the sound's rows and the live player > D4.05 stopped while 'like' is being said: one stop row on the stop tick with the cut's fade; 'like' is whole at full level; what of 'Florida.' the ramp lets out is measured
+MEASURED D4.05 through the player: due 88 ticks in, stop tick 94; 'like' ends 93.60, 'Florida.' begins 98.40 (pause 80.0 ms); the ramp runs 94.00..98.00 ticks of the file (66.7 ms) from level 1.5848931924611136; 'Florida.' does not begin before the voice is at nothing
+
+ ✓ |unit| tests/talk.wordend-player.test.ts > a spoken line stopped at the end of its word, through the sound's rows and the live player > D4.05 stopped while 'like' is being said: one stop row on the stop tick with the cut's fade; 'like' is whole at full level; what of 'Florida.' the ramp lets out is measured 168ms
+stdout | tests/talk.wordend-player.test.ts > a spoken line stopped at the end of its word, through the sound's rows and the live player > two words that touch in the file: the first is whole at full level, and the ramp lets out the start of the second from the full level down
+MEASURED touching words through the player: A1.10 'One' ends 19.20, 'stack' begins 19.20; stop tick 19; the ramp runs 19.00..23.00: 3.3 ms of 'One' are inside the ramp; 'stack' begins at 95% of the level and 63.3 ms of it are let out, falling to nothing
+
+stdout | tests/talk.wordend-player.test.ts > a spoken line stopped at the end of its word, through the sound's rows and the live player > two words with a pause longer than the ramp between them: the voice is at nothing before the second begins
+MEASURED separated words through the player: A1.01 'Ante' ends 22.02, 'up.' begins 30.60; stop tick 23; the ramp runs 23.00..27.00: nothing of 'up.' is let out
+
+ ✓ |unit| tests/talk.wordend-player.test.ts > a spoken line stopped at the end of its word, through the sound's rows and the live player > two words that touch in the file: the first is whole at full level, and the ramp lets out the start of the second from the full level down 22ms
+ ✓ |unit| tests/talk.wordend-player.test.ts > a spoken line stopped at the end of its word, through the sound's rows and the live player > two words with a pause longer than the ramp between them: the voice is at nothing before the second begins 13ms
+stdout | tests/livesound.return.test.ts > the player leaves a night and comes back to it (B9252) > left in the radio's gap and back in the next piece: every bed and the piece start at the night's own place, the stopped static stays stopped, and the piece that had ended is not asked of the site
+MEASURED left at tick 17000, back at 17400: 7 sources started in the frame of the return (bed.room_tone, bed.fan_motor, bed.neon, bed.street, bed.radio_static, radio.in_your_arms, D2.01); asked of the site since: 0; counted late 5 (was 0)
+
+ ✓ |unit| tests/livesound.return.test.ts > the player leaves a night and comes back to it (B9252) > the radio's own order here: a piece, the gap, the next piece 3ms
+ ✓ |unit| tests/livesound.return.test.ts > the player leaves a night and comes back to it (B9252) > left in the radio's gap and back in the next piece: every bed and the piece start at the night's own place, the stopped static stays stopped, and the piece that had ended is not asked of the site 548ms
+stdout | tests/livesound.return.test.ts > the player leaves a night and comes back to it (B9252) > the lines said before the return are not decoded again; the line under way, its file not decoded, is decoded and is heard
+MEASURED 12 lines said, the player away 600 ticks: decodes since the return 1; files fetched fetched fetched fetched fetched fetched fetched fetched fetched fetched fetched fetched loaded
+
+ ✓ |unit| tests/livesound.return.test.ts > the player leaves a night and comes back to it (B9252) > the lines said before the return are not decoded again; the line under way, its file not decoded, is decoded and is heard 116ms
+ ✓ |unit| tests/livesound.return.test.ts > the player leaves a night and comes back to it (B9252) > is exact at the end: read at the tick its file ends a line is not decoded, read one tick before it is 87ms
+stdout | tests/shop.onecopy.test.ts > one copy of a bought thing: the shop's model, at the pose of its thing; the table's own things are the table's > film: each of the eighteen bought, lying, turned in the air, and put away
+MEASURED one copy, film: 18 things of the menu, 54 frames, worst distance of a model's middle from its thing's place 0.0000 mm
+
+ ✓ |unit| tests/shop.onecopy.test.ts > one copy of a bought thing: the shop's model, at the pose of its thing; the table's own things are the table's > film: each of the eighteen bought, lying, turned in the air, and put away 3159ms
+stdout | tests/shop.onecopy.test.ts > one copy of a bought thing: the shop's model, at the pose of its thing; the table's own things are the table's > rough: each of the eighteen bought, lying, turned in the air, and put away
+MEASURED one copy, rough: 18 things of the menu, 54 frames, worst distance of a model's middle from its thing's place 0.0000 mm
+
+ ✓ |unit| tests/shop.onecopy.test.ts > one copy of a bought thing: the shop's model, at the pose of its thing; the table's own things are the table's > rough: each of the eighteen bought, lying, turned in the air, and put away 712ms
+ ✓ |unit| tests/shop.onecopy.test.ts > one copy of a bought thing: the shop's model, at the pose of its thing; the table's own things are the table's > the shop and the table read `data.bought` with the same words: a thing is drawn by the one or by the other, never by both and never by neither 476ms
+ ✓ |unit| tests/shop.onecopy.test.ts > one copy of a bought thing: the shop's model, at the pose of its thing; the table's own things are the table's > with the shop's scene taken down the table draws the bought things itself, and with it up again it does not 535ms
+stdout | tests/B16809/can.test.ts > finger and trigger control on an unobstructed can
+CAN {"ready":601,"grip":661,"id":"bought.1","p":[0,1.0425001,0.29],"held":"left","blend":1,"burst":[{"id":"spray.burst","tick":711,"source":"thing:bought.1"}],"heard":[{"tick":711,"by":"work","what":"hairspray.spray"}]}
+
+ ✓ |unit| tests/B16809/can.test.ts > finger and trigger control on an unobstructed can 154ms
+stdout | tests/B16809/can.test.ts > Vince's blocked roll: the purchased can settles in reach and works again
+CAN {"label":"roll","mode":"roll","unchanged":true}
+CAN {"label":"no hand","mode":"drop","unchanged":true}
+CAN {"label":"duplicate receipt","mode":"throw","unchanged":true}
+CAN {"label":"other purchase","mode":"throw","unchanged":true}
+CAN {"label":"duplicate can","mode":"throw","unchanged":true}
+CAN {"label":"tipped","mode":"throw","unchanged":true}
+CAN {"label":"hand","mode":"throw","unchanged":true}
+CAN {"label":"air","mode":"throw","unchanged":true}
+CAN {"label":"head","mode":"throw","unchanged":true}
+CAN {"label":"other release","mode":"throw","unchanged":true}
+CAN {"label":"ball held","mode":"throw","unchanged":true}
+CAN {"label":"blocked landing","mode":"throw","unchanged":true}
+CAN {"took":1140,"end":1260,"obstacles":48,"raw":{"p":[-0.5750000000000001,1.06,0],"v":[1.0454545454545454,2.552295454545455,1.2727272727272725],"freeM":0,"how":"throw"},"given":{"id":"bought.1","p":[-0.5750000000000001,1.06,0],"v":[1.076035225186162,2.552295454545455,0.3169716167215051],"overflow":{"id":"made.48","kind":"firecracker","made":"made.48"},"returnedAt":1260},"q":[0.12467473338522769,0,0,0.992197667229329]}
+CAN {"tick":1261,"n":1,"p":[-0.5570705628112534,1.1004945075757577,0.005281539636995137],"v":[1.075676576667634,2.388795454545455,0.31686596832069835],"where":"air","events":[],"asleep":false}
+CAN {"tick":1272,"n":12,"p":[-0.3602407306089184,1.3660840909090917,0.06326242044078377],"v":[1.0717393238147785,0.5902954545454553,0.315706157402803],"where":"air","events":[],"asleep":false}
+CAN {"tick":1284,"n":24,"p":[-0.14633885381828327,1.2797681818181827,0.1262722756194205],"v":[1.0674605731538562,-1.3717045454545447,0.3144457502313684],"where":"air","events":[],"asleep":false}
+CAN {"tick":1296,"n":36,"p":[0.06582305428971441,0.8295835653409092,0.18876958188379186],"v":[0.8505591237855044,0.5000556818181817,0.25055230002983847],"where":"air","events":[{"what":"landed","id":"bought.1","at":[0.062279057940608146,0.8275,0.18772561396700088],"speed":3.3337045454545446,"on":"felt"}],"asleep":false}
+CAN {"tick":1302,"n":42,"p":[0.1507868790498968,0.8275,0.21379768530152005],"v":[0.6790876512242736,0.07214164772727273,0.20004132361645263],"where":"table","events":[{"what":"landed","id":"bought.1","at":[0.1507868790498968,0.8275,0.21379768530152005],"speed":0.4809443181818182,"on":"felt"}],"asleep":false}
+CAN {"tick":1308,"n":48,"p":[0.19711925422179255,0.8275,0.2274459818637839],"v":[0.24767303348884567,0,0.07295794784942734],"where":"table","events":[],"asleep":false}
+CAN {"tick":1316,"n":56,"p":[0.20264129213436763,0.8275,0.229072628690744],"v":[0,0,0],"where":"table","events":[],"asleep":true}
+CAN {"at":1316,"rest":[0.20264129213436763,0.8275,0.229072628690744],"where":"table","inside":true,"maxStep":0.05533285085164718,"nearest":0.12143153443534827,"moved":0}
+CAN {"ready":1317,"grip":1383,"id":"bought.1","p":[0.2026413,1.0425,0.2290726],"held":"left","blend":1,"burst":[{"id":"spray.burst","tick":1433,"source":"thing:bought.1"}],"heard":[{"tick":1433,"by":"work","what":"hairspray.spray"}]}
+
+ ✓ |unit| tests/B16809/can.test.ts > Vince's blocked roll: the purchased can settles in reach and works again 281ms
+stdout | tests/B16811/natural.test.ts > stock live hands seed 409: classify Vince's real return through rest
+NAT {"seed":409,"initial":{"n":137,"active":0,"first":[],"paths":0,"gather":0,"man":0,"holds":[null,null]},"standIns":[]}
+NAT {"served":1051,"id":"bought.1","p":[0.22,0.8275,0.13],"where":"table","orders":[],"pending":{"actor":"You","what":"ante"}}
+NAT {"at":1301,"grip":"bought.1","skipped":[]}
+NAT {"aim":1302,"n":1,"sprays":["use.hairspray.spray.vince"],"held":"bought.1"}
+NAT {"aim":1662,"n":2,"sprays":["use.hairspray.spray.vince","use.hairspray.spray.vince"],"held":"bought.1"}
+NAT {"taken":2092,"id":"bought.1","held":"bought.1"}
+NAT {"aim":2022,"n":3,"sprays":["use.hairspray.spray.vince","use.hairspray.spray.vince","use.hairspray.spray.vince"],"held":"bought.1"}
+NAT {"t":6422,"endedBy":"showdown","winners":["Sal"]}
+NAT {"end":6692,"phase":"beforeShop","hand":[-0.5504,0.79,0.1689],"plan":{"p":[-0.18,0.771,0.02],"v":[0.8101042226195452,0,0.6797581544152174],"freeM":0.38000000000000006,"how":"roll","end":[0.1110968883852117,0.26425929168088497]},"referenceMs":25.442032000000836,"obstacles":77,"n":138,"active":0,"first":[],"paths":0,"gather":0,"man":0,"holds":[null,null],"R":[-0.5504,0.79,0.1689],"L":[-0.5496,0.79,-0.1711],"heads":[[-0.7600155078676731,1.3066744679984974,-0.003047644185019901],[-0.0033202768960340166,1.1755955680954322,-0.6391573879009614],[0.8261045118797978,1.2664937496940132,-0.0019655303066660745]],"can":{"id":"bought.1","kind":"hairspray","where":"away","q":[-0.03673399322515173,0.9261138291968792,0.09615658226584702,-0.36292933306496383],"owner":"You","tip":false},"shop":{"kept":[["bought.1",true]],"bought":[{"uid":"bought.1","item":"hairspray","tick":1051}],"serve":null,"ball":0,"dart":0,"back":0,"jolt":0}}
+NAT {"t":6692,"ms":57.12475199999972,"shopMs":28.12624700000015,"n":138,"active":0,"first":[],"paths":0,"gather":0,"man":0,"holds":[null,null],"R":[-0.5504,0.79,0.1689],"L":[-0.5496,0.79,-0.1711],"heads":[[-0.7600155078676731,1.3066744679984974,-0.003047644185019901],[-0.0033202768960340166,1.1755955680954322,-0.6391573879009614],[0.8261045118797978,1.2664937496940132,-0.0019655303066660745]]}
+NAT {"end":6692,"inputKeys":["2190:a","3420:x"],"pending":{"actor":"Sal","what":"start_hand"},"row":{"id":"bought.1","p":[-0.18,0.771,0.02],"v":[0.8101042226195452,0,0.6797581544152174]},"shopMs":28.12624700000015,"priorShopMedianMs":0.13601899999957823,"priorShopP95Ms":0.16473000000041793,"same":true}
+NAT {"t":6693,"ms":2.9205300000012357,"shopMs":0.36226299999907496,"n":138,"active":27,"first":[["card.1","air",true,false],["card.6","air",true,false],["card.7","air",true,false]],"paths":26,"gather":26,"man":0,"holds":[null,null],"R":[-0.5504,0.79,0.1689],"L":[-0.5496,0.79,-0.1711],"heads":[[-0.7600155078676731,1.3066744679984974,-0.003047644185019901],[-0.0033202768960340166,1.1755955680954322,-0.6391573879009614],[0.8261045118797978,1.2664937496940132,-0.0019655303066660745]]}
+NAT {"t":6693,"p":[-0.1672810646216531,0.8275,0.030672453984938525],"q":[-0.03673399322515173,0.9261138291968792,0.09615658226584702,-0.36292933306496383],"v":[0.7474800893945688,0,0.6272102673233428],"where":"table","asleep":false,"ev":[]}
+NAT {"t":6719,"p":[-0.1510010090381349,0.8275,0.04433304262061426],"q":[0,-0.929099295276141,0,0.36983036586707974],"v":[0,0,0],"where":"table","asleep":true,"ev":[]}
+NAT {"rest":6719,"id":"bought.1","p":[-0.1510010090381349,0.8275,0.04433304262061426],"on":"felt","ready":true,"drift":0.002131373580835705,"peakPaths":26,"maxStep":0.058889070218667856,"miss":0.3421445058151005,"orders":1}
+NAT {"rest":6719,"grip":6791,"held":"bought.1","blend":1,"skipped":[],"orders":1}
+
+ ✓ |unit| tests/B16811/natural.test.ts > stock live hands seed 409: classify Vince's real return through rest 10006ms
+stdout | tests/B16811/natural.test.ts > stock live hands seed 613: classify Vince's real return through rest
+NAT {"seed":613,"initial":{"n":137,"active":0,"first":[],"paths":0,"gather":0,"man":0,"holds":[null,null]},"standIns":[]}
+NAT {"served":1084,"id":"bought.1","p":[0.22,0.8275,0.13],"where":"table","orders":[],"pending":{"actor":"You","what":"ante"}}
+NAT {"at":1334,"grip":"bought.1","skipped":[]}
+NAT {"aim":1335,"n":1,"sprays":["use.hairspray.spray.vince"],"held":"bought.1"}
+NAT {"aim":1695,"n":2,"sprays":["use.hairspray.spray.vince","use.hairspray.spray.vince"],"held":"bought.1"}
+NAT {"taken":2125,"id":"bought.1","held":"bought.1"}
+NAT {"aim":2055,"n":3,"sprays":["use.hairspray.spray.vince","use.hairspray.spray.vince","use.hairspray.spray.vince"],"held":"bought.1"}
+NAT {"t":5369,"endedBy":"showdown","winners":["Donnie"]}
+NAT {"end":5944,"phase":"beforeShop","hand":[-0.5504,0.79,0.1689],"plan":{"p":[-0.18,0.771,0.02],"v":[0.8101042226195452,0,0.6797581544152174],"freeM":0.38000000000000006,"how":"roll","end":[0.1110968883852117,0.26425929168088497]},"referenceMs":7.807293999998365,"obstacles":85,"n":138,"active":0,"first":[],"paths":0,"gather":0,"man":0,"holds":[null,null],"R":[-0.5504,0.79,0.1689],"L":[-0.5496,0.79,-0.1711],"heads":[[-0.8230820951006761,1.3254327499672682,0.03174898499968888],[-0.003320276896034018,1.176699827148341,-0.6391573879009614],[0.8692404449475907,1.2667752181232559,0.007571382890128424]],"can":{"id":"bought.1","kind":"hairspray","where":"away","q":[-0.03488699050223408,0.919783649594629,0.10296537196831866,-0.3770663973460214],"owner":"You","tip":false},"shop":{"kept":[["bought.1",true]],"bought":[{"uid":"bought.1","item":"hairspray","tick":1084}],"serve":null,"ball":0,"dart":0,"back":0,"jolt":0}}
+NAT {"t":5944,"ms":51.33999100000074,"shopMs":40.338379000000714,"n":138,"active":0,"first":[],"paths":0,"gather":0,"man":0,"holds":[null,null],"R":[-0.5504,0.79,0.1689],"L":[-0.5496,0.79,-0.1711],"heads":[[-0.8230820951006761,1.3254327499672682,0.03174898499968888],[-0.003320276896034018,1.176699827148341,-0.6391573879009614],[0.8692404449475907,1.2667752181232559,0.007571382890128424]]}
+NAT {"end":5944,"inputKeys":["2220:a","3510:a","4290:d","4800:a","5190:s"],"pending":{"actor":"Sal","what":"start_hand"},"row":{"id":"bought.1","p":[-0.18,0.771,0.02],"v":[0.8101042226195452,0,0.6797581544152174]},"shopMs":40.338379000000714,"priorShopMedianMs":0.12594000000171945,"priorShopP95Ms":0.1460189999997965,"same":true}
+NAT {"t":5945,"ms":3.3946910000013304,"shopMs":0.42471000000296044,"n":138,"active":27,"first":[["card.0","air",true,false],["card.2","air",true,false],["card.4","air",true,false]],"paths":26,"gather":26,"man":0,"holds":[null,null],"R":[-0.5504,0.79,0.1689],"L":[-0.5496,0.79,-0.1711],"heads":[[-0.8230820951006761,1.3254327499672682,0.03174898499968888],[-0.003320276896034018,1.176699827148341,-0.6391573879009614],[0.8700564143947699,1.266690376652732,0.007597596342736922]]}
+NAT {"t":5945,"p":[-0.1672810646216531,0.8275,0.030672453984938525],"q":[-0.03488699050223408,0.919783649594629,0.10296537196831866,-0.3770663973460214],"v":[0.7474800893945688,0,0.6272102673233428],"where":"table","asleep":false,"ev":[]}
+NAT {"t":5971,"p":[-0.1510010090381349,0.8275,0.04433304262061426],"q":[0,-0.9230014762253012,0,0.38479640705951873],"v":[0,0,0],"where":"table","asleep":true,"ev":[]}
+NAT {"rest":5971,"id":"bought.1","p":[-0.1510010090381349,0.8275,0.04433304262061426],"on":"felt","ready":true,"drift":0.03703429710320465,"peakPaths":26,"maxStep":0.058889070218667856,"miss":0.3421445058151005,"orders":1}
+NAT {"rest":5971,"grip":6046,"held":"bought.1","blend":1,"skipped":[],"orders":1}
+
+ ✓ |unit| tests/B16811/natural.test.ts > stock live hands seed 613: classify Vince's real return through rest 8173ms
+ ✓ |unit| tests/tools.room.test.ts > the mixer's own fold (foldOf) > gives the plain sum of the feed with each ear, cut to the feed's length, and nothing for a silent feed 16ms
+ ✓ |unit| tests/tools.room.test.ts > M36's room in the mix (renderMix with the game's two ears) > reads the game's ears and says so 1ms
+ ✓ |unit| tests/tools.room.test.ts > M36's room in the mix (renderMix with the game's two ears) > holds the tail of a test click against mix.roomTailBelowDryDb within mix.roomTailToleranceDb 55ms
+ ✓ |unit| tests/tools.room.test.ts > M36's room in the mix (renderMix with the game's two ears) > gives the same samples as the game's own roomFold 124ms
+ ✓ |unit| tests/tools.room.test.ts > M36's room in the mix (renderMix with the game's two ears) > feeds a plain sound before its place and before its fall with distance: near, far and with no place, the tail is the same 1030ms
+ ✓ |unit| tests/tools.room.test.ts > M36's room in the mix (renderMix with the game's two ears) > says a placed click in numbers by its own fold (mixerRoomOf): the game's tail, the same in both ears wherever the click is 707ms
+ ✓ |unit| tests/tools.room.test.ts > M36's room in the mix (renderMix with the game's two ears) > feeds a voice, and leaves a bed dry 743ms
+ ✓ |unit| tests/tools.room.test.ts > M36's room in the mix (renderMix with the game's two ears) > stops on ears that are not two of one length 1ms
+ ✓ |unit| tests/talk.heldolder.test.ts > an older held line and the same man's newer line (B12376) > THE TICK: the newer line starts on the tick the older one ends by the night; the older one's file lands on that tick: it is not started, the newer runs untouched, and it is counted late 137ms
+ ✓ |unit| tests/talk.heldolder.test.ts > an older held line and the same man's newer line (B12376) > KEPT: the older one's file lands 30 ticks after the newer started: not started, counted late once, the newer untouched 9ms
+ ✓ |unit| tests/talk.heldolder.test.ts > an older held line and the same man's newer line (B12376) > KEPT: a held line with nothing newer under its key starts once at its own first sample when its file lands 8ms
+ ✓ |unit| tests/talk.heldolder.test.ts > an older held line and the same man's newer line (B12376) > KEPT: the same key only: another man's line starting lets a held line be; both are started, neither ended 9ms
+ ✓ |unit| tests/talk.heldolder.test.ts > an older held line and the same man's newer line (B12376) > KEPT: the newer line held too: it takes the key, and when both files land it alone starts, once, at its first sample 8ms
+ ✓ |unit| tests/talk.heldolder.test.ts > an older held line and the same man's newer line (B12376) > KEPT, THE TAIL: the older one's file lands one tick before the newer row: it starts at its first sample, and the newer waits by its lag and then starts 9ms
+ ✓ |unit| tests/tools.cardswhole.test.ts > a card is whole only when no word of it was cut or ran past an edge > a card whose words fit is whole 61ms
+ ✓ |unit| tests/tools.cardswhole.test.ts > a card is whole only when no word of it was cut or ran past an edge > a block cut at its last row is shortened, and the place is named 294ms
+ ✓ |unit| tests/tools.cardswhole.test.ts > a card is whole only when no word of it was cut or ran past an edge > a foot that needs more than its two rows is shortened: before, its third row was dropped and nothing said so 103ms
+ ✓ |unit| tests/tools.cardswhole.test.ts > a card is whole only when no word of it was cut or ran past an edge > a title, a top line or a caption's row wider than the card is shortened 202ms
+ ✓ |unit| tests/tools.cardswhole.test.ts > a card is whole only when no word of it was cut or ran past an edge > a block marked runOn is never shortened: it goes on, and a tool with one picture a card then says so 867ms
+ ✓ |unit| tests/tools.cardswhole.test.ts > a card is whole only when no word of it was cut or ran past an edge > cardsWholeOf: every card unshortened and on one picture; a drawing of no card is not whole 0ms
+ ✓ |unit| tests/tools.cardswhole.test.ts > the test talking and the radio sampler draw their cards whole, and check it > tools/talkreview.mjs: both of its videos through drawCardsWhole, each with the check cardsWhole 1ms
+ ✓ |unit| tests/tools.cardswhole.test.ts > the test talking and the radio sampler draw their cards whole, and check it > tools/radiosampler.mjs: its video through drawCardsWhole, with the check cardsWhole 0ms
+ ✓ |unit| tests/tools.cardswhole.test.ts > the test talking and the radio sampler draw their cards whole, and check it > a failed check stops the file: neither tool hands on a video whose check did not pass 1ms
+ ✓ |unit| tests/tools.cardswhole.test.ts > the cards' list beside a video of test talking and of the radio > names the film, counts the cards and the seconds, and says which tool made it 0ms
+ ✓ |unit| tests/tools.cardswhole.test.ts > the cards' list beside a video of test talking and of the radio > has one line a card in the order played, with the second it comes up and how long it is up 1ms
+ ✓ |unit| tests/tools.cardswhole.test.ts > the cards' list beside a video of test talking and of the radio > ends with the film's last second: the cards' frames summed, no more and no less 0ms
+ ✓ |unit| tests/tools.cardswhole.test.ts > the cards' list beside a video of test talking and of the radio > each of the two tools writes it where it makes a video: the radio once, the test talking twice 1ms
+ ✓ |unit| tests/B16653/return-draw.test.ts > rough: hairspray remains visible on each release tick 68ms
+ ✓ |unit| tests/B16653/return-draw.test.ts > rough: dice remains visible on each release tick 35ms
+ ✓ |unit| tests/B16653/return-draw.test.ts > film: hairspray remains visible on each release tick 15ms
+ ✓ |unit| tests/B16653/return-draw.test.ts > film: dice remains visible on each release tick 22ms
+ ✓ |unit| tests/B16653/return-draw.test.ts > a stale back cannot override a live row or invent a missing or ambiguous purchase 15ms
+ ✓ |unit| tests/B16653/return-draw.test.ts > does not take over ball returns or override a full drawer 106ms
+stdout | tests/B16788/lead.test.ts > A4.07 gives its fixed cross-moment answer a head start
+{
+  head: [32m'A4.07'[39m,
+  reply: [32m'A4.09'[39m,
+  leadTicks: [33m124[39m,
+  ready: [33mtrue[39m,
+  decoded: [ [32m'decode-test'[39m, [32m'E1.04'[39m, [32m'A4.07'[39m, [32m'A4.09'[39m ],
+  starts: [
+    { when: [33m1.6666666666666667[39m, offset: [33m0[39m },
+    { when: [33m3.7333333333333334[39m, offset: [33m0[39m }
+  ],
+  waiting: [33m0[39m
+}
+
+stdout | tests/B16788/lead.test.ts > A10.22 gives its fixed cross-moment answer a head start
+{
+  head: [32m'A10.22'[39m,
+  reply: [32m'A10.22a'[39m,
+  leadTicks: [33m195[39m,
+  ready: [33mtrue[39m,
+  decoded: [ [32m'decode-test'[39m, [32m'E1.04'[39m, [32m'A10.22'[39m, [32m'A10.22a'[39m ],
+  starts: [
+    { when: [33m1.6666666666666667[39m, offset: [33m0[39m },
+    { when: [33m4.916666666666667[39m, offset: [33m0[39m }
+  ],
+  waiting: [33m0[39m
+}
+
+ ✓ |unit| tests/B16788/lead.test.ts > A4.07 gives its fixed cross-moment answer a head start 142ms
+ ✓ |unit| tests/B16788/lead.test.ts > A10.22 gives its fixed cross-moment answer a head start 5ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: full 4ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: cut 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: silent 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: capture 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: hidden 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: stand 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: other 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > does not choose an answer for A12.09 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > does not choose an answer for A13.01 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > a speculative large result cannot displace the opener or poison readiness 4ms
+ ✓ |unit| tests/B16788/lead.test.ts > a speculative reject result cannot displace the opener or poison readiness 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > a pending decode joins actual demand once without holding the page 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > ordinary demand takes its space back before any real line is evicted 3ms
+ ✓ |unit| tests/B16436/frozen-graph.test.ts > frozen exits renew only sound history, guard=true 504ms
+ ✓ |unit| tests/B16436/frozen-graph.test.ts > frozen exits renew only sound history, guard=false 3ms
+ ✓ |unit| tests/B16436/frozen-graph.test.ts > frozen exits renew only sound history, guard=curve 256ms
+ ✓ |unit| tests/B16436/frozen-graph.test.ts > frozen exits renew only sound history, guard=limiter 3ms
+ ✓ |unit| tests/B16436/frozen-graph.test.ts > late joins on sit; stale processor error ignored, active failure drops to current curve 3ms
+ ✓ |unit| tests/B16436/frozen-graph.test.ts > replacement constructor failure uses the fresh fixed curve 88ms
+ ✓ |unit| tests/B16436/frozen-graph.test.ts > retirement ends processing, fresh sample zero emerges at exactly the normal 240-frame delay 3ms
+ ✓ |unit| tests/livesound.visibility.test.ts > the live desktop audio clock > leaves capture, the lobby, and a context suspended elsewhere alone 134ms
+ ✓ |unit| tests/livesound.visibility.test.ts > the live desktop audio clock > keeps the graph, cursor, live sources and player, even on duplicate events 21ms
+ ✓ |unit| tests/livesound.visibility.test.ts > the live desktop audio clock > waits for a pending Sit down, but not after cancellation 15ms
+ ✓ |unit| tests/livesound.visibility.test.ts > the live desktop audio clock > coalesces show/hide behind a suspend, then a hide behind a resume 4ms
+ ✓ |unit| tests/livesound.visibility.test.ts > the live desktop audio clock > restores a late pause only if still seated and visible 8ms
+ ✓ |unit| tests/livesound.visibility.test.ts > the live desktop audio clock > never resumes after shutdown, even with a return in flight 0ms
+ ✓ |unit| tests/livesound.visibility.test.ts > the live desktop audio clock > does not own a rejected pause; retries a refused resume in the next visible press 5ms
+stdout | tests/B16432/frozen-seat.test.ts > no old watch path at the next press, even before drawing a fresh log
+previous watch { at: [33m1.01[39m, stopped: [33m1.01[39m, routed: [33mfalse[39m }
+
+stdout | tests/B16432/frozen-seat.test.ts > no pending duck release from the last seat, dry and wet; radio untouched
+fading voice {
+  at: [33m1.21[39m,
+  stopped: [33m1.21[39m,
+  routed: [33mfalse[39m,
+  dryWet: [
+    { kind: [32m'set'[39m, value: [33m1[39m, time: [33m1.21[39m },
+    { kind: [32m'set'[39m, value: [33m1[39m, time: [33m1.21[39m }
+  ]
+}
+
+stdout | tests/B16432/frozen-seat.test.ts > disconnects a falling radio gap and the scheduled cassette hiss before it can begin
+handoff { when: [33m1[39m, offset: [33m1[39m } [33m1.2[39m [33mfalse[39m
+handoff { when: [33m1.25[39m, offset: [33m1[39m } [33m1.2[39m [33mfalse[39m
+
+ ✓ |unit| tests/B16432/frozen-seat.test.ts > no old watch path at the next press, even before drawing a fresh log 149ms
+ ✓ |unit| tests/B16432/frozen-seat.test.ts > no pending duck release from the last seat, dry and wet; radio untouched 6ms
+ ✓ |unit| tests/B16432/frozen-seat.test.ts > disconnects a falling radio gap and the scheduled cassette hiss before it can begin 4ms
+ ✓ |unit| tests/B16432/frozen-seat.test.ts > pause without departing keeps the source; running stand keeps the normal fade 3ms
+stdout | tests/B16784/wake.test.ts > retires a future reply before a trusted wake: stop
+{
+  reason: [32m'stop'[39m,
+  tick: [33m127[39m,
+  scheduled: [33m2.3[39m,
+  stopped: [33m2.066666666666667[39m,
+  connected: [33mfalse[39m
+}
+
+ ✓ |unit| tests/B16784/wake.test.ts > retires a future reply before a trusted wake: stop 128ms
+stdout | tests/B16784/wake.test.ts > retires a future reply before a trusted wake: replace
+{
+  reason: [32m'replace'[39m,
+  tick: [33m127[39m,
+  scheduled: [33m2.3[39m,
+  stopped: [33m2.066666666666667[39m,
+  connected: [33mfalse[39m
+}
+
+stdout | tests/B16784/wake.test.ts > retires a future reply before a trusted wake: silent
+{
+  reason: [32m'silent'[39m,
+  tick: [33m127[39m,
+  scheduled: [33m2.3[39m,
+  stopped: [33m2.066666666666667[39m,
+  connected: [33mfalse[39m
+}
+
+stdout | tests/B16784/wake.test.ts > retires a future reply before a trusted wake: natural
+{
+  reason: [32m'natural'[39m,
+  tick: [33m210[39m,
+  scheduled: [33m2.3[39m,
+  stopped: [33m2.066666666666667[39m,
+  connected: [33mfalse[39m
+}
+
+ ✓ |unit| tests/B16784/wake.test.ts > retires a future reply before a trusted wake: replace 3ms
+ ✓ |unit| tests/B16784/wake.test.ts > retires a future reply before a trusted wake: silent 2ms
+ ✓ |unit| tests/B16784/wake.test.ts > retires a future reply before a trusted wake: natural 2ms
+ ✓ |unit| tests/B16784/wake.test.ts > checks a pending frame on refusal, not before, without needing another draw 2ms
+ ✓ |unit| tests/B16784/wake.test.ts > keeps a valid frozen reply through a mismatched stop and refused resume 2ms
+ ✓ |unit| tests/B16784/wake.test.ts > does not retire a started held word on the frozen clock 2ms
+ ✓ |unit| tests/B16784/wake.test.ts > normal running cancellation still removes the pending reply 1ms
+ ✓ |unit| tests/B16810/review-levels.test.ts > review levels after the final peak hold > reports one signed difference for each row, not each take, while keeping the old class reference 3ms
+ ✓ |unit| tests/B16810/review-levels.test.ts > review levels after the final peak hold > uses a sound's row, not its piece name, and never applies the game's trim to the dry mix 584ms
+ ✓ |unit| tests/B16810/review-levels.test.ts > review levels after the final peak hold > keeps untrimmed rows in the record without claiming a seat measurement 0ms
+ ✓ |unit| tests/B16810/review-levels.test.ts > review levels after the final peak hold > never claims a target when LUFS is unavailable (held: true) 0ms
+ ✓ |unit| tests/B16810/review-levels.test.ts > review levels after the final peak hold > never claims a target when LUFS is unavailable (held: false) 0ms
+ ✓ |unit| tests/B16810/review-levels.test.ts > review levels after the final peak hold > reports the click's actual energy ratio, not the tolerance or the requested value 172ms
+ ✓ |unit| tests/B16810/review-levels.test.ts > review levels after the final peak hold > lays out the real sampler openings and room footer without shortening any of them 296ms
+ ✓ |unit| tests/B16812/expiry.test.ts > keeps the explicit fade when a cut and natural boundary share a draw 183ms
+stdout | tests/B16812/expiry.test.ts > retires natural speech at the decoded boundary before external recovery, releasing both duck paths
+{
+  state: [32m'interrupted'[39m,
+  at: [33m1.25[39m,
+  boundary: [33m190[39m,
+  stopped: [33m1.25[39m,
+  routed: [33mfalse[39m,
+  keys: [],
+  dryWet: [
+    { kind: [32m'ramp'[39m, value: [33m1[39m, time: [33m1.33[39m },
+    { kind: [32m'ramp'[39m, value: [33m1[39m, time: [33m1.33[39m }
+  ]
+}
+
+ ✓ |unit| tests/B16812/expiry.test.ts > retires natural speech at the decoded boundary before external recovery, releasing both duck paths 11ms
+ ✓ |unit| tests/B16812/expiry.test.ts > retires only the expired occurrence when a fresh play takes the same key on its boundary 8ms
+ ✓ |unit| tests/B16812/expiry.test.ts > keeps the original source: held 7ms
+ ✓ |unit| tests/B16812/expiry.test.ts > keeps the original source: suspended 9ms
+ ✓ |unit| tests/B16812/expiry.test.ts > keeps the original source: running 6ms
+ ✓ |unit| tests/B16812/expiry.test.ts > keeps the original source: early 5ms
+stdout | tests/B16808/interrupted.test.ts > external interruption at departure, zero elapsed audio time, same night=false
+{
+  sameNight: [33mfalse[39m,
+  at: [33m1.25[39m,
+  stopped: [33m1.25[39m,
+  routed: [33mfalse[39m,
+  close: { kind: [32m'set'[39m, value: [33m0[39m, time: [33m1.25[39m },
+  reopen: [
+    { kind: [32m'set'[39m, value: [33m0[39m, time: [33m1.25[39m },
+    { kind: [32m'ramp'[39m, value: [33m1[39m, time: [33m1.75[39m }
+  ],
+  history: [ [33mfalse[39m, [33mfalse[39m, [33mfalse[39m ],
+  processors: [33m2[39m
+}
+
+stdout | tests/B16808/interrupted.test.ts > external interruption at departure, zero elapsed audio time, same night=true
+{
+  sameNight: [33mtrue[39m,
+  at: [33m1.25[39m,
+  stopped: [33m1.25[39m,
+  routed: [33mfalse[39m,
+  close: { kind: [32m'set'[39m, value: [33m0[39m, time: [33m1.25[39m },
+  reopen: [
+    { kind: [32m'set'[39m, value: [33m0[39m, time: [33m1.25[39m },
+    { kind: [32m'ramp'[39m, value: [33m1[39m, time: [33m1.75[39m }
+  ],
+  history: [ [33mfalse[39m, [33mfalse[39m, [33mfalse[39m ],
+  processors: [33m2[39m
+}
+
+ ✓ |unit| tests/B16808/interrupted.test.ts > external interruption at departure, zero elapsed audio time, same night=false 145ms
+ ✓ |unit| tests/B16808/interrupted.test.ts > external interruption at departure, zero elapsed audio time, same night=true 4ms
+ ✓ |unit| tests/B16808/interrupted.test.ts > a running departure keeps the ordinary fade and history 3ms
+ ✓ |unit| tests/B16808/interrupted.test.ts > departure does not rebuild or try to reopen a closed context 3ms
+stdout | tests/B16798/follow.test.ts > moves the same attached private panner; gaps hold, recovery follows, pause detaches
+{"initial":[0.2,1.1,-0.4],"positions":[[0.31,1.16,-0.42],[0.31,1.16,-0.42],[0.31,1.16,-0.42],[0.31,1.16,-0.42],[0.31,1.16,-0.42],[0.27,1.09,-0.38]],"detached":[0.27,1.09,-0.38],"connected":false}
+
+ ✓ |unit| tests/B16798/follow.test.ts > moves the same attached private panner; gaps hold, recovery follows, pause detaches 151ms
+ ✓ |unit| tests/B16798/follow.test.ts > does not borrow a mouth for {"source":"Sal.mouth"} 3ms
+ ✓ |unit| tests/B16798/follow.test.ts > does not borrow a mouth for {"source":null} 3ms
+ ✓ |unit| tests/B16798/follow.test.ts > does not borrow a mouth for {"source":"Donnie.mouth.extra"} 3ms
+ ✓ |unit| tests/B16798/follow.test.ts > does not borrow a mouth for {"key":"gesture:Donnie.extra"} 3ms
+ ✓ |unit| tests/B16798/follow.test.ts > does not borrow a mouth for {"key":"gesture:Sal"} 3ms
+ ✓ |unit| tests/B16798/follow.test.ts > does not borrow a mouth for {"key":"room:Donnie"} 3ms
+ ✓ |unit| tests/B16798/follow.test.ts > a logged lookalike is not the private offer 4ms
+ ✓ |unit| tests/B16798/follow.test.ts > an explicit set detaches the private place 3ms
+stdout | tests/shop.kept.test.ts > keptAt(row, tick) > goes without a jump: no tick's step is over 25 mm, the first and the last step of each leg are the smallest, and it is on the straight line of its leg
+MEASURE the kept thing's largest step 18.8 mm a tick (1.13 m/s)
+
+ ✓ |unit| tests/shop.kept.test.ts > keptAt(row, tick) > is the source to the tick it was taken, the lead's catch place 48 ticks on, its rest from 116 ticks on, and the same answer twice 3ms
+ ✓ |unit| tests/shop.kept.test.ts > keptAt(row, tick) > goes without a jump: no tick's step is over 25 mm, the first and the last step of each leg are the smallest, and it is on the straight line of its leg 2ms
+ ✓ |unit| tests/shop.kept.test.ts > keptAt(row, tick) > a row with no place it was taken from, or a tick that is no number, is at its rest 0ms
+ ✓ |unit| tests/shop.kept.test.ts > where it rests > the first on the rail at his far side, (-0.459, felt + 0.05, -0.321): over the rail, 1.3 m from the player's seat, nearer Vince's seat than any other; each further one 8 degrees on toward Sal and 70 mm or more from the last 1ms
+ ✓ |unit| tests/shop.kept.test.ts > the drawer's list > a kept thing that is away in the table is put in the list at keptAt of the tick drawn, still and in no hand; one not away, one in the list already, or a full list: not put 1ms
+
+ Test Files  25 passed (25)
+      Tests  291 passed (291)
+   Start at  17:50:21
+   Duration  118.90s (transform 4.82s, setup 0ms, import 33.21s, tests 81.46s, environment 2ms)
+
+
+real	2m1.500s
+user	2m40.240s
+sys	0m8.046s
+vitest rc=0
+2026-12-21T10:52:20MST
+free=8317263872 projected=1 GiB
+955273a9832406cf65a41f410c07c4dd4d153f99
+eaf4a8d8efc4d9f0d0210d042dacd3960d7237cb
+clean
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+combined rc=0
