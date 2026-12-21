@@ -1,0 +1,64 @@
+{"ms":0,"event":"disk","free":12200267776}
+{"ms":50,"event":"pin","repo":"dev","pin":"3621e09e0629250c6bf2147fc239e8b9a985725f","tree":"d4ed67c608e363686626dd885d42b41a678a3171"}
+{"ms":96,"event":"pin","repo":"cece","pin":"cece056a0cf90915b5db718778a6035ee3182cf6","tree":"7ae22a67a48c0a6f40cfacb523113a6811a54023"}
+{"ms":464,"event":"site","id":"active","count":131,"sum":"5bc74ad80b969180d627a0bf38750661e6a337f5ebfd23834d5feb091581e427"}
+{"ms":869,"event":"site","id":"rollback","count":212,"sum":"7599d27db9aa7f9973d9e600701377ac9c2a0497b4995767d79245c67b98aab8"}
+{"ms":872,"event":"listen","origin":"http://127.0.0.1:<port>"}
+{"ms":872,"event":"disk","free":12200263680}
+{"ms":1143,"event":"browser","version":"159.0.8154.6"}
+{"ms":1151,"event":"served","seq":1,"epoch":"open","id":"active","p":"index.html","ok":true}
+{"ms":1599,"event":"served","seq":34,"epoch":"open","id":"active","p":"baked/manifest.json","ok":true}
+{"ms":1674,"event":"served","seq":46,"epoch":"open","id":"active","p":"audio/manifest.json","ok":true}
+{"ms":1833,"event":"served","seq":67,"epoch":"open","id":"active","p":"packs/manifest.json","ok":true}
+{"ms":10924,"event":"first-button","seq":105,"epoch":"open","state":"first","seat":false,"hidden":true,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand","controller":false,"registered":0,"cacheKeys":[],"focus":"BODY","entry":"/assets/index-DOftMSVX.js"}
+{"ms":24051,"event":"seated","seq":105,"epoch":"sit","state":"seated","seat":true,"hidden":true,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand | Donnie: There he is!","controller":false,"registered":0,"cacheKeys":[],"focus":"BODY","entry":"/assets/index-DOftMSVX.js"}
+{"ms":24052,"event":"switch","seq":105,"pointer":"rollback"}
+{"ms":24108,"event":"hud-open","seq":105,"epoch":"seated-switch","state":"seated","seat":true,"hidden":false,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand | Donnie: There he is!","controller":false,"registered":0,"cacheKeys":[],"focus":"BODY","entry":"/assets/index-DOftMSVX.js"}
+{"ms":24108,"event":"disk","free":12198371328}
+{"ms":31178,"event":"still","name":"01-seated","sha":"9128357f423c79861e2899662b77724feb1a2bf503c62723e3b0526b2776f183"}
+{"ms":31180,"event":"hud","seq":105,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand | Donnie: There he is!"}
+{"ms":64302,"event":"hud","seq":105,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand | Donnie: Guys, this is my buddy I was telling you about."}
+{"ms":160641,"event":"hud","seq":105,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand"}
+{"ms":166663,"event":"hud","seq":105,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand | Sal: The one with the money?"}
+{"ms":205820,"event":"hud","seq":105,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand"}
+{"ms":240436,"event":"hud","seq":105,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand | Donnie: The one who... yeah, that one."}
+{"ms":345813,"event":"hud","seq":105,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand"}
+{"ms":356339,"event":"hud","seq":105,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand | Sal: Sit! You're sitting, good."}
+{"ms":439075,"event":"hud","seq":105,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand | Sal: I'm Sal — my bar, my table, my deck."}
+{"ms":576064,"event":"hud","seq":105,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand"}
+{"ms":586601,"event":"hud","seq":105,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand | Sal: That's Vince."}
+{"ms":621203,"event":"hud","seq":105,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand"}
+{"ms":651308,"event":"hud","seq":105,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand | Vince: Pal."}
+{"ms":679885,"event":"hud","seq":105,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand"}
+{"ms":685905,"event":"hud","seq":105,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand | Sal: The kid you know. Sorry about that."}
+{"ms":776156,"event":"hud","seq":105,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand"}
+{"ms":833316,"event":"hud","seq":105,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand | Donnie: Uncle Sal!"}
+{"ms":875438,"event":"hud","seq":105,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand"}
+{"ms":904027,"event":"hud","seq":105,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand | Sal: Kid, your friend got a name?"}
+{"ms":973240,"event":"hud","seq":105,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand"}
+{"ms":1001825,"event":"hud","seq":105,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand | Donnie: Sure he's got a name."}
+{"ms":1049971,"event":"hud","seq":105,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand"}
+{"ms":1083051,"event":"hud","seq":105,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand | Vince: What is it?"}
+{"ms":1114636,"event":"hud","seq":105,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand"}
+{"ms":1207896,"event":"hud","seq":105,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand | Donnie: I just call him pal."}
+{"ms":1266552,"event":"hud","seq":105,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand"}
+{"ms":1277093,"event":"hud","seq":105,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand | Sal: New guy it is."}
+{"ms":1281601,"event":"no-ante","seq":105}
+{"ms":1281659,"event":"hud-closed","seq":105,"epoch":"seated-switch","state":"seated","seat":true,"hidden":true,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand | Sal: New guy it is.","controller":false,"registered":0,"cacheKeys":[],"focus":"BODY","entry":"/assets/index-DOftMSVX.js"}
+{"ms":1281662,"event":"before-reload","seq":105,"epoch":"seated-switch","state":"seated","seat":true,"hidden":true,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand | Sal: New guy it is.","controller":false,"registered":0,"cacheKeys":[],"focus":"BODY","entry":"/assets/index-DOftMSVX.js"}
+{"ms":1281662,"event":"reload","seq":105}
+{"ms":1281682,"event":"served","seq":106,"epoch":"reload","id":"rollback","p":"index.html","ok":true}
+{"ms":1283756,"event":"served","seq":139,"epoch":"reload","id":"rollback","p":"baked/manifest.json","ok":true}
+{"ms":1283848,"event":"served","seq":151,"epoch":"reload","id":"rollback","p":"audio/manifest.json","ok":true}
+{"ms":1284006,"event":"served","seq":172,"epoch":"reload","id":"rollback","p":"packs/manifest.json","ok":true}
+{"ms":1294118,"event":"restored-button","seq":210,"epoch":"reload","state":"first","seat":false,"hidden":true,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand","controller":false,"registered":0,"cacheKeys":[],"focus":"BODY","entry":"/assets/index-CaPWXlub.js"}
+{"ms":1304953,"event":"restored-seat","seq":210,"epoch":"resit","state":"seated","seat":true,"hidden":false,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand","controller":false,"registered":0,"cacheKeys":[],"focus":"BODY","entry":"/assets/index-CaPWXlub.js"}
+{"ms":1304953,"event":"disk","free":12190617600}
+{"ms":1312101,"event":"still","name":"04-restored","sha":"e24c4ba13bf269ed1ddc3dbaa409653f2aebe5a86ee6efb4859ff40b5c1a7f6f"}
+{"ms":1312104,"event":"restored-final","seq":210,"epoch":"resit","state":"seated","seat":true,"hidden":false,"hud":"Hand 0, none | pot $0 | you $200 | Sal: start hand | Donnie: There he is!","controller":false,"registered":0,"cacheKeys":[],"focus":"BODY","entry":"/assets/index-CaPWXlub.js"}
+{"ms":1315161,"event":"summary","external":0,"miss":0,"seq":210}
+{"ms":1315241,"event":"pin","repo":"dev","pin":"3621e09e0629250c6bf2147fc239e8b9a985725f","tree":"d4ed67c608e363686626dd885d42b41a678a3171"}
+{"ms":1315303,"event":"pin","repo":"cece","pin":"cece056a0cf90915b5db718778a6035ee3182cf6","tree":"7ae22a67a48c0a6f40cfacb523113a6811a54023"}
+{"ms":1315683,"event":"site","id":"active","count":131,"sum":"5bc74ad80b969180d627a0bf38750661e6a337f5ebfd23834d5feb091581e427"}
+{"ms":1316093,"event":"site","id":"rollback","count":212,"sum":"7599d27db9aa7f9973d9e600701377ac9c2a0497b4995767d79245c67b98aab8"}
+{"ms":1316093,"event":"done"}
