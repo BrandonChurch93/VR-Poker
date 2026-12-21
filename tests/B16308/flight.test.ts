@@ -7,6 +7,7 @@ import { makeWorldTake, worldAt, type WorldTake } from "../../src/capture/worldt
 import { presetOfGag, SHOP_GAGS } from "../../src/shop/gags";
 import { rocketPoseAt, shopRocketOf, type ShopRocket } from "../../src/shop/rocket";
 import { createSound } from "../../src/sound/index";
+import { TUNING } from "../../src/sound/tuning";
 import { FakeAudio, FakeBuffer, FakePanner, fakeSite, settle } from "../../src/sound/testing/fake-audio";
 import { readTheList } from "../../src/sound/testing/listread";
 // @ts-expect-error JavaScript command
@@ -98,6 +99,14 @@ it("follows both one-shots to landing without reviving skipped one-shots on a la
     pans.forEach((p,i)=>errors[i]=Math.max(errors[i],distance(p.at,point(t))));
     if ([1,24,107,179,180].includes(t)) console.info(JSON.stringify({t,drawn:point(t),live:pans.map(p=>p.at)}));
   }
+  const catchUp = await ear();
+  expect(7/hz).toBeLessThan(TUNING.lateSeconds);
+  catchUp.sync(8);
+  const caught = ids.map(id=>catchUp.pan(id));
+  expect(catchUp.stats().started).toBe(2);
+  expect(caught.map(p=>p.at)).toEqual([point(8),point(8)]);
+  catchUp.sync(24);
+  expect(caught.map(p=>p.at)).toEqual([point(24),point(24)]);
   const seek = await ear();
   seek.sync(107);
   // Late live one-shots are skipped, not sought like an offline excerpt.
