@@ -1,0 +1,18 @@
+TS:0
+
+ RUN  v4.1.12 /home/user/workspace/wrist
+
+stdout | tests/men.handson.test.ts > a bought thing thrown at a man by the hand, and the poker goes on (no press of a use, no gag) > the dice, bought, taken and tossed at Donnie: hands.throw.donnie is said, answered, and the hands go on (1 time)
+MEASURED {"item":"dice","man":"Donnie","event":"hands.throw.donnie","times":1,"stackAfter":null,"track":["1677 air owner You moving hand none at 0.659,0.881,0.120 [1678 hit on Donnie at 0.662,0.877,0.118]","1700 floor owner You moving hand none at 0.588,0.008,0.168 [1700 landed on floor at 0.588,0.008,0.168] [1700 left_table on floor at 0.588,0.008,0.168]","1701 air owner You moving hand none at 0.588,0.037,0.170 [1723 landed on floor at 0.590,0.008,0.222]","1732 floor owner You moving hand none at 0.591,0.008,0.241 [1732 landed on floor at 0.591,0.008,0.241]","1733 air owner You moving hand none at 0.591,0.012,0.242","1736 floor owner You moving hand none at 0.591,0.008,0.247","1743 floor owner You still hand none at 0.591,0.008,0.248 [1743 activity on floor at 0.591,0.008,0.248]"],"tosses":[{"uid":"bought.1","item":"dice","boughtAt":1423,"still":1424,"asked":1544,"held":87,"hitAt":[1676,1677],"heardAt":[1676],"raisedAt":[1676],"throwsHeard":[1676]}],"fromOf":[],"heard":["1676 throw dice.throw_at_man"],"acts":[{"tick":1680,"until":1772,"action":"lean in","variant":0,"of":"hands.throw.donnie"},{"tick":1772,"until":1788,"action":"idle","variant":0,"of":null}],"bought":[{"uid":"bought.1","item":"dice","tick":1423}],"kind":["die"],"buyMoment":"G2.m05","said":["G2.06:line:1434-1678"],"gestures":[{"tick":1676,"id":"brush.donnie","event":"hands.throw.donnie","thing":null,"began":1844}],"thingsAtEnd":["die floor heldBy null owner You"],"temper":[0,1,0],"moves":5,"game":["deal 1 @903","end 1 @4436","deal 2 @5427","end 2 @8384","deal 3 @9394"],"dollars":["hand 1: {\"Donnie\":170,\"You\":180,\"Vince\":270,\"Sal\":170}","hand 2: {\"Donnie\":230,\"You\":170,\"Vince\":260,\"Sal\":130}"],"pairs":[{"end":4436,"deal":5427,"hand":1},{"end":8384,"deal":9394,"hand":2}],"over":false,"at":9395}
+B17026 {"together":87,"hits":[{"id":"bought.1.2","tick":1676},{"id":"bought.1","tick":1677}],"floor":[["bought.1",1699],["bought.1.2",1699]],"sounds":[[1676,"hit.body"],[1699,"dice.floor"]],"answers":[{"tick":1680,"until":1772,"action":"lean in","variant":0,"of":"hands.throw.donnie"}]}
+MEASURED {"item":"peanut","man":"Sal","event":"hands.peanut.sal","times":0,"stackAfter":null,"track":[],"tosses":[],"fromOf":[],"heard":[],"acts":[],"bought":[],"kind":[],"buyMoment":null,"said":[],"gestures":[],"thingsAtEnd":[],"temper":[0],"moves":4,"game":["deal 1 @553","end 1 @3780","deal 2 @4771","end 2 @7728"],"dollars":["hand 1: {\"Donnie\":170,\"You\":190,\"Vince\":270,\"Sal\":170}","hand 2: {\"Donnie\":230,\"You\":180,\"Vince\":260,\"Sal\":130}"],"pairs":[],"over":false,"at":7729}
+
+ ✓ |unit| tests/men.handson.test.ts (18 tests | 17 skipped) 18846ms
+     ✓ the dice, bought, taken and tossed at Donnie: hands.throw.donnie is said, answered, and the hands go on (1 time)  18844ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 17 skipped (18)
+   Start at  20:06:48
+   Duration  23.21s (transform 3.38s, setup 0ms, import 4.20s, tests 18.85s, environment 0ms)
+
+test:0

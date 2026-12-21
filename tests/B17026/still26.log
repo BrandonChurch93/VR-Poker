@@ -1,0 +1,44 @@
+observer 1676 draw 1677 [ 0.8554896142433234, 0, -0.001780415430267062 ] { name: 'donnie.action.idle-at-the-table.1', step: 0, as: 'HOLD' } undefined
+donnie_chain false false 680
+donnie_jacket_body false false 4972
+donnie_jacket_rib false false 3238
+donnie_jeans true false 2970
+donnie_jeans_stitch false false 440
+donnie_pockets false false 316
+donnie_shoes false false 2202
+donnie_skin false false 1450
+donnie_sleeve_stripes false false 1916
+donnie_sleeves false false 2548
+donnie_tee false false 698
+donnie_zipper false false 2880
+eyeball_L false true 434
+eyeball_R false true 434
+hair true false 10542
+head true true 12499
+teeth_upper true true 804
+teeth_lower true true 804
+observer 1888 draw 1889 [ 0.8554896142433234, 0, -0.001780415430267062 ] { name: 'donnie.action.idle-at-the-table.1', step: 0, as: 'HOLD' } {
+  id: 'brush.donnie',
+  event: 'hands.throw.donnie',
+  cue: 1676,
+  until: 2062,
+  since: 1844
+}
+donnie_chain false false 680
+donnie_jacket_body false false 4972
+donnie_jacket_rib false false 3238
+donnie_jeans true false 2970
+donnie_jeans_stitch false false 440
+donnie_pockets false false 316
+donnie_shoes false false 2202
+donnie_skin false false 1450
+donnie_sleeve_stripes false false 1916
+donnie_sleeves false false 2548
+donnie_tee false false 698
+donnie_zipper false false 2880
+eyeball_L false true 434
+eyeball_R false true 434
+hair true false 10542
+head true true 12499
+teeth_upper true true 804
+teeth_lower true true 804

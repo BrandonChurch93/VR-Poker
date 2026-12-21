@@ -138,6 +138,11 @@ const route = (item: string, man: Man, event: string, times: number, stackAfter 
   const track: Track[] = [];
   let tracked = "";
   const tosses: Toss[] = [];
+  // The dice are one purchase and one throw, but two physical things.
+  // Keep identities as well as ticks so losing the lead's hit cannot pass.
+  const dieHits: { id: string; tick: number }[] = [];
+  const firstFloor = new Map<string, number>();
+  let together = 0;
   /** For a peanut and a loose quarter: the id the table wrote on it as where it came from, and the bowl or the roll the hand went to. */
   const fromOf: { uid: string; from: string | null; source: string; led: number }[] = [];
   const dollars: string[] = [];
@@ -176,7 +181,30 @@ const route = (item: string, man: Man, event: string, times: number, stackAfter 
     for (const p of world.hands.presses) if (p.startsWith("shop.use:") || p.startsWith("shop.hands:")) shopPresses.push(p);
     if (now) {
       if (world.hands[side].holds === now.uid) now.held++;
-      for (const h of world.things.happened) if (h.id === now.uid && h.what === "hit" && h.on === man) now.hitAt.push(stepped);
+      if (item !== "dice") {
+        for (const h of world.things.happened) if (h.id === now.uid && h.what === "hit" && h.on === man) now.hitAt.push(stepped);
+      } else {
+        const uid = now.uid, mate = uid + ".2";
+        if (world.hands[side].holds === uid && world.things.list.some(d =>
+          d.id === mate && d.heldBy === side && d.where === "hand" && d.data.with === uid)) together++;
+        for (const h of world.things.happened) {
+          if (h.id !== uid && h.id !== mate) continue;
+          if (h.what === "landed" && h.on === "floor" && !firstFloor.has(h.id)) firstFloor.set(h.id, stepped);
+          if (h.what !== "hit" || h.on !== man) continue;
+          // Not a second payment, house die, unrelated toss or simultaneous
+          // throw from the other hand. Verify the table's joint launch stamp.
+          const hand = world.hands.more[side];
+          expect(hand.lastHeld).toBe(uid);
+          for (const id of [uid, mate]) {
+            const d = world.things.list.find(x => x.id === id);
+            expect(d).toMatchObject({ kind: "die", heldBy: null,
+              data: { bought: uid, pair: uid, throwTick: hand.letGoAt, thrown: true } });
+            if (id === mate) expect(d!.data.pairLaunchTick).toBe(hand.letGoAt);
+          }
+          dieHits.push({ id: h.id, tick: stepped });
+          now.hitAt.push(stepped); // Chronological table contacts, whichever die is first.
+        }
+      }
     }
     for (const l of world.talk.started) said.push({ id: l.lineId, what: l.what, moment: l.momentId, start: l.startTick, end: l.endTick, cut: null });
     for (const l of world.talk.speaking) if (l.cutTick !== null) { const s = said.find(x => x.id === l.lineId && x.start === l.startTick); if (s) s.cut = l.cutTick; }
@@ -311,7 +339,7 @@ const route = (item: string, man: Man, event: string, times: number, stackAfter 
   console.log("MEASURED " + JSON.stringify({ item, man, event, times, stackAfter: item === STACK ? stackAfter : null, track: track.map(x => `${x.tick} ${x.where} owner ${x.owner} ${x.asleep ? "still" : "moving"} hand ${x.hand} at ${x.p.map(v => v.toFixed(3)).join(",")}${x.happened.map(h => ` [${h.tick} ${h.what} on ${h.on} at ${h.at.map(v => v.toFixed(3)).join(",")}]`).join("")}`), tosses, fromOf, heard, acts: acts.filter(a => tosses.some(t => t.heardAt.length > 0 && a.tick >= t.heardAt[0]! - 1 && a.tick < t.heardAt[0]! + 5 * hz)), bought: world.shop.bought.filter(b => b.item === sold), kind: tosses.map(t => world.things.list.find(x => x.id === t.uid)?.kind ?? "gone"),
     buyMoment: buyRow?.moment ?? null, said: said.filter(s => s.moment !== null && (s.moment === row!.moment || s.moment === buyRow?.moment)).map(s => `${s.id}:${s.what}:${s.start}-${s.end}${s.cut === null ? "" : " cut " + s.cut}`),
     gestures: gestures.filter(g => g.event !== null || tosses.some(t => t.heardAt.length > 0 && g.tick >= t.heardAt[0]! && g.tick < t.heardAt[0]! + 5 * hz)), thingsAtEnd: tosses.map(t => { const x = world.things.list.find(y => y.id === t.uid); return x ? `${x.kind} ${String(x.where)} heldBy ${String(x.heldBy)} owner ${String(x.owner)}` : "gone"; }), temper, moves: moves.length, game: game.map(h => `${h.kind === "hand_ended" ? "end" : "deal"} ${h.hand} @${h.tick}`), dollars, pairs, over, at: world.tick }));
-  return { events: night.set.shop.dispatchedEvents().map(e => ({ event: e.event, man: e.man, tick: e.raisedTick })), row: row!, buyRow, world, said, tosses, fromOf, heard, acts, shopPresses, gestures, track, dollars, temper, pairs, over };
+  return { dieHits, firstFloor, together, events: night.set.shop.dispatchedEvents().map(e => ({ event: e.event, man: e.man, tick: e.raisedTick })), row: row!, buyRow, world, said, tosses, fromOf, heard, acts, shopPresses, gestures, track, dollars, temper, pairs, over };
 };
 
 /**
@@ -376,6 +404,34 @@ const held = (item: string, man: Man, event: string, times: number, act: "return
     expect(r.shopPresses, "no press of a use or of a hand was in the inputs").toEqual([]);
     // 2. the words
     const first = r.tosses[0]!;
+    if (item === "dice") {
+      const { uid, hitAt } = first, mate = uid + ".2";
+      const impact = Math.min(...hitAt);
+      expect(r.together).toBe(first.held);
+      expect(first.throwsHeard).toEqual([impact]);
+      expect(first.heardAt).toEqual([impact]);
+      expect(first.raisedAt).toEqual([impact]);
+      expect(r.heard.filter(h => h.endsWith(" throw dice.throw_at_man"))).toEqual([`${impact} throw dice.throw_at_man`]);
+      const answers = r.acts.filter(a => a.of === event);
+      expect(answers).toHaveLength(1);
+      expect(answers[0]).toMatchObject({ action: "lean in", tick: 1680 });
+      expect(r.gestures.filter(g => g.event === event)).toEqual([
+        { id: "brush.donnie", tick: impact, began: 1844, thing: null, event },
+      ]);
+      // Separate fixture proof for night.later seed 1987. The paid mate
+      // strikes first; the hand's own primary die still has to hit him.
+      expect(r.dieHits).toEqual([{ id: mate, tick: 1676 }, { id: uid, tick: 1677 }]);
+      for (const id of [uid, mate]) {
+        expect(r.firstFloor.get(id)).toBe(1699);
+        expect(r.world.things.list.find(t => t.id === id)).toMatchObject({
+          where: "floor", asleep: true, heldBy: null, owner: "You",
+        });
+      }
+      const sounds = r.world.sound.events.filter(e => ["hit.body", "catch.palm", "dice.floor"].includes(e.id))
+        .map(e => [e.tick, e.id]);
+      console.log("B17026", JSON.stringify({ together: r.together, hits: r.dieHits, floor: [...r.firstFloor], sounds, answers }));
+      expect(sounds).toEqual([[impact, "hit.body"], [1699, "dice.floor"]]);
+    }
     const linesOf = (moment: string | null | undefined) => (moment ? r.said.filter(s => s.moment === moment && s.what === "line") : []);
     const whole = (s: Said) => { expect(s.cut, `${s.id} is not cut`).toBeNull(); expect(s.end, `${s.id} has ended`).toBeLessThanOrEqual(r.world.tick); };
     const buyLines = linesOf(r.buyRow?.moment), eventLines = linesOf(r.row.moment);
