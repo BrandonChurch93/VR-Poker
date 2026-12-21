@@ -1,0 +1,1028 @@
+{
+  "head": "f830e3f4cd1800acdd48e4e432d2e3f77bf645fe",
+  "browser": "159.0.8154.6",
+  "status": "Error: night bound",
+  "rate": 48000,
+  "hz": 60,
+  "seed": 1987,
+  "set": "first",
+  "frames": 5778304,
+  "firstFrame": 0,
+  "end": 5778304,
+  "gaps": 13,
+  "begin": 0.37333333333333335,
+  "maxLate": 0.08666666666666667,
+  "ticks": 7200,
+  "lookSeconds": 0.005,
+  "starts": [
+    {
+      "id": "shop.under",
+      "piece": 1,
+      "worldTick": 562,
+      "frame": 467584,
+      "offset": 0,
+      "seconds": 2.48
+    },
+    {
+      "id": "shop.slide",
+      "piece": 1,
+      "worldTick": 763,
+      "frame": 628736,
+      "offset": 0,
+      "seconds": 1.18
+    },
+    {
+      "id": "G5.10",
+      "piece": 0,
+      "worldTick": 854,
+      "frame": 701312,
+      "offset": 0,
+      "seconds": 5.04
+    },
+    {
+      "id": "tonic.open",
+      "piece": 0,
+      "worldTick": 1149,
+      "frame": 937472,
+      "offset": 0,
+      "seconds": 1.2
+    },
+    {
+      "id": "tonic.splash",
+      "piece": 0,
+      "worldTick": 1204,
+      "frame": 981248,
+      "offset": 0,
+      "seconds": 3
+    },
+    {
+      "id": "tonic.grow",
+      "piece": 1,
+      "worldTick": 1204,
+      "frame": 981248,
+      "offset": 0,
+      "seconds": 3
+    },
+    {
+      "id": "G5.13",
+      "piece": 0,
+      "worldTick": 1296,
+      "frame": 1054848,
+      "offset": 0,
+      "seconds": 4.62
+    },
+    {
+      "id": "G5.r02",
+      "piece": 0,
+      "worldTick": 1715,
+      "frame": 1390208,
+      "offset": 0,
+      "seconds": 0.76
+    },
+    {
+      "id": "G5.14",
+      "piece": 0,
+      "worldTick": 1806,
+      "frame": 1462784,
+      "offset": 0,
+      "seconds": 2.77
+    },
+    {
+      "id": "G5.15",
+      "piece": 0,
+      "worldTick": 1972,
+      "frame": 1595520,
+      "offset": 0,
+      "seconds": 4.76
+    },
+    {
+      "id": "shop.under",
+      "piece": 0,
+      "worldTick": 6532,
+      "frame": 5243904,
+      "offset": 0,
+      "seconds": 2.48
+    },
+    {
+      "id": "shop.slide",
+      "piece": 2,
+      "worldTick": 6761,
+      "frame": 5427712,
+      "offset": 0,
+      "seconds": 1.31
+    },
+    {
+      "id": "clip.on",
+      "piece": 0,
+      "worldTick": 7147,
+      "frame": 5735552,
+      "offset": 0,
+      "seconds": 1.48
+    },
+    {
+      "id": "clip.buzz",
+      "piece": 0,
+      "worldTick": 7147,
+      "frame": 5735552,
+      "offset": 0.5,
+      "seconds": 9
+    }
+  ],
+  "rows": [
+    {
+      "event": {
+        "tick": 561,
+        "action": "play",
+        "id": "shop.under",
+        "kind": "sound",
+        "at": [
+          0,
+          0.74,
+          -0.39999999999999997
+        ],
+        "source": "Sal",
+        "gain": 0.876474,
+        "take": 1,
+        "rate": 1,
+        "loop": false,
+        "key": null,
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "head": [
+        0,
+        1.2,
+        0.9
+      ],
+      "sal": [
+        -0.0034621138675596545,
+        1.205456699557379,
+        -0.6662719856199731
+      ],
+      "frame": 467584
+    },
+    {
+      "event": {
+        "tick": 762,
+        "action": "play",
+        "id": "shop.slide",
+        "kind": "sound",
+        "at": [
+          0,
+          0.74,
+          -0.39999999999999997
+        ],
+        "source": "Sal",
+        "gain": 1,
+        "take": 1,
+        "rate": 1,
+        "loop": false,
+        "key": null,
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "head": [
+        0,
+        1.2,
+        0.9
+      ],
+      "sal": [
+        -0.0035585938845996354,
+        1.2106272167521122,
+        -0.6468232825481277
+      ],
+      "frame": 628736
+    },
+    {
+      "event": {
+        "tick": 853,
+        "action": "play",
+        "id": "G5.10",
+        "kind": "line",
+        "at": [
+          -0.0065,
+          1.1303,
+          -0.5329
+        ],
+        "source": "Sal.mouth",
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": "line:Sal",
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "head": [
+        0,
+        1.2,
+        0.9
+      ],
+      "sal": [
+        0.0059909137750307154,
+        1.1365515259840355,
+        -0.5025988112541213
+      ],
+      "frame": 701312
+    },
+    {
+      "event": {
+        "tick": 1148,
+        "action": "play",
+        "id": "tonic.open",
+        "kind": "sound",
+        "at": [
+          0.1552892,
+          0.832,
+          0.5130484
+        ],
+        "source": "tonic",
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": null,
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "head": [
+        0,
+        1.2,
+        0.9
+      ],
+      "sal": [
+        -0.003531232470219518,
+        1.2176185397787747,
+        -0.7082115662466617
+      ],
+      "frame": 937472
+    },
+    {
+      "event": {
+        "tick": 1203,
+        "action": "play",
+        "id": "tonic.splash",
+        "kind": "sound",
+        "at": [
+          0,
+          0.74,
+          -0.39999999999999997
+        ],
+        "source": "Sal",
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": null,
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "head": [
+        0,
+        1.2,
+        0.9
+      ],
+      "sal": [
+        -0.003531232470219518,
+        1.224501071502732,
+        -0.7082115662466617
+      ],
+      "frame": 981248
+    },
+    {
+      "event": {
+        "tick": 1203,
+        "action": "play",
+        "id": "tonic.grow",
+        "kind": "sound",
+        "at": [
+          0,
+          0.74,
+          -0.39999999999999997
+        ],
+        "source": "Sal",
+        "gain": 1,
+        "take": 1,
+        "rate": 1,
+        "loop": false,
+        "key": null,
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "head": [
+        0,
+        1.2,
+        0.9
+      ],
+      "sal": [
+        -0.003531232470219518,
+        1.224501071502732,
+        -0.7082115662466617
+      ],
+      "frame": 981248
+    },
+    {
+      "event": {
+        "tick": 1295,
+        "action": "play",
+        "id": "G5.13",
+        "kind": "line",
+        "at": [
+          -0.0065,
+          1.1303,
+          -0.5329
+        ],
+        "source": "Sal.mouth",
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": "line:Sal",
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "head": [
+        0,
+        1.2,
+        0.9
+      ],
+      "sal": [
+        -0.003531232470219518,
+        1.2115807353534669,
+        -0.7082115662466617
+      ],
+      "frame": 1054848
+    },
+    {
+      "event": {
+        "tick": 1714,
+        "action": "play",
+        "id": "G5.r02",
+        "kind": "line",
+        "at": [
+          -0.6556,
+          1.2607,
+          -0.0014
+        ],
+        "source": "Vince.mouth",
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": "line:Vince",
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "head": [
+        0,
+        1.2,
+        0.9
+      ],
+      "sal": [
+        -0.00833438639205501,
+        1.1668797612996293,
+        -0.6318312606586092
+      ],
+      "frame": 1390208
+    },
+    {
+      "event": {
+        "tick": 1805,
+        "action": "play",
+        "id": "G5.14",
+        "kind": "line",
+        "at": [
+          0.6654,
+          1.2062,
+          -0.0014
+        ],
+        "source": "Donnie.mouth",
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": "line:Donnie",
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "head": [
+        0,
+        1.2,
+        0.9
+      ],
+      "sal": [
+        -0.008330558594390813,
+        1.1656445512221554,
+        -0.6392977561266219
+      ],
+      "frame": 1462784
+    },
+    {
+      "event": {
+        "tick": 1971,
+        "action": "play",
+        "id": "G5.15",
+        "kind": "line",
+        "at": [
+          -0.0065,
+          1.1303,
+          -0.5329
+        ],
+        "source": "Sal.mouth",
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": "line:Sal",
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "head": [
+        0,
+        1.2,
+        0.9
+      ],
+      "sal": [
+        -0.008334386392055011,
+        1.1612672514160578,
+        -0.6318312606586092
+      ],
+      "frame": 1595520
+    },
+    {
+      "event": {
+        "tick": 6531,
+        "action": "play",
+        "id": "shop.under",
+        "kind": "sound",
+        "at": [
+          0,
+          0.74,
+          -0.39999999999999997
+        ],
+        "source": "Sal",
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": null,
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "head": [
+        0,
+        1.2,
+        0.9
+      ],
+      "sal": [
+        -0.008330558594390813,
+        1.1661667204796884,
+        -0.6392977561266219
+      ],
+      "frame": 5243904
+    },
+    {
+      "event": {
+        "tick": 6760,
+        "action": "play",
+        "id": "shop.slide",
+        "kind": "sound",
+        "at": [
+          0,
+          0.74,
+          -0.39999999999999997
+        ],
+        "source": "Sal",
+        "gain": 0.94852,
+        "take": 2,
+        "rate": 1,
+        "loop": false,
+        "key": null,
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "head": [
+        0,
+        1.2,
+        0.9
+      ],
+      "sal": [
+        -0.0035585938845996354,
+        1.2013610585872971,
+        -0.6468232825481277
+      ],
+      "frame": 5427712
+    },
+    {
+      "event": {
+        "tick": 7146,
+        "action": "play",
+        "id": "clip.on",
+        "kind": "sound",
+        "at": [
+          -0.1143885,
+          0.8427058,
+          0.5311782
+        ],
+        "source": "clippers",
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": null,
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "head": [
+        0,
+        1.2,
+        0.9
+      ],
+      "sal": [
+        -0.014915589121314687,
+        1.1633822780734866,
+        -0.6395996205312008
+      ],
+      "frame": 5735552
+    },
+    {
+      "event": {
+        "tick": 7146,
+        "action": "play",
+        "id": "clip.buzz",
+        "kind": "sound",
+        "at": [
+          -0.1143885,
+          0.8427058,
+          0.5311782
+        ],
+        "source": "clippers",
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": true,
+        "key": "clip.buzz",
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "head": [
+        0,
+        1.2,
+        0.9
+      ],
+      "sal": [
+        -0.014915589121314687,
+        1.1633822780734866,
+        -0.6395996205312008
+      ],
+      "frame": 5735552
+    }
+  ],
+  "markers": [
+    {
+      "what": "spent",
+      "tick": 31,
+      "frame": 42880,
+      "spends": [
+        {
+          "stacks": 3,
+          "to": "house",
+          "what": "tonic"
+        }
+      ]
+    },
+    {
+      "what": "bought.1:reaching_under",
+      "tick": 562,
+      "frame": 467584,
+      "service": {
+        "uid": "bought.1",
+        "item": "tonic",
+        "phase": "reaching_under",
+        "since": 562
+      }
+    },
+    {
+      "what": "bought.1:sliding",
+      "tick": 763,
+      "frame": 628736,
+      "service": {
+        "uid": "bought.1",
+        "item": "tonic",
+        "phase": "sliding",
+        "since": 763
+      }
+    },
+    {
+      "what": "service ended",
+      "tick": 842,
+      "frame": 691712,
+      "service": null
+    },
+    {
+      "what": "settled bought.1",
+      "tick": 843,
+      "frame": 692736
+    },
+    {
+      "what": "held bought.1",
+      "tick": 1113,
+      "frame": 908672
+    },
+    {
+      "what": "after application",
+      "tick": 1353,
+      "frame": 1100544,
+      "hair": {
+        "salBald": false,
+        "salSidesCut": false,
+        "salNewHairCut": false,
+        "donnieMulletCut": false,
+        "donnieMustacheWhole": true,
+        "vinceHairCut": false
+      }
+    },
+    {
+      "what": "spent",
+      "tick": 5933,
+      "frame": 4764416,
+      "spends": [
+        {
+          "stacks": 3,
+          "to": "house",
+          "what": "clippers"
+        }
+      ]
+    },
+    {
+      "what": "bought.2:reaching_under",
+      "tick": 6532,
+      "frame": 5243904,
+      "service": {
+        "uid": "bought.2",
+        "item": "clippers",
+        "phase": "reaching_under",
+        "since": 6532
+      }
+    },
+    {
+      "what": "bought.2:sliding",
+      "tick": 6761,
+      "frame": 5427712,
+      "service": {
+        "uid": "bought.2",
+        "item": "clippers",
+        "phase": "sliding",
+        "since": 6761
+      }
+    },
+    {
+      "what": "service ended",
+      "tick": 6840,
+      "frame": 5490176,
+      "service": null
+    },
+    {
+      "what": "settled bought.2",
+      "tick": 6841,
+      "frame": 5491200
+    },
+    {
+      "what": "held bought.2",
+      "tick": 7111,
+      "frame": 5707136
+    }
+  ],
+  "speech": [
+    {
+      "id": "E3.04",
+      "tick": 12,
+      "end": 130
+    },
+    {
+      "id": "G1.01",
+      "tick": 130,
+      "end": 498
+    },
+    {
+      "id": "A1.01",
+      "tick": 498,
+      "end": 557
+    },
+    {
+      "id": "G5.10",
+      "tick": 853,
+      "end": 1155
+    },
+    {
+      "id": "A1.10",
+      "tick": 1155,
+      "end": 1295
+    },
+    {
+      "id": "G5.13",
+      "tick": 1295,
+      "end": 1572
+    },
+    {
+      "id": "A2.01",
+      "tick": 1572,
+      "end": 1714
+    },
+    {
+      "id": "G5.r02",
+      "tick": 1714,
+      "end": 1760
+    },
+    {
+      "id": "G5.14",
+      "tick": 1805,
+      "end": 1971
+    },
+    {
+      "id": "G5.15",
+      "tick": 1971,
+      "end": 2257
+    },
+    {
+      "id": "A6.08",
+      "tick": 2453,
+      "end": 2493
+    },
+    {
+      "id": "B1.13",
+      "tick": 2543,
+      "end": 2607
+    },
+    {
+      "id": "B4.07",
+      "tick": 2607,
+      "end": 2897
+    },
+    {
+      "id": "A6.01",
+      "tick": 2909,
+      "end": 2958
+    },
+    {
+      "id": "A5.01",
+      "tick": 2999,
+      "end": 3088
+    },
+    {
+      "id": "A5.13",
+      "tick": 3197,
+      "end": 3237
+    },
+    {
+      "id": "A5.09",
+      "tick": 3426,
+      "end": 3478
+    },
+    {
+      "id": "A5.22",
+      "tick": 3539,
+      "end": 3638
+    },
+    {
+      "id": "A5.33",
+      "tick": 3683,
+      "end": 3778
+    },
+    {
+      "id": "A6.27",
+      "tick": 3790,
+      "end": 3934
+    },
+    {
+      "id": "A6.29",
+      "tick": 4128,
+      "end": 4166
+    },
+    {
+      "id": "A7.05",
+      "tick": 4218,
+      "end": 4346
+    },
+    {
+      "id": "A9.11",
+      "tick": 4358,
+      "end": 4414
+    },
+    {
+      "id": "A9.09",
+      "tick": 4511,
+      "end": 4554
+    },
+    {
+      "id": "A9.07",
+      "tick": 4601,
+      "end": 4648
+    },
+    {
+      "id": "A7.08",
+      "tick": 4721,
+      "end": 4786
+    },
+    {
+      "id": "A10.18",
+      "tick": 4786,
+      "end": 4895
+    },
+    {
+      "id": "A13.01",
+      "tick": 4895,
+      "end": 4984
+    },
+    {
+      "id": "A13.04",
+      "tick": 4996,
+      "end": 5061
+    },
+    {
+      "id": "A1.02",
+      "tick": 5320,
+      "end": 5402
+    },
+    {
+      "id": "D1.79",
+      "tick": 5524,
+      "end": 5732
+    },
+    {
+      "id": "D1.80",
+      "tick": 5744,
+      "end": 5975
+    },
+    {
+      "id": "D1.81",
+      "tick": 5987,
+      "end": 6124
+    },
+    {
+      "id": "D1.82",
+      "tick": 6169,
+      "end": 6242
+    },
+    {
+      "id": "A6.23",
+      "tick": 6740,
+      "end": 6788
+    },
+    {
+      "id": "A3.07",
+      "tick": 6830,
+      "end": 6889
+    }
+  ],
+  "replies": [
+    {
+      "event": "use.tonic.grow.sal",
+      "raisedTick": 1203,
+      "moment": "G5.m11"
+    },
+    {
+      "event": "use.tonic.shuffle",
+      "raisedTick": 1572,
+      "moment": "G5.m12"
+    }
+  ],
+  "stats": {
+    "running": true,
+    "started": 267,
+    "playing": 8,
+    "waitingForFile": 0,
+    "waitingForLine": 0,
+    "notLoaded": 1,
+    "late": 0,
+    "unknown": 0,
+    "noLevel": 0,
+    "skipped": [
+      {
+        "id": "G1.01",
+        "tick": 130,
+        "piece": 0,
+        "file": "waiting"
+      }
+    ],
+    "lateRows": [],
+    "heldUnheard": 0,
+    "unheardRows": [],
+    "heldByPeak": 5,
+    "guardHolds": 9,
+    "guardHeldSeconds": 0.08439583333333334,
+    "guardDeepestDb": -1.5524907177436154,
+    "guardUnseenSeconds": 0,
+    "guardWatched": true,
+    "limiter": "on",
+    "limiterWhy": null
+  },
+  "files": [
+    {
+      "name": "full-1.wav",
+      "bytes": 17280056,
+      "sha256": "2d3575cc7b3644fe9e38a548558f55051fcf1c78459c8dec9540ae58f490c532",
+      "first": 0,
+      "exclusive": 2160000,
+      "peakDb": [
+        -1.6486488935990087,
+        -1.3500014966374685
+      ],
+      "rmsDb": [
+        -22.122604994431256,
+        -23.072094733420894
+      ]
+    },
+    {
+      "name": "full-2.wav",
+      "bytes": 17280056,
+      "sha256": "ab811bd668c51dbf7f1e015e80ed35e984fd81bab84f5a1201cf201c60cdc126",
+      "first": 2160000,
+      "exclusive": 4320000,
+      "peakDb": [
+        -1.3499984727584293,
+        -1.3499990775341528
+      ],
+      "rmsDb": [
+        -21.650007124422004,
+        -22.974875010451118
+      ]
+    },
+    {
+      "name": "full-3.wav",
+      "bytes": 11666488,
+      "sha256": "44e6dfcd0ecb3aae3fdad9982dc9a920d8a1ba6fb20d7910cf8f389faff47ed9",
+      "first": 4320000,
+      "exclusive": 5778304,
+      "peakDb": [
+        -1.3499996823099187,
+        -1.3500002870857264
+      ],
+      "rmsDb": [
+        -22.354102818962936,
+        -24.282186654311808
+      ]
+    },
+    {
+      "name": "1-shop.under.2.wav",
+      "bytes": 2304056,
+      "sha256": "c4b233f5536bf24c9ba8eab96e206009a75c923222f6617321a4f6eb8fcf6553",
+      "first": 419584,
+      "exclusive": 707584,
+      "peakDb": [
+        -5.634419917131553,
+        -5.383746532198243
+      ],
+      "rmsDb": [
+        -28.123724615010943,
+        -28.31414275178011
+      ]
+    },
+    {
+      "name": "2-tonic.open.1.wav",
+      "bytes": 2304056,
+      "sha256": "0259feaf97041b65a82f7c4b767f38dfd25e0fa6a6a48ffcaee69fb962cdd0db",
+      "first": 889472,
+      "exclusive": 1177472,
+      "peakDb": [
+        -2.2212975445721588,
+        -4.511035160717334
+      ],
+      "rmsDb": [
+        -21.205833538662276,
+        -23.060997598666845
+      ]
+    },
+    {
+      "name": "3-tonic.splash.1.wav",
+      "bytes": 2304056,
+      "sha256": "baadad3fde5d9af1287f8fed8816471fdb59d7a1ca1e4ad579dff817db71a503",
+      "first": 933248,
+      "exclusive": 1221248,
+      "peakDb": [
+        -2.2212975445721588,
+        -5.161983083046997
+      ],
+      "rmsDb": [
+        -21.635730216756507,
+        -23.637954212504813
+      ]
+    },
+    {
+      "name": "4-shop.under.1.wav",
+      "bytes": 2304056,
+      "sha256": "f12569f609785cb75579499c92863dd90d633fba41e77b5fd27bd5c66c19a91a",
+      "first": 5195904,
+      "exclusive": 5483904,
+      "peakDb": [
+        -5.975393498202499,
+        -1.3500002870857264
+      ],
+      "rmsDb": [
+        -29.522352499556447,
+        -28.60391969410355
+      ]
+    }
+  ],
+  "rawHash": "ea28e463b7ae5defe0aa8f0a18fe8519bd3e43997948df993194dae2d6096213"
+}
