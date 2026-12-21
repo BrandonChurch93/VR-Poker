@@ -97,6 +97,18 @@ it("honours cuts, key replacement, silent plays, gain changes and explicit posit
   expect(voice.track.at(30,null)).toEqual([0.1,1,0.2]);
 });
 
+it("never borrows a future state for an old fade or starts a missing voice",()=>{
+  const stopped=excerpt(11,[play,{...play,action:"stop",tick:play.tick+10,source:null,at:null,gain:0,fadeTicks:6}]);
+  const v=voicesOf(soundLogOf(stopped),stopped.ticks,make(stopped)).voices[0];
+  expect(v.endTick).toBe(-1);
+  expect(v.track.at(0,v.endTick)).toEqual(play.at);
+  const missing=excerpt(0,[{...play,id:"missing.B16313"}]);
+  const m=mixTake(missing,config,{shipped:true,reverb:false});
+  expect(m.played).toHaveLength(0);
+  expect(m.skipped).toHaveLength(1);
+  expect(m.skipped[0].id).toBe("missing.B16313");
+});
+
 it("moves the dry shipped ears without changing the row gain, file or timing; preserves negative pre-roll",()=>{
   for (const start of [0,11]) {
     const t=excerpt(start), [row]=soundLogOf(t);

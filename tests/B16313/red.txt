@@ -1,0 +1,282 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/radio[39m
+
+[90mstdout[2m | tests/B16313/mouth.test.ts[2m > [22m[2mreads the actual hand.deal E2.02 world on the post-step edge, including reverse seeks
+[22m[39m{"real":"E2.02","states":[0,1,9,44,47,16,3,47,48],"errors":[0.10918715460844221,0.10918715460844221,0.10501660438755467,0.09278052431435774,0.09330751185978131,0.10098119818378999,0.10791621321687939,0.09330751185978131,0.09330751185978131]}
+
+[90mstdout[2m | tests/B16313/mouth.test.ts[2m > [22m[2mmoves the dry shipped ears without changing the row gain, file or timing; preserves negative pre-roll
+[22m[39m{"start":0,"moving":"81e8a7368990d8dd8f6dd8eb072e7fa303772707bd5ab017424e9f0597483eda","still":"81e8a7368990d8dd8f6dd8eb072e7fa303772707bd5ab017424e9f0597483eda","samples":38008,"error":0.03504217529184845,"used":{"line|E2.02|0":{"file":"public/audio/opus/voice/E2.02.ogg","sha256":"09262418d229abd665045c811a1c6ddf8d713ed3509dbf287e076acdf01c23d4","by":"the list's shipped file","road":"shipped","why":"the file the page fetches: the list's shipped file, in the first of the list's sets that has it; played whole","cut":null,"gainDb":0,"sourceSeconds":5.02,"seconds":5.02}}}
+{"start":11,"moving":"37b921c0ca02a0c3e1bda2905b45840e28c0ae9a5e67fc9a471aef48f723c3e4","still":"37b921c0ca02a0c3e1bda2905b45840e28c0ae9a5e67fc9a471aef48f723c3e4","samples":29454,"error":0.028359307189193914,"used":{"line|E2.02|0":{"file":"public/audio/opus/voice/E2.02.ogg","sha256":"09262418d229abd665045c811a1c6ddf8d713ed3509dbf287e076acdf01c23d4","by":"the list's shipped file","road":"shipped","why":"the file the page fetches: the list's shipped file, in the first of the list's sets that has it; played whole","cut":null,"gainDb":0,"sourceSeconds":5.02,"seconds":5.02}}}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B16313/mouth.test.ts[2m > [22mreads the actual hand.deal E2.02 world on the post-step edge, including reverse seeks[32m 26[2mms[22m[39m
+[31m   → expected 0.10918715460844221 to be +0 // Object.is equality[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16313/mouth.test.ts[2m > [22mkeeps old placement on malformed or incomplete takes and nonmatching or inaudible rows[32m 2[2mms[22m[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16313/mouth.test.ts[2m > [22mhonours cuts, key replacement, silent plays, gain changes and explicit position handoff[32m 2[2mms[22m[39m
+[31m   → expected undefined to deeply equal [ -0.0502171896867305, …(2) ][39m
+[90mstdout[2m | tests/B16313/mouth.test.ts[2m > [22m[2mcompares the pinned B16025 take against 374 independent B16310 coordinates
+[22m[39m{"results":[{"who":"Vince","count":113,"max":0.15479268465363427,"strict":0.15479268473264896,"reversed":0.15479268473264896,"fixed":0.15479268465363427},{"who":"Donnie","count":138,"max":0.14058305674105875,"strict":0.14058305654033926,"reversed":0.14058305654033926,"fixed":0.14058305674105875},{"who":"Sal","count":123,"max":0.11228453763271279,"strict":0.1122845374687112,"reversed":0.1122845374687112,"fixed":0.11228453763271279}],"ms":0.1670479999993404,"cpuMicroseconds":{"user":103,"system":10}}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B16313/mouth.test.ts[2m > [22mmoves the dry shipped ears without changing the row gain, file or timing; preserves negative pre-roll[33m 1856[2mms[22m[39m
+[31m   → expected 0.03504217529184845 to be less than 3e-7[39m
+[31m   → expected '81e8a7368990d8dd8f6dd8eb072e7fa303772…' not to be '81e8a7368990d8dd8f6dd8eb072e7fa303772…' // Object.is equality[39m
+[31m   → expected 0.028359307189193914 to be less than 3e-7[39m
+[31m   → expected '37b921c0ca02a0c3e1bda2905b45840e28c0a…' not to be '37b921c0ca02a0c3e1bda2905b45840e28c0a…' // Object.is equality[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16313/mouth.test.ts[2m > [22mcompares the pinned B16025 take against 374 independent B16310 coordinates[33m 4126[2mms[22m[39m
+[31m   → expected 0.15479268465363427 to be less than 1e-9[39m
+[31m   → expected 0.15479268473264896 to be +0 // Object.is equality[39m
+[31m   → expected 0.15479268473264896 to be +0 // Object.is equality[39m
+[31m   → expected 0.14058305674105875 to be less than 1e-9[39m
+[31m   → expected 0.14058305654033926 to be +0 // Object.is equality[39m
+[31m   → expected 0.14058305654033926 to be +0 // Object.is equality[39m
+[31m   → expected 0.11228453763271279 to be less than 1e-9[39m
+[31m   → expected 0.1122845374687112 to be +0 // Object.is equality[39m
+[31m   → expected 0.1122845374687112 to be +0 // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 4 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16313/mouth.test.ts[2m > [22mreads the actual hand.deal E2.02 world on the post-step edge, including reverse seeks
+[31m[1mAssertionError[22m: expected 0.10918715460844221 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 0.10918715460844221[39m
+
+[36m [2m❯[22m tests/B16313/mouth.test.ts:[2m55:31[22m[39m
+    [90m 53|[39m   const errors = states.map(i=>gap(track?.at(i,null)??row.at!,mouth(ta…
+    [90m 54|[39m   console[33m.[39m[34minfo[39m([33mJSON[39m[33m.[39m[34mstringify[39m({real[33m:[39mrow[33m.[39mid[33m,[39mstates[33m,[39merrors}))[33m;[39m
+    [90m 55|[39m   [34mexpect[39m([33mMath[39m[33m.[39m[34mmax[39m([33m...[39merrors))[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m   |[39m                               [31m^[39m
+    [90m 56|[39m })[33m;[39m
+    [90m 57|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16313/mouth.test.ts[2m > [22mhonours cuts, key replacement, silent plays, gain changes and explicit position handoff
+[31m[1mAssertionError[22m: expected undefined to deeply equal [ -0.0502171896867305, …(2) ][39m
+
+[32m- Expected:[39m
+[
+  -0.0502171896867305,
+  1.039959986101202,
+  -0.521733460639335,
+]
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m tests/B16313/mouth.test.ts:[2m83:41[22m[39m
+    [90m 81|[39m   [34mexpect[39m(cut[33m.[39mendTick)[33m.[39m[34mtoBe[39m([34m17[39m)[33m;[39m
+    [90m 82|[39m   [34mexpect[39m(cut[33m.[39mfadeOutTicks)[33m.[39m[34mtoBe[39m([34m6[39m)[33m;[39m
+    [90m 83|[39m   [34mexpect[39m(cut[33m.[39mtrack[33m?.[39m[34mat[39m([34m23[39m[33m,[39mcut[33m.[39mendTick))[33m.[39m[34mtoEqual[39m([34mmouth[39m(take[33m,[39m[34m16[39m))[33m;[39m
+    [90m   |[39m                                         [31m^[39m
+    [90m 84|[39m   [35mconst[39m [old[33m,[39mnext][33m=[39m[34mschedule[39m([34mrow[39m([34m17[39m[33m,[39m{}))[33m.[39mvoices[33m;[39m
+    [90m 85|[39m   [34mexpect[39m(old[33m.[39mendTick)[33m.[39m[34mtoBe[39m([34m17[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16313/mouth.test.ts[2m > [22mmoves the dry shipped ears without changing the row gain, file or timing; preserves negative pre-roll
+[31m[1mAssertionError[22m: expected 0.03504217529184845 to be less than 3e-7[39m
+[36m [2m❯[22m tests/B16313/mouth.test.ts:[2m129:24[22m[39m
+    [90m127|[39m     console.info(JSON.stringify({start,moving:pcm(m),still:pcm(still),…
+    [90m128|[39m     [34mexpect[39m(samples)[33m.[39m[34mtoBeGreaterThan[39m([34m500[39m)[33m;[39m
+    [90m129|[39m     expect[33m.[39m[34msoft[39m(error)[33m.[39m[34mtoBeLessThan[39m([34m3e-7[39m)[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m130|[39m     expect[33m.[39m[34msoft[39m([34mpcm[39m(m))[33m.[39mnot[33m.[39m[34mtoBe[39m([34mpcm[39m(still))[33m;[39m
+    [90m131|[39m     expect(pcm(mix({...t,slices:{hands:t.slices.hands}}))).toBe(pcm(st…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16313/mouth.test.ts[2m > [22mmoves the dry shipped ears without changing the row gain, file or timing; preserves negative pre-roll
+[31m[1mAssertionError[22m: expected '81e8a7368990d8dd8f6dd8eb072e7fa303772…' not to be '81e8a7368990d8dd8f6dd8eb072e7fa303772…' // Object.is equality[39m
+[36m [2m❯[22m tests/B16313/mouth.test.ts:[2m130:29[22m[39m
+    [90m128|[39m     [34mexpect[39m(samples)[33m.[39m[34mtoBeGreaterThan[39m([34m500[39m)[33m;[39m
+    [90m129|[39m     expect[33m.[39m[34msoft[39m(error)[33m.[39m[34mtoBeLessThan[39m([34m3e-7[39m)[33m;[39m
+    [90m130|[39m     expect[33m.[39m[34msoft[39m([34mpcm[39m(m))[33m.[39mnot[33m.[39m[34mtoBe[39m([34mpcm[39m(still))[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m131|[39m     expect(pcm(mix({...t,slices:{hands:t.slices.hands}}))).toBe(pcm(st…
+    [90m132|[39m     [35mif[39m(start[33m===[39m[34m0[39m){
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16313/mouth.test.ts[2m > [22mmoves the dry shipped ears without changing the row gain, file or timing; preserves negative pre-roll
+[31m[1mAssertionError[22m: expected 0.028359307189193914 to be less than 3e-7[39m
+[36m [2m❯[22m tests/B16313/mouth.test.ts:[2m129:24[22m[39m
+    [90m127|[39m     console.info(JSON.stringify({start,moving:pcm(m),still:pcm(still),…
+    [90m128|[39m     [34mexpect[39m(samples)[33m.[39m[34mtoBeGreaterThan[39m([34m500[39m)[33m;[39m
+    [90m129|[39m     expect[33m.[39m[34msoft[39m(error)[33m.[39m[34mtoBeLessThan[39m([34m3e-7[39m)[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m130|[39m     expect[33m.[39m[34msoft[39m([34mpcm[39m(m))[33m.[39mnot[33m.[39m[34mtoBe[39m([34mpcm[39m(still))[33m;[39m
+    [90m131|[39m     expect(pcm(mix({...t,slices:{hands:t.slices.hands}}))).toBe(pcm(st…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16313/mouth.test.ts[2m > [22mmoves the dry shipped ears without changing the row gain, file or timing; preserves negative pre-roll
+[31m[1mAssertionError[22m: expected '37b921c0ca02a0c3e1bda2905b45840e28c0a…' not to be '37b921c0ca02a0c3e1bda2905b45840e28c0a…' // Object.is equality[39m
+[36m [2m❯[22m tests/B16313/mouth.test.ts:[2m130:29[22m[39m
+    [90m128|[39m     [34mexpect[39m(samples)[33m.[39m[34mtoBeGreaterThan[39m([34m500[39m)[33m;[39m
+    [90m129|[39m     expect[33m.[39m[34msoft[39m(error)[33m.[39m[34mtoBeLessThan[39m([34m3e-7[39m)[33m;[39m
+    [90m130|[39m     expect[33m.[39m[34msoft[39m([34mpcm[39m(m))[33m.[39mnot[33m.[39m[34mtoBe[39m([34mpcm[39m(still))[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m131|[39m     expect(pcm(mix({...t,slices:{hands:t.slices.hands}}))).toBe(pcm(st…
+    [90m132|[39m     [35mif[39m(start[33m===[39m[34m0[39m){
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16313/mouth.test.ts[2m > [22mcompares the pinned B16025 take against 374 independent B16310 coordinates
+[31m[1mAssertionError[22m: expected 0.15479268465363427 to be less than 1e-9[39m
+[36m [2m❯[22m tests/B16313/mouth.test.ts:[2m178:24[22m[39m
+    [90m176|[39m   [34mexpect[39m(results[33m.[39m[34mmap[39m(r[33m=>[39mr[33m.[39mcount))[33m.[39m[34mtoEqual[39m([[34m113[39m[33m,[39m[34m138[39m[33m,[39m[34m123[39m])[33m;[39m
+    [90m177|[39m   [35mfor[39m([35mconst[39m r [35mof[39m results){
+    [90m178|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mmax)[33m.[39m[34mtoBeLessThan[39m([34m1e-9[39m)[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m179|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mstrict)[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m180|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mreversed)[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16313/mouth.test.ts[2m > [22mcompares the pinned B16025 take against 374 independent B16310 coordinates
+[31m[1mAssertionError[22m: expected 0.15479268473264896 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 0.15479268473264896[39m
+
+[36m [2m❯[22m tests/B16313/mouth.test.ts:[2m179:27[22m[39m
+    [90m177|[39m   [35mfor[39m([35mconst[39m r [35mof[39m results){
+    [90m178|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mmax)[33m.[39m[34mtoBeLessThan[39m([34m1e-9[39m)[33m;[39m
+    [90m179|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mstrict)[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m   |[39m                           [31m^[39m
+    [90m180|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mreversed)[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m181|[39m     [34mexpect[39m(r[33m.[39mfixed)[33m.[39m[34mtoBeGreaterThan[39m([34m0.1[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16313/mouth.test.ts[2m > [22mcompares the pinned B16025 take against 374 independent B16310 coordinates
+[31m[1mAssertionError[22m: expected 0.15479268473264896 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 0.15479268473264896[39m
+
+[36m [2m❯[22m tests/B16313/mouth.test.ts:[2m180:29[22m[39m
+    [90m178|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mmax)[33m.[39m[34mtoBeLessThan[39m([34m1e-9[39m)[33m;[39m
+    [90m179|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mstrict)[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m180|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mreversed)[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m181|[39m     [34mexpect[39m(r[33m.[39mfixed)[33m.[39m[34mtoBeGreaterThan[39m([34m0.1[39m)[33m;[39m
+    [90m182|[39m   }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16313/mouth.test.ts[2m > [22mcompares the pinned B16025 take against 374 independent B16310 coordinates
+[31m[1mAssertionError[22m: expected 0.14058305674105875 to be less than 1e-9[39m
+[36m [2m❯[22m tests/B16313/mouth.test.ts:[2m178:24[22m[39m
+    [90m176|[39m   [34mexpect[39m(results[33m.[39m[34mmap[39m(r[33m=>[39mr[33m.[39mcount))[33m.[39m[34mtoEqual[39m([[34m113[39m[33m,[39m[34m138[39m[33m,[39m[34m123[39m])[33m;[39m
+    [90m177|[39m   [35mfor[39m([35mconst[39m r [35mof[39m results){
+    [90m178|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mmax)[33m.[39m[34mtoBeLessThan[39m([34m1e-9[39m)[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m179|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mstrict)[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m180|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mreversed)[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16313/mouth.test.ts[2m > [22mcompares the pinned B16025 take against 374 independent B16310 coordinates
+[31m[1mAssertionError[22m: expected 0.14058305654033926 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 0.14058305654033926[39m
+
+[36m [2m❯[22m tests/B16313/mouth.test.ts:[2m179:27[22m[39m
+    [90m177|[39m   [35mfor[39m([35mconst[39m r [35mof[39m results){
+    [90m178|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mmax)[33m.[39m[34mtoBeLessThan[39m([34m1e-9[39m)[33m;[39m
+    [90m179|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mstrict)[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m   |[39m                           [31m^[39m
+    [90m180|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mreversed)[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m181|[39m     [34mexpect[39m(r[33m.[39mfixed)[33m.[39m[34mtoBeGreaterThan[39m([34m0.1[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16313/mouth.test.ts[2m > [22mcompares the pinned B16025 take against 374 independent B16310 coordinates
+[31m[1mAssertionError[22m: expected 0.14058305654033926 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 0.14058305654033926[39m
+
+[36m [2m❯[22m tests/B16313/mouth.test.ts:[2m180:29[22m[39m
+    [90m178|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mmax)[33m.[39m[34mtoBeLessThan[39m([34m1e-9[39m)[33m;[39m
+    [90m179|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mstrict)[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m180|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mreversed)[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m181|[39m     [34mexpect[39m(r[33m.[39mfixed)[33m.[39m[34mtoBeGreaterThan[39m([34m0.1[39m)[33m;[39m
+    [90m182|[39m   }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16313/mouth.test.ts[2m > [22mcompares the pinned B16025 take against 374 independent B16310 coordinates
+[31m[1mAssertionError[22m: expected 0.11228453763271279 to be less than 1e-9[39m
+[36m [2m❯[22m tests/B16313/mouth.test.ts:[2m178:24[22m[39m
+    [90m176|[39m   [34mexpect[39m(results[33m.[39m[34mmap[39m(r[33m=>[39mr[33m.[39mcount))[33m.[39m[34mtoEqual[39m([[34m113[39m[33m,[39m[34m138[39m[33m,[39m[34m123[39m])[33m;[39m
+    [90m177|[39m   [35mfor[39m([35mconst[39m r [35mof[39m results){
+    [90m178|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mmax)[33m.[39m[34mtoBeLessThan[39m([34m1e-9[39m)[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m179|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mstrict)[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m180|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mreversed)[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16313/mouth.test.ts[2m > [22mcompares the pinned B16025 take against 374 independent B16310 coordinates
+[31m[1mAssertionError[22m: expected 0.1122845374687112 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 0.1122845374687112[39m
+
+[36m [2m❯[22m tests/B16313/mouth.test.ts:[2m179:27[22m[39m
+    [90m177|[39m   [35mfor[39m([35mconst[39m r [35mof[39m results){
+    [90m178|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mmax)[33m.[39m[34mtoBeLessThan[39m([34m1e-9[39m)[33m;[39m
+    [90m179|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mstrict)[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m   |[39m                           [31m^[39m
+    [90m180|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mreversed)[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m181|[39m     [34mexpect[39m(r[33m.[39mfixed)[33m.[39m[34mtoBeGreaterThan[39m([34m0.1[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16313/mouth.test.ts[2m > [22mcompares the pinned B16025 take against 374 independent B16310 coordinates
+[31m[1mAssertionError[22m: expected 0.1122845374687112 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 0.1122845374687112[39m
+
+[36m [2m❯[22m tests/B16313/mouth.test.ts:[2m180:29[22m[39m
+    [90m178|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mmax)[33m.[39m[34mtoBeLessThan[39m([34m1e-9[39m)[33m;[39m
+    [90m179|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mstrict)[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m180|[39m     expect[33m.[39m[34msoft[39m(r[33m.[39mreversed)[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m181|[39m     [34mexpect[39m(r[33m.[39mfixed)[33m.[39m[34mtoBeGreaterThan[39m([34m0.1[39m)[33m;[39m
+    [90m182|[39m   }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/15]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 11:42:12
+[2m   Duration [22m 18.82s[2m (transform 5.02s, setup 0ms, import 5.95s, tests 12.53s, environment 0ms)[22m
+
