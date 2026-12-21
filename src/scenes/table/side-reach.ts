@@ -16,15 +16,20 @@ export function sideFree(s: ManState | undefined, tick: number) {
     !s.replies?.waiting.length && (!s.gesture || s.gesture.done);
 }
 
-// Only the stationary approach is reserved. No path, grip or notification
-// until contact. A knock or a regrip takes precedence even on the last tick.
+const inStrip = ([x, y, z]: Vec3) =>
+  Math.abs(x - hip[0]) <= .15 && z >= .34 && z <= .5 && Math.abs(y - .003) <= .0001;
+
+// During a short skid the drawn reach already follows t.p. Bound the entire
+// excursion from the reserved point, not each step (which could drift forever).
+// Never turn tracking a moving target into permission to lift it.
 export function checkSide(t: Thing, tick: number, valid: boolean) {
   const d = t.data;
   if (typeof d.sideSince !== "number") return;
   if (typeof d.sideLeave === "number") {
     if (tick < d.sideLeave + recovery) return;
   } else {
-    if (valid && t.p[0] === d.sideX && t.p[2] === d.sideZ) return;
+    if (valid && inStrip(t.p) &&
+        Math.hypot(t.p[0] - Number(d.sideX), t.p[2] - Number(d.sideZ)) <= .012) return;
     d.sideCancel = tick;
     d.sideLeave = tick + approach - recovery;
     return;
@@ -43,9 +48,8 @@ export function reserveSide(list: ThingsSlice["list"], t: Thing, tick: number, l
     return tick - d.sideSince > approach ? "contact" : "wait";
   }
   // Leave the full 40+40 travel budget unborrowed on the original clock.
-  const [x, y, z] = t.p;
-  if (left < approach + 81 || Math.abs(x - hip[0]) > .15 || z < .34 || z > .5 ||
-      Math.abs(y - .003) > .0001 || list.some(o => o?.data?.sideSince != null ||
+  const [x, , z] = t.p;
+  if (left < approach + 81 || !inStrip(t.p) || list.some(o => o?.data?.sideSince != null ||
         o?.data?.keptBy === "Vince" && o.data.path)) return "ordinary";
   d.sideSince = tick;
   d.sideX = x;
