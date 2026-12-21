@@ -1,0 +1,559 @@
+Mon Dec 21 12:25:05 UTC 2026
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+ddbdcb79534348b946961f86b3e85ccba1a8dfc9
+e55d954833799a4fa0c233eaf4ed95aa0065e47f
+bb3f5e46fb96a648c7d41fa1b819635c02fc1c787598bb7dae1d8ef046d7e5a2  tests/B16353/grip.test.ts
+479bfc66d1c4e7991058634b68b6efb79e5c1c70ffaad77ad170caa4e52427d5  tests/B16353/measure.ts
+1ada364dcf73be487686a0f52b5dffca23d71aae78cac0573134f96ba383575c  src/hands/system.ts
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8538398720 17589403648  33% /
+3833d2909a439258ce09b07e423d8a50ce0a6e1a
+1826140
+01b12f8ae2e6e88897345c3679c87660a29b3a7f
+1783424
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8542040064 17585762304  33% /
+
+ RUN  v4.1.12 <workspace>
+
+stdout | tests/B16353/grip.test.ts > left controller, first night: face out, turn over, drop, take again
+delivered {"tick":4400,"taps":["shop.card.pick","shop.category:Bad ideas","shop.tile:clippers","shop.buy","shop.back"],"bank":170,"id":"bought.1","p":[0.22,0.7565,0.16],"q":[0,0,0,1]}
+
+stdout | tests/B16353/grip.test.ts > left controller, first night: face out, turn over, drop, take again
+geometry {"label":"on felt 1","side":"left","tick":4506,"palm":[0.21063824171463263,0.8016901467024663,0.17649454959929772],"wrist":{"p":[0.1838504,0.8210072,0.2297699],"q":[0.0724475,-0.2545412,0.0191265,0.9641547]},"tool":[[0.2194619,0.763713,0.1609481],[0,0,0,1]],"id":"bought.1","palmFromWrist":0.06268173555467,"forward":[0.4880628544297801,0.1494381597801,-0.85992027449262],"axis":[0,-0.00970827847005756,0.9999528735541228],"projection":-0.8613305367755435,"face":[-0.07778714974388756,-0.04730781516916825],"handle":[0.06853050395406314,0.09924071537894702],"skin":[-0.11074321491616457,0.023507768690478582,0.07285878306886492],"vertexCount":6649,"inSteel":0}
+
+stdout | tests/B16353/grip.test.ts > left controller, first night: face out, turn over, drop, take again
+geometry {"label":"lift 1","side":"left","tick":4606,"palm":[-0.203,1.012,0.5139999999999999],"wrist":{"p":[-0.2,1.04,0.57],"q":[0,0,0,1]},"tool":[[-0.203,0.9717779,0.502],[-0.07244750104005523,0.25454120365418975,-0.019126500274579752,0.9641547138413907]],"id":"bought.1","palmFromWrist":0.06268173577685933,"forward":[0,0,-1],"axis":[0.49358227455514214,0.12035884479058721,0.8613305327954232],"projection":-0.8613305327954232,"face":[-0.07778712202050309,-0.047307786570661925],"handle":[0.06853053099748085,0.09924074330411536],"skin":[-0.08910398166800249,0.0235077685409103,0.07285878356632008],"vertexCount":6649,"inSteel":0}
+
+stdout | tests/B16353/grip.test.ts > left controller, first night: face out, turn over, drop, take again
+geometry {"label":"reversed","side":"left","tick":4707,"palm":[-0.197,1.012,0.626],"wrist":{"p":[-0.2,1.04,0.57],"q":[0,1,0,0]},"tool":[[-0.197,0.9717779,0.638],[-0.019126500274579752,0.9641547138413907,0.07244750104005523,-0.25454120365418975]],"id":"bought.1","palmFromWrist":0.06268173577685933,"forward":[0,0,1],"axis":[-0.4935822745551423,0.12035884479058721,-0.8613305327954232],"projection":-0.8613305327954232,"face":[-0.07778712202050297,-0.047307786570661814],"handle":[0.06853053099748097,0.09924074330411548],"skin":[-0.06520606965144282,0.0235077685409103,0.07285878356632824],"vertexCount":6649,"inSteel":0}
+
+stdout | tests/B16353/grip.test.ts > left controller, first night: face out, turn over, drop, take again
+dropped {"side":"left","tick":4920,"id":"bought.1","p":[0.2194619,0.7565,0.1609481],"q":[0,0,0,1]}
+
+stdout | tests/B16353/grip.test.ts > left controller, first night: face out, turn over, drop, take again
+geometry {"label":"on felt 2","side":"left","tick":5026,"palm":[0.21010014171463265,0.8016901467024663,0.17744264959929773],"wrist":{"p":[0.1833123,0.8210072,0.230718],"q":[0.0724475,-0.2545412,0.0191265,0.9641547]},"tool":[[0.2189238,0.763713,0.1618962],[0,0,0,1]],"id":"bought.1","palmFromWrist":0.06268173555467,"forward":[0.4880628544297801,0.1494381597801,-0.85992027449262],"axis":[0,-0.00970827847005756,0.9999528735541228],"projection":-0.8613305367755435,"face":[-0.07778714974388755,-0.047307815169168224],"handle":[0.06853050395406317,0.09924071537894705],"skin":[-0.11077413934650525,0.023507768690478575,0.072858783068865],"vertexCount":6649,"inSteel":0}
+
+stdout | tests/B16353/grip.test.ts > left controller, first night: face out, turn over, drop, take again
+geometry {"label":"lift 2","side":"left","tick":5126,"palm":[-0.203,1.012,0.5139999999999999],"wrist":{"p":[-0.2,1.04,0.57],"q":[0,0,0,1]},"tool":[[-0.203,0.9717779,0.502],[-0.07244750104005523,0.25454120365418975,-0.019126500274579752,0.9641547138413907]],"id":"bought.1","palmFromWrist":0.06268173577685933,"forward":[0,0,-1],"axis":[0.49358227455514214,0.12035884479058721,0.8613305327954232],"projection":-0.8613305327954232,"face":[-0.07778712202050309,-0.047307786570661925],"handle":[0.06853053099748085,0.09924074330411536],"skin":[-0.08910398166800249,0.0235077685409103,0.07285878356632008],"vertexCount":6649,"inSteel":0}
+
+stdout | tests/B16353/grip.test.ts > right controller, first night: face out, turn over, drop, take again
+delivered {"tick":4400,"taps":["shop.card.pick","shop.category:Bad ideas","shop.tile:clippers","shop.buy","shop.back"],"bank":170,"id":"bought.1","p":[0.22,0.7565,0.16],"q":[0,0,0,1]}
+
+stdout | tests/B16353/grip.test.ts > right controller, first night: face out, turn over, drop, take again
+geometry {"label":"on felt 1","side":"right","tick":4506,"palm":[0.21948762064836322,0.8016901489550607,0.17895914148724018],"wrist":{"p":[0.2148797,0.8210072,0.2384118],"q":[0.0749229,-0.0134718,0.0010123,0.9970978]},"tool":[[0.2199985,0.7568713,0.1600561],[0,0,0,1]],"id":"bought.1","palmFromWrist":0.06268173576097934,"forward":[0.02671371538074,0.14943819252552,-0.9884101393207],"axis":[0,-0.009708278470058212,0.9999528735541228],"projection":-0.9898143466508648,"face":[-0.07386052776397747,-0.07079339292487379],"handle":[0.09277750373027548,0.09912131397657806],"skin":[-0.11261771694087823,0.02301498023027501,0.0650191646602256],"vertexCount":6723,"inSteel":0}
+
+stdout | tests/B16353/grip.test.ts > right controller, first night: face out, turn over, drop, take again
+geometry {"label":"lift 1","side":"right","tick":4606,"palm":[0.203,1.012,0.5139999999999999],"wrist":{"p":[0.2,1.04,0.57],"q":[0,0,0,1]},"tool":[[0.203,0.9648585,0.502],[-0.0749229008295546,0.013471800149161254,-0.0010123000112082971,0.9970978110399766]],"id":"bought.1","palmFromWrist":0.06268173577685933,"forward":[0,0,-1],"axis":[0.027015820259715915,0.1397773410258704,0.9898143464263549],"projection":-0.9898143464263549,"face":[-0.07386048535969536,-0.07079335045267232],"handle":[0.09277754606010946,0.09912135644689074],"skin":[-0.08912520230007726,0.023014983685997692,0.06501916468652469],"vertexCount":6723,"inSteel":0}
+
+stdout | tests/B16353/grip.test.ts > right controller, first night: face out, turn over, drop, take again
+geometry {"label":"reversed","side":"right","tick":4707,"palm":[0.197,1.012,0.626],"wrist":{"p":[0.2,1.04,0.57],"q":[0,1,0,0]},"tool":[[0.197,0.9648585,0.638],[-0.0010123000112082971,0.9970978110399766,0.0749229008295546,-0.013471800149161254]],"id":"bought.1","palmFromWrist":0.06268173577685933,"forward":[0,0,1],"axis":[-0.027015820259715915,0.1397773410258704,-0.9898143464263549],"projection":-0.9898143464263549,"face":[-0.07386048535969525,-0.07079335045267221],"handle":[0.09277754606010957,0.0991213564468908],"skin":[-0.06499836873533738,0.02301497519233575,0.0650191646865248],"vertexCount":6723,"inSteel":0}
+
+stdout | tests/B16353/grip.test.ts > right controller, first night: face out, turn over, drop, take again
+dropped {"side":"right","tick":4920,"id":"bought.1","p":[0.2199985,0.7565,0.1600561],"q":[0,0,0,1]}
+
+stdout | tests/B16353/grip.test.ts > right controller, first night: face out, turn over, drop, take again
+geometry {"label":"on felt 2","side":"right","tick":5026,"palm":[0.2194861206483632,0.8016901489550607,0.17901524148724018],"wrist":{"p":[0.2148782,0.8210072,0.2384679],"q":[0.0749229,-0.0134718,0.0010123,0.9970978]},"tool":[[0.219997,0.7568713,0.1601122],[0,0,0,1]],"id":"bought.1","palmFromWrist":0.06268173576097934,"forward":[0.02671371538074,0.14943819252552,-0.9884101393207],"axis":[0,-0.009708278470058212,0.9999528735541228],"projection":-0.9898143466508648,"face":[-0.07386052776397747,-0.07079339292487379],"handle":[0.09277750373027548,0.09912131397657806],"skin":[-0.11261787539626134,0.023014980230688428,0.0650191646602256],"vertexCount":6723,"inSteel":0}
+
+stdout | tests/B16353/grip.test.ts > right controller, first night: face out, turn over, drop, take again
+geometry {"label":"lift 2","side":"right","tick":5126,"palm":[0.203,1.012,0.5139999999999999],"wrist":{"p":[0.2,1.04,0.57],"q":[0,0,0,1]},"tool":[[0.203,0.9648585,0.502],[-0.0749229008295546,0.013471800149161254,-0.0010123000112082971,0.9970978110399766]],"id":"bought.1","palmFromWrist":0.06268173577685933,"forward":[0,0,-1],"axis":[0.027015820259715915,0.1397773410258704,0.9898143464263549],"projection":-0.9898143464263549,"face":[-0.07386048535969536,-0.07079335045267232],"handle":[0.09277754606010946,0.09912135644689074],"skin":[-0.08912520230007726,0.023014983685997692,0.06501916468652469],"vertexCount":6723,"inSteel":0}
+
+ × |unit| tests/B16353/grip.test.ts > left controller, first night: face out, turn over, drop, take again 8877ms
+   → on felt 1 end to end: expected -0.8613305367755435 to be greater than 0
+   → on felt 1 palm / skin: expected -0.07778714974388756 to be greater than 0.023507768690478582
+   → on felt 1 handle: expected -0.07778714974388756 to be greater than 0.09924071537894702
+   → lift 1 end to end: expected -0.8613305327954232 to be greater than 0
+   → lift 1 palm / skin: expected -0.07778712202050309 to be greater than 0.0235077685409103
+   → lift 1 handle: expected -0.07778712202050309 to be greater than 0.09924074330411536
+   → reversed end to end: expected -0.8613305327954232 to be greater than 0
+   → reversed palm / skin: expected -0.07778712202050297 to be greater than 0.0235077685409103
+   → reversed handle: expected -0.07778712202050297 to be greater than 0.09924074330411548
+   → on felt 2 end to end: expected -0.8613305367755435 to be greater than 0
+   → on felt 2 palm / skin: expected -0.07778714974388755 to be greater than 0.023507768690478575
+   → on felt 2 handle: expected -0.07778714974388755 to be greater than 0.09924071537894705
+   → lift 2 end to end: expected -0.8613305327954232 to be greater than 0
+   → lift 2 palm / skin: expected -0.07778712202050309 to be greater than 0.0235077685409103
+   → lift 2 handle: expected -0.07778712202050309 to be greater than 0.09924074330411536
+stdout | tests/B16353/grip.test.ts > desktop, first night: buy with the pointer and sit back with the paid tool
+delivered {"tick":4851,"taps":["shop.card.pick","shop.category:Bad ideas","shop.tile:clippers","shop.buy"],"bank":170,"id":"bought.1","p":[0.22,0.7565,0.16],"q":[0,0,0,1]}
+
+stdout | tests/B16353/grip.test.ts > desktop, first night: buy with the pointer and sit back with the paid tool
+geometry {"label":"desktop","side":"right","tick":5298,"palm":[0.28075335429135734,0.8316899582709829,0.3188924195051555],"wrist":{"p":[0.2696019,0.851007,0.3774714],"q":[0.0747521,-0.0686444,0.0051578,0.9948233]},"tool":[[0.2833506,0.7868711,0.3001616],[9.9999999752625e-8,-0.055353899863068295,-1.9999999950525e-7,0.9984667975300429]],"id":"bought.1","palmFromWrist":0.06268173569540166,"forward":[0.13580698430627997,0.14943836978049999,-0.97940013978846],"axis":[-0.11053285675806382,-0.009708456013488926,0.9938250517363382],"projection":-0.9898143443786552,"face":[-0.07386045015179818,-0.07079331672948573],"handle":[0.09277758072342254,0.09912139001841073],"skin":[-0.11222550967935181,0.02301498090422907,0.06501916455238062],"vertexCount":6723,"inSteel":0}
+
+ × |unit| tests/B16353/grip.test.ts > right controller, first night: face out, turn over, drop, take again 6763ms
+   → on felt 1 end to end: expected -0.9898143466508648 to be greater than 0
+   → on felt 1 palm / skin: expected -0.07386052776397747 to be greater than 0.02301498023027501
+   → on felt 1 handle: expected -0.07386052776397747 to be greater than 0.09912131397657806
+   → lift 1 end to end: expected -0.9898143464263549 to be greater than 0
+   → lift 1 palm / skin: expected -0.07386048535969536 to be greater than 0.023014983685997692
+   → lift 1 handle: expected -0.07386048535969536 to be greater than 0.09912135644689074
+   → reversed end to end: expected -0.9898143464263549 to be greater than 0
+   → reversed palm / skin: expected -0.07386048535969525 to be greater than 0.02301497519233575
+   → reversed handle: expected -0.07386048535969525 to be greater than 0.0991213564468908
+   → on felt 2 end to end: expected -0.9898143466508648 to be greater than 0
+   → on felt 2 palm / skin: expected -0.07386052776397747 to be greater than 0.023014980230688428
+   → on felt 2 handle: expected -0.07386052776397747 to be greater than 0.09912131397657806
+   → lift 2 end to end: expected -0.9898143464263549 to be greater than 0
+   → lift 2 palm / skin: expected -0.07386048535969536 to be greater than 0.023014983685997692
+   → lift 2 handle: expected -0.07386048535969536 to be greater than 0.09912135644689074
+ × |unit| tests/B16353/grip.test.ts > desktop, first night: buy with the pointer and sit back with the paid tool 10424ms
+   → desktop end to end: expected -0.9898143443786552 to be greater than 0
+   → desktop palm / skin: expected -0.07386045015179818 to be greater than 0.02301498090422907
+   → desktop handle: expected -0.07386045015179818 to be greater than 0.09912139001841073
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > left controller, first night: face out, turn over, drop, take again
+AssertionError: on felt 1 end to end: expected -0.8613305367755435 to be greater than 0
+ ❯ measure tests/B16353/measure.ts:96:47
+     94|   // Sign only: no arbitrary degree or new clearance allowance. The wh…
+     95|   // face should lead the palm and typical skin, not trail the handle.
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+       |                                               ^
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+ ❯ tests/B16353/grip.test.ts:98:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > left controller, first night: face out, turn over, drop, take again
+AssertionError: on felt 1 palm / skin: expected -0.07778714974388756 to be greater than 0.023507768690478582
+ ❯ measure tests/B16353/measure.ts:97:52
+     95|   // face should lead the palm and typical skin, not trail the handle.
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+       |                                                    ^
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+     99|   return axis;
+ ❯ tests/B16353/grip.test.ts:98:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > left controller, first night: face out, turn over, drop, take again
+AssertionError: on felt 1 handle: expected -0.07778714974388756 to be greater than 0.09924071537894702
+ ❯ measure tests/B16353/measure.ts:98:47
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+       |                                               ^
+     99|   return axis;
+    100| }
+ ❯ tests/B16353/grip.test.ts:98:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > left controller, first night: face out, turn over, drop, take again
+AssertionError: lift 1 end to end: expected -0.8613305327954232 to be greater than 0
+ ❯ measure tests/B16353/measure.ts:96:47
+     94|   // Sign only: no arbitrary degree or new clearance allowance. The wh…
+     95|   // face should lead the palm and typical skin, not trail the handle.
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+       |                                               ^
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+ ❯ tests/B16353/grip.test.ts:100:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > left controller, first night: face out, turn over, drop, take again
+AssertionError: lift 1 palm / skin: expected -0.07778712202050309 to be greater than 0.0235077685409103
+ ❯ measure tests/B16353/measure.ts:97:52
+     95|   // face should lead the palm and typical skin, not trail the handle.
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+       |                                                    ^
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+     99|   return axis;
+ ❯ tests/B16353/grip.test.ts:100:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > left controller, first night: face out, turn over, drop, take again
+AssertionError: lift 1 handle: expected -0.07778712202050309 to be greater than 0.09924074330411536
+ ❯ measure tests/B16353/measure.ts:98:47
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+       |                                               ^
+     99|   return axis;
+    100| }
+ ❯ tests/B16353/grip.test.ts:100:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > left controller, first night: face out, turn over, drop, take again
+AssertionError: reversed end to end: expected -0.8613305327954232 to be greater than 0
+ ❯ measure tests/B16353/measure.ts:96:47
+     94|   // Sign only: no arbitrary degree or new clearance allowance. The wh…
+     95|   // face should lead the palm and typical skin, not trail the handle.
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+       |                                               ^
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+ ❯ tests/B16353/grip.test.ts:103:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > left controller, first night: face out, turn over, drop, take again
+AssertionError: reversed palm / skin: expected -0.07778712202050297 to be greater than 0.0235077685409103
+ ❯ measure tests/B16353/measure.ts:97:52
+     95|   // face should lead the palm and typical skin, not trail the handle.
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+       |                                                    ^
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+     99|   return axis;
+ ❯ tests/B16353/grip.test.ts:103:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > left controller, first night: face out, turn over, drop, take again
+AssertionError: reversed handle: expected -0.07778712202050297 to be greater than 0.09924074330411548
+ ❯ measure tests/B16353/measure.ts:98:47
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+       |                                               ^
+     99|   return axis;
+    100| }
+ ❯ tests/B16353/grip.test.ts:103:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > left controller, first night: face out, turn over, drop, take again
+AssertionError: on felt 2 end to end: expected -0.8613305367755435 to be greater than 0
+ ❯ measure tests/B16353/measure.ts:96:47
+     94|   // Sign only: no arbitrary degree or new clearance allowance. The wh…
+     95|   // face should lead the palm and typical skin, not trail the handle.
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+       |                                               ^
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+ ❯ tests/B16353/grip.test.ts:98:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > left controller, first night: face out, turn over, drop, take again
+AssertionError: on felt 2 palm / skin: expected -0.07778714974388755 to be greater than 0.023507768690478575
+ ❯ measure tests/B16353/measure.ts:97:52
+     95|   // face should lead the palm and typical skin, not trail the handle.
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+       |                                                    ^
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+     99|   return axis;
+ ❯ tests/B16353/grip.test.ts:98:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > left controller, first night: face out, turn over, drop, take again
+AssertionError: on felt 2 handle: expected -0.07778714974388755 to be greater than 0.09924071537894705
+ ❯ measure tests/B16353/measure.ts:98:47
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+       |                                               ^
+     99|   return axis;
+    100| }
+ ❯ tests/B16353/grip.test.ts:98:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > left controller, first night: face out, turn over, drop, take again
+AssertionError: lift 2 end to end: expected -0.8613305327954232 to be greater than 0
+ ❯ measure tests/B16353/measure.ts:96:47
+     94|   // Sign only: no arbitrary degree or new clearance allowance. The wh…
+     95|   // face should lead the palm and typical skin, not trail the handle.
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+       |                                               ^
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+ ❯ tests/B16353/grip.test.ts:100:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > left controller, first night: face out, turn over, drop, take again
+AssertionError: lift 2 palm / skin: expected -0.07778712202050309 to be greater than 0.0235077685409103
+ ❯ measure tests/B16353/measure.ts:97:52
+     95|   // face should lead the palm and typical skin, not trail the handle.
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+       |                                                    ^
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+     99|   return axis;
+ ❯ tests/B16353/grip.test.ts:100:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > left controller, first night: face out, turn over, drop, take again
+AssertionError: lift 2 handle: expected -0.07778712202050309 to be greater than 0.09924074330411536
+ ❯ measure tests/B16353/measure.ts:98:47
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+       |                                               ^
+     99|   return axis;
+    100| }
+ ❯ tests/B16353/grip.test.ts:100:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > right controller, first night: face out, turn over, drop, take again
+AssertionError: on felt 1 end to end: expected -0.9898143466508648 to be greater than 0
+ ❯ measure tests/B16353/measure.ts:96:47
+     94|   // Sign only: no arbitrary degree or new clearance allowance. The wh…
+     95|   // face should lead the palm and typical skin, not trail the handle.
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+       |                                               ^
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+ ❯ tests/B16353/grip.test.ts:98:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > right controller, first night: face out, turn over, drop, take again
+AssertionError: on felt 1 palm / skin: expected -0.07386052776397747 to be greater than 0.02301498023027501
+ ❯ measure tests/B16353/measure.ts:97:52
+     95|   // face should lead the palm and typical skin, not trail the handle.
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+       |                                                    ^
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+     99|   return axis;
+ ❯ tests/B16353/grip.test.ts:98:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > right controller, first night: face out, turn over, drop, take again
+AssertionError: on felt 1 handle: expected -0.07386052776397747 to be greater than 0.09912131397657806
+ ❯ measure tests/B16353/measure.ts:98:47
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+       |                                               ^
+     99|   return axis;
+    100| }
+ ❯ tests/B16353/grip.test.ts:98:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > right controller, first night: face out, turn over, drop, take again
+AssertionError: lift 1 end to end: expected -0.9898143464263549 to be greater than 0
+ ❯ measure tests/B16353/measure.ts:96:47
+     94|   // Sign only: no arbitrary degree or new clearance allowance. The wh…
+     95|   // face should lead the palm and typical skin, not trail the handle.
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+       |                                               ^
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+ ❯ tests/B16353/grip.test.ts:100:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > right controller, first night: face out, turn over, drop, take again
+AssertionError: lift 1 palm / skin: expected -0.07386048535969536 to be greater than 0.023014983685997692
+ ❯ measure tests/B16353/measure.ts:97:52
+     95|   // face should lead the palm and typical skin, not trail the handle.
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+       |                                                    ^
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+     99|   return axis;
+ ❯ tests/B16353/grip.test.ts:100:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > right controller, first night: face out, turn over, drop, take again
+AssertionError: lift 1 handle: expected -0.07386048535969536 to be greater than 0.09912135644689074
+ ❯ measure tests/B16353/measure.ts:98:47
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+       |                                               ^
+     99|   return axis;
+    100| }
+ ❯ tests/B16353/grip.test.ts:100:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > right controller, first night: face out, turn over, drop, take again
+AssertionError: reversed end to end: expected -0.9898143464263549 to be greater than 0
+ ❯ measure tests/B16353/measure.ts:96:47
+     94|   // Sign only: no arbitrary degree or new clearance allowance. The wh…
+     95|   // face should lead the palm and typical skin, not trail the handle.
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+       |                                               ^
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+ ❯ tests/B16353/grip.test.ts:103:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > right controller, first night: face out, turn over, drop, take again
+AssertionError: reversed palm / skin: expected -0.07386048535969525 to be greater than 0.02301497519233575
+ ❯ measure tests/B16353/measure.ts:97:52
+     95|   // face should lead the palm and typical skin, not trail the handle.
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+       |                                                    ^
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+     99|   return axis;
+ ❯ tests/B16353/grip.test.ts:103:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > right controller, first night: face out, turn over, drop, take again
+AssertionError: reversed handle: expected -0.07386048535969525 to be greater than 0.0991213564468908
+ ❯ measure tests/B16353/measure.ts:98:47
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+       |                                               ^
+     99|   return axis;
+    100| }
+ ❯ tests/B16353/grip.test.ts:103:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > right controller, first night: face out, turn over, drop, take again
+AssertionError: on felt 2 end to end: expected -0.9898143466508648 to be greater than 0
+ ❯ measure tests/B16353/measure.ts:96:47
+     94|   // Sign only: no arbitrary degree or new clearance allowance. The wh…
+     95|   // face should lead the palm and typical skin, not trail the handle.
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+       |                                               ^
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+ ❯ tests/B16353/grip.test.ts:98:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > right controller, first night: face out, turn over, drop, take again
+AssertionError: on felt 2 palm / skin: expected -0.07386052776397747 to be greater than 0.023014980230688428
+ ❯ measure tests/B16353/measure.ts:97:52
+     95|   // face should lead the palm and typical skin, not trail the handle.
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+       |                                                    ^
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+     99|   return axis;
+ ❯ tests/B16353/grip.test.ts:98:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > right controller, first night: face out, turn over, drop, take again
+AssertionError: on felt 2 handle: expected -0.07386052776397747 to be greater than 0.09912131397657806
+ ❯ measure tests/B16353/measure.ts:98:47
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+       |                                               ^
+     99|   return axis;
+    100| }
+ ❯ tests/B16353/grip.test.ts:98:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > right controller, first night: face out, turn over, drop, take again
+AssertionError: lift 2 end to end: expected -0.9898143464263549 to be greater than 0
+ ❯ measure tests/B16353/measure.ts:96:47
+     94|   // Sign only: no arbitrary degree or new clearance allowance. The wh…
+     95|   // face should lead the palm and typical skin, not trail the handle.
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+       |                                               ^
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+ ❯ tests/B16353/grip.test.ts:100:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > right controller, first night: face out, turn over, drop, take again
+AssertionError: lift 2 palm / skin: expected -0.07386048535969536 to be greater than 0.023014983685997692
+ ❯ measure tests/B16353/measure.ts:97:52
+     95|   // face should lead the palm and typical skin, not trail the handle.
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+       |                                                    ^
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+     99|   return axis;
+ ❯ tests/B16353/grip.test.ts:100:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > right controller, first night: face out, turn over, drop, take again
+AssertionError: lift 2 handle: expected -0.07386048535969536 to be greater than 0.09912135644689074
+ ❯ measure tests/B16353/measure.ts:98:47
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+       |                                               ^
+     99|   return axis;
+    100| }
+ ❯ tests/B16353/grip.test.ts:100:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > desktop, first night: buy with the pointer and sit back with the paid tool
+AssertionError: desktop end to end: expected -0.9898143443786552 to be greater than 0
+ ❯ measure tests/B16353/measure.ts:96:47
+     94|   // Sign only: no arbitrary degree or new clearance allowance. The wh…
+     95|   // face should lead the palm and typical skin, not trail the handle.
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+       |                                               ^
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+ ❯ tests/B16353/grip.test.ts:134:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > desktop, first night: buy with the pointer and sit back with the paid tool
+AssertionError: desktop palm / skin: expected -0.07386045015179818 to be greater than 0.02301498090422907
+ ❯ measure tests/B16353/measure.ts:97:52
+     95|   // face should lead the palm and typical skin, not trail the handle.
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+       |                                                    ^
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+     99|   return axis;
+ ❯ tests/B16353/grip.test.ts:134:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/33]⎯
+
+ FAIL  |unit| tests/B16353/grip.test.ts > desktop, first night: buy with the pointer and sit back with the paid tool
+AssertionError: desktop handle: expected -0.07386045015179818 to be greater than 0.09912139001841073
+ ❯ measure tests/B16353/measure.ts:98:47
+     96|   expect.soft(projection,label+" end to end").toBeGreaterThan(0);
+     97|   expect.soft(Math.min(...f),label+" palm / skin").toBeGreaterThan(Mat…
+     98|   expect.soft(Math.min(...f),label+" handle").toBeGreaterThan(Math.max…
+       |                                               ^
+     99|   return axis;
+    100| }
+ ❯ tests/B16353/grip.test.ts:134:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/33]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  12:25:08
+   Duration  30.35s (transform 3.22s, setup 0ms, import 4.06s, tests 26.07s, environment 0ms)
+
+Mon Dec 21 12:25:38 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8542044160 17585758208  33% /
+Mon Dec 21 12:25:47 UTC 2026
+tests=1 types=0
