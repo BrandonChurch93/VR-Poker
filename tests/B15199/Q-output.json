@@ -1,0 +1,179 @@
+{
+  "revision": "7594175b506ef163df656bebf353d59ac9411f7e",
+  "tree": "2a4dcb7516075fd132197d687c687a64f0612870",
+  "parent": "552e08463ec93f41eaee5fa28526944e5fdf09c2",
+  "date": "2026-12-20 MT",
+  "porcelain": "empty before and after both checks",
+  "runs": [
+    {
+      "job": 37604,
+      "command": "npm run typecheck",
+      "time": "19:38:07–19:38:16",
+      "free": 17437102080,
+      "exit": 0,
+      "log": "\n> vr-poker@0.0.0 typecheck\n> tsc --noEmit\n\n"
+    },
+    {
+      "job": 35030,
+      "command": "node_modules/.bin/vitest run --project unit tests/men.glass-business.test.ts --maxWorkers=1 --reporter=verbose --no-color",
+      "time": "19:38:32–19:39:01",
+      "free": 17437036544,
+      "exit": 0,
+      "log": "\n RUN  v4.1.12 <checkout>\n\n ✓ |unit| tests/men.glass-business.test.ts > Sal's glass never travels without his hand when 'Donnie checks' 10806ms\n ✓ |unit| tests/men.glass-business.test.ts > Sal's glass never travels without his hand when 'You exchange a card' 11707ms\n\n Test Files  1 passed (1)\n      Tests  2 passed (2)\n   Start at  19:38:34\n   Duration  26.73s (transform 3.23s, setup 0ms, import 4.00s, tests 22.56s, environment 0ms)\n\n"
+    }
+  ],
+  "comparisonCommand": "node -e 'const get=n=>require(\"child_process\").execFileSync(\"git\",[\"show\",n],{encoding:\"utf8\"}), check=require(\"node:assert/strict\");\nconst prefix=\"52ca11b315715b3fa94739eb4197c961b979940c:pipeline/b15222/\";\nconst input=[\"fda4872afe20aa465cd9581c16aee156a0b8d49b:pipeline/b15217/physical.jsonl\",...[\"observed.json\",\"paid.jsonl\",\"poses.jsonl\"].map(n=>prefix+n)], data=input.map(get);\nconst raw=data.map((t,i)=>i===1?JSON.parse(t):t.trim().split(\"\\n\").map(JSON.parse));\nfor(const a of raw){check.equal(a.length,5);check.equal(new Set(a.map(t=>t.man+\"/\"+t.phase)).size,5)}\nconst nonanim=({since,share,motion,samples,draws,...rest})=>rest;\nconst rows=raw[2].map(a=>{\n const [x,b,y,z]=raw.map(r=>r.find(t=>a.man===t.man&&a.phase===t.phase)),p=z.proof;\n check.deepEqual(nonanim(x),b);check.deepEqual(nonanim(y),b);check.equal(Object.keys(b).length,29);\n check(z.match&&x.share===0&&y.share===1&&y.money&&y.ledger&&y.motion>.005&&y.pot===160&&y.checks===y.end+1);\n check(p.contact>=6&&p.peak>.1&&p.error<.012&&p.wrist<=60&&p.left===0&&p.settle===0&&p.seek===0&&!p.faults.length);\n check(p.short===[\"after_draw\",\"showdown\"].includes(a.phase)&&p.start>a.contact&&p.back-p.start===(p.short?25:a.man===\"Vince\"?33:36)*4&&p.back+4<=p.deadline);\n check(p.short||p.start>=a.contact+386&&p.start<a.contact+394);\n return {man:a.man,phase:a.phase,fields:29,checks:y.checks,push:y.push,end:y.end,share:[x.share,y.share],cue:a.contact,expiry:a.contact+386,margin:p.deadline-p.back,proof:p}\n});\nconsole.log(JSON.stringify({sha256:Object.fromEntries(input.map((name,i)=>[name,require(\"crypto\").createHash(\"sha256\").update(data[i]).digest(\"hex\")])),rows}))'",
+  "sha256": {
+    "fda4872afe20aa465cd9581c16aee156a0b8d49b:pipeline/b15217/physical.jsonl": "d3d73afe74906298492dabc05d089b00beadd30262c12c12aff175ed11bac3c4",
+    "52ca11b315715b3fa94739eb4197c961b979940c:pipeline/b15222/observed.json": "b665be6c1015fbec34251cfe1eabe3f8c778d578bdf0fcab672f28917986444b",
+    "52ca11b315715b3fa94739eb4197c961b979940c:pipeline/b15222/paid.jsonl": "c6d5b1e06830b458703007037166708cf1de74cc5263cf5559428a434b759a42",
+    "52ca11b315715b3fa94739eb4197c961b979940c:pipeline/b15222/poses.jsonl": "791fa77afcafe79c358a2c40d4dc715d32b1a8d6f262c84f249b963ae136013e"
+  },
+  "rows": [
+    {
+      "man": "Vince",
+      "phase": "deal",
+      "fields": 29,
+      "checks": 5457,
+      "push": 5316,
+      "end": 5456,
+      "share": [
+        0,
+        1
+      ],
+      "cue": 1424,
+      "expiry": 1810,
+      "margin": 123,
+      "proof": {
+        "start": 1816,
+        "deadline": 2071,
+        "back": 1948,
+        "short": false,
+        "contact": 10,
+        "peak": 0.24878794150699543,
+        "wrist": 33.56051885186179,
+        "error": 5.64438246448591e-8,
+        "left": 0,
+        "settle": 0,
+        "seek": 0,
+        "faults": []
+      }
+    },
+    {
+      "man": "Donnie",
+      "phase": "deal",
+      "fields": 29,
+      "checks": 5541,
+      "push": 5402,
+      "end": 5540,
+      "share": [
+        0,
+        1
+      ],
+      "cue": 1510,
+      "expiry": 1896,
+      "margin": 53,
+      "proof": {
+        "start": 1900,
+        "deadline": 2097,
+        "back": 2044,
+        "short": false,
+        "contact": 11,
+        "peak": 0.2864421810896822,
+        "wrist": 33.383958346434206,
+        "error": 3.893741444860781e-7,
+        "left": 0,
+        "settle": 0,
+        "seek": 0,
+        "faults": []
+      }
+    },
+    {
+      "man": "Vince",
+      "phase": "before_draw",
+      "fields": 29,
+      "checks": 5457,
+      "push": 5316,
+      "end": 5456,
+      "share": [
+        0,
+        1
+      ],
+      "cue": 1430,
+      "expiry": 1816,
+      "margin": 123,
+      "proof": {
+        "start": 1816,
+        "deadline": 2071,
+        "back": 1948,
+        "short": false,
+        "contact": 10,
+        "peak": 0.24878794150699543,
+        "wrist": 33.56051885186179,
+        "error": 5.64438246448591e-8,
+        "left": 0,
+        "settle": 0,
+        "seek": 0,
+        "faults": []
+      }
+    },
+    {
+      "man": "Donnie",
+      "phase": "after_draw",
+      "fields": 29,
+      "checks": 5721,
+      "push": 5583,
+      "end": 5720,
+      "share": [
+        0,
+        1
+      ],
+      "cue": 3359,
+      "expiry": 3745,
+      "margin": 39,
+      "proof": {
+        "start": 3364,
+        "deadline": 3503,
+        "back": 3464,
+        "short": true,
+        "contact": 6,
+        "peak": 0.21293120810472055,
+        "wrist": 38.96655330965106,
+        "error": 1.4193774372260667e-7,
+        "left": 0,
+        "settle": 0,
+        "seek": 0,
+        "faults": []
+      }
+    },
+    {
+      "man": "Donnie",
+      "phase": "showdown",
+      "fields": 29,
+      "checks": 5769,
+      "push": 5628,
+      "end": 5768,
+      "share": [
+        0,
+        1
+      ],
+      "cue": 4272,
+      "expiry": 4658,
+      "margin": 10,
+      "proof": {
+        "start": 4276,
+        "deadline": 4386,
+        "back": 4376,
+        "short": true,
+        "contact": 6,
+        "peak": 0.2132415315338759,
+        "wrist": 39.12909754919059,
+        "error": 1.4208313956219902e-7,
+        "left": 0,
+        "settle": 0,
+        "seek": 0,
+        "faults": []
+      }
+    }
+  ]
+}
