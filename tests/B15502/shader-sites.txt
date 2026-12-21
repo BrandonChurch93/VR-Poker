@@ -1,0 +1,15 @@
+out/work/site/p5170.YHX0GO {
+  sha256: '57093d08328a381a9e5ac72d2b3c4bb14e9d12dbcb86b0c979c951ac344d08f0',
+  files: 4,
+  bytes: 7053659
+}
+../AJ15502-shader-site {
+  sha256: '57093d08328a381a9e5ac72d2b3c4bb14e9d12dbcb86b0c979c951ac344d08f0',
+  files: 4,
+  bytes: 7053659
+}
+public {
+  sha256: 'fd8f34c949c64072fe0f1209770141abe6aac09606e18286949f8aabe25fd651',
+  files: 3897,
+  bytes: 233683166
+}

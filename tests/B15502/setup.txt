@@ -1,0 +1,45 @@
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10028351488 16099450880  39% /
+2026-12-20T21:29:22,130646110-07:00
+a0e05049d3875d7ef76815bf2a9776dc3b6946d4
+747c31ada7a6a5b7e37c35ffe4a1da8534506466
+4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
+841b22884a039c2b6c726156057367c02434f6a5
+311fe9aedbe1735f976057892739a223459a5644
+audio/music
+config
+kit
+parts
+pipeline/blender/donnie
+pipeline/blender/sal
+pipeline/blender/vince
+pipeline/heads/vince
+public
+script
+scripts
+sound
+src
+tests
+tools
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10106470400 16021331968  39% /
+15
+/home/user/workspace/out/AJ15502-approved
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10106478592 16021323776  39% /
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10485075968 15642726400  41% /
+Dependencies: checksum comparison identical, excluding .vite & .vite-temp
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+8d3a497fcef639116215e996905de6ac1c41d6b06126a00e573ada15528fea3a  tests/room.shaders.test.ts
+1fddae1e3743eea6e8d51c59c2c052615ebad6818bc6e9a84d036ffbb7409886  tools/lib/frozen.mjs
+1006308b9b97fe54bc02cece5922388be97578c5b9e9c552f66bccc802a24387  tools/lib/browser.mjs
+43a2a1c53287ec0213a5a34a52392629a0c82a45f99d37b285725aeb3b546dc9  tools/build.mjs
+v20.20.2
+10.8.2
+git version 2.53.0
+1.65.2
+2026-12-20T21:29:28,384779052-07:00
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10485080064 15642722304  41% /
