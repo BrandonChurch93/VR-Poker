@@ -108,15 +108,17 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 21, 2026, 12:42 PM MT
+- Tick: Dec 21, 2026, 1:17 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 360 h 13 min (open); phase 4 360 h 13 min (open); phase 5 360 h 13 min (open); phase 6 135 h 28 min (open); phase 7 135 h 28 min (open).
-- Last status: Dec 21, 2026, 12:40 PM MT, 2 minutes ago (between 60 and 60 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 360 h 48 min (open); phase 4 360 h 48 min (open); phase 5 360 h 48 min (open); phase 6 136 h 03 min (open); phase 7 136 h 03 min (open).
+- Last status: Dec 21, 2026, 12:40 PM MT, 37 minutes ago (between 60 and 60 minutes apart).
 
 ## Phases
+
+- 1172 continuing, Dec 21 1:17 PM MT: 0 to 2 done; 3 Tripo polish deferred by Brandon until the mechanics are built. 4 grips and crossings, 5 V4 and effects, 6 shop and 7 whole-night integration in parallel. 8 QA and filming notes ahead. No quality score; 36 hours left, including 18 reserved.
 
 - 1171: 0 through 2 complete. 3 Tripo polish deferred. 4 grips, 5 voices and effects, 6 shop interactions and 7 whole-night integration active. 8 QA and handoff ahead. Project and lowest unit unjudged; 0 of 36 quality hours used, 18 of 36 left reserved.
 
@@ -187,6 +189,9 @@ Dec 16, 3:33 AM MT, MEASURED at b36a6909d on the gameplay branch. 1,716 built an
 Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 37 Sal, 85 Vince, 72 Donnie, 4 player hands and 101 sound still marked stand-in. The entries include action and audio work and entries that need real proof before their state changes. No line is made built for being silent. Do not use this list as a quality score or as confirmation of a working full night.
 
 ## Sound
+
+- Dec 21, 1:16 PM MT, B17028/35/40. MEASURED: assembled the three distinct deck parts and two separate V4 pulse aliases (Sal F1.10 and Donnie F1.43) on [fec3d08d](https://github.com/BrandonChurch93/VR-Poker/commit/fec3d08d4b55ddc8fb1b095ec72073ad2c838ea3) in a **local private** commit b77595deaf73fa5274e570682ea48333a0cb577d. B17040 ac362073010c2794250a2af4efb6b45b53f845ab (tree 10ef86ae2eec185b22ae22bb8192138916626d19) changes only PARTS and the two generated parts-with-files reports. 1,818 built rows, 20 still stand-ins. Of 784 sound rows, 763 with recordings and one mixer implemented in code. Register SHA256 1bb0a5e9761bfec50ce952feb64f96c1f56cca4db9e649272a63debfc7ee6e85, manifest 9e585c623f1f04b618cf52f5d5da4d6f48bcd16cb38c482117dfcfe2c546021a. Production approvals unchanged. [Ledger](https://github.com/BrandonChurch93/VR-Poker/commit/a7d1d49db915ff38c9d053d0f90ff39a5f96fa8a) 859 rows, same SHA256 7874af3c477b28700b0bcd231bd84796afa88d2283f0607101d8d6cf9def1998. No new spending; 25,526 of 26,400, 874 left; protect 400 and respect 25,999 first guard. No calls open. 134 paid records worth 4,281 out of stock, not 129 until an actual change ships.
+- B17038 closed 1:16 PM MT. Recorded controller replay comparison covering 18.000 to 23.600 s twice (without and with the three mechanical sounds). MEASURED 11.2 s stereo 48 kHz WAV SHA256 7dcc4689fc06fc0c601986242fec0d008757b304bd57175af313d0afe97e6260, MP3-path WAV 6f5fbaff2f9f5e4d424c9b2d6ecb25dc6e7ef23e85b5133fa22cdaabfab6b3f7. Off then On at 5.600 s, 8 ms end fades, no normalization. Compare log dfdccaa01edd97eb13f3f98759ef02053ac7425ee8c02a2b66c7ed92fd8cb3f2, browser log 6ec1f6598616c9e45368f4a614887ad6eebb013412c29bd5532bf17af61171c2. Prior excerpt trims speech, superseded. Listening and hardware UNKNOWN.
 
 - Dec 21, 12:24:10 PM MT, B16952/58, call 859, [tape.load.T3](https://github.com/BrandonChurch93/VR-Poker/commit/a7d1d49db915ff38c9d053d0f90ff39a5f96fa8a). First shut, one submission, eleven_text_to_sound_v3 requested, 1 s pcm_48000. Plan 12, charged 11, balance 51,978. 25,515 to 25,526. Ledger SHA256 7874af3c477b28700b0bcd231bd84796afa88d2283f0607101d8d6cf9def1998, no open rows. Hard 874, 473 to lower guard 25,999; protect 400. All paid switches closed. [B16974](https://github.com/BrandonChurch93/VR-Poker/tree/531127fc4bfcd0bb61ec2c5874868fdc4bdc0013/tests/B16974) reconciles 858 charged: 724 contributing at least one piece (21,245), 134 not kept (4,281) including 16 held (113: V4 80, cassette 33). 132 effects with 305 pieces, 635 voice items, five supplied music per codec. Packaged is not listening approval.
 - B16961/68 [four neutral probes](https://github.com/BrandonChurch93/VR-Poker/commit/7a9f31bdef6ff0213893909a3fe8208aab833833): 12 generic misses b, two unavailable, none named VHS. Addendum 009 section 6, evidence only. [B16959](https://github.com/BrandonChurch93/VR-Poker/commit/427d176b242fb04f8c6f4ba9ed1a6be7a55a4f18) final private joined calibration: PCM and Opus pass, MP3 fold 3.091352 dB, outside the private 3 dB check. Both joined attempts used, not approved. [B16978](https://github.com/BrandonChurch93/VR-Poker/tree/6468e9d07a91f8017ff5f852c628e78bd52ebdd2/tests/B16978) separate triggers vs whole-file delay; [B16984](https://github.com/BrandonChurch93/VR-Poker/tree/527362fc4d8dd98eaf48e923d91474219f6b49da/tests/B16984) changing marker timing alone will not fix level.
@@ -377,6 +382,8 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 
 ## Decisions made by the Builder
 
+- B17040 to B17046, Dec 21, 1:17 PM MT. Keep separate T1/T2/T3 encodes, never substitute the failed joined MP3. Reconcile the register without changing live approvals, keep the motion/props join reversible and distinct, verify a real built-page seat in addition to a component bench, and use complete spoken lines for comparison. Do not invite a decision on a mechanics change before demonstrating it. All paid routes closed. A test stopping without a verdict is not a pass or a failure.
+
 - B16968/69: integrate receipts, gesture timing and guarded Tripo fixes only. Keep the tests and listening samples outside activation; no duplicate takes. B16985 trace the four right-hand vertical clipper failures. B16986 use the seven remaining retained files, not re-generation. B16987 isolate left wrist over a cut sip, B16988 regenerate PLAYED references from the exact code, B16989 test the other real gesture start and veto cases without changing the ordinary game. No timing fix may delay speech.
 
 - B16952, Dec 21, 12:22 PM MT. Under decision 8, B349 (2,3), [M50 point 3](https://github.com/BrandonChurch93/VR-Poker/blob/fad11b8719941ea165d4ee48ca64fdbd952dccc5/kit/journal/PROGRESS-0001-0930.md#L5223) and "you may finish the games audio", lift the hold for tape.load.T3 only, first take. Not T1, T2, a whole take, rocket, voice, retry or remake. [B16915](https://github.com/BrandonChurch93/VR-Poker/commit/755c1ceac6b602c2ddc05c73486592fa10f54bd9) adapted offline for part 3; independently verified binding 9fa528a1574b9449ad2ffec96b7955b414eca491d7eff207fb0d826e87cd2f3c. "The cassette door of a 1980s portable tape player pressed shut, one firm click. Close-up Foley recording, single clean take, dry, no room echo, no music, no voices." 1 second, eleven_text_to_sound_v3, 0.6, loop false, pcm_48000. Reserve 12 against a4cb864f6ffd730ef845d5c4946593d9669c6273 and exact closed 858 ledger above: 25,515 to 25,527 planned, 472 left to 25,999 and 873 to hard cap. Protect at least 400, no competing reservation.
@@ -520,6 +527,8 @@ His words, with the date and where they came from: this chat, or the manager quo
 none
 
 ## Open items
+
+- 1:17 PM MT. Older B16889 on B16887 ended incomplete: partial log has failures in faces.head.vince, faces.unvoiced, faces.wordless, shop.nomoney, scene.sal.body-wholestep, talk.siren, men.pacebefore, livesound.played, shop.clip-borders, table.fancarry, hands.aim-served, men.handson, shop.seated-18. No verdict on table.potstep or hands.mouse-reach-two in that log. Later fixes are not conclusions on this list. Verify each on the new tree rather than guessing at causes. Preserve existing test limits. The small private candidate is not on main or the public page. No physical Quest measured.
 
 - 1172: no new publication. B16889 suite on older B16887 still running. STATED 69 failures in 1,497 tests across 42/2,127 completed files at 12:40:56, including table.fancarry:457, shop.clip-borders:281 and livesound.played:171. B16972 on fec3d08d reported 5/34 failed in scene.sal.walkhome-cutters, money control passed. Check the cut sip over a roll and the deal separately. Preserve shop seed 22. Guest XR permission and Quest 3 unproven. No blanket reaction approval, no tape release.
 
@@ -873,6 +882,8 @@ none
 
 ## Running jobs
 
+- Dec 21 1:17 PM MT, latest replaces earlier job lists. B17034 J2 parent shaders/play build/hostcheck 1:13, 12/24 min; J3 exact metadata child and sound suite after. B17037 J2 native interruption/EOF 7/14 min, B17039 J3 Tripo scene on physical input, one isolated render slot. B17041 combined mechanics scratch, B17042 J1 setup 850/1700 s, B17043 J1 through J3 90/180 s each, B17044 incomplete hand paths 12/24 min, B17045 J1 setup 180/360 s. B17038 J3 ended 1:16:11; B17036 ended 1:15:07; B17035 returned. B17046 lead captioned comparison 3/6 min plus QC, journal 60/120 s. No paid job, deployment or T4 render active here. Local disk under project reserve: large jobs use isolated machines.
+
 - Dec 21, 12:42 PM MT. Journal 60/120 s. B16889 bound 1:08:50 PM MT; B16972 separate joined checks. B16960 siren suite 16/32 min. B16985 vertical trace 100/200 s. B16987 cutter diagnosis. B16988 inventory 180/360 s, generation 60/120 s, checks 90/180 s. B16986 capsule sent. B16983 ended 12:41:15, B16989 follows. No paid operation, lead or GPU render live.
 
 - Dec 21, 12:22 PM MT. Journal 60/120 s. Detached 15 hashes, 14 keys, 16 Git blobs matched; clock not started. B16889 full B16887 suite capped 1:08:50 PM, 53 failures by 12:18:45 (not final). B16948 Sal geometry setup 4/8 min, B16949 free native audio measurement 100/200 s from 12:21:02 after setup, B16950 complete, B16951 T2 calibration setup 3/6 min. B16952 not yet claimed. No new lead render or paid request.
@@ -930,6 +941,8 @@ none
 [Earlier running jobs: Volume 3](journal/PROGRESS-1021-1165.md#running-jobs).
 
 ## Running agents
+
+- Dec 21, 1:17 PM MT. Lead with at most nine active, 20-minute heartbeats. fan_integration_verifier B17044 to 2:46 PM; build_suite_operator B17034 to 3:10; wordless_catalog_engineer B17037 to 3:11; face_handoff_engineer B17039 to 3:14; siren_replay_engineer B17041, guide_recovery_engineer B17042, voice_package_engineer B17043 and gesture_pulse_engineer B17045 to 3:16 PM MT. audio_join_verifier B17038 and cassette_parts_verifier B17035 returned. No worker releases to main.
 
 - Dec 21, 12:42 PM MT. Lead plus at most nine active. build_suite_operator, cassette_parts_verifier and wordless_catalog_engineer until 1:38 PM; face_handoff_engineer 2:05; guide_recovery_engineer 2:23; siren_replay_engineer 2:26; audio_join_verifier 2:32; gesture_pulse_engineer and voice_package_engineer 2:35 (all MT). voice_hearing_engineer and tonic_scene_recorder returned. Never advance main from a worker.
 
@@ -1083,6 +1096,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 [Earlier push log: Volume 3](journal/PROGRESS-1021-1165.md#push-log).
 
 ## Session log
+
+- Dec 21 1:17 PM MT. 15 detached image SHA256s, 14 configured names and all 16 Git blobs checked against tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Last actual status 1172 at 12:40:19.130 PM; next 1:40:19 PM MT, next picture 3533. Verified 167.000 s preview hash and two private delta bundles from fec3d08d: B17028 48f232dd2b953247dd6cca1cae25cf5b2e2a5dc802ab23494eb03f14fbd2669a then B17040 84abf0125262fb47e68ef2594b4bfac5ef1abdbe7fcd6ad500948cb0df599fb8. Do not turn absent sparse files into deletions. No main code or site change. Continue building.
 
 - Dec 21, 12:42 PM MT. Status 1172 sent once, clocked 12:40:19.130, next due 1:40:19 PM MT. MEASURED all 15 detached image hashes, all 14 configured names, all 16 Git blobs against tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Quality 0/36 h, 18 reserved; work continues. Stale root not used as source. Jobs over local disk reserve stay on isolated machines.
 
