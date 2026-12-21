@@ -810,7 +810,7 @@ export const tableSystem = ({ namedMoveReplay = false, startMoney }: {
     }
     for (const side of HAND_SIDES) {
       const hand = world.hands[side];
-      const was = things.handWas[side];
+      const was: typeof things.handWas[HandSide] & { slideClose?: { id: string; closedAt: number } } = things.handWas[side];
       const rawNow = handPoint(world, side);
       const now = safeVec3(rawNow, was.p);
       // The hands unit (src/hands) says where the held thing is and how fast the real hand moves. Until it
@@ -820,8 +820,32 @@ export const tableSystem = ({ namedMoveReplay = false, startMoney }: {
       // stepOwed, before reading its provisional grip or carrying anything.
       const claim = hand.holds !== null && hand.holds !== was.holds
         ? things.list.find(t => t.id === hand.holds) : undefined;
-      const refused = claim && reservedForDealer(things, claim);
+      let refused = claim && reservedForDealer(things, claim);
+      // A physical squeeze reaching Sal's slide can still catch it at the end.
+      // Remember only which thing that close was for, never a queued pickup.
+      // Hands must find it anew, within reach and the original close window.
+      let slideClose;
       if (refused) refuseGrip(hand, more, safeTick);
+      else if (hand.tracked && inputs.hands[side]?.holds === undefined && more?.wasClosed &&
+               more.closedAt >= 0 && !more.awaitingOpen && was.holds === null) {
+        if (was.slideClose?.closedAt === more.closedAt) slideClose = was.slideClose;
+        if (hand.holds !== null) {
+          const serve = world.shop?.serve;
+          if (!slideClose && claim?.data.path === true && serve?.phase === "sliding" &&
+              claim.data.bought === serve.uid && claim.data.item === serve.item &&
+              !world.shop.bought.some(b => b.uid === serve.uid)) {
+            slideClose = { id: claim.id, closedAt: more.closedAt };
+          }
+          // Things step before the shop. A hold even one step before the
+          // receipt would date this grip too early for a paid throw.
+          if (slideClose && (slideClose.id !== hand.holds || !claim ||
+              !world.shop.bought.some(b => b.uid === claim.data.bought && b.item === claim.data.item))) {
+            refused = true;
+            refuseGrip(hand, more, safeTick);
+            delete more.awaitingOpen; // only the latch just set here; dealer refusals stay spent
+          } else slideClose = undefined;
+        }
+      }
       const held = hand.holds !== null && more?.thing ? more.thing : null;
       const byGrip = held !== null;
       let knockTick = was.knockTick;
@@ -916,7 +940,7 @@ export const tableSystem = ({ namedMoveReplay = false, startMoney }: {
         if (free && (told ? knockAt(things, side, told.at, told.speed) : !more?.recoveryStep && readKnock(things, side, was.p, now, null, clock.tickHz))) knockTick = safeTick;
         if (!more?.recoveryStep) pushWith(things, was.p, now, null, clock.tickHz, world, safeTick);
       }
-      things.handWas[side] = { p: now, holds: hand.holds, ...(byGrip ? { byGrip } : {}), ...(knockTick !== undefined ? { knockTick } : {}), ...(thrown.record.length > 0 ? { moved: thrown.record } : {}) };
+      things.handWas[side] = { p: now, holds: hand.holds, ...(slideClose ? { slideClose } : {}), ...(byGrip ? { byGrip } : {}), ...(knockTick !== undefined ? { knockTick } : {}), ...(thrown.record.length > 0 ? { moved: thrown.record } : {}) };
     }
 
     // Both hands and every coin carried with them are known now. No free object has advanced yet.
