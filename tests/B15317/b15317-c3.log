@@ -1,0 +1,27 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/lighter15222[39m
+
+[90mstdout[2m | tests/B15317/pair.test.ts[2m > [22m[2mone close across the dice receipt lifts and rolls the complete pair
+[22m[39mCONTACT [33m1328[39m shop.card.pick lying [90mundefined[39m [90mundefined[39m
+CONTACT [33m1474[39m shop.tile:dice held right [33m0.00019998006442531469[39m
+CONTACT [33m1528[39m shop.buy held right [33m0.0002000329111118502[39m
+RECEIPT {
+  B: [33m2060[39m,
+  uid: [32m'bought.1'[39m,
+  gap: [33m0.023999999999999994[39m,
+  distances: [ [33m0.028152473221882694[39m, [33m0.040111407337250236[39m ],
+  close: [33m2056[39m
+} {"tick":2060,"reach":0.54,"travel":0.31073543435627643,"debits":[10],"first":-1,"booked":2060,"early":0,"closes":1,"pending":{"actor":"You","what":"turn"},"card":{"view":"detail","category":"Buy it again","selected":"dice","hovered":null,"focus":null,"dollars":180},"left":"house_card","right":null,"pair":[["bought.1","air",null,null,true,null,null],["bought.1.2","air",null,null,true,null,null]]}
+CATCH {"tick":2061,"reach":0.54,"travel":0.31073543435627643,"debits":[10],"first":2061,"booked":2060,"early":0,"closes":1,"pending":{"actor":"You","what":"turn"},"card":{"view":"detail","category":"Buy it again","selected":"dice","hovered":null,"focus":null,"dollars":180},"left":"house_card","right":"bought.1","pair":[["bought.1","hand","right",null,false,null,null],["bought.1.2","hand","right","bought.1",false,null,null]]}
+ROLL {"caught":["right","bought.1","hand"],"lifted":["right","bought.1","hand"],"release":2126,"stamp":[2126,2126],"launches":2,"hits":[],"rests":["bought.1","bought.1.2"],"rolls":[2157],"cash":190,"end":180,"total":80,"expected":80} {"tick":2487,"reach":0.54,"travel":0.31073543435627643,"debits":[10],"first":2061,"booked":2060,"early":0,"closes":1,"pending":{"actor":"You","what":"turn"},"card":{"view":"detail","category":"Buy it again","selected":"dice","hovered":null,"focus":null,"dollars":180},"left":"house_card","right":null,"pair":[["bought.1","table",null,null,false,2126,2156],["bought.1.2","table",null,null,false,2126,2156]]}
+
+ [32m✓[39m tests/B15317/pair.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 6848[2mms[22m[39m
+   [33m[2m✓[22m[39m one close across the dice receipt lifts and rolls the complete pair [33m 6847[2mms[22m[39m
+ [32m✓[39m tests/B15317/guards.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 393[2mms[22m[39m
+   [33m[2m✓[22m[39m receipt guard: reverse [33m 327[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m13 passed[39m[22m[90m (13)[39m
+[2m   Start at [22m 03:16:12
+[2m   Duration [22m 12.45s[2m (transform 3.49s, setup 0ms, import 4.79s, tests 7.24s, environment 0ms)[22m
+
