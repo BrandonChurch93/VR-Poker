@@ -11,6 +11,7 @@ import { writeFaceFields } from "./facefields.mjs";
 import { loadAll, makeRow, ROOT } from "../faces/faces.mjs";
 import { fileText } from "../faces/lib/format.mjs";
 import { readWav } from "../faces/lib/wav.mjs";
+import { voicedAttack } from "./lib/voiced-attack.mjs";
 import { fromSrc } from "../../tools/lib/src.mjs";
 
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
@@ -137,7 +138,7 @@ export async function stageGesture({ id, cut, sha256, out }) {
     timing: item.timing, timingFile, timingSha: output[timingFile].slice(0, 16), soundSha: sum(faceWav).slice(0, 16) } });
   // A second key leaves giveActFile and the button-stage silent animation untouched.
   const face = "public/faces/" + stem + ".json";
-  const text = fileText({ ...made.file, id: stem });
+  const text = fileText({ ...voicedAttack(made.file, made.voice), id: stem });
   const perf = readPerformance(JSON.parse(text));
   assert.ok(perf && !perf.silent && !perf.words.length && perf.timing.from === "pulses" && perf.man === row.speaker);
   put(dest(face), text);

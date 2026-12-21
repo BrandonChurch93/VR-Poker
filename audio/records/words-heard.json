@@ -84021,6 +84021,298 @@
    "model": "medium.en",
    "when": "Dec 21, 2026, 11:14 AM MT",
    "file": "audio/voice/source/F1.42.take1.wav"
+  },
+  "d37b70a3e59b407a13bae0c20e92a191cc1b8f710f33ae8c4d6356be63808149:small.en": {
+   "text": "BAH!",
+   "words": [
+    {
+     "w": "BAH!",
+     "start": 0,
+     "end": 0.62,
+     "p": 0.498
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 21, 2026, 11:17 AM MT",
+   "file": "audio/voice/source/F1.07.take1.wav"
+  },
+  "5f2aa93077b04da938dda4e2c5e02eca4977349cf7aa815b19015214bbdae19d:small.en": {
+   "text": "Bye!",
+   "words": [
+    {
+     "w": "Bye!",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.508
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 21, 2026, 11:17 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.07.take1/F1.07.wav"
+  },
+  "5f2aa93077b04da938dda4e2c5e02eca4977349cf7aa815b19015214bbdae19d:medium.en": {
+   "text": "BAH!",
+   "words": [
+    {
+     "w": "BAH!",
+     "start": 0,
+     "end": 0.56,
+     "p": 0.453
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 21, 2026, 11:17 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.07.take1/F1.07.wav"
+  },
+  "d37b70a3e59b407a13bae0c20e92a191cc1b8f710f33ae8c4d6356be63808149:medium.en": {
+   "text": "Bye!",
+   "words": [
+    {
+     "w": "Bye!",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.346
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 21, 2026, 11:18 AM MT",
+   "file": "audio/voice/source/F1.07.take1.wav"
+  },
+  "74c2d5b19c893ece3c144089796ce9a90af3cf1b41b36762e08a738a45869cde:small.en": {
+   "text": "Ho-ho!",
+   "words": [
+    {
+     "w": "Ho",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.68
+    },
+    {
+     "w": "-ho!",
+     "start": 0.32,
+     "end": 0.66,
+     "p": 0.504
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 21, 2026, 11:20 AM MT",
+   "file": "audio/voice/source/F1.09.take1.wav"
+  },
+  "8e1b0a9a2e8b52e4fea91c3757865547995fc85eeca360aff4953567db43b8c2:small.en": {
+   "text": "Ho-ho!",
+   "words": [
+    {
+     "w": "Ho",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.707
+    },
+    {
+     "w": "-ho!",
+     "start": 0.32,
+     "end": 0.64,
+     "p": 0.483
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 21, 2026, 11:21 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.09.take1/F1.09.wav"
+  },
+  "74c2d5b19c893ece3c144089796ce9a90af3cf1b41b36762e08a738a45869cde:medium.en": {
+   "text": "Oh",
+   "words": [
+    {
+     "w": "Oh",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.162
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 21, 2026, 11:21 AM MT",
+   "file": "audio/voice/source/F1.09.take1.wav"
+  },
+  "8e1b0a9a2e8b52e4fea91c3757865547995fc85eeca360aff4953567db43b8c2:medium.en": {
+   "text": "Oh",
+   "words": [
+    {
+     "w": "Oh",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.158
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 21, 2026, 11:21 AM MT",
+   "file": "audio/voice/cuts/F1.09.wav"
+  },
+  "7a020564d9c3ac9b86ed84bd70cbe1f0d3b31ee443095b8d2514ab1579b71ed1:small.en": {
+   "text": "Ahem.",
+   "words": [
+    {
+     "w": "Ahem.",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.586
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 21, 2026, 11:23 AM MT",
+   "file": "audio/voice/source/F1.11.take1.wav"
+  },
+  "687a4dd09695c97758ba9f453f922f8fff5bccde5e9c2b8da3d88f86a4339002:small.en": {
+   "text": "ahem",
+   "words": [
+    {
+     "w": "ahem",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.573
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 21, 2026, 11:23 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.11.take1/F1.11.wav"
+  },
+  "7a020564d9c3ac9b86ed84bd70cbe1f0d3b31ee443095b8d2514ab1579b71ed1:medium.en": {
+   "text": "ahem",
+   "words": [
+    {
+     "w": "ahem",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.528
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 21, 2026, 11:23 AM MT",
+   "file": "audio/voice/source/F1.11.take1.wav"
+  },
+  "687a4dd09695c97758ba9f453f922f8fff5bccde5e9c2b8da3d88f86a4339002:medium.en": {
+   "text": "Ahem.",
+   "words": [
+    {
+     "w": "Ahem.",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.572
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 21, 2026, 11:23 AM MT",
+   "file": "audio/voice/cuts/F1.11.wav"
+  },
+  "b1a011dbbd8ece3a7042dc517d47e3ca0aae6cb22fdd3313786a6e3bd5910f96:small.en": {
+   "text": "Phew!",
+   "words": [
+    {
+     "w": "Phew!",
+     "start": 0,
+     "end": 0.8,
+     "p": 0.774
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 21, 2026, 11:26 AM MT",
+   "file": "audio/voice/source/F1.12.take1.wav"
+  },
+  "5795a641342d00138527170ecffd71cd2aad3ff001139a0f22a8d198861f57e3:small.en": {
+   "text": "Phew",
+   "words": [
+    {
+     "w": "Phew",
+     "start": 0,
+     "end": 0.66,
+     "p": 0.746
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 21, 2026, 11:26 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.12.take1/F1.12.wav"
+  },
+  "b1a011dbbd8ece3a7042dc517d47e3ca0aae6cb22fdd3313786a6e3bd5910f96:medium.en": {
+   "text": "Phew.",
+   "words": [
+    {
+     "w": "Phew.",
+     "start": 0,
+     "end": 0.82,
+     "p": 0.803
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 21, 2026, 11:26 AM MT",
+   "file": "audio/voice/source/F1.12.take1.wav"
+  },
+  "5795a641342d00138527170ecffd71cd2aad3ff001139a0f22a8d198861f57e3:medium.en": {
+   "text": "Phew",
+   "words": [
+    {
+     "w": "Phew",
+     "start": 0,
+     "end": 0.66,
+     "p": 0.777
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 21, 2026, 11:26 AM MT",
+   "file": "audio/voice/cuts/F1.12.wav"
+  },
+  "a25ed15657c02db035acd5fa3e8ea61e1a403e1a0964e070be61693c6c24bc91:small.en": {
+   "text": "Ahh...",
+   "words": [
+    {
+     "w": "Ahh...",
+     "start": 0,
+     "end": 1.36,
+     "p": 0.307
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 21, 2026, 11:28 AM MT",
+   "file": "audio/voice/source/F1.14.take1.wav"
+  },
+  "80a0c96e8025f6c64797e49f66929972c426d75bec13c188b49fe9afd43fcb83:small.en": {
+   "text": "Ahh...",
+   "words": [
+    {
+     "w": "Ahh...",
+     "start": 0,
+     "end": 1.2,
+     "p": 0.292
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 21, 2026, 11:28 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.14.take1/F1.14.wav"
+  },
+  "a25ed15657c02db035acd5fa3e8ea61e1a403e1a0964e070be61693c6c24bc91:medium.en": {
+   "text": "Sigh...",
+   "words": [
+    {
+     "w": "Sigh...",
+     "start": 0,
+     "end": 1.34,
+     "p": 0.592
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 21, 2026, 11:28 AM MT",
+   "file": "audio/voice/source/F1.14.take1.wav"
+  },
+  "80a0c96e8025f6c64797e49f66929972c426d75bec13c188b49fe9afd43fcb83:medium.en": {
+   "text": "Sigh...",
+   "words": [
+    {
+     "w": "Sigh...",
+     "start": 0,
+     "end": 1.04,
+     "p": 0.585
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 21, 2026, 11:28 AM MT",
+   "file": "audio/voice/cuts/F1.14.wav"
   }
  },
  "rows": {
@@ -116601,6 +116893,201 @@
    "by": "the first hearing",
    "tail": true,
    "when": "Dec 21, 2026, 11:14 AM MT"
+  },
+  "F1.07": {
+   "id": "F1.07",
+   "piece": "rest9",
+   "take": "F1.07.take1",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.07.take1.wav",
+    "start": 0.1,
+    "end": 0.88
+   },
+   "sha256": "5f2aa93077b04da9",
+   "first": {
+    "model": "small.en",
+    "heard": "Bye!",
+    "pass": false,
+    "want": [],
+    "got": [
+     "bye"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "bye"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "BAH!",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "bah"
+    ]
+   },
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the second hearing",
+   "when": "Dec 21, 2026, 11:17 AM MT"
+  },
+  "F1.09": {
+   "id": "F1.09",
+   "piece": "rest9",
+   "take": "F1.09.take1",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.09.take1.wav",
+    "start": 0,
+    "end": 1.07
+   },
+   "sha256": "8e1b0a9a2e8b52e4",
+   "first": {
+    "model": "small.en",
+    "heard": "Ho-ho!",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "hoho"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 21, 2026, 11:21 AM MT"
+  },
+  "F1.11": {
+   "id": "F1.11",
+   "piece": "rest9",
+   "take": "F1.11.take1",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.11.take1.wav",
+    "start": 0.06,
+    "end": 0.92
+   },
+   "sha256": "687a4dd09695c977",
+   "first": {
+    "model": "small.en",
+    "heard": "ahem",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ahem"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 21, 2026, 11:23 AM MT"
+  },
+  "F1.12": {
+   "id": "F1.12",
+   "piece": "rest9",
+   "take": "F1.12.take1",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.12.take1.wav",
+    "start": 0.11,
+    "end": 1.42
+   },
+   "sha256": "5795a641342d0013",
+   "first": {
+    "model": "small.en",
+    "heard": "Phew",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "phew"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 21, 2026, 11:26 AM MT"
+  },
+  "F1.14": {
+   "id": "F1.14",
+   "piece": "rest9",
+   "take": "F1.14.take1",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.14.take1.wav",
+    "start": 0.12,
+    "end": 1.34
+   },
+   "sha256": "80a0c96e8025f6c6",
+   "first": {
+    "model": "small.en",
+    "heard": "Ahh...",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ahh"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 21, 2026, 11:28 AM MT"
   }
  }
 }
