@@ -1,0 +1,18 @@
+0df5bb02224f0ceb82410a564d7eed6f2e5b9648 0b3255a5d5612a365140adafb3733f6224f16dec
+100644 blob 8bb56075b0f59dc80c026c4daf6fb37dd489270f	tests/B15650/mixed.test.ts
+100644 blob 6f834e2d717d7a9200d6151e0cfdb6f0e1a97495	tests/B15650/window.test.ts
+Clean before
+External copy: 14 keys, 15 manifest entries verified
+Free bytes 6623010816
+v20.20.2
+10.8.2
+NO_COLOR=1 timeout --signal=KILL 70s ./node_modules/.bin/vitest run tests/B15650/mixed.test.ts tests/B15650/window.test.ts --maxWorkers=1 --retry=0 --reporter=verbose
+2026-12-21T08:32:08.564940629Z
+watchdog PID 8571
+  PID  PGID CMD
+ 8571  8571 timeout --signal=KILL 70s ./node_modules/.bin/vitest run tests/B15650/mixed.test.ts tests/B15650/window.test.ts --maxWorkers=1 --retry=0 --reporter=verbose
+2026-12-21T08:32:34.643073588Z
+Exit 1; elapsed 26071260509 ms
+Clean after
+0df5bb02224f0ceb82410a564d7eed6f2e5b9648
+9620f65676bc94313662927f6cfeae8d12de124493660a2842d48279b834ec4c  raw.log
