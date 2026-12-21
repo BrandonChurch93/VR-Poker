@@ -1,0 +1,468 @@
+Mon Dec 21 01:46:18 UTC 2026
+Filesystem     1K-blocks     Used Available Use% Mounted on
+/dev/root       25793428 16001764   9513668  63% /
+d2728a31305900086a8ddb3563ace218dff08b0e
+16cedd09483251e5c1d23573679f2d6d8d7e18ea
+node_modules/.bin/vitest run --project unit tests/hands.fan-hold.test.ts tests/hands.wrap.test.ts tests/hands.grips.test.ts tests/hands.padgrips.test.ts tests/hands.keys-grip.test.ts tests/hands.b12367-grips.test.ts --maxWorkers=1 --reporter=verbose --no-color
+
+ RUN  v4.1.12 .
+
+stdout | tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > peanut, the right hand: reach, grab, look, wait and put down in the core grip "peanut", on the table's own size, every tick inside hands.checks
+MEASURED peanut, right hand, 16.0 x 12.0 mm (the table's 16.0 x 12.0 x 16.0): 206 ticks, held 144; grip peanut; skin deepest 1.31 mm (the bar 4); thumb from seat 0.00 mm (8); grip in over 6 ticks (7); put down 0.00 mm from the aim (2). Headset: UNKNOWN.
+
+ ✓ |unit| tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > peanut, the right hand: reach, grab, look, wait and put down in the core grip "peanut", on the table's own size, every tick inside hands.checks 287ms
+stdout | tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > peanut, the left hand: reach, grab, look, wait and put down in the core grip "peanut", on the table's own size, every tick inside hands.checks
+MEASURED peanut, left hand, 16.0 x 12.0 mm (the table's 16.0 x 12.0 x 16.0): 207 ticks, held 144; grip peanut; skin deepest 1.31 mm (the bar 4); thumb from seat 0.00 mm (8); grip in over 6 ticks (7); put down 0.00 mm from the aim (2). Headset: UNKNOWN.
+
+ ✓ |unit| tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > peanut, the left hand: reach, grab, look, wait and put down in the core grip "peanut", on the table's own size, every tick inside hands.checks 112ms
+stdout | tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > die, the right hand: reach, grab, look, wait and put down in the core grip "dice", on the table's own size, every tick inside hands.checks
+MEASURED die, right hand, 16.0 x 16.0 mm (the table's 16.0 x 16.0 x 16.0): 206 ticks, held 144; grip dice; skin deepest 0.77 mm (the bar 4); thumb from seat 0.00 mm (8); grip in over 6 ticks (7); put down 0.00 mm from the aim (2). Headset: UNKNOWN.
+
+stdout | tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > die, the left hand: reach, grab, look, wait and put down in the core grip "dice", on the table's own size, every tick inside hands.checks
+MEASURED die, left hand, 16.0 x 16.0 mm (the table's 16.0 x 16.0 x 16.0): 207 ticks, held 144; grip dice; skin deepest 0.77 mm (the bar 4); thumb from seat 0.00 mm (8); grip in over 6 ticks (7); put down 0.00 mm from the aim (2). Headset: UNKNOWN.
+
+ ✓ |unit| tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > die, the right hand: reach, grab, look, wait and put down in the core grip "dice", on the table's own size, every tick inside hands.checks 81ms
+ ✓ |unit| tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > die, the left hand: reach, grab, look, wait and put down in the core grip "dice", on the table's own size, every tick inside hands.checks 74ms
+stdout | tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > cigar_cutter, the right hand: reach, grab, look, wait and put down in the core grip "cigar cutter", on the table's own size, every tick inside hands.checks
+MEASURED cigar_cutter, right hand, 30.0 x 6.0 mm (the table's 60.0 x 6.0 x 30.0): 206 ticks, held 144; grip cigar cutter; skin deepest 3.89 mm (the bar 4); thumb from seat 0.00 mm (8); grip in over 6 ticks (7); put down 0.00 mm from the aim (2). Headset: UNKNOWN.
+
+stdout | tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > cigar_cutter, the left hand: reach, grab, look, wait and put down in the core grip "cigar cutter", on the table's own size, every tick inside hands.checks
+MEASURED cigar_cutter, left hand, 30.0 x 6.0 mm (the table's 60.0 x 6.0 x 30.0): 207 ticks, held 144; grip cigar cutter; skin deepest 3.89 mm (the bar 4); thumb from seat 0.00 mm (8); grip in over 6 ticks (7); put down 0.00 mm from the aim (2). Headset: UNKNOWN.
+
+ ✓ |unit| tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > cigar_cutter, the right hand: reach, grab, look, wait and put down in the core grip "cigar cutter", on the table's own size, every tick inside hands.checks 69ms
+ ✓ |unit| tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > cigar_cutter, the left hand: reach, grab, look, wait and put down in the core grip "cigar cutter", on the table's own size, every tick inside hands.checks 61ms
+stdout | tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > cigar, the right hand: reach, grab, look, wait and put down in the core grip "cigar", on the table's own size, every tick inside hands.checks
+MEASURED cigar, right hand, 18.0 x 18.0 mm (the table's 18.0 x 18.0 x 130.0): 206 ticks, held 144; grip cigar; skin deepest 0.61 mm (the bar 4); thumb from seat 0.00 mm (8); grip in over 6 ticks (7); put down 0.00 mm from the aim (2). Headset: UNKNOWN.
+
+stdout | tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > cigar, the left hand: reach, grab, look, wait and put down in the core grip "cigar", on the table's own size, every tick inside hands.checks
+MEASURED cigar, left hand, 18.0 x 18.0 mm (the table's 18.0 x 18.0 x 130.0): 207 ticks, held 144; grip cigar; skin deepest 0.61 mm (the bar 4); thumb from seat 0.00 mm (8); grip in over 6 ticks (7); put down 0.00 mm from the aim (2). Headset: UNKNOWN.
+
+stdout | tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > bottle_opener, the right hand: reach, grab, look, wait and put down in the core grip "bottle opener", on the table's own size, every tick inside hands.checks
+MEASURED bottle_opener, right hand, 30.0 x 4.0 mm (the table's 90.0 x 4.0 x 30.0): 206 ticks, held 144; grip bottle opener; skin deepest 2.00 mm (the bar 4); thumb from seat 0.00 mm (8); grip in over 6 ticks (7); put down 0.00 mm from the aim (2). Headset: UNKNOWN.
+
+ ✓ |unit| tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > cigar, the right hand: reach, grab, look, wait and put down in the core grip "cigar", on the table's own size, every tick inside hands.checks 44ms
+ ✓ |unit| tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > cigar, the left hand: reach, grab, look, wait and put down in the core grip "cigar", on the table's own size, every tick inside hands.checks 43ms
+ ✓ |unit| tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > bottle_opener, the right hand: reach, grab, look, wait and put down in the core grip "bottle opener", on the table's own size, every tick inside hands.checks 113ms
+stdout | tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > bottle_opener, the left hand: reach, grab, look, wait and put down in the core grip "bottle opener", on the table's own size, every tick inside hands.checks
+MEASURED bottle_opener, left hand, 30.0 x 4.0 mm (the table's 90.0 x 4.0 x 30.0): 206 ticks, held 144; grip bottle opener; skin deepest 2.00 mm (the bar 4); thumb from seat 0.00 mm (8); grip in over 6 ticks (7); put down 0.00 mm from the aim (2). Headset: UNKNOWN.
+
+stdout | tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > lighter, the right hand: reach, grab, look, wait and put down in the core grip "lighter", on the table's own size, every tick inside hands.checks
+MEASURED lighter, right hand, 13.0 x 69.4 mm (the table's 68.4 x 69.4 x 13.0): 206 ticks, held 144; grip lighter; skin deepest 0.97 mm (the bar 4); thumb from seat 0.00 mm (8); grip in over 6 ticks (7); put down 0.00 mm from the aim (2). Headset: UNKNOWN.
+
+ ✓ |unit| tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > bottle_opener, the left hand: reach, grab, look, wait and put down in the core grip "bottle opener", on the table's own size, every tick inside hands.checks 52ms
+ ✓ |unit| tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > lighter, the right hand: reach, grab, look, wait and put down in the core grip "lighter", on the table's own size, every tick inside hands.checks 60ms
+stdout | tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > lighter, the left hand: reach, grab, look, wait and put down in the core grip "lighter", on the table's own size, every tick inside hands.checks
+MEASURED lighter, left hand, 13.0 x 69.4 mm (the table's 68.4 x 69.4 x 13.0): 206 ticks, held 144; grip lighter; skin deepest 0.97 mm (the bar 4); thumb from seat 0.00 mm (8); grip in over 6 ticks (7); put down 0.00 mm from the aim (2). Headset: UNKNOWN.
+
+stdout | tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > a cigar cutter and a bottle opener lying at 8 turns on the bench, each hand: taken, looked at, held and put down in the core grip, every tick inside hands.checks whatever way the thing lay
+MEASURED cigar_cutter, right hand, lying at 8 turns of 45 degrees: the worst of them skin deepest 3.89 mm (the bar 4); thumb from seat 0.00 mm (8); grip in over 6 ticks (7). Headset: UNKNOWN.
+MEASURED cigar_cutter, left hand, lying at 8 turns of 45 degrees: the worst of them skin deepest 3.89 mm (the bar 4); thumb from seat 0.00 mm (8); grip in over 6 ticks (7). Headset: UNKNOWN.
+MEASURED cigar, right hand, lying at 8 turns of 45 degrees: the worst of them skin deepest 0.61 mm (the bar 4); thumb from seat 0.00 mm (8); grip in over 6 ticks (7). Headset: UNKNOWN.
+MEASURED cigar, left hand, lying at 8 turns of 45 degrees: the worst of them skin deepest 0.61 mm (the bar 4); thumb from seat 0.00 mm (8); grip in over 6 ticks (7). Headset: UNKNOWN.
+MEASURED bottle_opener, right hand, lying at 8 turns of 45 degrees: the worst of them skin deepest 2.00 mm (the bar 4); thumb from seat 0.00 mm (8); grip in over 6 ticks (7). Headset: UNKNOWN.
+MEASURED bottle_opener, left hand, lying at 8 turns of 45 degrees: the worst of them skin deepest 2.00 mm (the bar 4); thumb from seat 0.00 mm (8); grip in over 6 ticks (7). Headset: UNKNOWN.
+MEASURED lighter, right hand, lying at 8 turns of 45 degrees: the worst of them skin deepest 0.97 mm (the bar 4); thumb from seat 0.00 mm (8); grip in over 6 ticks (7). Headset: UNKNOWN.
+MEASURED lighter, left hand, lying at 8 turns of 45 degrees: the worst of them skin deepest 0.97 mm (the bar 4); thumb from seat 0.00 mm (8); grip in over 6 ticks (7). Headset: UNKNOWN.
+
+ ✓ |unit| tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > lighter, the left hand: reach, grab, look, wait and put down in the core grip "lighter", on the table's own size, every tick inside hands.checks 51ms
+ ✓ |unit| tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > a cigar cutter and a bottle opener lying at 8 turns on the bench, each hand: taken, looked at, held and put down in the core grip, every tick inside hands.checks whatever way the thing lay 3250ms
+stdout | tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > the grip itself: the two pads stand the thing's thickness apart, the last three fingers are clear of it, and the generic pinch is not what holds it
+MEASURED the grip "peanut", right hand: curls 0.600, 0.685, 0.500, 0.500, 0.500; skin in the thing, thumb first, mm (negative: clear): 1.31, 0.05, -14.82, -28.50, -48.57
+MEASURED the grip "peanut", left hand: curls 0.600, 0.685, 0.500, 0.500, 0.500; skin in the thing, thumb first, mm (negative: clear): 1.31, 0.05, -14.82, -28.50, -48.57
+MEASURED the grip "dice", right hand: curls 0.600, 0.640, 0.500, 0.500, 0.500; skin in the thing, thumb first, mm (negative: clear): 0.77, 0.08, -11.63, -25.67, -45.27
+MEASURED the grip "dice", left hand: curls 0.600, 0.640, 0.500, 0.500, 0.500; skin in the thing, thumb first, mm (negative: clear): 0.77, 0.08, -11.63, -25.67, -45.27
+MEASURED the grip "cigar cutter", right hand: curls 0.600, 0.775, 0.480, 0.500, 0.500; skin in the thing, thumb first, mm (negative: clear): 3.89, -0.03, -0.36, -8.96, -27.93
+MEASURED the grip "cigar cutter", left hand: curls 0.600, 0.775, 0.480, 0.500, 0.500; skin in the thing, thumb first, mm (negative: clear): 3.89, -0.03, -0.36, -8.96, -27.93
+MEASURED the grip "cigar", right hand: curls 0.600, 0.620, 0.480, 0.325, 0.500; skin in the thing, thumb first, mm (negative: clear): 0.61, 0.12, -0.14, -0.04, -4.68
+MEASURED the grip "cigar", left hand: curls 0.600, 0.620, 0.480, 0.385, 0.500; skin in the thing, thumb first, mm (negative: clear): 0.61, 0.12, -0.14, -0.21, -19.75
+MEASURED the grip "bottle opener", right hand: curls 0.600, 0.730, 0.500, 0.375, 0.500; skin in the thing, thumb first, mm (negative: clear): 2.00, -0.00, -0.64, -0.14, -14.88
+MEASURED the grip "bottle opener", left hand: curls 0.600, 0.730, 0.500, 0.375, 0.500; skin in the thing, thumb first, mm (negative: clear): 2.00, -0.00, -0.64, -0.14, -14.88
+MEASURED the grip "lighter", right hand: curls 0.600, 0.670, 0.500, 0.500, 0.500; skin in the thing, thumb first, mm (negative: clear): 0.97, -0.08, -4.77, -21.92, -46.05
+MEASURED the grip "lighter", left hand: curls 0.600, 0.670, 0.500, 0.500, 0.500; skin in the thing, thumb first, mm (negative: clear): 0.97, -0.08, -4.77, -21.92, -46.05
+
+stdout | tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > a die keeps the face it showed as nearly as its shape allows: taken at 24 turns, it comes to rest in the hand at a turn that fills the grip's space, never more than 63 degrees from the turn it was taken at
+MEASURED a die taken at 24 turns: the farthest it turns into the grip is 56.8 degrees
+
+stdout | tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > the holds written out in PAD_FOUND are the search's own answers at the table's sizes, both hands, so the game reckons no search on the tick a hand first closes on one
+MEASURED peanut, right hand: the search 14.6 ms; gripFor 0.02 ms (the first call of this run is the written hold, later ones the kept grip); hold [0.6,0.685,0,0,0]
+MEASURED peanut, left hand: the search 13.9 ms; gripFor 0.02 ms (the first call of this run is the written hold, later ones the kept grip); hold [0.6,0.685,0,0,0]
+MEASURED die, right hand: the search 12.9 ms; gripFor 0.01 ms (the first call of this run is the written hold, later ones the kept grip); hold [0.6,0.64,0,0,0]
+MEASURED die, left hand: the search 10.5 ms; gripFor 0.01 ms (the first call of this run is the written hold, later ones the kept grip); hold [0.6,0.64,0,0,0]
+MEASURED dice, right hand: the search 10.8 ms; gripFor 1.32 ms (the first call of this run is the written hold, later ones the kept grip); hold [0.6,0.64,0,0,0]
+MEASURED dice, left hand: the search 13.5 ms; gripFor 1.61 ms (the first call of this run is the written hold, later ones the kept grip); hold [0.6,0.64,0,0,0]
+MEASURED cigar_cutter, right hand: the search 927.6 ms; gripFor 0.05 ms (the first call of this run is the written hold, later ones the kept grip); hold [0.6,0.775,155,0,0.6666666666666666]
+MEASURED cigar_cutter, left hand: the search 820.0 ms; gripFor 0.03 ms (the first call of this run is the written hold, later ones the kept grip); hold [0.6,0.775,205,0,0.6666666666666666]
+MEASURED cigar, right hand: the search 383.3 ms; gripFor 0.03 ms (the first call of this run is the written hold, later ones the kept grip); hold [0.6,0.62,80,0,0]
+MEASURED cigar, left hand: the search 393.9 ms; gripFor 0.02 ms (the first call of this run is the written hold, later ones the kept grip); hold [0.6,0.62,85,0,0]
+MEASURED bottle_opener, right hand: the search 629.8 ms; gripFor 0.03 ms (the first call of this run is the written hold, later ones the kept grip); hold [0.6,0.73,180,-0.7,0]
+MEASURED bottle_opener, left hand: the search 569.2 ms; gripFor 0.02 ms (the first call of this run is the written hold, later ones the kept grip); hold [0.6,0.73,0,-0.7,0]
+MEASURED lighter, right hand: the search 830.3 ms; gripFor 0.02 ms (the first call of this run is the written hold, later ones the kept grip); hold [0.6,0.67,230,-0.7,0.5]
+MEASURED lighter, left hand: the search 775.8 ms; gripFor 0.02 ms (the first call of this run is the written hold, later ones the kept grip); hold [0.6,0.67,130,0.7,0.5]
+MEASURED peanut_bowl, right hand: the search 61.3 ms; gripFor 2.81 ms (the first call of this run is the written hold, later ones the kept grip); hold [0.6,0.74,75,1,0]
+MEASURED peanut_bowl, left hand: the search 43.4 ms; gripFor 3.02 ms (the first call of this run is the written hold, later ones the kept grip); hold [0.6,0.74,105,1,0]
+
+ ✓ |unit| tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > the grip itself: the two pads stand the thing's thickness apart, the last three fingers are clear of it, and the generic pinch is not what holds it 38ms
+ ✓ |unit| tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > a die keeps the face it showed as nearly as its shape allows: taken at 24 turns, it comes to rest in the hand at a turn that fills the grip's space, never more than 63 degrees from the turn it was taken at 49ms
+ ✓ |unit| tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > the holds written out in PAD_FOUND are the search's own answers at the table's sizes, both hands, so the game reckons no search on the tick a hand first closes on one 5526ms
+stdout | tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > a cigar cutter taken at 24 turns comes to rest in the hand at a turn that fills the grip's space and keeps the held point between the pads: as the grip has it or turned half about its own depth, the nearer of the two
+MEASURED a cigar cutter taken at 24 turns: the farthest it turns into the grip is 166.8 degrees
+
+stdout | tests/hands.padgrips.test.ts > the page's own night: a peanut taken out of the bowl and a die taken off the felt are held in their core grips > night.later, seed 1987: the right hand led into the bowl and closed takes peanut.0, holds it in the grip "peanut", and at every tick it is held the skin is no deeper in the peanut than hands.checks.skinDeepMm
+MEASURED the page's night (night.later, seed 1987): the right hand held peanut.0 for 59 ticks in the grip peanut; skin deepest 1.31 mm (the bar 4); grip in over 6 ticks (7). Headset: UNKNOWN.
+
+ ✓ |unit| tests/hands.padgrips.test.ts > the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick > a cigar cutter taken at 24 turns comes to rest in the hand at a turn that fills the grip's space and keeps the held point between the pads: as the grip has it or turned half about its own depth, the nearer of the two 39ms
+ ✓ |unit| tests/hands.padgrips.test.ts > the page's own night: a peanut taken out of the bowl and a die taken off the felt are held in their core grips > night.later, seed 1987: the right hand led into the bowl and closed takes peanut.0, holds it in the grip "peanut", and at every tick it is held the skin is no deeper in the peanut than hands.checks.skinDeepMm 984ms
+stdout | tests/hands.padgrips.test.ts > the page's own night: a peanut taken out of the bowl and a die taken off the felt are held in their core grips > night.later, seed 1987: the right hand led by its grip point to 60 mm over a die on the felt (the pinch point of the fingers is then at the die) and closed takes dice.0, holds it in the grip "dice", and at every tick it is held the skin is no deeper in the die than hands.checks.skinDeepMm
+MEASURED the page's night (night.later, seed 1987): the right hand held dice.0 for 60 ticks in the grip dice; skin deepest 0.77 mm (the bar 4); grip in over 6 ticks (7). Headset: UNKNOWN.
+
+ ✓ |unit| tests/hands.padgrips.test.ts > the page's own night: a peanut taken out of the bowl and a die taken off the felt are held in their core grips > night.later, seed 1987: the right hand led by its grip point to 60 mm over a die on the felt (the pinch point of the fingers is then at the die) and closed takes dice.0, holds it in the grip "dice", and at every tick it is held the skin is no deeper in the die than hands.checks.skinDeepMm 423ms
+stdout | tests/hands.padgrips.test.ts > the page's own night: a peanut taken out of the bowl and a die taken off the felt are held in their core grips > night.later, seed 1987: the right hand led by its grip point to 60 mm over the cigar cutter and closed takes it, holds it in the grip "cigar cutter", and at every tick it is held the skin is no deeper in it than hands.checks.skinDeepMm
+MEASURED the page's night (night.later, seed 1987): the right hand held cigar_cutter for 60 ticks in the grip cigar cutter; skin deepest 3.89 mm (the bar 4); grip in over 6 ticks (7). Headset: UNKNOWN.
+
+ ✓ |unit| tests/hands.padgrips.test.ts > the page's own night: a peanut taken out of the bowl and a die taken off the felt are held in their core grips > night.later, seed 1987: the right hand led by its grip point to 60 mm over the cigar cutter and closed takes it, holds it in the grip "cigar cutter", and at every tick it is held the skin is no deeper in it than hands.checks.skinDeepMm 307ms
+stdout | tests/hands.padgrips.test.ts > the page's own night: a peanut taken out of the bowl and a die taken off the felt are held in their core grips > night.later, seed 1987: the right hand led by its grip point to 60 mm over the bottle opener and closed takes it, holds it in the grip "bottle opener", and at every tick it is held the skin is no deeper in the model's own outline than hands.checks.skinDeepMm
+MEASURED the page's night (night.later, seed 1987): the right hand held bottle_opener for 60 ticks in the grip bottle opener; skin deepest 2.00 mm (the bar 4); grip in over 6 ticks (7). Headset: UNKNOWN.
+
+ ✓ |unit| tests/hands.padgrips.test.ts > the page's own night: a peanut taken out of the bowl and a die taken off the felt are held in their core grips > night.later, seed 1987: the right hand led by its grip point to 60 mm over the bottle opener and closed takes it, holds it in the grip "bottle opener", and at every tick it is held the skin is no deeper in the model's own outline than hands.checks.skinDeepMm 307ms
+stdout | tests/hands.padgrips.test.ts > the bottle opener's boxes are the model's own outline (public/models/table/table_props.{rough,film}.glb, node table.thing.bottle-opener) > rough: every point of every triangle of the model is inside the two boxes, and the boxes are no wider, longer or thicker than the model by more than 0.1 mm
+MEASURED the opener's model, rough: 19272 points on its triangles; the farthest outside the two boxes 0.000 mm; the model x -48.2 to 45.0, y -2.2 to 6.4, z -14.8 to 14.8 mm; its handle 16.4 mm wide, top at 6.4 mm
+
+stdout | tests/hands.padgrips.test.ts > the bottle opener's boxes are the model's own outline (public/models/table/table_props.{rough,film}.glb, node table.thing.bottle-opener) > film: every point of every triangle of the model is inside the two boxes, and the boxes are no wider, longer or thicker than the model by more than 0.1 mm
+MEASURED the opener's model, film: 39336 points on its triangles; the farthest outside the two boxes 0.000 mm; the model x -48.2 to 45.0, y -2.2 to 6.4, z -14.8 to 14.8 mm; its handle 16.4 mm wide, top at 6.4 mm
+
+stdout | tests/hands.padgrips.test.ts > the page's own night: the lighter that stands on the table, and a bought one, taken by the scripted hands are held in the core grip > night.later, seed 1987: the table's own lighter, the right hand: a scripted take holds it in the grip "lighter", not pushed first, and at every tick it is held the skin is no deeper in the model's own outline than hands.checks.skinDeepMm
+MEASURED the page's night (night.later, seed 1987), the table's own lighter, the right hand: held lighter (kind lighter) for 444 of 480 ticks in the grip lighter; skin deepest 0.97 mm (the bar 4); grip in over 6 ticks (7); moved 0.00 mm before it was held; lines skipped 0. Headset: UNKNOWN.
+
+ ✓ |unit| tests/hands.padgrips.test.ts > the bottle opener's boxes are the model's own outline (public/models/table/table_props.{rough,film}.glb, node table.thing.bottle-opener) > rough: every point of every triangle of the model is inside the two boxes, and the boxes are no wider, longer or thicker than the model by more than 0.1 mm 48ms
+ ✓ |unit| tests/hands.padgrips.test.ts > the bottle opener's boxes are the model's own outline (public/models/table/table_props.{rough,film}.glb, node table.thing.bottle-opener) > film: every point of every triangle of the model is inside the two boxes, and the boxes are no wider, longer or thicker than the model by more than 0.1 mm 46ms
+ ✓ |unit| tests/hands.padgrips.test.ts > the page's own night: the lighter that stands on the table, and a bought one, taken by the scripted hands are held in the core grip > night.later, seed 1987: the table's own lighter, the right hand: a scripted take holds it in the grip "lighter", not pushed first, and at every tick it is held the skin is no deeper in the model's own outline than hands.checks.skinDeepMm 1450ms
+stdout | tests/hands.padgrips.test.ts > the page's own night: the lighter that stands on the table, and a bought one, taken by the scripted hands are held in the core grip > night.later, seed 1987: the table's own lighter, the left hand: a scripted take holds it in the grip "lighter", not pushed first, and at every tick it is held the skin is no deeper in the model's own outline than hands.checks.skinDeepMm
+MEASURED the page's night (night.later, seed 1987), the table's own lighter, the left hand: held lighter (kind lighter) for 431 of 480 ticks in the grip lighter; skin deepest 0.97 mm (the bar 4); grip in over 6 ticks (7); moved 0.00 mm before it was held; lines skipped 0. Headset: UNKNOWN.
+
+ ✓ |unit| tests/hands.padgrips.test.ts > the page's own night: the lighter that stands on the table, and a bought one, taken by the scripted hands are held in the core grip > night.later, seed 1987: the table's own lighter, the left hand: a scripted take holds it in the grip "lighter", not pushed first, and at every tick it is held the skin is no deeper in the model's own outline than hands.checks.skinDeepMm 1394ms
+stdout | tests/hands.padgrips.test.ts > the page's own night: the lighter that stands on the table, and a bought one, taken by the scripted hands are held in the core grip > night.later, seed 1987: a bought lighter, the right hand: a scripted take holds it in the grip "lighter", not pushed first, and at every tick it is held the skin is no deeper in the model's own outline than hands.checks.skinDeepMm
+MEASURED the page's night (night.later, seed 1987), a bought lighter, the right hand: held bought.1 (kind lighter) for 443 of 480 ticks in the grip lighter; skin deepest 0.97 mm (the bar 4); grip in over 6 ticks (7); moved 0.00 mm before it was held; lines skipped 0. Headset: UNKNOWN.
+
+ ✓ |unit| tests/hands.padgrips.test.ts > the page's own night: the lighter that stands on the table, and a bought one, taken by the scripted hands are held in the core grip > night.later, seed 1987: a bought lighter, the right hand: a scripted take holds it in the grip "lighter", not pushed first, and at every tick it is held the skin is no deeper in the model's own outline than hands.checks.skinDeepMm 3284ms
+stdout | tests/hands.padgrips.test.ts > the page's own night: the lighter that stands on the table, and a bought one, taken by the scripted hands are held in the core grip > night.later, seed 1987: a bought lighter, the left hand: a scripted take holds it in the grip "lighter", not pushed first, and at every tick it is held the skin is no deeper in the model's own outline than hands.checks.skinDeepMm
+MEASURED the page's night (night.later, seed 1987), a bought lighter, the left hand: held bought.1 (kind lighter) for 436 of 480 ticks in the grip lighter; skin deepest 0.97 mm (the bar 4); grip in over 6 ticks (7); moved 0.00 mm before it was held; lines skipped 0. Headset: UNKNOWN.
+
+ ✓ |unit| tests/hands.padgrips.test.ts > the page's own night: the lighter that stands on the table, and a bought one, taken by the scripted hands are held in the core grip > night.later, seed 1987: a bought lighter, the left hand: a scripted take holds it in the grip "lighter", not pushed first, and at every tick it is held the skin is no deeper in the model's own outline than hands.checks.skinDeepMm 2997ms
+stdout | tests/hands.padgrips.test.ts > the lighter's boxes are the model's own outline (public/models/table/table_props.{rough,film}.glb, node table.thing.lighter) > rough: every point of every triangle of the model is inside the three boxes, the boxes are no larger than the model by more than 0.2 mm, and the case is as thick as the table's own lighter
+MEASURED the lighter's model, rough: 5940 points on its triangles; the farthest outside the three boxes 0.000 mm; the model, in the boxes' frame, x -33.98 to 33.98, y -6.50 to 6.50, z -35.66 to 34.70 mm; the boxes x -34.00 to 34.00, y -6.50 to 6.50, z -35.70 to 34.70 mm
+
+stdout | tests/hands.padgrips.test.ts > the lighter's boxes are the model's own outline (public/models/table/table_props.{rough,film}.glb, node table.thing.lighter) > film: every point of every triangle of the model is inside the three boxes, the boxes are no larger than the model by more than 0.2 mm, and the case is as thick as the table's own lighter
+MEASURED the lighter's model, film: 14100 points on its triangles; the farthest outside the three boxes 0.000 mm; the model, in the boxes' frame, x -33.85 to 33.85, y -6.50 to 6.50, z -35.66 to 34.70 mm; the boxes x -34.00 to 34.00, y -6.50 to 6.50, z -35.70 to 34.70 mm
+
+stdout | tests/hands.padgrips.test.ts > the lighter's boxes are the model's own outline (public/models/table/table_props.{rough,film}.glb, node table.thing.lighter) > the lighter stands in the hand with its top to the thumb's side, each hand, held by the case's wide faces
+MEASURED the lighter in the right hand: its top points -0.76, -0.58, 0.28 in the hand (the thumb's side is -x); its thin way -0.58, 0.42, -0.69; the pads on the case at 3.2, 0.0, 24.9 mm of the boxes' frame
+MEASURED the lighter in the left hand: its top points 0.76, -0.58, 0.28 in the hand (the thumb's side is +x); its thin way 0.58, 0.42, -0.69; the pads on the case at 28.6, 0.0, 24.9 mm of the boxes' frame
+
+ ✓ |unit| tests/hands.padgrips.test.ts > the lighter's boxes are the model's own outline (public/models/table/table_props.{rough,film}.glb, node table.thing.lighter) > rough: every point of every triangle of the model is inside the three boxes, the boxes are no larger than the model by more than 0.2 mm, and the case is as thick as the table's own lighter 23ms
+ ✓ |unit| tests/hands.padgrips.test.ts > the lighter's boxes are the model's own outline (public/models/table/table_props.{rough,film}.glb, node table.thing.lighter) > film: every point of every triangle of the model is inside the three boxes, the boxes are no larger than the model by more than 0.2 mm, and the case is as thick as the table's own lighter 54ms
+ ✓ |unit| tests/hands.padgrips.test.ts > the lighter's boxes are the model's own outline (public/models/table/table_props.{rough,film}.glb, node table.thing.lighter) > the lighter stands in the hand with its top to the thumb's side, each hand, held by the case's wide faces 1ms
+stdout | tests/hands.fan-hold.test.ts > the card fan held up: which rows the hold takes (B1286, 6) > the cards the measures are made on are the table's own: fanCardPoseAt at a man's step is the table's fanCardPose, and at the player's step where the table has one
+[fan-hold] the table draws the player's fan at 0.33 rad from one card to the next (its own fanStepOf)
+
+ ✓ |unit| tests/hands.fan-hold.test.ts > the card fan held up: which rows the hold takes (B1286, 6) > the cards the measures are made on are the table's own: fanCardPoseAt at a man's step is the table's fanCardPose, and at the player's step where the table has one 7ms
+ ✓ |unit| tests/hands.fan-hold.test.ts > the card fan held up: which rows the hold takes (B1286, 6) > the rows are the ones reckoned for the step: a man's 0.2 and none said give the first set, the player's 0.33 the wide set, and the game's own table gets the set for the step it draws 432ms
+ ✓ |unit| tests/hands.fan-hold.test.ts > the card fan held up, the rows for 0.2 rad from one card to the next: the clay rests on the cards (B417, 2c) > the thumb's pad is 0 to 0.5 mm in the face of the top card and the index 0 to 0.5 mm in the backs, for one to five cards, both hands, both tiers; no finger is deeper, and no card passes through the palm or the thumb's root 498ms
+ ✓ |unit| tests/hands.fan-hold.test.ts > the card fan held up, the rows for 0.2 rad from one card to the next: the clay rests on the cards (B417, 2c) > the top card stays where it is in the hand as cards leave the fan: the same card pose for one to five cards 2ms
+ ✓ |unit| tests/hands.fan-hold.test.ts > the card fan held up, the rows for 0.33 rad from one card to the next: the clay rests on the cards (B417, 2c) > the thumb's pad is 0 to 0.5 mm in the face of the top card and the index 0 to 0.5 mm in the backs, for one to five cards, both hands, both tiers; no finger is deeper, and no card passes through the palm or the thumb's root 515ms
+stdout | tests/hands.fan-hold.test.ts > the card fan held up, the rows for 0.2 rad from one card to the next: where the hand is (B417, 2c) > held up to look, no man at the table has the faces: every card's face is turned from each man's eyes (0.1 at most, where the table calls 0.2 shown), by the hands' bench table and by the game's table
+[fan-hold] the faces toward each man's eyes, five cards, the game's table (1 is square on): left Sal -0.418; left Vince -0.247; left Donnie 0.066; right Sal -0.485; right Vince 0.066; right Donnie -0.343
+
+ ✓ |unit| tests/hands.fan-hold.test.ts > the card fan held up, the rows for 0.33 rad from one card to the next: the clay rests on the cards (B417, 2c) > the top card stays where it is in the hand as cards leave the fan: the same card pose for one to five cards 3ms
+ ✓ |unit| tests/hands.fan-hold.test.ts > the card fan held up, the rows for 0.2 rad from one card to the next: where the hand is (B417, 2c) > held up to look, the faces are to the player's eyes, the wrist is turned up off the level and bends no more than a living one, and the forearm comes up from his own lower corner 2ms
+ ✓ |unit| tests/hands.fan-hold.test.ts > the card fan held up, the rows for 0.2 rad from one card to the next: where the hand is (B417, 2c) > held up to look, no man at the table has the faces: every card's face is turned from each man's eyes (0.1 at most, where the table calls 0.2 shown), by the hands' bench table and by the game's table 4ms
+ ✓ |unit| tests/hands.fan-hold.test.ts > the card fan held up, the rows for 0.2 rad from one card to the next: where the hand is (B417, 2c) > turned to the men, the faces look straight down the table from the player and the wrist bends no more than 55 degrees 1ms
+ ✓ |unit| tests/hands.fan-hold.test.ts > the card fan held up, the rows for 0.2 rad from one card to the next: where the hand is (B417, 2c) > taken from the felt, carried over it and laid down, the fan lies flat under a level palm as it did: the wrist is not turned up and the grip is its flat one 2ms
+ ✓ |unit| tests/hands.fan-hold.test.ts > the card fan held up, the rows for 0.2 rad from one card to the next: where the hand is (B417, 2c) > in the game's own step: the hand takes the fan flat from the felt, and held up to look the fan is where the measured hold has it, the curls the measured ones 118ms
+stdout | tests/hands.fan-hold.test.ts > the card fan held up, the rows for 0.33 rad from one card to the next: where the hand is (B417, 2c) > held up to look, no man at the table has the faces: every card's face is turned from each man's eyes (0.1 at most, where the table calls 0.2 shown), by the hands' bench table and by the game's table
+[fan-hold] the faces toward each man's eyes, five cards, the game's table (1 is square on): left Sal -0.415; left Vince -0.241; left Donnie 0.067; right Sal -0.480; right Vince 0.067; right Donnie -0.336
+
+stdout | tests/hands.fan-hold.test.ts > the left hand's rows for the player's fan: the middle finger's depth on the two tiers at the plate and beside it (B3313 (4)) > at the plate of five and at the two plates beside it named to the lead, the middle finger lies within 0.3 mm of the same depth in the backs on rough and film
+[fan-hold] the left plate of five for the player's fan, the middle finger on the two tiers. HELD: 0 mm across, 0 mm down: rough 0.30, film 0.22 mm in the backs, 0.08 mm apart (middle's curl 0.385); 1 mm across, 0 mm down: rough 0.23, film 0.26 mm in the backs, 0.04 mm apart (middle's curl 0.374); 1 mm across, 1 mm down: rough 0.22, film 0.26 mm in the backs, 0.03 mm apart (middle's curl 0.369). PRINTED, no bar: -1 mm across, 0 mm down: rough -0.03, film 0.52 mm in the backs, 0.55 mm apart (middle's curl 0.402); 0 mm across, -1 mm down: rough -0.22, film 0.71 mm in the backs, 0.93 mm apart (middle's curl 0.400); 0 mm across, 1 mm down: rough -0.10, film 0.60 mm in the backs, 0.70 mm apart (middle's curl 0.380)
+
+ ✓ |unit| tests/hands.fan-hold.test.ts > the card fan held up, the rows for 0.33 rad from one card to the next: where the hand is (B417, 2c) > held up to look, the faces are to the player's eyes, the wrist is turned up off the level and bends no more than a living one, and the forearm comes up from his own lower corner 1ms
+ ✓ |unit| tests/hands.fan-hold.test.ts > the card fan held up, the rows for 0.33 rad from one card to the next: where the hand is (B417, 2c) > held up to look, no man at the table has the faces: every card's face is turned from each man's eyes (0.1 at most, where the table calls 0.2 shown), by the hands' bench table and by the game's table 9ms
+ ✓ |unit| tests/hands.fan-hold.test.ts > the card fan held up, the rows for 0.33 rad from one card to the next: where the hand is (B417, 2c) > turned to the men, the faces look straight down the table from the player and the wrist bends no more than 55 degrees 1ms
+ ✓ |unit| tests/hands.fan-hold.test.ts > the card fan held up, the rows for 0.33 rad from one card to the next: where the hand is (B417, 2c) > taken from the felt, carried over it and laid down, the fan lies flat under a level palm as it did: the wrist is not turned up and the grip is its flat one 1ms
+ ✓ |unit| tests/hands.fan-hold.test.ts > the card fan held up, the rows for 0.33 rad from one card to the next: where the hand is (B417, 2c) > in the game's own step: the hand takes the fan flat from the felt, and held up to look the fan is where the measured hold has it, the curls the measured ones 57ms
+ ✓ |unit| tests/hands.fan-hold.test.ts > the left hand's rows for the player's fan: the middle finger's depth on the two tiers at the plate and beside it (B3313 (4)) > at the plate of five and at the two plates beside it named to the lead, the middle finger lies within 0.3 mm of the same depth in the backs on rough and film 3377ms
+stdout | tests/hands.keys-grip.test.ts > the car keys' boxes are the model's own outline (public/models/table/table_props.{rough,film}.glb, node table.thing.car-keys) > rough: every point of every triangle of the model is inside the five boxes, and the boxes together are no larger than the model by more than 0.3 mm
+MEASURED the car keys' model, rough: 10020 points on its triangles; the farthest outside the five boxes 0.000 mm; the model x -30.3 to 50.4, y -3.8 to 1.4, z -28.9 to 31.1 mm; the boxes x -30.3 to 50.4, y -4.0 to 1.4, z -28.9 to 31.1 mm; the hold's one box x -50.4 to 50.4, y -4.0 to 1.4, z -31.1 to 31.1 mm
+
+stdout | tests/hands.keys-grip.test.ts > the car keys' boxes are the model's own outline (public/models/table/table_props.{rough,film}.glb, node table.thing.car-keys) > film: every point of every triangle of the model is inside the five boxes, and the boxes together are no larger than the model by more than 0.3 mm
+MEASURED the car keys' model, film: 12780 points on its triangles; the farthest outside the five boxes 0.000 mm; the model x -30.3 to 50.4, y -4.0 to 1.4, z -28.9 to 31.1 mm; the boxes x -30.3 to 50.4, y -4.0 to 1.4, z -28.9 to 31.1 mm; the hold's one box x -50.4 to 50.4, y -4.0 to 1.4, z -31.1 to 31.1 mm
+
+stdout | tests/hands.keys-grip.test.ts > the car keys' own grip > each hand: the grip is the core grip "car keys" and no generic one; the keys lie level under the fingers; and at both turns they come to in the hand (they are not turned over) the thumb's skin is within 2.5 mm under a part of the model, the forefinger's and the middle finger's within 2 mm over one, and no skin is in any part
+MEASURED the car keys in the right hand, the grip's turn: the skin from the model's nearest part, mm (above 0: in it): thumb -0.11 (the other key's head); forefinger -1.76 (the ring); middle -1.49 (the ring); ring -3.18 (a key's head); little -3.94 (a key's head)
+MEASURED the car keys in the right hand, the half turn: the skin from the model's nearest part, mm (above 0: in it): thumb -2.31 (a key's head); forefinger -0.53 (the tips); middle -1.30 (the shanks); ring -2.92 (the other key's head); little -2.65 (the other key's head)
+MEASURED the car keys in the left hand, the grip's turn: the skin from the model's nearest part, mm (above 0: in it): thumb -0.11 (the other key's head); forefinger -0.90 (the tips); middle -1.30 (the shanks); ring -3.08 (a key's head); little -4.48 (a key's head)
+MEASURED the car keys in the left hand, the half turn: the skin from the model's nearest part, mm (above 0: in it): thumb -2.31 (a key's head); forefinger -1.77 (the ring); middle -1.49 (the ring); ring -3.34 (the other key's head); little -2.15 (the other key's head)
+
+stdout | tests/hands.keys-grip.test.ts > the page's own night: the car keys taken off the felt by the scripted hands are held level in their own grip > night.later, seed 1987, the right hand: a scripted take, a look, a second's hold and the rest hold the keys in the grip "car keys", not pushed first, and at every tick they are held the skin is no deeper in the hold's box nor in the model's own parts than hands.checks.skinDeepMm, the way in too, and they lie level in the hand
+MEASURED the page's night (night.later, seed 1987), the car keys, the right hand: held keys for 548 of 600 ticks in the grip car keys; skin deepest -0.04 mm in the hold's box and -0.11 mm in the model's own parts (hands.checks.skinDeepMm 4); the keys' up off the hand's at most 0.00 degrees over the 507 ticks in their place in the hold and 12.80 at the most (lying low under the hand they are level in the room); the grip in 6 ticks (7 allowed); the thumb's skin at most 0.00 mm from its seat over 507 ticks of the hold (hands.checks.thumbSeatMm 8); moved 0.00 mm before they were held
+
+ ✓ |unit| tests/hands.keys-grip.test.ts > the car keys' boxes are the model's own outline (public/models/table/table_props.{rough,film}.glb, node table.thing.car-keys) > rough: every point of every triangle of the model is inside the five boxes, and the boxes together are no larger than the model by more than 0.3 mm 29ms
+ ✓ |unit| tests/hands.keys-grip.test.ts > the car keys' boxes are the model's own outline (public/models/table/table_props.{rough,film}.glb, node table.thing.car-keys) > film: every point of every triangle of the model is inside the five boxes, and the boxes together are no larger than the model by more than 0.3 mm 22ms
+ ✓ |unit| tests/hands.keys-grip.test.ts > the car keys' own grip > each hand: the grip is the core grip "car keys" and no generic one; the keys lie level under the fingers; and at both turns they come to in the hand (they are not turned over) the thumb's skin is within 2.5 mm under a part of the model, the forefinger's and the middle finger's within 2 mm over one, and no skin is in any part 35ms
+ ✓ |unit| tests/hands.keys-grip.test.ts > the page's own night: the car keys taken off the felt by the scripted hands are held level in their own grip > night.later, seed 1987, the right hand: a scripted take, a look, a second's hold and the rest hold the keys in the grip "car keys", not pushed first, and at every tick they are held the skin is no deeper in the hold's box nor in the model's own parts than hands.checks.skinDeepMm, the way in too, and they lie level in the hand 3086ms
+stdout | tests/hands.keys-grip.test.ts > the page's own night: the car keys taken off the felt by the scripted hands are held level in their own grip > night.later, seed 1987, the left hand: a scripted take, a look, a second's hold and the rest hold the keys in the grip "car keys", not pushed first, and at every tick they are held the skin is no deeper in the hold's box nor in the model's own parts than hands.checks.skinDeepMm, the way in too, and they lie level in the hand
+MEASURED the page's night (night.later, seed 1987), the car keys, the left hand: held keys for 563 of 600 ticks in the grip car keys; skin deepest -0.04 mm in the hold's box and -0.11 mm in the model's own parts (hands.checks.skinDeepMm 4); the keys' up off the hand's at most 0.00 degrees over the 524 ticks in their place in the hold and 15.70 at the most (lying low under the hand they are level in the room); the grip in 6 ticks (7 allowed); the thumb's skin at most 0.00 mm from its seat over 524 ticks of the hold (hands.checks.thumbSeatMm 8); moved 0.00 mm before they were held
+
+ ✓ |unit| tests/hands.keys-grip.test.ts > the page's own night: the car keys taken off the felt by the scripted hands are held level in their own grip > night.later, seed 1987, the left hand: a scripted take, a look, a second's hold and the rest hold the keys in the grip "car keys", not pushed first, and at every tick they are held the skin is no deeper in the hold's box nor in the model's own parts than hands.checks.skinDeepMm, the way in too, and they lie level in the hand 2100ms
+ ✓ |unit| tests/hands.grips.test.ts > the generic grips, by scripted hands > stack: reach, grab, use and put down with the pinch grip, every tick inside hands.checks 140ms
+ ✓ |unit| tests/hands.grips.test.ts > the generic grips, by scripted hands > dice: reach, grab, use and put down with the pinch grip, every tick inside hands.checks 91ms
+ ✓ |unit| tests/hands.grips.test.ts > the generic grips, by scripted hands > roll: reach, grab, use and put down with the fist grip, every tick inside hands.checks 93ms
+ ✓ |unit| tests/hands.grips.test.ts > the generic grips, by scripted hands > glass: reach, grab, use and put down with the fist grip, every tick inside hands.checks 58ms
+ ✓ |unit| tests/hands.wrap.test.ts > the whole hand round a thing that stands > left hand, roll: across the palm, top to the thumb's side, fingers and thumb on its wall, no skin in it 43ms
+ ✓ |unit| tests/hands.wrap.test.ts > the whole hand round a thing that stands > left hand, glass: across the palm, top to the thumb's side, fingers and thumb on its wall, no skin in it 8ms
+ ✓ |unit| tests/hands.wrap.test.ts > the whole hand round a thing that stands > left hand, whiskey_bottle: across the palm, top to the thumb's side, fingers and thumb on its wall, no skin in it 7ms
+ ✓ |unit| tests/hands.wrap.test.ts > the whole hand round a thing that stands > left hand, beer_bottle: across the palm, top to the thumb's side, fingers and thumb on its wall, no skin in it 8ms
+ ✓ |unit| tests/hands.wrap.test.ts > the whole hand round a thing that stands > right hand, roll: across the palm, top to the thumb's side, fingers and thumb on its wall, no skin in it 13ms
+ ✓ |unit| tests/hands.wrap.test.ts > the whole hand round a thing that stands > right hand, glass: across the palm, top to the thumb's side, fingers and thumb on its wall, no skin in it 4ms
+ ✓ |unit| tests/hands.wrap.test.ts > the whole hand round a thing that stands > right hand, whiskey_bottle: across the palm, top to the thumb's side, fingers and thumb on its wall, no skin in it 2ms
+ ✓ |unit| tests/hands.wrap.test.ts > the whole hand round a thing that stands > right hand, beer_bottle: across the palm, top to the thumb's side, fingers and thumb on its wall, no skin in it 8ms
+ ✓ |unit| tests/hands.wrap.test.ts > the whole hand round a thing that stands > the left hand's grip is the right hand's, mirrored 1ms
+ ✓ |unit| tests/hands.wrap.test.ts > the whole hand round a thing that stands > a thing with no whole-hand grip keeps its generic grip, and a free thumb is as it was 4ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: card by left controller
+ROW {"kind":"card","side":"left","id":"card.table.1","aim":[-0.05,0.2],"where":"table","start":0,"grip":["single card"],"ticks":243,"held":149,"full":143,"blend":6,"grab":31,"release":180,"changes":[[31,1,0.8964844,0.8171874999999998],[180,0,0,0.3]],"lost":0,"wrong":0,"reach":540,"deep":1.848,"thumb":0,"under":0,"head":281.245,"hands":128.786,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: card by left controller 148ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: stack by left controller
+ROW {"kind":"stack","side":"left","id":"stack.table.1","aim":[-0.05,0.2],"where":"table","start":0,"grip":["banded stack"],"ticks":243,"held":149,"full":143,"blend":6,"grab":31,"release":180,"changes":[[31,1,0.8964844,0.8171874999999998],[180,0,0,0.3]],"lost":0,"wrong":0,"reach":540,"deep":-0.006,"thumb":0.143,"under":0,"head":283.41,"hands":132.288,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: stack by left controller 107ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: roll by left controller
+ROW {"kind":"roll","side":"left","id":"roll.table.1","aim":[-0.05,0.2],"where":"table","start":0,"grip":["roll"],"ticks":237,"held":143,"full":137,"blend":6,"grab":31,"release":174,"changes":[[31,1,0,0.8171874999999998],[174,0,0,0.3674583333333334]],"lost":0,"wrong":0,"reach":540,"deep":-0.002,"thumb":6.228,"under":-2,"head":250.96,"hands":140.75,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: roll by left controller 116ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: glass by left controller
+ROW {"kind":"glass","side":"left","id":"glass.table.1","aim":[-0.05,0.2],"where":"table","start":0,"grip":["whiskey glass"],"ticks":271,"held":158,"full":152,"blend":6,"grab":49,"release":207,"changes":[[49,1,0,0.8171874999999998],[207,0,0,0.3]],"lost":0,"wrong":0,"reach":540,"deep":-0.038,"thumb":3.95,"under":-2,"head":267.459,"hands":153.678,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: glass by left controller 103ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: whiskey_bottle by left controller
+ROW {"kind":"whiskey_bottle","side":"left","id":"whiskey_bottle.table.1","aim":[-0.05,0.2],"where":"table","start":0,"grip":["whiskey bottle"],"ticks":291,"held":166,"full":160,"blend":6,"grab":61,"release":227,"changes":[[61,1,0,0.8171874999999998],[227,0,0,0.3]],"lost":0,"wrong":0,"reach":540,"deep":-0.036,"thumb":2.478,"under":-17,"head":279.194,"hands":153.759,"rest":0,"skipped":0,"errors":{}}
+
+stdout | tests/hands.b12367-grips.test.ts > B12367: beer_bottle by left controller
+ROW {"kind":"beer_bottle","side":"left","id":"beer_bottle.table.1","aim":[-0.05,0.2],"where":"table","start":0,"grip":["beer bottle"],"ticks":281,"held":160,"full":154,"blend":6,"grab":57,"release":217,"changes":[[57,1,0,0.8171874999999998],[217,0,0,0.40211519999999995]],"lost":0,"wrong":0,"reach":540,"deep":-0.026,"thumb":3.236,"under":-17,"head":267.984,"hands":153.563,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: whiskey_bottle by left controller 78ms
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: beer_bottle by left controller 81ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: bottle_opener by left controller
+ROW {"kind":"bottle_opener","side":"left","id":"bottle_opener.table.1","aim":[-0.05,0.2],"where":"table","start":0,"grip":["bottle opener"],"ticks":236,"held":142,"full":136,"blend":6,"grab":31,"release":173,"changes":[[31,1,0.8964844,0.8171874999999998],[173,0,0,0.42124026666666664]],"lost":0,"wrong":0,"reach":540,"deep":2.002,"thumb":0,"under":0,"head":288.487,"hands":101.92,"rest":0,"skipped":0,"errors":{}}
+
+stdout | tests/hands.b12367-grips.test.ts > B12367: lighter by left controller
+ROW {"kind":"lighter","side":"left","id":"lighter.table.1","aim":[-0.05,0.2],"where":"table","start":0,"grip":["lighter"],"ticks":236,"held":143,"full":137,"blend":6,"grab":31,"release":174,"changes":[[31,1,0.8964844,0.8171874999999998],[174,0,0,0.3]],"lost":0,"wrong":0,"reach":540,"deep":0.965,"thumb":0,"under":-43.383,"head":309.295,"hands":143.865,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: bottle_opener by left controller 84ms
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: lighter by left controller 65ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: peanut by left controller
+ROW {"kind":"peanut","side":"left","id":"peanut.table.1","aim":[-0.05,0.2],"where":"table","start":0,"grip":["peanut"],"ticks":236,"held":143,"full":137,"blend":6,"grab":31,"release":174,"changes":[[31,1,0.8964844,0.8171874999999998],[174,0,0,0.3]],"lost":0,"wrong":0,"reach":540,"deep":1.308,"thumb":0,"under":0,"head":273.17,"hands":122.683,"rest":0,"skipped":0,"errors":{}}
+
+stdout | tests/hands.b12367-grips.test.ts > B12367: die by left controller
+ROW {"kind":"die","side":"left","id":"die.table.1","aim":[-0.05,0.2],"where":"table","start":0,"grip":["dice"],"ticks":236,"held":143,"full":137,"blend":6,"grab":31,"release":174,"changes":[[31,1,0.8964844,0.8171874999999998],[174,0,0,0.3]],"lost":0,"wrong":0,"reach":540,"deep":0.767,"thumb":0,"under":0,"head":275.557,"hands":122.847,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: peanut by left controller 72ms
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: die by left controller 85ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: keys by left controller
+ROW {"kind":"keys","side":"left","id":"keys.table.1","aim":[-0.05,0.2],"where":"table","start":0,"grip":["car keys"],"ticks":236,"held":142,"full":136,"blend":6,"grab":31,"release":173,"changes":[[31,1,0,0.8171874999999998],[173,0,0,0.3271094]],"lost":0,"wrong":0,"reach":540,"deep":-0.004,"thumb":0,"under":-1.205,"head":268.003,"hands":129.722,"rest":0,"skipped":0,"errors":{}}
+
+stdout | tests/hands.b12367-grips.test.ts > B12367: ranking_card by left controller
+ROW {"kind":"ranking_card","side":"left","id":"ranking_card.table.1","aim":[-0.05,0.2],"where":"table","start":0,"grip":["ranking card"],"ticks":243,"held":149,"full":143,"blend":6,"grab":31,"release":180,"changes":[[31,1,0.8964844,0.8171874999999998],[180,0,0,0.3]],"lost":0,"wrong":0,"reach":540,"deep":1.743,"thumb":0,"under":0,"head":299.287,"hands":108.288,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: keys by left controller 81ms
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: ranking_card by left controller 53ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: house_card by left controller
+ROW {"kind":"house_card","side":"left","id":"house_card.table.1","aim":[-0.05,0.2],"where":"table","start":0,"grip":["house card"],"ticks":243,"held":149,"full":143,"blend":6,"grab":31,"release":180,"changes":[[31,1,0.8964844,0.8171874999999998],[180,0,0,0.3]],"lost":0,"wrong":0,"reach":540,"deep":1.767,"thumb":0,"under":0,"head":291.603,"hands":110.463,"rest":0,"skipped":0,"errors":{}}
+
+stdout | tests/hands.b12367-grips.test.ts > B12367: cigar by left controller
+ROW {"kind":"cigar","side":"left","id":"cigar.table.1","aim":[-0.05,0.2],"where":"table","start":0,"grip":["cigar"],"ticks":236,"held":142,"full":136,"blend":6,"grab":31,"release":173,"changes":[[31,1,0.8964844,0.8171874999999998],[173,0,0,0.41825196666666664]],"lost":0,"wrong":0,"reach":540,"deep":0.613,"thumb":0,"under":0,"head":276.627,"hands":122.935,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: house_card by left controller 47ms
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: cigar by left controller 55ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: cigar_cutter by left controller
+ROW {"kind":"cigar_cutter","side":"left","id":"cigar_cutter.table.1","aim":[-0.05,0.2],"where":"table","start":0,"grip":["cigar cutter"],"ticks":236,"held":143,"full":137,"blend":6,"grab":31,"release":174,"changes":[[31,1,0.8964844,0.8171874999999998],[174,0,0,0.3]],"lost":0,"wrong":0,"reach":540,"deep":3.89,"thumb":0,"under":0,"head":276.394,"hands":123.915,"rest":0,"skipped":0,"errors":{}}
+
+stdout | tests/hands.b12367-grips.test.ts > B12367: peanut_bowl by left controller
+ROW {"kind":"peanut_bowl","side":"left","id":"peanut_bowl.table.1","aim":[-0.05,0.2],"where":"table","start":0,"grip":["pinch"],"ticks":236,"held":142,"full":136,"blend":6,"grab":31,"release":173,"changes":[[31,1,0.8964844,0.8171874999999998],[173,0,0,0.3405566666666667]],"lost":0,"wrong":0,"reach":540,"deep":-0.073,"thumb":0,"under":-26.827,"head":303.515,"hands":145.388,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: cigar_cutter by left controller 55ms
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: peanut_bowl by left controller 103ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: dart by left controller
+ROW {"kind":"dart","side":"left","id":"dart.table.1","aim":[-0.05,0.2],"where":"table","start":0,"grip":["pinch"],"ticks":236,"held":143,"full":137,"blend":6,"grab":31,"release":174,"changes":[[31,1,0.8964844,0.8171874999999998],[174,0,0,0.3]],"lost":0,"wrong":0,"reach":540,"deep":3.083,"thumb":0,"under":0,"head":273.17,"hands":122.683,"rest":0,"skipped":0,"errors":{}}
+
+stdout | tests/hands.b12367-grips.test.ts > B12367: ball by left controller
+ROW {"kind":"ball","side":"left","id":"ball.table.1","aim":[-0.05,0.2],"where":"table","start":0,"grip":["fist"],"ticks":271,"held":159,"full":153,"blend":6,"grab":49,"release":208,"changes":[[49,1,0,0.8171874999999998],[208,0,0,0.30916666666666665]],"lost":0,"wrong":0,"reach":540,"deep":-0.13,"thumb":1.76,"under":-43.383,"head":289.72,"hands":144.602,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: dart by left controller 65ms
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: ball by left controller 505ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: quarters by left controller
+ROW {"kind":"quarters","side":"left","id":"quarters.table.1","aim":[-0.05,0.2],"where":"table","start":0,"grip":["pinch"],"ticks":236,"held":142,"full":136,"blend":6,"grab":31,"release":173,"changes":[[31,1,0.8964844,0.8171874999999998],[173,0,0,0.4257226666666667]],"lost":0,"wrong":0,"reach":540,"deep":-0.029,"thumb":7.977,"under":0,"head":279.871,"hands":123.11,"rest":0,"skipped":0,"errors":{}}
+
+stdout | tests/hands.b12367-grips.test.ts > B12367: camera by left controller
+ROW {"kind":"camera","side":"left","id":"camera.table.1","aim":[-0.05,0.2],"where":"table","start":0,"grip":["fist"],"ticks":273,"held":158,"full":152,"blend":6,"grab":51,"release":209,"changes":[[51,1,0,0.8171874999999998],[209,0,0,0.41376953333333333]],"lost":0,"wrong":0,"reach":540,"deep":-0.019,"thumb":3.26,"under":-43.383,"head":303.52,"hands":152.913,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: quarters by left controller 81ms
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: camera by left controller 456ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: boombox by left controller
+ROW {"kind":"boombox","side":"left","id":"boombox.table.1","aim":[-0.05,0.2],"where":"table","start":0,"grip":["fist"],"ticks":329,"held":182,"full":176,"blend":6,"grab":80,"release":262,"changes":[[80,1,0,0.8171874999999998],[262,0,0,0.312168]],"lost":0,"wrong":0,"reach":540,"deep":-0.005,"thumb":1.216,"under":-43.383,"head":286.88,"hands":153.755,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: boombox by left controller 257ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: hairspray by left controller
+ROW {"kind":"hairspray","side":"left","id":"hairspray.table.1","aim":[-0.05,0.2],"where":"table","start":0,"grip":["fist"],"ticks":281,"held":158,"full":152,"blend":6,"grab":59,"release":217,"changes":[[59,1,0,0.8171874999999998],[217,0,0,0.3]],"lost":0,"wrong":0,"reach":540,"deep":-0.013,"thumb":2.092,"under":-43.383,"head":318.854,"hands":153.286,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: hairspray by left controller 283ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: flare by left controller
+ROW {"kind":"flare","side":"left","id":"flare.table.1","aim":[-0.05,0.2],"where":"table","start":0,"grip":["pinch"],"ticks":236,"held":142,"full":136,"blend":6,"grab":31,"release":173,"changes":[[31,1,0.8964844,0.8171874999999998],[173,0,0,0.44514650000000006]],"lost":0,"wrong":0,"reach":540,"deep":-0.013,"thumb":1.546,"under":-13.426,"head":285.471,"hands":136.04,"rest":0,"skipped":0,"errors":{}}
+
+stdout | tests/hands.b12367-grips.test.ts > B12367: firecrackers by left controller
+ROW {"kind":"firecrackers","side":"left","id":"firecrackers.table.1","aim":[-0.05,0.2],"where":"table","start":0,"grip":["fist"],"ticks":271,"held":158,"full":152,"blend":6,"grab":49,"release":207,"changes":[[49,1,0,0.8171874999999998],[207,0,0,0.40779296666666665]],"lost":0,"wrong":0,"reach":540,"deep":-0.011,"thumb":2.871,"under":-4.63,"head":268.833,"hands":137.099,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: flare by left controller 50ms
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: firecrackers by left controller 368ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: bottle_rocket by left controller
+ROW {"kind":"bottle_rocket","side":"left","id":"bottle_rocket.table.1","aim":[-0.05,0.2],"where":"table","start":0,"grip":["pinch"],"ticks":236,"held":142,"full":136,"blend":6,"grab":31,"release":173,"changes":[[31,1,0.8964844,0.8171874999999998],[173,0,0,0.44514650000000006]],"lost":0,"wrong":0,"reach":540,"deep":-0.002,"thumb":1.387,"under":-15.415,"head":286.385,"hands":136.761,"rest":0,"skipped":0,"errors":{}}
+
+stdout | tests/hands.b12367-grips.test.ts > B12367: extinguisher by left controller
+ROW {"kind":"extinguisher","side":"left","id":"extinguisher.table.1","aim":[-0.05,0.2],"where":"table","start":0,"grip":["fist"],"ticks":373,"held":201,"full":195,"blend":6,"grab":99,"release":300,"changes":[[99,1,0,0.8171874999999998],[300,0,0,0.4133820666666667]],"lost":0,"wrong":0,"reach":540,"deep":-0.029,"thumb":1.718,"under":-43.383,"head":268.474,"hands":153.765,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: bottle_rocket by left controller 48ms
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: extinguisher by left controller 101ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: clippers by left controller
+ROW {"kind":"clippers","side":"left","id":"clippers.table.1","aim":[-0.05,0.2],"where":"table","start":0,"grip":["fist"],"ticks":271,"held":159,"full":153,"blend":6,"grab":49,"release":208,"changes":[[49,1,0,0.8171874999999998],[208,0,0,0.345]],"lost":0,"wrong":0,"reach":540,"deep":-0.022,"thumb":1.778,"under":-31.025,"head":281.42,"hands":135.357,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: clippers by left controller 445ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: tonic by left controller
+ROW {"kind":"tonic","side":"left","id":"tonic.table.1","aim":[-0.05,0.2],"where":"table","start":0,"grip":["fist"],"ticks":281,"held":158,"full":152,"blend":6,"grab":59,"release":217,"changes":[[59,1,0,0.8171874999999998],[217,0,0,0.4376758]],"lost":0,"wrong":0,"reach":540,"deep":-0.011,"thumb":2.03,"under":-43.383,"head":325.534,"hands":153.429,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: tonic by left controller 418ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: fan (scripted), chain (mouse), left
+OTHER {"grip":"card fan","kind":"fan","measured":true,"pass":true,"why":[],"numbers":{"seed":4,"side":"left","ticks":254,"ticksHeld":156,"ticksRaised":93,"heldIn":"card fan","cardsMeasured":780,"cardsReturned":5,"worstAt":1257,"padGapMm":7.333,"seatGapMm":0.012,"handsClearMm":36.707,"headClearMm":345.935,"underFeltMm":0,"lagAfterMm":0,"deepestMm":2.018,"thumbFromSeatMm":7.333,"blendTicks":7,"restFromAimMm":0}}
+OTHER {"grip":"lamp chain","kind":"lamp_chain","measured":true,"pass":true,"why":[],"numbers":{"seed":2,"side":"left","ticks":396,"ticksHeld":29,"heldIn":"lamp chain","pullMm":55,"pulls":1,"gripErrorMm":0,"indexGapMm":0,"pending":"unchanged","released":true,"handsClearMm":45.074,"headClearMm":229.193,"underFeltMm":-45.792,"deepestMm":0.034,"thumbFromSeatMm":0.013,"blendTicks":6,"restFromAimMm":0}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: fan (scripted), chain (mouse), left 8836ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: card by right controller
+ROW {"kind":"card","side":"right","id":"card.table.1","aim":[0.05,0.2],"where":"table","start":0,"grip":["single card"],"ticks":243,"held":150,"full":144,"blend":6,"grab":31,"release":181,"changes":[[31,1,0.8964844,0.8171874999999998],[181,0,0,0.389]],"lost":0,"wrong":0,"reach":540,"deep":1.848,"thumb":0,"under":0,"head":281.237,"hands":126.187,"rest":0,"skipped":0,"errors":{}}
+
+stdout | tests/hands.b12367-grips.test.ts > B12367: stack by right controller
+ROW {"kind":"stack","side":"right","id":"stack.table.1","aim":[0.05,0.2],"where":"table","start":0,"grip":["banded stack"],"ticks":243,"held":149,"full":143,"blend":6,"grab":31,"release":180,"changes":[[31,1,0.8964844,0.8171874999999998],[180,0,0,0.3]],"lost":0,"wrong":0,"reach":540,"deep":-0.006,"thumb":0.143,"under":0,"head":283.402,"hands":130.772,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: card by right controller 96ms
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: stack by right controller 111ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: roll by right controller
+ROW {"kind":"roll","side":"right","id":"roll.table.1","aim":[0.05,0.2],"where":"table","start":0,"grip":["roll"],"ticks":237,"held":143,"full":137,"blend":6,"grab":31,"release":174,"changes":[[31,1,0,0.8171874999999998],[174,0,0,0.3674583333333334]],"lost":0,"wrong":0,"reach":540,"deep":-0.002,"thumb":6.228,"under":-2,"head":250.946,"hands":153.564,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: roll by right controller 1078ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: glass by right controller
+ROW {"kind":"glass","side":"right","id":"glass.table.1","aim":[0.05,0.2],"where":"table","start":0,"grip":["whiskey glass"],"ticks":271,"held":158,"full":152,"blend":6,"grab":49,"release":207,"changes":[[49,1,0,0.8171874999999998],[207,0,0,0.3]],"lost":0,"wrong":0,"reach":540,"deep":-0.038,"thumb":3.95,"under":-2,"head":267.387,"hands":144.713,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: glass by right controller 101ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: whiskey_bottle by right controller
+ROW {"kind":"whiskey_bottle","side":"right","id":"whiskey_bottle.table.1","aim":[0.05,0.2],"where":"table","start":0,"grip":["whiskey bottle"],"ticks":291,"held":166,"full":160,"blend":6,"grab":61,"release":227,"changes":[[61,1,0,0.8171874999999998],[227,0,0,0.3]],"lost":0,"wrong":0,"reach":540,"deep":-0.036,"thumb":2.478,"under":-17,"head":279.127,"hands":146.552,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: whiskey_bottle by right controller 113ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: beer_bottle by right controller
+ROW {"kind":"beer_bottle","side":"right","id":"beer_bottle.table.1","aim":[0.05,0.2],"where":"table","start":0,"grip":["beer bottle"],"ticks":281,"held":160,"full":154,"blend":6,"grab":57,"release":217,"changes":[[57,1,0,0.8171874999999998],[217,0,0,0.40211519999999995]],"lost":0,"wrong":0,"reach":540,"deep":-0.026,"thumb":3.236,"under":-17,"head":267.915,"hands":143.843,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: beer_bottle by right controller 123ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: bottle_opener by right controller
+ROW {"kind":"bottle_opener","side":"right","id":"bottle_opener.table.1","aim":[0.05,0.2],"where":"table","start":0,"grip":["bottle opener"],"ticks":236,"held":142,"full":136,"blend":6,"grab":31,"release":173,"changes":[[31,1,0.8964844,0.8171874999999998],[173,0,0,0.42124026666666664]],"lost":0,"wrong":0,"reach":540,"deep":2.002,"thumb":0,"under":0,"head":288.482,"hands":99.622,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: bottle_opener by right controller 155ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: lighter by right controller
+ROW {"kind":"lighter","side":"right","id":"lighter.table.1","aim":[0.05,0.2],"where":"table","start":0,"grip":["lighter"],"ticks":236,"held":143,"full":137,"blend":6,"grab":31,"release":174,"changes":[[31,1,0.8964844,0.8171874999999998],[174,0,0,0.3]],"lost":0,"wrong":0,"reach":540,"deep":0.965,"thumb":0,"under":-30.327,"head":285.355,"hands":143.555,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: lighter by right controller 117ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: peanut by right controller
+ROW {"kind":"peanut","side":"right","id":"peanut.table.1","aim":[0.05,0.2],"where":"table","start":0,"grip":["peanut"],"ticks":236,"held":143,"full":137,"blend":6,"grab":31,"release":174,"changes":[[31,1,0.8964844,0.8171874999999998],[174,0,0,0.3]],"lost":0,"wrong":0,"reach":540,"deep":1.308,"thumb":0,"under":0,"head":273.161,"hands":120.274,"rest":0,"skipped":0,"errors":{}}
+
+stdout | tests/hands.b12367-grips.test.ts > B12367: die by right controller
+ROW {"kind":"die","side":"right","id":"die.table.1","aim":[0.05,0.2],"where":"table","start":0,"grip":["dice"],"ticks":236,"held":143,"full":137,"blend":6,"grab":31,"release":174,"changes":[[31,1,0.8964844,0.8171874999999998],[174,0,0,0.3]],"lost":0,"wrong":0,"reach":540,"deep":0.767,"thumb":0,"under":0,"head":275.549,"hands":120.47,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: peanut by right controller 88ms
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: die by right controller 94ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: keys by right controller
+ROW {"kind":"keys","side":"right","id":"keys.table.1","aim":[0.05,0.2],"where":"table","start":0,"grip":["car keys"],"ticks":236,"held":142,"full":136,"blend":6,"grab":31,"release":173,"changes":[[31,1,0,0.8171874999999998],[173,0,0,0.3271094]],"lost":0,"wrong":0,"reach":540,"deep":-0.004,"thumb":0,"under":-1.205,"head":267.995,"hands":129.438,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: keys by right controller 133ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: ranking_card by right controller
+ROW {"kind":"ranking_card","side":"right","id":"ranking_card.table.1","aim":[0.05,0.2],"where":"table","start":0,"grip":["ranking card"],"ticks":243,"held":149,"full":143,"blend":6,"grab":31,"release":180,"changes":[[31,1,0.8964844,0.8171874999999998],[180,0,0,0.3]],"lost":0,"wrong":0,"reach":540,"deep":1.743,"thumb":0,"under":0,"head":299.282,"hands":105.992,"rest":0,"skipped":0,"errors":{}}
+
+stdout | tests/hands.b12367-grips.test.ts > B12367: house_card by right controller
+ROW {"kind":"house_card","side":"right","id":"house_card.table.1","aim":[0.05,0.2],"where":"table","start":0,"grip":["house card"],"ticks":243,"held":149,"full":143,"blend":6,"grab":31,"release":180,"changes":[[31,1,0.8964844,0.8171874999999998],[180,0,0,0.3]],"lost":0,"wrong":0,"reach":540,"deep":1.767,"thumb":0,"under":0,"head":291.598,"hands":108.146,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: ranking_card by right controller 82ms
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: house_card by right controller 75ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: cigar by right controller
+ROW {"kind":"cigar","side":"right","id":"cigar.table.1","aim":[0.05,0.2],"where":"table","start":0,"grip":["cigar"],"ticks":236,"held":142,"full":136,"blend":6,"grab":31,"release":173,"changes":[[31,1,0.8964844,0.8171874999999998],[173,0,0,0.4003223]],"lost":0,"wrong":0,"reach":540,"deep":0.613,"thumb":0,"under":0,"head":276.619,"hands":120.572,"rest":0,"skipped":0,"errors":{}}
+
+stdout | tests/hands.b12367-grips.test.ts > B12367: cigar_cutter by right controller
+ROW {"kind":"cigar_cutter","side":"right","id":"cigar_cutter.table.1","aim":[0.05,0.2],"where":"table","start":0,"grip":["cigar cutter"],"ticks":236,"held":143,"full":137,"blend":6,"grab":31,"release":174,"changes":[[31,1,0.8964844,0.8171874999999998],[174,0,0,0.3]],"lost":0,"wrong":0,"reach":540,"deep":3.89,"thumb":0,"under":0,"head":276.386,"hands":121.559,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: cigar by right controller 82ms
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: cigar_cutter by right controller 84ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: peanut_bowl by right controller
+ROW {"kind":"peanut_bowl","side":"right","id":"peanut_bowl.table.1","aim":[0.05,0.2],"where":"table","start":0,"grip":["pinch"],"ticks":236,"held":142,"full":136,"blend":6,"grab":31,"release":173,"changes":[[31,1,0.8964844,0.8171874999999998],[173,0,0,0.3405566666666667]],"lost":0,"wrong":0,"reach":540,"deep":-0.073,"thumb":0,"under":-26.827,"head":303.506,"hands":143.32,"rest":0,"skipped":0,"errors":{}}
+
+stdout | tests/hands.b12367-grips.test.ts > B12367: dart by right controller
+ROW {"kind":"dart","side":"right","id":"dart.table.1","aim":[0.05,0.2],"where":"table","start":0,"grip":["pinch"],"ticks":236,"held":143,"full":137,"blend":6,"grab":31,"release":174,"changes":[[31,1,0.8964844,0.8171874999999998],[174,0,0,0.3]],"lost":0,"wrong":0,"reach":540,"deep":3.083,"thumb":0,"under":0,"head":273.161,"hands":120.274,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: peanut_bowl by right controller 98ms
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: dart by right controller 109ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: ball by right controller
+ROW {"kind":"ball","side":"right","id":"ball.table.1","aim":[0.05,0.2],"where":"table","start":0,"grip":["fist"],"ticks":271,"held":159,"full":153,"blend":6,"grab":49,"release":208,"changes":[[49,1,0,0.8171874999999998],[208,0,0,0.30916666666666665]],"lost":0,"wrong":0,"reach":540,"deep":-0.13,"thumb":1.76,"under":-43.383,"head":289.689,"hands":136.377,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: ball by right controller 1000ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: quarters by right controller
+ROW {"kind":"quarters","side":"right","id":"quarters.table.1","aim":[0.05,0.2],"where":"table","start":0,"grip":["pinch"],"ticks":236,"held":142,"full":136,"blend":6,"grab":31,"release":173,"changes":[[31,1,0.8964844,0.8171874999999998],[173,0,0,0.4257226666666667]],"lost":0,"wrong":0,"reach":540,"deep":-0.029,"thumb":7.977,"under":0,"head":279.863,"hands":120.788,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: quarters by right controller 102ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: camera by right controller
+ROW {"kind":"camera","side":"right","id":"camera.table.1","aim":[0.05,0.2],"where":"table","start":0,"grip":["fist"],"ticks":273,"held":158,"full":152,"blend":6,"grab":51,"release":209,"changes":[[51,1,0,0.8171874999999998],[209,0,0,0.41376953333333333]],"lost":0,"wrong":0,"reach":540,"deep":-0.019,"thumb":3.26,"under":-43.383,"head":303.496,"hands":140.892,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: camera by right controller 849ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: boombox by right controller
+ROW {"kind":"boombox","side":"right","id":"boombox.table.1","aim":[0.05,0.2],"where":"table","start":0,"grip":["fist"],"ticks":329,"held":182,"full":176,"blend":6,"grab":80,"release":262,"changes":[[80,1,0,0.8171874999999998],[262,0,0,0.312168]],"lost":0,"wrong":0,"reach":540,"deep":-0.005,"thumb":1.216,"under":-43.383,"head":278.339,"hands":149.26,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: boombox by right controller 451ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: hairspray by right controller
+ROW {"kind":"hairspray","side":"right","id":"hairspray.table.1","aim":[0.05,0.2],"where":"table","start":0,"grip":["fist"],"ticks":281,"held":158,"full":152,"blend":6,"grab":59,"release":217,"changes":[[59,1,0,0.8171874999999998],[217,0,0,0.3]],"lost":0,"wrong":0,"reach":540,"deep":-0.013,"thumb":2.092,"under":-43.383,"head":318.836,"hands":142.839,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: hairspray by right controller 505ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: flare by right controller
+ROW {"kind":"flare","side":"right","id":"flare.table.1","aim":[0.05,0.2],"where":"table","start":0,"grip":["pinch"],"ticks":236,"held":142,"full":136,"blend":6,"grab":31,"release":173,"changes":[[31,1,0.8964844,0.8171874999999998],[173,0,0,0.44514650000000006]],"lost":0,"wrong":0,"reach":540,"deep":-0.013,"thumb":1.546,"under":-13.426,"head":285.464,"hands":134.742,"rest":0,"skipped":0,"errors":{}}
+
+stdout | tests/hands.b12367-grips.test.ts > B12367: firecrackers by right controller
+ROW {"kind":"firecrackers","side":"right","id":"firecrackers.table.1","aim":[0.05,0.2],"where":"table","start":0,"grip":["fist"],"ticks":271,"held":158,"full":152,"blend":6,"grab":49,"release":207,"changes":[[49,1,0,0.8171874999999998],[207,0,0,0.40779296666666665]],"lost":0,"wrong":0,"reach":540,"deep":-0.011,"thumb":2.871,"under":-4.63,"head":268.791,"hands":127.782,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: flare by right controller 88ms
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: firecrackers by right controller 781ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: bottle_rocket by right controller
+ROW {"kind":"bottle_rocket","side":"right","id":"bottle_rocket.table.1","aim":[0.05,0.2],"where":"table","start":0,"grip":["pinch"],"ticks":236,"held":142,"full":136,"blend":6,"grab":31,"release":173,"changes":[[31,1,0.8964844,0.8171874999999998],[173,0,0,0.44514650000000006]],"lost":0,"wrong":0,"reach":540,"deep":-0.002,"thumb":1.387,"under":-15.415,"head":286.378,"hands":135.477,"rest":0,"skipped":0,"errors":{}}
+
+stdout | tests/hands.b12367-grips.test.ts > B12367: extinguisher by right controller
+ROW {"kind":"extinguisher","side":"right","id":"extinguisher.table.1","aim":[0.05,0.2],"where":"table","start":0,"grip":["fist"],"ticks":373,"held":201,"full":195,"blend":6,"grab":99,"release":300,"changes":[[99,1,0,0.8171874999999998],[300,0,0,0.43705166666666667]],"lost":0,"wrong":0,"reach":542.536,"deep":-0.026,"thumb":0.142,"under":-43.383,"head":260.126,"hands":148.211,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: bottle_rocket by right controller 86ms
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: extinguisher by right controller 192ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: clippers by right controller
+ROW {"kind":"clippers","side":"right","id":"clippers.table.1","aim":[0.05,0.2],"where":"table","start":0,"grip":["fist"],"ticks":271,"held":159,"full":153,"blend":6,"grab":49,"release":208,"changes":[[49,1,0,0.8171874999999998],[208,0,0,0.345]],"lost":0,"wrong":0,"reach":540,"deep":-0.022,"thumb":1.778,"under":-31.025,"head":281.385,"hands":125.901,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: clippers by right controller 1025ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: tonic by right controller
+ROW {"kind":"tonic","side":"right","id":"tonic.table.1","aim":[0.05,0.2],"where":"table","start":0,"grip":["fist"],"ticks":281,"held":158,"full":152,"blend":6,"grab":59,"release":217,"changes":[[59,1,0,0.8171874999999998],[217,0,0,0.4376758]],"lost":0,"wrong":0,"reach":540,"deep":-0.011,"thumb":2.03,"under":-43.383,"head":324.602,"hands":143.633,"rest":0,"skipped":0,"errors":{}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: tonic by right controller 944ms
+stdout | tests/hands.b12367-grips.test.ts > B12367: fan (scripted), chain (mouse), right
+OTHER {"grip":"card fan","kind":"fan","measured":true,"pass":true,"why":[],"numbers":{"seed":4,"side":"right","ticks":259,"ticksHeld":161,"ticksRaised":97,"heldIn":"card fan","cardsMeasured":805,"cardsReturned":5,"worstAt":1163,"padGapMm":7.333,"seatGapMm":0,"handsClearMm":36.707,"headClearMm":331.427,"underFeltMm":0,"lagAfterMm":0,"deepestMm":2.47,"thumbFromSeatMm":7.333,"blendTicks":7,"restFromAimMm":0}}
+OTHER {"grip":"lamp chain","kind":"lamp_chain","measured":true,"pass":true,"why":[],"numbers":{"seed":2,"side":"right","ticks":374,"ticksHeld":29,"heldIn":"lamp chain","pullMm":55,"pulls":1,"gripErrorMm":0,"indexGapMm":0,"pending":"unchanged","released":true,"handsClearMm":114.064,"headClearMm":249.1,"underFeltMm":-45.623,"deepestMm":0.034,"thumbFromSeatMm":0.013,"blendTicks":6,"restFromAimMm":0}}
+
+ ✓ |unit| tests/hands.b12367-grips.test.ts > B12367: fan (scripted), chain (mouse), right 8147ms
+
+ Test Files  6 passed (6)
+      Tests  124 passed (124)
+   Start at  01:46:21
+   Duration  73.80s (transform 5.53s, setup 0ms, import 9.49s, tests 63.14s, environment 1ms)
