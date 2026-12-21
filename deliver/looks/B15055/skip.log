@@ -1,0 +1,11 @@
+
+ RUN  v4.1.12 /home/user/workspace/fgrip
+
+ ↓ |unit| tests/hands.skip.test.ts > a hand that has not changed is not stepped > hands at rest: after the first two ticks both hands are skipped on every tick, and world.hands is the same tick for tick
+ ✓ |unit| tests/hands.skip.test.ts > a hand that has not changed is not stepped > a whole hand by scripted hands on the real table: the same hands and the same things at every tick with the skip and without 11120ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 1 skipped (2)
+   Start at  01:08:43
+   Duration  14.36s (transform 2.40s, setup 0ms, import 2.99s, tests 11.12s, environment 0ms)
+
