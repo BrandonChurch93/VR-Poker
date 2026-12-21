@@ -1,0 +1,64 @@
+
+ RUN  v4.1.12 /tmp/b15491/run
+
+stdout | tests/B15501/help-cancel.test.ts > H during watch withdrawal: focus cancel=false
+{
+  cancel: [33mfalse[39m,
+  queued: [33m525[39m,
+  fresh: [33m705[39m,
+  settled: {
+    open: [33mfalse[39m,
+    presses: [ [32m'watch.help'[39m, [32m'watch.help'[39m ],
+    changes: [ [33m504[39m, [33m580[39m ]
+  },
+  changes: [ [33m504[39m, [33m580[39m, [33m756[39m ],
+  presses: [ [32m'watch.help'[39m, [32m'watch.help'[39m, [32m'watch.help'[39m ],
+  open: [33mtrue[39m
+}
+
+ ✓ |unit| tests/B15501/help-cancel.test.ts > H during watch withdrawal: focus cancel=false 1299ms
+stdout | tests/B15501/help-cancel.test.ts > H during watch withdrawal: focus cancel=true
+{
+  cancel: [33mtrue[39m,
+  queued: [33m525[39m,
+  fresh: [33m705[39m,
+  settled: {
+    open: [33mfalse[39m,
+    presses: [ [32m'watch.help'[39m, [32m'watch.help'[39m ],
+    changes: [ [33m504[39m, [33m580[39m ]
+  },
+  changes: [ [33m504[39m, [33m580[39m, [33m756[39m ],
+  presses: [ [32m'watch.help'[39m, [32m'watch.help'[39m, [32m'watch.help'[39m ],
+  open: [33mtrue[39m
+}
+
+ × |unit| tests/B15501/help-cancel.test.ts > H during watch withdrawal: focus cancel=true 137ms
+   → expected false to be true // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B15501/help-cancel.test.ts > H during watch withdrawal: focus cancel=true
+AssertionError: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ tests/B15501/help-cancel.test.ts:67:24
+     65|   expect(w.game.pending).toEqual({ actor: "You", what: "ante" });
+     66|   expect(w.ui.watchUp).toBe(true);
+     67|   expect(settled.open).toBe(cancel);
+       |                        ^
+     68|   expect(settled.presses).toEqual(cancel ? ["watch.help"] : ["watch.he…
+     69|   expect(settled.changes).toHaveLength(settled.presses.length);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  04:30:14
+   Duration  4.40s (transform 2.23s, setup 0ms, import 2.80s, tests 1.44s, environment 0ms)
+
