@@ -44,6 +44,7 @@ export const soundVisibility = (active: () => AudioLike | null) => {
         return true;
       }
       moving = null;
+      canNudge = false;
       if (!active()) return true;
       refusedWake = !pause && !ok ? audio : null;
       if (ok) ours = pause;
@@ -56,6 +57,11 @@ export const soundVisibility = (active: () => AudioLike | null) => {
       const change = pause ? audio.suspend() : audio.resume();
       mine = change.then(() => finish(true), () => finish(false));
       moving = mine;
+      // An owned resume can stay pending instead of rejecting. Only a later
+      // press may nudge it; never race a pending suspend.
+      if (!pause) queueMicrotask(() => {
+        if (moving === mine) canNudge = true;
+      });
       return moving;
     } catch {
       refusedWake = pause ? null : audio;
@@ -101,23 +107,24 @@ export const soundVisibility = (active: () => AudioLike | null) => {
   };
   // A late suspend from a former visit can leave an owned pause without a
   // refusal reaching the current watcher. Never claim an outside suspension.
-  const needsGesture = () => !hidden && !moving && active()?.state === "suspended"
-    && (starting ? canNudge : ours);
+  const needsGesture = () => !hidden && active()?.state === "suspended"
+    && (starting ? canNudge : ours && (!moving || canNudge));
   // Only the seat's trusted press handler calls this, still inside the gesture.
   const retryStart = () => {
     const audio = active();
     if (!audio || hidden) return done;
-    if (starting && needsGesture()) {
+    const mine = starting ?? moving;
+    if (mine && needsGesture()) {
       // WebAudio drains pending resumes when the context starts. Leave the
-      // original player promise in charge of opening the master exactly once.
-      const mine = starting;
+      // original Sit or wake in charge of the master or pause ownership.
+      const current = () => (starting ?? moving) === mine;
       canNudge = false;
       const refused = () => {
-        if (starting === mine) canNudge = true;
+        if (current()) canNudge = true;
       };
       try {
         void audio.resume().then(() => {
-          if (starting !== mine) stale(audio, false);
+          if (!current()) stale(audio, false);
         }, refused);
       } catch {
         refused();
