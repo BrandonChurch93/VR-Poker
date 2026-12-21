@@ -24,6 +24,7 @@
 // is not read (a hand at rest on the rail is taken as free).
 import type { Thing, Vec3, World } from "../core/world";
 import { SHOP_EVENT } from "../talk/data";
+import { appendDrawnThing, boughtUidOf, MAX_DRAWN_THINGS } from "./things";
 
 const finite3 = (v: unknown): v is Vec3 => Array.isArray(v) && v.length >= 3 && Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(v[2]);
 
@@ -588,11 +589,18 @@ export const placeHeldBallsInList = (list: Thing[], held: readonly BallHeld[], a
   if (held.length === 0 || !Array.isArray(all)) return 0;
   let put = 0;
   for (const row of held) {
-    if (!row || !finite3(row.p) || list.length >= most || list.some((t) => t.id === row.id)) continue;
+    const full = most === MAX_DRAWN_THINGS && list.length === MAX_DRAWN_THINGS;
+    if (!row || !finite3(row.p) || (!full && list.length >= most) || list.some((t) => t.id === row.id)) continue;
     const t = all.find((x) => x && x.id === row.id);
     if (!t || t.where !== "away" || t.kind !== "ball") continue;
     // Given back and not yet the table's: where it leaves him (`back.p`), not where his hand had it.
-    list.push({ ...t, p: heldBallAt(row, tick), v: [0, 0, 0], w: [0, 0, 0], heldBy: null, asleep: true, where: "floor" } as Thing);
+    const drawn: Thing = { ...t, p: heldBallAt(row, tick), v: [0, 0, 0], w: [0, 0, 0], heldBy: null, asleep: true, where: "floor" };
+    if (full) {
+      // At the real drawer cap the catch keeps its purchase priority, not a launched rocket's.
+      if (boughtUidOf(t) === null) continue;
+      appendDrawnThing(list, drawn);
+      if (list[list.length - 1] !== drawn) continue;
+    } else list.push(drawn);
     put += 1;
   }
   return put;

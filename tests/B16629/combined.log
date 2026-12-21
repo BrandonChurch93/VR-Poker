@@ -1,0 +1,332 @@
+2026-12-21T08:38:30,825783858-07:00
+f236eceadba37897f1a23481b3fd5c05ccf74e31
+b2d1e26665d7c3c853a854e9d39d72e5721a2aa631b4b5cdb5a32701ad4859f1  src/shop/ballback.ts
+0b1850d9e30df8e58b632a95063f69561c36205805ff75c2ddac116a314e7110  tests/B16629/caught-ball.test.ts
+2026-12-21T08:38:30,845159532-07:00
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11080523776 15047278592  43% /
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16629 tests/shop.ballback.test.ts tests/shop.kept.test.ts tests/shop.onecopy.test.ts tests/shop.things3d.test.ts tests/men.catches.test.ts tests/table.ballback.test.ts tests/B16613
+
+
+ RUN  v4.1.12 <worktree>
+
+stdout | tests/shop.things3d.test.ts > the shop's models at the pose of their things > a model is as long as its kind's longest side, stands with its foot on the box's foot, and how far it reaches past the box is measured
+The shop's models against the boxes of their kinds, MEASURED:
+lighter: model 0.068 x 0.069 x 0.013 m, kind 0.068 x 0.069 x 0.013 m, past the box by 0.0, 0.0, 0.0 mm
+whiskey_bottle: model 0.092 x 0.280 x 0.092 m, kind 0.092 x 0.280 x 0.092 m, past the box by 0.0, 0.0, 0.0 mm
+glass: model 0.078 x 0.085 x 0.078 m, kind 0.078 x 0.085 x 0.078 m, past the box by 0.0, 0.0, 0.0 mm
+beer_bottle: model 0.060 x 0.230 x 0.060 m, kind 0.060 x 0.230 x 0.060 m, past the box by 0.0, 0.0, 0.0 mm
+die: model 0.016 x 0.016 x 0.016 m, kind 0.016 x 0.016 x 0.016 m, past the box by 0.0, 0.0, 0.0 mm
+peanut_bowl: model 0.128 x 0.050 x 0.128 m, kind 0.128 x 0.050 x 0.128 m, past the box by 0.0, 0.0, 0.0 mm
+dart: model 0.017 x 0.017 x 0.140 m, kind 0.012 x 0.012 x 0.140 m, past the box by 5.0, 5.0, 0.0 mm
+ball: model 0.060 x 0.060 x 0.060 m, kind 0.060 x 0.060 x 0.060 m, past the box by 0.0, 0.0, 0.0 mm
+quarters: model 0.070 x 0.024 x 0.024 m, kind 0.070 x 0.024 x 0.024 m, past the box by 0.0, 0.0, 0.0 mm
+camera: model 0.120 x 0.095 x 0.134 m, kind 0.120 x 0.095 x 0.134 m, past the box by 0.1, 0.5, 0.0 mm
+boombox: model 0.450 x 0.298 x 0.164 m, kind 0.450 x 0.298 x 0.164 m, past the box by 0.0, 0.0, 0.2 mm
+hairspray: model 0.055 x 0.175 x 0.056 m, kind 0.055 x 0.175 x 0.055 m, past the box by 0.1, 0.0, 0.7 mm
+flare: model 0.200 x 0.038 x 0.039 m, kind 0.200 x 0.038 x 0.038 m, past the box by 0.0, 0.0, 0.6 mm
+firecrackers: model 0.089 x 0.014 x 0.150 m, kind 0.089 x 0.014 x 0.150 m, past the box by 0.0, 0.0, 0.0 mm
+bottle_rocket: model 0.280 x 0.040 x 0.040 m, kind 0.280 x 0.040 x 0.040 m, past the box by 0.0, 0.0, 0.0 mm
+extinguisher: model 0.125 x 0.380 x 0.090 m, kind 0.130 x 0.380 x 0.130 m, past the box by 0.0, 0.0, 0.0 mm
+clippers: model 0.064 x 0.033 x 0.170 m, kind 0.064 x 0.033 x 0.170 m, past the box by 0.4, 0.0, 0.0 mm
+tonic: model 0.064 x 0.160 x 0.052 m, kind 0.064 x 0.160 x 0.052 m, past the box by 0.0, 0.0, 0.1 mm
+
+stdout | tests/shop.things3d.test.ts > the shop's models at the pose of their things > each kind's model is its kind's box within 1.0 mm on every side, on both tiers; the dart and the extinguisher are their own measures (the dart's flights 22 from tip to tip in its own frame, its box across no more than 22), and never further past their kind's box than the old box was short
+The shop's models against the boxes of their kinds on every side, MEASURED:
+rough lighter: drawn 68.4 x 69.4 x 13.0 mm, box 68.4 x 69.4 x 13.0 mm, off by 0.0, 0.0, -0.0 mm
+rough whiskey_bottle: drawn 92.0 x 280.0 x 92.0 mm, box 92.0 x 280.0 x 92.0 mm, off by 0.0, 0.0, 0.0 mm
+rough glass: drawn 78.0 x 85.0 x 78.0 mm, box 78.0 x 85.0 x 78.0 mm, off by 0.0, -0.0, 0.0 mm
+rough beer_bottle: drawn 60.0 x 230.0 x 60.0 mm, box 60.0 x 230.0 x 60.0 mm, off by -0.0, -0.0, -0.0 mm
+rough die: drawn 16.0 x 16.0 x 16.0 mm, box 16.0 x 16.0 x 16.0 mm, off by 0.0, -0.0, 0.0 mm
+rough peanut_bowl: drawn 128.0 x 50.0 x 128.0 mm, box 128.0 x 50.0 x 128.0 mm, off by 0.0, 0.0, 0.0 mm
+rough dart: drawn 17.0 x 17.0 x 140.0 mm, box 12.0 x 12.0 x 140.0 mm, off by 5.0, 5.0, 0.0 mm
+rough dart: flights from tip to tip in its own frame 22.00 and 22.00 mm
+rough ball: drawn 60.0 x 60.0 x 60.0 mm, box 60.0 x 60.0 x 60.0 mm, off by -0.0, -0.0, 0.0 mm
+rough quarters: drawn 70.0 x 24.3 x 24.3 mm, box 70.0 x 24.3 x 24.3 mm, off by 0.0, -0.0, -0.0 mm
+rough camera: drawn 120.1 x 95.5 x 134.0 mm, box 120.0 x 95.0 x 134.0 mm, off by 0.1, 0.5, 0.0 mm
+rough boombox: drawn 450.0 x 298.0 x 164.2 mm, box 450.0 x 298.0 x 164.0 mm, off by -0.0, -0.0, 0.2 mm
+rough hairspray: drawn 55.1 x 175.0 x 55.7 mm, box 55.0 x 175.0 x 55.0 mm, off by 0.1, -0.0, 0.7 mm
+rough flare: drawn 200.0 x 38.0 x 38.6 mm, box 200.0 x 38.0 x 38.0 mm, off by 0.0, 0.0, 0.6 mm
+rough firecrackers: drawn 88.6 x 14.3 x 150.0 mm, box 89.0 x 14.3 x 150.0 mm, off by -0.4, -0.0, 0.0 mm
+rough bottle_rocket: drawn 280.0 x 40.0 x 40.0 mm, box 280.0 x 40.0 x 40.0 mm, off by 0.0, 0.0, 0.0 mm
+rough extinguisher: drawn 125.0 x 380.0 x 90.0 mm, box 130.0 x 380.0 x 130.0 mm, off by -5.0, 0.0, -40.0 mm
+rough clippers: drawn 64.4 x 33.0 x 170.0 mm, box 64.0 x 33.0 x 170.0 mm, off by 0.4, 0.0, 0.0 mm
+rough tonic: drawn 63.7 x 160.0 x 52.1 mm, box 64.0 x 160.0 x 52.0 mm, off by -0.3, 0.0, 0.1 mm
+film lighter: drawn 68.4 x 69.4 x 13.0 mm, box 68.4 x 69.4 x 13.0 mm, off by 0.0, 0.0, -0.0 mm
+film whiskey_bottle: drawn 92.0 x 280.0 x 92.0 mm, box 92.0 x 280.0 x 92.0 mm, off by 0.0, 0.0, 0.0 mm
+film glass: drawn 78.0 x 85.0 x 78.0 mm, box 78.0 x 85.0 x 78.0 mm, off by 0.0, -0.0, 0.0 mm
+film beer_bottle: drawn 60.0 x 230.0 x 60.0 mm, box 60.0 x 230.0 x 60.0 mm, off by -0.0, -0.0, -0.0 mm
+film die: drawn 16.0 x 16.0 x 16.0 mm, box 16.0 x 16.0 x 16.0 mm, off by 0.0, -0.0, 0.0 mm
+film peanut_bowl: drawn 128.0 x 50.0 x 128.0 mm, box 128.0 x 50.0 x 128.0 mm, off by 0.0, 0.0, 0.0 mm
+film dart: drawn 17.0 x 17.0 x 140.0 mm, box 12.0 x 12.0 x 140.0 mm, off by 5.0, 5.0, 0.0 mm
+film dart: flights from tip to tip in its own frame 22.00 and 22.00 mm
+film ball: drawn 60.0 x 60.0 x 60.0 mm, box 60.0 x 60.0 x 60.0 mm, off by -0.0, -0.0, 0.0 mm
+film quarters: drawn 70.0 x 24.3 x 24.3 mm, box 70.0 x 24.3 x 24.3 mm, off by 0.0, -0.0, -0.0 mm
+film camera: drawn 120.1 x 95.5 x 134.0 mm, box 120.0 x 95.0 x 134.0 mm, off by 0.1, 0.5, 0.0 mm
+film boombox: drawn 450.0 x 298.0 x 164.2 mm, box 450.0 x 298.0 x 164.0 mm, off by -0.0, -0.0, 0.2 mm
+film hairspray: drawn 55.1 x 175.0 x 55.7 mm, box 55.0 x 175.0 x 55.0 mm, off by 0.1, -0.0, 0.7 mm
+film flare: drawn 200.0 x 38.0 x 38.6 mm, box 200.0 x 38.0 x 38.0 mm, off by 0.0, 0.0, 0.6 mm
+film firecrackers: drawn 88.6 x 14.3 x 150.0 mm, box 89.0 x 14.3 x 150.0 mm, off by -0.4, -0.0, 0.0 mm
+film bottle_rocket: drawn 280.0 x 40.0 x 40.0 mm, box 280.0 x 40.0 x 40.0 mm, off by 0.0, 0.0, 0.0 mm
+film extinguisher: drawn 125.0 x 380.0 x 90.0 mm, box 130.0 x 380.0 x 130.0 mm, off by -5.0, 0.0, -40.0 mm
+film clippers: drawn 64.4 x 33.0 x 170.0 mm, box 64.0 x 33.0 x 170.0 mm, off by 0.4, 0.0, 0.0 mm
+film tonic: drawn 63.7 x 160.0 x 52.1 mm, box 64.0 x 160.0 x 52.0 mm, off by -0.3, 0.0, 0.1 mm
+
+ ✓  unit  tests/shop.things3d.test.ts (12 tests) 471ms
+stdout | tests/shop.ballback.test.ts > the catch and the giving back by their own steps (no night) > (4a) Donnie: he gives it back when he has said his line (never before holdSeconds, never later than mostHoldSeconds); his throw reaches the place before the player's chest in flySeconds
+MEASURED Donnie's throw by the sum: from 0.45,1.03,0.14 at -0.83,2.61,1.02 m/s (2.92 m/s), its top 1.38 m over the floor, at 0, 0.98, 0.7 after 0.55 s
+
+stdout | tests/shop.ballback.test.ts > Vince's roll finds the way that runs farthest free > (4e) THE SHORT ROLL (the lead's B8045): the felt's edge walled off and the player's reach handed in, Vince does not throw: he sets the ball down on a free place no farther than armM from his hand and rolls it a way that is free to shortM past its end, leastM long or longer, back toward the player, ending inside the reach, at the speed that stops it there; no reach in his reach, or no free place: he throws
+MEASURED the short roll behind the wall: from -0.36, -0.06 (298 mm from his hand) 220 mm at 0.80 m/s to -0.28, 0.15
+
+stdout | tests/shop.onecopy.test.ts > one copy of a bought thing: the shop's model, at the pose of its thing; the table's own things are the table's > film: each of the eighteen bought, lying, turned in the air, and put away
+MEASURED one copy, film: 18 things of the menu, 54 frames, worst distance of a model's middle from its thing's place 0.0000 mm
+
+stdout | tests/shop.onecopy.test.ts > one copy of a bought thing: the shop's model, at the pose of its thing; the table's own things are the table's > rough: each of the eighteen bought, lying, turned in the air, and put away
+MEASURED one copy, rough: 18 things of the menu, 54 frames, worst distance of a model's middle from its thing's place 0.0000 mm
+
+ ✓  unit  tests/shop.onecopy.test.ts (4 tests) 6281ms
+     ✓ film: each of the eighteen bought, lying, turned in the air, and put away  4039ms
+     ✓ rough: each of the eighteen bought, lying, turned in the air, and put away  986ms
+     ✓ the shop and the table read `data.bought` with the same words: a thing is drawn by the one or by the other, never by both and never by neither  664ms
+     ✓ with the shop's scene taken down the table draws the bought things itself, and with it up again it does not  566ms
+stdout | tests/shop.ballback.test.ts > the catch in the real night: the player's own hand throws the bought ball at a man > (4) the ball at Donnie is named once and taken away, use.ball.catch.donnie once with catch.palm, it is drawn in his hand, the giving back is said once, and BY THE TABLE'S OWN READ it is in the air again on the next tick, where the shop said, a thing of the room; it is drawn in his hand no tick longer
+MEASURED a ball at Donnie: hit Donnie@1101 at 0.65, 0.89, 0.14 (he was "idle", cards none, carried nothing, hand handL 0.55, 0.79, 0.17); wall@1478 at -1.03, 0.15, 1.97; had by Donnie from 1102 over 0.55, 0.79, 0.17; named 1101; away from 1102; back said @1343 from 0.45, 1.03, 0.14 at -0.83, 2.61, 1.02 m/s; in the air again 1344; events use.ball.catch.donnie@1102; sounds catch.palm@1102, ball.floor@1391, ball.floor@1438, ball.floor@1474, ball.wall@1478, ball.floor@1501, ball.floor@1521, ball.floor@1536, ball.floor@1546, ball.floor@1554, ball.floor@1559; his lines G3.08@1130 to 1342; landed floor@1391, floor@1438, floor@1474, floor@1501, floor@1521, floor@1536, floor@1546, floor@1554, floor@1559; ends floor at -1.23, 0.03, 1.85
+
+ ✓  unit  tests/table.ballback.test.ts (2 tests) 843ms
+     ✓ a ball that is away, named with a place and a speed, is in the air there on that step, going that way, with no spin, awake, in no hand, the player's; it flies on and comes to lie on the table  768ms
+stdout | tests/B16613/draw-cap.test.ts > keeps a paid lighter and a new slide after 44 visible singles, then resumes ordinary table order
+paid paths bought.5 bought.6 selected [
+  'bought.1', 'bought.2', 'bought.3', 'bought.4',
+  'made.1',   'made.2',   'made.3',   'made.4',
+  'made.5',   'made.6',   'made.7',   'made.8',
+  'made.9',   'made.10',  'made.11',  'made.12',
+  'made.13',  'made.14',  'made.15',  'made.16',
+  'made.17',  'made.18',  'made.19',  'made.20',
+  'made.21',  'made.22',  'made.23',  'made.24',
+  'made.25',  'made.26',  'made.27',  'made.28',
+  'made.29',  'made.30',  'made.31',  'made.32',
+  'made.33',  'made.34',  'made.35',  'made.36',
+  'made.37',  'made.38',  'made.39',  'made.40',
+  'made.41',  'made.42',  'bought.5', 'bought.6'
+]
+
+ ✓  unit  tests/B16613/draw-cap.test.ts (5 tests) 291ms
+stdout | tests/shop.ballback.test.ts > the catch in the real night: the player's own hand throws the bought ball at a man > (5) Donnie catches it, has it in his hand while he says his line, then throws it: it comes over the table to the player's side and meets no man on the way
+MEASURED a ball at Donnie: hit Donnie@1101 at 0.65, 0.89, 0.14 (he was "idle", cards none, carried nothing, hand handL 0.55, 0.79, 0.17); wall@1478 at -1.03, 0.15, 1.97; had by Donnie from 1102 over 0.55, 0.79, 0.17; named 1101; away from 1102; back said @1343 from 0.45, 1.03, 0.14 at -0.83, 2.61, 1.02 m/s; in the air again 1344; events use.ball.catch.donnie@1102; sounds catch.palm@1102, ball.floor@1391, ball.floor@1438, ball.floor@1474, ball.wall@1478, ball.floor@1501, ball.floor@1521, ball.floor@1536, ball.floor@1546, ball.floor@1554, ball.floor@1559; his lines G3.08@1130 to 1342; landed floor@1391, floor@1438, floor@1474, floor@1501, floor@1521, floor@1536, floor@1546, floor@1554, floor@1559; ends floor at -1.23, 0.03, 1.85
+MEASURED Donnie has it 241 ticks (4.02 s); his line of the catch: G3.08 from 1130 to 1342
+MEASURED Donnie's throw in the night: 33 ticks on the ball is at 0.00, 0.96, 0.70 (air), 23 mm from 0, 0.98, 0.7; it ends floor at -1.23, 0.03, 1.85
+
+ ✓  unit  tests/B16629/caught-ball.test.ts (4 tests) 106ms
+stdout | tests/shop.kept.test.ts > keptAt(row, tick) > goes without a jump: no tick's step is over 25 mm, the first and the last step of each leg are the smallest, and it is on the straight line of its leg
+MEASURE the kept thing's largest step 18.8 mm a tick (1.13 m/s)
+
+ ✓  unit  tests/shop.kept.test.ts (5 tests) 8ms
+stdout | tests/shop.ballback.test.ts > the catch in the real night: the player's own hand throws the bought ball at a man > (6) Vince catches it and has it holdSeconds; on this night's full felt no way from the felt's edge is free, so he rolls it the short way (the lead's B8045; script G3.m09): set on a free place his arm reaches, level, it runs on the felt, meets no man, moves nothing that stood by its way, and comes to rest on the table inside the player's reach
+MEASURED a ball at Vince: hit Vince@1122 at -0.64, 0.88, 0.11 (he was "idle", cards none, carried nothing, hand handR -0.55, 0.79, 0.17); had by Vince from 1123 over -0.55, 0.79, 0.17; named 1122; away from 1123; back said @1171 from -0.18, 0.77, 0.02 at 0.81, 0.00, 0.68 m/s; in the air again 1172; events use.ball.catch.vince@1123; sounds catch.palm@1123; his lines G3.10@1135 to 1207; landed nowhere; ends table at 0.16, 0.77, 0.30
+MEASURED Vince's roll in the night: 112 things stand on the felt; set down at -0.18, 0.77, 0.02, 399 mm from his hand, at 1.06 m/s for 380 mm to 0.11, 0.26; it ends table at 0.16, 0.77, 0.30, 61 mm from there, 441 mm run; 8 things stood within 0.12 m of its way, moved: none
+
+stdout | tests/shop.ballback.test.ts > the catch in the real night: the player's own hand throws the bought ball at a man > (7) Sal never catches it: the ball at Sal is named to nobody and bounces off him as before
+MEASURED a ball at Sal: hit Sal@1119 at 0.02, 0.88, -0.61 (he was "idle", cards none, carried nothing, hand none); had by no man; named never; away from -1; back said never; in the air again -1; events use.ball.hit.sal@1119; sounds hit.body@1119, ball.table@1125, ball.table@1138, ball.table@1148, ball.table@1156, ball.table@1161; his lines A1.10@998 to 1130; landed rail@1125, rail@1138, felt@1148, felt@1156, felt@1161; ends table at 0.03, 0.77, -0.46
+
+ ✓  unit  tests/shop.ballback.test.ts (12 tests) 12276ms
+     ✓ (4e) THE SHORT ROLL (the lead's B8045): the felt's edge walled off and the player's reach handed in, Vince does not throw: he sets the ball down on a free place no farther than armM from his hand and rolls it a way that is free to shortM past its end, leastM long or longer, back toward the player, ending inside the reach, at the speed that stops it there; no reach in his reach, or no free place: he throws  473ms
+     ✓ (4) the ball at Donnie is named once and taken away, use.ball.catch.donnie once with catch.palm, it is drawn in his hand, the giving back is said once, and BY THE TABLE'S OWN READ it is in the air again on the next tick, where the shop said, a thing of the room; it is drawn in his hand no tick longer  5021ms
+     ✓ (5) Donnie catches it, has it in his hand while he says his line, then throws it: it comes over the table to the player's side and meets no man on the way  3056ms
+     ✓ (6) Vince catches it and has it holdSeconds; on this night's full felt no way from the felt's edge is free, so he rolls it the short way (the lead's B8045; script G3.m09): set on a free place his arm reaches, level, it runs on the felt, meets no man, moves nothing that stood by its way, and comes to rest on the table inside the player's reach  2243ms
+     ✓ (7) Sal never catches it: the ball at Sal is named to nobody and bounces off him as before  1447ms
+stdout | tests/men.catches.test.ts > the reply belongs to the thrown object, not a line that may be late > rough: both wrists, hand to prop, recovery, time of speech and out-of-order seek
+MEASURED rough G3.04 {
+  hit: 1123,
+  word: 1226,
+  end: 1420,
+  letGo: 1184,
+  held: 15,
+  full: 10,
+  follow: true,
+  peak: 25.14020081073189,
+  at: 1192,
+  miss: 1.5363515252072092e-7,
+  low: 0.1563142052609784,
+  clearance: 0.0713142052609784
+}
+MEASURED rough G3.05 {
+  hit: 1126,
+  word: 1226,
+  end: 1288,
+  letGo: 1151,
+  held: 6,
+  full: 1,
+  follow: true,
+  peak: 39.299923152419495,
+  at: 1168,
+  miss: 2.773044683892167e-8,
+  low: 0.045721193680793304,
+  clearance: 0.10532306799216848
+}
+MEASURED rough G3.06 {
+  hit: 1100,
+  word: 1226,
+  end: 1466,
+  letGo: -1,
+  held: 0,
+  full: 0,
+  follow: false,
+  peak: 17.492688486530692,
+  at: 1208,
+  miss: 0,
+  low: 0.06041871451309522,
+  clearance: 0.0992687824691939
+}
+MEASURED rough G3.09 {
+  hit: 1142,
+  word: -1,
+  end: -1,
+  letGo: -1,
+  held: 0,
+  full: 0,
+  follow: false,
+  peak: 54.12979136658156,
+  at: 1176,
+  miss: 0,
+  low: 0.14574052235560186,
+  clearance: 0.07062364485307956
+}
+MEASURED rough G3.08 {
+  hit: 1124,
+  word: 1225,
+  end: 1479,
+  letGo: 1480,
+  held: 89,
+  full: 86,
+  follow: true,
+  peak: 36.82066531413191,
+  at: 1156,
+  miss: 0.004000012793825072,
+  low: 0.08842827414298426,
+  clearance: 0.1490572462864809
+}
+MEASURED rough G3.10 {
+  hit: 1145,
+  word: 1225,
+  end: 1315,
+  letGo: 1194,
+  held: 12,
+  full: 9,
+  follow: true,
+  peak: 51.421090088090864,
+  at: 1192,
+  miss: 0.003599315892547375,
+  low: 0.04199997502485897,
+  clearance: 0.10532306799196209
+}
+
+stdout | tests/men.catches.test.ts > the reply belongs to the thrown object, not a line that may be late > film: both wrists, hand to prop, recovery, time of speech and out-of-order seek
+MEASURED film G3.04 {
+  hit: 1123,
+  word: 1226,
+  end: 1420,
+  letGo: 1184,
+  held: 15,
+  full: 10,
+  follow: true,
+  peak: 25.14020081073189,
+  at: 1192,
+  miss: 1.5363515252072092e-7,
+  low: 0.1563142052609784,
+  clearance: 0.0713142052609784
+}
+MEASURED film G3.05 {
+  hit: 1126,
+  word: 1226,
+  end: 1288,
+  letGo: 1151,
+  held: 6,
+  full: 1,
+  follow: true,
+  peak: 39.299923152419495,
+  at: 1168,
+  miss: 2.773044683892167e-8,
+  low: 0.045721193680793304,
+  clearance: 0.10532306799216848
+}
+MEASURED film G3.06 {
+  hit: 1100,
+  word: 1226,
+  end: 1466,
+  letGo: -1,
+  held: 0,
+  full: 0,
+  follow: false,
+  peak: 17.49268849783758,
+  at: 1208,
+  miss: 0,
+  low: 0.06041871451309522,
+  clearance: 0.09926878246812401
+}
+MEASURED film G3.09 {
+  hit: 1142,
+  word: -1,
+  end: -1,
+  letGo: -1,
+  held: 0,
+  full: 0,
+  follow: false,
+  peak: 54.12979136658156,
+  at: 1176,
+  miss: 0,
+  low: 0.14574052235560186,
+  clearance: 0.07062364485307956
+}
+MEASURED film G3.08 {
+  hit: 1124,
+  word: 1225,
+  end: 1479,
+  letGo: 1480,
+  held: 89,
+  full: 86,
+  follow: true,
+  peak: 36.82066531413191,
+  at: 1156,
+  miss: 0.004000012793824972,
+  low: 0.08842827414298426,
+  clearance: 0.14905724628581174
+}
+MEASURED film G3.10 {
+  hit: 1145,
+  word: 1225,
+  end: 1315,
+  letGo: 1194,
+  held: 12,
+  full: 9,
+  follow: true,
+  peak: 51.421090088090864,
+  at: 1192,
+  miss: 0.003599315892547375,
+  low: 0.04199997502485897,
+  clearance: 0.10532306799196209
+}
+
+ ✓  unit  tests/men.catches.test.ts (2 tests) 25331ms
+     ✓ rough: both wrists, hand to prop, recovery, time of speech and out-of-order seek  14926ms
+     ✓ film: both wrists, hand to prop, recovery, time of speech and out-of-order seek  10344ms
+
+ Test Files  8 passed (8)
+      Tests  46 passed (46)
+   Start at  08:38:33
+   Duration  30.63s (transform 8.66s, setup 0ms, import 14.41s, tests 45.61s, environment 1ms)
+
+2026-12-21T08:39:03,958057653-07:00
+test_exit=0
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11080540160 15047262208  43% /
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+2026-12-21T08:39:12,843452916-07:00
+typecheck_exit=0
+2026-12-21T08:39:12,861829866-07:00
+exit=0

@@ -1,0 +1,40 @@
+B16629 #1 setup 180s/360s 5+2GiB
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10400641024 15727161344  40% /
+2026-12-21T08:37:43,780579023-07:00
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+Preparing worktree (new branch 'agent/ball-overlay-B16629')
+100644 blob 57cb19a0394449f3f935baef3e2b791b23ce0061	src/shop/ballback.ts
+100644 blob f0d5549351b7bd8588c8dd649ff97cb6589720a1	src/shop/things.ts
+100644 blob f076f23a361ba53e62a3e958ef4ea5a842a7942e	tests/B16613/draw-cap.test.ts
+100644 blob 0484d6edd42321c932319831ba8ee6e1ed34d8f1	tests/men.catches.test.ts
+100644 blob 254cacfce76d9ec9cf165faa77822b97b27b8995	tests/shop.ballback.test.ts
+100644 blob ad14c3d24643015f9c43ebd8572587553cb27936	tests/shop.kept.test.ts
+100644 blob 5e37bb089235915b81d6ea3201708564e0c94967	tests/shop.onecopy.test.ts
+100644 blob 1f9748f2a71f1a12d348fa9d82c2e13ce603dcec	tests/shop.things3d.test.ts
+100644 blob 42667f6e36d7e8de21932c281fcc94b2f4dc3441	tests/table.ballback.test.ts
+   2827 H
+v20.20.2
+10.8.2
+b96002ce8a4c68de198988a499ba32a401c0e5ed
+9c25c47009c657aef8e1d4894e47c539eb17a9d7
+## agent/ball-overlay-B16629
+646M	.
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11080413184 15047389184  43% /
+2026-12-21T08:37:50,437726282-07:00
+exit=0
