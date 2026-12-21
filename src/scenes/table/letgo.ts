@@ -2309,6 +2309,16 @@ export const letGo = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, home: Hom
     glassDown(things, t, heads, arms);
     return true;
   }
+  // The felt-only landing search below assumes a fall can still end on top.
+  // If the player already lowered the whole guide past the rail and opened
+  // over bare floor, let gravity finish that drop. A lost controller, a
+  // normal toss above the table and all named placements keep their rules.
+  if (fromHand && isLow(t.kind) && t.owner === "You" && t.id === t.kind &&
+      t.p[1] + halfTallOf(t) < TABLE.feltY && hyp2(t.p[0], t.p[2]) > TABLE.radius + reachOf(t) &&
+      groundAt(t.p[0], t.p[2]).name === "floor" && footprintOf(t).every(p => groundAt(...p).name === "floor")) {
+    dropAs(t, clampVelocity(v, SIM.letGoSpeed), w);
+    return true;
+  }
   const st = standingOf(things.list, t);
   const most = clampVelocity(v, SIM.letGoSpeed);
   // Let go with no speed and no spin, every share is the same fall: it is played once, as the last share.

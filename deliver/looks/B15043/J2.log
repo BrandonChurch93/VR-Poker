@@ -1,0 +1,99 @@
+Mon Dec 21 00:59:47 UTC 2026
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B15004[39m
+
+[90mstdout[2m | tests/B15043/guide-floor.test.ts[2m > [22m[2mseated guide drop: watched
+[22m[39mwatched [33m283[39m [{"do":"thing","name":"buy.card","man":null,"happenedTick":282}]
+
+[90mstdout[2m | tests/B15043/guide-floor.test.ts[2m > [22m[2mseated guide drop: early
+[22m[39mearly [33m283[39m [{"do":"thing","name":"buy.card","man":null,"happenedTick":282}]
+
+[90mstdout[2m | tests/B15043/guide-floor.test.ts[2m > [22m[2mseated guide drop: blocked
+[22m[39mblocked [33m279[39m [{"do":"thing","name":"buy.card","man":null,"happenedTick":278}]
+blocked release [33m362[39m [ [33m0.22[39m, [33m0.56[39m, [33m1.25[39m ] [ [33m0.2607087[39m, [33m0.5654969[39m, [33m1.3781802[39m ] [33m0.6763837977342007[39m
+blocked released [33m368[39m [ [33m0.22[39m, [33m0.5100507702870443[39m, [33m1.5373125444758462[39m ] [ [33m0[39m, [33m-0.9000012491141263[39m, [33m2.7686073467308607[39m ] air
+blocked floor [33m384[39m [ [33m0.22[39m, [33m0.0005[39m, [33m1.8669440784541826[39m ]
+blocked [33m420[39m [{"do":"knock"}]
+blocked after rest [33m432[39m [ [33m0.22[39m, [33m0.0005[39m, [33m1.8520344774398498[39m ] floor [33m0.6763837977342007[39m [33m326[39m [33m384[39m [33m394[39m [33m-1[39m
+blocker [ [33m0.005[39m, [33m0.748[39m, [33m0.2859999[39m ]
+blocked [33m744[39m [{"do":"thing","name":"stare.start","man":"Sal","happenedTick":744}]
+blocked [33m749[39m [{"do":"thing","name":"stare.end","man":"Sal","happenedTick":749}]
+blocked [33m824[39m [{"do":"thing","name":"stare.start","man":"Sal","happenedTick":824}]
+blocked [33m830[39m [{"do":"thing","name":"stare.end","man":"Sal","happenedTick":830}]
+blocked [33m979[39m [{"do":"thing","name":"stare.start","man":"Sal","happenedTick":979}]
+blocked [33m984[39m [{"do":"thing","name":"stare.end","man":"Sal","happenedTick":984}]
+{
+  mode: [32m'blocked'[39m,
+  exit: [33m326[39m,
+  floor: [33m384[39m,
+  rest: [33m394[39m,
+  pickup: [33m-1[39m,
+  flight: [33m-1[39m,
+  landed: [33m1008[39m,
+  reach: [33m0.6763837977342007[39m,
+  peak: [33m0[39m,
+  returns: [33m0[39m
+}
+blocked [33m1039[39m [{"do":"thing","name":"stare.start","man":"Sal","happenedTick":1039}]
+blocked [33m1045[39m [{"do":"thing","name":"stare.end","man":"Sal","happenedTick":1045}]
+
+[90mstdout[2m | tests/B15043/guide-floor.test.ts[2m > [22m[2mseated guide drop: near
+[22m[39mnear [33m279[39m [{"do":"thing","name":"buy.card","man":null,"happenedTick":278}]
+near release [33m356[39m [ [33m0.22[39m, [33m0.56[39m, [33m0.95[39m ] [ [33m0.2607087[39m, [33m0.5654969[39m, [33m1.0781802[39m ] [33m0.5593157709967689[39m
+near released [33m362[39m [ [33m0.22[39m, [33m0.42704519636779154[39m, [33m0.9811255232572786[39m ] [ [33m0[39m, [33m-1.670157115731554[39m, [33m0.299932439490782[39m ] air
+near floor [33m373[39m [ [33m0.22[39m, [33m0.0005[39m, [33m1.0353902775788542[39m ]
+near handback [33m380[39m Donnie [ [33m0.22[39m, [33m0.0005[39m, [33m1.0374792102878745[39m ]
+near [33m414[39m [{"do":"knock"}]
+near after rest [33m426[39m [ [33m0.4355[39m, [33m0.9786270668741093[39m, [33m0.03575[39m ] air [33m0.5593157709967689[39m [33m326[39m [33m373[39m [33m-1[39m [33m380[39m
+{
+  mode: [32m'near'[39m,
+  exit: [33m326[39m,
+  floor: [33m373[39m,
+  rest: [33m-1[39m,
+  pickup: [33m380[39m,
+  flight: [33m424[39m,
+  landed: [33m456[39m,
+  reach: [33m0.5593157709967689[39m,
+  peak: [33m0.05618570975488921[39m,
+  returns: [33m1[39m
+}
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/B15043/guide-floor.test.ts [2m([22m[2m4 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 4452[2mms[22m[39m
+[31m   [31m×[31m seated guide drop: watched[39m[33m 1105[2mms[22m[39m
+[31m   [31m×[31m seated guide drop: early[39m[33m 466[2mms[22m[39m
+   [33m[2m✓[22m[39m seated guide drop: blocked [33m 1964[2mms[22m[39m
+   [33m[2m✓[22m[39m seated guide drop: near [33m 869[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15043/guide-floor.test.ts[2m > [22mseated guide drop: watched
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15043/guide-floor.test.ts[2m > [22mseated guide drop: early
+[31m[1mAssertionError[22m: [[-0.0040730529451344965,0.7404,0.14873037027775676],"house_card",[]]
+
+null !== 'right'
+[39m
+
+[32m- Expected:[39m
+"right"
+
+[31m+ Received:[39m
+null
+
+[36m [2m❯[22m tests/B15043/guide-floor.test.ts:[2m102:12[22m[39m
+    [90m100|[39m     before [33m=[39m [34mstate[39m()[33m;[39m
+    [90m101|[39m     [34mplay[39m({ [35mdo[39m[33m:[39m [32m"take"[39m[33m,[39m hand[33m:[39m [32m"right"[39m[33m,[39m thing[33m:[39m id })[33m;[39m
+    [90m102|[39m     assert.equal(t.heldBy, "right", JSON.stringify([t.p, w.hands.right…
+    [90m   |[39m            [31m^[39m
+    [90m103|[39m     armed [33m=[39m [35mtrue[39m[33m;[39m
+    [90m104|[39m     [34mcarry[39m([[34m0.22[39m[33m,[39m [34m0.93[39m[33m,[39m [34m0.82[39m][33m,[39m [34m26[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 00:59:49
+[2m   Duration [22m 8.12s[2m (transform 2.75s, setup 0ms, import 3.45s, tests 4.45s, environment 0ms)[22m
+
+Mon Dec 21 00:59:57 UTC 2026
+exit=1

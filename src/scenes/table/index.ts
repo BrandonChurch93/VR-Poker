@@ -975,7 +975,7 @@ export const tableSystem = ({ namedMoveReplay = false, startMoney }: {
     // Settled debris waits for a safe gap, never holding up the next hand.
     stepBroken(world, inputs?.head, safeTick, clock, inputs?.headsetField ? undefined : inputs?.desktopFovYDegrees, inputs?.hands);
     restoreMountedProps(world, inputs, safeTick);
-    bringBackStrays(things, safeTick, clock, "floor", world.men?.Vince);
+    bringBackStrays(things, safeTick, clock, "floor", world.men?.Vince, { world, inputs });
     checkRockets(things, lifted);
     stampPotShoulder(world, safeTick + 1);
   },

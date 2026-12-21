@@ -1,0 +1,66 @@
+Mon Dec 21 00:59:16 UTC 2026
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B15004[39m
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/B15043/guide-floor.test.ts [2m([22m[2m4 tests[22m[2m | [22m[31m4 failed[39m[2m)[22m[33m 3165[2mms[22m[39m
+[31m   [31m×[31m seated guide drop: watched[39m[33m 1890[2mms[22m[39m
+[31m   [31m×[31m seated guide drop: early[39m[33m 671[2mms[22m[39m
+[31m   [31m×[31m seated guide drop: blocked[39m[32m 296[2mms[22m[39m
+[31m   [31m×[31m seated guide drop: near[39m[32m 266[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 4 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15043/guide-floor.test.ts[2m > [22mseated guide drop: watched
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15043/guide-floor.test.ts[2m > [22mseated guide drop: early
+[31m[1mAssertionError[22m: game changed 283[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m step tests/B15043/guide-floor.test.ts:[2m56:7[22m[39m
+    [90m 54|[39m       for (const e of w.game.happenings) if (["pot_pushed", "hand_ende…
+    [90m 55|[39m       [35mif[39m ([33m![39mbefore) [35mreturn[39m[33m;[39m
+    [90m 56|[39m       assert(state() === before && !w.hands.moves.length, "game change…
+    [90m   |[39m       [31m^[39m
+    [90m 57|[39m       assert(w.things.list.filter(g => g.id === id).length === 1 && t.…
+    [90m 58|[39m       [35mif[39m ([33m![39marmed) [35mreturn[39m[33m;[39m
+[90m [2m❯[22m wait tests/B15043/guide-floor.test.ts:[2m81:46[22m[39m
+[90m [2m❯[22m play tests/B15043/guide-floor.test.ts:[2m85:74[22m[39m
+[90m [2m❯[22m tests/B15043/guide-floor.test.ts:[2m97:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15043/guide-floor.test.ts[2m > [22mseated guide drop: blocked
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15043/guide-floor.test.ts[2m > [22mseated guide drop: near
+[31m[1mAssertionError[22m: game changed 279[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m step tests/B15043/guide-floor.test.ts:[2m56:7[22m[39m
+    [90m 54|[39m       for (const e of w.game.happenings) if (["pot_pushed", "hand_ende…
+    [90m 55|[39m       [35mif[39m ([33m![39mbefore) [35mreturn[39m[33m;[39m
+    [90m 56|[39m       assert(state() === before && !w.hands.moves.length, "game change…
+    [90m   |[39m       [31m^[39m
+    [90m 57|[39m       assert(w.things.list.filter(g => g.id === id).length === 1 && t.…
+    [90m 58|[39m       [35mif[39m ([33m![39marmed) [35mreturn[39m[33m;[39m
+[90m [2m❯[22m wait tests/B15043/guide-floor.test.ts:[2m81:46[22m[39m
+[90m [2m❯[22m play tests/B15043/guide-floor.test.ts:[2m85:74[22m[39m
+[90m [2m❯[22m tests/B15043/guide-floor.test.ts:[2m97:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[90m (4)[39m
+[2m   Start at [22m 00:59:19
+[2m   Duration [22m 9.24s[2m (transform 4.78s, setup 0ms, import 5.78s, tests 3.17s, environment 0ms)[22m
+
+Mon Dec 21 00:59:29 UTC 2026
+exit=1

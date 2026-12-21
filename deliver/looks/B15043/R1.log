@@ -1,0 +1,51 @@
+Mon Dec 21 01:00:43 UTC 2026
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B15004[39m
+
+[90mstdout[2m | tests/table.letgo.test.ts[2m > [22m[2mthe roll, the keys, the house card, the ranking card and the player's glass let go in the air end on the felt, clear of every kept place (B1295, 3)[2m > [22m[2mTHE BAR, the house card: 120 let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over 60 mm a tick; no standing thing touched
+[22m[39mMEASURED guide back the house card let go beside the bottle [0.27, 0.215], 0.42 m over the felt, 2.6 m/s left, up and forward, on its side { ticks: [33m91[39m, fromHand: [33m15[39m, returned: [33m1[39m, atHome: [33mtrue[39m }
+the house card: 120 let-goes; at rest 120 at its home, 0 elsewhere on the felt 10 mm clear of every kept place, 0 past the player's line (his bet or stake, left there); 7 were held inside a standing thing when let go; 17 fell by the table's physics from the hand; 120 went a computed way at some tick (6 of them over a standing thing, not on the felt); longest step 53.9 mm (bar 60); longest to rest 91 ticks
+
+[90mstdout[2m | tests/table.letgo.test.ts[2m > [22m[2mthe roll, the keys, the house card, the ranking card and the player's glass let go in the air end on the felt, clear of every kept place (B1295, 3)[2m > [22m[2mthe house card let go beside and behind the three men: 24 let-goes; the same bar, and it is inside no man and no wall at any tick
+[22m[39mthe house card: 24 let-goes; at rest 24 at its home, 0 elsewhere on the felt 10 mm clear of every kept place, 0 past the player's line (his bet or stake, left there); 0 were held inside a standing thing when let go; 0 fell by the table's physics from the hand; 24 went a computed way at some tick (0 of them over a standing thing, not on the felt); longest step 50.0 mm (bar 60); longest to rest 77 ticks
+
+[90mstdout[2m | tests/table.letgo.test.ts[2m > [22m[2mthe roll, the keys, the house card, the ranking card and the player's glass let go in the air end on the felt, clear of every kept place (B1295, 3)[2m > [22m[2mTHE BAR, the ranking card: 120 let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over 60 mm a tick; no standing thing touched
+[22m[39mMEASURED guide back the ranking card let go over the ashtray [-0.15, 0.188], 0.28 m over the felt, 1.1 m/s forward and down, tipped 20 degrees { ticks: [33m76[39m, fromHand: [33m16[39m, returned: [33m1[39m, atHome: [33mtrue[39m }
+the ranking card: 120 let-goes; at rest 120 at its home, 0 elsewhere on the felt 10 mm clear of every kept place, 0 past the player's line (his bet or stake, left there); 6 were held inside a standing thing when let go; 12 fell by the table's physics from the hand; 120 went a computed way at some tick (4 of them over a standing thing, not on the felt); longest step 53.9 mm (bar 60); longest to rest 88 ticks
+
+[90mstdout[2m | tests/table.letgo.test.ts[2m > [22m[2mthe roll, the keys, the house card, the ranking card and the player's glass let go in the air end on the felt, clear of every kept place (B1295, 3)[2m > [22m[2mthe ranking card let go beside and behind the three men: 24 let-goes; the same bar, and it is inside no man and no wall at any tick
+[22m[39mthe ranking card: 24 let-goes; at rest 24 at its home, 0 elsewhere on the felt 10 mm clear of every kept place, 0 past the player's line (his bet or stake, left there); 0 were held inside a standing thing when let go; 0 fell by the table's physics from the hand; 24 went a computed way at some tick (0 of them over a standing thing, not on the felt); longest step 49.9 mm (bar 60); longest to rest 73 ticks
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.letgo.test.ts [2m([22m[2m37 tests[22m[2m | [22m[33m33 skipped[39m[2m)[22m[33m 8395[2mms[22m[39m
+     [33m[2m✓[22m[39m THE BAR, the house card: 120 let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over 60 mm a tick; no standing thing touched [33m 5344[2mms[22m[39m
+     [33m[2m✓[22m[39m the house card let go beside and behind the three men: 24 let-goes; the same bar, and it is inside no man and no wall at any tick [33m 623[2mms[22m[39m
+     [33m[2m✓[22m[39m THE BAR, the ranking card: 120 let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over 60 mm a tick; no standing thing touched [33m 2122[2mms[22m[39m
+     [33m[2m✓[22m[39m the ranking card let go beside and behind the three men: 24 let-goes; the same bar, and it is inside no man and no wall at any tick [33m 303[2mms[22m[39m
+[90mstdout[2m | tests/shop.section7-joined.test.ts[2m > [22m[2mordinary gags of the room by the hands in a hand that is being played: a bought ball at a man, and the player's own keys, ranking card, house card, a stack of his pile and a stack of the pot thrown off the table (kit/13-SHOP.md, sections 5, 6 and 7)[2m > [22m[2mtakes and returns all three things even with only half a second between returns and reaches
+[22m[39mMEASURED quick throw: keys (keys, You undefined), the hand at before_draw: the left hand held it 127 ticks and let it go on tick 1942, 1154.2 mm at the furthest from its place; the table's rows: none; at rest within 5 mm of its place from tick 1981 (39 ticks after the let-go); it lies at (-0.390, 0.744, 0.200), 0.0 mm from where it lay, where table, at rest
+MEASURED quick throw: ranking_card (ranking_card, You undefined), the hand at before_draw: the right hand held it 126 ticks and let it go on tick 2192, 1492.9 mm at the furthest from its place; the table's rows: none; at rest within 5 mm of its place from tick 2243 (51 ticks after the let-go); it lies at (0.000, 0.740, 0.161), 0.0 mm from where it lay, where table, at rest
+MEASURED quick throw: house_card (house_card, You undefined), the hand at before_draw: the left hand held it 122 ticks and let it go on tick 2442, 1413.9 mm at the furthest from its place; the table's rows: none; at rest within 5 mm of its place from tick 2491 (49 ticks after the let-go); it lies at (0.005, 0.740, 0.286), 0.0 mm from where it lay, where table, at rest
+MEASURED the hand played out: hand 1 ended on tick 5345 with Donnie $160, You $170, Vince $180, Sal $280; hand 2 lay dealt on tick 6703
+
+[90mstdout[2m | tests/shop.section7-joined.test.ts[2m > [22m[2mordinary gags of the room by the hands in a hand that is being played: a bought ball at a man, and the player's own keys, ranking card, house card, a stack of his pile and a stack of the pot thrown off the table (kit/13-SHOP.md, sections 5, 6 and 7)[2m > [22m[2mreturns a house card shoved outside reach on the felt by an open hand, without charging for it
+[22m[39m{
+  outside: [33m235[39m,
+  returnedBy: [ [32m'Donnie'[39m ],
+  homeAgain: [33m296[39m,
+  ticks: [33m61[39m,
+  limit: [33m180[39m
+}
+MEASURED second return: ranking_card (ranking_card, You undefined), the hand at ante: the right hand held it 87 ticks and let it go on tick 384, 1482.3 mm at the furthest from its place; the table's rows: none; at rest within 5 mm of its place from tick 435 (51 ticks after the let-go); it lies at (0.000, 0.740, 0.161), 0.0 mm from where it lay, where table, at rest
+MEASURED the hand played out: hand 1 ended on tick 4977 with Donnie $160, You $180, Vince $180, Sal $280; hand 2 lay dealt on tick 6335
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.section7-joined.test.ts [2m([22m[2m6 tests[22m[2m | [22m[33m4 skipped[39m[2m)[22m[33m 19334[2mms[22m[39m
+     [33m[2m✓[22m[39m takes and returns all three things even with only half a second between returns and reaches [33m 12993[2mms[22m[39m
+     [33m[2m✓[22m[39m returns a house card shoved outside reach on the felt by an open hand, without charging for it [33m 6340[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m6 passed[39m[22m[2m | [22m[33m37 skipped[39m[90m (43)[39m
+[2m   Start at [22m 01:00:46
+[2m   Duration [22m 27.64s[2m (transform 10.79s, setup 0ms, import 13.65s, tests 27.73s, environment 0ms)[22m
+
+Mon Dec 21 01:01:14 UTC 2026
+exit=0
