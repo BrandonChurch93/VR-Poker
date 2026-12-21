@@ -12,6 +12,7 @@ import { stepBought } from "../../src/scenes/table/bought";
 import { moneyOf, potOf, worthOf } from "../../src/scenes/table/money";
 import { drawnOnMove, stepsOnMove } from "../../src/scenes/table/onmove";
 import { makeThing } from "../../src/scenes/table/things";
+import { thingIdsOfOrder } from "../../src/shop/buying";
 import { CATCH, dartsHeldOf, stuckDartsOf } from "../../src/shop/stuck";
 import { shopSystem, type ShopSystem } from "../../src/shop/system";
 import { readTheList } from "../../src/sound/testing/listread";
@@ -20,6 +21,7 @@ import { seatMen } from "../men.reach.helpers";
 const hz = config.clock.tickHz, stride = hz / config.clock.puppetStepHz;
 const hold = Math.round(CATCH.holdSeconds * hz), fly = Math.round(CATCH.flySeconds * hz);
 const event = "use.darts.hit.vince", order = "bought.15541", id = order + ".2";
+const ids = thingIdsOfOrder(order, config.shop.dartsPerBuy);
 const seats = ["You", "Sal", "Vince", "Donnie"] as const;
 const balances = (w: World) => [...seats.map(s => w.game.view!.seats[s].stacks), w.game.view!.potStacks];
 const physical = (w: World) => [...seats.map(s => worthOf(moneyOf(w.things, s))), worthOf(potOf(w.things))];
@@ -31,9 +33,13 @@ function report(w: World, shop: ShopSystem, t: number, hit: number) {
   const release = t === hit;
   if (!release) {
     expect(w.things.list.some(x => x.id === id)).toBe(false);
-    shop.engine().buying.looseItems.push({ uid: order, itemId: "darts", spawnedAtTick: t,
+    expect(ids).toEqual([order, id, order + ".3"]);
+    for (const uid of ids) shop.engine().buying.looseItems.push({ uid, itemId: "darts", spawnedAtTick: t,
       inView: true, onTable: true, confiscatedByVince: false, broken: false, flags: {} });
-    makeThing(w.things, "dart", [-0.66, 1.18, 0.12], { id, owner: "You", data: { bought: order } });
+    // Only the striking member needs a body at this seam. Its loose UID
+    // is distinct from its parent stamp and from both untouched siblings.
+    makeThing(w.things, "dart", [-0.66, 1.18, 0.12], { id, owner: "You",
+      data: { bought: order, item: "darts", orderN: 1, orderOf: ids.length } });
   }
   const d = w.things.list.find(x => x.id === id)!;
   Object.assign(w.hands.left, { tracked: true, holds: release ? null : id });
@@ -136,9 +142,19 @@ it("a one-stack call owns Vince's right hand throughout the dart hold; an idle s
     expect(physical(idleWorld)).toEqual(idleMoney);
 
     const busy = witness(w, shop, hit), original = shop.gives.step.bind(shop.gives);
+    const store = shop.engine(), use = store.useItem.bind(store);
+    const siblings = () => store.buying.looseItems.filter(l => ids.includes(l.uid) && l.uid !== id);
+    const identities: { named: string | null; held: string | null }[] = [];
+    let beforeSiblings: ReturnType<typeof siblings> = [];
+    store.useItem = (action, held, named, mounted) => {
+      if (action.item === "darts" && action.kind === "throw_at_man" && action.man === "Vince")
+        identities.push({ named: named ?? null, held: held?.uid ?? null });
+      return use(action, held, named, mounted);
+    };
     shop.gives.step = (world, input, t, ctx) => {
       original(world, input, t, ctx);
       report(world, shop, t, hit);
+      if (t === hit - 1) beforeSiblings = structuredClone(siblings());
     };
     const game: number[][] = [], words: number[] = [], rides: number[] = [];
     let paidOut = -1, ended = -1;
@@ -164,7 +180,10 @@ it("a one-stack call owns Vince's right hand throughout the dart hold; an idle s
     }
     console.log("B15541 actual transfer", JSON.stringify({ seed: 5, call: x.call, stack: x.stack.id,
       since: x.since, touch: x.touch, hit, letGo: x.letGo, rides, game, words, paidOut, ended,
-      piles: physical(w), balances: balances(w) }));
+      piles: physical(w), balances: balances(w), identities, siblings: siblings().map(l => l.uid) }));
+    expect.soft(identities).toEqual([{ named: id, held: id }]);
+    expect.soft(beforeSiblings.map(l => l.uid)).toEqual([order, order + ".3"]);
+    expect.soft(siblings()).toEqual(beforeSiblings);
     expect.soft(busy.finish(false)).toBe(idleChange);
     const dart = w.things.list.find(d => d.id === id);
     expect.soft(["table", "floor"]).toContain(dart?.where);

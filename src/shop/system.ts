@@ -1246,7 +1246,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           if (b.hit + 1 !== safeTick) continue;
           const order = orderUidOfThing(b.id);
           if (order && world.things.list.some(t => t.id === b.id && t.kind === "dart" && t.data.bought === order))
-            giveUse(engine, { item: "darts", kind: "throw_at_man", man: "Vince" }, b.id, order);
+            giveUse(engine, { item: "darts", kind: "throw_at_man", man: "Vince" }, b.id, b.id);
         }
         // Same clock and use as a missed catch, without ever naming this id
         // to the table for removal. A debounced hit has no body event to skip.
