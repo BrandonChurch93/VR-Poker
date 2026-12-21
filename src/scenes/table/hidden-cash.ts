@@ -153,6 +153,10 @@ export function restoreUnseen(w: World, input: Inputs, t: Thing, home: { at: Fla
   const outline = footprintOf(target);
   for (const other of w.things.list) {
     if (!other || other === t || other.where === "away" || !hasKind(other.kind)) continue;
+    // stepBroken keeps the vessel's pose to draw debris until the hand ends.
+    // Its old solid outline must not block the very ante needed to get there.
+    if (other.where === "shards" && other.data.broken === true && other.asleep &&
+        other.heldBy === null && !other.data.path) continue;
     const gap = Math.abs(other.p[1] - target.p[1]) - halfOf(target) - halfOf(other);
     if (gap > 1e-7 || gapBetween(outline, footprintOf(other)) > 0) continue;
     // Only accept a resting ten of this same pile immediately beneath
