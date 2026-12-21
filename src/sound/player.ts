@@ -1191,8 +1191,28 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
     sync(world: Readonly<World>) {
       // Leave new rows unread until first start or recovery of our own pause.
       // A refused wake can leave game ticks advancing on a frozen audio clock.
-      // On return, normal late rules seek or skip; existing voices stay intact.
-      if (!running || !clockOpened || (audio.state === "suspended" && ownsPause?.())) return;
+      if (!running || !clockOpened) return;
+      if (audio.state === "suspended" && ownsPause?.()) {
+        // Natural speech ends have no stop row. Retire expired voices while
+        // silent, before a trusted press can restart them under the next line.
+        const log = world.sound.events;
+        if (log === events) for (const [key, v] of keyed) {
+          const { row, source } = v;
+          if (row.kind !== "line" || row.loop || !source.buffer || v.startedAt > audio.currentTime || stopLater.has(key)) continue;
+          const elapsed = row.offsetTicks + Math.max(0, world.tick - row.tick - 1);
+          if (elapsed / clock.tickHz * row.rate < source.buffer.duration) continue;
+          // Leave explicit cuts to the existing word and fade rules on return.
+          let cut = false;
+          for (let i = cursor; i < log.length; i++) {
+            const next = log[i];
+            if (next.action === "stop" && next.key === key && next.id === row.id) { cut = true; break; }
+          }
+          if (cut) continue;
+          end(v, 0);
+          drop(v);
+        }
+        return;
+      }
       watchGuard();
       if (world.sound.events !== events || cursor > world.sound.events.length) {
         silence();
