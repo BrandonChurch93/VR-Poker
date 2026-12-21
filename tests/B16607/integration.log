@@ -1,0 +1,108 @@
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16598/line-recovery.test.ts tests/B16581/street.test.ts tests/B16571/flare-pair.test.ts tests/B16570/tonic.test.ts tests/B16590/ball-spatial.test.ts tests/B16589/singles.test.ts tests/room.shaders.test.ts --reporter verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/B16518[39m
+
+[90mstdout[2m | tests/B16589/singles.test.ts[2m > [22m[2mtwo strings: oldest sleeping unseen singles retire silently, including across the made.9 boundary
+[22m[39mretired {"tick":1225,"away":["made.1","made.2","made.3","made.4","made.5","made.6","made.7","made.8","made.9","made.10","made.11"],"sounds":[],"live":["made.12","made.13","made.14","made.15","made.16","made.17","made.18","made.19","made.20"]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16589/singles.test.ts[2m > [22mtwo strings: oldest sleeping unseen singles retire silently, including across the made.9 boundary[32m 44[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16589/singles.test.ts[2m > [22mat the cap, all nine stay even unseen[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16589/singles.test.ts[2m > [22mrecheck after visible; do not substitute another single[32m 26[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16589/singles.test.ts[2m > [22mrecheck after pickup; do not substitute another single[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16589/singles.test.ts[2m > [22mrecheck after air; do not substitute another single[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16589/singles.test.ts[2m > [22mrecheck after awake; do not substitute another single[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16589/singles.test.ts[2m > [22mrecheck after path; do not substitute another single[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16589/singles.test.ts[2m > [22ma flight is not loose; the genuine landing still bangs once, separate from silent cleanup[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16589/singles.test.ts[2m > [22ma new contact cancels the old nomination; only two quiet ticks can retire it[32m 8[2mms[22m[39m
+[90mstdout[2m | tests/B16570/tonic.test.ts[2m > [22m[2man anonymous cap without a placed bottle keeps the seat fallback
+[22m[39munplaced {"seat":[0,0.74,0.39999999999999997],"rows":[{"tick":0,"action":"play","id":"tonic.open","kind":"sound","at":[0,0.74,0.39999999999999997],"source":"tonic","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+[90mstdout[2m | tests/B16570/tonic.test.ts[2m > [22m[2mtwo paid tonics: each controller opens its own bottle once, newest first
+[22m[39mpaid {"orders":[["bought.1","tonic",30],["bought.2","tonic",30]],"initialBank":200,"after":140,"tick":1638}
+seed [33m41[39m
+generic {"tick":2030,"generic":[-0.2805143,1.0589733,0.4023472],"delta":0.5681517016553678}
+opened {"tick":2030,"uid":"bought.2","side":"right","at":[0.2876278,1.0586115,0.399064],"spare":[-0.2805143,1.0589733,0.4023472],"seat":[0,0.74,0.39999999999999997],"row":{"tick":2030,"action":"play","id":"tonic.open","kind":"sound","at":[0.2876278,1.0586115,0.399064],"source":"tonic","gain":0.86274,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"expected":{"take":0,"gain":0.86274}}
+generic {"tick":2050,"generic":[-0.2805143,1.0589733,0.4023472],"delta":0}
+opened {"tick":2050,"uid":"bought.1","side":"left","at":[-0.2805143,1.0589733,0.4023472],"spare":[0.2876278,1.0586115,0.399064],"seat":[0,0.74,0.39999999999999997],"row":{"tick":2050,"action":"play","id":"tonic.open","kind":"sound","at":[-0.2805143,1.0589733,0.4023472],"source":"tonic","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"expected":{"take":1,"gain":1}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16570/tonic.test.ts[2m > [22man anonymous cap without a placed bottle keeps the seat fallback[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16570/tonic.test.ts[2m > [22mtwo paid tonics: each controller opens its own bottle once, newest first[33m 5619[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16590/ball-spatial.test.ts[2m > [22mDonnie uncaught ball: physical point survives capture and live playback real[33m 5332[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16598/line-recovery.test.ts[2m > [22mrejected after trimming: only a later demand retries, sharing one decode[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16598/line-recovery.test.ts[2m > [22mempty after trimming: only a later demand retries, sharing one decode[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16598/line-recovery.test.ts[2m > [22ma held line drops on failure; a new spoken row can play from the original bytes[32m 115[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16598/line-recovery.test.ts[2m > [22mpersistent rejection ends after one extra attempt, including across return[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16598/line-recovery.test.ts[2m > [22mnever retries a first bad line[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16598/line-recovery.test.ts[2m > [22mproof does not carry over to a replacement under the same name[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16598/line-recovery.test.ts[2m > [22mshutdown prevents a pending recovery from publishing audio[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16590/ball-spatial.test.ts[2m > [22mSal uncaught ball: physical point survives capture and live playback real[33m 1834[2mms[22m[39m
+[90mstdout[2m | tests/B16581/street.test.ts[2m > [22m[2mmatches every row through long consecutive runs and draws each scheduled gap once
+[22m[39m{
+  seed: [33m2[39m,
+  ticks: [33m108001[39m,
+  rows: [33m801[39m,
+  rebuilt: [33m638662[39m,
+  cursor: [33m11[39m,
+  avoided: [33m638651[39m
+}
+{
+  seed: [33m42[39m,
+  ticks: [33m108001[39m,
+  rows: [33m721[39m,
+  rebuilt: [33m631877[39m,
+  cursor: [33m10[39m,
+  avoided: [33m631867[39m
+}
+{
+  seed: [33m1987[39m,
+  ticks: [33m108001[39m,
+  rows: [33m801[39m,
+  rebuilt: [33m638015[39m,
+  cursor: [33m11[39m,
+  avoided: [33m638004[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16581/street.test.ts[2m > [22mmatches every row through long consecutive runs and draws each scheduled gap once[33m 884[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16581/street.test.ts[2m > [22mhandles sparse jumps, repeated ticks, rewind, interleaved worlds, seed, clock and gap changes[32m 31[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16590/ball-spatial.test.ts[2m > [22mSal uncaught ball: physical point survives capture and live playback head[33m 1205[2mms[22m[39m
+[90mstdout[2m | tests/B16571/flare-pair.test.ts[2m > [22m[2mtwo controller triggers on one tick: first hand owns the strike and burn, second needs a fresh pull
+[22m[39msimultaneous {"tick":2300,"costs":[20,20],"left":"bought.1","right":"bought.2","leftAt":[-0.2167273,1.0755917,0.4765165],"rightAt":[0.2579287,1.1555917,0.4785096],"lit":{"since":2300,"until":3500,"thing":"bought.1"},"sounds":[{"tick":2300,"action":"play","id":"flare.strike","kind":"sound","at":[-0.2167273,1.0755917,0.4765165],"source":"flare","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2300,"action":"play","id":"flare.burn","kind":"sound","at":[-0.2167273,1.0755917,0.4765165],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"flare.burn","offsetTicks":0,"fadeTicks":0}],"events":[{"event":"use.flare.strike","man":null,"moment":"G4.m08","raisedTick":2300,"dispatchedTick":2300,"givenTick":null}],"work":[{"tick":2300,"by":"work","what":"flare.strike"},{"tick":2300,"by":"work","what":"flare.strike"}]}
+stop and reuse {"stops":[{"tick":3499,"action":"stop","id":"flare.burn","kind":"sound","at":[-0.2167273,1.0755917,0.4765165],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"flare.burn","offsetTicks":0,"fadeTicks":3}],"again":4111,"flare":{"since":4111,"until":5311,"thing":"bought.2"},"held":["bought.1","bought.2"],"costs":[20,20]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16571/flare-pair.test.ts[2m > [22mtwo controller triggers on one tick: first hand owns the strike and burn, second needs a fresh pull[33m 9748[2mms[22m[39m
+[90mstdout[2m | tests/B16571/flare-pair.test.ts[2m > [22m[2mtie: first eligible order wins, independently of list order
+[22m[39mtie {"tick":1201,"expected":"bought.2","flare":{"since":1201,"until":2401,"thing":"bought.2"},"rows":[{"tick":1201,"action":"play","id":"flare.strike","kind":"sound","at":[-0.31,0.92,0.3],"source":"flare","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":1201,"action":"play","id":"flare.burn","kind":"sound","at":[-0.31,0.92,0.3],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"flare.burn","offsetTicks":0,"fadeTicks":0}]}
+
+[90mstdout[2m | tests/B16571/flare-pair.test.ts[2m > [22m[2mright first: first eligible order wins, independently of list order
+[22m[39mright first {"tick":1201,"expected":"bought.1","flare":{"since":1201,"until":2401,"thing":"bought.1"},"rows":[{"tick":1201,"action":"play","id":"flare.strike","kind":"sound","at":[0.31,0.92,0.3],"source":"flare","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":1201,"action":"play","id":"flare.burn","kind":"sound","at":[0.31,0.92,0.3],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"flare.burn","offsetTicks":0,"fadeTicks":0}]}
+
+[90mstdout[2m | tests/B16571/flare-pair.test.ts[2m > [22m[2mstale left: first eligible order wins, independently of list order
+[22m[39mstale left {"tick":1201,"expected":"bought.1","flare":{"since":1201,"until":2401,"thing":"bought.1"},"rows":[{"tick":1201,"action":"play","id":"flare.strike","kind":"sound","at":[0.31,0.92,0.3],"source":"flare","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":1201,"action":"play","id":"flare.burn","kind":"sound","at":[0.31,0.92,0.3],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"flare.burn","offsetTicks":0,"fadeTicks":0}]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16571/flare-pair.test.ts[2m > [22mtie: first eligible order wins, independently of list order[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16571/flare-pair.test.ts[2m > [22mright first: first eligible order wins, independently of list order[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16571/flare-pair.test.ts[2m > [22mstale left: first eligible order wins, independently of list order[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16590/ball-spatial.test.ts[2m > [22ma delayed catch keeps the original seat and no bounce[33m 1121[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16590/ball-spatial.test.ts[2m > [22ma nonfinite contact falls back to the seat[33m 1131[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16590/ball-spatial.test.ts[2m > [22ma press after the physical head hit never inherits its point[33m 1199[2mms[22m[39m
+[90mstdout[2m | tests/room.shaders.test.ts
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+[90mstdout[2m | tests/room.shaders.test.ts[2m > [22m[2mroom WebGL2 shader compile and link check (M178)[2m > [22m[2mcompiles and links every rough room program with walls and a developed photo drawn
+[22m[39m[room.shaders] tier=rough compiled=142 linked=71 shaderErrors=0 consoleShaderErrors=0 wallRgb=[117,84,60] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ [32m✓[39m [30m[46m browser [49m[39m tests/room.shaders.test.ts[2m > [22mroom WebGL2 shader compile and link check (M178)[2m > [22mcompiles and links every rough room program with walls and a developed photo drawn[33m 29270[2mms[22m[39m
+[90mstdout[2m | tests/room.shaders.test.ts[2m > [22m[2mroom WebGL2 shader compile and link check (M178)[2m > [22m[2mcompiles and links every film room program with walls and a developed photo drawn
+[22m[39m[room.shaders] tier=film compiled=216 linked=108 shaderErrors=0 consoleShaderErrors=0 wallRgb=[116,83,59] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ [32m✓[39m [30m[46m browser [49m[39m tests/room.shaders.test.ts[2m > [22mroom WebGL2 shader compile and link check (M178)[2m > [22mcompiles and links every film room program with walls and a developed photo drawn[33m 180134[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m      Tests [22m [1m[32m32 passed[39m[22m[90m (32)[39m
+[2m   Start at [22m 15:37:23
+[2m   Duration [22m 231.67s[2m (transform 10.90s, setup 0ms, import 18.35s, tests 237.82s, environment 1ms)[22m
+
