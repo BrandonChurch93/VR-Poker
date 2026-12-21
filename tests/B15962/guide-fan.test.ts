@@ -4,8 +4,10 @@ import { startNight } from "../../src/capture/worldtake";
 import { config } from "../../src/core/config";
 import { headsetSource } from "../../src/core/headset";
 import { createRandom } from "../../src/core/random";
-import { stillInputs, type Vec3 } from "../../src/core/world";
-import { dist, lerp3 } from "../../src/hands/math";
+import { stillInputs, type Pose, type Vec3 } from "../../src/core/world";
+import { add, dist, lerp3, qSlerp, toLocal, toRoom } from "../../src/hands/math";
+import { graspPose, wristFor } from "../../src/hands/poses";
+import { pinchPointLocal } from "../../src/hands/skeleton";
 import { scriptFor } from "../../src/hands/player-script";
 import { scriptedHands, type ScriptStep } from "../../src/hands/sources/scripted";
 import { tablePort } from "../../src/hands/table-port";
@@ -25,6 +27,8 @@ it("misses off-side with all five at the draw, retains the guide and gathers aga
   const plan = scriptedHands(config, tablePort, createRandom(w.seed), [], { fingersOnly: true });
   const lean = leaningHead();
   let sweep = -1;
+  let approach: ((t: number, wrist: Pose) => Pose) | undefined;
+  const pinch = pinchPointLocal("right");
   // B15076's lateral motion, this time without splitting the fan. Only grip
   // poses and controller axes reach the game. Never write a target or hit.
   const source = headsetSource((tick, world) => {
@@ -36,7 +40,12 @@ it("misses off-side with all five at the draw, retains the guide and gathers aga
         : lerp3(out, p.p, Math.min(1, (i - 32) / 30));
       sweep++;
     }
+    if (approach) a.hands.right.wrist = approach(tick, a.hands.right.wrist);
     const left = emulatedController(a.hands.left), right = emulatedController(a.hands.right);
+    if (approach) {
+      right.squeeze = 0;
+      right.trigger = Math.min(1, Math.max(0, (tick - start - 58) / 5));
+    }
     if (i >= 31) left.trigger = left.squeeze = 0;
     return { head: lean(a), left: { ...left, joints: null }, right: { ...right, joints: null } };
   }, stillInputs(0, config));
@@ -69,6 +78,10 @@ it("misses off-side with all five at the draw, retains the guide and gathers aga
   until(() => prompt("draw"));
   const start = w.tick, number = w.game.stepNumber, limit = config.clock.tickHz * config.shop.returnSeconds;
   const guide = w.things.list.find(c => c.id === "ranking_card")!;
+  const sheet = tablePort.shape(w, guide.id)!, menu = tablePort.shape(w,"house_card")!;
+  const rankAt = structuredClone({p: sheet.p, q: sheet.q});
+  const menuAt = structuredClone({p: menu.p, q: menu.q});
+  const trace: unknown[] = [];
   const five = mine(), faces = structuredClone(w.game.view!.seats.You.cards);
   const seats = ["You","Vince","Sal","Donnie"] as const;
   const ledger = () => {
@@ -90,6 +103,12 @@ it("misses off-side with all five at the draw, retains the guide and gathers aga
     picked, heldTicks, again, sounds, contacts, hands: [w.hands.left.holds,w.hands.right.holds],
     packet: packet.map(({card,row,...r}) => r), pending: w.game.pending, tick: w.tick });
   inspect = t => {
+    if (t - start >= 56 && t - start <= 66) {
+      const actual = toRoom(w.hands.right.wrist,pinch);
+      const raw = engine.lastInputs!.hands.right;
+      trace.push({ t, trigger: raw.pinch, selected: w.hands.right.holds, requested: toRoom(raw.wrist,pinch),
+        actual, rankLocal: toLocal(rankAt,actual), houseLocal: toLocal(menuAt,actual) });
+    }
     assert(prompt("draw") && w.game.stepNumber === number && !w.hands.reading.length, log());
     assert(!w.hands.moves.some(m => m.do !== "thing") && !w.game.happenings.some(e =>
       ["money_spent","move","move_refused","cards_swapped","ante_paid","keys_staked","hand_ended"].includes(e.kind)), log());
@@ -134,7 +153,24 @@ it("misses off-side with all five at the draw, retains the guide and gathers aga
     if (retryGrip && gathered() && again < 0) again = t;
   };
   try {
+    // Keep the same take/look planner and random stream. Override only the
+    // right grip's inbound motion: target the visible sheet with the pinch,
+    // not the offset of a sheet already held. Return to the planned look.
+    const from = structuredClone(engine.lastInputs!.hands.right.wrist);
+    const q = graspPose("right",config,sheet).q;
+    const low = { q, p: wristFor(q,pinch,add(rankAt.p,[0,0.014,0])) };
+    const high = { q, p: add(low.p,[0,0.13,0]) };
+    const between = (a: Pose,b: Pose,k: number): Pose => ({ p: lerp3(a.p,b.p,k), q: qSlerp(a.q,b.q,k) });
+    approach = (t,planned) => {
+      const i = t - start;
+      if (i < 36) return between(from, high, i / 36);
+      if (i < 50) return between(high, low, (i - 36) / 14);
+      if (i < 71) return low;
+      if (i < 82) return between(low, high, (i - 71) / 11);
+      return between(high, planned, Math.min(1, (i - 82) / 16));
+    };
     play({ do: "take", hand: "right", thing: guide.id }, { do: "look", hand: "right" });
+    approach = undefined;
     assert(picked >= start && gathered(), log());
     sweep = 0;
     until(() => sweep >= 64 && packet.every(r => r.home >= 0), limit + 65);
@@ -153,5 +189,5 @@ it("misses off-side with all five at the draw, retains the guide and gathers aga
         [picked,"card.ranking","thing:ranking_card",false],
         [again,"cards.pickup","hand:left",false],
       ]);
-  } finally { console.log(receipt()); }
+  } finally { console.log(JSON.stringify({trace})); console.log(receipt()); }
 }, 60_000);
