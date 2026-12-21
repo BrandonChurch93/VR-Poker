@@ -1,0 +1,120 @@
+before 2026-12-21T08:28:08.840896+00:00 15533064192
+npm test -- tests/B15964/solo.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose
+PGID 10211 pid 10211 parentGroup 9907 2026-12-21T08:28:08.841451+00:00
+
+> vr-poker@0.0.0 test
+> vitest run tests/B15964/solo.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose
+
+
+ RUN  v4.1.12 <worktree>
+
+stdout | tests/B15964/solo.test.ts > Donnie's glass: a single right pinch, blocked approach
+{"route":"blocked","samples":[{"tick":3684,"pinch":0,"tracked":true,"input":{"p":[0.388,0.8775,-0.02699999999999997],"q":[0,0,0,1]},"real":{"p":[0.388,0.8775,-0.02699999999999997],"q":[0,0,0,1]},"wrist":{"p":[0.388,0.8775,-0.027],"q":[0,0,0,1]},"p":[0.388,0.8574999999999999,-0.107],"glass":[0.39725975872078534,0.7825,-0.14382058565067593],"bottle":[0.4554193944163928,0.88,-0.08183303225683544],"wristGap":0.15085686051132732,"gap":0.03249999999999995,"bottleGap":0.025963539440876718,"options":[{"id":"whiskey_bottle","distance":0.025963539440876718,"grip":"whiskey bottle"},{"id":"glass.Donnie","distance":0.03249999999999995,"grip":"whiskey glass"}],"other":[],"winner":["whiskey_bottle"]},{"tick":3685,"pinch":1,"tracked":true,"input":{"p":[0.388,0.8775,-0.02699999999999997],"q":[0,0,0,1]},"real":{"p":[0.388,0.8775,-0.02699999999999997],"q":[0,0,0,1]},"wrist":{"p":[0.388,0.8775,-0.027],"q":[0,0,0,1]},"p":[0.388,0.8574999999999999,-0.107],"glass":[0.39725975872078534,0.7825,-0.14382058565067593],"bottle":[0.4554193944163928,0.88,-0.08183303225683544],"wristGap":0.15085686051132732,"gap":0.03249999999999995,"bottleGap":0.025963539440876718,"options":[{"id":"whiskey_bottle","distance":0.025963539440876718,"grip":"whiskey bottle"},{"id":"glass.Donnie","distance":0.03249999999999995,"grip":"whiskey glass"}],"other":[],"winner":["whiskey_bottle"]},{"tick":3686,"pinch":1,"tracked":true,"input":{"p":[0.388,0.8775,-0.02699999999999997],"q":[0,0,0,1]},"real":{"p":[0.388,0.8775,-0.02699999999999997],"q":[0,0,0,1]},"wrist":{"p":[0.388,0.8775,-0.027],"q":[0,0,0,1]},"p":[0.388,0.8574999999999999,-0.107],"glass":[0.39725975872078534,0.7825,-0.14382058565067593],"bottle":[0.4554193944163928,0.88,-0.08183303225683544],"wristGap":0.15085686051132732,"gap":0.03249999999999995,"bottleGap":0.025963539440876718,"options":[{"id":"whiskey_bottle","distance":0.025963539440876718,"grip":"whiskey bottle"},{"id":"glass.Donnie","distance":0.03249999999999995,"grip":"whiskey glass"}],"other":[],"winner":["whiskey_bottle"]}],"closes":["right@3685"],"held":[],"rows":[],"events":["hands.grab.glass.donnie@3685"],"seen":["grab.Donnie@3685"],"guards":[["glass.donnie",{"first":3692,"cue":3685,"since":3688,"event":"hands.grab.glass.donnie"}]],"arm":0.5414698503119172,"armLimit":0.56,"leaned":0.42467634735172144,"leanLimit":0.45,"temper":{"Sal":0,"Vince":0,"Donnie":1},"money":[30,190,200,190,190],"end":[30,190,200,190,190],"initialTurn":["You","ante"],"finalTurn":["You","ante"],"ownersChecked":116}
+
+stdout | tests/B15964/solo.test.ts > Donnie's glass: a single right pinch, clear approach
+{"route":"clear","samples":[{"tick":3684,"pinch":0,"tracked":true,"input":{"p":[0.388,0.8775,-0.02699999999999997],"q":[0,0,0,1]},"real":{"p":[0.388,0.8775,-0.02699999999999997],"q":[0,0,0,1]},"wrist":{"p":[0.388,0.8775,-0.027],"q":[0,0,0,1]},"p":[0.388,0.8574999999999999,-0.107],"glass":[0.398,0.7825,-0.143],"bottle":[0.328,0.88,0.199],"wristGap":0.15026975743641832,"gap":0.03249999999999995,"bottleGap":0.26582687504447083,"options":[{"id":"glass.Donnie","distance":0.03249999999999995,"grip":"whiskey glass"}],"other":[],"winner":[]},{"tick":3685,"pinch":1,"tracked":true,"input":{"p":[0.388,0.8775,-0.02699999999999997],"q":[0,0,0,1]},"real":{"p":[0.388,0.8775,-0.02699999999999997],"q":[0,0,0,1]},"wrist":{"p":[0.388,0.8775,-0.027],"q":[0,0,0,1]},"p":[0.388,0.8574999999999999,-0.107],"glass":[0.398,0.7825,-0.143],"bottle":[0.328,0.88,0.199],"wristGap":0.15026975743641832,"gap":0.03249999999999995,"bottleGap":0.26582687504447083,"options":[{"id":"glass.Donnie","distance":0.03249999999999995,"grip":"whiskey glass"}],"other":[],"winner":[]},{"tick":3686,"pinch":1,"tracked":true,"input":{"p":[0.388,0.8775,-0.02699999999999997],"q":[0,0,0,1]},"real":{"p":[0.388,0.8775,-0.02699999999999997],"q":[0,0,0,1]},"wrist":{"p":[0.388,0.8775,-0.027],"q":[0,0,0,1]},"p":[0.388,0.8574999999999999,-0.107],"glass":[0.398,0.7825,-0.143],"bottle":[0.328,0.88,0.199],"wristGap":0.15026975743641832,"gap":0.03249999999999995,"bottleGap":0.26582687504447083,"options":[{"id":"glass.Donnie","distance":0.03249999999999995,"grip":"whiskey glass"}],"other":[],"winner":[]}],"closes":["right@3685"],"held":[],"rows":["glass.Donnie:Donnie@3685"],"events":["hands.grab.glass.donnie@3685"],"seen":["grab.Donnie@3685"],"guards":[["glass.donnie",{"first":3692,"cue":3685,"since":3688,"event":"hands.grab.glass.donnie"}]],"arm":0.5414698503119172,"armLimit":0.56,"leaned":0.42467634735172144,"leanLimit":0.45,"temper":{"Sal":0,"Vince":0,"Donnie":1},"money":[30,190,200,190,190],"end":[30,190,200,190,190],"initialTurn":["You","ante"],"finalTurn":["You","ante"],"ownersChecked":116}
+
+ × |unit| tests/B15964/solo.test.ts > Donnie's glass: a single right pinch, blocked approach 5169ms
+   → expected [ 'hands.grab.glass.donnie@3685' ] to deeply equal []
+   → expected [ 'grab.Donnie@3685' ] to deeply equal []
+   → expected { Sal: +0, Vince: +0, Donnie: 1 } to match object { Vince: +0, Donnie: +0 }
+(1 matching property omitted from actual)
+   → expected [ 'glass.donnie' ] to deeply equal []
+ ✓ |unit| tests/B15964/solo.test.ts > Donnie's glass: a single right pinch, clear approach 4085ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B15964/solo.test.ts > Donnie's glass: a single right pinch, blocked approach
+AssertionError: expected [ 'hands.grab.glass.donnie@3685' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "hands.grab.glass.donnie@3685",
++ ]
+
+ ❯ tests/B15964/solo.test.ts:114:23
+    112|   expect(glass).toMatchObject({ owner: "Donnie", heldBy: null });
+    113|   const event = "hands.grab.glass.donnie";
+    114|   expect.soft(events).toEqual(blocked ? [] : [event + "@" + close]);
+       |                       ^
+    115|   expect.soft(seen).toEqual(blocked ? [] : ["grab.Donnie@" + close]);
+    116|   expect.soft(w.shop.temper).toMatchObject({ Vince: 0, Donnie: blocked…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |unit| tests/B15964/solo.test.ts > Donnie's glass: a single right pinch, blocked approach
+AssertionError: expected [ 'grab.Donnie@3685' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "grab.Donnie@3685",
++ ]
+
+ ❯ tests/B15964/solo.test.ts:115:21
+    113|   const event = "hands.grab.glass.donnie";
+    114|   expect.soft(events).toEqual(blocked ? [] : [event + "@" + close]);
+    115|   expect.soft(seen).toEqual(blocked ? [] : ["grab.Donnie@" + close]);
+       |                     ^
+    116|   expect.soft(w.shop.temper).toMatchObject({ Vince: 0, Donnie: blocked…
+    117|   expect.soft([...guards.keys()]).toEqual(blocked ? [] : ["glass.donni…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |unit| tests/B15964/solo.test.ts > Donnie's glass: a single right pinch, blocked approach
+AssertionError: expected { Sal: +0, Vince: +0, Donnie: 1 } to match object { Vince: +0, Donnie: +0 }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "Donnie": 0,
++   "Donnie": 1,
+    "Vince": 0,
+  }
+
+ ❯ tests/B15964/solo.test.ts:116:30
+    114|   expect.soft(events).toEqual(blocked ? [] : [event + "@" + close]);
+    115|   expect.soft(seen).toEqual(blocked ? [] : ["grab.Donnie@" + close]);
+    116|   expect.soft(w.shop.temper).toMatchObject({ Vince: 0, Donnie: blocked…
+       |                              ^
+    117|   expect.soft([...guards.keys()]).toEqual(blocked ? [] : ["glass.donni…
+    118|   if (!blocked) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |unit| tests/B15964/solo.test.ts > Donnie's glass: a single right pinch, blocked approach
+AssertionError: expected [ 'glass.donnie' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "glass.donnie",
++ ]
+
+ ❯ tests/B15964/solo.test.ts:117:35
+    115|   expect.soft(seen).toEqual(blocked ? [] : ["grab.Donnie@" + close]);
+    116|   expect.soft(w.shop.temper).toMatchObject({ Vince: 0, Donnie: blocked…
+    117|   expect.soft([...guards.keys()]).toEqual(blocked ? [] : ["glass.donni…
+       |                                   ^
+    118|   if (!blocked) {
+    119|     const g = guards.get("glass.donnie")!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  08:28:11
+   Duration  13.05s (transform 2.89s, setup 0ms, import 3.63s, tests 9.26s, environment 0ms)
+
+after 2026-12-21T08:28:24.320184+00:00 15533051904 elapsed 15.479351189999761 rc 1
+group gone
