@@ -1,0 +1,117 @@
+Mon Dec 21 05:12:10 UTC 2026
+
+> vr-poker@0.0.0 test
+> vitest run --project unit --maxWorkers=1 --retry=0 tests/B15606/seated-fence.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B15606[39m
+
+[90mstdout[2m | tests/B15606/seated-fence.test.ts[2m > [22m[2mplain seated slow draws, syncLiveFrames=false
+[22m[39m{"query":"","sync":false,"lobby":1,"trace":{"armed":1,"heldDraws":0,"polls":[13,13,12],"releases":1,"flushes":2,"sound":[[6,1],[7,1]],"seat":[51,231,282],"intervals":2},"rearmed":1,"resumed":2}
+
+[90mstdout[2m | tests/B15606/seated-fence.test.ts[2m > [22m[2mplain seated slow draws, syncLiveFrames=true
+[22m[39m{"query":"","sync":true,"lobby":1,"trace":{"armed":0,"heldDraws":2,"polls":[],"releases":0,"flushes":0,"sound":[],"seat":[51,231,248,265,282],"intervals":4},"rearmed":0,"resumed":3}
+
+[90mstdout[2m | tests/B15606/seated-fence.test.ts[2m > [22m[2m?stats=1 seated slow draws, syncLiveFrames=false
+[22m[39m{"query":"?stats=1","sync":false,"lobby":2,"trace":{"armed":0,"heldDraws":2,"polls":[],"releases":0,"flushes":0,"sound":[],"seat":[51,231,248,265,282],"intervals":4},"rearmed":0,"resumed":3}
+
+[90mstdout[2m | tests/B15606/seated-fence.test.ts[2m > [22m[2m?stats=1 seated slow draws, syncLiveFrames=true
+[22m[39m{"query":"?stats=1","sync":true,"lobby":2,"trace":{"armed":0,"heldDraws":2,"polls":[],"releases":0,"flushes":0,"sound":[],"seat":[51,231,248,265,282],"intervals":4},"rearmed":0,"resumed":3}
+
+[90mstdout[2m | tests/B15606/seated-fence.test.ts[2m > [22m[2m?mode=probe seated slow draws, syncLiveFrames=false
+[22m[39m{"query":"?mode=probe","sync":false,"lobby":2,"trace":{"armed":0,"heldDraws":2,"polls":[],"releases":0,"flushes":0,"sound":[],"seat":[51,231,248,265,282],"intervals":4},"rearmed":0,"resumed":3}
+
+[90mstdout[2m | tests/B15606/seated-fence.test.ts[2m > [22m[2m?mode=probe seated slow draws, syncLiveFrames=true
+[22m[39m{"query":"?mode=probe","sync":true,"lobby":2,"trace":{"armed":0,"heldDraws":2,"polls":[],"releases":0,"flushes":0,"sound":[],"seat":[51,231,248,265,282],"intervals":4},"rearmed":0,"resumed":3}
+
+[90mstdout[2m | tests/B15606/seated-fence.test.ts[2m > [22m[2m?mode=probe&stats=1 seated slow draws, syncLiveFrames=false
+[22m[39m{"query":"?mode=probe&stats=1","sync":false,"lobby":2,"trace":{"armed":0,"heldDraws":2,"polls":[],"releases":0,"flushes":0,"sound":[],"seat":[51,231,248,265,282],"intervals":4},"rearmed":0,"resumed":3}
+
+[90mstdout[2m | tests/B15606/seated-fence.test.ts[2m > [22m[2m?mode=probe&stats=1 seated slow draws, syncLiveFrames=true
+[22m[39m{"query":"?mode=probe&stats=1","sync":true,"lobby":2,"trace":{"armed":0,"heldDraws":2,"polls":[],"releases":0,"flushes":0,"sound":[],"seat":[51,231,248,265,282],"intervals":4},"rearmed":0,"resumed":3}
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/B15606/seated-fence.test.ts [2m([22m[2m8 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[33m 2908[2mms[22m[39m
+   [33m[2m✓[22m[39m plain seated slow draws, syncLiveFrames=false [33m 2223[2mms[22m[39m
+   [32m✓[39m plain seated slow draws, syncLiveFrames=true[32m 91[2mms[22m[39m
+[31m   [31m×[31m ?stats=1 seated slow draws, syncLiveFrames=false[39m[32m 125[2mms[22m[39m
+   [32m✓[39m ?stats=1 seated slow draws, syncLiveFrames=true[32m 109[2mms[22m[39m
+[31m   [31m×[31m ?mode=probe seated slow draws, syncLiveFrames=false[39m[32m 86[2mms[22m[39m
+   [32m✓[39m ?mode=probe seated slow draws, syncLiveFrames=true[32m 89[2mms[22m[39m
+[31m   [31m×[31m ?mode=probe&stats=1 seated slow draws, syncLiveFrames=false[39m[32m 97[2mms[22m[39m
+   [32m✓[39m ?mode=probe&stats=1 seated slow draws, syncLiveFrames=true[32m 87[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 3 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15606/seated-fence.test.ts[2m > [22m?stats=1 seated slow draws, syncLiveFrames=false
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15606/seated-fence.test.ts[2m > [22m?mode=probe seated slow draws, syncLiveFrames=false
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15606/seated-fence.test.ts[2m > [22m?mode=probe&stats=1 seated slow draws, syncLiveFrames=false
+[31m[1mAssertionError[22m: expected { trace: { armed: +0, …(7) }, …(2) } to deeply equal { trace: { armed: 1, …(7) }, …(2) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "rearmed": 1,[39m
+[32m-   "resumed": 2,[39m
+[31m+   "rearmed": 0,[39m
+[31m+   "resumed": 3,[39m
+[2m    "trace": {[22m
+[32m-     "armed": 1,[39m
+[32m-     "flushes": 2,[39m
+[32m-     "heldDraws": 0,[39m
+[32m-     "intervals": 2,[39m
+[32m-     "polls": [[39m
+[32m-       13,[39m
+[32m-       13,[39m
+[32m-       12,[39m
+[32m-     ],[39m
+[32m-     "releases": 1,[39m
+[31m+     "armed": 0,[39m
+[31m+     "flushes": 0,[39m
+[31m+     "heldDraws": 2,[39m
+[31m+     "intervals": 4,[39m
+[31m+     "polls": [],[39m
+[31m+     "releases": 0,[39m
+[2m      "seat": [[22m
+[2m        51,[22m
+[2m        231,[22m
+[31m+       248,[39m
+[31m+       265,[39m
+[2m        282,[22m
+[2m      ],[22m
+[32m-     "sound": [[39m
+[32m-       [[39m
+[32m-         6,[39m
+[32m-         1,[39m
+[32m-       ],[39m
+[32m-       [[39m
+[32m-         7,[39m
+[32m-         1,[39m
+[32m-       ],[39m
+[32m-     ],[39m
+[31m+     "sound": [],[39m
+[2m    },[22m
+[2m  }[22m
+
+[36m [2m❯[22m tests/B15606/seated-fence.test.ts:[2m141:41[22m[39m
+    [90m139|[39m     expect(gl.readPixels.mock.calls.length).toBe(sync ? stamps.length …
+    [90m140|[39m     console.log(JSON.stringify({ query, sync, lobby, trace, rearmed, r…
+    [90m141|[39m     [34mexpect[39m({ trace[33m,[39m rearmed[33m,[39m resumed })[33m.[39m[34mtoEqual[39m(sync [33m?[39m {
+    [90m   |[39m                                         [31m^[39m
+    [90m142|[39m       trace: { armed: 0, heldDraws: 2, polls: [], releases: 0, flushes…
+    [90m143|[39m         seat: [51, 231, 248, 265, 282], intervals: 4 }, rearmed: 0, re…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m5 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 05:12:13
+[2m   Duration [22m 9.66s[2m (transform 5.47s, setup 0ms, import 6.46s, tests 2.91s, environment 0ms)[22m
+
+
+real	0m13.442s
+user	0m9.985s
+sys	0m1.441s
+Mon Dec 21 05:12:23 UTC 2026
+exit=1
