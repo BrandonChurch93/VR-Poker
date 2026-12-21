@@ -45,13 +45,19 @@ function desk(aspect = 16 / 9) {
   const dial = () => project(toRoom(w.hands.left.wrist, watchButton(w.hands.left.wrist, config).at));
   const presses: [string, number][] = [];
   const moves: string[] = [];
+  const ledger: { tick: number; move: (typeof w.hands.moves)[number] }[] = [];
+  const picks: number[] = [];
   const grips = new Set<string>();
   const step = (n = 1) => {
     for (let i = 0; i < n; i++) {
       const t = w.tick;
       engine.step(1);
       for (const p of w.hands.presses) presses.push([p, t]);
-      for (const m of w.hands.moves) moves.push(m.do);
+      for (const m of w.hands.moves) {
+        moves.push(m.do);
+        ledger.push({ tick: t, move: structuredClone(m) });
+      }
+      if (night.set.shop.cardTouch().presses.includes("shop.card.pick")) picks.push(t);
       for (const h of [w.hands.left, w.hands.right]) if (h.holds) grips.add(h.holds);
     }
   };
@@ -65,6 +71,7 @@ function desk(aspect = 16 / 9) {
   expect(w.ui.watchUp && w.ui.helpOpen).toBe(true);
   expect(presses.map(([p]) => p)).toEqual(["watch.help"]);
   presses.length = moves.length = 0;
+  ledger.length = 0;
   grips.clear();
   const unchanged = () => {
     expect(w.game.pending).toEqual({ actor: "You", what: "ante" });
@@ -73,7 +80,8 @@ function desk(aspect = 16 / 9) {
     expect(moves).toEqual([]);
     expect([...grips]).toEqual([]);
   };
-  return { w, engine, mouse, project, pad, dial, move, down, up, key, tap, step, send, presses, moves, grips, unchanged, funds, front };
+  return { w, engine, mouse, project, pad, dial, move, down, up, key, tap, step, send, presses, moves, grips, unchanged, funds, front,
+    ledger, picks, shop: night.set.shop };
 }
 
 // Run independent seats so a failure on one pad cannot hide the other.
@@ -146,7 +154,8 @@ it("no hover, short hold, slide-in, off-and-back, cross-pad or delayed commit; f
     expect(w.tick - first).toBe(second);
     if (how === "source") {
       d.engine.setSource(stillSource(config)); step(8); d.engine.setSource(d.mouse);
-    } else if (how === "cancel") d.send({ type: "cancel" });
+      d.move(away); d.move(at);
+    } else if (how === "cancel") { d.send({ type: "cancel" }); d.move(away); d.move(at); }
     else if (how === "up") d.up(at);
     else {
       d.move(how === "otherPad" ? other : away);
@@ -195,14 +204,43 @@ it("outside-pad dial, H and ordinary house-card pickup remain available; occupie
   expect(w.ui.helpOpen).toBe(true);
   const house = w.things.list.find(t => t.kind === "house_card")!;
   const xy = d.project(house.p), before = d.funds();
-  d.down(xy); step(140);
+  const started = w.tick;
+  d.down(xy);
+  let grab = -1;
+  for (let i = 0; i < 140; i++) {
+    const tick = w.tick;
+    step();
+    if (grab === -1 && w.hands.right.holds === house.id &&
+        w.things.list.some(t => t.id === house.id && t.heldBy === "right")) grab = tick;
+  }
   expect(w.hands.right.holds).toBe(house.id);
   d.send({ type: "cancel" }); step(30);
+  // Prove the complete setup before beginning a new gesture ledger.
+  const reopened = d.presses[1]?.[1];
+  const dispatch = d.shop.dispatchedEvents();
+  console.log(JSON.stringify({ started, grab, reopened, picks: d.picks, dispatch, setup: d.ledger, before, now: d.funds() }));
+  expect(grab).toBeGreaterThanOrEqual(started);
+  expect(d.presses.map(([p]) => p)).toEqual(["watch.help","watch.help"]);
+  expect(reopened).toBeLessThan(started);
+  expect(d.picks).toEqual([grab]);
+  expect(dispatch).toEqual([{ event: "buy.card", man: null, moment: "G1.m01", raisedTick: grab, dispatchedTick: grab, givenTick: grab + 1 }]);
+  expect(d.ledger).toEqual([
+    { tick: reopened, move: { do: "thing", name: "watch.help", man: null, happenedTick: reopened } },
+    { tick: grab + 1, move: { do: "thing", name: "buy.card", man: null, happenedTick: grab } },
+  ]);
+  expect(d.moves).toEqual(["thing", "thing"]);
+  expect(d.funds()).toEqual(before);
+  const setupRows = d.ledger.length;
+  d.moves.length = 0;
   const at = d.pad("leave");
   d.down(at); step(155);
   expect(w.ui.hold).toBeNull();
   expect(w.hands.right.holds).toBe(house.id);
   d.send({ type: "cancel" }); step(90);
+  console.log(JSON.stringify({ occupied: d.ledger.slice(setupRows), held: w.hands.right.holds, funds: d.funds() }));
+  expect(w.hands.right.holds).toBe(house.id);
+  expect(d.ledger.slice(setupRows)).toEqual([]);
+  expect(d.shop.dispatchedEvents()).toHaveLength(1);
   expect(d.presses.map(([p]) => p)).toEqual(["watch.help","watch.help"]);
   expect(d.moves).toEqual([]);
   expect(d.funds()).toEqual(before);
