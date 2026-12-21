@@ -1,0 +1,31 @@
+
+ RUN  v4.1.12 /home/user/workspace/grunt
+
+stdout | tests/B16013/gesture.test.ts > Vince raises, four ordinary effect decodes held: direct
+{"mode":"direct","result":{"state":"loaded","silent":false,"decodes":1,"starts":1},"blocked":["sfx/cards.deal.1","sfx/cards.deal.2","sfx/cards.deal.3","sfx/cards.deal.4"],"extraTransfers":0,"reads":52,"resident":1}
+
+stdout | tests/B16013/gesture.test.ts > Vince raises, four ordinary effect decodes held: none
+{"mode":"none","result":{"state":"waiting","silent":false,"decodes":0,"starts":0},"blocked":["sfx/cards.deal.1","sfx/cards.deal.2","sfx/cards.deal.3","sfx/cards.deal.4"],"extraTransfers":0,"reads":52,"resident":0}
+
+stdout | tests/B16013/gesture.test.ts > Vince raises, four ordinary effect decodes held: missing
+{"mode":"missing","result":{"state":"waiting","silent":true,"decodes":0,"starts":0},"blocked":["sfx/cards.deal.1","sfx/cards.deal.2","sfx/cards.deal.3","sfx/cards.deal.4"],"extraTransfers":0,"reads":52,"resident":51}
+
+stdout | tests/B16013/gesture.test.ts > Vince raises, four ordinary effect decodes held: capture
+{"mode":"capture","result":{"state":"waiting","silent":false,"decodes":0,"starts":0},"blocked":["sfx/cards.deal.1","sfx/cards.deal.2","sfx/cards.deal.3","sfx/cards.deal.4"],"extraTransfers":0,"reads":0,"resident":0}
+
+stdout | tests/B16013/gesture.test.ts > Vince raises, four ordinary effect decodes held: exit
+{"mode":"exit","result":{"state":"waiting","silent":true,"decodes":0,"starts":0},"blocked":["sfx/cards.deal.1","sfx/cards.deal.2","sfx/cards.deal.3","sfx/cards.deal.4"],"extraTransfers":0,"reads":52,"resident":0}
+
+stdout | tests/B16013/gesture.test.ts > Vince raises, four ordinary effect decodes held: live
+{"mode":"live","result":{"state":"loaded","silent":false,"decodes":1,"starts":1},"blocked":["sfx/cards.deal.1","sfx/cards.deal.2","sfx/cards.deal.3","sfx/cards.deal.4"],"extraTransfers":0,"reads":52,"resident":1}
+
+ ✓ |unit| tests/B16013/gesture.test.ts (6 tests) 733ms
+   ✓ Vince raises, four ordinary effect decodes held: direct  621ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  09:02:09
+   Duration  3.60s (transform 2.03s, setup 0ms, import 2.69s, tests 733ms, environment 0ms)
+
+wall 5.7317720299997745 pgid 32556 status 0
+group gone

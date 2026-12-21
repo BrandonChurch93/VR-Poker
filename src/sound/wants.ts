@@ -36,10 +36,12 @@ export interface PageWantsDeps {
   pendingLine?: (id: string) => void;
   /** The faces' reader of the wordless sounds that wait; none: the fourth want is not made. */
   soundsWanted?: SoundsWanted | null;
+  /** A waiting gesture may already be packed locally. It is not a loader.want. */
+  pendingSound?: (id: string) => void;
 }
 
 /** The ids to hand to `loader.want` on this draw, in the order above; each id once. Empty: nothing to ask. */
-export const pageWants = (world: Readonly<World>, { fileState, clock, config, linesSetOff, soundsWanted, pendingLine }: PageWantsDeps): string[] => {
+export const pageWants = (world: Readonly<World>, { fileState, clock, config, linesSetOff, soundsWanted, pendingLine, pendingSound }: PageWantsDeps): string[] => {
   // The radio's piece is fetched a little before the radio comes to it.
   const now = world.room.radio.pieceId;
   // The room's own order says which comes next; where the room keeps none, the seeded round of radio.ts.
@@ -58,6 +60,10 @@ export const pageWants = (world: Readonly<World>, { fileState, clock, config, li
     if (fileState(id) === "fetched" && !wanted.includes(id)) wanted.push(id);
   }
   // A wordless sound a man waits to make: its file is decoded while he waits for his quiet gap.
-  if (soundsWanted) for (const id of soundsWanted(world)) if (fileState(id) === "fetched" && !wanted.includes(id)) wanted.push(id);
+  if (soundsWanted) for (const id of soundsWanted(world)) {
+    const state = fileState(id);
+    if (state === "waiting") pendingSound?.(id);
+    if (state === "fetched" && !wanted.includes(id)) wanted.push(id);
+  }
   return wanted;
 };
