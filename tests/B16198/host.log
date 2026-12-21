@@ -1,0 +1,40 @@
+2026-12-21T10:32:27,329383132+00:00
+14950
+/home/user/workspace/AI/out/work/approved-4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
+15 MANIFEST.sha256
+absent dist
+absent dist.stamp.json
+absent out/work/build
+absent out/work/hostcheck
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20165656576 5962145792  78% /
+npm run hostcheck -- --strict
+
+> vr-poker@0.0.0 hostcheck
+> node tools/hostcheck.mjs --strict
+
+PASS  a clean build: dist/ deleted and built again with tools/build.mjs. - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+PASS  the site has files: 3917 files, index.html among them
+PASS  the whole site: 285.57 MB of budgets.site.totalMb 400 MB
+PASS  the largest file: assets/men/vince-head.film.glb, 9.99 MB of budgets.site.largestFileMb 10 MB
+PASS  the two limits on one file are the same number: budgets.site.largestFileMb 10, repo.hostedFileMaxMb 10
+PASS  no shipped file over the hosted limit: none over repo.hostedFileMaxMb 10 MB
+PASS  the first load: 4 files, 6.92 MB of budgets.site.firstLoadMb 25 MB, asked for until the Sit down button was in the page with its still shown (0.7 s)
+NOTE  asked for until the game said it was ready: 55 files, 74058008 bytes (74.06 MB), 9.3 s. Tracked, with no limit in the kit: budgets.site.firstLoadMb is held by the first load, which ends at the Sit down button.
+PASS  index.html asks only for relative paths: every src and href is relative
+PASS  no outside call and no missing file: 55 files asked for, all from the site itself
+PASS  the headset permission xr-spatial-tracking, where the build is served as its own page: allowed; the game is the top page; navigator.xr present; secure context true
+PASS  the sound that ships: the manifest, two sets, the start's decode file in each: audio/manifest.json; sets first (audio/opus/decode-test.ogg) and second (audio/mp3/decode-test.mp3); 3162 named files, all in the site
+PASS  the music's credit lines are in the build: 10 files of music in the build; 5 of 5 credit lines in the built JavaScript's text, each with its title, author, licence and address
+PASS  no file of the build says "supplied by Brandon Church": 1943 text files read, none holds the words
+PASS  the deploy settings leave the headset permission alone: vercel.json sets no Permissions-Policy header
+NOTE  the headset permission xr-spatial-tracking at the live address: not asked in this run (give --live); tools/signedout.mjs asks it after every publish
+Hostcheck: PASS, 14 of 14 lines. Record: out/work/hostcheck/hostcheck.json
+stock-exit=0
+2026-12-21T10:33:08,158012749+00:00
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20459474944 5668327424  79% /
+860b5f24a16280ecbdbf4460ecd1877d9188d53595965f276af63bf749cebc34  out/work/hostcheck/hostcheck.json
+232c8d1a62a8edafcdd1d3504ad5c63b4f902a6ea349da821ea0281bf69fb75d  out/work/build/build.json
+01fcbe4e99dd4a87b6b1675ba757e81c87468c9eb11f31200d2bc3f00844e439  dist.stamp.json
+clean
