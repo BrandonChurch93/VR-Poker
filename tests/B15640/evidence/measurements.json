@@ -1,0 +1,68 @@
+{
+  "site": {
+    "commit": "3951dcf5c745f6f0b6b1adb306f50587f3d40ad5",
+    "tree": "05926c2dff0c5d802e1ed667d6e69dd44a8af192",
+    "files": 128,
+    "bytes": 143864091,
+    "index": "3421d0c163aa3cde045159ed288a26dc00badb92838b32fdc57b5a5f9f2f32b1",
+    "siteHash": "502c3ed4a46650452db43455cbb0b832e4811257d7407da7a9f4814c9d91b716",
+    "manifest": "dbcce277c486531dd5d3161cc09ae7a1c3a51d87971d82b06485e740be3e6664"
+  },
+  "observer": {
+    "source": "b29f38c91f97b4f2896430e2d0557c2df997ea22",
+    "fileSha256": "b79b4b5d41a9e5f8259b85f9e5f636a97b661154d1e1e0a7891db78dde9168d0",
+    "observeWithTrailingLF": "08ba6807d54cab29917975f78591648c012e8e9cdec1a8dd549320a9fc037b98",
+    "driverSha256": "25dee5d000367ddcd2fbaa1801656e9407e0089d49316d58035e8aab0661ba61",
+    "softwareObservationSha256": "63eb56e74e6c614bd2b5c5d28cf590d264c586c9ec98d9281d4847786ff5f92a"
+  },
+  "before": {
+    "browser": "159.0.8154.6",
+    "renderer": "ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2 NVIDIA 620.70.10)"
+  },
+  "lobbyMs": 12533.792369,
+  "cutoffMs": 150000,
+  "errors": 0,
+  "reason": "ante-submitted",
+  "clickToEndMs": 62900.899999999994,
+  "rows": 3727,
+  "firstSeatedMs": 182.60000000000218,
+  "firstAnte": {
+    "tick": 3768,
+    "atMs": 62900.8,
+    "drawMs": 62900.59999999999,
+    "ordinal": 3727
+  },
+  "drawCount": 3710,
+  "held": 17,
+  "ready": 13,
+  "captionRows": 2900,
+  "afterOnly": {
+    "beforePhoto": {
+      "at": 76323.5,
+      "autoplay": false,
+      "height": 720,
+      "hidden": false,
+      "lost": false,
+      "mode": "live",
+      "noteHidden": true,
+      "page": "seated",
+      "renderer": "ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)",
+      "seed": 3413565803,
+      "tick": 3805,
+      "width": 1280
+    },
+    "afterPhoto": {
+      "at": 76388.9,
+      "hold": 0,
+      "tick": 3809
+    },
+    "photoDurationMs": 58.42040799999086,
+    "earliestMsAfterEnd": 862.4000000000087,
+    "latestMsAfterEnd": 927.8000000000029
+  },
+  "sha256": {
+    "after.jpg": "1bff9d2d73b19cf750b8e77dc050aededf633b0dad33a033f8793b39d7e9d58a",
+    "trace.json.gz": "0eff62bffb18b89ebe5711cdf575a37cfe2e2b11a5ddc5adfbe9bc8ea74b9556"
+  },
+  "uncompressedObservationSha256": "10854db6c05b09a86e32b23804e9f67416fe55fc39358aba5a205b5ca478966f"
+}
