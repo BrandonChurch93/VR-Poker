@@ -1,0 +1,28 @@
+list {
+  timed: 'the list read',
+  items: 772,
+  lines: 657,
+  linesTimed: 635,
+  wordRows: 635,
+  wordKept: 597,
+  wordTimes: true,
+  said: "THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept."
+}
+first divergence 4844
+3572 | ante.1@3572 | plain | idle.0@3356 | under idle.0@3356
+3624 | lean back.0@3624 | plain | ante.1@3572 / idle.0@3356 | under ante.1@3572 / idle.0@3356
+3712 | idle.0@3712 | plain | lean back.0@3624 / ante.1@3572 / idle.0@3356 | under lean back.0@3624 / ante.1@3572 / idle.0@3356
+3836 | shuffle.0@3836 | plain | idle.0@3712 / lean back.0@3624 | under idle.0@3712 / lean back.0@3624
+4064 | idle.0@4064 | plain | shuffle.0@3836 | under shuffle.0@3836
+4104 | sip.1@4104 | plain | idle.0@4064 / shuffle.0@3836 | under idle.0@4064 / shuffle.0@3836
+4160 | idle.0@4160 | plain | sip.1@4104 / idle.0@4064 / shuffle.0@3836 | under sip.1@4104 / idle.0@4064 / shuffle.0@3836
+4312 | deal.1@4312 | plain | idle.0@4160 / sip.1@4104 | under idle.0@4160 / sip.1@4104
+4600 | idle.0@4600 | plain | deal.1@4312 | under deal.1@4312
+4612 | look at his cards.1@4612 | plain | idle.0@4600 / deal.1@4312 | under idle.0@4600 / deal.1@4312
+4692 | idle.0@4692 | plain | look at his cards.1@4612 / idle.0@4600 / deal.1@4312 | under look at his cards.1@4612 / idle.0@4600 / deal.1@4312
+4700 | turn to a man.0@4700 | over idle.0@4692 | idle.0@4692 / look at his cards.1@4612 / idle.0@4600 / deal.1@4312 | under look at his cards.1@4612 / idle.0@4600 / deal.1@4312
+4844 | idle.0@4692 | plain | look at his cards.1@4612 / idle.0@4600 / deal.1@4312 | under look at his cards.1@4612 / idle.0@4600 / deal.1@4312 | old test expected look at his cards.1@4612 / idle.0@4692 / look at his cards.1@4612 / idle.0@4600 / deal.1@4312
+4888 | sip.2@4888 | plain | idle.0@4692 | under idle.0@4692
+5024 | idle.0@5024 | plain | sip.2@4888 / idle.0@4692 | under sip.2@4888 / idle.0@4692
+5264 | knock.0@5264 | plain | idle.0@5024 | under idle.0@5024
+5304 | idle.0@5304 | plain | knock.0@5264 / idle.0@5024 | under knock.0@5264 / idle.0@5024

@@ -128,6 +128,7 @@ import { wayHomeOf } from "../src/scenes/men/sip";
 import { readTheList } from "../src/sound/testing/listread";
 import { SHOULDERS_BAND_MOST_RAD, SHOULDERS_PACE_RAD, shouldersBandAt } from "../src/scenes/men/drawn";
 import { BEFORES_LONG_STEPS, BEFORES_STEPS } from "../src/scenes/sal/puppet/system";
+import { RestHistory, startOf } from "./B17002/rest";
 import { enteredBeforeOf as enteredBeforeV, performanceAt as performanceV, playedFor as playedV, CLIP_NAMES as NAMES_V, SIPS as SIPS_V } from "../src/scenes/vince/built/played";
 import { enteredBeforeOf as enteredBeforeD, performanceAt as performanceD, playedFor as playedD, CLIP_NAMES as NAMES_D, SIPS as SIPS_D } from "../src/scenes/donnie/built/played";
 
@@ -588,25 +589,18 @@ const slicesHold = async (seed: number): Promise<void> => {
   const men = [
     { name: "Vince" as const, entered: enteredBeforeV, drawn: performanceV, names: NAMES_V, sips: SIPS_V },
     { name: "Donnie" as const, entered: enteredBeforeD, drawn: performanceD, names: NAMES_D, sips: SIPS_D },
-  ].map((m) => ({ ...m, since: -1, starts: 0, paced: 0, unknown: 0, firstUnknown: "", compared: 0, sipBefore: 0, differ: 0, firstDiffer: "", ring: new Map<number, Slice>(), was: new Map<number, { pose: string; sip: boolean }>() }));
-  type Start = { action: string; variant: number; since: number };
-  const startOf = (b: Readonly<Start>): Start => ({ action: b.action, variant: b.variant, since: b.since });
-  const lists = (["Sal", "Vince", "Donnie"] as const).map((name) => ({ name, since: -1, hist: [] as Start[], starts: 0, longer: 0, most: 0, wrong: 0, notHead: 0, first: "" }));
+  ].map((m) => ({ ...m, since: -1, starts: 0, paced: 0, unknown: 0, firstUnknown: "", compared: 0, sipBefore: 0, differ: 0, firstDiffer: "", ring: new Map<number, Slice>(), was: new Map<number, { pose: string; sip: boolean; trace: string }>() }));
+  const trace = (s: Slice) => JSON.stringify({ action: s.action, since: s.actionSince, until: s.actionUntil, variant: s.variant, lineId: s.lineId, lineAtStart: s.lineAtStart, lineSinceAtStart: s.lineSinceAtStart, before: s.before, beforesLong: s.beforesLong });
+  const lists = (["Sal", "Vince", "Donnie"] as const).map((name) => ({ name, history: new RestHistory(BEFORES_LONG_STEPS * K), starts: 0, longer: 0, most: 0, wrong: 0, notHead: 0, first: "" }));
   while (!world.game.over && world.tick < 400_000) {
     night.engine.step(1);
     const tick = world.tick;
     for (const l of lists) {
       const s = world.men[l.name];
-      if (s.actionSince === l.since) continue;
-      l.since = s.actionSince;
-      if (!s.before) continue;
-      // The rule, made again: every start under BEFORES_LONG_STEPS puppet steps before this one, and the one before those.
-      const wanted: Start[] = [];
-      // Since B2709 (1) (a man's own count of befores' steps, `beforesKeepSteps`, 57 for Vince and 46 for Donnie in
-      // their characters' files) `befores` can reach further back than BEFORES_LONG_STEPS; the long list is then
-      // as long as `befores` (src/scenes/sal/puppet/system.ts: it ends no sooner than `befores` does).
-      for (const b of [startOf(s.before), ...l.hist]) { wanted.push(b); if (wanted.length >= s.befores.length && s.actionSince - b.since >= BEFORES_LONG_STEPS * K) break; }
-      l.hist = wanted;
+      // B17002: observe even a hidden rest which begins while the drawn
+      // action continues. Restoring that exact slice does not prepend a start.
+      const wanted = l.history.read(s, tick);
+      if (!wanted || !s.before) continue;
       l.starts++;
       const said = JSON.stringify(s.beforesLong.map(startOf));
       if (said !== JSON.stringify(wanted)) { l.wrong++; if (!l.first) l.first = `${l.name} at tick ${tick}: beforesLong is ${said}, not ${JSON.stringify(wanted)}`; }
@@ -623,7 +617,7 @@ const slicesHold = async (seed: number): Promise<void> => {
         const then = m.ring.get(s.actionSince - K);
         if (then) {
           const pose = m.drawn(then, s.actionSince - K, K, m.names);
-          m.was.set(s.actionSince, { pose: JSON.stringify(pose), sip: pose.as === "PLAYS" && pose.name in m.sips });
+          m.was.set(s.actionSince, { pose: JSON.stringify(pose), sip: pose.as === "PLAYS" && pose.name in m.sips, trace: trace(then) });
         }
         const prev = s.befores[0] ?? null;
         const e = m.entered(s, K, m.names);
@@ -634,6 +628,8 @@ const slicesHold = async (seed: number): Promise<void> => {
           const was = m.was.get(prev.since);
           if (e.known && was) {
             if (was.sip) m.sipBefore++;
+            if (!m.firstDiffer && JSON.stringify(e.before) !== was.pose)
+              console.log("B17002 pose mismatch", at, "original", was.trace, "read from", trace(s));
             { m.compared++; if (JSON.stringify(e.before) !== was.pose) { m.differ++; if (!m.firstDiffer) m.firstDiffer = `${at}; read ${JSON.stringify(e.before)}, drawn then ${was.pose}`; } }
           }
         }
@@ -646,6 +642,8 @@ const slicesHold = async (seed: number): Promise<void> => {
     console.log(`MEASURED seed ${seed} (night.first, ${said}, ${world.tick} ticks), ${m.name}, no body joined: starts ${m.starts}; of them cutting an action whose pace was still on ${m.paced}; of those with no start in the slice that action was entered from ${m.unknown}${m.firstUnknown ? ` (the first: ${m.firstUnknown})` : ""}; poses compared with the drawing of their tick ${m.compared} (${m.sipBefore} of them a step of a sip), differing ${m.differ}${m.firstDiffer ? ` (the first: ${m.firstDiffer})` : ""}`);
   }
   for (const l of lists) {
+    console.log("B17002", seed, l.name, "restored", l.history.restored, "new from rest", l.history.resumedFromRest);
+    if (l.name === "Sal") expect(l.history.restored, "observed real rest restorations").toBeGreaterThan(0);
     console.log(`MEASURED seed ${seed} (night.first, ${said}), ${l.name}: starts written ${l.starts}; beforesLong not the list its rule says ${l.wrong}; befores not its head ${l.notHead}; longer than befores on ${l.longer} starts; its most ${l.most} starts`);
     expect(l.starts, `${l.name}: the night has starts`).toBeGreaterThan(0);
     expect(l.wrong, l.first).toBe(0);

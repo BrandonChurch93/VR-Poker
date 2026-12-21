@@ -1,0 +1,88 @@
+TS:0
+
+ RUN  v4.1.12 /home/user/workspace/wrist
+
+ ✓  unit  tests/B17002/rest.test.ts (2 tests) 7ms
+stdout | tests/men.pacebefore.test.ts > the slice holds the start a paced action was entered from, on every cut out of one: three nights > seed 2: beforesLong by its rule for the three men; Vince and Donnie, every start that cuts an action whose pace was still on
+MEASURED seed 2 (night.first, the list read, 71057 ticks), Vince, no body joined: starts 232; of them cutting an action whose pace was still on 126; of those with no start in the slice that action was entered from 0; poses compared with the drawing of their tick 125 (0 of them a step of a sip), differing 0
+MEASURED seed 2 (night.first, the list read, 71057 ticks), Donnie, no body joined: starts 410; of them cutting an action whose pace was still on 260; of those with no start in the slice that action was entered from 0; poses compared with the drawing of their tick 259 (1 of them a step of a sip), differing 0
+B17002 2 Sal restored 36 new from rest 0
+MEASURED seed 2 (night.first, the list read), Sal: starts written 600; beforesLong not the list its rule says 0; befores not its head 0; longer than befores on 420 starts; its most 5 starts
+B17002 2 Vince restored 0 new from rest 0
+MEASURED seed 2 (night.first, the list read), Vince: starts written 232; beforesLong not the list its rule says 0; befores not its head 0; longer than befores on 0 starts; its most 11 starts
+B17002 2 Donnie restored 0 new from rest 0
+MEASURED seed 2 (night.first, the list read), Donnie: starts written 410; beforesLong not the list its rule says 0; befores not its head 0; longer than befores on 0 starts; its most 14 starts
+
+stdout | tests/men.pacebefore.test.ts > the slice holds the start a paced action was entered from, on every cut out of one: three nights > seed 1987: beforesLong by its rule for the three men; Vince and Donnie, every start that cuts an action whose pace was still on
+MEASURED seed 1987 (night.first, the list read, 121132 ticks), Vince, no body joined: starts 389; of them cutting an action whose pace was still on 212; of those with no start in the slice that action was entered from 0; poses compared with the drawing of their tick 211 (0 of them a step of a sip), differing 0
+MEASURED seed 1987 (night.first, the list read, 121132 ticks), Donnie, no body joined: starts 747; of them cutting an action whose pace was still on 473; of those with no start in the slice that action was entered from 0; poses compared with the drawing of their tick 472 (2 of them a step of a sip), differing 0
+B17002 1987 Sal restored 74 new from rest 0
+MEASURED seed 1987 (night.first, the list read), Sal: starts written 1061; beforesLong not the list its rule says 0; befores not its head 0; longer than befores on 773 starts; its most 6 starts
+B17002 1987 Vince restored 0 new from rest 0
+MEASURED seed 1987 (night.first, the list read), Vince: starts written 389; beforesLong not the list its rule says 0; befores not its head 0; longer than befores on 0 starts; its most 11 starts
+B17002 1987 Donnie restored 0 new from rest 0
+MEASURED seed 1987 (night.first, the list read), Donnie: starts written 747; beforesLong not the list its rule says 0; befores not its head 0; longer than befores on 0 starts; its most 16 starts
+
+stdout | tests/men.pacebefore.test.ts > the slice holds the start a paced action was entered from, on every cut out of one: three nights > seed 3: beforesLong by its rule for the three men; Vince and Donnie, every start that cuts an action whose pace was still on
+B17002 pose mismatch Donnie, tick 94508: idle.0 cuts lean back.1 of tick 94408 after 25 steps original {"action":"idle","since":94208,"until":94224,"variant":0,"lineId":null,"lineAtStart":"A5.15","lineSinceAtStart":94132,"before":{"action":"ask for cards","variant":2,"since":94124,"line":"D3.27","lineSince":93708,"span":84},"beforesLong":[{"action":"ask for cards","variant":2,"since":94124,"line":"D3.27","lineSince":93708,"span":84},{"action":"idle","variant":0,"since":93296,"line":"D2.39","lineSince":92735,"span":16}]} read from {"action":"idle","since":94508,"until":94524,"variant":0,"lineId":null,"lineAtStart":"A5.15","lineSinceAtStart":94132,"before":{"action":"lean back","variant":1,"since":94408,"line":"A5.15","lineSince":94132,"span":100},"beforesLong":[{"action":"lean back","variant":1,"since":94408,"line":"A5.15","lineSince":94132,"span":100},{"action":"idle","variant":0,"since":94208,"line":"A5.15","lineSince":94132,"span":16}]}
+MEASURED seed 3 (night.first, the list read, 101285 ticks), Vince, no body joined: starts 364; of them cutting an action whose pace was still on 205; of those with no start in the slice that action was entered from 0; poses compared with the drawing of their tick 204 (1 of them a step of a sip), differing 0
+MEASURED seed 3 (night.first, the list read, 101285 ticks), Donnie, no body joined: starts 610; of them cutting an action whose pace was still on 389; of those with no start in the slice that action was entered from 0; poses compared with the drawing of their tick 388 (4 of them a step of a sip), differing 1 (the first: Donnie, tick 94508: idle.0 cuts lean back.1 of tick 94408 after 25 steps; read {"name":"donnie.action.idle-at-the-table.1","step":0,"as":"HOLD"}, drawn then {"name":"donnie.action.his-tell.1","step":13,"as":"PLAYS"})
+B17002 3 Sal restored 51 new from rest 0
+MEASURED seed 3 (night.first, the list read), Sal: starts written 885; beforesLong not the list its rule says 0; befores not its head 0; longer than befores on 642 starts; its most 5 starts
+B17002 3 Vince restored 0 new from rest 0
+MEASURED seed 3 (night.first, the list read), Vince: starts written 364; beforesLong not the list its rule says 0; befores not its head 0; longer than befores on 0 starts; its most 9 starts
+B17002 3 Donnie restored 0 new from rest 0
+MEASURED seed 3 (night.first, the list read), Donnie: starts written 610; beforesLong not the list its rule says 0; befores not its head 0; longer than befores on 0 starts; its most 13 starts
+
+ ❯  unit  tests/men.pacebefore.test.ts (21 tests | 1 failed | 18 skipped) 194054ms
+     ↓ rough files: where the reader's answer stands at 0.00 degrees his drawn shoulders step 2 degrees at the most
+     ↓ film files: where the reader's answer stands at 0.00 degrees his drawn shoulders step 2 degrees at the most
+     ↓ rough files: on every drawn step of the walk-out his shoulders step no more than the sip's own step over the same two steps plus the band of a first step, each walked step stands within that band of the sip going up, and hand_R goes 60 mm at the most onto the cut's tick
+     ↓ film files: on every drawn step of the walk-out his shoulders step no more than the sip's own step over the same two steps plus the band of a first step, and each walked step stands within that band of the sip going up
+     ↓ rough files: the row is seen failing on the shoulders' bar on the cut's tick with the mend of B2527 (2) taken out in memory (hand_R is no longer seen failing with it out)
+     ↓ film files: the row is seen failing on the shoulders' bar on the cut's tick with the mend of B2527 (2) taken out in memory
+     ↓ rough files: on every drawn step of the walk-out his shoulders step no more than the sip's own step over the same two steps plus the band of a first step, and each walked step stands within that band of the sip going up; hand_R goes 60 mm at the most onto the cut's tick
+     ↓ film files: on every drawn step of the walk-out his shoulders step no more than the sip's own step over the same two steps plus the band of a first step, and each walked step stands within that band of the sip going up
+     ↓ Vince, seed 3, tick 81524, rough files: every walked step within the sip's own step plus the band of a first step, and hand_R 60 mm at the most onto the cut's tick
+     ↓ Vince, seed 3, tick 81524, film files: every walked step within the sip's own step plus the band of a first step
+     ↓ Donnie, seed 2, tick 14352, rough files: every walked step within the sip's own step plus the band of a first step, and hand_R 60 mm at the most onto the cut's tick
+     ↓ Donnie, seed 2, tick 14352, film files: every walked step within the sip's own step plus the band of a first step
+     ↓ Donnie, seed 1987, tick 81112, rough files: every walked step within the sip's own step plus the band of a first step, and hand_R 60 mm at the most onto the cut's tick
+     ↓ Donnie, seed 1987, tick 81112, film files: every walked step within the sip's own step plus the band of a first step
+     ↓ Donnie, seed 3, tick 4656, rough files: every walked step within the sip's own step plus the band of a first step, and hand_R 60 mm at the most onto the cut's tick
+     ↓ Donnie, seed 3, tick 4656, film files: every walked step within the sip's own step plus the band of a first step
+     ↓ beforesLong reaches as many steps back as the pace lasts and befores' steps more
+     ↓ a long list that befores is not the head of is not read
+     ✓ seed 2: beforesLong by its rule for the three men; Vince and Donnie, every start that cuts an action whose pace was still on  45229ms
+     ✓ seed 1987: beforesLong by its rule for the three men; Vince and Donnie, every start that cuts an action whose pace was still on  84443ms
+     × seed 3: beforesLong by its rule for the three men; Vince and Donnie, every start that cuts an action whose pace was still on 64379ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/men.pacebefore.test.ts > the slice holds the start a paced action was entered from, on every cut out of one: three nights > seed 3: beforesLong by its rule for the three men; Vince and Donnie, every start that cuts an action whose pace was still on
+AssertionError: Donnie: Donnie, tick 94508: idle.0 cuts lean back.1 of tick 94408 after 25 steps; read {"name":"donnie.action.idle-at-the-table.1","step":0,"as":"HOLD"}, drawn then {"name":"donnie.action.his-tell.1","step":13,"as":"PLAYS"}: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ slicesHold tests/men.pacebefore.test.ts:655:53
+    653|     expect(m.paced, `${m.name}: the night has starts that cut a paced …
+    654|     expect(m.unknown, `${m.name}: ${m.firstUnknown}`).toBe(0);
+    655|     expect(m.differ, `${m.name}: ${m.firstDiffer}`).toBe(0);
+       |                                                     ^
+    656|   }
+    657| };
+ ❯ tests/men.pacebefore.test.ts:681:156
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 4 passed | 18 skipped (23)
+   Start at  19:51:28
+   Duration  199.23s (transform 4.16s, setup 0ms, import 5.16s, tests 194.06s, environment 0ms)
+
+VT:1
