@@ -1,0 +1,57 @@
+2026-12-21T06:40:05,355760014-07:00 free=15963971584 timeout 700 node --import tsx tests/B16426/pot-return.ts
+TAP version 13
+# Subtest: a taken pot ten is home within three seconds of first exit, without a move
+not ok 1 - a taken pot ten is home within three seconds of first exit, without a move
+  ---
+  duration_ms: 3211.89338
+  location: '/home/user/workspace/joined/tests/B16426/pot-return.ts:1:920'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      hands.add([{ do: "take", hand: "left", thing: id }, { do: "toss", hand: "left", toward: [-1.4, 1.1] }, { do: "rest", hand: "left" }])
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/workspace/joined/tests/B16426/pot-return.ts:49:5)
+    async Test.run (node:internal/test_runner/test:797:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: a table piece stays put; a fresh grip, another path or a claim supersedes the exit
+not ok 2 - a table piece stays put; a fresh grip, another path or a claim supersedes the exit
+  ---
+  duration_ms: 1.948578
+  location: '/home/user/workspace/joined/tests/B16426/pot-return.ts:1:3940'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    undefined !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/workspace/joined/tests/B16426/pot-return.ts:94:12)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3223.095811
+2026-12-21T06:40:09,770113952-07:00 exit=1
