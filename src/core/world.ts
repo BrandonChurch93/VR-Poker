@@ -1044,6 +1044,9 @@ export interface ShopHair {
    * Omitted for whole hair and for the original centre-only cut. */
   salNewHairMask?: number;
   donnieMulletCut: boolean;
+  /** Mullet thirds in head-local X: 2 negative, 1 centre, 4 positive.
+   * A cut with no location is the legacy full mullet, not just the centre. */
+  donnieMulletMask?: number;
   donnieMustacheWhole: boolean;
   vinceHairCut: boolean;
   /** Vince's rest-scalp X: 1 centre, 2 negative, 4 positive, combined.

@@ -32,7 +32,7 @@ export const hairOf = (man: ManName, hair: Readonly<ShopHair> | null | undefined
   if (man === "Vince") return hair.vinceHairCut ? ["vince.strip"] : [];
   if (man === "Donnie") {
     const out: HairChange[] = [];
-    if (hair.donnieMulletCut) out.push("donnie.mullet");
+    if (hair.donnieMulletCut === true) out.push("donnie.mullet");
     if (!hair.donnieMustacheWhole) out.push("donnie.mustache");
     return out;
   }
@@ -169,7 +169,7 @@ const layVinceStrip = (k: Kept, head: Head, mask: number): boolean => {
 };
 
 /** Donnie: his hair under the lobes of his ears goes up to the skin of his nape (the nearest skin at that height). */
-const layDonnieMullet = (k: Kept, head: Head): boolean => {
+const layDonnieMullet = (k: Kept, head: Head, mask: number): boolean => {
   const skinMesh = headMeshOf(head);
   const skinPart = skinMesh?.geometry.getAttribute("_part");
   if (!skinMesh || !skinPart) return false;
@@ -194,6 +194,11 @@ const layDonnieMullet = (k: Kept, head: Head): boolean => {
     if (!hairMesh && Math.round(skinPart.getX(i)) !== HAIR.part.hair) continue;
     const x = m.position[i * 3]!, y = m.position[i * 3 + 1]!, z = m.position[i * 3 + 2]!;
     if (y >= d.mulletUnderY) continue;
+    // Original node X, not the nape position left by the previous pass.
+    // DONNIE_MULLET_BOX_M in shop/hears.ts: centre -0.3 mm, half-width 128.2 mm.
+    const dx = x + .0003;
+    const patch = Math.abs(dx) < .1282 / 3 ? 1 : dx < 0 ? 2 : 4;
+    if (!(mask & patch)) continue;
     let best = Infinity, bx = 0, by = 0, bz = 0;
     for (let j = 0; j < nape.length; j += 3) {
       const ex = nape[j]! - x, ey = nape[j + 1]! - d.mulletUnderY, ez = nape[j + 2]! - z;
@@ -356,7 +361,7 @@ const laySalGrown = (k: Kept, head: Head, mask: number): boolean => {
 const lay = (k: Kept, head: Head, change: HairChange, mask: number): boolean => {
   switch (change) {
     case "vince.strip": return layVinceStrip(k, head, mask);
-    case "donnie.mullet": return layDonnieMullet(k, head);
+    case "donnie.mullet": return layDonnieMullet(k, head, mask);
     case "donnie.mustache": return layPaintCut(k, head, "mustacheCut", HAIR.donnie.mustacheIn, HAIR.donnie.mustacheShade);
     case "sal.sides": return layPaintCut(k, head, "sides", HAIR.sal.sidesIn, HAIR.sal.sidesShade);
     case "sal.grown":
@@ -371,12 +376,15 @@ const lay = (k: Kept, head: Head, change: HairChange, mask: number): boolean => 
 export const applyHair = (head: Head, hair: Readonly<ShopHair & { vinceHairMask?: number }> | null | undefined): boolean => {
   const wanted = hairOf(head.man, hair);
   const key = wanted.join("+");
-  // Keep hairShown's public key stable. A saved cut with no location is the old centre strip.
+  // Keep hairShown's public key stable. Unlocated cuts retain each man's original shape.
   let mask = 0;
   const vince = key === "vince.strip";
-  if (vince || wanted.includes("sal.grown.strip")) {
-    const bits = (vince ? hair?.vinceHairMask : hair?.salNewHairMask) ?? 1;
-    mask = Number.isInteger(bits) && bits >= 1 && bits <= 7 ? bits : 1;
+  const mullet = wanted.includes("donnie.mullet");
+  const grownStrip = wanted.includes("sal.grown.strip");
+  if (vince || mullet || grownStrip) {
+    const legacy = mullet ? 7 : 1;
+    const bits = (mullet ? hair?.donnieMulletMask : vince ? hair?.vinceHairMask : hair?.salNewHairMask) ?? legacy;
+    mask = Number.isInteger(bits) && bits >= 1 && bits <= 7 ? bits : legacy;
   }
   let k = kept.get(head);
   if (!k) {
@@ -395,7 +403,7 @@ export const applyHair = (head: Head, hair: Readonly<ShopHair & { vinceHairMask?
   restore(k);
   k.unlaid = [];
   // "sal.grown.strip" is the grown shell with its strip: one lay, not two.
-  const steps = mask && !vince ? wanted.filter((c) => c !== "sal.grown") : wanted;
+  const steps = grownStrip ? wanted.filter((c) => c !== "sal.grown") : wanted;
   for (const change of steps) if (!lay(k, head, change, mask)) k.unlaid.push(change);
   for (const [mesh, m] of k.meshes) {
     const g = mesh.geometry;

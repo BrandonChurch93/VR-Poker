@@ -21,7 +21,7 @@ import { keysPressed, newKeysOn, type KeysOn } from "./boomkeys";
 import { deckPlaying, deliveredDeck, previewDeck } from "./decks";
 import { isManName, secondsToTicks } from "./catalog";
 import { grownPatchAt, hairAt, salsPartAt, toAnotherPart, vincePatchAt } from "./clipzone";
-import { SAL_PATCH, VINCE_PATCH, type ClippersZone, type HandOnManAction, type ItemUseAction } from "./items";
+import { DONNIE_PATCH, SAL_PATCH, VINCE_PATCH, type ClippersZone, type HandOnManAction, type ItemUseAction } from "./items";
 import { orderUidOfThing, type LooseShopItem } from "./buying";
 import { lensOf, manInLens } from "./printpicture";
 import { HELD_AT_AXIS, insideASolid } from "../scenes/table/things";
@@ -1417,7 +1417,13 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
               // Crossing the crown in a single pass still hears one "newhair".
               const drawnThen = drawnHeadOf(world, man, here);
               const contact = { item: "clippers", kind: "cut", man, zone } as const;
-              if (drawnThen !== FAR && drawnThen !== null && man === "Vince" && zone === "hair") {
+              if (drawnThen !== FAR && drawnThen !== null && man === "Donnie" && zone === "mullet") {
+                // Equal thirds of the hanging hair in node X, as in faces/hair.ts.
+                const x = inHeadsAxes(drawnThen, here)[0] + donnieHead.middleOwn[0]!;
+                const { min, max } = DONNIE_MULLET_BOX_M;
+                const dx = x - (min[0] + max[0]) / 2;
+                out.push({ ...contact, [DONNIE_PATCH]: Math.abs(dx) < (max[0] - min[0]) / 6 ? 1 : dx < 0 ? 2 : 4 });
+              } else if (drawnThen !== FAR && drawnThen !== null && man === "Vince" && zone === "hair") {
                 const patch = vincePatchAt(inHeadsAxes(drawnThen, here), drawnThen.halfM);
                 out.push(patch === 1 ? contact : { ...contact, [VINCE_PATCH]: patch });
               } else {

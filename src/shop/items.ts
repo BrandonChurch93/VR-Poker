@@ -49,6 +49,7 @@ export const HAND_CUTS = Symbol("clippers cutting this tick");
 /** Only a physical strike has a lateral location. Not a script field. */
 export const SAL_PATCH = Symbol("Sal grown scalp patch");
 export const VINCE_PATCH = Symbol("Vince scalp patch");
+export const DONNIE_PATCH = Symbol("Donnie mullet patch");
 type Clippers = { readonly item: "clippers"; readonly [HAND_CUTS]?: Set<string> };
 
 export type ItemUseAction =
@@ -109,7 +110,8 @@ export type ItemUseAction =
   | (Clippers & { readonly kind: "let_go" })
   /** Running clippers that cut have left his hair (heard by the hands: src/shop/hears.ts): the cut's voice ends. */
   | (Clippers & { readonly kind: "left_hair" })
-  | (Clippers & { readonly kind: "cut"; readonly man: ManName; readonly zone: ClippersZone; readonly [SAL_PATCH]?: 2 | 4; readonly [VINCE_PATCH]?: 2 | 4 })
+  | (Clippers & { readonly kind: "cut"; readonly man: ManName; readonly zone: ClippersZone;
+      readonly [SAL_PATCH]?: 2 | 4; readonly [VINCE_PATCH]?: 2 | 4; readonly [DONNIE_PATCH]?: 1 | 2 | 4 })
   | { readonly item: "tonic"; readonly kind: "open" }
   | { readonly item: "tonic"; readonly kind: "shake_on_man"; readonly man: ManName };
 
@@ -699,7 +701,7 @@ export const applyItemUseAction = (
         return { events: [], sounds, notes };
       }
       return resolveClippersCut(recovery, action.man, action.zone, tick, heldItem, action[HAND_CUTS],
-        action.man === "Vince" ? action[VINCE_PATCH] : action[SAL_PATCH]);
+        action.man === "Donnie" ? action[DONNIE_PATCH] : action.man === "Vince" ? action[VINCE_PATCH] : action[SAL_PATCH]);
 
     case "tonic":
       if (action.kind === "open") {
@@ -800,7 +802,7 @@ const resolveClippersCut = (
   tick: number,
   heldItem: HeldItemContext | null,
   cuts?: Set<string>,
-  patch: 1 | 2 | 4 = 1,
+  patch: 1 | 2 | 4 | 7 = man === "Donnie" ? 7 : 1,
 ): ActionEffect => {
   const sounds: ShopSoundHook[] = [];
   const notes: string[] = ["no_injury_clippers_cut_hair_only"];
@@ -821,8 +823,13 @@ const resolveClippersCut = (
       cut();
       return { events: [{ event: "use.clippers.mustache.donnie", heldItem }], sounds, notes };
     }
-    if ((zone === "mullet" || zone === "hair") && !recovery.hair.donnieMulletCut) {
+    // An unlocated use retains the original all-at-once cut and cannot
+    // claim a new strip after any part has already been cut.
+    const prior = recovery.hair.donnieMulletCut === true ? recovery.hair.donnieMulletMask ?? 7 : 0;
+    if ((zone === "mullet" || zone === "hair") && !(prior & patch)) {
       recovery.hair.donnieMulletCut = true;
+      if (patch === 7) delete recovery.hair.donnieMulletMask;
+      else recovery.hair.donnieMulletMask = prior | patch;
       cut();
       return { events: [{ event: "use.clippers.mullet.donnie", heldItem }], sounds, notes };
     }
@@ -888,8 +895,9 @@ const resolveTonicShake = (
   }
 
   if (man === "Donnie") {
-    if (recovery.hair.donnieMulletCut || !recovery.hair.donnieMustacheWhole) {
+    if (recovery.hair.donnieMulletCut === true || !recovery.hair.donnieMustacheWhole) {
       recovery.hair.donnieMulletCut = false;
+      delete recovery.hair.donnieMulletMask;
       recovery.hair.donnieMustacheWhole = true;
       sounds.push({ id: "tonic.grow", tick, source: "Donnie" });
       return {
