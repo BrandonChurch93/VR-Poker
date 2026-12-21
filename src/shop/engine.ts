@@ -922,7 +922,7 @@ export class ShopEngine {
       const owned = heldItem.kind === "flare" && this.buying.looseItems.some(l =>
         l.uid === heldItem.uid && l.itemId === "flare" && !l.confiscatedByVince);
       const struck = owned ? this.placeOfBought(heldItem.uid) : null;
-      if (!struck) return { effect: { events: [], sounds: [], notes: ["flare_unavailable"], blocked: true }, resolutions: [] };
+      if (!struck || this.flareStruckThing !== null) return { effect: { events: [], sounds: [], notes: ["flare_unavailable"], blocked: true }, resolutions: [] };
       this.flareInHand(struck.id);
     }
     const litBefore = this.recovery.room.lighterLit === true;
