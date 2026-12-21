@@ -20,7 +20,7 @@ import { plateOf, type ShopPlate } from "./plate";
 import type { HeardNoise } from "./hears";
 import type { DartHeld, StuckDart } from "./stuck";
 import type { BallBack, BallHeld } from "./ballback";
-import type { VinceKept } from "./vincekeeps";
+import type { VinceBack, VinceKept } from "./vincekeeps";
 import { CUTTER, heldCutter } from "./stockcutter";
 import { stringJolt, type JoltRow } from "./jolt";
 import { inTheRoom, workingEnd } from "./things";
@@ -1104,7 +1104,7 @@ export class ShopEngine {
    * world.shop.taken, for this one tick; `back`: given back, in world.shop.back as a ball is; `kept`: what he has,
    * where the list is other than it was (null: as it was), kept in world.shop.kept and absent while he has nothing.
    */
-  keptOfTick(orders: readonly string[], taken: readonly string[], back: readonly BallBack[], kept: readonly VinceKept[] | null): void {
+  keptOfTick(orders: readonly string[], taken: readonly string[], back: readonly VinceBack[], kept: readonly VinceKept[] | null): void {
     for (const uid of orders) {
       if (!this.gone.includes(uid)) this.gone.push(uid);
       this.vinceHas.add(uid);
@@ -1113,7 +1113,14 @@ export class ShopEngine {
       if (id !== CUTTER && !this.dartsAsk.includes(id)) this.dartsAsk.push(id);
       if (!this.takenNow.includes(id)) this.takenNow.push(id);
     }
-    for (const row of back) this.ballsBack.push({ id: row.id, p: [row.p[0], row.p[1], row.p[2]], v: [row.v[0], row.v[1], row.v[2]] });
+    for (const row of back) {
+      const next: VinceBack = { id: row.id, p: [...row.p], v: [...row.v] };
+      if (row.overflow) {
+        next.overflow = { ...row.overflow };
+        next.returnedAt = row.returnedAt;
+      }
+      this.ballsBack.push(next);
+    }
     if (kept !== null) {
       this.keptNow = kept.map((k) => ({ ...k }));
       // An order none of whose things he has any more is the player's again: its mark comes off.

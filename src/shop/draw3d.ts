@@ -34,11 +34,11 @@ import { buildBoomKeys } from "./boomkeys3d";
 import { buildUsesFx } from "./uses3d";
 import { placeRocketInList, shopRocketOf } from "./rocket";
 import { dartsHeldOf, placeDartsHeldInList, placeStuckInList, stuckDartsOf } from "./stuck";
-import { heldBallsOf, placeHeldBallsInList, type BallBack } from "./ballback";
+import { heldBallsOf, placeHeldBallsInList } from "./ballback";
 import { orderUidOfThing, thingIdsOfOrder } from "./buying";
 import { placeKeptInList } from "./kept";
 import { placePrintsOutInList, printsOutOf } from "./printout";
-import { vinceKeptOf } from "./vincekeeps";
+import { stillReserved, vinceKeptOf, type VinceBack } from "./vincekeeps";
 import { placeShownInList, shownOf } from "./showrows";
 import { boughtUidOf, drawnThings, MAX_DRAWN_THINGS, SHOP_MODEL_OF_KIND } from "./things";
 import { layDart } from "./dartlay";
@@ -2624,11 +2624,12 @@ export const buildShopScene = (
   // accept it next step. Use the same spare-slot rule as kept, never an
   // extra copy of a ball (ballHeld) or the stock cutter (table).
   const placeReturns = (list: Thing[], world: Readonly<World>): void => {
-    const back = (world.shop as { back?: BallBack[] } | undefined)?.back;
+    const back = (world.shop as { back?: VinceBack[] } | undefined)?.back;
     if (!Array.isArray(back) || !Array.isArray(world.shop.bought)) return;
     for (const row of back) {
       if (list.length >= MAX_DRAWN_THINGS) break;
       if (!row || !isFiniteTuple3(row.p) || !isFiniteTuple3(row.v)) continue;
+      if (row.overflow && row.returnedAt !== world.tick - 1) continue;
       const uid = orderUidOfThing(row.id);
       if (!uid || list.some(t => t.id === row.id) || back.filter(r => r?.id === row.id).length !== 1) continue;
       const sources = lastThings.filter(t => t?.id === row.id);
@@ -2642,11 +2643,41 @@ export const buildShopScene = (
     }
   };
 
+  // Keep an existing winner in the ordinary allocation at its physical
+  // position in table order. Never evict from a full drawer after the fact.
+  // The very same pose/identity checks apply as for the spare-slot paths.
+  const allocation = (world: Readonly<World>): Thing[] => {
+    const kept = vinceKeptOf(world);
+    const back = (world.shop as { back?: VinceBack[] } | undefined)?.back;
+    const returning = Array.isArray(back) && back.some(b => b?.overflow);
+    if (!returning && !kept.some(k => k?.overflow)) return drawnThings(lastThings);
+    const tick = world.tick - 1;
+    const poses: Thing[] = [];
+    for (const row of kept) {
+      if (!row?.overflow || !row.away || row.man !== "Vince" || row.since >= tick ||
+          kept.filter(k => k?.id === row.id).length !== 1 ||
+          (Array.isArray(back) && back.some(b => b?.id === row.id)) || !stillReserved(world, row)) continue;
+      placeKeptInList(poses, [row], lastThings, tick, MAX_DRAWN_THINGS);
+    }
+    if (returning && back) {
+      const returns: Thing[] = [];
+      placeReturns(returns, world);
+      for (const t of returns) {
+        const row = back.find(b => b?.id === t.id);
+        if (row?.overflow && !kept.some(k => k?.id === t.id) && stillReserved(world, row)) poses.push(t);
+      }
+    }
+    // Two competing claims could change which made row would be left out.
+    // In that case do not extend either reservation.
+    const pose = poses.length === 1 ? poses[0] : undefined;
+    return drawnThings(pose ? lastThings.map(t => t?.id === pose.id ? pose : t) : lastThings);
+  };
+
   const syncThings = (world: Readonly<World>, hideForBench: boolean): void => {
     activePropsGroup.visible = !hideForBench;
     lastThings = Array.isArray(world.things?.list) ? world.things.list : [];
     lastServe = world.shop?.serve ?? null;
-    const list = drawnThings(lastThings);
+    const list = allocation(world);
     // The table draws the contents of loaded bowls and the shards of broken
     // vessels. Leave menu pictures, shop-only mounts and show-only rows alone.
     const bowls = stage.root.userData.tableDrawsPeanutBowls === true;

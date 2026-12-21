@@ -20,6 +20,9 @@ import type { Thing, Vec3, World } from "../core/world";
 import { ballBackOf, feltThingsOf, type BallBack, type FeltKinds } from "./ballback";
 import { keptRestOf } from "./kept";
 import { CUTTER, heldCutter, keptCutter } from "./stockcutter";
+import { BOUGHT } from "../scenes/table/kinds";
+import { orderUidOfThing, thingIdsOfOrder } from "./buying";
+import { boughtUidOf, drawnThings, madeRowOf, MAX_DRAWN_THINGS, stableOverflow } from "./things";
 
 /** Ticks between two things given back: no two are set in the air in one another. */
 export const KEEP = { betweenTicks: 12, awayWithinTicks: 3 } as const;
@@ -38,7 +41,54 @@ export interface VinceKept {
   source: Vec3;
   p: Vec3;
   slot: number;
+  overflow?: Overflow;
 }
+interface Overflow {
+  id: string;
+  kind: string;
+  made: string;
+}
+export interface VinceBack extends BallBack {
+  overflow?: Overflow;
+  returnedAt?: number;
+}
+
+// Compare ordinary allocation with and without the physical purchase. Carry
+// forward only the identity already out of view, never a drawer index. The
+// purchase must win even without the player's higher grip priority.
+const overflowAt = (world: Readonly<World>, id: string, taking: boolean): Overflow | undefined => {
+  const all = world.things.list;
+  if (all.length <= MAX_DRAWN_THINGS || !Array.isArray(world.shop?.bought)) return;
+  const uid = orderUidOfThing(id);
+  const sources = all.filter(t => t?.id === id);
+  const t = sources[0];
+  if (!uid || !t || sources.length !== 1 || boughtUidOf(t) !== uid || t.data.path || t.data.broken ||
+      t.kind === "ball" || t.kind === CUTTER) return;
+  if (taking ? t.where !== "hand" || !t.heldBy || world.hands[t.heldBy]?.holds !== id
+             : t.where !== "away" || t.heldBy !== null) return;
+  const orders = world.shop.bought.filter(o => o?.uid === uid);
+  const item = orders.length === 1 && orders[0] && BOUGHT[orders[0].item];
+  if (!item || item.kind !== t.kind || !thingIdsOfOrder(uid, item.count).includes(id)) return;
+  const others = drawnThings(all.filter(x => x !== t));
+  if (others.length !== MAX_DRAWN_THINGS) return;
+  const purchase: Thing = { ...t, where: "floor", heldBy: null };
+  const winners = drawnThings(all.map(x => x === t ? purchase : x));
+  if (!winners.includes(purchase)) return;
+  const omitted = others.find(x => !winners.includes(x));
+  if (!omitted || !stableOverflow(omitted) || all.filter(x => x?.id === omitted.id).length !== 1 ||
+      world.hands.left.holds === omitted.id || world.hands.right.holds === omitted.id) return;
+  if (taking) {
+    const grip = drawnThings(all);
+    if (!grip.includes(t) || grip.includes(omitted)) return;
+  }
+  return { id: omitted.id, kind: omitted.kind, made: madeRowOf(omitted)! };
+};
+
+export const stillReserved = (world: Readonly<World>, row: { id: string; overflow?: Overflow }): boolean => {
+  if (!row.overflow) return false;
+  const now = overflowAt(world, row.id, false);
+  return !!now && now.id === row.overflow.id && now.kind === row.overflow.kind && now.made === row.overflow.made;
+};
 export interface KeepMemory {
   kept: VinceKept[];
 }
@@ -50,7 +100,7 @@ export interface KeepOfTick {
   /** The things said to the table on this tick: let go and set away (world.shop.usedUp, world.shop.taken). */
   taken: readonly string[];
   /** Given back on this tick (world.shop.back). */
-  back: readonly BallBack[];
+  back: readonly VinceBack[];
   /** The list of what he has is other than it was. */
   changed: boolean;
 }
@@ -78,10 +128,14 @@ export const keepStep = (world: Readonly<World>, tick: number, mem: KeepMemory, 
   const list: readonly Thing[] = Array.isArray(world.things?.list) ? world.things.list : [];
   let orders: string[] | null = null;
   let taken: string[] | null = null;
-  let back: BallBack[] | null = null;
+  let back: VinceBack[] | null = null;
   let changed = false;
   // What the table has set away since it was asked.
   for (const k of mem.kept) {
+    if (k.overflow && !stillReserved(world, k)) {
+      delete k.overflow;
+      changed = true;
+    }
     if (k.away) continue;
     const t = list.find((x) => x && x.id === k.id);
     if (t && t.where === "away" && (k.id !== CUTTER || keptCutter(world, k.since) === t)) {
@@ -100,7 +154,10 @@ export const keepStep = (world: Readonly<World>, tick: number, mem: KeepMemory, 
       let slot = 0;
       while (mem.kept.some((k) => k.slot === slot)) slot++;
       const rest = keptRestOf(slot, feltY);
-      mem.kept.push({ id: t.id, man: "Vince", since: tick, away: false, source: finite3(t.p) ? [t.p[0], t.p[1], t.p[2]] : rest, p: rest, slot });
+      const row: VinceKept = { id: t.id, man: "Vince", since: tick, away: false, source: finite3(t.p) ? [t.p[0], t.p[1], t.p[2]] : rest, p: rest, slot };
+      const overflow = overflowAt(world, t.id, true);
+      if (overflow) row.overflow = overflow;
+      mem.kept.push(row);
       (taken ??= []).push(t.id);
       if (uid !== CUTTER && !(orders ??= []).includes(uid)) orders.push(uid);
       changed = true;
@@ -129,13 +186,14 @@ export const keepStep = (world: Readonly<World>, tick: number, mem: KeepMemory, 
     mem.kept.splice(i--, 1);
     changed = true;
     const hand = vinceGivingHand(world);
+    const continuity = k.overflow ? { overflow: k.overflow, returnedAt: tick } : {};
     // His system writes no hand (a world without the men): it comes down on the felt before the player.
     if (hand === null) {
-      (back ??= []).push({ id: k.id, p: [0, feltY + 0.15, feltRadius * 0.4], v: [0, 0, 0] });
+      (back ??= []).push({ id: k.id, p: [0, feltY + 0.15, feltRadius * 0.4], v: [0, 0, 0], ...continuity });
       continue;
     }
     const { p, v } = ballBackOf("Vince", hand, feltY, feltRadius, kinds ? feltThingsOf(world, k.id, feltY, feltRadius, kinds) : [], kinds?.inReach);
-    (back ??= []).push({ id: k.id, p, v });
+    (back ??= []).push({ id: k.id, p, v, ...continuity });
   }
   return taken === null && back === null && !changed ? NOTHING : { orders: orders ?? NO_IDS, taken: taken ?? NO_IDS, back: back ?? NO_BACKS, changed };
 };

@@ -82,6 +82,11 @@ const drawPriority = (t: Thing): number => {
   return 1;
 };
 
+/** Only an already omitted, stationary made row may stay out during a transfer. */
+export const stableOverflow = (t: Thing): boolean =>
+  madeRowOf(t) !== null && drawPriority(t) === 0 && t.heldBy === null &&
+  finite3(t.v) && finite3(t.w) && t.v.every(n => n === 0) && t.w.every(n => n === 0);
+
 /** Append in table order. On overflow give up the last lowest-priority
  * slot, keeping earlier ties. A launched rocket must still get its slot. */
 export const appendDrawnThing = (out: Thing[], t: Thing, launched = false): void => {
