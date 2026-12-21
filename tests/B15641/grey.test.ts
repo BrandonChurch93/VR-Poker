@@ -1,69 +1,69 @@
-1	// B15641: settled grips as in B15613, not player reach or a live performance.
-     2	import { expect, it } from "vitest";
-     3	import regions from "../../src/faces/hair.regions.json";
-     4	import { config, clockNumbers } from "../../src/core/config";
-     5	import { createRandom } from "../../src/core/random";
-     6	import { emptyWorld, stillInputs, type ShopHair, type Vec3 } from "../../src/core/world";
-     7	import { headOf } from "../../src/faces/head";
-     8	import { add, rot } from "../../src/hands/math";
-     9	import { parseGlb } from "../../src/scenes/sal/built/testing";
-    10	import { makeThing } from "../../src/scenes/table/things";
-    11	import box from "../../src/scenes/sal/built/headsteps.json";
-    12	import { shopSystem } from "../../src/shop/system";
-    13	
-    14	    15	import { applyHair, hairShown } from "../../src/faces/hair";
-    16	import { createShopEngine } from "../../src/shop/engine";
-    17	import { writeShopMemory } from "../../src/shop/memory";
-    18	
-    19	const half = box.halfM as Vec3;
-    20	const cut = "use.clippers.sides.sal", skin = "use.clippers.skin.sal";
+// B15641: settled grips as in B15613, not player reach or a live performance.
+import { expect, it } from "vitest";
+import regions from "../../src/faces/hair.regions.json";
+import { config, clockNumbers } from "../../src/core/config";
+import { createRandom } from "../../src/core/random";
+import { emptyWorld, stillInputs, type ShopHair, type Vec3 } from "../../src/core/world";
+import { headOf } from "../../src/faces/head";
+import { add, rot } from "../../src/hands/math";
+import { parseGlb } from "../../src/scenes/sal/built/testing";
+import { makeThing } from "../../src/scenes/table/things";
+import box from "../../src/scenes/sal/built/headsteps.json";
+import { shopSystem } from "../../src/shop/system";
+
+import { applyHair, hairShown } from "../../src/faces/hair";
+import { createShopEngine } from "../../src/shop/engine";
+import { writeShopMemory } from "../../src/shop/memory";
+
+const half = box.halfM as Vec3;
+const cut = "use.clippers.sides.sal", skin = "use.clippers.skin.sal";
 // Both measured directions behind the ears in shop.hairmap.test.ts.
 const at = (sign: number): Vec3 => [sign * half[0] * .7, .08, -half[2] * .7];
 
 function fixture(yaw: number) {
-    26	  const shop = shopSystem({ config }), w = emptyWorld(config, 1987);
-    27	  const ctx = { config, clock: clockNumbers(), random: createRandom(1987) };
-    28	  shop.init(w, ctx);
-    29	  const e = shop.engine();
-    30	  for (const name of ["clippers", "tonic"] as const) {
-    31	    e.buyDirect(name);
-    32	    e.advanceTicks(10 * config.clock.tickHz);
-    33	  }
-    34	  w.tick = e.tick;
-    35	  e.syncWorld(w);
-    36	  expect(w.shop.bought.map(b => b.item)).toEqual(["clippers","tonic"]);
-    37	  const tools = (["left", "right"] as const).map((side, i) => {
-    38	    const id = w.shop.bought[i].uid;
-    39	    const t = makeThing(w.things, i ? "tonic" : "clippers", [0,1,0], { id, owner: "You", data: { bought: id } });
-    40	    t.heldBy = side;
-    41	    t.where = "hand";
-    42	    Object.assign(w.hands[side], { holds: id, tracked: true, gripBlend: 1 });
-    43	    return { t, side };
-    44	  });
-    45	  const p: Vec3 = [0, 1.34, -.62], q: [number,number,number,number] = [0,Math.sin(yaw/2),0,Math.cos(yaw/2)];
-    46	  w.men.Sal.head = p;
-    47	  w.men.Sal.headDrawn = { p, q, halfM: half, radiusM: Math.min(...half) };
-    48	  function step(at?: Vec3, pulse?: "left" | "right", restore = false) {
-    49	    const input = stillInputs(w.tick, config);
-    50	    for (const { t, side } of tools) {
-    51	      const own = side === "left" ? at : restore ? [0,.28,0] as Vec3 : undefined;
-    52	      t.p = own ? add(p, rot(q, own)) : [side === "left" ? -.2 : .2,.91,.43];
-    53	      w.hands.more[side].thing = { p: t.p, q: t.q };
-    54	      w.hands.more[side].real.p = [...t.p];
-    55	      input.hands[side].tracked = true;
-    56	      input.hands[side].pinch = side === pulse ? 1 : 0;
-    57	    }
-    58	    shop.step(w, input, w.tick, ctx);
-    59	    w.tick++;
-    60	  }
-    61	  const leave = () => { for (let k = 0; k < 96; k++) step(); };
-    62	  const heard = () => shop.dispatchedEvents().filter(v => v.event.startsWith("use.")).map(v => v.event);
-    63	  const audio = (id: string) => w.sound.events.filter(s => s.id === id).map(s => s.action);
-    64	  step(); step(undefined, "right"); step(); step(undefined, "left"); step();
-    65	  return { shop, w, e, p, q, step, leave, heard, audio };
-    66	}
-    67	
-    68	for (const sign of [-1,1]) {
+  const shop = shopSystem({ config }), w = emptyWorld(config, 1987);
+  const ctx = { config, clock: clockNumbers(), random: createRandom(1987) };
+  shop.init(w, ctx);
+  const e = shop.engine();
+  for (const name of ["clippers", "tonic"] as const) {
+    e.buyDirect(name);
+    e.advanceTicks(10 * config.clock.tickHz);
+  }
+  w.tick = e.tick;
+  e.syncWorld(w);
+  expect(w.shop.bought.map(b => b.item)).toEqual(["clippers","tonic"]);
+  const tools = (["left", "right"] as const).map((side, i) => {
+    const id = w.shop.bought[i].uid;
+    const t = makeThing(w.things, i ? "tonic" : "clippers", [0,1,0], { id, owner: "You", data: { bought: id } });
+    t.heldBy = side;
+    t.where = "hand";
+    Object.assign(w.hands[side], { holds: id, tracked: true, gripBlend: 1 });
+    return { t, side };
+  });
+  const p: Vec3 = [0, 1.34, -.62], q: [number,number,number,number] = [0,Math.sin(yaw/2),0,Math.cos(yaw/2)];
+  w.men.Sal.head = p;
+  w.men.Sal.headDrawn = { p, q, halfM: half, radiusM: Math.min(...half) };
+  function step(at?: Vec3, pulse?: "left" | "right", restore = false) {
+    const input = stillInputs(w.tick, config);
+    for (const { t, side } of tools) {
+      const own = side === "left" ? at : restore ? [0,.28,0] as Vec3 : undefined;
+      t.p = own ? add(p, rot(q, own)) : [side === "left" ? -.2 : .2,.91,.43];
+      w.hands.more[side].thing = { p: t.p, q: t.q };
+      w.hands.more[side].real.p = [...t.p];
+      input.hands[side].tracked = true;
+      input.hands[side].pinch = side === pulse ? 1 : 0;
+    }
+    shop.step(w, input, w.tick, ctx);
+    w.tick++;
+  }
+  const leave = () => { for (let k = 0; k < 96; k++) step(); };
+  const heard = () => shop.dispatchedEvents().filter(v => v.event.startsWith("use.")).map(v => v.event);
+  const audio = (id: string) => w.sound.events.filter(s => s.id === id).map(s => s.action);
+  step(); step(undefined, "right"); step(); step(undefined, "left"); step();
+  return { shop, w, e, p, q, step, leave, heard, audio };
+}
+
+for (const sign of [-1,1]) {
   it("accepted contacts only, first ear sign " + sign, () => {
     const { shop, w, e, step, leave, heard, audio } = fixture(sign * 1.4);
     const whole = w.shop.hair;
