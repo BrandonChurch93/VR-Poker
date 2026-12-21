@@ -8,6 +8,7 @@
 // on a man that a press would have named. The shop writes neither slice.
 import type { ShowcaseConfig } from "../core/config";
 import { notePat } from "../core/pat-contact";
+import { rememberImpact } from "./impact-at";
 import type { HandSide, Inputs, Pose, Thing, Vec3, World } from "../core/world";
 import type { ManName } from "../game/events";
 import { HEAD_GATE_LEAN } from "../hands/head-ball";
@@ -366,7 +367,9 @@ export const strikesHeard = (world: Readonly<World>): HeardStrike[] => {
     if (!SIDES.some((side) => world.hands?.[side]?.holds === thing.id)) continue;
     const uid = (thing.data as Record<string, unknown> | undefined)?.bought;
     if (typeof uid !== "string" || uid.length === 0 || out.some((o) => o.thing === thing.id)) continue;
-    out.push({ thing: thing.id, uid });
+    const strike = { thing: thing.id, uid };
+    if (isPlace(row.at) && row.at[1] > 0) rememberImpact(strike, row.at);
+    out.push(strike);
   }
   return out;
 };
@@ -1937,7 +1940,11 @@ export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | 
       const curl = inputs?.hands?.[side]?.curl;
       const fist = Array.isArray(curl) && (Number(curl[2]) + Number(curl[3]) + Number(curl[4])) / 3 >= handsTuning.grabFist;
       if (fast >= FAST_HAND_MPS && fist) out.push({ kind: "fist", man });
-      else if (fast >= FAST_HAND_MPS && overMiddle(world, man, real) >= -CHEEK_BELOW_EYES_M && overMiddle(world, man, real) < CROWN_OVER_EYES_M) out.push({ kind: "slap", man });
+      else if (fast >= FAST_HAND_MPS && overMiddle(world, man, real) >= -CHEEK_BELOW_EYES_M && overMiddle(world, man, real) < CROWN_OVER_EYES_M) {
+        const slap: HandOnManAction = { kind: "slap", man };
+        if (real[1] > 0) rememberImpact(slap, real);
+        out.push(slap);
+      }
       else mem.slowOn[side] = man;
     }
     // THE HAND CLOSES ON A MAN'S OWN THING (his cigar, toothpick, chain, jacket; ownPlacesOf, below): an empty hand

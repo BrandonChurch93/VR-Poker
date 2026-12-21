@@ -3,6 +3,7 @@
 // all 18 shop items, and escalating hands-on-men temper reactions.
 import { config, type ShowcaseConfig } from "../core/config";
 import { carryPat, patContact } from "../core/pat-contact";
+import { impactAt } from "./impact-at";
 import type { Decks, DeckShop } from "./decks";
 import type { HandSide, Quat, ShopBlast, ShopBought, ShopCardFace, ShopFlare, ShopHair, ShopHeld, ShopMade, ShopManMarks, ShopOrder, ShopPrint, ShopServe, ShopSpend, SpokenLine, Thing, Vec3, World } from "../core/world";
 import { addSound, HAND_SIDES, type ShopBurningString } from "../core/world";
@@ -2054,7 +2055,7 @@ export class ShopEngine {
       const atFlare = flare && world.things.list.some(t => t.id === flare && t.kind === "flare")
         ? THING_SOURCE + flare : null;
       // A floor dart can move after impact in the same tick. Never follow it or replace its "floor" source.
-      const impact = this.dartImpact.get(s);
+      const impact = this.dartImpact.get(s) ?? impactAt(s);
       const heard = this.noiseThing.get(s);
       const one = heard && world.things.list.find(t => t.id === heard);
       const atNoise = one && one.kind === s.source && one.where !== "away" && isFiniteVec3(one.p)
