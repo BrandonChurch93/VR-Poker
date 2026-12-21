@@ -1,0 +1,106 @@
+Mon Dec 21 01:59:53 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   11G   15G  43% /
+## agent/night-b15151
+77744960e84f712b58a7f8d3af8bb9789b1d02b8
+f68a03791206c5a835b3e041dae07288944e29f9
+4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
+M	src/capture/api.ts
+M	src/capture/headset.ts
+M	src/capture/views.ts
+M	src/copy.ts
+M	src/core/CONTRACT.md
+M	src/core/headset.ts
+A	src/core/stereo.ts
+M	src/core/world.ts
+A	src/scenes/table/hidden-cash.ts
+M	src/scenes/table/queries.ts
+A	tests/B15121/draw.test.ts
+A	tests/B15121/mouse.test.ts
+A	tests/B15121/rear.test.ts
+A	tests/B15128/no-loose.test.ts
+A	tests/B15128/paired.test.ts
+A	tests/desktop-layout/guide.mjs
+A	tests/desktop-layout/guide.test.ts
+A	tests/desktop-layout/short-guide.mjs
+A	tests/desktop-layout/stakes.test.ts
+A	tests/submitted-view-b15128/receipt.test.ts
+SHA 12ae871
+2edd19222de5cdf2fd9371b1a323cf1ce02cf40c
+610f1c1c50c24ab6bd045a2c91a2388fb961e3d6
+9b3d275849ff1fefce3391349e7805eee86095b0
+b6d7f3c00dbf13d3c3e01f92a95e35a0e2c78a73
+cc4aa62bd0a52c5c1e2fab3a2f849c4de190ff3a
+3a9fd359f3b7894d05390f88d05ea0d9fa25975c
+100644 blob 311fe9aedbe1735f976057892739a223459a5644	package-lock.json
+100644 blob 841b22884a039c2b6c726156057367c02434f6a5	package.json
+100644 blob 59591bd72b88ca32ea28fb456358cc7c7ff10d15	src/capture/worldtake.ts
+100644 blob 64aade60235d33f9e7ffe89880384d733db48af5	src/core/engine.ts
+100644 blob 8a57c94a739bda628d9ed85d11d9b694672d34c9	src/core/world.ts
+100644 blob 3dc29b75c8a1afd19fc7672fc4d47276d8c77346	src/shop/hears.ts
+100644 blob 8c4b7474863bed863ac97a29b8c7a3f95479e7e8	tools/determinism.mjs
+100644 blob e3c32a6f3fc84ef5b80744b5f25beef2fdcf594e	tools/lib/gate-night.ts
+100644 blob 8180b6f45b6461fba2e2c1c8666cc107666593aa	tools/lib/gate2.mjs
+100644 blob eb35f12d5af39207594938bb81a098a4713dad13	tools/lib/gate3.mjs
+  xrHandoverAt?: number;
+  headsetField?: HeadsetField;
+  desktopFovYDegrees?: number;
+SHA HEAD
+a0eff39d77746823c77fb963b897aa47b3b132e8
+610f1c1c50c24ab6bd045a2c91a2388fb961e3d6
+9b3d275849ff1fefce3391349e7805eee86095b0
+b6d7f3c00dbf13d3c3e01f92a95e35a0e2c78a73
+cc4aa62bd0a52c5c1e2fab3a2f849c4de190ff3a
+3a9fd359f3b7894d05390f88d05ea0d9fa25975c
+100644 blob 311fe9aedbe1735f976057892739a223459a5644	package-lock.json
+100644 blob 841b22884a039c2b6c726156057367c02434f6a5	package.json
+100644 blob 59591bd72b88ca32ea28fb456358cc7c7ff10d15	src/capture/worldtake.ts
+100644 blob 64aade60235d33f9e7ffe89880384d733db48af5	src/core/engine.ts
+100644 blob 3373230269e8e4f28fa61ba9f030cac640980fe9	src/core/world.ts
+100644 blob 3dc29b75c8a1afd19fc7672fc4d47276d8c77346	src/shop/hears.ts
+100644 blob 8c4b7474863bed863ac97a29b8c7a3f95479e7e8	tools/determinism.mjs
+100644 blob e3c32a6f3fc84ef5b80744b5f25beef2fdcf594e	tools/lib/gate-night.ts
+100644 blob 8180b6f45b6461fba2e2c1c8666cc107666593aa	tools/lib/gate2.mjs
+100644 blob eb35f12d5af39207594938bb81a098a4713dad13	tools/lib/gate3.mjs
+  xrHandoverAt?: number;
+  headsetField?: HeadsetField;
+  stereoView?: StereoView | null;
+  desktopFovYDegrees?: number;
+  desktopFovXDegrees?: number;
+  desktopView?: { tick: number; previous: DesktopSample } | null;
+diff --git a/src/core/world.ts b/src/core/world.ts
+index 8a57c94..3373230 100644
+--- a/src/core/world.ts
++++ b/src/core/world.ts
+@@ -87,0 +88,22 @@ export interface HeadsetField {
++/** Inward unit normal and signed offset: a room point p is inside if n·p + d >= 0 (metres). */
++export type EyePlane = [number, number, number, number];
++/** w+x, w-x, w+y, w-y. Omitting near and far deliberately overestimates what can be seen. */
++export type EyePlanes = [EyePlane, EyePlane, EyePlane, EyePlane];
++export interface StereoSample {
++  head: Pose;
++  left: EyePlanes;
++  right: EyePlanes;
++}
++export interface StereoView extends StereoSample {
++  tick: number;
++  /** Last drawn frame in this space, not the last simulation tick. */
++  previous: StereoSample;
++}
++
++/** A submitted desktop eyes picture. Not an inferred simulation sample. */
++export interface DesktopSample {
++  head: Pose;
++  fovXDegrees: number;
++  fovYDegrees: number;
++}
++
+@@ -96,0 +119,2 @@ export interface Inputs {
++  /** Current and last drawn XR views. null: unsafe XR/break. Absent: legacy or non-XR. */
++  stereoView?: StereoView | null;
+@@ -98,0 +123,4 @@ export interface Inputs {
++  /** Centred horizontal angle of those same desktop eyes at this tick's drawn aspect; never inferred from XR. */
++  desktopFovXDegrees?: number;
++  /** Live mouse only. The current sample is head plus both fields above. null blocks an unsupported transition. */
++  desktopView?: { tick: number; previous: DesktopSample } | null;
+Mon Dec 21 01:59:53 UTC 2026

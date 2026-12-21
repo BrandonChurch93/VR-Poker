@@ -1,0 +1,22 @@
+Mon Dec 21 02:01:49 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   11G   15G  43% /
+77744960e84f712b58a7f8d3af8bb9789b1d02b8
+f68a03791206c5a835b3e041dae07288944e29f9
+## agent/night-b15151
+++ sha256sum ../out/K119-phase7.night.capture.json ../out/L144-phase7.night.capture.json
+d5e7d6090523e2f234af5aaa9c2cab9e6aa0435400c5caa3a71506ed0c94d470  ../out/K119-phase7.night.capture.json
+d5e7d6090523e2f234af5aaa9c2cab9e6aa0435400c5caa3a71506ed0c94d470  ../out/L144-phase7.night.capture.json
+++ cmp ../out/K119-phase7.night.capture.json ../out/L144-phase7.night.capture.json
+++ timeout -k 3 7 node --input-type=module -e 'import {nightLine} from "./tools/lib/gate3.mjs";import {determinismLine} from "./tools/lib/gate2.mjs";import {readFileSync} from "node:fs";const json=p=>JSON.parse(readFileSync(p,"utf8")),d="out/work/determinism/determinism.json";const r=nightLine(json("../out/L144-phase7.night.capture.json"),[1987],"capture"); const s=determinismLine(d,{preset:"hand.whole",head:"77744960e84f712b58a7f8d3af8bb9789b1d02b8",exit:0});console.log(r,s,{sameKChecks:JSON.stringify(json("../k/"+d).checks)===JSON.stringify(json(d).checks)});if(r.status!=="pass"||!s.ok)process.exitCode=1'
+{
+  status: 'pass',
+  detail: 'the list read; seed 1987: ended (left) after 23 hands, 121132 ticks, 52 cards on 121132 ticks, 645 lines and none twice'
+} {
+  ok: true,
+  detail: '6 of 6 checks, the same every time; 6840 ticks, 104,506,792 characters, sha256 3396fc3c3fd903bc04dae26a67fe9c7924cc9be36d8657c0b5980d3d28c35b39 and 3396fc3c3fd903bc04dae26a67fe9c7924cc9be36d8657c0b5980d3d28c35b39'
+} { sameKChecks: true }
+++ r=0
+++ date -u
+Mon Dec 21 02:01:49 UTC 2026
+++ exit 0
