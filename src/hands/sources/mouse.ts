@@ -7423,7 +7423,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     }
     // (his cash goes over lying money, not through it: overLyingMoney, B10234)
     if (h.mode === "carry" && h.holds !== null && !opened) next = overLyingMoney(world, side, h, next, tidyQ(qSlerp(h.q, to.q, 0.22)));
-    if (h.mode === "carry" && !opened && desktopStack(held(world, h)) && TURNS[h.turn] === "down") {
+    const carried = h.mode === "carry" && !opened ? held(world, h) : null;
+    if (desktopStack(carried) && TURNS[h.turn] === "down") {
       const q = tidyQ(qSlerp(h.q, to.q, 0.22));
       const up = wayOverMoney(world, side, h, next, q, 0, true);
       if (up[1] > next[1])
@@ -7467,7 +7468,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // so wasOnArm can be false even when the previous pose was legal.
     const returningHover = hovering && !wasOnArm && s.leanMoved === s.tick &&
       dist(h.p, shoulderNow(side, c)) <= ARM_FULL_M - 1e-6 + top;
-    if (returningHover || followingFan || s.reachReturn || s.rankReach?.side === side || s.pressReach?.kind === "roll" || presenting || layingFan(world, h) || (s.xrReturn && empty) || desktopStack(sentAs) || desktopCard(sentAs) || h.stackEye || s[other(side)].stackEye ||
+    // The pot has no owner. Its stack cannot take a wager stroke, but it
+    // still needs the moving shoulder's limit before the lay starts.
+    const potStack = HOVER.onArm && !BOUND.on && carried?.kind === "stack" && carried.owner === null;
+    if (potStack || returningHover || followingFan || s.reachReturn || s.rankReach?.side === side || s.pressReach?.kind === "roll" || presenting || layingFan(world, h) || (s.xrReturn && empty) || desktopStack(sentAs) || desktopCard(sentAs) || h.stackEye || s[other(side)].stackEye ||
         ((s.pressReach?.kind === "keys" || s.pressReach?.beside) && side !== s.pressReach.side)) {
       const on = onArm(side, next);
       if (dist(h.p, on) <= top) next = on;
