@@ -1,0 +1,102 @@
+Mon Dec 21 10:38:24 UTC 2026
+04558ed03a54a82bb3687d14c869b74be0e0c641
+9429763c46b33af078818cb5b6a0033b9e952fa30d2d14669ba85f85e8680ca4  src/scenes/table/index.ts
+78adff4d389dc848cd53e5209ee53bbaa703ea03fe11123124688808296d5ad5  tests/B16208/visibility.test.ts
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11319103488 14808698880  44% /
+++ timeout 420s node_modules/.bin/vitest run --project unit tests/B16208/visibility.test.ts --maxWorkers=1
+
+ RUN  v4.1.12 <checkout>
+
+stdout | tests/B16208/visibility.test.ts > blocked ten: the release sample alone decides
+short preserved [ 'stack.You.12', 'stack.You.13' ] {
+  scenario: 'blocked ten',
+  marks: { turn: 2772, short: 2955, over: 3073, safe: 3170 },
+  tick: 3170,
+  pushes: [ 1 ],
+  calls: [],
+  due: 20,
+  past: 1,
+  cash: 190,
+  pot: 60,
+  grip: null,
+  reader: 'controller'
+}
+deliberate call [ 'stack.You.12', 'stack.You.13' ] {
+  scenario: 'blocked ten',
+  marks: { turn: 2772, short: 2955, over: 3073, safe: 3170 },
+  tick: 3353,
+  pushes: [ 1, 1 ],
+  calls: [ [ 'call', 20 ] ],
+  due: 20,
+  past: 0,
+  cash: 170,
+  pot: 80,
+  grip: null,
+  reader: 'controller'
+}
+
+stdout | tests/B16208/visibility.test.ts > viewer gap ten: the release sample alone decides
+deliberate call [ 'stack.You.12', 'stack.You.13' ] {
+  scenario: 'viewer gap ten',
+  marks: { turn: 2772, short: 2955, over: 3073 },
+  tick: 3165,
+  pushes: [ 1, 1 ],
+  calls: [ [ 'call', 20 ] ],
+  due: 20,
+  past: 0,
+  cash: 170,
+  pot: 80,
+  grip: null,
+  reader: 'controller'
+}
+
+stdout | tests/B16208/visibility.test.ts > blocked discard: the release sample alone decides
+blocked discard [ 'card.22' ] {
+  scenario: 'blocked discard',
+  marks: {},
+  tick: 2480,
+  pushes: [],
+  calls: [],
+  due: 0,
+  past: 0,
+  cash: 190,
+  pot: 40,
+  grip: null,
+  reader: 'tracked'
+}
+
+stdout | tests/B16208/visibility.test.ts > blocked fan: the release sample alone decides
+blocked fan [ 'card.3', 'card.6', 'card.10', 'card.14', 'card.22' ] {
+  scenario: 'blocked fan',
+  marks: {},
+  tick: 2318,
+  pushes: [],
+  calls: [],
+  due: 0,
+  past: 0,
+  cash: 190,
+  pot: 40,
+  grip: null,
+  reader: 'controller'
+}
+
+ ✓  unit  tests/B16208/visibility.test.ts (4 tests) 25478ms
+   ✓ blocked ten: the release sample alone decides  10073ms
+   ✓ viewer gap ten: the release sample alone decides  6924ms
+   ✓ blocked discard: the release sample alone decides  4750ms
+   ✓ blocked fan: the release sample alone decides  3686ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  10:38:26
+   Duration  29.37s (transform 2.98s, setup 0ms, import 3.73s, tests 25.48s, environment 0ms)
+
+
+real	0m31.546s
+user	0m42.176s
+sys	0m1.563s
+++ r=0
+++ date -u
+Mon Dec 21 10:38:56 UTC 2026
+++ exit 0

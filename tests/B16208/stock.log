@@ -1,0 +1,123 @@
+Mon Dec 21 10:39:06 UTC 2026
+e0e3af4001d59591ac37a40809fd36bc0cab3f3d
+ac0df0a4c3343fa65614e4cf34ed5748c4dfe2e7
+9429763c46b33af078818cb5b6a0033b9e952fa30d2d14669ba85f85e8680ca4  src/scenes/table/index.ts
+78adff4d389dc848cd53e5209ee53bbaa703ea03fe11123124688808296d5ad5  tests/B16208/visibility.test.ts
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11319222272 14808580096  44% /
++ npm run typecheck
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
++ guard
++ df -B1 .
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11319222272 14808580096  44% /
+++ df -B1 --output=avail .
+++ tail -1
++ test 14808580096 -ge 5368709120
++ node_modules/.bin/vitest run --project unit tests/headset.b10720-no-play-on-loss.test.ts tests/B14997/cash-switch.test.ts --maxWorkers=1
+
+ RUN  v4.1.12 <checkout>
+
+ ✓  unit  tests/headset.b10720-no-play-on-loss.test.ts (2 tests) 35971ms
+   ✓ controller: tracking loss is not a poker action  19097ms
+   ✓ tracked: tracking loss is not a poker action  16871ms
+stdout | tests/B14997/cash-switch.test.ts > controller round trip on the second ten never completes a call
+before switch [ 'stack.You.12', 'stack.You.13' ] {
+  from: 'controller',
+  marks: { turn: 2772, short: 2955, over: 3073 },
+  tick: 3073,
+  pushes: [ 1 ],
+  calls: [],
+  due: 20,
+  past: 1,
+  cash: 190,
+  pot: 60,
+  grip: 'stack.You.13',
+  reader: 'controller'
+}
+closed handoffs [ null, null ] {
+  from: 'controller',
+  marks: { turn: 2772, short: 2955, over: 3073 },
+  tick: 3075,
+  pushes: [ 1 ],
+  calls: [],
+  due: 20,
+  past: 1,
+  cash: 190,
+  pot: 60,
+  grip: null,
+  reader: 'controller'
+}
+deliberate call [ 'stack.You.12', 'stack.You.13' ] {
+  from: 'controller',
+  marks: { turn: 2772, short: 2955, over: 3073, safe: 3170 },
+  tick: 3353,
+  pushes: [ 1, 1 ],
+  calls: [ [ 'call', 20 ] ],
+  due: 20,
+  past: 0,
+  cash: 170,
+  pot: 80,
+  grip: null,
+  reader: 'controller'
+}
+
+stdout | tests/B14997/cash-switch.test.ts > tracked round trip on the second ten never completes a call
+before switch [ 'stack.You.12', 'stack.You.13' ] {
+  from: 'tracked',
+  marks: { turn: 2772, short: 2955, over: 3073 },
+  tick: 3073,
+  pushes: [ 1 ],
+  calls: [],
+  due: 20,
+  past: 1,
+  cash: 190,
+  pot: 60,
+  grip: 'stack.You.13',
+  reader: 'tracked'
+}
+closed handoffs [ null, null ] {
+  from: 'tracked',
+  marks: { turn: 2772, short: 2955, over: 3073 },
+  tick: 3075,
+  pushes: [ 1 ],
+  calls: [],
+  due: 20,
+  past: 1,
+  cash: 190,
+  pot: 60,
+  grip: null,
+  reader: 'tracked'
+}
+deliberate call [ 'stack.You.12', 'stack.You.13' ] {
+  from: 'tracked',
+  marks: { turn: 2772, short: 2955, over: 3073, safe: 3170 },
+  tick: 3353,
+  pushes: [ 1, 1 ],
+  calls: [ [ 'call', 20 ] ],
+  due: 20,
+  past: 0,
+  cash: 170,
+  pot: 80,
+  grip: null,
+  reader: 'tracked'
+}
+
+ ✓  unit  tests/B14997/cash-switch.test.ts (2 tests) 17472ms
+   ✓ controller round trip on the second ten never completes a call  9956ms
+   ✓ tracked round trip on the second ten never completes a call  7478ms
+
+ Test Files  2 passed (2)
+      Tests  4 passed (4)
+   Start at  10:39:18
+   Duration  58.25s (transform 2.96s, setup 0ms, import 4.48s, tests 53.44s, environment 0ms)
+
+
+real	1m9.632s
+user	1m52.479s
+sys	0m6.157s
+Mon Dec 21 10:40:16 UTC 2026
+status=0
