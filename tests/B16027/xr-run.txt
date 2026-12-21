@@ -1,0 +1,103 @@
+estimate=150 hard=300 free=7405903872 memKiB=7356160
+2026-12-21T09:08:18,516438698+00:00
+  PID  PGID COMMAND
+10874 10873 bash
+3aac0ae8f17139aab6d6deba5c8840052cbc8451
+d3a34ff4f60c0de48e1e2493ddf4e00e2af204e2
+29639b607261cf905accb09d5306263aa3ceb4e7
+7344e8cefda7cd5803aa2e01978b44a8dcb0edc6
+ab24c342f4f45e065e8b5b51b59050dcc70b28f724ac14cf4a80311a270d70af  ../page54/tests/B16027/xr.mjs
+ddb39a3c34340241c4ed61526022222414f70720bbdb4c09468b3e02e91d4f46  tools/emulator/xr-emulator.ts
+{
+  commit: '3aac0ae8f1',
+  files: 128,
+  bytes: 143893344,
+  site: '1bd5a41995469f2bb10fceb9db1374d52f33a1f02567d15d7dfbf9fbf5ca8c26',
+  inventory: '70449f94881a87e3b86d74492c999e9929ed930546282c6587ef33650d1ebfdf',
+  index: '935d3a3be7853252e1a9596f3ba9bff6a3b69c330d63ef2a55f8a1de8fabff05',
+  audio: 3162,
+  entry: [ 'assets/index-DIfxSzsN.js' ]
+}
+sal-head.rough.glb 3397200 b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54
+sal-body.rough.glb 4391100 0b7ed72fffc0728cd92891320435d749d93b72670f752c3facb3ee686acd3a55
+vince-head.rough.glb 3539896 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f
+vince-body.rough.glb 1445796 968dadd0f8a57101db1a9c90291b3c24121e2c27530958b3ba929958c6cd67dd
+donnie-head.rough.glb 3406476 58e180f220d64e73ca750b064427739c33f5f6fbe8719c5518175dd5e4bb71a1
+donnie-body.rough.glb 1644264 7244158f065171462b837cba2625546cfe9c9bffc20efd6b90bdc63568b6f62c
+{
+  faces: 657,
+  sidecars: 76,
+  credits: 5,
+  code: 7473981,
+  largest: 8276780
+}
+before-observer=7405907968
+2026-12-21T09:08:19,625987034+00:00
+{"ms":129,"type":"harness","data":{"esbuild":"0.28.2","bytes":778147,"sha":"9257968edc6ce7665683d246076c2f5b81b661bbbcdf11ec249fed8ae86512e5"}}
+{"ms":947,"type":"browser","data":{"pid":10973}}
+{"ms":1140,"type":"policy","data":{"secure":true,"allowed":true}}
+{"ms":1161,"type":"emulator","data":{"version":"2.9.2","profile":"Meta Quest 3"}}
+{"ms":1467,"type":"check","data":{"name":"local","pass":true}}
+{"ms":11974,"type":"before-click","data":{"now":10910.299999999814,"page":"first","visible":"visible","focused":true,"same":false,"ended":false,"on":false,"presenting":false,"head":false,"xrFrames":0,"seat":false,"live":false,"tick":0,"auto":false,"hold":{"lost":false,"waiting":false,"losses":0,"restores":0,"ends":0,"afterMs":5000},"play":4,"speaking":[],"clicks":[]}}
+{"ms":11997,"type":"sit","data":{"trusted":true}}
+{"ms":15492,"type":"seat-pump","data":{"now":14427.799999999814,"page":"seated","visible":"visible","focused":true,"same":true,"ended":false,"xrVisible":"visible","on":true,"presenting":true,"head":true,"xrFrames":1,"seat":true,"live":true,"tick":0,"auto":false,"hold":{"lost":false,"waiting":false,"losses":0,"restores":0,"ends":0,"afterMs":5000},"play":4,"speaking":[],"clicks":[true]}}
+{"ms":20888,"type":"seated","data":{"now":19824.700000000186,"page":"seated","visible":"visible","focused":true,"same":true,"ended":false,"xrVisible":"visible","on":true,"presenting":true,"head":true,"xrFrames":2,"seat":true,"live":true,"tick":4,"auto":false,"hold":{"lost":false,"waiting":false,"losses":0,"restores":0,"ends":0,"afterMs":5000},"play":6,"speaking":["E1.01"],"clicks":[true]}}
+{"ms":20890,"type":"check","data":{"name":"active-visible-xr","pass":true}}
+{"ms":21733,"type":"initial","data":{"s":{"now":20670.60000000056,"page":"seated","visible":"visible","focused":true,"same":true,"ended":false,"xrVisible":"visible","on":true,"presenting":true,"head":true,"xrFrames":2,"seat":true,"live":true,"tick":4,"auto":false,"hold":{"lost":false,"waiting":false,"losses":0,"restores":0,"ends":0,"afterMs":5000},"play":6,"speaking":["E1.01"],"clicks":[true]},"state":"running","time":9.752,"loops":4,"contexts":1,"endedLoops":0,"ended":[false,false,false,false,false,false],"durations":[3.99,168.75102083333334,31,16,21,31],"lines":[{"id":"E1.01","tick":0}]}}
+{"ms":21733,"type":"check","data":{"name":"original-running","pass":true}}
+{"ms":21848,"type":"fault-sample","data":{"phase":"pre","s":{"now":20775.400000000373,"page":"seated","visible":"visible","focused":true,"same":true,"ended":false,"xrVisible":"visible","on":true,"presenting":true,"head":true,"xrFrames":2,"seat":true,"live":true,"tick":4,"auto":false,"hold":{"lost":false,"waiting":false,"losses":0,"restores":0,"ends":0,"afterMs":5000},"play":6,"speaking":["E1.01"],"clicks":[true]},"state":"running","time":9.861333333333333,"loops":4,"contexts":1,"endedLoops":0,"ended":[false,false,false,false,false,false],"lost":false,"pump":{"expected":true,"frames":0,"seconds":0,"losses":0,"restores":0,"holding":false,"sinceFrame":null,"faults":0,"lastFault":null,"handOn":false,"handedOnLost":0,"handedOnSeconds":0,"handingOn":false,"handedOnFaults":0,"lastHandedOnFault":null}}}
+{"ms":27187,"type":"fault-sample","data":{"phase":"lost","s":{"now":26122.299999999814,"page":"seated","visible":"visible","focused":true,"same":true,"ended":false,"xrVisible":"visible","on":true,"presenting":true,"head":true,"xrFrames":2,"seat":true,"live":true,"tick":4,"auto":false,"hold":{"lost":true,"waiting":true,"losses":1,"restores":0,"ends":0,"afterMs":5000},"play":6,"speaking":["E1.01"],"clicks":[true]},"state":"suspended","time":15.202666666666667,"loops":4,"contexts":1,"endedLoops":0,"ended":[false,false,false,false,false,false],"trusted":true,"lost":true,"pump":{"expected":true,"frames":0,"seconds":0,"losses":0,"restores":0,"holding":false,"sinceFrame":null,"faults":0,"lastFault":null,"handOn":false,"handedOnLost":0,"handedOnSeconds":0,"handingOn":false,"handedOnFaults":0,"lastHandedOnFault":null}}}
+{"ms":27189,"type":"audio-state","data":{"now":26126.5,"state":"suspended","time":15.202666666666667}}
+{"ms":27328,"type":"fault-sample","data":{"phase":"held1","s":{"now":26263.5,"page":"seated","visible":"visible","focused":true,"same":true,"ended":false,"xrVisible":"visible","on":true,"presenting":true,"head":true,"xrFrames":2,"seat":true,"live":true,"tick":4,"auto":false,"hold":{"lost":true,"waiting":true,"losses":1,"restores":0,"ends":0,"afterMs":5000},"play":6,"speaking":["E1.01"],"clicks":[true]},"state":"suspended","time":15.202666666666667,"loops":4,"contexts":1,"endedLoops":0,"ended":[false,false,false,false,false,false],"lost":true,"pump":{"expected":true,"frames":1,"seconds":0,"losses":1,"restores":0,"holding":true,"sinceFrame":3,"faults":0,"lastFault":null,"handOn":false,"handedOnLost":0,"handedOnSeconds":0,"handingOn":false,"handedOnFaults":0,"lastHandedOnFault":null}}}
+{"ms":27718,"type":"fault-sample","data":{"phase":"held2","s":{"now":26654,"page":"seated","visible":"visible","focused":true,"same":true,"ended":false,"xrVisible":"visible","on":true,"presenting":true,"head":true,"xrFrames":2,"seat":true,"live":true,"tick":4,"auto":false,"hold":{"lost":true,"waiting":true,"losses":1,"restores":0,"ends":0,"afterMs":5000},"play":6,"speaking":["E1.01"],"clicks":[true]},"state":"suspended","time":15.202666666666667,"loops":4,"contexts":1,"endedLoops":0,"ended":[false,false,false,false,false,false],"lost":true,"pump":{"expected":true,"frames":2,"seconds":0.3905,"losses":1,"restores":0,"holding":true,"sinceFrame":3,"faults":0,"lastFault":null,"handOn":false,"handedOnLost":0,"handedOnSeconds":0,"handingOn":false,"handedOnFaults":0,"lastHandedOnFault":null}}}
+{"ms":27737,"type":"fault-sample","data":{"phase":"restored","s":{"now":26673.200000000186,"page":"seated","visible":"visible","focused":true,"same":true,"ended":false,"xrVisible":"visible","on":true,"presenting":true,"head":true,"xrFrames":2,"seat":true,"live":true,"tick":4,"auto":false,"hold":{"lost":false,"waiting":false,"losses":1,"restores":1,"ends":0,"afterMs":5000},"play":6,"speaking":["E1.01"],"clicks":[true]},"state":"suspended","time":15.202666666666667,"loops":4,"contexts":1,"endedLoops":0,"ended":[false,false,false,false,false,false],"trusted":true,"lost":false,"pump":{"expected":true,"frames":2,"seconds":0.40970000000018625,"losses":1,"restores":0,"holding":true,"sinceFrame":3,"faults":0,"lastFault":null,"handOn":false,"handedOnLost":0,"handedOnSeconds":0,"handingOn":false,"handedOnFaults":0,"lastHandedOnFault":null}}}
+{"ms":27748,"type":"audio-state","data":{"now":26684.60000000056,"state":"running","time":15.224}}
+{"ms":27908,"type":"fault-sample","data":{"phase":"post","s":{"now":26843.60000000056,"page":"seated","visible":"visible","focused":true,"same":true,"ended":false,"xrVisible":"visible","on":true,"presenting":true,"head":true,"xrFrames":2,"seat":true,"live":true,"tick":4,"auto":false,"hold":{"lost":false,"waiting":false,"losses":1,"restores":1,"ends":0,"afterMs":5000},"play":6,"speaking":["E1.01"],"clicks":[true]},"state":"running","time":15.384,"loops":4,"contexts":1,"endedLoops":0,"ended":[false,false,false,false,false,false],"lost":false,"pump":{"expected":true,"frames":2,"seconds":0.5802000000001862,"losses":1,"restores":0,"holding":true,"sinceFrame":3,"faults":0,"lastFault":null,"handOn":false,"handedOnLost":0,"handedOnSeconds":0,"handingOn":false,"handedOnFaults":0,"lastHandedOnFault":null}}}
+{"ms":28088,"type":"fault-sample","data":{"phase":"post2","s":{"now":27024.10000000056,"page":"seated","visible":"visible","focused":true,"same":true,"ended":false,"xrVisible":"visible","on":true,"presenting":true,"head":true,"xrFrames":2,"seat":true,"live":true,"tick":4,"auto":false,"hold":{"lost":false,"waiting":false,"losses":1,"restores":1,"ends":0,"afterMs":5000},"play":6,"speaking":["E1.01"],"clicks":[true]},"state":"running","time":15.562666666666667,"loops":4,"contexts":1,"endedLoops":0,"ended":[false,false,false,false,false,false],"lost":false,"pump":{"expected":true,"frames":2,"seconds":0.7607000000001862,"losses":1,"restores":0,"holding":true,"sinceFrame":3,"faults":0,"lastFault":null,"handOn":false,"handedOnLost":0,"handedOnSeconds":0,"handingOn":false,"handedOnFaults":0,"lastHandedOnFault":null}}}
+{"ms":28089,"type":"fault-completion","data":{"eligible":true,"loss":true,"restored":true}}
+{"ms":28089,"type":"check","data":{"name":"actual-events","pass":true}}
+{"ms":28090,"type":"check","data":{"name":"one-visible-session","pass":true}}
+{"ms":28090,"type":"check","data":{"name":"clock-before","pass":true}}
+{"ms":28090,"type":"check","data":{"name":"held","pass":true}}
+{"ms":28090,"type":"check","data":{"name":"native-suspend","pass":true}}
+{"ms":28090,"type":"check","data":{"name":"native-resume","pass":true}}
+{"ms":33479,"type":"resume-pump","data":{"now":32413.299999999814,"page":"seated","visible":"visible","focused":true,"same":true,"ended":false,"xrVisible":"visible","on":true,"presenting":true,"head":true,"xrFrames":3,"seat":true,"live":true,"tick":8,"auto":false,"hold":{"lost":false,"waiting":false,"losses":1,"restores":1,"ends":0,"afterMs":5000},"play":6,"speaking":["E1.01"],"clicks":[true]}}
+{"ms":34217,"type":"final","data":{"s":{"now":33154.5,"page":"seated","visible":"visible","focused":true,"same":true,"ended":false,"xrVisible":"visible","on":true,"presenting":true,"head":true,"xrFrames":3,"seat":true,"live":true,"tick":8,"auto":false,"hold":{"lost":false,"waiting":false,"losses":1,"restores":1,"ends":0,"afterMs":5000},"play":6,"speaking":["E1.01"],"clicks":[true]},"state":"running","time":21.685333333333332,"loops":4,"contexts":1,"endedLoops":0,"ended":[false,false,false,false,false,false],"sameLoops":true,"totalLoops":4,"pump":{"expected":true,"frames":2,"seconds":0.8064000000003725,"losses":1,"restores":1,"holding":false,"sinceFrame":3,"faults":0,"lastFault":null,"handOn":false,"handedOnLost":0,"handedOnSeconds":0,"handingOn":false,"handedOnFaults":0,"lastHandedOnFault":null}}}
+{"ms":34217,"type":"check","data":{"name":"same-sources","pass":true}}
+{"ms":34218,"type":"check","data":{"name":"resumed-xr","pass":true}}
+{"ms":41929,"type":"png","data":{"label":"restored","w":960,"h":540,"bytes":940687,"sha":"4da367ccc48c07056b011e5b85e335d705bd0d458f51331880d929dd6d2d4f9d","state":{"now":40838.60000000056,"page":"seated","visible":"visible","focused":true,"same":true,"ended":false,"xrVisible":"visible","on":true,"presenting":true,"head":true,"xrFrames":4,"seat":true,"live":true,"tick":12,"auto":false,"hold":{"lost":false,"waiting":false,"losses":1,"restores":1,"ends":0,"afterMs":5000},"play":6,"speaking":["E1.01"],"clicks":[true]}}}
+{"ms":43732,"type":"png","data":{"label":"continued","w":960,"h":540,"bytes":940388,"sha":"66db4da00f821cdaf1178788b80450b3a378e38b306ecf2d9e79a2416301f8a0","state":{"now":42645.40000000037,"page":"seated","visible":"visible","focused":true,"same":true,"ended":false,"xrVisible":"visible","on":true,"presenting":true,"head":true,"xrFrames":5,"seat":true,"live":true,"tick":16,"auto":false,"hold":{"lost":false,"waiting":false,"losses":1,"restores":1,"ends":0,"afterMs":5000},"play":6,"speaking":["E1.01"],"clicks":[true]}}}
+{"ms":43840,"type":"network","data":{"same":102,"external":0,"localData":0,"errors":0,"failed":0,"badStatus":0,"redirects":0,"sockets":0,"missing":0}}
+{"ms":43840,"type":"check","data":{"name":"local-requests","pass":true}}
+{"ms":43840,"type":"finish","data":{"stage":"done","bad":false}}
+observer-exit=0
+2026-12-21T09:09:03,557908452+00:00
+{
+  commit: '3aac0ae8f1',
+  files: 128,
+  bytes: 143893344,
+  site: '1bd5a41995469f2bb10fceb9db1374d52f33a1f02567d15d7dfbf9fbf5ca8c26',
+  inventory: '70449f94881a87e3b86d74492c999e9929ed930546282c6587ef33650d1ebfdf',
+  index: '935d3a3be7853252e1a9596f3ba9bff6a3b69c330d63ef2a55f8a1de8fabff05',
+  audio: 3162,
+  entry: [ 'assets/index-DIfxSzsN.js' ]
+}
+sal-head.rough.glb 3397200 b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54
+sal-body.rough.glb 4391100 0b7ed72fffc0728cd92891320435d749d93b72670f752c3facb3ee686acd3a55
+vince-head.rough.glb 3539896 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f
+vince-body.rough.glb 1445796 968dadd0f8a57101db1a9c90291b3c24121e2c27530958b3ba929958c6cd67dd
+donnie-head.rough.glb 3406476 58e180f220d64e73ca750b064427739c33f5f6fbe8719c5518175dd5e4bb71a1
+donnie-body.rough.glb 1644264 7244158f065171462b837cba2625546cfe9c9bffc20efd6b90bdc63568b6f62c
+{
+  faces: 657,
+  sidecars: 76,
+  credits: 5,
+  code: 7473981,
+  largest: 8276780
+}
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 18723807232 7403995136  72% /
+
+real	0m46.115s
+user	0m3.407s
+sys	0m2.081s
