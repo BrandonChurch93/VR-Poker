@@ -19,3 +19,72 @@ Each guide failed 16 checks on X: four previous single-eye sightings (either end
 node_modules/.bin/tsc --ignoreConfig --noEmit --strict --skipLibCheck --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM,DOM.Iterable --types node,vite/client --resolveJsonModule --isolatedModules src/core/facts.d.ts src/scenes/sal/puppet/system.ts tests/B15332/eyes.test.ts
 VRPOKER_REFERENCE_COPY=$PWD/out/work/B15332 NO_COLOR=1 node_modules/.bin/vitest run --project unit tests/B15332/eyes.test.ts --maxWorkers=1 --no-color
 ```
+
+## Retained terminal excerpts
+
+Red stdout and stderr were truncated in transit. Excerpts below are from the original output, not a regenerated log. No additional starts.
+
+```text
+ ❯ |unit| tests/B15332/eyes.test.ts (70 tests | 32 failed) 61ms
+   × house_card waits for previous left seeing home 12ms
+   ✓ house_card waits for current left seeing home 2ms
+   × house_card waits for previous right seeing home 2ms
+   ✓ house_card waits for current right seeing home 1ms
+   × house_card desktop waits for submitted home 1ms
+   × house_card waits for previous left seeing floor 1ms
+   ✓ house_card waits for current left seeing floor 1ms
+   × house_card waits for previous right seeing floor 1ms
+   ✓ house_card waits for current right seeing floor 1ms
+   × house_card desktop waits for submitted floor 1ms
+   × house_card xr: both spheres in front but entirely outside both frames 1ms
+   × house_card desktop: both spheres in front but entirely outside both frames 1ms
+   × house_card waits on xr-null 1ms
+   × house_card waits on desktop-null 1ms
+   × house_card waits on plane 1ms
+   × house_card waits on stale 1ms
+   × house_card waits on desktop-angle 1ms
+   × house_card waits on handover 1ms
+   × house_card waits on gap 1ms
+   ✓ house_card legacy missing projection keeps depth rule 1ms
+   ✓ house_card preserves held veto 0ms
+   ✓ house_card preserves input veto 0ms
+   ✓ house_card preserves support veto 1ms
+   ✓ house_card preserves duplicate veto 1ms
+   × house_card preserves viewer-gap veto 1ms
+```
+
+```text
+AssertionError: expected [ 'house_card' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "house_card",
++ ]
+
+ ❯ Object.check tests/B15332/eyes.test.ts:55:22
+```
+
+```text
+ Test Files  1 failed (1)
+      Tests  32 failed | 38 passed (70)
+   Start at  03:22:19
+   Duration  2.47s (transform 1.69s, setup 0ms, import 2.16s, tests 61ms, environment 0ms)
+```
+
+```text
+ ✓ |unit| tests/B15332/eyes.test.ts (70 tests) 40ms
+
+ Test Files  1 passed (1)
+      Tests  70 passed (70)
+   Start at  03:22:36
+   Duration  2.35s (transform 1.69s, setup 0ms, import 2.16s, tests 40ms, environment 0ms)
+```
+
+## Control boundaries
+
+The same inputs for each kind cover current and preceding XR left/right seeing source or destination, previous desktop seeing each, valid side gaze, explicit null XR and desktop, invalid last right-eye plane [0,0,0,-10], stale tick, previous desktop NaN vertical FOV, handover at zero, viewer gap with null stereo and the legacy depth test. Only guides additionally exercise a gap despite valid planes, the two holds, blocked home and duplicate. No isolated malformed head, missing previous property on an otherwise present frame, invalid current plane or positive hardware claim. The actual position equals the asserted target in the unblocked positive cases; the blocked case places a stack intersecting the guide at felt height, not on a raised bridge.
+
+Read-only counterexample, not run: the ranking home's near-z edge is .1085. A stack at [0,.743,.071] yaw 0 ends at .1025, 6 mm clear. Another at [0,.749,.101] yaw 90° has its centre supported by the first and reaches .168 over home. Its underside .746 clears the nominal guide top .7408. Both pass the nominal overlap veto, but layAt starts at the placement sentinel and reads the top .752 under the guide centre, so y becomes .7524 rather than .7404. See layout.ts:382–384, queries.ts:1544–1550 and things.ts:706–719,737,983–1022,1669–1682. Neither canonical home reaches the rail. This does not establish a live occurrence.
