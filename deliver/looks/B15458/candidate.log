@@ -1,0 +1,28 @@
+
+ RUN  v4.1.12 /home/user/workspace/vince15458
+
+stdout | tests/B15458/vince.test.ts > rough: an unbroken sweep, opposite after withdrawal, then revisit and lose the same tool
+{"tier":"rough","transform":[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0.10773000121116638,1],"eligible":951,"firm":872,"discrepancies":9,"outsideTaper":0,"examples":[],"picks":[{"i":4218,"x":-0.06376668810844421,"at":[-0.06187273400326158,0.16367376268377223,0.03713378277319959],"projected":-0.061892734003261576},{"i":4351,"x":0.0007440275512635708,"at":[0.0007523386148463024,0.18408556207258192,-0.039698670733483626],"projected":0.0007323386148463024},{"i":4360,"x":0.06496980786323547,"at":[0.06150496317094395,0.15552301266713914,-0.05652874273200502],"projected":0.06148496317094395}]}
+
+stdout | tests/B15458/vince.test.ts > rough: an unbroken sweep, opposite after withdrawal, then revisit and lose the same tool
+{"tier":"rough","yaw":-1.4,"masks":[2,6],"events":["use.clippers.hair.vince","use.clippers.hair.vince","use.clippers.skin.vince"],"loops":["play","stop","play","stop"],"uid":"bought.1","taken":true,"temper":3}
+{"tier":"rough","yaw":1.4,"masks":[4,6],"events":["use.clippers.hair.vince","use.clippers.hair.vince","use.clippers.skin.vince"],"loops":["play","stop","play","stop"],"uid":"bought.1","taken":true,"temper":3}
+
+ ✓ tests/B15458/vince.test.ts > rough: an unbroken sweep, opposite after withdrawal, then revisit and lose the same tool 150ms
+stdout | tests/B15458/vince.test.ts > film: an unbroken sweep, opposite after withdrawal, then revisit and lose the same tool
+{"tier":"film","transform":[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0.10773000121116638,1],"eligible":3223,"firm":2974,"discrepancies":27,"outsideTaper":0,"examples":[],"picks":[{"i":19785,"x":-0.0648868978023529,"at":[-0.0629617319084168,0.1643675041361068,0.032371272649125094],"projected":-0.0629817319084168},{"i":20034,"x":0.0002054385404335335,"at":[0.00022725164923655732,0.19031844854744479,-0.0005758046716822544],"projected":0.00020725164923655732},{"i":19936,"x":0.06508294492959976,"at":[0.06586254344000893,0.16599038333048338,0.014085090506648374],"projected":0.06584254344000892}]}
+
+stdout | tests/B15458/vince.test.ts > film: an unbroken sweep, opposite after withdrawal, then revisit and lose the same tool
+{"tier":"film","yaw":-1.4,"masks":[2,6],"events":["use.clippers.hair.vince","use.clippers.hair.vince","use.clippers.skin.vince"],"loops":["play","stop","play","stop"],"uid":"bought.1","taken":true,"temper":3}
+{"tier":"film","yaw":1.4,"masks":[4,6],"events":["use.clippers.hair.vince","use.clippers.hair.vince","use.clippers.skin.vince"],"loops":["play","stop","play","stop"],"uid":"bought.1","taken":true,"temper":3}
+
+ ✓ tests/B15458/vince.test.ts > film: an unbroken sweep, opposite after withdrawal, then revisit and lose the same tool 113ms
+ ✓ tests/B15458/vince.test.ts > physical centre has the legacy shape and still permits a new flank 13ms
+ ✓ tests/B15458/vince.test.ts > tonic clears the exact flank for reuse, then a new night clears it again 16ms
+ ✓ tests/B15458/vince.test.ts > legacy centre remains six fields; Sal's independently grown hair survives a Vince cut and repair 6ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  04:08:43
+   Duration  3.56s (transform 2.49s, setup 0ms, import 3.11s, tests 300ms, environment 0ms)
+
