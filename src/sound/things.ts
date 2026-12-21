@@ -466,6 +466,11 @@ export const stepPour = (world: World, ctx: Ctx): void => {
 export const DICE_SHAKE = { speedMps: 0.9, turns: 3, windowSeconds: 0.7, restSeconds: 1.2 } as const;
 
 interface HandMemory {
+  /** Only one real car ring. A new grip, hand or sound log starts a fresh gesture. */
+  ring?: {
+    item: Thing; side: "left" | "right"; tick: number; ready: number; p: Vec3;
+    axis?: Vec3; first: number; last: number; travel: number; turns: number;
+  };
   /** B15812: only a complete sleeping row can arm the very next tick. Reuse its five slots. */
   gather?: {
     cards: Thing[]; ids: string[]; tick: number; left: boolean; right: boolean;
@@ -580,6 +585,50 @@ const SET_DOWN: Readonly<Record<string, Readonly<Record<string, string>>>> = {
  */
 export const KEYS_HAND = { id: "keys.handle", once: 1.5, down: "keys.drop", stakeSeconds: 2.5 } as const;
 
+// The ring must travel back and forth in one grip, not merely move fast on a
+// reach. Count three reversals of strokes at least 4 cm long on the same axis.
+// Ignore pickup motion entirely; a pause or jump loses the partial gesture.
+function shakeKeys(world: World, ctx: Ctx, mem: HandMemory, t: Thing): SoundEvent | null {
+  const side = t.heldBy, tick = world.tick, hz = ctx.clock.tickHz;
+  if (!side || t.where !== "hand" || t.owner !== "You" || t.data?.path || t.data?.spot === "pot" ||
+      !canGather(world, side, t.id) || world.hands[side].grip !== "fist" || world.hands[side].gripBlend !== 1 ||
+      world.hands.more[side].awaitingOpen || world.hands[side === "left" ? "right" : "left"].holds === t.id ||
+      !Array.isArray(t.p) || t.p.length !== 3 || !t.p.every(Number.isFinite) || saidOf(world, t.id)) return null;
+  const r = mem.ring, pause = Math.round(KEYS_HAND.once * hz);
+  if (!r || r.item !== t || r.side !== side || r.tick !== tick - 1) {
+    mem.ring = { item: t, side, tick, ready: tick + pause, p: [...t.p], first: tick, last: tick, travel: 0, turns: 0 };
+    return null;
+  }
+  r.tick = tick;
+  const dx = t.p[0] - r.p[0], dy = t.p[1] - r.p[1], dz = t.p[2] - r.p[2];
+  r.p[0] = t.p[0]; r.p[1] = t.p[1]; r.p[2] = t.p[2];
+  if (tick < r.ready) return null;
+  const d = Math.hypot(dx, dy, dz);
+  if (tick - r.last > 0.12 * hz || tick - r.first > 0.7 * hz || d > 0.06) r.axis = undefined;
+  if (d > 0.06 || d * hz < 0.9) return null;
+  if (!r.axis) {
+    r.axis = [dx / d, dy / d, dz / d];
+    r.first = r.last = tick;
+    r.turns = 0;
+    r.travel = d;
+    return null;
+  }
+  const along = dx * r.axis[0] + dy * r.axis[1] + dz * r.axis[2];
+  if (Math.abs(along) * hz < 0.9) return null;
+  r.last = tick;
+  if (r.travel * along >= 0) {
+    r.travel += along;
+    return null;
+  }
+  r.turns = Math.abs(r.travel) >= 0.04 ? r.turns + 1 : 0;
+  r.travel = along;
+  if (r.turns < 3) return null;
+  r.axis = undefined;
+  r.ready = tick + pause;
+  if (soundedWithin(world.sound.events, KEYS_HAND.id, tick, pause)) return null;
+  return sounding(world, ctx, { id: KEYS_HAND.id, at: [...t.p] });
+}
+
 /** The latest placed drop within stakeSeconds decides: a home drop supersedes any older crossing. */
 export const keysDownHeard = (world: Readonly<World>, tickHz: number, purpose?: "stake"): boolean =>
   soundedWithin(world.sound.events, KEYS_HAND.down, world.tick, Math.round(KEYS_HAND.stakeSeconds * tickHz) + 1, purpose ?? true);
@@ -628,6 +677,7 @@ export const stepTaken = (world: World, ctx: Ctx): SoundEvent[] => {
   if (!mem) handMemory.set(log, (mem = { stacks: new Set(), cards: new Set(), vessels: new Set(), dice: new Map(), shookAt: -Infinity, back: new Set() }));
   const list = world.things?.list;
   if (!Array.isArray(list)) {
+    delete mem.ring;
     delete mem.board;
     delete mem.gather;
     mem.stacks.clear();
@@ -742,6 +792,10 @@ export const stepTaken = (world: World, ctx: Ctx): SoundEvent[] => {
           if (row) written.push(row);
         }
         mem.vessels.add(t.id);
+        if (live && t.kind === "keys" && t.id === "keys") {
+          const row = shakeKeys(world, ctx, mem, t);
+          if (row) written.push(row);
+        }
       } else if (mem.vessels.has(t.id)) {
         // Still on its way (falling, or carried home along a path): wait. Anywhere but at rest on the table it is
         // not "set down" (the floor, a man's hand, gone, lying, broken), and a coming down the table SAID on this
@@ -782,6 +836,7 @@ export const stepTaken = (world: World, ctx: Ctx): SoundEvent[] => {
       was.way = v;
     }
   }
+  if (mem.ring && mem.ring.tick !== world.tick) delete mem.ring;
   // Missing, split, rejoined, transferred or already up: consume the old edge.
   const complete = !invalidBoard && slots === 0b11111;
   gather.left = complete && resting && canGather(world, "left", null);
