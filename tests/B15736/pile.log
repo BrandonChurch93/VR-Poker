@@ -1,0 +1,12 @@
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/B15732/pile.test.ts
+
+
+ RUN  v4.1.12 [checkout]
+
+ ✓  unit  tests/B15732/pile.test.ts (7 tests) 41ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  23:16:43
+   Duration  2.47s (transform 1.74s, setup 0ms, import 2.26s, tests 41ms, environment 0ms)

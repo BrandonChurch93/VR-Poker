@@ -1,0 +1,17 @@
+> vr-poker@0.0.0 test
+> vitest run tests/B15726/pending.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose
+
+
+ RUN  v4.1.12 [checkout]
+
+ ✓  unit  tests/B15726/pending.test.ts > one fresh gesture unblocks pending Sit in the press; burst never duplicates the master 135ms
+ ✓  unit  tests/B15726/pending.test.ts > a refused nudge waits for another trusted press, even if the original is still pending 7ms
+ ✓  unit  tests/B15726/pending.test.ts > pending Sit ignores untrusted, repeat, XR, hidden and context loss; normal completion opens once 6ms
+ ✓  unit  tests/B15726/pending.test.ts > late gesture completion after stand cannot reopen sound or arm the former watcher 7ms
+ ✓  unit  tests/B15726/pending.test.ts > new seat recovers a refused automatic undo of a late suspend from the previous visit 5ms
+ ✓  unit  tests/B15726/pending.test.ts > a later external suspension is not a pending start or owned pause 5ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  23:16:37
+   Duration  2.84s (transform 2.00s, setup 0ms, import 2.52s, tests 166ms, environment 0ms)
