@@ -2,7 +2,10 @@
 // hiding the page or losing WebGL pauses the clock that owns speech and the room's sounds.
 export function watchSeatVisibility(
   desktop: () => boolean,
-  visibility: ((hidden: boolean) => Promise<boolean>) & { retryStart?: () => Promise<boolean> },
+  visibility: ((hidden: boolean) => Promise<boolean>) & {
+    retryStart?: () => Promise<boolean>;
+    needsGesture?: () => boolean;
+  },
   context?: { canvas: EventTarget; lost: () => boolean },
 ): () => void {
   const visit = new AbortController();
@@ -23,7 +26,8 @@ export function watchSeatVisibility(
     });
   };
   const press = (event: Event) => {
-    if (retry && event.isTrusted && !paused()) sync(true);
+    if (!event.isTrusted || ("repeat" in event && event.repeat) || paused() || !desktop()) return;
+    if (retry || visibility.needsGesture?.()) sync(true);
   };
   const changed = () => sync();
   document.addEventListener("visibilitychange", changed, { signal });
