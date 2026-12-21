@@ -1,0 +1,206 @@
+{
+  "label": "grip",
+  "tick": 1954,
+  "stateTick": 1955,
+  "where": "hand",
+  "heldBy": "left",
+  "holds": "bought.1",
+  "can": [
+    -0.6120397,
+    1.2047759,
+    0.2183419
+  ],
+  "Vince": [
+    -0.5504,
+    0.79,
+    0.1689
+  ],
+  "kept": [
+    {
+      "id": "bought.1",
+      "man": "Vince",
+      "since": 1954,
+      "away": false,
+      "source": [
+        -0.6120397,
+        1.2047759,
+        0.2183419
+      ],
+      "p": [
+        -0.45872514480183546,
+        0.79,
+        -0.3212028043565858
+      ],
+      "slot": 0,
+      "overflow": {
+        "id": "made.48",
+        "kind": "firecracker",
+        "made": "made.48"
+      }
+    }
+  ],
+  "ordinary": [
+    "bought.1",
+    "made.1",
+    "made.2",
+    "made.3",
+    "made.4",
+    "made.5",
+    "made.6",
+    "made.7",
+    "made.8",
+    "made.9",
+    "made.10",
+    "made.11",
+    "made.12",
+    "made.13",
+    "made.14",
+    "made.15",
+    "made.16",
+    "made.17",
+    "made.18",
+    "made.19",
+    "made.20",
+    "made.21",
+    "made.22",
+    "made.23",
+    "made.24",
+    "made.25",
+    "made.26",
+    "made.27",
+    "made.28",
+    "made.29",
+    "made.30",
+    "made.31",
+    "made.32",
+    "made.33",
+    "made.34",
+    "made.35",
+    "made.36",
+    "made.37",
+    "made.38",
+    "made.39",
+    "made.40",
+    "made.41",
+    "made.42",
+    "made.43",
+    "made.44",
+    "made.45",
+    "made.46",
+    "made.47"
+  ],
+  "tier": "film",
+  "W": 960,
+  "H": 540,
+  "samples": 16,
+  "ids": [
+    "bought.1",
+    "made.1",
+    "made.2",
+    "made.3",
+    "made.4",
+    "made.5",
+    "made.6",
+    "made.7",
+    "made.8",
+    "made.9",
+    "made.10",
+    "made.11",
+    "made.12",
+    "made.13",
+    "made.14",
+    "made.15",
+    "made.16",
+    "made.17",
+    "made.18",
+    "made.19",
+    "made.20",
+    "made.21",
+    "made.22",
+    "made.23",
+    "made.24",
+    "made.25",
+    "made.26",
+    "made.27",
+    "made.28",
+    "made.29",
+    "made.30",
+    "made.31",
+    "made.32",
+    "made.33",
+    "made.34",
+    "made.35",
+    "made.36",
+    "made.37",
+    "made.38",
+    "made.39",
+    "made.40",
+    "made.41",
+    "made.42",
+    "made.43",
+    "made.44",
+    "made.45",
+    "made.46",
+    "made.47"
+  ],
+  "view": {
+    "from": [
+      0,
+      1.2,
+      0.8999999999999999
+    ],
+    "aim": [
+      -0.8268,
+      0.7367,
+      0.581
+    ],
+    "up": [
+      0,
+      1,
+      0
+    ],
+    "fovDegrees": 70
+  },
+  "bounds": [
+    664,
+    5,
+    749,
+    120
+  ],
+  "box": {
+    "min": [
+      -0.6415768072899188,
+      1.1136455063915665,
+      0.17458633731460974
+    ],
+    "max": [
+      -0.5836015536525078,
+      1.293927035426523,
+      0.2545569546738431
+    ]
+  },
+  "triangles": 25957874,
+  "calls": 7057,
+  "standins": [],
+  "camera": [
+    0,
+    1.2,
+    0.8999999999999999
+  ],
+  "canCenter": [
+    -0.6125891804712134,
+    1.2037862709090448,
+    0.2145716459942264
+  ],
+  "diff": {
+    "changed": 0,
+    "inside": 0,
+    "high": 0,
+    "range": [
+      960,
+      540,
+      -1,
+      -1
+    ]
+  }
+}

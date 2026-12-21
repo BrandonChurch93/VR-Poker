@@ -1,0 +1,36 @@
+2026-12-21T10:07:53,559787370-07:00
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11949989888 14177812480  46% /
+0af3f6419aff512098280419ce3f97e7a6f5c64b
+2777f921b242bfb9a8565c1b3566824dddb2e587
+5a7e305471ad24abd21dfc0ea6d3367968fc6dbe3b78808b04974d80732c8737  public/assets/men/donnie-body.film.glb
+80c11c2fc05b16ee82b53ff1ce3bfca26d7f79ec06629015b2f0c73958d35327  public/assets/men/donnie-head.film.glb
+e173dd0daae5b4510e950cfd788098faef8c12c88d55c11b00e3438412981162  public/assets/men/sal-body.film.glb
+a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351  public/assets/men/sal-head.film.glb
+61eb41df97b45f790b5b9bff88ea70a9288e5a5c07bcb204dbf1a563de1bd5b7  public/assets/men/vince-body.film.glb
+29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843  public/assets/men/vince-head.film.glb
+c8d90b8317ce9a315d0cb4812208e1b53202bf79a56c857696901133f2e99ea4  tests/shop.vincekeeps.test.ts
+b7a0962795312657a180ebdeb2e5b050eafff19126148034fcd93a65b38b9bba  tests/shop.spray-aim.ts
+3f8b0bfb37ca22f929fee3bc3b40cd06cb388130b42085002c976e8a3fa4b310  out/work/run.mjs
+be3296fbc7c9e506311f1ecd25f02e37f432b037e5bc84cace197548282621a9  out/work/observe.ts
+15
+source 0af3f6419aff512098280419ce3f97e7a6f5c64b 2777f921b242bfb9a8565c1b3566824dddb2e587 159.0.8154.6 film 960 540
+2026-12-21T17:08:00.614Z stock 1942 48 hand
+2026-12-21T17:08:00.655Z sample {"label":"grip","tick":1954,"stateTick":1955,"where":"hand","heldBy":"left","holds":"bought.1","can":[-0.6120397,1.2047759,0.2183419],"Vince":[-0.5504,0.79,0.1689],"kept":[{"id":"bought.1","man":"Vince","since":1954,"away":false,"source":[-0.6120397,1.2047759,0.2183419],"p":[-0.45872514480183546,0.79,-0.3212028043565858],"slot":0,"overflow":{"id":"made.48","kind":"firecracker","made":"made.48"}}],"ordinary":["bought.1","made.1","made.2","made.3","made.4","made.5","made.6","made.7","made.8","made.9","made.10","made.11","made.12","made.13","made.14","made.15","made.16","made.17","made.18","made.19","made.20","made.21","made.22","made.23","made.24","made.25","made.26","made.27","made.28","made.29","made.30","made.31","made.32","made.33","made.34","made.35","made.36","made.37","made.38","made.39","made.40","made.41","made.42","made.43","made.44","made.45","made.46","made.47"]}
+2026-12-21T17:08:00.721Z sample {"label":"catch","tick":2002,"stateTick":2003,"where":"away","heldBy":null,"holds":null,"can":[-0.6120397,1.2047759,0.2183419],"Vince":[-0.7149,0.8789,-0.0415],"kept":[{"id":"bought.1","man":"Vince","since":1954,"away":true,"source":[-0.6120397,1.2047759,0.2183419],"p":[-0.45872514480183546,0.79,-0.3212028043565858],"slot":0,"overflow":{"id":"made.48","kind":"firecracker","made":"made.48"}}],"ordinary":["made.1","made.2","made.3","made.4","made.5","made.6","made.7","made.8","made.9","made.10","made.11","made.12","made.13","made.14","made.15","made.16","made.17","made.18","made.19","made.20","made.21","made.22","made.23","made.24","made.25","made.26","made.27","made.28","made.29","made.30","made.31","made.32","made.33","made.34","made.35","made.36","made.37","made.38","made.39","made.40","made.41","made.42","made.43","made.44","made.45","made.46","made.47","made.48"]}
+2026-12-21T17:08:00.820Z sample {"label":"rail","tick":2070,"stateTick":2071,"where":"away","heldBy":null,"holds":null,"can":[-0.6120397,1.2047759,0.2183419],"Vince":[-0.5504,0.79,0.1689],"kept":[{"id":"bought.1","man":"Vince","since":1954,"away":true,"source":[-0.6120397,1.2047759,0.2183419],"p":[-0.45872514480183546,0.79,-0.3212028043565858],"slot":0,"overflow":{"id":"made.48","kind":"firecracker","made":"made.48"}}],"ordinary":["made.1","made.2","made.3","made.4","made.5","made.6","made.7","made.8","made.9","made.10","made.11","made.12","made.13","made.14","made.15","made.16","made.17","made.18","made.19","made.20","made.21","made.22","made.23","made.24","made.25","made.26","made.27","made.28","made.29","made.30","made.31","made.32","made.33","made.34","made.35","made.36","made.37","made.38","made.39","made.40","made.41","made.42","made.43","made.44","made.45","made.46","made.47","made.48"]}
+2026-12-21T17:08:05.331Z sample {"label":"return","tick":5824,"stateTick":5825,"where":"away","heldBy":null,"holds":null,"can":[-0.6120397,1.2047759,0.2183419],"Vince":[-0.5504,0.79,0.1689],"back":[{"id":"bought.1","p":[-0.45479996880050855,1.03,0.13956343519332465],"v":[0.8269090341827428,2.6068409090909097,1.0189755723757734]}],"ordinary":["made.1","made.2","made.3","made.4","made.5","made.6","made.7","made.8","made.9","made.10","made.11","made.12","made.13","made.14","made.15","made.16","made.17","made.18","made.19","made.20","made.21","made.22","made.23","made.24","made.25","made.26","made.27","made.28","made.29","made.30","made.31","made.32","made.33","made.34","made.35","made.36","made.37","made.38","made.39","made.40","made.41","made.42","made.43","made.44","made.45","made.46","made.47","made.48"]}
+2026-12-21T17:08:05.362Z sample {"label":"air","tick":5836,"stateTick":5837,"where":"air","heldBy":null,"holds":null,"can":[-0.289762267545657,1.3469931818181822,0.34293451852651247],"Vince":[-0.5504,0.79,0.1689],"ordinary":["bought.1","made.1","made.2","made.3","made.4","made.5","made.6","made.7","made.8","made.9","made.10","made.11","made.12","made.13","made.14","made.15","made.16","made.17","made.18","made.19","made.20","made.21","made.22","made.23","made.24","made.25","made.26","made.27","made.28","made.29","made.30","made.31","made.32","made.33","made.34","made.35","made.36","made.37","made.38","made.39","made.40","made.41","made.42","made.43","made.44","made.45","made.46","made.47"]}
+2026-12-21T17:08:05.365Z route.json 13828 63af7dbece56154c86d6954c7f9d535f61aa1ce578fe88341eb6133da884dc85
+2026-12-21T17:08:11.130Z built film {"from":[0,1.2,0.8999999999999999],"aim":[-0.8268,0.7367,0.581],"up":[0,1,0],"fovDegrees":70} []
+2026-12-21T17:08:57.411Z grip-1954.png 816147 55686ce43286ad658ce360b695bacdea5ead010ff5716cda1d71467dbd31a969
+2026-12-21T17:09:26.931Z diff grip-1954 {"changed":0,"inside":0,"high":0,"range":[960,540,-1,-1]}
+2026-12-21T17:09:26.931Z grip-1954.json 2987 7205cdab0f79b27620a70dc20d7eabbca64f7d2f7af87a32557f7c2c1f665209
+2026-12-21T17:09:56.275Z catch-2002.png 820569 0ff2a3855102151254e9ac07cfdf8d3a95b8c28ceff517da83b1268f54628388
+2026-12-21T17:10:24.870Z diff catch-2002 {"changed":3536,"inside":3520,"high":2642,"range":[705,145,755,249]}
+2026-12-21T17:10:24.871Z catch-2002.json 2998 8940d43c3cda1581fb403131a8f3f2016f4729792eb89fc00381330b19830271
+2026-12-21T17:10:24.971Z invalid return 48 false
+2026-12-21T17:10:53.784Z rail-2070.png 811268 07d1a25f5e7cfb9e1d49e663aed4c94335fae1f5217be11a3884f19e5238d0a4
+2026-12-21T17:11:22.506Z diff rail-2070 {"changed":821,"inside":821,"high":587,"range":[852,220,895,270]}
+2026-12-21T17:11:22.510Z rail-2070.json 2994 cfe9aa420b90088353d1d095df5cd4415ea616d21820ce831ad25c04282fc3ac
+2026-12-21T10:11:22,879707850-07:00
