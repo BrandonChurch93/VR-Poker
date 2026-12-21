@@ -256,6 +256,8 @@ export interface TablePort {
    * head; a table that has no such reading leaves this out, and the tool is taken toward the middle of his head.
    */
   headEggOf?(world: Readonly<World>, man: "Donnie" | "Vince" | "Sal"): { p: Vec3; q: Quat; half: Vec3 } | null;
+  /** Preview the table's upright clipper solid without moving a thing or writing carry history. */
+  clearClippers?(world: Readonly<World>, shape: ThingShape, at: Vec3): Vec3;
   /** Proposed dart or ball flight against this tick's solids. No movement or collision events. */
   clearThrowArc?(world: Readonly<World>, shape: ThingShape, from: Vec3, velocity: Vec3, dt: number, substeps: number): boolean;
   /**

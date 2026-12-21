@@ -509,7 +509,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
   };
 
   /** Steps one hand. Returns true when nothing of it changed this tick and the step was skipped. */
-  const stepHand = (world: World, side: HandSide, input: HandInput, tick: number, ctx: Ctx, dice: ThingShape[], xrWatchBlocked?: boolean): boolean => {
+  const stepHand = (world: World, side: HandSide, input: HandInput, tick: number, ctx: Ctx, dice: ThingShape[], xrWatchBlocked?: boolean, desktop = false): boolean => {
     const st: HandState = world.hands[side];
     const m: HandMore = moreOf(world)[side];
     const wasTracked = st.tracked;
@@ -1213,6 +1213,34 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     const opening = liveGlass && letGo && was.holds !== null && port.shape(world, was.holds)?.kind === "glass";
     const cutBack = recovering && toward !== m.real.p && dist(kept.p, curWristP) > most - CATCH_UP_ROOM_M;
     kept = shorten(kept, offsets, (liveGlass && glass) || opening || following);
+    // The table carries the clippers as a broad upright solid. Its correction
+    // used to move just the casing through the curled fingers. Solve for the
+    // clay wrist before publishing the grip; never move the measured source.
+    if (desktop && heldShape?.kind === "clippers" && port.clearClippers && m.thingInHand &&
+        st.holds === heldShape.id && input.holds === st.holds && st.gripBlend === 1 &&
+        !recovering && !m.recoveryStep && !m.awaitingOpen && !m.shown) {
+      const lever = rot(tidyQ(m.real.q), m.thingInHand.p);
+      const home: Vec3 = [0, ctx.config.seat.eyeHeightM, ctx.config.seat.tableDiameterM / 2 + 0.3];
+      const shoulder = add(shoulderOf(side, ctx.config), sub(world.hands.head.p, home));
+      const arm = SLEEVE.upperArmM + SLEEVE.forearmM;
+      const step = T.recoveryMetresPerSecond / hz;
+      const within = (p: Vec3, from: Vec3, limit: number) =>
+        dist(p, from) <= limit ? p : add(from, scale(norm(sub(p, from)), limit - CATCH_UP_ROOM_M));
+      let p = kept.p;
+      // A clearance move may itself meet a finger stop or the arm limit.
+      // Accept only a joint solution. The table still owns the final carry,
+      // including its round-the-head path if no such solution is available.
+      for (let i = 0; i < 8; i++) {
+        const center = tidy3(add(tidy3(p), lever));
+        const clear = port.clearClippers(world, heldShape, center);
+        if (dist(center, clear) <= CATCH_UP_ROOM_M && dist(p, shoulder) <= arm && dist(p, curWristP) <= step) {
+          if (i) kept = { ...kept, p, moved: true };
+          break;
+        }
+        const next = within(within(add(p, sub(clear, center)), shoulder, arm), curWristP, step);
+        p = keepOut(next, offsets, layout.feltY, layout.tableRadius, solids, rail).p;
+      }
+    }
     st.wrist = { p: tidy3(kept.p), q: tidyQ(m.real.q) };
     m.lag = tidy(dist(kept.p, m.real.p));
     if ((opening || following) && !kept.by && Math.hypot(kept.p[0] - m.real.p[0], kept.p[2] - m.real.p[2]) > CATCH_UP_ROOM_M) m.glassLag = true;
@@ -1580,7 +1608,8 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       let allSkipped = true;
       const dice = port.settledOnTable ? (port.settledDice?.(world) ?? port.all(world, "aim").filter(t =>
         t.kind === "die" && t.where === "table" && port.settledOnTable!(world, t.id))) : [];
-      for (const side of HAND_SIDES) if (!stepHand(world, side, inputs.hands[side], safeTick, ctx, dice, inputs.xrWatchBlocked)) allSkipped = false;
+      const desktop = inputs.desktopFovYDegrees !== undefined && inputs.stereoView === undefined && !more.bodyWithHead;
+      for (const side of HAND_SIDES) if (!stepHand(world, side, inputs.hands[side], safeTick, ctx, dice, inputs.xrWatchBlocked, desktop)) allSkipped = false;
       // the place named is written on the tick the hand let the thing go; named on any other tick (nothing held, the
       // thing still held, another thing taken, or a place that is no pair of numbers on the table) it is dropped and
       // counted (more.sentToDropped: absent until the first one)
