@@ -1,0 +1,19 @@
+{
+  "attempt": 1,
+  "outcome": "partial",
+  "commit": "981a624b62ec217424b41c3783741d216dd2ef9c",
+  "tree": "7e43c6d674a41e17494910ee9b562d8638404e86",
+  "siteSha256": "2e1c7109f262563905c53c79b119e74f4f53eda97e0374f96dd226d7f0c4c31e",
+  "pinSha256": "2d8197a4157f4fae89633537c7b41487e9083f5a04a5ebc7955e4abd7e6af26f",
+  "driverSha256": "9a7dd7e44cafee04cc373b7392bc4d6dbde4e07fb77dab885ebd4f14a3c68f92",
+  "panelSha256": "2a6b513d9cb06941b31eaf64a6880a352ad2f5399faf706015531d9229e0922c",
+  "graphics": "NVIDIA Tesla T4",
+  "blankPageReadbackPassed": true,
+  "preflightSeconds": 9.438,
+  "elapsedSeconds": 15.398,
+  "driverExitCode": 1,
+  "collectionError": "FileNotFoundError",
+  "firstHandCheckpointRecovered": false,
+  "gameplayImagesRecovered": 0,
+  "handsVerified": 0
+}
