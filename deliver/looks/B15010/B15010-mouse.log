@@ -1,0 +1,25 @@
+
+ RUN  v4.1.12 /home/user/workspace/pots-b15010
+
+stdout | tests/mouse-noticed/third-loss.test.ts > Mouse: Donnie notices the third lost pot, not the third fan release
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/mouse-noticed/third-loss.test.ts > Mouse: Donnie notices the third lost pot, not the third fan release > first folded pot: no showdown-loss remark
+Mouse losses {"samples":8087,"ante":[4071],"pushed":[4071],"folds":[5617],"crossed":[5617],"pots":[[1,8086,["Vince"],160]],"lines":[]}
+
+stdout | tests/mouse-noticed/third-loss.test.ts > Mouse: Donnie notices the third lost pot, not the third fan release > second folded pot: no early streak remark
+Mouse losses {"samples":14235,"ante":[4071,9485],"pushed":[4071,9485],"folds":[5617,10833],"crossed":[5617,10833],"pots":[[1,8086,["Vince"],160],[2,14234,["Vince"],250]],"lines":[]}
+
+stdout | tests/mouse-noticed/third-loss.test.ts > Mouse: Donnie notices the third lost pot, not the third fan release > third folded pot: Donnie speaks B3.09 from settlement
+Mouse losses {"samples":20107,"ante":[4071,9485,15529],"pushed":[4071,9485,15529],"folds":[5617,10833,16894],"crossed":[5617,10833,16894],"pots":[[1,8086,["Vince"],160],[2,14234,["Vince"],250],[3,18818,["Donnie"],110]],"lines":[["B3.m03","B3.09","Donnie",18818,19942,20106]]}
+
+ ✓ |unit| tests/mouse-noticed/third-loss.test.ts (3 tests) 33638ms
+     ✓ first folded pot: no showdown-loss remark  13795ms
+     ✓ second folded pot: no early streak remark  10303ms
+     ✓ third folded pot: Donnie speaks B3.09 from settlement  9034ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  00:32:46
+   Duration  37.31s (transform 2.77s, setup 0ms, import 3.51s, tests 33.64s, environment 0ms)
+

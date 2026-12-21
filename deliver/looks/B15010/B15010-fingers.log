@@ -1,0 +1,29 @@
+
+ RUN  v4.1.12 /home/user/workspace/pots-b15010
+
+stdout | tests/B15010/finger-payouts.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/B15010/finger-payouts.test.ts > finger 'call', seed 1060: from ante through the next hand
+{"seed":1060,"style":"call","samples":19628,"reads":[[689,"push 1"],[2179,"push 1"],[3146,"knock"],[4323,"push 2"],[5161,"show"],[7115,"push 1"],[8569,"push 1"],[10513,"knock"],[11669,"push 2"],[12342,"show"],[14113,"push 1"],[15542,"push 1"],[16227,"knock"],[17406,"push 2"],[18103,"show"],[19627,"push 1"]],"pots":[[1,5584,["You"],160],[2,12791,["You"],160],[3,18433,["You"],160]],"ends":[[6328,320],[13528,440],[19104,560]],"nextAnte":19627,"cash":550,"lines":[["B2.m01","B2.01","Sal",5584,6030,6190],["B2.m01","B2.02","Donnie",5584,6181,6314],["B2.m01","B2.03","Vince",5584,6359,6474],["B2.m03","B2.12","Sal",12791,13154,13388],["B2.m03","B2.13","Donnie",12791,13400,13516],["B2.m03","B2.14","Vince",12791,13561,13638],["B2.m03","B2.r01","Sal",12791,13741,13823],["B2.m04","B2.15","Sal",18433,18736,18964]],"plays":[["B2.01",6030],["B2.02",6181],["B2.03",6359],["B2.12",13154],["B2.13",13400],["B2.14",13561],["B2.r01",13741],["B2.15",18736]]}
+
+stdout | tests/B15010/finger-payouts.test.ts > finger 'call', seed 67: from ante through the next hand
+{"seed":67,"style":"call","samples":6265,"reads":[[803,"push 1"],[2393,"push 1"],[3109,"knock"],[4186,"push 2"],[4598,"show"],[6264,"push 1"]],"pots":[[1,4698,["Donnie"],100]],"ends":[[5700,160]],"nextAnte":6264,"cash":150,"lines":[["B3.m02","B3.05","Sal",4698,5234,5561],["B3.m02","B3.07","Vince",4698,5606,5740]],"plays":[["B3.05",5234],["B3.07",5606]]}
+
+stdout | tests/B15010/finger-payouts.test.ts > finger 'fold', seed 2: from ante through the next hand
+{"seed":2,"style":"fold","samples":20231,"reads":[[3944,"push 1"],[5339,"cards_past_line"],[9215,"push 1"],[10584,"cards_past_line"],[15115,"push 1"],[16474,"cards_past_line"],[20230,"push 1"]],"pots":[[1,7949,["Vince"],160],[2,13964,["Vince"],250],[3,18398,["Donnie"],110]],"ends":[[8472,190],[14492,180],[19660,170]],"nextAnte":20230,"cash":160,"lines":[["B3.m03","B3.09","Donnie",18398,19522,19686]],"plays":[["B3.09",19522]]}
+
+stdout | tests/B15010/finger-payouts.test.ts > finger 'check', seed 52615: from ante through the next hand
+{"seed":52615,"style":"check","samples":12265,"reads":[[663,"push 1"],[1774,"knock"],[2772,"knock"],[3712,"knock"],[4459,"show"],[6225,"push 1"],[7675,"knock"],[9084,"knock"],[9977,"knock"],[10542,"show"],[12264,"push 1"]],"pots":[[1,5035,["You"],40],[2,10872,["You"],40]],"ends":[[5620,230],[11532,260]],"nextAnte":12264,"cash":250,"lines":[["B2.m01","B2.01","Sal",5035,5323,5483],["B2.m01","B2.02","Donnie",5035,5474,5607],["B2.m01","B2.03","Vince",5035,5652,5767],["B2.m02","B2.04","Donnie",10872,11393,11473]],"plays":[["B2.01",5323],["B2.02",5474],["B2.03",5652],["B2.04",11393]]}
+
+ ✓ |unit| tests/B15010/finger-payouts.test.ts (4 tests) 83517ms
+   ✓ finger 'call', seed 1060: from ante through the next hand  36869ms
+   ✓ finger 'call', seed 67: from ante through the next hand  9983ms
+   ✓ finger 'fold', seed 2: from ante through the next hand  17891ms
+   ✓ finger 'check', seed 52615: from ante through the next hand  18694ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  00:33:49
+   Duration  89.93s (transform 5.10s, setup 0ms, import 6.14s, tests 83.52s, environment 0ms)
+
