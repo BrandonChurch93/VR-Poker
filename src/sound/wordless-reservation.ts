@@ -10,11 +10,14 @@ import { firstSpeech } from "../talk/system";
 // initial stepped face interval, not the duration of a whole gesture.
 // Already due queue entries can still be waiting for the floor.
 export function speechReserved(w: Readonly<World>, man: ManName, c: ShowcaseConfig,
-  extra: readonly FirstSpeech[] = []): boolean {
+  extra: readonly FirstSpeech[] = [], burstEndFrame = 0): boolean {
   const end = w.tick + Math.ceil(c.clock.tickHz / c.faces.stepHz);
   const blocks = ({ lineId, due }: FirstSpeech) => {
     const line = LINE.get(lineId);
-    return line?.kind === "line" && line.speaker === man && Number.isSafeInteger(due) && due + 1 <= end;
+    // The published draw, not the simulation stamp, takes the floor.
+    // Exact contact with the end of a measured burst leaves it whole.
+    return line?.kind === "line" && line.speaker === man && Number.isSafeInteger(due) &&
+      (due + 1 <= end || (due + 1 - w.tick) * 48000 < burstEndFrame * c.clock.tickHz);
   };
   return firstSpeech(w).some(blocks) || extra.some(blocks) ||
     w.talk.coming.some(l => l.what === "line" && l.cutTick === null && l.speaker === man &&
