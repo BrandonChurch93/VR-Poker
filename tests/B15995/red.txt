@@ -1,0 +1,102 @@
+RUN  v4.1.12 /home/user/workspace/cut
+
+stdout | tests/B15995/refused-cut.test.ts > refused 3652
+{"mode":"refused","tick":3652,"removedAt":null,"pre":{"connected":true,"stopped":null,"path":true},"beforeDraw":true,"afterStop":1.0833333333333346}
+
+stdout | tests/B15995/refused-cut.test.ts > refused 3653
+{"mode":"refused","tick":3653,"removedAt":null,"pre":{"connected":true,"stopped":null,"path":true},"beforeDraw":true,"afterStop":1.0833333333333346}
+
+stdout | tests/B15995/refused-cut.test.ts > refused 3663
+{"mode":"refused","tick":3663,"removedAt":null,"pre":{"connected":true,"stopped":null,"path":true},"beforeDraw":true,"afterStop":1.0833333333333346}
+
+stdout | tests/B15995/refused-cut.test.ts > refused 3664
+{"mode":"refused","tick":3664,"removedAt":3664,"pre":{"connected":false,"stopped":1.0000000000000013,"path":false},"beforeDraw":false,"afterStop":1.0000000000000013}
+
+stdout | tests/B15995/refused-cut.test.ts > external 3663
+{"mode":"external","tick":3663,"removedAt":null,"pre":{"connected":true,"stopped":1.066666666666668,"path":true},"beforeDraw":true,"afterStop":1.066666666666668}
+
+stdout | tests/B15995/refused-cut.test.ts > hidden 3663
+{"mode":"hidden","tick":3663,"removedAt":null,"pre":{"connected":true,"stopped":null,"path":true},"beforeDraw":true,"afterStop":1.0833333333333346}
+
+stdout | tests/B15995/refused-cut.test.ts > pending 3663
+{"mode":"pending","tick":3663,"removedAt":null,"pre":{"connected":true,"stopped":null,"path":true},"beforeDraw":true,"afterStop":1.0833333333333346}
+
+stdout | tests/B15995/refused-cut.test.ts > noStop 3663
+{"mode":"noStop","tick":3663,"removedAt":null,"pre":{"connected":true,"stopped":null,"path":true},"beforeDraw":true,"afterStop":null}
+
+stdout | tests/B15995/refused-cut.test.ts > noStop 3664
+{"mode":"noStop","tick":3664,"removedAt":3664,"pre":{"connected":false,"stopped":1.0000000000000013,"path":false},"beforeDraw":false,"afterStop":1.0000000000000013}
+
+stdout | tests/B15995/refused-cut.test.ts > held 3663
+{"mode":"held","tick":3663,"removedAt":null,"pre":{"connected":true,"stopped":null,"path":true},"beforeDraw":true,"afterStop":1.0833333333333346}
+
+stdout | tests/B15995/refused-cut.test.ts > reuse 3663
+{"mode":"reuse","tick":3663,"removedAt":null,"pre":{"connected":true,"stopped":null,"path":true},"beforeDraw":true,"afterStop":1.066666666666668}
+
+stdout | tests/B15995/refused-cut.test.ts > seek 3653
+{"mode":"seek","tick":3653,"removedAt":null,"pre":{"connected":true,"stopped":null,"path":true},"beforeDraw":true,"afterStop":null}
+
+stdout | tests/B15995/refused-cut.test.ts > seek 3654
+{"mode":"seek","tick":3654,"removedAt":3654,"pre":{"connected":false,"stopped":1.0000000000000013,"path":false},"beforeDraw":false,"afterStop":1.0000000000000013}
+
+ ❯  unit  tests/B15995/refused-cut.test.ts (13 tests | 3 failed) 219ms
+   ✓ refused 3652 171ms
+   × refused 3653 10ms
+   × refused 3663 4ms
+   × refused 3664 4ms
+   ✓ external 3663 3ms
+   ✓ hidden 3663 4ms
+   ✓ pending 3663 2ms
+   ✓ noStop 3663 2ms
+   ✓ noStop 3664 3ms
+   ✓ held 3663 4ms
+   ✓ reuse 3663 3ms
+   ✓ seek 3653 3ms
+   ✓ seek 3654 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/B15995/refused-cut.test.ts > refused 3653
+ FAIL   unit  tests/B15995/refused-cut.test.ts > refused 3663
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/B15995/refused-cut.test.ts:122:25
+    120|   expect(JSON.stringify(log)).toBe(snapshot);
+    121|   console.log(JSON.stringify({mode,tick,removedAt,pre,beforeDraw,after…
+    122|   expect(pre.connected).toBe(!retire);
+       |                         ^
+    123|   expect(pre.path).toBe(!retire);
+    124|   expect(beforeDraw).toBe(!retire);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL   unit  tests/B15995/refused-cut.test.ts > refused 3664
+AssertionError: expected 3664 to be 3653 // Object.is equality
+
+- Expected
++ Received
+
+- 3653
++ 3664
+
+ ❯ tests/B15995/refused-cut.test.ts:126:23
+    124|   expect(beforeDraw).toBe(!retire);
+    125|   if (retire) {
+    126|     expect(removedAt).toBe(mode === "seek" ? 3654 : mode === "noStop" …
+       |                       ^
+    127|     expect(pre.stopped).toBe(frozen);
+    128|     expect(donor.stopped).toBe(frozen);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 10 passed (13)
+   Start at  08:52:15
+   Duration  943ms (transform 305ms, setup 0ms, import 529ms, tests 219ms, environment 0ms)

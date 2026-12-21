@@ -1,0 +1,47 @@
+RUN  v4.1.12 /home/user/workspace/cut
+
+stdout | tests/B15995/refused-cut.test.ts > refused 3652
+{"mode":"refused","tick":3652,"removedAt":null,"pre":{"connected":true,"stopped":null,"path":true},"beforeDraw":true,"afterStop":1.0833333333333346}
+
+stdout | tests/B15995/refused-cut.test.ts > refused 3653
+{"mode":"refused","tick":3653,"removedAt":3653,"pre":{"connected":false,"stopped":1.0000000000000013,"path":false},"beforeDraw":false,"afterStop":1.0000000000000013}
+
+stdout | tests/B15995/refused-cut.test.ts > refused 3663
+{"mode":"refused","tick":3663,"removedAt":3653,"pre":{"connected":false,"stopped":1.0000000000000013,"path":false},"beforeDraw":false,"afterStop":1.0000000000000013}
+
+stdout | tests/B15995/refused-cut.test.ts > refused 3664
+{"mode":"refused","tick":3664,"removedAt":3653,"pre":{"connected":false,"stopped":1.0000000000000013,"path":false},"beforeDraw":false,"afterStop":1.0000000000000013}
+
+stdout | tests/B15995/refused-cut.test.ts > external 3663
+{"mode":"external","tick":3663,"removedAt":null,"pre":{"connected":true,"stopped":1.066666666666668,"path":true},"beforeDraw":true,"afterStop":1.066666666666668}
+
+stdout | tests/B15995/refused-cut.test.ts > hidden 3663
+{"mode":"hidden","tick":3663,"removedAt":null,"pre":{"connected":true,"stopped":null,"path":true},"beforeDraw":true,"afterStop":1.0833333333333346}
+
+stdout | tests/B15995/refused-cut.test.ts > pending 3663
+{"mode":"pending","tick":3663,"removedAt":null,"pre":{"connected":true,"stopped":null,"path":true},"beforeDraw":true,"afterStop":1.0833333333333346}
+
+stdout | tests/B15995/refused-cut.test.ts > noStop 3663
+{"mode":"noStop","tick":3663,"removedAt":null,"pre":{"connected":true,"stopped":null,"path":true},"beforeDraw":true,"afterStop":null}
+
+stdout | tests/B15995/refused-cut.test.ts > noStop 3664
+{"mode":"noStop","tick":3664,"removedAt":3664,"pre":{"connected":false,"stopped":1.0000000000000013,"path":false},"beforeDraw":false,"afterStop":1.0000000000000013}
+
+stdout | tests/B15995/refused-cut.test.ts > held 3663
+{"mode":"held","tick":3663,"removedAt":null,"pre":{"connected":true,"stopped":null,"path":true},"beforeDraw":true,"afterStop":1.0833333333333346}
+
+stdout | tests/B15995/refused-cut.test.ts > reuse 3663
+{"mode":"reuse","tick":3663,"removedAt":null,"pre":{"connected":true,"stopped":null,"path":true},"beforeDraw":true,"afterStop":1.066666666666668}
+
+stdout | tests/B15995/refused-cut.test.ts > seek 3653
+{"mode":"seek","tick":3653,"removedAt":null,"pre":{"connected":true,"stopped":null,"path":true},"beforeDraw":true,"afterStop":null}
+
+stdout | tests/B15995/refused-cut.test.ts > seek 3654
+{"mode":"seek","tick":3654,"removedAt":3654,"pre":{"connected":false,"stopped":1.0000000000000013,"path":false},"beforeDraw":false,"afterStop":1.0000000000000013}
+
+ ✓  unit  tests/B15995/refused-cut.test.ts (13 tests) 189ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  08:52:32
+   Duration  907ms (transform 307ms, setup 0ms, import 528ms, tests 189ms, environment 0ms)
