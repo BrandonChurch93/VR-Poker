@@ -1,0 +1,9 @@
+c4b370caa9c103e5b2dc5157e2d24d41e975150e 367c8d410f92d77bace1a5f3452da77ed44283da aab6751517657fbcda5e4b127ec3a47cd5178061
+verified references 15
+npm run typecheck
+free 9349476352 group 7415 60 120 2026-12-21 10:13:00.557635+00:00
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+wall 9.3843562080001 exit 0 after 9349513216 status ''

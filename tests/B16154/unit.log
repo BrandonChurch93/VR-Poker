@@ -1,0 +1,425 @@
+c4b370caa9c103e5b2dc5157e2d24d41e975150e 367c8d410f92d77bace1a5f3452da77ed44283da aab6751517657fbcda5e4b127ec3a47cd5178061
+verified references 15
+node_modules/.bin/vitest run --project unit --maxWorkers=1 --retry=0 --no-cache --reporter=verbose tests/sound.key-payment.test.ts tests/hands.shortcuts.test.ts tests/hands.moves.test.ts tests/hands.bet.test.ts tests/hands.reader-relanding.test.ts tests/B15213/payment-feedback.test.ts tests/table.paid-call.test.ts tests/table.paidnow.test.ts tests/table.heldpush.test.ts tests/table.moneydrop.test.ts tests/table.physics.test.ts tests/hands.mouse-rising-dial-b16122.test.ts tests/hands.mouse.test.ts tests/hands.mouse-watch-busy.test.ts tests/hands.mouse-watch-glass.test.ts tests/hands.watch-button.test.ts tests/sound.sip-place-b16125.test.ts tests/hands.sip.test.ts tests/livesound.places.test.ts tests/tools.mix.test.ts tests/B16148/full-fan.test.ts
+free 9349492736 group 7556 270 540 2026-12-21 10:13:10.669904+00:00
+
+ RUN  v4.1.12 /home/user/workspace/AC
+
+ ✓ |unit| tests/table.physics.test.ts > Pass 12: Table Prop Physics & Grab-Drop-Throw Boundary-Clamp Audit > drops and throws all loose prop kinds from high, low, and off-rail positions at extreme velocities with zero tunneling and clean convergence 2036ms
+ ✓ |unit| tests/table.physics.test.ts > Pass 12: Table Prop Physics & Grab-Drop-Throw Boundary-Clamp Audit > maintains clean inner-rail containment across 100 radial slide angles without floating-point rail pop-up or trapping 71ms
+ ✓ |unit| tests/table.physics.test.ts > Pass 12: Table Prop Physics & Grab-Drop-Throw Boundary-Clamp Audit > sanitizes NaN, Infinity, -Infinity, and degenerate quaternion inputs across physics, queries, and hand stepping 42ms
+ ✓ |unit| tests/table.physics.test.ts > Pass 12: Table Prop Physics & Grab-Drop-Throw Boundary-Clamp Audit > resets table prop state cleanly across next hand (hand_ended / deal_started) and new night (system.init) 187ms
+ ✓ |unit| tests/table.physics.test.ts > Pass 12: Table Prop Physics & Grab-Drop-Throw Boundary-Clamp Audit > produces bit-exact identical state across two independent runs of a 300-tick deterministic grab/drop/throw fuzz stream 1219ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > does not charge a stack twice while Sal lifts two prices in one column 17ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > waits for the change, not the two price stacks already leaving 13ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > a physical stake still owns the decision while a collected price is leaving 7ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > does not store a Call while the player is holding another stack beside a real price 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: held 4ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: no receipt 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: pending handoff 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: missed 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: diverted 3ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: wrong actor 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: wrong action 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: different take 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: cut 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: alone 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: late stamp 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: restamped 5ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: delayed 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: different origin 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: inactive 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: expired 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: refunded 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: fine 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: stale path 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: other stack 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: wrong batch 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: old receipt 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > remembers B through this spent roll and its change, not the roll alone 5ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on held, even if the money settles next 6ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on missed, even if the money settles next 4ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on pending handoff, even if the money settles next 4ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on restamped, even if the money settles next 4ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on unlinked, even if the money settles next 5ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on diverted, even if the money settles next 4ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on not spent, even if the money settles next 4ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on another dealer, even if the money settles next 4ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on held change, even if the money settles next 5ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on diverted change, even if the money settles next 4ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on roll alone, even if the money settles next 4ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on price, even if the money settles next 4ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on physical bet, even if the money settles next 5ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > holds one priced payment through the dealer's flight, not one per repeated press 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on headset, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on leave, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on hold leave, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on page, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on autoplay, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on another key, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on prompt, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on price, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on bank, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on short, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on stack over line, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on take cash, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on throw cash, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on another path, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on change diverted, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on physical move, even if the stack lands the next tick 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > a fresh fold supersedes a bet while change is coming 4ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never saves a payment for non-dealer motion, stale marks or a mixed key batch 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > consumes at most one decision, never a stale key, a page key, autoplay or a headset input 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > a physical bet owns the waiting tick and its commit tick, even with two keys queued 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > a key adds only the unpaid share, never a withdrawn or still-moving stack 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > bets, raises, calls at the cap and never spends more than the player's last stacks 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > X surrenders one hand on a betting turn, never at the ante, draw or showdown 5ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > toggles marks only on the draw; a rejected fourth card can be taken back and the next draw starts clear 10ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > expires marked positions and stamped moves even if the next prompt has the same name 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > only lets the uncontested winner turn the cards up once, on either side of the push 1ms
+ ✓ |unit| tests/hands.mouse.test.ts > the moves of kit/02, by mouse hands > the keys are one data file, each key on one thing only 2ms
+ ✓ |unit| tests/hands.mouse.test.ts > the moves of kit/02, by mouse hands > ante: a press grabs a stack, moving carries it, a release past the line puts it down: push_stacks 1 after the commit wait 230ms
+ ✓ |unit| tests/hands.mouse.test.ts > the moves of kit/02, by mouse hands > bet, call, raise: stacks carried one after another are counted together; a roll counts as five 269ms
+ ✓ |unit| tests/hands.mouse.test.ts > the moves of kit/02, by mouse hands > a fumble is not a bet: put down past the line and taken back inside game.commitSeconds 139ms
+ ✓ |unit| tests/hands.mouse.test.ts > the moves of kit/02, by mouse hands > the wheel lifts what the hand holds, and lowers it 116ms
+ ✓ |unit| tests/hands.mouse.test.ts > the moves of kit/02, by mouse hands > face-down fan in the left hand: one fast forward release folds once 64ms
+ ✓ |unit| tests/hands.mouse.test.ts > the moves of kit/02, by mouse hands > face-down fan in the left hand: pulling it back keeps all five 82ms
+ ✓ |unit| tests/hands.mouse.test.ts > the moves of kit/02, by mouse hands > face-down fan in the right hand: one fast forward release folds once 55ms
+ ✓ |unit| tests/hands.mouse.test.ts > the moves of kit/02, by mouse hands > face-down fan in the right hand: pulling it back keeps all five 78ms
+ ✓ |unit| tests/hands.mouse.test.ts > the moves of kit/02, by mouse hands > a release while the hand moves fast throws: the thing goes on past where the hand let go 52ms
+ ✓ |unit| tests/hands.mouse.test.ts > the moves of kit/02, by mouse hands > check: the knock key strikes the felt where the mouse points, and commits on the strike 23ms
+ ✓ |unit| tests/hands.mouse.test.ts > the moves of kit/02, by mouse hands > Tab and Space are the page's while a page control has the focus, and before the player is seated: no switch, no knock 105ms
+ ✓ |unit| tests/hands.mouse.test.ts > the moves of kit/02, by mouse hands > look: the row of five comes up as one fan, turned to face the player, and that is no move 80ms
+ ✓ |unit| tests/hands.mouse.test.ts > the moves of kit/02, by mouse hands > fold: the fan carried past the line and put down face down is cards_past_line with all five 1108ms
+ ✓ |unit| tests/hands.mouse.test.ts > the moves of kit/02, by mouse hands > draw: the switch key leaves the fan in one hand; the other pinches single cards out and slides them past the line 247ms
+ ✓ |unit| tests/hands.mouse.test.ts > the moves of kit/02, by mouse hands > B10247: inspecting a second card with the fan in the right hand is not a discard 188ms
+ ✓ |unit| tests/hands.mouse.test.ts > the moves of kit/02, by mouse hands > B10247: inspecting a second card with the fan in the left hand is not a discard 231ms
+ ✓ |unit| tests/hands.mouse.test.ts > the moves of kit/02, by mouse hands > B10247: up before contact abandons the look, not the fan 74ms
+ ✓ |unit| tests/hands.mouse.test.ts > the moves of kit/02, by mouse hands > B10247: cancel before contact abandons the look, not the fan 62ms
+ ✓ |unit| tests/hands.mouse.test.ts > the moves of kit/02, by mouse hands > draw, keeping all five: the knock key knocks with the free hand while the other holds the fan 59ms
+ ✓ |unit| tests/hands.mouse.test.ts > the moves of kit/02, by mouse hands > show down: the fan turned to face the men is show; in a betting round only show_cards_to 120ms
+ ✓ |unit| tests/hands.mouse.test.ts > the moves of kit/02, by mouse hands > show down: the fan turned face up (Shift and wheel) and laid on the felt is show 78ms
+ ✓ |unit| tests/hands.mouse.test.ts > the moves of kit/02, by mouse hands > the keys carried past the line are stake_keys 103ms
+ ✓ |unit| tests/hands.mouse.test.ts > the moves of kit/02, by mouse hands > takes too long: a mouse that only moves makes no move; dragging on empty space looks around from the seat 53ms
+ ✓ |unit| tests/hands.mouse.test.ts > the moves of kit/02, by mouse hands > a latched fan ignores F and both Shift-wheel directions until the mouse takes it back 72ms
+ ✓ |unit| tests/hands.mouse.test.ts > the moves of kit/02, by mouse hands > W during put-down waits for both hands; W again cancels, H can follow, L cannot 737ms
+ ✓ |unit| tests/hands.mouse.test.ts > the moves of kit/02, by mouse hands > the watch: W raises it, H presses it (the help), R and L held for a second are the two items 168ms
+ ✓ |unit| tests/hands.mouse.test.ts > the moves of kit/02, by mouse hands > the same events at the same ticks give the same poses at every tick 246ms
+stdout | tests/hands.bet.test.ts > the page's own bet, by a carry, on the real table > the ante from each of his three money places: the thing rests past the line; no other thing moves over 5 mm but the stack the game's own play pays; the holding wrist's step stays inside the reach's speed
+the ante by a carry, MEASURED (seed 2, mouse, stack.You.14 from (-0.330, 0.286) by the left hand): rests at (-0.003, 0.749, 0.059), past the line true; tick 3738 read {"do":"push_stacks","stacks":1}; tick 3737 the game: ante_paid 1 stack(s); the game's own play: none of his; every other thing moved at most 0.00 mm () to the tick the bet was read (3738); the holding wrist's largest step 36.67 mm
+the ante by a carry, MEASURED (seed 2, mouse, stack.You.13 from (-0.270, 0.346) by the left hand): rests at (-0.008, 0.749, 0.059), past the line true; tick 3738 read {"do":"push_stacks","stacks":1}; tick 3737 the game: ante_paid 1 stack(s); the game's own play: none of his; every other thing moved at most 0.00 mm () to the tick the bet was read (3738); the holding wrist's largest step 36.67 mm
+the ante by a carry, MEASURED (seed 2, mouse, roll.You.0 from (-0.165, 0.292) by the left hand): rests at (-0.071, 0.767, 0.070), past the line true; tick 3761 read {"do":"push_stacks","stacks":5}; tick 3760 the game: ante_paid 1 stack(s); the game's own play: stack.You.14 520.0 mm to (0.058, -0.058) by the table's way from tick 3761, 32 ticks; every other thing moved at most 0.00 mm () to the tick the bet was read (3761); the holding wrist's largest step 11.49 mm
+
+ ✓ |unit| tests/hands.bet.test.ts > the page's own bet, by a carry, on the real table > the ante from each of his three money places: the thing rests past the line; no other thing moves over 5 mm but the stack the game's own play pays; the holding wrist's step stays inside the reach's speed 25025ms
+stdout | tests/hands.bet.test.ts > the page's own bet, by a carry, on the real table > a bet at his next turn of the round, of two stacks laid one after the other before the first is read: both rest past the line, the two are read as one move, no other thing moves over 5 mm
+a later bet of two stacks, MEASURED (seed 2, mouse, his turn {"actor":"You","what":"turn"}): stack.You.12 by the left hand rests at (-0.052, 0.755, 0.065), past the line true; stack.You.13 by the left hand rests at (0.036, 0.761, 0.062), past the line true; 92 ticks from the first let go to the second let go; tick 5115 read {"do":"push_stacks","stacks":2}; tick 5114 the game: move bet 1 stack(s), 1 slid back; in the 120 ticks after: stack.You.12 0.0 mm to (-0.052, 0.065), spot pot, by the table's way from tick 0; stack.You.13 426.9 mm to (-0.328, 0.284), spot pile, by the table's way from tick 5115; by the table's own ways none; of his paid by the table none; every other thing moved at most 0.00 mm () to tick 5115; the holding wrist's largest step 36.67 mm (tick 5020, stack.You.13)
+
+ ✓ |unit| tests/hands.bet.test.ts > the page's own bet, by a carry, on the real table > a bet at his next turn of the round, of two stacks laid one after the other before the first is read: both rest past the line, the two are read as one move, no other thing moves over 5 mm 10037ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > ante: one stack past the line is push_stacks 1, once, after the commit wait 138ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > bet, call, raise: stacks pushed one after another are counted together at the commit 111ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > a roll counts as game.rollValue / game.stackValue stacks 60ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > a fumble is not a bet: let go past the line and taken back inside game.commitSeconds 67ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > a fumble then the real thing: dropped, taken again, put down: one bet, counted from the last let-go 61ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > check: a knock on the felt commits on the tick the hand has come up again (ruling B376), not on the strike 21ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > look: the row of five comes up as one fan, faces to the player, and that is no move 62ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > fold: the cards laid face down past the line are cards_past_line with all five 46ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > fold: the cards tossed past the line count the same 43ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > draw: single cards pinched out of the fan and slid face down past the line are cards_past_line with their places 145ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > draw, keeping all five: a knock with the free hand while the other holds the fan 76ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > show down: the fan turned to face the men is show (and the men saw his cards) 67ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > in a betting round the same turn of the fan is only show_cards_to, never show 62ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > show down: the cards laid face up on the felt are show 39ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > the keys put past the line are stake_keys 68ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > takes too long: hands at rest make no move, however long 253ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by scripted hands > the watch: raising it shows it; a fingertip opens the help; the two items want a press held for a second 1092ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > ante: one stack past the line is push_stacks 1, once, after the commit wait 49ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > bet, call, raise: stacks pushed one after another are counted together at the commit 158ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > a roll counts as game.rollValue / game.stackValue stacks 69ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > a fumble is not a bet: let go past the line and taken back inside game.commitSeconds 65ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > a fumble then the real thing: dropped, taken again, put down: one bet, counted from the last let-go 76ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > check: a knock on the felt commits on the tick the hand has come up again (ruling B376), not on the strike 39ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > look: the row of five comes up as one fan, faces to the player, and that is no move 61ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > fold: the cards laid face down past the line are cards_past_line with all five 50ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > fold: the cards tossed past the line count the same 43ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > draw: single cards pinched out of the fan and slid face down past the line are cards_past_line with their places 120ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > draw, keeping all five: a knock with the free hand while the other holds the fan 50ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > show down: the fan turned to face the men is show (and the men saw his cards) 69ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > in a betting round the same turn of the fan is only show_cards_to, never show 92ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > show down: the cards laid face up on the felt are show 75ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > the keys put past the line are stake_keys 58ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > takes too long: hands at rest make no move, however long 286ms
+ ✓ |unit| tests/hands.moves.test.ts > the moves of kit/02, by emulated tracked hands > the watch: raising it shows it; a fingertip opens the help; the two items want a press held for a second 123ms
+ ✓ |unit| tests/hands.moves.test.ts > determinism of the scripted hands > the same seed and script give the same poses at every tick 154ms
+ ✓ |unit| tests/hands.moves.test.ts > determinism of the scripted hands > another seed gives another reach: no two reaches alike 155ms
+ ✓ |unit| tests/hands.sip.test.ts > the tumbler at the desktop camera (B10043) > keeps the left hand clear, the rim within drinking distance and the glass in the normal seat view 503ms
+stdout | tests/hands.sip.test.ts > sip or spill, read at the opening > the bottle tipped over his glass spills; turned to him and tipped at his mouth it is drunk
+sip or spill, MEASURED (seed 2, at his ante, the real mouse): the bottle's fill 0.4; over bare felt 2 spill rows, the mouth's low point 95.9 mm or more from the middle of his glass's rim; pointed at his glass 2 spill rows, the low point 1.3 mm at the most across from the middle of the rim (the bar 33) and 464.8 mm or more over it; fill to 0.397, the opening middle 684.3 to 684.6 mm, rim's low point 684.0 to 684.0 mm from his mouth (none a sip, the bar 90 mm); at his mouth 11 rows, fill to 0.279, the opening middle 23.1 to 26.0 mm, rim's low point 18.7 to 18.8 mm from his mouth (every one a sip)
+
+ ✓ |unit| tests/hands.sip.test.ts > the tumbler at the desktop camera (B10043) > keeps the right hand clear, the rim within drinking distance and the glass in the normal seat view 81ms
+ ✓ |unit| tests/hands.sip.test.ts > sip or spill, read at the opening > the bottle tipped over his glass spills; turned to him and tipped at his mouth it is drunk 8826ms
+stdout | tests/hands.sip.test.ts > sip or spill, read at the opening > his glass taken from the seat, turned to him and tipped: every row is a sip
+his glass, MEASURED: fill 0.5 to 0.000, 29 rows, the opening middle 46.7 to 79.5 mm, rim's low point 83.6 to 83.9 mm from his mouth (every one a sip)
+
+ ✓ |unit| tests/hands.sip.test.ts > sip or spill, read at the opening > his glass taken from the seat, turned to him and tipped: every row is a sip 6879ms
+ ✓ |unit| tests/hands.mouse-watch-busy.test.ts > KeyL release clears contact before it can finish (page cancel: true) 3492ms
+ ✓ |unit| tests/hands.mouse-watch-busy.test.ts > KeyL release clears contact before it can finish (page cancel: false) 1578ms
+ ✓ |unit| tests/hands.mouse-watch-busy.test.ts > KeyR release clears contact before it can finish (page cancel: true) 1449ms
+ ✓ |unit| tests/hands.mouse-watch-busy.test.ts > KeyR release clears contact before it can finish (page cancel: false) 1328ms
+ ✓ |unit| tests/hands.mouse-watch-busy.test.ts > an L held immediately after a pressed R leaves once after its own hold 1685ms
+ ✓ |unit| tests/hands.mouse-watch-busy.test.ts > the first return tick honors a new drag even as the finger leaves R 1416ms
+ ✓ |unit| tests/hands.mouse-watch-busy.test.ts > a tracked seat hold cannot recenter the desktop even with R pending at the handoff 1445ms
+ ✓ |unit| tests/hands.mouse-watch-busy.test.ts > a full watch seat hold returns the turned mouse eyes to room.v1, including across save/load 1990ms
+ ✓ |unit| tests/hands.mouse-watch-busy.test.ts > a fresh look during the watch seat return takes over without a later snap 1796ms
+ ✓ |unit| tests/hands.mouse-watch-busy.test.ts > KeyL released during reach never starts a hold after key-up 3437ms
+ ✓ |unit| tests/hands.mouse-watch-busy.test.ts > KeyL retried immediately after a tap has one continuous full-second hold 1597ms
+ ✓ |unit| tests/hands.mouse-watch-busy.test.ts > KeyL held as soon as help opens reaches the item once, after the tap 1458ms
+ ✓ |unit| tests/hands.mouse-watch-busy.test.ts > KeyL released while the help finger is busy never presses later 1262ms
+ ✓ |unit| tests/hands.mouse-watch-busy.test.ts > KeyL held through an unrelated key release is still a single hold 1392ms
+ ✓ |unit| tests/hands.mouse-watch-busy.test.ts > KeyR released during reach never starts a hold after key-up 3307ms
+ ✓ |unit| tests/hands.mouse-watch-busy.test.ts > KeyR retried immediately after a tap has one continuous full-second hold 1417ms
+ ✓ |unit| tests/hands.mouse-watch-busy.test.ts > KeyR held as soon as help opens reaches the item once, after the tap 1400ms
+ ✓ |unit| tests/hands.mouse-watch-busy.test.ts > KeyR released while the help finger is busy never presses later 1198ms
+ ✓ |unit| tests/hands.mouse-watch-busy.test.ts > KeyR held through an unrelated key release is still a single hold 1477ms
+ ✓ |unit| tests/hands.mouse-watch-busy.test.ts > W lowers the left wrist without acting on the ranking_card in the right hand 2217ms
+ ✓ |unit| tests/hands.mouse-watch-busy.test.ts > W lowers the left wrist without acting on the house_card in the right hand 2387ms
+ ✓ |unit| tests/hands.mouse-watch-busy.test.ts > W lowers the left wrist without acting on the glass in the right hand 2478ms
+ ✓ |unit| tests/hands.mouse-watch-busy.test.ts > W lowers the left wrist without acting on the stack in the right hand 2507ms
+ ✓ |unit| tests/hands.mouse-watch-busy.test.ts > the watch still lets the player leave during the deal, without waiting for another turn 2712ms
+stdout | tests/B15213/payment-feedback.test.ts > parks a real grip through Tab, only shows the second refusal, then takes exactly one new A
+{
+  first: 506,
+  second: 521,
+  expired: 701,
+  bottom: 49.134344518147365,
+  degrees: 1.4536980097088632,
+  drag: 914,
+  retry: 1144,
+  payments: [ 1144 ]
+}
+
+ ✓ |unit| tests/B15213/payment-feedback.test.ts > parks a real grip through Tab, only shows the second refusal, then takes exactly one new A 4573ms
+stdout | tests/B15213/payment-feedback.test.ts > resets at the new turn, then accepts a fresh call but never a held key or an old ante stamp
+{ call: 2, first: 1348, retry: 1380, bank: 19 }
+
+ ✓ |unit| tests/B15213/payment-feedback.test.ts > does not count repeat, leave, stale, mixed, headset or pending physical input as another refusal 7ms
+ ✓ |unit| tests/B15213/payment-feedback.test.ts > leaves dealer change and required off-table returns to their existing guards 5ms
+ ✓ |unit| tests/B15213/payment-feedback.test.ts > shares the count with a real refusal but never replaces or extends its live explanation 72ms
+ ✓ |unit| tests/B15213/payment-feedback.test.ts > resets at the new turn, then accepts a fresh call but never a held key or an old ante stamp 31ms
+stdout | tests/B16148/full-fan.test.ts > controller: all five thrown right during the draw return free and lift again
+{"mode":"controller","phase":"back","five":[{"id":"card.22","slot":0,"flight":2085,"out":2086,"path":2106,"home":2144,"errorMm":0,"farM":1.2025804791523662,"pass":""},{"id":"card.10","slot":1,"flight":2085,"out":2085,"path":2106,"home":2145,"errorMm":0,"farM":1.2672638530387859,"pass":""},{"id":"card.3","slot":2,"flight":2085,"out":2085,"path":2107,"home":2142,"errorMm":0,"farM":1.2232853644861956,"pass":""},{"id":"card.6","slot":3,"flight":2085,"out":2085,"path":2107,"home":2144,"errorMm":0,"farM":1.346433230154054,"pass":""},{"id":"card.14","slot":4,"flight":2085,"out":2085,"path":2106,"home":2136,"errorMm":0,"farM":1.1984599269977458,"pass":""}],"encounters":[]}
+{"mode":"controller","seed":1987,"marks":{"draw":1962,"lift":2054,"liftAgain":2263},"hand":1,"number":16,"antes":[10],"ledger":[800,40,4,190,19,190,19,190,19,190,19],"finalLedger":[800,40,4,190,19,190,19,190,19,190,19],"limit":180,"peakStep":0.04543195461346567,"maxArm":0.45099889135118726,"maxLean":1.1738279402381875e-46,"five":[{"id":"card.22","slot":0,"flight":2085,"out":2086,"path":2106,"home":2144,"errorMm":0,"farM":1.2025804791523662,"pass":""},{"id":"card.10","slot":1,"flight":2085,"out":2085,"path":2106,"home":2145,"errorMm":0,"farM":1.2672638530387859,"pass":""},{"id":"card.3","slot":2,"flight":2085,"out":2085,"path":2107,"home":2142,"errorMm":0,"farM":1.2232853644861956,"pass":""},{"id":"card.6","slot":3,"flight":2085,"out":2085,"path":2107,"home":2144,"errorMm":0,"farM":1.346433230154054,"pass":""},{"id":"card.14","slot":4,"flight":2085,"out":2085,"path":2106,"home":2136,"errorMm":0,"farM":1.1984599269977458,"pass":""}],"encounters":[],"again":[["card.22",0.9939691258416425],["card.10",1.0049240102842893],["card.3",1.0115852936139391],["card.6",1.0132843064660124],["card.14",1.0098878844474262]]}
+
+ ✓ |unit| tests/B16148/full-fan.test.ts > controller: all five thrown right during the draw return free and lift again 5035ms
+stdout | tests/B16148/full-fan.test.ts > tracked: all five thrown right during the draw return free and lift again
+{"mode":"tracked","phase":"back","five":[{"id":"card.22","slot":0,"flight":2085,"out":2086,"path":2106,"home":2144,"errorMm":0,"farM":1.2025803869322405,"pass":""},{"id":"card.10","slot":1,"flight":2085,"out":2085,"path":2106,"home":2145,"errorMm":0,"farM":1.2672637576560961,"pass":""},{"id":"card.3","slot":2,"flight":2085,"out":2085,"path":2107,"home":2142,"errorMm":0,"farM":1.2232852698913645,"pass":""},{"id":"card.6","slot":3,"flight":2085,"out":2085,"path":2107,"home":2144,"errorMm":0,"farM":1.3464331343727414,"pass":""},{"id":"card.14","slot":4,"flight":2085,"out":2085,"path":2106,"home":2136,"errorMm":0,"farM":1.1984598328866067,"pass":""}],"encounters":[]}
+{"mode":"tracked","seed":1987,"marks":{"draw":1962,"lift":2054,"liftAgain":2263},"hand":1,"number":16,"antes":[10],"ledger":[800,40,4,190,19,190,19,190,19,190,19],"finalLedger":[800,40,4,190,19,190,19,190,19,190,19],"limit":180,"peakStep":0.04543195461346567,"maxArm":0.45099889135118726,"maxLean":1.1738279402381875e-46,"five":[{"id":"card.22","slot":0,"flight":2085,"out":2086,"path":2106,"home":2144,"errorMm":0,"farM":1.2025803869322405,"pass":""},{"id":"card.10","slot":1,"flight":2085,"out":2085,"path":2106,"home":2145,"errorMm":0,"farM":1.2672637576560961,"pass":""},{"id":"card.3","slot":2,"flight":2085,"out":2085,"path":2107,"home":2142,"errorMm":0,"farM":1.2232852698913645,"pass":""},{"id":"card.6","slot":3,"flight":2085,"out":2085,"path":2107,"home":2144,"errorMm":0,"farM":1.3464331343727414,"pass":""},{"id":"card.14","slot":4,"flight":2085,"out":2085,"path":2106,"home":2136,"errorMm":0,"farM":1.1984598328866067,"pass":""}],"encounters":[],"again":[["card.22",0.9939692113286102],["card.10",1.0049240941497888],["card.3",1.011585374855665],["card.6",1.0132843843617874],["card.14",1.0098879586331369]]}
+
+ ✓ |unit| tests/B16148/full-fan.test.ts > tracked: all five thrown right during the draw return free and lift again 4280ms
+stdout | tests/table.paid-call.test.ts > one immediate Call before pickup makes exactly one payment and delivers the lighter
+immediate {
+  buy: 8204,
+  spent: 8348,
+  touch: 8472,
+  sent: 8357,
+  pay: 8358,
+  draw: -1,
+  knocked: -1,
+  pushed: 1,
+  delivered: 1,
+  firstFault: undefined
+}
+
+ ✓ |unit| tests/table.paid-call.test.ts > one immediate Call before pickup makes exactly one payment and delivers the lighter 11036ms
+stdout | tests/table.paid-call.test.ts > one Call while Sal carries a paid price makes exactly one payment and delivers the lighter
+carrying {
+  buy: 8204,
+  spent: 8348,
+  touch: 8472,
+  sent: 8473,
+  pay: 8474,
+  draw: -1,
+  knocked: -1,
+  pushed: 1,
+  delivered: 1,
+  firstFault: undefined
+}
+
+ ✓ |unit| tests/table.paid-call.test.ts > one Call while Sal carries a paid price makes exactly one payment and delivers the lighter 9561ms
+stdout | tests/table.paid-call.test.ts > one Call before the original lighter purchase pays once and the next draw still answers
+after-call {
+  buy: 8572,
+  spent: 8596,
+  touch: 8720,
+  sent: 8357,
+  pay: 8358,
+  draw: 9645,
+  knocked: 9646,
+  pushed: 1,
+  delivered: 1,
+  firstFault: undefined
+}
+
+ ✓ |unit| tests/table.paid-call.test.ts > one Call before the original lighter purchase pays once and the next draw still answers 9051ms
+stdout | tests/tools.mix.test.ts > the list's loudness of beds and loops against the mixer's own measure (M31) > stands under 1.5 dB from what the mixer measures on the shipped file, each number read as it says it was
+M31, MEASURED on the shipped files of the first set: 22 pieces of beds and loops on the list; 15 numbers compared, 8 pieces with no loudness on the list (pour.stream, lighter.flame, tape.hiss, spray.stream, flare.burn, ext.blast, clip.buzz, clip.cut); the widest 0.04 dB apart (bed.room_tone, foldLufs against the fold: the list -40.4, the mixer -40.36); read over both channels: bed.room_tone (the list -37.2, the mixer -37.23).
+
+ ✓ |unit| tests/tools.mix.test.ts > the list's loudness of beds and loops against the mixer's own measure (M31) > stands under 1.5 dB from what the mixer measures on the shipped file, each number read as it says it was 1673ms
+ ✓ |unit| tests/tools.mix.test.ts > the mixer's band is the game's, row by row and source by source (B173) > gives the game's answer for every row of sound/sounds.json and every item of the list, from every source 194ms
+ ✓ |unit| tests/tools.mix.test.ts > the mixer's band is the game's, row by row and source by source (B173) > the tape's band is for the tape's rows on the radio's bus; a hand on the machine gets none 1ms
+stdout | tests/table.moneydrop.test.ts > money let go that lands on the felt sounds (B3282, B3724 (3)) > once a landing: the player's roll, a banded stack and a loose bill let go at rest 100, 200 and 400 mm over the felt and tossed at 3 m/s; every landing said on the felt has one money.drop on its tick at its place, and there is no other
+MEASURED money let go that lands on the felt (12 landings in 12 let-goes, the most on one tick 1):
+  roll let go at rest 100 mm over the felt: landings said on the felt 1 (tick 38, 1.23 m/s); money.drop rows 1 (tick 38, gain 0.951)
+  roll let go at rest 200 mm over the felt: landings said on the felt 1 (tick 42, 1.88 m/s); money.drop rows 1 (tick 42, gain 0.951)
+  roll let go at rest 400 mm over the felt: landings said on the felt 1 (tick 47, 2.70 m/s); money.drop rows 1 (tick 47, gain 0.951)
+  roll tossed at 3 m/s from 0.25 m over the felt toward the middle: landings said on the felt 1 (tick 41, 2.17 m/s); money.drop rows 1 (tick 41, gain 0.951)
+  stack let go at rest 100 mm over the felt: landings said on the felt 1 (tick 39, 1.30 m/s); money.drop rows 1 (tick 39, gain 0.951)
+  stack let go at rest 200 mm over the felt: landings said on the felt 1 (tick 43, 1.78 m/s); money.drop rows 1 (tick 43, gain 0.951)
+  stack let go at rest 400 mm over the felt: landings said on the felt 1 (tick 49, 2.37 m/s); money.drop rows 1 (tick 49, gain 0.951)
+  stack tossed at 3 m/s from 0.25 m over the felt toward the middle: landings said on the felt 1 (tick 42, 1.99 m/s); money.drop rows 1 (tick 42, gain 0.951)
+  bill let go at rest 100 mm over the felt: landings said on the felt 1 (tick 41, 0.89 m/s); money.drop rows 1 (tick 41, gain 0.762)
+  bill let go at rest 200 mm over the felt: landings said on the felt 1 (tick 47, 1.03 m/s); money.drop rows 1 (tick 47, gain 0.951)
+  bill let go at rest 400 mm over the felt: landings said on the felt 1 (tick 58, 1.12 m/s); money.drop rows 1 (tick 58, gain 0.951)
+  bill tossed at 3 m/s from 0.25 m over the felt toward the middle: landings said on the felt 1 (tick 47, 1.08 m/s); money.drop rows 1 (tick 47, gain 0.951)
+
+ ✓ |unit| tests/table.moneydrop.test.ts > money let go that lands on the felt sounds (B3282, B3724 (3)) > once a landing: the player's roll, a banded stack and a loose bill let go at rest 100, 200 and 400 mm over the felt and tossed at 3 m/s; every landing said on the felt has one money.drop on its tick at its place, and there is no other 1010ms
+stdout | tests/table.moneydrop.test.ts > money let go that lands on the felt sounds (B3282, B3724 (3)) > the force is from the landing's speed: each money.drop's level is the level of that speed's force (1.0 m/s is full force) within the seeded spread, and a stack let go 30 mm over the felt sounds under one let go from 400 mm
+MEASURED the level of money.drop by the landing's speed:
+  stack let go at rest 30 mm over the felt: landed at 0.69 m/s, force 0.69, level -6.06 dB (the force's -5.63 dB, trim 0.00 dB, spread 1.5 dB)
+  stack let go at rest 400 mm over the felt: landed at 2.37 m/s, force 1.00, level -0.44 dB (the force's 0.00 dB, trim 0.00 dB, spread 1.5 dB)
+  bill let go at rest 30 mm over the felt: landed at 0.61 m/s, force 0.61, level -7.50 dB (the force's -7.07 dB, trim 0.00 dB, spread 1.5 dB)
+  roll let go at rest 100 mm over the felt: landed at 1.23 m/s, force 1.00, level -0.44 dB (the force's 0.00 dB, trim 0.00 dB, spread 1.5 dB)
+
+ ✓ |unit| tests/table.moneydrop.test.ts > money let go that lands on the felt sounds (B3282, B3724 (3)) > the force is from the landing's speed: each money.drop's level is the level of that speed's force (1.0 m/s is full force) within the seeded spread, and a stack let go 30 mm over the felt sounds under one let go from 400 mm 144ms
+stdout | tests/table.moneydrop.test.ts > money let go that lands on the felt sounds (B3282, B3724 (3)) > nothing else sounds it: the keys let go 200 mm over the felt land and make no money.drop, and a table nobody touches makes none in 300 ticks
+MEASURED: the keys let go 200 mm over the felt: landings said on the felt 1, money.drop rows 0
+
+ ✓ |unit| tests/table.moneydrop.test.ts > money let go that lands on the felt sounds (B3282, B3724 (3)) > nothing else sounds it: the keys let go 200 mm over the felt land and make no money.drop, and a table nobody touches makes none in 300 ticks 70ms
+ ✓ |unit| tests/hands.watch-button.test.ts > the watch's button stands on the watch's face > at every wrist pose it is within 3 mm of the middle of the face at the seat 1006ms
+ ✓ |unit| tests/hands.watch-button.test.ts > the watch's button stands on the watch's face > it follows the seat: the same place on the sleeve's bone, whatever the bend 3ms
+ ✓ |unit| tests/hands.watch-button.test.ts > the watch's button stands on the watch's face > the tuning holds no number of its own: it is the seat's with the sleeve straight 1ms
+ ✓ |unit| tests/hands.watch-button.test.ts > the finger that presses the button > the watch raised, eyes at 1.10 m: its pad lies on the watch's top, 0 to 1 mm off, square over the button 1ms
+ ✓ |unit| tests/hands.watch-button.test.ts > the finger that presses the button > the watch raised, eyes at 1.10 m: no ball of the pressing hand is inside a ball of the left hand (0.0 mm) 2ms
+ ✓ |unit| tests/hands.watch-button.test.ts > the finger that presses the button > the watch raised, eyes at 1.10 m: the game hears it as the watch's button, with the help open or shut 1ms
+ ✓ |unit| tests/hands.watch-button.test.ts > the finger that presses the button > the watch raised, eyes at 1.10 m: a fingertip on the old place, 22.5 mm up the arm under the cuff, presses nothing 0ms
+ ✓ |unit| tests/hands.watch-button.test.ts > the finger that presses the button > the watch raised, eyes at 1.20 m: its pad lies on the watch's top, 0 to 1 mm off, square over the button 0ms
+ ✓ |unit| tests/hands.watch-button.test.ts > the finger that presses the button > the watch raised, eyes at 1.20 m: no ball of the pressing hand is inside a ball of the left hand (0.0 mm) 1ms
+ ✓ |unit| tests/hands.watch-button.test.ts > the finger that presses the button > the watch raised, eyes at 1.20 m: the game hears it as the watch's button, with the help open or shut 0ms
+ ✓ |unit| tests/hands.watch-button.test.ts > the finger that presses the button > the watch raised, eyes at 1.20 m: a fingertip on the old place, 22.5 mm up the arm under the cuff, presses nothing 0ms
+ ✓ |unit| tests/hands.watch-button.test.ts > the finger that presses the button > the watch raised, eyes at 1.32 m: its pad lies on the watch's top, 0 to 1 mm off, square over the button 0ms
+ ✓ |unit| tests/hands.watch-button.test.ts > the finger that presses the button > the watch raised, eyes at 1.32 m: no ball of the pressing hand is inside a ball of the left hand (0.0 mm) 1ms
+ ✓ |unit| tests/hands.watch-button.test.ts > the finger that presses the button > the watch raised, eyes at 1.32 m: the game hears it as the watch's button, with the help open or shut 0ms
+ ✓ |unit| tests/hands.watch-button.test.ts > the finger that presses the button > the watch raised, eyes at 1.32 m: a fingertip on the old place, 22.5 mm up the arm under the cuff, presses nothing 0ms
+stdout | tests/sound.key-payment.test.ts > places one desktop ante, raise and call at their pre-transfer means
+{
+  action: 'ante',
+  tick: 3569,
+  count: 1,
+  gain: 0.143573,
+  take: 1,
+  center: [ -0.3302847503129393, 0.785, 0.28601299159331245 ]
+}
+{
+  action: 'raise',
+  tick: 4368,
+  count: 2,
+  gain: 0.229842,
+  take: 1,
+  center: [ -0.2999213432553398, 0.779, 0.3147263517314138 ]
+}
+{
+  action: 'call',
+  tick: 4930,
+  count: 1,
+  gain: 0.175125,
+  take: 0,
+  center: [ -0.3289203580318928, 0.773, 0.2850106782349148 ]
+}
+
+ ✓ |unit| tests/sound.key-payment.test.ts > places one desktop ante, raise and call at their pre-transfer means 2606ms
+ ✓ |unit| tests/sound.key-payment.test.ts > consumes the exact event only once, never a copy 1ms
+ ✓ |unit| tests/sound.key-payment.test.ts > retains a physical ante at its settled offer, not the pile or the seat 1ms
+ ✓ |unit| tests/sound.key-payment.test.ts > retains the seat fallback: double key 1ms
+ ✓ |unit| tests/sound.key-payment.test.ts > retains the seat fallback: copied move 1ms
+ ✓ |unit| tests/sound.key-payment.test.ts > retains the seat fallback: script 1ms
+ ✓ |unit| tests/sound.key-payment.test.ts > retains the seat fallback: auto 1ms
+ ✓ |unit| tests/sound.key-payment.test.ts > retains the seat fallback: owed 1ms
+ ✓ |unit| tests/sound.key-payment.test.ts > retains the seat fallback: unsettled 1ms
+ ✓ |unit| tests/sound.key-payment.test.ts > retains the seat fallback: delayed 1ms
+ ✓ |unit| tests/sound.key-payment.test.ts > retains the seat fallback: wrong hand 0ms
+ ✓ |unit| tests/sound.key-payment.test.ts > retains the seat fallback: change 1ms
+ ✓ |unit| tests/sound.key-payment.test.ts > retains the seat fallback: awake 1ms
+ ✓ |unit| tests/sound.key-payment.test.ts > retains the seat fallback: return 1ms
+ ✓ |unit| tests/sound.key-payment.test.ts > retains the seat fallback: roll 1ms
+ ✓ |unit| tests/sound.key-payment.test.ts > retains the seat fallback: mixed payment 0ms
+ ✓ |unit| tests/sound.key-payment.test.ts > retains the seat fallback: late 0ms
+ ✓ |unit| tests/sound.key-payment.test.ts > retains the seat fallback: missing prefix 0ms
+ ✓ |unit| tests/sound.key-payment.test.ts > retains the seat fallback: copied event 0ms
+ ✓ |unit| tests/sound.key-payment.test.ts > rejects an unproven pushToPot selection: foreign object 0ms
+ ✓ |unit| tests/sound.key-payment.test.ts > rejects an unproven pushToPot selection: invalid position 0ms
+ ✓ |unit| tests/sound.key-payment.test.ts > rejects an unproven pushToPot selection: wrong owner 0ms
+ ✓ |unit| tests/sound.key-payment.test.ts > rejects an unproven pushToPot selection: held 0ms
+ ✓ |unit| tests/sound.key-payment.test.ts > rejects an unproven pushToPot selection: short batch 0ms
+stdout | tests/table.heldpush.test.ts > a push of the player's and the stack in his hand (B9045) > A. CONTROL, two of his lie beside the one he holds, a push of 1: a lying one goes; the held one stays his, in his hand
+HELDPUSH A: a push of 1; took stack.You.12; THE HELD STACK stack.You.14 TAKEN false; counts you 3 to 2, pot 0 to 1, at the end you 2 pot 1, ticks off 0; of 150 ticks after: not in his hand 0, not his 0, over 1 mm from his grip 0 (the most 0.0 mm); pot stacks lying at the end 1; the held stack at the end: held by left, where hand, owner You, spot pile
+
+ ✓ |unit| tests/table.heldpush.test.ts > a push of the player's and the stack in his hand (B9045) > A. CONTROL, two of his lie beside the one he holds, a push of 1: a lying one goes; the held one stays his, in his hand 390ms
+stdout | tests/table.heldpush.test.ts > a push of the player's and the stack in his hand (B9045) > B0. 0 of his lie, the change of a roll of his is on its way out of the dealer's hand, a push of 1: one of the change goes; the held one stays his, in his hand
+HELDPUSH B0: a push of 1; took stack.You.19; THE HELD STACK stack.You.14 TAKEN false; counts you 6 to 5, pot 0 to 1, at the end you 5 pot 1, ticks off 0; of 150 ticks after: not in his hand 0, not his 0, over 1 mm from his grip 0 (the most 0.0 mm); pot stacks lying at the end 1; the held stack at the end: held by left, where hand, owner You, spot pile
+
+stdout | tests/table.heldpush.test.ts > a push of the player's and the stack in his hand (B9045) > B1. 1 of his lie, the change of a roll of his is on its way out of the dealer's hand, a push of 2: the lying one and one of the change goes; the held one stays his, in his hand
+HELDPUSH B1: a push of 2; took stack.You.12, stack.You.19; THE HELD STACK stack.You.14 TAKEN false; counts you 7 to 5, pot 0 to 2, at the end you 5 pot 2, ticks off 0; of 150 ticks after: not in his hand 0, not his 0, over 1 mm from his grip 0 (the most 0.0 mm); pot stacks lying at the end 2; the held stack at the end: held by left, where hand, owner You, spot pile
+
+ ✓ |unit| tests/table.heldpush.test.ts > a push of the player's and the stack in his hand (B9045) > B0. 0 of his lie, the change of a roll of his is on its way out of the dealer's hand, a push of 1: one of the change goes; the held one stays his, in his hand 71ms
+ ✓ |unit| tests/table.heldpush.test.ts > a push of the player's and the stack in his hand (B9045) > B1. 1 of his lie, the change of a roll of his is on its way out of the dealer's hand, a push of 2: the lying one and one of the change goes; the held one stays his, in his hand 40ms
+stdout | tests/table.heldpush.test.ts > a push of the player's and the stack in his hand (B9045) > D. With no other way to pay, an all-in takes his last held stack exactly once
+HELDPUSH D: a push of 1; took stack.You.14; THE HELD STACK stack.You.14 TAKEN true; counts you 1 to 0, pot 0 to 1, at the end you 0 pot 1, ticks off 0; of 150 ticks after: not in his hand 150, not his 150, over 1 mm from his grip 149 (the most 548.2 mm); pot stacks lying at the end 1; the held stack at the end: held by null, where table, owner null, spot pot
+
+ ✓ |unit| tests/table.heldpush.test.ts > a push of the player's and the stack in his hand (B9045) > D. With no other way to pay, an all-in takes his last held stack exactly once 28ms
+ ✓ |unit| tests/table.paidnow.test.ts > pays on acceptance; the first new grip takes from the pot and cannot bet the same stack twice 6253ms
+stdout | tests/hands.mouse-rising-dial-b16122.test.ts > B16120: the visible first-night dial sends exactly the H fingertip, not a toggle, grab or look
+{
+  tick: 22,
+  contact: [ 89 ],
+  control: [ 89 ],
+  presses: [ 'watch.help' ]
+}
+
+ ✓ |unit| tests/hands.mouse-rising-dial-b16122.test.ts > B16120: the visible first-night dial sends exactly the H fingertip, not a toggle, grab or look 2807ms
+stdout | tests/hands.mouse-rising-dial-b16122.test.ts > a rising bezel miss does not queue Help or prevent a fresh settled tap
+{ tick: 172, contact: [ 222 ], presses: [ 'watch.help' ] }
+
+ ✓ |unit| tests/hands.mouse-rising-dial-b16122.test.ts > a rising bezel miss does not queue Help or prevent a fresh settled tap 723ms
+ ✓ |unit| tests/hands.mouse-rising-dial-b16122.test.ts > the rising click cannot survive drag 346ms
+ ✓ |unit| tests/hands.mouse-rising-dial-b16122.test.ts > the rising click cannot survive stale 347ms
+ ✓ |unit| tests/hands.mouse-rising-dial-b16122.test.ts > the rising click cannot survive cancel 332ms
+ ✓ |unit| tests/hands.mouse-rising-dial-b16122.test.ts > the rising click cannot survive lower 329ms
+ ✓ |unit| tests/hands.mouse-rising-dial-b16122.test.ts > the rising click cannot survive wheel 316ms
+ ✓ |unit| tests/hands.mouse-rising-dial-b16122.test.ts > the rising click cannot survive tracking 319ms
+ ✓ |unit| tests/hands.mouse-rising-dial-b16122.test.ts > the rising click cannot survive page 320ms
+ ✓ |unit| tests/hands.mouse-rising-dial-b16122.test.ts > the rising click cannot survive occupied 367ms
+ ✓ |unit| tests/sound.sip-place-b16125.test.ts > B16125: a drawn set-down belongs to the seat but sounds at the glass > Sal: snapshots the current glass in the log, live panner and capture voice 193ms
+ ✓ |unit| tests/sound.sip-place-b16125.test.ts > B16125: a drawn set-down belongs to the seat but sounds at the glass > Sal: a missing or invalid return point uses the seat, never partial coordinates 111ms
+ ✓ |unit| tests/sound.sip-place-b16125.test.ts > B16125: a drawn set-down belongs to the seat but sounds at the glass > Sal: no set-down before lift or when taken or tipped 24ms
+ ✓ |unit| tests/sound.sip-place-b16125.test.ts > B16125: a drawn set-down belongs to the seat but sounds at the glass > Vince: snapshots the current glass in the log, live panner and capture voice 6ms
+ ✓ |unit| tests/sound.sip-place-b16125.test.ts > B16125: a drawn set-down belongs to the seat but sounds at the glass > Vince: a missing or invalid return point uses the seat, never partial coordinates 7ms
+ ✓ |unit| tests/sound.sip-place-b16125.test.ts > B16125: a drawn set-down belongs to the seat but sounds at the glass > Vince: no set-down before lift or when taken or tipped 2ms
+ ✓ |unit| tests/sound.sip-place-b16125.test.ts > B16125: a drawn set-down belongs to the seat but sounds at the glass > Donnie: snapshots the current glass in the log, live panner and capture voice 5ms
+ ✓ |unit| tests/sound.sip-place-b16125.test.ts > B16125: a drawn set-down belongs to the seat but sounds at the glass > Donnie: a missing or invalid return point uses the seat, never partial coordinates 8ms
+ ✓ |unit| tests/sound.sip-place-b16125.test.ts > B16125: a drawn set-down belongs to the seat but sounds at the glass > Donnie: no set-down before lift or when taken or tipped 2ms
+stdout | tests/hands.reader-relanding.test.ts > the reader and a told stack that comes to rest anew (the lead's B1776, 2) > a stack already told that wakes with no hand on it and sleeps again past his line is not read again; a fresh one after it is
+[reader] pushes read through the waking: tick 77: 2
+
+ ✓ |unit| tests/hands.reader-relanding.test.ts > the reader and a told stack that comes to rest anew (the lead's B1776, 2) > a stack already told that wakes with no hand on it and sleeps again past his line is not read again; a fresh one after it is 1066ms
+ ✓ |unit| tests/hands.mouse-watch-glass.test.ts > a same-tick click reaches the glass exactly like H, not a direct help toggle 3445ms
+ ✓ |unit| tests/hands.mouse-watch-glass.test.ts > holding and repeated down do not repeat; movement inside and release commit once 1749ms
+ ✓ |unit| tests/hands.mouse-watch-glass.test.ts > leaving the glass, focus loss and lowering the wrist disarm the click 1387ms
+ ✓ |unit| tests/hands.mouse-watch-glass.test.ts > the old screen point cannot press a watch outside the view 626ms
+ ✓ |unit| tests/hands.mouse-watch-glass.test.ts > a bezel miss leaves a normal grip possible and a latched right hand stays occupied 1750ms
+ ✓ |unit| tests/livesound.places.test.ts > the table of head shapes, asked for at load > makes one panner of the head's kind before Sit down, keeps it, and joins it to nothing 128ms
+
+ Test Files  21 passed (21)
+      Tests  252 passed (252)
+   Start at  10:13:13
+   Duration  211.23s (transform 4.15s, setup 0ms, import 16.66s, tests 191.16s, environment 2ms)
+
+wall 213.71151212299992 exit 0 after 9349447680 status ''

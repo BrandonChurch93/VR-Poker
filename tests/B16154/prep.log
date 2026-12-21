@@ -1,0 +1,54 @@
+free 10355658752 group 7016 90 180 2026-12-21 10:12:46.856283+00:00
+From https://github.com/BrandonChurch93/VR-Poker
+ * branch            lead/join-b16152 -> FETCH_HEAD
+c4b370caa9c103e5b2dc5157e2d24d41e975150e 367c8d410f92d77bace1a5f3452da77ed44283da aab6751517657fbcda5e4b127ec3a47cd5178061
+Preparing worktree (detached HEAD c4b370c)
+HEAD is now at c4b370c Check paid Calls and free recovery of the full fan together with guide handbacks (B16152)
+M	src/scenes/table/cards.ts
+A	src/scenes/table/guide-lift.ts
+M	src/scenes/table/queries.ts
+A	tests/B16145/guide-lift.test.ts
+A	tests/B16148/full-fan.test.ts
+M	tests/table.paid-call.test.ts
+Verified 8693 tracked files 62 pipeline TS
+0b6f6dae068ebc55d4822695908b39b38604dfc09f3ddeee01099d0c09eea8ec  pipeline/faces/lips_gap.ts
+8d8daffd3583d9d4ee13d32ea5cf2cbf86631fdc05dc27866800db2127b8defd  pipeline/look/bench/hands_tools/card_fit.ts
+d8cdf4ebea3690a7cd851a91948cffb9462a75f8172d6788fcd8a68befdd1b77  pipeline/look/bench/hands_tools/hold_fit.ts
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+6591b93e64bea48df5628f01f330eccb2d6e19e491106e4e7d727ab32c2f806c  vite.config.ts
+e91969d8be8253d19a86002e939d1b911af9e3418daa061101138831417d74b9  tests/sound.key-payment.test.ts
+c8fdbaffc9f9af3f867958c71826ee9ef029c4175ebeefb38362d9b1603dd04c  tests/hands.shortcuts.test.ts
+855a0d6663d35baf8352f6bb9eb944776fa3538ea61bf2f8e449242b17c4083d  tests/hands.moves.test.ts
+576cd8ed6602e6047ff26e28f10f59bcc5f907bbbd36eea21925f222ca2a0b71  tests/hands.bet.test.ts
+8780c847700a6c7edb966531e5cf1fda3a5ae2fb9babe54127792120776da750  tests/hands.reader-relanding.test.ts
+19edb4210c8000e75e0444c3f5c7c551b8f7971908f6957b00213570d5d69c05  tests/B15213/payment-feedback.test.ts
+9d97df84b12d0efbf612d3e351a66b40d325a1d1aa27e2162dda77922641994b  tests/table.paid-call.test.ts
+1921d8db512a65e92a30f577f6bae080318d541a9700d59101654e4da5ec73da  tests/table.paidnow.test.ts
+3feba34927934bc7bfa3a00551e0a583bb7d35a4a67054f699d6ae84b230badd  tests/table.heldpush.test.ts
+9356ef94dca293aafb44dc8f9f698d0d86760dfb683f060760fda7308ba22ca2  tests/table.moneydrop.test.ts
+dcf37399a9b05a257e4e309615572eccee8549ee1c7f9f2c4fc53d71b0a506fb  tests/table.physics.test.ts
+a0868268d2abf29762186450cfdcc4163695f95ee7081df18cf55acecbc2d871  tests/hands.mouse-rising-dial-b16122.test.ts
+2470b5630a81108206374559dba6200dadb52cec36612342a8ed820fbb62b6c8  tests/hands.mouse.test.ts
+df022c6515bcaf23b0651d3f25fcd7849f584cee65398317a1a649f36b9c7fa4  tests/hands.mouse-watch-busy.test.ts
+78a8a9bbb955bd23b192fc15c7af8535ecc1ec3b5e4535021a366e107355cf25  tests/hands.mouse-watch-glass.test.ts
+23d966d073664fdd37ed242a79e2f3edcf150795c5a02589409fcca58c3ab857  tests/hands.watch-button.test.ts
+da13925db495ef7c87fb2ab69bd2927bc0d1093c643b43be4e0c189fde7c70dc  tests/sound.sip-place-b16125.test.ts
+5f0e37714c5637e7cbf2b3dd371afb7f4c45d94fb927511c373027e2f756dcbc  tests/hands.sip.test.ts
+1d0ab884ed3156367d3c0eb655f4527a9e7dd3aee7e2aff758b48cdde15abd3e  tests/livesound.places.test.ts
+fbb264ae3db3ce068e5e310fc0a68325cd1fbef1e564e3ba18dda5a70f4050d5  tests/tools.mix.test.ts
+b71af3c2cb3d8b5ea63122eada08be440071fd96f9c990a297b2cbff3619b7f1  tests/B16148/full-fan.test.ts
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 16321552384 9806249984  63% /
+v20.20.2
+10.8.2
+@iwsdk/core 1.1.0
+three 0.185.0
+@types/node 20.19.43
+iwer 2.9.2
+playwright-core 1.65.2
+tsx 4.23.15
+typescript 7.0.2
+vite 8.4.1
+vitest 4.1.12
+/home/user/workspace/AC/out/work/approved-4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798 15
+wall 13.035460969000269 exit 0 after 9349513216 status ''
