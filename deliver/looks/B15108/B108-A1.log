@@ -1,0 +1,80 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace[39m
+
+[90mstdout[2m | tests/B15108/clippers.test.ts[2m > [22m[2mpaid clippers on Sal during ante through reply and redeal
+[22m[39mB15108 {"man":"Sal","phase":"ante","uid":"bought.1","side":"right","price":30,"paid":700,"settled":1233,"taken":1368,"tick":1448,"grip":[{"t":1448,"at":[0.1627904,1.3025199,-0.7714144],"local":[0.16640270554743958,0.0816778215259006,-0.07242818768178919],"half":[0.1643,0.2429,0.1821],"radius":0.8441520089545227,"hair":false,"range":0.19901499771020584,"wrist":{"p":[0.1576716,1.3666558,-0.6930587],"q":[0.0749229,-0.0134718,0.0010123,0.9970978]},"holds":"bought.1","tracked":true,"blend":1,"pinch":false},{"t":1449,"at":[0.1626037,1.3030676,-0.7713165],"local":[0.1662158799082164,0.08223294665882788,-0.072391460888826],"half":[0.1643,0.2429,0.1821],"radius":0.8439540572104107,"hair":false,"range":0.19907410645152895,"wrist":{"p":[0.1574849,1.3672035,-0.6929608],"q":[0.0749229,-0.0134718,0.0010123,0.9970978]},"holds":"bought.1","tracked":true,"blend":1,"pinch":true}],"before":{"radius":0.8441520089545227,"hair":false,"man":"Sal"},"atCut":{"radius":0.8439540572104107,"hair":false,"man":"Sal"},"heard":[{"tick":1448,"by":"work","what":"clippers.switch_on"},{"tick":1448,"by":"work","what":"clippers.cut"},{"tick":1450,"by":"work","what":"clippers.switch_off"}],"cutHair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"meshes":[6525],"changed":0,"maxChange":0,"sent":[{"event":"use.clippers.skin.sal","man":"Sal","moment":null,"raisedTick":1448,"dispatchedTick":1448,"givenTick":1449}],"accepted":[{"kind":"thing_done","name":"use.clippers.skin.sal","man":"Sal","happenedTick":1448,"tick":1449,"hand":1}],"sounds":[{"tick":1329,"action":"play","id":"G5.01","kind":"line","at":[-0.0065,1.1303,-0.5329],"source":"Sal.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Sal","offsetTicks":0,"fadeTicks":0},{"tick":1634,"action":"play","id":"G5.02","kind":"line","at":[0.6654,1.2062,-0.0014],"source":"Donnie.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Donnie","offsetTicks":0,"fadeTicks":0}],"words":[{"id":"G5.01","tick":1329,"cue":1231,"speaker":"Sal","moment":"G5.m01"},{"id":"G5.02","tick":1634,"cue":1231,"speaker":"Donnie","moment":"G5.m01"}],"speech":{"G5.01":215,"G5.02":197},"acceptance":-1,"actions":[],"peak":0,"motion":0,"samples":0,"pot":160,"winners":["You"],"end":5816,"after":{"Donnie":160,"You":290,"Vince":160,"Sal":160},"next":7072,"redeal":"before_draw"}
+
+[90mstderr[2m | tests/B15108/clippers.test.ts[2m > [22m[2mpaid clippers on Sal during ante through reply and redeal
+[22m[39mB15108 failure {"man":"Sal","phase":"ante","check":"cut","tick":1448,"now":7072,"words":[{"id":"G5.01","tick":1329,"cue":1231,"speaker":"Sal","moment":"G5.m01"},{"id":"G5.02","tick":1634,"cue":1231,"speaker":"Donnie","moment":"G5.m01"}],"grip":[{"t":1448,"at":[0.1627904,1.3025199,-0.7714144],"local":[0.16640270554743958,0.0816778215259006,-0.07242818768178919],"half":[0.1643,0.2429,0.1821],"radius":0.8441520089545227,"hair":false,"range":0.19901499771020584,"wrist":{"p":[0.1576716,1.3666558,-0.6930587],"q":[0.0749229,-0.0134718,0.0010123,0.9970978]},"holds":"bought.1","tracked":true,"blend":1,"pinch":false},{"t":1449,"at":[0.1626037,1.3030676,-0.7713165],"local":[0.1662158799082164,0.08223294665882788,-0.072391460888826],"half":[0.1643,0.2429,0.1821],"radius":0.8439540572104107,"hair":false,"range":0.19907410645152895,"wrist":{"p":[0.1574849,1.3672035,-0.6929608],"q":[0.0749229,-0.0134718,0.0010123,0.9970978]},"holds":"bought.1","tracked":true,"blend":1,"pinch":true}],"changed":0,"actions":[]}
+
+[90mstdout[2m | tests/B15108/clippers.test.ts[2m > [22m[2mpaid clippers on Donnie during ante through reply and redeal
+[22m[39mB15108 {"man":"Donnie","phase":"ante","uid":"bought.1","side":"right","price":30,"paid":700,"settled":1233,"taken":1368,"tick":1448,"grip":[{"t":1448,"at":[0.7486641,1.4733212,-0.0017205],"local":[2.6734108121706512e-9,0.21734206601764208,-0.01418251773839823],"half":[0.12824,0.1984,0.14209],"radius":0.8440297505895306,"hair":true,"range":0.21780431003590603,"wrist":{"p":[0.7435453,1.5374571,0.0766352],"q":[0.0749229,-0.0134718,0.0010123,0.9970978]},"holds":"bought.1","tracked":true,"blend":1,"pinch":false},{"t":1449,"at":[0.7486641,1.4733849,-0.0017205],"local":[2.6734108121706512e-9,0.21740000249728794,-0.014208995168905378],"half":[0.12824,0.1984,0.14209],"radius":0.8442640878533815,"hair":true,"range":0.21786384883575977,"wrist":{"p":[0.7435453,1.5375208,0.0766352],"q":[0.0749229,-0.0134718,0.0010123,0.9970978]},"holds":"bought.1","tracked":true,"blend":1,"pinch":true}],"before":{"radius":0.8440297505895306,"hair":true,"man":"Donnie"},"atCut":{"radius":0.8442640878533815,"hair":true,"man":"Donnie"},"heard":[{"tick":1448,"by":"work","what":"clippers.switch_on"},{"tick":1448,"by":"work","what":"clippers.cut"},{"tick":1450,"by":"work","what":"clippers.switch_off"}],"cutHair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":true,"donnieMustacheWhole":true,"vinceHairCut":false},"meshes":[],"changed":0,"maxChange":0,"sent":[{"event":"use.clippers.mullet.donnie","man":"Donnie","moment":"G5.m02","raisedTick":1448,"dispatchedTick":1448,"givenTick":1449}],"accepted":[{"kind":"thing_done","name":"use.clippers.mullet.donnie","man":"Donnie","happenedTick":1448,"tick":1449,"hand":1}],"sounds":[{"tick":1329,"action":"play","id":"G5.01","kind":"line","at":[-0.0065,1.1303,-0.5329],"source":"Sal.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Sal","offsetTicks":0,"fadeTicks":0},{"tick":1448,"action":"play","id":"clip.cut","kind":"sound","at":[0.39999999999999997,0.74,0],"source":"Donnie","gain":1,"take":0,"rate":1,"loop":true,"key":"clip.cut","offsetTicks":0,"fadeTicks":0},{"tick":1450,"action":"stop","id":"clip.cut","kind":"sound","at":[0.7486641,1.4764474000000003,-0.0017205],"source":"clippers","gain":1,"take":0,"rate":1,"loop":false,"key":"clip.cut","offsetTicks":0,"fadeTicks":3},{"tick":1544,"action":"play","id":"G5.03","kind":"line","at":[0.6654,1.2062,-0.0014],"source":"Donnie.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Donnie","offsetTicks":0,"fadeTicks":0},{"tick":1885,"action":"play","id":"G5.r01","kind":"line","at":[-0.0065,1.1303,-0.5329],"source":"Sal.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Sal","offsetTicks":0,"fadeTicks":0},{"tick":2094,"action":"play","id":"G5.04","kind":"line","at":[-0.0065,1.1303,-0.5329],"source":"Sal.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Sal","offsetTicks":0,"fadeTicks":0}],"words":[{"id":"G5.01","tick":1329,"cue":1231,"speaker":"Sal","moment":"G5.m01"},{"id":"G5.03","tick":1544,"cue":1448,"speaker":"Donnie","moment":"G5.m02"},{"id":"G5.r01","tick":1885,"cue":1448,"speaker":"Sal","moment":"G5.m02"},{"id":"G5.04","tick":2094,"cue":1448,"speaker":"Sal","moment":"G5.m02"}],"speech":{"G5.01":215,"G5.03":251,"G5.r01":197,"G5.04":235},"acceptance":1450,"actions":[1452],"peak":1,"motion":0.5186012921179488,"samples":46,"pot":160,"winners":["You"],"end":5972,"after":{"Donnie":160,"You":290,"Vince":160,"Sal":160},"next":7227,"redeal":"before_draw"}
+
+[90mstderr[2m | tests/B15108/clippers.test.ts[2m > [22m[2mpaid clippers on Donnie during ante through reply and redeal
+[22m[39mB15108 failure {"man":"Donnie","phase":"ante","check":"cut","tick":1448,"now":7227,"words":[{"id":"G5.01","tick":1329,"cue":1231,"speaker":"Sal","moment":"G5.m01"},{"id":"G5.03","tick":1544,"cue":1448,"speaker":"Donnie","moment":"G5.m02"},{"id":"G5.r01","tick":1885,"cue":1448,"speaker":"Sal","moment":"G5.m02"},{"id":"G5.04","tick":2094,"cue":1448,"speaker":"Sal","moment":"G5.m02"}],"grip":[{"t":1448,"at":[0.7486641,1.4733212,-0.0017205],"local":[2.6734108121706512e-9,0.21734206601764208,-0.01418251773839823],"half":[0.12824,0.1984,0.14209],"radius":0.8440297505895306,"hair":true,"range":0.21780431003590603,"wrist":{"p":[0.7435453,1.5374571,0.0766352],"q":[0.0749229,-0.0134718,0.0010123,0.9970978]},"holds":"bought.1","tracked":true,"blend":1,"pinch":false},{"t":1449,"at":[0.7486641,1.4733849,-0.0017205],"local":[2.6734108121706512e-9,0.21740000249728794,-0.014208995168905378],"half":[0.12824,0.1984,0.14209],"radius":0.8442640878533815,"hair":true,"range":0.21786384883575977,"wrist":{"p":[0.7435453,1.5375208,0.0766352],"q":[0.0749229,-0.0134718,0.0010123,0.9970978]},"holds":"bought.1","tracked":true,"blend":1,"pinch":true}],"changed":0,"actions":[1452]}
+
+[90mstdout[2m | tests/B15108/clippers.test.ts[2m > [22m[2mpaid clippers on Vince during ante through reply and redeal
+[22m[39mB15108 {"man":"Vince","phase":"ante","uid":"bought.1","side":"right","price":30,"paid":700,"settled":1233,"taken":1368,"tick":1448,"grip":[{"t":1448,"at":[-0.826774,1.5362777,0.0224347],"local":[0.00007962527560631365,0.20969222023030618,-0.015599865143226446],"half":[0.13697,0.19032,0.15642],"radius":0.840792209750144,"hair":true,"range":0.2102717036545493,"wrist":{"p":[-0.8318928,1.6004136,0.1007904],"q":[0.0749229,-0.0134718,0.0010123,0.9970978]},"holds":"bought.1","tracked":true,"blend":1,"pinch":false},{"t":1449,"at":[-0.826868,1.5359074,0.0224613],"local":[-0.000017524106319325404,0.20931979109502294,-0.015639542193030254],"half":[0.13697,0.19032,0.15642],"radius":0.8393255572969418,"hair":true,"range":0.2099032408781863,"wrist":{"p":[-0.8319868,1.6000433,0.100817],"q":[0.0749229,-0.0134718,0.0010123,0.9970978]},"holds":"bought.1","tracked":true,"blend":1,"pinch":true}],"before":{"radius":0.840792209750144,"hair":true,"man":"Vince"},"atCut":{"radius":0.8393255572969418,"hair":true,"man":"Vince"},"heard":[{"tick":1448,"by":"work","what":"clippers.switch_on"},{"tick":1448,"by":"work","what":"clippers.cut"},{"tick":1450,"by":"work","what":"clippers.switch_off"}],"cutHair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":true},"meshes":[7439],"changed":186,"maxChange":0.02000000679296346,"sent":[{"event":"use.clippers.hair.vince","man":"Vince","moment":"G5.m04","raisedTick":1448,"dispatchedTick":1448,"givenTick":1449}],"accepted":[{"kind":"thing_done","name":"use.clippers.hair.vince","man":"Vince","happenedTick":1448,"tick":1449,"hand":1}],"sounds":[{"tick":1329,"action":"play","id":"G5.01","kind":"line","at":[-0.0065,1.1303,-0.5329],"source":"Sal.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Sal","offsetTicks":0,"fadeTicks":0},{"tick":1448,"action":"play","id":"clip.cut","kind":"sound","at":[-0.39999999999999997,0.74,0],"source":"Vince","gain":1,"take":0,"rate":1,"loop":true,"key":"clip.cut","offsetTicks":0,"fadeTicks":0},{"tick":1450,"action":"stop","id":"clip.cut","kind":"sound","at":[-0.8268505,1.5359079,0.0224321],"source":"clippers","gain":1,"take":0,"rate":1,"loop":false,"key":"clip.cut","offsetTicks":0,"fadeTicks":3},{"tick":1634,"action":"play","id":"G5.06","kind":"line","at":[-0.6556,1.2607,-0.0014],"source":"Vince.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Vince","offsetTicks":0,"fadeTicks":0}],"words":[{"id":"G5.01","tick":1329,"cue":1231,"speaker":"Sal","moment":"G5.m01"},{"id":"G5.06","tick":1634,"cue":1448,"speaker":"Vince","moment":"G5.m04"}],"speech":{"G5.01":215,"G5.06":59},"acceptance":1450,"actions":[1452],"peak":1,"motion":0.009174325130047005,"samples":42,"pot":160,"winners":["You"],"end":5816,"after":{"Donnie":160,"You":290,"Vince":160,"Sal":160},"next":7072,"redeal":"before_draw"}
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/B15108/clippers.test.ts [2m([22m[2m21 tests[22m[2m | [22m[31m2 failed[39m[2m | [22m[33m18 skipped[39m[2m)[22m[33m 59767[2mms[22m[39m
+[31m   [31m×[31m paid clippers on Sal during ante through reply and redeal[39m[33m 22035[2mms[22m[39m
+[31m   [31m×[31m paid clippers on Donnie during ante through reply and redeal[39m[33m 19080[2mms[22m[39m
+   [33m[2m✓[22m[39m paid clippers on Vince during ante through reply and redeal [33m 18093[2mms[22m[39m
+   [2m[90m↓[39m[22m paid clippers on Sal during deal through reply and redeal
+   [2m[90m↓[39m[22m paid clippers on Donnie during deal through reply and redeal
+   [2m[90m↓[39m[22m paid clippers on Vince during deal through reply and redeal
+   [2m[90m↓[39m[22m paid clippers on Sal during before_draw through reply and redeal
+   [2m[90m↓[39m[22m paid clippers on Donnie during before_draw through reply and redeal
+   [2m[90m↓[39m[22m paid clippers on Vince during before_draw through reply and redeal
+   [2m[90m↓[39m[22m paid clippers on Sal during draw through reply and redeal
+   [2m[90m↓[39m[22m paid clippers on Donnie during draw through reply and redeal
+   [2m[90m↓[39m[22m paid clippers on Vince during draw through reply and redeal
+   [2m[90m↓[39m[22m paid clippers on Sal during after_draw through reply and redeal
+   [2m[90m↓[39m[22m paid clippers on Donnie during after_draw through reply and redeal
+   [2m[90m↓[39m[22m paid clippers on Vince during after_draw through reply and redeal
+   [2m[90m↓[39m[22m paid clippers on Sal during showdown through reply and redeal
+   [2m[90m↓[39m[22m paid clippers on Donnie during showdown through reply and redeal
+   [2m[90m↓[39m[22m paid clippers on Vince during showdown through reply and redeal
+   [2m[90m↓[39m[22m paid clippers on Sal during pot through reply and redeal
+   [2m[90m↓[39m[22m paid clippers on Donnie during pot through reply and redeal
+   [2m[90m↓[39m[22m paid clippers on Vince during pot through reply and redeal
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15108/clippers.test.ts[2m > [22mpaid clippers on Sal during ante through reply and redeal
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/B15108/clippers.test.ts:[2m220:24[22m[39m
+    [90m218|[39m     [34mexpect[39m(atCut[33m.[39mman)[33m.[39m[34mtoBe[39m(man)[33m;[39m
+    [90m219|[39m     [34mexpect[39m(atCut[33m.[39mradius)[33m.[39m[34mtoBeLessThanOrEqual[39m([34m1[39m)[33m;[39m
+    [90m220|[39m     [34mexpect[39m(atCut[33m.[39mhair)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m221|[39m     [34mexpect[39m(cutHair)[33m.[39m[34mtoEqual[39m(finalHair)[33m;[39m
+    [90m222|[39m     [34mexpect[39m(w[33m.[39mshop[33m.[39mhair)[33m.[39m[34mtoEqual[39m(finalHair)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15108/clippers.test.ts[2m > [22mpaid clippers on Donnie during ante through reply and redeal
+[31m[1mAssertionError[22m: expected 0 to be greater than 0[39m
+[36m [2m❯[22m tests/B15108/clippers.test.ts:[2m223:21[22m[39m
+    [90m221|[39m     [34mexpect[39m(cutHair)[33m.[39m[34mtoEqual[39m(finalHair)[33m;[39m
+    [90m222|[39m     [34mexpect[39m(w[33m.[39mshop[33m.[39mhair)[33m.[39m[34mtoEqual[39m(finalHair)[33m;[39m
+    [90m223|[39m     [34mexpect[39m(changed)[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m   |[39m                     [31m^[39m
+    [90m224|[39m     expect(heard().filter(e=>e.what==="clippers.cut")).toMatchObject([…
+    [90m225|[39m     expect(heard().filter(e=>e.what.startsWith("clippers.switch"))).to…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[2m | [22m[33m18 skipped[39m[90m (21)[39m
+[2m   Start at [22m 01:42:51
+[2m   Duration [22m 65.15s[2m (transform 4.18s, setup 0ms, import 5.16s, tests 59.77s, environment 0ms)[22m
+
