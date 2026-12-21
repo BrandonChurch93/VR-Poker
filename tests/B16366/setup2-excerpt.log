@@ -1,0 +1,39 @@
+2026-12-21T05:41:04,819182968-07:00
+eceb7df972c9a4cd24ce2df2eaf4ec9d8dd18f08 07aba5fbd2abd60ad7f968896f7072b4e811f6b8
+2711c8ef8df9cac46f3d4573daa3ab9b33e768d0 local
+ea09cd01c20f8262bdb3aff6ccfc837ffad1a83c local
+9b28dd943615a2b3162da06bc7b0bec37eb8166b local
+33ec8bc186ee179f71c68d0fd639281b628a777c local
+6876e24c8ce6127e5a2b8ada02d04c2274cfd99c local
+fb701d47b6e13f94bd5d0e22595ee39f07f23b99 local
+e7b423b31219df75d06b03fab418c80c53f2c996 local
+c64a953b56ad3b485c08dcd42517079532433a5d local
+0bdc611a47dafdafdf47d6f3c364a5954e28348f local
+9179d5f05563c0f34921e150d4e07781a302e250 local
+126f5732bfc3f0aa532ede4275efc34a10e1dfc3 local
+42baffdcfc26713ca234a790675fa72a3fd33a4b local
+8b842b08f2a38969e8472d156e57cdf5c5116723 local
+9dccb4bb6b0906bae9c400be60b3cd29113d0317 local
+461b55e7a9904764baef7f83c92dde0309262d19 local
+837c26b41487b6d7873b47921ef591d7ff6611f7 local
+Switched to a new branch 'agent/b16366-watch-join'
+node:internal/modules/esm/resolve:283
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/user/workspace/joined/tools/lib/reference-setup.mjs' imported from /home/user/workspace/joined/[eval1]
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///home/user/workspace/joined/tools/lib/reference-setup.mjs'
+}
+
+Node.js v20.20.2
+exit=1
+2026-12-21T05:41:14,054161444-07:00
