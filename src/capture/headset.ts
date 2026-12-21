@@ -13,7 +13,11 @@ import type { ShowcaseConfig } from "../core/config";
 import { HEADSET_MODE, HEADSET_SPACE, headsetHand, headsetSessionInit, noHeadsetHand, readHeadsetFrame, seatFromHead, type HeadsetFrame, type SourceSelection, type XRHeadsetFrameLike, type XRInputSourceLike } from "../core/headset";
 import { headFromXR } from "../hands/sources/tracked";
 import { isClosed } from "../hands/system";
-import { HAND_SIDES, type Inputs, type InputSource, type Pose, type StereoSample, type StereoView, type World } from "../core/world";
+import { HAND_SIDES, type HandSide, type Inputs, type InputSource, type Pose, type StereoSample, type StereoView, type World } from "../core/world";
+
+// Browser identities belong to this frame only, never to recorded inputs.
+const frameSources = new WeakMap<HeadsetFrame, SourceSelection>();
+type Owner = { kind: "joints" | "grip"; source: XRInputSourceLike };
 
 /** A new session may begin with both hands already closed and no intervening
  * frame of missing joints. Report the break once, on the next ordinary tick,
@@ -26,6 +30,7 @@ export const sessionInputs = (live: InputSource & { observe?(tick: number, world
   let firstXR = true;
   let seenGap = 0;
   let seenHands: HeadsetFrame["handGapSerial"];
+  let owners: Partial<Record<HandSide, Owner>> = {};
   return {
     get name() { return live.name; },
     endSession(last: Inputs | null) {
@@ -33,6 +38,7 @@ export const sessionInputs = (live: InputSource & { observe?(tick: number, world
       firstXR = true;
       seenGap = 0;
       seenHands = undefined;
+      owners = {};
     },
     at(tick: number, world: Readonly<World>): Inputs {
       if (!interrupted) {
@@ -40,7 +46,10 @@ export const sessionInputs = (live: InputSource & { observe?(tick: number, world
         // Only the live tick acknowledges a gap. Reading latest(), observing a
         // session break or submitting a picture must not consume it.
         const frame = latest();
-        if (!frame) return sample;
+        if (!frame) {
+          owners = {};
+          return sample;
+        }
         const serial = frame.viewerGapSerial ?? 0;
         const next: Inputs = serial !== seenGap ? { ...sample, xrViewerGap: true } : sample;
         seenGap = serial;
@@ -56,8 +65,24 @@ export const sessionInputs = (live: InputSource & { observe?(tick: number, world
         // Only a hand that arrives shut needs the normal lost-hand latch:
         // an idle controller can rest between release and grab thresholds.
         const { left, right } = next.hands;
-        const guardLeft = left.tracked && (lostLeft || (first && isClosed(left)));
-        const guardRight = right.tracked && (lostRight || (first && isClosed(right)));
+        // A fallback that never supplied a tick cannot transfer an armed gesture.
+        // Compare only the actual reader on consecutive ticks. A real change of
+        // modality keeps the normal handoff; a lost tick already breaks ownership.
+        // The live fade repeats the last hands, not the new frame's readers.
+        const chosen = world.game?.over ? undefined : frameSources.get(frame);
+        const guard = (side: HandSide, lost: boolean) => {
+          const hand = next.hands[side];
+          const kind = hand.joints ? "joints" : "grip";
+          const source = hand.tracked ? chosen?.[side][kind] : undefined;
+          const before = owners[side];
+          const changed = source !== undefined && before?.kind === kind && before.source !== source;
+          const stop = hand.tracked && (lost || (first && isClosed(hand)) || changed);
+          if (source && !stop) owners[side] = { kind, source };
+          else delete owners[side];
+          return stop;
+        };
+        const guardLeft = guard("left", lostLeft);
+        const guardRight = guard("right", lostRight);
         if (!guardLeft && !guardRight) return next;
         const missing = noHeadsetHand();
         return { ...next, stereoView: first ? null : next.stereoView, hands: {
@@ -69,6 +94,7 @@ export const sessionInputs = (live: InputSource & { observe?(tick: number, world
       interrupted = null;
       const frame = latest();
       firstXR = !frame; // This break already guards both hands if XR resumed.
+      owners = {};
       seenHands = frame?.handGapSerial;
       // The resumed XR frame is read by the source for its own record (its kinds, its last sample). Nothing
       // of that read goes to the game on this tick: both hands missing, no presses.
@@ -283,6 +309,7 @@ export const startHeadsetSession = async (o: { xr: XRLike; renderer: THREE.WebGL
       }
       const chosen: SourceSelection = { left: {}, right: {} };
       latest = readHeadsetFrame(frame, Array.from(session.inputSources) as unknown as XRInputSourceLike[], room, chosen);
+      frameSources.set(latest, chosen);
       select(chosen);
       if (gaps.left || gaps.right) latest.handGapSerial = { ...gaps };
       // A callback can advance zero ticks. Keep the break across newer poses,
