@@ -1,0 +1,7 @@
+# B14989 — depth of the keep-five tap
+
+One correction, 1410d48c87373a4bf3bb7cd26bc91b0adb62f36f. Only src/scenes/men/side-draw.ts. Resolve the support point in the final wrist orientation rather than treating the longest finger as lowest. Check the posed pad heights again during the turn and correct any undershoot. No change to the cards, action clock, throw or prior tests.
+
+MEASURED at 1b2a5c85afc58d3d89716c379bf0cd22b6dfb4f1 (tree e3f43cb7d0d5a997f3217cf090a8bef98924fbf3). Type passed, depth probe 4/4. Both tiers, forced inbox 2043 and 2074. The independent reader checked the distal skin and row card slot 0, both wrists and the head at every published tick 2010–2189. The closest samples were 2137 and 2157. Maximum closest gap 0.000083 mm, lowest post-release pad over felt at least 0.3000 mm above felt. No detected pad penetration of the card at contact. Floor clearance at least 2.9999 mm. Right wrist step under 46.28 mm, left under 57.94 mm, head centre mismatch under 18.46 mm. Both asks played 96 ticks, same unmoved rows, one claim, first air 2122, rest 2151.
+
+depth89.log contains per-tick DEPTH89 traces, in metres. A null felt value means no measured pad above the table disc. type89.log and depth89.log record commands, times, free bytes, measured commit and exit. Same verified copy and environment as B14986. No rerun of the prior matrix. This independent check is not an all-suite green or a substitute for the earlier failed withdrawal control; see ../B14986/README.md.

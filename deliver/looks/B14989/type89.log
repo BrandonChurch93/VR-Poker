@@ -1,0 +1,14 @@
+2026-12-20T17:11:21-07:00
+1b2a5c85afc58d3d89716c379bf0cd22b6dfb4f1
+e3f43cb7d0d5a997f3217cf090a8bef98924fbf3
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9917718528 16210083840  38% /
+60s estimate, 120s cap npm run typecheck
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+EXIT:0
+2026-12-20T17:11:33-07:00
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9944043520 16183758848  39% /
