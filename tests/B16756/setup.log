@@ -1,0 +1,48 @@
+Mon Dec 21 16:46:47 UTC 2026
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+2711c8ef8df9cac46f3d4573daa3ab9b33e768d0
+c8fb65b5cbd8d41a52350034afdc02fa7865448e
+983b64dcc22d7e2b5a65860b61fa6acdfd94b4bc
+/home/user/workspace/out/work/B16712
+P1 P2 P3 F1 F2 F3 L V1 V2 V3 T H3 H4 H5
+   7722 H
+2fb2084325d3d290102f5b715d45ab35b1020eef tests/room.shaders.test.ts
+167bc612193c8a76b6c126489c1bde800f217111 tests/B16747/dual.test.ts
+68f0bd25bb6e999636990c3beacc22cff01a602d tests/men.lineplay.test.ts
+0484d6edd42321c932319831ba8ee6e1ed34d8f1 tests/men.catches.test.ts
+3fb4b403f733d90b660fae93369318a836a88d3d tests/men.gestures.test.ts
+04015ccdeb412f0f690ff19ea7f2f1364e83eada tests/hands.bet.test.ts
+44d27aba0fda05c1c5918ce0273e750bb606eb75 src/scenes/sal/puppet/system.ts
+32db6a0b515180eb46200ead3eaf40f857f2bd29 audio/FORMAT.json
+743de1d9656cd1f633bac61201ce3d2aa567c49f pipeline/heads/vince/presets.json
+c6816c8153126ecab13ea1157950b1a9bbeb37aa public/audio/manifest.json
+2784b3f5be0914a21c031af97dd7e1f6ae1b5555 public/assets/men/donnie-body.film.glb
+1d932e15f53e7a9dcc0123b4de949c7e467d1a6e public/assets/men/donnie-body.rough.glb
+a6ffa9b7f2edcbbd351c8fe7b3d8fe54b761074a public/assets/men/donnie-head.film.glb
+0a1c47861cb4d56e9bd6a4e7e2b7c7525614795f public/assets/men/donnie-head.rough.glb
+6677ab79ec050b6ec5f2879f6bb0320cc1967659 public/assets/men/sal-body.film.glb
+b0e8492d3daf48e93a7a797ca216e535fb0501ab public/assets/men/sal-body.rough.glb
+b069756197ec8d64b9c097c6580904c717657c3b public/assets/men/sal-head.film.glb
+f7e0655d1d6983b9ea745dc621edba57651bef6f public/assets/men/sal-head.rough.glb
+000a00befef02b7f31ce916487317b25dd964ad0 public/assets/men/vince-body.film.glb
+d5e9b31128f21b48d5b007da7c3d808ba3a89549 public/assets/men/vince-body.rough.glb
+4bcaaff2541e780a61e9c549424e8c0e0a355568 public/assets/men/vince-head.film.glb
+b8de1b3f95d5de4ba7b3567688b892013957f8fc public/assets/men/vince-head.rough.glb
+ea01324fc7f2cabaa18435c3582ea77d916138fa src/scenes/men/lineplay.ts
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15052713984 11075088384  58% /
+Mon Dec 21 16:46:49 UTC 2026

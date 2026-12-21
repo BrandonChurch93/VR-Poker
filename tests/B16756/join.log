@@ -1,0 +1,414 @@
+Mon Dec 21 16:46:53 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15052677120 11075125248  58% /
+c8fb65b5cbd8d41a52350034afdc02fa7865448e
+983b64dcc22d7e2b5a65860b61fa6acdfd94b4bc
++ node_modules/.bin/tsc --noEmit
++ t=0
++ echo 'tsc status=0'
+tsc status=0
++ date -u
+Mon Dec 21 16:47:03 UTC 2026
++ df -B1 .
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15052681216 11075121152  58% /
++ node_modules/.bin/vitest run tests/B16747/dual.test.ts tests/men.lineplay.test.ts tests/men.catches.test.ts tests/men.gestures.test.ts tests/hands.bet.test.ts --maxWorkers=1 --no-file-parallelism --reporter=verbose
+
+ RUN  v4.1.12 /home/user/workspace
+
+stdout | tests/hands.bet.test.ts > the page's own bet, by a carry, on the real table > the ante from each of his three money places: the thing rests past the line; no other thing moves over 5 mm but the stack the game's own play pays; the holding wrist's step stays inside the reach's speed
+the ante by a carry, MEASURED (seed 2, mouse, stack.You.14 from (-0.330, 0.286) by the left hand): rests at (-0.003, 0.749, 0.059), past the line true; tick 3738 read {"do":"push_stacks","stacks":1}; tick 3737 the game: ante_paid 1 stack(s); the game's own play: none of his; every other thing moved at most 0.00 mm () to the tick the bet was read (3738); the holding wrist's largest step 36.67 mm
+the ante by a carry, MEASURED (seed 2, mouse, stack.You.13 from (-0.270, 0.346) by the left hand): rests at (-0.008, 0.749, 0.059), past the line true; tick 3738 read {"do":"push_stacks","stacks":1}; tick 3737 the game: ante_paid 1 stack(s); the game's own play: none of his; every other thing moved at most 0.00 mm () to the tick the bet was read (3738); the holding wrist's largest step 36.67 mm
+the ante by a carry, MEASURED (seed 2, mouse, roll.You.0 from (-0.165, 0.292) by the left hand): rests at (-0.071, 0.767, 0.070), past the line true; tick 3761 read {"do":"push_stacks","stacks":5}; tick 3760 the game: ante_paid 1 stack(s); the game's own play: stack.You.14 520.0 mm to (0.058, -0.058) by the table's way from tick 3761, 32 ticks; every other thing moved at most 0.00 mm () to the tick the bet was read (3761); the holding wrist's largest step 11.49 mm
+
+ ✓  unit  tests/hands.bet.test.ts > the page's own bet, by a carry, on the real table > the ante from each of his three money places: the thing rests past the line; no other thing moves over 5 mm but the stack the game's own play pays; the holding wrist's step stays inside the reach's speed 20748ms
+stdout | tests/hands.bet.test.ts > the page's own bet, by a carry, on the real table > a bet at his next turn of the round, of two stacks laid one after the other before the first is read: both rest past the line, the two are read as one move, no other thing moves over 5 mm
+a later bet of two stacks, MEASURED (seed 2, mouse, his turn {"actor":"You","what":"turn"}): stack.You.12 by the left hand rests at (-0.052, 0.755, 0.065), past the line true; stack.You.13 by the left hand rests at (0.036, 0.761, 0.062), past the line true; 92 ticks from the first let go to the second let go; tick 5115 read {"do":"push_stacks","stacks":2}; tick 5114 the game: move bet 1 stack(s), 1 slid back; in the 120 ticks after: stack.You.12 0.0 mm to (-0.052, 0.065), spot pot, by the table's way from tick 0; stack.You.13 426.9 mm to (-0.328, 0.284), spot pile, by the table's way from tick 5115; by the table's own ways none; of his paid by the table none; every other thing moved at most 0.00 mm () to tick 5115; the holding wrist's largest step 36.67 mm (tick 5020, stack.You.13)
+
+ ✓  unit  tests/hands.bet.test.ts > the page's own bet, by a carry, on the real table > a bet at his next turn of the round, of two stacks laid one after the other before the first is read: both rest past the line, the two are read as one move, no other thing moves over 5 mm 8346ms
+ ✓  unit  tests/men.lineplay.test.ts > hands that belong to an object or to a spoken line > talk cannot commandeer a moving stack, glass, deck, held fan, queued move, guard, or an interrupted line 813ms
+ ✓  unit  tests/men.lineplay.test.ts > hands that belong to an object or to a spoken line > starts at rest after a busy hand and finishes the withdrawal after the last word 235ms
+stdout | tests/men.lineplay.test.ts > hands that belong to an object or to a spoken line > rough: caught over the pot from the relight, before Sal speaks; the money stays put
+MEASURED rough first relight {
+  before: 45,
+  during: 64,
+  gone: 61,
+  again: 0,
+  worst: 3.480098441793304e-7,
+  jump: 0.046637225777617315,
+  when: 1070,
+  tip: [ 0.11118430088015795, 0.8999999354637261, -0.04774007560246372 ]
+}
+
+ ✓  unit  tests/men.lineplay.test.ts > hands that belong to an object or to a spoken line > rough: caught over the pot from the relight, before Sal speaks; the money stays put 1869ms
+stdout | tests/men.lineplay.test.ts > hands that belong to an object or to a spoken line > rough: every carry from the actual hit, then release, withdrawal and a free hand
+MEASURED rough Donnie {
+  touch: 40,
+  worst: 3.45183723384878e-7,
+  away: 40,
+  free: 33,
+  jump: 0.04046577487003018
+} 0:idle:-:off 1:idle:C6.11:486 2:idle:C6.11:416 3:idle:C6.11:340 4:idle:C6.11:262 5:idle:C6.11:186 6:idle:C6.11:118 7:idle:C6.11:62 8:idle:C6.11:19 9:idle:C6.11:0 10:idle:C6.11:0 11:idle:C6.11:0 12:idle:C6.11:0 13:idle:C6.11:0 14:idle:C6.11:0 15:idle:C6.11:0 16:idle:C6.11:0 17:idle:C6.11:0 18:idle:C6.11:0 19:idle:C6.11:8 20:idle:C6.11:28 21:idle:C6.11:49 22:idle:C6.11:74 23:idle:C6.11:100 24:idle:C6.11:130 25:idle:C6.11:162 26:idle:C6.11:196 27:idle:C6.11:233 28:idle:C6.11:273
+
+stdout | tests/men.lineplay.test.ts > hands that belong to an object or to a spoken line > rough: poses rendered on the actual bodies, no displacement of the other hand, no game mutation
+MEASURED rough line fingertip shortfall in mm G3.15:0 G5.12:0 H1.05:0 G3.07:0 G3.16:0 G4.10:0 G4.24:0 G5.03:0 G5.05:0 G5.11:0 H1.13:0 H1.17:0 G5.07:0
+
+ ×  unit  tests/men.lineplay.test.ts > hands that belong to an object or to a spoken line > rough: every carry from the actual hit, then release, withdrawal and a free hand 1920ms
+   → expected undefined to be 'H2.04' // Object.is equality
+ ✓  unit  tests/men.lineplay.test.ts > hands that belong to an object or to a spoken line > rough: poses rendered on the actual bodies, no displacement of the other hand, no game mutation 536ms
+stdout | tests/men.lineplay.test.ts > hands that belong to an object or to a spoken line > film: caught over the pot from the relight, before Sal speaks; the money stays put
+MEASURED film first relight {
+  before: 45,
+  during: 64,
+  gone: 61,
+  again: 0,
+  worst: 3.480098441109028e-7,
+  jump: 0.046637225778589156,
+  when: 1070,
+  tip: [ 0.11118430088015785, 0.8999999354637261, -0.047740075602463905 ]
+}
+
+ ✓  unit  tests/men.lineplay.test.ts > hands that belong to an object or to a spoken line > film: caught over the pot from the relight, before Sal speaks; the money stays put 1808ms
+stdout | tests/men.lineplay.test.ts > hands that belong to an object or to a spoken line > film: every carry from the actual hit, then release, withdrawal and a free hand
+MEASURED film Donnie {
+  touch: 40,
+  worst: 3.451837233731017e-7,
+  away: 40,
+  free: 33,
+  jump: 0.04046577487003047
+} 0:idle:-:off 1:idle:C6.11:486 2:idle:C6.11:416 3:idle:C6.11:340 4:idle:C6.11:262 5:idle:C6.11:186 6:idle:C6.11:118 7:idle:C6.11:62 8:idle:C6.11:19 9:idle:C6.11:0 10:idle:C6.11:0 11:idle:C6.11:0 12:idle:C6.11:0 13:idle:C6.11:0 14:idle:C6.11:0 15:idle:C6.11:0 16:idle:C6.11:0 17:idle:C6.11:0 18:idle:C6.11:0 19:idle:C6.11:8 20:idle:C6.11:28 21:idle:C6.11:49 22:idle:C6.11:74 23:idle:C6.11:100 24:idle:C6.11:130 25:idle:C6.11:162 26:idle:C6.11:196 27:idle:C6.11:233 28:idle:C6.11:273
+
+stdout | tests/men.lineplay.test.ts > hands that belong to an object or to a spoken line > film: poses rendered on the actual bodies, no displacement of the other hand, no game mutation
+MEASURED film line fingertip shortfall in mm G3.15:0 G5.12:0 H1.05:0 G3.07:0 G3.16:0 G4.10:0 G4.24:0 G5.03:0 G5.05:0 G5.11:0 H1.13:0 H1.17:0 G5.07:0
+
+ ×  unit  tests/men.lineplay.test.ts > hands that belong to an object or to a spoken line > film: every carry from the actual hit, then release, withdrawal and a free hand 1626ms
+   → expected undefined to be 'H2.04' // Object.is equality
+ ✓  unit  tests/men.lineplay.test.ts > hands that belong to an object or to a spoken line > film: poses rendered on the actual bodies, no displacement of the other hand, no game mutation 750ms
+stdout | tests/men.gestures.test.ts > rough: contact responses seen on the actual route, including entry, both wrists, contact, clearance and exit
+MEASURED rough H1.03 284 220 48 miss mm 0.000 wrist mm 34.927 at 440
+MEASURED rough H1.09 288 220 40 miss mm 0.000 wrist mm 37.357 at 296
+MEASURED rough H1.12 944 1215 56 miss mm 0.000 wrist mm 46.538 at 956
+MEASURED rough C9.04 944 1297 40 miss mm 0.000 wrist mm 34.469 at 952
+MEASURED rough heat.donnie 944 -1 44 miss mm 0.000 wrist mm 33.138 at 964
+MEASURED rough spray.vince 944 -1 44 miss mm 0.000 wrist mm 51.086 at 956
+MEASURED rough pop.vince 944 -1 32 miss mm 0.000 wrist mm 42.455 at 1084
+MEASURED rough pop.donnie 944 -1 52 miss mm 0.000 wrist mm 37.324 at 1104
+MEASURED rough bounce.vince 944 -1 36 miss mm 0.000 wrist mm 37.656 at 952
+MEASURED rough bounce.donnie 1036 -1 44 miss mm 0.000 wrist mm 33.234 at 1044
+MEASURED rough change.vince 1064 -1 40 miss mm 0.000 wrist mm 31.842 at 1072
+MEASURED rough cards.vince 324 -1 44 miss mm 0.000 wrist mm 36.093 at 332
+MEASURED rough cards.donnie 288 -1 48 miss mm 0.000 wrist mm 33.715 at 296
+MEASURED rough brush.vince 944 -1 36 miss mm 0.000 wrist mm 54.450 at 952
+MEASURED rough brush.donnie 944 -1 48 miss mm 0.000 wrist mm 35.223 at 1080
+MEASURED rough away.vince 308 -1 36 miss mm 0.000 wrist mm 37.753 at 432
+MEASURED rough away.donnie 284 -1 36 miss mm 0.000 wrist mm 33.881 at 292
+MEASURED rough H2.04 304 421 40 miss mm 0.000 wrist mm 42.668 at 312
+MEASURED rough H2.06 448 461 60 miss mm 0.000 wrist mm 29.926 at 604
+
+ ✓  unit  tests/men.gestures.test.ts > rough: contact responses seen on the actual route, including entry, both wrists, contact, clearance and exit 14609ms
+stdout | tests/men.gestures.test.ts > rough: acts seen on the actual route, including entry, both wrists, contact, clearance and exit
+MEASURED rough G3.15 944 1276 52 miss mm 0.000 wrist mm 58.223 at 952
+MEASURED rough G3.16 944 1276 52 miss mm 0.000 wrist mm 35.647 at 980
+MEASURED rough G3.07 864 861 76 miss mm 0.000 wrist mm 37.886 at 1008
+MEASURED rough G4.10 1004 1431 64 miss mm 0.000 wrist mm 58.343 at 1016
+MEASURED rough G4.24 1004 1225 68 miss mm 0.000 wrist mm 44.579 at 1112
+MEASURED rough G5.03 1004 1216 52 miss mm 0.000 wrist mm 46.878 at 1016
+MEASURED rough G5.05 1004 1216 80 miss mm 0.000 wrist mm 46.783 at 1012
+MEASURED rough G5.07 1220 1216 52 miss mm 0.000 wrist mm 39.597 at 1228
+MEASURED rough cheek.vince 1004 -1 40 miss mm 0.000 wrist mm 42.412 at 1016
+MEASURED rough cheek.donnie 1004 -1 44 miss mm 0.000 wrist mm 40.229 at 1144
+MEASURED rough G5.11 2144 2148 84 miss mm 0.000 wrist mm 50.413 at 2360
+MEASURED rough G5.11 tonic served 1445 growth done 2140 deadline 2308 wait cap 3360 stopped 2368
+MEASURED rough G5.12 2144 2185 28 miss mm 0.000 wrist mm 59.629 at 2152
+MEASURED rough G5.12 tonic served 1445 growth done 2140 deadline 2308 wait cap 3360 stopped 2344
+MEASURED rough G5.16 976 1303 72 miss mm 0.000 wrist mm 53.671 at 988
+MEASURED rough G5.17 976 1303 40 miss mm 0.000 wrist mm 49.747 at 1032
+MEASURED rough H1.05 64 220 28 miss mm 0.000 wrist mm 41.864 at 156
+MEASURED rough H1.13 288 220 44 miss mm 0.000 wrist mm 47.934 at 448
+MEASURED rough H1.14 324 220 52 miss mm 0.000 wrist mm 48.291 at 500
+MEASURED rough H1.17 288 220 72 miss mm 0.000 wrist mm 18.005 at 424
+
+ ✓  unit  tests/men.gestures.test.ts > rough: acts seen on the actual route, including entry, both wrists, contact, clearance and exit 15230ms
+stdout | tests/men.gestures.test.ts > film: contact responses seen on the actual route, including entry, both wrists, contact, clearance and exit
+MEASURED film H1.03 284 220 48 miss mm 0.000 wrist mm 34.927 at 440
+MEASURED film H1.09 288 220 40 miss mm 0.000 wrist mm 37.357 at 296
+MEASURED film H1.12 944 1215 56 miss mm 0.000 wrist mm 46.538 at 956
+MEASURED film C9.04 944 1297 40 miss mm 0.000 wrist mm 34.469 at 952
+MEASURED film heat.donnie 944 -1 44 miss mm 0.000 wrist mm 33.138 at 964
+MEASURED film spray.vince 944 -1 44 miss mm 0.000 wrist mm 51.086 at 956
+MEASURED film pop.vince 944 -1 32 miss mm 0.000 wrist mm 42.455 at 1084
+MEASURED film pop.donnie 944 -1 52 miss mm 0.000 wrist mm 37.324 at 1104
+MEASURED film bounce.vince 944 -1 36 miss mm 0.000 wrist mm 37.656 at 952
+MEASURED film bounce.donnie 1036 -1 44 miss mm 0.000 wrist mm 33.234 at 1044
+MEASURED film change.vince 1064 -1 40 miss mm 0.000 wrist mm 31.842 at 1072
+MEASURED film cards.vince 324 -1 44 miss mm 0.000 wrist mm 36.093 at 332
+MEASURED film cards.donnie 288 -1 48 miss mm 0.000 wrist mm 33.715 at 296
+MEASURED film brush.vince 944 -1 36 miss mm 0.000 wrist mm 54.450 at 952
+MEASURED film brush.donnie 944 -1 48 miss mm 0.000 wrist mm 35.223 at 1080
+MEASURED film away.vince 308 -1 36 miss mm 0.000 wrist mm 37.753 at 432
+MEASURED film away.donnie 284 -1 36 miss mm 0.000 wrist mm 33.881 at 292
+MEASURED film H2.04 304 421 40 miss mm 0.000 wrist mm 42.668 at 312
+MEASURED film H2.06 448 461 60 miss mm 0.000 wrist mm 29.926 at 604
+
+ ✓  unit  tests/men.gestures.test.ts > film: contact responses seen on the actual route, including entry, both wrists, contact, clearance and exit 11868ms
+stdout | tests/men.gestures.test.ts > film: acts seen on the actual route, including entry, both wrists, contact, clearance and exit
+MEASURED film G3.15 944 1276 52 miss mm 0.000 wrist mm 58.223 at 952
+MEASURED film G3.16 944 1276 52 miss mm 0.000 wrist mm 35.647 at 980
+MEASURED film G3.07 864 861 76 miss mm 0.000 wrist mm 37.886 at 1008
+MEASURED film G4.10 1004 1431 64 miss mm 0.000 wrist mm 58.343 at 1016
+MEASURED film G4.24 1004 1225 68 miss mm 0.000 wrist mm 44.579 at 1112
+MEASURED film G5.03 1004 1216 52 miss mm 0.000 wrist mm 46.878 at 1016
+MEASURED film G5.05 1004 1216 80 miss mm 0.000 wrist mm 46.783 at 1012
+MEASURED film G5.07 1220 1216 52 miss mm 0.000 wrist mm 39.597 at 1228
+MEASURED film cheek.vince 1004 -1 40 miss mm 0.000 wrist mm 42.412 at 1016
+MEASURED film cheek.donnie 1004 -1 44 miss mm 0.000 wrist mm 40.229 at 1144
+MEASURED film G5.11 2144 2148 84 miss mm 0.000 wrist mm 50.413 at 2360
+MEASURED film G5.11 tonic served 1445 growth done 2140 deadline 2308 wait cap 3360 stopped 2368
+MEASURED film G5.12 2144 2185 28 miss mm 0.000 wrist mm 59.629 at 2152
+MEASURED film G5.12 tonic served 1445 growth done 2140 deadline 2308 wait cap 3360 stopped 2344
+MEASURED film G5.16 976 1303 72 miss mm 0.000 wrist mm 53.671 at 988
+MEASURED film G5.17 976 1303 40 miss mm 0.000 wrist mm 49.747 at 1032
+MEASURED film H1.05 64 220 28 miss mm 0.000 wrist mm 41.864 at 156
+MEASURED film H1.13 288 220 44 miss mm 0.000 wrist mm 47.934 at 448
+MEASURED film H1.14 324 220 52 miss mm 0.000 wrist mm 48.291 at 500
+MEASURED film H1.17 288 220 72 miss mm 0.000 wrist mm 18.005 at 424
+
+ ✓  unit  tests/men.gestures.test.ts > film: acts seen on the actual route, including entry, both wrists, contact, clearance and exit 14478ms
+stdout | tests/B16747/dual.test.ts > two independent channels through hold, throw and roll recovery at 120
+B16747 channels {"ask":120,"held":24,"paired":79,"missing":0}
+
+stdout | tests/B16747/dual.test.ts > two independent channels through hold, throw and roll recovery at 156
+B16747 channels {"ask":156,"held":24,"paired":43,"missing":0}
+
+ ✓  unit  tests/B16747/dual.test.ts > roll owns R until release; a new R dart never displaces same-side recovery 30ms
+ ✓  unit  tests/B16747/dual.test.ts > a request, a stale object, an occupied wrist and a cuff are not spare-hand permission 8ms
+ ✓  unit  tests/B16747/dual.test.ts > two independent channels through hold, throw and roll recovery at 120 50ms
+ ✓  unit  tests/B16747/dual.test.ts > two independent channels through hold, throw and roll recovery at 156 33ms
+stdout | tests/B16747/dual.test.ts > the puppet carries a cut glass on R, the ball goes left, a completed check frees R
+B16747 puppet {"tag":"before shop","t":63,"action":"idle","since":64,"until":80,"carried":[{"what":"glass","hand":"R","from":[-0.6625,1.2792,0.0015]}]}
+B16747 puppet {"tag":"before shop","t":352,"action":"idle","since":64,"until":80,"carried":[{"what":"glass","hand":"R","from":[-0.6625,1.2792,0.0015]}]}
+B16747 puppet {"tag":"after shop","t":355,"action":"idle","since":64,"until":80,"carried":[{"what":"glass","hand":"R","from":[-0.6625,1.2792,0.0015]}],"side":"L","ball":"handL"}
+B16747 puppet {"tag":"before shop","t":355,"action":"knock","since":356,"until":420,"carried":[],"side":"L","ball":"handL"}
+B16747 puppet {"tag":"before shop","t":401,"action":"knock","since":356,"until":420,"carried":[],"side":"L","ball":"handL"}
+B16747 puppet {"tag":"after shop","t":402,"action":"knock","since":356,"until":420,"carried":[],"side":"L","ball":"handL"}
+B16747 puppet {"tag":"before shop","t":441,"action":"idle","since":420,"until":436,"carried":[],"side":"L","release":401}
+B16747 puppet {"tag":"after shop","t":443,"action":"idle","since":420,"until":436,"carried":[],"side":"L","release":401,"dart":442}
+
+stdout | tests/B16747/dual.test.ts > rough built arms match isolated solves on identical ticks
+B16747 matrices {"tier":"rough","count":79,"maxL":0,"maxR":0,"shared":0,"peak":39.299921772054915}
+
+ ✓  unit  tests/B16747/dual.test.ts > the puppet carries a cut glass on R, the ball goes left, a completed check frees R 52ms
+ ✓  unit  tests/B16747/dual.test.ts > rough built arms match isolated solves on identical ticks 409ms
+stdout | tests/B16747/dual.test.ts > film built arms match isolated solves on identical ticks
+B16747 matrices {"tier":"film","count":79,"maxL":0,"maxR":0,"shared":0,"peak":39.299921772054915}
+
+ ✓  unit  tests/B16747/dual.test.ts > film built arms match isolated solves on identical ticks 388ms
+stdout | tests/men.catches.test.ts > the reply belongs to the thrown object, not a line that may be late > rough: both wrists, hand to prop, recovery, time of speech and out-of-order seek
+MEASURED rough G3.04 {
+  hit: 1123,
+  word: 1226,
+  end: 1420,
+  letGo: 1184,
+  held: 15,
+  full: 10,
+  follow: true,
+  peak: 25.14020081073189,
+  at: 1192,
+  miss: 1.5363515252072092e-7,
+  low: 0.1563142052609784,
+  clearance: 0.0713142052609784
+}
+MEASURED rough G3.05 {
+  hit: 1126,
+  word: 1226,
+  end: 1288,
+  letGo: 1151,
+  held: 6,
+  full: 1,
+  follow: true,
+  peak: 39.299923152419495,
+  at: 1168,
+  miss: 2.773044683892167e-8,
+  low: 0.045721193680793304,
+  clearance: 0.10532306799216848
+}
+MEASURED rough G3.06 {
+  hit: 1100,
+  word: 1226,
+  end: 1466,
+  letGo: -1,
+  held: 0,
+  full: 0,
+  follow: false,
+  peak: 17.492688486530692,
+  at: 1208,
+  miss: 0,
+  low: 0.06041871451309522,
+  clearance: 0.0992687824691939
+}
+MEASURED rough G3.09 {
+  hit: 1142,
+  word: -1,
+  end: -1,
+  letGo: -1,
+  held: 0,
+  full: 0,
+  follow: false,
+  peak: 54.12979136658156,
+  at: 1176,
+  miss: 0,
+  low: 0.14574052235560186,
+  clearance: 0.07062364485307956
+}
+MEASURED rough G3.08 {
+  hit: 1124,
+  word: 1225,
+  end: 1479,
+  letGo: 1480,
+  held: 89,
+  full: 86,
+  follow: true,
+  peak: 36.82066531413191,
+  at: 1156,
+  miss: 0.004000012793825072,
+  low: 0.08842827414298426,
+  clearance: 0.1490572462864809
+}
+MEASURED rough G3.10 {
+  hit: 1145,
+  word: 1225,
+  end: 1315,
+  letGo: 1194,
+  held: 12,
+  full: 9,
+  follow: true,
+  peak: 51.421090088090864,
+  at: 1192,
+  miss: 0.003599315892547375,
+  low: 0.04199997502485897,
+  clearance: 0.10532306799196209
+}
+
+ ✓  unit  tests/men.catches.test.ts > the reply belongs to the thrown object, not a line that may be late > rough: both wrists, hand to prop, recovery, time of speech and out-of-order seek 12984ms
+stdout | tests/men.catches.test.ts > the reply belongs to the thrown object, not a line that may be late > film: both wrists, hand to prop, recovery, time of speech and out-of-order seek
+MEASURED film G3.04 {
+  hit: 1123,
+  word: 1226,
+  end: 1420,
+  letGo: 1184,
+  held: 15,
+  full: 10,
+  follow: true,
+  peak: 25.14020081073189,
+  at: 1192,
+  miss: 1.5363515252072092e-7,
+  low: 0.1563142052609784,
+  clearance: 0.0713142052609784
+}
+MEASURED film G3.05 {
+  hit: 1126,
+  word: 1226,
+  end: 1288,
+  letGo: 1151,
+  held: 6,
+  full: 1,
+  follow: true,
+  peak: 39.299923152419495,
+  at: 1168,
+  miss: 2.773044683892167e-8,
+  low: 0.045721193680793304,
+  clearance: 0.10532306799216848
+}
+MEASURED film G3.06 {
+  hit: 1100,
+  word: 1226,
+  end: 1466,
+  letGo: -1,
+  held: 0,
+  full: 0,
+  follow: false,
+  peak: 17.49268849783758,
+  at: 1208,
+  miss: 0,
+  low: 0.06041871451309522,
+  clearance: 0.09926878246812401
+}
+MEASURED film G3.09 {
+  hit: 1142,
+  word: -1,
+  end: -1,
+  letGo: -1,
+  held: 0,
+  full: 0,
+  follow: false,
+  peak: 54.12979136658156,
+  at: 1176,
+  miss: 0,
+  low: 0.14574052235560186,
+  clearance: 0.07062364485307956
+}
+MEASURED film G3.08 {
+  hit: 1124,
+  word: 1225,
+  end: 1479,
+  letGo: 1480,
+  held: 89,
+  full: 86,
+  follow: true,
+  peak: 36.82066531413191,
+  at: 1156,
+  miss: 0.004000012793824972,
+  low: 0.08842827414298426,
+  clearance: 0.14905724628581174
+}
+MEASURED film G3.10 {
+  hit: 1145,
+  word: 1225,
+  end: 1315,
+  letGo: 1194,
+  held: 12,
+  full: 9,
+  follow: true,
+  peak: 51.421090088090864,
+  at: 1192,
+  miss: 0.003599315892547375,
+  low: 0.04199997502485897,
+  clearance: 0.10532306799196209
+}
+
+ ✓  unit  tests/men.catches.test.ts > the reply belongs to the thrown object, not a line that may be late > film: both wrists, hand to prop, recovery, time of speech and out-of-order seek 10807ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/men.lineplay.test.ts > hands that belong to an object or to a spoken line > rough: every carry from the actual hit, then release, withdrawal and a free hand
+ FAIL   unit  tests/men.lineplay.test.ts > hands that belong to an object or to a spoken line > film: every carry from the actual hit, then release, withdrawal and a free hand
+AssertionError: expected undefined to be 'H2.04' // Object.is equality
+
+- Expected:
+"H2.04"
+
++ Received:
+undefined
+
+ ❯ tests/men.lineplay.test.ts:219:35
+    217|             const stage = Math.floor((w.tick - a.since) / k);
+    218|             if (man === "Vince" && stage === 3 && !approach) {
+    219|               expect(a.prior?.id).toBe("H2.04");
+       |                                   ^
+    220|               expect(p?.leadIn?.share).toBeGreaterThan(0);
+    221|               approach = { world: structuredClone(w), wrist };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  2 failed | 21 passed (23)
+   Start at  16:47:05
+   Duration  128.52s (transform 3.88s, setup 0ms, import 7.87s, tests 119.71s, environment 0ms)
+
++ v=1
++ echo 'vitest status=1'
+vitest status=1
++ date -u
+Mon Dec 21 16:49:14 UTC 2026
++ exit 1
