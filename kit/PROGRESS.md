@@ -100,13 +100,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 21, 2026, 11:22 AM MT
+- Tick: Dec 21, 2026, 11:25 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 358 h 53 min (open); phase 4 358 h 53 min (open); phase 5 358 h 53 min (open); phase 6 134 h 08 min (open); phase 7 134 h 08 min (open).
-- Last status: Dec 21, 2026, 10:40 AM MT, 43 minutes ago (between 60 and 60 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 358 h 56 min (open); phase 4 358 h 56 min (open); phase 5 358 h 56 min (open); phase 6 134 h 11 min (open); phase 7 134 h 11 min (open).
+- Last status: Dec 21, 2026, 10:40 AM MT, 46 minutes ago (between 60 and 60 minutes apart).
 
 ## Phases
 
@@ -177,6 +177,8 @@ Dec 16, 3:33 AM MT, MEASURED at b36a6909d on the gameplay branch. 1,716 built an
 Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 37 Sal, 85 Vince, 72 Donnie, 4 player hands and 101 sound still marked stand-in. The entries include action and audio work and entries that need real proof before their state changes. No line is made built for being silent. Do not use this list as a quality score or as confirmation of a working full night.
 
 ## Sound
+
+- Dec 21, 11:23:15 AM MT. B16867, call 851: Sal F1.11 take 1, "[hoarse] Ahem." [Measured record and service history](https://github.com/BrandonChurch93/VR-Poker/blob/fa14c256369286ab5316a72b449c5f401ae1ea16/audio/records/talk.F1.11.md). Original Sal voice, 14 characters, eleven_v4 sent and confirmed, no settings. Planned 7; header and history charged 6, account read 52,037 twice. Lead verified byte-identical prior 850, 851 closed, no faults, 25,462 of 26,400 spent, 938 left, 537 to the separate 25,999 guard. Ledger ee990f45b96ed143632bdca4887c02cdac16f7b4, 340701 bytes SHA256 5ba307dee70450e5f358a4141f9a9e2a7565859ff6562af057ce52ba700460fe. PCM16 mono 48 kHz source 1.040 s 7a020564d9c3ac9b86ed84bd70cbe1f0d3b31ee443095b8d2514ab1579b71ed1, cut .860 s 687a4dd09695c97758ba9f453f922f8fff5bccde5e9c2b8da3d88f86a4339002. One .54 s burst, no gap, machine pass. Both transcribers STATED "Ahem" on both files. A short smoker's cough versus a spoken throat clear is UNKNOWN. No repeat, approval or release. B16855 + 3 unshipped: 126 charges for 4,217.
 
 - Dec 21, 11:20:47 AM MT. B16863, ledger call 850. Sal F1.09, first "[amused] Ohh." MEASURED: [record, V4 history and cut](https://github.com/BrandonChurch93/VR-Poker/blob/92ff5701b4fa72243eec530ee3765de80e9b89a8/audio/records/talk.F1.09.md). Original voice, 13 characters, eleven_v4 sent and confirmed, no settings. Planned and charged 6 by header; account 52,043 twice. Independently verified unchanged prefix to 849, 850 closed with no faults, 25,456 of 26,400 spent, 944 left, 543 to the 25,999 guard. Ledger fe66a123d7e34b51ef27ef809935f5f1ea5970ed, 340047 bytes SHA256 48ed0ab8a9b42655aab1f68367e4c2d93cce95a5f8e150c346e3c413df8034d8. Mono PCM16 48 kHz source 1.200 s 74c2d5b19c893ece3c144089796ce9a90af3cf1b41b36762e08a738a45869cde, cut 1.070 s 8e1b0a9a2e8b52e4fea91c3757865547995fc85eeca360aff4953567db43b8c2. One burst 0.79 s, no gap, machine checks pass. STATED on both files: small.en "Ho-ho!", medium.en "Oh". Sound as performed UNKNOWN. No retry, acceptance or release. B16855 inventory plus two unshipped charges now 125 for 4,211.
 
@@ -344,6 +346,8 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 
 ## Decisions made by the Builder
 
+- B16868 to B16871, Dec 21, 11:26 AM MT. Do not turn a transcript into a cough or add jaw motion in silence. Keep speech time and voice selection. Once call 851 is saved and verified, only the existing buyer may plan one F1.12 first take, 6 credits planned. Check the reason for the early interruption offline; trace actual tonic action sounds; isolate mixed skin/hair tooth samples without moving the hand. Do not join the failed rear grip, retry the stopped probes, open M50 or treat a synthetic test as a game sound.
+
 - B16863 to B16867, Dec 21, 11:23 MT. Hold F1.09 for the listening copy; let the sole buyer check one Sal cough (F1.11 first string, plan 7) after this receipt has been saved. Preserve hidden acceptance list, dialogue priority and existing tests. B16864: allow only the exact same-reader, same-world, same-tick event once, not a clone or edited gain/file. Static detach for an owner's source-null position may not cancel expiry. B16865: test separate cassette parts offline without opening M50. B16866: use the two Sal cuts in development tests, not a production manifest.
 
 - B16858 to B16863, Dec 21, 11:20 MT. Hold the ambiguous take; next check Sal F1.09 once, on the same sole buyer and receipt chain, only after this save. Do not open a third whole cassette take, the M50 parts switch, rocket calls or automatic retries. B16860: a bounded 5 ms release only on the already-playing private reaction when speech interrupts. B16862: reject the trial rear grip as is. Require both the old contact rule and real tooth contact after movement before awarding a cut with a revised mouse grip. No change to reach, XR, other grips, camera, hair or model assets.
@@ -410,6 +414,8 @@ His words, with the date and where they came from: this chat, or the manager quo
 - Dec 15, 2026, 9:12 PM MT, Brandon in this chat: "I’m not sure why you stopped, I’ve switched you to Astra. If you were still working on quality, let’s pause that for just a moment. Let’s build the rest of the game. Once everything’s built, we’ll come back for a quality round. Go ahead and start now and don’t stop until you’re finished" This resumes the build. No cosmetic pass now.
 
 ## Probe results
+
+- Dec 21, 11:26 AM MT. [B16862](https://github.com/BrandonChurch93/VR-Poker/tree/17df85c50c1bca1efa37496825d37633c373cb26/tests/B16862) RED 3/3: no measured finger intrusion in tested poses. One mixed stroke had 26 of 27 inside samples painted but the centre in skin. Neither hand passed the last negative control. No proven full clip-and-restore. [B16865](https://github.com/BrandonChurch93/VR-Poker/blob/cdf848f79472060493bf369e3740f9bdd4b63ba8/tests/B16865/README.md) closed 3/3: 25 invalid fixtures rejected; implicit stereo conversion lost 3.01 dB on the positive, explicit channel route unverified. [B16866](https://github.com/BrandonChurch93/VR-Poker/blob/49c757dc12a2a91246a9cd94ba72a427f68866fd/tests/B16866/README.md) RED 3/3: private stage 635 to 637, two real engine edges and types reported green. Simulated 48 kHz Chromium Opus at 16847: Donnie A6.54 at draw +12 (200 ms), Sal F1.07 first jaw frame 14 (233 ms), feed peak .57686, final .55938, zero added jaw. Controls silent, 5 ms fade error 1.52e-7. F1.09 at 14264 first jaw 12, reply +45. Do not infer the unread cases, a listening result or release.
 
 - Dec 21, 11:23 MT. [B16860](https://github.com/BrandonChurch93/VR-Poker/blob/e4f851a3526e1da8723da8ce4f2881622d925358/tests/B16860/README.md) private speech interruption 5 ms release reached zero within 240 frames at 48 kHz in the pre-room feed, 16 controls unchanged. F1.36 final peak step .44004 to .07574 Opus and .38970 to .06039 MP3; F1.43 Opus worsens .17216 to .21237. Not a listening verdict, not capture parity. Types green, 116 passed, 2 B16798 cases failed. [B16862 second attempt](https://github.com/BrandonChurch93/VR-Poker/commit/4f60a7bfc3d531bf4048767c1b4d88d9c6159607) STATED 0 mm finger depth, 12 unsupported center hits vetoed, no haircut. Not a pass.
 
@@ -792,6 +798,8 @@ none
 
 ## Running jobs
 
+- Dec 21, 11:26 AM MT. B16867 reconciled and no purchase pending. B16862/65/66 closed. B16864 J3 began 11:23:45 stock shader suites then push, estimate 9 min cap 11:41:45. B16869 new offline pulse generation J1 4/8 min, B16870 tonic event trace J1 3/6 min, B16871 new painted-edge classification study requested, each 3 starts including setup. B16868 journal estimate 60 s cap 120 s. Keeper 12159 until 12:32. Detached manifest, all 15 hashes, 14 configured names and 16 remote blob IDs matched at 11:25. No active lead render.
+
 - Dec 21, 11:23 MT. B16860 done 3/3, B16862 last attempt: cutting axis and continuity during leaned mouse carry only. B16864 initial stock 2 failed, 7 passed in 71 s; compatibility job 2 estimate 14 min cap 28, one stock shader run then push. B16865 parts verifier 4/8 min setup then 5/10 min dry proof. B16866 source and trigger check 3/6 min. B16863 done, sole buyer closed. B16867 only after journal receipt verification. Save estimate 60 s cap 120 s. No active lead render. Detached pictures manifest and all 15 checks matched again at 11:22 MT, keeper PID 12159 running.
 
 - Dec 21, 11:20 MT. B16854/55/56/57/58/59 closed. B16860 native audio de-click job 3 estimated 6 min cap 12 min on 6d664ebb. B16861 private Donnie caption card, 3 starts closed, H.264/AAC 5.750 s received, SHA256 e68af7b061f896256b551a7f57003b973e263eb89884e5cdb372fe2437fc8faf, one encode, not an in-room sample. B16862 clippers clearance started. Next B16863 single F1.09 plan then take if valid; zero open purchases here. Journal save estimate 60 s cap 120 s. Keeper 12159 through 12:32 MT. No lead render; only a byte-identical untracked out/corners/F3.copy.png scratch duplicate moved to /run/vrp-B14590-2000/out/F3-scratch-corners.png after verification. Detached copies 15 hashes and 14 keys, 16/16 object IDs correct.
@@ -829,6 +837,8 @@ none
 [Earlier running jobs: Volume 3](journal/PROGRESS-1021-1165.md#running-jobs).
 
 ## Running agents
+
+- Dec 21, 11:26 MT. Eight windows including lead. gesture_pulse_engineer B16864 to 12:55, audio_join_verifier B16869 to 12:22, tonic_scene_recorder B16870 to 1:11 PM, guide_recovery_engineer B16871 to 12:32. voice_hearing_engineer sole buyer to 12:54 (waiting on this receipt). Count idle mouse_catch_examiner to 11:27, reproducibility_engineer to 11:33.
 
 - Dec 21, 11:23 MT. Eight including lead: guide_recovery_engineer B16862 until 12:32 MT; audio_join_verifier B16866 until 12:22 MT; gesture_pulse_engineer B16864 until 12:55 MT; tonic_scene_recorder B16865 until 1:11 PM MT; voice_hearing_engineer sole buyer until 12:54. Idle windows mouse_catch_examiner 11:27, reproducibility_engineer 11:33.
 
