@@ -1392,9 +1392,9 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
           break;
         }
       }
+      retireExpiredGap(log, tick, limit);
     }
-    // Natural speech ends have no stop row. Retire expired voices while
-    // silent, before a trusted press can restart them under the next line.
+    // Natural speech ends have no stop row. Retire expired voices before the next trusted press.
     if (log === events) for (const [key, v] of keyed) {
       const { row, source } = v;
       if (row.kind !== "line" || row.loop || !source.buffer || v.startedAt > audio.currentTime || stopLater.has(key)) continue;
@@ -1700,5 +1700,24 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
     /** Settles when the limiter is in, or is known not to load (`stats().limiter`). It never rejects. A measure waits for it before it renders. */
     limiterReady,
   };
+
+  // A denied wake can outlast the radio gap. Do not thaw its static and
+  // charge the next song a second fade. Leave every log row for handle.
+  function retireExpiredGap(log: readonly SoundEvent[], tick: number, limit: number) {
+    const gap = keyed.get(speakerNoise.static);
+    if (!gap || !radioNoise(gap.row) || gap.row.source !== "radio" || !gap.source.buffer ||
+        gap.startedAt >= audio.currentTime || !(standing(gap.gain.gain, audio.currentTime) > 0)) return;
+    for (let i = cursor; i < limit; i++) {
+      const stop = log[i];
+      if (stop.key !== gap.row.key) continue;
+      if (stop.action === "stop" && stop.kind === "sound" && stop.id === gap.row.id &&
+          stop.source === null && stop.fadeTicks === gap.row.fadeTicks &&
+          (tick - stop.tick - 1) / clock.tickHz >= Math.max(stop.fadeTicks / clock.tickHz, TUNING.stopFadeSeconds)) {
+        end(gap, 0);
+        drop(gap);
+      }
+      break; // Never look through a restart or another change to this key.
+    }
+  }
 };
 export type Player = ReturnType<typeof createPlayer>;

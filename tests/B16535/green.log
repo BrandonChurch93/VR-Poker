@@ -1,0 +1,100 @@
+
+> vr-poker@0.0.0 test
+> vitest run --project=unit tests/B16535/gap.test.ts tests/radio-transition/static.test.ts tests/radio-transition/fractional.test.ts tests/B16432/frozen-seat.test.ts tests/livesound.visibility.test.ts --reporter verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/B16518[39m
+
+[90mstdout[2m | tests/B16432/frozen-seat.test.ts[2m > [22m[2mno old watch path at the next press, even before drawing a fresh log
+[22m[39mprevious watch { at: [33m1.01[39m, stopped: [33m1.01[39m, routed: [33mfalse[39m }
+
+[90mstdout[2m | tests/B16432/frozen-seat.test.ts[2m > [22m[2mno pending duck release from the last seat, dry and wet; radio untouched
+[22m[39mfading voice {
+  at: [33m1.21[39m,
+  stopped: [33m1.21[39m,
+  routed: [33mfalse[39m,
+  dryWet: [
+    { kind: [32m'set'[39m, value: [33m1[39m, time: [33m1.21[39m },
+    { kind: [32m'set'[39m, value: [33m1[39m, time: [33m1.21[39m }
+  ]
+}
+
+[90mstdout[2m | tests/B16432/frozen-seat.test.ts[2m > [22m[2mdisconnects a falling radio gap and the scheduled cassette hiss before it can begin
+[22m[39mhandoff { when: [33m1[39m, offset: [33m1[39m } [33m1.2[39m [33mfalse[39m
+handoff { when: [33m1.25[39m, offset: [33m1[39m } [33m1.2[39m [33mfalse[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.visibility.test.ts[2m > [22mthe live desktop audio clock[2m > [22mleaves capture, the lobby, and a context suspended elsewhere alone[32m 150[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16432/frozen-seat.test.ts[2m > [22mno old watch path at the next press, even before drawing a fresh log[32m 137[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16432/frozen-seat.test.ts[2m > [22mno pending duck release from the last seat, dry and wet; radio untouched[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16432/frozen-seat.test.ts[2m > [22mdisconnects a falling radio gap and the scheduled cassette hiss before it can begin[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16432/frozen-seat.test.ts[2m > [22mpause without departing keeps the source; running stand keeps the normal fade[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.visibility.test.ts[2m > [22mthe live desktop audio clock[2m > [22mkeeps the graph, cursor, live sources and player, even on duplicate events[32m 41[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.visibility.test.ts[2m > [22mthe live desktop audio clock[2m > [22mwaits for a pending Sit down, but not after cancellation[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.visibility.test.ts[2m > [22mthe live desktop audio clock[2m > [22mcoalesces show/hide behind a suspend, then a hide behind a resume[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.visibility.test.ts[2m > [22mthe live desktop audio clock[2m > [22mrestores a late pause only if still seated and visible[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.visibility.test.ts[2m > [22mthe live desktop audio clock[2m > [22mnever resumes after shutdown, even with a return in flight[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.visibility.test.ts[2m > [22mthe live desktop audio clock[2m > [22mdoes not own a rejected pause; retries a refused resume in the next visible press[32m 19[2mms[22m[39m
+[90mstdout[2m | tests/B16535/gap.test.ts[2m > [22m[2mexpires only after the full gap fade, next song +0 ticks
+[22m[39m{
+  late: [33m0[39m,
+  fade: [33m18[39m,
+  frozen: [33m2.6333333333333333[39m,
+  beforePress: [ [33m2.6333333333333333[39m, [33mfalse[39m ],
+  beforeDraw: [ [33m2.6333333333333333[39m, [33mfalse[39m ],
+  stopped: [33m2.6333333333333333[39m,
+  start: { when: [33m2.6333333333333333[39m, offset: [33m0[39m }
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16535/gap.test.ts[2m > [22mexpires only after the full gap fade, next song +0 ticks[32m 159[2mms[22m[39m
+[90mstdout[2m | tests/B16535/gap.test.ts[2m > [22m[2mexpires only after the full gap fade, next song +1 ticks
+[22m[39m{
+  late: [33m1[39m,
+  fade: [33m18[39m,
+  frozen: [33m2.6333333333333333[39m,
+  beforePress: [ [33m2.6333333333333333[39m, [33mfalse[39m ],
+  beforeDraw: [ [33m2.6333333333333333[39m, [33mfalse[39m ],
+  stopped: [33m2.6333333333333333[39m,
+  start: { when: [33m2.6333333333333333[39m, offset: [33m0[39m }
+}
+
+[90mstdout[2m | tests/B16535/gap.test.ts[2m > [22m[2mexpires only after the full gap fade, next song +60 ticks
+[22m[39m{
+  late: [33m60[39m,
+  fade: [33m18[39m,
+  frozen: [33m2.6333333333333333[39m,
+  beforePress: [ [33m2.6333333333333333[39m, [33mfalse[39m ],
+  beforeDraw: [ [33m2.6333333333333333[39m, [33mfalse[39m ],
+  stopped: [33m2.6333333333333333[39m,
+  start: { when: [33m2.6333333333333333[39m, offset: [33m1[39m }
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16535/gap.test.ts[2m > [22mexpires only after the full gap fade, next song +1 ticks[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16535/gap.test.ts[2m > [22mexpires only after the full gap fade, next song +60 ticks[32m 24[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16535/gap.test.ts[2m > [22mkeeps a pending wake, then retires on rejection before another draw[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16535/gap.test.ts[2m > [22mdoes not retire on hidden[32m 30[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16535/gap.test.ts[2m > [22mdoes not retire on external[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16535/gap.test.ts[2m > [22mdoes not retire on success[32m 38[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16535/gap.test.ts[2m > [22mdoes not retire on new log[32m 16[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16535/gap.test.ts[2m > [22mdoes not retire on no stop[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16535/gap.test.ts[2m > [22mdoes not retire on reuse[32m 29[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16535/gap.test.ts[2m > [22mdoes not retire on wrong id[32m 29[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16535/gap.test.ts[2m > [22mdoes not retire on longer fade[32m 33[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/radio-transition/fractional.test.ts[2m > [22mseeks over just the positive tail and starts its ramp there: uniform[33m 375[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/radio-transition/static.test.ts[2m > [22mends static exactly at the next song with 0 elapsed ticks[33m 408[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/radio-transition/fractional.test.ts[2m > [22mseeks over just the positive tail and starts its ramp there: uneven[32m 218[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/radio-transition/fractional.test.ts[2m > [22mwithdraws the scheduled source before its first sample: stand up[32m 148[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/radio-transition/static.test.ts[2m > [22mends static exactly at the next song with 3 elapsed ticks[33m 308[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/radio-transition/fractional.test.ts[2m > [22mwithdraws the scheduled source before its first sample: stop[32m 127[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/radio-transition/static.test.ts[2m > [22mends static exactly at the next song with 12 elapsed ticks[32m 138[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/radio-transition/fractional.test.ts[2m > [22mwithdraws the scheduled source before its first sample: new log[32m 124[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/radio-transition/static.test.ts[2m > [22mends static exactly at the next song with 15 elapsed ticks[32m 140[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/radio-transition/fractional.test.ts[2m > [22ma late load does not wait or seek twice[32m 131[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/radio-transition/fractional.test.ts[2m > [22ma silent replay of the gap after standing up does not defer the song[32m 137[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/radio-transition/static.test.ts[2m > [22mkeeps the stop floor and seeks past only the remaining fade if the gap is too short[32m 278[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/radio-transition/static.test.ts[2m > [22mstanding up in the gap and returning leaves one active fade, not two[32m 109[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m36 passed[39m[22m[90m (36)[39m
+[2m   Start at [22m 15:05:53
+[2m   Duration [22m 5.33s[2m (transform 6.11s, setup 0ms, import 9.48s, tests 3.64s, environment 0ms)[22m
+
