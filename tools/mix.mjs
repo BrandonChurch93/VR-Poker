@@ -316,19 +316,24 @@ export const listenerOf = (take, cfg, withPose = false) => {
   return () => seat;
 };
 
-// Each burning loop names its own thing, never a hand or the newest purchase.
+// Each burning loop or cassette speaker names its own thing, never a hand or the newest purchase.
 // worldtake's slices are already local, like soundLogOf's
 // retimed rows. Keep one cursor per play; two uses of a key never share a place.
-const flameTrackOf = (take) => {
+const sourceTrackOf = (take) => {
   const slices = take.slices?.things;
   if (take.format !== "vr-poker-world-take" || !Array.isArray(slices) || !slices.length) return null;
   const thingId = (name) => typeof name === "string" && name.startsWith("thing:") ? name.slice(6) : "";
   const valid = (p) => Array.isArray(p) && p.length === 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
   return (row) => {
+    // Only the two rows of physical Play. isTape is a level rule and
+    // deliberately includes other sounds, such as the hand on the keys.
+    const deck = (row.key === "boombox.tape" && row.id === "tape.donnie" && row.kind === "music" && row.loop === false)
+      || (row.key === "boombox.hiss" && row.id === "tape.hiss" && row.kind === "sound" && row.loop === true);
     const flare = row.id === "flare.burn";
-    if ((!flare && row.id !== "lighter.flame") || row.key !== row.id || row.kind !== "sound" || !row.loop) return null;
+    if (!deck && ((!flare && row.id !== "lighter.flame") || row.key !== row.id || row.kind !== "sound" || !row.loop)) return null;
     let id = thingId(row.source), last = row.at;
     if (!id || !valid(last)) return null;
+    if (deck && !/^bought\.[1-9]\d*$/.test(id)) return null;
     // Seek to the first audible tick, then visit changed slices in order.
     const first = Math.max(0, row.tick);
     let lo = 0, hi = slices.length;
@@ -337,9 +342,11 @@ const flameTrackOf = (take) => {
       if (slices[mid][0] < first) lo = mid + 1;
       else hi = mid;
     }
-    let index = lo - 1;
+    let index = lo - 1, deckIndex = -2;
     return {
       set(change) {
+        // A different deck starts a new play, not a position update on this one.
+        if (deck) return;
         if (change.source !== null) id = thingId(change.source);
         if (valid(change.at)) last = change.at;
       },
@@ -349,6 +356,20 @@ const flameTrackOf = (take) => {
         if (!id || tick <= row.tick || (endTick !== null && tick >= endTick)) return last;
         while (index + 1 < slices.length && slices[index + 1][0] <= tick) index++;
         const list = slices[index]?.[1]?.list;
+        if (deck) {
+          // Match shop/engine.ts canUseDeck. On an ambiguous or missing
+          // receipt keep the last good position, even if another deck is held.
+          if (!Array.isArray(list) || index === deckIndex) return last;
+          deckIndex = index;
+          let box;
+          for (const t of list) {
+            if (t?.id !== id || t.where === "away") continue;
+            if (box || t.kind !== "boombox" || t.data?.bought !== id || t.data.broken || !valid(t.p)) return last;
+            box = t;
+          }
+          if (box) last = box.p;
+          return last;
+        }
         const item = Array.isArray(list) && list.find((t) => t?.id === id);
         // A flare keeps burning after release until it goes out or leaves
         // the room (shop/engine.ts). A lighter must still be in a hand.
@@ -557,7 +578,7 @@ export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, t
   // The whole take is mixed and the stretch cut out of it: a sound that began before the stretch is in it, and
   // two stretches of one take have one level (the measures in `stats` are of the whole take). A cut that is
   // not the take's own edge is faded over OWN.endFadeSeconds, so it does not click.
-  const all = renderMix({ events: soundLogOf(take), ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg, true), trackOf: flameTrackOf(take), bedIds: bedIdsOf(base), reverb, noPlace: "page", aboveDb: tape ? tapeAboveRadioDbOf : () => 0, ...roomArgsOf(cfg.mix), referenceDistanceM, classOfRow: classOf, fallsWithDistance, speakerBand, listed: (row) => listedOf.get(`${row.kind}|${row.id}|${row.take}`) ?? null, gainOf: gainDbOf, duck: duckFor(cfg.mix, bedIdsOf(base), !duck, tape ? cfg.music?.tape?.id : null), ...leastFadeArgs() });
+  const all = renderMix({ events: soundLogOf(take), ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg, true), trackOf: sourceTrackOf(take), bedIds: bedIdsOf(base), reverb, noPlace: "page", aboveDb: tape ? tapeAboveRadioDbOf : () => 0, ...roomArgsOf(cfg.mix), referenceDistanceM, classOfRow: classOf, fallsWithDistance, speakerBand, listed: (row) => listedOf.get(`${row.kind}|${row.id}|${row.take}`) ?? null, gainOf: gainDbOf, duck: duckFor(cfg.mix, bedIdsOf(base), !duck, tape ? cfg.music?.tape?.id : null), ...leastFadeArgs() });
   const perTick = RATE / tickHz;
   const fade = Math.round(OWN.endFadeSeconds * RATE);
   const cut = (x) => {
