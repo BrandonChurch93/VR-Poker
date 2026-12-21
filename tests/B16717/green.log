@@ -1,0 +1,190 @@
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15282921472 10844880896  59% /
+7eb4e4d63251515c3047a00b5090556db20879c3
+b07abca80a186aa6eceffd81dc7f61bb93863b39
+311fe9aedbe1735f976057892739a223459a5644
+efa7b85220995b83e7938f9aea992ab9bbb3dadd
+++ tail -1
+++ df -B1 --output=avail .
++ test 10844872704 -gt 5905580032
++ export GIT_NO_LAZY_FETCH=1 GIT_ALLOW_PROTOCOL= NO_COLOR=1
++ GIT_NO_LAZY_FETCH=1
++ GIT_ALLOW_PROTOCOL=
++ NO_COLOR=1
++ node_modules/.bin/tsc --ignoreConfig --noEmit --strict --skipLibCheck --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM,DOM.Iterable --types node,vite/client --resolveJsonModule --isolatedModules src/core/facts.d.ts src/scenes/sal/puppet/system.ts tests/B16717/flip.test.ts
++ types=0
++ node --input-type=module -e 'import {startVitest} from "vitest/node";const v=await startVitest("test",process.argv.slice(1),{config:false,watch:false,run:true,maxWorkers:1,silent:false,reporters:["verbose"],testTimeout:120000});await v.close()' tests/B16717/flip.test.ts
+
+ RUN  v4.1.12 /home/user/workspace
+
+stdout | tests/B16717/flip.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/B16717/flip.test.ts > live / right hand: one accepted flip at the five held cards
+show live right 4508 4436 4508 true [ { do: 'show' } ] [
+  [
+    'card.9',
+    0,
+    'right',
+    'fan',
+    [ 0.33555241161160804, 1.1949836334897608, 0.5999997480286043 ]
+  ],
+  [
+    'card.0',
+    1,
+    'right',
+    'fan',
+    [ 0.3115814652541653, 1.2006772587366812, 0.5993997500437088 ]
+  ],
+  [
+    'card.31',
+    2,
+    'right',
+    'fan',
+    [ 0.2870589553832281, 1.1982960512758285, 0.5987997534072053 ]
+  ],
+  [
+    'card.15',
+    3,
+    'right',
+    'fan',
+    [ 0.2646312363177888, 1.1880969798452494, 0.5981997577561213 ]
+  ],
+  [
+    'card.30',
+    4,
+    'right',
+    'fan',
+    [ 0.24671860237151347, 1.1711806804198313, 0.5975997626211419 ]
+  ]
+] []
+RESULT {"mode":"live","side":"right","at":[0.28910853418766075,1.1906469207534702,0.5987997543713564],"seat":[0,0.74,0.39999999999999997],"row":{"tick":4508,"action":"play","id":"cards.flip","kind":"sound","at":[0.28910853418766075,1.1906469207534702,0.5987997543713564],"source":"seat:You","gain":0.328014,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"onset":[0.28910853418766075,1.1906469207534702,0.5987997543713564],"connected":[0.28910853418766075,1.1906469207534702,0.5987997543713564],"seatMm":571.1284742182216,"errorMm":0}
+guards live right [
+  'shortcut', 'scripted',
+  'autoplay', 'stale',
+  'missing',  'duplicate',
+  'replaced', 'invalid',
+  'path',     'partial',
+  'split',    'lost',
+  'noCommit', 'staleGrip',
+  'refused'
+]
+
+ ✓ tests/B16717/flip.test.ts > live / right hand: one accepted flip at the five held cards 9668ms
+stdout | tests/B16717/flip.test.ts > live / left hand: one accepted flip at the five held cards
+show live left 4584 4512 4584 true [ { do: 'show' } ] [
+  [
+    'card.9',
+    0,
+    'left',
+    'fan',
+    [ -0.2540162409455893, 1.1842494119284714, 0.5999998897225722 ]
+  ],
+  [
+    'card.0',
+    1,
+    'left',
+    'fan',
+    [ -0.2756967792842893, 1.1959531671798547, 0.5993998850013212 ]
+  ],
+  [
+    'card.31',
+    2,
+    'left',
+    'fan',
+    [ -0.30000000690135836, 1.1999999878933778, 0.5987998809920196 ]
+  ],
+  [
+    'card.15',
+    3,
+    'left',
+    'fan',
+    [ -0.324303233373813, 1.1959531601361595, 0.5981998781273327 ]
+  ],
+  [
+    'card.30',
+    4,
+    'left',
+    'fan',
+    [ -0.34598376840219125, 1.18424939858289, 0.5975998767164038 ]
+  ]
+] []
+RESULT {"mode":"live","side":"left","at":[-0.3000000057814482,1.1920810251441507,0.5987998821119299],"seat":[0,0.74,0.39999999999999997],"row":{"tick":4584,"action":"play","id":"cards.flip","kind":"sound","at":[-0.3000000057814482,1.1920810251441507,0.5987998821119299],"source":"seat:You","gain":0.328014,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"onset":[-0.3000000057814482,1.1920810251441507,0.5987998821119299],"connected":[-0.3000000057814482,1.1920810251441507,0.5987998821119299],"seatMm":577.8396402912944,"errorMm":0}
+guards live left [
+  'shortcut', 'scripted',
+  'autoplay', 'stale',
+  'missing',  'duplicate',
+  'replaced', 'invalid',
+  'path',     'partial',
+  'split',    'lost',
+  'noCommit', 'staleGrip',
+  'refused'
+]
+
+ ✓ tests/B16717/flip.test.ts > live / left hand: one accepted flip at the five held cards 9579ms
+stdout | tests/B16717/flip.test.ts > capture / right hand: one accepted flip at the five held cards
+show capture right 4508 4436 4508 true [ { do: 'show' } ] [
+  [
+    'card.9',
+    0,
+    'right',
+    'fan',
+    [ 0.33555241161160804, 1.1949836334897608, 0.5999997480286043 ]
+  ],
+  [
+    'card.0',
+    1,
+    'right',
+    'fan',
+    [ 0.3115814652541653, 1.2006772587366812, 0.5993997500437088 ]
+  ],
+  [
+    'card.31',
+    2,
+    'right',
+    'fan',
+    [ 0.2870589553832281, 1.1982960512758285, 0.5987997534072053 ]
+  ],
+  [
+    'card.15',
+    3,
+    'right',
+    'fan',
+    [ 0.2646312363177888, 1.1880969798452494, 0.5981997577561213 ]
+  ],
+  [
+    'card.30',
+    4,
+    'right',
+    'fan',
+    [ 0.24671860237151347, 1.1711806804198313, 0.5975997626211419 ]
+  ]
+] []
+RESULT {"mode":"capture","side":"right","at":[0.28910853418766075,1.1906469207534702,0.5987997543713564],"seat":[0,0.74,0.39999999999999997],"row":{"tick":4508,"action":"play","id":"cards.flip","kind":"sound","at":[0.28910853418766075,1.1906469207534702,0.5987997543713564],"source":"seat:You","gain":0.328014,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"seatMm":571.1284742182216,"errorMm":0}
+guards capture right [
+  'shortcut', 'scripted',
+  'autoplay', 'stale',
+  'missing',  'duplicate',
+  'replaced', 'invalid',
+  'path',     'partial',
+  'split',    'lost',
+  'noCommit', 'staleGrip',
+  'refused'
+]
+
+ ✓ tests/B16717/flip.test.ts > capture / right hand: one accepted flip at the five held cards 7036ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  16:18:57
+   Duration  31.03s (transform 3.57s, setup 0ms, import 4.54s, tests 26.32s, environment 0ms)
+
++ tests=0
++ echo tsc=0 vitest=0
+tsc=0 vitest=0
++ exit 0
+
+real	0m34.596s
+user	0m49.081s
+sys	0m2.238s
+result=0
