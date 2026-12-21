@@ -430,6 +430,24 @@ export const levelOf = (cls, piece, samplesOf, mix, gainOf = gainDbOf, through =
 /** Which level rule a row falls under: a voice, a bed, the radio or tape, or a plain sound. */
 export const classOf = (row, bedIds = new Set()) => (row.kind === "line" ? "voice" : row.kind === "music" ? "radio" : bedIds.has(row.id) ? "bed" : "sound");
 
+// B15833: the two rows of Play, not the hand on the buttons or a sound
+// merely placed at the same machine. A bought deck can have its own source.
+const deckPlay = (r) =>
+  (r.key === "boombox.tape" && r.id === "tape.donnie" && r.kind === "music" && !r.loop) ||
+  (r.key === "boombox.hiss" && r.id === "tape.hiss" && r.kind === "sound" && r.loop);
+
+// A static loop may already have given up its key. Keep the old envelope
+// through Play; from the value standing there, reach zero over the least
+// fall, or on the earlier zero already written. Never advance an old stop.
+const staticHandoff = (v, press, perTick, least, rise) => {
+  const start = v.startTick * perTick;
+  const fall = Math.max(least, v.fadeOutTicks * perTick);
+  const zero = v.endTick === null ? Infinity : v.endTick * perTick + fall;
+  if (press >= zero) return null;
+  const standing = Math.min(1, (press - start) / rise) * Math.min(1, (zero - press) / fall);
+  return { press, standing, originalZero: zero, zero: Math.min(zero, press + least) };
+};
+
 /**
  * The playing sounds of a log: every `play` with where it ends and how its gain and place change.
  * Returns { voices, notes, silent }. A `stop` or `set` whose key names nothing playing is a note, never a failure.
@@ -594,6 +612,8 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
   const edge = Math.max(1, Math.round(OWN.edgeFadeSeconds * RATE));
   // The least fall of a sound whose key is stopped or taken again, and the least rise of a loop: the page's number where it is handed in.
   const least = leastFadeSeconds === null ? edge : Math.max(edge, Math.round(leastFadeSeconds * RATE));
+  const presses = voices.filter((v) => deckPlay(v.row)).map((v) => v.startTick * perTick);
+  let staticZero = -Infinity;
   const played = [];
   const skipped = [];
   // A line said silent is skipped whole, with its own reason: its file is never asked for (it may well be there).
@@ -604,6 +624,11 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
   const anyVoice = voices.some((v) => classOfRow(v.row, bedIds) === "voice");
   for (const v of voices) {
     const r = v.row;
+    const written = v.startTick * perTick;
+    const start = deckPlay(r) ? Math.max(written, staticZero) : written;
+    // A stop or a replacement before the deferred attack cancels it whole.
+    // The press still took the radio down. Do not defer the stop itself.
+    if (start > written && (start >= length || (v.endTick !== null && v.endTick * perTick <= start))) continue;
     // Stopped before the stretch begins: nothing of it is heard, and its file is not asked for.
     if (v.endTick !== null && v.endTick * perTick + Math.max(least, v.fadeOutTicks * perTick) <= 0) {
       // A line stopped just before the stretch: the plain sounds may still be on their way back up at tick 0.
@@ -626,11 +651,24 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
       levels.set(levelKey, more ? { ...l, gainDbExact: l.gainDbExact + more, gain: l.gain * Math.pow(10, more / 20), targetLufs: l.targetLufs === null ? null : l.targetLufs + more, aboveItsClassDb: more } : l);
     }
     const fileGain = levels.get(levelKey).gain;
-    const start = v.startTick * perTick;
     const natural = r.loop ? Infinity : Math.floor((samples.length - r.offsetTicks * perTick) / r.rate);
-    const end = Math.min(length, v.endTick !== null ? v.endTick * perTick + Math.max(least, v.fadeOutTicks * perTick) : start + natural);
+    const oldEnd = Math.min(length, v.endTick !== null ? v.endTick * perTick + Math.max(least, v.fadeOutTicks * perTick) : start + natural);
     const fadeIn = Math.max(r.loop ? least : edge, r.fadeTicks * perTick);
-    const fadeOut = v.endTick !== null ? Math.max(least, v.fadeOutTicks * perTick) : end === length ? Math.max(edge, v.fadeOutTicks * perTick) : edge;
+    const fadeOut = v.endTick !== null ? Math.max(least, v.fadeOutTicks * perTick) : oldEnd === length ? Math.max(edge, v.fadeOutTicks * perTick) : edge;
+    let handoff = null;
+    if (r.id === "bed.radio_static" && r.key === r.id && r.loop && r.kind === "sound") {
+      const press = presses.find((n) => n >= written);
+      if (press !== undefined) handoff = staticHandoff(v, press, perTick, least, fadeIn);
+      if (handoff) {
+        // An unstarted rise (including same-tick replay) has no tail to wait for.
+        if (!handoff.standing || !r.gain) continue;
+        staticZero = Math.max(staticZero, handoff.zero);
+      }
+    }
+    const end = handoff ? Math.min(length, handoff.zero) : oldEnd;
+    // A clip boundary is not a stop. Do not backdate the fall when the
+    // recorded stretch ends before the original static fade would finish.
+    const fallEnd = handoff ? handoff.originalZero : oldEnd;
     const turned = duck !== null && cls !== "voice" && duck.turned(r) === true;
     const moreDb = turned && !duck.off && duck.furtherDb ? duck.furtherDb(r) : 0;
     if (!(moreDb >= 0)) throw new Error(`furtherDb of the turn under a voice gave ${moreDb} for ${r.id}: it is 0 or more dB.`);
@@ -666,8 +704,12 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
       const next = i + 1 < samples.length ? samples[i + 1] : r.loop ? samples[0] : 0;
       const f = pos - i;
       let s = (samples[i] * (1 - f) + next * f) * fileGain * level;
-      if (n - start < fadeIn) s *= (n - start) / fadeIn;
-      if (end - n <= fadeOut) s *= (end - n) / fadeOut;
+      if (handoff && n >= handoff.press) {
+        s *= handoff.standing * (handoff.zero - n) / (handoff.zero - handoff.press);
+      } else {
+        if (n - start < fadeIn) s *= (n - start) / fadeIn;
+        if (fallEnd - n <= fadeOut) s *= (fallEnd - n) / fadeOut;
+      }
       // What goes to the room: with M36's room the sound before its fall with distance, else the sound as placed.
       const fed = beforeFall ? s / place.fall : s;
       if (alone) {
@@ -696,7 +738,7 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     }
     if (turned) turnedRows++;
     if (cls === "voice" && ownTopAt >= 0) ownTops.set(`${r.tick}|${r.id}`, { value: ownTop, at: ownTopAt });
-    played.push({ tick: r.tick, id: r.id, kind: r.kind, class: cls, take: r.take, key: r.key, ...(duck ? { turnedUnderAVoice: turned } : {}), seconds: Number(((end - Math.max(0, start)) / RATE).toFixed(4)), fileGainDb: Number((20 * Math.log10(fileGain)).toFixed(2)), gain: v.changes[0].gain, distanceM: place.distanceM === null ? null : Number(place.distanceM.toFixed(3)), ...(place.placedDb ? { placedDb: Number(place.placedDb.toFixed(2)) } : {}), ...(band ? { bandHz: band } : {}) });
+    played.push({ tick: r.tick, ...(start > written ? { startSample: start } : {}), id: r.id, kind: r.kind, class: cls, take: r.take, key: r.key, ...(duck ? { turnedUnderAVoice: turned } : {}), seconds: Number(((end - Math.max(0, start)) / RATE).toFixed(4)), fileGainDb: Number((20 * Math.log10(fileGain)).toFixed(2)), gain: v.changes[0].gain, distanceM: place.distanceM === null ? null : Number(place.distanceM.toFixed(3)), ...(place.placedDb ? { placedDb: Number(place.placedDb.toFixed(2)) } : {}), ...(band ? { bandHz: band } : {}) });
   }
   // The turn under a voice: one gain over time on the plain sounds and on what they send to the room.
   const ducked = duck ? duckOf({ spans: lines, depthDb: duck.depthDb, rampSeconds: duck.rampSeconds }) : null;
@@ -845,7 +887,7 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     const fade = length - top <= endFade ? (length - top) / endFade : 1;
     const voicePart = bus.voice[topSide][top] * fade * g;
     const restPart = (bus.rest[topSide][top] + (duck ? bus.plain[topSide][top] : 0)) * fade * g;
-    const sounding = played.filter((r) => { const from = Math.max(0, r.tick * perTick); return from <= top && top < from + r.seconds * RATE; });
+    const sounding = played.filter((r) => { const from = Math.max(0, r.startSample ?? r.tick * perTick); return from <= top && top < from + r.seconds * RATE; });
     highest = {
       seconds: Number((top / RATE).toFixed(4)), side: topSide === 0 ? "left" : "right", sampleDb: dbOf(topValue),
       voicesDb: dbOf(voicePart), restDb: dbOf(restPart), byAVoice: Math.abs(voicePart) > Math.abs(restPart),
