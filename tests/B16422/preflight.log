@@ -1,0 +1,7 @@
+2026-12-21T06:26:52,908089170-07:00 free=16274632704 node --check ../b16422-receipts/tests/B16422/gift.mjs
+2026-12-21T06:26:52,979944090-07:00 exit=0
+2026-12-21T06:26:52,989571470-07:00 free=16274628608 node --import tsx ../b16422-receipts/tests/B16422/gift.mjs /home/user/workspace/out/b16422 --preflight
+12/21/2026, 06:26:53 pin and module inventory free 16274628608
+12/21/2026, 06:26:53 pin and module inventory exit 0 { width: 1280, height: 720 } ?preset=night.later&seed=16422&w=1280&h=720 6
+2026-12-21T06:26:53,937841878-07:00 exit=0
+f8f146a2c611bd84b39803f6a20cc6b480331f5c4a23267891123bec76438b73  ../b16422-receipts/tests/B16422/gift.mjs

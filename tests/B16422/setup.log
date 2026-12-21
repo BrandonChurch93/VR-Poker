@@ -1,0 +1,18 @@
+040000 tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798	references/approved
+2026-12-21T06:26:16,948844743-07:00 free=16393154560 git hash-object /home/user/workspace/out/b16346-copy/MANIFEST.sha256
+2711c8ef8df9cac46f3d4573daa3ab9b33e768d0
+2026-12-21T06:26:16,958469551-07:00 exit=0
+2026-12-21T06:26:16,966831150-07:00 free=16393146368 node --input-type=module -e import {prepareReferences} from "./tools/lib/reference-setup.mjs"; console.log(prepareReferences())
+/home/user/workspace/out/b16346-copy
+2026-12-21T06:26:17,452748034-07:00 exit=0
+2026-12-21T06:26:17,459967092-07:00 free=16393146368 git worktree add --no-checkout -b agent/b16422-catch-seat ../b16422-receipts cece056a0cf90915b5db718778a6035ee3182cf6
+Preparing worktree (new branch 'agent/b16422-catch-seat')
+2026-12-21T06:26:17,475660733-07:00 exit=0
+2026-12-21T06:26:17,484009725-07:00 free=16393125888 git sparse-checkout set --no-cone /* !/*/ /tools/ /kit/ /config/ /tests/B16422/
+2026-12-21T06:26:17,493686180-07:00 exit=0
+2026-12-21T06:26:17,500774259-07:00 free=16393134080 git checkout agent/b16422-catch-seat
+Already on 'agent/b16422-catch-seat'
+2026-12-21T06:26:18,149776848-07:00 exit=0
+cece056a0cf90915b5db718778a6035ee3182cf6
+7ae22a67a48c0a6f40cfacb523113a6811a54023
+## agent/b16422-catch-seat
