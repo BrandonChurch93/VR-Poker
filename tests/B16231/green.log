@@ -1,0 +1,113 @@
+Mon Dec 21 03:50:53 MST 2026
+8c89759ac1c40e674659537d2947e45e9cb28f022599a56ed4eb7a4fe7425680  tests/B16231/flame.test.ts
+01d09421f151fb8c22becda7ccbf6adfb8f515d0487be8b395fa231cba65f09e  tools/mix.mjs
+99b9dcb8ba20353cf6bb0a92633869cf001fb8a2f074f32902debb22f388b82d  tools/lib/mixer.mjs
+15/15
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19214921728 6912880640  74% /
+
+ RUN  v4.1.12 /home/user/workspace/lean
+
+ ✓  unit  tests/tools.duck.test.ts (13 tests) 5345ms
+     ✓ lays the same gain over time on a plain sound as mixerDuckOf says, across the start and the end of a line  1135ms
+     ✓ names the mix's highest sample: when, on which side, the voices' part of it and the rows that sound there  707ms
+     ✓ turns nothing but the rows it is told: a bed, the radio and the voice itself keep their level under a line  1216ms
+     ✓ turns the plain sound's share of the room with it, and measures the voices over the rest block by block and line by line  2272ms
+stdout | tests/tools.places.test.ts > a placed row (M40 (b)) > reads each of the nine places within M40 (b)'s bounds of the page: 0.5 dB where it has a trim, 1.0 dB where it has none
+The nine places, both ears together, MEASURED (the page's figures are STATED): 1 Sal's mouth: page 1.55, mixer 1.55, page less mixer 0.00 dB; 2 Donnie's mouth: page 1.37, mixer 1.55, page less mixer -0.18 dB; 3 Vince's mouth: page 1.37, mixer 1.55, page less mixer -0.18 dB; 4 the radio's shelf: page 1.37, mixer 1.37, page less mixer 0.00 dB (trimmed); 5 the tape's place: page 0.58, mixer 0.57, page less mixer 0.01 dB (trimmed); 6 the fan: page -2.98, mixer -2.98, page less mixer 0.00 dB (trimmed); 7 the neon: page -1.23, mixer -1.23, page less mixer 0.00 dB (trimmed); 8 the street: page 1.48, mixer 1.55, page less mixer -0.07 dB; 9 the middle of the felt: page 2.43, mixer 1.46, page less mixer 0.97 dB.
+
+ ✓  unit  tests/tools.places.test.ts (15 tests) 3453ms
+     ✓ leaves the room's tail of a click with no place where it was: mix.roomTailBelowDryDb under the click's own samples, either way  488ms
+     ✓ keeps the split between the ears equal power at every place: the gain moves both ears by the same amount  873ms
+     ✓ reads each of the nine places within M40 (b)'s bounds of the page: 0.5 dB where it has a trim, 1.0 dB where it has none  418ms
+     ✓ has a trim only where the place stood more than 1.0 dB from the page with the one gain alone, and each trim is at a place of the page's column  347ms
+     ✓ lays the gain on after the room is fed: the room's tail of a placed click does not move with it  486ms
+stdout | tests/tools.mixsilent.test.ts > the night of B8628 made again: E2.05 not ready at its start, live, seed 1987, the list read > the talk gives it its silent length and the next line starts after that end; the row is marked; the mix lays no line over the next one
+MEASURED: E2.05 talk 6592-6828 (236 ticks, silent; its file 315 ticks), row silent:true; next line A6.27 at 6840; before B8637 the mix laid E2.05 to tick 6907, 67 ticks over A6.27; now it lays none of it. The page's 109.87 s to 113.80 s are measures.
+
+ ✓  unit  tests/tools.mixsilent.test.ts (4 tests) 9157ms
+     ✓ lays nothing of it down: the mix is the mix without the row, sample for sample; its file is not asked for; no turn under a voice; skipped with its own reason  641ms
+     ✓ the same row without the mark is played whole and turns the plain sound down: a take whose lines were all ready is fully voiced  416ms
+     ✓ the talk gives it its silent length and the next line starts after that end; the row is marked; the mix lays no line over the next one  8095ms
+stdout | tests/tools.mix.test.ts > the list's loudness of beds and loops against the mixer's own measure (M31) > stands under 1.5 dB from what the mixer measures on the shipped file, each number read as it says it was
+M31, MEASURED on the shipped files of the first set: 22 pieces of beds and loops on the list; 15 numbers compared, 8 pieces with no loudness on the list (pour.stream, lighter.flame, tape.hiss, spray.stream, flare.burn, ext.blast, clip.buzz, clip.cut); the widest 0.04 dB apart (bed.room_tone, foldLufs against the fold: the list -40.4, the mixer -40.36); read over both channels: bed.room_tone (the list -37.2, the mixer -37.23).
+
+ ✓  unit  tests/tools.mix.test.ts (3 tests) 1636ms
+     ✓ stands under 1.5 dB from what the mixer measures on the shipped file, each number read as it says it was  1443ms
+stdout | tests/B16231/flame.test.ts > follows only the lit lighter in local time, holds missing positions and freezes the release fade
+shipped {
+  'sound|lighter.flame|0': {
+    file: 'public/audio/opus/sfx/lighter.flame.ogg',
+    sha256: 'b5b5a3e4c93208c44ab3013041d3b94f456bcbefddbfdcbe639e94de0660a544',
+    by: "the list's shipped file",
+    road: 'shipped',
+    why: "the file the page fetches: the list's shipped file, in the first of the list's sets that has it; its stretch 0.5 to 6.5 s, the piece's loop on the list, which the page loops",
+    cut: { start: 0.5, end: 6.5 },
+    gainDb: 0,
+    sourceSeconds: 7,
+    seconds: 6
+  }
+} R-L energy shares at 3,7,10,12,16 [
+  -0.6008782132172831,
+  0.6008782116853304,
+  0.6008782134766532,
+  0.6008782133809395,
+  0.6008782135176799
+]
+
+stdout | tests/B16231/flame.test.ts > keeps gain-only sets on the active ID, accepts an explicit handoff, and respects a fixed source
+set path R-L energy shares [
+  -0.6008782150015113,
+  0.6008782165147029,
+  -0.600878212583083,
+  0.6008782116853304,
+  -0.6008782133809395
+]
+
+stdout | tests/B16231/flame.test.ts > keeps stationary, unrelated, unkeyed and one-shot paths byte-identical to no trajectory
+stationary stereo Float32 SHA256 7694225a6b469927058de0225e6160d81e1992cb4483692db12eab5eab083131 without slices 7694225a6b469927058de0225e6160d81e1992cb4483692db12eab5eab083131
+
+ ✓  unit  tests/B16231/flame.test.ts (4 tests) 1335ms
+   ✓ follows only the lit lighter in local time, holds missing positions and freezes the release fade  388ms
+   ✓ keeps stationary, unrelated, unkeyed and one-shot paths byte-identical to no trajectory  644ms
+stdout | tests/tools.duckfurther.test.ts > a plain sound that stands further down under a voice, in the mix (renderMix, B8650) > lays it the further dB under the other plain sounds while the line sounds, and at its own level before and after
+Further under a voice, the mixer, MEASURED on made-up files: the release against its own level at 1 s before 0.00 dB, after 0.00 dB; at 3 s before -10.00 dB, after -18.00 dB; at 5 s before 0.00 dB, after 0.00 dB (the line sounds 2 s to 4 s; the rule 8 dB on top of 10).
+
+stdout | tests/tools.duckfurther.test.ts > a plain sound that stands further down under a voice, in the mix (renderMix, B8650) > THE NO-VOICE CASE: with no line in the take the mix is the mix without the rule, sample for sample
+Further under a voice, the no-voice case, MEASURED: 288000 samples a side, 0 differ.
+
+ ✓  unit  tests/tools.duckfurther.test.ts (5 tests) 3763ms
+     ✓ lays it the further dB under the other plain sounds while the line sounds, and at its own level before and after  1160ms
+     ✓ THE NO-VOICE CASE: with no line in the take the mix is the mix without the rule, sample for sample  900ms
+     ✓ moves no other plain sound: a card dealt under the same line is mix.voiceOverRestMinDb down with and without the rule  991ms
+     ✓ is not turned at all when the turn is off, and a number under 0 or a rule that is no function is refused  703ms
+ ✓  unit  tests/tools.room.test.ts (8 tests) 2668ms
+     ✓ feeds a plain sound before its place and before its fall with distance: near, far and with no place, the tail is the same  1049ms
+     ✓ says a placed click in numbers by its own fold (mixerRoomOf): the game's tail, the same in both ears wherever the click is  745ms
+     ✓ feeds a voice, and leaves a bed dry  685ms
+stdout | tests/B16217/listener.test.ts > moves a sustained Sal line across the ears with constant power and no step at a slice boundary
+Sal L-R before/after, max relative jump, power error, head reads -0.07270479947328568 0.07270479947328568 0.0007404185494881771 1.0037709508026182e-7 17
+
+stdout | tests/B16217/listener.test.ts > tracks distance independently of a keyed loop's gain change and stop fade
+loop relative gains [
+     1, 0.75, 0.5,
+  0.25,  0.5, 0.5,
+  0.25,    0
+]
+
+stdout | tests/B16217/listener.test.ts > keeps a stationary mix byte-identical including same-key replacement, set and stop
+stationary Float32 pair SHA256 c7f22a231a07bcb60a7f9c766ba2d13b8059625617f2eae88574cba2d12dcb5d
+
+ ✓  unit  tests/B16217/listener.test.ts (5 tests) 213ms
+
+ Test Files  8 passed (8)
+      Tests  57 passed (57)
+   Start at  03:50:55
+   Duration  38.15s (transform 3.37s, setup 0ms, import 9.15s, tests 27.57s, environment 1ms)
+
+
+real	0m40.563s
+user	0m57.823s
+sys	0m4.261s
+Mon Dec 21 03:51:33 MST 2026
+exit 0

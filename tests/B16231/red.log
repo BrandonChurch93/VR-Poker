@@ -1,0 +1,113 @@
+Mon Dec 21 03:49:49 MST 2026
+8c89759ac1c40e674659537d2947e45e9cb28f022599a56ed4eb7a4fe7425680  tests/B16231/flame.test.ts
+aa9bc60da939d464faafe2aee8aa4abf1dadfdec95427b84575d4087fce82b66  tools/mix.mjs
+8373a8ae8d282435a05d4f369232cf5294edcbab84196cdb96e12efa80683346  tools/lib/mixer.mjs
+15/15
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19214827520 6912974848  74% /
+
+ RUN  v4.1.12 /home/user/workspace/lean
+
+stdout | tests/B16231/flame.test.ts > follows only the lit lighter in local time, holds missing positions and freezes the release fade
+shipped {
+  'sound|lighter.flame|0': {
+    file: 'public/audio/opus/sfx/lighter.flame.ogg',
+    sha256: 'b5b5a3e4c93208c44ab3013041d3b94f456bcbefddbfdcbe639e94de0660a544',
+    by: "the list's shipped file",
+    road: 'shipped',
+    why: "the file the page fetches: the list's shipped file, in the first of the list's sets that has it; its stretch 0.5 to 6.5 s, the piece's loop on the list, which the page loops",
+    cut: { start: 0.5, end: 6.5 },
+    gainDb: 0,
+    sourceSeconds: 7,
+    seconds: 6
+  }
+} R-L energy shares at 3,7,10,12,16 [
+  -0.6008782132172831,
+  -0.6008782116853304,
+  -0.6008782134766532,
+  -0.6008782133809395,
+  -0.6008782135176799
+]
+
+stdout | tests/B16231/flame.test.ts > keeps gain-only sets on the active ID, accepts an explicit handoff, and respects a fixed source
+set path R-L energy shares [
+  -0.6008782150015113,
+  -0.6008782165147029,
+  -0.600878212583083,
+  -0.6008782116853304,
+  -0.6008782133809395
+]
+
+stdout | tests/B16231/flame.test.ts > keeps stationary, unrelated, unkeyed and one-shot paths byte-identical to no trajectory
+stationary stereo Float32 SHA256 7694225a6b469927058de0225e6160d81e1992cb4483692db12eab5eab083131 without slices 7694225a6b469927058de0225e6160d81e1992cb4483692db12eab5eab083131
+
+ ❯  unit  tests/B16231/flame.test.ts (4 tests | 3 failed) 1645ms
+   × follows only the lit lighter in local time, holds missing positions and freezes the release fade 589ms
+   × keeps gain-only sets on the active ID, accepts an explicit handoff, and respects a fixed source 134ms
+   × uses the current local pose when ignition predates the take, without looking ahead to the first slice 208ms
+   ✓ keeps stationary, unrelated, unkeyed and one-shot paths byte-identical to no trajectory  712ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/B16231/flame.test.ts > follows only the lit lighter in local time, holds missing positions and freezes the release fade
+AssertionError: expected -0.6008782116853304 to be greater than 0.4
+ ❯ tests/B16231/flame.test.ts:54:49
+     52|   expect(m.stats.truePeakDb).toBeLessThanOrEqual(config.mix.truePeakMa…
+     53|   expect(positions[0]).toBeLessThan(-.4);
+     54|   for (const s of positions.slice(1)) expect(s).toBeGreaterThan(.4);
+       |                                                 ^
+     55|   // On this symmetric move the ears should meet near the middle of th…
+     56|   // even though no midpoint was recorded. Avoid relying on a nonzero …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL   unit  tests/B16231/flame.test.ts > keeps gain-only sets on the active ID, accepts an explicit handoff, and respects a fixed source
+AssertionError: expected [ -1, -1, -1, -1, -1 ] to deeply equal [ -1, 1, -1, 1, -1 ]
+
+- Expected
++ Received
+
+  [
+    -1,
+-   1,
+    -1,
+-   1,
++   -1,
++   -1,
+    -1,
+  ]
+
+ ❯ tests/B16231/flame.test.ts:80:33
+     78|   const shares = [2, 6, 9, 12, 17].map(tick => side(m, tick));
+     79|   console.log("set path R-L energy shares", shares);
+     80|   expect(shares.map(Math.sign)).toEqual([-1, 1, -1, 1, -1]);
+       |                                 ^
+     81|   expect(m.stats.played).toBe(1);
+     82|   expect(m.notes).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL   unit  tests/B16231/flame.test.ts > uses the current local pose when ignition predates the take, without looking ahead to the first slice
+AssertionError: expected -0.6008782165147029 to be greater than 0.4
+ ❯ tests/B16231/flame.test.ts:88:28
+     86|   const started = mix(take([slice(0, lighter(right))]));
+     87|   const later = mix(take([slice(6, lighter(right))]));
+     88|   expect(side(started, 1)).toBeGreaterThan(.4);
+       |                            ^
+     89|   expect(side(later, 2)).toBeLessThan(-.4);
+     90|   expect(side(later, 7)).toBeGreaterThan(.4);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  03:49:51
+   Duration  5.92s (transform 3.24s, setup 0ms, import 4.11s, tests 1.64s, environment 0ms)
+
+
+real	0m8.213s
+user	0m8.675s
+sys	0m1.905s
+Mon Dec 21 03:49:57 MST 2026
+exit 1
