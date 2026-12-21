@@ -1,0 +1,11 @@
+Mon Dec 21 02:15:07 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19908157440 6219644928  77% /
+77744960e84f712b58a7f8d3af8bb9789b1d02b8
+f68a03791206c5a835b3e041dae07288944e29f9
+46cce79d28c64e20f584b077dca771c9c31143b3
+nice -n 19 node_modules/.bin/tsc --ignoreConfig --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM,DOM.Iterable --strict --skipLibCheck --resolveJsonModule --isolatedModules --types node,vite/client tests/B15191/pending-draw.test.ts
+
+real	0m2.308s
+user	0m5.970s
+sys	0m0.970s
