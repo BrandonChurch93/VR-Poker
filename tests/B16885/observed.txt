@@ -1,0 +1,11 @@
+{"id":"F1.07","codec":"opus","prior":-2.3999999999999986,"gain":-2.3999999999999986,"oldSample":-4.778584609802293,"newSample":-4.778584609802293,"oldTrue":-4.706641750551441,"newTrue":-4.7066419393931636,"ebuUpper":-4.649999999999999}
+{"id":"F1.07","codec":"mp3","prior":-2.3999999999999986,"gain":-2.3999999999999986,"oldSample":-5.453328995214536,"newSample":-5.453328995214536,"oldTrue":-5.393351929056701,"newTrue":-5.393351524964115,"ebuUpper":-5.349999999999999}
+{"id":"F1.09","codec":"opus","prior":-1.5,"gain":-1.5,"oldSample":-4.405411116217573,"newSample":-4.405411116217573,"oldTrue":-4.392975479350314,"newTrue":-4.392975753106313,"ebuUpper":-4.35}
+{"id":"F1.09","codec":"mp3","prior":-1.5,"gain":-1.5,"oldSample":-4.0062261834295985,"newSample":-4.0062261834295985,"oldTrue":-4.0062261834295985,"newTrue":-4.006226488040406,"ebuUpper":-3.95}
+{"id":"F1.11","codec":"opus","prior":1.1,"gain":1,"oldSample":-0.9630336214679418,"newSample":-1.063033621467942,"oldTrue":-0.9549634717310034,"newTrue":-1.0549636821282868,"ebuUpper":-1.0500000000000003}
+{"id":"F1.11","codec":"mp3","prior":1.1,"gain":1,"oldSample":-1.778466632500193,"newSample":-1.878466632500193,"oldTrue":-1.760400664795307,"newTrue":-1.8604004508077754,"ebuUpper":-1.85}
+{"id":"F1.12","codec":"opus","prior":2.8000000000000007,"gain":2.8000000000000007,"oldSample":-4.400726358856154,"newSample":-4.400726358856154,"oldTrue":-4.395121730828982,"newTrue":-4.3951217774128555,"ebuUpper":-4.35}
+{"id":"F1.12","codec":"mp3","prior":2.8000000000000007,"gain":2.8000000000000007,"oldSample":-4.868558431795293,"newSample":-4.868558431795293,"oldTrue":-4.861729629032944,"newTrue":-4.861729474869031,"ebuUpper":-4.85}
+{"id":"F1.14","codec":"opus","prior":3,"gain":2.9,"oldSample":-1.03021653504352,"newSample":-1.13021653504352,"oldTrue":-0.9761585852875472,"newTrue":-1.076158805226767,"ebuUpper":-1.0500000000000003}
+{"id":"F1.14","codec":"mp3","prior":3,"gain":2.9,"oldSample":-1.4255086948521818,"newSample":-1.5255086948521819,"oldTrue":-1.293039652489826,"newTrue":-1.3930396097993918,"ebuUpper":-1.35}
+PASS 5 cuts / 10 decodes: unchanged content, corrected shared peaks

@@ -573,7 +573,7 @@ export const duckOf = ({ spans, depthDb, rampSeconds }) => {
  * the row is then logged and skipped. `listener(tick)` is where the player's head is.
  * Optional trackOf(play) gives one source's set(row) and at(localTick, stopTick), or null.
  */
-export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [0, 0, 0], trackOf = null, bedIds = new Set(), reverb = true, speakerBand = () => null, listed = () => null, gainOf = gainDbOf, room = null, referenceDistanceM = null, classOfRow = classOf, fallsWithDistance = (cls) => cls === "sound", duck = null, noPlace = "middle", placedDb = placedDbOf, aboveDb = () => 0, leastFadeSeconds = null }) => {
+export const renderMix = ({ events, gestures = [], ticks, tickHz, mix, load, listener = () => [0, 0, 0], trackOf = null, bedIds = new Set(), reverb = true, speakerBand = () => null, listed = () => null, gainOf = gainDbOf, room = null, referenceDistanceM = null, classOfRow = classOf, fallsWithDistance = (cls) => cls === "sound", duck = null, noPlace = "middle", placedDb = placedDbOf, aboveDb = () => 0, leastFadeSeconds = null }) => {
   // `leastFadeSeconds` is the live player's least fade (the lead's B3613 (3)): TUNING.stopFadeSeconds of
   // src/sound/tuning.ts, over which the page ends a sound whose key is stopped or taken again and brings a loop
   // in, where the row asks for less (src/sound/player.ts). The number is the caller's, the page's own; nothing of
@@ -630,6 +630,8 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
   const dryVoiceEnds = [];
   let turnedRows = 0;
   const { voices, notes, silent: saidSilentRows } = voicesOf(events, ticks, trackOf);
+  // These are reader-owned voices, never fields accepted on a log row.
+  voices.push(...gestures);
   const edge = Math.max(1, Math.round(OWN.edgeFadeSeconds * RATE));
   // The least fall of a sound whose key is stopped or taken again, and the least rise of a loop: the page's number where it is handed in.
   const least = leastFadeSeconds === null ? edge : Math.max(edge, Math.round(leastFadeSeconds * RATE));
@@ -673,9 +675,13 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     }
     const fileGain = levels.get(levelKey).gain;
     const natural = r.loop ? Infinity : Math.floor((samples.length - r.offsetTicks * perTick) / r.rate);
-    const oldEnd = Math.min(length, v.endTick !== null ? v.endTick * perTick + Math.max(least, v.fadeOutTicks * perTick) : start + natural);
+    // A private interruption releases the feed, not the room. A seat
+    // change has zero release; a speech ramp never runs beyond the file.
+    const release = v.releaseFrames === undefined ? Math.max(least, v.fadeOutTicks * perTick)
+      : Math.max(0, Math.min(v.releaseFrames, start + natural - v.endTick * perTick));
+    const oldEnd = Math.min(length, v.endTick !== null ? v.endTick * perTick + release : start + natural);
     const fadeIn = Math.max(r.loop ? least : edge, r.fadeTicks * perTick);
-    const fadeOut = v.endTick !== null ? Math.max(least, v.fadeOutTicks * perTick) : oldEnd === length ? Math.max(edge, v.fadeOutTicks * perTick) : edge;
+    const fadeOut = v.endTick !== null ? release : oldEnd === length ? Math.max(edge, v.fadeOutTicks * perTick) : edge;
     let handoff = null;
     if (r.id === "bed.radio_static" && r.key === r.id && r.loop && r.kind === "sound") {
       const press = presses.find((n) => n >= written);

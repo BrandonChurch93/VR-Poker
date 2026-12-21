@@ -22,7 +22,7 @@ import { BODY, BOUND, STROKE_BACK } from "../reach";
 import { HAND, handPoints, jointsOf, palmPointLocal, pinchPointLocal, qFacing } from "../skeleton";
 import { SLEEVE, elbowFor, shoulderOf } from "../sleeve";
 import { BOOM_KEYS } from "../../shop/boomkeys";
-import { hingeOf } from "../../shop/decks";
+import { deliveredDeck } from "../../shop/decks";
 import { handsTuning as T } from "../tuning";
 import { WATCH_SEAT, watchButton } from "../watch-seat";
 import { helpOnWrist, helpSheetAt } from "../../ui/help";
@@ -231,7 +231,7 @@ interface State {
   rankReach?: { side: HandSide; lean: Vec3 };
   /** The first stationary press after leaning to a bought camera may still name it. */
   leanCamera?: { id: string; side: HandSide };
-  /** Camera or open-deck trigger edge: survives key-up in this sample only, not a change of grip. */
+  /** Camera or deck trigger edge: survives key-up in this sample only, not a change of grip. */
   shutter?: { id: string; side: HandSide };
   /** The head a tool is brought to (BROUGHT, broughtOut): its middle as last read, the tick it was last seen to move on, and how far it moved then. */
   headCame?: { man: string; p: Vec3; by: Vec3; tick: number };
@@ -6979,11 +6979,16 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           // a thing the shop works by the finger (WORKED_KINDS): the finger closes on it and it is not tipped
           if (h.mode === "carry") {
             // A quick T down/up can both precede the next simulation tick.
-            // The same one-sample edge as the shutter, only for a fresh T on
-            // this open deck. Never use a stale tap to start or stop another tape.
-            const reseat = aimedHeld?.kind === "boombox" && aimedHeld.id === h.holds && event.code === "KeyT" &&
-              eventTick === s.tick && hingeOf(world.shop, h.holds).tapeDoorOpen;
-            if ((aimedHeld?.kind === "camera" || reseat) && !h.squeeze && s.tick === world.tick &&
+            // The shop decides Play vs Stop. Only preserve a fresh desktop tap
+            // on the delivered box in this grip, regardless of the door angle.
+            const deck = aimedHeld?.kind === "boombox" && aimedHeld.id === h.holds &&
+              event.code === "KeyT" && eventTick === s.tick &&
+              !world.game.over && !world.game.view?.nightOver && !world.ui.helpOpen && !world.ui.hold &&
+              !world.hands.autoplay && !world.hands.more.bodyWithHead && world.hands[side].tracked &&
+              !world.hands.more[side].awaitingOpen && !world.hands.more[side].recovering &&
+              !world.hands.more[side].recoveryStep && world.things.list.some(t =>
+                t.id === h.holds && t.where === "hand" && t.heldBy === side && deliveredDeck(world, t));
+            if ((aimedHeld?.kind === "camera" || deck) && !h.squeeze && s.tick === world.tick &&
                 s.button && s.buttonHand === side && world.hands[side].holds === h.holds &&
                 world.hands[side].gripBlend === 1) s.shutter = { id: h.holds, side };
             h.squeeze = true;
