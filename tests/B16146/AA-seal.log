@@ -1,0 +1,37 @@
+38b065a970f7f1f2a908da40ab3e6cd4b804015d 36da0f28c816cb65581df3c699bbafd348f63392 39684bab3ef9e4507860bd92180105c96fece8f8 sparse files verified at preparation 8690
+verified references 15
+node --input-type=module -e
+import {siteHash, filesOf} from "./tools/lib/frozen.mjs";
+import {readFileSync, writeFileSync} from "node:fs";
+import {createHash} from "node:crypto";
+const sha=b=>createHash("sha256").update(b).digest("hex");
+const dir="out/work/play/site", files=filesOf(dir), seal=siteHash(dir);
+const rows=files.map(name=>{const b=readFileSync(dir+"/"+name);return [name,b.length,sha(b)].join("\t")});
+const txt=rows.join("\n")+"\n";
+const stamp=JSON.parse(readFileSync("out/work/play/dist.stamp.json"));
+const build=JSON.parse(readFileSync("out/work/play/build.json"));
+if(stamp.commit!=="38b065a970f7f1f2a908da40ab3e6cd4b804015d"||stamp.changes!==""||!stamp.embedded||!stamp.lobbyStill||seal.files!==build.files||seal.bytes!==build.totalBytes||!build.play)throw Error("mismatch");
+writeFileSync("../AA.tsv",txt,{flag:"wx"});
+console.log({seal,inventory:sha(txt),entry:rows.filter(r=>r.startsWith("assets/index-")),stamp});
+
+free 10353225728 group 5460 10 20 2026-12-21 10:08:40.041970+00:00
+{
+  seal: {
+    sha256: '9d6d9087ca050539328394b5a8d6e6d64187eeb3c01df38a2a6456f40d5192bf',
+    files: 128,
+    bytes: 143901330
+  },
+  inventory: '005849d2d81b4eee35b257321282e4d59c646804647c95723547927ab11d2d2b',
+  entry: [
+    'assets/index-DEABofEj.js\t1044682\t2c488cda19e316e5d63fefdf213b4c4a74454cffacf0ec71547fd6f634addce4'
+  ],
+  stamp: {
+    lobbyStill: true,
+    made: 'Dec 21, 2026, 3:08 AM MT',
+    commit: '38b065a970f7f1f2a908da40ab3e6cd4b804015d',
+    changes: '',
+    index: '24f988f4aed7866bcccfb934ab5e9bafe965fc2b975f33b647c2c84ab6f88e72',
+    embedded: true
+  }
+}
+wall 0.5508460490000289 exit 0 after 10353213440 status ''
