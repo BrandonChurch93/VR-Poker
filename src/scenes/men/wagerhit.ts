@@ -7,12 +7,24 @@ export const HIT_PITCH = -0.13;
 export const HIT_ROLL = 0.065;
 const steps = [0, 0.72, 1, 0.55, 0.18];
 
-type WagerState = Pick<ManState, "action" | "actionSince" | "startledAt" | "startledBefore"> &
-  { replies?: { seen: Record<string, number> } };
+type WagerState = Pick<ManState, "action" | "actionSince" | "startledAt" | "startledBefore" | "gesture"> &
+  { replies?: { seen: Record<string, number>; waiting?: NonNullable<ManState["replies"]>["waiting"] } };
 
 export function wagerHit(s: WagerState,
   man: ManName, tick: number, k: number, things?: Readonly<ThingsSlice>): number {
   const hit = s.startledAt;
+  // The shop hands the slap to the game on cue+1. That tick's pose
+  // already stands; first move on the next puppet step, never on the
+  // words. An answered/countered slap has no matching pending stroke.
+  const cue = s.replies?.seen["H1.03"];
+  if (man === "Donnie" && s.action === "push a bet" && cue != null && cue >= s.actionSince &&
+      tick > cue + 1 && tick - (cue + 1) < steps.length * k &&
+      (hit == null || hit + steps.length * k <= cue)) {
+    const pending = (g: ManState["gesture"]) => g?.id === "H1.03" && g.event === "hands.slap.donnie" &&
+      g.cue === cue && !g.done && g.since == null && tick < g.until;
+    if (pending(s.gesture) || s.replies?.waiting?.some(pending))
+      return steps[Math.floor(tick / k) - Math.floor((cue + 1) / k)] ?? 0;
+  }
   if (hit == null || hit < s.actionSince || tick <= hit || tick - hit >= steps.length * k ||
       !things?.list || (s.action !== "push a bet" && s.action !== "raise" && s.action !== "call")) return 0;
   // Only the uncaught ball gets a bounce receipt. Match its impact clock,
