@@ -3,7 +3,7 @@ import { it } from "vitest";
 import { startNight } from "../../src/capture/worldtake";
 import { config } from "../../src/core/config";
 import type { FiveFingers, Vec3 } from "../../src/core/world";
-import { clamp01, dist, lerp3, qSlerp, rot } from "../../src/hands/math";
+import { dist, lerp3, qSlerp, rot } from "../../src/hands/math";
 import type { HandPose } from "../../src/hands/poses";
 import { scriptFor } from "../../src/hands/player-script";
 import { scriptedHands } from "../../src/hands/sources/scripted";
@@ -27,27 +27,18 @@ it("a missed shove returns under a still finger; the first fresh tap opens and o
   const [x, z] = homeOf(w.things, menu)!.at;
   const deadline = Math.round(config.shop.returnSeconds * config.clock.tickHz);
   let sweep = -1, left: HandPose | undefined;
-  // The missed grip from house-return-deadline. Only pose samples enter the shop.
+  // As in cardhands, the pointing hand is empty, not asking for a grip.
   n.setSource({
     name: "scripted",
     at(tick, world) {
       const input = hands.at(tick, world);
       assert.equal(input.presses.length, 0);
-      const k = tick - sweep;
       const h = input.hands.left;
       if (left) {
         h.wrist = { p: [...left.p], q: [...left.q] };
         h.pinch = left.pinch;
         h.curl = [...left.curl];
-        delete h.holds;
-      } else if (sweep >= 0 && k < 55) {
-        const f = clamp01((k - 16) / 12);
-        const u = Math.min(clamp01(k / 16), clamp01((55 - k) / 21));
-        h.wrist = { p: lerp3(h.wrist.p, [-0.004 + 0.192 * f, 0.759, 0.502 - 0.387 * f], u),
-          q: qSlerp(h.wrist.q, [0, 0, 0, 1], u) };
-        h.curl = [0, 0, 0, 0, 0];
-        h.pinch = 0;
-        delete h.holds;
+        h.holds = null;
       }
       return input;
     },
@@ -61,14 +52,14 @@ it("a missed shove returns under a still finger; the first fresh tap opens and o
   const finger = () => fingerOnCard(w, "left", cardPoseOfWorld(w)!, cardStateOfWorld(w));
   const trace = (event: string) => console.log(JSON.stringify({ tick: w.tick, event, phase, menu: menu.p, where: menu.where,
     asleep: menu.asleep, tip: finger().tip, gap: finger().gapM, uv: finger().uv, open: w.shop.cardOpen,
-    selected: w.shop.card.selected, dollars: w.game.view!.seats.You.dollars, orders: w.shop.orders, bought: w.shop.bought,
+    selected: w.shop.card.selected, dollars: w.game.view!.seats.You.dollars, orders: w.shop.orders, serve: w.shop.serve?.phase, bought: w.shop.bought,
     step: w.game.stepNumber, pending: w.game.pending?.what, pot: w.game.view!.potDollars }));
   let phase = "prepare", baseline = "", dollars = 0, outside = -1, buy = -1, landed = -1;
   const returns: string[] = [], taps: string[] = [], spends: number[] = [];
   let last = "";
   const step = () => {
     n.engine.step(1);
-    const key = JSON.stringify([menu.where, menu.asleep, menu.data.path, w.shop.cardOpen, w.shop.orders, w.shop.bought.length]);
+    const key = JSON.stringify([menu.where, menu.asleep, menu.data.path, w.shop.cardOpen, w.shop.orders, w.shop.serve?.phase, w.shop.bought.length]);
     if (key !== last && sweep >= 0) { trace("transition"); last = key; }
     for (const p of n.set.shop.cardTouch().presses) {
       trace(p);
@@ -114,7 +105,14 @@ it("a missed shove returns under a still finger; the first fresh tap opens and o
   wait(() => w.game.pending?.actor === "You" && w.game.pending.what === "ante", 3000, "ante");
   hands.add(scriptFor(config, tablePort, w, { do: "push_stacks", stacks: config.game.anteStacks }, false)!);
   wait(() => hands.idle() && w.game.pending?.actor === "You" && w.game.pending.what === "turn", 5000, "turn");
-  hands.add([{ do: "take", hand: "right", thing: "dice.0" }, { do: "put", hand: "right", at: [0.31, 0.338] }, { do: "rest", hand: "right" }]);
+  // The pot now occupies the middle. Clear the lane to its right by hand.
+  hands.add([{ do: "take", hand: "right", thing: "glass.You" }, { do: "put", hand: "right", at: [.33,.335] },
+    { do: "take", hand: "right", thing: "whiskey_bottle" }, { do: "put", hand: "right", at: [.39,.213] },
+    { do: "rest", hand: "right" }]);
+  hold(1);
+  wait(() => hands.idle(), 700, "glass and bottle moved");
+  console.log("lane", thing("glass.You").p, thing("whiskey_bottle").p);
+  hands.add([{ do: "take", hand: "right", thing: "dice.0" }, { do: "put", hand: "right", at: [0.245, 0.355] }, { do: "rest", hand: "right" }]);
   wait(() => thing("dice.0").heldBy === "right", 200, "dice up");
   wait(() => hands.idle() && thing("dice.0").asleep, 370, "dice clear");
   hands.add([{ do: "take", hand: "right", thing: "ranking_card" }]);
@@ -126,9 +124,7 @@ it("a missed shove returns under a still finger; the first fresh tap opens and o
   console.log("turn", baseline);
   dollars = w.game.view!.seats.You.dollars;
   const home = cardPoseOfWorld(w)!;
-  phase = "miss";
-  sweep = w.tick;
-  hold(55);
+  phase = "clear lane";
   const move = (to: HandPose, ticks: number) => {
     const h = w.hands.left;
     const from = left ?? { ...h.wrist, pinch: h.pinch, curl: h.curl };
@@ -139,8 +135,43 @@ it("a missed shove returns under a still finger; the first fresh tap opens and o
       step();
     }
   };
+  const palm = (a: number, b: number, y = .759): HandPose =>
+    ({ p: [a,y,b+.08], q: [0,0,0,1], pinch: 0, curl: [0,0,0,0,0] });
+  const heap = () => console.log("heap", w.tick, potOf(w.things).map(t => [t.id,...t.p]));
+  heap();
+  move(palm(.178,0,.89), 21);
+  move(palm(.178,0), 8);
+  move(palm(.044,0), 28);
+  move(palm(.044,0,.89), 8);
+  hold(12);
+  heap();
+  assert.equal(turn(), baseline);
+  assert.equal(w.game.view!.seats.You.dollars, dollars);
+  assert(Math.hypot(menu.p[0]-x,menu.p[2]-z) < .001);
+  phase = "miss";
+  sweep = w.tick;
+  move(palm(-.058,.343,.852), 18);
+  move(palm(-.058,.343), 9);
+  // Brush right, then follow through forward, clear of the live pot.
+  for (let j = 1; j <= 36 && menu.p[0] < .169; j++) {
+    move(palm(-.058 + .009*j,.343 - .0035*j), 1);
+    if (j % 6 === 0) trace("brush");
+  }
+  trace("bend");
+  // Centre of the lane between the right edge of the pot and Donnie's pile.
+  // Move the wrist, never the menu. Let the table resolve speed and skid.
+  for (let j = 0; j < 11; j++) {
+    const p = left!.p;
+    const correction = Math.max(-.009, Math.min(.009, .185-menu.p[0]));
+    move(palm(p[0]+correction, p[2]-.08-.022), 1);
+    if (j % 2 === 0) trace("forward");
+  }
+  const end = left!.p;
+  trace("follow through");
+  move(palm(end[0], end[2]-.08,.90), 5);
+  phase = "approach";
+  move(tapPose("left", cardPointOfUv(home, .5, .5), rot(home.q, [0,1,0]), .002), 17);
   phase = "stationary";
-  move(tapPose("left", cardPointOfUv(home, .5, .5), rot(home.q, [0,1,0]), .002), 28);
   const still = w.tick;
   const tip: Vec3 = [...finger().tip!];
   let drift = 0;
