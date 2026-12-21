@@ -1,0 +1,227 @@
+B16690 #2 120s cap 240s +1GiB floor 5GiB; npm test -- tests/B16690/deck.test.ts
+Mon Dec 21 16:01:29 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 16237117440 9890684928  63% /
+fd0ada49b909543cfd57d32f63e92cd666074ee5f143bbc59c6fe41e4a19e151  tests/B16690/deck.test.ts
+5166a8e5f1218a7f40d1042987586b8430dc2c07c3d60e564d5ab06eea177fb3  src/shop/engine.ts
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16690/deck.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/B16690[39m
+
+[90mstdout[2m | tests/B16690/deck.test.ts
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[90mstdout[2m | tests/B16690/deck.test.ts[2m > [22m[2mpaid deck / script
+[22m[39mDECK {"route":"script","phase":"observed","cost":[50,50,20,20,20],"inputs":[[30,"shop.buy:boombox"],[40,"shop.buy:boombox"],[2816,"shop.buy:darts"],[2826,"shop.buy:darts"],[2836,"shop.buy:darts"],[4712,"shop.use:{\"item\":\"boombox\",\"kind\":\"play\"}"],[4772,"shop.use:{\"item\":\"boombox\",\"kind\":\"stop\"}"],[4832,"shop.use:{\"item\":\"boombox\",\"kind\":\"eject\"}"]],"gone":4591,"caps":[[4591,["bought.1","bought.3"],[{"uid":"bought.1","n":1,"things":1,"byFloor":true,"mayGo":true},{"uid":"bought.2","n":2,"things":1,"byFloor":false,"mayGo":false},{"uid":"bought.3","n":3,"things":3,"byFloor":false,"mayGo":true},{"uid":"bought.4","n":4,"things":3,"byFloor":false,"mayGo":true}]]],"states":[{"label":"served","t":2113,"held":null,"a":"floor","b":"floor","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.in_your_arms"},{"label":"took B","t":2533,"held":"bought.2","a":"floor","b":"hand","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.in_your_arms"},{"label":"finger A","t":2745,"focus":"bought.1","held":"bought.2","a":"floor","b":"hand","playing":true,"A":true,"B":false,"openA":false,"openB":false,"duck":true,"radio":null},{"label":"eviction","t":4591,"focus":"bought.1","held":"bought.2","a":"floor","b":"hand","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":null},{"label":"before replay","t":4711,"focus":"bought.1","held":"bought.2","a":"away","b":"hand","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.last_kiss_goodnight"},{"label":"play","t":4712,"focus":"bought.1","held":"bought.2","a":"away","b":"hand","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.last_kiss_goodnight"},{"label":"play +1","t":4713,"focus":"bought.1","held":"bought.2","a":"away","b":"hand","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.last_kiss_goodnight"},{"label":"play +59","t":4771,"focus":"bought.1","held":"bought.2","a":"away","b":"hand","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.last_kiss_goodnight"},{"label":"stop","t":4772,"focus":"bought.1","held":"bought.2","a":"away","b":"hand","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.last_kiss_goodnight"},{"label":"stop +1","t":4773,"focus":"bought.1","held":"bought.2","a":"away","b":"hand","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.last_kiss_goodnight"},{"label":"stop +59","t":4831,"focus":"bought.1","held":"bought.2","a":"away","b":"hand","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.last_kiss_goodnight"},{"label":"eject","t":4832,"focus":"bought.1","held":"bought.2","a":"away","b":"hand","playing":false,"A":false,"B":false,"openA":true,"openB":false,"duck":false,"radio":"radio.last_kiss_goodnight"},{"label":"eject +1","t":4833,"focus":"bought.1","held":"bought.2","a":"away","b":"hand","playing":false,"A":false,"B":false,"openA":true,"openB":false,"duck":false,"radio":"radio.last_kiss_goodnight"},{"label":"eject +59","t":4891,"focus":"bought.1","held":"bought.2","a":"away","b":"hand","playing":false,"A":false,"B":false,"openA":true,"openB":false,"duck":false,"radio":"radio.last_kiss_goodnight"}],"history":[["bought.1","boombox",1125],["bought.2","boombox",2053],["bought.3","darts",3348],["bought.4","darts",4128]],"refused":[],"heard":[[2666,"boombox.play"]],"dispatch":[["use.boombox.play",2666],["use.boombox.play",4712]],"audio":[[0,"radio.in_your_arms","play","radio","radio"],[2666,"tape.buttons","play",null,"thing:bought.1"],[2666,"tape.hiss","play","boombox.hiss","thing:bought.1"],[2666,"tape.donnie","play","boombox.tape","thing:bought.1"],[2666,"radio.in_your_arms","stop","radio",null],[4591,"tape.donnie","stop","boombox.tape","thing:bought.1"],[4591,"tape.hiss","stop","boombox.hiss","thing:bought.1"],[4592,"radio.last_kiss_goodnight","play","radio","radio"],[4712,"tape.buttons","play",null,"thing:bought.1"],[4712,"tape.hiss","play","boombox.hiss","thing:bought.1"],[4712,"tape.donnie","play","boombox.tape","thing:bought.1"],[4712,"tape.donnie","stop","boombox.tape","thing:bought.1"],[4712,"tape.hiss","stop","boombox.hiss","thing:bought.1"],[4772,"tape.buttons","play",null,"thing:bought.1"],[4832,"tape.buttons","play",null,"thing:bought.1"]],"tick":4892,"stage":"ante","cash":40}
+
+[90mstdout[2m | tests/B16690/deck.test.ts[2m > [22m[2mpaid deck / physical
+[22m[39mDECK {"route":"physical","phase":"observed","cost":[50,50,20,20,20],"inputs":[[30,"shop.buy:boombox"],[40,"shop.buy:boombox"],[2816,"shop.buy:darts"],[2826,"shop.buy:darts"],[2836,"shop.buy:darts"]],"gone":4591,"caps":[[4591,["bought.1","bought.3"],[{"uid":"bought.1","n":1,"things":1,"byFloor":true,"mayGo":true},{"uid":"bought.2","n":2,"things":1,"byFloor":false,"mayGo":false},{"uid":"bought.3","n":3,"things":3,"byFloor":false,"mayGo":true},{"uid":"bought.4","n":4,"things":3,"byFloor":false,"mayGo":true}]]],"states":[{"label":"served","t":2113,"held":null,"a":"floor","b":"floor","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.in_your_arms"},{"label":"took B","t":2533,"held":"bought.2","a":"floor","b":"hand","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.in_your_arms"},{"label":"finger A","t":2745,"focus":"bought.1","held":"bought.2","a":"floor","b":"hand","playing":true,"A":true,"B":false,"openA":false,"openB":false,"duck":true,"radio":null},{"label":"eviction","t":4591,"focus":"bought.1","held":"bought.2","a":"floor","b":"hand","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":null},{"label":"before replay","t":4711,"focus":"bought.1","held":"bought.2","a":"away","b":"hand","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.last_kiss_goodnight"},{"label":"held T play","t":4791,"focus":"bought.2","held":"bought.2","a":"away","b":"hand","playing":true,"A":false,"B":true,"openA":false,"openB":false,"duck":true,"radio":null},{"label":"held T stop","t":4871,"focus":"bought.2","held":"bought.2","a":"away","b":"hand","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.niles_blues"}],"history":[["bought.1","boombox",1125],["bought.2","boombox",2053],["bought.3","darts",3348],["bought.4","darts",4128]],"refused":[],"heard":[[2666,"boombox.play"],[4712,"boombox.play"],[4792,"boombox.stop"]],"dispatch":[["use.boombox.play",2666],["use.boombox.play",4712],["use.boombox.stop",4792]],"audio":[[0,"radio.in_your_arms","play","radio","radio"],[2666,"tape.buttons","play",null,"thing:bought.1"],[2666,"tape.hiss","play","boombox.hiss","thing:bought.1"],[2666,"tape.donnie","play","boombox.tape","thing:bought.1"],[2666,"radio.in_your_arms","stop","radio",null],[4591,"tape.donnie","stop","boombox.tape","thing:bought.1"],[4591,"tape.hiss","stop","boombox.hiss","thing:bought.1"],[4592,"radio.last_kiss_goodnight","play","radio","radio"],[4712,"tape.buttons","play",null,"thing:bought.2"],[4712,"tape.hiss","play","boombox.hiss","thing:bought.2"],[4712,"tape.donnie","play","boombox.tape","thing:bought.2"],[4712,"radio.last_kiss_goodnight","stop","radio",null],[4792,"tape.buttons","play",null,"thing:bought.2"],[4792,"tape.donnie","stop","boombox.tape","thing:bought.2"],[4792,"tape.hiss","stop","boombox.hiss","thing:bought.2"],[4793,"radio.niles_blues","play","radio","radio"]],"tick":4872,"stage":"ante","cash":40}
+
+[90mstdout[2m | tests/B16690/deck.test.ts[2m > [22m[2mpaid deck / single
+[22m[39mDECK {"route":"single","phase":"observed","cost":[50,20,20,20],"inputs":[[30,"shop.buy:boombox"],[1186,"shop.use:{\"item\":\"boombox\",\"kind\":\"play\"}"],[1246,"shop.use:{\"item\":\"boombox\",\"kind\":\"stop\"}"],[1306,"shop.use:{\"item\":\"boombox\",\"kind\":\"eject\"}"],[1366,"shop.use:{\"item\":\"boombox\",\"kind\":\"play\"}"],[1496,"shop.buy:darts"],[1506,"shop.buy:darts"],[1516,"shop.buy:darts"],[3220,"shop.use:{\"item\":\"boombox\",\"kind\":\"play\"}"]],"gone":3099,"caps":[[3099,["bought.1","bought.2"],[{"uid":"bought.1","n":1,"things":1,"byFloor":true,"mayGo":true},{"uid":"bought.2","n":2,"things":3,"byFloor":false,"mayGo":true},{"uid":"bought.3","n":3,"things":3,"byFloor":false,"mayGo":true}]]],"states":[{"label":"served","t":1185,"held":null,"a":"floor","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.in_your_arms"},{"label":"play","t":1186,"focus":"bought.1","held":null,"a":"floor","playing":true,"A":true,"B":false,"openA":false,"openB":false,"duck":true,"radio":"radio.in_your_arms"},{"label":"play +1","t":1187,"focus":"bought.1","held":null,"a":"floor","playing":true,"A":true,"B":false,"openA":false,"openB":false,"duck":true,"radio":null},{"label":"play +59","t":1245,"focus":"bought.1","held":null,"a":"floor","playing":true,"A":true,"B":false,"openA":false,"openB":false,"duck":true,"radio":null},{"label":"stop","t":1246,"focus":"bought.1","held":null,"a":"floor","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":null},{"label":"stop +1","t":1247,"focus":"bought.1","held":null,"a":"floor","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.last_kiss_goodnight"},{"label":"stop +59","t":1305,"focus":"bought.1","held":null,"a":"floor","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.last_kiss_goodnight"},{"label":"eject","t":1306,"focus":"bought.1","held":null,"a":"floor","playing":false,"A":false,"B":false,"openA":true,"openB":false,"duck":false,"radio":"radio.last_kiss_goodnight"},{"label":"eject +1","t":1307,"focus":"bought.1","held":null,"a":"floor","playing":false,"A":false,"B":false,"openA":true,"openB":false,"duck":false,"radio":"radio.last_kiss_goodnight"},{"label":"eject +59","t":1365,"focus":"bought.1","held":null,"a":"floor","playing":false,"A":false,"B":false,"openA":true,"openB":false,"duck":false,"radio":"radio.last_kiss_goodnight"},{"label":"play","t":1366,"focus":"bought.1","held":null,"a":"floor","playing":true,"A":true,"B":false,"openA":false,"openB":false,"duck":true,"radio":"radio.last_kiss_goodnight"},{"label":"play +1","t":1367,"focus":"bought.1","held":null,"a":"floor","playing":true,"A":true,"B":false,"openA":false,"openB":false,"duck":true,"radio":null},{"label":"play +59","t":1425,"focus":"bought.1","held":null,"a":"floor","playing":true,"A":true,"B":false,"openA":false,"openB":false,"duck":true,"radio":null},{"label":"eviction","t":3099,"focus":"bought.1","held":null,"a":"floor","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":null},{"label":"before replay","t":3219,"focus":"bought.1","held":null,"a":"away","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.niles_blues"},{"label":"play","t":3220,"focus":"bought.1","held":null,"a":"away","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.niles_blues"},{"label":"play +1","t":3221,"focus":"bought.1","held":null,"a":"away","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.niles_blues"},{"label":"play +59","t":3279,"focus":"bought.1","held":null,"a":"away","playing":false,"A":false,"B":false,"openA":false,"openB":false,"duck":false,"radio":"radio.niles_blues"}],"history":[["bought.1","boombox",1125],["bought.2","darts",2069],["bought.3","darts",3024]],"refused":[{"press":"shop.use:{\"item\":\"boombox\",\"kind\":\"play\"}","tick":3220,"why":"not served tonight"}],"heard":[],"dispatch":[["use.boombox.play",1186],["use.boombox.stop",1246],["use.boombox.play",1366]],"audio":[[0,"radio.in_your_arms","play","radio","radio"],[1186,"tape.buttons","play",null,"thing:bought.1"],[1186,"tape.hiss","play","boombox.hiss","thing:bought.1"],[1186,"tape.donnie","play","boombox.tape","thing:bought.1"],[1186,"radio.in_your_arms","stop","radio",null],[1246,"tape.buttons","play",null,"thing:bought.1"],[1246,"tape.donnie","stop","boombox.tape","thing:bought.1"],[1246,"tape.hiss","stop","boombox.hiss","thing:bought.1"],[1247,"radio.last_kiss_goodnight","play","radio","radio"],[1306,"tape.buttons","play",null,"thing:bought.1"],[1366,"tape.buttons","play",null,"thing:bought.1"],[1366,"tape.load","play",null,"thing:bought.1"],[1366,"tape.hiss","play","boombox.hiss","thing:bought.1"],[1366,"tape.donnie","play","boombox.tape","thing:bought.1"],[1366,"radio.last_kiss_goodnight","stop","radio",null],[3099,"tape.donnie","stop","boombox.tape","thing:bought.1"],[3099,"tape.hiss","stop","boombox.hiss","thing:bought.1"],[3100,"radio.niles_blues","play","radio","radio"]],"tick":3280,"stage":"ante","cash":90}
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/B16690/deck.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 61535[2mms[22m[39m
+[31m   [31m×[31m paid deck / script[39m[33m 28926[2mms[22m[39m
+   [33m[2m✓[22m[39m paid deck / physical [33m 26568[2mms[22m[39m
+   [33m[2m✓[22m[39m paid deck / single [33m 5991[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16690/deck.test.ts[2m > [22mpaid deck / script
+[31m[1mAssertionError[22m: expected { label: 'play', t: 4712, …(11) } to match object { focus: 'bought.2', A: false, …(2) }
+(9 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "A": false,[22m
+[32m-   "B": true,[39m
+[32m-   "duck": true,[39m
+[32m-   "focus": "bought.2",[39m
+[31m+   "B": false,[39m
+[31m+   "duck": false,[39m
+[31m+   "focus": "bought.1",[39m
+[2m  }[22m
+
+[36m [2m❯[22m tests/B16690/deck.test.ts:[2m154:32[22m[39m
+    [90m152|[39m       const again=scripted("play"),stop=scripted("stop"),eject=scripte…
+    [90m153|[39m       [34mexpect[39m(shop[33m.[39m[34mrefusedPresses[39m())[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m154|[39m       expect.soft(again.first).toMatchObject({focus:B,A:false,B:true,d…
+    [90m   |[39m                                [31m^[39m
+    [90m155|[39m       expect.soft(again.next).toMatchObject({focus:B,A:false,B:true,ra…
+    [90m156|[39m       expect.soft(again.settled).toMatchObject({focus:B,B:true,radio:n…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16690/deck.test.ts[2m > [22mpaid deck / script
+[31m[1mAssertionError[22m: expected { label: 'play +1', t: 4713, …(11) } to match object { focus: 'bought.2', A: false, …(3) }
+(8 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "A": false,[22m
+[32m-   "B": true,[39m
+[32m-   "duck": true,[39m
+[32m-   "focus": "bought.2",[39m
+[32m-   "radio": null,[39m
+[31m+   "B": false,[39m
+[31m+   "duck": false,[39m
+[31m+   "focus": "bought.1",[39m
+[31m+   "radio": "radio.last_kiss_goodnight",[39m
+[2m  }[22m
+
+[36m [2m❯[22m tests/B16690/deck.test.ts:[2m155:31[22m[39m
+    [90m153|[39m       [34mexpect[39m(shop[33m.[39m[34mrefusedPresses[39m())[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m154|[39m       expect.soft(again.first).toMatchObject({focus:B,A:false,B:true,d…
+    [90m155|[39m       expect.soft(again.next).toMatchObject({focus:B,A:false,B:true,ra…
+    [90m   |[39m                               [31m^[39m
+    [90m156|[39m       expect.soft(again.settled).toMatchObject({focus:B,B:true,radio:n…
+    [90m157|[39m       expect.soft(again.sound.filter(s=>s.id===config.music.tape.id).m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16690/deck.test.ts[2m > [22mpaid deck / script
+[31m[1mAssertionError[22m: expected { label: 'play +59', t: 4771, …(11) } to match object { focus: 'bought.2', B: true, …(2) }
+(9 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "B": true,[39m
+[32m-   "duck": true,[39m
+[32m-   "focus": "bought.2",[39m
+[32m-   "radio": null,[39m
+[31m+   "B": false,[39m
+[31m+   "duck": false,[39m
+[31m+   "focus": "bought.1",[39m
+[31m+   "radio": "radio.last_kiss_goodnight",[39m
+[2m  }[22m
+
+[36m [2m❯[22m tests/B16690/deck.test.ts:[2m156:34[22m[39m
+    [90m154|[39m       expect.soft(again.first).toMatchObject({focus:B,A:false,B:true,d…
+    [90m155|[39m       expect.soft(again.next).toMatchObject({focus:B,A:false,B:true,ra…
+    [90m156|[39m       expect.soft(again.settled).toMatchObject({focus:B,B:true,radio:n…
+    [90m   |[39m                                  [31m^[39m
+    [90m157|[39m       expect.soft(again.sound.filter(s=>s.id===config.music.tape.id).m…
+    [90m158|[39m       expect.soft(stop.settled).toMatchObject({focus:B,playing:false,d…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16690/deck.test.ts[2m > [22mpaid deck / script
+[31m[1mAssertionError[22m: expected [ [ 'play', 'thing:bought.1' ], …(1) ] to deeply equal [ [ 'play', 'thing:bought.2' ] ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    [[22m
+[2m      "play",[22m
+[32m-     "thing:bought.2",[39m
+[31m+     "thing:bought.1",[39m
+[31m+   ],[39m
+[31m+   [[39m
+[31m+     "stop",[39m
+[31m+     "thing:bought.1",[39m
+[2m    ],[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B16690/deck.test.ts:[2m157:99[22m[39m
+    [90m155|[39m       expect.soft(again.next).toMatchObject({focus:B,A:false,B:true,ra…
+    [90m156|[39m       expect.soft(again.settled).toMatchObject({focus:B,B:true,radio:n…
+    [90m157|[39m       expect.soft(again.sound.filter(s=>s.id===config.music.tape.id).m…
+    [90m   |[39m                                                                                                   [31m^[39m
+    [90m158|[39m       expect.soft(stop.settled).toMatchObject({focus:B,playing:false,d…
+    [90m159|[39m       expect.soft(eject.settled).toMatchObject({focus:B,openB:true,ope…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16690/deck.test.ts[2m > [22mpaid deck / script
+[31m[1mAssertionError[22m: expected { label: 'stop +59', t: 4831, …(11) } to match object { focus: 'bought.2', …(2) }
+(10 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "duck": false,[22m
+[32m-   "focus": "bought.2",[39m
+[31m+   "focus": "bought.1",[39m
+[2m    "playing": false,[22m
+[2m  }[22m
+
+[36m [2m❯[22m tests/B16690/deck.test.ts:[2m158:33[22m[39m
+    [90m156|[39m       expect.soft(again.settled).toMatchObject({focus:B,B:true,radio:n…
+    [90m157|[39m       expect.soft(again.sound.filter(s=>s.id===config.music.tape.id).m…
+    [90m158|[39m       expect.soft(stop.settled).toMatchObject({focus:B,playing:false,d…
+    [90m   |[39m                                 [31m^[39m
+    [90m159|[39m       expect.soft(eject.settled).toMatchObject({focus:B,openB:true,ope…
+    [90m160|[39m       for(const c of [again,stop,eject])expect.soft(c.sound.filter(s=>…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16690/deck.test.ts[2m > [22mpaid deck / script
+[31m[1mAssertionError[22m: expected { label: 'eject +59', t: 4891, …(11) } to match object { Object (focus, openB, ...) }
+(10 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "focus": "bought.2",[39m
+[32m-   "openA": false,[39m
+[32m-   "openB": true,[39m
+[31m+   "focus": "bought.1",[39m
+[31m+   "openA": true,[39m
+[31m+   "openB": false,[39m
+[2m  }[22m
+
+[36m [2m❯[22m tests/B16690/deck.test.ts:[2m159:34[22m[39m
+    [90m157|[39m       expect.soft(again.sound.filter(s=>s.id===config.music.tape.id).m…
+    [90m158|[39m       expect.soft(stop.settled).toMatchObject({focus:B,playing:false,d…
+    [90m159|[39m       expect.soft(eject.settled).toMatchObject({focus:B,openB:true,ope…
+    [90m   |[39m                                  [31m^[39m
+    [90m160|[39m       for(const c of [again,stop,eject])expect.soft(c.sound.filter(s=>…
+    [90m161|[39m     }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16690/deck.test.ts[2m > [22mpaid deck / script
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16690/deck.test.ts[2m > [22mpaid deck / script
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16690/deck.test.ts[2m > [22mpaid deck / script
+[31m[1mAssertionError[22m: expected [ 'thing:bought.1' ] to deeply equal [ 'thing:bought.2' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "thing:bought.2",[39m
+[31m+   "thing:bought.1",[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B16690/deck.test.ts:[2m160:112[22m[39m
+    [90m158|[39m       expect.soft(stop.settled).toMatchObject({focus:B,playing:false,d…
+    [90m159|[39m       expect.soft(eject.settled).toMatchObject({focus:B,openB:true,ope…
+    [90m160|[39m       for(const c of [again,stop,eject])expect.soft(c.sound.filter(s=>…
+    [90m   |[39m                                                                                                                [31m^[39m
+    [90m161|[39m     }
+    [90m162|[39m     phase[33m=[39m[32m"observed"[39m[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 16:01:31
+[2m   Duration [22m 65.87s[2m (transform 3.31s, setup 0ms, import 4.16s, tests 61.54s, environment 0ms)[22m
+
+Vitest exit=1
+Mon Dec 21 16:02:37 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 16237142016 9890660352  63% /
