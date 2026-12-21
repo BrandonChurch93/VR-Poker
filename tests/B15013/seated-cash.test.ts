@@ -29,9 +29,10 @@ const closed = (h: HandPose): HandPose => ({ ...h, pinch: 1, curl: CURLS.pinchRe
 const open = (h: HandPose): HandPose => ({ ...h, pinch: 0, curl: CURLS.open });
 
 for (const mode of ["tracked", "mouse"] as const) {
-  const cases = ["pot", "Vince", "Donnie", "Sal", mode === "tracked" ? "Donnie-offset" : "pot-carry"] as const;
+  const cases = mode === "tracked" ? ["pot", "Vince", "Donnie", "Sal", "Donnie-offset", "Donnie-clear"] as const
+    : ["pot", "Vince", "Donnie", "Sal", "pot-carry"] as const;
   it.each(cases)(mode + ": reach for %s, then post one ante", scenario => {
-    const target = scenario === "Donnie-offset" ? "Donnie" : scenario === "pot-carry" ? "pot" : scenario;
+    const target = scenario === "Donnie-offset" || scenario === "Donnie-clear" ? "Donnie" : scenario === "pot-carry" ? "pot" : scenario;
     const n = startNight({ preset: "night.later", seed: 2, mode: "live", byHands: true, autoplay: false });
     const { engine } = n, w = engine.world, v = gameViews["room.v1"];
     const m = mouseHands(config, tablePort, {
@@ -59,6 +60,9 @@ for (const mode of ["tracked", "mouse"] as const) {
       .sort((a, b) => b.p[1] - a.p[1] || dist(a.p, shoulder) - dist(b.p, shoulder))[0];
     assert(item);
     const start: Vec3 = [...item.p];
+    const bottle = w.things.list.find(t => t.id === "whiskey_bottle")!;
+    const bottleStart: Vec3 = [...bottle.p];
+    let bottleMove = 0, movedAt = -1;
     const expected = { pot: "B9.01", Vince: "B9.07", Sal: "B9.09", Donnie: "B9.11" }[target];
     const seconds = sound.lineSeconds(expected);
     assert(seconds && seconds > 0);
@@ -100,6 +104,8 @@ for (const mode of ["tracked", "mouse"] as const) {
           assert.deepEqual(paper, before);
           assert.deepEqual(balances, before);
           maxMove = Math.max(maxMove, dist(item.p, start));
+          bottleMove = Math.max(bottleMove, dist(bottle.p, bottleStart));
+          if (bottleMove > 0.001 && movedAt < 0) movedAt = tick;
           const h = w.hands[side];
           // system.ts changes the displayed pinch when a held stack lies
           // flat across the fingers. Check the actual source's close.
@@ -113,6 +119,7 @@ for (const mode of ["tracked", "mouse"] as const) {
             if (j) tipGap = Math.min(...TIP_JOINTS.map(k => reachOf(item, jointPlace(j, k))));
             const more = w.hands.more[side];
             close = { at: gripPointOf(h.wrist), tracked: h.tracked, told: more.closedAt, waiting: more.awaitingOpen,
+              bottle: [...bottle.p], bottleStart, movedAt,
               nearest: grabbable(w.things, gripPointOf(h.wrist)).slice(0, 3).map(o => [o.id, o.distance]) };
           }
         }
@@ -158,8 +165,9 @@ for (const mode of ["tracked", "mouse"] as const) {
     };
     let x = 0, y = -0.2;
     function point(p: Vec3) {
-      const [u, v] = m.screenOf(p)!, a = x, b = y;
-      assert(Math.max(Math.abs(u), Math.abs(v)) <= 1);
+      const xy = m.screenOf(p), a = x, b = y;
+      assert(xy && Math.max(...xy.map(Math.abs)) <= 1, JSON.stringify({ scenario, tick: w.tick, p, xy, contacts, lines }));
+      const [u, v] = xy;
       for (let k = 1; k <= 24; k++) {
         x = lerp(a, u, k / 24); y = lerp(b, v, k / 24);
         m.push(w.tick, { type: "move", x, y }); step(1);
@@ -188,6 +196,15 @@ for (const mode of ["tracked", "mouse"] as const) {
         const p = wristFor(q, HAND.gripOffset, at);
         aim = { ...aim, q, p: lerp3(shoulder, p, Math.min(1, (arm - 0.001 + MOUSE_LEAN.mostM) / dist(p, shoulder))) };
       }
+      // Approach from the middle, not through the tall bottle in front of
+      // Donnie's right-hand pile. Same close tick as the mouse control.
+      const clear = scenario === "Donnie-clear";
+      const waypoint: HandPose = { ...aim, p: [0.152, 0.98, 0.17] };
+      if (clear) {
+        const q = reachTurn(side, config, [1.06, 0.8, 0.095], "down", 0);
+        aim = { ...aim, q, p: wristFor(q, HAND.gripOffset, add(start, [0, 0.025, -0.022])) };
+        go(side, waypoint, 82);
+      }
       go(side, up(aim, 0.12), 76); go(side, aim, 22); step(6);
       go(side, closed(aim), 10); step(36);
       if (target === "pot") {
@@ -196,6 +213,7 @@ for (const mode of ["tracked", "mouse"] as const) {
         step(12);
       }
       go(side, open(hands[side]), 10); go(side, up(hands[side], 0.1), 20);
+      if (clear) go(side, waypoint, 50);
       go(side, open(restPose(side, config)), 76);
     }
     step(400);
@@ -217,7 +235,7 @@ for (const mode of ["tracked", "mouse"] as const) {
     }
     for (let i = 0; i < 3000 && !(w.game.pending?.actor === "You" && w.game.pending.what === "turn"); i++) step(1);
     console.log(JSON.stringify({ mode, scenario, id: item.id, start, peak, reach, speed, headSpeed, maxMove, pinch,
-      rendered, close, worst, over,
+      rendered, close, worst, over, bottleMove,
       closing, proxyGap, tipGap, contacts, facts, lines, seconds, holds: [...holds], out, back,
       anteHolds: [...anteHolds], paid, tick: w.tick, pending: w.game.pending, before, ledger: ledger(), cash: cash() }));
     assert(peak <= MOUSE_LEAN.mostM + 0.000002 && reach <= arm + 0.000002);
@@ -241,5 +259,6 @@ for (const mode of ["tracked", "mouse"] as const) {
     }
     assert.deepEqual(facts, [[cause, event, target === "pot" ? "money.take.pot" : "hands.grab.money." + target.toLowerCase()]]);
     assert.deepEqual(lines, [[cause, event, target === "pot" ? "Sal" : target, expected, 1]]);
+    if (scenario === "Donnie-clear") assert(cause === 695 && bottleMove < 0.001);
   }, 60000);
 }
