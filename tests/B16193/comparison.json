@@ -1,0 +1,16 @@
+{
+  "prior": {
+    "file": "B15925-full.tar.gz",
+    "count": 128,
+    "size": 143885373,
+    "archiveBytes": 119915151,
+    "sha256": "b7b130e87ca5f811332b5bbc7c05d60cfec91f95cf19df6bd0a2779e06a7b012"
+  },
+  "siteExact": true,
+  "archiveExact": true,
+  "matched": 128,
+  "delta": [],
+  "removed": [],
+  "archiveRehashed": true,
+  "allMembersCompared": true
+}
