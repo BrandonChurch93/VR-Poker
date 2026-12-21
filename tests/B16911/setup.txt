@@ -1,0 +1,94 @@
++ export TZ=America/Boise
++ TZ=America/Boise
++ date -Is
+2026-12-21T11:53:18-07:00
++ df -B1 .
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10825433088 15302369280  42% /
+++ df -B1 --output=avail .
+++ tail -1
++ test 15302369280 -ge 5368709120
++ cd host
++ git fetch origin lead/join-b16908
+From https://github.com/BrandonChurch93/VR-Poker
+ * branch                lead/join-b16908 -> FETCH_HEAD
+++ git rev-parse FETCH_HEAD
++ test 36d0cbae36edd8fb28d4f4864fea8d74443884a8 = 36d0cbae36edd8fb28d4f4864fea8d74443884a8
+++ git rev-parse 'FETCH_HEAD^{tree}'
++ test 5f8d83b8bfca0389e0866a49f08fe4902bc34e2f = 5f8d83b8bfca0389e0866a49f08fe4902bc34e2f
++ git worktree add --no-checkout -b agent/host-b16911 ../joined FETCH_HEAD
+Preparing worktree (new branch 'agent/host-b16911')
++ cp -a out/work/play/site /tmp/B16911/B16896-pristine
++ cp tests/B16896/site.tsv /tmp/B16911/B16896.tsv
++ git show 1f5d5cc8347f2a8c2c469f5cf1bd4daf80cf97dc:tests/B16201/site.tsv
++ tee /tmp/B16911/AI.tsv
++ sha256sum
+739712a89e0b066ab1ca24d980e9336e605c219cb167ac3546250948719334df  -
++ cd ../joined
++ git sparse-checkout set --cone --skip-checks audio/music/source config kit parts pipeline/blender/donnie/body.json pipeline/blender/sal/body.json pipeline/blender/sal/sal.json pipeline/blender/vince/body.json pipeline/heads/vince/presets.json public script sound src tests/B16911 tools/emulator tools/hooks tools/lib
++ git checkout agent/host-b16911
+Already on 'agent/host-b16911'
++ git status -sb
+## agent/host-b16911
+++ git status --porcelain
++ test -z ''
++ git log -1 '--format=%H %T'
+36d0cbae36edd8fb28d4f4864fea8d74443884a8 5f8d83b8bfca0389e0866a49f08fe4902bc34e2f
++ git sparse-checkout list
+audio/music/source
+config
+kit
+parts
+pipeline/blender/donnie/body.json
+pipeline/blender/sal/body.json
+pipeline/blender/sal/sal.json
+pipeline/blender/vince/body.json
+pipeline/heads/vince/presets.json
+public
+script
+sound
+src
+tests/B16911
+tools/emulator
+tools/hooks
+tools/lib
++ git ls-files public
++ wc -l
+3897
++ find public -type f
++ wc -l
+3897
++ node -v
+v20.20.2
++ npm -v
+10.8.2
++ npm ci --offline --no-audit --no-fund
+
+> vr-poker@0.0.0 prepare
+> git config core.hooksPath tools/hooks 2>/dev/null || true
+
+
+added 123 packages in 5s
++ sha256sum tests/room.shaders.test.ts tests/shop.printpicture.rows.ts tools/hostcheck.mjs tools/build.mjs vite.config.ts package-lock.json package.json public/audio/manifest.json config/showcase.json 'audio/music/source/Apero Hour.mp3' 'audio/music/source/In Your Arms.mp3' 'audio/music/source/Last Kiss Goodnight.mp3' 'audio/music/source/Niles Blues.mp3' 'audio/music/source/Two Finger Johnny.mp3'
+8d3a497fcef639116215e996905de6ac1c41d6b06126a00e573ada15528fea3a  tests/room.shaders.test.ts
+abd8b254df950e791e2830d5fbbd0af87b527c1761d63ad63ccea83dac09f8d0  tests/shop.printpicture.rows.ts
+1f3e79070566e2aba5473db61c407cfe876cded74a31bbad43b39c94745e6cbc  tools/hostcheck.mjs
+43a2a1c53287ec0213a5a34a52392629a0c82a45f99d37b285725aeb3b546dc9  tools/build.mjs
+6591b93e64bea48df5628f01f330eccb2d6e19e491106e4e7d727ab32c2f806c  vite.config.ts
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f  public/audio/manifest.json
+26aff5154c9fd856d7f3b127846248fdc68356c8b69778cf8c276eea73b26d2e  config/showcase.json
+248e2bbd81c7f0bc69e4bd1ad95513e640e3eb474872acfd63b8805ed73ea9ea  audio/music/source/Apero Hour.mp3
+3b2c159f21abb801ef564c66739bdfc3f750ae49885253bc20204dd0feb7bea7  audio/music/source/In Your Arms.mp3
+087e60b07fd1a34c4e51788672b20d8a04831125eed8730b66cf69da016eabbf  audio/music/source/Last Kiss Goodnight.mp3
+11d494331d366514f6a6296a7826083e735e0be793fd18dff2835d1f98d4fd87  audio/music/source/Niles Blues.mp3
+0d673da8539cf8fea221593b9d4d1bab63f0f245f4bf43f63ea81a67fb7e61ce  audio/music/source/Two Finger Johnny.mp3
++ git status -sb
+## agent/host-b16911
++ date -Is
+2026-12-21T11:53:29-07:00
+
+real	0m10.647s
+user	0m6.826s
+sys	0m4.476s

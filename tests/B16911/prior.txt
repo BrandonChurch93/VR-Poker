@@ -1,0 +1,10 @@
+{
+  mode: 'prior',
+  root: '/tmp/B16911/B16896-pristine',
+  inventory: '5727bcd8a70d961261d6b84dc9625c2dabb5927d5bd3fc2d0e301395446b9cc4',
+  site: {
+    sha256: '7e29366cb063bfb9348d457d8a5f6b69b9b95bf8617850bb63859bf544468b8e',
+    files: 131,
+    bytes: 143992485
+  }
+}

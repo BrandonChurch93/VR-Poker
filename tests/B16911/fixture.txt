@@ -1,0 +1,20 @@
+{
+  path: '/home/user/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome',
+  version: 'Google Chrome for Testing 159.0.8154.6'
+} {
+  name: 'chromium',
+  revision: '1255',
+  installByDefault: true,
+  browserVersion: '159.0.8154.6',
+  title: 'Chrome for Testing'
+}
+browser sha256 045558b2f167db04624e36d952496705418a85d87ff9b5fb55a8c40cc59201ae
+862a7e155ab49a70c169ed2262f1b7c2d59941185bee83d1379d0be18fe95f83  out/work/approved-4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798/MANIFEST.sha256
+## agent/host-b16911
+src/hands/port.ts
+src/hands/sources/mouse.ts
+src/hands/system.ts
+src/hands/table-port.ts
+src/sound/player.ts
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   12G   14G  46% /

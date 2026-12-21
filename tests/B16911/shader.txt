@@ -1,0 +1,48 @@
+++ TZ=America/Boise
+++ date -Is
+2026-12-21T11:53:38-07:00
+++ git status -sb
+## agent/host-b16911
+++ df -B1 .
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11865104384 14262697984  46% /
+++ timeout -s KILL 600 npm test -- tests/room.shaders.test.ts
+
+> vr-poker@0.0.0 test
+> vitest run tests/room.shaders.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/joined
+
+stdout | tests/room.shaders.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn
+[room.shaders] tier=rough compiled=142 linked=71 shaderErrors=0 consoleShaderErrors=0 wallRgb=[117,84,60] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls and a developed photo drawn
+[room.shaders] tier=film compiled=216 linked=108 shaderErrors=0 consoleShaderErrors=0 wallRgb=[116,83,59] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ ✓  browser  tests/room.shaders.test.ts (2 tests) 203791ms
+     ✓ compiles and links every rough room program with walls and a developed photo drawn  29332ms
+     ✓ compiles and links every film room program with walls and a developed photo drawn  174457ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  18:53:40
+   Duration  209.79s (transform 3.19s, setup 0ms, import 5.78s, tests 203.79s, environment 0ms)
+
+
+real	3m32.231s
+user	0m17.515s
+sys	0m3.939s
+++ x=0
+++ echo shaderExit=0
+shaderExit=0
+++ TZ=America/Boise
+++ date -Is
+2026-12-21T11:57:10-07:00
+++ git status -sb
+## agent/host-b16911
+++ exit 0

@@ -1,0 +1,62 @@
+{
+  "tag": "B16896",
+  "prior": {
+    "files": 131,
+    "bytes": 143992485
+  },
+  "same": {
+    "files": 100,
+    "bytes": 141632049
+  },
+  "changed": {
+    "files": 4,
+    "bytes": 17483
+  },
+  "changes": [
+    [
+      "index.html",
+      9961,
+      "41e4b6ebe9e1055998e15098f8d89519dd8332efed6c4de74f5e3f5f781220b1",
+      9961,
+      "c099440546eab4bd6e993efd7ad1313164285d0dcd024144f06aedcd45e4355a"
+    ],
+    [
+      "lobby-still.json",
+      248,
+      "675ac993d2e34c6eefc8d9c14f8336a6abd4d29ad7c301c7fb789627a139d226",
+      248,
+      "43eb976ba9b2b0558258e1972ac4c448eec6fa77929259ae0af5db9b32d44b4c"
+    ],
+    [
+      "packs/manifest.json",
+      2037,
+      "55c33c5b8cbdb829ef6d96e070d305a7ecd205b7563bc2682ee0cc16ecc73122",
+      2037,
+      "1ea50984db20a124e994232fbf5a53039d2f45023c361999d7a52f4c8c2cc24a"
+    ],
+    [
+      "sw.js",
+      5237,
+      "39f906770d8163fbbcf96d1bbce9c201654140329c051ed5e64255b9088834df",
+      5237,
+      "1fc8a092a3985593a699938579c7bc2a26efa7a874711703a524874feda58b03"
+    ]
+  ],
+  "unexpected": [],
+  "priorOnly": {
+    "files": 27,
+    "bytes": 2342953
+  },
+  "currentOnly": {
+    "files": 27,
+    "bytes": 2345636
+  },
+  "projection": {
+    "files": 158,
+    "bytes": 146338121
+  },
+  "uniqueContent": {
+    "files": 158,
+    "bytes": 146338121
+  }
+}

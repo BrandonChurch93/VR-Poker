@@ -1,0 +1,297 @@
++ s=/tmp/B16911
++ TZ=America/Boise
++ date -Is
+2026-12-21T11:57:14-07:00
++ git log -1 '--format=%H %T'
+36d0cbae36edd8fb28d4f4864fea8d74443884a8 5f8d83b8bfca0389e0866a49f08fe4902bc34e2f
+++ git rev-parse HEAD
++ test 36d0cbae36edd8fb28d4f4864fea8d74443884a8 = 36d0cbae36edd8fb28d4f4864fea8d74443884a8
+++ git rev-parse 'HEAD^{tree}'
++ test 5f8d83b8bfca0389e0866a49f08fe4902bc34e2f = 5f8d83b8bfca0389e0866a49f08fe4902bc34e2f
++ git status -sb
+## agent/host-b16911
+++ git status --porcelain
++ test -z ''
++ df -B1 .
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11872374784 14255427584  46% /
+++ df -B1 --output=avail .
+++ tail -1
++ test 14255427584 -ge 5368709120
++ test '!' -e out/work/play
++ test '!' -e /tmp/B16911/site
++ test '!' -e /tmp/B16911/rollback
++ test -z ''
++ npm run build:play
+
+> vr-poker@0.0.0 build:play
+> node tools/build.mjs --play
+
+Config: valid with what is on disk.
+Player sound: audio/manifest.json; sets first (audio/opus/decode-test.ogg) and second (audio/mp3/decode-test.mp3); 3162 named files, all in the site
+Embedded: 3820 checked members. Kept the face index and both direct decoder probes.
+Packs: 657 faces + 76 sidecars -> packs/faces.caf5b18c.json; 946 Opus, 946 MP3 and 1270 timing files -> 21 packs; sw cache vr-poker-36d0cbae3.
+Player: retained the live tier and both sound sets; omitted 35 recording-only files.
+Lobby still: out/work/play/site/lobby-still.png (1604.5 KB, commit 36d0cbae3).
+Site: out/work/play/site/, 131 files, 144.00 MB of 400 MB.
+Largest file: packs/audio-12.bb8873c3.bin, 8.28 MB of 10 MB.
+The page and the code it asks for at once: 7.57 MB of 25 MB (what the game then loads is measured by hostcheck).
+    8.28 MB  packs/audio-12.bb8873c3.bin
+    8.15 MB  packs/audio-18.700acfad.bin
+    7.60 MB  packs/audio-6.97409e0f.bin
+    7.29 MB  packs/audio-2.58815cdf.bin
+    6.79 MB  packs/audio-16.f45a11ff.bin
+    6.65 MB  packs/audio-11.0c8c2b44.bin
+Stamp: dist.stamp.json, commit 36d0cbae36ed, nothing uncommitted.
+Build done in 21.0 s.
+
+real	0m22.288s
+user	0m7.934s
+sys	0m3.277s
++ echo buildExit=0
+buildExit=0
++ TZ=America/Boise
++ date -Is
+2026-12-21T11:57:36-07:00
++ cp -a out/work/play/site out/work/play/build.json out/work/play/dist.stamp.json /tmp/B16911/
++ cp -a /tmp/B16911/site /tmp/B16911/rollback
++ node /tmp/B16911/measure.mjs before
+{
+  mode: 'before',
+  root: '/tmp/B16911/site',
+  inventory: '834cd875cf05516e5dbbf4686714fc617059c04bcb9f0bb6d56b4f10dfb02ffc',
+  site: {
+    sha256: '0d3419ed9e1128468e5e430a2b52de3629edd22f10aeaf93518fd55ead170d96',
+    files: 131,
+    bytes: 143995168
+  }
+}
+{
+  ok: true,
+  why: '',
+  tree: { commit: '36d0cbae36edd8fb28d4f4864fea8d74443884a8', changes: '' },
+  stamp: {
+    lobbyStill: true,
+    made: 'Dec 21, 2026, 11:57 AM MT',
+    commit: '36d0cbae36edd8fb28d4f4864fea8d74443884a8',
+    changes: '',
+    index: 'c099440546eab4bd6e993efd7ad1313164285d0dcd024144f06aedcd45e4355a',
+    embedded: true
+  }
+}
++ node /tmp/B16911/measure.mjs working
+{
+  mode: 'working',
+  root: '/home/user/workspace/joined/out/work/play/site',
+  inventory: '834cd875cf05516e5dbbf4686714fc617059c04bcb9f0bb6d56b4f10dfb02ffc',
+  site: {
+    sha256: '0d3419ed9e1128468e5e430a2b52de3629edd22f10aeaf93518fd55ead170d96',
+    files: 131,
+    bytes: 143995168
+  }
+}
+{
+  ok: true,
+  why: '',
+  tree: { commit: '36d0cbae36edd8fb28d4f4864fea8d74443884a8', changes: '' },
+  stamp: {
+    lobbyStill: true,
+    made: 'Dec 21, 2026, 11:57 AM MT',
+    commit: '36d0cbae36edd8fb28d4f4864fea8d74443884a8',
+    changes: '',
+    index: 'c099440546eab4bd6e993efd7ad1313164285d0dcd024144f06aedcd45e4355a',
+    embedded: true
+  }
+}
++ node /tmp/B16911/measure.mjs rollback
+{
+  mode: 'rollback',
+  root: '/tmp/B16911/rollback',
+  inventory: '834cd875cf05516e5dbbf4686714fc617059c04bcb9f0bb6d56b4f10dfb02ffc',
+  site: {
+    sha256: '0d3419ed9e1128468e5e430a2b52de3629edd22f10aeaf93518fd55ead170d96',
+    files: 131,
+    bytes: 143995168
+  }
+}
+{
+  ok: true,
+  why: '',
+  tree: { commit: '36d0cbae36edd8fb28d4f4864fea8d74443884a8', changes: '' },
+  stamp: {
+    lobbyStill: true,
+    made: 'Dec 21, 2026, 11:57 AM MT',
+    commit: '36d0cbae36edd8fb28d4f4864fea8d74443884a8',
+    changes: '',
+    index: 'c099440546eab4bd6e993efd7ad1313164285d0dcd024144f06aedcd45e4355a',
+    embedded: true
+  }
+}
++ cmp /tmp/B16911/working.tsv /tmp/B16911/before.tsv
++ cmp /tmp/B16911/rollback.tsv /tmp/B16911/before.tsv
++ set +e
++ npm run hostcheck -- --skip-build --strict --dist /tmp/B16911/site --record /tmp/B16911/hostcheck.json
+
+> vr-poker@0.0.0 hostcheck
+> node tools/hostcheck.mjs --skip-build --strict --dist /tmp/B16911/site --record /tmp/B16911/hostcheck.json
+
+PASS  the site has files: 131 files, index.html among them
+PASS  the whole site: 144.00 MB of budgets.site.totalMb 400 MB
+PASS  the largest file: packs/audio-12.bb8873c3.bin, 8.28 MB of budgets.site.largestFileMb 10 MB
+PASS  the two limits on one file are the same number: budgets.site.largestFileMb 10, repo.hostedFileMaxMb 10
+PASS  no shipped file over the hosted limit: none over repo.hostedFileMaxMb 10 MB
+PASS  the first load: 32 files, 7.57 MB of budgets.site.firstLoadMb 25 MB, asked for until the Sit down button was in the page with its still shown (0.5 s)
+NOTE  asked for until the game said it was ready: 104 files, 70645330 bytes (70.65 MB), 8.5 s. Tracked, with no limit in the kit: budgets.site.firstLoadMb is held by the first load, which ends at the Sit down button.
+PASS  index.html asks only for relative paths: every src and href is relative
+PASS  no outside call and no missing file: 104 files asked for, all from the site itself
+PASS  the headset permission xr-spatial-tracking, where the build is served as its own page: allowed; the game is the top page; navigator.xr present; secure context true
+PASS  embedded pack integrity: 3817 pack-only members, with the face index and both decoder probes also checked on disk
+PASS  the sound that ships: the manifest, two sets, the start's decode file in each: audio/manifest.json; sets first (audio/opus/decode-test.ogg) and second (audio/mp3/decode-test.mp3); 1890 named files, all in the site
+PASS  the music's credit lines are in the build: 10 files of music in the build; 5 of 5 credit lines in the built JavaScript's text, each with its title, author, licence and address
+PASS  no file of the build says "supplied by Brandon Church": 68 text files read, none holds the words
+PASS  the deploy settings leave the headset permission alone: vercel.json sets no Permissions-Policy header
+NOTE  the headset permission xr-spatial-tracking at the live address: not asked in this run (give --live); tools/signedout.mjs asks it after every publish
+Hostcheck: PASS, 14 of 14 lines. Record: /tmp/B16911/hostcheck.json
+
+real	0m16.953s
+user	0m2.042s
+sys	0m0.651s
++ h=0
++ set -e
++ echo hostcheckExit=0
+hostcheckExit=0
++ TZ=America/Boise
++ date -Is
+2026-12-21T11:57:55-07:00
++ node /tmp/B16911/measure.mjs after
+{
+  mode: 'after',
+  root: '/tmp/B16911/site',
+  inventory: '834cd875cf05516e5dbbf4686714fc617059c04bcb9f0bb6d56b4f10dfb02ffc',
+  site: {
+    sha256: '0d3419ed9e1128468e5e430a2b52de3629edd22f10aeaf93518fd55ead170d96',
+    files: 131,
+    bytes: 143995168
+  }
+}
+{
+  ok: true,
+  why: '',
+  tree: { commit: '36d0cbae36edd8fb28d4f4864fea8d74443884a8', changes: '' },
+  stamp: {
+    lobbyStill: true,
+    made: 'Dec 21, 2026, 11:57 AM MT',
+    commit: '36d0cbae36edd8fb28d4f4864fea8d74443884a8',
+    changes: '',
+    index: 'c099440546eab4bd6e993efd7ad1313164285d0dcd024144f06aedcd45e4355a',
+    embedded: true
+  }
+}
+{
+  tag: 'AI',
+  prior: { files: 166, bytes: 161271145 },
+  same: { files: 81, bytes: 138103280 },
+  changed: { files: 4, bytes: 17483 },
+  changes: [
+    [
+      'index.html',
+      9715,
+      '96892964398a023c387f110bb3a0e48109491d4213d9cbd5a22ed4c3edb291b8',
+      9961,
+      'c099440546eab4bd6e993efd7ad1313164285d0dcd024144f06aedcd45e4355a'
+    ],
+    [
+      'lobby-still.json',
+      246,
+      '82b8ea97b14b91e95f8093976fc498c94b82aa0c2ac19315efeb26b185ae2da2',
+      248,
+      '43eb976ba9b2b0558258e1972ac4c448eec6fa77929259ae0af5db9b32d44b4c'
+    ],
+    [
+      'packs/manifest.json',
+      2035,
+      '0085a31c79fb1bda097729dc0e0f61108795b67e4b330202aa2c2b023c446236',
+      2037,
+      '1ea50984db20a124e994232fbf5a53039d2f45023c361999d7a52f4c8c2cc24a'
+    ],
+    [
+      'sw.js',
+      5235,
+      'b045f6f1fdff4b63c4f5588e88d541008023a35b07f07ca1880d265150ae0332',
+      5237,
+      '1fc8a092a3985593a699938579c7bc2a26efa7a874711703a524874feda58b03'
+    ]
+  ],
+  unexpected: [],
+  priorOnly: { files: 81, bytes: 23150634 },
+  currentOnly: { files: 46, bytes: 5874405 },
+  projection: { files: 212, bytes: 167145802 },
+  uniqueContent: { files: 212, bytes: 167145802 }
+}
+{
+  tag: 'B16896',
+  prior: { files: 131, bytes: 143992485 },
+  same: { files: 100, bytes: 141632049 },
+  changed: { files: 4, bytes: 17483 },
+  changes: [
+    [
+      'index.html',
+      9961,
+      '41e4b6ebe9e1055998e15098f8d89519dd8332efed6c4de74f5e3f5f781220b1',
+      9961,
+      'c099440546eab4bd6e993efd7ad1313164285d0dcd024144f06aedcd45e4355a'
+    ],
+    [
+      'lobby-still.json',
+      248,
+      '675ac993d2e34c6eefc8d9c14f8336a6abd4d29ad7c301c7fb789627a139d226',
+      248,
+      '43eb976ba9b2b0558258e1972ac4c448eec6fa77929259ae0af5db9b32d44b4c'
+    ],
+    [
+      'packs/manifest.json',
+      2037,
+      '55c33c5b8cbdb829ef6d96e070d305a7ecd205b7563bc2682ee0cc16ecc73122',
+      2037,
+      '1ea50984db20a124e994232fbf5a53039d2f45023c361999d7a52f4c8c2cc24a'
+    ],
+    [
+      'sw.js',
+      5237,
+      '39f906770d8163fbbcf96d1bbce9c201654140329c051ed5e64255b9088834df',
+      5237,
+      '1fc8a092a3985593a699938579c7bc2a26efa7a874711703a524874feda58b03'
+    ]
+  ],
+  unexpected: [],
+  priorOnly: { files: 27, bytes: 2342953 },
+  currentOnly: { files: 27, bytes: 2345636 },
+  projection: { files: 158, bytes: 146338121 },
+  uniqueContent: { files: 158, bytes: 146338121 }
+}
++ cmp /tmp/B16911/before.tsv /tmp/B16911/after.tsv
++ cmp /tmp/B16911/before.json /tmp/B16911/after.json
++ diff -qr /tmp/B16911/rollback /tmp/B16911/site
++ diff -qr out/work/play/site /tmp/B16911/site
++ git status -sb
+## agent/host-b16911
+++ git status --porcelain
++ test -z ''
++ sha256sum /tmp/B16911/before.tsv /tmp/B16911/after.tsv /tmp/B16911/rollback.tsv /tmp/B16911/working.tsv /tmp/B16911/build.json /tmp/B16911/dist.stamp.json /tmp/B16911/hostcheck.json
+834cd875cf05516e5dbbf4686714fc617059c04bcb9f0bb6d56b4f10dfb02ffc  /tmp/B16911/before.tsv
+834cd875cf05516e5dbbf4686714fc617059c04bcb9f0bb6d56b4f10dfb02ffc  /tmp/B16911/after.tsv
+834cd875cf05516e5dbbf4686714fc617059c04bcb9f0bb6d56b4f10dfb02ffc  /tmp/B16911/rollback.tsv
+834cd875cf05516e5dbbf4686714fc617059c04bcb9f0bb6d56b4f10dfb02ffc  /tmp/B16911/working.tsv
+194db591934a046e8cf17c2504da0a2fe7e229cf485138bc2095bad264ab67f6  /tmp/B16911/build.json
+c37765abebfd262e20987a3879144778e2358d339bd20b5e752b809686cb40e9  /tmp/B16911/dist.stamp.json
+7cac6e15a523da40a330651ca0b879075ae20d0bacd5b9cb7202b5837fb965c7  /tmp/B16911/hostcheck.json
++ df -B1 .
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 12313427968 13814374400  48% /
++ exit 0
+
+real	0m41.985s
+user	0m11.363s
+sys	0m5.260s
+totalExit=0
+2026-12-21T11:57:56-07:00
