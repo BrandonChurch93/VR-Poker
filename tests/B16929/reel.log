@@ -1,0 +1,15 @@
+Mon Dec 21 19:06:31 UTC 2026
+Chromium 159.0.8154.6
+{"serialized":{"id":"F1.41","codec":"opus","frames":44640,"expected":44640,"adjustedDb":-1.6207611462989304,"winnerOk":true,"absentOk":true,"rows":[{"age":null,"first":[14,12],"ordinarySame":true,"zeroAfter":true,"early":0,"spill":0,"error":3.5093238537342586e-8,"speech":0,"output":0.6803494691848755,"ok":true,"starts":1,"empty":0},{"age":12,"first":[-1,-1],"ordinarySame":true,"zeroAfter":true,"early":0,"spill":0,"error":1.4186271543592532e-7,"speech":0.5469715595245361,"output":0.6818757653236389,"ok":true,"starts":1,"empty":0,"stop":[22128,21888]},{"age":3,"first":[-1,-1],"ordinarySame":true,"zeroAfter":true,"early":0,"spill":0,"error":1.565363633507233e-8,"speech":0.5469715595245361,"output":0.43593698740005493,"ok":true,"starts":1,"empty":0,"stop":[14832,14592]}]},"allRowsMatch":false}
+{"f":"/home/user/workspace/repo/out/work/B16929-three/opus-whole.f32le","sha256":"9b5df78edfa083f0890eb349a813ad38e3a3b80048de95ee35d8f0580f4167ec","peak":0.6803494691848755,"db":-3.3453589943437456,"first":12937,"last":70017,"tail":0}
+{"f":"/home/user/workspace/repo/out/work/B16929-three/opus-3.f32le","sha256":"72ff2beed6dc7856027f95e9d480edeb4cd788588812c2ef88bd4ae4322d77b9","peak":0.43593698740005493,"db":-7.2115256275716275,"first":12937,"last":96424,"tail":0}
+{"serialized":{"id":"F1.41","codec":"mp3","frames":44640,"expected":44640,"adjustedDb":-2.19391673933568,"winnerOk":true,"absentOk":true,"rows":[{"age":null,"first":[14,12],"ordinarySame":true,"zeroAfter":true,"early":0,"spill":0,"error":3.157384387275641e-8,"speech":0,"output":0.6416242122650146,"ok":true,"starts":1,"empty":0},{"age":12,"first":[-1,-1],"ordinarySame":true,"zeroAfter":true,"early":0,"spill":0,"error":1.3480514829411483e-7,"speech":0.5309470295906067,"output":0.6425153017044067,"ok":true,"starts":1,"empty":0,"stop":[22128,21888]},{"age":3,"first":[-1,-1],"ordinarySame":true,"zeroAfter":true,"early":0,"spill":0,"error":1.5280087001245946e-8,"speech":0.5309470295906067,"output":0.4200172424316406,"ok":true,"starts":1,"empty":0,"stop":[14832,14592]}]},"allRowsMatch":true}
+{"f":"/home/user/workspace/repo/out/work/B16929-three/mp3-whole.f32le","sha256":"2061284b99f239dc0a12d1cfd2ca8882d72b5a20319ce26476cff6fb7be3167b","peak":0.6416242122650146,"db":-3.8543851184589526,"first":12891,"last":70018,"tail":0}
+pageerrors []
+opus-whole correlation 0.9998908789356014 AAC sample peak dBFS -3.381834
+mp3-whole correlation 0.9999366687374112 AAC sample peak dBFS -3.8782878
+opus-3 correlation 0.9998525221626282 AAC sample peak dBFS -7.282086
+sequence.f32le 4608000 285cc2babd5cde2cb6d5e1e2c68860837ee68b8fee779e7bcb220aaafec34a0c
+Donnie-F1.41-controlled.mp4 339537 e8c6019663c33a9a9368f502f5132affd7ca728ec90194811d37b366627d5de1
+Mon Dec 21 19:06:38 UTC 2026
+reel=0

@@ -1,0 +1,241 @@
+Mon Dec 21 19:05:51 UTC 2026
+Chromium 159.0.8154.6
+F1.41 opus Expected values to be strictly deep-equal:
++ actual - expected ... Lines skipped
+
+  {
+    absentOk: true,
+...
+        spill: 0,
+        starts: 1,
++       stop: undefined,
++       zeroAfter: true
++     },
++     {
++       age: 12,
++       early: 0,
++       empty: 0,
++       error: 1.4186271543592532e-7,
++       first: [
+-       zeroAfter: true
+-     },
+-     {
+-       age: 12,
+-       early: 0,
+-       empty: 0,
+-       error: 1.4186271543592532e-7,
+-       first: [
+-         -1,
+          -1,
++         -1
++       ],
++       ok: true,
++       ordinarySame: true,
++       output: 0.6818757653236389,
+-       ],
+-       ok: true,
+-       ordinarySame: true,
+-       output: 0.6817581057548523,
+        speech: 0.5469715595245361,
+...
+    ],
+    winnerOk: true
+  }
+F1.41 mp3 Expected values to be strictly deep-equal:
++ actual - expected ... Lines skipped
+
+  {
+    absentOk: true,
+...
+        spill: 0,
+        starts: 1,
++       stop: undefined,
+        zeroAfter: true
+...
+    ],
+    winnerOk: true
+  }
+pageerrors []
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected ... Lines skipped
+
++ []
+...
+- [
+-   {
+-     absentOk: true,
+-     adjustedDb: -1.6207611462989304,
+-     codec: 'opus',
+-     expected: 44640,
+-     frames: 44640,
+-     id: 'F1.41',
+-     rows: [
+-       {
+-         age: null,
+-         early: 0,
+-         empty: 0,
+-         error: 3.5093238537342586e-8,
+-         first: [
+-           14,
+-           12
+-         ],
+-         ok: true,
+-         ordinarySame: true,
+-         output: 0.6803494691848755,
+-         speech: 0,
+-         spill: 0,
+-         starts: 1,
+-         zeroAfter: true
+-       },
+-       {
+-         age: 12,
+-         early: 0,
+-         empty: 0,
+-         error: 1.4186271543592532e-7,
+-         first: [
+-           -1,
+-           -1
+-         ],
+-         ok: true,
+-         ordinarySame: true,
+-         output: 0.6817581057548523,
+-         speech: 0.5469715595245361,
+-         spill: 0,
+-         starts: 1,
+-         stop: [
+-           22128,
+-           21888
+-         ],
+-         zeroAfter: true
+-       },
+-       {
+-         age: 3,
+-         early: 0,
+...
+    at file:///home/user/workspace/repo/tests/B16929/capture.mjs:93:8
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [],
+  expected: [
+    {
+      id: 'F1.41',
+      codec: 'opus',
+      frames: 44640,
+      expected: 44640,
+      adjustedDb: -1.6207611462989304,
+      winnerOk: true,
+      absentOk: true,
+      rows: [
+        {
+          age: null,
+          first: [ 14, 12 ],
+          ordinarySame: true,
+          zeroAfter: true,
+          early: 0,
+          spill: 0,
+          error: 3.5093238537342586e-8,
+          speech: 0,
+          output: 0.6803494691848755,
+          ok: true,
+          starts: 1,
+          empty: 0
+        },
+        {
+          age: 12,
+          first: [ -1, -1 ],
+          ordinarySame: true,
+          zeroAfter: true,
+          early: 0,
+          spill: 0,
+          error: 1.4186271543592532e-7,
+          speech: 0.5469715595245361,
+          output: 0.6817581057548523,
+          ok: true,
+          starts: 1,
+          empty: 0,
+          stop: [ 22128, 21888 ]
+        },
+        {
+          age: 3,
+          first: [ -1, -1 ],
+          ordinarySame: true,
+          zeroAfter: true,
+          early: 0,
+          spill: 0,
+          error: 1.565363633507233e-8,
+          speech: 0.5469715595245361,
+          output: 0.43593698740005493,
+          ok: true,
+          starts: 1,
+          empty: 0,
+          stop: [ 14832, 14592 ]
+        }
+      ]
+    },
+    {
+      id: 'F1.41',
+      codec: 'mp3',
+      frames: 44640,
+      expected: 44640,
+      adjustedDb: -2.19391673933568,
+      winnerOk: true,
+      absentOk: true,
+      rows: [
+        {
+          age: null,
+          first: [ 14, 12 ],
+          ordinarySame: true,
+          zeroAfter: true,
+          early: 0,
+          spill: 0,
+          error: 3.157384387275641e-8,
+          speech: 0,
+          output: 0.6416242122650146,
+          ok: true,
+          starts: 1,
+          empty: 0
+        },
+        {
+          age: 12,
+          first: [ -1, -1 ],
+          ordinarySame: true,
+          zeroAfter: true,
+          early: 0,
+          spill: 0,
+          error: 1.3480514829411483e-7,
+          speech: 0.5309470295906067,
+          output: 0.6425153017044067,
+          ok: true,
+          starts: 1,
+          empty: 0,
+          stop: [ 22128, 21888 ]
+        },
+        {
+          age: 3,
+          first: [ -1, -1 ],
+          ordinarySame: true,
+          zeroAfter: true,
+          early: 0,
+          spill: 0,
+          error: 1.5280087001245946e-8,
+          speech: 0.5309470295906067,
+          output: 0.4200172424316406,
+          ok: true,
+          starts: 1,
+          empty: 0,
+          stop: [ 14832, 14592 ]
+        }
+      ]
+    }
+  ],
+  operator: 'deepStrictEqual'
+}
+
+Node.js v20.20.2
+Mon Dec 21 19:05:56 UTC 2026
+capture=1
