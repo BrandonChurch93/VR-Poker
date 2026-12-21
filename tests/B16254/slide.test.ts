@@ -27,7 +27,7 @@ function share(m: Ears, t: number) {
   return (r - l) / (r + l);
 }
 // The same source callback as renderMix, including the untracked fallback.
-function positions(take: object, row: { at: number[] }, ticks: number) {
+function positions(take: object, row: { at: number[]; tick: number }, ticks: number) {
   const track = "sourceTrackOf" in offline ? offline.sourceTrackOf(take)?.(row) : null;
   return Array.from({ length: ticks }, (_, i) => track?.at(i, null) ?? row.at);
 }
