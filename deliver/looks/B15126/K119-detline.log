@@ -1,0 +1,15 @@
+Mon Dec 21 01:57:23 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  9.7G   15G  40% /
+12ae87145f6eddabe405728a8561f56d80172ce5
+5c39898ec8db97ecf1abb2a0f23d6d1fd754d7cf
+## agent/night-b15126
+++ timeout -k 3 7 node --input-type=module -e 'import {determinismLine} from "./tools/lib/gate2.mjs";const r=determinismLine("out/work/determinism/determinism.json",{preset:"hand.whole",head:"12ae87145f6eddabe405728a8561f56d80172ce5",exit:0});console.log(r);if(!r.ok)process.exitCode=1'
+{
+  ok: true,
+  detail: '6 of 6 checks, the same every time; 6840 ticks, 104,506,792 characters, sha256 3396fc3c3fd903bc04dae26a67fe9c7924cc9be36d8657c0b5980d3d28c35b39 and 3396fc3c3fd903bc04dae26a67fe9c7924cc9be36d8657c0b5980d3d28c35b39'
+}
+++ r=0
+++ date -u
+Mon Dec 21 01:57:23 UTC 2026
+++ exit 0

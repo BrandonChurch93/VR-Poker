@@ -1,0 +1,19 @@
+Mon Dec 21 01:57:17 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  9.7G   15G  40% /
+12ae87145f6eddabe405728a8561f56d80172ce5
+5c39898ec8db97ecf1abb2a0f23d6d1fd754d7cf
+## agent/night-b15126
+++ sha256sum ../out/J91-phase7.night.capture.json ../out/K119-phase7.night.capture.json
+d5e7d6090523e2f234af5aaa9c2cab9e6aa0435400c5caa3a71506ed0c94d470  ../out/J91-phase7.night.capture.json
+d5e7d6090523e2f234af5aaa9c2cab9e6aa0435400c5caa3a71506ed0c94d470  ../out/K119-phase7.night.capture.json
+++ cmp ../out/J91-phase7.night.capture.json ../out/K119-phase7.night.capture.json
+++ timeout -k 3 7 node --input-type=module -e 'import {nightLine} from "./tools/lib/gate3.mjs";import {readFileSync} from "node:fs";const r=nightLine(JSON.parse(readFileSync("../out/K119-phase7.night.capture.json","utf8")),[1987],"capture");console.log(r);if(r.status!=="pass")process.exitCode=1'
+{
+  status: 'pass',
+  detail: 'the list read; seed 1987: ended (left) after 23 hands, 121132 ticks, 52 cards on 121132 ticks, 645 lines and none twice'
+}
+++ r=0
+++ date -u
+Mon Dec 21 01:57:17 UTC 2026
+++ exit 0
