@@ -1,0 +1,150 @@
+src/scenes/room/room.ts(6,23): error TS2307: Cannot find module '../../../sound/sounds.json' or its corresponding type declarations.
+src/scenes/room/street.ts(26,23): error TS2307: Cannot find module '../../../sound/sounds.json' or its corresponding type declarations.
+src/sound/book.ts(3,23): error TS2307: Cannot find module '../../sound/sounds.json' or its corresponding type declarations.
+src/sound/index.ts(21,20): error TS2307: Cannot find module '../../audio/FORMAT.json' or its corresponding type declarations.
+tests/men.catches.test.ts(16,27): error TS2307: Cannot find module './men.gamethrow' or its corresponding type declarations.
+tests/men.catches.test.ts(49,44): error TS7006: Parameter 't' implicitly has an 'any' type.
+tests/men.catches.test.ts(50,51): error TS7006: Parameter 'h' implicitly has an 'any' type.
+tests/men.catches.test.ts(55,48): error TS7006: Parameter 'h' implicitly has an 'any' type.
+tests/men.catches.test.ts(56,48): error TS7006: Parameter 'h' implicitly has an 'any' type.
+tests/men.catches.test.ts(80,42): error TS7006: Parameter 't' implicitly has an 'any' type.
+tests/men.catches.test.ts(106,33): error TS7006: Parameter 'a' implicitly has an 'any' type.
+tests/men.catches.test.ts(134,33): error TS7006: Parameter 'a' implicitly has an 'any' type.
+tests/men.deal-keys.test.ts(13,63): error TS2307: Cannot find module './helpers/keys-decks' or its corresponding type declarations.
+tests/men.donnie-money-return.test.ts(10,25): error TS2307: Cannot find module './men.reach.helpers' or its corresponding type declarations.
+tests/men.donniecall.test.ts(13,25): error TS2307: Cannot find module './men.reach.helpers' or its corresponding type declarations.
+tests/men.followhand.test.ts(24,53): error TS2307: Cannot find module './men.reach.helpers' or its corresponding type declarations.
+tests/men.guardhold.test.ts(16,28): error TS2307: Cannot find module './helpers/guardbones' or its corresponding type declarations.
+tests/men.headdrawn.test.ts(65,64): error TS2307: Cannot find module './men.reach.helpers' or its corresponding type declarations.
+tests/men.headdrawn.test.ts(199,25): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ readonly Vince: (world: Readonly<World>, tick: number, c: { version: number; name: string; slug: string; kind: string; plan: string; seed: number; seedNote: string; repo: { url: string; ... 5 more ...; sharedRulesNote: string; }; ... 25 more ...; budgets: { ...; }; }, o?: HeadSumOptions) => { ...; }; readonly Donn...'.
+tests/men.headdrawn.test.ts(212,21): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type 'MenSlice'.
+tests/men.headdrawn.test.ts(234,50): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ readonly Vince: { about: string; from: { "body.film": string; "body.rough": string; "head.film": string; "head.rough": string; }; spine: string[]; neck: { at: number[]; q: number[]; }; head: { at: number[]; q: number[]; }; mount: { at: number[]; q: number[]; }; ... 9 more ...; lines: { ...; }; }; readonly Donnie: ...'.
+tests/men.headdrawn.test.ts(236,23): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type 'MenSlice'.
+tests/men.headdrawn.test.ts(427,19): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type 'MenSlice'.
+tests/men.headdrawn.test.ts(429,37): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type 'MenSlice'.
+tests/men.headdrawn.test.ts(435,29): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type 'MenSlice'.
+tests/men.headdrawn.test.ts(438,21): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ readonly Vince: { about: string; from: { "body.film": string; "body.rough": string; "head.film": string; "head.rough": string; }; spine: string[]; neck: { at: number[]; q: number[]; }; head: { at: number[]; q: number[]; }; mount: { at: number[]; q: number[]; }; ... 9 more ...; lines: { ...; }; }; readonly Donnie: ...'.
+tests/men.headdrawn.test.ts(461,21): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ readonly Vince: { about: string; from: { "body.film": string; "body.rough": string; "head.film": string; "head.rough": string; }; spine: string[]; neck: { at: number[]; q: number[]; }; head: { at: number[]; q: number[]; }; mount: { at: number[]; q: number[]; }; ... 9 more ...; lines: { ...; }; }; readonly Donnie: ...'.
+tests/men.headdrawn.test.ts(519,16): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ readonly Vince: (world: Readonly<World>, tick: number, c: { version: number; name: string; slug: string; kind: string; plan: string; seed: number; seedNote: string; repo: { url: string; ... 5 more ...; sharedRulesNote: string; }; ... 25 more ...; budgets: { ...; }; }, o?: HeadSumOptions) => HeadSummed; readonly Do...'.
+tests/men.headdrawn.test.ts(524,28): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type 'MenSlice'.
+tests/men.headdrawn.test.ts(525,16): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ readonly Vince: (world: Readonly<World>, tick: number, c: { version: number; name: string; slug: string; kind: string; plan: string; seed: number; seedNote: string; repo: { url: string; ... 5 more ...; sharedRulesNote: string; }; ... 25 more ...; budgets: { ...; }; }, o?: HeadSumOptions) => HeadSummed; readonly Do...'.
+tests/men.headdrawn.test.ts(526,16): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ readonly Vince: (world: Readonly<World>, tick: number, c: { version: number; name: string; slug: string; kind: string; plan: string; seed: number; seedNote: string; repo: { url: string; ... 5 more ...; sharedRulesNote: string; }; ... 25 more ...; budgets: { ...; }; }, o?: HeadSumOptions) => HeadSummed; readonly Do...'.
+tests/men.keyfloor.keysnight.test.ts(25,31): error TS2307: Cannot find module '../tools/lib/gate-night' or its corresponding type declarations.
+tests/men.keyfloor.rollnight.test.ts(24,31): error TS2307: Cannot find module '../tools/lib/gate-night' or its corresponding type declarations.
+tests/men.laughbuild.test.ts(92,25): error TS2307: Cannot find module './men.reach.helpers' or its corresponding type declarations.
+tests/men.laughover.test.ts(40,38): error TS2307: Cannot find module './men.reach.helpers' or its corresponding type declarations.
+tests/men.moneyhand.test.ts(44,64): error TS2307: Cannot find module './men.reach.helpers' or its corresponding type declarations.
+tests/men.moneyhand.test.ts(93,34): error TS7006: Parameter 'o' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(3,32): error TS2307: Cannot find module './men.own-break.anchor' or its corresponding type declarations.
+tests/men.own-break-contract.test.ts(4,65): error TS2307: Cannot find module './men.reach.helpers' or its corresponding type declarations.
+tests/men.own-break-contract.test.ts(14,26): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(15,32): error TS7006: Parameter 'f' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(66,44): error TS7006: Parameter 'f' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(68,25): error TS7006: Parameter 'f' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(69,44): error TS7006: Parameter 'f' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(70,41): error TS7006: Parameter 'f' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(72,34): error TS7006: Parameter 'f' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(73,36): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(82,47): error TS7006: Parameter 'f' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(83,68): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(84,48): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(89,47): error TS7006: Parameter 'f' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(94,42): error TS7006: Parameter 'f' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(101,71): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(102,60): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(103,68): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(104,70): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(109,23): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(117,41): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(118,47): error TS7006: Parameter 'f' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(161,31): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(162,42): error TS7006: Parameter 'f' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(165,62): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(177,46): error TS7006: Parameter 'f' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(177,87): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(184,56): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(193,87): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(195,91): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(196,89): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(197,99): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(215,31): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(216,42): error TS7006: Parameter 'f' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(219,62): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(221,28): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(231,46): error TS7006: Parameter 'f' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(231,87): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(232,23): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(238,61): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(239,78): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(240,75): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(241,69): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(243,44): error TS7006: Parameter 'f' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(243,85): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(246,87): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(248,89): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(249,87): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(250,97): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(251,92): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(273,41): error TS7006: Parameter 'f' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(276,31): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(277,42): error TS7006: Parameter 'f' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(280,68): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(282,28): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(292,46): error TS7006: Parameter 'f' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(292,87): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(293,68): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(294,23): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(300,76): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(301,74): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(302,74): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(303,75): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(304,70): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(309,89): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(310,87): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(311,97): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(312,103): error TS7006: Parameter 'f' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(312,144): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.own-break-contract.test.ts(313,95): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.own-break.test.ts(18,25): error TS2307: Cannot find module './men.reach.helpers' or its corresponding type declarations.
+tests/men.rail-contact.test.ts(5,57): error TS2307: Cannot find module './men.reach.helpers' or its corresponding type declarations.
+tests/men.reach.test.ts(24,92): error TS2307: Cannot find module './men.reach.helpers' or its corresponding type declarations.
+tests/men.reach.test.ts(76,25): error TS7006: Parameter 'who' implicitly has an 'any' type.
+tests/men.reach.test.ts(85,25): error TS7006: Parameter 'who' implicitly has an 'any' type.
+tests/men.reach.test.ts(186,23): error TS7006: Parameter 'who' implicitly has an 'any' type.
+tests/men.reach.test.ts(194,29): error TS7006: Parameter 'who' implicitly has an 'any' type.
+tests/men.reach.test.ts(196,23): error TS7006: Parameter 'who' implicitly has an 'any' type.
+tests/men.reach.test.ts(196,99): error TS7006: Parameter 'who' implicitly has an 'any' type.
+tests/men.reach.test.ts(208,39): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.reachlook.test.ts(55,40): error TS2307: Cannot find module './men.reach.helpers' or its corresponding type declarations.
+tests/men.reachlook.test.ts(115,49): error TS7006: Parameter 'm' implicitly has an 'any' type.
+tests/men.reachlook.test.ts(115,85): error TS7006: Parameter 'o' implicitly has an 'any' type.
+tests/men.reachlook.test.ts(221,49): error TS7006: Parameter 'm' implicitly has an 'any' type.
+tests/men.reachlook.test.ts(221,85): error TS7006: Parameter 'o' implicitly has an 'any' type.
+tests/men.reserve-payment.test.ts(14,25): error TS2307: Cannot find module './men.reach.helpers' or its corresponding type declarations.
+tests/men.storycash.test.ts(19,28): error TS2307: Cannot find module './helpers/guardbones' or its corresponding type declarations.
+tests/men.storygrab.test.ts(20,28): error TS2307: Cannot find module './helpers/guardbones' or its corresponding type declarations.
+tests/men.vinceante.test.ts(20,25): error TS2307: Cannot find module './men.reach.helpers' or its corresponding type declarations.
+tests/men.vincecall4.test.ts(10,32): error TS2307: Cannot find module './men.own-break.anchor' or its corresponding type declarations.
+tests/men.vincecall4.test.ts(11,46): error TS2307: Cannot find module './men.reach.helpers' or its corresponding type declarations.
+tests/men.vincecall4.test.ts(21,31): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.vincecall4.test.ts(22,42): error TS7006: Parameter 'f' implicitly has an 'any' type.
+tests/men.vincecall4.test.ts(25,91): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.vincecall4.test.ts(27,28): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.vincecall4.test.ts(37,46): error TS7006: Parameter 'f' implicitly has an 'any' type.
+tests/men.vincecall4.test.ts(37,87): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.vincecall4.test.ts(38,23): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.vincecall4.test.ts(42,62): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.vincecall4.test.ts(43,76): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.vincecall4.test.ts(44,73): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.vincecall4.test.ts(45,72): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.vincecall4.test.ts(46,69): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.vincecall4.test.ts(48,44): error TS7006: Parameter 'f' implicitly has an 'any' type.
+tests/men.vincecall4.test.ts(48,85): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.vincecall4.test.ts(51,87): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.vincecall4.test.ts(53,89): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.vincecall4.test.ts(54,87): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.vincecall4.test.ts(55,97): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/men.vincecall4.test.ts(56,84): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.vincecall4.test.ts(57,69): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/men.vinceraise6.test.ts(26,36): error TS2307: Cannot find module './men.reach.helpers' or its corresponding type declarations.
+tests/men.walk.test.ts(39,40): error TS2307: Cannot find module './men.reach.helpers' or its corresponding type declarations.
