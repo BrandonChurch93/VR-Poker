@@ -1,0 +1,36 @@
+B16012 #3 estimate 30s group cap 60s
+Mon Dec 21 09:02:39 UTC 2026
+20aa778bd38db599f3cfa0d76824e78ad1bf18b5
+46d8ff8115d17c4e8ed3846c0fa2668520efee70
+593b71b608a5aa4fbfc105ed6ecced8ce1d1aa96
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  8.3G   17G  34% /
+PGID=17428
+
+ RUN  v4.1.12 /home/user/workspace/shopK
+
+stdout | tests/B16012/floor.test.ts > B16012: the first floor clatter is where the released dart lands
+timing {"timed":"the list read","items":772,"lines":657,"linesTimed":635,"wordRows":635,"wordKept":597,"wordTimes":true,"said":"THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept."}
+press {"tick":30,"press":"shop.buy:darts"}
+purchase {"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"darts","tick":31,"hand":0}
+served {"tick":971,"id":"bought.1.3","darts":[["bought.1","bought.1",[0.2,0.746,0.15]],["bought.1.2","bought.1",[0.22,0.746,0.15]],["bought.1.3","bought.1",[0.24,0.746,0.15]]]}
+held {"tick":1271,"aim":[1.15,1,0.9],"id":"bought.1.3","wrist":[1.1661093,1.047517,0.9822326],"p":[1.15,1,0.9],"v":[0,0,0]}
+contact {"tick":1297,"at":[1.15,0.006,0.9],"speed":4.414500000000002,"id":"bought.1.3","read":1298,"actual":[1.15,0.006,0.9],"hand":null}
+first impact audio [{"tick":1297,"action":"play","id":"darts.bounce","kind":"sound","at":[1.15,0.006,0.9],"source":"floor","gain":0.949205,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]
+error metres 0
+press {"tick":1298,"press":"move:{\"do\":\"push_stacks\",\"stacks\":1}"}
+accepted {"kind":"ante_paid","seat":"You","stacks":1,"dollars":10,"allIn":false,"tick":1298,"hand":1}
+deal {"kind":"deal_started","tick":1598,"hand":1}
+return {"prior":5,"next":8,"ante":1,"deal":1598,"tick":1599}
+
+ ✓  unit  tests/B16012/floor.test.ts > B16012: the first floor clatter is where the released dart lands 4202ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:02:41
+   Duration  8.31s (transform 3.15s, setup 0ms, import 3.94s, tests 4.20s, environment 0ms)
+
+
+real	0m10.578s
+user	0m13.985s
+sys	0m1.377s
