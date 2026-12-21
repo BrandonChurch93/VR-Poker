@@ -1,0 +1,516 @@
+{
+  "base": "fec3d08d4b55ddc8fb1b095ec72073ad2c838ea3",
+  "previous": "531127fc4bfcd0bb61ec2c5874868fdc4bdc0013",
+  "ledgerSHA256": "7874af3c477b28700b0bcd231bd84796afa88d2283f0607101d8d6cf9def1998",
+  "manifestSHA256": "82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f",
+  "rowsSHA256": "57deaea3005597a0829e8c9f58d2bc4a31bf238f1c033502994c6d7b3292767b",
+  "cap": 26400,
+  "spent": 25526,
+  "remaining": 874,
+  "lowerGuard": 25999,
+  "lowerGuardDifference": 473,
+  "openLedgerRows": 0,
+  "total": {
+    "all": {
+      "rows": 859,
+      "credits": 25526
+    },
+    "charged": {
+      "rows": 858,
+      "credits": 25526
+    },
+    "notKept": {
+      "rows": 134,
+      "credits": 4281
+    },
+    "notKeptLessHeld": {
+      "rows": 118,
+      "credits": 4168
+    },
+    "partition": {
+      "charged_no_file": {
+        "rows": 1,
+        "credits": 28
+      },
+      "excluded": {
+        "rows": 1,
+        "credits": 5
+      },
+      "held": {
+        "rows": 16,
+        "credits": 113
+      },
+      "stock": {
+        "rows": 724,
+        "credits": 21245
+      },
+      "superseded_pass": {
+        "rows": 20,
+        "credits": 767
+      },
+      "unshipped_negative_check": {
+        "rows": 96,
+        "credits": 3368
+      },
+      "zero": {
+        "rows": 1,
+        "credits": 0
+      }
+    }
+  },
+  "byModel": {
+    "eleven_text_to_sound_v3": {
+      "all": {
+        "rows": 344,
+        "credits": 8531
+      },
+      "charged": {
+        "rows": 344,
+        "credits": 8531
+      },
+      "notKept": {
+        "rows": 44,
+        "credits": 1763
+      },
+      "notKeptLessHeld": {
+        "rows": 41,
+        "credits": 1730
+      },
+      "partition": {
+        "charged_no_file": {
+          "rows": 1,
+          "credits": 28
+        },
+        "held": {
+          "rows": 3,
+          "credits": 33
+        },
+        "stock": {
+          "rows": 300,
+          "credits": 6768
+        },
+        "superseded_pass": {
+          "rows": 13,
+          "credits": 530
+        },
+        "unshipped_negative_check": {
+          "rows": 27,
+          "credits": 1172
+        }
+      }
+    },
+    "eleven_v4": {
+      "all": {
+        "rows": 515,
+        "credits": 16995
+      },
+      "charged": {
+        "rows": 514,
+        "credits": 16995
+      },
+      "notKept": {
+        "rows": 90,
+        "credits": 2518
+      },
+      "notKeptLessHeld": {
+        "rows": 77,
+        "credits": 2438
+      },
+      "partition": {
+        "excluded": {
+          "rows": 1,
+          "credits": 5
+        },
+        "held": {
+          "rows": 13,
+          "credits": 80
+        },
+        "stock": {
+          "rows": 424,
+          "credits": 14477
+        },
+        "superseded_pass": {
+          "rows": 7,
+          "credits": 237
+        },
+        "unshipped_negative_check": {
+          "rows": 69,
+          "credits": 2196
+        },
+        "zero": {
+          "rows": 1,
+          "credits": 0
+        }
+      }
+    }
+  },
+  "stock": {
+    "perCodec": {
+      "sfx": {
+        "items": 132,
+        "pieces": 305
+      },
+      "voice": {
+        "items": 635,
+        "pieces": 635
+      },
+      "music": {
+        "items": 5,
+        "pieces": 5
+      }
+    },
+    "verifiedAudioFiles": 1890,
+    "voiceTimingFiles": 1270,
+    "paidOutputStems": 940,
+    "paidFilesBothCodecs": 1880,
+    "distinctLedgerIds": 556,
+    "idsWithMultipleContributors": 97,
+    "stockOnSharedIds": {
+      "rows": 265,
+      "credits": 4181
+    },
+    "singleOutput": {
+      "rows": 646,
+      "credits": 14353
+    },
+    "multipleOutputs": {
+      "rows": 78,
+      "credits": 6892
+    },
+    "method": "Direct Git inventory + SHA1, bytes and SHA256 manifest prefix per output. Music supplied. Probes outside inventory."
+  },
+  "held": {
+    "voices": {
+      "all": {
+        "rows": 13,
+        "credits": 80
+      },
+      "rows": [
+        843,
+        844,
+        845,
+        846,
+        848,
+        849,
+        850,
+        851,
+        852,
+        853,
+        854,
+        855,
+        856
+      ]
+    },
+    "cassette": {
+      "all": {
+        "rows": 3,
+        "credits": 33
+      },
+      "rows": [
+        857,
+        858,
+        859
+      ]
+    }
+  },
+  "special": {
+    "zero": {
+      "all": {
+        "rows": 1,
+        "credits": 0
+      },
+      "rows": [
+        4
+      ]
+    },
+    "chargedNoFile": {
+      "all": {
+        "rows": 1,
+        "credits": 28
+      },
+      "rows": [
+        45
+      ]
+    },
+    "explicitlyExcluded": {
+      "all": {
+        "rows": 1,
+        "credits": 5
+      },
+      "rows": [
+        840
+      ]
+    },
+    "unshippedPassingAlternate": {
+      "all": {
+        "rows": 20,
+        "credits": 767
+      },
+      "rows": [
+        8,
+        11,
+        35,
+        36,
+        59,
+        109,
+        110,
+        111,
+        166,
+        167,
+        168,
+        180,
+        223,
+        256,
+        261,
+        380,
+        399,
+        559,
+        772,
+        795
+      ]
+    },
+    "tapeWholeFailures": {
+      "all": {
+        "rows": 2,
+        "credits": 66
+      },
+      "rows": [
+        323,
+        336
+      ]
+    },
+    "F141": [
+      {
+        "row": 847,
+        "id": "F1.41",
+        "model": "eleven_v4",
+        "credits": 6,
+        "status": "unshipped_negative_check",
+        "file": "F1.41.take1.wav",
+        "outputs": ""
+      },
+      {
+        "row": 856,
+        "id": "F1.41",
+        "model": "eleven_v4",
+        "credits": 7,
+        "status": "held",
+        "file": "F1.41.take1.remake.wav",
+        "outputs": ""
+      }
+    ]
+  },
+  "sameIdBreakdown": {
+    "anotherOrThisHeld:held": {
+      "rows": 16,
+      "credits": 113
+    },
+    "anotherOrThisHeld:unshipped_negative_check": {
+      "rows": 1,
+      "credits": 6
+    },
+    "anotherStock:charged_no_file": {
+      "rows": 1,
+      "credits": 28
+    },
+    "anotherStock:superseded_pass": {
+      "rows": 20,
+      "credits": 767
+    },
+    "anotherStock:unshipped_negative_check": {
+      "rows": 87,
+      "credits": 2804
+    },
+    "neither:excluded": {
+      "rows": 1,
+      "credits": 5
+    },
+    "neither:unshipped_negative_check": {
+      "rows": 8,
+      "credits": 558
+    }
+  },
+  "projections": {
+    "stock": {
+      "addRows": [],
+      "added": {
+        "rows": 0,
+        "credits": 0
+      },
+      "contributing": {
+        "rows": 724,
+        "credits": 21245
+      },
+      "notKept": {
+        "rows": 134,
+        "credits": 4281
+      },
+      "stillHeld": {
+        "rows": 16,
+        "credits": 113
+      }
+    },
+    "cassetteOnly": {
+      "addRows": [
+        857,
+        858,
+        859
+      ],
+      "added": {
+        "rows": 3,
+        "credits": 33
+      },
+      "contributing": {
+        "rows": 727,
+        "credits": 21278
+      },
+      "notKept": {
+        "rows": 131,
+        "credits": 4248
+      },
+      "stillHeld": {
+        "rows": 13,
+        "credits": 80
+      }
+    },
+    "F110Only": {
+      "addRows": [
+        854
+      ],
+      "added": {
+        "rows": 1,
+        "credits": 6
+      },
+      "contributing": {
+        "rows": 725,
+        "credits": 21251
+      },
+      "notKept": {
+        "rows": 133,
+        "credits": 4275
+      },
+      "stillHeld": {
+        "rows": 15,
+        "credits": 107
+      }
+    },
+    "F143Only": {
+      "addRows": [
+        843
+      ],
+      "added": {
+        "rows": 1,
+        "credits": 8
+      },
+      "contributing": {
+        "rows": 725,
+        "credits": 21253
+      },
+      "notKept": {
+        "rows": 133,
+        "credits": 4273
+      },
+      "stillHeld": {
+        "rows": 15,
+        "credits": 105
+      }
+    },
+    "bothVoicesOnly": {
+      "addRows": [
+        854,
+        843
+      ],
+      "added": {
+        "rows": 2,
+        "credits": 14
+      },
+      "contributing": {
+        "rows": 726,
+        "credits": 21259
+      },
+      "notKept": {
+        "rows": 132,
+        "credits": 4267
+      },
+      "stillHeld": {
+        "rows": 14,
+        "credits": 99
+      }
+    },
+    "cassetteAndF110": {
+      "addRows": [
+        857,
+        858,
+        859,
+        854
+      ],
+      "added": {
+        "rows": 4,
+        "credits": 39
+      },
+      "contributing": {
+        "rows": 728,
+        "credits": 21284
+      },
+      "notKept": {
+        "rows": 130,
+        "credits": 4242
+      },
+      "stillHeld": {
+        "rows": 12,
+        "credits": 74
+      }
+    },
+    "cassetteAndF143": {
+      "addRows": [
+        857,
+        858,
+        859,
+        843
+      ],
+      "added": {
+        "rows": 4,
+        "credits": 41
+      },
+      "contributing": {
+        "rows": 728,
+        "credits": 21286
+      },
+      "notKept": {
+        "rows": 130,
+        "credits": 4240
+      },
+      "stillHeld": {
+        "rows": 12,
+        "credits": 72
+      }
+    },
+    "cassetteAndBoth": {
+      "addRows": [
+        857,
+        858,
+        859,
+        854,
+        843
+      ],
+      "added": {
+        "rows": 5,
+        "credits": 47
+      },
+      "contributing": {
+        "rows": 729,
+        "credits": 21292
+      },
+      "notKept": {
+        "rows": 129,
+        "credits": 4234
+      },
+      "stillHeld": {
+        "rows": 11,
+        "credits": 66
+      }
+    }
+  },
+  "rule": "Paid row counted once if any output ships from it. Holds are a subset of notKept. Alternate passing takes have another stock take of the same ledger ID. Excluded and negative-check rows are separate. No inference of listening, actual use or approval.",
+  "projectionRule": "Add only the indicated already-paid held rows; no replacement, new spending, approval or manifest change. Neither file count nor duration allocates credits."
+}
