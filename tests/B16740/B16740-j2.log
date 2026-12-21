@@ -1,0 +1,44 @@
+Mon Dec 21 16:32:10 UTC 2026
+9999c2d499971f9bd1d478db2faae34f247b592d
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   12G   13G  49% /
+TSC:0
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/vr[39m
+
+[90mstdout[2m | tests/B16740/selection.test.ts[2m > [22m[2mone paid rack: two hands, grip alignment, seams and shaft offsets
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+B16740 paid {"seed":16740,"frame":1065,"spend":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"darts","tick":53,"hand":0}],"order":[{"uid":"bought.1","item":"darts","tick":1022}],"original":[{"id":"bought.1","p":[0.2,0.746,0.15],"q":[0,0,0,1],"owner":"You","where":"table","asleep":true},{"id":"bought.1.2","p":[0.22,0.746,0.15],"q":[0,0,0,1],"owner":"You","where":"table","asleep":true},{"id":"bought.1.3","p":[0.24,0.746,0.15],"q":[0,0,0,1],"owner":"You","where":"table","asleep":true}]}
+B16740 context {"region":[["dice.1","die",81.16277],["stack.Donnie.2","stack",102.14825],["stack.Donnie.0","stack",102.53664],["stack.Donnie.6","stack",105.79772],["stack.Donnie.4","stack",106.20122],["stack.Donnie.10","stack",106.39033],["stack.Donnie.8","stack",106.96153],["stack.Donnie.12","stack",108.46869],["dice.0","die",124.25732],["whiskey_bottle","whiskey_bottle",132.94413],["glass.You","glass",143.59313],["stack.Donnie.1","stack",166.70627],["ranking_card","ranking_card",167.846],["stack.Donnie.7","stack",168.1079],["stack.Donnie.11","stack",168.35671],["stack.Donnie.5","stack",168.36957],["stack.Donnie.9","stack",168.79023],["stack.Donnie.13","stack",169.09269],["stack.Donnie.3","stack",169.4137],["stack.Vince.14","stack",174.99832],["house_card","house_card",191.96267]],"nearestCash":["roll.You.0","roll",[-165,767,292],410.88928]}
+B16740 seamQuery {"at":[210,764,150],"scores":[["bought.1",0.014591260281974003],["bought.1.2",0.01459126028197402],["bought.1.3",0.028985711369071812]]}
+B16740 seamQuery {"at":[230,764,150],"scores":[["bought.1.3",0.014591260281974003],["bought.1.2",0.01459126028197402],["bought.1",0.028985711369071812]]}
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/B16740/selection.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 1811[2mms[22m[39m
+[31m   [31m×[31m one paid rack: two hands, grip alignment, seams and shaft offsets[39m[33m 1810[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16740/selection.test.ts[2m > [22mone paid rack: two hands, grip alignment, seams and shaft offsets
+[31m[1mAssertionError[22m: expected 0 to be greater than 0[39m
+[36m [2m❯[22m Object.read tests/B16740/selection.test.ts:[2m67:32[22m[39m
+    [90m 65|[39m         }
+    [90m 66|[39m       })[33m;[39m
+    [90m 67|[39m       [34mexpect[39m(triangles[33m.[39mlength)[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m   |[39m                                [31m^[39m
+    [90m 68|[39m       faces[33m.[39m[35mset[39m(d[33m.[39mid[33m,[39mtriangles)[33m;[39m
+    [90m 69|[39m     }
+[90m [2m❯[22m trial tests/B16740/selection.test.ts:[2m156:19[22m[39m
+[90m [2m❯[22m tests/B16740/selection.test.ts:[2m188:44[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m   Start at [22m 16:32:15
+[2m   Duration [22m 6.00s[2m (transform 3.22s, setup 0ms, import 4.03s, tests 1.81s, environment 0ms)[22m
+
+VITEST:1
+Mon Dec 21 16:32:21 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   12G   13G  49% /
