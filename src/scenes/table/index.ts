@@ -832,10 +832,19 @@ export const tableSystem = ({ namedMoveReplay = false, startMoney }: {
     handOffHeldRolls(things.list, safeTick, clock, things);
 
     // 2. The hands.
+    // An open grip during XR obscuration (including the first visible sample)
+    // is not a play. Keep tracking, the opposite grip and earlier offers.
+    const obscuredOpening = (side: HandSide) => {
+      if (!inputs.xrWatchBlocked || world.mode !== "live") return false;
+      const input = inputs.hands[side];
+      return input.tracked && isBodied(input) && input.holds === undefined &&
+        input.sentTo === undefined && input.intoFan === undefined;
+    };
     // B12073: what each hand lets go on this tick by its own act, and how fast, read before either is let go.
     const letGoNow = (side: HandSide): { id: string; speed: number } | null => {
       const hand = world.hands[side], was = things.handWas[side], more = world.hands.more?.[side];
       if (was.holds === null || hand.holds !== null || !more || hand.tracked === false || !was.byGrip) return null;
+      if (obscuredOpening(side)) return null;
       if (more.lastHeld !== was.holds || more.letGoAt !== safeTick || sentPlaceOf(more, was.holds, safeTick)) return null;
       const thrown = throwOf(was.moved, [more.v[0], more.v[1], more.v[2]]);
       if (thrown.record.length === 0) return null;
@@ -938,7 +947,12 @@ export const tableSystem = ({ namedMoveReplay = false, startMoney }: {
           // A loss, recovery jump or direct handoff is never a deliberate insertion.
           const inserted = fromHand && was.byGrip && hand.holds === null && !more.recoveryStep && !more.recovering &&
             thrown.record.length > 0 && hyp3(...v) < SIM.tipSpeed && lowerRocket(world, was.holds, side, rawV, rawW);
-          const went = lost || rimPair ? returnLostPlay(things, was.holds, side) : was.holds === asOneCard || inserted || Boolean(sent && releaseTo(things, was.holds, sent, heads));
+          // returnLostPlay marks just the held cards as row before the move
+          // reader runs: no loose card to arm drawRelease, even over the line.
+          const blocked = fromHand && hand.holds === null && obscuredOpening(side);
+          const went = lost || rimPair ? returnLostPlay(things, was.holds, side)
+            : was.holds === asOneCard || inserted || Boolean(sent && releaseTo(things, was.holds, sent, heads)) ||
+              (blocked && returnLostPlay(things, was.holds, side));
           if (!went) {
             // Read both hands' decisions now, before the table has necessarily
             // stepped the other side. Two hands opening together cannot rejoin.
@@ -946,8 +960,8 @@ export const tableSystem = ({ namedMoveReplay = false, startMoney }: {
             const offered = inputs.hands[side]?.intoFan;
             // A lost grip is not a payment. Zero-speed drops can still slide into
             // the pot. Return only this player's held stake, not played money.
-            const stake = lost && things.list.find(t => t.id === was.holds && t.heldBy === side && t.owner === "You" &&
-              (t.kind === "keys" || (isMoney(t) && moneySpotOf(t) === "pile")));
+            const stake = (lost || blocked) && things.list.find(t => t.id === was.holds && t.heldBy === side && t.owner === "You" &&
+              ((lost && t.kind === "keys") || (isMoney(t) && moneySpotOf(t) === "pile")));
             const home = stake && homeOf(things, stake);
             if (stake && home) {
               // An empty hand may have nudged the other pile into the lost stack's home.
