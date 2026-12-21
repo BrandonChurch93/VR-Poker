@@ -1,0 +1,28 @@
+2026-12-21T00:25:27.625Z 2202 {
+  sha256: 'd8e96b0866096318512a4296c6e84474e206ddde070e1648d28ddf3454a7b497',
+  files: 128,
+  bytes: 143817238
+}
+2214 node tools/visitor.mjs --address http://127.0.0.1:33903/ --seed 2 --every 72 --out out/work/b15004/game
+visitor: http://127.0.0.1:33903/?seed=2
+  first view after 8.6 s, seated after 20 s (measures of this machine); seed 2
+  tick   3927  ante: ante: 1 stack carried past the line (stack.You.14)
+  tick   5005  before_draw: check: Space knocks on the felt
+  tick   5940  draw: keep all five: Space knocks with the free hand while the other holds the cards
+  tick   7018  after_draw: check: Space knocks on the felt
+  tick   8364  after_draw: call: 4 stacks carried past the line (stack.You.12, stack.You.13, stack.You.10, stack.You.11)
+  tick   9178  after_draw: call: 2 stacks carried past the line (stack.You.8, stack.You.9)
+  tick   9711  showdown: show: the cards turned face up with F and laid on the felt
+  tick  11121  ante: the hand is over: hand 2 has started
+  tick  11303  the help on the watch: W, then H: the help is open
+  tick  12065  after the leaving: 540 ticks of farewell stepped; game.over true, the page seated: false
+  tick  12065  leaving: L held for 2.2 s with the help open: the night is over (left); the page shows "Sit down" again
+  the hand: ante, check, keep all five, check, call, call, show; ticks 12 to 11121; ended by showdown, won by Vince
+  money: 800 dollars before, 800 after: the same sum
+  keys pressed: Space, KeyF, KeyW, KeyH, KeyL; keys that name a move outright (A, B, D, S, Y, 1 to 5): none
+  page errors: 0
+  the page says of what it draws: {"built":["sal","vince","donnie"],"fellBack":[],"flagged":0,"standIns":23,"registerKnown":true,"continuing":true}
+  clip: out/work/b15004/game/hand.mp4, 73 pictures, no two nearer than 72 ticks, shown 0.8333333333333334 a second (a record of the pass, not a film)
+  stills: out/work/b15004/game/first.png, out/work/b15004/game/seated.png, out/work/b15004/game/end.png, out/work/b15004/game/help.png, out/work/b15004/game/left.png; state: out/work/b15004/game/state.before.json, out/work/b15004/game/state.after.json
+visitor: PASS, a visit from sitting down to leaving, with one whole hand by mouse hands and the help on the watch, was played at http://127.0.0.1:33903/?seed=2.
+2026-12-21T00:46:49.595Z { code: 0, signal: null, missing: [] }

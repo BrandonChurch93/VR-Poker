@@ -21,3 +21,20 @@ The visitor reported an ante at 3927, a check at 5005, keeping all five at 5940 
 - draw.jpg · p00017 · Cards lifted at the draw prompt · 30bdc43e290d0e2ace67e51918035adc33e7395d1477e8ab4100a8580b310c3a
 - fold.jpg · p00024 · Opponent says “Fold.” · 929d9ff80f32f84a9d4bb35c979c5bb25560a77388103ac1405c92fa7e4db460
 - call.jpg · p00025 · Reaching with cash under “Forty to you.” · 88947a217e356074b96248624af10b527a9f860d78e20c05b6c8889e4ce7979c
+
+## Result
+
+PASS locally. Job 46642 ran once, 5:25:27–5:46:49 PM MT, exit 0. The visitor called two more stacks at 9178 (.8 and .9), turned the cards face up at 9711 and saw Vince win 22 stacks ($220) with an eight-high straight. Sal showed two pair, jacks and sevens; You showed king high. Donnie folded.
+
+At 11121 hand 2 was in the ante stage with Donnie pending; no new ante had been paid. Donnie $190 + You $130 + Vince $350 + Sal $130 + pot $0 = $800, unchanged from opening. Your $70 spent = $10 ante + $40 call + $20 call. Vince netted $150. Watch help opened at 11303. At 12065 the night ended, the guest was unseated and Sit down returned.
+
+The visitor reported no page errors, no error-console entries, no direct move keys and no missing local files. All three men built without fallback, but the page reports 23 stand-ins. This is not art acceptance. Game ticks were stepped, not a frame-rate measurement. See visit.log, visitor.json and both raw state files.
+
+- show.jpg · p00046 · Turning the guest’s cards face up · 6b01657c7b54d5867955cf21f723ddb9e4ae6b14028286b3f48399a24b6f782f
+- straight.jpg · p00049 · “Straight.” at showdown · e135d6f19e77f0a663ba8199efea1cdb3e20d9315d8e4d1ec674fff837ee8284
+- winner.jpg · p00051 · “Vince takes it.” · 03576381b9b731ab595318f1b5e399bed80b9067d3b523614d0b45644ac1370b
+- payout.jpg · p00058 · Hands gathering the pot · 694049674b3c7982142ced3190b66234d1cf86bc9808f9e3c0260547e06cb0d4
+- next-ante.jpg · end.png · Hand 2 at the empty pot · 3a1b859272d2cede4768008b7a4e5090a02805a7dfa26190598af0409c7b9ac8
+- watch.jpg · help.png · Wrist guide on the next hand · 2140d0ba228c9896a3996abb09202d2bcfcf21faff0b40797cf715481b6720ea
+
+The last four sampled frames are included separately: p00069 and p00070 show farewells; p00071 and p00072 show Sit down again and are identical in the raw capture. SHA256SUMS covers all delivered frames and logs. The 73 PNGs and diagnostic clip are scratch outputs, not a continuous recording.
