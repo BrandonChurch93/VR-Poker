@@ -1,0 +1,63 @@
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+SEED 52
+PHASE 31 order_1 clippers taking_payment
+HOLD 986 order_2 tonic queued
+PHASE 1045 order_2 tonic taking_payment
+HOLD 2208 order_3 lighter queued
+PHASE 2286 order_3 lighter taking_payment
+HOLD 2817 order_4 whiskey_bottle queued
+PHASE 2876 order_4 whiskey_bottle taking_payment
+PHASE 4029 order_5 glass taking_payment
+PHASE 4783 order_6 beer taking_payment
+PHASE 6460 order_7 dice taking_payment
+HOLD 7257 order_8 peanuts queued
+PHASE 7316 order_8 peanuts taking_payment
+HOLD 8081 order_9 darts queued
+PHASE 8089 order_9 darts taking_payment
+PHASE 9108 order_10 ball taking_payment
+PHASE 9905 order_11 quarters taking_payment
+PHASE 10540 order_12 whiskey_bottle taking_payment
+HOLD 11295 order_13 glass queued
+PHASE 11430 order_13 glass taking_payment
+PHASE 12360 order_14 beer taking_payment
+PHASE 13580 order_15 dice taking_payment
+HOLD 14301 order_16 peanuts queued
+PHASE 14360 order_16 peanuts taking_payment
+HOLD 14893 order_17 darts queued
+PHASE 14896 order_17 darts waiting
+GUARD 18756 darts asked 7830 behind 9126 age 1800
+MEASURED the longest total stand, seed 52's night to tick 18938, the head still (tests/shop.nomoney.test.ts): of 19 orders, from the press to the serve 6874 ticks (114.57 s), quarters (order_11), pressed on tick 3031, its serve begun on tick 9905; of an order that left with no serve 10925 ticks (182.08 s), darts (order_17), pressed on tick 7831, taken off by the guard on tick 18756; 0 still in the queue at the last tick read.
+RESULT {"seed":52,"rows":[{"item":"darts","pressed":7831,"left":18756,"dollars":0,"price":20,"by":"guard","word":"TABLE'S FULL","ticksSaid":180,"after":"BUY","apart":0,"events":["buy.short","buy.short"],"eventsBefore":[],"lastG102":12642,"earLines":[],"earComing":0,"shortsBefore":44,"shortsListed":2},{"item":"ball","pressed":8131,"left":18756,"dollars":0,"price":10,"by":"short","word":"NO MONEY","ticksSaid":180,"after":"BUY","apart":0,"events":["buy.short","buy.short"],"eventsBefore":[],"lastG102":12642,"earLines":[],"earComing":0,"shortsBefore":44,"shortsListed":2},{"item":"quarters","pressed":8431,"left":18756,"dollars":0,"price":10,"by":"short","word":"NO MONEY","ticksSaid":180,"after":"BUY","apart":0,"events":["buy.short","buy.short"],"eventsBefore":[],"lastG102":12642,"earLines":[],"earComing":0,"shortsBefore":44,"shortsListed":2}],"tally":{"served":[{"item":"clippers","pressed":31,"served":985},{"item":"tonic","pressed":331,"served":2207},{"item":"lighter","pressed":631,"served":2816},{"item":"whiskey_bottle","pressed":931,"served":3899},{"item":"glass","pressed":1231,"served":4639},{"item":"beer","pressed":1531,"served":5818},{"item":"dice","pressed":1831,"served":7256},{"item":"peanuts","pressed":2131,"served":8080},{"item":"darts","pressed":2431,"served":9100},{"item":"ball","pressed":2731,"served":9888},{"item":"quarters","pressed":3031,"served":10457},{"item":"whiskey_bottle","pressed":6331,"served":11256},{"item":"glass","pressed":6631,"served":12057},{"item":"beer","pressed":6931,"served":13130},{"item":"dice","pressed":7231,"served":14300},{"item":"peanuts","pressed":7531,"served":14892}],"byTheGuard":1,"lastTick":18938,"over":false,"shortTicks":[3330,3630,3930,4230,4530,4830,5130,5430,5730,6030,8730,9030,9330,9630,9930,10230,10530,10830,11130,11430,11730,12030,12330,12630,12930,13230,13530,13830,14130,14430,14730,15030,15330,15630,15930,16230,16530,16830,17130,17430,17730,18030,18330,18630,18756,18756,18930],"bill":{"offers":[],"debits":[{"item":"clippers","dollars":30,"tick":32},{"item":"tonic","dollars":30,"tick":1046},{"item":"lighter","dollars":10,"tick":2287},{"item":"whiskey_bottle","dollars":20,"tick":2877},{"item":"glass","dollars":10,"tick":4030},{"item":"beer","dollars":10,"tick":4784},{"item":"dice","dollars":10,"tick":6461},{"item":"peanuts","dollars":10,"tick":7317},{"item":"darts","dollars":20,"tick":8090},{"item":"ball","dollars":10,"tick":9109},{"item":"quarters","dollars":10,"tick":9906},{"item":"whiskey_bottle","dollars":20,"tick":10541},{"item":"glass","dollars":10,"tick":11431},{"item":"beer","dollars":10,"tick":12361},{"item":"dice","dollars":10,"tick":13581},{"item":"peanuts","dollars":10,"tick":14361}],"antes":[{"dollars":10,"tick":1041},{"dollars":10,"tick":7291},{"dollars":10,"tick":14984}],"deliveries":[{"item":"clippers","dollars":30},{"item":"tonic","dollars":30},{"item":"lighter","dollars":10},{"item":"whiskey_bottle","dollars":20},{"item":"glass","dollars":10},{"item":"beer","dollars":10},{"item":"dice","dollars":10},{"item":"peanuts","dollars":10},{"item":"darts","dollars":20},{"item":"ball","dollars":10},{"item":"quarters","dollars":10},{"item":"whiskey_bottle","dollars":20},{"item":"glass","dollars":10},{"item":"beer","dollars":10},{"item":"dice","dollars":10},{"item":"peanuts","dollars":10}]}}}
+SEED 122
+PHASE 31 order_1 bottle_rocket taking_payment
+PHASE 1148 order_2 extinguisher taking_payment
+HOLD 2450 order_3 clippers queued
+PHASE 2553 order_3 clippers taking_payment
+PHASE 3622 order_4 tonic taking_payment
+HOLD 4396 order_5 lighter queued
+PHASE 4676 order_5 lighter taking_payment
+PHASE 12720 order_10 whiskey_bottle taking_payment
+PHASE 13392 order_11 glass taking_payment
+PHASE 14165 order_12 beer taking_payment
+PHASE 15152 order_13 dice taking_payment
+PHASE 15934 order_14 peanuts taking_payment
+PHASE 16469 order_15 darts taking_payment
+HOLD 17081 order_16 ball queued
+PHASE 17084 order_16 ball taking_payment
+HOLD 17848 order_17 quarters queued
+PHASE 17923 order_17 quarters taking_payment
+PHASE 23928 order_19 beer taking_payment
+PHASE 24940 order_20 dice taking_payment
+HOLD 25856 order_21 peanuts queued
+PHASE 25934 order_21 peanuts waiting
+PHASE 26788 order_21 peanuts taking_payment
+PHASE 27400 order_22 darts waiting
+PHASE 28598 order_22 darts taking_payment
+HOLD 29325 order_23 ball queued
+PHASE 29391 order_23 ball waiting
+PHASE 30219 order_23 ball taking_payment
+HOLD 31004 order_24 quarters queued
+PHASE 31064 order_24 quarters waiting
+GUARD 36229 camera asked 25530 behind 8899 age 1800
+MEASURED the longest total stand, seed 122's night to tick 36411, the head still (tests/shop.nomoney.test.ts): of 26 orders, from the press to the serve 5288 ticks (88.13 s), ball (order_23), pressed on tick 24931, its serve begun on tick 30219; of an order that left with no serve 10698 ticks (178.30 s), camera (order_25), pressed on tick 25531, taken off by the guard on tick 36229; 1 still in the queue at the last tick read.
+RESULT {"seed":122,"rows":[{"item":"whiskey_bottle","pressed":1531,"left":5988,"dollars":0,"price":20,"by":"short","word":"NO MONEY","ticksSaid":180,"after":"BUY","apart":0,"events":["buy.short","buy.short","buy.short","buy.short"],"eventsBefore":[],"lastG102":2921,"earLines":[],"earComing":0,"shortsBefore":11,"shortsListed":4},{"item":"glass","pressed":1831,"left":5988,"dollars":0,"price":10,"by":"short","word":"NO MONEY","ticksSaid":180,"after":"BUY","apart":0,"events":["buy.short","buy.short","buy.short","buy.short"],"eventsBefore":[],"lastG102":2921,"earLines":[],"earComing":0,"shortsBefore":11,"shortsListed":4},{"item":"beer","pressed":2131,"left":5988,"dollars":0,"price":10,"by":"short","word":"NO MONEY","ticksSaid":180,"after":"BUY","apart":0,"events":["buy.short","buy.short","buy.short","buy.short"],"eventsBefore":[],"lastG102":2921,"earLines":[],"earComing":0,"shortsBefore":11,"shortsListed":4},{"item":"dice","pressed":2431,"left":5988,"dollars":0,"price":10,"by":"short","word":"NO MONEY","ticksSaid":180,"after":"BUY","apart":0,"events":["buy.short","buy.short","buy.short","buy.short"],"eventsBefore":[],"lastG102":2921,"earLines":[],"earComing":0,"shortsBefore":11,"shortsListed":4},{"item":"camera","pressed":14731,"left":19155,"dollars":0,"price":40,"by":"short","word":"NO MONEY","ticksSaid":180,"after":"BUY","apart":0,"events":["buy.short"],"eventsBefore":[],"lastG102":12084,"earLines":[],"earComing":0,"shortsBefore":49,"shortsListed":1},{"item":"quarters","pressed":25231,"left":31869,"dollars":0,"price":10,"by":"short","word":"NO MONEY","ticksSaid":180,"after":"BUY","apart":0,"events":["buy.short"],"eventsBefore":[],"lastG102":30773,"earLines":[],"earComing":0,"shortsBefore":84,"shortsListed":1},{"item":"camera","pressed":25531,"left":36229,"dollars":0,"price":40,"by":"guard","word":"TABLE'S FULL","ticksSaid":180,"after":"BUY","apart":0,"events":[],"eventsBefore":[],"lastG102":30773,"earLines":[],"earComing":0,"shortsBefore":99,"shortsListed":0}],"tally":{"served":[{"item":"bottle_rocket","pressed":31,"served":592},{"item":"extinguisher","pressed":331,"served":2317},{"item":"clippers","pressed":631,"served":3607},{"item":"tonic","pressed":931,"served":4391},{"item":"lighter","pressed":1231,"served":5785},{"item":"whiskey_bottle","pressed":12331,"served":13391},{"item":"glass","pressed":12631,"served":14156},{"item":"beer","pressed":12931,"served":15151},{"item":"dice","pressed":13231,"served":15794},{"item":"peanuts","pressed":13531,"served":16464},{"item":"darts","pressed":13831,"served":17080},{"item":"ball","pressed":14131,"served":17847},{"item":"quarters","pressed":14431,"served":19150},{"item":"beer","pressed":23731,"served":24711},{"item":"dice","pressed":24031,"served":25855},{"item":"peanuts","pressed":24331,"served":27399},{"item":"darts","pressed":24631,"served":29324},{"item":"ball","pressed":24931,"served":31003}],"byTheGuard":1,"lastTick":36411,"over":false,"shortTicks":[2730,3030,3330,3630,3930,4230,4530,4830,5130,5430,5730,5988,5988,5988,5988,6330,6630,6930,7230,7530,7830,8130,8430,8730,9030,9330,9630,9930,10230,10530,10830,11130,11430,11730,12030,15030,15330,15630,15930,16230,16530,16830,17130,17430,17730,18030,18330,18630,18930,19155,19530,19830,20130,20430,20730,21030,21330,21630,21930,22230,22530,22830,23130,23430,25830,26430,26730,27030,27330,27630,27930,28230,28530,28830,29130,29430,29730,30030,30330,30630,30930,31230,31530,31830,31869,32130,32430,32730,33030,33330,33630,33930,34230,34530,34830,35130,35430,35730,36030,36330],"bill":{"offers":[],"debits":[{"item":"bottle_rocket","dollars":30,"tick":32},{"item":"extinguisher","dollars":40,"tick":1149},{"item":"clippers","dollars":30,"tick":2554},{"item":"tonic","dollars":30,"tick":3623},{"item":"lighter","dollars":10,"tick":4677},{"item":"whiskey_bottle","dollars":20,"tick":12721},{"item":"glass","dollars":10,"tick":13393},{"item":"beer","dollars":10,"tick":14166},{"item":"dice","dollars":10,"tick":15153},{"item":"peanuts","dollars":10,"tick":15935},{"item":"darts","dollars":20,"tick":16470},{"item":"ball","dollars":10,"tick":17085},{"item":"quarters","dollars":10,"tick":17924},{"item":"beer","dollars":10,"tick":23929},{"item":"dice","dollars":10,"tick":24941},{"item":"peanuts","dollars":10,"tick":26789},{"item":"darts","dollars":20,"tick":28599},{"item":"ball","dollars":10,"tick":30220}],"antes":[{"dollars":10,"tick":1382},{"dollars":10,"tick":13352},{"dollars":10,"tick":24641}],"deliveries":[{"item":"bottle_rocket","dollars":30},{"item":"extinguisher","dollars":40},{"item":"clippers","dollars":30},{"item":"tonic","dollars":30},{"item":"lighter","dollars":10},{"item":"whiskey_bottle","dollars":20},{"item":"glass","dollars":10},{"item":"beer","dollars":10},{"item":"dice","dollars":10},{"item":"peanuts","dollars":10},{"item":"darts","dollars":20},{"item":"ball","dollars":10},{"item":"quarters","dollars":10},{"item":"beer","dollars":10},{"item":"dice","dollars":10},{"item":"peanuts","dollars":10},{"item":"darts","dollars":20},{"item":"ball","dollars":10}]}}}
