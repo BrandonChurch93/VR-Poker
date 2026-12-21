@@ -1,0 +1,57 @@
+{
+  "commit": "a8a913b2f693fa6457d2bd72a0e411378548e47a",
+  "tree": "baabb24cc7c7e5684c5ca352032ab8f7f0c2368a",
+  "publicTree": "9b3d275849ff1fefce3391349e7805eee86095b0",
+  "hash": {
+    "sha256": "9d8c94700431a131a4f76c4e7cb3727ae9103d645b355fce55bdfe919ad8e6c2",
+    "files": 128,
+    "bytes": 143860373
+  },
+  "inventorySha256": "77a547d3812565c063427644375011e6f55ac07598c1dc5596572d46c928ff84",
+  "first": 7445078,
+  "largest": 8276780,
+  "entry": "assets/index-NCj0onmA.js",
+  "entryBytes": 1013859,
+  "entrySha256": "ef9c2f817f4f72e1198705addebead14a7175fb5c0b728682b0249e4b7b10dd7",
+  "index": "567a3cdb9552c0c1f627bcae0880bca60ba5ad494932d2a40bce63da606fcf38",
+  "lobby": {
+    "commit": "a8a913b",
+    "file": "lobby-still.png",
+    "tier": "rough",
+    "seed": 2,
+    "preset": "night.first",
+    "view": "eyes",
+    "width": 1280,
+    "height": 720,
+    "sha256": "2a49ac3b43c06898a90ed1991a9e4e429263ebd7b50d0d196438b59d3a602394"
+  },
+  "sourceFiles": 3897,
+  "match": 43,
+  "omitted": 35,
+  "audio": 3162,
+  "faces": 658,
+  "portraits": {
+    "vince": {
+      "width": 512,
+      "height": 512,
+      "png": "4d74f0d36777b0be8041aeae3fc8f81493baf632c8e1567346d7931cc507865c",
+      "roughHead": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f",
+      "filmSource": "29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843"
+    },
+    "donnie": {
+      "width": 512,
+      "height": 512,
+      "png": "e455acf759703cfc4611a83f8d1e90d509c2b45175f3dc383b245052104b6e33",
+      "roughHead": "58e180f220d64e73ca750b064427739c33f5f6fbe8719c5518175dd5e4bb71a1",
+      "filmSource": "80c11c2fc05b16ee82b53ff1ce3bfca26d7f79ec06629015b2f0c73958d35327"
+    },
+    "sal": {
+      "width": 512,
+      "height": 512,
+      "png": "1a95584c3a06a314ff863a20b641f35688dcfbe5262de9a7530cf9acdbe8944c",
+      "roughHead": "b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54",
+      "filmSource": "a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351"
+    }
+  },
+  "manifest": "5c97e9688fcc1d0b812c8bd753e98781659477957a19afeabc682dc9f25575e8"
+}
