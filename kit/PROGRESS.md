@@ -8,6 +8,8 @@ Volume 3 starts at Status 1021. [Volume 2: Status 931 to 1020](journal/PROGRESS-
 
 ## Status
 
+Status 1112, Dec 20, 10:55 PM MT. Decision needed: None. MEASURED [two normal-speed desktop hands on one Tesla T4](https://github.com/BrandonChurch93/VR-Poker/tree/a4f93c08ab08329f947056137d4ad1abdf050f90/tests/B15662/observed) from Sit down to an untouched hand three, on private AX. First prompt 59.6006 s after the click, not first paint. First pot $220 to zero with $130 left, then one card exchanged and $210 won, $70 to $280. No page or HTTP errors recorded. [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg) remains AO, use a desktop pane at least 821 CSS pixels wide. UNKNOWN physical Quest 3. STATED gameplay first. Four pictures and the earlier Preview 01 attached.
+
 Status 1111, Dec 20, 10:43 PM MT. Decision needed: None. MEASURED [one accelerated T4 night](https://github.com/BrandonChurch93/VR-Poker/blob/1e131364cb4066e9dfd045105c006a7ec80e0d7c/tests/B15620/evidence/README.md) through 16 hands, 52 cards and $1,200 accounted for including two top-ups. The player left with $660. Separate [normal-clock T4 observation](https://github.com/BrandonChurch93/VR-Poker/blob/3459bdb0554bdaf5a79ad469ad99f9e076cfe7de/tests/B15640/evidence/README.md) took 62.901 s after Sit to reach the unpaid ante; not time to first frame. AO public desktop, AX for evaluation. UNKNOWN physical Quest 3. STATED gameplay first. Working Looks 3347 to 3350 and Preview 01 attached.
 
 Status 1110, Dec 20, 10:29 PM MT. Decision needed: None. MEASURED a [two-dart overlap](https://github.com/BrandonChurch93/VR-Poker/blob/8ba771a1dc90f389e9d88ac89040d4a4ef042ae4/deliver/looks/B15638/comparison.md) on Vince's right hand went from 13 ticks to zero in the game simulation. He caught the first and last throws, the middle one bounced, and the same $160 hand settled. T4 night record returned for separate verification. AO is still the public desktop build. UNKNOWN physical Quest 3. STATED gameplay first. Working Looks 3344 to 3346 and earlier Preview 01 attached.
@@ -244,6 +246,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Dec 20, 10:55 PM MT. [Working Looks 3351 to 3354](https://github.com/BrandonChurch93/VR-Poker/tree/a4f93c08ab08329f947056137d4ad1abdf050f90/tests/B15662/observed), private AX, 1280x900. H1 settled, H2 five of diamonds marked, aces with ten of clubs and $210 in the pot, payout to $280. SHA-256 starts e6e19505699b, e46cc605a4fd, 369ecdf305aa, 88a8a295f0f8 against the saved sums. Attached Preview 01 is the earlier 1280x720 one-hand video (167 s), not a film of these two hands.
+
 - Dec 20, 10:43 PM MT. 3347 to 3349 [AS from the seat](https://github.com/BrandonChurch93/VR-Poker/tree/1e131364cb4066e9dfd045105c006a7ec80e0d7c/tests/B15620/evidence): Sal $280 at tick 12755, You $190 at 93314, leaving with $660 at 94204. 3350 [first ante](https://github.com/BrandonChurch93/VR-Poker/blob/3459bdb0554bdaf5a79ad469ad99f9e076cfe7de/tests/B15640/evidence/after.jpg) in the separate timed observation. 1280x720, SHA-256 prefixes b8a6d7d2df43, 4235857182e1, cc414a7c5e0b, 1bff9d2d73b1. Earlier Preview 01, One Whole Hand, 167 s with sound, is not footage of these runs.
 
 - Dec 20, 10:29 PM MT. 3344 [watch during the public AO greeting](https://github.com/BrandonChurch93/VR-Poker/tree/b282402fa45b2d18e97bf27b39ab50cfb1bd7745/deliver/looks/B15611), 1280x526. 3345 to 3346 [five after the trade and turning the cards on T4](https://github.com/BrandonChurch93/VR-Poker/tree/45abd15f6bb288d2d97618b1345103a582670e18/tests/B15587/evidence), 1280x720 AQ. SHA-256 starts 9d48a09d6fe5, 06a41c302f1e, 7e52f0b991c6. Also Preview 01, One Whole Hand, 1280x720, an earlier 167 s hand with sound. None is a capture of the dart test.
@@ -430,15 +434,17 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 20, 2026, 10:44 PM MT
+- Tick: Dec 20, 2026, 10:56 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 346 h 15 min (open); phase 4 346 h 15 min (open); phase 5 346 h 15 min (open); phase 6 121 h 30 min (open); phase 7 121 h 30 min (open).
-- Last status: Dec 20, 2026, 10:43 PM MT, 1 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 346 h 26 min (open); phase 4 346 h 26 min (open); phase 5 346 h 26 min (open); phase 6 121 h 42 min (open); phase 7 121 h 42 min (open).
+- Last status: Dec 20, 2026, 10:55 PM MT, 1 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
+
+- Dec 20, 10:55 PM MT. 0 to 2 done. 3 supplied Tripo only, polish paused; Stop 1 released, not approved. 4 grips and handoff; 5 Stop 2 delivered incomplete; 6 shop sheet/clips delivered, reactions open; 7 public AO, two normal AX hands, AY evaluation, not frozen or at Stop 3. 8 final QA, guides and handoff pending. Overall and lowest unjudged; 0 of 36 h used, 18 reserved.
 
 - Dec 20, 10:43 PM MT. 0 to 2 done. 3 supplied Tripo only; finish paused, Stop 1 released not approved. 4 input handoff, watch and grips. 5 Stop 2 delivered incomplete. 6 shop sheet and clips delivered; reactions open. 7 public AO, AX evaluation, AS accelerated night checked; no freeze or Stop 3. 8 final QA, guides and handoff pending. Both scores unjudged; 0 of 36 h used, 18 reserved.
 
@@ -690,6 +696,8 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 [Earlier look lock: Volume 1](journal/PROGRESS-0001-0930.md#look-lock).
 
 ## Decisions made by the Builder
+
+- Dec 20, 10:55 PM MT. B15676 AY stages pre-offer consent, pointer pads, continued flow, headset guidance. Keep the order failure, no pin changes. B15668 cancel a stationary press over translated felt, preserve keyboard. B15674 and B15681 use actual flow, not a grip change, to count spills. B15689 reserve only valid paid bottle contents during custody. B15688 describe aiming at the dot. B15692 AZ integration planned; B15677 closed red and excluded. B15695 plan normal play then pointer-only Leave, no L fallback.
 
 - Dec 20, 10:43 PM MT. B15642 join the two-dart guard, B15643 join the two sides of Sal's hair, B15660 join reservation of a hand across different thrown objects. Keep B15628's failing order and both baselines. B15654 cover a change of reader even before Sal asks, not a new poker rule. B15661 use the existing contact and hold, not an instant mouse command. B15665 explain a known headset failure before Sit without requesting a session. B15662 use only visible player prompts and ordinary inputs on a private stock build, not another public attempt.
 
@@ -1075,6 +1083,9 @@ His words, with the date and where they came from: this chat, or the manager quo
 - Dec 15, 2026, 9:12 PM MT, Brandon in this chat: "I’m not sure why you stopped, I’ve switched you to Astra. If you were still working on quality, let’s pause that for just a moment. Let’s build the rest of the game. Once everything’s built, we’ll come back for a quality round. Go ahead and start now and don’t stop until you’re finished" This resumes the build. No cosmetic pass now.
 
 ## Probe results
+
+- Dec 20, 10:55 PM MT. B15662 #1 driver error; [#2](https://github.com/BrandonChurch93/VR-Poker/blob/a4f93c08ab08329f947056137d4ad1abdf050f90/tests/B15662/observed/README.md) T4 WebGL2, visible desktop note, 68 transitions and 14 inputs. 11 saved checksums including nine pictures. First and final checkpoint records have distinct hashes; first ten image hashes match. No inference of speed on a headset or the public host.
+- [B15687](https://github.com/BrandonChurch93/VR-Poker/tree/a885d66b180d2b35455081256a454c545bd474ab/tests/B15687/combined) AY typecheck exit 0. Separate [layout #3](https://github.com/BrandonChurch93/VR-Poker/blob/7d156b6b2a80e6b6871345a1b308f3e936b68345/tests/B15668/final.log) 4/4. [Second pour](https://github.com/BrandonChurch93/VR-Poker/tree/91f6f1fafcf89cfaa57d3466751809528447647b/tests/B15674) 1270 then 1589; [uninterrupted pour](https://github.com/BrandonChurch93/VR-Poker/blob/65824347c21796b2311e9c8b25f388d71723ba20/tests/B15681/fixed.log) once at 1270 through release 1379 and catch 1382. [B15689 #2](https://github.com/BrandonChurch93/VR-Poker/blob/a2ad26d220efe668da6281d4db563c3310313c08/out/B15689/B15689-2.log) 13/16; 518 mL at 1391, zero first away tick 1392 and still missing on return at 5145. B15677 [25/27](https://github.com/BrandonChurch93/VR-Poker/blob/dd08b94be8c33424c1c9783008ce9cc1aa824a56/out/B15677/CLOSED.md), no restart.
 
 - Dec 20, 10:43 PM MT. [AU shaders](https://github.com/BrandonChurch93/VR-Poker/blob/ab67543a54f5a91c40e7b9d870392173e91d70d0/deliver/looks/B15636/shaders/README.md) 2/2. [B15641](https://github.com/BrandonChurch93/VR-Poker/blob/efdaf35daf6b69d7b09cf5fb2f7d381953a26bbf/deliver/looks/B15641/comparison.md) 5/5. [AW build and typecheck](https://github.com/BrandonChurch93/VR-Poker/blob/c68633eb9cc999c49d5e1ea89710722b5edaea2d/deliver/looks/B15644/README.md) passed. [AW shop](https://github.com/BrandonChurch93/VR-Poker/blob/342ecd03ae823772f417a8abb75bad7e2850cf1a/tests/B15658/README.md) two $30 orders, hair across the ante and a fresh seat, 1/1, input snapshots not physical reach. [B15650](https://github.com/BrandonChurch93/VR-Poker/blob/6824ebd1cf6b2fd3b4011bea6e38db0e08767784/deliver/looks/B15650/green.md) 3/3: dart while holding the ball bounced instead of a 24-tick overlap; later free catch and board cue unchanged.
 - [B15628 #2](https://github.com/BrandonChurch93/VR-Poker/blob/d0c4b16b2f3eafe12074ca7ca677c279fdc31001/tests/B15628/combined/fixed.log) 2/6 in 289.38 s; replacement returned keys and new grip staked once but Donnie not Vince first. [B15654 #2](https://github.com/BrandonChurch93/VR-Poker/blob/31c120890ef29753e0b3c87138b31cd14c727e2b/tests/B15654/proof/diagnostic-2.log#L21-L25) 1/2: taking keys at 9810 then changing grip reader at 9865 before offer 9984 could stake at 10124. [B15661](https://github.com/BrandonChurch93/VR-Poker/commit/1e913bee1a1f49962b09a06139202d7dffc54de9) 3/7, mouse failed where R/L worked. [B15665](https://github.com/BrandonChurch93/VR-Poker/blob/2656324ea0169aa71fe5acef9ea6358b96e36d7a/deliver/looks/B15665/README.md) 11/24 failed on first lobby hints. [B15653](https://github.com/BrandonChurch93/VR-Poker/blob/e7fa3c2ada420970349c50ed5445dc963210154a/tests/B15653/evidence/README.md) stopped before lobby. [B15664 #2](https://github.com/BrandonChurch93/VR-Poker/blob/c9d8f0c8d82eede49b79ed2f020cc823b746d916/tests/B15664/start2.log) contact guard failed after observed outflow. These are separate observations.
@@ -1470,6 +1481,8 @@ none
 
 ## Open items
 
+- Dec 20, 10:55 PM MT. Verify custody, paid beer taking, exact joined checks and pointer Leave. B15694 dark smoke tracks on T4, possible invalid edge opacity, no causal proof. B15696 no six-case keys green. B15697 no missing script command found in a static read, not a release proof. No exhausted stock replays, weakening or replacement pins. Host XR policy, physical Quest 3, grips, whole-night and freeze evidence open. No paid audio: 22 nonverbals and tape.load unresolved.
+
 - Dec 20, 10:43 PM MT. Do not rerun B15628, B15653 or the closed stock gates. No retiming or changing expected order. Verify the new input work, denial text and continuous drink contact, check normal desktop play beyond the ante. Host tracking, physical Quest 3, full regression results, contact and review stops remain open. No paid audio: 22 nonverbals and tape.load missing.
 
 - Dec 20, 10:31 PM MT. The opening wait is a live play issue; isolate time between callbacks from time spent inside them. Do not extrapolate from the accelerated night. Verify the corrected keys handling before joining, then check the integrated player. B15577 finger distance not met and exhausted. Host tracking denied; physical Quest 3 and continuous live speed unknown. No new address or public update. No paid calls; 22 nonverbals and tape.load remain.
@@ -1694,6 +1707,8 @@ none
 7. Asked Dec 4, 2026, about 2:40 PM MT (Status 106; B349, 4), ANSWERED by Brandon on Dec 4, 2026, 3:55 PM MT, as (c): he makes the models in Tripo himself from nine stand-alone pictures and sends the files back in this chat (Notes from Brandon; B356; Status 110). What follows is the question as it stood. It holds nothing: the trial runs on free open models meanwhile. Which way may the build use his Tripo subscription? (a) He adds Tripo Studio's connector (`https://msapi.tripo3d.ai/mcp`) to Perplexity as a custom connector and signs in; STATED by Tripo: it spends the Studio credits he already pays for, on a personal account. The lead recommends this. (b) He buys API credits (STATED by Tripo: Studio credits cannot be used for the API; about $0.20 to $0.40 a model) and enters the key in the secure form the lead opens, never in chat. (c) He makes the models himself in Tripo Studio from the pictures the lead attached with Status 107 (the files of Working Look 253 in one zip: front and back of each man in the multi-view box) and sends the model files back in this chat. New Dec 4, 2026, 3:18 PM MT (Status 108): the free demos shut after three shape-only meshes of Sal (STATED by the trial builder from the demo's own message: about 24 hours until its allowance returns), and no Tripo or Hugging Face credential is saved for this account and no Tripo connector is connected (MEASURED by the lead, 3:14 PM MT). So trial meshes of Vince and Donnie wait on this choice or on that day; Sal's trial and the hand-built road for all three men carry on. New fact, Dec 4, 2026, 3:46 PM MT (Status 109; B354): the free open model the trial runs on (Tencent's Hunyuan3D-2mv) may not have its output used or shown outside a territory that leaves out the European Union, the United Kingdom and South Korea (its licence, clauses 1(l) and 5(c), read by the lead), so nothing made from it can go on the public page; a generated starting point for a shipped man therefore needs his Tripo answer or another generator whose licence allows it. Tripo's own pages, read by the lead at 3:51 PM MT (STATED by Tripo): paid users hold the rights to use, modify, distribute and commercialise what they generate (https://www.tripo3d.ai/help/privacy-policy/how-to-use-tripo-models-commercially), with full commercial use and ownership of the output when the model is set to private (https://www.tripo3d.ai/product-doc/getting-started/pricing-credits); output of the free plan is not cleared for it; output may not be used to build a product that competes with Tripo's.
 
 ## Running jobs
+
+- Dec 20, 10:55 PM MT. AX B15662 #2 10:47:46 to 10:52:11, T4 stopped. B15687 AY shader from 10:52:49, 240/480 s, rough returned, film pending. B15689 #1 sparse collection, #2 baseline, #3 sole final allowed 45/90 s. B15682 #1 red, #2 test only awaiting integration. B15695 handoff 7/14 min; B15698 to B15701 read only. No lead installs, builds, tests or renders on full volumes.
 
 - Dec 20, 10:43 PM MT. B15640, B15653 T4 stopped. B15662 AX prep only from 10:42:25: install and play build 120/240 s each, driver 6/12 min, launch held for review. B15654 #1 missing objects, #2 red with safe copy, #3 final from 10:43:40, 55/110 s. B15661 #2 edit 6/12 min and run 90/180 s. B15665 #2 edit 4/8 min, run 25/50 s; source push missed promisor object, one ordinary retry. B15664 #1 test error, #2 guard red, review 4/8 min, #3 held. B15666 gate audit 5/10 min. No lead builds, installs, tests or renders on the full filesystem.
 
@@ -1937,6 +1952,8 @@ none
 [Earlier running jobs: Volume 2](journal/PROGRESS-0931-1020.md#running-jobs). [Earlier running jobs: Volume 1](journal/PROGRESS-0001-0930.md#running-jobs).
 
 ## Running agents
+
+- Dec 20, 10:55 PM MT. Lead plus nine counted. ad_guest_referee until 11:15, joined_player_operator and table_reactions_engineer 11:21, night_flow_engineer and retired shop_consequences_engineer 11:35 PM. combined_build_operator 12:15, keys_consent_referee 12:35, live_render_engineer and closure_path_referee 12:47 AM Dec 21 MT.
 
 - Dec 20, 10:43 PM MT. Lead and nine counted. Retired bottle_contact_engineer until 10:45, live_mouse_visitor through 10:46, ad_guest_referee 11:15, joined_player_operator and table_reactions_engineer 11:21, night_flow_engineer and retired shop_consequences_engineer 11:35 PM, combined_build_operator 12:15 and keys_consent_referee 12:35 AM Dec 21 MT. Separate sandboxes; proof and integration branches only.
 
@@ -2242,6 +2259,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 20, 10:55 PM MT. Status 1112 journal and clock only over b0e635348ae3bfc085a5b6c22438d1eabcac599a. [AY](https://github.com/BrandonChurch93/VR-Poker/commit/c3ed0c5b0e539faa63c50837d9c5687d6b2f0c4a) root 5281993664a58d4e42519922395698b67d2ad991, 11 paths over AX, 250 over G. No change to the public deployment.
+
 - Dec 20, 10:43 PM MT. Status 1111 journal and clock only over 1a6481f9cb54a21270206d2fe963352f80d71d28. Separate [AV](https://github.com/BrandonChurch93/VR-Poker/commit/5f8ca6abc79a6a1d99f26a72fa5d2f26dd529948), [AW](https://github.com/BrandonChurch93/VR-Poker/commit/525ae34f190d14f99b693bdf905e750771befa46), [AX](https://github.com/BrandonChurch93/VR-Poker/commit/981a624b62ec217424b41c3783741d216dd2ef9c). AX root 7e43c6d674a41e17494910ee9b562d8638404e86, three paths over AW, 245 paths over G, not deployed.
 
 - Dec 20, 10:31 PM MT. Journal and clock for Status 1110 only over 4530d02fa51db1104135d0054d0ee59534831bd4. Separate evaluation branches [AS](https://github.com/BrandonChurch93/VR-Poker/commit/3951dcf5c745f6f0b6b1adb306f50587f3d40ad5), [AT](https://github.com/BrandonChurch93/VR-Poker/commit/a296a676cf3be97013aecd6a35503bb73b7d25c0) and [AU](https://github.com/BrandonChurch93/VR-Poker/commit/e7c9f3947963f0a6cded297b02a1b16b975ea96f). AU root 69f7e8bb61f2d8b9b39dc14f1fa23bbc7500e88d, three paths over AT. No game change on main.
@@ -2462,6 +2481,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 [Earlier push log: Volume 2](journal/PROGRESS-0931-1020.md#push-log). [Earlier push log: Volume 1](journal/PROGRESS-0001-0930.md#push-log).
 
 ## Session log
+
+- Dec 20, 10:55 PM MT. Status 1112, stamp 10:55:05.726. Chat only, four AX pictures and earlier Preview 01. Next join the input and drink fixes, test the joined desktop player and review remaining gameplay blockers. ElevenLabs 25,407 of 25,000, 407 over.
 
 - Dec 20, 10:43 PM MT. Status 1111, stamp 10:43:15.463. Chat only in quiet hours, four stills and earlier Preview 01. Next verify player inputs, visible turns, physical contact boundaries and finite release gates. ElevenLabs 25,407 of 25,000, 407 over.
 
