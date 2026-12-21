@@ -24,7 +24,7 @@ import { stringJolt, type JoltRow } from "./jolt";
 import { inTheRoom, workingEnd } from "./things";
 import { USES_LOOK } from "./uses";
 import { returnAt, RETURN_SOUND, RETURNS, type ShopReturn } from "./returns";
-import { clearMarkHeld, markHeldStep, newMarkHeld, type MarkHeld } from "./markhold";
+import { clearMarkHeld, MARK_MOMENTS, markHeldStep, newMarkHeld, type MarkHeld } from "./markhold";
 import { PRINT_OUT, type PrintOut } from "./printout";
 import type { CigarState, CigarStep } from "./cigar";
 import type { ShowFeed, ShownThing } from "./showrows";
@@ -156,6 +156,12 @@ export interface ShopActionOutcome {
 
 type PlateRow = World["shop"]["full"][number];
 const MEN_MARKED = ["Sal", "Vince", "Donnie"] as const;
+
+// Shop-side eligibility only. Like the room's cigar cutoff, even an
+// untargeted squeeze puts it out; the lingering cloud does not.
+const salDoused = (marks: ShopManMarks, blast: ShopBlast | null, tick: number): boolean =>
+  (marks.frostUntil ?? -1) > tick || (marks.wetUntil ?? -1) > tick ||
+  (blast !== null && blast.since <= tick && (blast.until === null || tick < blast.until));
 const NO_LINES: readonly SpokenLine[] = [];
 const blankOrder = (): ShopOrder => ({ uid: "", item: "", tick: 0 });
 const blankHeld = (): ShopHeld => ({ uid: "", item: "", stacks: 0 });
@@ -1927,13 +1933,26 @@ export class ShopEngine {
     this.flareStruckThing = null;
     if (this.flareShown && this.tick >= this.flareShown.until + secondsToTicks(FLARE_SMOKE_CLEAR_SECONDS, this.config)) this.flareShown = null;
     shop.flare = this.flareShown ? keptRecord(this.flareShown, shop.flare) : null;
+    // Only the targeted fire changes Sal's mechanical soot base. His
+    // delayed line may extend the drawn mark, but cannot reheat the cigar.
+    const soot = this.recovery.men.Sal.sootyUntilTick;
+    const fresh = soot !== null && soot !== this.marksHeld.Sal.soot.base;
+    const emberAt = fresh ? soot - secondsToTicks(this.config.shop.sootFadeSeconds, this.config) : shop.salEmberAt;
+    const outBefore = emberAt !== undefined && salDoused(shop.marks.Sal, shop.blast, emberAt);
     const mark = this.nowMark;
     for (let i = 0; i < MEN_MARKED.length; i++) {
       const man = MEN_MARKED[i];
       const m = this.recovery.men[man];
       const held = this.marksHeld[man];
       const speaking = world.talk?.speaking ?? NO_LINES;
-      mark.frostUntil = markHeldStep(held.frost, "frost", man, m.frostedUntilTick, this.tick, secondsToTicks(this.config.shop.frostThawSeconds, this.config), speaking, this.markLinesSaid);
+      // A spray lands during Vince's dodge but raises no reply. The temper
+      // reserves G4.m15 on every accepted first blast BEFORE dispatch, even
+      // when the voice must wait. A silent re-entry makes no new reservation.
+      const silentFrost = man === "Vince" && this.temper.vinceDodgingThisHand &&
+        this.temper.lastEventTick.has("use.extinguisher.blast.vince") &&
+        !this.temper.spokenMomentsTonight.has(MARK_MOMENTS.frost.Vince);
+      mark.frostUntil = markHeldStep(held.frost, "frost", man, m.frostedUntilTick, this.tick,
+        secondsToTicks(this.config.shop.frostThawSeconds, this.config), speaking, this.markLinesSaid, silentFrost);
       mark.sootUntil = markHeldStep(held.soot, "soot", man, m.sootyUntilTick, this.tick, secondsToTicks(this.config.shop.sootFadeSeconds, this.config), speaking, this.markLinesSaid);
       mark.wetUntil = m.wetUntilTick;
       shop.marks[man] = keptRecord(mark, shop.marks[man]);
@@ -1959,6 +1978,12 @@ export class ShopEngine {
     }
     if (this.blastShown && this.blastShown.until !== null && this.tick >= this.blastShown.until + secondsToTicks(BLAST_CLOUD_CLEAR_SECONDS, this.config)) this.blastShown = null;
     shop.blast = this.blastShown ? keptRecord(this.blastShown, shop.blast) : null;
+    if (emberAt !== undefined) {
+      if (soot === null || outBefore || salDoused(shop.marks.Sal, shop.blast, this.tick) ||
+          this.tick >= emberAt + secondsToTicks(USES_LOOK.fireSeconds, this.config))
+        delete shop.salEmberAt;
+      else shop.salEmberAt = emberAt;
+    }
     shop.flashTick = this.recovery.room.lastCameraFlashTick;
     shop.bangTick = this.recovery.room.startledAtTick;
     // The launched rocket (src/shop/rocket.ts, the lead's B3662 (2)): said on the tick of the launch, kept for

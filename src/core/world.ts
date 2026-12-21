@@ -1166,6 +1166,8 @@ export interface ShopSlice {
   hair: ShopHair;
   /** First shuffle after Sal grows his hair. His head answers the event, not the later words. */
   salHairTossAt?: number;
+  /** A fire ball reached Sal's lit cigar at this tick. Absent after the pulse or any dousing. */
+  salEmberAt?: number;
   /** True while the lighter's flame is up. */
   lighterLit: boolean;
   /** Which held lighter owns that flame, when known. Absent for a script with no hand flick. */

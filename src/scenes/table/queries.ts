@@ -9,6 +9,9 @@ import { handOf } from "./cards";
 import { fanPass } from "./fan-pass";
 import { layAt, isLow } from "./things";
 import { indexClearOfWrap } from "../../hands/system";
+import { isBodied } from "../../hands/reach";
+import { HAND as SKIN, THUMB_SIDE, fingerChain, shownCurls, thumbChain } from "../../hands/skeleton";
+import { toRoom } from "../../hands/math";
 import { checkSide, reserveSide, sideFree, sideThrow } from "./side-reach";
 import { beyondSeats, cashClaimed, restoreUnseen, unseenSphere } from "./hidden-cash";
 import type { HandSide, HandState, Pose, Quat, Thing, ThingHappening, ThingsSlice, Vec3 } from "../../core/world";
@@ -1292,6 +1295,58 @@ export const readStruck = (things: ThingsSlice, id: string, grip: Pose, tick: nu
 };
 
 // ---- a push ----
+type PushWorld = (GlassHoldWorld & Partial<Pick<World, "mode" | "hands">>) | null;
+
+// Only after the old disc meets the bottle. One plane must separate the
+// entire padded hand (including the bones BETWEEN samples) from the bottle.
+// build_props.py, build_whiskey_bottle: the upper 56 mm fits in radius 16 mm;
+// the square shoulder and body fit inside 54 mm from 74 mm down. Every ring,
+// including the fillet, fits inside radius 20 mm + half the drop from the lip.
+const clearsWhiskey = (t: Thing, was: Vec3, now: Vec3, hz: number, hands: World["hands"], side: HandSide, input: HandInput): boolean => {
+  const lip = t.p[1] + halfOf(t);
+  if (!(now[1] > lip) || !t.asleep || t.where !== "table" || t.data.tip === true ||
+      !t.v.every(v => v === 0) || !t.w.every(v => v === 0) ||
+      t.q[0] !== 0 || t.q[2] !== 0 || !(Math.abs(hyp2(t.q[1], t.q[3]) - 1) < 1e-6)) return false;
+  const hand = hands[side], m = hands.more?.[side], j = input.joints;
+  if (!m?.seen || hands.autoplay || !hand.tracked || m.recovering || m.awaitingOpen || m.shown || m.chain ||
+      !input.tracked || !isBodied(input) || input.holds !== undefined || !j || j.length !== 25 * 7) return false;
+
+  // Keep a tick of room for translation and turning about the pinch point.
+  // For a fast or uncertain step use the original push, not an endpoint test.
+  const dx = now[0] - t.p[0], dz = now[2] - t.p[2], r = hyp2(dx, dz);
+  const speed = Math.max(hyp3(now[0] - was[0], now[1] - was[1], now[2] - was[2]) * hz,
+    hyp3(...m.v)) + .25 * hyp3(...m.w);
+  if (!(r > 0 && hz > 0 && speed < HAND.tipPushSpeed)) return false;
+  const nx = dx / r, nz = dz / r, travel = speed / hz;
+  const clear = (x: number, y: number, z: number, pad: number) =>
+    nx * (x - t.p[0]) + nz * (z - t.p[2]) + .5 * (y - lip) > .020 + Math.sqrt(1.25) * (pad + travel);
+
+  // The reported pads and the posed hand can disagree. Either may veto.
+  // Round the knuckles and intervening bones up to a 16 mm skin.
+  for (let i = 0; i < j.length; i += 7) {
+    const unit = j[i + 3] ** 2 + j[i + 4] ** 2 + j[i + 5] ** 2 + j[i + 6] ** 2;
+    if (!(Math.abs(unit - 1) < .001 && hyp3(j[i] - j[0], j[i + 1] - j[1], j[i + 2] - j[2]) < .25)) return false;
+    if (!clear(j[i], j[i + 1], j[i + 2], i === 0 ? SKIN.wristRadius : .016)) return false;
+  }
+  const p: Vec3 = [0, 0, 0];
+  const local = (wrist: Pose, point: Vec3, pad: number) => clear(...toRoom(wrist, point, p), pad);
+  for (const wrist of [input.wrist, hand.wrist]) {
+    if (!clear(...wrist.p, SKIN.wristRadius) || !local(wrist, SKIN.palmCollider, SKIN.palmRadius)) return false;
+    for (const watch of SKIN.watchColliders) if (!local(wrist, watch.at, watch.r)) return false;
+  }
+  const curls = shownCurls(hand.pinch, hand.curl);
+  const bone: Vec3[] = [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]];
+  for (let f = 0; f < 5; f++) {
+    if (f === 0) thumbChain(side, curls[0], m.around, bone);
+    else {
+      if (!local(hand.wrist, [THUMB_SIDE(side) * SKIN.knuckleX[f - 1] * .6, 0, SKIN.metacarpalZ], .016)) return false;
+      fingerChain(side, f, curls[f], bone);
+    }
+    for (const point of bone) if (!local(hand.wrist, point, .016)) return false;
+  }
+  return true;
+};
+
 /**
  * The flat of an empty hand moving low over the table pushes what is in front of it. The pushed thing is
  * given the hand's speed (only the part into the edge of a roll) and is then the solver's: a stack drags over the felt and stops like paper as
@@ -1303,7 +1358,7 @@ export const readStruck = (things: ThingsSlice, id: string, grip: Pose, tick: nu
  *     the speed that clears the overlap in HAND.easeTicks ticks, at most the hand's own speed and at most
  *     HAND.easeMostSpeed. From the next tick on, a hand still at it pushes it as above.
  */
-export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: string | null, tickHz: number, world?: GlassHoldWorld, tick?: number): string[] => {
+export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: string | null, tickHz: number, world?: PushWorld, tick?: number, side?: HandSide, input?: HandInput): string[] => {
   if (holds !== null) return [];
   if (!was.every(Number.isFinite) || !now.every(Number.isFinite)) return [];
   const mx = now[0] - was[0];
@@ -1329,6 +1384,8 @@ export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: strin
     const reach = HAND.pushRadiusM + (isFlat(t) ? Math.min(kindOf(t.kind).size[0], kindOf(t.kind).size[2]) / 2 : radiusOf(t));
     const far = hyp2(dx, dz);
     if (far > reach || dx * mx + dz * mz <= 0) continue;
+    if (t.kind === "whiskey_bottle" && world?.mode === "live" && world.hands && side && input?.joints &&
+        clearsWhiskey(t, was, now, tickHz, world.hands, side, input)) continue;
     // A glass a man has in his hand on this tick is not on the felt where the world keeps its rest (glasshold.ts;
     // the lead's B8358): a hand that passes over that place pushes nothing. Asked only of a glass the hand is at.
     if (world && tick !== undefined && t.kind === "glass" && carriedGlassOf(world, t, tick) !== null) continue;
