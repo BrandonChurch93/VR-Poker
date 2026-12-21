@@ -17,6 +17,11 @@ Each step ran once on December 21, 2026, Mountain Time. The .time records give s
 | [build:play](build.log) | 40 / 80 | [No failures](build.json), [clean stamp](dist.stamp.json) |
 | [Inventory](inventory.log) | 10 / 20 | 128 files, 143,879,874 bytes |
 | [Seal](seal.log) | 15 / 30 | Both private archives matched the build after extraction |
+| [Room shaders](shader.log) | 240 / 480 | Both tiers passed in one invocation, 220.90 s reported by Vitest |
+
+The mandatory stock command was npm test -- tests/room.shaders.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose. The [timing record](shader.time) brackets the entire process. Rough compiled 142 shaders and linked 71 programs, wall RGB 117/84/60. Film compiled 216 and linked 108, wall RGB 116/83/59. Each tier reported zero shader, console shader and GL errors, six print slots and one fully drawn print. This checks the clean committed code via the stock test's own temporary site, not the deployed page.
+
+After the shader check the [repeat hash](post.json) matched every path, size, file hash, the site and index digests, stamp, report and both archives. The pinned commit and clean status held. See [static review](static.md) and [initial entry sizes](entry.tsv) for the generated output.
 
 ## Identity and scope
 
