@@ -122,7 +122,7 @@ function observe(shots: Shot[], blocked = false, sibling = false) {
   expect(sounds).toEqual(shots.flatMap(s => s.result === "return"
     ? [["catch.palm", s.at], ["darts.board", s.at + 36]] : [["darts.bounce", s.at]])
     .sort((a, b) => Number(a[1]) - Number(b[1])));
-  expect(said[0].slice(0, 5)).toEqual(["line", "B12.22", 0, 0, blocked ? 300 : 30]);
+  expect(said[0].slice(0, 5)).toEqual(["line", "B12.22", 0, 12, blocked ? 312 : 42]);
   if (contacts.length === 3) {
     expect(engine.temper.vinceDodgingThisHand).toBe(true);
     expect(engine.temper.vinceConfiscatedUids).toEqual([]);
@@ -139,8 +139,8 @@ for (const blocked of [false, true]) it("miss then two returns; blocked=" + bloc
   expect.soft(r.warnings).toEqual([]);
   expect.soft(r.queue.some(t => t < 191)).toBe(false);
   expect.soft(r.said.some(s => s[1] === line && s[2] === 100)).toBe(false);
-  expect.soft(r.spoken).toEqual([[190, blocked ? 300 : 235]]);
-  expect.soft(r.said.find(s => s[0] === "line" && s[1] === line)?.[5]).toBe(3);
+  expect.soft(r.spoken).toEqual([[190, blocked ? 312 : 235]]);
+  expect.soft(r.said.find(s => s[0] === "line" && s[1] === line)?.[5]).toBe(blocked ? 3 : 153);
 });
 
 it("second miss earns H2 instead; third miss still earns the empty-hand block", () => {
@@ -150,7 +150,7 @@ it("second miss earns H2 instead; third miss still earns the empty-hand block", 
   expect(r.own).toEqual([null, null, null]);
   expect.soft(r.tokens).toEqual([false, false, false]);
   expect.soft(r.said.filter(s => s[1] === line)).toEqual([]);
-  expect.soft(r.said.some(s => s[0] === "line" && String(s[1]).startsWith("H2.") && s[5] === 3)).toBe(true);
+  expect.soft(r.said.some(s => s[0] === "line" && String(s[1]).startsWith("H2.") && s[5] === 153)).toBe(true);
 });
 
 it("reserved decision alone has no return and spends neither token", () => {
