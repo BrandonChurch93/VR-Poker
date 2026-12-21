@@ -1,0 +1,83 @@
+Mon Dec 21 10:21:44 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 7579049984 18548752384  30% /
+++ ps -o pgid= -p 1966
++ echo PGID= 1965
+PGID= 1965
++ sha=e81f0da73b5a07b8015e124b4c3e63c38ba238c3
++ export VRPOKER_REFERENCE_COPY=/home/user/workspace/out/af-ref
++ VRPOKER_REFERENCE_COPY=/home/user/workspace/out/af-ref
++ mkdir /home/user/workspace/out/af-ref
++ cp 'out/VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg' 'out/VR Poker - R4 F1 - 2400x1792.png' 'out/VR Poker - R4 F2 - 2400x1792.png' 'out/VR Poker - R4 F3 - 2400x1792.png' 'out/VR Poker - R4 L - 2400x1792.png' 'out/VR Poker - R4 P1 - 2400x1792.png' 'out/VR Poker - R4 P2 - 2400x1792.png' 'out/VR Poker - R4 P3 - 2400x1792.png' 'out/VR Poker - R4 T - 2720x1530.png' 'out/VR Poker - R4 V1 - 2720x1530.png' 'out/VR Poker - R4 V2 - 2720x1530.png' 'out/VR Poker - R4 V3 - 2720x1530.png' 'out/VR Poker - R5 H3 - 2752x1536.png' 'out/VR Poker - R5 H4 - 2752x1536.png' 'out/VR Poker - R5 H5 - 2720x1530.png' out/MANIFEST.sha256 /home/user/workspace/out/af-ref/
++ cd /home/user/workspace/out/af-ref
+++ git hash-object MANIFEST.sha256
++ test 2711c8ef8df9cac46f3d4573daa3ab9b33e768d0 = 2711c8ef8df9cac46f3d4573daa3ab9b33e768d0
++ sha256sum -c MANIFEST.sha256
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
++ git clone --no-checkout --depth=1 --single-branch --branch agent/b16169-played --filter=blob:none https://github.com/BrandonChurch93/VR-Poker.git AF
+Cloning into 'AF'...
++ cd AF
+++ git rev-parse HEAD
++ test e81f0da73b5a07b8015e124b4c3e63c38ba238c3 = e81f0da73b5a07b8015e124b4c3e63c38ba238c3
+++ git rev-parse 'HEAD^{tree}'
++ test c090a69ad1d312dec61ebeb7e6fa9be58c4710d4 = c090a69ad1d312dec61ebeb7e6fa9be58c4710d4
++ head -3
++ git cat-file -p HEAD
+tree c090a69ad1d312dec61ebeb7e6fa9be58c4710d4
+parent d801855e8157c25184f2fd7193deef620707de57
++ git sparse-checkout set --no-cone '/*' '!/*/' /src/ /config/ '/script/*.json' /sound/sounds.json /public/ /audio/FORMAT.json /parts/PARTS.json /tools/lib/ /tools/emulator/ /tools/determinism.mjs /tools/hooks/ /pipeline/blender/donnie/body.json /pipeline/blender/sal/body.json /pipeline/blender/sal/sal.json /pipeline/blender/vince/body.json /pipeline/heads/vince/presets.json
++ git checkout --detach e81f0da73b5a07b8015e124b4c3e63c38ba238c3
+HEAD is now at e81f0da B16169: regenerate both stock played indexes on AE with keys shake
++ test '!' -e references
++ sha256sum package-lock.json package.json
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
++ node -v
+v20.20.2
++ npm -v
+10.8.2
++ df -B1 .
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8220065792 17907736576  32% /
+++ df -B1 --output=avail .
+++ tail -1
++ test 17907736576 -ge 5368709120
++ npm ci --no-audit --no-fund
+
+> vr-poker@0.0.0 prepare
+> git config core.hooksPath tools/hooks 2>/dev/null || true
+
+
+added 123 packages in 6s
++ node -e 'const p=require("./package.json"),l=require("./package-lock.json");for(const k of Object.keys({...p.dependencies,...p.devDependencies})){const a=require("./node_modules/"+k+"/package.json").version;console.log(k,a);if(a!==l.packages["node_modules/"+k].version)process.exit(1)}'
+@iwsdk/core 1.1.0
+three 0.185.0
+@types/node 20.19.43
+iwer 2.9.2
+playwright-core 1.65.2
+tsx 4.23.15
+typescript 7.0.2
+vite 8.4.1
+vitest 4.1.12
+++ git status --porcelain
++ test -z ''
+
+real	0m22.559s
+user	0m11.304s
+sys	0m5.461s
+RC=0
+Mon Dec 21 10:22:06 UTC 2026
