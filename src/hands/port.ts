@@ -256,6 +256,8 @@ export interface TablePort {
    * head; a table that has no such reading leaves this out, and the tool is taken toward the middle of his head.
    */
   headEggOf?(world: Readonly<World>, man: "Donnie" | "Vince" | "Sal"): { p: Vec3; q: Quat; half: Vec3 } | null;
+  /** Translation the table would apply to this clippers pose. No write to the held prop. */
+  clipperShift?(world: Readonly<World>, side: HandSide, id: string, wrist: Pose, grip: Pose): Vec3;
   /** Proposed dart or ball flight against this tick's solids. No movement or collision events. */
   clearThrowArc?(world: Readonly<World>, shape: ThingShape, from: Vec3, velocity: Vec3, dt: number, substeps: number): boolean;
   /**

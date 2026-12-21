@@ -522,6 +522,8 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       isBodied(input) && m.seen.playByJoints !== Boolean(input.joints) &&
       (port.shape(world, st.holds)?.kind === "keys" || isClosed(input));
     st.tracked = Boolean(input?.tracked) && validPos && !replaced;
+    if (m.thingFrom?.clipperHandle && (!st.tracked || isBodied(input) || !st.holds || input.holds !== st.holds))
+      delete m.thingFrom.clipperHandle;
     const hz = Number.isFinite(ctx.clock.tickHz) && ctx.clock.tickHz > 0 ? ctx.clock.tickHz : 60;
     // Before the still-hand shortcut, and before the last step clears recovering.
     // This is the clay wrist's motion, not a measured sweep across the felt.
@@ -1218,6 +1220,23 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     const opening = liveGlass && letGo && was.holds !== null && port.shape(world, was.holds)?.kind === "glass";
     const cutBack = recovering && toward !== m.real.p && dist(kept.p, curWristP) > most - CATCH_UP_ROOM_M;
     kept = shorten(kept, offsets, (liveGlass && glass) || opening || following);
+    // Carry the hand back with the handle instead of letting the table
+    // separate them. Recheck the fingers, reach and catch-up after each move.
+    if (heldShape?.kind === "clippers" && m.thingFrom?.clipperHandle && m.thingInHand && port.clipperShift) {
+      const seat = ctx.config.seat;
+      const lean = sub(world.hands.head.p, [0, seat.eyeHeightM, seat.tableDiameterM / 2 + 0.3]);
+      const shoulder = add(shoulderOf(side, ctx.config), lean);
+      for (let pass = 0; pass < 4; pass++) {
+        const wrist = { p: tidy3(kept.p), q: tidyQ(m.real.q) };
+        const grip = { p: tidy3(toRoom(wrist, m.thingInHand.p)), q: tidyQ(qMul(wrist.q, m.thingInHand.q)) };
+        const shift = port.clipperShift(world, side, heldShape.id, wrist, grip);
+        if (len(shift) < 1e-6) break;
+        const target = add(kept.p, shift);
+        const d = sub(target, shoulder);
+        const p = len(d) > chainArm ? add(shoulder, scale(norm(d), chainArm - CATCH_UP_ROOM_M)) : target;
+        kept = shorten(keepOut(p, offsets, layout.feltY, layout.tableRadius, solids, rail), offsets, true);
+      }
+    }
     st.wrist = { p: tidy3(kept.p), q: tidyQ(m.real.q) };
     m.lag = tidy(dist(kept.p, m.real.p));
     if ((opening || following) && !kept.by && Math.hypot(kept.p[0] - m.real.p[0], kept.p[2] - m.real.p[2]) > CATCH_UP_ROOM_M) m.glassLag = true;

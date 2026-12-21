@@ -18,6 +18,8 @@ import { HAND_SIDES } from "../core/world";
 import { FAN as TABLE_FAN, FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, HAND as TABLE_HAND, LINE, ROOM, ROWS, TABLE, eyesOf, faceOf, gripPointOf, gripPoseOf, halfOf, isBrokenRoll, isFlat, isFree, isMoney, isPastLineOf, kindOf, moneySpotOf, radiusOf, spotOf, stacksWorth } from "../scenes/table";
 import * as table from "../scenes/table";
 import { fanAimIn } from "../scenes/table/fanhold";
+import { carry } from "../scenes/table/queries";
+import { headsOf } from "../scenes/table/things";
 import { carriedGlassOf } from "../scenes/table/glasshold";
 import { rocketMouth } from "../scenes/table/rocket-bottle";
 import { glassArms } from "./glass-arms";
@@ -839,6 +841,16 @@ export const realTablePort = (): TablePort => {
     emptyBowlAt: (world, at, side) => {
       const bowl = table.peanutBowlAt(world.things, Array.isArray(at) ? at : gripPointOf(at), side);
       return bowl?.data.peanutsLeft === 0 ? bowl.id : null;
+    },
+    clipperShift: (world, side, id, wrist, grip) => {
+      const source = world.things.list.find(t => t.id === id);
+      if (source?.kind !== "clippers") return [0, 0, 0];
+      // carry writes p, q and the round-the-head history. Give it a private
+      // clippers row, including on pickup before the table has assigned it.
+      const row = { ...source, heldBy: side, data: { ...source.data } };
+      const step = dist(gripPointOf(wrist), world.things.handWas[side].p);
+      carry({ ...world.things, list: [row] }, id, side, grip, headsOf(world.men), step);
+      return sub(row.p, grip.p);
     },
     aimOf: (world, id) => {
       const t = world.things.list.find((x) => x.id === id);

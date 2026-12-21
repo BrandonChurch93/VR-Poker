@@ -1616,7 +1616,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const shape = held(world, h);
     if (!shape) return next;
     if (shape.kind === "boombox") next = liftAtRail(world, side, h, shape, next, q, top);
-    const inHand = shape.kind === "roll" && shape.rollHalf && world.hands[side].holds === shape.id
+    const inHand = (shape.kind === "roll" && shape.rollHalf || shape.kind === "clippers" && world.hands.more[side].thingFrom?.clipperHandle) && world.hands[side].holds === shape.id
       ? world.hands.more[side].thingInHand?.p ?? carriedAt(gripFor(side, shape))
       : carriedAt(gripFor(side, shape));
     const was = add(h.p, rot(h.q, inHand));
@@ -1938,7 +1938,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     }
     const middle = add(S, scale(u, Math.max(0, t)));
     // the thing in the hand as the hands' system has it now, in the wrist's own frame; it leads the hand to him
-    const inHand = rot(qConj(now.wrist.q), sub(shape.p, now.wrist.p));
+    const more = world.hands.more[side];
+    const rear = shape.kind === "clippers" && more.thingFrom?.clipperHandle && more.thingInHand;
+    const inHand = rear ? rear.p : rot(qConj(now.wrist.q), sub(shape.p, now.wrist.p));
     if (!(len(inHand) > 1e-6)) return null;
     // (a bottle keeps the turn it is carried or tipped with: BROUGHT_STANDING)
     const q = BROUGHT_STANDING.includes(shape.kind) ? base.q : tidyQ(qMul(qArc(norm(rot(base.q, inHand)), u), base.q));
@@ -2024,7 +2026,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const out = man ? broughtOut(world, man) : null;
     if (!out) return next;
     // the thing's middle as this wrist carries it (the thing in the hand as the hands' system has it now)
-    const mid = add(next, rot(q, rot(qConj(now.wrist.q), sub(shape.p, now.wrist.p))));
+    const more = world.hands.more[side];
+    const rear = shape.kind === "clippers" && more.thingFrom?.clipperHandle && more.thingInHand;
+    const mid = add(next, rot(q, rear ? rear.p : rot(qConj(now.wrist.q), sub(shape.p, now.wrist.p))));
     if (out(mid)) return next;
     const way = sub(shoulderNow(side, c), mid);
     if (!(len(way) > 1e-6)) return next;

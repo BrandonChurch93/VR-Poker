@@ -1280,13 +1280,18 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
           // Sal's bald top from his sides, or his sides from his bald top, likewise (./clipzone.ts; B11136).
           // Clippers that are only near him (HEAD_REACH_M) cut nothing: B3301 (4).
           const centreZone = man !== null ? zoneOf(man, world, here) : null;
-          const atHair = man !== null && centreZone !== null && (centreZone === "mustache" || atHairOf(world, man, here));
+          const centrePass = man !== null && centreZone !== null && (centreZone === "mustache" || atHairOf(world, man, here));
           // The gate and all motion measurements stay at the held centre.
           // Only the paint and the side of an accepted cut use the teeth.
-          const face = atHair && man === "Sal" && world.shop?.hair?.salBald &&
+          const face = centrePass && man === "Sal" && world.shop?.hair?.salBald &&
             (centreZone === "skin" || centreZone === "sides") && mem.on.has(id)
             ? salToothContact(world, here, heldPose(side, thing), world.hands.more?.[side]?.thing) : null;
           const zone = face?.zone ?? centreZone;
+          // Veto only: never use the tooth to acquire a man or grant a
+          // different zone. The table may have moved the prop after hands.
+          const rear = world.hands.more?.[side]?.thingFrom?.clipperHandle;
+          const atHair = centrePass && (!rear || (settled && thing.heldBy === side && thing.where === "hand" &&
+            man !== null && zone !== null && toothInZone(world, man, zone, thing, here, face?.own)));
           const cameToHair = atHair && !mem.zoneAt.has(id);
           const was = mem.zoneAt.get(id);
           const toOtherPart = atHair && man !== null && zone !== null && was !== undefined && toAnotherPart(man, was, zone);
@@ -1750,6 +1755,47 @@ const clipSize = kindOf("clippers").size;
 const clipMM = clipSize[2] / 103;
 export const CLIPPERS_FACE_M: Vec3 = [-1.5 * clipMM, 9 * clipMM - clipSize[1] / 2, clipSize[2] / 2];
 export const CLIPPERS_HALF_THICKNESS_M = 3 * clipMM;
+
+// Check the same 13 x 3 metal face grid as salToothContact, but in the
+// final carried pose. No blade allowance on the head or on either box.
+const toothInZone = (world: Readonly<World>, man: ManName, zone: ClippersZone, pose: Pose, here: Vec3, face?: Vec3): boolean => {
+  const h = drawnHeadOf(world, man, here);
+  if (!h || h === FAR) return false;
+  const centre = face ?? inHeadsAxes(h, here);
+  const boxAt = (a: Vec3, box: typeof DONNIE_MULLET_BOX_M | typeof DONNIE_MUSTACHE_BOX_M) =>
+    a.every((v, i) => {
+      const n = v + donnieHead.middleOwn[i]! - (i === 2 ? DONNIE_HEAD_NODE_Z_M : 0);
+      return n >= box.min[i]! && n <= box.max[i]!;
+    });
+  const third = (a: Vec3) => {
+    const { min, max } = DONNIE_MULLET_BOX_M;
+    const dx = a[0] + donnieHead.middleOwn[0]! - (min[0] + max[0]) / 2;
+    return Math.abs(dx) < (max[0] - min[0]) / 6 ? 1 : dx < 0 ? 2 : 4;
+  };
+  for (let x = -6; x <= 6; x++) for (let y = -1; y <= 1; y++) {
+    const at = add(pose.p, rot(pose.q, add(CLIPPERS_FACE_M, [x / 6 * CLIPPERS_HALF_EDGE_M, y * CLIPPERS_HALF_THICKNESS_M, 0])));
+    const a = inHeadsAxes(h, at);
+    if (zone === "mustache") {
+      if (boxAt(a, DONNIE_MUSTACHE_BOX_M)) return true;
+      continue;
+    }
+    const inside = outOfHead(h, at, 0) <= 1;
+    if (zone === "mullet") {
+      if (third(a) === third(centre) && (boxAt(a, DONNIE_MULLET_BOX_M) || (inside && hairAt(man, "hair", a, h.halfM)))) return true;
+    } else if (inside) {
+      const kind = man !== "Sal" ? "hair" : world.shop.hair.salBald ? "grey" : "grown";
+      if (hairAt(man, kind, a, h.halfM)) {
+        if (zone === "hair" && vincePatchAt(a, h.halfM) === vincePatchAt(centre, h.halfM)) return true;
+        if (zone === "sides" && a[0] * centre[0] > 0) return true;
+        if (zone === "newhair" && grownPatchAt(a, h.halfM) === grownPatchAt(centre, h.halfM)) return true;
+      } else if (zone === "skin" || zone === "bald") {
+        const bald = man === "Sal" && world.shop.hair.salBald && salsPartAt(a, h.halfM) === "bald";
+        if (bald === (zone === "bald")) return true;
+      }
+    }
+  }
+  return false;
+};
 
 // B11140: skin must not take grey off. Resolve a disagreement only when
 // the actual cutting end enters the head from outside and the face reads
