@@ -6,6 +6,8 @@
 // kit/13-SHOP.md) driven 100% by real player hands (cardHands fingertip taps on the house card + scriptedHands
 // grab and aim/work on the served item), with ZERO injected `shop.buy:` or `shop.use:` presses.
 // Existing presets in src/capture/presets.ts and their event times/guarantees are left completely untouched.
+// If a shipped voice runs beyond the regular end, keep stepping the same night for up to six seconds.
+// The receipt then includes voiceTail. An unfinished tail or new purchase/use fails the job.
 //
 // Draw any generated take with unmodified tools/clip.mjs:
 //   node tools/clip.mjs --take <file.take.json> --view eyes --tier rough --format preview --captions --shipped
@@ -191,6 +193,54 @@ export const phase6TimingOf = (take, { read, secondsOf, unavailable }) => {
     if (fileEnd > take.ticks) beyondTake.push({ id: row.id, fileEnd, takeEnd: take.ticks });
   }
   return { lineTiming: { ...timing, unavailable, beyondTake }, faults };
+};
+
+// Only an already-started file past the original frame edge opens this window.
+// Use the original recordings of starts, not the rounded world ends or just the
+// rows still speaking. The last step of any frame can itself start another file.
+export const finishPhase6VoiceTail = ({
+  ticks, startTick, clock, talk, secondsOf, roomReverbSeconds, duckSeconds, step, shopState,
+}) => {
+  const hz = clock.tickHz;
+  const frame = hz / clock.captureFps;
+  if (!Number.isSafeInteger(frame) || frame < 1 || ticks % frame) throw new Error("Expected a whole capture frame");
+  let cursor = 0, fileEnd = 0;
+  const observe = () => {
+    while (cursor < talk.length) {
+      for (const row of talk[cursor++][1].started) {
+        const seconds = secondsOf(row.lineId);
+        if (Number.isFinite(seconds) && seconds > 0) fileEnd = Math.max(fileEnd, row.startTick - startTick + seconds * hz);
+      }
+    }
+  };
+  observe();
+  if (fileEnd <= ticks) return null;
+
+  // Same room + duck allowance as Phase 7. No extra whole-second padding.
+  const cushion = Math.ceil((roomReverbSeconds + duckSeconds) * hz);
+  const cap = 6 * hz;
+  const originalEnd = ticks;
+  const faults = [];
+  const before = shopState();
+  const eventCount = before.events.length;
+  const orders = s => JSON.stringify([s.shop.orders, s.shop.bought]);
+  const initialOrders = orders(before);
+  while (ticks < fileEnd + cushion && ticks + frame <= originalEnd + cap && !faults.length) {
+    for (let i = 0; i < frame; i++) {
+      step();
+      ticks++;
+      const state = shopState();
+      const extra = state.events.slice(eventCount).find(d => /^(buy|use)\./.test(d.event));
+      if (!faults.length && (extra || state.shop.spends.length || orders(state) !== initialOrders ||
+          state.happenings.some(e => e.kind === "money_spent"))) {
+        faults.push(`Voice tail tick ${ticks}: unexpected ${extra?.event ?? "payment or order change"}`);
+      }
+    }
+    observe();
+  }
+  const capHit = ticks < fileEnd + cushion && ticks + frame > originalEnd + cap;
+  if (capHit) faults.push(`Voice tail cap reached at ${ticks}: file and cushion need ${fileEnd + cushion} ticks`);
+  return { originalEnd, waitedTicks: ticks - originalEnd, fileEnd, cushion, cap, capHit, faults };
 };
 
 /** Builds one Phase 6 real player-hand take and returns { take, text, measures }.
@@ -388,6 +438,17 @@ export const buildPhase6Take = async (shotName, { seed = null, checkSound = fals
   const tpf = clock.tickHz / clock.captureFps;
   while (t % tpf !== 0) stepHeld();
 
+  let voiceTail = null;
+  if (list) {
+    const { TUNING } = await fromSrc("sound", "tuning.ts");
+    voiceTail = finishPhase6VoiceTail({
+      ticks: t, startTick: night.startTick, clock, talk: slices.talk, secondsOf: timing.secondsOf,
+      roomReverbSeconds: config.mix.roomReverbSeconds, duckSeconds: TUNING.duckSeconds,
+      step: stepHeld,
+      shopState: () => ({ shop: world.shop, events: set.shop.dispatchedEvents(), happenings: world.game.happenings }),
+    });
+  }
+
   const events = set.shop.dispatchedEvents().slice(eventsBefore).map((d) => d.event);
   const marksSnapshot = JSON.parse(JSON.stringify(world.shop.marks));
   let maxMarkUntil = null;
@@ -420,6 +481,7 @@ export const buildPhase6Take = async (shotName, { seed = null, checkSound = fals
   };
 
   const { lineTiming, faults } = phase6TimingOf(take, timing);
+  if (voiceTail) faults.push(...voiceTail.faults);
   let soundCheck = null;
   if (checkSound) {
     const m = mixTake(take, config, { fromTick: 0, ticks: t, shipped: true });
@@ -490,6 +552,7 @@ export const buildPhase6Take = async (shotName, { seed = null, checkSound = fals
     thingsSliceChanges: slices.things.length,
     linesSaid: world.talk.said - saidBefore,
     lineTiming,
+    ...(voiceTail ? { voiceTail } : {}),
     events,
     soundEvents: world.sound.events.length,
     cardSkipped: [...cardSrc.skipped],
@@ -529,6 +592,7 @@ export const run = async (argv) => {
       `boughtTick=${measures.boughtTick}, servedTick=${measures.servedTick}, heldTicks=${measures.heldTicks}, ` +
       `useTick=${measures.useTriggeredTick}, goneByTick=${measures.recoveredTick}, lines=${measures.linesSaid}, events=[${measures.events.join(", ")}]` +
       `, ${lt.timed}: ${lt.fromFiles}/${lt.rows} file lengths, ${lt.noFile.length} untimed starts, ${lt.beyondTake.length} files extend past take` +
+      (measures.voiceTail ? `, voice tail +${measures.voiceTail.waitedTicks}/${measures.voiceTail.cap} ticks` : "") +
       `, reach of the arm ${measures.reach.armM} m: led wrist ${measures.reach.ledMostM} m; left ${measures.reach.left.mostM} m (tick ${measures.reach.left.tick}, ${measures.reach.left.ticksPastArm} ticks past the arm), ` +
       `right ${measures.reach.right.mostM} m (tick ${measures.reach.right.tick}, ${measures.reach.right.ticksPastArm} ticks past); eyes moved ${measures.reach.eyesMovedM} m` +
       (measures.soundCheck ? `, shippedSound=${measures.soundCheck.used}/${measures.soundCheck.used + measures.soundCheck.missing} (${measures.soundCheck.lufs} LUFS)` : "") +
