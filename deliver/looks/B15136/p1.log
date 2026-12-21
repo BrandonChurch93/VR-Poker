@@ -1,0 +1,42 @@
+Mon Dec 21 01:56:13 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 18157670400 7970131968  70% /
+bd7429fe5fb74ce0b8ddab7e9e01f48d2ab6e830
+44283b4339146ba82c2595f4700f94c8af5a1e88
+nice -n 19 node_modules/.bin/vitest run --project unit tests/B15136/fallen.test.ts --maxWorkers=1 --reporter=verbose --no-color
+ RUN  v4.1.12 .
+stdout | tests/B15136/fallen.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+stdout | tests/B15136/fallen.test.ts > a fallen, unreachable can stays watched; compare the first unseen hand boundary
+delivery 921 [ 0.22, 0.8275, 0.13 ] [ 0.21483370471250154, 0.9247454606354827, 0.21336341409878043 ] 0.4701267866884458
+pickup 1007 bought.1 [ 0.22, 0.8275001, 0.13 ] 0.4701267866884458
+launch {"watch":true,"launch":1071,"stroke":[0.18899811560693644,0.16477657803468215,0.06397264739884392],"p":[0.4495926874556201,1.1163830587499999,0.6826010726987829],"v":[2.1255200911369103,1.690236525,0.7194523975664521],"arm":0.4701267866884458,"maxLean":0.26}
+settled {"settled":1144,"p":[2.2865066937182212,0.0875,1.3043652194785642],"clear":2.2332542810909333,"outside":true,"radius":0.09575359001102778,"where":"floor","data":{"rest":6,"on":"floor","bought":"bought.1","item":"hairspray","orderN":0,"orderOf":1,"stepX":0,"stepZ":0,"path":false,"pathT0":841,"pathFly":62,"pathSlide":17,"fromX":0.19101825004738598,"fromY":0.9275,"fromZ":-0.5248183287089299,"landX":0.2169048844364865,"landZ":0.0600684601939261,"toX":0.22,"toZ":0.13,"arc":0.090255124374614,"fromYaw":0,"toYaw":0,"toFaceUp":true,"turns":0,"pathThen":"","tip":false,"atRail":false,"lastLandTick":1119,"lastLandOn":"floor","leftTable":true},"contacts":[{"what":"landed","id":"bought.1","at":[1.8396050374862993,0.0875,1.1530966102599634],"speed":4.768013475000004,"on":"floor","tick":1111},{"what":"landed","id":"bought.1","at":[2.0769897998227895,0.0875,1.2334473145985794],"speed":0.6745479787499994,"on":"floor","tick":1119},{"what":"left_table","id":"bought.1","at":[2.0769897998227895,0.0875,1.2334473145985794],"speed":1.4169671794875973,"on":"floor","tick":1119}]}
+CAN36 {"watch":true,"launch":1071,"settled":1144,"p":[2.2865066937182212,0.0875,1.3043652194785642],"clear":2.2332542810909333,"outside":true,"arm":0.4701267866884458,"maxLean":0.26,"can":"floor","loose":[{"uid":"bought.1","itemId":"hairspray","spawnedAtTick":920,"inView":true,"onTable":false,"confiscatedByVince":false,"broken":false,"flags":{}}],"listed":true,"firstGap":5673,"gaps":120,"hidden":0,"visibleError":2.5568888569748866e-7,"gone":-1,"debits":[20],"antes":[1234,6047],"folds":[2150],"ended":[5672],"turn":6903,"money":16,"physical":16,"events":["buy.card","buy.hairspray"]}
+delivery 921 [ 0.22, 0.8275, 0.13 ] [ 0.21483370471250154, 0.9247454606354827, 0.21336341409878043 ] 0.4701267866884458
+pickup 1007 bought.1 [ 0.22, 0.8275001, 0.13 ] 0.4701267866884458
+launch {"watch":false,"launch":1071,"stroke":[0.18899811560693644,0.16477657803468215,0.06397264739884392],"p":[0.4495926874556201,1.1163830587499999,0.6826010726987829],"v":[2.1255200911369103,1.690236525,0.7194523975664521],"arm":0.4701267866884458,"maxLean":0.26}
+settled {"settled":1144,"p":[2.2865066937182212,0.0875,1.3043652194785642],"clear":2.2332542810909333,"outside":true,"radius":0.09575359001102778,"where":"floor","data":{"rest":6,"on":"floor","bought":"bought.1","item":"hairspray","orderN":0,"orderOf":1,"stepX":0,"stepZ":0,"path":false,"pathT0":841,"pathFly":62,"pathSlide":17,"fromX":0.19101825004738598,"fromY":0.9275,"fromZ":-0.5248183287089299,"landX":0.2169048844364865,"landZ":0.0600684601939261,"toX":0.22,"toZ":0.13,"arc":0.090255124374614,"fromYaw":0,"toYaw":0,"toFaceUp":true,"turns":0,"pathThen":"","tip":false,"atRail":false,"lastLandTick":1119,"lastLandOn":"floor","leftTable":true},"contacts":[{"what":"landed","id":"bought.1","at":[1.8396050374862993,0.0875,1.1530966102599634],"speed":4.768013475000004,"on":"floor","tick":1111},{"what":"landed","id":"bought.1","at":[2.0769897998227895,0.0875,1.2334473145985794],"speed":0.6745479787499994,"on":"floor","tick":1119},{"what":"left_table","id":"bought.1","at":[2.0769897998227895,0.0875,1.2334473145985794],"speed":1.4169671794875973,"on":"floor","tick":1119}]}
+CAN36 {"watch":false,"launch":1071,"settled":1144,"p":[2.2865066937182212,0.0875,1.3043652194785642],"clear":2.2332542810909333,"outside":true,"arm":0.4701267866884458,"maxLean":0.26,"can":"floor","loose":[{"uid":"bought.1","itemId":"hairspray","spawnedAtTick":920,"inView":false,"onTable":false,"confiscatedByVince":false,"broken":false,"flags":{}}],"listed":true,"firstGap":5673,"gaps":120,"hidden":120,"visibleError":4.914074819800871,"gone":-1,"debits":[20],"antes":[1234,6047],"folds":[2150],"ended":[5672],"turn":6903,"money":16,"physical":16,"events":["buy.card","buy.hairspray"]}
+ × |unit| tests/B15136/fallen.test.ts > a fallen, unreachable can stays watched; compare the first unseen hand boundary 47504ms
+   → expected 'floor' to be 'away' // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |unit| tests/B15136/fallen.test.ts > a fallen, unreachable can stays watched; compare the first unseen hand boundary
+AssertionError: expected 'floor' to be 'away' // Object.is equality
+Expected: "away"
+Received: "floor"
+ ❯ tests/B15136/fallen.test.ts:182:22
+    180|   expect(unseen.p).toEqual(watched.p);
+    181|   expect(unseen.launch).toBe(watched.launch);
+    182|   expect(unseen.can).toBe("away");
+       |                      ^
+    183|   expect(unseen.loose).toHaveLength(0);
+    184| },160000);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  01:56:17
+   Duration  62.71s (transform 12.57s, setup 0ms, import 14.64s, tests 47.68s, environment 0ms)
+real	1m7.782s
+user	0m36.004s
+sys	0m1.738s
