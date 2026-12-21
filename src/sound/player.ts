@@ -40,6 +40,9 @@ type Bus = "voice" | "effects" | "beds" | "radio";
 const movingSource = (source: string | null) =>
   source?.startsWith("thing:") || source?.startsWith("hand:") ? source : null;
 
+const streetSiren = (row: SoundEvent) =>
+  row.kind === "sound" && !row.loop && row.id === "street.siren_pass" && row.key === row.id;
+
 // A set with no named source keeps following the same hand or thing, even if it gives a position.
 const changedRow = (play: SoundEvent, change: SoundEvent): SoundEvent => ({
   ...play, gain: change.gain, rate: change.rate, at: change.at ?? play.at, source: change.source ?? play.source,
@@ -836,7 +839,11 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
       source.loopEnd = loop ? to : 0;
       offset = from + (to > from ? into % (to - from) : 0);
     } else {
-      if (Math.max(behind, into) >= buffer.duration) {
+      // A siren can arrive here after a file wait as well as a late draw.
+      // Never seek into decoder padding after the listed pass has ended.
+      const passSeconds = streetSiren(row) ? loader.pieces(row.id)[pieceIndexOf(row)]?.seconds ?? 0 : 0;
+      const end = passSeconds > 0 ? Math.min(passSeconds, buffer.duration) : buffer.duration;
+      if (Math.max(behind, into) >= end) {
         for (const n of [source, ...nodes]) n.disconnect();
         countLate(row, "past the file's end", Math.max(behind, into), buffer.duration);
         return true;
@@ -902,7 +909,8 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
     // Never round away elapsed ticks on a return, even within the first-frame grace.
     const late = bookmark !== undefined || lateTicks / clock.tickHz > TUNING.lateSeconds;
     const long = row.loop || row.kind === "music" || row.kind === "line";
-    if (late && !long) {
+    // Join a moving siren in progress: the table is still waiting for it to pass.
+    if (late && !long && !streetSiren(row)) {
       countLate(row, "came too late", ((row.offsetTicks + lateTicks) / clock.tickHz) * row.rate, null);
       return;
     }
@@ -1089,7 +1097,14 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
     if (kept) givenUp.set(row.key, changedRow(kept, row));
     if (!v) return;
     const seconds = row.fadeTicks / clock.tickHz;
-    ramp(v.gain.gain, row.gain * v.level, seconds);
+    // The street repeats the same level on each pan. A queued position update
+    // must not cancel the short rise on a seek, even across audio quanta.
+    const rise = lines.get(v.gain.gain);
+    const panDuringRise = v.into > 0 && streetSiren(v.row) && streetSiren(row) &&
+      row.action === "set" && row.at !== null && seconds === 0 && row.gain === v.row.gain && row.rate === v.row.rate &&
+      rise?.from === 0 && rise.to === row.gain * v.level && rise.start < v.startedAt + TUNING.stopFadeSeconds &&
+      rise.end === rise.start + TUNING.stopFadeSeconds && audio.currentTime < rise.end;
+    if (!panDuringRise) ramp(v.gain.gain, row.gain * v.level, seconds);
     ramp(v.source.playbackRate, row.rate, seconds);
     if (row.at && v.panner) place(v.panner, row.at);
     v.row = changedRow(v.row, row);
