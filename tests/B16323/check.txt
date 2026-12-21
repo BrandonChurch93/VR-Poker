@@ -1,0 +1,22 @@
+Mon Dec 21 11:49:24 UTC 2026
+15 MANIFEST.sha256
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8809111552 17318690816  34% /
+Mon Dec 21 11:49:24 UTC 2026
+15 MANIFEST.sha256
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8811036672 17316765696  34% /
+{"file":"joined","frames":8016000,"fmt":[1,2,48000,16],"bytes":32064044,"sha256":"f7cc74dbffdddfaaec13a4a93ccbbe7363f45e716ee109006c50c39890289045","pcmSHA256":"0d98ce958de83f875ab481f6eaaec39061422e6489a03a06956d64a0564a8641"}
+{"file":"previous","frames":8016000,"fmt":[1,2,48000,16],"bytes":32064044,"sha256":"9baf894ee670bf7f201a804976269855b69c7e49400f9265c318bb0e04f80fb5","pcmSHA256":"08c1a5874bde669358ca88bd563dc2a4b4421d45a69322fa9f1f8a9c43901f97"}
+{"file":"exchange","frames":480000,"fmt":[1,2,48000,16],"bytes":1920078,"sha256":"03361eb810a1205818e5ae3a0b61b08b8a6bd66c691102ef7154e42fd6a89157","pcmSHA256":"0f428e4cb0064e2ef69662bc51b10a36079891483b63de947bb8df21dd534323"}
+EXACT: all 480000 excerpt frames identical to joined frames [192000,672000)
+{"used":116,"checks":{"truePeak":true,"program":true,"voiceOverRest":true,"everyLineOverRest":true,"songsAfterBand":true},"lufs":-19.21,"peak":-1.01,"gap":13.82,"listener":"the take's head, oriented by head.q where valid, otherwise facing -z"}
+{"label":"whole","from":0,"to":167,"frames":8016000,"changed":8013746,"first":0,"last":8015995,"changedLR":[7929623,7932646],"maxDeltaLSB":[18337,21890],"deltaRMSdBFS":[-38.5334142158235,-36.7494927801898]}
+{"label":"excerpt","from":4,"to":14,"frames":480000,"changed":479902,"first":192000,"last":671999,"changedLR":[477588,476708],"maxDeltaLSB":[9513,11235],"deltaRMSdBFS":[-33.45322095332048,-32.975671482491975]}
+{"label":"E1.19","from":5.317,"to":7.197,"frames":90240,"changed":90239,"first":255216,"last":345455,"changedLR":[90154,90143],"maxDeltaLSB":[8935,11235],"deltaRMSdBFS":[-28.960691520540614,-26.93470169752256]}
+{"label":"E1.20","from":7.4,"to":9.7,"frames":110400,"changed":110398,"first":355200,"last":465599,"changedLR":[110178,110231],"maxDeltaLSB":[9513,7399],"deltaRMSdBFS":[-31.360212033459327,-33.48994423080852]}
+{"label":"E1.21","from":9.9,"to":11.94,"frames":97920,"changed":97879,"first":475200,"last":573119,"changedLR":[97108,96365],"maxDeltaLSB":[1212,1545],"deltaRMSdBFS":[-49.679898633962225,-49.669577487715486]}
+PASS
+64b7b2c0d9c0abf4fa1de7673f2e86c030f2542f
+7027233c73daaf8ae853ef85435d0037a2fbe0ec
+Mon Dec 21 11:49:26 UTC 2026
