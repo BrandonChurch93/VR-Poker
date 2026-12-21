@@ -25,6 +25,12 @@ for (const side of sides) set(device.controllers[side], { p: opening[side], q: i
 
 const inputs = [], requests = [], events = [], offsets = {};
 let session, seat, stackId, gate;
+// Opt-in observation only: keep the initial visit's player-only event stream
+// distinct so that all its one-call assertions remain in force.
+let seats;
+const cardKey = t => t.id + ":" + t.data.rank + t.data.suit;
+const localHand = cards => cards.filter(c => c.data.seat === "You" &&
+  c.data.spot !== "deck" && c.data.spot !== "discards").map(cardKey).sort();
 const ask = navigator.xr.requestSession.bind(navigator.xr);
 navigator.xr.requestSession = async (mode, options) => {
   requests.push({ mode, options, active: navigator.userActivation.isActive });
@@ -61,6 +67,12 @@ const snapshot = () => {
     tracked: sides.map(s => w.hands[s].tracked), closed: sides.map(s => w.hands[s].pinch),
     ledger: w.game.view && ledger(w), deck: cards.length, identities: new Set(cards.map(c => c.id)).size,
     faces: new Set(cards.map(c => c.data.rank + ":" + c.data.suit)).size,
+    ...(seats && {
+      seats, deckMap: cards.map(cardKey).sort(), localHand: localHand(cards),
+      controllerButtons: xr.on ? Array.from(session.inputSources, s => ({
+        side: s.handedness, trigger: s.gamepad?.buttons[0]?.value, squeeze: s.gamepad?.buttons[1]?.value,
+      })) : [],
+    }),
     stack: t && { id: t.id, p: t.p, held: t.heldBy, spot: t.data.spot, owner: t.owner, asleep: t.asleep,
       across: Math.hypot(t.p[0], t.p[2]) < LINE.radius },
     events, requests, inputs,
@@ -77,6 +89,8 @@ function advance(count, until) {
       if (gate) check(JSON.stringify(ledger(w)) === gate, "unpaid decision changed without fresh input");
     }
     for (const e of w.game.happenings) {
+      if (seats && ["move", "turn_started", "betting_round_ended", "draw_turn_started"].includes(e.kind))
+        seats.push(structuredClone(e));
       if ((e.seat === "You" && ["ante_paid", "turn_started", "move", "cards_swapped"].includes(e.kind)) ||
           ["move_refused", "money_spent", "stacks_returned"].includes(e.kind)) events.push(structuredClone(e));
     }
@@ -177,6 +191,7 @@ async function leave() {
 }
 window.visit15516 = {
   pump: () => pump.step(), calibrate, snapshot, reach, releaseAnte, advance, leave,
+  recordSeats: () => { seats = []; },
   guard: on => { gate = on ? JSON.stringify(ledger(world())) : null; },
   stereo: () => { const image = game().headset.still(); pump.step(); return image; },
 };
