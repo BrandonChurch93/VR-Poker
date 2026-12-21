@@ -258,10 +258,29 @@ const landsWet = (from: Thing, x: number, z: number, litres: number, tick: numbe
   from.data[at.t] = tick;
 };
 
-/**
- * One tick of every vessel with drink behind its mouth. `world`, when given, is read for the player's head
- * alone: what leaves a vessel in his hand at his mouth is drunk, and then nothing falls.
- */
+// The shop asks after the table steps. On the first tick stepBought sets
+// the bottle away, Vince's row still says away:false; the shop confirms it
+// later that tick. Freeze the neck in place, not a second copy of the drink.
+function keptBottle(t: Thing, neck: number, tick: number, world?: Readonly<World>): boolean {
+  const shop = world?.shop, { id, data } = t;
+  const item = t.kind === "beer_bottle" ? "beer" : t.kind === "whiskey_bottle" ? "whiskey_bottle" : null;
+  if (!item || t.where !== "away" || t.heldBy !== null || t.owner !== "You" ||
+      data.bought !== id || data.item !== item || !/^bought\.[1-9]\d*$/.test(id) ||
+      data.broken || data.sealed || data.path || !placed(t) ||
+      typeof data.fill !== "number" || !Number.isFinite(data.fill) || data.fill < 0 || data.fill > 1 ||
+      !Number.isFinite(neck) || neck > (1 - data.fill) * litresOf(t.kind) + 1e-12 ||
+      !Number.isSafeInteger(tick) || !shop || !Array.isArray(shop.kept) || !Array.isArray(shop.bought)) return false;
+  const rows = shop.kept.filter(k => k?.id === id), k = rows[0];
+  const orders = shop.bought.filter(b => b?.uid === id), order = orders[0];
+  if (rows.length !== 1 || !k || k.man !== "Vince" || !Number.isSafeInteger(k.since) || k.since >= tick ||
+      (k.dueAt !== undefined && (!Number.isSafeInteger(k.dueAt) || k.dueAt < k.since)) ||
+      orders.length !== 1 || !order || order.item !== item || !Number.isSafeInteger(order.tick) ||
+      order.tick < 0 || order.tick > k.since) return false;
+  return k.away === true || (k.away === false && k.since === tick - 1 &&
+    Array.isArray(shop.taken) && shop.taken.includes(id));
+}
+
+/** One tick of every vessel with drink behind its mouth. The world supplies the player's head and Vince's custody. */
 export const stepPours = (things: ThingsSlice, tick: number, tickHz: number, world?: Readonly<World>): void => {
   const gapTicks = Math.round(POUR.gapSeconds * tickHz);
   const visitTicks = Math.round(POUR.visitSeconds * tickHz);
@@ -279,7 +298,7 @@ export const stepPours = (things: ThingsSlice, tick: number, tickHz: number, wor
     const had = t?.data?.neck;
     if (typeof had !== "number" || !(had > 0)) continue;
     if (!isOpen(t)) {
-      t.data.neck = 0;
+      if (!keptBottle(t, had, tick, world)) t.data.neck = 0;
       continue;
     }
     const size = litresOf(t.kind);
