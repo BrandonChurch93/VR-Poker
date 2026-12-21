@@ -1,0 +1,197 @@
+{
+  "build": {
+    "stock": {
+      "sourceFiles": 3821,
+      "members": 3820,
+      "probes": 2,
+      "opus": 946,
+      "mp3": 946,
+      "timing": 1270,
+      "faces": 657,
+      "binaryPacks": 21,
+      "imageFiles": 29,
+      "imageHash": "acbe6126fd094c9c39262085c84411ce7779f5391763c0ec90cbff56aae5d3ea"
+    },
+    "A": {
+      "sourceFiles": 3846,
+      "members": 3845,
+      "probes": 2,
+      "opus": 951,
+      "mp3": 951,
+      "timing": 1280,
+      "faces": 662,
+      "binaryPacks": 21,
+      "imageFiles": 29,
+      "imageHash": "372f2ef78f8960e4919e0ef3398894b33a5659bb99ca9ab63fd8794af8a988ec"
+    },
+    "B": {
+      "sourceFiles": 3846,
+      "members": 3845,
+      "probes": 2,
+      "opus": 951,
+      "mp3": 951,
+      "timing": 1280,
+      "faces": 662,
+      "binaryPacks": 21,
+      "imageFiles": 29,
+      "imageHash": "372f2ef78f8960e4919e0ef3398894b33a5659bb99ca9ab63fd8794af8a988ec"
+    }
+  },
+  "rejected": [
+    "source",
+    "cut",
+    "metadata",
+    "stock manifest",
+    "stock index",
+    "wrong role",
+    "crossed owner",
+    "wrong gain",
+    "approval inserted",
+    "extra entry",
+    "image:audio/manifest.json",
+    "image:faces/index.json",
+    "image:packs/audio-index.3ef85259.json",
+    "image:packs/faces.89940b97.json",
+    "image:packs/audio-0.4b152eda.bin",
+    "image:index.html",
+    "image:extra.wav",
+    "record swap",
+    "jaw erased",
+    "opus truncated",
+    "opus timing",
+    "mp3 truncated",
+    "mp3 timing"
+  ],
+  "rows": [
+    {
+      "id": "F1.10",
+      "frames": 47,
+      "active": 18,
+      "jaw": "f0253cc65b41b7120967ca60442aba1dfe3ff7f230e9a783b201139f596f761c",
+      "marks": 2,
+      "codecs": [
+        {
+          "codec": "opus",
+          "bytes": 6506,
+          "audio": "e6cdccab1faa4abbf8115596713c4d7e37a937e8657789f8d0fea3ea22febb29",
+          "timing": "b320416158464c752d90e2e25e47937fed9151ff9ee0036de0f772508951a5ad"
+        },
+        {
+          "codec": "mp3",
+          "bytes": 6740,
+          "audio": "3cdcdb1b2b05851a6720c9354d05a4479dd0bb67897d583ef75cd1c55534e836",
+          "timing": "b320416158464c752d90e2e25e47937fed9151ff9ee0036de0f772508951a5ad"
+        }
+      ]
+    },
+    {
+      "id": "F1.11",
+      "frames": 53,
+      "active": 18,
+      "jaw": "0f6c92fd11c19901e4bd5ea88fde18c274473a8689f43540aef8a093f273464c",
+      "marks": 2,
+      "codecs": [
+        {
+          "codec": "opus",
+          "bytes": 7552,
+          "audio": "a472aa3da8f1b0353c629d79e12e55f1150eac1d709f4ae83a96a4794f35fd52",
+          "timing": "d137a8632e7e35bdec15e787dc73f98858867d5d38b231b15502f7a05a01dae2"
+        },
+        {
+          "codec": "mp3",
+          "bytes": 7316,
+          "audio": "599fbda8cdbc0f5d4039b2776fcc00ca1a05c453e2635eb3bb991c550281415b",
+          "timing": "d137a8632e7e35bdec15e787dc73f98858867d5d38b231b15502f7a05a01dae2"
+        }
+      ]
+    },
+    {
+      "id": "F1.12",
+      "frames": 80,
+      "active": 17,
+      "jaw": "6618eb5ad36d7a6e2c04b5e28fd8e1b861f77a13f379d1c410a8d987c504133f",
+      "marks": 2,
+      "codecs": [
+        {
+          "codec": "opus",
+          "bytes": 10141,
+          "audio": "90bba7c659ab3a010b2c2e6bc87fc278cfa050b1e791f52993b6293f70e103f0",
+          "timing": "21654fe26c481a685153e079c9316d7825b185dcd9e9e7fc4b6ea207415c91be"
+        },
+        {
+          "codec": "mp3",
+          "bytes": 10964,
+          "audio": "a6a9054cfe05e3a8cf74c320c46e0d467162c05b5605f8d40ecbae9824f24bd3",
+          "timing": "21654fe26c481a685153e079c9316d7825b185dcd9e9e7fc4b6ea207415c91be"
+        }
+      ]
+    },
+    {
+      "id": "F1.14",
+      "frames": 74,
+      "active": 9,
+      "jaw": "d2b7400a69a51761976f242ab6c917fb115beb4e0c0d86c14e1fa47faffb58c8",
+      "marks": 1,
+      "codecs": [
+        {
+          "codec": "opus",
+          "bytes": 9548,
+          "audio": "b68a31ee22096132ec099520f8b476ce54c43d7689eb9f850011fe49b003e595",
+          "timing": "1590427cf568fb48242a81c9215b979952502b1bd4efec34e7d2d58fdc8d5d4f"
+        },
+        {
+          "codec": "mp3",
+          "bytes": 10196,
+          "audio": "b7cad24d7b8b9f598301700c132bd174ebf15d164ca0516d812eec6bac7d537d",
+          "timing": "1590427cf568fb48242a81c9215b979952502b1bd4efec34e7d2d58fdc8d5d4f"
+        }
+      ]
+    },
+    {
+      "id": "F1.43",
+      "frames": 39,
+      "active": 9,
+      "jaw": "d22217746b7d2ce2180bb87e97d8d840e47d32d099a3afdf249864d595c810f2",
+      "marks": 1,
+      "codecs": [
+        {
+          "codec": "opus",
+          "bytes": 5258,
+          "audio": "ee1dc7b6bd8ad1272b2bde6fc087b5c91bbd5844ba56420517be9fae4ab08af9",
+          "timing": "1ca90ffecaf2afd19c1e3fb932f46bd9f754eb412d94e7135bdabc7c7b37f1c0"
+        },
+        {
+          "codec": "mp3",
+          "bytes": 5588,
+          "audio": "d8d9227d3bb5a8efadd6a25f16af483e1fbf5854b9843d15bb34e7f14709d071",
+          "timing": "1ca90ffecaf2afd19c1e3fb932f46bd9f754eb412d94e7135bdabc7c7b37f1c0"
+        }
+      ]
+    }
+  ],
+  "fetches": [
+    "packs/manifest.json",
+    "packs/faces.89940b97.json",
+    "packs/audio-index.3ef85259.json",
+    "packs/audio-5.2304cc13.bin",
+    "packs/audio-20.80b271d4.bin",
+    "packs/audio-15.2f96504a.bin"
+  ],
+  "stock": "acbe6126fd094c9c39262085c84411ce7779f5391763c0ec90cbff56aae5d3ea",
+  "candidate": "372f2ef78f8960e4919e0ef3398894b33a5659bb99ca9ab63fd8794af8a988ec",
+  "installedFiles": 29,
+  "installBytes": 100892029,
+  "unchanged": {
+    "members": 3819,
+    "sidecarViews": 76,
+    "items": 772,
+    "voice": 635,
+    "index": 657
+  },
+  "newMembers": 25,
+  "looseRequests": 0,
+  "installed": "372f2ef78f8960e4919e0ef3398894b33a5659bb99ca9ab63fd8794af8a988ec",
+  "rollback": "acbe6126fd094c9c39262085c84411ce7779f5391763c0ec90cbff56aae5d3ea",
+  "stockFilesVerified": 3821,
+  "approvals": 0
+}
