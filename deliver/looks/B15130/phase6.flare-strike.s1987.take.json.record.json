@@ -1,0 +1,131 @@
+{
+  "made": "Dec 20, 2026, 6:54 PM MT",
+  "agent": "lead",
+  "commit": "12ae871",
+  "code": {
+    "tools/phase6takes.mjs": "54555becf8b0ae4196c44f5e0b31913525f78929557364f16b11587a9130acdc",
+    "tools/lib/cli.mjs": "94c26259d4ce21c53f29cd592fe688a05f8c3e91ed7a417e3666f18888a5e15f"
+  },
+  "configSha256": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "Right index buys a road flare on the card; Sal slides it over; the right hand takes it, holds it within the arm's reach and strikes it.",
+  "takeSha256": "8363f369c7316db601dc8a2649c4f14a57972eb5236aff8ac8592a1a5dffc6c5",
+  "bytes": 44237725,
+  "shot": "flare-strike",
+  "seed": 1987,
+  "ticks": 3322,
+  "seconds": 55.37,
+  "boughtItem": "flare",
+  "boughtTick": 1136,
+  "servedTick": 1137,
+  "boughtThingId": "bought.1",
+  "heldTicks": 1964,
+  "heldFromTick": 1358,
+  "notHeldTicks": 0,
+  "useTriggeredTick": 1433,
+  "recoveredTick": 3232,
+  "maxMarkUntil": null,
+  "aimedNozzle": true,
+  "usedHand": "right",
+  "targetMan": null,
+  "work": {
+    "place": {
+      "p": [
+        0.2229,
+        1.02,
+        0.4418
+      ],
+      "fromShoulderM": 0.4592
+    },
+    "kept": {
+      "p": [
+        0.2393,
+        0.96,
+        0.5068
+      ],
+      "fromShoulderM": 0.4032
+    },
+    "turnDeg": 0,
+    "closings": [
+      {
+        "tick": 1433,
+        "thingToHeadM": null,
+        "leanM": 0.0002,
+        "eyesOffDeg": null,
+        "wristFromShoulderM": 0.459,
+        "nozzle": null,
+        "named": null
+      }
+    ],
+    "lowestOverFeltMm": 0,
+    "lowestOverFeltTick": 1359,
+    "lowestByShapeMm": 0,
+    "lowestByShapeTick": 1359
+  },
+  "reach": {
+    "armM": 0.56,
+    "left": {
+      "mostM": 0.5511,
+      "tick": 0,
+      "ticksPastArm": 0,
+      "runsPastArm": []
+    },
+    "right": {
+      "mostM": 0.5511,
+      "tick": 0,
+      "ticksPastArm": 0,
+      "runsPastArm": []
+    },
+    "ledMostM": 0.4592,
+    "ledTick": 1462,
+    "eyesMovedM": 0.15203,
+    "lean": true,
+    "leanMostM": 0.35,
+    "pageAsks": null
+  },
+  "handSliceChanges": 1718,
+  "thingsSliceChanges": 803,
+  "linesSaid": 9,
+  "events": [
+    "buy.card",
+    "buy.flare",
+    "use.flare.strike"
+  ],
+  "soundEvents": 102,
+  "cardSkipped": [],
+  "marksEnd": {
+    "Sal": {
+      "frostUntil": null,
+      "sootUntil": null,
+      "wetUntil": null
+    },
+    "Vince": {
+      "frostUntil": null,
+      "sootUntil": null,
+      "wetUntil": null
+    },
+    "Donnie": {
+      "frostUntil": null,
+      "sootUntil": null,
+      "wetUntil": null
+    }
+  },
+  "soundCheck": {
+    "used": 43,
+    "missing": 0,
+    "missingKeys": [],
+    "lufs": -19.6,
+    "roads": {
+      "shipped": 43
+    }
+  },
+  "faults": []
+}

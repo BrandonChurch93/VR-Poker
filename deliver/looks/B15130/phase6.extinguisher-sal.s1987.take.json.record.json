@@ -1,0 +1,148 @@
+{
+  "made": "Dec 20, 2026, 6:54 PM MT",
+  "agent": "lead",
+  "commit": "12ae871",
+  "code": {
+    "tools/phase6takes.mjs": "54555becf8b0ae4196c44f5e0b31913525f78929557364f16b11587a9130acdc",
+    "tools/lib/cli.mjs": "94c26259d4ce21c53f29cd592fe688a05f8c3e91ed7a417e3666f18888a5e15f"
+  },
+  "configSha256": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "Right index buys the extinguisher on the card; Sal slides it over; left hand grabs it, aims at Sal, and blasts him with frost.",
+  "takeSha256": "08d05a57485c38c6e85a7b4ff080c185ee555e439afa5df76d553c16deecd8bb",
+  "bytes": 52417554,
+  "shot": "extinguisher-sal",
+  "seed": 1987,
+  "ticks": 2242,
+  "seconds": 37.37,
+  "boughtItem": "extinguisher",
+  "boughtTick": 1136,
+  "servedTick": 1137,
+  "boughtThingId": "bought.1",
+  "heldTicks": 821,
+  "heldFromTick": 1421,
+  "notHeldTicks": 0,
+  "useTriggeredTick": 1528,
+  "recoveredTick": 2019,
+  "maxMarkUntil": 3627,
+  "aimedNozzle": true,
+  "usedHand": "right",
+  "targetMan": "Sal",
+  "work": {
+    "place": {
+      "p": [
+        0.1444,
+        1.1608,
+        0.4605
+      ],
+      "fromShoulderM": 0.4592
+    },
+    "kept": {
+      "p": [
+        0.1527,
+        1.182,
+        0.5256
+      ],
+      "fromShoulderM": 0.4032
+    },
+    "turnDeg": 16.2,
+    "closings": [
+      {
+        "tick": 1496,
+        "thingToHeadM": 1.0386,
+        "leanM": 0.0002,
+        "eyesOffDeg": 0,
+        "wristFromShoulderM": 0.4593,
+        "nozzle": {
+          "alongM": 1.0131,
+          "offDeg": 0,
+          "inside": true
+        },
+        "named": "Sal"
+      },
+      {
+        "tick": 1528,
+        "thingToHeadM": 0.9931,
+        "leanM": 0,
+        "eyesOffDeg": 1,
+        "wristFromShoulderM": 0.4604,
+        "nozzle": {
+          "alongM": 0.9674,
+          "offDeg": 0.22,
+          "inside": true
+        },
+        "named": "Sal"
+      }
+    ],
+    "lowestOverFeltMm": 0,
+    "lowestOverFeltTick": 1422,
+    "lowestByShapeMm": 0,
+    "lowestByShapeTick": 1422
+  },
+  "reach": {
+    "armM": 0.56,
+    "left": {
+      "mostM": 0.5511,
+      "tick": 0,
+      "ticksPastArm": 0,
+      "runsPastArm": []
+    },
+    "right": {
+      "mostM": 0.5511,
+      "tick": 0,
+      "ticksPastArm": 0,
+      "runsPastArm": []
+    },
+    "ledMostM": 0.4606,
+    "ledTick": 1541,
+    "eyesMovedM": 0.332489,
+    "lean": true,
+    "leanMostM": 0.35,
+    "pageAsks": null
+  },
+  "handSliceChanges": 1415,
+  "thingsSliceChanges": 1023,
+  "linesSaid": 8,
+  "events": [
+    "buy.card",
+    "buy.extinguisher",
+    "use.extinguisher.blast.sal"
+  ],
+  "soundEvents": 78,
+  "cardSkipped": [],
+  "marksEnd": {
+    "Sal": {
+      "frostUntil": null,
+      "sootUntil": null,
+      "wetUntil": null
+    },
+    "Vince": {
+      "frostUntil": null,
+      "sootUntil": null,
+      "wetUntil": null
+    },
+    "Donnie": {
+      "frostUntil": null,
+      "sootUntil": null,
+      "wetUntil": null
+    }
+  },
+  "soundCheck": {
+    "used": 40,
+    "missing": 0,
+    "missingKeys": [],
+    "lufs": -18,
+    "roads": {
+      "shipped": 40
+    }
+  },
+  "faults": []
+}

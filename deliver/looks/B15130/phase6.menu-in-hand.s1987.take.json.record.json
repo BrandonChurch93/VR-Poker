@@ -1,0 +1,106 @@
+{
+  "made": "Dec 20, 2026, 6:53 PM MT",
+  "agent": "lead",
+  "commit": "12ae871",
+  "code": {
+    "tools/phase6takes.mjs": "54555becf8b0ae4196c44f5e0b31913525f78929557364f16b11587a9130acdc",
+    "tools/lib/cli.mjs": "94c26259d4ce21c53f29cd592fe688a05f8c3e91ed7a417e3666f18888a5e15f"
+  },
+  "configSha256": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "Left hand lifts the house card; right index taps Bad ideas, flare, Buy and Back; card laid down.",
+  "takeSha256": "bd569a0542c55bdfe15f8c9d394ff37422050a1b6933e91c532937f5b0638950",
+  "bytes": 35326737,
+  "shot": "menu-in-hand",
+  "seed": 1987,
+  "ticks": 1648,
+  "seconds": 27.47,
+  "boughtItem": "flare",
+  "boughtTick": 1136,
+  "servedTick": 1137,
+  "boughtThingId": "bought.1",
+  "heldTicks": 0,
+  "heldFromTick": null,
+  "notHeldTicks": 0,
+  "useTriggeredTick": null,
+  "recoveredTick": null,
+  "maxMarkUntil": null,
+  "aimedNozzle": true,
+  "usedHand": null,
+  "targetMan": null,
+  "work": {
+    "place": null,
+    "kept": null,
+    "turnDeg": null,
+    "closings": [],
+    "lowestOverFeltMm": null,
+    "lowestOverFeltTick": null,
+    "lowestByShapeMm": null,
+    "lowestByShapeTick": null
+  },
+  "reach": {
+    "armM": 0.56,
+    "left": {
+      "mostM": 0.5511,
+      "tick": 0,
+      "ticksPastArm": 0,
+      "runsPastArm": []
+    },
+    "right": {
+      "mostM": 0.5511,
+      "tick": 0,
+      "ticksPastArm": 0,
+      "runsPastArm": []
+    },
+    "ledMostM": 0,
+    "ledTick": null,
+    "eyesMovedM": 0.056455,
+    "lean": true,
+    "leanMostM": 0.35,
+    "pageAsks": null
+  },
+  "handSliceChanges": 592,
+  "thingsSliceChanges": 738,
+  "linesSaid": 4,
+  "events": [
+    "buy.card",
+    "buy.flare"
+  ],
+  "soundEvents": 56,
+  "cardSkipped": [],
+  "marksEnd": {
+    "Sal": {
+      "frostUntil": null,
+      "sootUntil": null,
+      "wetUntil": null
+    },
+    "Vince": {
+      "frostUntil": null,
+      "sootUntil": null,
+      "wetUntil": null
+    },
+    "Donnie": {
+      "frostUntil": null,
+      "sootUntil": null,
+      "wetUntil": null
+    }
+  },
+  "soundCheck": {
+    "used": 28,
+    "missing": 0,
+    "missingKeys": [],
+    "lufs": -18,
+    "roads": {
+      "shipped": 28
+    }
+  },
+  "faults": []
+}
