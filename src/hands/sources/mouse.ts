@@ -24,6 +24,7 @@ import { SLEEVE, elbowFor, shoulderOf } from "../sleeve";
 import { BOOM_KEYS } from "../../shop/boomkeys";
 import { handsTuning as T } from "../tuning";
 import { WATCH_SEAT, watchButton } from "../watch-seat";
+import { helpOnWrist, helpSheetAt } from "../../ui/help";
 
 export const mouseKeys = keys;
 /**
@@ -242,8 +243,10 @@ interface State {
    * press, one press of the watch (the lead's B8069, B8175: a second H did not close the help).
    */
   helpWaits?: boolean | "putDown";
-  /** The key still down on an open help card. Only its own release ends the hold. */
+  /** One owner for the fingertip: R/L or a press on the corresponding printed pad. */
   watchKey?: "seat" | "leave";
+  /** A disarmed pointer still owns its eventual up, never a grab or a second press. */
+  pad?: "spent" | { item: "seat" | "leave"; since: number; yaw: number; pitch: number; wrist: Pose };
   /**
    * THE PRESS HELD OVER THE SLIDE (the lead's B10681, B10700): the bought thing Sal still slides, pressed, with the
    * button still down. It is his word on that one thing while it moves, the pointer still or not: on the first tick
@@ -6149,6 +6152,46 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       play(h, back);
     }
   };
+  // The printed pad, not the words, the contact tolerance or the whole sheet.
+  // A free hand reads the standing guide on the actual left wrist. A grip or
+  // fold can move that guide: do not arm from a resting or remembered screen box.
+  const padAt = (world: Readonly<World>) => {
+    if (!s.watchUp || !world.ui.watchUp || !world.ui.helpOpen || world.ui.helpFold?.foldedDown ||
+        world.mode !== "live" || world.ui.screen !== "seated" || world.game.over || world.hands.autoplay ||
+        options.fovDegrees !== fovDeg || options.aspect !== aspect || s.tick !== world.tick ||
+        s.active !== "right" || s.button || s.looking || s.leanTo || len(s.lean) || s.recline ||
+        s.xrReturn || s.seatReturn || s.pressReach || s.helpWaits || s.watchWaits ||
+        !world.hands.left.tracked || !world.hands.right.tracked || world.hands.more.bodyWithHead ||
+        world.hands.more.watch.waitForClear || dist(world.hands.head.p, headAt) > 1e-5 ||
+        qAngle(world.hands.head.q, headTurn()) > 0.002) return null;
+    const sheet = helpSheetAt(world, c), layout = helpOnWrist(c);
+    if (!sheet || sheet.heightM !== layout.heightM) return null;
+    const normal = rot(sheet.q, [0, 0, 1]), d = ray(), facing = dot(normal, d);
+    if (!(facing < -1e-6)) return null;
+    const t = dot(sub(sheet.p, headAt), normal) / facing;
+    if (!(t > 0)) return null;
+    const local = rot(qConj(sheet.q), sub(add(headAt, scale(d, t)), sheet.p));
+    for (const item of ["seat", "leave"] as const) {
+      const spot = layout.spots[item === "seat" ? "setSeat" : "leave"];
+      const off = sub(spot.at, layout.foot);
+      if (Math.abs(local[0] - dot(off, layout.right)) <= spot.halfRightM &&
+          Math.abs(local[1] + sheet.heightM / 2 - dot(off, layout.up)) <= spot.halfUpM) return item;
+    }
+    return null;
+  };
+  const padOccupied = (w: Readonly<World>) => s.left.holds || s.right.holds || w.hands.left.holds || w.hands.right.holds;
+  const disarmPad = () => {
+    if (!s.pad || s.pad === "spent") return;
+    releaseWatch();
+    s.pad = "spent";
+  };
+  const checkPad = (world: Readonly<World>) => {
+    const pad = s.pad;
+    if (!pad || pad === "spent") return;
+    const wrist = world.hands.left.wrist;
+    if (padOccupied(world) || s.watchKey !== pad.item || pad.since !== world.ui.helpSince || s.yaw !== pad.yaw || s.pitch !== pad.pitch ||
+        dist(wrist.p, pad.wrist.p) > 1e-5 || qAngle(wrist.q, pad.wrist.q) > 0.002 || padAt(world) !== pad.item) disarmPad();
+  };
   const latch = (h: Hand) => {
     delete h.regrab;
     delete h.switchedAway;
@@ -6332,6 +6375,42 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     return shape;
   };
   const take = (world: Readonly<World>, event: MouseEvent) => {
+    if (s.pad) {
+      if (event.type === "move") {
+        if (!Number.isFinite(event.x) || !Number.isFinite(event.y) || Math.abs(event.x) > 1 || Math.abs(event.y) > 1) disarmPad();
+        else {
+          s.x = event.x;
+          s.y = event.y;
+          checkPad(world); // every sample, including off and back within one tick
+        }
+        return;
+      }
+      if (event.type === "up" || event.type === "cancel") {
+        disarmPad();
+        delete s.pad;
+        if (event.type === "up") return;
+      } else if (event.type !== "key") {
+        disarmPad();
+        return;
+      } else {
+        const action = doOf(event.code);
+        if (event.down && action) disarmPad();
+        if (action === "seat" || action === "leave") return;
+      }
+    }
+    if (event.type === "down" && !s.watchKey && !s.watchAway && !s.right.stroke) {
+      const item = padAt(world);
+      if (item) {
+        if (!watchReady() || padOccupied(world)) {
+          s.pad = "spent"; // Not a request to bring a latched object back into a drag.
+          return;
+        }
+        const { p, q } = world.hands.left.wrist;
+        s.pad = { item, since: world.ui.helpSince, yaw: s.yaw, pitch: s.pitch, wrist: { p: [...p], q: [...q] } };
+        s.watchKey = item; // same physical approach and withdrawal as R/L
+        return;
+      }
+    }
     // Even an ignored G must not interrupt a pour, purchase, watch gesture or
     // pending pickup. Repeats cannot start a second reach or queue a late one.
     if (event.type === "key" && doOf(event.code) === "grip") {
@@ -7635,6 +7714,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       if (s.tick === world.tick && s.watchKey === "seat" && world.hands.presses.includes("watch.seat")) {
         s.seatReturn = { yaw: s.yaw, pitch: s.pitch, start: s.tick };
       }
+      if (s.pad && s.tick < world.tick) {
+        disarmPad();
+        delete s.pad;
+      }
+      if (s.pad) checkPad(world);
       const beforeX = s.x, beforeY = s.y;
       while (queue.length > 0 && queue[0].tick <= s.tick) {
         const event = queue.shift()!.event;

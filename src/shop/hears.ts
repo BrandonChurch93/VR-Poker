@@ -16,6 +16,7 @@ import donnieHead from "../scenes/donnie/built/head.json";
 import { carriedGlassOf, GLASS_ID, mayCarryOn } from "../scenes/table/glasshold";
 import { BOUGHT, kindOf } from "../scenes/table/kinds";
 import { eyesOf } from "../scenes/table/layout";
+import { isOpen, mouthPointOf } from "../scenes/table/pour";
 import { throwOf } from "../scenes/table/queries";
 import { keysPressed, newKeysOn, type KeysOn } from "./boomkeys";
 import { deckPlaying, deliveredDeck, previewDeck } from "./decks";
@@ -1562,13 +1563,55 @@ interface HeardPour {
   order: string | null;
 }
 
-/**
- * The pours of this tick: every row of world.things.happened that says a glass or a bottle lost drink ("spill",
- * src/scenes/table/glass.ts) while a hand of the player held it at a man. One hold of one thing wets one man once.
- */
+// A steady tilt can drain the neck long after the last "spill" (glass.ts).
+// Only a current, uninterrupted pour to ground has a free column. In particular
+// a full receiving glass also writes wetTick, but at its own foot (pour.ts).
+const underPour = (world: Readonly<World>, thing: Thing): ManName | null => {
+  const d = thing.data, tick = world.tick;
+  if (d?.pourTick !== tick || d.wetTick !== tick || d.sipTick === tick || d.pourInTick === tick ||
+      typeof d.wetY !== "number" || !Number.isFinite(d.wetY) || !isOpen(thing)) return null;
+  const lip = mouthPointOf(thing);
+  if (d.wetX !== lip[0] || d.wetZ !== lip[2] || !(lip[1] > d.wetY)) return null;
+  const end: Vec3 = [lip[0], d.wetY, lip[2]];
+  let first = 1, hit: ManName | null = null;
+  for (const man of MEN) {
+    const h = drawnHeadOf(world, man, lip);
+    if (!h || h === FAR) continue;
+    // In unit-head coordinates, the first contact is half a chord before
+    // the closest point on the line. Only count entries on the falling segment.
+    const unit = (at: Vec3): Vec3 => {
+      const p = inHeadsAxes(h, at);
+      return [p[0] / h.halfM[0], p[1] / h.halfM[1], p[2] / h.halfM[2]];
+    };
+    const from = unit(lip), path = sub(unit(end), from);
+    const length2 = dot(path, path);
+    if (!(length2 > 0)) continue;
+    const mid = -dot(from, path) / length2;
+    const closest = add(from, scale(path, mid));
+    const half2 = 1 - dot(closest, closest);
+    if (half2 < 0) continue;
+    const entry = mid - Math.sqrt(half2 / length2);
+    if (entry >= 0 && entry < first) {
+      first = entry;
+      hit = man;
+    }
+  }
+  return hit;
+};
+
+/** A fresh spill or a still-running pour: one hold of one thing wets one man once. */
 export const poursHeard = (world: Readonly<World>, mem: WorkMemory): HeardPour[] => {
   const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
   const out: HeardPour[] = [];
+  const report = (thing: Thing, side: HandSide, man: ManName) => {
+    const key = `${thing.id}@${world.hands?.more?.[side]?.grabbedAt ?? -1}@${man}`;
+    if (mem.poured.has(key)) return;
+    mem.poured.add(key);
+    const whiskey = thing.kind === "whiskey_bottle";
+    const order = whiskey && thing.where === "hand" && thing.heldBy === side && !thing.data?.broken &&
+      boughtUidOf(thing) === thing.id ? thing.id : null;
+    out.push({ man, order, act: whiskey ? { use: { item: "whiskey_bottle", kind: "pour_on_man", man } } : { hand: { kind: "drink_splash", man, soundId: "liquid.poured" } } });
+  };
   for (const row of rows) {
     if (!row || row.what !== "spill") continue;
     const side = SIDES.find((s) => world.hands?.[s]?.holds === row.id);
@@ -1578,17 +1621,18 @@ export const poursHeard = (world: Readonly<World>, mem: WorkMemory): HeardPour[]
     // A glass intercepts this tick's flow even when full: overflow lands at its foot.
     // Leave the same grip free to splash a man later (pourTo outlives the flow).
     const d = thing.data;
-    if (d?.pourTick === world.tick && d.pourInTick === world.tick && d.pourTo) continue;
+    if (d?.pourTick === world.tick && (d.sipTick === world.tick || d.pourInTick === world.tick)) continue;
     const held = world.hands?.more?.[side]?.thing?.p;
     const man = manAt(world, isPlace(held) ? held : thing.p);
-    if (man === null) continue;
-    const key = `${row.id}@${world.hands?.more?.[side]?.grabbedAt ?? -1}@${man}`;
-    if (mem.poured.has(key)) continue;
-    mem.poured.add(key);
-    const whiskey = thing.kind === "whiskey_bottle";
-    const order = whiskey && thing.where === "hand" && thing.heldBy === side && !thing.data?.broken &&
-      boughtUidOf(thing) === row.id ? row.id : null;
-    out.push({ man, order, act: whiskey ? { use: { item: "whiskey_bottle", kind: "pour_on_man", man } } : { hand: { kind: "drink_splash", man, soundId: "liquid.poured" } } });
+    if (man !== null) report(thing, side, man);
+  }
+  for (const side of SIDES) {
+    const id = world.hands?.[side]?.holds;
+    if (!id || rows.some(row => row?.what === "spill" && row.id === id)) continue;
+    const thing = world.things?.list?.find(t => t.id === id);
+    if (!thing || thing.where !== "hand" || thing.heldBy !== side) continue;
+    const man = underPour(world, thing);
+    if (man !== null) report(thing, side, man);
   }
   return out;
 };

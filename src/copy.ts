@@ -41,6 +41,8 @@ export const copy = {
      * asks of Dec 16, 2026). On a host that serves the game only inside this page: this sentence, and no link.
      */
     headsetNotHere: "Immersive mode is not available inside this page. The game plays here with a mouse and keyboard.",
+    headsetTrackingDenied: "This page does not allow headset tracking. Sit down starts mouse and keyboard play.",
+    headsetUnavailable: "VR is unavailable here right now. Sit down starts mouse and keyboard play.",
     /** On any other host: the link to the game's own address, and the words after a press on it. */
     ownPage: "Open as its own page",
     ownPageAddressName: "The game's address",

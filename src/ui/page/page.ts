@@ -201,10 +201,27 @@ export const buildPage = (): PageHandle => {
     failedStart: copy.page.failedStart,
     noSound: copy.page.noSound,
   };
+  const headsetBrowser = ui.page.headsetBrowsers.some((name) => navigator.userAgent.includes(name));
+  // Keep the farewell separate: a new support check retires only the previous hint.
+  // A blocked frame already has its own directions. The press uses this same page policy.
+  let lobbySentence = "";
+  const refreshLobbyHint = () => {
+    if (state !== "first" || pageShutDown()) return;
+    let hint = "";
+    if (mode === "live" && headsetBrowser && own.kind === "none") {
+      if (!framePolicy.framed && framePolicy.allowed === false) hint = copy.page.headsetTrackingDenied;
+      else if (headset === false) hint = copy.page.headsetUnavailable;
+    }
+    const words = [lobbySentence, hint].filter(Boolean).join(" ");
+    if (say.textContent !== words) say.textContent = words;
+  };
   const set = (next: PageState, sentence = sentences[next] ?? "") => {
     state = next;
     document.body.dataset.page = next;
-    say.textContent = sentence;
+    if (next === "first") {
+      lobbySentence = sentence;
+      refreshLobbyHint();
+    } else say.textContent = sentence;
     const playable = next === "first" || next === "sitting";
     controls.hidden = !playable;
     retry.hidden = next !== "failedStart";
@@ -235,7 +252,6 @@ export const buildPage = (): PageHandle => {
 
   const narrow = matchMedia(`(max-width: ${ui.page.phoneMaxWidthPx}px)`);
   const touchOnly = matchMedia("(hover: none) and (pointer: coarse)");
-  const headsetBrowser = ui.page.headsetBrowsers.some((name) => navigator.userAgent.includes(name));
   // A headset's browser is never a phone's, at any width (the lead's B8044 (7)): its windows can be made narrow,
   // and the game is played there. What a real headset's browser sends is UNKNOWN; the names are the tuning's.
   const isPhone = () => !headsetBrowser && (narrow.matches || touchOnly.matches);
@@ -398,8 +414,11 @@ export const buildPage = (): PageHandle => {
       const refresh = () => {
         const check = ++generation;
         headset = null;
+        refreshLobbyHint();
         const answer = (can: boolean) => {
-          if (check === generation) headset = can;
+          if (check !== generation) return;
+          headset = can;
+          refreshLobbyHint();
         };
         given.canHeadset().then(answer, () => answer(false));
       };

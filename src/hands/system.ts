@@ -531,9 +531,11 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     const validPos = Boolean(input?.wrist) && finiteBounded3(input.wrist.p);
     // XR can replace a controller with joints (or back) without a missing
     // frame. A closed replacement did not pick up the old device's play.
-    // Give just this grip the normal loss return and fresh-open interlock.
+    // The keys can be carried into the offer. Return them on either kind
+    // of replacement, even before Sal asks, and require a fresh grip.
     const replaced = st.holds !== null && m.seen?.playByJoints !== undefined &&
-      isBodied(input) && m.seen.playByJoints !== Boolean(input.joints) && isClosed(input);
+      isBodied(input) && m.seen.playByJoints !== Boolean(input.joints) &&
+      (port.shape(world, st.holds)?.kind === "keys" || isClosed(input));
     st.tracked = Boolean(input?.tracked) && validPos && !replaced;
     const hz = Number.isFinite(ctx.clock.tickHz) && ctx.clock.tickHz > 0 ? ctx.clock.tickHz : 60;
     // Before the still-hand shortcut, and before the last step clears recovering.
@@ -1410,7 +1412,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     // the books, opening a replacement grip could complete it by accident.
     const addingToWager = heldShape?.kind === "stack" && heldShape.owner === "You" &&
       (world.game.view?.player.stacksPastTheLine ?? 0) > 0;
-    if (isBodied(input) && (heldShape?.kind === "card" || heldShape?.kind === "fan" || addingToWager))
+    // The player can already be holding the keys when Sal asks.
+    const holdingKeys = heldShape?.kind === "keys" && heldShape.owner === "You";
+    if (isBodied(input) && (heldShape?.kind === "card" || heldShape?.kind === "fan" || addingToWager || holdingKeys))
       m.seen.playByJoints = Boolean(input.joints);
     return false;
   };

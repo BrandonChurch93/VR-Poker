@@ -295,7 +295,9 @@ export const movesSystem = (port: TablePort): System => {
         // another drop outside the offer, even if the same ring is nudged awake.
         r.keysGesture = r.toldKeys ? undefined : "expired";
       } else if (r.keysGesture === "left" || r.keysGesture === "right") {
-        r.keysGesture = stage === "keys_offer" && inputs.hands[r.keysGesture].tracked ? "released" : undefined;
+        // A replacement reader can be tracked while the old grip is lost.
+        r.keysGesture = stage === "keys_offer" && inputs.hands[r.keysGesture].tracked &&
+          world.hands[r.keysGesture].tracked ? "released" : undefined;
       }
       // A stake that was told is forgotten when the keys are back on his side or in a hand, not when they
       // are only nudged awake where they lie (MEASURED Dec 2, 2026, seed 5: the keys won at tick 50722 lay in
