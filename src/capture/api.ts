@@ -24,7 +24,7 @@ import { headsetSource, type HeadsetSource } from "../core/headset";
 import { useHeadsetGrade } from "../core/headsetgrade";
 import { mouseHands, tablePort, type MouseEvent, type MouseHands } from "../hands";
 import { bodyLeftTake, bodyWithTakeHead } from "./takebody";
-import { sessionInputs, startHeadsetSession, type HeadsetSession } from "./headset";
+import { sessionInputs, startHeadsetSession, xrListenerHead, type HeadsetSession } from "./headset";
 import { lensForEyes } from "./focus";
 import type { Card } from "../game/events";
 import { buildGameScene, type GameScene } from "./gamescene";
@@ -543,11 +543,13 @@ export const createStage = (o: StageOptions) => {
    * shutter: the tone curve, the exposure and the grade's gain, lift and saturation run at the end of every
    * material for the session (src/core/headsetgrade.ts).
    */
-  const drawHeadset = (world: World) => {
+  const drawHeadset = (world: World, session: HeadsetSession) => {
     const g = gameScene;
     if (!g) return false;
     g.aim(null, world, width / height);
-    g.draw(world, { tick: world.tick, shutter: 0, next: null, frame: -1, seed: world.seed, tier, diagnostic, captions, wristsBefore: night?.wristsBefore() });
+    // The eyes can move between ticks. Use this callback's room-space viewer, not the tick camera.
+    g.draw(world, { tick: world.tick, shutter: 0, next: null, frame: -1, seed: world.seed, tier, diagnostic, captions, wristsBefore: night?.wristsBefore(),
+      xrListenerHead: xrListenerHead(session.latest(), { seated, stepped, playingTake: !!take || !!worldTake }) });
     const unpaint = g.paint(diagnostic);
     renderer.info.reset();
     renderer.render(g.scene, g.camera);
@@ -708,7 +710,7 @@ export const createStage = (o: StageOptions) => {
         before = ms;
         if (session && night) {
           lastLiveDrawEnd = null;
-          const drawn = drawHeadset(night.engine.world);
+          const drawn = drawHeadset(night.engine.world, session);
           if (drawn && seated && !stepped && !seatAgainOwed && !worldTake && !take &&
               !night.engine.world.game.over && !night.engine.world.hands.autoplay && !contextHold.lost()) session.drawn();
           else session.discardView();

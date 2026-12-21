@@ -1282,6 +1282,8 @@ export interface FrameInfo {
    * mean line of these ticks, ruling B866, 1): no step() reads it, so the world's state is the same with or without.
    */
   wristsBefore?: readonly WristsAt[];
+  /** Room-space viewer for this live XR draw's listener only; never a tick or take input. */
+  xrListenerHead?: Readonly<Pose>;
 }
 
 /** How many earlier ticks' wrists a drawn frame is told (FrameInfo.wristsBefore): with its own tick, eight. */

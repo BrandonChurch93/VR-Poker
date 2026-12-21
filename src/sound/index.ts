@@ -276,7 +276,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
       if (resident.length) held.readFarewell(resident);
     }
     if (wanted.length) loader.want(wanted);
-    player.sync(world, gestures);
+    player.sync(world, gestures, sat && world.mode === "live" ? frame.xrListenerHead : undefined);
     held.readBlockedPrefix(live && !visibility.isHidden());
   };
 
