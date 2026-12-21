@@ -1,0 +1,61 @@
+// One constant sample value isolates gain and pan from the waveform. No files are decoded or written.
+import { createHash } from "node:crypto";
+import { expect, it } from "vitest";
+import cfg from "../../config/showcase.json";
+import sal from "../../src/scenes/sal/built/places.json";
+// @ts-expect-error plain JavaScript helper command
+import { RATE, renderMix } from "../../tools/lib/mixer.mjs";
+// @ts-expect-error plain JavaScript helper command
+import { listenerOf } from "../../tools/mix.mjs";
+
+const hz = cfg.clock.tickHz, stride = RATE / hz, ticks = 16;
+const [x, y, z] = sal.mouth;
+const left = [x - 0.5, y, z + 1], right = [x + 0.5, y, z + 1];
+const point = (tick: number, p: number[]) => [tick, { head: { p } }];
+const head = listenerOf({ slices: { hands: [point(0, left), point(5, right)] } }, cfg);
+const line = { id: "E2.04", tick: 0, key: "sal", kind: "line", source: "Sal.mouth", at: sal.mouth };
+const loop = [
+  { tick: 0, id: "placed", key: "k", at: [0, 0, 0], loop: true },
+  { tick: 7, id: "placed", key: "k", action: "set", gain: 0.5 },
+  { tick: 11, id: "placed", key: "k", action: "stop", fadeTicks: 2 },
+];
+type Head = (tick: number) => number[];
+const using = (mixFn: typeof renderMix) => (events: object[], listener?: Head, noPlace = "page") => mixFn({
+  events, ticks, tickHz: hz, listener, mix: cfg.mix, noPlace, referenceDistanceM: 1,
+  load: () => new Float32Array(ticks * stride).fill(0.125), reverb: false,
+  listed: () => ({ lufs: cfg.mix.voiceLufs, peakDb: -12 }), bedIds: new Set(["bed.room_tone"]),
+});
+function digest(m: {left: Float32Array; right: Float32Array}) {
+  return createHash("sha256").update(m.left).update(m.right).digest("hex");
+}
+
+// @ts-expect-error private baseline archive
+import { renderMix as ai } from "../../out/work/b16217/tools/lib/mixer.mjs";
+
+it("compares the untouched AI with the same fixture", () => {
+  const track = Array.from({ length: ticks + 1 }, (_, t) => [0, 0, t < 4 || t >= 9 ? 1 : 2]).flat();
+  const moving = listenerOf({ ticks, tracks: { head: { width: 3, rows: track } } }, cfg);
+  const hashes = [];
+  for (const fn of [ai, renderMix]) {
+    const render = using(fn);
+    const salMix = render([line], head);
+    const pan = [4,4.5,5].map(t => salMix.left[t*stride] - salMix.right[t*stride]);
+    const m = render(loop, moving);
+    const gains = [2,3.5,4,7,9,11,12,13].map(t => m.left[t*stride]/m.left[2*stride]);
+    const events = [line, ...loop, { ...line, tick: 6, id: "A5.26" }].sort((a,b) => a.tick - b.tick);
+    const stationary = digest(render(events, () => left));
+    hashes.push(stationary);
+    console.log(fn === ai ? "AI" : "patch", { pan, gains, stationary });
+    expect(pan[0]).toBeLessThan(0);
+    if (fn === ai) {
+      expect(pan[2]).toBe(pan[0]);
+      expect(gains[2]).toBe(1);
+      expect(gains[4]).toBeCloseTo(0.25,6);
+    } else {
+      expect(pan[2]).toBeGreaterThan(0);
+      expect(gains[2]).toBeCloseTo(0.5,6);
+      expect(gains[4]).toBeCloseTo(0.5,6);
+    }
+  }
+  expect(hashes[0]).toBe(hashes[1]);
+});

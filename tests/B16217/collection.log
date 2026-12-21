@@ -1,0 +1,25 @@
+
+ RUN  v4.1.12 /home/user/workspace/lean
+
+ ❯  unit  tests/B16217/listener.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/B16217/listener.test.ts [ tests/B16217/listener.test.ts ]
+Error: Cannot find module '../../pipeline/blender/sal/sal.json' imported from /home/user/workspace/lean/src/faces/rest.ts
+ ❯ src/faces/rest.ts:4:1
+      2| // (pipeline/blender/<man>/<man>.json, presets.neutral): the same pose…
+      3| // end on (pipeline/faces/FORMAT.md, section 3). It is read here, neve…
+      4| import sal from "../../pipeline/blender/sal/sal.json";
+       | ^
+      5| import vincePresets from "../../pipeline/heads/vince/presets.json";
+      6| import { config as defaultConfig, shapeNames } from "../core/config";
+ ❯ src/faces/face.ts:17:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  03:40:51
+   Duration  2.02s (transform 1.51s, setup 0ms, import 0ms, tests 0ms, environment 0ms)

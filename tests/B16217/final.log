@@ -1,0 +1,93 @@
+Mon Dec 21 03:41:42 MST 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 14821900288 11305902080  57% /
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 14822055936 11305746432  57% /
+cda48b9d3fe9657460421f786f5ecfa76a8a846cd85ccb8f513bcda33dc5a518  out/work/b16217/tools/lib/mixer.mjs
+ed1bbf9d7a3e1b1919882c9bc1d5e3b6f0297e0e65d740a85c238c50563ed673  out/work/b16217/tools/lib/levels.mjs
+8373a8ae8d282435a05d4f369232cf5294edcbab84196cdb96e12efa80683346  tools/lib/mixer.mjs
+ed1bbf9d7a3e1b1919882c9bc1d5e3b6f0297e0e65d740a85c238c50563ed673  tools/lib/levels.mjs
+53f54d395dcaa0e26a66c9d01ab591dce26ec0efffec86a5076115f2bc4f3a71  tests/B16217/comparison.test.ts
+9ac5dfe5c2ec7f53140343904bc23b90064852f069cf4f67c4bc90aa22004a50  tests/B16217/listener.test.ts
+15
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19213438976 6914363392  74% /
+
+ RUN  v4.1.12 /home/user/workspace/lean
+
+ ✓  unit  tests/tools.duck.test.ts (13 tests) 5448ms
+     ✓ lays the same gain over time on a plain sound as mixerDuckOf says, across the start and the end of a line  1103ms
+     ✓ names the mix's highest sample: when, on which side, the voices' part of it and the rows that sound there  753ms
+     ✓ turns nothing but the rows it is told: a bed, the radio and the voice itself keep their level under a line  1164ms
+     ✓ turns the plain sound's share of the room with it, and measures the voices over the rest block by block and line by line  2411ms
+stdout | tests/tools.places.test.ts > a placed row (M40 (b)) > reads each of the nine places within M40 (b)'s bounds of the page: 0.5 dB where it has a trim, 1.0 dB where it has none
+The nine places, both ears together, MEASURED (the page's figures are STATED): 1 Sal's mouth: page 1.55, mixer 1.55, page less mixer 0.00 dB; 2 Donnie's mouth: page 1.37, mixer 1.55, page less mixer -0.18 dB; 3 Vince's mouth: page 1.37, mixer 1.55, page less mixer -0.18 dB; 4 the radio's shelf: page 1.37, mixer 1.37, page less mixer 0.00 dB (trimmed); 5 the tape's place: page 0.58, mixer 0.57, page less mixer 0.01 dB (trimmed); 6 the fan: page -2.98, mixer -2.98, page less mixer 0.00 dB (trimmed); 7 the neon: page -1.23, mixer -1.23, page less mixer 0.00 dB (trimmed); 8 the street: page 1.48, mixer 1.55, page less mixer -0.07 dB; 9 the middle of the felt: page 2.43, mixer 1.46, page less mixer 0.97 dB.
+
+ ✓  unit  tests/tools.places.test.ts (15 tests) 3368ms
+     ✓ leaves the room's tail of a click with no place where it was: mix.roomTailBelowDryDb under the click's own samples, either way  520ms
+     ✓ keeps the split between the ears equal power at every place: the gain moves both ears by the same amount  853ms
+     ✓ reads each of the nine places within M40 (b)'s bounds of the page: 0.5 dB where it has a trim, 1.0 dB where it has none  338ms
+     ✓ has a trim only where the place stood more than 1.0 dB from the page with the one gain alone, and each trim is at a place of the page's column  332ms
+     ✓ lays the gain on after the room is fed: the room's tail of a placed click does not move with it  462ms
+ ✓  unit  tests/tools.room.test.ts (8 tests) 2622ms
+     ✓ feeds a plain sound before its place and before its fall with distance: near, far and with no place, the tail is the same  1015ms
+     ✓ says a placed click in numbers by its own fold (mixerRoomOf): the game's tail, the same in both ears wherever the click is  679ms
+     ✓ feeds a voice, and leaves a bed dry  738ms
+stdout | tests/tools.duckfurther.test.ts > a plain sound that stands further down under a voice, in the mix (renderMix, B8650) > lays it the further dB under the other plain sounds while the line sounds, and at its own level before and after
+Further under a voice, the mixer, MEASURED on made-up files: the release against its own level at 1 s before 0.00 dB, after 0.00 dB; at 3 s before -10.00 dB, after -18.00 dB; at 5 s before 0.00 dB, after 0.00 dB (the line sounds 2 s to 4 s; the rule 8 dB on top of 10).
+
+stdout | tests/tools.duckfurther.test.ts > a plain sound that stands further down under a voice, in the mix (renderMix, B8650) > THE NO-VOICE CASE: with no line in the take the mix is the mix without the rule, sample for sample
+Further under a voice, the no-voice case, MEASURED: 288000 samples a side, 0 differ.
+
+ ✓  unit  tests/tools.duckfurther.test.ts (5 tests) 3719ms
+     ✓ lays it the further dB under the other plain sounds while the line sounds, and at its own level before and after  1188ms
+     ✓ THE NO-VOICE CASE: with no line in the take the mix is the mix without the rule, sample for sample  900ms
+     ✓ moves no other plain sound: a card dealt under the same line is mix.voiceOverRestMinDb down with and without the rule  969ms
+     ✓ is not turned at all when the turn is off, and a number under 0 or a rule that is no function is refused  654ms
+stdout | tests/B16217/listener.test.ts > moves a sustained Sal line across the ears with constant power and no step at a slice boundary
+Sal L-R before/after, max relative jump, power error, head reads -0.07270479947328568 0.07270479947328568 0.0007404185494881771 1.0037709508026182e-7 17
+
+stdout | tests/B16217/listener.test.ts > tracks distance independently of a keyed loop's gain change and stop fade
+loop relative gains [
+     1, 0.75, 0.5,
+  0.25,  0.5, 0.5,
+  0.25,    0
+]
+
+stdout | tests/B16217/listener.test.ts > keeps a stationary mix byte-identical including same-key replacement, set and stop
+stationary Float32 pair SHA256 c7f22a231a07bcb60a7f9c766ba2d13b8059625617f2eae88574cba2d12dcb5d
+
+ ✓  unit  tests/B16217/listener.test.ts (5 tests) 176ms
+stdout | tests/B16217/comparison.test.ts > compares the untouched AI with the same fixture
+AI {
+  pan: [ -0.07270479947328568, -0.07270479947328568, -0.07270479947328568 ],
+  gains: [
+        1,    1,    1,
+     0.25, 0.25, 0.25,
+    0.125,    0
+  ],
+  stationary: 'c7f22a231a07bcb60a7f9c766ba2d13b8059625617f2eae88574cba2d12dcb5d'
+}
+patch {
+  pan: [ -0.07270479947328568, 0, 0.07270479947328568 ],
+  gains: [
+       1, 0.75, 0.5,
+    0.25,  0.5, 0.5,
+    0.25,    0
+  ],
+  stationary: 'c7f22a231a07bcb60a7f9c766ba2d13b8059625617f2eae88574cba2d12dcb5d'
+}
+
+ ✓  unit  tests/B16217/comparison.test.ts (1 test) 149ms
+
+ Test Files  6 passed (6)
+      Tests  47 passed (47)
+   Start at  03:43:20
+   Duration  24.51s (transform 3.49s, setup 0ms, import 8.02s, tests 15.48s, environment 1ms)
+
+
+real	2m2.650s
+user	1m26.986s
+sys	0m28.287s
+Mon Dec 21 03:43:44 MST 2026
+exit 0
