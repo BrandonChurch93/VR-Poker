@@ -3222,6 +3222,23 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       const wideTurn = sipMixed || (!sipRowNow && cutReachMixed() !== null);
       // What is kept of the guard's work on the steps before (see the mix above): never less than that.
       const leftHand = reachArms[0]!.hand;
+      // The reverse crossing: a named sip is still coming home when the
+      // draw ends into idle. Bridge the rim over the transition instead of
+      // waiting for a skin collision then losing the whole lift in one step.
+      // Both paths precede the actual glass, felt and rail guards.
+      const home = (s as { homing?: { cutAt: number; since: number } | null }).homing;
+      if (leftHand && home && s.action === "idle" && s.before?.action === "deal the draw" &&
+          home.cutAt === s.before.since && home.cutAt - home.since >= TRANSITION_BLEND_STEPS * k &&
+          mixTopElapsed >= 0 && !carryingCutSip && !sipRowNow &&
+          payList?.some(t => t?.id === "glass.Sal" && t.where === "table" && t.data.on === "felt")) {
+        const p = leftHand.getWorldPosition(glassFrom);
+        const ease = Math.min(1, 2 * (cutSipEase?.weight ?? 1),
+          (mixTopElapsed + 1) / CLEAR_EASE_STEPS, (mixTopSteps - mixTopElapsed) / CLEAR_EASE_STEPS);
+        if (p.y < feltY + 0.18) {
+          p.y += (feltY + 0.18 - p.y) * ease;
+          reachWrist(reachArms[0]!, p);
+        }
+      }
       const carried = glassCarry.lengthSq() >= 1e-8 && !!leftHand;
       if (carried) {
         root.updateMatrixWorld(true);

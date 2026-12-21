@@ -1,0 +1,66 @@
+diff --git a/src/scenes/sal/built/man.ts b/src/scenes/sal/built/man.ts
+index a8467a7..3197e2c 100644
+--- a/src/scenes/sal/built/man.ts
++++ b/src/scenes/sal/built/man.ts
+@@ -2143,6 +2143,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+       // With none standing the share is laid on once, by the lift, not twice: the top is handed over whole.
+       if (salMoneyShare > 0 && salMoneyShare < 1 && salStacksTopY > feltY) salStacksTopY = feltY + (salStacksTopY - feltY) / salMoneyShare;
+     }
++    let drawApproach: THREE.Vector3 | null = null;
+     if (blendBase && blendChain.length > 0) {
+       const base = blendBase;
+       // The draw is posed by its two hand targets. Blending its elbow and
+@@ -2433,6 +2434,25 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+           if (_v.y > moneyCarry.y) moneyCarry.copy(_v);
+         }
+       }
++      // From an interrupted reach for the glass into the draw: the incoming
++      // stroke is itself moving. Mixing arm rotations alone left the last two
++      // strides to the pick over 100 mm each. Measure both ends of this mix
++      // in the same draw and walk its empty left wrist along the chord. Never
++      // change the cut itself or any step from deck contact on.
++      if (now.stroke && s.action === "deal the draw" && cutReachShare() > 0 && leftArm.hand &&
++          mixTopElapsed > 0 && mixTopElapsed < DRAW_PICK && now.stroke.beat < DRAW_PICK) {
++        const top = blendChain[0]!;
++        const saved = top.pose;
++        mixPoses(0);
++        const from = leftArm.hand.getWorldPosition(new THREE.Vector3());
++        top.pose = performanceAt(s, s.actionSince + DRAW_PICK * k, k, names);
++        mixPoses((mixTopLow ? homeShare01 : smoothstep01)((DRAW_PICK + 1) / (mixTopSteps + 1)));
++        top.pose = saved;
++        const u = mixTopElapsed / DRAW_PICK;
++        drawApproach = from.lerp(leftArm.hand.getWorldPosition(_v), u);
++        // A low arch above the rim, with both ends fixed.
++        drawApproach.y += Math.max(0, feltY + 0.18 - drawApproach.y) * 4 * u * (1 - u);
++      }
+       mixPoses(null);
+       const w0 = blendChain[0]!.weight;
+       const bell = 4 * w0 * (1 - w0);
+@@ -3222,7 +3242,26 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+       const wideTurn = sipMixed || (!sipRowNow && cutReachMixed() !== null);
+       // What is kept of the guard's work on the steps before (see the mix above): never less than that.
+       const leftHand = reachArms[0]!.hand;
+-      const carried = glassCarry.lengthSq() >= 1e-8 && !!leftHand;
++      // The reverse crossing: a named sip is still coming home when the
++      // draw ends into idle. Bridge the rim over the transition instead of
++      // waiting for a skin collision then losing the whole lift in one step.
++      // Both paths precede the actual glass, felt and rail guards.
++      const home = (s as { homing?: { cutAt: number; since: number } | null }).homing;
++      if (drawApproach) {
++        reachWrist(reachArms[0]!, drawApproach);
++      } else if (leftHand && home && s.action === "idle" && s.before?.action === "deal the draw" &&
++          home.cutAt === s.before.since && home.cutAt - home.since >= TRANSITION_BLEND_STEPS * k &&
++          mixTopElapsed >= 0 && !carryingCutSip && !sipRowNow &&
++          payList?.some(t => t?.id === "glass.Sal" && t.where === "table" && t.data.on === "felt")) {
++        const p = leftHand.getWorldPosition(glassFrom);
++        const ease = Math.min(1, 2 * (cutSipEase?.weight ?? 1),
++          (mixTopElapsed + 1) / CLEAR_EASE_STEPS, (mixTopSteps - mixTopElapsed) / CLEAR_EASE_STEPS);
++        if (p.y < feltY + 0.18) {
++          p.y += (feltY + 0.18 - p.y) * ease;
++          reachWrist(reachArms[0]!, p);
++        }
++      }
++      const carried = !drawApproach && glassCarry.lengthSq() >= 1e-8 && !!leftHand;
+       if (carried) {
+         root.updateMatrixWorld(true);
+         leftHand!.getWorldPosition(glassFrom);

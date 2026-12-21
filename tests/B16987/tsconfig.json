@@ -1,0 +1,4 @@
+{
+  "extends": "../../tsconfig.json",
+  "include": ["../../src/**/*.d.ts", "../scene.sal.walkhome-cutters.test.ts", "*.ts"]
+}

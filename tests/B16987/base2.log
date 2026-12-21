@@ -1,0 +1,144 @@
+false sal.action.sip.1 1 5 65.738 35.300 [ 76, 788, -400 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 4 5 60.246 35.343 [ 57, 798, -423 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 5 5 67.411 35.364 [ 47, 805, -437 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 6 3 64.599 51.985 [ 172, 858, -464 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 6 4 71.162 58.259 [ 104, 844, -479 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 6 5 75.436 35.388 [ 38, 816, -454 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 7 2 65.401 41.197 [ 239, 909, -520 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 7 3 71.925 51.543 [ 186, 874, -487 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 7 4 71.594 58.272 [ 116, 858, -497 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 7 5 91.551 35.414 [ 35, 827, -468 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 8 2 87.095 41.210 [ 270, 921, -533 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 8 4 113.801 58.285 [ 127, 878, -509 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 8 5 104.388 35.443 [ 36, 839, -477 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 1 5 65.738 35.300 [ 76, 788, -400 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 4 5 60.950 35.343 [ 60, 798, -422 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 5 5 69.182 35.364 [ 49, 805, -436 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 6 3 62.993 51.985 [ 174, 862, -477 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 6 4 72.063 58.259 [ 105, 845, -484 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 6 5 77.646 35.388 [ 39, 814, -455 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 7 4 75.897 58.272 [ 113, 850, -501 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 7 5 88.175 35.414 [ 35, 822, -470 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 8 2 68.601 41.210 [ 261, 906, -524 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 8 4 99.279 58.285 [ 127, 866, -516 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 8 5 103.540 35.443 [ 35, 832, -482 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 1 5 65.738 35.300 [ 76, 788, -400 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 4 5 60.279 35.343 [ 58, 798, -422 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 5 5 67.231 35.364 [ 47, 805, -437 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 6 4 71.689 58.259 [ 103, 845, -481 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 6 5 75.864 35.388 [ 38, 816, -455 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 7 3 78.488 51.543 [ 186, 867, -490 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 7 4 72.412 58.272 [ 116, 851, -496 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 7 5 91.232 35.414 [ 34, 823, -468 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 8 2 77.635 41.210 [ 261, 913, -523 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 8 4 106.257 58.285 [ 126, 873, -512 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 8 5 103.738 35.443 [ 35, 836, -479 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 1 5 66.837 34.101 [ -5, 788, -393 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 4 5 61.879 34.145 [ -18, 798, -419 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 5 5 69.311 34.167 [ -24, 805, -435 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 6 3 60.883 40.856 [ 116, 856, -444 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 6 4 76.376 60.786 [ 44, 844, -467 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 6 5 78.459 34.192 [ -28, 816, -453 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 7 3 61.629 40.868 [ 160, 869, -461 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 7 4 100.259 60.798 [ 63, 858, -483 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 7 5 95.650 34.219 [ -26, 827, -467 ] action,faceAt,applyFace,applyBody,shoulders,breath
+beforeGlass [ 339, 868, -475 ]
+afterGlass [ 373, 878, -495 ]
+preDeal [ 373, 885, -495 ]
+true sal.action.sip.1 8 -1 1080.783 0.000 [ 373, 885, -495 ] action,faceAt,applyFace,applyBody,shoulders,breath
+beforeGlass [ 328, 861, -472 ]
+afterGlass [ 363, 878, -498 ]
+preDeal [ 363, 886, -498 ]
+true sal.action.sip.1 8 0 10.349 0.000 [ 363, 886, -498 ] action,faceAt,applyFace,applyBody,shoulders,breath
+beforeGlass [ 293, 860, -466 ]
+afterGlass [ 314, 902, -501 ]
+preDeal [ 314, 909, -501 ]
+true sal.action.sip.1 8 1 54.653 46.102 [ 314, 909, -501 ] action,faceAt,applyFace,applyBody,shoulders,breath
+beforeGlass [ 229, 859, -470 ]
+afterGlass [ 226, 877, -483 ]
+preDeal [ 226, 881, -483 ]
+true sal.action.sip.1 8 2 94.097 45.165 [ 226, 881, -483 ] action,faceAt,applyFace,applyBody,shoulders,breath
+beforeGlass [ 188, 841, -448 ]
+afterGlass [ 196, 890, -480 ]
+preDeal [ 196, 890, -480 ]
+true sal.action.sip.1 8 3 30.669 40.882 [ 196, 890, -480 ] action,faceAt,applyFace,applyBody,shoulders,breath
+beforeGlass [ 75, 845, -475 ]
+afterGlass [ 79, 877, -496 ]
+preDeal [ 79, 877, -496 ]
+true sal.action.sip.1 8 4 118.754 60.811 [ 79, 877, -496 ] action,faceAt,applyFace,applyBody,shoulders,breath
+beforeGlass [ -22, 825, -466 ]
+afterGlass [ -20, 839, -475 ]
+preDeal [ -20, 839, -475 ]
+true sal.action.sip.1 8 5 108.656 34.249 [ -20, 839, -475 ] action,faceAt,applyFace,applyBody,shoulders,breath
+beforeGlass [ -14, 806, -451 ]
+afterGlass [ -14, 806, -451 ]
+preDeal [ -14, 806, -451 ]
+true sal.action.sip.1 8 6 41.156 41.263 [ -14, 806, -451 ] action,faceAt,applyFace,applyBody,shoulders,breath
+beforeGlass [ -5, 827, -425 ]
+afterGlass [ -5, 827, -425 ]
+preDeal [ -5, 827, -425 ]
+true sal.action.sip.1 8 7 34.475 42.322 [ -5, 827, -425 ] action,faceAt,applyFace,applyBody,shoulders,breath
+beforeGlass [ 11, 859, -402 ]
+afterGlass [ 11, 859, -402 ]
+preDeal [ 11, 859, -402 ]
+true sal.action.sip.1 8 8 43.248 40.802 [ 11, 859, -402 ] action,faceAt,applyFace,applyBody,shoulders,breath
+beforeGlass [ 9, 863, -398 ]
+afterGlass [ 9, 863, -398 ]
+preDeal [ 9, 863, -398 ]
+true sal.action.sip.1 8 9 6.219 0.056 [ 9, 863, -398 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 36 26 88.507 43.130 [ 222, 824, -467 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 1 5 66.837 34.101 [ -5, 788, -393 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 3 5 60.162 34.127 [ -12, 797, -406 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 4 5 62.363 34.145 [ -16, 798, -417 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 5 5 70.487 34.167 [ -23, 805, -434 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 6 3 61.995 40.856 [ 115, 862, -454 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 6 4 74.772 60.786 [ 44, 845, -471 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 6 5 79.835 34.192 [ -27, 814, -453 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 7 4 97.546 60.798 [ 59, 850, -487 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 7 5 91.464 34.219 [ -26, 822, -469 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 8 2 63.086 45.165 [ 232, 891, -491 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 8 4 113.163 60.811 [ 78, 863, -501 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 8 5 106.683 34.249 [ -22, 832, -481 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 1 5 66.837 34.101 [ -5, 788, -393 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 4 5 61.816 34.145 [ -18, 798, -418 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 5 5 68.960 34.167 [ -24, 805, -434 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 6 4 75.362 60.786 [ 43, 845, -468 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 6 5 78.439 34.192 [ -28, 816, -454 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 7 3 68.491 40.868 [ 157, 865, -465 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 7 4 98.106 60.798 [ 62, 851, -483 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 7 5 95.020 34.219 [ -27, 823, -467 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 8 2 88.292 45.165 [ 235, 893, -489 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 8 4 117.032 60.811 [ 78, 871, -498 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 8 5 107.445 34.249 [ -22, 836, -478 ] action,faceAt,applyFace,applyBody,shoulders,breath
+beforeGlass [ 147, 897, -421 ]
+afterGlass [ 147, 897, -421 ]
+preDeal [ 147, 897, -421 ]
+true sal.action.sip.3 35 22 20.435 34.476 [ 147, 897, -421 ] action,faceAt,applyFace,applyBody,shoulders,breath
+beforeGlass [ 151, 874, -429 ]
+afterGlass [ 151, 874, -429 ]
+preDeal [ 151, 874, -429 ]
+true sal.action.sip.3 35 23 25.156 37.339 [ 151, 874, -429 ] action,faceAt,applyFace,applyBody,shoulders,breath
+beforeGlass [ 165, 852, -440 ]
+afterGlass [ 167, 856, -452 ]
+preDeal [ 167, 856, -452 ]
+true sal.action.sip.3 35 24 33.755 38.918 [ 167, 856, -452 ] action,faceAt,applyFace,applyBody,shoulders,breath
+beforeGlass [ 190, 835, -453 ]
+afterGlass [ 176, 890, -432 ]
+preDeal [ 176, 891, -432 ]
+true sal.action.sip.3 35 25 41.294 40.948 [ 176, 891, -432 ] action,faceAt,applyFace,applyBody,shoulders,breath
+beforeGlass [ 222, 823, -467 ]
+afterGlass [ 222, 823, -467 ]
+preDeal [ 222, 823, -467 ]
+true sal.action.sip.3 35 26 89.099 43.125 [ 222, 823, -467 ] action,faceAt,applyFace,applyBody,shoulders,breath
+beforeGlass [ 253, 818, -487 ]
+afterGlass [ 253, 818, -487 ]
+preDeal [ 253, 826, -487 ]
+true sal.action.sip.3 35 27 36.936 41.894 [ 253, 826, -487 ] action,faceAt,applyFace,applyBody,shoulders,breath
+beforeGlass [ 279, 807, -492 ]
+afterGlass [ 273, 808, -498 ]
+preDeal [ 273, 816, -498 ]
+true sal.action.sip.3 35 28 25.021 25.021 [ 273, 816, -498 ] action,faceAt,applyFace,applyBody,shoulders,breath
+beforeGlass [ 288, 803, -493 ]
+afterGlass [ 277, 806, -504 ]
+preDeal [ 277, 814, -504 ]
+true sal.action.sip.3 35 29 7.833 7.833 [ 277, 814, -504 ] action,faceAt,applyFace,applyBody,shoulders,breath

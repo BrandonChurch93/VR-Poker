@@ -1,0 +1,312 @@
+src/sound/index.ts(21,20): error TS2307: Cannot find module '../../audio/FORMAT.json' or its corresponding type declarations.
+TS:1
+false sal.action.sip.1 1 5 87.728 35.300 [ 76, 788, -400 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 2 5 81.507 35.311 [ 73, 793, -404 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 3 5 77.882 35.325 [ 65, 797, -412 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 4 5 78.749 35.343 [ 57, 798, -423 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 5 5 80.244 35.364 [ 47, 805, -437 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 6 4 63.650 58.259 [ 99, 864, -483 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 6 5 82.803 35.388 [ 38, 816, -454 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 7 1 64.186 40.339 [ 261, 913, -502 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 7 4 71.042 58.272 [ 110, 864, -494 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 7 5 87.631 35.414 [ 35, 827, -468 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 8 1 64.753 40.275 [ 308, 902, -507 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 8 2 67.583 41.210 [ 244, 923, -502 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 8 3 60.085 51.148 [ 184, 919, -502 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 8 4 83.371 58.285 [ 124, 861, -502 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.1 8 5 94.482 35.443 [ 36, 839, -477 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 1 5 87.728 35.300 [ 76, 788, -400 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 2 5 81.513 35.311 [ 73, 793, -404 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 3 5 77.956 35.325 [ 67, 797, -412 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 4 5 79.154 35.343 [ 60, 798, -422 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 5 4 61.652 58.248 [ 98, 860, -470 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 5 5 81.310 35.364 [ 49, 805, -436 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 6 4 64.667 58.259 [ 101, 863, -487 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 6 5 84.736 35.388 [ 39, 814, -455 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 7 4 71.590 58.272 [ 110, 865, -501 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 7 5 91.196 35.414 [ 35, 822, -470 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 8 2 62.630 41.210 [ 240, 924, -513 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 8 4 81.704 58.285 [ 121, 866, -510 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.2 8 5 96.752 35.443 [ 35, 832, -482 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 1 5 87.728 35.300 [ 76, 788, -400 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 2 5 81.490 35.311 [ 73, 793, -404 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 3 5 77.817 35.325 [ 65, 797, -412 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 4 5 78.784 35.343 [ 58, 798, -422 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 5 4 60.414 58.248 [ 95, 862, -468 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 5 5 80.340 35.364 [ 47, 805, -437 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 6 4 63.669 58.259 [ 99, 864, -484 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 6 5 82.457 35.388 [ 38, 816, -455 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 7 1 78.471 40.339 [ 256, 904, -497 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 7 4 70.136 58.272 [ 109, 865, -496 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 7 5 90.283 35.414 [ 34, 823, -468 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 8 1 61.241 40.275 [ 300, 903, -506 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 8 2 63.738 41.210 [ 240, 924, -504 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 8 4 81.408 58.285 [ 121, 864, -504 ] action,faceAt,applyFace,applyBody,shoulders,breath
+false sal.action.sip.3 8 5 93.596 35.443 [ 35, 836, -479 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 1 1 65.762 49.465 [ 175, 891, -405 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 1 5 137.841 34.101 [ -5, 788, -393 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 2 1 68.511 48.901 [ 173, 887, -417 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 2 5 134.682 34.112 [ -7, 793, -398 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 3 1 66.422 48.342 [ 170, 882, -436 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 3 5 134.122 34.127 [ -14, 797, -407 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 4 5 134.230 34.145 [ -18, 798, -419 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 5 5 135.647 34.167 [ -24, 805, -435 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 6 4 63.650 60.786 [ 99, 864, -483 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 6 5 138.773 34.192 [ -28, 816, -453 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 7 4 71.042 60.798 [ 110, 864, -494 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 7 5 143.272 34.219 [ -26, 827, -467 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 8 0 10.349 0.000 [ 363, 886, -498 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 8 1 59.309 46.102 [ 305, 898, -504 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 8 2 66.229 45.165 [ 244, 923, -502 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 8 3 60.085 40.882 [ 184, 919, -502 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 8 4 83.371 60.811 [ 124, 861, -502 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 8 5 148.557 34.249 [ -20, 839, -475 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 8 6 41.156 41.263 [ -14, 806, -451 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 8 7 34.475 42.322 [ -5, 827, -425 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 8 8 43.248 40.802 [ 11, 859, -402 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.1 8 9 6.219 0.056 [ 9, 863, -398 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 1 1 65.762 49.465 [ 175, 891, -405 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 1 5 137.841 34.101 [ -5, 788, -393 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 2 1 68.637 48.901 [ 174, 886, -417 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 2 5 134.810 34.112 [ -7, 793, -398 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 3 1 65.936 48.342 [ 174, 881, -438 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 3 5 134.809 34.127 [ -12, 797, -406 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 4 1 60.695 47.797 [ 176, 880, -461 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 4 5 135.622 34.145 [ -16, 798, -417 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 5 4 61.652 60.776 [ 98, 860, -470 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 5 5 137.802 34.167 [ -23, 805, -434 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 6 4 64.667 60.786 [ 101, 863, -487 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 6 5 141.307 34.192 [ -27, 814, -453 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 7 4 71.590 60.798 [ 110, 865, -501 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 7 5 146.103 34.219 [ -26, 822, -469 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 8 2 62.630 45.165 [ 240, 924, -513 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 8 4 81.704 60.811 [ 121, 866, -510 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.2 8 5 150.074 34.249 [ -22, 832, -481 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 1 1 65.762 49.465 [ 175, 891, -405 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 1 5 137.841 34.101 [ -5, 788, -393 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 2 1 68.553 48.901 [ 173, 887, -417 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 2 5 134.692 34.112 [ -7, 793, -398 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 3 1 66.055 48.342 [ 171, 882, -436 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 3 5 134.248 34.127 [ -13, 797, -406 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 4 5 134.690 34.145 [ -18, 798, -418 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 5 4 60.414 60.776 [ 95, 862, -468 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 5 5 136.361 34.167 [ -24, 805, -434 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 6 4 63.669 60.786 [ 99, 864, -484 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 6 5 139.136 34.192 [ -28, 816, -454 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 7 4 70.136 60.798 [ 109, 865, -496 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 7 5 145.268 34.219 [ -27, 823, -467 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 8 2 63.322 45.165 [ 240, 924, -504 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 8 4 81.408 60.811 [ 121, 864, -504 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 8 5 147.789 34.249 [ -22, 836, -478 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 35 22 7.436 34.476 [ 147, 914, -421 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 35 23 10.719 37.339 [ 151, 920, -429 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 35 24 18.078 38.918 [ 165, 920, -440 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 35 25 27.722 40.948 [ 190, 920, -453 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 35 26 42.745 43.125 [ 222, 896, -467 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 35 27 41.506 41.894 [ 253, 877, -487 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 35 28 43.068 25.021 [ 279, 843, -492 ] action,faceAt,applyFace,applyBody,shoulders,breath
+true sal.action.sip.3 35 29 31.577 7.833 [ 277, 814, -504 ] action,faceAt,applyFace,applyBody,shoulders,breath
+paired steps 2952 failures 25
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'false sal.action.sip.2 cut at step 8 +5: 96.75150658557514 vs 35.44320537148721',
++   'true sal.action.sip.1 cut at step 1 +5: 137.84052199198982 vs 34.100535385692574',
++   'true sal.action.sip.1 cut at step 2 +5: 134.68211255239564 vs 34.11177913070843',
++   'true sal.action.sip.1 cut at step 3 +5: 134.1221339630474 vs 34.126679546868',
++   'true sal.action.sip.1 cut at step 4 +5: 134.23019262828234 vs 34.145074809146074',
++   'true sal.action.sip.1 cut at step 5 +5: 135.64704157748156 vs 34.16676326967277',
++   'true sal.action.sip.1 cut at step 6 +5: 138.77271722190875 vs 34.19150456264079',
++   'true sal.action.sip.1 cut at step 7 +5: 143.27211807485608 vs 34.219021078846325',
++   'true sal.action.sip.1 cut at step 8 +5: 148.55697284542694 vs 34.24899987068678',
++   'true sal.action.sip.2 cut at step 1 +5: 137.8405262281164 vs 34.100535385692574',
++   'true sal.action.sip.2 cut at step 2 +5: 134.8100241877659 vs 34.11177913070843',
++   'true sal.action.sip.2 cut at step 3 +5: 134.8091219691715 vs 34.126679546868',
++   'true sal.action.sip.2 cut at step 4 +5: 135.62242485126174 vs 34.145074809146074',
++   'true sal.action.sip.2 cut at step 5 +5: 137.80244077331577 vs 34.16676326967277',
++   'true sal.action.sip.2 cut at step 6 +5: 141.306615269235 vs 34.19150456264079',
++   'true sal.action.sip.2 cut at step 7 +5: 146.10270660679214 vs 34.219021078846325',
++   'true sal.action.sip.2 cut at step 8 +5: 150.07446252103858 vs 34.24899987068678',
++   'true sal.action.sip.3 cut at step 1 +5: 137.84052199198982 vs 34.100535385692574',
++   'true sal.action.sip.3 cut at step 2 +5: 134.69203144447022 vs 34.11177913070843',
++   'true sal.action.sip.3 cut at step 3 +5: 134.24817872480952 vs 34.126679546868',
++   'true sal.action.sip.3 cut at step 4 +5: 134.69048754730525 vs 34.145074809146074',
++   'true sal.action.sip.3 cut at step 5 +5: 136.36093176065472 vs 34.16676326967277',
++   'true sal.action.sip.3 cut at step 6 +5: 139.13649745307714 vs 34.19150456264079',
++   'true sal.action.sip.3 cut at step 7 +5: 145.26750728267285 vs 34.219021078846325',
++   'true sal.action.sip.3 cut at step 8 +5: 147.7886287362397 vs 34.24899987068678'
++ ]
+- []
+    at <anonymous> (/home/user/workspace/wrist/tests/B16987/probe.ts:91:8) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'false sal.action.sip.2 cut at step 8 +5: 96.75150658557514 vs 35.44320537148721',
+    'true sal.action.sip.1 cut at step 1 +5: 137.84052199198982 vs 34.100535385692574',
+    'true sal.action.sip.1 cut at step 2 +5: 134.68211255239564 vs 34.11177913070843',
+    'true sal.action.sip.1 cut at step 3 +5: 134.1221339630474 vs 34.126679546868',
+    'true sal.action.sip.1 cut at step 4 +5: 134.23019262828234 vs 34.145074809146074',
+    'true sal.action.sip.1 cut at step 5 +5: 135.64704157748156 vs 34.16676326967277',
+    'true sal.action.sip.1 cut at step 6 +5: 138.77271722190875 vs 34.19150456264079',
+    'true sal.action.sip.1 cut at step 7 +5: 143.27211807485608 vs 34.219021078846325',
+    'true sal.action.sip.1 cut at step 8 +5: 148.55697284542694 vs 34.24899987068678',
+    'true sal.action.sip.2 cut at step 1 +5: 137.8405262281164 vs 34.100535385692574',
+    'true sal.action.sip.2 cut at step 2 +5: 134.8100241877659 vs 34.11177913070843',
+    'true sal.action.sip.2 cut at step 3 +5: 134.8091219691715 vs 34.126679546868',
+    'true sal.action.sip.2 cut at step 4 +5: 135.62242485126174 vs 34.145074809146074',
+    'true sal.action.sip.2 cut at step 5 +5: 137.80244077331577 vs 34.16676326967277',
+    'true sal.action.sip.2 cut at step 6 +5: 141.306615269235 vs 34.19150456264079',
+    'true sal.action.sip.2 cut at step 7 +5: 146.10270660679214 vs 34.219021078846325',
+    'true sal.action.sip.2 cut at step 8 +5: 150.07446252103858 vs 34.24899987068678',
+    'true sal.action.sip.3 cut at step 1 +5: 137.84052199198982 vs 34.100535385692574',
+    'true sal.action.sip.3 cut at step 2 +5: 134.69203144447022 vs 34.11177913070843',
+    'true sal.action.sip.3 cut at step 3 +5: 134.24817872480952 vs 34.126679546868',
+    'true sal.action.sip.3 cut at step 4 +5: 134.69048754730525 vs 34.145074809146074',
+    'true sal.action.sip.3 cut at step 5 +5: 136.36093176065472 vs 34.16676326967277',
+    'true sal.action.sip.3 cut at step 6 +5: 139.13649745307714 vs 34.19150456264079',
+    'true sal.action.sip.3 cut at step 7 +5: 145.26750728267285 vs 34.219021078846325',
+    'true sal.action.sip.3 cut at step 8 +5: 147.7886287362397 vs 34.24899987068678'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual'
+}
+
+Node.js v20.20.2
+PROBE:1
+
+ RUN  v4.1.12 /home/user/workspace/wrist
+
+stdout | tests/scene.sal.walkhome-cutters.test.ts > B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with performances, the glass standing on the felt > row 6, cut by "deal the draw", the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm
+CUT POINTS, cut by "deal the draw", over all 193 cut points, from the cut on: the largest drawn step of each wrist: sal.action.sip.2 cut at step 38, hand_R 54.8 mm (the cutter's own 34.0 mm), 13 steps after the cut, 20.9 mm over it; sal.action.sip.2 cut at step 8, hand_L 96.8 mm (the cutter's own 35.4 mm), 5 steps after the cut, 61.3 mm over it. The step furthest over the cutter's own: sal.action.sip.2 cut at step 51, hand_R 54.8 mm (the cutter's own 0.0 mm), 0 steps after the cut, 54.8 mm over it; sal.action.sip.2 cut at step 8, hand_L 96.8 mm (the cutter's own 35.4 mm), 5 steps after the cut, 61.3 mm over it
+MEASURED walk home, cut by "deal the draw": 1 of 193 cut points with a wrist step over 60 mm that is more than 60 mm over the cutter's own (1 steps): 0 on the walks the state names (the sip cut at its step 9 or later), 1 on sips cut before that; the worst sal.action.sip.2 cut at step 8, hand_L 96.8 mm (the cutter's own 35.4 mm), 5 steps after the cut. PIN, the named walks' largest excess of a step over 60 mm above the cutter's own: 0.0 mm, held at 30.0 mm
+
+stdout | tests/scene.sal.walkhome-cutters.test.ts > B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with performances, the glass standing on the felt > row 6, cut by "deal the draw", his look on Vince, the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm
+CUT POINTS, cut by "deal the draw", his look on Vince, over all 193 cut points, from the cut on: the largest drawn step of each wrist: sal.action.sip.3 cut at step 29, hand_R 56.3 mm (the cutter's own 34.8 mm), 27 steps after the cut, 21.5 mm over it; sal.action.sip.2 cut at step 8, hand_L 150.1 mm (the cutter's own 34.2 mm), 5 steps after the cut, 115.8 mm over it. The step furthest over the cutter's own: sal.action.sip.2 cut at step 51, hand_R 54.8 mm (the cutter's own 0.0 mm), 0 steps after the cut, 54.8 mm over it; sal.action.sip.2 cut at step 8, hand_L 150.1 mm (the cutter's own 34.2 mm), 5 steps after the cut, 115.8 mm over it
+MEASURED walk home, cut by "deal the draw", his look on Vince: 24 of 193 cut points with a wrist step over 60 mm that is more than 60 mm over the cutter's own (24 steps): 0 on the walks the state names (the sip cut at its step 9 or later), 24 on sips cut before that; the worst sal.action.sip.2 cut at step 8, hand_L 150.1 mm (the cutter's own 34.2 mm), 5 steps after the cut. PIN, the named walks' largest excess of a step over 60 mm above the cutter's own: 0.0 mm, held at 30.0 mm
+
+ ❯  unit  tests/scene.sal.walkhome-cutters.test.ts (34 tests | 4 failed | 28 skipped) 49113ms
+     ↓ row 6, cut by "call for the cards", the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm
+     ↓ row 6, cut by "call for the cards", the sips cut before their step 9: no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle
+     ↓ row 6, cut by "call for the cards": the count in the name of the row marked NOT MET (B2220) is the one read, 0 of 193 cut points, each a sip cut before its step 9
+     ✓ row 6, cut by "deal the draw", the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm  23124ms
+     × row 6, cut by "deal the draw", the sips cut before their step 9: no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle 8ms
+     × row 6, cut by "deal the draw": the count in the name of the row marked NOT MET (B2220) is the one read, 0 of 193 cut points, each a sip cut before its step 9 1ms
+     ↓ row 6, cut by "ante", the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm
+     ↓ row 6, cut by "ante", the sips cut before their step 9: no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle
+     ↓ row 6, cut by "ante": the count in the name of the row marked NOT MET (B2220) is the one read, 0 of 193 cut points, each a sip cut before its step 9
+     ↓ row 6, cut by "look at his cards", the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm
+     ↓ row 6, cut by "look at his cards", the sips cut before their step 9: no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle
+     ↓ row 6, cut by "look at his cards": the count in the name of the row marked NOT MET (B2220) is the one read, 0 of 193 cut points, each a sip cut before its step 9
+     ↓ row 6, cut by "idle", the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm
+     ↓ row 6, cut by "idle", the sips cut before their step 9: no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle
+     ↓ row 6, cut by "idle": the count in the name of the row marked NOT MET (B2220) is the one read, 0 of 193 cut points, each a sip cut before its step 9
+     ↓ row 6, cut by "shuffle", the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm
+     ↓ row 6, cut by "shuffle", the sips cut before their step 9: no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle
+     ↓ row 6, cut by "shuffle": the count in the name of the row marked NOT MET (B2220) is the one read, 0 of 193 cut points, each a sip cut before its step 9
+     ✓ row 6, cut by "deal the draw", his look on Vince, the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm  25257ms
+     × row 6, cut by "deal the draw", his look on Vince, the sips cut before their step 9: no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle 2ms
+     × row 6, cut by "deal the draw", his look on Vince: the count in the name of the row marked NOT MET (B2220) is the one read, 0 of 193 cut points, each a sip cut before its step 9 1ms
+     ↓ row 6, cut by "call the ante", the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm
+     ↓ row 6, cut by "call the ante", the sips cut before their step 9: no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle
+     ↓ row 6, cut by "call the ante": the count in the name of the row marked NOT MET (B2220) is the one read, 0 of 193 cut points, each a sip cut before its step 9
+     ↓ row 6, cut by "push the pot", the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm
+     ↓ row 6, cut by "push the pot", the sips cut before their step 9: no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle
+     ↓ row 6, cut by "push the pot": the count in the name of the row marked NOT MET (B2220) is the one read, 0 of 193 cut points, each a sip cut before its step 9
+     ↓ row 8, cut by "push the pot": on every drawn step from the cut to idle, no joint or fingertip of his right hand and no point of his right forearm stands under his piles' top inside his money's box (0 mm)
+     ↓ row 6, cut by "idle" as he begins to say A3.07, the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm
+     ↓ row 6, cut by "idle" as he begins to say A3.07, the sips cut before their step 9: no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle
+     ↓ row 6, cut by "idle" as he begins to say A3.07: the count in the name of the row marked NOT MET (B2220) is the one read, 0 of 193 cut points, each a sip cut before its step 9
+     ↓ row 6, cut by "idle" as he begins to say E1.07, the walks the state names (a sip cut at its step 9 or later): no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than 30.0 mm
+     ↓ row 6, cut by "idle" as he begins to say E1.07, the sips cut before their step 9: no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle
+     ↓ row 6, cut by "idle" as he begins to say E1.07: the count in the name of the row marked NOT MET (B2220) is the one read, 0 of 193 cut points, each a sip cut before its step 9
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/scene.sal.walkhome-cutters.test.ts > B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with performances, the glass standing on the felt > row 6, cut by "deal the draw", the sips cut before their step 9: no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle
+AssertionError: cut points with a wrist step over 60 mm and more than 60 mm over the cutter's own: sal.action.sip.2 cut at step 8, hand_L 96.8 mm (the cutter's own 35.4 mm), 5 steps after the cut: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/scene.sal.walkhome-cutters.test.ts:397:171
+    395|       () => {
+    396|         const read = readOf(ci);
+    397|         expect(read.earlyPoints, `cut points with a wrist step over ${…
+       |                                                                                                                                                                           ^
+    398|       },
+    399|       120_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL   unit  tests/scene.sal.walkhome-cutters.test.ts > B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with performances, the glass standing on the felt > row 6, cut by "deal the draw": the count in the name of the row marked NOT MET (B2220) is the one read, 0 of 193 cut points, each a sip cut before its step 9
+AssertionError: sal.action.sip.2 cut at step 8, hand_L 96.8 mm (the cutter's own 35.4 mm), 5 steps after the cut: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/scene.sal.walkhome-cutters.test.ts:405:55
+    403|       () => {
+    404|         const read = readOf(ci);
+    405|         expect(read.earlyPoints, worstOf(read.early)).toBe(cutter.earl…
+       |                                                       ^
+    406|         expect(read.early.every((o) => o.cut < BEFORES_STEPS)).toBe(tr…
+    407|       },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL   unit  tests/scene.sal.walkhome-cutters.test.ts > B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with performances, the glass standing on the felt > row 6, cut by "deal the draw", his look on Vince, the sips cut before their step 9: no wrist moves over 60 mm in a drawn step and more than 60 mm over the cutter's own, from the cut to idle
+AssertionError: cut points with a wrist step over 60 mm and more than 60 mm over the cutter's own: sal.action.sip.2 cut at step 8, hand_L 150.1 mm (the cutter's own 34.2 mm), 5 steps after the cut; sal.action.sip.1 cut at step 8, hand_L 148.6 mm (the cutter's own 34.2 mm), 5 steps after the cut; sal.action.sip.3 cut at step 8, hand_L 147.8 mm (the cutter's own 34.2 mm), 5 steps after the cut; sal.action.sip.2 cut at step 7, hand_L 146.1 mm (the cutter's own 34.2 mm), 5 steps after the cut; sal.action.sip.3 cut at step 7, hand_L 145.3 mm (the cutter's own 34.2 mm), 5 steps after the cut; sal.action.sip.1 cut at step 7, hand_L 143.3 mm (the cutter's own 34.2 mm), 5 steps after the cut; sal.action.sip.2 cut at step 6, hand_L 141.3 mm (the cutter's own 34.2 mm), 5 steps after the cut; sal.action.sip.3 cut at step 6, hand_L 139.1 mm (the cutter's own 34.2 mm), 5 steps after the cut: expected 24 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 24
+
+ ❯ tests/scene.sal.walkhome-cutters.test.ts:397:171
+    395|       () => {
+    396|         const read = readOf(ci);
+    397|         expect(read.earlyPoints, `cut points with a wrist step over ${…
+       |                                                                                                                                                                           ^
+    398|       },
+    399|       120_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL   unit  tests/scene.sal.walkhome-cutters.test.ts > B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with performances, the glass standing on the felt > row 6, cut by "deal the draw", his look on Vince: the count in the name of the row marked NOT MET (B2220) is the one read, 0 of 193 cut points, each a sip cut before its step 9
+AssertionError: sal.action.sip.2 cut at step 8, hand_L 150.1 mm (the cutter's own 34.2 mm), 5 steps after the cut; sal.action.sip.1 cut at step 8, hand_L 148.6 mm (the cutter's own 34.2 mm), 5 steps after the cut; sal.action.sip.3 cut at step 8, hand_L 147.8 mm (the cutter's own 34.2 mm), 5 steps after the cut; sal.action.sip.2 cut at step 7, hand_L 146.1 mm (the cutter's own 34.2 mm), 5 steps after the cut; sal.action.sip.3 cut at step 7, hand_L 145.3 mm (the cutter's own 34.2 mm), 5 steps after the cut; sal.action.sip.1 cut at step 7, hand_L 143.3 mm (the cutter's own 34.2 mm), 5 steps after the cut; sal.action.sip.2 cut at step 6, hand_L 141.3 mm (the cutter's own 34.2 mm), 5 steps after the cut; sal.action.sip.3 cut at step 6, hand_L 139.1 mm (the cutter's own 34.2 mm), 5 steps after the cut: expected 24 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 24
+
+ ❯ tests/scene.sal.walkhome-cutters.test.ts:405:55
+    403|       () => {
+    404|         const read = readOf(ci);
+    405|         expect(read.earlyPoints, worstOf(read.early)).toBe(cutter.earl…
+       |                                                       ^
+    406|         expect(read.early.every((o) => o.cut < BEFORES_STEPS)).toBe(tr…
+    407|       },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed | 28 skipped (34)
+   Start at  19:45:08
+   Duration  52.53s (transform 2.60s, setup 0ms, import 3.23s, tests 49.11s, environment 0ms)
+
+VT:1
