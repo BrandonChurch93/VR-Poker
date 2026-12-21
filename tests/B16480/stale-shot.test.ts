@@ -181,6 +181,54 @@ it("handles a failed wake between the last suspended draw and the trusted press"
   s.leave();
 });
 
+it("counts a late first draw once; an offset is already in source seconds after start", async () => {
+  const s = await seat();
+  const w = emptyWorld(config, 16480, "live");
+  w.tick = 100;
+  addSound(w, { id, rate: 2, offsetTicks: 30 });
+  w.tick = 111; // delayed by 10 ticks, inside normal grace
+  s.player.sync(w);
+  const shot = s.sources(id)[0];
+  expect(shot.started!.offset).toBeCloseTo(1, 9);
+  s.audio.advance(.05);
+  await s.refuse();
+  w.tick = 190;
+  s.player.sync(w);
+  expect(shot.stopped).toBeNull();
+  w.tick++;
+  s.player.sync(w);
+  expect(shot.stopped).toBe(s.audio.currentTime);
+  expect(shot.reaches(s.audio.destination)).toBe(false);
+  s.leave();
+});
+
+it("a zero-rate fixture has no natural game expiry", async () => {
+  const s = await isolated(0);
+  await s.refuse();
+  s.draw(10 * hz);
+  expect(s.shot.stopped).toBeNull();
+  expect(s.shot.reaches(s.audio.destination)).toBe(true);
+  s.leave();
+});
+
+it("no failed wake: preserving a pending resume never spends the loose shot", async () => {
+  const s = await isolated();
+  await s.hide(true);
+  let resolve!: () => void;
+  s.resume.mockImplementationOnce(() => new Promise<void>(done => {
+    resolve = () => { s.audio.state = "running"; done(); };
+  }));
+  await s.hide(false);
+  s.draw(5 * hz);
+  expect(s.shot.stopped).toBeNull();
+  resolve();
+  await settle();
+  s.draw(5 * hz);
+  expect(s.shot.stopped).toBeNull();
+  expect(s.shot.reaches(s.audio.destination)).toBe(true);
+  s.leave();
+});
+
 it.each(["no progress", "current", "external", "different log", "normal", "stand"] as const)(
   "exclusion: %s", async mode => {
     const s = await isolated();
