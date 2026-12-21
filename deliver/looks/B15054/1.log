@@ -1,0 +1,43 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/f54[39m
+
+[90mstdout[2m | tests/B15054/paid-camera.test.ts[2m > [22m[2mone paid exposure on 'Sal' during 'ante' through payout and redeal
+[22m[39mexposure {"stage":"ante","man":"Sal","uid":"bought.1","side":"right","price":40,"tick":1422,"degrees":0.0026908963865269,"print":"made.1","out":1467,"pot":160,"winner":["You"],"end":6172,"next":7430}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15054/paid-camera.test.ts[2m > [22mone paid exposure on 'Sal' during 'ante' through payout and redeal[33m 22161[2mms[22m[39m
+[90mstdout[2m | tests/B15054/paid-camera.test.ts[2m > [22m[2mone paid exposure on 'Donnie' during 'ante' through payout and redeal
+[22m[39mexposure {"stage":"ante","man":"Donnie","uid":"bought.1","side":"right","price":40,"tick":1422,"degrees":0,"print":"made.1","out":1467,"pot":160,"winner":["You"],"end":5932,"next":7190}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15054/paid-camera.test.ts[2m > [22mone paid exposure on 'Donnie' during 'ante' through payout and redeal[33m 16538[2mms[22m[39m
+[90mstdout[2m | tests/B15054/paid-camera.test.ts[2m > [22m[2mone paid exposure on 'Vince' during 'ante' through payout and redeal
+[22m[39mexposure {"stage":"ante","man":"Vince","uid":"bought.1","side":"right","price":40,"tick":1422,"degrees":0.02652459295450837,"print":"made.1","out":1467,"pot":160,"winner":["You"],"end":5876,"next":7132}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15054/paid-camera.test.ts[2m > [22mone paid exposure on 'Vince' during 'ante' through payout and redeal[33m 15431[2mms[22m[39m
+[90mstdout[2m | tests/B15054/paid-camera.test.ts[2m > [22m[2mone paid exposure on 'Sal' during 'deal' through payout and redeal
+[22m[39mexposure {"stage":"deal","man":"Sal","uid":"bought.1","side":"right","price":40,"tick":1845,"degrees":0.03373592276313397,"print":"made.1","out":1890,"pot":160,"winner":["You"],"end":5876,"next":7132}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15054/paid-camera.test.ts[2m > [22mone paid exposure on 'Sal' during 'deal' through payout and redeal[33m 14870[2mms[22m[39m
+[90mstdout[2m | tests/B15054/paid-camera.test.ts[2m > [22m[2mone paid exposure on 'Donnie' during 'deal' through payout and redeal
+[22m[39mexposure {"stage":"deal","man":"Donnie","uid":"bought.1","side":"right","price":40,"tick":1845,"degrees":0.08491962250360736,"print":"made.1","out":1890,"pot":160,"winner":["You"],"end":5876,"next":7132}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15054/paid-camera.test.ts[2m > [22mone paid exposure on 'Donnie' during 'deal' through payout and redeal[33m 15074[2mms[22m[39m
+[90mstdout[2m | tests/B15054/paid-camera.test.ts[2m > [22m[2mone paid exposure on 'Vince' during 'deal' through payout and redeal
+[22m[39mexposure {"stage":"deal","man":"Vince","uid":"bought.1","side":"right","price":40,"tick":1845,"degrees":0.08061823931899999,"print":"made.1","out":1890,"pot":160,"winner":["You"],"end":5876,"next":7132}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15054/paid-camera.test.ts[2m > [22mone paid exposure on 'Vince' during 'deal' through payout and redeal[33m 14798[2mms[22m[39m
+[90mstdout[2m | tests/B15054/paid-camera.test.ts[2m > [22m[2mone paid exposure on 'Sal' during 'before_draw' through payout and redeal
+[22m[39mexposure {"stage":"before_draw","man":"Sal","uid":"bought.1","side":"right","price":40,"tick":1846,"degrees":0.03373592276313397,"print":"made.1","out":1891,"pot":160,"winner":["You"],"end":5876,"next":7132}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15054/paid-camera.test.ts[2m > [22mone paid exposure on 'Sal' during 'before_draw' through payout and redeal[33m 14705[2mms[22m[39m
+[90mstdout[2m | tests/B15054/paid-camera.test.ts[2m > [22m[2mone paid exposure on 'Donnie' during 'before_draw' through payout and redeal
+[22m[39mexposure {"stage":"before_draw","man":"Donnie","uid":"bought.1","side":"right","price":40,"tick":1846,"degrees":0.08491962250360736,"print":"made.1","out":1891,"pot":160,"winner":["You"],"end":5876,"next":7132}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15054/paid-camera.test.ts[2m > [22mone paid exposure on 'Donnie' during 'before_draw' through payout and redeal[33m 14919[2mms[22m[39m
+[90mstdout[2m | tests/B15054/paid-camera.test.ts[2m > [22m[2mone paid exposure on 'Vince' during 'before_draw' through payout and redeal
+[22m[39mexposure {"stage":"before_draw","man":"Vince","uid":"bought.1","side":"right","price":40,"tick":1846,"degrees":0.08061823931899999,"print":"made.1","out":1891,"pot":160,"winner":["You"],"end":5876,"next":7132}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15054/paid-camera.test.ts[2m > [22mone paid exposure on 'Vince' during 'before_draw' through payout and redeal[33m 14487[2mms[22m[39m
+[90mstdout[2m | tests/B15054/paid-camera.test.ts[2m > [22m[2mone paid exposure on 'Sal' during 'draw' through payout and redeal
+[22m[39mexposure {"stage":"draw","man":"Sal","uid":"bought.1","side":"right","price":40,"tick":2952,"degrees":0.11607758145416737,"print":"made.1","out":2997,"pot":160,"winner":["You"],"end":6060,"next":7317}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15054/paid-camera.test.ts[2m > [22mone paid exposure on 'Sal' during 'draw' through payout and redeal[33m 14992[2mms[22m[39m
