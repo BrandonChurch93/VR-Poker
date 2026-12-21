@@ -1,0 +1,197 @@
+{
+  "about": {
+    "site": {
+      "sha256": "f11219a67572072329ab8d213173b034920c42e1b0d8e83405cc5e41fd0df879",
+      "files": 3917,
+      "bytes": 285620565
+    },
+    "commit": "820c05988a2248a8526374a07d5bd0b11d5f620c",
+    "manifest": "82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f",
+    "query": "?xr=emulator&seed=1987&tier=rough&w=640&h=360",
+    "chromium": "159.0.8154.6"
+  },
+  "profile": "Meta Quest 3",
+  "version": "2.9.2",
+  "siteUnchanged": true,
+  "clicks": [
+    [
+      "sit",
+      true
+    ]
+  ],
+  "observerFaults": 0,
+  "pageErrors": 0,
+  "missing": 0,
+  "coverage": {
+    "totalFrames": 94,
+    "lastTick": 369,
+    "xrReads": 93,
+    "nativeVoiceStarts": 3,
+    "inWord": 0,
+    "inWordTurn": 0,
+    "noTickDivergenceInWord": 0,
+    "noTickDivergenceAll": 0,
+    "noTickMaxErrors": {
+      "native": null,
+      "scheduled": null,
+      "panner": null,
+      "pannerScheduled": null
+    },
+    "maxErrors": {
+      "native": null,
+      "scheduled": null,
+      "panner": null,
+      "pannerScheduled": null
+    },
+    "staleWrites": 0,
+    "stalePanner": 0,
+    "ids": [],
+    "voicesWithCenterAndTurn": [],
+    "outsideInWord": "unknown",
+    "tolerancePerComponent": 0.00001
+  },
+  "pictures": [
+    {
+      "frame": 4,
+      "file": "xr-4.png",
+      "sha256": "4bcbbe0f81a731c6eaee7e593750ffd8f2879f071d2027e867285f5148221730",
+      "read": {
+        "frame": 4,
+        "tick": 9,
+        "advanced": 4,
+        "pose": 0,
+        "clock": 22.317333333333334,
+        "tickGap": 4.768371586472142e-8,
+        "listenerError": 0,
+        "scheduleError": 0,
+        "fresh": true
+      }
+    },
+    {
+      "frame": 48,
+      "file": "xr-48.png",
+      "sha256": "caa8477dd2862228d63443048ca917c59b5798368733f4c150d3330fd5bf0855",
+      "read": {
+        "frame": 48,
+        "tick": 185,
+        "advanced": 4,
+        "pose": 1,
+        "clock": 91.05066666666667,
+        "tickGap": 9.528406420822311e-8,
+        "listenerError": 2.9385233024648016e-8,
+        "scheduleError": 0,
+        "fresh": true
+      }
+    },
+    {
+      "frame": 84,
+      "file": "xr-84.png",
+      "sha256": "651604025561bb4fdadfe33cfd5830e61d67b67248ea238a5ef961d720ad98f9",
+      "read": {
+        "frame": 84,
+        "tick": 329,
+        "advanced": 4,
+        "pose": -1,
+        "clock": 146.40533333333335,
+        "tickGap": 9.528406420822311e-8,
+        "listenerError": 2.9385233024648016e-8,
+        "scheduleError": 0,
+        "fresh": true
+      }
+    },
+    {
+      "frame": 94,
+      "file": "xr-94.png",
+      "sha256": "dc04dead485397948aaac5a953c7af5c8ee93d4b91dad2682976aff3929592df",
+      "read": {
+        "frame": 94,
+        "tick": 369,
+        "advanced": 4,
+        "pose": 0,
+        "clock": 161.67733333333334,
+        "tickGap": 4.768371586472142e-8,
+        "listenerError": 0,
+        "scheduleError": 0,
+        "fresh": true
+      }
+    }
+  ],
+  "sources": [
+    {
+      "serial": 0,
+      "lines": [
+        {
+          "id": "E1.01",
+          "file": "opus/voice/E1.01.ogg"
+        }
+      ],
+      "sha256": "3556fd8cf1d18d651090641211583fbf4c4a4c3c5c7c4d73977559ba3df73d9c",
+      "nodes": [
+        "AudioBufferSourceNode",
+        "GainNode",
+        "PannerNode"
+      ],
+      "frame": 2,
+      "when": 5.962666666666666,
+      "atStart": 5.962666666666666,
+      "offset": 0,
+      "seconds": 3.99,
+      "rate": 1,
+      "detune": 0,
+      "stops": [],
+      "ended": 11.474666666666666,
+      "disconnected": 18.029333333333334
+    },
+    {
+      "serial": 7,
+      "lines": [
+        {
+          "id": "E1.02",
+          "file": "opus/voice/E1.02.ogg"
+        }
+      ],
+      "sha256": "9cb9e01171e6a2638bf67d0d4dffc5188980932555a486c50970295e65def5d2",
+      "nodes": [
+        "AudioBufferSourceNode",
+        "GainNode",
+        "PannerNode"
+      ],
+      "frame": 65,
+      "when": 115.84266666666667,
+      "atStart": 115.84266666666667,
+      "offset": 0,
+      "seconds": 1.07,
+      "rate": 1,
+      "detune": 0,
+      "stops": [],
+      "ended": 117.48533333333333,
+      "disconnected": 117.44533333333334
+    },
+    {
+      "serial": 9,
+      "lines": [
+        {
+          "id": "E1.03",
+          "file": "opus/voice/E1.03.ogg"
+        }
+      ],
+      "sha256": "a0e471e69fde870b28fef2296d28e7343c5bd2069cd922f6a49eb7143f02c6af",
+      "nodes": [
+        "AudioBufferSourceNode",
+        "GainNode",
+        "PannerNode"
+      ],
+      "frame": 92,
+      "when": 156.99733333333333,
+      "atStart": 156.99733333333333,
+      "offset": 0,
+      "seconds": 2.89,
+      "rate": 1,
+      "detune": 0,
+      "stops": [],
+      "ended": 161.66666666666666,
+      "disconnected": 160.15466666666666
+    }
+  ],
+  "eligible": []
+}
