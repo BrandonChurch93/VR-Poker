@@ -15,7 +15,10 @@
 //   Kit 13 §§5–7: a new player vessel is a purchase, not a stray. A man's own glass is his to replace.
 //   Until tidied between hands, brokendraw.ts draws the pieces, even for purchases.
 import type { ClockNumbers } from "../../core/tick";
+import { config } from "../../core/config";
 import type { Inputs, Pose, Thing, ThingsSlice, Vec3, World } from "../../core/world";
+import { secondsToTicks } from "../../shop/catalog";
+import { printsOutOf } from "../../shop/printout";
 import { litLighterOf } from "../../shop/things";
 import { hyp3, hyp4 } from "./hyp";
 import { kindOf, qTurn, qUnit } from "./kinds";
@@ -23,7 +26,7 @@ import { tidyBrokenPours, tidyIntactPours } from "./pour";
 import { glassManOf } from "./glasshold";
 import { glassDebris, stepGlassReturn } from "./glass-return";
 import { takeAway } from "./bought";
-import { available as unclaimedProp } from "./mounted/target";
+import { available as unclaimedProp, supported } from "./mounted/target";
 
 const at3 = (t: Thing): Vec3 => [t.p[0], t.p[1], t.p[2]];
 const byId = (things: ThingsSlice, id: string): Thing | undefined => things.list.find((t) => t && t.id === id);
@@ -36,6 +39,8 @@ export const sayTaken = (things: ThingsSlice, id: string, tick: number): void =>
   if (t.kind === "lighter" || (t.kind === "dart" && typeof t.data.bought === "string")) t.data.takenTick = tick;
   // Keep this receipt separate from takenTick, part of SHOP's flight key.
   if (t.kind === "ball" && t.owner === "You" && t.data.bought === id && t.data.item === "ball") t.data.ballGripTick = tick;
+  if (t.kind === "camera" && t.where === "hand" && t.owner === "You" && t.data.bought === id && t.data.item === "camera")
+    t.data.cameraGripTick = tick;
   if (t.data.spot === "pot" && (t.kind === "stack" || t.kind === "roll" || t.kind === "keys")) {
     // Only a real pickup arms recovery. Acceptance of a bet is not a pickup.
     if (t.kind !== "keys" && t.owner === null) t.data.potTakeRest = 0;
@@ -148,6 +153,29 @@ function abandonedBall(w: World, t: Thing, tick: number, hands?: Inputs["hands"]
   return !shop.back?.some(row => row.id === id);
 }
 
+// A delivery can land on the boards too. Require a new landing AFTER this
+// camera's latest grip. Flash and developing paper share the room's clock;
+// wait them out, never retire a print or change its receipt.
+function abandonedCamera(w: World, t: Thing, tick: number, hands?: Inputs["hands"]): boolean {
+  const { id, data } = t, { cameraGripTick: grip, lastLandTick: landed } = data;
+  const shop = w.shop as typeof w.shop & { back?: { id: string }[] };
+  if (typeof grip !== "number" || !Number.isSafeInteger(grip) || grip < 0 ||
+      typeof landed !== "number" || !Number.isSafeInteger(landed) || landed <= grip || landed >= tick ||
+      data.lastLandOn !== "floor" || data.bought !== id || !unclaimedProp(w, t) || !supported(t) ||
+      !shop.bought.some(b => b.uid === id && Number.isSafeInteger(b.tick) && b.tick >= 0 && b.tick <= grip) ||
+      w.game.over || w.game.view?.nightOver || w.things.mountedReturns?.some(h => h.id === id) ||
+      shop.back?.some(r => r.id === id) || shop.orders.some(o => o.uid === id) ||
+      shop.heldImpact?.pending.some(p => p.home.id === id) || shop.mountedImpact?.pending.some(p => p.home.id === id) ||
+      shop.propFrost?.some(f => f.id === id && f.until > tick)) return false;
+  for (const side of ["left", "right"] as const) {
+    if (hands?.[side].pendingPickup === id || hands?.[side].holds === id ||
+        w.things.handWas?.[side]?.holds === id || w.hands.more?.[side]?.slide?.id === id) return false;
+  }
+  return !shop.made.some(m => m.from === id) && !printsOutOf(w).some(p => p.from === id) &&
+    (shop.flashTick === null || tick - shop.flashTick >= secondsToTicks(config.shop.cameraRechargeSeconds)) &&
+    shop.prints.every(p => p.developedAt < tick);
+}
+
 // The loose ledger names the primary for BOTH dice (shop/buying.ts).
 // Retire only the fallen second piece of a completed throw, never its
 // order or a floor delivery. takeMateAlong clears both stamps on regrip.
@@ -204,6 +232,8 @@ export const stepBroken = (world: World, head: Pose | undefined, tick: number, c
         unseenOnFloor(world, t, head, desktopFovY) && fallenCompanion(world, t, tick, handsInput)) takeAway(t);
     if (t.kind === "ball" && t.where === "floor" && t.asleep && t.heldBy === null &&
         unseenOnFloor(world, t, head, desktopFovY) && abandonedBall(world, t, tick, handsInput)) takeAway(t);
+    if (t.kind === "camera" && t.where === "floor" && t.asleep && t.heldBy === null &&
+        unseenOnFloor(world, t, head, desktopFovY) && abandonedCamera(world, t, tick, handsInput)) takeAway(t);
     if (t.kind === "lighter" && t.where === "floor" && t.asleep && t.heldBy === null &&
         unseenOnFloor(world, t, head, desktopFovY) && abandonedLighter(world, t, handsInput)) takeAway(t);
     if (t.kind === "glass" && t.data.glassDebris && world.game.view?.stage === "none" && world.game.view.handNumber > 0) {
