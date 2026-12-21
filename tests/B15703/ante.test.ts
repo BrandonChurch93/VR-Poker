@@ -153,8 +153,16 @@ it(route + ": a second left pad cannot release the first pad's ante", async () =
         holds:w.hands.left.holds,heldBy:stack.heldBy,where:stack.where,p:[...stack.p],
         across:across(),cash:w.game.view!.seats.You.dollars,pending:w.game.pending});
     };
-    travel(from,40); step(16);
+    const pickup=(label:string)=>{
+      note(label);
+      notes.push({target:id,held:w.hands.left.holds,pile:moneyOf(w.things,"You")
+        .map(t=>[t.id,...t.p,t.asleep,t.where,t.heldBy])});
+    };
+    pickup("quiescent");
+    a=from; step(16);
+    pickup("before close");
     a={...from,pinch:to.pinch,curl:to.curl}; step(18);
+    pickup("take");
     assert(owned());
     travel(to,36); step(16);
     assert(owned() && across() && isClosed(n.engine.lastInputs!.hands.left));
