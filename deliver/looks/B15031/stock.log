@@ -1,0 +1,14 @@
+Mon Dec 21 00:51:24 UTC 2026
+0400f69da12acf40f970f99134dcc52422129481
+28bc8fad31072b95219619fdf1d7b2ce1660be57
+## agent/capture-b15031
+/home/user/workspace/out/check15021
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8717180928 17410621440  34% /
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+PASS  seed 1987, capture: ended (left) after 23 hands, 121132 ticks (2018.9 s of the game); longest with no happening 779 ticks; cards 52, each once, on each of the 121132 ticks they were out; lines 645 said, none twice back to back, no once line twice
+Mon Dec 21 00:52:29 UTC 2026
+## agent/capture-b15031
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8728961024 17398841344  34% /
+rc=0

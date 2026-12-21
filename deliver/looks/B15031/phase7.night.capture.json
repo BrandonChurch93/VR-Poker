@@ -1,0 +1,30 @@
+{
+ "what": "gate-night",
+ "mode": "capture",
+ "timed": "the list read",
+ "listRead": "THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.",
+ "tickHz": 60,
+ "ceilingTicks": 432000,
+ "stuckTicks": 7200,
+ "nights": [
+  {
+   "seed": 1987,
+   "mode": "capture",
+   "ended": true,
+   "ticks": 121132,
+   "seconds": 2018.9,
+   "reason": "left",
+   "handsPlayed": 23,
+   "playerDollars": 840,
+   "happenings": 1729,
+   "longestQuietTicks": 779,
+   "stuck": false,
+   "cardsWrongAtTick": null,
+   "cardsWrong": null,
+   "cardTicks": 121132,
+   "linesSaid": 645,
+   "linesTwice": [],
+   "threw": null
+  }
+ ]
+}
