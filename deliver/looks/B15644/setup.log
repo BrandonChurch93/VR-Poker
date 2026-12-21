@@ -1,0 +1,26 @@
+1797831357
+525ae34f190d14f99b693bdf905e750771befa46	refs/heads/lead/join-b15643
+From https://github.com/BrandonChurch93/VR-Poker
+ * branch                lead/join-b15643 -> FETCH_HEAD
+ * [new branch]          lead/join-b15643 -> origin/lead/join-b15643
+Preparing worktree (detached HEAD 525ae34f1)
+HEAD is now at 525ae34f1 Preserve the other grey patch until the clippers reach it (B15643)
+## HEAD (no branch)
+525ae34f190d14f99b693bdf905e750771befa46
+71519e93ba3ac471566c4e331493ebbf2a15579a
+9b3d275849ff1fefce3391349e7805eee86095b0
+Filesystem     1K-blocks     Used Available Use% Mounted on
+/dev/root       25793428 18196452   7318980  72% /
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+48a25289ac7357f66c9ade9ebe2d66a8338f727afca8ef4fcd62b27ac40309da  src/main.ts
+45e795ed1ad35c15ce362ed8548267fb4220c263e028a8ac2ff449a7be0c8dd4  index.html
+43a2a1c53287ec0213a5a34a52392629a0c82a45f99d37b285725aeb3b546dc9  tools/build.mjs
+External copy verified
+
+added 123 packages in 5s
+
+real	0m5.310s
+user	0m4.646s
+sys	0m2.926s
+## HEAD (no branch)
+Mon Dec 21 05:36:08 UTC 2026
