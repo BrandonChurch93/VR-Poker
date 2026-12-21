@@ -1,0 +1,32 @@
+Sun Dec 20 17:15:37 MST 2026
+3e91f0f805d937ffd288424d32cac14f68062696
+Filesystem     1K-blocks    Used Available Use% Mounted on
+/dev/root       25793428 9627464  15887968  38% /
+npm run build:play estimate 2m cap 4m clean
+
+> vr-poker@0.0.0 build:play
+> node tools/build.mjs --play
+
+Config: valid with what is on disk.
+Player sound: audio/manifest.json; sets first (audio/opus/decode-test.ogg) and second (audio/mp3/decode-test.mp3); 3162 named files, all in the site
+Embedded: 3820 checked members. Kept the face index and both direct decoder probes.
+Packs: 657 faces + 76 sidecars -> packs/faces.caf5b18c.json; 946 Opus, 946 MP3 and 1270 timing files -> 21 packs; sw cache vr-poker-3e91f0f.
+Player: retained the live tier and both sound sets; omitted 35 recording-only files.
+Lobby still: out/work/play/site/lobby-still.png (1604.5 KB, commit 3e91f0f).
+Site: out/work/play/site/, 128 files, 143.82 MB of 400 MB.
+Largest file: packs/audio-12.59ccbcad.bin, 8.28 MB of 10 MB.
+The page and the code it asks for at once: 7.40 MB of 25 MB (what the game then loads is measured by hostcheck).
+    8.28 MB  packs/audio-12.59ccbcad.bin
+    8.15 MB  packs/audio-18.700acfad.bin
+    7.60 MB  packs/audio-6.97409e0f.bin
+    7.29 MB  packs/audio-2.58815cdf.bin
+    6.79 MB  packs/audio-16.f45a11ff.bin
+    6.65 MB  packs/audio-11.0c8c2b44.bin
+Stamp: dist.stamp.json, commit 3e91f0f805d9, nothing uncommitted.
+Build done in 20.4 s.
+
+real	0m21.642s
+user	0m7.715s
+sys	0m3.005s
+exit=0
+Sun Dec 20 17:15:58 MST 2026
