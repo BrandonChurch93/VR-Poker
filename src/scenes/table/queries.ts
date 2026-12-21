@@ -10,7 +10,7 @@ import { fanPass } from "./fan-pass";
 import { layAt, isLow } from "./things";
 import { indexClearOfWrap } from "../../hands/system";
 import { checkSide, reserveSide, sideFree, sideThrow } from "./side-reach";
-import { beyondSeats, cashClaimed, restoreUnseen } from "./hidden-cash";
+import { beyondSeats, cashClaimed, restoreUnseen, unseenSphere } from "./hidden-cash";
 import type { HandSide, HandState, Pose, Quat, Thing, ThingHappening, ThingsSlice, Vec3 } from "../../core/world";
 import type { ManName, SeatName } from "../../game/events";
 import { config } from "../../core/config";
@@ -1525,10 +1525,17 @@ function farGuide(t: Thing, things: ThingsSlice, view?: GuideView): "ordinary" |
   const { world, inputs } = view;
   const [x, z] = home.at;
   const y = TABLE.feltY + halfOf(t);
-  const fov = inputs.headsetField ? undefined : inputs.desktopFovYDegrees;
-  for (const head of [inputs.head, world.hands.head]) {
-    const seen = sight(head, fov);
-    if (!seen?.outside(...t.p, radius) || !seen.outside(x, y, z, radius)) return "wait";
+  if (inputs.xrViewerGap || inputs.xrHandoverAt !== undefined) return "wait";
+  if (inputs.stereoView !== undefined || inputs.desktopView !== undefined) {
+    // The hands head repeats this tick, not the last submitted picture.
+    const unseen = unseenSphere(world, inputs, radius);
+    if (!unseen || !unseen(t.p) || !unseen([x, y, z])) return "wait";
+  } else {
+    const fov = inputs.headsetField ? undefined : inputs.desktopFovYDegrees;
+    for (const head of [inputs.head, world.hands.head]) {
+      const seen = sight(head, fov);
+      if (!seen?.outside(...t.p, radius) || !seen.outside(x, y, z, radius)) return "wait";
+    }
   }
   for (const side of ["left", "right"] as const) {
     const hand = world.hands[side];
