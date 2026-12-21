@@ -31,7 +31,7 @@ import { bedGain } from "../scenes/room/index";
 import { actionMarks, MEN } from "../scenes/sal/puppet/api";
 import { hasGiver, isRefundAction, moveOf, placeOnMove } from "../scenes/table/handsteps";
 import { drawnOnMove, stepsOnMove } from "../scenes/table/onmove";
-import { handOf, pathAt, pathEnd, rowCardPose } from "../scenes/table/cards";
+import { cardIdOf, handOf, pathAt, pathEnd, rowCardPose } from "../scenes/table/cards";
 import { placeOf as tablePlace, TABLE } from "../scenes/table/layout";
 import { KEYS_ACTION, KEYS_TAKE, keysStepsOf } from "../scenes/sal/built/keys";
 import { beatOfFileMark, performanceAt, TELL_ACTION, TELL_PERFORMANCE, VARIANT_PERFORMANCES } from "../scenes/sal/built/played";
@@ -552,6 +552,36 @@ function stepFold(world: World, ctx: Ctx) {
   if (!cards.length) folds.delete(log);
 }
 
+// The table leaves a revealed fan in the player's grip. Only a committed
+// turn of the whole fan by the fingers, not a named grip or shortcut. Copy
+// the five centres on acceptance; the snap does not follow the wrist away.
+function shownFan(w: World, ctx: Ctx, inputs: Inputs, e: Extract<GameEvent, { kind: "hand_shown" }>): Vec3 | null {
+  const view = w.game.view, hands = w.hands, reader = hands?.more?.reader;
+  if (e.tick !== w.tick || inputs?.tick !== w.tick || (w.mode !== "live" && w.mode !== "capture") ||
+      w.game.over || view?.stage !== "showdown" || view.handNumber !== e.hand || !view.seats?.You?.inHand ||
+      view.seats.You.cards?.length !== 5 || e.cards?.length !== 5 || !Array.isArray(w.things?.list) ||
+      !reader || hands.autoplay || reader.shortcutShowTick === w.tick || !reader.showGiven ||
+      reader.cardsHeldTick !== w.tick || reader.showSince < 0 ||
+      w.tick - reader.showSince !== Math.max(1, Math.round(ctx.config.game.commitSeconds * ctx.clock.tickHz)) ||
+      !hands.moves?.some(m => m.do === "show") || inputs.presses?.some(p => p.startsWith("move:") || p.startsWith("shortcut:"))) return null;
+  const left = hands.left?.holds === "fan.You", right = hands.right?.holds === "fan.You";
+  if (left === right) return null;
+  const side = left ? "left" : "right", input = inputs.hands?.[side], more = hands.more[side];
+  if (!input?.tracked || input.holds !== undefined || !hands[side].tracked || !more || more.recovering || more.recoveryStep) return null;
+  const cards = handOf(w.things, "You");
+  if (cards.length !== 5 || new Set(cards.map(t => t.id)).size !== 5) return null;
+  const at: Vec3 = [0,0,0];
+  for (const [i,t] of cards.entries()) {
+    const card = e.cards[i], dealt = view.seats.You.cards[i];
+    if (!card || !dealt || t.id !== cardIdOf(card) || dealt.rank !== card.rank || dealt.suit !== card.suit ||
+        t.owner !== "You" || t.heldBy !== side || t.where !== "hand" || t.data.slot !== i || t.data.spot !== "fan" ||
+        t.data.path || t.data.rank !== card.rank || t.data.suit !== card.suit ||
+        !Array.isArray(t.p) || t.p.length !== 3 || !t.p.every(Number.isFinite)) return null;
+    at[0] += t.p[0]; at[1] += t.p[1]; at[2] += t.p[2];
+  }
+  return at.every(Number.isFinite) ? [at[0]/5, at[1]/5, at[2]/5] : null;
+}
+
 const stepGame = (world: World, ctx: Ctx, inputs: Inputs) => {
   stepFold(world, ctx);
   for (const e of world.game.happenings) {
@@ -574,7 +604,11 @@ const stepGame = (world: World, ctx: Ctx, inputs: Inputs) => {
       sounding(world, ctx, { id: "cards.flip", source: "seat:You", force: TUNING.plainForce });
       continue;
     }
-    const s = placePayment(world, inputs, e, soundOfHappening(e));
+    let s = placePayment(world, inputs, e, soundOfHappening(e));
+    if (s && e.kind === "hand_shown" && e.seat === "You") {
+      const at = shownFan(world, ctx, inputs, e);
+      if (at) s = { ...s, at };
+    }
     // Only a turn in place. A fan can still be coming down; Sal has his own delayed show.
     if (s && e.kind === "hand_shown" && (e.seat === "Donnie" || e.seat === "Vince") &&
         e.tick === world.tick && world.game.view?.stage === "showdown" && world.game.view.handNumber === e.hand &&
