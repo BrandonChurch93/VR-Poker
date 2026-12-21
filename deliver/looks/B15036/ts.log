@@ -1,0 +1,14 @@
+Sun Dec 20 17:54:50 MST 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  8.6G   16G  36% /
+file:///home/user/workspace/guest24/[eval1]:2
+import ts from "typescript";const fn="tests/B15036/late-foam.test.ts", config=ts.readConfigFile("tsconfig.json",ts.sys.readFile);
+                                                                                                                       ^
+
+TypeError: Cannot read properties of undefined (reading 'readFile')
+    at file:///home/user/workspace/guest24/[eval1]:2:120
+    at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+    at async ModuleLoader.eval (node:internal/modules/esm/loader:245:24)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v20.20.2

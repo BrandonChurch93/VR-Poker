@@ -1,0 +1,1458 @@
+{
+  "seed": 1060,
+  "tickHz": 60,
+  "rows": [
+    {
+      "stage": "showdown",
+      "first": "Sal",
+      "sweep": [
+        "Sal",
+        "Vince",
+        "Donnie"
+      ],
+      "contacts": [
+        [
+          "use.extinguisher.blast.sal",
+          4551,
+          "showdown",
+          1
+        ],
+        [
+          "use.extinguisher.blast.vince",
+          4578,
+          "showdown",
+          1
+        ],
+        [
+          "use.extinguisher.blast.donnie",
+          4618,
+          "showdown",
+          1
+        ]
+      ],
+      "rays": [
+        {
+          "tick": 4551,
+          "pending": "show",
+          "origin": [
+            0.21272535156888112,
+            0.967232806201942,
+            0.39836808249330746
+          ],
+          "direction": [
+            -0.18746059128006284,
+            0.21150242715935638,
+            -0.9592315935281899
+          ]
+        },
+        {
+          "tick": 4578,
+          "pending": "show",
+          "origin": [
+            0.09100394727667703,
+            0.9969590626347575,
+            0.36892299179032034
+          ],
+          "direction": [
+            -0.7493243406851627,
+            0.31290177372040145,
+            -0.5836141811671243
+          ]
+        },
+        {
+          "tick": 4618,
+          "pending": "show",
+          "origin": [
+            0.30827877564665984,
+            0.9950434073094162,
+            0.42025285096858767
+          ],
+          "direction": [
+            0.5091523234496929,
+            0.4074273848152675,
+            -0.7581337861013525
+          ]
+        }
+      ],
+      "answered": [
+        {
+          "man": "Donnie",
+          "cause": 4618,
+          "id": "G4.24",
+          "start": 4690
+        },
+        {
+          "man": "Sal",
+          "cause": 4551,
+          "id": "G4.22",
+          "start": 4935
+        },
+        {
+          "man": "Vince",
+          "cause": 4578,
+          "id": "G4.23",
+          "start": 5926
+        }
+      ],
+      "nextTurn": 7496,
+      "pending": {
+        "actor": "You",
+        "what": "turn"
+      },
+      "hand": 2,
+      "rows": [
+        {
+          "seat": "Vince",
+          "cards": [
+            "card.2",
+            "card.10",
+            "card.21",
+            "card.39",
+            "card.41"
+          ],
+          "dollars": 150,
+          "countedStacks": 15
+        },
+        {
+          "seat": "Sal",
+          "cards": [
+            "card.15",
+            "card.29",
+            "card.31",
+            "card.45",
+            "card.49"
+          ],
+          "dollars": 150,
+          "countedStacks": 15
+        },
+        {
+          "seat": "Donnie",
+          "cards": [
+            "card.1",
+            "card.14",
+            "card.36",
+            "card.37",
+            "card.40"
+          ],
+          "dollars": 140,
+          "countedStacks": 14
+        },
+        {
+          "seat": "You",
+          "cards": [
+            "card.16",
+            "card.18",
+            "card.19",
+            "card.46",
+            "card.47"
+          ],
+          "dollars": 270,
+          "countedStacks": 27
+        }
+      ],
+      "potStacks": 5,
+      "countedPot": 5,
+      "winner": [
+        "You"
+      ],
+      "pot": 160,
+      "ended": 6176,
+      "balances": {
+        "Donnie": 160,
+        "You": 280,
+        "Vince": 160,
+        "Sal": 160
+      },
+      "milestones": [
+        [
+          "deal_done",
+          1794
+        ],
+        [
+          "showdown_started",
+          4550
+        ],
+        [
+          "pot_ended",
+          5480
+        ],
+        [
+          "pot_pushed",
+          5926
+        ],
+        [
+          "hand_ended",
+          6176
+        ],
+        [
+          "deal_done",
+          6941
+        ]
+      ],
+      "thawed": [
+        "Sal",
+        "Vince",
+        "Donnie"
+      ],
+      "replyDetails": [
+        {
+          "event": "use.extinguisher.blast.sal",
+          "tick": 4551,
+          "givenTick": 4552,
+          "moment": "G4.m14",
+          "status": "started",
+          "needs": [],
+          "first": {
+            "id": "G4.22",
+            "kind": "line",
+            "by": "use.extinguisher.blast.sal",
+            "at": 4551,
+            "moment": "G4.m14",
+            "start": 4935,
+            "end": 5102
+          },
+          "wait": 384,
+          "ahead": [
+            {
+              "id": "A7.05",
+              "kind": "line",
+              "by": "showdown.start",
+              "at": 4550,
+              "moment": "A7.m01",
+              "start": 4562,
+              "end": 4690,
+              "position": "started ahead"
+            },
+            {
+              "id": "G4.24",
+              "kind": "line",
+              "by": "use.extinguisher.blast.donnie",
+              "at": 4618,
+              "moment": "G4.m16",
+              "start": 4690,
+              "end": 4935,
+              "position": "started ahead"
+            }
+          ],
+          "reasons": []
+        },
+        {
+          "event": "use.extinguisher.blast.vince",
+          "tick": 4578,
+          "givenTick": 4579,
+          "moment": "G4.m15",
+          "status": "started",
+          "needs": [],
+          "first": {
+            "id": "G4.23",
+            "kind": "line",
+            "by": "use.extinguisher.blast.vince",
+            "at": 4578,
+            "moment": "G4.m15",
+            "start": 5926,
+            "end": 5977
+          },
+          "wait": 1348,
+          "ahead": [
+            {
+              "id": "A7.05",
+              "kind": "line",
+              "by": "showdown.start",
+              "at": 4550,
+              "moment": "A7.m01",
+              "start": 4562,
+              "end": 4690,
+              "position": "underway"
+            },
+            {
+              "id": "G4.24",
+              "kind": "line",
+              "by": "use.extinguisher.blast.donnie",
+              "at": 4618,
+              "moment": "G4.m16",
+              "start": 4690,
+              "end": 4935,
+              "position": "started ahead"
+            },
+            {
+              "id": "G4.22",
+              "kind": "line",
+              "by": "use.extinguisher.blast.sal",
+              "at": 4551,
+              "moment": "G4.m14",
+              "start": 4935,
+              "end": 5102,
+              "position": "started ahead"
+            },
+            {
+              "id": "A9.11",
+              "kind": "line",
+              "by": "hand.shown",
+              "at": 4935,
+              "moment": "A9.m02",
+              "start": 5102,
+              "end": 5158,
+              "position": "started ahead"
+            },
+            {
+              "id": "A8.05",
+              "kind": "line",
+              "by": "hand.shown",
+              "at": 4936,
+              "moment": "A8.m03",
+              "start": 5192,
+              "end": 5270,
+              "position": "started ahead"
+            },
+            {
+              "id": "A9.09",
+              "kind": "line",
+              "by": "hand.shown",
+              "at": 5270,
+              "moment": "A9.m02",
+              "start": 5315,
+              "end": 5358,
+              "position": "started ahead"
+            },
+            {
+              "id": "A9.07",
+              "kind": "line",
+              "by": "hand.shown",
+              "at": 5390,
+              "moment": "A9.m02",
+              "start": 5405,
+              "end": 5452,
+              "position": "started ahead"
+            },
+            {
+              "id": "A7.10",
+              "kind": "line",
+              "by": "pot.end",
+              "at": 5480,
+              "moment": "A7.m04",
+              "start": 5525,
+              "end": 5602,
+              "position": "started ahead"
+            },
+            {
+              "id": "A13.01",
+              "kind": "line",
+              "by": "pot.end",
+              "at": 5480,
+              "moment": "A13.m01",
+              "start": 5602,
+              "end": 5691,
+              "position": "started ahead"
+            },
+            {
+              "id": "A13.08",
+              "kind": "line",
+              "by": "pot.end",
+              "at": 5480,
+              "moment": "A13.m02",
+              "start": 5736,
+              "end": 5926,
+              "position": "started ahead"
+            }
+          ],
+          "reasons": []
+        },
+        {
+          "event": "use.extinguisher.blast.donnie",
+          "tick": 4618,
+          "givenTick": 4619,
+          "moment": "G4.m16",
+          "status": "started",
+          "needs": [],
+          "first": {
+            "id": "G4.24",
+            "kind": "line",
+            "by": "use.extinguisher.blast.donnie",
+            "at": 4618,
+            "moment": "G4.m16",
+            "start": 4690,
+            "end": 4935
+          },
+          "wait": 72,
+          "ahead": [
+            {
+              "id": "A7.05",
+              "kind": "line",
+              "by": "showdown.start",
+              "at": 4550,
+              "moment": "A7.m01",
+              "start": 4562,
+              "end": 4690,
+              "position": "underway"
+            }
+          ],
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "stage": "showdown",
+      "first": "Donnie",
+      "sweep": [
+        "Donnie",
+        "Sal",
+        "Vince"
+      ],
+      "contacts": [
+        [
+          "use.extinguisher.blast.donnie",
+          4551,
+          "showdown",
+          1
+        ],
+        [
+          "use.extinguisher.blast.sal",
+          4579,
+          "showdown",
+          1
+        ],
+        [
+          "use.extinguisher.blast.vince",
+          4614,
+          "showdown",
+          1
+        ]
+      ],
+      "rays": [
+        {
+          "tick": 4551,
+          "pending": "show",
+          "origin": [
+            0.3292381586640393,
+            0.9857374660634722,
+            0.46105954976827623
+          ],
+          "direction": [
+            0.708670811208663,
+            0.37206544631346994,
+            -0.599460578353918
+          ]
+        },
+        {
+          "tick": 4579,
+          "pending": "show",
+          "origin": [
+            0.24280286566643117,
+            0.973940739623058,
+            0.4013022612434576
+          ],
+          "direction": [
+            0.03295698133846705,
+            0.2645402814889242,
+            -0.9638113284511739
+          ]
+        },
+        {
+          "tick": 4614,
+          "pending": "show",
+          "origin": [
+            0.09115647988422515,
+            0.996526658419671,
+            0.36930821549243953
+          ],
+          "direction": [
+            -0.7498529664489214,
+            0.3110536532978607,
+            -0.5839230715409413
+          ]
+        }
+      ],
+      "answered": [
+        {
+          "man": "Donnie",
+          "cause": 4551,
+          "id": "G4.24",
+          "start": 4690
+        },
+        {
+          "man": "Sal",
+          "cause": 4579,
+          "id": "G4.22",
+          "start": 4935
+        },
+        {
+          "man": "Vince",
+          "cause": 4614,
+          "id": "G4.23",
+          "start": 5926
+        }
+      ],
+      "nextTurn": 7496,
+      "pending": {
+        "actor": "You",
+        "what": "turn"
+      },
+      "hand": 2,
+      "rows": [
+        {
+          "seat": "Vince",
+          "cards": [
+            "card.2",
+            "card.10",
+            "card.21",
+            "card.39",
+            "card.41"
+          ],
+          "dollars": 150,
+          "countedStacks": 15
+        },
+        {
+          "seat": "Sal",
+          "cards": [
+            "card.15",
+            "card.29",
+            "card.31",
+            "card.45",
+            "card.49"
+          ],
+          "dollars": 150,
+          "countedStacks": 15
+        },
+        {
+          "seat": "Donnie",
+          "cards": [
+            "card.1",
+            "card.14",
+            "card.36",
+            "card.37",
+            "card.40"
+          ],
+          "dollars": 140,
+          "countedStacks": 14
+        },
+        {
+          "seat": "You",
+          "cards": [
+            "card.16",
+            "card.18",
+            "card.19",
+            "card.46",
+            "card.47"
+          ],
+          "dollars": 270,
+          "countedStacks": 27
+        }
+      ],
+      "potStacks": 5,
+      "countedPot": 5,
+      "winner": [
+        "You"
+      ],
+      "pot": 160,
+      "ended": 6176,
+      "balances": {
+        "Donnie": 160,
+        "You": 280,
+        "Vince": 160,
+        "Sal": 160
+      },
+      "milestones": [
+        [
+          "deal_done",
+          1794
+        ],
+        [
+          "showdown_started",
+          4550
+        ],
+        [
+          "pot_ended",
+          5480
+        ],
+        [
+          "pot_pushed",
+          5926
+        ],
+        [
+          "hand_ended",
+          6176
+        ],
+        [
+          "deal_done",
+          6941
+        ]
+      ],
+      "thawed": [
+        "Donnie",
+        "Sal",
+        "Vince"
+      ],
+      "replyDetails": [
+        {
+          "event": "use.extinguisher.blast.donnie",
+          "tick": 4551,
+          "givenTick": 4552,
+          "moment": "G4.m16",
+          "status": "started",
+          "needs": [],
+          "first": {
+            "id": "G4.24",
+            "kind": "line",
+            "by": "use.extinguisher.blast.donnie",
+            "at": 4551,
+            "moment": "G4.m16",
+            "start": 4690,
+            "end": 4935
+          },
+          "wait": 139,
+          "ahead": [
+            {
+              "id": "A7.05",
+              "kind": "line",
+              "by": "showdown.start",
+              "at": 4550,
+              "moment": "A7.m01",
+              "start": 4562,
+              "end": 4690,
+              "position": "started ahead"
+            }
+          ],
+          "reasons": []
+        },
+        {
+          "event": "use.extinguisher.blast.sal",
+          "tick": 4579,
+          "givenTick": 4580,
+          "moment": "G4.m14",
+          "status": "started",
+          "needs": [],
+          "first": {
+            "id": "G4.22",
+            "kind": "line",
+            "by": "use.extinguisher.blast.sal",
+            "at": 4579,
+            "moment": "G4.m14",
+            "start": 4935,
+            "end": 5102
+          },
+          "wait": 356,
+          "ahead": [
+            {
+              "id": "A7.05",
+              "kind": "line",
+              "by": "showdown.start",
+              "at": 4550,
+              "moment": "A7.m01",
+              "start": 4562,
+              "end": 4690,
+              "position": "underway"
+            },
+            {
+              "id": "G4.24",
+              "kind": "line",
+              "by": "use.extinguisher.blast.donnie",
+              "at": 4551,
+              "moment": "G4.m16",
+              "start": 4690,
+              "end": 4935,
+              "position": "started ahead"
+            }
+          ],
+          "reasons": []
+        },
+        {
+          "event": "use.extinguisher.blast.vince",
+          "tick": 4614,
+          "givenTick": 4615,
+          "moment": "G4.m15",
+          "status": "started",
+          "needs": [],
+          "first": {
+            "id": "G4.23",
+            "kind": "line",
+            "by": "use.extinguisher.blast.vince",
+            "at": 4614,
+            "moment": "G4.m15",
+            "start": 5926,
+            "end": 5977
+          },
+          "wait": 1312,
+          "ahead": [
+            {
+              "id": "A7.05",
+              "kind": "line",
+              "by": "showdown.start",
+              "at": 4550,
+              "moment": "A7.m01",
+              "start": 4562,
+              "end": 4690,
+              "position": "underway"
+            },
+            {
+              "id": "G4.24",
+              "kind": "line",
+              "by": "use.extinguisher.blast.donnie",
+              "at": 4551,
+              "moment": "G4.m16",
+              "start": 4690,
+              "end": 4935,
+              "position": "started ahead"
+            },
+            {
+              "id": "G4.22",
+              "kind": "line",
+              "by": "use.extinguisher.blast.sal",
+              "at": 4579,
+              "moment": "G4.m14",
+              "start": 4935,
+              "end": 5102,
+              "position": "started ahead"
+            },
+            {
+              "id": "A9.11",
+              "kind": "line",
+              "by": "hand.shown",
+              "at": 4935,
+              "moment": "A9.m02",
+              "start": 5102,
+              "end": 5158,
+              "position": "started ahead"
+            },
+            {
+              "id": "A8.05",
+              "kind": "line",
+              "by": "hand.shown",
+              "at": 4936,
+              "moment": "A8.m03",
+              "start": 5192,
+              "end": 5270,
+              "position": "started ahead"
+            },
+            {
+              "id": "A9.09",
+              "kind": "line",
+              "by": "hand.shown",
+              "at": 5270,
+              "moment": "A9.m02",
+              "start": 5315,
+              "end": 5358,
+              "position": "started ahead"
+            },
+            {
+              "id": "A9.07",
+              "kind": "line",
+              "by": "hand.shown",
+              "at": 5390,
+              "moment": "A9.m02",
+              "start": 5405,
+              "end": 5452,
+              "position": "started ahead"
+            },
+            {
+              "id": "A7.10",
+              "kind": "line",
+              "by": "pot.end",
+              "at": 5480,
+              "moment": "A7.m04",
+              "start": 5525,
+              "end": 5602,
+              "position": "started ahead"
+            },
+            {
+              "id": "A13.01",
+              "kind": "line",
+              "by": "pot.end",
+              "at": 5480,
+              "moment": "A13.m01",
+              "start": 5602,
+              "end": 5691,
+              "position": "started ahead"
+            },
+            {
+              "id": "A13.08",
+              "kind": "line",
+              "by": "pot.end",
+              "at": 5480,
+              "moment": "A13.m02",
+              "start": 5736,
+              "end": 5926,
+              "position": "started ahead"
+            }
+          ],
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "stage": "pot",
+      "first": "Sal",
+      "sweep": [
+        "Sal",
+        "Vince",
+        "Donnie"
+      ],
+      "contacts": [
+        [
+          "use.extinguisher.blast.sal",
+          5687,
+          "pot",
+          1
+        ],
+        [
+          "use.extinguisher.blast.vince",
+          5714,
+          "pot",
+          1
+        ],
+        [
+          "use.extinguisher.blast.donnie",
+          5755,
+          "pot",
+          1
+        ]
+      ],
+      "rays": [
+        {
+          "tick": 5687,
+          "pending": "end_hand",
+          "origin": [
+            0.21274480324246342,
+            0.9671529011458699,
+            0.3984826016314222
+          ],
+          "direction": [
+            -0.187478315316264,
+            0.211015338552054,
+            -0.9593353992123597
+          ]
+        },
+        {
+          "tick": 5714,
+          "pending": "end_hand",
+          "origin": [
+            0.09023973153070687,
+            0.9964314547156399,
+            0.36972174454087914
+          ],
+          "direction": [
+            -0.7535752379660136,
+            0.31012875320863054,
+            -0.5796072093734916
+          ]
+        },
+        {
+          "tick": 5755,
+          "pending": "end_hand",
+          "origin": [
+            0.31257772868131,
+            0.9940877704675403,
+            0.4259922609545079
+          ],
+          "direction": [
+            0.5443582856439281,
+            0.4047610482282642,
+            -0.734739784337258
+          ]
+        }
+      ],
+      "answered": [
+        {
+          "man": "Donnie",
+          "cause": 5755,
+          "id": "G4.24",
+          "start": 5810
+        },
+        {
+          "man": "Sal",
+          "cause": 5687,
+          "id": "G4.22",
+          "start": 6249
+        },
+        {
+          "man": "Vince",
+          "cause": 5714,
+          "id": "G4.23",
+          "start": 6416
+        }
+      ],
+      "nextTurn": 7273,
+      "pending": {
+        "actor": "You",
+        "what": "turn"
+      },
+      "hand": 2,
+      "rows": [
+        {
+          "seat": "Vince",
+          "cards": [
+            "card.2",
+            "card.10",
+            "card.21",
+            "card.39",
+            "card.41"
+          ],
+          "dollars": 150,
+          "countedStacks": 15
+        },
+        {
+          "seat": "Sal",
+          "cards": [
+            "card.15",
+            "card.29",
+            "card.31",
+            "card.45",
+            "card.49"
+          ],
+          "dollars": 150,
+          "countedStacks": 15
+        },
+        {
+          "seat": "Donnie",
+          "cards": [
+            "card.1",
+            "card.14",
+            "card.36",
+            "card.37",
+            "card.40"
+          ],
+          "dollars": 140,
+          "countedStacks": 14
+        },
+        {
+          "seat": "You",
+          "cards": [
+            "card.16",
+            "card.18",
+            "card.19",
+            "card.46",
+            "card.47"
+          ],
+          "dollars": 270,
+          "countedStacks": 27
+        }
+      ],
+      "potStacks": 5,
+      "countedPot": 5,
+      "winner": [
+        "You"
+      ],
+      "pot": 160,
+      "ended": 5824,
+      "balances": {
+        "Donnie": 160,
+        "You": 280,
+        "Vince": 160,
+        "Sal": 160
+      },
+      "milestones": [
+        [
+          "deal_done",
+          1794
+        ],
+        [
+          "showdown_started",
+          4550
+        ],
+        [
+          "pot_ended",
+          5080
+        ],
+        [
+          "pot_pushed",
+          5686
+        ],
+        [
+          "hand_ended",
+          5824
+        ],
+        [
+          "deal_done",
+          6718
+        ]
+      ],
+      "thawed": [
+        "Sal",
+        "Vince",
+        "Donnie"
+      ],
+      "replyDetails": [
+        {
+          "event": "use.extinguisher.blast.sal",
+          "tick": 5687,
+          "givenTick": 5688,
+          "moment": "G4.m14",
+          "status": "started",
+          "needs": [],
+          "first": {
+            "id": "G4.22",
+            "kind": "line",
+            "by": "use.extinguisher.blast.sal",
+            "at": 5687,
+            "moment": "G4.m14",
+            "start": 6249,
+            "end": 6416
+          },
+          "wait": 562,
+          "ahead": [
+            {
+              "id": "B2.02",
+              "kind": "line",
+              "by": "pot.end",
+              "at": 5080,
+              "moment": "B2.m01",
+              "start": 5677,
+              "end": 5810,
+              "position": "underway"
+            },
+            {
+              "id": "G4.24",
+              "kind": "line",
+              "by": "use.extinguisher.blast.donnie",
+              "at": 5755,
+              "moment": "G4.m16",
+              "start": 5810,
+              "end": 6055,
+              "position": "started ahead"
+            },
+            {
+              "id": "A1.06",
+              "kind": "line",
+              "by": "hand.start",
+              "at": 5944,
+              "moment": "A1.m01",
+              "start": 6055,
+              "end": 6249,
+              "position": "started ahead"
+            }
+          ],
+          "reasons": []
+        },
+        {
+          "event": "use.extinguisher.blast.vince",
+          "tick": 5714,
+          "givenTick": 5715,
+          "moment": "G4.m15",
+          "status": "started",
+          "needs": [],
+          "first": {
+            "id": "G4.23",
+            "kind": "line",
+            "by": "use.extinguisher.blast.vince",
+            "at": 5714,
+            "moment": "G4.m15",
+            "start": 6416,
+            "end": 6467
+          },
+          "wait": 702,
+          "ahead": [
+            {
+              "id": "B2.02",
+              "kind": "line",
+              "by": "pot.end",
+              "at": 5080,
+              "moment": "B2.m01",
+              "start": 5677,
+              "end": 5810,
+              "position": "underway"
+            },
+            {
+              "id": "G4.24",
+              "kind": "line",
+              "by": "use.extinguisher.blast.donnie",
+              "at": 5755,
+              "moment": "G4.m16",
+              "start": 5810,
+              "end": 6055,
+              "position": "started ahead"
+            },
+            {
+              "id": "A1.06",
+              "kind": "line",
+              "by": "hand.start",
+              "at": 5944,
+              "moment": "A1.m01",
+              "start": 6055,
+              "end": 6249,
+              "position": "started ahead"
+            },
+            {
+              "id": "G4.22",
+              "kind": "line",
+              "by": "use.extinguisher.blast.sal",
+              "at": 5687,
+              "moment": "G4.m14",
+              "start": 6249,
+              "end": 6416,
+              "position": "started ahead"
+            }
+          ],
+          "reasons": []
+        },
+        {
+          "event": "use.extinguisher.blast.donnie",
+          "tick": 5755,
+          "givenTick": 5756,
+          "moment": "G4.m16",
+          "status": "started",
+          "needs": [],
+          "first": {
+            "id": "G4.24",
+            "kind": "line",
+            "by": "use.extinguisher.blast.donnie",
+            "at": 5755,
+            "moment": "G4.m16",
+            "start": 5810,
+            "end": 6055
+          },
+          "wait": 55,
+          "ahead": [
+            {
+              "id": "B2.02",
+              "kind": "line",
+              "by": "pot.end",
+              "at": 5080,
+              "moment": "B2.m01",
+              "start": 5677,
+              "end": 5810,
+              "position": "underway"
+            }
+          ],
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "stage": "pot",
+      "first": "Donnie",
+      "sweep": [
+        "Donnie",
+        "Sal",
+        "Vince"
+      ],
+      "contacts": [
+        [
+          "use.extinguisher.blast.donnie",
+          5687,
+          "pot",
+          1
+        ],
+        [
+          "use.extinguisher.blast.sal",
+          5714,
+          "pot",
+          1
+        ],
+        [
+          "use.extinguisher.blast.vince",
+          5750,
+          "pot",
+          1
+        ]
+      ],
+      "rays": [
+        {
+          "tick": 5687,
+          "pending": "end_hand",
+          "origin": [
+            0.3284534487043095,
+            0.9847057611821086,
+            0.461880318888307
+          ],
+          "direction": [
+            0.7067386544842493,
+            0.36669655688228314,
+            -0.605024056900609
+          ]
+        },
+        {
+          "tick": 5714,
+          "pending": "end_hand",
+          "origin": [
+            0.24536762871098136,
+            0.9722332842516931,
+            0.40491609840000775
+          ],
+          "direction": [
+            0.0507867996432988,
+            0.2555202820174278,
+            -0.965468842821831
+          ]
+        },
+        {
+          "tick": 5750,
+          "pending": "end_hand",
+          "origin": [
+            0.08735018381169225,
+            0.9951972323862639,
+            0.3720206137517374
+          ],
+          "direction": [
+            -0.7675930723674057,
+            0.3030251947831083,
+            -0.5647801400370112
+          ]
+        }
+      ],
+      "answered": [
+        {
+          "man": "Donnie",
+          "cause": 5687,
+          "id": "G4.24",
+          "start": 5810
+        },
+        {
+          "man": "Sal",
+          "cause": 5714,
+          "id": "G4.22",
+          "start": 6249
+        },
+        {
+          "man": "Vince",
+          "cause": 5750,
+          "id": "G4.23",
+          "start": 6416
+        }
+      ],
+      "nextTurn": 7273,
+      "pending": {
+        "actor": "You",
+        "what": "turn"
+      },
+      "hand": 2,
+      "rows": [
+        {
+          "seat": "Vince",
+          "cards": [
+            "card.2",
+            "card.10",
+            "card.21",
+            "card.39",
+            "card.41"
+          ],
+          "dollars": 150,
+          "countedStacks": 15
+        },
+        {
+          "seat": "Sal",
+          "cards": [
+            "card.15",
+            "card.29",
+            "card.31",
+            "card.45",
+            "card.49"
+          ],
+          "dollars": 150,
+          "countedStacks": 15
+        },
+        {
+          "seat": "Donnie",
+          "cards": [
+            "card.1",
+            "card.14",
+            "card.36",
+            "card.37",
+            "card.40"
+          ],
+          "dollars": 140,
+          "countedStacks": 14
+        },
+        {
+          "seat": "You",
+          "cards": [
+            "card.16",
+            "card.18",
+            "card.19",
+            "card.46",
+            "card.47"
+          ],
+          "dollars": 270,
+          "countedStacks": 27
+        }
+      ],
+      "potStacks": 5,
+      "countedPot": 5,
+      "winner": [
+        "You"
+      ],
+      "pot": 160,
+      "ended": 5824,
+      "balances": {
+        "Donnie": 160,
+        "You": 280,
+        "Vince": 160,
+        "Sal": 160
+      },
+      "milestones": [
+        [
+          "deal_done",
+          1794
+        ],
+        [
+          "showdown_started",
+          4550
+        ],
+        [
+          "pot_ended",
+          5080
+        ],
+        [
+          "pot_pushed",
+          5686
+        ],
+        [
+          "hand_ended",
+          5824
+        ],
+        [
+          "deal_done",
+          6718
+        ]
+      ],
+      "thawed": [
+        "Donnie",
+        "Sal",
+        "Vince"
+      ],
+      "replyDetails": [
+        {
+          "event": "use.extinguisher.blast.donnie",
+          "tick": 5687,
+          "givenTick": 5688,
+          "moment": "G4.m16",
+          "status": "started",
+          "needs": [],
+          "first": {
+            "id": "G4.24",
+            "kind": "line",
+            "by": "use.extinguisher.blast.donnie",
+            "at": 5687,
+            "moment": "G4.m16",
+            "start": 5810,
+            "end": 6055
+          },
+          "wait": 123,
+          "ahead": [
+            {
+              "id": "B2.02",
+              "kind": "line",
+              "by": "pot.end",
+              "at": 5080,
+              "moment": "B2.m01",
+              "start": 5677,
+              "end": 5810,
+              "position": "underway"
+            }
+          ],
+          "reasons": []
+        },
+        {
+          "event": "use.extinguisher.blast.sal",
+          "tick": 5714,
+          "givenTick": 5715,
+          "moment": "G4.m14",
+          "status": "started",
+          "needs": [],
+          "first": {
+            "id": "G4.22",
+            "kind": "line",
+            "by": "use.extinguisher.blast.sal",
+            "at": 5714,
+            "moment": "G4.m14",
+            "start": 6249,
+            "end": 6416
+          },
+          "wait": 535,
+          "ahead": [
+            {
+              "id": "B2.02",
+              "kind": "line",
+              "by": "pot.end",
+              "at": 5080,
+              "moment": "B2.m01",
+              "start": 5677,
+              "end": 5810,
+              "position": "underway"
+            },
+            {
+              "id": "G4.24",
+              "kind": "line",
+              "by": "use.extinguisher.blast.donnie",
+              "at": 5687,
+              "moment": "G4.m16",
+              "start": 5810,
+              "end": 6055,
+              "position": "started ahead"
+            },
+            {
+              "id": "A1.06",
+              "kind": "line",
+              "by": "hand.start",
+              "at": 5944,
+              "moment": "A1.m01",
+              "start": 6055,
+              "end": 6249,
+              "position": "started ahead"
+            }
+          ],
+          "reasons": []
+        },
+        {
+          "event": "use.extinguisher.blast.vince",
+          "tick": 5750,
+          "givenTick": 5751,
+          "moment": "G4.m15",
+          "status": "started",
+          "needs": [],
+          "first": {
+            "id": "G4.23",
+            "kind": "line",
+            "by": "use.extinguisher.blast.vince",
+            "at": 5750,
+            "moment": "G4.m15",
+            "start": 6416,
+            "end": 6467
+          },
+          "wait": 666,
+          "ahead": [
+            {
+              "id": "B2.02",
+              "kind": "line",
+              "by": "pot.end",
+              "at": 5080,
+              "moment": "B2.m01",
+              "start": 5677,
+              "end": 5810,
+              "position": "underway"
+            },
+            {
+              "id": "G4.24",
+              "kind": "line",
+              "by": "use.extinguisher.blast.donnie",
+              "at": 5687,
+              "moment": "G4.m16",
+              "start": 5810,
+              "end": 6055,
+              "position": "started ahead"
+            },
+            {
+              "id": "A1.06",
+              "kind": "line",
+              "by": "hand.start",
+              "at": 5944,
+              "moment": "A1.m01",
+              "start": 6055,
+              "end": 6249,
+              "position": "started ahead"
+            },
+            {
+              "id": "G4.22",
+              "kind": "line",
+              "by": "use.extinguisher.blast.sal",
+              "at": 5714,
+              "moment": "G4.m14",
+              "start": 6249,
+              "end": 6416,
+              "position": "started ahead"
+            }
+          ],
+          "reasons": []
+        }
+      ]
+    }
+  ]
+}
