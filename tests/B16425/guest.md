@@ -32,3 +32,6 @@ JPEGs are direct game-area crops. Times are rounded file-save times, not exact i
 - 06:35:04 [Lobby](lobby.jpg). One mouse click on the visible “Sit down” at viewport (485,444) entered the game.
 - 06:35:54 [Seated](seat.jpg). A plain backquote key request did not expose the panel; a physical-code Backquote keydown/up did. The panel showed Hand 0, pot $0, you $200, “There he is!”.
 - 06:36:12 [Watch](watch.jpg). W raised the watch during Donnie's second line. A second W was sent at 06:36:19.
+- 06:36:37 [Watch down](welcome.jpg). Both hands had returned to the table. The backquote panel remained visible throughout.
+- 06:40:53 [Table talk](table-talk.jpg). Donnie: “The one who... yeah, that one.” This followed Sal's “The one with the money?”.
+- 06:48:27 [Sal introduces Vince](greeting.jpg). At 06:49:42 the panel then showed “Vince: Pal.”, still Hand 0, $0 pot and $200 held. This was dialogue, not an ante prompt. No poker input yet.
