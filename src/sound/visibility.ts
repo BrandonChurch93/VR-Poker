@@ -2,7 +2,7 @@ import type { AudioLike } from "./audio-types";
 
 // One live page, one audio clock. A denied Sit needs the player (including its master);
 // a return from our own pause only needs the audio clock.
-// The page supplies visibility only for a seated desktop game (not capture or a headset session).
+// Tab visibility is desktop-only. WebGL loss holds both desktop and immersive seats.
 export const soundVisibility = (active: () => AudioLike | null) => {
   const done = Promise.resolve(true);
   let hidden = false;
@@ -133,6 +133,13 @@ export const soundVisibility = (active: () => AudioLike | null) => {
     }
     return denied ? begin(denied(), denied) : sync();
   };
+  const wakeRefused = () => ours && !hidden && !moving && !starting && refusedWake !== null && refusedWake === active();
+  const retryRefusedWake = () => {
+    // Unlike a desktop retry, never nudge a pending call or retry the initial Sit.
+    if (denied || !wakeRefused() || refusedWake?.state !== "suspended") return;
+    refusedWake = null; // Consume before the native call. Only another refusal rearms it.
+    void sync();
+  };
   return {
     start(resume: Promise<void>, retry: (() => Promise<void>) | null = null) {
       leave();
@@ -141,8 +148,8 @@ export const soundVisibility = (active: () => AudioLike | null) => {
     leave,
     ownsPause: Object.assign(() => ours, {
       // A hidden page or an in-flight resume is not a refused wake.
-      refusedWake: () => ours && !hidden && !moving && !starting && refusedWake !== null && refusedWake === active(),
+      refusedWake: wakeRefused,
     }),
-    visibility: Object.assign(visibility, { retryStart, needsGesture }),
+    visibility: Object.assign(visibility, { retryStart, needsGesture, retryRefusedWake }),
   };
 };

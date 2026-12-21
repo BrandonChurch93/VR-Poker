@@ -134,10 +134,10 @@ const makeStage = (): Api => {
     diagnostic: address.view,
     continuousIdle: address.stats || mode === "probe",
     ...(disableTrial ? { checkShaderErrors: true, compileAhead: false, syncLiveFrames: true } : {}),
+    onHeadsetWake: sound.visibility.retryRefusedWake,
     onHeadsetEnd: () => {
       shortcuts.clear();
       leaveSound();
-      // The page is told (Page.onSessionEnd): it shows "Sit down" again.
       for (const told of sessionEnded) told();
     },
     onFirstDrawFailed: (error) => {
