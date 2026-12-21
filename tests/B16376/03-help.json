@@ -1,0 +1,49 @@
+{
+  "label": "03-help",
+  "before": {
+    "instant": "2026-12-21T12:48:14.125Z",
+    "visibility": "visible",
+    "mode": "live",
+    "seed": 4205437847,
+    "seated": true,
+    "screen": "seated",
+    "autoplay": false,
+    "tick": 1092,
+    "up": true,
+    "help": true,
+    "watch": 1030,
+    "over": false,
+    "ended": null,
+    "lines": [
+      "E1.07"
+    ],
+    "sit": false,
+    "body": "seated",
+    "active": "start_hand"
+  },
+  "after": {
+    "instant": "2026-12-21T12:48:28.084Z",
+    "visibility": "visible",
+    "mode": "live",
+    "seed": 4205437847,
+    "seated": true,
+    "screen": "seated",
+    "autoplay": false,
+    "tick": 1108,
+    "up": true,
+    "help": true,
+    "watch": 1030,
+    "over": false,
+    "ended": null,
+    "lines": [
+      "E1.07"
+    ],
+    "sit": false,
+    "body": "seated",
+    "active": "start_hand"
+  },
+  "sha256": "b1f36edbfd048e28a1c30f2d54f227562061d10edea1d3f766963306caf6f240",
+  "bytes": 907705,
+  "width": 1120,
+  "height": 630
+}
