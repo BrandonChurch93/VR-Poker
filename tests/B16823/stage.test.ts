@@ -12,8 +12,11 @@ import { allowedGestures, matches } from "../../src/sound/gesture-approval";
 import { packDistAssets } from "../../tools/pack-assets.mjs";
 // @ts-expect-error Node build tool
 import { embeddedMembers } from "../../tools/lib/embedded-packs.mjs";
+// @ts-expect-error Node mix tool
+import { levelLufs, MEASURES } from "../../tools/lib/mixer.mjs";
 
-const id = "F1.43";
+const listed = JSON.parse(readFileSync("public/audio/manifest.json", "utf8")).items;
+const id = ["F1.43", "F1.42", "F1.37", "F1.41", "F1.36"].find(key => !listed[key])!;
 const sha = (p: string) => createHash("sha256").update(readFileSync(p)).digest("hex");
 const json = (p: string) => JSON.parse(readFileSync(p, "utf8"));
 const run = (cut: string, out: string, digest: string) => spawnSync(process.execPath,
@@ -22,17 +25,18 @@ const run = (cut: string, out: string, digest: string) => spawnSync(process.exec
 
 afterEach(() => { resetPackCaches(); forgetActFiles(); vi.unstubAllGlobals(); });
 
-it("offline mock only: verifies both actual encoded byte ranges and pulse loading without replacing the act", async () => {
+it.each([false, true])("offline mock only: both encoded byte ranges and pulse loading, short=%s", async short => {
   // Test fixture ONLY. Decode a shipped Donnie sample to exercise codecs;
   // it is not the requested gesture and must never become an asset.
   mkdirSync("out/work", { recursive: true });
   const folder = mkdtempSync("out/work/B16823-mock-"), cut = join(folder, "mock.wav");
   const meta = join(folder, "mock.json"), out = folder + "-stage";
   execFileSync("ffmpeg", ["-v", "error", "-i", "public/audio/opus/voice/F1.45.ogg",
+    ...(short ? ["-t", "0.36"] : []),
     "-ac", "1", "-ar", "48000", "-c:a", "pcm_s16le", cut]);
   const source = json("public/audio/opus/voice/F1.45.json");
   const mock = { id, kind: "sound", speaker: "Donnie", model: source.model, piece: "rest9",
-    voice_id: source.voice_id, text_sent: "[mock] Test.", seconds: source.seconds, characters: [], words: null };
+    voice_id: source.voice_id, text_sent: "[mock] Test.", seconds: short ? .36 : source.seconds, characters: [], words: null };
   const digest = sha(cut), alias = id + "." + digest;
   console.log("Disposable fixture, not a new take:", folder, digest);
   writeFileSync(meta, JSON.stringify(mock));
@@ -83,6 +87,19 @@ it("offline mock only: verifies both actual encoded byte ranges and pulse loadin
     const choice = manifest.sets[set]!;
     const base = "audio/" + choice.dir + "/voice/" + alias;
     const media = base + "." + choice.ext;
+    const facts = json(at("audio/manifest.json")).record.voice.find((r: { id: string }) => r.id === id).files[choice.dir];
+    expect(facts.readBack.pass).toBe(true);
+    expect(Number.isFinite(facts.lufs)).toBe(true);
+    if (short) {
+      const raw = execFileSync("ffmpeg", ["-v", "error", "-i", at(media), "-f", "f32le", "-ac", "1", "-ar", "48000", "-"]);
+      const decoded = new Float32Array(Uint8Array.from(raw).buffer);
+      expect(decoded.length).toBe(17280);
+      const measured = levelLufs([decoded], 48000);
+      expect(measured.measure).toBe(MEASURES.whole);
+      expect(facts.measure).toBe(measured.measure);
+      expect(facts.lufs).toBe(Math.round(measured.lufs * 10) / 10);
+      console.log(choice.dir, "B46 LUFS", measured.lufs, "listed", facts.lufs);
+    }
     for (const file of [media, base + ".json"]) {
       expect(members.some((m: {file: string}) => m.file === file)).toBe(true);
       const packed = await fetchPackedAudio("./" + file);

@@ -5,7 +5,8 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { setsOf, shipVoice, writeManifest, peakFlags, timingFlags } from "./lib/ship.mjs";
+import { setsOf, shipVoice, writeManifest, peakFlags, timingFlags, mixLevel } from "./lib/ship.mjs";
+import { MEASURES } from "../../tools/lib/mixer.mjs";
 import { writeFaceFields } from "./facefields.mjs";
 import { loadAll, makeRow, ROOT } from "../faces/faces.mjs";
 import { fileText } from "../faces/lib/format.mjs";
@@ -91,6 +92,15 @@ export async function stageGesture({ id, cut, sha256, out }) {
   const remember = file => { output[file] = sum(dest(file)); };
   for (const set of sets) {
     const f = entry.files[set.name];
+    // FFmpeg's integrated meter cannot form a block below 400 ms. Use
+    // B46's actual K-weighted energy, separately on each encoded file.
+    // A missing integrated result on a full block is still a failure.
+    if (pcm.samples.length < .4 * pcm.rate) {
+      const level = mixLevel(dest(f.file));
+      assert.equal(level.measure, MEASURES.whole);
+      assert.ok(Number.isFinite(level.lufs) && level.lufs > -70, "silent short cut");
+      Object.assign(f, level);
+    }
     assert.ok(f.readBack.pass && Number.isFinite(f.peakDb) && f.peakDb <= config.mix.truePeakMaxDb &&
       Number.isFinite(f.lufs) && f.rate === pcm.rate && f.channels === 1, "unusable codec level/readback: " + set.name);
     assert.ok(entry.timing.sound.from >= 0 && entry.timing.sound.to <= f.seconds);
