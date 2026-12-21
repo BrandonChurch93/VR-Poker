@@ -1,0 +1,39 @@
+{
+  "time": "2026-12-21T00:56:20.510Z",
+  "commit": "df7cd43343ac660a526380394ec247e0c1c9a1b0",
+  "tree": "ac53c98b5351fca394098a4934f3709a4f5bcaf0",
+  "porcelain": "",
+  "copy": "/home/user/workspace/guest40/out/work/approved-4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798",
+  "approvedTree": "4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798",
+  "ids": [
+    "2711c8ef8df9cac46f3d4573daa3ab9b33e768d0",
+    "ea09cd01c20f8262bdb3aff6ccfc837ffad1a83c",
+    "9b28dd943615a2b3162da06bc7b0bec37eb8166b",
+    "33ec8bc186ee179f71c68d0fd639281b628a777c",
+    "6876e24c8ce6127e5a2b8ada02d04c2274cfd99c",
+    "fb701d47b6e13f94bd5d0e22595ee39f07f23b99",
+    "e7b423b31219df75d06b03fab418c80c53f2c996",
+    "c64a953b56ad3b485c08dcd42517079532433a5d",
+    "0bdc611a47dafdafdf47d6f3c364a5954e28348f",
+    "9179d5f05563c0f34921e150d4e07781a302e250",
+    "126f5732bfc3f0aa532ede4275efc34a10e1dfc3",
+    "42baffdcfc26713ca234a790675fa72a3fd33a4b",
+    "8b842b08f2a38969e8472d156e57cdf5c5116723",
+    "9dccb4bb6b0906bae9c400be60b3cd29113d0317",
+    "461b55e7a9904764baef7f83c92dde0309262d19",
+    "837c26b41487b6d7873b47921ef591d7ff6611f7"
+  ],
+  "verifiedNames": 15,
+  "keys": 14,
+  "site": {
+    "sha256": "d622bf8151eb5fe13abd11a0e62cea59b5bdc17d7d51f454e1a4193a67838d12",
+    "files": 126,
+    "bytes": 143820915
+  },
+  "budget": {
+    "totalMb": 400,
+    "largestFileMb": 10,
+    "firstLoadMb": 25,
+    "note": "largestFileMb is the same number as repo.hostedFileMaxMb; the startup check fails if they differ. totalMb and firstLoadMb are the planner's starting numbers (Dec 1, 2026)."
+  }
+}
