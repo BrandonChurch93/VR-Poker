@@ -1,0 +1,20 @@
+2026-12-20T23:19:33,843806925-07:00
+c31d7f700b3cbfa4b333f2b67dd00f4744f7fcb5
+b3aefeb287f0893810ae66bdec5430b1719d3050
+14 keys, 15 hashes, 16 blobs verified
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+8d3a497fcef639116215e996905de6ac1c41d6b06126a00e573ada15528fea3a  tests/room.shaders.test.ts
+abd8b254df950e791e2830d5fbbd0af87b527c1761d63ad63ccea83dac09f8d0  tests/shop.printpicture.rows.ts
+3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591  config/showcase.json
+e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50  config/look.json
+    }, tier === "film" ? 360000 : 180000);
+     Avail
+9637486592
+B15747 BD shader start 1, estimate 240s cap 480s
+npm test -- tests/room.shaders.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose
+2026-12-20T23:19:35,344446996-07:00
+2026-12-20T23:23:12,181641835-07:00
+exit=0
+     Avail
+9630392320
