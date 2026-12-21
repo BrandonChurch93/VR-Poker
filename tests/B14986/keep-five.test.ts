@@ -1,8 +1,6 @@
 // B14977 tracked joint lead-in and independent distal-skin reader, with
 // the five oriented card boxes as the target rather than the ten.
-import { fanHoldOf } from "../../src/scenes/men/holds";
-import { fanCardPose, spotOf } from "../../src/scenes/table/cards";
-import type { BuiltVince } from "../../src/scenes/vince/built/man";
+import { spotOf } from "../../src/scenes/table/cards";
 import { expect, it } from "vitest";
 import { Quaternion, SkinnedMesh, Vector3, type Object3D } from "three";
 import { startNight } from "../../src/capture/worldtake";
@@ -77,7 +75,12 @@ for (const tier of ["rough","film"] as const) it.each([2043,2074])(
     engine.step(570);
     hands.add([{do:"take",hand:"left",thing:t.id},{do:"toss",hand:"left",toward:[-.69,.44]},{do:"rest",hand:"left"}]);
 
-    const hold = (actor as unknown as BuiltVince).body.holds.L;
+    // A forced inbox request during You's turn is not Vince's turn_started.
+    // Verify the same five unmoved card boxes, not a hypothetical held fan.
+    const row = () => w.things.list.filter(o=>o?.kind==="card" && o.data.seat==="Vince" &&
+      spotOf(o)==="row" && o.where==="table" && !o.data.path);
+    const initial = row().map(o=>[o.id,[...o.p],[...o.q]]);
+    expect(initial.length).toBe(5);
     const s = w.men.Vince;
     let applied=-1, end=-1, air=-1, closest=Infinity, at=-1, peak=0, prior:Vector3|undefined;
     let above=0, after=0, steps=0;
@@ -100,16 +103,16 @@ for (const tier of ["rough","film"] as const) it.each([2043,2074])(
       if(t.where==="man") above++;
       if(above && t.where==="air" && air<0) air=w.tick;
       if(air<0) continue;
-      const cards=w.things.list.filter(o=>o?.kind==="card" && o.data.seat==="Vince" && spotOf(o)==="fan");
+      const cards=row();
       expect(cards.length).toBe(5);
-      const fan=fanHoldOf("Vince",{p:pos(hold).toArray(),q:hold.getWorldQuaternion(new Quaternion()).toArray()});
-      const boxes=cards.map((_,i)=>fanCardPose(fan,i,cards.length));
-      const gap=Math.min(...boxes.map(b=>fingers(b,wrist).gap));
+      expect(cards.map(o=>[o.id,o.p,o.q])).toEqual(initial);
+      const gaps=cards.map(b=>fingers(b,wrist).gap);
+      const gap=Math.min(...gaps);
       if(gap<closest){ closest=gap; at=w.tick; }
       after=gap;
-      trace.push([w.tick,s.action,drawn.now?.step,gap,wrist.toArray(),fan.p]);
+      trace.push([w.tick,s.action,drawn.now?.step,gap,wrist.toArray(),cards[gaps.indexOf(gap)].id]);
     }
-    console.log("TAP86",JSON.stringify({tier,interrupt,applied,end,air,closest,at,peak,after,steps,trace}));
+    console.log("TAP86",JSON.stringify({tier,interrupt,applied,end,air,closest,at,peak,after,steps,initial,trace}));
     expect.soft(applied).toBeGreaterThan(interrupt);
     expect.soft(steps).toBe(end-applied);
     expect.soft(air).toBeGreaterThan(applied);
