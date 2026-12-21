@@ -116,7 +116,9 @@ export const coinsStep = (world: Readonly<World>, tick: number, mem: CoinMemory,
       if (!row || typeof row.id !== "string" || (row.what !== "hit" && row.what !== "landed")) continue;
       const t = find(row.id);
       if (!t || t.kind !== "quarter") continue;
-      if (row.what === "hit" && row.on === COINS.man && !mem.inGlass.has(t.id)) mem.hit.set(t.id, tick);
+      // A lost grip can still land on him. Check the table's non-flight
+      // stamp only at impact: natural rest clears a real throw to -1 too.
+      if (row.what === "hit" && row.on === COINS.man && !mem.inGlass.has(t.id) && t.data.quarterAt !== -1) mem.hit.set(t.id, tick);
       else if (row.what === "landed" && typeof row.on === "string" && find(row.on)?.kind === "glass" && !mem.inGlass.has(t.id)) {
         mem.inGlass.add(t.id);
         mem.hit.delete(t.id);
