@@ -1,0 +1,59 @@
+Mon Dec 21 16:41:19 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   17G  8.2G  67% /
+d7be3999778f8c3ca1bf7b47b7c480ac01b7b075
+100644 blob ea01324fc7f2cabaa18435c3582ea77d916138fa	src/scenes/men/lineplay.ts
+100644 blob 167bc612193c8a76b6c126489c1bde800f217111	tests/B16747/dual.test.ts
+100644 blob 1ebb9d9b2eeb7894248be464a6ea4fa7b2c972e0	src/scenes/men/lineplay.ts
+097ef2449e8b1899d6045a5b74c901cf115c691572f96bf4f40a1912bef02689  /home/user/workspace/vr/out/B16747-parent/src/scenes/men/lineplay.ts
+bcedabffb7f5152fe75001f58e3bda5805265d9c189b988751eb56c35f65bace  src/scenes/men/lineplay.ts
+0d77d880a49fe79d336d9870c80f0e72691c40bec9ad135beea2626a31e44efa  tests/B16747/dual.test.ts
+tsc=0
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/vr[39m
+
+[90mstdout[2m | tests/B16747/dual.test.ts[2m > [22m[2mtwo independent channels through hold, throw and roll recovery at 120
+[22m[39mB16747 channels {"ask":120,"held":24,"paired":79,"missing":0}
+
+[90mstdout[2m | tests/B16747/dual.test.ts[2m > [22m[2mtwo independent channels through hold, throw and roll recovery at 120
+[22m[39mB16747 parent {"label":"120","paired":79,"held":24,"missing":79,"fixed":79,"other":0}
+
+[90mstdout[2m | tests/B16747/dual.test.ts[2m > [22m[2mtwo independent channels through hold, throw and roll recovery at 156
+[22m[39mB16747 channels {"ask":156,"held":24,"paired":43,"missing":0}
+
+[90mstdout[2m | tests/B16747/dual.test.ts[2m > [22m[2mtwo independent channels through hold, throw and roll recovery at 156
+[22m[39mB16747 parent {"label":"156","paired":43,"held":24,"missing":43,"fixed":43,"other":0}
+
+[90mstdout[2m | tests/B16747/dual.test.ts[2m > [22m[2mthe puppet carries a cut glass on R, the ball goes left, a completed check frees R
+[22m[39mB16747 puppet {"tag":"before shop","t":63,"action":"idle","since":64,"until":80,"carried":[{"what":"glass","hand":"R","from":[-0.6625,1.2792,0.0015]}]}
+B16747 puppet {"tag":"before shop","t":352,"action":"idle","since":64,"until":80,"carried":[{"what":"glass","hand":"R","from":[-0.6625,1.2792,0.0015]}]}
+B16747 puppet {"tag":"after shop","t":355,"action":"idle","since":64,"until":80,"carried":[{"what":"glass","hand":"R","from":[-0.6625,1.2792,0.0015]}],"side":"L","ball":"handL"}
+B16747 puppet {"tag":"before shop","t":355,"action":"knock","since":356,"until":420,"carried":[],"side":"L","ball":"handL"}
+B16747 puppet {"tag":"before shop","t":401,"action":"knock","since":356,"until":420,"carried":[],"side":"L","ball":"handL"}
+B16747 puppet {"tag":"after shop","t":402,"action":"knock","since":356,"until":420,"carried":[],"side":"L","ball":"handL"}
+B16747 puppet {"tag":"before shop","t":441,"action":"idle","since":420,"until":436,"carried":[],"side":"L","release":401}
+B16747 puppet {"tag":"after shop","t":443,"action":"idle","since":420,"until":436,"carried":[],"side":"L","release":401,"dart":442}
+
+[90mstdout[2m | tests/B16747/dual.test.ts[2m > [22m[2mthe puppet carries a cut glass on R, the ball goes left, a completed check frees R
+[22m[39mB16747 parent {"label":"puppet","paired":10,"held":10,"missing":10,"fixed":10,"other":0}
+
+[90mstdout[2m | tests/B16747/dual.test.ts[2m > [22m[2mrough built arms match isolated solves on identical ticks
+[22m[39mB16747 matrices {"tier":"rough","count":79,"maxL":0,"maxR":0,"shared":0,"peak":39.299921772054915}
+
+[90mstdout[2m | tests/B16747/dual.test.ts[2m > [22m[2mfilm built arms match isolated solves on identical ticks
+[22m[39mB16747 matrices {"tier":"film","count":79,"maxL":0,"maxR":0,"shared":0,"peak":39.299921772054915}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16747/dual.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 3053[2mms[22m[39m
+   [33m[2m✓[22m[39m two independent channels through hold, throw and roll recovery at 120 [33m 2022[2mms[22m[39m
+   [33m[2m✓[22m[39m rough built arms match isolated solves on identical ticks [33m 479[2mms[22m[39m
+   [33m[2m✓[22m[39m film built arms match isolated solves on identical ticks [33m 412[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 16:41:24
+[2m   Duration [22m 7.36s[2m (transform 4.82s, setup 0ms, import 4.06s, tests 3.05s, environment 0ms)[22m
+
+vitest=0
+Mon Dec 21 16:41:31 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G   17G  8.2G  67% /
