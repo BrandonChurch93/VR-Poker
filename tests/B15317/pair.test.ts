@@ -144,6 +144,13 @@ it("one close across the dice receipt lifts and rolls the complete pair", async 
     move("right", tap(HAND.tipRadius + .0002), 9);
     step(5);
     move("right", tap(.065), 12);
+    if (target === "buy") {
+      // C1's straight reach crossed BUY a second time. During the same
+      // wait, lift off along the face normal and clear its right edge.
+      const clear = tap(.125);
+      move("right", clear, 10);
+      move("right", { p:add(clear.p,[.28,0,0]), q }, 28);
+    }
   }
   wait(() => pair().length === 2);
   const dice = pair(), ways = dice.map(t => serveWayOf(w.things.list, t)!);
