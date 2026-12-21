@@ -1,0 +1,42 @@
+Sun Dec 20 17:16:07 MST 2026
+3e91f0f805d937ffd288424d32cac14f68062696
+Filesystem     1K-blocks    Used Available Use% Mounted on
+/dev/root       25793428 9776084  15739348  39% /
+node tools/visitor.mjs --address http://127.0.0.1:17474/site/ --seed 1987 --moves swap --again --storage-refused --out ../guest92 estimate 14m cap 28m clean
+visitor: http://127.0.0.1:17474/site/?seed=1987
+  first view after 9.2 s, seated after 17.2 s (measures of this machine); seed 1987
+  tick   3928  ante: ante: 1 stack carried past the line (stack.You.14)
+  tick   4826  before_draw: check: Space knocks on the felt
+  tick   6397  draw: swap: a press takes the row of five, F turns the faces to the visitor, Tab gives the mouse to the other hand, the button let go; a press on each of the cards in places 2 and 4 (card.10, card.6) and the button let go past the line. The game: cards_swapped, 2. As kit/02 says. Lines: A5.13 (A5.m03), E2.04 (E2.m04), A5.27 (A5.m05), A5.09 (A5.m02)
+  tick   7130  after_draw: the fan laid down again (20 ticks after the button's up): Tab, the pointer over the fan, the button down at 995, 501 on canvas#view (the picture's box 0, 0, 1280, 720), carried to (0.08, 0.40) at 712, 688, the button up. The page got pointerdown on canvas#view, pointerup on canvas#view; the right wrist moved 0.000 m after the down
+  tick   7704  after_draw: call: 2 stacks carried past the line (stack.You.12, stack.You.13)
+  tick   8767  showdown: show: the cards turned face up with F and laid on the felt
+  tick   9857  ante: the hand is over: hand 2 has started
+  tick  10039  the help on the watch: W, then H: the help is open
+  tick  10951  after the leaving: 690 ticks of farewell stepped; game.over true, the page seated: false
+  tick  10951  leaving: L held for 2.2 s with the help open: the night is over (left); the page shows "Sit down" again
+  again: the page kept nothing when the night ended; its memory was written 0 times from the load to then (each write refused: --storage-refused)
+  again: "Sit down" pressed in the same page: seated, night 2, first line E3.04 (E3.m01, Donnie) after 5 ticks
+  again: the page loaded anew in the same browser (kept there: nothing), "Sit down" pressed: seated, night 1, first line E1.02 (E1.m01, Sal) after 240 ticks
+  again: no fault; stills /home/user/workspace/guest92/again.png, /home/user/workspace/guest92/reloaded.png
+  what the game gave the visitor the first time it asked for each thing (the lines begun since the asking before; the page's own line):
+    ante (hand 1, tick 3575; the visitor then did: ante): taught by E2.01; lines: E1.02 Sal "The one with the money?" / E1.03 Donnie "The one who... yeah, that one." / E1.04 Sal "Sit! You're sitting, good. I'm Sal — my bar, my table, my deck." / E1.05 Sal "That's Vince." / E1.06 Vince "Pal." / E1.07 Sal "The kid you know. Sorry about that." / E1.08 Donnie "Uncle Sal!" / E1.09 Sal "Kid, your friend got a name?" / E1.10 Donnie "Sure he's got a name." / E1.11 Vince "What is it?" / E1.12 Donnie "I just call him pal." / E1.13 Sal "New guy it is." / E1.14 Sal "Five-card draw, that's two hundred in front of you. Every stack is ten bucks." / E1.19 Vince "And don't touch the pot." / E1.20 Donnie "Yeah, the last guy touched the pot." / E1.21 Sal "We don't talk about the last guy." / E1.22 Sal "You forget what beats what, there's a card by your elbow. Or check your watch." / E1.23 Sal "Alright, ante up!" / E2.01 Sal "See the line on the felt? Push one stack past it. That's your ante." / D4.05 Donnie "I heard he doesn't even like Florida."; the page said ""
+    turn, nothing to call (hand 1, tick 4738; the visitor then did: check): no line of block E2 began before it; lines: D4.03 Vince "He didn't get a vote." / A2.01 Sal "Five-card draw, nothing wild."; the page said ""
+    turn, a bet to call (hand 1, tick 6927; the visitor then did: call): taught by E2.05; lines: A5.22 Sal "Dealer takes three." / E2.05 Sal "After the draw it's two stacks a bet. That's when it hurts." / A6.23 Donnie "Bet!" / A3.10 Sal "Twenty to you."; the page said ""
+    draw (hand 1, tick 5416; the visitor then did: swap): no line of block E2 began before it; lines: A6.08 Donnie "Check." / B1.03 Sal "Check from the quiet one." / A6.01 Sal "Check." / A5.01 Sal "Cards, how many?"; the page said ""
+    show (hand 1, tick 8334; the visitor then did: show): no line of block E2 began before it; lines: B1.09 Sal "New guy pays to see it." / A6.70 Vince "Fold." / A6.33 Sal "I'm in, it's all my money anyway. You're just holding it." / A7.01 Sal "Show 'em."; the page said ""
+  the hand: ante, check, swap 2 cards, call, show; ticks 12 to 9857; ended by showdown, won by You
+  money: 800 dollars before, 800 after: the same sum
+  keys pressed: Space, KeyF, Tab, KeyW, KeyH, KeyL; keys that name a move outright (A, B, D, S, Y, 1 to 5): none
+  page errors: 0
+  the page says of what it draws: {"built":["sal","vince","donnie"],"fellBack":[],"flagged":0,"standIns":23,"registerKnown":true,"continuing":true}
+  clip: /home/user/workspace/guest92/hand.mp4, 50 pictures, no two nearer than 120 ticks, shown 0.5 a second (a record of the pass, not a film)
+  stills: /home/user/workspace/guest92/first.png, /home/user/workspace/guest92/seated.png, /home/user/workspace/guest92/end.png, /home/user/workspace/guest92/help.png, /home/user/workspace/guest92/left.png; state: /home/user/workspace/guest92/state.before.json, /home/user/workspace/guest92/state.after.json
+  lines that began in the visit: 53 (30 moments)
+visitor: MOVES, 1 of 1 taken by the game as kit/02 says. By real pointer and keys at http://127.0.0.1:17474/site/?seed=1987. Not the pass of the whole hand.
+
+real	18m9.310s
+user	0m33.612s
+sys	0m6.461s
+exit=0
+Sun Dec 20 17:34:16 MST 2026

@@ -1,0 +1,1512 @@
+{
+ "what": "visitor",
+ "when": "Dec 20, 2026, 5:16 PM MT",
+ "commit": "3e91f0f",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "asked": "http://127.0.0.1:17474/site/?seed=1987",
+ "builtFrom": null,
+ "hand": 1,
+ "lineRadius": 0.16,
+ "commitSeconds": 1.2,
+ "storageRefused": true,
+ "httpStatus": 200,
+ "firstViewSeconds": 9.2,
+ "sitButton": {
+  "words": "Sit down",
+  "shown": true,
+  "disabled": false
+ },
+ "seatedSeconds": 17.2,
+ "downs": [
+  {
+   "clientXY": [
+    389,
+    588
+   ],
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "window": [
+    1280,
+    720
+   ],
+   "under": "canvas#view",
+   "onThePicture": true,
+   "tick": 3614
+  },
+  {
+   "clientXY": [
+    640,
+    701
+   ],
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "window": [
+    1280,
+    720
+   ],
+   "under": "canvas#view",
+   "onThePicture": true,
+   "tick": 5455
+  },
+  {
+   "clientXY": [
+    901,
+    496
+   ],
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "window": [
+    1280,
+    720
+   ],
+   "under": "canvas#view",
+   "onThePicture": true,
+   "tick": 5602
+  },
+  {
+   "clientXY": [
+    961,
+    491
+   ],
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "window": [
+    1280,
+    720
+   ],
+   "under": "canvas#view",
+   "onThePicture": true,
+   "tick": 5823
+  },
+  {
+   "clientXY": [
+    995,
+    501
+   ],
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "window": [
+    1280,
+    720
+   ],
+   "under": "canvas#view",
+   "onThePicture": true,
+   "tick": 6982
+  },
+  {
+   "clientXY": [
+    391,
+    591
+   ],
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "window": [
+    1280,
+    720
+   ],
+   "under": "canvas#view",
+   "onThePicture": true,
+   "tick": 7169
+  },
+  {
+   "clientXY": [
+    307,
+    595
+   ],
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "window": [
+    1280,
+    720
+   ],
+   "under": "canvas#view",
+   "onThePicture": true,
+   "tick": 7390
+  },
+  {
+   "clientXY": [
+    640,
+    701
+   ],
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "window": [
+    1280,
+    720
+   ],
+   "under": "canvas#view",
+   "onThePicture": true,
+   "tick": 8373
+  }
+ ],
+ "seed": 1987,
+ "standInsDrawn": {
+  "built": [
+   "sal",
+   "vince",
+   "donnie"
+  ],
+  "fellBack": [],
+  "flagged": 0,
+  "standIns": 23,
+  "registerKnown": true,
+  "continuing": true
+ },
+ "fanLaying": {
+  "spot": [
+   0.08,
+   0.4
+  ],
+  "hand": "right",
+  "laid": true,
+  "wristMovedAfterDownM": 0,
+  "pressedAt": {
+   "clientXY": [
+    995,
+    501
+   ],
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "window": [
+    1280,
+    720
+   ],
+   "under": "canvas#view",
+   "onThePicture": true,
+   "tick": 6982
+  },
+  "upAt": [
+   712,
+   688
+  ],
+  "events": [
+   {
+    "type": "keydown",
+    "code": "Tab",
+    "target": "canvas#view",
+    "takenByThePage": true,
+    "tick": 6927
+   },
+   {
+    "type": "pointerdown",
+    "target": "canvas#view",
+    "button": 0,
+    "buttons": 1,
+    "clientXY": [
+     995,
+     501
+    ],
+    "tick": 6982
+   },
+   {
+    "type": "pointerup",
+    "target": "canvas#view",
+    "button": 0,
+    "buttons": 0,
+    "clientXY": [
+     712,
+     688
+    ],
+    "tick": 7074
+   }
+  ],
+  "trail": [
+   {
+    "at": "asked",
+    "tick": 6927,
+    "holds": [
+     null,
+     "fan.You"
+    ],
+    "left": [
+     -0.271,
+     0.85,
+     0.472
+    ],
+    "right": [
+     0.321,
+     0.95,
+     0.606
+    ]
+   },
+   {
+    "at": "button down + 20 ticks",
+    "tick": 7002,
+    "holds": [
+     null,
+     "fan.You"
+    ],
+    "left": [
+     -0.14,
+     0.825,
+     0.52
+    ],
+    "right": [
+     0.321,
+     0.95,
+     0.606
+    ]
+   },
+   {
+    "at": "pointer over the place",
+    "tick": 7074,
+    "holds": [
+     null,
+     "fan.You"
+    ],
+    "left": [
+     -0.14,
+     0.825,
+     0.52
+    ],
+    "right": [
+     0.321,
+     0.95,
+     0.606
+    ]
+   },
+   {
+    "at": "button up + 20 ticks",
+    "tick": 7094,
+    "holds": [
+     null,
+     null
+    ],
+    "left": [
+     -0.14,
+     0.825,
+     0.52
+    ],
+    "right": [
+     0.104,
+     0.796,
+     0.512
+    ]
+   }
+  ]
+ },
+ "help": {
+  "opened": true,
+  "tick": 10039,
+  "pictureChanged": true
+ },
+ "left": {
+  "nightOver": true,
+  "reason": "left",
+  "tick": 10951,
+  "sitDownShownAgain": true,
+  "farewellTicks": 690,
+  "gameOver": true,
+  "seated": false
+ },
+ "again": {
+  "kept": null,
+  "writes": 0,
+  "storageRefused": true,
+  "sat": {
+   "sitShown": true,
+   "seated": true,
+   "night": 2,
+   "firstLine": {
+    "lineId": "E3.04",
+    "moment": "E3.m01",
+    "speaker": "Donnie",
+    "tick": 13
+   },
+   "ticks": 5,
+   "nightOver": false
+  },
+  "keptAtReload": null,
+  "reloaded": {
+   "sitShown": true,
+   "seated": true,
+   "night": 1,
+   "firstLine": {
+    "lineId": "E1.02",
+    "moment": "E1.m01",
+    "speaker": "Sal",
+    "tick": 252
+   },
+   "ticks": 240,
+   "nightOver": false
+  },
+  "faults": []
+ },
+ "ticks": {
+  "from": 12,
+  "to": 9857
+ },
+ "money": {
+  "before": 800,
+  "after": 800,
+  "held": true
+ },
+ "showdown": {
+  "endedBy": "showdown",
+  "winners": [
+   "You"
+  ],
+  "potStacks": 10,
+  "tie": null,
+  "shown": [
+   {
+    "seat": "Donnie",
+    "handKind": "pair",
+    "name": "pair of fives"
+   },
+   {
+    "seat": "You",
+    "handKind": "pair",
+    "name": "pair of tens"
+   },
+   {
+    "seat": "Sal",
+    "handKind": "pair",
+    "name": "pair of nines"
+   }
+  ]
+ },
+ "keysPressed": [
+  "Space",
+  "KeyF",
+  "Tab",
+  "Tab",
+  "KeyF",
+  "KeyF",
+  "KeyF",
+  "KeyW",
+  "KeyH",
+  "KeyL"
+ ],
+ "moveKeysPressed": [],
+ "pageErrors": [],
+ "standInsDrawnAtEnd": {
+  "built": [
+   "sal",
+   "vince",
+   "donnie"
+  ],
+  "fellBack": [],
+  "flagged": 0,
+  "standIns": 23,
+  "registerKnown": true,
+  "continuing": true
+ },
+ "played": [
+  "ante",
+  "check",
+  "swap 2 cards",
+  "call",
+  "show"
+ ],
+ "movesWithNoChance": [],
+ "cues": [
+  {
+   "thing": "ante",
+   "asked": true,
+   "tick": 3575,
+   "hand": 1,
+   "stage": "ante",
+   "did": "ante",
+   "say": "",
+   "lines": [
+    {
+     "lineId": "E1.02",
+     "moment": "E1.m01",
+     "speaker": "Sal",
+     "tick": 252,
+     "block": "E1",
+     "text": "The one with the money?"
+    },
+    {
+     "lineId": "E1.03",
+     "moment": "E1.m01",
+     "speaker": "Donnie",
+     "tick": 361,
+     "block": "E1",
+     "text": "The one who... yeah, that one."
+    },
+    {
+     "lineId": "E1.04",
+     "moment": "E1.m01",
+     "speaker": "Sal",
+     "tick": 546,
+     "block": "E1",
+     "text": "Sit! You're sitting, good. I'm Sal — my bar, my table, my deck."
+    },
+    {
+     "lineId": "E1.05",
+     "moment": "E1.m01",
+     "speaker": "Sal",
+     "tick": 908,
+     "block": "E1",
+     "text": "That's Vince."
+    },
+    {
+     "lineId": "E1.06",
+     "moment": "E1.m01",
+     "speaker": "Vince",
+     "tick": 1009,
+     "block": "E1",
+     "text": "Pal."
+    },
+    {
+     "lineId": "E1.07",
+     "moment": "E1.m01",
+     "speaker": "Sal",
+     "tick": 1068,
+     "block": "E1",
+     "text": "The kid you know. Sorry about that."
+    },
+    {
+     "lineId": "E1.08",
+     "moment": "E1.m01",
+     "speaker": "Donnie",
+     "tick": 1229,
+     "block": "E1",
+     "text": "Uncle Sal!"
+    },
+    {
+     "lineId": "E1.09",
+     "moment": "E1.m01",
+     "speaker": "Sal",
+     "tick": 1421,
+     "block": "E1",
+     "text": "Kid, your friend got a name?"
+    },
+    {
+     "lineId": "E1.10",
+     "moment": "E1.m01",
+     "speaker": "Donnie",
+     "tick": 1543,
+     "block": "E1",
+     "text": "Sure he's got a name."
+    },
+    {
+     "lineId": "E1.11",
+     "moment": "E1.m01",
+     "speaker": "Vince",
+     "tick": 1694,
+     "block": "E1",
+     "text": "What is it?"
+    },
+    {
+     "lineId": "E1.12",
+     "moment": "E1.m01",
+     "speaker": "Donnie",
+     "tick": 1873,
+     "block": "E1",
+     "text": "I just call him pal."
+    },
+    {
+     "lineId": "E1.13",
+     "moment": "E1.m01",
+     "speaker": "Sal",
+     "tick": 2001,
+     "block": "E1",
+     "text": "New guy it is."
+    },
+    {
+     "lineId": "E1.14",
+     "moment": "E1.m02",
+     "speaker": "Sal",
+     "tick": 2123,
+     "block": "E1",
+     "text": "Five-card draw, that's two hundred in front of you. Every stack is ten bucks."
+    },
+    {
+     "lineId": "E1.19",
+     "moment": "E1.m02",
+     "speaker": "Vince",
+     "tick": 2398,
+     "block": "E1",
+     "text": "And don't touch the pot."
+    },
+    {
+     "lineId": "E1.20",
+     "moment": "E1.m02",
+     "speaker": "Donnie",
+     "tick": 2523,
+     "block": "E1",
+     "text": "Yeah, the last guy touched the pot."
+    },
+    {
+     "lineId": "E1.21",
+     "moment": "E1.m02",
+     "speaker": "Sal",
+     "tick": 2673,
+     "block": "E1",
+     "text": "We don't talk about the last guy."
+    },
+    {
+     "lineId": "E1.22",
+     "moment": "E1.m02",
+     "speaker": "Sal",
+     "tick": 2840,
+     "block": "E1",
+     "text": "You forget what beats what, there's a card by your elbow. Or check your watch."
+    },
+    {
+     "lineId": "E1.23",
+     "moment": "E1.m02",
+     "speaker": "Sal",
+     "tick": 3141,
+     "block": "E1",
+     "text": "Alright, ante up!"
+    },
+    {
+     "lineId": "E2.01",
+     "moment": "E2.m01",
+     "speaker": "Sal",
+     "tick": 3221,
+     "block": "E2",
+     "text": "See the line on the felt? Push one stack past it. That's your ante."
+    },
+    {
+     "lineId": "D4.05",
+     "moment": "D4.m01",
+     "speaker": "Donnie",
+     "tick": 3521,
+     "block": "D4",
+     "text": "I heard he doesn't even like Florida."
+    }
+   ],
+   "teaching": [
+    "E2.01"
+   ]
+  },
+  {
+   "thing": "turn, nothing to call",
+   "asked": true,
+   "tick": 4738,
+   "hand": 1,
+   "stage": "before_draw",
+   "did": "check",
+   "say": "",
+   "lines": [
+    {
+     "lineId": "D4.03",
+     "moment": "D4.m01",
+     "speaker": "Vince",
+     "tick": 3709,
+     "block": "D4",
+     "text": "He didn't get a vote."
+    },
+    {
+     "lineId": "A2.01",
+     "moment": "A2.m01",
+     "speaker": "Sal",
+     "tick": 3921,
+     "block": "A2",
+     "text": "Five-card draw, nothing wild."
+    }
+   ],
+   "teaching": []
+  },
+  {
+   "thing": "turn, a bet to call",
+   "asked": true,
+   "tick": 6927,
+   "hand": 1,
+   "stage": "after_draw",
+   "did": "call",
+   "say": "",
+   "lines": [
+    {
+     "lineId": "A5.22",
+     "moment": "A5.m04",
+     "speaker": "Sal",
+     "tick": 6459,
+     "block": "A5",
+     "text": "Dealer takes three."
+    },
+    {
+     "lineId": "E2.05",
+     "moment": "E2.m05",
+     "speaker": "Sal",
+     "tick": 6603,
+     "block": "E2",
+     "text": "After the draw it's two stacks a bet. That's when it hurts."
+    },
+    {
+     "lineId": "A6.23",
+     "moment": "A6.m02",
+     "speaker": "Donnie",
+     "tick": 6930,
+     "block": "A6",
+     "text": "Bet!"
+    },
+    {
+     "lineId": "A3.10",
+     "moment": "A3.m03",
+     "speaker": "Sal",
+     "tick": 7020,
+     "block": "A3",
+     "text": "Twenty to you."
+    }
+   ],
+   "teaching": [
+    "E2.05"
+   ]
+  },
+  {
+   "thing": "draw",
+   "asked": true,
+   "tick": 5416,
+   "hand": 1,
+   "stage": "draw",
+   "did": "swap",
+   "say": "",
+   "lines": [
+    {
+     "lineId": "A6.08",
+     "moment": "A6.m01",
+     "speaker": "Donnie",
+     "tick": 4747,
+     "block": "A6",
+     "text": "Check."
+    },
+    {
+     "lineId": "B1.03",
+     "moment": "B1.m01",
+     "speaker": "Sal",
+     "tick": 4837,
+     "block": "B1",
+     "text": "Check from the quiet one."
+    },
+    {
+     "lineId": "A6.01",
+     "moment": "A6.m01",
+     "speaker": "Sal",
+     "tick": 5138,
+     "block": "A6",
+     "text": "Check."
+    },
+    {
+     "lineId": "A5.01",
+     "moment": "A5.m01",
+     "speaker": "Sal",
+     "tick": 5228,
+     "block": "A5",
+     "text": "Cards, how many?"
+    }
+   ],
+   "teaching": []
+  },
+  {
+   "thing": "show",
+   "asked": true,
+   "tick": 8334,
+   "hand": 1,
+   "stage": "showdown",
+   "did": "show",
+   "say": "",
+   "lines": [
+    {
+     "lineId": "B1.09",
+     "moment": "B1.m03",
+     "speaker": "Sal",
+     "tick": 7650,
+     "block": "B1",
+     "text": "New guy pays to see it."
+    },
+    {
+     "lineId": "A6.70",
+     "moment": "A6.m06",
+     "speaker": "Vince",
+     "tick": 7833,
+     "block": "A6",
+     "text": "Fold."
+    },
+    {
+     "lineId": "A6.33",
+     "moment": "A6.m03",
+     "speaker": "Sal",
+     "tick": 7982,
+     "block": "A6",
+     "text": "I'm in, it's all my money anyway. You're just holding it."
+    },
+    {
+     "lineId": "A7.01",
+     "moment": "A7.m01",
+     "speaker": "Sal",
+     "tick": 8218,
+     "block": "A7",
+     "text": "Show 'em."
+    }
+   ],
+   "teaching": []
+  }
+ ],
+ "clip": {
+  "file": "/home/user/workspace/guest92/hand.mp4",
+  "pictures": 50,
+  "everyTicks": 120,
+  "picturesASecond": 0.5
+ },
+ "passed": false,
+ "whole": false,
+ "movesTaken": 1,
+ "steps": [
+  {
+   "tick": 3928,
+   "stage": "ante",
+   "did": "ante: 1 stack carried past the line (stack.You.14)",
+   "plan": "ante"
+  },
+  {
+   "tick": 4826,
+   "stage": "before_draw",
+   "did": "check: Space knocks on the felt",
+   "plan": "check"
+  },
+  {
+   "tick": 6397,
+   "stage": "draw",
+   "did": "swap: a press takes the row of five, F turns the faces to the visitor, Tab gives the mouse to the other hand, the button let go; a press on each of the cards in places 2 and 4 (card.10, card.6) and the button let go past the line. The game: cards_swapped, 2. As kit/02 says. Lines: A5.13 (A5.m03), E2.04 (E2.m04), A5.27 (A5.m05), A5.09 (A5.m02)",
+   "plan": "swap 2 cards"
+  },
+  {
+   "tick": 7130,
+   "stage": "after_draw",
+   "did": "the fan laid down again (20 ticks after the button's up): Tab, the pointer over the fan, the button down at 995, 501 on canvas#view (the picture's box 0, 0, 1280, 720), carried to (0.08, 0.40) at 712, 688, the button up. The page got pointerdown on canvas#view, pointerup on canvas#view; the right wrist moved 0.000 m after the down"
+  },
+  {
+   "tick": 7704,
+   "stage": "after_draw",
+   "did": "call: 2 stacks carried past the line (stack.You.12, stack.You.13)",
+   "plan": "call"
+  },
+  {
+   "tick": 8767,
+   "stage": "showdown",
+   "did": "show: the cards turned face up with F and laid on the felt",
+   "plan": "show"
+  },
+  {
+   "tick": 9857,
+   "stage": "ante",
+   "did": "the hand is over: hand 2 has started"
+  }
+ ],
+ "movesAsked": [
+  "swap"
+ ],
+ "moves": [
+  {
+   "move": "swap",
+   "fromTick": 5416,
+   "stage": "draw",
+   "hand": 1,
+   "asked": "You: draw",
+   "toCallStacks": 0,
+   "did": "a press takes the row of five, F turns the faces to the visitor, Tab gives the mouse to the other hand, the button let go; a press on each of the cards in places 2 and 4 (card.10, card.6) and the button let go past the line",
+   "toTick": 6397,
+   "taken": true,
+   "said": "cards_swapped, 2",
+   "game": [
+    {
+     "tick": 6104,
+     "kind": "cards_swapped",
+     "seat": "You",
+     "count": 2,
+     "why": null,
+     "hand": 1
+    },
+    {
+     "tick": 6104,
+     "kind": "draw_turn_started",
+     "seat": "Vince",
+     "hand": 1
+    },
+    {
+     "tick": 6300,
+     "kind": "cards_swapped",
+     "seat": "Vince",
+     "count": 3,
+     "why": {
+      "code": "two_highest",
+      "words": "he holds less than a pair, keeps his two highest cards and takes three"
+     },
+     "hand": 1
+    },
+    {
+     "tick": 6300,
+     "kind": "draw_turn_started",
+     "seat": "Sal",
+     "hand": 1
+    }
+   ],
+   "handsMoves": [
+    {
+     "tick": 6105,
+     "do": "cards_past_line",
+     "cards": [
+      1,
+      3
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "tick": 5426,
+     "lineId": "A5.13",
+     "speaker": "Donnie",
+     "moment": "A5.m03"
+    },
+    {
+     "tick": 5516,
+     "lineId": "E2.04",
+     "speaker": "Sal",
+     "moment": "E2.m04"
+    },
+    {
+     "tick": 6117,
+     "lineId": "A5.27",
+     "speaker": "Sal",
+     "moment": "A5.m05"
+    },
+    {
+     "tick": 6346,
+     "lineId": "A5.09",
+     "speaker": "Vince",
+     "moment": "A5.m02"
+    }
+   ],
+   "askedAfter": "Sal: draw",
+   "lastMoveAfter": {
+    "tick": 5125,
+    "seat": "Sal",
+    "move": "check",
+    "stacks": 0,
+    "why": {
+     "code": "pair_checks",
+     "words": "he holds one pair and checks: this is not one of his loose hands"
+    }
+   }
+  }
+ ],
+ "lines": [
+  {
+   "tick": 252,
+   "lineId": "E1.02",
+   "speaker": "Sal",
+   "moment": "E1.m01"
+  },
+  {
+   "tick": 361,
+   "lineId": "E1.03",
+   "speaker": "Donnie",
+   "moment": "E1.m01"
+  },
+  {
+   "tick": 546,
+   "lineId": "E1.04",
+   "speaker": "Sal",
+   "moment": "E1.m01"
+  },
+  {
+   "tick": 908,
+   "lineId": "E1.05",
+   "speaker": "Sal",
+   "moment": "E1.m01"
+  },
+  {
+   "tick": 1009,
+   "lineId": "E1.06",
+   "speaker": "Vince",
+   "moment": "E1.m01"
+  },
+  {
+   "tick": 1068,
+   "lineId": "E1.07",
+   "speaker": "Sal",
+   "moment": "E1.m01"
+  },
+  {
+   "tick": 1229,
+   "lineId": "E1.08",
+   "speaker": "Donnie",
+   "moment": "E1.m01"
+  },
+  {
+   "tick": 1421,
+   "lineId": "E1.09",
+   "speaker": "Sal",
+   "moment": "E1.m01"
+  },
+  {
+   "tick": 1543,
+   "lineId": "E1.10",
+   "speaker": "Donnie",
+   "moment": "E1.m01"
+  },
+  {
+   "tick": 1694,
+   "lineId": "E1.11",
+   "speaker": "Vince",
+   "moment": "E1.m01"
+  },
+  {
+   "tick": 1873,
+   "lineId": "E1.12",
+   "speaker": "Donnie",
+   "moment": "E1.m01"
+  },
+  {
+   "tick": 2001,
+   "lineId": "E1.13",
+   "speaker": "Sal",
+   "moment": "E1.m01"
+  },
+  {
+   "tick": 2123,
+   "lineId": "E1.14",
+   "speaker": "Sal",
+   "moment": "E1.m02"
+  },
+  {
+   "tick": 2398,
+   "lineId": "E1.19",
+   "speaker": "Vince",
+   "moment": "E1.m02"
+  },
+  {
+   "tick": 2523,
+   "lineId": "E1.20",
+   "speaker": "Donnie",
+   "moment": "E1.m02"
+  },
+  {
+   "tick": 2673,
+   "lineId": "E1.21",
+   "speaker": "Sal",
+   "moment": "E1.m02"
+  },
+  {
+   "tick": 2840,
+   "lineId": "E1.22",
+   "speaker": "Sal",
+   "moment": "E1.m02"
+  },
+  {
+   "tick": 3141,
+   "lineId": "E1.23",
+   "speaker": "Sal",
+   "moment": "E1.m02"
+  },
+  {
+   "tick": 3221,
+   "lineId": "E2.01",
+   "speaker": "Sal",
+   "moment": "E2.m01"
+  },
+  {
+   "tick": 3521,
+   "lineId": "D4.05",
+   "speaker": "Donnie",
+   "moment": "D4.m01"
+  },
+  {
+   "tick": 3709,
+   "lineId": "D4.03",
+   "speaker": "Vince",
+   "moment": "D4.m01"
+  },
+  {
+   "tick": 3921,
+   "lineId": "A2.01",
+   "speaker": "Sal",
+   "moment": "A2.m01"
+  },
+  {
+   "tick": 4747,
+   "lineId": "A6.08",
+   "speaker": "Donnie",
+   "moment": "A6.m01"
+  },
+  {
+   "tick": 4837,
+   "lineId": "B1.03",
+   "speaker": "Sal",
+   "moment": "B1.m01"
+  },
+  {
+   "tick": 5138,
+   "lineId": "A6.01",
+   "speaker": "Sal",
+   "moment": "A6.m01"
+  },
+  {
+   "tick": 5228,
+   "lineId": "A5.01",
+   "speaker": "Sal",
+   "moment": "A5.m01"
+  },
+  {
+   "tick": 5426,
+   "lineId": "A5.13",
+   "speaker": "Donnie",
+   "moment": "A5.m03"
+  },
+  {
+   "tick": 5516,
+   "lineId": "E2.04",
+   "speaker": "Sal",
+   "moment": "E2.m04"
+  },
+  {
+   "tick": 6117,
+   "lineId": "A5.27",
+   "speaker": "Sal",
+   "moment": "A5.m05"
+  },
+  {
+   "tick": 6346,
+   "lineId": "A5.09",
+   "speaker": "Vince",
+   "moment": "A5.m02"
+  },
+  {
+   "tick": 6459,
+   "lineId": "A5.22",
+   "speaker": "Sal",
+   "moment": "A5.m04"
+  },
+  {
+   "tick": 6603,
+   "lineId": "E2.05",
+   "speaker": "Sal",
+   "moment": "E2.m05"
+  },
+  {
+   "tick": 6930,
+   "lineId": "A6.23",
+   "speaker": "Donnie",
+   "moment": "A6.m02"
+  },
+  {
+   "tick": 7020,
+   "lineId": "A3.10",
+   "speaker": "Sal",
+   "moment": "A3.m03"
+  },
+  {
+   "tick": 7650,
+   "lineId": "B1.09",
+   "speaker": "Sal",
+   "moment": "B1.m03"
+  },
+  {
+   "tick": 7833,
+   "lineId": "A6.70",
+   "speaker": "Vince",
+   "moment": "A6.m06"
+  },
+  {
+   "tick": 7982,
+   "lineId": "A6.33",
+   "speaker": "Sal",
+   "moment": "A6.m03"
+  },
+  {
+   "tick": 8218,
+   "lineId": "A7.01",
+   "speaker": "Sal",
+   "moment": "A7.m01"
+  },
+  {
+   "tick": 8338,
+   "lineId": "A9.11",
+   "speaker": "Donnie",
+   "moment": "A9.m02"
+  },
+  {
+   "tick": 8721,
+   "lineId": "A8.03",
+   "speaker": "Sal",
+   "moment": "A8.m02"
+  },
+  {
+   "tick": 8841,
+   "lineId": "A9.07",
+   "speaker": "Sal",
+   "moment": "A9.m02"
+  },
+  {
+   "tick": 8964,
+   "lineId": "A7.11",
+   "speaker": "Sal",
+   "moment": "A7.m04"
+  },
+  {
+   "tick": 9116,
+   "lineId": "A13.01",
+   "speaker": "Sal",
+   "moment": "A13.m01"
+  },
+  {
+   "tick": 9250,
+   "lineId": "A13.08",
+   "speaker": "Donnie",
+   "moment": "A13.m02"
+  },
+  {
+   "tick": 9440,
+   "lineId": "B2.01",
+   "speaker": "Sal",
+   "moment": "B2.m01"
+  },
+  {
+   "tick": 9591,
+   "lineId": "B2.02",
+   "speaker": "Donnie",
+   "moment": "B2.m01"
+  },
+  {
+   "tick": 9769,
+   "lineId": "B2.03",
+   "speaker": "Vince",
+   "moment": "B2.m01"
+  },
+  {
+   "tick": 9884,
+   "lineId": "A1.06",
+   "speaker": "Sal",
+   "moment": "A1.m01"
+  },
+  {
+   "tick": 10078,
+   "lineId": "B11.05",
+   "speaker": "Sal",
+   "moment": "B11.m02"
+  },
+  {
+   "tick": 10200,
+   "lineId": "E9.01",
+   "speaker": "Sal",
+   "moment": "E9.m01"
+  },
+  {
+   "tick": 10336,
+   "lineId": "E9.03",
+   "speaker": "Sal",
+   "moment": "E9.m02"
+  },
+  {
+   "tick": 10577,
+   "lineId": "E9.04",
+   "speaker": "Donnie",
+   "moment": "E9.m02"
+  },
+  {
+   "tick": 10859,
+   "lineId": "E9.05",
+   "speaker": "Vince",
+   "moment": "E9.m02"
+  }
+ ],
+ "askings": [
+  {
+   "tick": 3575,
+   "hand": 1,
+   "stage": "ante",
+   "actor": "You",
+   "what": "ante",
+   "toCallStacks": 0,
+   "does": "ante",
+   "say": "",
+   "lines": [
+    {
+     "tick": 252,
+     "lineId": "E1.02",
+     "speaker": "Sal",
+     "moment": "E1.m01"
+    },
+    {
+     "tick": 361,
+     "lineId": "E1.03",
+     "speaker": "Donnie",
+     "moment": "E1.m01"
+    },
+    {
+     "tick": 546,
+     "lineId": "E1.04",
+     "speaker": "Sal",
+     "moment": "E1.m01"
+    },
+    {
+     "tick": 908,
+     "lineId": "E1.05",
+     "speaker": "Sal",
+     "moment": "E1.m01"
+    },
+    {
+     "tick": 1009,
+     "lineId": "E1.06",
+     "speaker": "Vince",
+     "moment": "E1.m01"
+    },
+    {
+     "tick": 1068,
+     "lineId": "E1.07",
+     "speaker": "Sal",
+     "moment": "E1.m01"
+    },
+    {
+     "tick": 1229,
+     "lineId": "E1.08",
+     "speaker": "Donnie",
+     "moment": "E1.m01"
+    },
+    {
+     "tick": 1421,
+     "lineId": "E1.09",
+     "speaker": "Sal",
+     "moment": "E1.m01"
+    },
+    {
+     "tick": 1543,
+     "lineId": "E1.10",
+     "speaker": "Donnie",
+     "moment": "E1.m01"
+    },
+    {
+     "tick": 1694,
+     "lineId": "E1.11",
+     "speaker": "Vince",
+     "moment": "E1.m01"
+    },
+    {
+     "tick": 1873,
+     "lineId": "E1.12",
+     "speaker": "Donnie",
+     "moment": "E1.m01"
+    },
+    {
+     "tick": 2001,
+     "lineId": "E1.13",
+     "speaker": "Sal",
+     "moment": "E1.m01"
+    },
+    {
+     "tick": 2123,
+     "lineId": "E1.14",
+     "speaker": "Sal",
+     "moment": "E1.m02"
+    },
+    {
+     "tick": 2398,
+     "lineId": "E1.19",
+     "speaker": "Vince",
+     "moment": "E1.m02"
+    },
+    {
+     "tick": 2523,
+     "lineId": "E1.20",
+     "speaker": "Donnie",
+     "moment": "E1.m02"
+    },
+    {
+     "tick": 2673,
+     "lineId": "E1.21",
+     "speaker": "Sal",
+     "moment": "E1.m02"
+    },
+    {
+     "tick": 2840,
+     "lineId": "E1.22",
+     "speaker": "Sal",
+     "moment": "E1.m02"
+    },
+    {
+     "tick": 3141,
+     "lineId": "E1.23",
+     "speaker": "Sal",
+     "moment": "E1.m02"
+    },
+    {
+     "tick": 3221,
+     "lineId": "E2.01",
+     "speaker": "Sal",
+     "moment": "E2.m01"
+    },
+    {
+     "tick": 3521,
+     "lineId": "D4.05",
+     "speaker": "Donnie",
+     "moment": "D4.m01"
+    }
+   ]
+  },
+  {
+   "tick": 4738,
+   "hand": 1,
+   "stage": "before_draw",
+   "actor": "You",
+   "what": "turn",
+   "toCallStacks": 0,
+   "does": "check",
+   "say": "",
+   "lines": [
+    {
+     "tick": 3709,
+     "lineId": "D4.03",
+     "speaker": "Vince",
+     "moment": "D4.m01"
+    },
+    {
+     "tick": 3921,
+     "lineId": "A2.01",
+     "speaker": "Sal",
+     "moment": "A2.m01"
+    }
+   ]
+  },
+  {
+   "tick": 5416,
+   "hand": 1,
+   "stage": "draw",
+   "actor": "You",
+   "what": "draw",
+   "toCallStacks": 0,
+   "does": "swap",
+   "say": "",
+   "lines": [
+    {
+     "tick": 4747,
+     "lineId": "A6.08",
+     "speaker": "Donnie",
+     "moment": "A6.m01"
+    },
+    {
+     "tick": 4837,
+     "lineId": "B1.03",
+     "speaker": "Sal",
+     "moment": "B1.m01"
+    },
+    {
+     "tick": 5138,
+     "lineId": "A6.01",
+     "speaker": "Sal",
+     "moment": "A6.m01"
+    },
+    {
+     "tick": 5228,
+     "lineId": "A5.01",
+     "speaker": "Sal",
+     "moment": "A5.m01"
+    }
+   ]
+  },
+  {
+   "tick": 6927,
+   "hand": 1,
+   "stage": "after_draw",
+   "actor": "You",
+   "what": "turn",
+   "toCallStacks": 2,
+   "does": "call",
+   "say": "",
+   "lines": [
+    {
+     "tick": 6459,
+     "lineId": "A5.22",
+     "speaker": "Sal",
+     "moment": "A5.m04"
+    },
+    {
+     "tick": 6603,
+     "lineId": "E2.05",
+     "speaker": "Sal",
+     "moment": "E2.m05"
+    },
+    {
+     "tick": 6930,
+     "lineId": "A6.23",
+     "speaker": "Donnie",
+     "moment": "A6.m02"
+    },
+    {
+     "tick": 7020,
+     "lineId": "A3.10",
+     "speaker": "Sal",
+     "moment": "A3.m03"
+    }
+   ]
+  },
+  {
+   "tick": 8334,
+   "hand": 1,
+   "stage": "showdown",
+   "actor": "You",
+   "what": "show",
+   "toCallStacks": 0,
+   "does": "show",
+   "say": "",
+   "lines": [
+    {
+     "tick": 7650,
+     "lineId": "B1.09",
+     "speaker": "Sal",
+     "moment": "B1.m03"
+    },
+    {
+     "tick": 7833,
+     "lineId": "A6.70",
+     "speaker": "Vince",
+     "moment": "A6.m06"
+    },
+    {
+     "tick": 7982,
+     "lineId": "A6.33",
+     "speaker": "Sal",
+     "moment": "A6.m03"
+    },
+    {
+     "tick": 8218,
+     "lineId": "A7.01",
+     "speaker": "Sal",
+     "moment": "A7.m01"
+    }
+   ]
+  }
+ ],
+ "console": []
+}
