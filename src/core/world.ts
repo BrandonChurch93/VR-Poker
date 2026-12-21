@@ -4,6 +4,7 @@
 // three.js object, no function. JSON.stringify(world) is the state; state() of the frame interface returns it.
 // Each slice has ONE owner folder. Only the owner writes its slice; everyone may read every slice.
 import type { ShowcaseConfig } from "./config";
+import type { PatContact } from "./pat-contact";
 import type { Random } from "./random";
 import type { ClockNumbers } from "./tick";
 import type { Card, GameEvent, ManName, SeatName, TableView } from "../game/events";
@@ -470,14 +471,14 @@ export interface ManState {
   };
   /** A direction can wait behind a deal, wager or guard. Only the system starts its body clock.
    * cue identifies the performance, since its first free step. A finished row cannot start twice. */
-  gesture?: { id: string; cue: number; until: number; since?: number; done?: boolean; event?: string; thing?: string; fanCheck?: true; heatFan?: true };
+  gesture?: { id: string; cue: number; until: number; since?: number; done?: boolean; event?: string; thing?: string; pat?: PatContact; fanCheck?: true; heatFan?: true };
   /** At most one pending touch per direction. Keep the receipt past recovery:
    * a queued line cannot call the hand back up. Saved along with the pose. */
   replies?: {
     seen: Record<string, number>;
     /** Previous stamps of the same reply, while its first words can still be queued. */
     previous?: { id: string; cue: number }[];
-    waiting: { event: string; id: string; cue: number; until: number; thing?: string }[];
+    waiting: { event: string; id: string; cue: number; until: number; thing?: string; pat?: PatContact }[];
     /** One unstarted direction can meet its own late words, never another hand or a later touch. */
     late?: { event: string; id: string; cue: number; hand: number; expired: boolean };
   };

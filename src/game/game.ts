@@ -13,6 +13,7 @@
 // throws if a stack was made or lost anywhere but where the rules say (a man topping up).
 import { createRandom, type Random } from "../core/random";
 import { isVinceMiss, markVinceMiss } from "../core/dart-miss";
+import { carryPat } from "../core/pat-contact";
 import { kindOfScore, nameOfScore, scoreHand, shuffledDeck, strengthOfScore, tieRanksOfScore, kindIndexOfScore } from "./cards";
 import type {
   Card,
@@ -1295,6 +1296,7 @@ export class Game {
   private emit(body: EventBody, thing?: Extract<PlayerInput, { do: "thing" }>): void {
     const event = { ...body, tick: this.tick, hand: this.handNumber } as GameEvent;
     if (thing && isVinceMiss(thing)) markVinceMiss(event);
+    if (thing?.name === "hands.pat.vince") carryPat(thing, event);
     this.version++;
     this.events.push(event);
     this.onEvent?.(event, this);

@@ -7,6 +7,7 @@
 // (world.hands.more[side].lastHeld and letGoAt). This file reads the two together and names the use or the hand
 // on a man that a press would have named. The shop writes neither slice.
 import type { ShowcaseConfig } from "../core/config";
+import { notePat } from "../core/pat-contact";
 import type { HandSide, Inputs, Thing, Vec3, World } from "../core/world";
 import type { ManName } from "../game/events";
 import { HEAD_GATE_LEAN } from "../hands/head-ball";
@@ -680,6 +681,8 @@ export interface WorkMemory {
   speedWas: Record<HandSide, number>;
   /** The man a slow hand has landed on and not yet come to rest on: the act is named where it rests. */
   slowOn: Record<HandSide, ManName | null>;
+  /** Last real wrist on the pending man, including a hand held back by his body. */
+  slowAt: Record<HandSide, Vec3 | null>;
   /** Last open, unobstructed sample of a pending brush, classified in that tick's head axes. */
   brush: Record<HandSide, { tick: number; man: ManName; act: HandOnManAction } | null>;
   /** First open wrist after a break; resting there is not an approach. */
@@ -731,6 +734,7 @@ export const newWorkMemory = (): WorkMemory => ({
   touchEndedAt: { left: -1e9, right: -1e9 },
   speedWas: { left: 0, right: 0 },
   slowOn: { left: null, right: null },
+  slowAt: { left: null, right: null },
   brush: { left: null, right: null },
   resumedAt: { left: null, right: null },
   heldWas: { left: null, right: null },
@@ -1961,6 +1965,10 @@ export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | 
     // A direct change of person cannot finish the old landing with the new man's wrist sample.
     if (withHim !== null && mem.slowOn[side] !== withHim) mem.slowOn[side] = null;
     const waits = mem.slowOn[side];
+    // A brush can finish on the first tick outside the body, or wait for
+    // a glass. Never substitute the departing wrist for the last contact.
+    if (!waits || !isPlace(real)) mem.slowAt[side] = null;
+    else if (man === waits) mem.slowAt[side] = real[1] > 0 ? [...real] : null;
     const previous = mem.brush[side];
     mem.brush[side] = null;
     const clearBrush = st?.holds === null && !unavailable && !threw && !closed && !more?.blockedBy &&
@@ -1979,10 +1987,15 @@ export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | 
       if (mem.heldOn[side] === waits) {
         // The hold said it.
       } else if (rests !== null && rests.thing === "jacket" && rests.byBone) out.push({ kind: "grab", man: "Vince", thing: "jacket" });
-      else if (withHim === null && clearBrush && previous?.man === waits && previous.tick === tick - 1)
-        out.push(previous.act);
-      else out.push(slow(waits, real));
+      else {
+        const act = withHim === null && clearBrush && previous?.man === waits && previous.tick === tick - 1
+          ? previous.act : slow(waits, real);
+        const at = mem.slowAt[side];
+        if (act.kind === "pat" && at) notePat(act, { side, at });
+        out.push(act);
+      }
       mem.slowOn[side] = null;
+      mem.slowAt[side] = null;
     } else if (waits !== null && man === waits && clearBrush && isPlace(real)) {
       // Keep replacing it during the stroke: where he was touched last, not where it began
       // or where the empty hand has already gone on the first tick outside.
