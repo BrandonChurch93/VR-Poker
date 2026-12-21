@@ -120,13 +120,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 21, 2026, 3:43 PM MT
+- Tick: Dec 21, 2026, 3:58 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 363 h 13 min (open); phase 4 363 h 13 min (open); phase 5 363 h 13 min (open); phase 6 138 h 29 min (open); phase 7 138 h 29 min (open).
-- Last status: Dec 21, 2026, 3:41 PM MT, 1 minutes ago (between 60 and 60 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 363 h 29 min (open); phase 4 363 h 29 min (open); phase 5 363 h 29 min (open); phase 6 138 h 44 min (open); phase 7 138 h 44 min (open).
+- Last status: Dec 21, 2026, 3:41 PM MT, 17 minutes ago (between 60 and 60 minutes apart).
 
 ## Phases
 
@@ -207,6 +207,8 @@ Dec 16, 3:33 AM MT, MEASURED at b36a6909d on the gameplay branch. 1,716 built an
 Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 37 Sal, 85 Vince, 72 Donnie, 4 player hands and 101 sound still marked stand-in. The entries include action and audio work and entries that need real proof before their state changes. No line is made built for being silent. Do not use this list as a quality score or as confirmation of a working full night.
 
 ## Sound
+
+- B17257 Dec 21 3:57 PM MT: MEASURED private integration efb1dc686a8963157d4def4260ae0449971e169f over c9a4fff430cf9d92fcba4bff1f36112bab8a64d1, tree 9df774ee04199f1e2d42b5d04cc4593bbda87166. Verified incremental bundle B17257-private.bundle SHA256 aa9d6f6e0c4dfd95ac1006770b1d2e7be7a4a3c6ae48032fa9f084dfda9853bd. Donnie loss, big-pot reaction and yawn now have independent reader, residency and charge checks after the four-file prefix. The detached .36 and .46 cuts have 66,240 and 68,160 frames. Keep their natural ends after the 72-draw body action without authorizing any new speech. No change to public content, approvals, registry, ledger or claims. B17264 dry-only, not authority to spend.
 
 - B17225/B17241, Dec 21, 3:41 PM MT: first AND sole remake CLOSED, SPENT, FAILED. [Second receipt](https://github.com/BrandonChurch93/VR-Poker/commit/b3f90c297696a327ad47186bcc2ebcfef7e7919c) directly over [first](https://github.com/BrandonChurch93/VR-Poker/commit/b5979dde5f33df4a117c37435e188ba84cd0c662). Re-read the ledger blob 78889172acbc241b443b1d823c79af652987620d, SHA256 72d8d1369e2c83050f3014354daad6ae358747907c7d0999c188845b5d654d89. 861 entries (515 eleven_v4, 346 eleven_text_to_sound_v3), 860 charged, 0 open, 25,538 of 26,400. Remaining 862, protect 400; 461 to 25,999. Outside stock: 136 paid / 4,293. Outside B17231: 129 paid / 4,233. Six more credits on a file of 92,204 bytes including 92,160 zero PCM bytes. No usable click. Do not retry or reuse either claim. No spending enabled.
 - B17251 private register: 1,821 built of 1,840. The open 19 are F1.07/.09/.11/.12/.13/.15/.17/.21/.28/.30/.36/.37/.38/.39/.40/.41/.46 plus vince.toothpick_click and vince.sip_swallow. The last two support .28/.30, not two more lines of dialogue. A test recording is not a shipped one. Loss .41 remains optional under test only. No change to approvals.
@@ -414,6 +416,8 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 [Earlier look lock: Volume 1](journal/PROGRESS-0001-0930.md#look-lock).
 
 ## Decisions made by the Builder
+
+- B17257/B17268: keep the released catalog and all approvals untouched. B17254's dealer prediction is promising but measured on a harness, not the actual integrated caller. B17267 tests that caller independently. B17268 verifies the combined private three-extra loader and player on recorded windows from the real world, with cold file, late arrival, fault, speech priority, one-shot interruption and re-seat controls. Separate browser proof and the shipping gates still apply.
 
 - B17251: invalidate a private playback grant immediately on shutdown, dispose the same seat's private samples after both fulfilled and rejected outstanding reads, and leave a new seat's reads intact. The fifth file must fail independently without taking out the original four. No change to story, script, faces or public catalog. B17225 one-time remake exhausted. Retain agent/claim-vince-p1-first at e6c3714e8c7bca18b18fcf86a16809acc9c41545 and agent/claim-vince-p1-remake at e08ae59de0994942c264910f74c3f93eb72742b9 unchanged.
 
@@ -947,6 +951,12 @@ none
 
 ## Running jobs
 
+- Dec 21 3:57 PM MT: B17257 closed, verified parent and bundle. B17245 J3 since 3:50:36, 34/68 min serial long test and nine suites after 20/21 in J2 (rough 1987 timed out). B17259 J3 since 3:54, cap 4:38. B17262 J1/J2/J3 estimates 120/720/1200 s, B17263 600 s each, B17264 5/8/4 min returned, B17265 J1 12 and J2 28 min, B17266 J1 5 and J2 6 min, B17267 J1 6 min. Twice estimates cap. Lead B17268 recorded-window capture 130/260 s, combined checks 45/90 s per suite, types 60/120 s. B17269 read-only receipt checks 30/60 s. No paid job.
+
+- Dec 21 3:51 PM MT. B17257 integrations in flight; types 60/120 s, isolated regression 40/80 s per suite, yawn replay 15/30 s, private snapshot and hash 30/60 s. B17258 offline receipt validation complete; B17259 J2 native loss baseline in combined catalog returned, J3 pending B17257. B17260 whistle offline recognition J1 returned, J2 spectral/night. B17261 J2 16/32 min returned exit 0, J3 14/28 min returned. No paid requests.
+
+- Dec 21 3:44 PM MT. B17253 yawn J1/J2/J3 estimates 120/480/420 s; B17254 genuine wordless preload 6/9 min, J3 to declare; B17255 existing Sal reactions J1 12 min; B17256 no-cost eligibility 5/9/4 min. Twice estimate cap each. B17257 integrate private suffixes, recover B17224 original blob via gh with exact hash (12/24 s); anticipate targeted types 60/120 s and admission tests 40/80 s per file. No paid call.
+
 - 1175: B17251 initially 166/174, fixture also rejected the fresh request in eight leave cases. After fixing the interrupt to apply once, types passed but combined test hit cap (124). Dec 21 3:42 PM MT, serial isolated 17.5/35 s per file: 109/109 loss (2.47 s) and 65/65 prefix (1.67 s), exit 0. Both Opus and MP3, 44.1 and 48 kHz. B17245 J2 3:35:49 PM MT estimate 23 min cap 46, includes B17237 not B17251. B17233 J3 3:35 PM MT 20/40 min. B17247 J2 3060/6120 s; B17249 J3 12/24 min. B17252 journal check and publish 60/120 s.
 
 - Dec 21 3:14 PM MT: B17219 J3 57/58, exit 1, 107.02 s, stale Phase 5 accounting (91 non-shop, two holes; ledger in B17194 is still the 859-row one). Rebuild the report on reconciled inputs; do not change the assertion. B17215 J3 returned a four-file native child with positive and interruption logs. B17225 journal/offline preflight estimate 30 s cap 60 s, claim only 3/6 min after slot opens. One live transmission 8/16 min, closure 5/10 min strictly after independent readback and separate instruction. Not an order.
@@ -1034,6 +1044,12 @@ none
 [Earlier running jobs: Volume 3](journal/PROGRESS-1021-1165.md#running-jobs).
 
 ## Running agents
+
+- Dec 21 3:57 PM MT: B17245 build_suite_operator, B17247 guide_recovery_engineer, B17259 cassette_parts_verifier and B17260 audio_join_verifier continue. B17262 voice_package_engineer integrated yawn, B17263 fan_integration_verifier Sal clippers and tonic, B17265 wordless_catalog_engineer Sal .07/.09, B17266 face_handoff_engineer integrated big pot, B17267 gesture_pulse_engineer page dealer-reply test after B17254. New runs end by 5:57 PM, heartbeat 20 min, 3 starts including setup, no charges, releases or claims. B17264 voice_hearing_engineer returned Vince sip dry controls; to review, not an activation.
+
+- Dec 21 3:51 PM MT. New assignments since 3:44, same 20 min heartbeat, 120 min return, max 3 jobs, twice-estimate cap, no public releases or spending. cassette_parts_verifier B17259 combined list to 5:47, audio_join_verifier B17260 .38 to 5:48. Returned voice_hearing_engineer B17258 receipts, face_handoff_engineer B17261 bilateral Sal fringe material proof, voice_package_engineer B17253 native .46 (root to verify corrected quick runner). Pending B17245/B17247/B17254/B17255.
+
+- Dec 21 3:44 PM MT. Alongside B17245, B17233, B17247, B17246 and B17249: voice_package_engineer B17253 yawn actual window, gesture_pulse_engineer B17254 page's scheduled wordless prefetch, wordless_catalog_engineer B17255 Sal .07/.09, voice_hearing_engineer B17256 remaining lawful offline sound paths. To 5:44 PM MT, 20 min heartbeat, 3 starts per assignment including setup. No approvals, public changes, generation or model changes.
 
 - 1175, 3:42 PM MT: active: build_suite_operator B17245 combined regression; cassette_parts_verifier B17233 native loss; guide_recovery_engineer B17247 exit and fallback; fan_integration_verifier B17246 legal powered fringe; audio_join_verifier B17249 big-pot reaction. 20 min heartbeat, return within 120 min, max 3 starts including setup, twice estimated cap per job. Returned: face_handoff_engineer B17196, gesture_pulse_engineer B17242, voice_package_engineer B17248 (.46 corrected parser unrun), wordless_catalog_engineer B17250 detached packs, voice_hearing_engineer B17225 receipt closed. No buyer, no promotion.
 
