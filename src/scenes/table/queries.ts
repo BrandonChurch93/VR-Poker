@@ -3,7 +3,8 @@
 // knock on the felt, a push over the felt, and putting a thing back. Nothing here keeps anything of its own:
 // every answer is read from the list it is given.
 import type { ClockNumbers } from "../../core/tick";
-import type { ManState } from "../../core/world";
+import type { HandInput, ManState } from "../../core/world";
+import { indexClearOfWrap } from "../../hands/system";
 import { checkSide, reserveSide, sideFree, sideThrow } from "./side-reach";
 import type { HandSide, HandState, Pose, Quat, Thing, ThingHappening, ThingsSlice, Vec3 } from "../../core/world";
 import type { ManName, SeatName } from "../../game/events";
@@ -222,7 +223,7 @@ export const reachOf = (t: Thing, point: Vec3): number => reachTo(t, point);
  * (glasshold.ts, `glassAimOf`), and a closing on the felt where it stood names nothing.
  */
 export const sayGrabbed = (things: ThingsSlice, hand: Readonly<HandState>, aim: FanAim | null = null, tick?: number,
-  fineAt?: (t: Thing) => (Pose & { hidden: boolean }) | null): void => {
+  fineAt?: (t: Thing) => (Pose & { hidden: boolean }) | null, close?: { side: HandSide; input: HandInput }): void => {
   let his: Thing | null = null;
   let hisAt: Vec3 | null = null;
   if (hand.holds !== null) {
@@ -287,8 +288,19 @@ export const sayGrabbed = (things: ThingsSlice, hand: Readonly<HandState>, aim: 
     if (!his) return;
     for (const g of grabbable(things, at)) {
       if (g.id !== FAN_ID && isMans(thingById(things, g.id))) continue;
-      if (g.distance < best) return;
-      break;
+      if (g.distance >= best) break;
+      // A nearer stand-in is normally decisive. A settled pinch with its index actually
+      // inside the protected paper can pass a side-only wrap that the palm cannot take.
+      // Keep checking: a second nearer object can still veto this same close.
+      if (!close || hisAt || his.where !== "table" || his.data.path || !isFlat(his) ||
+          !(isMoney(his) || his.kind === "bill")) return;
+      const t = thingById(things, g.id);
+      if (!t || t.where !== "table" || t.data.tip || t.data.path) return;
+      const index = indexClearOfWrap(close.side, hand.wrist, close.input, {
+        id: t.id, kind: t.kind, p: t.p, q: t.q, where: t.where,
+        flat: isFlat(t), radius: radiusOf(t), halfHeight: halfOf(t),
+      });
+      if (!index || reachTo(his, index) !== 0) return;
     }
     // The fingers closed on the player's money just as the fine changed
     // hands. That is not a new grab of the collector's money. Check the

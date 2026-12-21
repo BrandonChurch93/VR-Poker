@@ -49,16 +49,30 @@ for (const side of ["left","right"] as const) {
   });
 }
 
-it("an eligible whole grip really takes the bottle, never accuses the cash", () => {
-  const {w, inputs, bottle, wrist, read} = pair("right");
+function closeThroughHands({w, inputs, wrist}: ReturnType<typeof pair>) {
   const ctx = { config, random: createRandom(33), clock: clockNumbers() };
   const hands = handsSystem(tablePort);
   hands.init(w,ctx);
-  bottle.p = add(toRoom(wrist,palmPointLocal("right")),[0,.126,0]);
   const open = stillInputs(tick-1,config);
   open.hands.right = trackedHand("right",jointsOf("right",wrist,0,[0,0,0,0,0]),open.hands.right);
   for(let i=0;i<tick;i++) hands.step(w,open,i,ctx);
   hands.step(w,inputs,tick,ctx);
+}
+
+it("the hands system supplies one fresh close without a hold or another accusation", () => {
+  const p = pair("right");
+  closeThroughHands(p);
+  expect(p.w.hands.more.right.closedAt).toBe(tick);
+  expect(p.w.hands.right.holds).toBeNull();
+  expect(p.read()).toEqual([[p.cash.id,"Vince"]]);
+  stepPeanuts(p.w,tick+1,config.shop.peanutsPerBowl,p.inputs.hands);
+  expect(p.w.things.happened.filter(e=>e.what==="grabbed")).toHaveLength(1);
+});
+
+it("an eligible whole grip really takes the bottle, never accuses the cash", () => {
+  const p = pair("right"), {w, bottle, wrist, read} = p;
+  bottle.p = add(toRoom(wrist,palmPointLocal("right")),[0,.126,0]);
+  closeThroughHands(p);
   expect(w.hands.right.holds).toBe(bottle.id);
   expect(read()).toEqual([]);
 });

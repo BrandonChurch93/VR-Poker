@@ -959,7 +959,7 @@ export const tableSystem = ({ namedMoveReplay = false, startMoney }: {
     // A peanut in his hand is cracked once on its way to his mouth, before it is eaten (crack.ts; B8124).
     stepCracks(world, safeTick);
     // Peanuts: one made when an empty hand closes in a bowl; eaten at the mouth; in a glass (peanut.ts; B2817, 3).
-    stepPeanuts(world, safeTick, ctx.config.shop.peanutsPerBowl);
+    stepPeanuts(world, safeTick, ctx.config.shop.peanutsPerBowl, inputs.hands);
     // The glass step above can retire a quarter on this tick.
     stepQuarters(world);
     stepBeers(world, safeTick, clock);

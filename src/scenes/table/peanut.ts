@@ -15,7 +15,7 @@
 //     (`world.things.made["peanut.eaten"]`) and the thing keeps the tick (`data.eaten`).
 //   NO MORE THAN `most` lie about: one more made, and the oldest lying free is away.
 import { config } from "../../core/config";
-import { HAND_SIDES, type HandState, type Thing, type ThingsSlice, type Vec3, type World } from "../../core/world";
+import { HAND_SIDES, type HandState, type Inputs, type Thing, type ThingsSlice, type Vec3, type World } from "../../core/world";
 import type { ClockNumbers } from "../../core/tick";
 import { handsTuning } from "../../hands/tuning";
 import { hyp2, hyp3 } from "./hyp";
@@ -209,7 +209,7 @@ export const peanutsLeft = (bowl: Readonly<Thing>, full = config.shop.peanutsPer
   typeof bowl.data.peanutsLeft === "number" ? bowl.data.peanutsLeft : full;
 
 /** One tick of the peanuts, after the hands and the free things of the tick. */
-export const stepPeanuts = (world: World, tick: number, full = config.shop.peanutsPerBowl): void => {
+export const stepPeanuts = (world: World, tick: number, full = config.shop.peanutsPerBowl, inputs?: Inputs["hands"]): void => {
   const things = world.things;
   // MADE: an empty hand that closes in a bowl.
   for (const side of HAND_SIDES) {
@@ -232,6 +232,9 @@ export const stepPeanuts = (world: World, tick: number, full = config.shop.peanu
     // overlapping cards are measured as upright posts by sayGrabbed.
     const aim = (t: Readonly<Thing>) => fan(t) ?? glass(t);
     aim.pose = fan.pose;
+    const input = inputs?.[side], more = world.hands.more?.[side];
+    const close = input?.joints && more?.v && told === tick && !more.recovering && !more.recoveryStep && !more.blocked &&
+      Math.hypot(...more.v) <= handsTuning.carryMetresPerSecond ? { side, input } : undefined;
     sayGrabbed(things, hand, aim, tick, t => {
       // A collected fine can be standing in the world while it is still
       // riding the collector's hand. Read the same tick as the cards and glass.
@@ -239,7 +242,7 @@ export const stepPeanuts = (world: World, tick: number, full = config.shop.peanu
           t.data.owedTick !== t.data.mvFirst || t.owner !== t.data.mvSeat) return null;
       const shown = drawnOnMove(world, t, tick);
       return shown?.part === "rides" ? shown : null;
-    });
+    }, close);
     if (hand.holds !== null) continue;
     const at = gripPointOf(hand.wrist);
     if (!at.every(Number.isFinite)) continue;
