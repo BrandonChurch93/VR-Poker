@@ -511,6 +511,20 @@ export const realTablePort = (): TablePort => {
     },
     all: (world, intent) => grabbableBy(world, null, intent),
     settledOnTable: (world, id) => world.things.list.some(t => t.id === id && t.asleep && lies(t)),
+    settledDice(world) {
+      // A spread port may supply different shapes or a different definition of rest.
+      if (this !== port || this.all !== all || this.settledOnTable !== settledOnTable) return undefined;
+      const dice: ThingShape[] = [];
+      for (const t of world.things.list) {
+        // Only the free branch of grabbableBy can contribute a table die.
+        // Keep the ID lookup (not t.asleep), list order and aim's reservation marker.
+        if (t.kind !== "die" || t.where !== "table" || unavailable(world, t) || !isFree(t) ||
+            !settledOnTable!(world, t.id)) continue;
+        const shape = seenShapeOf(world, t);
+        dice.push(table.reservedForDealer(world.things, t) ? { ...shape, reserved: true } : shape);
+      }
+      return dice;
+    },
     airbornePlates: (world) => {
       // Same eligibility as all("aim") for these kinds, including reserved paths.
       let plates: ThingShape[] | undefined;
@@ -937,6 +951,7 @@ export const realTablePort = (): TablePort => {
     },
     furniture: () => FURNITURE,
   };
+  const { all, settledOnTable } = port;
   return port;
 };
 

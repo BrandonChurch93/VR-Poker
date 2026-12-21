@@ -1,0 +1,73 @@
+
+> vr-poker@0.0.0 test
+> vitest run --project=unit tests/B16518/settled.test.ts tests/hands.grips.test.ts tests/hands.clearance-and-parity.test.ts tests/hands.twohand.test.ts tests/B15068/impact-guards.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/B16518[39m
+
+[90mstdout[2m | tests/B16518/settled.test.ts[2m > [22m[2mavoids reading the pose of non-dice to construct discarded shapes
+[22m[39m{
+  things: [33m137[39m,
+  aimShapes: [33m137[39m,
+  settledShapes: [33m2[39m,
+  nonDiePositionReads: { before: [33m135[39m, after: [33m0[39m }
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.clearance-and-parity.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1771[2mms[22m[39m
+     [33m[2m✓[22m[39m enforces zero felt/rail clipping across all five gameplay reach zones for both left and right hands [33m 1408[2mms[22m[39m
+[90mstdout[2m | tests/B16518/settled.test.ts[2m > [22m[2mrecords isolated lookup work on the same fixed table
+[22m[39m{ path: [32m'before'[39m, n: [33m4096[39m, ms: [33m1435.609379[39m, sum: [33m8224.767999999445[39m }
+{
+  path: [32m'after'[39m,
+  n: [33m4096[39m,
+  ms: [33m17.254809999999452[39m,
+  sum: [33m8224.767999999445[39m
+}
+{
+  path: [32m'after'[39m,
+  n: [33m4096[39m,
+  ms: [33m19.850437000000056[39m,
+  sum: [33m8224.767999999445[39m
+}
+{
+  path: [32m'before'[39m,
+  n: [33m4096[39m,
+  ms: [33m1356.8515160000006[39m,
+  sum: [33m8224.767999999445[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.grips.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 391[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15068/impact-guards.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.twohand.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 4833[2mms[22m[39m
+     [33m[2m✓[22m[39m grants at most one owner when both hands pinch the exact same chip stack, fan, house card, or loose card on the same tick [33m 1476[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps left hand holding the card fan undisturbed while right hand grabs/tosses chips, knocks felt, and taps the wrist watch (held fan and empty left) [33m 1267[2mms[22m[39m
+     [33m[2m✓[22m[39m completes rapid left <-> right chip-stack handoffs over 120 ticks with zero NaN, zero clipping, zero false knocks, and bit-exact determinism [33m 1139[2mms[22m[39m
+     [33m[2m✓[22m[39m completes rapid left <-> right house-card handoffs over 120 ticks with zero NaN, zero clipping, zero false knocks, and bit-exact determinism [33m 904[2mms[22m[39m
+[90mstdout[2m | tests/B16518/settled.test.ts[2m > [22m[2mrecords isolated lookup work on the same fixed table
+[22m[39m{
+  path: [32m'before'[39m,
+  n: [33m4096[39m,
+  sum: [33m8224.767999999445[39m,
+  samples: [33m389995[39m,
+  estimatedBytes: [33m427081136[39m,
+  estimatedBytesPerQuery: [33m104267.85546875[39m
+}
+
+[90mstdout[2m | tests/B16518/settled.test.ts[2m > [22m[2mrecords isolated lookup work on the same fixed table
+[22m[39m{
+  path: [32m'after'[39m,
+  n: [33m4096[39m,
+  sum: [33m8224.767999999445[39m,
+  samples: [33m5029[39m,
+  estimatedBytes: [33m5373696[39m,
+  estimatedBytesPerQuery: [33m1311.9375[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16518/settled.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 6401[2mms[22m[39m
+   [33m[2m✓[22m[39m records isolated lookup work on the same fixed table [33m 6038[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m21 passed[39m[22m[90m (21)[39m
+[2m   Start at [22m 14:57:13
+[2m   Duration [22m 9.05s[2m (transform 5.79s, setup 0ms, import 8.55s, tests 13.40s, environment 1ms)[22m
+
