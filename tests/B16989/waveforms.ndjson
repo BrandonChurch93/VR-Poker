@@ -1,0 +1,7 @@
+{"id":"F1.07","sent":"[loud] Bah.","loud":43,"peakHz":[1001,1125,1409.0000000000005],"medianPeakShare":0.2847,"medianHarmonicShare":0.5982,"medianOver600":0.9892,"tonal600":0}
+{"id":"F1.09","sent":"[amused] Ohh.","loud":62,"peakHz":[336.5,532.5,932],"medianPeakShare":0.2965,"medianHarmonicShare":0.8791,"medianOver600":0.5166,"tonal600":0}
+{"id":"F1.36","sent":"[awed] Ohhh.","loud":83,"peakHz":[126,200,993],"medianPeakShare":0.5969,"medianHarmonicShare":0.8136,"medianOver600":0.3243,"tonal600":0}
+{"id":"F1.37","sent":"[wincing] Ooh.","loud":79,"peakHz":[185,280,1335],"medianPeakShare":0.4565,"medianHarmonicShare":0.7414,"medianOver600":0.401,"tonal600":0}
+{"id":"F1.38","sent":"[impressed] Whew.","loud":58,"peakHz":[259,1090,1348],"medianPeakShare":0.4444,"medianHarmonicShare":0.7142,"medianOver600":0.6244,"tonal600":0}
+{"id":"F1.41","sent":"[defeated] Ugh.","loud":57,"peakHz":[105,460,1400],"medianPeakShare":0.2806,"medianHarmonicShare":0.5507,"medianOver600":0.4714,"tonal600":0}
+{"id":"F1.46","sent":"[sleepy] Ahh.","loud":79,"peakHz":[120,180,1628],"medianPeakShare":0.7328,"medianHarmonicShare":0.9155,"medianOver600":0.1764,"tonal600":0}

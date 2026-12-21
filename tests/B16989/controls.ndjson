@@ -1,0 +1,2 @@
+{"action":{"tick":73444,"phase":"late","pending":"ante","control":"unchanged","state":"b972fffc51bd90d778724f5727fff7d432899970744d316c2b88fe2fe0d98e83"},"end":76144,"min":619,"captured":false}
+{"action":{"tick":73444,"phase":"late","pending":"ante","control":"setAutoplay(false)","state":"b972fffc51bd90d778724f5727fff7d432899970744d316c2b88fe2fe0d98e83"},"end":76144,"min":78,"captured":true}
