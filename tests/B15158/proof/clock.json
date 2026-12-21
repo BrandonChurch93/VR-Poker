@@ -1,0 +1,206 @@
+{
+  "loader": {
+    "timed": "the list read",
+    "items": 772,
+    "lines": 657,
+    "linesTimed": 635,
+    "wordRows": 635,
+    "wordKept": 597,
+    "wordTimes": true,
+    "said": "THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept."
+  },
+  "missing": [
+    {
+      "id": "F1.07",
+      "kind": "sound"
+    },
+    {
+      "id": "F1.09",
+      "kind": "sound"
+    },
+    {
+      "id": "F1.10",
+      "kind": "sound"
+    },
+    {
+      "id": "F1.11",
+      "kind": "sound"
+    },
+    {
+      "id": "F1.12",
+      "kind": "sound"
+    },
+    {
+      "id": "F1.13",
+      "kind": "sound"
+    },
+    {
+      "id": "F1.14",
+      "kind": "sound"
+    },
+    {
+      "id": "F1.15",
+      "kind": "sound"
+    },
+    {
+      "id": "F1.17",
+      "kind": "sound"
+    },
+    {
+      "id": "F1.21",
+      "kind": "sound"
+    },
+    {
+      "id": "F1.28",
+      "kind": "sound"
+    },
+    {
+      "id": "F1.30",
+      "kind": "sound"
+    },
+    {
+      "id": "F1.36",
+      "kind": "sound"
+    },
+    {
+      "id": "F1.37",
+      "kind": "sound"
+    },
+    {
+      "id": "F1.38",
+      "kind": "sound"
+    },
+    {
+      "id": "F1.39",
+      "kind": "sound"
+    },
+    {
+      "id": "F1.40",
+      "kind": "sound"
+    },
+    {
+      "id": "F1.41",
+      "kind": "sound"
+    },
+    {
+      "id": "F1.42",
+      "kind": "sound"
+    },
+    {
+      "id": "F1.43",
+      "kind": "sound"
+    },
+    {
+      "id": "F1.44",
+      "kind": "sound"
+    },
+    {
+      "id": "F1.46",
+      "kind": "sound"
+    }
+  ],
+  "conflictExit": 2,
+  "previousOffFile": [
+    {
+      "id": "E3.04",
+      "tick": 12,
+      "worldTicks": 84,
+      "fileTicks": 118
+    },
+    {
+      "id": "G1.01",
+      "tick": 102,
+      "worldTicks": 368,
+      "fileTicks": 376
+    },
+    {
+      "id": "A1.01",
+      "tick": 470,
+      "worldTicks": 72,
+      "fileTicks": 59
+    },
+    {
+      "id": "G4.21",
+      "tick": 1147,
+      "worldTicks": 212,
+      "fileTicks": 224
+    },
+    {
+      "id": "A1.10",
+      "tick": 1359,
+      "worldTicks": 132,
+      "fileTicks": 140
+    },
+    {
+      "id": "G4.22",
+      "tick": 1647,
+      "worldTicks": 72,
+      "fileTicks": 167
+    },
+    {
+      "id": "C11.01",
+      "tick": 1737,
+      "worldTicks": 72,
+      "fileTicks": 57
+    },
+    {
+      "id": "A1.11",
+      "tick": 1827,
+      "worldTicks": 156,
+      "fileTicks": 138
+    }
+  ],
+  "timed": [
+    {
+      "id": "E3.04",
+      "seconds": 1.96,
+      "ticks": 118
+    },
+    {
+      "id": "A1.01",
+      "seconds": 0.98,
+      "ticks": 59
+    },
+    {
+      "id": "G1.01",
+      "seconds": 6.27,
+      "ticks": 376
+    },
+    {
+      "id": "A1.10",
+      "seconds": 2.33,
+      "ticks": 140
+    },
+    {
+      "id": "G4.21",
+      "seconds": 3.74,
+      "ticks": 224
+    },
+    {
+      "id": "A1.11",
+      "seconds": 2.3,
+      "ticks": 138
+    },
+    {
+      "id": "G4.22",
+      "seconds": 2.79,
+      "ticks": 167
+    },
+    {
+      "id": "C11.01",
+      "seconds": 0.95,
+      "ticks": 57
+    }
+  ],
+  "truncated": [
+    {
+      "id": "C11.01",
+      "fileEnd": 1919,
+      "takeEnd": 1890
+    }
+  ],
+  "unshippedSound": [
+    "F1.17"
+  ],
+  "result": "guards passed; no recording generated"
+}
