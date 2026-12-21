@@ -1,0 +1,47 @@
+07f220cea07dc2136fb13d8bb90f7c05d52e7718 29cef47b8e8cccb4b92c3454cac92ef1de6abac2
+5a9c9c423abbccf161af9fd7eac26e97108ce085 f0a2423e1c7e45ddb0524e1363bb6a152d09023d 4dfa5f1fa7470502579c76b43a287e8200950ce6
+Match Sal’s cigar ember to the smoke cutoff and distinguish film recording from live play (B15368)
+:100644 100644 3ff51b9209a670b9947d8b7a53483e650144782f af8c5a27620235a701e459bdc99074adab313ba0 M	FILMING.md
+:100644 100644 9539e76fe0a4c22cb385a3799ecb9c84ced539e1 b82fded68625bfd08bd75f2b14475770b05ad989 M	src/scenes/sal/built/man.ts
+:000000 100644 0000000000000000000000000000000000000000 3f38fcb0ae27f9c5bf4a7af66eb960b684c3d033 A	tests/B15361/ember.test.ts
+4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
+9e60278515daef923281de0889afc9a62fd798aaeea2734c7cdc21a295298ec7  tests/B15361/ember.test.ts
+FACES_HEAD_DIR=/home/user/workspace/referee199/X15324/public/assets/men FACES_BODY_DIR=/home/user/workspace/referee199/X15324/public/assets/men
+b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54  public/assets/men/sal-head.rough.glb
+a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351  public/assets/men/sal-head.film.glb
+0b7ed72fffc0728cd92891320435d749d93b72670f752c3facb3ee686acd3a55  public/assets/men/sal-body.rough.glb
+e173dd0daae5b4510e950cfd788098faef8c12c88d55c11b00e3438412981162  public/assets/men/sal-body.film.glb
+v20.20.2
+Sun Dec 20 20:37:58 MST 2026
+## HEAD (no branch)
+available bytes=13478404096
+/home/user/workspace/referee199/out/verified
+timeout -s KILL 360 npm run typecheck
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+typecheck exit 0
+Sun Dec 20 20:38:11 MST 2026
+## HEAD (no branch)
+available bytes=13483966464
+/home/user/workspace/referee199/out/verified
+timeout -s KILL 240 node_modules/.bin/vitest run tests/B15361/ember.test.ts --maxWorkers=1 --no-color --reporter=verbose
+
+ RUN  v4.1.12 /home/user/workspace/referee199/X15324
+
+stdout | tests/B15361/ember.test.ts > G4.22: every Sal ember follows the room through the paid blast, frost and same-hand thaw
+EMBER {"uid":"bought.1","price":40,"settled":1233,"taken":1439,"pin":1487,"hit":1489,"line":1609,"lineEnd":1776,"thaw":2076,"outTicks":586,"litTicks":92,"before":"[{\"actor\":\"You\",\"what\":\"ante\"},5,30,160]","trace":[{"label":"primed","t":1489,"out":false,"values":[[2.4000000953674316],[2.4000000953674316]],"action":"idle"},{"label":"hit","t":1490,"out":true,"values":[[0],[0]],"action":"idle"},{"label":"G4.22","t":1610,"out":true,"values":[[0],[0]],"action":"answer"},{"label":"released","t":1777,"out":true,"values":[[0],[0]],"action":"idle"},{"label":"clear","t":2076,"out":false,"values":[[2.4000000953674316],[2.4000000953674316]],"action":"idle"},{"label":"restored","t":2166,"out":false,"values":[[2.4000000953674316],[2.4000000953674316]],"action":"idle"}],"actors":[{"tier":"rough","count":1,"wrong":0,"litErrors":0,"peakSuppressed":0},{"tier":"film","count":1,"wrong":0,"litErrors":0,"peakSuppressed":0}]}
+
+ ✓ |unit| tests/B15361/ember.test.ts > G4.22: every Sal ember follows the room through the paid blast, frost and same-hand thaw 9299ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  20:38:14
+   Duration  13.49s (transform 3.18s, setup 0ms, import 3.98s, tests 9.33s, environment 0ms)
+
+vitest exit 0
+Sun Dec 20 20:38:27 MST 2026
+## HEAD (no branch)
+available bytes=13483966464
+/home/user/workspace/referee199/out/verified
