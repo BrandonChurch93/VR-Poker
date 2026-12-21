@@ -1,0 +1,4 @@
+{
+  "extends": "../../tsconfig.json",
+  "include": ["transport.ts", "../../src/**/*.d.ts"]
+}
