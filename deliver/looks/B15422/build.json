@@ -1,0 +1,529 @@
+{
+  "made": "Dec 20, 2026, 8:58 PM MT",
+  "commit": "819c604",
+  "embedded": true,
+  "play": true,
+  "files": 128,
+  "totalBytes": 143856419,
+  "largest": {
+    "file": "packs/audio-12.59ccbcad.bin",
+    "bytes": 8276780
+  },
+  "firstCodeBytes": 7441323,
+  "seconds": 20.961418699,
+  "fails": [],
+  "list": [
+    {
+      "file": "packs/audio-12.59ccbcad.bin",
+      "bytes": 8276780
+    },
+    {
+      "file": "packs/audio-18.700acfad.bin",
+      "bytes": 8154472
+    },
+    {
+      "file": "packs/audio-6.97409e0f.bin",
+      "bytes": 7596035
+    },
+    {
+      "file": "packs/audio-2.58815cdf.bin",
+      "bytes": 7290503
+    },
+    {
+      "file": "packs/audio-16.f45a11ff.bin",
+      "bytes": 6794516
+    },
+    {
+      "file": "packs/audio-11.0c8c2b44.bin",
+      "bytes": 6646600
+    },
+    {
+      "file": "packs/audio-3.0e723ac1.bin",
+      "bytes": 6344470
+    },
+    {
+      "file": "packs/audio-7.804cc400.bin",
+      "bytes": 5856416
+    },
+    {
+      "file": "packs/audio-5.b5a218a3.bin",
+      "bytes": 4900840
+    },
+    {
+      "file": "packs/audio-20.517b34f1.bin",
+      "bytes": 4719602
+    },
+    {
+      "file": "packs/audio-19.f4ecf920.bin",
+      "bytes": 4610900
+    },
+    {
+      "file": "packs/audio-8.33e4924c.bin",
+      "bytes": 4518417
+    },
+    {
+      "file": "packs/audio-15.44c8d29f.bin",
+      "bytes": 4481408
+    },
+    {
+      "file": "assets/men/sal-body.rough.glb",
+      "bytes": 4391100
+    },
+    {
+      "file": "packs/audio-17.8c3dcbc2.bin",
+      "bytes": 4051604
+    },
+    {
+      "file": "assets/men/vince-head.rough.glb",
+      "bytes": 3539896
+    },
+    {
+      "file": "assets/men/donnie-head.rough.glb",
+      "bytes": 3406476
+    },
+    {
+      "file": "assets/men/sal-head.rough.glb",
+      "bytes": 3397200
+    },
+    {
+      "file": "assets/performances-DdJT9xqS.js",
+      "bytes": 3048646
+    },
+    {
+      "file": "packs/audio-9.86bea1c7.bin",
+      "bytes": 2800692
+    },
+    {
+      "file": "models/table/table_props.rough.glb",
+      "bytes": 2355900
+    },
+    {
+      "file": "packs/faces.caf5b18c.json",
+      "bytes": 2042117
+    },
+    {
+      "file": "models/room/room.rough.light.png",
+      "bytes": 1884085
+    },
+    {
+      "file": "models/hands/left-hand.rough.glb",
+      "bytes": 1826140
+    },
+    {
+      "file": "models/hands/right-hand.rough.glb",
+      "bytes": 1783424
+    },
+    {
+      "file": "assets/men/donnie-body.rough.glb",
+      "bytes": 1644264
+    },
+    {
+      "file": "lobby-still.png",
+      "bytes": 1643010
+    },
+    {
+      "file": "packs/audio-0.4b152eda.bin",
+      "bytes": 1606636
+    },
+    {
+      "file": "models/table/table.rough.glb",
+      "bytes": 1508532
+    },
+    {
+      "file": "assets/men/vince-body.rough.glb",
+      "bytes": 1445796
+    },
+    {
+      "file": "packs/audio-13.c2b78d41.bin",
+      "bytes": 1411144
+    },
+    {
+      "file": "models/test/test-head.rough.glb",
+      "bytes": 1392200
+    },
+    {
+      "file": "packs/faces-later.decf76b4.json",
+      "bytes": 1272956
+    },
+    {
+      "file": "packs/audio-1.a97f341f.bin",
+      "bytes": 1096754
+    },
+    {
+      "file": "models/room/room.rough.glb",
+      "bytes": 1064560
+    },
+    {
+      "file": "assets/index-BfZUcXty.js",
+      "bytes": 1011031
+    },
+    {
+      "file": "packs/audio-10.93f17205.bin",
+      "bytes": 972592
+    },
+    {
+      "file": "packs/audio-4.9d7c64c0.bin",
+      "bytes": 709139
+    },
+    {
+      "file": "baked/layer.satin.512.webp",
+      "bytes": 687258
+    },
+    {
+      "file": "assets/drawing-C6HEnUcS.js",
+      "bytes": 669532
+    },
+    {
+      "file": "packs/audio-14.4f867c7e.bin",
+      "bytes": 649956
+    },
+    {
+      "file": "baked/backing.card_1007x1272_c70_f2eada.webp",
+      "bytes": 594996
+    },
+    {
+      "file": "baked/layer.clay.512.webp",
+      "bytes": 557580
+    },
+    {
+      "file": "baked/layer.enamel.512.webp",
+      "bytes": 482448
+    },
+    {
+      "file": "baked/layer.plain.512.webp",
+      "bytes": 474766
+    },
+    {
+      "file": "baked/layer.denim.512.webp",
+      "bytes": 466266
+    },
+    {
+      "file": "baked/layer.knit.512.webp",
+      "bytes": 446050
+    },
+    {
+      "file": "assets/glasshold-D17LhaYD.js",
+      "bytes": 440567
+    },
+    {
+      "file": "baked/layer.wool.512.webp",
+      "bytes": 418916
+    },
+    {
+      "file": "baked/backing.card_797x1104_c70_f2ead8.webp",
+      "bytes": 410786
+    },
+    {
+      "file": "audio/manifest.json",
+      "bytes": 410740
+    },
+    {
+      "file": "baked/backing.card_797x1104_c70_b6aa92.webp",
+      "bytes": 394462
+    },
+    {
+      "file": "assets/ui/portrait-donnie.png",
+      "bytes": 393428
+    },
+    {
+      "file": "assets/ui/portrait-sal.png",
+      "bytes": 388219
+    },
+    {
+      "file": "assets/ui/portrait-vince.png",
+      "bytes": 382941
+    },
+    {
+      "file": "baked/layer.backdrop.512.webp",
+      "bytes": 381750
+    },
+    {
+      "file": "baked/backing.card_685x948_c46_f2ead8.webp",
+      "bytes": 322174
+    },
+    {
+      "file": "baked/backing.card_684x947_c46_f2ead8.webp",
+      "bytes": 321654
+    },
+    {
+      "file": "baked/layer.leather.512.webp",
+      "bytes": 318406
+    },
+    {
+      "file": "baked/layer.plaster.512.webp",
+      "bytes": 291012
+    },
+    {
+      "file": "baked/layer.smoke.512.webp",
+      "bytes": 253570
+    },
+    {
+      "file": "assets/shapes-Lx8rqodG.js",
+      "bytes": 205663
+    },
+    {
+      "file": "packs/audio-index.9d6773ca.json",
+      "bytes": 152870
+    },
+    {
+      "file": "baked/layer.floor.512.webp",
+      "bytes": 148602
+    },
+    {
+      "file": "assets/poses-DENuN34a.js",
+      "bytes": 117194
+    },
+    {
+      "file": "assets/cards-BXgxz9HT.js",
+      "bytes": 115742
+    },
+    {
+      "file": "assets/Lekton-Bold-C1Wa-41i.ttf",
+      "bytes": 113684
+    },
+    {
+      "file": "baked/layer.steel.512.webp",
+      "bytes": 113312
+    },
+    {
+      "file": "assets/draw3d-DlD8jJBm.js",
+      "bytes": 107735
+    },
+    {
+      "file": "baked/backing.soft_1551x401_c70_default.webp",
+      "bytes": 103192
+    },
+    {
+      "file": "assets/reach-CyXheiCm.js",
+      "bytes": 91638
+    },
+    {
+      "file": "assets/PermanentMarker-Regular-DnjE0ONq.ttf",
+      "bytes": 74632
+    },
+    {
+      "file": "assets/man-D0GjZHy_.js",
+      "bytes": 71475
+    },
+    {
+      "file": "baked/layer.wood.512.webp",
+      "bytes": 69816
+    },
+    {
+      "file": "baked/dartboard.256.webp",
+      "bytes": 65234
+    },
+    {
+      "file": "assets/draw-BK67t6VL.js",
+      "bytes": 64780
+    },
+    {
+      "file": "assets/things-B62nFR4a.js",
+      "bytes": 59830
+    },
+    {
+      "file": "faces/index.json",
+      "bytes": 53677
+    },
+    {
+      "file": "assets/lights-mBoDe6zY.js",
+      "bytes": 52814
+    },
+    {
+      "file": "assets/back-B4y4d7Gg.js",
+      "bytes": 45926
+    },
+    {
+      "file": "assets/layout-D5QgSjV1.js",
+      "bytes": 36715
+    },
+    {
+      "file": "assets/pose-DgPnfygu.js",
+      "bytes": 31445
+    },
+    {
+      "file": "assets/words3d-BxHhp3Gj.js",
+      "bytes": 26600
+    },
+    {
+      "file": "assets/things-UXddwHl8.js",
+      "bytes": 23367
+    },
+    {
+      "file": "assets/man-O6IgOCwK.js",
+      "bytes": 19182
+    },
+    {
+      "file": "assets/prefetch-BvLAKhiu.js",
+      "bytes": 16398
+    },
+    {
+      "file": "assets/man-D5J7sDE_.js",
+      "bytes": 15458
+    },
+    {
+      "file": "assets/ballback-DXAnz2iY.js",
+      "bytes": 14612
+    },
+    {
+      "file": "assets/room-D_jj5ync.js",
+      "bytes": 14219
+    },
+    {
+      "file": "assets/flare3d-BsazouHN.js",
+      "bytes": 12877
+    },
+    {
+      "file": "assets/hair-Cne_exkU.js",
+      "bytes": 11790
+    },
+    {
+      "file": "assets/watch-seat-DGD6Je7g.js",
+      "bytes": 10492
+    },
+    {
+      "file": "assets/tableguard-umt-P0Vl.js",
+      "bytes": 10155
+    },
+    {
+      "file": "index.html",
+      "bytes": 9715
+    },
+    {
+      "file": "assets/handsteps-pBKliHkz.js",
+      "bytes": 9313
+    },
+    {
+      "file": "assets/skeleton-B1JEsCo-.js",
+      "bytes": 9006
+    },
+    {
+      "file": "assets/viewer-CiSvNjlx.js",
+      "bytes": 8952
+    },
+    {
+      "file": "assets/head-BXv017Jc.js",
+      "bytes": 6721
+    },
+    {
+      "file": "assets/build-Caloo_TY.js",
+      "bytes": 6081
+    },
+    {
+      "file": "audio/mp3/decode-test.mp3",
+      "bytes": 5780
+    },
+    {
+      "file": "assets/effects-CSN7KSwj.js",
+      "bytes": 5655
+    },
+    {
+      "file": "assets/log-NL_dv6Kh.js",
+      "bytes": 5653
+    },
+    {
+      "file": "sw.js",
+      "bytes": 5235
+    },
+    {
+      "file": "assets/brokendraw-CM4k1P5T.js",
+      "bytes": 4863
+    },
+    {
+      "file": "assets/baked-MWaT64ZO.js",
+      "bytes": 4857
+    },
+    {
+      "file": "assets/world-DhD1oumt.js",
+      "bytes": 4703
+    },
+    {
+      "file": "assets/built-rHRETDdY.js",
+      "bytes": 4378
+    },
+    {
+      "file": "audio/opus/decode-test.ogg",
+      "bytes": 4214
+    },
+    {
+      "file": "assets/draw-Be59dGYc.js",
+      "bytes": 3988
+    },
+    {
+      "file": "assets/draw-Dp6CH1R3.js",
+      "bytes": 3630
+    },
+    {
+      "file": "baked/manifest.json",
+      "bytes": 2892
+    },
+    {
+      "file": "assets/load-CIwJCbNq.js",
+      "bytes": 2619
+    },
+    {
+      "file": "assets/laughover-WwQGxV-N.js",
+      "bytes": 2610
+    },
+    {
+      "file": "assets/built-CkpG6hyz.js",
+      "bytes": 2542
+    },
+    {
+      "file": "assets/load-DRue4_Zy.js",
+      "bytes": 2377
+    },
+    {
+      "file": "assets/showrows-B0S_eP7L.js",
+      "bytes": 2332
+    },
+    {
+      "file": "packs/manifest.json",
+      "bytes": 2035
+    },
+    {
+      "file": "assets/ui/portraits.json",
+      "bytes": 1750
+    },
+    {
+      "file": "models/room/room.rough.light.json",
+      "bytes": 1618
+    },
+    {
+      "file": "models/hands/build.rough.json",
+      "bytes": 1544
+    },
+    {
+      "file": "assets/return-hand-CzLrhUgz.js",
+      "bytes": 1486
+    },
+    {
+      "file": "assets/measure-D-bmhcIp.js",
+      "bytes": 1121
+    },
+    {
+      "file": "assets/load-D0L4Gvzj.js",
+      "bytes": 1106
+    },
+    {
+      "file": "assets/sendonce-D-ZaKAP1.js",
+      "bytes": 1092
+    },
+    {
+      "file": "assets/config-ByjE8dc3.js",
+      "bytes": 441
+    },
+    {
+      "file": "lobby-still.json",
+      "bytes": 246
+    },
+    {
+      "file": "assets/rolldown-runtime-P3Pd_6ND.js",
+      "bytes": 220
+    },
+    {
+      "file": "assets/parts-CUhQ6PPW.js",
+      "bytes": 188
+    }
+  ]
+}
