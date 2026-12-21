@@ -159,7 +159,7 @@ export const buildPage = (): PageHandle => {
     el("h3", {}, h.helpTitle),
     el("p", {}, h.help),
     el("h3", {}, h.headsetTitle),
-    el("p", {}, h.headset),
+    ...(own.kind === "unavailable" ? [] : [el("p", {}, h.headset)]),
     ...(own.kind === "none" ? [] : [el("p", { id: "how-own-page" }, own.kind === "link" ? h.headsetFramed : h.headsetNotHere)]),
     el("h3", {}, h.mouseTitle),
     el("p", {}, h.mouseIntro),

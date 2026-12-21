@@ -32,6 +32,7 @@ async function lobby(o: Options = {}) {
     hidden = false;
     disabled = false;
     links: ElementStub[] = [];
+    children: ElementStub[] = [];
     constructor(readonly tag: string) { super(); }
     setAttribute(name: string, value: string) {
       if (name === "id") ids.set(value, this);
@@ -40,7 +41,11 @@ async function lobby(o: Options = {}) {
     getAttribute() { return null; }
     append(...children: unknown[]) {
       for (const child of children) {
-        if (child instanceof ElementStub) this.links.push(...(child.tag === "a" ? [child] : child.links));
+        if (typeof child === "string") this.textContent += child;
+        if (child instanceof ElementStub) {
+          this.children.push(child);
+          this.links.push(...(child.tag === "a" ? [child] : child.links));
+        }
       }
     }
     prepend() {}
@@ -128,6 +133,35 @@ async function lobby(o: Options = {}) {
     },
   };
 }
+
+it.each([
+  { name: "private denied", options: { frame: "private", policy: false }, kind: "unavailable" },
+  { name: "public denied", options: { frame: "public", policy: false }, kind: "link" },
+  { name: "normal top page", options: { policy: true }, kind: "none" },
+] as const)("How to play: $name", async ({ options, kind }) => {
+  const p = await lobby(options);
+  expect(p.own).toBe(kind === "none" ? undefined : kind);
+  const guide = p.get("how-to");
+  expect(document.body.children).toContain(guide);
+  const h = copy.howTo;
+  const words = guide.children.map(child => child.textContent);
+  expect(words).toContain(h.help);
+  const from = words.indexOf(h.headsetTitle);
+  expect(from).toBeGreaterThanOrEqual(0);
+  expect(guide.children[from].tag).toBe("h3");
+  const section = guide.children.slice(from + 1, words.indexOf(h.mouseTitle));
+  const notice = p.get("how-own-page");
+  if (kind === "none") {
+    expect(notice).toBeUndefined();
+  } else {
+    expect(section.at(-1)).toBe(notice);
+    expect(notice.textContent).toBe(kind === "link" ? h.headsetFramed : h.headsetNotHere);
+  }
+  expect(words.filter(text => text === h.headset)).toHaveLength(kind === "unavailable" ? 0 : 1);
+  expect(section.map(child => child.textContent)).toEqual(
+    kind === "unavailable" ? [h.headsetNotHere] : kind === "link" ? [h.headset, h.headsetFramed] : [h.headset],
+  );
+});
 
 const cases: [string, Options, boolean | "reject" | null, string, boolean][] = [
   ["explicit top denial, still pending", { policy: false }, null, denied, false],
