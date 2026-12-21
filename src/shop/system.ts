@@ -1085,7 +1085,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       const ownPresses = gate.nightOver ? [] : gagPresses(world, safeTick, engine.config.clock.tickHz);
       // What the player's fingers do to the card itself (src/shop/touch.ts): taking it up, laying it down, and a
       // fingertip on a tag, a tile, Buy or Back. Read from world.hands and world.things as they stand this tick.
-      const touchPresses = gate.nightOver ? [] : touch.read(world, safeTick, engine.menu);
+      const touchPresses = gate.nightOver ? [] : touch.read(world, safeTick, engine.menu, inputs?.xrWatchBlocked);
       if (!gate.nightOver && (inputPresses.length > 0 || handPresses.length > 0 || ownPresses.length > 0 || touchPresses.length > 0)) {
         const seen = new Set<string>();
         for (const p of [...inputPresses, ...handPresses, ...touchPresses, ...ownPresses]) {

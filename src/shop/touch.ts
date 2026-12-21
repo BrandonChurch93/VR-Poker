@@ -295,7 +295,7 @@ export interface CardTouchReader {
    * The presses the player's fingers give the card on this tick, in order. `state` is the card as it is before
    * them. A hand that holds the card does not tap it.
    */
-  read(world: Readonly<World>, tick: number, state: Readonly<HouseCardState>): string[];
+  read(world: Readonly<World>, tick: number, state: Readonly<HouseCardState>, xrBlocked?: boolean): string[];
   /** What was read last: for tests and proof tools. */
   last(): { pose: CardPose | null; fingers: FingerOnCard[]; presses: string[] };
   reset(): void;
@@ -307,6 +307,8 @@ export const createCardTouchReader = (c: ShowcaseConfig = defaultConfig): CardTo
   const fresh = (): Record<HandSide, FingerLatch> => ({ left: newLatch(), right: newLatch() });
   let cardBefore: Vec3 | null = null;
   let latch = fresh();
+  // Unlike ordinary stroke history, a visibility interruption survives a missing card pose.
+  const buyNeedsClear: Record<HandSide, boolean> = { left: false, right: false };
   // Each hand's answer is kept and written anew on each tick (B2078, 4): `fingerOnCard` makes nothing for it. What
   // has to outlast the tick is copied: the fingertip into the latch's own array, and `last()` gives copies.
   const keptFingers: Record<HandSide, KeptFinger> = { left: keptFinger("left"), right: keptFinger("right") };
@@ -321,7 +323,8 @@ export const createCardTouchReader = (c: ShowcaseConfig = defaultConfig): CardTo
   const again = Math.max(1, Math.round(TOUCH.againSeconds * c.clock.tickHz));
 
   return {
-    read(world, tick, state) {
+    read(world, tick, state, xrBlocked) {
+      if (xrBlocked) buyNeedsClear.left = buyNeedsClear.right = true;
       const presses: string[] = [];
       const pose = cardPoseOfWorld(world, c);
       if (!pose) {
@@ -382,7 +385,12 @@ export const createCardTouchReader = (c: ShowcaseConfig = defaultConfig): CardTo
         // Clearance during a grip belongs to the carry, not a tap. A hand
         // releasing across the print must clear it empty before it can tap.
         if (world.hands?.[side]?.holds) l.armed = false;
-        else if (f.gapM >= TOUCH.armM) l.armed = true;
+        else if (f.gapM >= TOUCH.armM) {
+          l.armed = true;
+          // fingerOnCard only returns a non-null tip for a finite measurement.
+          if (buyNeedsClear[side] && !xrBlocked && world.hands?.[side]?.tracked === true &&
+              f.tip && Number.isFinite(f.gapM)) buyNeedsClear[side] = false;
+        }
         const cardStill = cardSpeed <= TOUCH.cardStillMetresPerSecond;
         let stillOnThePlate = false;
         if (plateTapped && plateTapped.side === side) {
@@ -398,6 +406,7 @@ export const createCardTouchReader = (c: ShowcaseConfig = defaultConfig): CardTo
         if ((!f.touching && !middle) || !l.armed) continue;
         // a touch: the finger has to leave the face before the next one counts, tap or not
         l.armed = false;
+        if (open && f.hit.press === "shop.buy" && buyNeedsClear[side]) continue;
         if (tick - l.lastTapTick < again || toward < TOUCH.tipTowardMetresPerSecond || !cardStill) continue;
         l.lastTapTick = tick;
         // One tap a tick: a second finger landing on the same tick is not read.
@@ -422,6 +431,7 @@ export const createCardTouchReader = (c: ShowcaseConfig = defaultConfig): CardTo
     // The fingers' answers are the kept ones, written anew on the next tick: what is given out is a copy of each.
     last: () => ({ pose: seen.pose, fingers: seen.fingers.map(copyOfFinger), presses: seen.presses }),
     reset() {
+      buyNeedsClear.left = buyNeedsClear.right = false;
       latch = fresh();
       cardBefore = null;
       heldBefore = null;
