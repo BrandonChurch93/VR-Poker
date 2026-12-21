@@ -8,6 +8,8 @@ Volume 3 starts at Status 1021. [Volume 2: Status 931 to 1020](journal/PROGRESS-
 
 ## Status
 
+Status 1097, Dec 20, 2026, 7:45 PM MT. Decision needed: None. MEASURED private O passed a live desktop hand, $220 to Vince, Help, Leave, night two and a fresh start with storage refused. One T4 shop visit bought the boombox exactly once and returned to play. The next could not open the card, with no charge. B15256 brings the lost-quarter guard into evaluation, not the public game. Public signed-out visitor kept five. STATED gameplay first. UNKNOWN the failed tap cause, hosted file equality and physical Quest 3 performance.
+
 Status 1096, Dec 20, 2026, 7:34 PM MT. Decision needed: None. MEASURED two managed single-T4 jobs finished. O private live visit from Sit through two discards and a $100 payout to the wrist guide on hand two. The four balances plus pot equal $800 on 35/35 steps. Separately a signed-out public mouse call paid $10 once. P private adds a busy-money hint and a short clipper response. No public change. Real Quest and actual presented frame rate UNKNOWN.
 
 Status 1095, Dec 20, 2026, 7:23 PM MT. Decision needed: None. MEASURED live guest five dealt and one free check, then Vince to act. The $40 pot and $190 stake did not change. Separate private build O lets a returned ten land where a glass broke. One T4 requested for a WebGL hardware check and film timings, not yet confirmed running. No replacement of the public build, score or review stop.
@@ -211,6 +213,7 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 1097. Attached VR Poker - Working Look 3298 - Sal slides the flare - 640x360 (4eb6335a788f), 3299 - Keeping five at the public table - 858x458 (03b79cdc9c02), 3300 - Forty to you - 1280x720 (071b8adbea3f), 3301 - Reaching for the boombox on T4 - 1280x720 (a578a13f733e). Respectively scripted M, live public, local guest O and T4 O. VR Poker - Table Test 50 - House card and flare delivery - 640x360 (489632d580e6, 705 frames, 23.5 s, stereo; 135a79024, M player $200 to $180; hand hides Buy, not an ignition). VR Poker - Preview 01 - One Whole Hand - 1280x720, earlier 167 s. No headset footage.
 - Status 1096. Attached VR Poker - Working Look 3294 - Facing a ten dollar call - 858x458 (550e460e5d9f), 3295 - Calling with the mouse - 858x458 (992d54445d21), 3296 - Tens win the pot on T4 - 1280x720 (a112a02b0e10), 3297 - Wrist guide on hand two on T4 - 1280x720 (3bc5396f23b4). First pair live guest, second pair O private. Also VR Poker - A Live First Hand on One T4 - Dec 20 (31701696ce6e) and VR Poker - Preview 01 - One Whole Hand - 1280x720 (earlier, 167 s, 5010 frames H.264 plus AAC). Between statuses delivered VR Poker - Tesla T4 Capture Check - Dec 20 and Working Looks 3290 T4 seat on rough, 3291 Sal dealing on film, 3292 Before the draw on film, 3293 Cards and pot on film (all 1280x720). Also VR Poker - Table Test 49 - Sal behind the spray - 640x360 (af1331f77). None represents headset footage.
 
 - Status 1095. Attached VR Poker - Working Look 3286 - Five cards on the return visit - 858x458 (448c7e37bd7b; live guest), 3287 - Open hand and grips beside H3 - 1280x390 (3eba11c4e8a4), 3288 - Holding cash and table props beside H4 - 1280x390 (566ed648e9c7) and 3289 - First-person hand beside H5 - 1280x393 (2a9fccdb5cac). K at left, verified external copies at right; H3 and H4 are poses, H5 is the draw. Overlap and different fan hand are visible. Also VR Poker - Table Test 46 - Striking the road flare - 640x360 (18 s, 540 H.264 frames with AAC, e9c9833898ba) and the earlier VR Poker - Preview 01 - One Whole Hand - 1280x720 (167 s). None are the new GPU run.
@@ -368,15 +371,17 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 20, 2026, 7:34 PM MT
+- Tick: Dec 20, 2026, 7:45 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 343 h 04 min (open); phase 4 343 h 04 min (open); phase 5 343 h 04 min (open); phase 6 118 h 20 min (open); phase 7 118 h 20 min (open).
-- Last status: Dec 20, 2026, 7:34 PM MT, 0 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 343 h 16 min (open); phase 4 343 h 16 min (open); phase 5 343 h 16 min (open); phase 6 118 h 31 min (open); phase 7 118 h 31 min (open).
+- Last status: Dec 20, 2026, 7:45 PM MT, 0 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
+
+Dec 20, 7:45 PM MT. 0 to 2 done. 3 Tripo, finish paused, Stop 1 released but unapproved. 4 units and grips, XR sleeve/watch validation. 5 Stop 2 delivered, audio gaps remain. 6 menu sheet and item clips delivered, paid reaction checks and contact. 7 O local guest passed one hand and return; F public; Stop 3 whole night and approval still due. 8 QA, README, FILMING and final handoff outstanding.
 
 Dec 20, 7:34 PM MT. 0 to 2 done. 3 Tripo finish paused, Stop 1 released not approved. 4 grips and player actions; 5 Stop 2 delivered, outstanding sound log; 6 shop sheet and clips sent, reactions and contact tests in progress. 7 whole game, real-time desktop GPU through payout and next ante, separate public guest call; no Stop 3. 8 final QA, README, FILMING, acceptance and handoff remain.
 
@@ -601,6 +606,7 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 
 ## Decisions made by the Builder
 
+- Dec 20, 7:45 PM MT. Keep F at the same public address pending the O house-card inquiry. B15256 admits the tested lost-coin guard and test only over Q. B15252 arm correction needs a separate review; no isolated shoulder change, lamp yaw or desktop camera change. B15254 unchanged controller expectations conflict on the same earlier world; do not repin, weaken checks, change the nudge, or branch on caller. New paid-dart evidence must mark the real first collision stage, not the launch or later response. No polished render or new audio.
 - Dec 20, 7:34 PM MT. B15212/15 one managed T4 at a time for graphics and live interactive behavior, not a headset surrogate. Never resubmit the finished jobs. B15220 join only B15213 wager feedback and B15214 clipper work on O, independent P validation B15221. B15222 one bounded lighter candidate on P from B15217 gap evidence. B15223 grip geometry analysis off B15218 distinct flat approach; do not move the object or weaken contact bounds. B15224 inspect only the missing requests. B15219/25 trace the controller timings, no changing frozen tests or running spent fixtures.
 
 - Dec 20, 7:23 PM MT. B15187/89/15200 keep the use clips separate from ordering and mark hand studies as studies. B15194 continue guest actions in real time without reloading. B15198 N carries beer grip and desktop controls only over M. B15195/15207/15209 return the stranded ten over inert glass only; no change to ownership, eligibility or cash value. O is private. B15199/15210 check N and O separately. B15211 prepare visitor package, not a release. B15212 use one managed T4 to check actual NVIDIA WebGL2 and read back the player view before longer capture. Keep timings, images and error file on a mounted volume. Do not infer capacity, spend, Quest speed or approval of additional audio from GPU instruction.
@@ -957,6 +963,10 @@ His words, with the date and where they came from: this chat, or the manager quo
 
 ## Probe results
 
+- Dec 20, 7:45 PM MT. B15211 a5414da9d8c9269a5ba31e9a537231163104f325, O 51cc0f74089e92aee776461e6fcd7aab741c9f4b. 14/14 local host checks. Visitor 2890bc4b4cca462918207addf3e05237c7b135d9 PASS seed 2 refused storage, nine mouse downs, no direct poker keys, two checks, kept five, called $40 then $20 and showed king high against Sal two pair and Vince eight-high straight. 22 stacks won. At 11114 next ante Donnie 190, You 130, Vince 350, Sal 130, pot 0 = $800. Help 11296, left 12058, tab night 2 E3.04, reload night 1 E1.02. No return faults, console or page errors. 98 local files requested, 23 stand-ins. 124 files, 143838343 B, siteHash 378bfbfde7118bc53dafba58ed3010da7c6cef3d002048bb6b69d92fc7aa1e9d; identical before/after manifest e8b5dbdc6d7a660208ceeb777d1bfc84dfb506c15951bac599d26891795ba3cf. Separate signed-out continuation 32aa10837, call 2208, Vince 2377, K stood pat 2677, $180 player/$80 pot/$800.
+- B15229 36fb7488bcde0a40368af1b378a85c548e963906 O T4, one $50 order 4323, delivered 4856, pickup, play, stop, eject, close/play via T and Shift+T. At 7602 five cards and You to act, $140 player/$40 pot, total $800 including purchase. Sleeve hides cassette, no claim on sound. B15248 93325aebeb123c2487d3882bd8ae35defc23d0e6 O T4 ended at first house card. B15253 same coordinate (643.52,595.52), down 3721 vs 3723, up 3731. Closed at 3853 vs open at 3756. Both below twelve ticks, no per-tick hand log, no debit in failed visit.
+- Q fcd24a6db typecheck 0, glass 2/2; five previously absent lighter responses. Exclude B15214 fourth-start windows. B15243 STATED 246/256 stock game cases; ten timing failures. B15254 read against 7ed9ac2dd: same $10 at 2802 vs 2837, card.33 path at 3137 vs deck until 3141. B15247 ca5c0f331dc783b670469d0b42b8554433459c6e on Q: loss at 197, passive hit 209 formerly collected 306. Reject explicit non-flight -1 on a new hit, not at rest. Same subsystem checks 4/6 to 6/6; types 0. Not a paid live journey.
+- B15245 ffe3e1a62 Q controller camera at payout, $40 debit 421, $160 win, shutter 5992, Donnie, print 6232, next play 7731. No audio or picture review. B15246 285a192b5 reach during paid service: control passed but six assertions red, nearest Sal center 920.858 mm from shoulder, reach 560. No contact is not a lost response. B15250 23b0ef516 Q 32/64 arm samples mismatched, left endpoint error up to 206.659 mm. Naive repair splits dial and touch. B15252 source 70934e4be, STATED 0/64 after; review pending.
 - Dec 20, 7:34 PM MT. B15215 b5fd94f5507ca830672480677772196712485c0c result e50bf9471332f1b4b44a9418c01b7d036c295b5353fa1d414507e8376d8956f4. MEASURED O embedded, live rough, seed 1987, Tesla T4. Trusted Sit then A, Space, 2, 4, D, A, S, W, H. Fourth ante $10, checked, 4h and 3h became 10d and 10h, called $20. Tens over nines and fives; $170 to $270 with zero left in pot, next ante $30, Help on watch. 35 states verified. No sampled GL faults or context loss. 8,708 browser callback intervals 16.7 ms median, 16.8 p95, 200 max, not delivered frames. B15212 4abee3ed5 GPU 17 nonblank images, 204.60 ms offline median, not FPS. B15194 bb3bb3b99 public signed-out after K: Sal bet tick 1901, Donnie called 2003, mouse moved stack 14, player called 2208, $180 left, pot $70, $800 accounted for.
 - B15211 5c1b432929ff421d54753ada1ecf437d3e12c946. O play build after missing actor inputs and a missing external copy. Third build succeeded. Hostcheck separate --skip-build, 14/14 reported. Recounted site.tsv 124 paths and 143,838,343 bytes. SHA-256 of manifest text e8b5dbdc6d7a660208ceeb777d1bfc84dfb506c15951bac599d26891795ba3cf is separate from siteHash 378bfbfde7118bc53dafba58ed3010da7c6cef3d002048bb6b69d92fc7aa1e9d over paths, newlines and file contents. Both lobby-still.json and lobby-still.png in staged play manifest. B15224 STATED these were the two absent resources in the T4 embedded build, probable explanation only, URLs not recorded. No evidence linking these 404s to cassette load or the public site.
 
@@ -1312,6 +1322,7 @@ none
 
 ## Open items
 
+- Dec 20, 7:45 PM MT. O shop first tap, cassette visibility and dotted smoke in desktop footage. Quest, embedded XR, hosted byte identity and audio unknown or unpassed. B15238 c68b5eed7 lamp test reached 559.999041 mm but 15.979096 mm shown transient intersection. B15244 path error, hold last try. Keep all prior exhausted probes closed. B15214, B15213, stock whole night, parts, determinism, seated stand-ins not rerun. Historical controller timing disagreements, 22 nonverbals and tape.load still open.
 - Dec 20, 7:34 PM MT. Private P exact joined checks and O visitor pending. Physical Quest, host byte identity and embedded XR not passed. Missing URL log on GPU. B15217 fda4872af lighter reacted without a hand signal in five windows. Flat B15218 dd98e221f left acquired but film penetration up to 4.677 mm, right missed. Old controller expectations 2802/3137 conflict with protected nudge then 2837/3141. Keep failures including paid, crowded, broken-cap:152, physical cash, overreach, swap and release. Do not reopen spent cases. 22 nonverbals and tape.load remain. No cosmetic pass, extra credit calls or main gameplay change.
 
 - Dec 20, 7:23 PM MT. Verify one GPU, the device actually used by the game and its readback. Guest draw, payout and O visitor pending. Embedded XR blocked, physical Quest UNKNOWN. Check unserved grips and reactions and whether hands get in the way of holding cards, not a grade. Preserve historical failed probes, including crowded delivery, clipper, lighter, busy shortcut feedback, release and regrip cases. Do not retry spent routes, reopen paid audio or join Sal to main.
@@ -1510,6 +1521,7 @@ none
 
 ## Running jobs
 
+- Dec 20, 7:45 PM MT. Four T4 calls finished, no resubmission. B15229 ap-llxWakWWZY6p3tkmuobEc1 fc-01MAB7CK1RFE2V2NCDM3Z0K57F and B15248 ap-fY8DXRLGxLXGVnoMo3cbOd fc-01MAB7PNY98ZGHY4D29789YCJP (failed visit). B15211 job 15419 exit 0 at 7:45:23 PM. Lead has no build, test or render room, journal 84132 to 9:06:58 PM. B15228 public same tab, B15251 remaining evidence 9/18 min, B15252 12/24 min, B15257 ante wind-up 8/16 min, B15259 paired input check 7/14 min, B15260 read 6/12 min.
 - Dec 20, 7:34 PM MT. B15212 and B15215 finished; B15215 app ap-nX1M4RQ9hkEwBmKJPxsoRI, call fc-01MAB6WCYFSJPVW13P6C00XC74. Report and JPEGs on vr-poker-b15215:/B15215; retained volume can incur storage charges. No deployment. O visitor 15419 to 8:05:12, P shaders 38417 cap 7:40:13, Test 50 28718 cap 7:54:48. B15172 lead journal 84132 lives to 9:06:58 MT. No builds or renders on full lead disk.
 
 - Dec 20, 7:23 PM MT. Lead 84132 PID11605 volatile journal through 9:06:58 PM, earlier 55717 until 7:42. Local storage full, no install/build/test/render. XR emulator 98884 cap 7:33:27, guest 7:37:49, extinguisher 95380 cap 7:38:07, menu 28718 cap 7:54:48. N 27801 done. O package 89001 halted before full checkout for disk reserve, sparse 54430, install/build/host each 60/120 s, visitor 20/40 min. O job-vr-poker-b15212 one T4 in preparation; 4/8 min cold, 3/6 min run, vr-poker-b15212:/B15212/result.json or error.json.
@@ -1724,6 +1736,7 @@ none
 
 ## Running agents
 
+- Dec 20, 7:45 PM MT. Lead; public_seat_verifier to 8:36 PM; night_integration_referee to 9:15 PM; night_package_operator holding O to 9:20 PM; gpu_table_operator to 9:21 PM; grip_fit_engineer, lighter_response_engineer, gate_resolution_referee to 9:30 PM. shop_slide_operator and die_clearance_engineer not working. No extra staff. B15253 to B15255, B15258 read only. At most two renderers per machine; 5 GiB before install, build, test or render.
 - Dec 20, 7:34 PM MT. Lead plus public_seat_verifier, shop_slide_operator, night_integration_referee, night_package_operator, gpu_table_operator, lighter_response_engineer, grip_fit_engineer, gate_resolution_referee. Earlier wager B15213 and clipper B15214 retired. 20 min push, two renderers per machine maximum, 120 min life incl idle, disk floor 5 GiB.
 
 - Dec 20, 7:23 PM MT. Lead plus play_release_referee B15138 through 7:40 PM; die_clearance_engineer B15187 through 7:56; public_seat_verifier B15102/94 through 8:36; shop_slide_operator B15205 rendering; night_integration_referee B15199/15210 through 9:15; night_package_operator B15211 through 9:20; gpu_table_operator B15212 through 9:21. key_turn_engineer B15206, night_cash_reviewer B15207 and film_commit_referee B15189/15200 done. Push within 20 minutes, hard two-hour limit includes idle.
@@ -1999,6 +2012,7 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 20, 7:45 PM MT. Main parent 23a76c1fd3f4d6624afb2e0b8e43d010346291c7, journal and clock only. Unpublished Q lead/join-b15240 7594175b506ef163df656bebf353d59ac9411f7e tree 2a4dcb7516075fd132197d687c687a64f0612870. Lead verified two commits ahead, tests/B15247/loss.test.ts and src/shop/coins.ts only; created and read back lead/join-b15256 42f5bfba2c1fc21cbee7dceb62001478afda92e2 tree 873edbdce95863682f19ebbdee30d4f55c584a30. No Look lock, main product change, live update or extra site.
 - Dec 20, 7:34 PM MT. Main parent 5b7780fd5b3eab63b72632f5d4109f4f44298ef7, clock and journal only. Private P lead/join-b15220 552e08463ec93f41eaee5fa28526944e5fdf09c2 tree 414038c3c8d2931ea3c2ef1e13c60d4833c6a587. First parent O 51cc0f740 then 28da83f36c7db4077033bc0281877bae54f8cd77 and a3783dc55e13914021334831deea31ef38e05cd2. Eleven changed files only. Separate reports 5ac1dea38, 52500f00e, 84f22a050, 13a4816a5, dd98e221f, fda4872af, b9ce77173.
 
 - Dec 20, 7:23 PM MT. Main parent 54a3fd52dd10ea335501de2077b368ffe45d4aaa; clock and journal only. B15198 N e16b8636691474c7525cce8f6398f505594a9e16 parents 78b2c2318, 7fee5641a and 9d4149208. B15209 lead/join-b15209 O 51cc0f74089e92aee776461e6fcd7aab741c9f4b tree cb81ed15d3b496a100dc26964aa9d713e6109cf6 parents N and 4419a94b8. Separate evidence 6b98b2313, 22e7a51fb, 51802efca, efe50e9df, a0d9575f4, 986096172, af874f22a, 22deb06dc.
@@ -2191,6 +2205,7 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Session log
 
+- Dec 20, 7:45 PM MT. Status 1097 tick 7:45:56.551. External refs-rhT8cg 15/15. Public unchanged https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg, release F 3ba0083e4. Six files attached. Next tick for status 7:55:57 to 8:15:56 PM MT. No decision or held alert. 0 of 36 quality hours, 18 reserved. Score and lowest scene unjudged. 25,407 of 25,000 ElevenLabs, 407 over. No new paid calls.
 - Dec 20, 7:34 PM MT. Status 1096 at 7:34:04.456. External approved copy refs-rhT8cg rechecked, 15 manifest rows match, manifest blob 2711c8ef8df9cac46f3d4573daa3ab9b33e768d0. Four images, GPU report and earlier complete preview attached. Next status between 7:44:05 and 8:04:04 PM. No decision, no held alert. Quality time 0/36 h, 18 h reserved; no score. 25,407/25,000 ElevenLabs, 407 over, no new paid use.
 
 - Dec 20, 7:23 PM MT. Status 1095 stamp 7:23:57.405. Rechecked 15 manifest entries outside approved originals, all four JPG and flare movie hashes, dimensions and durations. Six files attached. Quality 0/36 h used, 18 h reserved, no score/lowest. No held notice, no paid calls; 25,407/25,000, 407 over. Build-first instruction continues. Work directly with Brandon.
