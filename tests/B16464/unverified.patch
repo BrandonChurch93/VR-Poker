@@ -1,0 +1,202 @@
+diff --git a/src/scenes/sal/built/cashreach.ts b/src/scenes/sal/built/cashreach.ts
+index c0791f8..2647541 100644
+--- a/src/scenes/sal/built/cashreach.ts
++++ b/src/scenes/sal/built/cashreach.ts
+@@ -14,10 +14,16 @@
+ // busy tick. It reads the target and timing from cashplay.ts.
+ import * as THREE from "three";
+
+-import type { HandsSlice, ManState, ThingsSlice } from "../../../core/world";
++import type { HandsSlice, ManState, Thing, ThingsSlice } from "../../../core/world";
++import { clockNumbers } from "../../../core/config";
+ import { CASH_ARM, cashPoseAt } from "../../men/cashplay";
+ import { gestureFree, handFree } from "../../men/gesture";
+ import { SEATS } from "../../table/layout";
++import { holdPointOf } from "../../table/cards";
++import { kindOf } from "../../table/kinds";
++import { STEPS } from "../../table/handsteps";
++import { answerVariant } from "../puppet/actions";
++import { makeWristGuard } from "./wrist";
+ import type { LinePose } from "../../men/lineplay";
+ import { solveArm } from "../../men/reach";
+
+@@ -42,13 +48,15 @@ const ease = (v: number) => (v <= 0 ? 0 : v >= 1 ? 1 : v * v * (3 - 2 * v));
+
+ type ReachWorld = { readonly men: { readonly Sal: ManState }; readonly things?: Readonly<ThingsSlice>; readonly hands?: Readonly<HandsSlice> };
+
+-// A small preparation, not possession. Require a real release with time
+-// to see it. A short throw may already have hit on its first air frame.
+-// World N shows step N-1: two pictures of rebound before the kept path.
++// Require a real release with time to see it. A short throw may already
++// have hit on its first air frame. World N shows step N-1: two pictures
++// of rebound before the kept path. No extra reach before a confirmed hit.
+ function preparation(world: ReachWorld, tick: number, k: number, pose: LinePose | null) {
+   const state = world.men.Sal, more = world.hands?.more;
+-  if (!more || !world.things?.list || (pose ? state.before?.action !== "idle" || pose.step >= 4
+-    : state.action !== "idle" || !gestureFree(state, tick))) return 0;
++  const idle = !pose && state.action === "idle" && gestureFree(state, tick);
++  const cut = !pose && !idle && tick >= state.actionSince && tick < state.actionSince + 2*k &&
++    state.action !== "sip" && state.action !== "serve";
++  if (!more || !world.things?.list || (!idle && !cut && !pose)) return null;
+   for (const h of [more.left, more.right]) {
+     if (!h?.lastHeld || !(h.letGoAt >= 0 && tick - h.letGoAt >= 3 * k && tick - h.letGoAt <= 15 * k)) continue;
+     const t = world.things.list.find(x => x?.id === h.lastHeld);
+@@ -56,15 +64,27 @@ function preparation(world: ReachWorld, tick: number, k: number, pose: LinePose
+     const d = t.data, hit = d.lastHitTick;
+     if (typeof hit === "number" && hit >= h.letGoAt) {
+       if (d.lastHitOn !== "Sal" || hit - h.letGoAt < 3 * k || !(Number(d.headZ) < -.94)) continue;
+-      if (pose) {
+-        if (t.owner === "Sal" && t.where === "man" && d.keptBy === "Sal" && d.path === true &&
+-            d.keptTick === hit + 2 && state.actionSince === hit + 3)
+-          return 1 - ease((tick - state.actionSince) / (4 * k));
+-      } else if (t.owner === "You" && t.where === "air" && !d.path && tick > hit && tick <= hit + 2 &&
+-                 Math.abs(t.p[0]) < .08 && t.v[1] < 0) return 1;
++      if (idle && t.owner === "You" && t.where === "air" && !d.path && tick > hit && tick <= hit + 2 &&
++          Math.abs(t.p[0]) < .08 && t.v[1] < 0)
++        return { ready: 1, target: t, fade: 1, pose };
++      if (t.owner !== "Sal" || t.where !== "man" || d.keptBy !== "Sal" || d.path !== true || d.keptTick !== hit + 2) continue;
++      const start = hit + 3;
++      // A mandatory order can win the very step of the hand-off, or
++      // interrupt an answer already begun. Reconstruct just the outgoing
++      // reach on the new body's pose; never resume or start an answer.
++      const fromIdle = state.actionSince === start && state.before?.action === "idle";
++      const fromCatch = state.before?.action === "answer" && state.before.variant === answerVariant(CASH_EVENT) &&
++        state.before.since === start && state.befores?.[1]?.action === "idle";
++      if ((pose && fromIdle) || (cut && (fromIdle || fromCatch))) {
++        const sample = cut ? Math.max(start, state.actionSince - 1) : tick;
++        if (sample >= start + 5*k) continue;
++        return { ready: 1 - ease((sample - start) / (4*k)), target: t,
++          fade: cut ? 1 - ease((tick - state.actionSince) / (2*k)) : 1,
++          pose: cut ? cashPoseAt(world, "Sal", sample, k) : pose };
++      }
+       continue;
+     }
+-    if (pose || t.owner !== "You" || t.where !== "air" || d.path || d.keptBy) continue;
++    if (!idle || t.owner !== "You" || t.where !== "air" || d.path || d.keptBy) continue;
+     // Project only the current descending flight to the front of his
+     // seat. Ignore lateral passes and throws falling short of the rail.
+     const [x,y,z] = t.p, [vx,vy,vz] = t.v;
+@@ -72,9 +92,74 @@ function preparation(world: ReachWorld, tick: number, k: number, pose: LinePose
+     const seconds = (SEATS.Sal.at[1] + SEATS.Sal.solidRadius + .03 - z) / vz;
+     const height = y + vy * seconds - 4.905 * seconds * seconds;
+     if (seconds > 0 && seconds < .24 && Math.abs(x + vx * seconds) < .07 && height > .84 && height < 1.03)
+-      return ease((.24 - seconds) / .19);
++      return { ready: ease((.24 - seconds) / .19), target: null, fade: 1, pose };
+   }
+-  return 0;
++  return null;
++}
++
++// Project the *posed* hand onto the stack, not the stack onto the hand.
++// Cache only topology. Both tiers have their own thumb and palm surface.
++function contactFit(root: THREE.Object3D, upper: THREE.Object3D, fore: THREE.Object3D, hand: THREE.Object3D) {
++  const mesh = root.getObjectByName("sal_body") as THREE.SkinnedMesh | undefined;
++  if (!mesh?.isSkinnedMesh) return null;
++  const joints = new Set<number>();
++  hand.traverse(b => joints.add(mesh.skeleton.bones.indexOf(b as THREE.Bone)));
++  const {skinIndex, skinWeight} = mesh.geometry.attributes, skin: number[] = [];
++  for (let i = 0; i < skinIndex.count; i++) {
++    let w = 0;
++    for (let j = 0; j < 4; j++) if (joints.has(skinIndex.getComponent(i,j))) w += skinWeight.getComponent(i,j);
++    if (w > .99) skin.push(i);
++  }
++  const guard = makeWristGuard(root);
++  // One millimetre inside the thin band, so a rounded edge doesn't
++  // merely graze its mathematical bounding plane.
++  const half = new THREE.Vector3(...kindOf("stack").size).multiplyScalar(.5).addScalar(-.001);
++  const box = new THREE.Box3(half.clone().negate(),half);
++  const local = new THREE.Vector3(), nearest = new THREE.Vector3(), inv = new THREE.Quaternion();
++  const offset = (center: THREE.Vector3, bias = new THREE.Vector3()) => {
++    const result = new THREE.Vector3();
++    let best = Infinity;
++    for (const i of skin) {
++      mesh.getVertexPosition(i,local).applyMatrix4(mesh.matrixWorld).add(bias).sub(center).applyQuaternion(inv);
++      box.clampPoint(local,nearest).sub(local);
++      const d = nearest.lengthSq();
++      if (d < best) { best = d; result.copy(nearest); }
++      if (!best) break;
++    }
++    return result.applyQuaternion(inv.clone().invert()).add(bias);
++  };
++  return (t: Thing, tick: number, things: Readonly<ThingsSlice>) => {
++    const rebound = t.where === "air", first = rebound && tick === Number(t.data.lastHitTick) + 1;
++    const center = new THREE.Vector3(...t.p), q = new THREE.Quaternion(...t.q).normalize();
++    if (first) {
++      // One tick of lead from live linear and angular velocities only.
++      const dt = 1 / clockNumbers().tickHz, axis = new THREE.Vector3(...t.w);
++      center.addScaledVector(new THREE.Vector3(...t.v),dt);
++      const speed = axis.length();
++      if (speed) q.premultiply(new THREE.Quaternion().setFromAxisAngle(axis.normalize(),speed*dt));
++    }
++    inv.copy(q).invert();
++    root.updateMatrixWorld(true);
++    const start = hand.getWorldPosition(new THREE.Vector3()), turn = hand.getWorldQuaternion(new THREE.Quaternion());
++    const held = rebound ? new THREE.Vector3(...holdPointOf("Sal")) : center;
++    const previous = things.happened?.find(e => e.id === t.id && e.what === "came_back" && e.on === "Sal");
++    // Of the points on the band prefer one that also leaves his hand
++    // close to the hold. On the first held draw the table still names
++    // the actual take-off point, so bridge the two surfaces there.
++    const home = offset(held);
++    const shift = rebound ? offset(center,home) : previous
++      ? offset(center,offset(new THREE.Vector3(...previous.at),home).lerp(home,.5)) : home;
++    const cap = 1.85 * STEPS.stepMostM; // two inbound ticks, with headroom for the breathing pose
++    for (let i = 0; i < 4 && shift.lengthSq() > 1e-10; i++) {
++      solveArm(upper,fore,hand,start.clone().add(shift.clampLength(0,cap)),turn);
++      guard.apply();
++      const residual = offset(center);
++      if (residual.lengthSq() < 1e-10) break;
++      shift.add(residual);
++    }
++    if (first) solveArm(upper,fore,hand,start.lerp(hand.getWorldPosition(local),.5),
++      turn.slerp(hand.getWorldQuaternion(new THREE.Quaternion()),.5));
++  };
+ }
+
+ /** The pose of his right hand for the stack he caught while his answer to it plays, or null. */
+@@ -104,6 +189,7 @@ export const makeCashReach = (root: THREE.Object3D, k: number) => {
+   const axis = new THREE.Vector3(), pole = new THREE.Vector3(), bend = new THREE.Vector3();
+   const from = new THREE.Vector3(), local = new THREE.Vector3(), turn = new THREE.Quaternion();
+   const parent = new THREE.Quaternion(), room = new THREE.Quaternion();
++  let fit: ReturnType<typeof contactFit> | undefined;
+   const aim = (bone: THREE.Object3D, origin: THREE.Vector3, end: THREE.Object3D, target: THREE.Vector3) => {
+     end.getWorldPosition(from).sub(origin).normalize();
+     turn.setFromUnitVectors(from, local.subVectors(target, origin).normalize());
+@@ -113,18 +199,22 @@ export const makeCashReach = (root: THREE.Object3D, k: number) => {
+     bone.updateMatrixWorld(true);
+   };
+   return (world: ReachWorld, tick: number): boolean => {
+-    const pose = salCashPoseAt(world, tick, k);
++    const answer = salCashPoseAt(world, tick, k);
+     const state = world.men.Sal;
+     if (!upper?.parent || !fore?.parent || !hand || !pad || !handFree(state, "R")) return false;
+-    const ready = preparation(world, tick, k, pose);
++    const approach = preparation(world, tick, k, answer);
++    const ready = approach?.ready ?? 0, pose = approach?.pose ?? answer;
+     const share = pose?.R.share ?? 0;
+     if (!(share > 0 || ready > 0)) return false;
++    const fading = approach && !answer && approach.target?.where === "man";
++    const base = fading ? hand.getWorldPosition(new THREE.Vector3()) : null;
++    const baseQ = fading ? hand.getWorldQuaternion(new THREE.Quaternion()) : null;
+
+     // His other hand's inward flourish (answer keys 19–30) crosses
+     // the catch, then retreats 98 mm in a step. Keep a quarter of that
+     // excursion from its resting side. The glass still gets the last say.
+     const step = Math.floor((tick - state.actionSince) / k);
+-    if (pose && left && leftUpper && leftFore && handFree(state, "L") && step >= 19 && step <= 30) {
++    if (answer && left && leftUpper && leftFore && handFree(state, "L") && step >= 19 && step <= 30) {
+       root.worldToLocal(left.getWorldPosition(goal));
+       const inward = Math.max(0, .34 - goal.x) * .75;
+       if (inward > 0) {
+@@ -179,6 +269,12 @@ export const makeCashReach = (root: THREE.Object3D, k: number) => {
+     elbow.copy(shoulder).addScaledVector(axis, along).addScaledVector(bend, Math.sqrt(Math.max(0, a * a - along * along)));
+     aim(upper, shoulder, fore, elbow);
+     aim(fore, elbow, pad, goal);
++    if (approach?.target && world.things) {
++      if (fit === undefined) fit = contactFit(root,upper,fore,hand);
++      fit?.(approach.target,tick,world.things);
++      if (base && baseQ) solveArm(upper,fore,hand,base.lerp(hand.getWorldPosition(local),approach.fade),
++        baseQ.slerp(hand.getWorldQuaternion(turn),approach.fade));
++    }
+     return true;
+   };
+ };

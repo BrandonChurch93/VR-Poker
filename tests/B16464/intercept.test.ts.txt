@@ -1,0 +1,193 @@
+// Start with B16445's unmodified mouse input. A second set of histories
+// pushes one mandatory order through the puppet's real inbox. Those cuts
+// are stress cases, not claims of showdowns in the recorded hand.
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { beforeAll, expect, it, vi } from "vitest";
+import * as THREE from "three";
+import { eyesFovDegrees, gameViews } from "../../src/capture/views";
+import { startNight } from "../../src/capture/worldtake";
+import { clockNumbers, config } from "../../src/core/config";
+import type { World } from "../../src/core/world";
+import { sub } from "../../src/hands/math";
+import { mouseHands } from "../../src/hands/sources/mouse";
+import { tablePort } from "../../src/hands/table-port";
+import { seatSal } from "../../src/scenes/sal/built/man";
+import * as layer from "../../src/scenes/sal/built/cashreach";
+import { makeCashReach as parentReach } from "./parent";
+import { RIGHT_CLEAR_CUSHION_M } from "../../src/scenes/sal/built/sip";
+import { joinFromDisk } from "../../src/scenes/sal/built/testing";
+import { WRIST_LIMITS } from "../../src/scenes/sal/built/wrist";
+import { kindOf } from "../../src/scenes/table/kinds";
+import { readTheList } from "../../src/sound/testing/listread";
+
+const id = "stack.You.14", clock = clockNumbers();
+const k = Math.round(clock.tickHz / clock.puppetStepHz);
+const half = new THREE.Vector3(...kindOf("stack").size).multiplyScalar(.5);
+const box = new THREE.Box3(half.clone().negate(), half);
+const due = "call for the cards";
+const histories = new Map<number, World[]>();
+
+beforeAll(async () => {
+  // Only the prefix of relative imports differs from the pinned module.
+  const src=readFileSync("tests/B16464/parent.ts","utf8").replaceAll('from "../../src/scenes/sal/built/', 'from "');
+  assert.equal(createHash("sha1").update("blob "+Buffer.byteLength(src)+"\0").update(src).digest("hex"),
+    "c0791f85ded94df206bd8f83ee9cb802ff1c3540");
+  await readTheList();
+  for (const cut of [0, 640, 644, 648, 652, 656, 660, 664]) {
+    const n = startNight({ preset: "night.later", mode: "live", seed: 16422, byHands: true, autoplay: false });
+    const { aim, from } = gameViews["room.v1"], aspect = 16 / 9;
+    const mouse = mouseHands(config, tablePort, { ahead: sub(aim, from), aspect, fovDegrees: eyesFovDegrees(config, aspect) });
+    n.setSource(mouse);
+    const point = (tick: number, x: number, y: number) =>
+      mouse.push(tick, { type: "move", x: x / 640 - 1, y: 1 - y / 360 });
+    point(412,389.268310546875,588.4043579101562);
+    point(458,389.268310546875,588.4043579101562);
+    mouse.push(458,{type:"down"});
+    point(548,653.4713745117188,264.27691650390625);
+    for (const down of [true,false]) mouse.push(594,{type:"key",code:"KeyT",down,shift:down});
+    point(594,653.4713745117188,264.27691650390625);
+    mouse.push(594,{type:"up"});
+    const w = n.engine.world, frames: World[] = [];
+    n.engine.step(627);
+    while (w.tick < 675) {
+      if (w.tick + 1 === cut) w.men.Sal.inbox.push({action:due, must:true});
+      n.engine.step(1);
+      if (w.tick === cut) assert.equal(w.men.Sal.action, due);
+      if (w.tick === 646) assert(w.things.happened.some(e=>e.what==="hit" && e.on==="Sal" && e.id===id));
+      if (w.tick === 647) assert(w.game.happenings.some(e=>e.kind==="money_spent" && e.to==="Sal" && e.what==="hands.cash:"+id));
+      if (w.tick === 648) {
+        const t = w.things.list.find(t=>t.id===id)!;
+        assert.deepEqual([t.owner,t.data.keptTick,t.data.keptLeaves],["Sal",647,735]);
+        assert.deepEqual(w.sound.events.filter(e=>e.id==="catch.palm").map(e=>[e.tick,e.at]),[[647,t.p]]);
+      }
+      if (!cut || w.tick >= cut - 1 && w.tick <= cut + 2*k) frames.push(structuredClone(w));
+    }
+    histories.set(cut, frames);
+  }
+},120000);
+
+const vec = () => new THREE.Vector3();
+const mm = (n:number) => Math.round(n * 1e6) / 1000;
+const xyz = (p:THREE.Vector3) => p.toArray().map(mm);
+for (const tier of ["rough","film"] as const) it(tier + " meets both sides of the catch without a snap", async () => {
+  const left=new Map<string,string>();
+  const original=layer.makeCashReach;
+  for (const version of ["parent","candidate"]) {
+  const baseline=version==="parent";
+  const spy=baseline ? vi.spyOn(layer,"makeCashReach").mockImplementation(parentReach) : null;
+  const man = await joinFromDisk(tier, {stepped:false}).finally(()=>spy?.mockRestore());
+  try {
+    assert.equal(layer.makeCashReach,original);
+    seatSal(man,config);
+    const mesh = man.root.getObjectByName("sal_body") as THREE.SkinnedMesh;
+    const { position, skinIndex, skinWeight } = mesh.geometry.attributes;
+    const wrist = man.root.getObjectByName("hand_R")!;
+    const bones:THREE.Object3D[] = [];
+    wrist.traverse(b=>{ if ((b as THREE.Bone).isBone) bones.push(b); });
+    const leftWrist=man.root.getObjectByName("hand_L")!;
+    const leftBones:THREE.Object3D[]=[];
+    leftWrist.traverse(b=>{ if ((b as THREE.Bone).isBone) leftBones.push(b); });
+    const tips = bones.filter(b=>/_3_R$/.test(b.name));
+    const set = new Set(bones.map(b=>mesh.skeleton.bones.indexOf(b as THREE.Bone)));
+    const skin:number[] = [];
+    for(let i=0;i<position.count;i++) {
+      let sum=0;
+      for(let j=0;j<4;j++) if(set.has(skinIndex.getComponent(i,j))) sum+=skinWeight.getComponent(i,j);
+      if(sum>.5) skin.push(i);
+    }
+    assert(tips.length>=4 && skin.length>0);
+    const skinSet=new Set(skin), index=mesh.geometry.index;
+    const triangles:number[][]=[];
+    for(let i=0;i<(index?.count??position.count);i+=3) {
+      const tri=[i,i+1,i+2].map(j=>index?index.getX(j):j);
+      if(tri.every(j=>skinSet.has(j))) triangles.push(tri);
+    }
+    assert(triangles.length>0);
+    const points = () => [...bones.map(b=>vec().setFromMatrixPosition(b.matrixWorld)),
+      ...tips.map(b=>vec().set(0,WRIST_LIMITS.fingertipOffsetM,0).applyMatrix4(b.matrixWorld))];
+    for (const [cut,history] of histories) {
+      const frames=structuredClone(history);
+      const samples:THREE.Vector3[][]=[];
+      let max=0, seek=0, maxHold=0, minGlass=Infinity, minMoney=Infinity, minHands=Infinity;
+      let prevHold:THREE.Vector3|undefined;
+      for (const w of frames) {
+        const tick=w.tick, t=w.things.list.find(t=>t.id===id)!;
+        const {order}=man.drawAt(w,tick);
+        man.root.updateMatrixWorld(true);
+        mesh.skeleton.update();
+        const p=points(), prev=samples.at(-1);
+        const hold=man.body.holds.L.getWorldPosition(vec());
+        if(prevHold) maxHold=Math.max(maxHold,hold.distanceTo(prevHold));
+        prevHold=hold;
+        const l=[...leftBones.map(b=>vec().setFromMatrixPosition(b.matrixWorld)),
+          ...leftBones.filter(b=>/_3_L$/.test(b.name)).map(b=>vec().set(0,WRIST_LIMITS.fingertipOffsetM,0).applyMatrix4(b.matrixWorld))];
+        const key=cut+":"+tick, signature=createHash("sha256").update(JSON.stringify([...l,hold])).digest("hex");
+        if(baseline) left.set(key,signature); else expect.soft(signature,"left "+key).toEqual(left.get(key));
+        for(const a of p) for(const b of l) minHands=Math.min(minHands,a.distanceTo(b));
+        const angles=new THREE.Euler().setFromQuaternion(wrist.quaternion,"YXZ");
+        if(!baseline) {
+          expect.soft(Math.abs(angles.x)*180/Math.PI).toBeLessThanOrEqual(WRIST_LIMITS.flexMaxDeg+.001);
+          expect.soft(angles.z*180/Math.PI).toBeGreaterThanOrEqual(-WRIST_LIMITS.radialMaxDeg-.001);
+          expect.soft(angles.z*180/Math.PI).toBeLessThanOrEqual(WRIST_LIMITS.ulnarMaxDeg+.001);
+        }
+        const moves=p.map((v,i)=>prev ? v.distanceTo(prev[i]) : 0);
+        const step=Math.max(...moves);
+        max=Math.max(max,step);
+        samples.push(p);
+        const c=vec().fromArray(t.p), q=new THREE.Quaternion(...t.q), inv=q.clone().invert();
+        const u=vec(), v=vec(), near=vec(), push=vec();
+        const g=w.things.list.find(x=>x.id==="glass.Sal")!;
+        const props=w.things.list.filter(x=>x.where==="table"&&(x.id==="roll.Sal.0"||x.kind==="stack"&&x.owner==="Sal"))
+          .map(x=>({p:vec().fromArray(x.p),q:new THREE.Quaternion(...x.q).invert(),size:kindOf(x.kind).size,roll:x.kind==="roll"}));
+        assert(props.length>0 && g.where==="table");
+        let gap=Infinity;
+        for(const i of skin) {
+          mesh.getVertexPosition(i,v).applyMatrix4(mesh.matrixWorld);
+          minGlass=Math.min(minGlass,Math.max(Math.hypot(v.x-g.p[0],v.z-g.p[2])-.039,Math.abs(v.y-g.p[1])-.0425));
+          for(const prop of props) {
+            u.copy(v).sub(prop.p).applyQuaternion(prop.q);
+            const [x,y,z]=prop.size;
+            minMoney=Math.min(minMoney,Math.max(Math.abs(u.y)-y/2,
+              prop.roll ? Math.hypot(u.x,u.z)-x/2 : Math.max(Math.abs(u.x)-x/2,Math.abs(u.z)-z/2)));
+          }
+          u.copy(v).sub(c).applyQuaternion(inv);
+          const d=box.distanceToPoint(u);
+          if(d<gap) {
+            gap=d;
+            near.copy(v);
+            box.clampPoint(u,push).sub(u).applyQuaternion(q);
+          }
+        }
+        const s=w.men.Sal;
+        console.log("INTERCEPT "+JSON.stringify({version,tier,cut,tick,action:s.action,since:s.actionSince,order,left:signature,
+          gap:mm(gap),step:mm(step),wrist:mm(moves[0]),nearest:xyz(near),correction:xyz(push),
+          center:xyz(c),q:t.q,points:p.map(xyz),names:tick===647?bones.map(b=>b.name):undefined,
+          before:s.before,inbox:s.inbox,held:w.hands.more.left.lastHeld}));
+        if (!cut && (tick===647 || tick===648)) {
+          const local=(i:number)=>mesh.getVertexPosition(i,vec()).applyMatrix4(mesh.matrixWorld).sub(c).applyQuaternion(inv);
+          const crossing=triangles.filter(([a,b,d])=>box.intersectsTriangle(new THREE.Triangle(local(a),local(b),local(d))));
+          console.log("CONTACT "+JSON.stringify({version,tier,tick,triangles:crossing.length,first:crossing[0],gap:mm(gap)}));
+          if(baseline) assert.equal(crossing.length,0);
+          else expect.soft(crossing.length,"contact at "+tick).toBeGreaterThan(0);
+        }
+      }
+      for(let i=frames.length-1;i>=0;i--) {
+        man.drawAt(frames[i],frames[i].tick);
+        man.root.updateMatrixWorld(true);
+        points().forEach((p,j)=>{ seek=Math.max(seek,p.distanceTo(samples[i][j])); });
+      }
+      console.log("BOUND "+JSON.stringify({version,tier,cut,max:mm(max),maxHold:mm(maxHold),minHands:mm(minHands),minGlass:mm(minGlass),minMoney:mm(minMoney),seek}));
+      expect.soft(seek,"seek "+cut).toBeLessThan(1e-6);
+      if(!baseline) {
+        expect.soft(max,"step including cut "+cut).toBeLessThanOrEqual(.060);
+        expect.soft(maxHold,"left hold including cut "+cut).toBeLessThanOrEqual(.060);
+        expect.soft(minHands).toBeGreaterThanOrEqual(WRIST_LIMITS.handClearanceM);
+        expect.soft(minMoney).toBeGreaterThanOrEqual(RIGHT_CLEAR_CUSHION_M);
+        expect.soft(minGlass).toBeGreaterThanOrEqual(0);
+      }
+    }
+  } finally { man.dispose(); }
+  }
+},120000);
