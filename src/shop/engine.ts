@@ -297,7 +297,7 @@ export class ShopEngine {
   readonly temper: TemperState;
   readonly raisedEvents: RaisedShopEvent[] = [];
   readonly sounds: ShopSoundHook[] = [];
-  // Only the placement lookup needs the ID. Neither hooks nor sound events serialize it.
+  private readonly dartImpact = new WeakMap<ShopSoundHook, Vec3>();
   private readonly noiseThing = new WeakMap<ShopSoundHook, string>();
   private readonly noiseSpeed = new WeakMap<ShopSoundHook, number>();
   /** Spends queued for the game's `spend` input (`src/game/game.ts:1112`), drained into `world.shop.spends` by `syncWorld`. */
@@ -985,14 +985,14 @@ export class ShopEngine {
    * dropped, the extinguisher set down): asked for on this tick from the thing, like the sounds of a use. No event,
    * no temper, nothing spent.
    */
-  heardNoise(id: HeardNoise["id"], source: HeardNoise["source"], thing?: string, speed?: number): void {
+  heardNoise(id: HeardNoise["id"], source: HeardNoise["source"], thing?: string, speed?: number, impact?: Vec3): void {
     this.sounds.push({ id, tick: this.ensureValidTick(), source });
     const hook = this.sounds[this.sounds.length - 1]!;
     if (speed !== undefined) this.noiseSpeed.set(hook, speed);
     if (thing && (id === "spray.shake" || id === "drop.can_floor" || id === "ext.down" ||
         id === "ball.floor" || id === "ball.table" || id === "ball.wall")) this.noiseThing.set(hook, thing);
+    if (source === "floor" && Array.isArray(impact) && isFiniteVec3(impact)) this.dartImpact.set(hook, [...impact]);
   }
-
   /**
    * The darts of this tick (src/shop/stuck.ts, sticksStep). `ask`: bought darts that hit the wall, a crate or the
    * rail hard and straight enough: named to the table in world.shop.usedUp on this tick. `stuck`: the ones asked on
@@ -2053,14 +2053,14 @@ export class ShopEngine {
       const flare = (s.id === "flare.burn" || s.id === "flare.strike") && shop.flare?.thing;
       const atFlare = flare && world.things.list.some(t => t.id === flare && t.kind === "flare")
         ? THING_SOURCE + flare : null;
-      // A shake or landing is a snapshot, not a moving voice. With no surviving
-      // matching thing, leave the original kind and its ordinary fallback alone.
+      // A floor dart can move after impact in the same tick. Never follow it or replace its "floor" source.
+      const impact = this.dartImpact.get(s);
       const heard = this.noiseThing.get(s);
       const one = heard && world.things.list.find(t => t.id === heard);
       const atNoise = one && one.kind === s.source && one.where !== "away" && isFiniteVec3(one.p)
         ? THING_SOURCE + one.id : null;
       const placement = resolveSoundPlacement(atFlare ?? atNoise ?? s.source, world, this.config);
-      let at = placement.at;
+      let at = impact ? clampInRoom(impact, placement.at) : placement.at;
       const pat = s.id === "hit.pat" && patContact(s);
       if (pat) at = clampInRoom(pat.at, at);
       // Both tonic one-shots belong on the scalp. The shop steps after the men:
