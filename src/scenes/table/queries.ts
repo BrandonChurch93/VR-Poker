@@ -3,7 +3,9 @@
 // knock on the felt, a push over the felt, and putting a thing back. Nothing here keeps anything of its own:
 // every answer is read from the list it is given.
 import type { ClockNumbers } from "../../core/tick";
-import type { HandInput, ManState } from "../../core/world";
+import type { HandInput, Inputs, ManState, World } from "../../core/world";
+import { sight } from "./acts";
+import { layAt, isLow } from "./things";
 import { indexClearOfWrap } from "../../hands/system";
 import { checkSide, reserveSide, sideFree, sideThrow } from "./side-reach";
 import type { HandSide, HandState, Pose, Quat, Thing, ThingHappening, ThingsSlice, Vec3 } from "../../core/world";
@@ -1398,7 +1400,7 @@ export const comeBack = (things: ThingsSlice, t: Thing, tick: number, clock: Clo
   let man = by ?? MEN[0];
   if (!by) for (const m of MEN) if (hyp2(from[0] - SEATS[m].at[0], from[2] - SEATS[m].at[1]) < hyp2(from[0] - SEATS[man].at[0], from[2] - SEATS[man].at[1])) man = m;
   const hold = grip ?? holdPointOf(man);
-  const guide = t.where === "table" && (t.kind === "ranking_card" || t.kind === "house_card");
+  const guide = (t.where === "table" || t.where === "floor") && isLow(t.kind);
   // A dealt card can cross the rail while still held. By the time it settles on the
   // floor, §7's clock is already running: throw it back on pickup, without a new wait.
   const floorCard = t.where === "floor" && isFree(t) && isCard(t) && t.owner === "You" && t.data.seat === "You" &&
@@ -1458,10 +1460,49 @@ function clearStackExit(t: Thing): void {
   delete t.data.stackHeldUntil;
 }
 
+type GuideView = { world: World; inputs: Inputs };
+
+// No ordinary reach cutoff: only exclude a seated man if even a full
+// standing body's length from his seat falls short of the nearest edge.
+// Uncertain cases keep the ordinary handback. No pending claim survives
+// a new grip: read the live piece, place and both eye samples every tick.
+function farGuide(t: Thing, things: ThingsSlice, view?: GuideView): "ordinary" | "wait" | "home" {
+  if (t.where !== "floor" || !isLow(t.kind) || t.id !== t.kind) return "ordinary";
+  if (t.owner !== "You" || t.data.takeSince != null || t.data.scripted || t.data.script || t.data.jolt != null) return "wait";
+  const radius = hyp3(...kindOf(t.kind).size) / 2;
+  const { vinceStandingM, heightsRelativeToVince } = config.seat;
+  if (insideReach([t.p[0], t.p[2]]) || footprintOf(t).some(insideReach) || MEN.some(m =>
+    hyp2(t.p[0] - SEATS[m].at[0], t.p[2] - SEATS[m].at[1]) <= vinceStandingM * heightsRelativeToVince[m] + radius
+  )) return "ordinary";
+  const home = homeOf(things, t);
+  if (!home || !view) return "wait";
+  const { world, inputs } = view;
+  const [x, z] = home.at;
+  const y = TABLE.feltY + halfOf(t);
+  const fov = inputs.headsetField ? undefined : inputs.desktopFovYDegrees;
+  for (const head of [inputs.head, world.hands.head]) {
+    const seen = sight(head, fov);
+    if (!seen?.outside(...t.p, radius) || !seen.outside(x, y, z, radius)) return "wait";
+  }
+  for (const side of ["left", "right"] as const) {
+    const hand = world.hands[side];
+    if (hand.holds === t.id || inputs.hands[side]?.holds === t.id) return "wait";
+  }
+  const outline = shapeAt(kindOf(t.kind), x, z, yawOf(home.q));
+  for (const g of things.list) {
+    if (!g || g === t || g.where === "away") continue;
+    if (g.id === t.id || (g.p[1] + halfOf(g) >= TABLE.feltY && g.p[1] - halfOf(g) <= y + halfOf(t) &&
+        gapBetween(outline, footprintOf(g)) < REST_CLEAR_M)) return "wait";
+  }
+  // No man's came_back cue: nobody touched it. Reuse the original thing.
+  layAt(things, t, x, z, home.q);
+  return "home";
+}
+
 /** A settled guide beyond the player's reach is as lost as one on the floor.
  * Deliberately not a distance rule for other things on the felt: cards, money
  * and keys can all be valid plays, and seats across the table own pieces too. */
-export const bringBackStrays = (things: ThingsSlice, tick: number, clock: ClockNumbers, sweep: "felt" | "floor" | "both" = "both", vince?: ManState): string[] => {
+export const bringBackStrays = (things: ThingsSlice, tick: number, clock: ClockNumbers, sweep: "felt" | "floor" | "both" = "both", vince?: ManState, view?: GuideView): string[] => {
   const back: string[] = [];
   for (const t of things.list) {
     if (!t) continue;
@@ -1501,7 +1542,8 @@ export const bringBackStrays = (things: ThingsSlice, tick: number, clock: ClockN
     } else if (sweep === "floor" || t.where !== "table" || (t.kind !== "house_card" && t.kind !== "ranking_card")
       || t.owner !== "You" || !t.asleep || insideReach([t.p[0], t.p[2]])) continue;
     if (!t.asleep || !isFree(t) || !alwaysComesBack(t)) continue;
-    if (comeBack(things, t, tick, clock)) back.push(t.id);
+    const guide = farGuide(t, things, view);
+    if (guide === "home" || (guide === "ordinary" && comeBack(things, t, tick, clock))) back.push(t.id);
   }
   return back;
 };
