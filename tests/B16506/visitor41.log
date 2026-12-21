@@ -1,0 +1,45 @@
+B16506 single visit. Estimate 12min cap 24min. 60Hz stepped, SwiftShader, 1280x720. Stock browser mute. No rebuild.
+Mon Dec 21 14:51:30 UTC 2026
+541025070cc6a5d6221ebb0f90a54273f810b110
+b9f0f3fdc04ac01bb34061644756dde21c1facc7
+{
+  ok: true,
+  why: '',
+  tree: { commit: '541025070cc6a5d6221ebb0f90a54273f810b110', changes: '' },
+  stamp: {
+    lobbyStill: true,
+    made: 'Dec 21, 2026, 7:50 AM MT',
+    commit: '541025070cc6a5d6221ebb0f90a54273f810b110',
+    changes: '',
+    index: 'da8239cdd97b183cb420a699424ebb9802ef4ba37593ec628067c99bedc8bee2',
+    embedded: false
+  }
+}
+Free 16719007744 bytes, projected 2 GiB + 5 GiB reserve
+node tools/visitor.mjs --seed 41 --hand 1 --every 180 --again --out out/work/B16506
+Mon Dec 21 14:51:31 UTC 2026
+visitor: http://127.0.0.1:40613/?seed=41 (this tree at 5410250, its dist as `npm run -s build` left it (Dec 21, 2026, 7:50 AM MT) and served from this machine: not the live address)
+  first view after 8.9 s, seated after 21 s (measures of this machine); seed 41
+  tick   3930  ante: ante: 1 stack carried past the line (stack.You.14)
+  tick   5293  before_draw: call: 1 stack carried past the line (stack.You.12)
+  tick   6218  after_draw: keep all five: Space knocks with the free hand while the other holds the cards
+  tick   7522  after_draw: call: 2 stacks carried past the line (stack.You.13, stack.You.10)
+  tick   8165  showdown: show: the cards turned face up with F and laid on the felt
+  tick   8905  ante: the hand is over: hand 2 has started
+  tick   9087  the help on the watch: W, then H: the help is open
+  tick   9999  after the leaving: 690 ticks of farewell stepped; game.over true, the page seated: false
+  tick   9999  leaving: L held for 2.2 s with the help open: the night is over (left); the page shows "Sit down" again
+  again: the page kept {"version":1,"nightsPlayed":1,"lastNightBust":false,"heard":["D1.m02"]} when the night ended; its memory was written 1 time from the load to then
+  again: "Sit down" pressed in the same page: seated, night 2, first line E3.04 (E3.m01, Donnie) after 5 ticks
+  again: the page loaded anew in the same browser (kept there: {"version":1,"nightsPlayed":1,"lastNightBust":false,"heard":["D1.m02"]}), "Sit down" pressed: seated, night 2, first line E3.04 (E3.m01, Donnie) after 5 ticks
+  again: no fault; stills out/work/B16506/again.png, out/work/B16506/reloaded.png
+  the hand: ante, call, keep all five, call, show; ticks 12 to 8905; ended by showdown, won by You
+  money: 800 dollars before, 800 after: the same sum
+  keys pressed: Space, KeyF, KeyW, KeyH, KeyL; keys that name a move outright (A, B, D, S, Y, 1 to 5): none
+  page errors: 0
+  the page says of what it draws: {"built":["sal","vince","donnie"],"fellBack":[],"flagged":0,"standIns":23,"registerKnown":true,"continuing":true}
+  clip: out/work/B16506/hand.mp4, 36 pictures, no two nearer than 180 ticks, shown 0.3333333333333333 a second (a record of the pass, not a film)
+  stills: out/work/B16506/first.png, out/work/B16506/seated.png, out/work/B16506/end.png, out/work/B16506/help.png, out/work/B16506/left.png; state: out/work/B16506/state.before.json, out/work/B16506/state.after.json
+visitor: PASS, a visit from sitting down to leaving, with one whole hand by mouse hands and the help on the watch, was played at a build served from this machine (not the live address).
+Visitor exit 0
+Mon Dec 21 15:05:00 UTC 2026
