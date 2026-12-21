@@ -1,0 +1,50 @@
+
+ RUN  v4.1.12 /home/user/workspace/intercept
+
+stdout | tests/B16554/stream.test.ts > live: a flowing purchase taken by Vince ends once, never starts from his custody or the idle spare
+{"t":31,"what":"game","data":{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"whiskey_bottle","tick":31,"hand":0}}
+{"t":849,"what":"served","data":["bought.1","whiskey_bottle",750]}
+{"t":912,"what":"game","data":{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"whiskey_bottle","tick":912,"hand":1}}
+{"t":1444,"what":"served","data":["bought.2","whiskey_bottle",750]}
+{"t":1655,"what":"floor//false/true/false","data":{"p":[0.352,0.14,0.86],"ml":750,"spare":750}}
+{"t":1732,"what":"hand/left/false/false/false","data":{"p":[0.352,0.14,0.86],"ml":750,"spare":750}}
+{"t":1905,"what":"sound","data":{"tick":1905,"action":"play","id":"liquid.poured","kind":"sound","at":[-0.39999999999999997,0.74,0],"source":"Vince","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}}
+{"t":1905,"what":"sound","data":{"tick":1905,"action":"play","id":"pour.stream","kind":"sound","at":[-0.6079848,1.3722388,0.1219108],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"pour.stream","offsetTicks":0,"fadeTicks":3}}
+{"t":1905,"what":"hand/left/true/false/false","data":{"p":[-0.6079848,1.3722388,0.1219108],"ml":749.2085941292486,"neck":0.014724226713393325,"pourTick":1905,"spare":750}}
+{"t":1942,"what":"hand/left/false/false/false","data":{"p":[-0.6098344,1.3725291,0.1198783],"ml":734.4843674158552,"neck":0,"pourTick":1941,"spare":750}}
+{"t":1956,"what":"sound","data":{"tick":1956,"action":"stop","id":"pour.stream","kind":"sound","at":null,"source":null,"gain":0,"take":0,"rate":1,"loop":false,"key":"pour.stream","offsetTicks":0,"fadeTicks":3}}
+{"t":1956,"what":"sound","data":{"tick":1956,"action":"play","id":"pour.end","kind":"sound","at":[-0.6097662,1.3726678,0.1198972],"source":"thing:bought.2","gain":0.37715,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}}
+{"t":2111,"what":"take","data":{"taken":["bought.2"],"kept":[{"id":"bought.2","man":"Vince","since":2111,"away":false,"source":[-0.6096489,1.3729447,0.1199295],"p":[-0.45872514480183546,0.79,-0.3212028043565858],"slot":0}],"held":true,"running":false,"neck":0,"ml":734.4843674158552}}
+
+ ❯ |unit| tests/B16554/stream.test.ts (1 test | 1 failed) 4352ms
+   × live: a flowing purchase taken by Vince ends once, never starts from his custody or the idle spare 4351ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16554/stream.test.ts > live: a flowing purchase taken by Vince ends once, never starts from his custody or the idle spare
+AssertionError: NOT TRIGGERED: no held stream at confiscation: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ step tests/B16554/stream.test.ts:89:107
+     87|       taken = t;
+     88|       frozen = ml(b);
+     89|       expect(held && running && Number(b.data.neck) > 0, "NOT TRIGGERE…
+       |                                                                                                           ^
+     90|     }
+     91|     if (b.where === "away") {
+ ❯ through tests/B16554/stream.test.ts:104:46
+ ❯ tests/B16554/stream.test.ts:124:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  15:10:18
+   Duration  8.73s (transform 3.39s, setup 0ms, import 4.21s, tests 4.35s, environment 0ms)
+
