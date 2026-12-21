@@ -421,13 +421,16 @@ const brushTrack = (take, row, cfg) => {
 };
 
 const { motorPlay, motorPlace } = await fromSrc("sound", "clipper.ts");
+const { placeOf } = await fromSrc("sound", "places.ts");
+const cuttingMan = (name) => name === "Sal" || name === "Vince" || name === "Donnie";
 
 // Only the slice keys and soundLogOf's ticks are local. Shop records and
-// receipts retain night ticks. Seek both changed-only streams independently.
-const motorTrack = (take, row) => {
+// receipts retain night ticks. Seek changed-only streams independently.
+const clipperTrack = (take, row, cfg) => {
   const { startTick, ticks, slices } = take;
+  const cutting = row.id === "clip.cut";
   const since = startTick + row.tick;
-  if (!motorPlay(row) || !Number.isSafeInteger(startTick) || startTick < 0 ||
+  if (!Number.isSafeInteger(startTick) || startTick < 0 ||
       !Number.isSafeInteger(row.tick) || !Number.isSafeInteger(since) || since < 0 ||
       !Number.isSafeInteger(ticks) || row.tick >= ticks) return null;
   const first = Math.max(0, row.tick + 1);
@@ -445,9 +448,29 @@ const motorTrack = (take, row) => {
     };
   };
   const shop = reader(slices.shop);
-  if (!shop || shop(first)?.clipperMotor?.since !== since) return null;
+  if (!shop) return null;
   const things = reader(slices.things);
   if (!things) return null;
+  const hands = cutting && reader(slices.hands);
+  // Apply the motor's receipt and physical ownership checks to the cutting
+  // tool, not to the (possibly different) tool supplying the motor sound.
+  const seat = (i, state) => {
+    const cut = state?.clipperCut;
+    if (cut?.since !== since || !cuttingMan(cut.man)) return null;
+    const held = things(i), grips = hands(i);
+    if (!motorPlace(since, startTick + i, { bought: state.bought, clipperMotor: cut }, held)) return null;
+    const side = held.list.find(t => t?.id === cut.thing).heldBy;
+    if (grips?.[side]?.holds !== cut.thing ||
+        grips[side === "left" ? "right" : "left"]?.holds === cut.thing) return null;
+    return placeOf("seat:" + cut.man, { hands: grips, shop: state, things: held }, cfg);
+  };
+  const initial = shop(first);
+  if (cutting) {
+    // A play carried in from before the take may already have changed hands.
+    const origin = placeOf("seat:" + row.source, {}, cfg);
+    if (!origin || !origin.every((x, i) => x === row.at[i]) || !hands || !seat(first, initial) ||
+        (row.tick >= 0 && initial.clipperCut.man !== row.source)) return null;
+  } else if (initial?.clipperMotor?.since !== since) return null;
   let last = row.at, through = first - 1, closed = false;
   return {
     // No set is part of this protocol. Never bind to a source from a stray row.
@@ -456,7 +479,11 @@ const motorTrack = (take, row) => {
       const until = Math.min(t, ticks, endTick === null ? ticks : endTick - 1);
       while (!closed && through < until) {
         const i = ++through, state = shop(i);
-        if (state?.clipperMotor?.since !== since) closed = true;
+        if (cutting) {
+          const at = seat(i, state);
+          if (!at) closed = true;
+          else last = at;
+        } else if (state?.clipperMotor?.since !== since) closed = true;
         else last = motorPlace(since, startTick + i, state, things(i)) ?? last;
       }
       return last;
@@ -619,7 +646,12 @@ export const sourceTrackOf = (take, cfg = null) => {
     }
     if (row.id === "shop.slide") return deliveryTrack(take, row, valid);
     if (row.id === "felt.brush") return brushTrack(take, row, cfg ??= config());
-    if (row.id === "clip.buzz") return motorTrack(take, row);
+    if (row.id === "clip.buzz") return motorPlay(row) ? clipperTrack(take, row) : null;
+    if (row.id === "clip.cut") {
+      if (row.key !== row.id || row.kind !== "sound" || row.action !== "play" ||
+          row.loop !== true || !cuttingMan(row.source) || !valid(row.at)) return null;
+      return clipperTrack(take, row, cfg ??= config());
+    }
     if (row.id === "rocket.launch" || row.id === "rocket.skitter") return rocketTrack(take, row);
     // Only the two rows of physical Play. isTape is a level rule and
     // deliberately includes other sounds, such as the hand on the keys.
