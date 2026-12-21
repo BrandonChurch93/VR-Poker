@@ -12,3 +12,12 @@ The JPEGs are direct full-frame 1280×720 encodes of the visitor PNGs (ImageMagi
 
 - first.jpg · Sit down while loading · f8b349cc91e1d3bdd6a2bc4c4c789995c4606c60126f03374c0325839a8fd948
 - seated.jpg · Three opponents greet the seated guest · 58c5a64d519f41a35d9a94016333f99543683e9a8e26e15a9810fe4a6049f47e
+
+## Draw and call
+
+The visitor reported an ante at 3927, a check at 5005, keeping all five at 5940 and another check at 7018. It reported carrying four stacks past the line at 8364 (stack.You.12, .13, .10, .11). These are the CLI's observation ticks, not timestamps assigned to the screenshots. The p numbers are the original visitor PNG indices.
+
+- ante.jpg · p00009 · Reaching across the line with the ante · 83856d3322d02cf0c24286ba743602cff8290eeb9f017eec08f348dd70e6cb8d
+- draw.jpg · p00017 · Cards lifted at the draw prompt · 30bdc43e290d0e2ace67e51918035adc33e7395d1477e8ab4100a8580b310c3a
+- fold.jpg · p00024 · Opponent says “Fold.” · 929d9ff80f32f84a9d4bb35c979c5bb25560a77388103ac1405c92fa7e4db460
+- call.jpg · p00025 · Reaching with cash under “Forty to you.” · 88947a217e356074b96248624af10b527a9f860d78e20c05b6c8889e4ce7979c
