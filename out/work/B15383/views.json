@@ -1,0 +1,9 @@
+[
+  {"name":"sal.sal.seat.s1987.f0","view":"sal.seat","preset":"hand.before-draw","frame":0},
+  {"name":"room.room.v1.s1987.f0","view":"room.v1","preset":"hand.before-draw","frame":0},
+  {"name":"table.table.top.s1987.f0","view":"table.top","preset":"hand.before-draw","frame":0},
+  {"name":"hands.hands.seat.s1987.f0","view":"hands.seat","preset":"hand.before-draw","frame":0},
+  {"name":"vince.vince.seat.s1987.f0","view":"vince.seat","preset":"hand.before-draw","frame":0},
+  {"name":"donnie.donnie.seat.s1987.f0","view":"donnie.seat","preset":"hand.before-draw","frame":0},
+  {"name":"shop.shop.things.s1987.f4","view":"shop.things","preset":"show.things","frame":4}
+]
