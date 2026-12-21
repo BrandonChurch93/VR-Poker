@@ -16,13 +16,14 @@ const choices: Record<string, string> = { ante: "a", turn: "ab", draw: "d", show
 const cases = [
   ["deal", 1191, 1332, 1716],
   ["before_draw", 1333, 1474, 1716],
+  ["draw", 2439, 2580, 2584],
   ["showdown", 4089, 4230, 4284],
 ] as const;
 
-it.each(cases)("%s: paid thrown pair, physical hit vs miss", async (stage, take, hit, answer) => {
+for (const tier of ["rough", "film"] as const) it.each(cases)(tier + " %s: paid thrown pair, physical hit vs miss", async (stage, take, hit, answer) => {
   await readTheList();
   const run = async (aimAtSal: boolean) => {
-    const man = await joinFromDisk("rough");
+    const man = await joinFromDisk(tier);
     seatSal(man, config);
     const off = registerSalHandSteps(man, config);
     const night = startNight({ preset: "night.later", seed: 1060, mode: "live", byHands: true, autoplay: false });
@@ -52,7 +53,7 @@ it.each(cases)("%s: paid thrown pair, physical hit vs miss", async (stage, take,
       man.root.updateMatrixWorld(true);
       const v = w.game.view!;
       return { tick: w.tick, action: s.action, since: s.actionSince, startled: s.startledAt,
-        face: face.shapes, eyes: face.eyes, blink: [face.shapes.eyeBlinkLeft, face.shapes.eyeBlinkRight],
+        face: face.shapes, eyes: face.eyes, breath: face.breath, blink: [face.shapes.eyeBlinkLeft, face.shapes.eyeBlinkRight],
         head: orient(man.body.head), chest: orient(man.root.getObjectByName("chest")!),
         holds: [man.body.holds.L, man.body.holds.R].map(h => h.matrixWorld.toArray()),
         poker: JSON.stringify([v.handNumber, v.stage, v.potStacks, v.betStacks, v.round,
@@ -77,7 +78,7 @@ it.each(cases)("%s: paid thrown pair, physical hit vs miss", async (stage, take,
         if (w.tick >= hit - 3 && w.tick <= hit + 32) {
           if (aimAtSal) controls.push(pose(true));
           frames.push(pose());
-          if (process.env.B15063_SNAPSHOT && stage === "before_draw" && w.tick === 1480)
+          if (process.env.B15063_SNAPSHOT && tier === "rough" && stage === "before_draw" && w.tick === 1480)
             writeFileSync("out/work/b15063/" + (aimAtSal ? "hit" : "miss") + ".json", JSON.stringify(w));
         }
         if (response < 0 && w.men.Sal.args.includes("hands.throw.sal")) response = w.men.Sal.actionSince;
@@ -91,21 +92,28 @@ it.each(cases)("%s: paid thrown pair, physical hit vs miss", async (stage, take,
     const c = a.controls[i]!;
     const same = (x: unknown, y: unknown) => JSON.stringify(x) === JSON.stringify(y);
     const maxShape = (other: typeof f) => Math.max(...Object.keys(f.face).map(k => Math.abs(f.face[k]! - other.face[k]!)));
-    return [f.tick - hit, f.action, f.startled, +(f.head.angleTo(g.head) * 180 / Math.PI).toFixed(4),
-      +(f.chest.angleTo(g.chest) * 180 / Math.PI).toFixed(4), f.poker === g.poker,
-      same(f.holds, g.holds), f.action === g.action && f.since === g.since, f.things === g.things,
-      +(f.head.angleTo(c.head) * 180 / Math.PI).toFixed(4), same(f.holds, c.holds), same(f.eyes, c.eyes),
-      maxShape(c), f.blink, g.blink, maxShape(g), same(f.eyes, g.eyes), [f.temper, g.temper], [f.brow, g.brow]] as const;
+    const degrees = (x: Quaternion, y: Quaternion) => +(x.angleTo(y) * 180 / Math.PI).toFixed(4);
+    return { offset: f.tick - hit, action: f.action, head: degrees(f.head, g.head), chest: degrees(f.chest, g.chest),
+      poker: f.poker === g.poker, things: f.things === g.things, holds: same(f.holds, g.holds),
+      actionMatched: f.action === g.action && f.since === g.since, blinkMatched: same(f.blink, g.blink),
+      eyesMatched: same(f.eyes, g.eyes), scowl: [f.brow, g.brow], temper: [f.temper, g.temper],
+      recoil: degrees(f.head, c.head), isolated: same(f.holds, c.holds) && same(f.eyes, c.eyes) &&
+        same(f.breath, c.breath) && maxShape(c) === 0 && degrees(f.chest, c.chest) === 0 };
   });
-  console.log(JSON.stringify({ stage, hit, contacts: [a.contacts, b.contacts], releases: [a.released, b.released],
-    answers: [a.response, b.response], delta }));
+  console.log(JSON.stringify({ tier, stage, hit, contacts: [a.contacts, b.contacts], releases: [a.released, b.released],
+    answers: [a.response, b.response], delta: delta.filter(d => [-1, 1, 2, 4, 6, 8, 16, 20, 24].includes(d.offset)) }));
   expect(a.contacts).toContain(hit);
   expect(b.contacts).toEqual([]);
   expect(b.released).toBeGreaterThan(take);
   expect([a.response, b.response]).toEqual([answer, -1]);
-  expect(delta.every(d => d[10] && d[11] && d[12] === 0)).toBe(true);
-  expect(delta.filter(d => d[0] <= 8).every(d => d[5] && d[6] && d[7] && d[8])).toBe(true);
-  expect(delta.filter(d => d[0] <= 8).every(d => d[4] < .01 && d[16] && JSON.stringify(d[13]) === JSON.stringify(d[14]))).toBe(true);
-  expect(delta.filter(d => d[0] <= 0 || d[0] >= 24).every(d => d[9] === 0)).toBe(true);
-  expect(delta.some(d => d[0] > 0 && d[0] <= 4 && d[3] > 1 && d[9] > 1)).toBe(true);
+  expect(delta.every(d => d.isolated)).toBe(true);
+  if (stage === "draw") {
+    expect(delta.every(d => d.recoil === 0)).toBe(true); // Immediate named answer: no second start.
+    return;
+  }
+  const early = delta.filter(d => d.offset <= 8);
+  expect(early.every(d => d.poker && d.holds && d.actionMatched && d.things)).toBe(true);
+  expect(early.every(d => d.chest < .01 && d.eyesMatched && d.blinkMatched)).toBe(true);
+  expect(delta.filter(d => d.offset <= 0 || d.offset >= 20).every(d => d.recoil === 0)).toBe(true);
+  expect(early.find(d => d.head > 1 && d.recoil > 1)?.offset).toBe(4 - hit % 4);
 }, 120000);

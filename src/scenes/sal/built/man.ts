@@ -2990,17 +2990,6 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       }
       handTarget.decompose(own.node.position, own.node.quaternion, own.node.scale);
     }
-    // A paid die can hit while the game owns his hands. The answer waits;
-    // the start does not (kit/13 §6). First whole step after contact, then
-    // settle. No added action, chest turn or replay when the answer starts.
-    const impact = s.startledAt;
-    if (impact != null && safeTick > impact && safeTick < impact + 5 * k && !o.play &&
-        safeActionOf(s.action).kind === "game" && payList?.some(t => t?.kind === "die" &&
-          t.data?.bought && t.data.lastHitOn === "Sal" && t.data.lastHitTick === impact)) {
-      const beat = Math.floor(safeTick / k) - Math.floor(impact / k);
-      const recoil = beat === 1 ? 0.72 : beat === 2 ? 1 : beat === 3 ? 0.55 : beat === 4 ? 0.18 : 0;
-      if (recoil) face = { ...face, head: { ...face.head, pitch: face.head.pitch - 0.13 * recoil, roll: face.head.roll + 0.065 * recoil } };
-    }
     applyBody(body, face);
     order.push("applyBody");
     // 5. The scene's two: the shoulders and the chest, on top, from this frame's pose alone.
@@ -3586,6 +3575,22 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         rideDealHand(dealKeys, now.step, dealRideShare(now.name, now.step, safeTick, s.actionSince, k), carryHeld);
       }
       noteLaid(root, laidSize);
+    }
+    // A thrown die can hit while the game owns his hands. The answer waits;
+    // the start does not (kit/13 §6). Only the struck head, after the look,
+    // not the chest, either arm or the named answer. The puppet's first whole
+    // step after impact starts the recoil; a seek reads the same four poses.
+    const impact = s.startledAt;
+    if (impact != null && safeTick > impact && safeTick < impact + 5 * k && !o.play &&
+        safeActionOf(s.action).kind === "game" && payList?.some(t => t?.kind === "die" &&
+          t.heldBy === null && t.where !== "man" && t.data?.bought && typeof t.data.throwTick === "number" &&
+          t.data.throwTick <= impact && t.data.lastHitOn === "Sal" && t.data.lastHitTick === impact)) {
+      const beat = Math.floor(safeTick / k) - Math.floor(impact / k);
+      const recoil = beat === 1 ? 0.72 : beat === 2 ? 1 : beat === 3 ? 0.55 : beat === 4 ? 0.18 : 0;
+      if (recoil) {
+        body.head.rotateX(-0.13 * recoil).rotateZ(0.065 * recoil);
+        body.head.updateMatrixWorld(true);
+      }
     }
     // Smooth cigar hand-to-mouth return glide when a hand-held cigar clip is cut mid-action.
     if (cigarGlide && own && own.heldBy === null) {
