@@ -1,0 +1,943 @@
+{
+  "producer": "857045c7e38d7f54ffc6482d2c20773db3620ee7",
+  "takeSha256": "b84bc98d08e8a55e7b3647c81cbfee1c7cd49f2fe62337551581fc98d4c5afae",
+  "sidecarSha256": "14656e7c6932b3ea2ff0fa9947905fe72344039242d375d95089f613d9771b20",
+  "listSha256": "60d0b0e2e7afceccb073d47b763ac649ac61261e0c2e0b62c8e1078801c8870a",
+  "shippedFilesSHA256": {
+    "public/audio/opus/sfx/bed.room_tone.ogg": "c47a6c606a6b3698599795c2c3638d64b1a7a3b14b9fe5e499b82926ff46cf07",
+    "public/audio/opus/sfx/bed.fan_motor.ogg": "d1650b620e8f9bad9f65a0f1edd2f6663f7135beea1cb23ed6e5970e2fc54e4c",
+    "public/audio/opus/sfx/bed.neon.ogg": "a0915bd0b8c0f1beeb8bd4161928a27b9e715c9bc0a847d399cfa5c4564c5292",
+    "public/audio/opus/sfx/bed.street.ogg": "03e0cff4263e2d8721a7349d24527ca71807d8e002a0947471c6e3fab0ae6886",
+    "public/audio/opus/music/radio.niles_blues.ogg": "9e4cb747ca933fc7b8f7352ffa5bcaeeb4c4434ce0e650a764b73c258e5a1c11",
+    "public/audio/opus/sfx/cloth.wool.2.ogg": "1b7c5851d8142020f089bce7ea6eeff631a4163fecda1d1553d4138b0121ec52",
+    "public/audio/opus/voice/E3.04.ogg": "d8c90f662fc66c6aa5480995d48f073aeb24c171d4f624ab0eafd802c6a18427",
+    "public/audio/opus/sfx/cloth.wool.4.ogg": "570f9f4dabf764b627ce4f6167ecb267dd5b8bc1672aaafb6860bfe1febdf463",
+    "public/audio/opus/sfx/menu.pick.1.ogg": "b517b6ddcb43ef46d59c71bbe963ccce09bb6615661323fcfad3d6a86f9ecc1d",
+    "public/audio/opus/sfx/fan.tick.2.ogg": "357066ed5c49ece30ba02754d849f7a8208bb17a02e0fd71e3f5a9a1bf0f1fe2",
+    "public/audio/opus/voice/A1.02.ogg": "5da4b878255f5d8b74035be6738c5df403701719a9b920e0097143ca1ed0ca89",
+    "public/audio/opus/sfx/fan.tick.1.ogg": "dadf9c1010060b421b3c07367de6d6b9b381d4c37f9281b007bdd2f4b8ed3f83",
+    "public/audio/opus/sfx/money.push.2.ogg": "a419d6b5cd59df5c30936a2e78a7e39f136bc1f3c582a9766c64314e141329df",
+    "public/audio/opus/sfx/menu.tap.1.ogg": "167d37f36ef94facda019cebe1566a71680d9b50a470f519fd89206f74d6290b",
+    "public/audio/opus/voice/E3.07.ogg": "2cb4d39c3661675fa81918e8c9345448e5c67249cbd23bc1e9339dff18be5915",
+    "public/audio/opus/sfx/cigar.draw.1.ogg": "b769156d95a8f92c2226ef6a5e8c26115c6ea356feeb47696523a35f3c778e5e",
+    "public/audio/opus/sfx/money.push.1.ogg": "af708abae0124911ff3648acda1faa21126d995cd50fbbd1c87d616f29d04185",
+    "public/audio/opus/voice/G1.01.ogg": "69f58f288d5cbf330336f612a9700c65190b3b061181ed8e7bac26b43f199e81",
+    "public/audio/opus/sfx/fan.tick.3.ogg": "cfdfd95762777d0de423cc76e43cd237f362dd3d8efe2dd6c123eceab3072365",
+    "public/audio/opus/sfx/table.fingertap.ogg": "facb17a3500d2f16072e9e1345d98af7604c3ab9e65500871ed7301c4394ff86",
+    "public/audio/opus/sfx/glass.down_felt.3.ogg": "6fbd125200cc68592bf8d5527c2918bfc38119242f0e83c6b206cb6af2753e7b",
+    "public/audio/opus/sfx/cloth.satin.4.ogg": "71ebd92a84156af42a00ea3825db9ce85a0bd40810aac6fe49c44e2f2b78f39f",
+    "public/audio/opus/sfx/money.handle.1.ogg": "9ff2bc1c8679117c5773ea69d8fc1578af5b0796c46b3d9abca80ca18278a09e",
+    "public/audio/opus/sfx/shop.under.1.ogg": "a20246073e802a347664a458132fe299f1838cd8bfe131bf4c775571d41c926f",
+    "public/audio/opus/voice/A1.10.ogg": "0de30fd6aef277786fd832051ae457114872a3aecfcbf5c29906844d70175578",
+    "public/audio/opus/sfx/cloth.satin.3.ogg": "45aad0418a123746528753a0231f8bd36d0fc36875422a2145a632d28e7327c7",
+    "public/audio/opus/sfx/chair.creak.2.ogg": "b18844543fb67f935dd4ccf0027b20fd4fd30b5eb8a575c8b36fa4dbfb721b90",
+    "public/audio/opus/sfx/shop.slide.1.ogg": "fbe20c08252127789844969a62ed063059887de1feb45553538781b3bc2d2fbd"
+  },
+  "headsSHA256": {
+    "public/assets/men/sal-head.rough.glb": "b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54",
+    "public/assets/men/vince-head.rough.glb": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f",
+    "public/assets/men/donnie-head.rough.glb": "58e180f220d64e73ca750b064427739c33f5f6fbe8719c5518175dd5e4bb71a1"
+  },
+  "clock": {
+    "tickHz": 60,
+    "physicsSubsteps": 2,
+    "puppetStepHz": 15,
+    "captureFps": 30,
+    "maxCatchUpTicks": 4,
+    "faceStepHz": 15
+  },
+  "frames": [
+    0,
+    705
+  ],
+  "ticks": [
+    0,
+    1410
+  ],
+  "intervals": "end exclusive; firstSampleFrame rounds tick up to the next sampled tick; actions at odd ticks can end before the next frame",
+  "plays": 51,
+  "lines": [
+    {
+      "id": "E3.04",
+      "speaker": "Donnie",
+      "causeTick": 0,
+      "startTick": 12,
+      "fileEndTick": 129.6,
+      "scheduledEndTick": 130,
+      "withinSchedule": true,
+      "decodedSamples48k": 94080,
+      "decodedEndTick": 129.6,
+      "decodedMinusScheduledTicks": -0.4,
+      "nextSameKeyStopOrPlay": null,
+      "nextSameSpeaker": null,
+      "sameSpeakerOverlap": false,
+      "anySpeakerOverlap": false,
+      "wordTicks": [
+        [
+          15.66,
+          35.04
+        ],
+        [
+          62.94,
+          81.12
+        ],
+        [
+          83.52,
+          92.04
+        ],
+        [
+          96.84,
+          113.82
+        ]
+      ]
+    },
+    {
+      "id": "A1.02",
+      "speaker": "Sal",
+      "causeTick": 120,
+      "startTick": 130,
+      "fileEndTick": 211.6,
+      "scheduledEndTick": 212,
+      "withinSchedule": true,
+      "decodedSamples48k": 65280,
+      "decodedEndTick": 211.6,
+      "decodedMinusScheduledTicks": -0.4,
+      "nextSameKeyStopOrPlay": 347,
+      "nextSameSpeaker": 347,
+      "sameSpeakerOverlap": false,
+      "anySpeakerOverlap": false,
+      "wordTicks": [
+        [
+          138.52,
+          148.24
+        ],
+        [
+          154.36,
+          159.22
+        ],
+        [
+          165.34,
+          190.9
+        ]
+      ]
+    },
+    {
+      "id": "E3.07",
+      "speaker": "Vince",
+      "causeTick": 0,
+      "startTick": 220,
+      "fileEndTick": 346.6,
+      "scheduledEndTick": 347,
+      "withinSchedule": true,
+      "decodedSamples48k": 101280,
+      "decodedEndTick": 346.6,
+      "decodedMinusScheduledTicks": -0.4,
+      "nextSameKeyStopOrPlay": null,
+      "nextSameSpeaker": null,
+      "sameSpeakerOverlap": false,
+      "anySpeakerOverlap": false,
+      "wordTicks": [
+        [
+          224.8,
+          230.86
+        ],
+        [
+          236.86,
+          250.12
+        ],
+        [
+          256.18,
+          276.64
+        ],
+        [
+          323.68,
+          336.94
+        ]
+      ]
+    },
+    {
+      "id": "G1.01",
+      "speaker": "Sal",
+      "causeTick": 72,
+      "startTick": 347,
+      "fileEndTick": 723.2,
+      "scheduledEndTick": 723,
+      "withinSchedule": false,
+      "decodedSamples48k": 300960,
+      "decodedEndTick": 723.2,
+      "decodedMinusScheduledTicks": 0.2,
+      "nextSameKeyStopOrPlay": 1083,
+      "nextSameSpeaker": 1083,
+      "sameSpeakerOverlap": false,
+      "anySpeakerOverlap": false,
+      "wordTicks": [
+        [
+          350.6,
+          362.6
+        ],
+        [
+          367.46,
+          383.06
+        ],
+        [
+          408.32,
+          426.32
+        ],
+        [
+          434.72,
+          437.12
+        ],
+        [
+          441.98,
+          445.58
+        ],
+        [
+          464.78,
+          465.98
+        ],
+        [
+          471.98,
+          481.64
+        ],
+        [
+          485.24,
+          487.64
+        ],
+        [
+          492.44,
+          502.04
+        ],
+        [
+          504.44,
+          509.24
+        ],
+        [
+          512.84,
+          530.9
+        ],
+        [
+          552.5,
+          559.76
+        ],
+        [
+          565.76,
+          595.82
+        ],
+        [
+          606.62,
+          613.82
+        ],
+        [
+          618.62,
+          645.08
+        ],
+        [
+          665.48,
+          671.54
+        ],
+        [
+          678.74,
+          708.8
+        ]
+      ]
+    },
+    {
+      "id": "A1.10",
+      "speaker": "Sal",
+      "causeTick": 1083,
+      "startTick": 1083,
+      "fileEndTick": 1222.8,
+      "scheduledEndTick": 1223,
+      "withinSchedule": true,
+      "decodedSamples48k": 111840,
+      "decodedEndTick": 1222.8,
+      "decodedMinusScheduledTicks": -0.2,
+      "nextSameKeyStopOrPlay": 1623,
+      "nextSameSpeaker": 1623,
+      "sameSpeakerOverlap": false,
+      "anySpeakerOverlap": false,
+      "wordTicks": [
+        [
+          1084.8,
+          1102.2
+        ],
+        [
+          1102.2,
+          1122.6
+        ],
+        [
+          1122.6,
+          1143
+        ],
+        [
+          1143,
+          1156.2
+        ],
+        [
+          1156.2,
+          1175.4
+        ],
+        [
+          1186.2,
+          1189.8
+        ],
+        [
+          1189.8,
+          1204.2
+        ]
+      ]
+    }
+  ],
+  "nextLine": {
+    "lineId": "A1.11",
+    "speaker": "Sal",
+    "what": "line",
+    "startTick": 1623,
+    "setOffTick": 1623,
+    "endTick": 1761,
+    "cutTick": null,
+    "momentId": "A1.m03"
+  },
+  "effectsIdStartEndTicks": [
+    [
+      "cloth.wool",
+      10,
+      64.6
+    ],
+    [
+      "cloth.wool",
+      22,
+      75.4
+    ],
+    [
+      "menu.pick",
+      72,
+      106.2
+    ],
+    [
+      "fan.tick",
+      79,
+      89.8
+    ],
+    [
+      "fan.tick",
+      159,
+      170.4
+    ],
+    [
+      "money.push",
+      212,
+      262.4
+    ],
+    [
+      "menu.tap",
+      215,
+      222.2
+    ],
+    [
+      "cigar.draw",
+      233,
+      321.8
+    ],
+    [
+      "fan.tick",
+      239,
+      249.8
+    ],
+    [
+      "menu.tap",
+      295,
+      302.2
+    ],
+    [
+      "fan.tick",
+      319,
+      330.4
+    ],
+    [
+      "money.push",
+      347,
+      395.6
+    ],
+    [
+      "menu.tap",
+      381,
+      388.2
+    ],
+    [
+      "fan.tick",
+      399,
+      409.8
+    ],
+    [
+      "menu.tap",
+      467,
+      474.2
+    ],
+    [
+      "fan.tick",
+      479,
+      516.8
+    ],
+    [
+      "table.fingertap",
+      520,
+      548.8
+    ],
+    [
+      "table.fingertap",
+      529,
+      557.8
+    ],
+    [
+      "table.fingertap",
+      538,
+      566.8
+    ],
+    [
+      "table.fingertap",
+      547,
+      575.8
+    ],
+    [
+      "table.fingertap",
+      556,
+      584.8
+    ],
+    [
+      "fan.tick",
+      559,
+      570.4
+    ],
+    [
+      "table.fingertap",
+      564,
+      592.8
+    ],
+    [
+      "fan.tick",
+      639,
+      649.8
+    ],
+    [
+      "glass.down_felt",
+      660,
+      687.6
+    ],
+    [
+      "fan.tick",
+      719,
+      756.8
+    ],
+    [
+      "money.push",
+      723,
+      773.4
+    ],
+    [
+      "fan.tick",
+      799,
+      809.8
+    ],
+    [
+      "cloth.satin",
+      828,
+      880.8
+    ],
+    [
+      "fan.tick",
+      879,
+      916.8
+    ],
+    [
+      "money.handle",
+      900,
+      954
+    ],
+    [
+      "fan.tick",
+      959,
+      969.8
+    ],
+    [
+      "fan.tick",
+      1039,
+      1076.8
+    ],
+    [
+      "shop.under",
+      1079,
+      1227.8
+    ],
+    [
+      "fan.tick",
+      1119,
+      1130.4
+    ],
+    [
+      "cloth.satin",
+      1157,
+      1210.4
+    ],
+    [
+      "chair.creak",
+      1162,
+      1214.8
+    ],
+    [
+      "fan.tick",
+      1199,
+      1209.8
+    ],
+    [
+      "shop.slide",
+      1228,
+      1302.4
+    ],
+    [
+      "fan.tick",
+      1279,
+      1316.8
+    ],
+    [
+      "fan.tick",
+      1359,
+      1369.8
+    ]
+  ],
+  "ongoing": [
+    "bed.room_tone",
+    "bed.fan_motor",
+    "bed.neon",
+    "bed.street",
+    "radio.niles_blues"
+  ],
+  "snapshots": [
+    {
+      "tick": 0,
+      "firstSampleFrame": 0,
+      "left": null,
+      "cardOpen": false,
+      "category": "Buy it again",
+      "selected": null,
+      "dollars": 200,
+      "orders": [],
+      "spends": [],
+      "serve": null,
+      "bought": [],
+      "Sal": "idle"
+    },
+    {
+      "tick": 73,
+      "firstSampleFrame": 37,
+      "left": "house_card",
+      "cardOpen": true,
+      "category": "Buy it again",
+      "selected": null,
+      "dollars": 200,
+      "orders": [],
+      "spends": [],
+      "serve": null,
+      "bought": [],
+      "Sal": "lean in"
+    },
+    {
+      "tick": 216,
+      "firstSampleFrame": 108,
+      "left": "house_card",
+      "cardOpen": true,
+      "category": "Bad ideas",
+      "selected": null,
+      "dollars": 200,
+      "orders": [],
+      "spends": [],
+      "serve": null,
+      "bought": [],
+      "Sal": "call the ante"
+    },
+    {
+      "tick": 296,
+      "firstSampleFrame": 148,
+      "left": "house_card",
+      "cardOpen": true,
+      "category": "Bad ideas",
+      "selected": "flare",
+      "dollars": 200,
+      "orders": [],
+      "spends": [],
+      "serve": null,
+      "bought": [],
+      "Sal": "puff his cigar"
+    },
+    {
+      "tick": 382,
+      "firstSampleFrame": 191,
+      "left": "house_card",
+      "cardOpen": true,
+      "category": "Bad ideas",
+      "selected": "flare",
+      "dollars": 180,
+      "orders": [
+        {
+          "uid": "bought.1",
+          "item": "flare",
+          "tick": 381
+        }
+      ],
+      "spends": [],
+      "serve": null,
+      "bought": [],
+      "Sal": "idle"
+    },
+    {
+      "tick": 468,
+      "firstSampleFrame": 234,
+      "left": "house_card",
+      "cardOpen": true,
+      "category": "Bad ideas",
+      "selected": null,
+      "dollars": 180,
+      "orders": [
+        {
+          "uid": "bought.1",
+          "item": "flare",
+          "tick": 381
+        }
+      ],
+      "spends": [],
+      "serve": null,
+      "bought": [],
+      "Sal": "idle"
+    },
+    {
+      "tick": 597,
+      "firstSampleFrame": 299,
+      "left": null,
+      "cardOpen": false,
+      "category": "Bad ideas",
+      "selected": null,
+      "dollars": 180,
+      "orders": [
+        {
+          "uid": "bought.1",
+          "item": "flare",
+          "tick": 381
+        }
+      ],
+      "spends": [],
+      "serve": null,
+      "bought": [],
+      "Sal": "idle"
+    },
+    {
+      "tick": 776,
+      "firstSampleFrame": 388,
+      "left": null,
+      "cardOpen": false,
+      "category": "Bad ideas",
+      "selected": null,
+      "dollars": 180,
+      "orders": [
+        {
+          "uid": "bought.1",
+          "item": "flare",
+          "tick": 381
+        }
+      ],
+      "spends": [
+        {
+          "stacks": 2,
+          "to": "house",
+          "what": "flare"
+        }
+      ],
+      "serve": null,
+      "bought": [],
+      "Sal": "idle"
+    },
+    {
+      "tick": 780,
+      "firstSampleFrame": 390,
+      "left": null,
+      "cardOpen": false,
+      "category": "Bad ideas",
+      "selected": null,
+      "dollars": 180,
+      "orders": [
+        {
+          "uid": "bought.1",
+          "item": "flare",
+          "tick": 381
+        }
+      ],
+      "spends": [],
+      "serve": null,
+      "bought": [],
+      "Sal": "take the money"
+    },
+    {
+      "tick": 1080,
+      "firstSampleFrame": 540,
+      "left": null,
+      "cardOpen": false,
+      "category": "Bad ideas",
+      "selected": null,
+      "dollars": 180,
+      "orders": [],
+      "spends": [],
+      "serve": {
+        "uid": "bought.1",
+        "item": "flare",
+        "phase": "reaching_under",
+        "since": 1080
+      },
+      "bought": [],
+      "Sal": "sip"
+    },
+    {
+      "tick": 1084,
+      "firstSampleFrame": 542,
+      "left": null,
+      "cardOpen": false,
+      "category": "Bad ideas",
+      "selected": null,
+      "dollars": 180,
+      "orders": [],
+      "spends": [],
+      "serve": {
+        "uid": "bought.1",
+        "item": "flare",
+        "phase": "reaching_under",
+        "since": 1080
+      },
+      "bought": [],
+      "Sal": "serve"
+    },
+    {
+      "tick": 1229,
+      "firstSampleFrame": 615,
+      "left": null,
+      "cardOpen": false,
+      "category": "Bad ideas",
+      "selected": null,
+      "dollars": 180,
+      "orders": [],
+      "spends": [],
+      "serve": {
+        "uid": "bought.1",
+        "item": "flare",
+        "phase": "sliding",
+        "since": 1229
+      },
+      "bought": [],
+      "Sal": "serve"
+    },
+    {
+      "tick": 1250,
+      "firstSampleFrame": 625,
+      "left": null,
+      "cardOpen": false,
+      "category": "Bad ideas",
+      "selected": null,
+      "dollars": 180,
+      "orders": [],
+      "spends": [],
+      "serve": {
+        "uid": "bought.1",
+        "item": "flare",
+        "phase": "sliding",
+        "since": 1229
+      },
+      "bought": [],
+      "Sal": "serve",
+      "flare": {
+        "p": [
+          0.20811,
+          0.90898,
+          -0.32641
+        ],
+        "asleep": false,
+        "heldBy": null,
+        "where": "air"
+      }
+    },
+    {
+      "tick": 1270,
+      "firstSampleFrame": 635,
+      "left": null,
+      "cardOpen": false,
+      "category": "Bad ideas",
+      "selected": null,
+      "dollars": 180,
+      "orders": [],
+      "spends": [],
+      "serve": {
+        "uid": "bought.1",
+        "item": "flare",
+        "phase": "sliding",
+        "since": 1229
+      },
+      "bought": [],
+      "Sal": "serve",
+      "flare": {
+        "p": [
+          0.2252,
+          0.88064,
+          -0.12799
+        ],
+        "asleep": false,
+        "heldBy": null,
+        "where": "air"
+      }
+    },
+    {
+      "tick": 1290,
+      "firstSampleFrame": 645,
+      "left": null,
+      "cardOpen": false,
+      "category": "Bad ideas",
+      "selected": null,
+      "dollars": 180,
+      "orders": [],
+      "spends": [],
+      "serve": {
+        "uid": "bought.1",
+        "item": "flare",
+        "phase": "sliding",
+        "since": 1229
+      },
+      "bought": [],
+      "Sal": "serve",
+      "flare": {
+        "p": [
+          0.24228,
+          0.77397,
+          0.07042
+        ],
+        "asleep": false,
+        "heldBy": null,
+        "where": "air"
+      }
+    },
+    {
+      "tick": 1308,
+      "firstSampleFrame": 654,
+      "left": null,
+      "cardOpen": false,
+      "category": "Bad ideas",
+      "selected": null,
+      "dollars": 180,
+      "orders": [],
+      "spends": [],
+      "serve": null,
+      "bought": [
+        {
+          "uid": "bought.1",
+          "item": "flare",
+          "tick": 1308
+        }
+      ],
+      "Sal": "serve",
+      "flare": {
+        "p": [
+          0.24998,
+          0.759,
+          0.15976
+        ],
+        "asleep": false,
+        "heldBy": null,
+        "where": "air"
+      }
+    },
+    {
+      "tick": 1309,
+      "firstSampleFrame": 655,
+      "left": null,
+      "cardOpen": false,
+      "category": "Bad ideas",
+      "selected": null,
+      "dollars": 180,
+      "orders": [],
+      "spends": [],
+      "serve": null,
+      "bought": [
+        {
+          "uid": "bought.1",
+          "item": "flare",
+          "tick": 1308
+        }
+      ],
+      "Sal": "serve",
+      "flare": {
+        "p": [
+          0.25,
+          0.759,
+          0.16
+        ],
+        "asleep": true,
+        "heldBy": null,
+        "where": "table"
+      }
+    },
+    {
+      "tick": 1368,
+      "firstSampleFrame": 684,
+      "left": null,
+      "cardOpen": false,
+      "category": "Bad ideas",
+      "selected": null,
+      "dollars": 180,
+      "orders": [],
+      "spends": [],
+      "serve": null,
+      "bought": [
+        {
+          "uid": "bought.1",
+          "item": "flare",
+          "tick": 1308
+        }
+      ],
+      "Sal": "idle",
+      "flare": {
+        "p": [
+          0.25,
+          0.759,
+          0.16
+        ],
+        "asleep": true,
+        "heldBy": null,
+        "where": "table"
+      }
+    },
+    {
+      "tick": 1408,
+      "firstSampleFrame": 704,
+      "left": null,
+      "cardOpen": false,
+      "category": "Bad ideas",
+      "selected": null,
+      "dollars": 180,
+      "orders": [],
+      "spends": [],
+      "serve": null,
+      "bought": [
+        {
+          "uid": "bought.1",
+          "item": "flare",
+          "tick": 1308
+        }
+      ],
+      "Sal": "idle",
+      "flare": {
+        "p": [
+          0.25,
+          0.759,
+          0.16
+        ],
+        "asleep": true,
+        "heldBy": null,
+        "where": "table"
+      }
+    }
+  ]
+}
