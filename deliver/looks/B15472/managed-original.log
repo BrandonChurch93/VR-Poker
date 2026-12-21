@@ -1,0 +1,93 @@
+0.160 Tesla T4, 620.70.10
+1.224 verified b76266d0e0f7c9e1aca1bae0874e3f1ea79e6ae9 ba1737b5848ab33ed0b3d703f67f1fb68fcb15162a605b6bc4417ff437ba23dc
+6.158 {'renderer': 'ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)', 'lost': False, 'failed': None}
+20.990 01-seat.jpg rough step 1 tick 17
+21.078 first frame verified: night=1 hand=0 step=1 pot=0 total=800 ending=None
+/root/job.py:46: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await vol.commit.aio()
+
+Original line:
+  vol.commit()
+80.752 KeyA hand 1 step 5 tick 3603
+84.387 minute: night=1 hand=1 step=7 pot=40 total=800 ending=None
+/root/job.py:46: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await vol.commit.aio()
+
+Original line:
+  vol.commit()
+101.735 KeyB hand 1 step 11 tick 4862
+112.871 Digit1 hand 1 step 17 tick 5531
+113.188 Digit3 hand 1 step 17 tick 5550
+113.661 02-play.jpg rough step 17 tick 5573
+113.721 KeyD hand 1 step 17 tick 5580
+128.586 KeyB hand 1 step 21 tick 6472
+140.552 KeyS hand 1 step 26 tick 7190
+147.005 minute: night=1 hand=1 step=28 pot=180 total=800 ending=None
+/root/job.py:46: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await vol.commit.aio()
+
+Original line:
+  vol.commit()
+160.342 payout: night=1 hand=1 step=29 pot=0 total=800 ending=None
+/root/job.py:46: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await vol.commit.aio()
+
+Original line:
+  vol.commit()
+167.068 KeyA hand 2 step 34 tick 8779
+182.202 KeyB hand 2 step 40 tick 9687
+198.809 Digit1 hand 2 step 46 tick 10681
+199.114 Digit3 hand 2 step 46 tick 10700
+199.483 KeyD hand 2 step 46 tick 10722
+211.934 KeyB hand 2 step 51 tick 11469
+220.401 KeyA hand 2 step 55 tick 11977
+223.917 minute: night=1 hand=2 step=57 pot=260 total=800 ending=None
+/root/job.py:46: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await vol.commit.aio()
+
+Original line:
+  vol.commit()
+227.301 KeyS hand 2 step 58 tick 12391
+240.949 payout: night=1 hand=2 step=62 pot=0 total=800 ending=None
+/root/job.py:46: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await vol.commit.aio()
+
+Original line:
+  vol.commit()
+249.701 KeyA hand 3 step 67 tick 13725
+Stopping app - user stopped from SDK.
+Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+Runner terminated.
+
