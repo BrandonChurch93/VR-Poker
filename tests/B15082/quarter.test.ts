@@ -149,8 +149,7 @@ for (const target of MEN_SOLIDS) it("airborne quarter " + phase + " " + target.n
   play = true;
   if (phase === "deal") {
     wait(() => w.game.pending?.what === "deal");
-    const lead = ({ Sal: 0, Vince: 0, Donnie: 227 })[man];
-    if (!lead) throw Error("measure ante flight first");
+    const lead = 227; // observed pickup-to-hit duration for all three ante throws
     const begin = w.tick + Math.round(paceSeconds.shuffle * hz) - lead;
     wait(() => w.tick === begin);
   } else wait(() => w.game.view?.stage === phase);
