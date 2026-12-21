@@ -26,6 +26,28 @@ import { headLean, shoulderOf, SLEEVE } from "./sleeve";
 export const moreOf = (world: Readonly<World>): HandsMore => world.hands.more;
 const ticksOf = (seconds: number, ctx: Ctx) => Math.max(1, Math.round(seconds * ctx.clock.tickHz));
 
+// A controller can reach the chain yet the shortest upright turn can put the clay wrist
+// beyond the arm. The handle is round: yaw about its axis keeps the pads, height and
+// stroke. Pick the nearest reachable yaw once at acquisition, not on each pull tick.
+const chainTurnOnArm = (q: Quat, offset: Vec3, handle: Vec3, shoulder: Vec3, real: Vec3): Quat => {
+  const arm = SLEEVE.upperArmM + SLEEVE.forearmM;
+  const toHandle = sub(handle, shoulder);
+  const grip = rot(q, offset);
+  if (dist(real, shoulder) > arm || dist(toHandle, grip) <= arm) return q;
+  // In plan, the shoulder-to-handle vector minus the turned grip is the arm.
+  // Its vertical component is fixed. Intersect the wrist circle with the arm sphere.
+  const [x, y, z] = toHandle;
+  const [gx, gy, gz] = grip;
+  const span = 2 * Math.hypot(x, z) * Math.hypot(gx, gz);
+  if (span < 1e-12) return q;
+  const reach = arm - 1e-6; // room for tidyQ and tidy3 rounding
+  const cosine = (x * x + z * z + gx * gx + gz * gz + (y - gy) ** 2 - reach * reach) / span;
+  if (cosine > 1) return q; // no feasible turn: do not move the shoulder or fake contact
+  const toward = Math.atan2(x * gz - z * gx, x * gx + z * gz);
+  const yaw = toward - Math.sign(toward) * Math.acos(Math.max(-1, cosine));
+  return qMul(qAxis([0, 1, 0], yaw), q);
+};
+
 export interface TableRail {
   feltRadius: number;
   railRise: number;
@@ -1186,11 +1208,14 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     if (!m.chain && st.holds === null && !m.recoveryStep && !m.recovering && !m.awaitingOpen)
       for (const one of pullsNow) {
         if (one.heldBy !== null || inPinch < one.pinchOn || dist(st.wrist.p, one.p) > one.grabM) continue;
-        const up = rot(m.real.q, rot(chainGripFor(side).thingInHand.q, [0, 1, 0]));
+        const grip = chainGripFor(side).thingInHand;
+        const up = rot(m.real.q, rot(grip.q, [0, 1, 0]));
         const axis = cross(up, [0, 1, 0]);
         const sin = len(axis);
         const q = sin > 1e-9 ? qMul(qAxis(norm(axis), Math.atan2(sin, up[1])), m.real.q) : up[1] > 0 ? m.real.q : qMul(qAxis([1, 0, 0], Math.PI), m.real.q);
-        m.chain = { id: one.id, q: tidyQ(q), realY: m.real.p[1], restY: one.p[1], since: tick, from: [...st.curl] as FiveFingers };
+        const lean = isBodied(input) && !input.joints && !REACH.on && !BOUND.on && headLean(world, ctx.config);
+        const turn = lean ? chainTurnOnArm(q, grip.p, one.p, add(shoulderOf(side, ctx.config), lean), m.real.p) : q;
+        m.chain = { id: one.id, q: tidyQ(turn), realY: m.real.p[1], restY: one.p[1], since: tick, from: [...st.curl] as FiveFingers };
         // (the drawn wrist goes to the handle from where it is)
         m.shown = { p: m.shown?.p ?? st.wrist.p, q: m.shown?.q ?? st.wrist.q, since: tick };
         break;
