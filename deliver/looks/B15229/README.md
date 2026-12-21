@@ -13,11 +13,21 @@ One ordinary live desktop session reached a paid delivery, Play, Stop, Eject, re
 
 - With the player's ante pending, the other stacks had put $30 into the pot. Taps opened the house card, Fun and games and the boombox detail. The icon and purchase area are visible, but the hand partly covers tiny type. The $50 price is established by config/showcase.json (boombox) and the actual debit, not by clearly legible numerals in price.jpg.
 - One Buy press (pointer down tick 4289) produced order bought.1 at tick 4323. The player's $200 became $150; stacks plus pot totaled $750, plus $50 spent for $800. Delivery registered at tick 4856. The unit rested at [0.352, 0.149, 0.86] on the floor. A look drag, E and mouse grab put that same ID in the right hand.
-- T at 5503 started playback; T at 5690 stopped it. Shift+T at 5798 opened the door (true at 6095). T at 6201 closed it and restarted playback. The camera looked down, leaving much of the held unit outside the image. See frame state, observer rows and inputs for control proof; the pictures alone do not show the mechanism clearly.
+- T at 5503 started playback; T at 5690 stopped it. Shift+T at 5798 opened the door (true at 6095). T at 6201 closed it and restarted playback. The cabinet is visible at left, but its cassette faces away.
 - The sound-event stream included tape.buttons, tape.donnie and tape.hiss, plus a tape.load play command at 6201. The audio manifest excludes tape.load after failed checks. A command is not a shipped recording or evidence that sound was heard.
 - After release and A at tick 6695, tick 7602 showed five cards, pending You/turn, player $140 and pot $40. Both hands were empty, the box was back on the floor and playback state remained true. This session stopped there, not at showdown.
 
+## Why the door was not visible
+
+The [Eject picture](https://github.com/BrandonChurch93/VR-Poker/blob/36fb7488bcde0a40368af1b378a85c548e963906/deliver/looks/B15229/eject.jpg) shows a dark cabinet partly cropped on the left, behind the blue sleeve. The [desktop controls](https://github.com/BrandonChurch93/VR-Poker/blob/51cc0f74089e92aee776461e6fcd7aab741c9f4b/src/hands/mouse-keys.json#L27-L30) say, “With the boombox, press F once to see the cassette door.” This session never pressed F. T and Shift+T operate the deck; [F turns the cassette toward the player](https://github.com/BrandonChurch93/VR-Poker/blob/51cc0f74089e92aee776461e6fcd7aab741c9f4b/src/hands/sources/mouse.ts#L2114-L2129).
+
+The following is a projection from recorded poses, not another run. The [look drag](https://github.com/BrandonChurch93/VR-Poker/blob/51cc0f74089e92aee776461e6fcd7aab741c9f4b/src/hands/sources/mouse.ts#L6342-L6343) reached the [limits](https://github.com/BrandonChurch93/VR-Poker/blob/51cc0f74089e92aee776461e6fcd7aab741c9f4b/src/hands/mouse-keys.json#L41-L42): 60° right, about 60.53° down including the initial line to the table. The [camera equations](https://github.com/BrandonChurch93/VR-Poker/blob/51cc0f74089e92aee776461e6fcd7aab741c9f4b/src/hands/sources/mouse.ts#L833-L851) reproduce the recorded pre-lean pickup target at tick 5089: (717, 448) pixels.
+
+At ticks 5494, 5603, 5788, 6095 and 6314 the same cabinet center projects to **(253, 283)** on the 1280×720 canvas, measured from upper left. The recorded rotation maps the local cassette axis +Z to approximately (−0.139, 0, −0.990), away from the player. The open and shut states are recorded; the pictures do not prove the visible swing or the view between samples.
+
 ## Records
+
+Original [deliver/looks/B15229/result.json](https://github.com/BrandonChurch93/VR-Poker/blob/36fb7488bcde0a40368af1b378a85c548e963906/deliver/looks/B15229/result.json) and [run log](https://github.com/BrandonChurch93/VR-Poker/blob/36fb7488bcde0a40368af1b378a85c548e963906/deliver/looks/B15229/run.log) are unchanged. The single call finished normally and returned its files. The launcher reported completion and the retrieval client exited successfully. No manual cancellation or deployment; no separate live container check.
 
 The same call returned the Volume records (vr-poker-b15229, /B15229). Each received file was checked for size and SHA-256 against the worker manifest. All twelve canvas JPEGs were also checked locally against result.json and measured 1280×720. Scripts are under out/work/B15229; the site is not duplicated here.
 
