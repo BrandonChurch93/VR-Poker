@@ -11,6 +11,7 @@
 import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
 import { isVinceMiss, markVinceMiss } from "../core/dart-miss";
 import { carryPat } from "../core/pat-contact";
+import { placeImpact } from "./impact-at";
 import { CLEARING, dealsCards } from "../core/dealerwork";
 import type { Ctx, FrameInfo, Inputs, Stage, System, Vec3, World } from "../core/world";
 import type { ManName, TableView } from "../game/events";
@@ -1197,7 +1198,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         // An empty hand of the player's that landed on a man.
         for (const act of touchesHeard(world, inputs, safeTick, engine.config.clock.tickHz, workMemory)) {
           note("touch", act);
-          engine.handOnMan(act);
+          const result = engine.handOnMan(act);
+          if (act.kind === "slap") placeImpact(act, result.effect.sounds);
         }
         // A hand of the player's that took hold of a man's own glass, of his cards or of his money.
         for (const act of grabsHeard(world, safeTick, engine.config.clock.tickHz, workMemory)) {
@@ -1280,7 +1282,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           if (!loose) continue;
           const use: ItemUseAction = { item: "quarters", kind: "crack_roll" };
           note("strike", use);
-          engine.useItem(use, { uid: loose.uid, kind: loose.itemId });
+          const result = engine.useItem(use, { uid: loose.uid, kind: loose.itemId });
+          placeImpact(roll, result.effect.sounds);
         }
         // A peanut that landed in a man's glass: the table's own row "landed" on the glass. The peanut is the
         // table's (out of the bowl that stands on the table, not a thing bought from Sal), so nothing bought is asked
