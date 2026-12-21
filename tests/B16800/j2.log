@@ -1,0 +1,289 @@
+Mon Dec 21 17:28:43 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8933355520 17194446848  35% /
+Linux x86_64
+4
+               total        used        free      shared  buff/cache   available
+Mem:      8343830528   743923712  5534216192      823296  2372345856  7599906816
+Swap:              0           0           0
+v20.20.2
+10.8.2
+From <origin>
+ * branch            lead/join-b16799 -> FETCH_HEAD
+0fccac00ec4e171909edb92ce905c5602b2c88be
+834830a61d5cc1ff2a87775168ff54abfb959216
+M	src/shop/vincekeeps.ts
+A	tests/B16785/README.md
+A	tests/B16785/final.log
+A	tests/B16785/red.log
+A	tests/B16785/release.test.ts
+Switched to a new branch 'agent/join-check-B16800'
+Updating 0fccac0..de8a165
+Fast-forward
+ src/shop/vincekeeps.ts       |  62 ++++++++-
+ tests/B16785/README.md       |  23 ++++
+ tests/B16785/final.log       | 216 +++++++++++++++++++++++++++++
+ tests/B16785/red.log         | 125 +++++++++++++++++
+ tests/B16785/release.test.ts | 319 +++++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 741 insertions(+), 4 deletions(-)
+ create mode 100644 tests/B16785/README.md
+ create mode 100644 tests/B16785/final.log
+ create mode 100644 tests/B16785/red.log
+ create mode 100644 tests/B16785/release.test.ts
+4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+vr-poker@0.0.0 <repo>
++-- @iwsdk/core@1.1.0
++-- @types/node@20.19.43
++-- iwer@2.9.2
++-- playwright-core@1.65.2
++-- three@npm:super-three@0.185.0
++-- tsx@4.23.15
++-- typescript@7.0.2
++-- vite@8.4.1
+`-- vitest@4.1.12
+
+verified 15 configured 14
+Mon Dec 21 17:28:45 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8933478400 17194323968  35% /
+de8a1651407949dfd644b549e326d9aca84a5f50
+cca127111e7e7ed1a12f30816662293affe3fa15
+cca127111e7e7ed1a12f30816662293affe3fa15
+CLEAN
+tsc exit 0
+Mon Dec 21 17:28:54 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8933478400 17194323968  35% /
+de8a1651407949dfd644b549e326d9aca84a5f50
+cca127111e7e7ed1a12f30816662293affe3fa15
+cca127111e7e7ed1a12f30816662293affe3fa15
+CLEAN
+
+ RUN  v4.1.12 <repo>
+
+ ✓ |unit| tests/B16644/dart-draw.test.ts > 'Sal' at 48 rows, 44 singles: from hand to release without losing siblings 155ms
+ ✓ |unit| tests/B16644/dart-draw.test.ts > 'Vince' at 48 rows, 44 singles: from hand to release without losing siblings 75ms
+ ✓ |unit| tests/B16644/dart-draw.test.ts > 'Vince' at 47 rows, 42 singles: from hand to release without losing siblings 63ms
+ ✓ |unit| tests/B16644/dart-draw.test.ts > 'Sal' at 47 rows, 41 singles: from hand to release without losing siblings 82ms
+ ✓ |unit| tests/B16644/dart-draw.test.ts > 'Vince' at 9 rows, 4 singles: from hand to release without losing siblings 36ms
+ ✓ |unit| tests/B16644/dart-draw.test.ts > refuses missing or invalid sources, duplicates and a full list of equal or higher priorities 14ms
+ ✓ |unit| tests/B16644/dart-draw.test.ts > drawing does not extend the shop's independent nine-dart history 1ms
+ ✓ |unit| tests/B16653/return-draw.test.ts > rough: hairspray remains visible on each release tick 83ms
+ ✓ |unit| tests/B16653/return-draw.test.ts > rough: dice remains visible on each release tick 38ms
+ ✓ |unit| tests/B16653/return-draw.test.ts > film: hairspray remains visible on each release tick 23ms
+ ✓ |unit| tests/B16653/return-draw.test.ts > film: dice remains visible on each release tick 31ms
+ ✓ |unit| tests/B16653/return-draw.test.ts > a stale back cannot override a live row or invent a missing or ambiguous purchase 21ms
+ ✓ |unit| tests/B16653/return-draw.test.ts > does not take over ball returns or override a full drawer 142ms
+stdout | tests/B16788/lead.test.ts > A4.07 gives its fixed cross-moment answer a head start
+{
+  head: 'A4.07',
+  reply: 'A4.09',
+  leadTicks: 124,
+  ready: true,
+  decoded: [ 'decode-test', 'E1.04', 'A4.07', 'A4.09' ],
+  starts: [
+    { when: 1.6666666666666667, offset: 0 },
+    { when: 3.7333333333333334, offset: 0 }
+  ],
+  waiting: 0
+}
+
+stdout | tests/B16788/lead.test.ts > A10.22 gives its fixed cross-moment answer a head start
+{
+  head: 'A10.22',
+  reply: 'A10.22a',
+  leadTicks: 195,
+  ready: true,
+  decoded: [ 'decode-test', 'E1.04', 'A10.22', 'A10.22a' ],
+  starts: [
+    { when: 1.6666666666666667, offset: 0 },
+    { when: 4.916666666666667, offset: 0 }
+  ],
+  waiting: 0
+}
+
+ ✓ |unit| tests/B16788/lead.test.ts > A4.07 gives its fixed cross-moment answer a head start 142ms
+ ✓ |unit| tests/B16788/lead.test.ts > A10.22 gives its fixed cross-moment answer a head start 9ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: full 4ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: cut 4ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: silent 4ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: capture 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: hidden 4ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: stand 4ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: other 4ms
+ ✓ |unit| tests/B16788/lead.test.ts > does not choose an answer for A12.09 4ms
+ ✓ |unit| tests/B16788/lead.test.ts > does not choose an answer for A13.01 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > a speculative large result cannot displace the opener or poison readiness 4ms
+ ✓ |unit| tests/B16788/lead.test.ts > a speculative reject result cannot displace the opener or poison readiness 6ms
+ ✓ |unit| tests/B16788/lead.test.ts > a pending decode joins actual demand once without holding the page 4ms
+ ✓ |unit| tests/B16788/lead.test.ts > ordinary demand takes its space back before any real line is evicted 4ms
+ ✓ |unit| tests/cutter-return/ownership.test.ts > anonymous: no stock take or completion 5ms
+ ✓ |unit| tests/cutter-return/ownership.test.ts > let go: no stock take or completion 1ms
+ ✓ |unit| tests/cutter-return/ownership.test.ts > lost tracking: no stock take or completion 1ms
+ ✓ |unit| tests/cutter-return/ownership.test.ts > path: no stock take or completion 1ms
+ ✓ |unit| tests/cutter-return/ownership.test.ts > wrong side: no stock take or completion 1ms
+ ✓ |unit| tests/cutter-return/ownership.test.ts > both hands: no stock take or completion 0ms
+ ✓ |unit| tests/cutter-return/ownership.test.ts > alias: no stock take or completion 0ms
+ ✓ |unit| tests/cutter-return/ownership.test.ts > fake order: no stock take or completion 0ms
+ ✓ |unit| tests/cutter-return/ownership.test.ts > purchase alias: no stock take or completion 1ms
+ ✓ |unit| tests/cutter-return/ownership.test.ts > made: no stock take or completion 1ms
+ ✓ |unit| tests/cutter-return/ownership.test.ts > wrong place: no stock take or completion 0ms
+ ✓ |unit| tests/cutter-return/ownership.test.ts > duplicate: no stock take or completion 0ms
+ ✓ |unit| tests/cutter-return/ownership.test.ts > the table refuses a missing request and the shop retires it 4ms
+ ✓ |unit| tests/cutter-return/ownership.test.ts > the table refuses a late request and the shop retires it 1ms
+ ✓ |unit| tests/cutter-return/ownership.test.ts > the table refuses a duplicate request and the shop retires it 2ms
+ ✓ |unit| tests/cutter-return/ownership.test.ts > the table refuses a nonfinite request and the shop retires it 1ms
+ ✓ |unit| tests/cutter-return/ownership.test.ts > the table refuses a released request and the shop retires it 1ms
+ ✓ |unit| tests/cutter-return/ownership.test.ts > a second stock object cannot substitute for the held cutter or acquire an order by alias 0ms
+ ✓ |unit| tests/cutter-return/ownership.test.ts > a bottle_opener cannot be taken or given back under the cutter id 0ms
+ ✓ |unit| tests/cutter-return/ownership.test.ts > a card cannot be taken or given back under the cutter id 0ms
+ ✓ |unit| tests/cutter-return/ownership.test.ts > a stack cannot be taken or given back under the cutter id 0ms
+ ✓ |unit| tests/cutter-return/ownership.test.ts > a keys cannot be taken or given back under the cutter id 0ms
+ ✓ |unit| tests/cutter-return/ownership.test.ts > a ranking_card cannot be taken or given back under the cutter id 0ms
+ ✓ |unit| tests/cutter-return/ownership.test.ts > a house_card cannot be taken or given back under the cutter id 0ms
+ ✓ |unit| tests/cutter-return/ownership.test.ts > a false away receipt cannot finish the act, and a loose stock object is never recalled by id alone 0ms
+stdout | tests/B16784/wake.test.ts > retires a future reply before a trusted wake: stop
+{
+  reason: 'stop',
+  tick: 127,
+  scheduled: 2.3,
+  stopped: 2.066666666666667,
+  connected: false
+}
+
+ ✓ |unit| tests/B16784/wake.test.ts > retires a future reply before a trusted wake: stop 121ms
+stdout | tests/B16784/wake.test.ts > retires a future reply before a trusted wake: replace
+{
+  reason: 'replace',
+  tick: 127,
+  scheduled: 2.3,
+  stopped: 2.066666666666667,
+  connected: false
+}
+
+stdout | tests/B16784/wake.test.ts > retires a future reply before a trusted wake: silent
+{
+  reason: 'silent',
+  tick: 127,
+  scheduled: 2.3,
+  stopped: 2.066666666666667,
+  connected: false
+}
+
+stdout | tests/B16784/wake.test.ts > retires a future reply before a trusted wake: natural
+{
+  reason: 'natural',
+  tick: 210,
+  scheduled: 2.3,
+  stopped: 2.066666666666667,
+  connected: false
+}
+
+ ✓ |unit| tests/B16784/wake.test.ts > retires a future reply before a trusted wake: replace 3ms
+ ✓ |unit| tests/B16784/wake.test.ts > retires a future reply before a trusted wake: silent 2ms
+ ✓ |unit| tests/B16784/wake.test.ts > retires a future reply before a trusted wake: natural 2ms
+ ✓ |unit| tests/B16784/wake.test.ts > checks a pending frame on refusal, not before, without needing another draw 3ms
+ ✓ |unit| tests/B16784/wake.test.ts > keeps a valid frozen reply through a mismatched stop and refused resume 2ms
+ ✓ |unit| tests/B16784/wake.test.ts > does not retire a started held word on the frozen clock 2ms
+ ✓ |unit| tests/B16784/wake.test.ts > normal running cancellation still removes the pending reply 2ms
+stdout | tests/B16785/release.test.ts > makes a new claim only on the actual hand-end step after the original single wakes and settles
+{
+  id: 'bought.1',
+  cancellation: 2781,
+  returned: 5824,
+  back: {
+    id: 'bought.1',
+    p: [ -0.45479996880050855, 1.03, 0.13956343519332465 ],
+    v: [ 0.8269090341827428, 2.6068409090909097, 1.0189755723757734 ],
+    overflow: { id: 'made.48', kind: 'firecracker', made: 'made.48' },
+    returnedAt: 5824
+  },
+  asleep: 48,
+  visible: 1
+}
+
+ ✓ |unit| tests/B16785/release.test.ts > makes a new claim only on the actual hand-end step after the original single wakes and settles 15650ms
+ ✓ |unit| tests/B16785/release.test.ts > requires a preceding clear observation and consumes the new right once 13ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on allActive 4ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on reused 5ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on missing 8ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on waking 3ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on translation 3ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on spin 3ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on grip 3ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on handOnly 3ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on path 3ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on print 3ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on newMember 5ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on newOwner 3ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on sourceCollision 4ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on memberCollision 7ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on sourceReassigned 3ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on competing 2ms
+ ✓ |unit| tests/B16785/release.test.ts > never recovers after a one-step ownership break even when the roster is restored 3ms
+ ✓ |unit| tests/B16785/release.test.ts > a promoted single or stale return at draw time cannot consume the slot 87ms
+ ✓ |unit| tests/B16785/release.test.ts > can end on the release itself; the previous clear observation survives a plain data copy but not a new night 36ms
+ ✓ |unit| tests/B16785/release.test.ts > an order with no original omission cannot acquire one on any later wake 2ms
+ ✓ |unit| tests/B16785/release.test.ts > discards the observation after new order even if pressure looks clear later 3ms
+ ✓ |unit| tests/B16785/release.test.ts > discards the observation after owner even if pressure looks clear later 2ms
+ ✓ |unit| tests/B16785/release.test.ts > discards the observation after missed tick even if pressure looks clear later 2ms
+ ✓ |unit| tests/B16785/release.test.ts > discards the observation after foreign back even if pressure looks clear later 2ms
+ ✓ |unit| tests/B16785/release.test.ts > discards the observation after other hand even if pressure looks clear later 2ms
+ ✓ |unit| tests/B16785/release.test.ts > discards the observation after other man even if pressure looks clear later 2ms
+ ✓ |unit| tests/B16785/release.test.ts > discards the observation after different made row even if pressure looks clear later 3ms
+stdout | tests/B16613/draw-cap.test.ts > keeps a paid lighter and a new slide after 44 visible singles, then resumes ordinary table order
+paid paths bought.5 bought.6 selected [
+  'bought.1', 'bought.2', 'bought.3', 'bought.4',
+  'made.1',   'made.2',   'made.3',   'made.4',
+  'made.5',   'made.6',   'made.7',   'made.8',
+  'made.9',   'made.10',  'made.11',  'made.12',
+  'made.13',  'made.14',  'made.15',  'made.16',
+  'made.17',  'made.18',  'made.19',  'made.20',
+  'made.21',  'made.22',  'made.23',  'made.24',
+  'made.25',  'made.26',  'made.27',  'made.28',
+  'made.29',  'made.30',  'made.31',  'made.32',
+  'made.33',  'made.34',  'made.35',  'made.36',
+  'made.37',  'made.38',  'made.39',  'made.40',
+  'made.41',  'made.42',  'bought.5', 'bought.6'
+]
+
+ ✓ |unit| tests/B16613/draw-cap.test.ts > keeps a paid lighter and a new slide after 44 visible singles, then resumes ordinary table order 47ms
+ ✓ |unit| tests/B16613/draw-cap.test.ts > keeps both grips with the first purchase in the left hand 33ms
+ ✓ |unit| tests/B16613/draw-cap.test.ts > keeps both grips with the first purchase in the right hand 19ms
+ ✓ |unit| tests/B16613/draw-cap.test.ts > a photo, a flight and a gripped coin outrank loose change even after slot 48 1ms
+ ✓ |unit| tests/B16613/draw-cap.test.ts > an away rocket takes a loose slot rather than the last grip, with its correct pose exactly once 18ms
+ ✓ |unit| tests/B16629/caught-ball.test.ts > keeps the exact catch over loose change, follows the carry and hands off to one table ball 111ms
+ ✓ |unit| tests/B16629/caught-ball.test.ts > uses the purchased priority above moving made rows, not a forced last slot 1ms
+ ✓ |unit| tests/B16629/caught-ball.test.ts > never takes an equal purchase, print or grip, or exceeds a caller's smaller limit 3ms
+ ✓ |unit| tests/B16629/caught-ball.test.ts > cannot invent an overlay for a missing, wrong, unpurchased or already returned row at capacity 2ms
+stdout | tests/shop.kept.test.ts > keptAt(row, tick) > goes without a jump: no tick's step is over 25 mm, the first and the last step of each leg are the smallest, and it is on the straight line of its leg
+MEASURE the kept thing's largest step 18.8 mm a tick (1.13 m/s)
+
+ ✓ |unit| tests/shop.kept.test.ts > keptAt(row, tick) > is the source to the tick it was taken, the lead's catch place 48 ticks on, its rest from 116 ticks on, and the same answer twice 3ms
+ ✓ |unit| tests/shop.kept.test.ts > keptAt(row, tick) > goes without a jump: no tick's step is over 25 mm, the first and the last step of each leg are the smallest, and it is on the straight line of its leg 2ms
+ ✓ |unit| tests/shop.kept.test.ts > keptAt(row, tick) > a row with no place it was taken from, or a tick that is no number, is at its rest 0ms
+ ✓ |unit| tests/shop.kept.test.ts > where it rests > the first on the rail at his far side, (-0.459, felt + 0.05, -0.321): over the rail, 1.3 m from the player's seat, nearer Vince's seat than any other; each further one 8 degrees on toward Sal and 70 mm or more from the last 1ms
+ ✓ |unit| tests/shop.kept.test.ts > the drawer's list > a kept thing that is away in the table is put in the list at keptAt of the tick drawn, still and in no hand; one not away, one in the list already, or a full list: not put 1ms
+stdout | tests/cutter-return/controller.test.ts > Vince takes only the held stock cutter, finishes the catch, keeps it and gives it back after the hand
+CUTTER {"arm":0.5200000460192864,"lean":0.24620067448463653,"events":[["hands.cutter.vince",402],["hands.cutter.vince",734],["temper.vince.2",734],["hands.cutter.vince",1066],["temper.vince.3",1115]],"taken":[1067],"away":1068,"free":1069,"counter":1071,"dodge":false,"held":null,"data":{"rest":0,"on":"side table","place":"cigar_cutter","homeX":0.557,"homeZ":0.866,"homeYaw":0.3490658503988659,"path":false,"tip":false,"atRail":false,"vinceCutterSince":1067}}
+RETURN {"taken":[1067],"away":1068,"free":1069,"ended":6973,"back":[6973],"rested":7002,"where":"table","at":[-0.10316131427290473,0.743,0.08447531285375257],"hand":1}
+
+ ✓ |unit| tests/cutter-return/controller.test.ts > Vince takes only the held stock cutter, finishes the catch, keeps it and gives it back after the hand 14710ms
+ ✓ |unit| tests/cutter-return/draw.test.ts > rough: one table cutter through grip, catch, rail, release and return 758ms
+ ✓ |unit| tests/cutter-return/draw.test.ts > film: one table cutter through grip, catch, rail, release and return 2527ms
+
+ Test Files  11 passed (11)
+      Tests  107 passed (107)
+   Start at  17:28:57
+   Duration  26.74s (transform 6.06s, setup 0ms, import 12.58s, tests 35.25s, environment 1ms)
+
+focused exit 0
+Mon Dec 21 17:29:23 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8933494784 17194307584  35% /
+de8a1651407949dfd644b549e326d9aca84a5f50
+cca127111e7e7ed1a12f30816662293affe3fa15
+cca127111e7e7ed1a12f30816662293affe3fa15
+CLEAN
