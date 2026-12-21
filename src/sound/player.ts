@@ -31,6 +31,7 @@ import { LIMITER_NAME, limiterSource, type LimiterOptions } from "./limiter";
 import { placeOf } from "./places";
 import { motorPlace, motorPlay } from "./clipper";
 import { bindFlight } from "./flight";
+import { finiteMouth, speakerOfLine } from "./line-mouth";
 import { roomEars } from "./room";
 import { MOMENT } from "../talk/data";
 import { limiterCeilingDb, TUNING } from "./tuning";
@@ -46,9 +47,21 @@ const streetSiren = (row: SoundEvent) =>
   row.kind === "sound" && !row.loop && row.id === "street.siren_pass" && row.key === row.id;
 
 // A set with no named source keeps following the same hand or thing, even if it gives a position.
-const changedRow = (play: SoundEvent, change: SoundEvent): SoundEvent => ({
-  ...play, gain: change.gain, rate: change.rate, at: change.at ?? play.at, source: change.source ?? play.source,
-});
+// For speech an explicit position takes over, including while waiting for decode. This is the
+// player's private copy, not the logged row. A gain/rate change alone keeps its mouth.
+const changedRow = (play: SoundEvent, change: SoundEvent): SoundEvent => {
+  const next = { ...play, gain: change.gain, rate: change.rate, at: change.at ?? play.at, source: change.source ?? play.source };
+  if (change.at && speakerOfLine(next)) next.source = null;
+  return next;
+};
+
+// A draw sees the completed step. The man caches this read; neither the stand-in mouth nor
+// the prediction for the next step belongs here. A missing read must not move an active panner.
+const lineMouth = (row: SoundEvent, world: Readonly<World>): Vec3 | null => {
+  const man = speakerOfLine(row);
+  const p = man && world.men?.[man]?.headDrawn?.mouth;
+  return finiteMouth(p) ? p : null;
+};
 
 interface Voice {
   row: SoundEvent;
@@ -801,7 +814,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
    * caption and every row stay on the night's ticks, and a stop row or the same man's next line ends the voice
    * on the night's tick. A line whose decode lands after the night is past its file's end is not started, as before.
    */
-  const begin = (row: SoundEvent, lateTicks: number, fromFirstSample = false, notBeforeAudio?: number): boolean => {
+  const begin = (row: SoundEvent, world: Readonly<World>, lateTicks: number, fromFirstSample = false, notBeforeAudio?: number): boolean => {
     const found = pieceOf(row);
     if (found === "unknown") {
       counts.unknown++;
@@ -868,7 +881,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
       panner.refDistance = TUNING.pannerRefDistanceM;
       // Only a plain sound falls with its distance; a row with no listed loudness plays as before M31.
       panner.rolloffFactor = fallsWithDistance(answer.class) || answer.missing === "lufs" ? TUNING.pannerRolloff : 0;
-      place(panner, row.at);
+      place(panner, lineMouth(row, world) ?? row.at);
       out.connect(panner);
       out = panner;
       nodes.push(panner);
@@ -957,7 +970,8 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
     return state === "waiting" || state === "fetched";
   };
 
-  const play = (row: SoundEvent, worldTick: number) => {
+  const play = (row: SoundEvent, world: Readonly<World>) => {
+    const worldTick = world.tick;
     if (startedLoose.has(row)) return;
     if (row.key !== null) givenUp.delete(row.key);
     // B2264 (2)-(3): A line the talk started silent is stamped on the row itself; pass it over and count it via skip(row) without re-asking or holding it in waiting.
@@ -1027,7 +1041,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
         }
       }
     }
-    if (begin(row, late ? lateTicks : 0)) {
+    if (begin(row, world, late ? lateTicks : 0)) {
       // AN OLDER HELD LINE DOES NOT START OVER THE NEWER ONE (the lead's B12376, Dec 19, 2026). A line still held
       // for its file under this key, while this row has just started a voice under the key, is let go and counted
       // late. The talk writes no stop row for a line that ran to its end on the night (src/sound/system.ts), and
@@ -1137,7 +1151,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
         if (until > now && (age === 0 || (continued && age > 0 && age < clock.maxCatchUpTicks)))
           cassetteGate.set(row, { until, ticks: age + (until - now) * clock.tickHz });
       }
-      return play(row, world.tick);
+      return play(row, world);
     }
     if (row.key === null) return;
     if (row.action === "stop") {
@@ -1398,7 +1412,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
       hear(world);
       for (; cursor < world.sound.events.length; cursor++) handle(world.sound.events[cursor], world, continued);
       const under = reach.ready(world);
-      if (under) play(under, world.tick);
+      if (under) play(under, world);
       askRows(world);
       // A held line's stop at a word's end: its fall was written on the audio clock when its row was read. Once
       // that time has come the voice gives up its key; let go where the voice ended by itself or gave way.
@@ -1447,7 +1461,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
         // A held line starts at its own first sample (the trial of B3745 (2)); a held loop or piece of music
         // joins the night at the place it has come to, as before.
         const cutBefore = !isOnDemand && row.kind === "line" ? stopLater.get(key) : undefined;
-        if (begin(row, isOnDemand ? 0 : waitedTicks, !isOnDemand && row.kind === "line", cutBefore && keyed.get(key) === cutBefore.v ? cutBefore.at : undefined)) {
+        if (begin(row, world, isOnDemand ? 0 : waitedTicks, !isOnDemand && row.kind === "line", cutBefore && keyed.get(key) === cutBefore.v ? cutBefore.at : undefined)) {
           waiting.delete(key);
           notBefore.delete(key);
         } else if (!canCome(row)) {
@@ -1471,6 +1485,11 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
           // A stopped voice in the loose fade tail must never follow a restart.
           if (keyed.get("clip.buzz") !== v) continue;
           const at = motorPlace(v.row.tick, world.tick, world.shop, world.things);
+          if (at) place(v.panner, at);
+        } else if (v.panner && v.row.kind === "line") {
+          // Keep following through a held word, not through its released fade or replacement.
+          if (v.row.key === null || keyed.get(v.row.key) !== v) continue;
+          const at = lineMouth(v.row, world);
           if (at) place(v.panner, at);
         } else if (v.panner) followDelivery(v.row, world, v.panner);
       }
