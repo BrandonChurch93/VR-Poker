@@ -294,21 +294,6 @@ export const isOpen = (h: Pick<HandInput, "pinch" | "curl">) => h.pinch <= T.rel
 const same3 = (a: Vec3, b: Vec3) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
 const samePose = (a: Pose, b: Pose) => same3(a.p, b.p) && a.q[0] === b.q[0] && a.q[1] === b.q[1] && a.q[2] === b.q[2] && a.q[3] === b.q[3];
 const still3 = (v: Vec3) => v[0] === 0 && v[1] === 0 && v[2] === 0;
-/** One number for where the solids are: when it is the same as the tick before, none of them has moved. */
-const solidsSum = (solids: Solid[], dice: ThingShape[]): number => {
-  let sum = 0;
-  let k = 1;
-  for (const s of solids) {
-    const v = s.kind === "ball" ? [s.c[0], s.c[1], s.c[2], s.r] : [s.min[0], s.min[1], s.min[2], s.max[0], s.max[1], s.max[2]];
-    for (const x of v) sum += x * (k += 0.61803398875);
-    // a head as drawn turns and has three half sizes: they are in the sum, after the ball's own four
-    if (s.kind === "ball" && s.q && s.half) sum += (s.q[0] + 2 * s.q[1] + 3 * s.q[2] + 4 * s.q[3] + 5 * s.half[0] + 6 * s.half[1] + 7 * s.half[2]) * (k + 0.5);
-  }
-  for (const die of dice) {
-    for (const x of [...die.p, ...die.q, ...padHalf(die)]) sum += x * (k += 0.61803398875);
-  }
-  return sum;
-};
 export interface HandsOptions {
   /** False: every hand is stepped whole on every tick (for the test that the skip changes nothing). */
   skipStill?: boolean;
@@ -626,7 +611,19 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       clamp01(input.curl?.[4] ?? 0),
     ];
     const solids = port.solids(world);
-    const solidsNow = solidsSum(solids, dice);
+    // Keep the same ordered weights, but never let a die moving on the
+    // felt cancel a head moving into the wrist (B16691). No side cache.
+    let solidsNow = 0, diceSum = 0, k = 1;
+    for (const s of solids) {
+      const v = s.kind === "ball" ? [s.c[0], s.c[1], s.c[2], s.r] : [s.min[0], s.min[1], s.min[2], s.max[0], s.max[1], s.max[2]];
+      for (const x of v) solidsNow += x * (k += 0.61803398875);
+      // a head as drawn turns and has three half sizes: they are in the sum, after the ball's own four
+      if (s.kind === "ball" && s.q && s.half) solidsNow += (s.q[0] + 2 * s.q[1] + 3 * s.q[2] + 4 * s.q[3] + 5 * s.half[0] + 6 * s.half[1] + 7 * s.half[2]) * (k + 0.5);
+    }
+    for (const die of dice) {
+      for (const x of [...die.p, ...die.q, ...padHalf(die)]) diceSum += x * (k += 0.61803398875);
+    }
+    const diceNow = dice.length ? diceSum : undefined;
     // An empty hand given exactly what its last whole step was given, with no solid moved, when that step
     // left the hand exactly as it found it (settled: at rest, or held back by the table at the same place):
     // stepping it again would write the same numbers.
@@ -642,7 +639,8 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       samePose(input.wrist, m.real) &&
       inPinch === seen.pinch &&
       inCurl.every((c, i) => c === seen.curl[i]) &&
-      solidsNow === seen.solids
+      solidsNow === seen.solids &&
+      diceNow === seen.dice
     ) {
       options.onSkip?.(side, tick);
       return true;
@@ -1412,6 +1410,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       !was.cardsTap &&
       !m.cardsTap;
     m.seen = { pinch: inPinch, curl: [...inCurl] as FiveFingers, holds: input.holds, solids: solidsNow, settled };
+    if (diceNow !== undefined) m.seen.dice = diceNow;
     // Keep ordinary stack handoffs continuous. Once a short wager is on
     // the books, opening a replacement grip could complete it by accident.
     const addingToWager = heldShape?.kind === "stack" && heldShape.owner === "You" &&
