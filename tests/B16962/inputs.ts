@@ -3,7 +3,7 @@ import { playNight, PLATE_TICKS, MADE_EAR_TICKS, type Tally, type NightCues } fr
 
 // Separate players alongside the original, uninterrupted rotating menu.
 // Keys are input ticks, not the following observation step.
-export function playCue(seed: number, end: number, changed = true) {
+export function playCue(seed: number, end: number, changed = true, inspect?: NightCues["after"]) {
   const tally: Tally = { served: [], byTheGuard: -1, lastTick: -1, over: false, shortTicks: [], noOrder: [],
     replies: [], farewell: [], bill: { offers: [], debits: [], antes: [], deliveries: [] } };
   const slides: [number,string,string,boolean,boolean][] = [];
@@ -16,6 +16,7 @@ export function playCue(seed: number, end: number, changed = true) {
     shifts[from] = [to, item];
   };
   const after: NightCues["after"] = (tick, w, shop) => {
+    inspect?.(tick, w, shop);
     cash = w.game.view?.seats.You.dollars ?? -1;
     free = shop.availableDollars;
     standing = shop.buying.queue.length;

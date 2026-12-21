@@ -83,6 +83,7 @@ export const MADE = [
 ] as const satisfies readonly { tick: number; item: ShopItemId }[];
 
 interface Bill {
+  wagers?: {tick: number; move: string; dollars: number}[];
   offers: string[];
   debits: { item: string; dollars: number; tick: number }[];
   antes: { dollars: number; tick: number }[];
@@ -155,6 +156,7 @@ export const playNight = (seed: number, sweep: boolean, upTo: number, only?: rea
     night.engine.step(1);
     const tick = w.tick - night.startTick;
     if (tally?.bill) for (const ev of w.game.happenings) {
+      if (ev.kind === "move" && ev.seat === "You") tally.bill.wagers?.push({tick, move:ev.move, dollars:ev.dollars});
       if (ev.kind === "money_spent" && ev.to === "house") tally.bill.debits.push({ item: ev.what, dollars: ev.dollars, tick });
       if (ev.kind === "ante_paid" && ev.seat === "You") tally.bill.antes.push({ dollars: ev.dollars, tick });
     }
