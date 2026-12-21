@@ -847,19 +847,22 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
   // A queued job owns no bytes or decoder and cannot start after a reset.
   let recovering = 0;
   const waitingForRecovery: (() => void)[] = [];
-  const recover = async (other: string, probe: string, finish: (data: ArrayBuffer | null) => Promise<void>, lost?: () => boolean) => {
+  const recover = async (other: string, probe: string, finish: (data: ArrayBuffer | null, asked: boolean) => Promise<void>, lost?: () => boolean) => {
     if (recovering < TUNING.loaderParallel) recovering++;
     else await new Promise<void>(go => waitingForRecovery.push(go));
     try {
       let data: ArrayBuffer | null = null;
+      let asked = false;
       if (!lost?.() && deps.letGo?.() !== true && await canUseAlternate(probe) && !lost?.() && deps.letGo?.() !== true) {
         try {
           data = await deps.fetchBytes(other);
-        } catch {
-          // Two failed copies count as one failed ask of this logical file.
+          asked = !!data;
+        } catch (e) {
+          // The probe alone isn't a voice request; neither is a pack still cooling.
+          asked = !(e instanceof PackedAudioUnavailable && e.noRequest);
         }
       }
-      await finish(data);
+      await finish(data, asked);
     } finally {
       const next = waitingForRecovery.shift();
       if (next) next();
@@ -880,19 +883,21 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
       const due = clock() + 1.6;
       let pending = 1;
       let won = false;
-      let transfers = miss.noRequest ? 0 : 1;
+      let original = !miss.noRequest;
+      let retried = false;
       const answer = (from: string, data: ArrayBuffer | null) => {
         pending--;
         if (won || (pending > 0 && !data?.byteLength)) return Promise.resolve();
         won = true;
         askWelcome = undefined;
-        // finishLoad accounts for the last miss. Count the initial pair as
-        // well only if both asks went to the site and neither copy came.
-        if (!data?.byteLength && transfers === 2 && deps.letGo?.() !== true) {
+        // Both copies belong to the original round. Only the overlapping
+        // primary is another ask. finishLoad accounts for the last result,
+        // so even a successful second ask leaves one failure in the stats.
+        if (original && retried && deps.letGo?.() !== true) {
           failures.set(keyOf(job.id, job.piece), 1);
           failedAsks++;
         }
-        const done = finishLoad(job, from, data, data?.byteLength ? null : why, transfers === 0);
+        const done = finishLoad(job, from, data, data?.byteLength ? null : why, !original && !retried);
         done.then(resolve, reject);
         return done;
       };
@@ -900,9 +905,15 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
         let data: ArrayBuffer | null = null;
         try {
           data = await deps.fetchBytes(url);
+          retried = !!data;
         } catch (e) {
-          if (!won && e instanceof PackedAudioUnavailable) job.packRetryAtMs = e.retryAtMs;
-          if (!(e instanceof PackedAudioUnavailable && e.noRequest)) transfers++;
+          retried = !(e instanceof PackedAudioUnavailable && e.noRequest);
+          if (!won && deps.letGo?.() !== true) {
+            if (e instanceof PackedAudioUnavailable) job.packRetryAtMs = e.retryAtMs;
+            // Don't unlock another retry without its wait while the alternate is outstanding.
+            const wait = job.packRetryAtMs === undefined ? 0 : (job.packRetryAtMs - performance.now()) / 1000;
+            if (retried) againNotBefore = Math.max(againNotBefore, clock() + Math.max(retryDelay(original ? 2 : 1), wait));
+          }
         }
         await answer(url, data);
       };
@@ -918,7 +929,10 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
         };
         void retry().then(release, e => { release(); reject(e); });
       };
-      void recover(other, probe, data => answer(data ? other : url, data), () => won).catch(reject);
+      void recover(other, probe, (data, asked) => {
+        original ||= asked;
+        return answer(data ? other : url, data);
+      }, () => won).catch(reject);
     });
 
   const loadOnce = async (job: Job, set: SetName, free?: () => void) => {
@@ -942,8 +956,8 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
           job.stage = "night";
           free?.();
           if (opening) return welcome(job, url, other, probe, why, e);
-          return recover(other, probe, bytes => finishLoad(job, bytes ? other : url, bytes, bytes ? null : why,
-            noRequest && job.id === "E1.01" && job.piece === 0));
+          return recover(other, probe, (bytes, asked) => finishLoad(job, bytes ? other : url, bytes, bytes ? null : why,
+            noRequest && !asked && job.id === "E1.01" && job.piece === 0));
         }
       }
       if (e instanceof PackedAudioUnavailable) job.packRetryAtMs = e.retryAtMs;
