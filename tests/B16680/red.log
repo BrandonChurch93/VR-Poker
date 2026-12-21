@@ -1,0 +1,101 @@
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9992253440 16135548928  39% /
+b365042efe58a2c2343f190e56eb7acac69da5d7
+
+ RUN  v4.1.12 /home/user/workspace
+
+stdout | tests/B16680/stream.test.ts > tracks two controller-bought cans by order through transfer, tracking loss and a fresh squeeze
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+{"startTick":2280,"costs":[20,20],"taps":["shop.card.pick","shop.category:Bad ideas","shop.tile:hairspray","shop.buy","shop.back","shop.tile:hairspray","shop.buy","shop.back"],"handoff":2346,"loss":2413,"stop":2456,"sound":[{"tick":2292,"action":"play","id":"spray.stream","kind":"sound","at":[-0.2526642,1.0227546,0.465286],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":2346,"action":"stop","id":"spray.stream","kind":"sound","at":[0.1273358,1.0127546,0.345286],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":2346,"action":"play","id":"spray.stream","kind":"sound","at":[0.28987,1.1027545,0.4864768],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":2413,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.10013,1.0807107500000002,0.3764768],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":2446,"action":"play","id":"spray.stream","kind":"sound","at":[-0.2726642,1.0027546,0.465286],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":2456,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.2726642,1.0027546,0.465286],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3}]}
+
+stdout | tests/B16680/stream.test.ts > tracks two controller-bought cans by order through transfer, tracking loss and a fresh squeeze
+{"id":"bought.1","play":12,"end":66,"at":[-0.2526642,1.0227546,0.465286],"last":[0.1273358,1.0127546,0.345286],"travel":0.398622628559895,"error":0.398622628559895}
+{"id":"bought.2","play":66,"end":133,"at":[0.28987,1.1027545,0.4864768],"last":[-0.10013,1.0827545,0.3764768],"travel":0.40570925550201586,"error":0.40570925550201586}
+{"id":"bought.1","play":166,"end":176,"at":[-0.2726642,1.0027546,0.465286],"last":[-0.2726642,1.0027546,0.465286],"travel":0,"error":0}
+{"pcm":"952cdea070c1cfd0b58a70957697372640cce2638ec937ab4ca7ff804a6a66ed","fixed":"952cdea070c1cfd0b58a70957697372640cce2638ec937ab4ca7ff804a6a66ed","stationary":"952cdea070c1cfd0b58a70957697372640cce2638ec937ab4ca7ff804a6a66ed","voices":3}
+
+ × tests/B16680/stream.test.ts > tracks two controller-bought cans by order through transfer, tracking loss and a fresh squeeze 6925ms
+   → expected 0.398622628559895 to be +0 // Object.is equality
+   → expected null not to be null
+   → expected 0.40570925550201586 to be +0 // Object.is equality
+   → expected null not to be null
+   → expected null not to be null
+   → expected '952cdea070c1cfd0b58a70957697372640cce…' not to be '952cdea070c1cfd0b58a70957697372640cce…' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/B16680/stream.test.ts > tracks two controller-bought cans by order through transfer, tracking loss and a fresh squeeze
+AssertionError: expected 0.398622628559895 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 0.398622628559895
+
+ ❯ tests/B16680/stream.test.ts:158:37
+    156|     console.log(JSON.stringify({id,play:r.tick,end,at:r.at,last:owner(…
+    157|     if (n < 4) expect(Math.max(...travel)).toBeGreaterThan(.12);
+    158|     expect.soft(Math.max(...error)).toBe(0);
+       |                                     ^
+    159|     expect.soft(track).not.toBeNull();
+    160|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/B16680/stream.test.ts > tracks two controller-bought cans by order through transfer, tracking loss and a fresh squeeze
+ FAIL  tests/B16680/stream.test.ts > tracks two controller-bought cans by order through transfer, tracking loss and a fresh squeeze
+ FAIL  tests/B16680/stream.test.ts > tracks two controller-bought cans by order through transfer, tracking loss and a fresh squeeze
+AssertionError: expected null not to be null
+ ❯ tests/B16680/stream.test.ts:159:28
+    157|     if (n < 4) expect(Math.max(...travel)).toBeGreaterThan(.12);
+    158|     expect.soft(Math.max(...error)).toBe(0);
+    159|     expect.soft(track).not.toBeNull();
+       |                            ^
+    160|   }
+    161|   const pcm = hash(result), stationary = hash(mix(steady));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/B16680/stream.test.ts > tracks two controller-bought cans by order through transfer, tracking loss and a fresh squeeze
+AssertionError: expected 0.40570925550201586 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 0.40570925550201586
+
+ ❯ tests/B16680/stream.test.ts:158:37
+    156|     console.log(JSON.stringify({id,play:r.tick,end,at:r.at,last:owner(…
+    157|     if (n < 4) expect(Math.max(...travel)).toBeGreaterThan(.12);
+    158|     expect.soft(Math.max(...error)).toBe(0);
+       |                                     ^
+    159|     expect.soft(track).not.toBeNull();
+    160|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/B16680/stream.test.ts > tracks two controller-bought cans by order through transfer, tracking loss and a fresh squeeze
+AssertionError: expected '952cdea070c1cfd0b58a70957697372640cce…' not to be '952cdea070c1cfd0b58a70957697372640cce…' // Object.is equality
+ ❯ tests/B16680/stream.test.ts:164:24
+    162|   console.log(JSON.stringify({pcm,fixed,stationary,voices:result.playe…
+    163|   expect(stationary).toBe(fixed);
+    164|   expect.soft(pcm).not.toBe(fixed);
+       |                        ^
+    165|   expect(t).toEqual(original);
+    166|   const r = rows[0], end = rows[1].tick, id = r.source.slice(6);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  15:59:34
+   Duration  12.15s (transform 4.07s, setup 0ms, import 5.04s, tests 6.93s, environment 0ms)
+
+
+real	0m12.736s
+user	0m15.920s
+sys	0m1.405s
+result=1

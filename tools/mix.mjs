@@ -659,13 +659,14 @@ export const sourceTrackOf = (take, cfg = null) => {
       || (row.key === "boombox.hiss" && row.id === "tape.hiss" && row.kind === "sound" && row.loop === true);
     const flare = row.id === "flare.burn";
     const blast = row.id === "ext.blast";
-    const flow = blast || row.id === "pour.stream";
+    const mist = row.id === "spray.stream";
+    const flow = blast || mist || row.id === "pour.stream";
     if (!deck && ((!flow && !flare && row.id !== "lighter.flame") || row.key !== row.id || row.kind !== "sound" || !row.loop)) return null;
     if (flow && (row.loop !== true || row.action !== "play")) return null;
     let id = thingId(row.source), last = row.at;
     if (!id || !valid(last)) return null;
     const bought = (uid) => /^bought\.[1-9]\d*$/.test(uid);
-    if ((deck || blast) && !bought(id)) return null;
+    if ((deck || blast || mist) && !bought(id)) return null;
     // Seek to the first audible tick, then visit changed slices in order.
     const first = Math.max(0, row.tick);
     let lo = 0, hi = slices.length;
@@ -677,8 +678,8 @@ export const sourceTrackOf = (take, cfg = null) => {
     let index = lo - 1, deckIndex = -2, boundAt = row.tick;
     return {
       set(change) {
-        // A different deck starts a new play, not a position update on this one.
-        if (deck) return;
+        // A different deck or spray can starts a new play, never a SET on this one.
+        if (deck || mist) return;
         if (change.source !== null) id = thingId(change.source);
         if (valid(change.at)) last = change.at;
         if (flow && change.source !== null) {
@@ -703,7 +704,10 @@ export const sourceTrackOf = (take, cfg = null) => {
           for (const t of list) {
             if (t?.id !== id) continue;
             if (owner || t.where === "away" || !valid(t.p)) return last;
-            if (blast ? t.kind !== "extinguisher" || t.data?.bought !== id || t.data.broken
+            if (mist) {
+              if (t.kind !== "hairspray" || t.owner !== "You" || t.data?.bought !== id || t.data.item !== "hairspray" ||
+                  t.data.broken || t.where !== "hand" || (t.heldBy !== "left" && t.heldBy !== "right")) return last;
+            } else if (blast ? t.kind !== "extinguisher" || t.data?.bought !== id || t.data.broken
               : t.kind !== "whiskey_bottle" && t.kind !== "beer_bottle") return last;
             owner = t;
           }
