@@ -34,13 +34,21 @@ try {
       assert.equal(phase.adapter, "interrupted");
       assert.equal(phase.frozen, phase.at);
       assert.deepEqual(phase.remaining, []);
-      assert.ok(phase.effectGain.every(v => Math.abs(v - 1) < 1e-5));
       assert.ok(phase.master > 0);
       for (let c = 0; c < 2; c++) {
         const ratio = normal.watch.rms[c] / phase.watch.rms[c];
         console.log("running/recovered dry button RMS", phase.mode, c, ratio);
         assert.ok(Math.abs(ratio - result.expectedDuck) < 1e-4);
+        const feed = normal.feed.rms[c] / phase.feed.rms[c];
+        console.log("running/recovered room feed RMS", phase.mode, c, feed);
+        assert.ok(Math.abs(feed - result.expectedDuck) < 1e-4);
       }
+      assert.ok(phase.activeGain.every(v => Math.abs(v - 1) < 1e-5));
+      assert.deepEqual(phase.voice.peak, [0, 0]);
+    }
+    console.log("Active signal checks passed. Checking idle AudioParam readback separately.");
+    for (const phase of [seated, next]) {
+      assert.ok(phase.effectGain.every(v => Math.abs(v - 1) < 1e-5));
     }
     console.log("Control and routing assertions passed; inspect all PCM windows separately for residual audio.");
   } finally {

@@ -38,11 +38,12 @@ async function measure() {
   await p.limiterReady;
   await ctx.audioWorklet.addModule("tap.js");
   const tap = new AudioWorkletNode(ctx, "seat-tap", {
-    numberOfInputs: 4, numberOfOutputs: 1, outputChannelCount: [2],
+    numberOfInputs: 5, numberOfOutputs: 1, outputChannelCount: [2],
     channelCount: 2, channelCountMode: "explicit",
   });
   tap.connect(ctx.destination);
   [p.buses.voice, p.buses.effects, p.room.back, p.guard].forEach((node, i) => node.connect(tap, 0, i));
+  p.room.feeds.effects.connect(tap, 0, 4);
   const chunks = [];
   let received = 0, notify;
   tap.port.onmessage = ({ data }) => {
@@ -111,6 +112,8 @@ async function measure() {
     w.tick++;
     marks.button = ctx.currentTime;
     p.sync(w);
+    await until(marks.button + .045);
+    marks.activeGain = [p.buses.effects.gain.value, p.room.feeds.effects.gain.value];
     await until(marks.button + .8);
     if (mode === "running") {
       await until(began + duration + .1);
@@ -152,9 +155,18 @@ async function measure() {
     m.voice = await stereo(0, t, t + .7);
     m.wet = await stereo(2, t, t + .7);
     m.outEarly = await stereo(3, t, t + .02);
+    m.first20msByMs = [];
+    for (let i = 0; i < 20; i++) {
+      const left = t + i / 1000;
+      m.first20msByMs.push({
+        wet: (await stereo(2, left, left + .001)).rms,
+        out: (await stereo(3, left, left + .001)).rms,
+      });
+    }
     m.outTail = await stereo(3, t + .02, t + .5);
     m.outLate = await stereo(3, t + .55, t + .7);
     m.watch = await stereo(1, m.button, m.button + .25);
+    m.feed = await stereo(4, m.button, m.button + .25);
   }
   return { rate, mime: format.mime, age, duration, expectedDuck: 10 ** (-config.mix.voiceOverRestMinDb / 20),
     decoded: [...files].map(([id, b]) => ({ id, frames: b.length, channels: b.numberOfChannels })), data };
