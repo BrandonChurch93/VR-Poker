@@ -111,3 +111,19 @@ it("a new look after interruption gets a full count, the bluff and Sal's reply",
   b.settle();
   expect(lines(b)).toEqual([["C11.10", start + ordinary], ["C11.13", again + long], ["C11.15", again + long]]);
 });
+
+it("a tell still waiting behind the ordinary reply is discarded when Donnie folds", () => {
+  const b = createBench({ lineSeconds: id => id === "C11.10" ? 8 : undefined });
+  b.dealHand(1);
+  b.table.kind.Donnie = "nothing";
+  b.table.bluffing.Donnie = true;
+  const start = b.tick();
+  b.tell("stare.start", donnie);
+  b.run((long + 1) / hz);
+  b.table.stillIn = ["You", "Vince", "Sal"];
+  b.table.bluffing.Donnie = false;
+  b.tell("move", { who: "Donnie", move: "fold" });
+  b.settle();
+  expect(lines(b)).toEqual([["C11.10", start + ordinary]]);
+  expect(b.talk.takeNotes().filter(n => n.moment === "C11.m04").map(n => n.tick)).toEqual([start + long + 1]);
+});
