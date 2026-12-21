@@ -3,6 +3,8 @@
 // knock on the felt, a push over the felt, and putting a thing back. Nothing here keeps anything of its own:
 // every answer is read from the list it is given.
 import type { ClockNumbers } from "../../core/tick";
+import type { ManState } from "../../core/world";
+import { checkSide, reserveSide, sideFree, sideThrow } from "./side-reach";
 import type { HandSide, HandState, Pose, Quat, Thing, ThingHappening, ThingsSlice, Vec3 } from "../../core/world";
 import type { ManName, SeatName } from "../../game/events";
 import { config } from "../../core/config";
@@ -1376,14 +1378,14 @@ export const homeOf = (things: ThingsSlice, t: Thing): { at: Flat; q: Quat } | n
  * it is there within shop.returnSeconds. It is never popped in front of the player: it comes from a man's
  * hand along a computed path. (The man's reach for it and his look are the men's units' acting.)
  */
-export const comeBack = (things: ThingsSlice, t: Thing, tick: number, clock: ClockNumbers, by?: ManName): boolean => {
+export const comeBack = (things: ThingsSlice, t: Thing, tick: number, clock: ClockNumbers, by?: ManName, grip?: Vec3): boolean => {
   if (t.data.broken === true && !(t.kind === "glass" && isMans(t))) return false;
   const home = homeOf(things, t);
   if (!home) return false;
   const from = clampInRoom(t.p);
   let man = by ?? MEN[0];
   if (!by) for (const m of MEN) if (hyp2(from[0] - SEATS[m].at[0], from[2] - SEATS[m].at[1]) < hyp2(from[0] - SEATS[man].at[0], from[2] - SEATS[man].at[1])) man = m;
-  const hold = holdPointOf(man);
+  const hold = grip ?? holdPointOf(man);
   const guide = t.where === "table" && (t.kind === "ranking_card" || t.kind === "house_card");
   // A dealt card can cross the rail while still held. By the time it settles on the
   // floor, §7's clock is already running: throw it back on pickup, without a new wait.
@@ -1444,7 +1446,7 @@ function clearStackExit(t: Thing): void {
 /** A settled guide beyond the player's reach is as lost as one on the floor.
  * Deliberately not a distance rule for other things on the felt: cards, money
  * and keys can all be valid plays, and seats across the table own pieces too. */
-export const bringBackStrays = (things: ThingsSlice, tick: number, clock: ClockNumbers, sweep: "felt" | "floor" | "both" = "both"): string[] => {
+export const bringBackStrays = (things: ThingsSlice, tick: number, clock: ClockNumbers, sweep: "felt" | "floor" | "both" = "both", vince?: ManState): string[] => {
   const back: string[] = [];
   for (const t of things.list) {
     if (!t) continue;
@@ -1462,6 +1464,22 @@ export const bringBackStrays = (things: ThingsSlice, tick: number, clock: ClockN
           t.data.stackHeldUntil = tick + 1;
         }
       } else clearStackExit(t);
+      const canReach = t.where === "floor" && t.asleep && isFree(t) && alwaysComesBack(t) &&
+        t.owner === "You" && moneySpotOf(t) === "pile" && !cashNotForAHand(things, t) &&
+        !!sideFree(vince, tick + 1);
+      checkSide(t, tick, canReach);
+      if (canReach) {
+        const left = Number(t.data.stackExit) + Math.round(config.shop.returnSeconds * clock.tickHz) - tick;
+        const phase = reserveSide(things.list, t, tick, left);
+        if (phase === "wait") continue;
+        if (phase === "contact") {
+          if (comeBack(things, t, tick, clock, "Vince", sideThrow)) {
+            t.data.sideLeave = t.data.pathT0;
+            back.push(t.id);
+          }
+          continue;
+        }
+      }
     }
     if (t.where === "floor") {
       if (sweep === "felt") continue;

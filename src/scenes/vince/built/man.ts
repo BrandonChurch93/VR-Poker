@@ -9,6 +9,7 @@ import { makeLinePlay } from "../../men/lineplay";
 import { makePickPlay } from "../../men/pickplay";
 import { makeLeftCashHold } from "../../men/cashhold";
 import { makeCounter } from "../../men/counterdraw";
+import { makeSideDraw } from "../../men/side-draw";
 import { lookTickBefore, makeReach, type Reach, type Reached } from "../../men/reach";
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig, type Tier } from "../../../core/config";
@@ -300,6 +301,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
   const pickPlay = makePickPlay(root, head, k);
   const cashHold = makeLeftCashHold(root, "Vince", k);
   const counter = makeCounter(root, k);
+  const sideDraw = makeSideDraw(root);
   // His right hand's own answer to a thing done to him (src/scenes/men/handanswer.ts; the lead's B8089).
   const handAnswer = makeHandAnswer(root, "Vince", c);
   const bowlHand = makeBowlHand(root, c);
@@ -764,7 +766,8 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     else if (!bowl && !o.play && !reached && !off) {
       // Blend the catch from the gesture he is actually finishing. Dropping
       // the pose at the last syllable snapped his wrist back to the rail.
-      if (!sips.has(drawn.name) && linePlay(world, tick, !!answered)) order.push("line");
+      if (!answered && !sips.has(drawn.name) && sideDraw(world, tick)) order.push("cash");
+      else if (!sips.has(drawn.name) && linePlay(world, tick, !!answered)) order.push("line");
       if (counter(s, tick)) order.push("counter");
       if (replacing === "lapel") pickPlay.ride();
     }
