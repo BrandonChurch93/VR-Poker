@@ -1,0 +1,44 @@
+import { expect, it } from "vitest";
+import { Vector3 } from "three";
+import { clockNumbers, config } from "../../src/core/config";
+import { createRandom } from "../../src/core/random";
+import { emptyWorld, type Before } from "../../src/core/world";
+import { seatSal } from "../../src/scenes/sal/built/man";
+import { joinFromDisk } from "../../src/scenes/sal/built/testing";
+import { system as table } from "../../src/scenes/table";
+
+for (const tier of ["rough", "film"] as const) it(tier + " · mixed starts after dealing, both wrists vs plain", async () => {
+  const man = await joinFromDisk(tier);
+  try {
+    seatSal(man, config);
+    const clock = clockNumbers(), k = clock.tickHz / config.clock.puppetStepHz;
+    const hands = ["hand_L","hand_R"].map(id => man.root.getObjectByName(id)!);
+    const read = (action: string, age: number) => {
+      const w = emptyWorld(config, 2);
+      table.init(w, { config, random: createRandom(config.seed), clock });
+      const prior = (action: string, since: number): Before => ({ action, since, variant: 0, line: null, lineSince: -1 });
+      const deal = prior(action, 2000);
+      const idle = prior("idle", age ? 2000 + 20 * k : 2000);
+      const start = age ? idle.since + age * k : 6000;
+      const history = age ? [deal] : [];
+      const at = (step: number) => {
+        w.tick = start + step * k;
+        Object.assign(w.men.Sal, { variant: 0, cut: false, cutOf: null, homing: null }, step < 0
+          ? { action: "idle", actionSince: idle.since, actionUntil: start, before: history[0] ?? null, befores: history }
+          : { action: "sip", actionSince: start, actionUntil: start + 4000, before: idle, befores: [idle,...history] });
+        man.drawAt(w, w.tick);
+        return hands.map(h => h.getWorldPosition(new Vector3()));
+      };
+      const rows = Array.from({ length: 11 }, (_, i) => at(i - 1));
+      const mm = rows.slice(1).map((row, i) => row.map((v,j) => v.distanceTo(rows[i][j]) * 1000));
+      console.log("start " + JSON.stringify({ tier, action, age, mm }));
+      return mm;
+    };
+    const own = read("idle", 0);
+    for (const [action, age] of [["deal the draw",1],["dealer draws",1],["dealer draws",2]] as const) {
+      const rows = read(action, age);
+      for (const [step, row] of rows.entries()) for (const [side, mm] of row.entries())
+        expect.soft(mm, action + " " + age + " step " + step + " " + hands[side].name).toBeLessThanOrEqual(60 + own[step][side]);
+    }
+  } finally { man.dispose(); }
+}, 60000);
