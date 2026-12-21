@@ -526,7 +526,7 @@ export const vinceDartReserved = (world: Readonly<World>, caught: number, hz: nu
 /**
  * Give the engine the held item. `named` identifies a physical rocket, lighter or horn; a press names nothing.
  */
-const giveUse = (engine: ShopEngine, action: ItemUseAction, named: string | null = null, order?: string, scripted = false, mounted = false): void => {
+const giveUse = (engine: ShopEngine, action: ItemUseAction, named: string | null = null, order?: string, scripted = false, mounted = false): readonly ShopSoundHook[] | undefined => {
   if (!scripted && action.item === "extinguisher" && action.kind === "release") {
     // The loop remembers its own horn even if the order is gone. Never borrow a spare.
     engine.useItem(action);
@@ -550,6 +550,7 @@ const giveUse = (engine: ShopEngine, action: ItemUseAction, named: string | null
   if (mounted && (!loose || loose.uid !== named || order !== named || !engine.recovery.room.lighterLit)) return;
   const result = engine.useItem(action, loose ? { uid: loose.uid, kind: loose.itemId, ...(scripted ? { scripted: true } : {}) } : null, named, mounted);
   if (!scripted) placeBallImpact(action, result.effect.sounds, engine.tick);
+  return result.effect.sounds;
 };
 
 // Keep the contact, sound, temper and any warning. A debounced bounce
@@ -1358,7 +1359,10 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       if (coins.ask.length) engine.dartsOfTick(coins.ask, [], STICK.most, !gate.nightOver);
       // The catches asked on the tick before: the use of the dart at the man, caught (catch.palm) or not (darts.bounce).
       if (!gate.nightOver) {
-        for (const c of darts.caught) giveUse(engine, { item: "darts", kind: "throw_at_man", man: c.man as ManName, caught: true });
+        for (const c of darts.caught) {
+          const hooks = giveUse(engine, { item: "darts", kind: "throw_at_man", man: c.man as ManName, caught: true });
+          if (hooks) engine.placeDartCatch(c.id, c.man, hooks);
+        }
         for (const c of darts.missed) {
           if (c.man === "Vince") vinceMiss(engine);
           else giveUse(engine, { item: "darts", kind: "throw_at_man", man: c.man as ManName });

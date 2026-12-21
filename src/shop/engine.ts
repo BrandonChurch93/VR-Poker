@@ -1081,6 +1081,14 @@ export class ShopEngine {
     this.dartsHeld = held;
   }
 
+  /** Only the accepted dart's own palm, not a scripted catch or a later throw. */
+  placeDartCatch(id: string, man: string, hooks: readonly ShopSoundHook[]): void {
+    const held = this.dartsHeld.find(d => d.id === id && d.man === man && d.since === this.tick);
+    if (!held || !isFiniteVec3(held.from)) return;
+    const palm = hooks.find(s => s.id === "catch.palm" && s.source === man && s.tick === held.since);
+    if (palm) this.dartImpact.set(palm, [...held.from]);
+  }
+
   /** Orders or the stock cutter id requested by Vince since this was last asked (src/shop/vincekeeps.ts). */
   drainVinceTook(): string[] {
     return this.vinceTook.splice(0, this.vinceTook.length);

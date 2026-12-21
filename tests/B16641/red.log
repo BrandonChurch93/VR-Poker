@@ -1,0 +1,84 @@
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8210853888 17916948480  32% /
+93c72d4b7ee899066456d27a9d1af3d373297635
+++ NO_COLOR=1
+++ timeout -k 2s 118s node --input-type=module -e 'import {startVitest} from "vitest/node";const v=await startVitest("test",["tests/B16641/palm.test.ts"],{config:false,watch:false,run:true,maxWorkers:2,silent:false,reporters:["verbose"],testTimeout:90000});await v.close()'
+
+ RUN  v4.1.12 /home/user/workspace
+
+stdout | tests/B16641/palm.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/B16641/palm.test.ts > Vince catches a purchased dart once at the held dart, not the seat
+{"man":"Vince","id":"bought.1","hits":[1126],"catches":[{"id":"bought.1","man":"Vince","from":[-0.6615370031776489,0.860240675,0.11451650344008206],"q":[-0.38867160211531215,0.5134956027946562,-0.3593342019556458,0.6753781036756878],"since":1127,"throwTick":1151}],"seat":[-0.39999999999999997,0.74,0],"palms":[{"tick":1127,"action":"play","id":"catch.palm","kind":"sound","at":[-0.39999999999999997,0.74,0],"source":"Vince","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"boards":[{"tick":1163,"action":"play","id":"darts.board","kind":"sound","at":[-0.46963379919145304,1.730583272563528,-1.913240514705097],"source":"dart","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+stdout | tests/B16641/palm.test.ts > Sal catches a purchased dart once at the held dart, not the seat
+{"man":"Sal","id":"bought.1","hits":[1123],"catches":[{"id":"bought.1","man":"Sal","from":[0.012928051105375886,0.888526325,-0.6310969191754383],"q":[-0.2311814144855239,0.2323815145607206,-0.47617412983644575,0.8159731511278063],"since":1124,"awayTick":1184}],"seat":[0,0.74,-0.39999999999999997],"palms":[{"tick":1124,"action":"play","id":"catch.palm","kind":"sound","at":[0,0.74,-0.39999999999999997],"source":"Sal","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"boards":[]}
+
+ × tests/B16641/palm.test.ts > Vince catches a purchased dart once at the held dart, not the seat 2906ms
+   → expected [ -0.39999999999999997, 0.74, +0 ] to deeply equal [ -0.6615370031776489, …(2) ]
+ × tests/B16641/palm.test.ts > Sal catches a purchased dart once at the held dart, not the seat 1906ms
+   → expected [ +0, 0.74, -0.39999999999999997 ] to deeply equal [ 0.012928051105375886, …(2) ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/B16641/palm.test.ts > Vince catches a purchased dart once at the held dart, not the seat
+AssertionError: expected [ -0.39999999999999997, 0.74, +0 ] to deeply equal [ -0.6615370031776489, …(2) ]
+
+- Expected
++ Received
+
+  [
+-   -0.6615370031776489,
+-   0.860240675,
+-   0.11451650344008206,
++   -0.39999999999999997,
++   0.74,
++   0,
+  ]
+
+ ❯ tests/B16641/palm.test.ts:68:26
+     66|     } else expect(boards).toEqual([]);
+     67|     expect(palms).toMatchObject([{ action: "play", tick: held.since, s…
+     68|     expect(palms[0]!.at).toEqual(held.from);
+       |                          ^
+     69|     expect(palms[0]!.at).not.toBe(held.from);
+     70|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/B16641/palm.test.ts > Sal catches a purchased dart once at the held dart, not the seat
+AssertionError: expected [ +0, 0.74, -0.39999999999999997 ] to deeply equal [ 0.012928051105375886, …(2) ]
+
+- Expected
++ Received
+
+  [
+-   0.012928051105375886,
+-   0.888526325,
+-   -0.6310969191754383,
++   0,
++   0.74,
++   -0.39999999999999997,
+  ]
+
+ ❯ tests/B16641/palm.test.ts:68:26
+     66|     } else expect(boards).toEqual([]);
+     67|     expect(palms).toMatchObject([{ action: "play", tick: held.since, s…
+     68|     expect(palms[0]!.at).toEqual(held.from);
+       |                          ^
+     69|     expect(palms[0]!.at).not.toBe(held.from);
+     70|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  15:40:58
+   Duration  9.37s (transform 3.46s, setup 0ms, import 4.32s, tests 4.85s, environment 0ms)
+
+
+real	0m9.820s
+user	0m14.769s
+sys	0m1.158s
