@@ -1,0 +1,96 @@
+B16263 start=1 estimate=180 hard=360 2026-12-21T11:12:53.890790326Z
+free_bytes=17390116864 2026-12-21T11:12:53.906635073Z
+From https://github.com/BrandonChurch93/VR-Poker
+ * branch            lead/join-b16262 -> FETCH_HEAD
+bb8d190d1fb9e75cdea02b4c8dfb7ad86001c1fd 1904ed23c3fde09c46b6f860d1833220b23519f3 d74a3f10bc02ed780de90fa1eb8cd9e8fa3f7580
+verified copy: 2711c8ef8df9cac46f3d4573daa3ab9b33e768d0
+verified copy: ea09cd01c20f8262bdb3aff6ccfc837ffad1a83c
+verified copy: 9b28dd943615a2b3162da06bc7b0bec37eb8166b
+verified copy: 33ec8bc186ee179f71c68d0fd639281b628a777c
+verified copy: 6876e24c8ce6127e5a2b8ada02d04c2274cfd99c
+verified copy: fb701d47b6e13f94bd5d0e22595ee39f07f23b99
+verified copy: e7b423b31219df75d06b03fab418c80c53f2c996
+verified copy: c64a953b56ad3b485c08dcd42517079532433a5d
+verified copy: 0bdc611a47dafdafdf47d6f3c364a5954e28348f
+verified copy: 9179d5f05563c0f34921e150d4e07781a302e250
+verified copy: 126f5732bfc3f0aa532ede4275efc34a10e1dfc3
+verified copy: 42baffdcfc26713ca234a790675fa72a3fd33a4b
+verified copy: 8b842b08f2a38969e8472d156e57cdf5c5116723
+verified copy: 9dccb4bb6b0906bae9c400be60b3cd29113d0317
+verified copy: 461b55e7a9904764baef7f83c92dde0309262d19
+verified copy: 837c26b41487b6d7873b47921ef591d7ff6611f7
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+862a7e155ab49a70c169ed2262f1b7c2d59941185bee83d1379d0be18fe95f83  MANIFEST.sha256
+free_bytes=17390018560 2026-12-21T11:12:55.126480564Z
+Switched to a new branch 'agent/b16263-proof'
+free_bytes=17389924352 2026-12-21T11:12:55.702981835Z
+/*
+!/*/
+/config/
+/src/
+/tools/
+/parts/
+/public/
+/script/
+/scripts/
+/tests/
+/sound/
+/audio/FORMAT.json
+/audio/**/*.json
+/audio/LEDGER.csv
+/pipeline/blender/
+/pipeline/heads/vince/presets.json
+/pipeline/**/*.ts
+/pipeline/**/*.mjs
+/pipeline/**/*.mts
+/kit/
+/home/user/workspace/B16257/out/work/approved-4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+26542583f40edb08c0f2e0e94d8dc9980ca6dd57b7709e2a46772243ec5f8a8b  tsconfig.json
+6591b93e64bea48df5628f01f330eccb2d6e19e491106e4e7d727ab32c2f806c  vite.config.ts
+8d3a497fcef639116215e996905de6ac1c41d6b06126a00e573ada15528fea3a  tests/room.shaders.test.ts
+abd8b254df950e791e2830d5fbbd0af87b527c1761d63ad63ccea83dac09f8d0  tests/shop.printpicture.rows.ts
+1fddae1e3743eea6e8d51c59c2c052615ebad6818bc6e9a84d036ffbb7409886  tools/lib/frozen.mjs
+1006308b9b97fe54bc02cece5922388be97578c5b9e9c552f66bccc802a24387  tools/lib/browser.mjs
+618decf0df2fcf2610e71d597ad383caf99064f89672ec96892b2702a9f2e95a  tools/lib/reference-setup.mjs
+34d8f4daa0ccadf75c2fa3aa85c0ea51439a7b050ba3a6411aeae6c544dbf3be  tools/lib/facts.mjs
+6657bfb52fa47a8a45a09eaaa6f79a5d53cab416dd5f504b28d49ce3442c0458  pipeline/blender/sal/sal.json
+4945fee79e5678691de4e2200c5ad84e2919ac6d999871f39ed8eedfff88a2b3  pipeline/blender/sal/body.json
+40940991a001ba029226f55dffb00b69d1734ae0b36740f08d5f00ad24d8b3f0  pipeline/blender/vince/body.json
+9961ce84246ed0f27bafe65cf53d19ba0b965e32f7f95d6c5f41049a9f6d9782  pipeline/blender/donnie/body.json
+ecc4e7d0c2e303afe4bd37d861f96f0b5acaa51bc6aa36a11f7985c4051efa10  pipeline/heads/vince/presets.json
+8718aad273bbfe60f6bc1868bdc33ca02b998040f47ca76d3429fbbe319eab62  audio/FORMAT.json
+82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f  public/audio/manifest.json
+e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50  config/look.json
+180b2345171cdbad439f971a0b76ef1acfb0c849c27225323f94f40c0d3839d6  script/review_set.json
+v20.20.2
+10.8.2
+vr-poker@0.0.0 /home/user/workspace/B16257
++-- @iwsdk/core@1.1.0
++-- @types/node@20.19.43
++-- iwer@2.9.2
++-- playwright-core@1.65.2
++-- three@npm:super-three@0.185.0
++-- tsx@4.23.15
++-- typescript@7.0.2
++-- vite@8.4.1
+`-- vitest@4.1.12
+
+/home/user/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome
+free_bytes=17282256896 2026-12-21T11:13:00.497336563Z
+setup_exit=0 2026-12-21T11:13:00.529582278Z
