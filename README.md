@@ -27,7 +27,7 @@ The page opens on the first view and waits for "Sit down". The mouse hands play 
 
 ## Play
 
-The game keys work once you are seated. The public preview F (`47fb7b45d`) and the local candidate (`ac6cd622c`) have the same controls for staking your keys and shopping on the felt. The local guide adds instructions for both.
+The game keys work once you are seated. The public preview (F) and the local build use the same controls for staking your keys and shopping on the felt. The local How to play guide adds instructions for both.
 
 The moves, by your two hands:
 
