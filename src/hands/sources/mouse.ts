@@ -5742,7 +5742,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // the felt from the shoulder the planned lean gives it, so the opening hand has no pull back to make.
     const rollSupport = laid === freed && freed?.rollLean ? add(shoulderOf(side, c), freed.rollLean) : shoulderNow(side, c);
     const deskRoll = HOVER.onArm && !BOUND.on && laidThing?.kind === "roll" && laidThing.owner === "You";
-    const downOnFelt = layingFan(world, h) ? { ...laid, p: onArm(side, laid.p) }
+    // Keep the ranking card's supported carry limit through the lay.
+    // Otherwise the line follows a distant pointer and the empty wrist
+    // snaps back onto the arm when the withdrawal ends.
+    const rankLay = HOVER.onArm && !BOUND.on && laidThing?.kind === "ranking_card" && s.rankReach?.side === side;
+    const downOnFelt = layingFan(world, h) || rankLay ? { ...laid, p: onArm(side, laid.p) }
       : HOVER.onArm && (BOUND.on || laidThing?.kind === "keys" || desktopStack(laidThing) || desktopCard(laidThing))
         ? { ...laid, p: onArm(side, laid.p, strokeReach(laidThing), support) }
         : deskRoll ? { ...laid, p: onArm(side, laid.p, ARM_FULL_M, rollSupport) } : laid;
