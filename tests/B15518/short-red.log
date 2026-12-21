@@ -1,0 +1,33 @@
+
+> vr-poker@0.0.0 test
+> vitest run --project unit --maxWorkers=1 tests/B15518/short-after-price.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/night-flow
+
+stdout | tests/B15518/short-after-price.test.ts > a fresh A can confirm the last settled stack after Sal takes the other for a purchase
+B15518 {"offer":"stack.You.3","receipt":[{"tick":11224,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"quarters","spent":11100,"things":["stack.You.1"],"at":[-0.2693659281763248,0.743,0.34620203520031645],"left":0}],"at":11812,"moves":[],"confirmed":false,"after":{"actor":"You","what":"turn"}}
+
+ ❯ |unit| tests/B15518/short-after-price.test.ts (1 test | 1 failed) 29155ms
+   × a fresh A can confirm the last settled stack after Sal takes the other for a purchase 29154ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B15518/short-after-price.test.ts > a fresh A can confirm the last settled stack after Sal takes the other for a purchase
+AssertionError: expected [ …(12) ] to include { id: 'stack.You.3', …(10) }
+ ❯ tests/B15518/short-after-price.test.ts:138:27
+    136|   }
+    137|   expect(calls()).toMatchObject([{ move: "call", stacks: 1, allIn: tru…
+    138|   expect(potOf(w.things)).toContain(offer);
+       |                           ^
+    139|   expect(view().seats.You.dollars).toBe(0);
+    140|   console.log("B15518 completion", JSON.stringify(calls()));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  04:38:11
+   Duration  33.03s (transform 2.98s, setup 0ms, import 3.71s, tests 29.15s, environment 0ms)
+
