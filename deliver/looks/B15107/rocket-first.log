@@ -1,0 +1,47 @@
+
+ RUN  v4.1.12 /home/user/workspace/tape
+
+stdout | tests/B15107/rocket.test.ts > paid rocket before_draw
+B15107 {"phase":"before_draw","served":881,"ready":1252,"paid":[{"kind":"money_spent","to":"house","stacks":3,"dollars":30,"what":"bottle_rocket","tick":194,"hand":1}],"flick":{"tick":1554,"stage":"before_draw"},"launch":{"tick":1555,"left":{"p":[-0.3142127,1.1553971,0.5190919],"base":[-0.2,1.04,0.8999999999999999],"lean":[0,0,-0.23999999999999988],"shoulder":[-0.2,1.04,0.66],"fixed":0.41406764202882346,"body":0.21497935755627795,"drawn":0.21497935755627795,"tracked":true,"held":"bought.1","blend":1},"right":{"p":[-0.1157546,1.2059066,0.5336589],"base":[0.2,1.04,0.8999999999999999],"lean":[0,0,-0.23999999999999988],"shoulder":[0.2,1.04,0.66],"fixed":0.5113039887326617,"body":0.37840195677867466,"drawn":0.37840195677867466,"tracked":true,"held":"lighter","blend":1},"gap":0.20530227600993617,"stage":"before_draw","lit":true,"rocket":[-0.246,1.11,0.45],"lighter":[-0.131,1.145,0.45],"gapM":0.12020815280171303},"r":{"thing":"bought.1","since":1555,"until":1735,"from":{"p":[-0.246,1.11,0.45],"q":[0,0.8096842117650032,0,0.5868658085273716]}},"heard":[{"tick":1554,"by":"work","what":"lighter.flick"},{"tick":1555,"by":"work","what":"bottle_rocket.launch"},{"tick":1634,"by":"work","what":"lighter.shut"}],"sent":[{"event":"use.bottle_rocket.launch","man":null,"moment":"G4.m11","raisedTick":1555,"dispatchedTick":1555,"givenTick":1556},{"event":"use.bottle_rocket.spent","man":null,"moment":"G4.m12","raisedTick":1735,"dispatchedTick":1735,"givenTick":1736}],"told":[{"kind":"thing_done","name":"use.bottle_rocket.launch","man":null,"happenedTick":1555,"tick":1556,"hand":1},{"kind":"thing_done","name":"use.bottle_rocket.spent","man":null,"happenedTick":1735,"tick":1736,"hand":1}],"sounds":[{"id":"rocket.launch","tick":1555,"action":"play"},{"id":"rocket.skitter","tick":1555,"action":"play"}],"flight":[{"world":1556,"phase":"flight","p":[-0.24563021852627592,1.11,0.44951783127332795],"q":[0,0.7976517084533177,0,0.6031183565449681]},{"world":1579,"phase":"flight","p":[-0.03300587113493539,1.11,0.17227081343688022],"q":[0,0.4424055526888285,0,0.8968151018744567]},{"world":1662,"phase":"flight","p":[0.468856668764159,1.8326706189000497,-0.4821222241335476],"q":[0,0.4422835695006144,-0.014538962245095374,0.8967574157633885]},{"world":1734,"phase":"flight","p":[0.9042073057850604,0.0690697095004289,-1.049788473592232],"q":[0,0.10584346177523275,-0.6542250360139928,0.7488569715586045]},{"world":1735,"phase":"ended","p":[0.9102538424103508,0.020000000000000018,-1.0576727270569362],"q":[0,0.4424055526888284,0,0.8968151018744569]}],"flying":179,"rest":5764,"lines":[{"id":"G4.15","tick":891,"cause":879,"stage":"ante"},{"id":"G4.18","tick":1556,"cause":1555,"stage":"before_draw"},{"id":"G4.19","tick":1779,"cause":1555,"stage":"before_draw"},{"id":"G4.20","tick":2046,"cause":1735,"stage":"before_draw"}],"stages":[[0,"none"],[121,"ante"],[1553,"deal"],[1554,"before_draw"],[3042,"draw"],[3796,"after_draw"],[4607,"showdown"],[5131,"pot"],[6141,"none"],[6261,"ante"],[6983,"deal"],[6984,"before_draw"]],"max":{"left":[0.784783757218318,0.4999999275575648,0.4999999275575648],"right":[0.6608372459682188,0.49999997947962965,0.49999997947962965]},"min":{"tick":51,"left":{"p":[-0.14,0.825,0.52],"base":[-0.2,1.04,0.8999999999999999],"lean":[0,0,-0.2599999999999999],"shoulder":[-0.2,1.04,0.64],"fixed":0.44070965498840614,"body":0.25342651794948384,"drawn":0.25342651794948384,"tracked":true,"held":null,"blend":0},"right":{"p":[-0.0283653,0.8553721,0.3624227],"base":[0.2,1.04,0.8999999999999999],"lean":[0,0,-0.2599999999999999],"shoulder":[0.2,1.04,0.64],"fixed":0.61255818105531,"body":0.4040882690425324,"drawn":0.4040882690425324,"tracked":true,"held":null,"blend":0},"gap":0.19548753458415197},"pairMin":{"tick":1245,"left":{"p":[-0.3142127,1.1553971,0.5190919],"base":[-0.2,1.04,0.8999999999999999],"lean":[0,0,-0.23999999999999988],"shoulder":[-0.2,1.04,0.66],"fixed":0.41406764202882346,"body":0.21497935755627795,"drawn":0.21497935755627795,"tracked":true,"held":"bought.1","blend":1},"right":{"p":[-0.1157546,1.2059066,0.5336589],"base":[0.2,1.04,0.8999999999999999],"lean":[0,0,-0.23999999999999988],"shoulder":[0.2,1.04,0.66],"fixed":0.5113039887326617,"body":0.37840195677867466,"drawn":0.37840195677867466,"tracked":true,"held":"lighter","blend":1},"gap":0.20530227600993617},"dual":467,"interactions":[],"checked":7498,"shortcuts":[[1252,"shortcut:1987:4:1:5:ante:a"],[2363,"shortcut:1987:4:1:11:turn:b"],[3238,"shortcut:1987:4:1:17:draw:d"],[4047,"shortcut:1987:4:1:22:turn:a"],[4727,"shortcut:1987:4:1:27:show:s"],[6403,"shortcut:1987:4:2:37:ante:a"]],"pot":{"kind":"pot_ended","endedBy":"showdown","keysHand":false,"winners":["Vince"],"potStacks":16,"potDollars":160,"shares":{"Vince":16},"oddStacksLeft":0,"putInStacks":{"Donnie":4,"You":4,"Vince":4,"Sal":4},"lostAtTheEnd":["Donnie","You","Sal"],"tie":null,"lastBetOrRaiseBy":"Donnie","lastBetOrRaiseCalled":true,"winnerKind":"pair","winnerStrength":"pair","winnerWasBluffing":false,"tick":5130,"hand":1},"pushed":6000,"end":6140,"dollars":{"Donnie":160,"You":130,"Vince":320,"Sal":160},"paidOut":true,"ledger":false,"beforeDeal":{"tick":6464,"returns":[],"pending":[],"rocket":"away","free":[null,null],"lit":false},"deals":[["deal_started",1552],["deal_done",1553],["deal_started",6982],["deal_done",6983]],"redeal":[{"s":"You","real":["card.0","card.10","card.22","card.33","card.38"],"expected":["card.0","card.10","card.22","card.33","card.38"]},{"s":"Sal","real":["card.17","card.18","card.25","card.42","card.47"],"expected":["card.17","card.18","card.25","card.42","card.47"]},{"s":"Vince","real":["card.12","card.26","card.34","card.39","card.49"],"expected":["card.12","card.26","card.34","card.39","card.49"]},{"s":"Donnie","real":["card.11","card.21","card.23","card.4","card.7"],"expected":["card.11","card.21","card.23","card.4","card.7"]}],"nextMoney":true,"next":7498}
+
+ ↓ |unit| tests/B15107/rocket.test.ts > paid rocket ante
+ ↓ |unit| tests/B15107/rocket.test.ts > paid rocket deal
+ × |unit| tests/B15107/rocket.test.ts > paid rocket before_draw 13174ms
+   → expected [ false, true, true, true ] to deeply equal [ true, true, true, true ]
+ ↓ |unit| tests/B15107/rocket.test.ts > paid rocket draw
+ ↓ |unit| tests/B15107/rocket.test.ts > paid rocket after_draw
+ ↓ |unit| tests/B15107/rocket.test.ts > paid rocket showdown
+ ↓ |unit| tests/B15107/rocket.test.ts > paid rocket pot
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B15107/rocket.test.ts > paid rocket before_draw
+AssertionError: expected [ false, true, true, true ] to deeply equal [ true, true, true, true ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   true,[39m
+[31m+   false,[39m
+[2m    true,[22m
+[2m    true,[22m
+[2m    true,[22m
+[2m  ][22m
+
+ ❯ tests/B15107/rocket.test.ts:245:57
+    243|   expect(T).toBeLessThan(push.tick);
+    244|   expect(push.to).toEqual(pot.winners);
+    245|   expect([ledger,paidOut,nextMoney,end.tick>push.tick]).toEqual([true,…
+       |                                                         ^
+    246|   for(const row of redeal){expect(row.real).toHaveLength(5);expect(row…
+    247| },70000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (7)
+   Start at  01:41:17
+   Duration  17.12s (transform 2.98s, setup 0ms, import 3.73s, tests 13.22s, environment 0ms)
+
