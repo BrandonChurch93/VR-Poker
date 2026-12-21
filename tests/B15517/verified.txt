@@ -1,0 +1,14 @@
+
+ RUN  v4.1.12 /home/user/workspace/shopaudit
+
+stdout | tests/B15517/queued.test.ts > releases a wager-short order at the first gap, even with no room for a ninth thing
+First gap {"t":9101,"cash":10,"card":10,"plate":"NO MONEY","queue":[],"pending":{"actor":"Sal","what":"turn"},"prices":["camera:40","camera:40","boombox:50","ball:10","ball:10","darts:20"],"bets":[10],"answers":[],"full":[],"short":[{"orderId":"order_7","uid":"bought.7","itemId":"hairspray","tick":9101}],"inventory":[{"uid":"bought.1","n":1,"things":1,"byFloor":false,"mayGo":false},{"uid":"bought.2","n":2,"things":1,"byFloor":true,"mayGo":false},{"uid":"bought.3","n":3,"things":1,"byFloor":true,"mayGo":false},{"uid":"bought.4","n":4,"things":1,"byFloor":false,"mayGo":false},{"uid":"bought.5","n":5,"things":1,"byFloor":false,"mayGo":false},{"uid":"bought.6","n":6,"things":3,"byFloor":true,"mayGo":false}]}
+
+ ✓ |unit| tests/B15517/queued.test.ts > releases a wager-short order at the first gap, even with no room for a ninth thing 12479ms
+ ✓ |unit| tests/B15517/queued.test.ts > rechecks restored funds at the gap, waits for room and asks for one price 1ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  04:40:27
+   Duration  16.16s (transform 2.80s, setup 0ms, import 3.53s, tests 12.48s, environment 0ms)
+

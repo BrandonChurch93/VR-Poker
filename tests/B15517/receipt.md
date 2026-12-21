@@ -27,3 +27,14 @@ Start 2: external copy 15/15, free 17658703872 bytes, same command with 30 s est
     a1a3bee0d334c1ae3e00cc329e1f95385f8a8c21d88b9ccf3f2dd9761288f48f  tests/B15517/fixed.txt
 
 At the same gap 9101 the queue was empty, the hairspray plate NO MONEY, seat and card both $10, prices and stock unchanged. A lighter order was accepted. The three-second plate and recovery control passed. The next assertion at line 88 compared the single event's own tick 9101 to the expected world observation tick 9102. The earlier bet-before-service fixture reads w.tick, not e.tick (lines 68 and 191). Later assertions in this case were not reached.
+
+## Both clocks
+
+34cd55ee3db6d66964ec3c1c766aed4ccda50eb9 changes only the fixture. The shop dispatches to the game for the next tick (src/shop/system.ts:1299–1300); after the systems step, the world clock advances (src/core/engine.ts:80–85). Assert a single observation with both timestamps relative to removal, not an absolute tick. No production change since fecb738.
+
+Start 3 of 3: external copy 15/15, free 17658540032 bytes, same isolated command and limits as start 2. Exit 0, 16.16 s, 2/2 passed.
+
+    200325f38f45ae3a867ff69b274f15ce40c72b8b2a8c923e05f82f6d1cc01db3  tests/B15517/queued.test.ts
+    1ac44b690e4cd0570fd733f32c75856a11e55621ba4d962496cce57088a0b268  tests/B15517/verified.txt
+
+The $10 bet stayed in the pot. At 9101, NO MONEY on hairspray and $10 available, one buy.short event at 9101 observed at 9102, no full order, no removal, no refund, no new price taken. A $10 lighter could enter the queue; this does not establish its later delivery. The independent restoration case retained the order through a full table, then asked for its price exactly once when room opened. No other test file was run.
