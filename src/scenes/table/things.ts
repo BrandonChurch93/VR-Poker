@@ -3279,6 +3279,7 @@ export const wakeUnsupported = (things: ThingsSlice, afterReturns = false) => {
   // its middle (pileUnder), so only the sleepers that changed, or lie that near a change, are looked at.
   const known = changedSince(things);
   if (!known || anyChange) {
+    let lostOffers: Thing[] | undefined;
     for (const t of list) {
       if (!t || !t.asleep || !isFree(t)) continue;
       if (isBadPos(t.p) || isBadQuat(t.q) || isBadVec3(t.v) || isBadVec3(t.w)) {
@@ -3299,8 +3300,34 @@ export const wakeUnsupported = (things: ThingsSlice, afterReturns = false) => {
       if (afterReturns) {
         if (Math.abs(undersideOf(t) - supportOf(list, t)) > 1e-6) wake(t);
       } else if (Math.abs(baseY(t) - halfOf(t) - restOf(list, t)) > 1e-6 || !heldUpStill(list, t)) wake(t);
+      if (!t.asleep && onOfferFelt(t)) (lostOffers ??= []).push(t);
     }
+    if (lostOffers) wakeOverOffers(list, lostOffers);
     if (!afterReturns) remember(things);
+  }
+};
+
+const onOfferFelt = (t: Thing): boolean =>
+  playerStack(t) && t.where === "table" && pastLine(t, t.p[0], t.p[2]) && groundAt(t.p[0], t.p[2]).name === "felt";
+
+// offerUnder loses outline support the instant the lower stack wakes. An
+// upper stack already checked may now be unsupported. Each entry wakes once.
+const wakeOverOffers = (list: readonly Thing[], lost: Thing[]) => {
+  for (let i = 0; i < lost.length; i++) {
+    const g = lost[i]!;
+    for (const t of list) {
+      if (!t || !t.asleep || !isFree(t) || !playerStack(t)) continue;
+      if (isBadPos(t.p) || isBadQuat(t.q) || isBadVec3(t.v) || isBadVec3(t.w)) continue;
+      const x = t.p[0], z = t.p[2];
+      if (baseY(t) <= baseY(g) || !pastLine(t, x, z)) continue;
+      if (Math.abs(x - g.p[0]) > POT_FAR || Math.abs(z - g.p[2]) > POT_FAR) continue;
+      if (footprintHolds(g, x, z) || !stacksMeet(x, z, lyingYawOf(t), g.p[0], g.p[2], yawOf(g.q))) continue;
+      // The centre rule still applies, and a different stack may hold it up.
+      if (Math.abs(undersideOf(t) - supportOf(list, t)) > 1e-6) {
+        wake(t);
+        if (onOfferFelt(t)) lost.push(t);
+      }
+    }
   }
 };
 

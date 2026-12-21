@@ -18,7 +18,7 @@ import { buildPhase0Scene, type AssetSet, type Phase0Scene } from "../scenes/pha
 import { Phase0Sim, makeTake } from "../scenes/phase0/sim";
 import { scriptedSource, cleanScript, type ScriptRow } from "../core/inputs";
 import { browserStore } from "../core/storage";
-import { onPageShutdown } from "../core/packs";
+import { onPageShutdown, pageShutDown } from "../core/packs";
 import { stillInputs, type InputSource, type Inputs, type Mode, type World, type WristsAt } from "../core/world";
 import { headsetSource, type HeadsetSource } from "../core/headset";
 import { useHeadsetGrade } from "../core/headsetgrade";
@@ -101,6 +101,8 @@ export interface StageOptions {
   onFirstDrawFailed?: (error: unknown) => void;
   /** Called when a headset session has ended, by the night's end, by the player leaving, or by the headset's own button. */
   onHeadsetEnd?: () => void;
+  /** An immersive action may retry an owned audio wake, without entering the game's inputs. */
+  onHeadsetWake?: () => void;
   /** The timer the hold on a lost WebGL context counts with (M45). Absent: the window's own. */
   holdTimers?: HoldTimers;
   /** Called once, before the page's scene is built (a capture reads the list of sounds here, so a line lasts what it lasts in live play). */
@@ -1120,10 +1122,16 @@ export const createStage = (o: StageOptions) => {
         if (!liveByHands || !night) throw new Error("A headset session plays the live game only.");
         await ready;
         const tone = { mapping: renderer.toneMapping, exposure: renderer.toneMappingExposure };
-        const started = await startHeadsetSession({
+        const started: HeadsetSession = await startHeadsetSession({
           xr,
           renderer,
           config,
+          audioWake: o.onHeadsetWake && o.mode === "live" ? {
+            live: () => !pageShutDown(),
+            seated: () => seated && headset !== null && headset === started,
+            held: () => contextHold.lost() || gl.isContextLost(),
+            retry: o.onHeadsetWake,
+          } : undefined,
           onEnd: () => {
             liveSource.endSession(night?.engine.lastInputs ?? null);
             pressed.length = 0;

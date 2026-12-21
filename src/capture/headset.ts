@@ -207,13 +207,18 @@ export const reserveHeadset = (read: () => XRLike | undefined) => {
 };
 
 /** Asks for the session and gives it to the renderer. Must be called from the press itself (a browser asks for that). */
-export const startHeadsetSession = async (o: { xr: XRLike; renderer: THREE.WebGLRenderer; config: ShowcaseConfig; onEnd: () => void }): Promise<HeadsetSession> => {
+export const startHeadsetSession = async (o: {
+  xr: XRLike; renderer: THREE.WebGLRenderer; config: ShowcaseConfig; onEnd: () => void;
+  audioWake?: { live(): boolean; seated(): boolean; held(): boolean; retry(): void };
+}): Promise<HeadsetSession> => {
   const { renderer, config } = o;
   const session = await ask(() => o.xr);
   const wasEnabled = renderer.xr.enabled;
   let bound = false;
   let ended = false;
   let closing = false;
+  const wake = o.audioWake;
+  const actions = wake ? new AbortController() : null;
   let previous: StereoSample | null = null;
   let active: XRFrame | null = null;
   const discardView = () => {
@@ -225,6 +230,7 @@ export const startHeadsetSession = async (o: { xr: XRLike; renderer: THREE.WebGL
   const closed = () => {
     if (ended) return;
     ended = true;
+    actions?.abort();
     discardView();
     whenEnded();
     // Only a session that actually started may stop the night and its sound.
@@ -246,6 +252,25 @@ export const startHeadsetSession = async (o: { xr: XRLike; renderer: THREE.WebGL
     renderer.xr.enabled = wasEnabled;
     if (!ended) void giveBack(session);
     throw error;
+  }
+  if (wake && actions) {
+    // Do not consume the action, change a hand, or defer beyond the gesture.
+    // The flat document can be hidden while the immersive session is visible.
+    const intent = (event: XRInputSourceEvent) => {
+      try {
+        if (closing || ended || !wake.live() || !event.isTrusted || event.currentTarget !== session ||
+            !wake.seated() || wake.held() || session.visibilityState !== "visible" ||
+            !renderer.xr.isPresenting || renderer.xr.getSession?.() !== session ||
+            event.frame?.session !== session || !event.inputSource ||
+            !Array.from(session.inputSources).includes(event.inputSource)) return;
+        wake.retry();
+      } catch {
+        // An unavailable device or expired input event must not break play.
+      }
+    };
+    const options = { passive: true, signal: actions.signal };
+    session.addEventListener("select", intent, options);
+    session.addEventListener("squeeze", intent, options);
   }
   let room: XRReferenceSpace | null = null;
   let seat: Pose | null = null;
@@ -370,6 +395,7 @@ export const startHeadsetSession = async (o: { xr: XRLike; renderer: THREE.WebGL
     ended: () => ended,
     end: async () => {
       closing = true;
+      actions?.abort();
       discardView();
       if (!ended) await session.end().catch(() => {});
       await hasEnded;
