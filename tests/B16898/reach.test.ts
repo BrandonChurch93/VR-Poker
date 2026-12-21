@@ -1,0 +1,133 @@
+// Table fixture, NOT a shopping or hit test. No injected holds, wrists, or key effects.
+import assert from "node:assert/strict";
+import { it } from "vitest";
+import { clockNumbers, config } from "../../src/core/config";
+import { createRandom } from "../../src/core/random";
+import { emptyWorld, type HandSide, type Vec3 } from "../../src/core/world";
+import { gameViews, eyesFovDegrees } from "../../src/capture/views";
+import { mouseHands, type MouseEvent, MOUSE_LEAN } from "../../src/hands/sources/mouse";
+import { tablePort } from "../../src/hands/table-port";
+import { handsSystem } from "../../src/hands/system";
+import { shoulderOf, SLEEVE } from "../../src/hands/sleeve";
+import { depthInHeld } from "../../src/hands/grips";
+import { shownCurls } from "../../src/hands/skeleton";
+import { dist,add,sub,rot,qConj,qMul } from "../../src/hands/math";
+import { tableSystem, makeThing, keepOut, headsOf, kindOf, radiusOf } from "../../src/scenes/table";
+
+const arm=SLEEVE.upperArmM+SLEEVE.forearmM, hz=config.clock.tickHz;
+const empty=()=>({raw:0,clay:0,step:0,freeRaw:0,freeClay:0,lean:0,leanStep:0,depth:0,shift:0,local:0,table:0,held:0,unsafe:0});
+const route=(kind:"clippers"|"tonic"|"keys",name:string)=>{
+  const ctx={clock:clockNumbers(),config,random:createRandom(898)};
+  const w=emptyWorld(config,898,"live");
+  const hands=handsSystem(tablePort),table=tableSystem();
+  hands.init(w,ctx);table.init(w,ctx);
+  w.ui.screen="seated";
+  // Fixed measured Tripo head from B16880, tick 8055. Nothing moves the target.
+  w.men.Donnie.headDrawn={p:[.8655312161,1.269175988,-.0040935931],
+    q:[.036483429,-.42129473,.016964407,.90603086],halfM:[.12824,.1984,.14209],radiusM:.12824};
+  const clip=kind==="clippers";
+  const tool=makeThing(w.things,kind,[.22,config.seat.tableHeightM+kindOf(kind).size[1]/2,clip?.16:.14],{id:"bought.1"});
+  const {from,aim}=gameViews["room.v1"],aspect=16/9;
+  const m=mouseHands(config,tablePort,{aspect,ahead:sub(aim,from),fovDegrees:eyesFovDegrees(config,aspect)});
+  const home:Vec3=[0,config.seat.eyeHeightM,config.seat.tableDiameterM/2+.3];
+  const actor:HandSide=clip?"left":"right",free=clip?"right":"left";
+  const rows:Record<string,ReturnType<typeof empty>>={},first:Record<string,unknown>={};
+  let stage="idle",x=0,y=-.2,prev=false,takes=0,releases=0,firstRelease=-1,atUp=-1;
+  let closest=10,grip:number[]|null=null;
+  const log=(phase:string,data:object)=>console.log("BOUND "+JSON.stringify({name,kind,phase,t:w.tick,stage,...data}));
+  const phase=(label:string)=>{stage=label;log("phase",{x,y,actor,eye:w.hands.head.p,p:tool.p,holds:w.hands[actor].holds});};
+  const step=(n=1)=>{
+    while(n-->0){
+      const t=w.tick,was=w.hands[actor].wrist.p,head=w.hands.head.p;
+      const input=m.at(t,w);
+      hands.step(w,input,t,ctx);table.step(w,input,t,ctx);
+      const h=w.hands[actor],a=w.hands.more[actor],raw=input.hands[actor];
+      const holding=h.holds===tool.id;
+      if(holding!==prev){
+        if(holding)takes++;else{releases++;if(firstRelease<0)firstRelease=t;}
+        log("transition",{holding,p:tool.p,wrist:h.wrist,raw:raw.wrist,atUp,heldBy:tool.heldBy});
+      }
+      prev=holding;
+      const lean=sub(w.hands.head.p,home),r=rows[stage]??=empty();
+      const shoulder=add(shoulderOf(actor),lean),other=add(shoulderOf(free),lean);
+      const data={raw:dist(shoulder,raw.wrist.p),clay:dist(shoulder,h.wrist.p),step:dist(was,h.wrist.p),
+        freeRaw:dist(other,input.hands[free].wrist.p),freeClay:dist(other,w.hands[free].wrist.p),
+        lean:Math.hypot(...lean),leanStep:dist(head,w.hands.head.p),depth:0,shift:0,local:0,table:0};
+      if(holding&&h.gripBlend===1&&a.thing&&a.thingInHand){
+        r.held++;
+        const {p,q}=h.wrist,inv=qConj(q);
+        const local={p:rot(inv,sub(tool.p,p)),q:qMul(inv,tool.q)};
+        data.depth=depthInHeld(actor,shownCurls(h.pinch,h.curl),local,tablePort.shape(w,tool.id)!,false,a.around??0);
+        data.shift=dist(tool.p,a.thing.p);
+        data.local=dist(tool.p,add(p,rot(q,a.thingInHand.p)));
+        const dims=kindOf(kind);
+        const half=(dims.tips?Math.max(dims.size[0],dims.size[1]):dims.size[1])/2;
+        data.table=dist(tool.p,keepOut(tool.p,half,radiusOf(tool),headsOf(w.men)));
+        if(stage==="lean")closest=Math.min(closest,dist(tool.p,w.men.Donnie.headDrawn!.p));
+        if(!grip)grip=[...a.thingInHand.p,...a.thingInHand.q];
+      }
+      for(const k of Object.keys(data) as (keyof typeof data)[])r[k]=Math.max(r[k],data[k]);
+      if(stage!=="idle" && (Math.max(data.raw,data.clay,data.freeRaw,data.freeClay)>arm+.000003||
+          data.depth>.004||data.shift>1e-5||data.table>1e-5||data.step>2.2/hz+.000003)){
+        r.unsafe++;
+        first[stage]??={t,...data,p:tool.p,wrist:h.wrist,requested:raw.wrist,other:w.hands[free].wrist,head:w.hands.head.p,grip:a.thing,local:a.thingInHand};
+      }
+      w.tick++;
+    }
+  };
+  const send=(e:MouseEvent)=>m.push(w.tick,e);
+  const key=(code:string,down:boolean,n:number)=>{send({type:"key",code,down});step(n);};
+  const move=(a:number,b:number,n=20)=>{
+    assert(Math.abs(a)<=1&&Math.abs(b)<=1);
+    const u=x,v=y;
+    for(let i=1;i<=n;i++){x=u+(a-u)*i/n;y=v+(b-v)*i/n;send({type:"move",x,y});step();}
+    step(10);
+  };
+  const point=(p:Vec3,n:number)=>{const ndc=m.screenOf(p);assert(ndc);move(ndc[0],ndc[1],n);};
+  const button=(type:"up"|"down",n:number)=>{send({type:"move",x,y});send({type});step(n);};
+  const swap=()=>{key("Tab",true,1);key("Tab",false,3);};
+  try{
+    step(100);
+    if(clip)swap();
+    phase("press");point(tool.p,24);key("KeyE",true,60);
+    point(tool.p,18);point(tool.p,6);button("down",120);
+    phase("return");key("KeyE",false,90);
+    assert.equal(w.hands[actor].holds,tool.id);
+    if(clip){
+      phase("turn");
+      point([name==="left"?.035:.05,config.seat.tableHeightM,.344],40);
+      send({type:"wheel",shift:true,dy:100});step(75);
+    }else{
+      phase("open");key("KeyT",true,8);key("KeyT",false,18);
+      move(.47,-.51,24);swap();button("up",9);
+      move(-.96,.45,20);button("down",2);move(-.72,.95,20);button("up",8);
+      swap();button("down",4);
+      phase("aim");move(.54,.57,30);
+      phase("lean");key("KeyE",true,name==="short"?30:185);
+      if(name==="keyboard"){
+        key("ArrowUp",true,2);key("ArrowUp",false,25);
+        key("ArrowDown",true,2);key("ArrowDown",false,25);
+        move(.49,.48,32);move(.54,.57,32);
+      }
+      phase("sit");key("KeyE",false,120);
+    }
+    phase("release");atUp=w.tick;button("up",60);
+    phase("home");step(130);
+    assert.equal(takes,1);assert.equal(releases,1);
+    assert.equal(w.things.list.find(t=>t.id===tool.id),tool);
+    assert(!w.hands[actor].holds&&!w.hands[free].holds&&!w.hands.more[actor].thingInHand);
+    assert.equal(tool.where,"table");
+    assert(dist(w.hands.head.p,home)<.000003);
+    assert(firstRelease>=atUp);
+    if(!clip)assert(closest<.4);
+    for(const [label,r] of Object.entries(rows)){
+      if(label==="idle")continue;
+      assert(r.lean<=MOUSE_LEAN.mostM+.000003&&r.leanStep<=MOUSE_LEAN.mPerSecond/hz+.000003);
+      assert(r.depth<=.004&&r.shift<=1e-5&&r.local<=1e-5&&r.table<=1e-5,label+" grip");
+      assert(Math.max(r.clay,r.raw,r.freeClay,r.freeRaw)<=arm+.000003,label+" reach");
+      assert(r.step<=2.2/hz+.000003,label+" step");
+    }
+  }finally{log("summary",{takes,releases,firstRelease,atUp,closest,grip,rows,first,p:tool.p,q:tool.q,where:tool.where});}
+};
+for(const name of ["left","offset"])it("turned clipper placement "+name,()=>route("clippers",name),30000);
+for(const name of ["short","long","keyboard"])it("tonic hold "+name,()=>route("tonic",name),30000);
