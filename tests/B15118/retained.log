@@ -1,0 +1,5 @@
+{"tag":"landing","id":"card.22","tick":2354,"world":[-0.148,0.74015,0.418],"spot":"row","pose":null,"slot":0}
+{"tag":"landing","id":"card.33","tick":2354,"world":[-0.027,0.74495,-0.367],"spot":"deck","pose":null,"slot":33}
+{"tag":"exchange","id":"card.22","tick":2715,"world":[-0.148,0.74015,0.418],"spot":"row","pose":null,"slot":0}
+{"tag":"exchange","id":"card.33","tick":2715,"world":[-0.074,0.74015,0.418],"spot":"row","pose":{"p":[-0.017241218162749993,0.7952636375524901,-0.15458827322987428],"q":[0.578072708304226,3.5396744594960595e-17,0.815985259617977,4.996468681712888e-17],"part":"goes","hidden":false},"slot":1}
+{"move":{"seat":"Sal","kind":"deal","thing":"card.33","thingKind":"card","first":2653,"nth":0,"of":1,"from":[-0.027,0.74915,-0.367],"to":[-0.074,0.74015,0.418],"top":[-0.027,0.74915,-0.367],"action":"deal the draw","variant":1,"actionSince":2656,"actionUntil":2736,"args":["You",1],"cutAt":null},"touch":2676,"release":2712,"land":2741,"atFrame":{"p":[-0.017241218162749993,0.7952636375524901,-0.15458827322987428],"part":"goes"},"intended":{"p":[-0.074,0.74015,0.418],"part":"landed"}}
