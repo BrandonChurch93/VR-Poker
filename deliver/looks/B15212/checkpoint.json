@@ -1,0 +1,977 @@
+{
+  "commit": "51cc0f74089e92aee776461e6fcd7aab741c9f4b",
+  "frames": [
+    {
+      "index": 0,
+      "tick": 0,
+      "preset": "night.first",
+      "tier": "rough",
+      "men": {
+        "Sal": {
+          "drawn": "built",
+          "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+          "set": "rough"
+        },
+        "Vince": {
+          "drawn": "built",
+          "why": "body ./assets/men/vince-body, head ./assets/men/vince-head",
+          "set": "rough"
+        },
+        "Donnie": {
+          "drawn": "built",
+          "why": "body ./assets/men/donnie-body, head ./assets/men/donnie-head",
+          "set": "rough"
+        }
+      },
+      "assets": "rough",
+      "versions": {
+        "three": "185",
+        "sdk": "1.1.0"
+      },
+      "captureFps": 30,
+      "stats": {
+        "calls": 84,
+        "triangles": 179144,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 76,
+        "textures": 122,
+        "programs": 63,
+        "perSample": {
+          "calls": 82,
+          "triangles": 179140
+        },
+        "built": null
+      },
+      "min": 0,
+      "max": 255,
+      "lost": false,
+      "error": 0,
+      "drawMs": 14067.899999999998,
+      "readMs": 6.600000000002183,
+      "canvasJpegMs": 31.599999999998545,
+      "file": "seated.jpg",
+      "bytes": 290277,
+      "sha256": "200090144e60b7529bf699d15c396bf63f3e45a8356f3b142631dd06982c84f7"
+    },
+    {
+      "index": 18,
+      "tick": 36,
+      "preset": "hand.ante",
+      "tier": "film",
+      "men": {
+        "Sal": {
+          "drawn": "built",
+          "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+          "set": "film"
+        },
+        "Vince": {
+          "drawn": "built",
+          "why": "body ./assets/men/vince-body, head ./assets/men/vince-head",
+          "set": "film"
+        },
+        "Donnie": {
+          "drawn": "built",
+          "why": "body ./assets/men/donnie-body, head ./assets/men/donnie-head",
+          "set": "film"
+        }
+      },
+      "assets": "film",
+      "versions": {
+        "three": "185",
+        "sdk": "1.1.0"
+      },
+      "captureFps": 30,
+      "stats": {
+        "calls": 4641,
+        "triangles": 27395202,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 122,
+        "textures": 164,
+        "programs": 107,
+        "perSample": {
+          "calls": 289,
+          "triangles": 1712198
+        },
+        "built": null
+      },
+      "min": 0,
+      "max": 255,
+      "lost": false,
+      "error": 0,
+      "drawMs": 18338.200000000008,
+      "readMs": 5.099999999998545,
+      "canvasJpegMs": 24.900000000001455,
+      "file": "ante.jpg",
+      "bytes": 267624,
+      "sha256": "b7424d0d5156c16f449113c389bef290084bfae9c76c1373fd2d132bff60d303"
+    },
+    {
+      "index": 24,
+      "tick": 48,
+      "preset": "hand.deal",
+      "tier": "film",
+      "men": {
+        "Sal": {
+          "drawn": "built",
+          "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+          "set": "film"
+        },
+        "Vince": {
+          "drawn": "built",
+          "why": "body ./assets/men/vince-body, head ./assets/men/vince-head",
+          "set": "film"
+        },
+        "Donnie": {
+          "drawn": "built",
+          "why": "body ./assets/men/donnie-body, head ./assets/men/donnie-head",
+          "set": "film"
+        }
+      },
+      "assets": "film",
+      "versions": {
+        "three": "185",
+        "sdk": "1.1.0"
+      },
+      "captureFps": 30,
+      "stats": {
+        "calls": 4666,
+        "triangles": 27403086,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 122,
+        "textures": 164,
+        "programs": 107,
+        "perSample": {
+          "calls": 290.5625,
+          "triangles": 1712690.75
+        },
+        "built": null
+      },
+      "min": 0,
+      "max": 255,
+      "lost": false,
+      "error": 0,
+      "drawMs": 655.5999999999985,
+      "readMs": 5.099999999998545,
+      "canvasJpegMs": 22.400000000001455,
+      "file": "deal-start.jpg",
+      "bytes": 267900,
+      "sha256": "c90324d67eaf8f690591f77617c9f213e0b8bcf3776612aa7cc3387eabab5946"
+    },
+    {
+      "index": 25,
+      "tick": 50,
+      "preset": "hand.deal",
+      "tier": "film",
+      "men": {
+        "Sal": {
+          "drawn": "built",
+          "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+          "set": "film"
+        },
+        "Vince": {
+          "drawn": "built",
+          "why": "body ./assets/men/vince-body, head ./assets/men/vince-head",
+          "set": "film"
+        },
+        "Donnie": {
+          "drawn": "built",
+          "why": "body ./assets/men/donnie-body, head ./assets/men/donnie-head",
+          "set": "film"
+        }
+      },
+      "assets": "film",
+      "versions": {
+        "three": "185",
+        "sdk": "1.1.0"
+      },
+      "captureFps": 30,
+      "stats": {
+        "calls": 4653,
+        "triangles": 27400112,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 122,
+        "textures": 164,
+        "programs": 107,
+        "perSample": {
+          "calls": 289.75,
+          "triangles": 1712504.875
+        },
+        "built": null
+      },
+      "min": 0,
+      "max": 255,
+      "lost": false,
+      "error": 0,
+      "drawMs": 230.59999999999854,
+      "readMs": 4.80000000000291,
+      "canvasJpegMs": 22.19999999999709
+    },
+    {
+      "index": 26,
+      "tick": 52,
+      "preset": "hand.deal",
+      "tier": "film",
+      "men": {
+        "Sal": {
+          "drawn": "built",
+          "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+          "set": "film"
+        },
+        "Vince": {
+          "drawn": "built",
+          "why": "body ./assets/men/vince-body, head ./assets/men/vince-head",
+          "set": "film"
+        },
+        "Donnie": {
+          "drawn": "built",
+          "why": "body ./assets/men/donnie-body, head ./assets/men/donnie-head",
+          "set": "film"
+        }
+      },
+      "assets": "film",
+      "versions": {
+        "three": "185",
+        "sdk": "1.1.0"
+      },
+      "captureFps": 30,
+      "stats": {
+        "calls": 4651,
+        "triangles": 27399982,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 122,
+        "textures": 164,
+        "programs": 107,
+        "perSample": {
+          "calls": 289.625,
+          "triangles": 1712496.75
+        },
+        "built": null
+      },
+      "min": 0,
+      "max": 255,
+      "lost": false,
+      "error": 0,
+      "drawMs": 214.89999999999418,
+      "readMs": 5,
+      "canvasJpegMs": 22.60000000000582
+    },
+    {
+      "index": 27,
+      "tick": 54,
+      "preset": "hand.deal",
+      "tier": "film",
+      "men": {
+        "Sal": {
+          "drawn": "built",
+          "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+          "set": "film"
+        },
+        "Vince": {
+          "drawn": "built",
+          "why": "body ./assets/men/vince-body, head ./assets/men/vince-head",
+          "set": "film"
+        },
+        "Donnie": {
+          "drawn": "built",
+          "why": "body ./assets/men/donnie-body, head ./assets/men/donnie-head",
+          "set": "film"
+        }
+      },
+      "assets": "film",
+      "versions": {
+        "three": "185",
+        "sdk": "1.1.0"
+      },
+      "captureFps": 30,
+      "stats": {
+        "calls": 4653,
+        "triangles": 27400652,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 122,
+        "textures": 164,
+        "programs": 107,
+        "perSample": {
+          "calls": 289.75,
+          "triangles": 1712538.625
+        },
+        "built": null
+      },
+      "min": 0,
+      "max": 255,
+      "lost": false,
+      "error": 0,
+      "drawMs": 257.5,
+      "readMs": 5.099999999998545,
+      "canvasJpegMs": 21.099999999998545
+    },
+    {
+      "index": 28,
+      "tick": 56,
+      "preset": "hand.deal",
+      "tier": "film",
+      "men": {
+        "Sal": {
+          "drawn": "built",
+          "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+          "set": "film"
+        },
+        "Vince": {
+          "drawn": "built",
+          "why": "body ./assets/men/vince-body, head ./assets/men/vince-head",
+          "set": "film"
+        },
+        "Donnie": {
+          "drawn": "built",
+          "why": "body ./assets/men/donnie-body, head ./assets/men/donnie-head",
+          "set": "film"
+        }
+      },
+      "assets": "film",
+      "versions": {
+        "three": "185",
+        "sdk": "1.1.0"
+      },
+      "captureFps": 30,
+      "stats": {
+        "calls": 4653,
+        "triangles": 27399858,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 122,
+        "textures": 164,
+        "programs": 107,
+        "perSample": {
+          "calls": 289.75,
+          "triangles": 1712489
+        },
+        "built": null
+      },
+      "min": 0,
+      "max": 255,
+      "lost": false,
+      "error": 0,
+      "drawMs": 202.40000000000146,
+      "readMs": 4.799999999995634,
+      "canvasJpegMs": 21.200000000004366
+    },
+    {
+      "index": 29,
+      "tick": 58,
+      "preset": "hand.deal",
+      "tier": "film",
+      "men": {
+        "Sal": {
+          "drawn": "built",
+          "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+          "set": "film"
+        },
+        "Vince": {
+          "drawn": "built",
+          "why": "body ./assets/men/vince-body, head ./assets/men/vince-head",
+          "set": "film"
+        },
+        "Donnie": {
+          "drawn": "built",
+          "why": "body ./assets/men/donnie-body, head ./assets/men/donnie-head",
+          "set": "film"
+        }
+      },
+      "assets": "film",
+      "versions": {
+        "three": "185",
+        "sdk": "1.1.0"
+      },
+      "captureFps": 30,
+      "stats": {
+        "calls": 4648,
+        "triangles": 27398548,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 122,
+        "textures": 164,
+        "programs": 107,
+        "perSample": {
+          "calls": 289.4375,
+          "triangles": 1712407.125
+        },
+        "built": null
+      },
+      "min": 0,
+      "max": 255,
+      "lost": false,
+      "error": 0,
+      "drawMs": 206,
+      "readMs": 5,
+      "canvasJpegMs": 21.30000000000291
+    },
+    {
+      "index": 30,
+      "tick": 60,
+      "preset": "hand.deal",
+      "tier": "film",
+      "men": {
+        "Sal": {
+          "drawn": "built",
+          "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+          "set": "film"
+        },
+        "Vince": {
+          "drawn": "built",
+          "why": "body ./assets/men/vince-body, head ./assets/men/vince-head",
+          "set": "film"
+        },
+        "Donnie": {
+          "drawn": "built",
+          "why": "body ./assets/men/donnie-body, head ./assets/men/donnie-head",
+          "set": "film"
+        }
+      },
+      "assets": "film",
+      "versions": {
+        "three": "185",
+        "sdk": "1.1.0"
+      },
+      "captureFps": 30,
+      "stats": {
+        "calls": 4649,
+        "triangles": 27399026,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 122,
+        "textures": 164,
+        "programs": 107,
+        "perSample": {
+          "calls": 289.5,
+          "triangles": 1712437
+        },
+        "built": null
+      },
+      "min": 0,
+      "max": 255,
+      "lost": false,
+      "error": 0,
+      "drawMs": 208.40000000000146,
+      "readMs": 5,
+      "canvasJpegMs": 21.39999999999418
+    },
+    {
+      "index": 31,
+      "tick": 62,
+      "preset": "hand.deal",
+      "tier": "film",
+      "men": {
+        "Sal": {
+          "drawn": "built",
+          "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+          "set": "film"
+        },
+        "Vince": {
+          "drawn": "built",
+          "why": "body ./assets/men/vince-body, head ./assets/men/vince-head",
+          "set": "film"
+        },
+        "Donnie": {
+          "drawn": "built",
+          "why": "body ./assets/men/donnie-body, head ./assets/men/donnie-head",
+          "set": "film"
+        }
+      },
+      "assets": "film",
+      "versions": {
+        "three": "185",
+        "sdk": "1.1.0"
+      },
+      "captureFps": 30,
+      "stats": {
+        "calls": 4659,
+        "triangles": 27402186,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 122,
+        "textures": 164,
+        "programs": 107,
+        "perSample": {
+          "calls": 290.125,
+          "triangles": 1712634.5
+        },
+        "built": null
+      },
+      "min": 0,
+      "max": 255,
+      "lost": false,
+      "error": 0,
+      "drawMs": 175.6999999999971,
+      "readMs": 5,
+      "canvasJpegMs": 21.60000000000582
+    },
+    {
+      "index": 32,
+      "tick": 64,
+      "preset": "hand.deal",
+      "tier": "film",
+      "men": {
+        "Sal": {
+          "drawn": "built",
+          "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+          "set": "film"
+        },
+        "Vince": {
+          "drawn": "built",
+          "why": "body ./assets/men/vince-body, head ./assets/men/vince-head",
+          "set": "film"
+        },
+        "Donnie": {
+          "drawn": "built",
+          "why": "body ./assets/men/donnie-body, head ./assets/men/donnie-head",
+          "set": "film"
+        }
+      },
+      "assets": "film",
+      "versions": {
+        "three": "185",
+        "sdk": "1.1.0"
+      },
+      "captureFps": 30,
+      "stats": {
+        "calls": 4666,
+        "triangles": 27403372,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 122,
+        "textures": 164,
+        "programs": 107,
+        "perSample": {
+          "calls": 290.5625,
+          "triangles": 1712708.625
+        },
+        "built": null
+      },
+      "min": 0,
+      "max": 255,
+      "lost": false,
+      "error": 0,
+      "drawMs": 199.70000000000437,
+      "readMs": 5,
+      "canvasJpegMs": 21.69999999999709
+    },
+    {
+      "index": 33,
+      "tick": 66,
+      "preset": "hand.deal",
+      "tier": "film",
+      "men": {
+        "Sal": {
+          "drawn": "built",
+          "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+          "set": "film"
+        },
+        "Vince": {
+          "drawn": "built",
+          "why": "body ./assets/men/vince-body, head ./assets/men/vince-head",
+          "set": "film"
+        },
+        "Donnie": {
+          "drawn": "built",
+          "why": "body ./assets/men/donnie-body, head ./assets/men/donnie-head",
+          "set": "film"
+        }
+      },
+      "assets": "film",
+      "versions": {
+        "three": "185",
+        "sdk": "1.1.0"
+      },
+      "captureFps": 30,
+      "stats": {
+        "calls": 4661,
+        "triangles": 27402062,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 122,
+        "textures": 164,
+        "programs": 107,
+        "perSample": {
+          "calls": 290.25,
+          "triangles": 1712626.75
+        },
+        "built": null
+      },
+      "min": 0,
+      "max": 255,
+      "lost": false,
+      "error": 0,
+      "drawMs": 203.1999999999971,
+      "readMs": 5.099999999998545,
+      "canvasJpegMs": 22.10000000000582
+    },
+    {
+      "index": 34,
+      "tick": 68,
+      "preset": "hand.deal",
+      "tier": "film",
+      "men": {
+        "Sal": {
+          "drawn": "built",
+          "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+          "set": "film"
+        },
+        "Vince": {
+          "drawn": "built",
+          "why": "body ./assets/men/vince-body, head ./assets/men/vince-head",
+          "set": "film"
+        },
+        "Donnie": {
+          "drawn": "built",
+          "why": "body ./assets/men/donnie-body, head ./assets/men/donnie-head",
+          "set": "film"
+        }
+      },
+      "assets": "film",
+      "versions": {
+        "three": "185",
+        "sdk": "1.1.0"
+      },
+      "captureFps": 30,
+      "stats": {
+        "calls": 4662,
+        "triangles": 27402540,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 122,
+        "textures": 164,
+        "programs": 107,
+        "perSample": {
+          "calls": 290.3125,
+          "triangles": 1712656.625
+        },
+        "built": null
+      },
+      "min": 0,
+      "max": 255,
+      "lost": false,
+      "error": 0,
+      "drawMs": 195.29999999999563,
+      "readMs": 5,
+      "canvasJpegMs": 21.5
+    },
+    {
+      "index": 35,
+      "tick": 70,
+      "preset": "hand.deal",
+      "tier": "film",
+      "men": {
+        "Sal": {
+          "drawn": "built",
+          "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+          "set": "film"
+        },
+        "Vince": {
+          "drawn": "built",
+          "why": "body ./assets/men/vince-body, head ./assets/men/vince-head",
+          "set": "film"
+        },
+        "Donnie": {
+          "drawn": "built",
+          "why": "body ./assets/men/donnie-body, head ./assets/men/donnie-head",
+          "set": "film"
+        }
+      },
+      "assets": "film",
+      "versions": {
+        "three": "185",
+        "sdk": "1.1.0"
+      },
+      "captureFps": 30,
+      "stats": {
+        "calls": 4674,
+        "triangles": 27405830,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 122,
+        "textures": 164,
+        "programs": 107,
+        "perSample": {
+          "calls": 291.0625,
+          "triangles": 1712862.25
+        },
+        "built": null
+      },
+      "min": 0,
+      "max": 255,
+      "lost": false,
+      "error": 0,
+      "drawMs": 169.90000000000146,
+      "readMs": 5.19999999999709,
+      "canvasJpegMs": 21.5,
+      "file": "deal-end.jpg",
+      "bytes": 269118,
+      "sha256": "76eb0b5f9c21674108ccaa663b12798a63c58433e42216b8e5e6cd83eaa915d6"
+    },
+    {
+      "index": 12,
+      "tick": 24,
+      "preset": "hand.before-draw",
+      "tier": "film",
+      "men": {
+        "Sal": {
+          "drawn": "built",
+          "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+          "set": "film"
+        },
+        "Vince": {
+          "drawn": "built",
+          "why": "body ./assets/men/vince-body, head ./assets/men/vince-head",
+          "set": "film"
+        },
+        "Donnie": {
+          "drawn": "built",
+          "why": "body ./assets/men/donnie-body, head ./assets/men/donnie-head",
+          "set": "film"
+        }
+      },
+      "assets": "film",
+      "versions": {
+        "three": "185",
+        "sdk": "1.1.0"
+      },
+      "captureFps": 30,
+      "stats": {
+        "calls": 4641,
+        "triangles": 27395202,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 122,
+        "textures": 164,
+        "programs": 107,
+        "perSample": {
+          "calls": 289,
+          "triangles": 1712198
+        },
+        "built": null
+      },
+      "min": 0,
+      "max": 255,
+      "lost": false,
+      "error": 0,
+      "drawMs": 494.40000000000146,
+      "readMs": 5,
+      "canvasJpegMs": 21.700000000004366,
+      "file": "decision.jpg",
+      "bytes": 274945,
+      "sha256": "5a56a3f9fdcbce15089219bb400249f46b502b88426ac1e0c8679eae3a95f8ad"
+    },
+    {
+      "index": 12,
+      "tick": 24,
+      "preset": "hand.draw",
+      "tier": "film",
+      "men": {
+        "Sal": {
+          "drawn": "built",
+          "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+          "set": "film"
+        },
+        "Vince": {
+          "drawn": "built",
+          "why": "body ./assets/men/vince-body, head ./assets/men/vince-head",
+          "set": "film"
+        },
+        "Donnie": {
+          "drawn": "built",
+          "why": "body ./assets/men/donnie-body, head ./assets/men/donnie-head",
+          "set": "film"
+        }
+      },
+      "assets": "film",
+      "versions": {
+        "three": "185",
+        "sdk": "1.1.0"
+      },
+      "captureFps": 30,
+      "stats": {
+        "calls": 4673,
+        "triangles": 27395426,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 124,
+        "textures": 165,
+        "programs": 108,
+        "perSample": {
+          "calls": 291,
+          "triangles": 1712212
+        },
+        "built": null
+      },
+      "min": 0,
+      "max": 255,
+      "lost": false,
+      "error": 0,
+      "drawMs": 698.5999999999913,
+      "readMs": 5.19999999999709,
+      "canvasJpegMs": 22.30000000000291,
+      "file": "draw.jpg",
+      "bytes": 276896,
+      "sha256": "f7a9f09f757bc63da9616fd8840e0cce3c9b96c0a832be97daa31e3509dc65f6"
+    },
+    {
+      "index": 12,
+      "tick": 24,
+      "preset": "hand.pot",
+      "tier": "film",
+      "men": {
+        "Sal": {
+          "drawn": "built",
+          "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+          "set": "film"
+        },
+        "Vince": {
+          "drawn": "built",
+          "why": "body ./assets/men/vince-body, head ./assets/men/vince-head",
+          "set": "film"
+        },
+        "Donnie": {
+          "drawn": "built",
+          "why": "body ./assets/men/donnie-body, head ./assets/men/donnie-head",
+          "set": "film"
+        }
+      },
+      "assets": "film",
+      "versions": {
+        "three": "185",
+        "sdk": "1.1.0"
+      },
+      "captureFps": 30,
+      "stats": {
+        "calls": 4641,
+        "triangles": 27395202,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 124,
+        "textures": 165,
+        "programs": 108,
+        "perSample": {
+          "calls": 289,
+          "triangles": 1712198
+        },
+        "built": null
+      },
+      "min": 0,
+      "max": 255,
+      "lost": false,
+      "error": 0,
+      "drawMs": 629,
+      "readMs": 5.100000000005821,
+      "canvasJpegMs": 23.39999999999418,
+      "file": "pot.jpg",
+      "bytes": 271465,
+      "sha256": "2ad7bc9ecacfedd45110f6f8255d68efb1a204d26398c9a1ec47d456482930d1"
+    }
+  ],
+  "glbs": [
+    "assets/men/sal-head.rough.glb",
+    "models/hands/right-hand.rough.glb",
+    "models/hands/left-hand.rough.glb",
+    "models/table/table_props.rough.glb",
+    "models/table/table.rough.glb",
+    "assets/men/sal-body.rough.glb",
+    "assets/men/vince-head.rough.glb",
+    "assets/men/vince-body.rough.glb",
+    "assets/men/donnie-head.rough.glb",
+    "assets/men/donnie-body.rough.glb",
+    "models/room/room.rough.glb",
+    "models/hands/left-hand.film.glb",
+    "models/hands/right-hand.film.glb",
+    "models/table/table.film.glb",
+    "models/table/table_props.film.glb",
+    "assets/men/sal-head.film.glb",
+    "assets/men/sal-body.film.glb",
+    "assets/men/vince-body.film.glb",
+    "assets/men/vince-head.film.glb",
+    "assets/men/donnie-body.film.glb",
+    "assets/men/donnie-head.film.glb",
+    "models/room/room.film.glb"
+  ],
+  "errors": [],
+  "freeBytes": 549750636544,
+  "device": "Tesla T4, 620.70.10",
+  "chrome": "156.0.8078.159",
+  "context": {
+    "renderer": "ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)",
+    "lost": false,
+    "failed": null
+  },
+  "takes": {
+    "night.first": {
+      "preset": "night.first",
+      "seed": 1987,
+      "ticks": 1200,
+      "frames": 601,
+      "sha256": "31d1db71e909a3006c0416a4ee752a7c331e654757b203f63df8b939ad4d1b4d",
+      "setupMs": 1720.9973060000002
+    },
+    "hand.ante": {
+      "preset": "hand.ante",
+      "seed": 1987,
+      "ticks": 480,
+      "frames": 241,
+      "sha256": "6c33149620023290a3462dc372be5f5d9879609494c36a7badf52d0ed9428797",
+      "setupMs": 1600.133501000002
+    },
+    "hand.deal": {
+      "preset": "hand.deal",
+      "seed": 1987,
+      "ticks": 480,
+      "frames": 241,
+      "sha256": "801a8f2ae522efdc2d2df57a032422619b4412aea68248190df8ba01eedb0072",
+      "setupMs": 3621.366403000003
+    },
+    "hand.before-draw": {
+      "preset": "hand.before-draw",
+      "seed": 1987,
+      "ticks": 720,
+      "frames": 361,
+      "sha256": "bfb1daee525f0d4d78d9bfaf2117689d7d9482f78470116e6ee21d863886dfd2",
+      "setupMs": 3143.0786280000048
+    },
+    "hand.draw": {
+      "preset": "hand.draw",
+      "seed": 1987,
+      "ticks": 720,
+      "frames": 361,
+      "sha256": "695ff86dcb6d345c8449eca4d3084d6c48d71f2dc748250528af3449892786bc",
+      "setupMs": 4014.596745999995
+    },
+    "hand.pot": {
+      "preset": "hand.pot",
+      "seed": 1987,
+      "ticks": 360,
+      "frames": 181,
+      "sha256": "6d4b08a9db2f632e258621e09200a9eecd0e93961daff60d46d94000335fb2ec",
+      "setupMs": 5565.234924999999
+    }
+  },
+  "elapsedSeconds": 78.128
+}

@@ -1,0 +1,17 @@
+0.114 Tesla T4, 620.70.10
+3.745 {'renderer': 'ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)', 'lost': False, 'failed': None}
+6.227 capture ready
+7.948 night.first
+22.112 seated.jpg rough 14067.90 ms
+30.168 hand.ante
+48.573 ante.jpg film 18338.20 ms
+53.879 hand.deal
+54.596 deal-start.jpg film 655.60 ms
+58.937 deal-end.jpg film 169.90 ms
+63.519 hand.before-draw
+64.071 decision.jpg film 494.40 ms
+69.569 hand.draw
+70.330 draw.jpg film 698.60 ms
+77.436 hand.pot
+78.128 pot.jpg film 629.00 ms
+80.054 finished
