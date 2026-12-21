@@ -5,6 +5,8 @@ import { transformWithOxc } from "vite";
 import { chromium, type Browser } from "playwright-core";
 import { beforeAll, afterAll, it, expect } from "vitest";
 import { config } from "../../src/core/config";
+import { copy } from "../../src/copy";
+import { tableLine } from "../../src/capture/pagewords";
 import { startNight } from "../../src/capture/worldtake";
 import { eyesFovDegrees, gameViews } from "../../src/capture/views";
 import { sub, toRoom } from "../../src/hands/math";
@@ -16,21 +18,29 @@ import { readTheList } from "../../src/sound/testing/listread";
 const read = (s: string) => readFileSync(s, "utf8");
 const html = read("index.html").replace(/<script[^>]*><\/script>/g, "");
 const main = read("src/main.ts");
-const start = main.indexOf("let noteOpen =");
-const end = main.indexOf("\n    }\n  }\n  return api;", start);
+// Include writeNote and *both* nested gates (mode and game preset).
+const start = main.indexOf("function writeNote(");
+const end = main.indexOf("\n  return api;", start);
 if (start < 0 || end < 0) throw Error("Check main.ts listener boundaries");
+const block = main.slice(start,end);
+if (!block.endsWith("\n      }\n    }\n  }")) throw Error("Check listener closing gates");
 const listener = (await transformWithOxc(
   read("src/hands/desktop-letters.ts").replace(/^export /gm, "") + `
   document.body.dataset.page = "seated";
   const canvas = document.querySelector("#view"), noteBox = document.querySelector("#note");
-  const world = {}, mode = "live", address = {stats:false}, livePage = true;
-  const copy = {seated:{stillBeingBuilt:"note"}}, isGamePreset = () => true, preset = "night.later";
-  const writeNote = () => {}, mouseKeys = {keys:[{do:"lean",codes:["KeyE"]}]};
-  const mouseTakesKey = (_, code) => ["KeyW","KeyH","KeyR"].includes(code);
+  const world = {game:{over:false},hands:{autoplay:false},ui:{screen:"seated"}};
+  const mode = "live", address = {stats:false}, livePage = true, stubModes = [];
+  const copy = {seated:${JSON.stringify(copy.seated)}}, isGamePreset = () => true, preset = "night.later";
+  const config = {game:{stackValue:${config.game.stackValue}}};
+  const tableLine = () => window.lineAtContact;
+  const shortcuts = {marks:()=>[],press:()=>{throw Error("Unexpected shortcut")}};
+  const mouseKeys = ${read("src/hands/mouse-keys.json")};
+  const mouseTakesKey = (w, code, focused) => !focused && w.ui.screen==="seated" &&
+    mouseKeys.keys.some(k=>k.codes.includes(code));
   window.eventsSeen = [];
-  const api = {seated:()=>true, headset:{state:()=>({on:false})}, contextHold:{state:()=>({lost:false})},
+  const api = {drawn:()=>null, seated:()=>true, headset:{state:()=>({on:false})}, contextHold:{state:()=>({lost:false})},
     mouse:e=>{window.eventsSeen.push(e); return true;}};
-  ` + main.slice(start,end),
+  ` + block,
   "B15668-listener.ts"
 )).code;
 
@@ -92,6 +102,7 @@ for (const how of ["Backquote","resize","unchanged","keyboard"] as const) {
       const contact = w.ui.hold!.fromTick;
       step(contact + config.clock.tickHz - w.tick);
       expect(presses).toEqual([]);
+      await page.evaluate("window.lineAtContact = " + JSON.stringify(tableLine(w,config.game.stackValue)));
       if (how === "resize") await page.setViewportSize({width:821,height:720});
       else if (how === "unchanged") await page.evaluate("window.dispatchEvent(new Event('resize'))");
       else await page.keyboard.press("Backquote");
