@@ -1,0 +1,87 @@
+2026-12-21T06:19:52,732567645+00:00
+103069e52c17aed50ae38194a148a425b79914bc
+c31d7f700b3cbfa4b333f2b67dd00f4744f7fcb5
+5778a1f37b7ab3e607683621b959444f0ba1ff6f3fc99ac912aba76d1c708752  tests/B15746/restore.test.ts
+3556fd8cf1d18d651090641211583fbf4c4a4c3c5c7c4d73977559ba3df73d9c  public/audio/opus/voice/E1.01.ogg
+9cb9e01171e6a2638bf67d0d4dffc5188980932555a486c50970295e65def5d2  public/audio/opus/voice/E1.02.ogg
+refs=15
+free=5793951744
+
+> vr-poker@0.0.0 test
+> vitest run tests/B15746/restore.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B15661[39m
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B15746/restore.test.ts[2m > [22mowned pause, refused wake: no expired Donnie and only current Sal at 15 ticks late[32m 165[2mms[22m[39m
+[31m   → expected [ { id: 'E1.01', offset: +0 }, …(1) ] to deeply equal [ { id: 'E1.02', offset: +0 } ][39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B15746/restore.test.ts[2m > [22mowned pause, refused wake: no expired Donnie and only current Sal at 30 ticks late[32m 38[2mms[22m[39m
+[31m   → expected [ { id: 'E1.01', offset: +0 }, …(1) ] to deeply equal [ { id: 'E1.02', offset: 0.5 } ][39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15746/restore.test.ts[2m > [22mowned pause preserves a live voice and its clock ownership[32m 34[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15746/restore.test.ts[2m > [22mexternal pause preserves a live voice and its clock ownership[32m 36[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15746/restore.test.ts[2m > [22mowned pause, refused wake: no expired Donnie and only current Sal at 15 ticks late
+[31m[1mAssertionError[22m: expected [ { id: 'E1.01', offset: +0 }, …(1) ] to deeply equal [ { id: 'E1.02', offset: +0 } ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    {[22m
+[31m+     "id": "E1.01",[39m
+[31m+     "offset": 0,[39m
+[31m+   },[39m
+[31m+   {[39m
+[2m      "id": "E1.02",[22m
+[2m      "offset": 0,[22m
+[2m    },[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B15746/restore.test.ts:[2m120:22[22m[39m
+    [90m118|[39m     [34mexpect[39m(s[33m.[39m[34mopens[39m())[33m.[39m[34mtoBe[39m([34m1[39m)[33m;[39m
+    [90m119|[39m     s[33m.[39m[34mleave[39m()[33m;[39m
+    [90m120|[39m     expect(s.live()).toEqual([{ id: "E1.02", offset: late / hz > TUNIN…
+    [90m   |[39m                      [31m^[39m
+    [90m121|[39m   }[33m,[39m
+    [90m122|[39m )[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15746/restore.test.ts[2m > [22mowned pause, refused wake: no expired Donnie and only current Sal at 30 ticks late
+[31m[1mAssertionError[22m: expected [ { id: 'E1.01', offset: +0 }, …(1) ] to deeply equal [ { id: 'E1.02', offset: 0.5 } ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    {[22m
+[31m+     "id": "E1.01",[39m
+[31m+     "offset": 0,[39m
+[31m+   },[39m
+[31m+   {[39m
+[2m      "id": "E1.02",[22m
+[32m-     "offset": 0.5,[39m
+[31m+     "offset": 0,[39m
+[2m    },[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B15746/restore.test.ts:[2m120:22[22m[39m
+    [90m118|[39m     [34mexpect[39m(s[33m.[39m[34mopens[39m())[33m.[39m[34mtoBe[39m([34m1[39m)[33m;[39m
+    [90m119|[39m     s[33m.[39m[34mleave[39m()[33m;[39m
+    [90m120|[39m     expect(s.live()).toEqual([{ id: "E1.02", offset: late / hz > TUNIN…
+    [90m   |[39m                      [31m^[39m
+    [90m121|[39m   }[33m,[39m
+    [90m122|[39m )[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 06:19:56
+[2m   Duration [22m 4.56s[2m (transform 3.15s, setup 0ms, import 3.89s, tests 275ms, environment 0ms)[22m
+
+2026-12-21T06:20:01,273057599+00:00
+exit=1
