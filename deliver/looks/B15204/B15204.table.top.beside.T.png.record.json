@@ -1,0 +1,159 @@
+{
+  "made": "Dec 20, 2026, 7:20 PM MT",
+  "agent": "film_commit_referee",
+  "commit": "12ae871",
+  "code": {
+    "tools/compare.mjs": "d93ee0963114b1b65e48a391dcbdac7e7df2157193d21950aa8c917eb7c0f5f8",
+    "tools/lib/cli.mjs": "94c26259d4ce21c53f29cd592fe688a05f8c3e91ed7a417e3666f18888a5e15f"
+  },
+  "configSha256": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "compare",
+  "view": "table.top",
+  "key": "T",
+  "frame": {
+    "path": "/home/user/workspace/B15204.table.top.png",
+    "sha256": "6b3b4c2c1f832538945fdfc700889a9269b685340fb79b7bd7c90a4c58062171",
+    "codec": "png",
+    "width": 2720,
+    "height": 1530,
+    "pixFmt": "rgba",
+    "fps": 25,
+    "frames": 1
+  },
+  "picture": {
+    "path": "/home/user/workspace/table204/references/approved/VR Poker - R4 T - 2720x1530.png",
+    "readFrom": "/home/user/workspace/out/film-check/VR Poker - R4 T - 2720x1530.png",
+    "sha256": "0cd8ef9256326a63039f36f6944b3d8a69353be64e3d374fef5b65b41ea98881",
+    "width": 2720,
+    "height": 1530,
+    "fitted": false
+  },
+  "sameSizeOnTheSheet": true,
+  "title": "table.top beside approved picture T",
+  "labels": [
+    "the build, table.top, 2720x1530, commit 12ae871",
+    "approved T: the table and both side spots from above, drawn in code, with a numbered key, 2720x1530"
+  ],
+  "output": {
+    "path": "/home/user/workspace/B15204.table.top.beside.T.png",
+    "width": 5508,
+    "height": 1690,
+    "bytes": 5293678,
+    "sha256": "4aeddaf05c42f4edbba0d8af3053f9ee4ad3cacad3dd1520cd123b5fc6bac4d5"
+  },
+  "sheet": {
+    "tool": "sheet",
+    "time": "Dec 20, 2026, 7:20 PM MT",
+    "commit": "12ae871",
+    "machine": {
+      "host": "space-sandbox",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+      "cores": 4,
+      "memoryGb": 7.8,
+      "platform": "linux 6.1.155",
+      "node": "v20.20.2"
+    },
+    "browser": "Google Chrome for Testing 159.0.8154.6",
+    "code": {
+      "tools/sheet.mjs": "e38eb1e442883f61914a8c950ce87855f650cd6e04d34d922f6f2b28eea71971"
+    },
+    "options": {
+      "title": "table.top beside approved picture T",
+      "cols": 2,
+      "max": {
+        "width": 5700,
+        "height": 1800
+      },
+      "labels": [
+        "the build, table.top, 2720x1530, commit 12ae871",
+        "approved T: the table and both side spots from above, drawn in code, with a numbered key, 2720x1530"
+      ],
+      "bg": "141110",
+      "upscale": false,
+      "labelPx": 26,
+      "titlePx": 44,
+      "font": "\"DejaVu Sans\", Arial, sans-serif"
+    },
+    "inputs": [
+      {
+        "path": "/home/user/workspace/B15204.table.top.png",
+        "bytes": 3932490,
+        "sha256": "6b3b4c2c1f832538945fdfc700889a9269b685340fb79b7bd7c90a4c58062171",
+        "width": 2720,
+        "height": 1530,
+        "label": "the build, table.top, 2720x1530, commit 12ae871",
+        "labelDrawn": "the build, table.top, 2720x1530, commit 12ae871",
+        "drawn": {
+          "x": 24,
+          "y": 96,
+          "width": 2720,
+          "height": 1530,
+          "scale": 1
+        },
+        "labelBox": {
+          "x": 24,
+          "y": 1632,
+          "width": 2720,
+          "height": 34
+        }
+      },
+      {
+        "path": "/home/user/workspace/out/film-check/VR Poker - R4 T - 2720x1530.png",
+        "bytes": 878916,
+        "sha256": "0cd8ef9256326a63039f36f6944b3d8a69353be64e3d374fef5b65b41ea98881",
+        "width": 2720,
+        "height": 1530,
+        "label": "approved T: the table and both side spots from above, drawn in code, with a numbered key, 2720x1530",
+        "labelDrawn": "approved T: the table and both side spots from above, drawn in code, with a numbered key, 2720x1530",
+        "drawn": {
+          "x": 2764,
+          "y": 96,
+          "width": 2720,
+          "height": 1530,
+          "scale": 1
+        },
+        "labelBox": {
+          "x": 2764,
+          "y": 1632,
+          "width": 2720,
+          "height": 34
+        }
+      }
+    ],
+    "layout": {
+      "columns": 2,
+      "rows": 1,
+      "cell": {
+        "width": 2720,
+        "height": 1530
+      },
+      "rowHeights": [
+        1530
+      ],
+      "titleDrawn": "table.top beside approved picture T",
+      "titleBox": {
+        "x": 24,
+        "y": 24,
+        "width": 5460,
+        "height": 56
+      }
+    },
+    "output": {
+      "path": "/home/user/workspace/B15204.table.top.beside.T.png",
+      "width": 5508,
+      "height": 1690,
+      "bytes": 5293678,
+      "sha256": "4aeddaf05c42f4edbba0d8af3053f9ee4ad3cacad3dd1520cd123b5fc6bac4d5"
+    }
+  }
+}
