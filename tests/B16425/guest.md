@@ -39,6 +39,7 @@ JPEGs are direct game-area crops. Times are rounded file-save times, not exact i
 - 07:04:10 [Introduction](introduction.jpg). Sal: “New guy it is.” The welcome was still in progress nearly 29 minutes after seating on this sandbox. All times are wall clock, not simulated game time.
 - 07:05:10 [Hand 1 begins](hand1.jpg). The public panel changed to “Hand 1, ante | pot $0 | you $200 | Donnie: ante”. It was not the guest's turn.
 - 07:05:38 [Sal announces the stakes](stacks.jpg). The panel added “Sal: Five-card draw, that's two hundred in front of you.” By 07:07:56 it showed “Every stack is ten bucks.”
+- 07:18:02 [Rules](rules.jpg) and 07:20:14 [Ante up](ante-up.jpg). Sal's “Alright, ante up!” was a line of dialogue. The panel still said “Donnie: ante” with the pot at $0; the guest did not pay on that cue. At 07:23:14 Sal's line was “See the line on the felt? Push one stack past it.”
 
 ## Visible guest-frame cadence
 
@@ -54,14 +55,16 @@ These are separate short samples, not a continuous trace. The three observed int
 File-save times (MST) and SHA-256 of the JPEGs, not of the app:
 
 ```text
-06:35:04.57258654 e63319a676dd1c1826dacbb39510fceef2b86818fdf0e40eab904f52b71ab7d0  lobby.jpg
-06:35:54.597258654 5e41b6d19c6af935c207ab9f2b0adbc16139315e1e04158fe9debb995664ae7a  seat.jpg
-06:36:12.897258654 fbf15423b8e14549f0f3af99ea7eca5d7b6b3c78aa1f6324407b9907c1a889b1  watch.jpg
-06:36:37.729258654 526ca1daef1b950f6a6c6b83e08f5d45519081985847bdb0426c68b05b67f0d4  welcome.jpg
-06:40:53.577258654 7cf136eb8e15f75f7cfe6f61158b260614ff13717f42e303b506fb566239a3e6  table-talk.jpg
-06:48:27.565258654 6df90569abbcf66cd39826c08d537a729d8fd8053e0ec5d7d0e472ab273df583  greeting.jpg
-06:58:26.185258654 25fea9a44fb0f2794c27e2a233504b09fa363d65ccc5c6a77e966a3f62b36e5c  conversation.jpg
-07:04:10.933258654 fff5cb05182be6cd4f450335ec5e3f32ba38138a8c2cfdc6cd9a316b26470fa0  introduction.jpg
-07:05:10.549258654 79cf024191a5fa9b42b8cf3fd4589dbee67a5168fd740f3fb27f1d9300415e0c  hand1.jpg
-07:05:38.57258654 0c279647689aa5ad4c224a059b3cb237fd7bd8bc4f28031d9677ef89b81a2ad3  stacks.jpg
+06:35:04.057 e63319a676dd1c1826dacbb39510fceef2b86818fdf0e40eab904f52b71ab7d0  lobby.jpg
+06:35:54.597 5e41b6d19c6af935c207ab9f2b0adbc16139315e1e04158fe9debb995664ae7a  seat.jpg
+06:36:12.897 fbf15423b8e14549f0f3af99ea7eca5d7b6b3c78aa1f6324407b9907c1a889b1  watch.jpg
+06:36:37.729 526ca1daef1b950f6a6c6b83e08f5d45519081985847bdb0426c68b05b67f0d4  welcome.jpg
+06:40:53.577 7cf136eb8e15f75f7cfe6f61158b260614ff13717f42e303b506fb566239a3e6  table-talk.jpg
+06:48:27.565 6df90569abbcf66cd39826c08d537a729d8fd8053e0ec5d7d0e472ab273df583  greeting.jpg
+06:58:26.185 25fea9a44fb0f2794c27e2a233504b09fa363d65ccc5c6a77e966a3f62b36e5c  conversation.jpg
+07:04:10.933 fff5cb05182be6cd4f450335ec5e3f32ba38138a8c2cfdc6cd9a316b26470fa0  introduction.jpg
+07:05:10.549 79cf024191a5fa9b42b8cf3fd4589dbee67a5168fd740f3fb27f1d9300415e0c  hand1.jpg
+07:05:38.057 0c279647689aa5ad4c224a059b3cb237fd7bd8bc4f28031d9677ef89b81a2ad3  stacks.jpg
+07:18:02.609 439e45b08aa54a68703f200ae673ee7b8ea13c2eb614165371a1a25d304a1f0a  rules.jpg
+07:20:14.269 407db207a51e55780ade84aa7a9cd88be4e1f21377216b0e398c65f6212a2673  ante-up.jpg
 ```
