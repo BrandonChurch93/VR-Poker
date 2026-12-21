@@ -2,10 +2,11 @@
 
 [Play VR Poker on desktop](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg). You have the fourth seat at a five-card draw table with Sal, Vince and Donnie. Built by Brandon Church with Perplexity Computer.
 
-- Use a mouse and keyboard. Open **How to play** while the room loads, close it and choose **Sit down** when the button is ready. On your turn, carry a $10 stack across the stitched line and release it, or press `A` to ante.
+- Use a mouse and keyboard. Open **How to play** while the room loads, close it and choose **Sit down** when the button is ready. A desktop guest reached the table without signing in.
+- Press `W` to raise the watch, then `H` for Help. Give the card time to open. “Ante: 1 stack ($10)” explains the rule, not whose turn it is. Wait through the welcome. On your turn, carry a $10 stack across the stitched line and release it, or press `A` to ante.
 - If you see only the room and a desktop/headset message, widen the game pane to at least 821 CSS pixels. A touch-only browser with a coarse pointer and no hover also hides the controls.
-- Latest [shared upload](#what-is-measured-and-what-is-unknown): **AD** (`819c604`). Reloading starts a first night. To play another night on the same page, [leave via the watch](#the-watch-on-desktop), wait for the fade and choose **Sit down** again.
-- No immersive route through the shared frame has been verified. See [headset requirements](#in-a-headset).
+- Latest [shared upload](#what-is-measured-and-what-is-unknown): **AO** (`bf79570`). Reloading starts a first night. To play another night on the same page, [leave via the watch](#the-watch-on-desktop), wait for the fade and choose **Sit down** again.
+- The shared page blocked VR tracking in the signed-out visit. **Sit down** starts desktop play there, not VR. See [headset requirements](#in-a-headset).
 - Where the build stands: `kit/PROGRESS.md`. The plan: `AGENTS.md` and `kit/`.
 - For the plan that films it: `FILMING.md`.
 
@@ -128,7 +129,9 @@ Switching browser tabs does not leave the table. It interrupts a pickup or watch
 
 ### In a headset
 
-These are control instructions, not a hardware test. Use a standalone HTTPS game page that allows `xr-spatial-tracking`. Enlarging the shared frame is not a verified way to obtain that permission. Sit in your playing position and press **Sit down**. The game requests tracked hands or controllers when available. No physical Quest 3 session has been verified.
+The shared page offered no separate VR launch in the signed-out visit. Widening the game pane can reveal desktop controls but cannot grant tracking permission. No signed-out Quest Browser launch or physical Quest 3 session has been verified.
+
+These controls are for a standalone HTTPS game page that allows `xr-spatial-tracking`. Sit in your playing position and press **Sit down**. The game requests tracked hands or controllers when available.
 
 For Help, turn the back of your left wrist toward your eyes and bring it within 60 cm. Tap the dial once with your right index finger, then lift straight off it. Wait for Help to unfold. Keep your finger clear while moving over the label you want, then touch **Set my seat again** or **Leave the table** for one uninterrupted second. Lift early to cancel. Crossing the dial again can close Help.
 
@@ -247,7 +250,15 @@ For headset tests, `?xr=emulator` loads the emulator in the default standalone b
 
 ## What is MEASURED and what is UNKNOWN
 
-### AD upload, December 20, 2026
+### AO shared desktop upload, December 20, 2026
+
+The [10:01:58 PM MT upload receipt](https://github.com/BrandonChurch93/VR-Poker/blob/87eaa10fd546c1a67ac2a606f2d923b384b85474/deliver/looks/B15579/receipt.md) records an update at the same address from [bf79570a144b75794b56ea67696b80897fc82e8c](https://github.com/BrandonChurch93/VR-Poker/commit/bf79570a144b75794b56ea67696b80897fc82e8c). All 128 returned paths matched the [local inventory](https://github.com/BrandonChurch93/VR-Poker/blob/c000f8750ecf86aac69f8e0db38dd7594ed898c9/deliver/looks/B15567/site.tsv) (143,861,159 bytes, local site hash `eaa1fc88febc9904b1e220b52f4fff43286747ac28d868a5b250ea1a4a2a9590`).
+
+In a [signed-out desktop visit](https://github.com/BrandonChurch93/VR-Poker/blob/42f1e23ef772c141288842590591e57c1ae8699f/tests/B15589/guest.md), the guest opened the guide, sat down, raised the watch with `W` and opened Help with `H`. The welcome was still playing when Help appeared. One backquote press showed no visible numbers. The visit did not confirm a starting balance, a live ante prompt, a completed hand or leaving. The frame blocked `xr-spatial-tracking`; this was not a headset test.
+
+The guest saw `index-DMeNPjNo.js` (1,014,645 bytes) and `watch-seat-B_2UKQEN.js` (10,492 bytes). Those names and sizes match AO, but the hosted files were not hashed. The local SHA-256 values were `3813f68b25f1c84086c2f34c6aade5f3bdc5fc5510a119efb402a3ea3afe1821` and `2ee0b3b6130fb0d07520473d836d56f48554a69d352a49fb7bb53ee484f8419e`, respectively.
+
+### Earlier AD upload, December 20, 2026
 
 The [in-place upload receipt](https://github.com/BrandonChurch93/VR-Poker/blob/f9182fba8b3ff9a781d6cc9c0fa68be3fa554f8b/deliver/looks/B15457/receipt.md) records the same app and address, with a catalog time of 9:07:17 PM MT. All 128 returned filenames matched the [AD build](https://github.com/BrandonChurch93/VR-Poker/blob/377a98e4a5babbe79926878787c145ed61dd367e/deliver/looks/B15422/play.md) (`819c604`, 143,856,419 bytes locally), including `assets/index-BfZUcXty.js`.
 
