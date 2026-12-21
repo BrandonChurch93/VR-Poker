@@ -5,6 +5,8 @@ import { config, type ShowcaseConfig } from "../core/config";
 import { carryPat, patContact } from "../core/pat-contact";
 import { impactAt } from "./impact-at";
 import type { Decks, DeckShop } from "./decks";
+import type { DeckEdge } from "./deck-cues";
+import { BOOM_DOOR, doorShare } from "./boomdoor";
 import type { HandSide, Quat, ShopBlast, ShopBought, ShopCardFace, ShopFlare, ShopHair, ShopHeld, ShopMade, ShopManMarks, ShopOrder, ShopPrint, ShopServe, ShopSpend, SpokenLine, Thing, Vec3, World } from "../core/world";
 import { addSound, HAND_SIDES, type ShopBurningString } from "../core/world";
 import type { ManName } from "../game/events";
@@ -220,6 +222,71 @@ export const CRACKERS_ON_A_STRING = USES_LOOK.stringPops;
 
 export class ShopEngine {
   private decks?: Decks;
+  /** Explicit private capture only. Not saved, projected, or enabled by normal play. */
+  private cueTrace?: {
+    edges: DeckEdge[];
+    tags: WeakMap<ShopSoundHook, Pick<DeckEdge, "kind" | "share">>;
+    active: Map<string, DeckEdge>;
+    ending: boolean;
+  };
+
+  /** Attach after init, before the first action. Repeated reads return this run's sidecar. */
+  recordDeckCues(): readonly DeckEdge[] {
+    this.cueTrace ??= { edges: [], tags: new WeakMap(), active: new Map(), ending: false };
+    return this.cueTrace.edges;
+  }
+
+  drainDeckCues(): readonly DeckEdge[] {
+    return this.cueTrace?.edges.splice(0) ?? [];
+  }
+
+  disposeDeckCues(): void {
+    this.cueTrace = undefined;
+  }
+
+  private observeDeckHook(hook: ShopSoundHook, world: World): void {
+    const trace = this.cueTrace!;
+    const rowIndex = world.sound.events.length - 1, row = world.sound.events[rowIndex];
+    if (!row.source?.startsWith(THING_SOURCE)) return;
+    const uid = row.source.slice(THING_SOURCE.length);
+    const tag = trace.tags.get(hook);
+    const retire = row.kind === "music" && row.key === "boombox.tape" &&
+      row.id === this.config.music.tape.id && row.action === "stop";
+    if (!tag && !retire) return;
+    const kind = tag?.kind ?? "retire";
+    const previous = trace.active.get(uid);
+    if (!previous && (kind === "stop" || kind === "retire")) return;
+    trace.tags.delete(hook);
+    const edge: DeckEdge = { kind, source: `thing:${uid}`, tick: row.tick, rowIndex,
+      at: row.at && [...row.at], share: tag?.share ?? 0 };
+    trace.edges.push(edge);
+    if (kind === "release" || kind === "reseat") trace.active.set(uid, edge);
+    else if (kind !== "retire" || previous?.kind !== "release") trace.active.delete(uid);
+  }
+
+  /** Called after all this tick's commands and transport stops, including a reversal
+   * on the very tick that would have closed the door. No sound row is synthesized. */
+  private settleDeckCues(world: World): void {
+    const trace = this.cueTrace!;
+    for (const [uid, edge] of trace.active) {
+      const hinge = this.decks?.doors.find(d => d.uid === uid);
+      const due = edge.tick + BOOM_DOOR.shutTicks;
+      if (trace.ending || !hinge || !this.canUseDeck(uid) ||
+          (edge.kind === "reseat" && (hinge.tapeDoorOpen || hinge.tapeDoorMovedAtTick !== edge.tick ||
+            this.decks?.focus !== uid || !this.recovery.room.boomboxPlaying || (edge.share > 0 && world.tick > due)))) {
+        trace.edges.push({ ...edge, kind: "stop", tick: world.tick, rowIndex: null, at: null });
+        trace.active.delete(uid);
+      } else if (edge.kind === "reseat" && world.tick === due && edge.share > 0) {
+        const share = doorShare(false, hinge.tapeDoorMovedAtTick, hinge.tapeDoorOpenAtMove, world.tick);
+        if (share !== 0) continue;
+        const { at } = resolveSoundPlacement(edge.source, world, this.config);
+        const settled: DeckEdge = { ...edge, kind: "settled", tick: world.tick, share, at: [...at] };
+        trace.edges.push(settled);
+        trace.active.set(uid, settled);
+      }
+    }
+    trace.ending = false;
+  }
 
   private get tapeSource(): string {
     return this.decks?.focus ? THING_SOURCE + this.decks.focus : "boombox";
@@ -253,6 +320,7 @@ export class ShopEngine {
     const local = { ...room, boomboxPlaying: room.boomboxPlaying && !otherPlaying,
       tapeDoorOpen: hinge?.tapeDoorOpen ?? false, tapeDoorMovedAtTick: hinge?.tapeDoorMovedAtTick ?? null,
       tapeDoorOpenAtMove: hinge?.tapeDoorOpenAtMove ?? 0 };
+    const wasOpen = local.tapeDoorOpen;
     const result = applyItemUseAction({ ...this.recovery, room: local }, action, this.tick, held, this.config);
     const inactive = otherPlaying && action.kind !== "play";
     const doors = this.decks?.doors.filter(d => d.uid !== uid) ?? [];
@@ -260,7 +328,15 @@ export class ShopEngine {
       tapeDoorOpenAtMove: local.tapeDoorOpenAtMove });
     if (!inactive) Object.assign(room, local);
     this.decks = { focus: inactive ? this.decks?.focus ?? null : uid, doors };
-    return { ...result, sounds: result.sounds.map(s => ({ ...s, source: THING_SOURCE + uid })),
+    const sounds = result.sounds.map(s => ({ ...s, source: THING_SOURCE + uid }));
+    if (this.cueTrace && !result.blocked && this.canUseDeck(uid)) {
+      const kind = action.kind === "eject" && !wasOpen && local.tapeDoorOpen ? "release" :
+        action.kind === "play" && wasOpen && !local.tapeDoorOpen ? "reseat" :
+        action.kind === "stop" ? "stop" : null;
+      const hook = kind && sounds.find(s => s.id === (kind === "reseat" ? "tape.load" : "tape.buttons"));
+      if (kind && hook) this.cueTrace.tags.set(hook, { kind, share: local.tapeDoorOpenAtMove });
+    }
+    return { ...result, sounds,
       notes: inactive ? result.notes.filter(n => n !== "radio_restored") : result.notes };
   }
 
@@ -1365,6 +1441,7 @@ export class ShopEngine {
    * buzz and cut, the flare's burn and the spray's stream end. Nothing else of the night is changed.
    */
   onNightEnd(): void {
+    if (this.cueTrace) this.cueTrace.ending = true;
     this.heldOver = [];
     for (const man of MEN_MARKED) delete this.temper.ownWarning[man];
     const from = this.sounds.length;
@@ -1444,6 +1521,7 @@ export class ShopEngine {
 
   /** Resets night-scoped state (Sal bald again, cut hair whole, tempers 0, bought history cleared). */
   onNewNight(): void {
+    if (this.cueTrace) this.cueTrace.ending = true;
     this.heldOver = [];
     if (this.recovery.room.boomboxPlaying) this.finishTape();
     this.decks = undefined;
@@ -1575,6 +1653,7 @@ export class ShopEngine {
    * Sanitizes every field so malformed payloads never throw or leave corrupt catalog/prop state.
    */
   restoreMemory(raw: unknown): ShopMemorySnapshot {
+    this.cueTrace = undefined; // a fresh recording must attach explicitly, never replay saved motion
     const snap =
       typeof raw === "string"
         ? readShopMemory(raw, this.config)
@@ -2148,7 +2227,9 @@ export class ShopEngine {
         // and the player ended the voice in 0 s.
         ...(s.action === "stop" ? { fadeTicks: this.stopFadeTicks() } : {}),
       });
+      if (this.cueTrace) this.observeDeckHook(s, world);
     }
+    if (this.cueTrace) this.settleDeckCues(world);
     return this.sounds.length;
   }
 
