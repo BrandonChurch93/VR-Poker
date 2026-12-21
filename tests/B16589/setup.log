@@ -1,0 +1,31 @@
+Mon Dec 21 15:20:50 UTC 2026 free=16243982336 growth=536870912
+2711c8ef8df9cac46f3d4573daa3ab9b33e768d0
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+Preparing worktree (new branch 'agent/loose-single-B16589')
+3b257458e3fafa1b0c8d85255aaf470ec4b51d70
+-rw-r--r-- 1 user user 35100 Dec 21 15:20 kit/notes/third_reader/backed22.ts
+lrwxrwxrwx 1 user user    21 Dec 21 14:27 node_modules/.bin/tsc -> ../typescript/bin/tsc
+lrwxrwxrwx 1 user user    20 Dec 21 14:27 node_modules/.bin/vitest -> ../vitest/vitest.mjs
+-rw-r--r-- 1 user user 16446 Dec 21 15:20 pipeline/faces/lips_gap.ts
+-rw-r--r-- 1 user user  8959 Dec 21 15:20 pipeline/look/bench/hands_tools/card_fit.ts
+-rw-r--r-- 1 user user 18336 Dec 21 15:20 pipeline/look/bench/hands_tools/hold_fit.ts
+?? node_modules
+
+real	0m3.719s
+user	0m2.278s
+sys	0m1.279s
+exit=0

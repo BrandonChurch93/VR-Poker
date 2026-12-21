@@ -1,0 +1,117 @@
+3b257458e3fafa1b0c8d85255aaf470ec4b51d70
+ src/shop/engine.ts | 31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+7318220c74d8b8e566417af1ef36f3ea63d7bc43d57ad982b2ac268012728f60  tests/B16589/singles.test.ts
+60fa428a1d80f459e40531843f62e791496e2513a6bb977431048900bdacae40  src/shop/engine.ts
+Mon Dec 21 15:22:02 UTC 2026 tests free=15715082240 growth=1073741824
+
+ RUN  v4.1.12 /home/user/workspace/singles
+
+ ✓ |unit| tests/shop.quarters-cap.test.ts (32 tests) 126857ms
+     ✓ TWO ROLLS, HEAD AWAY: 18 loose, then 9, the second roll's; so at the next deal; two asks, two debits  8446ms
+     ✓ ONE ROLL, HEAD AWAY: 9 loose, none is sent away  3805ms
+     ✓ TWO ROLLS, HEAD AHEAD: no quarter the head sees goes  3919ms
+     ✓ ONE HELD: a first roll's quarter in the hand is kept, through the next deal; let go in view it stays while seen; unseen and at rest it goes  10868ms
+     ✓ A TOSS, HEAD AWAY (B11064): thrown unseen it is not named while it flies or rolls; at rest it goes, the oldest  4860ms
+     ✓ LET GO UNSEEN (B11064): let go over the felt with the head away, it falls, comes to rest, and goes on the tick after it was named  4252ms
+     ✓ TAKEN AS THE HEAD GOES (B11064): the pinch closes on the tick the head snaps away; it is in the hand, never named, and stays  5137ms
+     ✓ CONTROL: the head away in one tick; the nine oldest are named on N and gone on N+1, no hand names one  3580ms
+     ✓ ONE HAND ON N+1: its quarter is in the hand and the eight others go; let go unseen, it goes once it is at rest  3999ms
+     ✓ BOTH HANDS, A QUARTER EACH, BOTH ON N+1: both are in their hands, the seven others go, no hold of a thing gone  4946ms
+     ✓ BOTH HANDS ON ONE QUARTER, BOTH ON N+1: each hand has what it gets of the same closing in view  7903ms
+     ✓ THE LEFT CLOSES ON N, THE RIGHT ON N+1: the left's is not named at all, the right's stays in its hand  4157ms
+     ✓ THE HEAD BACK ON N+1: none is taken on a tick whose head sees where it lay; the head away again, they go  3663ms
+     ✓ DONNIE'S GATHERING IN VIEW: a quarter that hit him is named and taken while seen, his row names it, and no other quarter goes  4043ms
+     ✓ HIS AND THE CAP'S ON ONE TICK: the head away on the tick of his gathering and back on the next; his goes, the cap's eight stay while seen  4372ms
+     ✓ PENDING REACH: turning away before Donnie touches a hit clears only its neighbours, never the coin he is reaching for  4139ms
+     ✓ A FELT HIT IN HIS REACH, THE HEAD AWAY BEFORE HIS REACH: the cap does not take it before Donnie does; his row names it  4202ms
+     ✓ TAKEN UP AGAIN BEFORE HIS TOUCH: the player's again; Donnie gathers nothing; it stays in the hand; let go unseen it is the cap's  4409ms
+     ✓ HIS TOUCH AND THE PLAYER'S PINCH, IN VIEW, ON THE TICK HIS GATHERING NAMES IT (G): one of them has it; the hand never names a quarter that has left the room  4335ms
+     ✓ HIS TOUCH AND THE PLAYER'S PINCH, IN VIEW, ON THE TICK THE TABLE TAKES IT (G+1): one of them has it; the hand never names a quarter that has left the room  4047ms
+     ✓ HE IS AT A GESTURE OF HIS OWN WHEN IT COMES TO REST: no arm while he is busy; free, one whole approach; his one receipt names it  4865ms
+     ✓ A SECOND QUARTER HITS HIM WHILE HIS ARM IS ON ITS WAY, AND DROPS TO THE FLOOR: the arm is called off that tick; then one whole approach to the first; his one receipt names the first only  6707ms
+     ✓ OUT OF HIS REACH: a quarter that hit Donnie and is not his to gather; he gathers nothing; unseen at rest it is the cap's  4433ms
+     ✓ ON THE FLOOR: a quarter that hit Donnie and is not his to gather; he gathers nothing; unseen at rest it is the cap's  4509ms
+     ✓ A WHOLE HANDFUL ON N+1: the fist closing on the pile on N+1 takes what the same fist takes in view; the named ones it did not take go  7247ms
+ ❯ |unit| tests/shop.syncworld-alloc.test.ts (4 tests | 4 skipped) 558ms
+     ↓ on a tick on which nothing of the shop's has changed a sync makes no array and no object, with six things bought and the card up; the world says what the writing as it stood said on every tick
+     ↓ a part the world has handed out is never written into: after a change the old part still says the old values and the world holds a new one
+     ↓ between two syncs each of 56 changes in the engine, one to every value of every part, gives the new values in the world
+     ↓ the key is every value: a copy of the file that keeps a record without looking leaves old values in the world, and so does a copy that keeps a list without looking
+stdout | tests/shop.crackers.test.ts > through the game: the shop names it, the table makes it and sends it away > one pulled off, then thrown down on the felt by the hand: the table says it landed, crackers.single is asked for where it lies, the room hears a bang, a pop is drawn there, and the cracker is sent away; no event is raised
+MEASURED a pulled-off cracker thrown down on the felt: the table's rows landed on felt at 3.48 @1006; crackers.single @1005 from firecracker at 0.10,0.74,0.15; gone made.1 @1006; bang tick 1005; most pops drawn in a tick 1
+
+stdout | tests/shop.crackers.test.ts > through the game: the shop names it, the table makes it and sends it away > two pulled off, one thrown at Sal: two crackers lie where the string is, each with its made name; the thrown one is gone, crackers.single is asked for at Sal and use.firecrackers.single.sal is raised once; no other is made
+MEASURED two crackers pulled off and one thrown: made made.1 firecracker x1 from bought.1 @901; made.2 firecracker x1 from bought.1 @961; gone made.1 @1101; crackers in the room on tick 1090: 2; at the end: made.1 away, made.2 table; crackers.single asked for on tick 1100 from Sal
+
+ ✓ |unit| tests/shop.crackers.test.ts (6 tests) 2961ms
+     ✓ one pulled off, then thrown down on the felt by the hand: the table says it landed, crackers.single is asked for where it lies, the room hears a bang, a pop is drawn there, and the cracker is sent away; no event is raised  1503ms
+     ✓ two pulled off, one thrown at Sal: two crackers lie where the string is, each with its made name; the thrown one is gone, crackers.single is asked for at Sal and use.firecrackers.single.sal is raised once; no other is made  913ms
+     ✓ a string gives no more crackers than go off when it is lit, and a new night counts again  534ms
+stdout | tests/loose-cracker/flight.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/loose-cracker/flight.test.ts > answers the same Sal impact even after the throwing hand lets another single go
+{"target":"Sal","made":["made.1","made.2"],"launch":1128,"velocity":[0.22462515624999996,1.8615000000000004,-2.2462515625],"second":null,"hit":{"what":"hit","id":"made.1","at":[0.10954200257692571,0.980636619234432,-0.6907543257692572],"speed":3.467157273339957,"on":"Sal","tick":1156},"gone":["made.1"],"sounds":["Sal"],"events":["buy.card","buy.firecrackers","use.firecrackers.single.sal"]}
+{"target":"Sal","made":["made.1","made.2"],"launch":1128,"velocity":[0.22462515624999996,1.8615000000000004,-2.2462515625],"second":1150,"hit":{"what":"hit","id":"made.1","at":[0.10954200257692571,0.980636619234432,-0.6907543257692572],"speed":3.467157273339957,"on":"Sal","tick":1156},"gone":["made.1"],"sounds":["Sal"],"events":["buy.card","buy.firecrackers","use.firecrackers.single.sal"]}
+
+stdout | tests/loose-cracker/flight.test.ts > answers the same floor impact even after the throwing hand lets another single go
+{"target":"floor","made":["made.1","made.2"],"launch":1128,"velocity":[-1.5723760937500002,1.8615000000000004,0.4492503124999999],"second":null,"hit":{"what":"landed","id":"made.1","at":[-1.2656964290016826,0.004,0.9273211368576232],"speed":5.169000000000006,"on":"floor","tick":1171},"gone":["made.1"],"sounds":["firecracker"],"events":["buy.card","buy.firecrackers"]}
+{"target":"floor","made":["made.1","made.2"],"launch":1128,"velocity":[-1.5723760937500002,1.8615000000000004,0.4492503124999999],"second":1150,"hit":{"what":"landed","id":"made.1","at":[-1.2656964290016826,0.004,0.9273211368576232],"speed":5.169000000000006,"on":"floor","tick":1171},"gone":["made.1"],"sounds":["firecracker"],"events":["buy.card","buy.firecrackers"]}
+
+stdout | tests/loose-cracker/flight.test.ts > a regrip cancels the old flight and tracking loss does not start another
+{"target":"regrip","made":["made.1","made.2"],"launch":1128,"velocity":[0,0.9615,0],"second":null,"hit":{"what":"hit","id":"made.1","at":[-0.1765764,0.7980001,0.2904297],"speed":2.53425,"on":"roll.You.0","tick":1190},"gone":[],"sounds":[],"events":["buy.card","buy.firecrackers"]}
+
+ ✓ |unit| tests/loose-cracker/flight.test.ts (3 tests) 10333ms
+   ✓ answers the same Sal impact even after the throwing hand lets another single go  5670ms
+   ✓ answers the same floor impact even after the throwing hand lets another single go  3045ms
+   ✓ a regrip cancels the old flight and tracking loss does not start another  1579ms
+stdout | tests/hands.mouse-single.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/hands.mouse-single.test.ts > buys, pulls one with T, throws it at Donnie, then lights the remaining string by mouse
+{"pull":1775,"release":2176,"made":["made.1"],"gone":["made.1"],"hits":["made.1:Donnie"],"spends":[2],"events":["buy.card","buy.firecrackers","use.firecrackers.single.donnie"],"sounds":["crackers.single"],"turn":5,"now":5,"before":0,"after":1,"string":"table","single":"away","heard":[{"tick":1775,"by":"work","what":"firecrackers.pull_single"},{"tick":2211,"by":"throw","what":"firecrackers.throw_single"}]}
+{"at":[0.15490795739980956,0.74715,0.324043270040795],"fuse":[0.16155685784104395,0.74835,0.3987479695109257],"gap":0.03574433188713779,"wick":[0.14918453178713548,0.7767049839511985,0.38084328590017996],"jolts":[{"tick":2814,"at":[0.15490795739980956,0.74715,0.324043270040795]}],"replies":["G4.16","G4.17"],"events":["buy.card","buy.firecrackers","use.firecrackers.single.donnie","lighter.flick","use.firecrackers.string"],"sounds":["crackers.single","crackers.fuse","crackers.string"],"spends":[2],"turn":5,"now":5,"heard":[{"tick":1775,"by":"work","what":"firecrackers.pull_single"},{"tick":2211,"by":"throw","what":"firecrackers.throw_single"},{"tick":2737,"by":"work","what":"lighter.flick"},{"tick":2814,"by":"work","what":"firecrackers.light_string"}]}
+
+ ✓ |unit| tests/hands.mouse-single.test.ts (1 test) 10918ms
+   ✓ buys, pulls one with T, throws it at Donnie, then lights the remaining string by mouse  10877ms
+ ✓ |unit| tests/shop.finite-string.test.ts (6 tests) 1852ms
+     ✓ the table makes the last single before removing the parent and accepts its throw only once  1791ms
+stdout | tests/B16589/singles.test.ts > two strings: oldest sleeping unseen singles retire silently, including across the made.9 boundary
+retired {"tick":1225,"away":["made.1","made.2","made.3","made.4","made.5","made.6","made.7","made.8","made.9","made.10","made.11"],"sounds":[],"live":["made.12","made.13","made.14","made.15","made.16","made.17","made.18","made.19","made.20"]}
+
+ ✓ |unit| tests/B16589/singles.test.ts (9 tests) 106ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/shop.syncworld-alloc.test.ts > the shop writes a part of its slice of the world anew only when what it says has changed (B2078, 4)
+Error: src/shop/engine.ts imports ../core/pat-contact: the row hands it only ../core/config, ../core/world, ../hands/release, ../scenes/room/index, ../scenes/table/bought, ../scenes/table/kinds, ../sound/places, ../sound/tuning, ./cap, ./takeoff, ./plate, ./buying, ./catalog, ./flare, ./rocket, ./memory, ./comeback, ./items, ./menu, ./temper, ./stockcutter, ./jolt, ./things, ./uses, ./returns, ./printout, ./markhold
+ ❯ loadCounted tests/shop.syncworld-alloc.test.ts:98:32
+     96|     if (stmt.type !== "ImportDeclaration" || stmt.source?.type !== "Li…
+     97|     const from = stmt.source.value;
+     98|     if (!(from in real)) throw new Error(`src/shop/engine.ts imports $…
+       |                                ^
+     99|     const takes = (stmt.specifiers ?? []).map((s) => {
+    100|       if (s.type !== "ImportSpecifier" || !s.imported) throw new Error…
+ ❯ tests/shop.syncworld-alloc.test.ts:234:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  57 passed | 4 skipped (61)
+   Start at  15:22:04
+   Duration  162.35s (transform 3.52s, setup 0ms, import 7.55s, tests 153.58s, environment 1ms)
+
+vitest_exit=1
+Mon Dec 21 15:24:47 UTC 2026 tsc free=15715078144 growth=1073741824
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+typecheck_exit=0
+
+real	2m53.480s
+user	3m52.090s
+sys	0m8.904s
+exit=1
