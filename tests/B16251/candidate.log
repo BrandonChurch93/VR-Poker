@@ -1,0 +1,236 @@
+hashes=15
+free=8215937024
+
+ RUN  v4.1.12 <repo>
+
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > does not charge a stack twice while Sal lifts two prices in one column 17ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > waits for the change, not the two price stacks already leaving 16ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > a physical stake still owns the decision while a collected price is leaving 6ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > does not store a Call while the player is holding another stack beside a real price 3ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: held 7ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: no receipt 3ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: pending handoff 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: missed 3ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: diverted 3ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: wrong actor 3ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: wrong action 3ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: different take 3ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: cut 3ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: alone 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: late stamp 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: restamped 3ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: delayed 3ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: different origin 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: inactive 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: expired 5ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: refunded 3ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: fine 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: stale path 3ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: other stack 7ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: wrong batch 3ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: old receipt 3ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > remembers B through this spent roll and its change, not the roll alone 8ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on held, even if the money settles next 8ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on missed, even if the money settles next 8ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on pending handoff, even if the money settles next 5ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on restamped, even if the money settles next 5ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on unlinked, even if the money settles next 5ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on diverted, even if the money settles next 6ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on not spent, even if the money settles next 5ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on another dealer, even if the money settles next 4ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on held change, even if the money settles next 5ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on diverted change, even if the money settles next 6ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on roll alone, even if the money settles next 4ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on price, even if the money settles next 4ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on physical bet, even if the money settles next 4ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > holds one priced payment through the dealer's flight, not one per repeated press 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on headset, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on leave, even if the stack lands the next tick 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on hold leave, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on page, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on autoplay, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on another key, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on prompt, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on price, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on bank, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on short, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on stack over line, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on take cash, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on throw cash, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on another path, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on change diverted, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on physical move, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > a fresh fold supersedes a bet while change is coming 6ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never saves a payment for non-dealer motion, stale marks or a mixed key batch 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > consumes at most one decision, never a stale key, a page key, autoplay or a headset input 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > a physical bet owns the waiting tick and its commit tick, even with two keys queued 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > a key adds only the unpaid share, never a withdrawn or still-moving stack 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > bets, raises, calls at the cap and never spends more than the player's last stacks 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > X surrenders one hand on a betting turn, never at the ante, draw or showdown 6ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > toggles marks only on the draw; a rejected fourth card can be taken back and the next draw starts clear 11ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > expires marked positions and stamped moves even if the next prompt has the same name 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > only lets the uncontested winner turn the cards up once, on either side of the push 1ms
+stdout | tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > the keys, staked while he has money: left past the line until the game refuses it, then home, no step over 60 mm, through no standing thing, nothing else moved
+MEASURED the keys, staked while he has money (stake_keys, not_out_of_money):
+  just inside his line, before him: from (-0.050, 0.060), 20 ticks from the refusal to its rest, way 432 mm, longest step 47.7 mm, LIFTED over what stands, 40 mm over the felt at the most
+  inside his line, right of the pot's middle: from (0.100, -0.020), 25 ticks from the refusal to its rest, way 615 mm, longest step 48.7 mm, LIFTED over what stands, 40 mm over the felt at the most
+  over the far half of the felt: from (-0.120, -0.220), 25 ticks from the refusal to its rest, way 615 mm, longest step 49.5 mm, LIFTED over what stands, 64 mm over the felt at the most
+
+ ✓ |unit| tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > is built on the config's number 2ms
+ ✓ |unit| tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > the keys, staked while he has money: left past the line until the game refuses it, then home, no step over 60 mm, through no standing thing, nothing else moved 564ms
+stdout | tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > the keys, staked when no stake is asked: left past the line until the game refuses it, then home, no step over 60 mm, through no standing thing, nothing else moved
+MEASURED the keys, staked when no stake is asked (stake_keys, not_now):
+  just inside his line, before him: from (-0.050, 0.060), 20 ticks from the refusal to its rest, way 432 mm, longest step 47.7 mm, LIFTED over what stands, 40 mm over the felt at the most
+  inside his line, right of the pot's middle: from (0.100, -0.020), 25 ticks from the refusal to its rest, way 615 mm, longest step 48.7 mm, LIFTED over what stands, 40 mm over the felt at the most
+  over the far half of the felt: from (-0.120, -0.220), 25 ticks from the refusal to its rest, way 615 mm, longest step 49.5 mm, LIFTED over what stands, 64 mm over the felt at the most
+
+ ✓ |unit| tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > the keys, staked when no stake is asked: left past the line until the game refuses it, then home, no step over 60 mm, through no standing thing, nothing else moved 142ms
+stdout | tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > the roll, pushed out of his turn: left past the line until the game refuses it, then home, no step over 60 mm, through no standing thing, nothing else moved
+MEASURED the roll, pushed out of his turn (push_stacks, out_of_turn):
+  just inside his line, before him: from (-0.050, 0.072), 16 ticks from the refusal to its rest, way 299 mm, longest step 44.9 mm, slid on the felt
+  inside his line, right of the pot's middle: from (0.100, -0.020), 20 ticks from the refusal to its rest, way 436 mm, longest step 46.4 mm, slid on the felt
+  over the far half of the felt: from (-0.120, -0.220), 25 ticks from the refusal to its rest, way 598 mm, longest step 47.5 mm, slid on the felt
+
+ ✓ |unit| tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > the roll, pushed out of his turn: left past the line until the game refuses it, then home, no step over 60 mm, through no standing thing, nothing else moved 149ms
+stdout | tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > the roll, pushed when no bet is asked: left past the line until the game refuses it, then home, no step over 60 mm, through no standing thing, nothing else moved
+MEASURED the roll, pushed when no bet is asked (push_stacks, not_now):
+  just inside his line, before him: from (-0.050, 0.072), 16 ticks from the refusal to its rest, way 299 mm, longest step 44.9 mm, slid on the felt
+  inside his line, right of the pot's middle: from (0.100, -0.020), 20 ticks from the refusal to its rest, way 436 mm, longest step 46.4 mm, slid on the felt
+  over the far half of the felt: from (-0.120, -0.220), 25 ticks from the refusal to its rest, way 598 mm, longest step 47.5 mm, slid on the felt
+
+ ✓ |unit| tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > the roll, pushed when no bet is asked: left past the line until the game refuses it, then home, no step over 60 mm, through no standing thing, nothing else moved 138ms
+ ✓ |unit| tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > the roll refused as too few stays past the line: the game counts it there and it is still his turn 59ms
+ ✓ |unit| tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > a refusal of the one is not the other's: the keys stay when stacks are refused, the roll when the stake is 123ms
+ ✓ |unit| tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > goes home however it came past the line: a roll and the keys laid there, never in a hand 50ms
+ ✓ |unit| tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > leaves the game's keys and pot money alone, and sends only the player's refused stacks home 84ms
+ ✓ |unit| tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > leaves a short bet to top up and does not treat a refused knock or stake as a refused bet 101ms
+ ✓ |unit| tests/table.refusedhome.test.ts > the roll and the keys the game refused go home by the slide (letgo.ts, B1370 1) > does not take a held, moving, reserved, returning, near-side, pot or other seat's stack 67ms
+ ✓ |unit| tests/game.short-offer.test.ts > withdraws only settled physical units, never the named share or an in-flight piece 25ms
+ ✓ |unit| tests/game.short-offer.test.ts > does not remove a named-only contribution, or count a rearrangement as new money 6ms
+ ✓ |unit| tests/game.short-offer.test.ts > counts repeated withdrawals once, never a quick re-grip during motion or an equal swap 12ms
+ ✓ |unit| tests/game.short-offer.test.ts > does not fund a named partial from a busy offer, but accepts equal replacements and full named pushes 12ms
+ ✓ |unit| tests/game.short-offer.test.ts > does not carry a deficit over a complete withdrawal, even between reader updates 3ms
+ ✓ |unit| tests/game.short-offer.test.ts > clears a withdrawn short before a named partial and before a roll pays the full amount 3ms
+ ✓ |unit| tests/game.short-offer.test.ts > a real mouse retrieves and re-offers the same stack; only two actual stacks pay 37421ms
+ ✓ |unit| tests/game.short-offer.test.ts > a latched short will not fund A from the pile; laying it back restores the top-up 14089ms
+stdout | tests/B15518/short-after-price.test.ts > a fresh A can confirm the last settled stack after Sal takes the other for a purchase
+B15518 transfer {"tick":11556,"paid":1,"refunds":[{"seat":"Donnie","stacks":1,"dollars":10}],"id":"stack.You.3","destinations":["Donnie"],"pot":12,"seats":[["Donnie",16],["You",0],["Vince",19],["Sal",17]]}
+B15518 {"offer":"stack.You.3","receipt":[{"tick":10968,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"quarters","spent":10844,"things":["stack.You.1"],"at":[-0.2693659281763248,0.743,0.34620203520031645],"left":0}],"at":11556,"moves":[{"do":"push_stacks","stacks":0}],"confirmed":true,"after":{"actor":"Sal","what":"turn"}}
+B15518 completion [{"kind":"move","seat":"You","round":"after_draw","move":"call","stacks":1,"dollars":10,"lastRaiseAllowed":false,"allIn":true,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":11556,"hand":1}]
+
+ ✓ |unit| tests/B15518/short-after-price.test.ts > a fresh A can confirm the last settled stack after Sal takes the other for a purchase 27424ms
+ ✓ |unit| tests/B15518/short-after-price.test.ts > keeps a normal zero, an old prompt, moving cash and a folded hand out of the pot 21ms
+stdout | tests/B16251/fold-price.test.ts > X then hairspray, both at home
+before X {"crossed":false,"step":10120,"data":{"fold":10120,"prompt":22,"x":"shortcut:5:1:1:22:turn:x","cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],null,true,"pile"]],"past":[],"pot":12,"spent":150,"refusals":[]}}
+after X {"crossed":false,"step":10121,"data":{"input":[{"do":"cards_past_line","cards":[0,1,2,3,4]}],"events":[{"kind":"move","seat":"You","round":"after_draw","move":"fold","stacks":0,"dollars":0,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":10120,"hand":1},{"kind":"turn_started","seat":"Sal","round":"after_draw","toCallStacks":2,"toCallDollars":20,"mayCheck":false,"mayBet":false,"mayRaise":true,"raisesLeft":2,"playersFirstTurnFacingABet":false,"tick":10120,"hand":1}],"cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],null,true,"pile"]],"past":[],"credit":0,"pot":12,"pending":{"actor":"Sal","what":"turn"}}}
+Buy {"crossed":false,"step":10122,"data":{"buy":10121,"queue":[{"orderId":"order_4","uid":"bought.4","itemId":"hairspray","orderedAtTick":10121,"paidDollars":20,"paidStacks":2,"paid":false,"phase":"queued","phaseSinceTick":10121,"behindTicks":1,"clockTick":10122}],"spent":150,"held":[],"events":[]}}
+transition 10122 {"uid":"bought.4","phase":"queued","pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":20,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10293 {"uid":"bought.4","phase":"taking_payment","pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":20,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+debit {"crossed":false,"step":10295,"data":{"tick":10294,"events":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"hairspray","tick":10294,"hand":1}],"cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],null,true,"pile"]],"held":[{"uid":"bought.4","item":"hairspray","stacks":2}],"orders":[{"uid":"bought.4","item":"hairspray","tick":10121}],"priceDue":"bought.4","pot":12}}
+transition 10294 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10295 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,2,null],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10296 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,2,["stack.You.3","stack.You.1"]],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10416 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10596 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Donnie","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10693 {"uid":"bought.4","phase":"reaching_under","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Donnie","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10693,"delivered":-1,"ended":-1}
+transition 10742 {"uid":"bought.4","phase":"reaching_under","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10693,"delivered":-1,"ended":-1}
+transition 10842 {"uid":"bought.4","phase":"sliding","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10693,"delivered":-1,"ended":-1}
+transition 10921 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+transition 10962 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"push_pot"},"stage":"pot","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+transition 11352 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"end_hand"},"stage":"pot","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+transition 11499 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"start_hand"},"stage":"none","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+next prompt {"crossed":false,"step":11620,"data":{"tick":11619,"pending":{"actor":"You","what":"stake_keys"},"hand":2,"stakeAvailable":true,"bank":0,"cash":[],"gate":{"owed":false,"room":false,"priceOwed":false,"busy":false,"rollBroken":false},"held":[],"delivered":10921}}
+transition 11619 {"uid":"bought.4","phase":"delivered","pending":{"actor":"You","what":"stake_keys"},"stage":"keys_offer","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+transition 12819 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"end_night"},"stage":"over","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+transition 13059 {"uid":"bought.4","phase":"delivered","pending":null,"stage":"over","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":13059}
+outcome {"crossed":false,"step":13240,"data":{"fold":10120,"buy":10121,"debits":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"hairspray","tick":10294,"hand":1}],"takes":[{"tick":10416,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"hairspray","spent":10294,"things":["stack.You.3","stack.You.1"],"at":[-0.27051485931198826,0.749,0.34695548978831914],"left":0}],"next":11619,"serve":10693,"delivered":10921,"receipts":[{"uid":"bought.4","item":"hairspray","tick":10922}],"physical":[["bought.4","hairspray","table"]],"terminal":[{"kind":"night_ended","reason":"kept_keys","handsPlayed":1,"playerDollars":0,"tick":13059,"hand":2}],"bank":0,"total":800,"spent":170,"returned":0,"givenBack":[],"cash":[],"held":[],"past":[],"queue":[],"referee":[],"milestones":[{"kind":"hand_ended","dollarsAfter":{"Donnie":310,"You":0,"Vince":190,"Sal":130},"tick":11499,"hand":1},{"kind":"keys_offered","holdSeconds":20,"tick":11619,"hand":2},{"kind":"keys_kept","tick":12819,"hand":2}]}}
+
+ ✓ |unit| tests/B16251/fold-price.test.ts > X then hairspray, both at home 28654ms
+stdout | tests/B16251/fold-price.test.ts > X then hairspray, settled short
+before X {"crossed":true,"step":10120,"data":{"fold":10120,"prompt":22,"x":"shortcut:5:1:1:22:turn:x","cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.06328853556743977,0.767,0.06618523289958117],null,true,"pile"]],"past":["stack.You.3"],"pot":12,"spent":150,"refusals":[{"kind":"move_refused","tried":"push_stacks","reason":"too_few","words":"too few stacks for the move: they stay past the line and it is still his turn","tick":9774,"hand":1}]}}
+after X {"crossed":true,"step":10121,"data":{"input":[{"do":"cards_past_line","cards":[0,1,2,3,4]}],"events":[{"kind":"move","seat":"You","round":"after_draw","move":"fold","stacks":0,"dollars":0,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":10120,"hand":1},{"kind":"turn_started","seat":"Sal","round":"after_draw","toCallStacks":2,"toCallDollars":20,"mayCheck":false,"mayBet":false,"mayRaise":true,"raisesLeft":2,"playersFirstTurnFacingABet":false,"tick":10120,"hand":1}],"cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.06328853556743977,0.767,0.06618523289958117],null,true,"pile"]],"past":["stack.You.3"],"credit":0,"pot":12,"pending":{"actor":"Sal","what":"turn"}}}
+Buy {"crossed":true,"step":10122,"data":{"buy":10121,"queue":[{"orderId":"order_4","uid":"bought.4","itemId":"hairspray","orderedAtTick":10121,"paidDollars":20,"paidStacks":2,"paid":false,"phase":"queued","phaseSinceTick":10121,"behindTicks":1,"clockTick":10122}],"spent":150,"held":[],"events":[]}}
+transition 10122 {"uid":"bought.4","phase":"queued","pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":20,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10293 {"uid":"bought.4","phase":"taking_payment","pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":20,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+debit {"crossed":true,"step":10295,"data":{"tick":10294,"events":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"hairspray","tick":10294,"hand":1}],"cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.3293364503662102,0.743,0.284050283140596],null,true,"pile"]],"held":[{"uid":"bought.4","item":"hairspray","stacks":2}],"orders":[{"uid":"bought.4","item":"hairspray","tick":10121}],"priceDue":"bought.4","pot":12}}
+transition 10294 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10295 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,2,null],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10296 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,2,["stack.You.3"]],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10416 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,1,null],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10596 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,1,["stack.You.1"]],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10716 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10896 {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Donnie","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition 10993 {"uid":"bought.4","phase":"reaching_under","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Donnie","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10993,"delivered":-1,"ended":-1}
+transition 11042 {"uid":"bought.4","phase":"reaching_under","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10993,"delivered":-1,"ended":-1}
+transition 11142 {"uid":"bought.4","phase":"sliding","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10993,"delivered":-1,"ended":-1}
+transition 11221 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10993,"delivered":11221,"ended":-1}
+transition 11262 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"push_pot"},"stage":"pot","bank":0,"own":[],"past":[],"serve":10993,"delivered":11221,"ended":-1}
+transition 11652 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"end_hand"},"stage":"pot","bank":0,"own":[],"past":[],"serve":10993,"delivered":11221,"ended":-1}
+transition 11799 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"start_hand"},"stage":"none","bank":0,"own":[],"past":[],"serve":10993,"delivered":11221,"ended":-1}
+next prompt {"crossed":true,"step":11920,"data":{"tick":11919,"pending":{"actor":"You","what":"stake_keys"},"hand":2,"stakeAvailable":true,"bank":0,"cash":[],"gate":{"owed":false,"room":false,"priceOwed":false,"busy":false,"rollBroken":false},"held":[],"delivered":11221}}
+transition 11919 {"uid":"bought.4","phase":"delivered","pending":{"actor":"You","what":"stake_keys"},"stage":"keys_offer","bank":0,"own":[],"past":[],"serve":10993,"delivered":11221,"ended":-1}
+transition 13119 {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"end_night"},"stage":"over","bank":0,"own":[],"past":[],"serve":10993,"delivered":11221,"ended":-1}
+transition 13359 {"uid":"bought.4","phase":"delivered","pending":null,"stage":"over","bank":0,"own":[],"past":[],"serve":10993,"delivered":11221,"ended":13359}
+outcome {"crossed":true,"step":13540,"data":{"fold":10120,"buy":10121,"debits":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"hairspray","tick":10294,"hand":1}],"takes":[{"tick":10416,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"hairspray","spent":10294,"things":["stack.You.3"],"at":[-0.3293364503662102,0.743,0.284050283140596],"left":1},{"tick":10716,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"hairspray","spent":10294,"things":["stack.You.1"],"at":[-0.2693659281763248,0.743,0.34620203520031645],"left":0}],"next":11919,"serve":10993,"delivered":11221,"receipts":[{"uid":"bought.4","item":"hairspray","tick":11222}],"physical":[["bought.4","hairspray","table"]],"terminal":[{"kind":"night_ended","reason":"kept_keys","handsPlayed":1,"playerDollars":0,"tick":13359,"hand":2}],"bank":0,"total":800,"spent":170,"returned":0,"givenBack":[],"cash":[],"held":[],"past":[],"queue":[],"referee":[],"milestones":[{"kind":"move_refused","tried":"push_stacks","reason":"too_few","words":"too few stacks for the move: they stay past the line and it is still his turn","tick":9774,"hand":1},{"kind":"hand_ended","dollarsAfter":{"Donnie":310,"You":0,"Vince":190,"Sal":130},"tick":11799,"hand":1},{"kind":"keys_offered","holdSeconds":20,"tick":11919,"hand":2},{"kind":"keys_kept","tick":13119,"hand":2}]}}
+
+ ✓ |unit| tests/B16251/fold-price.test.ts > X then hairspray, settled short 30305ms
+stdout | tests/B15549/crossed-price.test.ts > Sal collects both last tens for hairspray when one is a settled short offer
+B15549 Buy {"buy":10026,"offer":"stack.You.3","other":"stack.You.1","pot":12,"refusals":[{"kind":"move_refused","tried":"push_stacks","reason":"too_few","words":"too few stacks for the move: they stay past the line and it is still his turn","tick":9706,"hand":1}],"refunds":[{"seat":"Donnie","stacks":2,"dollars":20}]}
+B15549 change 10027 {"uid":"bought.4","orderId":"order_4","phase":"queued","paid":false,"pending":{"actor":"You","what":"turn"},"stage":"after_draw","cash":20,"pot":12,"own":["stack.You.1","stack.You.3"],"past":["stack.You.3"]}
+B15549 change 10047 {"uid":"bought.4","orderId":"order_4","phase":"taking_payment","paid":false,"pending":{"actor":"You","what":"turn"},"stage":"after_draw","cash":20,"pot":12,"own":["stack.You.1","stack.You.3"],"past":["stack.You.3"]}
+B15549 debit {"tick":10048,"settled":["stack.You.3"],"toldStacks":1,"seenStacks":"stack.You.3","unsettledStacks":0,"held":[{"uid":"bought.4","item":"hairspray","stacks":2}],"orders":[{"uid":"bought.4","item":"hairspray","tick":10026}],"priceDue":"bought.4","grips":[null,null],"events":["money_spent","line_said","player_all_in","stacks_returned","betting_round_ended"],"pending":{"actor":"Sal","what":"call_for_cards"}}
+B15549 change 10048 {"uid":"bought.4","orderId":"order_4","phase":"taking_payment","paid":true,"holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"call_for_cards"},"stage":"after_draw","cash":0,"pot":10,"own":["stack.You.1","stack.You.3"],"past":["stack.You.3"]}
+B15549 change 10049 {"uid":"bought.4","orderId":"order_4","phase":"taking_payment","paid":true,"holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,10048,2,"stack.You.1",null],"pending":{"actor":"Sal","what":"call_for_cards"},"stage":"after_draw","cash":0,"pot":10,"own":["stack.You.1","stack.You.3"],"past":[]}
+B15549 change 10120 {"uid":"bought.4","orderId":"order_4","phase":"taking_payment","paid":true,"holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,10048,2,"stack.You.1",["stack.You.1"]],"pending":{"actor":"Sal","what":"call_for_cards"},"stage":"after_draw","cash":0,"pot":10,"own":["stack.You.1","stack.You.3"],"past":[]}
+B15549 change 10240 {"uid":"bought.4","orderId":"order_4","phase":"taking_payment","paid":true,"holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,10048,1,null,null],"pending":{"actor":"Sal","what":"call_for_cards"},"stage":"after_draw","cash":0,"pot":10,"own":["stack.You.3"],"past":[]}
+B15549 change 10241 {"uid":"bought.4","orderId":"order_4","phase":"taking_payment","paid":true,"holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,10048,1,"stack.You.3",null],"pending":{"actor":"Sal","what":"call_for_cards"},"stage":"after_draw","cash":0,"pot":10,"own":["stack.You.3"],"past":[]}
+B15549 change 10420 {"uid":"bought.4","orderId":"order_4","phase":"taking_payment","paid":true,"holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,10048,1,"stack.You.3",["stack.You.3"]],"pending":{"actor":"Sal","what":"call_for_cards"},"stage":"after_draw","cash":0,"pot":10,"own":["stack.You.3"],"past":[]}
+B15549 change 10540 {"uid":"bought.4","orderId":"order_4","phase":"taking_payment","paid":true,"holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"call_for_cards"},"stage":"after_draw","cash":0,"pot":10,"own":[],"past":[]}
+B15549 change 10720 {"uid":"bought.4","orderId":"order_4","phase":"taking_payment","paid":true,"holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Donnie","what":"show"},"stage":"showdown","cash":0,"pot":10,"own":[],"past":[]}
+B15549 change 10805 {"uid":"bought.4","orderId":"order_4","phase":"reaching_under","paid":true,"holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Donnie","what":"show"},"stage":"showdown","cash":0,"pot":10,"own":[],"past":[],"serve":"reaching_under"}
+B15549 change 10840 {"uid":"bought.4","orderId":"order_4","phase":"reaching_under","paid":true,"holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"You","what":"show"},"stage":"showdown","cash":0,"pot":10,"own":[],"past":[],"serve":"reaching_under"}
+B15549 change 11006 {"uid":"bought.4","orderId":"order_4","phase":"sliding","paid":true,"holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"You","what":"show"},"stage":"showdown","cash":0,"pot":10,"own":[],"past":[],"serve":"sliding"}
+B15549 change 11085 {"uid":"bought.4","orderId":"order_4","phase":"delivered","paid":true,"pending":{"actor":"You","what":"show"},"stage":"showdown","cash":0,"pot":10,"own":[],"past":[]}
+B15549 end {"tick":15427,"debits":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"hairspray","tick":10048,"hand":1}],"allIn":[{"kind":"player_all_in","by":"spending","amountStacks":0,"firstTonight":true,"tick":10048,"hand":1}],"returned":[{"kind":"stacks_returned","seat":"Donnie","stacks":2,"dollars":20,"tick":10048,"hand":1}],"takes":[{"tick":10240,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"hairspray","spent":10048,"things":["stack.You.1"],"at":[-0.2693659281763248,0.743,0.34620203520031645],"left":1},{"tick":10540,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"hairspray","spent":10048,"things":["stack.You.3"],"at":[-0.3293364503662102,0.743,0.284050283140596],"left":0}],"firstServe":10805,"delivered":[{"uid":"bought.4","item":"hairspray","tick":11086}],"can":[["hairspray","table",[0.22,0.8275,0.13]]],"pending":{"actor":"You","what":"show"},"since":10840,"gate":{"level1TalkActive":false,"salDealing":false,"dealImminent":false,"salTakesMoney":false,"tableWaitsOnSal":false,"anteOwedDollars":0,"nightOver":false,"deferSpendToGame":true,"gameMoneySpent":[],"gameSpendRefused":false,"salServes":null,"gameStepDueInTicks":null,"handTakes":{"owed":false,"room":false,"priceOwed":false,"busy":false,"rollBroken":false}},"held":[],"queue":[],"cash":[["stack.You.3","You","away",[0,0.743,-0.499],true,null,"gone"],["stack.You.1","You","away",[0,0.743,-0.499],true,null,"gone"]]}
+
+ ✓ |unit| tests/B15549/crossed-price.test.ts > Sal collects both last tens for hairspray when one is a settled short offer 34480ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > only after the accepted X, the confirmed ten starts its normal path home 318ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: no credit 8ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: no push 7ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: no refusal 6ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: later prompt 7ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: other fold 5ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: refused X 5ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: no X 5ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: left 8ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: right 7ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: new ID 9ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: stale reader 5ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: wrong count 5ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: unsettled 5ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: replaced 5ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: awake 6ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: pot 4ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: claimed 9ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: second stack 17ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: deal 5ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: stake 5ms
+ ✓ |unit| tests/B16251/fold-guards.test.ts > no fold return: pay 8ms
+
+ Test Files  7 passed (7)
+      Tests  113 passed (113)
+   Start at  11:06:24
+   Duration  183.95s (transform 3.53s, setup 0ms, import 8.06s, tests 174.65s, environment 1ms)
+
+vitest=0
+hashes=15
+free=8215887872
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+typecheck=0
+
+real	3m16.513s
+user	4m31.524s
+sys	0m10.166s
