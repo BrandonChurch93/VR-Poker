@@ -13,7 +13,7 @@ Keep the [original controls, timing, input, audio thresholds, deadlines and shut
 The pinned Playwright coreBundle.js converts ignoreDefaultArgs true into ignoreAllDefaultArgs (65413), uses the explicit argument list (41586–41587), passes it to launchProcess (41616) and then childProcess.spawn (10338). The executable is the pinned Chrome ELF, not a shell wrapper. This does not establish that Chrome reports the same switches after startup. No retained evidence identifies the extra switch in #1 or justifies changing the launch command.
 
 - Compare the spawned child argument array after the executable with the original ten arguments in memory, including order and values. Fail if not identical. Independently require all ten exact arguments in Browser.getBrowserCommandLine and the original zero unlisted switches, excluding only the two previously accepted empty flag delimiters.
-- Keep the count, comparison boolean and switch names only. Names must start with a lowercase ASCII letter followed by up to 62 lowercase ASCII letters, digits or hyphens and terminate at the first equals sign or end. Suppress malformed names without suppressing the failure. Never retain argv, values, environment, profile, executable or other paths.
+- Keep the count, comparison boolean and switch names only. Names must start with a lowercase ASCII letter followed by up to 39 lowercase ASCII letters or hyphens and terminate at the first equals sign or end. Suppress malformed names without suppressing the failure. Never retain argv, values, environment, profile, executable or other paths.
 - If the launch argument list matches but the browser reports an extra switch, stop before WebGL, tabs and navigation. This differentiates an explicit launcher mismatch from a discrepancy in Chrome’s report; it does not prove why the switch appeared or whether it is safe. It cannot retrospectively identify the #1 switch.
 - If clean, proceed directly to the original hardware and trusted blank calibration gates, then native Sal interruption, pre-key clock observation, Backquote, isolated digital matching and first turn. Automatic running before input is not proof of pending-wake recovery. Suspended before input and advancing after is temporal evidence only; no claim about promise state, event counts or unique causality.
 - No #3 without independent review and GO. A repeated mismatch is not grounds to relax the gate. Reserve the final start for an evidence-backed way to preserve the command and all gates, or leave it unused.
@@ -22,6 +22,6 @@ The pinned Playwright coreBundle.js converts ignoreDefaultArgs true into ignoreA
 
 - Site: bac4d88559ba20a71bce2ddb65476dabb448e196b2d32f7ce765c61b5402142a
 - Pin: 0e3d78ed0d917323839a64d55d12e96a55fed4f9af9432f710e4641cb2db663e
-- [Observer](observe.mjs): 1273e0cb352eaafaab97aa1515a84af6121b627a9ef969e88c11d095ab6cf18b
+- [Observer](observe.mjs): db5242dea70d05c4086b5e540f0788d09ec352c5b49a55b65c74e86cc423df1c
 - [Unchanged analyzer](../record.py): ccb5931a5480d1ec2adcfa240892303506a9c14b9fc9e4d90c0860f9d24fa211
-- Private operator inventory: d26519bd1f283c6bf78ca09be8d5463480a4b5f756ab5415dc14b7c6d92d212c
+- Private operator inventory: 61980562ba72df0c6cce5ca3044f3251c96e5ba50e3ef8bdd6849f67a0103474

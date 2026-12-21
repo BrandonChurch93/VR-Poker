@@ -55,7 +55,7 @@ async function visit(){
  assert.equal(evidence.version,'159.0.8154.6');
  // Keep neither raw argv nor switch values. Reject malformed names and
  // path-like arguments from the diagnostic, never from the failure count.
- const names=xs=>xs.map(x=>/^--([a-z][a-z0-9-]{0,62})(?:=|$)/.exec(x)?.[1]??null).filter(Boolean);
+ const names=xs=>xs.map(x=>/^--([a-z][a-z-]{0,39})(?:=|$)/.exec(x)?.[1]??null).filter(Boolean);
  const extra=flags.filter(x=>x.startsWith('--')&&!args.includes(x)&&!['--flag-switches-begin','--flag-switches-end'].includes(x));
  evidence.blockedSwitchCount=extra.length;
  evidence.unlistedNames=names(extra);
