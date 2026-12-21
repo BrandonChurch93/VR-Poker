@@ -10,6 +10,8 @@ Volume 4 continues after Status 1165. [Volume 3: Status 1021 to 1165](journal/PR
 
 ## Status
 
+Status 1174, Dec 21, 2:40 PM MT. Decision needed: None. MEASURED: Donnie's six finger taps are covered with the actual tabletop sound, not a duplicate voice. 17 script gaps remain in private B17120. An MP3 overlap with his next line reproduced on the old player. The new one skipped only the short reaction in the tight spot, leaving the speech on time. A first toothpick recording failed and is excluded. [Receipt](https://github.com/BrandonChurch93/VR-Poker/commit/b5979dde5f33df4a117c37435e188ba84cd0c662): 25,532/26,400, 868 left; 135 charges worth 4,287 outside stock. Conditional Dec 28 to Jan 4 depends on audio, integration, guest proof and review. [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg) remains the earlier public version.
+
 Status 1173, Dec 21, 1:40 PM MT. Decision needed: None. MEASURED: the private cassette comparison uses three separate sounds and the same input twice. The private game played two of the new V4 clips at full length on one night, but missed a reaction on another. Fix the optional loading order without sacrificing dialogue. No change to [Play it](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg). Conditional forecast Dec 28 to Jan 4 depends on joined checks, guest proof and review. [Ledger](https://github.com/BrandonChurch93/VR-Poker/blob/a7d1d49db915ff38c9d053d0f90ff39a5f96fa8a/audio/LEDGER.csv) unchanged: 25,526/26,400, 874 left; stock 134 charges worth 4,281 not shipping.
 
 Status 1172, Dec 21, 12:40 PM MT. Decision needed: None. MEASURED: one alternate V4 groan and three cassette parts cost 40 more; [859 ledger rows](https://github.com/BrandonChurch93/VR-Poker/blob/fec3d08d4b55ddc8fb1b095ec72073ad2c838ea3/audio/LEDGER.csv) reconcile at 25,526/26,400, 874 left. 134 charges worth 4,281 not in the stock game. [The development build](https://github.com/BrandonChurch93/VR-Poker/commit/fec3d08d4b55ddc8fb1b095ec72073ad2c838ea3) includes Sal and Vince fixes and protects the next line. New reactions and cassette not switched on. Working game, not a release. Conditional forecast Dec 28 to Jan 4, subject to full tests, guest checks and review.
@@ -84,6 +86,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- 1174: VR Poker - Working Look 3536 - First wager, 3537 - Vince wins with tens, 3538 - The next ante, 3539 - Five cards on hand two. Four 960x540 Tripo stills from B17122 on I; debug meter visible, software drawing, not a performance claim. VR Poker - Cassette sounds off and on (11.2 s earlier stereo controller replay over stills), VR Poker - Preview 01 - One Whole Hand (167 s earlier stereo). Both hashes match 1173. Next look 3540.
+
 - 1173: VR Poker - Working Look 3533 - Donnie spots you, 3534 - Help during introductions, 3535 - Holding Leave on the watch. B17058 Tripo game, 1024x656. VR Poker - Cassette sounds off and on: 11.2 s stereo replay timed to stills (not continuous game footage), SHA256 29426357dd3ac2828927339ea3ce83f7e70a00f0fe53de0ab2379c99e390b8c6. VR Poker - Preview 01 - One Whole Hand, existing 167 s stereo preview, SHA256 6a5c812fd63a9c20ffe8df7b218890ac8843c6cb028af922823f146a20087644. Five attachments. Next look 3536.
 
 - 1172: VR Poker - Working Look 3529 - Cassette ready, 3530 - Door open, 3531 - Door closing, 3532 - Donnie hears his tape, all 1280x720. VR Poker - Sal and the hair tonic - Timing study (B16955: four Tripo stills with 26 cues reconstructed, NOT a live video), SHA256 f8f6e51f91f112054804b38401cd51574e75555b0c99a0281d286d680c96b0a3; VR Poker - Preview 01 - One Whole Hand (167 s, existing), SHA256 6a5c812fd63a9c20ffe8df7b218890ac8843c6cb028af922823f146a20087644. Six attachments. Next look 3533.
@@ -112,15 +116,17 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 21, 2026, 2:29 PM MT
+- Tick: Dec 21, 2026, 2:40 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 361 h 60 min (open); phase 4 361 h 60 min (open); phase 5 361 h 60 min (open); phase 6 137 h 15 min (open); phase 7 137 h 15 min (open).
-- Last status: Dec 21, 2026, 1:40 PM MT, 49 minutes ago (between 60 and 60 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 362 h 11 min (open); phase 4 362 h 11 min (open); phase 5 362 h 11 min (open); phase 6 137 h 26 min (open); phase 7 137 h 26 min (open).
+- Last status: Dec 21, 2026, 2:40 PM MT, 0 minutes ago (between 60 and 60 minutes apart).
 
 ## Phases
+
+- 1174: 0 through 2 done; 3 Tripo polish deferred until gameplay is built. 4 grips, 5 sound, 6 shop and 7 night checks active. 8 QA, FILMING.md and handover ahead. No quality round or new approval. Project and lowest unit unjudged, 36 h remaining including 18 reserved.
 
 - 1173: 0 to 2 complete. 3 Tripo finish deferred. 4 wrist and grip, 5 audio, 6 shop actions and 7 full-night integration active. 8 final checks and handover ahead. Project score and lowest unit not judged. 0/36 quality hours, 18 reserved. No approval added.
 
@@ -195,6 +201,10 @@ Dec 16, 3:33 AM MT, MEASURED at b36a6909d on the gameplay branch. 1,716 built an
 Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 37 Sal, 85 Vince, 72 Donnie, 4 player hands and 101 sound still marked stand-in. The entries include action and audio work and entries that need real proof before their state changes. No line is made built for being silent. Do not use this list as a quality score or as confirmation of a working full night.
 
 ## Sound
+
+- B17152/B17155 CLOSED, Dec 21, 2:37 PM MT. [Receipt](https://github.com/BrandonChurch93/VR-Poker/commit/b5979dde5f33df4a117c37435e188ba84cd0c662) over 23b952f879a9ccd169fb1210838e245cfa0cd090 verified separately by lead: only ledger, proof and source WAV. Ledger SHA256 b1eef1bffa4ee73b5335bd56ae0eac875179ece9b8400a3848ae89bee4b753f3, 860 closed (515 eleven_v4 and 345 effects), zero open. Header cost 6: 25,532 of 26,400, 868 left, 467 to the 25,999 guard, preserve 400. Audit: prior 134 positive charges worth 4,281 outside stock plus this one = 135 and 4,287. Not the account balance. Eleven_text_to_sound_v3, pcm_48000, two channels, 92,160 PCM bytes. Returned 23,040/24,000 frames, .480 vs .500 s. Stereo completeness and per-channel/mono cadence failed. Keep raw WAV 4c02f324f739762aa6cfd1bc3a03b73ea61f8a1c357ecf3beda360425a564dbd and rejection. No padding, activation, retry or additional calls. B17120 ledger predates this receipt.
+- MEASURED B17112 and lead media check: 639/639 private voice items have timed files in both formats; 638/639 is coverage of a transcription check record, NOT a count of voices present or checks passed. Sal A11.01 has both decodes and face. B2143 (4) listen-first ruling and 7 retimed words (3.56 s, 215 frames) stand; original two hearings missed "want to", which stays recorded. B17168 revised checker not rerun. Do not buy a duplicate. Inventory also lists 308 effects files by item count and five music items; script coverage is separate. B17121 physical .44 counts once, not an extra voice. 17 open in private. No listening claim.
+- MEASURED B17161 native, preloaded, not loader: old MP3 44.1 kHz .43 crossed into A6.45 by 902 frames. The corrected scheduling vetoed .43 before starting, never shifted speech (draw 14521); Sal .10 ended naturally. Four visits. B17117's 424 ordinary starts reported separately, strict runs exit 1, not a release pass.
 
 - Dec 21, 2:29 PM MT, B17148/49/51. MEASURED: the private sound list includes Vince's F1.28 and F1.30. Dry checks ran for five test pieces against lossless, Opus and MP3 and 35 structural negatives; separate late and overlong examples correctly missed. Through the player, sip starts at tick 5140 and pick at 5297 on both 48 kHz Opus and 44.1 kHz MP3. Unsigned, absent, unmatched, changed and late inputs did not start or replay. D4.03 at 3708, six Donnie taps from 4316 and the full non-Vince trace hash 7999fe5256a928f108a49226bc020e4e9cd0c24aca24846ab1e677bef564b9d3 agree. Test fixtures only. No file or approval installed. Ledger through 859, SHA256 7874af3c477b28700b0bcd231bd84796afa88d2283f0607101d8d6cf9def1998: 515 eleven_v4 and 344 sound calls, 25,526 charged, zero open, 874 left, 134 charges worth 4,281 not in stock. First piece reservation below is NOT a charge.
 
@@ -394,6 +404,8 @@ Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and it
 
 ## Decisions made by the Builder
 
+- B17152 is consumed 1/1. Keep the exclusive claim at e6c3714e8c7bca18b18fcf86a16809acc9c41545 and local marker forever. Do not delete, move, reuse or replay. General switches stay closed. Each remaining piece needs its own decision after no-cost paths and timing. Existing V4 recordings only; no speech slowed to fit a gesture.
+
 - B17152, Dec 21 2:29 PM MT. Under decision 8, "you may finish the games audio", B4155, B4173 and addendum 007, lift the hold on **vince.toothpick_click piece 1 of 3, first only**. F1.28 has a playable act and a measured real-time opening. The three-piece set still needs distinct complete events. Keep every internal silence in the two or three ticks, no internal cuts. Exact text: "A thin wooden toothpick tapped lightly against front teeth, two or three small dry ticks. One time only: a single event, then silence. Close-up Foley recording, single clean take, dry, no room echo, no music, no voices." Duration 0.5 seconds, prompt influence 0.6, loop false, eleven_text_to_sound_v3, pcm_48000. NO sip, additional piece, voice, retry, remake or automatic follow-up. One request only. No playback authorization.
 - B17152 binding: independent lead recomputation of B17145 fingerprint 1f3059c696994053ceaafc23cd29c415c07afaa41cce97c658bf92348f1ae4a1, request SHA256 ab31ad448d23b92cb7db7e078fc2e318186cb1f518e6f7d985c6003fafa98cf9, catalog 4941005e1f8ad9d7459f32355cb9dcbaedcd2a3bf496aa192566c9146adab248, buyer tip 23b952f879a9ccd169fb1210838e245cfa0cd090, exact closed ledger through 859 above. Reserve 6, from 25,526 to at most 25,532 planned, 467 left to the 25,999 guard, 868 to hard cap 26,400. Preserve at least 400. No other reservation. Full five-piece first set projected at 86 total, not authorized here.
 - B17152 control: only voice_hearing_engineer. Keep all general switches closed. Pin this journal commit and raw digest. A separate claim-only instruction allows exclusive local marker and create-only refs/heads/agent/claim-vince-p1-first at this commit. Never move, delete or reuse either. Only after independent lead readback and a separate explicit live instruction may the buyer write the planned ledger row, consume the marker and send once. Read balances before and after, close and publish the receipt and raw evidence even on a failed measurement. On error or ambiguity do not resubmit. Reconcile before any other call.
@@ -497,6 +509,8 @@ His words, with the date and where they came from: this chat, or the manager quo
 
 ## Probe results
 
+- B17122 on I, private browser run. Player's bet at 1135, Vince's tens beat Sal's nines, Donnie's fives and seven high. 16 stacks paid by tick 4685. Hand 2, 5 cards at 5688. 32 lines, 196 plays and 196 source nodes; separate inferred counts not added. Software meter around 0.7 fps, not evidence of headset speed. B17158 STATED .11 cough beat-only alias would fit one of two single draws; .12 exceeds 57,600 frames. No stock changes.
+
 - Dec 21, 12:42 PM MT. [B16949](https://github.com/BrandonChurch93/VR-Poker/commit/6f30247c301a044ada98d4c37f4be424984431da) observed splash to G5.13 at 1.643 s in slow native stepping versus 0.200 s by ticks (frames 437 and 449 in B16955). [B16932](https://github.com/BrandonChurch93/VR-Poker/commit/79496a66a0d0ce93d0212c6fd45a31b4022aa462) T4 failed before spawn; no GPU playback claim. [B16963](https://github.com/BrandonChurch93/VR-Poker/tree/60f35e004dd0d0952cbbc581836281634ca42f25/tests/B16963) 20 targeted shop passes with 18 skipped, NOT a full pass. Already includes B16935. [B16982](https://github.com/BrandonChurch93/VR-Poker/blob/2593169faba44f301379de509e6c739546d2a28d/tests/B16982/receipt.json) private package receipts, no approvals. [B16983](https://github.com/BrandonChurch93/VR-Poker/commit/ef925308977cd0411efae1a132b625383aeaa82b) reports 20 starts, four vetoes and 96 silent controls in developer cases only.
 
 - Dec 21, 12:13 PM MT. [B16934](https://github.com/BrandonChurch93/VR-Poker/commit/7e040e35f520ac8e4a59661c50662c903928f939) Node replay 877, tests only: tonic $30 at 4480, separate hairspray $20 at 5959, growth 6433, G5.13 at 6445, bottle released once 6626 and settled 6632. Sal's hair persisted to ante 6821, deal 7312 and turn 7793. Not a packaged browser result. [B16919](https://github.com/BrandonChurch93/VR-Poker/commit/6014e28c2245da555f566378dcb454a063e066d0) private tree 89310f3901d7960a5ac235f449a6f1bf57ca9038. [F1.41 collision](https://github.com/BrandonChurch93/VR-Poker/commit/ce67bdcc7d8fefca5092f0fbf1bfa8cd965c3e93) exposed a reaction interrupted mid-burst at +12. Check [scheduled-line protection](https://github.com/BrandonChurch93/VR-Poker/commit/504e60e32d7de74c81a08a602fac3cd7b5d2a650) and the 5 ms unexpected-stop release together. [B16930](https://github.com/BrandonChurch93/VR-Poker/commit/c90b89db135f480b771b5388b2fbf33edb84d99d) reports 89/90 to 91/91 on the real overlapping night and retained historic replay. [B16933](https://github.com/BrandonChurch93/VR-Poker/commit/8df1dbba001bd49d9885a36a5eb54cf30a163ebc) shows both inventory and face store still reject the adjusted F1.42. No private cut accepted for gameplay.
@@ -547,6 +561,8 @@ His words, with the date and where they came from: this chat, or the manager quo
 none
 
 ## Open items
+
+- 1174: verify through real loading vs preloaded; explain strict timing/sal-body and combined suite failures without hiding any. Confirm a natural-use window for each of 17 gaps. Both Vince sets still empty of usable files. Preserve proof/ledger base before joining. No public change until same tree passes, rollback, committed stills, guest checks. Physical Quest and actual listening UNKNOWN. No unchanged T4 render.
 
 - Dec 21 1:41 PM MT. U suite still running, failures reported including listread, gate, tapekeys, heldlines, restbuy and slivers. Separate fixture drift from real timing defects; do not waive checks. Rebuild gate/counts for four active private entries and test both codecs, delayed and absent buffers, lifetimes, live browser, speech and rollback. Hearing, current full-night and guest proof, Quest hardware, approval and release are outstanding.
 
@@ -906,6 +922,10 @@ none
 
 ## Running jobs
 
+- Dec 21 2:39 PM MT. B17120 assembly complete. B17152 and 55 closed as above. B17153b B6.01 passed 17.20 s. B17154c final start passed 95/95 tests, 2/2 files, Vitest 144.06 s, outer wrapper exit 1, not full green. Restored 1,881 missing timing and face JSONs from verified same-hash local material. B17126 J3 still due by 3:24:57; other independent probes under agents. B17172 journal integrity and publication 30/60 s each. B17173 inspect remaining joins, cost and recovery map 4/8 min. No new paid work.
+
+- Dec 21 2:31 PM MT. B17152 claim-only pair and create-only branch verified against e6c3714e; lead checked journal, buyer and 859 closed rows separately and authorized P1 once. Live starts 4/8 min recheck, 8/16 one transmission and reconcile, 5/10 receipt and readback. No retry. B17153 B6.01 alone, 60/120 s. B17154 file allowlist versus voice approval and two whole nights, 120/240 s. B17155 receipt verifier offline, 45/90 s. B17120 private-only bundle as reserved. Prior code and media remain intact; no other purchases.
+
 - Dec 21, 2:29 PM MT. B17148 mono prep checks and B17149 cold starts, TypeScript and three replays passed. B17150 found an outdated test that tried to supply an already installed row. Fixed only the fixture. B17151 on the actual catalog finished in 49.13 s (150/300 s). B17152 first toothpick piece reservation and independent readback (30/60 s per journal check). B17120 private bundle assembly (45/90 s). B17117 and B17126 continue in parallel, see below.
 
 - Dec 21 2:25 PM MT. B17142: three 9,000-tick mouse replays, 27 identical dialogue events each, short and maximum complete-file witnesses for two sips and two picks. One earlier pick would run into a reply. B17141 18/18. B17144 stopped at 1/2 when worker exited; B6.01 not confirmed on this tree. B17147 five stereo pieces and 35 negatives measured, failed during the mono dry recheck (scratch volume full), did not run B17125. Retired only two verified transform caches; B17148 mono and preparation rerun with scratch isolated and child cache disabled (60/120 s). B17149 assembled cold starts, types and replays (110/220 s). B17150 integrated player dry run with two codecs and silent controls (190/380 s). No purchases as of this entry.
@@ -979,6 +999,8 @@ none
 [Earlier running jobs: Volume 3](journal/PROGRESS-1021-1165.md#running-jobs).
 
 ## Running agents
+
+- Dec 21 2:39 PM MT. 20 min heartbeat, 120 max each, 3 starts incl setup, no purchases or page changes. B17126 build_suite_operator through 4:06: Vince 47/47, wordless 48/48, Sal body 18/27 reported. B17158 face_handoff_engineer returned f090bb65; B17159 guide_recovery_engineer seed 1988 reentry and B17160 wordless_catalog_engineer use windows through 4:32. B17164 voice_package_engineer keys reach through 4:35. B17167 audio_join_verifier MP3 timing through 4:36. B17166 fan_integration_verifier clippers, 7/7 reported. B17169 voice_hearing_engineer Vince V4 archive, B17170 cassette_parts_verifier sip timing and B17171 gesture_pulse_engineer live loader through 4:38. B17120 incremental bundles given to 170/171. B17165 ecefcc5d 84/84 stated only. All private; no approval.
 
 - Dec 21, 2:29 PM MT. B17117 native audio and B17126 build suite active. B17152 reserved for voice_hearing_engineer only, claim and live instruction separately required; 20-minute heartbeat, return what exists within 120 minutes. No general purchasing, public page changes, or main build join.
 
@@ -1105,6 +1127,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 21 2:39 PM MT. B17120 private commit a789ac2d8f3887ebb47053ce2776851f2c9a94b4 tree 52f6908ecee02d0864d6a3ddd85f34d3ba9afb33 over cab0fd292da1846bd1dc7db3b82680b030dadab8. Verified private bundle 096a366298f30c3c06286b034d616e0945ae54971c0dcf152c3977a8a78de7cd, 43 additions, 32 edits, no removal. Restore 17100, 107, 108, 120 in order over 814cf7780a2b25b920a1f875f75d650ac5972095. Not a published build. Journal and clock only on main from e6c3714e.
+
 - Dec 21 1:41 PM MT. Verified [journal parent](https://github.com/BrandonChurch93/VR-Poker/commit/3b0750b4c3e34f5e0ae95f72c00b5e98881d86d8). Reporting only; U tree da0a5fb87ebacefe198fb02c0fa31391cdd0198c, J tree 5dd9d89351f8b879068509ed7476fd17e4c1abdc and B17086 loader f23f5a64 are local development commits, not main or the hosted game.
 
 - Dec 21, 12:42 PM MT. B16969 fec3d08d4b55ddc8fb1b095ec72073ad2c838ea3 private build tree e72e25cfbbd7894807c58a377bbc7210a192def2, 42 paths over 6014e28c. B16968 7a9f31bdef6ff0213893909a3fe8208aab833833 six evidence files over B16969. Journal and clock from 278051c33f79ea65924ba9645debf171eb57a872 on main, no game publication.
@@ -1150,6 +1174,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 [Earlier push log: Volume 3](journal/PROGRESS-1021-1165.md#push-log).
 
 ## Session log
+
+- 1174 Dec 21, 2:39 PM MT. Detached approved set verified: 15 manifest entries and all 16 blobs pinned. Read progress, addenda and rules; nine active agents at resume before B17158 return. B17120 packaged without sparse deletions. B17155 closed six credits; B17161 full-loader follow-up B17171 and remaining integrated audio checks continue. No T4 or final render this interval.
 
 - Dec 21 1:41 PM MT. 1173 delivered and clock recorded 1:40:24.100 PM MT. Next regular report 2:40:24 PM MT. Reference check against detached copies passed on resume. Restored four missing tracked source files; B17015 five and B17071 five passed on the assembly (5 positive and 217 rejection controls, zero approvals). Preserved the four-row rollback pair 6dee0330/11110dd7 and verified the new loader bundle df78e97a. No access to original pictures, no broad cleanup or staging of missing paths.
 
