@@ -22,6 +22,7 @@
 import type { ShowcaseConfig } from "../core/config";
 import type { ClockNumbers } from "../core/tick";
 import type { Pose, SoundEvent, Vec3, World } from "../core/world";
+import { gestureOwners } from "../faces/gesture-cue";
 import type { AnalyserLike, AudioLike, BufferLike, GainLike, NodeLike, PannerLike, ParamLike, SourceLike } from "./audio-types";
 import { BED_IDS } from "./book";
 import { brushPlace } from "./brush";
@@ -814,6 +815,10 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
     const pieces = loader.pieces(row.id);
     if (!pieces.length) return "unknown";
     const n = ((row.take % pieces.length) + pieces.length) % pieces.length;
+    // A stale ordinary item must not redirect a different speaker to a
+    // private content stem, including when its held decode finally arrives.
+    const stem = /^voice\/(F1\.\d\d)\.[a-f0-9]{64}$/.exec(pieces[n].file);
+    if (stem && stem[1] !== row.id) return "unknown";
     const buffer = loader.buffer(row.id, n);
     return buffer ? { buffer, loop: pieces[n].loop, listed: pieces[n] } : "not loaded";
   };
@@ -1316,6 +1321,9 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
   };
 
   const handle = (row: SoundEvent, world: Readonly<World>, continued: boolean, fans?: DrawnFans) => {
+    // The private offer goes straight to begin(), never through a log.
+    // No replayed play, stop or set may claim that key or its recording.
+    if (row.key?.startsWith("gesture:") || gestureOwners.has(row.id)) return;
     if (reach.take(row, world)) return;
     if (row.action === "play") {
       if (row.id === "rocket.launch" || row.id === "rocket.skitter") {

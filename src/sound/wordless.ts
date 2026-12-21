@@ -20,7 +20,7 @@ export function liveGestures(list: Manifest, c: ShowcaseConfig, loaded: (id: str
   let previous: SoundEvent[] | undefined;
   let frontier = -1, publishedHit: number | null | undefined, hit = -1;
   let offered: { act: Gesture; row: SoundEvent; alias: string } | undefined;
-  let live: { act: Gesture; cancel: () => void } | undefined;
+  let live: { act: Gesture; cancel: () => void; interrupted?: boolean } | undefined;
   const stop = () => {
     offered = undefined;
     const old = live;
@@ -31,6 +31,10 @@ export function liveGestures(list: Manifest, c: ShowcaseConfig, loaded: (id: str
   // Sound steps after men, before the engine publishes tick+1. Record
   // continuity only; never sample, start or retire a voice between draws.
   function step(w: Readonly<World>) {
+    // Catch-up can step through a whole short reply without drawing it.
+    // Latch against this attachment only; still retire it on a draw.
+    if (live && (w.talk.started.length || w.talk.speaking.length || sirenStartTick(w) !== null ||
+        w.game.happenings.some(e => e.kind === "player_left"))) live.interrupted = true;
     if (previous !== w.sound.events || w.tick !== frontier || w.mode !== "live" ||
         w.ui.screen !== "seated" || !w.game.started || w.game.over || w.game.view?.nightOver ||
         w.game.happenings.some(e => e.kind === "player_left")) {
@@ -63,7 +67,7 @@ export function liveGestures(list: Manifest, c: ShowcaseConfig, loaded: (id: str
         w.game.happenings.some(e => e.kind === "player_left")) { stop(); return; }
     if (live) {
       const { id, man, since } = live.act;
-      if (!w.men[man].lineId && !w.men[man].faceLineId &&
+      if (!live.interrupted && !w.men[man].lineId && !w.men[man].faceLineId &&
           gesturesAt(w, man, c).some(g => g.id === id && g.since === since)) return;
       stop();
     }
