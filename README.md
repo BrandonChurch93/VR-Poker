@@ -31,6 +31,8 @@ The page opens on the first view and waits for **Sit down**. On a compatible bro
 
 Once seated, use the mouse hands or the [poker shortcuts](#poker-shortcuts). The physical backquote key (left of `1` on a US keyboard) toggles the note showing your cards, the pot and your draw marks. Poker shortcuts apply to the current decision only. They do not queue a move for later.
 
+In the local build, if the desktop note appears, wait for “You: ante” after the welcome. Tap `A` once to pay. Don’t keep pressing it while you wait.
+
 ### Playing with your hands
 
 | Move | How |
@@ -108,6 +110,8 @@ Lower the watch before using `Tab` or `Q` to switch hands without passing an ite
 2. **Open Help.** With your right hand free, press `H` or click the dial once. Wait for your finger to pull away. To see your hand's name, pick up the fan with your right hand and press `F`. Once the hand settles, press `W` to lower the watch before switching hands or checking.
 
 To reset your view or leave, set everything down and release the mouse button. With the watch up and Help open, hold `R` to recenter without restarting, or `L` to leave the table. Keep holding for one second of game time after your finger touches the label. Let go early to cancel. After leaving, wait for the farewell and the light to fade, then choose **Sit down** to play another night.
+
+In the local build, you can also use the mouse. With both hands empty and the right hand active, press and hold **Set my seat again** or **Leave the table** on the open Help card. Hold for one second of game time from fingertip contact. Release early or move off the label to cancel.
 
 With your right hand free, press `H` or click the raised dial again to close Help. The worn card on your side of the table lists the hands from best to worst.
 
