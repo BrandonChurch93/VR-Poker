@@ -1,0 +1,25 @@
+
+> vr-poker@0.0.0 test
+> vitest run --project unit tests/B15750/live-before.test.ts tests/B15762/return.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m<checkout>[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15750/live-before.test.ts[2m > [22mretires an already-live Donnie before trusted wake once his natural game end passed[32m 156[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15750/live-before.test.ts[2m > [22mnormal suspension leaves existing sources and ownership alone[32m 36[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15750/live-before.test.ts[2m > [22mexternal suspension leaves existing sources and ownership alone[32m 31[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15750/live-before.test.ts[2m > [22ma written speech cut before natural expiry retains the stop row's fade[32m 38[2mms[22m[39m
+[90mstdout[2m | tests/B15762/return.test.ts[2m > [22m[2mdoes not start the same loose tap twice on a frozen return
+[22m[39msame row table.fingertap [33m100[39m return [33m107[39m starts [ [ [33m1[39m, [33m0[39m, [33mtrue[39m ] ]
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15762/return.test.ts[2m > [22mdoes not start the same loose tap twice on a frozen return[32m 131[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15762/return.test.ts[2m > [22mplays distinct same-id same-tick taps; uninterrupted frames do not duplicate them[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15762/return.test.ts[2m > [22ma queued tap not yet drawn is eligible on return, as is a new tap afterwards[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15762/return.test.ts[2m > [22ma source scheduled on a frozen external clock has not begun playing[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15762/return.test.ts[2m > [22mrebuilds the loop and resumes the spoken line from its own clock[32m 3[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 23:36:27
+[2m   Duration [22m 3.77s[2m (transform 2.03s, setup 0ms, import 3.06s, tests 408ms, environment 0ms)[22m
+
