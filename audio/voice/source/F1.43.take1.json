@@ -1,0 +1,213 @@
+{
+ "piece": "F1.43",
+ "take": "F1.43.take1",
+ "when": "Dec 21, 2026, 11:01:48 AM MT",
+ "model_sent": "eleven_v4",
+ "model_named": [
+  {
+   "where": "the service's history item of the call (uQ7qNG0Qz8JbTJC3RjUh, found by the request id)",
+   "model": "eleven_v4"
+  }
+ ],
+ "output_format": "pcm_48000",
+ "inputs": [
+  {
+   "text": "[dismissive] Pfft.",
+   "voice_id": "WnFy9dfFzwMz87nythQR"
+  }
+ ],
+ "headers": {
+  "date": "Mon, 21 Dec 2026 18:01:45 GMT",
+  "request-id": "sfJLyXQvsDAcVdtFztBs",
+  "history-item-id": "uQ7qNG0Qz8JbTJC3RjUh",
+  "character-cost": "8",
+  "content-type": "application/json",
+  "content-length": "113720"
+ },
+ "history": {
+  "found": true,
+  "by": "the request id",
+  "history_item_id": "uQ7qNG0Qz8JbTJC3RjUh",
+  "request_id": "sfJLyXQvsDAcVdtFztBs",
+  "model_id": "eleven_v4",
+  "source": "TTS",
+  "settings": {
+   "stability": 0.5
+  },
+  "charged": 8
+ },
+ "failedRows": [],
+ "joinRule": "M81",
+ "rest": {
+  "unit": "F1.43",
+  "how": "line",
+  "moment": null,
+  "ids": [
+   "F1.43"
+  ],
+  "keep": [
+   "F1.43"
+  ],
+  "mostPlayed": "F1.43",
+  "place": 0,
+  "planned": 8,
+  "charged": 8,
+  "chargedBy": "the API's character-cost header",
+  "accountBefore": 52086,
+  "accountAfter": 52086,
+  "drop": 0,
+  "shape": "raw 16-bit PCM at 48000 Hz, read as 1 channel: 0.880 s that way, and the timing data's last moment is at 0.880 s (as two channels it would be 0.440 s); channel ratio 1.03 (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1), which by itself says: UNKNOWN (near 1: not proven either way; the manager is told, and the take is not remade for it); the channel count of a scene is told from its timing data, not from the ratio",
+  "modelLine": "sent as `model_id` `eleven_v4`; named `eleven_v4` by the service's history item of the call (uQ7qNG0Qz8JbTJC3RjUh, found by the request id) (MEASURED)",
+  "measured": "Dec 21, 2026, 11:02:01 AM MT",
+  "passed": true,
+  "keptCuts": [
+   "F1.43"
+  ],
+  "cutsNotKept": []
+ },
+ "answer": {
+  "alignment": {
+   "characters": [
+    "[",
+    "d",
+    "i",
+    "s",
+    "m",
+    "i",
+    "s",
+    "s",
+    "i",
+    "v",
+    "e",
+    "]",
+    " ",
+    "P",
+    "f",
+    "f",
+    "t",
+    "."
+   ],
+   "character_start_times_seconds": [
+    0,
+    0.032,
+    0.037,
+    0.043,
+    0.048,
+    0.05,
+    0.053,
+    0.055,
+    0.057,
+    0.059,
+    0.062,
+    0.064,
+    0.08,
+    0.16,
+    0.32,
+    0.373,
+    0.427,
+    0.48
+   ],
+   "character_end_times_seconds": [
+    0.032,
+    0.037,
+    0.043,
+    0.048,
+    0.05,
+    0.053,
+    0.055,
+    0.057,
+    0.059,
+    0.062,
+    0.064,
+    0.08,
+    0.16,
+    0.32,
+    0.373,
+    0.427,
+    0.48,
+    0.88
+   ]
+  },
+  "normalized_alignment": {
+   "characters": [
+    "[",
+    "d",
+    "i",
+    "s",
+    "m",
+    "i",
+    "s",
+    "s",
+    "i",
+    "v",
+    "e",
+    "]",
+    " ",
+    "P",
+    "f",
+    "f",
+    "t",
+    "."
+   ],
+   "character_start_times_seconds": [
+    0,
+    0.032,
+    0.037,
+    0.043,
+    0.048,
+    0.05,
+    0.053,
+    0.055,
+    0.057,
+    0.059,
+    0.062,
+    0.064,
+    0.08,
+    0.16,
+    0.32,
+    0.373,
+    0.427,
+    0.48
+   ],
+   "character_end_times_seconds": [
+    0.032,
+    0.037,
+    0.043,
+    0.048,
+    0.05,
+    0.053,
+    0.055,
+    0.057,
+    0.059,
+    0.062,
+    0.064,
+    0.08,
+    0.16,
+    0.32,
+    0.373,
+    0.427,
+    0.48,
+    0.88
+   ]
+  },
+  "voice_segments": [
+   {
+    "voice_id": "WnFy9dfFzwMz87nythQR",
+    "start_time_seconds": 0,
+    "end_time_seconds": 0.88,
+    "character_start_index": 0,
+    "character_end_index": 18,
+    "dialogue_input_index": 0
+   }
+  ]
+ },
+ "cutBy": "the sound, and the words heard (kit/addenda/009, section 3)",
+ "wordsHeard": {
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz",
+  "model": "small.en",
+  "scene": "pfft",
+  "faults": [],
+  "listenFirst": [],
+  "remakeOfALineAlone": []
+ }
+}
