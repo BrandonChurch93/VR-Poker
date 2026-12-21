@@ -11,6 +11,8 @@ import { SHOP_FULL_PLATE_SECONDS } from "../src/shop/cap";
 import { secondsToTicks, SHOP_ITEMS, type ShopItemId } from "../src/shop/catalog";
 import { plateFromWorld, plateText } from "../src/shop/plate";
 import { readStands } from "./shop.stand-helper";
+import type { World } from "../src/core/world";
+import type { ShopEngine } from "../src/shop/engine";
 
 export const PLATE_TICKS = secondsToTicks(SHOP_FULL_PLATE_SECONDS, config);
 const EYE = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
@@ -113,7 +115,11 @@ export interface Tally {
   /** Asked for by giving an empty list: each press of Buy that made no order, with the shop's events on its tick and the tick before, the player's dollars, the orders standing, and what the shop counts free to spend (his dollars off the pot less the prices of the unpaid orders that wait) against the thing's price. */
   noOrder?: { item: string; pressed: number; events: string[]; dollars: number; standing: number; free: number; price: number; nightOver: boolean }[];
 }
-export const playNight = (seed: number, sweep: boolean, upTo: number, only?: readonly { tick: number; item: ShopItemId }[], earTicks = PLATE_TICKS, tally?: Tally, from = "tests/shop.nomoney.test.ts"): Left[] => {
+export interface NightCues {
+  buy?: (now: number, rotating: ShopItemId | undefined) => ShopItemId | undefined;
+  after?: (tick: number, world: Readonly<World>, shop: Readonly<ShopEngine>) => void;
+}
+export const playNight = (seed: number, sweep: boolean, upTo: number, only?: readonly { tick: number; item: ShopItemId }[], earTicks = PLATE_TICKS, tally?: Tally, from = "tests/shop.nomoney.test.ts", cues?: NightCues): Left[] => {
   const items = SHOP_ITEMS.map((i) => i.id);
   const night = startNight({ preset: "night.later", seed, autoplay: true });
   const w = night.engine.world;
@@ -133,6 +139,9 @@ export const playNight = (seed: number, sweep: boolean, upTo: number, only?: rea
           tally?.bill?.offers.push(plateText(plateFromWorld(w.shop, press.item)));
           inputs.presses.push(`shop.buy:${press.item}`);
         }
+      } else if (cues?.buy) {
+        const item = cues.buy(now, n >= 0 && Number.isInteger(n) ? items[(n + seed) % items.length] : undefined);
+        if (item) inputs.presses.push(`shop.buy:${item}`);
       } else if (n >= 0 && Number.isInteger(n)) inputs.presses.push(`shop.buy:${items[(n + seed) % items.length]}`);
       return inputs;
     },
@@ -150,6 +159,7 @@ export const playNight = (seed: number, sweep: boolean, upTo: number, only?: rea
       if (ev.kind === "ante_paid" && ev.seat === "You") tally.bill.antes.push({ dollars: ev.dollars, tick });
     }
     stands.after(tick);
+    cues?.after?.(tick, w, shop);
     if (tally?.farewell) {
       for (const v of w.talk.speaking) {
         if (v.momentId !== "B12.m04") continue;
