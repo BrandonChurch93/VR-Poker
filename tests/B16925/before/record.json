@@ -1,0 +1,532 @@
+{
+  "commit": "e598294c652331d364f879e9cb558c287b5ce523",
+  "tree": "9988ea278832fd3be2c9175fc08f164e52c55952",
+  "site": "1cdf54028727402c594d067477cabbff3a53672a001a4b174497b7ab563c55bb",
+  "frames": [
+    {
+      "file": "raise-52963.png",
+      "seed": 8,
+      "tick": 52963,
+      "index": 7,
+      "origin": 52945,
+      "takeSha256": "ed230259473351d6b7bb33c3dbdf3bcc51b70fd1f8f8bd7e5b8086438162c69e",
+      "camera": {
+        "from": [
+          -0.0858629934547227,
+          1.0558862760225431,
+          -0.013233540876567381
+        ],
+        "aim": [
+          -0.7845707709913263,
+          1.2290345343619318,
+          0.0018370345569183218
+        ],
+        "fov": 17
+      },
+      "actual": 52963,
+      "action": "raise",
+      "line": "F1.29",
+      "jaw": 0,
+      "smile": 0,
+      "stretch": 0,
+      "pick": {
+        "visible": true,
+        "parent": "head",
+        "xyz": [
+          0.011762599717554174,
+          -0.09590716220718577,
+          0.04211406785176808
+        ],
+        "world": [
+          -0.7692338789311384,
+          1.19393083786312,
+          -0.015716306372987078
+        ]
+      },
+      "calls": 3852
+    },
+    {
+      "file": "raise-52965.png",
+      "seed": 8,
+      "tick": 52965,
+      "index": 8,
+      "origin": 52945,
+      "takeSha256": "ed230259473351d6b7bb33c3dbdf3bcc51b70fd1f8f8bd7e5b8086438162c69e",
+      "camera": {
+        "from": [
+          -0.0858629934547227,
+          1.0558862760225431,
+          -0.013233540876567381
+        ],
+        "aim": [
+          -0.7845707709913263,
+          1.2290345343619318,
+          0.0018370345569183218
+        ],
+        "fov": 17
+      },
+      "actual": 52965,
+      "action": "raise",
+      "line": "F1.29",
+      "jaw": 0.0196078431372549,
+      "smile": 0,
+      "stretch": 0.047058823529411764,
+      "pick": {
+        "visible": true,
+        "parent": "head",
+        "xyz": [
+          0.017707724729301794,
+          -0.10678881248912862,
+          0.04668565907223883
+        ],
+        "world": [
+          -0.7675030657867113,
+          1.1821678691158108,
+          -0.022038985741684183
+        ]
+      },
+      "calls": 3848
+    },
+    {
+      "file": "raise-52967.png",
+      "seed": 8,
+      "tick": 52967,
+      "index": 9,
+      "origin": 52945,
+      "takeSha256": "ed230259473351d6b7bb33c3dbdf3bcc51b70fd1f8f8bd7e5b8086438162c69e",
+      "camera": {
+        "from": [
+          -0.0858629934547227,
+          1.0558862760225431,
+          -0.013233540876567381
+        ],
+        "aim": [
+          -0.7845707709913263,
+          1.2290345343619318,
+          0.0018370345569183218
+        ],
+        "fov": 17
+      },
+      "actual": 52967,
+      "action": "raise",
+      "line": "F1.29",
+      "jaw": 0.0784313725490196,
+      "smile": 0,
+      "stretch": 0.17647058823529413,
+      "pick": {
+        "visible": true,
+        "parent": "head",
+        "xyz": [
+          0.019946211420745253,
+          -0.11273730955435997,
+          0.04169261684061852
+        ],
+        "world": [
+          -0.7738133045779784,
+          1.1776657619884021,
+          -0.024327612939946567
+        ]
+      },
+      "calls": 3849
+    },
+    {
+      "file": "laugh-1220.png",
+      "seed": 16925,
+      "tick": 1220,
+      "index": 4,
+      "origin": 1212,
+      "takeSha256": "d21d4880cddec04e75060ed7d40e2ac72729aaa4d36dc6e84a9ff4c65192ec33",
+      "camera": {
+        "from": [
+          -0.04617795049200213,
+          1.0152132180589928,
+          0.09689205689905217
+        ],
+        "aim": [
+          -0.7323101228440916,
+          1.223884611196913,
+          0.03302585496655886
+        ],
+        "fov": 22
+      },
+      "actual": 1220,
+      "action": "laugh",
+      "line": "C6.21",
+      "jaw": 0.043137254901960784,
+      "smile": 0.4666666666666667,
+      "stretch": 0,
+      "pick": {
+        "visible": true,
+        "parent": "head",
+        "xyz": [
+          0.015980127549935677,
+          -0.09613245331926086,
+          0.03677644063438924
+        ],
+        "world": [
+          -0.7247410679618552,
+          1.1898050065592687,
+          0.011132942009554624
+        ]
+      },
+      "calls": 3713
+    },
+    {
+      "file": "laugh-1256.png",
+      "seed": 16925,
+      "tick": 1256,
+      "index": 22,
+      "origin": 1212,
+      "takeSha256": "d21d4880cddec04e75060ed7d40e2ac72729aaa4d36dc6e84a9ff4c65192ec33",
+      "camera": {
+        "from": [
+          -0.04617795049200213,
+          1.0152132180589928,
+          0.09689205689905217
+        ],
+        "aim": [
+          -0.7323101228440916,
+          1.223884611196913,
+          0.03302585496655886
+        ],
+        "fov": 22
+      },
+      "actual": 1256,
+      "action": "laugh",
+      "line": "C6.21",
+      "jaw": 0.18823529411764706,
+      "smile": 0.4666666666666667,
+      "stretch": 0,
+      "pick": {
+        "visible": true,
+        "parent": "head",
+        "xyz": [
+          0.016808901840166618,
+          -0.1045593510572409,
+          0.03205719236653739
+        ],
+        "world": [
+          -0.7772345536454911,
+          1.2226074734542511,
+          0.09129279246377307
+        ]
+      },
+      "calls": 3713
+    },
+    {
+      "file": "laugh-1292.png",
+      "seed": 16925,
+      "tick": 1292,
+      "index": 40,
+      "origin": 1212,
+      "takeSha256": "d21d4880cddec04e75060ed7d40e2ac72729aaa4d36dc6e84a9ff4c65192ec33",
+      "camera": {
+        "from": [
+          -0.04617795049200213,
+          1.0152132180589928,
+          0.09689205689905217
+        ],
+        "aim": [
+          -0.7323101228440916,
+          1.223884611196913,
+          0.03302585496655886
+        ],
+        "fov": 22
+      },
+      "actual": 1292,
+      "action": "laugh",
+      "line": "C6.21",
+      "jaw": 0.027450980392156862,
+      "smile": 0.4666666666666667,
+      "stretch": 0,
+      "pick": {
+        "visible": true,
+        "parent": "head",
+        "xyz": [
+          0.01646100849444869,
+          -0.0967337893424744,
+          0.03610857992278024
+        ],
+        "world": [
+          -0.7493360368985374,
+          1.2295364618668945,
+          0.09287116853185251
+        ]
+      },
+      "calls": 3713
+    },
+    {
+      "file": "ball-1609.png",
+      "seed": 16926,
+      "tick": 1609,
+      "index": 4,
+      "origin": 1609,
+      "takeSha256": "dcf08451fbac431f8c0e650adf936ed2ed2900684249c3a0b9f1cd3a407f3a25",
+      "camera": {
+        "from": [
+          -0.2562343931318556,
+          1.2395488347911625,
+          0.5915003071495016
+        ],
+        "aim": [
+          -0.7698462136054087,
+          1.2632812833497946,
+          0.08747682678846279
+        ],
+        "fov": 28
+      },
+      "actual": 1609,
+      "action": "shoot his cuffs",
+      "line": null,
+      "ball": [
+        -0.6575668029422701,
+        1.1907187499999998,
+        0.10851232663794842
+      ],
+      "jaw": 0,
+      "smile": 0,
+      "stretch": 0,
+      "pick": {
+        "visible": true,
+        "parent": "head",
+        "xyz": [
+          0.01104033094604482,
+          -0.09720564277510188,
+          0.04344490398221951
+        ],
+        "world": [
+          -0.7338480607396602,
+          1.2317608266941773,
+          0.10432481917149594
+        ]
+      },
+      "calls": 3937
+    },
+    {
+      "file": "ball-1611.png",
+      "seed": 16926,
+      "tick": 1611,
+      "index": 5,
+      "origin": 1609,
+      "takeSha256": "dcf08451fbac431f8c0e650adf936ed2ed2900684249c3a0b9f1cd3a407f3a25",
+      "camera": {
+        "from": [
+          -0.2562343931318556,
+          1.2395488347911625,
+          0.5915003071495016
+        ],
+        "aim": [
+          -0.7698462136054087,
+          1.2632812833497946,
+          0.08747682678846279
+        ],
+        "fov": 28
+      },
+      "actual": 1611,
+      "action": "shoot his cuffs",
+      "line": null,
+      "loss": {
+        "lost": 1609
+      },
+      "ball": [
+        -0.671743593445059,
+        1.1676897774395452,
+        0.07007121928639269
+      ],
+      "jaw": 0,
+      "smile": 0,
+      "stretch": 0,
+      "pick": {
+        "visible": false,
+        "parent": "head",
+        "xyz": [
+          0.010473344279378152,
+          -0.0994573027751019,
+          0.04448992398221951
+        ],
+        "world": [
+          -0.7335587147388037,
+          1.2294781447035856,
+          0.1054153025296118
+        ]
+      },
+      "calls": 3921
+    },
+    {
+      "file": "ball-1787.png",
+      "seed": 16926,
+      "tick": 1787,
+      "index": 93,
+      "origin": 1609,
+      "takeSha256": "dcf08451fbac431f8c0e650adf936ed2ed2900684249c3a0b9f1cd3a407f3a25",
+      "camera": {
+        "from": [
+          -0.2562343931318556,
+          1.2395488347911625,
+          0.5915003071495016
+        ],
+        "aim": [
+          -0.7698462136054087,
+          1.2632812833497946,
+          0.08747682678846279
+        ],
+        "fov": 28
+      },
+      "actual": 1787,
+      "action": "idle",
+      "line": null,
+      "loss": {
+        "lost": 1609,
+        "since": 1724
+      },
+      "ball": [
+        1.5137693681468118,
+        0.04053409423828123,
+        -0.45562942063745326
+      ],
+      "jaw": 0,
+      "smile": 0,
+      "stretch": 0,
+      "pick": {
+        "visible": true,
+        "parent": "head",
+        "xyz": [
+          0.011141854528413514,
+          -0.0972682009250313,
+          0.04877379956724223
+        ],
+        "world": [
+          -0.6824712969307255,
+          1.1690793392716456,
+          -0.0005851793931621364
+        ]
+      },
+      "calls": 3921
+    },
+    {
+      "file": "ball-1789.png",
+      "seed": 16926,
+      "tick": 1789,
+      "index": 94,
+      "origin": 1609,
+      "takeSha256": "dcf08451fbac431f8c0e650adf936ed2ed2900684249c3a0b9f1cd3a407f3a25",
+      "camera": {
+        "from": [
+          -0.2562343931318556,
+          1.2395488347911625,
+          0.5915003071495016
+        ],
+        "aim": [
+          -0.7698462136054087,
+          1.2632812833497946,
+          0.08747682678846279
+        ],
+        "fov": 28
+      },
+      "actual": 1789,
+      "action": "idle",
+      "line": null,
+      "loss": {
+        "lost": 1609,
+        "since": 1724,
+        "seated": true
+      },
+      "ball": [
+        1.5108157551954915,
+        0.04216570129394531,
+        -0.4564292415257705
+      ],
+      "jaw": 0,
+      "smile": 0,
+      "stretch": 0,
+      "pick": {
+        "visible": true,
+        "parent": "head",
+        "xyz": [
+          0.010595075669356987,
+          -0.09946940910431745,
+          0.0445713270709677
+        ],
+        "world": [
+          -0.6872289002285286,
+          1.1685967888786843,
+          -0.00440285522426616
+        ]
+      },
+      "calls": 3921
+    }
+  ],
+  "info": {
+    "men": {
+      "Sal": {
+        "drawn": "built",
+        "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+        "set": "film"
+      },
+      "Vince": {
+        "drawn": "built",
+        "why": "body ./assets/men/vince-body, head ./assets/men/vince-head",
+        "set": "film"
+      },
+      "Donnie": {
+        "drawn": "built",
+        "why": "body ./assets/men/donnie-body, head ./assets/men/donnie-head",
+        "set": "film"
+      }
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "samples": 16
+  },
+  "missing": [
+    "/audio/opus/voice/B2.r01.json",
+    "/audio/opus/voice/D1.r01.json",
+    "/audio/opus/voice/F1.03.json",
+    "/audio/opus/voice/D1.r03.json",
+    "/audio/opus/voice/D2.r02.json",
+    "/audio/opus/voice/D2.106.json",
+    "/audio/opus/voice/F1.01.json",
+    "/audio/opus/voice/F1.02.json",
+    "/audio/opus/voice/F1.04.json",
+    "/audio/opus/voice/F1.05.json",
+    "/audio/opus/voice/F1.06.json",
+    "/audio/opus/voice/F1.08.json",
+    "/audio/opus/voice/F1.16.json",
+    "/audio/opus/voice/G5.r01.json",
+    "/audio/opus/voice/C6.21.json",
+    "/audio/opus/voice/C8.r01.json",
+    "/audio/opus/voice/D2.r01.json",
+    "/audio/opus/voice/D2.r04.json",
+    "/audio/opus/voice/F1.18.json",
+    "/audio/opus/voice/F1.19.json",
+    "/audio/opus/voice/F1.20.json",
+    "/audio/opus/voice/F1.22.json",
+    "/audio/opus/voice/F1.23.json",
+    "/audio/opus/voice/F1.24.json",
+    "/audio/opus/voice/F1.25.json",
+    "/audio/opus/voice/F1.26.json",
+    "/audio/opus/voice/F1.27.json",
+    "/audio/opus/voice/F1.29.json",
+    "/audio/opus/voice/G5.r02.json",
+    "/audio/opus/voice/B6.r01.json",
+    "/audio/opus/voice/C10.r01.json",
+    "/audio/opus/voice/D1.r02.json",
+    "/audio/opus/voice/F1.31.json",
+    "/audio/opus/voice/F1.32.json",
+    "/audio/opus/voice/F1.33.json",
+    "/audio/opus/voice/F1.34.json",
+    "/audio/opus/voice/F1.35.json",
+    "/audio/opus/voice/F1.45.json"
+  ],
+  "errors": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}
