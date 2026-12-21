@@ -1,7 +1,7 @@
 // One Chromium DOM, no renderer or server. Install the production listener block
 // against a recording stage, then deliver its exact events to a live night.
 import { readFileSync } from "node:fs";
-import ts from "typescript";
+import { transformWithOxc } from "vite";
 import { chromium, type Browser } from "playwright-core";
 import { beforeAll, afterAll, it, expect } from "vitest";
 import { config } from "../../src/core/config";
@@ -19,7 +19,7 @@ const main = read("src/main.ts");
 const start = main.indexOf("let noteOpen =");
 const end = main.indexOf("\n    }\n  }\n  return api;", start);
 if (start < 0 || end < 0) throw Error("Check main.ts listener boundaries");
-const listener = ts.transpileModule(
+const listener = (await transformWithOxc(
   read("src/hands/desktop-letters.ts").replace(/^export /gm, "") + `
   document.body.dataset.page = "seated";
   const canvas = document.querySelector("#view"), noteBox = document.querySelector("#note");
@@ -31,8 +31,8 @@ const listener = ts.transpileModule(
   const api = {seated:()=>true, headset:{state:()=>({on:false})}, contextHold:{state:()=>({lost:false})},
     mouse:e=>{window.eventsSeen.push(e); return true;}};
   ` + main.slice(start,end),
-  { compilerOptions: { target: ts.ScriptTarget.ES2022 } }
-).outputText;
+  "B15668-listener.ts"
+)).code;
 
 let browser: Browser;
 beforeAll(async () => {
