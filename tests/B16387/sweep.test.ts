@@ -13,7 +13,7 @@ import { tablePort } from "../../src/hands/table-port";
 import { cardPoseOfWorld, cardStateOfWorld, cardPointOfUv, indexTipOf, fingerOnCard } from "../../src/shop/touch";
 import { getHouseCardLayout } from "../../src/shop/card";
 import { HAND } from "../../src/hands/skeleton";
-import { CLIPPERS_BLADE_M, CLIPPERS_FACE_M } from "../../src/shop/hears";
+import { CLIPPERS_BLADE_M, CLIPPERS_FACE_M, CLIPPERS_HALF_EDGE_M, CLIPPERS_HALF_THICKNESS_M } from "../../src/shop/hears";
 import { hairAt, hairCellOf, vincePatchAt } from "../../src/shop/clipzone";
 import { readTheList } from "../../src/sound/testing/listread";
 
@@ -89,10 +89,10 @@ it("left controller: pay, raise the running pair and sweep inward across Vince's
     move(other, { ...wrist.right, p: add(shoulderOf("right"), add(lean, [.04,-.04,-.28])) }, 36);
     parked = true;
     // Approach from across the handle. Rotate the requested wrist about the item,
-    // not the delivered object. Keep the same distance from the grasp point.
+    // not the delivered object. Reach 28 mm along its length toward the player.
     const g = graspPose(side, config, tablePort.shape(w, id)!);
-    const turn = qAxis([0,1,0], -88 * Math.PI / 180);
-    const take = { p:add(pair.p,rot(turn,sub(g.p,pair.p))), q:qMul(turn,g.q) };
+    const turn = qAxis([0,1,0], -125 * Math.PI / 180);
+    const take = { p:add(add(pair.p,[0,0,.028]),rot(turn,sub(g.p,pair.p))), q:qMul(turn,g.q) };
     const bodyFor = (p: Vec3) => scale(norm(sub(p, shoulder)), Math.min(.349, Math.max(0,dist(p,shoulder)-.525)));
     const pickup = bodyFor(take.p);
     move(side, { ...take,p:add(take.p,[0,.10,0]) }, 48, pickup);
@@ -108,14 +108,14 @@ it("left controller: pay, raise the running pair and sweep inward across Vince's
     const head = () => w.men.Vince.headDrawn!;
     const h = head();
     const local = (p:Vec3) => rot(qConj(h.q),sub(p,h.p));
-    const toward = (x:number) => add(h.p,rot(h.q,[x,.069,.023]));
+    const toward = (x:number) => add(h.p,rot(h.q,[x,.069,.006]));
     const outside = toward(-.302), inside = toward(-.155);
     const d = norm(sub(inside,shoulder));
     const a = norm(grip.p);
     const aim = qAxis(norm(cross(a,d)),Math.acos(dot(a,d)));
     // Roll about the extension to bring the cutting face inward and slightly down.
     const tooth = rot(grip.q,CLIPPERS_FACE_M);
-    const normal = rot(h.q,norm([1,-.32,-.08]));
+    const normal = rot(h.q,norm([1,-.20,-.06]));
     const plane = (v:Vec3) => norm(sub(v,scale(d,dot(v,d))));
     const u = plane(rot(aim,tooth)), v = plane(normal);
     const q = qMul(qAxis(d,Math.atan2(dot(d,cross(u,v)),dot(u,v))),aim);
@@ -139,7 +139,15 @@ it("left controller: pay, raise the running pair and sweep inward across Vince's
         return {p,gate:Math.hypot(...ratio(CLIPPERS_BLADE_M)),bare:Math.hypot(...ratio(0)),
           cell:hairCellOf(ratio(0)),paint:hairAt("Vince","hair",p,now.halfM),patch:vincePatchAt(p,now.halfM)};
       };
-      return {tick:w.tick-1,wrist:moreOf(w).left.real.p,centre:read(own(held.p)),
+      // Supplement the midpoint with the stock 13-by-3 face grid. Count
+      // only points inside the bare ellipsoid, and separately the painted subset.
+      let inside = 0, painted = 0;
+      for (let x=-6;x<=6;x++) for (const y of [-1,0,1]) {
+        const point = add(CLIPPERS_FACE_M,[x*CLIPPERS_HALF_EDGE_M/6,y*CLIPPERS_HALF_THICKNESS_M,0]);
+        const r = read(own(add(held.p,rot(held.q,point))));
+        if (r.bare<=1) { inside++; if (r.paint && r.patch===2) painted++; }
+      }
+      return {tick:w.tick-1,wrist:moreOf(w).left.real.p,inside,painted,centre:read(own(held.p)),
         tip:read(own(add(held.p,rot(held.q,CLIPPERS_FACE_M)))),head:now.p,mask:w.shop.hair.vinceHairMask};
     };
     const rows = [sample()];
