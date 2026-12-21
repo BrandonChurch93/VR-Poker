@@ -100,13 +100,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 21, 2026, 11:09 AM MT
+- Tick: Dec 21, 2026, 11:11 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 358 h 40 min (open); phase 4 358 h 40 min (open); phase 5 358 h 40 min (open); phase 6 133 h 55 min (open); phase 7 133 h 55 min (open).
-- Last status: Dec 21, 2026, 10:40 AM MT, 30 minutes ago (between 60 and 60 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 358 h 42 min (open); phase 4 358 h 42 min (open); phase 5 358 h 42 min (open); phase 6 133 h 57 min (open); phase 7 133 h 57 min (open).
+- Last status: Dec 21, 2026, 10:40 AM MT, 32 minutes ago (between 60 and 60 minutes apart).
 
 ## Phases
 
@@ -177,6 +177,8 @@ Dec 16, 3:33 AM MT, MEASURED at b36a6909d on the gameplay branch. 1,716 built an
 Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 37 Sal, 85 Vince, 72 Donnie, 4 player hands and 101 sound still marked stand-in. The entries include action and audio work and entries that need real proof before their state changes. No line is made built for being silent. Do not use this list as a quality score or as confirmation of a working full night.
 
 ## Sound
+
+- Dec 21, 11:10:01 AM MT. B16848, ledger call 846, Donnie F1.38 take 1, "[impressed] Whew." MEASURED: [receipt and tone check](https://github.com/BrandonChurch93/VR-Poker/blob/b6ffe17efe6caf9a9a55df12acf90d7b371cb27d/audio/records/talk.F1.38.md), 17 characters, original Donnie, eleven_v4 sent and in history. No settings requested. Planned 8, header and history 7. Account reads 52,067 twice. 25,433/26,400, 967 left and 566 to the separate 25,999 stop. 846 closed, no faults, 337322 bytes, SHA256 7f163df7e0673aa5ae86f88570586dd43947057d67b6283441eccb54c859a5d9, old 845 bytes unchanged. Source mono PCM48, 1.04 s, -6.1 dBTP and -18.4 LUFS. Cut 0.03 to 1.03 s, 48000 samples, one burst of 0.64 s. Cut SHA256 d1e589c1167d1797fe06aa78aab68f30e5740c092823a0bf1ee28bd449aaab33. STATED: both transcribers returned Whew. A pitch sweep to 442 Hz with harmonics is consistent with a vocal glide. UNKNOWN whether it is the required low whistle. Keep for listening, not approved or installed. No second take on this evidence.
 
 - Dec 21, 11:07:10 AM MT. B16844, ledger call 845, Donnie F1.37 take 1, "[wincing] Ooh." MEASURED: [recording, measurements and receipt](https://github.com/BrandonChurch93/VR-Poker/commit/639e2a3d6de162dd43d09c9f3940044a79445905), 14 characters, original voice, eleven_v4 sent and named by history, no settings requested. Planned 7, charged 6 by header and history. Total 25,426/26,400, 974 left and 573 to the independent 25,999 stop. Account 52,073 both reads, not the bill. The first 844 rows are byte-identical. 845 closed, sum checked, 336665 bytes, SHA256 a2b99857a351e6c8a9d4fd00c65c5605d558281c5207aa2f399d332fe0c6087a. Source 1.36 s mono PCM48, -9.4 dBTP, -22.2 LUFS. Cut 0.04 to 1.28 s, 59520 samples, one 0.89 s burst; cut SHA256 fec16fae138b8f0ae22a34573070259c0bb1fc46e176406e33d9d12c6a9c45a1. STATED: readers Ugh/Oof. UNKNOWN: intended sound and human listening. Not shipped. Ten eligible first takes remain, F1.38 next (17 characters, 8 planned); distinguish actual whistling from a spoken syllable.
 
@@ -394,6 +396,8 @@ His words, with the date and where they came from: this chat, or the manager quo
 - Dec 15, 2026, 9:12 PM MT, Brandon in this chat: "I’m not sure why you stopped, I’ve switched you to Astra. If you were still working on quality, let’s pause that for just a moment. Let’s build the rest of the game. Once everything’s built, we’ll come back for a quality round. Go ahead and start now and don’t stop until you’re finished" This resumes the build. No cosmetic pass now.
 
 ## Probe results
+
+- Dec 21, 11:11 MT. [B16843](https://github.com/BrandonChurch93/VR-Poker/tree/97a9e7f032ddbe41c45188b8a6edfad5ca89210d/tests/B16843) on a02177fb: builder reports both staged codecs in a simulated player, 193 passing / 5 intentionally skipped, clean types. F1.36 cut now stops at 83 ticks instead of 72. F1.43 stops its private mouth and sound together at Sal's reply instead of adding jaw weight 8/255. Not a live browser, offline capture or listening claim. [B16842](https://github.com/BrandonChurch93/VR-Poker/tree/96ed6c64ec31d6269ced88a74de5368e5f03165e/tests/B16842) found blade short of Sal's grey, Donnie reachable. Do not enlarge the cutting radius.
 
 - 1170: [B16804](https://github.com/BrandonChurch93/VR-Poker/tree/fde3cdeb02ef6669b177c142db8491b43c1e6a6f/tests/B16804) on bceb46ab: strict types clean, 196/196, stock shaders 2/2. [B16805](https://github.com/BrandonChurch93/VR-Poker/tree/45d18e634c864a7139145712fbfe613df5a9dbfc/tests/B16805) Thursday: warm and queued on time, held lines +72/42/10 ticks, no marked word collision but overlapping tails. [B16807](https://github.com/BrandonChurch93/VR-Poker/blob/9121053ac265379b03cb85567dbb50f492745e53/tests/B16807/README.md): long throw hit floor at 38, asleep at 58, hidden at 272, same house card gripped at 359. B16808: two failures before, 93 passes after. Immediate disconnect 1.25 s vs scheduled stop 1.30, new opening gain 0. B16809: [before](https://github.com/BrandonChurch93/VR-Poker/blob/136411f4fdb6613b63cc398e64d964f65bdd7b3f/tests/B16809/red.log) floor at rest. [After](https://github.com/BrandonChurch93/VR-Poker/blob/54ab6300284c337c0d9959061fbf501214d6288f/tests/B16809/check.log) 2/2 runtime, rest at 1316 on felt, nearest clearance 121 mm, no other object moved, grip 1383 and spray 1433. TS2345 and TS2367 in that log precede the [type edits](https://github.com/BrandonChurch93/VR-Poker/blob/54ab6300284c337c0d9959061fbf501214d6288f/src/shop/vincekeeps.ts#L198-L224).
 
@@ -770,6 +774,8 @@ none
 
 ## Running jobs
 
+- Dec 21, 11:12 MT. B16848 receipt closed, B16843/B16842 3 of 3 ended. [B16847](https://github.com/BrandonChurch93/VR-Poker/commit/60da08ded27652806b7dd218ad3ead0fb03b08b0) dry sample private only. B16849 real desktop clipper handling, second start harness parse failed, third measuring tool pose. B16850 capture of a real tonic purchase and subsequent hand, requested by 11:34, cap 3 starts. Lead 60/120 s receipt checkpoint; then one F1.41 under B4173 with original buyer only. Development integration not a main or public game release.
+
 - Dec 21, 11:09 MT. B16844 reconciled and closed. [B16833](https://github.com/BrandonChurch93/VR-Poker/commit/9539e5dbf44c054c9aca3ec61cc2f10b7ed36a33) closed 3/3, tsc clean, 112/112 on 843 rows, not the advancing recording branch. [B16840](https://github.com/BrandonChurch93/VR-Poker/tree/58f9ed786422ce49cb1455f7cd327815e30e27ca/tests/B16840) 3/3 ended; [B16845](https://github.com/BrandonChurch93/VR-Poker/commit/ce32186b16ec71db922843bfa9f87496ffde4942) 3/3 ended, paired review archive SHA256 27130f7b558cb19ad54f0ca8d6b5535b580ce01aabc64898e6d7d41e54c0bab8. B16843 2/3 red at 72 vs 83 ticks and 8/255 unexpected jaw, implementing (16/32 min). B16842 scoped pointer test #3. B16847 private dry cut sampler, setup 90/180 s ended, assembler 3/6 min. Lead journal 60/120 s before B16848 F1.38. No release.
 
 - Dec 21, 11:06 MT. B16838 closed; B16841 tests-only branch off e40ebd1a and receipt journal 60/120 s each. B16833 will regenerate the gate and test that branch. B16834 used 3/3; [desktop inputs](https://github.com/BrandonChurch93/VR-Poker/tree/c663e4206dd8fc6d1a93f3a6929a2b423fe5e09b/tests/B16834) show tonic growth lasting until hand two, not a haircut. Draw import failed, no frames. B16839 3/3 ended; wordless review label only. B16840 ordinary free fold with staged Donnie, first setup stopped early, second 130/260 s. B16842 checks legal haircut reach, B16843 checks actual cut and mouth release (setup 5/10 min). Original time limits stand. No public change.
@@ -797,6 +803,8 @@ none
 [Earlier running jobs: Volume 3](journal/PROGRESS-1021-1165.md#running-jobs).
 
 ## Running agents
+
+- Dec 21, 11:12 MT: nine including lead and idle windows: intercept_motion_engineer until 11:19, mouse_catch_examiner 11:27, reproducibility_engineer 11:33, audio_join_verifier 12:22, guide_recovery_engineer B16849 12:32, voice_hearing_engineer sole buyer 12:54, gesture_pulse_engineer 12:55, tonic_scene_recorder B16850 1:11 PM. All times MT.
 
 - Dec 21, 11:03 MT: lead plus nine counted including idle until their original windows end. MT: joint_runtime_verifier 11:08, fan_integration_verifier 11:11, intercept_motion_engineer 11:19, mouse_catch_examiner 11:27, reproducibility_engineer 11:33, audio_join_verifier 12:22, guide_recovery_engineer 12:32, voice_hearing_engineer 12:54, gesture_pulse_engineer 12:55.
 
@@ -880,6 +888,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 ```
 
 ## Push log
+
+- Dec 21 after 1170: [10bdffb2](https://github.com/BrandonChurch93/VR-Poker/commit/10bdffb26c030924dac384464e82afa422f70071) journal parent. Lead checked [b6ffe17e](https://github.com/BrandonChurch93/VR-Poker/commit/b6ffe17efe6caf9a9a55df12acf90d7b371cb27d) parent 639e2a3d, eight files, 846-row ledger prefix, headers, history, WAV hashes and format. Authoritative ledger on agent/hearing-b16832, not main. Approved copies: 14 names, 15/15 hashes and 16 remote objects match. Next report due 11:40 MT.
 
 - Dec 21 after 1170: [cb25b482](https://github.com/BrandonChurch93/VR-Poker/commit/cb25b4829822343638734d0418c31823d3747103) journal parent. Current sound source is the separate agent/hearing-b16832 chain through 639e2a3d. The gate at 9539e5db was generated from 843 calls, not 845. No later receipt on main.
 
