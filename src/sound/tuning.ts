@@ -60,6 +60,8 @@ export const TUNING = {
   radioBandHz: [300, 3400] as [number, number],
   tapeBandHz: [90, 9000] as [number, number],
   tapeAboveRadioDb: 8,
+  /** B15942: only the playing cassette's music dips under speech. Keep it above the radio even then. */
+  tapeUnderVoiceDb: 6,
   /**
    * The guard at the master (decision B74): a fixed curve between the master and the output, so that
    * the sum of many sounds at once stays under full scale, where the browser would clip. Under

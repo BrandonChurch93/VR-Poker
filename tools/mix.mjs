@@ -16,6 +16,8 @@
 //     radio, not the tape's hiss, not a voice) is turned down by mix.voiceOverRestMinDb, in a straight ramp of
 //     TUNING.duckSeconds down and up, and its share of the room with it (the manager's call M35; the live
 //     player does the same in src/sound/player.ts). --no-duck leaves it out, to measure what it changes;
+//   - the deck's music alone has its own speech turn, before it feeds the room, not the table's turn.
+//     The normal tape lift still applies. The radio sampler opts out of both tape adjustments;
 //   - the record says how far the voices stand over the rest (mix.voiceOverRestMinDb): one number over all
 //     the voices, the share of the 0.4 s blocks with a voice that reach it, and one number for each line.
 // A piece of music is the one thing read from the files that ship (Decision B64: a sampler plays what the
@@ -100,9 +102,10 @@ export const leastFadeArgs = () => {
   return { leastFadeSeconds: SOUND_TUNING.stopFadeSeconds };
 };
 /** What renderMix needs for the turn: the depth from the config, the ramp from src/sound/tuning.ts, the rows from the game. */
-export const duckFor = (mix, bedIds = bedIdsOf(), off = false) => {
+export const duckFor = (mix, bedIds = bedIdsOf(), off = false, tapeId = config().music.tape.id) => {
   if (!(SOUND_TUNING.duckSeconds >= 0)) throw new Error("TUNING.duckSeconds of src/sound/tuning.ts is not a number: the mix does not make up a ramp of its own.");
-  return { depthDb: mix.voiceOverRestMinDb, rampSeconds: SOUND_TUNING.duckSeconds, turned: (row) => turnedDownUnderVoice(row, bedIds), furtherDb: (row) => furtherUnderVoiceDb(row, bedIds), off };
+  return { depthDb: mix.voiceOverRestMinDb, rampSeconds: SOUND_TUNING.duckSeconds, turned: (row) => turnedDownUnderVoice(row, bedIds), furtherDb: (row) => furtherUnderVoiceDb(row, bedIds), off,
+    tape: tapeId ? { depthDb: SOUND_TUNING.tapeUnderVoiceDb, matches: row => liveLevels.isDeckMusic(row, tapeId) } : null };
 };
 
 /**
@@ -507,7 +510,7 @@ export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, t
   // The whole take is mixed and the stretch cut out of it: a sound that began before the stretch is in it, and
   // two stretches of one take have one level (the measures in `stats` are of the whole take). A cut that is
   // not the take's own edge is faded over OWN.endFadeSeconds, so it does not click.
-  const all = renderMix({ events: soundLogOf(take), ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg), bedIds: bedIdsOf(base), reverb, noPlace: "page", aboveDb: tape ? tapeAboveRadioDbOf : () => 0, ...roomArgsOf(cfg.mix), referenceDistanceM, classOfRow: classOf, fallsWithDistance, speakerBand, listed: (row) => listedOf.get(`${row.kind}|${row.id}|${row.take}`) ?? null, gainOf: gainDbOf, duck: duckFor(cfg.mix, bedIdsOf(base), !duck), ...leastFadeArgs() });
+  const all = renderMix({ events: soundLogOf(take), ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg), bedIds: bedIdsOf(base), reverb, noPlace: "page", aboveDb: tape ? tapeAboveRadioDbOf : () => 0, ...roomArgsOf(cfg.mix), referenceDistanceM, classOfRow: classOf, fallsWithDistance, speakerBand, listed: (row) => listedOf.get(`${row.kind}|${row.id}|${row.take}`) ?? null, gainOf: gainDbOf, duck: duckFor(cfg.mix, bedIdsOf(base), !duck, tape ? cfg.music?.tape?.id : null), ...leastFadeArgs() });
   const perTick = RATE / tickHz;
   const fade = Math.round(OWN.endFadeSeconds * RATE);
   const cut = (x) => {

@@ -164,6 +164,11 @@ export const fallsWithDistance = (cls: LevelClass): boolean => cls === "sound";
 export const turnedDownUnderVoice = (row: { id: string; kind: string }, bedIds: ReadonlySet<string>): boolean =>
   classOf(row, bedIds) === "sound" && row.id !== "bed.radio_static" && row.id !== "tape.hiss";
 
+/** The deck's music output, not the speaker class, the hiss, or every row on a bought thing.
+ * Its separate speech envelope does not put it on the effects bus. */
+export const isDeckMusic = (row: { key: string | null; kind: string; id: string; loop: boolean }, tapeId: string): boolean =>
+  row.key === "boombox.tape" && row.kind === "music" && !row.loop && row.id === tapeId;
+
 /**
  * How many dB FURTHER than the others a row is turned down while a voice sounds (the lead's B8650): the number
  * `further` gives its id (TUNING.duckFurtherDb of tuning.ts), 0 for a row that is not turned at all or has no

@@ -599,6 +599,9 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
   const pair = () => [new Float32Array(length), new Float32Array(length)];
   const bus = { voice: pair(), rest: pair(), plain: duck ? pair() : null };
   const send = { voice: new Float32Array(length), rest: new Float32Array(length), plain: duck ? new Float32Array(length) : null };
+  // Only allocate for real deck music and speech together. Keep its dry pair and mono send
+  // separate until the complete list of audible line spans (including later cuts) is known.
+  let tapeMusic = null;
   /** The plain sounds turned further under a voice, by their number of dB: { pair, send, rows }. */
   const further = new Map();
   const furtherOf = (db) => {
@@ -674,9 +677,14 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     if (!(moreDb >= 0)) throw new Error(`furtherDb of the turn under a voice gave ${moreDb} for ${r.id}: it is 0 or more dB.`);
     const deep = moreDb > 0 && anyVoice ? furtherOf(moreDb) : null;
     if (deep) deep.rows++;
-    const out = cls === "voice" ? bus.voice : deep ? deep.pair : turned ? bus.plain : bus.rest;
+    const deck = anyVoice && !duck?.off && duck?.tape?.matches(r);
+    if (deck) {
+      tapeMusic ??= { pair: pair(), send: new Float32Array(length), rows: 0 };
+      tapeMusic.rows++;
+    }
+    const out = deck ? tapeMusic.pair : cls === "voice" ? bus.voice : deep ? deep.pair : turned ? bus.plain : bus.rest;
     // The room: the voices, the placed sounds and everything out of the radio's speaker (kit/12, section 8).
-    const wet = cls === "voice" ? send.voice : deep ? deep.send : turned ? send.plain : cls === "sound" || cls === "radio" || band ? send.rest : null;
+    const wet = deck ? tapeMusic.send : cls === "voice" ? send.voice : deep ? deep.send : turned ? send.plain : cls === "sound" || cls === "radio" || band ? send.rest : null;
     if (cls === "voice") lines.push({ tick: r.tick, id: r.id, ...lineSpanOf(v, samples.length / RATE, tickHz), heard: end > 0 });
     // A row out of the speaker is laid down alone first, so that the band can be put on it before its place.
     const n0 = Math.max(0, start);
@@ -764,6 +772,17 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     return down;
   };
   if (ducked && !duck.off) secondsDown = turnDown(ducked.points, bus.plain, send.plain);
+  // Same line spans and ramp as the table, independent depth. Fold it back into the
+  // non-effects mix before room convolution so the existing tail is never gated.
+  if (tapeMusic) {
+    const turn = duckOf({ spans: lines, depthDb: duck.tape.depthDb, rampSeconds: duck.rampSeconds });
+    turnDown(turn.points, tapeMusic.pair, tapeMusic.send);
+    for (let n = 0; n < length; n++) {
+      bus.rest[0][n] += tapeMusic.pair[0][n];
+      bus.rest[1][n] += tapeMusic.pair[1][n];
+      send.rest[n] += tapeMusic.send[n];
+    }
+  }
   // B8650: the rows turned further, each number by its own turn over the same spans, then joined to the plain sounds.
   const furtherRows = [];
   for (const [db, deep] of further) {
@@ -925,6 +944,7 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
       voiceOverRestDb: voiceOverRestDb === Infinity ? "no other sound under the voices" : num(voiceOverRestDb),
       ...(duck ? { voiceOverPlainDb: voiceOverPlainDb === Infinity ? "no plain sound under the voices" : num(voiceOverPlainDb) } : {}),
       voiceBlocks: blocks,
+      ...(tapeMusic ? { tapeUnderVoice: { depthDb: duck.tape.depthDb, rampSeconds: duck.rampSeconds, rows: tapeMusic.rows } } : {}),
       lines: lineLevels,
       duck: duck ? { on: !duck.off, depthDb: duck.depthDb, rampSeconds: duck.rampSeconds, rowsTurned: turnedRows, ...(furtherRows.length ? { further: furtherRows } : {}), lines: lines.length, stretches: ducked.spans.length, secondsDown: Number(secondsDown.toFixed(3)), instants: "a line sounds from the tick of its play row to the end of its decoded file, or to the tick of its stop row: the live player's own instants (src/sound/player.ts)" } : null,
       levels: Object.fromEntries([...levels].map(([k, v]) => [k, { class: v.class, fileLufs: num(v.fileLufs), measure: v.measure, ...(v.lufsFrom ? { lufsFrom: v.lufsFrom } : {}), targetLufs: v.targetLufs, gainDb: num(v.gainDbExact), ...(v.aboveItsClassDb ? { aboveItsClassDb: v.aboveItsClassDb } : {}), ...(v.band ? { band: v.band, beforeBandLufs: num(v.beforeBandLufs), afterBandAndGainLufs: num(v.fileLufs + v.gainDbExact) } : {}), ...(v.class === "voice" ? { filePeakDb: num(v.filePeakDb), peakFrom: v.peakFrom, heldByItsPeakDb: num(v.heldDb) } : {}) }])),

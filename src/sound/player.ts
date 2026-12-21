@@ -24,7 +24,7 @@ import type { ClockNumbers } from "../core/tick";
 import type { SoundEvent, Vec3, World } from "../core/world";
 import type { AnalyserLike, AudioLike, BufferLike, GainLike, NodeLike, PannerLike, ParamLike, SourceLike } from "./audio-types";
 import { BED_IDS } from "./book";
-import { classOf, fallsWithDistance, furtherUnderVoiceDb, gainDbOf, gainOfDb, turnedDownUnderVoice, type LevelAnswer, type LevelClass, type LevelPiece, type MixLevels } from "./levels";
+import { classOf, fallsWithDistance, furtherUnderVoiceDb, gainDbOf, gainOfDb, isDeckMusic, turnedDownUnderVoice, type LevelAnswer, type LevelClass, type LevelPiece, type MixLevels } from "./levels";
 import type { Loader } from "./loader";
 import type { Manifest } from "./manifest";
 import { LIMITER_NAME, limiterSource, type LimiterOptions } from "./limiter";
@@ -67,6 +67,8 @@ interface Voice {
   /** B8650: the gain of its own that stands a plain sound further down under a voice, and by how many dB; null and 0 for every other row. */
   under: GainLike | null;
   furtherDb: number;
+  /** B15942: independent of the table's turn and the source's own play/stop fades. */
+  tapeGain: GainLike | null;
 }
 
 /** A row that was not played because its file was not loaded: which, when, and the state its file was in. */
@@ -368,13 +370,16 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
   // What each param was last told: a line from `from` at `start` to `to` at `end` (a plain value: start = end).
   // An AudioParam's own `value` is not read back or written while a ramp runs: writing it would end the
   // ramp at once. The level that stands at a moment is worked out from this line instead.
-  const lines = new WeakMap<ParamLike, { from: number; to: number; start: number; end: number }>();
-  const standing = (p: ParamLike, now: number): number => {
-    const l = lines.get(p);
-    if (!l) return p.value;
+  type Ramp = { from: number; to: number; start: number; end: number };
+  const lines = new WeakMap<ParamLike, Ramp>();
+  const atTime = (l: Ramp, now: number): number => {
     if (now >= l.end) return l.to;
     if (now <= l.start) return l.from;
     return l.from + ((l.to - l.from) * (now - l.start)) / (l.end - l.start);
+  };
+  const standing = (p: ParamLike, now: number): number => {
+    const l = lines.get(p);
+    return l ? atTime(l, now) : p.value;
   };
   const set = (p: ParamLike, v: number) => {
     const now = audio.currentTime;
@@ -612,6 +617,16 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
   };
   const counts = { started: 0, notLoaded: 0, late: 0, unknown: 0, noLevel: 0, heldByPeak: 0, heldUnheard: 0 };
   let ducked = false;
+  // Remember the current segment even when no deck is playing. Play during either ramp
+  // joins it where it stands, without restarting the turn or touching the speaker bus.
+  let tapeTurn: Ramp = { from: 1, to: 1, start: 0, end: 0 };
+  const turnTape = (down: boolean) => {
+    const now = audio.currentTime;
+    const to = down ? db(-TUNING.tapeUnderVoiceDb) : 1;
+    tapeTurn = { from: atTime(tapeTurn, now), to, start: now, end: now + TUNING.duckSeconds };
+    const node = keyed.get("boombox.tape")?.tapeGain;
+    if (node) ramp(node.gain, to, TUNING.duckSeconds, now);
+  };
   /** B8650: the sounds that stand further down under a voice go down, and come back, with the table's turn. */
   const turnFurther = (down: boolean, seconds: number) => {
     for (const v of [...keyed.values(), ...loose]) if (v.under) ramp(v.under.gain, down ? db(-v.furtherDb) : 1, seconds);
@@ -662,7 +677,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
   // The shop can place the speaker on a bought thing. Its keys, not its source,
   // distinguish the cassette from the radio and from the buttons and door.
   const cassette = (r: SoundEvent) =>
-    (r.key === "boombox.tape" && r.kind === "music" && !r.loop && r.id === config.music.tape.id) ||
+    isDeckMusic(r, config.music.tape.id) ||
     (r.key === "boombox.hiss" && r.kind === "sound" && r.loop && r.id === speakerNoise.hiss);
   const radioNoise = (r: SoundEvent) => r.kind === "sound" && r.loop && r.key === speakerNoise.static && r.id === speakerNoise.static;
   const deferredTape = new WeakSet<Voice>();
@@ -817,6 +832,16 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
       out = lowpass;
       nodes.push(highpass, lowpass);
     }
+    // Post-band and before the split: HRTF and room hear the same dip. No effect on tape.hiss.
+    let tapeGain: GainLike | null = null;
+    if (isDeckMusic(row, config.music.tape.id)) {
+      const now = audio.currentTime;
+      tapeGain = gainNode(atTime(tapeTurn, now));
+      if (now < tapeTurn.end) ramp(tapeGain.gain, tapeTurn.to, tapeTurn.end - now, now);
+      out.connect(tapeGain);
+      out = tapeGain;
+      nodes.push(tapeGain);
+    }
     // B8650: a plain sound with a number in TUNING.duckFurtherDb stands that many dB further down than the table's
     // other sounds while a voice sounds. One more gain of its own, after the row's gain and before the feed and the
     // place, so its sound and what it sends to the room go down alike. With no voice sounding it stands at 1.
@@ -903,7 +928,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
     if (row.kind === "sound" && row.key === null && !row.loop && audio.state === "running" && startAt <= now)
       startedLoose.add(row);
     if (row.kind === "line" && !row.loop && row.key !== null) spoken.set(row, null);
-    const voice: Voice = { row, source, gain, panner, nodes, level, bus, endsAt, moves: movingSource(row.source), behindTicks: bookmark == null && fromFirstSample && !row.loop ? lateTicks + (putOff ? Math.ceil((startAt - now) * clock.tickHz - 1e-6) : 0) : 0, startedAt: startAt, into: offset, under, furtherDb };
+    const voice: Voice = { row, source, gain, panner, nodes, level, bus, endsAt, moves: movingSource(row.source), behindTicks: bookmark == null && fromFirstSample && !row.loop ? lateTicks + (putOff ? Math.ceil((startAt - now) * clock.tickHz - 1e-6) : 0) : 0, startedAt: startAt, into: offset, under, furtherDb, tapeGain };
     if (cassette(row) && startAt > now) deferredTape.add(voice);
     if (row.key !== null) {
       const before = keyed.get(row.key);
@@ -1250,6 +1275,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
         turnTable(1, 0);
         turnFurther(false, 0);
       }
+      tapeTurn = { from: 1, to: 1, start: 0, end: 0 };
       ducked = false;
     },
     observeReach: reach.step,
@@ -1375,6 +1401,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
         ducked = voice;
         turnTable(voice ? db(-mix.voiceOverRestMinDb) : 1, TUNING.duckSeconds);
         turnFurther(voice, TUNING.duckSeconds);
+        turnTape(voice);
       }
     },
     stats: (): PlayerStats => ({ running, started: counts.started, playing: keyed.size + loose.size, waitingForFile: waiting.size - notBefore.size, waitingForLine: notBefore.size, notLoaded: counts.notLoaded, late: counts.late, unknown: counts.unknown, noLevel: counts.noLevel, skipped: [...skipped], lateRows: [...lateRows], heldUnheard: counts.heldUnheard, unheardRows: [...unheardRows], heldByPeak: counts.heldByPeak, ...guardStats() }),
