@@ -1,0 +1,211 @@
+Mon Dec 21 01:49:25 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 16876736512 9251065856  65% /
+12ae87145f6eddabe405728a8561f56d80172ce5
+5c39898ec8db97ecf1abb2a0f23d6d1fd754d7cf
+node_modules/.bin/vitest run --project unit tests/hands.shortcuts.test.ts tests/hands.mouse-lean.test.ts tests/hands.mouse-switch-draw.test.ts tests/hands.mouse-drink.test.ts tests/hands.returned-keys.test.ts tests/hands.b12367-return.test.ts tests/shop.closed-return.test.ts tests/table.glassthrow.test.ts tests/shop-release-intent/drop.test.ts tests/shop.mounted-impact.test.ts --maxWorkers=2 --reporter=verbose --no-color
+ RUN  v4.1.12 .
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > does not charge a stack twice while Sal lifts two prices in one column 28ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > waits for the change, not the two price stacks already leaving 20ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > a physical stake still owns the decision while a collected price is leaving 7ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > does not store a Call while the player is holding another stack beside a real price 3ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: held 5ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: no receipt 10ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: pending handoff 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: missed 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: diverted 4ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: wrong actor 3ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: wrong action 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: different take 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: cut 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: alone 3ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: late stamp 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: restamped 7ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: delayed 3ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: different origin 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: inactive 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: expired 16ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: refunded 9ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: fine 15ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: stale path 5ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: other stack 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: wrong batch 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never counts an unverified price as a completed transfer: old receipt 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > remembers B through this spent roll and its change, not the roll alone 27ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on held, even if the money settles next 9ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on missed, even if the money settles next 12ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on pending handoff, even if the money settles next 4ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on restamped, even if the money settles next 4ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on unlinked, even if the money settles next 8ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on diverted, even if the money settles next 13ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on not spent, even if the money settles next 5ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on another dealer, even if the money settles next 4ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on held change, even if the money settles next 10ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on diverted change, even if the money settles next 7ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on roll alone, even if the money settles next 16ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on price, even if the money settles next 4ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > drops the bet during the dealer's exchange on physical bet, even if the money settles next 16ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > holds one priced payment through the dealer's flight, not one per repeated press 4ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on headset, even if the stack lands the next tick 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on leave, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on hold leave, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on page, even if the stack lands the next tick 3ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on autoplay, even if the stack lands the next tick 9ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on another key, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on prompt, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on price, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on bank, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on short, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on stack over line, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on take cash, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on throw cash, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on another path, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on change diverted, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > forgets a pending payment on physical move, even if the stack lands the next tick 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > a fresh fold supersedes a bet while change is coming 6ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > never saves a payment for non-dealer motion, stale marks or a mixed key batch 1ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > consumes at most one decision, never a stale key, a page key, autoplay or a headset input 4ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > a physical bet owns the waiting tick and its commit tick, even with two keys queued 3ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > a key adds only the unpaid share, never a withdrawn or still-moving stack 3ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > bets, raises, calls at the cap and never spends more than the player's last stacks 2ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > X surrenders one hand on a betting turn, never at the ante, draw or showdown 8ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > toggles marks only on the draw; a rejected fourth card can be taken back and the next draw starts clear 12ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > expires marked positions and stamped moves even if the next prompt has the same name 5ms
+ ✓ |unit| tests/hands.shortcuts.test.ts > desktop poker keys > only lets the uncontested winner turn the cards up once, on either side of the push 3ms
+stdout | tests/shop.mounted-impact.test.ts > real launch, descent and next step: displaces a legal resting die once, misses the other, keeps spent
+mounted die {
+  home: [ 1.092742502961232, 0.008, -1.3743210164641093 ],
+  afterLaunch: 178,
+  speed: 1.6101188232420411,
+  movement: 0.24460236810659358,
+  missMovement: 0
+}
+ ✓ |unit| tests/shop.mounted-impact.test.ts > real launch, descent and next step: displaces a legal resting die once, misses the other, keeps spent 778ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > only the live sweep counts, not the low spent model, nor flat skitter 1ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > a swept box really crosses between two disjoint endpoint bounds 0ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > distinguishes height at the same x,z, a turned box and an actual sphere 1ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > scheduling and delayed application both refuse left grip 9ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > scheduling and delayed application both refuse right grip 7ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > scheduling and delayed application both refuse held 4ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > scheduling and delayed application both refuse actor 5ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > scheduling and delayed application both refuse path 7ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > scheduling and delayed application both refuse script 3ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > scheduling and delayed application both refuse take 11ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > scheduling and delayed application both refuse away 6ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > scheduling and delayed application both refuse wrong support 3ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > scheduling and delayed application both refuse wrong height 5ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > scheduling and delayed application both refuse outside room 3ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > scheduling and delayed application both refuse airborne 3ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > scheduling and delayed application both refuse awake 3ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > scheduling and delayed application both refuse invalid pose 2ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > scheduling and delayed application both refuse gone 2ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > scheduling and delayed application both refuse used 2ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > scheduling and delayed application both refuse taken 2ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > scheduling and delayed application both refuse duplicate 4ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > scheduling and delayed application both refuse lost order 3ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > scheduling and delayed application both refuse night over 2ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > scheduling and delayed application both refuse flat 7ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > scheduling and delayed application both refuse stale 3ms
+stdout | tests/shop.mounted-impact.test.ts > waits for the real solver, the hand break, clear destination and both views missing both poses
+mounted return {
+  moved: [ 1.3788042377457175, 0.008, -1.7812162961633946 ],
+  displacement: 0.4973882635823536,
+  error: 0
+}
+stdout | tests/shop.mounted-impact.test.ts > final open segment through table.step: both views, a new hand claim and shop retirements
+table recovery {
+  settledAfterEnd: 39,
+  moved: [ 1.3788042377457175, 0.008, -1.7812162961633946 ],
+  restored: [ 1.092742502961232, 0.008, -1.3743210164641093 ],
+  release: [ 1.3788042377457175, 0.008, -1.7812162961633946 ],
+  afterReleaseM: 0.4973882635823536,
+  error: 0
+}
+ ✓ |unit| tests/shop.mounted-impact.test.ts > scheduling and delayed application both refuse impossible origin 7ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > scheduling and delayed application both refuse another launch 13ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > refuses protected kinds, even loose and on the trajectory 4ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > one id per flight across snapshots; rejects stale, moved and replayed rows 3ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > waits for the real solver, the hand break, clear destination and both views missing both poses 13ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > a later grip cancels the return instead of stealing the prop back 3ms
+ ✓ |unit| tests/shop.mounted-impact.test.ts > final open segment through table.step: both views, a new hand claim and shop retirements 155ms
+stdout | tests/hands.mouse-drink.test.ts > a drink is thrown at Sal by the button's up, the mouse alone (B8612) > a glass Sal served, the pointer on Sal, the button's up: it hits him and the drink is on him
+bought.1 at Sal, MEASURED: held by the right hand with 0.5 of its drink; it left the hand 24 ticks after the up at 3.15 m/s, the wrist 0.447 m from its shoulder then, the stroke's last step 54.2 mm; hit tick 48 at 2.52 m/s; drink on him 0.50; the shop said hands.drink.sal; the wrist 0.560 m at the most, its largest step 54.2 mm, the glass's largest step 54.2 mm
+ ✓ |unit| tests/hands.mouse-drink.test.ts > a drink is thrown at Sal by the button's up, the mouse alone (B8612) > a glass is one of the things thrown at the man pointed 2ms
+ ✓ |unit| tests/hands.mouse-drink.test.ts > a drink is thrown at Sal by the button's up, the mouse alone (B8612) > a glass Sal served, the pointer on Sal, the button's up: it hits him and the drink is on him 7632ms
+ ✓ |unit| tests/hands.mouse-lean.test.ts > the mouse's lean > losing the pointer and the lean and tip keys keeps the bottle but stops the pour 9835ms
+stdout | tests/hands.mouse-drink.test.ts > a drink is thrown at Sal by the button's up, the mouse alone (B8612) > his own glass, the pointer on Sal, the button's up: it hits him and the drink is on him
+glass.You at Sal, MEASURED: held by the right hand with 0.5 of its drink; it left the hand 24 ticks after the up at 3.15 m/s, the wrist 0.448 m from its shoulder then, the stroke's last step 54.2 mm; hit tick 46 at 2.53 m/s; drink on him 0.50; the shop said hands.drink.sal; the wrist 0.560 m at the most, its largest step 54.2 mm, the glass's largest step 54.2 mm; the press that took it at its home, the wrist 0.5604 m; before it the served glass carried and laid, the wrist 0.5600 m
+ ✓ |unit| tests/hands.mouse-drink.test.ts > a drink is thrown at Sal by the button's up, the mouse alone (B8612) > his own glass, the pointer on Sal, the button's up: it hits him and the drink is on him 5732ms
+stdout | tests/hands.mouse-drink.test.ts > a drink is thrown at Sal by the button's up, the mouse alone (B8612) > his own glass carried with the pointer far over the felt stays on the arm, and let go there it stands within reach (B8622)
+his own glass, the pointer at (0, 0.74, -0.35), MEASURED: the wrist 0.560 m from its shoulder there, 0.560 m at the most; let go it stands at (0.265, 0.782, 0.332), 0.571 m from the shoulder on the plan; the glass's largest step 29.5 mm; drink 0.5 before, 0.5 after; the press that took it at its home, the wrist 0.5604 m; before it the served glass carried and laid, the wrist 0.5600 m
+ ✓ |unit| tests/hands.mouse-drink.test.ts > a drink is thrown at Sal by the button's up, the mouse alone (B8612) > his own glass carried with the pointer far over the felt stays on the arm, and let go there it stands within reach (B8622) 4915ms
+stdout | tests/hands.mouse-drink.test.ts > a drink is thrown at Sal by the button's up, the mouse alone (B8612) > a glass Sal served, the pointer on Vince, the button's up: the table does not let it fly; it stands with its drink
+glass at Vince, MEASURED: it left the hand 27 ticks after the up at 0.00 m/s; rows on a man 0; drink 0.5 before, 0.5 after; it stands at (-0.237, 0.794, 0.506); the shop said nothing; the wrist 0.560 m at the most, the glass's largest step 49.8 mm
+ ✓ |unit| tests/hands.mouse-drink.test.ts > a drink is thrown at Sal by the button's up, the mouse alone (B8612) > a glass Sal served, the pointer on Vince, the button's up: the table does not let it fly; it stands with its drink 3766ms
+stdout | tests/hands.mouse-lean.test.ts > the mouse's lean > the whiskey bottle stands past the arm: pressed from the seat it is not taken; with E held he leans to it, takes it within the arm of the leaned shoulder, and sits back with it in his hand
+the mouse's lean, MEASURED (seed 2, at his ante): the bottle 0.730 m from the seat's right shoulder (the arm 0.56); not taken from the seat; with E the head went 0.230 m at the most, the wrist 0.560 m from the leaned shoulder at the most, the bottle pushed 0.0 mm before the hold, taken and still in the hand after he sat back; the head's ball came no nearer a thing or a man than 481 mm
+ ✓ |unit| tests/hands.mouse-lean.test.ts > the mouse's lean > the whiskey bottle stands past the arm: pressed from the seat it is not taken; with E held he leans to it, takes it within the arm of the leaned shoulder, and sits back with it in his hand 12828ms
+stdout | tests/hands.mouse-drink.test.ts > a drink is thrown at Sal by the button's up, the mouse alone (B8612) > a glass Sal served, the pointer on Donnie, the button's up: the table does not let it fly; it stands with its drink
+glass at Donnie, MEASURED: it left the hand 25 ticks after the up at 0.00 m/s; rows on a man 0; drink 0.5 before, 0.5 after; it stands at (0.350, 0.794, 0.435); the shop said nothing; the wrist 0.560 m at the most, the glass's largest step 46.8 mm
+ ✓ |unit| tests/hands.mouse-drink.test.ts > a drink is thrown at Sal by the button's up, the mouse alone (B8612) > a glass Sal served, the pointer on Donnie, the button's up: the table does not let it fly; it stands with its drink 4016ms
+stdout | tests/hands.mouse-drink.test.ts > a glass is drunk from and put down, the mouse alone (B12329) > a glass Sal served: F and T at his mouth is a sip, turned down again by the wheel and the button's up it stands with the rest of its drink, the wrist on the arm all the way
+bought.1 drunk from and put down, MEASURED: the right hand; F turned it "you"; T for 41 ticks: fill 0.5 to 0.349, 1 "sip" row(s), 8 "spill" row(s) while tipped (on: felt); 1 notch(es) of Shift and the wheel back to "down"; the button's up over (0.200, 0.740, 0.400): it left the hand 28 ticks after, stands at (0.230, 0.782, 0.416), its up 1.0000, fill 0.349; 0 spill or hit row(s) after the sip; the hand "free"; the wrist 0.5600 m from its shoulder at the most (the arm 0.56), its largest step 49.0 mm, the glass's largest step let go 49.0 mm
+ ✓ |unit| tests/hands.mouse-drink.test.ts > a glass is drunk from and put down, the mouse alone (B12329) > a glass Sal served: F and T at his mouth is a sip, turned down again by the wheel and the button's up it stands with the rest of its drink, the wrist on the arm all the way 4434ms
+ ✓ |unit| tests/hands.mouse-lean.test.ts > the mouse's lean > the pot: a stack of it lies past the arm from the seat and is taken by leaning 6260ms
+stdout | tests/hands.mouse-drink.test.ts > a glass is drunk from and put down, the mouse alone (B12329) > his own glass where it stands: F and T at his mouth is a sip, turned down again by the wheel and the button's up it stands with the rest of its drink, the wrist on the arm all the way
+glass.You drunk from and put down, MEASURED: the right hand; (before: the served glass carried and laid, the wrist 0.5600 m at the most; the press on his own, 0.5604 m) F turned it "you"; T for 41 ticks: fill 0.5 to 0.349, 1 "sip" row(s), 8 "spill" row(s) while tipped (on: felt); 1 notch(es) of Shift and the wheel back to "down"; the button's up over (0.238, 0.782, 0.328): it left the hand 16 ticks after, stands at (0.284, 0.782, 0.341), its up 1.0000, fill 0.349; 0 spill or hit row(s) after the sip; the hand "free"; the wrist 0.5600 m from its shoulder at the most (the arm 0.56), its largest step 49.0 mm, the glass's largest step let go 7.5 mm
+ ✓ |unit| tests/hands.mouse-drink.test.ts > a glass is drunk from and put down, the mouse alone (B12329) > his own glass where it stands: F and T at his mouth is a sip, turned down again by the wheel and the button's up it stands with the rest of its drink, the wrist on the arm all the way 5378ms
+stdout | tests/table.glassthrow.test.ts > the player's glass: set down gently it stands on the felt; thrown fast it flies (B8064) > let go from a hand moving at 0.3 m/s, at 1.2 m/s (the scripted hand's toss) and at 2.6 m/s (the fastest let-go of the lead's bar), loaded: it is stood on the felt, hits no man, spills nothing and keeps its drink
+[glassthrow] let go at 0.3 m/s, loaded: ended where "table", at rest, 476 mm from the middle, underside 0.0 mm over the felt, fill 0.5; rows: none
+[glassthrow] let go at 1.2 m/s, loaded: ended where "table", at rest, 475 mm from the middle, underside 0.0 mm over the felt, fill 0.5; rows: none
+[glassthrow] let go at 2.6 m/s, loaded: ended where "table", at rest, 358 mm from the middle, underside 0.0 mm over the felt, fill 0.5; rows: none
+ ✓ |unit| tests/table.glassthrow.test.ts > the player's glass: set down gently it stands on the felt; thrown fast it flies (B8064) > let go from a hand moving at 0.3 m/s, at 1.2 m/s (the scripted hand's toss) and at 2.6 m/s (the fastest let-go of the lead's bar), loaded: it is stood on the felt, hits no man, spills nothing and keeps its drink 543ms
+stdout | tests/table.glassthrow.test.ts > the player's glass: set down gently it stands on the felt; thrown fast it flies (B8064) > thrown at Vince at 5 m/s, loaded: one hit row on Vince, and on that tick one spill row on Vince worth all it held; the glass is empty
+[glassthrow] thrown at 5 m/s, loaded (fill 0.5): hit on Vince at 4.99 m/s, 5 ticks after the let-go; spill rows: 0.5 on Vince at tick 62; fill after 0; rows: hit on Vince, spill on Vince, landed on felt, hit on keys
+stdout | tests/table.glassthrow.test.ts > the player's glass: set down gently it stands on the felt; thrown fast it flies (B8064) > thrown at Vince at 5 m/s, empty: the hit row on Vince, and no spill row
+[glassthrow] thrown at 5 m/s, empty: rows: hit on Vince, landed on felt, hit on keys
+stdout | tests/table.glassthrow.test.ts > the player's glass: set down gently it stands on the felt; thrown fast it flies (B8064) > the source loses the hand while it moves at 5 m/s with the loaded glass in it: the glass is not thrown; it is stood on the felt with its drink
+[glassthrow] the hand lost at 5 m/s, loaded: ended where "table", fill 0.5; rows: none
+ ✓ |unit| tests/table.glassthrow.test.ts > the player's glass: set down gently it stands on the felt; thrown fast it flies (B8064) > thrown at Vince at 5 m/s, loaded: one hit row on Vince, and on that tick one spill row on Vince worth all it held; the glass is empty 43ms
+ ✓ |unit| tests/table.glassthrow.test.ts > the player's glass: set down gently it stands on the felt; thrown fast it flies (B8064) > thrown at Vince at 5 m/s, empty: the hit row on Vince, and no spill row 37ms
+ ✓ |unit| tests/table.glassthrow.test.ts > the player's glass: set down gently it stands on the felt; thrown fast it flies (B8064) > the source loses the hand while it moves at 5 m/s with the loaded glass in it: the glass is not thrown; it is stood on the felt with its drink 48ms
+ ✓ |unit| tests/shop-release-intent/drop.test.ts > releasing a different grip across the print is not an index tap 4555ms
+stdout | tests/hands.mouse-lean.test.ts > the mouse's lean > a man's own thing is closed on for real, by leaning: Donnie's stack by the right hand and Vince's glass by the left are told by the table and stay his; Sal's roll is past arm and lean and is not reached from the seat
+a man's thing by the leaning mouse, MEASURED: stack.Donnie.0 at 0.886 m: row on Donnie (stack.Donnie.12), wrist 0.459 m from the leaned shoulder; glass.Vince at 1.061 m: row on Vince (glass.Vince), wrist 0.557 m from the leaned shoulder; roll.Sal.0 at 1.318 m from the seat's shoulder: no row (arm 0.56 + lean 0.45 m is the seat's limit)
+ ✓ |unit| tests/hands.mouse-lean.test.ts > the mouse's lean > a man's own thing is closed on for real, by leaning: Donnie's stack by the right hand and Vince's glass by the left are told by the table and stay his; Sal's roll is past arm and lean and is not reached from the seat 17423ms
+stdout | tests/hands.mouse-lean.test.ts > the mouse's lean > Sal's money by a controller: the grip brought to his roll by a body that is there, the trigger pulled from open, is the same closing and the table tells it on Sal
+Sal's money by a controller's trigger at his roll, MEASURED: one row on Sal (stack.Sal.13) 31 ticks after the source was set (the trigger from tick 30); the open hand coming in pushed the roll 130.4 mm; a headset is UNKNOWN
+ ✓ |unit| tests/hands.mouse-lean.test.ts > the mouse's lean > Sal's money by a controller: the grip brought to his roll by a body that is there, the trigger pulled from open, is the same closing and the table tells it on Sal 2912ms
+ ✓ |unit| tests/hands.returned-keys.test.ts > a shortcut while the car keys are away > does not keep Y from floor for the return 7ms
+ ✓ |unit| tests/hands.returned-keys.test.ts > a shortcut while the car keys are away > does not keep Y from man for the return 2ms
+ ✓ |unit| tests/hands.returned-keys.test.ts > a shortcut while the car keys are away > does not keep Y from air for the return 2ms
+ ✓ |unit| tests/hands.returned-keys.test.ts > a shortcut while the car keys are away > a deliberate throw commits exactly once, after settling, even with Y in flight 2ms
+ ✓ |unit| tests/shop.closed-return.test.ts > chain: no grab on tracking return until open and a fresh squeeze 2254ms
+ ✓ |unit| tests/shop.closed-return.test.ts > toothpick: no grab on tracking return until open and a fresh squeeze 492ms
+ ✓ |unit| tests/shop.closed-return.test.ts > jacket: no grab on tracking return until open and a fresh squeeze 404ms
+stdout | tests/hands.b12367-return.test.ts > B12367: left, free throw, retake, seat the card and return to the same fan slot
+RETURN {"side":"left","input":"c946ce91b35202b650be06dd745284b4cb155fbfd50746dc90aa932c349fdf0e","throws":1,"landed":2260,"peak":2.298084037330229,"ids":["card.22","card.10","card.3","card.6","card.14"],"ticks":2558,"transitions":[[1,"ante",null,null],[285,"ante","stack.You.14",null],[349,"ante",null,null],[1333,"fan",null,"fan.You"],[2124,"pull","card.3","fan.You"],[2222,"toss",null,"fan.You"],[2297,"retake","card.3","fan.You"],[2372,"lay",null,"fan.You"],[2465,"put",null,null]],"firstHeld":98,"firstFullTicks":92,"firstHold":2297,"firstFull":2303,"release":2372,"joined":2372,"held":75,"full":69,"fanTicks":1132,"lost":0,"wrong":0,"reach":0.5402277817343719,"reachAt":"toss:left:2225","lean":0.35000000777927126,"rise":0.004,"deepest":0.0015977989874668506,"thumb":0,"fanDeep":0.0025203901476925257,"fanThumb":0.0073330566744083375,"under":1.8193871964555797e-8,"head":0.06263057393965449,"clearance":{"firstOverlap":2372,"hands":-0.00971333268580947,"pass":false},"rest":0,"errors":{},"close":[[2297,0.1666667,0.4918087,0.5625,0.023331400000000002,null,-0.019985230292371134],[2298,0.3333333,0.4973148,0.5625,0.019113099999999994,null,-0.015059147374299696],[2299,0.5,0.52125,0.5625,0.019544500000000076,null,-0.010532501012533146],[2300,0.625,0.5397954,0.5625,0.02354450000000008,null,-0.00507890101253315],[2301,0.75,0.485,0.5625,0.027544500000000083,null,-0.0001993923336439645],[2302,0.875,0.475,0.5625,0.031544499999999975,null,-0.00008091391489409815],[2303,1,0.5625,0.5625,0.031544499999999975,0,0.0015977989874668506],[2304,1,0.5625,0.5625,0.031544499999999975,0,0.0015977989874668506],[2305,1,0.5625,0.5625,0.031544499999999975,0,0.0015977989874668506],[2306,1,0.5625,0.5625,0.031544499999999975,0,0.0015977989874668506],[2307,1,0.5625,0.5625,0.031544499999999975,0,0.0015977989874668506]]}
+ ✓ |unit| tests/hands.b12367-return.test.ts > B12367: left, free throw, retake, seat the card and return to the same fan slot 7004ms
+ ✓ |unit| tests/hands.mouse-switch-draw.test.ts > right fan: Tab, trade only slot 0 and show 21345ms
+stdout | tests/hands.b12367-return.test.ts > B12367: right, free throw, retake, seat the card and return to the same fan slot
+RETURN {"side":"right","input":"acb352df0aa067ef7355731394005149c1b730d1f492c0c2cb261a0c53468fe7","throws":1,"landed":2260,"peak":2.2853866013101607,"ids":["card.22","card.10","card.3","card.6","card.14"],"ticks":2556,"transitions":[[1,"ante",null,null],[285,"ante","stack.You.14",null],[349,"ante",null,null],[1333,"fan","fan.You",null],[2124,"pull","fan.You","card.3"],[2222,"toss","fan.You",null],[2297,"retake","fan.You","card.3"],[2372,"lay","fan.You",null],[2463,"put",null,null]],"firstHeld":98,"firstFullTicks":92,"firstHold":2297,"firstFull":2303,"release":2372,"joined":2372,"held":75,"full":69,"fanTicks":1130,"lost":0,"wrong":0,"reach":0.5400000410452671,"reachAt":"toss:right:2223","lean":0.3107354161027834,"rise":0.004,"deepest":0.0015977989874668506,"thumb":0,"fanDeep":0.0025813379240101934,"fanThumb":0.007333085967081878,"under":1.8193871964555797e-8,"head":0.08593442404116866,"clearance":{"firstOverlap":2107,"hands":-0.01757644502501473,"pass":false},"rest":0,"errors":{},"close":[[2297,0.1666667,0.4918087,0.5625,0.023331400000000002,null,-0.020140130292371133],[2298,0.3333333,0.4973148,0.5625,0.019113099999999994,null,-0.015186047374299695],[2299,0.5,0.52125,0.5625,0.019544500000000076,null,-0.010612801012533144],[2300,0.625,0.5397954,0.5625,0.02354450000000008,null,-0.005123101012533144],[2301,0.75,0.485,0.5625,0.027544500000000083,null,-0.000216092333643959],[2302,0.875,0.475,0.5625,0.031544499999999975,null,-0.00008351391489409658],[2303,1,0.5625,0.5625,0.031544499999999975,0,0.0015977989874668506],[2304,1,0.5625,0.5625,0.031544499999999975,0,0.0015977989874668506],[2305,1,0.5625,0.5625,0.031544499999999975,0,0.0015977989874668506],[2306,1,0.5625,0.5625,0.031544499999999975,0,0.0015977989874668506],[2307,1,0.5625,0.5625,0.031544499999999975,0,0.0015977989874668506]]}
+ ✓ |unit| tests/hands.b12367-return.test.ts > B12367: right, free throw, retake, seat the card and return to the same fan slot 5316ms
+stdout | tests/hands.b12367-return.test.ts > B12367: left, approach and open beside the fan without crossing the other hand
+BESIDE {"side":"left","input":"a14b887e373969972e3cf4012bb97dbf2c87c351378abc88ca141333a544c088","throws":1,"landed":2260,"peak":2.298084037330229,"ids":["card.22","card.10","card.3","card.6","card.14"],"ticks":2558,"transitions":[[1,"ante",null,null],[285,"ante","stack.You.14",null],[349,"ante",null,null],[1333,"fan",null,"fan.You"],[2124,"pull","card.3","fan.You"],[2222,"toss",null,"fan.You"],[2297,"retake","card.3","fan.You"],[2372,"lay",null,"fan.You"],[2465,"put",null,null]],"firstHeld":98,"firstFullTicks":92,"firstHold":2297,"firstFull":2303,"release":2372,"joined":2372,"held":75,"full":69,"fanTicks":1132,"lost":0,"wrong":0,"reach":0.5402277817343719,"reachAt":"toss:left:2225","lean":0.35000000777927126,"rise":0.004,"deepest":0.0015977989874668506,"thumb":0,"fanDeep":0.0025203901476925257,"fanThumb":0.0073330566744083375,"under":1.8193871964555797e-8,"head":0.06263057393965449,"clearance":{"firstOverlap":0,"hands":0.005976138688641483,"pass":true},"rest":0,"errors":{},"close":[[2297,0.1666667,0.4918087,0.5625,0.023331400000000002,null,-0.019985230292371134],[2298,0.3333333,0.4973148,0.5625,0.019113099999999994,null,-0.015059147374299696],[2299,0.5,0.52125,0.5625,0.019544500000000076,null,-0.010532501012533146],[2300,0.625,0.5397954,0.5625,0.02354450000000008,null,-0.00507890101253315],[2301,0.75,0.485,0.5625,0.027544500000000083,null,-0.0001993923336439645],[2302,0.875,0.475,0.5625,0.031544499999999975,null,-0.00008091391489409815],[2303,1,0.5625,0.5625,0.031544499999999975,0,0.0015977989874668506],[2304,1,0.5625,0.5625,0.031544499999999975,0,0.0015977989874668506],[2305,1,0.5625,0.5625,0.031544499999999975,0,0.0015977989874668506],[2306,1,0.5625,0.5625,0.031544499999999975,0,0.0015977989874668506],[2307,1,0.5625,0.5625,0.031544499999999975,0,0.0015977989874668506]]}
+ ✓ |unit| tests/hands.b12367-return.test.ts > B12367: left, approach and open beside the fan without crossing the other hand 4874ms
+stdout | tests/hands.b12367-return.test.ts > B12367: right, approach and open beside the fan without crossing the other hand
+BESIDE {"side":"right","input":"5fd33384e65d78d39e89e5c3fd152ba48d1102c6634908b6b563aa5ad5ad9af5","throws":1,"landed":2260,"peak":2.2853866013101607,"ids":["card.22","card.10","card.3","card.6","card.14"],"ticks":2556,"transitions":[[1,"ante",null,null],[285,"ante","stack.You.14",null],[349,"ante",null,null],[1333,"fan","fan.You",null],[2124,"pull","fan.You","card.3"],[2222,"toss","fan.You",null],[2297,"retake","fan.You","card.3"],[2372,"lay","fan.You",null],[2463,"put",null,null]],"firstHeld":98,"firstFullTicks":92,"firstHold":2297,"firstFull":2303,"release":2372,"joined":2372,"held":75,"full":69,"fanTicks":1130,"lost":0,"wrong":0,"reach":0.5400000410452671,"reachAt":"toss:right:2223","lean":0.3107354161027834,"rise":0.004,"deepest":0.0015977989874668506,"thumb":0,"fanDeep":0.0025813379240101934,"fanThumb":0.007333085967081878,"under":1.8193871964555797e-8,"head":0.08593442404116866,"clearance":{"firstOverlap":0,"hands":0.0033044614301484896,"pass":true},"rest":0,"errors":{},"close":[[2297,0.1666667,0.4918087,0.5625,0.023331400000000002,null,-0.020140130292371133],[2298,0.3333333,0.4973148,0.5625,0.019113099999999994,null,-0.015186047374299695],[2299,0.5,0.52125,0.5625,0.019544500000000076,null,-0.010612801012533144],[2300,0.625,0.5397954,0.5625,0.02354450000000008,null,-0.005123101012533144],[2301,0.75,0.485,0.5625,0.027544500000000083,null,-0.000216092333643959],[2302,0.875,0.475,0.5625,0.031544499999999975,null,-0.00008351391489409658],[2303,1,0.5625,0.5625,0.031544499999999975,0,0.0015977989874668506],[2304,1,0.5625,0.5625,0.031544499999999975,0,0.0015977989874668506],[2305,1,0.5625,0.5625,0.031544499999999975,0,0.0015977989874668506],[2306,1,0.5625,0.5625,0.031544499999999975,0,0.0015977989874668506],[2307,1,0.5625,0.5625,0.031544499999999975,0,0.0015977989874668506]]}
+ ✓ |unit| tests/hands.b12367-return.test.ts > B12367: right, approach and open beside the fan without crossing the other hand 4893ms
+ ✓ |unit| tests/hands.mouse-switch-draw.test.ts > right fan: Tab, trade only slot 1 and show 18826ms
+ ✓ |unit| tests/hands.mouse-switch-draw.test.ts > right fan: Tab, trade only slot 2 and show 18419ms
+ ✓ |unit| tests/hands.mouse-switch-draw.test.ts > right fan: Tab, trade only slot 3 and show 17971ms
+ ✓ |unit| tests/hands.mouse-switch-draw.test.ts > right fan: Tab, trade only slot 4 and show 18321ms
+ ✓ |unit| tests/hands.mouse-switch-draw.test.ts > left fan: Tab, trade only slot 0 and show 19925ms
+ ✓ |unit| tests/hands.mouse-switch-draw.test.ts > left fan: Tab, trade only slot 1 and show 18784ms
+ ✓ |unit| tests/hands.mouse-switch-draw.test.ts > left fan: Tab, trade only slot 2 and show 18961ms
+ ✓ |unit| tests/hands.mouse-switch-draw.test.ts > left fan: Tab, trade only slot 3 and show 18382ms
+ ✓ |unit| tests/hands.mouse-switch-draw.test.ts > left fan: Tab, trade only slot 4 and show 18122ms
+ Test Files  10 passed (10)
+      Tests  139 passed (139)
+   Start at  01:49:28
+   Duration  237.28s (transform 5.93s, setup 0ms, import 13.19s, tests 306.30s, environment 1ms)
