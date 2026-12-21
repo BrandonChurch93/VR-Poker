@@ -35,7 +35,7 @@ import { motorPlace, motorPlay } from "./clipper";
 import { activePressure } from "./pressurized";
 import { activeFlame } from "./flame";
 import { activeFlare } from "./flare-burn";
-import { activePour, POUR_KEY } from "./things";
+import { activePour, FLAME_KEY, POUR_KEY } from "./things";
 import { bindFlight } from "./flight";
 import { finiteMouth, speakerOfLine } from "./line-mouth";
 import { emberPlay } from "./ember";
@@ -652,10 +652,11 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
   const keyed = new Map<string, Voice>();
   const loose = new Set<Voice>();
   /** Loops, music, lines, and on-demand clips whose file had not arrived when their row came: started as soon as it has. */
-  // Mark only a player's private retry copy. changedRow spreads the mark
-  // through a bottle hand-off; a fresh play never inherits it from the log.
-  const pourRetry = Symbol("pour retry");
-  const waiting = new Map<string, SoundEvent & { [pourRetry]?: true }>();
+  const waiting = new Map<string, SoundEvent>();
+  // Only failed physical loops that came back through waiting. The live
+  // flame check needs the exact writer row, not a tagged copy of it.
+  const physical = new Set([POUR_KEY, FLAME_KEY, "flare.burn", "clip.buzz", "spray.stream", "ext.blast"]);
+  let retrying = new WeakSet<SoundEvent>();
   /** B11524 (trial): the loops and pieces of music under a key whose file was GIVEN UP after its asks all failed
    *  ("failed": a failed load, not a file the site says it has not, nor one that does not decode). Counted not
    *  loaded as before. Kept here under their key, and held again only if the loader takes the file up once more
@@ -1305,7 +1306,11 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
     }
     const v = keyed.get(row.key);
     const held = waiting.get(row.key);
-    if (held) waiting.set(row.key, changedRow(held, row));
+    if (held) {
+      const next = changedRow(held, row);
+      if (retrying.has(held)) retrying.add(next);
+      waiting.set(row.key, next);
+    }
     const kept = givenUp.get(row.key);
     if (kept) givenUp.set(row.key, changedRow(kept, row));
     if (!v) return;
@@ -1405,6 +1410,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
     loose.clear();
     cassetteGate = new WeakMap();
     waiting.clear();
+    retrying = new WeakSet();
     notBefore.clear();
     stopLater.clear();
     givenUp.clear();
@@ -1512,13 +1518,12 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
           letGo(s);
         }
       }
-      // An intervening draw saw this pageshow retry waiting. Once loaded,
-      // give it the same live-flow check below as a retry between draws.
-      // The writer's dry hold can keep a running voice, not start a new one.
-      const pour = waiting.get(POUR_KEY);
-      if (pour?.[pourRetry] && loader.fileState(pour.id, pieceIndexOf(pour)) === "loaded") {
-        waiting.delete(POUR_KEY);
-        givenUp.set(POUR_KEY, pour);
+      // A draw saw this pageshow retry waiting. Once loaded, require the
+      // same live action and open seat as a retry completed between draws.
+      for (const [key, row] of waiting) {
+        if (!retrying.has(row) || loader.fileState(row.id, pieceIndexOf(row)) !== "loaded") continue;
+        waiting.delete(key);
+        givenUp.set(key, row);
       }
       // A kept row whose file the loader has taken up again is held once more, as a row whose
       // file is on its way is; a piece of music the night has passed the end of is let go and not asked for.
@@ -1540,9 +1545,9 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
         if (waiting.has(key) || keyed.has(key)) continue;
         const seconds = row.loop ? 0 : (loader.pieces(row.id)[pieceIndexOf(row)]?.seconds ?? 0);
         if (seconds > 0 && ((row.offsetTicks + Math.max(0, world.tick - row.tick - 1)) / clock.tickHz) * row.rate >= seconds) continue;
-        const retryPour = !recovered && key === POUR_KEY && row.id === POUR_KEY && row.kind === "sound" &&
-          row.loop && world.mode === "live" && canResumeBed !== undefined;
-        waiting.set(key, retryPour ? { ...row, [pourRetry]: true } : row);
+        if (!recovered && key === row.id && physical.has(key) && row.kind === "sound" &&
+            row.loop && world.mode === "live" && canResumeBed !== undefined) retrying.add(row);
+        waiting.set(key, row);
         if (recovered) continue;
         loader.want([row.id]);
         void loader.demand?.(row.id, pieceIndexOf(row));
