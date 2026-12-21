@@ -8,7 +8,7 @@ import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Input
 import { HAND_SIDES } from "../core/world";
 import { helpOnWrist, helpSheetAt } from "../ui/help";
 import { eggDepth } from "./egg";
-import { fingerDepthInFlat, highRollSeat, onExtinguisher, padHalf, skinPoints } from "./grips";
+import { fingerDepthInFlat, highRollSeat, LAMP_CHAIN_HANDLE, onExtinguisher, padHalf, skinPoints } from "./grips";
 import { glassArms, type GlassArms } from "./glass-arms";
 import { glassPush, outlineOf, outlinesMeet, stackLift, type GlassClearance, type StackClearance } from "./felt-outline";
 import { READ_CARD_HOLDS, aimedTurn, closeOnReadCard, bodyTurnInto, chainGripFor, closeLimits, closeLimitsHeld, facesOut, fistOn, flatMidY, isAimed, flatTurnInto, genericGripFor, gripFor, heldAs, isFistOutlined, isFlatCore, isPadded, isPinchOutlined, isWrapped, LEVEL_WAY, levelWayOf, onLevelWay, turnInto, wrapAxis, type Grip } from "./grips";
@@ -46,6 +46,55 @@ const finiteEgg = (q: Quat, half: Vec3): boolean =>
 const CATCH_UP_SHORTER = 0.98;
 /** What the catch-up's step is held under its bar by, metres: the wrist is written in rounded numbers (math.ts, tidy). */
 const CATCH_UP_ROOM_M = 1e-6;
+
+const chainUpright = (real: Quat, grip: Pose): Quat => {
+  const up = rot(real, rot(grip.q, [0, 1, 0]));
+  const axis = cross(up, [0, 1, 0]);
+  const sin = len(axis);
+  return sin > 1e-9 ? qMul(qAxis(norm(axis), Math.atan2(sin, up[1])), real) : up[1] > 0 ? real : qMul(qAxis([1, 0, 0], Math.PI), real);
+};
+
+// The controller reaches the handle but the shortest upright turn can leave the
+// wrist beyond the arm. Intersect its horizontal circle with the arm sphere once
+// at take. Yaw preserves the seat, the cord axis and the height the room reads.
+const chainArm = SLEEVE.upperArmM + SLEEVE.forearmM;
+const chainTurnOnArm = (q: Quat, grip: Vec3, handle: Vec3, shoulder: Vec3): Quat => {
+  const [x, y, z] = sub(handle, shoulder);
+  const [gx, gy, gz] = rot(q, grip);
+  if (Math.hypot(x - gx, y - gy, z - gz) <= chainArm) return q;
+  const span = 2 * Math.hypot(x, z) * Math.hypot(gx, gz);
+  if (span < 1e-12) return q;
+  const reach = chainArm - CATCH_UP_ROOM_M;
+  const cosine = (x * x + z * z + gx * gx + gz * gz + (y - gy) ** 2 - reach * reach) / span;
+  if (cosine > 1) return q;
+  const toward = Math.atan2(x * gz - z * gx, x * gx + z * gz);
+  const yaw = toward - Math.sign(toward) * Math.acos(Math.max(-1, cosine));
+  return qMul(qAxis([0, 1, 0], yaw), q);
+};
+
+// The chord to that turned seat runs through the index knuckle. Approach
+// from the wrist side along the horizontal tangent of the outstretched arm.
+// One projection of the two pinching fingers against the enclosing cylinder,
+// not a pose search. Leave the last step to the seated grip itself.
+const chainApproach = (side: HandSide, curl: FiveFingers, handle: Vec3, shoulder: Vec3,
+  before: Vec3, at: Vec3, q: Quat, target: Vec3, steps: number, most: number): Vec3 => {
+  const tangent = cross([0, 1, 0], sub(target, shoulder));
+  const out = scale(norm(tangent), Math.sign(dot(tangent, sub(target, handle))));
+  if (!len(out)) return at;
+  let shift = 0;
+  for (const f of [0, 1]) for (const point of skinPoints(side, f, curl[f], 0)) {
+    const d = sub(add(at, rot(q, point.at)), handle);
+    if (d[1] < -LAMP_CHAIN_HANDLE.halfHeight - point.skin) continue;
+    const across = d[0] * out[2] - d[2] * out[0];
+    const radius = LAMP_CHAIN_HANDLE.radius + point.skin;
+    if (Math.abs(across) < radius)
+      shift = Math.max(shift, Math.sqrt(radius * radius - across * across) - dot(d, out));
+  }
+  if (!shift) return at;
+  const next = add(at, scale(out, shift));
+  return dist(next, shoulder) <= chainArm - CATCH_UP_ROOM_M && dist(next, before) <= most - CATCH_UP_ROOM_M &&
+    dist(next, target) <= steps * most - CATCH_UP_ROOM_M ? next : at;
+};
 
 type HandOffset = { d: Vec3; r: number; floorOnly?: true; below?: number; stack?: StackClearance; glass?: GlassClearance; dieLift?: (wrist: Vec3) => number };
 
@@ -1184,6 +1233,13 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     // grip's own, so the pull the room reads is the real wrist's way down. Let go as the room lets go: the pinch under
     // `pinchOff`; the clay hand then catches the real one up (m.lag).
     const pullsNow = port.pulls ? port.pulls(world) : [];
+    const chainShoulder = () => {
+      const lean = world.mode === "live" && input.holds === undefined && input.joints === null &&
+        isBodied(input) && !REACH.on && !BOUND.on && headLean(world, ctx.config);
+      if (!lean) return null;
+      const shoulder = add(shoulderOf(side, ctx.config), lean);
+      return dist(m.real.p, shoulder) <= chainArm ? shoulder : null;
+    };
     if (m.chain) {
       const one = pullsNow.find((x) => x.id === m.chain!.id);
       if (!one || st.holds !== null || inPinch < one.pinchOff || (one.heldBy !== null && one.heldBy !== side)) {
@@ -1195,10 +1251,10 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     if (!m.chain && st.holds === null && !m.recoveryStep && !m.recovering && !m.awaitingOpen)
       for (const one of pullsNow) {
         if (one.heldBy !== null || inPinch < one.pinchOn || dist(st.wrist.p, one.p) > one.grabM) continue;
-        const up = rot(m.real.q, rot(chainGripFor(side).thingInHand.q, [0, 1, 0]));
-        const axis = cross(up, [0, 1, 0]);
-        const sin = len(axis);
-        const q = sin > 1e-9 ? qMul(qAxis(norm(axis), Math.atan2(sin, up[1])), m.real.q) : up[1] > 0 ? m.real.q : qMul(qAxis([1, 0, 0], Math.PI), m.real.q);
+        const grip = chainGripFor(side).thingInHand;
+        const upright = chainUpright(m.real.q, grip);
+        const shoulder = chainShoulder();
+        const q = shoulder ? chainTurnOnArm(upright, grip.p, one.p, shoulder) : upright;
         m.chain = { id: one.id, q: tidyQ(q), realY: m.real.p[1], restY: one.p[1], since: tick, from: [...st.curl] as FiveFingers };
         // (the drawn wrist goes to the handle from where it is)
         m.shown = { p: m.shown?.p ?? st.wrist.p, q: m.shown?.q ?? st.wrist.q, since: tick };
@@ -1225,7 +1281,19 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     // (built.ts, draw.ts read `shown`).
     if (m.shown) {
       const left = Math.max(Math.ceil(dist(m.shown.p, st.wrist.p) / most - 1e-9), blendTicks - (tick - m.shown.since));
-      m.shown = teleported || left <= 1 ? undefined : { p: tidy3(lerp3(m.shown.p, st.wrist.p, 1 / left)), q: tidyQ(qSlerp(m.shown.q, st.wrist.q, 1 / left)), since: m.shown.since };
+      if (teleported || left <= 1) m.shown = undefined;
+      else {
+        const q = tidyQ(qSlerp(m.shown.q, st.wrist.q, 1 / left));
+        let p = lerp3(m.shown.p, st.wrist.p, 1 / left);
+        const shoulder = m.chain && chainShoulder();
+        if (shoulder && dist(st.wrist.p, shoulder) <= chainArm) {
+          const grip = chainGripFor(side).thingInHand;
+          const handle = toRoom(st.wrist, grip.p);
+          if (dist(sub(handle, rot(chainUpright(m.real.q, grip), grip.p)), shoulder) > chainArm)
+            p = chainApproach(side, st.curl, handle, shoulder, m.shown.p, p, q, st.wrist.p, left - 1, most);
+        }
+        m.shown = { p: tidy3(p), q, since: m.shown.since };
+      }
     }
     m.blocked = kept.moved;
     // by whom, on a tick a man holds it back (B2816, 2): the source's wrist's speed over this tick, and its fingers
