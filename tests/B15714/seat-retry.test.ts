@@ -20,6 +20,7 @@ async function seat() {
   const player = sound.parts().player!;
   const master = player.master as FakeGain;
   const opens = () => master.gain.calls.filter(c => c.kind === "ramp" && c.value > 0).length;
+  const native = audio.resume.bind(audio);
   const resume = vi.spyOn(audio, "resume");
   const page = Object.assign(new EventTarget(), { hidden: false });
   const input = new EventTarget();
@@ -37,7 +38,6 @@ async function seat() {
     await settle();
   }
   function delay() {
-    const native = audio.resume.bind(audio);
     let release!: () => void;
     const wait = new Promise<void>(done => { release = done; });
     resume.mockImplementationOnce(() => wait.then(native));
