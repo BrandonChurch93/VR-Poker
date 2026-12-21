@@ -8,17 +8,17 @@
 // on a man that a press would have named. The shop writes neither slice.
 import type { ShowcaseConfig } from "../core/config";
 import { notePat } from "../core/pat-contact";
-import type { HandSide, Inputs, Thing, Vec3, World } from "../core/world";
+import type { HandSide, Inputs, Pose, Thing, Vec3, World } from "../core/world";
 import type { ManName } from "../game/events";
 import { HEAD_GATE_LEAN } from "../hands/head-ball";
 import { add, dot, len, scale, sub } from "../hands/math";
 import { handsTuning } from "../hands/tuning";
 import donnieHead from "../scenes/donnie/built/head.json";
 import { carriedGlassOf, GLASS_ID, mayCarryOn } from "../scenes/table/glasshold";
-import { BOUGHT, kindOf } from "../scenes/table/kinds";
+import { BOUGHT, hasKind, kindOf } from "../scenes/table/kinds";
 import { eyesOf } from "../scenes/table/layout";
 import { isOpen, mouthPointOf, POUR } from "../scenes/table/pour";
-import { throwOf } from "../scenes/table/queries";
+import { FAN_ID, grabbable, gripPointOf, HAND, isMans, reachOf, throwOf } from "../scenes/table/queries";
 import { keysPressed, newKeysOn, type KeysOn } from "./boomkeys";
 import { deckPlaying, deliveredDeck, previewDeck } from "./decks";
 import { isManName, secondsToTicks } from "./catalog";
@@ -26,7 +26,7 @@ import { grownPatchAt, hairAt, salsPartAt, toAnotherPart, vincePatchAt } from ".
 import { DONNIE_PATCH, SAL_PATCH, VINCE_PATCH, type ClippersZone, type HandOnManAction, type ItemUseAction } from "./items";
 import { orderUidOfThing, type LooseShopItem } from "./buying";
 import { lensOf, manInLens } from "./printpicture";
-import { HELD_AT_AXIS, insideASolid } from "../scenes/table/things";
+import { HELD_AT_AXIS, insideASolid, thingById } from "../scenes/table/things";
 import { rocketBottle } from "../scenes/table/rocket-bottle";
 import { flightStaysOverTheTop, launchPartAvailable, rocketBusy, ROCKET_FLIGHT } from "./rocket";
 import { manInStream, nozzleOf, SPRAY_EMIT_SECONDS, STREAM, streamRead } from "./stream";
@@ -2132,7 +2132,7 @@ export const grabsHeard = (world: Readonly<World>, tick: number, tickHz: number,
         const own = ownThingAt(world, real, HAND_LENGTH_M);
         if (closedOnCarriedGlass(world, real, own === null ? Infinity : dist(real, own.p), tick)?.glass !== best) best = null;
       }
-      if (best) hear(best, mansGlass(best)!);
+      if (best && !glassBlocked(world, best, st.wrist, tick)) hear(best, mansGlass(best)!);
     }
     mem.heldWas[side] = holds;
   }
@@ -2226,4 +2226,19 @@ export const noisesHeard = (world: Readonly<World>, tick: number, tickHz: number
   }
   for (const id of mem.cans.keys()) if (!seen.has(id)) mem.cans.delete(id);
   return out;
+};
+
+// A wrist near the glass must not undo sayGrabbed's nearer-object veto.
+// Keep the wrist-only rule outside the table's grip range and on partial snapshots.
+const glassBlocked = (world: Readonly<World>, glass: Thing, wrist: Pose, tick: number): boolean => {
+  const things = world.things;
+  if (glass.where !== "table" || glass.heldBy !== null || glass.data?.path || carriedGlassOf(world, glass, tick)) return false;
+  if (!Array.isArray(things.happened) || things.happened.some(r => r?.what === "grabbed" && r.id === glass.id)) return false;
+  const rotation = (q: unknown) => Array.isArray(q) && q.length === 4 && q.every(Number.isFinite);
+  if (!rotation(wrist.q) || !things.list.every(t => t?.data && hasKind(t.kind) && isPlace(t.p) && rotation(t.q))) return false;
+  const point = gripPointOf(wrist);
+  const gap = reachOf(glass, point);
+  if (gap > HAND.grabRadiusM) return false;
+  return grabbable(things, point).some(g =>
+    g.distance < gap && (g.id === FAN_ID || !isMans(thingById(things, g.id))));
 };
