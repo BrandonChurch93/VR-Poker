@@ -100,13 +100,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 21, 2026, 11:11 AM MT
+- Tick: Dec 21, 2026, 11:13 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 358 h 42 min (open); phase 4 358 h 42 min (open); phase 5 358 h 42 min (open); phase 6 133 h 57 min (open); phase 7 133 h 57 min (open).
-- Last status: Dec 21, 2026, 10:40 AM MT, 32 minutes ago (between 60 and 60 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 358 h 43 min (open); phase 4 358 h 43 min (open); phase 5 358 h 43 min (open); phase 6 133 h 59 min (open); phase 7 133 h 59 min (open).
+- Last status: Dec 21, 2026, 10:40 AM MT, 33 minutes ago (between 60 and 60 minutes apart).
 
 ## Phases
 
@@ -177,6 +177,8 @@ Dec 16, 3:33 AM MT, MEASURED at b36a6909d on the gameplay branch. 1,716 built an
 Dec 15, 9:47 PM MT. MEASURED from the 1,838 individual rows in stage 72b620913: 37 Sal, 85 Vince, 72 Donnie, 4 player hands and 101 sound still marked stand-in. The entries include action and audio work and entries that need real proof before their state changes. No line is made built for being silent. Do not use this list as a quality score or as confirmation of a working full night.
 
 ## Sound
+
+- Dec 21, 11:12:10 AM MT. B16851, ledger call 847, Donnie F1.41 take 1, "[muffled] Ugh." MEASURED: [receipt, measurement and rejected take](https://github.com/BrandonChurch93/VR-Poker/blob/4851aa9b192a616ac065300b3a28b92e9e27c8cf/audio/records/talk.F1.41.md). Original Donnie, 14 characters, eleven_v4 sent and named in history, no settings requested. Planned 7, charged 6 by header and history. Account 52,060 twice. Total 25,439/26,400, 961 left and 560 to the independent 25,999 stop. 847 closed, no ledger faults, old 846 unchanged; 338089 bytes, SHA256 e707414795b689d2d6e4c9208e69bf2e5fba4d2ee47744625d30346ae58cb465. Source 2.160 s PCM48 mono, 207404 bytes, SHA256 f37cb4d355ed87db58fdad38d6dbe5230dc247c5e5783ee1f2a71f0d29e45db4. 1.98 s candidate failed: 0.61 and 0.56 s bursts, 0.50 s apart. No kept cut, no shipping, no retry. STATED small.en one groan, medium.en two. UNKNOWN sound to a listener. Possible single alternate after all first takes, only with fresh authorization.
 
 - Dec 21, 11:10:01 AM MT. B16848, ledger call 846, Donnie F1.38 take 1, "[impressed] Whew." MEASURED: [receipt and tone check](https://github.com/BrandonChurch93/VR-Poker/blob/b6ffe17efe6caf9a9a55df12acf90d7b371cb27d/audio/records/talk.F1.38.md), 17 characters, original Donnie, eleven_v4 sent and in history. No settings requested. Planned 8, header and history 7. Account reads 52,067 twice. 25,433/26,400, 967 left and 566 to the separate 25,999 stop. 846 closed, no faults, 337322 bytes, SHA256 7f163df7e0673aa5ae86f88570586dd43947057d67b6283441eccb54c859a5d9, old 845 bytes unchanged. Source mono PCM48, 1.04 s, -6.1 dBTP and -18.4 LUFS. Cut 0.03 to 1.03 s, 48000 samples, one burst of 0.64 s. Cut SHA256 d1e589c1167d1797fe06aa78aab68f30e5740c092823a0bf1ee28bd449aaab33. STATED: both transcribers returned Whew. A pitch sweep to 442 Hz with harmonics is consistent with a vocal glide. UNKNOWN whether it is the required low whistle. Keep for listening, not approved or installed. No second take on this evidence.
 
@@ -774,6 +776,8 @@ none
 
 ## Running jobs
 
+- Dec 21, 11:14 MT. B16851 closed and independently verified, estimate 60/120 s to save. B16852 next F1.42 (first only, after this checkpoint, no more than 7 planned). B16853 stage the combined development proof with the paid switch closed, estimate 120/240 s for join. B16849 3/3 ended, reachable skin not grey hair. B16850 1/3 180/360 s real seat captures.
+
 - Dec 21, 11:12 MT. B16848 receipt closed, B16843/B16842 3 of 3 ended. [B16847](https://github.com/BrandonChurch93/VR-Poker/commit/60da08ded27652806b7dd218ad3ead0fb03b08b0) dry sample private only. B16849 real desktop clipper handling, second start harness parse failed, third measuring tool pose. B16850 capture of a real tonic purchase and subsequent hand, requested by 11:34, cap 3 starts. Lead 60/120 s receipt checkpoint; then one F1.41 under B4173 with original buyer only. Development integration not a main or public game release.
 
 - Dec 21, 11:09 MT. B16844 reconciled and closed. [B16833](https://github.com/BrandonChurch93/VR-Poker/commit/9539e5dbf44c054c9aca3ec61cc2f10b7ed36a33) closed 3/3, tsc clean, 112/112 on 843 rows, not the advancing recording branch. [B16840](https://github.com/BrandonChurch93/VR-Poker/tree/58f9ed786422ce49cb1455f7cd327815e30e27ca/tests/B16840) 3/3 ended; [B16845](https://github.com/BrandonChurch93/VR-Poker/commit/ce32186b16ec71db922843bfa9f87496ffde4942) 3/3 ended, paired review archive SHA256 27130f7b558cb19ad54f0ca8d6b5535b580ce01aabc64898e6d7d41e54c0bab8. B16843 2/3 red at 72 vs 83 ticks and 8/255 unexpected jaw, implementing (16/32 min). B16842 scoped pointer test #3. B16847 private dry cut sampler, setup 90/180 s ended, assembler 3/6 min. Lead journal 60/120 s before B16848 F1.38. No release.
@@ -918,6 +922,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 [Earlier push log: Volume 3](journal/PROGRESS-1021-1165.md#push-log).
 
 ## Session log
+
+- Dec 21, 11:14 MT. Verified 15 detached image hashes, 14 configured names and all 16 blob IDs on approved tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. Ticked clock, checked actual recording branch, ledger prefix, WAV, service header and history. Next status about 11:40 MT. Rejected 41; keep all other work moving.
 
 - Dec 21, 11:03 MT. All 15 detached manifest hashes and all 14 configured names checked. 1170 last delivery 10:40:11 MT, next about 11:40 MT. Rechecked the Partner approval, recording branch, model, charge, source, cut and appended ledger. Preparing append-only tests, gate report and actual dual-codec playback. Checkpoint, not a status.
 
