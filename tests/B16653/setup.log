@@ -1,0 +1,39 @@
+B16653 setup 180/360 s +2GiB above 5GiB
+2026-12-21T08:45:04,420340498-07:00
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11914915840 14212886528  46% /
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+e27a293fcc0c04f83f1c93a389ab872c98a82fac	refs/heads/agent/dart-draw-B16644
+Preparing worktree (new branch 'agent/kept-return-B16653')
+e27a293fcc0c04f83f1c93a389ab872c98a82fac
+0bc559a332576b6a4ab6003dc9849e762be1ed36
+## agent/kept-return-B16653
+5179
+100644 blob 7dabe6613da286afc9e3291ea4d0a08e75b0b0a6	src/shop/draw3d.ts
+100644 blob fb454d29426593f2be13256ef92ebddb35d47745	src/shop/kept.ts
+100644 blob e99965bd859c7f1f4e6ecd883c482b8575a18953	src/shop/vincekeeps.ts
+100644 blob 5e37bb089235915b81d6ea3201708564e0c94967	tests/shop.onecopy.test.ts
+100644 blob 8620a371c869cb1eee458ab07e81998bd133f418	tests/shop.vincekeeps.test.ts
+v20.20.2
+10.8.2
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 12228378624 13899423744  47% /
+646M	.
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 12594733056 13533069312  49% /
+2026-12-21T08:45:11,565481032-07:00
+exit=0
