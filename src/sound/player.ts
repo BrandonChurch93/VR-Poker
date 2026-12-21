@@ -1503,6 +1503,25 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
         }
       }
       retireExpiredGap(log, tick, limit);
+      // A trusted retry can run a scheduled reply before another draw. It has
+      // no audible word to protect yet. Only withdraw it if this occurrence
+      // ended on the game clock or an unread row already takes it back.
+      // Leave the cursor alone: the replacement still owns its first sample.
+      for (const [key, v] of keyed) {
+        if (!deferredReply.has(v) || v.startedAt <= audio.currentTime + 1e-9) continue;
+        const held = heldSpeech.get(v.row);
+        let stale = held !== undefined && tick > held.end;
+        for (let i = cursor; !stale && i < limit; i++) {
+          const next = log[i];
+          if (next.key !== key) continue;
+          stale = (next.action === "stop" && next.id === v.row.id) ||
+            (next.action === "play" && next.kind === "line" && !next.loop && next.tick > v.row.tick);
+        }
+        if (stale) {
+          end(v, 0);
+          drop(v);
+        }
+      }
     }
     // Natural speech ends have no stop row. Retire expired voices before the next trusted press.
     if (log === events) for (const [key, v] of keyed) {

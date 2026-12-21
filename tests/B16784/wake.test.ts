@@ -69,7 +69,7 @@ async function seat(freeze = due + 1) {
     expect(await visibility.visibility.retryStart()).toBe(true);
     expect(audio.state).toBe("running");
   }
-  return { old, audio, files, play, stop, sync, deny, wake };
+  return { old, audio, files, play, stop, sync, deny, wake, show: () => visibility.visibility(false) };
 }
 
 for (const reason of ["stop", "replace", "silent", "natural"] as const) {
@@ -130,7 +130,8 @@ it("does not retire a started held word on the frozen clock", async () => {
 
 it("normal running cancellation still removes the pending reply", async () => {
   const s = await seat();
-  await s.wake();
+  expect(await s.show()).toBe(true);
+  expect(s.audio.state).toBe("running");
   s.stop(due + 2);
   s.sync(due + 2);
   expect(s.old.stopped).toBe((due + 2) / hz);
