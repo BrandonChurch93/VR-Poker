@@ -139,7 +139,10 @@ export const rideOf = (
   if (rideM.vince_toothpickBite) {
     const jaw = Math.min(1, Math.max(0, shapes.jawOpen ?? 0));
     const stretch = Math.min(shapes.mouthStretchLeft ?? 0, shapes.mouthStretchRight ?? 0);
-    const t = Math.max(0, Math.min(1, stretch / 0.45));
+    // F1.29 stretches both corners without smiling. Only release for
+    // the shared part of the laugh's 1.00 smile and 0.45 stretch.
+    const smile = Math.min(shapes.mouthSmileLeft ?? 0, shapes.mouthSmileRight ?? 0);
+    const t = Math.max(0, Math.min(1, stretch / 0.45, smile));
     const release = Math.min(1, t * 10);
     const bow = 4 * t * (1 - t);
     const held = jaw * (1 - release);
