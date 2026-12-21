@@ -680,8 +680,8 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
    * told its end, so neither waits for a later update of the page; this is kept for the same man's next line.
    */
   const stopLater = new Map<string, { v: Voice; at: number; fade: number; written: object }>();
-  // B16775. A file hold, not a same-key tail or a late seek. Keep only the identity of
-  // this performance: the same script entry can be said again in another exchange.
+  // A file hold or a verified continuation of that hold, never an ordinary tail
+  // or a late seek. The same script entry can be said again in another exchange.
   let heldSpeech = new WeakMap<SoundEvent, { raised: number; moment: string; end: number }>();
   const deferredReply = new WeakSet<Voice>();
   const speech = (row: SoundEvent, world: Readonly<World>) => {
@@ -690,31 +690,45 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
     return world.talk?.speaking?.find(l => l.lineId === row.id && l.startTick === row.tick &&
       l.speaker === man && l.what === "line" && !l.notLoaded && l.cutTick === null);
   };
-  // Only adjacent, originally separate spoken turns of one sequence. The next file can
-  // begin under the last word if its own first word still clears it. A stall or a late
-  // second decode may already have spent the gap: use the audio clock at actual start.
-  const replyTicks = (row: SoundEvent, world: Readonly<World>, now: number, duration: number) => {
+  // Only adjacent, originally separate spoken turns of one performance. The
+  // predecessor must actually be sounding, not merely scheduled or waiting.
+  const predecessor = (row: SoundEvent, world: Readonly<World>, now: number, same: boolean) => {
     const next = speech(row, world);
-    if (!next?.momentId || next.setOffTick === undefined) return 0;
+    if (!next?.momentId || next.setOffTick === undefined) return;
     const m = MOMENT.get(next.momentId);
-    if (m?.play !== "sequence") return 0;
+    if (m?.play !== "sequence") return;
     const i = m.entries.findIndex(e => e.id === row.id && e.speaker === next.speaker);
-    if (i < 1 || m.entries[i].kind !== "line" || ["cuts in", "under the line"].includes(m.entries[i].lands)) return 0;
+    if (i < 1 || m.entries[i].kind !== "line" || ["cuts in", "under the line"].includes(m.entries[i].lands)) return;
     const prior = m.entries[i - 1];
-    if (prior.kind !== "line" || prior.speaker === next.speaker) return 0;
+    if (prior.kind !== "line" || (prior.speaker === next.speaker) !== same) return;
     const key = "line:" + prior.speaker, v = keyed.get(key);
     if (!v || v.row.id !== prior.id || v.behindTicks <= 0 || v.into !== 0 || v.startedAt > now ||
-        v.endsAt <= now || stopLater.get(key)?.v === v) return 0;
+        v.endsAt <= now || stopLater.get(key)?.v === v) return;
     const held = heldSpeech.get(v.row);
-    if (!held || held.raised !== next.setOffTick || held.moment !== m.id || held.end > row.tick) return 0;
+    if (!held || held.raised !== next.setOffTick || held.moment !== m.id || held.end > row.tick) return;
     const a = loader.lineTiming?.(v.row.id), b = loader.lineTiming?.(row.id);
-    if (!a?.passed || !b?.passed || !a.words.length || !b.words.length) return 0;
+    if (!a?.passed || !b?.passed || !a.words.length || !b.words.length) return;
     const last = a.words[a.words.length - 1].end, first = b.words[0].start;
-    const place = now - v.startedAt;
-    if (!(last <= v.endsAt - v.startedAt + 1e-9 && first >= 0 && first < duration &&
-          last <= (row.tick - v.row.tick) / clock.tickHz + first && last > place + first)) return 0;
+    if (!(last <= v.endsAt - v.startedAt + 1e-9 && first >= 0 &&
+          last <= (row.tick - v.row.tick) / clock.tickHz + first)) return;
+    return { a, b, last, first, place: now - v.startedAt, identity: { ...held, end: next.endTick } };
+  };
+  // The next file can begin under the last word if its own first word still
+  // clears it. Recheck the audio clock at actual start, after any file wait.
+  const replyTicks = (row: SoundEvent, world: Readonly<World>, now: number, duration: number, old?: Voice) => {
+    const link = predecessor(row, world, now, false);
+    if (!link) return 0;
+    const { a, b, last, first, place, identity } = link;
+    // A grouped draw may not yet have swept this speaker's expired first turn.
+    if (old) {
+      const prior = heldSpeech.get(old.row);
+      if (!prior || prior.raised !== identity.raised || prior.moment !== identity.moment) return 0;
+    }
+    if (!(first < duration && last > place + first)) return 0;
     if (!a.words.some(x => b.words.some(y => x.start < place + y.end && x.end > place + y.start))) return 0;
-    return Math.ceil((last - place - first) * clock.tickHz - 1e-6);
+    const wait = Math.ceil((last - place - first) * clock.tickHz - 1e-6);
+    if (wait > 0) heldSpeech.set(row, identity);
+    return wait;
   };
   /** The rows of the talk whose later lines have been asked for: the row, and the night's tick of the last asking. */
   const rowAsked = new Map<string, number>();
@@ -1060,8 +1074,9 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
     const before0 = row.key !== null ? keyed.get(row.key) : undefined;
     const cut0 = row.key !== null ? stopLater.get(row.key) : undefined;
     const putOff = notBeforeAudio !== undefined && !row.loop && into === 0 && before0 !== undefined && cut0 !== undefined && cut0.v === before0 && (notBeforeAudio - now) * clock.tickHz > 1e-6;
-    const reply = row.kind === "line" && !before0 && into === 0 && bookmark === undefined
-      ? replyTicks(row, world, now, buffer.duration) : 0;
+    const reply = row.kind === "line" && (!before0 || before0.endsAt <= now) && into === 0 && bookmark === undefined
+      ? replyTicks(row, world, now, buffer.duration, before0) : 0;
+    if (reply && before0) drop(before0);
     const startAt = putOff ? notBeforeAudio : radioAt + reply / clock.tickHz;
     if (putOff || reply) endsAt = startAt + buffer.duration / Math.max(row.rate, 1e-6);
     // A sound that starts inside its file comes in over a short fade, so that it does not start on a step.
@@ -1187,6 +1202,10 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
           }
         }
         if (wait > 0) {
+          // Keep the existing tail wait exactly as written. Remember its cause
+          // while the live speaking slice still identifies the incoming row.
+          const link = !late && predecessor(row, world, audio.currentTime, true);
+          if (link) heldSpeech.set(row, link.identity);
           countUnheard(waiting.get(row.key), row, "another row took its key");
           waiting.set(row.key, row);
           notBefore.set(row.key, worldTick + wait);
