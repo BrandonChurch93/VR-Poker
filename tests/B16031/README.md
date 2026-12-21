@@ -18,3 +18,44 @@ Prep 1.307 s (15/30 s), previously verified external archive copy rechecked 15/1
 
     export VRPOKER_REFERENCE_COPY="$PWD/out/work/B16013/approved" NO_COLOR=1 NODE_OPTIONS=--max-old-space-size=1536
     node_modules/.bin/vitest run --project unit tests/B16031/idle-retry.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose
+
+## Attempt 2 · quiet live draw
+
+[Product diff](https://github.com/BrandonChurch93/VR-Poker/commit/8879f6dfddcb3384914ec9f87ba95dc339c997d2), tree 8efd8f5a8eb732e862b6c7455b4de8ea567ee989, direct child of R. This evidence branch does not include the product change. The invocation used the product files with the unchanged [fixture](idle-retry.test.ts) from 0ba67372daab0ce0db100e1e812494664645f15d present only in the working tree. [Combined output](green.txt), SHA-256 5afebab928385f0e5edd0230c1cf80feba40f23994a6f11430d024f267d1b1c8.
+
+| File | Git blob | Result |
+|---|---|---|
+| tests/B16031/idle-retry.test.ts | 8e6d018cb23157615b86b2ba769ab7b73f207c81 | 9 passed |
+| tests/talk.reask.test.ts | fd826454adb96321035b45aee44d5ab836df145b | 13 passed |
+| tests/talk.wordlesswants.test.ts | d8cb20c36cdf72ea527fc5f052ea8b794666d33e | 1 passed, 6 excluded by filter |
+
+The one B11507 case exercises the page-want contract on Donnie's pour. Other reader, story and whole-night cases were not selected; talk.wordlesswire was not invoked. No retries. The live F1.20 case now has one additional Opus request at 1000 ms, one decode, one start at the original tick 81, not silent. No new requests in none, capture, stood, nightOver or reset. Serial: G3.07 then F1.20, maximum one at a time. The cap control exhausted the file by explicit demands before the gesture, not three autonomous idle attempts.
+
+### Command and limits
+
+Node v20.20.2, Vitest 4.1.12. Before launch: external reference copy rechecked 15/15, 8.9 GiB disk free, 7342096 kB memory available, no competing node/chrome/ffmpeg/blender. Preparation estimate/ceiling 15/30 s; branch and input materialization 0.304 s, copy verification 0.203 s. Group 60/120 s; start 2026-12-21 09:10:56 UTC, wall 15.736 s, Vitest duration 13.59 s, tests 8.16 s, exit 0, PGID 14564 gone.
+
+```bash
+set -eo pipefail
+export VRPOKER_REFERENCE_COPY="$PWD/out/work/B16013/approved" NO_COLOR=1 NODE_OPTIONS=--max-old-space-size=1536
+python -c '
+import subprocess,os,time,sys,signal
+t=time.monotonic()
+print(time.strftime("%F %T UTC",time.gmtime()),flush=True)
+p=subprocess.Popen(sys.argv[1:],start_new_session=True)
+try: s=p.wait(timeout=120)
+except subprocess.TimeoutExpired:
+ os.killpg(p.pid,signal.SIGKILL);p.wait();s=124
+print("wall %.3fs status %d PGID %d"%(time.monotonic()-t,s,p.pid))
+try: os.killpg(p.pid,0);print("still present")
+except ProcessLookupError: print("gone")
+sys.exit(s)
+' node_modules/.bin/vitest run --project unit tests/B16031/idle-retry.test.ts tests/talk.reask.test.ts tests/talk.wordlesswants.test.ts -t "idle after lost F1.20, radio loaded:|B12440|the page's wants: the file is asked for while the want is held" --maxWorkers=1 --retry=0 --no-cache --reporter=verbose 2>&1 | tee /tmp/b16031-2.log
+```
+
+### Static review, not additional test results
+
+- [The reader](https://github.com/BrandonChurch93/VR-Poker/blob/8879f6dfddcb3384914ec9f87ba95dc339c997d2/src/core/systems.ts#L61) supplies [deduplicated current wordless IDs](https://github.com/BrandonChurch93/VR-Poker/blob/8879f6dfddcb3384914ec9f87ba95dc339c997d2/src/faces/wordless.ts#L285-L293). [pageWants](https://github.com/BrandonChurch93/VR-Poker/blob/8879f6dfddcb3384914ec9f87ba95dc339c997d2/src/sound/wants.ts#L52-L68) completes both pendingLine loops before pendingSound. [Draw](https://github.com/BrandonChurch93/VR-Poker/blob/8879f6dfddcb3384914ec9f87ba95dc339c997d2/src/sound/index.ts#L242-L278) appends A2 first, then counts every waiting gesture it appends. The resident reader does not reorder the array. For A A2 entries and G gestures the starting index is (A + G) − G = A. Gesture order within that suffix need not be stable: [takeAgain](https://github.com/BrandonChurch93/VR-Poker/blob/8879f6dfddcb3384914ec9f87ba95dc339c997d2/src/sound/loader.ts#L447-L458) selects in failure order.
+- [retryGesture](https://github.com/BrandonChurch93/VR-Poker/blob/8879f6dfddcb3384914ec9f87ba95dc339c997d2/src/sound/loader.ts#L1236-L1254) excludes firstLoad=false per candidate, without shifting the boundary. It trusts suffix membership, not an F1 prefix. A future interleaving such as gesture, A2, gesture could omit the first gesture and admit a failed eligible A2. A different reader returning speech IDs would also violate the assumption. Neither is the current production path.
+- Speech exclusion is conservative resource priority, not an audibility requirement. It avoids taking the shared retry latch during active talk even if the voice is already buffered. It cannot reserve the latch for speech that starts later. [Ordinary rows](https://github.com/BrandonChurch93/VR-Poker/blob/8879f6dfddcb3384914ec9f87ba95dc339c997d2/src/faces/wordless.ts#L425-L458) need a quiet gap and no other wordless sound. A live wordless sound alone does not block preparation of another. [F1.27](https://github.com/BrandonChurch93/VR-Poker/blob/8879f6dfddcb3384914ec9f87ba95dc339c997d2/src/faces/wordless.ts#L390-L400) specifically needs the story still speaking. This new path cannot recover it during that speech; existing resident reads, fetched-file wants and normal retries still operate. A held ID after the story ends may be too late to help.
+- A draw does not retain IDs or schedule a timer. A transfer already underway can outlast the window and consume bandwidth; it cannot restamp the original event. A final eligible draw can spend an ask without a usable future start. No dedicated dynamic proof here for expiry in flight, multiple simultaneous gestures, active speech, stale unrelated retry entries, or repeated failures driven solely by the new method. Controlled transport and device, not a listener or real-network trial.

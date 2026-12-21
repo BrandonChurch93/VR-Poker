@@ -1,0 +1,71 @@
+2026-12-21 09:10:56 UTC
+
+ RUN  v4.1.12 /home/user/workspace/grunt
+
+ ↓ |unit| tests/talk.wordlesswants.test.ts > the page asks for a wordless sound's file while the man waits to make it (night.first, seed 8, the pouring hand) > the faces' reader: Donnie's want of F1.45 is held from the pour to the tick the sound starts, and only then; reading it changes nothing
+ ✓ |unit| tests/talk.wordlesswants.test.ts > the page asks for a wordless sound's file while the man waits to make it (night.first, seed 8, the pouring hand) > the page's wants: the file is asked for while the want is held and the file is fetched; not before the pour, not when loaded, waiting, missing or failed, not with no reader given 6966ms
+ ↓ |unit| tests/talk.wordlesswants.test.ts > the page asks for a wordless sound's file while the man waits to make it (night.first, seed 8, the pouring hand) > the page, x1, x4 and x10: every wordless sound of the night has its file loaded when its row is read and starts on that tick, from its start; nothing skipped, nothing never started
+ ↓ |unit| tests/talk.wordlesswants.test.ts > the page asks for a wordless sound's file while the man waits to make it (night.first, seed 8, the pouring hand) > the control, x1, no reader handed in: the fault is still seen there, and nothing else of the page's night differs
+ ↓ |unit| tests/talk.wordlesswants.test.ts > a sound under a story, and the older two wants as the control (night.first, seed 11, the made-up player) > the faces' reader under a story: the sound is wanted from the tick after the story's start to the tick before it starts, with no gap, and not once it has started
+ ↓ |unit| tests/talk.wordlesswants.test.ts > a sound under a story, and the older two wants as the control (night.first, seed 11, the made-up player) > with the reader: the sound's file is decoded and it starts on the tick its row is read, while the story still sounds; the story's row fares the same without
+ ↓ |unit| tests/talk.wordlesswants.test.ts > a sound under a story, and the older two wants as the control (night.first, seed 11, the made-up player) > the older two wants stay the control they were: a reader handed to them is not used, and the sound is still read with its file not decoded
+ ✓ |unit| tests/talk.reask.test.ts > a failed file is asked again when its wait is over, though no load of the background has ended (B12440, F5a) > the opening's line failed once: not asked before its wait; at the first frame after it, asked once more and here, the background still on its way 9ms
+ ✓ |unit| tests/talk.reask.test.ts > a failed file is asked again when its wait is over, though no load of the background has ended (B12440, F5a) > it fails every time: three asks in all, a second and then four apart, and no more, however many frames follow 4ms
+ ✓ |unit| tests/talk.reask.test.ts > a failed file is asked again when its wait is over, though no load of the background has ended (B12440, F5a) > two lines failed: asked again one at a time; the second waits for the first to land, whatever frames come 6ms
+ ✓ |unit| tests/talk.reask.test.ts > a failed file is asked again when its wait is over, though no load of the background has ended (B12440, F5a) > a line is being fetched on demand (it is being said): no failed file is asked again by a frame meanwhile; it is asked when the demand ends 6ms
+ ✓ |unit| tests/talk.reask.test.ts > a failed file is asked again when its wait is over, though no load of the background has ended (B12440, F5a) > the failed line is itself demanded: asked once by the demand, and no frame asks it or another failed file beside it 3ms
+ ✓ |unit| tests/talk.reask.test.ts > a failed file is asked again when its wait is over, though no load of the background has ended (B12440, F5a) > two lines of one shared pack, the pack failed under both: one more ask of the pack serves both, with all four places of the background taken 6ms
+ ✓ |unit| tests/talk.reask.test.ts > a failed file is asked again when its wait is over, though no load of the background has ended (B12440, F5a) > two lines of one shared pack that never comes: each line three asks and given up, never two asked again at once, never sooner than a second after a failure 10ms
+ ✓ |unit| tests/talk.reask.test.ts > a failed file is asked again when its wait is over, though no load of the background has ended (B12440, F5a) > the page's own want: the radio's piece, wanted on every frame while its file is on its way, is where the failed line is asked again; the piece let go later is not fetched by it 5ms
+ ✓ |unit| tests/talk.reask.test.ts > a failed file is asked again when its wait is over, though no load of the background has ended (B12440, F5a) > demands one after the other without a pause: the failed file waits for the end of one demand, not for the end of all 6ms
+ ✓ |unit| tests/talk.reask.test.ts > a failed file is asked again when its wait is over, though no load of the background has ended (B12440, F5a) > the page is let go while a failed file asked again is on its way: no frame asks anything more, nor does its landing 2ms
+ ✓ |unit| tests/talk.reask.test.ts > a failed file is asked again when its wait is over, though no load of the background has ended (B12440, F5a) > nothing failed: a frame's want asks nothing, at any time 3ms
+ ✓ |unit| tests/talk.reask.test.ts > a failed file is asked again when its wait is over, though no load of the background has ended (B12440, F5a) > the page was let go (shut, or put away by the browser): a frame's want asks nothing, though the wait is long over 2ms
+ ✓ |unit| tests/talk.reask.test.ts > a failed file is asked again when its wait is over, though no load of the background has ended (B12440, F5a) > the loading not begun (the page before its first view): a frame asks nothing, and the failed file is asked again once it has begun 11ms
+stdout | tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: direct
+{"mode":"direct","first":81,"most":1,"result":{"state":"loaded","opus":[0,0,1000],"mp3":[0,0],"decodes":1,"starts":1,"silent":false,"requests":1,"failed":1},"other":[]}
+
+stdout | tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: none
+{"mode":"none","first":81,"most":0,"result":{"state":"waiting","opus":[0,0],"mp3":[0,0],"decodes":0,"starts":0,"silent":false,"requests":0,"failed":1},"other":[]}
+
+stdout | tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: capture
+{"mode":"capture","first":81,"most":0,"result":{"state":"waiting","opus":[0,0],"mp3":[0,0],"decodes":0,"starts":0,"silent":false,"requests":0,"failed":1},"other":[]}
+
+stdout | tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: stood
+{"mode":"stood","first":81,"most":0,"result":{"state":"waiting","opus":[0,0],"mp3":[0,0],"decodes":0,"starts":0,"silent":true,"requests":0,"failed":1},"other":[]}
+
+stdout | tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: nightOver
+{"mode":"nightOver","first":81,"most":0,"result":{"state":"waiting","opus":[0,0],"mp3":[0,0],"decodes":0,"starts":0,"silent":true,"requests":0,"failed":1},"other":[]}
+
+stdout | tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: reset
+{"mode":"reset","first":81,"most":0,"result":{"state":"waiting","opus":[0,0],"mp3":[0,0],"decodes":0,"starts":0,"silent":true,"requests":0,"failed":1},"other":[]}
+
+stdout | tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: serial
+{"mode":"serial","first":81,"most":1,"result":{"state":"loaded","opus":[0,0,1100],"mp3":[0,0],"decodes":1,"starts":1,"silent":false,"requests":2,"failed":2},"other":[0,0,1000]}
+
+ ✓ |unit| tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: direct 848ms
+ ✓ |unit| tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: none 23ms
+ ✓ |unit| tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: capture 20ms
+ ✓ |unit| tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: stood 15ms
+ ✓ |unit| tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: nightOver 19ms
+ ✓ |unit| tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: reset 15ms
+stderr | tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: cap
+VR Poker sound: audio/opus/voice/F1.20.ogg failed to load (no pack gave it: a pack or the list of packs did not come, or the file is in no pack), asked 3 times: the game goes on without F1.20
+
+stdout | tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: cap
+{"mode":"cap","first":651,"most":0,"result":{"state":"failed","opus":[0,0,1000,5000],"mp3":[0,0,1000,5000],"decodes":0,"starts":0,"silent":false,"requests":4,"failed":3},"other":[]}
+
+stdout | tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: live
+{"mode":"live","first":81,"most":1,"result":{"state":"loaded","opus":[0,0,1000],"mp3":[0,0],"decodes":1,"starts":1,"silent":false,"requests":1,"failed":1},"other":[]}
+
+ ✓ |unit| tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: serial 72ms
+ ✓ |unit| tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: cap 29ms
+ ✓ |unit| tests/B16031/idle-retry.test.ts > idle after lost F1.20, radio loaded: live 35ms
+
+ Test Files  3 passed (3)
+      Tests  23 passed | 6 skipped (29)
+   Start at  09:10:58
+   Duration  13.59s (transform 3.16s, setup 0ms, import 4.90s, tests 8.16s, environment 0ms)
+
+wall 15.736s status 0 PGID 14564
+gone
