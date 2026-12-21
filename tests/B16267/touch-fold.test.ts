@@ -247,7 +247,7 @@ it("an accepted physical five-card fold frees the short ten for the camera price
   const receipts = w.shop.bought.filter(b => b.uid === uid);
   const made = w.things.list.filter(t => t.id === uid);
   const referee = n.set.game.night()!.result().refereeProblems;
-  notice("outcome", { frames, uid, ids, offer: ten.id, short, released, fold, debits, held, takes, serve, delivered,
+  notice("outcome", { frames, uid, ids, offer: ten.id, short, released, fold, debits, everHeld: held, takes, serve, delivered,
     receipts, made: made.map(t => [t.id, t.kind, t.where]), next, terminal, givenBack: shop.givenBack,
     referee, ...stats() });
   expect(debits).toMatchObject([{ dollars: 40, stacks: 4, to: "house" }]);
