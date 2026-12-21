@@ -1,0 +1,40 @@
+B16245 #2 sequential mixes 75s estimate 150s KILL
+2026-12-21T10:58:42.459467268Z
+  PID  PGID
+ 6974  6973
+15
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9760153600 16367648768  38% /
+before {
+  product: '911f0c7021b8b5ec18be237d6a26a807bfb97c06',
+  tree: '3d74b2a4ca653951715f972e691313f38a4ea0ed',
+  freeBytes: 16355618816,
+  positions: [ '0,1.2,0.9' ],
+  orientations: 86,
+  clipFrom: 444,
+  activeTicks: 138,
+  ticks: 228
+}
+VR-Poker-E1.20-before.wav 3e7f51034cf0e8edae5b3558ad51efa027262687ee0c5b86cf6c8cbe48ceb33b 912451a65f195138d83ac661c52b1871587bf0af12cdb2eedcc053051db552ca -18 -1.01
+15
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9772924928 16354877440  38% /
+after {
+  product: 'e8e20de5c9cd705988f09dbd0a09dbe757ca532b',
+  tree: '0ee661fbce0be391466e8241722046b00378454a',
+  freeBytes: 16342888448,
+  positions: [ '0,1.2,0.9' ],
+  orientations: 86,
+  clipFrom: 444,
+  activeTicks: 138,
+  ticks: 228
+}
+VR-Poker-E1.20-after.wav 018995e297c201e145007f6b50905fdbc87889225b27e25218e93be9cd2a67d5 912451a65f195138d83ac661c52b1871587bf0af12cdb2eedcc053051db552ca -18 -3.02
+018995e297c201e145007f6b50905fdbc87889225b27e25218e93be9cd2a67d5  out/work/B16245/VR-Poker-E1.20-after.wav
+3e7f51034cf0e8edae5b3558ad51efa027262687ee0c5b86cf6c8cbe48ceb33b  out/work/B16245/VR-Poker-E1.20-before.wav
+
+real	0m9.944s
+user	0m11.526s
+sys	0m2.366s
+2026-12-21T10:58:52.407408887Z
+exit 0

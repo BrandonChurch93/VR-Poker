@@ -1,0 +1,261 @@
+{
+  "product": "911f0c7021b8b5ec18be237d6a26a807bfb97c06",
+  "tree": "3d74b2a4ca653951715f972e691313f38a4ea0ed",
+  "head": "911f0c7021b8b5ec18be237d6a26a807bfb97c06",
+  "headTree": "3d74b2a4ca653951715f972e691313f38a4ea0ed",
+  "diff": [],
+  "node": "v20.20.2",
+  "freeBytes": 16355618816,
+  "source": "public/audio/opus/voice/E1.20.ogg",
+  "sourceBlob": "f711871b4e92bcb3d22a8e5823ace27c31d309e6",
+  "rSha256": "e941aa3db14593a135a22e379e7d273d4bbd10a6149a41477026cff3a48c8e80",
+  "rStart": 2078,
+  "clipFrom": 444,
+  "activeTicks": 138,
+  "ticks": 228,
+  "orientations": 86,
+  "positions": [
+    "0,1.2,0.9"
+  ],
+  "projectionSha256": "912451a65f195138d83ac661c52b1871587bf0af12cdb2eedcc053051db552ca",
+  "row": {
+    "tick": 2522,
+    "action": "play",
+    "id": "E1.20",
+    "kind": "line",
+    "at": [
+      0.6654,
+      1.2062,
+      -0.0014
+    ],
+    "source": "Donnie.mouth",
+    "gain": 1,
+    "take": 0,
+    "rate": 1,
+    "loop": false,
+    "key": "line:Donnie",
+    "offsetTicks": 0,
+    "fadeTicks": 0
+  },
+  "talk": {
+    "lineId": "E1.20",
+    "speaker": "Donnie",
+    "what": "line",
+    "startTick": 2522,
+    "setOffTick": 2077,
+    "endTick": 2660,
+    "cutTick": null,
+    "momentId": "E1.m02"
+  },
+  "caption": "Yeah, the last guy touched the pot.",
+  "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+      "from": 0.03,
+      "to": 2.22
+    },
+    "firstWordAfterSound": 0.071,
+    "words": [
+      {
+        "w": "Yeah,",
+        "start": 0.101,
+        "end": 0.343
+      },
+      {
+        "w": "the",
+        "start": 0.706,
+        "end": 0.787
+      },
+      {
+        "w": "last",
+        "start": 0.868,
+        "end": 1.089
+      },
+      {
+        "w": "guy",
+        "start": 1.17,
+        "end": 1.271
+      },
+      {
+        "w": "touched",
+        "start": 1.392,
+        "end": 1.614
+      },
+      {
+        "w": "the",
+        "start": 1.675,
+        "end": 1.735
+      },
+      {
+        "w": "pot.",
+        "start": 1.796,
+        "end": 2.078
+      }
+    ]
+  },
+  "used": {
+    "file": "public/audio/opus/voice/E1.20.ogg",
+    "sha256": "7836d0429ccff0e06a237d2916a6075d66bc6e96e41058b000cc7a7250f521e0",
+    "by": "the list's shipped file",
+    "road": "shipped",
+    "why": "the file the page fetches: the list's shipped file, in the first of the list's sets that has it; played whole",
+    "cut": null,
+    "gainDb": 0,
+    "sourceSeconds": 2.3,
+    "seconds": 2.3
+  },
+  "file": "VR-Poker-E1.20-before.wav",
+  "sha256": "3e7f51034cf0e8edae5b3558ad51efa027262687ee0c5b86cf6c8cbe48ceb33b",
+  "bytes": 729644,
+  "played": [
+    {
+      "tick": 0,
+      "id": "E1.20",
+      "kind": "line",
+      "class": "voice",
+      "take": 0,
+      "key": "line:Donnie",
+      "turnedUnderAVoice": false,
+      "seconds": 2.3,
+      "fileGainDb": 3.8,
+      "gain": 1,
+      "distanceM": 1.12,
+      "placedDb": 1.55
+    }
+  ],
+  "stats": {
+    "rate": 48000,
+    "samples": 182400,
+    "seconds": 3.8,
+    "events": 1,
+    "played": 1,
+    "skipped": 0,
+    "silent": false,
+    "beforeProgram": {
+      "lufs": -17.82,
+      "truePeakDb": -0.83
+    },
+    "programGainDb": -0.18,
+    "heldByPeak": false,
+    "lufs": -18,
+    "truePeakDb": -1.01,
+    "highest": {
+      "seconds": 1.1752,
+      "side": "right",
+      "sampleDb": -1.4,
+      "voicesDb": -1.4,
+      "restDb": null,
+      "byAVoice": true,
+      "voices": [
+        {
+          "tick": 0,
+          "id": "E1.20",
+          "ownHighestDb": -1.33,
+          "ownHighestAtSeconds": 1.1752,
+          "itsOwnHighestIsThisSample": true
+        }
+      ],
+      "others": [],
+      "voicesAloneTruePeakDb": -1.01,
+      "note": "MEASURED on the mix after its one gain: the sample furthest from zero (not the true peak, which is read between samples), the voices' part and everything else's part of that one sample, the rows that sound at it (a row sounds to the end of its file, its last silence included; for a voice, its own highest sample before the room and when it is), and the true peak of the voices mixed alone at the same gain."
+    },
+    "room": {
+      "on": true,
+      "kind": "two ears (M36, kit/addenda/010)",
+      "earSamples": 48000,
+      "feed": "each sound before its place and before its fall with distance; the plain sounds after their turn under a voice",
+      "back": "the two ears added at 1, the same wherever the sound is; no send"
+    },
+    "place": {
+      "placed": {
+        "placedDb": 1.55,
+        "trims": [
+          {
+            "place": "the radio's shelf",
+            "db": -1.07
+          },
+          {
+            "place": "the fan",
+            "db": -4.53
+          },
+          {
+            "place": "the neon",
+            "db": -2.78
+          }
+        ],
+        "words": "a gain on every placed row, both ears alike, after the room is fed; the split between the ears is equal power (M40 (b))"
+      },
+      "noPlace": {
+        "how": "page",
+        "words": "no place in the take: the file's two channels folded to their mean, at 1 a side (the fold M40 (a) allows)",
+        "rows": 0,
+        "foldUnderThePage": {
+          "db": -0.15,
+          "on": "bed.room_tone, the one row of the take review.hand that has no place",
+          "words": "MEASURED on its shipped file (Dec 2, 2026): the two ears together, plain energy, the mean of the two channels at 1 a side less the two channels each at 1 (they correlate 0.93). In loudness (BS.1770, two channels) the fold reads 0.12 dB under. The manager's own rough figure was 0.15 dB (M40 (a))."
+        }
+      }
+    },
+    "voiceOverRestDb": "no other sound under the voices",
+    "voiceOverPlainDb": "no plain sound under the voices",
+    "voiceBlocks": {
+      "count": 24,
+      "blockSeconds": 0.4,
+      "stepSeconds": 0.1,
+      "atOrOverDb": 10,
+      "shareOverRest": 1,
+      "shareOverPlain": 1,
+      "lowestOverRest": {
+        "db": null,
+        "fromSeconds": 0
+      },
+      "insideLines": {
+        "count": 20,
+        "shareOverRest": 1,
+        "shareOverPlain": 1
+      },
+      "note": "MEASURED: a block counts where the voices in it are over -70 LUFS (the same blocks as voiceOverRestDb); for each, the voices' K-weighted energy over the other's in the same block. insideLines counts only the blocks that lie wholly between a line's first and last instant."
+    },
+    "lines": [
+      {
+        "tick": 0,
+        "id": "E1.20",
+        "fromSeconds": 0,
+        "toSeconds": 2.3,
+        "overRestDb": null,
+        "overPlainDb": null,
+        "blocks": 20,
+        "blocksAtOrOver": 20,
+        "lowestBlock": {
+          "db": null,
+          "fromSeconds": 0
+        }
+      }
+    ],
+    "duck": {
+      "on": true,
+      "depthDb": 10,
+      "rampSeconds": 0.08,
+      "rowsTurned": 0,
+      "lines": 1,
+      "stretches": 1,
+      "secondsDown": 2.38,
+      "instants": "a line sounds from the tick of its play row to the end of its decoded file, or to the tick of its stop row: the live player's own instants (src/sound/player.ts)"
+    },
+    "levels": {
+      "line|E1.20|0": {
+        "class": "voice",
+        "fileLufs": -22.8,
+        "measure": null,
+        "lufsFrom": "listed",
+        "targetLufs": -19,
+        "gainDb": 3.8,
+        "filePeakDb": -6.1,
+        "peakFrom": "listed",
+        "heldByItsPeakDb": 0
+      }
+    }
+  }
+}
