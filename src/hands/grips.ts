@@ -593,11 +593,11 @@ const FIST_TO_THUMB_M = [0, 0.01, 0.02] as const;
 /** The turn, in the hand's frame, of a thing that stands on the table under a hand come to it from above (poses.ts, reachTurn: the fingers 0.15 radians up off the level). */
 const FIST_REACH_Q: Quat = qAxis([1, 0, 0], -0.15);
 /** The thing's place under the hand, `toThumb` nearer the thumb's side, at the turn `q`; and how far the thumb's pad is from it there, metres. */
-const fistPlace = (side: HandSide, shape: BodyShape, q: Quat, toThumb: number): { held: Pose; off: number } => {
+const fistPlace = (side: HandSide, shape: BodyShape, q: Quat, toThumb: number, handleM = 0): { held: Pose; off: number } => {
   const palm = palmPointLocal(side);
   const up = reachUp(q, shape);
   const lowest = FIST_TOP_Y - up;
-  const at = (y: number): Pose => ({ p: [palm[0] + THUMB_SIDE(side) * toThumb, y, palm[2] - 0.012], q });
+  const at = (y: number): Pose => ({ p: [palm[0] + THUMB_SIDE(side) * toThumb, y, palm[2] - 0.012 - handleM], q });
   const padOff = (y: number): number => thumbPadOff(side, thumbOnBody(side, at(y), shape, 50), at(y), shape);
   let y = Math.max(lowest, PALM_SKIN_Y - 0.0005 - up);
   while (y > lowest && openHandIn(side, at(y), shape) > 0) y = Math.max(lowest, y - 0.0005);
@@ -623,8 +623,11 @@ const fistToThumb = (side: HandSide, shape: BodyShape): number => {
   toThumbs.set(key, best);
   return best;
 };
-export const fistOn = (side: HandSide, shape: BodyShape, q: Quat): { thingInHand: Pose; curl: FiveFingers; thumbSeat: Vec3 } => {
-  const held = fistPlace(side, shape, q, fistToThumb(side, shape)).held;
+export const fistOn = (side: HandSide, shape: BodyShape, q: Quat, clipperHandle = false): { thingInHand: Pose; curl: FiveFingers; thumbSeat: Vec3 } => {
+  // The rear half of the 88 mm cream handle (buildClippers, 103 mm model).
+  // Seat on it before solving pad contacts, not by moving a closed fist.
+  const handleM = clipperHandle && shape.kind === "clippers" ? (shape.boxHalf?.[2] ?? 0) * 44 / 103 : 0;
+  const held = fistPlace(side, shape, q, fistToThumb(side, shape), handleM).held;
   const curl = closeOnBody(side, held, shape);
   const tip = thumbChain(side, curl[0])[3]!;
   const d = rot(qConj(q), sub(tip, held.p));

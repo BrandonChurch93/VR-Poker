@@ -25,7 +25,8 @@ export interface HandMore {
   thing: Pose | null;
   /** The thing's place in the hand's frame now, and where it was at the moment of the grab: it moves from there into the grip. */
   thingInHand: Pose | null;
-  thingFrom: Pose | null;
+  /** Only a mouse pickup can opt into turning the handle into the fist. */
+  thingFrom: (Pose & { clipperHandle?: true }) | null;
   /** Wrist at the desktop take. Discarded once the band has turned into the carry, not rearmed on set-down. */
   stackPickup?: { start: Vec3; liftedAt?: number };
   /** This hold began on the felt with a flat thing: two stages. */

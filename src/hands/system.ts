@@ -492,11 +492,11 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
    * a hold, a pure function of the hand, the thing's shape and that turn, so it can be thrown away at any time.
    */
   const fists: Partial<Record<HandSide, { key: string; q: Quat; on: ReturnType<typeof fistOn> }>> = {};
-  const fistOf = (side: HandSide, shape: ThingShape, q: Quat): ReturnType<typeof fistOn> => {
-    const key = `${shape.kind}|${shape.radius}|${shape.halfHeight}|${shape.boxHalf?.[0] ?? ""}|${shape.boxHalf?.[2] ?? ""}`;
+  const fistOf = (side: HandSide, shape: ThingShape, q: Quat, handle = false): ReturnType<typeof fistOn> => {
+    const key = `${shape.kind}|${shape.radius}|${shape.halfHeight}|${shape.boxHalf?.[0] ?? ""}|${shape.boxHalf?.[2] ?? ""}|${handle}`;
     const have = fists[side];
     if (have && have.key === key && have.q[0] === q[0] && have.q[1] === q[1] && have.q[2] === q[2] && have.q[3] === q[3]) return have.on;
-    const on = fistOn(side, shape, q);
+    const on = fistOn(side, shape, q, handle);
     fists[side] = { key, q: [q[0], q[1], q[2], q[3]], on };
     return on;
   };
@@ -509,7 +509,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
   };
 
   /** Steps one hand. Returns true when nothing of it changed this tick and the step was skipped. */
-  const stepHand = (world: World, side: HandSide, input: HandInput, tick: number, ctx: Ctx, dice: ThingShape[], xrWatchBlocked?: boolean): boolean => {
+  const stepHand = (world: World, side: HandSide, input: HandInput & { clipperHandle?: string }, tick: number, ctx: Ctx, dice: ThingShape[], xrWatchBlocked?: boolean): boolean => {
     const st: HandState = world.hands[side];
     const m: HandMore = moreOf(world)[side];
     const wasTracked = st.tracked;
@@ -894,6 +894,8 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
           m.stageSince = byStroke ? tick + STROKE_BACK.ticks : tick;
           // where the thing is in the hand at the moment of the grab; it then moves into the grip
           m.thingFrom = { p: toLocal(clay, hit.p), q: qMul(qConj(clay.q), qSafe(hit.q)) };
+          if (hit.kind === "clippers" && input.holds === hit.id && input.clipperHandle === hit.id && !isBodied(input))
+            m.thingFrom.clipperHandle = true;
           m.thingInHand = copyPose(m.thingFrom);
           if (!byStroke && hit.kind === "stack" && hit.where === "table" && hit.owner === "You" &&
               input.holds === hit.id && input.liftStack === hit.id) {
@@ -961,8 +963,11 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const fist = grip.core === undefined && grip.name === "fist" && isFistOutlined(heldShape);
       // Set the lens or nozzle outward once relative to the fist. A tracked wrist remains free to turn it away.
       const lever = heldShape.kind === "extinguisher";
-      const aimedQ = lever ? grip.thingInHand.q : fist && facesOut(heldShape) ? aimedTurn(from.q) : null;
-      const as = lever ? grip : aimedQ ? fistOf(side, heldShape, aimedQ) : fist ? fistOf(side, heldShape, from.q) : heldAs(grip, nextReal.q);
+      // Turn the teeth out during the normal close. This is a pickup choice,
+      // not a nozzle: keep the ordinary wrist, trigger and release paths.
+      const handle = heldShape.kind === "clippers" && m.thingFrom?.clipperHandle === true;
+      const aimedQ = lever ? grip.thingInHand.q : fist && (handle || facesOut(heldShape)) ? aimedTurn(from.q) : null;
+      const as = lever ? grip : aimedQ ? fistOf(side, heldShape, aimedQ, handle) : fist ? fistOf(side, heldShape, from.q) : heldAs(grip, nextReal.q);
       // a flat thing turns into the grip; a thing in a whole-hand core grip turns its axis across the palm, and no further
       // (a small thing between the two pads turns into its grip by the shortest way its shape allows: grips.ts, turnInto)
       const pads = isPadded(heldShape) && grip.padsAt !== undefined;
