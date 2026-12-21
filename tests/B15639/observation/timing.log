@@ -1,0 +1,24 @@
+2026-12-20T22:35:31,090975267-07:00
+3951dcf5c745f6f0b6b1adb306f50587f3d40ad5
+05926c2dff0c5d802e1ed667d6e69dd44a8af192
+5960 ../observer39/observe.mjs
+b5887b11d5f11841327257fb6eb216e96444941ec54fae87954107011ba09358  ../observer39/observe.mjs
+observer commit 09a7843d02cc6a5eca51de6a97e05b377f53b91c
+14 keys, 15 hashes, 16 blobs verified
+{
+  sha256: '502c3ed4a46650452db43455cbb0b832e4811257d7407da7a9f4814c9d91b716',
+  files: 128,
+  bytes: 143864091
+}
+      Avail
+15882641408
+B15639 #1 only, prior starts zero per author and lead. 45s estimate 90s hard; sample 18s after first seated submission
+2026-12-20T22:35:31,834608705-07:00
+2026-12-20T22:36:08,389661843-07:00
+exit=0
+Clean after
+f072cb8ccf63aecf827628c25519ccaa3d6fabc6821482c51deba48d606df6af  ../evidence39/trace.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ../evidence39/stderr.log
+11900 ../evidence39/trace.json
+    0 ../evidence39/stderr.log
+11900 total
