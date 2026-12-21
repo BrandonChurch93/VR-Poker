@@ -8204,8 +8204,43 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         s.helpWaits = false;
         press("watch", false);
       }
-      move(world, "left", hoverSide);
-      move(world, "right", hoverSide);
+      // Include the approach and the empty hand's withdrawal. The line's
+      // turn about the tool and a moving shoulder both come after planning
+      // its endpoints. The turned clipper lay used 564.2 mm of a 560 mm arm.
+      const toolLine = (h: Hand) => {
+        const id = h.holds ?? h.line.at(-1)?.putDownEnd ?? h.line.find(p => p.holds)?.holds;
+        const item = id && id.startsWith(SERVED.id) ? port.shape(world, id) : null;
+        return item && isBrought(item);
+      };
+      const toolLeft = toolLine(s.left), toolRight = toolLine(s.right);
+      const moveWrist = (side: HandSide, tool: boolean | null, peer: boolean | null) => {
+        const hand = s[side], was = hand.p;
+        move(world, side, hoverSide);
+        if (!HOVER.onArm || BOUND.on || s.xrReturn || hand.fromXR ||
+            !(tool || (peer && !hand.holds && hand.mode === "free" && (s.leanMoved === s.tick || s.leanTo)))) return;
+        const shoulder = shoulderNow(side, c), radius = ARM_FULL_M - 1e-6;
+        const top = wristStep(hz);
+        const nearest = (p: Vec3) => dist(p, shoulder) <= radius ? p : add(shoulder, scale(norm(sub(p, shoulder)), radius));
+        let target = hand.p;
+        if (dist(target, shoulder) > radius) {
+          // A turned tool can ask for a wrist below the felt. Keep its
+          // chosen patch of felt, raising the wrist instead of sliding it
+          // across the table as the fingers open.
+          const room = radius ** 2 - (target[0] - shoulder[0]) ** 2 - (target[2] - shoulder[2]) ** 2;
+          target = tool && hand.line.at(-1)?.putDownEnd && room >= 0 && target[1] < shoulder[1]
+            ? [target[0], shoulder[1] - Math.sqrt(room), target[2]] : nearest(target);
+        }
+        if (dist(was, target) > top) {
+          // The old wrist may be outside the new shoulder sphere. Spend
+          // only the remaining step between two points inside that sphere.
+          const start = nearest(was);
+          const left = Math.max(0, top - dist(was, start));
+          if (dist(start, target) > left) target = add(start, scale(norm(sub(target, start)), left));
+        }
+        hand.p = tidy3(target);
+      };
+      moveWrist("left", toolLeft, toolRight);
+      moveWrist("right", toolRight, toolLeft);
       if (s.xrReturn && !len(s.lean)) delete s.xrReturn;
       if (s.reachReturn && (!len(s.lean) || s.leanTo)) delete s.reachReturn;
       if (s.ringArm && s[s.ringArm].holds === null && s[s.ringArm].mode !== "reach") delete s.ringArm;
