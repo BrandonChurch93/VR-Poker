@@ -125,7 +125,7 @@ import type { GameEvent, ManName, SeatName } from "../game/events";
 import { placeOf } from "../sound/places";
 import { LINE, MOMENT } from "../talk/data";
 import { cutByHisOwnLine } from "../scenes/sal/puppet/system";
-import { hasLineFile, nextLineTick } from "../talk/system";
+import { hasLineFile, nextLineTick, sirenStartTick } from "../talk/system";
 
 export interface WordlessRow {
   id: string;
@@ -419,7 +419,9 @@ export const hisRow = (world: World, me: ManName, T: number, ctx: Ctx, talks: Sp
 
   // ---- the want starts in a quiet gap, or is dropped when its window has passed ----
   const want = mine.want;
-  if (want && T >= want.from) {
+  // M69: start no discretionary reaction in the siren's quiet. A live row
+  // keeps playing and a pending one keeps its original expiry above.
+  if (want && T >= want.from && sirenStartTick(world) === null) {
     const row = ROW.get(want.id)!;
     const ticks = ticksOf(row.seconds, ctx);
     const end = T + ticks;
