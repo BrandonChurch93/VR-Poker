@@ -1,0 +1,190 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/tmp/b15491/run[39m
+
+[90mstdout[2m | tests/B15541/occupied-call.test.ts[2m > [22m[2ma one-stack call owns Vince's right hand throughout the dart hold; an idle seat can catch
+[22m[39mB15541 supplied contact {"idle":true,"hit":302,"asked":[302],"held":[303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,321,322,323,324,325,326],"poses":[304,308,312,316,320,324,328,332,336,340],"away":[303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,321,322,323,324,325,326,327,328,329,330,331,332,333,334,335,336,337,338,339,340,341],"board":[{"id":"bought.15541.2","p":[-0.4753991302432659,1.7341625301201808,-1.910416477604307],"q":[-0.939454978451424,0.31294827183970086,0,0.13959843342738099],"on":"dartboard","tick":339,"by":"Vince","from":[-0.66,1.18,0.12],"fromTick":327}],"sounds":[{"id":"catch.palm","tick":303,"source":"Vince"},{"id":"darts.board","tick":339,"source":"thing:bought.15541.2"}],"events":[{"event":"use.darts.hit.vince","man":"Vince","moment":"G3.m04","raisedTick":303,"dispatchedTick":303,"givenTick":304}],"change":1}
+B15541 actual transfer {"seed":5,"call":{"tick":48127,"hand":8,"before":[0,23,5,42,10],"after":[0,23,4,42,11]},"stack":"stack.Vince.15","since":48128,"touch":48160,"hit":48163,"letGo":48196,"rides":[48163,48164,48165,48166,48167,48168,48169,48170,48171,48172,48173,48174,48175,48176,48177,48178,48179,48180,48181,48182,48183,48184,48185,48186,48187,48188],"game":[[48164,48165]],"words":[48480],"paidOut":49276,"ended":49396,"piles":[0,34,4,42,0],"balances":[0,34,4,42,0]}
+B15541 supplied contact {"idle":false,"hit":48163,"asked":[48163],"held":[48164,48165,48166,48167,48168,48169,48170,48171,48172,48173,48174,48175,48176,48177,48178,48179,48180,48181,48182,48183,48184,48185,48186,48187],"poses":[],"away":[48164,48165,48166,48167,48168,48169,48170,48171,48172,48173,48174,48175,48176,48177,48178,48179,48180,48181,48182,48183,48184,48185,48186,48187,48188,48189,48190,48191,48192,48193,48194,48195,48196,48197,48198,48199,48200,48201,48202],"board":[{"id":"bought.15541.2","p":[-0.47025725651525535,1.7288950398230136,-1.9103905856883912],"q":[-0.9359692260445397,0.3235470461242417,0,0.1388485392140061],"on":"dartboard","tick":48200,"by":"Vince","from":[-0.66,1.18,0.12],"fromTick":48188}],"sounds":[{"id":"catch.palm","tick":48164,"source":"Vince"},{"id":"darts.board","tick":48200,"source":"thing:bought.15541.2"}],"events":[{"event":"use.darts.hit.vince","man":"Vince","moment":"G3.m04","raisedTick":48164,"dispatchedTick":48164,"givenTick":48165}],"change":1}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B15541/occupied-call.test.ts[2m > [22ma one-stack call owns Vince's right hand throughout the dart hold; an idle seat can catch[33m 49481[2mms[22m[39m
+[31m   → expected [ 48163 ] to deeply equal [][39m
+[31m   → expected [ 48164, 48165, 48166, 48167, …(20) ] to deeply equal [][39m
+[31m   → expected true to be false // Object.is equality[39m
+[31m   → expected [ 'catch.palm', 'darts.board' ] to deeply equal [ 'darts.bounce' ][39m
+[31m   → expected [ { id: 'bought.15541.2', …(7) } ] to match object [][39m
+[31m   → expected [ 'table', 'floor' ] to include 'away'[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15541/occupied-call.test.ts[2m > [22ma one-stack call owns Vince's right hand throughout the dart hold; an idle seat can catch
+[31m[1mAssertionError[22m: expected [ 48163 ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   48163,[39m
+[31m+ ][39m
+
+[36m [2m❯[22m Object.finish tests/B15541/occupied-call.test.ts:[2m69:24[22m[39m
+    [90m 67|[39m       dispatchedTick[33m:[39m hit [33m+[39m [34m1[39m[33m,[39m givenTick[33m:[39m hit [33m+[39m [34m2[39m }])[33m;[39m
+    [90m 68|[39m     expect[33m.[39m[34msoft[39m(change)[33m.[39m[34mtoBeDefined[39m()[33m;[39m
+    [90m 69|[39m     expect[33m.[39m[34msoft[39m(asked)[33m.[39m[34mtoEqual[39m(idle [33m?[39m [hit] [33m:[39m [])[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m 70|[39m     expect.soft(held).toEqual(idle ? Array.from({ length: hold }, (_, …
+    [90m 71|[39m     expect[33m.[39m[34msoft[39m(away[33m.[39mlength [33m>[39m [34m0[39m)[33m.[39m[34mtoBe[39m(idle)[33m;[39m
+[90m [2m❯[22m tests/B15541/occupied-call.test.ts:[2m168:22[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15541/occupied-call.test.ts[2m > [22ma one-stack call owns Vince's right hand throughout the dart hold; an idle seat can catch
+[31m[1mAssertionError[22m: expected [ 48164, 48165, 48166, 48167, …(20) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   48164,[39m
+[31m+   48165,[39m
+[31m+   48166,[39m
+[31m+   48167,[39m
+[31m+   48168,[39m
+[31m+   48169,[39m
+[31m+   48170,[39m
+[31m+   48171,[39m
+[31m+   48172,[39m
+[31m+   48173,[39m
+[31m+   48174,[39m
+[31m+   48175,[39m
+[31m+   48176,[39m
+[31m+   48177,[39m
+[31m+   48178,[39m
+[31m+   48179,[39m
+[31m+   48180,[39m
+[31m+   48181,[39m
+[31m+   48182,[39m
+[31m+   48183,[39m
+[31m+   48184,[39m
+[31m+   48185,[39m
+[31m+   48186,[39m
+[31m+   48187,[39m
+[31m+ ][39m
+
+[36m [2m❯[22m Object.finish tests/B15541/occupied-call.test.ts:[2m70:23[22m[39m
+    [90m 68|[39m     expect[33m.[39m[34msoft[39m(change)[33m.[39m[34mtoBeDefined[39m()[33m;[39m
+    [90m 69|[39m     expect[33m.[39m[34msoft[39m(asked)[33m.[39m[34mtoEqual[39m(idle [33m?[39m [hit] [33m:[39m [])[33m;[39m
+    [90m 70|[39m     expect.soft(held).toEqual(idle ? Array.from({ length: hold }, (_, …
+    [90m   |[39m                       [31m^[39m
+    [90m 71|[39m     expect[33m.[39m[34msoft[39m(away[33m.[39mlength [33m>[39m [34m0[39m)[33m.[39m[34mtoBe[39m(idle)[33m;[39m
+    [90m 72|[39m     expect[33m.[39m[34msoft[39m(poses[33m.[39mlength [33m>[39m [34m0[39m)[33m.[39m[34mtoBe[39m(idle)[33m;[39m
+[90m [2m❯[22m tests/B15541/occupied-call.test.ts:[2m168:22[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15541/occupied-call.test.ts[2m > [22ma one-stack call owns Vince's right hand throughout the dart hold; an idle seat can catch
+[31m[1mAssertionError[22m: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m Object.finish tests/B15541/occupied-call.test.ts:[2m71:34[22m[39m
+    [90m 69|[39m     expect[33m.[39m[34msoft[39m(asked)[33m.[39m[34mtoEqual[39m(idle [33m?[39m [hit] [33m:[39m [])[33m;[39m
+    [90m 70|[39m     expect.soft(held).toEqual(idle ? Array.from({ length: hold }, (_, …
+    [90m 71|[39m     expect[33m.[39m[34msoft[39m(away[33m.[39mlength [33m>[39m [34m0[39m)[33m.[39m[34mtoBe[39m(idle)[33m;[39m
+    [90m   |[39m                                  [31m^[39m
+    [90m 72|[39m     expect[33m.[39m[34msoft[39m(poses[33m.[39mlength [33m>[39m [34m0[39m)[33m.[39m[34mtoBe[39m(idle)[33m;[39m
+    [90m 73|[39m     expect.soft(sounds.map(s => s.id)).toEqual(idle ? ["catch.palm", "…
+[90m [2m❯[22m tests/B15541/occupied-call.test.ts:[2m168:22[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15541/occupied-call.test.ts[2m > [22ma one-stack call owns Vince's right hand throughout the dart hold; an idle seat can catch
+[31m[1mAssertionError[22m: expected [ 'catch.palm', 'darts.board' ] to deeply equal [ 'darts.bounce' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "darts.bounce",[39m
+[31m+   "catch.palm",[39m
+[31m+   "darts.board",[39m
+[2m  ][22m
+
+[36m [2m❯[22m Object.finish tests/B15541/occupied-call.test.ts:[2m73:40[22m[39m
+    [90m 71|[39m     expect[33m.[39m[34msoft[39m(away[33m.[39mlength [33m>[39m [34m0[39m)[33m.[39m[34mtoBe[39m(idle)[33m;[39m
+    [90m 72|[39m     expect[33m.[39m[34msoft[39m(poses[33m.[39mlength [33m>[39m [34m0[39m)[33m.[39m[34mtoBe[39m(idle)[33m;[39m
+    [90m 73|[39m     expect.soft(sounds.map(s => s.id)).toEqual(idle ? ["catch.palm", "…
+    [90m   |[39m                                        [31m^[39m
+    [90m 74|[39m     expect.soft(board).toMatchObject(idle ? [{ id, by: "Vince", fromTi…
+    [90m 75|[39m       tick[33m:[39m hit [33m+[39m [34m1[39m [33m+[39m hold [33m+[39m fly }] [33m:[39m [])[33m;[39m
+[90m [2m❯[22m tests/B15541/occupied-call.test.ts:[2m168:22[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15541/occupied-call.test.ts[2m > [22ma one-stack call owns Vince's right hand throughout the dart hold; an idle seat can catch
+[31m[1mAssertionError[22m: expected [ { id: 'bought.15541.2', …(7) } ] to match object [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   {[39m
+[31m+     "by": "Vince",[39m
+[31m+     "from": [[39m
+[31m+       -0.66,[39m
+[31m+       1.18,[39m
+[31m+       0.12,[39m
+[31m+     ],[39m
+[31m+     "fromTick": 48188,[39m
+[31m+     "id": "bought.15541.2",[39m
+[31m+     "on": "dartboard",[39m
+[31m+     "p": [[39m
+[31m+       -0.47025725651525535,[39m
+[31m+       1.7288950398230136,[39m
+[31m+       -1.9103905856883912,[39m
+[31m+     ],[39m
+[31m+     "q": [[39m
+[31m+       -0.9359692260445397,[39m
+[31m+       0.3235470461242417,[39m
+[31m+       0,[39m
+[31m+       0.1388485392140061,[39m
+[31m+     ],[39m
+[31m+     "tick": 48200,[39m
+[31m+   },[39m
+[31m+ ][39m
+
+[36m [2m❯[22m Object.finish tests/B15541/occupied-call.test.ts:[2m74:24[22m[39m
+    [90m 72|[39m     expect[33m.[39m[34msoft[39m(poses[33m.[39mlength [33m>[39m [34m0[39m)[33m.[39m[34mtoBe[39m(idle)[33m;[39m
+    [90m 73|[39m     expect.soft(sounds.map(s => s.id)).toEqual(idle ? ["catch.palm", "…
+    [90m 74|[39m     expect.soft(board).toMatchObject(idle ? [{ id, by: "Vince", fromTi…
+    [90m   |[39m                        [31m^[39m
+    [90m 75|[39m       tick[33m:[39m hit [33m+[39m [34m1[39m [33m+[39m hold [33m+[39m fly }] [33m:[39m [])[33m;[39m
+    [90m 76|[39m     [35mreturn[39m change[33m;[39m
+[90m [2m❯[22m tests/B15541/occupied-call.test.ts:[2m168:22[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15541/occupied-call.test.ts[2m > [22ma one-stack call owns Vince's right hand throughout the dart hold; an idle seat can catch
+[31m[1mAssertionError[22m: expected [ 'table', 'floor' ] to include 'away'[39m
+[36m [2m❯[22m tests/B15541/occupied-call.test.ts:[2m170:37[22m[39m
+    [90m168|[39m     expect[33m.[39m[34msoft[39m(busy[33m.[39m[34mfinish[39m([35mfalse[39m))[33m.[39m[34mtoBe[39m(idleChange)[33m;[39m
+    [90m169|[39m     [35mconst[39m dart [33m=[39m w[33m.[39mthings[33m.[39mlist[33m.[39m[34mfind[39m(d [33m=>[39m d[33m.[39mid [33m===[39m id)[33m;[39m
+    [90m170|[39m     expect[33m.[39m[34msoft[39m([[32m"table"[39m[33m,[39m [32m"floor"[39m])[33m.[39m[34mtoContain[39m(dart[33m?.[39mwhere)[33m;[39m
+    [90m   |[39m                                     [31m^[39m
+    [90m171|[39m     expect[33m.[39m[34msoft[39m(dart[33m?.[39mheldBy)[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m172|[39m     [34mexpect[39m(rides)[33m.[39m[34mtoHaveLength[39m(hold [33m+[39m [34m2[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m   Start at [22m 04:46:16
+[2m   Duration [22m 54.02s[2m (transform 3.48s, setup 0ms, import 4.36s, tests 49.48s, environment 0ms)[22m
+
