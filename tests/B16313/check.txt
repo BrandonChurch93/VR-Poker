@@ -1,0 +1,61 @@
+Mon Dec 21 11:43:05 UTC 2026
+15 MANIFEST.sha256
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8530231296 17597571072  33% /
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/radio[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/tools.places.test.ts[2m > [22ma row with no place (M40 (a), B101)[2m > [22mis played in the middle at 0.7071 a side when the caller says nothing: the two ears together hold the file's own level[32m 122[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/tools.places.test.ts[2m > [22ma row with no place (M40 (a), B101)[2m > [22mis played at 1 a side when the caller says "page": what the page gives a sound with no place, 0.00 in each ear and +3.01 in the two together[32m 136[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/tools.places.test.ts[2m > [22ma row with no place (M40 (a), B101)[2m > [22mrefuses any third way[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/tools.places.test.ts[2m > [22ma row with no place (M40 (a), B101)[2m > [22monly the take is played as the page plays it: mixTake hands "page"[33m 391[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/tools.mixsilent.test.ts[2m > [22ma line the talk started silent, in the list of playing sounds (voicesOf)[2m > [22mis no playing sound: it is listed apart, ends nothing on its key, and the mark is read on a line alone[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/tools.mixsilent.test.ts[2m > [22ma line the talk started silent, in the mix (renderMix, mixerDuckOf)[2m > [22mlays nothing of it down: the mix is the mix without the row, sample for sample; its file is not asked for; no turn under a voice; skipped with its own reason[33m 1079[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/tools.places.test.ts[2m > [22ma row with no place (M40 (a), B101)[2m > [22mleaves the room's tail of a click with no place where it was: mix.roomTailBelowDryDb under the click's own samples, either way[33m 861[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/tools.places.test.ts[2m > [22ma placed row (M40 (b))[2m > [22mgets one gain, the same in both ears, and a trim only at a fixed place that has one[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/tools.places.test.ts[2m > [22ma placed row (M40 (b))[2m > [22mbrings a tone straight ahead, at Sal's mouth, to the page's figure for the two ears together, within 0.05 dB[32m 181[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/tools.mixsilent.test.ts[2m > [22ma line the talk started silent, in the mix (renderMix, mixerDuckOf)[2m > [22mthe same row without the mark is played whole and turns the plain sound down: a take whose lines were all ready is fully voiced[33m 943[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/tools.places.test.ts[2m > [22ma placed row (M40 (b))[2m > [22mkeeps the split between the ears equal power at every place: the gain moves both ears by the same amount[33m 1604[2mms[22m[39m
+[90mstdout[2m | tests/tools.places.test.ts[2m > [22m[2ma placed row (M40 (b))[2m > [22m[2mreads each of the nine places within M40 (b)'s bounds of the page: 0.5 dB where it has a trim, 1.0 dB where it has none
+[22m[39mThe nine places, both ears together, MEASURED (the page's figures are STATED): 1 Sal's mouth: page 1.55, mixer 1.55, page less mixer 0.00 dB; 2 Donnie's mouth: page 1.37, mixer 1.55, page less mixer -0.18 dB; 3 Vince's mouth: page 1.37, mixer 1.55, page less mixer -0.18 dB; 4 the radio's shelf: page 1.37, mixer 1.37, page less mixer 0.00 dB (trimmed); 5 the tape's place: page 0.58, mixer 0.57, page less mixer 0.01 dB (trimmed); 6 the fan: page -2.98, mixer -2.98, page less mixer 0.00 dB (trimmed); 7 the neon: page -1.23, mixer -1.23, page less mixer 0.00 dB (trimmed); 8 the street: page 1.48, mixer 1.55, page less mixer -0.07 dB; 9 the middle of the felt: page 2.43, mixer 1.46, page less mixer 0.97 dB.
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/tools.places.test.ts[2m > [22ma placed row (M40 (b))[2m > [22mreads each of the nine places within M40 (b)'s bounds of the page: 0.5 dB where it has a trim, 1.0 dB where it has none[33m 837[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/tools.places.test.ts[2m > [22ma placed row (M40 (b))[2m > [22mhas a trim only where the place stood more than 1.0 dB from the page with the one gain alone, and each trim is at a place of the page's column[33m 355[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/tools.places.test.ts[2m > [22ma placed row (M40 (b))[2m > [22mlays the gain on after the room is fed: the room's tail of a placed click does not move with it[33m 919[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/tools.places.test.ts[2m > [22ma placed row (M40 (b))[2m > [22mwrites the gain in the record: the one number, the trims, and each placed row's own gain[32m 187[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/tools.places.test.ts[2m > [22mthe tape over the radio (B107: the mixer follows the page)[2m > [22mreads the number from the page's own table and names a tape by the page's own rule[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/tools.places.test.ts[2m > [22mthe tape over the radio (B107: the mixer follows the page)[2m > [22mplays the tape that much over the radio's level in the mix, and says so in the record; a song and a mix that is not told get nothing[33m 485[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/tools.places.test.ts[2m > [22mthe tape over the radio (B107: the mixer follows the page)[2m > [22mis handed by mixTake, as the take is played as the page plays it, and not by a caller that says no (the radio sampler)[32m 196[2mms[22m[39m
+[90mstdout[2m | tests/B16313/mouth.test.ts[2m > [22m[2mreads the actual hand.deal E2.02 world on the post-step edge, including reverse seeks
+[22m[39m{"real":"E2.02","states":[0,1,9,44,47,16,3,47,48],"errors":[0,0,0,0,0,0,0,0,0]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16313/mouth.test.ts[2m > [22mreads the actual hand.deal E2.02 world on the post-step edge, including reverse seeks[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16313/mouth.test.ts[2m > [22mkeeps old placement on malformed or incomplete takes and nonmatching or inaudible rows[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16313/mouth.test.ts[2m > [22mhonours cuts, key replacement, silent plays, gain changes and explicit position handoff[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16313/mouth.test.ts[2m > [22mnever borrows a future state for an old fade or starts a missing voice[33m 314[2mms[22m[39m
+[90mstdout[2m | tests/B16313/mouth.test.ts[2m > [22m[2mmoves the dry shipped ears without changing the row gain, file or timing; preserves negative pre-roll
+[22m[39m{"start":0,"moving":"af1fc9ce9168e98ccb090cfc942bea12ef0f9b8ab1ae87fc549e95abaccf882d","still":"81e8a7368990d8dd8f6dd8eb072e7fa303772707bd5ab017424e9f0597483eda","samples":38008,"error":1.0045602866608333e-7,"used":{"line|E2.02|0":{"file":"public/audio/opus/voice/E2.02.ogg","sha256":"09262418d229abd665045c811a1c6ddf8d713ed3509dbf287e076acdf01c23d4","by":"the list's shipped file","road":"shipped","why":"the file the page fetches: the list's shipped file, in the first of the list's sets that has it; played whole","cut":null,"gainDb":0,"sourceSeconds":5.02,"seconds":5.02}}}
+{"start":11,"moving":"3e805219fa840bcc3c1993105c4c584eb7df5336432235acc82d71912738d693","still":"37b921c0ca02a0c3e1bda2905b45840e28c0ae9a5e67fc9a471aef48f723c3e4","samples":29454,"error":9.105601711947295e-8,"used":{"line|E2.02|0":{"file":"public/audio/opus/voice/E2.02.ogg","sha256":"09262418d229abd665045c811a1c6ddf8d713ed3509dbf287e076acdf01c23d4","by":"the list's shipped file","road":"shipped","why":"the file the page fetches: the list's shipped file, in the first of the list's sets that has it; played whole","cut":null,"gainDb":0,"sourceSeconds":5.02,"seconds":5.02}}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16313/mouth.test.ts[2m > [22mmoves the dry shipped ears without changing the row gain, file or timing; preserves negative pre-roll[33m 1840[2mms[22m[39m
+[90mstdout[2m | tests/tools.mixsilent.test.ts[2m > [22m[2mthe night of B8628 made again: E2.05 not ready at its start, live, seed 1987, the list read[2m > [22m[2mthe talk gives it its silent length and the next line starts after that end; the row is marked; the mix lays no line over the next one
+[22m[39mMEASURED: E2.05 talk 6592-6828 (236 ticks, silent; its file 315 ticks), row silent:true; next line A6.27 at 6840; before B8637 the mix laid E2.05 to tick 6907, 67 ticks over A6.27; now it lays none of it. The page's 109.87 s to 113.80 s are measures.
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/tools.mixsilent.test.ts[2m > [22mthe night of B8628 made again: E2.05 not ready at its start, live, seed 1987, the list read[2m > [22mthe talk gives it its silent length and the next line starts after that end; the row is marked; the mix lays no line over the next one[33m 13546[2mms[22m[39m
+[90mstdout[2m | tests/B16313/mouth.test.ts[2m > [22m[2mcompares the pinned B16025 take against 374 independent B16310 coordinates
+[22m[39m{"results":[{"who":"Vince","count":113,"max":7.569544698427534e-10,"strict":0,"reversed":0,"fixed":0.15479268465363427},{"who":"Donnie","count":138,"max":7.699805081325687e-10,"strict":0,"reversed":0,"fixed":0.14058305674105875},{"who":"Sal","count":123,"max":6.652015644438188e-10,"strict":0,"reversed":0,"fixed":0.11228453763271279}],"ms":326.5833610000009,"cpuMicroseconds":{"user":397251,"system":4876}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16313/mouth.test.ts[2m > [22mcompares the pinned B16025 take against 374 independent B16310 coordinates[33m 5381[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m25 passed[39m[22m[90m (25)[39m
+[2m   Start at [22m 11:43:08
+[2m   Duration [22m 23.74s[2m (transform 15.12s, setup 0ms, import 19.83s, tests 38.65s, environment 0ms)[22m
+
+vitest-rc-0
+Mon Dec 21 11:43:32 UTC 2026
+15 MANIFEST.sha256
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8530243584 17597558784  33% /
+tsc-rc-0
+Mon Dec 21 11:43:48 UTC 2026
