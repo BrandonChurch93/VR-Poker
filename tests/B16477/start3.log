@@ -1,0 +1,49 @@
+17329872896
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/intercept[39m
+
+[90mstdout[2m | tests/B16477/redirect.test.ts
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[90mstdout[2m | tests/B16477/redirect.test.ts[2m > [22m[2mcloses before the fifth card stops, then lifts on the first legal step
+[22m[39m{"throwFifth":false,"covered":1107,"last":1006,"id":"card.14","close":1002,"arrival":-1,"attempted":5,"exposure":0,"custody":[[1007,"fan.You"]],"homeTick":-1,"homeError":-1,"maxLandingMm":1.1999999999998678,"plan":{"cards":20,"sounds":20,"shutOut":0,"noneLeft":0,"waiting":0},"events":20,"sourceStarts":20,"own":[{"id":"card.22","leave":765,"rest":803,"landed":803,"starts":[[792,803]]},{"id":"card.10","leave":816,"rest":854,"landed":854,"starts":[[830,854]]},{"id":"card.3","leave":866,"rest":905,"landed":905,"starts":[[894,905]]},{"id":"card.6","leave":917,"rest":955,"landed":955,"starts":[[931,955]]},{"id":"card.14","leave":968,"rest":1006,"landed":1006,"starts":[[980,1006]]}],"starts":[{"tick":758,"take":2,"at":[0.255,0.74015,-0.139],"offset":0},{"tick":784,"take":2,"at":[-0.26,0.74015,-0.066],"offset":0},{"tick":792,"take":4,"at":[-0.148,0.74015,0.418],"offset":0},{"tick":807,"take":3,"at":[0.255,0.74015,-0.11699999999999999],"offset":0},{"tick":809,"take":4,"at":[0.013999999999999999,0.74015,-0.255],"offset":0},{"tick":830,"take":2,"at":[-0.074,0.74015,0.418],"offset":0},{"tick":832,"take":3,"at":[-0.26,0.74015,-0.088],"offset":0},{"tick":860,"take":4,"at":[-0.008,0.74015,-0.255],"offset":0},{"tick":860,"take":2,"at":[0.255,0.74015,-0.095],"offset":0},{"tick":883,"take":3,"at":[-0.26,0.74015,-0.11],"offset":0},{"tick":894,"take":4,"at":[0,0.74015,0.418],"offset":0},{"tick":908,"take":3,"at":[0.255,0.74015,-0.07300000000000001],"offset":0},{"tick":911,"take":4,"at":[-0.03,0.74015,-0.255],"offset":0},{"tick":931,"take":2,"at":[0.074,0.74015,0.418],"offset":0},{"tick":946,"take":3,"at":[-0.052,0.74015,-0.255],"offset":0},{"tick":949,"take":4,"at":[-0.26,0.74015,-0.132],"offset":0},{"tick":974,"take":4,"at":[0.255,0.74015,-0.051000000000000004],"offset":0},{"tick":980,"take":3,"at":[0.148,0.74015,0.418],"offset":0},{"tick":986,"take":2,"at":[-0.26,0.74015,-0.154],"offset":0},{"tick":997,"take":3,"at":[-0.074,0.74015,-0.255],"offset":0}],"other":[[484,"cards.riffle","seat:Sal"],[1007,"cards.pickup","hand:right"],[1008,"cards.pickup","seat:Donnie"],[1028,"cards.pickup","seat:Vince"],[1040,"cards.pickup","seat:Sal"]]}
+
+[90mstdout[2m | tests/B16477/redirect.test.ts[2m > [22m[2mcloses over a thrown fifth card on its return; no second deal or floor sound
+[22m[39m{"launch":2213,"turn":2226,"predictedHome":2250,"away":0.784464246706388}
+{"throwFifth":true,"covered":2361,"last":1006,"id":"card.14","close":2247,"arrival":2250,"attempted":4,"exposure":0,"custody":[[2115,"card.14"],[2213,null],[2251,"card.14"]],"homeTick":2250,"homeError":0,"maxLandingMm":1.1999999999998678,"plan":{"cards":21,"sounds":21,"shutOut":0,"noneLeft":0,"waiting":0},"events":21,"sourceStarts":21,"own":[{"id":"card.22","leave":765,"rest":803,"landed":803,"starts":[[792,803]]},{"id":"card.10","leave":816,"rest":854,"landed":854,"starts":[[830,854]]},{"id":"card.3","leave":866,"rest":905,"landed":905,"starts":[[894,905]]},{"id":"card.6","leave":917,"rest":955,"landed":955,"starts":[[931,955]]},{"id":"card.14","leave":968,"rest":1006,"landed":1006,"starts":[[980,1006]]}],"starts":[{"tick":758,"take":2,"at":[0.255,0.74015,-0.139],"offset":0},{"tick":784,"take":2,"at":[-0.26,0.74015,-0.066],"offset":0},{"tick":792,"take":4,"at":[-0.148,0.74015,0.418],"offset":0},{"tick":807,"take":3,"at":[0.255,0.74015,-0.11699999999999999],"offset":0},{"tick":809,"take":4,"at":[0.013999999999999999,0.74015,-0.255],"offset":0},{"tick":830,"take":2,"at":[-0.074,0.74015,0.418],"offset":0},{"tick":832,"take":3,"at":[-0.26,0.74015,-0.088],"offset":0},{"tick":860,"take":4,"at":[-0.008,0.74015,-0.255],"offset":0},{"tick":860,"take":2,"at":[0.255,0.74015,-0.095],"offset":0},{"tick":883,"take":3,"at":[-0.26,0.74015,-0.11],"offset":0},{"tick":894,"take":4,"at":[0,0.74015,0.418],"offset":0},{"tick":908,"take":3,"at":[0.255,0.74015,-0.07300000000000001],"offset":0},{"tick":911,"take":4,"at":[-0.03,0.74015,-0.255],"offset":0},{"tick":931,"take":2,"at":[0.074,0.74015,0.418],"offset":0},{"tick":946,"take":3,"at":[-0.052,0.74015,-0.255],"offset":0},{"tick":949,"take":4,"at":[-0.26,0.74015,-0.132],"offset":0},{"tick":974,"take":4,"at":[0.255,0.74015,-0.051000000000000004],"offset":0},{"tick":980,"take":3,"at":[0.148,0.74015,0.418],"offset":0},{"tick":986,"take":2,"at":[-0.26,0.74015,-0.154],"offset":0},{"tick":997,"take":3,"at":[-0.074,0.74015,-0.255],"offset":0},{"tick":2085,"take":2,"at":[0.255,0.74015,-0.07300000000000001],"offset":0}],"other":[[484,"cards.riffle","seat:Sal"],[1008,"cards.pickup","seat:Donnie"],[1028,"cards.pickup","seat:Vince"],[1040,"cards.pickup","seat:Sal"],[1329,"cards.pickup","hand:left"],[2060,"cards.slide","seat:Donnie"]]}
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/B16477/redirect.test.ts [2m([22m[2m2 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 8640[2mms[22m[39m
+   [33m[2m✓[22m[39m closes before the fifth card stops, then lifts on the first legal step [33m 3291[2mms[22m[39m
+[31m   [31m×[31m closes over a thrown fifth card on its return; no second deal or floor sound[39m[33m 5277[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16477/redirect.test.ts[2m > [22mcloses over a thrown fifth card on its return; no second deal or floor sound
+[31m[1mAssertionError[22m: Expected values to be strictly equal:
+
+21 !== 20
+[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 20[39m
+[31m+ 21[39m
+
+[36m [2m❯[22m evidence tests/B16477/redirect.test.ts:[2m152:12[22m[39m
+    [90m150|[39m       events[33m:[39m events[33m.[39mlength[33m,[39m sourceStarts[33m:[39m starts[33m.[39mlength[33m,[39m own[33m,[39m starts[33m,[39m
+    [90m151|[39m       other: w.sound.events.filter(e => e.id.startsWith("cards.") && e…
+    [90m152|[39m     assert[33m.[39m[34mequal[39m(rows[33m.[39mlength[33m,[39m [34m20[39m)[33m;[39m
+    [90m   |[39m            [31m^[39m
+    [90m153|[39m     assert[33m.[39m[34mequal[39m(starts[33m.[39mlength[33m,[39m rows[33m.[39mlength)[33m;[39m
+    [90m154|[39m     assert[33m.[39m[34mequal[39m(events[33m.[39mlength[33m,[39m rows[33m.[39mlength)[33m;[39m
+[90m [2m❯[22m run tests/B16477/redirect.test.ts:[2m202:3[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 14:41:59
+[2m   Duration [22m 13.16s[2m (transform 3.46s, setup 0ms, import 4.33s, tests 8.64s, environment 0ms)[22m
+
