@@ -3,8 +3,11 @@ import { readFileSync } from "node:fs";
 import { expect, it, vi } from "vitest";
 import { startNight } from "../../src/capture/worldtake";
 import { config } from "../../src/core/config";
-import type { SpokenLine } from "../../src/core/world";
-import { presetOfCardPlay } from "../../src/shop/cardhands";
+import { stillInputs, type InputSource, type SpokenLine } from "../../src/core/world";
+import { scriptedHands } from "../../src/hands/sources/scripted";
+import { tablePort } from "../../src/hands/table-port";
+import { cardHands, type CardHandStep } from "../../src/shop/cardhands";
+import { SHOP_ITEMS } from "../../src/shop/catalog";
 import { SHOP_GAGS } from "../../src/shop/gags";
 import { LINE, MOMENT, SHOP_EVENTS } from "../../src/talk/data";
 import { createSound } from "../../src/sound";
@@ -51,14 +54,49 @@ async function monitor() {
   return { audio, player: player!, pieces };
 }
 
-function walk(ear: Awaited<ReturnType<typeof monitor>>, target: typeof rows[number], touch = false) {
+type Path = "gag" | "touch" | "held" | "hair" | "shared";
+function walk(ear: Awaited<ReturnType<typeof monitor>>, target: typeof rows[number], path: Path = "gag") {
   const { event, moment } = target;
-  const n = startNight({ preset: touch ? presetOfCardPlay("where-it-lies") : "night.later",
+  const touch = path === "touch", control = path === "hair" || path === "shared";
+  const n = startNight({ preset: "night.later",
     seed: 1987, mode: "live", captions: true, autoplay: !!SHOP_GAGS[event].autoplay,
-    ...(touch ? {} : { byHands: true, gag: event }) });
+    byHands: path !== "held",
+    gag: control ? (path === "hair" ? "use.tonic.grow.sal" : "buy.firecrackers") :
+      path === "gag" ? event : null });
   const { audio, player, pieces } = ear;
   const w = n.engine.world, shop = n.set.shop, seen = shop.dispatchedEvents();
   const join = n.set.talk.talk()!;
+  if (touch) {
+    const item = SHOP_ITEMS.find(i => "buy." + i.id === event)!;
+    const steps: CardHandStep[] = [{ do: "wait", seconds: .5 }];
+    const buttons = ["shop.card.pick", ...(item.category === "Buy it again" ? [] : ["shop.category:" + item.category]),
+      "shop.tile:" + item.id, "shop.buy", "shop.back"];
+    for (const press of buttons) steps.push({ do: "tap", hand: "right", press }, { do: "wait", seconds: .6 });
+    steps.push({ do: "rest", hand: "right" });
+    n.setSource(cardHands(steps, tablePort));
+  }
+  if (control) n.setSource({ name: "scripted", at(tick) {
+    const frame = stillInputs(tick, config);
+    if (tick === 2400) frame.presses.push("shop.buy:" + event.slice(4));
+    return frame;
+  } });
+  if (path === "held") {
+    const hands = scriptedHands(config, tablePort, n.engine.ctx.random, []);
+    let taking: number | undefined;
+    const source: InputSource & { gripBlend: number } = { name: "scripted", gripBlend: 1, at(tick, world) {
+      const deck = world.shop.bought.find(b => b.item === "boombox");
+      if (deck && tick >= deck.tick + 120 && taking === undefined) {
+        hands.add([{ do: "take", hand: "left", thing: deck.uid }]);
+        taking = tick;
+      }
+      const frame = hands.at(tick, world);
+      if (tick === 30) frame.presses.push("shop.buy:boombox");
+      if (taking !== undefined && tick >= taking + 150)
+        frame.hands.left.pinch = tick >= taking + 170 && tick < taking + 190 ? 1 : 0;
+      return frame;
+    } };
+    n.setSource(source);
+  }
   // Spy only on calls made by production. Do not drain, replace or re-order anything.
   const spy = vi.spyOn(join, "takeSaid");
   const lines: SpokenLine[] = [], taps: string[] = [];
@@ -66,7 +104,7 @@ function walk(ear: Awaited<ReturnType<typeof monitor>>, target: typeof rows[numb
   const played: { tick: number; id: string; take: number; file: string; route: boolean }[] = [];
   const physical = new Set<string>();
   let pendingAt: number | undefined;
-  const limit = hz * (touch ? 45 : SHOP_GAGS[event].seconds + 18);
+  const limit = hz * (control ? 78 : path !== "gag" ? 50 : SHOP_GAGS[event].seconds + 18);
   while (w.tick < limit && !w.game.over) {
     const tick = w.tick, before = audio.starts.length;
     audio.advance(1 / hz);
@@ -121,17 +159,27 @@ function walk(ear: Awaited<ReturnType<typeof monitor>>, target: typeof rows[numb
       MOMENT.get(moment!)!.entries.some(e => e.id === id) &&
       hook?.kind === "line_said" && hook.line.speaker === speaker && hook.line.why.endsWith(event) &&
       log.length === 1 && !log[0].silent && log[0].source === speaker + ".mouth" && log[0].gain > 0 &&
-      src.length === 1 && src[0].route && (l.what === "line" ? !!caption : !caption);
+      src.length === 1 && src[0].route && (l.what === "line" ? !!caption && caption === LINE.get(id)?.text : !caption);
     return { id, t, speaker, what: l.what, caption, cut: l.cutTick, source: log[0]?.source,
       played: src, ok: !!ok, ...(!ok ? { log, hook, a } : {}) };
   });
+  const heard = shop.heardByHands();
+  const silent = !moment || control;
   const ok = hit && hit.moment === moment && hit.givenTick !== null && told.length === 1 &&
-    told[0].tick === hit.givenTick && (moment ? answers.length && answers.every(a => a.ok) &&
-    acts.filter(a => a.what !== "act").length === answers.length : !answers.length);
-  const result = { event, touch, taps, hit, pendingAt, physical: [...physical], end: w.tick,
+    told[0].tick === hit.givenTick && shop.refusedPresses().length === 0 &&
+    (!touch || (taps.includes("shop.tile:" + event.slice(4)) && taps.includes("shop.buy"))) &&
+    (path !== "held" || heard.some(h => h.tick === at && h.what === "boombox.play")) &&
+    (path !== "hair" || played.some(p => p.id === "G5.13" && p.tick < at!)) &&
+    (path !== "shared" || played.filter(p => p.id === "G4.15").length === 1 && played.some(p => p.id === "G4.15" && p.tick < at!)) &&
+    !join.talk.shopMomentPending(event, at!) &&
+    (!silent ? pendingAt === hit.givenTick && answers.length && answers.every(a => a.ok) &&
+      MOMENT.get(moment!)!.entries.every(e => answers.some(a => a.id === e.id)) &&
+      acts.filter(a => a.what !== "act").length === answers.length :
+      !answers.length && acts.every(a => a.what === "act"));
+  const result = { event, path, taps, heard, hit, pendingAt, physical: [...physical], end: w.tick,
     delivered: w.shop.bought, refused: shop.refusedPresses(), notes,
     acts: acts.map(a => [a.what, a.lineId, a.tick, a.act]), answers, ok: !!ok,
-    ...(!ok ? { seen, played } : {}) };
+    ...(!ok || control ? { seen, played } : {}) };
   console.log("TRACE69 " + JSON.stringify(result));
   return result;
 }
@@ -140,6 +188,9 @@ it("follows real buy/use answers to captions and a routed source", async () => {
   console.log((await readTheList()).said);
   const ear = await monitor();
   const results = rows.filter(e => e.moment || e.event === "buy.flare").map(e => walk(ear, e));
-  results.push(walk(ear, rows.find(e => e.event === "buy.lighter")!, true));
-  expect(results.filter(r => !r.ok).map(r => r.event)).toEqual([]);
+  for (const i of SHOP_ITEMS) results.push(walk(ear, rows.find(e => e.event === "buy." + i.id)!, "touch"));
+  results.push(walk(ear, rows.find(e => e.event === "use.boombox.play")!, "held"),
+    walk(ear, rows.find(e => e.event === "buy.clippers")!, "hair"),
+    walk(ear, rows.find(e => e.event === "buy.bottle_rocket")!, "shared"));
+  expect(results.filter(r => !r.ok).map(r => r.path + ":" + r.event)).toEqual([]);
 }, 540_000);
