@@ -1,0 +1,192 @@
+45d1e64e7804b6c102818639eec324d0051ba003
+1d72b092659d80994c6a39350549498f6635c7099cc935a517537db76ac22c52  tests/B16365/camera-tap.test.ts
+9eb6d25aebce7b94791df3e72a28fae789c137231ed8e9925604f128020c1c6b  src/hands/sources/mouse.ts
+49fbd1db846d5c3ce45f14e0cd354a8f92617998dbea7b2ae77c65c025240ee2  tests/B16332/print.test.ts
+f71e84854421199250657b48569df3b776dc8256c85d7b3f95b61fb43bf5d90d  tests/hands.camera-lens.test.ts
+30e382a24051cf7cdcf0d7c8dfbd79e46cfe3f0b5aa4da10306dd47f347c6342  tests/hands.aim-served.test.ts
+16f849ac012cc0b7f25e26d4c5a3bbb59399cc3a583eb90b1e1bfd4b5ee2d167  tests/shop.snapsource.test.ts
+Mon Dec 21 12:42:18 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 16389595136 9738207232  63% /
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16365 tests/B16332/print.test.ts tests/hands.camera-lens.test.ts tests/hands.aim-served.test.ts tests/shop.snapsource.test.ts -t paid camera:|blur, switching away|instant camera: optical axis|one snap: the picture|the shutter and recharge|carried with the pointer on each man|T squeezes and tips nothing|T flicks it --maxWorkers=3 --reporter=verbose --no-color
+
+
+ RUN  v4.1.12 /home/user/workspace/B16355
+
+stdout | tests/shop.snapsource.test.ts > one snap: the picture, the print's subject and the event are of the camera in the hand as it stood at the flash (B9519) > (1) the right hand: Sal, a second closing inside the recharge, then Vince, Donnie and the ceiling, the flash recharged between
+MEASURED the right hand holds bought.1, lens asked toward -0.00 1.21 -0.71: the flash fired; the print print_1 on tick 1168, subject Sal; events use.camera.shot.sal; the picture's lens on the row's first two ticks has Sal, Sal in it, 0.00, 0.00 mm and 0.000, 0.000 degrees from the held camera's lens at the end of the snap's own step (nearest the step -11 from it), 0.000 degrees and 0.00 mm between the two ticks, the hand left out of the draw: right, right
+MEASURED inside the recharge: the right hand holds bought.1, lens asked toward -0.82 1.32 0.03: the flash did NOT fire; the print none; events none; the picture's lens on the row's first two ticks has  in it,  mm and  degrees from the held camera's lens at the end of the snap's own step (nearest the step NaN from it), Infinity degrees and Infinity mm between the two ticks, the hand left out of the draw: 
+MEASURED the right hand holds bought.1, lens asked toward -0.82 1.32 0.03: the flash fired; the print print_2 on tick 1628, subject Vince; events use.camera.shot.vince; the picture's lens on the row's first two ticks has Vince, Vince in it, 0.00, 0.00 mm and 0.000, 0.000 degrees from the held camera's lens at the end of the snap's own step (nearest the step -11 from it), 0.000 degrees and 0.00 mm between the two ticks, the hand left out of the draw: right, right
+MEASURED the right hand holds bought.1, lens asked toward 0.87 1.27 -0.01: the flash fired; the print print_3 on tick 1948, subject Donnie; events use.camera.shot.donnie; the picture's lens on the row's first two ticks has Donnie, Donnie in it, 0.00, 0.00 mm and 0.000, 0.000 degrees from the held camera's lens at the end of the snap's own step (nearest the step -11 from it), 0.000 degrees and 0.00 mm between the two ticks, the hand left out of the draw: right, right
+MEASURED the right hand holds bought.1, lens asked toward 0.00 3.00 0.50: the flash fired; the print print_4 on tick 2268, subject null; events none; the picture's lens on the row's first two ticks has null, null in it, 0.00, 0.00 mm and 0.000, 0.000 degrees from the held camera's lens at the end of the snap's own step (nearest the step -11 from it), 0.000 degrees and 0.00 mm between the two ticks, the hand left out of the draw: right, right
+
+ ✓ |unit| tests/shop.snapsource.test.ts > one snap: the picture, the print's subject and the event are of the camera in the hand as it stood at the flash (B9519) > (1) the right hand: Sal, a second closing inside the recharge, then Vince, Donnie and the ceiling, the flash recharged between 8473ms
+stdout | tests/hands.aim-served.test.ts > a served thing held by the mouse from the seat (B8382, B8385) > the hairspray: on the arm, its nozzle on the man the pointer is on, T squeezes and tips nothing, the button's up throws nothing
+hairspray at Sal (tick 1326): nozzle 0.03 deg off the middle of his head as drawn, 1.266 m along; from the eyes the wrist is 47.5 deg and the thing 43.8 deg off the line to him; fingers 8.6 deg from the nozzle's way; wrist turned 51.5 deg from the take's
+  T: pinch 0.00 -> 1 on tick 0 -> 0.00; the thing's up.y 0.982 before, least 0.982 while squeezed
+hairspray at Vince (tick 1452): nozzle 0.04 deg off the middle of his head as drawn, 1.192 m along; from the eyes the wrist is 88.9 deg and the thing 78.6 deg off the line to him; fingers 8.6 deg from the nozzle's way; wrist turned 98.6 deg from the take's
+  T: pinch 0.00 -> 1 on tick 0 -> 0.00; the thing's up.y 0.954 before, least 0.954 while squeezed
+hairspray at Donnie (tick 1578): nozzle 0.33 deg off the middle of his head as drawn, 1.016 m along; from the eyes the wrist is 60.6 deg and the thing 52.6 deg off the line to him; fingers 8.6 deg from the nozzle's way; wrist turned 55.9 deg from the take's
+  T: pinch 0.00 -> 1 on tick 0 -> 0.00; the thing's up.y 0.958 before, least 0.958 while squeezed
+hairspray: by T at Sal, Vince, Donnie the shop heard use.hairspray.spray.sal | use.hairspray.spray.vince | use.hairspray.spray.donnie; the carried body's lowest point 55.1 mm over the felt
+hairspray: wrist at most 0.558 m from the shoulder (arm 0.56 m), eyes at most 0.000 m from the seat; button up on Sal: laid 0.655 m from the shoulder, 0.248 m from the hand, fastest 1.96 m/s, up.y 1.000
+
+ ✓ |unit| tests/hands.aim-served.test.ts > a served thing held by the mouse from the seat (B8382, B8385) > the hairspray: on the arm, its nozzle on the man the pointer is on, T squeezes and tips nothing, the button's up throws nothing 9901ms
+ ✓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > right mouse: take the developed paper, read the face upright and release it 12837ms
+stdout | tests/shop.snapsource.test.ts > one snap: the picture, the print's subject and the event are of the camera in the hand as it stood at the flash (B9519) > (1) the left hand: Sal, a second closing inside the recharge, then Vince, Donnie and the ceiling, the flash recharged between
+MEASURED the left hand holds bought.1, lens asked toward -0.00 1.21 -0.71: the flash fired; the print print_1 on tick 1168, subject Sal; events use.camera.shot.sal; the picture's lens on the row's first two ticks has Sal, Sal in it, 0.00, 0.00 mm and 0.000, 0.000 degrees from the held camera's lens at the end of the snap's own step (nearest the step -11 from it), 0.000 degrees and 0.00 mm between the two ticks, the hand left out of the draw: left, left
+MEASURED inside the recharge: the left hand holds bought.1, lens asked toward -0.82 1.32 0.03: the flash did NOT fire; the print none; events none; the picture's lens on the row's first two ticks has  in it,  mm and  degrees from the held camera's lens at the end of the snap's own step (nearest the step NaN from it), Infinity degrees and Infinity mm between the two ticks, the hand left out of the draw: 
+MEASURED the left hand holds bought.1, lens asked toward -0.82 1.32 0.03: the flash fired; the print print_2 on tick 1628, subject Vince; events use.camera.shot.vince; the picture's lens on the row's first two ticks has Vince, Vince in it, 0.00, 0.00 mm and 0.000, 0.000 degrees from the held camera's lens at the end of the snap's own step (nearest the step -11 from it), 0.000 degrees and 0.00 mm between the two ticks, the hand left out of the draw: left, left
+MEASURED the left hand holds bought.1, lens asked toward 0.87 1.27 -0.01: the flash fired; the print print_3 on tick 1948, subject Donnie; events use.camera.shot.donnie; the picture's lens on the row's first two ticks has Donnie, Donnie in it, 0.00, 0.00 mm and 0.000, 0.000 degrees from the held camera's lens at the end of the snap's own step (nearest the step -11 from it), 0.000 degrees and 0.00 mm between the two ticks, the hand left out of the draw: left, left
+MEASURED the left hand holds bought.1, lens asked toward 0.00 3.00 0.50: the flash fired; the print print_4 on tick 2268, subject null; events none; the picture's lens on the row's first two ticks has null, null in it, 0.00, 0.00 mm and 0.000, 0.000 degrees from the held camera's lens at the end of the snap's own step (nearest the step -11 from it), 0.000 degrees and 0.00 mm between the two ticks, the hand left out of the draw: left, left
+
+ ✓ |unit| tests/shop.snapsource.test.ts > one snap: the picture, the print's subject and the event are of the camera in the hand as it stood at the flash (B9519) > (1) the left hand: Sal, a second closing inside the recharge, then Vince, Donnie and the ceiling, the flash recharged between 7311ms
+stdout | tests/hands.aim-served.test.ts > a served thing held by the mouse from the seat (B8382, B8385) > the extinguisher: on the arm, its nozzle on the man the pointer is on, T squeezes and tips nothing, the button's up throws nothing
+extinguisher at Sal (tick 1354): nozzle 0.16 deg off the middle of his head as drawn, 1.361 m along; from the eyes the wrist is 36.1 deg and the thing 38.2 deg off the line to him; fingers 9.5 deg from the nozzle's way; wrist turned 42.2 deg from the take's
+  T: pinch 0.00 -> 1 on tick 0 -> 0.00; the thing's up.y 0.981 before, least 0.981 while squeezed
+extinguisher at Vince (tick 1480): nozzle 0.08 deg off the middle of his head as drawn, 1.156 m along; from the eyes the wrist is 92.2 deg and the thing 76.0 deg off the line to him; fingers 9.5 deg from the nozzle's way; wrist turned 93.0 deg from the take's
+  T: pinch 0.00 -> 1 on tick 0 -> 0.00; the thing's up.y 0.952 before, least 0.952 while squeezed
+extinguisher at Donnie (tick 1606): nozzle 0.11 deg off the middle of his head as drawn, 0.981 m along; from the eyes the wrist is 57.3 deg and the thing 45.2 deg off the line to him; fingers 9.5 deg from the nozzle's way; wrist turned 47.9 deg from the take's
+  T: pinch 0.00 -> 1 on tick 0 -> 0.00; the thing's up.y 0.952 before, least 0.952 while squeezed
+extinguisher at Sal (tick 1732): nozzle 0.36 deg off the middle of his head as drawn, 1.263 m along; from the eyes the wrist is 38.8 deg and the thing 38.9 deg off the line to him; fingers 9.5 deg from the nozzle's way; wrist turned 44.3 deg from the take's
+  T: pinch 0.00 -> 1 on tick 0 -> 0.00; the thing's up.y 0.980 before, least 0.980 while squeezed
+extinguisher: by T at Sal, Vince, Donnie, Sal the shop heard nothing | use.extinguisher.blast.vince | use.extinguisher.blast.donnie | use.extinguisher.blast.sal; the carried body's lowest point 48.5 mm over the felt
+extinguisher: wrist at most 0.552 m from the shoulder (arm 0.56 m), eyes at most 0.000 m from the seat; button up on Sal: laid 0.669 m from the shoulder, 0.287 m from the hand, fastest 2.91 m/s, up.y 1.000
+
+ ✓ |unit| tests/hands.aim-served.test.ts > a served thing held by the mouse from the seat (B8382, B8385) > the extinguisher: on the arm, its nozzle on the man the pointer is on, T squeezes and tips nothing, the button's up throws nothing 6965ms
+ ✓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > right controller: take the developed paper, read the face upright and release it 7327ms
+stdout | tests/hands.aim-served.test.ts > a served thing held by the mouse from the seat (B8382, B8385) > the clippers: carried with the pointer on each man the wrist stays on the arm, T closes the finger on it and the shop hears it, the button's up throws nothing
+clippers at Sal (tick 1347): the thing 1.263 m from the middle of his head; pinch 0.00 before T, 1.00 with T held, 0.00 after
+clippers at Vince (tick 1479): the thing 0.976 m from the middle of his head; pinch 0.00 before T, 1.00 with T held, 0.00 after
+clippers at Donnie (tick 1611): the thing 0.891 m from the middle of his head; pinch 0.00 before T, 1.00 with T held, 0.00 after
+clippers: the shop heard clip.on 2 times by T at the three men
+clippers: the shop heard clip.off 1 times by T at the three men
+clippers: wrist at most 0.560 m from the shoulder (arm 0.56 m), eyes at most 0.000 m from the seat; button up on Sal: laid 0.658 m from the shoulder, 0.077 m from the hand, fastest 0.84 m/s, up.y 1.000
+
+ ✓ |unit| tests/hands.aim-served.test.ts > a served thing held by the mouse from the seat (B8382, B8385) > the clippers: carried with the pointer on each man the wrist stays on the arm, T closes the finger on it and the shop hears it, the button's up throws nothing 5890ms
+stdout | tests/shop.snapsource.test.ts > one snap: the picture, the print's subject and the event are of the camera in the hand as it stood at the flash (B9519) > (2) seven prints in one night, 6 kept: each kept row's subject is still the one its own snap gave it
+MEASURED seven snaps made print_1 Sal, print_2 Vince, print_3 Donnie, print_4 null, print_5 Donnie, print_6 Sal, print_7 Vince; kept at the end print_2 Vince, print_3 Donnie, print_4 null, print_5 Donnie, print_6 Sal, print_7 Vince
+
+ ✓ |unit| tests/shop.snapsource.test.ts > one snap: the picture, the print's subject and the event are of the camera in the hand as it stood at the flash (B9519) > (2) seven prints in one night, 6 kept: each kept row's subject is still the one its own snap gave it 8107ms
+stdout | tests/shop.snapsource.test.ts > one snap: the picture, the print's subject and the event are of the camera in the hand as it stood at the flash (B9519) > (3) the hand turning at the snap: the picture is through the lens as it stood when the shop heard the snap, and not as it stands a tick or two later
+MEASURED the right hand holds bought.1, lens asked toward -0.00 1.21 -0.71, the hand turning 3.99 degrees a tick at the snap, the held lens 4.12, 0.62, 4.12 degrees off the asked place at the end of the step before the snap's, the snap's own and the next: the flash fired; the print print_1 on tick 1168, subject Sal; events use.camera.shot.sal; the picture's lens on the row's first two ticks has Sal, Sal in it, 0.00, 0.00 mm and 0.000, 0.000 degrees from the held camera's lens at the end of the snap's own step (nearest the step 0 from it), 0.000 degrees and 0.00 mm between the two ticks, the hand left out of the draw: right, right
+
+ ✓ |unit| tests/shop.snapsource.test.ts > one snap: the picture, the print's subject and the event are of the camera in the hand as it stood at the flash (B9519) > (3) the hand turning at the snap: the picture is through the lens as it stood when the shop heard the snap, and not as it stands a tick or two later 3064ms
+stdout | tests/hands.aim-served.test.ts > a served thing held by the mouse from the seat (B8382, B8385) > the tonic: carried with the pointer on each man the wrist stays on the arm, T closes the finger on it and the shop hears it, the button's up throws nothing
+tonic at Sal (tick 1364): the thing 1.099 m from the middle of his head; pinch 0.00 before T, 1.00 with T held, 0.00 after
+tonic at Vince (tick 1496): the thing 0.902 m from the middle of his head; pinch 0.00 before T, 1.00 with T held, 0.00 after
+tonic at Donnie (tick 1628): the thing 0.743 m from the middle of his head; pinch 0.00 before T, 1.00 with T held, 0.00 after
+tonic: the shop heard tonic.open 1 times by T at the three men
+tonic: wrist at most 0.560 m from the shoulder (arm 0.56 m), eyes at most 0.000 m from the seat; button up on Sal: laid 0.670 m from the shoulder, 0.053 m from the hand, fastest 0.48 m/s, up.y 1.000
+
+ ✓ |unit| tests/hands.aim-served.test.ts > a served thing held by the mouse from the seat (B8382, B8385) > the tonic: carried with the pointer on each man the wrist stays on the arm, T closes the finger on it and the shop hears it, the button's up throws nothing 5655ms
+ ✓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > right mouse: both grip and shutter survive turning away and back; each man is inside the lens 10052ms
+stdout | tests/shop.snapsource.test.ts > one snap: the picture, the print's subject and the event are of the camera in the hand as it stood at the flash (B9519) > (4) two cameras bought, the newer in the right hand with its lens on Sal, the other left on the felt: the picture is through the one in the hand
+MEASURED the right hand holds bought.2, lens asked toward -0.00 1.21 -0.71: the flash fired; the print print_1 on tick 1817, subject Sal; events use.camera.shot.sal; the picture's lens on the row's first two ticks has Sal, Sal in it, 0.00, 0.00 mm and 0.000, 0.000 degrees from the held camera's lens at the end of the snap's own step (nearest the step -11 from it), 0.000 degrees and 0.00 mm between the two ticks, the hand left out of the draw: right, right; the other camera bought.1 lies table at 0.210 0.787 0.130, its lens 0.589 m from the picture's; the room's cameras in the list's order: bought.1, bought.2
+
+ ✓ |unit| tests/shop.snapsource.test.ts > one snap: the picture, the print's subject and the event are of the camera in the hand as it stood at the flash (B9519) > (4) two cameras bought, the newer in the right hand with its lens on Sal, the other left on the felt: the picture is through the one in the hand 4366ms
+ ✓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > right controller: real squeeze, lens faces out of the grip, rotating the wrist reverses the lens without tracking a man 3056ms
+stdout | tests/hands.aim-served.test.ts > a served thing held by the mouse from the seat (B8382, B8385) > the flare: carried with the pointer on each man the wrist stays on the arm, T closes the finger on it and the shop hears it, the button's up throws nothing
+flare at Sal (tick 1374): the thing 1.129 m from the middle of his head; pinch 0.00 before T, 1.00 with T held, 0.00 after
+flare at Vince (tick 1506): the thing 0.928 m from the middle of his head; pinch 0.00 before T, 1.00 with T held, 0.00 after
+flare at Donnie (tick 1638): the thing 0.903 m from the middle of his head; pinch 0.00 before T, 1.00 with T held, 0.00 after
+flare: the shop heard use.flare.strike 1 times by T at the three men
+flare: wrist at most 0.560 m from the shoulder (arm 0.56 m), eyes at most 0.000 m from the seat; button up on Sal: laid 0.622 m from the shoulder, 0.206 m from the hand, fastest 1.89 m/s, up.y 1.000
+
+ ✓ |unit| tests/hands.aim-served.test.ts > a served thing held by the mouse from the seat (B8382, B8385) > the flare: carried with the pointer on each man the wrist stays on the arm, T closes the finger on it and the shop hears it, the button's up throws nothing 5720ms
+stdout | tests/shop.snapsource.test.ts > one snap: the picture, the print's subject and the event are of the camera in the hand as it stood at the flash (B9519) > (4) two cameras bought, the older in the right hand with its lens on Sal, the other left on the felt: the picture is through the one in the hand
+MEASURED the right hand holds bought.1, lens asked toward -0.00 1.21 -0.71: the flash fired; the print print_1 on tick 1817, subject Sal; events use.camera.shot.sal; the picture's lens on the row's first two ticks has Sal, Sal in it, 0.00, 0.00 mm and 0.000, 0.000 degrees from the held camera's lens at the end of the snap's own step (nearest the step -11 from it), 0.000 degrees and 0.00 mm between the two ticks, the hand left out of the draw: right, right; the other camera bought.2 lies floor at 0.352 0.048 0.860, its lens 1.168 m from the picture's; the room's cameras in the list's order: bought.1, bought.2
+
+ ✓ |unit| tests/shop.snapsource.test.ts > one snap: the picture, the print's subject and the event are of the camera in the hand as it stood at the flash (B9519) > (4) two cameras bought, the older in the right hand with its lens on Sal, the other left on the felt: the picture is through the one in the hand 3950ms
+stdout | tests/hands.aim-served.test.ts > a served thing held by the mouse from the seat (B8382, B8385) > the camera: carried with the pointer on each man the wrist stays on the arm, T closes the finger on it and the shop hears it, the button's up throws nothing
+camera at Sal (tick 1362): the thing 1.056 m from the middle of his head; pinch 0.00 before T, 1.00 with T held, 0.00 after
+camera at Vince (tick 1494): the thing 1.081 m from the middle of his head; pinch 0.00 before T, 1.00 with T held, 0.00 after
+camera at Donnie (tick 1626): the thing 0.807 m from the middle of his head; pinch 0.00 before T, 1.00 with T held, 0.00 after
+camera: the shop heard camera.shot 2 times by T at the three men
+camera: wrist at most 0.560 m from the shoulder (arm 0.56 m), eyes at most 0.000 m from the seat; button up on Sal: laid 0.672 m from the shoulder, 0.169 m from the hand, fastest 1.56 m/s, up.y 1.000
+
+ ✓ |unit| tests/hands.aim-served.test.ts > a served thing held by the mouse from the seat (B8382, B8385) > the camera: carried with the pointer on each man the wrist stays on the arm, T closes the finger on it and the shop hears it, the button's up throws nothing 6702ms
+ ✓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > left mouse: take the developed paper, read the face upright and release it 8463ms
+stdout | tests/hands.aim-served.test.ts > the lighter of the table, held by the mouse (B8047) > taken with E and a press, T flicks it: the finger 0, 1 with the key down, 0 again, the flame up once, and the lid shuts when the button lets it go
+the lighter in the right hand (tick 450): pinch 0.00 before T, 1.00 with T held, 0.00 after; lit true; lighter.flame played 1 times
+
+ ✓ |unit| tests/hands.aim-served.test.ts > the lighter of the table, held by the mouse (B8047) > taken with E and a press, T flicks it: the finger 0, 1 with the key down, 0 again, the flame up once, and the lid shuts when the button lets it go 2150ms
+ ↓ |unit| tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > the two tools of the shop that are worked at a head are the ones brought
+ ↓ |unit| tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > the clippers in the left hand (Tab) at Vince: the lean follows the pointer to his head, T cuts his hair, the thing never in his head, he sits back with them
+ ↓ |unit| tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > the clippers in the right hand at Donnie, then the pointer goes to Sal with E held: T cuts at Donnie, the lean goes over with the pointer
+ ↓ |unit| tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > clippers in the right hand on Donnie's face at [0.6,0.12,0.7]: the motor runs, but bare skin cuts nothing
+ ↓ |unit| tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > clippers in the right hand on Donnie's face at [0.82,0.12,0.53]: the motor runs, but bare skin cuts nothing
+ ↓ |unit| tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > clippers in the right hand on Donnie's face at [0.68,0.28,0.66]: the motor runs, but bare skin cuts nothing
+ ↓ |unit| tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > clippers in the left hand on Vince's face at [0,0,0]: the motor runs, but bare skin cuts nothing
+ ↓ |unit| tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > clippers in the left hand on Vince's face at [0.6,-0.3,0.7]: the motor runs, but bare skin cuts nothing
+ ↓ |unit| tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > clippers in the left hand on Vince's face at [-0.6,-0.3,0.7]: the motor runs, but bare skin cuts nothing
+ ↓ |unit| tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > clippers in the right hand at Donnie's mustache: the mustache, not the mullet
+ ↓ |unit| tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > the tonic in the left hand (Tab) at Vince: T opens it and it is shaken on him
+ ↓ |unit| tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > Sal: in his chair he is not reached with the tonic; as he leans over the felt to serve and to take the money for a second thing, T works it on him
+ ↓ |unit| tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > Sal: in his chair he is not reached with the clippers; as he leans over the felt to serve and to take the money for a second thing, T works it on him
+ ↓ |unit| tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > Sal comes over the felt to the tonic held out in the right hand: on every tick its middle is out of his head, the wrist on the arm and no step over the top step; T works it on him
+ ↓ |unit| tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > Sal comes over the felt to the clippers held out in the right hand: on every tick its middle is out of his head, the wrist on the arm and no step over the top step; T works it on him
+ ↓ |unit| tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > Sal comes over the felt to the tonic held out in the left hand (Tab): on every tick its middle is out of his head, the wrist on the arm and no step over the top step; T works it on him
+ ↓ |unit| tests/hands.aim-served.test.ts > a tool is brought to a man's head by E, the pointer and T, the mouse alone (B8499) > Sal comes over the felt to the clippers held out in the left hand (Tab): on every tick its middle is out of his head, the wrist on the arm and no step over the top step; T works it on him
+ ↓ |unit| tests/hands.aim-served.test.ts > an aimed thing in either hand, where the other wrist stands in its way (B9179) > the hairspray in the right hand: its nozzle's line on each man's head as drawn, read in the room; the wrists apart, the wrist on the arm, T heard at each man
+ ↓ |unit| tests/hands.aim-served.test.ts > an aimed thing in either hand, where the other wrist stands in its way (B9179) > the hairspray in the left hand (Tab): its nozzle's line on each man's head as drawn, read in the room; the wrists apart, the wrist on the arm, T heard at each man
+ ↓ |unit| tests/hands.aim-served.test.ts > an aimed thing in either hand, where the other wrist stands in its way (B9179) > the extinguisher in the left hand (Tab): its nozzle's line on each man's head as drawn, read in the room; the wrists apart, the wrist on the arm, T heard at each man
+stdout | tests/B16365/camera-tap.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/B16332/print.test.ts > the shutter and recharge are not the sound of shaking the sheet
+order {"tick":1248,"flash":-1,"grip":[null,null,0,0,-1,null],"history":null,"prints":[],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:camera","shop.buy"],"sounds":[],"response":["buy.card"]}
+camera grip {"tick":2172,"flash":-1,"camera":[0.1651019,0.9485095,0.3535334],"grip":["bought.1","fist",1,0,1998,[0.1651019,0.9485095,0.3535334]],"history":"bought.1","prints":[],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:camera","shop.buy"],"sounds":[],"response":["buy.card","buy.camera"]}
+flash {"tick":2268,"flash":2268,"camera":[0.1499989,0.9500012,0.2899993],"grip":["bought.1","fist",1,0,1998,[0.1499989,0.9500012,0.2899993]],"history":"bought.1","prints":[{"id":"print_1","tick":2268,"developedAt":2508,"subject":"Sal"}],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:camera","shop.buy"],"sounds":[{"tick":2268,"action":"play","id":"camera.shot","kind":"sound","at":[0.1499989,0.9500012,0.2899993],"source":"camera","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2268,"action":"play","id":"camera.charge","kind":"sound","at":[0.1499989,0.9500012,0.2899993],"source":"camera","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"response":["buy.card","buy.camera","use.camera.shot.sal"]}
+landed {"tick":2334,"flash":2268,"camera":[0,0.7884999999999999,0.3215],"paper":["made.1","table",[0.16882037607914793,0.74025,0.41407992716718534],null,"made.1"],"grip":[null,null,0,0,1998,null],"history":null,"prints":[{"id":"print_1","tick":2268,"developedAt":2508,"subject":"Sal"}],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:camera","shop.buy"],"sounds":[{"tick":2268,"action":"play","id":"camera.shot","kind":"sound","at":[0.1499989,0.9500012,0.2899993],"source":"camera","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2268,"action":"play","id":"camera.charge","kind":"sound","at":[0.1499989,0.9500012,0.2899993],"source":"camera","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"response":["buy.card","buy.camera","use.camera.shot.sal"]}
+paper grip {"tick":2393,"flash":2268,"camera":[0.10079206401263816,0.7875,0.42229206401263814],"paper":["made.1","hand",[0.1688204,0.7513797,0.41408],"right","made.1"],"grip":["made.1","pinch",1,0,2369,[0.1688204,0.7513797,0.41408]],"history":"made.1","prints":[{"id":"print_1","tick":2268,"developedAt":2508,"subject":"Sal"}],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:camera","shop.buy"],"sounds":[{"tick":2268,"action":"play","id":"camera.shot","kind":"sound","at":[0.1499989,0.9500012,0.2899993],"source":"camera","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2268,"action":"play","id":"camera.charge","kind":"sound","at":[0.1499989,0.9500012,0.2899993],"source":"camera","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"response":["buy.card","buy.camera","use.camera.shot.sal"]}
+lift {"tick":2417,"flash":2268,"camera":[0.10079206401263816,0.7875,0.42229206401263814],"paper":["made.1","hand",[0.0893947,1.0350145,0.372261],"right","made.1"],"grip":["made.1","pinch",1,0,2369,[0.0893947,1.0350145,0.372261]],"history":"made.1","prints":[{"id":"print_1","tick":2268,"developedAt":2508,"subject":"Sal"}],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:camera","shop.buy"],"sounds":[{"tick":2268,"action":"play","id":"camera.shot","kind":"sound","at":[0.1499989,0.9500012,0.2899993],"source":"camera","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2268,"action":"play","id":"camera.charge","kind":"sound","at":[0.1499989,0.9500012,0.2899993],"source":"camera","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"response":["buy.card","buy.camera","use.camera.shot.sal"]}
+shake {"tick":2473,"flash":2268,"camera":[0.10079206401263816,0.7875,0.42229206401263814],"paper":["made.1","hand",[0.0893947,1.0350145,0.372261],"right","made.1"],"grip":["made.1","pinch",1,0,2369,[0.0893947,1.0350145,0.372261]],"history":"made.1","prints":[{"id":"print_1","tick":2268,"developedAt":2508,"subject":"Sal"}],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:camera","shop.buy"],"sounds":[{"tick":2268,"action":"play","id":"camera.shot","kind":"sound","at":[0.1499989,0.9500012,0.2899993],"source":"camera","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2268,"action":"play","id":"camera.charge","kind":"sound","at":[0.1499989,0.9500012,0.2899993],"source":"camera","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2438,"action":"play","id":"camera.print","kind":"sound","at":[0.0893947,1.0350145,0.372261],"source":"thing:made.1","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"response":["buy.card","buy.camera","use.camera.shot.sal"]}
+travel {"start":2418,"x":[118,140,153,153,140,118,89,61,39,26,26,39,61,89,118,140,153,153,140,118,89,61,39,26,26,39,61,89,118,140,153,153,140,118,89,61,39,26,26,39,61,89,118,140,153,153,140,118,89,61,39,26,26,39,61,89]}
+shake {"tick":2600,"flash":2268,"camera":[0.10079206401263816,0.7875,0.42229206401263814],"paper":["made.1","hand",[0.0893947,1.0350145,0.372261],"right","made.1"],"grip":["made.1","pinch",1,0,2369,[0.0893947,1.0350145,0.372261]],"history":"made.1","prints":[{"id":"print_1","tick":2268,"developedAt":2508,"subject":"Sal"}],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:camera","shop.buy"],"sounds":[{"tick":2268,"action":"play","id":"camera.shot","kind":"sound","at":[0.1499989,0.9500012,0.2899993],"source":"camera","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2268,"action":"play","id":"camera.charge","kind":"sound","at":[0.1499989,0.9500012,0.2899993],"source":"camera","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2438,"action":"play","id":"camera.print","kind":"sound","at":[0.0893947,1.0350145,0.372261],"source":"thing:made.1","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2579,"action":"play","id":"camera.print","kind":"sound","at":[0.0893947,1.0350145,0.372261],"source":"thing:made.1","gain":0.887176,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"response":["buy.card","buy.camera","use.camera.shot.sal"]}
+travel {"start":2559,"x":[118,140,153,153,140,118,89,61,39,26,26,39,61,89,118,140,153,153,140,118,89,61,39,26,26,39,61,89,118,140,153,153,140,118,89,61,39,26,26,39,61,89]}
+dropped {"tick":2790,"flash":2268,"camera":[0.10079206401263816,0.7879999999999999,0.42229206401263814],"paper":["made.1","table",[0.09994817322453264,0.74025,0.41858763253246684],null,"made.1"],"grip":[null,null,0,0,2369,null],"history":null,"prints":[{"id":"print_1","tick":2268,"developedAt":2508,"subject":"Sal"}],"taps":["shop.card.pick","shop.category:Fun and games","shop.tile:camera","shop.buy"],"sounds":[{"tick":2268,"action":"play","id":"camera.shot","kind":"sound","at":[0.1499989,0.9500012,0.2899993],"source":"camera","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2268,"action":"play","id":"camera.charge","kind":"sound","at":[0.1499989,0.9500012,0.2899993],"source":"camera","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2438,"action":"play","id":"camera.print","kind":"sound","at":[0.0893947,1.0350145,0.372261],"source":"thing:made.1","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2579,"action":"play","id":"camera.print","kind":"sound","at":[0.0893947,1.0350145,0.372261],"source":"thing:made.1","gain":0.887176,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"response":["buy.card","buy.camera","use.camera.shot.sal"]}
+
+ ✓ |unit| tests/B16332/print.test.ts > the shutter and recharge are not the sound of shaking the sheet 11345ms
+ ✓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > left controller: take the developed paper, read the face upright and release it 7138ms
+stdout | tests/B16365/camera-tap.test.ts > paid camera: an entire T tap between steps after putting down and taking again fires exactly once
+pickup { tick: [33m2173[39m, id: [32m'bought.1'[39m, held: [32m'bought.1'[39m, grab: [33m1998[39m, pinch: [33m0[39m }
+pickup { tick: [33m2944[39m, id: [32m'bought.1'[39m, held: [32m'bought.1'[39m, grab: [33m2769[39m, pinch: [33m0[39m }
+regrip {
+  first: [33m2268[39m,
+  second: [33m3039[39m,
+  closed: [33m1[39m,
+  open: [33m0[39m,
+  flashes: [ [33m2268[39m, [33m3039[39m ],
+  shots: [ [33m2268[39m, [33m3039[39m ],
+  prints: [
+    { id: [32m'print_1'[39m, tick: [33m2268[39m, developedAt: [33m2508[39m, subject: [32m'Sal'[39m },
+    { id: [32m'print_2'[39m, tick: [33m3039[39m, developedAt: [33m3279[39m, subject: [32m'Sal'[39m }
+  ]
+}
+
+ ✓ |unit| tests/B16365/camera-tap.test.ts > paid camera: an entire T tap between steps after putting down and taking again fires exactly once 12880ms
+ ✓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > left mouse: both grip and shutter survive turning away and back; each man is inside the lens 9312ms
+ ✓ |unit| tests/hands.camera-lens.test.ts > instant camera: optical axis from the front glass > left controller: real squeeze, lens faces out of the grip, rotating the wrist reverses the lens without tracking a man 2582ms
+stdout | tests/B16365/camera-tap.test.ts > blur, switching away and releasing the camera defeat a tap; holding through recharge never repeats
+pickup { tick: [33m2173[39m, id: [32m'bought.1'[39m, held: [32m'bought.1'[39m, grab: [33m1998[39m, pinch: [33m0[39m }
+
+ ✓ |unit| tests/B16365/camera-tap.test.ts > blur, switching away and releasing the camera defeat a tap; holding through recharge never repeats 8370ms
+
+ Test Files  5 passed (5)
+      Tests  24 passed | 20 skipped (44)
+   Start at  12:42:20
+   Duration  70.28s (transform 10.50s, setup 0ms, import 15.65s, tests 171.81s, environment 0ms)
+
+test exit 0
+Mon Dec 21 12:43:30 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 16389632000 9738170368  63% /
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+typecheck exit 0
+Mon Dec 21 12:43:40 UTC 2026
