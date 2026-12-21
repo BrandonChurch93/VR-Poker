@@ -706,7 +706,10 @@ export const createStage = (o: StageOptions) => {
           // Match the desktop. A player ending a session by hand still leaves immediately.
           if (readyForLobby(night.engine.world, stepped)) void session.end();
         } else {
-          if (!frozenIdle && !o.continuousIdle && !o.syncLiveFrames && liveFence) {
+          // Stats and probe draw continuously in the lobby, then measure the regular seated game.
+          const useFence = !o.syncLiveFrames && (!o.continuousIdle ||
+            (liveLike && seated && !stepped && !!night && !take && !worldTake));
+          if (!frozenIdle && useFence && liveFence) {
             if (gl.getSyncParameter(liveFence, gl.SYNC_STATUS) === gl.UNSIGNALED) {
               // The night advanced even though the previous picture is still in flight.
               // Never wait for the GPU to hear a short line, and never submit a second picture.
@@ -750,7 +753,7 @@ export const createStage = (o: StageOptions) => {
                 unpaintRest();
               }
             }
-          } else if (!o.continuousIdle && !o.syncLiveFrames) {
+          } else if (useFence) {
             const drawEnd = performance.now();
             const drawMs = drawEnd - drawStart;
             const frameMs = lastLiveDrawEnd === null ? drawMs : Math.max(drawMs, drawEnd - lastLiveDrawEnd);
