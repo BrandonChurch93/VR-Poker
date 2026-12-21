@@ -24,6 +24,7 @@ import type { ClockNumbers } from "../core/tick";
 import type { SoundEvent, Vec3, World } from "../core/world";
 import type { AnalyserLike, AudioLike, BufferLike, GainLike, NodeLike, PannerLike, ParamLike, SourceLike } from "./audio-types";
 import { BED_IDS } from "./book";
+import { brushPlace } from "./brush";
 import { classOf, fallsWithDistance, furtherUnderVoiceDb, gainDbOf, gainOfDb, isDeckMusic, turnedDownUnderVoice, type LevelAnswer, type LevelClass, type LevelPiece, type MixLevels } from "./levels";
 import type { Loader } from "./loader";
 import type { Manifest } from "./manifest";
@@ -881,7 +882,9 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
       panner.refDistance = TUNING.pannerRefDistanceM;
       // Only a plain sound falls with its distance; a row with no listed loudness plays as before M31.
       panner.rolloffFactor = fallsWithDistance(answer.class) || answer.missing === "lufs" ? TUNING.pannerRolloff : 0;
-      place(panner, lineMouth(row, world) ?? row.at);
+      const sleeve = brushPlace(row);
+      if (sleeve) place(panner, sleeve);
+      else place(panner, lineMouth(row, world) ?? row.at);
       out.connect(panner);
       out = panner;
       nodes.push(panner);
@@ -1475,7 +1478,10 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
       const now = audio.currentTime;
       for (const v of [...keyed.values(), ...loose]) {
         if (v.endsAt <= now) drop(v);
-        else if (v.moves && v.panner) {
+        else if (v.panner && v.row.id === "felt.brush") {
+          const at = brushPlace(v.row);
+          if (at) place(v.panner, at);
+        } else if (v.moves && v.panner) {
           const at = placeOf(v.moves, world, config);
           if (at) place(v.panner, at);
         } else if (v.panner && (v.row.id === "rocket.launch" || v.row.id === "rocket.skitter")) {

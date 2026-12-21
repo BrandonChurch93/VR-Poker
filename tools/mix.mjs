@@ -368,6 +368,57 @@ const deliveryTrack = (take, row, valid) => {
   };
 };
 
+const { BRUSH, brushSide, brushContact } = await fromSrc("sound", "brush.ts");
+
+// Hand snapshots are post-step: the play at local i first exists in state i+1.
+// A missing change means the same wrist (rest), not a straight line to the
+// next sample. Keep only this stroke's prefix so reverse seeks cannot see ahead.
+const brushTrack = (take, row, cfg) => {
+  const side = brushSide(row), hands = take.slices.hands, hz = take.clock?.tickHz;
+  const { ticks, startTick } = take;
+  if (!side || take.version !== 1 || take.mode !== "capture" ||
+      !Number.isSafeInteger(startTick) || startTick < 0 || !Number.isSafeInteger(ticks) ||
+      !Number.isSafeInteger(row.tick) || row.tick < 0 || row.tick >= ticks ||
+      hz !== cfg.clock.tickHz || !Array.isArray(hands) || hands[0]?.[0] !== 0) return null;
+  const absolute = startTick + row.tick;
+  if (!Number.isSafeInteger(absolute) || !Array.isArray(take.sound)) return null;
+  let play;
+  for (const event of take.sound) {
+    if (event?.tick > absolute) break;
+    if (event?.tick !== absolute || event.id !== row.id || event.source !== row.source) continue;
+    if (play || brushSide(event) !== side || event.take !== row.take ||
+        event.at.some((x,i) => x !== row.at[i])) return null;
+    play = event;
+  }
+  if (!play) return null;
+  let prev = -1, index = 0;
+  for (const pair of hands) {
+    if (!Array.isArray(pair) || pair.length !== 2 || !Number.isSafeInteger(pair[0]) ||
+        pair[0] <= prev || pair[0] > ticks) return null;
+    prev = pair[0];
+  }
+  const read = i => {
+    while (index + 1 < hands.length && hands[index + 1][0] <= i + 1) index++;
+    return hands[index][1];
+  };
+  let contact = brushContact(read(row.tick), side, row.tick, cfg.seat, hz);
+  if (!contact || contact.at.some((x,i) => x !== row.at[i])) return null;
+  const path = [row.at];
+  const limit = Math.min(ticks - row.tick, Math.round(BRUSH.againSeconds * hz));
+  return {
+    at(t, endTick) {
+      const n = Math.min(t, (endTick ?? ticks) - 1) - row.tick;
+      if (!Number.isSafeInteger(n) || n <= 0) return row.at;
+      while (contact && path.length <= n && path.length < limit) {
+        const i = row.tick + path.length;
+        contact = brushContact(read(i), side, i, cfg.seat, hz, contact);
+        if (contact) path.push(contact.at);
+      }
+      return path[Math.min(n, path.length - 1)];
+    },
+  };
+};
+
 const { motorPlay, motorPlace } = await fromSrc("sound", "clipper.ts");
 
 // Only the slice keys and soundLogOf's ticks are local. Shop records and
@@ -557,6 +608,7 @@ export const sourceTrackOf = (take, cfg = null) => {
       return history ? lineTrack(take, cfg, row, man) : null;
     }
     if (row.id === "shop.slide") return deliveryTrack(take, row, valid);
+    if (row.id === "felt.brush") return brushTrack(take, row, cfg ??= config());
     if (row.id === "clip.buzz") return motorTrack(take, row);
     if (row.id === "rocket.launch" || row.id === "rocket.skitter") return rocketTrack(take, row);
     // Only the two rows of physical Play. isTape is a level rule and

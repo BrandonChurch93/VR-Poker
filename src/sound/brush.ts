@@ -17,7 +17,7 @@
 //
 // What is remembered: each hand's last place and how long it has dragged, by the log the rows are written in.
 // MEASURED in Node. How it sounds, whether the numbers suit a real arm, and a headset: UNKNOWN.
-import type { Ctx, SoundEvent, World } from "../core/world";
+import type { Ctx, SoundEvent, Vec3, World } from "../core/world";
 import { sounding } from "./log";
 
 export const BRUSH = {
@@ -84,5 +84,68 @@ export const stepBrush = (world: World, ctx: Ctx): SoundEvent[] => {
     now.last = world.tick;
     out.push(row);
   }
+  if (world.mode !== "capture") followStrokes(world, ctx, out);
   return out;
 };
+
+const finitePoint = (p: Vec3 | null): p is Vec3 => Array.isArray(p) && p.length === 3 &&
+  Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
+
+export function brushSide(row: SoundEvent): Side | null {
+  if (row.id !== "felt.brush" || row.kind !== "sound" || row.action !== "play" ||
+      row.loop !== false || row.key !== null || row.silent || !finitePoint(row.at)) return null;
+  return row.source === "hand:left" ? "left" : row.source === "hand:right" ? "right" : null;
+}
+
+interface Contact { at: Vec3; holds: string | null; tick: number }
+
+// Position only. The trigger above still decides when a piece plays. Both readers
+// visit each completed step, and retire this particular stroke on the FIRST gap.
+export function brushContact(hands: World["hands"], side: Side, tick: number,
+    seat: Ctx["config"]["seat"], hz: number, before?: Contact): Contact | null {
+  const hand = hands?.[side], more = hands?.more?.[side], p = hand?.wrist?.p;
+  if (hand?.tracked !== true || !finitePoint(p) || !more || more.recovering || more.recoveryStep ||
+      more.awaitingOpen || !Number.isFinite(more.heightBefore) || more.heightBefore > BRUSH.touchM ||
+      (hand.holds !== null && typeof hand.holds !== "string") ||
+      Math.hypot(p[0], p[2]) > seat.tableDiameterM / 2 - BRUSH.feltInFromEdgeM) return null;
+  if (before) {
+    if (tick !== before.tick + 1 || hand.holds !== before.holds) return null;
+    const speed = Math.hypot(p[0] - before.at[0], p[2] - before.at[2]) * hz;
+    if (speed < BRUSH.restSpeed || speed > BRUSH.jumpSpeed) return null;
+  }
+  return { at: [p[0], seat.tableHeightM, p[2]], holds: hand.holds, tick };
+}
+
+// A delayed start can miss a lift AND the next touch between two draws.
+// Index by the actual event object, never a side alone. No pose enters the log.
+const positions = new WeakMap<SoundEvent, Vec3>();
+export const brushPlace = (row: SoundEvent): Vec3 | null =>
+  brushSide(row) ? positions.get(row) ?? row.at : null;
+
+type Stroke = { row: SoundEvent; contact: Contact };
+const strokes = new WeakMap<SoundEvent[], Partial<Record<Side, Stroke>>>();
+
+function followStrokes(world: World, ctx: Ctx, started: SoundEvent[]) {
+  const log = world.sound.events;
+  let active = strokes.get(log);
+  if (!active) {
+    if (!started.length) return;
+    strokes.set(log, (active = {}));
+  }
+  const hz = ctx.clock.tickHz;
+  for (const side of SIDES) {
+    const row = started.find(r => brushSide(r) === side);
+    const old = active[side];
+    const play = row ?? old?.row;
+    if (!play) continue;
+    const contact = world.tick - play.tick < Math.round(BRUSH.againSeconds * hz)
+      ? brushContact(world.hands, side, world.tick, ctx.config.seat, hz, row ? undefined : old?.contact)
+      : null;
+    if (!contact) delete active[side];
+    else {
+      active[side] = { row: play, contact };
+      positions.set(play, contact.at);
+    }
+  }
+  if (!active.left && !active.right) strokes.delete(log);
+}
