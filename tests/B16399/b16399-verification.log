@@ -1,0 +1,12 @@
+Mon Dec 21 13:02:05 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8710275072 17417527296  34% /
+87a42f439b394c6781d140b0e68f4990027f62b9
+6aa00607b1821b3d3b21d5e66da52ea1718a6ba4
+87a42f439b394c6781d140b0e68f4990027f62b9	refs/heads/agent/b16399-motor-wake
+error: unknown option `no-cone'
+usage: git sparse-checkout add [--skip-checks] (--stdin | <patterns>)
+
+    --skip-checks         skip some sanity checks on the given paths that might give false positives
+    --[no-]stdin          read patterns from standard in
+
