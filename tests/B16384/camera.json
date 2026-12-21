@@ -1,0 +1,6691 @@
+{
+  "sha": "a8dd5ed500cfca3a0bcc298665adf6ec59ed7639",
+  "tree": "d4805c80a7cc901873487f1260fa5bbea83142f9",
+  "build": {
+    "sha256": "2543db554a49bfff5d08fc25db5a5ff9d58162f0c495b4883a2b93a2ec2432d1",
+    "files": 3901,
+    "bytes": 240812848
+  },
+  "packed": {
+    "facesRel": "packs/faces.9b788acb.json",
+    "packedFaceCount": 657,
+    "packedSidecarCount": 38,
+    "audioIndexRel": "packs/audio-index.ccd42394.json",
+    "audioPackCount": 9,
+    "packedOggCount": 946,
+    "packedMp3Count": 0,
+    "packedTimingCount": 0,
+    "cacheName": "vr-poker-a8dd5ed500cf"
+  },
+  "seal": {
+    "sha256": "9eaaaf9ed9a49b147c34a003d033cc8441e2afc306a26e7acbdaab74e27c4b60",
+    "files": 3915,
+    "bytes": 283954884
+  },
+  "files": [
+    {
+      "id": "camera.shot",
+      "take": 0,
+      "path": "audio/opus/sfx/camera.shot.1.ogg",
+      "length": 47232,
+      "sha256": "305a06d04b290dcc8f53d95d2710a3a41b0b3ba5945efc9943e2164e637dae99",
+      "pack": "packs/audio-3.f3a21145.bin",
+      "byte": 521100
+    },
+    {
+      "id": "camera.shot",
+      "take": 1,
+      "path": "audio/opus/sfx/camera.shot.2.ogg",
+      "length": 48565,
+      "sha256": "17dc4c8e86e63757c9069d9c026b94ccb845babf871e92b9abe8b00d570f55bb",
+      "pack": "packs/audio-3.f3a21145.bin",
+      "byte": 568332
+    },
+    {
+      "id": "camera.shot",
+      "take": 0,
+      "path": "audio/mp3/sfx/camera.shot.1.mp3",
+      "length": 73172,
+      "sha256": "668980f9adf7cbb920b0a0c95bcfefb6a80a78e54e52c68cd1dd73a0ec974561"
+    },
+    {
+      "id": "camera.shot",
+      "take": 1,
+      "path": "audio/mp3/sfx/camera.shot.2.mp3",
+      "length": 73172,
+      "sha256": "1b7a57200c5923c6ff0f27e25e14ae1f4ed6d3a5c6a11a17323d6f2dd1484327"
+    },
+    {
+      "id": "camera.charge",
+      "take": 0,
+      "path": "audio/opus/sfx/camera.charge.ogg",
+      "length": 62029,
+      "sha256": "766a3c6ec151c4359cdfa8d7b1de29cc35e2c614d1002b09ab776c96249a6ae9",
+      "pack": "packs/audio-3.f3a21145.bin",
+      "byte": 428339
+    },
+    {
+      "id": "camera.charge",
+      "take": 0,
+      "path": "audio/mp3/sfx/camera.charge.mp3",
+      "length": 73172,
+      "sha256": "09a7a1117bf653dedc19d5d7fc45c661f60617b375b367916f997ce3c536bb2a"
+    },
+    {
+      "id": "camera.print",
+      "take": 0,
+      "path": "audio/opus/sfx/camera.print.1.ogg",
+      "length": 18085,
+      "sha256": "110e2fce6f8552e82786d8a2582a11a0bdf2fbed7ee5831b85c133bcffef5e2b",
+      "pack": "packs/audio-3.f3a21145.bin",
+      "byte": 490368
+    },
+    {
+      "id": "camera.print",
+      "take": 1,
+      "path": "audio/opus/sfx/camera.print.2.ogg",
+      "length": 12647,
+      "sha256": "e2d9f2007473b8e25b08808263e88f0d391f26abbc82c47e3d0bf6aba76fd305",
+      "pack": "packs/audio-3.f3a21145.bin",
+      "byte": 508453
+    },
+    {
+      "id": "camera.print",
+      "take": 0,
+      "path": "audio/mp3/sfx/camera.print.1.mp3",
+      "length": 27668,
+      "sha256": "93b40c94cee7ac5ac7bcab2c4fb70bf66efbded992f5a58a17ed4d9b311b8516"
+    },
+    {
+      "id": "camera.print",
+      "take": 1,
+      "path": "audio/mp3/sfx/camera.print.2.mp3",
+      "length": 21332,
+      "sha256": "6a43b56462bbbbe5fe2a100c17a31b1d137f1314a622bde516555d6541627798"
+    }
+  ],
+  "query": "?preset=night.later&seed=37&w=800&h=450",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "browser": "159.0.8154.6",
+  "snapshots": [
+    {
+      "name": "seat",
+      "tick": 9,
+      "seed": 37,
+      "mode": "live",
+      "autoplay": false,
+      "seated": true,
+      "pending": {
+        "actor": "Sal",
+        "what": "start_hand"
+      },
+      "hand": 0,
+      "stage": "none",
+      "bank": 200,
+      "pot": 0,
+      "step": 1,
+      "right": {
+        "holds": null,
+        "pinch": 0,
+        "blend": 0,
+        "grabbedAt": -1
+      },
+      "card": {
+        "view": "grid",
+        "category": "Buy it again",
+        "selected": null,
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      },
+      "open": false,
+      "bought": [],
+      "prints": [],
+      "papers": [],
+      "flash": null
+    },
+    {
+      "name": "ante",
+      "tick": 577,
+      "seed": 37,
+      "mode": "live",
+      "autoplay": false,
+      "seated": true,
+      "pending": {
+        "actor": "You",
+        "what": "ante"
+      },
+      "hand": 1,
+      "stage": "ante",
+      "bank": 200,
+      "pot": 30,
+      "step": 5,
+      "right": {
+        "holds": null,
+        "pinch": 0,
+        "blend": 0,
+        "grabbedAt": -1
+      },
+      "card": {
+        "view": "grid",
+        "category": "Buy it again",
+        "selected": null,
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      },
+      "open": false,
+      "bought": [],
+      "prints": [],
+      "papers": [],
+      "flash": null
+    },
+    {
+      "name": "shop.category:Fun and games",
+      "tick": 745,
+      "seed": 37,
+      "mode": "live",
+      "autoplay": false,
+      "seated": true,
+      "pending": {
+        "actor": "You",
+        "what": "ante"
+      },
+      "hand": 1,
+      "stage": "ante",
+      "bank": 200,
+      "pot": 30,
+      "step": 5,
+      "right": {
+        "holds": null,
+        "pinch": 0,
+        "blend": 0,
+        "grabbedAt": -1
+      },
+      "card": {
+        "view": "grid",
+        "category": "Buy it again",
+        "selected": null,
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      },
+      "open": true,
+      "bought": [],
+      "prints": [],
+      "papers": [],
+      "flash": null
+    },
+    {
+      "name": "shop.category:Fun and games",
+      "tick": 913,
+      "seed": 37,
+      "mode": "live",
+      "autoplay": false,
+      "seated": true,
+      "pending": {
+        "actor": "You",
+        "what": "ante"
+      },
+      "hand": 1,
+      "stage": "ante",
+      "bank": 200,
+      "pot": 30,
+      "step": 5,
+      "right": {
+        "holds": null,
+        "pinch": 0,
+        "blend": 0,
+        "grabbedAt": -1
+      },
+      "card": {
+        "view": "grid",
+        "category": "Fun and games",
+        "selected": null,
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      },
+      "open": true,
+      "bought": [],
+      "prints": [],
+      "papers": [],
+      "flash": null
+    },
+    {
+      "name": "shop.tile:camera",
+      "tick": 1081,
+      "seed": 37,
+      "mode": "live",
+      "autoplay": false,
+      "seated": true,
+      "pending": {
+        "actor": "You",
+        "what": "ante"
+      },
+      "hand": 1,
+      "stage": "ante",
+      "bank": 200,
+      "pot": 30,
+      "step": 5,
+      "right": {
+        "holds": null,
+        "pinch": 0,
+        "blend": 0,
+        "grabbedAt": -1
+      },
+      "card": {
+        "view": "detail",
+        "category": "Fun and games",
+        "selected": "camera",
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      },
+      "open": true,
+      "bought": [],
+      "prints": [],
+      "papers": [],
+      "flash": null
+    },
+    {
+      "name": "shop.buy",
+      "tick": 1249,
+      "seed": 37,
+      "mode": "live",
+      "autoplay": false,
+      "seated": true,
+      "pending": {
+        "actor": "You",
+        "what": "ante"
+      },
+      "hand": 1,
+      "stage": "ante",
+      "bank": 160,
+      "pot": 30,
+      "step": 5,
+      "right": {
+        "holds": null,
+        "pinch": 0,
+        "blend": 0,
+        "grabbedAt": -1
+      },
+      "card": {
+        "view": "detail",
+        "category": "Fun and games",
+        "selected": "camera",
+        "hovered": null,
+        "focus": null,
+        "dollars": 160
+      },
+      "open": true,
+      "bought": [],
+      "prints": [],
+      "papers": [],
+      "flash": null
+    },
+    {
+      "name": "01-camera",
+      "tick": 1845,
+      "seed": 37,
+      "mode": "live",
+      "autoplay": false,
+      "seated": true,
+      "pending": {
+        "actor": "You",
+        "what": "ante"
+      },
+      "hand": 1,
+      "stage": "ante",
+      "bank": 160,
+      "pot": 30,
+      "step": 5,
+      "right": {
+        "holds": null,
+        "pinch": 0,
+        "blend": 0,
+        "grabbedAt": -1
+      },
+      "camera": {
+        "id": "bought.1",
+        "p": [
+          0.21,
+          0.7875,
+          0.13
+        ],
+        "where": "table",
+        "asleep": true
+      },
+      "card": {
+        "view": "detail",
+        "category": "Fun and games",
+        "selected": "camera",
+        "hovered": null,
+        "focus": null,
+        "dollars": 160
+      },
+      "open": true,
+      "bought": [
+        [
+          "bought.1",
+          "camera"
+        ]
+      ],
+      "prints": [],
+      "papers": [],
+      "flash": null
+    },
+    {
+      "name": "grip-2173",
+      "tick": 2173,
+      "seed": 37,
+      "mode": "live",
+      "autoplay": false,
+      "seated": true,
+      "pending": {
+        "actor": "You",
+        "what": "ante"
+      },
+      "hand": 1,
+      "stage": "ante",
+      "bank": 160,
+      "pot": 30,
+      "step": 5,
+      "right": {
+        "holds": "bought.1",
+        "pinch": 0,
+        "blend": 1,
+        "grabbedAt": 1998
+      },
+      "camera": {
+        "id": "bought.1",
+        "p": [
+          0.1651019,
+          0.9485095,
+          0.3535334
+        ],
+        "where": "hand",
+        "asleep": false
+      },
+      "card": {
+        "view": "detail",
+        "category": "Fun and games",
+        "selected": "camera",
+        "hovered": null,
+        "focus": null,
+        "dollars": 160
+      },
+      "open": true,
+      "bought": [
+        [
+          "bought.1",
+          "camera"
+        ]
+      ],
+      "prints": [],
+      "papers": [],
+      "flash": null
+    },
+    {
+      "name": "02-first",
+      "tick": 2286,
+      "seed": 37,
+      "mode": "live",
+      "autoplay": false,
+      "seated": true,
+      "pending": {
+        "actor": "You",
+        "what": "ante"
+      },
+      "hand": 1,
+      "stage": "ante",
+      "bank": 160,
+      "pot": 30,
+      "step": 5,
+      "right": {
+        "holds": "bought.1",
+        "pinch": 0,
+        "blend": 1,
+        "grabbedAt": 1998
+      },
+      "camera": {
+        "id": "bought.1",
+        "p": [
+          0.149999,
+          0.950001,
+          0.2899994
+        ],
+        "where": "hand",
+        "asleep": false
+      },
+      "card": {
+        "view": "detail",
+        "category": "Fun and games",
+        "selected": "camera",
+        "hovered": null,
+        "focus": null,
+        "dollars": 160
+      },
+      "open": true,
+      "bought": [
+        [
+          "bought.1",
+          "camera"
+        ]
+      ],
+      "prints": [
+        [
+          "print_1",
+          2268,
+          "Sal",
+          null
+        ]
+      ],
+      "papers": [
+        [
+          "made.1",
+          "table"
+        ]
+      ],
+      "flash": 2268
+    },
+    {
+      "name": "placed",
+      "tick": 2614,
+      "seed": 37,
+      "mode": "live",
+      "autoplay": false,
+      "seated": true,
+      "pending": {
+        "actor": "You",
+        "what": "ante"
+      },
+      "hand": 1,
+      "stage": "ante",
+      "bank": 160,
+      "pot": 30,
+      "step": 5,
+      "right": {
+        "holds": null,
+        "pinch": 0,
+        "blend": 0,
+        "grabbedAt": 1998
+      },
+      "camera": {
+        "id": "bought.1",
+        "p": [
+          0.10079206401263816,
+          0.7875,
+          0.42229206401263814
+        ],
+        "where": "table",
+        "asleep": true
+      },
+      "card": {
+        "view": "detail",
+        "category": "Fun and games",
+        "selected": "camera",
+        "hovered": null,
+        "focus": null,
+        "dollars": 160
+      },
+      "open": true,
+      "bought": [
+        [
+          "bought.1",
+          "camera"
+        ]
+      ],
+      "prints": [
+        [
+          "print_1",
+          2268,
+          "Sal",
+          null
+        ]
+      ],
+      "papers": [
+        [
+          "made.1",
+          "table"
+        ]
+      ],
+      "flash": 2268
+    },
+    {
+      "name": "grip-2944",
+      "tick": 2944,
+      "seed": 37,
+      "mode": "live",
+      "autoplay": false,
+      "seated": true,
+      "pending": {
+        "actor": "You",
+        "what": "ante"
+      },
+      "hand": 1,
+      "stage": "ante",
+      "bank": 160,
+      "pot": 30,
+      "step": 5,
+      "right": {
+        "holds": "bought.1",
+        "pinch": 0,
+        "blend": 1,
+        "grabbedAt": 2769
+      },
+      "camera": {
+        "id": "bought.1",
+        "p": [
+          0.1507407,
+          0.9502176,
+          0.2911477
+        ],
+        "where": "hand",
+        "asleep": false
+      },
+      "card": {
+        "view": "detail",
+        "category": "Fun and games",
+        "selected": "camera",
+        "hovered": null,
+        "focus": null,
+        "dollars": 160
+      },
+      "open": true,
+      "bought": [
+        [
+          "bought.1",
+          "camera"
+        ]
+      ],
+      "prints": [
+        [
+          "print_1",
+          2268,
+          "Sal",
+          null
+        ]
+      ],
+      "papers": [
+        [
+          "made.1",
+          "table"
+        ]
+      ],
+      "flash": 2268
+    },
+    {
+      "name": "shutter-closed",
+      "tick": 3040,
+      "seed": 37,
+      "mode": "live",
+      "autoplay": false,
+      "seated": true,
+      "pending": {
+        "actor": "You",
+        "what": "ante"
+      },
+      "hand": 1,
+      "stage": "ante",
+      "bank": 160,
+      "pot": 30,
+      "step": 5,
+      "right": {
+        "holds": "bought.1",
+        "pinch": 0,
+        "blend": 1,
+        "grabbedAt": 2769
+      },
+      "camera": {
+        "id": "bought.1",
+        "p": [
+          0.1500001,
+          0.9499999,
+          0.2900002
+        ],
+        "where": "hand",
+        "asleep": false
+      },
+      "card": {
+        "view": "detail",
+        "category": "Fun and games",
+        "selected": "camera",
+        "hovered": null,
+        "focus": null,
+        "dollars": 160
+      },
+      "open": true,
+      "bought": [
+        [
+          "bought.1",
+          "camera"
+        ]
+      ],
+      "prints": [
+        [
+          "print_1",
+          2268,
+          "Sal",
+          null
+        ],
+        [
+          "print_2",
+          3039,
+          "Sal",
+          null
+        ]
+      ],
+      "papers": [
+        [
+          "made.1",
+          "table"
+        ]
+      ],
+      "flash": 3039
+    },
+    {
+      "name": "shutter-open",
+      "tick": 3041,
+      "seed": 37,
+      "mode": "live",
+      "autoplay": false,
+      "seated": true,
+      "pending": {
+        "actor": "You",
+        "what": "ante"
+      },
+      "hand": 1,
+      "stage": "ante",
+      "bank": 160,
+      "pot": 30,
+      "step": 5,
+      "right": {
+        "holds": "bought.1",
+        "pinch": 0,
+        "blend": 1,
+        "grabbedAt": 2769
+      },
+      "camera": {
+        "id": "bought.1",
+        "p": [
+          0.1500001,
+          0.9499999,
+          0.2900002
+        ],
+        "where": "hand",
+        "asleep": false
+      },
+      "card": {
+        "view": "detail",
+        "category": "Fun and games",
+        "selected": "camera",
+        "hovered": null,
+        "focus": null,
+        "dollars": 160
+      },
+      "open": true,
+      "bought": [
+        [
+          "bought.1",
+          "camera"
+        ]
+      ],
+      "prints": [
+        [
+          "print_1",
+          2268,
+          "Sal",
+          null
+        ],
+        [
+          "print_2",
+          3039,
+          "Sal",
+          null
+        ]
+      ],
+      "papers": [
+        [
+          "made.1",
+          "table"
+        ],
+        [
+          "made.2",
+          "air"
+        ]
+      ],
+      "flash": 3039
+    },
+    {
+      "name": "03-second",
+      "tick": 3231,
+      "seed": 37,
+      "mode": "live",
+      "autoplay": false,
+      "seated": true,
+      "pending": {
+        "actor": "You",
+        "what": "ante"
+      },
+      "hand": 1,
+      "stage": "ante",
+      "bank": 160,
+      "pot": 30,
+      "step": 5,
+      "right": {
+        "holds": "bought.1",
+        "pinch": 0,
+        "blend": 1,
+        "grabbedAt": 2769
+      },
+      "camera": {
+        "id": "bought.1",
+        "p": [
+          0.1500014,
+          0.9499986,
+          0.2900007
+        ],
+        "where": "hand",
+        "asleep": false
+      },
+      "card": {
+        "view": "detail",
+        "category": "Fun and games",
+        "selected": "camera",
+        "hovered": null,
+        "focus": null,
+        "dollars": 160
+      },
+      "open": true,
+      "bought": [
+        [
+          "bought.1",
+          "camera"
+        ]
+      ],
+      "prints": [
+        [
+          "print_1",
+          2268,
+          "Sal",
+          null
+        ],
+        [
+          "print_2",
+          3039,
+          "Sal",
+          null
+        ]
+      ],
+      "papers": [
+        [
+          "made.1",
+          "table"
+        ],
+        [
+          "made.2",
+          "table"
+        ]
+      ],
+      "flash": 3039
+    },
+    {
+      "name": "before-ante",
+      "tick": 3559,
+      "seed": 37,
+      "mode": "live",
+      "autoplay": false,
+      "seated": true,
+      "pending": {
+        "actor": "You",
+        "what": "ante"
+      },
+      "hand": 1,
+      "stage": "ante",
+      "bank": 160,
+      "pot": 30,
+      "step": 5,
+      "right": {
+        "holds": null,
+        "pinch": 0,
+        "blend": 0,
+        "grabbedAt": 2769
+      },
+      "camera": {
+        "id": "bought.1",
+        "p": [
+          0.10079206401263816,
+          0.7875,
+          0.42229206401263814
+        ],
+        "where": "table",
+        "asleep": true
+      },
+      "card": {
+        "view": "detail",
+        "category": "Fun and games",
+        "selected": "camera",
+        "hovered": null,
+        "focus": null,
+        "dollars": 160
+      },
+      "open": true,
+      "bought": [
+        [
+          "bought.1",
+          "camera"
+        ]
+      ],
+      "prints": [
+        [
+          "print_1",
+          2268,
+          "Sal",
+          null
+        ],
+        [
+          "print_2",
+          3039,
+          "Sal",
+          null
+        ]
+      ],
+      "papers": [
+        [
+          "made.1",
+          "table"
+        ],
+        [
+          "made.2",
+          "table"
+        ]
+      ],
+      "flash": 3039
+    },
+    {
+      "name": "04-betting",
+      "tick": 4568,
+      "seed": 37,
+      "mode": "live",
+      "autoplay": false,
+      "seated": true,
+      "pending": {
+        "actor": "You",
+        "what": "turn"
+      },
+      "hand": 1,
+      "stage": "before_draw",
+      "bank": 150,
+      "pot": 50,
+      "step": 11,
+      "right": {
+        "holds": null,
+        "pinch": 0,
+        "blend": 0,
+        "grabbedAt": 2769
+      },
+      "camera": {
+        "id": "bought.1",
+        "p": [
+          0.10079206401263816,
+          0.7878,
+          0.42229206401263814
+        ],
+        "where": "table",
+        "asleep": true
+      },
+      "card": {
+        "view": "detail",
+        "category": "Fun and games",
+        "selected": "camera",
+        "hovered": null,
+        "focus": null,
+        "dollars": 150
+      },
+      "open": true,
+      "bought": [
+        [
+          "bought.1",
+          "camera"
+        ]
+      ],
+      "prints": [
+        [
+          "print_1",
+          2268,
+          "Sal",
+          null
+        ],
+        [
+          "print_2",
+          3039,
+          "Sal",
+          null
+        ]
+      ],
+      "papers": [
+        [
+          "made.1",
+          "table"
+        ],
+        [
+          "made.2",
+          "table"
+        ]
+      ],
+      "flash": 3039
+    }
+  ],
+  "pictures": [
+    {
+      "name": "01-camera",
+      "tick": 1845,
+      "end": 1845,
+      "bytes": 993751,
+      "sha256": "bb0f13122a290bb7944a24538174c6ac57a80d2b47258ead31cabca066d5a07b"
+    },
+    {
+      "name": "02-first",
+      "tick": 2286,
+      "end": 2286,
+      "bytes": 992967,
+      "sha256": "b78467bae31a881f1fb0201befb7869d3cf94df8c65d2d3dc0280629fb975763"
+    },
+    {
+      "name": "03-second",
+      "tick": 3231,
+      "end": 3231,
+      "bytes": 998886,
+      "sha256": "750841ac1431c6dc60102e787846e9a7132f63997939c1591fcd78c4e04242c2"
+    },
+    {
+      "name": "04-betting",
+      "tick": 4568,
+      "end": 4568,
+      "bytes": 1011850,
+      "sha256": "13010f9932a86b7dcdbe05c12f315e5fc7cbcea25a0c2085dd601a0c6aa6abf1"
+    }
+  ],
+  "inputs": [
+    {
+      "tick": 577,
+      "p": [
+        0.005,
+        0.7422,
+        0.2391875
+      ],
+      "xy": [
+        0.005495762558719214,
+        -0.654209091213742
+      ],
+      "x": 643.5172880375803,
+      "y": 595.5152728369471
+    },
+    {
+      "tick": 745,
+      "p": [
+        0,
+        0.7808260173035539,
+        0.2025643284222492
+      ],
+      "xy": [
+        0,
+        -0.5454958535139262
+      ],
+      "x": 640,
+      "y": 556.3785072650134
+    },
+    {
+      "tick": 913,
+      "p": [
+        -0.04967360000000001,
+        0.7629421553371566,
+        0.25007688548280393
+      ],
+      "xy": [
+        -0.05569301796827317,
+        -0.6304238956553859
+      ],
+      "x": 604.3564685003051,
+      "y": 586.9526024359388
+    },
+    {
+      "tick": 1081,
+      "p": [
+        0.032679999999999994,
+        0.7667385707148832,
+        0.2399908424011298
+      ],
+      "xy": [
+        0.03617246605093873,
+        -0.6115413240509059
+      ],
+      "x": 663.1503782726008,
+      "y": 580.1548766583262
+    },
+    {
+      "tick": 1845,
+      "p": [
+        0.21,
+        0.7875,
+        0.13
+      ],
+      "xy": [
+        0.20315135414324717,
+        -0.46614747156513253
+      ],
+      "x": 770.0168666516782,
+      "y": 527.8130897634477
+    },
+    {
+      "tick": 1942,
+      "p": [
+        0.21,
+        0.7875,
+        0.13
+      ],
+      "xy": [
+        0.3166213713909632,
+        -0.6212913445015887
+      ],
+      "x": 842.6376776902164,
+      "y": 583.664884020572
+    },
+    {
+      "tick": 2173,
+      "p": [
+        -0.0033202768960340174,
+        1.1723406065288087,
+        -0.6391573879009614
+      ],
+      "xy": [
+        -0.0017546246837936484,
+        0.22804636990359436
+      ],
+      "x": 638.8770402023721,
+      "y": 277.90330683470603
+    },
+    {
+      "tick": 2286,
+      "p": [
+        -0.18,
+        0.74,
+        0.29
+      ],
+      "xy": [
+        -0.21226397705481037,
+        -0.7251043628206314
+      ],
+      "x": 504.15105468492135,
+      "y": 621.0375706154273
+    },
+    {
+      "tick": 2616,
+      "p": [
+        0.10079206401263816,
+        0.7875,
+        0.42229206401263814
+      ],
+      "xy": [
+        0.14921025711698613,
+        -0.8482636908263445
+      ],
+      "x": 735.4945645548712,
+      "y": 665.3749286974839
+    },
+    {
+      "tick": 2713,
+      "p": [
+        0.10079206401263816,
+        0.7875,
+        0.42229206401263814
+      ],
+      "xy": [
+        0.17753611354285992,
+        -0.8846768039941397
+      ],
+      "x": 753.6231126674304,
+      "y": 678.4836494378903
+    },
+    {
+      "tick": 2944,
+      "p": [
+        -0.0036283168602325856,
+        1.2134488225117177,
+        -0.7140608244729916
+      ],
+      "xy": [
+        -0.001837010740792185,
+        0.26673670770663005
+      ],
+      "x": 638.824313125893,
+      "y": 263.9747852256132
+    },
+    {
+      "tick": 3231,
+      "p": [
+        -0.18,
+        0.74,
+        0.29
+      ],
+      "xy": [
+        -0.21226397705481037,
+        -0.7251043628206314
+      ],
+      "x": 504.15105468492135,
+      "y": 621.0375706154273
+    }
+  ],
+  "requests": [
+    [
+      "/lobby-still.png",
+      404
+    ],
+    [
+      "/lobby-still.json",
+      404
+    ],
+    [
+      "/packs/manifest.json",
+      200
+    ],
+    [
+      "/packs/audio-index.ccd42394.json",
+      200
+    ],
+    [
+      "/packs/audio-0.4b152eda.bin",
+      200
+    ],
+    [
+      "/packs/faces.9b788acb.json",
+      200
+    ],
+    [
+      "/packs/audio-1.a97f341f.bin",
+      200
+    ],
+    [
+      "/packs/audio-4.9d7c64c0.bin",
+      200
+    ],
+    [
+      "/packs/audio-2.58815cdf.bin",
+      200
+    ],
+    [
+      "/packs/audio-3.f3a21145.bin",
+      200
+    ],
+    [
+      "/packs/audio-5.b5a218a3.bin",
+      200
+    ],
+    [
+      "/packs/faces-later.1a60b216.json",
+      200
+    ],
+    [
+      "/packs/audio-6.97409e0f.bin",
+      200
+    ]
+  ],
+  "errors": [],
+  "trace": {
+    "trusted": [
+      {
+        "type": "pointermove",
+        "tick": 0,
+        "id": "sit",
+        "x": 640,
+        "y": 636.5,
+        "trusted": true
+      },
+      {
+        "type": "pointerdown",
+        "tick": 0,
+        "id": "sit",
+        "x": 640,
+        "y": 636.5,
+        "trusted": true
+      },
+      {
+        "type": "pointerup",
+        "tick": 0,
+        "id": "sit",
+        "x": 640,
+        "y": 636.5,
+        "trusted": true
+      },
+      {
+        "type": "click",
+        "tick": 0,
+        "id": "sit",
+        "x": 640,
+        "y": 636,
+        "trusted": true
+      },
+      {
+        "type": "pointermove",
+        "tick": 577,
+        "id": "view",
+        "x": 643.5172729492188,
+        "y": 595.5152587890625,
+        "trusted": true
+      },
+      {
+        "type": "pointerdown",
+        "tick": 617,
+        "id": "view",
+        "x": 643.5172729492188,
+        "y": 595.5152587890625,
+        "trusted": true
+      },
+      {
+        "type": "pointerup",
+        "tick": 625,
+        "id": "view",
+        "x": 643.5172729492188,
+        "y": 595.5152587890625,
+        "trusted": true
+      },
+      {
+        "type": "click",
+        "tick": 625,
+        "id": "view",
+        "x": 643,
+        "y": 595,
+        "trusted": true
+      },
+      {
+        "type": "pointermove",
+        "tick": 745,
+        "id": "view",
+        "x": 640,
+        "y": 556.3784790039062,
+        "trusted": true
+      },
+      {
+        "type": "pointerdown",
+        "tick": 785,
+        "id": "view",
+        "x": 640,
+        "y": 556.3784790039062,
+        "trusted": true
+      },
+      {
+        "type": "pointerup",
+        "tick": 793,
+        "id": "view",
+        "x": 640,
+        "y": 556.3784790039062,
+        "trusted": true
+      },
+      {
+        "type": "click",
+        "tick": 793,
+        "id": "view",
+        "x": 640,
+        "y": 556,
+        "trusted": true
+      },
+      {
+        "type": "pointermove",
+        "tick": 913,
+        "id": "view",
+        "x": 604.3564453125,
+        "y": 586.9525756835938,
+        "trusted": true
+      },
+      {
+        "type": "pointerdown",
+        "tick": 953,
+        "id": "view",
+        "x": 604.3564453125,
+        "y": 586.9525756835938,
+        "trusted": true
+      },
+      {
+        "type": "pointerup",
+        "tick": 961,
+        "id": "view",
+        "x": 604.3564453125,
+        "y": 586.9525756835938,
+        "trusted": true
+      },
+      {
+        "type": "click",
+        "tick": 961,
+        "id": "view",
+        "x": 604,
+        "y": 586,
+        "trusted": true
+      },
+      {
+        "type": "pointermove",
+        "tick": 1081,
+        "id": "view",
+        "x": 663.150390625,
+        "y": 580.1548461914062,
+        "trusted": true
+      },
+      {
+        "type": "pointerdown",
+        "tick": 1121,
+        "id": "view",
+        "x": 663.150390625,
+        "y": 580.1548461914062,
+        "trusted": true
+      },
+      {
+        "type": "pointerup",
+        "tick": 1129,
+        "id": "view",
+        "x": 663.150390625,
+        "y": 580.1548461914062,
+        "trusted": true
+      },
+      {
+        "type": "click",
+        "tick": 1129,
+        "id": "view",
+        "x": 663,
+        "y": 580,
+        "trusted": true
+      },
+      {
+        "type": "pointermove",
+        "tick": 1845,
+        "id": "view",
+        "x": 770.016845703125,
+        "y": 527.8131103515625,
+        "trusted": true
+      },
+      {
+        "type": "keydown",
+        "tick": 1877,
+        "code": "KeyE",
+        "id": "view",
+        "trusted": true
+      },
+      {
+        "type": "pointermove",
+        "tick": 1942,
+        "id": "view",
+        "x": 842.6376953125,
+        "y": 583.6648559570312,
+        "trusted": true
+      },
+      {
+        "type": "pointerdown",
+        "tick": 1968,
+        "id": "view",
+        "x": 842.6376953125,
+        "y": 583.6648559570312,
+        "trusted": true
+      },
+      {
+        "type": "keyup",
+        "tick": 2078,
+        "code": "KeyE",
+        "id": "view",
+        "trusted": true
+      },
+      {
+        "type": "pointermove",
+        "tick": 2173,
+        "id": "view",
+        "x": 638.8770141601562,
+        "y": 277.9033203125,
+        "trusted": true
+      },
+      {
+        "type": "keydown",
+        "tick": 2268,
+        "code": "KeyT",
+        "id": "view",
+        "trusted": true
+      },
+      {
+        "type": "keyup",
+        "tick": 2271,
+        "code": "KeyT",
+        "id": "view",
+        "trusted": true
+      },
+      {
+        "type": "pointermove",
+        "tick": 2286,
+        "id": "view",
+        "x": 504.15106201171875,
+        "y": 621.03759765625,
+        "trusted": true
+      },
+      {
+        "type": "pointerup",
+        "tick": 2354,
+        "id": "view",
+        "x": 504.15106201171875,
+        "y": 621.03759765625,
+        "trusted": true
+      },
+      {
+        "type": "click",
+        "tick": 2354,
+        "id": "view",
+        "x": 504,
+        "y": 621,
+        "trusted": true
+      },
+      {
+        "type": "keydown",
+        "tick": 2614,
+        "code": "KeyT",
+        "id": "view",
+        "trusted": true
+      },
+      {
+        "type": "keyup",
+        "tick": 2614,
+        "code": "KeyT",
+        "id": "view",
+        "trusted": true
+      },
+      {
+        "type": "pointermove",
+        "tick": 2616,
+        "id": "view",
+        "x": 735.4945678710938,
+        "y": 665.3749389648438,
+        "trusted": true
+      },
+      {
+        "type": "keydown",
+        "tick": 2648,
+        "code": "KeyE",
+        "id": "view",
+        "trusted": true
+      },
+      {
+        "type": "pointermove",
+        "tick": 2713,
+        "id": "view",
+        "x": 753.6231079101562,
+        "y": 678.483642578125,
+        "trusted": true
+      },
+      {
+        "type": "pointerdown",
+        "tick": 2739,
+        "id": "view",
+        "x": 753.6231079101562,
+        "y": 678.483642578125,
+        "trusted": true
+      },
+      {
+        "type": "keyup",
+        "tick": 2849,
+        "code": "KeyE",
+        "id": "view",
+        "trusted": true
+      },
+      {
+        "type": "pointermove",
+        "tick": 2944,
+        "id": "view",
+        "x": 638.8243408203125,
+        "y": 263.97479248046875,
+        "trusted": true
+      },
+      {
+        "type": "keydown",
+        "tick": 3039,
+        "code": "KeyT",
+        "id": "view",
+        "trusted": true
+      },
+      {
+        "type": "keyup",
+        "tick": 3039,
+        "code": "KeyT",
+        "id": "view",
+        "trusted": true
+      },
+      {
+        "type": "keydown",
+        "tick": 3041,
+        "code": "KeyT",
+        "id": "view",
+        "trusted": true
+      },
+      {
+        "type": "keyup",
+        "tick": 3041,
+        "code": "KeyT",
+        "id": "view",
+        "trusted": true
+      },
+      {
+        "type": "pointermove",
+        "tick": 3231,
+        "id": "view",
+        "x": 504.15106201171875,
+        "y": 621.03759765625,
+        "trusted": true
+      },
+      {
+        "type": "pointerup",
+        "tick": 3299,
+        "id": "view",
+        "x": 504.15106201171875,
+        "y": 621.03759765625,
+        "trusted": true
+      },
+      {
+        "type": "click",
+        "tick": 3299,
+        "id": "view",
+        "x": 504,
+        "y": 621,
+        "trusted": true
+      },
+      {
+        "type": "keydown",
+        "tick": 3559,
+        "code": "KeyA",
+        "id": "view",
+        "trusted": true
+      },
+      {
+        "type": "keyup",
+        "tick": 3559,
+        "code": "KeyA",
+        "id": "view",
+        "trusted": true
+      }
+    ],
+    "starts": [
+      {
+        "tick": 8,
+        "args": [
+          0.22133333333333333,
+          0.5
+        ],
+        "now": 0.22133333333333333,
+        "offset": 0.5,
+        "state": "running",
+        "utc": "2026-12-21T12:50:48.590Z"
+      },
+      {
+        "tick": 8,
+        "args": [
+          0.232,
+          0.5
+        ],
+        "now": 0.232,
+        "offset": 0.5,
+        "state": "running",
+        "utc": "2026-12-21T12:50:48.592Z"
+      },
+      {
+        "tick": 8,
+        "args": [
+          0.232,
+          0.5
+        ],
+        "now": 0.232,
+        "offset": 0.5,
+        "state": "running",
+        "utc": "2026-12-21T12:50:48.592Z"
+      },
+      {
+        "tick": 8,
+        "args": [
+          0.232,
+          0.5
+        ],
+        "now": 0.232,
+        "offset": 0.5,
+        "state": "running",
+        "utc": "2026-12-21T12:50:48.592Z"
+      },
+      {
+        "tick": 8,
+        "args": [
+          0.232,
+          26.716666666666665
+        ],
+        "now": 0.232,
+        "offset": 26.716666666666665,
+        "state": "running",
+        "utc": "2026-12-21T12:50:48.593Z"
+      },
+      {
+        "tick": 21,
+        "args": [
+          6.616,
+          0
+        ],
+        "now": 6.616,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:50:54.982Z"
+      },
+      {
+        "tick": 81,
+        "args": [
+          15.754666666666667,
+          0
+        ],
+        "now": 15.754666666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:51:04.116Z"
+      },
+      {
+        "tick": 165,
+        "args": [
+          27.848,
+          0
+        ],
+        "now": 27.848,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:51:16.218Z"
+      },
+      {
+        "tick": 213,
+        "args": [
+          35.184,
+          0
+        ],
+        "now": 35.184,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:51:23.545Z"
+      },
+      {
+        "tick": 249,
+        "args": [
+          40.616,
+          0
+        ],
+        "now": 40.616,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:51:28.977Z"
+      },
+      {
+        "tick": 297,
+        "args": [
+          47.61066666666667,
+          0
+        ],
+        "now": 47.61066666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:51:35.970Z"
+      },
+      {
+        "tick": 309,
+        "args": [
+          49.59466666666667,
+          0
+        ],
+        "now": 49.59466666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:51:37.963Z"
+      },
+      {
+        "tick": 321,
+        "args": [
+          51.42933333333333,
+          0
+        ],
+        "now": 51.42933333333333,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:51:39.797Z"
+      },
+      {
+        "tick": 405,
+        "args": [
+          63.55466666666667,
+          0
+        ],
+        "now": 63.55466666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:51:51.923Z"
+      },
+      {
+        "tick": 429,
+        "args": [
+          67.02133333333333,
+          0
+        ],
+        "now": 67.02133333333333,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:51:55.399Z"
+      },
+      {
+        "tick": 441,
+        "args": [
+          68.824,
+          0
+        ],
+        "now": 68.824,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:51:57.199Z"
+      },
+      {
+        "tick": 457,
+        "args": [
+          72.312,
+          0
+        ],
+        "now": 72.312,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:52:00.689Z"
+      },
+      {
+        "tick": 481,
+        "args": [
+          75.808,
+          0
+        ],
+        "now": 75.808,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:52:04.181Z"
+      },
+      {
+        "tick": 529,
+        "args": [
+          82.75466666666667,
+          0
+        ],
+        "now": 82.75466666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:52:11.151Z"
+      },
+      {
+        "tick": 565,
+        "args": [
+          87.89866666666667,
+          0
+        ],
+        "now": 87.89866666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:52:16.293Z"
+      },
+      {
+        "tick": 649,
+        "args": [
+          104.01866666666666,
+          0
+        ],
+        "now": 104.01866666666666,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:52:32.431Z"
+      },
+      {
+        "tick": 661,
+        "args": [
+          105.712,
+          0
+        ],
+        "now": 105.712,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:52:34.129Z"
+      },
+      {
+        "tick": 673,
+        "args": [
+          107.528,
+          0
+        ],
+        "now": 107.528,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:52:35.944Z"
+      },
+      {
+        "tick": 697,
+        "args": [
+          111.13333333333334,
+          0
+        ],
+        "now": 111.13333333333334,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:52:39.550Z"
+      },
+      {
+        "tick": 709,
+        "args": [
+          112.88533333333334,
+          0
+        ],
+        "now": 112.88533333333334,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:52:41.301Z"
+      },
+      {
+        "tick": 721,
+        "args": [
+          114.57066666666667,
+          0
+        ],
+        "now": 114.57066666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:52:42.985Z"
+      },
+      {
+        "tick": 805,
+        "args": [
+          130.16266666666667,
+          0
+        ],
+        "now": 130.16266666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:52:58.601Z"
+      },
+      {
+        "tick": 829,
+        "args": [
+          133.58133333333333,
+          0
+        ],
+        "now": 133.58133333333333,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:53:02.019Z"
+      },
+      {
+        "tick": 841,
+        "args": [
+          135.32266666666666,
+          0
+        ],
+        "now": 135.32266666666666,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:53:03.760Z"
+      },
+      {
+        "tick": 889,
+        "args": [
+          142.328,
+          0
+        ],
+        "now": 142.328,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:53:10.786Z"
+      },
+      {
+        "tick": 961,
+        "args": [
+          156.30666666666667,
+          0
+        ],
+        "now": 156.30666666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:53:24.807Z"
+      },
+      {
+        "tick": 997,
+        "args": [
+          161.448,
+          0
+        ],
+        "now": 161.448,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:53:29.953Z"
+      },
+      {
+        "tick": 997,
+        "args": [
+          161.448,
+          0
+        ],
+        "now": 161.448,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:53:29.954Z"
+      },
+      {
+        "tick": 1009,
+        "args": [
+          163.2,
+          0
+        ],
+        "now": 163.2,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:53:31.709Z"
+      },
+      {
+        "tick": 1009,
+        "args": [
+          163.2,
+          0
+        ],
+        "now": 163.2,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:53:31.709Z"
+      },
+      {
+        "tick": 1021,
+        "args": [
+          164.91466666666668,
+          0
+        ],
+        "now": 164.91466666666668,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:53:33.416Z"
+      },
+      {
+        "tick": 1033,
+        "args": [
+          166.70666666666668,
+          0
+        ],
+        "now": 166.70666666666668,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:53:35.221Z"
+      },
+      {
+        "tick": 1033,
+        "args": [
+          166.70666666666668,
+          0
+        ],
+        "now": 166.70666666666668,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:53:35.221Z"
+      },
+      {
+        "tick": 1045,
+        "args": [
+          168.45066666666668,
+          0
+        ],
+        "now": 168.45066666666668,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:53:36.971Z"
+      },
+      {
+        "tick": 1045,
+        "args": [
+          168.45333333333335,
+          0
+        ],
+        "now": 168.45333333333335,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:53:36.971Z"
+      },
+      {
+        "tick": 1121,
+        "args": [
+          182.53066666666666,
+          0
+        ],
+        "now": 182.53066666666666,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:53:51.043Z"
+      },
+      {
+        "tick": 1165,
+        "args": [
+          189.48533333333333,
+          0
+        ],
+        "now": 189.48533333333333,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:53:57.997Z"
+      },
+      {
+        "tick": 1201,
+        "args": [
+          194.78666666666666,
+          0
+        ],
+        "now": 194.78666666666666,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:54:03.299Z"
+      },
+      {
+        "tick": 1261,
+        "args": [
+          203.53333333333333,
+          0
+        ],
+        "now": 203.53333333333333,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:54:12.052Z"
+      },
+      {
+        "tick": 1273,
+        "args": [
+          205.288,
+          0
+        ],
+        "now": 205.288,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:54:13.799Z"
+      },
+      {
+        "tick": 1285,
+        "args": [
+          207.06133333333332,
+          0
+        ],
+        "now": 207.06133333333332,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:54:15.572Z"
+      },
+      {
+        "tick": 1285,
+        "args": [
+          207.06133333333332,
+          0
+        ],
+        "now": 207.06133333333332,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:54:15.572Z"
+      },
+      {
+        "tick": 1285,
+        "args": [
+          207.06133333333332,
+          0
+        ],
+        "now": 207.06133333333332,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:54:15.572Z"
+      },
+      {
+        "tick": 1297,
+        "args": [
+          208.88533333333334,
+          0
+        ],
+        "now": 208.88533333333334,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:54:17.396Z"
+      },
+      {
+        "tick": 1309,
+        "args": [
+          210.70933333333332,
+          0
+        ],
+        "now": 210.70933333333332,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:54:19.222Z"
+      },
+      {
+        "tick": 1309,
+        "args": [
+          210.70933333333332,
+          0
+        ],
+        "now": 210.70933333333332,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:54:19.222Z"
+      },
+      {
+        "tick": 1357,
+        "args": [
+          217.95466666666667,
+          0
+        ],
+        "now": 217.95466666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:54:26.471Z"
+      },
+      {
+        "tick": 1369,
+        "args": [
+          219.704,
+          0
+        ],
+        "now": 219.704,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:54:28.218Z"
+      },
+      {
+        "tick": 1441,
+        "args": [
+          230.2,
+          0
+        ],
+        "now": 230.2,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:54:38.739Z"
+      },
+      {
+        "tick": 1501,
+        "args": [
+          238.79733333333334,
+          0
+        ],
+        "now": 238.79733333333334,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:54:47.335Z"
+      },
+      {
+        "tick": 1525,
+        "args": [
+          242.216,
+          0
+        ],
+        "now": 242.216,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:54:50.763Z"
+      },
+      {
+        "tick": 1525,
+        "args": [
+          242.216,
+          0
+        ],
+        "now": 242.216,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:54:50.763Z"
+      },
+      {
+        "tick": 1609,
+        "args": [
+          254.32,
+          0
+        ],
+        "now": 254.32,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:55:02.873Z"
+      },
+      {
+        "tick": 1645,
+        "args": [
+          259.4506666666667,
+          0
+        ],
+        "now": 259.4506666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:55:08.005Z"
+      },
+      {
+        "tick": 1681,
+        "args": [
+          264.952,
+          0
+        ],
+        "now": 264.952,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:55:13.505Z"
+      },
+      {
+        "tick": 1717,
+        "args": [
+          270.2026666666667,
+          0
+        ],
+        "now": 270.2026666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:55:18.759Z"
+      },
+      {
+        "tick": 1737,
+        "args": [
+          273.6906666666667,
+          0
+        ],
+        "now": 273.6906666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:55:22.256Z"
+      },
+      {
+        "tick": 1737,
+        "args": [
+          273.6906666666667,
+          0
+        ],
+        "now": 273.6906666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:55:22.256Z"
+      },
+      {
+        "tick": 1737,
+        "args": [
+          273.6906666666667,
+          0
+        ],
+        "now": 273.6906666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:55:22.256Z"
+      },
+      {
+        "tick": 1749,
+        "args": [
+          275.73333333333335,
+          0
+        ],
+        "now": 275.73333333333335,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:55:24.302Z"
+      },
+      {
+        "tick": 1761,
+        "args": [
+          277.65866666666665,
+          0
+        ],
+        "now": 277.65866666666665,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:55:26.231Z"
+      },
+      {
+        "tick": 1761,
+        "args": [
+          277.65866666666665,
+          0
+        ],
+        "now": 277.65866666666665,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:55:26.231Z"
+      },
+      {
+        "tick": 1761,
+        "args": [
+          277.65866666666665,
+          0
+        ],
+        "now": 277.65866666666665,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:55:26.231Z"
+      },
+      {
+        "tick": 1845,
+        "args": [
+          289.73333333333335,
+          0
+        ],
+        "now": 289.73333333333335,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:55:38.305Z"
+      },
+      {
+        "tick": 1925,
+        "args": [
+          306.6693333333333,
+          0
+        ],
+        "now": 306.6693333333333,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:55:55.240Z"
+      },
+      {
+        "tick": 2004,
+        "args": [
+          319.6666666666667,
+          0
+        ],
+        "now": 319.6666666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:56:08.239Z"
+      },
+      {
+        "tick": 2076,
+        "args": [
+          329.376,
+          0
+        ],
+        "now": 329.376,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:56:17.950Z"
+      },
+      {
+        "tick": 2090,
+        "args": [
+          332.73333333333335,
+          0
+        ],
+        "now": 332.73333333333335,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:56:21.318Z"
+      },
+      {
+        "tick": 2114,
+        "args": [
+          336.24,
+          0
+        ],
+        "now": 336.24,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:56:24.827Z"
+      },
+      {
+        "tick": 2162,
+        "args": [
+          343.224,
+          0
+        ],
+        "now": 343.224,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:56:31.812Z"
+      },
+      {
+        "tick": 2245,
+        "args": [
+          357.19466666666665,
+          0
+        ],
+        "now": 357.19466666666665,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:56:45.815Z"
+      },
+      {
+        "tick": 2269,
+        "m": {
+          "tick": 0,
+          "duration": 3,
+          "length": 47232,
+          "sha256": "305a06d04b290dcc8f53d95d2710a3a41b0b3ba5945efc9943e2164e637dae99",
+          "path": "audio/opus/sfx/camera.shot.1.ogg",
+          "id": "camera.shot",
+          "take": 0
+        },
+        "args": [
+          362.4053333333333,
+          0
+        ],
+        "now": 362.4053333333333,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:56:51.027Z"
+      },
+      {
+        "tick": 2269,
+        "m": {
+          "tick": 0,
+          "duration": 3,
+          "length": 62029,
+          "sha256": "766a3c6ec151c4359cdfa8d7b1de29cc35e2c614d1002b09ab776c96249a6ae9",
+          "path": "audio/opus/sfx/camera.charge.ogg",
+          "id": "camera.charge",
+          "take": 0
+        },
+        "args": [
+          362.4053333333333,
+          0
+        ],
+        "now": 362.4053333333333,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:56:51.027Z"
+      },
+      {
+        "tick": 2283,
+        "args": [
+          367.9066666666667,
+          0
+        ],
+        "now": 367.9066666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:56:56.529Z"
+      },
+      {
+        "tick": 2322,
+        "args": [
+          382.24533333333335,
+          0
+        ],
+        "now": 382.24533333333335,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:57:10.886Z"
+      },
+      {
+        "tick": 2402,
+        "args": [
+          394.712,
+          0
+        ],
+        "now": 394.712,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:57:23.355Z"
+      },
+      {
+        "tick": 2414,
+        "args": [
+          396.83733333333333,
+          0
+        ],
+        "now": 396.83733333333333,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:57:25.482Z"
+      },
+      {
+        "tick": 2426,
+        "args": [
+          398.58933333333334,
+          0
+        ],
+        "now": 398.58933333333334,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:57:27.234Z"
+      },
+      {
+        "tick": 2438,
+        "args": [
+          400.3546666666667,
+          0
+        ],
+        "now": 400.3546666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:57:28.999Z"
+      },
+      {
+        "tick": 2438,
+        "args": [
+          400.3546666666667,
+          0
+        ],
+        "now": 400.3546666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:57:28.999Z"
+      },
+      {
+        "tick": 2450,
+        "args": [
+          402.096,
+          0
+        ],
+        "now": 402.096,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:57:30.741Z"
+      },
+      {
+        "tick": 2462,
+        "args": [
+          403.952,
+          0
+        ],
+        "now": 403.952,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:57:32.592Z"
+      },
+      {
+        "tick": 2486,
+        "args": [
+          407.41866666666664,
+          0
+        ],
+        "now": 407.41866666666664,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:57:36.109Z"
+      },
+      {
+        "tick": 2570,
+        "args": [
+          419.624,
+          0
+        ],
+        "now": 419.624,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:57:48.364Z"
+      },
+      {
+        "tick": 2616,
+        "args": [
+          428.44266666666664,
+          0
+        ],
+        "now": 428.44266666666664,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:57:57.191Z"
+      },
+      {
+        "tick": 2640,
+        "args": [
+          431.97866666666664,
+          0
+        ],
+        "now": 431.97866666666664,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:58:00.752Z"
+      },
+      {
+        "tick": 2640,
+        "args": [
+          431.97866666666664,
+          0
+        ],
+        "now": 431.97866666666664,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:58:00.752Z"
+      },
+      {
+        "tick": 2725,
+        "args": [
+          447.952,
+          0
+        ],
+        "now": 447.952,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:58:16.733Z"
+      },
+      {
+        "tick": 2811,
+        "args": [
+          461.98133333333334,
+          0
+        ],
+        "now": 461.98133333333334,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:58:30.752Z"
+      },
+      {
+        "tick": 2885,
+        "args": [
+          474.2373333333333,
+          0
+        ],
+        "now": 474.2373333333333,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:58:43.015Z"
+      },
+      {
+        "tick": 2909,
+        "args": [
+          477.744,
+          0
+        ],
+        "now": 477.744,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:58:46.520Z"
+      },
+      {
+        "tick": 2921,
+        "args": [
+          479.488,
+          0
+        ],
+        "now": 479.488,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:58:48.265Z"
+      },
+      {
+        "tick": 2933,
+        "args": [
+          481.24266666666665,
+          0
+        ],
+        "now": 481.24266666666665,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:58:50.015Z"
+      },
+      {
+        "tick": 2933,
+        "args": [
+          481.24266666666665,
+          0
+        ],
+        "now": 481.24266666666665,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:58:50.015Z"
+      },
+      {
+        "tick": 2944,
+        "args": [
+          482.94666666666666,
+          0
+        ],
+        "now": 482.94666666666666,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:58:51.723Z"
+      },
+      {
+        "tick": 2944,
+        "args": [
+          482.94666666666666,
+          0
+        ],
+        "now": 482.94666666666666,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:58:51.723Z"
+      },
+      {
+        "tick": 2956,
+        "args": [
+          486.48266666666666,
+          0
+        ],
+        "now": 486.48266666666666,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:58:55.260Z"
+      },
+      {
+        "tick": 2968,
+        "args": [
+          488.216,
+          0
+        ],
+        "now": 488.216,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:58:56.993Z"
+      },
+      {
+        "tick": 3040,
+        "m": {
+          "tick": 0,
+          "duration": 3,
+          "length": 48565,
+          "sha256": "17dc4c8e86e63757c9069d9c026b94ccb845babf871e92b9abe8b00d570f55bb",
+          "path": "audio/opus/sfx/camera.shot.2.ogg",
+          "id": "camera.shot",
+          "take": 1
+        },
+        "args": [
+          500.28266666666667,
+          0
+        ],
+        "now": 500.28266666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:59:09.069Z"
+      },
+      {
+        "tick": 3040,
+        "m": {
+          "tick": 0,
+          "duration": 3,
+          "length": 62029,
+          "sha256": "766a3c6ec151c4359cdfa8d7b1de29cc35e2c614d1002b09ab776c96249a6ae9",
+          "path": "audio/opus/sfx/camera.charge.ogg",
+          "id": "camera.charge",
+          "take": 0
+        },
+        "args": [
+          500.28266666666667,
+          0
+        ],
+        "now": 500.28266666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:59:09.069Z"
+      },
+      {
+        "tick": 3040,
+        "args": [
+          500.28266666666667,
+          0
+        ],
+        "now": 500.28266666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:59:09.069Z"
+      },
+      {
+        "tick": 3125,
+        "args": [
+          515.1733333333333,
+          0
+        ],
+        "now": 515.1733333333333,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:59:23.961Z"
+      },
+      {
+        "tick": 3209,
+        "args": [
+          527.328,
+          0
+        ],
+        "now": 527.328,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:59:36.110Z"
+      },
+      {
+        "tick": 3267,
+        "args": [
+          541.376,
+          0
+        ],
+        "now": 541.376,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:59:50.168Z"
+      },
+      {
+        "tick": 3291,
+        "args": [
+          544.904,
+          0
+        ],
+        "now": 544.904,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T12:59:53.699Z"
+      },
+      {
+        "tick": 3371,
+        "args": [
+          557.2186666666666,
+          0
+        ],
+        "now": 557.2186666666666,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:00:06.022Z"
+      },
+      {
+        "tick": 3443,
+        "args": [
+          567.5413333333333,
+          0
+        ],
+        "now": 567.5413333333333,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:00:16.343Z"
+      },
+      {
+        "tick": 3515,
+        "args": [
+          577.912,
+          0
+        ],
+        "now": 577.912,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:00:26.729Z"
+      },
+      {
+        "tick": 3527,
+        "args": [
+          579.6266666666667,
+          0
+        ],
+        "now": 579.6266666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:00:28.445Z"
+      },
+      {
+        "tick": 3527,
+        "args": [
+          579.6266666666667,
+          0
+        ],
+        "now": 579.6266666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:00:28.446Z"
+      },
+      {
+        "tick": 3560,
+        "args": [
+          586.64,
+          0
+        ],
+        "now": 586.64,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:00:35.455Z"
+      },
+      {
+        "tick": 3608,
+        "args": [
+          593.5946666666666,
+          0
+        ],
+        "now": 593.5946666666666,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:00:42.412Z"
+      },
+      {
+        "tick": 3632,
+        "args": [
+          597.0213333333334,
+          0
+        ],
+        "now": 597.0213333333334,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:00:45.838Z"
+      },
+      {
+        "tick": 3632,
+        "args": [
+          597.0213333333334,
+          0
+        ],
+        "now": 597.0213333333334,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:00:45.839Z"
+      },
+      {
+        "tick": 3680,
+        "args": [
+          603.976,
+          0
+        ],
+        "now": 603.976,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:00:52.788Z"
+      },
+      {
+        "tick": 3764,
+        "args": [
+          616.272,
+          0
+        ],
+        "now": 616.272,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:01:05.101Z"
+      },
+      {
+        "tick": 3848,
+        "args": [
+          628.4666666666667,
+          0
+        ],
+        "now": 628.4666666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:01:17.294Z"
+      },
+      {
+        "tick": 3872,
+        "args": [
+          632.0453333333334,
+          0
+        ],
+        "now": 632.0453333333334,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:01:20.881Z"
+      },
+      {
+        "tick": 3920,
+        "args": [
+          639.0506666666666,
+          0
+        ],
+        "now": 639.0506666666666,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:01:27.914Z"
+      },
+      {
+        "tick": 3944,
+        "args": [
+          642.576,
+          0
+        ],
+        "now": 642.576,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:01:31.441Z"
+      },
+      {
+        "tick": 4004,
+        "args": [
+          651.216,
+          0
+        ],
+        "now": 651.216,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:01:40.084Z"
+      },
+      {
+        "tick": 4088,
+        "args": [
+          663.3706666666667,
+          0
+        ],
+        "now": 663.3706666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:01:52.239Z"
+      },
+      {
+        "tick": 4100,
+        "args": [
+          665.144,
+          0
+        ],
+        "now": 665.144,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:01:54.012Z"
+      },
+      {
+        "tick": 4148,
+        "args": [
+          672.1386666666667,
+          0
+        ],
+        "now": 672.1386666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:02:01.001Z"
+      },
+      {
+        "tick": 4160,
+        "args": [
+          673.9413333333333,
+          0
+        ],
+        "now": 673.9413333333333,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:02:02.809Z"
+      },
+      {
+        "tick": 4160,
+        "args": [
+          673.9413333333333,
+          0
+        ],
+        "now": 673.9413333333333,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:02:02.809Z"
+      },
+      {
+        "tick": 4160,
+        "args": [
+          673.9413333333333,
+          0
+        ],
+        "now": 673.9413333333333,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:02:02.809Z"
+      },
+      {
+        "tick": 4172,
+        "args": [
+          675.696,
+          0
+        ],
+        "now": 675.696,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:02:04.561Z"
+      },
+      {
+        "tick": 4196,
+        "args": [
+          679.1733333333333,
+          0
+        ],
+        "now": 679.1733333333333,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:02:08.040Z"
+      },
+      {
+        "tick": 4208,
+        "args": [
+          680.896,
+          0
+        ],
+        "now": 680.896,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:02:09.808Z"
+      },
+      {
+        "tick": 4220,
+        "args": [
+          682.6613333333333,
+          0
+        ],
+        "now": 682.6613333333333,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:02:11.575Z"
+      },
+      {
+        "tick": 4220,
+        "args": [
+          682.6613333333333,
+          0
+        ],
+        "now": 682.6613333333333,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:02:11.576Z"
+      },
+      {
+        "tick": 4244,
+        "args": [
+          686.0986666666666,
+          0
+        ],
+        "now": 686.0986666666666,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:02:15.028Z"
+      },
+      {
+        "tick": 4244,
+        "args": [
+          686.0986666666666,
+          0
+        ],
+        "now": 686.0986666666666,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:02:15.028Z"
+      },
+      {
+        "tick": 4256,
+        "args": [
+          687.8506666666667,
+          0
+        ],
+        "now": 687.8506666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:02:16.774Z"
+      },
+      {
+        "tick": 4268,
+        "args": [
+          689.6453333333334,
+          0
+        ],
+        "now": 689.6453333333334,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:02:18.574Z"
+      },
+      {
+        "tick": 4292,
+        "args": [
+          693.272,
+          0
+        ],
+        "now": 693.272,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:02:22.196Z"
+      },
+      {
+        "tick": 4292,
+        "args": [
+          693.272,
+          0
+        ],
+        "now": 693.272,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:02:22.197Z"
+      },
+      {
+        "tick": 4316,
+        "args": [
+          696.68,
+          0
+        ],
+        "now": 696.68,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:02:25.603Z"
+      },
+      {
+        "tick": 4328,
+        "args": [
+          698.424,
+          0
+        ],
+        "now": 698.424,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:02:27.370Z"
+      },
+      {
+        "tick": 4328,
+        "args": [
+          698.424,
+          0
+        ],
+        "now": 698.424,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:02:27.371Z"
+      },
+      {
+        "tick": 4340,
+        "args": [
+          700.1973333333333,
+          0
+        ],
+        "now": 700.1973333333333,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:02:29.142Z"
+      },
+      {
+        "tick": 4340,
+        "args": [
+          700.1973333333333,
+          0
+        ],
+        "now": 700.1973333333333,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:02:29.142Z"
+      },
+      {
+        "tick": 4364,
+        "args": [
+          703.6346666666667,
+          0
+        ],
+        "now": 703.6346666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:02:32.575Z"
+      },
+      {
+        "tick": 4376,
+        "args": [
+          705.4373333333333,
+          0
+        ],
+        "now": 705.4373333333333,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:02:34.380Z"
+      },
+      {
+        "tick": 4376,
+        "args": [
+          705.4373333333333,
+          0
+        ],
+        "now": 705.4373333333333,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:02:34.380Z"
+      },
+      {
+        "tick": 4388,
+        "args": [
+          707.2426666666667,
+          0
+        ],
+        "now": 707.2426666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:02:36.191Z"
+      },
+      {
+        "tick": 4400,
+        "args": [
+          709.016,
+          0
+        ],
+        "now": 709.016,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:02:37.961Z"
+      },
+      {
+        "tick": 4412,
+        "args": [
+          710.76,
+          0
+        ],
+        "now": 710.76,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:02:39.708Z"
+      },
+      {
+        "tick": 4424,
+        "args": [
+          712.472,
+          0
+        ],
+        "now": 712.472,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:02:41.421Z"
+      },
+      {
+        "tick": 4484,
+        "args": [
+          721.272,
+          0
+        ],
+        "now": 721.272,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:02:50.223Z"
+      },
+      {
+        "tick": 4496,
+        "args": [
+          723.0346666666667,
+          0
+        ],
+        "now": 723.0346666666667,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:02:51.993Z"
+      },
+      {
+        "tick": 4568,
+        "args": [
+          733.6053333333333,
+          0
+        ],
+        "now": 733.6053333333333,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:03:02.570Z"
+      },
+      {
+        "tick": 4568,
+        "args": [
+          733.6053333333333,
+          0
+        ],
+        "now": 733.6053333333333,
+        "offset": 0,
+        "state": "running",
+        "utc": "2026-12-21T13:03:02.570Z"
+      }
+    ],
+    "decodes": [
+      {
+        "tick": 0,
+        "duration": 3,
+        "length": 47232,
+        "sha256": "305a06d04b290dcc8f53d95d2710a3a41b0b3ba5945efc9943e2164e637dae99",
+        "path": "audio/opus/sfx/camera.shot.1.ogg",
+        "id": "camera.shot",
+        "take": 0
+      },
+      {
+        "tick": 0,
+        "duration": 3,
+        "length": 48565,
+        "sha256": "17dc4c8e86e63757c9069d9c026b94ccb845babf871e92b9abe8b00d570f55bb",
+        "path": "audio/opus/sfx/camera.shot.2.ogg",
+        "id": "camera.shot",
+        "take": 1
+      },
+      {
+        "tick": 0,
+        "duration": 1.09,
+        "length": 18085,
+        "sha256": "110e2fce6f8552e82786d8a2582a11a0bdf2fbed7ee5831b85c133bcffef5e2b",
+        "path": "audio/opus/sfx/camera.print.1.ogg",
+        "id": "camera.print",
+        "take": 0
+      },
+      {
+        "tick": 0,
+        "duration": 0.82,
+        "length": 12647,
+        "sha256": "e2d9f2007473b8e25b08808263e88f0d391f26abbc82c47e3d0bf6aba76fd305",
+        "path": "audio/opus/sfx/camera.print.2.ogg",
+        "id": "camera.print",
+        "take": 1
+      },
+      {
+        "tick": 0,
+        "duration": 3,
+        "length": 62029,
+        "sha256": "766a3c6ec151c4359cdfa8d7b1de29cc35e2c614d1002b09ab776c96249a6ae9",
+        "path": "audio/opus/sfx/camera.charge.ogg",
+        "id": "camera.charge",
+        "take": 0
+      }
+    ],
+    "cues": [
+      {
+        "tick": 2268,
+        "action": "play",
+        "id": "camera.shot",
+        "kind": "sound",
+        "at": [
+          0.1499989,
+          0.9500012,
+          0.2899993
+        ],
+        "source": "camera",
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": null,
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      {
+        "tick": 2268,
+        "action": "play",
+        "id": "camera.charge",
+        "kind": "sound",
+        "at": [
+          0.1499989,
+          0.9500012,
+          0.2899993
+        ],
+        "source": "camera",
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": null,
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      {
+        "tick": 3039,
+        "action": "play",
+        "id": "camera.shot",
+        "kind": "sound",
+        "at": [
+          0.1500001,
+          0.9499999,
+          0.2900002
+        ],
+        "source": "camera",
+        "gain": 0.997081,
+        "take": 1,
+        "rate": 1,
+        "loop": false,
+        "key": null,
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      {
+        "tick": 3039,
+        "action": "play",
+        "id": "camera.charge",
+        "kind": "sound",
+        "at": [
+          0.1500001,
+          0.9499999,
+          0.2900002
+        ],
+        "source": "camera",
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": null,
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      }
+    ],
+    "flashes": [
+      2268,
+      3039
+    ],
+    "events": [
+      {
+        "tick": 12,
+        "rows": [
+          {
+            "kind": "line_said",
+            "tick": 12,
+            "hand": 0,
+            "line": {
+              "speaker": "Sal",
+              "lineId": "E3.02",
+              "words": "New guy — not so new anymore.",
+              "why": "E3.m01 (Welcome back: You sit down again), set off by night.start",
+              "momentId": "E3.m01",
+              "startTick": 12
+            }
+          }
+        ]
+      },
+      {
+        "tick": 209,
+        "rows": [
+          {
+            "kind": "hand_started",
+            "phase": "early",
+            "keysHand": false,
+            "carriedStacks": 0,
+            "tick": 209,
+            "hand": 1
+          },
+          {
+            "kind": "ante_called",
+            "stacks": 1,
+            "dollars": 10,
+            "tick": 209,
+            "hand": 1
+          },
+          {
+            "kind": "line_said",
+            "tick": 209,
+            "hand": 1,
+            "line": {
+              "speaker": "Sal",
+              "lineId": "A1.02",
+              "words": "Ante up, gentlemen.",
+              "why": "A1.m01 (Ante: New hand), set off by hand.start",
+              "momentId": "A1.m01",
+              "startTick": 209
+            }
+          }
+        ]
+      },
+      {
+        "tick": 291,
+        "rows": [
+          {
+            "kind": "ante_paid",
+            "seat": "Donnie",
+            "stacks": 1,
+            "dollars": 10,
+            "allIn": false,
+            "tick": 291,
+            "hand": 1
+          }
+        ]
+      },
+      {
+        "tick": 299,
+        "rows": [
+          {
+            "kind": "line_said",
+            "tick": 299,
+            "hand": 1,
+            "line": {
+              "speaker": "Vince",
+              "lineId": "E3.07",
+              "words": "You came back. Huh.",
+              "why": "E3.m01 (Welcome back: You sit down again), set off by night.start",
+              "momentId": "E3.m01",
+              "startTick": 299
+            }
+          }
+        ]
+      },
+      {
+        "tick": 426,
+        "rows": [
+          {
+            "kind": "ante_paid",
+            "seat": "Vince",
+            "stacks": 1,
+            "dollars": 10,
+            "allIn": false,
+            "tick": 426,
+            "hand": 1
+          }
+        ]
+      },
+      {
+        "tick": 456,
+        "rows": [
+          {
+            "kind": "ante_paid",
+            "seat": "Sal",
+            "stacks": 1,
+            "dollars": 10,
+            "allIn": false,
+            "tick": 456,
+            "hand": 1
+          }
+        ]
+      },
+      {
+        "tick": 650,
+        "rows": [
+          {
+            "kind": "thing_done",
+            "name": "buy.card",
+            "man": null,
+            "happenedTick": 649,
+            "tick": 650,
+            "hand": 1
+          }
+        ]
+      },
+      {
+        "tick": 661,
+        "rows": [
+          {
+            "kind": "line_said",
+            "tick": 661,
+            "hand": 1,
+            "line": {
+              "speaker": "Sal",
+              "lineId": "G1.01",
+              "words": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+              "why": "G1.m01 (The house card: You pick up the house card for the first time), set off by buy.card",
+              "momentId": "G1.m01",
+              "startTick": 661
+            }
+          }
+        ]
+      },
+      {
+        "tick": 816,
+        "rows": [
+          {
+            "kind": "nudge_due",
+            "tick": 816,
+            "hand": 1,
+            "about": "ante",
+            "which": 1,
+            "seconds": 6
+          }
+        ]
+      },
+      {
+        "tick": 1037,
+        "rows": [
+          {
+            "kind": "line_said",
+            "tick": 1037,
+            "hand": 1,
+            "line": {
+              "speaker": "Sal",
+              "lineId": "A1.10",
+              "words": "One stack past the line, new guy.",
+              "why": "A1.m02 (Ante: You have not paid after 6 seconds), set off by talk.ante_nudge",
+              "momentId": "A1.m02",
+              "startTick": 1037
+            }
+          }
+        ]
+      },
+      {
+        "tick": 1179,
+        "rows": [
+          {
+            "kind": "money_spent",
+            "to": "house",
+            "stacks": 4,
+            "dollars": 40,
+            "what": "camera",
+            "tick": 1179,
+            "hand": 1
+          }
+        ]
+      },
+      {
+        "tick": 1356,
+        "rows": [
+          {
+            "kind": "nudge_due",
+            "tick": 1356,
+            "hand": 1,
+            "about": "ante",
+            "which": 2,
+            "seconds": 15
+          },
+          {
+            "kind": "line_said",
+            "tick": 1356,
+            "hand": 1,
+            "line": {
+              "speaker": "Sal",
+              "lineId": "A1.11",
+              "words": "We're all waiting on your ten, new guy.",
+              "why": "A1.m03 (Ante: Still not paid after 15 seconds), set off by talk.ante_nudge",
+              "momentId": "A1.m03",
+              "startTick": 1356
+            }
+          }
+        ]
+      },
+      {
+        "tick": 1701,
+        "rows": [
+          {
+            "kind": "thing_done",
+            "name": "stare.start",
+            "man": "Sal",
+            "happenedTick": 1701,
+            "tick": 1701,
+            "hand": 1
+          }
+        ]
+      },
+      {
+        "tick": 1724,
+        "rows": [
+          {
+            "kind": "thing_done",
+            "name": "buy.camera",
+            "man": null,
+            "happenedTick": 1723,
+            "tick": 1724,
+            "hand": 1
+          }
+        ]
+      },
+      {
+        "tick": 1728,
+        "rows": [
+          {
+            "kind": "thing_done",
+            "name": "stare.end",
+            "man": "Sal",
+            "happenedTick": 1728,
+            "tick": 1728,
+            "hand": 1
+          }
+        ]
+      },
+      {
+        "tick": 1735,
+        "rows": [
+          {
+            "kind": "line_said",
+            "tick": 1735,
+            "hand": 1,
+            "line": {
+              "speaker": "Sal",
+              "lineId": "G3.13",
+              "words": "No pictures of the back room, or of Vince. He's got a thing about it.",
+              "why": "G3.m12 (Fun and games: You buy the instant camera), set off by buy.camera",
+              "momentId": "G3.m12",
+              "startTick": 1735
+            }
+          }
+        ]
+      },
+      {
+        "tick": 2269,
+        "rows": [
+          {
+            "kind": "thing_done",
+            "name": "use.camera.shot.sal",
+            "man": "Sal",
+            "happenedTick": 2268,
+            "tick": 2269,
+            "hand": 1
+          }
+        ]
+      },
+      {
+        "tick": 2280,
+        "rows": [
+          {
+            "kind": "line_said",
+            "tick": 2280,
+            "hand": 1,
+            "line": {
+              "speaker": "Sal",
+              "lineId": "G3.14",
+              "words": "Hold on, I wasn't ready. Get the good side... they're both the good side.",
+              "why": "G3.m13 (Fun and games: You take Sal's picture), set off by use.camera.shot.sal",
+              "momentId": "G3.m13",
+              "startTick": 2280
+            }
+          }
+        ]
+      },
+      {
+        "tick": 3040,
+        "rows": [
+          {
+            "kind": "thing_done",
+            "name": "use.camera.shot.sal",
+            "man": "Sal",
+            "happenedTick": 3039,
+            "tick": 3040,
+            "hand": 1
+          }
+        ]
+      },
+      {
+        "tick": 3559,
+        "rows": [
+          {
+            "kind": "ante_paid",
+            "seat": "You",
+            "stacks": 1,
+            "dollars": 10,
+            "allIn": false,
+            "tick": 3559,
+            "hand": 1
+          }
+        ]
+      },
+      {
+        "tick": 3619,
+        "rows": [
+          {
+            "kind": "shuffle_started",
+            "tick": 3619,
+            "hand": 1
+          }
+        ]
+      },
+      {
+        "tick": 3620,
+        "rows": [
+          {
+            "kind": "line_said",
+            "tick": 3620,
+            "hand": 1,
+            "line": {
+              "speaker": "Sal",
+              "lineId": "D1.05",
+              "words": "Doctor says I gotta quit the cigars.",
+              "why": "D1.m02 (Short exchanges: The doctor (early)), started at a calm table by talk.try.shuffle",
+              "momentId": "D1.m02",
+              "startTick": 3620
+            }
+          }
+        ]
+      },
+      {
+        "tick": 3868,
+        "rows": [
+          {
+            "kind": "line_said",
+            "tick": 3868,
+            "hand": 1,
+            "line": {
+              "speaker": "Vince",
+              "lineId": "D1.06",
+              "words": "What'd you tell him?",
+              "why": "D1.m02 (Short exchanges: The doctor (early)), started at a calm table by talk.try.shuffle",
+              "momentId": "D1.m02",
+              "startTick": 3868
+            }
+          }
+        ]
+      },
+      {
+        "tick": 3941,
+        "rows": [
+          {
+            "kind": "line_said",
+            "tick": 3941,
+            "hand": 1,
+            "line": {
+              "speaker": "Sal",
+              "lineId": "D1.07",
+              "words": "I told him I quit the doctor.",
+              "why": "D1.m02 (Short exchanges: The doctor (early)), started at a calm table by talk.try.shuffle",
+              "momentId": "D1.m02",
+              "startTick": 3941
+            }
+          }
+        ]
+      },
+      {
+        "tick": 4092,
+        "rows": [
+          {
+            "kind": "deal_started",
+            "tick": 4092,
+            "hand": 1
+          },
+          {
+            "kind": "line_said",
+            "tick": 4092,
+            "hand": 1,
+            "line": {
+              "speaker": "Donnie",
+              "lineId": "D1.r02",
+              "words": "(a quick giggle)",
+              "why": "D1.m02 (Short exchanges: The doctor (early)), started at a calm table by talk.try.shuffle",
+              "momentId": "D1.m02",
+              "startTick": 4092
+            }
+          }
+        ]
+      },
+      {
+        "tick": 4093,
+        "rows": [
+          {
+            "kind": "deal_done",
+            "seatsDealt": [
+              "Donnie",
+              "You",
+              "Vince",
+              "Sal"
+            ],
+            "tick": 4093,
+            "hand": 1
+          }
+        ]
+      },
+      {
+        "tick": 4482,
+        "rows": [
+          {
+            "kind": "betting_round_started",
+            "round": "before_draw",
+            "betStacks": 1,
+            "betDollars": 10,
+            "tick": 4482,
+            "hand": 1
+          },
+          {
+            "kind": "turn_started",
+            "seat": "Donnie",
+            "round": "before_draw",
+            "toCallStacks": 0,
+            "toCallDollars": 0,
+            "mayCheck": true,
+            "mayBet": true,
+            "mayRaise": false,
+            "raisesLeft": 2,
+            "playersFirstTurnFacingABet": false,
+            "tick": 4482,
+            "hand": 1
+          }
+        ]
+      },
+      {
+        "tick": 4567,
+        "rows": [
+          {
+            "kind": "move",
+            "seat": "Donnie",
+            "round": "before_draw",
+            "move": "bet",
+            "stacks": 1,
+            "dollars": 10,
+            "lastRaiseAllowed": false,
+            "allIn": false,
+            "raisedWhose": null,
+            "foldedWhenCheckWasFree": false,
+            "stacksSlidBack": 0,
+            "why": {
+              "code": "bluff_bets",
+              "words": "he holds less than a pair and bets anyway: his bluff came up"
+            },
+            "tick": 4567,
+            "hand": 1
+          },
+          {
+            "kind": "tell_shows",
+            "man": "Donnie",
+            "tell": "donnie_goes_quiet",
+            "plain": false,
+            "tick": 4567,
+            "hand": 1
+          },
+          {
+            "kind": "turn_started",
+            "seat": "You",
+            "round": "before_draw",
+            "toCallStacks": 1,
+            "toCallDollars": 10,
+            "mayCheck": false,
+            "mayBet": false,
+            "mayRaise": true,
+            "raisesLeft": 2,
+            "playersFirstTurnFacingABet": true,
+            "tick": 4567,
+            "hand": 1
+          }
+        ]
+      }
+    ],
+    "frames": [
+      [
+        8,
+        9,
+        224,
+        16882.10000000056
+      ],
+      [
+        9,
+        21,
+        280,
+        20666.400000000373
+      ],
+      [
+        21,
+        33,
+        336,
+        22501
+      ],
+      [
+        33,
+        45,
+        392,
+        24308.700000000186
+      ],
+      [
+        45,
+        57,
+        448,
+        26094
+      ],
+      [
+        57,
+        69,
+        505,
+        27956.800000000745
+      ],
+      [
+        69,
+        81,
+        562,
+        29800.10000000056
+      ],
+      [
+        81,
+        93,
+        619,
+        31517.10000000056
+      ],
+      [
+        93,
+        105,
+        676,
+        33239.60000000056
+      ],
+      [
+        105,
+        117,
+        733,
+        34984.200000000186
+      ],
+      [
+        117,
+        129,
+        790,
+        36745.200000000186
+      ],
+      [
+        129,
+        141,
+        847,
+        38486.200000000186
+      ],
+      [
+        141,
+        153,
+        904,
+        40157
+      ],
+      [
+        153,
+        165,
+        961,
+        41902
+      ],
+      [
+        165,
+        177,
+        1018,
+        43807.300000000745
+      ],
+      [
+        177,
+        189,
+        1075,
+        45666.5
+      ],
+      [
+        189,
+        201,
+        1132,
+        47466.90000000037
+      ],
+      [
+        201,
+        213,
+        1188,
+        49228.40000000037
+      ],
+      [
+        213,
+        225,
+        1245,
+        51002.60000000056
+      ],
+      [
+        225,
+        237,
+        1302,
+        52864.40000000037
+      ],
+      [
+        237,
+        249,
+        1359,
+        54679.800000000745
+      ],
+      [
+        249,
+        261,
+        1416,
+        56448.200000000186
+      ],
+      [
+        261,
+        273,
+        1473,
+        58178.5
+      ],
+      [
+        273,
+        285,
+        1530,
+        59889.60000000056
+      ],
+      [
+        285,
+        297,
+        1586,
+        61657.60000000056
+      ],
+      [
+        297,
+        309,
+        1643,
+        63692.200000000186
+      ],
+      [
+        309,
+        321,
+        1700,
+        65480.10000000056
+      ],
+      [
+        321,
+        333,
+        1757,
+        67198.5
+      ],
+      [
+        333,
+        345,
+        1814,
+        68961.40000000037
+      ],
+      [
+        345,
+        357,
+        1871,
+        70714.40000000037
+      ],
+      [
+        357,
+        369,
+        1928,
+        72451.70000000019
+      ],
+      [
+        369,
+        381,
+        1985,
+        74181.5
+      ],
+      [
+        381,
+        393,
+        2042,
+        75878.30000000075
+      ],
+      [
+        393,
+        405,
+        2099,
+        77606
+      ],
+      [
+        405,
+        417,
+        2156,
+        79328.20000000019
+      ],
+      [
+        417,
+        429,
+        2212,
+        81094.90000000037
+      ],
+      [
+        429,
+        441,
+        2268,
+        82888.40000000037
+      ],
+      [
+        441,
+        453,
+        2324,
+        84601.80000000075
+      ],
+      [
+        453,
+        457,
+        2380,
+        86372.60000000056
+      ],
+      [
+        457,
+        469,
+        2436,
+        88134.40000000037
+      ],
+      [
+        469,
+        481,
+        2493,
+        89876.90000000037
+      ],
+      [
+        481,
+        493,
+        2551,
+        91597
+      ],
+      [
+        493,
+        505,
+        2609,
+        93400.90000000037
+      ],
+      [
+        505,
+        517,
+        2667,
+        95115.70000000019
+      ],
+      [
+        517,
+        529,
+        2723,
+        96834.30000000075
+      ],
+      [
+        529,
+        541,
+        2779,
+        98566.40000000037
+      ],
+      [
+        541,
+        553,
+        2835,
+        100264
+      ],
+      [
+        553,
+        565,
+        2891,
+        101976
+      ],
+      [
+        565,
+        577,
+        2947,
+        103698.40000000037
+      ],
+      [
+        577,
+        589,
+        3059,
+        107155
+      ],
+      [
+        589,
+        601,
+        3115,
+        109154.30000000075
+      ],
+      [
+        601,
+        613,
+        3171,
+        110825.40000000037
+      ],
+      [
+        613,
+        617,
+        3227,
+        112547.10000000056
+      ],
+      [
+        617,
+        625,
+        3283,
+        114290.30000000075
+      ],
+      [
+        625,
+        637,
+        3338,
+        116034.80000000075
+      ],
+      [
+        637,
+        649,
+        3393,
+        118114.60000000056
+      ],
+      [
+        649,
+        661,
+        3448,
+        119826.60000000056
+      ],
+      [
+        661,
+        673,
+        3505,
+        121673.30000000075
+      ],
+      [
+        673,
+        685,
+        3562,
+        123490.40000000037
+      ],
+      [
+        685,
+        697,
+        3619,
+        125234.20000000019
+      ],
+      [
+        697,
+        709,
+        3676,
+        126985.70000000019
+      ],
+      [
+        709,
+        721,
+        3733,
+        128680.70000000019
+      ],
+      [
+        721,
+        733,
+        3790,
+        130467
+      ],
+      [
+        733,
+        745,
+        3847,
+        132211.10000000056
+      ],
+      [
+        745,
+        757,
+        3961,
+        135666
+      ],
+      [
+        757,
+        769,
+        4018,
+        137357.40000000037
+      ],
+      [
+        769,
+        781,
+        4075,
+        139088.40000000037
+      ],
+      [
+        781,
+        785,
+        4132,
+        140810.5
+      ],
+      [
+        785,
+        793,
+        4189,
+        142537.10000000056
+      ],
+      [
+        793,
+        805,
+        4245,
+        144284.60000000056
+      ],
+      [
+        805,
+        817,
+        4301,
+        145962.90000000037
+      ],
+      [
+        817,
+        829,
+        4357,
+        147710.30000000075
+      ],
+      [
+        829,
+        841,
+        4414,
+        149454.30000000075
+      ],
+      [
+        841,
+        853,
+        4471,
+        151222.10000000056
+      ],
+      [
+        853,
+        865,
+        4528,
+        152974
+      ],
+      [
+        865,
+        877,
+        4585,
+        154688.40000000037
+      ],
+      [
+        877,
+        889,
+        4642,
+        156469.30000000075
+      ],
+      [
+        889,
+        901,
+        4699,
+        158221.5
+      ],
+      [
+        901,
+        913,
+        4756,
+        160093.5
+      ],
+      [
+        913,
+        925,
+        4870,
+        163498.10000000056
+      ],
+      [
+        925,
+        937,
+        4927,
+        165259.90000000037
+      ],
+      [
+        937,
+        949,
+        4984,
+        166964.5
+      ],
+      [
+        949,
+        953,
+        5041,
+        168744.7000000002
+      ],
+      [
+        953,
+        961,
+        5098,
+        170502
+      ],
+      [
+        961,
+        973,
+        5154,
+        172172.60000000056
+      ],
+      [
+        973,
+        985,
+        5210,
+        173912.5
+      ],
+      [
+        985,
+        997,
+        5266,
+        175638.90000000037
+      ],
+      [
+        997,
+        1009,
+        5323,
+        177392.5
+      ],
+      [
+        1009,
+        1021,
+        5380,
+        179111.40000000037
+      ],
+      [
+        1021,
+        1033,
+        5437,
+        180903.90000000037
+      ],
+      [
+        1033,
+        1045,
+        5494,
+        182686.80000000075
+      ],
+      [
+        1045,
+        1057,
+        5551,
+        184473.80000000075
+      ],
+      [
+        1057,
+        1069,
+        5608,
+        186220.80000000075
+      ],
+      [
+        1069,
+        1081,
+        5665,
+        187926.7000000002
+      ],
+      [
+        1081,
+        1093,
+        5779,
+        191498
+      ],
+      [
+        1093,
+        1105,
+        5836,
+        193296.30000000075
+      ],
+      [
+        1105,
+        1117,
+        5893,
+        194996.80000000075
+      ],
+      [
+        1117,
+        1121,
+        5950,
+        196726
+      ],
+      [
+        1121,
+        1129,
+        6007,
+        198484
+      ],
+      [
+        1129,
+        1141,
+        6063,
+        200233.60000000056
+      ],
+      [
+        1141,
+        1153,
+        6119,
+        201984.30000000075
+      ],
+      [
+        1153,
+        1165,
+        6175,
+        203682.30000000075
+      ],
+      [
+        1165,
+        1177,
+        6232,
+        205404.2000000002
+      ],
+      [
+        1177,
+        1189,
+        6288,
+        207209.40000000037
+      ],
+      [
+        1189,
+        1201,
+        6344,
+        208994
+      ],
+      [
+        1201,
+        1213,
+        6400,
+        210703
+      ],
+      [
+        1213,
+        1225,
+        6456,
+        212445
+      ],
+      [
+        1225,
+        1237,
+        6512,
+        214197.10000000056
+      ],
+      [
+        1237,
+        1249,
+        6568,
+        215956.5
+      ],
+      [
+        1249,
+        1261,
+        6626,
+        217746.40000000037
+      ],
+      [
+        1261,
+        1273,
+        6684,
+        219482.2000000002
+      ],
+      [
+        1273,
+        1285,
+        6742,
+        221256
+      ],
+      [
+        1285,
+        1297,
+        6800,
+        223079.7000000002
+      ],
+      [
+        1297,
+        1309,
+        6858,
+        224907.2000000002
+      ],
+      [
+        1309,
+        1321,
+        6916,
+        226678.5
+      ],
+      [
+        1321,
+        1333,
+        6974,
+        228544.40000000037
+      ],
+      [
+        1333,
+        1345,
+        7032,
+        230364.10000000056
+      ],
+      [
+        1345,
+        1357,
+        7089,
+        232154
+      ],
+      [
+        1357,
+        1369,
+        7146,
+        233949.40000000037
+      ],
+      [
+        1369,
+        1381,
+        7203,
+        235809.90000000037
+      ],
+      [
+        1381,
+        1393,
+        7260,
+        237553
+      ],
+      [
+        1393,
+        1405,
+        7317,
+        239290.5
+      ],
+      [
+        1405,
+        1417,
+        7374,
+        241009.40000000037
+      ],
+      [
+        1417,
+        1429,
+        7431,
+        242682.30000000075
+      ],
+      [
+        1429,
+        1441,
+        7488,
+        244433.40000000037
+      ],
+      [
+        1441,
+        1453,
+        7545,
+        246148.60000000056
+      ],
+      [
+        1453,
+        1465,
+        7602,
+        247860.80000000075
+      ],
+      [
+        1465,
+        1477,
+        7659,
+        249538.40000000037
+      ],
+      [
+        1477,
+        1489,
+        7716,
+        251286.10000000056
+      ],
+      [
+        1489,
+        1501,
+        7772,
+        253029.40000000037
+      ],
+      [
+        1501,
+        1513,
+        7828,
+        254778.40000000037
+      ],
+      [
+        1513,
+        1525,
+        7884,
+        256445.90000000037
+      ],
+      [
+        1525,
+        1537,
+        7940,
+        258176.90000000037
+      ],
+      [
+        1537,
+        1549,
+        7996,
+        259884.2000000002
+      ],
+      [
+        1549,
+        1561,
+        8052,
+        261597.7000000002
+      ],
+      [
+        1561,
+        1573,
+        8108,
+        263339.30000000075
+      ],
+      [
+        1573,
+        1585,
+        8165,
+        265072.60000000056
+      ],
+      [
+        1585,
+        1597,
+        8222,
+        266812.4000000004
+      ],
+      [
+        1597,
+        1609,
+        8279,
+        268555.80000000075
+      ],
+      [
+        1609,
+        1621,
+        8335,
+        270302.80000000075
+      ],
+      [
+        1621,
+        1633,
+        8391,
+        271967.5
+      ],
+      [
+        1633,
+        1645,
+        8447,
+        273688.5
+      ],
+      [
+        1645,
+        1657,
+        8506,
+        275489.7000000002
+      ],
+      [
+        1657,
+        1669,
+        8566,
+        277429.2000000002
+      ],
+      [
+        1669,
+        1681,
+        8626,
+        279202.80000000075
+      ],
+      [
+        1681,
+        1693,
+        8686,
+        280956.2000000002
+      ],
+      [
+        1693,
+        1705,
+        8746,
+        282689.5
+      ],
+      [
+        1705,
+        1717,
+        8806,
+        284443.9000000004
+      ],
+      [
+        1717,
+        1725,
+        8866,
+        286159.9000000004
+      ],
+      [
+        1725,
+        1737,
+        8926,
+        287956.7000000002
+      ],
+      [
+        1737,
+        1749,
+        8987,
+        290032.60000000056
+      ],
+      [
+        1749,
+        1761,
+        9046,
+        291915.9000000004
+      ],
+      [
+        1761,
+        1773,
+        9105,
+        293641.10000000056
+      ],
+      [
+        1773,
+        1785,
+        9164,
+        295360.10000000056
+      ],
+      [
+        1785,
+        1797,
+        9223,
+        297097.30000000075
+      ],
+      [
+        1797,
+        1809,
+        9282,
+        298797.60000000056
+      ],
+      [
+        1809,
+        1821,
+        9341,
+        300511.2000000002
+      ],
+      [
+        1821,
+        1833,
+        9400,
+        302223.60000000056
+      ],
+      [
+        1833,
+        1845,
+        9459,
+        303989
+      ],
+      [
+        1845,
+        1857,
+        9695,
+        310881.30000000075
+      ],
+      [
+        1857,
+        1869,
+        9754,
+        312570.80000000075
+      ],
+      [
+        1869,
+        1877,
+        9813,
+        314267.4000000004
+      ],
+      [
+        1877,
+        1889,
+        9871,
+        315980.80000000075
+      ],
+      [
+        1889,
+        1901,
+        9927,
+        317714.7000000002
+      ],
+      [
+        1901,
+        1913,
+        9982,
+        319362.7000000002
+      ],
+      [
+        1913,
+        1925,
+        10037,
+        320935.5
+      ],
+      [
+        1925,
+        1937,
+        10092,
+        322598.2000000002
+      ],
+      [
+        1937,
+        1942,
+        10147,
+        324287.2000000002
+      ],
+      [
+        1942,
+        1954,
+        10202,
+        325830
+      ],
+      [
+        1954,
+        1966,
+        10257,
+        327459.7000000002
+      ],
+      [
+        1966,
+        1968,
+        10312,
+        329086.60000000056
+      ],
+      [
+        1968,
+        1980,
+        10367,
+        330724.60000000056
+      ],
+      [
+        1980,
+        1992,
+        10422,
+        332308
+      ],
+      [
+        1992,
+        2004,
+        10477,
+        333924.10000000056
+      ],
+      [
+        2004,
+        2016,
+        10531,
+        335549.7000000002
+      ],
+      [
+        2016,
+        2028,
+        10585,
+        337163.60000000056
+      ],
+      [
+        2028,
+        2040,
+        10640,
+        338787
+      ],
+      [
+        2040,
+        2052,
+        10695,
+        340407
+      ],
+      [
+        2052,
+        2064,
+        10750,
+        342033.2000000002
+      ],
+      [
+        2064,
+        2076,
+        10805,
+        343632.9000000004
+      ],
+      [
+        2076,
+        2078,
+        10860,
+        345325.60000000056
+      ],
+      [
+        2078,
+        2090,
+        10918,
+        347001.9000000004
+      ],
+      [
+        2090,
+        2102,
+        10977,
+        348780.5
+      ],
+      [
+        2102,
+        2114,
+        11036,
+        350510.60000000056
+      ],
+      [
+        2114,
+        2126,
+        11095,
+        352278.4000000004
+      ],
+      [
+        2126,
+        2138,
+        11154,
+        354021.60000000056
+      ],
+      [
+        2138,
+        2150,
+        11213,
+        355774.60000000056
+      ],
+      [
+        2150,
+        2162,
+        11272,
+        357508
+      ],
+      [
+        2162,
+        2173,
+        11331,
+        359260.9000000004
+      ],
+      [
+        2173,
+        2185,
+        11449,
+        362765.4000000004
+      ],
+      [
+        2185,
+        2197,
+        11508,
+        364552.2000000002
+      ],
+      [
+        2197,
+        2209,
+        11567,
+        366236.7000000002
+      ],
+      [
+        2209,
+        2221,
+        11626,
+        367994.2000000002
+      ],
+      [
+        2221,
+        2233,
+        11684,
+        369787.30000000075
+      ],
+      [
+        2233,
+        2245,
+        11742,
+        371498.10000000056
+      ],
+      [
+        2245,
+        2257,
+        11800,
+        373186.80000000075
+      ],
+      [
+        2257,
+        2268,
+        11858,
+        374938.30000000075
+      ],
+      [
+        2268,
+        2269,
+        11922,
+        376721.5
+      ],
+      [
+        2269,
+        2271,
+        11984,
+        379200.2000000002
+      ],
+      [
+        2271,
+        2283,
+        12048,
+        382235.4000000004
+      ],
+      [
+        2283,
+        2286,
+        12115,
+        384622.5
+      ],
+      [
+        2286,
+        2298,
+        12353,
+        392562.9000000004
+      ],
+      [
+        2298,
+        2310,
+        12413,
+        394572.30000000075
+      ],
+      [
+        2310,
+        2322,
+        12473,
+        396569
+      ],
+      [
+        2322,
+        2334,
+        12533,
+        398299
+      ],
+      [
+        2334,
+        2346,
+        12593,
+        400128.10000000056
+      ],
+      [
+        2346,
+        2354,
+        12653,
+        401865
+      ],
+      [
+        2354,
+        2366,
+        12713,
+        403699.9000000004
+      ],
+      [
+        2366,
+        2378,
+        12773,
+        405447.4000000004
+      ],
+      [
+        2378,
+        2390,
+        12833,
+        407171.5
+      ],
+      [
+        2390,
+        2402,
+        12893,
+        409053
+      ],
+      [
+        2402,
+        2414,
+        12953,
+        411165.5
+      ],
+      [
+        2414,
+        2426,
+        13012,
+        412917.4000000004
+      ],
+      [
+        2426,
+        2438,
+        13071,
+        414682.30000000075
+      ],
+      [
+        2438,
+        2450,
+        13130,
+        416424.7000000002
+      ],
+      [
+        2450,
+        2462,
+        13189,
+        418289.80000000075
+      ],
+      [
+        2462,
+        2474,
+        13248,
+        420058.4000000004
+      ],
+      [
+        2474,
+        2486,
+        13307,
+        421839.30000000075
+      ],
+      [
+        2486,
+        2498,
+        13366,
+        423637.10000000056
+      ],
+      [
+        2498,
+        2510,
+        13425,
+        425372.30000000075
+      ],
+      [
+        2510,
+        2522,
+        13484,
+        427117.30000000075
+      ],
+      [
+        2522,
+        2534,
+        13543,
+        428863.5
+      ],
+      [
+        2534,
+        2546,
+        13602,
+        430551
+      ],
+      [
+        2546,
+        2558,
+        13661,
+        432277.30000000075
+      ],
+      [
+        2558,
+        2570,
+        13720,
+        434048.80000000075
+      ],
+      [
+        2570,
+        2582,
+        13778,
+        435845
+      ],
+      [
+        2582,
+        2594,
+        13836,
+        437714.80000000075
+      ],
+      [
+        2594,
+        2606,
+        13894,
+        439401
+      ],
+      [
+        2606,
+        2614,
+        13952,
+        441148.5
+      ],
+      [
+        2614,
+        2616,
+        14010,
+        442874.60000000056
+      ],
+      [
+        2616,
+        2628,
+        14069,
+        444623.7000000002
+      ],
+      [
+        2628,
+        2640,
+        14128,
+        446447.4000000004
+      ],
+      [
+        2640,
+        2648,
+        14187,
+        448145.5
+      ],
+      [
+        2648,
+        2660,
+        14246,
+        449884.4000000004
+      ],
+      [
+        2660,
+        2672,
+        14305,
+        451682.30000000075
+      ],
+      [
+        2672,
+        2684,
+        14364,
+        453548.10000000056
+      ],
+      [
+        2684,
+        2696,
+        14423,
+        455320.7000000002
+      ],
+      [
+        2696,
+        2708,
+        14481,
+        457092.4000000004
+      ],
+      [
+        2708,
+        2713,
+        14539,
+        458866.80000000075
+      ],
+      [
+        2713,
+        2725,
+        14655,
+        462416.10000000056
+      ],
+      [
+        2725,
+        2737,
+        14713,
+        464128.5
+      ],
+      [
+        2737,
+        2739,
+        14771,
+        465872.80000000075
+      ],
+      [
+        2739,
+        2751,
+        14829,
+        467728.30000000075
+      ],
+      [
+        2751,
+        2763,
+        14887,
+        469545.60000000056
+      ],
+      [
+        2763,
+        2775,
+        14946,
+        471280.30000000075
+      ],
+      [
+        2775,
+        2787,
+        15005,
+        472970.9000000004
+      ],
+      [
+        2787,
+        2799,
+        15064,
+        474706.10000000056
+      ],
+      [
+        2799,
+        2811,
+        15123,
+        476435.60000000056
+      ],
+      [
+        2811,
+        2823,
+        15182,
+        478193.4000000004
+      ],
+      [
+        2823,
+        2835,
+        15241,
+        479926.2000000002
+      ],
+      [
+        2835,
+        2847,
+        15300,
+        481678.60000000056
+      ],
+      [
+        2847,
+        2849,
+        15359,
+        483454.60000000056
+      ],
+      [
+        2849,
+        2861,
+        15418,
+        485215.9000000004
+      ],
+      [
+        2861,
+        2873,
+        15477,
+        486990.10000000056
+      ],
+      [
+        2873,
+        2885,
+        15536,
+        488711
+      ],
+      [
+        2885,
+        2897,
+        15595,
+        490459.60000000056
+      ],
+      [
+        2897,
+        2909,
+        15654,
+        492202.60000000056
+      ],
+      [
+        2909,
+        2921,
+        15713,
+        493948
+      ],
+      [
+        2921,
+        2933,
+        15772,
+        495698.2000000002
+      ],
+      [
+        2933,
+        2944,
+        15831,
+        497418.2000000002
+      ],
+      [
+        2944,
+        2956,
+        15949,
+        500943.5
+      ],
+      [
+        2956,
+        2968,
+        16008,
+        502676.60000000056
+      ],
+      [
+        2968,
+        2980,
+        16067,
+        504439.80000000075
+      ],
+      [
+        2980,
+        2992,
+        16126,
+        506130.2000000002
+      ],
+      [
+        2992,
+        3004,
+        16185,
+        507870.10000000056
+      ],
+      [
+        3004,
+        3016,
+        16244,
+        509635.10000000056
+      ],
+      [
+        3016,
+        3028,
+        16303,
+        511351.30000000075
+      ],
+      [
+        3028,
+        3039,
+        16362,
+        513030.9000000004
+      ],
+      [
+        3039,
+        3040,
+        16427,
+        514757
+      ],
+      [
+        3040,
+        3041,
+        16491,
+        516634.10000000056
+      ],
+      [
+        3041,
+        3053,
+        16557,
+        518538.9000000004
+      ],
+      [
+        3053,
+        3065,
+        16624,
+        520479.9000000004
+      ],
+      [
+        3065,
+        3077,
+        16684,
+        522607.4000000004
+      ],
+      [
+        3077,
+        3089,
+        16744,
+        524322.3000000007
+      ],
+      [
+        3089,
+        3101,
+        16803,
+        526044.3000000007
+      ],
+      [
+        3101,
+        3113,
+        16862,
+        527893.4000000004
+      ],
+      [
+        3113,
+        3125,
+        16921,
+        529655.2000000002
+      ],
+      [
+        3125,
+        3137,
+        16980,
+        531445.7000000002
+      ],
+      [
+        3137,
+        3149,
+        17039,
+        533148.3000000007
+      ],
+      [
+        3149,
+        3161,
+        17098,
+        534876.1000000006
+      ],
+      [
+        3161,
+        3173,
+        17157,
+        536602.6000000006
+      ],
+      [
+        3173,
+        3185,
+        17216,
+        538342.9000000004
+      ],
+      [
+        3185,
+        3197,
+        17275,
+        540056.4000000004
+      ],
+      [
+        3197,
+        3209,
+        17334,
+        541793.7000000002
+      ],
+      [
+        3209,
+        3221,
+        17394,
+        543575.3000000007
+      ],
+      [
+        3221,
+        3231,
+        17454,
+        545324.5
+      ],
+      [
+        3231,
+        3243,
+        17694,
+        552373.9000000004
+      ],
+      [
+        3243,
+        3255,
+        17754,
+        554162.4000000004
+      ],
+      [
+        3255,
+        3267,
+        17814,
+        555851.6000000006
+      ],
+      [
+        3267,
+        3279,
+        17874,
+        557628.9000000004
+      ],
+      [
+        3279,
+        3291,
+        17934,
+        559381.9000000004
+      ],
+      [
+        3291,
+        3299,
+        17994,
+        561137.1000000006
+      ],
+      [
+        3299,
+        3311,
+        18054,
+        562918.4000000004
+      ],
+      [
+        3311,
+        3323,
+        18114,
+        564642.3000000007
+      ],
+      [
+        3323,
+        3335,
+        18174,
+        566393.6000000006
+      ],
+      [
+        3335,
+        3347,
+        18233,
+        568170.2000000002
+      ],
+      [
+        3347,
+        3359,
+        18292,
+        569979
+      ],
+      [
+        3359,
+        3371,
+        18350,
+        571717.1000000006
+      ],
+      [
+        3371,
+        3383,
+        18408,
+        573401.8000000007
+      ],
+      [
+        3383,
+        3395,
+        18466,
+        575109.6000000006
+      ],
+      [
+        3395,
+        3407,
+        18524,
+        576854.2000000002
+      ],
+      [
+        3407,
+        3419,
+        18582,
+        578573.5
+      ],
+      [
+        3419,
+        3431,
+        18640,
+        580280.8000000007
+      ],
+      [
+        3431,
+        3443,
+        18698,
+        582026.3000000007
+      ],
+      [
+        3443,
+        3455,
+        18756,
+        583778.7000000002
+      ],
+      [
+        3455,
+        3467,
+        18814,
+        585514.9000000004
+      ],
+      [
+        3467,
+        3479,
+        18872,
+        587240.6000000006
+      ],
+      [
+        3479,
+        3491,
+        18930,
+        588934.6000000006
+      ],
+      [
+        3491,
+        3503,
+        18988,
+        590666.2000000002
+      ],
+      [
+        3503,
+        3515,
+        19046,
+        592412.1000000006
+      ],
+      [
+        3515,
+        3527,
+        19104,
+        594128.6000000006
+      ],
+      [
+        3527,
+        3539,
+        19162,
+        595838.2000000002
+      ],
+      [
+        3539,
+        3551,
+        19220,
+        597573.4000000004
+      ],
+      [
+        3551,
+        3559,
+        19278,
+        599328.9000000004
+      ],
+      [
+        3559,
+        3560,
+        19336,
+        601141.8000000007
+      ],
+      [
+        3560,
+        3572,
+        19394,
+        602891.3000000007
+      ],
+      [
+        3572,
+        3584,
+        19452,
+        604638.5
+      ],
+      [
+        3584,
+        3596,
+        19510,
+        606375.1000000006
+      ],
+      [
+        3596,
+        3608,
+        19568,
+        608106.4000000004
+      ],
+      [
+        3608,
+        3620,
+        19626,
+        609800
+      ],
+      [
+        3620,
+        3632,
+        19684,
+        611521.9000000004
+      ],
+      [
+        3632,
+        3644,
+        19744,
+        613266.7000000002
+      ],
+      [
+        3644,
+        3656,
+        19803,
+        615009.7000000002
+      ],
+      [
+        3656,
+        3668,
+        19862,
+        616778.2000000002
+      ],
+      [
+        3668,
+        3680,
+        19921,
+        618471.5
+      ],
+      [
+        3680,
+        3692,
+        19980,
+        620243
+      ],
+      [
+        3692,
+        3704,
+        20039,
+        622005.1000000006
+      ],
+      [
+        3704,
+        3716,
+        20099,
+        623780.8000000007
+      ],
+      [
+        3716,
+        3728,
+        20159,
+        625527.1000000006
+      ],
+      [
+        3728,
+        3740,
+        20219,
+        627294.9000000004
+      ],
+      [
+        3740,
+        3752,
+        20279,
+        629009.8000000007
+      ],
+      [
+        3752,
+        3764,
+        20339,
+        630790
+      ],
+      [
+        3764,
+        3776,
+        20399,
+        632494.1000000006
+      ],
+      [
+        3776,
+        3788,
+        20459,
+        634310.3000000007
+      ],
+      [
+        3788,
+        3800,
+        20520,
+        636063.7000000002
+      ],
+      [
+        3800,
+        3812,
+        20581,
+        637798.2000000002
+      ],
+      [
+        3812,
+        3824,
+        20641,
+        639540.4000000004
+      ],
+      [
+        3824,
+        3836,
+        20701,
+        641212.7000000002
+      ],
+      [
+        3836,
+        3848,
+        20761,
+        642989.5
+      ],
+      [
+        3848,
+        3860,
+        20820,
+        644768.1000000006
+      ],
+      [
+        3860,
+        3872,
+        20878,
+        646563.9000000004
+      ],
+      [
+        3872,
+        3884,
+        20937,
+        648316.8000000007
+      ],
+      [
+        3884,
+        3896,
+        20996,
+        650054.3000000007
+      ],
+      [
+        3896,
+        3908,
+        21055,
+        651861.2000000002
+      ],
+      [
+        3908,
+        3920,
+        21114,
+        653596.8000000007
+      ],
+      [
+        3920,
+        3932,
+        21172,
+        655383.6000000006
+      ],
+      [
+        3932,
+        3944,
+        21231,
+        657154.1000000006
+      ],
+      [
+        3944,
+        3956,
+        21290,
+        658892.3000000007
+      ],
+      [
+        3956,
+        3968,
+        21349,
+        660626.2000000002
+      ],
+      [
+        3968,
+        3980,
+        21408,
+        662352.6000000006
+      ],
+      [
+        3980,
+        3992,
+        21467,
+        664077.4000000004
+      ],
+      [
+        3992,
+        4004,
+        21526,
+        665767.4000000004
+      ],
+      [
+        4004,
+        4016,
+        21585,
+        667494.9000000004
+      ],
+      [
+        4016,
+        4028,
+        21644,
+        669215.3000000007
+      ],
+      [
+        4028,
+        4040,
+        21703,
+        670969.6000000006
+      ],
+      [
+        4040,
+        4052,
+        21762,
+        672708.9000000004
+      ],
+      [
+        4052,
+        4064,
+        21821,
+        674388.4000000004
+      ],
+      [
+        4064,
+        4076,
+        21880,
+        676174.1000000006
+      ],
+      [
+        4076,
+        4088,
+        21938,
+        677935.2000000002
+      ],
+      [
+        4088,
+        4100,
+        21996,
+        679695.5
+      ],
+      [
+        4100,
+        4112,
+        22054,
+        681400.4000000004
+      ],
+      [
+        4112,
+        4124,
+        22114,
+        683166.3000000007
+      ],
+      [
+        4124,
+        4136,
+        22173,
+        684935.5
+      ],
+      [
+        4136,
+        4148,
+        22232,
+        686698.8000000007
+      ],
+      [
+        4148,
+        4160,
+        22291,
+        688492.3000000007
+      ],
+      [
+        4160,
+        4172,
+        22351,
+        690244.3000000007
+      ],
+      [
+        4172,
+        4184,
+        22410,
+        692001.1000000006
+      ],
+      [
+        4184,
+        4196,
+        22469,
+        693723.8000000007
+      ],
+      [
+        4196,
+        4208,
+        22528,
+        695503
+      ],
+      [
+        4208,
+        4220,
+        22587,
+        697259.1000000006
+      ],
+      [
+        4220,
+        4232,
+        22646,
+        699002.1000000006
+      ],
+      [
+        4232,
+        4244,
+        22705,
+        700711.2000000002
+      ],
+      [
+        4244,
+        4256,
+        22765,
+        702457.8000000007
+      ],
+      [
+        4256,
+        4268,
+        22825,
+        704272.1000000006
+      ],
+      [
+        4268,
+        4280,
+        22885,
+        706113.1000000006
+      ],
+      [
+        4280,
+        4292,
+        22944,
+        707879.7000000002
+      ],
+      [
+        4292,
+        4304,
+        23003,
+        709562.1000000006
+      ],
+      [
+        4304,
+        4316,
+        23062,
+        711285.8000000007
+      ],
+      [
+        4316,
+        4328,
+        23122,
+        713065.6000000006
+      ],
+      [
+        4328,
+        4340,
+        23182,
+        714825.2000000002
+      ],
+      [
+        4340,
+        4352,
+        23241,
+        716570.9000000004
+      ],
+      [
+        4352,
+        4364,
+        23300,
+        718258.3000000007
+      ],
+      [
+        4364,
+        4376,
+        23359,
+        720064.5
+      ],
+      [
+        4376,
+        4388,
+        23418,
+        721886.7000000002
+      ],
+      [
+        4388,
+        4400,
+        23477,
+        723644.6000000006
+      ],
+      [
+        4400,
+        4412,
+        23536,
+        725392.9000000004
+      ],
+      [
+        4412,
+        4424,
+        23594,
+        727106.9000000004
+      ],
+      [
+        4424,
+        4436,
+        23652,
+        728907.8000000007
+      ],
+      [
+        4436,
+        4448,
+        23710,
+        730717.9000000004
+      ],
+      [
+        4448,
+        4460,
+        23768,
+        732480.8000000007
+      ],
+      [
+        4460,
+        4472,
+        23826,
+        734208.2000000002
+      ],
+      [
+        4472,
+        4484,
+        23884,
+        735906.1000000006
+      ],
+      [
+        4484,
+        4496,
+        23942,
+        737676.5
+      ],
+      [
+        4496,
+        4508,
+        24000,
+        739433.3000000007
+      ],
+      [
+        4508,
+        4520,
+        24058,
+        741216.5
+      ],
+      [
+        4520,
+        4532,
+        24116,
+        743008.2000000002
+      ],
+      [
+        4532,
+        4544,
+        24174,
+        744733.9000000004
+      ],
+      [
+        4544,
+        4556,
+        24232,
+        746494
+      ],
+      [
+        4556,
+        4568,
+        24290,
+        748268.4000000004
+      ]
+    ],
+    "trigger": [
+      [
+        2268,
+        "bought.1",
+        0,
+        1998
+      ],
+      [
+        2269,
+        "bought.1",
+        0,
+        1998
+      ],
+      [
+        2270,
+        "bought.1",
+        0,
+        1998
+      ],
+      [
+        2271,
+        "bought.1",
+        0,
+        1998
+      ],
+      [
+        2272,
+        "bought.1",
+        0,
+        1998
+      ],
+      [
+        3039,
+        "bought.1",
+        0,
+        2769
+      ],
+      [
+        3040,
+        "bought.1",
+        0,
+        2769
+      ],
+      [
+        3041,
+        "bought.1",
+        0,
+        2769
+      ],
+      [
+        3042,
+        "bought.1",
+        0,
+        2769
+      ],
+      [
+        3043,
+        "bought.1",
+        0,
+        2769
+      ]
+    ]
+  },
+  "intended": [
+    2268,
+    3039
+  ],
+  "matches": [
+    {
+      "cue": {
+        "tick": 2268,
+        "action": "play",
+        "id": "camera.shot",
+        "kind": "sound",
+        "at": [
+          0.1499989,
+          0.9500012,
+          0.2899993
+        ],
+        "source": "camera",
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": null,
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "starts": [
+        {
+          "tick": 2269,
+          "m": {
+            "tick": 0,
+            "duration": 3,
+            "length": 47232,
+            "sha256": "305a06d04b290dcc8f53d95d2710a3a41b0b3ba5945efc9943e2164e637dae99",
+            "path": "audio/opus/sfx/camera.shot.1.ogg",
+            "id": "camera.shot",
+            "take": 0
+          },
+          "args": [
+            362.4053333333333,
+            0
+          ],
+          "now": 362.4053333333333,
+          "offset": 0,
+          "state": "running",
+          "utc": "2026-12-21T12:56:51.027Z"
+        }
+      ]
+    },
+    {
+      "cue": {
+        "tick": 2268,
+        "action": "play",
+        "id": "camera.charge",
+        "kind": "sound",
+        "at": [
+          0.1499989,
+          0.9500012,
+          0.2899993
+        ],
+        "source": "camera",
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": null,
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "starts": [
+        {
+          "tick": 2269,
+          "m": {
+            "tick": 0,
+            "duration": 3,
+            "length": 62029,
+            "sha256": "766a3c6ec151c4359cdfa8d7b1de29cc35e2c614d1002b09ab776c96249a6ae9",
+            "path": "audio/opus/sfx/camera.charge.ogg",
+            "id": "camera.charge",
+            "take": 0
+          },
+          "args": [
+            362.4053333333333,
+            0
+          ],
+          "now": 362.4053333333333,
+          "offset": 0,
+          "state": "running",
+          "utc": "2026-12-21T12:56:51.027Z"
+        }
+      ]
+    },
+    {
+      "cue": {
+        "tick": 3039,
+        "action": "play",
+        "id": "camera.shot",
+        "kind": "sound",
+        "at": [
+          0.1500001,
+          0.9499999,
+          0.2900002
+        ],
+        "source": "camera",
+        "gain": 0.997081,
+        "take": 1,
+        "rate": 1,
+        "loop": false,
+        "key": null,
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "starts": [
+        {
+          "tick": 3040,
+          "m": {
+            "tick": 0,
+            "duration": 3,
+            "length": 48565,
+            "sha256": "17dc4c8e86e63757c9069d9c026b94ccb845babf871e92b9abe8b00d570f55bb",
+            "path": "audio/opus/sfx/camera.shot.2.ogg",
+            "id": "camera.shot",
+            "take": 1
+          },
+          "args": [
+            500.28266666666667,
+            0
+          ],
+          "now": 500.28266666666667,
+          "offset": 0,
+          "state": "running",
+          "utc": "2026-12-21T12:59:09.069Z"
+        }
+      ]
+    },
+    {
+      "cue": {
+        "tick": 3039,
+        "action": "play",
+        "id": "camera.charge",
+        "kind": "sound",
+        "at": [
+          0.1500001,
+          0.9499999,
+          0.2900002
+        ],
+        "source": "camera",
+        "gain": 1,
+        "take": 0,
+        "rate": 1,
+        "loop": false,
+        "key": null,
+        "offsetTicks": 0,
+        "fadeTicks": 0
+      },
+      "starts": [
+        {
+          "tick": 3040,
+          "m": {
+            "tick": 0,
+            "duration": 3,
+            "length": 62029,
+            "sha256": "766a3c6ec151c4359cdfa8d7b1de29cc35e2c614d1002b09ab776c96249a6ae9",
+            "path": "audio/opus/sfx/camera.charge.ogg",
+            "id": "camera.charge",
+            "take": 0
+          },
+          "args": [
+            500.28266666666667,
+            0
+          ],
+          "now": 500.28266666666667,
+          "offset": 0,
+          "state": "running",
+          "utc": "2026-12-21T12:59:09.069Z"
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "trusted": true,
+    "quick": true,
+    "flashes": true,
+    "shots": true,
+    "charge": true,
+    "prints": true,
+    "noShake": true,
+    "native": true,
+    "return": true
+  },
+  "missing": [
+    "/lobby-still.json",
+    "/lobby-still.png"
+  ],
+  "endSeal": {
+    "sha256": "9eaaaf9ed9a49b147c34a003d033cc8441e2afc306a26e7acbdaab74e27c4b60",
+    "files": 3915,
+    "bytes": 283954884
+  },
+  "status": ""
+}
