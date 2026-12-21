@@ -188,7 +188,8 @@ it.each(["visible", "hidden", "player first"])("moving paid motor, %s: one curre
   unchanged();
 });
 
-it.each(["stop", "stand", "night over", "pack reset", "shutdown", "wrong generation", "broken", "no receipt", "pause", "replacement"])(
+it.each(["stop", "stand", "night over", "pack reset", "shutdown", "wrong generation", "broken", "no receipt",
+  "pause", "replacement", "autopilot", "missing owner", "hide refused"])(
   "never revives the failed motor after %s", async action => {
     const h = await rig();
     const unchanged = await h.back(false, false);
@@ -201,6 +202,13 @@ it.each(["stop", "stand", "night over", "pack reset", "shutdown", "wrong generat
     if (action === "broken") h.held.data.broken = true;
     if (action === "no receipt") h.w.shop.bought = [];
     if (action === "pause") await h.audio.suspend();
+    if (action === "autopilot") h.w.mode = "autopilot";
+    if (action === "missing owner") delete h.w.shop.clipperMotor;
+    if (action === "hide refused") {
+      vi.spyOn(h.audio, "suspend").mockRejectedValueOnce(new Error("device refused"));
+      expect(await h.sound.visibility(true)).toBe(false);
+      expect(h.audio.state).toBe("running");
+    }
     // Deliberate key collision control, not a second motor.
     if (action === "replacement") h.w.sound.events.push({ ...h.row, id: "clip.off", loop: false, tick: h.w.tick - 1 });
     h.draw();
