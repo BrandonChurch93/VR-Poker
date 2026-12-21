@@ -1008,6 +1008,8 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     const device = thing?.kind === "extinguisher" || thing?.kind === "camera";
     const lost = (thing?.kind === "extinguisher" && loose && !loose.some(l =>
       l.uid === thing.id && l.itemId === "extinguisher" && !l.broken && !l.confiscatedByVince)) ||
+      // Keep the camera in hand, but require a fresh low trigger after an interrupted view.
+      (thing?.kind === "camera" && (inputs?.xrWatchBlocked || inputs?.xrViewerGap)) ||
       (device && (thing.where !== "hand" || thing.heldBy !== side || boughtUidOf(thing) !== thing.id ||
       thing.data?.broken || inputs?.hands?.[side]?.tracked === false)) ||
       ((device || thing?.kind === "hairspray") && (!world.hands[side].tracked ||
