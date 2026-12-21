@@ -1,0 +1,112 @@
+Mon Dec 21 13:13:41 UTC 2026
+5c327cdfdd59428c6cf23eae729c89abb648b800
+6a4a74b3f5d3b3480d1176da8f12eb598be09c21
+52b33e826971ea4c081e0dfd911f8680175f9e6d
+node_modules/.bin/vitest run tests/B16409/slack.test.ts --reporter=verbose
+Mon Dec 21 13:13:41 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8993177600 17134624768  35% /
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/voice[39m
+
+[90mstdout[2m | tests/B16409/slack.test.ts[2m > [22m[2ma reviewed gesture stays cold after ordinary demand frees enough decoded space unless proactively decoded
+[22m[39mfree-space opportunity {
+  fetched: [
+    [32m'audio/manifest.json'[39m,
+    [32m'audio/opus/probe.ogg'[39m,
+    [32m'audio/opus/voice/A1.01.ogg'[39m,
+    [32m'audio/opus/voice/A2.01.ogg'[39m,
+    [32m'audio/opus/voice/B1.01.ogg'[39m,
+    [32m'audio/opus/voice/F1.43.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.ogg'[39m
+  ],
+  decoded: [ [32m'probe'[39m, [32m'A1.01'[39m, [32m'A2.01'[39m ],
+  state: [32m'fetched'[39m,
+  bytes: [33m115200[39m
+}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22ma reviewed gesture stays cold after ordinary demand frees enough decoded space unless proactively decoded[32m 15[2mms[22m[39m
+[31m   → expected false to be true // Object.is equality[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22munchanged normal loading: empty[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22munchanged normal loading: changed[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22munchanged normal loading: unchecked[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22munchanged normal loading: duplicate[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22munchanged normal loading: speaker[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22munchanged normal loading: role[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22munchanged normal loading: F1.17[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22munchanged normal loading: F1.44[32m 1[2mms[22m[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22mactual bytes or failure prevent speculative retention: large[32m 2[2mms[22m[39m
+[31m   → expected [] to have a length of 1 but got +0[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22mactual bytes or failure prevent speculative retention: reject[32m 1[2mms[22m[39m
+[31m   → expected [] to have a length of 1 but got +0[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22ma pending gesture cannot block priority or reclaim released space[32m 2[2mms[22m[39m
+[31m   → expected 'A2.01' to be 'F1.43' // Object.is equality[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22ma pending gesture cannot block shutdown or reclaim released space[32m 1[2mms[22m[39m
+[31m   → expected 'A2.01' to be 'F1.43' // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 5 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22ma reviewed gesture stays cold after ordinary demand frees enough decoded space unless proactively decoded
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/B16409/slack.test.ts:[2m72:34[22m[39m
+    [90m 70|[39m   [35mawait[39m l[33m.[39m[34midle[39m()[33m;[39m
+    [90m 71|[39m   console.log("free-space opportunity", { fetched, decoded, state: l.f…
+    [90m 72|[39m   [34mexpect[39m(l[33m.[39m[34misLineLoaded[39m(cut[33m.[39mid))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   |[39m                                  [31m^[39m
+    [90m 73|[39m   [34mexpect[39m(decoded)[33m.[39m[34mtoEqual[39m([[32m"probe"[39m[33m,[39m [32m"A1.01"[39m[33m,[39m [32m"A2.01"[39m[33m,[39m cut[33m.[39mid])[33m;[39m
+    [90m 74|[39m   [34mexpect[39m(l[33m.[39m[34mstats[39m()[33m.[39mdecodedLineMegabytes [33m*[39m [33mMiB[39m)[33m.[39m[34mtoBe[39m(bytes)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22mactual bytes or failure prevent speculative retention: large
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22mactual bytes or failure prevent speculative retention: reject
+[31m[1mAssertionError[22m: expected [] to have a length of 1 but got +0[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m tests/B16409/slack.test.ts:[2m102:47[22m[39m
+    [90m100|[39m   [34mexpect[39m(l[33m.[39m[34misLineLoaded[39m([32m"A2.01"[39m))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m101|[39m   [34mexpect[39m(l[33m.[39m[34mstats[39m()[33m.[39mdecodedLineMegabytes [33m*[39m [33mMiB[39m)[33m.[39m[34mtoBe[39m(bytes [33m*[39m [34m.6[39m)[33m;[39m
+    [90m102|[39m   [34mexpect[39m(decoded[33m.[39m[34mfilter[39m(id [33m=>[39m id [33m===[39m cut[33m.[39mid))[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m   |[39m                                               [31m^[39m
+    [90m103|[39m   [34mexpect[39m(fetched)[33m.[39m[34mtoHaveLength[39m([34m6[39m)[33m;[39m
+    [90m104|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22ma pending gesture cannot block priority or reclaim released space
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22ma pending gesture cannot block shutdown or reclaim released space
+[31m[1mAssertionError[22m: expected 'A2.01' to be 'F1.43' // Object.is equality[39m
+
+Expected: [32m"F1.43"[39m
+Received: [31m"A2.01"[39m
+
+[36m [2m❯[22m tests/B16409/slack.test.ts:[2m109:26[22m[39m
+    [90m107|[39m   const { l, decoded, fetched, resume, leave } = await pool([cut], "ho…
+    [90m108|[39m   l[33m.[39m[34mreadBlockedPrefix[39m([35mtrue[39m)[33m;[39m
+    [90m109|[39m   [34mexpect[39m(decoded[33m.[39m[34mat[39m([33m-[39m[34m1[39m))[33m.[39m[34mtoBe[39m(cut[33m.[39mid)[33m;[39m
+    [90m   |[39m                          [31m^[39m
+    [90m110|[39m   [35mif[39m (mode [33m===[39m [32m"shutdown"[39m) [34mleave[39m()[33m;[39m
+    [90m111|[39m   [35melse[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m5 failed[39m[22m[2m | [22m[1m[32m8 passed[39m[22m[90m (13)[39m
+[2m   Start at [22m 13:13:44
+[2m   Duration [22m 3.01s[2m (transform 2.14s, setup 0ms, import 2.72s, tests 34ms, environment 0ms)[22m
+
+vitest_exit=1
+Mon Dec 21 13:13:47 UTC 2026
+batch_exit=1

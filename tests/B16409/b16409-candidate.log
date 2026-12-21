@@ -1,0 +1,65 @@
+Mon Dec 21 13:15:11 UTC 2026
+5aff319da33cb9539da765f582a5b81b32ce6820 2d2c2316b1f07d3462e6baa1ac24448382303cea 5c327cdfdd59428c6cf23eae729c89abb648b800
+B16409: warm reviewed gestures once from fetched bytes in idle decoded slack
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>
+
+ src/sound/gesture-approval.ts |  33 ++++++++++++
+ src/sound/loader.ts           |  55 ++++++++++++++++++-
+ src/sound/wordless.ts         |  33 ++----------
+ tests/B16409/slack.test.ts    | 121 ++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 212 insertions(+), 30 deletions(-)
+100644 blob 32db6a0b515180eb46200ead3eaf40f857f2bd29	audio/FORMAT.json
+100644 blob 311fe9aedbe1735f976057892739a223459a5644	package-lock.json
+100644 blob c6816c8153126ecab13ea1157950b1a9bbeb37aa	public/audio/manifest.json
+100644 blob 52b33e826971ea4c081e0dfd911f8680175f9e6d	tests/B16409/slack.test.ts
+node_modules/.bin/tsc --noEmit
+Mon Dec 21 13:15:11 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8993337344 17134465024  35% /
+tsc_exit=0
+Mon Dec 21 13:15:20 UTC 2026
+node_modules/.bin/vitest run tests/B16409/slack.test.ts --reporter=verbose
+Mon Dec 21 13:15:20 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8993296384 17134505984  35% /
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/voice[39m
+
+[90mstdout[2m | tests/B16409/slack.test.ts[2m > [22m[2ma reviewed gesture stays cold after ordinary demand frees enough decoded space unless proactively decoded
+[22m[39mfree-space opportunity {
+  fetched: [
+    [32m'audio/manifest.json'[39m,
+    [32m'audio/opus/probe.ogg'[39m,
+    [32m'audio/opus/voice/A1.01.ogg'[39m,
+    [32m'audio/opus/voice/A2.01.ogg'[39m,
+    [32m'audio/opus/voice/B1.01.ogg'[39m,
+    [32m'audio/opus/voice/F1.43.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.ogg'[39m
+  ],
+  decoded: [ [32m'probe'[39m, [32m'A1.01'[39m, [32m'A2.01'[39m, [32m'F1.43'[39m ],
+  state: [32m'loaded'[39m,
+  bytes: [33m192000[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22ma reviewed gesture stays cold after ordinary demand frees enough decoded space unless proactively decoded[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22munchanged normal loading: empty[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22munchanged normal loading: changed[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22munchanged normal loading: unchecked[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22munchanged normal loading: duplicate[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22munchanged normal loading: speaker[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22munchanged normal loading: role[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22munchanged normal loading: F1.17[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22munchanged normal loading: F1.44[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22mactual bytes or failure prevent speculative retention: large[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22mactual bytes or failure prevent speculative retention: reject[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22ma pending gesture cannot block priority or reclaim released space[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16409/slack.test.ts[2m > [22ma pending gesture cannot block shutdown or reclaim released space[32m 1[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m13 passed[39m[22m[90m (13)[39m
+[2m   Start at [22m 13:15:23
+[2m   Duration [22m 3.14s[2m (transform 2.30s, setup 0ms, import 2.95s, tests 25ms, environment 0ms)[22m
+
+vitest_exit=0
+Mon Dec 21 13:15:26 UTC 2026
+batch_exit=0
