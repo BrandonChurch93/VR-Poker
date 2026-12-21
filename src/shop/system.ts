@@ -37,14 +37,15 @@ import {
   type HouseCardNavDirection,
   type HouseCardNavResult,
 } from "./card";
-import { createShopEngine, type ShopEngine } from "./engine";
+import { createShopEngine, THING_SOURCE, type ShopEngine } from "./engine";
 import { LastSteps } from "./laststep";
 import type { WorkedUse } from "./hears";
 import { cameraAtSnap } from "./printpicture";
 import * as tableScene from "../scenes/table";
 import { handsOfPress, HANDS_PRESS, IN_THE_ROOM_FROM_THE_START, SHOP_GAGS, USE_PRESS, useOfPress, type GagStep } from "./gags";
 import { crackersLanded, cutterHeard, grabsHeard, newNoiseMemory, newWorkMemory, noisesHeard, peanutsEatenCount, peanutsInGlassHeard, poursHeard, strikesHeard, throwsHeard, touchesHeard, trackCrackerFlights, worksHeard } from "./hears";
-import { cashSpendOf } from "../scenes/table/cashkept";
+import { cashSpendOf, thrownCashOf } from "../scenes/table/cashkept";
+import { stacksWorth } from "../scenes/table/money";
 import { HAND_CUTS, stopClippersBuzz, stopClippersCut, type ItemUseAction } from "./items";
 import { rocketLiesOnTheFelt, shopRocketOf } from "./rocket";
 import { keepStep, newKeepMemory } from "./vincekeeps";
@@ -60,7 +61,7 @@ import { coinsStep, newCoinMemory, writeCoins } from "./coins";
 import { gestureFree, handFree } from "../scenes/men/gesture";
 import { PUSH_KINDS } from "../scenes/men/reach";
 import { stepsOnMove } from "../scenes/table/onmove";
-import { cardIdOf, handOf, PATH, pathEnd } from "../scenes/table/cards";
+import { cardIdOf, handOf, holdPointOf, PATH, pathEnd } from "../scenes/table/cards";
 import { serveAfterOf } from "./serveafter";
 import { TAKE_ACTIONS } from "../scenes/table/handsteps";
 import { askBallCatch, BALL_CATCH, ballCatchHand, ballHandSide, ballHitAt, ballStep, newBallMemory, type BallMemory, type FeltKinds } from "./ballback";
@@ -847,6 +848,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   const deferAnswer = options.shopMomentPending ? answers.add : undefined;
   let engine: ShopEngine = withTheTablesAnswer(createShopEngine({ config: baseConfig, startTick: 0, deferAnswer }));
   let soundCursor = 0;
+  // The table shows accepted spends on its next step. A hit or a shop request alone isn't a catch.
+  const cashDue = new Map<string, { man: ManName; stacks: number; tick: number }>();
   let playback: ReturnType<typeof shopPlayback> | undefined;
   let eventCursor = 0;
   let dispatched: DispatchedShopEvent[] = [];
@@ -1000,6 +1003,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         wallet: walletFromView(world.game.view, ctx.config),
       }));
       soundCursor = 0;
+      cashDue.clear();
       playback = typeof ctx.random?.stream === "function" ? shopPlayback(ctx) : undefined;
       eventCursor = 0;
       dispatched = [];
@@ -1439,6 +1443,25 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         (world.shop.peanutReplies ??= []).push({ man: "Donnie", thing: returnId, tick: safeTick });
         returnId = null;
         engine.sounds.splice(i--, 1);
+      }
+
+      // Only the named piece actually held this tick, never replacement stacks sliding to a pile.
+      for (const [id, due] of cashDue) {
+        if (due.tick !== tick) continue;
+        const t = world.things.list.find(piece => piece.id === id);
+        if (!t || (t.kind !== "stack" && t.kind !== "roll") || stacksWorth(t) !== due.stacks ||
+            t.owner !== due.man || t.where !== "man" || t.data.spot !== "pile" ||
+            t.data.keptBy !== due.man || t.data.keptTick !== tick || t.data.path !== true ||
+            t.data.keptLeaves !== t.data.pathT0 || !(Number(t.data.pathT0) > tick)) continue;
+        const hold = holdPointOf(due.man);
+        if (!hold.every((v, i) => Number.isFinite(v) && t.p?.[i] === v)) continue;
+        engine.sounds.push({ id: "catch.palm", tick, source: THING_SOURCE + id });
+      }
+      cashDue.clear();
+      for (const h of world.game.happenings) {
+        if (h.kind !== "money_spent" || h.to === "house" || h.tick !== tick) continue;
+        const id = thrownCashOf(h.what);
+        if (id !== null) cashDue.set(id, { man: h.to, stacks: h.stacks, tick: tick + 1 });
       }
 
       // Mirror world.shop (including temper, vinceDodging, boomboxPlaying, spends) and new sound hooks.
