@@ -8209,7 +8209,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   };
   /** The hand holds, settled, a thing the shop works by the finger and the key is up: read on each tick from the world, not kept. */
   const fingerOff: Record<HandSide, boolean> = { left: false, right: false };
-  const input = (side: HandSide): HandInput => {
+  const input = (side: HandSide, world: Readonly<World>): HandInput & { clipperHandle?: string } => {
     const h = s[side];
     const wrist: Pose = { p: h.p, q: h.q };
     // (sentTo: the place named for the thing let go this tick, on a table that takes a place; the lead's B1909)
@@ -8226,6 +8226,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const shutter = s.shutter?.side === side && s.shutter.id === h.holds && h.mode === "carry" && !releasing;
     return { tracked: true, wrist, pinch: (h.squeeze || shutter) && h.holds !== null ? 1 : fingerOff[side] && h.holds !== null ? 0 : h.pinch, curl: h.curl, joints: jointsOf(side, wrist, h.pinch, h.curl),
       ...(h.nut && h.holds === null ? {} : { holds: h.holds }), ...(pendingPickup ? { pendingPickup } : {}),
+      ...(h.holds && world.hands[side].holds !== h.holds && held(world, h)?.kind === "clippers" ? { clipperHandle: h.holds } : {}),
       ...(keyboardKnockStep !== undefined ? { keyboardKnockStep } : {}),
       ...(h.lowKeys && h.lowKeys === h.holds ? { keyContact: s.ringArm === side ? "ring" as const : "hold" as const } :
         h.lowKeys && h.holds === null && h.line[0]?.holds === null && h.lineTick === 1 ? { keyContact: "open" as const } : {}),
@@ -8301,7 +8302,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         head: { p: [headAt[0], headAt[1], headAt[2]], q: tidyQ(headTurn()) },
         // The default for aiming without a camera is not evidence of what is out of sight.
         ...(options.fovDegrees === fovDeg ? { desktopFovYDegrees: fovDeg } : {}),
-        hands: { left: input("left"), right: input("right") }, presses: [],
+        hands: { left: input("left", world), right: input("right", world) }, presses: [],
       };
     },
     save: () => JSON.parse(JSON.stringify({ s, queue })),
