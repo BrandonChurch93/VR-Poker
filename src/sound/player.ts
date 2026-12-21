@@ -29,6 +29,7 @@ import type { Loader } from "./loader";
 import type { Manifest } from "./manifest";
 import { LIMITER_NAME, limiterSource, type LimiterOptions } from "./limiter";
 import { placeOf } from "./places";
+import { motorPlace, motorPlay } from "./clipper";
 import { roomEars } from "./room";
 import { MOMENT } from "../talk/data";
 import { limiterCeilingDb, TUNING } from "./tuning";
@@ -1455,6 +1456,11 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
         if (v.endsAt <= now) drop(v);
         else if (v.moves && v.panner) {
           const at = placeOf(v.moves, world, config);
+          if (at) place(v.panner, at);
+        } else if (v.panner && motorPlay(v.row)) {
+          // A stopped voice in the loose fade tail must never follow a restart.
+          if (keyed.get("clip.buzz") !== v) continue;
+          const at = motorPlace(v.row.tick, world.tick, world.shop, world.things);
           if (at) place(v.panner, at);
         } else if (v.panner) followDelivery(v.row, world, v.panner);
       }
