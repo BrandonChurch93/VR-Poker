@@ -1,0 +1,49 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/f64[39m
+
+[90mstdout[2m | tests/B15064/foam.test.ts[2m > [22m[2mpaid extinguisher on 'Sal' during 'ante' through thaw and redeal
+[22m[39mfoam {"item":"extinguisher","phase":"ante","man":"Sal","uid":"bought.1","side":"right","price":40,"paid":700,"settled":1233,"taken":1439,"trigger":1489,"pot":160,"winners":["You"],"end":5840,"next":7098,"pin":1487,"alongM":1.155580599709415,"degrees":0.02657106393597379,"since":1490,"released":1491,"horn":[0.0696591909309792,0.9318710624454551,0.418177993419241],"dispatch":1489,"given":1490,"thaw":1789,"clear":2110}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15064/foam.test.ts[2m > [22mpaid extinguisher on 'Sal' during 'ante' through thaw and redeal[33m 19336[2mms[22m[39m
+[90mstdout[2m | tests/B15064/foam.test.ts[2m > [22m[2mpaid extinguisher on 'Donnie' during 'ante' through thaw and redeal
+[22m[39mfoam {"item":"extinguisher","phase":"ante","man":"Donnie","uid":"bought.1","side":"right","price":40,"paid":700,"settled":1233,"taken":1439,"trigger":1489,"pot":160,"winners":["You"],"end":5892,"next":7149,"pin":1487,"alongM":0.8788326813366767,"degrees":0.02771684217436527,"since":1490,"released":1491,"horn":[0.17254204140944435,0.9445625287101674,0.4888368602308893],"dispatch":1489,"given":1490,"thaw":1789,"clear":2098}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15064/foam.test.ts[2m > [22mpaid extinguisher on 'Donnie' during 'ante' through thaw and redeal[33m 17585[2mms[22m[39m
+[90mstdout[2m | tests/B15064/foam.test.ts[2m > [22m[2mpaid extinguisher on 'Vince' during 'ante' through thaw and redeal
+[22m[39mfoam {"item":"extinguisher","phase":"ante","man":"Vince","uid":"bought.1","side":"right","price":40,"paid":700,"settled":1233,"taken":1439,"trigger":1489,"pot":160,"winners":["You"],"end":5824,"next":7081,"pin":1487,"alongM":0.8313577099541984,"degrees":0.008869131694636103,"since":1490,"released":1491,"horn":[-0.09781901038453214,0.9790193813537471,0.3800107233774138],"dispatch":1489,"given":1490,"thaw":1789,"clear":1994}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15064/foam.test.ts[2m > [22mpaid extinguisher on 'Vince' during 'ante' through thaw and redeal[33m 15769[2mms[22m[39m
+[90mstdout[2m | tests/B15064/foam.test.ts[2m > [22m[2mpaid extinguisher on 'Sal' during 'deal' through thaw and redeal
+[22m[39mfoam {"item":"extinguisher","phase":"deal","man":"Sal","uid":"bought.1","side":"right","price":40,"paid":700,"settled":1233,"taken":1439,"trigger":1794,"pot":160,"winners":["You"],"end":5824,"next":7081,"pin":1487,"alongM":1.0978313192895204,"degrees":0.2623161467627546,"since":1795,"released":1796,"horn":[0.06944591143427127,0.9290217283657769,0.42193950119364876],"dispatch":1794,"given":1795,"thaw":2094,"clear":2381}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15064/foam.test.ts[2m > [22mpaid extinguisher on 'Sal' during 'deal' through thaw and redeal[33m 15833[2mms[22m[39m
+[90mstdout[2m | tests/B15064/foam.test.ts[2m > [22m[2mpaid extinguisher on 'Donnie' during 'deal' through thaw and redeal
+[22m[39mfoam {"item":"extinguisher","phase":"deal","man":"Donnie","uid":"bought.1","side":"right","price":40,"paid":700,"settled":1233,"taken":1439,"trigger":1794,"pot":160,"winners":["You"],"end":5824,"next":7081,"pin":1487,"alongM":0.9167710448577652,"degrees":0.08615178272580004,"since":1795,"released":1796,"horn":[0.17080835426534763,0.941381440826703,0.49279674096245984],"dispatch":1794,"given":1795,"thaw":2094,"clear":2340}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15064/foam.test.ts[2m > [22mpaid extinguisher on 'Donnie' during 'deal' through thaw and redeal[33m 16107[2mms[22m[39m
+[90mstdout[2m | tests/B15064/foam.test.ts[2m > [22m[2mpaid extinguisher on 'Vince' during 'deal' through thaw and redeal
+[22m[39mfoam {"item":"extinguisher","phase":"deal","man":"Vince","uid":"bought.1","side":"right","price":40,"paid":700,"settled":1233,"taken":1439,"trigger":1794,"pot":160,"winners":["You"],"end":5824,"next":7081,"pin":1487,"alongM":0.8639783043242947,"degrees":0.0165423649666776,"since":1795,"released":1796,"horn":[-0.10928140946547717,0.9836265265913815,0.38175013381155176],"dispatch":1794,"given":1795,"thaw":2094,"clear":2265}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15064/foam.test.ts[2m > [22mpaid extinguisher on 'Vince' during 'deal' through thaw and redeal[33m 15092[2mms[22m[39m
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15064/foam.test.ts[2m > [22mpaid extinguisher on 'Sal' during 'before_draw' through thaw and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15064/foam.test.ts[2m > [22mpaid extinguisher on 'Donnie' during 'before_draw' through thaw and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15064/foam.test.ts[2m > [22mpaid extinguisher on 'Vince' during 'before_draw' through thaw and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15064/foam.test.ts[2m > [22mpaid extinguisher on 'Sal' during 'draw' through thaw and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15064/foam.test.ts[2m > [22mpaid extinguisher on 'Donnie' during 'draw' through thaw and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15064/foam.test.ts[2m > [22mpaid extinguisher on 'Vince' during 'draw' through thaw and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15064/foam.test.ts[2m > [22mpaid extinguisher on 'Sal' during 'after_draw' through thaw and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15064/foam.test.ts[2m > [22mpaid extinguisher on 'Donnie' during 'after_draw' through thaw and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15064/foam.test.ts[2m > [22mpaid extinguisher on 'Vince' during 'after_draw' through thaw and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15064/foam.test.ts[2m > [22mpaid extinguisher on 'Sal' during 'showdown' through thaw and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15064/foam.test.ts[2m > [22mpaid extinguisher on 'Donnie' during 'showdown' through thaw and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15064/foam.test.ts[2m > [22mpaid extinguisher on 'Vince' during 'showdown' through thaw and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15064/foam.test.ts[2m > [22mpaid extinguisher on 'Sal' during 'pot' through thaw and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15064/foam.test.ts[2m > [22mpaid extinguisher on 'Donnie' during 'pot' through thaw and redeal
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m tests/B15064/foam.test.ts[2m > [22mpaid extinguisher on 'Vince' during 'pot' through thaw and redeal
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m6 passed[39m[22m[2m | [22m[33m15 skipped[39m[90m (21)[39m
+[2m   Start at [22m 01:22:37
+[2m   Duration [22m 106.19s[2m (transform 5.11s, setup 0ms, import 6.13s, tests 99.79s, environment 0ms)[22m
+
+JSON report written to /home/user/workspace/f64out/A.json
