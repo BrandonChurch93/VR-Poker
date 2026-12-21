@@ -1,0 +1,16 @@
+[
+  {
+    "file": "B15925-from-BN.tar.gz",
+    "count": 31,
+    "size": 2272069,
+    "archiveBytes": 783391,
+    "sha256": "0807822cb00554d16b6131a44da7eaab350f5c18bd6091c17a9bb9656a7eeac9"
+  },
+  {
+    "file": "B15925-full.tar.gz",
+    "count": 128,
+    "size": 143885373,
+    "archiveBytes": 119915151,
+    "sha256": "b7b130e87ca5f811332b5bbc7c05d60cfec91f95cf19df6bd0a2779e06a7b012"
+  }
+]
