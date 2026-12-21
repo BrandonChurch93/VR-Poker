@@ -3266,6 +3266,14 @@ export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers, tick?: 
     }
     liftOverCard(list, stepped);
   }
+  wakeUnsupported(things);
+};
+
+// A return or cleanup can lift a support after the free step. Check the
+// affected sleepers again without advancing time, moving them, or recording
+// the late changes as already processed by the next physics step.
+export const wakeUnsupported = (things: ThingsSlice, afterReturns = false) => {
+  const list = things.list;
   // A thing at rest whose support has changed (the card under it was taken, a card slid in under it) wakes:
   // after every tick nothing that sleeps is off what is under it. What holds a thing up lies within FAR of
   // its middle (pileUnder), so only the sleepers that changed, or lie that near a change, are looked at.
@@ -3274,6 +3282,7 @@ export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers, tick?: 
     for (const t of list) {
       if (!t || !t.asleep || !isFree(t)) continue;
       if (isBadPos(t.p) || isBadQuat(t.q) || isBadVec3(t.v) || isBadVec3(t.w)) {
+        if (afterReturns) continue;
         if (isBadPos(t.p)) t.p = keepOut(t.p, halfOf(t), radiusOf(t));
         if (isBadQuat(t.q)) t.q = qUnit(t.q);
         if (isBadVec3(t.v)) t.v = clampVelocity(t.v, SIM.maxSpeed);
@@ -3287,9 +3296,11 @@ export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers, tick?: 
         for (let c = 0; c < changedN && !near; c += 2) near = Math.abs(t.p[0] - changedAt[c]) <= radius && Math.abs(t.p[2] - changedAt[c + 1]) <= radius;
         if (!near) continue;
       }
-      if (Math.abs(baseY(t) - halfOf(t) - restOf(list, t)) > 1e-6 || !heldUpStill(list, t)) wake(t);
+      if (afterReturns) {
+        if (Math.abs(undersideOf(t) - supportOf(list, t)) > 1e-6) wake(t);
+      } else if (Math.abs(baseY(t) - halfOf(t) - restOf(list, t)) > 1e-6 || !heldUpStill(list, t)) wake(t);
     }
-    remember(things);
+    if (!afterReturns) remember(things);
   }
 };
 

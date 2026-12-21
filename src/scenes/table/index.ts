@@ -15,7 +15,7 @@ import { indexOf } from "../../game/cards";
 import { paceSeconds } from "../../game/gaps";
 import { DEALER_HANDS_WAIT_MOST_TICKS, dealerHandsBusy, dealerHandsWaitForTest } from "../../game/dealerhands";
 import { config, type ShowcaseConfig } from "../../core/config";
-import { SIM, clampVelocity, headsOf, repairTableThings, sanitizeSpin, stepFreeThings } from "./things";
+import { SIM, clampVelocity, headsOf, repairTableThings, sanitizeSpin, stepFreeThings, wakeUnsupported } from "./things";
 import { yawOf } from "./kinds";
 import { hyp3 } from "./hyp";
 import { wholeFreeNear } from "./putplace";
@@ -1083,6 +1083,7 @@ export const tableSystem = ({ namedMoveReplay = false, startMoney }: {
     bringBackStrays(things, safeTick, clock, "floor", world.men?.Vince, { world, inputs });
     checkRockets(things, lifted);
     stampPotShoulder(world, safeTick + 1);
+    wakeUnsupported(things, true);
   },
 
   async build(stage: Stage, ctx: Ctx) {
