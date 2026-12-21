@@ -6,7 +6,9 @@ Preparation only. No release, rendered site, recordings or game edits here. This
 
 Detached [BD c31d7f700b3cbfa4b333f2b67dd00f4744f7fcb5](https://github.com/BrandonChurch93/VR-Poker/commit/c31d7f700b3cbfa4b333f2b67dd00f4744f7fcb5), tree b3aefeb287f0893810ae66bdec5430b1719d3050. Verified 15 external reference copies, unchanged package files, Node 20.20.2 and npm 10.8.2. One production build on Dec 20, 2026, 23:18:16–23:18:39 MT, exit 0; free 14,224,740 KiB before, 14,076,068 KiB after. See [log](build1.log), [stamp](dist.stamp.json), [report](build.json) and [128-file SHA list](site.tsv).
 
-[Pin](pin.json) SHA-256 0e1aa2c91d3faac0cf0955286168e59b6ad16a4c3b309f0058cfa030bbb6ac7a. The [seal](seal.py) binds path, length and bytes. Operator digest 82f8ea9b6c5d058548c91079430005a5cf5852bbbc7c854f04cee70bc729ce31 binds observe.mjs, record.py, worker.py, seal.py, pin.json and private runtime archive f58fe19af6758d569dad6e2d7ae9c3987653adf7e46f93a0d25a67976211542f. Private submission and return script hashes are 4c89d9a4069ab0cfe48072574f5d1a50ee9f67a20a7596b880734e07c0022386 and d93f144aabe6086119f8b354858cfe3af432ed2e550ae11f1aac04b73b946d0a.
+[Pin](pin.json) SHA-256 0e1aa2c91d3faac0cf0955286168e59b6ad16a4c3b309f0058cfa030bbb6ac7a. The [seal](seal.py) binds path, length and bytes. Operator digest e8f5905659146af569f32bb14f688c1924280f861b52d9f3fd0afd7d421dd81b binds observe.mjs, record.py, worker.py, seal.py, pin.json and private runtime archive f58fe19af6758d569dad6e2d7ae9c3987653adf7e46f93a0d25a67976211542f. Private submission and return script hashes are 4c89d9a4069ab0cfe48072574f5d1a50ee9f67a20a7596b880734e07c0022386 and d93f144aabe6086119f8b354858cfe3af432ed2e550ae11f1aac04b73b946d0a.
+
+Before any launch, a static archive inspection identified mode 0600 root on Playwright files. The worker grants the private test group read and traversal permissions on the newly extracted runtime, keeping it root-owned and not group-writable. This does not change the archive or the game.
 
 ## Visit
 

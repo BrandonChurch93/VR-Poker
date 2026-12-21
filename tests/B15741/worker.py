@@ -44,7 +44,10 @@ def run(src,site,approved):
         print('sealed',name,pin['siteHash'],elapsed(),flush=True)
         guard()
         report['phase']='runtime'
-        root.mkdir();root.chmod(0o755)
+        uid=65534
+        gid=65534
+        assert os.geteuid()==0
+        root.mkdir()
         with tarfile.open(src/'runtime.tar.gz') as archive:
             for item in archive:
                 assert item.isfile() or item.isdir()
@@ -53,12 +56,16 @@ def run(src,site,approved):
                 archive.extract(item,root)
         for n in ('observe.mjs','record.py'):
             shutil.copyfile(src/n,root/n)
+        # Tar members can arrive as 0600 root. Grant only the test group read
+        # access and traversal on this newly extracted runtime, never write.
+        for p in [root,*root.rglob('*')]:
+            assert not p.is_symlink()
+            executable=p.is_dir() or bool(p.stat().st_mode&0o111)
+            os.chown(p,0,gid)
+            p.chmod(0o750 if executable else 0o640)
         for d in (root/'node',root/'chrome-linux64/chrome'):
             assert os.access(d,os.X_OK)
         # Only this fresh worker. Never attach to a pre-existing sound service.
-        uid=65534
-        gid=65534
-        assert os.geteuid()==0
         for d in (home,out):
             d.mkdir(mode=0o700);os.chown(d,uid,gid)
         socket=home/'private-pulse'
