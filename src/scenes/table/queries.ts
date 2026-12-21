@@ -1510,7 +1510,7 @@ export const comeBack = (things: ThingsSlice, t: Thing, tick: number, clock: Clo
   });
   if (guide) {
     // It may have spent part of its three seconds skidding. Toss as soon as the lift finishes.
-    t.data.pathT0 = tick + guideLiftTicks(t.p, hold);
+    t.data.pathT0 = tick + guideLiftTicks(t.p, hold, t);
   } else if (!floorCard && t.data.broken !== true) {
     // Ordinary strays leave the hand as late as still lands them inside the time allowed.
     // A replacement has already waited for cleanup (stepBroken). Keep startPath's immediate

@@ -19,6 +19,7 @@ import { type HeadsSaid, HELD_ROUND, clampInRoom, groundAt, halfOf, heldRound, k
 import { stampMove, unstampMove, type MoveBy } from "./handsteps";
 import { hyp2, hyp3 } from "./hyp";
 import { stackLiftAt } from "./stack-lift";
+import { detourAt, guideLift } from "./guide-lift";
 
 export const CARD_COUNT = 52;
 export const cardId = (index: number) => `card.${index}`;
@@ -229,8 +230,10 @@ export const pathEnd = (t: Thing): number => Number(t.data.pathT0) + Number(t.da
 
 // The guide on the far felt must reach the man's hand before his throw.
 // Use the same bound as the eased way home, including the vertical lift.
-export const guideLiftTicks = (at: Vec3, hand: Vec3): number =>
+const directLiftTicks = (at: Vec3, hand: Vec3): number =>
   Math.max(HOME_WAY.leastTicks, Math.ceil(1.5 * hyp3(hand[0] - at[0], hand[1] - at[1], hand[2] - at[2]) / HOME_WAY.stepM));
+export const guideLiftTicks = (at: Vec3, hand: Vec3, t?: Thing): number =>
+  t ? guideLift(t, at, hand, directLiftTicks(at, hand)).ticks : directLiftTicks(at, hand);
 
 const fin = (v: unknown, fallback = 0): number => {
   const n = Number(v);
@@ -259,10 +262,12 @@ export const pathAt = (list: readonly Thing[], t: Thing, tick: number): { p: Vec
       return { p: stackLiftAt(waitP, from, t.data.stackLiftTicks, n, HOME_WAY.stepM), q: qUnit(t.q), done: false };
     }
     if (guide) {
+      const lift = guideLift(t, waitP, from, directLiftTicks(waitP, from));
+      if (lift.points.length > 2) return { p: detourAt(lift, n), q: qUnit(t.q), done: false };
       // A diagonal pickup cuts through the roll beside the card. Lift in place before crossing
       // to the hand. The two legs total at most sqrt(2) times the diagonal; with 1/6 ramps
       // the peak speed is 6/5 of the mean, under 57 mm/tick on the original lift clock.
-      const s = Math.max(0, 1 + n / guideLiftTicks(waitP, from));
+      const s = Math.max(0, 1 + n / lift.ticks);
       const u = s < 1 / 6 ? 3.6 * s * s : s > 5 / 6 ? 1 - 3.6 * (1 - s) * (1 - s) : 1.2 * s - 0.1;
       const up = Math.abs(from[1] - waitP[1]);
       const across = hyp2(from[0] - waitP[0], from[2] - waitP[2]);
