@@ -1,0 +1,177 @@
+
+ RUN  v4.1.12 /home/user/workspace/B15665/check
+
+ × |unit| tests/page.headset-hint-b15665.test.ts > explicit top denial, still pending 122ms
+   → expected '' to be 'This page does not allow headset trac…' // Object.is equality
+ × |unit| tests/page.headset-hint-b15665.test.ts > explicit top denial beats positive 6ms
+   → expected '' to be 'This page does not allow headset trac…' // Object.is equality
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > desktop denial 5ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > desktop without API 7ms
+ × |unit| tests/page.headset-hint-b15665.test.ts > headset without API 7ms
+   → expected '' to be 'VR is unavailable here right now. Sit…' // Object.is equality
+ × |unit| tests/page.headset-hint-b15665.test.ts > unreadable API 5ms
+   → expected '' to be 'VR is unavailable here right now. Sit…' // Object.is equality
+ × |unit| tests/page.headset-hint-b15665.test.ts > unknown policy, rejected 4ms
+   → expected '' to be 'VR is unavailable here right now. Sit…' // Object.is equality
+ × |unit| tests/page.headset-hint-b15665.test.ts > allowed narrow headset 4ms
+   → expected '' to be 'VR is unavailable here right now. Sit…' // Object.is equality
+ × |unit| tests/page.headset-hint-b15665.test.ts > allowed frame 5ms
+   → expected '' to be 'VR is unavailable here right now. Sit…' // Object.is equality
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > unknown policy, pending 4ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > unknown policy, supported 3ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > probe is not live 3ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > private denied 4ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > public denied 4ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > ignores a stale opposite answer after true 5ms
+ × |unit| tests/page.headset-hint-b15665.test.ts > ignores a stale opposite answer after false 3ms
+   → expected '' to be 'VR is unavailable here right now. Sit…' // Object.is equality
+   → expected '' to be 'VR is unavailable here right now. Sit…' // Object.is equality
+ × |unit| tests/page.headset-hint-b15665.test.ts > keeps farewell and focus as current support changes 4ms
+   → expected 'Good night. The chair is still warm i…' to be 'Good night. The chair is still warm i…' // Object.is equality
+ × |unit| tests/page.headset-hint-b15665.test.ts > late support never replaces a refusal or starts another session 3ms
+   → expected '' to be 'VR is unavailable here right now. Sit…' // Object.is equality
+ × |unit| tests/page.headset-hint-b15665.test.ts > support changes never unlock a loading seat 54ms
+   → expected '' to be 'VR is unavailable here right now. Sit…' // Object.is equality
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > preserves failedStart 3ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > preserves noSound 4ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > preserves noWebgl 2ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > preserves phone 2ms
+ ✓ |unit| tests/page.headset-hint-b15665.test.ts > ignores answers and drops devicechange on permanent exit 2ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/page.headset-hint-b15665.test.ts > explicit top denial, still pending
+ FAIL  |unit| tests/page.headset-hint-b15665.test.ts > explicit top denial beats positive
+AssertionError: expected '' to be 'This page does not allow headset trac…' // Object.is equality
+
+- Expected
++ Received
+
+- This page does not allow headset tracking. Sit down starts mouse and keyboard play.
+
+ ❯ tests/page.headset-hint-b15665.test.ts:156:27
+    154|   expect(p.own).toBe(frame ? (frame === "private" ? "unavailable" : "l…
+    155|   expect(p.get("panel").links).toHaveLength(frame === "public" ? 1 : 0…
+    156|   expect.soft(p.status()).toBe(words);
+       |                           ^
+    157|   if (options.probe) return;
+    158|   await p.press(headset);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  |unit| tests/page.headset-hint-b15665.test.ts > headset without API
+ FAIL  |unit| tests/page.headset-hint-b15665.test.ts > unreadable API
+ FAIL  |unit| tests/page.headset-hint-b15665.test.ts > unknown policy, rejected
+ FAIL  |unit| tests/page.headset-hint-b15665.test.ts > allowed narrow headset
+ FAIL  |unit| tests/page.headset-hint-b15665.test.ts > allowed frame
+AssertionError: expected '' to be 'VR is unavailable here right now. Sit…' // Object.is equality
+
+- Expected
++ Received
+
+- VR is unavailable here right now. Sit down starts mouse and keyboard play.
+
+ ❯ tests/page.headset-hint-b15665.test.ts:156:27
+    154|   expect(p.own).toBe(frame ? (frame === "private" ? "unavailable" : "l…
+    155|   expect(p.get("panel").links).toHaveLength(frame === "public" ? 1 : 0…
+    156|   expect.soft(p.status()).toBe(words);
+       |                           ^
+    157|   if (options.probe) return;
+    158|   await p.press(headset);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  |unit| tests/page.headset-hint-b15665.test.ts > ignores a stale opposite answer after false
+AssertionError: expected '' to be 'VR is unavailable here right now. Sit…' // Object.is equality
+
+- Expected
++ Received
+
+- VR is unavailable here right now. Sit down starts mouse and keyboard play.
+
+ ❯ tests/page.headset-hint-b15665.test.ts:171:27
+    169|   expect(p.status()).toBe("");
+    170|   await p.answer(latest, 1);
+    171|   expect.soft(p.status()).toBe(latest ? "" : unavailable);
+       |                           ^
+    172|   await p.answer(!latest);
+    173|   expect.soft(p.status()).toBe(latest ? "" : unavailable);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  |unit| tests/page.headset-hint-b15665.test.ts > ignores a stale opposite answer after false
+AssertionError: expected '' to be 'VR is unavailable here right now. Sit…' // Object.is equality
+
+- Expected
++ Received
+
+- VR is unavailable here right now. Sit down starts mouse and keyboard play.
+
+ ❯ tests/page.headset-hint-b15665.test.ts:173:27
+    171|   expect.soft(p.status()).toBe(latest ? "" : unavailable);
+    172|   await p.answer(!latest);
+    173|   expect.soft(p.status()).toBe(latest ? "" : unavailable);
+       |                           ^
+    174|   expect(p.check).toHaveBeenCalledTimes(2);
+    175|   await p.press(latest);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  |unit| tests/page.headset-hint-b15665.test.ts > keeps farewell and focus as current support changes
+AssertionError: expected 'Good night. The chair is still warm i…' to be 'Good night. The chair is still warm i…' // Object.is equality
+
+Expected: "Good night. The chair is still warm if you want another go. VR is unavailable here right now. Sit down starts mouse and keyboard play."
+Received: "Good night. The chair is still warm if you want another go."
+
+ ❯ tests/page.headset-hint-b15665.test.ts:184:27
+    182|   p.fade();
+    183|   expect(p.stop).toHaveBeenCalledTimes(1);
+    184|   expect.soft(p.status()).toBe([copy.page.over, unavailable].join(" ")…
+       |                           ^
+    185|   p.change();
+    186|   expect(p.status()).toBe(copy.page.over);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  |unit| tests/page.headset-hint-b15665.test.ts > late support never replaces a refusal or starts another session
+AssertionError: expected '' to be 'VR is unavailable here right now. Sit…' // Object.is equality
+
+- Expected
++ Received
+
+- VR is unavailable here right now. Sit down starts mouse and keyboard play.
+
+ ❯ tests/page.headset-hint-b15665.test.ts:202:27
+    200|   expect(p.focused()).toBe(true);
+    201|   expect(p.start).toHaveBeenCalledTimes(1);
+    202|   expect.soft(p.status()).toBe(unavailable);
+       |                           ^
+    203| });
+    204|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  |unit| tests/page.headset-hint-b15665.test.ts > support changes never unlock a loading seat
+AssertionError: expected '' to be 'VR is unavailable here right now. Sit…' // Object.is equality
+
+- Expected
++ Received
+
+- VR is unavailable here right now. Sit down starts mouse and keyboard play.
+
+ ❯ tests/page.headset-hint-b15665.test.ts:213:27
+    211|   p.ready();
+    212|   await vi.waitFor(() => expect(p.sit.disabled).toBe(false));
+    213|   expect.soft(p.status()).toBe(unavailable);
+       |                           ^
+    214|   p.change();
+    215|   expect(p.status()).toBe("");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  11 failed | 13 passed (24)
+   Start at  05:42:20
+   Duration  517ms (transform 148ms, setup 0ms, import 88ms, tests 268ms, environment 0ms)
+
