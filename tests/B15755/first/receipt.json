@@ -1,0 +1,271 @@
+{
+  "status": "incomplete",
+  "commits": {
+    "A": "570624497894a5f88d80ea0c329435096ed11d2f",
+    "B": "bd04d2aa93792f33eafb11bad4aa9feb8c76ad8c"
+  },
+  "query": "?mode=capture&tier=rough&w=1280&h=720&seed=1987&preset=hand.before-draw",
+  "pages": {
+    "A": {
+      "start": 1,
+      "free": 549202411520,
+      "frames": [
+        {
+          "time": 23.767,
+          "tick": 4416,
+          "renderer": "ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)",
+          "draws": [
+            {
+              "args": [
+                4,
+                288,
+                5123,
+                0,
+                3
+              ],
+              "uniforms": {
+                "uThick": 0.3658866584300995,
+                "uThread": [
+                  0.6200000047683716,
+                  0.00800000037997961,
+                  0.08500000089406967,
+                  0.054999999701976776
+                ],
+                "uWave": [
+                  9,
+                  6.624000072479248,
+                  0,
+                  0
+                ],
+                "uShift": [
+                  0.169921875,
+                  0.751220703125,
+                  0.47314453125,
+                  0.093505859375
+                ],
+                "flagged": 0,
+                "viewMatrix": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0.9844973087310791,
+                  0.1753995269536972,
+                  0,
+                  0,
+                  -0.1753995269536972,
+                  0.9844973087310791,
+                  0,
+                  0,
+                  -1.023537278175354,
+                  -1.0965269804000854,
+                  1
+                ],
+                "projectionMatrix": [
+                  0.8033332824707031,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1.4281480312347412,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1.001668095588684,
+                  -1,
+                  0,
+                  0,
+                  -0.10008340328931808,
+                  0
+                ]
+              },
+              "precision": "precision highp float;",
+              "samples": 4,
+              "sampleBuffers": 1,
+              "viewport": [
+                0,
+                0,
+                1280,
+                720
+              ],
+              "blend": true,
+              "state": [
+                32774,
+                32774,
+                770,
+                771,
+                1,
+                771,
+                515,
+                2304,
+                1029
+              ],
+              "depthTest": true,
+              "write": false,
+              "offscreen": true,
+              "program": [
+                "9dfcca4c267805f328b2d98f748ccf33b2fd8e2759e37484f2d7e2a35d1e255b",
+                "28632ef5f721dcaa2540fae401945d4b6687e2c6ce5f6eaff0fb5fc66f0ec1db"
+              ],
+              "original": [
+                "9dfcca4c267805f328b2d98f748ccf33b2fd8e2759e37484f2d7e2a35d1e255b",
+                "28632ef5f721dcaa2540fae401945d4b6687e2c6ce5f6eaff0fb5fc66f0ec1db"
+              ]
+            },
+            {
+              "args": [
+                4,
+                288,
+                5123,
+                0,
+                3
+              ],
+              "uniforms": {
+                "uThick": 0.3658866584300995,
+                "uThread": [
+                  0.6200000047683716,
+                  0.00800000037997961,
+                  0.08500000089406967,
+                  0.054999999701976776
+                ],
+                "uWave": [
+                  9,
+                  6.624000072479248,
+                  0,
+                  0
+                ],
+                "uShift": [
+                  0.169921875,
+                  0.751220703125,
+                  0.47314453125,
+                  0.093505859375
+                ],
+                "flagged": 0,
+                "viewMatrix": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0.9844973087310791,
+                  0.1753995269536972,
+                  0,
+                  0,
+                  -0.1753995269536972,
+                  0.9844973087310791,
+                  0,
+                  0,
+                  -1.023537278175354,
+                  -1.0965269804000854,
+                  1
+                ],
+                "projectionMatrix": [
+                  0.8033332824707031,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1.4281480312347412,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1.001668095588684,
+                  -1,
+                  0,
+                  0,
+                  -0.10008340328931808,
+                  0
+                ]
+              },
+              "precision": "precision highp float;",
+              "samples": 4,
+              "sampleBuffers": 1,
+              "viewport": [
+                0,
+                0,
+                1280,
+                720
+              ],
+              "blend": true,
+              "state": [
+                32774,
+                32774,
+                770,
+                771,
+                1,
+                771,
+                515,
+                2305,
+                1029
+              ],
+              "depthTest": true,
+              "write": false,
+              "offscreen": true,
+              "program": [
+                "a074d7ef5ccea48bb486ab6ded641bc334089dda7ca542b835c008f8d4ada140",
+                "5a8da667277688f9dd83c6a764825029a86f0c8bd8730ba025338a80fa4e8bef"
+              ],
+              "original": [
+                "a074d7ef5ccea48bb486ab6ded641bc334089dda7ca542b835c008f8d4ada140",
+                "5a8da667277688f9dd83c6a764825029a86f0c8bd8730ba025338a80fa4e8bef"
+              ]
+            }
+          ],
+          "linear": "0064e3274691d447f6d2f5edce5aff9f75de0c8d47a55c986cf8c8671d69368b",
+          "rgba": "c4031e33f0baa785019e08fd5a7d837ce356a1335c9eb317329b01f391e6ece2",
+          "png": "d3efcbe45c641cdc7f0453a3ca5af04227f8b0d3080a7f8569f1f675ff1d040f"
+        }
+      ],
+      "info": {
+        "mode": "capture",
+        "tier": "rough",
+        "sceneTier": "rough",
+        "game": {
+          "startTick": 4416,
+          "tick": 4416,
+          "autoplay": false,
+          "over": false,
+          "standInSystems": [
+            "moves"
+          ]
+        },
+        "format": {
+          "width": 1280,
+          "height": 720
+        },
+        "preset": "hand.before-draw",
+        "seed": 1987,
+        "hashes": {
+          "commit": "570624497",
+          "config": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+          "look": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50"
+        },
+        "samples": 4,
+        "versions": {
+          "three": "185",
+          "sdk": "1.1.0"
+        },
+        "diagnostic": "none",
+        "standInUnits": [],
+        "assets": "rough"
+      },
+      "control": {
+        "png": "359ee57f1742d5bfb3a697cd5ee1516a268ffe68a71774cab2633bb651ff830b",
+        "rgba": "fabd446415e58c0241d1d4d7d0bed3551ee138edf2b1c8ba26a89e943f58378e",
+        "tick": 4416,
+        "time": 22.119
+      },
+      "end": 23.779
+    }
+  },
+  "errors": [],
+  "files": {},
+  "freeAtStart": 549203566592,
+  "browser": "159.0.8154.6",
+  "hardware": "ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2 NVIDIA 620.70.10)",
+  "reason": "observer/control difference",
+  "seconds": 23.987
+}
