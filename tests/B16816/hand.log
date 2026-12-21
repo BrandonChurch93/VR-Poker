@@ -1,0 +1,44 @@
+B16816_SAVE=1 NO_COLOR=1 timeout 160 node_modules/.bin/vitest run tests/B16816/bottle.test.ts --no-file-parallelism --reporter=verbose
+
+ RUN  v4.1.12 /home/user/workspace/guide
+
+stdout | tests/B16816/bottle.test.ts > move the whiskey bottle between the pot and Vince's return
+BLOCK {"seed":877,"initial":{"n":137,"active":0,"first":[],"paths":0,"gather":0,"man":0,"holds":[null,null]},"standIns":[]}
+BLOCK {"served":956,"id":"bought.1","p":[0.22,0.8275,0.13],"where":"table","orders":[],"pending":{"actor":"You","what":"ante"}}
+BLOCK {"at":1206,"grip":"bought.1","skipped":[]}
+BLOCK {"aim":1207,"n":1,"sprays":["use.hairspray.spray.vince"],"held":"bought.1"}
+BLOCK {"aim":1567,"n":2,"sprays":["use.hairspray.spray.vince","use.hairspray.spray.vince"],"held":"bought.1"}
+BLOCK {"taken":1997,"id":"bought.1","held":"bought.1"}
+BLOCK {"aim":1927,"n":3,"sprays":["use.hairspray.spray.vince","use.hairspray.spray.vince","use.hairspray.spray.vince"],"held":"bought.1"}
+BLOCK {"t":5659,"endedBy":"showdown","winners":["Sal"]}
+BLOCK {"startTake":5660,"bottle":"whiskey_bottle","p":[0.328,0.88,0.199]}
+BLOCK {"t":5725,"held":true,"where":"hand","p":[0.328,0.88,0.199],"v":[0,0,0],"skipped":[]}
+BLOCK {"pushed":5971,"held":"whiskey_bottle","p":[0.328,1.2,0.199],"skipped":[]}
+BLOCK {"t":6029,"held":false,"where":"table","p":[-0.16,0.88,0.01],"v":[0,0,0],"skipped":[]}
+BLOCK {"label":"placed","input":6029,"worldTick":6030,"eye":{"p":[0,1.2,0.9],"q":[-0.1676125,0.0875425,0.0149355,0.9818448]},"captions":true}
+BLOCK {"t":6046,"bottle":[-0.16,0.88,0.04318712499999998],"where":"table","held":false,"asleep":false}
+BLOCK {"whiskey":"whiskey_bottle","p":[-0.16,0.88,0.05878324999999994],"q":[0,0.27874850964176334,0,0.9603641332184869],"where":"table","asleep":true,"omitted":1,"referenceWithoutBottle":{"p":[-0.18,0.771,0.02],"v":[0.8101042226195452,0,0.6797581544152174],"freeM":0.38000000000000006,"how":"roll","end":[0.1110968883852117,0.26425929168088497]},"guides":[["house_card",[0.005,0.7404999999999999,0.286]],["ranking_card",[0,0.7404,0.161]]]}
+BLOCK {"end":6091,"phase":"beforeShop","hand":[-0.5504,0.79,0.1689],"plan":{"p":[-0.3,0.771,-0.12],"v":[0.9628317610050057,0,0.5558911764005613],"freeM":0.4200000000000001,"how":"roll","end":[0.06373066958946433,0.09000000000000002]},"referenceMs":19.85009700000046,"obstacles":81,"n":138,"active":0,"first":[],"paths":0,"gather":0,"man":0,"holds":[null,null],"R":[-0.5504,0.79,0.1689],"L":[-0.5496,0.79,-0.1711],"heads":[[-0.8230232492840502,1.327645499792736,0.0316781217549047],[-0.0032949012763866248,1.1611895267680064,-0.6268958232422792],[0.8714718060865019,1.2635344523329566,-0.011819042254546962]],"can":{"id":"bought.1","kind":"hairspray","where":"away","q":[-0.04143048267394045,0.9261792126756158,0.09217096145447835,-0.36329064807332684],"owner":"You","tip":false},"shop":{"kept":[["bought.1",true]],"bought":[{"uid":"bought.1","item":"hairspray","tick":956}],"serve":null,"ball":0,"dart":0,"back":0,"jolt":0}}
+BLOCK {"t":6091,"ms":70.58873499999936,"shopMs":19.681689000000915,"n":138,"active":0,"first":[],"paths":0,"gather":0,"man":0,"holds":[null,null],"R":[-0.5504,0.79,0.1689],"L":[-0.5496,0.79,-0.1711],"heads":[[-0.8230232492840502,1.327645499792736,0.0316781217549047],[-0.0032949012763866248,1.1611895267680064,-0.6268958232422792],[0.8714718060865019,1.2635344523329566,-0.011819042254546962]]}
+BLOCK {"end":6091,"inputKeys":["2100:a","3060:b","4080:d","4680:b","4980:a","5370:s"],"pending":{"actor":"Sal","what":"start_hand"},"row":{"id":"bought.1","p":[-0.3,0.771,-0.12],"v":[0.9628317610050057,0,0.5558911764005613]},"shopMs":19.681689000000915,"priorShopMedianMs":0.1786100000008446,"priorShopP95Ms":0.5609690000001137,"same":true}
+BLOCK {"label":"return","input":6091,"worldTick":6092,"eye":{"p":[0,1.2,0.9],"q":[-0.1676105,0.0875522,0.014937,0.9818443]},"captions":true}
+BLOCK {"t":6092,"ms":3.1483550000011746,"shopMs":0.3702630000007048,"n":138,"active":27,"first":[["card.1","air",true,false],["card.2","air",true,false],["card.3","air",true,false]],"paths":26,"gather":26,"man":0,"holds":[null,null],"R":[-0.5504,0.79,0.1689],"L":[-0.5496,0.79,-0.1711],"heads":[[-0.8230213440294485,1.3276457083650295,0.03167522633777389],[-0.0032949259381644643,1.1611895267680064,-0.6268958235192059],[0.8714718060865019,1.2635344523329566,-0.011819042254546962]]}
+BLOCK {"t":6092,"p":[-0.2848377736927421,0.8275,-0.11124608455999065],"q":[-0.04143048267394045,0.9261792126756158,0.09217096145447835,-0.36329064807332684],"v":[0.8920341842456279,0,0.5150161764005613],"where":"table","asleep":false,"ev":[]}
+BLOCK {"label":"travel","input":6103,"worldTick":6104,"eye":{"p":[0,1.2,0.9],"q":[-0.1676105,0.0875522,0.014937,0.9818443]},"captions":true}
+BLOCK {"t":6110,"p":[-0.1948690371698938,0.8275,-0.05930261030987369],"q":[0,-0.9290496272980556,0,0.3699551189230174],"v":[0,0,0],"where":"table","asleep":true,"ev":[]}
+BLOCK {"label":"rest","input":6110,"worldTick":6111,"eye":{"p":[0,1.2,0.9],"q":[-0.1676105,0.0875522,0.014937,0.9818443]},"captions":true}
+BLOCK {"rest":6110,"id":"bought.1","p":[-0.1948690371698938,0.8275,-0.05930261030987369],"on":"felt","ready":false,"drift":0.001194030798800452,"peakPaths":26,"maxStep":0.059150436533666736,"miss":0.2986052206197474,"orders":1}
+BLOCK {"pickup":"not attempted","where":"table","inReach2D":false,"near":"bought.1"}
+
+ ✓ tests/B16816/bottle.test.ts > move the whiskey bottle between the pot and Vince's return 10245ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  17:47:52
+   Duration  15.21s (transform 3.84s, setup 0ms, import 4.73s, tests 10.25s, environment 0ms)
+
+
+exit 0
+timeout 90 node_modules/.bin/tsc --ignoreConfig --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM,DOM.Iterable --strict --skipLibCheck --resolveJsonModule --isolatedModules --types node,vite/client tests/B16816/bottle.test.ts
+
+exit 0
