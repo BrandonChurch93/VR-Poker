@@ -37,3 +37,31 @@ JPEGs are direct game-area crops. Times are rounded file-save times, not exact i
 - 06:48:27 [Sal introduces Vince](greeting.jpg). At 06:49:42 the panel then showed “Vince: Pal.”, still Hand 0, $0 pot and $200 held. This was dialogue, not an ante prompt. No poker input yet.
 - 06:58:26 [Conversation](conversation.jpg). Donnie: “Sure he's got a name.” The passive panel-reading loop reached its own execution limit at about 07:00. This did not reload or interrupt the game; observation continued in the same frame.
 - 07:04:10 [Introduction](introduction.jpg). Sal: “New guy it is.” The welcome was still in progress nearly 29 minutes after seating on this sandbox. All times are wall clock, not simulated game time.
+- 07:05:10 [Hand 1 begins](hand1.jpg). The public panel changed to “Hand 1, ante | pot $0 | you $200 | Donnie: ante”. It was not the guest's turn.
+- 07:05:38 [Sal announces the stakes](stacks.jpg). The panel added “Sal: Five-card draw, that's two hundred in front of you.” By 07:07:56 it showed “Every stack is ten bucks.”
+
+## Visible guest-frame cadence
+
+At 07:07:35.617 the document was visible and focused. The only canvas measured 1280×720 backing pixels and 555×312 client pixels with the turn panel showing. A longer read-only native requestAnimationFrame sample timed out at the browser tool. Two shorter observations in the same visible, focused frame returned these consecutive callback timestamps in milliseconds relative to the document time origin:
+
+- 07:08:03.412: 2007192.3, 2010592.2 (3399.9 ms interval).
+- 07:08:30.974: 2031174.7, 2034707.9, 2038141.1 (3533.2 and 3433.2 ms intervals).
+
+These are separate short samples, not a continuous trace. The three observed intervals correspond to roughly 0.29 callbacks/s in this sandbox. This is not game FPS, a headset benchmark or a universal performance claim. No page functions were replaced or game APIs called.
+
+## File evidence
+
+File-save times (MST) and SHA-256 of the JPEGs, not of the app:
+
+```text
+06:35:04.57258654 e63319a676dd1c1826dacbb39510fceef2b86818fdf0e40eab904f52b71ab7d0  lobby.jpg
+06:35:54.597258654 5e41b6d19c6af935c207ab9f2b0adbc16139315e1e04158fe9debb995664ae7a  seat.jpg
+06:36:12.897258654 fbf15423b8e14549f0f3af99ea7eca5d7b6b3c78aa1f6324407b9907c1a889b1  watch.jpg
+06:36:37.729258654 526ca1daef1b950f6a6c6b83e08f5d45519081985847bdb0426c68b05b67f0d4  welcome.jpg
+06:40:53.577258654 7cf136eb8e15f75f7cfe6f61158b260614ff13717f42e303b506fb566239a3e6  table-talk.jpg
+06:48:27.565258654 6df90569abbcf66cd39826c08d537a729d8fd8053e0ec5d7d0e472ab273df583  greeting.jpg
+06:58:26.185258654 25fea9a44fb0f2794c27e2a233504b09fa363d65ccc5c6a77e966a3f62b36e5c  conversation.jpg
+07:04:10.933258654 fff5cb05182be6cd4f450335ec5e3f32ba38138a8c2cfdc6cd9a316b26470fa0  introduction.jpg
+07:05:10.549258654 79cf024191a5fa9b42b8cf3fd4589dbee67a5168fd740f3fb27f1d9300415e0c  hand1.jpg
+07:05:38.57258654 0c279647689aa5ad4c224a059b3cb237fd7bd8bc4f28031d9677ef89b81a2ad3  stacks.jpg
+```
