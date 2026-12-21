@@ -1,0 +1,194 @@
+B16063 #1 estimate 90 kill 180
+Mon Dec 21 09:29:50 UTC 2026
+c5254866be9d97f522d8cfb095ed0e5f8b35fa07
+619f39edf7fe4176b8e9b39d88a35fed4cba5e40
+100644 a9a908e03c330da10ae70a3422e2598dc4b1d17e 0	tests/B16063/paid-place.test.ts
+12://   import { readTheList } from "../src/sound/testing/listread";
+862a7e155ab49a70c169ed2262f1b7c2d59941185bee83d1379d0be18fe95f83  MANIFEST.sha256
+15
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9636327424 16491474944  37% /
+PGID=30142
++ exec node_modules/.bin/vitest run tests/B16063/paid-place.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/cashProof[39m
+
+[90mstdout[2m | tests/B16063/paid-place.test.ts[2m > [22m[2mplaces the guest's one push per accepted offer at the paid stacks, through the four-ten raise
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+{"tick":4614,"e":{"kind":"ante_paid","seat":"You","stacks":1,"dollars":10,"allIn":false,"tick":4614,"hand":1},"paid":[{"id":"stack.You.14","p":[-0.007759361075792904,0.749,0.05865370292250597],"owner":"You"}],"center":[-0.007759361075792904,0.749,0.05865370292250597],"rows":[{"tick":4614,"action":"play","id":"money.push","kind":"sound","at":[0,0.74,0.39999999999999997],"source":"seat:You","gain":0.143573,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"seen":"stack.You.14","told":1,"early":[4615,1],"batch":["ante_paid"],"moves":[{"do":"push_stacks","stacks":1}]}
+{"tick":6445,"e":{"kind":"move","seat":"You","round":"before_draw","move":"call","stacks":1,"dollars":10,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":6445,"hand":1},"paid":[{"id":"stack.You.12","p":[-0.0049565,0.755,0.0596365],"owner":"You"}],"center":[-0.0049565,0.755,0.0596365],"rows":[{"tick":6445,"action":"play","id":"money.push","kind":"sound","at":[0,0.74,0.39999999999999997],"source":"seat:You","gain":0.177232,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"seen":"stack.You.12","told":1,"early":[6446,1],"batch":["move","turn_started"],"moves":[{"do":"push_stacks","stacks":1}]}
+{"tick":8160,"e":{"kind":"move","seat":"You","round":"before_draw","move":"call","stacks":1,"dollars":10,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":8160,"hand":1},"paid":[{"id":"stack.You.13","p":[-0.0076252,0.761,0.0596258],"owner":"You"}],"center":[-0.0076252,0.761,0.0596258],"rows":[{"tick":8160,"action":"play","id":"money.push","kind":"sound","at":[0,0.74,0.39999999999999997],"source":"seat:You","gain":0.175125,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"seen":"stack.You.13","told":1,"early":[8161,1],"batch":["move","betting_round_ended"],"moves":[{"do":"push_stacks","stacks":1}]}
+{"tick":12120,"e":{"kind":"move","seat":"You","round":"after_draw","move":"raise","stacks":4,"dollars":40,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":"Donnie","foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":12120,"hand":1},"paid":[{"id":"stack.You.8","p":[-0.0524912,0.773,0.0631152],"owner":"You"},{"id":"stack.You.9","p":[0.0475069,0.779,0.0630967],"owner":"You"},{"id":"stack.You.10","p":[-0.0044825,0.785,0.0416945],"owner":"You"},{"id":"stack.You.11","p":[-0.0058483,0.767,0.059564],"owner":"You"}],"center":[-0.0038287750000000013,0.776,0.0568676],"rows":[{"tick":12120,"action":"play","id":"money.push","kind":"sound","at":[0,0.74,0.39999999999999997],"source":"seat:You","gain":0.390801,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"seen":"stack.You.10,stack.You.11,stack.You.8,stack.You.9","told":4,"early":[12121,1],"batch":["move","turn_started"],"moves":[{"do":"push_stacks","stacks":4}]}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B16063/paid-place.test.ts[2m > [22mplaces the guest's one push per accepted offer at the paid stacks, through the four-ten raise[33m 27558[2mms[22m[39m
+[31m   → paid center at 4614: expected +0 to be close to -0.007759361075792904, received difference is 0.007759361075792904, but expected 5e-11[39m
+[31m   → paid center at 4614: expected 0.74 to be close to 0.749, received difference is 0.009000000000000008, but expected 5e-11[39m
+[31m   → paid center at 4614: expected 0.39999999999999997 to be close to 0.05865370292250597, received difference is 0.341346297077494, but expected 5e-11[39m
+[31m   → paid center at 6445: expected +0 to be close to -0.0049565, received difference is 0.0049565, but expected 5e-11[39m
+[31m   → paid center at 6445: expected 0.74 to be close to 0.755, received difference is 0.015000000000000013, but expected 5e-11[39m
+[31m   → paid center at 6445: expected 0.39999999999999997 to be close to 0.0596365, received difference is 0.3403635, but expected 5e-11[39m
+[31m   → paid center at 8160: expected +0 to be close to -0.0076252, received difference is 0.0076252, but expected 5e-11[39m
+[31m   → paid center at 8160: expected 0.74 to be close to 0.761, received difference is 0.02100000000000002, but expected 5e-11[39m
+[31m   → paid center at 8160: expected 0.39999999999999997 to be close to 0.0596258, received difference is 0.34037419999999996, but expected 5e-11[39m
+[31m   → paid center at 12120: expected +0 to be close to -0.0038287750000000013, received difference is 0.0038287750000000013, but expected 5e-11[39m
+[31m   → paid center at 12120: expected 0.74 to be close to 0.776, received difference is 0.03600000000000003, but expected 5e-11[39m
+[31m   → paid center at 12120: expected 0.39999999999999997 to be close to 0.0568676, received difference is 0.34313239999999995, but expected 5e-11[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16063/paid-place.test.ts[2m > [22mplaces the guest's one push per accepted offer at the paid stacks, through the four-ten raise
+[31m[1mAssertionError[22m: paid center at 4614: expected +0 to be close to -0.007759361075792904, received difference is 0.007759361075792904, but expected 5e-11[39m
+[36m [2m❯[22m tests/B16063/paid-place.test.ts:[2m50:94[22m[39m
+    [90m 48|[39m       [34mexpect[39m(rows)[33m.[39m[34mtoMatchObject[39m([{ tick[33m,[39m action[33m:[39m [32m"play"[39m }])[33m;[39m
+    [90m 49|[39m       [34mexpect[39m(rows[[34m0[39m][33m.[39mat)[33m.[39mnot[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m 50|[39m       for (const axis of [0, 1, 2]) expect.soft(rows[0].at![axis], "pa…
+    [90m   |[39m                                                                                              [31m^[39m
+    [90m 51|[39m       [35mif[39m (e[33m.[39mstacks [33m===[39m [34m1[39m) single [33m=[39m [35mtrue[39m[33m;[39m
+    [90m 52|[39m       if (e.kind === "move" && e.move === "raise" && e.dollars === 40 …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16063/paid-place.test.ts[2m > [22mplaces the guest's one push per accepted offer at the paid stacks, through the four-ten raise
+[31m[1mAssertionError[22m: paid center at 4614: expected 0.74 to be close to 0.749, received difference is 0.009000000000000008, but expected 5e-11[39m
+[36m [2m❯[22m tests/B16063/paid-place.test.ts:[2m50:94[22m[39m
+    [90m 48|[39m       [34mexpect[39m(rows)[33m.[39m[34mtoMatchObject[39m([{ tick[33m,[39m action[33m:[39m [32m"play"[39m }])[33m;[39m
+    [90m 49|[39m       [34mexpect[39m(rows[[34m0[39m][33m.[39mat)[33m.[39mnot[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m 50|[39m       for (const axis of [0, 1, 2]) expect.soft(rows[0].at![axis], "pa…
+    [90m   |[39m                                                                                              [31m^[39m
+    [90m 51|[39m       [35mif[39m (e[33m.[39mstacks [33m===[39m [34m1[39m) single [33m=[39m [35mtrue[39m[33m;[39m
+    [90m 52|[39m       if (e.kind === "move" && e.move === "raise" && e.dollars === 40 …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16063/paid-place.test.ts[2m > [22mplaces the guest's one push per accepted offer at the paid stacks, through the four-ten raise
+[31m[1mAssertionError[22m: paid center at 4614: expected 0.39999999999999997 to be close to 0.05865370292250597, received difference is 0.341346297077494, but expected 5e-11[39m
+[36m [2m❯[22m tests/B16063/paid-place.test.ts:[2m50:94[22m[39m
+    [90m 48|[39m       [34mexpect[39m(rows)[33m.[39m[34mtoMatchObject[39m([{ tick[33m,[39m action[33m:[39m [32m"play"[39m }])[33m;[39m
+    [90m 49|[39m       [34mexpect[39m(rows[[34m0[39m][33m.[39mat)[33m.[39mnot[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m 50|[39m       for (const axis of [0, 1, 2]) expect.soft(rows[0].at![axis], "pa…
+    [90m   |[39m                                                                                              [31m^[39m
+    [90m 51|[39m       [35mif[39m (e[33m.[39mstacks [33m===[39m [34m1[39m) single [33m=[39m [35mtrue[39m[33m;[39m
+    [90m 52|[39m       if (e.kind === "move" && e.move === "raise" && e.dollars === 40 …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16063/paid-place.test.ts[2m > [22mplaces the guest's one push per accepted offer at the paid stacks, through the four-ten raise
+[31m[1mAssertionError[22m: paid center at 6445: expected +0 to be close to -0.0049565, received difference is 0.0049565, but expected 5e-11[39m
+[36m [2m❯[22m tests/B16063/paid-place.test.ts:[2m50:94[22m[39m
+    [90m 48|[39m       [34mexpect[39m(rows)[33m.[39m[34mtoMatchObject[39m([{ tick[33m,[39m action[33m:[39m [32m"play"[39m }])[33m;[39m
+    [90m 49|[39m       [34mexpect[39m(rows[[34m0[39m][33m.[39mat)[33m.[39mnot[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m 50|[39m       for (const axis of [0, 1, 2]) expect.soft(rows[0].at![axis], "pa…
+    [90m   |[39m                                                                                              [31m^[39m
+    [90m 51|[39m       [35mif[39m (e[33m.[39mstacks [33m===[39m [34m1[39m) single [33m=[39m [35mtrue[39m[33m;[39m
+    [90m 52|[39m       if (e.kind === "move" && e.move === "raise" && e.dollars === 40 …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16063/paid-place.test.ts[2m > [22mplaces the guest's one push per accepted offer at the paid stacks, through the four-ten raise
+[31m[1mAssertionError[22m: paid center at 6445: expected 0.74 to be close to 0.755, received difference is 0.015000000000000013, but expected 5e-11[39m
+[36m [2m❯[22m tests/B16063/paid-place.test.ts:[2m50:94[22m[39m
+    [90m 48|[39m       [34mexpect[39m(rows)[33m.[39m[34mtoMatchObject[39m([{ tick[33m,[39m action[33m:[39m [32m"play"[39m }])[33m;[39m
+    [90m 49|[39m       [34mexpect[39m(rows[[34m0[39m][33m.[39mat)[33m.[39mnot[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m 50|[39m       for (const axis of [0, 1, 2]) expect.soft(rows[0].at![axis], "pa…
+    [90m   |[39m                                                                                              [31m^[39m
+    [90m 51|[39m       [35mif[39m (e[33m.[39mstacks [33m===[39m [34m1[39m) single [33m=[39m [35mtrue[39m[33m;[39m
+    [90m 52|[39m       if (e.kind === "move" && e.move === "raise" && e.dollars === 40 …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16063/paid-place.test.ts[2m > [22mplaces the guest's one push per accepted offer at the paid stacks, through the four-ten raise
+[31m[1mAssertionError[22m: paid center at 6445: expected 0.39999999999999997 to be close to 0.0596365, received difference is 0.3403635, but expected 5e-11[39m
+[36m [2m❯[22m tests/B16063/paid-place.test.ts:[2m50:94[22m[39m
+    [90m 48|[39m       [34mexpect[39m(rows)[33m.[39m[34mtoMatchObject[39m([{ tick[33m,[39m action[33m:[39m [32m"play"[39m }])[33m;[39m
+    [90m 49|[39m       [34mexpect[39m(rows[[34m0[39m][33m.[39mat)[33m.[39mnot[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m 50|[39m       for (const axis of [0, 1, 2]) expect.soft(rows[0].at![axis], "pa…
+    [90m   |[39m                                                                                              [31m^[39m
+    [90m 51|[39m       [35mif[39m (e[33m.[39mstacks [33m===[39m [34m1[39m) single [33m=[39m [35mtrue[39m[33m;[39m
+    [90m 52|[39m       if (e.kind === "move" && e.move === "raise" && e.dollars === 40 …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16063/paid-place.test.ts[2m > [22mplaces the guest's one push per accepted offer at the paid stacks, through the four-ten raise
+[31m[1mAssertionError[22m: paid center at 8160: expected +0 to be close to -0.0076252, received difference is 0.0076252, but expected 5e-11[39m
+[36m [2m❯[22m tests/B16063/paid-place.test.ts:[2m50:94[22m[39m
+    [90m 48|[39m       [34mexpect[39m(rows)[33m.[39m[34mtoMatchObject[39m([{ tick[33m,[39m action[33m:[39m [32m"play"[39m }])[33m;[39m
+    [90m 49|[39m       [34mexpect[39m(rows[[34m0[39m][33m.[39mat)[33m.[39mnot[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m 50|[39m       for (const axis of [0, 1, 2]) expect.soft(rows[0].at![axis], "pa…
+    [90m   |[39m                                                                                              [31m^[39m
+    [90m 51|[39m       [35mif[39m (e[33m.[39mstacks [33m===[39m [34m1[39m) single [33m=[39m [35mtrue[39m[33m;[39m
+    [90m 52|[39m       if (e.kind === "move" && e.move === "raise" && e.dollars === 40 …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16063/paid-place.test.ts[2m > [22mplaces the guest's one push per accepted offer at the paid stacks, through the four-ten raise
+[31m[1mAssertionError[22m: paid center at 8160: expected 0.74 to be close to 0.761, received difference is 0.02100000000000002, but expected 5e-11[39m
+[36m [2m❯[22m tests/B16063/paid-place.test.ts:[2m50:94[22m[39m
+    [90m 48|[39m       [34mexpect[39m(rows)[33m.[39m[34mtoMatchObject[39m([{ tick[33m,[39m action[33m:[39m [32m"play"[39m }])[33m;[39m
+    [90m 49|[39m       [34mexpect[39m(rows[[34m0[39m][33m.[39mat)[33m.[39mnot[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m 50|[39m       for (const axis of [0, 1, 2]) expect.soft(rows[0].at![axis], "pa…
+    [90m   |[39m                                                                                              [31m^[39m
+    [90m 51|[39m       [35mif[39m (e[33m.[39mstacks [33m===[39m [34m1[39m) single [33m=[39m [35mtrue[39m[33m;[39m
+    [90m 52|[39m       if (e.kind === "move" && e.move === "raise" && e.dollars === 40 …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16063/paid-place.test.ts[2m > [22mplaces the guest's one push per accepted offer at the paid stacks, through the four-ten raise
+[31m[1mAssertionError[22m: paid center at 8160: expected 0.39999999999999997 to be close to 0.0596258, received difference is 0.34037419999999996, but expected 5e-11[39m
+[36m [2m❯[22m tests/B16063/paid-place.test.ts:[2m50:94[22m[39m
+    [90m 48|[39m       [34mexpect[39m(rows)[33m.[39m[34mtoMatchObject[39m([{ tick[33m,[39m action[33m:[39m [32m"play"[39m }])[33m;[39m
+    [90m 49|[39m       [34mexpect[39m(rows[[34m0[39m][33m.[39mat)[33m.[39mnot[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m 50|[39m       for (const axis of [0, 1, 2]) expect.soft(rows[0].at![axis], "pa…
+    [90m   |[39m                                                                                              [31m^[39m
+    [90m 51|[39m       [35mif[39m (e[33m.[39mstacks [33m===[39m [34m1[39m) single [33m=[39m [35mtrue[39m[33m;[39m
+    [90m 52|[39m       if (e.kind === "move" && e.move === "raise" && e.dollars === 40 …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16063/paid-place.test.ts[2m > [22mplaces the guest's one push per accepted offer at the paid stacks, through the four-ten raise
+[31m[1mAssertionError[22m: paid center at 12120: expected +0 to be close to -0.0038287750000000013, received difference is 0.0038287750000000013, but expected 5e-11[39m
+[36m [2m❯[22m tests/B16063/paid-place.test.ts:[2m50:94[22m[39m
+    [90m 48|[39m       [34mexpect[39m(rows)[33m.[39m[34mtoMatchObject[39m([{ tick[33m,[39m action[33m:[39m [32m"play"[39m }])[33m;[39m
+    [90m 49|[39m       [34mexpect[39m(rows[[34m0[39m][33m.[39mat)[33m.[39mnot[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m 50|[39m       for (const axis of [0, 1, 2]) expect.soft(rows[0].at![axis], "pa…
+    [90m   |[39m                                                                                              [31m^[39m
+    [90m 51|[39m       [35mif[39m (e[33m.[39mstacks [33m===[39m [34m1[39m) single [33m=[39m [35mtrue[39m[33m;[39m
+    [90m 52|[39m       if (e.kind === "move" && e.move === "raise" && e.dollars === 40 …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16063/paid-place.test.ts[2m > [22mplaces the guest's one push per accepted offer at the paid stacks, through the four-ten raise
+[31m[1mAssertionError[22m: paid center at 12120: expected 0.74 to be close to 0.776, received difference is 0.03600000000000003, but expected 5e-11[39m
+[36m [2m❯[22m tests/B16063/paid-place.test.ts:[2m50:94[22m[39m
+    [90m 48|[39m       [34mexpect[39m(rows)[33m.[39m[34mtoMatchObject[39m([{ tick[33m,[39m action[33m:[39m [32m"play"[39m }])[33m;[39m
+    [90m 49|[39m       [34mexpect[39m(rows[[34m0[39m][33m.[39mat)[33m.[39mnot[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m 50|[39m       for (const axis of [0, 1, 2]) expect.soft(rows[0].at![axis], "pa…
+    [90m   |[39m                                                                                              [31m^[39m
+    [90m 51|[39m       [35mif[39m (e[33m.[39mstacks [33m===[39m [34m1[39m) single [33m=[39m [35mtrue[39m[33m;[39m
+    [90m 52|[39m       if (e.kind === "move" && e.move === "raise" && e.dollars === 40 …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16063/paid-place.test.ts[2m > [22mplaces the guest's one push per accepted offer at the paid stacks, through the four-ten raise
+[31m[1mAssertionError[22m: paid center at 12120: expected 0.39999999999999997 to be close to 0.0568676, received difference is 0.34313239999999995, but expected 5e-11[39m
+[36m [2m❯[22m tests/B16063/paid-place.test.ts:[2m50:94[22m[39m
+    [90m 48|[39m       [34mexpect[39m(rows)[33m.[39m[34mtoMatchObject[39m([{ tick[33m,[39m action[33m:[39m [32m"play"[39m }])[33m;[39m
+    [90m 49|[39m       [34mexpect[39m(rows[[34m0[39m][33m.[39mat)[33m.[39mnot[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m 50|[39m       for (const axis of [0, 1, 2]) expect.soft(rows[0].at![axis], "pa…
+    [90m   |[39m                                                                                              [31m^[39m
+    [90m 51|[39m       [35mif[39m (e[33m.[39mstacks [33m===[39m [34m1[39m) single [33m=[39m [35mtrue[39m[33m;[39m
+    [90m 52|[39m       if (e.kind === "move" && e.move === "raise" && e.dollars === 40 …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/12]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m   Start at [22m 09:29:53
+[2m   Duration [22m 31.61s[2m (transform 3.08s, setup 0ms, import 3.87s, tests 27.56s, environment 0ms)[22m
+
+
+real	0m33.960s
+user	0m44.019s
+sys	0m2.180s
+rc=1
+Mon Dec 21 09:30:25 UTC 2026
