@@ -14,7 +14,7 @@ import { add, dot, len, scale, sub } from "../hands/math";
 import { handsTuning } from "../hands/tuning";
 import donnieHead from "../scenes/donnie/built/head.json";
 import { carriedGlassOf, GLASS_ID, mayCarryOn } from "../scenes/table/glasshold";
-import { kindOf } from "../scenes/table/kinds";
+import { BOUGHT, kindOf } from "../scenes/table/kinds";
 import { eyesOf } from "../scenes/table/layout";
 import { throwOf } from "../scenes/table/queries";
 import { keysPressed, newKeysOn, type KeysOn } from "./boomkeys";
@@ -112,15 +112,31 @@ const releasedAt = (world: Readonly<World>, id: string, flights?: ReadonlyMap<st
   }));
 };
 
-// Unlike cards and dice, these have no table flight stamp. sayTaken
-// stamps darts only; witness the actual hand's pickup tick for each. Consume
+// Intact purchases with the ordinary throw_other answer (B15113).
+// Match the table's actual kind: beer is a beer_bottle, peanuts a bowl.
+// No loose coins, individual nuts, crackers, prints or special throw routes.
+const wholeOrders = new Set([
+  "lighter", "whiskey_bottle", "beer", "peanuts", "quarters", "camera", "boombox",
+  "hairspray", "flare", "firecrackers", "bottle_rocket", "extinguisher", "clippers", "tonic",
+]);
+const wholePurchase = (t: Thing) => {
+  const item = t.data?.item;
+  return typeof item === "string" && wholeOrders.has(item) && BOUGHT[item].kind === t.kind &&
+    t.data.bought === t.id;
+};
+
+// Unlike cards and dice, these have no table flight stamp. Witness
+// the actual hand's pickup tick for each. Consume
 // the grip at launch, before a later release can replace that hand's lastHeld.
 // The night clears this map on reset; trackCrackerFlights ages out misses.
 const paidProjectile = (t: Thing) => t.kind === "peanut"
   ? typeof t.data?.from === "string" && orderUidOfThing(t.data.from) !== null
-  : (t.kind === "dart" || t.kind === "ball") && !!boughtUidOf(t);
+  : ((t.kind === "dart" || t.kind === "ball" || t.kind === "glass") && !!boughtUidOf(t)) || wholePurchase(t);
+// Only darts and individual nuts spend the flight at the first surface.
+const firstMan = (t: Thing) => t.kind !== "dart" && t.kind !== "peanut";
 const flightKey = (t: Thing) => t.kind === "peanut"
   ? JSON.stringify([t.kind, t.id, t.data.from, t.data.madeAt])
+  : wholePurchase(t) ? "whole:" + t.id
   : JSON.stringify([t.kind, t.id, boughtUidOf(t), t.data.takenTick]);
 
 // The bowl carries the order; the table gives each withdrawal its own
@@ -153,8 +169,10 @@ const recordPaidFlights = (world: Readonly<World>, tick: number, flights: Map<st
       flights.delete(key);
       continue;
     }
-    // A rubber ball may bank off the felt or floor before it reaches a man.
-    const bouncing = t.kind === "ball" && (t.where === "table" || t.where === "floor") && !t.data.rest;
+    // A ball can bank. A thrown glass can graze the rail and splash a
+    // man in the same step (B15105); a gently placed glass is not in flight.
+    const bouncing = firstMan(t) && (t.kind === "ball" || !t.data.broken) &&
+      (t.where === "table" || t.where === "floor") && !t.data.rest;
     const free = (t.where === "air" || bouncing) && !t.asleep && !t.data.path && t.heldBy === null &&
       !SIDES.some(s => world.hands[s].holds === t.id);
     if (!free) flights.delete(key);
@@ -166,6 +184,8 @@ const recordPaidFlights = (world: Readonly<World>, tick: number, flights: Map<st
       const grip = `${key}:${side}:${more.grabbedAt}`;
       if (hand.holds === t.id && t.where === "hand" && t.heldBy === side) {
         if (t.kind === "peanut" && !fromPaidBowl(world, t, more.grabbedAt)) continue;
+        if (wholePurchase(t) && !world.shop.bought.some(b =>
+          b.uid === t.id && b.item === t.data.item && b.tick <= more.grabbedAt)) continue;
         flights.set(grip, tick);
       } else if (free && hand.holds === null && more.lastHeld === t.id && more.letGoAt === tick &&
           more.sentTo?.tick !== tick) {
@@ -222,11 +242,11 @@ export const throwsHeard = (world: Readonly<World>, tick: number, tickHz: number
   for (const row of rows) {
     if (!row || (row.what !== "hit" && row.what !== "landed")) continue;
     const thing = world.things.list.find((t) => t.id === row.id);
-    // First contact for a dart or nut, first man for a ball. None can fall
+    // First contact for a dart or nut, first man for other paid throws. None can fall
     // back to a stale lastHeld after a miss, a catch or a second bounce.
     let paidAt: number | undefined;
     if (flights && thing && paidProjectile(thing)) {
-      if (thing.kind === "ball" && (row.what !== "hit" || !isManName(row.on))) continue;
+      if (firstMan(thing) && (row.what !== "hit" || !isManName(row.on))) continue;
       const key = flightKey(thing);
       paidAt = flights.get(key);
       flights.delete(key);
