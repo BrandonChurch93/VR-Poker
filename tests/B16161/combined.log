@@ -1,0 +1,195 @@
+383d0a97c55e203bc0a2e32bc3a48b0f3b3db794 bfe883ac8eec31481c6c9800e7f47f59827b7f51 c4b370caa9c103e5b2dc5157e2d24d41e975150e
+verified references 15
+node_modules/.bin/vitest run --maxWorkers=1 --retry=0 --no-cache --reporter=verbose tests/B16153/fold.test.ts tests/B16155/draw-slide.test.ts tests/B16156/radio-back.test.ts tests/B16148/full-fan.test.ts tests/hands.mouse-guide-draw.test.ts tests/hands.single-card.test.ts tests/table.paid-call.test.ts tests/dealt-card-return/free-return.test.ts tests/sound.tapekeys.test.ts tests/livesound.radio.test.ts tests/livesound.radiofirst.test.ts tests/sound.music.test.ts tests/radio-transition/fractional.test.ts tests/radio-transition/static.test.ts tests/livesound.places.test.ts tests/room.shaders.test.ts
+free 8199172096 group 9868 300 600 2026-12-21 10:18:59.813217+00:00
+
+ RUN  v4.1.12 /home/user/workspace/AD
+
+ ✓ |unit| tests/livesound.radio.test.ts > the radio's four pieces in the log of a night > plays the four of config.music.radio once each in the seed's order, one after another 274ms
+ ✓ |unit| tests/livesound.radio.test.ts > the radio's four pieces in the log of a night > has no gap of its own: the made-up night's gap is the low end of the room's span (decision B65) 1ms
+ ✓ |unit| tests/livesound.radio.test.ts > the radio's four pieces in the log of a night > sounds the static only in every gap between two pieces, never under a piece (M57) 228ms
+ ✓ |unit| tests/livesound.radio.test.ts > the radio's four pieces in the log of a night > gives the same order for the same seed and another for another seed 1827ms
+ ✓ |unit| tests/livesound.radio.test.ts > the radio in the live player > brings each of the four to mix.radioBelowVoiceDb under the voices by its own listed loudness, out of one speaker at the radio's place, sent to the room 887ms
+stdout | tests/livesound.radio.test.ts > music is never in the first load > holds the shipped list's first load inside budgets.site.firstLoadMb with no music in it
+The first load of the shipped list (first set): 1.74 MB of the button's share, 1.88 MB fetched in all when the button's share was in; 20.93 MB when nothing was left to load; 5 music items on the list, 5 not fetched.
+
+ ✓ |unit| tests/livesound.radio.test.ts > music is never in the first load > reads firstLoad: false from the list, and nothing else as that 1ms
+ ✓ |unit| tests/livesound.radio.test.ts > music is never in the first load > fetches no music while the button's share loads, nor after it, until the radio asks 7ms
+ ✓ |unit| tests/livesound.radio.test.ts > music is never in the first load > keeps any item the list marks firstLoad: false until the button's share is in, even when it is asked for 25ms
+ ✓ |unit| tests/livesound.radio.test.ts > music is never in the first load > holds the shipped list's first load inside budgets.site.firstLoadMb with no music in it 324ms
+stdout | tests/sound.tapekeys.test.ts > the tape player's keys under a fingertip, in the night's sound log > play, stop, play, eject, play: one tape.buttons a press at the boombox; the tape and its hiss begin and stop by their keys; the radio is down while the tape plays and back after; tape.load never on the first play, stop or eject
+MEASURED the tape player's keys by a fingertip (night.later, seed 1987; the boombox at 0.35 0.15 0.86): press 1 (play): tape.buttons on 1020; tape on [1020] off []; hiss on [1020] off []; radio on [] off [1020]; tape.load [] | press 2 (stop): tape.buttons on 1352; tape on [] off [1352]; hiss on [] off [1352]; radio on [radio.niles_blues 1353] off []; tape.load [] | press 3 (play): tape.buttons on 1684; tape on [1684] off []; hiss on [1684] off []; radio on [] off [1684]; tape.load [] | press 4 (eject): tape.buttons on 2016; tape on [] off [2016]; hiss on [] off [2016]; radio on [radio.last_kiss_goodnight 2017] off []; tape.load [] | press 5 (play): tape.buttons on 2348; tape on [2348] off []; hiss on [2348] off []; radio on [] off [2348]; tape.load [2348]. tape.load asked on the play after eject: 1 (the shop's reseat in this tree: true); it ships no file, so the row is written and nothing is started for it.
+
+ ✓ |unit| tests/sound.tapekeys.test.ts > the tape player's keys under a fingertip, in the night's sound log > play, stop, play, eject, play: one tape.buttons a press at the boombox; the tape and its hiss begin and stop by their keys; the radio is down while the tape plays and back after; tape.load never on the first play, stop or eject 5071ms
+stdout | tests/sound.tapekeys.test.ts > the tape player's keys under a fingertip, in the night's sound log > SILENT, WITH ITS REASON: the page's list ships no tape.load (both takes failed "one sound, no hole"), so the live player starts nothing for the night's own row and counts it; the key's sound beside it plays
+MEASURED the night's own rows of tick 2348 through the live player: started 1 (tape.buttons), counted with no file 1 (tape.load), file state absent. Why none ships (public/audio/manifest.json, notShipped): take 1 (`tape.load.take1.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
+
+ ✓ |unit| tests/sound.tapekeys.test.ts > the tape player's keys under a fingertip, in the night's sound log > SILENT, WITH ITS REASON: the page's list ships no tape.load (both takes failed "one sound, no hole"), so the live player starts nothing for the night's own row and counts it; the key's sound beside it plays 231ms
+stdout | tests/B16148/full-fan.test.ts > controller: all five thrown right during the draw return free and lift again
+{"mode":"controller","phase":"back","five":[{"id":"card.22","slot":0,"flight":2085,"out":2086,"path":2106,"home":2144,"errorMm":0,"farM":1.2025804791523662,"pass":""},{"id":"card.10","slot":1,"flight":2085,"out":2085,"path":2106,"home":2145,"errorMm":0,"farM":1.2672638530387859,"pass":""},{"id":"card.3","slot":2,"flight":2085,"out":2085,"path":2107,"home":2142,"errorMm":0,"farM":1.2232853644861956,"pass":""},{"id":"card.6","slot":3,"flight":2085,"out":2085,"path":2107,"home":2144,"errorMm":0,"farM":1.346433230154054,"pass":""},{"id":"card.14","slot":4,"flight":2085,"out":2085,"path":2106,"home":2136,"errorMm":0,"farM":1.1984599269977458,"pass":""}],"encounters":[]}
+{"mode":"controller","seed":1987,"marks":{"draw":1962,"lift":2054,"liftAgain":2263},"hand":1,"number":16,"antes":[10],"ledger":[800,40,4,190,19,190,19,190,19,190,19],"finalLedger":[800,40,4,190,19,190,19,190,19,190,19],"limit":180,"peakStep":0.04543195461346567,"maxArm":0.45099889135118726,"maxLean":1.1738279402381875e-46,"five":[{"id":"card.22","slot":0,"flight":2085,"out":2086,"path":2106,"home":2144,"errorMm":0,"farM":1.2025804791523662,"pass":""},{"id":"card.10","slot":1,"flight":2085,"out":2085,"path":2106,"home":2145,"errorMm":0,"farM":1.2672638530387859,"pass":""},{"id":"card.3","slot":2,"flight":2085,"out":2085,"path":2107,"home":2142,"errorMm":0,"farM":1.2232853644861956,"pass":""},{"id":"card.6","slot":3,"flight":2085,"out":2085,"path":2107,"home":2144,"errorMm":0,"farM":1.346433230154054,"pass":""},{"id":"card.14","slot":4,"flight":2085,"out":2085,"path":2106,"home":2136,"errorMm":0,"farM":1.1984599269977458,"pass":""}],"encounters":[],"again":[["card.22",0.9939691258416425],["card.10",1.0049240102842893],["card.3",1.0115852936139391],["card.6",1.0132843064660124],["card.14",1.0098878844474262]]}
+
+ ✓ |unit| tests/B16148/full-fan.test.ts > controller: all five thrown right during the draw return free and lift again 4819ms
+stdout | tests/B16148/full-fan.test.ts > tracked: all five thrown right during the draw return free and lift again
+{"mode":"tracked","phase":"back","five":[{"id":"card.22","slot":0,"flight":2085,"out":2086,"path":2106,"home":2144,"errorMm":0,"farM":1.2025803869322405,"pass":""},{"id":"card.10","slot":1,"flight":2085,"out":2085,"path":2106,"home":2145,"errorMm":0,"farM":1.2672637576560961,"pass":""},{"id":"card.3","slot":2,"flight":2085,"out":2085,"path":2107,"home":2142,"errorMm":0,"farM":1.2232852698913645,"pass":""},{"id":"card.6","slot":3,"flight":2085,"out":2085,"path":2107,"home":2144,"errorMm":0,"farM":1.3464331343727414,"pass":""},{"id":"card.14","slot":4,"flight":2085,"out":2085,"path":2106,"home":2136,"errorMm":0,"farM":1.1984598328866067,"pass":""}],"encounters":[]}
+{"mode":"tracked","seed":1987,"marks":{"draw":1962,"lift":2054,"liftAgain":2263},"hand":1,"number":16,"antes":[10],"ledger":[800,40,4,190,19,190,19,190,19,190,19],"finalLedger":[800,40,4,190,19,190,19,190,19,190,19],"limit":180,"peakStep":0.04543195461346567,"maxArm":0.45099889135118726,"maxLean":1.1738279402381875e-46,"five":[{"id":"card.22","slot":0,"flight":2085,"out":2086,"path":2106,"home":2144,"errorMm":0,"farM":1.2025803869322405,"pass":""},{"id":"card.10","slot":1,"flight":2085,"out":2085,"path":2106,"home":2145,"errorMm":0,"farM":1.2672637576560961,"pass":""},{"id":"card.3","slot":2,"flight":2085,"out":2085,"path":2107,"home":2142,"errorMm":0,"farM":1.2232852698913645,"pass":""},{"id":"card.6","slot":3,"flight":2085,"out":2085,"path":2107,"home":2144,"errorMm":0,"farM":1.3464331343727414,"pass":""},{"id":"card.14","slot":4,"flight":2085,"out":2085,"path":2106,"home":2136,"errorMm":0,"farM":1.1984598328866067,"pass":""}],"encounters":[],"again":[["card.22",0.9939692113286102],["card.10",1.0049240941497888],["card.3",1.011585374855665],["card.6",1.0132843843617874],["card.14",1.0098879586331369]]}
+
+ ✓ |unit| tests/B16148/full-fan.test.ts > tracked: all five thrown right during the draw return free and lift again 4169ms
+ ✓ |unit| tests/hands.mouse-guide-draw.test.ts > keeps the dealer's centre line clear at draw, returns the guide to the index finger and trades only the selected slot 24333ms
+stdout | tests/table.paid-call.test.ts > one immediate Call before pickup makes exactly one payment and delivers the lighter
+immediate {
+  buy: 8204,
+  spent: 8348,
+  touch: 8472,
+  sent: 8357,
+  pay: 8358,
+  draw: -1,
+  knocked: -1,
+  pushed: 1,
+  delivered: 1,
+  firstFault: undefined
+}
+
+ ✓ |unit| tests/table.paid-call.test.ts > one immediate Call before pickup makes exactly one payment and delivers the lighter 11189ms
+stdout | tests/table.paid-call.test.ts > one Call while Sal carries a paid price makes exactly one payment and delivers the lighter
+carrying {
+  buy: 8204,
+  spent: 8348,
+  touch: 8472,
+  sent: 8473,
+  pay: 8474,
+  draw: -1,
+  knocked: -1,
+  pushed: 1,
+  delivered: 1,
+  firstFault: undefined
+}
+
+ ✓ |unit| tests/table.paid-call.test.ts > one Call while Sal carries a paid price makes exactly one payment and delivers the lighter 9561ms
+stdout | tests/table.paid-call.test.ts > one Call before the original lighter purchase pays once and the next draw still answers
+after-call {
+  buy: 8572,
+  spent: 8596,
+  touch: 8720,
+  sent: 8357,
+  pay: 8358,
+  draw: 9645,
+  knocked: 9646,
+  pushed: 1,
+  delivered: 1,
+  firstFault: undefined
+}
+
+ ✓ |unit| tests/table.paid-call.test.ts > one Call before the original lighter purchase pays once and the next draw still answers 9246ms
+stdout | tests/B16155/draw-slide.test.ts > a real single discard sounds where it rests, not at the seat
+live [ 4 ] 6618 [ 'card.42' ] [ 0.14388258714395533, 0.74015, 0.06718530615149808 ] [ 0.14388258714395533, 0.74015, 0.06718530615149808 ] 2 0.397316
+
+ ✓ |unit| tests/B16155/draw-slide.test.ts > a real single discard sounds where it rests, not at the seat 13936ms
+stdout | tests/B16155/draw-slide.test.ts > two discards make one centred slide, identical live and in capture
+live [ 4, 0 ] 6875 [ 'card.42', 'card.15' ] [ 0.14305876854486171, 0.7403, 0.06878583258842105 ] [ 0.14305876854486171, 0.7403, 0.06878583258842105 ] 2 0.397316
+capture [ 4, 0 ] 6875 [ 'card.42', 'card.15' ] [ 0.14305876854486171, 0.7403, 0.06878583258842105 ] [ 0.14305876854486171, 0.7403, 0.06878583258842105 ] 2 0.397316
+
+ ✓ |unit| tests/B16155/draw-slide.test.ts > two discards make one centred slide, identical live and in capture 26512ms
+ ✓ |unit| tests/B16155/draw-slide.test.ts > a throw at Vince returns without a trade or player slide 6265ms
+stdout | tests/B16153/fold.test.ts > one flutter at the first discard, including one card out of five; same live and captured
+{"mode":"live","gesture":"five","folds":[2025],"landed":[{"tick":2059,"id":"card.3","at":[0.145,0.74015,-0.2]},{"tick":2061,"id":"card.22","at":[0.12,0.7404499999999999,-0.225]},{"tick":2064,"id":"card.10","at":[0.165,0.7404499999999999,-0.24]},{"tick":2066,"id":"card.14","at":[0.165,0.7407499999999999,-0.24]},{"tick":2068,"id":"card.6","at":[0.12,0.7413499999999998,-0.225]}],"cues":[{"tick":2059,"action":"play","id":"cards.toss","kind":"sound","at":[0.145,0.74015,-0.2],"source":"seat:You","gain":0.331547,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+{"mode":"capture","gesture":"five","folds":[2025],"landed":[{"tick":2059,"id":"card.3","at":[0.145,0.74015,-0.2]},{"tick":2061,"id":"card.22","at":[0.12,0.7404499999999999,-0.225]},{"tick":2064,"id":"card.10","at":[0.165,0.7404499999999999,-0.24]},{"tick":2066,"id":"card.14","at":[0.165,0.7407499999999999,-0.24]},{"tick":2068,"id":"card.6","at":[0.12,0.7413499999999998,-0.225]}],"cues":[{"tick":2059,"action":"play","id":"cards.toss","kind":"sound","at":[0.145,0.74015,-0.2],"source":"seat:You","gain":0.331547,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+{"mode":"live","gesture":"split","folds":[2244],"landed":[{"tick":2281,"id":"card.3","at":[0.12,0.74015,-0.225]}],"cues":[{"tick":2281,"action":"play","id":"cards.toss","kind":"sound","at":[0.12,0.74015,-0.225],"source":"seat:You","gain":0.331547,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+{"mode":"live","gesture":"X","folds":[1642],"landed":[{"tick":1710,"id":"card.22","at":[0.12,0.74015,-0.225]},{"tick":1712,"id":"card.3","at":[0.145,0.7404499999999999,-0.2]},{"tick":1714,"id":"card.10","at":[0.165,0.7407499999999999,-0.24]},{"tick":1717,"id":"card.6","at":[0.12,0.7410499999999999,-0.225]},{"tick":1722,"id":"card.14","at":[0.165,0.7410499999999999,-0.24]}],"cues":[{"tick":1710,"action":"play","id":"cards.toss","kind":"sound","at":[0.12,0.74015,-0.225],"source":"seat:You","gain":0.331547,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+{"mode":"live","gesture":"named","folds":[1642],"landed":[{"tick":1710,"id":"card.22","at":[0.12,0.74015,-0.225]},{"tick":1712,"id":"card.3","at":[0.145,0.7404499999999999,-0.2]},{"tick":1714,"id":"card.10","at":[0.165,0.7407499999999999,-0.24]},{"tick":1717,"id":"card.6","at":[0.12,0.7410499999999999,-0.225]},{"tick":1722,"id":"card.14","at":[0.165,0.7410499999999999,-0.24]}],"cues":[{"tick":1642,"action":"play","id":"cards.toss","kind":"sound","at":[0,0.74,0.39999999999999997],"source":"seat:You","gain":0.331547,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+ ✓ |unit| tests/B16153/fold.test.ts > one flutter at the first discard, including one card out of five; same live and captured 25435ms
+ ✓ |unit| tests/B16153/fold.test.ts > no stale flutter after cancel 1ms
+ ✓ |unit| tests/B16153/fold.test.ts > no stale flutter after gather 0ms
+ ✓ |unit| tests/B16153/fold.test.ts > no stale flutter after exit 0ms
+ ✓ |unit| tests/B16153/fold.test.ts > no stale flutter after reset 0ms
+ ✓ |unit| tests/dealt-card-return/free-return.test.ts > rejects a scripted grip and toss of card.51 in the dealer's deck without a floor cue 2574ms
+stdout | tests/dealt-card-return/free-return.test.ts > lands one dealt card with one floor cue and returns it free to its slot without playing a move
+MEASURED: free return {
+  id: 'card.3',
+  held: 1443,
+  released: 1615,
+  floor: 1643,
+  back: 1655,
+  home: 1691,
+  cues: [ { tick: 1643, gain: 1 } ]
+}
+
+ ✓ |unit| tests/dealt-card-return/free-return.test.ts > lands one dealt card with one floor cue and returns it free to its slot without playing a move 4484ms
+stdout | tests/B16156/radio-back.test.ts > stop during a word: one normal radio return, no static or speech restart
+{"seed":1987,"key":"stop","buy":4027,"play":5010,"prior":"radio.niles_blues","speech":"G3.19","from":5468,"to":5670,"word":{"w":"made","start":1.302,"end":1.502},"stop":5552,"tails":[{"id":"tape.donnie","fade":3,"end":5555,"intersectionTicks":2},{"id":"tape.hiss","fade":3,"end":5555,"intersectionTicks":2}],"next":"radio.last_kiss_goodnight","back":5553,"radioGain":1,"targets":[-19,-37],"radioPlays":1,"staticRows":0,"voiceRows":1}
+
+ ✓ |unit| tests/B16156/radio-back.test.ts > stop during a word: one normal radio return, no static or speech restart 6809ms
+stdout | tests/B16156/radio-back.test.ts > eject during a word: one normal radio return, no static or speech restart
+{"seed":1987,"key":"eject","buy":4027,"play":5010,"prior":"radio.niles_blues","speech":"G3.19","from":5468,"to":5670,"word":{"w":"made","start":1.302,"end":1.502},"stop":5552,"tails":[{"id":"tape.donnie","fade":3,"end":5555,"intersectionTicks":2},{"id":"tape.hiss","fade":3,"end":5555,"intersectionTicks":2}],"next":"radio.last_kiss_goodnight","back":5553,"radioGain":1,"targets":[-19,-37],"radioPlays":1,"staticRows":0,"voiceRows":1}
+
+ ✓ |unit| tests/B16156/radio-back.test.ts > eject during a word: one normal radio return, no static or speech restart 5688ms
+ ✓ |unit| tests/radio-transition/fractional.test.ts > seeks over just the positive tail and starts its ramp there: uniform 322ms
+ ✓ |unit| tests/radio-transition/fractional.test.ts > seeks over just the positive tail and starts its ramp there: uneven 154ms
+ ✓ |unit| tests/radio-transition/fractional.test.ts > withdraws the scheduled source before its first sample: stand up 114ms
+ ✓ |unit| tests/radio-transition/fractional.test.ts > withdraws the scheduled source before its first sample: stop 107ms
+ ✓ |unit| tests/radio-transition/fractional.test.ts > withdraws the scheduled source before its first sample: new log 105ms
+ ✓ |unit| tests/radio-transition/fractional.test.ts > a late load does not wait or seek twice 201ms
+ ✓ |unit| tests/radio-transition/fractional.test.ts > a silent replay of the gap after standing up does not defer the song 113ms
+ ✓ |unit| tests/livesound.radiofirst.test.ts > the radio's first row in the engine's own night > has the four pieces on the shipped list, each with a length 2ms
+ ✓ |unit| tests/livesound.radiofirst.test.ts > the radio's first row in the engine's own night > starts at the room's own place in the piece, inside its file's length by the list, for 201 seeds 1867ms
+ ✓ |unit| tests/livesound.radiofirst.test.ts > the radio's first row in the engine's own night > holds the three nights' own numbers (the room's place, MEASURED on Dec 2, 2026) 16ms
+ ✓ |unit| tests/livesound.radiofirst.test.ts > the radio's first row in the engine's own night > starts every later piece of the night at its first sample 9335ms
+ ✓ |unit| tests/radio-transition/static.test.ts > ends static exactly at the next song with 0 elapsed ticks 331ms
+ ✓ |unit| tests/radio-transition/static.test.ts > ends static exactly at the next song with 3 elapsed ticks 182ms
+ ✓ |unit| tests/radio-transition/static.test.ts > ends static exactly at the next song with 12 elapsed ticks 124ms
+ ✓ |unit| tests/radio-transition/static.test.ts > ends static exactly at the next song with 15 elapsed ticks 182ms
+ ✓ |unit| tests/radio-transition/static.test.ts > keeps the stop floor and seeks past only the remaining fade if the gap is too short 233ms
+ ✓ |unit| tests/radio-transition/static.test.ts > standing up in the gap and returning leaves one active fade, not two 112ms
+stdout | tests/hands.single-card.test.ts > the single playing card between the pads > the grip is the kit's core grip: the thumb's pad on the face, the index and the middle finger on the back, 0 points of the skin between the faces, both hands, both tiers
+the single card's grip, MEASURED (left, rough): points between the faces 0; through none; thumb's pad 0.18 mm off the face, 41 of its points over the card; index 0.31 and middle 0.30 mm behind the back; points of the ring and the little finger over the card 0
+
+stdout | tests/hands.single-card.test.ts > the single playing card between the pads > the grip is the kit's core grip: the thumb's pad on the face, the index and the middle finger on the back, 0 points of the skin between the faces, both hands, both tiers
+the single card's grip, MEASURED (left, film): points between the faces 0; through none; thumb's pad 0.18 mm off the face, 354 of its points over the card; index 0.33 and middle 0.30 mm behind the back; points of the ring and the little finger over the card 0
+
+stdout | tests/hands.single-card.test.ts > the single playing card between the pads > the grip is the kit's core grip: the thumb's pad on the face, the index and the middle finger on the back, 0 points of the skin between the faces, both hands, both tiers
+the single card's grip, MEASURED (right, rough): points between the faces 0; through none; thumb's pad 0.39 mm off the face, 27 of its points over the card; index 0.37 and middle 0.43 mm behind the back; points of the ring and the little finger over the card 0
+
+stdout | tests/hands.single-card.test.ts > the single playing card between the pads > the grip is the kit's core grip: the thumb's pad on the face, the index and the middle finger on the back, 0 points of the skin between the faces, both hands, both tiers
+the single card's grip, MEASURED (right, film): points between the faces 0; through none; thumb's pad 0.27 mm off the face, 364 of its points over the card; index 0.32 and middle 0.29 mm behind the back; points of the ring and the little finger over the card 0
+
+ ✓ |unit| tests/hands.single-card.test.ts > the single playing card between the pads > the grip is the kit's core grip: the thumb's pad on the face, the index and the middle finger on the back, 0 points of the skin between the faces, both hands, both tiers 469ms
+ ✓ |unit| tests/livesound.places.test.ts > the table of head shapes, asked for at load > makes one panner of the head's kind before Sit down, keeps it, and joins it to nothing 141ms
+stdout | tests/room.shaders.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn
+[room.shaders] tier=rough compiled=142 linked=71 shaderErrors=0 consoleShaderErrors=0 wallRgb=[117,84,60] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ ✓ |browser| tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn 30724ms
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls and a developed photo drawn
+[room.shaders] tier=film compiled=216 linked=108 shaderErrors=0 consoleShaderErrors=0 wallRgb=[116,83,59] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ ✓ |browser| tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls and a developed photo drawn 178918ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/sound.music.test.ts [ tests/sound.music.test.ts ]
+Error: ENOENT: no such file or directory, open '/home/user/workspace/AD/pipeline/sound/row-languages.json'
+ ❯ readLanguages pipeline/sound/hear.mjs:35:70
+     33| // the row's words. Section 5's verdicts (hearCuts) are not touched by…
+     34| const languagesFile = path.join(root, "pipeline/sound/row-languages.js…
+     35| export const readLanguages = (file = languagesFile) => JSON.parse(fs.r…
+       |                                                                      ^
+     36| export const LANGUAGE_MODEL = readLanguages().model;
+     37| /** The language the table hands over for a row, or null (an English r…
+ ❯ pipeline/sound/hear.mjs:36:31
+ ❯ pipeline/sound/timing.mjs:23:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -2, code: 'ENOENT', syscall: 'open', path: '/home/user/workspace/AD/pipeline/sound/row-languages.json' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 15 passed (16)
+      Tests  50 passed (50)
+   Start at  10:19:02
+   Duration  410.69s (transform 6.98s, setup 0ms, import 19.12s, tests 387.89s, environment 1ms)
+
+wall 413.23103173100026 exit 1 after 8192028672 sampled min 8134557696 status ''

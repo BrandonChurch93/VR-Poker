@@ -1,0 +1,51 @@
+free 9205297152 group 9278 60/120s 2026-12-21 10:18:30.355753+00:00
+From https://github.com/BrandonChurch93/VR-Poker
+ * branch            lead/join-b16160 -> FETCH_HEAD
+383d0a97c55e203bc0a2e32bc3a48b0f3b3db794 bfe883ac8eec31481c6c9800e7f47f59827b7f51 c4b370caa9c103e5b2dc5157e2d24d41e975150e
+Preparing worktree (detached HEAD 383d0a9)
+HEAD is now at 383d0a9 Locate physical draw and fold sounds at the discarded cards (B16160)
+A	src/sound/draw-slide.ts
+M	src/sound/system.ts
+A	tests/B16153/fold.test.ts
+A	tests/B16155/draw-slide.test.ts
+A	tests/B16156/radio-back.test.ts
+Verified 8698 tracked files 62 pipeline TS
+opus 946
+mp3 946
+0b6f6dae068ebc55d4822695908b39b38604dfc09f3ddeee01099d0c09eea8ec  pipeline/faces/lips_gap.ts
+8d8daffd3583d9d4ee13d32ea5cf2cbf86631fdc05dc27866800db2127b8defd  pipeline/look/bench/hands_tools/card_fit.ts
+d8cdf4ebea3690a7cd851a91948cffb9462a75f8172d6788fcd8a68befdd1b77  pipeline/look/bench/hands_tools/hold_fit.ts
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+6591b93e64bea48df5628f01f330eccb2d6e19e491106e4e7d727ab32c2f806c  vite.config.ts
+dbe661b56653fa475193df92857bbf60b2b9d02d3a5ca68348e0d57885f440f2  audio/records/tape.load.md
+842a9896a0f61fda194fc3f711ed1c850d1d9e1dff0b2faeb0caa998c44cdafd  tests/B16153/fold.test.ts
+cc2e9587850f1ed0911afe5fc75a547b8f98788f476f9a1559e2f3401eb3481f  tests/B16155/draw-slide.test.ts
+abac190992ee482b0e13940d4fab4e67c6397ef40417663724d96ffa052ebfbd  tests/B16156/radio-back.test.ts
+b71af3c2cb3d8b5ea63122eada08be440071fd96f9c990a297b2cbff3619b7f1  tests/B16148/full-fan.test.ts
+8f4ab8efb2ee452ba35eeb6151a06aafe42b2f36a0b56f371a289e6f2ea64d07  tests/hands.mouse-guide-draw.test.ts
+60c6032d87767fdd8abafee284833e92ecb53486f35319a8eeb8e747ccdd3e3f  tests/hands.single-card.test.ts
+9d97df84b12d0efbf612d3e351a66b40d325a1d1aa27e2162dda77922641994b  tests/table.paid-call.test.ts
+80cb4901ea9f05bf7845d64bd9164b6550bb05124e9f48bace238f24a82eac01  tests/dealt-card-return/free-return.test.ts
+29d230bb42b9a2b5b53c941cd99eec7b5f2ba08a621d1dc810e258b0033a8e1f  tests/sound.tapekeys.test.ts
+e1295efbb2d7ef9319fc5e5bbbef87135a33f7cb674adb434343eedc0942775f  tests/livesound.radio.test.ts
+179808704d8dc1e2c2eafb7f83a95aab90052c2994af5e0b0221f5fb3cd6696f  tests/livesound.radiofirst.test.ts
+e8d961e9e09bb948239eff2e92736fbffb37f32bab9d0a80b06c93521cb627ef  tests/sound.music.test.ts
+9de66ef1c3f9a64a9d0a14e0556c0303aea12ee66b4f436ee59c8ecc0663701b  tests/radio-transition/fractional.test.ts
+453de6a1131dc28b5bb9c202ff6f36fd372e101cd75a252b4a960589b49d30e1  tests/radio-transition/static.test.ts
+1d0ab884ed3156367d3c0eb655f4527a9e7dd3aee7e2aff758b48cdde15abd3e  tests/livesound.places.test.ts
+8d3a497fcef639116215e996905de6ac1c41d6b06126a00e573ada15528fea3a  tests/room.shaders.test.ts
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 17471901696 8655900672  67% /
+v20.20.2
+10.8.2
+@iwsdk/core 1.1.0
+three 0.185.0
+@types/node 20.19.43
+iwer 2.9.2
+playwright-core 1.65.2
+tsx 4.23.15
+typescript 7.0.2
+vite 8.4.1
+vitest 4.1.12
+/home/user/workspace/AD/out/work/approved-4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798 15 /home/user/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome
+wall 12.723155152998515 exit 0 after 8199176192
