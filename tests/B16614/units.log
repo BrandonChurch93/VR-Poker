@@ -1,0 +1,387 @@
+ab5f6c1cc34dbb5866650f4a2404d505b29fa915
+e7de4daf76655595c713f57b373e2c5bed472a5b
+tests/B16596 absent: flare and tonic at B16571 and B16570
+selected files: 21
+cf3f028ff0e620a9bd11d553ed8389e0ac9d9150 tests/shop.items.test.ts
+f0c5108dd7a31a3f36c48e349a95a06c87757f4f tests/shop.comeback.test.ts
+704a133af54d8e3d5d7779d93c1d534ff69c9104 tests/shop.gags.test.ts
+df1d4514ed7c82c3cacd9ba7f035498b2726d5e9 tests/shop.disposal.test.ts
+ce7728c5ea7a14dd51a444bebdd3c71e95c83196 tests/shop.flow3d.test.ts
+17da8744fc2c5f213d2fca91e52da51984934cb2 tests/shop.buying.test.ts
+c02864b86cd276a29d38bad5a1e854f21c1a5010 tests/B16589/singles.test.ts
+96b3db5882da36b3bf6504139cc3bf90b1cb40d9 tests/shop.finite-string.test.ts
+ba8e4a596a58729440887e3b5735e91075507dac tests/shop.crackers.test.ts
+d62b14cb6ac7617cccb9bddb85a41189181fff9d tests/loose-cracker/flight.test.ts
+92260123a8023bd34da4d74bb436fd91f59be6d3 tests/hands.mouse-single.test.ts
+a723d98d5e521dbd58e28c0c8e02d116a12f8326 tests/shop.quarters-cap.test.ts
+01fe74b9aeab926d2c54015fb455b208d5224d8d tests/B16570/tonic.test.ts
+9a80e7995c3aea453f60703f7892f73ddf0de52b tests/B16571/flare-pair.test.ts
+1e9c9d7dcc30e3f37b6b592f5fe8720a070cd824 tests/flare-during-blast/controller.test.ts
+6dbdd7b31c9d512b0d721335f2e29f2fd5ef455b tests/tonic-replies/queued.test.ts
+4e0bb6a8a55663692e3ef8425a18dbb8a65ee00e tests/shop.tonic-recut.test.ts
+78f5920785385c7977c0e24a277eef9b17ddf02c tests/shop.tonic-seam.test.ts
+419352441b4ab3a8086c499428970f1406dfbfd8 tests/shop.flare.test.ts
+8c54f988106cb2438f6a7539de19c11720c74237 tests/shop.flare-order.test.ts
+43a725432d8dcde8d54a47984b7f280f82171c98 tests/world.flare.light.test.ts
+d9042c502568852280612d170129eb712469689f tests/shop.printpicture.rows.ts
+c6f9ff9993e585bb621c619e1e321c854b794bb7 pipeline/blender/sal/body.json
+7774e3a66d562fa32108892ca3b1ed3288d63e31 pipeline/blender/donnie/body.json
+40d0c1f2e93463f7cee49f068b786fbe5b8f161e pipeline/blender/vince/body.json
+7e7ba138056f32391b296e71f7a1a1c7bfbdccfa pipeline/blender/sal/sal.json
+743de1d9656cd1f633bac61201ce3d2aa567c49f pipeline/heads/vince/presets.json
+d16d70a45633d167c7f0d8c55881defd62ad6562 pipeline/sound/reports/f1-rows-nights.tsv
+03c2f9a48f79896f00e7617a0ec0faf86c513668 kit/08-BUILD-ORDER.md
+9ef792dafbff975a3b3da0413119be2d669ca8c6 src/shop/engine.ts
+2026-12-21T15:29:17Z free=16489512960 threshold=9663676416
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+typecheck exit=0
+2026-12-21T15:29:28Z free=16489689088 threshold=9663676416
+
+> vr-poker@0.0.0 test
+> vitest run tests/shop.items.test.ts tests/shop.comeback.test.ts tests/shop.gags.test.ts tests/shop.disposal.test.ts tests/shop.flow3d.test.ts tests/shop.buying.test.ts tests/B16589/singles.test.ts tests/shop.finite-string.test.ts tests/shop.crackers.test.ts tests/loose-cracker/flight.test.ts tests/hands.mouse-single.test.ts tests/shop.quarters-cap.test.ts tests/B16570/tonic.test.ts tests/B16571/flare-pair.test.ts tests/flare-during-blast/controller.test.ts tests/tonic-replies/queued.test.ts tests/shop.tonic-recut.test.ts tests/shop.tonic-seam.test.ts tests/shop.flare.test.ts tests/shop.flare-order.test.ts tests/world.flare.light.test.ts
+
+
+ RUN  v4.1.12 <workspace>
+
+ ✓ |unit| tests/shop.flow3d.test.ts (3 tests) 426ms
+ ✓ |unit| tests/shop.disposal.test.ts (7 tests) 1150ms
+     ✓ the prints' 1 px blank (shop.print.field.blank): one a build, the same through repaints and things coming and going, let go exactly once at teardown and at each rebuild (B10194)  418ms
+ ✓ |unit| tests/shop.items.test.ts (8 tests) 99ms
+ ✓ |unit| tests/shop.flare.test.ts (9 tests) 4689ms
+     ✓ in a night the world is told of the flare from the tick it is struck, for shop.flareBurnSeconds and the clear time after, and of nothing before or after  4569ms
+stdout | tests/shop.tonic-seam.test.ts > the opened tonic by real hands at Sal, every system: bought, served, taken, led to the top of his head as drawn > 6. the lead that showed the fault (40 ticks there, 90 there, the finger closed twice, the hand turned over for the last 30, 40 back): use.tonic.grow.sal once and no use.tonic.nothing.sal
+MEASURED the opened tonic held at the top of Sal's head: held 300 of 300 ticks; the shop heard use.tonic.grow.sal@1183; the bottle stood 205.9 mm from the middle of his head at the nearest; having come within the reach (400.0 mm) it stood past it and came back within it 1 times, the furthest of those 411.1 mm (it leaves him past 450.0 mm)
+
+stdout | tests/shop.tonic-seam.test.ts > the opened tonic by real hands at Sal, every system: bought, served, taken, led to the top of his head as drawn > 7. a deliberate second use by real hands: shaken on him, taken away past the seam, brought back with the finger open: use.tonic.grow.sal, then use.tonic.nothing.sal once on the coming back (his hair is whole)
+MEASURED the deliberate second use: first use.tonic.grow.sal@1183; taken away to 887.9 mm; brought back to 204.8 mm at the nearest, the shop heard use.tonic.nothing.sal@1318
+
+ ✓ |unit| tests/shop.tonic-seam.test.ts (15 tests) 8295ms
+     ✓ 1. the opened tonic at Sal: it comes once; one tick 5.9 mm past the reach and back within it is NOT a second coming (the false re-use), nor are forty such steps  940ms
+     ✓ 6. the lead that showed the fault (40 ticks there, 90 there, the finger closed twice, the hand turned over for the last 30, 40 back): use.tonic.grow.sal once and no use.tonic.nothing.sal  4196ms
+     ✓ 7. a deliberate second use by real hands: shaken on him, taken away past the seam, brought back with the finger open: use.tonic.grow.sal, then use.tonic.nothing.sal once on the coming back (his hair is whole)  2325ms
+stdout | tests/shop.crackers.test.ts > through the game: the shop names it, the table makes it and sends it away > one pulled off, then thrown down on the felt by the hand: the table says it landed, crackers.single is asked for where it lies, the room hears a bang, a pop is drawn there, and the cracker is sent away; no event is raised
+MEASURED a pulled-off cracker thrown down on the felt: the table's rows landed on felt at 3.48 @1006; crackers.single @1005 from firecracker at 0.10,0.74,0.15; gone made.1 @1006; bang tick 1005; most pops drawn in a tick 1
+
+stdout | tests/shop.crackers.test.ts > through the game: the shop names it, the table makes it and sends it away > two pulled off, one thrown at Sal: two crackers lie where the string is, each with its made name; the thrown one is gone, crackers.single is asked for at Sal and use.firecrackers.single.sal is raised once; no other is made
+MEASURED two crackers pulled off and one thrown: made made.1 firecracker x1 from bought.1 @901; made.2 firecracker x1 from bought.1 @961; gone made.1 @1101; crackers in the room on tick 1090: 2; at the end: made.1 away, made.2 table; crackers.single asked for on tick 1100 from Sal
+
+ ✓ |unit| tests/shop.crackers.test.ts (6 tests) 4664ms
+     ✓ one pulled off, then thrown down on the felt by the hand: the table says it landed, crackers.single is asked for where it lies, the room hears a bang, a pop is drawn there, and the cracker is sent away; no event is raised  2565ms
+     ✓ two pulled off, one thrown at Sal: two crackers lie where the string is, each with its made name; the thrown one is gone, crackers.single is asked for at Sal and use.firecrackers.single.sal is raised once; no other is made  1264ms
+     ✓ a string gives no more crackers than go off when it is lit, and a new night counts again  820ms
+stdout | tests/flare-during-blast/controller.test.ts > a held blast reaches the tip of a later strike; release, burnout and a fresh squeeze stay distinct
+{
+  tick: 2397,
+  lit: { since: 2324, until: 3524, thing: 'bought.1' },
+  blast: { since: 2317, until: null },
+  angle: 0.000006156649318399953,
+  flare: { since: 2324, until: 2384, thing: 'bought.1' },
+  work: [
+    'extinguisher.pull_pin',
+    'extinguisher.squeeze',
+    'flare.strike',
+    'extinguisher.sweep'
+  ]
+}
+{
+  tick: 5946,
+  costs: [ 20, 40, 20 ],
+  second: { since: 3005, until: 4205, thing: 'bought.1' },
+  third: { since: 5914, until: 7114, thing: 'bought.3' },
+  end: { since: 5914, until: 5931, thing: 'bought.3' },
+  work: [
+    'extinguisher.pull_pin',
+    'extinguisher.squeeze',
+    'flare.strike',
+    'extinguisher.sweep',
+    'extinguisher.release',
+    'flare.strike',
+    'extinguisher.squeeze',
+    'extinguisher.release',
+    'flare.strike',
+    'extinguisher.squeeze',
+    'extinguisher.release'
+  ]
+}
+
+ ✓ |unit| tests/flare-during-blast/controller.test.ts (1 test) 13439ms
+   ✓ a held blast reaches the tip of a later strike; release, burnout and a fresh squeeze stay distinct  13438ms
+stdout | tests/B16571/flare-pair.test.ts > two controller triggers on one tick: first hand owns the strike and burn, second needs a fresh pull
+simultaneous {"tick":2300,"costs":[20,20],"left":"bought.1","right":"bought.2","leftAt":[-0.2167273,1.0755917,0.4765165],"rightAt":[0.2579287,1.1555917,0.4785096],"lit":{"since":2300,"until":3500,"thing":"bought.1"},"sounds":[{"tick":2300,"action":"play","id":"flare.strike","kind":"sound","at":[-0.2167273,1.0755917,0.4765165],"source":"flare","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":2300,"action":"play","id":"flare.burn","kind":"sound","at":[-0.2167273,1.0755917,0.4765165],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"flare.burn","offsetTicks":0,"fadeTicks":0}],"events":[{"event":"use.flare.strike","man":null,"moment":"G4.m08","raisedTick":2300,"dispatchedTick":2300,"givenTick":null}],"work":[{"tick":2300,"by":"work","what":"flare.strike"},{"tick":2300,"by":"work","what":"flare.strike"}]}
+stop and reuse {"stops":[{"tick":3499,"action":"stop","id":"flare.burn","kind":"sound","at":[-0.2167273,1.0755917,0.4765165],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"flare.burn","offsetTicks":0,"fadeTicks":3}],"again":4111,"flare":{"since":4111,"until":5311,"thing":"bought.2"},"held":["bought.1","bought.2"],"costs":[20,20]}
+
+stdout | tests/B16571/flare-pair.test.ts > tie: first eligible order wins, independently of list order
+tie {"tick":1201,"expected":"bought.2","flare":{"since":1201,"until":2401,"thing":"bought.2"},"rows":[{"tick":1201,"action":"play","id":"flare.strike","kind":"sound","at":[-0.31,0.92,0.3],"source":"flare","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":1201,"action":"play","id":"flare.burn","kind":"sound","at":[-0.31,0.92,0.3],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"flare.burn","offsetTicks":0,"fadeTicks":0}]}
+
+stdout | tests/B16571/flare-pair.test.ts > right first: first eligible order wins, independently of list order
+right first {"tick":1201,"expected":"bought.1","flare":{"since":1201,"until":2401,"thing":"bought.1"},"rows":[{"tick":1201,"action":"play","id":"flare.strike","kind":"sound","at":[0.31,0.92,0.3],"source":"flare","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":1201,"action":"play","id":"flare.burn","kind":"sound","at":[0.31,0.92,0.3],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"flare.burn","offsetTicks":0,"fadeTicks":0}]}
+
+stdout | tests/B16571/flare-pair.test.ts > stale left: first eligible order wins, independently of list order
+stale left {"tick":1201,"expected":"bought.1","flare":{"since":1201,"until":2401,"thing":"bought.1"},"rows":[{"tick":1201,"action":"play","id":"flare.strike","kind":"sound","at":[0.31,0.92,0.3],"source":"flare","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":1201,"action":"play","id":"flare.burn","kind":"sound","at":[0.31,0.92,0.3],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"flare.burn","offsetTicks":0,"fadeTicks":0}]}
+
+ ✓ |unit| tests/B16571/flare-pair.test.ts (4 tests) 8822ms
+   ✓ two controller triggers on one tick: first hand owns the strike and burn, second needs a fresh pull  8787ms
+stdout | tests/loose-cracker/flight.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/loose-cracker/flight.test.ts > answers the same Sal impact even after the throwing hand lets another single go
+{"target":"Sal","made":["made.1","made.2"],"launch":1128,"velocity":[0.22462515624999996,1.8615000000000004,-2.2462515625],"second":null,"hit":{"what":"hit","id":"made.1","at":[0.10954200257692571,0.980636619234432,-0.6907543257692572],"speed":3.467157273339957,"on":"Sal","tick":1156},"gone":["made.1"],"sounds":["Sal"],"events":["buy.card","buy.firecrackers","use.firecrackers.single.sal"]}
+{"target":"Sal","made":["made.1","made.2"],"launch":1128,"velocity":[0.22462515624999996,1.8615000000000004,-2.2462515625],"second":1150,"hit":{"what":"hit","id":"made.1","at":[0.10954200257692571,0.980636619234432,-0.6907543257692572],"speed":3.467157273339957,"on":"Sal","tick":1156},"gone":["made.1"],"sounds":["Sal"],"events":["buy.card","buy.firecrackers","use.firecrackers.single.sal"]}
+
+stdout | tests/loose-cracker/flight.test.ts > answers the same floor impact even after the throwing hand lets another single go
+{"target":"floor","made":["made.1","made.2"],"launch":1128,"velocity":[-1.5723760937500002,1.8615000000000004,0.4492503124999999],"second":null,"hit":{"what":"landed","id":"made.1","at":[-1.2656964290016826,0.004,0.9273211368576232],"speed":5.169000000000006,"on":"floor","tick":1171},"gone":["made.1"],"sounds":["firecracker"],"events":["buy.card","buy.firecrackers"]}
+{"target":"floor","made":["made.1","made.2"],"launch":1128,"velocity":[-1.5723760937500002,1.8615000000000004,0.4492503124999999],"second":1150,"hit":{"what":"landed","id":"made.1","at":[-1.2656964290016826,0.004,0.9273211368576232],"speed":5.169000000000006,"on":"floor","tick":1171},"gone":["made.1"],"sounds":["firecracker"],"events":["buy.card","buy.firecrackers"]}
+
+stdout | tests/loose-cracker/flight.test.ts > a regrip cancels the old flight and tracking loss does not start another
+{"target":"regrip","made":["made.1","made.2"],"launch":1128,"velocity":[0,0.9615,0],"second":null,"hit":{"what":"hit","id":"made.1","at":[-0.1765764,0.7980001,0.2904297],"speed":2.53425,"on":"roll.You.0","tick":1190},"gone":[],"sounds":[],"events":["buy.card","buy.firecrackers"]}
+
+ ✓ |unit| tests/loose-cracker/flight.test.ts (3 tests) 11476ms
+   ✓ answers the same Sal impact even after the throwing hand lets another single go  6486ms
+   ✓ answers the same floor impact even after the throwing hand lets another single go  3310ms
+   ✓ a regrip cancels the old flight and tracking loss does not start another  1639ms
+ ✓ |unit| tests/shop.buying.test.ts (6 tests) 81ms
+ ✓ |unit| tests/shop.comeback.test.ts (4 tests) 37ms
+stdout | tests/hands.mouse-single.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/hands.mouse-single.test.ts > buys, pulls one with T, throws it at Donnie, then lights the remaining string by mouse
+{"pull":1775,"release":2176,"made":["made.1"],"gone":["made.1"],"hits":["made.1:Donnie"],"spends":[2],"events":["buy.card","buy.firecrackers","use.firecrackers.single.donnie"],"sounds":["crackers.single"],"turn":5,"now":5,"before":0,"after":1,"string":"table","single":"away","heard":[{"tick":1775,"by":"work","what":"firecrackers.pull_single"},{"tick":2211,"by":"throw","what":"firecrackers.throw_single"}]}
+{"at":[0.15490795739980956,0.74715,0.324043270040795],"fuse":[0.16155685784104395,0.74835,0.3987479695109257],"gap":0.03574433188713779,"wick":[0.14918453178713548,0.7767049839511985,0.38084328590017996],"jolts":[{"tick":2814,"at":[0.15490795739980956,0.74715,0.324043270040795]}],"replies":["G4.16","G4.17"],"events":["buy.card","buy.firecrackers","use.firecrackers.single.donnie","lighter.flick","use.firecrackers.string"],"sounds":["crackers.single","crackers.fuse","crackers.string"],"spends":[2],"turn":5,"now":5,"heard":[{"tick":1775,"by":"work","what":"firecrackers.pull_single"},{"tick":2211,"by":"throw","what":"firecrackers.throw_single"},{"tick":2737,"by":"work","what":"lighter.flick"},{"tick":2814,"by":"work","what":"firecrackers.light_string"}]}
+
+ ✓ |unit| tests/hands.mouse-single.test.ts (1 test) 13479ms
+   ✓ buys, pulls one with T, throws it at Donnie, then lights the remaining string by mouse  13439ms
+stdout | tests/shop.tonic-recut.test.ts > Sal: shake, clip the new hair, restore it with the same tonic; one shuffle reply, full through a hand, bald next night
+MEASURED Sal bought.1 bought.2 [
+  [ 'use.tonic.grow.sal', 1188 ],
+  [ 'use.tonic.shuffle', 1430 ],
+  [ 'use.clippers.newhair.sal', 7006 ],
+  [ 'use.tonic.grow.sal', 7189 ]
+] [ 4897, 5214 ] [ 9721, 10130 ] [
+  [ 'tonic.splash', 1188 ],
+  [ 'tonic.grow', 1188 ],
+  [ 'clip.cut', 7006 ],
+  [ 'tonic.splash', 7189 ],
+  [ 'tonic.grow', 7189 ]
+]
+
+ ✓ |unit| tests/shop.tonic-recut.test.ts (1 test) 30569ms
+   ✓ Sal: shake, clip the new hair, restore it with the same tonic; one shuffle reply, full through a hand, bald next night  30567ms
+ ✓ |unit| tests/shop.finite-string.test.ts (6 tests) 2642ms
+     ✓ the table makes the last single before removing the parent and accepts its throw only once  2562ms
+stdout | tests/B16589/singles.test.ts > two strings: oldest sleeping unseen singles retire silently, including across the made.9 boundary
+retired {"tick":1225,"away":["made.1","made.2","made.3","made.4","made.5","made.6","made.7","made.8","made.9","made.10","made.11"],"sounds":[],"live":["made.12","made.13","made.14","made.15","made.16","made.17","made.18","made.19","made.20"]}
+
+ ✓ |unit| tests/B16589/singles.test.ts (9 tests) 114ms
+stdout | tests/B16570/tonic.test.ts > an anonymous cap without a placed bottle keeps the seat fallback
+unplaced {"seat":[0,0.74,0.39999999999999997],"rows":[{"tick":0,"action":"play","id":"tonic.open","kind":"sound","at":[0,0.74,0.39999999999999997],"source":"tonic","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+stdout | tests/B16570/tonic.test.ts > two paid tonics: each controller opens its own bottle once, newest first
+paid {"orders":[["bought.1","tonic",30],["bought.2","tonic",30]],"initialBank":200,"after":140,"tick":1638}
+seed 41
+generic {"tick":2030,"generic":[-0.2805143,1.0589733,0.4023472],"delta":0.5681517016553678}
+opened {"tick":2030,"uid":"bought.2","side":"right","at":[0.2876278,1.0586115,0.399064],"spare":[-0.2805143,1.0589733,0.4023472],"seat":[0,0.74,0.39999999999999997],"row":{"tick":2030,"action":"play","id":"tonic.open","kind":"sound","at":[0.2876278,1.0586115,0.399064],"source":"tonic","gain":0.86274,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"expected":{"take":0,"gain":0.86274}}
+generic {"tick":2050,"generic":[-0.2805143,1.0589733,0.4023472],"delta":0}
+opened {"tick":2050,"uid":"bought.1","side":"left","at":[-0.2805143,1.0589733,0.4023472],"spare":[0.2876278,1.0586115,0.399064],"seat":[0,0.74,0.39999999999999997],"row":{"tick":2050,"action":"play","id":"tonic.open","kind":"sound","at":[-0.2805143,1.0589733,0.4023472],"source":"tonic","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"expected":{"take":1,"gain":1}}
+
+ ✓ |unit| tests/B16570/tonic.test.ts (2 tests) 4890ms
+   ✓ two paid tonics: each controller opens its own bottle once, newest first  4881ms
+stdout | tests/tonic-replies/queued.test.ts > use.hairspray.spray.sal: tonic before the first word
+use.hairspray.spray.sal { grow: true, raised: 1560, blockerEnd: 1617, grown: 1562, spoken: [] }
+
+stdout | tests/tonic-replies/queued.test.ts > use.hairspray.spray.sal: still bald after the wait
+use.hairspray.spray.sal {
+  grow: false,
+  raised: 1560,
+  blockerEnd: 1617,
+  grown: undefined,
+  spoken: [ [ 'G4.04', 1649 ] ]
+}
+
+stdout | tests/tonic-replies/queued.test.ts > buy.clippers: tonic before the first word
+buy.clippers { grow: true, raised: 1516, blockerEnd: 1617, grown: 1560, spoken: [] }
+
+stdout | tests/tonic-replies/queued.test.ts > buy.clippers: still bald after the wait
+buy.clippers {
+  grow: false,
+  raised: 1516,
+  blockerEnd: 1617,
+  grown: undefined,
+  spoken: [ [ 'G5.01', 1649 ], [ 'G5.02', 1876 ] ]
+}
+
+ ✓ |unit| tests/tonic-replies/queued.test.ts (5 tests) 6488ms
+   ✓ use.hairspray.spray.sal: tonic before the first word  2832ms
+   ✓ use.hairspray.spray.sal: still bald after the wait  1246ms
+   ✓ buy.clippers: tonic before the first word  1320ms
+   ✓ buy.clippers: still bald after the wait  1051ms
+ ✓ |unit| tests/world.flare.light.test.ts (2 tests) 172ms
+ ✓ |unit| tests/shop.flare-order.test.ts (3 tests) 42ms
+ ✓ |unit| tests/shop.gags.test.ts (135 tests) 117377ms
+     ✓ a thing that was not served tonight cannot be used, one that is in the room from the start can, and a refused press changes nothing  882ms
+     ✓ a take of a gag holds the gag's name only when one was asked for, and plays back to the same world  5481ms
+     ✓ gag buy.card: its presses are all taken, its event is raised, and the men's answer is said inside the take  671ms
+     ✓ gag buy.short: its presses are all taken, its event is raised, and the men's answer is said inside the take  3283ms
+     ✓ gag buy.again: its presses are all taken, its event is raised, and the men's answer is said inside the take  1500ms
+     ✓ gag buy.lighter: its presses are all taken, its event is raised, and the men's answer is said inside the take  981ms
+     ✓ gag buy.whiskey_bottle: its presses are all taken, its event is raised, and the men's answer is said inside the take  800ms
+     ✓ gag buy.glass: its presses are all taken, its event is raised, and the men's answer is said inside the take  745ms
+     ✓ gag buy.beer: its presses are all taken, its event is raised, and the men's answer is said inside the take  896ms
+     ✓ gag buy.dice: its presses are all taken, its event is raised, and the men's answer is said inside the take  864ms
+     ✓ gag buy.peanuts: its presses are all taken, its event is raised, and the men's answer is said inside the take  823ms
+     ✓ gag buy.darts: its presses are all taken, its event is raised, and the men's answer is said inside the take  833ms
+     ✓ gag buy.ball: its presses are all taken, its event is raised, and the men's answer is said inside the take  863ms
+     ✓ gag buy.quarters: its presses are all taken, its event is raised, and the men's answer is said inside the take  801ms
+     ✓ gag buy.camera: its presses are all taken, its event is raised, and the men's answer is said inside the take  808ms
+     ✓ gag buy.boombox: its presses are all taken, its event is raised, and the men's answer is said inside the take  758ms
+     ✓ gag buy.hairspray: its presses are all taken, its event is raised, and the men's answer is said inside the take  784ms
+     ✓ gag buy.flare: its presses are all taken, its event is raised, and the men's answer is said inside the take  804ms
+     ✓ gag buy.firecrackers: its presses are all taken, its event is raised, and the men's answer is said inside the take  814ms
+     ✓ gag buy.bottle_rocket: its presses are all taken, its event is raised, and the men's answer is said inside the take  803ms
+     ✓ gag buy.extinguisher: its presses are all taken, its event is raised, and the men's answer is said inside the take  796ms
+     ✓ gag buy.clippers: its presses are all taken, its event is raised, and the men's answer is said inside the take  910ms
+     ✓ gag buy.tonic: its presses are all taken, its event is raised, and the men's answer is said inside the take  768ms
+     ✓ gag use.lighter.flame.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  742ms
+     ✓ gag use.lighter.flame.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take  891ms
+     ✓ gag use.lighter.flame.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take  765ms
+     ✓ gag use.darts.bull: its presses are all taken, its event is raised, and the men's answer is said inside the take  972ms
+     ✓ gag use.darts.hit.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  937ms
+     ✓ gag use.darts.hit.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take  844ms
+     ✓ gag use.darts.hit.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take  825ms
+     ✓ gag use.ball.catch.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take  756ms
+     ✓ gag use.ball.catch.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take  688ms
+     ✓ gag use.ball.head.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  713ms
+     ✓ gag use.ball.hit.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  727ms
+     ✓ gag use.ball.hit.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take  875ms
+     ✓ gag use.ball.hit.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take  707ms
+     ✓ gag use.quarters.hit.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  1011ms
+     ✓ gag use.quarters.hit.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take  1027ms
+     ✓ gag use.quarters.hit.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take  973ms
+     ✓ gag use.camera.shot.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  964ms
+     ✓ gag use.camera.shot.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take  879ms
+     ✓ gag use.camera.shot.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take  799ms
+     ✓ gag use.boombox.play: its presses are all taken, its event is raised, and the men's answer is said inside the take  1157ms
+     ✓ gag use.boombox.stop: its presses are all taken, its event is raised, and the men's answer is said inside the take  1239ms
+     ✓ gag use.hairspray.spray.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  820ms
+     ✓ gag use.hairspray.spray.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take  730ms
+     ✓ gag use.hairspray.spray.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take  706ms
+     ✓ gag use.hairspray.fire: its presses are all taken, its event is raised, and the men's answer is said inside the take  899ms
+     ✓ gag use.hairspray.fire.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  1181ms
+     ✓ gag use.hairspray.fire.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take  1217ms
+     ✓ gag use.hairspray.fire.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take  1253ms
+     ✓ gag use.flare.strike: its presses are all taken, its event is raised, and the men's answer is said inside the take  1508ms
+     ✓ gag use.firecrackers.string: its presses are all taken, its event is raised, and the men's answer is said inside the take  1312ms
+     ✓ gag use.firecrackers.single.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  847ms
+     ✓ gag use.firecrackers.single.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take  917ms
+     ✓ gag use.firecrackers.single.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take  899ms
+     ✓ gag use.bottle_rocket.launch: its presses are all taken, its event is raised, and the men's answer is said inside the take  1047ms
+     ✓ gag use.bottle_rocket.spent: its presses are all taken, its event is raised, and the men's answer is said inside the take  1219ms
+     ✓ gag use.extinguisher.blast.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  1013ms
+     ✓ gag use.extinguisher.blast.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take  855ms
+     ✓ gag use.extinguisher.blast.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take  939ms
+     ✓ gag use.clippers.mullet.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take  1052ms
+     ✓ gag use.clippers.mustache.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take  936ms
+     ✓ gag use.clippers.hair.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take  869ms
+     ✓ gag use.clippers.sides.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  837ms
+     ✓ gag use.clippers.bald.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  984ms
+     ✓ gag use.clippers.newhair.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  1360ms
+     ✓ gag use.clippers.skin.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  832ms
+     ✓ gag use.clippers.skin.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take  1021ms
+     ✓ gag use.clippers.skin.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take  860ms
+     ✓ gag use.tonic.grow.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  795ms
+     ✓ gag use.tonic.grow.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take  1499ms
+     ✓ gag use.tonic.grow.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take  1510ms
+     ✓ gag use.tonic.nothing.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  1264ms
+     ✓ gag use.tonic.nothing.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take  780ms
+     ✓ gag use.tonic.nothing.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take  776ms
+     ✓ gag use.tonic.shuffle: its presses are all taken, its event is raised, and the men's answer is said inside the take  7565ms
+     ✓ gag hands.slap.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  364ms
+     ✓ gag hands.slap.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take  354ms
+     ✓ gag hands.slap.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take  398ms
+     ✓ gag hands.fist.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  372ms
+     ✓ gag hands.fist.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take  479ms
+     ✓ gag hands.fist.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take  391ms
+     ✓ gag hands.pat.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  338ms
+     ✓ gag hands.pat.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take  432ms
+     ✓ gag hands.pat.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take  390ms
+     ✓ gag hands.drink.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  1166ms
+     ✓ gag hands.drink.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take  786ms
+     ✓ gag hands.drink.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take  797ms
+     ✓ gag hands.hair.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take  364ms
+     ✓ gag hands.hair.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take  463ms
+     ✓ gag hands.hair.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  1083ms
+     ✓ gag hands.head.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  544ms
+     ✓ gag hands.jacket.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take  396ms
+     ✓ gag hands.peanut.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  841ms
+     ✓ gag hands.peanut.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take  911ms
+     ✓ gag hands.peanut.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take  950ms
+     ✓ gag hands.cards.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  515ms
+     ✓ gag hands.cards.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take  439ms
+     ✓ gag hands.cards.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take  496ms
+     ✓ gag hands.cash.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  420ms
+     ✓ gag hands.cash.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take  369ms
+     ✓ gag hands.cash.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take  395ms
+     ✓ gag hands.throw.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  1015ms
+     ✓ gag hands.throw.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take  759ms
+     ✓ gag hands.throw.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take  769ms
+     ✓ gag hands.cutter.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  346ms
+     ✓ gag hands.cutter.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take  354ms
+     ✓ gag hands.cutter.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take  353ms
+     ✓ gag hands.grab.cigar.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  331ms
+     ✓ gag hands.grab.toothpick.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take  341ms
+     ✓ gag hands.grab.chain.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take  330ms
+     ✓ gag hands.grab.glass.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  359ms
+     ✓ gag hands.grab.glass.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take  336ms
+     ✓ gag hands.grab.glass.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take  396ms
+     ✓ gag hands.grab.cards.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  375ms
+     ✓ gag hands.grab.cards.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take  345ms
+     ✓ gag hands.grab.cards.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take  334ms
+     ✓ gag hands.grab.money.sal: its presses are all taken, its event is raised, and the men's answer is said inside the take  331ms
+     ✓ gag hands.grab.money.vince: its presses are all taken, its event is raised, and the men's answer is said inside the take  326ms
+     ✓ gag hands.grab.money.donnie: its presses are all taken, its event is raised, and the men's answer is said inside the take  322ms
+     ✓ gag temper.sal.2: its presses are all taken, its event is raised, and the men's answer is said inside the take  429ms
+     ✓ gag temper.vince.2: its presses are all taken, its event is raised, and the men's answer is said inside the take  480ms
+     ✓ gag temper.donnie.2: its presses are all taken, its event is raised, and the men's answer is said inside the take  440ms
+     ✓ gag temper.sal.3: its presses are all taken, its event is raised, and the men's answer is said inside the take  621ms
+     ✓ gag temper.vince.3: its presses are all taken, its event is raised, and the men's answer is said inside the take  1080ms
+     ✓ gag temper.donnie.3: its presses are all taken, its event is raised, and the men's answer is said inside the take  673ms
+     ✓ buy.short: four prices, one refusal, then stake at the keys offer  2546ms
+     ✓ buy.short: four prices, one refusal, then keep at the keys offer  1835ms
+     ✓ buy.short: four prices, one refusal, then leave at the keys offer  1479ms
+ ✓ |unit| tests/shop.quarters-cap.test.ts (32 tests) 141512ms
+     ✓ TWO ROLLS, HEAD AWAY: 18 loose, then 9, the second roll's; so at the next deal; two asks, two debits  11019ms
+     ✓ ONE ROLL, HEAD AWAY: 9 loose, none is sent away  4778ms
+     ✓ TWO ROLLS, HEAD AHEAD: no quarter the head sees goes  4835ms
+     ✓ ONE HELD: a first roll's quarter in the hand is kept, through the next deal; let go in view it stays while seen; unseen and at rest it goes  12784ms
+     ✓ A TOSS, HEAD AWAY (B11064): thrown unseen it is not named while it flies or rolls; at rest it goes, the oldest  5623ms
+     ✓ LET GO UNSEEN (B11064): let go over the felt with the head away, it falls, comes to rest, and goes on the tick after it was named  5286ms
+     ✓ TAKEN AS THE HEAD GOES (B11064): the pinch closes on the tick the head snaps away; it is in the hand, never named, and stays  5765ms
+     ✓ CONTROL: the head away in one tick; the nine oldest are named on N and gone on N+1, no hand names one  3791ms
+     ✓ ONE HAND ON N+1: its quarter is in the hand and the eight others go; let go unseen, it goes once it is at rest  4429ms
+     ✓ BOTH HANDS, A QUARTER EACH, BOTH ON N+1: both are in their hands, the seven others go, no hold of a thing gone  5245ms
+     ✓ BOTH HANDS ON ONE QUARTER, BOTH ON N+1: each hand has what it gets of the same closing in view  8821ms
+     ✓ THE LEFT CLOSES ON N, THE RIGHT ON N+1: the left's is not named at all, the right's stays in its hand  4819ms
+     ✓ THE HEAD BACK ON N+1: none is taken on a tick whose head sees where it lay; the head away again, they go  3952ms
+     ✓ DONNIE'S GATHERING IN VIEW: a quarter that hit him is named and taken while seen, his row names it, and no other quarter goes  4224ms
+     ✓ HIS AND THE CAP'S ON ONE TICK: the head away on the tick of his gathering and back on the next; his goes, the cap's eight stay while seen  4673ms
+     ✓ PENDING REACH: turning away before Donnie touches a hit clears only its neighbours, never the coin he is reaching for  4578ms
+     ✓ A FELT HIT IN HIS REACH, THE HEAD AWAY BEFORE HIS REACH: the cap does not take it before Donnie does; his row names it  4497ms
+     ✓ TAKEN UP AGAIN BEFORE HIS TOUCH: the player's again; Donnie gathers nothing; it stays in the hand; let go unseen it is the cap's  4715ms
+     ✓ HIS TOUCH AND THE PLAYER'S PINCH, IN VIEW, ON THE TICK HIS GATHERING NAMES IT (G): one of them has it; the hand never names a quarter that has left the room  4573ms
+     ✓ HIS TOUCH AND THE PLAYER'S PINCH, IN VIEW, ON THE TICK THE TABLE TAKES IT (G+1): one of them has it; the hand never names a quarter that has left the room  4358ms
+     ✓ HE IS AT A GESTURE OF HIS OWN WHEN IT COMES TO REST: no arm while he is busy; free, one whole approach; his one receipt names it  5424ms
+     ✓ A SECOND QUARTER HITS HIM WHILE HIS ARM IS ON ITS WAY, AND DROPS TO THE FLOOR: the arm is called off that tick; then one whole approach to the first; his one receipt names the first only  6808ms
+     ✓ OUT OF HIS REACH: a quarter that hit Donnie and is not his to gather; he gathers nothing; unseen at rest it is the cap's  4605ms
+     ✓ ON THE FLOOR: a quarter that hit Donnie and is not his to gather; he gathers nothing; unseen at rest it is the cap's  4551ms
+     ✓ A WHOLE HANDFUL ON N+1: the fist closing on the pile on N+1 takes what the same fist takes in view; the named ones it did not take go  7343ms
+
+ Test Files  21 passed (21)
+      Tests  262 passed (262)
+   Start at  15:29:30
+   Duration  146.23s (transform 9.55s, setup 0ms, import 27.06s, tests 370.46s, environment 2ms)
+
+vitest exit=0
+2026-12-21T15:31:57Z free=16489648128 threshold=9663676416
+## agent/gate-B16614

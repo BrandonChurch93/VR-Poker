@@ -1,0 +1,38 @@
+ab5f6c1cc34dbb5866650f4a2404d505b29fa915
+e7de4daf76655595c713f57b373e2c5bed472a5b
+2fb2084325d3d290102f5b715d45ab35b1020eef tests/room.shaders.test.ts
+d9042c502568852280612d170129eb712469689f tests/shop.printpicture.rows.ts
+923214a77e4f3a4657b183b7e4d2e0b6b7cfec47 tools/lib/browser.mjs
+e0b712bcf6494f879366f1f7ba9069d2a3843c00 tools/lib/frozen.mjs
+2a1c7ca0444e4dab749141f51def9b11af460bfb tools/lib/paths.mjs
+dc334f17473b514384bbd27a3f9aa7b4c8f76c41 vite.config.ts
+2026-12-21T15:32:01Z free=16489586688 threshold=9663676416
+
+> vr-poker@0.0.0 test
+> vitest run tests/room.shaders.test.ts
+
+
+ RUN  v4.1.12 <workspace>
+
+stdout | tests/room.shaders.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn
+[room.shaders] tier=rough compiled=142 linked=71 shaderErrors=0 consoleShaderErrors=0 wallRgb=[117,84,60] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls and a developed photo drawn
+[room.shaders] tier=film compiled=216 linked=108 shaderErrors=0 consoleShaderErrors=0 wallRgb=[116,83,59] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ ✓ |browser| tests/room.shaders.test.ts (2 tests) 212482ms
+     ✓ compiles and links every rough room program with walls and a developed photo drawn  30657ms
+     ✓ compiles and links every film room program with walls and a developed photo drawn  181822ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  15:32:03
+   Duration  218.69s (transform 3.29s, setup 0ms, import 5.96s, tests 212.48s, environment 0ms)
+
+M178 exit=0
+2026-12-21T15:35:42Z free=16489639936 threshold=9663676416
+## agent/gate-B16614
