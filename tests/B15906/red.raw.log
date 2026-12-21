@@ -1,0 +1,204 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B15906[39m
+
+[90mstdout[2m | tests/B15906/return-speech.test.ts[2m > [22m[2mmiss then two returns; blocked=false
+[22m[39mB15906 {"shots":[{"at":100,"result":"refused"},{"at":190,"result":"return"},{"at":400,"result":"return"}],"blocked":false,"sibling":false,"asks":["bought.15906","bought.15906.2","bought.15906.3"],"reserved":[],"held":[[],[190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213],[400,401,402,403,404,405,406,407,408,409,410,411,412,413,414,415,416,417,418,419,420,421,422,423]],"flights":[["bought.15906.2","Vince","dartboard",214,226],["bought.15906.3","Vince","dartboard",424,436]],"sounds":[["darts.bounce",100],["catch.palm",190],["darts.board",226],["catch.palm",400],["darts.board",436]],"dispatch":[{"event":"use.darts.hit.vince","man":"Vince","moment":"G3.m04","raisedTick":100,"dispatchedTick":100,"givenTick":101},{"event":"use.darts.hit.vince","man":"Vince","moment":"G3.m04","raisedTick":190,"dispatchedTick":190,"givenTick":191},{"event":"temper.vince.2","man":"Vince","moment":"H2.m03","raisedTick":190,"dispatchedTick":190,"givenTick":191},{"event":"use.darts.hit.vince","man":"Vince","moment":"G3.m04","raisedTick":400,"dispatchedTick":400,"givenTick":401}],"told":[[101,100,1],[191,190,0],[401,400,0]],"tokens":[true,true,true],"levels":[1,2,3],"own":[null,null,null],"dodge":true,"queue":[101,144,44],"said":[["line","B12.22",0,12,42,1],["line","G3.05",100,145,175,62],["act","G3.05",190,191,191,80],["line","H2.04",190,310,340,80],["act","G3.05",400,401,401,143]]}
+
+[90mstdout[2m | tests/B15906/return-speech.test.ts[2m > [22m[2mmiss then two returns; blocked=true
+[22m[39mB15906 {"shots":[{"at":100,"result":"refused"},{"at":190,"result":"return"},{"at":400,"result":"return"}],"blocked":true,"sibling":false,"asks":["bought.15906","bought.15906.2","bought.15906.3"],"reserved":[],"held":[[],[190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213],[400,401,402,403,404,405,406,407,408,409,410,411,412,413,414,415,416,417,418,419,420,421,422,423]],"flights":[["bought.15906.2","Vince","dartboard",214,226],["bought.15906.3","Vince","dartboard",424,436]],"sounds":[["darts.bounce",100],["catch.palm",190],["darts.board",226],["catch.palm",400],["darts.board",436]],"dispatch":[{"event":"use.darts.hit.vince","man":"Vince","moment":"G3.m04","raisedTick":100,"dispatchedTick":100,"givenTick":101},{"event":"use.darts.hit.vince","man":"Vince","moment":"G3.m04","raisedTick":190,"dispatchedTick":190,"givenTick":191},{"event":"temper.vince.2","man":"Vince","moment":"H2.m03","raisedTick":190,"dispatchedTick":190,"givenTick":191},{"event":"use.darts.hit.vince","man":"Vince","moment":"G3.m04","raisedTick":400,"dispatchedTick":400,"givenTick":401}],"told":[[101,100,1],[191,190,0],[401,400,0]],"tokens":[true,true,true],"levels":[1,2,3],"own":[null,null,null],"dodge":true,"queue":[101,311,211],"said":[["line","B12.22",0,12,312,1],["line","G3.05",100,312,342,2],["act","G3.05",190,312,312,3],["line","H2.04",190,402,432,3],["act","G3.05",400,402,402,4]]}
+
+[90mstdout[2m | tests/B15906/return-speech.test.ts[2m > [22m[2msecond miss earns H2 instead; third miss still earns the empty-hand block
+[22m[39mB15906 {"shots":[{"at":100,"result":"refused"},{"at":190,"result":"reserved"},{"at":400,"result":"refused"}],"blocked":false,"sibling":false,"asks":["bought.15906","bought.15906.3"],"reserved":[],"held":[[],[],[]],"flights":[],"sounds":[["darts.bounce",100],["darts.bounce",190],["darts.bounce",400]],"dispatch":[{"event":"use.darts.hit.vince","man":"Vince","moment":"G3.m04","raisedTick":100,"dispatchedTick":100,"givenTick":101},{"event":"use.darts.hit.vince","man":"Vince","moment":"G3.m04","raisedTick":190,"dispatchedTick":190,"givenTick":191},{"event":"temper.vince.2","man":"Vince","moment":"H2.m03","raisedTick":190,"dispatchedTick":190,"givenTick":191},{"event":"use.darts.hit.vince","man":"Vince","moment":"G3.m04","raisedTick":400,"dispatchedTick":400,"givenTick":401}],"told":[[101,100,1],[191,190,0],[401,400,0]],"tokens":[true,true,true],"levels":[1,2,3],"own":[null,null,null],"dodge":true,"queue":[101,144,44],"said":[["line","B12.22",0,12,42,1],["line","G3.05",100,145,175,62],["act","G3.05",190,191,191,80],["line","H2.04",190,310,340,80],["act","G3.05",400,401,401,143]]}
+
+[90mstdout[2m | tests/B15906/return-speech.test.ts[2m > [22m[2mreserved decision alone has no return and spends neither token
+[22m[39mB15906 {"shots":[{"at":100,"result":"reserved"}],"blocked":false,"sibling":false,"asks":[],"reserved":[],"held":[[]],"flights":[],"sounds":[["darts.bounce",100]],"dispatch":[{"event":"use.darts.hit.vince","man":"Vince","moment":"G3.m04","raisedTick":100,"dispatchedTick":100,"givenTick":101}],"told":[[101,100,1]],"tokens":[true],"levels":[1],"own":[null],"dodge":false,"queue":[101,144,44],"said":[["line","B12.22",0,12,42,1],["line","G3.05",100,145,175,62]]}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B15906/return-speech.test.ts[2m > [22mmiss then two returns; blocked=false[32m 110[2mms[22m[39m
+[31m   → expected [ 'line', 'B12.22', +0, 12, 42 ] to deeply equal [ 'line', 'B12.22', +0, +0, 30 ][39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B15906/return-speech.test.ts[2m > [22mmiss then two returns; blocked=true[32m 53[2mms[22m[39m
+[31m   → expected [ 'line', 'B12.22', +0, 12, 312 ] to deeply equal [ 'line', 'B12.22', +0, +0, 300 ][39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B15906/return-speech.test.ts[2m > [22msecond miss earns H2 instead; third miss still earns the empty-hand block[32m 41[2mms[22m[39m
+[31m   → expected [ 'line', 'B12.22', +0, 12, 42 ] to deeply equal [ 'line', 'B12.22', +0, +0, 30 ][39m
+[90mstdout[2m | tests/B15906/return-speech.test.ts[2m > [22m[2mthe second hand's debounced bounce cannot veto the real catch
+[22m[39mB15906 {"shots":[{"at":190,"result":"return"},{"at":190,"result":"second"}],"blocked":false,"sibling":false,"asks":["bought.15906"],"reserved":["bought.15906.2"],"held":[[190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213],[]],"flights":[["bought.15906","Vince","dartboard",214,226]],"sounds":[["catch.palm",190],["darts.bounce",190],["darts.board",226]],"dispatch":[{"event":"use.darts.hit.vince","man":"Vince","moment":"G3.m04","raisedTick":190,"dispatchedTick":190,"givenTick":191}],"told":[[191,190,1]],"tokens":[true],"levels":[1],"own":[null],"dodge":false,"queue":[191,234,44],"said":[["line","B12.22",0,12,42,1],["line","G3.05",190,235,265,152]]}
+
+[90mstdout[2m | tests/B15906/return-speech.test.ts[2m > [22m[2man identical stamped scripted sibling still sets off its own words
+[22m[39mB15906 {"shots":[{"at":100,"result":"refused"}],"blocked":false,"sibling":true,"asks":["bought.15906"],"reserved":[],"held":[[]],"flights":[],"sounds":[["darts.bounce",100]],"dispatch":[{"event":"use.darts.hit.vince","man":"Vince","moment":"G3.m04","raisedTick":100,"dispatchedTick":100,"givenTick":101}],"told":[[101,100,1],[101,100,1]],"tokens":[true],"levels":[1],"own":[null],"dodge":false,"queue":[101,144,44],"said":[["line","B12.22",0,12,42,1],["line","G3.05",100,145,175,62],["act","G3.05",100,145,145,63]]}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B15906/return-speech.test.ts[2m > [22mreserved decision alone has no return and spends neither token[32m 35[2mms[22m[39m
+[31m   → expected [ 'line', 'B12.22', +0, 12, 42 ] to deeply equal [ 'line', 'B12.22', +0, +0, 30 ][39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B15906/return-speech.test.ts[2m > [22mthe second hand's debounced bounce cannot veto the real catch[32m 34[2mms[22m[39m
+[31m   → expected [ 'line', 'B12.22', +0, 12, 42 ] to deeply equal [ 'line', 'B12.22', +0, +0, 30 ][39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B15906/return-speech.test.ts[2m > [22man identical stamped scripted sibling still sets off its own words[32m 25[2mms[22m[39m
+[31m   → expected [ 'line', 'B12.22', +0, 12, 42 ] to deeply equal [ 'line', 'B12.22', +0, +0, 30 ][39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 6 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15906/return-speech.test.ts[2m > [22mmiss then two returns; blocked=false
+[31m[1mAssertionError[22m: expected [ 'line', 'B12.22', +0, 12, 42 ] to deeply equal [ 'line', 'B12.22', +0, +0, 30 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "line",[22m
+[2m    "B12.22",[22m
+[2m    0,[22m
+[32m-   0,[39m
+[32m-   30,[39m
+[31m+   12,[39m
+[31m+   42,[39m
+[2m  ][22m
+
+[36m [2m❯[22m observe tests/B15906/return-speech.test.ts:[2m125:31[22m[39m
+    [90m123|[39m     ? [["catch.palm", s.at], ["darts.board", s.at + 36]] : [["darts.bo…
+    [90m124|[39m     [33m.[39m[34msort[39m((a[33m,[39m b) [33m=>[39m [33mNumber[39m(a[[34m1[39m]) [33m-[39m [33mNumber[39m(b[[34m1[39m])))[33m;[39m
+    [90m125|[39m   expect(said[0].slice(0, 5)).toEqual(["line", "B12.22", 0, 0, blocked…
+    [90m   |[39m                               [31m^[39m
+    [90m126|[39m   [35mif[39m (contacts[33m.[39mlength [33m===[39m [34m3[39m) {
+    [90m127|[39m     [34mexpect[39m(engine[33m.[39mtemper[33m.[39mvinceDodgingThisHand)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+[90m [2m❯[22m tests/B15906/return-speech.test.ts:[2m135:13[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15906/return-speech.test.ts[2m > [22mmiss then two returns; blocked=true
+[31m[1mAssertionError[22m: expected [ 'line', 'B12.22', +0, 12, 312 ] to deeply equal [ 'line', 'B12.22', +0, +0, 300 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "line",[22m
+[2m    "B12.22",[22m
+[2m    0,[22m
+[32m-   0,[39m
+[32m-   300,[39m
+[31m+   12,[39m
+[31m+   312,[39m
+[2m  ][22m
+
+[36m [2m❯[22m observe tests/B15906/return-speech.test.ts:[2m125:31[22m[39m
+    [90m123|[39m     ? [["catch.palm", s.at], ["darts.board", s.at + 36]] : [["darts.bo…
+    [90m124|[39m     [33m.[39m[34msort[39m((a[33m,[39m b) [33m=>[39m [33mNumber[39m(a[[34m1[39m]) [33m-[39m [33mNumber[39m(b[[34m1[39m])))[33m;[39m
+    [90m125|[39m   expect(said[0].slice(0, 5)).toEqual(["line", "B12.22", 0, 0, blocked…
+    [90m   |[39m                               [31m^[39m
+    [90m126|[39m   [35mif[39m (contacts[33m.[39mlength [33m===[39m [34m3[39m) {
+    [90m127|[39m     [34mexpect[39m(engine[33m.[39mtemper[33m.[39mvinceDodgingThisHand)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+[90m [2m❯[22m tests/B15906/return-speech.test.ts:[2m135:13[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15906/return-speech.test.ts[2m > [22msecond miss earns H2 instead; third miss still earns the empty-hand block
+[31m[1mAssertionError[22m: expected [ 'line', 'B12.22', +0, 12, 42 ] to deeply equal [ 'line', 'B12.22', +0, +0, 30 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "line",[22m
+[2m    "B12.22",[22m
+[2m    0,[22m
+[32m-   0,[39m
+[32m-   30,[39m
+[31m+   12,[39m
+[31m+   42,[39m
+[2m  ][22m
+
+[36m [2m❯[22m observe tests/B15906/return-speech.test.ts:[2m125:31[22m[39m
+    [90m123|[39m     ? [["catch.palm", s.at], ["darts.board", s.at + 36]] : [["darts.bo…
+    [90m124|[39m     [33m.[39m[34msort[39m((a[33m,[39m b) [33m=>[39m [33mNumber[39m(a[[34m1[39m]) [33m-[39m [33mNumber[39m(b[[34m1[39m])))[33m;[39m
+    [90m125|[39m   expect(said[0].slice(0, 5)).toEqual(["line", "B12.22", 0, 0, blocked…
+    [90m   |[39m                               [31m^[39m
+    [90m126|[39m   [35mif[39m (contacts[33m.[39mlength [33m===[39m [34m3[39m) {
+    [90m127|[39m     [34mexpect[39m(engine[33m.[39mtemper[33m.[39mvinceDodgingThisHand)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+[90m [2m❯[22m tests/B15906/return-speech.test.ts:[2m147:13[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15906/return-speech.test.ts[2m > [22mreserved decision alone has no return and spends neither token
+[31m[1mAssertionError[22m: expected [ 'line', 'B12.22', +0, 12, 42 ] to deeply equal [ 'line', 'B12.22', +0, +0, 30 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "line",[22m
+[2m    "B12.22",[22m
+[2m    0,[22m
+[32m-   0,[39m
+[32m-   30,[39m
+[31m+   12,[39m
+[31m+   42,[39m
+[2m  ][22m
+
+[36m [2m❯[22m observe tests/B15906/return-speech.test.ts:[2m125:31[22m[39m
+    [90m123|[39m     ? [["catch.palm", s.at], ["darts.board", s.at + 36]] : [["darts.bo…
+    [90m124|[39m     [33m.[39m[34msort[39m((a[33m,[39m b) [33m=>[39m [33mNumber[39m(a[[34m1[39m]) [33m-[39m [33mNumber[39m(b[[34m1[39m])))[33m;[39m
+    [90m125|[39m   expect(said[0].slice(0, 5)).toEqual(["line", "B12.22", 0, 0, blocked…
+    [90m   |[39m                               [31m^[39m
+    [90m126|[39m   [35mif[39m (contacts[33m.[39mlength [33m===[39m [34m3[39m) {
+    [90m127|[39m     [34mexpect[39m(engine[33m.[39mtemper[33m.[39mvinceDodgingThisHand)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+[90m [2m❯[22m tests/B15906/return-speech.test.ts:[2m157:13[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15906/return-speech.test.ts[2m > [22mthe second hand's debounced bounce cannot veto the real catch
+[31m[1mAssertionError[22m: expected [ 'line', 'B12.22', +0, 12, 42 ] to deeply equal [ 'line', 'B12.22', +0, +0, 30 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "line",[22m
+[2m    "B12.22",[22m
+[2m    0,[22m
+[32m-   0,[39m
+[32m-   30,[39m
+[31m+   12,[39m
+[31m+   42,[39m
+[2m  ][22m
+
+[36m [2m❯[22m observe tests/B15906/return-speech.test.ts:[2m125:31[22m[39m
+    [90m123|[39m     ? [["catch.palm", s.at], ["darts.board", s.at + 36]] : [["darts.bo…
+    [90m124|[39m     [33m.[39m[34msort[39m((a[33m,[39m b) [33m=>[39m [33mNumber[39m(a[[34m1[39m]) [33m-[39m [33mNumber[39m(b[[34m1[39m])))[33m;[39m
+    [90m125|[39m   expect(said[0].slice(0, 5)).toEqual(["line", "B12.22", 0, 0, blocked…
+    [90m   |[39m                               [31m^[39m
+    [90m126|[39m   [35mif[39m (contacts[33m.[39mlength [33m===[39m [34m3[39m) {
+    [90m127|[39m     [34mexpect[39m(engine[33m.[39mtemper[33m.[39mvinceDodgingThisHand)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+[90m [2m❯[22m tests/B15906/return-speech.test.ts:[2m164:13[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15906/return-speech.test.ts[2m > [22man identical stamped scripted sibling still sets off its own words
+[31m[1mAssertionError[22m: expected [ 'line', 'B12.22', +0, 12, 42 ] to deeply equal [ 'line', 'B12.22', +0, +0, 30 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "line",[22m
+[2m    "B12.22",[22m
+[2m    0,[22m
+[32m-   0,[39m
+[32m-   30,[39m
+[31m+   12,[39m
+[31m+   42,[39m
+[2m  ][22m
+
+[36m [2m❯[22m observe tests/B15906/return-speech.test.ts:[2m125:31[22m[39m
+    [90m123|[39m     ? [["catch.palm", s.at], ["darts.board", s.at + 36]] : [["darts.bo…
+    [90m124|[39m     [33m.[39m[34msort[39m((a[33m,[39m b) [33m=>[39m [33mNumber[39m(a[[34m1[39m]) [33m-[39m [33mNumber[39m(b[[34m1[39m])))[33m;[39m
+    [90m125|[39m   expect(said[0].slice(0, 5)).toEqual(["line", "B12.22", 0, 0, blocked…
+    [90m   |[39m                               [31m^[39m
+    [90m126|[39m   [35mif[39m (contacts[33m.[39mlength [33m===[39m [34m3[39m) {
+    [90m127|[39m     [34mexpect[39m(engine[33m.[39mtemper[33m.[39mvinceDodgingThisHand)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+[90m [2m❯[22m tests/B15906/return-speech.test.ts:[2m170:13[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m6 failed[39m[22m[90m (6)[39m
+[2m   Start at [22m 07:49:40
+[2m   Duration [22m 3.74s[2m (transform 2.58s, setup 0ms, import 3.26s, tests 301ms, environment 0ms)[22m
+
