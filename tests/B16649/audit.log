@@ -1,0 +1,36 @@
+B16649 start 3/3 data-only audit 30s cap 60s 5GiB+128MiB
+Mon Dec 21 15:44:29 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 12585922560 13541879808  49% /
+card fan fan 259 161 verified
+single card card 213 151 verified
+banded stack stack 213 151 verified
+roll roll 207 144 verified
+whiskey glass glass 241 160 verified
+whiskey bottle whiskey_bottle 261 168 verified
+beer bottle beer_bottle 250 162 verified
+bottle opener bottle_opener 206 144 verified
+lighter lighter 206 144 verified
+peanut peanut 206 144 verified
+dice die 206 144 verified
+car keys keys 206 144 verified
+lamp chain lamp_chain 374 29 verified
+ranking card ranking_card 213 151 verified
+house card house_card 213 151 verified
+cigar cigar 206 144 verified
+cigar cutter cigar_cutter 206 144 verified
+ticks 3886
+ticksHeld 2436
+deepestMm 3.89
+thumbFromSeatMm 7.333
+restFromAimMm 0
+blendTicks 7
+handsClearMm 36.707
+headClearMm 249.1
+underFeltMm 0
+0ad8679c4e8155964a9cb9626859c0b0396295621aeea2ec27636de2b0aa9394  -
+15
+audit exit 0
+Mon Dec 21 15:44:30 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 12585926656 13541875712  49% /

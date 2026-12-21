@@ -1,0 +1,35 @@
+B16649 start 2/3 hands est 60s cutoff 120s floor 5GiB growth 256MiB
+Mon Dec 21 15:44:08 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 12572127232 13555675136  49% /
+
+> vr-poker@0.0.0 hands
+> tsx tools/lib/gate-hands.ts --out out/work/B16649/hands.json
+
+PASS  card fan: {"seed":4,"side":"right","ticks":259,"ticksHeld":161,"ticksRaised":97,"heldIn":"card fan","cardsMeasured":805,"cardsReturned":5,"worstAt":1163,"padGapMm":7.333,"seatGapMm":0,"handsClearMm":36.707,"headClearMm":331.427,"underFeltMm":0,"lagAfterMm":0,"deepestMm":2.47,"thumbFromSeatMm":7.333,"blendTicks":7,"restFromAimMm":0}
+PASS  single card: {"benchSize":"64 x 0.8 mm, the table's own","ticks":213,"ticksHeld":151,"heldIn":"single card","deepestMm":1.85,"thumbFromSeatMm":6.66,"blendTicks":6,"restFromAimMm":0,"underFeltMm":0,"handsClearMm":127.6,"headClearMm":354.8,"lagAfterMm":0}
+PASS  banded stack: {"benchSize":"63 x 6.0 mm, the table's own","ticks":213,"ticksHeld":151,"heldIn":"banded stack","deepestMm":-0.01,"thumbFromSeatMm":0.14,"blendTicks":6,"restFromAimMm":0,"underFeltMm":-3.752,"handsClearMm":132.3,"headClearMm":371.8,"lagAfterMm":0}
+PASS  roll: {"benchSize":"54 x 54.0 mm, the table's own","ticks":207,"ticksHeld":144,"heldIn":"roll","deepestMm":0,"thumbFromSeatMm":6.23,"blendTicks":6,"restFromAimMm":0,"underFeltMm":-2,"handsClearMm":141.2,"headClearMm":349.7,"lagAfterMm":0}
+PASS  whiskey glass: {"benchSize":"78 x 85.0 mm, the table's own","ticks":241,"ticksHeld":160,"heldIn":"whiskey glass","deepestMm":-0.04,"thumbFromSeatMm":3.95,"blendTicks":6,"restFromAimMm":0,"underFeltMm":-2,"handsClearMm":133.6,"headClearMm":347.1,"lagAfterMm":0}
+PASS  whiskey bottle: {"benchSize":"92 x 280.0 mm, the table's own","ticks":261,"ticksHeld":168,"heldIn":"whiskey bottle","deepestMm":-0.04,"thumbFromSeatMm":2.48,"blendTicks":6,"restFromAimMm":0,"underFeltMm":-17,"handsClearMm":135.3,"headClearMm":327.7,"lagAfterMm":0}
+PASS  beer bottle: {"benchSize":"60 x 230.0 mm, the table's own","ticks":250,"ticksHeld":162,"heldIn":"beer bottle","deepestMm":-0.09,"thumbFromSeatMm":1.86,"blendTicks":6,"restFromAimMm":0,"underFeltMm":-17,"handsClearMm":132.8,"headClearMm":340.3,"lagAfterMm":0}
+PASS  bottle opener: {"benchSize":"30 x 4.0 mm, the table's own","ticks":206,"ticksHeld":144,"heldIn":"bottle opener","deepestMm":2,"thumbFromSeatMm":0,"blendTicks":6,"restFromAimMm":0,"underFeltMm":0,"handsClearMm":101.1,"headClearMm":342.9,"lagAfterMm":0}
+PASS  lighter: {"benchSize":"13 x 69.4 mm, the table's own","ticks":206,"ticksHeld":144,"heldIn":"lighter","deepestMm":0.97,"thumbFromSeatMm":0,"blendTicks":6,"restFromAimMm":0,"underFeltMm":-30.327,"handsClearMm":141.3,"headClearMm":342.9,"lagAfterMm":0}
+PASS  peanut: {"benchSize":"16 x 12.0 mm, the table's own","ticks":206,"ticksHeld":144,"heldIn":"peanut","deepestMm":1.31,"thumbFromSeatMm":0,"blendTicks":6,"restFromAimMm":0,"underFeltMm":0,"handsClearMm":122,"headClearMm":342.9,"lagAfterMm":0}
+PASS  dice: {"benchSize":"16 x 16.0 mm, the table's own","ticks":206,"ticksHeld":144,"heldIn":"dice","deepestMm":0.77,"thumbFromSeatMm":0,"blendTicks":6,"restFromAimMm":0,"underFeltMm":0,"handsClearMm":122.2,"headClearMm":342.9,"lagAfterMm":0}
+PASS  car keys: {"benchSize":"90 x 8.0 mm, the table's own","ticks":206,"ticksHeld":144,"heldIn":"car keys","deepestMm":0,"thumbFromSeatMm":0,"blendTicks":6,"restFromAimMm":0,"underFeltMm":-9.866,"handsClearMm":131.3,"headClearMm":371.7,"lagAfterMm":0}
+PASS  lamp chain: {"seed":2,"side":"right","ticks":374,"ticksHeld":29,"heldIn":"lamp chain","pullMm":55,"pulls":1,"gripErrorMm":0,"indexGapMm":0,"pending":"unchanged","released":true,"handsClearMm":114.064,"headClearMm":249.1,"underFeltMm":-45.623,"deepestMm":0.034,"thumbFromSeatMm":0.013,"blendTicks":6,"restFromAimMm":0}
+PASS  ranking card: {"benchSize":"105 x 0.8 mm, the table's own","ticks":213,"ticksHeld":151,"heldIn":"ranking card","deepestMm":1.74,"thumbFromSeatMm":0,"blendTicks":6,"restFromAimMm":0,"underFeltMm":0,"handsClearMm":107.6,"headClearMm":367.7,"lagAfterMm":0}
+PASS  house card: {"benchSize":"125 x 1.0 mm, the table's own","ticks":213,"ticksHeld":151,"heldIn":"house card","deepestMm":1.77,"thumbFromSeatMm":0,"blendTicks":6,"restFromAimMm":0,"underFeltMm":0,"handsClearMm":109.8,"headClearMm":367.9,"lagAfterMm":0}
+PASS  cigar: {"benchSize":"18 x 18.0 mm, the table's own","ticks":206,"ticksHeld":144,"heldIn":"cigar","deepestMm":0.61,"thumbFromSeatMm":0,"blendTicks":6,"restFromAimMm":0,"underFeltMm":0,"handsClearMm":122.3,"headClearMm":342.8,"lagAfterMm":0}
+PASS  cigar cutter: {"benchSize":"30 x 6.0 mm, the table's own","ticks":206,"ticksHeld":144,"heldIn":"cigar cutter","deepestMm":3.89,"thumbFromSeatMm":0,"blendTicks":6,"restFromAimMm":0,"underFeltMm":0,"handsClearMm":123.3,"headClearMm":342.8,"lagAfterMm":0}
+
+real	0m10.001s
+user	0m15.849s
+sys	0m0.837s
+exit 0
+clean
+56da294706bf96b7ef3cbc2cc2ed7ec0c5b0c184fc194e661229c2bd77f39bf4  out/work/B16649/hands.json
+Mon Dec 21 15:44:18 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 12584919040 13542883328  49% /

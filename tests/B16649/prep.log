@@ -1,0 +1,66 @@
+B16649 start 1/3 setup est 120s cutoff 240s floor 5 GiB growth 2 GiB
+Mon Dec 21 15:43:58 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11701465088 14426337280  45% /
+Preparing worktree (detached HEAD 2e602d670)
+HEAD is now at 2e602d670 Anchor the dartboard sound to the landing of the returned dart
+2e602d67086cfc51983c3cb6ac78d2d198446e10
+f7cad0d3da7551aebf0d761c7385950d7df31d36
+parent cdd8bd4759f33b8b97aa5d47029f3ef6d461dfaa
+parent 93c72d4b7ee899066456d27a9d1af3d373297635
+040000 tree 610f1c1c50c24ab6bd045a2c91a2388fb961e3d6	config
+040000 tree 36126f62b77ddde4c0d78d257e7be4cc1716c721	public
+040000 tree 392a6a1fded9d7e8b7176278505237823fb9b70a	script
+040000 tree a6d8c91c03b579b80fe2a5cec7fc12c6b69be006	sound
+040000 tree 56d726603583d0e2bebe5ffd5ae22ebc3001f9a5	src
+040000 tree ba0582e4dc1fcbe6004b330787a95ed7bfe2f61c	tools
+100644 blob 841b22884a039c2b6c726156057367c02434f6a5	package.json
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+100644 blob 311fe9aedbe1735f976057892739a223459a5644	package-lock.json
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+100644 blob 50680b2088df4a6293fa983116fd0d201338a240	tsconfig.json
+26542583f40edb08c0f2e0e94d8dc9980ca6dd57b7709e2a46772243ec5f8a8b  tsconfig.json
+100644 blob b2077195d72d81baffd66a6463069b2027861456	config/showcase.json
+3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591  config/showcase.json
+100644 blob dabda8cbbfe1c3e9ba0922d62e22d6d7b62bc63e	tools/lib/gate-hands.ts
+b88888fd9e512406b370765655e062a53982b1e3c56aef666f71d09bc39037d4  tools/lib/gate-hands.ts
+100644 blob e74a00a7090bae70b3c9edcea263fee698095cf9	tools/lib/grip-routes.ts
+8c956a08882873d8f0d6755d9c7d7e4184d362dd40cd5fdfa61c791791a083d0  tools/lib/grip-routes.ts
+100644 blob eb35f12d5af39207594938bb81a098a4713dad13	tools/lib/gate3.mjs
+c2b60050dc0c2a44542101c174b1eea1c058559153c838b2e135ed8b2faa48ed  tools/lib/gate3.mjs
+100644 blob a0629d8bde617d2f7db59097efdb14af5da58a36	src/hands/bench.ts
+e8dc0f000157f9243f29f1ad1d2707435036dfcc171af596483c4feeda6d9ccc  src/hands/bench.ts
+100644 blob c16b9465fbb08a8286a41ae886de28a3d66f87d9	src/hands/grips.ts
+6171028cc7edfe709908ba68ddc2ba920a5266f65e0e1d9018ca8eae93f7c4c8  src/hands/grips.ts
+100644 blob 3db5da1427ecc6a6eb9e976112cfccb6fefe9abd	src/hands/system.ts
+61a4554dcc7f575eb4302cc8b709ac69242f363f0be249e174954bf42cba2a70  src/hands/system.ts
+100644 blob ed24e2c78f368e8028f8bffe2d8fa5c5d337bc8c	src/hands/table-port.ts
+9fab52b442fba9e1b56512c3cb4e67225217e50526b799835edb7e61e76a3984  src/hands/table-port.ts
+100644 blob e11b21d88d0fa654d79fc06126fab0453bd97af7	src/hands/port.ts
+e5768e32178a7630f699d62be83f6ef5e72c6b2b4561327c8d06f6890431fe71  src/hands/port.ts
+100644 blob 89d77925774aa353d87a1c93d3622066824a2a44	src/hands/fake-table.ts
+7a82285172083a540a50d37f70b630c8ddfd3e309584ca99ceffcd988bb4877d  src/hands/fake-table.ts
+100644 blob 78cd9070ff6031a28ab79301e969ecd89da4fbac	src/hands/skeleton.ts
+d2d7a5994efa40e21534b967e29d9db59be9d91ce78b6ba182e889786ffd2982  src/hands/skeleton.ts
+100644 blob 78dc64d82c20c9fa58f1e6266d052d47eae6d415	src/hands/player-script.ts
+62f18fe968883b1767033d43c3e7edf5d072f17d21200f34b93503ac4d1c9d07  src/hands/player-script.ts
+100644 blob 2f3ca3395079d7fe9260bb5ddf78fc1313da926e	src/hands/sources/mouse.ts
+9eb6d25aebce7b94791df3e72a28fae789c137231ed8e9925604f128020c1c6b  src/hands/sources/mouse.ts
+100644 blob 8cf8f72c5812d2cbe96bf474bafde28c5576cf6f	src/hands/sources/scripted.ts
+fa43b78ea4be1a5142168408ad9995d25dcea8a5f047cb6ac54f37d700573094  src/hands/sources/scripted.ts
+100644 blob bf7f5b8dad936078f844f1ad27a1dc51e2bf141a	src/core/config.ts
+9c87a5435fbed70a3d524e72e7f0677a12472937c8d8cb4334e913dd2f40d952  src/core/config.ts
+100644 blob a4c4a23b9807fba111188973a0bf924b23e80ded	src/core/world.ts
+170d0c7bd05d028c4c84d4160aaff14ecec4b47f959a0237a87ed5084ab99464  src/core/world.ts
+100644 blob 113c4f418d9a1e0a7fcaa6d50b2417c455076a61	src/scenes/table/index.ts
+beede2ba26fd097c8e9eb95d6cb2845c956e8bc7bec97940de98550bd4f8c280  src/scenes/table/index.ts
+100644 blob 40dff6da2aedaf954dab5c80d5f99b3717817e6c	src/scenes/table/kinds.ts
+3a9af660b382a37df7599f14174096c883c8af0659b74bad8c7cfbe66035d469  src/scenes/table/kinds.ts
+15
+v20.20.2
+10.8.2
+12:    "hands": "tsx tools/lib/gate-hands.ts",
+clean
+Mon Dec 21 15:44:05 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 12572012544 13555789824  49% /
