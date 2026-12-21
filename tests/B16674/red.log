@@ -1,0 +1,162 @@
+B16674 #2 red estimate 45/90 s +1 GiB reserve 5 GiB
+2026-12-21T08:57:42,922988102-07:00
+7bf8476e1962bc974e06a40e182510330d70ed0d
+33e198212e7cccec4aea525d45dd9b4aaf2982606c05854250b166701a8890b3  tests/B16674/clock.test.ts
+25fc64855c2b48e92dd918294307db75346d3e5d08fea8a694414a9e84d5db62  src/scenes/table/guide-lift.ts
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 14791606272 11336196096  57% /
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16674/clock.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/joined74
+
+ ❯  unit  tests/B16674/clock.test.ts (8 tests | 8 failed) 22ms
+   × house_card honors each minimum in order 80/131/80 10ms
+   × house_card honors each minimum in order 131/80/131 1ms
+   × house_card isolates returned arrays and recomputes changed geometry and the speed floor 3ms
+   × house_card schedules and samples the same return after an independent longer request 3ms
+   × ranking_card honors each minimum in order 80/131/80 1ms
+   × ranking_card honors each minimum in order 131/80/131 1ms
+   × ranking_card isolates returned arrays and recomputes changed geometry and the speed floor 1ms
+   × ranking_card schedules and samples the same return after an independent longer request 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/B16674/clock.test.ts > house_card honors each minimum in order 80/131/80
+ FAIL   unit  tests/B16674/clock.test.ts > ranking_card honors each minimum in order 80/131/80
+AssertionError: expected [ 80, 80, 80 ] to deeply equal [ 80, 131, 80 ]
+
+- Expected
++ Received
+
+  [
+    80,
+-   131,
++   80,
+    80,
+  ]
+
+ ❯ tests/B16674/clock.test.ts:30:39
+     28|       const before = structuredClone(card);
+     29|       const lifts = times.map(min => guideLift(card, [...at], [...hand…
+     30|       expect(lifts.map(l => l.ticks)).toEqual(times);
+       |                                       ^
+     31|       lifts.forEach((lift, i) => {
+     32|         expect(lift.points.length).toBeGreaterThan(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL   unit  tests/B16674/clock.test.ts > house_card honors each minimum in order 131/80/131
+ FAIL   unit  tests/B16674/clock.test.ts > ranking_card honors each minimum in order 131/80/131
+AssertionError: expected [ 131, 131, 131 ] to deeply equal [ 131, 80, 131 ]
+
+- Expected
++ Received
+
+  [
+    131,
+-   80,
++   131,
+    131,
+  ]
+
+ ❯ tests/B16674/clock.test.ts:30:39
+     28|       const before = structuredClone(card);
+     29|       const lifts = times.map(min => guideLift(card, [...at], [...hand…
+     30|       expect(lifts.map(l => l.ticks)).toEqual(times);
+       |                                       ^
+     31|       lifts.forEach((lift, i) => {
+     32|         expect(lift.points.length).toBeGreaterThan(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL   unit  tests/B16674/clock.test.ts > house_card isolates returned arrays and recomputes changed geometry and the speed floor
+AssertionError: expected { kind: 'house_card', …(5) } to deeply equal { kind: 'house_card', …(5) }
+
+- Expected
++ Received
+
+@@ -15,11 +15,11 @@
+      [
+        -1.02,
+        -1.749,
+      ],
+      [
+-       -0.28238382400957807,
++       0.7176161759904219,
+        -0.666570885174283,
+      ],
+      [
+        -0.25493956324094125,
+        -0.6314578997429279,
+
+ ❯ tests/B16674/clock.test.ts:54:42
+     52|     expect(a.ticks).toBeGreaterThan(1);
+     53|     a.points[1][0] += 1;
+     54|     expect(guideLift(card, at, hand, 1)).toEqual(snapshot);
+       |                                          ^
+     55|     const moved: Vec3 = [hand[0], hand[1] - .12, hand[2]];
+     56|     const b = guideLift(card, moved, hand, 1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL   unit  tests/B16674/clock.test.ts > house_card schedules and samples the same return after an independent longer request
+ FAIL   unit  tests/B16674/clock.test.ts > ranking_card schedules and samples the same return after an independent longer request
+AssertionError: expected 94 to be 57 // Object.is equality
+
+- Expected
++ Received
+
+- 57
++ 94
+
+ ❯ tests/B16674/clock.test.ts:75:30
+     73|     guideLift(card, at, hand, leave + 37);
+     74|     expect(bringBackStrays(things, 0, clock)).toEqual([kind]);
+     75|     expect(card.data.pathT0).toBe(leave);
+       |                              ^
+     76|     const end = pathEnd(card);
+     77|     expect(end).toBeLessThanOrEqual(config.shop.returnSeconds * clock.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL   unit  tests/B16674/clock.test.ts > ranking_card isolates returned arrays and recomputes changed geometry and the speed floor
+AssertionError: expected { kind: 'ranking_card', …(5) } to deeply equal { kind: 'ranking_card', …(5) }
+
+- Expected
++ Received
+
+@@ -15,11 +15,11 @@
+      [
+        -1.02,
+        -1.749,
+      ],
+      [
+-       -0.25919749496761907,
++       0.740802505032381,
+        -0.675332278966478,
+      ],
+      [
+        -0.2361699068968584,
+        -0.6465360072307172,
+
+ ❯ tests/B16674/clock.test.ts:54:42
+     52|     expect(a.ticks).toBeGreaterThan(1);
+     53|     a.points[1][0] += 1;
+     54|     expect(guideLift(card, at, hand, 1)).toEqual(snapshot);
+       |                                          ^
+     55|     const moved: Vec3 = [hand[0], hand[1] - .12, hand[2]];
+     56|     const b = guideLift(card, moved, hand, 1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed (8)
+   Start at  08:57:45
+   Duration  2.97s (transform 2.17s, setup 0ms, import 2.75s, tests 22ms, environment 0ms)
+
+2026-12-21T08:57:48,438280422-07:00
+exit=1

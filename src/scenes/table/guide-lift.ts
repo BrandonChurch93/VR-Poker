@@ -37,23 +37,16 @@ function aroundPosts(kind: string, at: Vec3, hand: Vec3) {
   return points;
 }
 
-// Cache only the immutable geometry of one pickup per guide. A replay
-// can seek directly to any tick, with or without a previous sample.
 type Lift = { kind: string; at: Vec3; hand: Vec3; points: Flat[]; length: number; ticks: number };
-const lifts = new WeakMap<Thing, Lift>();
-const same = (a: Vec3, b: Vec3) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
+// Each request owns its path and minimum clock, even at identical endpoints.
 export function guideLift(t: Thing, at: Vec3, hand: Vec3, ticks: number): Lift {
-  const old = lifts.get(t);
-  if (old && old.kind === t.kind && same(old.at, at) && same(old.hand, hand)) return old;
   const points = aroundPosts(t.kind, at, hand);
   let length = Math.abs(hand[1] - at[1]);
   for (let i = 1; i < points.length; i++) length += distance(points[i - 1], points[i]);
   // Keep the original pickup clock unless even uniform motion would
   // exceed the step bound. The throw itself is never shortened.
-  const lift: Lift = { kind: t.kind, at: [...at], hand: [...hand], points, length,
+  return { kind: t.kind, at: [...at], hand: [...hand], points, length,
     ticks: Math.max(ticks, Math.ceil(length / (STEPS.stepMostM - 1e-9))) };
-  lifts.set(t, lift);
-  return lift;
 }
 
 export function detourAt({ at, hand, points, length, ticks }: Lift, n: number): Vec3 {
