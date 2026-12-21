@@ -1,0 +1,41 @@
+ RUN  v4.1.12 <repo>
+
+ ✓ |unit| tests/B16518/settled.test.ts > keeps house and bought dice in aim order with exact fields and live pose references 87ms
+ ✓ |unit| tests/B16518/settled.test.ts > retains the original existential settlement check even for duplicate IDs 1ms
+ ✓ |unit| tests/B16518/settled.test.ts > matches hand state on each step; copied ports use their own reserved shapes and rest rules 101ms
+stdout | tests/B16518/settled.test.ts > avoids reading the pose of non-dice to construct discarded shapes
+{
+  things: 137,
+  aimShapes: 137,
+  settledShapes: 2,
+  nonDiePositionReads: { before: 135, after: 0 }
+}
+
+ ✓ |unit| tests/B16518/settled.test.ts > falls through on either replaced query and never asks for dice without settlement 32ms
+ ✓ |unit| tests/B16518/settled.test.ts > avoids reading the pose of non-dice to construct discarded shapes 7ms
+stdout | tests/B16691/contacts.test.ts > moves a resting wrist out of Sal's rising head even when a distant die offsets the old key
+{
+  skip: false,
+  skipped: false,
+  gap: 0.19030000000000014,
+  oldKey: 246.29900555008888,
+  dx: -0.01774740434692189
+}
+{
+  skip: true,
+  skipped: false,
+  gap: 0.19030000000000014,
+  oldKey: 246.29900555008888,
+  dx: -0.01774740434692189
+}
+
+ ✓ |unit| tests/B16691/contacts.test.ts > moves a resting wrist out of Sal's rising head even when a distant die offsets the old key 68ms
+ ✓ |unit| tests/B16691/contacts.test.ts > separates unchanged dice from moving solids and unchanged solids from moved, waking or settling dice 9ms
+ ✓ |unit| tests/B16691/contacts.test.ts > restores from JSON without a side cache; missing legacy die data costs one full step 7ms
+ ✓ |unit| tests/hands.skip.test.ts > a hand that has not changed is not stepped > hands at rest: after the first two ticks both hands are skipped on every tick, and world.hands is the same tick for tick 1166ms
+ ✓ |unit| tests/hands.skip.test.ts > a hand that has not changed is not stepped > a whole hand by scripted hands on the real table: the same hands and the same things at every tick with the skip and without 6854ms
+
+ Test Files  3 passed (3)
+      Tests  10 passed (10)
+   Start at  16:02:16
+   Duration  12.97s (transform 2.51s, setup 0ms, import 4.15s, tests 8.34s, environment 0ms)

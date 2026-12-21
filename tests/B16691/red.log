@@ -1,0 +1,84 @@
+ RUN  v4.1.12 <repo>
+
+stdout | tests/B16691/contacts.test.ts > moves a resting wrist out of Sal's rising head even when a distant die offsets the old key
+{
+  skip: false,
+  skipped: false,
+  gap: 0.19030000000000014,
+  oldKey: 246.29900555008888,
+  dx: -0.01774740434692189
+}
+{
+  skip: true,
+  skipped: true,
+  gap: 0.10000000000000009,
+  oldKey: 246.29900555008888,
+  dx: -0.01774740434692189
+}
+
+ ❯ |unit| tests/B16691/contacts.test.ts (3 tests | 3 failed) 93ms
+   × moves a resting wrist out of Sal's rising head even when a distant die offsets the old key 70ms
+   × separates unchanged dice from moving solids and unchanged solids from moved, waking or settling dice 6ms
+   × restores from JSON without a side cache; missing legacy die data costs one full step 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16691/contacts.test.ts > moves a resting wrist out of Sal's rising head even when a distant die offsets the old key
+AssertionError: expected 0.10000000000000009 to be 0.19030000000000014 // Object.is equality
+
+- Expected
++ Received
+
+- 0.19030000000000014
++ 0.10000000000000009
+
+ ❯ tests/B16691/contacts.test.ts:82:20
+     80|   const full = contact(false), fast = contact(true);
+     81|   expect(full.gap).toBeGreaterThan(.17);
+     82|   expect(fast.gap).toBe(full.gap);
+       |                    ^
+     83|   expect(fast.skipped).toBe(false);
+     84|   expect(fast.hands).toStrictEqual(full.hands);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |unit| tests/B16691/contacts.test.ts > separates unchanged dice from moving solids and unchanged solids from moved, waking or settling dice
+AssertionError: expected 246.29900555008888 to be 140.2387981434842 // Object.is equality
+
+- Expected
++ Received
+
+- 140.2387981434842
++ 246.29900555008888
+
+ ❯ tests/B16691/contacts.test.ts:91:26
+     89|   const saved = () => w.hands.more.right.seen as {solids: number; dice…
+     90|   const initial = read();
+     91|   expect(saved().solids).toBe(initial.solids);
+       |                          ^
+     92|   expect(saved().dice).toBe(initial.diceSum);
+     93|   w.men.Sal.head![0] += .01;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |unit| tests/B16691/contacts.test.ts > restores from JSON without a side cache; missing legacy die data costs one full step
+AssertionError: expected 'undefined' to be 'number' // Object.is equality
+
+Expected: "number"
+Received: "undefined"
+
+ ❯ tests/B16691/contacts.test.ts:129:26
+    127|   const seen = w.hands.more.right.seen!;
+    128|   const { dice: omitted, ...legacy } = seen as typeof seen & {dice?: n…
+    129|   expect(typeof omitted).toBe("number");
+       |                          ^
+    130|   w.hands.more.right.seen = legacy;
+    131|   expect(step()).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  16:01:51
+   Duration  3.10s (transform 2.23s, setup 0ms, import 2.83s, tests 93ms, environment 0ms)
