@@ -1,0 +1,546 @@
+[
+ {
+  "arm": "direct",
+  "id": "D1.42",
+  "speaker": "Sal",
+  "word": "Vince,",
+  "left": [
+   57473,
+   68129
+  ],
+  "right": [
+   57473,
+   68129
+  ],
+  "in": 72,
+  "out": 85
+ },
+ {
+  "arm": "direct",
+  "id": "D1.42",
+  "speaker": "Sal",
+  "word": "that",
+  "left": [
+   95249,
+   102017
+  ],
+  "right": [
+   95249,
+   102017
+  ],
+  "in": 119,
+  "out": 128
+ },
+ {
+  "arm": "direct",
+  "id": "D1.42",
+  "speaker": "Sal",
+  "word": "thing",
+  "left": [
+   106865,
+   115553
+  ],
+  "right": [
+   106865,
+   115553
+  ],
+  "in": 134,
+  "out": 144
+ },
+ {
+  "arm": "direct",
+  "id": "D1.42",
+  "speaker": "Sal",
+  "word": "Thursday.",
+  "left": [
+   123329,
+   145601
+  ],
+  "right": [
+   123329,
+   145601
+  ],
+  "in": 154,
+  "out": 182
+ },
+ {
+  "arm": "direct",
+  "id": "D1.43",
+  "speaker": "Vince",
+  "word": "Handled.",
+  "left": [
+   170441,
+   196649
+  ],
+  "right": [
+   170470,
+   196678
+  ],
+  "in": 213,
+  "out": 246
+ },
+ {
+  "arm": "direct",
+  "id": "D1.44",
+  "speaker": "Sal",
+  "word": "And",
+  "left": [
+   222417,
+   226305
+  ],
+  "right": [
+   222417,
+   226305
+  ],
+  "in": 278,
+  "out": 283
+ },
+ {
+  "arm": "direct",
+  "id": "D1.44",
+  "speaker": "Sal",
+  "word": "the",
+  "left": [
+   228225,
+   231153
+  ],
+  "right": [
+   228225,
+   231153
+  ],
+  "in": 285,
+  "out": 289
+ },
+ {
+  "arm": "direct",
+  "id": "D1.44",
+  "speaker": "Sal",
+  "word": "other",
+  "left": [
+   235041,
+   242769
+  ],
+  "right": [
+   235041,
+   242769
+  ],
+  "in": 294,
+  "out": 303
+ },
+ {
+  "arm": "direct",
+  "id": "D1.44",
+  "speaker": "Sal",
+  "word": "thing?",
+  "left": [
+   244737,
+   253473
+  ],
+  "right": [
+   244737,
+   253473
+  ],
+  "in": 306,
+  "out": 317
+ },
+ {
+  "arm": "direct",
+  "id": "D1.45",
+  "speaker": "Vince",
+  "word": "Also",
+  "left": [
+   280201,
+   295657
+  ],
+  "right": [
+   280229,
+   295685
+  ],
+  "in": 350,
+  "out": 370
+ },
+ {
+  "arm": "direct",
+  "id": "D1.45",
+  "speaker": "Vince",
+  "word": "handled.",
+  "left": [
+   302473,
+   326665
+  ],
+  "right": [
+   302501,
+   326693
+  ],
+  "in": 378,
+  "out": 408
+ },
+ {
+  "arm": "direct",
+  "id": "D1.46",
+  "speaker": "Donnie",
+  "word": "What",
+  "left": [
+   379015,
+   386839
+  ],
+  "right": [
+   378985,
+   386809
+  ],
+  "in": 474,
+  "out": 484
+ },
+ {
+  "arm": "direct",
+  "id": "D1.46",
+  "speaker": "Donnie",
+  "word": "thing?",
+  "left": [
+   393703,
+   414247
+  ],
+  "right": [
+   393673,
+   414217
+  ],
+  "in": 492,
+  "out": 518
+ },
+ {
+  "arm": "direct",
+  "id": "D1.47",
+  "speaker": "Sal",
+  "word": "Play",
+  "left": [
+   433937,
+   442673
+  ],
+  "right": [
+   433937,
+   442673
+  ],
+  "in": 542,
+  "out": 553
+ },
+ {
+  "arm": "direct",
+  "id": "D1.47",
+  "speaker": "Sal",
+  "word": "your",
+  "left": [
+   446561,
+   452417
+  ],
+  "right": [
+   446561,
+   452417
+  ],
+  "in": 558,
+  "out": 566
+ },
+ {
+  "arm": "direct",
+  "id": "D1.47",
+  "speaker": "Sal",
+  "word": "cards,",
+  "left": [
+   458225,
+   477713
+  ],
+  "right": [
+   458225,
+   477713
+  ],
+  "in": 573,
+  "out": 597
+ },
+ {
+  "arm": "direct",
+  "id": "D1.47",
+  "speaker": "Sal",
+  "word": "kid.",
+  "left": [
+   483521,
+   498113
+  ],
+  "right": [
+   483521,
+   498113
+  ],
+  "in": 604,
+  "out": 623
+ },
+ {
+  "arm": "held",
+  "id": "D1.42",
+  "speaker": "Sal",
+  "word": "Vince,",
+  "left": [
+   787073,
+   797729
+  ],
+  "right": [
+   787073,
+   797729
+  ],
+  "in": 984,
+  "out": 997
+ },
+ {
+  "arm": "held",
+  "id": "D1.42",
+  "speaker": "Sal",
+  "word": "that",
+  "left": [
+   824849,
+   831617
+  ],
+  "right": [
+   824849,
+   831617
+  ],
+  "in": 1031,
+  "out": 1040
+ },
+ {
+  "arm": "held",
+  "id": "D1.42",
+  "speaker": "Sal",
+  "word": "thing",
+  "left": [
+   836465,
+   845153
+  ],
+  "right": [
+   836465,
+   845153
+  ],
+  "in": 1046,
+  "out": 1056
+ },
+ {
+  "arm": "held",
+  "id": "D1.42",
+  "speaker": "Sal",
+  "word": "Thursday.",
+  "left": [
+   852929,
+   875201
+  ],
+  "right": [
+   852929,
+   875201
+  ],
+  "in": 1066,
+  "out": 1094
+ },
+ {
+  "arm": "held",
+  "id": "D1.43",
+  "speaker": "Vince",
+  "word": "Handled.",
+  "left": [
+   875241,
+   901449
+  ],
+  "right": [
+   875270,
+   901478
+  ],
+  "in": 1094,
+  "out": 1127
+ },
+ {
+  "arm": "held",
+  "id": "D1.44",
+  "speaker": "Sal",
+  "word": "And",
+  "left": [
+   901617,
+   905505
+  ],
+  "right": [
+   901617,
+   905505
+  ],
+  "in": 1127,
+  "out": 1132
+ },
+ {
+  "arm": "held",
+  "id": "D1.44",
+  "speaker": "Sal",
+  "word": "the",
+  "left": [
+   907425,
+   910353
+  ],
+  "right": [
+   907425,
+   910353
+  ],
+  "in": 1134,
+  "out": 1138
+ },
+ {
+  "arm": "held",
+  "id": "D1.44",
+  "speaker": "Sal",
+  "word": "other",
+  "left": [
+   914241,
+   921969
+  ],
+  "right": [
+   914241,
+   921969
+  ],
+  "in": 1143,
+  "out": 1152
+ },
+ {
+  "arm": "held",
+  "id": "D1.44",
+  "speaker": "Sal",
+  "word": "thing?",
+  "left": [
+   923937,
+   932673
+  ],
+  "right": [
+   923937,
+   932673
+  ],
+  "in": 1155,
+  "out": 1166
+ },
+ {
+  "arm": "held",
+  "id": "D1.45",
+  "speaker": "Vince",
+  "word": "Also",
+  "left": [
+   952201,
+   967657
+  ],
+  "right": [
+   952229,
+   967685
+  ],
+  "in": 1190,
+  "out": 1210
+ },
+ {
+  "arm": "held",
+  "id": "D1.45",
+  "speaker": "Vince",
+  "word": "handled.",
+  "left": [
+   974473,
+   998665
+  ],
+  "right": [
+   974501,
+   998693
+  ],
+  "in": 1218,
+  "out": 1248
+ },
+ {
+  "arm": "held",
+  "id": "D1.46",
+  "speaker": "Donnie",
+  "word": "What",
+  "left": [
+   1051015,
+   1058839
+  ],
+  "right": [
+   1050985,
+   1058809
+  ],
+  "in": 1314,
+  "out": 1324
+ },
+ {
+  "arm": "held",
+  "id": "D1.46",
+  "speaker": "Donnie",
+  "word": "thing?",
+  "left": [
+   1065703,
+   1086247
+  ],
+  "right": [
+   1065673,
+   1086217
+  ],
+  "in": 1332,
+  "out": 1358
+ },
+ {
+  "arm": "held",
+  "id": "D1.47",
+  "speaker": "Sal",
+  "word": "Play",
+  "left": [
+   1105937,
+   1114673
+  ],
+  "right": [
+   1105937,
+   1114673
+  ],
+  "in": 1382,
+  "out": 1393
+ },
+ {
+  "arm": "held",
+  "id": "D1.47",
+  "speaker": "Sal",
+  "word": "your",
+  "left": [
+   1118561,
+   1124417
+  ],
+  "right": [
+   1118561,
+   1124417
+  ],
+  "in": 1398,
+  "out": 1406
+ },
+ {
+  "arm": "held",
+  "id": "D1.47",
+  "speaker": "Sal",
+  "word": "cards,",
+  "left": [
+   1130225,
+   1149713
+  ],
+  "right": [
+   1130225,
+   1149713
+  ],
+  "in": 1413,
+  "out": 1437
+ },
+ {
+  "arm": "held",
+  "id": "D1.47",
+  "speaker": "Sal",
+  "word": "kid.",
+  "left": [
+   1155521,
+   1170113
+  ],
+  "right": [
+   1155521,
+   1170113
+  ],
+  "in": 1444,
+  "out": 1463
+ }
+]
