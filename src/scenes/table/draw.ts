@@ -2197,7 +2197,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       if (!onMove && !salPropPoses.has(t.id) && t.kind === "stack" && t.where === "man") {
         // A floor ten was already in sight. Only its physical lift carries this
         // stamp; draw that same row through the last held pose, never a proxy.
-        const floorLift = t.owner === "You" && t.data.spot === "pile" && t.data.path === true &&
+        const floorLift = ((t.owner === "You" && t.data.spot === "pile") || (t.owner === null && t.data.spot === "pot")) && t.data.path === true &&
           (typeof t.data.stackLiftTicks === "number" || t.data.stackLiftEnd === true);
         if (!floorLift && !caughtStack(world, t, frame?.tick)) continue;
       }
