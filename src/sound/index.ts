@@ -267,6 +267,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     }
     if (wanted.length) loader.want(wanted);
     player.sync(world);
+    held.readBlockedPrefix(live);
   };
 
   const system: System = {
@@ -314,6 +315,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     /** The night ended or the player left: silent again. */
     standUp() {
       sat = false;
+      loader?.readBlockedPrefix(false);
       clearPurchases();
       visibility.leave();
       player?.standUp();
