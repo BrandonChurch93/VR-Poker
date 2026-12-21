@@ -634,12 +634,43 @@ export function returnRearCard(things: ThingsSlice, t: Thing, at: Flat, q: Quat)
   const [u, v] = at;
   t.data.spot = "row";
   t.data.faceUp = false;
-  startGoWay(things, t, [
+  const route: Pt[] = [
     [x, high, chair.z1 + width, 0],
     [x, high, TABLE.radius + width, 0],
     [u, high, v, 0],
     [u, supportY(things.list, t, u, v) + halfOf(t), v, 0],
-  ], q, 0);
+  ];
+  // Only cards already accepted for this same rear corridor compete for it.
+  // A second floor sweep can add a top card while the lower ones still wait.
+  const waiting = [{ card: t, route }];
+  const spacing = Math.ceil(2 * width / HOME_WAY.stepM);
+  let delay = 0;
+  for (const peer of things.list) {
+    const d = peer.data;
+    if (peer === t || peer.kind !== "card" || peer.owner !== "You" || d.spot !== "row" ||
+        !d.path || typeof d.goK !== "number" || typeof d.goPts !== "string") continue;
+    const way = readPts(d.goPts).slice(-4);
+    if (way.length !== 4 || way[0][0] !== x || way[0][2] !== route[0][2] ||
+        way[1][0] !== x || way[1][2] !== route[1][2]) continue;
+    if (d.goK > 0) delay = Math.max(delay, spacing - d.goK);
+    else waiting.push({ card: peer, route: way });
+  }
+  if (waiting.length === 1 && !delay) {
+    startGoWay(things, t, route, q, 0);
+    return;
+  }
+  // Lift clear of a stack before turning, top first. Keep the original
+  // elbow, rail, target and step limits. Never replan a moving card.
+  waiting.sort((a, b) => b.card.p[1] - a.card.p[1] ||
+    Math.abs(b.card.p[0]) - Math.abs(a.card.p[0]) || Number(a.card.data.slot) - Number(b.card.data.slot));
+  for (const { card, route: tail } of waiting) {
+    const [cx, cy, cz] = card.p;
+    startGoWay(things, card, [[cx, cy + 2 * width, cz, 0], ...tail], q, 1);
+    card.data.goTurn = 2;
+    card.data.goK = -delay;
+    card.data.pathFly = Number(card.data.goN) + delay;
+    delay += spacing;
+  }
 }
 
 /** One tick of every way of this file: the next place and turn, or, at its end, laid at its place. After `stepPaths`. */
@@ -657,6 +688,8 @@ export const stepGoWays = (things: ThingsSlice): void => {
       layAt(things, t, t.p[0], t.p[2], qUnit(t.q));
       continue;
     }
+    // Negative progress is the queued card's stationary time on the boards.
+    if (k <= 0 && t.kind === "card" && d.goTurn === 2) { d.goK = k; continue; }
     const s = easeWay(Math.min(1, k / n));
     const { at, leg, u } = alongWay(pts, readLens(d.goLens, pts), s);
     const turnLeg = Number(d.goTurn);
