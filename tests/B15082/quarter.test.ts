@@ -11,6 +11,7 @@ import { dist, add, scale, sub } from "../../src/hands/math";
 import { pokerKeys } from "../../src/hands/shortcuts";
 import { shoulderOf } from "../../src/hands/sleeve";
 import { stroke } from "./stroke";
+import { paceSeconds } from "../../src/game/gaps";
 import { pinchPointLocal } from "../../src/hands/skeleton";
 import { TABLE } from "../../src/scenes/table/layout";
 import { cardsOf } from "../../src/scenes/table/cards";
@@ -28,8 +29,8 @@ const choices: Record<string, string> = { ante: "a", turn: "ab", draw: "d", show
 const round = (n: number) => +n.toFixed(5);
 beforeAll(async () => { await readTheList(); });
 
-for (const phase of ["ante"] as const)
-for (const target of MEN_SOLIDS.filter(m => m.name === "Donnie")) it("airborne quarter " + phase + " " + target.name, () => {
+for (const phase of ["ante","deal","before_draw","draw","after_draw","showdown","pot"] as const)
+for (const target of MEN_SOLIDS) it("airborne quarter " + phase + " " + target.name, () => {
   const man = target.name, side = "right";
   const night = startNight({ preset: "night.later", seed: 1060, mode: "live", byHands: true, autoplay: false });
   const { engine } = night, w = engine.world, shop = night.set.shop;
@@ -145,6 +146,15 @@ for (const target of MEN_SOLIDS.filter(m => m.name === "Donnie")) it("airborne q
   expect(inventory).toHaveLength(config.shop.maxLooseOfAKind);
   expect(inventory.every(d=>d.from===orderId && typeof d.made==="string")).toBe(true);
   expect(new Set(inventory.map(d=>d.id)).size).toBe(inventory.length);
+  play = true;
+  if (phase === "deal") {
+    wait(() => w.game.pending?.what === "deal");
+    const lead = ({ Sal: 0, Vince: 0, Donnie: 227 })[man];
+    if (!lead) throw Error("measure ante flight first");
+    const begin = w.tick + Math.round(paceSeconds.shuffle * hz) - lead;
+    wait(() => w.tick === begin);
+  } else wait(() => w.game.view?.stage === phase);
+  play = false;
   // Pinch the most isolated reachable disc. A fist would scoop neighbours.
   const take = w.tick;
   const on = coins().filter(d=>d.where==="table" && d.asleep);
@@ -267,6 +277,10 @@ for (const target of MEN_SOLIDS.filter(m => m.name === "Donnie")) it("airborne q
   expect(shop.refusedPresses()).toEqual([]);
   expect(events.filter(e => e.kind === "move_refused")).toEqual([]);
   expect(push.tick).toBeLessThanOrEqual(end.tick);
+  if (phase === "pot") {
+    expect(impact.tick).toBeGreaterThanOrEqual(pot.tick);
+    expect(impact.tick).toBeLessThan(push.tick);
+  }
   expect(push.to).toEqual(pot.winners);
   expect([ledger, money, end.tick > impact.tick]).toEqual([true,true,true]);
 }, 90000);
