@@ -10,7 +10,9 @@ import { madeUpSite } from "../../src/sound/testing/night";
 import { LINE } from "../../src/talk/data";
 import { watchSeatVisibility } from "../../src/ui/page/seat-visibility";
 
-const head = "A2.01", next = "A2.02";
+// A2.02 is NOT in the script. Keep the red fixture's unranked item in
+// place as a negative control; the next eligible row here is D1.01.
+const head = "A2.01", next = "D1.01", unranked = "A2.02";
 const voice = (id: string) => "audio/opus/voice/" + id + ".ogg";
 const gate = () => {
   let open!: () => void;
@@ -23,7 +25,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-async function seated(lines = [head, next, "D1.01"], split = false) {
+async function seated(lines = [head, unranked, next], split = false) {
   const site = madeUpSite({ sounds: ["cards.deal"], music: [], lines, lineSeconds: 0.5 });
   const doc = Object.assign(new EventTarget(), { hidden: false, querySelector: () => ({}) });
   vi.stubGlobal("document", doc);
@@ -128,6 +130,20 @@ it("a desktop hide with zero draws cannot earn the one-second start", async () =
   await h.close();
 });
 
+it("hidden draws cannot start or re-arm a slice", async () => {
+  const h = await seated();
+  await h.draw(0);
+  await h.hide(true, 0.5);
+  await h.draw(2);
+  await h.draw(3);
+  await h.hide(false, 5);
+  await h.draw(5);
+  expect(h.count()).toBe(0);
+  await h.draw(6);
+  expect(h.count()).toBe(1);
+  await h.close();
+});
+
 it("one held slice joins a real cue, survives hide, cannot restart the old cue after stand / new Sit", async () => {
   const h = await seated();
   await h.draw(0);
@@ -193,6 +209,8 @@ it("a former generation cannot claim replacement slices, replay, or refill after
 
 it("does not skip a missing split head even while later slices are complete", async () => {
   const h = await seated(undefined, true);
+  expect(LINE.has(unranked)).toBe(false);
+  expect(packs.isPackedAudioReady(voice(unranked))).toBe(true);
   for (const t of [0, 1, 2, 3]) await h.draw(t);
   expect([h.count(), h.loader.fileState(next)]).toEqual([0, "waiting"]);
   h.missing.open();
@@ -204,7 +222,10 @@ it("does not skip a missing split head even while later slices are complete", as
   await settle();
   await h.draw(4.1);
   expect(h.page.isLineLoaded(next)).toBe(true);
+  expect(h.loader.fileState(unranked)).toBe("waiting");
+  console.log("split after 2 draws", [head, next, unranked].map(id => [id, h.loader.fileState(id)]));
   await h.close();
+  expect(h.page.isLineLoaded(unranked)).toBe(true);
 });
 
 it("384 is per loader, not per seat; more work waits for ordinary capacity", async () => {

@@ -3,7 +3,7 @@ import type { AudioLike } from "./audio-types";
 // One live page, one audio clock. A denied Sit needs the player (including its master);
 // a return from our own pause only needs the audio clock.
 // Tab visibility is desktop-only. WebGL loss holds both desktop and immersive seats.
-export const soundVisibility = (active: () => AudioLike | null) => {
+export const soundVisibility = (active: () => AudioLike | null, onHide?: () => void) => {
   const done = Promise.resolve(true);
   let hidden = false;
   let ours = false;
@@ -110,6 +110,7 @@ export const soundVisibility = (active: () => AudioLike | null) => {
   const visibility = (hide: boolean) => {
     if (!active()) return done;
     hidden = hide;
+    if (hide) onHide?.();
     return sync();
   };
   // A late suspend from a former visit can leave an owned pause without a
@@ -153,6 +154,7 @@ export const soundVisibility = (active: () => AudioLike | null) => {
       void begin(resume, retry);
     },
     leave,
+    isHidden: () => hidden,
     ownsPause: Object.assign(() => ours, {
       // A hidden page or an in-flight resume is not a refused wake.
       refusedWake: wakeRefused,
