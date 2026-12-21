@@ -1,0 +1,164 @@
+2026-12-21T06:01:28,595498529+00:00
+f5f669ed23ae2c9bf698ba0f9cd65c44c0a95fa6
+free bytes 5795790848, copy checks 15, import checks passed
+
+> vr-poker@0.0.0 test
+> vitest run tests/B15716/visible-loss.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B15661[39m
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B15716/visible-loss.test.ts[2m > [22mvisible loss without any frame: suspend the running clock once, then resume once[32m 11[2mms[22m[39m
+[31m   → expected [ true, false, 'running', +0, 1 ] to deeply equal [ true, false, 'suspended', 1, 1 ][39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B15716/visible-loss.test.ts[2m > [22mneither pause clears the other, tab hidden first = true[32m 2[2mms[22m[39m
+[31m   → expected [ true, false, 'running', 1, 2 ] to deeply equal [ true, false, 'suspended', 1, 1 ][39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15716/visible-loss.test.ts[2m > [22mneither pause clears the other, tab hidden first = false[32m 3[2mms[22m[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B15716/visible-loss.test.ts[2m > [22ma seat taken during loss is paused; after timeout restoration cannot wake it[32m 1[2mms[22m[39m
+[31m   → expected [ true, false, 'running', +0, 1 ] to deeply equal [ true, false, 'suspended', 1, 1 ][39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B15716/visible-loss.test.ts[2m > [22ma restore racing a pending native pause resumes only after that pause[32m 1[2mms[22m[39m
+[31m   → expected [ false, false, 'running', +0, 1 ] to deeply equal [ false, false, 'running', 1, 1 ][39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B15716/visible-loss.test.ts[2m > [22mrefused restore cannot retry while lost or on an untrusted press[32m 4[2mms[22m[39m
+[31m   → expected [ false, false, 'running', +0, 1 ] to deeply equal [ false, false, 'suspended', 1, 2 ][39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15716/visible-loss.test.ts[2m > [22mno control of headset[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15716/visible-loss.test.ts[2m > [22mno control of externalPause[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15716/visible-loss.test.ts[2m > [22mno control of stand[32m 1[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 5 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15716/visible-loss.test.ts[2m > [22mvisible loss without any frame: suspend the running clock once, then resume once
+[31m[1mAssertionError[22m: expected [ true, false, 'running', +0, 1 ] to deeply equal [ true, false, 'suspended', 1, 1 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    true,[22m
+[2m    false,[22m
+[32m-   "suspended",[39m
+[32m-   1,[39m
+[31m+   "running",[39m
+[31m+   0,[39m
+[2m    1,[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B15716/visible-loss.test.ts:[2m54:24[22m[39m
+    [90m 52|[39m   [34mexpect[39m(v[33m.[39m[34msnapshot[39m())[33m.[39m[34mtoEqual[39m([[35mfalse[39m[33m,[39m [35mfalse[39m[33m,[39m [32m"running"[39m[33m,[39m [34m0[39m[33m,[39m [34m1[39m])[33m;[39m
+    [90m 53|[39m   v[33m.[39m[34mloss[39m()[33m;[39m v[33m.[39m[34mloss[39m()[33m;[39m [35mawait[39m [34msettle[39m()[33m;[39m
+    [90m 54|[39m   [34mexpect[39m(v[33m.[39m[34msnapshot[39m())[33m.[39m[34mtoEqual[39m([[35mtrue[39m[33m,[39m [35mfalse[39m[33m,[39m [32m"suspended"[39m[33m,[39m [34m1[39m[33m,[39m [34m1[39m])[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m 55|[39m   v[33m.[39m[34mrestore[39m()[33m;[39m v[33m.[39m[34mrestore[39m()[33m;[39m [35mawait[39m [34msettle[39m()[33m;[39m
+    [90m 56|[39m   [34mexpect[39m(v[33m.[39m[34msnapshot[39m())[33m.[39m[34mtoEqual[39m([[35mfalse[39m[33m,[39m [35mfalse[39m[33m,[39m [32m"running"[39m[33m,[39m [34m1[39m[33m,[39m [34m2[39m])[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15716/visible-loss.test.ts[2m > [22mneither pause clears the other, tab hidden first = true
+[31m[1mAssertionError[22m: expected [ true, false, 'running', 1, 2 ] to deeply equal [ true, false, 'suspended', 1, 1 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    true,[22m
+[2m    false,[22m
+[32m-   "suspended",[39m
+[32m-   1,[39m
+[31m+   "running",[39m
+[2m    1,[22m
+[31m+   2,[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B15716/visible-loss.test.ts:[2m67:24[22m[39m
+    [90m 65|[39m   [35mif[39m (tabFirst) v[33m.[39m[34mhide[39m([35mfalse[39m)[33m;[39m [35melse[39m v[33m.[39m[34mrestore[39m()[33m;[39m
+    [90m 66|[39m   v[33m.[39m[34mpress[39m()[33m;[39m [35mawait[39m [34msettle[39m()[33m;[39m
+    [90m 67|[39m   expect(v.snapshot()).toEqual([tabFirst, !tabFirst, "suspended", 1, 1…
+    [90m   |[39m                        [31m^[39m
+    [90m 68|[39m   [35mif[39m (tabFirst) v[33m.[39m[34mrestore[39m()[33m;[39m [35melse[39m v[33m.[39m[34mhide[39m([35mfalse[39m)[33m;[39m
+    [90m 69|[39m   [35mawait[39m [34msettle[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15716/visible-loss.test.ts[2m > [22ma seat taken during loss is paused; after timeout restoration cannot wake it
+[31m[1mAssertionError[22m: expected [ true, false, 'running', +0, 1 ] to deeply equal [ true, false, 'suspended', 1, 1 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    true,[22m
+[2m    false,[22m
+[32m-   "suspended",[39m
+[32m-   1,[39m
+[31m+   "running",[39m
+[31m+   0,[39m
+[2m    1,[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B15716/visible-loss.test.ts:[2m76:24[22m[39m
+    [90m 74|[39m it("a seat taken during loss is paused; after timeout restoration cann…
+    [90m 75|[39m   [35mconst[39m v [33m=[39m [35mawait[39m [34mvisit[39m({ lost[33m:[39m [35mtrue[39m })[33m;[39m
+    [90m 76|[39m   [34mexpect[39m(v[33m.[39m[34msnapshot[39m())[33m.[39m[34mtoEqual[39m([[35mtrue[39m[33m,[39m [35mfalse[39m[33m,[39m [32m"suspended"[39m[33m,[39m [34m1[39m[33m,[39m [34m1[39m])[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m 77|[39m   [34mexpect[39m(v[33m.[39mhold[33m.[39m[34mfire[39m())[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m 78|[39m   v[33m.[39m[34mrestore[39m()[33m;[39m v[33m.[39m[34mhide[39m([35mtrue[39m)[33m;[39m v[33m.[39m[34mhide[39m([35mfalse[39m)[33m;[39m v[33m.[39m[34mpress[39m()[33m;[39m [35mawait[39m [34msettle[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15716/visible-loss.test.ts[2m > [22ma restore racing a pending native pause resumes only after that pause
+[31m[1mAssertionError[22m: expected [ false, false, 'running', +0, 1 ] to deeply equal [ false, false, 'running', 1, 1 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    false,[22m
+[2m    false,[22m
+[2m    "running",[22m
+[32m-   1,[39m
+[31m+   0,[39m
+[2m    1,[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B15716/visible-loss.test.ts:[2m88:24[22m[39m
+    [90m 86|[39m   v.suspend.mockImplementationOnce(async function(this: FakeAudio) { a…
+    [90m 87|[39m   v[33m.[39m[34mloss[39m()[33m;[39m v[33m.[39m[34mrestore[39m()[33m;[39m
+    [90m 88|[39m   [34mexpect[39m(v[33m.[39m[34msnapshot[39m())[33m.[39m[34mtoEqual[39m([[35mfalse[39m[33m,[39m [35mfalse[39m[33m,[39m [32m"running"[39m[33m,[39m [34m1[39m[33m,[39m [34m1[39m])[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m 89|[39m   [34mrelease[39m()[33m;[39m [35mawait[39m [34msettle[39m()[33m;[39m
+    [90m 90|[39m   [34mexpect[39m(v[33m.[39m[34msnapshot[39m())[33m.[39m[34mtoEqual[39m([[35mfalse[39m[33m,[39m [35mfalse[39m[33m,[39m [32m"running"[39m[33m,[39m [34m1[39m[33m,[39m [34m2[39m])[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15716/visible-loss.test.ts[2m > [22mrefused restore cannot retry while lost or on an untrusted press
+[31m[1mAssertionError[22m: expected [ false, false, 'running', +0, 1 ] to deeply equal [ false, false, 'suspended', 1, 2 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    false,[22m
+[2m    false,[22m
+[32m-   "suspended",[39m
+[31m+   "running",[39m
+[31m+   0,[39m
+[2m    1,[22m
+[32m-   2,[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B15716/visible-loss.test.ts:[2m100:24[22m[39m
+    [90m 98|[39m   v[33m.[39m[34mrestore[39m()[33m;[39m [35mawait[39m [34msettle[39m()[33m;[39m
+    [90m 99|[39m   v[33m.[39m[34mpress[39m([35mfalse[39m)[33m;[39m [35mawait[39m [34msettle[39m()[33m;[39m
+    [90m100|[39m   [34mexpect[39m(v[33m.[39m[34msnapshot[39m())[33m.[39m[34mtoEqual[39m([[35mfalse[39m[33m,[39m [35mfalse[39m[33m,[39m [32m"suspended"[39m[33m,[39m [34m1[39m[33m,[39m [34m2[39m])[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m101|[39m   v[33m.[39m[34mloss[39m()[33m;[39m v[33m.[39m[34mpress[39m()[33m;[39m [35mawait[39m [34msettle[39m()[33m;[39m
+    [90m102|[39m   [34mexpect[39m(v[33m.[39m[34msnapshot[39m())[33m.[39m[34mtoEqual[39m([[35mtrue[39m[33m,[39m [35mfalse[39m[33m,[39m [32m"suspended"[39m[33m,[39m [34m1[39m[33m,[39m [34m2[39m])[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m5 failed[39m[22m[2m | [22m[1m[32m4 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 06:01:32
+[2m   Duration [22m 408ms[2m (transform 92ms, setup 0ms, import 109ms, tests 26ms, environment 0ms)[22m
+
+2026-12-21T06:01:32,750901096+00:00
+exit=1
