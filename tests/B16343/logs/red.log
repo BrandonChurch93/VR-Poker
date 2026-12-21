@@ -1,0 +1,239 @@
+Mon Dec 21 12:13:50 UTC 2026
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+9efe81c7935d2edf8ab89ce566ebb728093f3c25
+020f4073f95a99d35993de21512f0bc6c286d209
+210ba1115a63ca9fdb556ea97211eae84c0284514cf0b2ee1f44eaffe2f35469  tests/B16343/continuity.test.ts
+917bed7182a71d18571f37b1fa5352d3b70e1c49ed7ce0acb47c586285407664  src/shop/hears.ts
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8521277440 17606524928  33% /
+
+ RUN  v4.1.12 <workspace>
+
+ × |unit| tests/B16343/continuity.test.ts > left: partial pickup, changed hand, still seat, then a slow deliberate movement 13ms
+   → expected [ { item: 'tonic', …(2) } ] to deeply equal []
+ × |unit| tests/B16343/continuity.test.ts > left: switch cannot spend an old low trigger or motion; one fresh click works 2ms
+   → expected [ { item: 'tonic', …(2) } ] to deeply equal []
+ × |unit| tests/B16343/continuity.test.ts > left: newGrip cannot spend an old low trigger or motion; one fresh click works 1ms
+   → expected [ { item: 'tonic', …(2) } ] to deeply equal []
+ × |unit| tests/B16343/continuity.test.ts > left: gap cannot spend an old low trigger or motion; one fresh click works 1ms
+   → expected [ { item: 'tonic', …(2) } ] to deeply equal []
+ × |unit| tests/B16343/continuity.test.ts > left: lost cannot spend an old low trigger or motion; one fresh click works 1ms
+   → expected [ { item: 'tonic', …(2) } ] to deeply equal []
+ × |unit| tests/B16343/continuity.test.ts > left: release cannot spend an old low trigger or motion; one fresh click works 1ms
+   → expected [ { item: 'tonic', …(2) } ] to deeply equal []
+ × |unit| tests/B16343/continuity.test.ts > left: partial cannot spend an old low trigger or motion; one fresh click works 1ms
+   → expected [ { item: 'tonic', …(2) } ] to deeply equal []
+ × |unit| tests/B16343/continuity.test.ts > left: no prior trail or pending travel survives release, but cap stays open 1ms
+   → expected [ { item: 'tonic', …(2) } ] to deeply equal []
+ × |unit| tests/B16343/continuity.test.ts > left: preserve the prior seam through an interrupted hold, then leave and return 2ms
+   → expected [ { item: 'tonic', …(2) } ] to deeply equal []
+ ✓ |unit| tests/B16343/continuity.test.ts > left: continuous settled approaches still answer on the first crossing, even back-to-back 1ms
+ × |unit| tests/B16343/continuity.test.ts > right: partial pickup, changed hand, still seat, then a slow deliberate movement 2ms
+   → expected [ { item: 'tonic', …(2) } ] to deeply equal []
+ × |unit| tests/B16343/continuity.test.ts > right: switch cannot spend an old low trigger or motion; one fresh click works 1ms
+   → expected [ { item: 'tonic', …(2) } ] to deeply equal []
+ × |unit| tests/B16343/continuity.test.ts > right: newGrip cannot spend an old low trigger or motion; one fresh click works 1ms
+   → expected [ { item: 'tonic', …(2) } ] to deeply equal []
+ × |unit| tests/B16343/continuity.test.ts > right: gap cannot spend an old low trigger or motion; one fresh click works 1ms
+   → expected [ { item: 'tonic', …(2) } ] to deeply equal []
+ × |unit| tests/B16343/continuity.test.ts > right: lost cannot spend an old low trigger or motion; one fresh click works 1ms
+   → expected [ { item: 'tonic', …(2) } ] to deeply equal []
+ × |unit| tests/B16343/continuity.test.ts > right: release cannot spend an old low trigger or motion; one fresh click works 1ms
+   → expected [ { item: 'tonic', …(2) } ] to deeply equal []
+ × |unit| tests/B16343/continuity.test.ts > right: partial cannot spend an old low trigger or motion; one fresh click works 1ms
+   → expected [ { item: 'tonic', …(2) } ] to deeply equal []
+ × |unit| tests/B16343/continuity.test.ts > right: no prior trail or pending travel survives release, but cap stays open 1ms
+   → expected [ { item: 'tonic', …(2) } ] to deeply equal []
+ × |unit| tests/B16343/continuity.test.ts > right: preserve the prior seam through an interrupted hold, then leave and return 1ms
+   → expected [ { item: 'tonic', …(2) } ] to deeply equal []
+ ✓ |unit| tests/B16343/continuity.test.ts > right: continuous settled approaches still answer on the first crossing, even back-to-back 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 18 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16343/continuity.test.ts > left: partial pickup, changed hand, still seat, then a slow deliberate movement
+ FAIL  |unit| tests/B16343/continuity.test.ts > right: partial pickup, changed hand, still seat, then a slow deliberate movement
+AssertionError: expected [ { item: 'tonic', …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "item": "tonic",
++     "kind": "shake_on_man",
++     "man": "Vince",
++   },
++ ]
+
+ ❯ tests/B16343/continuity.test.ts:58:61
+     56|     expect(read(near("Donnie"))).toEqual(donnie);
+     57|     expect(read(away)).toEqual([]);
+     58|     expect(read(near("Vince",.39),{switch:true,blend:1/7})).toEqual([]…
+       |                                                             ^
+     59|     expect(read(near("Vince",.36),{blend:.8})).toEqual([]);
+     60|     expect(read(near("Vince",.33))).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/18]⎯
+
+ FAIL  |unit| tests/B16343/continuity.test.ts > left: switch cannot spend an old low trigger or motion; one fresh click works
+ FAIL  |unit| tests/B16343/continuity.test.ts > left: newGrip cannot spend an old low trigger or motion; one fresh click works
+ FAIL  |unit| tests/B16343/continuity.test.ts > left: gap cannot spend an old low trigger or motion; one fresh click works
+ FAIL  |unit| tests/B16343/continuity.test.ts > left: release cannot spend an old low trigger or motion; one fresh click works
+ FAIL  |unit| tests/B16343/continuity.test.ts > right: switch cannot spend an old low trigger or motion; one fresh click works
+ FAIL  |unit| tests/B16343/continuity.test.ts > right: newGrip cannot spend an old low trigger or motion; one fresh click works
+ FAIL  |unit| tests/B16343/continuity.test.ts > right: gap cannot spend an old low trigger or motion; one fresh click works
+ FAIL  |unit| tests/B16343/continuity.test.ts > right: release cannot spend an old low trigger or motion; one fresh click works
+AssertionError: expected [ { item: 'tonic', …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "item": "tonic",
++     "kind": "shake_on_man",
++     "man": "Vince",
++   },
++ ]
+
+ ❯ tests/B16343/continuity.test.ts:73:96
+     71|       if (how==="release" || how==="lost") expect(read(at,{[how]:true}…
+     72|       if (how==="partial") expect(read(at,{blend:.5})).toEqual([]);
+     73|       expect(read(at,{pinch:1,switch:how==="switch",gap:how==="gap",ne…
+       |                                                                                                ^
+     74|       expect(read(at,{pinch:1})).toEqual([]);
+     75|       expect(read(at)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/18]⎯
+
+ FAIL  |unit| tests/B16343/continuity.test.ts > left: lost cannot spend an old low trigger or motion; one fresh click works
+ FAIL  |unit| tests/B16343/continuity.test.ts > right: lost cannot spend an old low trigger or motion; one fresh click works
+AssertionError: expected [ { item: 'tonic', …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "item": "tonic",
++     "kind": "shake_on_man",
++     "man": "Vince",
++   },
++ ]
+
+ ❯ tests/B16343/continuity.test.ts:71:74
+     69|       const {read} = bottle(side);
+     70|       const at = near("Vince");
+     71|       if (how==="release" || how==="lost") expect(read(at,{[how]:true}…
+       |                                                                          ^
+     72|       if (how==="partial") expect(read(at,{blend:.5})).toEqual([]);
+     73|       expect(read(at,{pinch:1,switch:how==="switch",gap:how==="gap",ne…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/18]⎯
+
+ FAIL  |unit| tests/B16343/continuity.test.ts > left: partial cannot spend an old low trigger or motion; one fresh click works
+ FAIL  |unit| tests/B16343/continuity.test.ts > right: partial cannot spend an old low trigger or motion; one fresh click works
+AssertionError: expected [ { item: 'tonic', …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "item": "tonic",
++     "kind": "shake_on_man",
++     "man": "Vince",
++   },
++ ]
+
+ ❯ tests/B16343/continuity.test.ts:72:56
+     70|       const at = near("Vince");
+     71|       if (how==="release" || how==="lost") expect(read(at,{[how]:true}…
+     72|       if (how==="partial") expect(read(at,{blend:.5})).toEqual([]);
+       |                                                        ^
+     73|       expect(read(at,{pinch:1,switch:how==="switch",gap:how==="gap",ne…
+     74|       expect(read(at,{pinch:1})).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/18]⎯
+
+ FAIL  |unit| tests/B16343/continuity.test.ts > left: no prior trail or pending travel survives release, but cap stays open
+ FAIL  |unit| tests/B16343/continuity.test.ts > right: no prior trail or pending travel survives release, but cap stays open
+AssertionError: expected [ { item: 'tonic', …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "item": "tonic",
++     "kind": "shake_on_man",
++     "man": "Vince",
++   },
++ ]
+
+ ❯ tests/B16343/continuity.test.ts:83:35
+     81|     const {read,mem,id} = bottle(side);
+     82|     const p = near("Vince");
+     83|     expect(read(p,{switch:true})).toEqual([]);
+       |                                   ^
+     84|     expect(read(near("Vince",.334))).toEqual([]);
+     85|     expect(mem.tonicWaited.has(id)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/18]⎯
+
+ FAIL  |unit| tests/B16343/continuity.test.ts > left: preserve the prior seam through an interrupted hold, then leave and return
+ FAIL  |unit| tests/B16343/continuity.test.ts > right: preserve the prior seam through an interrupted hold, then leave and return
+AssertionError: expected [ { item: 'tonic', …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "item": "tonic",
++     "kind": "shake_on_man",
++     "man": "Vince",
++   },
++ ]
+
+ ❯ tests/B16343/continuity.test.ts:99:37
+     97|     expect(read(near("Vince",.48),{blend:.1})).toEqual([]);
+     98|     expect(read(near("Vince",.42))).toEqual([]);
+     99|     expect(read(near("Vince",.38))).toEqual([]);
+       |                                     ^
+    100|     expect(read(near("Vince",.47))).toEqual([]);
+    101|     expect(read(near("Vince",.39))).toEqual(vince);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/18]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  18 failed | 2 passed (20)
+   Start at  12:13:52
+   Duration  2.75s (transform 1.98s, setup 0ms, import 2.51s, tests 35ms, environment 0ms)
+
+Mon Dec 21 12:13:55 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8521281536 17606520832  33% /
+Mon Dec 21 12:14:04 UTC 2026
+tests=1 types=0
