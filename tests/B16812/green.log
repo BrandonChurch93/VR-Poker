@@ -1,0 +1,274 @@
+Mon Dec 21 17:43:23 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8934252544 17193549824  35% /
+106407 src/sound/player.ts
+  5722 tests/B16812/expiry.test.ts
+112129 total
+[agent/audio-b16812 dc5e125] B16812: retire naturally expired seated speech on device interruption
+ 2 files changed, 31 insertions(+), 4 deletions(-)
+dc5e125c27727cb52cf0d4917c8aebeeaaa87b8e
+060895a16d4b766518e607570f110d847ce3c439
+tsc exit 0
+
+ RUN  v4.1.12 <repo>
+
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > plays nothing, and does not wake the audio, before the press 147ms
+stdout | tests/talk.wordend-player.test.ts > a spoken line stopped at the end of its word, through the sound's rows and the live player > D4.05 stopped while 'like' is being said: one stop row on the stop tick with the cut's fade; 'like' is whole at full level; what of 'Florida.' the ramp lets out is measured
+MEASURED D4.05 through the player: due 88 ticks in, stop tick 94; 'like' ends 93.60, 'Florida.' begins 98.40 (pause 80.0 ms); the ramp runs 94.00..98.00 ticks of the file (66.7 ms) from level 1.5848931924611136; 'Florida.' does not begin before the voice is at nothing
+
+ ✓ |unit| tests/talk.wordend-player.test.ts > a spoken line stopped at the end of its word, through the sound's rows and the live player > D4.05 stopped while 'like' is being said: one stop row on the stop tick with the cut's fade; 'like' is whole at full level; what of 'Florida.' the ramp lets out is measured 175ms
+stdout | tests/talk.wordend-player.test.ts > a spoken line stopped at the end of its word, through the sound's rows and the live player > two words that touch in the file: the first is whole at full level, and the ramp lets out the start of the second from the full level down
+MEASURED touching words through the player: A1.10 'One' ends 19.20, 'stack' begins 19.20; stop tick 19; the ramp runs 19.00..23.00: 3.3 ms of 'One' are inside the ramp; 'stack' begins at 95% of the level and 63.3 ms of it are let out, falling to nothing
+
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > wakes the audio in the press and plays from then on 30ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > opens the master to mix.pageMasterDb, which is 0 dB today: one number in the config, and no other (M41, point 2) 9ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > is silent again when the player stands up, and plays again at the next press 26ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > holds a browser's audio that runs without a press until the press 2ms
+ ✓ |unit| tests/livesound.player.test.ts > in capture nothing plays > starts no source for a capture's world, though the log is written all the same 30ms
+ ✓ |unit| tests/livesound.player.test.ts > in capture nothing plays > makes no audio context at all where the page never asks for the sound, as a capture does not 8ms
+stdout | tests/talk.wordend-player.test.ts > a spoken line stopped at the end of its word, through the sound's rows and the live player > two words with a pause longer than the ramp between them: the voice is at nothing before the second begins
+MEASURED separated words through the player: A1.01 'Ante' ends 22.02, 'up.' begins 30.60; stop tick 23; the ramp runs 23.00..27.00: nothing of 'up.' is let out
+
+ ✓ |unit| tests/talk.wordend-player.test.ts > a spoken line stopped at the end of its word, through the sound's rows and the live player > two words that touch in the file: the first is whole at full level, and the ramp lets out the start of the second from the full level down 23ms
+ ✓ |unit| tests/talk.wordend-player.test.ts > a spoken line stopped at the end of its word, through the sound's rows and the live player > two words with a pause longer than the ramp between them: the voice is at nothing before the second begins 19ms
+ ✓ |unit| tests/livesound.player.test.ts > in capture nothing plays > reads a line's length for a capture from the list alone, the same as live play has it 5ms
+ ✓ |unit| tests/livesound.player.test.ts > in capture nothing plays > leaves the log untouched: the night played live gives the log of the night captured 81ms
+ ✓ |unit| tests/livesound.player.test.ts > every sound from its place, heard from the player's head > places a voice at the man's mouth and the beds at their things; the room tone is everywhere 30ms
+ ✓ |unit| tests/livesound.player.test.ts > every sound from its place, heard from the player's head > moves the listener with the player's head 21ms
+ ✓ |unit| tests/livesound.player.test.ts > every sound from its place, heard from the player's head > follows a sound carried in a hand 21ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > sets no level on a bus: the four stand at 1, and the row's own gain carries the level of its class 11ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > brings a bed to mix.bedsBelowVoiceDb under mix.voiceLufs by its listed loudness, wherever it is 8ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > holds a line under mix.truePeakMaxDb by its listed peak, and counts it (decision B50) 20ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > turns the table's sounds down by mix.voiceOverRestMinDb while a voice sounds, and back after 38ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > brings a line to mix.voiceLufs from its measured loudness, and plays a sound at the level in its row 15ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > plays the piece the row names 37ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > loops a bed between the list's loop points 11ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > stops a line that is cut off, and lets go of what has ended 39ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > holds a line that is fetched and not decoded, decodes it, and starts it at its own first sample 19ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > makes the same man's next line wait for a held line by its lag: held nine ticks, the next starts nine ticks behind the night at its own first sample, and is counted as waiting for a line, not for a file 8ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > skips a sound whose file is not loaded, counts it, and goes on 11ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > plays the radio as one small speaker: one channel, a narrow band, from its place 19ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > plays the static of the radio's gap through the same small speaker, at the beds' level less its trim (M57) 475ms
+ ✓ |unit| tests/B16812/expiry.test.ts > keeps the explicit fade when a cut and natural boundary share a draw 151ms
+stdout | tests/B16812/expiry.test.ts > retires natural speech at the decoded boundary before external recovery, releasing both duck paths
+{
+  state: 'interrupted',
+  at: 1.25,
+  boundary: 190,
+  stopped: 1.25,
+  routed: false,
+  keys: [],
+  dryWet: [
+    { kind: 'ramp', value: 1, time: 1.33 },
+    { kind: 'ramp', value: 1, time: 1.33 }
+  ]
+}
+
+ ✓ |unit| tests/B16812/expiry.test.ts > retires natural speech at the decoded boundary before external recovery, releasing both duck paths 12ms
+ ✓ |unit| tests/B16812/expiry.test.ts > retires only the expired occurrence when a fresh play takes the same key on its boundary 13ms
+ ✓ |unit| tests/B16812/expiry.test.ts > keeps the original source: held 7ms
+ ✓ |unit| tests/B16812/expiry.test.ts > keeps the original source: suspended 12ms
+ ✓ |unit| tests/B16812/expiry.test.ts > keeps the original source: running 6ms
+ ✓ |unit| tests/B16812/expiry.test.ts > keeps the original source: early 6ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > plays Donnie's tape from the thing that plays it, through a wider band than the radio's and above it 21ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > feeds the voices, the table and the radio to one room of mix.roomReverbSeconds; the beds stay dry (M36) 193ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > takes a sound's feed to the room before its place: the panner never runs into the room (M36 point 4) 4ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > names each row it counts late, with why: past its file's end, or read too long after its tick (the manager's call 191, M101) 5ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard at the master (decision B74) > gives a sample under mix.truePeakMaxDb back as it is, and never passes its ceiling 90ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard at the master (decision B74) > starts to work at mix.truePeakMaxDb and not under it, by one sample over the other (M41: when the guard works it does not bend the wave: the limiter in front turns the sum down); the curve's ceiling is over that and under full scale 0ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard at the master (decision B74) > is one fixed table between the master and the output, made from the config and the tuning alone 29ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where the browser cannot run it, the graph is master -> curve as before, and the stats line says so 3ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where it loads before "Sit down", the graph is master -> limiter -> curve -> output, with nothing round it 6ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where its program does not load, the graph is master -> curve as before, and the stats line says why 4ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where its program fails on the sound's thread, it is taken out at once and the curve stands alone 7ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where it loads only after "Sit down", it is not put in under a sound: the curve alone until the next "Sit down" 18ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts nothing under the threshold, and nothing at it 0ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts one hold for samples close together, how long it lasted, and how deep the highest sample was taken 2ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts two holds when the samples lie TUNING.guardHoldJoinSeconds apart or more, across two stretches 6ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts a stretch handed over twice once, and says how much it never saw 1ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > reads the master's two sides just before the guard at every drawn frame, and hands the counts out in the stats and the stats line 4ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > M37: the stats take a reading of their own when they are asked for: what came since the last drawn frame is counted, or told as not seen 4ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > keeps no count on a player made without the guard, and says so 1ms
+ ✓ |unit| tests/talk.heldolder.test.ts > an older held line and the same man's newer line (B12376) > THE TICK: the newer line starts on the tick the older one ends by the night; the older one's file lands on that tick: it is not started, the newer runs untouched, and it is counted late 131ms
+ ✓ |unit| tests/talk.heldolder.test.ts > an older held line and the same man's newer line (B12376) > KEPT: the older one's file lands 30 ticks after the newer started: not started, counted late once, the newer untouched 9ms
+ ✓ |unit| tests/talk.heldolder.test.ts > an older held line and the same man's newer line (B12376) > KEPT: a held line with nothing newer under its key starts once at its own first sample when its file lands 8ms
+ ✓ |unit| tests/talk.heldolder.test.ts > an older held line and the same man's newer line (B12376) > KEPT: the same key only: another man's line starting lets a held line be; both are started, neither ended 9ms
+ ✓ |unit| tests/talk.heldolder.test.ts > an older held line and the same man's newer line (B12376) > KEPT: the newer line held too: it takes the key, and when both files land it alone starts, once, at its first sample 8ms
+ ✓ |unit| tests/talk.heldolder.test.ts > an older held line and the same man's newer line (B12376) > KEPT, THE TAIL: the older one's file lands one tick before the newer row: it starts at its first sample, and the newer waits by its lag and then starts 8ms
+stdout | tests/livesound.return.test.ts > the player leaves a night and comes back to it (B9252) > left in the radio's gap and back in the next piece: every bed and the piece start at the night's own place, the stopped static stays stopped, and the piece that had ended is not asked of the site
+MEASURED left at tick 17000, back at 17400: 7 sources started in the frame of the return (bed.room_tone, bed.fan_motor, bed.neon, bed.street, bed.radio_static, radio.in_your_arms, D2.01); asked of the site since: 0; counted late 5 (was 0)
+
+ ✓ |unit| tests/livesound.return.test.ts > the player leaves a night and comes back to it (B9252) > the radio's own order here: a piece, the gap, the next piece 3ms
+ ✓ |unit| tests/livesound.return.test.ts > the player leaves a night and comes back to it (B9252) > left in the radio's gap and back in the next piece: every bed and the piece start at the night's own place, the stopped static stays stopped, and the piece that had ended is not asked of the site 543ms
+stdout | tests/livesound.return.test.ts > the player leaves a night and comes back to it (B9252) > the lines said before the return are not decoded again; the line under way, its file not decoded, is decoded and is heard
+MEASURED 12 lines said, the player away 600 ticks: decodes since the return 1; files fetched fetched fetched fetched fetched fetched fetched fetched fetched fetched fetched fetched loaded
+
+ ✓ |unit| tests/livesound.return.test.ts > the player leaves a night and comes back to it (B9252) > the lines said before the return are not decoded again; the line under way, its file not decoded, is decoded and is heard 105ms
+ ✓ |unit| tests/livesound.return.test.ts > the player leaves a night and comes back to it (B9252) > is exact at the end: read at the tick its file ends a line is not decoded, read one tick before it is 124ms
+ ✓ |unit| tests/B16436/frozen-graph.test.ts > frozen exits renew only sound history, guard=true 409ms
+ ✓ |unit| tests/livesound.visibility.test.ts > the live desktop audio clock > leaves capture, the lobby, and a context suspended elsewhere alone 134ms
+ ✓ |unit| tests/livesound.visibility.test.ts > the live desktop audio clock > keeps the graph, cursor, live sources and player, even on duplicate events 20ms
+ ✓ |unit| tests/livesound.visibility.test.ts > the live desktop audio clock > waits for a pending Sit down, but not after cancellation 17ms
+ ✓ |unit| tests/livesound.visibility.test.ts > the live desktop audio clock > coalesces show/hide behind a suspend, then a hide behind a resume 4ms
+ ✓ |unit| tests/livesound.visibility.test.ts > the live desktop audio clock > restores a late pause only if still seated and visible 8ms
+ ✓ |unit| tests/livesound.visibility.test.ts > the live desktop audio clock > never resumes after shutdown, even with a return in flight 0ms
+ ✓ |unit| tests/livesound.visibility.test.ts > the live desktop audio clock > does not own a rejected pause; retries a refused resume in the next visible press 5ms
+ ✓ |unit| tests/B16436/frozen-graph.test.ts > frozen exits renew only sound history, guard=false 3ms
+ ✓ |unit| tests/B16436/frozen-graph.test.ts > frozen exits renew only sound history, guard=curve 274ms
+ ✓ |unit| tests/B16436/frozen-graph.test.ts > frozen exits renew only sound history, guard=limiter 3ms
+ ✓ |unit| tests/B16436/frozen-graph.test.ts > late joins on sit; stale processor error ignored, active failure drops to current curve 3ms
+ ✓ |unit| tests/B16436/frozen-graph.test.ts > replacement constructor failure uses the fresh fixed curve 87ms
+ ✓ |unit| tests/B16436/frozen-graph.test.ts > retirement ends processing, fresh sample zero emerges at exactly the normal 240-frame delay 3ms
+stdout | tests/B16788/lead.test.ts > A4.07 gives its fixed cross-moment answer a head start
+{
+  head: 'A4.07',
+  reply: 'A4.09',
+  leadTicks: 124,
+  ready: true,
+  decoded: [ 'decode-test', 'E1.04', 'A4.07', 'A4.09' ],
+  starts: [
+    { when: 1.6666666666666667, offset: 0 },
+    { when: 3.7333333333333334, offset: 0 }
+  ],
+  waiting: 0
+}
+
+stdout | tests/B16788/lead.test.ts > A10.22 gives its fixed cross-moment answer a head start
+{
+  head: 'A10.22',
+  reply: 'A10.22a',
+  leadTicks: 195,
+  ready: true,
+  decoded: [ 'decode-test', 'E1.04', 'A10.22', 'A10.22a' ],
+  starts: [
+    { when: 1.6666666666666667, offset: 0 },
+    { when: 4.916666666666667, offset: 0 }
+  ],
+  waiting: 0
+}
+
+ ✓ |unit| tests/B16788/lead.test.ts > A4.07 gives its fixed cross-moment answer a head start 139ms
+ ✓ |unit| tests/B16788/lead.test.ts > A10.22 gives its fixed cross-moment answer a head start 5ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: full 4ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: cut 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: silent 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: capture 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: hidden 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: stand 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > keeps the reply cold: other 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > does not choose an answer for A12.09 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > does not choose an answer for A13.01 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > a speculative large result cannot displace the opener or poison readiness 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > a speculative reject result cannot displace the opener or poison readiness 4ms
+ ✓ |unit| tests/B16788/lead.test.ts > a pending decode joins actual demand once without holding the page 3ms
+ ✓ |unit| tests/B16788/lead.test.ts > ordinary demand takes its space back before any real line is evicted 3ms
+stdout | tests/B16432/frozen-seat.test.ts > no old watch path at the next press, even before drawing a fresh log
+previous watch { at: 1.01, stopped: 1.01, routed: false }
+
+stdout | tests/B16432/frozen-seat.test.ts > no pending duck release from the last seat, dry and wet; radio untouched
+fading voice {
+  at: 1.21,
+  stopped: 1.21,
+  routed: false,
+  dryWet: [
+    { kind: 'set', value: 1, time: 1.21 },
+    { kind: 'set', value: 1, time: 1.21 }
+  ]
+}
+
+stdout | tests/B16432/frozen-seat.test.ts > disconnects a falling radio gap and the scheduled cassette hiss before it can begin
+handoff { when: 1, offset: 1 } 1.2 false
+handoff { when: 1.25, offset: 1 } 1.2 false
+
+ ✓ |unit| tests/B16432/frozen-seat.test.ts > no old watch path at the next press, even before drawing a fresh log 165ms
+ ✓ |unit| tests/B16432/frozen-seat.test.ts > no pending duck release from the last seat, dry and wet; radio untouched 6ms
+ ✓ |unit| tests/B16432/frozen-seat.test.ts > disconnects a falling radio gap and the scheduled cassette hiss before it can begin 5ms
+ ✓ |unit| tests/B16432/frozen-seat.test.ts > pause without departing keeps the source; running stand keeps the normal fade 4ms
+stdout | tests/B16808/interrupted.test.ts > external interruption at departure, zero elapsed audio time, same night=false
+{
+  sameNight: false,
+  at: 1.25,
+  stopped: 1.25,
+  routed: false,
+  close: { kind: 'set', value: 0, time: 1.25 },
+  reopen: [
+    { kind: 'set', value: 0, time: 1.25 },
+    { kind: 'ramp', value: 1, time: 1.75 }
+  ],
+  history: [ false, false, false ],
+  processors: 2
+}
+
+stdout | tests/B16808/interrupted.test.ts > external interruption at departure, zero elapsed audio time, same night=true
+{
+  sameNight: true,
+  at: 1.25,
+  stopped: 1.25,
+  routed: false,
+  close: { kind: 'set', value: 0, time: 1.25 },
+  reopen: [
+    { kind: 'set', value: 0, time: 1.25 },
+    { kind: 'ramp', value: 1, time: 1.75 }
+  ],
+  history: [ false, false, false ],
+  processors: 2
+}
+
+ ✓ |unit| tests/B16808/interrupted.test.ts > external interruption at departure, zero elapsed audio time, same night=false 161ms
+ ✓ |unit| tests/B16808/interrupted.test.ts > external interruption at departure, zero elapsed audio time, same night=true 5ms
+ ✓ |unit| tests/B16808/interrupted.test.ts > a running departure keeps the ordinary fade and history 3ms
+ ✓ |unit| tests/B16808/interrupted.test.ts > departure does not rebuild or try to reopen a closed context 2ms
+stdout | tests/B16784/wake.test.ts > retires a future reply before a trusted wake: stop
+{
+  reason: 'stop',
+  tick: 127,
+  scheduled: 2.3,
+  stopped: 2.066666666666667,
+  connected: false
+}
+
+ ✓ |unit| tests/B16784/wake.test.ts > retires a future reply before a trusted wake: stop 129ms
+stdout | tests/B16784/wake.test.ts > retires a future reply before a trusted wake: replace
+{
+  reason: 'replace',
+  tick: 127,
+  scheduled: 2.3,
+  stopped: 2.066666666666667,
+  connected: false
+}
+
+stdout | tests/B16784/wake.test.ts > retires a future reply before a trusted wake: silent
+{
+  reason: 'silent',
+  tick: 127,
+  scheduled: 2.3,
+  stopped: 2.066666666666667,
+  connected: false
+}
+
+stdout | tests/B16784/wake.test.ts > retires a future reply before a trusted wake: natural
+{
+  reason: 'natural',
+  tick: 210,
+  scheduled: 2.3,
+  stopped: 2.066666666666667,
+  connected: false
+}
+
+ ✓ |unit| tests/B16784/wake.test.ts > retires a future reply before a trusted wake: replace 3ms
+ ✓ |unit| tests/B16784/wake.test.ts > retires a future reply before a trusted wake: silent 2ms
+ ✓ |unit| tests/B16784/wake.test.ts > retires a future reply before a trusted wake: natural 2ms
+ ✓ |unit| tests/B16784/wake.test.ts > checks a pending frame on refusal, not before, without needing another draw 2ms
+ ✓ |unit| tests/B16784/wake.test.ts > keeps a valid frozen reply through a mismatched stop and refused resume 2ms
+ ✓ |unit| tests/B16784/wake.test.ts > does not retire a started held word on the frozen clock 2ms
+ ✓ |unit| tests/B16784/wake.test.ts > normal running cancellation still removes the pending reply 1ms
+
+ Test Files  11 passed (11)
+      Tests  109 passed (109)
+   Start at  17:43:35
+   Duration  8.60s (transform 4.50s, setup 0ms, import 10.65s, tests 4.61s, environment 1ms)
+
+green exit 0
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8934408192 17193394176  35% /
+Mon Dec 21 17:43:44 UTC 2026

@@ -1,0 +1,183 @@
+Mon Dec 21 17:42:58 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8934166528 17193635840  35% /
+5238 tests/B16812/expiry.test.ts
+[agent/audio-b16812 446593f] B16812: cover seated natural expiry on an externally interrupted clock
+ 1 file changed, 103 insertions(+)
+ create mode 100644 tests/B16812/expiry.test.ts
+446593f14d8df97d9bf2cc9c03a7cddefedeb1bc
+3c174a907ab8eee9786983c1d2020b2c53a7e612
+
+ RUN  v4.1.12 <repo>
+
+stdout | tests/B16812/expiry.test.ts > retires natural speech at the decoded boundary before external recovery, releasing both duck paths
+{
+  state: 'interrupted',
+  at: 1.25,
+  boundary: 190,
+  stopped: null,
+  routed: true,
+  keys: [ 'line:Donnie' ],
+  dryWet: [
+    { kind: 'ramp', value: 0.31622776601683794, time: 1.08 },
+    { kind: 'ramp', value: 0.31622776601683794, time: 1.08 }
+  ]
+}
+
+ × |unit| tests/B16812/expiry.test.ts > retires natural speech at the decoded boundary before external recovery, releasing both duck paths 162ms
+   → expected null to be 1.25 // Object.is equality
+   → expected true to be false // Object.is equality
+   → expected [ 'line:Donnie' ] to not include 'line:Donnie'
+   → expected { kind: 'ramp', …(2) } to deeply equal { kind: 'ramp', value: 1, time: 1.33 }
+   → expected { kind: 'ramp', …(2) } to deeply equal { kind: 'ramp', value: 1, time: 1.33 }
+   → expected true to be false // Object.is equality
+ × |unit| tests/B16812/expiry.test.ts > retires only the expired occurrence when a fresh play takes the same key on its boundary 10ms
+   → expected 1.3 to be 1.25 // Object.is equality
+   → expected true to be false // Object.is equality
+ ✓ |unit| tests/B16812/expiry.test.ts > keeps the original source: held 8ms
+ ✓ |unit| tests/B16812/expiry.test.ts > keeps the original source: suspended 7ms
+ ✓ |unit| tests/B16812/expiry.test.ts > keeps the original source: running 7ms
+ ✓ |unit| tests/B16812/expiry.test.ts > keeps the original source: early 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16812/expiry.test.ts > retires natural speech at the decoded boundary before external recovery, releasing both duck paths
+AssertionError: expected null to be 1.25 // Object.is equality
+
+- Expected:
+1.25
+
++ Received:
+null
+
+ ❯ tests/B16812/expiry.test.ts:69:28
+     67|     keys: player.sounding(), dryWet: gains.map(g => g.calls.at(-1)) });
+     68|   expect(audio.state).toBe("interrupted");
+     69|   expect.soft(old.stopped).toBe(at);
+       |                            ^
+     70|   expect.soft(old.reaches(audio.destination)).toBe(false);
+     71|   expect.soft(player.sounding()).not.toContain(key);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |unit| tests/B16812/expiry.test.ts > retires natural speech at the decoded boundary before external recovery, releasing both duck paths
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/B16812/expiry.test.ts:70:47
+     68|   expect(audio.state).toBe("interrupted");
+     69|   expect.soft(old.stopped).toBe(at);
+     70|   expect.soft(old.reaches(audio.destination)).toBe(false);
+       |                                               ^
+     71|   expect.soft(player.sounding()).not.toContain(key);
+     72|   for (const g of gains) expect.soft(g.calls.at(-1)).toEqual({ kind: "…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |unit| tests/B16812/expiry.test.ts > retires natural speech at the decoded boundary before external recovery, releasing both duck paths
+AssertionError: expected [ 'line:Donnie' ] to not include 'line:Donnie'
+ ❯ tests/B16812/expiry.test.ts:71:38
+     69|   expect.soft(old.stopped).toBe(at);
+     70|   expect.soft(old.reaches(audio.destination)).toBe(false);
+     71|   expect.soft(player.sounding()).not.toContain(key);
+       |                                      ^
+     72|   for (const g of gains) expect.soft(g.calls.at(-1)).toEqual({ kind: "…
+     73|   back();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |unit| tests/B16812/expiry.test.ts > retires natural speech at the decoded boundary before external recovery, releasing both duck paths
+ FAIL  |unit| tests/B16812/expiry.test.ts > retires natural speech at the decoded boundary before external recovery, releasing both duck paths
+AssertionError: expected { kind: 'ramp', …(2) } to deeply equal { kind: 'ramp', value: 1, time: 1.33 }
+
+- Expected
++ Received
+
+  {
+    "kind": "ramp",
+-   "time": 1.33,
+-   "value": 1,
++   "time": 1.08,
++   "value": 0.31622776601683794,
+  }
+
+ ❯ tests/B16812/expiry.test.ts:72:54
+     70|   expect.soft(old.reaches(audio.destination)).toBe(false);
+     71|   expect.soft(player.sounding()).not.toContain(key);
+     72|   for (const g of gains) expect.soft(g.calls.at(-1)).toEqual({ kind: "…
+       |                                                      ^
+     73|   back();
+     74|   expect(audio.starts).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |unit| tests/B16812/expiry.test.ts > retires natural speech at the decoded boundary before external recovery, releasing both duck paths
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/B16812/expiry.test.ts:75:47
+     73|   back();
+     74|   expect(audio.starts).toHaveLength(1);
+     75|   expect.soft(old.reaches(audio.destination)).toBe(false);
+       |                                               ^
+     76|   expect(audio.resumes).toBe(1);
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |unit| tests/B16812/expiry.test.ts > retires only the expired occurrence when a fresh play takes the same key on its boundary
+AssertionError: expected 1.3 to be 1.25 // Object.is equality
+
+- Expected
++ Received
+
+- 1.25
++ 1.3
+
+ ❯ tests/B16812/expiry.test.ts:81:28
+     79| it("retires only the expired occurrence when a fresh play takes the sa…
+     80|   const { audio, player, old, at, back, gains, files } = await visit("…
+     81|   expect.soft(old.stopped).toBe(at);
+       |                            ^
+     82|   expect.soft(old.reaches(audio.destination)).toBe(false);
+     83|   const fresh = audio.starts[1];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  |unit| tests/B16812/expiry.test.ts > retires only the expired occurrence when a fresh play takes the same key on its boundary
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/B16812/expiry.test.ts:82:47
+     80|   const { audio, player, old, at, back, gains, files } = await visit("…
+     81|   expect.soft(old.stopped).toBe(at);
+     82|   expect.soft(old.reaches(audio.destination)).toBe(false);
+       |                                               ^
+     83|   const fresh = audio.starts[1];
+     84|   expect(fresh.buffer).toBe(files.get(next));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  17:43:01
+   Duration  3.09s (transform 2.11s, setup 0ms, import 2.71s, tests 202ms, environment 0ms)
+
+red exit 1
+Mon Dec 21 17:43:05 UTC 2026
