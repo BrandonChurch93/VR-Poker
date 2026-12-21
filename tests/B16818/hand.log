@@ -1,0 +1,59 @@
+B16818_SAVE=1 NO_COLOR=1 timeout 110 node_modules/.bin/vitest run tests/B16818/post-grip.test.ts --no-file-parallelism --reporter=verbose
+
+ RUN  v4.1.12 /home/user/workspace/guide
+
+stdout | tests/B16818/post-grip.test.ts > after a bottle-diverted roll, use real fingers to recover the same can and resume poker
+GRIP {"seed":877,"initial":{"n":137,"active":0,"first":[],"paths":0,"gather":0,"man":0,"holds":[null,null]},"standIns":[]}
+GRIP {"served":956,"id":"bought.1","p":[0.22,0.8275,0.13],"where":"table","orders":[],"pending":{"actor":"You","what":"ante"}}
+GRIP {"at":1206,"grip":"bought.1","skipped":[]}
+GRIP {"aim":1207,"n":1,"sprays":["use.hairspray.spray.vince"],"held":"bought.1"}
+GRIP {"aim":1567,"n":2,"sprays":["use.hairspray.spray.vince","use.hairspray.spray.vince"],"held":"bought.1"}
+GRIP {"taken":1997,"id":"bought.1","held":"bought.1"}
+GRIP {"aim":1927,"n":3,"sprays":["use.hairspray.spray.vince","use.hairspray.spray.vince","use.hairspray.spray.vince"],"held":"bought.1"}
+GRIP {"t":5659,"endedBy":"showdown","winners":["Sal"]}
+GRIP {"startTake":5660,"bottle":"whiskey_bottle","p":[0.328,0.88,0.199]}
+GRIP {"t":5725,"held":true,"where":"hand","p":[0.328,0.88,0.199],"v":[0,0,0],"skipped":[]}
+GRIP {"pushed":5971,"held":"whiskey_bottle","p":[0.328,1.2,0.199],"skipped":[]}
+GRIP {"t":6029,"held":false,"where":"table","p":[-0.16,0.88,0.01],"v":[0,0,0],"skipped":[]}
+GRIP {"t":6046,"bottle":[-0.16,0.88,0.04318712499999998],"where":"table","held":false,"asleep":false}
+GRIP {"whiskey":"whiskey_bottle","p":[-0.16,0.88,0.05878324999999994],"q":[0,0.27874850964176334,0,0.9603641332184869],"where":"table","asleep":true,"omitted":1,"referenceWithoutBottle":{"p":[-0.18,0.771,0.02],"v":[0.8101042226195452,0,0.6797581544152174],"freeM":0.38000000000000006,"how":"roll","end":[0.1110968883852117,0.26425929168088497]},"guides":[["house_card",[0.005,0.7404999999999999,0.286]],["ranking_card",[0,0.7404,0.161]]]}
+GRIP {"end":6091,"phase":"beforeShop","hand":[-0.5504,0.79,0.1689],"plan":{"p":[-0.3,0.771,-0.12],"v":[0.9628317610050057,0,0.5558911764005613],"freeM":0.4200000000000001,"how":"roll","end":[0.06373066958946433,0.09000000000000002]},"referenceMs":19.998845000000074,"obstacles":81,"n":138,"active":0,"first":[],"paths":0,"gather":0,"man":0,"holds":[null,null],"R":[-0.5504,0.79,0.1689],"L":[-0.5496,0.79,-0.1711],"heads":[[-0.8230232492840502,1.327645499792736,0.0316781217549047],[-0.0032949012763866248,1.1611895267680064,-0.6268958232422792],[0.8714718060865019,1.2635344523329566,-0.011819042254546962]],"can":{"id":"bought.1","kind":"hairspray","where":"away","q":[-0.04143048267394045,0.9261792126756158,0.09217096145447835,-0.36329064807332684],"owner":"You","tip":false},"shop":{"kept":[["bought.1",true]],"bought":[{"uid":"bought.1","item":"hairspray","tick":956}],"serve":null,"ball":0,"dart":0,"back":0,"jolt":0}}
+GRIP {"t":6091,"ms":75.21846499999992,"shopMs":22.226744999999937,"n":138,"active":0,"first":[],"paths":0,"gather":0,"man":0,"holds":[null,null],"R":[-0.5504,0.79,0.1689],"L":[-0.5496,0.79,-0.1711],"heads":[[-0.8230232492840502,1.327645499792736,0.0316781217549047],[-0.0032949012763866248,1.1611895267680064,-0.6268958232422792],[0.8714718060865019,1.2635344523329566,-0.011819042254546962]]}
+GRIP {"end":6091,"inputKeys":["2100:a","3060:b","4080:d","4680:b","4980:a","5370:s"],"pending":{"actor":"Sal","what":"start_hand"},"row":{"id":"bought.1","p":[-0.3,0.771,-0.12],"v":[0.9628317610050057,0,0.5558911764005613]},"shopMs":22.226744999999937,"priorShopMedianMs":0.17987999999968451,"priorShopP95Ms":0.576811999999336,"same":true}
+GRIP {"t":6092,"ms":3.128108999999313,"shopMs":0.37703899999905843,"n":138,"active":27,"first":[["card.1","air",true,false],["card.2","air",true,false],["card.3","air",true,false]],"paths":26,"gather":26,"man":0,"holds":[null,null],"R":[-0.5504,0.79,0.1689],"L":[-0.5496,0.79,-0.1711],"heads":[[-0.8230213440294485,1.3276457083650295,0.03167522633777389],[-0.0032949259381644643,1.1611895267680064,-0.6268958235192059],[0.8714718060865019,1.2635344523329566,-0.011819042254546962]]}
+GRIP {"t":6092,"p":[-0.2848377736927421,0.8275,-0.11124608455999065],"q":[-0.04143048267394045,0.9261792126756158,0.09217096145447835,-0.36329064807332684],"v":[0.8920341842456279,0,0.5150161764005613],"where":"table","asleep":false,"ev":[]}
+GRIP {"t":6110,"p":[-0.1948690371698938,0.8275,-0.05930261030987369],"q":[0,-0.9290496272980556,0,0.3699551189230174],"v":[0,0,0],"where":"table","asleep":true,"ev":[]}
+GRIP {"rest":6110,"id":"bought.1","p":[-0.1948690371698938,0.8275,-0.05930261030987369],"on":"felt","ready":false,"drift":0.001194030798800452,"peakPaths":26,"maxStep":0.059150436533666736,"miss":0.2986052206197474,"orders":1}
+GRIP {"phase":"attempt","inside":false,"near":"bought.1"}
+GRIP {"phase":"reach","tick":6140,"id":"bought.1","where":"table","owner":"You","heldBy":null,"hand":null,"blend":0,"wrist":[-0.1957868,1.07664,0.2625205],"p":[-0.1948690371698938,0.8275,-0.05930261030987369],"rise":0,"bottleShift":0,"skipped":[]}
+GRIP {"phase":"reach","tick":6170,"id":"bought.1","where":"table","owner":"You","heldBy":null,"hand":null,"blend":0,"wrist":[-0.1923155,0.9590913,0.0241817],"p":[-0.1948690371698938,0.8275,-0.05930261030987369],"rise":0,"bottleShift":0,"skipped":[]}
+GRIP {"phase":"touch","tick":6186,"id":"bought.1","where":"hand","owner":"You","heldBy":"left","hand":"bought.1","blend":0.1428571,"wrist":[-0.1923155,0.9247455,0.0241817],"p":[-0.194869,0.8275,-0.0593026],"rise":0,"bottleShift":0,"skipped":[]}
+GRIP {"phase":"grip","tick":6192,"id":"bought.1","where":"hand","owner":"You","heldBy":"left","hand":"bought.1","blend":1,"wrist":[-0.1923155,0.9247455,0.0241817],"p":[-0.194869,0.8275001,-0.0593026],"rise":9.999999994736442e-8,"bottleShift":0,"skipped":[]}
+GRIP {"label":"grip","input":6192,"worldTick":6193,"eye":{"p":[0,1.2,0.9],"q":[-0.1798996,0.0983863,0.0180768,0.9785855]},"captions":true}
+GRIP {"phase":"reach","tick":6200,"id":"bought.1","where":"hand","owner":"You","heldBy":"left","hand":"bought.1","blend":1,"wrist":[-0.1940667,0.9336106,0.0256148],"p":[-0.1966202,0.8363652,-0.0578695],"rise":0.008865200000000018,"bottleShift":0,"skipped":[]}
+GRIP {"phase":"afterTake","grip":6186,"full":6192,"rise":0.21500010000000003,"tick":6229,"id":"bought.1","where":"hand","owner":"You","heldBy":"left","hand":"bought.1","blend":1,"wrist":[-0.1923155,1.1397455,0.0241817],"p":[-0.194869,1.0425001,-0.0593026],"bottleShift":0,"skipped":[],"sprays":[]}
+GRIP {"phase":"aim","i":41,"tick":6271,"id":"bought.1","where":"hand","owner":"You","heldBy":"left","hand":"bought.1","blend":1,"wrist":[-0.0142424,1.199949,0.1945364],"p":[-0.0157889,1.1054617,0.1079189],"rise":0.2779617,"bottleShift":0,"skipped":[],"sounds":[],"hits":[]}
+GRIP {"label":"lift","input":6271,"worldTick":6272,"eye":{"p":[0,1.2,0.9],"q":[-0.1798996,0.0983863,0.0180768,0.9785855]},"captions":true}
+GRIP {"phase":"aim","i":69,"tick":6299,"id":"bought.1","where":"hand","owner":"You","heldBy":"left","hand":"bought.1","blend":1,"wrist":[-0.0015229,1.2042492,0.2067046],"p":[-0.0042697,1.1104098,0.1194151],"rise":0.2829098,"bottleShift":0,"skipped":[],"sounds":[{"tick":6299,"id":"spray.burst","source":"thing:bought.1"}],"hits":[{"event":"use.hairspray.spray.sal","dispatchedTick":6299}]}
+GRIP {"phase":"aim","i":74,"tick":6304,"id":"bought.1","where":"hand","owner":"You","heldBy":"left","hand":"bought.1","blend":1,"wrist":[-0.0015229,1.2042492,0.2067046],"p":[-0.0042693,1.1104603,0.1193609],"rise":0.28296029999999994,"bottleShift":0,"skipped":[],"sounds":[{"tick":6299,"id":"spray.burst","source":"thing:bought.1"}],"hits":[{"event":"use.hairspray.spray.sal","dispatchedTick":6299}]}
+GRIP {"label":"spray","input":6304,"worldTick":6305,"eye":{"p":[0,1.2,0.9],"q":[-0.1798996,0.0983863,0.0180768,0.9785855]},"captions":true}
+GRIP {"phase":"aim","i":95,"tick":6325,"id":"bought.1","where":"hand","owner":"You","heldBy":"left","hand":"bought.1","blend":1,"wrist":[-0.0015229,1.2042492,0.2067046],"p":[-0.0071913,1.1105521,0.1194031],"rise":0.28305210000000003,"bottleShift":0,"skipped":[],"sounds":[{"tick":6299,"id":"spray.burst","source":"thing:bought.1"}],"hits":[{"event":"use.hairspray.spray.sal","dispatchedTick":6299}]}
+GRIP {"phase":"used","rise":0.21500010000000003,"tick":6409,"id":"bought.1","where":"hand","owner":"You","heldBy":"left","hand":"bought.1","blend":1,"wrist":[-0.1923155,1.1397455,0.0241817],"p":[-0.194869,1.0425001,-0.0593026],"bottleShift":0,"skipped":[],"sounds":[{"tick":6299,"id":"spray.burst","source":"thing:bought.1"}],"hits":[{"event":"use.hairspray.spray.sal","dispatchedTick":6299}]}
+GRIP {"phase":"nextHand","tick":6425,"event":{"kind":"ante_paid","seat":"Sal","stacks":1,"dollars":10,"allIn":false,"tick":6425,"hand":2}}
+GRIP {"phase":"nextHand","tick":6450,"event":{"kind":"ante_paid","seat":"You","stacks":1,"dollars":10,"allIn":false,"tick":6450,"hand":2}}
+GRIP {"phase":"continued","ante":6450,"keys":["6450:a"],"orders":[{"uid":"bought.1","item":"hairspray","tick":956}],"over":false,"tick":6450,"id":"bought.1","where":"hand","owner":"You","heldBy":"left","hand":"bought.1","blend":1,"wrist":[-0.1923155,1.1397455,0.0241817],"p":[-0.194869,1.0425001,-0.0593026],"rise":0.21500010000000003,"bottleShift":0,"skipped":[]}
+
+ ✓ tests/B16818/post-grip.test.ts > after a bottle-diverted roll, use real fingers to recover the same can and resume poker 11575ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  17:51:24
+   Duration  17.38s (transform 4.52s, setup 0ms, import 5.56s, tests 11.58s, environment 0ms)
+
+
+exit 0
+timeout 90 node_modules/.bin/tsc --ignoreConfig --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM,DOM.Iterable --strict --skipLibCheck --resolveJsonModule --isolatedModules --types node,vite/client tests/B16818/post-grip.test.ts
+tests/B16818/post-grip.test.ts(270,36): error TS2783: 'rise' is specified more than once, so this usage will be overwritten.
+tests/B16818/post-grip.test.ts(286,21): error TS2783: 'rise' is specified more than once, so this usage will be overwritten.
+
+exit 1
