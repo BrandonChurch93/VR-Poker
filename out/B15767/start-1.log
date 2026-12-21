@@ -1,0 +1,37 @@
+0f1fb321142c02f4bc383b14ea4102ca6f5b3da1
+570624497894a5f88d80ea0c329435096ed11d2f
+6b39f45080ea141769dd31f9d44f38ad391b99df
+6974ab3ad739b761ea5cdbc91cfbcf1642038158
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8226672640 17901129728  32% /
+node_modules/three/package.json:  "version": "0.185.0",
+node_modules/typescript/package.json:    "version": "7.0.2",
+node_modules/vite/package.json:  "version": "8.4.1",
+node_modules/vitest/package.json:  "version": "4.1.12",
+safe copy 15/15; start #1 25/45s
+6213bc37862b2780e896aed756b3643457506603050831e43a5fe63170408a74  tests/B15767/raise-window.test.ts
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+Mon Dec 21 06:30:03 UTC 2026
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 --retry=0 tests/B15767/raise-window.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/b15677[39m
+
+[90mstdout[2m | tests/B15767/raise-window.test.ts[2m > [22m[2mmeasures one first-round double raise without injecting a cue
+[22m[39m{"list":"THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.","seed":1987,"inputs":[{"tick":3640,"what":"ante","stacks":1},{"tick":4586,"what":"turn","stacks":1}],"moves":[[4514,"Donnie","bet",null],[4586,"You","call",null],[4782,"Vince","call",null],[4928,"Sal","raise","Donnie"],[5118,"Donnie","raise","Sal"]],"stop":5299,"span":72,"settle":51,"spacing":1800,"pad":4,"unobserved":["F1.12"],"files":[["F1.43",false],["F1.07",false],["F1.12",false]],"forbidden":[],"starts":[],"dialogue":[["E1.01","Donnie",0,239,null],["E1.02","Sal",251,315,null],["E1.03","Donnie",360,533,null],["E1.04","Sal",545,895,null],["E1.05","Sal",907,963,null],["E1.06","Vince",1008,1055,null],["E1.07","Sal",1067,1216,null],["E1.08","Donnie",1228,1375,null],["E1.09","Sal",1420,1530,null],["E1.10","Donnie",1542,1648,null],["E1.11","Vince",1693,1752,null],["E1.12","Donnie",1872,1988,null],["E1.13","Sal",2000,2077,null],["E1.14","Sal",2122,2385,null],["E1.19","Vince",2397,2510,null],["E1.20","Donnie",2522,2660,null],["E1.21","Sal",2672,2794,null],["E1.22","Sal",2839,3095,null],["E1.23","Sal",3140,3220,null],["E2.01","Sal",3220,3508,null],["D4.05","Donnie",3520,3663,null],["A2.01","Sal",3700,3842,null],["A6.23","Donnie",4526,4574,null],["B1.09","Sal",4616,4754,null],["A6.45","Sal",4940,5001,null],["A6.63","Donnie",5130,5390,null]]}
+{"edge":{"id":"F1.43","man":"Donnie","since":4929,"marked":true,"lost":null,"post":{"action":"idle","busyUntil":null,"line":null,"face":null,"tells":["donnie_grins"],"quiet":false,"activeGesture":false,"dip":false,"counter":false,"catch":false,"homing":false,"carried":0,"queue":0,"awaits":0,"hit":null}},"admit":4930,"earliest":4981,"admittedForObservation":true,"gates":{"speech settle":[4981,4982,4983,4984,4985,4986,4987,4988,4989,4990,4991,4992,4993,4994,4995,4996,4997,4998,4999,5000],"no observed headroom":[4981,4982,4983,4984,4985,4986,4987,4988,4989,4990,4991,4992,4993,4994,4995,4996,4997,4998,4999,5000]},"changes":[[4929,{"action":"idle","variant":0,"actionUntil":4812,"business":5052,"bodyDeadline":5048,"mouthBusy":false,"line":4940,"step":5118,"nudge":null,"events":["move","turn_started"],"siren":null,"other":[],"wants":[],"prior":null,"speaking":[]}],[4930,{"action":"idle","variant":0,"actionUntil":4812,"business":5052,"bodyDeadline":5048,"mouthBusy":false,"line":4940,"step":5118,"nudge":null,"events":[],"siren":null,"other":[],"wants":[],"prior":null,"speaking":[]}],[4941,{"action":"idle","variant":0,"actionUntil":4812,"business":5052,"bodyDeadline":5048,"mouthBusy":false,"line":null,"step":5118,"nudge":null,"events":["line_said"],"siren":null,"other":[],"wants":[],"prior":null,"speaking":[]}],[4942,{"action":"idle","variant":0,"actionUntil":4812,"business":5052,"bodyDeadline":5048,"mouthBusy":false,"line":null,"step":5118,"nudge":null,"events":[],"siren":null,"other":[],"wants":[],"prior":null,"speaking":["A6.45"]}]],"projectedStartAndTicks":[],"maxObservedTicks":0,"truncated":false}
+{"edge":{"id":"F1.07","man":"Sal","since":5119,"marked":true,"lost":null,"post":{"action":"idle","busyUntil":null,"line":null,"face":null,"tells":[],"quiet":false,"activeGesture":false,"dip":false,"counter":false,"catch":false,"homing":false,"carried":0,"queue":0,"awaits":0,"hit":null}},"admit":5120,"earliest":5171,"admittedForObservation":true,"gates":{"speech settle":[5171,5172,5173,5174,5175,5176,5177,5178,5179,5180,5181,5182,5183,5184,5185,5186,5187,5188,5189,5190],"no observed headroom":[5171,5172,5173,5174,5175,5176,5177,5178,5179,5180,5181,5182,5183,5184,5185,5186,5187,5188,5189,5190]},"changes":[[5119,{"action":"idle","variant":0,"actionUntil":5004,"business":5541,"bodyDeadline":5537,"mouthBusy":false,"line":5130,"step":null,"nudge":5838,"events":["move","turn_started"],"siren":null,"other":[],"wants":[],"prior":null,"speaking":[]}],[5120,{"action":"idle","variant":0,"actionUntil":5004,"business":5541,"bodyDeadline":5537,"mouthBusy":false,"line":5130,"step":null,"nudge":5838,"events":[],"siren":null,"other":[],"wants":[],"prior":null,"speaking":[]}],[5121,{"action":"turn to the player","variant":1,"actionUntil":5256,"business":5541,"bodyDeadline":5537,"mouthBusy":false,"line":5130,"step":null,"nudge":5838,"events":[],"siren":null,"other":[],"wants":[],"prior":null,"speaking":[]}],[5131,{"action":"turn to the player","variant":1,"actionUntil":5256,"business":5541,"bodyDeadline":5537,"mouthBusy":false,"line":5220,"step":null,"nudge":5838,"events":["line_said"],"siren":null,"other":[],"wants":[],"prior":null,"speaking":[]}],[5132,{"action":"turn to the player","variant":1,"actionUntil":5256,"business":5541,"bodyDeadline":5537,"mouthBusy":false,"line":5220,"step":null,"nudge":5838,"events":[],"siren":null,"other":[],"wants":[],"prior":null,"speaking":["A6.63"]}]],"projectedStartAndTicks":[],"maxObservedTicks":0,"truncated":false}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15767/raise-window.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 5706[2mms[22m[39m
+   [33m[2m✓[22m[39m measures one first-round double raise without injecting a cue [33m 5704[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 06:30:05
+[2m   Duration [22m 9.66s[2m (transform 3.01s, setup 0ms, import 3.79s, tests 5.71s, environment 0ms)[22m
+
+RC=0
+elapsed_s=12.02
+Mon Dec 21 06:30:15 UTC 2026
