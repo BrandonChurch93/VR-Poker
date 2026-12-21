@@ -1,0 +1,94 @@
+{
+  "made": "Dec 21, 2026, 4:18 AM MT",
+  "agent": "B16274",
+  "commit": "bb8d190",
+  "configSha256": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "still",
+  "tier": "rough",
+  "view": "eyes",
+  "width": 1280,
+  "height": 720,
+  "key": "delivery",
+  "frame": 405,
+  "tick": 810,
+  "wetUntil": null,
+  "serve": "sliding",
+  "take": {
+    "takeSha256": "74ecfa988b5535f03001aa0edded98b060700ecac68fbef3d4e67bad2717568d",
+    "ticks": 1740,
+    "startTick": 0,
+    "preset": "gag.hands.drink.vince",
+    "seed": 1987,
+    "slide": 771,
+    "bought": 850,
+    "wet": 941,
+    "event": [
+      {
+        "tick": 942,
+        "name": "hands.drink.vince",
+        "happenedTick": 940
+      }
+    ],
+    "sounds": [
+      {
+        "id": "shop.slide",
+        "tick": 770,
+        "source": "Sal"
+      },
+      {
+        "id": "liquid.poured",
+        "tick": 940,
+        "source": "Vince"
+      },
+      {
+        "id": "H1.11",
+        "tick": 1198,
+        "source": "Vince.mouth"
+      }
+    ],
+    "frames": [
+      {
+        "key": "delivery",
+        "frame": 405,
+        "tick": 810,
+        "wetUntil": null,
+        "serve": "sliding"
+      },
+      {
+        "key": "before",
+        "frame": 469,
+        "tick": 938,
+        "wetUntil": null,
+        "serve": null
+      },
+      {
+        "key": "onset",
+        "frame": 473,
+        "tick": 946,
+        "wetUntil": 1420,
+        "serve": null
+      },
+      {
+        "key": "reaction",
+        "frame": 611,
+        "tick": 1222,
+        "wetUntil": 1420,
+        "serve": null
+      }
+    ]
+  },
+  "sourcePngHash": "4718f9fe4ab91c4ac93139e123dc51d88c80b77b28b4b6ecda1b4e616a948e90",
+  "jpegHash": "f83f6b68d99eece4d6973f36b0a31db63ed63b9609483c529ee50e09983784d4",
+  "siteHash": "06b94567bf9b1a01e1ec888f27108b731aba71464f5db04604b77c09a1b59e5e",
+  "drawCalls": 88
+}
