@@ -1,0 +1,135 @@
+2026-12-21T07:43:25-07:00
+6faa25a8c5251ea6ae6d5fb64603c69b15dd48df
+B16483 before; 40s estimate/80s cap; 5 GiB + 512 MiB
+2e3b6e9decd9385235dc7ffafd2d9f0664d3952fed22ce45cf85790e1e374610  tests/B16483/cut-track.test.ts
+c70a2674c12201816b09fafe40ab52c68e88d04d3168ad77cce4d50fe06b8a3b  tests/B16298/owner.test.ts
+d5b210921821d7a97042c1156bb0a876bf6d26600a95efb9d077683792f63919  tools/mix.mjs
+3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591  config/showcase.json
+82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f  public/audio/manifest.json
+2cabc3c64c02b300884becadd5ad7c84c37ae36d88ba63248d2a9b0434b93fe5  public/audio/opus/sfx/clip.cut.ogg
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8125227008 18002575360  32% /
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16483/cut-track.test.ts tests/B16298/owner.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/grip
+
+ ✓ |unit| tests/B16298/owner.test.ts (10 tests) 376ms
+stdout | tests/B16483/cut-track.test.ts > left first; off keeps one shipped cut on the surviving seat
+{"first":"left","exit":"off","shares":[0,0,0,0],"pcm":"405d46e8a3716b0b5bc30ae267e379da92bb417455dabb48a2201fc7575a9f58","source":"2cabc3c64c02b300884becadd5ad7c84c37ae36d88ba63248d2a9b0434b93fe5"}
+
+stdout | tests/B16483/cut-track.test.ts > left first; lost keeps one shipped cut on the surviving seat
+{"first":"left","exit":"lost","shares":[0,0,0,0],"pcm":"405d46e8a3716b0b5bc30ae267e379da92bb417455dabb48a2201fc7575a9f58","source":"2cabc3c64c02b300884becadd5ad7c84c37ae36d88ba63248d2a9b0434b93fe5"}
+
+stdout | tests/B16483/cut-track.test.ts > left first; drop keeps one shipped cut on the surviving seat
+{"first":"left","exit":"drop","shares":[0,0,0,0],"pcm":"405d46e8a3716b0b5bc30ae267e379da92bb417455dabb48a2201fc7575a9f58","source":"2cabc3c64c02b300884becadd5ad7c84c37ae36d88ba63248d2a9b0434b93fe5"}
+
+stdout | tests/B16483/cut-track.test.ts > left first; opposite keeps one shipped cut on the surviving seat
+{"first":"left","exit":"opposite","shares":[0,0,0,0],"pcm":"405d46e8a3716b0b5bc30ae267e379da92bb417455dabb48a2201fc7575a9f58","source":"2cabc3c64c02b300884becadd5ad7c84c37ae36d88ba63248d2a9b0434b93fe5"}
+
+stdout | tests/B16483/cut-track.test.ts > right first; off keeps one shipped cut on the surviving seat
+{"first":"right","exit":"off","shares":[-0.5955585758319424,-0.5955585760961968,-0.5955585734024041,-0.5955585785714185],"pcm":"4018a706c9b75c083178262a24deac355774350d33a5ae28e3d407567b75e77f","source":"2cabc3c64c02b300884becadd5ad7c84c37ae36d88ba63248d2a9b0434b93fe5"}
+
+stdout | tests/B16483/cut-track.test.ts > right first; lost keeps one shipped cut on the surviving seat
+{"first":"right","exit":"lost","shares":[-0.5955585758319424,-0.5955585760961968,-0.5955585734024041,-0.5955585785714185],"pcm":"4018a706c9b75c083178262a24deac355774350d33a5ae28e3d407567b75e77f","source":"2cabc3c64c02b300884becadd5ad7c84c37ae36d88ba63248d2a9b0434b93fe5"}
+
+stdout | tests/B16483/cut-track.test.ts > right first; drop keeps one shipped cut on the surviving seat
+{"first":"right","exit":"drop","shares":[-0.5955585758319424,-0.5955585760961968,-0.5955585734024041,-0.5955585785714185],"pcm":"4018a706c9b75c083178262a24deac355774350d33a5ae28e3d407567b75e77f","source":"2cabc3c64c02b300884becadd5ad7c84c37ae36d88ba63248d2a9b0434b93fe5"}
+
+stdout | tests/B16483/cut-track.test.ts > right first; opposite keeps one shipped cut on the surviving seat
+{"first":"right","exit":"opposite","shares":[-0.5955585758319424,-0.5955585760961968,-0.5955585734024041,-0.5955585785714185],"pcm":"4018a706c9b75c083178262a24deac355774350d33a5ae28e3d407567b75e77f","source":"2cabc3c64c02b300884becadd5ad7c84c37ae36d88ba63248d2a9b0434b93fe5"}
+
+ ❯ |unit| tests/B16483/cut-track.test.ts (11 tests | 10 failed) 2852ms
+   × left first; off keeps one shipped cut on the surviving seat 522ms
+   × left first; lost keeps one shipped cut on the surviving seat 1184ms
+   × left first; drop keeps one shipped cut on the surviving seat 160ms
+   × left first; opposite keeps one shipped cut on the surviving seat 148ms
+   × right first; off keeps one shipped cut on the surviving seat 174ms
+   × right first; lost keeps one shipped cut on the surviving seat 144ms
+   × right first; drop keeps one shipped cut on the surviving seat 154ms
+   × right first; opposite keeps one shipped cut on the surviving seat 136ms
+   × binds a pre-roll to the surviving seat, not the initial event or a later generation 125ms
+   × keeps direct and legacy plays static and never follows a stop or a stray set 18ms
+   ✓ rejects non-unique receipts, broken tools and invalid owners at bind 84ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16483/cut-track.test.ts > left first; off keeps one shipped cut on the surviving seat
+ FAIL  |unit| tests/B16483/cut-track.test.ts > left first; lost keeps one shipped cut on the surviving seat
+ FAIL  |unit| tests/B16483/cut-track.test.ts > left first; drop keeps one shipped cut on the surviving seat
+AssertionError: expected 0 to be less than -0.1
+ ❯ tests/B16483/cut-track.test.ts:122:30
+    120|     for (const [i, side] of [first, first, survivor, survivor].entries…
+    121|       if (side === "left") expect(Math.abs(shares[i])).toBeLessThan(1e…
+    122|       else expect(shares[i]).toBeLessThan(-.1);
+       |                              ^
+    123|     }
+    124|     const { voices } = voicesOf([play, stop], t.ticks, sourceTrackOf(t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  |unit| tests/B16483/cut-track.test.ts > left first; opposite keeps one shipped cut on the surviving seat
+ FAIL  |unit| tests/B16483/cut-track.test.ts > right first; opposite keeps one shipped cut on the surviving seat
+TypeError: Cannot read properties of undefined (reading 'at')
+ ❯ tests/B16483/cut-track.test.ts:127:18
+    125|     expect(voices).toHaveLength(1);
+    126|     const track = voices[0].track;
+    127|     expect(track.at(16, 30)).toEqual(seat(t, first));
+       |                  ^
+    128|     expect(track.at(17, 30)).toEqual(seat(t, survivor));
+    129|     expect(track.at(40, 30)).toEqual(seat(t, survivor));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  |unit| tests/B16483/cut-track.test.ts > right first; off keeps one shipped cut on the surviving seat
+ FAIL  |unit| tests/B16483/cut-track.test.ts > right first; lost keeps one shipped cut on the surviving seat
+ FAIL  |unit| tests/B16483/cut-track.test.ts > right first; drop keeps one shipped cut on the surviving seat
+AssertionError: expected 0.5955585734024041 to be less than 0.00001
+ ❯ tests/B16483/cut-track.test.ts:121:56
+    119|     expect(energy(m.left, 41) + energy(m.right, 41)).toBe(0);
+    120|     for (const [i, side] of [first, first, survivor, survivor].entries…
+    121|       if (side === "left") expect(Math.abs(shares[i])).toBeLessThan(1e…
+       |                                                        ^
+    122|       else expect(shares[i]).toBeLessThan(-.1);
+    123|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  |unit| tests/B16483/cut-track.test.ts > binds a pre-roll to the surviving seat, not the initial event or a later generation
+AssertionError: expected 0 to be less than -0.1
+ ❯ tests/B16483/cut-track.test.ts:138:28
+    136|   expect(row.tick).toBe(-18);
+    137|   expect(row.at).toEqual(seat(t, "left"));
+    138|   expect(split(mix(t), 4)).toBeLessThan(-.1);
+       |                            ^
+    139|   expect(sourceTrackOf(t)(row).at(0, 11)).toEqual(seat(t, "right"));
+    140|   const full = record("left", "off"), [play] = soundLogOf(full);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  |unit| tests/B16483/cut-track.test.ts > keeps direct and legacy plays static and never follows a stop or a stray set
+TypeError: Cannot read properties of null (reading 'at')
+ ❯ tests/B16483/cut-track.test.ts:153:18
+    151|     expect(make({ ...play, ...patch })).toBeNull();
+    152|   const stopped = make(play);
+    153|   expect(stopped.at(30, 16)).toEqual(play.at);
+       |                  ^
+    154|   const explicit = make(play);
+    155|   explicit.set({ ...play, action: "set" });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  10 failed | 11 passed (21)
+   Start at  07:43:28
+   Duration  7.00s (transform 5.32s, setup 0ms, import 7.94s, tests 3.23s, environment 0ms)
+
+
+real	0m9.525s
+user	0m12.812s
+sys	0m2.119s
+status=1
+2026-12-21T07:43:35-07:00

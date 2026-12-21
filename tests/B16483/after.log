@@ -1,0 +1,62 @@
+2026-12-21T07:44:02-07:00
+2ce1d17c8a297153f76da612d675eb6b3c68c678
+B16483 after; 40s estimate/80s cap; 5 GiB + 512 MiB
+2e3b6e9decd9385235dc7ffafd2d9f0664d3952fed22ce45cf85790e1e374610  tests/B16483/cut-track.test.ts
+c70a2674c12201816b09fafe40ab52c68e88d04d3168ad77cce4d50fe06b8a3b  tests/B16298/owner.test.ts
+b9b0f191cd177dafb5ad86d6ac291c96d4c913f5249e8d6ce8b8c0bd3e0364db  tools/mix.mjs
+4d39ad3445c06edc8f38d97ad96822e98682f5bf46d439cbfc48b5a0b5e821b2  tools/lib/mixer.mjs
+3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591  config/showcase.json
+82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f  public/audio/manifest.json
+2cabc3c64c02b300884becadd5ad7c84c37ae36d88ba63248d2a9b0434b93fe5  public/audio/opus/sfx/clip.cut.ogg
+v20.20.2
+10.8.2
+ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8125321216 18002481152  32% /
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16483/cut-track.test.ts tests/B16298/owner.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/grip
+
+ ✓ |unit| tests/B16298/owner.test.ts (10 tests) 275ms
+stdout | tests/B16483/cut-track.test.ts > left first; off keeps one shipped cut on the surviving seat
+{"first":"left","exit":"off","shares":[0,0,-0.5955585734296994,-0.5955585759287308],"pcm":"253f907e989500b6b40d825c351e1e32a2be28c3cded08cc0e9a344910a1cae1","source":"2cabc3c64c02b300884becadd5ad7c84c37ae36d88ba63248d2a9b0434b93fe5"}
+
+stdout | tests/B16483/cut-track.test.ts > left first; lost keeps one shipped cut on the surviving seat
+{"first":"left","exit":"lost","shares":[0,0,-0.5955585734296994,-0.5955585759287308],"pcm":"253f907e989500b6b40d825c351e1e32a2be28c3cded08cc0e9a344910a1cae1","source":"2cabc3c64c02b300884becadd5ad7c84c37ae36d88ba63248d2a9b0434b93fe5"}
+
+stdout | tests/B16483/cut-track.test.ts > left first; drop keeps one shipped cut on the surviving seat
+{"first":"left","exit":"drop","shares":[0,0,-0.5955585734296994,-0.5955585759287308],"pcm":"253f907e989500b6b40d825c351e1e32a2be28c3cded08cc0e9a344910a1cae1","source":"2cabc3c64c02b300884becadd5ad7c84c37ae36d88ba63248d2a9b0434b93fe5"}
+
+stdout | tests/B16483/cut-track.test.ts > left first; opposite keeps one shipped cut on the surviving seat
+{"first":"left","exit":"opposite","shares":[0,0,0,0],"pcm":"405d46e8a3716b0b5bc30ae267e379da92bb417455dabb48a2201fc7575a9f58","source":"2cabc3c64c02b300884becadd5ad7c84c37ae36d88ba63248d2a9b0434b93fe5"}
+
+stdout | tests/B16483/cut-track.test.ts > right first; off keeps one shipped cut on the surviving seat
+{"first":"right","exit":"off","shares":[-0.5955585761437053,-0.595558575235453,0,0],"pcm":"fc4f90437f8ca74d168827f13d6f1576a0c5a54c43492e6db3927029ea2533cc","source":"2cabc3c64c02b300884becadd5ad7c84c37ae36d88ba63248d2a9b0434b93fe5"}
+
+stdout | tests/B16483/cut-track.test.ts > right first; lost keeps one shipped cut on the surviving seat
+{"first":"right","exit":"lost","shares":[-0.5955585761437053,-0.595558575235453,0,0],"pcm":"fc4f90437f8ca74d168827f13d6f1576a0c5a54c43492e6db3927029ea2533cc","source":"2cabc3c64c02b300884becadd5ad7c84c37ae36d88ba63248d2a9b0434b93fe5"}
+
+stdout | tests/B16483/cut-track.test.ts > right first; drop keeps one shipped cut on the surviving seat
+{"first":"right","exit":"drop","shares":[-0.5955585761437053,-0.595558575235453,0,0],"pcm":"fc4f90437f8ca74d168827f13d6f1576a0c5a54c43492e6db3927029ea2533cc","source":"2cabc3c64c02b300884becadd5ad7c84c37ae36d88ba63248d2a9b0434b93fe5"}
+
+stdout | tests/B16483/cut-track.test.ts > right first; opposite keeps one shipped cut on the surviving seat
+{"first":"right","exit":"opposite","shares":[-0.5955585758319424,-0.5955585760961968,-0.5955585734024041,-0.5955585785714185],"pcm":"4018a706c9b75c083178262a24deac355774350d33a5ae28e3d407567b75e77f","source":"2cabc3c64c02b300884becadd5ad7c84c37ae36d88ba63248d2a9b0434b93fe5"}
+
+ ✓ |unit| tests/B16483/cut-track.test.ts (11 tests) 3175ms
+   ✓ left first; off keeps one shipped cut on the surviving seat  459ms
+   ✓ left first; lost keeps one shipped cut on the surviving seat  1296ms
+
+ Test Files  2 passed (2)
+      Tests  21 passed (21)
+   Start at  07:44:04
+   Duration  7.46s (transform 5.67s, setup 0ms, import 8.21s, tests 3.45s, environment 0ms)
+
+
+real	0m9.922s
+user	0m13.328s
+sys	0m2.021s
+status=0
+2026-12-21T07:44:12-07:00

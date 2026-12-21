@@ -1,0 +1,18 @@
+2026-12-21T07:44:14-07:00
+2ce1d17c8a297153f76da612d675eb6b3c68c678
+B16483 typecheck; 45s estimate/90s cap; 5 GiB + 512 MiB
+2e3b6e9decd9385235dc7ffafd2d9f0664d3952fed22ce45cf85790e1e374610  tests/B16483/cut-track.test.ts
+c70a2674c12201816b09fafe40ab52c68e88d04d3168ad77cce4d50fe06b8a3b  tests/B16298/owner.test.ts
+b9b0f191cd177dafb5ad86d6ac291c96d4c913f5249e8d6ce8b8c0bd3e0364db  tools/mix.mjs
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8125337600 18002464768  32% /
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+
+real	0m3.015s
+user	0m7.501s
+sys	0m1.025s
+status=0
+2026-12-21T07:44:17-07:00
