@@ -46,6 +46,7 @@ import { takeDealt } from "./deal";
 import { HAND_KNOCK, handKnockHeard, KEYS_HAND, keysDownHeard, stepActivities, stepCigarOut, stepLeft, stepLighter, stepPour, stepTaken, stepThings, type ThingSound } from "./things";
 import { stepBrush } from "./brush";
 import { placeDrawSlide } from "./draw-slide";
+import { railTapAt } from "./rail-tap";
 import { stepGestures } from "./gesture";
 import { stepPeanutsOnMen } from "./peanutman";
 import { stepWatch } from "./watch";
@@ -931,7 +932,8 @@ const stepMarks = (world: World, ctx: Ctx, table: readonly MarkSound[]) => {
   for (const s of soundsOfMarks(world, table, ctx.clock ? Math.max(1, Math.round(ctx.clock.tickHz / ctx.clock.puppetStepHz)) : STEP_TICKS)) {
     if (drawn && s.id === GLASS_DOWN && typeof s.source === "string" && s.source.startsWith("seat:") && glassDrawnFor(world, ctx, s.source.slice(5))) continue;
     if (ante && s.id === SAL_ANTE_RAP.id && s.source === "seat:Sal" && world.men.Sal.action === SAL_ANTE_RAP.action) continue;
-    sounding(world, ctx, s);
+    const rail = s.id === "table.fingertap" && s.source === "seat:Donnie" ? railTapAt(world, ctx.config, stepTicksOf(ctx)) : null;
+    sounding(world, ctx, rail ? { ...s, at: rail } : s);
   }
   if (drawn) stepGlassDown(world, ctx);
   if (ante) stepAnteRap(world, ctx);
