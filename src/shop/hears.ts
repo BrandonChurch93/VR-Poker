@@ -1289,7 +1289,7 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
              (man === "Sal" && world.shop?.hair?.salBald && (centreZone === "skin" || centreZone === "sides"))) &&
             playerClippers(world, inputs, side, thing);
           const face = physical && (man === "Sal" || man === "Donnie") ? paintedEdge(world, man, thing) : inReach && man === "Sal" && world.shop?.hair?.salBald &&
-            (centreZone === "skin" || centreZone === "sides") && mem.on.has(id)
+            (centreZone === "skin" || centreZone === "sides") && mem.on.has(id) && wristMatchesJoints(inputs?.hands?.[side])
             ? salToothContact(world, here, heldPose(side, thing), world.hands.more?.[side]?.thing) : null;
           const zone = face?.zone ?? (physical ? null : centreZone);
           const atHair = inReach && zone !== null;
@@ -1757,6 +1757,12 @@ const clipMM = clipSize[2] / 103;
 export const CLIPPERS_FACE_M: Vec3 = [-1.5 * clipMM, 9 * clipMM - clipSize[1] / 2, clipSize[2] / 2];
 export const CLIPPERS_HALF_THICKNESS_M = 3 * clipMM;
 
+// A wrist moved independently of its skeleton supplies a point, not an
+// aim. Don't recover a rejected turn via Sal's legacy tooth test. A hand
+// without joint data can still supply its own held pose as before.
+const wristMatchesJoints = (raw: Inputs["hands"][HandSide] | undefined): boolean =>
+  !raw?.joints || (isPlace(raw.wrist?.p) && dist(raw.wrist.p, raw.joints) <= 1e-5);
+
 // Only a coherent, seated hand has supplied a cutting orientation. A legacy
 // grip point by itself says nothing about which way the teeth face. Compare
 // wrist-local and room turns up to sign, allowing pose rounding only.
@@ -1768,7 +1774,7 @@ const playerClippers = (w: Readonly<World>, input: Readonly<Inputs> | undefined,
   const valid = (p: Pose) => isPlace(p?.p) && Array.isArray(p.q) && p.q.length === 4 &&
     p.q.every(Number.isFinite) && Math.abs(Math.hypot(...p.q) - 1) < 1e-5;
   if (![h.wrist, m.thing, m.thingInHand, tool, raw.wrist].every(valid)) return false;
-  if (raw.joints && !(dist(raw.wrist.p, raw.joints) <= 1e-5)) return false;
+  if (!wristMatchesJoints(raw)) return false;
   const q = qMul(h.wrist.q, m.thingInHand.q);
   const same = (a: Pose) => Math.abs(q.reduce((sum, n, i) => sum + n * a.q[i]!, 0)) > 1 - 1e-6;
   return dist(add(h.wrist.p, rot(h.wrist.q, m.thingInHand.p)), m.thing.p) < 1e-5 && same(m.thing) && same(tool);
