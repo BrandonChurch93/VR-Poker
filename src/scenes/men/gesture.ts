@@ -96,7 +96,11 @@ export function gestureStep(g: Pick<NonNullable<ManState["gesture"]>, "id" | "si
   // Reserve a full step at either end for the short money covers to
   // accelerate and settle. The hand must still be back before his ante.
   const edge = g.id === "B9.11" ? 0.18 : g.id === "B9.07" ? 0.15 : 0.1;
-  const share = stroke(Math.min(step / rise, (rise + hold + fall - step) / fall), edge);
+  const phase = stroke(Math.min(step / rise, (rise + hold + fall - step) / fall), edge);
+  // lineplay lifts the wrist on a parabola. Its first quarter travels
+  // furthest, so spend more of the free-hand check there, both ways.
+  // Keep the endpoints, the contact plateau and the normal strokes exact.
+  const share = g.fanCheck ? phase - 0.24 * phase * (1 - phase) : phase;
   return { id: g.id, step, rise, hold, fall, share };
 }
 
@@ -131,7 +135,7 @@ function missedCut(world: Readonly<World>, man: ManName, tick: number, k: number
   const short = gap < k * (up + on + down);
   if (short) {
     const pending = world.game.pending;
-    if (man !== "Donnie" || s.action !== "idle" || s.cards !== "held" ||
+    if (man !== "Donnie" || s.action !== "idle" || s.cards !== "held" || s.lineUntil !== c.end ||
         pending?.what !== "turn" || pending.actor === man ||
         gap < k * (fanCheckSpan[0] + fanCheckSpan[1] + fanCheckSpan[2] + 1)) return;
   }
