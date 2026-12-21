@@ -1,0 +1,32 @@
+TS:0
+
+ RUN  v4.1.12 /home/user/workspace/wrist
+
+ ✓  unit  tests/men.pacebefore.test.ts (22 tests | 21 skipped) 4ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 21 skipped (22)
+   Start at  19:56:44
+   Duration  4.83s (transform 3.74s, setup 0ms, import 4.66s, tests 4ms, environment 0ms)
+
+boundary:0
+recorded file lengths 25 23
+phase 94124 ask for cards 94124 donnie.action.ask-for-cards.3 0 { donnie_grins: 94124 } { donnie_goes_quiet: { since: 76768, until: 78188 } }
+phase 94208 idle 94208 donnie.action.swap-cards.1 0 { donnie_grins: 94124 } { donnie_goes_quiet: { since: 76768, until: 78188 } }
+phase 94320 idle 94208 donnie.action.idle-at-the-table.1 0 { donnie_grins: 94124 } { donnie_goes_quiet: { since: 76768, until: 78188 } }
+phase 94324 idle 94208 donnie.action.idle-at-the-table.1 0 { donnie_grins: 94124 } { donnie_goes_quiet: { since: 76768, until: 78188 } }
+phase 94328 idle 94208 donnie.action.idle-at-the-table.1 0 { donnie_grins: 94124 } { donnie_goes_quiet: { since: 76768, until: 78188 } }
+phase 94332 idle 94208 donnie.action.idle-at-the-table.1 0 { donnie_grins: 94124 } { donnie_goes_quiet: { since: 76768, until: 78188 } }
+phase 94336 idle 94208 donnie.action.idle-at-the-table.1 0 { donnie_grins: 94124 } { donnie_goes_quiet: { since: 76768, until: 78188 } }
+phase 94340 idle 94208 donnie.action.idle-at-the-table.1 0 { donnie_grins: 94124 } { donnie_goes_quiet: { since: 76768, until: 78188 } }
+phase 94344 idle 94208 donnie.action.idle-at-the-table.1 0 { donnie_grins: 94124 } { donnie_goes_quiet: { since: 76768, until: 78188 } }
+phase 94348 idle 94208 donnie.action.idle-at-the-table.1 0 { donnie_grins: 94124 } { donnie_goes_quiet: { since: 76768, until: 78188 } }
+phase 94352 idle 94208 donnie.action.his-tell.1 0 { donnie_grins: 94124 } { donnie_goes_quiet: { since: 76768, until: 78188 } }
+phase 94404 idle 94208 donnie.action.his-tell.1 13 { donnie_grins: 94124 } { donnie_goes_quiet: { since: 76768, until: 78188 } }
+phase 94408 lean back 94408 donnie.action.lean-back.2 0 { donnie_grins: 94124 } { donnie_goes_quiet: { since: 76768, until: 78188 } }
+phase 94508 idle 94508 donnie.action.idle-at-the-table.1 0 { donnie_grins: 94124 } { donnie_goes_quiet: { since: 76768, until: 78188 } }
+before {"action":"idle","variant":0,"actionSince":94208,"actionUntil":94224,"before":{"action":"ask for cards","variant":2,"since":94124,"line":"D3.27","lineSince":93708,"span":84},"befores":[{"action":"ask for cards","variant":2,"since":94124,"line":"D3.27","lineSince":93708,"span":84},{"action":"idle","variant":0,"since":93296,"line":"D2.39","lineSince":92735,"span":16}],"beforesLong":[{"action":"ask for cards","variant":2,"since":94124,"line":"D3.27","lineSince":93708,"span":84},{"action":"idle","variant":0,"since":93296,"line":"D2.39","lineSince":92735,"span":16}],"lineAtStart":"A5.15","lineSinceAtStart":94132,"lineId":null,"lastLineId":"A5.15","lineSince":94132,"tellSince":{"donnie_grins":94124},"tellUntil":{"donnie_goes_quiet":{"since":76768,"until":78188}},"tells":["donnie_grins"],"cut":false,"cutOf":null}
+after {"action":"idle","variant":0,"actionSince":94508,"actionUntil":94524,"before":{"action":"lean back","variant":1,"since":94408,"line":"A5.15","lineSince":94132,"span":100},"befores":[{"action":"lean back","variant":1,"since":94408,"line":"A5.15","lineSince":94132,"span":100},{"action":"idle","variant":0,"since":94208,"line":"A5.15","lineSince":94132,"span":16},{"action":"ask for cards","variant":2,"since":94124,"line":"D3.27","lineSince":93708,"span":84},{"action":"idle","variant":0,"since":93296,"line":"D2.39","lineSince":92735,"span":16}],"beforesLong":[{"action":"lean back","variant":1,"since":94408,"line":"A5.15","lineSince":94132,"span":100},{"action":"idle","variant":0,"since":94208,"line":"A5.15","lineSince":94132,"span":16},{"action":"ask for cards","variant":2,"since":94124,"line":"D3.27","lineSince":93708,"span":84},{"action":"idle","variant":0,"since":93296,"line":"D2.39","lineSince":92735,"span":16}],"lineAtStart":"A5.15","lineSinceAtStart":94132,"lineId":null,"lastLineId":"A5.15","lineSince":94132,"tellSince":{"donnie_grins":94124},"tellUntil":{"donnie_goes_quiet":{"since":76768,"until":78188}},"tells":["donnie_grins"],"cut":false,"cutOf":null}
+drawn {"name":"donnie.action.his-tell.1","step":13,"as":"PLAYS"}
+{"got":{"name":"donnie.action.his-tell.1","step":13,"as":"PLAYS"},"dropped":{"name":"donnie.action.idle-at-the-table.1","step":0,"as":"HOLD"},"held":{"name":"donnie.action.his-tell.1","step":13,"as":"PLAYS"}}
+live:0

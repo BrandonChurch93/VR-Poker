@@ -129,6 +129,10 @@ import { readTheList } from "../src/sound/testing/listread";
 import { SHOULDERS_BAND_MOST_RAD, SHOULDERS_PACE_RAD, shouldersBandAt } from "../src/scenes/men/drawn";
 import { BEFORES_LONG_STEPS, BEFORES_STEPS } from "../src/scenes/sal/puppet/system";
 import { RestHistory, startOf } from "./B17002/rest";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { BOOK, SWAP, CLIP_STEPS, TELL } from "../src/scenes/donnie/built/played";
+import { drawnStepsOf, TELL_SETTLE_STEPS, OVER_MOST_STEPS } from "../src/scenes/men/drawn";
+import { beforesAfterStart } from "../src/scenes/sal/puppet/system";
 import { enteredBeforeOf as enteredBeforeV, performanceAt as performanceV, playedFor as playedV, CLIP_NAMES as NAMES_V, SIPS as SIPS_V } from "../src/scenes/vince/built/played";
 import { enteredBeforeOf as enteredBeforeD, performanceAt as performanceD, playedFor as playedD, CLIP_NAMES as NAMES_D, SIPS as SIPS_D } from "../src/scenes/donnie/built/played";
 
@@ -595,6 +599,18 @@ const slicesHold = async (seed: number): Promise<void> => {
   while (!world.game.over && world.tick < 400_000) {
     night.engine.step(1);
     const tick = world.tick;
+    // B17008: real ask -> swap during idle -> grin -> lean back. Removing the ask
+    // from both histories must reproduce the precise old error, not an unknown pose.
+    if (seed === 3 && tick === 94508) {
+      const d = world.men.Donnie;
+      const pair = d.beforesLong.slice(0, 2);
+      expect(d.befores.slice(0, 3).map(b => [b.action, b.since])).toEqual([
+        ["lean back", 94408], ["idle", 94208], ["ask for cards", 94124],
+      ]);
+      expect(enteredBeforeD(d, K, NAMES_D)?.before).toEqual({ name: TELL, step: 13, as: "PLAYS" });
+      const lost = enteredBeforeD({ ...d, befores: pair, beforesLong: pair }, K, NAMES_D);
+      expect(lost?.before).toEqual({ name: "donnie.action.idle-at-the-table.1", step: 0, as: "HOLD" });
+    }
     for (const l of lists) {
       const s = world.men[l.name];
       // B17002: observe even a hidden rest which begins while the drawn
@@ -638,6 +654,7 @@ const slicesHold = async (seed: number): Promise<void> => {
       m.ring.delete(tick - 2 * K);
     }
   }
+  if (seed === 3) expect(world.tick, "B17008 reached the observed cut").toBeGreaterThanOrEqual(94508);
   for (const m of men) {
     console.log(`MEASURED seed ${seed} (night.first, ${said}, ${world.tick} ticks), ${m.name}, no body joined: starts ${m.starts}; of them cutting an action whose pace was still on ${m.paced}; of those with no start in the slice that action was entered from ${m.unknown}${m.firstUnknown ? ` (the first: ${m.firstUnknown})` : ""}; poses compared with the drawing of their tick ${m.compared} (${m.sipBefore} of them a step of a sip), differing ${m.differ}${m.firstDiffer ? ` (the first: ${m.firstDiffer})` : ""}`);
   }
@@ -657,6 +674,15 @@ const slicesHold = async (seed: number): Promise<void> => {
 };
 
 describe("the slice holds the start a paced action was entered from, on every cut out of one: three nights", () => {
+  it("B17008 retains the ask through the final swap / tell return, then stops", () => {
+    const swap = drawnStepsOf(BOOK, SWAP);
+    expect(swap).toBe(28);
+    const n = swap! + TELL_SETTLE_STEPS + CLIP_STEPS[TELL]! + OVER_MOST_STEPS;
+    const starts = [{ since: 21 * K }, { since: 0 }];
+    const keep = (age: number) => beforesAfterStart(starts, (21 + age) * K, K, DONNIE.beforesKeepSteps);
+    expect(keep(n)).toEqual(starts);
+    expect(keep(n + 1)).toEqual(starts.slice(0, 1));
+  });
   it("beforesLong reaches as many steps back as the pace lasts and befores' steps more", () => {
     let paceSteps = 1;
     while (shouldersBandAt(paceSteps) < SHOULDERS_BAND_MOST_RAD) paceSteps++;
