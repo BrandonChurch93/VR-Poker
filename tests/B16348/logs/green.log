@@ -1,0 +1,292 @@
+Mon Dec 21 12:19:37 UTC 2026
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+093eda35d499b5a70ff72e93c4825b1780920739
+f7ce09b78bfcadd088dcb18267d8a161118a6f6f
+6cde6522d2ae9e04bcd5ed71d9ba221dd239399ddc74bd86720fadbc6fdc988f  tests/B16348/fallback.test.ts
+7f0c607f96e4ef13d69477903fd4af37102b9afecb1ddd2b53ba5f6f399bbdf6  tests/B16348/teeth.test.ts
+97de13e3b7285d8feafe1da088dac3b76f9be83dc7035d49d5d376f858f145e9  src/shop/hears.ts
+362525661a61d37365a9505aec6ab787affc89f4eb2c9faccbc3fc0b0c767a79  tests/shop.hairmap.test.ts
+d5a8975ef7cbe693430f9f639330709495583ea30bfe9c151e432d424c9a5639  tests/shop.clipzone.test.ts
+5c11e42edc8a159079d6e5165fc84e3867387b3c2b279722b5643ce725c31775  tests/B15641/grey.test.ts
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8522452992 17605349376  33% /
+
+ RUN  v4.1.12 <workspace>
+
+stdout | tests/shop.clipzone.test.ts > running clippers on Sal, by the hand, before the tonic (script/shop_events.json: use.clippers.bald.sal, use.clippers.sides.sal) > brought straight down on the bald top of his head: the shop hears use.clippers.bald.sal, once, and no grey is cut (world.shop.hair.salSidesCut stays false)
+MEASURED the left hand held the clippers 270 of 270 ticks through t1467; nearest his head as drawn they stood 1.10 of the way out of it; the shop heard use.clippers.bald.sal t1310 with the clippers at (-61, 290, -21) mm in Sal's head's own axes, 1.00 of the way out of his head grown by 0.06 m, his bald; first exit after cutting: null
+
+ ✓ |unit| tests/shop.clipzone.test.ts > the cutting width is the metal at the front, not the casing (rough) 7ms
+ ✓ |unit| tests/shop.clipzone.test.ts > the cutting width is the metal at the front, not the casing (film) 2ms
+ ✓ |unit| tests/shop.clipzone.test.ts > the part of Sal's head the clippers are at, by its own measure (src/shop/clipzone.ts) > on the top of his head: his 0,0.2429,0 0ms
+ ✓ |unit| tests/shop.clipzone.test.ts > the part of Sal's head the clippers are at, by its own measure (src/shop/clipzone.ts) > a blade's reach (0.06 m) over the top of his head: his 0,0.3029,0 0ms
+ ✓ |unit| tests/shop.clipzone.test.ts > the part of Sal's head the clippers are at, by its own measure (src/shop/clipzone.ts) > on the top of his head, 0.05 m toward his brow: his 0,0.23356434618647517,0.05 0ms
+ ✓ |unit| tests/shop.clipzone.test.ts > the part of Sal's head the clippers are at, by its own measure (src/shop/clipzone.ts) > at his left side, at the height of the middle of his head: his 0.1643,0,0 0ms
+ ✓ |unit| tests/shop.clipzone.test.ts > the part of Sal's head the clippers are at, by its own measure (src/shop/clipzone.ts) > at his right side, 0.08 m over the middle, a blade's reach out: his -0.2243,0.08,0 0ms
+ ✓ |unit| tests/shop.clipzone.test.ts > the part of Sal's head the clippers are at, by its own measure (src/shop/clipzone.ts) > at the back of his head, 0.05 m over the middle: his 0,0.05,-0.1821 0ms
+ ✓ |unit| tests/shop.clipzone.test.ts > the part of Sal's head the clippers are at, by its own measure (src/shop/clipzone.ts) > inside his head, at the level of the top of the grey: his 0,0.185,0 0ms
+ ✓ |unit| tests/shop.clipzone.test.ts > the part of Sal's head the clippers are at, by its own measure (src/shop/clipzone.ts) > inside his head, 1 mm over the level of the top of the grey: his 0,0.186,0 0ms
+ ✓ |unit| tests/shop.clipzone.test.ts > the part of Sal's head the clippers are at, by its own measure (src/shop/clipzone.ts) > the clippers are heard again where they come, running, from one part of a man to another: Donnie's mustache and his hair, Sal's bald top and his sides, any man's skin and his hair; not Sal's new hair grown under the blade 1ms
+ ↓ |unit| tests/shop.clipzone.test.ts > the part of Sal's head the clippers are at, by its own measure (src/shop/clipzone.ts) > the level of the top of the grey is over every painted point of the grey, on both tiers > rough
+ ↓ |unit| tests/shop.clipzone.test.ts > the part of Sal's head the clippers are at, by its own measure (src/shop/clipzone.ts) > the level of the top of the grey is over every painted point of the grey, on both tiers > film
+ ✓ |unit| tests/shop.clipzone.test.ts > running clippers on Sal, by the hand, before the tonic (script/shop_events.json: use.clippers.bald.sal, use.clippers.sides.sal) > brought straight down on the bald top of his head: the shop hears use.clippers.bald.sal, once, and no grey is cut (world.shop.hair.salSidesCut stays false) 4145ms
+stdout | tests/shop.clipzone.test.ts > running clippers on Sal, by the hand, before the tonic (script/shop_events.json: use.clippers.bald.sal, use.clippers.sides.sal) > brought in at the side of his head, under the top of the grey: the shop hears use.clippers.sides.sal, once, and the grey is cut (world.shop.hair.salSidesCut)
+MEASURED the left hand held the clippers 270 of 270 ticks through t1467; nearest his head as drawn they stood 1.28 of the way out of it; the shop heard use.clippers.sides.sal t1306 with the clippers at (178, 142, -94) mm in Sal's head's own axes, 1.00 of the way out of his head grown by 0.06 m, his sides; first exit after cutting: 1332
+MEASURED the left hand held the clippers 270 of 270 ticks through t1467; nearest his head as drawn they stood 1.28 of the way out of it; the shop heard use.clippers.sides.sal t1306 with the clippers at (178, 142, -94) mm in Sal's head's own axes, 1.00 of the way out of his head grown by 0.06 m, his sides; first exit after cutting: 1332; contact 1306; left head 1332; clip.cut [{"action":"play","tick":1306,"key":"clip.cut","loop":true},{"action":"stop","tick":1332,"key":"clip.cut","loop":false}]
+
+ ✓ |unit| tests/shop.clipzone.test.ts > running clippers on Sal, by the hand, before the tonic (script/shop_events.json: use.clippers.bald.sal, use.clippers.sides.sal) > brought in at the side of his head, under the top of the grey: the shop hears use.clippers.sides.sal, once, and the grey is cut (world.shop.hair.salSidesCut) 3265ms
+stdout | tests/shop.clipzone.test.ts > running clippers on Sal, by the hand, before the tonic (script/shop_events.json: use.clippers.bald.sal, use.clippers.sides.sal) > brought down on his bald top and then run down over his head to his side, never off his head: the bald top is heard and then his sides, once each
+MEASURED the left hand held the clippers 300 of 300 ticks through t1497; nearest his head as drawn they stood 1.07 of the way out of it; the shop heard use.clippers.bald.sal t1255 with the clippers at (-60, 286, -19) mm in Sal's head's own axes, 0.98 of the way out of his head grown by 0.06 m, his bald; use.clippers.skin.sal t1343 with the clippers at (89, 203, -89) mm in Sal's head's own axes, 0.86 of the way out of his head grown by 0.06 m, his sides; use.clippers.sides.sal t1359 with the clippers at (129, 171, -61) mm in Sal's head's own axes, 0.85 of the way out of his head grown by 0.06 m, his sides; first exit after cutting: 1408
+MEASURED the left hand held the clippers 300 of 300 ticks through t1497; nearest his head as drawn they stood 1.07 of the way out of it; the shop heard use.clippers.bald.sal t1255 with the clippers at (-60, 286, -19) mm in Sal's head's own axes, 0.98 of the way out of his head grown by 0.06 m, his bald; use.clippers.skin.sal t1343 with the clippers at (89, 203, -89) mm in Sal's head's own axes, 0.86 of the way out of his head grown by 0.06 m, his sides; use.clippers.sides.sal t1359 with the clippers at (129, 171, -61) mm in Sal's head's own axes, 0.85 of the way out of his head grown by 0.06 m, his sides; first exit after cutting: 1408; contact 1255,1343,1359; left head 1408; clip.cut [{"action":"play","tick":1359,"key":"clip.cut","loop":true},{"action":"stop","tick":1408,"key":"clip.cut","loop":false}]
+
+ ✓ |unit| tests/shop.clipzone.test.ts > running clippers on Sal, by the hand, before the tonic (script/shop_events.json: use.clippers.bald.sal, use.clippers.sides.sal) > brought down on his bald top and then run down over his head to his side, never off his head: the bald top is heard and then his sides, once each 3128ms
+stdout | tests/shop.clipzone.test.ts > running clippers on Sal, by the hand, before the tonic (script/shop_events.json: use.clippers.bald.sal, use.clippers.sides.sal) > brought in at his side and then run up over his head to his bald top, never off his head: his sides are heard and then the bald top, once each
+MEASURED the left hand held the clippers 300 of 300 ticks through t1497; nearest his head as drawn they stood 1.07 of the way out of it; the shop heard use.clippers.sides.sal t1263 with the clippers at (173, 145, -99) mm in Sal's head's own axes, 1.00 of the way out of his head grown by 0.06 m, his sides; use.clippers.skin.sal t1274 with the clippers at (150, 166, -96) mm in Sal's head's own axes, 0.95 of the way out of his head grown by 0.06 m, his sides; use.clippers.bald.sal t1325 with the clippers at (112, 203, -30) mm in Sal's head's own axes, 0.84 of the way out of his head grown by 0.06 m, his bald; first exit after cutting: 1412
+MEASURED the left hand held the clippers 300 of 300 ticks through t1497; nearest his head as drawn they stood 1.07 of the way out of it; the shop heard use.clippers.sides.sal t1263 with the clippers at (173, 145, -99) mm in Sal's head's own axes, 1.00 of the way out of his head grown by 0.06 m, his sides; use.clippers.skin.sal t1274 with the clippers at (150, 166, -96) mm in Sal's head's own axes, 0.95 of the way out of his head grown by 0.06 m, his sides; use.clippers.bald.sal t1325 with the clippers at (112, 203, -30) mm in Sal's head's own axes, 0.84 of the way out of his head grown by 0.06 m, his bald; first exit after cutting: 1412; contact 1263,1274,1325; left head 1412; clip.cut [{"action":"play","tick":1263,"key":"clip.cut","loop":true},{"action":"stop","tick":1274,"key":"clip.cut","loop":false}]
+
+ ✓ |unit| tests/shop.clipzone.test.ts > running clippers on Sal, by the hand, before the tonic (script/shop_events.json: use.clippers.bald.sal, use.clippers.sides.sal) > brought in at his side and then run up over his head to his bald top, never off his head: his sides are heard and then the bald top, once each 2828ms
+stdout | tests/shop.clipzone.test.ts > B11140: running clippers run from Sal's hair on to what is no hair, never off his head: the cut's voice ends there and the motor's runs on > before the tonic, brought in at his grey behind his ear and run up over his head to his bald top: the grey is cut once, then his scalp and his bald top are heard, and clip.cut is stopped where the blade left the grey
+MEASURED the left hand held the clippers 240 of 240 ticks through t1437; nearest his head as drawn they stood 1.07 of the way out of it; the shop heard use.clippers.sides.sal t1254 with the clippers at (175, 143, -99) mm in Sal's head's own axes, 1.00 of the way out of his head grown by 0.06 m, his sides; use.clippers.skin.sal t1259 with the clippers at (157, 159, -101) mm in Sal's head's own axes, 0.97 of the way out of his head grown by 0.06 m, his sides; use.clippers.bald.sal t1314 with the clippers at (113, 202, -32) mm in Sal's head's own axes, 0.85 of the way out of his head grown by 0.06 m, his bald; first exit after cutting: null
+MEASURED the left hand held the clippers 240 of 240 ticks through t1437; nearest his head as drawn they stood 1.07 of the way out of it; the shop heard use.clippers.sides.sal t1254 with the clippers at (175, 143, -99) mm in Sal's head's own axes, 1.00 of the way out of his head grown by 0.06 m, his sides; use.clippers.skin.sal t1259 with the clippers at (157, 159, -101) mm in Sal's head's own axes, 0.97 of the way out of his head grown by 0.06 m, his sides; use.clippers.bald.sal t1314 with the clippers at (113, 202, -32) mm in Sal's head's own axes, 0.85 of the way out of his head grown by 0.06 m, his bald; first exit after cutting: null; contact 1254,1259,1314; left head null; clip.cut [{"action":"play","tick":1254,"key":"clip.cut","loop":true},{"action":"stop","tick":1259,"key":"clip.cut","loop":false}]
+
+ ✓ |unit| tests/shop.clipzone.test.ts > B11140: running clippers run from Sal's hair on to what is no hair, never off his head: the cut's voice ends there and the motor's runs on > before the tonic, brought in at his grey behind his ear and run up over his head to his bald top: the grey is cut once, then his scalp and his bald top are heard, and clip.cut is stopped where the blade left the grey 2767ms
+stdout | tests/shop.clipzone.test.ts > running clippers on Sal, by the hand, after the tonic grew his hair by the hand (use.clippers.newhair.sal) > brought straight down on the top of his head: the shop hears use.clippers.newhair.sal, once, and neither use.clippers.bald.sal nor use.clippers.sides.sal
+MEASURED the left hand held the clippers 270 of 270 ticks through t2558; nearest his head as drawn they stood 1.07 of the way out of it; the shop heard use.clippers.newhair.sal t2398 with the clippers at (33, 297, 1) mm in Sal's head's own axes, 0.99 of the way out of his head grown by 0.06 m, his bald; first exit after cutting: 2418
+MEASURED the left hand held the clippers 270 of 270 ticks through t2558; nearest his head as drawn they stood 1.07 of the way out of it; the shop heard use.clippers.newhair.sal t2398 with the clippers at (33, 297, 1) mm in Sal's head's own axes, 0.99 of the way out of his head grown by 0.06 m, his bald; first exit after cutting: 2418; contact 2398; left head 2418; clip.cut [{"action":"play","tick":2398,"key":"clip.cut","loop":true},{"action":"stop","tick":2418,"key":"clip.cut","loop":false}]
+
+ ✓ |unit| tests/shop.clipzone.test.ts > running clippers on Sal, by the hand, after the tonic grew his hair by the hand (use.clippers.newhair.sal) > brought straight down on the top of his head: the shop hears use.clippers.newhair.sal, once, and neither use.clippers.bald.sal nor use.clippers.sides.sal 6543ms
+stdout | tests/shop.clipzone.test.ts > running clippers on Sal, by the hand, after the tonic grew his hair by the hand (use.clippers.newhair.sal) > brought down on the top of his head and run down to his side, never off his head: one cut of the new hair, and no second cut where the bald top met the grey
+MEASURED the left hand held the clippers 300 of 300 ticks through t2588; nearest his head as drawn they stood 1.07 of the way out of it; the shop heard use.clippers.newhair.sal t2344 with the clippers at (40, 296, -7) mm in Sal's head's own axes, 0.99 of the way out of his head grown by 0.06 m, his bald; first exit after cutting: 2496
+MEASURED the left hand held the clippers 300 of 300 ticks through t2588; nearest his head as drawn they stood 1.07 of the way out of it; the shop heard use.clippers.newhair.sal t2344 with the clippers at (40, 296, -7) mm in Sal's head's own axes, 0.99 of the way out of his head grown by 0.06 m, his bald; first exit after cutting: 2496; contact 2344; left head 2496; clip.cut [{"action":"play","tick":2344,"key":"clip.cut","loop":true},{"action":"stop","tick":2496,"key":"clip.cut","loop":false}]
+
+ ✓ |unit| tests/shop.clipzone.test.ts > running clippers on Sal, by the hand, after the tonic grew his hair by the hand (use.clippers.newhair.sal) > brought down on the top of his head and run down to his side, never off his head: one cut of the new hair, and no second cut where the bald top met the grey 6469ms
+stdout | tests/shop.clipzone.test.ts > running clippers on Sal, by the hand, after the tonic grew his hair by the hand (use.clippers.newhair.sal) > B11140: brought down on the top of his head and run down over his brow to his face, never off his head, after the tonic: the new hair is cut once, his skin is heard after it, and clip.cut is stopped where the blade left the new hair while clip.buzz runs on
+MEASURED the left hand held the clippers 240 of 240 ticks through t2528; nearest his head as drawn they stood 1.09 of the way out of it; the shop heard use.clippers.newhair.sal t2344 with the clippers at (40, 296, -7) mm in Sal's head's own axes, 0.99 of the way out of his head grown by 0.06 m, his bald; use.clippers.skin.sal t2383 with the clippers at (-13, 234, 118) mm in Sal's head's own axes, 0.91 of the way out of his head grown by 0.06 m, his bald; first exit after cutting: 2403
+MEASURED the left hand held the clippers 240 of 240 ticks through t2528; nearest his head as drawn they stood 1.09 of the way out of it; the shop heard use.clippers.newhair.sal t2344 with the clippers at (40, 296, -7) mm in Sal's head's own axes, 0.99 of the way out of his head grown by 0.06 m, his bald; use.clippers.skin.sal t2383 with the clippers at (-13, 234, 118) mm in Sal's head's own axes, 0.91 of the way out of his head grown by 0.06 m, his bald; first exit after cutting: 2403; contact 2344,2383; left head 2403; clip.cut [{"action":"play","tick":2344,"key":"clip.cut","loop":true},{"action":"stop","tick":2383,"key":"clip.cut","loop":false}]
+
+ ✓ |unit| tests/shop.clipzone.test.ts > running clippers on Sal, by the hand, after the tonic grew his hair by the hand (use.clippers.newhair.sal) > B11140: brought down on the top of his head and run down over his brow to his face, never off his head, after the tonic: the new hair is cut once, his skin is heard after it, and clip.cut is stopped where the blade left the new hair while clip.buzz runs on 6234ms
+stdout | tests/shop.clipzone.test.ts > running clippers on Sal, by the hand, after the tonic grew his hair by the hand (use.clippers.newhair.sal) > B11140: brought in at his cheek, after the tonic: the shop hears use.clippers.skin.sal alone and the new hair is not cut (world.shop.hair.salNewHairCut stays false)
+MEASURED the left hand held the clippers 270 of 270 ticks through t2558; nearest his head as drawn they stood 1.25 of the way out of it; the shop heard use.clippers.skin.sal t2399 with the clippers at (145, -20, 179) mm in Sal's head's own axes, 0.98 of the way out of his head grown by 0.06 m, his sides; first exit after cutting: null
+
+ ✓ |unit| tests/shop.clipzone.test.ts > running clippers on Sal, by the hand, after the tonic grew his hair by the hand (use.clippers.newhair.sal) > B11140: brought in at his cheek, after the tonic: the shop hears use.clippers.skin.sal alone and the new hair is not cut (world.shop.hair.salNewHairCut stays false) 5881ms
+stdout | tests/shop.clipzone.test.ts > B11140: running clippers on a man's skin, by the hand, cut no hair (kit/13-SHOP.md, section 6: "The clippers cut hair and nothing else: on skin or cloth they buzz, slide off and leave no mark"; script/shop_events.json: use.clippers.skin.<man>) > Sal, before the tonic, brought in at his cheek: the shop hears use.clippers.skin.sal alone and the grey is not cut (world.shop.hair.salSidesCut stays false)
+MEASURED the left hand held the clippers 270 of 270 ticks through t1467; nearest his head as drawn they stood 1.23 of the way out of it; the shop heard use.clippers.skin.sal t1303 with the clippers at (-88, -7, 222) mm in Sal's head's own axes, 1.00 of the way out of his head grown by 0.06 m, his sides; first exit after cutting: null
+
+ ✓ |unit| tests/shop.clipzone.test.ts > B11140: running clippers on a man's skin, by the hand, cut no hair (kit/13-SHOP.md, section 6: "The clippers cut hair and nothing else: on skin or cloth they buzz, slide off and leave no mark"; script/shop_events.json: use.clippers.skin.<man>) > Sal, before the tonic, brought in at his cheek: the shop hears use.clippers.skin.sal alone and the grey is not cut (world.shop.hair.salSidesCut stays false) 2773ms
+stdout | tests/shop.clipzone.test.ts > B11140: running clippers on a man's skin, by the hand, cut no hair (kit/13-SHOP.md, section 6: "The clippers cut hair and nothing else: on skin or cloth they buzz, slide off and leave no mark"; script/shop_events.json: use.clippers.skin.<man>) > Vince, brought in at his cheek: the shop hears use.clippers.skin.vince alone and his hair is not cut (world.shop.hair.vinceHairCut stays false)
+MEASURED the left hand held the clippers 270 of 270 ticks through t1467; nearest his head as drawn they stood 1.34 of the way out of it; the shop heard use.clippers.skin.vince t1305 with the clippers at (79, -50, 189) mm in Vince's head's own axes, 0.98 of the way out of his head grown by 0.06 m; first exit after cutting: null
+
+ ✓ |unit| tests/shop.clipzone.test.ts > B11140: running clippers on a man's skin, by the hand, cut no hair (kit/13-SHOP.md, section 6: "The clippers cut hair and nothing else: on skin or cloth they buzz, slide off and leave no mark"; script/shop_events.json: use.clippers.skin.<man>) > Vince, brought in at his cheek: the shop hears use.clippers.skin.vince alone and his hair is not cut (world.shop.hair.vinceHairCut stays false) 2698ms
+stdout | tests/shop.clipzone.test.ts > B11140: running clippers on a man's skin, by the hand, cut no hair (kit/13-SHOP.md, section 6: "The clippers cut hair and nothing else: on skin or cloth they buzz, slide off and leave no mark"; script/shop_events.json: use.clippers.skin.<man>) > Donnie, brought in at his forehead: the shop hears use.clippers.skin.donnie alone; his mullet is not cut and his mustache is whole
+MEASURED the left hand held the clippers 270 of 270 ticks through t1467; nearest his head as drawn they stood 1.39 of the way out of it; the shop heard use.clippers.skin.donnie t1307 with the clippers at (138, 41, 131) mm in Donnie's head's own axes, 0.99 of the way out of his head grown by 0.06 m; first exit after cutting: null
+
+ ✓ |unit| tests/shop.clipzone.test.ts > B11140: running clippers on a man's skin, by the hand, cut no hair (kit/13-SHOP.md, section 6: "The clippers cut hair and nothing else: on skin or cloth they buzz, slide off and leave no mark"; script/shop_events.json: use.clippers.skin.<man>) > Donnie, brought in at his forehead: the shop hears use.clippers.skin.donnie alone; his mullet is not cut and his mustache is whole 2800ms
+stdout | tests/shop.clipzone.test.ts > B11140: running clippers on a man's skin, by the hand, cut no hair (kit/13-SHOP.md, section 6: "The clippers cut hair and nothing else: on skin or cloth they buzz, slide off and leave no mark"; script/shop_events.json: use.clippers.skin.<man>) > Sal, before the tonic, brought in at his cheek and run round his head to behind his ear, never off his head: his skin is heard first, the grey is cut once, and nothing of his bald top
+MEASURED the left hand held the clippers 270 of 270 ticks through t1467; nearest his head as drawn they stood 1.12 of the way out of it; the shop heard use.clippers.skin.sal t1252 with the clippers at (-46, 113, 215) mm in Sal's head's own axes, 0.98 of the way out of his head grown by 0.06 m, his sides; use.clippers.sides.sal t1331 with the clippers at (174, 107, -10) mm in Sal's head's own axes, 0.86 of the way out of his head grown by 0.06 m, his sides; first exit after cutting: 1384
+MEASURED the left hand held the clippers 270 of 270 ticks through t1467; nearest his head as drawn they stood 1.12 of the way out of it; the shop heard use.clippers.skin.sal t1252 with the clippers at (-46, 113, 215) mm in Sal's head's own axes, 0.98 of the way out of his head grown by 0.06 m, his sides; use.clippers.sides.sal t1331 with the clippers at (174, 107, -10) mm in Sal's head's own axes, 0.86 of the way out of his head grown by 0.06 m, his sides; first exit after cutting: 1384; contact 1252,1331; left head 1384; clip.cut [{"action":"play","tick":1331,"key":"clip.cut","loop":true},{"action":"stop","tick":1384,"key":"clip.cut","loop":false}]
+
+ ✓ |unit| tests/shop.clipzone.test.ts > B11140: running clippers on a man's skin, by the hand, cut no hair (kit/13-SHOP.md, section 6: "The clippers cut hair and nothing else: on skin or cloth they buzz, slide off and leave no mark"; script/shop_events.json: use.clippers.skin.<man>) > Sal, before the tonic, brought in at his cheek and run round his head to behind his ear, never off his head: his skin is heard first, the grey is cut once, and nothing of his bald top 2795ms
+stdout | tests/shop.clipzone.test.ts > running clippers on Vince and on Donnie, by the hand: each man's own events, and none of Sal's > B11140, Vince: brought down on the top of his head and run down over his brow to his face, never off his head: his hair is cut once, his skin is heard after it, and the cut's voice (clip.cut) is stopped there while the motor's (clip.buzz) runs on
+MEASURED the left hand held the clippers 240 of 240 ticks through t1437; nearest his head as drawn they stood 1.12 of the way out of it; the shop heard use.clippers.hair.vince t1254 with the clippers at (31, 241, -8) mm in Vince's head's own axes, 0.98 of the way out of his head grown by 0.06 m; use.clippers.skin.vince t1313 with the clippers at (-24, 149, 137) mm in Vince's head's own axes, 0.88 of the way out of his head grown by 0.06 m; first exit after cutting: 1327
+MEASURED the left hand held the clippers 240 of 240 ticks through t1437; nearest his head as drawn they stood 1.12 of the way out of it; the shop heard use.clippers.hair.vince t1254 with the clippers at (31, 241, -8) mm in Vince's head's own axes, 0.98 of the way out of his head grown by 0.06 m; use.clippers.skin.vince t1313 with the clippers at (-24, 149, 137) mm in Vince's head's own axes, 0.88 of the way out of his head grown by 0.06 m; first exit after cutting: 1327; contact 1254,1313; left head 1327; clip.cut [{"action":"play","tick":1254,"key":"clip.cut","loop":true},{"action":"stop","tick":1313,"key":"clip.cut","loop":false}]
+
+ ✓ |unit| tests/shop.clipzone.test.ts > running clippers on Vince and on Donnie, by the hand: each man's own events, and none of Sal's > B11140, Vince: brought down on the top of his head and run down over his brow to his face, never off his head: his hair is cut once, his skin is heard after it, and the cut's voice (clip.cut) is stopped there while the motor's (clip.buzz) runs on 2833ms
+stdout | tests/shop.clipzone.test.ts > running clippers on Vince and on Donnie, by the hand: each man's own events, and none of Sal's > B11140, Donnie: brought down on the top of his head and run down to his brow, never off his head: his mullet is cut once, his skin is heard after it, the cut's voice is stopped there, the motor's runs on, and his mustache is whole
+MEASURED the left hand held the clippers 270 of 270 ticks through t1467; nearest his head as drawn they stood 1.08 of the way out of it; the shop heard use.clippers.mullet.donnie t1251 with the clippers at (4, 253, 16) mm in Donnie's head's own axes, 0.98 of the way out of his head grown by 0.06 m; use.clippers.skin.donnie t1425 with the clippers at (106, 126, 105) mm in Donnie's head's own axes, 0.91 of the way out of his head grown by 0.06 m; first exit after cutting: null
+MEASURED the left hand held the clippers 270 of 270 ticks through t1467; nearest his head as drawn they stood 1.08 of the way out of it; the shop heard use.clippers.mullet.donnie t1251 with the clippers at (4, 253, 16) mm in Donnie's head's own axes, 0.98 of the way out of his head grown by 0.06 m; use.clippers.skin.donnie t1425 with the clippers at (106, 126, 105) mm in Donnie's head's own axes, 0.91 of the way out of his head grown by 0.06 m; first exit after cutting: null; contact 1251,1425; left head null; clip.cut [{"action":"play","tick":1251,"key":"clip.cut","loop":true},{"action":"stop","tick":1425,"key":"clip.cut","loop":false}]
+
+ ✓ |unit| tests/shop.clipzone.test.ts > running clippers on Vince and on Donnie, by the hand: each man's own events, and none of Sal's > B11140, Donnie: brought down on the top of his head and run down to his brow, never off his head: his mullet is cut once, his skin is heard after it, the cut's voice is stopped there, the motor's runs on, and his mustache is whole 2910ms
+stdout | tests/shop.clipzone.test.ts > running clippers on Vince and on Donnie, by the hand: each man's own events, and none of Sal's > Vince: brought straight down on the top of his head, the shop hears use.clippers.hair.vince once; taken off his head and brought down again, use.clippers.skin.vince once
+MEASURED the left hand held the clippers 270 of 270 ticks through t1467; nearest his head as drawn they stood 1.09 of the way out of it; the shop heard use.clippers.hair.vince t1306 with the clippers at (31, 246, -8) mm in Vince's head's own axes, 0.99 of the way out of his head grown by 0.06 m; first exit after cutting: 1330
+MEASURED the left hand held the clippers 270 of 270 ticks through t1467; nearest his head as drawn they stood 1.09 of the way out of it; the shop heard use.clippers.hair.vince t1306 with the clippers at (31, 246, -8) mm in Vince's head's own axes, 0.99 of the way out of his head grown by 0.06 m; first exit after cutting: 1330; contact 1306; left head 1330; clip.cut [{"action":"play","tick":1306,"key":"clip.cut","loop":true},{"action":"stop","tick":1330,"key":"clip.cut","loop":false}]
+MEASURED the left hand held the clippers 270 of 270 ticks through t1737; nearest his head as drawn they stood 1.09 of the way out of it; the shop heard use.clippers.skin.vince t1577 with the clippers at (9, 242, -43) mm in Vince's head's own axes, 0.99 of the way out of his head grown by 0.06 m; first exit after cutting: null
+
+ ✓ |unit| tests/shop.clipzone.test.ts > running clippers on Vince and on Donnie, by the hand: each man's own events, and none of Sal's > Vince: brought straight down on the top of his head, the shop hears use.clippers.hair.vince once; taken off his head and brought down again, use.clippers.skin.vince once 3434ms
+stdout | tests/shop.clipzone.test.ts > running clippers on Vince and on Donnie, by the hand: each man's own events, and none of Sal's > Donnie: brought straight down on the top of his head, the shop hears use.clippers.mullet.donnie once; taken off his head and brought down again, use.clippers.skin.donnie once; his mustache is whole
+MEASURED the left hand held the clippers 270 of 270 ticks through t1467; nearest his head as drawn they stood 1.08 of the way out of it; the shop heard use.clippers.mullet.donnie t1304 with the clippers at (4, 254, 9) mm in Donnie's head's own axes, 0.98 of the way out of his head grown by 0.06 m; first exit after cutting: 1330
+MEASURED the left hand held the clippers 270 of 270 ticks through t1467; nearest his head as drawn they stood 1.08 of the way out of it; the shop heard use.clippers.mullet.donnie t1304 with the clippers at (4, 254, 9) mm in Donnie's head's own axes, 0.98 of the way out of his head grown by 0.06 m; first exit after cutting: 1330; contact 1304; left head 1330; clip.cut [{"action":"play","tick":1304,"key":"clip.cut","loop":true},{"action":"stop","tick":1330,"key":"clip.cut","loop":false}]
+MEASURED the left hand held the clippers 270 of 270 ticks through t1737; nearest his head as drawn they stood 1.08 of the way out of it; the shop heard use.clippers.skin.donnie t1574 with the clippers at (4, 253, -8) mm in Donnie's head's own axes, 0.98 of the way out of his head grown by 0.06 m; first exit after cutting: null
+
+ ✓ |unit| tests/shop.clipzone.test.ts > running clippers on Vince and on Donnie, by the hand: each man's own events, and none of Sal's > Donnie: brought straight down on the top of his head, the shop hears use.clippers.mullet.donnie once; taken off his head and brought down again, use.clippers.skin.donnie once; his mustache is whole 3438ms
+stdout | tests/B15641/grey.test.ts > accepted contacts only, first ear sign -1
+{
+  sign: -1,
+  first: {
+    salBald: true,
+    salSidesCut: true,
+    salNewHairCut: false,
+    donnieMulletCut: false,
+    donnieMustacheWhole: true,
+    vinceHairCut: false,
+    salSidesMask: 2
+  },
+  both: {
+    salBald: true,
+    salSidesCut: true,
+    salNewHairCut: false,
+    donnieMulletCut: false,
+    donnieMustacheWhole: true,
+    vinceHairCut: false,
+    salSidesMask: 6
+  },
+  events: [
+    'use.clippers.sides.sal',
+    'use.clippers.skin.sal',
+    'use.clippers.sides.sal',
+    'use.clippers.skin.sal'
+  ],
+  loop: [ 'play', 'stop', 'play', 'stop' ],
+  grown: {
+    salBald: false,
+    salSidesCut: false,
+    salNewHairCut: false,
+    donnieMulletCut: false,
+    donnieMustacheWhole: true,
+    vinceHairCut: false
+  }
+}
+
+stdout | tests/B15641/grey.test.ts > accepted contacts only, first ear sign 1
+{
+  sign: 1,
+  first: {
+    salBald: true,
+    salSidesCut: true,
+    salNewHairCut: false,
+    donnieMulletCut: false,
+    donnieMustacheWhole: true,
+    vinceHairCut: false,
+    salSidesMask: 4
+  },
+  both: {
+    salBald: true,
+    salSidesCut: true,
+    salNewHairCut: false,
+    donnieMulletCut: false,
+    donnieMustacheWhole: true,
+    vinceHairCut: false,
+    salSidesMask: 6
+  },
+  events: [
+    'use.clippers.sides.sal',
+    'use.clippers.skin.sal',
+    'use.clippers.sides.sal',
+    'use.clippers.skin.sal'
+  ],
+  loop: [ 'play', 'stop', 'play', 'stop' ],
+  grown: {
+    salBald: false,
+    salSidesCut: false,
+    salNewHairCut: false,
+    donnieMulletCut: false,
+    donnieMustacheWhole: true,
+    vinceHairCut: false
+  }
+}
+
+ ✓ |unit| tests/B15641/grey.test.ts > accepted contacts only, first ear sign -1 76ms
+ ✓ |unit| tests/B15641/grey.test.ts > accepted contacts only, first ear sign 1 35ms
+ ↓ |unit| tests/B15641/grey.test.ts > partial cut survives same-night restore only; legacy true covers both
+ ↓ |unit| tests/B15641/grey.test.ts > rough: both orders match original grey paint, tint and displacement
+ ↓ |unit| tests/B15641/grey.test.ts > film: both orders match original grey paint, tint and displacement
+stdout | tests/B16348/teeth.test.ts > film sideways to grey
+{"name":"sideways to grey","rough":false,"side":"right","grip":{"p":[0.003,-0.05500000000000002,-0.068],"q":[0,1,0,6.123233995736766e-17]},"turn":[0.09692968653428562,-0.0969296865342857,0.7004317496147394,-0.7004317496147396],"edge":[[-0.03218446510907578,-0.0065970876729348395,0.08499999999999999],[0.027233007992519917,0.003305825023042556,0.08499999999999999]],"first":{"tick":622,"centre":{"u":7,"r":17,"paint":"."},"cells":["7:18","8:18","9:18"],"max":1.0296128743682542,"gate":0.9959405564558195},"middle":{"tick":633,"centre":{"u":7,"r":17,"paint":"."},"cells":["8:18","9:18","7:18"],"max":0.9281095506241869,"gate":0.9126253493148752},"count":23,"uses":[{"event":"use.clippers.sides.sal","man":"Sal","moment":"G5.m05","raisedTick":622,"dispatchedTick":622,"givenTick":null}],"hair":{"salBald":true,"salSidesCut":true,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false,"salSidesMask":4},"cut":["play","stop"],"buzz":["play","stop"]}
+
+stdout | tests/B16348/teeth.test.ts > film sideways to cheek
+{"name":"sideways to cheek","rough":false,"side":"right","grip":{"p":[0.003,-0.05500000000000002,-0.068],"q":[0,1,0,6.123233995736766e-17]},"turn":[0.4989418392548576,-0.49894183925485774,0.5010559260611332,-0.5010559260611334],"edge":[[-0.03218446510907578,-0.0065970876729348395,0.08499999999999999],[0.027233007992519917,0.003305825023042556,0.08499999999999999]],"first":{"tick":622,"centre":{"u":7,"r":18,"paint":"#"},"cells":["7:17","8:17","9:17"],"max":1.0421942417991212,"gate":0.9959405564558198},"middle":{"tick":633,"centre":{"u":7,"r":18,"paint":"#"},"cells":["7:17","8:17","9:17"],"max":0.9404884309874528,"gate":0.9126253493148752},"count":23,"uses":[{"event":"use.clippers.skin.sal","man":"Sal","moment":null,"raisedTick":622,"dispatchedTick":622,"givenTick":null}],"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"cut":[],"buzz":["play","stop"]}
+
+stdout | tests/B16348/teeth.test.ts > film straight to grey
+{"name":"straight to grey","rough":false,"side":"right","grip":{"p":[0.003,-0.05500000000000002,-0.068],"q":[0,1,0,6.123233995736766e-17]},"turn":[0,-0.4443048470723455,0,-0.8958756626162024],"edge":[[-0.03218446510907578,-0.0065970876729348395,0.08499999999999999],[0.027233007992519917,0.003305825023042556,0.08499999999999999]],"first":{"tick":623,"centre":{"u":7,"r":18,"paint":"#"},"cells":["8:19","8:18"],"max":0.9210930829816969,"gate":0.9838101918549361},"middle":{"tick":633,"centre":{"u":7,"r":18,"paint":"#"},"cells":["8:19","8:18","9:18","9:19"],"max":0.8452568871075974,"gate":0.9175753609828208},"count":21,"uses":[{"event":"use.clippers.sides.sal","man":"Sal","moment":"G5.m05","raisedTick":623,"dispatchedTick":623,"givenTick":null}],"hair":{"salBald":true,"salSidesCut":true,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false,"salSidesMask":4},"cut":["play","stop"],"buzz":["play","stop"]}
+
+ ✓ |unit| tests/B16348/teeth.test.ts > film sideways to grey 75ms
+ ✓ |unit| tests/B16348/teeth.test.ts > film sideways to cheek 18ms
+ ✓ |unit| tests/B16348/teeth.test.ts > film straight to grey 16ms
+stdout | tests/B16348/teeth.test.ts > film straight to cheek
+{"name":"straight to cheek","rough":false,"side":"right","grip":{"p":[0.003,-0.05500000000000002,-0.068],"q":[0,1,0,6.123233995736766e-17]},"turn":[0,-0.4443048470723455,0,-0.8958756626162024],"edge":[[-0.03218446510907578,-0.0065970876729348395,0.08499999999999999],[0.027233007992519917,0.003305825023042556,0.08499999999999999]],"first":{"tick":623,"centre":{"u":7,"r":17,"paint":"."},"cells":["8:17","8:16"],"max":0.9107067052234509,"gate":0.9838101918549362},"middle":{"tick":633,"centre":{"u":7,"r":17,"paint":"."},"cells":["9:17","8:17","8:16","9:16"],"max":0.8339265199195021,"gate":0.9175753609828208},"count":21,"uses":[{"event":"use.clippers.skin.sal","man":"Sal","moment":null,"raisedTick":623,"dispatchedTick":623,"givenTick":null}],"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"cut":[],"buzz":["play","stop"]}
+
+stdout | tests/B16348/teeth.test.ts > film power off
+{"name":"power off","rough":false,"side":"right","grip":{"p":[0.003,-0.05500000000000002,-0.068],"q":[0,1,0,6.123233995736766e-17]},"turn":[0,-0.4443048470723455,0,-0.8958756626162024],"edge":[[-0.03218446510907578,-0.0065970876729348395,0.08499999999999999],[0.027233007992519917,0.003305825023042556,0.08499999999999999]],"first":{"tick":623,"centre":{"u":7,"r":18,"paint":"#"},"cells":["8:19","8:18"],"max":0.9210930829816969,"gate":0.9838101918549361},"middle":{"tick":633,"centre":{"u":7,"r":18,"paint":"#"},"cells":["8:19","8:18","9:18","9:19"],"max":0.8452568871075974,"gate":0.9175753609828208},"count":21,"uses":[],"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"cut":[],"buzz":[]}
+
+stdout | tests/B16348/teeth.test.ts > film outside contact
+{"name":"outside contact","rough":false,"side":"right","grip":{"p":[0.003,-0.05500000000000002,-0.068],"q":[0,1,0,6.123233995736766e-17]},"turn":[0,-0.4443048470723455,0,-0.8958756626162024],"edge":[[-0.03218446510907578,-0.0065970876729348395,0.08499999999999999],[0.027233007992519917,0.003305825023042556,0.08499999999999999]],"count":0,"uses":[],"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"cut":[],"buzz":["play","stop"]}
+
+stdout | tests/B16348/teeth.test.ts > rough sideways to grey
+{"name":"sideways to grey","rough":true,"side":"left","grip":{"p":[-0.003,-0.05500000000000002,-0.068],"q":[0,1,0,6.123233995736766e-17]},"turn":[0.09692968653428562,-0.0969296865342857,0.7004317496147394,-0.7004317496147396],"edge":[[-0.03218446510907578,-0.0065970876729348395,0.08499999999999999],[0.027233007992519917,0.003305825023042556,0.08499999999999999]],"first":{"tick":622,"centre":{"u":7,"r":17,"paint":"."},"cells":["7:18","8:18","9:18"],"max":1.0296128743682542,"gate":0.9959405564558195},"middle":{"tick":633,"centre":{"u":7,"r":17,"paint":"."},"cells":["8:18","9:18","7:18"],"max":0.9281095506241869,"gate":0.9126253493148752},"count":23,"uses":[{"event":"use.clippers.sides.sal","man":"Sal","moment":"G5.m05","raisedTick":622,"dispatchedTick":622,"givenTick":null}],"hair":{"salBald":true,"salSidesCut":true,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false,"salSidesMask":4},"cut":["play","stop"],"buzz":["play","stop"]}
+
+stdout | tests/B16348/teeth.test.ts > rough sideways to cheek
+{"name":"sideways to cheek","rough":true,"side":"left","grip":{"p":[-0.003,-0.05500000000000002,-0.068],"q":[0,1,0,6.123233995736766e-17]},"turn":[0.4989418392548576,-0.49894183925485774,0.5010559260611332,-0.5010559260611334],"edge":[[-0.03218446510907578,-0.0065970876729348395,0.08499999999999999],[0.027233007992519917,0.003305825023042556,0.08499999999999999]],"first":{"tick":622,"centre":{"u":7,"r":18,"paint":"#"},"cells":["7:17","8:17","9:17"],"max":1.0421942417991212,"gate":0.9959405564558198},"middle":{"tick":633,"centre":{"u":7,"r":18,"paint":"#"},"cells":["7:17","8:17","9:17"],"max":0.9404884309874528,"gate":0.9126253493148752},"count":23,"uses":[{"event":"use.clippers.skin.sal","man":"Sal","moment":null,"raisedTick":622,"dispatchedTick":622,"givenTick":null}],"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"cut":[],"buzz":["play","stop"]}
+
+stdout | tests/B16348/teeth.test.ts > rough straight to grey
+{"name":"straight to grey","rough":true,"side":"left","grip":{"p":[-0.003,-0.05500000000000002,-0.068],"q":[0,1,0,6.123233995736766e-17]},"turn":[0,-0.4443048470723455,0,-0.8958756626162024],"edge":[[-0.03218446510907578,-0.0065970876729348395,0.08499999999999999],[0.027233007992519917,0.003305825023042556,0.08499999999999999]],"first":{"tick":623,"centre":{"u":7,"r":18,"paint":"#"},"cells":["8:19","8:18"],"max":0.9210930829816969,"gate":0.9838101918549361},"middle":{"tick":633,"centre":{"u":7,"r":18,"paint":"#"},"cells":["8:19","8:18","9:18","9:19"],"max":0.8452568871075974,"gate":0.9175753609828208},"count":21,"uses":[{"event":"use.clippers.sides.sal","man":"Sal","moment":"G5.m05","raisedTick":623,"dispatchedTick":623,"givenTick":null}],"hair":{"salBald":true,"salSidesCut":true,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false,"salSidesMask":4},"cut":["play","stop"],"buzz":["play","stop"]}
+
+stdout | tests/B16348/teeth.test.ts > rough straight to cheek
+{"name":"straight to cheek","rough":true,"side":"left","grip":{"p":[-0.003,-0.05500000000000002,-0.068],"q":[0,1,0,6.123233995736766e-17]},"turn":[0,-0.4443048470723455,0,-0.8958756626162024],"edge":[[-0.03218446510907578,-0.0065970876729348395,0.08499999999999999],[0.027233007992519917,0.003305825023042556,0.08499999999999999]],"first":{"tick":623,"centre":{"u":7,"r":17,"paint":"."},"cells":["8:17","8:16"],"max":0.9107067052234509,"gate":0.9838101918549362},"middle":{"tick":633,"centre":{"u":7,"r":17,"paint":"."},"cells":["9:17","8:17","8:16","9:16"],"max":0.8339265199195021,"gate":0.9175753609828208},"count":21,"uses":[{"event":"use.clippers.skin.sal","man":"Sal","moment":null,"raisedTick":623,"dispatchedTick":623,"givenTick":null}],"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"cut":[],"buzz":["play","stop"]}
+
+stdout | tests/B16348/teeth.test.ts > rough power off
+{"name":"power off","rough":true,"side":"left","grip":{"p":[-0.003,-0.05500000000000002,-0.068],"q":[0,1,0,6.123233995736766e-17]},"turn":[0,-0.4443048470723455,0,-0.8958756626162024],"edge":[[-0.03218446510907578,-0.0065970876729348395,0.08499999999999999],[0.027233007992519917,0.003305825023042556,0.08499999999999999]],"first":{"tick":623,"centre":{"u":7,"r":18,"paint":"#"},"cells":["8:19","8:18"],"max":0.9210930829816969,"gate":0.9838101918549361},"middle":{"tick":633,"centre":{"u":7,"r":18,"paint":"#"},"cells":["8:19","8:18","9:18","9:19"],"max":0.8452568871075974,"gate":0.9175753609828208},"count":21,"uses":[],"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"cut":[],"buzz":[]}
+
+stdout | tests/B16348/teeth.test.ts > rough outside contact
+{"name":"outside contact","rough":true,"side":"left","grip":{"p":[-0.003,-0.05500000000000002,-0.068],"q":[0,1,0,6.123233995736766e-17]},"turn":[0,-0.4443048470723455,0,-0.8958756626162024],"edge":[[-0.03218446510907578,-0.0065970876729348395,0.08499999999999999],[0.027233007992519917,0.003305825023042556,0.08499999999999999]],"count":0,"uses":[],"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"cut":[],"buzz":["play","stop"]}
+
+ ✓ |unit| tests/B16348/teeth.test.ts > film straight to cheek 15ms
+ ✓ |unit| tests/B16348/teeth.test.ts > film power off 12ms
+ ✓ |unit| tests/B16348/teeth.test.ts > film outside contact 10ms
+ ✓ |unit| tests/B16348/teeth.test.ts > rough sideways to grey 15ms
+ ✓ |unit| tests/B16348/teeth.test.ts > rough sideways to cheek 13ms
+ ✓ |unit| tests/B16348/teeth.test.ts > rough straight to grey 12ms
+ ✓ |unit| tests/B16348/teeth.test.ts > rough straight to cheek 12ms
+ ✓ |unit| tests/B16348/teeth.test.ts > rough power off 10ms
+ ✓ |unit| tests/B16348/teeth.test.ts > rough outside contact 8ms
+ ✓ |unit| tests/shop.hairmap.test.ts > where each man has hair, by the direction from the middle of his head as drawn (src/shop/hairmap.json) > Sal's grey, behind his left ear: Sal grey [0.11500999999999999,0.08,-0.12747] is hair: true 2ms
+ ✓ |unit| tests/shop.hairmap.test.ts > where each man has hair, by the direction from the middle of his head as drawn (src/shop/hairmap.json) > Sal's grey, behind his right ear: Sal grey [-0.11500999999999999,0.08,-0.12747] is hair: true 0ms
+ ✓ |unit| tests/shop.hairmap.test.ts > where each man has hair, by the direction from the middle of his head as drawn (src/shop/hairmap.json) > Sal's grey, at the back of his head: Sal grey [0,0.08,-0.1821] is hair: true 0ms
+ ✓ |unit| tests/shop.hairmap.test.ts > where each man has hair, by the direction from the middle of his head as drawn (src/shop/hairmap.json) > Sal's grey, on the top of his head: Sal grey [0,0.2429,0] is hair: false 0ms
+ ✓ |unit| tests/shop.hairmap.test.ts > where each man has hair, by the direction from the middle of his head as drawn (src/shop/hairmap.json) > Sal's grey, at his cheek: Sal grey [0.08,-0.02,0.154785] is hair: false 0ms
+ ✓ |unit| tests/shop.hairmap.test.ts > where each man has hair, by the direction from the middle of his head as drawn (src/shop/hairmap.json) > Sal's grey, at his brow: Sal grey [0,0.12,0.154785] is hair: false 0ms
+ ✓ |unit| tests/shop.hairmap.test.ts > where each man has hair, by the direction from the middle of his head as drawn (src/shop/hairmap.json) > Sal's grey, under his chin: Sal grey [0,-0.2429,0.03] is hair: false 0ms
+ ✓ |unit| tests/shop.hairmap.test.ts > where each man has hair, by the direction from the middle of his head as drawn (src/shop/hairmap.json) > the hair the tonic grew on Sal, on the top of his head: Sal grown [0,0.2429,0] is hair: true 0ms
+ ✓ |unit| tests/shop.hairmap.test.ts > where each man has hair, by the direction from the middle of his head as drawn (src/shop/hairmap.json) > the hair the tonic grew on Sal, behind his left ear: Sal grown [0.11500999999999999,0.08,-0.12747] is hair: true 0ms
+ ✓ |unit| tests/shop.hairmap.test.ts > where each man has hair, by the direction from the middle of his head as drawn (src/shop/hairmap.json) > the hair the tonic grew on Sal, at his cheek: Sal grown [0.08,-0.02,0.154785] is hair: false 0ms
+ ✓ |unit| tests/shop.hairmap.test.ts > where each man has hair, by the direction from the middle of his head as drawn (src/shop/hairmap.json) > Vince's hair, on the top of his head: Vince hair [0,0.19032,0] is hair: true 0ms
+ ✓ |unit| tests/shop.hairmap.test.ts > where each man has hair, by the direction from the middle of his head as drawn (src/shop/hairmap.json) > Vince's hair, at the back of his head: Vince hair [0,0.03,-0.15642] is hair: true 0ms
+ ✓ |unit| tests/shop.hairmap.test.ts > where each man has hair, by the direction from the middle of his head as drawn (src/shop/hairmap.json) > Vince's hair, at his cheek: Vince hair [0.06,-0.05,0.132957] is hair: false 0ms
+ ✓ |unit| tests/shop.hairmap.test.ts > where each man has hair, by the direction from the middle of his head as drawn (src/shop/hairmap.json) > Vince's hair, at his nose: Vince hair [0,-0.02,0.15642] is hair: false 0ms
+ ✓ |unit| tests/shop.hairmap.test.ts > where each man has hair, by the direction from the middle of his head as drawn (src/shop/hairmap.json) > Donnie's hair, on the top of his head: Donnie hair [0,0.1984,0] is hair: true 0ms
+ ✓ |unit| tests/shop.hairmap.test.ts > where each man has hair, by the direction from the middle of his head as drawn (src/shop/hairmap.json) > Donnie's hair, at the back of his head: Donnie hair [0,0.03,-0.14209] is hair: true 0ms
+ ✓ |unit| tests/shop.hairmap.test.ts > where each man has hair, by the direction from the middle of his head as drawn (src/shop/hairmap.json) > Donnie's hair, at his forehead: Donnie hair [0,0.06,0.127881] is hair: false 0ms
+ ✓ |unit| tests/shop.hairmap.test.ts > where each man has hair, by the direction from the middle of his head as drawn (src/shop/hairmap.json) > Donnie's hair, at his cheek: Donnie hair [0.08,-0.03,0.113672] is hair: false 0ms
+ ↓ |unit| tests/shop.hairmap.test.ts > where each man has hair, by the direction from the middle of his head as drawn (src/shop/hairmap.json) > against the heads on this machine > film: hairmap.json is byte for byte what the tool makes
+ ↓ |unit| tests/shop.hairmap.test.ts > where each man has hair, by the direction from the middle of his head as drawn (src/shop/hairmap.json) > against the heads on this machine > rough: the cells that differ from the film heads' are counted and told (MEASURED, no bar: Donnie's rough head has no mesh `hair`)
+ ✓ |unit| tests/B16348/fallback.test.ts > metal bounds, film 6ms
+ ✓ |unit| tests/B16348/fallback.test.ts > metal bounds, rough 1ms
+ ✓ |unit| tests/B16348/fallback.test.ts > stay on skin: not reaching 24ms
+ ✓ |unit| tests/B16348/fallback.test.ts > stay on skin: mixed 9ms
+ ✓ |unit| tests/B16348/fallback.test.ts > stay on skin: embedded 5ms
+ ✓ |unit| tests/B16348/fallback.test.ts > stay on skin: missing 5ms
+ ✓ |unit| tests/B16348/fallback.test.ts > stay on skin: nonfinite 5ms
+ ✓ |unit| tests/B16348/fallback.test.ts > stay on skin: nonunit 4ms
+
+ Test Files  5 passed (5)
+      Tests  68 passed | 7 skipped (75)
+   Start at  12:19:39
+   Duration  72.89s (transform 3.63s, setup 0ms, import 6.66s, tests 65.35s, environment 0ms)
+
+Mon Dec 21 12:20:52 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8522498048 17605304320  33% /
+Mon Dec 21 12:21:00 UTC 2026
+tests=0 types=0
