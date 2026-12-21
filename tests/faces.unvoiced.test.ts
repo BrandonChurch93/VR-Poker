@@ -2,7 +2,7 @@
 // F1.07, F1.09 to F1.15, F1.17, F1.21, F1.28, F1.30, F1.36 to F1.44 and F1.46 retain silent acts. This file is
 // their whole account, by ticks, on two real nights (night.first, seeds 2 and 1987, capture, the made-up player,
 // the list read from the disk, the engine alone) and on the men's own step:
-//   1. PER ID: only exact approved digest aliases can have a recording; a face file of the right
+//   1. PER ID: only approved aliases or the exact private pair can have a recording; a face file of the right
 //      man that says `silent`, 1.2 s long; what that file moves above the mouth is the class the table says.
 //   2. PER ID, NO SOUND FABRICATED: on the whole night no sound row, no line of the talk and no row of any man's
 //      body or face carries the id.
@@ -36,6 +36,8 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { stems } from "./B16829/inventory";
+import { bindPrivateList, privateFaces, privateList } from "../src/sound/gesture-private";
+import { readManifest } from "../src/sound/manifest";
 import { startNight } from "../src/capture/worldtake";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
@@ -399,9 +401,18 @@ describe("the 22 originally silent rows of F1, one by one", () => {
     expect(EASE).toBe(12);
   });
 
-  it.each(ROWS)("$id ($man, $cls): no unapproved recording; a silent face file of his, and what it moves", (r) => {
-    const stem = stems.get(r.id);
+  it.each(ROWS)("$id ($man, $cls): no unexpected recording; a silent face file of his, and what it moves", async (r) => {
     const manifest = json("public/audio/manifest.json") as { items: Record<string, unknown> };
+    let stem = stems.get(r.id);
+    const candidate = privateFaces.find(a => a.id === r.id);
+    if (candidate && manifest.items[r.id] && !stem) {
+      const read = readManifest(manifest);
+      expect(read.problems).toEqual([]);
+      expect(manifest).toHaveProperty("record.voice");
+      bindPrivateList(read.manifest, manifest);
+      expect(await privateList(read.manifest)).toBe(true);
+      stem = candidate.alias;
+    }
     expect(Object.keys(manifest.items).filter((k) => k === r.id || k.startsWith(`${r.id}.`)), "items of the list").toEqual(stem ? [r.id] : []);
     for (const dir of ["public/audio/mp3/voice", "public/audio/opus/voice"]) {
       expect(existsSync(resolve(root, dir)), dir).toBe(true);

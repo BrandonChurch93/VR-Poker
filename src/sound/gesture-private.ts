@@ -7,6 +7,7 @@ import type { World } from "../core/world";
 
 const pins = [
   { id: "F1.10", man: "Sal", role: "wordless", endFrame: 25440,
+    item: "d6e09795655e5294b26a525721bce0740036bf62ff950d4eff62f481a9dafec1",
     cut: "0e4e6ee25da8a3cbe43b4745261a5f7084da2f79d862f7a0488948d86574fa0e",
     row: "cdd24c528a075ab706830e0d99d9c3d90f4a5a1739f152f1783d4dfa101d285f",
     face: "acd8d7a526f7fb9c1fb76c970fa2ed8381a2fd5abbab831ff222e4dd3054d054",
@@ -14,6 +15,7 @@ const pins = [
     second: "3cdcdb1b2b05851a6720c9354d05a4479dd0bb67897d583ef75cd1c55534e836",
     timing: "b320416158464c752d90e2e25e47937fed9151ff9ee0036de0f772508951a5ad" },
   { id: "F1.43", man: "Donnie", role: "wordless", endFrame: 20640,
+    item: "19a8dd36e4e07ecc9eff8f176680967d7331f3380efb10ef73b80376ab3952b8",
     cut: "a1a72476aacf0821550421b02c8e50790b9b0011847bf09961dbb5f39513cf74",
     row: "0d4d819b05a01a78bbd969f8d633edeeb2eb39ec494d7deef87d481a37b8ecb3",
     face: "f2b8c24906b51ffc60e6cd6328444424ee9da0ea46760fb6f5cf2b2ab4ebae41",
@@ -40,15 +42,25 @@ export const privateList = (list: Manifest) => checks.get(list);
 export function bindPrivateList(list: Manifest, raw: unknown) {
   if (!pins.every(a => list.items[a.id]?.pieces[0]?.file === "voice/" + stem(a))) return;
   const check = async () => {
-    const r = raw as { sets: unknown; items: Record<string, unknown>;
+    const r = raw as { sets: unknown; items: Record<string, unknown>; privatePair?: unknown;
       record: { voice: { id: string; piece: string }[] } };
-    if (!Array.isArray(r.record?.voice) || allowedGestures(list, pins).length !== 2 ||
+    // Compact receipts are only valid in the absence of a full record.
+    // A mixed list must never bypass the raw row checks.
+    const compact = Object.hasOwn(r, "privatePair");
+    if (compact ? Object.hasOwn(r, "record") || !Array.isArray(r.privatePair) ||
+        r.privatePair.length !== pins.length : !Array.isArray(r.record?.voice)) return false;
+    if (allowedGestures(list, pins).length !== 2 ||
         await hash(JSON.stringify(r.sets)) !== "6891fe1cd7b79087941018fc50b7cd4c10cd33b9145ad1823c2b9c1449cf65f1") return false;
-    for (const a of pins) {
-      const rows = r.record.voice.filter(v => v.id === a.id || v.piece === a.id);
-      if (rows.length !== 1 || await hash(JSON.stringify([r.items[a.id], rows[0]])) !== a.row ||
-          Object.entries(list.items).some(([key, item]) => key !== a.id &&
-            item.pieces.some(p => p.file === "voice/" + stem(a)))) return false;
+    for (const [i, a] of pins.entries()) {
+      if (compact) {
+        if (!Array.isArray(r.privatePair) || r.privatePair[i] !== a.row ||
+            await hash(JSON.stringify(r.items[a.id])) !== a.item) return false;
+      } else {
+        const rows = r.record.voice.filter(v => v.id === a.id || v.piece === a.id);
+        if (rows.length !== 1 || await hash(JSON.stringify([r.items[a.id], rows[0]])) !== a.row) return false;
+      }
+      if (Object.entries(list.items).some(([key, item]) => key !== a.id &&
+          item.pieces.some(p => p.file === "voice/" + stem(a)))) return false;
     }
     return true;
   };

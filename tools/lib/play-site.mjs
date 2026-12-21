@@ -3,10 +3,33 @@
 import { lstatSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
+import { createHash } from "node:crypto";
 
 const check = (ok, path) => {
   if (!ok) throw new Error("Incomplete player release: " + path);
 };
+
+// Verify the complete receipts before discarding them. Only the two
+// [item, voice] digests cross the wire; neither is an approval.
+const pair = [
+  ["F1.10", "cdd24c528a075ab706830e0d99d9c3d90f4a5a1739f152f1783d4dfa101d285f"],
+  ["F1.43", "0d4d819b05a01a78bbd969f8d633edeeb2eb39ec494d7deef87d481a37b8ecb3"],
+];
+const digest = value => createHash("sha256").update(JSON.stringify(value)).digest("hex");
+function projectPair(player, record) {
+  check(!Object.hasOwn(player, "privatePair"), "unexpected privatePair in source");
+  if (!pair.some(([id]) => Object.hasOwn(player.items, id))) return;
+  check(Array.isArray(record?.voice) &&
+    digest(player.sets) === "6891fe1cd7b79087941018fc50b7cd4c10cd33b9145ad1823c2b9c1449cf65f1", "private pair sets or record");
+  player.privatePair = pair.map(([id, expected]) => {
+    const rows = record.voice.filter(v => v.id === id || v.piece === id);
+    const item = player.items[id];
+    check(rows.length === 1 && digest([item, rows[0]]) === expected, id + " voice receipt");
+    check(!Object.entries(player.items).some(([key, other]) => key !== id &&
+      other.pieces.some(p => p.file === item.pieces[0].file)), id + " reused voice");
+    return expected;
+  });
+}
 
 // The player waits for this list before choosing a decoder. Keep production
 // notes off the wire but retain the full list for the build's pack audit.
@@ -22,6 +45,7 @@ export function playerAudioList(dir, readManifest) {
     check(row?.dir && row.ext && row.probe, "audio set " + set);
   }
   const { record, listenFirst, ...player } = source;
+  projectPair(player, record);
   const bytes = JSON.stringify(player);
   const reread = readManifest(JSON.parse(bytes));
   check(!reread.problems.length && isDeepStrictEqual(manifest, reread.manifest), "changed audio or timing");
