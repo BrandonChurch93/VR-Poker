@@ -1,6 +1,6 @@
-# B15976 · Private listening excerpt check
+# B15976 · Development listening copy
 
-Not gameplay, a stock take, live audio, a release preview or a film. No new game start. Only audio source: [B15967 offline event preview](../B15967/README.md), 78.400–105.600 s, PCM16 stereo 48 kHz frames [3763200,5068800). No gain, normalization, fades, alignment edits or script changes. AAC 256k target is lossy. The media and sheet stay local; [receipt](receipt.json) includes hashes, frame and source times, levels and resources.
+[Draw and bet · 27.2 s MP4](Draw-and-bet.mp4) is a captioned sound check, not gameplay, a stock take, live audio, a release preview or a film. No new game start. Only audio source: [B15967 offline event preview](../B15967/README.md), 78.400–105.600 s, PCM16 stereo 48 kHz frames [3763200,5068800). No gain, normalization, fades, alignment edits or script changes. AAC 256k target is lossy. The contact sheet and intermediates stay local; [receipt](receipt.json) includes hashes, frame and source times, levels and resources.
 
 Three starts used; do not retry.
 
