@@ -1,0 +1,17 @@
+
+ RUN  v4.1.12 /tmp/b15491/run
+
+stdout | tests/B15674/repour.test.ts > a distinct second pour reaches Vince even while the same left hand keeps the bottle
+B15674 {"tick":1825,"debits":[10],"locked":1031,"pending":"[{\"actor\":\"You\",\"what\":\"ante\"},5,30,190]","arm":0.4876495202452675,"maxLean":0.44729967583265695,"speed":0.7654707199727399,"stock":0.355,"remaining":0.13762931452059718,"episodes":[{"flow":[1185,1339,155],"hits":[1270,1296,27],"lost":0.12562574639773097,"quiet":120,"wet":1750,"temper":1},{"flow":[1541,1654,114],"hits":[1589,1623,35],"lost":0.09174493908167183,"quiet":120,"wet":2069,"temper":2}],"errors":[],"samples":[{"tick":1270,"lip":[-0.7166776530054323,1.5368848883568713,0.11174633634483244],"head":[-0.8312706811644196,1.3256530342198105,0.02002801922314099],"entry":0.1494453318200796,"loss":0.0008333333333333526,"neck":0.285180008023317,"tilt":1.5949999741263743,"fresh":false},{"tick":1589,"lip":[-0.7135464530054323,1.5362162883568713,0.11749133634483244],"head":[-0.8312706811644196,1.329813261667886,0.02002801922314099],"entry":0.1699192344476905,"loss":0.0008333333333333248,"neck":0.1903442345887865,"tilt":1.5949999741263743,"fresh":false}],"peak":2,"contacts":[1270,1589],"shots":[["hands.drink.vince",1270],["hands.drink.vince",1589]]}
+
+ ✓ |unit| tests/B15674/repour.test.ts > a distinct second pour reaches Vince even while the same left hand keeps the bottle 6078ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  05:48:37
+   Duration  9.96s (transform 2.95s, setup 0ms, import 3.67s, tests 6.12s, environment 0ms)
+
+
+real	0m12.119s
+user	0m16.281s
+sys	0m1.272s

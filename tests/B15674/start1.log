@@ -1,0 +1,42 @@
+
+ RUN  v4.1.12 /tmp/b15491/run
+
+stdout | tests/B15674/repour.test.ts > a distinct second pour reaches Vince even while the same left hand keeps the bottle
+B15674 {"tick":1825,"debits":[10],"locked":1031,"pending":"[{\"actor\":\"You\",\"what\":\"ante\"},5,30,190]","arm":0.4876495202452675,"maxLean":0.44729967583265695,"speed":0.7654707199727399,"stock":0.355,"remaining":0.13762931452059718,"episodes":[{"flow":[1185,1339,155],"hits":[1270,1296,27],"lost":0.12562574639773097,"quiet":120,"wet":1750,"temper":1},{"flow":[1541,1654,114],"hits":[1589,1617,29],"lost":0.09174493908167183,"quiet":120,"wet":1750,"temper":1}],"errors":[],"samples":[{"tick":1270,"lip":[-0.7166776530054323,1.5368848883568713,0.11174633634483244],"head":[-0.8312706811644196,1.3256530342198105,0.02002801922314099],"entry":0.1494453318200796,"loss":0.0008333333333333526,"neck":0.285180008023317,"tilt":1.5949999741263743,"fresh":false},{"tick":1589,"lip":[-0.7135464530054323,1.5362162883568713,0.11749133634483244],"head":[-0.8312706811644196,1.329813261667886,0.02002801922314099],"entry":0.1699192344476905,"loss":0.0008333333333333248,"neck":0.1903442345887865,"tilt":1.5949999741263743,"fresh":false}],"peak":1,"contacts":[1270],"shots":[["hands.drink.vince",1270]]}
+
+ × |unit| tests/B15674/repour.test.ts > a distinct second pour reaches Vince even while the same left hand keeps the bottle 6480ms
+   → expected [ 1270 ] to deeply equal [ 1270, 1589 ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B15674/repour.test.ts > a distinct second pour reaches Vince even while the same left hand keeps the bottle
+AssertionError: expected [ 1270 ] to deeply equal [ 1270, 1589 ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    1270,[22m
+[32m-   1589,[39m
+[2m  ][22m
+
+ ❯ tests/B15674/repour.test.ts:173:21
+    171|     expect(gap).toBeGreaterThan(config.clock.tickHz*config.talk.betwee…
+    172|     const expected=episodes.map(e=>e.hits[0]!);
+    173|     expect(pours()).toEqual(expected);
+       |                     ^
+    174|     expect(shots()).toEqual(expected.map(t=>["hands.drink.vince",t]));
+    175|     expect(episodes.map(e=>e.temper)).toEqual([1,2]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  05:48:03
+   Duration  10.50s (transform 3.04s, setup 0ms, import 3.80s, tests 6.53s, environment 0ms)
+
+
+real	0m12.823s
+user	0m17.321s
+sys	0m1.537s
