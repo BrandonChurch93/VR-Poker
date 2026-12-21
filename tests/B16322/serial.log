@@ -1,0 +1,197 @@
+Mon Dec 21 04:48:01 MST 2026
+046997a4676188e5d3a6ac71ede749528652ee55 501296b9643e0049bd621eb739bfb867b371495f 9bf95752767eeee7c333549b71748c4058ce982a
+pre: clean
+external copy: OK
+out/work/B16313.take.gz: OK
+out/work/B16313.ticks.csv: OK
+Available bytes: 6506766336
+
+ RUN  v4.1.12 <repo>
+
+ ✓ |unit| tests/tools.places.test.ts > a row with no place (M40 (a), B101) > is played in the middle at 0.7071 a side when the caller says nothing: the two ears together hold the file's own level 96ms
+ ✓ |unit| tests/tools.places.test.ts > a row with no place (M40 (a), B101) > is played at 1 a side when the caller says "page": what the page gives a sound with no place, 0.00 in each ear and +3.01 in the two together 47ms
+ ✓ |unit| tests/tools.places.test.ts > a row with no place (M40 (a), B101) > refuses any third way 1ms
+ ✓ |unit| tests/tools.places.test.ts > a row with no place (M40 (a), B101) > only the take is played as the page plays it: mixTake hands "page" 170ms
+ ✓ |unit| tests/tools.places.test.ts > a row with no place (M40 (a), B101) > leaves the room's tail of a click with no place where it was: mix.roomTailBelowDryDb under the click's own samples, either way 469ms
+ ✓ |unit| tests/tools.places.test.ts > a placed row (M40 (b)) > gets one gain, the same in both ears, and a trim only at a fixed place that has one 1ms
+ ✓ |unit| tests/tools.places.test.ts > a placed row (M40 (b)) > brings a tone straight ahead, at Sal's mouth, to the page's figure for the two ears together, within 0.05 dB 205ms
+ ✓ |unit| tests/tools.places.test.ts > a placed row (M40 (b)) > keeps the split between the ears equal power at every place: the gain moves both ears by the same amount 1018ms
+stdout | tests/tools.places.test.ts > a placed row (M40 (b)) > reads each of the nine places within M40 (b)'s bounds of the page: 0.5 dB where it has a trim, 1.0 dB where it has none
+The nine places, both ears together, MEASURED (the page's figures are STATED): 1 Sal's mouth: page 1.55, mixer 1.55, page less mixer 0.00 dB; 2 Donnie's mouth: page 1.37, mixer 1.55, page less mixer -0.18 dB; 3 Vince's mouth: page 1.37, mixer 1.55, page less mixer -0.18 dB; 4 the radio's shelf: page 1.37, mixer 1.37, page less mixer 0.00 dB (trimmed); 5 the tape's place: page 0.58, mixer 0.57, page less mixer 0.01 dB (trimmed); 6 the fan: page -2.98, mixer -2.98, page less mixer 0.00 dB (trimmed); 7 the neon: page -1.23, mixer -1.23, page less mixer 0.00 dB (trimmed); 8 the street: page 1.48, mixer 1.55, page less mixer -0.07 dB; 9 the middle of the felt: page 2.43, mixer 1.46, page less mixer 0.97 dB.
+
+ ✓ |unit| tests/tools.places.test.ts > a placed row (M40 (b)) > reads each of the nine places within M40 (b)'s bounds of the page: 0.5 dB where it has a trim, 1.0 dB where it has none 374ms
+ ✓ |unit| tests/tools.places.test.ts > a placed row (M40 (b)) > has a trim only where the place stood more than 1.0 dB from the page with the one gain alone, and each trim is at a place of the page's column 368ms
+ ✓ |unit| tests/tools.places.test.ts > a placed row (M40 (b)) > lays the gain on after the room is fed: the room's tail of a placed click does not move with it 418ms
+ ✓ |unit| tests/tools.places.test.ts > a placed row (M40 (b)) > writes the gain in the record: the one number, the trims, and each placed row's own gain 128ms
+ ✓ |unit| tests/tools.places.test.ts > the tape over the radio (B107: the mixer follows the page) > reads the number from the page's own table and names a tape by the page's own rule 1ms
+ ✓ |unit| tests/tools.places.test.ts > the tape over the radio (B107: the mixer follows the page) > plays the tape that much over the radio's level in the mix, and says so in the record; a song and a mix that is not told get nothing 276ms
+ ✓ |unit| tests/tools.places.test.ts > the tape over the radio (B107: the mixer follows the page) > is handed by mixTake, as the take is played as the page plays it, and not by a caller that says no (the radio sampler) 87ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > plays nothing, and does not wake the audio, before the press 142ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > wakes the audio in the press and plays from then on 29ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > opens the master to mix.pageMasterDb, which is 0 dB today: one number in the config, and no other (M41, point 2) 10ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > is silent again when the player stands up, and plays again at the next press 18ms
+ ✓ |unit| tests/livesound.player.test.ts > silent until Sit down > holds a browser's audio that runs without a press until the press 4ms
+ ✓ |unit| tests/livesound.player.test.ts > in capture nothing plays > starts no source for a capture's world, though the log is written all the same 21ms
+ ✓ |unit| tests/livesound.player.test.ts > in capture nothing plays > makes no audio context at all where the page never asks for the sound, as a capture does not 12ms
+ ✓ |unit| tests/livesound.player.test.ts > in capture nothing plays > reads a line's length for a capture from the list alone, the same as live play has it 4ms
+ ✓ |unit| tests/livesound.player.test.ts > in capture nothing plays > leaves the log untouched: the night played live gives the log of the night captured 56ms
+ ✓ |unit| tests/livesound.player.test.ts > every sound from its place, heard from the player's head > places a voice at the man's mouth and the beds at their things; the room tone is everywhere 23ms
+ ✓ |unit| tests/livesound.player.test.ts > every sound from its place, heard from the player's head > moves the listener with the player's head 12ms
+ ✓ |unit| tests/livesound.player.test.ts > every sound from its place, heard from the player's head > follows a sound carried in a hand 13ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > sets no level on a bus: the four stand at 1, and the row's own gain carries the level of its class 11ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > brings a bed to mix.bedsBelowVoiceDb under mix.voiceLufs by its listed loudness, wherever it is 7ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > holds a line under mix.truePeakMaxDb by its listed peak, and counts it (decision B50) 17ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > turns the table's sounds down by mix.voiceOverRestMinDb while a voice sounds, and back after 23ms
+ ✓ |unit| tests/livesound.player.test.ts > levels by mix > brings a line to mix.voiceLufs from its measured loudness, and plays a sound at the level in its row 22ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > plays the piece the row names 29ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > loops a bed between the list's loop points 14ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > stops a line that is cut off, and lets go of what has ended 39ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > holds a line that is fetched and not decoded, decodes it, and starts it at its own first sample 17ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > makes the same man's next line wait for a held line by its lag: held nine ticks, the next starts nine ticks behind the night at its own first sample, and is counted as waiting for a line, not for a file 8ms
+ ✓ |unit| tests/livesound.player.test.ts > the pieces and the loops > skips a sound whose file is not loaded, counts it, and goes on 11ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > plays the radio as one small speaker: one channel, a narrow band, from its place 18ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > plays the static of the radio's gap through the same small speaker, at the beds' level less its trim (M57) 345ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > plays Donnie's tape from the thing that plays it, through a wider band than the radio's and above it 22ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > feeds the voices, the table and the radio to one room of mix.roomReverbSeconds; the beds stay dry (M36) 155ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > takes a sound's feed to the room before its place: the panner never runs into the room (M36 point 4) 3ms
+ ✓ |unit| tests/livesound.player.test.ts > the radio and the one short room > names each row it counts late, with why: past its file's end, or read too long after its tick (the manager's call 191, M101) 9ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard at the master (decision B74) > gives a sample under mix.truePeakMaxDb back as it is, and never passes its ceiling 159ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard at the master (decision B74) > starts to work at mix.truePeakMaxDb and not under it, by one sample over the other (M41: when the guard works it does not bend the wave: the limiter in front turns the sum down); the curve's ceiling is over that and under full scale 0ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard at the master (decision B74) > is one fixed table between the master and the output, made from the config and the tuning alone 13ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where the browser cannot run it, the graph is master -> curve as before, and the stats line says so 5ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where it loads before "Sit down", the graph is master -> limiter -> curve -> output, with nothing round it 6ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where its program does not load, the graph is master -> curve as before, and the stats line says why 8ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where its program fails on the sound's thread, it is taken out at once and the curve stands alone 24ms
+ ✓ |unit| tests/livesound.player.test.ts > the limiter in front of the fixed curve (the manager's call M41, point 4) > where it loads only after "Sit down", it is not put in under a sound: the curve alone until the next "Sit down" 8ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts nothing under the threshold, and nothing at it 0ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts one hold for samples close together, how long it lasted, and how deep the highest sample was taken 1ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts two holds when the samples lie TUNING.guardHoldJoinSeconds apart or more, across two stretches 1ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > counts a stretch handed over twice once, and says how much it never saw 1ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > reads the master's two sides just before the guard at every drawn frame, and hands the counts out in the stats and the stats line 5ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > M37: the stats take a reading of their own when they are asked for: what came since the last drawn frame is counted, or told as not seen 3ms
+ ✓ |unit| tests/livesound.player.test.ts > the guard keeps count (the manager's call M37) > keeps no count on a player made without the guard, and says so 1ms
+ ✓ |unit| tests/livesound.log.test.ts > the event log > is the same for the same night, twice over 54ms
+ ✓ |unit| tests/livesound.log.test.ts > the event log > is the same in live play as in capture 27ms
+ ✓ |unit| tests/livesound.log.test.ts > the event log > differs for another seed 21ms
+ ✓ |unit| tests/livesound.log.test.ts > the event log > holds a tick, an id, a piece, a place and a level in every row, in the order of the ticks 21ms
+ ✓ |unit| tests/livesound.log.test.ts > the event log > starts the beds on the first tick and never starts one twice 8ms
+ ✓ |unit| tests/livesound.log.test.ts > the event log > ticks the fan once on every turn 8ms
+ ✓ |unit| tests/livesound.log.test.ts > the event log > makes the neon louder when the lamp goes off 8ms
+ ✓ |unit| tests/livesound.log.test.ts > the piece and the level > follow the force: a harder event is louder, and takes a higher piece 4ms
+ ✓ |unit| tests/livesound.log.test.ts > the piece and the level > follow the speed: faster is more force, up to the full force of that sound 0ms
+ ✓ |unit| tests/livesound.log.test.ts > the piece and the level > are written into the log: soft and hard deals differ in level and in piece 3ms
+ ✓ |unit| tests/livesound.log.test.ts > the piece and the level > never give the same piece twice running where the sound has more than one 39ms
+ ✓ |unit| tests/livesound.log.test.ts > the piece and the level > leave out an id that is not on the list, and say so 0ms
+ ✓ |unit| tests/livesound.log.test.ts > the piece and the level > keep a loop under its key until it is made quiet 1ms
+ ✓ |unit| tests/livesound.log.test.ts > the lines in the log > start from the man's mouth on the tick the talk started them 1ms
+ ✓ |unit| tests/livesound.log.test.ts > the lines in the log > stop when a line is cut off or talked over, and only then 1ms
+ ✓ |unit| tests/livesound.log.test.ts > the radio in the log > plays the four in a seeded order, each once a round, with a gap between 1ms
+ ✓ |unit| tests/livesound.log.test.ts > the radio in the log > puts each piece in the log once, as music from the radio's place, with static only in the gap (M57) 82ms
+ ✓ |unit| tests/tools.mixsilent.test.ts > a line the talk started silent, in the list of playing sounds (voicesOf) > is no playing sound: it is listed apart, ends nothing on its key, and the mark is read on a line alone 3ms
+ ✓ |unit| tests/tools.mixsilent.test.ts > a line the talk started silent, in the mix (renderMix, mixerDuckOf) > lays nothing of it down: the mix is the mix without the row, sample for sample; its file is not asked for; no turn under a voice; skipped with its own reason 646ms
+ ✓ |unit| tests/tools.mixsilent.test.ts > a line the talk started silent, in the mix (renderMix, mixerDuckOf) > the same row without the mark is played whole and turns the plain sound down: a take whose lines were all ready is fully voiced 399ms
+stdout | tests/tools.mixsilent.test.ts > the night of B8628 made again: E2.05 not ready at its start, live, seed 1987, the list read > the talk gives it its silent length and the next line starts after that end; the row is marked; the mix lays no line over the next one
+MEASURED: E2.05 talk 6592-6828 (236 ticks, silent; its file 315 ticks), row silent:true; next line A6.27 at 6840; before B8637 the mix laid E2.05 to tick 6907, 67 ticks over A6.27; now it lays none of it. The page's 109.87 s to 113.80 s are measures.
+
+ ✓ |unit| tests/tools.mixsilent.test.ts > the night of B8628 made again: E2.05 not ready at its start, live, seed 1987, the list read > the talk gives it its silent length and the next line starts after that end; the row is marked; the mix lays no line over the next one 8236ms
+stdout | tests/B16313/mouth.test.ts > reads the actual hand.deal E2.02 world on the post-step edge, including reverse seeks
+{"real":"E2.02","states":[0,1,9,44,47,16,3,47,48],"errors":[0,0,0,0,0,0,0,0,0]}
+
+ ✓ |unit| tests/B16313/mouth.test.ts > reads the actual hand.deal E2.02 world on the post-step edge, including reverse seeks 9ms
+ ✓ |unit| tests/B16313/mouth.test.ts > keeps old placement on malformed or incomplete takes and nonmatching or inaudible rows 2ms
+ ✓ |unit| tests/B16313/mouth.test.ts > honours cuts, key replacement, silent plays, gain changes and explicit position handoff 4ms
+ ✓ |unit| tests/B16313/mouth.test.ts > never borrows a future state for an old fade or starts a missing voice 189ms
+stdout | tests/B16313/mouth.test.ts > moves the dry shipped ears without changing the row gain, file or timing; preserves negative pre-roll
+{"start":0,"moving":"af1fc9ce9168e98ccb090cfc942bea12ef0f9b8ab1ae87fc549e95abaccf882d","still":"81e8a7368990d8dd8f6dd8eb072e7fa303772707bd5ab017424e9f0597483eda","samples":38008,"error":1.0045602866608333e-7,"used":{"line|E2.02|0":{"file":"public/audio/opus/voice/E2.02.ogg","sha256":"09262418d229abd665045c811a1c6ddf8d713ed3509dbf287e076acdf01c23d4","by":"the list's shipped file","road":"shipped","why":"the file the page fetches: the list's shipped file, in the first of the list's sets that has it; played whole","cut":null,"gainDb":0,"sourceSeconds":5.02,"seconds":5.02}}}
+{"start":11,"moving":"3e805219fa840bcc3c1993105c4c584eb7df5336432235acc82d71912738d693","still":"37b921c0ca02a0c3e1bda2905b45840e28c0ae9a5e67fc9a471aef48f723c3e4","samples":29454,"error":9.105601711947295e-8,"used":{"line|E2.02|0":{"file":"public/audio/opus/voice/E2.02.ogg","sha256":"09262418d229abd665045c811a1c6ddf8d713ed3509dbf287e076acdf01c23d4","by":"the list's shipped file","road":"shipped","why":"the file the page fetches: the list's shipped file, in the first of the list's sets that has it; played whole","cut":null,"gainDb":0,"sourceSeconds":5.02,"seconds":5.02}}}
+
+ ✓ |unit| tests/B16313/mouth.test.ts > moves the dry shipped ears without changing the row gain, file or timing; preserves negative pre-roll 1151ms
+stdout | tests/B16313/mouth.test.ts > compares the pinned B16025 take against 374 independent B16310 coordinates
+{"results":[{"who":"Vince","count":113,"max":7.569544698427534e-10,"strict":0,"reversed":0,"fixed":0.15479268465363427},{"who":"Donnie","count":138,"max":7.699805081325687e-10,"strict":0,"reversed":0,"fixed":0.14058305674105875},{"who":"Sal","count":123,"max":6.652015644438188e-10,"strict":0,"reversed":0,"fixed":0.11228453763271279}],"ms":149.3509040000008,"cpuMicroseconds":{"user":324039,"system":23471}}
+
+ ✓ |unit| tests/B16313/mouth.test.ts > compares the pinned B16025 take against 374 independent B16310 coordinates 3505ms
+ ✓ |unit| tests/B16298/owner.test.ts > left owns until release, then the surviving pair switches off 34ms
+ ✓ |unit| tests/B16298/owner.test.ts > left switches off on the same tick the opposite trigger starts 8ms
+ ✓ |unit| tests/B16298/owner.test.ts > right owns until release, then the surviving pair switches off 9ms
+ ✓ |unit| tests/B16298/owner.test.ts > right switches off on the same tick the opposite trigger starts 8ms
+ ✓ |unit| tests/B16298/owner.test.ts > follows one UID across hands and forgets it on reset 7ms
+ ✓ |unit| tests/B16298/owner.test.ts > a script's anonymous play stays anonymous even when a hand then starts a pair 5ms
+ ✓ |unit| tests/B16298/owner.test.ts > round trips changed-only world slices with pre-roll false and no future sample 17ms
+ ✓ |unit| tests/B16298/owner.test.ts > round trips changed-only world slices with pre-roll true and no future sample 11ms
+ ✓ |unit| tests/B16298/owner.test.ts > refuses missing, old, ambiguous, invalid and unrelated records 7ms
+ ✓ |unit| tests/B16298/owner.test.ts > moves a live panner to the survivor but never moves a fading voice to a restart 132ms
+stdout | tests/B16308/flight.test.ts
+{"anchor":0,"flight":{"thing":"bought.1","since":940,"until":1120,"from":{"p":[0.18,0.76,0.15],"q":[0,0.7071067811865474,0,0.7071067811865476]}},"rows":[{"tick":940,"action":"play","id":"rocket.launch","kind":"sound","at":[0.18,0.76,0.15],"source":"bottle_rocket","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":940,"action":"play","id":"rocket.skitter","kind":"sound","at":[0.18,0.76,0.15],"source":"bottle_rocket","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+stdout | tests/B16308/flight.test.ts > follows both one-shots to landing without reviving skipped one-shots on a late first read
+{"t":1,"drawn":[0.18023947698713494,0.76,0.14944154159338147],"live":[[0.18023947698713494,0.76,0.14944154159338147],[0.18023947698713494,0.76,0.14944154159338147]]}
+{"t":24,"drawn":[0.31793874458972904,0.76,-0.17167204221226542],"live":[[0.31793874458972904,0.76,-0.17167204221226542],[0.31793874458972904,0.76,-0.17167204221226542]]}
+{"t":107,"drawn":[0.642953753590986,1.6680404185380424,-0.929604427388235],"live":[[0.642953753590986,1.6680404185380424,-0.929604427388235],[0.642953753590986,1.6680404185380424,-0.929604427388235]]}
+{"t":179,"drawn":[0.9248944842908717,0.06461310496205819,-1.5870879422396789],"live":[[0.9248944842908717,0.06461310496205819,-1.5870879422396789],[0.9248944842908717,0.06461310496205819,-1.5870879422396789]]}
+{"t":180,"drawn":[0.9288103277728146,0.020000000000000018,-1.5962196577237269],"live":[[0.9288103277728146,0.020000000000000018,-1.5962196577237269],[0.9288103277728146,0.020000000000000018,-1.5962196577237269]]}
+
+stdout | tests/B16308/flight.test.ts > follows both one-shots to landing without reviving skipped one-shots on a late first read
+{"errors":[0,0],"skipped":[["rocket.launch","came too late"],["rocket.skitter","came too late"]]}
+
+ ✓ |unit| tests/B16308/flight.test.ts > follows both one-shots to landing without reviving skipped one-shots on a late first read 330ms
+stdout | tests/B16308/flight.test.ts > renders moving shipped PCM, preserving the onset, pre-roll, skip and spent endpoint
+{"moving":"5c37649238405da70f83f987b6243620790b294ba856f9f338af899d60ab6ef9","still":"a4770d0ecb2ed6a648dc1eb5e78dd1b8e7733c3b821598574f58ec488d52c782","errors":[0,0,0,0]}
+
+ ✓ |unit| tests/B16308/flight.test.ts > renders moving shipped PCM, preserving the onset, pre-roll, skip and spent endpoint 5111ms
+ ✓ |unit| tests/B16308/flight.test.ts > never retargets a replacement or borrows a later flight after an absent edge 110ms
+stdout | tests/tools.mix.test.ts > the list's loudness of beds and loops against the mixer's own measure (M31) > stands under 1.5 dB from what the mixer measures on the shipped file, each number read as it says it was
+M31, MEASURED on the shipped files of the first set: 22 pieces of beds and loops on the list; 15 numbers compared, 8 pieces with no loudness on the list (pour.stream, lighter.flame, tape.hiss, spray.stream, flare.burn, ext.blast, clip.buzz, clip.cut); the widest 0.04 dB apart (bed.room_tone, foldLufs against the fold: the list -40.4, the mixer -40.36); read over both channels: bed.room_tone (the list -37.2, the mixer -37.23).
+
+ ✓ |unit| tests/tools.mix.test.ts > the list's loudness of beds and loops against the mixer's own measure (M31) > stands under 1.5 dB from what the mixer measures on the shipped file, each number read as it says it was 1477ms
+ ✓ |unit| tests/tools.mix.test.ts > the mixer's band is the game's, row by row and source by source (B173) > gives the game's answer for every row of sound/sounds.json and every item of the list, from every source 199ms
+ ✓ |unit| tests/tools.mix.test.ts > the mixer's band is the game's, row by row and source by source (B173) > the tape's band is for the tape's rows on the radio's bus; a hand on the machine gets none 1ms
+stdout | tests/B16298/carry.test.ts > carries the one motor back to the table and freezes its release, live and offline
+{"startTick":1704,"stop":51,"fade":3,"side":"right","travel":0.6689999999999999,"onset":[0.3486984,0.1120885,0.8608688],"receipt":"bought.2","last":[0.3486984,0.7810885,0.8608688],"live":[0.3486984,0.7810885,0.8608688],"offline":[0.3486984,0.7810885,0.8608688],"liveError":0,"offlineError":0,"pcm":"d3aad6d0de3c35af88f609bc6d042faec9af1e9aba5571bff0416a8a79f7909d","fixed":"390da3b75de1f3645178dbef513bd329bd564db75bf7f56633bd20c7bf14103f","road":"shipped"}
+
+ ✓ |unit| tests/B16298/carry.test.ts > carries the one motor back to the table and freezes its release, live and offline 5329ms
+stdout | tests/B16312/mouth.test.ts > follows the real post-step live getter from the first to last file tick without touching the night
+{"id":"E1.01","man":"Donnie","from":1,"through":240,"ticks":240,"maxGapMm":0,"maxFromFirstMm":99.40253796717623}
+
+ ✓ |unit| tests/B16312/mouth.test.ts > accepts exactly three own finite numbers and matching placed speech 3ms
+ ✓ |unit| tests/B16312/mouth.test.ts > follows the real post-step live getter from the first to last file tick without touching the night 1070ms
+ ✓ |unit| tests/B16312/mouth.test.ts > places before start and leaves loose replacement and cut tails where last heard 5ms
+ ✓ |unit| tests/B16312/mouth.test.ts > uses current position at held decode, not a delayed pose or offset 2ms
+ ✓ |unit| tests/B16312/mouth.test.ts > keeps row then last valid through gaps, returns to tracking, honors explicit placement 3ms
+ ✓ |unit| tests/B16312/mouth.test.ts > does not redirect mismatches, wordless sounds or unplaced lines 2ms
+stdout | tests/B16277/motor.test.ts > starts the motor at the sole running second pair, not the first order on the felt
+{"start":1704,"side":"right","spare":[0.22,0.7565,0.16],"target":[0.3486984,0.1120885,0.8608688],"click":[0.3486984,0.1120885,0.8608688],"hook":"thing:bought.2","row":{"tick":1704,"action":"play","id":"clip.buzz","kind":"sound","at":[0.3486984,0.1120885,0.8608688],"source":"clippers","gain":1,"take":0,"rate":1,"loop":true,"key":"clip.buzz","offsetTicks":0,"fadeTicks":0},"pan":[0.3486984,0.1120885,0.8608688]}
+
+ ✓ |unit| tests/B16277/motor.test.ts > starts the motor at the sole running second pair, not the first order on the felt 4564ms
+ ✓ |unit| tests/B16277/motor.test.ts > keeps the non-hand motor generic (scripted: false) 1ms
+ ✓ |unit| tests/B16277/motor.test.ts > keeps the non-hand motor generic (scripted: true) 0ms
+ ✓ |unit| tests/livesound.places.test.ts > the table of head shapes, asked for at load > makes one panner of the head's kind before Sit down, keeps it, and joins it to nothing 128ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/sound.mouthsound.test.ts [ tests/sound.mouthsound.test.ts ]
+Error: Cannot find module '../pipeline/sound/mouthsound.mjs' imported from <repo>/tests/sound.mouthsound.test.ts
+ ❯ tests/sound.mouthsound.test.ts:7:1
+      5| import { describe, expect, it } from "vitest";
+      6| // @ts-expect-error pipeline/sound/mouthsound.mjs is plain ESM without…
+      7| import { loudDbOf, mouthAgainstSoundOf } from "../pipeline/sound/mouth…
+       | ^
+      8|
+      9| const step = 1 / 30;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 12 passed (13)
+      Tests  113 passed (113)
+   Start at  04:48:04
+   Duration  61.15s (transform 3.61s, setup 0ms, import 11.64s, tests 47.34s, environment 1ms)
+
+
+real	1m3.380s
+user	1m28.710s
+sys	0m7.209s
+Mon Dec 21 04:49:05 MST 2026
+exit: 1
+post: clean

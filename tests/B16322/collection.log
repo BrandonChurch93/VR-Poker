@@ -1,0 +1,28 @@
+Mon Dec 21 04:49:13 MST 2026
+046997a4676188e5d3a6ac71ede749528652ee55 501296b9643e0049bd621eb739bfb867b371495f 9bf95752767eeee7c333549b71748c4058ce982a
+pre: clean
+external copy: OK
+Available bytes: 6506729472
+
+ RUN  v4.1.12 <repo>
+
+ ✓ |unit| tests/sound.mouthsound.test.ts > mouthAgainstSoundOf: the drawn jaw beside the file's loudness, step by step > a jaw that opens with the sound: no rest while it sounds, correlation 1 2ms
+ ✓ |unit| tests/sound.mouthsound.test.ts > mouthAgainstSoundOf: the drawn jaw beside the file's loudness, step by step > counts every step the jaw rests while the file sounds, and the longest run of them 1ms
+ ✓ |unit| tests/sound.mouthsound.test.ts > mouthAgainstSoundOf: the drawn jaw beside the file's loudness, step by step > a step more than 30 dB under the loudest is not sounding 0ms
+ ✓ |unit| tests/sound.mouthsound.test.ts > mouthAgainstSoundOf: the drawn jaw beside the file's loudness, step by step > rest is the lowest jaw and anything within 5 of 255 above it 0ms
+ ✓ |unit| tests/sound.mouthsound.test.ts > mouthAgainstSoundOf: the drawn jaw beside the file's loudness, step by step > fails loudly on a frame in which the man's head was not read, and on nothing to read 1ms
+ ✓ |unit| tests/sound.mouthsound.test.ts > loudDbOf: the file's loudness in each step, from 16-bit samples > gives one number a step: full scale near 0 dB, silence very low, a short last step left out 1ms
+ ✓ |unit| tests/sound.mouthsound.test.ts > loudDbOf: the file's loudness in each step, from 16-bit samples > starts at the step asked for 0ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  04:49:15
+   Duration  208ms (transform 33ms, setup 0ms, import 45ms, tests 7ms, environment 0ms)
+
+
+real	0m2.326s
+user	0m2.099s
+sys	0m0.385s
+Mon Dec 21 04:49:15 MST 2026
+exit: 0
+post: clean
