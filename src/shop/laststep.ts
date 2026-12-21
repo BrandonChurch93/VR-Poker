@@ -58,7 +58,10 @@ const stillHeld = (world: World, step: LastStep) => {
   if (item.uid === CUTTER || item.kind === CUTTER)
     return step.event === "hands.cutter.vince" && item.uid === CUTTER && item.kind === CUTTER && !item.scripted
       ? heldCutter(world) : undefined;
+  // Shards still count against the room cap until an unseen gap. Even a scripted
+  // grip cannot take them, including a bottle broken while Vince was answering.
   return world.things.list.find(t => t.data.bought === item.uid && t.where !== "away" &&
+    t.where !== "shards" && t.data.broken !== true &&
     (item.scripted || (t.heldBy !== null && world.hands[t.heldBy].holds === t.id)));
 };
 
