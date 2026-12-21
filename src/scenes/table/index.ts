@@ -948,7 +948,8 @@ export const tableSystem = ({ namedMoveReplay = false, startMoney }: {
         // Still honour a real knuckle strike. An automatically repositioned
         // wrist can't knock or shove, but must become the next starting point.
         if (free && (told ? knockAt(things, side, told.at, told.speed) : !more?.recoveryStep && readKnock(things, side, was.p, now, null, clock.tickHz))) knockTick = safeTick;
-        if (!more?.recoveryStep) pushWith(things, was.p, now, null, clock.tickHz, world, safeTick);
+        if (!more?.recoveryStep) pushWith(things, was.p, now, null, clock.tickHz, world, safeTick, side,
+          inputs.xrViewerGap ? undefined : inputs.hands[side]);
       }
       things.handWas[side] = { p: now, holds: hand.holds, ...(slideClose ? { slideClose } : {}), ...(byGrip ? { byGrip } : {}), ...(knockTick !== undefined ? { knockTick } : {}), ...(thrown.record.length > 0 ? { moved: thrown.record } : {}) };
     }
