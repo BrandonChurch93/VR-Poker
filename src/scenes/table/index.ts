@@ -16,8 +16,8 @@ import { indexOf } from "../../game/cards";
 import { paceSeconds } from "../../game/gaps";
 import { DEALER_HANDS_WAIT_MOST_TICKS, dealerHandsBusy, dealerHandsWaitForTest } from "../../game/dealerhands";
 import { config, type ShowcaseConfig } from "../../core/config";
-import { SIM, clampVelocity, headsOf, repairTableThings, sanitizeSpin, stepFreeThings, wakeUnsupported } from "./things";
-import { yawOf } from "./kinds";
+import { SIM, clampVelocity, groundAt, headsOf, repairTableThings, sanitizeSpin, stepFreeThings, wakeUnsupported } from "./things";
+import { qTurn, yawOf } from "./kinds";
 import { hyp3 } from "./hyp";
 import { wholeFreeNear } from "./putplace";
 import { DEAL_GAP_SECONDS, beginShowTurn, cancelUnstartedDeals, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, holdSalShow, layFanOnItsWay, layPlayerShow, leavesOf, salLaysCardsDown, showRowOnItsWay, startHomeWay, stepSalShow, spotOf, stepFaceDownLines, stepFanWays, takeRowUp, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
@@ -147,7 +147,7 @@ const matchHand = (world: World, seat: SeatName, tick: number, clock: Clock, dea
 // B16251. A fold clears the game's credit before the table sees it. Keep
 // the physical receipt in the table state, not a guess from the next price.
 type ShortTable = World["things"] & {
-  foldOffer?: { id: string; since: number; prompt: number; hand: number; round: string; bank: number; pot: number };
+  foldOffer?: { id: string; since: number; prompt: number; hand: number; round: string; bank: number; pot: number; felt?: string };
 };
 
 // The table runs after hands but before this tick's reader. Its receipt
@@ -212,7 +212,44 @@ const settledSplitFold = (world: World, slots: readonly number[], tick: number, 
   });
 };
 
-const readFoldOffer = (world: World, tick: number, clock: Clock) => {
+// B16299. A proper subset can cross after the rest was laid down.
+// Match both sides of the reader's commit: the pending count on its
+// due tick, then the actual fold before show clears the cards. A move:
+// press can imitate the output but is visible only on the first tick.
+const feltReceipt = (world: World, inputs: Inputs, tick: number, clock: Clock, slots: readonly number[], committed: boolean) => {
+  const { hands, things, game } = world;
+  const r = hands.more.reader, v = game.view;
+  if (!v || v.stage !== v.round || slots.length < 1 || slots.length >= 5 ||
+      v.seats.You.dollars !== v.seats.You.stacks * config.game.stackValue || v.potDollars !== v.potStacks * config.game.stackValue ||
+      !Number.isSafeInteger(r.cardsSince) || r.cardsSince < 0 || tick - r.cardsSince !== Math.round(config.game.commitSeconds * clock.tickHz) ||
+      r.refusedCards !== "" || r.drawRelease || r.toldCards.length !== (committed ? slots.length : 0) ||
+      inputs.tick !== tick + Number(committed) || inputs.presses.length || hands.presses.length ||
+      inputs.xrHandoverAt !== undefined || inputs.xrWatchBlocked || inputs.xrViewerGap) return;
+  for (const side of HAND_SIDES) {
+    const raw = inputs.hands[side], h = hands[side], m = hands.more[side];
+    if (!raw.tracked || raw.holds !== undefined || raw.pendingPickup !== undefined || raw.sentTo || raw.intoFan ||
+        raw.keyboardKnockStep !== undefined || raw.quarterFist || raw.liftStack || raw.keyContact ||
+        !h.tracked || h.holds !== null || h.grip !== null || things.handWas[side].holds !== null ||
+        m.recoveryStep || m.recovering || m.awaitingOpen || m.sentTo || m.thing || (m.slide && inputs.tick <= m.slide.until)) return;
+  }
+  const mine = handOf(things, "You"), dealt = v.seats.You.cards;
+  if (mine.length !== 5 || dealt.length !== 5 || new Set(mine.map(t => t.id)).size !== 5) return;
+  for (const [i, t] of mine.entries()) {
+    if (t.owner !== "You" || t.data.slot !== i || !dealt[i] || t.id !== cardId(indexOf(dealt[i])) ||
+        t.data.index !== indexOf(dealt[i]) || t.data.rank !== dealt[i].rank || t.data.suit !== dealt[i].suit ||
+        t.data.faceUp !== (qTurn(t.q, [0, 1, 0])[1] >= 0) ||
+        (spotOf(t) !== "row" && spotOf(t) !== "loose") || t.where !== "table" || !t.asleep || t.heldBy !== null ||
+        t.data.path || "homeN" in t.data || "goN" in t.data || t.v.some(n => n !== 0) || t.w.some(n => n !== 0) ||
+        groundAt(t.p[0], t.p[2]).name !== "felt") return;
+  }
+  const past = pastTheLine(things, "You");
+  if (!past.settled || past.cards.length !== slots.length ||
+      past.cards.some((c, i) => c.place !== slots[i] || (committed && c.id !== r.toldCards[i])) ||
+      past.cards.map(c => c.id).sort().join(",") !== r.seenCards) return;
+  return [tick, ...mine.map(t => [t.id, spotOf(t), ...t.p, ...t.q].join(",")), r.seenCards].join(":");
+};
+
+const readFoldOffer = (world: World, inputs: Inputs, tick: number, clock: Clock) => {
   const things: ShortTable = world.things;
   const { game, hands } = world;
   const prior = things.foldOffer;
@@ -238,6 +275,13 @@ const readFoldOffer = (world: World, tick: number, clock: Clock) => {
       prior.pot !== v.potStacks || prior.since !== r.stacksSince || prior.id !== settledTen(world)) return;
   if (game.stepNumber === prior.prompt && v.turn === "You" && v.player.stacksPastTheLine === 1 &&
       list.every(e => NOTICES.has(e.kind))) {
+    delete prior.felt;
+    const due = hands.reading.length === 1 ? hands.reading[0] : undefined;
+    if (due?.input.do === "cards_past_line" && due.commitTick === tick && due.sinceTick === r.cardsSince &&
+        !hands.moves.length && v.seats.You.inHand && !v.seats.You.folded && game.pending?.actor === "You" && game.pending.what === "turn") {
+      const key = feltReceipt(world, inputs, tick, clock, due.input.cards, false);
+      if (key) prior.felt = key;
+    }
     things.foldOffer = prior;
     return;
   }
@@ -248,7 +292,14 @@ const readFoldOffer = (world: World, tick: number, clock: Clock) => {
       !v.seats.You.folded || v.seats.You.inHand || v.player.stacksPastTheLine !== 0 ||
       list.some(e => e !== fold && e.kind !== "turn_started" && !NOTICES.has(e.kind))) return;
   if (r.shortcutFoldTick !== fold.tick && !settledFoldRow(world, only.cards, fold.tick, clock) &&
-      !settledSplitFold(world, only.cards, fold.tick, clock)) return;
+      !settledSplitFold(world, only.cards, fold.tick, clock)) {
+    const turns = list.filter(e => e.kind === "turn_started");
+    if (!prior.felt || fold.dollars !== 0 || hands.reading.length || turns.length !== 1 ||
+        !v.turn || v.turn === "You" || !v.seats[v.turn].inHand || v.seats[v.turn].folded ||
+        game.pending?.actor !== v.turn || game.pending.what !== "turn" || v.turnStartedTick !== fold.tick ||
+        turns[0].tick !== fold.tick || turns[0].hand !== prior.hand || turns[0].seat !== v.turn || turns[0].round !== v.round ||
+        prior.felt !== feltReceipt(world, inputs, fold.tick, clock, only.cards, true)) return;
+  }
   returnRefusedStacks(things, tick, clock);
 };
 
@@ -897,7 +948,7 @@ export const tableSystem = ({ namedMoveReplay = false, startMoney }: {
       early.n = 0;
       early.happened.length = 0;
     }
-    readFoldOffer(world, safeTick, clock);
+    readFoldOffer(world, inputs, safeTick, clock);
     for (let i = from; i < world.game.happenings.length; i++) show(world, world.game.happenings[i]!, safeTick, clock);
     dealWaiting(world, safeTick, clock);
     swapWaiting(world, safeTick, clock);
