@@ -66,6 +66,9 @@ for (const [id, windows] of Object.entries(spans)) it("Sal right arm, night.firs
   let end = -1, exit = -1, elbowExit = -1, entry = -1, roll = 0, rollOff = 0, offCount = 0;
   let liveMoney = 0, cards = 0, deckDrift = 0, deckStep = 0;
   let oldDeck = new Map<string, THREE.Vector3>();
+  const pickAt = new Map<string, THREE.Vector3>();
+  let lift = -1, waiting = 0, carried = 0, betweenPairs = 0, over = 0, labelledDrift = 0;
+  let beforeLiftMotion = 0, offDrift = 0;
   const held: string[] = [];
   try {
     while (!w.game.over && w.tick < windows.at(-1)![1]!) {
@@ -78,6 +81,7 @@ for (const [id, windows] of Object.entries(spans)) it("Sal right arm, night.firs
       const r = man.body.holds.R.getWorldPosition(new THREE.Vector3()), l = man.body.holds.L.getWorldPosition(new THREE.Vector3());
       const e = elbow.getWorldPosition(new THREE.Vector3());
       const step = prev && prev.tick === t - 1 ? [r.distanceTo(prev.r), l.distanceTo(prev.l), e.distanceTo(prev.e)].map(x => x * 1000) : [0,0,0];
+      const previousLeft = prev?.l;
       prev = { tick: t, r, l, e };
       const take = keysTakeIn(w.things.list, t, s);
       const rounded = r.toArray().map(x => Math.round(x * 1000)).join("/");
@@ -111,16 +115,36 @@ for (const [id, windows] of Object.entries(spans)) it("Sal right arm, night.firs
       }
       const deck = new Map<string, THREE.Vector3>();
       if (s.action === "deal" && t >= 26400 && t <= 26504) {
+        // B16970: the pickup label predates the actual lift. Preserve the full
+        // labelled reading and require the waiting deck itself to stand still.
+        // men.dealride measures carry from the first lift, not the first label.
         for (const x of w.things.list) {
           if (x.kind !== "card" || x.data.mvSeat !== "Sal") continue;
           const on = drawnOnMove(w, x, t);
           if (!on || on.part !== "rides") continue;
-          const offset = new THREE.Vector3().fromArray(on.p).sub(l);
-          deck.set(x.id, offset);
-          const was = oldDeck.get(x.id);
+          const p = new THREE.Vector3().fromArray(on.p);
+          if (!pickAt.has(x.id)) pickAt.set(x.id, p);
+          if (lift < 0 && p.distanceTo(pickAt.get(x.id)!) > 0.0005) lift = t;
+          deck.set(x.id, p);
+        }
+        for (const [card, p] of deck) {
+          const was = oldDeck.get(card);
           if (was) {
             cards++;
-            deckDrift = Math.max(deckDrift, offset.distanceTo(was) * 1000);
+            const change = p.clone().sub(l).distanceTo(was.clone().sub(previousLeft!)) * 1000;
+            labelledDrift = Math.max(labelledDrift, change);
+            if (change > 0.01) over++;
+            if (lift < 0) {
+              waiting++;
+              beforeLiftMotion = Math.max(beforeLiftMotion, p.distanceTo(pickAt.get(card)!) * 1000);
+            } else {
+              carried++;
+              deckDrift = Math.max(deckDrift, change);
+            }
+            if (between) {
+              betweenPairs++;
+              offDrift = Math.max(offDrift, change);
+            }
             deckStep = Math.max(deckStep, step[1]!);
           }
         }
@@ -175,8 +199,17 @@ for (const [id, windows] of Object.entries(spans)) it("Sal right arm, night.firs
     expect.soft(contact).toBeLessThanOrEqual(STEPS.touchMostM * 1000);
   }
   if (id === "1987") {
+    console.log("B16970", { lift, waiting, carried, betweenPairs, over, labelledDrift, beforeLiftMotion, offDrift });
     expect.soft(liveMoney).toBeGreaterThan(0);
-    expect.soft(cards).toBeGreaterThan(0);
+    expect.soft(cards).toBe(1516);
+    expect.soft(waiting).toBe(240);
+    expect.soft(carried).toBe(1276);
+    expect.soft(betweenPairs).toBeGreaterThan(0);
+    expect.soft(lift).toBe(26433);
+    expect.soft(over).toBe(60);
+    expect.soft(labelledDrift).toBeCloseTo(24.27922561941777, 6);
+    expect.soft(beforeLiftMotion).toBe(0);
+    expect.soft(offDrift).toBeLessThanOrEqual(0.01);
     expect.soft(deckDrift).toBeLessThanOrEqual(0.01);
     expect.soft(deckStep).toBeLessThanOrEqual(STEPS.stepMostM * 1000);
   }
