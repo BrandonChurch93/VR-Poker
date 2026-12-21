@@ -1,0 +1,116 @@
+
+ RUN  v4.1.12 <checkout>
+
+stdout | tests/B14997/cash-switch.test.ts > controller round trip on the second ten never completes a call
+before switch [ 'stack.You.12', 'stack.You.13' ] {
+  from: 'controller',
+  marks: { turn: 2862, short: 3045, over: 3163 },
+  tick: 3163,
+  pushes: [ 1 ],
+  calls: [],
+  due: 20,
+  past: 1,
+  cash: 190,
+  pot: 60,
+  grip: 'stack.You.13',
+  reader: 'controller'
+}
+closed handoffs [ 'stack.You.13', 'stack.You.13' ] {
+  from: 'controller',
+  marks: { turn: 2862, short: 3045, over: 3163 },
+  tick: 3165,
+  pushes: [ 1 ],
+  calls: [],
+  due: 20,
+  past: 1,
+  cash: 190,
+  pot: 60,
+  grip: 'stack.You.13',
+  reader: 'controller'
+}
+
+stdout | tests/B14997/cash-switch.test.ts > tracked round trip on the second ten never completes a call
+before switch [ 'stack.You.12', 'stack.You.13' ] {
+  from: 'tracked',
+  marks: { turn: 2862, short: 3045, over: 3163 },
+  tick: 3163,
+  pushes: [ 1 ],
+  calls: [],
+  due: 20,
+  past: 1,
+  cash: 190,
+  pot: 60,
+  grip: 'stack.You.13',
+  reader: 'tracked'
+}
+closed handoffs [ 'stack.You.13', 'stack.You.13' ] {
+  from: 'tracked',
+  marks: { turn: 2862, short: 3045, over: 3163 },
+  tick: 3165,
+  pushes: [ 1 ],
+  calls: [],
+  due: 20,
+  past: 1,
+  cash: 190,
+  pot: 60,
+  grip: 'stack.You.13',
+  reader: 'tracked'
+}
+
+ ❯ |unit| tests/B14997/cash-switch.test.ts (2 tests | 2 failed) 13616ms
+   × controller round trip on the second ten never completes a call 7874ms
+   × tracked round trip on the second ten never completes a call 5699ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B14997/cash-switch.test.ts > controller round trip on the second ten never completes a call
+AssertionError: {"from":"controller","marks":{"turn":2862,"short":3045,"over":3163},"tick":3253,"pushes":[1,1],"calls":[["call",20]],"due":20,"past":0,"cash":170,"pot":80,"grip":null,"reader":"controller"}
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ guard tests/B14997/cash-switch.test.ts:105:5
+    103|   assert.equal(short, 1);
+    104|   guard = () => {
+    105|     assert(!calls.length && pushes.length === 1 && prompt("turn"), JSO…
+       |     ^
+    106|     assert.equal(view().seats.You.dollars, cash);
+    107|     assert.equal(view().potDollars, pot);
+ ❯ step tests/B14997/cash-switch.test.ts:67:5
+ ❯ until tests/B14997/cash-switch.test.ts:70:67
+ ❯ tests/B14997/cash-switch.test.ts:134:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/B14997/cash-switch.test.ts > tracked round trip on the second ten never completes a call
+AssertionError: {"from":"tracked","marks":{"turn":2862,"short":3045,"over":3163},"tick":3253,"pushes":[1,1],"calls":[["call",20]],"due":20,"past":0,"cash":170,"pot":80,"grip":null,"reader":"tracked"}
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ guard tests/B14997/cash-switch.test.ts:105:5
+    103|   assert.equal(short, 1);
+    104|   guard = () => {
+    105|     assert(!calls.length && pushes.length === 1 && prompt("turn"), JSO…
+       |     ^
+    106|     assert.equal(view().seats.You.dollars, cash);
+    107|     assert.equal(view().potDollars, pot);
+ ❯ step tests/B14997/cash-switch.test.ts:67:5
+ ❯ until tests/B14997/cash-switch.test.ts:70:67
+ ❯ tests/B14997/cash-switch.test.ts:134:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  00:18:37
+   Duration  20.08s (transform 5.06s, setup 0ms, import 6.12s, tests 13.62s, environment 0ms)
+
+exit=1

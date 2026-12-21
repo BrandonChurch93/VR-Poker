@@ -1,0 +1,115 @@
+6be6613589db0195021d863794674c9af8ff4d90
+clean
+timeout 450 node_modules/.bin/vitest run --maxWorkers=2 --project unit tests/B14997/cash-switch.test.ts tests/B14988/split-input.test.ts tests/hands.xr-switch.test.ts tests/headset.b10720-lost-stake.test.ts tests/headset.b10731-relay.test.ts tests/headset.session-split.test.ts
+
+ RUN  v4.1.12 <checkout>
+
+ ✓ |unit| tests/hands.xr-switch.test.ts (7 tests) 5173ms
+     ✓ controllers: both lost wrists stay in reach as the head rises, then catch up without dragging a live hand  3419ms
+     ✓ cleanly releases a held fan/card, chip stack, and house card on tracking loss with zero throw velocity and no spurious re-grab or knock on recovery  533ms
+     ✓ produces bit-exact identical world.hands and world.things at every tick when replaying the same mixed input stream twice  431ms
+stdout | tests/B14997/cash-switch.test.ts > controller round trip on the second ten never completes a call
+before switch [ 'stack.You.12', 'stack.You.13' ] {
+  from: 'controller',
+  marks: { turn: 2862, short: 3045, over: 3163 },
+  tick: 3163,
+  pushes: [ 1 ],
+  calls: [],
+  due: 20,
+  past: 1,
+  cash: 190,
+  pot: 60,
+  grip: 'stack.You.13',
+  reader: 'controller'
+}
+closed handoffs [ null, null ] {
+  from: 'controller',
+  marks: { turn: 2862, short: 3045, over: 3163 },
+  tick: 3165,
+  pushes: [ 1 ],
+  calls: [],
+  due: 20,
+  past: 1,
+  cash: 190,
+  pot: 60,
+  grip: null,
+  reader: 'controller'
+}
+deliberate call [ 'stack.You.12', 'stack.You.13' ] {
+  from: 'controller',
+  marks: { turn: 2862, short: 3045, over: 3163, safe: 3260 },
+  tick: 3443,
+  pushes: [ 1, 1 ],
+  calls: [ [ 'call', 20 ] ],
+  due: 20,
+  past: 0,
+  cash: 170,
+  pot: 80,
+  grip: null,
+  reader: 'controller'
+}
+
+stdout | tests/B14997/cash-switch.test.ts > tracked round trip on the second ten never completes a call
+before switch [ 'stack.You.12', 'stack.You.13' ] {
+  from: 'tracked',
+  marks: { turn: 2862, short: 3045, over: 3163 },
+  tick: 3163,
+  pushes: [ 1 ],
+  calls: [],
+  due: 20,
+  past: 1,
+  cash: 190,
+  pot: 60,
+  grip: 'stack.You.13',
+  reader: 'tracked'
+}
+closed handoffs [ null, null ] {
+  from: 'tracked',
+  marks: { turn: 2862, short: 3045, over: 3163 },
+  tick: 3165,
+  pushes: [ 1 ],
+  calls: [],
+  due: 20,
+  past: 1,
+  cash: 190,
+  pot: 60,
+  grip: null,
+  reader: 'tracked'
+}
+deliberate call [ 'stack.You.12', 'stack.You.13' ] {
+  from: 'tracked',
+  marks: { turn: 2862, short: 3045, over: 3163, safe: 3260 },
+  tick: 3443,
+  pushes: [ 1, 1 ],
+  calls: [ [ 'call', 20 ] ],
+  due: 20,
+  past: 0,
+  cash: 170,
+  pot: 80,
+  grip: null,
+  reader: 'tracked'
+}
+
+ ✓ |unit| tests/B14997/cash-switch.test.ts (2 tests) 16887ms
+   ✓ controller round trip on the second ten never completes a call  10409ms
+   ✓ tracked round trip on the second ten never completes a call  6412ms
+ ✓ |unit| tests/B14988/split-input.test.ts (2 tests) 15198ms
+   ✓ replace the closed controller on the single without interrupting the fan  9167ms
+   ✓ replace the closed tracked on the single without interrupting the fan  5981ms
+ ✓ |unit| tests/headset.session-split.test.ts (1 test) 8178ms
+   ✓ end on a split controller grip, return pinched, then deliberately swap one card by joints  8176ms
+ ✓ |unit| tests/headset.b10731-relay.test.ts (4 tests) 6951ms
+   ✓ controller: near-line release before swap after a pot grip  2660ms
+   ✓ controller + scripted destination: loss vs release after a pot grip  1610ms
+   ✓ joints: near-line release before swap after a pot grip  1375ms
+   ✓ joints + scripted destination: loss vs release after a pot grip  1302ms
+ ✓ |unit| tests/headset.b10720-lost-stake.test.ts (2 tests) 5013ms
+   ✓ controller: no lost stake, open then deliberately release keys and money  2966ms
+   ✓ tracked: no lost stake, open then deliberately release keys and money  2045ms
+
+ Test Files  6 passed (6)
+      Tests  18 passed (18)
+   Start at  00:19:40
+   Duration  38.51s (transform 8.21s, setup 0ms, import 14.03s, tests 57.40s, environment 1ms)
+
+exit=0

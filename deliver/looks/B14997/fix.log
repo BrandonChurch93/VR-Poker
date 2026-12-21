@@ -1,0 +1,95 @@
+
+ RUN  v4.1.12 <checkout>
+
+stdout | tests/B14997/cash-switch.test.ts > controller round trip on the second ten never completes a call
+before switch [ 'stack.You.12', 'stack.You.13' ] {
+  from: 'controller',
+  marks: { turn: 2862, short: 3045, over: 3163 },
+  tick: 3163,
+  pushes: [ 1 ],
+  calls: [],
+  due: 20,
+  past: 1,
+  cash: 190,
+  pot: 60,
+  grip: 'stack.You.13',
+  reader: 'controller'
+}
+closed handoffs [ null, null ] {
+  from: 'controller',
+  marks: { turn: 2862, short: 3045, over: 3163 },
+  tick: 3165,
+  pushes: [ 1 ],
+  calls: [],
+  due: 20,
+  past: 1,
+  cash: 190,
+  pot: 60,
+  grip: null,
+  reader: 'controller'
+}
+deliberate call [ 'stack.You.12', 'stack.You.13' ] {
+  from: 'controller',
+  marks: { turn: 2862, short: 3045, over: 3163, safe: 3260 },
+  tick: 3443,
+  pushes: [ 1, 1 ],
+  calls: [ [ 'call', 20 ] ],
+  due: 20,
+  past: 0,
+  cash: 170,
+  pot: 80,
+  grip: null,
+  reader: 'controller'
+}
+
+stdout | tests/B14997/cash-switch.test.ts > tracked round trip on the second ten never completes a call
+before switch [ 'stack.You.12', 'stack.You.13' ] {
+  from: 'tracked',
+  marks: { turn: 2862, short: 3045, over: 3163 },
+  tick: 3163,
+  pushes: [ 1 ],
+  calls: [],
+  due: 20,
+  past: 1,
+  cash: 190,
+  pot: 60,
+  grip: 'stack.You.13',
+  reader: 'tracked'
+}
+closed handoffs [ null, null ] {
+  from: 'tracked',
+  marks: { turn: 2862, short: 3045, over: 3163 },
+  tick: 3165,
+  pushes: [ 1 ],
+  calls: [],
+  due: 20,
+  past: 1,
+  cash: 190,
+  pot: 60,
+  grip: null,
+  reader: 'tracked'
+}
+deliberate call [ 'stack.You.12', 'stack.You.13' ] {
+  from: 'tracked',
+  marks: { turn: 2862, short: 3045, over: 3163, safe: 3260 },
+  tick: 3443,
+  pushes: [ 1, 1 ],
+  calls: [ [ 'call', 20 ] ],
+  due: 20,
+  past: 0,
+  cash: 170,
+  pot: 80,
+  grip: null,
+  reader: 'tracked'
+}
+
+ ✓ |unit| tests/B14997/cash-switch.test.ts (2 tests) 15222ms
+   ✓ controller round trip on the second ten never completes a call  8767ms
+   ✓ tracked round trip on the second ten never completes a call  6413ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:19:12
+   Duration  19.00s (transform 2.86s, setup 0ms, import 3.62s, tests 15.22s, environment 0ms)
+
+exit=0

@@ -1,0 +1,4 @@
+6be6613589db0195021d863794674c9af8ff4d90
+clean
+timeout 115 node_modules/.bin/tsc --noEmit
+exit=0
