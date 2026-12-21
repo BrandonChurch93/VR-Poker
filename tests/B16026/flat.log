@@ -1,0 +1,28 @@
+2026-12-21T02:06:14-07:00
+3aac0ae8f17139aab6d6deba5c8840052cbc8451
+d3a34ff4f60c0de48e1e2493ddf4e00e2af204e2
+free=5546049536
+PR_SET_CHILD_SUBREAPER ./node_modules/.bin/vitest run --project unit tests/hands.flat-core.test.ts --maxWorkers=1 --retry=0 --reporter=verbose --reporter=json --outputFile=../out/B16026/flat.json --no-color
+
+ RUN  v4.1.12 /home/user/workspace/b15956
+
+stdout | tests/hands.flat-core.test.ts > the page's own night: the player's own banded stack taken by the scripted hands is held level between the thumb under it and the fingers on it > night.later, seed 1987, the right hand: a scripted take, look, wait and rest holds the stack in the grip "banded stack"; at every tick it is held, the way in too, the whole skin is no deeper in its own box than hands.checks.skinDeepMm by two measures; it is not turned over; and at the hold the thumb is under it and three fingers or more lie on it
+MEASURED the page's night (night.later, seed 1987), the right hand: held stack.You.0 (box 134.0 x 6.0 x 63.0 mm) for 557 of 600 ticks, 551 of them at the hold, in the grip banded stack; the whole skin deepest -0.01 mm by this file's measure (held tick 46, grip blend 1.00, finger 4) and -0.01 mm by the hands' own, of 4; grip in 6 ticks of 7; the stack's up against its up on the first held tick, least 0.993; the thumb 0.14 mm from its seat, of 8; at the hold the skin of each finger is 0.0, 0.1, 0.4, 0.1, 0.0 mm off the stack (thumb first), the skin over its outline 0.1 off the under face, 0.1 off the top, 0.4 off the top, 0.2 off the top, 0.0 off the top, the nearest of it -12.8, 14.4, 15.0, 14.0, 12.5 mm off its middle plane, and the thumb's tip is under it, 0.000 m inside its outline; pushed 8.95 mm across the felt before it was held (printed, not judged); 60 of the 60 stacks on the table have this grip; skipped []
+
+ ✓ |unit| tests/hands.flat-core.test.ts > the page's own night: the player's own banded stack taken by the scripted hands is held level between the thumb under it and the fingers on it > night.later, seed 1987, the right hand: a scripted take, look, wait and rest holds the stack in the grip "banded stack"; at every tick it is held, the way in too, the whole skin is no deeper in its own box than hands.checks.skinDeepMm by two measures; it is not turned over; and at the hold the thumb is under it and three fingers or more lie on it 3015ms
+stdout | tests/hands.flat-core.test.ts > the page's own night: the player's own banded stack taken by the scripted hands is held level between the thumb under it and the fingers on it > night.later, seed 1987, the left hand: a scripted take, look, wait and rest holds the stack in the grip "banded stack"; at every tick it is held, the way in too, the whole skin is no deeper in its own box than hands.checks.skinDeepMm by two measures; it is not turned over; and at the hold the thumb is under it and three fingers or more lie on it
+MEASURED the page's night (night.later, seed 1987), the left hand: held stack.You.0 (box 134.0 x 6.0 x 63.0 mm) for 571 of 600 ticks, 565 of them at the hold, in the grip banded stack; the whole skin deepest 0.10 mm by this file's measure (held tick 45, grip blend 1.00, finger 3) and 0.10 mm by the hands' own, of 4; grip in 6 ticks of 7; the stack's up against its up on the first held tick, least 0.993; the thumb 0.14 mm from its seat, of 8; at the hold the skin of each finger is 0.0, 0.1, 0.4, 0.1, 0.0 mm off the stack (thumb first), the skin over its outline 0.1 off the under face, 0.1 off the top, 0.4 off the top, 0.2 off the top, 0.0 off the top, the nearest of it -12.8, 14.4, 15.0, 14.0, 12.5 mm off its middle plane, and the thumb's tip is under it, 0.000 m inside its outline; pushed 9.95 mm across the felt before it was held (printed, not judged); 60 of the 60 stacks on the table have this grip; skipped []
+
+ ✓ |unit| tests/hands.flat-core.test.ts > the page's own night: the player's own banded stack taken by the scripted hands is held level between the thumb under it and the fingers on it > night.later, seed 1987, the left hand: a scripted take, look, wait and rest holds the stack in the grip "banded stack"; at every tick it is held, the way in too, the whole skin is no deeper in its own box than hands.checks.skinDeepMm by two measures; it is not turned over; and at the hold the thumb is under it and three fingers or more lie on it 2010ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  02:06:16
+   Duration  9.19s (transform 3.18s, setup 0ms, import 4.00s, tests 5.03s, environment 0ms)
+
+JSON report written to /home/user/workspace/out/B16026/flat.json
+all children reaped, seconds 11.410909507000724
+rc=0
+2026-12-21T02:06:25-07:00
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 20581765120 5546037248  79% /
