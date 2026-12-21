@@ -1,0 +1,170 @@
+Mon Dec 21 15:30:07 UTC 2026 free=15240978432 growth=1073741824
+
+ RUN  v4.1.12 /home/user/workspace/drawcap
+
+stdout | tests/shop.things3d.test.ts > the shop's models at the pose of their things > a model is as long as its kind's longest side, stands with its foot on the box's foot, and how far it reaches past the box is measured
+The shop's models against the boxes of their kinds, MEASURED:
+lighter: model 0.068 x 0.069 x 0.013 m, kind 0.068 x 0.069 x 0.013 m, past the box by 0.0, 0.0, 0.0 mm
+whiskey_bottle: model 0.092 x 0.280 x 0.092 m, kind 0.092 x 0.280 x 0.092 m, past the box by 0.0, 0.0, 0.0 mm
+glass: model 0.078 x 0.085 x 0.078 m, kind 0.078 x 0.085 x 0.078 m, past the box by 0.0, 0.0, 0.0 mm
+beer_bottle: model 0.060 x 0.230 x 0.060 m, kind 0.060 x 0.230 x 0.060 m, past the box by 0.0, 0.0, 0.0 mm
+die: model 0.016 x 0.016 x 0.016 m, kind 0.016 x 0.016 x 0.016 m, past the box by 0.0, 0.0, 0.0 mm
+peanut_bowl: model 0.128 x 0.050 x 0.128 m, kind 0.128 x 0.050 x 0.128 m, past the box by 0.0, 0.0, 0.0 mm
+dart: model 0.017 x 0.017 x 0.140 m, kind 0.012 x 0.012 x 0.140 m, past the box by 5.0, 5.0, 0.0 mm
+ball: model 0.060 x 0.060 x 0.060 m, kind 0.060 x 0.060 x 0.060 m, past the box by 0.0, 0.0, 0.0 mm
+quarters: model 0.070 x 0.024 x 0.024 m, kind 0.070 x 0.024 x 0.024 m, past the box by 0.0, 0.0, 0.0 mm
+camera: model 0.120 x 0.095 x 0.134 m, kind 0.120 x 0.095 x 0.134 m, past the box by 0.1, 0.5, 0.0 mm
+boombox: model 0.450 x 0.298 x 0.164 m, kind 0.450 x 0.298 x 0.164 m, past the box by 0.0, 0.0, 0.2 mm
+hairspray: model 0.055 x 0.175 x 0.056 m, kind 0.055 x 0.175 x 0.055 m, past the box by 0.1, 0.0, 0.7 mm
+flare: model 0.200 x 0.038 x 0.039 m, kind 0.200 x 0.038 x 0.038 m, past the box by 0.0, 0.0, 0.6 mm
+firecrackers: model 0.089 x 0.014 x 0.150 m, kind 0.089 x 0.014 x 0.150 m, past the box by 0.0, 0.0, 0.0 mm
+bottle_rocket: model 0.280 x 0.040 x 0.040 m, kind 0.280 x 0.040 x 0.040 m, past the box by 0.0, 0.0, 0.0 mm
+extinguisher: model 0.125 x 0.380 x 0.090 m, kind 0.130 x 0.380 x 0.130 m, past the box by 0.0, 0.0, 0.0 mm
+clippers: model 0.064 x 0.033 x 0.170 m, kind 0.064 x 0.033 x 0.170 m, past the box by 0.4, 0.0, 0.0 mm
+tonic: model 0.064 x 0.160 x 0.052 m, kind 0.064 x 0.160 x 0.052 m, past the box by 0.0, 0.0, 0.1 mm
+
+stdout | tests/shop.things3d.test.ts > the shop's models at the pose of their things > each kind's model is its kind's box within 1.0 mm on every side, on both tiers; the dart and the extinguisher are their own measures (the dart's flights 22 from tip to tip in its own frame, its box across no more than 22), and never further past their kind's box than the old box was short
+The shop's models against the boxes of their kinds on every side, MEASURED:
+rough lighter: drawn 68.4 x 69.4 x 13.0 mm, box 68.4 x 69.4 x 13.0 mm, off by 0.0, 0.0, -0.0 mm
+rough whiskey_bottle: drawn 92.0 x 280.0 x 92.0 mm, box 92.0 x 280.0 x 92.0 mm, off by 0.0, 0.0, 0.0 mm
+rough glass: drawn 78.0 x 85.0 x 78.0 mm, box 78.0 x 85.0 x 78.0 mm, off by 0.0, -0.0, 0.0 mm
+rough beer_bottle: drawn 60.0 x 230.0 x 60.0 mm, box 60.0 x 230.0 x 60.0 mm, off by -0.0, -0.0, -0.0 mm
+rough die: drawn 16.0 x 16.0 x 16.0 mm, box 16.0 x 16.0 x 16.0 mm, off by 0.0, -0.0, 0.0 mm
+rough peanut_bowl: drawn 128.0 x 50.0 x 128.0 mm, box 128.0 x 50.0 x 128.0 mm, off by 0.0, 0.0, 0.0 mm
+rough dart: drawn 17.0 x 17.0 x 140.0 mm, box 12.0 x 12.0 x 140.0 mm, off by 5.0, 5.0, 0.0 mm
+rough dart: flights from tip to tip in its own frame 22.00 and 22.00 mm
+rough ball: drawn 60.0 x 60.0 x 60.0 mm, box 60.0 x 60.0 x 60.0 mm, off by -0.0, -0.0, 0.0 mm
+rough quarters: drawn 70.0 x 24.3 x 24.3 mm, box 70.0 x 24.3 x 24.3 mm, off by 0.0, -0.0, -0.0 mm
+rough camera: drawn 120.1 x 95.5 x 134.0 mm, box 120.0 x 95.0 x 134.0 mm, off by 0.1, 0.5, 0.0 mm
+rough boombox: drawn 450.0 x 298.0 x 164.2 mm, box 450.0 x 298.0 x 164.0 mm, off by -0.0, -0.0, 0.2 mm
+rough hairspray: drawn 55.1 x 175.0 x 55.7 mm, box 55.0 x 175.0 x 55.0 mm, off by 0.1, -0.0, 0.7 mm
+rough flare: drawn 200.0 x 38.0 x 38.6 mm, box 200.0 x 38.0 x 38.0 mm, off by 0.0, 0.0, 0.6 mm
+rough firecrackers: drawn 88.6 x 14.3 x 150.0 mm, box 89.0 x 14.3 x 150.0 mm, off by -0.4, -0.0, 0.0 mm
+rough bottle_rocket: drawn 280.0 x 40.0 x 40.0 mm, box 280.0 x 40.0 x 40.0 mm, off by 0.0, 0.0, 0.0 mm
+rough extinguisher: drawn 125.0 x 380.0 x 90.0 mm, box 130.0 x 380.0 x 130.0 mm, off by -5.0, 0.0, -40.0 mm
+rough clippers: drawn 64.4 x 33.0 x 170.0 mm, box 64.0 x 33.0 x 170.0 mm, off by 0.4, 0.0, 0.0 mm
+rough tonic: drawn 63.7 x 160.0 x 52.1 mm, box 64.0 x 160.0 x 52.0 mm, off by -0.3, 0.0, 0.1 mm
+film lighter: drawn 68.4 x 69.4 x 13.0 mm, box 68.4 x 69.4 x 13.0 mm, off by 0.0, 0.0, -0.0 mm
+film whiskey_bottle: drawn 92.0 x 280.0 x 92.0 mm, box 92.0 x 280.0 x 92.0 mm, off by 0.0, 0.0, 0.0 mm
+film glass: drawn 78.0 x 85.0 x 78.0 mm, box 78.0 x 85.0 x 78.0 mm, off by 0.0, -0.0, 0.0 mm
+film beer_bottle: drawn 60.0 x 230.0 x 60.0 mm, box 60.0 x 230.0 x 60.0 mm, off by -0.0, -0.0, -0.0 mm
+film die: drawn 16.0 x 16.0 x 16.0 mm, box 16.0 x 16.0 x 16.0 mm, off by 0.0, -0.0, 0.0 mm
+film peanut_bowl: drawn 128.0 x 50.0 x 128.0 mm, box 128.0 x 50.0 x 128.0 mm, off by 0.0, 0.0, 0.0 mm
+film dart: drawn 17.0 x 17.0 x 140.0 mm, box 12.0 x 12.0 x 140.0 mm, off by 5.0, 5.0, 0.0 mm
+film dart: flights from tip to tip in its own frame 22.00 and 22.00 mm
+film ball: drawn 60.0 x 60.0 x 60.0 mm, box 60.0 x 60.0 x 60.0 mm, off by -0.0, -0.0, 0.0 mm
+film quarters: drawn 70.0 x 24.3 x 24.3 mm, box 70.0 x 24.3 x 24.3 mm, off by 0.0, -0.0, -0.0 mm
+film camera: drawn 120.1 x 95.5 x 134.0 mm, box 120.0 x 95.0 x 134.0 mm, off by 0.1, 0.5, 0.0 mm
+film boombox: drawn 450.0 x 298.0 x 164.2 mm, box 450.0 x 298.0 x 164.0 mm, off by -0.0, -0.0, 0.2 mm
+film hairspray: drawn 55.1 x 175.0 x 55.7 mm, box 55.0 x 175.0 x 55.0 mm, off by 0.1, -0.0, 0.7 mm
+film flare: drawn 200.0 x 38.0 x 38.6 mm, box 200.0 x 38.0 x 38.0 mm, off by 0.0, 0.0, 0.6 mm
+film firecrackers: drawn 88.6 x 14.3 x 150.0 mm, box 89.0 x 14.3 x 150.0 mm, off by -0.4, -0.0, 0.0 mm
+film bottle_rocket: drawn 280.0 x 40.0 x 40.0 mm, box 280.0 x 40.0 x 40.0 mm, off by 0.0, 0.0, 0.0 mm
+film extinguisher: drawn 125.0 x 380.0 x 90.0 mm, box 130.0 x 380.0 x 130.0 mm, off by -5.0, 0.0, -40.0 mm
+film clippers: drawn 64.4 x 33.0 x 170.0 mm, box 64.0 x 33.0 x 170.0 mm, off by 0.4, 0.0, 0.0 mm
+film tonic: drawn 63.7 x 160.0 x 52.1 mm, box 64.0 x 160.0 x 52.0 mm, off by -0.3, 0.0, 0.1 mm
+
+ ✓ |unit| tests/shop.things3d.test.ts (12 tests) 276ms
+stdout | tests/shop.rocketseam.test.ts > the seam between the launched bottle rocket and a hand (B4028 (2)) > with no launch, the left hand's own take does hold the rocket on the felt (the takes of these rows are real ones)
+MEASURED the rocket bought alone is served table at (0.180, 0.760, 0.150); with no launch the left hand's take holds it from 41 ticks after its step, on 659 of 700 ticks
+
+stdout | tests/shop.rocketseam.test.ts > the seam between the launched bottle rocket and a hand (B4028 (2)) > a take timed to close on the rocket's felt place 10 ticks after the launch's press: from the launch to the flight's end no hand holds the rocket's thing
+MEASURED the take given 31 ticks before the launch's press, to close 10 ticks after it; the flight launch + 0 to launch + 180; ticks of the flight on which a hand holds the rocket's thing: 0; ticks held in all 0 of 700; at the end the thing's row away at (0.182, 0.760, 0.148), the left hand holds null
+
+stdout | tests/shop.rocketseam.test.ts > the seam between the launched bottle rocket and a hand (B4028 (2)) > a take timed to close on the rocket's felt place 30 ticks after the launch's press: from the launch to the flight's end no hand holds the rocket's thing
+MEASURED the take given 11 ticks before the launch's press, to close 30 ticks after it; the flight launch + 0 to launch + 180; ticks of the flight on which a hand holds the rocket's thing: 0; ticks held in all 0 of 700; at the end the thing's row away at (0.180, 0.760, 0.150), the left hand holds null
+
+stdout | tests/shop.rocketseam.test.ts > the seam between the launched bottle rocket and a hand (B4028 (2)) > a take timed to close on the rocket's felt place 50 ticks after the launch's press: from the launch to the flight's end no hand holds the rocket's thing
+MEASURED the take given 9 ticks after the launch's press, to close 50 ticks after it; the flight launch + 0 to launch + 180; ticks of the flight on which a hand holds the rocket's thing: 0; ticks held in all 0 of 700; at the end the thing's row away at (0.180, 0.760, 0.150), the left hand holds null
+
+stdout | tests/shop.rocketseam.test.ts > the seam between the launched bottle rocket and a hand (B4028 (2)) > with no hand: from the launch on the rocket is drawn on every tick, and from the flight's end on it moves 0 mm from one tick to the next
+MEASURED the flight's end at launch + 180, the rocket drawn there at (0.929, 0.020, -1.596); from launch + 1 to launch + 500: ticks with no rocket drawn 0; the farthest from the shop's path 0.000 mm (launch + 85); the farthest from where the night with no hand draws it 0.0 mm; from the flight's end on the greatest move from one tick to the next 0.0 mm
+
+stdout | tests/shop.rocketseam.test.ts > the seam between the launched bottle rocket and a hand (B4028 (2)) > a take timed to close on the rocket's felt place 10 ticks after the launch's press: the drawn rocket jumps 0 mm at the flight's end (it is drawn on the shop's path from where it lay at the launch, and then lies still; where the hand had not moved it before the launch, that is where the night with no hand draws it)
+MEASURED the flight's end at launch + 180, the rocket drawn there at (0.927, 0.020, -1.599); from launch + 1 to launch + 500: ticks with no rocket drawn 0; the farthest from the shop's path 0.000 mm (launch + 127); the farthest from where the night with no hand draws it 3.5 mm (launch + 180); from the flight's end on the greatest move from one tick to the next 0.0 mm; by the launch the hand's reach had moved the rocket 2.6 mm on the felt from where the night with no hand has it
+
+stdout | tests/shop.rocketseam.test.ts > the seam between the launched bottle rocket and a hand (B4028 (2)) > a take timed to close on the rocket's felt place 30 ticks after the launch's press: the drawn rocket jumps 0 mm at the flight's end (it is drawn on the shop's path from where it lay at the launch, and then lies still; where the hand had not moved it before the launch, that is where the night with no hand draws it)
+MEASURED the flight's end at launch + 180, the rocket drawn there at (0.929, 0.020, -1.596); from launch + 1 to launch + 500: ticks with no rocket drawn 0; the farthest from the shop's path 0.000 mm (launch + 85); the farthest from where the night with no hand draws it 0.0 mm; from the flight's end on the greatest move from one tick to the next 0.0 mm; by the launch the hand's reach had moved the rocket 0.0 mm on the felt from where the night with no hand has it
+
+stdout | tests/shop.rocketseam.test.ts > the seam between the launched bottle rocket and a hand (B4028 (2)) > a take timed to close on the rocket's felt place 50 ticks after the launch's press: the drawn rocket jumps 0 mm at the flight's end (it is drawn on the shop's path from where it lay at the launch, and then lies still; where the hand had not moved it before the launch, that is where the night with no hand draws it)
+MEASURED the flight's end at launch + 180, the rocket drawn there at (0.929, 0.020, -1.596); from launch + 1 to launch + 500: ticks with no rocket drawn 0; the farthest from the shop's path 0.000 mm (launch + 85); the farthest from where the night with no hand draws it 0.0 mm; from the flight's end on the greatest move from one tick to the next 0.0 mm; by the launch the hand's reach had moved the rocket 0.0 mm on the felt from where the night with no hand has it
+
+stdout | tests/shop.rocketseam.test.ts > the seam between the launched bottle rocket and a hand (B4028 (2)) > a take given 240 ticks after the launch's press, when the flight is over: no hand holds the rocket's thing, and the drawn rocket moves 0 mm
+MEASURED the take given 240 ticks after the launch's press; ticks on which a hand holds the rocket's thing: 0; the flight's end at launch + 180, the rocket drawn there at (0.929, 0.020, -1.596); from launch + 1 to launch + 500: ticks with no rocket drawn 0; the farthest from the shop's path 0.000 mm (launch + 85); the farthest from where the night with no hand draws it 0.0 mm; from the flight's end on the greatest move from one tick to the next 0.0 mm; at the end the thing's row away at (0.180, 0.760, 0.150)
+
+stdout | tests/shop.rocketseam.test.ts > the seam between the launched bottle rocket and a hand (B4028 (2)) > the shop's words on the launch's step: on the first step the shop says the rocket, world.shop.gone names its order and world.shop.usedUp names its thing; on every other step usedUp is absent
+MEASURED the shop first says the rocket on step 200 (launch + 1); steps on which world.shop.gone names bought.1 or world.shop.usedUp is there: step 200: gone true, usedUp ["bought.1"]
+
+stdout | tests/shop.rocketseam.test.ts > the bottle rocket launched from the hand, held to the lit lighter in the other (B4070 (1)) > the launch is heard and said by the shop, from where the hand held the rocket
+MEASURED the rocket launched from the hand: the shop heard use.bottle_rocket.launch, use.bottle_rocket.spent; the launch on tick 1344, the flight's end on 1524, from (0.277, 0.799, 0.198); a hand holds the rocket's thing on 0 of the flight's 180 ticks; ticks with no rocket drawn 0; the drawn rocket farthest from the shop's path 0.0 mm at launch + 79; from the flight's end on its greatest move in one tick 0.0 mm at launch + -1
+
+stdout | tests/shop.rocketseam.test.ts > the bottle rocket launched from the hand, held to the lit lighter in the other (B4070 (1)) > from the launch on, on no tick are two bottle rockets drawn (the one in the hand and the one that flies)
+MEASURED ticks from the launch on with more than one bottle rocket drawn by the shop's scene: 0; the first four: tick 1345 (launch + 1): 1 drawn, the thing away, heldBy no hand, the right hand holds nothing; tick 1346 (launch + 2): 1 drawn, the thing away, heldBy no hand, the right hand holds nothing; tick 1347 (launch + 3): 1 drawn, the thing away, heldBy no hand, the right hand holds nothing; tick 1348 (launch + 4): 1 drawn, the thing away, heldBy no hand, the right hand holds nothing
+
+stdout | tests/shop.rocketseam.test.ts > the bottle rocket launched from the hand, held to the lit lighter in the other (B4070 (1)) > on the first step the shop says the rocket launched from the hand, world.shop.gone names its order and world.shop.usedUp names its thing; on every other step usedUp is absent
+MEASURED the shop first says the rocket with the world at tick 1345; steps on which world.shop.gone names bought.1 or world.shop.usedUp is there: tick 1345: gone true, usedUp ["bought.1"]
+
+stdout | tests/shop.rocketseam.test.ts > the drawer's list with the launched rocket put into it (B4028 (2)) > with as many bought things in the room as the shop draws at the most and the rocket's row away, the list is not longer than MAX_DRAWN_THINGS and the rocket is in it on its path
+MEASURED the room has 48 bought things and the rocket's row away; the list before the rocket 48, after 48, against MAX_DRAWN_THINGS 48; the rocket put in: true; in the list: yes
+
+ ✓ |unit| tests/shop.rocketseam.test.ts (17 tests) 12830ms
+     ✓ a take timed to close on the rocket's felt place 10 ticks after the launch's press: from the launch to the flight's end no hand holds the rocket's thing  2231ms
+     ✓ a take timed to close on the rocket's felt place 30 ticks after the launch's press: from the launch to the flight's end no hand holds the rocket's thing  1940ms
+     ✓ a take timed to close on the rocket's felt place 50 ticks after the launch's press: from the launch to the flight's end no hand holds the rocket's thing  1520ms
+     ✓ with no hand: from the launch on the rocket is drawn on every tick, and from the flight's end on it moves 0 mm from one tick to the next  1388ms
+     ✓ a take given 240 ticks after the launch's press, when the flight is over: no hand holds the rocket's thing, and the drawn rocket moves 0 mm  1427ms
+     ✓ the launch is heard and said by the shop, from where the hand held the rocket  4312ms
+stdout | tests/shop.onecopy.test.ts > one copy of a bought thing: the shop's model, at the pose of its thing; the table's own things are the table's > film: each of the eighteen bought, lying, turned in the air, and put away
+MEASURED one copy, film: 18 things of the menu, 54 frames, worst distance of a model's middle from its thing's place 0.0000 mm
+
+stdout | tests/shop.onecopy.test.ts > one copy of a bought thing: the shop's model, at the pose of its thing; the table's own things are the table's > rough: each of the eighteen bought, lying, turned in the air, and put away
+MEASURED one copy, rough: 18 things of the menu, 54 frames, worst distance of a model's middle from its thing's place 0.0000 mm
+
+ ✓ |unit| tests/shop.onecopy.test.ts (4 tests) 4899ms
+     ✓ film: each of the eighteen bought, lying, turned in the air, and put away  3234ms
+     ✓ rough: each of the eighteen bought, lying, turned in the air, and put away  693ms
+     ✓ the shop and the table read `data.bought` with the same words: a thing is drawn by the one or by the other, never by both and never by neither  483ms
+     ✓ with the shop's scene taken down the table draws the bought things itself, and with it up again it does not  487ms
+stdout | tests/B16613/draw-cap.test.ts > keeps a paid lighter and a new slide after 44 visible singles, then resumes ordinary table order
+paid paths bought.5 bought.6 selected [
+  [32m'bought.1'[39m, [32m'bought.2'[39m, [32m'bought.3'[39m, [32m'bought.4'[39m,
+  [32m'made.1'[39m,   [32m'made.2'[39m,   [32m'made.3'[39m,   [32m'made.4'[39m,
+  [32m'made.5'[39m,   [32m'made.6'[39m,   [32m'made.7'[39m,   [32m'made.8'[39m,
+  [32m'made.9'[39m,   [32m'made.10'[39m,  [32m'made.11'[39m,  [32m'made.12'[39m,
+  [32m'made.13'[39m,  [32m'made.14'[39m,  [32m'made.15'[39m,  [32m'made.16'[39m,
+  [32m'made.17'[39m,  [32m'made.18'[39m,  [32m'made.19'[39m,  [32m'made.20'[39m,
+  [32m'made.21'[39m,  [32m'made.22'[39m,  [32m'made.23'[39m,  [32m'made.24'[39m,
+  [32m'made.25'[39m,  [32m'made.26'[39m,  [32m'made.27'[39m,  [32m'made.28'[39m,
+  [32m'made.29'[39m,  [32m'made.30'[39m,  [32m'made.31'[39m,  [32m'made.32'[39m,
+  [32m'made.33'[39m,  [32m'made.34'[39m,  [32m'made.35'[39m,  [32m'made.36'[39m,
+  [32m'made.37'[39m,  [32m'made.38'[39m,  [32m'made.39'[39m,  [32m'made.40'[39m,
+  [32m'made.41'[39m,  [32m'made.42'[39m,  [32m'bought.5'[39m, [32m'bought.6'[39m
+]
+
+ ✓ |unit| tests/B16613/draw-cap.test.ts (5 tests) 196ms
+
+ Test Files  4 passed (4)
+      Tests  38 passed (38)
+   Start at  15:30:09
+   Duration  28.19s (transform 3.98s, setup 0ms, import 9.28s, tests 18.20s, environment 0ms)
+
+
+real	0m30.297s
+user	0m41.350s
+sys	0m2.245s
+vitest=0
+Mon Dec 21 15:30:37 UTC 2026 free=15240957952 growth=1073741824
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+
+real	0m10.051s
+user	0m32.561s
+sys	0m5.124s
+typecheck=0
+
+real	0m40.414s
+user	1m13.931s
+sys	0m7.386s
+exit=0

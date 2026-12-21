@@ -1,0 +1,121 @@
+Mon Dec 21 15:29:45 UTC 2026 free=15255646208 growth=536870912
+
+ RUN  v4.1.12 /home/user/workspace/drawcap
+
+stdout | tests/B16613/draw-cap.test.ts > keeps a paid lighter and a new slide after 44 visible singles, then resumes ordinary table order
+paid paths bought.5 bought.6 selected [
+  [32m'bought.1'[39m, [32m'bought.2'[39m, [32m'bought.3'[39m, [32m'bought.4'[39m,
+  [32m'made.1'[39m,   [32m'made.2'[39m,   [32m'made.3'[39m,   [32m'made.4'[39m,
+  [32m'made.5'[39m,   [32m'made.6'[39m,   [32m'made.7'[39m,   [32m'made.8'[39m,
+  [32m'made.9'[39m,   [32m'made.10'[39m,  [32m'made.11'[39m,  [32m'made.12'[39m,
+  [32m'made.13'[39m,  [32m'made.14'[39m,  [32m'made.15'[39m,  [32m'made.16'[39m,
+  [32m'made.17'[39m,  [32m'made.18'[39m,  [32m'made.19'[39m,  [32m'made.20'[39m,
+  [32m'made.21'[39m,  [32m'made.22'[39m,  [32m'made.23'[39m,  [32m'made.24'[39m,
+  [32m'made.25'[39m,  [32m'made.26'[39m,  [32m'made.27'[39m,  [32m'made.28'[39m,
+  [32m'made.29'[39m,  [32m'made.30'[39m,  [32m'made.31'[39m,  [32m'made.32'[39m,
+  [32m'made.33'[39m,  [32m'made.34'[39m,  [32m'made.35'[39m,  [32m'made.36'[39m,
+  [32m'made.37'[39m,  [32m'made.38'[39m,  [32m'made.39'[39m,  [32m'made.40'[39m,
+  [32m'made.41'[39m,  [32m'made.42'[39m,  [32m'made.43'[39m,  [32m'made.44'[39m
+]
+
+ ❯ |unit| tests/B16613/draw-cap.test.ts (5 tests | 5 failed) 117ms
+   × keeps a paid lighter and a new slide after 44 visible singles, then resumes ordinary table order 54ms
+   × keeps both grips with the first purchase in the left hand 26ms
+   × keeps both grips with the first purchase in the right hand 16ms
+   × a photo, a flight and a gripped coin outrank loose change even after slot 48 1ms
+   × an away rocket takes a loose slot rather than the last grip, with its correct pose exactly once 19ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16613/draw-cap.test.ts > keeps a paid lighter and a new slide after 44 visible singles, then resumes ordinary table order
+AssertionError: expected [ 'bought.1', 'bought.2', …(46) ] to deeply equal [ 'bought.1', 'bought.2', …(46) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -43,8 +43,8 @@[39m
+[2m    "made.38",[22m
+[2m    "made.39",[22m
+[2m    "made.40",[22m
+[2m    "made.41",[22m
+[2m    "made.42",[22m
+[32m-   "bought.5",[39m
+[32m-   "bought.6",[39m
+[31m+   "made.43",[39m
+[31m+   "made.44",[39m
+[2m  ][22m
+
+ ❯ tests/B16613/draw-cap.test.ts:82:21
+     80|   const list = drawnThings(all);
+     81|   console.log("paid paths", a.id, b.id, "selected", ids(list));
+     82|   expect(ids(list)).toEqual(ids([...parents, ...singles.slice(0, 42), …
+       |                     ^
+     83|   expect(new Set(ids(list)).size).toBe(48);
+     84|   expect(JSON.stringify(all)).toBe(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |unit| tests/B16613/draw-cap.test.ts > keeps both grips with the first purchase in the left hand
+ FAIL  |unit| tests/B16613/draw-cap.test.ts > keeps both grips with the first purchase in the right hand
+AssertionError: expected [ 'made.43', 'made.44' ] to deeply equal [ 'bought.5', 'bought.6' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "bought.5",[39m
+[32m-   "bought.6",[39m
+[31m+   "made.43",[39m
+[31m+   "made.44",[39m
+[2m  ][22m
+
+ ❯ tests/B16613/draw-cap.test.ts:96:31
+     94|   a.data.path = b.data.path = false;
+     95|   const list = drawnThings(all);
+     96|   expect(ids(list).slice(-2)).toEqual([a.id, b.id]);
+       |                               ^
+     97|   expect(new Set(ids(list)).size).toBe(48);
+     98| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |unit| tests/B16613/draw-cap.test.ts > a photo, a flight and a gripped coin outrank loose change even after slot 48
+AssertionError: expected [ 'made.1', 'made.2', 'made.3', …(45) ] to deeply equal [ 'made.1', 'made.2', 'made.3', …(45) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -42,9 +42,9 @@[39m
+[2m    "made.41",[22m
+[2m    "made.42",[22m
+[2m    "made.43",[22m
+[2m    "made.44",[22m
+[2m    "made.45",[22m
+[32m-   "made.49",[39m
+[32m-   "made.50",[39m
+[32m-   "made.51",[39m
+[31m+   "made.46",[39m
+[31m+   "made.47",[39m
+[31m+   "made.48",[39m
+[2m  ][22m
+
+ ❯ tests/B16613/draw-cap.test.ts:112:43
+    110|   held.heldBy = "right";
+    111|   held.where = "hand";
+    112|   expect(ids(drawnThings(w.things.list))).toEqual(ids([...coins.slice(…
+       |                                           ^
+    113| });
+    114|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |unit| tests/B16613/draw-cap.test.ts > an away rocket takes a loose slot rather than the last grip, with its correct pose exactly once
+AssertionError: expected [ { id: 'bought.3', …(10) }, …(47) ] to include { id: 'bought.6', kind: 'ball', …(9) }
+ ❯ tests/B16613/draw-cap.test.ts:132:16
+    130|   expect(new Set(ids(list)).size).toBe(48);
+    131|   expect(list).toContain(a);
+    132|   expect(list).toContain(b);
+       |                ^
+    133|   expect(row.where).toBe("away");
+    134| });
+
