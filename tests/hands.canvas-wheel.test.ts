@@ -18,6 +18,7 @@ it("respects desktop wheel direction, cash height and browser-owned gestures", a
     ready: Promise.resolve(), state: () => world, seated: () => seated,
     again: () => false, sit: () => { seated = true; world.ui.screen = "seated"; },
     headset: { state: () => ({ on: false }) },
+    contextHold: { state: () => ({ lost: false }) },
     mouse(e: MouseEvent) { routed.push(e); mouse.push(world.tick, e); return true; },
   };
   const win = new EventTarget();
