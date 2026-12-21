@@ -1,0 +1,205 @@
+bb8d190d1fb9e75cdea02b4c8dfb7ad86001c1fd
+1904ed23c3fde09c46b6f860d1833220b23519f3
+2026-12-21T11:13:08,803379541+00:00
+15
+17310367744
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/hc[39m
+
+[90mstdout[2m | tests/B16251/fold-price.test.ts[2m > [22m[2mX then hairspray, both at home
+[22m[39mbefore X {"crossed":false,"step":10120,"data":{"fold":10120,"prompt":22,"x":"shortcut:5:1:1:22:turn:x","cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],null,true,"pile"]],"past":[],"pot":12,"spent":150,"refusals":[]}}
+after X {"crossed":false,"step":10121,"data":{"input":[{"do":"cards_past_line","cards":[0,1,2,3,4]}],"events":[{"kind":"move","seat":"You","round":"after_draw","move":"fold","stacks":0,"dollars":0,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":10120,"hand":1},{"kind":"turn_started","seat":"Sal","round":"after_draw","toCallStacks":2,"toCallDollars":20,"mayCheck":false,"mayBet":false,"mayRaise":true,"raisesLeft":2,"playersFirstTurnFacingABet":false,"tick":10120,"hand":1}],"cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],null,true,"pile"]],"past":[],"credit":0,"pot":12,"pending":{"actor":"Sal","what":"turn"}}}
+Buy {"crossed":false,"step":10122,"data":{"buy":10121,"queue":[{"orderId":"order_4","uid":"bought.4","itemId":"hairspray","orderedAtTick":10121,"paidDollars":20,"paidStacks":2,"paid":false,"phase":"queued","phaseSinceTick":10121,"behindTicks":1,"clockTick":10122}],"spent":150,"held":[],"events":[]}}
+transition [33m10122[39m {"uid":"bought.4","phase":"queued","pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":20,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition [33m10293[39m {"uid":"bought.4","phase":"taking_payment","pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":20,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+debit {"crossed":false,"step":10295,"data":{"tick":10294,"events":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"hairspray","tick":10294,"hand":1}],"cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.27051485931198826,0.749,0.34695548978831914],null,true,"pile"]],"held":[{"uid":"bought.4","item":"hairspray","stacks":2}],"orders":[{"uid":"bought.4","item":"hairspray","tick":10121}],"priceDue":"bought.4","pot":12}}
+transition [33m10294[39m {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition [33m10295[39m {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,2,null],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition [33m10296[39m {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,2,["stack.You.3","stack.You.1"]],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition [33m10416[39m {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition [33m10596[39m {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Donnie","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition [33m10693[39m {"uid":"bought.4","phase":"reaching_under","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Donnie","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10693,"delivered":-1,"ended":-1}
+transition [33m10742[39m {"uid":"bought.4","phase":"reaching_under","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10693,"delivered":-1,"ended":-1}
+transition [33m10842[39m {"uid":"bought.4","phase":"sliding","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10693,"delivered":-1,"ended":-1}
+transition [33m10921[39m {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+transition [33m10962[39m {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"push_pot"},"stage":"pot","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+transition [33m11352[39m {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"end_hand"},"stage":"pot","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+transition [33m11499[39m {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"start_hand"},"stage":"none","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+next prompt {"crossed":false,"step":11620,"data":{"tick":11619,"pending":{"actor":"You","what":"stake_keys"},"hand":2,"stakeAvailable":true,"bank":0,"cash":[],"gate":{"owed":false,"room":false,"priceOwed":false,"busy":false,"rollBroken":false},"held":[],"delivered":10921}}
+transition [33m11619[39m {"uid":"bought.4","phase":"delivered","pending":{"actor":"You","what":"stake_keys"},"stage":"keys_offer","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+transition [33m12819[39m {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"end_night"},"stage":"over","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":-1}
+transition [33m13059[39m {"uid":"bought.4","phase":"delivered","pending":null,"stage":"over","bank":0,"own":[],"past":[],"serve":10693,"delivered":10921,"ended":13059}
+outcome {"crossed":false,"step":13240,"data":{"fold":10120,"buy":10121,"debits":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"hairspray","tick":10294,"hand":1}],"takes":[{"tick":10416,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"hairspray","spent":10294,"things":["stack.You.3","stack.You.1"],"at":[-0.27051485931198826,0.749,0.34695548978831914],"left":0}],"next":11619,"serve":10693,"delivered":10921,"receipts":[{"uid":"bought.4","item":"hairspray","tick":10922}],"physical":[["bought.4","hairspray","table"]],"terminal":[{"kind":"night_ended","reason":"kept_keys","handsPlayed":1,"playerDollars":0,"tick":13059,"hand":2}],"bank":0,"total":800,"spent":170,"returned":0,"givenBack":[],"cash":[],"held":[],"past":[],"queue":[],"referee":[],"milestones":[{"kind":"hand_ended","dollarsAfter":{"Donnie":310,"You":0,"Vince":190,"Sal":130},"tick":11499,"hand":1},{"kind":"keys_offered","holdSeconds":20,"tick":11619,"hand":2},{"kind":"keys_kept","tick":12819,"hand":2}]}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16251/fold-price.test.ts[2m > [22mX then hairspray, both at home[33m 29908[2mms[22m[39m
+[90mstdout[2m | tests/B16251/fold-price.test.ts[2m > [22m[2mX then hairspray, settled short
+[22m[39mbefore X {"crossed":true,"step":10120,"data":{"fold":10120,"prompt":22,"x":"shortcut:5:1:1:22:turn:x","cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.06328853556743977,0.767,0.06618523289958117],null,true,"pile"]],"past":["stack.You.3"],"pot":12,"spent":150,"refusals":[{"kind":"move_refused","tried":"push_stacks","reason":"too_few","words":"too few stacks for the move: they stay past the line and it is still his turn","tick":9774,"hand":1}]}}
+after X {"crossed":true,"step":10121,"data":{"input":[{"do":"cards_past_line","cards":[0,1,2,3,4]}],"events":[{"kind":"move","seat":"You","round":"after_draw","move":"fold","stacks":0,"dollars":0,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":10120,"hand":1},{"kind":"turn_started","seat":"Sal","round":"after_draw","toCallStacks":2,"toCallDollars":20,"mayCheck":false,"mayBet":false,"mayRaise":true,"raisesLeft":2,"playersFirstTurnFacingABet":false,"tick":10120,"hand":1}],"cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.06328853556743977,0.767,0.06618523289958117],null,true,"pile"]],"past":["stack.You.3"],"credit":0,"pot":12,"pending":{"actor":"Sal","what":"turn"}}}
+Buy {"crossed":true,"step":10122,"data":{"buy":10121,"queue":[{"orderId":"order_4","uid":"bought.4","itemId":"hairspray","orderedAtTick":10121,"paidDollars":20,"paidStacks":2,"paid":false,"phase":"queued","phaseSinceTick":10121,"behindTicks":1,"clockTick":10122}],"spent":150,"held":[],"events":[]}}
+transition [33m10122[39m {"uid":"bought.4","phase":"queued","pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":20,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition [33m10293[39m {"uid":"bought.4","phase":"taking_payment","pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":20,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+debit {"crossed":true,"step":10295,"data":{"tick":10294,"events":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"hairspray","tick":10294,"hand":1}],"cash":[["stack.You.1",[-0.2693659281763248,0.743,0.34620203520031645],null,true,"pile"],["stack.You.3",[-0.3293364503662102,0.743,0.284050283140596],null,true,"pile"]],"held":[{"uid":"bought.4","item":"hairspray","stacks":2}],"orders":[{"uid":"bought.4","item":"hairspray","tick":10121}],"priceDue":"bought.4","pot":12}}
+transition [33m10294[39m {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition [33m10295[39m {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,2,null],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition [33m10296[39m {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,2,["stack.You.3"]],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1","stack.You.3"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition [33m10416[39m {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,1,null],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition [33m10596[39m {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"debt":[4,1,["stack.You.1"]],"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":["stack.You.1"],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition [33m10716[39m {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition [33m10896[39m {"uid":"bought.4","phase":"taking_payment","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Donnie","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":-1,"delivered":-1,"ended":-1}
+transition [33m10993[39m {"uid":"bought.4","phase":"reaching_under","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Donnie","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10993,"delivered":-1,"ended":-1}
+transition [33m11042[39m {"uid":"bought.4","phase":"reaching_under","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10993,"delivered":-1,"ended":-1}
+transition [33m11142[39m {"uid":"bought.4","phase":"sliding","holding":{"uid":"bought.4","item":"hairspray","stacks":2},"pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10993,"delivered":-1,"ended":-1}
+transition [33m11221[39m {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"turn"},"stage":"after_draw","bank":0,"own":[],"past":[],"serve":10993,"delivered":11221,"ended":-1}
+transition [33m11262[39m {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"push_pot"},"stage":"pot","bank":0,"own":[],"past":[],"serve":10993,"delivered":11221,"ended":-1}
+transition [33m11652[39m {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"end_hand"},"stage":"pot","bank":0,"own":[],"past":[],"serve":10993,"delivered":11221,"ended":-1}
+transition [33m11799[39m {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"start_hand"},"stage":"none","bank":0,"own":[],"past":[],"serve":10993,"delivered":11221,"ended":-1}
+next prompt {"crossed":true,"step":11920,"data":{"tick":11919,"pending":{"actor":"You","what":"stake_keys"},"hand":2,"stakeAvailable":true,"bank":0,"cash":[],"gate":{"owed":false,"room":false,"priceOwed":false,"busy":false,"rollBroken":false},"held":[],"delivered":11221}}
+transition [33m11919[39m {"uid":"bought.4","phase":"delivered","pending":{"actor":"You","what":"stake_keys"},"stage":"keys_offer","bank":0,"own":[],"past":[],"serve":10993,"delivered":11221,"ended":-1}
+transition [33m13119[39m {"uid":"bought.4","phase":"delivered","pending":{"actor":"Sal","what":"end_night"},"stage":"over","bank":0,"own":[],"past":[],"serve":10993,"delivered":11221,"ended":-1}
+transition [33m13359[39m {"uid":"bought.4","phase":"delivered","pending":null,"stage":"over","bank":0,"own":[],"past":[],"serve":10993,"delivered":11221,"ended":13359}
+outcome {"crossed":true,"step":13540,"data":{"fold":10120,"buy":10121,"debits":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"hairspray","tick":10294,"hand":1}],"takes":[{"tick":10416,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"hairspray","spent":10294,"things":["stack.You.3"],"at":[-0.3293364503662102,0.743,0.284050283140596],"left":1},{"tick":10716,"n":4,"kind":"purchase","to":"house","hand":"Sal","what":"hairspray","spent":10294,"things":["stack.You.1"],"at":[-0.2693659281763248,0.743,0.34620203520031645],"left":0}],"next":11919,"serve":10993,"delivered":11221,"receipts":[{"uid":"bought.4","item":"hairspray","tick":11222}],"physical":[["bought.4","hairspray","table"]],"terminal":[{"kind":"night_ended","reason":"kept_keys","handsPlayed":1,"playerDollars":0,"tick":13359,"hand":2}],"bank":0,"total":800,"spent":170,"returned":0,"givenBack":[],"cash":[],"held":[],"past":[],"queue":[],"referee":[],"milestones":[{"kind":"move_refused","tried":"push_stacks","reason":"too_few","words":"too few stacks for the move: they stay past the line and it is still his turn","tick":9774,"hand":1},{"kind":"hand_ended","dollarsAfter":{"Donnie":310,"You":0,"Vince":190,"Sal":130},"tick":11799,"hand":1},{"kind":"keys_offered","holdSeconds":20,"tick":11919,"hand":2},{"kind":"keys_kept","tick":13119,"hand":2}]}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16251/fold-price.test.ts[2m > [22mX then hairspray, settled short[33m 29192[2mms[22m[39m
+[90mstdout[2m | tests/B16253/tape.test.ts[2m > [22m[2mtape.donnie: follows the purchased deck through carry, release and stop, respecting its own distance law
+[22m[39mtape.donnie R-L shares 3,8,13,22,30,35 [
+  [33m-0.6461136465188311[39m,
+  [33m0.6461136421352226[39m,
+  [33m-0.6461136445737953[39m,
+  [33m0.646113644477616[39m,
+  [33m0.646113642796144[39m,
+  [33m0.6461136423974868[39m
+] distance ratio [33m1[39m fixed SHA256 39b5842d519127d70711f0cf68e5f88e55a0b5d0a42b9030461086c212a8fe36
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16253/tape.test.ts[2m > [22mtape.donnie: follows the purchased deck through carry, release and stop, respecting its own distance law[33m 1758[2mms[22m[39m
+[90mstdout[2m | tests/B16253/tape.test.ts[2m > [22m[2mtape.hiss: follows the purchased deck through carry, release and stop, respecting its own distance law
+[22m[39mtape.hiss R-L shares 3,8,13,22,30,35 [
+  [33m-0.646113643832033[39m,
+  [33m0.6461136463807409[39m,
+  [33m-0.646113644776164[39m,
+  [33m0.6461136415707052[39m,
+  [33m0.6461136471546592[39m,
+  [33m0.646113646109136[39m
+] distance ratio [33m0.5000000001561231[39m fixed SHA256 3cec5ccc28ab6976868c82bad36f7181ec45afee0c69dc2b0cf09d9551d708fb
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16253/tape.test.ts[2m > [22mtape.hiss: follows the purchased deck through carry, release and stop, respecting its own distance law[32m 269[2mms[22m[39m
+[90mstdout[2m | tests/B16253/tape.test.ts[2m > [22m[2mkeeps both attacks behind the radio static and uses the position at the deferred start
+[22m[39mdeferred sample starts [ [33m7200[39m, [33m7200[39m ] shares [33m0.6461136470717511[39m [33m-0.64611364429588[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16253/tape.test.ts[2m > [22mkeeps both attacks behind the radio static and uses the position at the deferred start[33m 917[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16253/tape.test.ts[2m > [22mseeks the current deck in pre-roll, rebinds on replacement only and keeps the clip interior[33m 390[2mms[22m[39m
+[90mstdout[2m | tests/B16253/tape.test.ts[2m > [22m[2mkeeps stationary stereo exactly, ignoring ambiguous, broken, absent and mismatched purchases
+[22m[39mstationary pair SHA256 63af23a44f5ab26d583c5fbc61bf59405f29f5bc5fe0ea150902c59c3c0fd526
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16253/tape.test.ts[2m > [22mkeeps stationary stereo exactly, ignoring ambiguous, broken, absent and mismatched purchases[33m 1774[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16253/tape.test.ts[2m > [22mnever borrows a trajectory for a button, generic source, wrong key or one-shot[33m 408[2mms[22m[39m
+[90mstdout[2m | tests/B16254/slide.test.ts[2m > [22m[2mpaid shop.flare: places the shipped 1.18 s piece at the drawn order, then leaves the landing silent
+[22m[39mrecorded [33m739[39m {
+  tick: [33m747[39m,
+  action: [32m'play'[39m,
+  id: [32m'shop.slide'[39m,
+  kind: [32m'sound'[39m,
+  at: [ [33m0[39m, [33m0.74[39m, [33m-0.39999999999999997[39m ],
+  source: [32m'Sal'[39m,
+  gain: [33m1[39m,
+  take: [33m1[39m,
+  rate: [33m1[39m,
+  loop: [33mfalse[39m,
+  key: [1mnull[22m,
+  offsetTicks: [33m0[39m,
+  fadeTicks: [33m0[39m
+}
+file {
+  file: [32m'public/audio/opus/sfx/shop.slide.2.ogg'[39m,
+  sha256: [32m'aae18fc12a34d03a270d77c29db76800fc13949129c311c0a6b7c47a9ab4f4ba'[39m,
+  by: [32m"the list's shipped file"[39m,
+  road: [32m'shipped'[39m,
+  why: [32m"the file the page fetches: the list's shipped file, in the first of the list's sets that has it; played whole"[39m,
+  cut: [1mnull[22m,
+  gainDb: [33m0[39m,
+  sourceSeconds: [33m1.18[39m,
+  seconds: [33m1.18[39m
+} 80 model middles [ [33m0.19101825004738598[39m, [33m0.859[39m, [33m-0.5248183287089299[39m ] [ [33m0.22434126941649526[39m, [33m0.8839135722898864[39m, [33m-0.13791535532779933[39m ] [ [33m0.25[39m, [33m0.759[39m, [33m0.16000000000000003[39m ] wrong positions incl tail [33m0[39m
+audible [33m69[39m outside bounds [33m0[39m [
+  {
+    n: [33m12[39m,
+    actual: [33m0.21301948688161104[39m,
+    fixed: [33m0[39m,
+    expected: [33m0.2118565086992199[39m
+  },
+  {
+    n: [33m49[39m,
+    actual: [33m0.3275439667965399[39m,
+    fixed: [33m0[39m,
+    expected: [33m0.32580003178657396[39m
+  },
+  {
+    n: [33m73[39m,
+    actual: [33m0.44405018026058485[39m,
+    fixed: [33m0[39m,
+    expected: [33m0.4425917812565851[39m
+  }
+] stereo 18f8e89345e555d8f2bcbfb9e7a7949eb890d5b5c743b3998fa62d0ecc84ee25 fixed e4aa536c56fbdef9e5a872088d91d2f9fcb30a93847a356718ebb82190351319
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16254/slide.test.ts[2m > [22mpaid shop.flare: places the shipped 1.18 s piece at the drawn order, then leaves the landing silent[33m 3770[2mms[22m[39m
+[90mstdout[2m | tests/B16254/slide.test.ts[2m > [22m[2mstationary delivery and Vince's actual down cue stay byte-identical to no trajectory
+[22m[39mstatic Sal f5b8d5589a3307bfb5704b364fd2a4cd066486ed43ecb0740acb79786ca24975 f5b8d5589a3307bfb5704b364fd2a4cd066486ed43ecb0740acb79786ca24975
+static [1mnull[22m 6e40b15759e0b2b484b69c9c93b1ea20dd25cdacbb29a119b52c14f1b1960efa 6e40b15759e0b2b484b69c9c93b1ea20dd25cdacbb29a119b52c14f1b1960efa
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16254/slide.test.ts[2m > [22mfreezes on interruption even if the same UID and path return, and never invents the start of a pre-roll[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16254/slide.test.ts[2m > [22mstationary delivery and Vince's actual down cue stay byte-identical to no trajectory[33m 732[2mms[22m[39m
+[90mstdout[2m | tests/B16247/slide.test.ts[2m > [22m[2mone live paid flare slide follows its first off-axis pose and the whole delivery, not Sal
+[22m[39m{"uid":"bought.1","since":748,"row":{"tick":747,"action":"play","id":"shop.slide","kind":"sound","at":[0,0.74,-0.39999999999999997],"source":"Sal","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},"first":{"tick":749,"point":[0.19101825004738598,0.859,-0.5248183287089299],"heard":[0.19101825004738598,0.859,-0.5248183287089299]},"middle":{"tick":788,"point":[0.22434126941649526,0.8839135722898864,-0.13791535532779936],"heard":[0.22434126941649526,0.8839135722898864,-0.13791535532779936]},"last":{"tick":828,"point":[0.25,0.759,0.16],"heard":[0.25,0.759,0.16]},"wrong":0}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16247/slide.test.ts[2m > [22mone live paid flare slide follows its first off-axis pose and the whole delivery, not Sal[33m 2026[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16247/slide.test.ts[2m > [22mdoes not follow an unrelated or ended order: bowl[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16247/slide.test.ts[2m > [22mdoes not follow an unrelated or ended order: stale[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16247/slide.test.ts[2m > [22mdoes not follow an unrelated or ended order: cancel[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16247/slide.test.ts[2m > [22mdoes not follow an unrelated or ended order: replace[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16247/slide.test.ts[2m > [22mdoes not follow an unrelated or ended order: missing[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16247/slide.test.ts[2m > [22mdoes not follow an unrelated or ended order: taken[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16247/slide.test.ts[2m > [22mdoes not follow an unrelated or ended order: away[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16247/slide.test.ts[2m > [22mdoes not follow an unrelated or ended order: over[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16247/slide.test.ts[2m > [22mdoes not follow an unrelated or ended order: delivered[32m 2[2mms[22m[39m
+[90mstdout[2m | tests/B16242/refund.test.ts
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[90mstdout[2m | tests/B16242/refund.test.ts[2m > [22m[2mone handling at the first visible refund hold, not the empty grab or the release
+[22m[39m{"take":4140,"leave":4340,"back":{"tick":4341,"hand":"Sal","to":"You","things":["stack.You.10","stack.You.12","stack.You.4","stack.You.6","stack.You.8"],"stacks":5},"since":4344,"grab":4360,"contacts":[["stack.You.10",{"tick":4373,"p":[-0.1461432666474923,0.7629999999999999,-0.012946924931824436],"release":4387}],["stack.You.12",{"tick":4373,"p":[-0.1461432666474923,0.7689999999999999,-0.012946924931824436],"release":4387}],["stack.You.4",{"tick":4373,"p":[-0.1461432666474923,0.7749999999999999,-0.012946924931824436],"release":4387}],["stack.You.6",{"tick":4373,"p":[-0.1461432666474923,0.7809999999999999,-0.012946924931824436],"release":4387}],["stack.You.8",{"tick":4373,"p":[-0.1461432666474923,0.7869999999999999,-0.012946924931824436],"release":4387}]],"lying":4401,"end":4502,"rows":[{"tick":4373,"action":"play","id":"money.handle","kind":"sound","at":[-0.1461432666474923,0.7629999999999999,-0.012946924931824436],"source":null,"gain":0.326772,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16242/refund.test.ts[2m > [22mone handling at the first visible refund hold, not the empty grab or the release[33m 6754[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16242/refund.test.ts[2m > [22mnormal change keeps its grab[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16242/refund.test.ts[2m > [22mno return, no handling[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16251/fold-guards.test.ts[2m > [22monly after the accepted X, the confirmed ten starts its normal path home[33m 332[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16251/fold-guards.test.ts[2m > [22mno fold return: no credit[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16251/fold-guards.test.ts[2m > [22mno fold return: no push[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16251/fold-guards.test.ts[2m > [22mno fold return: no refusal[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16251/fold-guards.test.ts[2m > [22mno fold return: later prompt[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16251/fold-guards.test.ts[2m > [22mno fold return: other fold[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16251/fold-guards.test.ts[2m > [22mno fold return: refused X[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16251/fold-guards.test.ts[2m > [22mno fold return: no X[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16251/fold-guards.test.ts[2m > [22mno fold return: left[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16251/fold-guards.test.ts[2m > [22mno fold return: right[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16251/fold-guards.test.ts[2m > [22mno fold return: new ID[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16251/fold-guards.test.ts[2m > [22mno fold return: stale reader[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16251/fold-guards.test.ts[2m > [22mno fold return: wrong count[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16251/fold-guards.test.ts[2m > [22mno fold return: unsettled[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16251/fold-guards.test.ts[2m > [22mno fold return: replaced[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16251/fold-guards.test.ts[2m > [22mno fold return: awake[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16251/fold-guards.test.ts[2m > [22mno fold return: pot[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16251/fold-guards.test.ts[2m > [22mno fold return: claimed[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16251/fold-guards.test.ts[2m > [22mno fold return: second stack[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16251/fold-guards.test.ts[2m > [22mno fold return: deal[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16251/fold-guards.test.ts[2m > [22mno fold return: stake[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16251/fold-guards.test.ts[2m > [22mno fold return: pay[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16242/cut.test.ts[2m > [22ma refund cut a tick before contact stays silent[32m 14[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m      Tests [22m [1m[32m47 passed[39m[22m[90m (47)[39m
+[2m   Start at [22m 11:13:11
+[2m   Duration [22m 89.38s[2m (transform 4.56s, setup 0ms, import 9.72s, tests 78.47s, environment 1ms)[22m
+
+2026-12-21T11:14:40,816357782+00:00
+
+real	1m32.166s
+user	1m59.050s
+sys	0m6.543s

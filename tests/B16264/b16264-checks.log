@@ -1,0 +1,32 @@
+bb8d190d1fb9e75cdea02b4c8dfb7ad86001c1fd
+1904ed23c3fde09c46b6f860d1833220b23519f3
+2026-12-21T11:12:51,451782252+00:00
+15
+17310371840
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+2026-12-21T11:13:02,055877903+00:00
+15
+17310367744
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs --check
+
+sound:played: src/sound/PLAYED.md is what the tool writes now (89 rows, 89 played today, 0 planned (RULED), 0 UNKNOWN; 549 files read).
+2026-12-21T11:13:03,902946044+00:00
+15
+17310367744
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs --shop-music --check
+
+sound:played --shop-music: src/sound/PLAYED-SHOP-MUSIC.md is what the tool writes now (49 rows; PLAYED 48, MADE, NOT PLAYED 0, PLAYED BY THE CODE, NO FILE 1, NOT MADE, NOT PLAYED 0; 9 sounds of the game's own played by a hook of the shop (8 of them by the shop's hooks alone; src/sound/PLAYED.md counts each as played); 13 hooks with no id read; 549 files read).
+cc3c7e1ce677094134ad4f2b0c96915cb3b90ebdd335fcdeb88c1b96737048c2  src/sound/PLAYED-SHOP-MUSIC.md
+6ee7fa107c2a5490bd1cb9d46f2ab55ecf7c377d15cf1d5162d31d68c5c2a66d  src/sound/PLAYED.md
+2026-12-21T11:13:06,500043172+00:00
+
+real	0m15.218s
+user	0m38.230s
+sys	0m4.919s
