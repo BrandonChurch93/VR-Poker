@@ -1,0 +1,67 @@
+Mon Dec 21 05:14:08 UTC 2026
+
+> vr-poker@0.0.0 test
+> vitest run --project unit --maxWorkers=1 --retry=0 tests/B15612/context-gap.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B15606[39m
+
+[90mstdout[2m | tests/B15612/context-gap.test.ts[2m > [22m[2mno loss: desktop context and outstanding fence
+[22m[39m{"scenario":"no loss","first":{"tick":9,"fences":2,"polls":[1],"releases":[1]},"fences":[{"id":1,"generation":0},{"id":2,"generation":0},{"id":3,"generation":0},{"id":4,"generation":0},{"id":5,"generation":0}],"polls":[1,2,3,4,4],"releases":[1,2,3,4],"stamps":[17,34,214,334,351,531,565],"finalTick":16}
+
+[90mstdout[2m | tests/B15612/context-gap.test.ts[2m > [22m[2mcallback during loss: desktop context and outstanding fence
+[22m[39m{"scenario":"callback during loss","first":{"tick":5,"fences":1,"polls":[],"releases":[]},"fences":[{"id":1,"generation":0},{"id":2,"generation":1},{"id":3,"generation":1}],"polls":[2,2],"releases":[2],"stamps":[17,34,214,334,351,531,565],"finalTick":12}
+
+[90mstdout[2m | tests/B15612/context-gap.test.ts[2m > [22m[2mbetween callbacks: desktop context and outstanding fence
+[22m[39m{"scenario":"between callbacks","first":{"tick":9,"fences":2,"polls":[1],"releases":[1]},"fences":[{"id":1,"generation":0},{"id":2,"generation":1},{"id":3,"generation":1},{"id":4,"generation":1},{"id":5,"generation":1}],"polls":[1,2,3,4,4],"releases":[1,2,3,4],"stamps":[17,34,214,334,351,531,565],"finalTick":16}
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/B15612/context-gap.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 2847[2mms[22m[39m
+   [33m[2m✓[22m[39m no loss: desktop context and outstanding fence [33m 2624[2mms[22m[39m
+   [32m✓[39m callback during loss: desktop context and outstanding fence[32m 132[2mms[22m[39m
+[31m   [31m×[31m between callbacks: desktop context and outstanding fence[39m[32m 90[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15612/context-gap.test.ts[2m > [22mbetween callbacks: desktop context and outstanding fence
+[31m[1mAssertionError[22m: expected { tick: 9, fences: 2, …(2) } to deeply equal { tick: 5, fences: 1, polls: [], …(1) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "fences": 1,[39m
+[32m-   "polls": [],[39m
+[32m-   "releases": [],[39m
+[32m-   "tick": 5,[39m
+[31m+   "fences": 2,[39m
+[31m+   "polls": [[39m
+[31m+     1,[39m
+[31m+   ],[39m
+[31m+   "releases": [[39m
+[31m+     1,[39m
+[31m+   ],[39m
+[31m+   "tick": 9,[39m
+[2m  }[22m
+
+[36m [2m❯[22m tests/B15612/context-gap.test.ts:[2m119:17[22m[39m
+    [90m117|[39m   [34mexpect[39m(gl[33m.[39mreadPixels)[33m.[39mnot[33m.[39m[34mtoHaveBeenCalled[39m()[33m;[39m
+    [90m118|[39m   console.log(JSON.stringify({ scenario, first, fences, polls, release…
+    [90m119|[39m   [34mexpect[39m(first)[33m.[39m[34mtoEqual[39m(outage
+    [90m   |[39m                 [31m^[39m
+    [90m120|[39m     [33m?[39m { tick[33m:[39m [34m5[39m[33m,[39m fences[33m:[39m [34m1[39m[33m,[39m polls[33m:[39m [][33m,[39m releases[33m:[39m [] }
+    [90m121|[39m     [33m:[39m { tick[33m:[39m [34m9[39m[33m,[39m fences[33m:[39m [34m2[39m[33m,[39m polls[33m:[39m [[34m1[39m][33m,[39m releases[33m:[39m [[34m1[39m] })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 05:14:12
+[2m   Duration [22m 9.43s[2m (transform 5.34s, setup 0ms, import 6.31s, tests 2.85s, environment 0ms)[22m
+
+
+real	0m13.231s
+user	0m9.270s
+sys	0m1.239s
+Mon Dec 21 05:14:22 UTC 2026
+exit=1
