@@ -1,0 +1,44 @@
+
+ RUN  v4.1.12 /tmp/b15491/run
+
+stdout | tests/B15731/support.test.ts > Vince releases the paid whiskey on the side it left the hand on, without driving it through play
+B15731 {"paid":["whiskey_bottle"],"since":1391,"away":3753,"atReturn":5145,"heldPose":{"up":[0.9693976574081737,-0.1560511179039552,-0.18951577879551507],"tip":false,"half":0.14,"p":[-0.5946991,1.2926008,0.1004235],"v":[0,0,0],"where":"hand","held":"left","asleep":false,"volume":0.5179999999999998},"ordinary":{"up":[0.9693976574081737,-0.1560511179039552,-0.18951577879551507],"tip":true,"half":0.046,"p":[-0.5946991,1.2926008,0.1004235],"v":[0.8101042226195452,0,0.6797581544152174],"where":"air","held":null,"asleep":false,"volume":0.5179999999999998},"bought":{"up":[0.9693976574081737,-0.1560511179039552,-0.18951577879551507],"tip":false,"half":0.14,"p":[-0.18,0.771,0.02],"v":[0.8101042226195452,0,0.6797581544152174],"where":"air","held":null,"asleep":false,"volume":0.5179999999999998},"expectedSpeed":1.0444359573264133,"first":{"tick":5145,"up":[0.9693976574081737,-0.1560511179039552,-0.18951577879551507],"tip":false,"half":0.14,"p":[-0.1672810646216531,0.8807999999999999,0.030672453984938525],"v":[0.7474800893945688,0,0.6272102673233428],"where":"table","held":null,"asleep":false,"volume":0.5169999999999998,"support":0.7407999999999999,"height":0.14,"speed":0.9757659573264132},"firstClear":{"tick":5176,"up":[0.9693976574081737,-0.1560511179039552,-0.18951577879551507],"tip":false,"half":0.14,"p":[-0.18380160092273146,0.88,0.0007335859469709885],"v":[-0.21213203435596378,0,-0.21213203435596473],"where":"table","held":null,"asleep":false,"volume":0.48599999999999977,"support":0.74,"height":0.14,"speed":0.3},"settled":{"tick":5182,"up":[0,1,0],"tip":false,"half":0.14,"p":[-0.1856375581048405,0.88,-0.0011023712351380804],"v":[0,0,0],"where":"table","held":null,"asleep":true,"volume":0.48099999999999976,"support":0.74,"height":0.14,"speed":0},"last":{"tick":5193,"up":[0,1,0],"tip":false,"half":0.14,"p":[-0.1856375581048405,0.88,-0.0011023712351380804],"v":[0,0,0],"where":"table","held":null,"asleep":true,"volume":0.48099999999999976,"support":0.74,"height":0.14,"speed":0},"quiet":12,"moving":37,"dripping":37,"peakError":0,"peakLoss":0.0010000000000000009,"out":0.037000000000000026,"maxR":0.1856408311807187,"impacts":[],"displaced":[],"errors":["release side flag","release half-height","side drag","side retained","clear support thickness","settled thickness and pose","metered continued spill"]}
+
+ ❯ |unit| tests/B15731/support.test.ts (1 test | 1 failed) 14390ms
+   × Vince releases the paid whiskey on the side it left the hand on, without driving it through play 14389ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B15731/support.test.ts > Vince releases the paid whiskey on the side it left the hand on, without driving it through play
+AssertionError: expected [ 'release side flag', …(6) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "release side flag",
++   "release half-height",
++   "side drag",
++   "side retained",
++   "clear support thickness",
++   "settled thickness and pose",
++   "metered continued spill",
++ ]
+
+ ❯ tests/B15731/support.test.ts:172:23
+    170|     bought: pose(bought), expectedSpeed, first, firstClear, settled, l…
+    171|     peakError, peakLoss, out, maxR, impacts, displaced: [...displaced]…
+    172|   expect([...errors]).toEqual([]);
+       |                       ^
+    173| }, 40_000);
+    174|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  06:06:29
+   Duration  18.62s (transform 3.23s, setup 0ms, import 4.07s, tests 14.39s, environment 0ms)
+
