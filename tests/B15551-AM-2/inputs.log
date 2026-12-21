@@ -1,0 +1,12 @@
+12://   import { readTheList } from "../src/sound/testing/listread";
+vite.config.ts:100:      const onDisk = readFileSync(new URL("./config/showcase.json", import.meta.url), "utf8");
+src/ui/faceview.ts:52:const found = import.meta.glob("../faces/viewer.ts") as Record<string, () => Promise<unknown>>;
+src/scenes/men/siplooks.tool.ts:40:  const T = fileURLToPath(new URL("../..", import.meta.url)).replace(/\/$/, "");
+src/scenes/men/sipyaw.tool.ts:60:  const T = fileURLToPath(new URL("../..", import.meta.url)).replace(/\/$/, "");
+src/scenes/men/sipmix.tool.ts:44:  const T = fileURLToPath(new URL("../..", import.meta.url)).replace(/\/$/, "");
+## agent/night_flow_engineer-b15551-am-2
+07407f1fb72edb3dec3e65ab376cb0af391e1955
+6c25de769dbfb4a28097a34f36cf35c9d8f8ad16
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9655980032 16471822336  37% /
+2026-12-21T04:47:36,479470605+00:00

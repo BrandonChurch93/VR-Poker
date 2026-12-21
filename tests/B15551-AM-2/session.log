@@ -1,0 +1,54 @@
+## agent/night_flow_engineer-b15551-am-2
+07407f1fb72edb3dec3e65ab376cb0af391e1955
+6c25de769dbfb4a28097a34f36cf35c9d8f8ad16
+2fb2084325d3d290102f5b715d45ab35b1020eef
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9655980032 16471822336  37% /
+2026-12-20 21:47:54.39720877 MST
+
+> vr-poker@0.0.0 test
+> vitest run --project browser --maxWorkers=1 tests/room.shaders.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/B15551-AM-2
+
+stdout | tests/room.shaders.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn
+[room.shaders] tier=rough compiled=142 linked=71 shaderErrors=0 consoleShaderErrors=0 wallRgb=[117,84,60] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls and a developed photo drawn
+[room.shaders] tier=film compiled=216 linked=108 shaderErrors=0 consoleShaderErrors=0 wallRgb=[116,83,59] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ ✓ |browser| tests/room.shaders.test.ts (2 tests) 202733ms
+     ✓ compiles and links every rough room program with walls and a developed photo drawn  29573ms
+     ✓ compiles and links every film room program with walls and a developed photo drawn  173156ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  04:47:56
+   Duration  209.32s (transform 3.06s, setup 0ms, import 6.40s, tests 202.73s, environment 0ms)
+
+exit=0
+2026-12-20 21:51:25.726675266 MST
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9663057920 16464744448  37% /
+## agent/night_flow_engineer-b15551-am-2
+b919eb9d1a1b027f58f9fe5edf356ccd915f597d70dadd94dfc836f481a0bb2c  ../out/B15551-AM-2/stock.log

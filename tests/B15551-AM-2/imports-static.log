@@ -1,0 +1,147 @@
+{
+  files: 2731,
+  relativeImports: 18886,
+  reachableFiles: 533,
+  missingReachable: 1,
+  dynamicReachable: [],
+  missingAll: 230
+}
+missing within target [
+  [ 'src/sound/testing/listread.ts', '../src/sound/testing/listread' ]
+] outside target [
+  [
+    'tests/B15184/beer.test.ts',
+    '../../pipeline/look/bench/hands_tools/hold_fit'
+  ],
+  [
+    'tests/faces.adjacent-closure-lips-gap.test.ts',
+    '../pipeline/faces/lips_gap'
+  ],
+  [
+    'tests/faces.backed22.test.ts',
+    '../kit/notes/third_reader/backed22'
+  ],
+  [
+    'tests/faces.c621-breath.test.ts',
+    '../pipeline/faces/lib/wav.mjs'
+  ],
+  [
+    'tests/faces.closure-lips-gap.test.ts',
+    '../pipeline/faces/lips_gap'
+  ],
+  [
+    'tests/faces.diphthong-lips-gap.test.ts',
+    '../pipeline/faces/lips_gap'
+  ],
+  [ 'tests/faces.lead-lips-gap.test.ts', '../pipeline/faces/lips_gap' ],
+  [
+    'tests/faces.lips-gap-rest-sort.test.ts',
+    '../pipeline/faces/lips_gap'
+  ],
+  [
+    'tests/faces.narrow-vowel-glide-lips-gap.test.ts',
+    '../pipeline/faces/lips_gap'
+  ],
+  [
+    'tests/faces.wordless-syllables.test.ts',
+    '../pipeline/sound/lib/words.mjs'
+  ],
+  [
+    'tests/hands.bowl-rim.test.ts',
+    '../pipeline/look/bench/hands_tools/hold_fit'
+  ],
+  [
+    'tests/hands.cigar.test.ts',
+    '../pipeline/look/bench/hands_tools/card_fit'
+  ],
+  [
+    'tests/hands.cigar.test.ts',
+    '../pipeline/look/bench/hands_tools/hold_fit'
+  ],
+  [
+    'tests/hands.fan-hold.test.ts',
+    '../pipeline/look/bench/hands_tools/hold_fit'
+  ],
+  [
+    'tests/hands.fan-spots.test.ts',
+    '../pipeline/look/bench/hands_tools/hold_fit'
+  ],
+  [
+    'tests/hands.fan-thumb.test.ts',
+    '../pipeline/look/bench/hands_tools/hold_fit'
+  ],
+  [
+    'tests/hands.fan-turn.test.ts',
+    '../pipeline/look/bench/hands_tools/hold_fit'
+  ],
+  [
+    'tests/hands.house-card.test.ts',
+    '../pipeline/look/bench/hands_tools/card_fit'
+  ],
+  [
+    'tests/hands.house-card.test.ts',
+    '../pipeline/look/bench/hands_tools/hold_fit'
+  ],
+  [
+    'tests/hands.lamp-chain.test.ts',
+    '../pipeline/look/bench/hands_tools/hold_fit'
+  ]
+]
+non-code inputs [
+  'config/showcase.json',
+  'config/look.json',
+  'src/hands/mouse-keys.json',
+  'sound/sounds.json',
+  'src/sound/ranked.json',
+  'src/faces/strand-tile.json',
+  'src/faces/heads.own.json',
+  'audio/FORMAT.json',
+  'script/lines.json',
+  'script/moments.json',
+  'script/shop_events.json',
+  'src/scenes/sal/built/places.json',
+  'src/scenes/sal/built/seconds.json',
+  'src/scenes/sal/built/cigar.json',
+  'src/scenes/sal/built/glass.json',
+  'src/scenes/table/pot-heap.json',
+  'src/talk/starting-rules.json',
+  'src/scenes/men/laughbeats.json',
+  'src/scenes/vince/built/seconds.json',
+  'src/scenes/vince/built/arms.json',
+  'pipeline/blender/sal/sal.json',
+  'pipeline/heads/vince/presets.json',
+  'src/scenes/sal/built/headsteps.json',
+  'src/scenes/men/lips.measured.json',
+  'src/scenes/donnie/built/arms.json',
+  'src/scenes/donnie/built/head.json',
+  'src/scenes/donnie/built/seconds.json',
+  'src/faces/hair.regions.json',
+  'src/scenes/donnie/built/glass.json',
+  'src/scenes/vince/built/glass.json',
+  'src/scenes/table/glasshold.donnie.json',
+  'src/scenes/table/glasshold.sal.json',
+  'src/scenes/table/glasshold.vince.json',
+  'src/scenes/vince/built/head.json',
+  'src/scenes/table/fanhold.donnie.json',
+  'src/scenes/table/fanhold.salarm.json',
+  'src/scenes/table/fanhold.salfingers.json',
+  'src/scenes/table/fanhold.sal.json',
+  'src/scenes/table/fanhold.salturn.json',
+  'src/scenes/table/fanhold.vince.json',
+  'src/scenes/table/fanhold.vincearm.json',
+  'src/scenes/table/serve-places.json',
+  'src/scenes/table/serve-ahead.json',
+  'src/scenes/sal/built/puff.json',
+  'src/scenes/sal/built/record.seated.film.json',
+  'src/scenes/sal/built/handskin.json',
+  'src/core/required-keys.json',
+  'src/capture/studies/names.json',
+  'pipeline/blender/sal/body.json',
+  'pipeline/blender/vince/body.json',
+  'pipeline/blender/donnie/body.json',
+  'src/scenes/donnie/built/own.json',
+  'src/scenes/vince/built/own.json',
+  'src/shop/hairmap.json',
+  'src/shop/type/Lekton-Bold.ttf',
+  'src/shop/type/PermanentMarker-Regular.ttf'
+]
