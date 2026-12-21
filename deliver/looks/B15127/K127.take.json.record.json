@@ -1,0 +1,22 @@
+{
+  "made": "Dec 20, 2026, 6:56 PM MT",
+  "agent": "film_commit_referee",
+  "commit": "12ae871",
+  "configSha256": "3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "take",
+  "preset": "hand.whole",
+  "seed": 1987,
+  "ticks": 6840,
+  "bytes": 104506792,
+  "takeSha256": "3396fc3c3fd903bc04dae26a67fe9c7924cc9be36d8657c0b5980d3d28c35b39"
+}

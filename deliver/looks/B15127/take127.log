@@ -1,0 +1,10 @@
+
+> vr-poker@0.0.0 take
+> node tools/take.mjs --preset hand.whole --seed 1987 --out ../K127.take.json
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+Take: ../K127.take.json
+Preset hand.whole, seed 1987, 6840 ticks, 104,506,792 characters, made in 21.7 s with the page load.
+sha256 3396fc3c3fd903bc04dae26a67fe9c7924cc9be36d8657c0b5980d3d28c35b39

@@ -1,0 +1,157 @@
+[
+  {
+    "takeTick": 3975,
+    "nightTick": 6053,
+    "stage": "draw",
+    "left": "card.3",
+    "right": "fan.You",
+    "card": {
+      "id": "card.3",
+      "p": [
+        0.190270099788057,
+        1.0651257960083673,
+        0.5715374986120372
+      ],
+      "where": "hand",
+      "heldBy": "left",
+      "rank": 2,
+      "suit": "s",
+      "faceUp": false
+    },
+    "events": []
+  },
+  {
+    "takeTick": 4068,
+    "nightTick": 6146,
+    "stage": "draw",
+    "left": "card.3",
+    "right": "fan.You",
+    "card": {
+      "id": "card.3",
+      "p": [
+        -0.07000000240161335,
+        0.7484012022119436,
+        0.08499999912249442
+      ],
+      "where": "hand",
+      "heldBy": "left",
+      "rank": 2,
+      "suit": "s",
+      "faceUp": false
+    },
+    "events": []
+  },
+  {
+    "takeTick": 4069,
+    "nightTick": 6147,
+    "stage": "draw",
+    "left": null,
+    "right": "fan.You",
+    "card": {
+      "id": "card.3",
+      "p": [
+        -0.07000000240161335,
+        0.7464116797119437,
+        0.08499999912249442
+      ],
+      "where": "air",
+      "heldBy": null,
+      "rank": 2,
+      "suit": "s",
+      "faceUp": false
+    },
+    "events": []
+  },
+  {
+    "takeTick": 4072,
+    "nightTick": 6150,
+    "stage": "draw",
+    "left": null,
+    "right": "fan.You",
+    "card": {
+      "id": "card.3",
+      "p": [
+        -0.07692909889544798,
+        0.7409499999999999,
+        0.08212987337975626
+      ],
+      "where": "table",
+      "heldBy": null,
+      "rank": 2,
+      "suit": "s",
+      "faceUp": false
+    },
+    "events": []
+  },
+  {
+    "takeTick": 4173,
+    "nightTick": 6251,
+    "stage": "draw",
+    "left": null,
+    "right": "fan.You",
+    "card": {
+      "id": "card.3",
+      "p": [
+        -0.09588938051236663,
+        0.74015,
+        0.07427626758761526
+      ],
+      "where": "table",
+      "heldBy": null,
+      "rank": 2,
+      "suit": "s",
+      "faceUp": false
+    },
+    "events": [
+      {
+        "kind": "cards_swapped",
+        "seat": "You",
+        "count": 1,
+        "why": null,
+        "tick": 6250,
+        "hand": 1
+      },
+      {
+        "kind": "draw_turn_started",
+        "seat": "Vince",
+        "tick": 6250,
+        "hand": 1
+      }
+    ]
+  },
+  {
+    "takeTick": 4185,
+    "nightTick": 6263,
+    "stage": "draw",
+    "left": null,
+    "right": "fan.You",
+    "card": {
+      "id": "card.3",
+      "p": [
+        0.030524474476202865,
+        0.74015,
+        -0.07800618422834295
+      ],
+      "where": "air",
+      "heldBy": null,
+      "rank": 2,
+      "suit": "s",
+      "faceUp": false
+    },
+    "events": [
+      {
+        "kind": "line_said",
+        "tick": 6262,
+        "hand": 1,
+        "line": {
+          "speaker": "Sal",
+          "lineId": "A5.26",
+          "words": "One for the new guy.",
+          "why": "A5.m05 (The draw: Your cards), set off by draw.swap",
+          "momentId": "A5.m05",
+          "startTick": 6262
+        }
+      }
+    ]
+  }
+]

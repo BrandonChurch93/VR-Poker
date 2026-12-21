@@ -1,0 +1,12 @@
+
+> vr-poker@0.0.0 still
+> node tools/still.mjs --view hands.seat --tier film --format seatStill --preset hand.whole --seed 1987 --frame 2034 --out ../VR Poker - B15127 At discard - 2720x1530.png
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+Still: ../VR Poker - B15127 At discard - 2720x1530.png
+View hands.seat, frame 2034 of take hand.whole (seed 1987, take 3396fc3c3fd9), tier film (16 samples), 2720x1530.
+Loaded in 8.8 s, drawn in 202.06 s. One sample: 1,696,699 triangles in 286 draws. Built: the page gave no count for this scene (the game's scene gives none; only the Phase 0 test scene does).
+Face shapes: the page named none for this scene (the game's scene names none; only the Phase 0 test scene does).
+Men: Sal built (film), Vince built (film), Donnie built (film). Stand-ins: the build had no register, so the count is the page's flags alone; 0 flagged on this page; 0 in all.
