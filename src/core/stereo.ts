@@ -6,7 +6,7 @@ type View = NonNullable<XRViewerLike["views"]>[number];
 
 // poseFromXR is intentionally tolerant for hands and captions. An invalid
 // rotation repaired to identity is not, however, an observation of the room.
-function rigid(raw: XRViewerLike): Pose | null {
+export function rigid(raw: XRViewerLike): Pose | null {
   const q = raw?.transform?.orientation;
   if (!q || ![q.x, q.y, q.z, q.w].every(Number.isFinite) ||
       Math.abs(Math.hypot(q.x, q.y, q.z, q.w) - 1) > 1e-5) return null;

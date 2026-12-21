@@ -19,7 +19,7 @@ import { controllerHand } from "../hands/sources/controllers";
 import { handsTuning } from "../hands/tuning";
 import { poseFromXR, jointsFromXR, trackedHand, type XRFrameLike, type XRHandLike } from "../hands/sources/tracked";
 import { commonField } from "./eyes";
-import { stereoSample } from "./stereo";
+import { rigid, stereoSample } from "./stereo";
 
 export const HEADSET_MODE = "immersive-vr";
 /**
@@ -104,6 +104,10 @@ export interface HeadsetHand {
 export interface HeadsetFrame {
   /** The viewer's pose; null when the headset gave none this frame (the last one is kept). */
   head: Pose | null;
+  /** A repaired orientation still gives a display pose, not proof of a watch press. */
+  viewerUnavailable?: true;
+  /** Session-local count of missed viewers, including callbacks between two ticks. */
+  viewerGapSerial?: number;
   headsetField?: Inputs["headsetField"];
   /** Raw room evidence only. The session must also establish the previous draw. */
   stereo?: ReturnType<typeof stereoSample>;
@@ -153,6 +157,7 @@ export const headsetSource = (read: (tick: number, world: Readonly<World>) => He
       const f = read(tick, world) ?? { head: null, left: noHeadsetHand(), right: noHeadsetHand() };
       const field = f.headsetField ?? last.headsetField;
       last = { tick, head: f.head ?? last.head, stereoView: null, hands: { left: sample("left", f.left, world), right: sample("right", f.right, world) }, presses: [] };
+      if (!f.head || f.viewerUnavailable) last.xrViewerGap = true;
       if (field) last.headsetField = field;
       return last;
     },
@@ -175,8 +180,10 @@ export interface XRHeadsetFrameLike extends XRFrameLike {
 /** One frame of the headset in a space: the head, and for each hand its joints or its controller. */
 export const readHeadsetFrame = (frame: XRHeadsetFrameLike, sources: Iterable<XRInputSourceLike>, space: unknown): HeadsetFrame => {
   const viewer = frame?.getViewerPose?.(space);
-  const head = poseFromXR(viewer);
+  const observed = viewer && rigid(viewer);
+  const head = observed ?? poseFromXR(viewer);
   const out: HeadsetFrame = { head, stereo: stereoSample(viewer), left: noHeadsetHand(), right: noHeadsetHand() };
+  if (!observed) out.viewerUnavailable = true;
   const field = head && commonField(head, viewer?.views);
   if (field) out.headsetField = field;
   for (const source of sources) {

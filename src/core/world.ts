@@ -112,6 +112,8 @@ export interface Inputs {
   tick: number;
   /** Only the untracked break from a live headset to desktop. A fade may reuse this sample later. */
   xrHandoverAt?: number;
+  /** A missing or invalid XR viewer on this sample or since the last tick. Not a hand loss. */
+  xrViewerGap?: true;
   /** The player's head (the eyes), in room space. */
   head: Pose;
   /** Only present when the headset has supplied its projection. Never a browser object. */

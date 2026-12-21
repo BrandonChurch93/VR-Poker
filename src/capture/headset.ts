@@ -24,16 +24,25 @@ import type { Inputs, InputSource, Pose, StereoSample, StereoView, World } from 
 export const sessionInputs = (live: InputSource & { observe?(tick: number, world: Readonly<World>): void }, latest: () => HeadsetFrame | null) => {
   let interrupted: Inputs | null = null;
   let firstXR = true;
+  let seenGap = 0;
   return {
     get name() { return live.name; },
     endSession(last: Inputs | null) {
       interrupted = last;
       firstXR = true;
+      seenGap = 0;
     },
     at(tick: number, world: Readonly<World>): Inputs {
       if (!interrupted) {
-        const next = live.at(tick, world);
-        if (!firstXR || !latest()) return next;
+        const sample = live.at(tick, world);
+        // Only the live tick acknowledges a gap. Reading latest(), observing a
+        // session break or submitting a picture must not consume it.
+        const frame = latest();
+        if (!frame) return sample;
+        const serial = frame.viewerGapSerial ?? 0;
+        const next: Inputs = serial !== seenGap ? { ...sample, xrViewerGap: true } : sample;
+        seenGap = serial;
+        if (!firstXR) return next;
         firstXR = false;
         // Mouse ticks before the first XR pose do not count as an open hand.
         // Only a hand that arrives shut needs the normal lost-hand latch:
@@ -192,6 +201,7 @@ export const startHeadsetSession = async (o: { xr: XRLike; renderer: THREE.WebGL
   let room: XRReferenceSpace | null = null;
   let seat: Pose | null = null;
   let latest: HeadsetFrame | null = null;
+  let viewerGapSerial = 0;
   let frames = 0;
   let seated = 0;
   // B8022 (b): "Set my seat again" asked for and not yet done. The press lasts one tick; a frame in which the
@@ -237,6 +247,10 @@ export const startHeadsetSession = async (o: { xr: XRLike; renderer: THREE.WebGL
         fresh = true;
       }
       latest = readHeadsetFrame(frame, Array.from(session.inputSources) as unknown as XRInputSourceLike[], room);
+      // A callback can advance zero ticks. Keep the break across newer poses,
+      // independently of whether the renderer had both eye projections.
+      if (!fresh && latest.viewerUnavailable) viewerGapSerial++;
+      if (viewerGapSerial) latest.viewerGapSerial = viewerGapSerial;
       active = given as XRFrame;
       if (fresh || !latest.stereo || !inFrame()) discardView();
       return !fresh;
