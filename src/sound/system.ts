@@ -515,7 +515,7 @@ const stepGame = (world: World, ctx: Ctx) => {
       sounding(world, ctx, { id: "cards.flip", source: "seat:You", force: TUNING.plainForce });
       continue;
     }
-    const s = soundOfHappening(e);
+    const s = atPushedStack(world, e, soundOfHappening(e));
     // The player's knock that the game takes as his move already sounded where his knuckles landed (HAND_KNOCK,
     // src/sound/things.ts): one knock, one sound. A move with no hand in it (a key, a script) sounds here as before.
     if (s && s.id === HAND_KNOCK.id && s.source === "seat:You" && handKnockHeard(world, ctx.clock.tickHz)) continue;
@@ -907,3 +907,28 @@ export const createSoundSystem = (options: SoundSystemOptions = {}): System => (
     stepTalk(world, ctx, tick);
   },
 });
+
+// Keep the game's tick and seat (a thing source would ride the tape bus). Only a lone,
+// already shown payment proves which stack the man starts from. Never follow it to the pot.
+const atPushedStack = (world: World, e: GameEvent, s: ReturnType<typeof soundOfHappening>) => {
+  if (!s || (e.kind !== "ante_paid" && e.kind !== "move") || e.stacks !== 1 || e.tick !== world.tick) return s;
+  if (e.seat === "You" || !MEN.some((man) => man === e.seat) || s.source !== `seat:${e.seat}`) return s;
+  if (e.kind === "move" && (e.stacksSlidBack !== 0 || !["bet", "call", "raise"].includes(e.move))) return s;
+  const batch = world.game.happenings;
+  const early = world.things.shownEarly;
+  const first = world.tick + 1;
+  if (early?.tick !== first || early.n !== 1 || batch[0] !== e || batch.slice(1).some((h) => h.kind !== "turn_started")) return s;
+
+  const list = world.things.list;
+  const matches = list.filter((t) => t.kind === "stack" && t.data.mvFirst === first && t.data.mvSeat === e.seat);
+  const stack = matches[0];
+  if (matches.length !== 1 || !stack || !stack.id || list.some((t) => t !== stack && t.id === stack.id)) return s;
+  if (stack.where !== "air" || stack.owner !== null || stack.heldBy !== null) return s;
+  const d = stack.data;
+  if (d.mvKind !== (e.kind === "ante_paid" ? "ante" : e.move) || d.mvNth !== 0 || d.mvOf !== 1) return s;
+  if (d.spot !== "pot" || d.path !== true || d.pathT0 !== first || d.potWait !== undefined) return s;
+  if (d.mvFromHand !== undefined || d.mvOwn !== undefined || d.mvHold !== undefined || d.mvQueued !== undefined || d.mvWaitOut !== undefined) return s;
+  const [x, y, z] = stack.p;
+  if (![x, y, z].every(Number.isFinite) || x !== d.mvFx || y !== d.mvFy || z !== d.mvFz) return s;
+  return { ...s, at: [x, y, z] as [number, number, number] };
+};
