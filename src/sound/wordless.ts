@@ -9,6 +9,8 @@ export type { Acceptance } from "./gesture-approval";
 import { sirenStartTick } from "../talk/system";
 import { finiteMouth } from "./line-mouth";
 import type { Manifest } from "./manifest";
+import type { FirstSpeech } from "../talk/engine";
+import { speechReserved } from "./wordless-reservation";
 
 // Make no reader at all for the current game. The loader owns readiness;
 // asking for a buffer would reprioritise it. No want, demand or late start.
@@ -66,7 +68,7 @@ export function liveGestures(list: Manifest, c: ShowcaseConfig, loaded: (id: str
     hit = w.men.Donnie.startledAt === w.tick && publishedHit !== w.tick &&
       w.things.happened.some(e => e.what === "hit" && e.on === "Donnie") ? w.tick : -1;
   }
-  function read(w: Readonly<World>, open: boolean): SoundEvent | undefined {
+  function read(w: Readonly<World>, open: boolean, vetoes?: readonly FirstSpeech[]): SoundEvent | undefined {
     const pending = offered;
     offered = undefined;
     const log = w.sound.events, t = w.tick, last = seen.get(log);
@@ -96,6 +98,7 @@ export function liveGestures(list: Manifest, c: ShowcaseConfig, loaded: (id: str
     if (pending && !pending.claimed && !pending.published && pending.world === w && pending.log === log && last === t &&
         pending.original.tick + 1 === t && log.length === pending.index + 1 && log[pending.index] === pending.row &&
         current(w, pending.act, pending.row) &&
+        !speechReserved(w, pending.act.man, c, vetoes) &&
         allowed.some(a => a.id + "." + a.cut === pending.alias && matches(list, a)) && loaded(pending.act.id)) {
       offered = { ...pending, published: pending.row };
       return pending.row;
@@ -112,7 +115,7 @@ export function liveGestures(list: Manifest, c: ShowcaseConfig, loaded: (id: str
       if (a.id === "F1.42" && stepped && !impact) continue;
       const onset = a.id === "F1.42" && stepped ? t - 1 : t;
       const act = gesturesAt(w, a.man, c).find(g => g.id === a.id && g.since === onset);
-      if (!act) continue;
+      if (!act || speechReserved(w, act.man, c, vetoes)) continue;
       if (!matches(list, a) || !loaded(a.id)) continue;
       const row: SoundEvent = { id: a.id, action: "play", kind: "line", loop: false, tick: t - 1, take: 0, gain: 1,
         rate: 1, fadeTicks: 0, offsetTicks: 0, key: "gesture:" + a.man, source: a.man + ".mouth",
@@ -132,6 +135,7 @@ export function liveGestures(list: Manifest, c: ShowcaseConfig, loaded: (id: str
     const p = offered.original;
     const changed = row.source !== p.source || row.key !== p.key;
     if (offered.world !== w || offered.log !== w.sound.events || p.tick + 1 !== w.tick ||
+        speechReserved(w, offered.act.man, c) ||
         (changed && offered.published) || row.id !== p.id || row.tick !== p.tick || row.kind !== p.kind ||
         row.action !== p.action || row.loop !== p.loop || row.silent || row.atWord || row.gain !== p.gain ||
         row.rate !== p.rate || row.take !== p.take || row.fadeTicks !== p.fadeTicks || row.offsetTicks !== p.offsetTicks ||

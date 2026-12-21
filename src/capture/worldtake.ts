@@ -8,6 +8,8 @@ import { createEngine, type Engine } from "../core/engine";
 import { cleanScript, scriptedSource, type ScriptRow } from "../core/inputs";
 import { createRandom } from "../core/random";
 import { makeSystems, type SystemSet } from "../core/systems";
+import { firstSpeech } from "../talk/system";
+import type { FirstSpeech } from "../talk/engine";
 import { clockNumbers } from "../core/config";
 import type { ClockNumbers } from "../core/tick";
 import { WRISTS_BEFORE, keepWrists, type Mode, type SoundEvent, type WristsAt, type World } from "../core/world";
@@ -235,6 +237,8 @@ export interface WorldTake {
   sound: SoundEvent[];
   /** [ticks into the take, how many of `sound` had been written by then], written only when it changed. */
   soundCount: [number, number][];
+  /** Private diagnostic only. Inclusive local state ranges, absolute speech ticks. */
+  speechReservations?: [number, number, FirstSpeech[]][];
   /** Ticks into the take on which something was thrown, dropped, knocked or broken: where a still is wanted. */
   disturbances: { tick: number; what: string }[];
   /** The systems that were stand-ins when the take was made, by name. */
@@ -242,6 +246,8 @@ export interface WorldTake {
 }
 
 export interface TakeOptions extends NightOptions {
+  /** Opt in to read-only private reaction veto evidence. Not a world slice. */
+  recordSpeechReservations?: boolean;
   /** How many ticks; left out, the preset's seconds. */
   ticks?: number;
 }
@@ -262,9 +268,16 @@ export const makeWorldTake = (o: TakeOptions = {}): WorldTake => {
   const slices = Object.fromEntries(TAKE_SLICES.map((s) => [s, [] as [number, unknown][]])) as WorldTake["slices"];
   const last: Partial<Record<TakeSlice, string>> = {};
   const soundCount: [number, number][] = [];
+  const speech: WorldTake["speechReservations"] = o.recordSpeechReservations ? [] : undefined;
   const disturbances: WorldTake["disturbances"] = [];
   const write = (t: number) => {
     const world = engine.world;
+    if (speech) {
+      const rows = firstSpeech(world), prev = speech.at(-1);
+      if (prev && prev[2].length === rows.length &&
+          rows.every((r, i) => r.lineId === prev[2][i]!.lineId && r.due === prev[2][i]!.due)) prev[1] = t;
+      else speech.push([t, t, rows]);
+    }
     for (const s of TAKE_SLICES) {
       const text = JSON.stringify(world[s]);
       if (text !== last[s]) {
@@ -300,6 +313,7 @@ export const makeWorldTake = (o: TakeOptions = {}): WorldTake => {
     slices,
     sound: JSON.parse(JSON.stringify(engine.world.sound.events)) as SoundEvent[],
     soundCount,
+    ...(speech ? { speechReservations: speech } : {}),
     disturbances,
     standIns: [...night.set.standIns],
   };

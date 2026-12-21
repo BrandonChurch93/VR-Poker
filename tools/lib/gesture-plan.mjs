@@ -10,6 +10,7 @@ import { RATE, lineSpanOf, voicesOf } from "./mixer.mjs";
 
 const { allowedGestures } = await fromSrc("sound", "gesture-approval.ts");
 const { liveGestures } = await fromSrc("sound", "wordless.ts");
+const { recordedVetoes } = await fromSrc("sound", "wordless-reservation.ts");
 const { gestureOwners, gesturesAt } = await fromSrc("faces", "gesture-cue.ts");
 const { ALL_ACTS, actFileOf, giveActFile, forgetActFiles } = await fromSrc("faces", "acts.ts");
 const { readPerformance } = await fromSrc("faces", "performance.ts");
@@ -92,6 +93,8 @@ export function gesturePlan({ take, cfg, events, list, base, shipped, inputOf, h
 }
 
 function walk(take, cfg, events, list, ready, reader, drawnHead) {
+  const vetoes = recordedVetoes(take, cfg);
+  if (!vetoes) return [];
   const hz = take.clock.tickHz, per = RATE / hz;
   const spans = voicesOf(events, take.ticks).voices.filter(v => v.row.kind === "line")
     .map(v => lineSpanOf(v, list.items[v.row.id]?.pieces?.[0]?.seconds ?? 0, hz));
@@ -134,7 +137,7 @@ function walk(take, cfg, events, list, ready, reader, drawnHead) {
       const headDrawn = needed ? drawnHead[man](state, state.tick, cfg) : undefined;
       w.men[man] = { ...state.men[man], headDrawn };
     }
-    const offered = reader.read(w, true);
+    const offered = reader.read(w, true, vetoes.at(t));
     while (speech < spans.length && spans[speech].toSeconds <= local / hz) speech++;
     if (speech < spans.length && spans[speech].fromSeconds <= local / hz) {
       reader.stop(true);

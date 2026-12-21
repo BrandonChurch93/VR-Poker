@@ -12,7 +12,7 @@ import { sound as pageSound } from "../sound";
 import { lineSecondsFrom, readManifest } from "../sound/manifest";
 import { talkForANight, type NightTalk } from "./adapter";
 import { LINE } from "./data";
-import type { SirenRecord, TalkOptions, TalkPicks } from "./engine";
+import type { FirstSpeech, SirenRecord, TalkOptions, TalkPicks } from "./engine";
 import { isLineId } from "./ids";
 
 let nodeManifestLookup: ((lineId: string) => number | undefined) | null | undefined;
@@ -158,6 +158,8 @@ export const nextLineTick = (world: World, man?: ManName): number | null => {
  * before the talk says it. Read from the engine through the join; nothing of it is kept in the world.
  */
 export const linesSetOff = (world: Readonly<World>): string[] => joins.get(world as World)?.talk()?.talk.linesSetOff() ?? [];
+export const firstSpeech = (world: Readonly<World>): FirstSpeech[] =>
+  joins.get(world as World)?.talk()?.talk.firstSpeech() ?? [];
 
 /**
  * A siren is due from this tick on. The talk starts it itself at the first calm table. False, and nothing is
