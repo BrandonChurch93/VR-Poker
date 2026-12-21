@@ -258,8 +258,8 @@ export interface TablePort {
   headEggOf?(world: Readonly<World>, man: "Donnie" | "Vince" | "Sal"): { p: Vec3; q: Quat; half: Vec3 } | null;
   /** Preview the table's upright clipper solid without moving a thing or writing carry history. */
   clearClippers?(world: Readonly<World>, shape: ThingShape, at: Vec3): Vec3;
-  /** Preview the same tipping envelope used when the table carries a tonic bottle. */
-  clearTonic?(world: Readonly<World>, shape: ThingShape, at: Vec3): Vec3;
+  /** Preview the tipping envelope and the table's path from the last carried pose. */
+  clearTonic?(world: Readonly<World>, shape: ThingShape, at: Vec3, wrist?: Pose): Vec3;
   /** Proposed dart or ball flight against this tick's solids. No movement or collision events. */
   clearThrowArc?(world: Readonly<World>, shape: ThingShape, from: Vec3, velocity: Vec3, dt: number, substeps: number): boolean;
   /**
