@@ -30,6 +30,7 @@ import type { Manifest } from "./manifest";
 import { LIMITER_NAME, limiterSource, type LimiterOptions } from "./limiter";
 import { placeOf } from "./places";
 import { motorPlace, motorPlay } from "./clipper";
+import { bindFlight } from "./flight";
 import { roomEars } from "./room";
 import { MOMENT } from "../talk/data";
 import { limiterCeilingDb, TUNING } from "./tuning";
@@ -1086,6 +1087,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
   // while reading that row, not when its buffer arrives: another serve may
   // then be in progress. Copy the identity, not the shop's reused record.
   const deliveries = new WeakMap<SoundEvent, { uid: string; item: string; since: number }>();
+  const flights = new WeakMap<SoundEvent, NonNullable<ReturnType<typeof bindFlight>>>();
   const followDelivery = (row: SoundEvent, world: Readonly<World>, panner: PannerLike) => {
     const order = deliveries.get(row);
     if (!order) return;
@@ -1114,6 +1116,11 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
   const handle = (row: SoundEvent, world: Readonly<World>, continued: boolean) => {
     if (reach.take(row, world)) return;
     if (row.action === "play") {
+      if (row.id === "rocket.launch" || row.id === "rocket.skitter") {
+        const flight = bindFlight(row, clock.tickHz, world.tick, world.shop, world.things);
+        if (flight) flights.set(row, flight);
+        else flights.delete(row);
+      }
       if (row.id === "shop.slide" && row.source === "Sal" && row.key === null && !row.loop && world.mode !== "capture") {
         const s = world.shop.serve;
         if (s?.phase === "sliding" && s.since === row.tick + 1)
@@ -1456,6 +1463,9 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, guard = 
         if (v.endsAt <= now) drop(v);
         else if (v.moves && v.panner) {
           const at = placeOf(v.moves, world, config);
+          if (at) place(v.panner, at);
+        } else if (v.panner && (v.row.id === "rocket.launch" || v.row.id === "rocket.skitter")) {
+          const at = flights.get(v.row)?.(world.tick, world.shop);
           if (at) place(v.panner, at);
         } else if (v.panner && motorPlay(v.row)) {
           // A stopped voice in the loose fade tail must never follow a restart.

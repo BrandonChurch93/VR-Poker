@@ -412,6 +412,45 @@ const motorTrack = (take, row) => {
   };
 };
 
+const { bindFlight } = await fromSrc("sound", "flight.ts");
+const rocketTrack = (take, row) => {
+  const { startTick, ticks, slices, clock } = take;
+  if (!Number.isSafeInteger(startTick) || startTick < 0 || !Number.isSafeInteger(row.tick) ||
+      !Number.isSafeInteger(ticks) || row.tick >= ticks) return null;
+  const first = Math.max(0, row.tick + 1);
+  const cursor = (rows) => {
+    if (!Array.isArray(rows) || rows[0]?.[0] !== 0) return null;
+    let i = 0, prev = -1;
+    for (const pair of rows) {
+      if (!Array.isArray(pair) || pair.length !== 2 || !Number.isSafeInteger(pair[0]) ||
+          pair[0] <= prev || pair[0] > ticks) return null;
+      prev = pair[0];
+    }
+    return (t) => {
+      while (i + 1 < rows.length && rows[i+1][0] <= t) i++;
+      return rows[i][1];
+    };
+  };
+  const shop = cursor(slices.shop), things = cursor(slices.things);
+  if (!shop || !things) return null;
+  const fly = bindFlight({...row, tick:startTick+row.tick}, clock?.tickHz, startTick+first, shop(first), things(first));
+  if (!fly) return null;
+  let last = row.at, next = first, done = false;
+  return {
+    // Visit intervening states even on a seek: no rejoining after a missing
+    // or replaced record. Never consult a future slice on the onset tick.
+    at(t) {
+      while (!done && next <= Math.min(t,ticks)) {
+        const p = fly(startTick+next, shop(next));
+        if (p) last = p;
+        else done = true;
+        next++;
+      }
+      return last;
+    },
+  };
+};
+
 // Each burning loop or cassette speaker names its own thing, never a hand or the newest purchase.
 // worldtake's slices are already local, like soundLogOf's
 // retimed rows. Keep one cursor per play; two uses of a key never share a place.
@@ -423,6 +462,7 @@ export const sourceTrackOf = (take) => {
   return (row) => {
     if (row.id === "shop.slide") return deliveryTrack(take, row, valid);
     if (row.id === "clip.buzz") return motorTrack(take, row);
+    if (row.id === "rocket.launch" || row.id === "rocket.skitter") return rocketTrack(take, row);
     // Only the two rows of physical Play. isTape is a level rule and
     // deliberately includes other sounds, such as the hand on the keys.
     const deck = (row.key === "boombox.tape" && row.id === "tape.donnie" && row.kind === "music" && row.loop === false)
