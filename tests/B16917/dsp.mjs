@@ -11,6 +11,7 @@ import {truePeakDb} from "../../tools/lib/mixer.mjs";
 import {decode,loudness,sha,wavHeader} from "../../pipeline/sound/lib/files.mjs";
 import {joinParts,M66,partLength,PART_ROWS,partsMayBuy} from "../../pipeline/sound/lib/parts.mjs";
 import {setsOf,PEAK_MARGIN_DB} from "../../pipeline/sound/lib/ship.mjs";
+import {solve,regions} from "../B16951/solve.mjs";
 
 const json=path=>JSON.parse(readFileSync(new URL("../../"+path,import.meta.url),"utf8"));
 const cfg=json("config/showcase.json"), checks=cfg.elevenlabs.checks;
@@ -92,11 +93,12 @@ function readings(chans,file){
 export function checkCeiling(r){
   assert([r.mixer,r.ffmpeg].every(x=>Number.isFinite(x)&&x<=limit),"readback ceiling");
 }
-function assemble(parts,tmp){
+function assemble(parts,tmp,calibration){
   // joinParts works in mono. Use the higher-peak side of each event as the
   // timing and gain reference only. Never play or encode that reference.
   const refs=parts.map(({chans})=>({rate,samples:peak(chans[0])>=peak(chans[1])?chans[0]:chans[1]}));
-  const j=joinParts(id,refs,{rowSeconds:row.seconds,truePeakMaxDb:limit});
+  const j=joinParts(id,refs,{rowSeconds:row.seconds,truePeakMaxDb:limit,
+    under:calibration.under,joinSeconds:calibration.gap/rate});
   pass(j.lines);
   const stereo=[new Float32Array(j.sum.length),new Float32Array(j.sum.length)];
   const places=j.places.map((place,i)=>{
@@ -123,7 +125,7 @@ function assemble(parts,tmp){
   return {chans,places,ceiling:{limit,before,gainBy,gainDb,after}};
 }
 
-export function inspect(samples,places){
+export function inspect(samples,places,gapFrames=Math.round(spec.join.startSeconds*rate)){
   assert(samples.length<=row.seconds*rate && samples.length===places.at(-1).end,"joined length");
   pass(checkSound(samples,rate,row,checks).filter(l=>l.name!=="length"));
   pass(checkOne(samples,rate,checks));
@@ -138,7 +140,8 @@ export function inspect(samples,places){
     const gap=ranges[i+1].from-ranges[i].to,delta=ranges[2].peakDb-ranges[i].peakDb;
     assert(gap>=spec.join.minSeconds*rate && gap<=spec.join.maxSeconds*rate,"audible gap");
     const silence=samples.subarray(places[i].end,places[i+1].start);
-    assert(silence.length===Math.round(spec.join.startSeconds*rate),"gap frames");
+    assert(silence.length===gapFrames && gapFrames>=rate*spec.join.minSeconds &&
+      gapFrames<=rate*spec.join.maxSeconds,"gap frames");
     assert(peak(silence)<=peak(samples)*10**(-checks.silenceBelowPeakDb/20),"sound in gap");
     assert(delta>0 && delta<=spec.levels.under[places[i].key].maxDb,"T3 dominance");
     gaps.push(gap);
@@ -168,8 +171,10 @@ export function checkMapping(source,decoded,places){
 export function compose(parts,root){
   assert(!partsMayBuy().ok&&parts.length===3,"closed-plan proof only");
   assert.deepEqual(parts.map(p=>p.evidence.key),["T1","T2","T3"]);
+  const calibration=solve(parts);
+  assert(calibration.feasible,"M50 preflight: "+JSON.stringify(calibration));
   const tmp=mkdtempSync(join(root,"private-"));
-    const {chans,places,ceiling}=assemble(parts,tmp);
+    const {chans,places,ceiling}=assemble(parts,tmp,calibration);
     const wav=join(tmp,"stereo.wav");
     writeFileSync(wav,stereoWav(chans,false));
     function verify(file,codec){
@@ -179,7 +184,7 @@ export function compose(parts,root){
       const mapping=checkMapping(chans,d.chans,places);
       const tracks=[...d.chans,d.mono].map((s,c)=>{
         pass(checkReadBack(c===2?fold(chans):chans[c],rate,s,d.rate,checks));
-        return {channel:["L","R","fold"][c],mixer:truePeakDb([s]),...inspect(s,places)};
+        return {channel:["L","R","fold"][c],mixer:truePeakDb([s]),...inspect(s,places,calibration.gap)};
       });
       return {codec,channels:d.channels,rate,frames:d.mono.length,sha256:sha(file),tp,mapping,tracks};
     }
@@ -194,5 +199,5 @@ export function compose(parts,root){
     });
     const evidence=parts.map(p=>p.evidence);
     return {status:"PRIVATE MEASUREMENT ONLY",authorized:false,privateDir:tmp,
-      parts:evidence,far:farFromOthers(evidence),places,ceiling,master,results};
+      parts:evidence,far:farFromOthers(evidence),places,ceiling,master,results,calibration,regions:regions(places)};
 }

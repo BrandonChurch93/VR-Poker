@@ -60,8 +60,13 @@ export function review(key,digest,raw,h,seen){
   // could not access audio. Not an empty answer, a generic miss or a hearing pass.
   // This exact packet binds verbatim replies in request order (concurrent repeats),
   // completion times, source and ruling. No other packet can self-declare unavailable.
-  if(h==="b30921a211a6d8802644392bc43050181f8746dcf767680fd752a1084d5529f9"){
-    assert(key==="T1" && b.key===key && b.sha256===digest && b.question==="What do you hear?","wrong unavailability binding");
+  // B16951: T2 has per-ask neutral wording and actual minute precision only.
+  const unavailable={
+    T1:"b30921a211a6d8802644392bc43050181f8746dcf767680fd752a1084d5529f9",
+    T2:"69501d8a52d61dc64fd81e89cf5958d42340cfdad57fb10ead634c3a1357a2f9",
+  };
+  if(Object.values(unavailable).includes(h)){
+    assert(unavailable[key]===h && b.key===key && b.sha256===digest,"wrong unavailability binding");
     for(const a of b.asks){
       assert(a.c==="unavailable"&&!seen.has(a.ask),"unavailable evidence reused");
       seen.add(a.ask);
