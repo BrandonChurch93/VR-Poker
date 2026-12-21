@@ -1,0 +1,203 @@
+Mon Dec 21 13:05:09 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 17828380672 8299421696  69% /
+From https://github.com/BrandonChurch93/VR-Poker
+ * branch            lead/join-b16398 -> FETCH_HEAD
+157a32d30928d2c5db1c9706bcd486ef2e59183a
+465bd32fb484477e59584a51904ded4f61167095
+0eaf88ad275ed84e9010126b150f49e9211fa16d
+040000 tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798	approved
+040000 tree 9693e8295c4c1f57e09b06f1b50d192cd0fbb14a	drafts
+Preparing worktree (detached HEAD 157a32d)
+/*.*
+/kit/
+/config/
+/src/
+/public/
+/audio/FORMAT.json
+/audio/records/
+/audio/LEDGER.csv
+/tools/
+/scripts/
+/script/
+/sound/
+/parts/
+/tests/
+/audio/music/source/
+/pipeline/blender/sal/body.json
+/pipeline/blender/sal/sal.json
+/pipeline/blender/donnie/body.json
+/pipeline/blender/vince/body.json
+/pipeline/heads/vince/presets.json
+/pins/
+## HEAD (no branch)
+2711c8ef8df9cac46f3d4573daa3ab9b33e768d0
+tests/B16400/transfer.test.ts: OK
+public/audio/opus/decode-test.ogg: OK
+public/audio/opus/sfx/ext.blast.ogg: OK
+public/audio/opus/sfx/spray.stream.ogg: OK
+public/audio/opus/sfx/tape.hiss.ogg: OK
+audio/FORMAT.json: OK
+tests/shop.nomoney.pins.json: OK
+Mon Dec 21 13:05:14 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 18365390848 7762411520  71% /
+157a32d30928d2c5db1c9706bcd486ef2e59183a 465bd32fb484477e59584a51904ded4f61167095
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+/home/user/workspace/transfer3/out/verified
+012bcbc1b38d5d8dd734d55b21854af8870cdc3ac97613a405f3f1225c374665  tests/B16400/transfer.test.ts
+26542583f40edb08c0f2e0e94d8dc9980ca6dd57b7709e2a46772243ec5f8a8b  tsconfig.json
+82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f  public/audio/manifest.json
+Mon Dec 21 13:05:15 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 18365378560 7762423808  71% /
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/transfer3[39m
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mextinguisher: left first, waiting
+[22m[39m{"kind":"extinguisher","mode":"waiting","first":"left","cost":80,"A":"thing:bought.1","B":"thing:bought.2","prior":1205,"closed":1212,"play":1229,"join":1260,"swap":1289,"overlap":{"tick":1289,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1230,"until":null},{"thing":"bought.2","since":1261,"until":null}]},"switched":{"tick":1290,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1230,"until":1290},{"thing":"bought.2","since":1261,"until":null}]},"live":{"tick":1775,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1261,"until":null}]},"rows":[{"tick":1205,"action":"play","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1212,"action":"stop","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"ext.blast","offsetTicks":0,"fadeTicks":3},{"tick":1229,"action":"play","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1289,"action":"set","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mextinguisher: left first, waiting
+[22m[39m{"mode":"waiting","kind":"extinguisher","first":"left","tick":1776,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1261,"until":null}],"asks":[0,5,10,19.583333333333428],"decoded":1,"timeline":[[1205,"play","thing:bought.1","ext.blast"],[1212,"stop","thing:bought.1","ext.blast"],[1229,"play","thing:bought.1","ext.blast"],[1289,"set","thing:bought.2","ext.blast"]],"starts":1,"origin":1229,"expected":1.5999999999999996,"wrongTransfer":0.5999999999999996,"stale":2,"offset":1.5999999999999996,"pan":[0.29500000000000004,0.98,0.265],"a":[-0.27,0.98,0.24],"b":[0.29500000000000004,0.98,0.265]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mextinguisher: left first, loaded
+[22m[39m{"kind":"extinguisher","mode":"loaded","first":"left","cost":80,"A":"thing:bought.1","B":"thing:bought.2","prior":1205,"closed":1212,"play":1229,"join":1260,"swap":1289,"overlap":{"tick":1289,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1230,"until":null},{"thing":"bought.2","since":1261,"until":null}]},"switched":{"tick":1290,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1230,"until":1290},{"thing":"bought.2","since":1261,"until":null}]},"live":{"tick":1775,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1261,"until":null}]},"rows":[{"tick":1205,"action":"play","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1212,"action":"stop","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"ext.blast","offsetTicks":0,"fadeTicks":3},{"tick":1229,"action":"play","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1289,"action":"set","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mextinguisher: left first, loaded
+[22m[39m{"mode":"loaded","kind":"extinguisher","first":"left","tick":1776,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1261,"until":null}],"asks":[0,5,10,19.583333333333428],"decoded":1,"timeline":[[1205,"play","thing:bought.1","ext.blast"],[1212,"stop","thing:bought.1","ext.blast"],[1229,"play","thing:bought.1","ext.blast"],[1289,"set","thing:bought.2","ext.blast"]],"starts":1,"origin":1229,"expected":1.5999999999999996,"wrongTransfer":0.5999999999999996,"stale":2,"offset":1.5999999999999996,"pan":[0.29500000000000004,0.98,0.265],"a":[-0.27,0.98,0.24],"b":[0.29500000000000004,0.98,0.265]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16400/transfer.test.ts[2m > [22mextinguisher: left first, waiting[33m 340[2mms[22m[39m
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mextinguisher: left first, stopped
+[22m[39m{"kind":"extinguisher","mode":"stopped","first":"left","cost":80,"A":"thing:bought.1","B":"thing:bought.2","prior":1205,"closed":1212,"play":1229,"join":1260,"swap":1289,"overlap":{"tick":1289,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1230,"until":null},{"thing":"bought.2","since":1261,"until":null}]},"switched":{"tick":1290,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1230,"until":1290},{"thing":"bought.2","since":1261,"until":null}]},"live":{"tick":1775,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1261,"until":null}]},"rows":[{"tick":1205,"action":"play","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1212,"action":"stop","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"ext.blast","offsetTicks":0,"fadeTicks":3},{"tick":1229,"action":"play","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1289,"action":"set","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mextinguisher: left first, stopped
+[22m[39m{"mode":"stopped","kind":"extinguisher","first":"left","tick":1777,"blast":{"since":1230,"until":1776},"sources":[{"thing":"bought.2","since":1261,"until":1776}],"asks":[0,5,10,19.600000000000094],"decoded":1,"timeline":[[1205,"play","thing:bought.1","ext.blast"],[1212,"stop","thing:bought.1","ext.blast"],[1229,"play","thing:bought.1","ext.blast"],[1289,"set","thing:bought.2","ext.blast"],[1775,"stop","thing:bought.2","ext.blast"]],"starts":0,"origin":1229,"expected":1.6166666666666671,"wrongTransfer":0.6166666666666671,"stale":2.0166666666666675,"a":[-0.27,0.98,0.24],"b":[0.29500000000000004,0.98,0.265]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16400/transfer.test.ts[2m > [22mextinguisher: left first, loaded[32m 142[2mms[22m[39m
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mextinguisher: right first, waiting
+[22m[39m{"kind":"extinguisher","mode":"waiting","first":"right","cost":80,"A":"thing:bought.2","B":"thing:bought.1","prior":1205,"closed":1212,"play":1229,"join":1260,"swap":1289,"overlap":{"tick":1289,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1230,"until":null},{"thing":"bought.1","since":1261,"until":null}]},"switched":{"tick":1290,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1230,"until":1290},{"thing":"bought.1","since":1261,"until":null}]},"live":{"tick":1775,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1261,"until":null}]},"rows":[{"tick":1205,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1212,"action":"stop","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"ext.blast","offsetTicks":0,"fadeTicks":3},{"tick":1229,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1289,"action":"set","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mextinguisher: right first, waiting
+[22m[39m{"mode":"waiting","kind":"extinguisher","first":"right","tick":1776,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1261,"until":null}],"asks":[0,5,10,19.583333333333428],"decoded":1,"timeline":[[1205,"play","thing:bought.2","ext.blast"],[1212,"stop","thing:bought.2","ext.blast"],[1229,"play","thing:bought.2","ext.blast"],[1289,"set","thing:bought.1","ext.blast"]],"starts":1,"origin":1229,"expected":1.5999999999999996,"wrongTransfer":0.5999999999999996,"stale":2,"offset":1.5999999999999996,"pan":[-0.29500000000000004,0.98,0.265],"a":[0.27,0.98,0.24],"b":[-0.29500000000000004,0.98,0.265]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16400/transfer.test.ts[2m > [22mextinguisher: left first, stopped[32m 122[2mms[22m[39m
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mextinguisher: right first, loaded
+[22m[39m{"kind":"extinguisher","mode":"loaded","first":"right","cost":80,"A":"thing:bought.2","B":"thing:bought.1","prior":1205,"closed":1212,"play":1229,"join":1260,"swap":1289,"overlap":{"tick":1289,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1230,"until":null},{"thing":"bought.1","since":1261,"until":null}]},"switched":{"tick":1290,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1230,"until":1290},{"thing":"bought.1","since":1261,"until":null}]},"live":{"tick":1775,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1261,"until":null}]},"rows":[{"tick":1205,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1212,"action":"stop","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"ext.blast","offsetTicks":0,"fadeTicks":3},{"tick":1229,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1289,"action":"set","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mextinguisher: right first, loaded
+[22m[39m{"mode":"loaded","kind":"extinguisher","first":"right","tick":1776,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1261,"until":null}],"asks":[0,5,10,19.583333333333428],"decoded":1,"timeline":[[1205,"play","thing:bought.2","ext.blast"],[1212,"stop","thing:bought.2","ext.blast"],[1229,"play","thing:bought.2","ext.blast"],[1289,"set","thing:bought.1","ext.blast"]],"starts":1,"origin":1229,"expected":1.5999999999999996,"wrongTransfer":0.5999999999999996,"stale":2,"offset":1.5999999999999996,"pan":[-0.29500000000000004,0.98,0.265],"a":[0.27,0.98,0.24],"b":[-0.29500000000000004,0.98,0.265]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16400/transfer.test.ts[2m > [22mextinguisher: right first, waiting[32m 121[2mms[22m[39m
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mextinguisher: right first, stopped
+[22m[39m{"kind":"extinguisher","mode":"stopped","first":"right","cost":80,"A":"thing:bought.2","B":"thing:bought.1","prior":1205,"closed":1212,"play":1229,"join":1260,"swap":1289,"overlap":{"tick":1289,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1230,"until":null},{"thing":"bought.1","since":1261,"until":null}]},"switched":{"tick":1290,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.2","since":1230,"until":1290},{"thing":"bought.1","since":1261,"until":null}]},"live":{"tick":1775,"blast":{"since":1230,"until":null},"sources":[{"thing":"bought.1","since":1261,"until":null}]},"rows":[{"tick":1205,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1212,"action":"stop","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"ext.blast","offsetTicks":0,"fadeTicks":3},{"tick":1229,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1289,"action":"set","id":"ext.blast","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mextinguisher: right first, stopped
+[22m[39m{"mode":"stopped","kind":"extinguisher","first":"right","tick":1777,"blast":{"since":1230,"until":1776},"sources":[{"thing":"bought.1","since":1261,"until":1776}],"asks":[0,5,10,19.600000000000094],"decoded":1,"timeline":[[1205,"play","thing:bought.2","ext.blast"],[1212,"stop","thing:bought.2","ext.blast"],[1229,"play","thing:bought.2","ext.blast"],[1289,"set","thing:bought.1","ext.blast"],[1775,"stop","thing:bought.1","ext.blast"]],"starts":0,"origin":1229,"expected":1.6166666666666671,"wrongTransfer":0.6166666666666671,"stale":2.0166666666666675,"a":[0.27,0.98,0.24],"b":[-0.29500000000000004,0.98,0.265]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mhairspray: left first, waiting
+[22m[39m{"kind":"hairspray","mode":"waiting","first":"left","cost":40,"A":"thing:bought.1","B":"thing:bought.2","prior":1213,"closed":1220,"play":1249,"join":1280,"swap":1309,"overlap":{"tick":1309,"blast":null,"mist":{"since":1249,"thing":"bought.1"}},"switched":{"tick":1310,"blast":null,"mist":{"since":1309,"thing":"bought.2"}},"live":{"tick":1795,"blast":null,"mist":{"since":1309,"thing":"bought.2"}},"rows":[{"tick":1213,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1220,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1249,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1309,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1309,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mhairspray: left first, waiting
+[22m[39m{"mode":"waiting","kind":"hairspray","first":"left","tick":1796,"blast":null,"mist":{"since":1309,"thing":"bought.2"},"asks":[0,5,10,19.916666666666742],"decoded":1,"timeline":[[1213,"play","thing:bought.1","spray.stream"],[1220,"stop","thing:bought.1","spray.stream"],[1249,"play","thing:bought.1","spray.stream"],[1309,"stop","thing:bought.1","spray.stream"],[1309,"play","thing:bought.2","spray.stream"]],"starts":1,"origin":1309,"expected":0.5999999999999996,"wrongTransfer":1.5999999999999996,"stale":2.1999999999999993,"offset":0.5999999999999996,"pan":[0.29500000000000004,0.98,0.265],"a":[-0.27,0.98,0.24],"b":[0.29500000000000004,0.98,0.265]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16400/transfer.test.ts[2m > [22mextinguisher: right first, loaded[32m 168[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16400/transfer.test.ts[2m > [22mextinguisher: right first, stopped[32m 93[2mms[22m[39m
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mhairspray: left first, loaded
+[22m[39m{"kind":"hairspray","mode":"loaded","first":"left","cost":40,"A":"thing:bought.1","B":"thing:bought.2","prior":1213,"closed":1220,"play":1249,"join":1280,"swap":1309,"overlap":{"tick":1309,"blast":null,"mist":{"since":1249,"thing":"bought.1"}},"switched":{"tick":1310,"blast":null,"mist":{"since":1309,"thing":"bought.2"}},"live":{"tick":1795,"blast":null,"mist":{"since":1309,"thing":"bought.2"}},"rows":[{"tick":1213,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1220,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1249,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1309,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1309,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mhairspray: left first, loaded
+[22m[39m{"mode":"loaded","kind":"hairspray","first":"left","tick":1796,"blast":null,"mist":{"since":1309,"thing":"bought.2"},"asks":[0,5,10,19.916666666666742],"decoded":1,"timeline":[[1213,"play","thing:bought.1","spray.stream"],[1220,"stop","thing:bought.1","spray.stream"],[1249,"play","thing:bought.1","spray.stream"],[1309,"stop","thing:bought.1","spray.stream"],[1309,"play","thing:bought.2","spray.stream"]],"starts":1,"origin":1309,"expected":0.5999999999999996,"wrongTransfer":1.5999999999999996,"stale":2.1999999999999993,"offset":0.5999999999999996,"pan":[0.29500000000000004,0.98,0.265],"a":[-0.27,0.98,0.24],"b":[0.29500000000000004,0.98,0.265]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16400/transfer.test.ts[2m > [22mhairspray: left first, waiting[32m 123[2mms[22m[39m
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mhairspray: left first, stopped
+[22m[39m{"kind":"hairspray","mode":"stopped","first":"left","cost":40,"A":"thing:bought.1","B":"thing:bought.2","prior":1213,"closed":1220,"play":1249,"join":1280,"swap":1309,"overlap":{"tick":1309,"blast":null,"mist":{"since":1249,"thing":"bought.1"}},"switched":{"tick":1310,"blast":null,"mist":{"since":1309,"thing":"bought.2"}},"live":{"tick":1795,"blast":null,"mist":{"since":1309,"thing":"bought.2"}},"rows":[{"tick":1213,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1220,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1249,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1309,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1309,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mhairspray: left first, stopped
+[22m[39m{"mode":"stopped","kind":"hairspray","first":"left","tick":1797,"blast":null,"asks":[0,5,10,19.933333333333408],"decoded":1,"timeline":[[1213,"play","thing:bought.1","spray.stream"],[1220,"stop","thing:bought.1","spray.stream"],[1249,"play","thing:bought.1","spray.stream"],[1309,"stop","thing:bought.1","spray.stream"],[1309,"play","thing:bought.2","spray.stream"],[1795,"stop","thing:bought.2","spray.stream"]],"starts":0,"origin":1309,"expected":0.6166666666666671,"wrongTransfer":1.6166666666666671,"stale":2.216666666666667,"a":[-0.27,0.98,0.24],"b":[0.29500000000000004,0.98,0.265]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16400/transfer.test.ts[2m > [22mhairspray: left first, loaded[32m 111[2mms[22m[39m
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mhairspray: right first, waiting
+[22m[39m{"kind":"hairspray","mode":"waiting","first":"right","cost":40,"A":"thing:bought.2","B":"thing:bought.1","prior":1213,"closed":1220,"play":1249,"join":1280,"swap":1309,"overlap":{"tick":1309,"blast":null,"mist":{"since":1249,"thing":"bought.2"}},"switched":{"tick":1310,"blast":null,"mist":{"since":1309,"thing":"bought.1"}},"live":{"tick":1795,"blast":null,"mist":{"since":1309,"thing":"bought.1"}},"rows":[{"tick":1213,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1220,"action":"stop","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1249,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1309,"action":"stop","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1309,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mhairspray: right first, waiting
+[22m[39m{"mode":"waiting","kind":"hairspray","first":"right","tick":1796,"blast":null,"mist":{"since":1309,"thing":"bought.1"},"asks":[0,5,10,19.916666666666742],"decoded":1,"timeline":[[1213,"play","thing:bought.2","spray.stream"],[1220,"stop","thing:bought.2","spray.stream"],[1249,"play","thing:bought.2","spray.stream"],[1309,"stop","thing:bought.2","spray.stream"],[1309,"play","thing:bought.1","spray.stream"]],"starts":1,"origin":1309,"expected":0.5999999999999996,"wrongTransfer":1.5999999999999996,"stale":2.1999999999999993,"offset":0.5999999999999996,"pan":[-0.29500000000000004,0.98,0.265],"a":[0.27,0.98,0.24],"b":[-0.29500000000000004,0.98,0.265]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16400/transfer.test.ts[2m > [22mhairspray: left first, stopped[32m 107[2mms[22m[39m
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mhairspray: right first, loaded
+[22m[39m{"kind":"hairspray","mode":"loaded","first":"right","cost":40,"A":"thing:bought.2","B":"thing:bought.1","prior":1213,"closed":1220,"play":1249,"join":1280,"swap":1309,"overlap":{"tick":1309,"blast":null,"mist":{"since":1249,"thing":"bought.2"}},"switched":{"tick":1310,"blast":null,"mist":{"since":1309,"thing":"bought.1"}},"live":{"tick":1795,"blast":null,"mist":{"since":1309,"thing":"bought.1"}},"rows":[{"tick":1213,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1220,"action":"stop","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1249,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1309,"action":"stop","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1309,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mhairspray: right first, loaded
+[22m[39m{"mode":"loaded","kind":"hairspray","first":"right","tick":1796,"blast":null,"mist":{"since":1309,"thing":"bought.1"},"asks":[0,5,10,19.916666666666742],"decoded":1,"timeline":[[1213,"play","thing:bought.2","spray.stream"],[1220,"stop","thing:bought.2","spray.stream"],[1249,"play","thing:bought.2","spray.stream"],[1309,"stop","thing:bought.2","spray.stream"],[1309,"play","thing:bought.1","spray.stream"]],"starts":1,"origin":1309,"expected":0.5999999999999996,"wrongTransfer":1.5999999999999996,"stale":2.1999999999999993,"offset":0.5999999999999996,"pan":[-0.29500000000000004,0.98,0.265],"a":[0.27,0.98,0.24],"b":[-0.29500000000000004,0.98,0.265]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mhairspray: right first, stopped
+[22m[39m{"kind":"hairspray","mode":"stopped","first":"right","cost":40,"A":"thing:bought.2","B":"thing:bought.1","prior":1213,"closed":1220,"play":1249,"join":1280,"swap":1309,"overlap":{"tick":1309,"blast":null,"mist":{"since":1249,"thing":"bought.2"}},"switched":{"tick":1310,"blast":null,"mist":{"since":1309,"thing":"bought.1"}},"live":{"tick":1795,"blast":null,"mist":{"since":1309,"thing":"bought.1"}},"rows":[{"tick":1213,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1220,"action":"stop","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1249,"action":"play","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1309,"action":"stop","id":"spray.stream","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3},{"tick":1309,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],"asks":[0,5,10]}
+
+[90mstdout[2m | tests/B16400/transfer.test.ts[2m > [22m[2mhairspray: right first, stopped
+[22m[39m{"mode":"stopped","kind":"hairspray","first":"right","tick":1797,"blast":null,"asks":[0,5,10,19.933333333333408],"decoded":1,"timeline":[[1213,"play","thing:bought.2","spray.stream"],[1220,"stop","thing:bought.2","spray.stream"],[1249,"play","thing:bought.2","spray.stream"],[1309,"stop","thing:bought.2","spray.stream"],[1309,"play","thing:bought.1","spray.stream"],[1795,"stop","thing:bought.1","spray.stream"]],"starts":0,"origin":1309,"expected":0.6166666666666671,"wrongTransfer":1.6166666666666671,"stale":2.216666666666667,"a":[0.27,0.98,0.24],"b":[-0.29500000000000004,0.98,0.265]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16400/transfer.test.ts[2m > [22mhairspray: right first, waiting[32m 111[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16400/transfer.test.ts[2m > [22mhairspray: right first, loaded[32m 100[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16400/transfer.test.ts[2m > [22mhairspray: right first, stopped[32m 99[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+[2m   Start at [22m 13:05:17
+[2m   Duration [22m 5.09s[2m (transform 2.60s, setup 0ms, import 3.28s, tests 1.64s, environment 0ms)[22m
+
+vitest=0
+Mon Dec 21 13:05:23 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 18365411328 7762391040  71% /
+tests/B15184/beer.test.ts(25,26): error TS2307: Cannot find module '../../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/faces.adjacent-closure-lips-gap.test.ts(3,53): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.closure-lips-gap.test.ts(2,53): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.diphthong-lips-gap.test.ts(2,53): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.lead-lips-gap.test.ts(7,53): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.lips-gap-rest-sort.test.ts(7,35): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.narrow-vowel-glide-lips-gap.test.ts(7,67): error TS2307: Cannot find module '../pipeline/faces/lips_gap' or its corresponding type declarations.
+tests/faces.narrow-vowel-glide-lips-gap.test.ts(26,68): error TS7053: Element implicitly has an 'any' type because expression of type 'Speaker' can't be used to index type '{ Sal: any; Vince: any; Donnie: any; }'.
+tests/faces.narrow-vowel-glide-lips-gap.test.ts(46,68): error TS7053: Element implicitly has an 'any' type because expression of type 'Speaker' can't be used to index type '{ Sal: any; Vince: any; Donnie: any; }'.
+tests/hands.bowl-rim.test.ts(32,26): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.cigar.test.ts(12,26): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/card_fit' or its corresponding type declarations.
+tests/hands.cigar.test.ts(13,26): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.fan-hold.test.ts(12,99): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.fan-hold.test.ts(153,69): error TS7006: Parameter 'c' implicitly has an 'any' type.
+tests/hands.fan-hold.test.ts(155,45): error TS7006: Parameter 'c' implicitly has an 'any' type.
+tests/hands.fan-spots.test.ts(17,46): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.fan-thumb.test.ts(25,46): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.fan-thumb.test.ts(43,60): error TS7006: Parameter '_' implicitly has an 'any' type.
+tests/hands.fan-thumb.test.ts(43,63): error TS7006: Parameter 'k' implicitly has an 'any' type.
+tests/hands.fan-turn.test.ts(9,25): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.house-card.test.ts(22,8): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/card_fit' or its corresponding type declarations.
+tests/hands.house-card.test.ts(27,8): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.lamp-chain.test.ts(33,46): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.lamp-chain.test.ts(106,53): error TS7006: Parameter 'g' implicitly has an 'any' type.
+tests/hands.lamp-chain.test.ts(107,55): error TS7006: Parameter 'g' implicitly has an 'any' type.
+tests/hands.mouse-boombox-clear-served.test.ts(40,37): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.mouse-boombox-clear.test.ts(40,37): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.read-cards.test.ts(21,39): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/card_fit' or its corresponding type declarations.
+tests/hands.read-cards.test.ts(22,38): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.single-card.test.ts(12,39): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/card_fit' or its corresponding type declarations.
+tests/hands.single-card.test.ts(13,26): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.size.test.ts(13,37): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tests/hands.size.test.ts(32,46): error TS7006: Parameter 'x' implicitly has an 'any' type.
+tests/hands.size.test.ts(43,23): error TS7006: Parameter 'i' implicitly has an 'any' type.
+tests/hands.size.test.ts(43,26): error TS7006: Parameter 'k' implicitly has an 'any' type.
+tests/ui.ranking.grip-print.test.ts(30,29): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/card_fit' or its corresponding type declarations.
+tests/ui.ranking.grip-print.test.ts(31,26): error TS2307: Cannot find module '../pipeline/look/bench/hands_tools/hold_fit' or its corresponding type declarations.
+tsc=1
+Mon Dec 21 13:05:33 UTC 2026
