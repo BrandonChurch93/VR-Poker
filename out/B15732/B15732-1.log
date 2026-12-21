@@ -1,0 +1,118 @@
+f6b289816b06f7520d32bfe9600a25d8bd96cd94
+7ed145d4caa18fef80aa13f6a56f1b7fc1e96609
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8213196800 17914605568  32% /
+safe copy 15/15; B15732 start 1/3
+cadd434e1bdd97fff3bcb3bb2edf31b45b919baf5513b5a49bb813e06c4bc904  tests/B15732/pile.test.ts
+b24617633ebe2ea980f15fb7723e880284cee6ed0bbae3f77e960b6c464fc38a  src/sound/things.ts
+Mon Dec 21 06:08:43 UTC 2026
+timeout 20 npm test -- --maxWorkers=1 tests/B15732/pile.test.ts
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/B15732/pile.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/b15677[39m
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/B15732/pile.test.ts [2m([22m[2m7 tests[22m[2m | [22m[31m4 failed[39m[2m)[22m[32m 37[2mms[22m[39m
+[31m   [31m×[31m left: one placed row on actual pile lift, quiet while held, new row on regrip[39m[32m 17[2mms[22m[39m
+[31m   [31m×[31m right: one placed row on actual pile lift, quiet while held, new row on regrip[39m[32m 3[2mms[22m[39m
+[31m   [31m×[31m two hand lifts together coalesce, with no late second hit[39m[32m 2[2mms[22m[39m
+[31m   [31m×[31m a regrip just inside half a second is consumed, never deferred[39m[32m 2[2mms[22m[39m
+   [32m✓[39m the pot receipt retains its own place even with a simultaneous pile lift[32m 3[2mms[22m[39m
+   [32m✓[39m pot alone plays once; becoming the player's stack in the same grip is not a lift[32m 1[2mms[22m[39m
+   [32m✓[39m a hand claim without physical grip, a roll, foreign stack and path are silent[32m 5[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 4 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15732/pile.test.ts[2m > [22mleft: one placed row on actual pile lift, quiet while held, new row on regrip
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15732/pile.test.ts[2m > [22mright: one placed row on actual pile lift, quiet while held, new row on regrip
+[31m[1mAssertionError[22m: expected [] to deeply equal [ [ 1, [ …(3) ] ], [ 34, [ …(3) ] ] ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   [[39m
+[32m-     1,[39m
+[32m-     [[39m
+[32m-       -0.3301593000729897,[39m
+[32m-       0.8029999999999999,[39m
+[32m-       0.28531046780252733,[39m
+[32m-     ],[39m
+[32m-   ],[39m
+[32m-   [[39m
+[32m-     34,[39m
+[32m-     [[39m
+[32m-       -0.3301593000729897,[39m
+[32m-       0.863,[39m
+[32m-       0.28531046780252733,[39m
+[32m-     ],[39m
+[32m-   ],[39m
+[32m- ][39m
+[31m+ [][39m
+
+[36m [2m❯[22m tests/B15732/pile.test.ts:[2m74:21[22m[39m
+    [90m 72|[39m     [35mconst[39m second [33m=[39m [w[33m.[39mtick[33m,[39m [34mlift[39m(a[33m,[39m side)][33m;[39m
+    [90m 73|[39m     [34mhear[39m()[33m;[39m
+    [90m 74|[39m     [34mexpect[39m([34mheard[39m())[33m.[39m[34mtoEqual[39m([first[33m,[39m second])[33m;[39m
+    [90m   |[39m                     [31m^[39m
+    [90m 75|[39m   })[33m;[39m
+    [90m 76|[39m }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15732/pile.test.ts[2m > [22mtwo hand lifts together coalesce, with no late second hit
+[31m[1mAssertionError[22m: expected [] to have a length of 1 but got +0[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m tests/B15732/pile.test.ts:[2m83:19[22m[39m
+    [90m 81|[39m   [35mconst[39m left [33m=[39m [34mlift[39m(a[33m,[39m [32m"left"[39m)[33m,[39m right [33m=[39m [34mlift[39m(b[33m,[39m [32m"right"[39m)[33m;[39m
+    [90m 82|[39m   [34mwait[39m(gap [33m+[39m [34m2[39m)[33m;[39m
+    [90m 83|[39m   [34mexpect[39m([34mheard[39m())[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m   |[39m                   [31m^[39m
+    [90m 84|[39m   [34mexpect[39m([[tick[33m,[39m left][33m,[39m [tick[33m,[39m right]])[33m.[39m[34mtoContainEqual[39m([34mheard[39m()[[34m0[39m])[33m;[39m
+    [90m 85|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15732/pile.test.ts[2m > [22ma regrip just inside half a second is consumed, never deferred
+[31m[1mAssertionError[22m: expected [] to deeply equal [ Array(1) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   [[39m
+[32m-     1,[39m
+[32m-     [[39m
+[32m-       -0.3301593000729897,[39m
+[32m-       0.8029999999999999,[39m
+[32m-       0.28531046780252733,[39m
+[32m-     ],[39m
+[32m-   ],[39m
+[32m- ][39m
+[31m+ [][39m
+
+[36m [2m❯[22m tests/B15732/pile.test.ts:[2m95:19[22m[39m
+    [90m 93|[39m   [34mlift[39m(a[33m,[39m [32m"right"[39m)[33m;[39m
+    [90m 94|[39m   [34mwait[39m(gap [33m+[39m [34m2[39m)[33m;[39m
+    [90m 95|[39m   [34mexpect[39m([34mheard[39m())[33m.[39m[34mtoEqual[39m([first])[33m;[39m
+    [90m   |[39m                   [31m^[39m
+    [90m 96|[39m })[33m;[39m
+    [90m 97|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 06:08:45
+[2m   Duration [22m 2.51s[2m (transform 1.77s, setup 0ms, import 2.30s, tests 37ms, environment 0ms)[22m
+
+RC=1 elapsed_ms=4915205934

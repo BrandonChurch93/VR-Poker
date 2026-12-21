@@ -1,0 +1,25 @@
+6ebd458031745ecb13e366da2f8f559da715e20a
+654b167c2c475f009d1cccbc1c017f42ba46a01e
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8213245952 17914556416  32% /
+safe copy 15/15; B15732 start 2/3
+cadd434e1bdd97fff3bcb3bb2edf31b45b919baf5513b5a49bb813e06c4bc904  tests/B15732/pile.test.ts
+2b81f96ac6444f4d798d6ae81e387c851d286bc3165da088afe06daf2e90f84e  src/sound/things.ts
+Mon Dec 21 06:09:35 UTC 2026
+timeout 20 npm test -- --maxWorkers=1 tests/B15732/pile.test.ts
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/B15732/pile.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/b15677[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15732/pile.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 06:09:37
+[2m   Duration [22m 2.50s[2m (transform 1.77s, setup 0ms, import 2.31s, tests 29ms, environment 0ms)[22m
+
+RC=0
+elapsed_s=4.91
