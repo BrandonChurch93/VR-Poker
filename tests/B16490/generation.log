@@ -1,0 +1,55 @@
+541025070cc6a5d6221ebb0f90a54273f810b110
+b9f0f3fdc04ac01bb34061644756dde21c1facc7
+b6a0b795ec7e504ebe2d9e298a49e9b0c2c28b7debb0e2ca5da2723da2358bc1  src/sound/PLAYED-SHOP-MUSIC.md
+4b36b2a9a39b29b735fc7a81d5cd479aa10500f70812d71106da6bcfea51f44c  src/sound/PLAYED.md
+Mon Dec 21 14:49:17 UTC 2026 primary free=17328697344 projection=67108864
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs
+
+sound:played: src/sound/PLAYED.md written: 89 rows, 89 played today by a line of the code, 0 planned (RULED by the lead), 0 UNKNOWN, 28 writer calls with no id read, 562 files read.
+sound:played: planned rows by unit (each unit counted in every row that names it; 0 rows name more than one): . By phase: . Plan entries 0: RULED 0, PROPOSED 0, UNKNOWN 0; faults 0.
+Mon Dec 21 14:49:18 UTC 2026 shop free=17328697344 projection=67108864
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs --shop-music
+
+sound:played --shop-music: src/sound/PLAYED-SHOP-MUSIC.md written: 49 rows; PLAYED 48, MADE, NOT PLAYED 0, PLAYED BY THE CODE, NO FILE 1, NOT MADE, NOT PLAYED 0; 9 sounds of the game's own played by a hook of the shop (8 of them by the shop's hooks alone; src/sound/PLAYED.md counts each as played); 13 hooks with no id read; 562 files read.
+Mon Dec 21 14:49:21 UTC 2026 compare free=17328689152 projection=67108864
+ src/sound/PLAYED-SHOP-MUSIC.md | 28 ++++++++++++++--------------
+ src/sound/PLAYED.md            | 10 +++++-----
+ 2 files changed, 19 insertions(+), 19 deletions(-)
+048256eb6d4fe3289a8f2f970dfa328b8704853b583a391cea9e6d1ed0afb104  src/sound/PLAYED-SHOP-MUSIC.md
+47f7c609082deb7f626803f1d2e0f3a31ca269b37c9a67630af10be02454b276  src/sound/PLAYED.md
+src/sound/PLAYED-SHOP-MUSIC.md
+--- /dev/fd/63	2026-12-21 14:49:21.222400666 +0000
++++ /dev/fd/62	2026-12-21 14:49:21.222400666 +0000
+@@ -48,7 +48,7 @@
+ | ext.down | shop | PLAYED | src/shop/hears.ts:LINE (returned by `noisesHeard`; src/shop/system.ts:LINE hands each to `heardNoise`, a hook pushe
+ | clip.on | shop | PLAYED | src/shop/items.ts:LINE (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSo
+ | clip.buzz | shop | PLAYED | src/shop/items.ts:LINE (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `add
+-| clip.cut | shop | PLAYED | src/shop/items.ts:LINE (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addS
++| clip.cut | shop | PLAYED | src/shop/items.ts:LINE (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addS
+ | clip.off | shop | PLAYED | src/shop/items.ts:LINE (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addS
+ | tonic.open | shop | PLAYED | src/shop/items.ts:LINE (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `ad
+ | tonic.splash | shop | PLAYED | src/shop/items.ts:LINE (a hook in a list `sounds` of the shop; ShopEngine hands every hook of `this.sounds` to 
+Rows: 49 (shop 44, music 5). PLAYED: 48 (shop 43, music 5). MADE, NOT PLAYED: 0 (shop 0, music 0). PLAYED BY THE CODE, NO FILE: 1 (shop 1, music 0). NOT MADE, NOT PLAYED: 0 (shop 0, music 0).
+src/sound/PLAYED.md
+Rows: 89. Played today by a line of the code: 89. UNKNOWN: 0. Planned (nothing plays it today; the lead ruled its unit and phase): 0.
+Mon Dec 21 14:49:21 UTC 2026 primary-check free=17328664576 projection=67108864
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs --check
+
+sound:played: src/sound/PLAYED.md is what the tool writes now (89 rows, 89 played today, 0 planned (RULED), 0 UNKNOWN; 562 files read).
+Mon Dec 21 14:49:22 UTC 2026 shop-check free=17328685056 projection=67108864
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs --shop-music --check
+
+sound:played --shop-music: src/sound/PLAYED-SHOP-MUSIC.md is what the tool writes now (49 rows; PLAYED 48, MADE, NOT PLAYED 0, PLAYED BY THE CODE, NO FILE 1, NOT MADE, NOT PLAYED 0; 9 sounds of the game's own played by a hook of the shop (8 of them by the shop's hooks alone; src/sound/PLAYED.md counts each as played); 13 hooks with no id read; 562 files read).
+## agent/reports-B16490
+ M src/sound/PLAYED-SHOP-MUSIC.md
+ M src/sound/PLAYED.md
+?? tests/B16490/
+Mon Dec 21 14:49:25 UTC 2026

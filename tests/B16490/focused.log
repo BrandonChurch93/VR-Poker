@@ -1,0 +1,23 @@
+541025070cc6a5d6221ebb0f90a54273f810b110
+b9f0f3fdc04ac01bb34061644756dde21c1facc7
+-| clip.cut | shop | PLAYED | src/shop/items.ts:791 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | src/shop/items.ts:797 | src/shop/engine.ts:1340; src/shop/engine.ts:1367; src/shop/items.ts:778 | an item of 1 piece, each on disk in both sets | the clippers in the hair; while the clippers are in hair |
++| clip.cut | shop | PLAYED | src/shop/items.ts:791 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | src/shop/items.ts:797 | src/shop/engine.ts:1340; src/shop/engine.ts:1367; src/shop/items.ts:778; src/shop/system.ts:1266; src/shop/system.ts:1498; src/sound/player.ts:1621 | an item of 1 piece, each on disk in both sets | the clippers in the hair; while the clippers are in hair |
+Mon Dec 21 14:49:30 UTC 2026 focused free=17328664576 projection=268435456
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/intercept[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.playedshop.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 2190[2mms[22m[39m
+     [33m[2m✓[22m[39m is what the tool writes now [33m 2171[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.played.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 6477[2mms[22m[39m
+     [33m[2m✓[22m[39m the rows it marks as played are the rows the code plays now (run npm run sound:played when this fails) [33m 1290[2mms[22m[39m
+     [33m[2m✓[22m[39m every line of the kit or the script that PLAYED.md names for a row holds that row's id (run npm run sound:played when this fails) [33m 1348[2mms[22m[39m
+     [33m[2m✓[22m[39m B206, the plan: every row of the game's own is played today (file and line) or has one entry of src/sound/plan.json, and none has both [33m 1261[2mms[22m[39m
+     [33m[2m✓[22m[39m B234, the file: the 1 entry left is RULED by B234 (peanut.head, ruled by B267 on the manager's call M60, is played and left the plan), the three of the street left the plan when the room played them, and the counts in PLAYED.md are the tool's [33m 1304[2mms[22m[39m
+     [33m[2m✓[22m[39m B2384 (3): the lines the lead ruled into the file are kept in src/sound/plan.json and printed by the tool under a heading of their own; a line that does not end on its ruling is a fault [33m 1239[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m28 passed[39m[22m[90m (28)[39m
+[2m   Start at [22m 14:49:33
+[2m   Duration [22m 6.78s[2m (transform 222ms, setup 0ms, import 281ms, tests 8.67s, environment 0ms)[22m
+
+Mon Dec 21 14:49:39 UTC 2026
