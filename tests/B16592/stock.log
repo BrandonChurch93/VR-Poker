@@ -1,0 +1,168 @@
+B16592 #3 stock npm test 480s/960s 5+2GiB
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9018896384 17108905984  35% /
+2026-12-21T08:21:39,740890029-07:00
+
+> vr-poker@0.0.0 test
+> vitest run tests/room.shaders.test.ts tests/B16553 tests/B16563 tests/B16564 tests/livesound.played.test.ts tests/livesound.playedshop.test.ts
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯  unit  tests/livesound.playedshop.test.ts (11 tests | 1 failed) 2430ms
+     ✓ a hook with the id as a string plays it, a hook in a comment does not, and a name is followed to its const just above 3ms
+     ✓ a hook that says stop is no play and stands apart; a line that only names the id plays nothing 1ms
+     ✓ the verdict is the two proofs together: the file real, and a line that plays it 1ms
+     ✓ the radio's piece counts by the config's list and the radio's writer; the tape by the hook of music.tape.id; a piece in neither is not played 0ms
+     ✓ a hook the tool reads no id from is told, and a sound of the game's own that a hook plays is named apart 1ms
+     ✓ the table of the game's own (played.mjs) counts a hook of the shop as a play, names the road's end in its words, and stops when a hook plays a row and the road's end is gone 2ms
+     ✓ the road's end, the page's systems and the radio's writer must be found, or the tool fails and writes nothing 4ms
+     ✓ counts the ids of the function whose rows a caller hands to the method, at their own lines, and says the road 1ms
+     ✓ counts nothing when no caller hands the method a row's id, when the function is gone, or when the hook stands outside the method 1ms
+     ✓ holds every row of the shop and every piece of music once, and no other row 5ms
+     × is what the tool writes now 2411ms
+ ✓  unit  tests/B16563/activity-pieces.test.ts (4 tests) 49ms
+ ✓  unit  tests/B16564/listener.test.ts (2 tests) 218ms
+ ❯  unit  tests/livesound.played.test.ts (17 tests | 1 failed) 7004ms
+     ✓ the game's own is 89 rows of the list, and every one of them is in the table once 8ms
+     ✓ a row either names the line that plays it or the unit and phase the lead ruled for it; none is left empty, none says both and none says UNKNOWN 3ms
+     ✓ the rows it marks as played are the rows the code plays now (run npm run sound:played when this fails)  1349ms
+     ✓ the cards dealt: cards.deal is played by the line of src/sound/deal.ts that sounds each card 0ms
+     ✓ a string in a writer's call, a name that stands for it, and a road are plays; a mention and a comment are not 4ms
+     ✓ what the kit and the script state of a row: the lines that name it, and a phase only where a page gives one 4ms
+     ✓ every line of the kit or the script that PLAYED.md names for a row holds that row's id (run npm run sound:played when this fails)  1402ms
+     × B206, the plan: every row of the game's own is played today (file and line) or has one entry of src/sound/plan.json, and none has both 1402ms
+     ✓ B206: a plan with a unit that is not one of the seven fails, and so does a row with both, with neither, or with words that are not its own 2ms
+     ✓ B215 (a): the kit's table is read row by row: the first cell, the units in backticks, the line; "the same" takes the row above with it 2ms
+     ✓ B215 (b): the words an entry holds may stand in the kit's row for the unit first, in the config's words second; the cell says which; in neither is a fault 1ms
+     ✓ B215 (c): an entry may name two or more units where the row's thing is "the man", each one of the seven, with a phase for each or the one the kit states 2ms
+     ✓ B234: the lead's mark is RULED with the decision's number; a RULED entry is checked as a PROPOSED one was; PROPOSED and UNKNOWN are faults of the tool's own plan 4ms
+     ✓ B234, the file: the 1 entry left is RULED by B234 (peanut.head, ruled by B267 on the manager's call M60, is played and left the plan), the three of the street left the plan when the room played them, and the counts in PLAYED.md are the tool's  1372ms
+     ✓ B225: the count of files read is not in the file, so one more file that plays nothing leaves the file's text as it was 10ms
+     ✓ B2384 (3): the lines the lead ruled into the file are kept in src/sound/plan.json and printed by the tool under a heading of their own; a line that does not end on its ruling is a fault  1435ms
+     ✓ a road that is no longer in the code is a failure of the tool, not a silence 1ms
+stdout | tests/B16553/wet.test.ts > plays both shipped takes across physical impacts without changing the level or advancing RNG
+live [{"tick":316,"action":"play","id":"liquid.thrown","kind":"sound","at":[-0.0026332311677545895,1.2158317121914348,-0.3873841400883208],"source":"Sal","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":467,"action":"play","id":"liquid.thrown","kind":"sound","at":[0.7293542308433337,1.2911980627357962,0.09207247692904662],"source":"Donnie","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]
+capture [{"tick":316,"action":"play","id":"liquid.thrown","kind":"sound","at":[-0.0026332311677545895,1.2158317121914348,-0.3873841400883208],"source":"Sal","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":467,"action":"play","id":"liquid.thrown","kind":"sound","at":[0.7293542308433337,1.2911980627357962,0.09207247692904662],"source":"Donnie","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]
+
+ ✓  unit  tests/B16553/wet.test.ts (2 tests) 2672ms
+   ✓ keeps dry impact and unplaced, scripted or controlled hooks out of wet selection  1464ms
+   ✓ plays both shipped takes across physical impacts without changing the level or advancing RNG  1207ms
+stdout | tests/room.shaders.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn
+[room.shaders] tier=rough compiled=142 linked=71 shaderErrors=0 consoleShaderErrors=0 wallRgb=[117,84,60] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls and a developed photo drawn
+[room.shaders] tier=film compiled=216 linked=108 shaderErrors=0 consoleShaderErrors=0 wallRgb=[116,83,59] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ ✓  browser  tests/room.shaders.test.ts (2 tests) 214829ms
+     ✓ compiles and links every rough room program with walls and a developed photo drawn  31795ms
+     ✓ compiles and links every film room program with walls and a developed photo drawn  183032ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/livesound.played.test.ts > the tool, on a made-up tree > B206, the plan: every row of the game's own is played today (file and line) or has one entry of src/sound/plan.json, and none has both
+AssertionError: expected '# What plays each sound of the game\'…' to be '# What plays each sound of the game\'…' // Object.is equality
+
+- Expected
++ Received
+
+@@ -33,11 +33,11 @@
+  | cards.riffle | cards | src/sound/system.ts:241 (returned by soundOfHappening; stepGame hands it to `sounding`) | plays today | src/sound/loader.ts:201 | Sal's hands and the deck; Sal shuffles before every deal |  |  |
+  | cards.overhand | cards | src/sound/system.ts:304 (`sounding`) | plays today | src/sound/loader.ts:205 | Sal's hands and the deck; now and then in place of the riffle |  |  |
+  | cards.deal | cards | src/sound/deal.ts:230 (`sounding`) | plays today | src/sound/deal.ts:52; src/sound/loader.ts:206 | Sal's hand, each card as it lands; each card dealt, placed where it lands |  |  |
+  | cards.toss | cards | src/sound/system.ts:248 (returned by soundOfHappening; stepGame hands it to `sounding`) | plays today | src/sound/loader.ts:207 | the cards as they land in the middle; a fold, by the player or a man |  |  |
+  | cards.flip | cards | src/sound/system.ts:259 (returned by soundOfHappening; stepGame hands it to `sounding`); src/sound/system.ts:573 (`sounding`) | plays today | src/sound/loader.ts:208 | the cards turned over; showdown; cards turned face up |  |  |
+- | cards.pickup | cards | src/sound/system.ts:703 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/things.ts:869 (`sounding`) | plays today | src/sound/card-fan.ts:59; src/sound/loader.ts:245; src/sound/player.ts:1636 | the player's or a man's hand; five cards picked up and squared into a fan |  |  |
++ | cards.pickup | cards | src/sound/system.ts:703 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/things.ts:869 (`sounding`) | plays today | src/sound/card-fan.ts:59; src/sound/loader.ts:245; src/sound/player.ts:1635 | the player's or a man's hand; five cards picked up and squared into a fan |  |  |
+  | cards.slide | cards | src/sound/system.ts:257 (returned by soundOfHappening; stepGame hands it to `sounding`) | plays today | src/sound/draw-slide.ts:12; src/sound/loader.ts:209 | the card under the player's fingertips; the player slides unwanted cards forward to swap them |  |  |
+  | cards.floor | cards | src/sound/things.ts:101 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/core/activity.ts:46; src/sound/loader.ts:291; src/talk/facts.ts:83; src/talk/list.ts:61; src/talk/triggers.ts:404 | the cards on the floor; cards leave the table |  |  |
+  | money.push | cards | src/sound/system.ts:245 (returned by soundOfHappening; stepGame hands it to `sounding`); src/sound/system.ts:249 (returned by soundOfHappening; stepGame hands it to `sounding`); src/sound/system.ts:269 (returned by soundOfHappening; stepGame hands it to `sounding`) | plays today | src/sound/loader.ts:210 | the stack as it moves; a banded stack pushed over the line: bet, call or raise |  |  |
+  | money.drop | cards | src/scenes/table/moneydrop.ts:35 (`sounding`) | plays today | src/scenes/table/moneydrop.ts:15; src/sound/loader.ts:212 | the pile in the middle; stacks dropped or tossed onto the pot |  |  |
+  | money.rake | cards | src/sound/system.ts:262 (returned by soundOfHappening; stepGame hands it to `sounding`) | plays today | src/sound/loader.ts:211 | the pot as it is pulled in; the winner pulls the pot in |  |  |
+@@ -96,11 +96,11 @@
+  | chair.scrape | room | src/sound/things.ts:1038 (`sounding`) | plays today | src/sound/loader.ts:321; src/sound/things.ts:936; src/sound/things.ts:936 | the chair legs; a chair is shoved a few inches |  |  |
+  | cloth.leather | room | src/sound/gesture.ts:24 (a row of GESTURE_CLOTH; stepGestures hands it to `sounding` on the first drawn step of a man's hand answering a touch); src/sound/system.ts:686 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:691 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:694 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:727 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action) | plays today | src/sound/loader.ts:239 | Vince's jacket; Vince moves |  |  |
+  | cloth.wool | room | src/sound/system.ts:685 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:690 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:747 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:748 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action) | plays today | src/sound/loader.ts:238 | Sal's suit; Sal moves |  |  |
+  | cloth.satin | room | src/sound/gesture.ts:24 (a row of GESTURE_CLOTH; stepGestures hands it to `sounding` on the first drawn step of a man's hand answering a touch); src/sound/system.ts:687 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:692 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:741 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action); src/sound/system.ts:742 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action) | plays today | src/sound/loader.ts:240 | Donnie's jacket; Donnie moves |  |  |
+  | beads.click | room | src/scenes/room/room.ts:485 (`addSound`); src/scenes/room/room.ts:494 (`addSound`) | plays today | src/scenes/room/room.ts:26; src/sound/loader.ts:221 | the bead curtain; the bead curtain stirs now and then |  |  |
+- | felt.brush | room | src/sound/brush.ts:82 (`sounding`) | plays today | src/sound/brush.ts:95; src/sound/loader.ts:255; src/sound/player.ts:1630 | the player's sleeve on the felt; a hand or forearm drags on the felt |  |  |
++ | felt.brush | room | src/sound/brush.ts:82 (`sounding`) | plays today | src/sound/brush.ts:95; src/sound/loader.ts:255; src/sound/player.ts:1629 | the player's sleeve on the felt; a hand or forearm drags on the felt |  |  |
+  | drop.felt | room | src/sound/things.ts:129 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/sound/loader.ts:298 | where it lands; a small hard thing is dropped on the felt |  |  |
+  | drop.metal_floor | room | src/sound/things.ts:130 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/sound/loader.ts:299 | where it lands; the lighter, or another small metal thing, hits the floor |  |  |
+  | drop.plastic_floor | room | src/sound/things.ts:131 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/sound/loader.ts:300 | where it lands; a heavy plastic thing hits the floor (camera, tape player) |  |  |
+  | drop.wall | room | src/sound/things.ts:136 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/sound/loader.ts:301 | where it hits; a thrown thing hits the plaster wall |  |  |
+  | hit.slap | hands | src/shop/items.ts:154 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/temper.ts:339 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | plays today | src/shop/returns.ts:34; src/sound/loader.ts:265 | the man's cheek; the player slaps a man |  |  |
+
+ ❯ tests/livesound.played.test.ts:200:27
+    198|     }
+    199|     // The file on disk is what the tool writes with the plan, and no …
+    200|     expect(playedText(t)).toBe(file);
+       |                           ^
+    201|     for (const row of tableRows) if (row[7]) expect(row[3], row[0]).to…
+    202|     for (const row of tableRows) if (row[3] === "plays today") expect(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   unit  tests/livesound.playedshop.test.ts > src/sound/PLAYED-SHOP-MUSIC.md > is what the tool writes now
+AssertionError: expected '# What plays each sound of the shop a…' to be '# What plays each sound of the shop a…' // Object.is equality
+
+- Expected
++ Received
+
+@@ -29,28 +29,28 @@
+  | camera.print | shop | PLAYED | src/shop/hears.ts:2281 (returned by `noisesHeard`; src/shop/system.ts:1345 hands each to `heardNoise`, a hook pushed to the shop's `sounds` (src/shop/engine.ts:990); ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/engine.ts:2080; src/shop/hears.ts:2214 | an item of 2 pieces, each on disk in both sets | the print; the print is shaken |
+  | tape.buttons | shop | PLAYED | src/shop/items.ts:468 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:493 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | none | an item of 4 pieces, each on disk in both sets | the tape player; play, stop and eject are pressed |
+  | tape.load | shop | PLAYED BY THE CODE, NO FILE | src/shop/items.ts:469 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | none | no item | the tape player; a cassette goes in |
+  | tape.hiss | shop | PLAYED | src/shop/items.ts:471 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | src/shop/items.ts:504; src/shop/items.ts:528 | src/shop/engine.ts:1337; src/shop/engine.ts:1365; src/sound/levels.ts:165; src/sound/player.ts:225 | an item of 1 piece, each on disk in both sets | the tape player; under the tape's music while it plays |
+  | spray.burst | shop | PLAYED | src/shop/items.ts:549 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/engine.ts:2080; src/shop/uses.ts:178 | an item of 3 pieces, each on disk in both sets | the hairspray can; a short burst of hairspray |
+- | spray.stream | shop | PLAYED | src/shop/items.ts:555 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | src/shop/items.ts:730 | src/shop/engine.ts:1342; src/shop/engine.ts:1370; src/shop/engine.ts:2080; src/shop/items.ts:721; src/shop/uses.ts:182; src/sound/player.ts:658; src/sound/player.ts:1378; src/sound/player.ts:1379; src/sound/pressurized.ts:10 | an item of 1 piece, each on disk in both sets | the hairspray can; while the nozzle is held down |
++ | spray.stream | shop | PLAYED | src/shop/items.ts:555 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | src/shop/items.ts:730 | src/shop/engine.ts:1342; src/shop/engine.ts:1370; src/shop/engine.ts:2080; src/shop/items.ts:721; src/shop/uses.ts:182; src/sound/player.ts:658; src/sound/player.ts:1379; src/sound/player.ts:1380; src/sound/pressurized.ts:10 | an item of 1 piece, each on disk in both sets | the hairspray can; while the nozzle is held down |
+  | spray.shake | shop | PLAYED | src/shop/hears.ts:2241 (returned by `noisesHeard`; src/shop/system.ts:1345 hands each to `heardNoise`, a hook pushed to the shop's `sounds` (src/shop/engine.ts:990); ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/hears.ts:2271 (returned by `noisesHeard`; src/shop/system.ts:1345 hands each to `heardNoise`, a hook pushed to the shop's `sounds` (src/shop/engine.ts:990); ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/engine.ts:993; src/shop/hears.ts:2214 | an item of 2 pieces, each on disk in both sets | the hairspray can; the can is shaken or dropped |
+  | fire.ball | shop | PLAYED | src/shop/items.ts:574 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/engine.ts:2080; src/shop/uses.ts:188 | an item of 2 pieces, each on disk in both sets | the flame in front of the can; hairspray is sprayed through the lighter flame |
+  | flare.strike | shop | PLAYED | src/shop/items.ts:594 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/engine.ts:2054 | an item of 1 piece, each on disk in both sets | the road flare; the flare is struck |
+  | flare.burn | shop | PLAYED | src/shop/engine.ts:2086 (`addSound`); src/shop/items.ts:599 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | src/shop/items.ts:760 | src/shop/engine.ts:1341; src/shop/engine.ts:1369; src/shop/engine.ts:2054; src/shop/items.ts:755; src/sound/flare-burn.ts:9; src/sound/player.ts:658 | an item of 1 piece, each on disk in both sets | the road flare; while the flare burns |
+  | crackers.fuse | shop | PLAYED | src/shop/items.ts:606 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | none | an item of 1 piece, each on disk in both sets | the fuse; a fuse is lit |
+  | crackers.string | shop | PLAYED | src/shop/items.ts:607 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/uses.ts:191 | an item of 2 pieces, each on disk in both sets | where the string lies; a string of firecrackers goes off |
+  | crackers.single | shop | PLAYED | src/shop/engine.ts:1177 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:620 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/uses.ts:194 | an item of 3 pieces, each on disk in both sets | where it lies; one firecracker goes off |
+- | rocket.launch | shop | PLAYED | src/shop/items.ts:626 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/engine.ts:2067; src/sound/flight.ts:12; src/sound/player.ts:1206; src/sound/player.ts:1638 | an item of 1 piece, each on disk in both sets | the bottle rocket; a bottle rocket goes |
+- | rocket.skitter | shop | PLAYED | src/shop/items.ts:627 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/engine.ts:2067; src/sound/flight.ts:12; src/sound/flight.ts:17; src/sound/player.ts:1206; src/sound/player.ts:1638 | an item of 1 piece, each on disk in both sets | the rocket along the wall; the rocket runs around the room |
++ | rocket.launch | shop | PLAYED | src/shop/items.ts:626 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/engine.ts:2067; src/sound/flight.ts:12; src/sound/player.ts:1206; src/sound/player.ts:1639 | an item of 1 piece, each on disk in both sets | the bottle rocket; a bottle rocket goes |
++ | rocket.skitter | shop | PLAYED | src/shop/items.ts:627 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/engine.ts:2067; src/sound/flight.ts:12; src/sound/flight.ts:17; src/sound/player.ts:1206; src/sound/player.ts:1639 | an item of 1 piece, each on disk in both sets | the rocket along the wall; the rocket runs around the room |
+  | ext.pin | shop | PLAYED | src/shop/items.ts:638 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | none | an item of 2 pieces, each on disk in both sets | the extinguisher; the pin is pulled |
+  | ext.start | shop | PLAYED | src/shop/items.ts:659 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/engine.ts:946 | an item of 1 piece, each on disk in both sets | the nozzle; the blast starts |
+  | ext.blast | shop | PLAYED | src/shop/engine.ts:715 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/engine.ts:1052 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:661 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | src/shop/engine.ts:1323; src/shop/engine.ts:1401; src/shop/engine.ts:1405; src/shop/items.ts:643 | src/shop/engine.ts:946; src/shop/engine.ts:1051; src/shop/engine.ts:1338; src/shop/engine.ts:1366; src/sound/player.ts:658; src/sound/pressurized.ts:11 | an item of 1 piece, each on disk in both sets | the nozzle; while the handle is held |
+  | ext.end | shop | PLAYED | src/shop/items.ts:644 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/sound/tuning.ts:148 | an item of 1 piece, each on disk in both sets | the nozzle; the blast stops |
+  | ext.down | shop | PLAYED | src/shop/hears.ts:2242 (returned by `noisesHeard`; src/shop/system.ts:1345 hands each to `heardNoise`, a hook pushed to the shop's `sounds` (src/shop/engine.ts:990); ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/engine.ts:993; src/shop/hears.ts:2214 | an item of 2 pieces, each on disk in both sets | the extinguisher; the extinguisher is set down or dropped |
+  | clip.on | shop | PLAYED | src/shop/items.ts:680 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/system.ts:1506; src/shop/system.ts:1508 | an item of 1 piece, each on disk in both sets | the clippers; the clippers are switched on |
+- | clip.buzz | shop | PLAYED | src/shop/items.ts:688 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | src/shop/items.ts:774 | src/shop/engine.ts:1339; src/shop/engine.ts:1368; src/shop/items.ts:764; src/shop/system.ts:1506; src/shop/system.ts:1510; src/sound/clipper.ts:7; src/sound/player.ts:658; src/sound/player.ts:1651 | an item of 1 piece, each on disk in both sets | the clippers; while the clippers run |
+- | clip.cut | shop | PLAYED | src/shop/items.ts:791 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | src/shop/items.ts:797 | src/shop/engine.ts:1340; src/shop/engine.ts:1367; src/shop/items.ts:778; src/shop/system.ts:1266; src/shop/system.ts:1498; src/sound/player.ts:1641 | an item of 1 piece, each on disk in both sets | the clippers in the hair; while the clippers are in hair |
++ | clip.buzz | shop | PLAYED | src/shop/items.ts:688 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | src/shop/items.ts:774 | src/shop/engine.ts:1339; src/shop/engine.ts:1368; src/shop/items.ts:764; src/shop/system.ts:1506; src/shop/system.ts:1510; src/sound/clipper.ts:7; src/sound/player.ts:658; src/sound/player.ts:1652 | an item of 1 piece, each on disk in both sets | the clippers; while the clippers run |
++ | clip.cut | shop | PLAYED | src/shop/items.ts:791 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | src/shop/items.ts:797 | src/shop/engine.ts:1340; src/shop/engine.ts:1367; src/shop/items.ts:778; src/shop/system.ts:1266; src/shop/system.ts:1498; src/sound/player.ts:1642 | an item of 1 piece, each on disk in both sets | the clippers in the hair; while the clippers are in hair |
+  | clip.off | shop | PLAYED | src/shop/items.ts:694 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | none | an item of 1 piece, each on disk in both sets | the clippers; the clippers are switched off |
+  | tonic.open | shop | PLAYED | src/shop/items.ts:710 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | none | an item of 2 pieces, each on disk in both sets | the tonic bottle; the tonic is opened |
+  | tonic.splash | shop | PLAYED | src/shop/items.ts:887 (a hook in a list `sounds` of the shop; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/engine.ts:2075 | an item of 2 pieces, each on disk in both sets | the man's head; tonic is shaken onto a man's head |
+  | tonic.grow | shop | PLAYED | src/shop/items.ts:898 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:913 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:927 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/engine.ts:2075 | an item of 2 pieces, each on disk in both sets | the man's head; hair comes in after the tonic |
+  | drop.can_floor | shop | PLAYED | src/shop/hears.ts:2240 (returned by `noisesHeard`; src/shop/system.ts:1345 hands each to `heardNoise`, a hook pushed to the shop's `sounds` (src/shop/engine.ts:990); ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | none | src/shop/engine.ts:993; src/shop/hears.ts:2214 | an item of 2 pieces, each on disk in both sets | where it lands; the hairspray can or the tonic bottle hits the floor |
+
+ ❯ tests/livesound.playedshop.test.ts:220:18
+    218|     const now = shopMusicTable(r.rows, r.music, readTree(), r.config, …
+    219|     expect(now.faults).toEqual([]);
+    220|     expect(file).toBe(shopMusicText(now));
+       |                  ^
+    221|   });
+    222| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  2 failed | 36 passed (38)
+   Start at  08:21:42
+   Duration  229.16s (transform 8.32s, setup 0ms, import 14.32s, tests 227.20s, environment 1ms)
+
+2026-12-21T08:25:31,517397988-07:00
+exit=1
