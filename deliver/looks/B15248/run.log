@@ -1,0 +1,6 @@
+0.121 Tesla T4, 620.70.10
+4.898 {'renderer': 'ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)', 'lost': False, 'failed': None}
+16.589 seated.jpg rough step 1 tick 16
+17.891 first frame passed
+80.600 blocked.jpg rough step 5 tick 3853
+80.847 First card tap did not open it
