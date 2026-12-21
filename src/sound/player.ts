@@ -1358,6 +1358,20 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
   };
 
   const retireSuspended = (log: readonly SoundEvent[], tick: number, limit: number) => {
+    // A refused wake can outlast a shot already playing. Its native clock
+    // hasn't advanced, so retire the source before the next trusted press.
+    // Loose shots start at their offset even within late grace (also on
+    // demand); into already includes the offset's rate, not the row's age.
+    if (log === events && ownsPause?.refusedWake?.()) for (const v of loose) {
+      const { row, source, into } = v;
+      if (!looseShot(row) || !startedLoose.has(row) || !source.buffer || v.startedAt > audio.currentTime) continue;
+      const age = tick - row.tick - 1;
+      if (age <= 0 || !Number.isFinite(row.rate) || row.rate <= 0 || !Number.isFinite(into) || into < 0) continue;
+      const position = into + age / clock.tickHz * row.rate;
+      if (!Number.isFinite(position) || !(position >= source.buffer.duration)) continue;
+      try { source.stop(audio.currentTime); } catch { /* already ended */ }
+      drop(v);
+    }
     // Natural speech ends have no stop row. Retire expired voices while
     // silent, before a trusted press can restart them under the next line.
     if (log === events) for (const [key, v] of keyed) {
