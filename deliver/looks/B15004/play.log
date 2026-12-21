@@ -1,0 +1,103 @@
+
+> vr-poker@0.0.0 build:play
+> node tools/build.mjs --play
+
+Config: valid with what is on disk.
+✗ Build failed in 482ms
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+Build failed with 7 errors:
+
+[UNRESOLVED_IMPORT] Could not resolve '../../../../pipeline/blender/sal/body.json' in src/capture/studies/actors/pose.ts
+   ╭─[ src/capture/studies/actors/pose.ts:2:17 ]
+   │
+ 2 │ import sal from "../../../../pipeline/blender/sal/body.json";
+   │                 ──────────────────────┬─────────────────────  
+   │                                       ╰─────────────────────── Module not found.
+   │ 
+   │ Help: 'src/capture/studies/actors/pose.ts' is imported by the following path:
+   │         - src/capture/studies/actors/pose.ts
+   │         - src/capture/studies/actors/index.ts
+   │         - src/capture/studies/index.ts
+   │         - src/capture/api.ts
+   │         - src/main.ts
+   │         - index.html
+───╯
+
+[UNRESOLVED_IMPORT] Could not resolve '../../../../pipeline/blender/vince/body.json' in src/capture/studies/actors/pose.ts
+   ╭─[ src/capture/studies/actors/pose.ts:3:19 ]
+   │
+ 3 │ import vince from "../../../../pipeline/blender/vince/body.json";
+   │                   ───────────────────────┬──────────────────────  
+   │                                          ╰──────────────────────── Module not found.
+   │ 
+   │ Help: 'src/capture/studies/actors/pose.ts' is imported by the following path:
+   │         - src/capture/studies/actors/pose.ts
+   │         - src/capture/studies/actors/index.ts
+   │         - src/capture/studies/index.ts
+   │         - src/capture/api.ts
+   │         - src/main.ts
+   │         - index.html
+───╯
+
+[UNRESOLVED_IMPORT] Could not resolve '../../../../pipeline/blender/donnie/body.json' in src/capture/studies/actors/pose.ts
+   ╭─[ src/capture/studies/actors/pose.ts:4:20 ]
+   │
+ 4 │ import donnie from "../../../../pipeline/blender/donnie/body.json";
+   │                    ───────────────────────┬───────────────────────  
+   │                                           ╰───────────────────────── Module not found.
+   │ 
+   │ Help: 'src/capture/studies/actors/pose.ts' is imported by the following path:
+   │         - src/capture/studies/actors/pose.ts
+   │         - src/capture/studies/actors/index.ts
+   │         - src/capture/studies/index.ts
+   │         - src/capture/api.ts
+   │         - src/main.ts
+   │         - index.html
+───╯
+
+[UNRESOLVED_IMPORT] Could not resolve '../../../../pipeline/blender/sal/sal.json' in src/capture/studies/actors/pose.ts
+   ╭─[ src/capture/studies/actors/pose.ts:5:21 ]
+   │
+ 5 │ import salFace from "../../../../pipeline/blender/sal/sal.json";
+   │                     ─────────────────────┬─────────────────────  
+   │                                          ╰─────────────────────── Module not found.
+   │ 
+   │ Help: 'src/capture/studies/actors/pose.ts' is imported by the following path:
+   │         - src/capture/studies/actors/pose.ts
+   │         - src/capture/studies/actors/index.ts
+   │         - src/capture/studies/index.ts
+   │         - src/capture/api.ts
+   │         - src/main.ts
+   │         - index.html
+───╯
+
+[UNRESOLVED_IMPORT] Could not resolve '../../../../pipeline/heads/vince/presets.json' in src/capture/studies/actors/pose.ts
+   ╭─[ src/capture/studies/actors/pose.ts:6:23 ]
+   │
+ 6 │ import vinceFace from "../../../../pipeline/heads/vince/presets.json";
+   │                       ───────────────────────┬───────────────────────  
+   │                                              ╰───────────────────────── Module not found.
+   │ 
+   │ Help: 'src/capture/studies/actors/pose.ts' is imported by the following path:
+   │         - src/capture/studies/actors/pose.ts
+   │         - src/capture/studies/actors/index.ts
+   │         - src/capture/studies/index.ts
+   │         - src/capture/api.ts
+   │         - src/main.ts
+   │         - index.html
+───╯
+
+...
+    at aggregateBindingErrorsIntoJsError (file:///home/user/workspace/B15004/node_modules/rolldown/dist/shared/error-z4CTM_u3.mjs:110:18)
+    at unwrapBindingResult (file:///home/user/workspace/B15004/node_modules/rolldown/dist/shared/error-z4CTM_u3.mjs:78:128)
+    at #build (file:///home/user/workspace/B15004/node_modules/rolldown/dist/shared/rolldown-CiTwiklC.mjs:121:26)
+    at async buildEnvironment (file:///home/user/workspace/B15004/node_modules/vite/dist/node/chunks/node.js:35240:66)
+    at async Object.build (file:///home/user/workspace/B15004/node_modules/vite/dist/node/chunks/node.js:35680:19)
+    at async file:///home/user/workspace/B15004/tools/build.mjs:67:1 {
+  errors: [Getter/Setter]
+}
+
+Node.js v20.20.2
