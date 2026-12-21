@@ -1,0 +1,18 @@
+2026-12-21T12:13:07-07:00
+{
+  site: {
+    sha256: '0d3419ed9e1128468e5e430a2b52de3629edd22f10aeaf93518fd55ead170d96',
+    files: 131,
+    bytes: 143995168
+  },
+  driver: 'bacfafffb13b0af4894958742286a51fdf7780388b21b0df36cdd067fc1e12e8',
+  driverBytes: 41140,
+  audioIds: 170,
+  files: 132,
+  totalBytes: 144036308,
+  inventory: 'c6315af8ddf8ee5777976d2d5cc9fb324c5c15de06a01a3f4522fefed580cc4d'
+}
+
+real	0m1.422s
+user	0m0.908s
+sys	0m0.468s
