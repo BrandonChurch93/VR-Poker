@@ -260,6 +260,8 @@ export interface TablePort {
   clearClippers?(world: Readonly<World>, shape: ThingShape, at: Vec3): Vec3;
   /** Preview the tipping envelope and the table's path from the last carried pose. */
   clearTonic?(world: Readonly<World>, shape: ThingShape, at: Vec3, wrist?: Pose): Vec3;
+  /** Would descending at the previous bottle centre meet a seat post? */
+  tonicOverPost?(world: Readonly<World>, shape: ThingShape, y: number): boolean;
   /** Proposed dart or ball flight against this tick's solids. No movement or collision events. */
   clearThrowArc?(world: Readonly<World>, shape: ThingShape, from: Vec3, velocity: Vec3, dt: number, substeps: number): boolean;
   /**

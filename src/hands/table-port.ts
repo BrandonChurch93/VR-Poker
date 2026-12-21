@@ -870,6 +870,16 @@ export const realTablePort = (): TablePort => {
         null, at, lag ? Number(d.roundSide ?? 0) : 0);
       return out;
     },
+    tonicOverPost: (world, shape, y) => {
+      // heldRound takes a short horizontal step directly. At the lip
+      // even that step can cut the corner between two clear endpoints.
+      const [x, , z] = shape.p;
+      const post = table.MEN_SOLIDS.find(m => Math.hypot(x - m.x, z - m.z) < m.r + shape.radius - 1e-6);
+      if (!post) return false;
+      const { size } = kindOf(shape.kind);
+      const out = table.keepOut([x, y, z], Math.max(size[0], size[1]) / 2, shape.radius, table.headsOf(world.men));
+      return Math.hypot(out[0] - post.x, out[2] - post.z) >= post.r + shape.radius - 1e-6;
+    },
     clearThrowArc: (world, shape, from, velocity, dt, substeps) =>
       table.clearThrowArc(table.headsOf(world.men), from, velocity, kindOf(shape.kind), shape.halfHeight, shape.radius, dt, substeps),
     headEggOf: (world, man) => {

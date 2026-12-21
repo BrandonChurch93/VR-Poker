@@ -1238,9 +1238,17 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
         for (let i = 0; i < 16; i++) {
           const wrist = { p: tidy3(p), q: tidyQ(m.real.q) };
           const center = tidy3(add(wrist.p, lever));
-          const clear = preview.call(port, world, heldShape, center, wrist);
-          if (dist(center, clear) <= CATCH_UP_ROOM_M &&
-              dist(p, shoulder) <= arm && dist(p, curWristP) <= step) return p;
+          // On E up the long lever turns back as the wrist comes down.
+          // Allow a step for each, but shorten the wrist translation if
+          // together they would throw the centre farther in a single tick.
+          const down = heldShape.kind === "tonic" && st.gripBlend === 1 && center[1] < heldShape.p[1];
+          const goal = down ? within(center, heldShape.p, 2 * step) : center;
+          const clear = preview.call(port, world, heldShape, goal, wrist);
+          if (goal === center && dist(center, clear) <= CATCH_UP_ROOM_M &&
+              dist(p, shoulder) <= arm && dist(p, curWristP) <= step) {
+            if (down && port.tonicOverPost?.(world, heldShape, center[1])) return null;
+            return p;
+          }
           p = bounded(add(p, sub(clear, center)));
         }
         return null;
@@ -1253,7 +1261,8 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
         // preserving the last bottle height; never detach it from the grip.
         const last = sub(heldShape.p, lever);
         const out = norm([shoulder[0] - last[0], 0, shoulder[2] - last[2]]);
-        result = solve(bounded(add(last, scale(out, step)))) ?? solve(bounded(last));
+        const across = add(last, scale(out, step));
+        result = solve(bounded(across)) ?? solve(bounded(add(across, [0, step / 4, 0]))) ?? solve(bounded(last));
       }
       if (result && result !== kept.p) kept = { ...kept, p: result, moved: true };
     }

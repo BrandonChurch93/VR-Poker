@@ -33,13 +33,13 @@ const route=(kind:"clippers"|"tonic",name:string)=>{
   const actor:HandSide=clip?"left":"right",free=clip?"right":"left";
   const rows:Record<string,ReturnType<typeof empty>>={},first:Record<string,unknown>={};
   let stage="idle",x=0,y=-.2,prev=false,takes=0,releases=0,firstRelease=-1,atUp=-1;
-  let retreat=0,peakTravel=0,peakPreview=0,peakRaw=0,peakClay=0;
+  let retreat=0,peakTravel=0,peakPreview=0,peakRaw=0,peakClay=0,postCut=0,edgeChecks=0;
   let closest=10,grip:number[]|null=null,prior:Vec3|null=null;
   const log=(phase:string,data:object)=>console.log("BOUND "+JSON.stringify({name,kind,phase,t:w.tick,stage,...data}));
   const phase=(label:string)=>{stage=label;log("phase",{x,y,actor,eye:w.hands.head.p,p:tool.p,holds:w.hands[actor].holds});};
   const step=(n=1)=>{
     while(n-->0){
-      const t=w.tick,was=w.hands[actor].wrist.p,head=w.hands.head.p;
+      const t=w.tick,was=w.hands[actor].wrist.p,head=w.hands.head.p,otherWas=w.hands[free].wrist.p;
       const input=m.at(t,w);
       const previous=tool.p;
       hands.step(w,input,t,ctx);
@@ -84,7 +84,20 @@ const route=(kind:"clippers"|"tonic",name:string)=>{
         peakTravel=Math.max(peakTravel,travel);peakPreview=Math.max(peakPreview,error);
         peakRaw=Math.max(peakRaw,data.raw,data.freeRaw);
         peakClay=Math.max(peakClay,data.clay,data.freeClay);
+        // Check the chord independently of the preview using the actual
+        // drawn head's lowest vertical support and the table's seat radius.
+        const hd=w.men.Donnie.headDrawn!,seat=SEATS.Donnie;
+        const v=rot(qConj(qNorm(hd.q)),[0,1,0]);
+        const top=hd.p[1]-Math.hypot(...hd.halfM.map((h,i)=>h*v[i]))+kindOf(kind).size[1]/2;
+        for(let n=1;n<=32;n++){
+          const u=n/32;
+          const p=previous.map((a,i)=>a+(tool.p[i]-a)*u);
+          if(p[1]>=top-1e-6)continue;
+          edgeChecks++;
+          postCut=Math.max(postCut,seat.solidRadius+radiusOf(tool)-Math.hypot(p[0]-seat.at[0],p[2]-seat.at[1]));
+        }
         log("retreat",{tick:t,travel,error,from:previous,to:tool.p,asked,wrist:h.wrist.p,source:raw.wrist.p,
+          other:w.hands[free].wrist.p,otherStep:dist(w.hands[free].wrist.p,otherWas),
           side:tool.data.roundSide??null,eye:w.hands.head.p,...data});
       }
       if(stage!=="idle" && (Math.max(data.raw,data.clay,data.freeRaw,data.freeClay)>arm+.000003||
@@ -152,10 +165,11 @@ const route=(kind:"clippers"|"tonic",name:string)=>{
         move(.49,.48,32);move(.54,.57,32);
       }
       phase("sit");key("KeyE",false,120);
-      log("exit",{retreat,peakTravel,peakPreview,peakRaw,peakClay,p:tool.p,eye:w.hands.head.p});
+      log("exit",{retreat,peakTravel,peakPreview,peakRaw,peakClay,postCut,edgeChecks,p:tool.p,eye:w.hands.head.p});
       assert.equal(retreat,120);
       assert(peakPreview<1e-6);
       assert(peakTravel<.075);
+      assert(postCut<1e-5&&edgeChecks>0);
       assert(dist(w.hands.head.p,home)<.000003&&tool.p[2]>.22&&tool.p[1]<1);
     }
     phase("release");atUp=w.tick;button("up",60);
