@@ -53,6 +53,7 @@ import type { Ctx, SoundEvent, Thing, ThingHappening, Vec3, World } from "../cor
 import { CIGAR, cigarEndsOf } from "../shop/cigar";
 import { litLighterOf as litLighter } from "../shop/things";
 import { observeFlame } from "./flame";
+import { stepQuarterLandings } from "./quarter";
 import { isSounding, quiet, resound, sounding } from "./log";
 import { isPastLineOf } from "../scenes/table/money";
 export interface ThingSound {
@@ -282,6 +283,7 @@ export const stepThings = (world: World, ctx: Ctx, table: readonly ThingSound[] 
   }
   // Only with the table's own rows: a made-up table (a test's) asks for its rows alone.
   if (table === THING_SOUNDS) {
+    stepQuarterLandings(world, ctx, written);
     for (const s of takenFromTheBowl(world)) {
       const row = sounding(world, ctx, { id: "peanut.bowl", at: s.at });
       if (row) written.push(row);

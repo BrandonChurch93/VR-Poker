@@ -1,0 +1,258 @@
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8159801344 17968001024  32% /
+7df0aac67c0011ebe860f9894dfd632186b60397
+ M src/sound/things.ts
+ M tests/B16606/quarter.test.ts
+?? src/sound/quarter.ts
+?? tests/B16606/final.log
+++ NO_COLOR=1
+++ timeout -k 1 239 node --input-type=module -e 'import {startVitest} from "vitest/node"; const v=await startVitest("test",["tests/B16606/quarter.test.ts","tests/hands.mouse-drop.test.ts","tests/table.quarter-flight.test.ts","tests/shop.made.test.ts","tests/sound.things.test.ts"],{config:false,watch:false,run:true,maxWorkers:2,silent:false,reporters:["verbose"],testTimeout:120000}); await v.close()'
+
+ RUN  v4.1.12 /home/user/workspace
+
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a peanut let go over the ashtray: peanut.ashtray, then peanut.land
+MEASURED a peanut let go over the ashtray: the table said 15 hit peanut.0 on ashtray 2.13; 35 landed peanut.0 on felt 0.74 | heard 15 peanut.ashtray 0.387; 35 peanut.land 0.175
+
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > names only sounds of the list that have a kept piece, and no money (the table says money itself) 11ms
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a peanut let go over the ashtray: peanut.ashtray, then peanut.land 735ms
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a peanut let go over the player's glass, half full: peanut.plop
+MEASURED a peanut let go over the player's glass, half full: the table said 15 landed peanut.0 on glass.You 2.13 | heard 15 peanut.plop 0.425
+
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a peanut let go over the player's glass, empty: nothing sounds
+MEASURED a peanut let go over the player's glass, empty: the table said 15 landed peanut.0 on glass.You 2.13 | heard nothing
+
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a peanut let go over the player's glass, half full: peanut.plop 99ms
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a peanut let go over the player's glass, empty: nothing sounds 67ms
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a peanut let go 0.3 m over the felt (it lands twice inside half a second): peanut.land
+MEASURED a peanut let go 0.3 m over the felt (it lands twice inside half a second): the table said 17 landed peanut.0 on felt 2.37; 27 landed peanut.0 on felt 0.81 | heard 17 peanut.land 0.409
+
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a peanut let go 0.3 m over the felt (it lands twice inside half a second): peanut.land 105ms
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a peanut pushed off the table's edge: peanut.land
+MEASURED a peanut pushed off the table's edge: the table said 32 landed peanut.0 on floor 4.52; 51 landed peanut.0 on floor 1.61; 51 left_table peanut.0 on floor 0.84; 58 landed peanut.0 on floor 0.50 | heard 32 peanut.land 0.954
+
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a peanut pushed off the table's edge: peanut.land 147ms
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a die tossed onto the felt (it lands three times): dice.roll
+MEASURED a die tossed onto the felt (it lands three times): the table said 12 landed dice.0 on felt 1.93; 23 landed dice.0 on felt 0.85; 27 landed dice.0 on felt 0.36 | heard 12 dice.roll 0.654
+
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a die pushed off the table's edge: dice.floor
+MEASURED a die pushed off the table's edge: the table said 32 landed dice.0 on floor 4.52; 57 landed dice.0 on floor 2.05; 68 landed dice.0 on floor 0.88; 72 left_table dice.0 on floor 0.50 | heard 32 dice.floor 1.000
+
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a die tossed onto the felt (it lands three times): dice.roll 87ms
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a die pushed off the table's edge: dice.floor 95ms
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a die thrown at the wall: drop.wall, then dice.floor
+MEASURED a die thrown at the wall: the table said 14 hit dice.0 on wall 7.97; 47 landed dice.0 on floor 5.28; 58 hit dice.0 on table 1.57; 76 landed dice.0 on floor 2.37; 89 landed dice.0 on floor 1.06; 94 landed dice.0 on floor 0.42; 94 left_table dice.0 on floor 0.27 | heard 14 drop.wall 1.000; 47 dice.floor 1.000
+
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a second glass let go over the rail: glass.down_wood
+MEASURED a second glass let go over the rail: the table said 13 landed glass.4 on rail 1.72 | heard 13 glass.down_wood 1.000
+
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a die thrown at the wall: drop.wall, then dice.floor 96ms
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a second glass let go over the rail: glass.down_wood 79ms
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a second glass let go over the felt: glass.down_felt
+MEASURED a second glass let go over the felt: the table said 11 landed glass.4 on felt 1.47 | heard 11 glass.down_felt 0.826
+
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a second glass pushed off the table's edge (it breaks: no sound of a glass that lands): nothing sounds
+MEASURED a second glass pushed off the table's edge (it breaks: no sound of a glass that lands): the table said 31 landed glass.4 on floor 4.44; 31 activity glass.4 on floor 4.44; 39 landed glass.4 on floor 0.64; 39 left_table glass.4 on floor 0.64 | heard nothing
+
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a second glass let go over the felt: glass.down_felt 78ms
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a second glass pushed off the table's edge (it breaks: no sound of a glass that lands): nothing sounds 99ms
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a second glass let go 0.15 m over the floor beside the table (under the speed that breaks it): glass.bounce
+MEASURED a second glass let go 0.15 m over the floor beside the table (under the speed that breaks it): the table said 13 landed glass.4 on floor 1.72; 16 left_table glass.4 on floor 0.00 | heard 13 glass.bounce 0.916
+
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > the player's own glass let go over the felt (it goes to its place by a way: the table says no row): nothing sounds
+MEASURED the player's own glass let go over the felt (it goes to its place by a way: the table says no row): the table said nothing | heard nothing
+
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a second glass let go 0.15 m over the floor beside the table (under the speed that breaks it): glass.bounce 80ms
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > the player's own glass let go over the felt (it goes to its place by a way: the table says no row): nothing sounds 72ms
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > the whiskey bottle let go over the felt: bottle.down
+MEASURED the whiskey bottle let go over the felt: the table said 11 landed whiskey_bottle on felt 1.47 | heard 11 bottle.down 0.845
+
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a beer bottle let go over the felt: beer.down
+MEASURED a beer bottle let go over the felt: the table said 12 landed beer_bottle.0 on felt 1.64 | heard 12 beer.down 1.000
+
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > the whiskey bottle let go over the felt: bottle.down 76ms
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a beer bottle let go over the felt: beer.down 71ms
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a beer bottle let go over the rail: beer.down
+MEASURED a beer bottle let go over the rail: the table said 12 landed beer_bottle.0 on rail 1.55 | heard 12 beer.down 1.000
+
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > the car keys let go over the felt: keys.drop
+MEASURED the car keys let go over the felt: the table said 16 landed keys on felt 2.21 | heard 16 keys.drop 0.873
+
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a beer bottle let go over the rail: beer.down 59ms
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > the car keys let go over the felt: keys.drop 83ms
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > the lighter let go over the felt: drop.felt
+MEASURED the lighter let go over the felt: the table said 13 landed lighter on felt 1.80 | heard 13 drop.felt 0.795
+
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > the lighter pushed off the table's edge: drop.metal_floor
+MEASURED the lighter pushed off the table's edge: the table said 31 landed lighter on floor 4.44; 31 left_table lighter on floor 1.19; 42 landed lighter on floor 0.83 | heard 31 drop.metal_floor 0.928
+
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > the lighter let go over the felt: drop.felt 61ms
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > the lighter pushed off the table's edge: drop.metal_floor 72ms
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > the lighter thrown at the wall: drop.wall, then drop.metal_floor
+MEASURED the lighter thrown at the wall: the table said 14 hit lighter on wall 7.97; 47 landed lighter on floor 5.28; 58 hit lighter on table 1.57; 60 landed lighter on floor 1.07; 62 left_table lighter on floor 0.31 | heard 14 drop.wall 1.000; 47 drop.metal_floor 0.928
+
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a camera pushed off the table's edge: drop.plastic_floor
+MEASURED a camera pushed off the table's edge: the table said 31 landed camera.0 on floor 4.44; 37 landed camera.0 on floor 0.46; 37 left_table camera.0 on floor 0.63 | heard 31 drop.plastic_floor 0.862
+
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > the lighter thrown at the wall: drop.wall, then drop.metal_floor 72ms
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a camera pushed off the table's edge: drop.plastic_floor 69ms
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a boombox pushed off the table's edge: drop.plastic_floor
+MEASURED a boombox pushed off the table's edge: the table said 30 landed boombox.0 on floor 4.20; 32 left_table boombox.0 on floor 0.79 | heard 30 drop.plastic_floor 0.862
+
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a second glass thrown at the beer case: glass.tip, then beer.crate
+MEASURED a second glass thrown at the beer case: the table said 8 tipped glass.4 on felt 0.79; 8 hit beer_case on glass.4 2.99; 10 landed glass.4 on crate 1.23; 57 landed glass.4 on floor 2.94; 57 activity glass.4 on floor 2.94; 62 landed glass.4 on floor 0.38; 62 left_table glass.4 on floor 0.23 | heard 8 glass.tip 0.321; 8 beer.crate 1.000
+
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a boombox pushed off the table's edge: drop.plastic_floor 66ms
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a second glass thrown at the beer case: glass.tip, then beer.crate 180ms
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > the beer case lifted 0.1 m and let go: beer.crate
+MEASURED the beer case lifted 0.1 m and let go: the table said 11 landed beer_case on crate 1.39 | heard 11 beer.crate 0.965
+
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a die let go over the beer case (too light to shift the bottles): nothing sounds
+MEASURED a die let go over the beer case (too light to shift the bottles): the table said 13 hit dice.0 on beer_case 1.80; 48 landed dice.0 on crate 2.21; 60 landed dice.0 on crate 0.97; 65 landed dice.0 on crate 0.38 | heard nothing
+
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > the beer case lifted 0.1 m and let go: beer.crate 57ms
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a die let go over the beer case (too light to shift the bottles): nothing sounds 103ms
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a dealt card thrown off the table: cards.floor once at the landing tick, position and force
+MEASURED a dealt card thrown off the table: the table said 44 landed card.0 on felt 0.00; 71 hit card.0 on wall 2.32; 87 landed card.0 on floor 3.08; 87 left_table card.0 on floor 0.30; 96 came_back card.0 on Donnie 0.00; 132 landed card.0 on felt 0.00 | heard 87 cards.floor 1.000
+
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a card still in the dealer's deck cannot be held or thrown and makes no floor sound 26ms
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a dealt card thrown off the table: cards.floor once at the landing tick, position and force 114ms
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a peanut brought to the player's mouth: peanut.crunch on the tick it is eaten, at his mouth, at plain force
+MEASURED a peanut at the mouth: the table said 3 activity peanut.0 on You 0.00; 3 eaten peanut.0 on You 0.00 | heard 3 peanut.crunch 0.309
+
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a second glass thrown into a man's glass: one glass.tip and one glass.clink on the tick they meet, and no setting down of a glass that lies
+MEASURED a glass into a glass: the table said 4 tipped glass.Donnie on felt 1.13; 4 spill glass.Donnie on felt 0.50; 4 tipped glass.4 on felt 1.35; 4 spill glass.4 on felt 0.50; 4 hit glass.Donnie on glass.4 1.74; 6 landed glass.4 on felt 0.65; 14 hit glass.4 on rail 0.99; 17 hit glass.4 on rail 0.90; 20 hit glass.4 on rail 0.86; 23 hit glass.4 on rail 0.82; 26 hit glass.4 on rail 0.78; 29 hit glass.4 on rail 0.74; 32 hit glass.4 on rail 0.70; 35 hit glass.4 on rail 0.66; 38 hit glass.4 on rail 0.62; 41 hit glass.4 on rail 0.58; 44 hit glass.4 on rail 0.54; 47 hit glass.4 on rail 0.50; 50 hit glass.4 on rail 0.46; 53 hit glass.4 on rail 0.42; 56 hit glass.4 on rail 0.39; 75 landed glass.Donnie on felt 0.98; 123 came_back glass.Donnie on Donnie 0.00 | heard 4 glass.tip 0.515; 4 glass.clink 1.000
+
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > two dice let go together are one roll; a die let go after the roll's 1.5 s is a second one
+MEASURED two dice, then one: the table said 12 landed dice.0 on felt 1.93; 12 landed dice.1 on felt 1.93; 23 landed dice.0 on felt 0.85; 23 landed dice.1 on felt 0.85; 27 landed dice.0 on felt 0.36; 27 landed dice.1 on felt 0.36; 212 landed dice.0 on felt 1.93; 223 landed dice.0 on felt 0.85; 227 landed dice.0 on felt 0.36 | heard 12 dice.roll 0.654; 212 dice.roll 0.549
+
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a peanut brought to the player's mouth: peanut.crunch on the tick it is eaten, at his mouth, at plain force 5ms
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a second glass thrown into a man's glass: one glass.tip and one glass.clink on the tick they meet, and no setting down of a glass that lies 57ms
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > two dice let go together are one roll; a die let go after the roll's 1.5 s is a second one 63ms
+stdout | tests/hands.mouse-drop.test.ts > a quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5) > loose quarter pickup (Shift: false), then an actual throw at Donnie
+picked { shift: false, ids: [ 'made.1' ], primary: 'made.1' }
+thrown {
+  shift: false,
+  hits: [ 'made.1' ],
+  releaseTicks: [ 1745 ],
+  answers: [ 'use.quarters.hit.donnie' ],
+  spent: [ 'quarters:house:10' ],
+  wristMost: 0.5599990485764418,
+  stepMost: 0.03993307112081422
+}
+
+ ✓ tests/hands.mouse-drop.test.ts > a quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5) > loose quarter pickup (Shift: false), then an actual throw at Donnie 8301ms
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a night nobody plays in holds no row of a loose thing: the log is the same, row for row, with and without the table of sounds
+MEASURED a night of 6,000 ticks, seed 3, no player: 183 rows with the table of sounds, 183 without
+
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > reads a row purely: a hit said either way round, no sound for a speed of 0, for a thing it does not know or for a kind no row names 4ms
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > a night nobody plays in holds no row of a loose thing: the log is the same, row for row, with and without the table of sounds 7769ms
+stdout | tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > fingers in the peanut bowl: peanut.bowl on the tick an empty hand closes in the bowl, at the bowl, at plain force; one a peanut taken, none for a hand that stays closed or closes beside it
+MEASURED fingers in the bowl: the hand closed on tick 8; peanut.bowl on tick 8 at (0.816, 0.765, 0.896), gain 0.400; 2 sounds for 2 peanuts taken, 0 for a hand that stayed closed or closed beside the bowl
+
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > fingers in the peanut bowl: peanut.bowl on the tick an empty hand closes in the bowl, at the bowl, at plain force; one a peanut taken, none for a hand that stays closed or closes beside it 25ms
+ ✓ tests/sound.things.test.ts > a loose thing sounds where it lands (src/sound/things.ts) > is asked for when the player comes to it and not ahead of the lines: every sound that only a loose thing plays is on the loader's list of them 4ms
+stdout | tests/hands.mouse-drop.test.ts > a quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5) > loose quarter pickup (Shift: true), then an actual throw at Donnie
+picked {
+  shift: true,
+  ids: [
+    'made.1',
+    'made.1.2',
+    'made.1.3',
+    'made.1.4',
+    'made.1.5',
+    'made.1.6'
+  ],
+  primary: 'made.1'
+}
+thrown {
+  shift: true,
+  hits: [
+    'made.1',
+    'made.1.2',
+    'made.1.3',
+    'made.1.4',
+    'made.1.5',
+    'made.1.6'
+  ],
+  releaseTicks: [ 1745 ],
+  answers: [ 'use.quarters.hit.donnie' ],
+  spent: [ 'quarters:house:10' ],
+  wristMost: 0.5599990485764418,
+  stepMost: 0.03993307112081422
+}
+
+ ✓ tests/hands.mouse-drop.test.ts > a quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5) > loose quarter pickup (Shift: true), then an actual throw at Donnie 5656ms
+ ✓ tests/hands.mouse-drop.test.ts > a quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5) > cancel before a Shift pickup reaches the coin, retry plain: no surviving scoop 4830ms
+stdout | tests/B16606/quarter.test.ts > mouse: glass
+glass released 1755 made.1 1755 undefined 1755 undefined
+glass {"rows":[{"what":"landed","id":"made.1","at":[0.2251161,0.825,0.3249523],"speed":0.6515522627940272,"on":"glass.You","tick":1758}],"sounds":[{"tick":1758,"action":"play","id":"coins.single","kind":"sound","at":[0.2251161,0.825,0.3249523],"source":null,"gain":0.246102,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"atRest":[0.2251161,0.8508241257503218,0.3249523],"on":"rail"}
+
+ ✓ tests/B16606/quarter.test.ts > mouse: glass 7316ms
+ ✓ tests/hands.mouse-drop.test.ts > a quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5) > left Shift pickup stays latched on blur, then resumes without Shift 4564ms
+stdout | tests/B16606/quarter.test.ts > mouse: felt
+felt released 1736 made.1 1736 undefined 1736 undefined
+felt {"rows":[{"what":"landed","id":"made.1","at":[0.11775,0.740875,0.3225],"speed":0.6515522627940272,"on":"felt","tick":1739}],"sounds":[{"tick":1739,"action":"play","id":"coins.single","kind":"sound","at":[0.11775,0.740875,0.3225],"source":null,"gain":0.246102,"take":2,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"atRest":[0.11775,0.740875,0.3225],"on":"felt"}
+
+ ✓ tests/B16606/quarter.test.ts > mouse: felt 4967ms
+ ✓ tests/hands.mouse-drop.test.ts > a quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5) > Shift on a bought pair of dice leaves the ordinary pair intact 3115ms
+stdout | tests/B16606/quarter.test.ts > mouse: Donnie
+Donnie released 1745 made.1 1745 undefined 1745 undefined
+Donnie {"rows":[{"what":"hit","id":"made.1","at":[0.700348360408557,1.0018343512343109,0.171329758983408],"speed":2.185892575563944,"on":"Donnie","tick":1756},{"what":"landed","id":"made.1","at":[0.5663995573365448,0.000875,0.3178303103806256],"speed":4.4388877749492535,"on":"floor","tick":1778},{"what":"landed","id":"made.1","at":[0.5159440651322279,0.000875,0.3730137630089894],"speed":0.8251301946146371,"on":"floor","tick":1788},{"what":"left_table","id":"made.1","at":[0.5159440651322279,0.000875,0.3730137630089894],"speed":0.3782894398184289,"on":"floor","tick":1788}],"sounds":[{"tick":1756,"action":"play","id":"coins.single","kind":"sound","at":[0.39999999999999997,0.74,0],"source":"Donnie","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"atRest":[0.4978943896959233,0.000875,0.3927547934871627],"on":"floor"}
+
+ ✓ tests/B16606/quarter.test.ts > mouse: Donnie 4623ms
+stdout | tests/hands.mouse-drop.test.ts > a quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5) > carried, the pointer on his own glass, the button's up: the table says it landed in that glass, the glass and the shop count it, the glass has not moved, the wrist on the arm
+MEASURED a quarter dropped in his own glass from the right hand: left it 35 ticks after the up; rows landed on glass.You, 38 ticks after the up; the glass counts 1, the shop 1; the glass from (0.238, 0.782, 0.328) to (0.238, 0.782, 0.328), 0.0 mm; the quarter is away; wrist at most 0.560 m (arm 0.560); largest wrist step 14.5 mm
+
+ ✓ tests/hands.mouse-drop.test.ts > a quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5) > the quarter and the peanut are the things dropped in, the quarter still one thrown at a man, and the let-go is inside the table's own mouth 1ms
+ ✓ tests/hands.mouse-drop.test.ts > a quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5) > carried, the pointer on his own glass, the button's up: the table says it landed in that glass, the glass and the shop count it, the glass has not moved, the wrist on the arm 4384ms
+stdout | tests/B16606/quarter.test.ts > mouse: handful
+handful released 1745 made.1 1745 undefined 1745 made.1
+handful {"rows":[{"what":"hit","id":"made.1","at":[0.700348360408557,1.0018343512343109,0.171329758983408],"speed":2.185892575563944,"on":"Donnie","tick":1756},{"what":"landed","id":"made.1","at":[0.5663995573365448,0.000875,0.3178303103806256],"speed":4.4388877749492535,"on":"floor","tick":1778},{"what":"landed","id":"made.1","at":[0.5159440651322279,0.000875,0.3730137630089894],"speed":0.8251301946146371,"on":"floor","tick":1788},{"what":"left_table","id":"made.1","at":[0.5159440651322279,0.000875,0.3730137630089894],"speed":0.3782894398184289,"on":"floor","tick":1788}],"sounds":[{"tick":1756,"action":"play","id":"coins.single","kind":"sound","at":[0.39999999999999997,0.74,0],"source":"Donnie","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"atRest":[0.4978943896959233,0.000875,0.3927547934871627],"on":"floor"}
+
+ ✓ tests/B16606/quarter.test.ts > mouse: handful 4508ms
+stdout | tests/B16606/quarter.test.ts > physical releases: one sound at first felt or wood contact; no stream draw or immediate repeat
+drop quarter.0 [{"what":"landed","id":"quarter.0","at":[0.05,0.740875,0.3],"speed":1.8615619031322101,"on":"felt","tick":15},{"what":"landed","id":"quarter.0","at":[0.05,0.740875,0.3],"speed":0.36260536625957446,"on":"felt","tick":19}] felt
+drop quarter.1 [{"what":"landed","id":"quarter.1","at":[1.6,0.000875,0.3],"speed":4.158439922660579,"on":"floor","tick":120},{"what":"landed","id":"quarter.1","at":[1.6,0.000875,0.3],"speed":0.7996922828753626,"on":"floor","tick":130}] floor
+drop quarter.2 [{"what":"landed","id":"quarter.2","at":[0.05,0.740875,0.3],"speed":1.8615619031322101,"on":"felt","tick":197},{"what":"landed","id":"quarter.2","at":[0.05,0.740875,0.3],"speed":0.36260536625957446,"on":"felt","tick":201}] felt
+drop quarter.3 [{"what":"landed","id":"quarter.3","at":[1.6,0.002625,0.3],"speed":4.158439922660579,"on":"floor","tick":302},{"what":"landed","id":"quarter.3","at":[1.6,0.002625,0.3],"speed":0.7996922828753626,"on":"floor","tick":312}] floor
+
+ ✓ tests/B16606/quarter.test.ts > physical releases: one sound at first felt or wood contact; no stream draw or immediate repeat 107ms
+ ✓ tests/B16606/quarter.test.ts > a spent or replaced release cannot sound; different hands can land together 19ms
+stdout | tests/hands.mouse-drop.test.ts > a quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5) > the pointer on the felt, the button's up: laid as before, no glass counts it
+MEASURED a quarter let go over the felt: at (0.118, 0.741, 0.323) table; rows felt; the shop counts 0
+
+ ✓ tests/hands.mouse-drop.test.ts > a quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5) > the pointer on the felt, the button's up: laid as before, no glass counts it 3919ms
+ ✓ tests/shop.made.test.ts > what a use makes (world.shop.made) > is empty in a new world and on every tick of a night in which nothing is used 2023ms
+ ✓ tests/shop.made.test.ts > what a use makes (world.shop.made) > a roll cracked: for one tick, loose quarters out of the roll and the roll itself sent away; a quarter can still be thrown after 1395ms
+stdout | tests/hands.mouse-drop.test.ts > a quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5) > the pointer on a glass the arm does not reach from the seat, the button's up: not dropped in, the arm is not made longer and the glass is not brought
+MEASURED a quarter let go with the pointer on glass.Sal, 1.297 m from the shoulder: the quarter at (0.179, 0.741, 0.315) table; the glass moved 0.0 mm; the shop counts 0; wrist at most 0.560 m; largest wrist step 37.1 mm
+
+ ✓ tests/hands.mouse-drop.test.ts > a quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5) > the pointer on a glass the arm does not reach from the seat, the button's up: not dropped in, the arm is not made longer and the glass is not brought 4388ms
+ ✓ tests/shop.made.test.ts > what a use makes (world.shop.made) > the camera: each shot makes one print out of the camera, and a print no longer kept is sent away by its made name 1488ms
+ ✓ tests/table.quarter-flight.test.ts > one close, no chain across a gap, no money/cards/keys, no other hand or occupied piece 4ms
+ ✓ tests/table.quarter-flight.test.ts > a mate alone hits first, repeats across ticks, distinct men, a miss and a new release 4ms
+ ✓ tests/table.quarter-flight.test.ts > a regrip or rest cancels provenance despite the hand's stale lastHeld 1ms
+ ✓ tests/table.quarter-flight.test.ts > if the primary vanishes no secondary stays held or inherits a throw 1ms
+ ✓ tests/table.quarter-flight.test.ts > early sleep of the primary cannot replay its hit or silence a still-flying mate 1ms
+ ✓ tests/table.quarter-flight.test.ts > early regrip of the primary cannot replay its hit or silence a still-flying mate 1ms
+ ✓ tests/table.quarter-flight.test.ts > passive hits after lost tracking cannot use even a same-tick lastHeld 1ms
+ ✓ tests/shop.made.test.ts > what a use makes (world.shop.made) > a shot while the flash recharges makes nothing 902ms
+ ✓ tests/shop.made.test.ts > what a use makes (world.shop.made) > one cracker pulled off the string and thrown: one firecracker out of the string, and the string stays 813ms
+stdout | tests/shop.made.test.ts > what a use makes (world.shop.made) > the same night played twice names the same things on the same ticks
+MEASURED the same night twice: the second thing is handed over on tick 1420 of the night; the uses are pressed 60 and 120 ticks after
+
+ ✓ tests/shop.made.test.ts > what a use makes (world.shop.made) > the same night played twice names the same things on the same ticks 2953ms
+ ✓ tests/shop.made.test.ts > what a use makes (world.shop.made) > a use that names no bought thing in the room makes nothing, and a new night counts from 1 again 5ms
+
+ Test Files  5 passed (5)
+      Tests  64 passed (64)
+   Start at  15:27:42
+   Duration  48.78s (transform 6.89s, setup 0ms, import 11.05s, tests 81.28s, environment 3ms)
+
+
+real	0m49.232s
+user	2m0.889s
+sys	0m3.403s
+++ rc=0
+++ set +x
+exit=0
