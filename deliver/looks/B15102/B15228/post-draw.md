@@ -24,9 +24,16 @@ All amounts and turns were read from live game state. Adjacent browser screensho
 | show-turn.jpg | 20:03:58 | 858×458 | 49bb592d402346e76e6019c64935d104af29dc60 | f2c08f8e4e9712e3927340edff2e3d1d6b99e3537f274be6a39a9a9d767f2576 |
 | player-fan.jpg | 20:05:41 | 858×458 | 481581937fe7f0db9c60c0e91704e157af0f8d78 | 64be09571a3d561b818bd4c79f84a192839be305781599c8c6b26b838c93b50a |
 | shown.jpg | 20:06:58 | 858×458 | 6f788ccfd691b9be6eb870fe3a7d12961113242f | a7a81f2ed61e9e0770728975b42577cebe8705db9e089795baaf1db9c3a32405 |
+| player-pair.jpg | 20:07:26 | 858×458 | c41befd40352683868b3473c353409d821cf2f12 | 67669facb1468b7b7d980ba4b74b469a74354cfb77b7011779853d8fcd7307d0 |
+| winner.jpg | 20:18:39 | 858×458 | 1ce5444d55b706f8dd8b0c9eace21126773e0c29 | 1b46d9f04df97d8d53e5b8601abb651227c14c61985f2a42d0ab744093f4e50a |
+| kid-takes-it.jpg | 20:19:17 | 858×458 | 9cefbb7c6a6e1a51d173d6e4c9c9be34fd303c1c | 00e027c829b79eee004357d2a8a8cf7569f82d926e8880ff5d1c15cf470d3b0f |
 
 ## Facing the raise and showing
 
 MEASURED: Vince folded at 3879, Sal raised at 4002, Donnie called at 4105. The player faced a new $20 decision at 4107, with the pot now $180. For this second call the left hand took stack.You.8 (4147) and stack.You.6 (4248), separately. The first drag went from (292,398) to (398,332), and the second from (289,381) to (412,315). At 4396 the last move was You call at 4394 and Sal was pending call_for_cards. Five cards, player $140, pot $200 and total $800.
 
 MEASURED: At 4556 the showdown was waiting on Donnie, and at 4668 it was explicitly waiting on You to show. The player pressed on the middle card at (427,431), holding fan.You in the right hand by 4693. Moved to (466,385), lifted with Up, turned with F to the player (player-fan.jpg), then with F toward the men (shown.jpg). At tick 4881, the player cards had been seen by Donnie and Sal and the next pending action was Sal to show. Released the mouse at (466,385). No additional input was needed to advance to Sal.
+
+## Hand result and announcement
+
+MEASURED: At 4910 Sal said “Pair for the new guy.” At 5210, after all three live hands showed, Donnie had a pair of nines, the player a pair of threes and Sal ace high. Vince folded. At 5394 the game recorded showdown, sole winner Donnie, 20 stacks and $200 pot. At 5750 Sal said “Kid takes it.” The announcement did not itself settle the pot. At 5946 the pot was still $200, Donnie $140, You $140, Vince $180, Sal $140, total $800.
