@@ -2062,6 +2062,12 @@ export class ShopEngine {
         ? THING_SOURCE + one.id : null;
       const placement = resolveSoundPlacement(atFlare ?? atNoise ?? s.source, world, this.config);
       let at = impact ? clampInRoom(impact, placement.at) : placement.at;
+      // The launch retired this particular rocket. Another order, even one already away,
+      // can be first in the list. Keep the two one-shots at the flight's original pose.
+      if ((s.id === "rocket.launch" || s.id === "rocket.skitter") &&
+          shownRocket && shownRocket.since === s.tick && isFiniteVec3(shownRocket.from.p)) {
+        at = clampInRoom(shownRocket.from.p, at);
+      }
       const pat = s.id === "hit.pat" && patContact(s);
       if (pat) at = clampInRoom(pat.at, at);
       // Both tonic one-shots belong on the scalp. The shop steps after the men:
