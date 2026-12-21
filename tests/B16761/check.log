@@ -1,0 +1,63 @@
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9938624512 16189177856  39% /
+e16faf9aaf27319cbd7f5255704a002daa60cfc0
+8e3b9a461ee5c38f63ba18551b8c9195909c551e
+git version 2.53.0
+v20.20.2
+ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
+TAP version 13
+# HEAD e16faf9aaf27319cbd7f5255704a002daa60cfc0
+# OK public/audio/manifest.json blob=c6816c8153126ecab13ea1157950b1a9bbeb37aa bytes=3722437 sha256=82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f parsed
+# OK public/audio/opus/sfx/pour.stream.ogg blob=8b73e36a6c3cbe8b9c0a2f435441bbf49fcb3ab8 bytes=193975 sha256=325436a34d745492bca41bc26c5bae3e4973cfce8931e7d3f32afc4452f16ab9 frames=396000 peaks=0.12118589878082275,0.09948775172233582
+# OK public/audio/mp3/sfx/pour.stream.mp3 blob=077c43970b8a4ee14310813e7474ed2fbdf13385 bytes=199316 sha256=bb96b6357aaf9907a75e03660d7f390742c39f4cf08021065ef358fd7076b1b2 frames=396000 peaks=0.11810287833213806,0.09587780386209488
+# OK public/audio/opus/sfx/ext.blast.ogg blob=97d5859d94984f4aa2dcb84f86a984895f111c8b bytes=132682 sha256=21a7d065645128fa3408309804e61e265d0f07ab24095318436dde7d088e4441 frames=432000 peaks=0.8711578249931335,0.8581639528274536
+# OK public/audio/mp3/sfx/ext.blast.mp3 blob=4cdf04c514db0c03ddb392c405d3e1e137f6e57f bytes=217172 sha256=5e417ab3dc5cdc08ae1b3b431cfe8ed52c2b8a9194ccb24aa2ed21a3af37e9c7 frames=432000 peaks=0.8033751249313354,0.8192825317382812
+# PASS: manifest and four shipped encodings
+# FAIL public/audio/opus/sfx/pour.stream.ogg: missing regular file; include this exact path in the sparse checkout
+# Flow audio: 1 input check(s) failed; no substitute assets accepted
+# FAIL public/audio/mp3/sfx/ext.blast.mp3: working blob 077c43970b8a4ee14310813e7474ed2fbdf13385 differs from HEAD 4cdf04c514db0c03ddb392c405d3e1e137f6e57f; inspect local changes
+# Flow audio: 1 input check(s) failed; no substitute assets accepted
+# FAIL public/audio/manifest.json: missing regular file; include this exact path in the sparse checkout
+# FAIL public/audio/opus/sfx/pour.stream.ogg: missing regular file; include this exact path in the sparse checkout
+# FAIL public/audio/mp3/sfx/pour.stream.mp3: missing regular file; include this exact path in the sparse checkout
+# FAIL public/audio/opus/sfx/ext.blast.ogg: missing regular file; include this exact path in the sparse checkout
+# FAIL public/audio/mp3/sfx/ext.blast.mp3: missing regular file; include this exact path in the sparse checkout
+# Flow audio: 5 input check(s) failed; no substitute assets accepted
+# Subtest: real HEAD: manifest and all four complete decodes
+ok 1 - real HEAD: manifest and all four complete decodes
+  ---
+  duration_ms: 519.879799
+  ...
+# Subtest: sparse and stale worktree bytes: no fallback, no changes to actual checkout
+ok 2 - sparse and stale worktree bytes: no fallback, no changes to actual checkout
+  ---
+  duration_ms: 885.35129
+  ...
+# Subtest: missing manifest and all four files are named in one diagnostic
+ok 3 - missing manifest and all four files are named in one diagnostic
+  ---
+  duration_ms: 132.264075
+  ...
+# Subtest: wrong set, piece, loop and recorded path are rejected in memory
+ok 4 - wrong set, piece, loop and recorded path are rejected in memory
+  ---
+  duration_ms: 242.555426
+  ...
+# Subtest: bad stream and short decoded duration are errors
+ok 5 - bad stream and short decoded duration are errors
+  ---
+  duration_ms: 125.785386
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2024.355658
+
+real	0m2.209s
+user	0m1.702s
+sys	0m0.738s
