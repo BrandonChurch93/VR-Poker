@@ -1,0 +1,59 @@
+82ddc72b4ec8ded2271c9e613cc4352bb7e6f8129fc283e1be28f4caf821bd0b  out/B16768/trace.log
+0a28b6ce920094b2b11ba5a3d5dce45e9a120abfd8dc9ffd710009800c4eefb6  out/B16768/compare.ts
+opus/voice/C6.09.ogg ff1a08830607f97a8fb06e716a2feb745530044c
+[Parsed_volumedetect_0 @ 0x5556a652f2c0] n_samples: 0
+[Parsed_volumedetect_0 @ 0x7ff750002000] n_samples: 110880
+[Parsed_volumedetect_0 @ 0x7ff750002000] mean_volume: -26.1 dB
+[Parsed_volumedetect_0 @ 0x7ff750002000] max_volume: -5.1 dB
+mp3/voice/C6.09.mp3 5a5c48405500fa66528a4e22089246c109131ebd
+[Parsed_volumedetect_0 @ 0x55bfb1070a00] n_samples: 0
+[Parsed_volumedetect_0 @ 0x7f3cfc002000] n_samples: 111791
+[Parsed_volumedetect_0 @ 0x7f3cfc002000] mean_volume: -26.3 dB
+[Parsed_volumedetect_0 @ 0x7f3cfc002000] max_volume: -4.7 dB
+opus/voice/H2.04.ogg 1e4d096d8fe838b57cca9032a32f1066465cf088
+[Parsed_volumedetect_0 @ 0x5557f85b0140] n_samples: 0
+[Parsed_volumedetect_0 @ 0x7f0de0002000] n_samples: 59520
+[Parsed_volumedetect_0 @ 0x7f0de0002000] mean_volume: -22.5 dB
+[Parsed_volumedetect_0 @ 0x7f0de0002000] max_volume: -6.0 dB
+mp3/voice/H2.04.mp3 919bc4ede7a21da41f1aace8121a3f43048f4bc2
+[Parsed_volumedetect_0 @ 0x5563e2901a00] n_samples: 0
+[Parsed_volumedetect_0 @ 0x7fdd50002000] n_samples: 59951
+[Parsed_volumedetect_0 @ 0x7fdd50002000] mean_volume: -22.8 dB
+[Parsed_volumedetect_0 @ 0x7fdd50002000] max_volume: -4.6 dB
+historical {"hit":{"thing":"peanut.0","tick":316,"count":1},"name":"hands.peanut.vince","raised":["hands.peanut.vince"],"tier":"surprised_or_amused","own":null}
+historical {"hit":{"thing":"peanut.1","tick":434,"count":2},"name":"hands.peanut.vince","raised":["hands.peanut.vince","temper.vince.2"],"tier":"warn","own":null}
+historical {"hit":{"thing":"peanut.2","tick":549,"count":3},"name":"hands.peanut.vince","raised":["hands.peanut.vince"],"tier":"answer_back","own":null}
+historical {"T":324,"gesture":{"id":"C6.07","event":"hands.peanut.vince","thing":"peanut.0","cue":316,"until":462,"since":324},"waiting":[]}
+historical {"T":436,"gesture":{"id":"C6.09","event":"hands.peanut.vince","thing":"peanut.1","cue":434,"until":580,"since":436},"waiting":[{"id":"H2.04","event":"temper.vince.2","cue":434,"until":820}]}
+historical {"T":520,"gesture":null,"waiting":[{"id":"H2.04","event":"temper.vince.2","cue":434,"until":820}]}
+historical {"T":524,"gesture":{"id":"H2.04","event":"temper.vince.2","cue":434,"until":820,"since":524},"waiting":[]}
+historical {"T":548,"gesture":{"id":"H2.04","event":"temper.vince.2","cue":434,"until":820,"since":524},"waiting":[]}
+historical {"beforeTable":550,"gesture":{"id":"H2.04","event":"temper.vince.2","cue":434,"until":820,"since":524},"stroke":{"id":"H2.04","step":6,"rise":12,"hold":9,"fall":12,"share":0.5}}
+historical {"T":551,"gesture":{"id":"H2.04","event":"temper.vince.2","cue":434,"until":820,"since":524},"waiting":[]}
+historical {"T":563,"gesture":null,"waiting":[]}
+historical {"T":563,"since":551,"stage":3,"prior":{"id":"H2.04","since":524},"lead":0.5,"pose":"C6.10"}
+historical {"said":[{"lineId":"C6.07","what":"line","tick":436,"endTick":591,"setOffTick":316,"seconds":2.59},{"lineId":"C6.09","what":"line","tick":591,"endTick":730,"setOffTick":434,"seconds":2.31},{"lineId":"H2.04","what":"line","tick":730,"endTick":804,"setOffTick":434,"seconds":1.24},{"lineId":"C6.10","what":"line","tick":820,"endTick":875,"setOffTick":549,"seconds":0.91}]}
+current {"hit":{"thing":"peanut.0","tick":316,"count":1},"name":"hands.peanut.vince","raised":["hands.peanut.vince"],"tier":"surprised_or_amused","own":null}
+current {"hit":{"thing":"peanut.1","tick":434,"count":2},"name":"hands.peanut.vince","raised":["hands.peanut.vince"],"tier":"warn","own":{"event":"hands.peanut.vince","tick":434}}
+current {"hit":{"thing":"peanut.2","tick":549,"count":3},"name":"hands.peanut.vince","raised":["hands.peanut.vince"],"tier":"answer_back","own":null}
+current {"T":324,"gesture":{"id":"C6.07","event":"hands.peanut.vince","thing":"peanut.0","cue":316,"until":462,"since":324},"waiting":[]}
+current {"T":436,"gesture":{"id":"C6.09","event":"hands.peanut.vince","thing":"peanut.1","cue":434,"until":580,"since":436},"waiting":[]}
+current {"T":520,"gesture":null,"waiting":[]}
+current {"T":524,"gesture":null,"waiting":[]}
+current {"T":548,"gesture":null,"waiting":[]}
+current {"beforeTable":550,"gesture":null,"stroke":null}
+current {"T":551,"gesture":null,"waiting":[]}
+current {"T":563,"gesture":null,"waiting":[]}
+current {"T":563,"since":551,"stage":3,"prior":null,"lead":null,"pose":"C6.10"}
+current {"said":[{"lineId":"C6.07","what":"line","tick":436,"endTick":591,"setOffTick":316,"seconds":2.59},{"lineId":"C6.09","what":"line","tick":591,"endTick":730,"setOffTick":434,"seconds":2.31},{"lineId":"C6.10","what":"line","tick":730,"endTick":785,"setOffTick":549,"seconds":0.91}]}
+no-own-second {"hit":{"thing":"peanut.0","tick":316,"count":1},"name":"hands.peanut.vince","raised":["hands.peanut.vince"],"tier":"surprised_or_amused","own":null}
+no-own-second {"hit":{"thing":"peanut.1","tick":434,"count":2},"name":"hands.throw.vince","raised":["hands.throw.vince","temper.vince.2"],"tier":"warn","own":null}
+no-own-second {"T":324,"gesture":{"id":"C6.07","event":"hands.peanut.vince","thing":"peanut.0","cue":316,"until":462,"since":324},"waiting":[]}
+no-own-second {"T":436,"gesture":{"id":"C6.07","event":"hands.peanut.vince","thing":"peanut.0","cue":316,"until":462,"since":324},"waiting":[{"id":"brush.vince","event":"hands.throw.vince","cue":434,"until":820},{"id":"H2.04","event":"temper.vince.2","cue":434,"until":820}]}
+no-own-second {"T":520,"gesture":{"id":"brush.vince","event":"hands.throw.vince","cue":434,"until":820,"since":448},"waiting":[{"id":"H2.04","event":"temper.vince.2","cue":434,"until":820}]}
+no-own-second {"T":524,"gesture":{"id":"brush.vince","event":"hands.throw.vince","cue":434,"until":820,"since":448},"waiting":[{"id":"H2.04","event":"temper.vince.2","cue":434,"until":820}]}
+no-own-second {"T":548,"gesture":{"id":"brush.vince","event":"hands.throw.vince","cue":434,"until":820,"since":448},"waiting":[{"id":"H2.04","event":"temper.vince.2","cue":434,"until":820}]}
+no-own-second {"T":551,"gesture":{"id":"brush.vince","event":"hands.throw.vince","cue":434,"until":820,"since":448},"waiting":[{"id":"H2.04","event":"temper.vince.2","cue":434,"until":820}]}
+no-own-second {"T":563,"gesture":null,"waiting":[{"id":"H2.04","event":"temper.vince.2","cue":434,"until":820}]}
+no-own-second {"said":[{"lineId":"C6.07","what":"line","tick":436,"endTick":591,"setOffTick":316,"seconds":2.59},{"lineId":"H2.04","what":"line","tick":591,"endTick":665,"setOffTick":434,"seconds":1.24}]}
+B16768 paired assertions passed

@@ -1,0 +1,83 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import * as old from "./src/shop/temper";
+import * as live from "../../src/shop/temper";
+import { config,clockNumbers } from "../../src/core/config";
+import { emptyWorld } from "../../src/core/world";
+import { Game } from "../../src/game/game";
+import type { ThingDone } from "../../src/game/events";
+import { notePeanut,notePhysical } from "../../src/scenes/men/physicals";
+import { stepGesture,gestureAt } from "../../src/scenes/men/gesture";
+import { linePoseAt } from "../../src/scenes/men/lineplay";
+import { stepPeanutReplies } from "../../src/scenes/table/peanut";
+import { makeThing } from "../../src/scenes/table/things";
+import { talkForANight } from "../../src/talk/adapter";
+import { lineSecondsFrom,readManifest } from "../../src/sound/manifest";
+const clock=clockNumbers(),k=clock.tickHz/clock.puppetStepHz;
+const log=(id:string,obj:unknown)=>console.log(id,JSON.stringify(obj));
+const seconds=lineSecondsFrom(readManifest(JSON.parse(readFileSync("public/audio/manifest.json","utf8"))).manifest);
+const seed=1987;
+const trace=readFileSync("out/B16768/trace.log","utf8").split("\n");
+const read=(id:string)=>trace.filter(l=>l.startsWith("B16758 "+id+" ")).map(l=>JSON.parse(l.slice(l.indexOf("{"))));
+const impacts=read("impact"),handoff=read("handoff")[0];
+assert.deepEqual(impacts.map(x=>x.hit.tick),[316,434,549]);
+const nut="hands.peanut.vince",generic="temper.vince.2";
+function arm(label:string,temper:typeof live,alternate=false) {
+  const w=emptyWorld(config,seed), s=w.men.Vince;
+  const state=temper.createTemperState(),wallet={looseStacks:3,rolls:0,potDollars:0};
+  const game=new Game({seed,nightNumber:4});game.startNight();
+  const view=game.view(),talk=talkForANight({seed,config,lineSeconds:seconds,
+    memory:{nightsPlayed:3,lastNightBust:false,heard:[]}});
+  talk.tell(game.events[0],view);
+  const events:ThingDone[]=[],hits=alternate?impacts.slice(0,2):impacts;
+  for(const {hit} of hits) {
+    const name=alternate&&hit.count===2?"hands.throw.vince":nut;
+    const result=temper.resolveTemperEvent(state,wallet,name,hit.tick,{deferAnswer:()=>{}});
+    log(label,{hit,name,raised:result.raisedEvents,tier:result.tier,own:state.ownWarning.Vince??null});
+    for(const event of result.raisedEvents) events.push({kind:"thing_done",name:event,man:"Vince",
+      tick:hit.tick+1,happenedTick:hit.tick,hand:1});
+  }
+  let prior:unknown,lead:unknown;
+  for(let T=1;T<=1500;T++) {
+    for(const e of events) if(e.tick===T) talk.tell(e,view);
+    talk.step(T,view);
+    if(T>563) continue;
+    w.tick=T-1;
+    if(!alternate&&T===551) {
+      const order=impacts[2].order;
+      makeThing(w.things,"peanut",handoff.act.from,{id:order[0].thing,where:"air",owner:"You"});
+      w.shop.peanutReplies=order;
+      log(label,{beforeTable:T-1,gesture:s.gesture??null,stroke:gestureAt(s,T-1,k)});
+    }
+    if(!alternate&&T>=551) stepPeanutReplies(w,T-1,clock);
+    for(const e of events) if(e.tick+1===T) {
+      const hit=hits.find(h=>h.hit.tick===e.happenedTick)?.hit;
+      if(!notePeanut(s,e,hit,T,k)) notePhysical(s,"Vince",e,T,k);
+    }
+    // First free image per saved trace; remaining interval a free idle bench.
+    if(T>=324&&T%k===0) stepGesture(w,"Vince",T,k);
+    w.tick=T;
+    if([324,436,520,524,548,551,563].includes(T)) log(label,{T,gesture:s.gesture??null,waiting:s.replies?.waiting});
+    if(T===563&&!alternate) {
+      const act=w.things.peanutActs![0];
+      const pose=linePoseAt(w,"Vince",T,k);
+      prior=act.prior;lead=pose?.leadIn?.share;
+      log(label,{T,since:act.since,stage:(T-act.since)/k,prior:prior??null,lead:lead??null,pose:pose?.id});
+    }
+  }
+  const said=talk.takeSaid().filter(x=>x.speaker==="Vince"&&x.setOffTick>=316)
+    .map(({lineId,what,tick,endTick,setOffTick})=>({lineId,what,tick,endTick,setOffTick,seconds:lineId?seconds(lineId):null}));
+  log(label,{said});
+  return {events:events.map(e=>e.name),prior,lead,spoken:said.filter(r=>r.what==="line").map(r=>r.lineId)};
+}
+const a=arm("historical",old),b=arm("current",live),c=arm("no-own-second",live,true);
+assert.deepEqual(a.events,[nut,nut,generic,nut]);
+assert.deepEqual(b.events,[nut,nut,nut]);
+assert.deepEqual(c.events,[nut,"hands.throw.vince",generic]);
+assert.deepEqual(a.prior,{id:"H2.04",since:524});
+assert.ok(Number(a.lead)>0);
+assert.equal(b.prior,undefined);
+assert.equal(b.lead,undefined);
+assert.ok(b.spoken.includes("C6.09")&&!b.spoken.includes("H2.04"));
+assert.ok(c.spoken.includes("H2.04"));
+console.log("B16768 paired assertions passed");
