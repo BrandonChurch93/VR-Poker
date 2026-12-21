@@ -1,0 +1,59 @@
+{
+  "stamp": "cece056a0cf90915b5db718778a6035ee3182cf6",
+  "items": 772,
+  "named": 1892,
+  "entries": 3162,
+  "audio": 1892,
+  "timing": 1270,
+  "duplicates": [],
+  "unexpected": [],
+  "missing": [],
+  "archiveBytes": 93489495,
+  "byteMismatches": [],
+  "requests": [],
+  "codecs": {
+    "opus": {
+      "slices": 946,
+      "decoded": 946,
+      "kinds": {
+        "probe": 1,
+        "loop": 13,
+        "sound": 292,
+        "line": 635,
+        "music": 5
+      },
+      "mono": 635,
+      "stereo": 311,
+      "samples": 217251228,
+      "nonfinite": 0,
+      "minimumChannelPeak": 0.017916476354002953,
+      "worstDeltaMs": 0.39583333332871007,
+      "worstUrl": "audio/opus/music/radio.niles_blues.ogg",
+      "over1ms": 0,
+      "over30ms": 0
+    },
+    "mp3": {
+      "slices": 946,
+      "decoded": 946,
+      "kinds": {
+        "probe": 1,
+        "loop": 13,
+        "sound": 292,
+        "line": 635,
+        "music": 5
+      },
+      "mono": 635,
+      "stereo": 311,
+      "samples": 217251228,
+      "nonfinite": 0,
+      "minimumChannelPeak": 0.016500243917107582,
+      "worstDeltaMs": 0.39583333332871007,
+      "worstUrl": "audio/mp3/music/radio.niles_blues.mp3",
+      "over1ms": 0,
+      "over30ms": 0
+    }
+  },
+  "errors": [],
+  "browser": "159.0.8154.6",
+  "tsvSha256": "060102b1c18f08448af0d42e0da037a02f6994a7a44274356c5faa0b3600446d"
+}

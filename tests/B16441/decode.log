@@ -1,0 +1,24 @@
+2026-12-21T06:51:45,416373317-07:00 free=15806877696 projected=1073741824 timeout 200 node --import tsx tests/B16441/decode.mjs ../out/b16441-measured
+packs/audio-0.4b152eda.bin 9 slices 9 total 0 faults
+packs/audio-1.a97f341f.bin 44 slices 53 total 0 faults
+packs/audio-2.58815cdf.bin 362 slices 415 total 0 faults
+packs/audio-3.f3a21145.bin 297 slices 712 total 0 faults
+packs/audio-4.9d7c64c0.bin 21 slices 733 total 0 faults
+packs/audio-5.b5a218a3.bin 208 slices 941 total 0 faults
+packs/audio-6.97409e0f.bin 2 slices 943 total 0 faults
+packs/audio-7.804cc400.bin 2 slices 945 total 0 faults
+packs/audio-8.33e4924c.bin 1 slices 946 total 0 faults
+packs/audio-9.86bea1c7.bin 9 slices 955 total 0 faults
+packs/audio-10.93f17205.bin 44 slices 999 total 0 faults
+packs/audio-11.0c8c2b44.bin 362 slices 1361 total 0 faults
+packs/audio-12.bb8873c3.bin 271 slices 1632 total 0 faults
+packs/audio-13.c2b78d41.bin 26 slices 1658 total 0 faults
+packs/audio-14.4f867c7e.bin 21 slices 1679 total 0 faults
+packs/audio-15.44c8d29f.bin 208 slices 1887 total 0 faults
+packs/audio-16.f45a11ff.bin 1 slices 1888 total 0 faults
+packs/audio-17.8c3dcbc2.bin 1 slices 1889 total 0 faults
+packs/audio-18.700acfad.bin 2 slices 1891 total 0 faults
+packs/audio-19.f4ecf920.bin 1 slices 1892 total 0 faults
+packs/audio-20.517b34f1.bin timing only
+{"stamp":"cece056a0cf90915b5db718778a6035ee3182cf6","items":772,"named":1892,"entries":3162,"audio":1892,"timing":1270,"duplicates":[],"unexpected":[],"missing":[],"archiveBytes":93489495,"byteMismatches":[],"requests":[],"codecs":{"opus":{"slices":946,"decoded":946,"kinds":{"probe":1,"loop":13,"sound":292,"line":635,"music":5},"mono":635,"stereo":311,"samples":217251228,"nonfinite":0,"minimumChannelPeak":0.017916476354002953,"worstDeltaMs":0.39583333332871007,"worstUrl":"audio/opus/music/radio.niles_blues.ogg","over1ms":0,"over30ms":0},"mp3":{"slices":946,"decoded":946,"kinds":{"probe":1,"loop":13,"sound":292,"line":635,"music":5},"mono":635,"stereo":311,"samples":217251228,"nonfinite":0,"minimumChannelPeak":0.016500243917107582,"worstDeltaMs":0.39583333332871007,"worstUrl":"audio/mp3/music/radio.niles_blues.mp3","over1ms":0,"over30ms":0}},"errors":[],"browser":"159.0.8154.6","tsvSha256":"060102b1c18f08448af0d42e0da037a02f6994a7a44274356c5faa0b3600446d","faultCount":0}
+2026-12-21T06:52:07,985304846-07:00 exit=0

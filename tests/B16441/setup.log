@@ -1,0 +1,29 @@
+2026-12-21T06:50:57,929187641-07:00 free=15957532672 git switch -c tests/packed-decoder-B16441 cece056a0cf90915b5db718778a6035ee3182cf6
+Switched to a new branch 'tests/packed-decoder-B16441'
+2026-12-21T06:50:58,008404734-07:00 exit=0
+## tests/packed-decoder-B16441
+cece056a0cf90915b5db718778a6035ee3182cf6 7ae22a67a48c0a6f40cfacb523113a6811a54023
+040000 tree 52c2ca7e1468807d1468c8da4fbdc947368fc2a3	public/audio
+040000 tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798	references/approved
+100644 blob 690b83307460f857b9dd4a8951c93a76a3d30061	tools/build.mjs
+100644 blob 6e598b57ca28a392d024ae2e652325431917c92a	tools/lib/embedded-packs.mjs
+100644 blob 290946a5fa1ab44ec72b50300cdfe2825a3535bf	tools/lib/play-site.mjs
+100644 blob 7785933d06821ccc2b27fb65656dfbd91a5e6ff8	tools/pack-assets.mjs
+2026-12-21T06:50:58,100974827-07:00 free=15957532672 git hash-object /home/user/workspace/out/b16346-copy/MANIFEST.sha256
+2711c8ef8df9cac46f3d4573daa3ab9b33e768d0
+2026-12-21T06:50:58,109911489-07:00 exit=0
+2026-12-21T06:50:58,116601797-07:00 free=15957528576 node --input-type=module -e import {prepareReferences} from "./tools/lib/reference-setup.mjs"; console.log(prepareReferences())
+/home/user/workspace/out/b16346-copy
+2026-12-21T06:50:58,647841954-07:00 exit=0
+2026-12-21T06:50:58,654685067-07:00 free=15957536768 node --input-type=module -e import {findBrowser} from "./tools/lib/paths.mjs"; console.log(findBrowser())
+/home/user/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome
+2026-12-21T06:50:58,731034197-07:00 exit=0
+2026-12-21T06:50:58,738429692-07:00 free=15957544960 test ! -e out/work/play/site
+2026-12-21T06:50:58,742309913-07:00 exit=0
+json 1271
+ogg 946
+mp3 946
+B16103: trace voice requests and shipped cuts in the audio index
+Co-authored-by: Perplexity <noreply@perplexity.ai>
+
+2026-12-21T06:50:58,825670490-07:00
