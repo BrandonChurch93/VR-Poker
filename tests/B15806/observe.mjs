@@ -85,10 +85,10 @@ export async function observe(page, sealed, pin, emit) {
   const {idx,map,hasState}=sealed;
   assert(hasState,'select original stills + private PCM protocol before launch');
   const t0=performance.now(), now=()=>performance.now()-t0;
-  const log={commit:pin.commit,siteHash:pin.siteHash,requests:[],network:[],errors:[],witness:{},pass:false};
+  const log={pin,requests:[],network:[],errors:[],witness:{},pass:false};
   const mark=(key)=>{log[key]=now();emit(log)};
   const primary=idx.packs[1], probe=idx.packs[9], alternate=idx.packs[10];
-  let go, count=0, altCount=0, end=false;
+  let go, count=0, altCount=0, end=false, limit, closeAt;
   const firstDraw=new Promise(ok=>{go=ok});
   const mime={html:'text/html',js:'text/javascript',css:'text/css',json:'application/json',mp3:'audio/mpeg',ogg:'audio/ogg',png:'image/png',jpg:'image/jpeg',glb:'model/gltf-binary',ttf:'font/ttf',woff2:'font/woff2',wasm:'application/wasm'};
   const server=createServer(async(req,res)=>{
@@ -100,7 +100,12 @@ export async function observe(page, sealed, pin, emit) {
     let status=200;
     if(p===primary){
       const n=++count;
-      if(n===1)await Promise.race([firstDraw.then(()=>delay(100)),delay(24000,null,{ref:false})]);
+      if(n===1){
+        await firstDraw;
+        if(end)return;
+        while(now()-log.draw<100)await delay(Math.max(1,Math.ceil(100-(now()-log.draw))));
+        if(now()-log.opening>=90000){log.errors.push('first draw deadline');res.destroy();return}
+      }
       if(n<=2)status=503;
     }
     if(p===probe){altCount++;await delay(6000,null,{ref:false})}
@@ -140,19 +145,31 @@ export async function observe(page, sealed, pin, emit) {
       pending.delete(r);
     });
     page.context().on('page',()=>log.errors.push('extra page'));
+    function bound(ms,reason){
+      return setTimeout(()=>{
+        log.errors.push(reason);emit(log);
+        void page.close().catch(()=>{});
+      },Math.max(1,ms));
+    }
     mark('opening');
-    assert((await page.goto(target,{waitUntil:'domcontentloaded',timeout:45000})).ok());
-    while(now()<145000){
+    limit=bound(145000,'visit ceiling');
+    closeAt=bound(90000,'draw ceiling');
+    assert((await page.goto(target,{waitUntil:'domcontentloaded',timeout:90000})).ok());
+    while(now()-log.opening<145000){
       assert.equal(page.url(),target);
       assert.equal(log.errors.length,0);
       const res=await cdp.send('Runtime.evaluate',{expression:'('+String(snapshot)+')()',returnByValue:true,userGesture:false});
       assert(!res.exceptionDetails);
       const s=res.result.value;
       assert(s.visible&&s.focus&&!['noWebgl','failedStart','noSound'].includes(s.state));
-      if(s.game&&!log.draw){mark('draw');go()}
+      if(s.game&&!log.draw){
+        assert(now()-log.opening<90000);
+        clearTimeout(closeAt);mark('draw');go()
+      }
       if(!log.click&&s.ready&&s.state==='first'){
         assert(s.rows&&s.rows.length===0);
-        mark('click');await page.mouse.click(...s.point);continue;
+        mark('click');closeAt=bound(40000,'click ceiling');
+        await page.mouse.click(...s.point);continue;
       }
       if(log.click&&s.state==='seated'){
         if(!log.seated)mark('seated');
@@ -179,7 +196,7 @@ export async function observe(page, sealed, pin, emit) {
     const [one,two]=voices.map(([id])=>log.witness[id]);
     assert.equal(count,3);assert.equal(altCount,1);
     assert.deepEqual(a.map(r=>r.status),[503,503,200]);
-    assert(a[0].sent>=log.draw&&a[1].sent<=b.at&&b.at<a[2].at);
+    assert(log.draw&&a[0].sent>=log.draw+100&&a[1].sent<=b.at&&b.at<a[2].at);
     log.gapMs=a[2].at-a[1].sent;
     assert(log.gapMs>=1600&&a[2].end<one.at&&one.at<b.sent);
     assert(!log.requests.some(r=>r.p===alternate&&r.at<one.at));
@@ -191,12 +208,13 @@ export async function observe(page, sealed, pin, emit) {
     assert(!log.network.some(f=>f.status>=400&&f.p!==primary));
     assert(one.tick<two.tick&&one.at<two.at&&log.last.rows.some(a=>a[0]==='E1.03'));
     assert.deepEqual(log.last.rows.slice(0,3).map(a=>a[0]),['E1.01','E1.02','E1.03']);
-    assert(!log.errors.length);
+    assert(!log.errors.length&&now()-log.opening<145000&&now()-log.click<40000);
     log.pass=true;
   }catch(e){
     log.failure={name:e.name,line:e.stack?.match(/observe\.mjs:(\d+)/)?.[1]};
     throw e;
   }finally{
+    clearTimeout(limit);clearTimeout(closeAt);
     end=true;go();server.closeAllConnections();server.close();mark('done');
   }
 }
