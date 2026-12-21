@@ -1,0 +1,38 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B15313-W[39m
+
+[90mstdout[2m | tests/B15306/slide.test.ts[2m > [22m[2ma waiting squeeze on Sal's slide cannot own the order before delivery while reading the card
+[22m[39mCONTACT [33m1328[39m shop.card.pick lying [90mundefined[39m [90mundefined[39m
+CONTACT [33m1474[39m shop.category:Fun and games held right [33m0.00019995882190202222[39m
+CONTACT [33m1528[39m shop.tile:camera held right [33m0.00020000580706402114[39m
+CONTACT [33m1582[39m shop.buy held right [33m0.0002000329111118502[39m
+EDGE [33m2105[39m [33m2106[39m air [1mnull[22m [33mtrue[39m [33m-1[39m [33m-1[39m
+EDGE [33m2106[39m [33m2107[39m air [1mnull[22m [33mtrue[39m [33m-1[39m [33m-1[39m
+EDGE [33m2107[39m [33m2108[39m air [1mnull[22m [33mtrue[39m [33m-1[39m [33m-1[39m
+EDGE [33m2108[39m [33m2109[39m air [1mnull[22m [33mtrue[39m [33m-1[39m [33m-1[39m
+EDGE [33m2109[39m [33m2110[39m air [1mnull[22m [33mtrue[39m [33m-1[39m [33m-1[39m
+EDGE [33m2110[39m [33m2111[39m air [1mnull[22m [33mtrue[39m [33m-1[39m [33m-1[39m
+EDGE [33m2111[39m [33m2112[39m air [1mnull[22m [33mtrue[39m [33m-1[39m [33m2112[39m
+EDGE [33m2112[39m [33m2113[39m hand right [33mfalse[39m [33m2112[39m [33m2112[39m
+EDGE [33m2113[39m [33m2114[39m hand right [33mfalse[39m [33m2112[39m [33m2112[39m
+SLIDE { close: [33m2105[39m, restTick: [33m2112[39m, booked: [33m2112[39m } {"tick":2141,"pending":{"actor":"You","what":"turn"},"reach":0.54,"travel":0.31073543435627643,"debits":[40],"held":2113,"delivered":2112,"firstGrip":2112,"closes":23,"left":"house_card","right":"bought.1","card":{"view":"detail","category":"Fun and games","selected":"camera","hovered":null,"focus":null,"dollars":150},"camera":[0.21,0.7875,0.13],"stage":"before_draw"}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15306/slide.test.ts[2m > [22ma waiting squeeze on Sal's slide cannot own the order before delivery while reading the card[33m 6356[2mms[22m[39m
+[90mstdout[2m | tests/B15307/head-only.test.ts[2m > [22m[2ma lean is not another dial press; physical withdrawal while away: false
+[22m[39m{"tick":562,"facing":0.8499768540574495,"angleDeg":31.790848007704337,"mm":13.925680134368589,"up":false,"touching":null,"helpOpen":true,"presses":[[506,"watch.help"]]}
+{"tick":583,"facing":0.860096131906637,"angleDeg":30.67262171096617,"mm":13.94815796772183,"up":true,"touching":null,"helpOpen":true,"presses":[[506,"watch.help"]]}
+{"withdraw":false,"samples":90,"min":0.013907997886935662,"max":0.015000030380216153,"gap":0.00497842406748549,"presses":[[506,"watch.help"]],"open":true}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15307/head-only.test.ts[2m > [22ma lean is not another dial press; physical withdrawal while away: false[33m 2591[2mms[22m[39m
+[90mstdout[2m | tests/B15307/head-only.test.ts[2m > [22m[2ma lean is not another dial press; physical withdrawal while away: true
+[22m[39m{"tick":562,"facing":0.8499768540574495,"angleDeg":31.790848007704337,"mm":13.925680134368589,"up":false,"touching":null,"helpOpen":true,"presses":[[506,"watch.help"]]}
+{"tick":595,"facing":0.860096131906637,"angleDeg":30.67262171096617,"mm":80.71966727852043,"up":true,"touching":null,"helpOpen":true,"presses":[[506,"watch.help"]]}
+{"withdraw":true,"samples":90,"min":0.013907997886935662,"max":0.0827984191777735,"gap":0.00497842406748549,"presses":[[506,"watch.help"]],"open":true}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15307/head-only.test.ts[2m > [22ma lean is not another dial press; physical withdrawal while away: true[33m 757[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 03:15:44
+[2m   Duration [22m 14.76s[2m (transform 3.08s, setup 0ms, import 4.61s, tests 9.75s, environment 0ms)[22m
+
