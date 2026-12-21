@@ -17,6 +17,9 @@ import { HAND_SIDES, type HandSide, type Inputs, type InputSource, type Pose, ty
 
 // Browser identities belong to this frame only, never to recorded inputs.
 const frameSources = new WeakMap<HeadsetFrame, SourceSelection>();
+// Shared by the session's callbacks, not by different sessions. A visibility
+// event must also stop a tick which would reuse the last sampled frame.
+const watchVisibility = new WeakMap<HeadsetFrame, { obscured: boolean; pending: boolean }>();
 type Owner = { kind: "joints" | "grip"; source: XRInputSourceLike };
 
 /** A new session may begin with both hands already closed and no intervening
@@ -51,7 +54,14 @@ export const sessionInputs = (live: InputSource & { observe?(tick: number, world
           return sample;
         }
         const serial = frame.viewerGapSerial ?? 0;
-        const next: Inputs = serial !== seenGap ? { ...sample, xrViewerGap: true } : sample;
+        let next: Inputs = serial !== seenGap ? { ...sample, xrViewerGap: true } : sample;
+        const visibility = watchVisibility.get(frame);
+        if (visibility && (visibility.obscured || visibility.pending)) {
+          next = { ...next, xrWatchBlocked: true };
+          // Only the first live tick from a fresh visible callback pays the
+          // interruption. Stale reads and zero-tick callbacks cannot pay it.
+          if (!visibility.obscured) visibility.pending = false;
+        }
         seenGap = serial;
         const first = firstXR;
         firstXR = false;
@@ -257,7 +267,17 @@ export const startHeadsetSession = async (o: { xr: XRLike; renderer: THREE.WebGL
   // B8022 (b): "Set my seat again" asked for and not yet done. The press lasts one tick; a frame in which the
   // headset gives no head cannot place the seat, so the ask is kept and tried again on the next frame.
   let owed = false;
-  session.addEventListener("visibilitychange", discardView);
+  const obscured = () => session.visibilityState === "hidden" || session.visibilityState === "visible-blurred";
+  const visibility = { obscured: obscured(), pending: false };
+  const blockWatch = () => {
+    visibility.obscured = true;
+    visibility.pending = true;
+  };
+  session.addEventListener("visibilitychange", () => {
+    discardView();
+    // Even a return event is not a fresh view of the watch.
+    blockWatch();
+  });
   session.addEventListener("inputsourceschange", event => {
     discardView();
     if (!event.removed?.length) return;
@@ -310,6 +330,12 @@ export const startHeadsetSession = async (o: { xr: XRLike; renderer: THREE.WebGL
       const chosen: SourceSelection = { left: {}, right: {} };
       latest = readHeadsetFrame(frame, Array.from(session.inputSources) as unknown as XRInputSourceLike[], room, chosen);
       frameSources.set(latest, chosen);
+      if (obscured()) blockWatch();
+      else if (session.visibilityState === "visible") {
+        if (visibility.obscured) visibility.pending = true;
+        visibility.obscured = false;
+      }
+      watchVisibility.set(latest, visibility);
       select(chosen);
       if (gaps.left || gaps.right) latest.handGapSerial = { ...gaps };
       // A callback can advance zero ticks. Keep the break across newer poses,

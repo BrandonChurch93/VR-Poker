@@ -16,6 +16,7 @@ import { MOMENT, SHOP_EVENT, SHOP_EVENTS } from "../talk/data";
 import { ridesRest } from "../scenes/sal/puppet/rides";
 import { priceRoomOf } from "../scenes/table/owed";
 import { syncLighterLids } from "../scenes/table/bought";
+import { shopPlayback } from "../sound/shop";
 import { orderUidOfThing, type PlayerWallet, type ServeGate } from "./buying";
 import {
   itemsInCategory,
@@ -830,6 +831,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   const deferAnswer = options.shopMomentPending ? answers.add : undefined;
   let engine: ShopEngine = withTheTablesAnswer(createShopEngine({ config: baseConfig, startTick: 0, deferAnswer }));
   let soundCursor = 0;
+  let playback: ReturnType<typeof shopPlayback> | undefined;
   let eventCursor = 0;
   let dispatched: DispatchedShopEvent[] = [];
   let refused: RefusedShopPress[] = [];
@@ -977,6 +979,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         wallet: walletFromView(world.game.view, ctx.config),
       }));
       soundCursor = 0;
+      playback = typeof ctx.random?.stream === "function" ? shopPlayback(ctx) : undefined;
       eventCursor = 0;
       dispatched = [];
       givenCursor = 0;
@@ -1002,7 +1005,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       gag = null;
       takeLast = null;
       touch = createCardTouchReader(ctx.config);
-      soundCursor = engine.syncWorld(world, soundCursor);
+      soundCursor = engine.syncWorld(world, soundCursor, playback);
       delete world.shop.lighterThing;
       delete world.shop.sprayStream;
     },
@@ -1287,7 +1290,9 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
 
       // The can shaken or dropped, the extinguisher set down (src/shop/hears.ts): a sound of the thing, and no event.
       // Heard after the night is over too: a can dropped then still sounds.
-      for (const noise of noisesHeard(world, safeTick, engine.config.clock.tickHz, noiseMemory)) engine.heardNoise(noise.id, noise.source, noise.thing);
+      for (const noise of noisesHeard(world, safeTick, engine.config.clock.tickHz, noiseMemory)) {
+        engine.heardNoise(noise.id, noise.source, noise.thing, noiseMemory.speed.get(noise));
+      }
 
       // The darts (src/shop/stuck.ts): one that hit hard and straight is asked of the table; one the table has set away is stuck.
       const darts = sticksStep(world, safeTick, engine.config.clock.tickHz, stickMemory);
@@ -1408,7 +1413,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       }
 
       // Mirror world.shop (including temper, vinceDodging, boomboxPlaying, spends) and new sound hooks.
-      soundCursor = engine.syncWorld(world, soundCursor);
+      soundCursor = engine.syncWorld(world, soundCursor, playback);
       stepMountedImpact(world, safeTick, engine.config.clock.tickHz);
       stepHeldImpact(world, safeTick, engine.config.clock.tickHz, ignition);
       // The visible blast starts and ends on the just-published tick (engine.step advanced it).
