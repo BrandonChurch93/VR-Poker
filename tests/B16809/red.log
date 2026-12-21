@@ -1,0 +1,10 @@
+Base bceb46ab6108e6d2749722aef43e67c761866c65
+NO_COLOR=1 timeout 60 node_modules/.bin/vitest run tests/B16809/can.test.ts --no-file-parallelism --reporter=verbose
+Selected raw lines, before moving table assertion above 85 mm bound and annotating made:string (TS7022).
+CAN {"ready":601,"grip":661,"id":"bought.1","p":[0,1.0425001,0.29],"held":"left","blend":1,"burst":[{"id":"spray.burst","tick":711,"source":"thing:bought.1"}],"heard":[{"tick":711,"by":"work","what":"hairspray.spray"}]}
+CAN {"took":1140,"end":1260,"obstacles":48,"raw":{"p":[-0.5750000000000001,1.06,0],"v":[1.0454545454545454,2.552295454545455,1.2727272727272725],"freeM":0,"how":"throw"},"given":{"id":"bought.1","p":[-0.5750000000000001,1.06,0],"v":[1.0454545454545454,2.552295454545455,1.2727272727272725],"overflow":{"id":"made.48","kind":"firecracker","made":"made.48"},"returnedAt":1260},"q":[0.12467473338522769,0,0,0.992197667229329]}
+CAN {"tick":1307,"n":47,"p":[0.23520228164512988,0.09523617424242424,0.9863332124375491],"v":[0.8233616374819498,0.6758181818181825,1.0023532978041125],"where":"air","events":[{"what":"landed","id":"bought.1","at":[0.2260534377569567,0.0875,0.9751954894432513],"speed":5.05045454545455,"on":"floor"}],"asleep":false}
+CAN {"at":1334,"rest":[0.42914012766927195,0.0875,1.2224314597712875],"where":"floor","inside":true,"maxStep":0.08646581797035371,"nearest":0.2047597107857645,"moved":0}
+AssertionError: false == true
+    164|   assert(maxStep<.085 && nearest>0 && moved===0);
+      Tests  1 failed | 1 passed (2)
