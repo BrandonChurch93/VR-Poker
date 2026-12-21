@@ -51,7 +51,7 @@ import { stepPropFrost } from "./propfrost";
 import { applyFrost } from "./comeback";
 import { stepBlastSources } from "./blast";
 import { cigarStep, newCigarMemory } from "./cigar";
-import { askCatch, CATCH, newStickMemory, salDartAwayTick, STICK, sticksStep } from "./stuck";
+import { askCatch, CATCH, newStickMemory, salDartAwayTick, STICK, sticksStep, type StickMemory } from "./stuck";
 import { coinsStep, newCoinMemory, writeCoins } from "./coins";
 import { gestureFree, handFree } from "../scenes/men/gesture";
 import { PUSH_KINDS } from "../scenes/men/reach";
@@ -493,7 +493,12 @@ const waitingThroughThrow = (world: Readonly<World>, caught: number, hz: number)
 };
 
 /** Vince's scheduling decision at shop entry. No contact, inventory or catch is needed to read it. */
-export const vinceDartReserved = (world: Readonly<World>, caught: number, hz: number): boolean =>
+export const vinceDartReserved = (world: Readonly<World>, caught: number, hz: number, darts?: Readonly<StickMemory>): boolean =>
+  // The first request owns R even before the table answers. Once held,
+  // it gives R back on throwTick, not one tick after the next catch.
+  (darts !== undefined && (darts.toCatch.some(d => d.man === "Vince") ||
+    darts.catching.some(d => d.man === "Vince") ||
+    darts.held.some(d => d.man === "Vince" && d.throwTick !== undefined && d.throwTick > caught))) ||
   pushingThroughThrow(world, caught, hz) || waitingThroughThrow(world, caught, hz);
 
 /**
@@ -1126,7 +1131,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
               (world.shop.salDartBounces ??= []).push({ id: thrown.thing, hit: safeTick });
               // As with a refused stick, no second request on the rebound.
               stickMemory.refused.add(thrown.thing);
-            } else if (thrown.man === "Vince" && vinceDartReserved(world, safeTick + 1, engine.config.clock.tickHz)) {
+            } else if (thrown.man === "Vince" && vinceDartReserved(world, safeTick + 1, engine.config.clock.tickHz, stickMemory)) {
               (world.shop.vinceDartBounces ??= []).push({ id: thrown.thing, hit: safeTick });
               stickMemory.refused.add(thrown.thing);
             } else askCatch(stickMemory, thrown.thing, thrown.man);
