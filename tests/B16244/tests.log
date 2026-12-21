@@ -1,0 +1,111 @@
+Mon Dec 21 10:57:26 UTC 2026
+7b08cf0143d63c1616388ca70a2c566a25a15517
+f7b4fa73ca9354a9cd29448bd9195dd25f34f0be
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 11851841536 14275960832  46% /
+++ timeout 260s node_modules/.bin/vitest run --project unit --maxWorkers=1 tests/B16231/flame.test.ts tests/B16232/catch.test.ts tests/B16235/ears.test.ts tests/livesound.played.test.ts tests/livesound.playedshop.test.ts
+
+ RUN  v4.1.12 <checkout>
+
+ ✓  unit  tests/livesound.played.test.ts (17 tests) 6555ms
+     ✓ the rows it marks as played are the rows the code plays now (run npm run sound:played when this fails)  1324ms
+     ✓ every line of the kit or the script that PLAYED.md names for a row holds that row's id (run npm run sound:played when this fails)  1320ms
+     ✓ B206, the plan: every row of the game's own is played today (file and line) or has one entry of src/sound/plan.json, and none has both  1328ms
+     ✓ B234, the file: the 1 entry left is RULED by B234 (peanut.head, ruled by B267 on the manager's call M60, is played and left the plan), the three of the street left the plan when the room played them, and the counts in PLAYED.md are the tool's  1303ms
+     ✓ B2384 (3): the lines the lead ruled into the file are kept in src/sound/plan.json and printed by the tool under a heading of their own; a line that does not end on its ruling is a fault  1250ms
+ ✓  unit  tests/livesound.playedshop.test.ts (11 tests) 2120ms
+     ✓ is what the tool writes now  2102ms
+stdout | tests/B16231/flame.test.ts > follows only the lit lighter in local time, holds missing positions and freezes the release fade
+shipped {
+  'sound|lighter.flame|0': {
+    file: 'public/audio/opus/sfx/lighter.flame.ogg',
+    sha256: 'b5b5a3e4c93208c44ab3013041d3b94f456bcbefddbfdcbe639e94de0660a544',
+    by: "the list's shipped file",
+    road: 'shipped',
+    why: "the file the page fetches: the list's shipped file, in the first of the list's sets that has it; its stretch 0.5 to 6.5 s, the piece's loop on the list, which the page loops",
+    cut: { start: 0.5, end: 6.5 },
+    gainDb: 0,
+    sourceSeconds: 7,
+    seconds: 6
+  }
+} R-L energy shares at 3,7,10,12,16 [
+  -0.6008782132172831,
+  0.6008782116853304,
+  0.6008782134766532,
+  0.6008782133809395,
+  0.6008782135176799
+]
+
+stdout | tests/B16231/flame.test.ts > keeps gain-only sets on the active ID, accepts an explicit handoff, and respects a fixed source
+set path R-L energy shares [
+  -0.6008782150015113,
+  0.6008782165147029,
+  -0.600878212583083,
+  0.6008782116853304,
+  -0.6008782133809395
+]
+
+stdout | tests/B16231/flame.test.ts > keeps stationary, unrelated, unkeyed and one-shot paths byte-identical to no trajectory
+stationary stereo Float32 SHA256 7694225a6b469927058de0225e6160d81e1992cb4483692db12eab5eab083131 without slices 7694225a6b469927058de0225e6160d81e1992cb4483692db12eab5eab083131
+
+ ✓  unit  tests/B16231/flame.test.ts (4 tests) 1822ms
+   ✓ follows only the lit lighter in local time, holds missing positions and freezes the release fade  732ms
+   ✓ keeps stationary, unrelated, unkeyed and one-shot paths byte-identical to no trajectory  763ms
+stdout | tests/B16235/ears.test.ts > turns a sustained shipped line at the local ticks and preserves clip timing
+E2.04 R-L shares at 3,8,16 [ 1, -1, 1 ] peak dB -2.9
+
+stdout | tests/B16235/ears.test.ts > combines a held flame's move and a head turn without a snap
+lighter R-L shares at 3,8,12,17 [ 1, -1, 1, -1 ] midpoint L/R 0.9966618832776513
+
+stdout | tests/B16235/ears.test.ts > projects onto local right and forward, keeps world fall and centers the local vertical
+compound pose {
+  left: 0.30901699437494745,
+  right: 0.9510565162951535,
+  distanceM: 13,
+  fall: 0.07692307692307693
+}
+
+stdout | tests/B16235/ears.test.ts > keeps original stereo bytes for absent, invalid or identity poses, legacy tracks and unplaced room tone
+fixed stereo SHA256 868310b9ad4ab0ff5081f963f0dcd4e2039b9ed02f85f2915a7d6149e6b44244 room SHA256 16ea969e449b5b17067dc2e3e65e1b45dd544498b456ce178876e5ba08a182ad
+
+ ✓  unit  tests/B16235/ears.test.ts (4 tests) 1268ms
+   ✓ turns a sustained shipped line at the local ticks and preserves clip timing  413ms
+   ✓ keeps original stereo bytes for absent, invalid or identity poses, legacy tracks and unplaced room tone  746ms
+stdout | tests/B16232/catch.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/B16232/catch.test.ts > stack to Vince: only the confirmed catch sounds
+{"kind":"stack","target":"Vince","from":30,"held":59,"released":140,"hits":[140],"spends":[141],"catches":[142],"point":[-0.499,0.94,0],"landed":260,"owner":"Vince","until":530,"rows":[{"tick":142,"action":"play","id":"catch.palm","kind":"sound","at":[-0.499,0.94,0],"source":"stack","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+stdout | tests/B16232/catch.test.ts > roll to Vince: only the confirmed catch sounds
+{"kind":"roll","target":"Vince","from":30,"held":58,"released":140,"hits":[140],"spends":[141],"catches":[142],"point":[-0.499,0.94,0],"landed":322,"owner":"Vince","until":530,"rows":[{"tick":142,"action":"play","id":"catch.palm","kind":"sound","at":[-0.499,0.94,0],"source":"roll","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+stdout | tests/B16232/catch.test.ts > roll to Sal: only the confirmed catch sounds
+{"kind":"roll","target":"Sal","from":30,"held":58,"released":180,"hits":[180],"spends":[181],"catches":[182],"point":[0,0.94,-0.499],"landed":362,"owner":"Sal","until":530,"rows":[{"tick":182,"action":"play","id":"catch.palm","kind":"sound","at":[0,0.94,-0.499],"source":"roll","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+stdout | tests/B16232/catch.test.ts > roll to Donnie: only the confirmed catch sounds
+{"kind":"roll","target":"Donnie","from":30,"held":58,"released":174,"hits":[174],"spends":[175],"catches":[176],"point":[0.497,0.94,0],"landed":356,"owner":"Donnie","until":530,"rows":[{"tick":176,"action":"play","id":"catch.palm","kind":"sound","at":[0.497,0.94,0],"source":"roll","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+stdout | tests/B16232/catch.test.ts > roll to miss: only the confirmed catch sounds
+{"kind":"roll","target":"miss","from":30,"held":58,"released":165,"hits":[],"spends":[],"catches":[],"landed":193,"owner":"You","until":530,"rows":[]}
+
+ ✓  unit  tests/B16232/catch.test.ts (5 tests) 6277ms
+   ✓ stack to Vince: only the confirmed catch sounds  2052ms
+   ✓ roll to Vince: only the confirmed catch sounds  1169ms
+   ✓ roll to Sal: only the confirmed catch sounds  1095ms
+   ✓ roll to Donnie: only the confirmed catch sounds  932ms
+   ✓ roll to miss: only the confirmed catch sounds  985ms
+
+ Test Files  5 passed (5)
+      Tests  41 passed (41)
+   Start at  10:57:28
+   Duration  24.61s (transform 3.41s, setup 0ms, import 5.72s, tests 18.04s, environment 0ms)
+
+
+real	0m27.068s
+user	0m32.401s
+sys	0m3.240s
+++ r=0
+++ set +x
+status=0
+Mon Dec 21 10:57:53 UTC 2026
