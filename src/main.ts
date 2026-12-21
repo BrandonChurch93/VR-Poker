@@ -147,6 +147,9 @@ const makeStage = (): Api => {
       showFailedStart();
       if (noteBox) noteBox.textContent = copy.page.failedStart;
     },
+    onFencedAdvance: (w) => {
+      if (!noteBox.hidden && !address.stats && w === world && !pageShutDown()) writeNote(w);
+    },
     onDrawn: (w, stampMs) => {
       if (livePage && pageShutDown()) return;
       world = w;
@@ -163,23 +166,28 @@ const makeStage = (): Api => {
           void beginDeferredFaces();
         }
       }
-      // The first line says what is drawn, from the page's own state (B2246 (2)): nothing when no stand-in is drawn.
-      const drawn = api.drawn();
-      const label = stubModes.includes(mode) ? copy.seated.stub(mode) : drawn ? buildNote(drawn.built, drawn.standIns) : null;
-      const lines = [...(label === null ? [] : [label]), tableLine(w, config.game.stackValue, shortcuts.marks(w))];
-      lines.push(w.game.over ? copy.seated.over : w.hands.autoplay ? copy.seated.autopilot : copy.seated.keys);
-      if (address.stats) {
-        const cost = api.stats();
-        lines.push(`tick ${w.tick}, seed ${w.seed}, ${cost.calls} draws, ${cost.triangles} triangles, ${cost.samples} samples`);
-        lines.push(SOUND_IS_SHIPPED ? sound.statsLine() : `${sound.statsLine()} [the game runs silent: the sound files are not on main yet, so none is asked for]`);
-      }
-      const text = lines.join("\n");
-      if (noteBox.textContent !== text) {
-        noteBox.textContent = text;
-        if (noteBox.hidden) console.info("[vr-poker]", text);
-      }
+      writeNote(w);
     },
   });
+  // A desktop decision or mark can change between pictures. Refresh the
+  // existing note without counting a frame or running first-draw work.
+  function writeNote(w: World) {
+    // The first line says what is drawn, from the page's own state (B2246 (2)): nothing when no stand-in is drawn.
+    const drawn = api.drawn();
+    const label = stubModes.includes(mode) ? copy.seated.stub(mode) : drawn ? buildNote(drawn.built, drawn.standIns) : null;
+    const lines = [...(label === null ? [] : [label]), tableLine(w, config.game.stackValue, shortcuts.marks(w))];
+    lines.push(w.game.over ? copy.seated.over : w.hands.autoplay ? copy.seated.autopilot : copy.seated.keys);
+    if (address.stats) {
+      const cost = api.stats();
+      lines.push(`tick ${w.tick}, seed ${w.seed}, ${cost.calls} draws, ${cost.triangles} triangles, ${cost.samples} samples`);
+      lines.push(SOUND_IS_SHIPPED ? sound.statsLine() : `${sound.statsLine()} [the game runs silent: the sound files are not on main yet, so none is asked for]`);
+    }
+    const text = lines.join("\n");
+    if (noteBox.textContent !== text) {
+      noteBox.textContent = text;
+      if (noteBox.hidden) console.info("[vr-poker]", text);
+    }
+  }
   (window as unknown as { vrPoker: Api }).vrPoker = api;
   if (mode !== "capture") {
     // B2821 (2): Builder's text is off the player-facing page by default (sent to console and behind `),
@@ -207,6 +215,7 @@ const makeStage = (): Api => {
           e.preventDefault();
           noteOpen = !noteOpen;
           noteBox.hidden = !noteOpen;
+          if (noteOpen && mode === "live" && !address.stats && !api.headset.state().on && !api.contextHold.state().lost) writeNote(world);
           return;
         }
         // Plain Tab switches hands. Let Shift+Tab leave the game natively,
@@ -227,6 +236,8 @@ const makeStage = (): Api => {
         if (e.repeat || focused() || !livePage || api.headset.state().on || api.contextHold.state().lost) return;
         const press = shortcuts.press(world, e.key);
         if (press) api.press(press);
+        if (noteOpen && mode === "live" && !address.stats && /^[1-5]$/.test(e.key) &&
+            world.game.pending?.what === "draw" && world.game.pending.actor === "You") writeNote(world);
       });
       window.addEventListener("keyup", (e) => {
         // Releasing either half of Shift+E ends the lean. Shift itself is
