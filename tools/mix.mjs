@@ -451,15 +451,111 @@ const rocketTrack = (take, row) => {
   };
 };
 
+const { speakerOfLine, finiteMouth } = await fromSrc("sound", "line-mouth.ts");
+const { TAKE_SLICES, worldAt } = await fromSrc("capture", "worldtake.ts");
+const drawnHead = {
+  Sal: (await fromSrc("scenes", "sal", "built", "headdrawn.ts")).headDrawnAt,
+  Vince: (await fromSrc("scenes", "vince", "built", "headdrawn.ts")).headDrawnAt,
+  Donnie: (await fromSrc("scenes", "donnie", "built", "headdrawn.ts")).headDrawnAt,
+};
+
+// Check the changed-only indexes once, on demand. A log alone is still a
+// valid mix, just not evidence for reconstructing a drawn speaker.
+const lineHistory = (take, cfg) => {
+  const { startTick, ticks, soundCount, sound } = take;
+  if (take.version !== 1 || take.mode !== "capture" || !Number.isSafeInteger(take.seed) ||
+      !Number.isSafeInteger(startTick) || startTick < 0 || !Number.isSafeInteger(ticks) || ticks < 1 ||
+      !Number.isSafeInteger(startTick + ticks) || !Array.isArray(sound) ||
+      !(take.clock?.tickHz > 0) || take.clock.tickHz !== cfg.clock?.tickHz) return false;
+  const indexed = (pairs, valid) => {
+    if (!Array.isArray(pairs) || pairs[0]?.[0] !== 0) return false;
+    let previous = -1;
+    for (const pair of pairs) {
+      if (!Array.isArray(pair) || pair.length !== 2 || !Number.isSafeInteger(pair[0]) ||
+          pair[0] <= previous || pair[0] > ticks || !valid(pair[1])) return false;
+      previous = pair[0];
+    }
+    return true;
+  };
+  let count = -1;
+  const prefix = (n) => {
+    if (!Number.isSafeInteger(n) || n <= count || n > sound.length) return false;
+    count = n;
+    return true;
+  };
+  const slice = (s) => s !== null && typeof s === "object" && !Array.isArray(s);
+  return indexed(soundCount, prefix) && count === sound.length && TAKE_SLICES.every(s => indexed(take.slices[s], slice));
+};
+
+const lineTrack = (take, cfg, row, man) => {
+  const { startTick, ticks, soundCount, sound } = take;
+  if (!Number.isSafeInteger(row.tick) || row.tick < -startTick || row.tick >= ticks) return null;
+  // A play written at T first belongs to state T+1. Look in that increment
+  // of the original log, not the mix's order (reachSound can omit rows).
+  const first = Math.max(0, row.tick + 1);
+  let lo = 0, hi = soundCount.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (soundCount[mid][0] < first) lo = mid + 1;
+    else hi = mid;
+  }
+  if (soundCount[lo]?.[0] !== first) return null;
+  let found = false;
+  for (let i = lo ? soundCount[lo - 1][1] : 0; i < soundCount[lo][1]; i++) {
+    const original = sound[i];
+    if (original?.tick === startTick + row.tick && original.id === row.id && original.take === row.take &&
+        speakerOfLine(original) === man && original.at.every((x, j) => x === row.at[j])) {
+      found = true;
+      break;
+    }
+  }
+  if (!found) return null;
+  let explicit = null, cachedTick = -1, cached = row.at;
+  return {
+    set(change) {
+      if (finiteMouth(change.at)) explicit = change;
+    },
+    at(t, endTick) {
+      if (explicit && t >= explicit.tick) return explicit.at;
+      // voicesOf owns stops and replacements; freeze their fades at the
+      // final pre-cut pose. Natural file tails can outlast talk.speaking.
+      const state = Math.min(t + 1, ticks, endTick ?? ticks);
+      if (state <= 0 || state <= row.tick || !Number.isSafeInteger(state)) return row.at;
+      if (cachedTick === state) return cached;
+      cachedTick = state;
+      cached = row.at;
+      try {
+        // headDrawn is not serialized. Rebuild with the entire world and
+        // its original sound prefix (the face player reads both).
+        const w = worldAt(take, state);
+        if (!w.men?.[man] || !Array.isArray(w.talk?.speaking)) return cached;
+        const p = drawnHead[man](w, w.tick, cfg).mouth;
+        if (finiteMouth(p)) cached = p;
+      } catch {
+        // A partial pose must not discard the audio or borrow a future pose.
+      }
+      return cached;
+    },
+  };
+};
+
 // Each burning loop or cassette speaker names its own thing, never a hand or the newest purchase.
 // worldtake's slices are already local, like soundLogOf's
 // retimed rows. Keep one cursor per play; two uses of a key never share a place.
-export const sourceTrackOf = (take) => {
+export const sourceTrackOf = (take, cfg = null) => {
   const slices = take.slices?.things;
   if (take.format !== "vr-poker-world-take" || !Array.isArray(slices) || !slices.length) return null;
   const thingId = (name) => typeof name === "string" && name.startsWith("thing:") ? name.slice(6) : "";
   const valid = (p) => Array.isArray(p) && p.length === 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
+  let history;
   return (row) => {
+    if (row.kind === "line") {
+      const man = speakerOfLine(row);
+      if (!man) return null;
+      cfg ??= config();
+      history ??= lineHistory(take, cfg);
+      return history ? lineTrack(take, cfg, row, man) : null;
+    }
     if (row.id === "shop.slide") return deliveryTrack(take, row, valid);
     if (row.id === "clip.buzz") return motorTrack(take, row);
     if (row.id === "rocket.launch" || row.id === "rocket.skitter") return rocketTrack(take, row);
@@ -742,7 +838,7 @@ export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, t
   // The whole take is mixed and the stretch cut out of it: a sound that began before the stretch is in it, and
   // two stretches of one take have one level (the measures in `stats` are of the whole take). A cut that is
   // not the take's own edge is faded over OWN.endFadeSeconds, so it does not click.
-  const all = renderMix({ events: soundLogOf(take), ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg, true), trackOf: sourceTrackOf(take), bedIds: bedIdsOf(base), reverb, noPlace: "page", aboveDb: tape ? tapeAboveRadioDbOf : () => 0, ...roomArgsOf(cfg.mix), referenceDistanceM, classOfRow: classOf, fallsWithDistance, speakerBand, listed: (row) => listedOf.get(`${row.kind}|${row.id}|${row.take}`) ?? null, gainOf: gainDbOf, duck: duckFor(cfg.mix, bedIdsOf(base), !duck, tape ? cfg.music?.tape?.id : null), ...leastFadeArgs() });
+  const all = renderMix({ events: soundLogOf(take), ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg, true), trackOf: sourceTrackOf(take, cfg), bedIds: bedIdsOf(base), reverb, noPlace: "page", aboveDb: tape ? tapeAboveRadioDbOf : () => 0, ...roomArgsOf(cfg.mix), referenceDistanceM, classOfRow: classOf, fallsWithDistance, speakerBand, listed: (row) => listedOf.get(`${row.kind}|${row.id}|${row.take}`) ?? null, gainOf: gainDbOf, duck: duckFor(cfg.mix, bedIdsOf(base), !duck, tape ? cfg.music?.tape?.id : null), ...leastFadeArgs() });
   const perTick = RATE / tickHz;
   const fade = Math.round(OWN.endFadeSeconds * RATE);
   const cut = (x) => {
