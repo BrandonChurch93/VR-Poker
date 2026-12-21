@@ -1,0 +1,19 @@
+
+ RUN  v4.1.12 /home/user/workspace/tape
+
+stdout | tests/B15088/tape.test.ts > paid tape play ante
+B15088 {"phase":"ante","uid":"bought.1","served":1007,"start":1093,"touches":[{"tick":1185,"key":"play","id":"bought.1","stage":"ante","tip":[0.372,0.2506000426528166,0.9100000038414854]},{"tick":5769,"key":"stop","id":"bought.1","stage":"none","tip":[0.372,0.2506000426528166,0.8600000038414853]}],"heard":[{"tick":1185,"by":"work","what":"boombox.play"},{"tick":5769,"by":"work","what":"boombox.stop"}],"sent":[{"event":"use.boombox.play","man":null,"moment":"G3.m17","raisedTick":1185,"dispatchedTick":1185,"givenTick":1186},{"event":"use.boombox.stop","man":null,"moment":"G3.m18","raisedTick":5769,"dispatchedTick":5769,"givenTick":5770}],"told":[{"kind":"thing_done","name":"use.boombox.play","man":null,"happenedTick":1185,"tick":1186,"hand":1},{"kind":"thing_done","name":"use.boombox.stop","man":null,"happenedTick":5769,"tick":5770,"hand":1}],"changes":[{"tick":0,"playing":false,"duck":false,"ends":null,"door":false},{"tick":1185,"playing":true,"duck":true,"ends":12712,"door":false},{"tick":5769,"playing":false,"duck":false,"ends":null,"door":false}],"sounds":[{"tick":1185,"id":"tape.buttons","action":"play","source":"thing:bought.1"},{"tick":1185,"id":"tape.hiss","action":"play","source":"thing:bought.1"},{"tick":1185,"id":"tape.donnie","action":"play","source":"thing:bought.1"},{"tick":5769,"id":"tape.buttons","action":"play","source":"thing:bought.1"},{"tick":5769,"id":"tape.donnie","action":"stop","source":"thing:bought.1"},{"tick":5769,"id":"tape.hiss","action":"stop","source":"thing:bought.1"}],"lines":[{"tick":1029,"id":"G3.17","cause":1006},{"tick":1369,"id":"G3.19","cause":1185},{"tick":1661,"id":"G3.20","cause":1185},{"tick":1830,"id":"G3.21","cause":1185}],"atEnd":{"playing":true,"duck":true,"ends":12712,"live":4480,"checked":5665},"finish":"stop","door":0,"live":4584,"checked":5802,"violations":[],"paid":[{"kind":"money_spent","to":"house","stacks":5,"dollars":50,"what":"boombox","tick":421,"hand":1}],"ledger":true,"money":true,"presses":[[1279,"shortcut:1060:4:1:5:ante:a"],[2223,"shortcut:1060:4:1:11:turn:a"],[2945,"shortcut:1060:4:1:16:draw:d"],[3730,"shortcut:1060:4:1:21:turn:a"],[4532,"shortcut:1060:4:1:26:show:s"]],"pot":{"kind":"pot_ended","endedBy":"showdown","keysHand":false,"winners":["You"],"potStacks":16,"potDollars":160,"shares":{"You":16},"oddStacksLeft":0,"putInStacks":{"Donnie":4,"You":4,"Vince":4,"Sal":4},"lostAtTheEnd":["Donnie","Vince","Sal"],"tie":null,"lastBetOrRaiseBy":"Donnie","lastBetOrRaiseCalled":true,"winnerKind":"two_pair","winnerStrength":"strong","winnerWasBluffing":false,"tick":4921,"hand":1},"pushed":5527,"end":5664,"dollars":{"Donnie":160,"You":270,"Vince":160,"Sal":160}}
+
+ ✓ |unit| tests/B15088/tape.test.ts > paid tape play ante 9435ms
+ ↓ |unit| tests/B15088/tape.test.ts > paid tape play deal
+ ↓ |unit| tests/B15088/tape.test.ts > paid tape play before_draw
+ ↓ |unit| tests/B15088/tape.test.ts > paid tape play draw
+ ↓ |unit| tests/B15088/tape.test.ts > paid tape play after_draw
+ ↓ |unit| tests/B15088/tape.test.ts > paid tape play showdown
+ ↓ |unit| tests/B15088/tape.test.ts > paid tape play pot
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 6 skipped (7)
+   Start at  01:32:15
+   Duration  13.23s (transform 2.88s, setup 0ms, import 3.59s, tests 9.47s, environment 0ms)
+

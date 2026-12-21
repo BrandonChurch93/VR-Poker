@@ -1,0 +1,19 @@
+
+ RUN  v4.1.12 /home/user/workspace/tape
+
+stdout | tests/B15088/tape.test.ts > paid tape play deal
+B15088 {"phase":"deal","uid":"bought.1","served":1007,"start":1302,"hover":{"from":1394,"until":1506,"gapM":0.009375,"stage":"deal"},"touches":[{"tick":1506,"key":"play","id":"bought.1","stage":"deal","tip":[0.372,0.2506000426528166,0.9100000038414854]}],"heard":[{"tick":1506,"by":"work","what":"boombox.play"}],"sent":[{"event":"use.boombox.play","man":null,"moment":"G3.m17","raisedTick":1506,"dispatchedTick":1506,"givenTick":1507}],"told":[{"kind":"thing_done","name":"use.boombox.play","man":null,"happenedTick":1506,"tick":1507,"hand":1}],"changes":[{"tick":0,"playing":false,"duck":false,"ends":null,"door":false},{"tick":1506,"playing":true,"duck":true,"ends":13033,"door":false}],"sounds":[{"tick":1506,"id":"tape.buttons","action":"play","source":"thing:bought.1"},{"tick":1506,"id":"tape.hiss","action":"play","source":"thing:bought.1"},{"tick":1506,"id":"tape.donnie","action":"play","source":"thing:bought.1"}],"lines":[{"tick":1029,"id":"G3.17","cause":1006},{"tick":1321,"id":"G3.18","cause":1006},{"tick":1518,"id":"G3.19","cause":1506},{"tick":1732,"id":"G3.20","cause":1506},{"tick":1901,"id":"G3.21","cause":1506}],"atEnd":{"playing":true,"duck":true,"ends":13033,"live":4031,"checked":5537},"finish":null,"door":0,"live":4031,"checked":5537,"violations":[],"paid":[{"kind":"money_spent","to":"house","stacks":5,"dollars":50,"what":"boombox","tick":421,"hand":1}],"ledger":true,"money":true,"presses":[[1093,"shortcut:1060:4:1:5:ante:a"],[2094,"shortcut:1060:4:1:11:turn:a"],[2816,"shortcut:1060:4:1:16:draw:d"],[3601,"shortcut:1060:4:1:21:turn:a"],[4403,"shortcut:1060:4:1:26:show:s"]],"pot":{"kind":"pot_ended","endedBy":"showdown","keysHand":false,"winners":["You"],"potStacks":16,"potDollars":160,"shares":{"You":16},"oddStacksLeft":0,"putInStacks":{"Donnie":4,"You":4,"Vince":4,"Sal":4},"lostAtTheEnd":["Donnie","Vince","Sal"],"tie":null,"lastBetOrRaiseBy":"Donnie","lastBetOrRaiseCalled":true,"winnerKind":"two_pair","winnerStrength":"strong","winnerWasBluffing":false,"tick":4792,"hand":1},"pushed":5398,"end":5536,"dollars":{"Donnie":160,"You":270,"Vince":160,"Sal":160}}
+
+ ↓ |unit| tests/B15088/tape.test.ts > paid tape play ante
+ ✓ |unit| tests/B15088/tape.test.ts > paid tape play deal 9067ms
+ ↓ |unit| tests/B15088/tape.test.ts > paid tape play before_draw
+ ↓ |unit| tests/B15088/tape.test.ts > paid tape play draw
+ ↓ |unit| tests/B15088/tape.test.ts > paid tape play after_draw
+ ↓ |unit| tests/B15088/tape.test.ts > paid tape play showdown
+ ↓ |unit| tests/B15088/tape.test.ts > paid tape play pot
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 6 skipped (7)
+   Start at  01:33:34
+   Duration  13.02s (transform 2.98s, setup 0ms, import 3.74s, tests 9.11s, environment 0ms)
+
