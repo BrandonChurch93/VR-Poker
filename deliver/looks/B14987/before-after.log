@@ -1,0 +1,54 @@
+
+ RUN  v4.1.12 /home/user/workspace/B14987
+
+stdout | tests/B14987/last-call.test.ts > last call: pending
+{"route":"pending","leave":4668,"end":5411,"gone":[],"refunds":[{"uid":"bought.5","item":"lighter","stacks":1,"dollars":10,"tick":4669,"phase":"taking_payment"}],"short":[],"dispatch":[],"exitMoves":["leave"],"relay":[],"left":[{"kind":"player_left","dollars":40,"midHand":true,"givenBack":10,"tick":4668,"hand":1}],"closing":[[4668,"G4.02","G4.m01"],[4758,"E9.03","E9.m02"],[5002,"E9.04","E9.m02"],[5303,"E9.05","E9.m02"]]}
+
+stdout | tests/B14987/base/tests/B14987/last-call.test.ts > last call: pending
+{"route":"pending","leave":4668,"end":5411,"gone":[],"refunds":[{"uid":"bought.5","item":"lighter","stacks":1,"dollars":10,"tick":4669,"phase":"taking_payment"}],"short":[],"dispatch":[],"exitMoves":["leave"],"relay":[],"left":[{"kind":"player_left","dollars":40,"midHand":true,"givenBack":10,"tick":4668,"hand":1}],"closing":[[4668,"G4.02","G4.m01"],[4758,"E9.03","E9.m02"],[5002,"E9.04","E9.m02"],[5303,"E9.05","E9.m02"]]}
+
+stdout | tests/B14987/base/tests/B14987/last-call.test.ts > last call: answered
+{"route":"answered","leave":6551,"end":7506,"gone":[],"refunds":[],"short":[{"orderId":"order_6","uid":"bought.6","itemId":"camera","tick":6551}],"dispatch":[{"event":"buy.short","man":null,"moment":"G1.m02","raisedTick":6551,"dispatchedTick":6550,"givenTick":6551}],"exitMoves":["leave","thing"],"relay":[],"left":[{"kind":"player_left","dollars":30,"midHand":true,"tick":6551,"hand":1}],"closing":[[6853,"E9.03","E9.m02"],[7097,"E9.04","E9.m02"],[7398,"E9.05","E9.m02"]]}
+
+ ❯ |unit| tests/B14987/base/tests/B14987/last-call.test.ts (2 tests | 1 failed) 8918ms
+   ✓ last call: pending  4789ms
+   × last call: answered 4127ms
+stdout | tests/B14987/last-call.test.ts > last call: answered
+{"route":"answered","leave":6551,"end":7506,"gone":[],"refunds":[],"short":[{"orderId":"order_6","uid":"bought.6","itemId":"camera","tick":6551}],"dispatch":[{"event":"buy.short","man":null,"moment":"G1.m02","raisedTick":6551,"dispatchedTick":6550,"givenTick":6551}],"exitMoves":["thing","leave"],"relay":[{"kind":"thing_done","name":"buy.short","man":null,"happenedTick":6550,"tick":6551,"hand":1}],"left":[{"kind":"player_left","dollars":30,"midHand":true,"tick":6551,"hand":1}],"closing":[[6853,"E9.03","E9.m02"],[7097,"E9.04","E9.m02"],[7398,"E9.05","E9.m02"]]}
+
+ ✓ |unit| tests/B14987/last-call.test.ts (2 tests) 8912ms
+   ✓ last call: pending  4603ms
+   ✓ last call: answered  4308ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B14987/base/tests/B14987/last-call.test.ts > last call: answered
+AssertionError: expected [] to match object [ { tick: 6551, happenedTick: 6550 } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "happenedTick": 6550,
+-     "tick": 6551,
+-   },
+- ]
++ []
+
+ ❯ tests/B14987/base/tests/B14987/last-call.test.ts:58:17
+     56|   expect(events.filter(e => e.kind === "money_spent").map(e => e.what)…
+     57|   expect(dispatch).toMatchObject(refunded ? [] : [{ dispatchedTick: le…
+     58|   expect(relay).toMatchObject(refunded ? [] : [{ tick: leave, happened…
+       |                 ^
+     59|   expect(exitMoves.at(-1)).toBe("leave");
+     60|   expect(closing.filter(([tick, , moment]) => tick > leave && moment =…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 3 passed (4)
+   Start at  00:09:11
+   Duration  15.09s (transform 9.59s, setup 0ms, import 11.90s, tests 17.83s, environment 0ms)
+
