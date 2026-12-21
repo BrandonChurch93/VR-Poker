@@ -466,6 +466,11 @@ export const stepPour = (world: World, ctx: Ctx): void => {
 export const DICE_SHAKE = { speedMps: 0.9, turns: 3, windowSeconds: 0.7, restSeconds: 1.2 } as const;
 
 interface HandMemory {
+  /** B15812: only a complete sleeping row can arm the very next tick. Reuse its five slots. */
+  gather?: {
+    cards: Thing[]; ids: string[]; tick: number; left: boolean; right: boolean;
+    length: number; tail: SoundEvent | undefined;
+  };
   /** Only the physical board can finish a laydown. A new sound log starts with no grip. */
   board?: {
     card: Thing; side: "left" | "right"; tick: number; released?: number; landed?: boolean;
@@ -485,6 +490,11 @@ interface HandMemory {
   back: Set<string>;
 }
 const handMemory = new WeakMap<object, HandMemory>();
+
+const canGather = (world: World, side: "left" | "right", holds: string | null): boolean => {
+  const hand = world.hands?.[side], more = world.hands?.more?.[side];
+  return !!hand?.tracked && hand.holds === holds && !!more && !more.recoveryStep && !more.recovering;
+};
 
 // B15799: “picked up from a table and laid back down” (sound/build_sounds.py:304–306).
 // Shop owns pickup. Closing the grid is not a sound, and even a lost controller gives
@@ -619,6 +629,7 @@ export const stepTaken = (world: World, ctx: Ctx): SoundEvent[] => {
   const list = world.things?.list;
   if (!Array.isArray(list)) {
     delete mem.board;
+    delete mem.gather;
     mem.stacks.clear();
     return written;
   }
@@ -639,6 +650,18 @@ export const stepTaken = (world: World, ctx: Ctx): SoundEvent[] => {
   let shaken: Thing | null = null;
   let board: Thing | undefined;
   let invalidBoard = false;
+  // "Five cards picked up and squared into a fan" (sound/build_sounds.py:70–72).
+  // Use the existing pass, not a fresh deck search. A seat mark is independent.
+  const gather: NonNullable<HandMemory["gather"]> = mem.gather ??= {
+    cards: [], ids: [], tick: -1, left: false, right: false, length: 0, tail: undefined,
+  };
+  const live = world.hands?.autoplay === false && !world.game?.over && !world.game?.view?.nightOver;
+  const left = world.hands?.left?.holds === "fan.You", right = world.hands?.right?.holds === "fan.You";
+  const side = left === right ? null : left ? "left" : "right";
+  let resting = live && !left && !right;
+  let lifting = live && !!side && gather[side] && gather.tick === world.tick - 1 &&
+    log.length >= gather.length && log[gather.length - 1] === gather.tail && canGather(world, side, "fan.You");
+  let slots = 0;
   for (let i = 0; i < list.length; i++) {
     const t = list[i];
     if (!t || typeof t !== "object" || typeof t.id !== "string") {
@@ -648,6 +671,21 @@ export const stepTaken = (world: World, ctx: Ctx): SoundEvent[] => {
     if (t.kind === "house_card") {
       if (board) invalidBoard = true;
       board = t;
+    }
+    if ((resting || lifting) && t.kind === "card" && t.data?.seat === "You") {
+      const slot = t.data.slot;
+      if (t.owner !== "You" || t.data.path || typeof slot !== "number" || !Number.isInteger(slot) ||
+          slot < 0 || slot >= 5 || (slots & (1 << slot))) {
+        resting = lifting = false;
+      } else {
+        slots |= 1 << slot;
+        if (resting && t.data.spot === "row" && t.where === "table" && t.data.on === "felt" && t.asleep && t.heldBy === null) {
+          gather.cards[slot] = t;
+          gather.ids[slot] = t.id;
+        } else resting = false;
+        if (lifting && (t.data.spot !== "fan" || t.where !== "hand" || t.heldBy !== side ||
+            gather.cards[slot] !== t || gather.ids[slot] !== t.id)) lifting = false;
+      }
     }
     // B15732: the player's pile has no pot.take receipt. The receipt wins if
     // both hands lift together; a suppressed grip never sounds a tick later.
@@ -743,6 +781,19 @@ export const stepTaken = (world: World, ctx: Ctx): SoundEvent[] => {
       }
       was.way = v;
     }
+  }
+  // Missing, split, rejoined, transferred or already up: consume the old edge.
+  const complete = !invalidBoard && slots === 0b11111;
+  gather.left = complete && resting && canGather(world, "left", null);
+  gather.right = complete && resting && canGather(world, "right", null);
+  if (gather.left || gather.right) {
+    gather.tick = world.tick;
+    gather.length = log.length;
+    gather.tail = log[log.length - 1];
+  }
+  if (complete && lifting && side) {
+    const row = sounding(world, ctx, { id: "cards.pickup", source: `hand:${side}` });
+    if (row) written.push(row);
   }
   const laid = boardDown(world, ctx, mem, invalidBoard ? undefined : board);
   if (laid) written.push(laid);
