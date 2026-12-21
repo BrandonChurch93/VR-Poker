@@ -1,0 +1,140 @@
+Mon Dec 21 16:12:45 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8910798848 17217003520  35% /
+68ec7b7aa2b4b0c509abc40f09d89dee0337fb2e
+tsc status=0
+Mon Dec 21 16:12:56 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8910802944 17216999424  35% /
+
+ RUN  v4.1.12 /home/user/workspace
+
+stdout | tests/table.carryfan.test.ts > the table carries each man's fan of the game's cards in his left hand > rough: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own
+MEASURED rough Vince: the table's fan drawn at his left hold at 253 steps read, on their way at 1 (cards on the straight line 0, over what stands 5), laid in his row at 7 (vince.action.fold.1, vince.action.fold.2, vince.action.fold.3); the farthest card's middle from his left hold 92.1 mm; no mesh of a fan of his own
+MEASURED rough Donnie: the table's fan drawn at his left hold at 222 steps read, on their way at 11 (cards on the straight line 0, over what stands 55), laid in his row at 33 (donnie.action.fold.1, donnie.action.fold.2, donnie.action.fold.3, donnie.action.show-his-cards.1, donnie.action.show-his-cards.2, donnie.action.show-his-cards.3, donnie.action.pull-in-the-pot.1, donnie.action.pull-in-the-pot.2, donnie.action.pull-in-the-pot.3); the farthest card's middle from his left hold 70.8 mm; no mesh of a fan of his own
+
+ ✓  unit  tests/table.carryfan.test.ts > the table carries each man's fan of the game's cards in his left hand > rough: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own 2573ms
+stdout | tests/table.carryfan.test.ts > the table carries each man's fan of the game's cards in his left hand > film: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own
+MEASURED film Vince: the table's fan drawn at his left hold at 253 steps read, on their way at 1 (cards on the straight line 0, over what stands 5), laid in his row at 7 (vince.action.fold.1, vince.action.fold.2, vince.action.fold.3); the farthest card's middle from his left hold 92.1 mm; no mesh of a fan of his own
+MEASURED film Donnie: the table's fan drawn at his left hold at 222 steps read, on their way at 11 (cards on the straight line 0, over what stands 55), laid in his row at 33 (donnie.action.fold.1, donnie.action.fold.2, donnie.action.fold.3, donnie.action.show-his-cards.1, donnie.action.show-his-cards.2, donnie.action.show-his-cards.3, donnie.action.pull-in-the-pot.1, donnie.action.pull-in-the-pot.2, donnie.action.pull-in-the-pot.3); the farthest card's middle from his left hold 70.8 mm; no mesh of a fan of his own
+
+ ✓  unit  tests/table.carryfan.test.ts > the table carries each man's fan of the game's cards in his left hand > film: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own 3703ms
+stdout | tests/B16706/mesh.test.ts > rough / connected pickup vs same five table instances
+rough/Sal/0 {"n":80,"mark":1020,"lift":1018,"duration":1.48,"baseline":309.79641166293845,"firstGap":0,"active":2.220446049250313e-13,"tail":0,"fence":0,"bypass":0,"xr":1.1102230246251565e-13}
+
+stdout | tests/B16706/mesh.test.ts > rough / connected pickup vs same five table instances
+rough/Sal/1 {"n":70,"mark":1025,"lift":1027,"duration":1.48,"baseline":340.8223537789832,"firstGap":6.938893903907228e-15,"active":5.551792708129603e-14,"tail":5.551792708129603e-14,"fence":0,"bypass":0,"xr":6.938893903907228e-15}
+
+stdout | tests/B16706/mesh.test.ts > rough / connected pickup vs same five table instances
+rough/Sal/2 {"n":35,"mark":1020,"lift":1020,"duration":1.48,"baseline":254.11182514774828,"firstGap":0,"active":2.288783399261119e-13,"tail":0,"fence":0,"bypass":0,"xr":2.220446049250313e-13}
+
+stdout | tests/B16706/mesh.test.ts > rough / connected pickup vs same five table instances
+rough/Vince/0 {"n":80,"mark":1020,"lift":1018,"duration":1.48,"baseline":231.79269444185763,"firstGap":0,"active":2.486410087150353e-13,"tail":0,"fence":0,"bypass":0,"xr":2.482534153247273e-13}
+
+stdout | tests/B16706/mesh.test.ts > rough / connected pickup vs same five table instances
+rough/Vince/1 {"n":70,"mark":1025,"lift":1027,"duration":1.48,"baseline":232.04488849521172,"firstGap":0,"active":2.482534153247273e-13,"tail":0,"fence":0,"bypass":0,"xr":0}
+
+stdout | tests/B16706/mesh.test.ts > rough / connected pickup vs same five table instances
+rough/Vince/2 {"n":35,"mark":1020,"lift":1020,"duration":1.48,"baseline":162.93208170964303,"firstGap":0,"active":2.220446049250313e-13,"tail":0,"fence":0,"bypass":0,"xr":1.1188630228279524e-13}
+
+stdout | tests/B16706/mesh.test.ts > rough / connected pickup vs same five table instances
+rough/Donnie/0 {"n":80,"mark":1020,"lift":1018,"duration":1.48,"baseline":224.75320769949477,"firstGap":0,"active":2.482534153247273e-13,"tail":2.482534153247273e-13,"fence":0,"bypass":0,"xr":1.1102230246251565e-13}
+
+stdout | tests/B16706/mesh.test.ts > rough / connected pickup vs same five table instances
+rough/Donnie/1 {"n":70,"mark":1025,"lift":1027,"duration":1.48,"baseline":224.75320769949477,"firstGap":0,"active":2.482534153247273e-13,"tail":2.482534153247273e-13,"fence":0,"bypass":0,"xr":0}
+
+stdout | tests/B16706/mesh.test.ts > rough / connected pickup vs same five table instances
+rough/Donnie/2 {"n":35,"mark":1020,"lift":1020,"duration":1.48,"baseline":116.4954326069937,"firstGap":0,"active":2.2377260456559047e-13,"tail":2.220446049250313e-13,"fence":0,"bypass":0,"xr":0}
+
+ ✓  unit  tests/B16706/mesh.test.ts > rough / connected pickup vs same five table instances 4469ms
+stdout | tests/B16706/mesh.test.ts > film / connected pickup vs same five table instances
+film/Sal/0 {"n":80,"mark":1020,"lift":1018,"duration":1.48,"baseline":309.79641166293845,"firstGap":0,"active":2.220446049250313e-13,"tail":0,"fence":0,"bypass":0,"xr":1.1102230246251565e-13}
+
+stdout | tests/B16706/mesh.test.ts > film / connected pickup vs same five table instances
+film/Sal/1 {"n":70,"mark":1025,"lift":1027,"duration":1.48,"baseline":340.8223537789832,"firstGap":6.938893903907228e-15,"active":5.551792708129603e-14,"tail":5.551792708129603e-14,"fence":0,"bypass":0,"xr":6.938893903907228e-15}
+
+stdout | tests/B16706/mesh.test.ts > film / connected pickup vs same five table instances
+film/Sal/2 {"n":35,"mark":1020,"lift":1020,"duration":1.48,"baseline":254.11182514774828,"firstGap":0,"active":2.288783399261119e-13,"tail":0,"fence":0,"bypass":0,"xr":2.220446049250313e-13}
+
+stdout | tests/B16706/mesh.test.ts > film / connected pickup vs same five table instances
+film/Vince/0 {"n":80,"mark":1020,"lift":1018,"duration":1.48,"baseline":231.79269444185763,"firstGap":0,"active":2.486410087150353e-13,"tail":0,"fence":0,"bypass":0,"xr":2.482534153247273e-13}
+
+stdout | tests/B16706/mesh.test.ts > film / connected pickup vs same five table instances
+film/Vince/1 {"n":70,"mark":1025,"lift":1027,"duration":1.48,"baseline":232.04488849521172,"firstGap":0,"active":2.482534153247273e-13,"tail":0,"fence":0,"bypass":0,"xr":0}
+
+stdout | tests/B16706/mesh.test.ts > film / connected pickup vs same five table instances
+film/Vince/2 {"n":35,"mark":1020,"lift":1020,"duration":1.48,"baseline":162.93208170964303,"firstGap":0,"active":2.220446049250313e-13,"tail":0,"fence":0,"bypass":0,"xr":1.1188630228279524e-13}
+
+stdout | tests/B16706/mesh.test.ts > film / connected pickup vs same five table instances
+film/Donnie/0 {"n":80,"mark":1020,"lift":1018,"duration":1.48,"baseline":224.75320769949477,"firstGap":0,"active":2.482534153247273e-13,"tail":2.482534153247273e-13,"fence":0,"bypass":0,"xr":1.1102230246251565e-13}
+
+stdout | tests/B16706/mesh.test.ts > film / connected pickup vs same five table instances
+film/Donnie/1 {"n":70,"mark":1025,"lift":1027,"duration":1.48,"baseline":224.75320769949477,"firstGap":0,"active":2.482534153247273e-13,"tail":2.482534153247273e-13,"fence":0,"bypass":0,"xr":0}
+
+stdout | tests/B16706/mesh.test.ts > film / connected pickup vs same five table instances
+film/Donnie/2 {"n":35,"mark":1020,"lift":1020,"duration":1.48,"baseline":116.4954326069937,"firstGap":0,"active":2.2377260456559047e-13,"tail":2.220446049250313e-13,"fence":0,"bypass":0,"xr":0}
+
+ ✓  unit  tests/B16706/mesh.test.ts > film / connected pickup vs same five table instances 6086ms
+stdout | tests/B16435/fan.test.ts > Sal variant 0: first write, pending decode, moving and held fan
+{"man":"Sal","variant":0,"tick":1020,"origin":[-0.0225,0.806322709298404,-0.3081499279992393],"final":[6.938893903907229e-19,1.004840837193616,-0.467599711996957],"liftMm":255.61676533423733,"beginMm":0,"delayedMm":0,"maxMm":0,"row":"e9934a9a3ce7a08ff53c3a071a38212b4fcc9ff77628c0ceeeeffb5afa57b1fb","log":"73a2a451ee309eea56f753d31360b084d9fc1ad9198e8ce7cbcc8e4f989ae184"}
+
+ ✓  unit  tests/B16435/fan.test.ts > Sal variant 0: first write, pending decode, moving and held fan 432ms
+stdout | tests/B16435/fan.test.ts > Sal variant 1: first write, pending decode, moving and held fan
+{"man":"Sal","variant":1,"tick":1025,"origin":[-0.03,0.7407499999999999,-0.255],"final":[6.938893903907229e-19,1.004840837193616,-0.467599711996957],"liftMm":340.356589227848,"beginMm":0,"delayedMm":0,"maxMm":0,"row":"a6d446756058b5d222897f6b35e0e9a70dd0e03857c2c71a3ae6d432f097a03f","log":"2f78fc02d97d9e954b99f0dc13bfd29a4635a9a6d015a75ef85c9428f3821846"}
+
+stdout | tests/B16435/fan.test.ts > Sal variant 2: first write, pending decode, moving and held fan
+{"man":"Sal","variant":2,"tick":1020,"origin":[-0.027500000000000004,0.7622075697661346,-0.2727166426664131],"final":[6.938893903907229e-19,1.004840837193616,-0.467599711996957],"liftMm":312.420490964068,"beginMm":0,"delayedMm":0,"maxMm":0,"row":"e9934a9a3ce7a08ff53c3a071a38212b4fcc9ff77628c0ceeeeffb5afa57b1fb","log":"73a2a451ee309eea56f753d31360b084d9fc1ad9198e8ce7cbcc8e4f989ae184"}
+
+stdout | tests/B16435/fan.test.ts > Vince variant 0: first write, pending decode, moving and held fan
+{"man":"Vince","variant":0,"tick":1020,"origin":[-0.30944942242934514,0.8048872290203952,-0.08249999999999999],"final":[-0.4577976897173806,0.9990989160815815,6.938893903907229e-19],"liftMm":257.937274930388,"beginMm":0,"delayedMm":0,"maxMm":0,"row":"1feea0ceb11e3021a25ef517151c23b9bec896a80809fff3634bc99e0cb59f77","log":"f30a3e5950e81273d68b0d4779b319d8dc052dd00fef93b80136d2b1eb2137d4"}
+
+stdout | tests/B16435/fan.test.ts > Vince variant 1: first write, pending decode, moving and held fan
+{"man":"Vince","variant":1,"tick":1025,"origin":[-0.26,0.7407499999999999,-0.11000000000000001],"final":[-0.4577976897173806,0.9990989160815815,6.938893903907229e-19],"liftMm":343.464828618683,"beginMm":0,"delayedMm":0,"maxMm":0,"row":"59a85ffb41af61373984a9a7aed152702530da6d5ec10dcd9b380ae2cf6945ad","log":"07b9bf3cd26e18dae7f5d3de967d616882d18229f8dd29a731454f6888402001"}
+
+stdout | tests/B16435/fan.test.ts > Vince variant 2: first write, pending decode, moving and held fan
+{"man":"Vince","variant":2,"tick":1020,"origin":[-0.2764831408097817,0.7617290763401318,-0.10083333333333333],"final":[-0.4577976897173806,0.9990989160815815,6.938893903907229e-19],"liftMm":315.256669359363,"beginMm":0,"delayedMm":0,"maxMm":0,"row":"1feea0ceb11e3021a25ef517151c23b9bec896a80809fff3634bc99e0cb59f77","log":"f30a3e5950e81273d68b0d4779b319d8dc052dd00fef93b80136d2b1eb2137d4"}
+
+stdout | tests/B16435/fan.test.ts > Donnie variant 0: first write, pending decode, moving and held fan
+{"man":"Donnie","variant":0,"tick":1020,"origin":[0.3058482257905183,0.8053190042177475,-0.07125000000000001],"final":[0.45839290316207315,1.0008260168709902,-2.0816681711721684e-18],"liftMm":258.01052903125276,"beginMm":0,"delayedMm":0,"maxMm":0,"row":"9f66140123065b6c8cb014d850f1574617b3ef07e17918d22272611b7e62188d","log":"2a42b119f825a08b6e39d2c661901990442305172608fd5c418b6cf1c08e70b3"}
+
+stdout | tests/B16435/fan.test.ts > Donnie variant 1: first write, pending decode, moving and held fan
+{"man":"Donnie","variant":1,"tick":1025,"origin":[0.255,0.7407499999999999,-0.095],"final":[0.45839290316207315,1.0008260168709902,-2.0816681711721684e-18],"liftMm":343.5596128886166,"beginMm":0,"delayedMm":0,"maxMm":0,"row":"55f36786db45295809de5122fa8714af8a49dfbd46f4a280cd96b71e4089b775","log":"be72ef71d99b0766eb5113340700c898ecd67a280233d7fe9f709fcf534afa0d"}
+
+ ✓  unit  tests/B16435/fan.test.ts > Sal variant 1: first write, pending decode, moving and held fan 22ms
+ ✓  unit  tests/B16435/fan.test.ts > Sal variant 2: first write, pending decode, moving and held fan 14ms
+ ✓  unit  tests/B16435/fan.test.ts > Vince variant 0: first write, pending decode, moving and held fan 13ms
+ ✓  unit  tests/B16435/fan.test.ts > Vince variant 1: first write, pending decode, moving and held fan 13ms
+ ✓  unit  tests/B16435/fan.test.ts > Vince variant 2: first write, pending decode, moving and held fan 13ms
+ ✓  unit  tests/B16435/fan.test.ts > Donnie variant 0: first write, pending decode, moving and held fan 13ms
+ ✓  unit  tests/B16435/fan.test.ts > Donnie variant 1: first write, pending decode, moving and held fan 14ms
+stdout | tests/B16435/fan.test.ts > Donnie variant 2: first write, pending decode, moving and held fan
+{"man":"Donnie","variant":2,"tick":1020,"origin":[0.2719494085968394,0.7618730014059159,-0.08708333333333335],"final":[0.45839290316207315,1.0008260168709902,-2.0816681711721684e-18],"liftMm":315.3462021493089,"beginMm":0,"delayedMm":0,"maxMm":0,"row":"9f66140123065b6c8cb014d850f1574617b3ef07e17918d22272611b7e62188d","log":"2a42b119f825a08b6e39d2c661901990442305172608fd5c418b6cf1c08e70b3"}
+
+stdout | tests/B16435/fan.test.ts > first deal only / 16435: compare connected starts to the actual world
+{"natural":"Donnie","tick":4530,"variant":1,"at":[0.255,0.7407499999999999,-0.095],"cards":[["card.44","Donnie","table","row",0,null],["card.16","Donnie","table","row",1,null],["card.51","Donnie","table","row",2,null],["card.22","Donnie","table","row",3,null],["card.20","Donnie","table","row",4,null]],"error":0}
+{"natural":"Vince","tick":4548,"variant":2,"at":[-0.26,0.7407499999999999,-0.11000000000000001],"cards":[["card.33","Vince","table","row",0,null],["card.13","Vince","table","row",1,null],["card.50","Vince","table","row",2,null],["card.1","Vince","table","row",3,null],["card.49","Vince","table","row",4,null]],"error":0}
+{"natural":"Sal","tick":4564,"variant":1,"at":[-0.03,0.7407499999999999,-0.255],"cards":[["card.26","Sal","table","row",0,null],["card.15","Sal","table","row",1,null],["card.30","Sal","table","row",2,null],["card.45","Sal","table","row",3,null],["card.6","Sal","table","row",4,null]],"error":0}
+first deal 4565 3 285ba3c77cc3af5f665329c6b98db260ca2813f5833e8dbaae2aab84462ba5a9
+
+ ✓  unit  tests/B16435/fan.test.ts > Donnie variant 2: first write, pending decode, moving and held fan 11ms
+ ✓  unit  tests/B16435/fan.test.ts > no rebind after hidden step: release 8ms
+ ✓  unit  tests/B16435/fan.test.ts > no rebind after hidden step: abort 13ms
+ ✓  unit  tests/B16435/fan.test.ts > no rebind after hidden step: redeal 11ms
+ ✓  unit  tests/B16435/fan.test.ts > no rebind after hidden step: transfer 8ms
+ ✓  unit  tests/B16435/fan.test.ts > no rebind after hidden step: invalid 10ms
+ ✓  unit  tests/B16435/fan.test.ts > a player's separate pickup follows the player's hand, never the man 5ms
+ ✓  unit  tests/B16435/fan.test.ts > first deal only / 16435: compare connected starts to the actual world 2925ms
+ ✓  unit  tests/join.fans.test.ts > the men's held cards are one mesh with one material each (whole-game join, B373) > Vince's fan: the five boxes where they stood, edge, face and back coloured as before; 60 triangles 22ms
+ ✓  unit  tests/join.fans.test.ts > the men's held cards are one mesh with one material each (whole-game join, B373) > Donnie's fan: each card's box, back and inset where they stood, coloured as before; 80 triangles 11ms
+ ✓  unit  tests/capture.fencedsound.test.ts > live desktop sound while the previous picture is still in flight > only calls the sound slot, at the current tick, without another step or a change to the world 5ms
+ ✓  unit  tests/capture.fencedsound.test.ts > live desktop sound while the previous picture is still in flight > does nothing without a followed tick, in a capture, or on autopilot 0ms
+ ✓  unit  tests/capture.fencedsound.test.ts > live desktop sound while the previous picture is still in flight > keeps a prepared page silent before the press and after standing up 125ms
+ ✓  unit  tests/capture.fencedsound.test.ts > live desktop sound while the previous picture is still in flight > plays a short, decoded voice once during a 186-tick picture gap, not again on the next draw 12ms
+
+ Test Files  5 passed (5)
+      Tests  26 passed (26)
+   Start at  16:12:59
+   Duration  27.67s (transform 3.75s, setup 0ms, import 6.24s, tests 20.54s, environment 0ms)
+
+vitest status=0
+Mon Dec 21 16:13:26 UTC 2026
