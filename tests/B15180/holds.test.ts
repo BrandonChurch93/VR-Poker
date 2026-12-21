@@ -1,7 +1,7 @@
 // Canonical, fully seated gripFor pose only. No world, input, search for a better
 // turn, or live correction such as system.ts's distinct high-roll closure.
 import { readFileSync } from "node:fs";
-import { Box3, Quaternion, Triangle, Vector3 } from "three";
+import { Box3, Line3, Quaternion, Triangle, Vector3 } from "three";
 import { expect, it } from "vitest";
 import { loadClay } from "../../pipeline/look/bench/hands_tools/hold_fit";
 import { config } from "../../src/core/config";
@@ -83,11 +83,20 @@ for (const [kind, core, type] of rows) for (const tier of ["rough", "film"] as c
     expect(part.rotation).toEqual([0, 0, 0, 1]);
     expect(part.scale).toEqual([1, 1, 1]);
     const triangles: Triangle[] = [], bounds = new Box3();
+    // An exported zero-area face has zero solid angle and exactly the
+    // support of its longest edge (or a single point if all corners agree).
+    const segments: Line3[] = [], points: Vector3[] = [];
     for (const prim of part.primitives) {
       const v = (i: number) => new Vector3().fromArray(prim.positions, 3 * prim.indices[i]!);
       for (let i = 0; i < prim.indices.length; i += 3) {
         const t = new Triangle(v(i), v(i + 1), v(i + 2));
-        triangles.push(t);
+        if (t.getArea() > 0) triangles.push(t);
+        else {
+          const edges = [new Line3(t.a, t.b), new Line3(t.b, t.c), new Line3(t.c, t.a)];
+          const longest = edges.sort((u, v) => v.distanceSq() - u.distanceSq())[0]!;
+          if (longest.distanceSq() > 0) segments.push(longest);
+          else points.push(t.a);
+        }
         bounds.expandByPoint(t.a).expandByPoint(t.b).expandByPoint(t.c);
       }
     }
@@ -112,6 +121,8 @@ for (const [kind, core, type] of rows) for (const tier of ["rough", "film"] as c
       if (!inBounds && bounds.distanceToPoint(p) >= current) continue;
       let gap = Infinity;
       for (const t of triangles) gap = Math.min(gap, p.distanceTo(t.closestPointToPoint(p, near)));
+      for (const line of segments) gap = Math.min(gap, p.distanceTo(line.closestPointToPoint(p, true, near)));
+      for (const point of points) gap = Math.min(gap, p.distanceTo(point));
       if (g === "thumb pad") thumbMesh = Math.min(thumbMesh, gap);
       if (g === "index") indexMesh = Math.min(indexMesh, gap);
       if (!inBounds || gap === 0) continue;
@@ -132,6 +143,7 @@ for (const [kind, core, type] of rows) for (const tier of ["rough", "film"] as c
     ];
     console.log("HOLD", JSON.stringify({
       kind, side, tier, type, vertices: clay.index.length, triangles: triangles.length,
+      segments: segments.length, points: points.length,
       extent: bounds.getSize(new Vector3()).toArray().map(mm), proxyInside, proxyDepth: mm(proxyDepth),
       proxyGroup, proxyVertex, proxyPoint, meshInside, meshDepth: mm(meshDepth), meshGroup, meshVertex,
       meshPoint, uncertain, thumbSeat: mm(thumbSeat), thumbMesh: mm(thumbMesh), indexMesh: mm(indexMesh), flags,
