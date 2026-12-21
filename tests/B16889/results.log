@@ -1,0 +1,146 @@
+ ✓  unit  tests/table.awardride.test.ts (1 test) 86519ms
+ ✓  unit  tests/shop.by-hands.test.ts (166 tests) 305544ms
+ ✓  unit  tests/table.throwman.test.ts (37 tests) 87083ms
+ ❯  unit  tests/faces.head.vince.test.ts (47 tests | 10 failed) 52372ms
+     × the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them 317ms
+     × in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it 117ms
+     × at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1)) 223ms
+     × at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2)) 568ms
+     × in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin 289ms
+     × the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them 65ms
+     × in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it 26ms
+     × at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1)) 48ms
+     × at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2)) 145ms
+     × in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin 71ms
+ ✓  unit  tests/table.award-early-pickup.test.ts (43 tests) 628472ms
+ ✓  unit  tests/table.steady-alloc.test.ts (22 tests) 39957ms
+ ✓  unit  tests/game.rules.test.ts (83 tests) 1005ms
+ ✓  unit  tests/sound.rest.test.ts (64 tests) 480ms
+ ✓  unit  tests/sound.retime.test.ts (64 tests) 3186ms
+ ✓  unit  tests/shop.card-layout.test.ts (13 tests) 1534ms
+ ✓  unit  tests/table.fanclear.test.ts (16 tests) 306465ms
+ ✓  unit  tests/shop.takeoff.test.ts (34 tests) 6750ms
+ ✓  unit  tests/table.freeplace.test.ts (62 tests) 26841ms
+ ❯  unit  tests/faces.unvoiced.test.ts (90 tests | 1 failed) 130169ms
+     × the spoken handoff on the two nights: a row of his that begins in an act takes the face over 12 ticks, for good, with no step over the bound 11ms
+ ❯  unit  tests/faces.wordless.test.ts (48 tests | 10 failed) 852460ms
+     × makes each sound in a real gap, from his mouth, on his face, and never in the talk 25ms
+     × waits the settle, starts, is stopped for a line of the talk, and keeps the row's most and the spacing 8ms
+     × does not start where a line was live inside the settle, and drops the want when its window has passed 11ms
+     × a line of his own does not drop what he wants: Vince folds, says so, and sighs in the gap after, inside the window 3ms
+     × THE EXACT HOLDS by hand: a line, a step or a nudge due on the sound's last tick holds it, due on the tick after does not; nothing scheduled holds nothing; a step overdue and a happening on the step hold 3ms
+     × is held while his body is not free: a glass at his mouth, or his next idle business due before the sound ends 2ms
+     × F1.27 by hand: under the story's first line 90 ticks in, once a night; not under a line too short for it, nor with a line of his own coming 4ms
+     × says no row in a world of the review piece review.hand, live or in a take, where the same world under the night's own preset says it 2ms
+     × CUT SHORT by hand: a line of any man's booked after the sound began stops it with a fade that ends on the line's tick; booked for its end or later, or nothing booked, it lasts whole; a line live with no word ahead stops it on the tick it is seen 2ms
+     × F1.24 by hand: the first all in keeps its want for the hand (15 s, gone with the hand's pot); it is made whole in the first quiet after the incident's own lines; behind the story's breath it comes back 2ms
+ ✓  unit  tests/shop.print.test.ts (38 tests) 41ms
+ ✓  unit  tests/table.rankingput.test.ts (21 tests) 12070ms
+ ✓  unit  tests/table.letgo.test.ts (37 tests) 25143ms
+ ✓  unit  tests/table.rollbreak.test.ts (21 tests) 4592ms
+ ✓  unit  tests/tools.media.test.ts (32 tests) 60303ms
+ ✓  unit  tests/shop.onestill.test.ts (21 tests) 1223ms
+ ❯  unit  tests/shop.nomoney.test.ts (34 tests | 18 failed) 194462ms
+     × seed 18 of the thirteen nights: the hairspray pressed on 8731 leaves on 13524 with 0 dollars against 20: the plate says NO MONEY on that tick and for 180 ticks, then BUY 12143ms
+     × seed 41 of the forty further, the head still: the boombox pressed on 1531 leaves on 5705 with 40 dollars against 50: the plate says NO MONEY on that tick and for 180 ticks, then BUY 4189ms
+     × seed 198 of the thirteen nights: the hairspray pressed on 3331 leaves on 9392 with 0 dollars against 20: the plate says NO MONEY on that tick and for 180 ticks, then BUY 6240ms
+     × seed 35 of the forty further, the head looking round: the quarters pressed on 2731 leaves on 8640 with 0 dollars against 10; the camera pressed on 3031 leaves on 8640 with 0 dollars against 40: the plate says NO MONEY on that tick and for 180 ticks, then BUY 6384ms
+     × seed 22 of the forty further, the head looking round: the extinguisher pressed on 19531 leaves on 22508 with 20 dollars against 40; the quarters pressed on 22831 leaves on 23906 with 0 dollars against 10; the extinguisher pressed on 24931 leaves on 28781 with 0 dollars against 40: the plate says NO MONEY on that tick and for 180 ticks, then BUY 21668ms
+     × seed 7 of the ten nights: the lighter pressed on 3331 leaves on 6988 with 0 dollars against 10: the plate says NO MONEY on that tick and for 180 ticks, then BUY 4706ms
+     × seed 93 of the thirteen nights: the night is over on 19,565 with 14 orders served, none left unserved and none taken off by the guard; the darts pressed on 931 are served on 3,476; the press on 26,131 makes no order 13257ms
+     × seed 122, the head still: the whiskey_bottle pressed on 1531 leaves on 5968 for want of dollars (0 against 20): the plate says NO MONEY for 180 ticks, then BUY; the glass pressed on 1831 leaves on 5968 for want of dollars (0 against 10): the plate says NO MONEY for 180 ticks, then BUY; the beer pressed on 2131 leaves on 5968 for want of dollars (0 against 10): the plate says NO MONEY for 180 ticks, then BUY; the dice pressed on 2431 leaves on 5968 for want of dollars (0 against 10): the plate says NO MONEY for 180 ticks, then BUY; the camera pressed on 14731 leaves on 19135 for want of dollars (0 against 40): the plate says NO MONEY for 180 ticks, then BUY; the quarters pressed on 25231 leaves on 31777 for want of dollars (0 against 10): the plate says NO MONEY for 180 ticks, then BUY; the camera pressed on 25531 is taken off by the guard on 36137: the plate says TABLE'S FULL on that tick and for 180 ticks, then BUY, and never NO MONEY 26227ms
+     × seed 51, the head still: the darts pressed on 8131 is taken off by the guard on 18367: the plate says TABLE'S FULL on that tick and for 180 ticks, then BUY, and never NO MONEY; the ball pressed on 8431 leaves on 18367 for want of dollars (0 against 10): the plate says NO MONEY for 180 ticks, then BUY 12079ms
+     × seed 52, the head still: the darts pressed on 7831 is taken off by the guard on 18732: the plate says TABLE'S FULL on that tick and for 180 ticks, then BUY, and never NO MONEY; the ball pressed on 8131 leaves on 18732 for want of dollars (0 against 10): the plate says NO MONEY for 180 ticks, then BUY; the quarters pressed on 8431 leaves on 18732 for want of dollars (0 against 10): the plate says NO MONEY for 180 ticks, then BUY 12229ms
+     × B12303: seed 30, the head still, a control: the darts pressed on 9031 are refused at the press and never charged; the lighter and the glass leave on 5732 for want of dollars; the guard takes no order off in the night 36812ms
+     × seed 18 of the thirteen nights: the hairspray leaves on 13524, 1182 ticks after the last G1.02 began (12342): inside the lockout, and no line of G1.m02 begins from that tick to 180 ticks on, nor is one coming 1ms
+     × seed 41 of the forty further, the head still: the boombox leaves on 5705, 3073 ticks after the last G1.02 began (2632): inside the lockout, and no line of G1.m02 begins from that tick to 180 ticks on, nor is one coming 1ms
+     × seed 198 of the thirteen nights: the hairspray leaves on 9392, 6191 ticks after the last G1.02 began (3201): inside the lockout, and no line of G1.m02 begins from that tick to 180 ticks on, nor is one coming 1ms
+     × seed 35 of the forty further, the head looking round: the quarters leaves on 8640, 5298 ticks after the last G1.02 began (3342); the camera leaves on 8640, 5298 ticks after the last G1.02 began (3342): inside the lockout, and no line of G1.m02 begins from that tick to 180 ticks on, nor is one coming 1ms
+     × seed 22 of the forty further, the head looking round: the extinguisher leaves on 22508, 1166 ticks after the last G1.02 began (21342); the quarters leaves on 23906, 2564 ticks after the last G1.02 began (21342); the extinguisher leaves on 28781, 7439 ticks after the last G1.02 began (21342): inside the lockout, and no line of G1.m02 begins from that tick to 180 ticks on, nor is one coming 2ms
+     × seed 7 of the ten nights: the lighter leaves on 6988, 4804 ticks after the last G1.02 began (2184): inside the lockout, and no line of G1.m02 begins from that tick to 180 ticks on, nor is one coming 1ms
+     × B10877: seed 166, Sal answers the darts tap once as the clippers leave unpaid 19899ms
+ ✓  unit  tests/tools.sampler.test.ts (40 tests) 18190ms
+ ✓  unit  tests/shop.quarters-cap.test.ts (32 tests) 133421ms
+ ✓  unit  tests/shop.cap.test.ts (40 tests) 188324ms
+ ❯  unit  tests/scene.sal.body-wholestep.test.ts (27 tests | 14 failed) 635227ms
+     × night.first seed 2: his right hold's move in one off-step tick that is from the money (the clear and the lift) is no larger than 5 mm (B2905 (A)) 6ms
+     × night.first seed 2: on every tick drawn no point of his right forearm, cuff or hand stands deeper than 2 mm inside the box of a stack of his standing on the table (B1344 (3), the second half of the money rows; the deepest printed) 3ms
+     × night.first seed 2: on an off-step tick that is the money's his right elbow moves over 0.01 mm only on a tick where his right hold moves, and no further than his hold on that tick (the lead's B4541, after B3098 (5)) 1ms
+     × night.first seed 2: his right hold's move in one off-step tick that is the money's as the table DRAWS it (a thing of his money drawn moving, by his hand's steps or where the world has it on its way, on the tick or the one before, or what is drawn standing of it changed) is no larger than 5 mm (B3161 (2), (3)); the world's telling is printed beside it and is not the bar 1ms
+     × night.first seed 1987: on every tick drawn no point of his right forearm, cuff or hand stands deeper than 2 mm inside the box of a stack of his standing on the table (B1344 (3), the second half of the money rows; the deepest printed) 2ms
+     × night.first seed 1987: on every tick drawn no point of his right forearm, cuff or hand stands deeper than 2 mm inside the box of a stack he has won (another man's id), drawn standing in his stacks' place as the table draws it 1ms
+     × night.first seed 3: on every off-step tick his left hold and his right hold go no further than 0.01 mm, but for the ticks told apart by measure: the money's (his right hold), the talk's and the deck's (his left) 219881ms
+     × night.first seed 3: his right hold's move in one off-step tick that is from the money (the clear and the lift) is no larger than 5 mm (B2905 (A)) 1ms
+     × night.first seed 3: on every tick drawn no point of his right forearm, cuff or hand stands deeper than 2 mm inside the box of a stack of his standing on the table (B1344 (3), the second half of the money rows; the deepest printed) 1ms
+     × night.first seed 3: on an off-step tick that is the money's his right elbow moves over 0.01 mm only on a tick where his right hold moves, and no further than his hold on that tick (the lead's B4541, after B3098 (5)) 0ms
+     × night.first seed 3: his right elbow's move in one off-step tick that is the money's is no larger than 5 mm (the lead's B3224 (2): the hold's own bar; a trial bar) 1ms
+     × night.first seed 3: his right elbow goes no further than 0.01 mm on every off-step tick that is not the money's (B2864: his body does not move between its whole steps) 0ms
+     × night.first seed 3: his right hold's move in one off-step tick that is the money's as the table DRAWS it (a thing of his money drawn moving, by his hand's steps or where the world has it on its way, on the tick or the one before, or what is drawn standing of it changed) is no larger than 5 mm (B3161 (2), (3)); the world's telling is printed beside it and is not the bar 1ms
+     × night.first seed 3: on every tick drawn no point of his right forearm, cuff or hand stands deeper than 2 mm inside the box of a stack he has won (another man's id), drawn standing in his stacks' place as the table draws it 0ms
+ ❯  unit  tests/talk.siren.test.ts (21 tests | 6 failed) 982554ms
+     × a night in which no siren is due is the night as it stands: the chained sha256 of world.game and world.talk of seeds 2, 3 and 1987 195740ms
+     × the game alone: the chained sha256 of world.game of the same three nights, apart from the talk (B3923 (1)) 192290ms
+     × the nights as the game plays them, with the room's own street on and no siren given here: the pinned readings of seeds 2, 3 and 1987 191756ms
+       × the nights are read 182655ms
+       × the nights are read 177867ms
+     × with no sounding span from the sound, a siren that is due does not start, and nothing of D1.m15 is said 42077ms
+ ✓  unit  tests/table.fansteps.test.ts (6 tests) 491509ms
+ ✓  unit  tests/men.siprelease.test.ts (10 tests) 326991ms
+ ✓  unit  tests/hands.knock-or-take.test.ts (51 tests) 122003ms
+ ✓  unit  tests/tools.talkreview.test.ts (39 tests) 968ms
+ ✓  unit  tests/sound.noword.test.ts (31 tests) 29055ms
+ ❯  unit  tests/men.pacebefore.test.ts (21 tests | 4 failed) 602559ms
+     × rough files: where the reader's answer stands at 0.00 degrees his drawn shoulders step 2 degrees at the most 149754ms
+     × seed 2: beforesLong by its rule for the three men; Vince and Donnie, every start that cuts an action whose pace was still on 44702ms
+     × seed 1987: beforesLong by its rule for the three men; Vince and Donnie, every start that cuts an action whose pace was still on 81978ms
+     × seed 3: beforesLong by its rule for the three men; Vince and Donnie, every start that cuts an action whose pace was still on 63608ms
+ ✓  unit  tests/room.engine-integration.test.ts (12 tests) 106425ms
+ ✓  unit  tests/livesound.player.test.ts (44 tests) 1892ms
+ ✓  unit  tests/hands.mouse-boombox-eject-served.test.ts (29 tests) 307782ms
+ ❯  unit  tests/livesound.played.test.ts (17 tests | 1 failed) 6636ms
+     × B206, the plan: every row of the game's own is played today (file and line) or has one entry of src/sound/plan.json, and none has both 1339ms
+ ✓  unit  tests/livesound.loader.test.ts (26 tests) 3625ms
+ ✓  unit  tests/shop.ballback.test.ts (12 tests) 10885ms
+ ❯  unit  tests/shop.clip-borders.test.ts (34 tests | 4 failed) 115623ms
+     × the right hand, down from his bald top to his side, 30 ticks a place: his grey is heard, and clip.cut plays, on the first tick the blade is on his head over his grey; clip.cut stops on the first tick after it that the blade is not; his bald top, his scalp and his grey are each heard once, at its own part, after the blade has gone on against the seat 3358ms
+     × the right hand, down from his bald top to his side, 90 ticks a place: his grey is heard, and clip.cut plays, once, on a tick the blade is on his head over his grey; clip.cut stops on the first tick after it that the blade is not; his bald top, his scalp and his grey are each heard once, at its own part, after the blade has gone on against the seat; Sal's answer and the dollars are those of the same stroke at 30 ticks a place 4096ms
+     × the right hand, up from his side to his bald top, 30 ticks a place: his grey is heard, and clip.cut plays, on the first tick the blade is on his head over his grey; clip.cut stops on the first tick after it that the blade is not; his bald top, his scalp and his grey are each heard once, at its own part, after the blade has gone on against the seat 3196ms
+     × the right hand, up from his side to his bald top, 90 ticks a place: his grey is heard, and clip.cut plays, once, on a tick the blade is on his head over his grey; clip.cut stops on the first tick after it that the blade is not; his bald top, his scalp and his grey are each heard once, at its own part, after the blade has gone on against the seat; Sal's answer and the dollars are those of the same stroke at 30 ticks a place 4001ms
+ ✓  unit  tests/hands.mouse-letgo.test.ts (1 test) 31055ms
+ ❯  unit  tests/table.fancarry.test.ts (10 tests | 1 failed) 208987ms
+     × 7. a roll he breaks over a cut sip: his drawer clears nothing under its plan, and the port lifts his hold nowhere over where it is drawn 8ms
+ ✓  unit  tests/men.test.ts (27 tests) 423751ms
+ ✓  unit  tests/men.sipcuts.test.ts (49 tests) 354019ms
+ ✓  unit  tests/hands.mouse-clearway.test.ts (1 test) 57475ms
+ ✓  unit  tests/shop.wiring.test.ts (5 tests) 58735ms
+ ✓  unit  tests/men.salballtake.test.ts (7 tests) 77718ms
+ ✓  unit  tests/scene.sal.transitions.test.ts (5 tests) 18768ms
+ ✓  unit  tests/shop.heldback.test.ts (14 tests) 32385ms
+ ✓  unit  tests/sound.realhands.test.ts (23 tests) 162436ms
+ ✓  unit  tests/table.dealclear.test.ts (21 tests) 192158ms
+ ✓  unit  tests/table.fanaim.test.ts (4 tests) 178079ms
+ ✓  unit  tests/shop.boomdoor.test.ts (13 tests) 2813ms
+ ✓  unit  tests/shop.drawnhead.test.ts (34 tests) 270814ms
+ ✓  unit  tests/shop.economy-stress.test.ts (12 tests) 260010ms
+ ✓  unit  tests/shop.tier-switch.test.ts (4 tests) 983ms
+ ✓  unit  tests/table.heldaward.test.ts (16 tests) 2546ms
+ ✓  unit  tests/hands.playthrough.test.ts (6 tests) 151200ms
+ ✓  unit  tests/shop.vr-and-culling.test.ts (13 tests) 3948ms
+ ❯  unit  tests/hands.aim-served.test.ts (27 tests | 7 failed) 119676ms
+     × the clippers in the right hand at Donnie, then the pointer goes to Sal with E held: T cuts at Donnie, the lean goes over with the pointer 3978ms
+     × clippers in the right hand on Donnie's face at [0.6,0.12,0.7]: the motor runs, but bare skin cuts nothing 4022ms
+     × clippers in the right hand on Donnie's face at [0.82,0.12,0.53]: the motor runs, but bare skin cuts nothing 3802ms
+     × clippers in the right hand on Donnie's face at [0.68,0.28,0.66]: the motor runs, but bare skin cuts nothing 4047ms
+     × Sal: in his chair he is not reached with the clippers; as he leans over the felt to serve and to take the money for a second thing, T works it on him 7515ms
+     × Sal comes over the felt to the clippers held out in the right hand: on every tick its middle is out of his head, the wrist on the arm and no step over the top step; T works it on him 6189ms
+     × Sal comes over the felt to the clippers held out in the left hand (Tab): on every tick its middle is out of his head, the wrist on the arm and no step over the top step; T works it on him 5961ms
+ ✓  unit  tests/hands.head-gate.test.ts (10 tests) 10541ms
+ ❯  unit  tests/men.handson.test.ts (18 tests | 1 failed) 230962ms
+     × the dice, bought, taken and tossed at Donnie: hands.throw.donnie is said, answered, and the hands go on (1 time) 9490ms
+ ✓  unit  tests/talk.antenudge.test.ts (31 tests) 19005ms
+ ✓  unit  tests/talk.pagewire.test.ts (6 tests) 178729ms
+ ✓  unit  tests/table.rideover.test.ts (9 tests) 287082ms
+ ❯  unit  tests/shop.seated-18.test.ts (45 tests | 3 failed) 236086ms
+     × clippers in the right hand: the guide's Hold E and T at Donnie, nothing pressed before, is heard as use.clippers.mullet.donnie; then at the other man, printed 7271ms
+     × firecrackers in the right hand and the lighter in the left (Tab), both served: T flicks the lighter; the pointer brought to the other hand's thing is printed 8004ms
+     × firecrackers by the guide's Light a fuse row: each sentence of the row is one step given here, in its order, and the fuse catches 5727ms
