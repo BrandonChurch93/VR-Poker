@@ -1,0 +1,105 @@
+3b257458e3fafa1b0c8d85255aaf470ec4b51d70
+041ea908b6e03f2637ace0906a2e10396158e825c44e91b8dff49289cb3eb40a  tests/B16589/singles.test.ts
+Mon Dec 21 15:21:22 UTC 2026 free=15793213440 growth=536870912
+
+ RUN  v4.1.12 /home/user/workspace/singles
+
+stdout | tests/B16589/singles.test.ts > two strings: oldest sleeping unseen singles retire silently, including across the made.9 boundary
+retired {"tick":1225,"away":[],"sounds":[],"live":["made.1","made.2","made.3","made.4","made.5","made.6","made.7","made.8","made.9","made.10","made.11","made.12","made.13","made.14","made.15","made.16","made.17","made.18","made.19","made.20"]}
+
+ ❯ |unit| tests/B16589/singles.test.ts (8 tests | 3 failed) 111ms
+   × two strings: oldest sleeping unseen singles retire silently, including across the made.9 boundary 47ms
+   ✓ at the cap, all nine stay even unseen 10ms
+   × recheck after visible; do not substitute another single 15ms
+   ✓ recheck after pickup; do not substitute another single 8ms
+   ✓ recheck after air; do not substitute another single 7ms
+   ✓ recheck after awake; do not substitute another single 8ms
+   ✓ recheck after path; do not substitute another single 6ms
+   × a flight is not loose; the genuine landing still bangs once, separate from silent cleanup 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16589/singles.test.ts > two strings: oldest sleeping unseen singles retire silently, including across the made.9 boundary
+AssertionError: expected [] to deeply equal [ 'made.1', 'made.2', 'made.3', …(8) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "made.1",[39m
+[32m-   "made.2",[39m
+[32m-   "made.3",[39m
+[32m-   "made.4",[39m
+[32m-   "made.5",[39m
+[32m-   "made.6",[39m
+[32m-   "made.7",[39m
+[32m-   "made.8",[39m
+[32m-   "made.9",[39m
+[32m-   "made.10",[39m
+[32m-   "made.11",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ tests/B16589/singles.test.ts:84:20
+     82|   console.log("retired", JSON.stringify({ tick: r.w.tick, away: r.away…
+     83|     live: r.all.filter(t => r.e.hasLooseCracker(t.id)).map(t => t.id) …
+     84|   expect(r.away()).toEqual(r.all.slice(0, n).map(t => t.id));
+       |                    ^
+     85|   r.all.forEach((t, i) => expect(r.e.hasLooseCracker(t.id)).toBe(i >= …
+     86|   expect(r.e.crackerWentOff("made.1", "made.1")).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |unit| tests/B16589/singles.test.ts > recheck after visible; do not substitute another single
+AssertionError: expected [] to deeply equal [ 'made.1' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "made.1",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ tests/B16589/singles.test.ts:124:22
+    122|   if (change === "visible") {
+    123|     r.arm(); r.step();
+    124|     expect(r.away()).toEqual([t.id]);
+       |                      ^
+    125|   }
+    126| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |unit| tests/B16589/singles.test.ts > a flight is not loose; the genuine landing still bangs once, separate from silent cleanup
+AssertionError: expected [] to deeply equal [ 'made.2' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "made.2",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ tests/B16589/singles.test.ts:135:20
+    133|   Object.assign(r.w.hands.more.left, { lastHeld: t.id, letGoAt: r.w.ti…
+    134|   r.arm(); r.step();
+    135|   expect(r.away()).toEqual(["made.2"]);
+       |                    ^
+    136|   expect(r.e.hasLooseCracker(t.id)).toBe(true);
+    137|   expect(r.sounds()).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 5 passed (8)
+   Start at  15:21:25
+   Duration  3.12s (transform 2.23s, setup 0ms, import 2.84s, tests 111ms, environment 0ms)
+
+
+real	0m5.918s
+user	0m5.925s
+sys	0m1.339s
+exit=1

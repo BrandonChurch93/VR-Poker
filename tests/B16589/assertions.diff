@@ -1,0 +1,27 @@
+--- red.test.ts.txt
++++ singles.test.ts
+@@ -138,7 +138,23 @@
+   t.where = "table";
+   r.w.things.happened = [{ what: "landed", id: t.id, at: t.p, speed: 3, on: "felt" }];
+   r.step(); r.step();
+-  expect(r.sounds().map(s => [s.id, s.source])).toEqual([["crackers.single", "thing:" + t.id]]);
++  expect(r.e.sounds.filter(s => s.id === "crackers.single").map(s => [s.id, s.source]))
++    .toEqual([["crackers.single", "thing:" + t.id]]);
++  expect(r.sounds().map(s => [s.id, s.source, s.at])).toEqual([["crackers.single", "firecracker", t.p]]);
+   expect(r.e.hasLooseCracker(t.id)).toBe(false);
+   expect(r.away()).toEqual(["made.1", "made.2"]);
+ });
++
++it("a new contact cancels the old nomination; only two quiet ticks can retire it", () => {
++  const r = rig();
++  const t = r.all[0];
++  r.arm();
++  r.w.things.happened = [{ what: "hit", id: t.id, at: t.p, speed: .1, on: "felt" }];
++  r.step();
++  expect(r.away()).toEqual([]);
++  r.w.things.happened = [];
++  r.arm();
++  r.step();
++  expect(r.away()).toEqual([t.id]);
++  expect(r.sounds()).toEqual([]);
++});
