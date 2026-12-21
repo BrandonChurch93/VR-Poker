@@ -129,7 +129,7 @@ it("a stationary finger cannot exit or retap during a paid order; one real Leave
     const r = controllerHand("right", grip(origin), rest.hands.right);
     return { p: sub(target, handPoints("right", origin, r.pinch, r.curl).tips[1]), q };
   };
-  while (w.game.pending?.actor !== "You" && w.tick < 3000) step();
+  while (w.game.pending?.actor !== "You" && w.tick < 6000) step();
   expect(w.game.pending).toMatchObject({ actor: "You", what: "ante" });
   // Free controller, card lying on felt. No injected Buy or chair shortcut.
   go("right", wrists.right, 30, add(rest.head.p, [0, 0, -.26]));
@@ -147,7 +147,8 @@ it("a stationary finger cannot exit or retap during a paid order; one real Leave
   }
   expect(contacts.map(a => a[1])).toEqual(["shop.card.pick", "shop.category:Buy it again", "shop.tile:lighter", "shop.buy"]);
   go("right", restPose("right", config), 32, rest.head.p);
-  while ((!spent || !order) && w.tick < 5000) step();
+  const deadline = w.tick + 2400;
+  while ((!spent || !order) && w.tick < deadline) step();
   expect(spent).toBe(10);
   assert(order);
   const paid = () => {
@@ -247,11 +248,19 @@ it("a stationary finger cannot exit or retap during a paid order; one real Leave
   // Keep the actual final controller positions over the transition.
   const next = sit(), v = next.w;
   const started: GameEvent[] = [], greeting: SpokenLine[] = [];
-  while (v.tick < 3000 && v.game.pending?.actor !== "You") {
+  const antes: number[] = [];
+  while (v.tick < 6000 && v.game.pending?.actor !== "You") {
     next.sample();
     assert(!v.shop.orders.length && !v.shop.held.length && !v.shop.serve && !v.hands.presses.length && !v.ui.helpOpen);
     for (const e of v.game.happenings) {
-      if (e.kind === "night_started") started.push(e);
+      if (e.kind === "night_started") {
+        started.push(e);
+        expect(v.game.view!.potDollars).toBe(0);
+      }
+      if (e.kind === "ante_paid") {
+        assert(e.seat !== "You");
+        antes.push(e.dollars);
+      }
       assert(!["money_spent", "player_left", "night_ended", "move_refused"].includes(e.kind));
     }
     greeting.push(...v.talk.started.filter(l => /^(E1\.|E3\.|B12\.22$)/.test(l.lineId)));
@@ -260,7 +269,8 @@ it("a stationary finger cannot exit or retap during a paid order; one real Leave
   console.log("RESEAT", JSON.stringify({ writes, started, greeting, cash: v.game.view?.seats.You.dollars, tick: v.tick, pending: v.game.pending }));
   expect(started).toMatchObject([{ nightNumber: 2, lastNightBust: false, startDollars: 200 }]);
   expect(v.game.pending).toMatchObject({ actor: "You", what: "ante" });
-  expect(v.game.view).toMatchObject({ nightNumber: 2, potDollars: 0, seats: { You: { dollars: 200 } } });
+  expect(antes).toEqual([10, 10, 10]);
+  expect(v.game.view).toMatchObject({ nightNumber: 2, potDollars: 30, seats: { You: { dollars: 200 } } });
   expect(worthOf(moneyOf(v.things, "You")) * config.game.stackValue).toBe(200);
   expect(greeting.length).toBeGreaterThan(0);
   expect(greeting.every(l => l.momentId === "E3.m01" && !l.notLoaded && l.cutTick === null)).toBe(true);
