@@ -24,7 +24,7 @@ import { stringJolt, type JoltRow } from "./jolt";
 import { inTheRoom, workingEnd } from "./things";
 import { USES_LOOK } from "./uses";
 import { returnAt, RETURN_SOUND, RETURNS, type ShopReturn } from "./returns";
-import { clearMarkHeld, markHeldStep, newMarkHeld, type MarkHeld } from "./markhold";
+import { clearMarkHeld, MARK_MOMENTS, markHeldStep, newMarkHeld, type MarkHeld } from "./markhold";
 import { PRINT_OUT, type PrintOut } from "./printout";
 import type { CigarState, CigarStep } from "./cigar";
 import type { ShowFeed, ShownThing } from "./showrows";
@@ -1933,7 +1933,14 @@ export class ShopEngine {
       const m = this.recovery.men[man];
       const held = this.marksHeld[man];
       const speaking = world.talk?.speaking ?? NO_LINES;
-      mark.frostUntil = markHeldStep(held.frost, "frost", man, m.frostedUntilTick, this.tick, secondsToTicks(this.config.shop.frostThawSeconds, this.config), speaking, this.markLinesSaid);
+      // A spray lands during Vince's dodge but raises no reply. The temper
+      // reserves G4.m15 on every accepted first blast BEFORE dispatch, even
+      // when the voice must wait. A silent re-entry makes no new reservation.
+      const silentFrost = man === "Vince" && this.temper.vinceDodgingThisHand &&
+        this.temper.lastEventTick.has("use.extinguisher.blast.vince") &&
+        !this.temper.spokenMomentsTonight.has(MARK_MOMENTS.frost.Vince);
+      mark.frostUntil = markHeldStep(held.frost, "frost", man, m.frostedUntilTick, this.tick,
+        secondsToTicks(this.config.shop.frostThawSeconds, this.config), speaking, this.markLinesSaid, silentFrost);
       mark.sootUntil = markHeldStep(held.soot, "soot", man, m.sootyUntilTick, this.tick, secondsToTicks(this.config.shop.sootFadeSeconds, this.config), speaking, this.markLinesSaid);
       mark.wetUntil = m.wetUntilTick;
       shop.marks[man] = keptRecord(mark, shop.marks[man]);

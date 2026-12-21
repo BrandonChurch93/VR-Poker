@@ -60,13 +60,14 @@ export const clearMarkHeld = (h: MarkHeld): void => {
  * the config's length of that mark in ticks, `speaking` world.talk.speaking, `saidThisNight` the moments whose line
  * the shop has seen said this night (this adds the moment when it sees the line). Gives the end tick for the drawer.
  */
-export const markHeldStep = (h: MarkHeld, kind: MarkKind, man: ManName, base: number | null, tick: number, fadeTicks: number, speaking: readonly SpokenLine[], saidThisNight: Set<string>): number | null => {
+export const markHeldStep = (h: MarkHeld, kind: MarkKind, man: ManName, base: number | null, tick: number, fadeTicks: number, speaking: readonly SpokenLine[], saidThisNight: Set<string>, silentApplication = false): number | null => {
   const moment = MARK_MOMENTS[kind][man];
   if (base !== null && base !== h.base) {
     // Put on, or put on again.
     h.base = base;
     h.since = base - fadeTicks;
-    if (saidThisNight.has(moment)) {
+    // Silence belongs to this application only; it never spends a later line.
+    if (silentApplication || saidThisNight.has(moment)) {
       h.line = "none";
       h.until = base;
     } else {
