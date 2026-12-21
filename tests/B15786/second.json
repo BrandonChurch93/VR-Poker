@@ -1,0 +1,161 @@
+{
+  "base": "09a7d21af6803e885878c3ddf790945e28658a61",
+  "head": "dac1d61d3d53c156c631739cccd1b9f093e987fc",
+  "tree": "f97fa92cd63bc1e61c6ec568aa0e5db2a0f93662",
+  "free": 18120343552,
+  "paths": {
+    "tests/B15786/run.mjs": "74cb7387b45a7e289e515e827e9b8ae5a2c4f91d",
+    "tests/B15786/restore.ts": "d63042f703bc2ed304b0c278da2dfd9ebb24ca4f",
+    "src/sound/visibility.ts": "df0bd81b2500ba89efcd1a93c5bd927e31a33983",
+    "src/sound/index.ts": "e70dd456bd615436c548106ab0d0a57d985b8910",
+    "src/sound/player.ts": "c6b883a7575f9b88514fd012f47c74a488e72dea",
+    "src/ui/page/seat-visibility.ts": "7948df0433a4f8758ebedc1f4874cfb48c254d4f",
+    "src/sound/testing/fake-audio.ts": "12fb1c5aa790b044ae219993f75b0688b577b8c5",
+    "src/sound/testing/night.ts": "8437ee426e4363ef6d26934bee79cc2fa6a8527f"
+  },
+  "cases": [
+    {
+      "name": "ordinary",
+      "calls": [
+        "Sit",
+        "show"
+      ],
+      "state": "running",
+      "time": 1.25,
+      "opens": 1,
+      "made": 1,
+      "bed": 1,
+      "line": 1,
+      "running": true,
+      "faults": []
+    },
+    {
+      "name": "external",
+      "calls": [
+        "Sit"
+      ],
+      "state": "suspended",
+      "time": 1.125,
+      "opens": 1,
+      "made": 1,
+      "bed": 1,
+      "line": 1,
+      "running": true,
+      "faults": []
+    },
+    {
+      "name": "pending suspend",
+      "calls": [
+        "Sit",
+        "after press"
+      ],
+      "state": "running",
+      "time": 1.25,
+      "opens": 1,
+      "made": 1,
+      "bed": 1,
+      "line": 1,
+      "running": true,
+      "faults": []
+    },
+    {
+      "name": "automatic late",
+      "calls": [
+        "Sit",
+        "show"
+      ],
+      "state": "running",
+      "time": 1.25,
+      "opens": 1,
+      "made": 1,
+      "bed": 1,
+      "line": 1,
+      "running": true,
+      "faults": []
+    },
+    {
+      "name": "gesture",
+      "calls": [
+        "Sit",
+        "show",
+        "fresh"
+      ],
+      "state": "running",
+      "time": 1.25,
+      "opens": 1,
+      "made": 1,
+      "bed": 1,
+      "line": 1,
+      "running": true,
+      "faults": []
+    },
+    {
+      "name": "reversal",
+      "calls": [
+        "Sit",
+        "show",
+        "fresh"
+      ],
+      "state": "running",
+      "time": 1.25,
+      "opens": 1,
+      "made": 1,
+      "bed": 1,
+      "line": 1,
+      "running": true,
+      "faults": []
+    },
+    {
+      "name": "refusal",
+      "calls": [
+        "Sit",
+        "show",
+        "fresh",
+        "next fresh"
+      ],
+      "state": "running",
+      "time": 1.25,
+      "opens": 1,
+      "made": 1,
+      "bed": 1,
+      "line": 1,
+      "running": true,
+      "faults": []
+    },
+    {
+      "name": "throw",
+      "calls": [
+        "Sit",
+        "show",
+        "fresh",
+        "next fresh"
+      ],
+      "state": "running",
+      "time": 1.25,
+      "opens": 1,
+      "made": 1,
+      "bed": 1,
+      "line": 1,
+      "running": true,
+      "faults": []
+    },
+    {
+      "name": "leave",
+      "calls": [
+        "Sit",
+        "show",
+        "fresh"
+      ],
+      "state": "running",
+      "time": 1.125,
+      "opens": 1,
+      "made": 1,
+      "bed": 1,
+      "line": 1,
+      "running": false,
+      "faults": []
+    }
+  ],
+  "node": "v20.20.2",
+  "passed": true
+}
