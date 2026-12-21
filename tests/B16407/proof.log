@@ -1,0 +1,87 @@
+Mon Dec 21 06:16:09 MST 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19556241408 6571560960  75% /
+PASS  the site has files: 131 files, index.html among them
+PASS  the whole site: 143.94 MB of budgets.site.totalMb 400 MB
+PASS  the largest file: packs/audio-12.bb8873c3.bin, 8.28 MB of budgets.site.largestFileMb 10 MB
+PASS  the two limits on one file are the same number: budgets.site.largestFileMb 10, repo.hostedFileMaxMb 10
+PASS  no shipped file over the hosted limit: none over repo.hostedFileMaxMb 10 MB
+PASS  the first load: 32 files, 7.52 MB of budgets.site.firstLoadMb 25 MB, asked for until the Sit down button was in the page with its still shown (0.6 s)
+NOTE  asked for until the game said it was ready: 104 files, 70591169 bytes (70.59 MB), 9.7 s. Tracked, with no limit in the kit: budgets.site.firstLoadMb is held by the first load, which ends at the Sit down button.
+PASS  index.html asks only for relative paths: every src and href is relative
+PASS  no outside call and no missing file: 104 files asked for, all from the site itself
+PASS  the headset permission xr-spatial-tracking, where the build is served as its own page: allowed; the game is the top page; navigator.xr present; secure context true
+PASS  embedded pack integrity: 3817 pack-only members, with the face index and both decoder probes also checked on disk
+PASS  the sound that ships: the manifest, two sets, the start's decode file in each: audio/manifest.json; sets first (audio/opus/decode-test.ogg) and second (audio/mp3/decode-test.mp3); 1890 named files, all in the site
+PASS  the music's credit lines are in the build: 10 files of music in the build; 5 of 5 credit lines in the built JavaScript's text, each with its title, author, licence and address
+PASS  no file of the build says "supplied by Brandon Church": 68 text files read, none holds the words
+PASS  the deploy settings leave the headset permission alone: vercel.json sets no Permissions-Policy header
+NOTE  the headset permission xr-spatial-tracking at the live address: not asked in this run (give --live); tools/signedout.mjs asks it after every publish
+Hostcheck: PASS, 14 of 14 lines. Record: /home/user/workspace/B16407/pristine-host.json
+Mon Dec 21 06:16:27 MST 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19556261888 6571540480  75% /
+PASS  the site has files: 212 files, index.html among them
+PASS  the whole site: 167.09 MB of budgets.site.totalMb 400 MB
+PASS  the largest file: packs/audio-12.59ccbcad.bin, 8.28 MB of budgets.site.largestFileMb 10 MB
+PASS  the two limits on one file are the same number: budgets.site.largestFileMb 10, repo.hostedFileMaxMb 10
+PASS  no shipped file over the hosted limit: none over repo.hostedFileMaxMb 10 MB
+PASS  the first load: 32 files, 7.52 MB of budgets.site.firstLoadMb 25 MB, asked for until the Sit down button was in the page with its still shown (0.5 s)
+NOTE  asked for until the game said it was ready: 104 files, 70591169 bytes (70.59 MB), 9.5 s. Tracked, with no limit in the kit: budgets.site.firstLoadMb is held by the first load, which ends at the Sit down button.
+PASS  index.html asks only for relative paths: every src and href is relative
+PASS  no outside call and no missing file: 104 files asked for, all from the site itself
+PASS  the headset permission xr-spatial-tracking, where the build is served as its own page: allowed; the game is the top page; navigator.xr present; secure context true
+PASS  embedded pack integrity: 3817 pack-only members, with the face index and both decoder probes also checked on disk
+PASS  the sound that ships: the manifest, two sets, the start's decode file in each: audio/manifest.json; sets first (audio/opus/decode-test.ogg) and second (audio/mp3/decode-test.mp3); 1890 named files, all in the site
+PASS  the music's credit lines are in the build: 10 files of music in the build; 5 of 5 credit lines in the built JavaScript's text, each with its title, author, licence and address
+PASS  no file of the build says "supplied by Brandon Church": 147 text files read, none holds the words
+PASS  the deploy settings leave the headset permission alone: vercel.json sets no Permissions-Policy header
+NOTE  the headset permission xr-spatial-tracking at the live address: not asked in this run (give --live); tools/signedout.mjs asks it after every publish
+Hostcheck: PASS, 14 of 14 lines. Record: /home/user/workspace/B16407/stage-host.json
+Mon Dec 21 06:16:44 MST 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19556290560 6571511808  75% /
+B16390->B16407 changed rows 87
+Verified all archive bytes 167091642 files 212
+{
+  pristine: {
+    files: 131,
+    bytes: 143941008,
+    siteSha256: 'f62637b67c92f9a7df9e52858753b6b7a56567526031176b3998d51341a705ba',
+    inventorySha256: 'f44af551f34e753e01a6e5a6272c83dc849359d14aa312a7f85bce79133a5bea'
+  },
+  site: {
+    files: 212,
+    bytes: 167091642,
+    siteSha256: '101e89ce66c6d43469afe28eac32d067602147896ecc96d6c77cc3c9d06c111f',
+    inventorySha256: '2fc4bf034889e48da2d67127dd418e8969c15436704aa90ea0a7621e2f2a6ca5'
+  },
+  rollback: {
+    files: 166,
+    bytes: 161271145,
+    siteSha256: 'ae7868feff4088b76fed0a89f14a7843305727a356c6eb6d198748044b1d5512',
+    inventorySha256: '739712a89e0b066ab1ca24d980e9336e605c219cb167ac3546250948719334df'
+  },
+  X: {
+    files: 128,
+    bytes: 143885373,
+    siteSha256: '0f20ad1ee48c12e7b8ec3303937485fad9af261b9dd0a5c7747bcc570b94027d',
+    inventorySha256: '5ec3938f205e04aa96a52e15bc70fdbb1ae5cfb84a09012ce9d8fe2a4a31056f'
+  }
+}
+B16407-stage.tar.gz: OK
+../B16390/B16390-rollback.tar.gz: OK
+0a1b161edf63547861c740faec2b4a0ea26b866f39d415d7adf44fc4163ab53c  dist.stamp.json
+812378c7f070efec8bf4701ed10b7d1604c599b9b2726762ad62c7914c66220b  members.tsv
+fcc4042ce8d439b1eeebc0ee73af211639fa325290e3015744b7025a3c271490  retained.tsv
+2fc4bf034889e48da2d67127dd418e8969c15436704aa90ea0a7621e2f2a6ca5  site.tsv
+a20290e6008558b673a1cd2e3c1c1b772fd2cb5449d5ef99c7bc0f30ec894ee7  stage/index.html
+de30e95a9b8dae06464feabfd7f70b62b213542514104a9056bec7196f15ea6c  stage/sw.js
+2a49ac3b43c06898a90ed1991a9e4e429263ebd7b50d0d196438b59d3a602394  stage/lobby-still.png
+4654e7ac8741c7155b599dd2099d85678f961f93be07af4e2a2e139629abf9d5  package-delta.tsv
+b99ee1d7d41623ab593591e2dfcabbe6d24b5a4cfe68e8e15945a324406966ae  source-delta.tsv
+444 B16407-stage.tar.gz 137845214
+444 ../B16390/B16390-rollback.tar.gz 135003276
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19556282368 6571520000  75% /
+Mon Dec 21 06:16:50 MST 2026

@@ -1,0 +1,65 @@
+Mon Dec 21 06:15:30 MST 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 18792042496 7335759872  72% /
+
+> vr-poker@0.0.0 build:play
+> node tools/build.mjs --play
+
+Config: valid with what is on disk.
+Player sound: audio/manifest.json; sets first (audio/opus/decode-test.ogg) and second (audio/mp3/decode-test.mp3); 3162 named files, all in the site
+Embedded: 3820 checked members. Kept the face index and both direct decoder probes.
+Packs: 657 faces + 76 sidecars -> packs/faces.caf5b18c.json; 946 Opus, 946 MP3 and 1270 timing files -> 21 packs; sw cache vr-poker-425c620.
+Player: retained the live tier and both sound sets; omitted 35 recording-only files.
+Lobby still: out/work/play/site/lobby-still.png (1604.5 KB, commit 425c620).
+Site: out/work/play/site/, 131 files, 143.94 MB of 400 MB.
+Largest file: packs/audio-12.bb8873c3.bin, 8.28 MB of 10 MB.
+The page and the code it asks for at once: 7.52 MB of 25 MB (what the game then loads is measured by hostcheck).
+    8.28 MB  packs/audio-12.bb8873c3.bin
+    8.15 MB  packs/audio-18.700acfad.bin
+    7.60 MB  packs/audio-6.97409e0f.bin
+    7.29 MB  packs/audio-2.58815cdf.bin
+    6.79 MB  packs/audio-16.f45a11ff.bin
+    6.65 MB  packs/audio-11.0c8c2b44.bin
+Stamp: dist.stamp.json, commit 425c62066ca6, nothing uncommitted.
+Build done in 21.8 s.
+Mon Dec 21 06:15:53 MST 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 18944356352 7183446016  73% /
+Audio 3162 21 93489495
+Pre-copy immutable AI+X byte and path gate passed 81
+B16390->B16407 changed rows 87
+{
+  pristine: {
+    files: 131,
+    bytes: 143941008,
+    siteSha256: 'f62637b67c92f9a7df9e52858753b6b7a56567526031176b3998d51341a705ba',
+    inventorySha256: 'f44af551f34e753e01a6e5a6272c83dc849359d14aa312a7f85bce79133a5bea'
+  },
+  site: {
+    files: 212,
+    bytes: 167091642,
+    siteSha256: '101e89ce66c6d43469afe28eac32d067602147896ecc96d6c77cc3c9d06c111f',
+    inventorySha256: '2fc4bf034889e48da2d67127dd418e8969c15436704aa90ea0a7621e2f2a6ca5'
+  },
+  rollback: {
+    files: 166,
+    bytes: 161271145,
+    siteSha256: 'ae7868feff4088b76fed0a89f14a7843305727a356c6eb6d198748044b1d5512',
+    inventorySha256: '739712a89e0b066ab1ca24d980e9336e605c219cb167ac3546250948719334df'
+  },
+  X: {
+    files: 128,
+    bytes: 143885373,
+    siteSha256: '0f20ad1ee48c12e7b8ec3303937485fad9af261b9dd0a5c7747bcc570b94027d',
+    inventorySha256: '5ec3938f205e04aa96a52e15bc70fdbb1ae5cfb84a09012ce9d8fe2a4a31056f'
+  }
+}
+Mon Dec 21 06:16:01 MST 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19418382336 6709420032  75% /
+f90ad804fd35c663e1b1144534365993078d738e7cdb092d77fb0dae3aeac135  B16407-stage.tar.gz
+068ef2c1f318e3c2f750bdb69081ab881c9ea1614b31ffbea378fefdc829ed4c  ../B16390/B16390-rollback.tar.gz
+137845214 B16407-stage.tar.gz
+135003276 ../B16390/B16390-rollback.tar.gz
+272848490 total
+Mon Dec 21 06:16:06 MST 2026
