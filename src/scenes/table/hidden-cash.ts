@@ -64,14 +64,13 @@ const valid = (a?: number): a is number => typeof a === "number" && a > 1 && a <
 // an intersection, not a bound on either eye. For unknown projections only
 // accept a whole stack safely behind the head. The unturned desktop camera
 // can use the room's default downward look rather than the supplied identity.
-function outside(head: Pose | undefined, input: Inputs, p: Vec3): boolean {
+function outside(head: Pose | undefined, p: Vec3, fx?: number, fy?: number): boolean {
   if (!head || !Array.isArray(head.p) || head.p.length !== 3 || !head.p.every(Number.isFinite) ||
       !Array.isArray(head.q) || head.q.length !== 4 || !(Math.abs(hyp4(...head.q) - 1) < .01)) return false;
   const q = qUnit(head.q);
   if (!q[0] && !q[1] && !q[2]) return false;
   const [x, y, back] = qTurn([-q[0], -q[1], -q[2], q[3]], [p[0] - head.p[0], p[1] - head.p[1], p[2] - head.p[2]]);
-  const fy = input?.desktopFovYDegrees, fx = input?.desktopFovXDegrees;
-  if (input?.headsetField || !valid(fy)) return back > radius + .06;
+  if (!valid(fy)) return back > radius + .06;
   const clears = (offset: number, angle: number) => {
     const half = angle * Math.PI / 360;
     return Math.abs(offset) * Math.cos(half) + back * Math.sin(half) > radius;
@@ -90,6 +89,17 @@ function finiteRow(row: number[], length: number): boolean {
 
 function validHead(head: Pose): boolean {
   return !!head && finiteRow(head.p, 3) && finiteRow(head.q, 4) && Math.abs(hyp4(...head.q) - 1) <= precision;
+}
+
+function currentDesktop(w: World, input: Inputs): boolean {
+  const view = input.desktopView;
+  if (!view || !Number.isSafeInteger(view.tick) || view.tick < 0 || view.tick !== input.tick ||
+      input.stereoView !== undefined || input.headsetField !== undefined ||
+      !valid(input.desktopFovXDegrees) || !valid(input.desktopFovYDegrees) ||
+      !view.previous || !valid(view.previous.fovXDegrees) || !valid(view.previous.fovYDegrees) ||
+      !validHead(view.previous.head) || !validHead(input.head) || !validHead(w.hands.head)) return false;
+  return input.head.p.every((v,i) => Math.abs(v-w.hands.head.p[i]) <= 1e-7) &&
+    input.head.q.every((v,i) => Math.abs(v-w.hands.head.q[i]) <= 1e-7);
 }
 
 function currentStereo(w: World, input: Inputs, view: StereoView | null): view is StereoView {
@@ -123,8 +133,15 @@ export function restoreUnseen(w: World, input: Inputs, t: Thing, home: { at: Fla
   const view = input.stereoView;
   if (view === undefined && input.headsetField) return false;
   if (view !== undefined && !currentStereo(w, input, view)) return false;
+  // Undefined is legacy input, not an invalidated live frame. In live
+  // desktop play a previous submission is required, even after a resize
+  // or a frame which ran several table ticks without submitting a picture.
+  if (input.desktopView !== undefined && !currentDesktop(w, input)) return false;
+  const previous = input.desktopView?.previous;
+  const {desktopFovXDegrees: x, desktopFovYDegrees: y} = input;
   const unseen = (p: Vec3) => view === undefined
-    ? outside(input.head, input, p) && outside(w.hands.head, input, p)
+    ? outside(input.head, p, x, y) && outside(w.hands.head, p, x, y) &&
+      (!previous || outside(previous.head, p, previous.fovXDegrees, previous.fovYDegrees))
     : clearsEye(view.left, p) && clearsEye(view.right, p) &&
       clearsEye(view.previous.left, p) && clearsEye(view.previous.right, p);
   if (!unseen(t.p)) return false;
