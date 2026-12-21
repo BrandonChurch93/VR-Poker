@@ -1,0 +1,56 @@
+2026-12-21T12:10:36-07:00
+36d0cbae36edd8fb28d4f4864fea8d74443884a8 5f8d83b8bfca0389e0866a49f08fe4902bc34e2f
+f3b19e3273b10dca170df8df294ca9ad94e28c446ced32f317f9cb232b0d65bb  tests/B16934/regression.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+2077 {"kind":"hand_started","phase":"early","keysHand":false,"carriedStacks":0,"tick":2077,"hand":1}
+paid 4480 {
+  kind: 'money_spent',
+  to: 'house',
+  stacks: 3,
+  dollars: 30,
+  what: 'tonic',
+  tick: 4480,
+  hand: 1
+}
+{"tick":5046,"action":"play","id":"G5.10","kind":"line","at":[-0.0065,1.1303,-0.5329],"source":"Sal.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Sal","offsetTicks":0,"fadeTicks":0}
+delivered {"tick":5105,"phase":"purchase","uid":"bought.1","bottle":[0.22,0.82,0.14],"where":"table","asleep":true,"held":null,"left":null,"right":null,"sal":[-0.003531232470219518,1.2166599432150216,-0.7082115662466617],"hair":"bald","ask":{"actor":"You","what":"ante"}}
+pickup 5276 bought.1
+grip transition {"tick":5276,"phase":"take","uid":"bought.1","bottle":[0.22,0.8200076,0.1400011],"where":"hand","asleep":false,"held":"right","left":null,"right":"bought.1","sal":[-0.0031847459405845964,1.2211658104796062,-0.7011144216586824],"hair":"bald","ask":{"actor":"You","what":"ante"}}
+{"tick":5494,"action":"play","id":"tonic.open","kind":"sound","at":[0.3588626,0.8502689,0.2786852],"source":"tonic","gain":0.9211,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}
+paid 5959 {
+  kind: 'money_spent',
+  to: 'house',
+  stacks: 2,
+  dollars: 20,
+  what: 'hairspray',
+  tick: 5959,
+  hand: 1
+}
+growth 6433
+{"tick":6433,"action":"play","id":"tonic.splash","kind":"sound","at":[-0.007929464178682547,1.1765427570005835,-0.5598893307707691],"source":"Sal","gain":0.985265,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}
+{"tick":6433,"action":"play","id":"tonic.grow","kind":"sound","at":[-0.007929464178682547,1.1765427570005835,-0.5598893307707691],"source":"Sal","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}
+contact {"tick":6433,"phase":"track","uid":"bought.1","bottle":[0.0431485,1.3095602,-0.1918265],"where":"hand","asleep":false,"held":"right","left":null,"right":"bought.1","sal":[-0.007929464178682547,1.1765427570005835,-0.5598893307707691],"hair":"grown","ask":{"actor":"You","what":"ante"}}
+{"tick":6445,"action":"play","id":"G5.13","kind":"line","at":[-0.0065,1.1303,-0.5329],"source":"Sal.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Sal","offsetTicks":0,"fadeTicks":0}
+drawn mouth [ 0.0013095769697130943, 1.0513683362388493, -0.3515441083560476 ]
+away {"tick":6521,"phase":"withdraw","uid":"bought.1","bottle":[0.4307114,0.8504278,0.2999822],"where":"hand","asleep":false,"held":"right","left":null,"right":"bought.1","sal":[-0.0035744797309333323,1.1828513363258044,-0.6094498801546139],"hair":"grown","ask":{"actor":"You","what":"ante"}}
+carry {"tick":6598,"phase":"carry","uid":"bought.1","bottle":[0.400928,0.8503253,0.3004115],"where":"hand","asleep":false,"held":"right","left":null,"right":"bought.1","sal":[-0.003531232470219518,1.224703052166041,-0.7082115662466617],"hair":"grown","ask":{"actor":"You","what":"ante"}}
+grip transition {"tick":6626,"phase":"drop","uid":"bought.1","bottle":[0.3655467,0.82028135,0.3168181],"where":"air","asleep":false,"held":null,"left":null,"right":null,"sal":[-0.003519203441591986,1.2215131363604612,-0.6988117635357658],"hair":"grown","ask":{"actor":"You","what":"ante"}}
+settled {"tick":6632,"phase":"drop","uid":"bought.1","bottle":[0.3655467,0.82,0.3168181],"where":"table","asleep":true,"held":null,"left":null,"right":null,"sal":[-0.003531294148571681,1.2251963267859944,-0.7082597611181364],"hair":"grown","ask":{"actor":"You","what":"ante"}}
+after up {"tick":6718,"phase":"drop","uid":"bought.1","bottle":[0.3655467,0.82,0.3168181],"where":"table","asleep":true,"held":null,"left":null,"right":null,"sal":[-0.003531232470219518,1.2111014213459503,-0.7082115662466617],"hair":"grown","ask":{"actor":"You","what":"ante"}}
+{"tick":6734,"action":"play","id":"G5.r02","kind":"line","at":[-0.6556,1.2607,-0.0014],"source":"Vince.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Vince","offsetTicks":0,"fadeTicks":0}
+after leave {"tick":6820,"phase":"drop","uid":"bought.1","bottle":[0.3655467,0.82,0.3168181],"where":"table","asleep":true,"held":null,"left":null,"right":null,"sal":[-0.003531232470219518,1.2230551864492831,-0.7082115662466617],"hair":"grown","ask":{"actor":"You","what":"ante"}}
+6821 shortcut:877:1:1:5:ante:a
+6821 {"kind":"ante_paid","seat":"You","stacks":1,"dollars":10,"allIn":false,"tick":6821,"hand":1}
+{"tick":6825,"action":"play","id":"G5.14","kind":"line","at":[0.6654,1.2062,-0.0014],"source":"Donnie.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Donnie","offsetTicks":0,"fadeTicks":0}
+{"tick":6991,"action":"play","id":"G5.15","kind":"line","at":[-0.0065,1.1303,-0.5329],"source":"Sal.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Sal","offsetTicks":0,"fadeTicks":0}
+deal {"tick":7522,"phase":"poker","uid":"bought.1","bottle":[0.3655467,0.82,0.3168181],"where":"table","asleep":true,"held":null,"left":null,"right":null,"sal":[-0.00833055859439082,1.1760785761752721,-0.6392977561266219],"hair":"grown","ask":{"actor":"Sal","what":"open_round"}}
+7793 {"kind":"turn_started","seat":"You","round":"before_draw","toCallStacks":0,"toCallDollars":0,"mayCheck":true,"mayBet":true,"mayRaise":false,"raisesLeft":2,"playersFirstTurnFacingABet":false,"tick":7793,"hand":1}
+player turn {"tick":7793,"phase":"poker","uid":"bought.1","bottle":[0.3655467,0.82,0.3168181],"where":"table","asleep":true,"held":null,"left":null,"right":null,"sal":[0.04373473997353157,1.218854779835818,-0.7181529822836752],"hair":"grown","ask":{"actor":"You","what":"turn"}}
+result {"pickup":5276,"triggers":[5494,6030],"growth":6433,"headTravelM":0.1590782286614354,"up":6599,"release":6626,"settled":6632,"holdTicks":193,"emptyTicks":1168,"peakHeldStepM":0.07333239322952718,"antes":[6821],"firstDeal":7312,"dealCues":20,"charges":["tonic","hairspray"],"transitions":[{"tick":5276,"held":"bought.1"},{"tick":6626,"held":null}],"orders":[{"uid":"bought.1","item":"tonic","tick":5035},{"uid":"bought.2","item":"hairspray","tick":6492}],"after":[["G5.13",6445,1,false],["G5.r02",6734,1,false],["G5.14",6825,1,false],["G5.15",6991,1,false],["G4.01",7277,1,false],["G4.02",7418,1,false]]}
+PASS
+
+real	0m17.056s
+user	0m25.576s
+sys	0m0.835s
+status=0
+2026-12-21T12:10:53-07:00
