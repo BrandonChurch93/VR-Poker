@@ -1465,6 +1465,10 @@ export const homeOf = (things: ThingsSlice, t: Thing): { at: Flat; q: Quat } | n
   return null;
 };
 
+// A loose pot ten, not a payment or an award in progress.
+const loosePotTen = (t: Thing) => t.kind === "stack" && t.owner === null && moneySpotOf(t) === "pot" &&
+  t.data.potWait == null && t.data.potThen == null && t.data.potLand == null;
+
 /**
  * Puts a thing back in the world: the man nearest to where it lies takes it and tosses it to its place, and
  * it is there within shop.returnSeconds. It is never popped in front of the player: it comes from a man's
@@ -1484,7 +1488,7 @@ export const comeBack = (things: ThingsSlice, t: Thing, tick: number, clock: Clo
   const floorCard = t.where === "floor" && isFree(t) && isCard(t) && t.owner === "You" && t.data.seat === "You" &&
     (spotOf(t) === "loose" || spotOf(t) === "row" || spotOf(t) === "fan");
   const most = Math.round(config.shop.returnSeconds * clock.tickHz);
-  const floorStack = t.kind === "stack" && t.owner === "You" && moneySpotOf(t) === "pile" && t.where === "floor" &&
+  const floorStack = t.kind === "stack" && ((t.owner === "You" && moneySpotOf(t) === "pile") || loosePotTen(t)) && t.where === "floor" &&
     isFree(t) && !cashNotForAHand(things, t);
   const exit = floorStack && typeof t.data.stackExit === "number" ? t.data.stackExit : tick;
   // Borrow only the shortfall for pickup and travel, never free flight or
@@ -1625,9 +1629,16 @@ export const bringBackStrays = (things: ThingsSlice, tick: number, clock: ClockN
     // Sample after motion: §7 starts even if the hand is still carrying the
     // stack. This stamp never authorizes a pickup or follows a payment or gift.
     if (sweep !== "felt" && t.kind === "stack") {
-      if (t.owner === "You" && moneySpotOf(t) === "pile" && !t.data.path &&
-          (t.where === "hand" || t.where === "air" || t.where === "floor" || (t.where === "table" && !t.asleep)) &&
-          (Math.hypot(t.p[0], t.p[2]) > TABLE.radius || !insideReach([t.p[0], t.p[2]]))) {
+      const moving = !t.data.path && (t.where === "hand" || t.where === "air" || t.where === "floor" || (t.where === "table" && !t.asleep));
+      const pot = moving && loosePotTen(t);
+      // The heap straddles the dashed line. Starting outside isn't crossing it.
+      // Once inside, count the next departure even while held. The rail always counts.
+      if (!pot && "potReached" in t.data) delete t.data.potReached;
+      const tracked = pot || (moving && t.owner === "You" && moneySpotOf(t) === "pile");
+      const onTable = tracked && Math.hypot(t.p[0], t.p[2]) <= TABLE.radius;
+      const within = onTable && insideReach([t.p[0], t.p[2]]);
+      if (pot && within) t.data.potReached = true;
+      if (tracked && !within && (!pot || !onTable || t.data.potReached || t.data.stackExit != null)) {
         t.data.stackExit ??= tick;
         // The exclusive end of the last held sample only guards against a
         // second sweep of this tick. Never subtract the exit from it.
