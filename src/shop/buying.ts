@@ -67,7 +67,7 @@ export interface PendingServe {
   clockTick: number;
   /** Set when the price was asked before the room was made (ServeGate.priceBeforeRoomFor): the tick it first waited for room. */
   roomWaitSinceTick?: number;
-  /** A bet left this waiting order short. Recheck the price at Sal's next gap, even if the table is full. */
+  /** A bet left this order short. Recheck the price at Sal's next gap, even if the table is full. */
   betLeftShort?: boolean;
   /**
    * THE PRICE BEFORE THE REACH (B9264): the tick the game took the price while the dealer's hand could come to it
@@ -675,9 +675,9 @@ export const stepServeQueue = (
     // collection, beginReach can return THIS order to waiting. Don't charge the whole take (and any
     // break for change) to the room guard when it does. The unpaid request tick still counts.
     const collecting = o.phase === "taking_payment" && o.paid && o.priceDueSince !== undefined;
-    // Spending at cards takes priority. Only a real bet that crossed the price while
-    // this order waited for space can end that wait early, not a predicted bet or ante.
-    if (!earlier && !o.paid && o.phase === "waiting" && wallet && bet > 0) {
+    // A real bet can cross the price before Sal's first gap to check for room
+    // (still queued) or after it (waiting). Never count a prediction or ante.
+    if (!earlier && !o.paid && (o.phase === "queued" || o.phase === "waiting") && wallet && bet > 0) {
       const now = nonPotDollars(wallet, c);
       if (now < o.paidDollars && now + bet >= o.paidDollars) o.betLeftShort = true;
     }
