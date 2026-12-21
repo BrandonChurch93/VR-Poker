@@ -48,11 +48,11 @@
 // the tick the flame comes up) and lighter.miss ("the wheel is struck and it does not catch": a flick while the
 // extinguisher blasts, the one working of it that does not light; no chance is in it; Dec 16, 2026).
 //
-// MEASURED in Node with the table's own step (tests/sound.things.test.ts). How any of it sounds, and a
-// headset: UNKNOWN.
+// MEASURED in Node with the table's own step (tests/sound.things.test.ts). Hearing and headset: UNKNOWN.
 import type { Ctx, SoundEvent, Thing, ThingHappening, Vec3, World } from "../core/world";
 import { CIGAR, cigarEndsOf } from "../shop/cigar";
 import { litLighterOf as litLighter } from "../shop/things";
+import { observeFlame } from "./flame";
 import { isSounding, quiet, resound, sounding } from "./log";
 import { isPastLineOf } from "../scenes/table/money";
 export interface ThingSound {
@@ -329,14 +329,14 @@ export const stepLighter = (world: World, ctx: Ctx): SoundEvent | null => {
     flameWasAt.set(log, source);
     struck = sounding(world, ctx, { id: "lighter.strike", source }) ?? null;
   }
-  // The flame's loop: while the flame is up and a hand holds that lighter.
+  let start: SoundEvent | null = null;
   const burning = isSounding(world, FLAME_KEY);
   if (!burning && held(lighter)) {
     const source = `thing:${lighter.id}`;
     flameWasAt.set(log, source);
-    sounding(world, ctx, { id: "lighter.flame", key: FLAME_KEY, source, force: 1, fadeTicks: Math.max(1, Math.round(FLAME_FADE_SECONDS * ctx.clock.tickHz)) });
+    start = sounding(world, ctx, { id: "lighter.flame", key: FLAME_KEY, source, force: 1, fadeTicks: Math.max(1, Math.round(FLAME_FADE_SECONDS * ctx.clock.tickHz)) });
   } else if (burning && !held(lighter)) quiet(world, ctx, FLAME_KEY, FLAME_FADE_SECONDS);
-  // The lid shut: the shop's row went false and the extinguisher is not what put the flame out.
+  if (burning || start) observeFlame(world, lighter, start);
   if (was && !lit) {
     const blast = world.shop?.blast;
     const blasting = !!blast && blast.until === null;

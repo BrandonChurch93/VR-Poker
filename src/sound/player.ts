@@ -43,7 +43,7 @@ import { limiterCeilingDb, TUNING } from "./tuning";
 import { liveReach } from "./under";
 import type { LiveGestures } from "./wordless";
 import { liveJackets } from "./jacket";
-
+import { activeFlame } from "./flame";
 const db = gainOfDb;
 type Bus = "voice" | "effects" | "beds" | "radio";
 
@@ -1519,7 +1519,7 @@ export const createPlayer = ({ audio, loader, config, clock, ownsPause, canResum
           audio.state === "running" && canResumeBed?.() &&
           (BED_IDS.has(row.id) ||
             (motorPlay(row) && motorPlace(row.tick, world.tick, world.shop, world.things) !== null) ||
-            activePressure(row, world));
+            activePressure(row, world) || activeFlame(row, world));
         if (!recovered && !canCome(row)) continue;
         givenUp.delete(key);
         if (waiting.has(key) || keyed.has(key)) continue;
