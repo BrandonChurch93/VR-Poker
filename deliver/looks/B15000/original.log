@@ -1,0 +1,114 @@
+f61b14f98e931ae7ce7a3dabcb382cad50e67450
+e38c737f6088b6706aa1483d73efe4b5dab0c2c3
+unchanged e60f726690e427bc37037cfca85d5cfeb566a658 tests/floor-cash-visible/visible.test.ts
+unchanged 0d5d8c6373bf4df11b94b3cd6f33b4880cf004ed tests/return-lift/probe.test.ts
+unchanged 83a5d1c2b393bb4390d7d4cffc90e63c3b9a6614 tests/men.return-hand.test.ts
+unchanged 55fa425b3288a332a1df95dcdd99df0f53254f7c tests/table.money-xr-regrab.test.ts
+unchanged 90a0d7c51d0bc252e3e0b3bf4145cfd1d64e4f6a tests/table.money-sameside-live.test.ts
+unchanged 567b699447343731b3288d7550b0fb24e76da5cf tests/hands.glass-cash.test.ts
+unchanged b2ad012594c1cd4b79e3673e34ebd1b4c369e04f tests/headset.b8662-hotplug-money-cards.test.ts
+unchanged 63a8e43acc59b74d38122de172e49674289d7885 tests/hands.fan-pinch.test.ts
+Mon Dec 21 00:28:01 UTC 2026
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=2 --reporter=verbose tests/floor-cash-visible/visible.test.ts tests/return-lift/probe.test.ts tests/men.return-hand.test.ts tests/table.money-xr-regrab.test.ts tests/table.money-sameside-live.test.ts tests/hands.glass-cash.test.ts tests/headset.b8662-hotplug-money-cards.test.ts tests/hands.fan-pinch.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/L15000
+
+stdout | tests/headset.b8662-hotplug-money-cards.test.ts > B8662 hot-plug, controller loss carrying money, and session end/re-entry holding cards > 1. controller hot-plug: absent controllers start lost with zero spurious actions, then hot-plug cleanly and grab dealt cards
+MEASURED B8662 hot-plug: lost->controller clean, grabbed=fan.You, youEventsOnPlug=0, totalDollars=800
+
+ ✓  unit  tests/headset.b8662-hotplug-money-cards.test.ts > B8662 hot-plug, controller loss carrying money, and session end/re-entry holding cards > 1. controller hot-plug: absent controllers start lost with zero spurious actions, then hot-plug cleanly and grab dealt cards 3725ms
+stdout | tests/headset.b8662-hotplug-money-cards.test.ts > B8662 hot-plug, controller loss carrying money, and session end/re-entry holding cards > 2a. loss of controller while carrying money over own side: releases cleanly to felt, conserves totalDollars=800, zero accidental ante/bet on drop or closed reconnect
+MEASURED B8662 money-drop-own-side: id=stack.You.1 where=table y=0.779 youEvents=0 totalDollars=800
+
+ ✓  unit  tests/headset.b8662-hotplug-money-cards.test.ts > B8662 hot-plug, controller loss carrying money, and session end/re-entry holding cards > 2a. loss of controller while carrying money over own side: releases cleanly to felt, conserves totalDollars=800, zero accidental ante/bet on drop or closed reconnect 311ms
+stdout | tests/headset.b8662-hotplug-money-cards.test.ts > B8662 hot-plug, controller loss carrying money, and session end/re-entry holding cards > 2b. OVER THE POT: loss pays zero, closed reconnect pays zero, deliberate regrip and release pays one ante
+MEASURED B8662 pot-drop: id=stack.You.1 youAntes=1 potStacks=4 eventsAfterReconnect=0 totalDollars=800
+
+ ✓  unit  tests/headset.b8662-hotplug-money-cards.test.ts > B8662 hot-plug, controller loss carrying money, and session end/re-entry holding cards > 2b. OVER THE POT: loss pays zero, closed reconnect pays zero, deliberate regrip and release pays one ante 711ms
+stdout | tests/headset.b8662-hotplug-money-cards.test.ts > B8662 hot-plug, controller loss carrying money, and session end/re-entry holding cards > 3. session end while holding dealt cards and re-entry: all 5 cards survive with finite poses and zero duplicate poker actions
+MEASURED B8662 session-end-card: cards=5 dupYouEvents=0 totalDollars=800
+
+ ✓  unit  tests/headset.b8662-hotplug-money-cards.test.ts > B8662 hot-plug, controller loss carrying money, and session end/re-entry holding cards > 3. session end while holding dealt cards and re-entry: all 5 cards survive with finite poses and zero duplicate poker actions 1583ms
+stdout | tests/hands.fan-pinch.test.ts > a card out of the fan the other hand holds is taken by a pinch alone (rulings B650 (3), B3440 (a)) > 25.1 mm from the grip point: a controller's trigger and a tracked hand's pinch take it; a squeeze alone and a hand closed by its last three fingers with the index out take none
+[fan-pinch] a controller: the trigger alone: pinch 1.00 (the most on the way 1.00), last three fingers 0.30, index 0.25; took the card on tick 5 of the closing
+[fan-pinch] a controller: the trigger with the squeeze: pinch 1.00 (the most on the way 1.00), last three fingers 0.95, index 0.75; took the card on tick 5 of the closing
+[fan-pinch] a controller: the squeeze alone: pinch 0.00 (the most on the way 0.00), last three fingers 0.95, index 0.75; took none in 66 ticks
+[fan-pinch] a tracked hand: thumb and index pinched, the rest loose: pinch 1.00 (the most on the way 1.00), last three fingers 0.12, index 0.69; took the card on tick 3 of the closing
+[fan-pinch] a tracked hand: thumb and index pinched, the rest curled in: pinch 1.00 (the most on the way 1.00), last three fingers 0.90, index 0.69; took the card on tick 3 of the closing
+[fan-pinch] a tracked hand: pointing, as it presses the watch (CURLS.point): pinch 0.00 (the most on the way 0.29), last three fingers 0.85, index 0.09; took none in 66 ticks
+[fan-pinch] a tracked hand: the last three fingers closed, the index a quarter curled: pinch 0.45 (the most on the way 0.58), last three fingers 0.90, index 0.26; took none in 66 ticks
+[fan-pinch] a tracked hand: a whole fist: pinch 0.83 (the most on the way 0.91), last three fingers 0.90, index 0.89; took the card on tick 3 of the closing
+
+ ✓  unit  tests/hands.fan-pinch.test.ts > a card out of the fan the other hand holds is taken by a pinch alone (rulings B650 (3), B3440 (a)) > 25.1 mm from the grip point: a controller's trigger and a tracked hand's pinch take it; a squeeze alone and a hand closed by its last three fingers with the index out take none 157ms
+stdout | tests/hands.fan-pinch.test.ts > a card out of the fan the other hand holds is taken by a pinch alone (rulings B650 (3), B3440 (a)) > a tracked hand that is a whole fist when it closes at the card takes none: its index tip lies in at the palm, 8 mm or more nearer than a pinch's
+[fan-pinch] the index tip's distance from the palm's middle, shut, mm: the whole fist 34.6 (pinch read 0.83), the pinch with the rest loose 48.9, the pinch with the rest curled in 48.9; the fist is 14.3 nearer than the nearer pinch
+[fan-pinch] shut in one tick at the card: the whole fist took none in 66 ticks; the pinch with the rest loose took the card on tick 1; the pinch with the rest curled in took the card on tick 1
+[fan-pinch] closing over 6 ticks at the card (printed, no bar on the fist): the whole fist took the card on tick 3, the hand then at pinch 0.81, its index tip 63.5 mm from the palm's middle; the pinch with the rest loose took the card on tick 3, the hand then at pinch 0.78, its index tip 67.0 mm from the palm's middle; the pinch with the rest curled in took the card on tick 3, the hand then at pinch 0.78, its index tip 67.0 mm from the palm's middle
+
+ ✓  unit  tests/hands.fan-pinch.test.ts > a card out of the fan the other hand holds is taken by a pinch alone (rulings B650 (3), B3440 (a)) > a tracked hand that is a whole fist when it closes at the card takes none: its index tip lies in at the palm, 8 mm or more nearer than a pinch's 64ms
+ ✓  unit  tests/table.money-sameside-live.test.ts > his money set down on his side of his line (B11361, B11369) > a stack of his set down short of his line stays his and is no bet: 1. his turn, flag off, over another man's roll 10326ms
+ ✓  unit  tests/table.money-xr-regrab.test.ts > tracked loss and re-grab > displaced 8133ms
+ ✓  unit  tests/table.money-sameside-live.test.ts > his money set down on his side of his line (B11361, B11369) > a stack of his set down short of his line stays his and is no bet: 2. his turn, flag on, over another man's roll 8973ms
+ ✓  unit  tests/table.money-xr-regrab.test.ts > tracked loss and re-grab > clear 5641ms
+ ✓  unit  tests/table.money-xr-regrab.test.ts > tracked loss and re-grab > clear then brush roll 4837ms
+ ✓  unit  tests/table.money-sameside-live.test.ts > his money set down on his side of his line (B11361, B11369) > a stack of his set down short of his line stays his and is no bet: 3. his turn, flag off, over the top of another man's pile of stacks 7796ms
+ ✓  unit  tests/table.money-xr-regrab.test.ts > tracked loss and re-grab > displaced then brush roll 4780ms
+ ✓  unit  tests/table.money-sameside-live.test.ts > his money set down on his side of his line (B11361, B11369) > a stack of his set down short of his line stays his and is no bet: 4. his turn, seed 5, flag off, over another man's roll 7906ms
+ ✓  unit  tests/table.money-xr-regrab.test.ts > controller loss and re-grab > displaced 4291ms
+ ✓  unit  tests/table.money-xr-regrab.test.ts > controller loss and re-grab > clear 4308ms
+ ✓  unit  tests/table.money-sameside-live.test.ts > his money set down on his side of his line (B11361, B11369) > a stack of his set down short of his line stays his and is no bet: 5. his turn, seed 9, flag off, over another man's roll 8146ms
+ ✓  unit  tests/table.money-xr-regrab.test.ts > controller loss and re-grab > clear then brush roll 3796ms
+ ✓  unit  tests/table.money-xr-regrab.test.ts > controller loss and re-grab > displaced then brush roll 3892ms
+ ✓  unit  tests/table.money-sameside-live.test.ts > his money set down on his side of his line (B11361, B11369) > a stack of his set down short of his line stays his and is no bet: 6. out of turn, the cards being dealt, flag off, over another man's roll 6407ms
+ ✓  unit  tests/floor-cash-visible/visible.test.ts > rough: the same ten is drawn once at every physical pose from floor through launch and rest 3949ms
+ ✓  unit  tests/floor-cash-visible/visible.test.ts > rough: a seek to release needs no prior draw; unstamped top-ups stay hidden 573ms
+ ✓  unit  tests/table.money-sameside-live.test.ts > his money set down on his side of his line (B11361, B11369) > a stack of his set down short of his line stays his and is no bet: 7. out of turn, after his own bet of the turn, flag off, over another man's roll 9098ms
+ ✓  unit  tests/floor-cash-visible/visible.test.ts > film: the same ten is drawn once at every physical pose from floor through launch and rest 4654ms
+ ✓  unit  tests/floor-cash-visible/visible.test.ts > film: a seek to release needs no prior draw; unstamped top-ups stay hidden 2495ms
+ ✓  unit  tests/floor-cash-visible/visible.test.ts > no release marker survives payment, direct placement or a skipped launch step 2ms
+ ✓  unit  tests/men.return-hand.test.ts > Sal never lends the same arm to two returns 360ms
+ ✓  unit  tests/men.return-hand.test.ts > Vince never lends the same arm to two returns 12ms
+ ✓  unit  tests/men.return-hand.test.ts > Sal puts the glass down before reaching for a stray, without delaying the card 18ms
+ ✓  unit  tests/men.return-hand.test.ts > Vince puts the glass down before reaching for a stray, without delaying the card 9ms
+ ✓  unit  tests/men.return-hand.test.ts > Donnie puts the glass down before reaching for a stray, without delaying the card 9ms
+ ✓  unit  tests/return-lift/probe.test.ts > a free ten lifts from (1.667381, 0.969704) to the unchanged throw 12ms
+ ✓  unit  tests/return-lift/probe.test.ts > a free ten lifts from (-1.177657, 1.218568) to the unchanged throw 5ms
+ ✓  unit  tests/return-lift/probe.test.ts > a free ten lifts from (0.717031, -1.350301) to the unchanged throw 4ms
+ ✓  unit  tests/return-lift/probe.test.ts > a free ten lifts from (1.643951, 0.965057) to the unchanged throw 4ms
+ ✓  unit  tests/return-lift/probe.test.ts > a free ten lifts from (0.4, 0.55) to the unchanged throw 4ms
+ ✓  unit  tests/return-lift/probe.test.ts > a free ten lifts from (-0.4, 0.55) to the unchanged throw 3ms
+ ✓  unit  tests/return-lift/probe.test.ts > a free ten lifts from (0.33, 0.94) to the unchanged throw 3ms
+ ✓  unit  tests/return-lift/probe.test.ts > a free ten lifts from (-0.33, 0.94) to the unchanged throw 4ms
+ ✓  unit  tests/return-lift/probe.test.ts > a free ten lifts from (-0.55, -0.39) to the unchanged throw 4ms
+ ✓  unit  tests/return-lift/probe.test.ts > a free ten lifts from (-1, 1.08) to the unchanged throw 5ms
+ ✓  unit  tests/return-lift/probe.test.ts > a free ten lifts from (2.361112, 1.915639) to the unchanged throw 4ms
+ ✓  unit  tests/return-lift/probe.test.ts > a free ten lifts from (-1.159818, 1.91155) to the unchanged throw 4ms
+ ✓  unit  tests/return-lift/probe.test.ts > slides an overhanging corner out along the boards before lifting it over the rail 11ms
+ ✓  unit  tests/hands.glass-cash.test.ts > controller glass crossing a roll: idle 2406ms
+ ✓  unit  tests/hands.glass-cash.test.ts > controller glass crossing a roll: push 480ms
+ ✓  unit  tests/table.money-sameside-live.test.ts > his money set down on his side of his line (B11361, B11369) > a stack of his set down short of his line stays his and is no bet: 11. his turn, flag off, on bare felt on his side 8123ms
+ ✓  unit  tests/hands.glass-cash.test.ts > controller glass crossing a roll: slow 414ms
+ ✓  unit  tests/hands.glass-cash.test.ts > controller glass crossing a roll: throw 374ms
+ ✓  unit  tests/hands.glass-cash.test.ts > controller glass crossing a roll: lost 441ms
+ ✓  unit  tests/hands.glass-cash.test.ts > joints glass crossing a roll: idle 515ms
+ ✓  unit  tests/hands.glass-cash.test.ts > joints glass crossing a roll: push 388ms
+ ✓  unit  tests/hands.glass-cash.test.ts > joints glass crossing a roll: slow 420ms
+ ✓  unit  tests/hands.glass-cash.test.ts > joints glass crossing a roll: throw 389ms
+ ✓  unit  tests/hands.glass-cash.test.ts > joints glass crossing a roll: lost 439ms
+ ✓  unit  tests/table.money-sameside-live.test.ts > his money set down on his side of his line (B11361, B11369) > 8. taken up again from where it came to lie and set down there again it stays his; carried past his line after, it is his bet 12601ms
+ ✓  unit  tests/table.money-sameside-live.test.ts > his money set down on his side of his line (B11361, B11369) > a deliberate crossing is his bet as before: 9. flag off 8289ms
+ ✓  unit  tests/table.money-sameside-live.test.ts > his money set down on his side of his line (B11361, B11369) > a deliberate crossing is his bet as before: 10. flag on 7623ms
+ ✓  unit  tests/table.money-sameside-live.test.ts > his money set down on his side of his line (B11361, B11369) > 12. his roll set down over another man's money short of his line makes no move of his 8083ms
+ ✓  unit  tests/table.money-sameside-live.test.ts > his money set down on his side of his line (B11361, B11369) > 13. his car keys set down over another man's money short of his line makes no move of his 8125ms
+ ✓  unit  tests/table.money-sameside-live.test.ts > his money set down on his side of his line (B11361, B11369) > 14. a real toss: a stack let go on a fast sweep toward the middle is read by the side it comes to rest on 7522ms
+
+ Test Files  8 passed (8)
+      Tests  61 passed (61)
+   Start at  00:28:03
+   Duration  122.92s (transform 6.16s, setup 0ms, import 11.50s, tests 183.73s, environment 1ms)
+
+rc=0 sampled minimum bytes free=15946678272
+Mon Dec 21 00:30:06 UTC 2026

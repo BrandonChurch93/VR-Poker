@@ -1,0 +1,45 @@
+f61b14f98e931ae7ce7a3dabcb382cad50e67450
+e38c737f6088b6706aa1483d73efe4b5dab0c2c3
+4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
+/home/user/workspace/out/check15000
+verified 841b22884a039c2b6c726156057367c02434f6a5 package.json
+verified 311fe9aedbe1735f976057892739a223459a5644 package-lock.json
+verified 2784b3f5be0914a21c031af97dd7e1f6ae1b5555 public/assets/men/donnie-body.film.glb
+verified 1d932e15f53e7a9dcc0123b4de949c7e467d1a6e public/assets/men/donnie-body.rough.glb
+verified a6ffa9b7f2edcbbd351c8fe7b3d8fe54b761074a public/assets/men/donnie-head.film.glb
+verified 0a1c47861cb4d56e9bd6a4e7e2b7c7525614795f public/assets/men/donnie-head.rough.glb
+verified 6677ab79ec050b6ec5f2879f6bb0320cc1967659 public/assets/men/sal-body.film.glb
+verified b0e8492d3daf48e93a7a797ca216e535fb0501ab public/assets/men/sal-body.rough.glb
+verified b069756197ec8d64b9c097c6580904c717657c3b public/assets/men/sal-head.film.glb
+verified f7e0655d1d6983b9ea745dc621edba57651bef6f public/assets/men/sal-head.rough.glb
+verified 000a00befef02b7f31ce916487317b25dd964ad0 public/assets/men/vince-body.film.glb
+verified d5e9b31128f21b48d5b007da7c3d808ba3a89549 public/assets/men/vince-body.rough.glb
+verified 4bcaaff2541e780a61e9c549424e8c0e0a355568 public/assets/men/vince-head.film.glb
+verified b8de1b3f95d5de4ba7b3567688b892013957f8fc public/assets/men/vince-head.rough.glb
+verified 98b1d84246122efc3550049bf74e0f6dd01c21d9 public/models/hands/left-hand.film.glb
+verified 3833d2909a439258ce09b07e423d8a50ce0a6e1a public/models/hands/left-hand.rough.glb
+verified 2169d25b06ca99f5d91c69ae51794f2f144cb0f6 public/models/hands/right-hand.film.glb
+verified 01b12f8ae2e6e88897345c3679c87660a29b3a7f public/models/hands/right-hand.rough.glb
+verified bccbc881fd88e72edd7203d93ba9deacc1cd4534 public/models/room/room.film.glb
+verified 1a9ecb1a9d35d4665754596c3df45a1498465270 public/models/room/room.rough.glb
+verified 355be474c1d1ccadcdd678a7dce0b8931a6f8abb public/models/table/table.film.glb
+verified b70ff868d7aa7058e3049854cf3295517c82f48d public/models/table/table.rough.glb
+verified 3b1521aa4d362c8078caa9c8719c4ae05522102d public/models/table/table_props.film.glb
+verified 6592637a32d169cff524eae190a887a390df6cbc public/models/table/table_props.rough.glb
+verified a847b182d33aec9da95365872595a01ddd6c11d9 public/models/test/test-head.film.glb
+verified 46d35219df1beac727d36b53e453a69625c9e994 public/models/test/test-head.rough.glb
+verified 4bcaaff2541e780a61e9c549424e8c0e0a355568 pipeline/heads/vince/tripo/built/vince-head.film.glb
+verified b8de1b3f95d5de4ba7b3567688b892013957f8fc pipeline/heads/vince/tripo/built/vince-head.rough.glb
+verified 8f0f9405cd3bdc2754f9c832890ba6bc2c478d2f pipeline/heads/vince/tripo/built/vince-tripo-still.film.glb
+verified 32cdb874caed143e8f61bd933b09e347858c121f pipeline/heads/vince/tripo/built/vince-tripo-still.rough.glb
+verified 48219cb8271a9cbd58860769acc8e16d03320886 public/audio/manifest.json
+verified c6862dddf0116cc29ac64fa8f088b6cb1749b214 public/assets/ui/portrait-donnie.png
+verified 21425bdb0ee3422085265f5e9cae4c9f3f05522d public/assets/ui/portrait-sal.png
+verified 3dc7a703b5d78f6e294c9ea627880ca104352ab2 public/assets/ui/portrait-vince.png
+Mon Dec 21 00:24:06 UTC 2026
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+rc=0 sampled minimum bytes free=15980568576
+Mon Dec 21 00:24:15 UTC 2026
