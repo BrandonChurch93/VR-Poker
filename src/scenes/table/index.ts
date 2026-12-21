@@ -892,7 +892,7 @@ export const tableSystem = ({ namedMoveReplay = false, startMoney }: {
           if (hold(things, hand.holds, side, grip)) {
             takeQuarters(things, hand.holds, side, grip, coins);
             if (hand.holds === things.vinceBowl?.id) takeVinceBowl(things, side, safeTick);
-            takeMateAlong(things, hand.holds, mate, side);
+            takeMateAlong(things, hand.holds, mate, side, more?.thingFrom?.q);
             // What he took is said once: the pot's money, the whiskey bottle, a capped beer (acts.ts; B8063).
             sayTaken(things, hand.holds, safeTick);
           }
