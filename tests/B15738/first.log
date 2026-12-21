@@ -1,0 +1,178 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace[39m
+
+[90mstdout[2m | tests/B15738/consequences.test.ts
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+{ id: [32m'B7.11'[39m, seconds: [33m3.07[39m }
+{ id: [32m'B7.16'[39m, seconds: [33m2.28[39m }
+{ id: [32m'B7.17'[39m, seconds: [33m1.66[39m }
+
+[90mstdout[2m | tests/B15738/consequences.test.ts[2m > [22m[2mscripted H1 253 private call
+[22m[39m{"driver":"scripted","seed":253,"exposed":false,"guards":{"cashAndDeck":368,"private":false,"returned":false,"heldBet":false,"sawTicks":0,"answer":false},"tick":368,"paid":-1,"checked":-1,"seen":-1,"bet":-1,"acted":-1,"holds":[null,null],"pending":{"actor":"Sal","what":"ante"},"skipped":[],"reads":[],"heard":[],"trace":[]}
+
+[90mstdout[2m | tests/B15738/consequences.test.ts[2m > [22m[2mscripted H1 253 B7.17
+[22m[39m{"driver":"scripted","seed":253,"exposed":true,"guards":{"cashAndDeck":368,"private":false,"returned":false,"heldBet":false,"sawTicks":0,"answer":false},"tick":368,"paid":-1,"checked":-1,"seen":-1,"bet":-1,"acted":-1,"holds":[null,null],"pending":{"actor":"Sal","what":"ante"},"skipped":[],"reads":[],"heard":[],"trace":[]}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B15738/consequences.test.ts[2m > [22mscripted H1 253 private call[33m 1302[2mms[22m[39m
+[31m   → Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
++   actor: 'Sal',
+-   actor: 'You',
+    what: 'ante'
+  }[39m
+[90mstdout[2m | tests/B15738/consequences.test.ts[2m > [22m[2mmouse H1 253 private call
+[22m[39m{"driver":"mouse","seed":253,"exposed":false,"guards":{"cashAndDeck":368,"private":false,"returned":false,"heldBet":false,"sawTicks":0,"answer":false},"tick":368,"paid":-1,"checked":-1,"seen":-1,"bet":-1,"acted":-1,"holds":[null,null],"pending":{"actor":"Sal","what":"ante"},"skipped":[],"reads":[],"heard":[],"trace":[]}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B15738/consequences.test.ts[2m > [22mscripted H1 253 B7.17[33m 510[2mms[22m[39m
+[31m   → Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
++   actor: 'Sal',
+-   actor: 'You',
+    what: 'ante'
+  }[39m
+[90mstdout[2m | tests/B15738/consequences.test.ts[2m > [22m[2mmouse H1 253 B7.17
+[22m[39m{"driver":"mouse","seed":253,"exposed":true,"guards":{"cashAndDeck":368,"private":false,"returned":false,"heldBet":false,"sawTicks":0,"answer":false},"tick":368,"paid":-1,"checked":-1,"seen":-1,"bet":-1,"acted":-1,"holds":[null,null],"pending":{"actor":"Sal","what":"ante"},"skipped":[],"reads":[],"heard":[],"trace":[]}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B15738/consequences.test.ts[2m > [22mmouse H1 253 private call[33m 678[2mms[22m[39m
+[31m   → Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
++   actor: 'Sal',
+-   actor: 'You',
+    what: 'ante'
+  }[39m
+[90mstdout[2m | tests/B15738/consequences.test.ts[2m > [22m[2mscripted H1 651 private call
+[22m[39m{"driver":"scripted","seed":651,"exposed":false,"guards":{"cashAndDeck":368,"private":false,"returned":false,"heldBet":false,"sawTicks":0,"answer":false},"tick":368,"paid":-1,"checked":-1,"seen":-1,"bet":-1,"acted":-1,"holds":[null,null],"pending":{"actor":"Vince","what":"ante"},"skipped":[],"reads":[],"heard":[],"trace":[]}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B15738/consequences.test.ts[2m > [22mmouse H1 253 B7.17[33m 689[2mms[22m[39m
+[31m   → Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
++   actor: 'Sal',
+-   actor: 'You',
+    what: 'ante'
+  }[39m
+[90mstdout[2m | tests/B15738/consequences.test.ts[2m > [22m[2mscripted H1 651 B7.16
+[22m[39m{"driver":"scripted","seed":651,"exposed":true,"guards":{"cashAndDeck":368,"private":false,"returned":false,"heldBet":false,"sawTicks":0,"answer":false},"tick":368,"paid":-1,"checked":-1,"seen":-1,"bet":-1,"acted":-1,"holds":[null,null],"pending":{"actor":"Vince","what":"ante"},"skipped":[],"reads":[],"heard":[],"trace":[]}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B15738/consequences.test.ts[2m > [22mscripted H1 651 private call[33m 419[2mms[22m[39m
+[31m   → Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
++   actor: 'Vince',
+-   actor: 'You',
+    what: 'ante'
+  }[39m
+[90mstdout[2m | tests/B15738/consequences.test.ts[2m > [22m[2mmouse H1 651 private call
+[22m[39m{"driver":"mouse","seed":651,"exposed":false,"guards":{"cashAndDeck":368,"private":false,"returned":false,"heldBet":false,"sawTicks":0,"answer":false},"tick":368,"paid":-1,"checked":-1,"seen":-1,"bet":-1,"acted":-1,"holds":[null,null],"pending":{"actor":"Vince","what":"ante"},"skipped":[],"reads":[],"heard":[],"trace":[]}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B15738/consequences.test.ts[2m > [22mscripted H1 651 B7.16[33m 405[2mms[22m[39m
+[31m   → Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
++   actor: 'Vince',
+-   actor: 'You',
+    what: 'ante'
+  }[39m
+[90mstdout[2m | tests/B15738/consequences.test.ts[2m > [22m[2mmouse H1 651 B7.16
+[22m[39m{"driver":"mouse","seed":651,"exposed":true,"guards":{"cashAndDeck":368,"private":false,"returned":false,"heldBet":false,"sawTicks":0,"answer":false},"tick":368,"paid":-1,"checked":-1,"seen":-1,"bet":-1,"acted":-1,"holds":[null,null],"pending":{"actor":"Vince","what":"ante"},"skipped":[],"reads":[],"heard":[],"trace":[]}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B15738/consequences.test.ts[2m > [22mmouse H1 651 private call[33m 571[2mms[22m[39m
+[31m   → Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
++   actor: 'Vince',
+-   actor: 'You',
+    what: 'ante'
+  }[39m
+ [31m×[39m [30m[42m unit [49m[39m tests/B15738/consequences.test.ts[2m > [22mmouse H1 651 B7.16[33m 560[2mms[22m[39m
+[31m   → Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
++   actor: 'Vince',
+-   actor: 'You',
+    what: 'ante'
+  }[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 8 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15738/consequences.test.ts[2m > [22mscripted H1 253 private call
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15738/consequences.test.ts[2m > [22mscripted H1 253 B7.17
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15738/consequences.test.ts[2m > [22mmouse H1 253 private call
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15738/consequences.test.ts[2m > [22mmouse H1 253 B7.17
+[31m[1mAssertionError[22m: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
++   actor: 'Sal',
+-   actor: 'You',
+    what: 'ante'
+  }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "actor": "You",[39m
+[31m+   "actor": "Sal",[39m
+[2m    "what": "ante",[22m
+[2m  }[22m
+
+[36m [2m❯[22m tests/B15738/consequences.test.ts:[2m173:23[22m[39m
+    [90m171|[39m   }
+    [90m172|[39m   [35mtry[39m {
+    [90m173|[39m     step(368); assert.deepEqual(w.game.pending,{actor:"You",what:"ante…
+    [90m   |[39m                       [31m^[39m
+    [90m174|[39m     [35mif[39m(desktop) {
+    [90m175|[39m       [34mkey[39m([32m"Tab"[39m)[33m;[39m [34mpoint[39m(port[33m.[39m[34mshape[39m(w[33m,[39m[32m"stack.You.14"[39m)[33m![39m[33m.[39mp)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15738/consequences.test.ts[2m > [22mscripted H1 651 private call
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15738/consequences.test.ts[2m > [22mscripted H1 651 B7.16
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15738/consequences.test.ts[2m > [22mmouse H1 651 private call
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15738/consequences.test.ts[2m > [22mmouse H1 651 B7.16
+[31m[1mAssertionError[22m: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
++   actor: 'Vince',
+-   actor: 'You',
+    what: 'ante'
+  }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "actor": "You",[39m
+[31m+   "actor": "Vince",[39m
+[2m    "what": "ante",[22m
+[2m  }[22m
+
+[36m [2m❯[22m tests/B15738/consequences.test.ts:[2m173:23[22m[39m
+    [90m171|[39m   }
+    [90m172|[39m   [35mtry[39m {
+    [90m173|[39m     step(368); assert.deepEqual(w.game.pending,{actor:"You",what:"ante…
+    [90m   |[39m                       [31m^[39m
+    [90m174|[39m     [35mif[39m(desktop) {
+    [90m175|[39m       [34mkey[39m([32m"Tab"[39m)[33m;[39m [34mpoint[39m(port[33m.[39m[34mshape[39m(w[33m,[39m[32m"stack.You.14"[39m)[33m![39m[33m.[39mp)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m8 failed[39m[22m[90m (8)[39m
+[2m   Start at [22m 06:15:18
+[2m   Duration [22m 9.11s[2m (transform 2.97s, setup 0ms, import 3.75s, tests 5.18s, environment 0ms)[22m
+
