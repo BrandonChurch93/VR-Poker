@@ -1,0 +1,200 @@
+15
+free=10008924160
+
+ RUN  v4.1.12 <repo>
+
+ ✓ |unit| tests/livesound.played.test.ts > src/sound/PLAYED.md > the game's own is 89 rows of the list, and every one of them is in the table once 8ms
+ ✓ |unit| tests/livesound.played.test.ts > src/sound/PLAYED.md > a row either names the line that plays it or the unit and phase the lead ruled for it; none is left empty, none says both and none says UNKNOWN 3ms
+ ✓ |unit| tests/livesound.played.test.ts > src/sound/PLAYED.md > the rows it marks as played are the rows the code plays now (run npm run sound:played when this fails) 1245ms
+ ✓ |unit| tests/livesound.played.test.ts > src/sound/PLAYED.md > the cards dealt: cards.deal is played by the line of src/sound/deal.ts that sounds each card 0ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > a string in a writer's call, a name that stands for it, and a road are plays; a mention and a comment are not 4ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > what the kit and the script state of a row: the lines that name it, and a phase only where a page gives one 2ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > every line of the kit or the script that PLAYED.md names for a row holds that row's id (run npm run sound:played when this fails) 1260ms
+ × |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B206, the plan: every row of the game's own is played today (file and line) or has one entry of src/sound/plan.json, and none has both 1231ms
+   → expected '# What plays each sound of the game\'…' to be '# What plays each sound of the game\'…' // Object.is equality
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B206: a plan with a unit that is not one of the seven fails, and so does a row with both, with neither, or with words that are not its own 2ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B215 (a): the kit's table is read row by row: the first cell, the units in backticks, the line; "the same" takes the row above with it 2ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B215 (b): the words an entry holds may stand in the kit's row for the unit first, in the config's words second; the cell says which; in neither is a fault 1ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B215 (c): an entry may name two or more units where the row's thing is "the man", each one of the seven, with a phase for each or the one the kit states 3ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B234: the lead's mark is RULED with the decision's number; a RULED entry is checked as a PROPOSED one was; PROPOSED and UNKNOWN are faults of the tool's own plan 3ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B234, the file: the 1 entry left is RULED by B234 (peanut.head, ruled by B267 on the manager's call M60, is played and left the plan), the three of the street left the plan when the room played them, and the counts in PLAYED.md are the tool's 1288ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B225: the count of files read is not in the file, so one more file that plays nothing leaves the file's text as it was 1ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B2384 (3): the lines the lead ruled into the file are kept in src/sound/plan.json and printed by the tool under a heading of their own; a line that does not end on its ruling is a fault 1256ms
+ ✓ |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > a road that is no longer in the code is a failure of the tool, not a silence 1ms
+stdout | tests/men.storyroll.test.ts > the roll tossed at a man by the hands: it flies, hits him, and is his by ONE spend of its worth > at Vince: one hit, one spend of the roll's worth as a whole roll, no roll broken, his loose stacks as they were, the pot as it was, the roll the man's on his side of the felt
+MEASURED the roll at Vince: in the hand +29, let go +111, hits +111 on Vince at 1.09 m/s, fastest in flight 0.62 m/s; spends +112 5 to Vince "hands.cash:roll.You.0" pot 0 to 0; roll_broken 0, refused 0; the table shows the game's count +113; it lies +293 at (-0.208, 0.008), 208 mm from the middle, nearest seat Vince, nearest thing roll.Vince.0 4.0 mm; player rolls 1 to 0, loose 15 to 15; game 20/20/20/20/0 to 15/19/24/19/3, table 15/19/24/19/3; the shop: hands.cash.vince
+
+ ✓ |unit| tests/men.storyroll.test.ts > the roll tossed at a man by the hands: it flies, hits him, and is his by ONE spend of its worth > at Vince: one hit, one spend of the roll's worth as a whole roll, no roll broken, his loose stacks as they were, the pot as it was, the roll the man's on his side of the felt 1058ms
+stdout | tests/men.storyroll.test.ts > the roll tossed at a man by the hands: it flies, hits him, and is his by ONE spend of its worth > at Donnie: one hit, one spend of the roll's worth as a whole roll, no roll broken, his loose stacks as they were, the pot as it was, the roll the man's on his side of the felt
+MEASURED the roll at Donnie: in the hand +29, let go +145, hits +145 on Donnie at 1.09 m/s, fastest in flight 0.63 m/s; spends +146 5 to Donnie "hands.cash:roll.You.0" pot 0 to 0; roll_broken 0, refused 0; the table shows the game's count +147; it lies +327 at (0.462, 0.039), 464 mm from the middle, nearest seat Donnie, nearest thing roll.Donnie.0 4.0 mm; player rolls 1 to 0, loose 15 to 15; game 20/20/20/20/0 to 15/19/19/24/3, table 15/19/19/24/3; the shop: hands.cash.donnie
+
+ ✓ |unit| tests/men.storyroll.test.ts > the roll tossed at a man by the hands: it flies, hits him, and is his by ONE spend of its worth > at Donnie: one hit, one spend of the roll's worth as a whole roll, no roll broken, his loose stacks as they were, the pot as it was, the roll the man's on his side of the felt 950ms
+stdout | tests/men.storyroll.test.ts > the roll tossed at a man by the hands: it flies, hits him, and is his by ONE spend of its worth > at Sal: one hit, one spend of the roll's worth as a whole roll, no roll broken, his loose stacks as they were, the pot as it was, the roll the man's on his side of the felt
+MEASURED the roll at Sal: in the hand +29, let go +151, hits +151 on Sal at 1.09 m/s, fastest in flight 0.62 m/s; spends +152 5 to Sal "hands.cash:roll.You.0" pot 0 to 0; roll_broken 0, refused 0; the table shows the game's count +153; it lies +333 at (-0.097, -0.340), 354 mm from the middle, nearest seat Sal, nearest thing roll.Sal.0 4.0 mm; player rolls 1 to 0, loose 15 to 15; game 20/20/20/20/0 to 15/24/19/19/3, table 15/24/19/19/3; the shop: hands.cash.sal
+
+ ✓ |unit| tests/men.storyroll.test.ts > the roll tossed at a man by the hands: it flies, hits him, and is his by ONE spend of its worth > at Sal: one hit, one spend of the roll's worth as a whole roll, no roll broken, his loose stacks as they were, the pot as it was, the roll the man's on his side of the felt 1089ms
+stdout | tests/men.storyroll.test.ts > every other let-go of the roll is the table's as before (letgo.ts): it is not set flying at a man > a miss: tossed out between Vince and Sal, at no man, it hits no one, the game takes no spend, it is home again and never lay past his line
+MEASURED the roll tossed at no man: in the hand +29, let go +136 703 mm from the middle, lying again +164, 0.00 mm from where it lay; hits 0, spends or breaks 0, ticks it lay past his line 0
+
+ ✓ |unit| tests/men.storyroll.test.ts > every other let-go of the roll is the table's as before (letgo.ts): it is not set flying at a man > a miss: tossed out between Vince and Sal, at no man, it hits no one, the game takes no spend, it is home again and never lay past his line 905ms
+stdout | tests/men.storyroll.test.ts > every other let-go of the roll is the table's as before (letgo.ts): it is not set flying at a man > the rule's own rows (rolltoss.ts, rollTossedAt): slower than ROLL_TOSS.mps, away from him, short of him, not the player's pile's roll, not a roll: none is a toss at a man
+MEASURED rollTossedAt, the roll 400 mm from Vince's seat, 150 mm over the felt: {"at":"Vince","atTheLeast":"Vince","slow":null,"away":null,"by":null,"short":null,"down":null,"sals":null,"pots":null,"stack":null,"notNumber":null}
+
+stdout | tests/men.storyroll.test.ts > the game alone (src/game/game.ts, playerSpends): a spend that hands whole rolls over > one roll, its worth: taken; the rolls one fewer, the loose stacks as they were, no roll_broken, the count whole by the game and by the referee
+MEASURED the game alone: rolls 1 to 0, loose 15 to 15, You 20 to 15, Vince 20 to 25, pot 0 to 0; events money_spent
+
+stdout | tests/men.storyroll.test.ts > the roll as his last money: his loose stacks thrown at Vince one by one while the cards are played, then the roll > the roll is tossed whole when the game counts no loose stack of his; it hits Vince and is ONE spend of its worth; no roll is broken
+MEASURED the last roll: 13 stacks thrown first; the roll planned at tick 3481 (loose 0, stage draw), hit 3598, spend 3599 5 to Vince, pot 8 to 8, other payment on the tick false; roll_broken at none; refused 0; his money 0 at 3599; player_all_in 3599 by spending; keys none; table = game from 3600; end game 0/18/36/18/8 table 0/18/36/18/8; the roll's owner Vince; money on the table 80 to 80
+
+ ✓ |unit| tests/men.storyroll.test.ts > every other let-go of the roll is the table's as before (letgo.ts): it is not set flying at a man > the rule's own rows (rolltoss.ts, rollTossedAt): slower than ROLL_TOSS.mps, away from him, short of him, not the player's pile's roll, not a roll: none is a toss at a man 40ms
+ ✓ |unit| tests/men.storyroll.test.ts > every other let-go of the roll is the table's as before (letgo.ts): it is not set flying at a man > letGo (letgo.ts): a toss at a man is handed back to the caller to fly, marked let go and not his to leave past the line; any other is kept by the table's own rule 54ms
+ ✓ |unit| tests/men.storyroll.test.ts > the game alone (src/game/game.ts, playerSpends): a spend that hands whole rolls over > one roll, its worth: taken; the rolls one fewer, the loose stacks as they were, no roll_broken, the count whole by the game and by the referee 1ms
+ ✓ |unit| tests/men.storyroll.test.ts > the game alone (src/game/game.ts, playerSpends): a spend that hands whole rolls over > refused, nothing moves: a worth that is not the rolls', more rolls than he has, a count that is no whole number; a spend with no rolls is as before 1ms
+ ✓ |unit| tests/men.storyroll.test.ts > the roll as his last money: his loose stacks thrown at Vince one by one while the cards are played, then the roll > the roll is tossed whole when the game counts no loose stack of his; it hits Vince and is ONE spend of its worth; no roll is broken 1ms
+ ✓ |unit| tests/men.storyroll.test.ts > the roll as his last money: his loose stacks thrown at Vince one by one while the cards are played, then the roll > his money is 0 on the spend's tick and the game says so the same tick: all in by spending, or the keys offered; the pot is not changed by the spend 0ms
+ ✓ |unit| tests/men.storyroll.test.ts > the roll as his last money: his loose stacks thrown at Vince one by one while the cards are played, then the roll > the table shows the game's count within 2 ticks of it, the player's money 0 on both, and the money on the table is whole on every tick 0ms
+stdout | tests/men.storycash.test.ts > C10.05: a stack of the player's thrown at Vince by the hands > the table says it hit him, the shop says hands.cash.vince once, and the game takes ONE spend of one stack to Vince, named for the thing; none is refused
+MEASURED: the table's rows for stack.You.14: +111 hit on Vince, +113 came_back on Vince, +231 landed on felt, +288 landed on felt; the shop's events: hands.cash.vince; the game's spends: +112 1 to Vince (hands.cash:stack.You.14)
+
+stdout | tests/men.storycash.test.ts > C10.05: a stack of the player's thrown at Vince by the hands > the money: on the spend's tick the game has one stack less for the player and one more for Vince; the pot is as the game has it; at the end the table is the game's count seat by seat and no money is made or lost
+MEASURED money You/Sal/Vince/Donnie + pot: before the table 20,20,20,20 + 0, the game 20,20,20,20 + 0; one tick after the spend the game 19,20,21,20 + 0, the table 19,20,21,20 + 0; 900 ticks on the table 19,19,20,19 + 3, the game 19,19,20,19 + 3
+
+stdout | tests/men.storycash.test.ts > C10.05: a stack of the player's thrown at Vince by the hands > the stack: Vince's from the table's next step after the spend, in his hand (the catch), then from his hand to his own pile inside the table's time for a way back; it does not go to the floor and not to the player
+MEASURED: the table shows the spend +113; on that tick the stack is Vince's, 0.0 mm from his hold point; in his hand from +112 to +200, in his pile +230; at rest on the table from +231 at -0.41/0.79/0.03; rows after the spend: +113 came_back on Vince, +231 landed on felt, +288 landed on felt
+MEASURED: the stack stops being Vince's +257 (owner null); the game takes money of Vince's for the middle first +257 (ante_paid); the men's reading of the catch runs +113 to +230
+
+stdout | tests/men.storycash.test.ts > C10.05: a stack of the player's thrown at Vince by the hands > the talk: Vince says C10.05 after the spend, then Donnie C10.06 and Vince C10.06a, each once
+MEASURED lines: +181 C10.05 Vince, +269 C10.06 Donnie, +377 C10.06a Vince
+
+stdout | tests/men.storycash.test.ts > C10.05, the arm (src/scenes/men/cashplay.ts): where Vince's left index pad is for the stack he caught > no arm before the stack is his; from that tick the hand comes onto the stack's top within the in steps and stays on it while the stack waits in his hand
+MEASURED the arm: first pose +113 (the table shows the spend +113), share 0.034; share 1 from +144 to +199; the pad's greatest distance from the stack's top at share 1: 0.00 mm; last pose +231; id C10.05; the pad at -0.499/0.943/0.000, along 0.91/-0.41/0.00
+
+stdout | tests/men.storycash.test.ts > C10.05, the arm (src/scenes/men/cashplay.ts): where Vince's left index pad is for the stack he caught > it lets go on the tick the stack leaves his hand, does not go with the stack, and is back within the out steps; the share never rises again and no pose is given after
+MEASURED the arm lets go: the stack leaves his hold point +202; the share falls from +200; the last pose +231; out steps 9 of 4 ticks
+
+stdout | tests/men.storycash.test.ts > the bridge's two halves alone (no flight played) > no spend: a throw that is not money, a thing that is not the player's pile's, a thing already named in the waiting spends, and a worth the game says he does not have
+MEASURED: the player's roll in this night: roll.You.0
+
+ ✓ |unit| tests/men.storycash.test.ts > C10.05: a stack of the player's thrown at Vince by the hands > the table says it hit him, the shop says hands.cash.vince once, and the game takes ONE spend of one stack to Vince, named for the thing; none is refused 4ms
+ ✓ |unit| tests/men.storycash.test.ts > C10.05: a stack of the player's thrown at Vince by the hands > the money: on the spend's tick the game has one stack less for the player and one more for Vince; the pot is as the game has it; at the end the table is the game's count seat by seat and no money is made or lost 1ms
+ ✓ |unit| tests/men.storycash.test.ts > C10.05: a stack of the player's thrown at Vince by the hands > the stack: Vince's from the table's next step after the spend, in his hand (the catch), then from his hand to his own pile inside the table's time for a way back; it does not go to the floor and not to the player 14ms
+ ✓ |unit| tests/men.storycash.test.ts > C10.05: a stack of the player's thrown at Vince by the hands > the talk: Vince says C10.05 after the spend, then Donnie C10.06 and Vince C10.06a, each once 1ms
+ ✓ |unit| tests/men.storycash.test.ts > C10.05, the arm (src/scenes/men/cashplay.ts): where Vince's left index pad is for the stack he caught > no arm before the stack is his; from that tick the hand comes onto the stack's top within the in steps and stays on it while the stack waits in his hand 2ms
+ ✓ |unit| tests/men.storycash.test.ts > C10.05, the arm (src/scenes/men/cashplay.ts): where Vince's left index pad is for the stack he caught > it lets go on the tick the stack leaves his hand, does not go with the stack, and is back within the out steps; the share never rises again and no pose is given after 3ms
+ ✓ |unit| tests/men.storycash.test.ts > C10.05, the arm (src/scenes/men/cashplay.ts): where Vince's left index pad is for the stack he caught > no arm for a man who caught nothing, none with no things, and the same world and tick give the same pose 0ms
+ ✓ |unit| tests/men.storycash.test.ts > the bridge's two halves alone (no flight played) > no spend: a throw that is not money, a thing that is not the player's pile's, a thing already named in the waiting spends, and a worth the game says he does not have 62ms
+ ✓ |unit| tests/men.storycash.test.ts > the bridge's two halves alone (no flight played) > the table shows no other spend: the house's price and Sal's fine move nothing 53ms
+stdout | tests/men.storycash.test.ts > the bridge's two halves alone (no flight played) > a roll's worth, the table's half given the game's word by hand: the roll itself is the man's, in his hand, no loose stack of the player's moves, the pot is not touched
+MEASURED a roll's worth (5) to Donnie, the table's half alone: caught roll.You.0, slid 0; the table before 20,20,20,20 + 0, after 15,20,20,25 + 0
+
+stdout | tests/men.storycash.test.ts > the bridge's two halves alone (no flight played) > C10.05 lands on the table target and can be sought, rough
+MEASURED C10.05 rough touch steps 14 miss mm 0.00017524190039276208 largest step mm 38.43312694321737 at 252 idle:-:- lean in:C10.05:cash idle:C10.05:cash
+
+ ✓ |unit| tests/men.storycash.test.ts > the bridge's two halves alone (no flight played) > a roll's worth, the table's half given the game's word by hand: the roll itself is the man's, in his hand, no loose stack of the player's moves, the pot is not touched 99ms
+ ✓ |unit| tests/men.storycash.test.ts > the bridge's two halves alone (no flight played) > the thrown stack is at rest in Vince's pile before the next ante; his hand has already let go 0ms
+ ✓ |unit| tests/men.storycash.test.ts > the bridge's two halves alone (no flight played) > C10.05 lands on the table target and can be sought, rough 590ms
+stdout | tests/men.storycash.test.ts > the bridge's two halves alone (no flight played) > C10.05 lands on the table target and can be sought, film
+MEASURED C10.05 film touch steps 14 miss mm 0.00017524190039276208 largest step mm 38.43312694321737 at 252 idle:-:- lean in:C10.05:cash idle:C10.05:cash
+
+ ✓ |unit| tests/men.storycash.test.ts > the bridge's two halves alone (no flight played) > C10.05 lands on the table target and can be sought, film 701ms
+stdout | tests/B16232/catch.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/B16232/catch.test.ts > stack to Vince: only the confirmed catch sounds
+{"kind":"stack","target":"Vince","from":30,"held":59,"released":140,"hits":[140],"spends":[141],"catches":[142],"point":[-0.499,0.94,0],"landed":260,"owner":"Vince","until":530,"rows":[{"tick":142,"action":"play","id":"catch.palm","kind":"sound","at":[-0.499,0.94,0],"source":"stack","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+ ✓ |unit| tests/B16232/catch.test.ts > stack to Vince: only the confirmed catch sounds 1773ms
+stdout | tests/B16232/catch.test.ts > roll to Vince: only the confirmed catch sounds
+{"kind":"roll","target":"Vince","from":30,"held":58,"released":140,"hits":[140],"spends":[141],"catches":[142],"point":[-0.499,0.94,0],"landed":322,"owner":"Vince","until":530,"rows":[{"tick":142,"action":"play","id":"catch.palm","kind":"sound","at":[-0.499,0.94,0],"source":"roll","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+ ✓ |unit| tests/B16232/catch.test.ts > roll to Vince: only the confirmed catch sounds 1150ms
+stdout | tests/B16232/catch.test.ts > roll to Sal: only the confirmed catch sounds
+{"kind":"roll","target":"Sal","from":30,"held":58,"released":180,"hits":[180],"spends":[181],"catches":[182],"point":[0,0.94,-0.499],"landed":362,"owner":"Sal","until":530,"rows":[{"tick":182,"action":"play","id":"catch.palm","kind":"sound","at":[0,0.94,-0.499],"source":"roll","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+ ✓ |unit| tests/B16232/catch.test.ts > roll to Sal: only the confirmed catch sounds 996ms
+stdout | tests/B16232/catch.test.ts > roll to Donnie: only the confirmed catch sounds
+{"kind":"roll","target":"Donnie","from":30,"held":58,"released":174,"hits":[174],"spends":[175],"catches":[176],"point":[0.497,0.94,0],"landed":356,"owner":"Donnie","until":530,"rows":[{"tick":176,"action":"play","id":"catch.palm","kind":"sound","at":[0.497,0.94,0],"source":"roll","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+ ✓ |unit| tests/B16232/catch.test.ts > roll to Donnie: only the confirmed catch sounds 917ms
+stdout | tests/B16232/catch.test.ts > roll to miss: only the confirmed catch sounds
+{"kind":"roll","target":"miss","from":30,"held":58,"released":165,"hits":[],"spends":[],"catches":[],"landed":193,"owner":"You","until":530,"rows":[]}
+
+ ✓ |unit| tests/B16232/catch.test.ts > roll to miss: only the confirmed catch sounds 1003ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B206, the plan: every row of the game's own is played today (file and line) or has one entry of src/sound/plan.json, and none has both
+AssertionError: expected '# What plays each sound of the game\'…' to be '# What plays each sound of the game\'…' // Object.is equality
+
+- Expected
++ Received
+
+@@ -66,11 +66,11 @@
+  | bottle.smash | drinks | src/sound/things.ts:907 (a line of ACTIVITY_SOUNDS; stepActivities hands it to `sounding` on the tick a unit says the action `bottle.smash` (src/scenes/table/things.ts:1602)) | plays today | src/scenes/table/things.ts:1602; src/sound/loader.ts:327; src/sound/things.ts:906 | where the bottle lands; the whiskey bottle breaks on the floor or a wall |  |  |
+  | glass.smash | drinks | src/sound/things.ts:905 (a line of ACTIVITY_SOUNDS; stepActivities hands it to `sounding` on the tick a unit says the action `glass.smash` (src/scenes/table/things.ts:1602)) | plays today | src/scenes/table/things.ts:1602; src/sound/loader.ts:326 | where the glass lands; a tumbler breaks |  |  |
+  | beer.smash | drinks | src/sound/things.ts:906 (a line of ACTIVITY_SOUNDS; stepActivities hands it to `sounding` on the tick a unit says the action `bottle.smash` (src/scenes/table/things.ts:1602)); src/sound/things.ts:908 (a line of ACTIVITY_SOUNDS; stepActivities hands it to `sounding` on the tick a unit says the action `beer.smash` (src/scenes/table/things.ts:1602)) | plays today | src/scenes/table/things.ts:1602; src/sound/loader.ts:328 | where the bottle lands; a beer bottle breaks |  |  |
+  | glass.bounce | drinks | src/sound/things.ts:107 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/sound/loader.ts:290 | where the glass lands; a tumbler lands without breaking |  |  |
+  | liquid.thrown | drinks | src/shop/items.ts:310 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | plays today | src/shop/hears.ts:85; src/shop/hears.ts:295; src/sound/loader.ts:269 | the man it lands on; a drink is thrown in a man's face |  |  |
+- | liquid.poured | drinks | src/shop/items.ts:295 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:321 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | plays today | src/shop/hears.ts:1651; src/shop/system.ts:1313; src/sound/loader.ts:270 | the man it lands on; a drink is poured slowly over a man |  |  |
++ | liquid.poured | drinks | src/shop/items.ts:295 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:321 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | plays today | src/shop/hears.ts:1651; src/shop/system.ts:1317; src/sound/loader.ts:270 | the man it lands on; a drink is poured slowly over a man |  |  |
+  | lighter.open | fire | src/sound/things.ts:923 (a line of ACTIVITY_SOUNDS; stepActivities hands it to `sounding` on the tick a unit says the action `lighter.open` (src/shop/engine.ts:971)) | plays today | src/shop/engine.ts:971; src/sound/loader.ts:336 | the lighter; the lid flips open |  |  |
+  | lighter.strike | fire | src/sound/things.ts:330 (`sounding`) | plays today | src/sound/loader.ts:303 | the lighter; the wheel is struck and the flame catches |  |  |
+  | lighter.miss | fire | src/sound/things.ts:924 (a line of ACTIVITY_SOUNDS; stepActivities hands it to `sounding` on the tick a unit says the action `lighter.miss` (src/shop/engine.ts:971)) | plays today | src/shop/engine.ts:971; src/sound/loader.ts:339 | the lighter; the wheel is struck and nothing catches |  |  |
+  | lighter.flame | fire | src/sound/things.ts:337 (`sounding`) | plays today | src/sound/loader.ts:304; src/sound/things.ts:311 | the flame; while the lighter burns; very quiet |  |  |
+  | lighter.close | fire | src/sound/things.ts:343 (`sounding`) | plays today | src/sound/loader.ts:305 | the lighter; the lid snaps shut |  |  |
+@@ -83,11 +83,11 @@
+  | peanut.crunch | small | src/sound/things.ts:93 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/sound/loader.ts:282 | the player's own mouth; the player eats a peanut |  |  |
+  | peanut.head | small | src/sound/peanut.ts:57 (`sounding`) | plays today | src/sound/loader.ts:307; src/sound/peanut.ts:32 | the man's head; a peanut hits a bald head |  |  |
+  | peanut.leather | small | src/sound/peanut.ts:57 (`sounding`); src/sound/peanutman.ts:99 (`sounding`) | plays today | src/sound/loader.ts:308; src/sound/peanut.ts:33 | the man's jacket; a peanut hits a leather or satin jacket |  |  |
+  | peanut.plop | small | src/sound/things.ts:94 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/sound/loader.ts:283 | Sal's glass; a peanut lands in a glass of whiskey |  |  |
+  | peanut.ashtray | small | src/sound/things.ts:95 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/sound/loader.ts:284 | the ashtray; a peanut lands in the ashtray |  |  |
+- | peanut.land | small | src/shop/items.ts:190 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:344 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/temper.ts:280 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/temper.ts:342 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/sound/peanutman.ts:94 (`sounding`); src/sound/things.ts:96 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/shop/system.ts:1154; src/shop/system.ts:1438; src/sound/loader.ts:285; src/sound/peanutman.ts:67; src/sound/peanutman.ts:90; src/sound/peanutman.ts:92; src/sound/peanutman.ts:93 | where it lands; a peanut lands on the felt or the floor |  |  |
++ | peanut.land | small | src/shop/items.ts:190 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:344 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/temper.ts:280 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/temper.ts:342 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/sound/peanutman.ts:94 (`sounding`); src/sound/things.ts:96 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/shop/system.ts:1158; src/shop/system.ts:1442; src/sound/loader.ts:285; src/sound/peanutman.ts:67; src/sound/peanutman.ts:90; src/sound/peanutman.ts:92; src/sound/peanutman.ts:93 | where it lands; a peanut lands on the felt or the floor |  |  |
+  | dice.roll | small | src/sound/things.ts:98 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/core/activity.ts:77; src/sound/loader.ts:286; src/talk/facts.ts:75; src/talk/list.ts:53; src/talk/triggers.ts:392 | the dice; two dice rolled on the felt |  |  |
+  | dice.shake | small | src/sound/things.ts:858 (`sounding`) | plays today | src/sound/loader.ts:315 | the player's closed hand; dice shaken in the hand |  |  |
+  | dice.floor | small | src/sound/things.ts:99 (a row of THING_SOUNDS; stepThings hands it to `sounding` on the tick the table says the thing landed, hit, tipped or was eaten) | plays today | src/sound/loader.ts:287 | the die on the floor; a die leaves the table |  |  |
+  | lamp.chain | small | src/scenes/room/room.ts:305 (`addSound`) | plays today | src/scenes/room/room.ts:24; src/scenes/room/room.ts:42; src/scenes/room/room.ts:44; src/sound/loader.ts:212 | the lamp chain; the lamp chain is pulled |  |  |
+  | lamp.swing | small | src/scenes/room/room.ts:327 (`addSound`); src/scenes/room/room.ts:385 (`addSound`); src/scenes/room/room.ts:419 (`addSound`) | plays today | src/scenes/room/room.ts:25; src/sound/loader.ts:217 | the lamp chain and shade; after a pull, the chain swings |  |  |
+@@ -106,11 +106,11 @@
+  | hit.slap | hands | src/shop/items.ts:154 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/temper.ts:339 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | plays today | src/shop/returns.ts:34; src/sound/loader.ts:262 | the man's cheek; the player slaps a man |  |  |
+  | hit.pat | hands | src/shop/items.ts:163 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/temper.ts:340 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | plays today | src/shop/engine.ts:842; src/shop/engine.ts:2071; src/shop/returns.ts:35; src/sound/loader.ts:263 | the man's shoulder or chest; the player pokes or pats a man through his jacket |  |  |
+  | hit.head_pat | hands | src/shop/items.ts:172 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | plays today | src/sound/loader.ts:264 | Sal's head; the player pats or rubs Sal's bald head |  |  |
+  | hit.body | hands | src/shop/items.ts:194 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:203 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:329 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:400 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | plays today | src/sound/loader.ts:265 | the man it hits; a thrown glass, lighter or set of keys bounces off a man |  |  |
+  | hair.ruffle | hands | src/shop/items.ts:169 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:176 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | plays today | src/sound/loader.ts:266 | the man's hair; the player messes up Donnie's or Vince's hair |  |  |
+- | catch.palm | hands | src/shop/items.ts:203 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:367 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:389 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | plays today | src/sound/loader.ts:267 | the man's hand; a man catches what was thrown |  |  |
++ | catch.palm | hands | src/shop/items.ts:203 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:367 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/items.ts:389 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)); src/shop/system.ts:1458 (a hook pushed to the shop's `sounds`; ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:2083)) | plays today | src/sound/loader.ts:267 | the man's hand; a man catches what was thrown |  |  |
+
+  ## The rows that say UNKNOWN
+
+  none
+
+
+ ❯ tests/livesound.played.test.ts:200:27
+    198|     }
+    199|     // The file on disk is what the tool writes with the plan, and no …
+    200|     expect(playedText(t)).toBe(file);
+       |                           ^
+    201|     for (const row of tableRows) if (row[7]) expect(row[3], row[0]).to…
+    202|     for (const row of tableRows) if (row[3] === "plays today") expect(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 45 passed (46)
+   Start at  10:51:40
+   Duration  40.08s (transform 3.91s, setup 0ms, import 8.71s, tests 30.73s, environment 0ms)
+
+vitest=1
+15
+free=10008883200
+sound:played: src/sound/PLAYED.md is NOT what the tool writes now. Run npm run sound:played.
+played=1
+15
+free=10008883200
+sound:played --shop-music: src/sound/PLAYED-SHOP-MUSIC.md is NOT what the tool writes now. Run npm run sound:played -- --shop-music.
+shop_music=1
+
+real	0m46.602s
+user	1m4.936s
+sys	0m2.829s

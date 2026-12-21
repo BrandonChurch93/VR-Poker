@@ -1,0 +1,297 @@
+15
+free=10009026560
+
+ RUN  v4.1.12 <repo>
+
+stdout | tests/B16232/catch.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/B16232/catch.test.ts > stack to Vince: only the confirmed catch sounds
+{"kind":"stack","target":"Vince","from":30,"held":59,"released":140,"hits":[140],"spends":[141],"catches":[142],"point":[-0.499,0.94,0],"landed":260,"owner":"Vince","until":530,"rows":[]}
+
+stdout | tests/B16232/catch.test.ts > roll to Vince: only the confirmed catch sounds
+{"kind":"roll","target":"Vince","from":30,"held":58,"released":140,"hits":[140],"spends":[141],"catches":[142],"point":[-0.499,0.94,0],"landed":322,"owner":"Vince","until":530,"rows":[]}
+
+ × |unit| tests/B16232/catch.test.ts > stack to Vince: only the confirmed catch sounds 1951ms
+   → Expected values to be strictly deep-equal:
++ actual - expected
+
++ []
+- [
+-   [
+-     'play',
+-     142,
+-     'stack',
+-     [
+-       -0.499,
+-       0.94,
+-       0
+-     ],
+-     false
+-   ]
+- ]
+stdout | tests/B16232/catch.test.ts > roll to Sal: only the confirmed catch sounds
+{"kind":"roll","target":"Sal","from":30,"held":58,"released":180,"hits":[180],"spends":[181],"catches":[182],"point":[0,0.94,-0.499],"landed":362,"owner":"Sal","until":530,"rows":[]}
+
+ × |unit| tests/B16232/catch.test.ts > roll to Vince: only the confirmed catch sounds 1072ms
+   → Expected values to be strictly deep-equal:
++ actual - expected
+
++ []
+- [
+-   [
+-     'play',
+-     142,
+-     'roll',
+-     [
+-       -0.499,
+-       0.94,
+-       0
+-     ],
+-     false
+-   ]
+- ]
+stdout | tests/B16232/catch.test.ts > roll to Donnie: only the confirmed catch sounds
+{"kind":"roll","target":"Donnie","from":30,"held":58,"released":174,"hits":[174],"spends":[175],"catches":[176],"point":[0.497,0.94,0],"landed":356,"owner":"Donnie","until":530,"rows":[]}
+
+ × |unit| tests/B16232/catch.test.ts > roll to Sal: only the confirmed catch sounds 1052ms
+   → Expected values to be strictly deep-equal:
++ actual - expected
+
++ []
+- [
+-   [
+-     'play',
+-     182,
+-     'roll',
+-     [
+-       0,
+-       0.94,
+-       -0.499
+-     ],
+-     false
+-   ]
+- ]
+stdout | tests/B16232/catch.test.ts > roll to miss: only the confirmed catch sounds
+{"kind":"roll","target":"miss","from":30,"held":58,"released":165,"hits":[],"spends":[],"catches":[],"landed":193,"owner":"You","until":530,"rows":[]}
+
+ × |unit| tests/B16232/catch.test.ts > roll to Donnie: only the confirmed catch sounds 938ms
+   → Expected values to be strictly deep-equal:
++ actual - expected
+
++ []
+- [
+-   [
+-     'play',
+-     176,
+-     'roll',
+-     [
+-       0.497,
+-       0.94,
+-       0
+-     ],
+-     false
+-   ]
+- ]
+ ✓ |unit| tests/B16232/catch.test.ts > roll to miss: only the confirmed catch sounds 886ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16232/catch.test.ts > stack to Vince: only the confirmed catch sounds
+AssertionError: Expected values to be strictly deep-equal:
++ actual - expected
+
++ []
+- [
+-   [
+-     'play',
+-     142,
+-     'stack',
+-     [
+-       -0.499,
+-       0.94,
+-       0
+-     ],
+-     false
+-   ]
+- ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "play",
+-     142,
+-     "stack",
+-     [
+-       -0.499,
+-       0.94,
+-       0,
+-     ],
+-     false,
+-   ],
+- ]
++ []
+
+ ❯ tests/B16232/catch.test.ts:82:10
+     80|   assert(landed > catches[0]);
+     81|   assert.equal(t.owner,target);
+     82|   assert.deepEqual(rows.map(e => [e.action,e.tick,e.source,e.at,e.loop…
+       |          ^
+     83| });
+     84|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |unit| tests/B16232/catch.test.ts > roll to Vince: only the confirmed catch sounds
+AssertionError: Expected values to be strictly deep-equal:
++ actual - expected
+
++ []
+- [
+-   [
+-     'play',
+-     142,
+-     'roll',
+-     [
+-       -0.499,
+-       0.94,
+-       0
+-     ],
+-     false
+-   ]
+- ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "play",
+-     142,
+-     "roll",
+-     [
+-       -0.499,
+-       0.94,
+-       0,
+-     ],
+-     false,
+-   ],
+- ]
++ []
+
+ ❯ tests/B16232/catch.test.ts:82:10
+     80|   assert(landed > catches[0]);
+     81|   assert.equal(t.owner,target);
+     82|   assert.deepEqual(rows.map(e => [e.action,e.tick,e.source,e.at,e.loop…
+       |          ^
+     83| });
+     84|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |unit| tests/B16232/catch.test.ts > roll to Sal: only the confirmed catch sounds
+AssertionError: Expected values to be strictly deep-equal:
++ actual - expected
+
++ []
+- [
+-   [
+-     'play',
+-     182,
+-     'roll',
+-     [
+-       0,
+-       0.94,
+-       -0.499
+-     ],
+-     false
+-   ]
+- ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "play",
+-     182,
+-     "roll",
+-     [
+-       0,
+-       0.94,
+-       -0.499,
+-     ],
+-     false,
+-   ],
+- ]
++ []
+
+ ❯ tests/B16232/catch.test.ts:82:10
+     80|   assert(landed > catches[0]);
+     81|   assert.equal(t.owner,target);
+     82|   assert.deepEqual(rows.map(e => [e.action,e.tick,e.source,e.at,e.loop…
+       |          ^
+     83| });
+     84|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |unit| tests/B16232/catch.test.ts > roll to Donnie: only the confirmed catch sounds
+AssertionError: Expected values to be strictly deep-equal:
++ actual - expected
+
++ []
+- [
+-   [
+-     'play',
+-     176,
+-     'roll',
+-     [
+-       0.497,
+-       0.94,
+-       0
+-     ],
+-     false
+-   ]
+- ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "play",
+-     176,
+-     "roll",
+-     [
+-       0.497,
+-       0.94,
+-       0,
+-     ],
+-     false,
+-   ],
+- ]
++ []
+
+ ❯ tests/B16232/catch.test.ts:82:10
+     80|   assert(landed > catches[0]);
+     81|   assert.equal(t.owner,target);
+     82|   assert.deepEqual(rows.map(e => [e.action,e.tick,e.source,e.at,e.loop…
+       |          ^
+     83| });
+     84|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+   Start at  10:51:06
+   Duration  10.45s (transform 3.48s, setup 0ms, import 4.33s, tests 5.94s, environment 0ms)
+
+
+real	0m13.028s
+user	0m17.237s
+sys	0m1.547s
