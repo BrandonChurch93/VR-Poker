@@ -9,7 +9,7 @@ import { resetPackCaches } from "../../src/core/packs";
 import { emptyWorld } from "../../src/core/world";
 import { actFileOf, forgetActFiles, giveActFile } from "../../src/faces/acts";
 import { faceAt } from "../../src/faces/face";
-import { gestureMouth } from "../../src/faces/gesture-pulse";
+import { gestureMouth, gesturePairReady } from "../../src/faces/gesture-pulse";
 import { readPerformance } from "../../src/faces/performance";
 import { beginDeferredFaces, deferFaces, facesButtonReady, loadFaceIndex, loadPerformances,
   type Performances } from "../../src/faces/store";
@@ -103,7 +103,7 @@ async function trace(mode: Mode, lines: Performances, stepped: boolean) {
   w.men.Donnie.headDrawn = { p: point, q: [0, 0, 0, 1], halfM: [.1, .1, .1], radiusM: .1, mouth: point };
   const audio = mode === "immediate" || mode === "delayed" ? new FakeAudio() : null;
   const ready = () => mode === "immediate" || w.tick >= first + 2;
-  const g = audio ? liveGestures(manifest, config, ready, [accepted]) : undefined;
+  const g = audio ? liveGestures(manifest, config, key => gesturePairReady(key) && ready(), [accepted]) : undefined;
   const player = audio && createPlayer({ audio, config, clock: clockNumbers(config), canResumeBed: () => true,
     loader: { pieces: key => manifest.items[key]?.pieces ?? [], fileState: () => "loaded",
       buffer: key => key === id && ready() ? new FakeBuffer(1, 19200, 48000) : undefined,
@@ -138,9 +138,11 @@ it.each([false, true])("same whole faces across capture, immediate/delayed decod
   const asks = pack(compact);
   const offline = await preload(false);
   expect(offline.get(alias)?.id).toBe(alias);
+  expect(gesturePairReady(id)).toBe(true);
   resetPackCaches();
   const desktop = await preload(true);
   expect(desktop.get(alias)?.id).toBe(alias);
+  expect(gesturePairReady(id)).toBe(true);
   expect(asks.every(url => url.includes("/packs/") && !url.includes("audio"))).toBe(true);
   const before = asks.slice();
   for (const stepped of [true, false]) {
@@ -155,6 +157,7 @@ it("a missing pulse does not prevent a compact start or replace the canonical si
   pack(true, true);
   const lines = await preload(true);
   expect(lines.get(alias)).toBeNull();
+  expect(gesturePairReady(id)).toBe(false);
   expect(lines.get(id)).toBe(actFileOf(id));
   const w = emptyWorld(config, 16830, "capture");
   w.men.Donnie.witness = { id, since: first };
@@ -163,6 +166,37 @@ it("a missing pulse does not prevent a compact start or replace the canonical si
     const base = faceAt({ man: "Donnie", world: w, tick: w.tick, config });
     expect(gestureMouth(w, w.tick, base, config, lines)).toBe(base);
   }
+});
+
+it("an unavailable pair at onset cannot sound halfway through, or inherit another generation's readiness", async () => {
+  pack(false);
+  const lines = await preload(true);
+  expect(gesturePairReady(id)).toBe(true);
+  deferFaces(true);
+  expect(gesturePairReady(id)).toBe(false);
+  const w = emptyWorld(config, 16830, "live");
+  w.ui.screen = "seated";
+  w.game.started = true;
+  w.men.Donnie.headDrawn = { mouth: [0, 1, 0], p: [0, 1, 0], q: [0, 0, 0, 1], halfM: [.1, .1, .1], radiusM: .1 };
+  const loaded = vi.fn(() => true);
+  const g = liveGestures(manifest, config, key => gesturePairReady(key) && loaded(), [accepted])!;
+  w.tick = first - 1;
+  expect(g.read(w, true)).toBeUndefined();
+  w.men.Donnie.witness = { id, since: first };
+  w.tick++;
+  expect(g.read(w, true)).toBeUndefined();
+  await preload(true);
+  expect(gesturePairReady(id)).toBe(true);
+  expect(g.read(w, true)).toBeUndefined();
+  w.tick++;
+  expect(g.read(w, true)).toBeUndefined();
+  expect(loaded).not.toHaveBeenCalled();
+  w.tick++;
+  w.men.Donnie.witness = { id, since: w.tick };
+  expect(g.read(w, true)?.id).toBe(id);
+  expect(loaded).toHaveBeenCalledTimes(1);
+  giveActFile(lines.get(id));
+  expect(gesturePairReady(id)).toBe(false);
 });
 
 it("refuses a near digest, duplicate, invalid speaker, stale clock and interrupted gesture", async () => {

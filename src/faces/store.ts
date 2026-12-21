@@ -3,6 +3,7 @@
 // read, is kept as null: it then plays with a resting mouth (CONTRACT, section 5).
 import { giveActFile } from "./acts";
 import { gestureOwners } from "./gesture-cue";
+import { installGesturePairs } from "./gesture-pulse";
 import { sound } from "../sound";
 import { loadRank } from "../sound/loader";
 import { getFacesLaterPack, getFacesPack, needsPacks } from "../core/packs";
@@ -112,6 +113,7 @@ let deferredNightRetryFn: (() => Promise<void>) | null = null;
 let deferredNightRetryInFlight: Promise<void> | null = null;
 
 export const deferFaces = (on: boolean): void => {
+  installGesturePairs();
   facesDeferred = on;
   deferredUrl = null;
   deferredIndex = null;
@@ -257,6 +259,7 @@ export const beginDeferredFaces = (): Promise<void> => {
       failButton();
       return;
     }
+    installGesturePairs(held);
     finishButton();
     await loadNightOnce(loadNightBatch);
   })();
@@ -377,6 +380,7 @@ export const loadPerformances = async (options: {
   if ("manifest" in options) perfOpts.manifest = options.manifest;
   if ("set" in options) perfOpts.set = options.set;
   await Promise.all([...new Set(options.ids)].map(async (id) => held.set(id, await loadPerformance(options.url, id, perfOpts))));
+  installGesturePairs(held);
   return {
     get: (id) => (id ? (held.get(id) ?? null) : null),
     missing: [...held.entries()].filter(([, p]) => p === null).map(([id]) => id),

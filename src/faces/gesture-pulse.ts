@@ -1,5 +1,6 @@
 import type { ShowcaseConfig } from "../core/config";
 import { gestureAliases } from "../sound/gesture-approval";
+import { actFileOf } from "./acts";
 import { gesturesAtTick } from "./gesture-cue";
 import { isMouthShape } from "./names";
 import { valuesAt } from "./performance";
@@ -7,6 +8,25 @@ import { shownFrame } from "./step";
 import type { Face, FaceWorld, Performance } from "./types";
 
 const aliases = gestureAliases();
+
+// Audio may follow an already installed visual pair, never the reverse.
+// A fresh canonical file cannot inherit readiness from an earlier pack.
+const ready = new Map<string, Performance>();
+export function installGesturePairs(rows?: ReadonlyMap<string, Performance | null>) {
+  if (!rows) return ready.clear();
+  for (const [id, alias] of aliases) {
+    if (!rows.has(id) && !rows.has(alias)) continue; // another man's bundle
+    const act = rows.get(id), pulse = rows.get(alias);
+    if (act?.silent && act.id === id && pulse?.id === alias && pulse.man === act.man &&
+        !pulse.silent && pulse.timing.from === "pulses" && !pulse.words.length) ready.set(id, act);
+    else ready.delete(id);
+  }
+}
+
+export function gesturePairReady(id: string): boolean {
+  const act = ready.get(id);
+  return !!act && actFileOf(id) === act;
+}
 
 /** Read only the cut's baked mouth curves on the original act clock.
  * The same draw works without a player, on a seek, or in a capture. */
