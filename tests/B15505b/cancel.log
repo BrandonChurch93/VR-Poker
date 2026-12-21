@@ -1,0 +1,218 @@
+0.060 Tesla T4, 620.70.10
+1.053 verified 52b77fbad4d9870d5014a5d478f2f224e9cde55956d1a887a9ee223ae416e547
+1.053 {"stage":"launch-hardware-browser","sec":1.053}
+3.263 {"stage":"open-local-lobby","sec":3.263}
+6.064 ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)
+6.064 {"stage":"wait-engine","sec":6.064}
+18.473 {"stage":"wait-visible","sec":18.473}
+19.674 {"stage":"wait-actionable","sec":19.674,"enabled":false,"busy":"true","width":220}
+19.876 {"stage":"actionable","sec":19.876,"enabled":true,"busy":"false","width":220}
+/root/job.py:66: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+23.666 committed opening
+23.673 {"stage":"click:first-seat","sec":23.673}
+24.187 {"stage":"frame:seated","sec":24.187,"tick":18,"step":1,"actor":"Sal","what":"start_hand","pot":0,"dollars":{"Donnie":200,"You":200,"Vince":200,"Sal":200},"sum":800,"night":1,"hand":0,"reason":null,"over":false,"seated":true,"watch":false,"help":false,"hold":null}
+24.319 seated: tick 18, balances checked 19
+/root/job.py:66: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+27.495 committed seated
+27.495 first frame passed
+84.195 {"stage":"down:KeyA","sec":84.195,"tick":3612,"step":5,"actor":"You","what":"ante","pot":30,"dollars":{"Donnie":190,"You":200,"Vince":190,"Sal":190},"sum":800,"night":1,"hand":1,"reason":null,"over":false,"seated":true,"watch":false,"help":false,"hold":null}
+84.325 {"stage":"up:KeyA","sec":84.325,"tick":3619,"step":6,"actor":"Sal","what":"shuffle","pot":40,"dollars":{"Donnie":190,"You":190,"Vince":190,"Sal":190},"sum":800,"night":1,"hand":1,"reason":null,"over":false,"seated":true,"watch":false,"help":false,"hold":null}
+84.358 {"stage":"frame:ante","sec":84.358,"tick":3622,"step":6,"actor":"Sal","what":"shuffle","pot":40,"dollars":{"Donnie":190,"You":190,"Vince":190,"Sal":190},"sum":800,"night":1,"hand":1,"reason":null,"over":false,"seated":true,"watch":false,"help":false,"hold":null}
+84.454 ante: tick 3622, balances checked 5766
+/root/job.py:66: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+87.830 committed ante
+99.542 {"stage":"down:Space","sec":99.542,"tick":4532,"step":11,"actor":"You","what":"turn","pot":40,"dollars":{"Donnie":190,"You":190,"Vince":190,"Sal":190},"sum":800,"night":1,"hand":1,"reason":null,"over":false,"seated":true,"watch":false,"help":false,"hold":null}
+99.714 {"stage":"up:Space","sec":99.714,"tick":4538,"step":11,"actor":"You","what":"turn","pot":40,"dollars":{"Donnie":190,"You":190,"Vince":190,"Sal":190},"sum":800,"night":1,"hand":1,"reason":null,"over":false,"seated":true,"watch":false,"help":false,"hold":null}
+99.740 {"stage":"frame:check","sec":99.74,"tick":4543,"step":11,"actor":"You","what":"turn","pot":40,"dollars":{"Donnie":190,"You":190,"Vince":190,"Sal":190},"sum":800,"night":1,"hand":1,"reason":null,"over":false,"seated":true,"watch":false,"help":false,"hold":null}
+99.900 check: tick 4543, balances checked 7077
+/root/job.py:66: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+103.052 committed check
+111.211 {"stage":"down:Digit2","sec":111.211,"tick":5228,"step":16,"actor":"You","what":"draw","pot":40,"dollars":{"Donnie":190,"You":190,"Vince":190,"Sal":190},"sum":800,"night":1,"hand":1,"reason":null,"over":false,"seated":true,"watch":false,"help":false,"hold":null}
+111.360 {"stage":"up:Digit2","sec":111.36,"tick":5237,"step":16,"actor":"You","what":"draw","pot":40,"dollars":{"Donnie":190,"You":190,"Vince":190,"Sal":190},"sum":800,"night":1,"hand":1,"reason":null,"over":false,"seated":true,"watch":false,"help":false,"hold":null}
+111.576 {"stage":"down:Digit4","sec":111.576,"tick":5250,"step":16,"actor":"You","what":"draw","pot":40,"dollars":{"Donnie":190,"You":190,"Vince":190,"Sal":190},"sum":800,"night":1,"hand":1,"reason":null,"over":false,"seated":true,"watch":false,"help":false,"hold":null}
+111.710 {"stage":"up:Digit4","sec":111.71,"tick":5258,"step":16,"actor":"You","what":"draw","pot":40,"dollars":{"Donnie":190,"You":190,"Vince":190,"Sal":190},"sum":800,"night":1,"hand":1,"reason":null,"over":false,"seated":true,"watch":false,"help":false,"hold":null}
+112.043 {"stage":"frame:marked","sec":112.043,"tick":5278,"step":16,"actor":"You","what":"draw","pot":40,"dollars":{"Donnie":190,"You":190,"Vince":190,"Sal":190},"sum":800,"night":1,"hand":1,"reason":null,"over":false,"seated":true,"watch":false,"help":false,"hold":null}
+112.150 marked: tick 5278, balances checked 8075
+/root/job.py:66: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+115.362 committed marked
+115.374 {"stage":"down:KeyD","sec":115.374,"tick":5478,"step":16,"actor":"You","what":"draw","pot":40,"dollars":{"Donnie":190,"You":190,"Vince":190,"Sal":190},"sum":800,"night":1,"hand":1,"reason":null,"over":false,"seated":true,"watch":false,"help":false,"hold":null}
+115.552 {"stage":"up:KeyD","sec":115.552,"tick":5486,"step":17,"actor":"Vince","what":"draw","pot":40,"dollars":{"Donnie":190,"You":190,"Vince":190,"Sal":190},"sum":800,"night":1,"hand":1,"reason":null,"over":false,"seated":true,"watch":false,"help":false,"hold":null}
+121.184 {"stage":"frame:exchanged","sec":121.184,"tick":5826,"step":19,"actor":"Sal","what":"open_round","pot":40,"dollars":{"Donnie":190,"You":190,"Vince":190,"Sal":190},"sum":800,"night":1,"hand":1,"reason":null,"over":false,"seated":true,"watch":false,"help":false,"hold":null}
+121.305 exchanged: tick 5826, balances checked 8824
+/root/job.py:66: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+124.556 committed exchanged
+129.726 {"stage":"down:KeyA","sec":129.726,"tick":6339,"step":21,"actor":"You","what":"turn","pot":60,"dollars":{"Donnie":170,"You":190,"Vince":190,"Sal":190},"sum":800,"night":1,"hand":1,"reason":null,"over":false,"seated":true,"watch":false,"help":false,"hold":null}
+129.916 {"stage":"up:KeyA","sec":129.916,"tick":6349,"step":22,"actor":"Vince","what":"turn","pot":80,"dollars":{"Donnie":170,"You":170,"Vince":190,"Sal":190},"sum":800,"night":1,"hand":1,"reason":null,"over":false,"seated":true,"watch":false,"help":false,"hold":null}
+129.933 {"stage":"frame:call","sec":129.933,"tick":6351,"step":22,"actor":"Vince","what":"turn","pot":80,"dollars":{"Donnie":170,"You":170,"Vince":190,"Sal":190},"sum":800,"night":1,"hand":1,"reason":null,"over":false,"seated":true,"watch":false,"help":false,"hold":null}
+130.071 call: tick 6351, balances checked 9514
+/root/job.py:66: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+134.566 committed call
+142.135 {"stage":"frame:showdown","sec":142.135,"tick":7080,"step":26,"actor":"You","what":"show","pot":100,"dollars":{"Donnie":170,"You":170,"Vince":190,"Sal":170},"sum":800,"night":1,"hand":1,"reason":null,"over":false,"seated":true,"watch":false,"help":false,"hold":null}
+142.305 showdown: tick 7080, balances checked 10490
+/root/job.py:66: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+145.664 committed showdown
+146.360 {"stage":"down:KeyS","sec":146.36,"tick":7335,"step":26,"actor":"You","what":"show","pot":100,"dollars":{"Donnie":170,"You":170,"Vince":190,"Sal":170},"sum":800,"night":1,"hand":1,"reason":null,"over":false,"seated":true,"watch":false,"help":false,"hold":null}
+146.503 {"stage":"up:KeyS","sec":146.503,"tick":7343,"step":27,"actor":"Sal","what":"show","pot":100,"dollars":{"Donnie":170,"You":170,"Vince":190,"Sal":170},"sum":800,"night":1,"hand":1,"reason":null,"over":false,"seated":true,"watch":false,"help":false,"hold":null}
+161.374 {"stage":"frame:payout","sec":161.374,"tick":8236,"step":30,"actor":"Sal","what":"end_hand","pot":0,"dollars":{"Donnie":170,"You":270,"Vince":190,"Sal":170},"sum":800,"night":1,"hand":1,"reason":null,"over":false,"seated":true,"watch":false,"help":false,"hold":null}
+161.510 payout: tick 8236, balances checked 12232
+/root/job.py:66: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+165.368 committed payout
+170.235 {"stage":"frame:next-ante","sec":170.235,"tick":8768,"step":35,"actor":"You","what":"ante","pot":30,"dollars":{"Donnie":160,"You":270,"Vince":180,"Sal":160},"sum":800,"night":1,"hand":2,"reason":null,"over":false,"seated":true,"watch":false,"help":false,"hold":null}
+170.330 next-ante: tick 8768, balances checked 12931
+/root/job.py:66: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+174.054 committed next-ante
+174.117 {"stage":"down:KeyW","sec":174.117,"tick":9000,"step":35,"actor":"You","what":"ante","pot":30,"dollars":{"Donnie":160,"You":270,"Vince":180,"Sal":160},"sum":800,"night":1,"hand":2,"reason":null,"over":false,"seated":true,"watch":false,"help":false,"hold":null}
+174.258 {"stage":"up:KeyW","sec":174.258,"tick":9009,"step":35,"actor":"You","what":"ante","pot":30,"dollars":{"Donnie":160,"You":270,"Vince":180,"Sal":160},"sum":800,"night":1,"hand":2,"reason":null,"over":false,"seated":true,"watch":true,"help":false,"hold":null}
+175.040 {"stage":"frame:watch","sec":175.04,"tick":9056,"step":35,"actor":"You","what":"ante","pot":30,"dollars":{"Donnie":160,"You":270,"Vince":180,"Sal":160},"sum":800,"night":1,"hand":2,"reason":null,"over":false,"seated":true,"watch":true,"help":false,"hold":null}
+175.155 watch: tick 9056, balances checked 13245
+/root/job.py:66: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+179.176 committed watch
+179.186 {"stage":"down:KeyH","sec":179.186,"tick":9305,"step":35,"actor":"You","what":"ante","pot":30,"dollars":{"Donnie":160,"You":270,"Vince":180,"Sal":160},"sum":800,"night":1,"hand":2,"reason":null,"over":false,"seated":true,"watch":true,"help":false,"hold":null}
+179.325 {"stage":"up:KeyH","sec":179.325,"tick":9313,"step":35,"actor":"You","what":"ante","pot":30,"dollars":{"Donnie":160,"You":270,"Vince":180,"Sal":160},"sum":800,"night":1,"hand":2,"reason":null,"over":false,"seated":true,"watch":true,"help":false,"hold":null}
+181.074 {"stage":"frame:guide","sec":181.074,"tick":9409,"step":35,"actor":"You","what":"ante","pot":30,"dollars":{"Donnie":160,"You":270,"Vince":180,"Sal":160},"sum":800,"night":1,"hand":2,"reason":null,"over":false,"seated":true,"watch":true,"help":true,"hold":null}
+181.242 guide: tick 9409, balances checked 13629
+/root/job.py:66: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+185.179 committed guide
+185.185 {"stage":"down:KeyL","sec":185.185,"tick":9655,"step":35,"actor":"You","what":"ante","pot":30,"dollars":{"Donnie":160,"You":270,"Vince":180,"Sal":160},"sum":800,"night":1,"hand":2,"reason":null,"over":false,"seated":true,"watch":true,"help":true,"hold":null}
+186.443 {"stage":"frame:contact","sec":186.443,"tick":9711,"step":35,"actor":"You","what":"ante","pot":30,"dollars":{"Donnie":160,"You":270,"Vince":180,"Sal":160},"sum":800,"night":1,"hand":2,"reason":null,"over":false,"seated":true,"watch":true,"help":true,"hold":{"item":"leave","fromTick":9706}}
+186.757 contact: tick 9711, balances checked 13944
+/root/job.py:66: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+190.849 committed contact
+190.870 {"stage":"up:KeyL","sec":190.87,"tick":9920,"step":36,"actor":"Sal","what":"end_night","pot":30,"dollars":{"Donnie":160,"You":270,"Vince":180,"Sal":160},"sum":800,"night":1,"hand":2,"reason":"left","over":false,"seated":true,"watch":false,"help":false,"hold":null}
+190.874 {"stage":"frame:farewell","sec":190.874,"tick":9921,"step":36,"actor":"Sal","what":"end_night","pot":30,"dollars":{"Donnie":160,"You":270,"Vince":180,"Sal":160},"sum":800,"night":1,"hand":2,"reason":"left","over":false,"seated":true,"watch":false,"help":false,"hold":null}
+190.985 farewell: tick 9921, balances checked 14130
+/root/job.py:66: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+194.239 committed farewell
+205.002 205s inner watchdog
+207.674 committed error
+215.462 {"error":"205s inner watchdog","stage":"frame:farewell","at":[{"file":"job.py","line":366,"name":"visit","code":"lobby = wait(lambda s:s[\"over\"] and not s[\"seated\"] and s[\"sit\"], 35, \"Farewell or lobby incomplete\")"},{"file":"job.py","line":219,"name":"wait","code":"s = sample()"},{"file":"job.py","line":202,"name":"sample","code":"row = observer.evaluate(\"m=>m.sample()\")"}],"last":{"tick":10576,"ms":198510.80000000002,"mode":"live","seed":1987,"seated":true,"autoplay":false,"stage":"over","hand":2,"night":1,"step":37,"since":10541,"actor":null,"what":null,"owed":0,"swapped":null,"cards":[],"pot":30,"total":800,"dollars":{"Donnie":160,"You":270,"Vince":180,"Sal":160},"sum":800,"endedBy":null,"watch":false,"help":false,"hold":null,"hands":[null,null],"over":true,"nightOver":true,"reason":"left","screen":"over","sit":false,"loss":false},"errors":[]}
+218.733 committed error
+Task's current input(s) ["in-01MABE6HHQ8QZWP24F7Q3E5QGP:1797827806791-0"] cancelled because: Task's current input in-01MABE6HHQ8QZWP24F7Q3E5QGP:1797827806791-0 hit its timeout of 225s
+[modal-client] 2026-12-21T04:40:35+0000 Received a cancellation signal while processing input ('in-01MABE6HHQ8QZWP24F7Q3E5QGP:1797827806791-0',)
+[modal-client] 2026-12-21T04:40:35+0000 Successfully canceled input ('in-01MABE6HHQ8QZWP24F7Q3E5QGP:1797827806791-0',)
