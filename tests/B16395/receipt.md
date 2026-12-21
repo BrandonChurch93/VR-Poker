@@ -18,3 +18,18 @@ Cross-check sound/sounds.json loop kinds against actual play/stop code and src/s
 
 1. 300/600 seconds setup/read. During asset enumeration a lazy size read reported “error: RPC failed; HTTP 429 curl 22 The requested URL returned error: 429” and “fatal: expected 'packfile'”. No install; sparse exact-path checkout succeeded. setup.log includes base, manifest, hashes, storage. Only out/verified copies checked.
 2. 540/1080 seconds, 12:57:36–45 UTC. Raw red.log: vitest run tests/B16395/loops.test.ts --reporter=verbose; tsc --noEmit -p tests/B16395. Five setup failures, not product evidence. Both files remained waiting: one retry slot per delay (src/sound/loader.ts:164–170,728–755,1048–1066), only one file's worth of elapsed retry slots in this first harness. Narrow type graph excluded the heldBusiness augmentation in src/scenes/sal/puppet/system.ts. No change to the loader, player or game.
+3. 540/1080 seconds, 12:58:12–27 UTC, 9,641,558,016 / 9,641,545,728 available bytes before Vitest / tsc. Raw final.log: same Vitest command with two elapsed retries for each object through the shared slot, original assertions unchanged, request stamps added. Stock tsc --noEmit -p tsconfig.json exit 0. Keep tests/B16395/tsconfig.json as start 2 evidence only. Initial fixture and logs at 5a6b8f0875d13430159a0f75812aa363db10f533.
+
+## Final RED · two controls pass, three failures
+
+Both actions paid (60 total). Left spray.stream thing:bought.1 starts tick 1215, sprayStream.since 1215. Right ext.blast thing:bought.2 plays tick 1203, blast and blastSources since 1204. Failure stamps in modeled seconds [0,5,15] and [0,10,20]; both files failed before use. Tape hiss served only as an unrelated held transfer, not as an action. Duplicate persisted pageshow yielded waiting; with loader first each file succeeded on ask 4 at 25.0667 s (tick 1504). One decode each, no additional target want/demand after loading.
+
+| Tick 1505, spray then tank | Expected starts | Actual |
+|---|---|---|
+| Player sees waiting | 1,1 | 1,1 at offsets 1.316667 and 5.516667 s |
+| Loader completes first | 1,1 | 0,0 |
+| Release spray before completion | 0,1 | 0,0 |
+| Release tank while hidden before completion | 1,0 | 0,0 |
+| Stop both | 0,0 | 0,0 |
+
+src/sound/player.ts:607–616 retains failed loops. Stops remove keys (1177); canCome (986–990) accepts waiting or fetched, not loaded. The exception for already loaded rows (1457–1461) requires a bed. This explains why a player draw during loading works but a completed pair between draws is missed. No stale starts observed; the negative control does not establish sufficient protection for any proposed change. Other loop families were inspected, not played. No product edits or further starts.

@@ -59,11 +59,16 @@ async function rig() {
   const site = fakeSite(files), audio = new FakeAudio();
   const urls = targets.map(id => url("sfx/" + id)), release = site.hold(url("sfx/tape.hiss"));
   const asks = [0, 0], decodes = [0, 0];
+  const stamps: number[][] = [[], []];
   let now = 0;
   const sound = createSound({
     makeAudio: () => audio, now: () => now, log: () => {},
     async fetchBytes(path) {
       const i = urls.indexOf(path);
+      if (i >= 0) {
+        stamps[i].push(now);
+        console.info(JSON.stringify({ path, ask: asks[i] + 1, seconds: now, tick: w.tick }));
+      }
       if (i >= 0 && ++asks[i] <= LOAD_ASKS) throw new Error("interrupted");
       return site.fetchBytes(path);
     },
@@ -94,17 +99,21 @@ async function rig() {
   const states = () => targets.map(id => loader.fileState(id));
   const rows = (id: string) => w.sound.events.filter(r => r.id === id);
   const starts = (id: string) => audio.starts.filter(s => s.buffer === loader.buffer(id));
-  for (let i = 1; i < LOAD_ASKS; i++) {
+  // Two first asks, then one retry per elapsed slot across both files.
+  for (let i = 1; i <= targets.length * (LOAD_ASKS - 1); i++) {
     now = i * 5;
     loader.want(targets);
     await settle();
   }
+  console.info(JSON.stringify({ stamps, asks, states: states() }));
   expect(states()).toEqual(["failed", "failed"]);
   expect(asks).toEqual([LOAD_ASKS, LOAD_ASKS]);
   tick(false, false); draw();
   tick(false, true); draw(); // pull pin
   tick(false, false); draw();
   for (let t = 0; t < hz * 5; t++) { tick(true, true); draw(); }
+  console.info(JSON.stringify({ spray: w.shop.sprayStream, tank: w.shop.blast, sources: w.shop.blastSources,
+    paid: before - shop.availableDollars, tick: w.tick, rows: targets.map(rows), skipped: player.stats().skipped.filter(s => targets.includes(s.id)) }));
   expect(w.shop.sprayStream?.thing).toBe(held[0].id);
   expect(w.shop.blast?.until).toBeNull();
   targets.forEach((id, i) => {

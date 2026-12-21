@@ -1,0 +1,246 @@
+5a6b8f0875d13430159a0f75812aa363db10f533 6d3e25a301bb313d4f84d6ee566335b40be36b64
+ tests/B16395/loops.test.ts | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+b9e92c36996de311a4945db639730fefd42f955a069b6250ecc235169e389285  tests/B16395/loops.test.ts
+26542583f40edb08c0f2e0e94d8dc9980ca6dd57b7709e2a46772243ec5f8a8b  tsconfig.json
+Mon Dec 21 12:58:12 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 16486244352 9641558016  64% /
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/B16355[39m
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: player first
+[22m[39m{"path":"audio/opus/sfx/spray.stream.ogg","ask":1,"seconds":0,"tick":1200}
+{"path":"audio/opus/sfx/ext.blast.ogg","ask":1,"seconds":0,"tick":1200}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: player first
+[22m[39m{"path":"audio/opus/sfx/spray.stream.ogg","ask":2,"seconds":5,"tick":1200}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: player first
+[22m[39m{"path":"audio/opus/sfx/ext.blast.ogg","ask":2,"seconds":10,"tick":1200}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: player first
+[22m[39m{"path":"audio/opus/sfx/spray.stream.ogg","ask":3,"seconds":15,"tick":1200}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: player first
+[22m[39m{"path":"audio/opus/sfx/ext.blast.ogg","ask":3,"seconds":20,"tick":1200}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: player first
+[22m[39m{"stamps":[[0,5,15],[0,10,20]],"asks":[3,3],"states":["failed","failed"]}
+{"spray":{"since":1215,"thing":"bought.1"},"tank":{"since":1204,"until":null},"sources":[{"thing":"bought.2","since":1204,"until":null}],"paid":60,"tick":1503,"rows":[[{"tick":1215,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],[{"tick":1203,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}]],"skipped":[{"id":"ext.blast","tick":1203,"piece":0,"file":"failed"},{"id":"spray.stream","tick":1215,"piece":0,"file":"failed"}]}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: player first
+[22m[39m{"path":"audio/opus/sfx/ext.blast.ogg","ask":4,"seconds":25.049999999999713,"tick":1503}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: player first
+[22m[39m{"path":"audio/opus/sfx/spray.stream.ogg","ask":4,"seconds":25.06666666666638,"tick":1504}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: player first
+[22m[39m{"mode":"player first","active":[true,true],"asks":[4,4],"decodes":[1,1],"states":["loaded","loaded"],"tick":1505,"rows":[[{"tick":1215,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],[{"tick":1203,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}]],"starts":[1,1],"phase":[1.3166666666666664,5.516666666666667],"offsets":[1.3166666666666664,5.516666666666667]}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: loader first
+[22m[39m{"path":"audio/opus/sfx/spray.stream.ogg","ask":1,"seconds":0,"tick":1200}
+{"path":"audio/opus/sfx/ext.blast.ogg","ask":1,"seconds":0,"tick":1200}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: loader first
+[22m[39m{"path":"audio/opus/sfx/spray.stream.ogg","ask":2,"seconds":5,"tick":1200}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: loader first
+[22m[39m{"path":"audio/opus/sfx/ext.blast.ogg","ask":2,"seconds":10,"tick":1200}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: loader first
+[22m[39m{"path":"audio/opus/sfx/spray.stream.ogg","ask":3,"seconds":15,"tick":1200}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: loader first
+[22m[39m{"path":"audio/opus/sfx/ext.blast.ogg","ask":3,"seconds":20,"tick":1200}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: loader first
+[22m[39m{"stamps":[[0,5,15],[0,10,20]],"asks":[3,3],"states":["failed","failed"]}
+{"spray":{"since":1215,"thing":"bought.1"},"tank":{"since":1204,"until":null},"sources":[{"thing":"bought.2","since":1204,"until":null}],"paid":60,"tick":1503,"rows":[[{"tick":1215,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],[{"tick":1203,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}]],"skipped":[{"id":"ext.blast","tick":1203,"piece":0,"file":"failed"},{"id":"spray.stream","tick":1215,"piece":0,"file":"failed"}]}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: loader first
+[22m[39m{"path":"audio/opus/sfx/spray.stream.ogg","ask":4,"seconds":25.06666666666638,"tick":1504}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: loader first
+[22m[39m{"path":"audio/opus/sfx/ext.blast.ogg","ask":4,"seconds":25.06666666666638,"tick":1504}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: loader first
+[22m[39m{"mode":"loader first","active":[true,true],"asks":[4,4],"decodes":[1,1],"states":["loaded","loaded"],"tick":1505,"rows":[[{"tick":1215,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],[{"tick":1203,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}]],"starts":[0,0],"phase":[1.3166666666666664,5.516666666666667],"offsets":[null,null]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16395/loops.test.ts[2m > [22mpaid nozzle and horn: player first[33m 325[2mms[22m[39m
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: release spray
+[22m[39m{"path":"audio/opus/sfx/spray.stream.ogg","ask":1,"seconds":0,"tick":1200}
+{"path":"audio/opus/sfx/ext.blast.ogg","ask":1,"seconds":0,"tick":1200}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: release spray
+[22m[39m{"path":"audio/opus/sfx/spray.stream.ogg","ask":2,"seconds":5,"tick":1200}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: release spray
+[22m[39m{"path":"audio/opus/sfx/ext.blast.ogg","ask":2,"seconds":10,"tick":1200}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: release spray
+[22m[39m{"path":"audio/opus/sfx/spray.stream.ogg","ask":3,"seconds":15,"tick":1200}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: release spray
+[22m[39m{"path":"audio/opus/sfx/ext.blast.ogg","ask":3,"seconds":20,"tick":1200}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: release spray
+[22m[39m{"stamps":[[0,5,15],[0,10,20]],"asks":[3,3],"states":["failed","failed"]}
+{"spray":{"since":1215,"thing":"bought.1"},"tank":{"since":1204,"until":null},"sources":[{"thing":"bought.2","since":1204,"until":null}],"paid":60,"tick":1503,"rows":[[{"tick":1215,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],[{"tick":1203,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}]],"skipped":[{"id":"ext.blast","tick":1203,"piece":0,"file":"failed"},{"id":"spray.stream","tick":1215,"piece":0,"file":"failed"}]}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: release spray
+[22m[39m{"path":"audio/opus/sfx/spray.stream.ogg","ask":4,"seconds":25.06666666666638,"tick":1504}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: release spray
+[22m[39m{"path":"audio/opus/sfx/ext.blast.ogg","ask":4,"seconds":25.06666666666638,"tick":1504}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: release spray
+[22m[39m{"mode":"release spray","active":[false,true],"asks":[4,4],"decodes":[1,1],"states":["loaded","loaded"],"tick":1505,"rows":[[{"tick":1215,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1503,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3}],[{"tick":1203,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}]],"starts":[0,0],"phase":[1.3166666666666664,5.516666666666667],"offsets":[null,null]}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B16395/loops.test.ts[2m > [22mpaid nozzle and horn: loader first[32m 148[2mms[22m[39m
+[31m   → expected [ +0, +0 ] to deeply equal [ 1, 1 ][39m
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: hidden release tank
+[22m[39m{"path":"audio/opus/sfx/spray.stream.ogg","ask":1,"seconds":0,"tick":1200}
+{"path":"audio/opus/sfx/ext.blast.ogg","ask":1,"seconds":0,"tick":1200}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: hidden release tank
+[22m[39m{"path":"audio/opus/sfx/spray.stream.ogg","ask":2,"seconds":5,"tick":1200}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: hidden release tank
+[22m[39m{"path":"audio/opus/sfx/ext.blast.ogg","ask":2,"seconds":10,"tick":1200}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: hidden release tank
+[22m[39m{"path":"audio/opus/sfx/spray.stream.ogg","ask":3,"seconds":15,"tick":1200}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: hidden release tank
+[22m[39m{"path":"audio/opus/sfx/ext.blast.ogg","ask":3,"seconds":20,"tick":1200}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: hidden release tank
+[22m[39m{"stamps":[[0,5,15],[0,10,20]],"asks":[3,3],"states":["failed","failed"]}
+{"spray":{"since":1215,"thing":"bought.1"},"tank":{"since":1204,"until":null},"sources":[{"thing":"bought.2","since":1204,"until":null}],"paid":60,"tick":1503,"rows":[[{"tick":1215,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],[{"tick":1203,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}]],"skipped":[{"id":"ext.blast","tick":1203,"piece":0,"file":"failed"},{"id":"spray.stream","tick":1215,"piece":0,"file":"failed"}]}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: hidden release tank
+[22m[39m{"path":"audio/opus/sfx/spray.stream.ogg","ask":4,"seconds":25.06666666666638,"tick":1504}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: hidden release tank
+[22m[39m{"path":"audio/opus/sfx/ext.blast.ogg","ask":4,"seconds":25.06666666666638,"tick":1504}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: hidden release tank
+[22m[39m{"mode":"hidden release tank","active":[true,false],"asks":[4,4],"decodes":[1,1],"states":["loaded","loaded"],"tick":1505,"rows":[[{"tick":1215,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],[{"tick":1203,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1503,"action":"stop","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"ext.blast","offsetTicks":0,"fadeTicks":3}]],"starts":[0,0],"phase":[1.3166666666666664,5.516666666666667],"offsets":[null,null]}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B16395/loops.test.ts[2m > [22mpaid nozzle and horn: release spray[32m 108[2mms[22m[39m
+[31m   → expected [ +0, +0 ] to deeply equal [ +0, 1 ][39m
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: stop both
+[22m[39m{"path":"audio/opus/sfx/spray.stream.ogg","ask":1,"seconds":0,"tick":1200}
+{"path":"audio/opus/sfx/ext.blast.ogg","ask":1,"seconds":0,"tick":1200}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: stop both
+[22m[39m{"path":"audio/opus/sfx/spray.stream.ogg","ask":2,"seconds":5,"tick":1200}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: stop both
+[22m[39m{"path":"audio/opus/sfx/ext.blast.ogg","ask":2,"seconds":10,"tick":1200}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: stop both
+[22m[39m{"path":"audio/opus/sfx/spray.stream.ogg","ask":3,"seconds":15,"tick":1200}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: stop both
+[22m[39m{"path":"audio/opus/sfx/ext.blast.ogg","ask":3,"seconds":20,"tick":1200}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: stop both
+[22m[39m{"stamps":[[0,5,15],[0,10,20]],"asks":[3,3],"states":["failed","failed"]}
+{"spray":{"since":1215,"thing":"bought.1"},"tank":{"since":1204,"until":null},"sources":[{"thing":"bought.2","since":1204,"until":null}],"paid":60,"tick":1503,"rows":[[{"tick":1215,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0}],[{"tick":1203,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}]],"skipped":[{"id":"ext.blast","tick":1203,"piece":0,"file":"failed"},{"id":"spray.stream","tick":1215,"piece":0,"file":"failed"}]}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: stop both
+[22m[39m{"path":"audio/opus/sfx/spray.stream.ogg","ask":4,"seconds":25.06666666666638,"tick":1504}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: stop both
+[22m[39m{"path":"audio/opus/sfx/ext.blast.ogg","ask":4,"seconds":25.06666666666638,"tick":1504}
+
+[90mstdout[2m | tests/B16395/loops.test.ts[2m > [22m[2mpaid nozzle and horn: stop both
+[22m[39m{"mode":"stop both","active":[false,false],"asks":[4,4],"decodes":[1,1],"states":["loaded","loaded"],"tick":1505,"rows":[[{"tick":1215,"action":"play","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":true,"key":"spray.stream","offsetTicks":0,"fadeTicks":0},{"tick":1503,"action":"stop","id":"spray.stream","kind":"sound","at":[-0.27,0.98,0.24],"source":"thing:bought.1","gain":1,"take":0,"rate":1,"loop":false,"key":"spray.stream","offsetTicks":0,"fadeTicks":3}],[{"tick":1203,"action":"play","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0},{"tick":1503,"action":"stop","id":"ext.blast","kind":"sound","at":[0.27,0.98,0.24],"source":"thing:bought.2","gain":1,"take":0,"rate":1,"loop":false,"key":"ext.blast","offsetTicks":0,"fadeTicks":3}]],"starts":[0,0],"phase":[1.3166666666666664,5.516666666666667],"offsets":[null,null]}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B16395/loops.test.ts[2m > [22mpaid nozzle and horn: hidden release tank[32m 108[2mms[22m[39m
+[31m   → expected [ +0, +0 ] to deeply equal [ 1, +0 ][39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16395/loops.test.ts[2m > [22mpaid nozzle and horn: stop both[32m 102[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 3 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16395/loops.test.ts[2m > [22mpaid nozzle and horn: loader first
+[31m[1mAssertionError[22m: expected [ +0, +0 ] to deeply equal [ 1, 1 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   1,[39m
+[32m-   1,[39m
+[31m+   0,[39m
+[31m+   0,[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B16395/loops.test.ts:[2m168:21[22m[39m
+    [90m166|[39m       expect(want.mock.calls.filter(([names]) => names.includes(id))).…
+    [90m167|[39m     })[33m;[39m
+    [90m168|[39m     [34mexpect[39m([34mcount[39m())[33m.[39m[34mtoEqual[39m(active[33m.[39m[34mmap[39m([33mNumber[39m))[33m;[39m
+    [90m   |[39m                     [31m^[39m
+    [90m169|[39m     targets[33m.[39m[34mforEach[39m((id[33m,[39m i) [33m=>[39m {
+    [90m170|[39m       [35mif[39m ([33m![39mactive[i]) [35mreturn[39m[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16395/loops.test.ts[2m > [22mpaid nozzle and horn: release spray
+[31m[1mAssertionError[22m: expected [ +0, +0 ] to deeply equal [ +0, 1 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    0,[22m
+[32m-   1,[39m
+[31m+   0,[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B16395/loops.test.ts:[2m168:21[22m[39m
+    [90m166|[39m       expect(want.mock.calls.filter(([names]) => names.includes(id))).…
+    [90m167|[39m     })[33m;[39m
+    [90m168|[39m     [34mexpect[39m([34mcount[39m())[33m.[39m[34mtoEqual[39m(active[33m.[39m[34mmap[39m([33mNumber[39m))[33m;[39m
+    [90m   |[39m                     [31m^[39m
+    [90m169|[39m     targets[33m.[39m[34mforEach[39m((id[33m,[39m i) [33m=>[39m {
+    [90m170|[39m       [35mif[39m ([33m![39mactive[i]) [35mreturn[39m[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16395/loops.test.ts[2m > [22mpaid nozzle and horn: hidden release tank
+[31m[1mAssertionError[22m: expected [ +0, +0 ] to deeply equal [ 1, +0 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   1,[39m
+[31m+   0,[39m
+[2m    0,[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/B16395/loops.test.ts:[2m168:21[22m[39m
+    [90m166|[39m       expect(want.mock.calls.filter(([names]) => names.includes(id))).…
+    [90m167|[39m     })[33m;[39m
+    [90m168|[39m     [34mexpect[39m([34mcount[39m())[33m.[39m[34mtoEqual[39m(active[33m.[39m[34mmap[39m([33mNumber[39m))[33m;[39m
+    [90m   |[39m                     [31m^[39m
+    [90m169|[39m     targets[33m.[39m[34mforEach[39m((id[33m,[39m i) [33m=>[39m {
+    [90m170|[39m       [35mif[39m ([33m![39mactive[i]) [35mreturn[39m[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 12:58:14
+[2m   Duration [22m 4.40s[2m (transform 2.75s, setup 0ms, import 3.44s, tests 793ms, environment 0ms)[22m
+
+vitest=1
+Mon Dec 21 12:58:19 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 16486256640 9641545728  64% /
+tsc=0
+Mon Dec 21 12:58:27 UTC 2026
