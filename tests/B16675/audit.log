@@ -1,0 +1,24 @@
+B16675 #3 data-only audit estimate 30s cap 60s 5 + 0.25 GiB
+Mon Dec 21 15:59:18 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15333404672 10794397696  59% /
+checked=15
+c33d9a37a15044a1da07c73ecb5b4eaf1fb31a045dbf38f310faaf08acbf7187  tests/B16675/floor.test.ts
+cbf473b78c799f2be958934a98ccc7a47bd71e399805e4f1f0b116dd7ae82cef  ../workspace/run16675.log
+[stdin]:8
+const st=trace.filter(a=>a[0]==="state"),last=st.at(-1), where=st.find(a=>a[6].includes("bought.1"));
+                                                                               ^
+
+TypeError: Cannot read properties of null (reading 'includes')
+    at [stdin]:8:80
+    at Array.find (<anonymous>)
+    at [stdin]:8:67
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:118:14
+    at [stdin]-wrapper:6:24
+    at runScript (node:internal/process/execution:101:62)
+    at evalScript (node:internal/process/execution:133:3)
+    at node:internal/main/eval_stdin:32:5
+    at Socket.<anonymous> (node:internal/process/execution:234:5)
+
+Node.js v20.20.2

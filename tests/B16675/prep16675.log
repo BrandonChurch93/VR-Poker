@@ -1,0 +1,36 @@
+B16675 #1 setup 120s cap 240s 5+1 GiB
+Mon Dec 21 15:57:26 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 14429839360 11697963008  56% /
+Preparing worktree (detached HEAD 69c2a0fae)
+HEAD is now at 69c2a0fae Place the opponents’ fold sound at the discard pile
+69c2a0fae54dd918232a278d1af074b9fcb45fd3
+1236b7395af886b1c90f57b404e9944ee8427c38
+040000 tree 610f1c1c50c24ab6bd045a2c91a2388fb961e3d6	config
+040000 tree 36126f62b77ddde4c0d78d257e7be4cc1716c721	public
+040000 tree 392a6a1fded9d7e8b7176278505237823fb9b70a	script
+040000 tree a6d8c91c03b579b80fe2a5cec7fc12c6b69be006	sound
+040000 tree 22bc9b7c1cd060efa6f9fb049fc97288c2b6b9b3	src
+040000 tree ba0582e4dc1fcbe6004b330787a95ed7bfe2f61c	tools
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+6591b93e64bea48df5628f01f330eccb2d6e19e491106e4e7d727ab32c2f806c  vite.config.ts
+3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591  config/showcase.json
+39c9bdbee9976e2e7630dc2f71a7380237cd1dc5b99017416f1c99afb9b30a28  tests/deck-controls/pair.test.ts
+7d9915f5c43e896e26b2d05fbb21b7b571b1a003501cc8ab9f5b272f16a98937  tests/boombox-replies/playback.test.ts
+fe651bbca4e64fca10b9e987404aa0828462fbcb56b014b051948b853e31d555  src/sound/testing/listread.ts
+536b0eedbb3b973a890d0bdbf7058a161376274bb980e1f1ba98e7f03f96d00d  src/sound/system.ts
+44e0431fb8baeca6c26e82c54f7998eaa6812e18a9c1f33d4d1d171c3b33a3c8  src/shop/cap.ts
+cb74277a450952dcceb5717c23f45d4cb85258457ac89e57447c7812e883dc00  src/shop/takeoff.ts
+5166a8e5f1218a7f40d1042987586b8430dc2c07c3d60e564d5ab06eea177fb3  src/shop/engine.ts
+f81144197fe219eae00b8507d2757f45c8b9c5e9fbb5d63620864f1ba7033300  src/shop/gags.ts
+d9677a4a05eb75b434dcb5a16e21c3a5fcfb1a030d0a2563bf37e1f92514cd36  src/shop/items.ts
+538647833c7825c1905274312fed10088d9ac2a83102f2f175d16854644f84b6  src/shop/system.ts
+82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f  public/audio/manifest.json
+checked=15
+v20.20.2
+10.8.2
+clean
+Mon Dec 21 15:57:33 UTC 2026
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 15333367808 10794434560  59% /
