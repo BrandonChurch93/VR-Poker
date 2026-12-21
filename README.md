@@ -2,15 +2,15 @@
 
 [Play VR Poker on desktop](https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg). You have the fourth seat at a five-card draw table with Sal, Vince and Donnie. Built by Brandon Church with Perplexity Computer.
 
-The [December 21 desktop preview](#what-is-measured-and-what-is-unknown) uses `b95e17eb`. Use a mouse and keyboard. If the controls are hidden, widen the game pane to at least 821 CSS pixels. A touch-only browser with no hover can also hide them.
+Use a mouse and keyboard. If the controls are hidden, widen the game pane to at least 821 CSS pixels. A touch-only browser with no hover can also hide them. Widening the pane does not enable VR: the [shared viewer blocked headset tracking](#in-a-headset) in the desktop checks. Physical Quest 3 play is **UNKNOWN**.
 
 1. **Sit down.** Open **How to play** while the room loads. Close the guide and choose **Sit down** when it’s ready.
-2. **Pay the ante.** Press backquote (left of `1` on a US keyboard) to see whose turn it is. Wait through the welcome for **You: ante**. Tap `A` once to pay $10, or drag one stack across the stitched line and release it. The ante amount on the Help card is a rule, not your turn signal.
+2. **Pay the ante.** With the game focused, press the backquote key (left of `1` on a US keyboard) to see whose turn it is. Wait for **You: ante**, not Sal’s call for antes or another player’s name. Tap `A` once to pay $10, or drag one stack across the stitched line and release it. Watch for the pot to rise and your balance to drop by $10.
 3. **Bet or fold.** When you owe nothing, check with `Space` or `K` using a free hand. Press `A` to call a bet, `B` to bet or raise, or `X` to fold on your betting turn.
 4. **Draw.** Press `1` through `5` to mark up to three cards from left to right. Press `D` to replace them, or `D` with none marked to keep all five. After the last betting round, press `S` when it’s your turn to show.
 5. **Leave.** Set everything down and release the mouse button. Press `W` to raise the watch, then `H` to open Help if it’s closed. Hold `L` until your finger touches **Leave the table**, then keep holding for one second of game time. Wait for the farewell and fade before choosing **Sit down** for another night.
 
-A [signed-out desktop guest](#what-is-measured-and-what-is-unknown) reached the table and opened Help during the welcome but did not see an ante prompt. Physical Quest 3 play is **UNKNOWN**. See [headset requirements](#in-a-headset).
+The welcome can take a long time. In [one desktop sandbox visit](#what-is-measured-and-what-is-unknown), the guest’s ante prompt appeared about 54 minutes after sitting down. That was wall time on that machine, not a required wait.
 
 For project status see `kit/PROGRESS.md`. The build plan is in `AGENTS.md` and `kit/`, and the filming plan is in `FILMING.md`.
 
@@ -206,7 +206,7 @@ npm run signedout                     # opens the live address with no account, 
 node tools/visitor.mjs --seed 1987    # a visit of a build of this commit: Sit down, one hand by mouse hands, the help, leaving
 node tools/visitor.mjs --seed 1987 --hand 1 --moves swap   # the same visit with other moves of kit/02 (two-at-ante, early, short, raise, swap, fold): what the game said to each, and the lines that taught it
 node tools/refusal.mjs                # a browser that refuses the headset session (a stand-in navigator.xr): the seated page's one sentence, no link, the night by mouse hands; a real headset's refusal is NOT MEASURED
-node tools/framed.mjs                 # the page inside a frame, seven cases: its own page, a frame that lets a headset in, one that does not (the link, a press, nothing opening, a headset browser), a private preview host (no link); the live address is UNKNOWN, a real headset NOT MEASURED
+node tools/framed.mjs                 # seven local frame and headset-permission cases; does not test the shared viewer or a physical headset
 node tools/returning.mjs              # the second visit: what the page keeps in the browser's storage and how Sal greets by it, seven states of the storage
 node tools/lib/keys-table.mjs --check # the mouse hands' table above against src/hands/mouse-keys.json; --write makes it again
 node tools/controls.mjs               # the player's other doings by real pointer and keys (glass, bottle, dice, lighter, watch, a look away): what the hand took, what the table and the game heard
@@ -253,13 +253,21 @@ For headset tests, `?xr=emulator` loads the emulator in the default standalone b
 ## Credits
 
 - Music: the radio plays four finished recordings and Donnie's tape a fifth, all by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0. The five lines are in `CREDITS.md` and on the game's Credits page.
-- Voices: Sal, Vince and Donnie are fictional. Their recorded lines use ElevenLabs v4. The shipped sounds are listed in `public/audio/manifest.json`; `audio/LEDGER.csv` counts calls, including unsuccessful takes. Some reactions are silent.
+- Voices: Sal, Vince and Donnie are fictional. Their recorded lines use ElevenLabs v4. The shipped sounds are listed in `public/audio/manifest.json`; `audio/LEDGER.csv` counts calls, including unsuccessful takes. [Missing recordings](src/sound/UNBUILT.md) cover 22 wordless reactions and the cassette-loading effect, not the music on the tape.
 - Asset records: `ASSETS.md`. For the three men, the game uses the head and body files in `public/assets/men/`. The [Tripo technical record](https://github.com/BrandonChurch93/VR-Poker/blob/4e3f70bef42423a8c6f0386d831ed5b135acb978/deliver/looks/B15048/technical-record.md) documents the heads and how they work, not licence terms.
 - Built on three.js and Meta's Immersive Web SDK (`@iwsdk/core`); the headset emulator of the tests is Meta's Immersive Web Emulation Runtime (`iwer`). Versions: `package.json`.
 
 ## What is MEASURED and what is UNKNOWN
 
-### Desktop preview, December 21, 2026
+### Shared desktop game, December 21, 2026
+
+The [in-place update](https://github.com/BrandonChurch93/VR-Poker/blob/7deffd64fb9a53d9d39f7267589d16b012a40876/tests/B16429/receipt.md) used `cece056a`. In a [guest visit without a login prompt](https://github.com/BrandonChurch93/VR-Poker/blob/f794a059b29c454b93d66b40c1c81a07824c120a/tests/B16425/guest.md), the entry script’s name and decoded size matched that build, but the browser did not provide a hash. This visit does not verify later local revisions.
+
+The panel showed **You: ante** at 07:29:13 MT. After one `A` press the pot went from $30 to $40, the guest’s balance from $200 to $190, and the turn passed to **Sal: shuffle**. Cards appeared on the felt before the observation ended. It did not cover a completed hand or payout.
+
+The browser reported successful audio downloads. Neither downloads nor captions establish that anyone heard a line or that the sound matched the action. The viewer and game frame both denied `xr-spatial-tracking`; the immersive VR support check returned `SecurityError`.
+
+### Earlier desktop preview, December 21, 2026
 
 The [package report](https://github.com/BrandonChurch93/VR-Poker/blob/a5d33ce1e80d8256fa9ef6076af13c1aceadcd11/tests/B15925/RESULT.md) records a successful type check and player build from [`b95e17eb`](https://github.com/BrandonChurch93/VR-Poker/commit/b95e17eb6c27c5aad5ef266e36aea3328a3a64bd): 128 files totaling 143,885,373 bytes. The [transfer receipt](https://github.com/BrandonChurch93/VR-Poker/blob/fcc35d3ea3d8a1c49cc0d5a8491ef719d2feb94d/tests/B15938-staging/receipt.md) confirms an in-place update at the same address. The local archive and extracted inventory matched before and after the upload; that comparison did not verify every file served to visitors.
 
