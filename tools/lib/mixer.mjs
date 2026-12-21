@@ -696,7 +696,13 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     let change = 0;
     let place = placedAt(v.changes[0].at, v.changes[0].tick);
     if (!v.changes[0].at) rowsWithNoPlace++;
-    let level = v.changes[0].gain * (fallsWithDistance(cls) ? place.fall : 1);
+    const falls = fallsWithDistance(cls);
+    let level = v.changes[0].gain * (falls ? place.fall : 1);
+    // Keep the last event's place for the report. Only the direct ears follow the listener
+    // between events. Share adjacent tick endpoints; never ask the take for fractional ticks.
+    let from = place, to = place, boundary = v.changes[0].tick * perTick;
+    let moving = false, power = 0;
+    let left = place.left, right = place.right, fall = place.fall;
     if (end <= 0) continue; // it ran out before the stretch began
     // A voice's own highest sample in the mix and when it is, for the record of what holds a file by its peak.
     let ownTop = 0;
@@ -706,7 +712,36 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
       while (change + 1 < v.changes.length && v.changes[change + 1].tick * perTick <= n) {
         change++;
         place = placedAt(v.changes[change].at, v.changes[change].tick);
-        level = v.changes[change].gain * (fallsWithDistance(cls) ? place.fall : 1);
+        to = place;
+        boundary = v.changes[change].tick * perTick;
+      }
+      if (n >= boundary) {
+        const { at, gain } = v.changes[change];
+        const tick = Math.floor(n / perTick);
+        // A pre-roll or deferred start can first be heard partway through a later tick.
+        from = boundary === tick * perTick || !at ? to : placedAt(at, tick);
+        boundary = at ? (tick + 1) * perTick : Infinity;
+        to = at ? placedAt(at, tick + 1) : from;
+        left = from.left;
+        right = from.right;
+        fall = from.fall;
+        level = gain * (falls ? fall : 1);
+        moving = left !== to.left || right !== to.right || (falls && fall !== to.fall);
+        if (moving) power = left * left + right * right;
+      }
+      if (moving) {
+        // Normalize the interpolated ear pair to keep equal power, including the placed lift.
+        // Never interpolate a set: both endpoints use the same source and event gain.
+        const t = 1 - (boundary - n) / perTick;
+        const l = from.left + (to.left - from.left) * t;
+        const rGain = from.right + (to.right - from.right) * t;
+        const scale = Math.sqrt(power / (l * l + rGain * rGain));
+        left = l * scale;
+        right = rGain * scale;
+        if (falls) {
+          fall = from.fall + (to.fall - from.fall) * t;
+          level = v.changes[change].gain * fall;
+        }
       }
       let pos = r.offsetTicks * perTick + (n - start) * r.rate;
       if (r.loop) pos %= samples.length;
@@ -722,19 +757,19 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
         if (fallEnd - n <= fadeOut) s *= (fallEnd - n) / fadeOut;
       }
       // What goes to the room: with M36's room the sound before its fall with distance, else the sound as placed.
-      const fed = beforeFall ? s / place.fall : s;
+      const fed = beforeFall ? s / fall : s;
       if (alone) {
         alone.s[n - n0] = s;
         if (alone.fed) alone.fed[n - n0] = fed;
-        alone.left[n - n0] = place.left;
-        alone.right[n - n0] = place.right;
+        alone.left[n - n0] = left;
+        alone.right[n - n0] = right;
         continue;
       }
-      out[0][n] += s * place.left;
-      out[1][n] += s * place.right;
+      out[0][n] += s * left;
+      out[1][n] += s * right;
       if (wet) wet[n] += fed;
       if (cls === "voice") {
-        const a = Math.abs(s) * Math.max(place.left, place.right);
+        const a = Math.abs(s) * Math.max(left, right);
         if (a > ownTop) { ownTop = a; ownTopAt = n; }
       }
     }
