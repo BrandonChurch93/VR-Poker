@@ -1,379 +1,379 @@
-item	man	stage	C_route	C_event	C_reply	C_gesture	F_receipt	F_paid_USD	F_grip_use	F_dispatch	F_answer	F_end	F_next_turn	F_render
-lighter	Sal	ante	joined	use.lighter.flame.sal	started	-	90	10	direct	1071	action@1076	5540	-	-
-lighter	Sal	deal	short	use.lighter.flame.sal	started	-	90	10	direct	1510	action@1892	5540	-	-
-lighter	Sal	before_draw	joined	use.lighter.flame.sal	started	-	90	10	direct	1516	action@1892	5540	-	-
-lighter	Sal	draw	joined	use.lighter.flame.sal	started	-	90	10	direct	2622	action@2624	5860	-	-
-lighter	Sal	after_draw	joined	use.lighter.flame.sal	started	-	90	10	direct	3359	action@3436	5980	-	-
-lighter	Sal	showdown	short	use.lighter.flame.sal	started	-	90	10	direct	4272	action@4320	5628	-	-
-lighter	Sal	pot	short	use.lighter.flame.sal	started	-	90	10	direct	4802	action@4804	5800	-	-
-lighter	Vince	ante	joined	use.lighter.flame.vince	started	cue	90	10	direct	1076	action@1080	5456	-	-
-lighter	Vince	deal	short	use.lighter.flame.vince	started	-	90	10	direct	1424	action@1428+palm_FAIL	5456	-	-
-lighter	Vince	before_draw	joined	use.lighter.flame.vince	started	cue	90	10	direct	1430	action@1432+palm_FAIL	5456	-	-
-lighter	Vince	draw	joined	use.lighter.flame.vince	started	cue	90	10	direct	2536	action@2540	5668	-	-
-lighter	Vince	after_draw	joined	use.lighter.flame.vince	started	cue	90	10	direct	3273	action@3276	5724	-	-
-lighter	Vince	showdown	short	use.lighter.flame.vince	started	-	90	10	direct	4186	action@4188	5372	-	-
-lighter	Vince	pot	short	use.lighter.flame.vince	started	-	90	10	direct	4716	action@4720	5406	-	-
-lighter	Donnie	ante	joined	use.lighter.flame.donnie	no_moment	cue	90	10	direct	1071	action@1076	5540	-	-
-lighter	Donnie	deal	short	use.lighter.flame.donnie	no_moment	-	90	10	direct	1510	action@1512+palm_FAIL	5540	-	-
-lighter	Donnie	before_draw	joined	use.lighter.flame.donnie	no_moment	cue	90	10	direct	1516	action@1520	5540	-	-
-lighter	Donnie	draw	joined	use.lighter.flame.donnie	no_moment	cue	90	10	direct	2622	action@2624	5664	-	-
-lighter	Donnie	after_draw	joined	use.lighter.flame.donnie	no_moment	cue	90	10	direct	3359	action@3364+palm_FAIL	5720	-	-
-lighter	Donnie	showdown	short	use.lighter.flame.donnie	no_moment	-	90	10	direct	4272	action@4276+palm_FAIL	5768	-	-
-lighter	Donnie	pot	short	use.lighter.flame.donnie	no_moment	-	90	10	direct	4802	action@4804	5540	-	-
-whiskey_bottle	Sal	ante	joined	hands.drink.sal	started	-	86	20	spill_long	1455	action@1460	6180	7438	-
-whiskey_bottle	Sal	deal	short	hands.drink.sal	started	-	86	20	spill_long	1784	action@2168	5880	7137	-
-whiskey_bottle	Sal	before_draw	joined	hands.drink.sal	started	-	86	20	spill_long	1785	action@2168	5880	7138	-
-whiskey_bottle	Sal	draw	joined	hands.drink.sal	started	-	86	20	spill_long	2891	action@2896	6056	7312	-
-whiskey_bottle	Sal	after_draw	joined	hands.drink.sal	started	-	86	20	spill_long	3628	action@3708	6136	7394	-
-whiskey_bottle	Sal	showdown	short	hands.drink.sal	started	-	86	20	spill_long	4541	action@4596	6136	7394	-
-whiskey_bottle	Sal	pot	short	hands.drink.sal	started	-	86	20	spill_long	5071	action@5076	6148	7406	-
-whiskey_bottle	Vince	ante	joined	hands.drink.vince	started	-	86	20	spill_long	1455	-	5904	7162	-
-whiskey_bottle	Vince	deal	short	hands.drink.vince	started	-	86	20	spill	1784	-	5816	7071	-
-whiskey_bottle	Vince	before_draw	joined	hands.drink.vince	started	-	86	20	spill	1785	-	5816	7071	-
-whiskey_bottle	Vince	draw	joined	hands.drink.vince	started	-	86	20	spill_long	2891	-	5816	7071	-
-whiskey_bottle	Vince	after_draw	joined	hands.drink.vince	started	-	86	20	spill_long	3628	-	5892	7149	-
-whiskey_bottle	Vince	showdown	short	hands.drink.vince	started	-	86	20	spill_long	4541	-	5892	7149	-
-whiskey_bottle	Vince	pot	short	hands.drink.vince	started	-	86	20	spill_long	5071	-	5766	7086	-
-whiskey_bottle	Donnie	ante	joined	hands.drink.donnie	started	cue	86	20	spill	1455	action@1460	5964	7219	-
-whiskey_bottle	Donnie	deal	short	hands.drink.donnie	started	-	86	20	spill	1784	action@1788	5816	7071	-
-whiskey_bottle	Donnie	before_draw	joined	hands.drink.donnie	started	cue	86	20	spill	1785	action@1788	5816	7071	-
-whiskey_bottle	Donnie	draw	joined	hands.drink.donnie	started	cue	86	20	spill	2891	action@2896	6040	7295	-
-whiskey_bottle	Donnie	after_draw	joined	hands.drink.donnie	started	cue	86	20	spill	3628	action@3632	6096	7351	-
-whiskey_bottle	Donnie	showdown	short	hands.drink.donnie	started	-	86	20	spill	4541	action@4544	6140	7396	-
-whiskey_bottle	Donnie	pot	short	hands.drink.donnie	started	-	86	20	spill	5071	action@5076	5656	7052	-
-glass	Sal	ante	joined	hands.drink.sal	started	-	87	10	spill_long	1464	line@1595	6200	7458	-
-glass	Sal	deal	short	hands.drink.sal	started	-	87	10	spill_long	1836	line@1956	5932	7189	-
-glass	Sal	before_draw	joined	hands.drink.sal	started	-	87	10	spill_long	1837	line@1957	5932	7190	-
-glass	Sal	draw	joined	hands.drink.sal	started	-	87	10	spill_long	2943	line@3063	6108	7364	-
-glass	Sal	after_draw	joined	hands.drink.sal	started	-	87	10	spill_long	3680	line@3930	6188	7446	-
-glass	Sal	showdown	short	hands.drink.sal	started	-	87	10	spill_long	4593	line@4732	6188	7446	-
-glass	Sal	pot	short	hands.drink.sal	started	-	87	10	spill_long	5123	line@5568	6200	7458	-
-glass	Vince	ante	joined	hands.drink.vince	started	-	87	10	spill_long	1464	line@1595	5884	7141	-
-glass	Vince	deal	short	hands.drink.vince	started	-	87	10	spill_long	1836	line@1956	5868	7123	-
-glass	Vince	before_draw	joined	hands.drink.vince	started	-	87	10	spill_long	1837	line@1957	5868	7123	-
-glass	Vince	draw	joined	hands.drink.vince	started	-	87	10	spill_long	2943	line@3063	5868	7123	-
-glass	Vince	after_draw	joined	hands.drink.vince	started	-	87	10	spill_long	3680	line@3930	5944	7201	-
-glass	Vince	showdown	short	hands.drink.vince	started	-	87	10	spill_long	4593	line@4732	5944	7201	-
-glass	Vince	pot	short	hands.drink.vince	started	-	87	10	spill_long	5123	line@5568	5818	7138	-
-glass	Donnie	ante	joined	hands.drink.donnie	started	cue	87	10	spill	1464	code+line@1595	6016	7271	-
-glass	Donnie	deal	short	hands.drink.donnie	started	-	87	10	spill	1836	code+line@1837	5868	7123	-
-glass	Donnie	before_draw	joined	hands.drink.donnie	started	cue	87	10	spill	1837	code+line@1838	5868	7123	-
-glass	Donnie	draw	joined	hands.drink.donnie	started	cue	87	10	spill	2943	code+line@3044	6092	7347	-
-glass	Donnie	after_draw	joined	hands.drink.donnie	started	cue	87	10	spill	3680	code+line@3790	6148	7403	-
-glass	Donnie	showdown	short	hands.drink.donnie	started	-	87	10	spill	4593	code+line@4732	6192	7448	-
-glass	Donnie	pot	short	hands.drink.donnie	started	-	87	10	spill	5123	code+line@5568	5708	7104	-
-beer	Sal	ante	joined	hands.drink.sal	started	-	67	10	spill_long	1446	-	6172	7429	-
-beer	Sal	deal	short	hands.drink.sal	started	-	67	10	spill_long	1804	-	5900	7157	-
-beer	Sal	before_draw	joined	hands.drink.sal	started	-	67	10	spill_long	1805	-	5900	7158	-
-beer	Sal	draw	joined	hands.drink.sal	started	-	67	10	spill_long	2911	-	6076	7332	-
-beer	Sal	after_draw	joined	hands.drink.sal	started	-	67	10	spill_long	3648	-	6156	7414	-
-beer	Sal	showdown	short	hands.drink.sal	started	-	67	10	spill_long	4561	-	6156	7414	-
-beer	Sal	pot	short	hands.drink.sal	started	-	67	10	spill_long	5091	-	6168	7426	-
-beer	Vince	ante	joined	hands.drink.vince	started	-	67	10	spill_long	1446	-	5896	7153	-
-beer	Vince	deal	short	hands.drink.vince	started	-	67	10	spill_long	1804	-	5836	7091	-
-beer	Vince	before_draw	joined	hands.drink.vince	started	-	67	10	spill_long	1805	-	5836	7091	-
-beer	Vince	draw	joined	hands.drink.vince	started	-	67	10	spill_long	2911	-	5836	7091	-
-beer	Vince	after_draw	joined	hands.drink.vince	started	-	67	10	spill_long	3648	-	5912	7169	-
-beer	Vince	showdown	short	hands.drink.vince	started	-	67	10	spill_long	4561	-	5912	7169	-
-beer	Vince	pot	short	hands.drink.vince	started	-	67	10	spill_long	5091	-	5786	7106	-
-beer	Donnie	ante	joined	hands.drink.donnie	started	cue	67	10	spill	1446	code	5944	7202	-
-beer	Donnie	deal	short	hands.drink.donnie	started	-	67	10	spill	1804	code	5836	7091	-
-beer	Donnie	before_draw	joined	hands.drink.donnie	started	cue	67	10	spill	1805	code	5836	7091	-
-beer	Donnie	draw	joined	hands.drink.donnie	started	cue	67	10	spill	2911	code	6060	7315	-
-beer	Donnie	after_draw	joined	hands.drink.donnie	started	cue	67	10	spill	3648	code	6116	7371	-
-beer	Donnie	showdown	short	hands.drink.donnie	started	-	67	10	spill	4561	code	6160	7416	-
-beer	Donnie	pot	short	hands.drink.donnie	started	-	67	10	spill	5091	code	5676	7072	-
-dice	Sal	ante	joined	hands.throw.sal	no_moment	-	62	10	air_hit	1170	action@1172	5708	-	-
-dice	Sal	deal	short	hands.throw.sal	no_moment	-	65	10	air_hit	1332	action@1716	5364	-	-
-dice	Sal	before_draw	joined	hands.throw.sal	no_moment	-	65	10	air_hit	1506	action@1716	5460	-	-
-dice	Sal	draw	joined	hands.throw.sal	no_moment	-	65	10	air_hit	2612	action@2616	5564	-	-
-dice	Sal	after_draw	joined	hands.throw.sal	no_moment	-	65	10	air_hit	3349	action@3352	5608	-	-
-dice	Sal	showdown	short	hands.throw.sal	no_moment	-	65	10	air_hit	4262	action@4316	5204	-	-
-dice	Sal	pot	short	hands.throw.sal	no_moment	-	65	10	air_hit	4792	action@4796	5364	-	-
-dice	Vince	ante	joined	hands.throw.vince	no_moment	cue	62	10	air_hit	1170	action@1172	5700	-	-
-dice	Vince	deal	short	hands.throw.vince	no_moment	-	65	10	air_hit	1332	action@1336	5364	-	-
-dice	Vince	before_draw	joined	hands.throw.vince	no_moment	cue	65	10	air_hit	1506	action@1508	5364	-	-
-dice	Vince	draw	joined	hands.throw.vince	no_moment	cue	65	10	air_hit	2612	action@2616	5520	-	-
-dice	Vince	after_draw	joined	hands.throw.vince	no_moment	-	65	10	air_hit	3349	action@3352	5452	-	-
-dice	Vince	showdown	short	hands.throw.vince	no_moment	-	65	10	air_hit	4262	action@4264	5304	-	-
-dice	Vince	pot	short	hands.throw.vince	no_moment	-	65	10	air_hit	4792	action@4796	5364	-	-
-dice	Donnie	ante	joined	hands.throw.donnie	no_moment	cue	62	10	air_hit	1165	action@1168	5616	-	-
-dice	Donnie	deal	short	hands.throw.donnie	no_moment	-	65	10	air_hit	1332	action@1336	5364	-	-
-dice	Donnie	before_draw	joined	hands.throw.donnie	no_moment	cue	65	10	air_hit	1501	action@1504	5364	-	-
-dice	Donnie	draw	joined	hands.throw.donnie	no_moment	cue	65	10	air_hit	2607	action@2612	5464	-	-
-dice	Donnie	after_draw	joined	hands.throw.donnie	no_moment	cue	65	10	air_hit	3344	action@3348	5516	-	-
-dice	Donnie	showdown	short	hands.throw.donnie	no_moment	-	65	10	air_hit	4257	action@4324	5204	-	-
-dice	Donnie	pot	short	hands.throw.donnie	no_moment	-	65	10	air_hit	4787	action@4792	5364	-	-
-peanuts	Sal	ante	joined	hands.peanut.sal	started	-	66	10	air_hit	1520	-	6028	-	-
-peanuts	Sal	deal	short	hands.peanut.sal	started	-	66	10	air_hit	1654	-	5684	-	-
-peanuts	Sal	before_draw	joined	hands.peanut.sal	started	-	66	10	air_hit	1822	-	5684	-	-
-peanuts	Sal	draw	joined	hands.peanut.sal	started	-	66	10	air_hit	2928	-	5980	-	-
-peanuts	Sal	after_draw	joined	hands.peanut.sal	started	-	66	10	air_hit	3665	-	5876	-	-
-peanuts	Sal	showdown	short	hands.peanut.sal	started	-	66	10	air_hit	4578	-	5704	-	-
-peanuts	Sal	pot	short	hands.peanut.sal	started	-	66	10	air_hit	5108	-	5704	-	-
-peanuts	Vince	ante	joined	hands.peanut.vince	started	-	66	10	air_hit	1520	-	5852	-	-
-peanuts	Vince	deal	short	hands.peanut.vince	started	-	66	10	air_hit	1654	-	5684	-	-
-peanuts	Vince	before_draw	joined	hands.peanut.vince	started	-	66	10	air_hit	1822	-	5684	-	-
-peanuts	Vince	draw	joined	hands.peanut.vince	started	-	66	10	air_hit	2928	-	5840	-	-
-peanuts	Vince	after_draw	joined	hands.peanut.vince	started	-	66	10	air_hit	3665	-	5684	-	-
-peanuts	Vince	showdown	short	hands.peanut.vince	started	-	66	10	air_hit	4578	-	5524	-	-
-peanuts	Vince	pot	short	hands.peanut.vince	started	-	66	10	air_hit	5108	-	5524	-	-
-peanuts	Donnie	ante	joined	hands.peanut.donnie	started	-	66	10	air_hit	1520	-	5864	-	-
-peanuts	Donnie	deal	short	hands.peanut.donnie	started	-	66	10	air_hit	1654	-	5684	-	-
-peanuts	Donnie	before_draw	joined	hands.peanut.donnie	started	-	66	10	air_hit	1822	-	5684	-	-
-peanuts	Donnie	draw	joined	hands.peanut.donnie	started	-	66	10	air_hit	2928	-	5844	-	-
-peanuts	Donnie	after_draw	joined	hands.peanut.donnie	started	-	66	10	air_hit	3665	-	5880	-	-
-peanuts	Donnie	showdown	short	hands.peanut.donnie	started	-	66	10	air_hit	4578	-	5524	-	-
-peanuts	Donnie	pot	short	hands.peanut.donnie	started	-	66	10	air_hit	5108	-	5524	-	-
-darts	Sal	ante	joined	use.darts.hit.sal	started	-	hold	-	-	-	-	-	-	-
-darts	Sal	deal	short	use.darts.hit.sal	started	-	hold	-	-	-	-	-	-	-
-darts	Sal	before_draw	joined	use.darts.hit.sal	started	-	hold	-	-	-	-	-	-	-
-darts	Sal	draw	joined	use.darts.hit.sal	started	-	hold	-	-	-	-	-	-	-
-darts	Sal	after_draw	joined	use.darts.hit.sal	started	-	hold	-	-	-	-	-	-	-
-darts	Sal	showdown	short	use.darts.hit.sal	started	-	hold	-	-	-	-	-	-	-
-darts	Sal	pot	short	use.darts.hit.sal	started	-	hold	-	-	-	-	-	-	-
-darts	Vince	ante	joined	use.darts.hit.vince	started	-	hold	-	-	-	-	-	-	-
-darts	Vince	deal	short	use.darts.hit.vince	started	-	hold	-	-	-	-	-	-	-
-darts	Vince	before_draw	joined	use.darts.hit.vince	started	-	hold	-	-	-	-	-	-	-
-darts	Vince	draw	joined	use.darts.hit.vince	started	-	hold	-	-	-	-	-	-	-
-darts	Vince	after_draw	joined	use.darts.hit.vince	started	-	hold	-	-	-	-	-	-	-
-darts	Vince	showdown	short	use.darts.hit.vince	started	-	hold	-	-	-	-	-	-	-
-darts	Vince	pot	short	use.darts.hit.vince	started	-	hold	-	-	-	-	-	-	-
-darts	Donnie	ante	joined	use.darts.hit.donnie	started	-	hold	-	-	-	-	-	-	-
-darts	Donnie	deal	short	use.darts.hit.donnie	started	-	hold	-	-	-	-	-	-	-
-darts	Donnie	before_draw	joined	use.darts.hit.donnie	started	-	hold	-	-	-	-	-	-	-
-darts	Donnie	draw	joined	use.darts.hit.donnie	started	-	hold	-	-	-	-	-	-	-
-darts	Donnie	after_draw	joined	use.darts.hit.donnie	started	-	hold	-	-	-	-	-	-	-
-darts	Donnie	showdown	short	use.darts.hit.donnie	started	-	hold	-	-	-	-	-	-	-
-darts	Donnie	pot	short	use.darts.hit.donnie	started	-	hold	-	-	-	-	-	-	-
-ball	Sal	ante	joined	use.ball.hit.sal	no_moment	-	70	10	air_hit	1202	action@1240	5600	-	-
-ball	Sal	deal	short	use.ball.hit.sal	no_moment	-	70	10	air_head_pad	1298	action@1680	5328	-	-
-ball	Sal	before_draw	joined	use.ball.hit.sal	no_moment	-	70	10	air_head_pad	1504	action@1680	5364	-	-
-ball	Sal	draw	joined	use.ball.hit.sal	no_moment	-	70	10	air_hit	2610	action@2692	5328	-	-
-ball	Sal	after_draw	joined	use.ball.hit.sal	no_moment	-	70	10	air_hit	3347	action@3352	5328	-	-
-ball	Sal	showdown	short	use.ball.hit.sal	no_moment	-	70	10	air_hit	4260	action@4316	5336	-	-
-ball	Sal	pot	short	use.ball.hit.sal	no_moment	-	70	10	air_hit	4790	action@4792	5328	-	-
-ball	Vince	ante	joined	use.ball.hit.vince	no_moment	cue	70	10	air_catch	1202	action@1204	5600	-	-
-ball	Vince	deal	short	use.ball.hit.vince	no_moment	-	70	10	air_catch	1299	action@1304	5328	-	-
-ball	Vince	before_draw	joined	use.ball.hit.vince	no_moment	cue	70	10	air_catch	1504	action@1508	5328	-	-
-ball	Vince	draw	joined	use.ball.hit.vince	no_moment	cue	70	10	air_catch	2610	action@2612	5420	-	-
-ball	Vince	after_draw	joined	use.ball.hit.vince	no_moment	-	70	10	air_catch	3347	action@3352	5408	-	-
-ball	Vince	showdown	short	use.ball.hit.vince	no_moment	-	70	10	air_catch	4260	action@4264	5286	-	-
-ball	Vince	pot	short	use.ball.hit.vince	no_moment	-	70	10	air_catch	4790	action@4792	5280	-	-
-ball	Donnie	ante	joined	use.ball.hit.donnie	no_moment	cue	70	10	air_catch	1195	action@1200	5676	-	-
-ball	Donnie	deal	short	use.ball.hit.donnie	no_moment	-	70	10	air_catch	1299	action@1304	5328	-	-
-ball	Donnie	before_draw	joined	use.ball.hit.donnie	no_moment	cue	70	10	air_catch	1497	action@1500	5328	-	-
-ball	Donnie	draw	joined	use.ball.hit.donnie	no_moment	cue	70	10	air_catch	2603	action@2708	5528	-	-
-ball	Donnie	after_draw	joined	use.ball.hit.donnie	no_moment	cue	70	10	air_catch	3340	action@3344	5584	-	-
-ball	Donnie	showdown	short	use.ball.hit.donnie	no_moment	-	70	10	air_hit	4252	action@4288	5328	-	-
-ball	Donnie	pot	short	use.ball.hit.donnie	no_moment	-	70	10	air_catch	4783	action@4788	5168	-	-
-quarters	Sal	ante	joined	use.quarters.hit.sal	no_moment	-	82	10	air_hit	1502	action@1504	5836	-	-
-quarters	Sal	deal	short	use.quarters.hit.sal	no_moment	-	82	10	air_hit	1576	action@1960	5608	-	-
-quarters	Sal	before_draw	joined	use.quarters.hit.sal	no_moment	-	82	10	air_hit	1804	action@1960	5608	-	-
-quarters	Sal	draw	joined	use.quarters.hit.sal	no_moment	-	82	10	air_hit	2910	action@2992	5608	-	-
-quarters	Sal	after_draw	joined	use.quarters.hit.sal	no_moment	-	82	10	air_hit	3647	action@3652	5608	-	-
-quarters	Sal	showdown	short	use.quarters.hit.sal	no_moment	-	82	10	air_hit	4560	action@4616	5636	-	-
-quarters	Sal	pot	short	use.quarters.hit.sal	no_moment	-	82	10	air_hit	5090	action@5092	5608	-	-
-quarters	Vince	ante	joined	use.quarters.hit.vince	no_moment	cue	82	10	air_hit	1502	action@1504	5836	-	-
-quarters	Vince	deal	short	use.quarters.hit.vince	no_moment	-	82	10	air_hit	1576	action@1580	5608	-	-
-quarters	Vince	before_draw	joined	use.quarters.hit.vince	no_moment	cue	82	10	air_hit	1804	action@1808	5608	-	-
-quarters	Vince	draw	joined	use.quarters.hit.vince	no_moment	cue	82	10	air_hit	2910	action@2912	5608	-	-
-quarters	Vince	after_draw	joined	use.quarters.hit.vince	no_moment	-	82	10	air_hit	3647	action@3652	5608	-	-
-quarters	Vince	showdown	short	use.quarters.hit.vince	no_moment	-	82	10	air_hit	4560	action@4564	5636	-	-
-quarters	Vince	pot	short	use.quarters.hit.vince	no_moment	-	82	10	air_hit	5090	action@5092	5608	-	-
-quarters	Donnie	ante	joined	use.quarters.hit.donnie	started	-	82	10	air_hit	1502	action@1504	5836	-	-
-quarters	Donnie	deal	short	use.quarters.hit.donnie	started	-	82	10	air_hit	1576	action@1580	5608	-	-
-quarters	Donnie	before_draw	joined	use.quarters.hit.donnie	started	-	82	10	air_hit	1804	action@1808	5608	-	-
-quarters	Donnie	draw	joined	use.quarters.hit.donnie	started	-	82	10	air_hit	2910	action@2988	5732	-	-
-quarters	Donnie	after_draw	joined	use.quarters.hit.donnie	started	-	82	10	air_hit	3647	action@3652	5788	-	-
-quarters	Donnie	showdown	short	use.quarters.hit.donnie	started	-	82	10	air_hit	4560	action@4564	5728	-	-
-quarters	Donnie	pot	short	use.quarters.hit.donnie	started	-	82	10	air_hit	5090	action@5092	5448	-	-
-camera	Sal	ante	joined	use.camera.shot.sal	started	-	54	40	direct	1422	-	6172	7430	-
-camera	Sal	deal	short	use.camera.shot.sal	started	-	54	40	direct	1845	-	5876	7132	-
-camera	Sal	before_draw	joined	use.camera.shot.sal	started	-	54	40	direct	1846	-	5876	7132	-
-camera	Sal	draw	joined	use.camera.shot.sal	started	-	54	40	direct	2952	-	6060	7317	-
-camera	Sal	after_draw	joined	use.camera.shot.sal	started	-	54	40	direct	3689	-	6172	7430	-
-camera	Sal	showdown	short	use.camera.shot.sal	started	-	54	40	direct	4602	-	6160	7418	-
-camera	Sal	pot	short	use.camera.shot.sal	started	-	54	40	direct	5132	-	6172	7430	-
-camera	Vince	ante	joined	use.camera.shot.vince	started	cue	54	40	direct	1422	-	5876	7132	-
-camera	Vince	deal	short	use.camera.shot.vince	started	-	54	40	direct	1845	-	5876	7132	-
-camera	Vince	before_draw	joined	use.camera.shot.vince	started	cue	54	40	direct	1846	-	5876	7132	-
-camera	Vince	draw	joined	use.camera.shot.vince	started	cue	54	40	direct	2952	-	5876	7132	-
-camera	Vince	after_draw	joined	use.camera.shot.vince	started	-	54	40	direct	3689	-	5936	7193	-
-camera	Vince	showdown	short	use.camera.shot.vince	started	-	54	40	direct	4602	-	5968	7226	-
-camera	Vince	pot	short	use.camera.shot.vince	started	-	54	40	direct	5132	-	5843	7163	-
-camera	Donnie	ante	joined	use.camera.shot.donnie	started	cue	54	40	direct	1422	-	5932	7190	-
-camera	Donnie	deal	short	use.camera.shot.donnie	started	-	54	40	direct	1845	-	5876	7132	-
-camera	Donnie	before_draw	joined	use.camera.shot.donnie	started	cue	54	40	direct	1846	-	5876	7132	-
-camera	Donnie	draw	joined	use.camera.shot.donnie	started	cue	54	40	direct	2952	-	6008	7266	-
-camera	Donnie	after_draw	joined	use.camera.shot.donnie	started	-	54	40	direct	3689	-	6064	7322	-
-camera	Donnie	showdown	short	use.camera.shot.donnie	started	-	54	40	direct	4602	-	6112	7367	-
-camera	Donnie	pot	short	use.camera.shot.donnie	started	-	54	40	direct	5132	-	5716	7292	-
-boombox	Sal	ante	room	na	na	na	room88	50	room_play	1185	na	5664	-	-
-boombox	Sal	deal	room	na	na	na	room88	50	room_play	1506	na	5536	-	-
-boombox	Sal	before_draw	room	na	na	na	room88	50	room_play	1599	na	5592	-	-
-boombox	Sal	draw	room	na	na	na	room88	50	room_play	2705	na	5756	-	-
-boombox	Sal	after_draw	room	na	na	na	room88	50	room_play	3442	na	5804	-	-
-boombox	Sal	showdown	room	na	na	na	room88	50	room_play	4355	na	5859	-	-
-boombox	Sal	pot	room	na	na	na	room88	50	room_play	4885	na	5376	-	-
-boombox	Vince	ante	room	na	na	na	room88	50	room_play	1185	na	5664	-	-
-boombox	Vince	deal	room	na	na	na	room88	50	room_play	1506	na	5536	-	-
-boombox	Vince	before_draw	room	na	na	na	room88	50	room_play	1599	na	5592	-	-
-boombox	Vince	draw	room	na	na	na	room88	50	room_play	2705	na	5756	-	-
-boombox	Vince	after_draw	room	na	na	na	room88	50	room_play	3442	na	5804	-	-
-boombox	Vince	showdown	room	na	na	na	room88	50	room_play	4355	na	5859	-	-
-boombox	Vince	pot	room	na	na	na	room88	50	room_play	4885	na	5376	-	-
-boombox	Donnie	ante	room	na	na	na	room88	50	room_play	1185	na	5664	-	-
-boombox	Donnie	deal	room	na	na	na	room88	50	room_play	1506	na	5536	-	-
-boombox	Donnie	before_draw	room	na	na	na	room88	50	room_play	1599	na	5592	-	-
-boombox	Donnie	draw	room	na	na	na	room88	50	room_play	2705	na	5756	-	-
-boombox	Donnie	after_draw	room	na	na	na	room88	50	room_play	3442	na	5804	-	-
-boombox	Donnie	showdown	room	na	na	na	room88	50	room_play	4355	na	5859	-	-
-boombox	Donnie	pot	room	na	na	na	room88	50	room_play	4885	na	5376	-	-
-hairspray	Sal	ante	joined	use.hairspray.spray.sal	started	-	61	20	direct	1428	-	5900	7157	-
-hairspray	Sal	deal	short	use.hairspray.spray.sal	started	-	61	20	direct	1778	-	5808	7065	-
-hairspray	Sal	before_draw	joined	use.hairspray.spray.sal	started	-	61	20	direct	1779	-	5808	7065	-
-hairspray	Sal	draw	joined	use.hairspray.spray.sal	started	-	61	20	direct	2885	-	5844	7102	-
-hairspray	Sal	after_draw	joined	use.hairspray.spray.sal	started	-	61	20	direct	3622	-	5960	7215	-
-hairspray	Sal	showdown	short	use.hairspray.spray.sal	started	-	61	20	direct	4535	-	5948	7203	-
-hairspray	Sal	pot	short	use.hairspray.spray.sal	started	-	61	20	direct	5065	-	5960	7215	-
-hairspray	Vince	ante	joined	use.hairspray.spray.vince	no_moment	cue	61	20	direct	1428	-	5808	7065	-
-hairspray	Vince	deal	short	use.hairspray.spray.vince	no_moment	-	61	20	direct	1778	-	5808	7065	-
-hairspray	Vince	before_draw	joined	use.hairspray.spray.vince	no_moment	cue	61	20	direct	1779	-	5808	7065	-
-hairspray	Vince	draw	joined	use.hairspray.spray.vince	no_moment	-	61	20	direct	2885	-	5808	7065	-
-hairspray	Vince	after_draw	joined	use.hairspray.spray.vince	no_moment	cue	61	20	direct	3622	-	5808	7065	-
-hairspray	Vince	showdown	short	use.hairspray.spray.vince	no_moment	-	61	20	direct	4535	-	5808	7065	-
-hairspray	Vince	pot	short	use.hairspray.spray.vince	no_moment	-	61	20	direct	5065	-	5808	7065	-
-hairspray	Donnie	ante	joined	use.hairspray.spray.donnie	started	cue	61	20	direct	1428	-	5808	7065	-
-hairspray	Donnie	deal	short	use.hairspray.spray.donnie	started	-	61	20	direct	1778	-	5808	7065	-
-hairspray	Donnie	before_draw	joined	use.hairspray.spray.donnie	started	cue	61	20	direct	1779	-	5808	7065	-
-hairspray	Donnie	draw	joined	use.hairspray.spray.donnie	started	cue	61	20	direct	2885	-	5944	7199	-
-hairspray	Donnie	after_draw	joined	use.hairspray.spray.donnie	started	cue	61	20	direct	3622	-	6000	7255	-
-hairspray	Donnie	showdown	short	use.hairspray.spray.donnie	started	-	61	20	direct	4535	-	6044	7300	-
-hairspray	Donnie	pot	short	use.hairspray.spray.donnie	started	-	61	20	direct	5065	-	5648	7225	-
-flare	Sal	ante	room	na	na	na	room101	20	room_strike	1362	room_lines_3	6164	-	-
-flare	Sal	deal	room	na	na	na	room101	20	room_strike	1663	room_lines_3	6012	-	-
-flare	Sal	before_draw	room	na	na	na	room101	20	room_strike	1664	room_lines_3	6012	-	-
-flare	Sal	draw	room	na	na	na	room101	20	room_strike	2916	room_lines_3	6272	-	-
-flare	Sal	after_draw	room	na	na	na	room101	20	room_strike	3670	room_lines_3	6412	-	-
-flare	Sal	showdown	room	na	na	na	room101	20	room_strike	4481	room_lines_3	6260	-	-
-flare	Sal	pot	room	na	na	na	room101	20	room_strike	5005	room_lines_3	5896	-	-
-flare	Vince	ante	room	na	na	na	room101	20	room_strike	1362	room_lines_3	6164	-	-
-flare	Vince	deal	room	na	na	na	room101	20	room_strike	1663	room_lines_3	6012	-	-
-flare	Vince	before_draw	room	na	na	na	room101	20	room_strike	1664	room_lines_3	6012	-	-
-flare	Vince	draw	room	na	na	na	room101	20	room_strike	2916	room_lines_3	6272	-	-
-flare	Vince	after_draw	room	na	na	na	room101	20	room_strike	3670	room_lines_3	6412	-	-
-flare	Vince	showdown	room	na	na	na	room101	20	room_strike	4481	room_lines_3	6260	-	-
-flare	Vince	pot	room	na	na	na	room101	20	room_strike	5005	room_lines_3	5896	-	-
-flare	Donnie	ante	room	na	na	na	room101	20	room_strike	1362	room_lines_3	6164	-	-
-flare	Donnie	deal	room	na	na	na	room101	20	room_strike	1663	room_lines_3	6012	-	-
-flare	Donnie	before_draw	room	na	na	na	room101	20	room_strike	1664	room_lines_3	6012	-	-
-flare	Donnie	draw	room	na	na	na	room101	20	room_strike	2916	room_lines_3	6272	-	-
-flare	Donnie	after_draw	room	na	na	na	room101	20	room_strike	3670	room_lines_3	6412	-	-
-flare	Donnie	showdown	room	na	na	na	room101	20	room_strike	4481	room_lines_3	6260	-	-
-flare	Donnie	pot	room	na	na	na	room101	20	room_strike	5005	room_lines_3	5896	-	-
-firecrackers	Sal	ante	joined	use.firecrackers.single.sal	no_moment	-	hold	-	-	-	-	-	-	-
-firecrackers	Sal	deal	short	use.firecrackers.single.sal	no_moment	-	hold	-	-	-	-	-	-	-
-firecrackers	Sal	before_draw	joined	use.firecrackers.single.sal	no_moment	-	hold	-	-	-	-	-	-	-
-firecrackers	Sal	draw	joined	use.firecrackers.single.sal	no_moment	-	hold	-	-	-	-	-	-	-
-firecrackers	Sal	after_draw	joined	use.firecrackers.single.sal	no_moment	-	hold	-	-	-	-	-	-	-
-firecrackers	Sal	showdown	short	use.firecrackers.single.sal	no_moment	-	hold	-	-	-	-	-	-	-
-firecrackers	Sal	pot	short	use.firecrackers.single.sal	no_moment	-	hold	-	-	-	-	-	-	-
-firecrackers	Vince	ante	joined	use.firecrackers.single.vince	no_moment	cue	hold	-	-	-	-	-	-	-
-firecrackers	Vince	deal	short	use.firecrackers.single.vince	no_moment	-	hold	-	-	-	-	-	-	-
-firecrackers	Vince	before_draw	joined	use.firecrackers.single.vince	no_moment	cue	hold	-	-	-	-	-	-	-
-firecrackers	Vince	draw	joined	use.firecrackers.single.vince	no_moment	-	hold	-	-	-	-	-	-	-
-firecrackers	Vince	after_draw	joined	use.firecrackers.single.vince	no_moment	-	hold	-	-	-	-	-	-	-
-firecrackers	Vince	showdown	short	use.firecrackers.single.vince	no_moment	-	hold	-	-	-	-	-	-	-
-firecrackers	Vince	pot	short	use.firecrackers.single.vince	no_moment	-	hold	-	-	-	-	-	-	-
-firecrackers	Donnie	ante	joined	use.firecrackers.single.donnie	no_moment	cue	hold	-	-	-	-	-	-	-
-firecrackers	Donnie	deal	short	use.firecrackers.single.donnie	no_moment	-	hold	-	-	-	-	-	-	-
-firecrackers	Donnie	before_draw	joined	use.firecrackers.single.donnie	no_moment	cue	hold	-	-	-	-	-	-	-
-firecrackers	Donnie	draw	joined	use.firecrackers.single.donnie	no_moment	cue	hold	-	-	-	-	-	-	-
-firecrackers	Donnie	after_draw	joined	use.firecrackers.single.donnie	no_moment	cue	hold	-	-	-	-	-	-	-
-firecrackers	Donnie	showdown	short	use.firecrackers.single.donnie	no_moment	-	hold	-	-	-	-	-	-	-
-firecrackers	Donnie	pot	short	use.firecrackers.single.donnie	no_moment	-	hold	-	-	-	-	-	-	-
-bottle_rocket	Sal	ante	room	na	na	na	na	-	-	-	-	-	-	-
-bottle_rocket	Sal	deal	room	na	na	na	na	-	-	-	-	-	-	-
-bottle_rocket	Sal	before_draw	room	na	na	na	na	-	-	-	-	-	-	-
-bottle_rocket	Sal	draw	room	na	na	na	na	-	-	-	-	-	-	-
-bottle_rocket	Sal	after_draw	room	na	na	na	na	-	-	-	-	-	-	-
-bottle_rocket	Sal	showdown	room	na	na	na	na	-	-	-	-	-	-	-
-bottle_rocket	Sal	pot	room	na	na	na	na	-	-	-	-	-	-	-
-bottle_rocket	Vince	ante	room	na	na	na	na	-	-	-	-	-	-	-
-bottle_rocket	Vince	deal	room	na	na	na	na	-	-	-	-	-	-	-
-bottle_rocket	Vince	before_draw	room	na	na	na	na	-	-	-	-	-	-	-
-bottle_rocket	Vince	draw	room	na	na	na	na	-	-	-	-	-	-	-
-bottle_rocket	Vince	after_draw	room	na	na	na	na	-	-	-	-	-	-	-
-bottle_rocket	Vince	showdown	room	na	na	na	na	-	-	-	-	-	-	-
-bottle_rocket	Vince	pot	room	na	na	na	na	-	-	-	-	-	-	-
-bottle_rocket	Donnie	ante	room	na	na	na	na	-	-	-	-	-	-	-
-bottle_rocket	Donnie	deal	room	na	na	na	na	-	-	-	-	-	-	-
-bottle_rocket	Donnie	before_draw	room	na	na	na	na	-	-	-	-	-	-	-
-bottle_rocket	Donnie	draw	room	na	na	na	na	-	-	-	-	-	-	-
-bottle_rocket	Donnie	after_draw	room	na	na	na	na	-	-	-	-	-	-	-
-bottle_rocket	Donnie	showdown	room	na	na	na	na	-	-	-	-	-	-	-
-bottle_rocket	Donnie	pot	room	na	na	na	na	-	-	-	-	-	-	-
-extinguisher	Sal	ante	joined	use.extinguisher.blast.sal	started	-	64	40	direct	1489	-	5840	7098	-
-extinguisher	Sal	deal	stream	use.extinguisher.blast.sal	started	-	64	40	direct	1794	-	5824	7081	-
-extinguisher	Sal	before_draw	joined	use.extinguisher.blast.sal	started	-	64	40	direct	1795	-	5824	7081	-
-extinguisher	Sal	draw	joined	use.extinguisher.blast.sal	started	-	64	40	direct	2901	-	5896	7154	-
-extinguisher	Sal	after_draw	joined	use.extinguisher.blast.sal	started	-	64	40	direct	3638	-	5980	7236	-
-extinguisher	Sal	showdown	stream	use.extinguisher.blast.sal	started	-	64	40	direct	4551	-	5980	7236	-
-extinguisher	Sal	pot	stream	use.extinguisher.blast.sal	started	-	64	40	direct	5081	-	5992	7248	-
-extinguisher	Vince	ante	joined	use.extinguisher.blast.vince	started	-	64	40	direct	1489	-	5824	7081	-
-extinguisher	Vince	deal	stream	use.extinguisher.blast.vince	started	-	64	40	direct	1794	-	5824	7081	-
-extinguisher	Vince	before_draw	joined	use.extinguisher.blast.vince	started	-	64	40	direct	1795	-	5824	7081	-
-extinguisher	Vince	draw	joined	use.extinguisher.blast.vince	started	-	64	40	direct	2901	-	5824	7081	-
-extinguisher	Vince	after_draw	joined	use.extinguisher.blast.vince	started	-	64	40	direct	3638	-	5904	7159	-
-extinguisher	Vince	showdown	stream	use.extinguisher.blast.vince	started	-	64	40	direct	4551	-	5904	7159	-
-extinguisher	Vince	pot	stream	use.extinguisher.blast.vince	started	-	64	40	direct	5081	-	5776	7096	-
-extinguisher	Donnie	ante	joined	use.extinguisher.blast.donnie	started	cue	64	40	direct	1489	-	5892	7149	-
-extinguisher	Donnie	deal	stream	use.extinguisher.blast.donnie	started	-	64	40	direct	1794	-	5824	7081	-
-extinguisher	Donnie	before_draw	joined	use.extinguisher.blast.donnie	started	cue	64	40	direct	1795	-	5824	7081	-
-extinguisher	Donnie	draw	joined	use.extinguisher.blast.donnie	started	cue	64	40	direct	2901	-	5968	7225	-
-extinguisher	Donnie	after_draw	joined	use.extinguisher.blast.donnie	started	cue	64	40	direct	3638	-	6024	7281	-
-extinguisher	Donnie	showdown	stream	use.extinguisher.blast.donnie	started	-	64	40	direct	4551	-	6068	7326	-
-extinguisher	Donnie	pot	stream	use.extinguisher.blast.donnie	started	-	64	40	direct	5081	-	5664	7251	-
-clippers	Sal	ante	joined	use.clippers.sides.sal	started	-	hold	-	-	-	-	-	-	-
-clippers	Sal	deal	short	use.clippers.sides.sal	started	-	hold	-	-	-	-	-	-	-
-clippers	Sal	before_draw	joined	use.clippers.sides.sal	started	-	hold	-	-	-	-	-	-	-
-clippers	Sal	draw	joined	use.clippers.sides.sal	started	-	hold	-	-	-	-	-	-	-
-clippers	Sal	after_draw	joined	use.clippers.sides.sal	started	-	hold	-	-	-	-	-	-	-
-clippers	Sal	showdown	short	use.clippers.sides.sal	started	-	hold	-	-	-	-	-	-	-
-clippers	Sal	pot	short	use.clippers.sides.sal	started	-	hold	-	-	-	-	-	-	-
-clippers	Vince	ante	joined	use.clippers.hair.vince	started	cue	hold	-	-	-	-	-	-	-
-clippers	Vince	deal	short	use.clippers.hair.vince	started	-	hold	-	-	-	-	-	-	-
-clippers	Vince	before_draw	joined	use.clippers.hair.vince	started	cue	hold	-	-	-	-	-	-	-
-clippers	Vince	draw	joined	use.clippers.hair.vince	started	cue	hold	-	-	-	-	-	-	-
-clippers	Vince	after_draw	joined	use.clippers.hair.vince	started	cue	hold	-	-	-	-	-	-	-
-clippers	Vince	showdown	short	use.clippers.hair.vince	started	-	hold	-	-	-	-	-	-	-
-clippers	Vince	pot	short	use.clippers.hair.vince	started	-	hold	-	-	-	-	-	-	-
-clippers	Donnie	ante	joined	use.clippers.mullet.donnie	started	cue	hold	-	-	-	-	-	-	-
-clippers	Donnie	deal	short	use.clippers.mullet.donnie	started	-	hold	-	-	-	-	-	-	-
-clippers	Donnie	before_draw	joined	use.clippers.mullet.donnie	started	-	hold	-	-	-	-	-	-	-
-clippers	Donnie	draw	joined	use.clippers.mullet.donnie	started	cue	hold	-	-	-	-	-	-	-
-clippers	Donnie	after_draw	joined	use.clippers.mullet.donnie	started	-	hold	-	-	-	-	-	-	-
-clippers	Donnie	showdown	short	use.clippers.mullet.donnie	started	-	hold	-	-	-	-	-	-	-
-clippers	Donnie	pot	short	use.clippers.mullet.donnie	started	-	hold	-	-	-	-	-	-	-
-tonic	Sal	ante	joined	use.tonic.grow.sal	started	-	81	30	direct	1461	action@1464+line@1631	6184	7439	-
-tonic	Sal	deal	short	use.tonic.grow.sal	started	-	81	30	direct	1872	action@2256+line@1884	5904	7380	-
-tonic	Sal	before_draw	joined	use.tonic.grow.sal	started	-	81	30	direct	1873	action@2256+line@1885	5904	7380	-
-tonic	Sal	draw	joined	use.tonic.grow.sal	started	-	81	30	direct	2979	action@2984+line@3080	6232	7711	-
-tonic	Sal	after_draw	joined	use.tonic.grow.sal	started	-	81	30	direct	3716	action@3796+line@3826	6256	7735	-
-tonic	Sal	showdown	short	use.tonic.grow.sal	started	-	81	30	direct	4629	action@4684+line@4768	6008	7827	-
-tonic	Sal	pot	short	use.tonic.grow.sal	started	-	81	30	direct	5159	action@5164+line@5604	6020	7470	-
-tonic	Vince	ante	joined	use.tonic.nothing.vince	started	cue	81	30	direct	1461	action@1464+line@1631	5904	7159	-
-tonic	Vince	deal	short	use.tonic.nothing.vince	started	-	81	30	direct	1872	line@1917	5904	7159	-
-tonic	Vince	before_draw	joined	use.tonic.nothing.vince	started	cue	81	30	direct	1873	line@1918	5904	7159	-
-tonic	Vince	draw	joined	use.tonic.nothing.vince	started	cue	81	30	direct	2979	action@2984+line@3080	5904	7159	-
-tonic	Vince	after_draw	joined	use.tonic.nothing.vince	started	cue	81	30	direct	3716	line@3826	5948	7204	-
-tonic	Vince	showdown	short	use.tonic.nothing.vince	started	-	81	30	direct	4629	action@4632+line@4768	5980	7237	-
-tonic	Vince	pot	short	use.tonic.nothing.vince	started	-	81	30	direct	5159	action@5164+line@5604	5854	7174	-
-tonic	Donnie	ante	joined	use.tonic.nothing.donnie	started	cue	81	30	direct	1461	action@1464+line@1631	5936	7194	-
-tonic	Donnie	deal	short	use.tonic.nothing.donnie	started	-	81	30	direct	1872	line@1884	5904	7159	-
-tonic	Donnie	before_draw	joined	use.tonic.nothing.donnie	started	-	81	30	direct	1873	line@1885	5904	7159	-
-tonic	Donnie	draw	joined	use.tonic.nothing.donnie	started	cue	81	30	direct	2979	line@3080	6012	7270	-
-tonic	Donnie	after_draw	joined	use.tonic.nothing.donnie	started	-	81	30	direct	3716	line@3826	6068	7326	-
-tonic	Donnie	showdown	short	use.tonic.nothing.donnie	started	-	81	30	direct	4629	line@4768	6116	7371	-
-tonic	Donnie	pot	short	use.tonic.nothing.donnie	started	-	81	30	direct	5159	line@5604	5744	7296	-
+item	man	stage	C_route	C_event	C_reply	C_gesture	observed_receipt	observed_paid_USD	observed_grip_use	observed_dispatch	observed_answer	observed_end	observed_next_turn	observed_render	base	actual_use_stage	release_stage_if_checked_here
+lighter	Sal	ante	joined	use.lighter.flame.sal	started	-	90	10	direct	1071	action@1076	5540	-	-	F	ante	-
+lighter	Sal	deal	short	use.lighter.flame.sal	started	-	90	10	direct	1510	action@1892	5540	-	-	F	deal	-
+lighter	Sal	before_draw	joined	use.lighter.flame.sal	started	-	90	10	direct	1516	action@1892	5540	-	-	F	before_draw	-
+lighter	Sal	draw	joined	use.lighter.flame.sal	started	-	90	10	direct	2622	action@2624	5860	-	-	F	draw	-
+lighter	Sal	after_draw	joined	use.lighter.flame.sal	started	-	90	10	direct	3359	action@3436	5980	-	-	F	after_draw	-
+lighter	Sal	showdown	short	use.lighter.flame.sal	started	-	90	10	direct	4272	action@4320	5628	-	-	F	showdown	-
+lighter	Sal	pot	short	use.lighter.flame.sal	started	-	90	10	direct	4802	action@4804	5800	-	-	F	pot	-
+lighter	Vince	ante	joined	use.lighter.flame.vince	started	cue	90	10	direct	1076	action@1080	5456	-	-	F	ante	-
+lighter	Vince	deal	short	use.lighter.flame.vince	started	-	90	10	direct	1424	action@1428+palm_FAIL	5456	-	-	F	deal	-
+lighter	Vince	before_draw	joined	use.lighter.flame.vince	started	cue	90	10	direct	1430	action@1432+palm_FAIL	5456	-	-	F	before_draw	-
+lighter	Vince	draw	joined	use.lighter.flame.vince	started	cue	90	10	direct	2536	action@2540	5668	-	-	F	draw	-
+lighter	Vince	after_draw	joined	use.lighter.flame.vince	started	cue	90	10	direct	3273	action@3276	5724	-	-	F	after_draw	-
+lighter	Vince	showdown	short	use.lighter.flame.vince	started	-	90	10	direct	4186	action@4188	5372	-	-	F	showdown	-
+lighter	Vince	pot	short	use.lighter.flame.vince	started	-	90	10	direct	4716	action@4720	5406	-	-	F	pot	-
+lighter	Donnie	ante	joined	use.lighter.flame.donnie	no_moment	cue	90	10	direct	1071	action@1076	5540	-	-	F	ante	-
+lighter	Donnie	deal	short	use.lighter.flame.donnie	no_moment	-	90	10	direct	1510	action@1512+palm_FAIL	5540	-	-	F	deal	-
+lighter	Donnie	before_draw	joined	use.lighter.flame.donnie	no_moment	cue	90	10	direct	1516	action@1520	5540	-	-	F	before_draw	-
+lighter	Donnie	draw	joined	use.lighter.flame.donnie	no_moment	cue	90	10	direct	2622	action@2624	5664	-	-	F	draw	-
+lighter	Donnie	after_draw	joined	use.lighter.flame.donnie	no_moment	cue	90	10	direct	3359	action@3364+palm_FAIL	5720	-	-	F	after_draw	-
+lighter	Donnie	showdown	short	use.lighter.flame.donnie	no_moment	-	90	10	direct	4272	action@4276+palm_FAIL	5768	-	-	F	showdown	-
+lighter	Donnie	pot	short	use.lighter.flame.donnie	no_moment	-	90	10	direct	4802	action@4804	5540	-	-	F	pot	-
+whiskey_bottle	Sal	ante	joined	hands.drink.sal	started	-	86	20	spill_long	1455	action@1460	6180	7438	-	F	ante	-
+whiskey_bottle	Sal	deal	short	hands.drink.sal	started	-	86	20	spill_long	1784	action@2168	5880	7137	-	F	deal	-
+whiskey_bottle	Sal	before_draw	joined	hands.drink.sal	started	-	86	20	spill_long	1785	action@2168	5880	7138	-	F	before_draw	-
+whiskey_bottle	Sal	draw	joined	hands.drink.sal	started	-	86	20	spill_long	2891	action@2896	6056	7312	-	F	draw	-
+whiskey_bottle	Sal	after_draw	joined	hands.drink.sal	started	-	86	20	spill_long	3628	action@3708	6136	7394	-	F	after_draw	-
+whiskey_bottle	Sal	showdown	short	hands.drink.sal	started	-	86	20	spill_long	4541	action@4596	6136	7394	-	F	showdown	-
+whiskey_bottle	Sal	pot	short	hands.drink.sal	started	-	86	20	spill_long	5071	action@5076	6148	7406	-	F	pot	-
+whiskey_bottle	Vince	ante	joined	hands.drink.vince	started	-	86	20	spill_long	1455	-	5904	7162	-	F	ante	-
+whiskey_bottle	Vince	deal	short	hands.drink.vince	started	-	86	20	spill	1784	-	5816	7071	-	F	deal	-
+whiskey_bottle	Vince	before_draw	joined	hands.drink.vince	started	-	86	20	spill	1785	-	5816	7071	-	F	before_draw	-
+whiskey_bottle	Vince	draw	joined	hands.drink.vince	started	-	86	20	spill_long	2891	-	5816	7071	-	F	draw	-
+whiskey_bottle	Vince	after_draw	joined	hands.drink.vince	started	-	86	20	spill_long	3628	-	5892	7149	-	F	after_draw	-
+whiskey_bottle	Vince	showdown	short	hands.drink.vince	started	-	86	20	spill_long	4541	-	5892	7149	-	F	showdown	-
+whiskey_bottle	Vince	pot	short	hands.drink.vince	started	-	86	20	spill_long	5071	-	5766	7086	-	F	pot	-
+whiskey_bottle	Donnie	ante	joined	hands.drink.donnie	started	cue	86	20	spill	1455	action@1460	5964	7219	-	F	ante	-
+whiskey_bottle	Donnie	deal	short	hands.drink.donnie	started	-	86	20	spill	1784	action@1788	5816	7071	-	F	deal	-
+whiskey_bottle	Donnie	before_draw	joined	hands.drink.donnie	started	cue	86	20	spill	1785	action@1788	5816	7071	-	F	before_draw	-
+whiskey_bottle	Donnie	draw	joined	hands.drink.donnie	started	cue	86	20	spill	2891	action@2896	6040	7295	-	F	draw	-
+whiskey_bottle	Donnie	after_draw	joined	hands.drink.donnie	started	cue	86	20	spill	3628	action@3632	6096	7351	-	F	after_draw	-
+whiskey_bottle	Donnie	showdown	short	hands.drink.donnie	started	-	86	20	spill	4541	action@4544	6140	7396	-	F	showdown	-
+whiskey_bottle	Donnie	pot	short	hands.drink.donnie	started	-	86	20	spill	5071	action@5076	5656	7052	-	F	pot	-
+glass	Sal	ante	joined	hands.drink.sal	started	-	87	10	spill_long	1464	line@1595	6200	7458	-	F	ante	-
+glass	Sal	deal	short	hands.drink.sal	started	-	87	10	spill_long	1836	line@1956	5932	7189	-	F	deal	-
+glass	Sal	before_draw	joined	hands.drink.sal	started	-	87	10	spill_long	1837	line@1957	5932	7190	-	F	before_draw	-
+glass	Sal	draw	joined	hands.drink.sal	started	-	87	10	spill_long	2943	line@3063	6108	7364	-	F	draw	-
+glass	Sal	after_draw	joined	hands.drink.sal	started	-	87	10	spill_long	3680	line@3930	6188	7446	-	F	after_draw	-
+glass	Sal	showdown	short	hands.drink.sal	started	-	87	10	spill_long	4593	line@4732	6188	7446	-	F	showdown	-
+glass	Sal	pot	short	hands.drink.sal	started	-	87	10	spill_long	5123	line@5568	6200	7458	-	F	pot	-
+glass	Vince	ante	joined	hands.drink.vince	started	-	87	10	spill_long	1464	line@1595	5884	7141	-	F	ante	-
+glass	Vince	deal	short	hands.drink.vince	started	-	87	10	spill_long	1836	line@1956	5868	7123	-	F	deal	-
+glass	Vince	before_draw	joined	hands.drink.vince	started	-	87	10	spill_long	1837	line@1957	5868	7123	-	F	before_draw	-
+glass	Vince	draw	joined	hands.drink.vince	started	-	87	10	spill_long	2943	line@3063	5868	7123	-	F	draw	-
+glass	Vince	after_draw	joined	hands.drink.vince	started	-	87	10	spill_long	3680	line@3930	5944	7201	-	F	after_draw	-
+glass	Vince	showdown	short	hands.drink.vince	started	-	87	10	spill_long	4593	line@4732	5944	7201	-	F	showdown	-
+glass	Vince	pot	short	hands.drink.vince	started	-	87	10	spill_long	5123	line@5568	5818	7138	-	F	pot	-
+glass	Donnie	ante	joined	hands.drink.donnie	started	cue	87	10	spill	1464	code+line@1595	6016	7271	-	F	ante	-
+glass	Donnie	deal	short	hands.drink.donnie	started	-	87	10	spill	1836	code+line@1837	5868	7123	-	F	deal	-
+glass	Donnie	before_draw	joined	hands.drink.donnie	started	cue	87	10	spill	1837	code+line@1838	5868	7123	-	F	before_draw	-
+glass	Donnie	draw	joined	hands.drink.donnie	started	cue	87	10	spill	2943	code+line@3044	6092	7347	-	F	draw	-
+glass	Donnie	after_draw	joined	hands.drink.donnie	started	cue	87	10	spill	3680	code+line@3790	6148	7403	-	F	after_draw	-
+glass	Donnie	showdown	short	hands.drink.donnie	started	-	87	10	spill	4593	code+line@4732	6192	7448	-	F	showdown	-
+glass	Donnie	pot	short	hands.drink.donnie	started	-	87	10	spill	5123	code+line@5568	5708	7104	-	F	pot	-
+beer	Sal	ante	joined	hands.drink.sal	started	-	67	10	spill_long	1446	-	6172	7429	-	F	ante	-
+beer	Sal	deal	short	hands.drink.sal	started	-	67	10	spill_long	1804	-	5900	7157	-	F	deal	-
+beer	Sal	before_draw	joined	hands.drink.sal	started	-	67	10	spill_long	1805	-	5900	7158	-	F	before_draw	-
+beer	Sal	draw	joined	hands.drink.sal	started	-	67	10	spill_long	2911	-	6076	7332	-	F	draw	-
+beer	Sal	after_draw	joined	hands.drink.sal	started	-	67	10	spill_long	3648	-	6156	7414	-	F	after_draw	-
+beer	Sal	showdown	short	hands.drink.sal	started	-	67	10	spill_long	4561	-	6156	7414	-	F	showdown	-
+beer	Sal	pot	short	hands.drink.sal	started	-	67	10	spill_long	5091	-	6168	7426	-	F	pot	-
+beer	Vince	ante	joined	hands.drink.vince	started	-	67	10	spill_long	1446	-	5896	7153	-	F	ante	-
+beer	Vince	deal	short	hands.drink.vince	started	-	67	10	spill_long	1804	-	5836	7091	-	F	deal	-
+beer	Vince	before_draw	joined	hands.drink.vince	started	-	67	10	spill_long	1805	-	5836	7091	-	F	before_draw	-
+beer	Vince	draw	joined	hands.drink.vince	started	-	67	10	spill_long	2911	-	5836	7091	-	F	draw	-
+beer	Vince	after_draw	joined	hands.drink.vince	started	-	67	10	spill_long	3648	-	5912	7169	-	F	after_draw	-
+beer	Vince	showdown	short	hands.drink.vince	started	-	67	10	spill_long	4561	-	5912	7169	-	F	showdown	-
+beer	Vince	pot	short	hands.drink.vince	started	-	67	10	spill_long	5091	-	5786	7106	-	F	pot	-
+beer	Donnie	ante	joined	hands.drink.donnie	started	cue	67	10	spill	1446	code	5944	7202	-	F	ante	-
+beer	Donnie	deal	short	hands.drink.donnie	started	-	67	10	spill	1804	code	5836	7091	-	F	deal	-
+beer	Donnie	before_draw	joined	hands.drink.donnie	started	cue	67	10	spill	1805	code	5836	7091	-	F	before_draw	-
+beer	Donnie	draw	joined	hands.drink.donnie	started	cue	67	10	spill	2911	code	6060	7315	-	F	draw	-
+beer	Donnie	after_draw	joined	hands.drink.donnie	started	cue	67	10	spill	3648	code	6116	7371	-	F	after_draw	-
+beer	Donnie	showdown	short	hands.drink.donnie	started	-	67	10	spill	4561	code	6160	7416	-	F	showdown	-
+beer	Donnie	pot	short	hands.drink.donnie	started	-	67	10	spill	5091	code	5676	7072	-	F	pot	-
+dice	Sal	ante	joined	hands.throw.sal	no_moment	-	62	10	air_hit	1170	action@1172	5708	-	-	F	ante	-
+dice	Sal	deal	short	hands.throw.sal	no_moment	-	65	10	air_hit	1332	action@1716	5364	-	-	F	deal	-
+dice	Sal	before_draw	joined	hands.throw.sal	no_moment	-	65	10	air_hit	1506	action@1716	5460	-	-	F	before_draw	-
+dice	Sal	draw	joined	hands.throw.sal	no_moment	-	65	10	air_hit	2612	action@2616	5564	-	-	F	draw	-
+dice	Sal	after_draw	joined	hands.throw.sal	no_moment	-	65	10	air_hit	3349	action@3352	5608	-	-	F	after_draw	-
+dice	Sal	showdown	short	hands.throw.sal	no_moment	-	65	10	air_hit	4262	action@4316	5204	-	-	F	showdown	-
+dice	Sal	pot	short	hands.throw.sal	no_moment	-	65	10	air_hit	4792	action@4796	5364	-	-	F	pot	-
+dice	Vince	ante	joined	hands.throw.vince	no_moment	cue	62	10	air_hit	1170	action@1172	5700	-	-	F	ante	-
+dice	Vince	deal	short	hands.throw.vince	no_moment	-	65	10	air_hit	1332	action@1336	5364	-	-	F	deal	-
+dice	Vince	before_draw	joined	hands.throw.vince	no_moment	cue	65	10	air_hit	1506	action@1508	5364	-	-	F	before_draw	-
+dice	Vince	draw	joined	hands.throw.vince	no_moment	cue	65	10	air_hit	2612	action@2616	5520	-	-	F	draw	-
+dice	Vince	after_draw	joined	hands.throw.vince	no_moment	-	65	10	air_hit	3349	action@3352	5452	-	-	F	after_draw	-
+dice	Vince	showdown	short	hands.throw.vince	no_moment	-	65	10	air_hit	4262	action@4264	5304	-	-	F	showdown	-
+dice	Vince	pot	short	hands.throw.vince	no_moment	-	65	10	air_hit	4792	action@4796	5364	-	-	F	pot	-
+dice	Donnie	ante	joined	hands.throw.donnie	no_moment	cue	62	10	air_hit	1165	action@1168	5616	-	-	F	ante	-
+dice	Donnie	deal	short	hands.throw.donnie	no_moment	-	65	10	air_hit	1332	action@1336	5364	-	-	F	deal	-
+dice	Donnie	before_draw	joined	hands.throw.donnie	no_moment	cue	65	10	air_hit	1501	action@1504	5364	-	-	F	before_draw	-
+dice	Donnie	draw	joined	hands.throw.donnie	no_moment	cue	65	10	air_hit	2607	action@2612	5464	-	-	F	draw	-
+dice	Donnie	after_draw	joined	hands.throw.donnie	no_moment	cue	65	10	air_hit	3344	action@3348	5516	-	-	F	after_draw	-
+dice	Donnie	showdown	short	hands.throw.donnie	no_moment	-	65	10	air_hit	4257	action@4324	5204	-	-	F	showdown	-
+dice	Donnie	pot	short	hands.throw.donnie	no_moment	-	65	10	air_hit	4787	action@4792	5364	-	-	F	pot	-
+peanuts	Sal	ante	joined	hands.peanut.sal	started	-	66	10	air_hit	1520	-	6028	-	-	F	ante	-
+peanuts	Sal	deal	short	hands.peanut.sal	started	-	66	10	air_hit	1654	-	5684	-	-	F	deal	-
+peanuts	Sal	before_draw	joined	hands.peanut.sal	started	-	66	10	air_hit	1822	-	5684	-	-	F	before_draw	-
+peanuts	Sal	draw	joined	hands.peanut.sal	started	-	66	10	air_hit	2928	-	5980	-	-	F	draw	-
+peanuts	Sal	after_draw	joined	hands.peanut.sal	started	-	66	10	air_hit	3665	-	5876	-	-	F	after_draw	-
+peanuts	Sal	showdown	short	hands.peanut.sal	started	-	66	10	air_hit	4578	-	5704	-	-	F	showdown	-
+peanuts	Sal	pot	short	hands.peanut.sal	started	-	66	10	air_hit	5108	-	5704	-	-	F	pot	-
+peanuts	Vince	ante	joined	hands.peanut.vince	started	-	66	10	air_hit	1520	-	5852	-	-	F	ante	-
+peanuts	Vince	deal	short	hands.peanut.vince	started	-	66	10	air_hit	1654	-	5684	-	-	F	deal	-
+peanuts	Vince	before_draw	joined	hands.peanut.vince	started	-	66	10	air_hit	1822	-	5684	-	-	F	before_draw	-
+peanuts	Vince	draw	joined	hands.peanut.vince	started	-	66	10	air_hit	2928	-	5840	-	-	F	draw	-
+peanuts	Vince	after_draw	joined	hands.peanut.vince	started	-	66	10	air_hit	3665	-	5684	-	-	F	after_draw	-
+peanuts	Vince	showdown	short	hands.peanut.vince	started	-	66	10	air_hit	4578	-	5524	-	-	F	showdown	-
+peanuts	Vince	pot	short	hands.peanut.vince	started	-	66	10	air_hit	5108	-	5524	-	-	F	pot	-
+peanuts	Donnie	ante	joined	hands.peanut.donnie	started	-	66	10	air_hit	1520	-	5864	-	-	F	ante	-
+peanuts	Donnie	deal	short	hands.peanut.donnie	started	-	66	10	air_hit	1654	-	5684	-	-	F	deal	-
+peanuts	Donnie	before_draw	joined	hands.peanut.donnie	started	-	66	10	air_hit	1822	-	5684	-	-	F	before_draw	-
+peanuts	Donnie	draw	joined	hands.peanut.donnie	started	-	66	10	air_hit	2928	-	5844	-	-	F	draw	-
+peanuts	Donnie	after_draw	joined	hands.peanut.donnie	started	-	66	10	air_hit	3665	-	5880	-	-	F	after_draw	-
+peanuts	Donnie	showdown	short	hands.peanut.donnie	started	-	66	10	air_hit	4578	-	5524	-	-	F	showdown	-
+peanuts	Donnie	pot	short	hands.peanut.donnie	started	-	66	10	air_hit	5108	-	5524	-	-	F	pot	-
+darts	Sal	ante	joined	use.darts.hit.sal	started	-	109	20	air_caught	1196	line@1254	5936	7191	-	F	ante	ante
+darts	Sal	deal	short	use.darts.hit.sal	started	-	109	20	air_caught_release_only	1668	line@1669	5680	6937	-	F	before_draw	deal
+darts	Sal	before_draw	joined	use.darts.hit.sal	started	-	109	20	air_caught	1672	line@1673	5680	6937	-	F	before_draw	before_draw
+darts	Sal	draw	joined	use.darts.hit.sal	started	-	109	20	air_caught	2778	line@2858	5760	7018	-	F	draw	draw
+darts	Sal	after_draw	joined	use.darts.hit.sal	started	-	109	20	air_caught	3515	line@3604	5876	7131	-	F	after_draw	after_draw
+darts	Sal	showdown	short	use.darts.hit.sal	started	-	109	20	air_caught	4429	line@4546	5864	7119	-	F	showdown	showdown
+darts	Sal	pot	short	use.darts.hit.sal	started	-	109	20	air_caught	4960	line@5382	5876	7131	-	F	pot	pot
+darts	Vince	ante	joined	use.darts.hit.vince	started	-	109	20	air_caught	1196	line@1254	5680	6937	-	F	ante	ante
+darts	Vince	deal	short	use.darts.hit.vince	started	-	109	20	air_caught_release_only	1668	line@1713	5680	6937	-	F	before_draw	deal
+darts	Vince	before_draw	joined	use.darts.hit.vince	started	-	109	20	air_caught	1672	line@1717	5680	6937	-	F	before_draw	before_draw
+darts	Vince	draw	joined	use.darts.hit.vince	started	-	109	20	air_caught	2778	line@2858	5680	6937	-	F	draw	draw
+darts	Vince	after_draw	joined	use.darts.hit.vince	started	-	109	20	air_caught	3516	line@3604	5724	6982	-	F	after_draw	after_draw
+darts	Vince	showdown	short	use.darts.hit.vince	started	-	109	20	air_caught	4428	line@4546	5760	7015	-	F	showdown	showdown
+darts	Vince	pot	short	use.darts.hit.vince	started	-	109	20	air_caught	4959	line@5382	5632	6952	-	F	pot	pot
+darts	Donnie	ante	joined	use.darts.hit.donnie	started	-	109	20	air_bounce	1196	line@1254	5664	6919	-	F	ante	ante
+darts	Donnie	deal	short	use.darts.hit.donnie	started	-	109	20	air_bounce_release_only	1668	line@1669	5680	6937	-	F	before_draw	deal
+darts	Donnie	before_draw	joined	use.darts.hit.donnie	started	-	109	20	air_bounce	1672	line@1673	5680	6937	-	F	before_draw	before_draw
+darts	Donnie	draw	joined	use.darts.hit.donnie	started	-	109	20	air_bounce	2778	line@2858	5820	7076	-	F	draw	draw
+darts	Donnie	after_draw	joined	use.darts.hit.donnie	started	-	109	20	air_bounce	3515	line@3604	5876	7132	-	F	after_draw	after_draw
+darts	Donnie	showdown	short	use.darts.hit.donnie	started	-	109	20	air_bounce	4428	line@4546	5920	7177	-	F	showdown	showdown
+darts	Donnie	pot	short	use.darts.hit.donnie	started	-	109	20	air_bounce	4956	line@5382	5520	7102	-	F	pot	pot
+ball	Sal	ante	joined	use.ball.hit.sal	no_moment	-	70	10	air_hit	1202	action@1240	5600	-	-	F	ante	-
+ball	Sal	deal	short	use.ball.hit.sal	no_moment	-	70	10	air_head_pad	1298	action@1680	5328	-	-	F	deal	-
+ball	Sal	before_draw	joined	use.ball.hit.sal	no_moment	-	70	10	air_head_pad	1504	action@1680	5364	-	-	F	before_draw	-
+ball	Sal	draw	joined	use.ball.hit.sal	no_moment	-	70	10	air_hit	2610	action@2692	5328	-	-	F	draw	-
+ball	Sal	after_draw	joined	use.ball.hit.sal	no_moment	-	70	10	air_hit	3347	action@3352	5328	-	-	F	after_draw	-
+ball	Sal	showdown	short	use.ball.hit.sal	no_moment	-	70	10	air_hit	4260	action@4316	5336	-	-	F	showdown	-
+ball	Sal	pot	short	use.ball.hit.sal	no_moment	-	70	10	air_hit	4790	action@4792	5328	-	-	F	pot	-
+ball	Vince	ante	joined	use.ball.hit.vince	no_moment	cue	70	10	air_catch	1202	action@1204	5600	-	-	F	ante	-
+ball	Vince	deal	short	use.ball.hit.vince	no_moment	-	70	10	air_catch	1299	action@1304	5328	-	-	F	deal	-
+ball	Vince	before_draw	joined	use.ball.hit.vince	no_moment	cue	70	10	air_catch	1504	action@1508	5328	-	-	F	before_draw	-
+ball	Vince	draw	joined	use.ball.hit.vince	no_moment	cue	70	10	air_catch	2610	action@2612	5420	-	-	F	draw	-
+ball	Vince	after_draw	joined	use.ball.hit.vince	no_moment	-	70	10	air_catch	3347	action@3352	5408	-	-	F	after_draw	-
+ball	Vince	showdown	short	use.ball.hit.vince	no_moment	-	70	10	air_catch	4260	action@4264	5286	-	-	F	showdown	-
+ball	Vince	pot	short	use.ball.hit.vince	no_moment	-	70	10	air_catch	4790	action@4792	5280	-	-	F	pot	-
+ball	Donnie	ante	joined	use.ball.hit.donnie	no_moment	cue	70	10	air_catch	1195	action@1200	5676	-	-	F	ante	-
+ball	Donnie	deal	short	use.ball.hit.donnie	no_moment	-	70	10	air_catch	1299	action@1304	5328	-	-	F	deal	-
+ball	Donnie	before_draw	joined	use.ball.hit.donnie	no_moment	cue	70	10	air_catch	1497	action@1500	5328	-	-	F	before_draw	-
+ball	Donnie	draw	joined	use.ball.hit.donnie	no_moment	cue	70	10	air_catch	2603	action@2708	5528	-	-	F	draw	-
+ball	Donnie	after_draw	joined	use.ball.hit.donnie	no_moment	cue	70	10	air_catch	3340	action@3344	5584	-	-	F	after_draw	-
+ball	Donnie	showdown	short	use.ball.hit.donnie	no_moment	-	70	10	air_hit	4252	action@4288	5328	-	-	F	showdown	-
+ball	Donnie	pot	short	use.ball.hit.donnie	no_moment	-	70	10	air_catch	4783	action@4788	5168	-	-	F	pot	-
+quarters	Sal	ante	joined	use.quarters.hit.sal	no_moment	-	82	10	air_hit	1502	action@1504	5836	-	-	F	ante	-
+quarters	Sal	deal	short	use.quarters.hit.sal	no_moment	-	82	10	air_hit	1576	action@1960	5608	-	-	F	deal	-
+quarters	Sal	before_draw	joined	use.quarters.hit.sal	no_moment	-	82	10	air_hit	1804	action@1960	5608	-	-	F	before_draw	-
+quarters	Sal	draw	joined	use.quarters.hit.sal	no_moment	-	82	10	air_hit	2910	action@2992	5608	-	-	F	draw	-
+quarters	Sal	after_draw	joined	use.quarters.hit.sal	no_moment	-	82	10	air_hit	3647	action@3652	5608	-	-	F	after_draw	-
+quarters	Sal	showdown	short	use.quarters.hit.sal	no_moment	-	82	10	air_hit	4560	action@4616	5636	-	-	F	showdown	-
+quarters	Sal	pot	short	use.quarters.hit.sal	no_moment	-	82	10	air_hit	5090	action@5092	5608	-	-	F	pot	-
+quarters	Vince	ante	joined	use.quarters.hit.vince	no_moment	cue	82	10	air_hit	1502	action@1504	5836	-	-	F	ante	-
+quarters	Vince	deal	short	use.quarters.hit.vince	no_moment	-	82	10	air_hit	1576	action@1580	5608	-	-	F	deal	-
+quarters	Vince	before_draw	joined	use.quarters.hit.vince	no_moment	cue	82	10	air_hit	1804	action@1808	5608	-	-	F	before_draw	-
+quarters	Vince	draw	joined	use.quarters.hit.vince	no_moment	cue	82	10	air_hit	2910	action@2912	5608	-	-	F	draw	-
+quarters	Vince	after_draw	joined	use.quarters.hit.vince	no_moment	-	82	10	air_hit	3647	action@3652	5608	-	-	F	after_draw	-
+quarters	Vince	showdown	short	use.quarters.hit.vince	no_moment	-	82	10	air_hit	4560	action@4564	5636	-	-	F	showdown	-
+quarters	Vince	pot	short	use.quarters.hit.vince	no_moment	-	82	10	air_hit	5090	action@5092	5608	-	-	F	pot	-
+quarters	Donnie	ante	joined	use.quarters.hit.donnie	started	-	82	10	air_hit	1502	action@1504	5836	-	-	F	ante	-
+quarters	Donnie	deal	short	use.quarters.hit.donnie	started	-	82	10	air_hit	1576	action@1580	5608	-	-	F	deal	-
+quarters	Donnie	before_draw	joined	use.quarters.hit.donnie	started	-	82	10	air_hit	1804	action@1808	5608	-	-	F	before_draw	-
+quarters	Donnie	draw	joined	use.quarters.hit.donnie	started	-	82	10	air_hit	2910	action@2988	5732	-	-	F	draw	-
+quarters	Donnie	after_draw	joined	use.quarters.hit.donnie	started	-	82	10	air_hit	3647	action@3652	5788	-	-	F	after_draw	-
+quarters	Donnie	showdown	short	use.quarters.hit.donnie	started	-	82	10	air_hit	4560	action@4564	5728	-	-	F	showdown	-
+quarters	Donnie	pot	short	use.quarters.hit.donnie	started	-	82	10	air_hit	5090	action@5092	5448	-	-	F	pot	-
+camera	Sal	ante	joined	use.camera.shot.sal	started	-	54	40	direct	1422	-	6172	7430	-	F	ante	-
+camera	Sal	deal	short	use.camera.shot.sal	started	-	54	40	direct	1845	-	5876	7132	-	F	deal	-
+camera	Sal	before_draw	joined	use.camera.shot.sal	started	-	54	40	direct	1846	-	5876	7132	-	F	before_draw	-
+camera	Sal	draw	joined	use.camera.shot.sal	started	-	54	40	direct	2952	-	6060	7317	-	F	draw	-
+camera	Sal	after_draw	joined	use.camera.shot.sal	started	-	54	40	direct	3689	-	6172	7430	-	F	after_draw	-
+camera	Sal	showdown	short	use.camera.shot.sal	started	-	54	40	direct	4602	-	6160	7418	-	F	showdown	-
+camera	Sal	pot	short	use.camera.shot.sal	started	-	54	40	direct	5132	-	6172	7430	-	F	pot	-
+camera	Vince	ante	joined	use.camera.shot.vince	started	cue	54	40	direct	1422	-	5876	7132	-	F	ante	-
+camera	Vince	deal	short	use.camera.shot.vince	started	-	54	40	direct	1845	-	5876	7132	-	F	deal	-
+camera	Vince	before_draw	joined	use.camera.shot.vince	started	cue	54	40	direct	1846	-	5876	7132	-	F	before_draw	-
+camera	Vince	draw	joined	use.camera.shot.vince	started	cue	54	40	direct	2952	-	5876	7132	-	F	draw	-
+camera	Vince	after_draw	joined	use.camera.shot.vince	started	-	54	40	direct	3689	-	5936	7193	-	F	after_draw	-
+camera	Vince	showdown	short	use.camera.shot.vince	started	-	54	40	direct	4602	-	5968	7226	-	F	showdown	-
+camera	Vince	pot	short	use.camera.shot.vince	started	-	54	40	direct	5132	-	5843	7163	-	F	pot	-
+camera	Donnie	ante	joined	use.camera.shot.donnie	started	cue	54	40	direct	1422	-	5932	7190	-	F	ante	-
+camera	Donnie	deal	short	use.camera.shot.donnie	started	-	54	40	direct	1845	-	5876	7132	-	F	deal	-
+camera	Donnie	before_draw	joined	use.camera.shot.donnie	started	cue	54	40	direct	1846	-	5876	7132	-	F	before_draw	-
+camera	Donnie	draw	joined	use.camera.shot.donnie	started	cue	54	40	direct	2952	-	6008	7266	-	F	draw	-
+camera	Donnie	after_draw	joined	use.camera.shot.donnie	started	-	54	40	direct	3689	-	6064	7322	-	F	after_draw	-
+camera	Donnie	showdown	short	use.camera.shot.donnie	started	-	54	40	direct	4602	-	6112	7367	-	F	showdown	-
+camera	Donnie	pot	short	use.camera.shot.donnie	started	-	54	40	direct	5132	-	5716	7292	-	F	pot	-
+boombox	Sal	ante	room	na	na	na	room88	50	room_play	1185	na	5664	-	-	F	ante	-
+boombox	Sal	deal	room	na	na	na	room88	50	room_play	1506	na	5536	-	-	F	deal	-
+boombox	Sal	before_draw	room	na	na	na	room88	50	room_play	1599	na	5592	-	-	F	before_draw	-
+boombox	Sal	draw	room	na	na	na	room88	50	room_play	2705	na	5756	-	-	F	draw	-
+boombox	Sal	after_draw	room	na	na	na	room88	50	room_play	3442	na	5804	-	-	F	after_draw	-
+boombox	Sal	showdown	room	na	na	na	room88	50	room_play	4355	na	5859	-	-	F	showdown	-
+boombox	Sal	pot	room	na	na	na	room88	50	room_play	4885	na	5376	-	-	F	pot	-
+boombox	Vince	ante	room	na	na	na	room88	50	room_play	1185	na	5664	-	-	F	ante	-
+boombox	Vince	deal	room	na	na	na	room88	50	room_play	1506	na	5536	-	-	F	deal	-
+boombox	Vince	before_draw	room	na	na	na	room88	50	room_play	1599	na	5592	-	-	F	before_draw	-
+boombox	Vince	draw	room	na	na	na	room88	50	room_play	2705	na	5756	-	-	F	draw	-
+boombox	Vince	after_draw	room	na	na	na	room88	50	room_play	3442	na	5804	-	-	F	after_draw	-
+boombox	Vince	showdown	room	na	na	na	room88	50	room_play	4355	na	5859	-	-	F	showdown	-
+boombox	Vince	pot	room	na	na	na	room88	50	room_play	4885	na	5376	-	-	F	pot	-
+boombox	Donnie	ante	room	na	na	na	room88	50	room_play	1185	na	5664	-	-	F	ante	-
+boombox	Donnie	deal	room	na	na	na	room88	50	room_play	1506	na	5536	-	-	F	deal	-
+boombox	Donnie	before_draw	room	na	na	na	room88	50	room_play	1599	na	5592	-	-	F	before_draw	-
+boombox	Donnie	draw	room	na	na	na	room88	50	room_play	2705	na	5756	-	-	F	draw	-
+boombox	Donnie	after_draw	room	na	na	na	room88	50	room_play	3442	na	5804	-	-	F	after_draw	-
+boombox	Donnie	showdown	room	na	na	na	room88	50	room_play	4355	na	5859	-	-	F	showdown	-
+boombox	Donnie	pot	room	na	na	na	room88	50	room_play	4885	na	5376	-	-	F	pot	-
+hairspray	Sal	ante	joined	use.hairspray.spray.sal	started	-	61	20	direct	1428	-	5900	7157	-	F	ante	-
+hairspray	Sal	deal	short	use.hairspray.spray.sal	started	-	61	20	direct	1778	-	5808	7065	-	F	deal	-
+hairspray	Sal	before_draw	joined	use.hairspray.spray.sal	started	-	61	20	direct	1779	-	5808	7065	-	F	before_draw	-
+hairspray	Sal	draw	joined	use.hairspray.spray.sal	started	-	61	20	direct	2885	-	5844	7102	-	F	draw	-
+hairspray	Sal	after_draw	joined	use.hairspray.spray.sal	started	-	61	20	direct	3622	-	5960	7215	-	F	after_draw	-
+hairspray	Sal	showdown	short	use.hairspray.spray.sal	started	-	61	20	direct	4535	-	5948	7203	-	F	showdown	-
+hairspray	Sal	pot	short	use.hairspray.spray.sal	started	-	61	20	direct	5065	-	5960	7215	-	F	pot	-
+hairspray	Vince	ante	joined	use.hairspray.spray.vince	no_moment	cue	61	20	direct	1428	-	5808	7065	-	F	ante	-
+hairspray	Vince	deal	short	use.hairspray.spray.vince	no_moment	-	61	20	direct	1778	-	5808	7065	-	F	deal	-
+hairspray	Vince	before_draw	joined	use.hairspray.spray.vince	no_moment	cue	61	20	direct	1779	-	5808	7065	-	F	before_draw	-
+hairspray	Vince	draw	joined	use.hairspray.spray.vince	no_moment	-	61	20	direct	2885	-	5808	7065	-	F	draw	-
+hairspray	Vince	after_draw	joined	use.hairspray.spray.vince	no_moment	cue	61	20	direct	3622	-	5808	7065	-	F	after_draw	-
+hairspray	Vince	showdown	short	use.hairspray.spray.vince	no_moment	-	61	20	direct	4535	-	5808	7065	-	F	showdown	-
+hairspray	Vince	pot	short	use.hairspray.spray.vince	no_moment	-	61	20	direct	5065	-	5808	7065	-	F	pot	-
+hairspray	Donnie	ante	joined	use.hairspray.spray.donnie	started	cue	61	20	direct	1428	-	5808	7065	-	F	ante	-
+hairspray	Donnie	deal	short	use.hairspray.spray.donnie	started	-	61	20	direct	1778	-	5808	7065	-	F	deal	-
+hairspray	Donnie	before_draw	joined	use.hairspray.spray.donnie	started	cue	61	20	direct	1779	-	5808	7065	-	F	before_draw	-
+hairspray	Donnie	draw	joined	use.hairspray.spray.donnie	started	cue	61	20	direct	2885	-	5944	7199	-	F	draw	-
+hairspray	Donnie	after_draw	joined	use.hairspray.spray.donnie	started	cue	61	20	direct	3622	-	6000	7255	-	F	after_draw	-
+hairspray	Donnie	showdown	short	use.hairspray.spray.donnie	started	-	61	20	direct	4535	-	6044	7300	-	F	showdown	-
+hairspray	Donnie	pot	short	use.hairspray.spray.donnie	started	-	61	20	direct	5065	-	5648	7225	-	F	pot	-
+flare	Sal	ante	room	na	na	na	room101	20	room_strike	1362	room_lines_3	6164	-	-	F	ante	-
+flare	Sal	deal	room	na	na	na	room101	20	room_strike	1663	room_lines_3	6012	-	-	F	deal	-
+flare	Sal	before_draw	room	na	na	na	room101	20	room_strike	1664	room_lines_3	6012	-	-	F	before_draw	-
+flare	Sal	draw	room	na	na	na	room101	20	room_strike	2916	room_lines_3	6272	-	-	F	draw	-
+flare	Sal	after_draw	room	na	na	na	room101	20	room_strike	3670	room_lines_3	6412	-	-	F	after_draw	-
+flare	Sal	showdown	room	na	na	na	room101	20	room_strike	4481	room_lines_3	6260	-	-	F	showdown	-
+flare	Sal	pot	room	na	na	na	room101	20	room_strike	5005	room_lines_3	5896	-	-	F	pot	-
+flare	Vince	ante	room	na	na	na	room101	20	room_strike	1362	room_lines_3	6164	-	-	F	ante	-
+flare	Vince	deal	room	na	na	na	room101	20	room_strike	1663	room_lines_3	6012	-	-	F	deal	-
+flare	Vince	before_draw	room	na	na	na	room101	20	room_strike	1664	room_lines_3	6012	-	-	F	before_draw	-
+flare	Vince	draw	room	na	na	na	room101	20	room_strike	2916	room_lines_3	6272	-	-	F	draw	-
+flare	Vince	after_draw	room	na	na	na	room101	20	room_strike	3670	room_lines_3	6412	-	-	F	after_draw	-
+flare	Vince	showdown	room	na	na	na	room101	20	room_strike	4481	room_lines_3	6260	-	-	F	showdown	-
+flare	Vince	pot	room	na	na	na	room101	20	room_strike	5005	room_lines_3	5896	-	-	F	pot	-
+flare	Donnie	ante	room	na	na	na	room101	20	room_strike	1362	room_lines_3	6164	-	-	F	ante	-
+flare	Donnie	deal	room	na	na	na	room101	20	room_strike	1663	room_lines_3	6012	-	-	F	deal	-
+flare	Donnie	before_draw	room	na	na	na	room101	20	room_strike	1664	room_lines_3	6012	-	-	F	before_draw	-
+flare	Donnie	draw	room	na	na	na	room101	20	room_strike	2916	room_lines_3	6272	-	-	F	draw	-
+flare	Donnie	after_draw	room	na	na	na	room101	20	room_strike	3670	room_lines_3	6412	-	-	F	after_draw	-
+flare	Donnie	showdown	room	na	na	na	room101	20	room_strike	4481	room_lines_3	6260	-	-	F	showdown	-
+flare	Donnie	pot	room	na	na	na	room101	20	room_strike	5005	room_lines_3	5896	-	-	F	pot	-
+firecrackers	Sal	ante	joined	use.firecrackers.single.sal	no_moment	-	110	20	pull_catch_air_hit	1288	action@1292	5684	-	-	J	ante	ante
+firecrackers	Sal	deal	short	use.firecrackers.single.sal	no_moment	-	110	20	pull_catch_air_hit	1517	action@1900	5548	-	-	J	deal	ante
+firecrackers	Sal	before_draw	joined	use.firecrackers.single.sal	no_moment	-	110	20	pull_catch_air_hit	1593	action@1900	5548	-	-	J	before_draw	before_draw
+firecrackers	Sal	draw	joined	use.firecrackers.single.sal	no_moment	-	110	20	pull_catch_air_hit	2699	action@2704	5548	-	-	J	draw	draw
+firecrackers	Sal	after_draw	joined	use.firecrackers.single.sal	no_moment	-	110	20	pull_catch_air_hit	3436	action@3444	5548	-	-	J	after_draw	after_draw
+firecrackers	Sal	showdown	short	use.firecrackers.single.sal	no_moment	-	110	20	pull_catch_air_hit	4349	action@4352	5548	-	-	J	showdown	showdown
+firecrackers	Sal	pot	short	use.firecrackers.single.sal	no_moment	-	110	20	pull_catch_air_hit	4879	action@4884	5548	-	-	J	pot	pot
+firecrackers	Vince	ante	joined	use.firecrackers.single.vince	no_moment	cue	110	20	pull_catch_air_hit	1288	action@1292	5684	-	-	J	ante	ante
+firecrackers	Vince	deal	short	use.firecrackers.single.vince	no_moment	-	110	20	pull_catch_air_hit	1517	action@1520	5548	-	-	J	deal	ante
+firecrackers	Vince	before_draw	joined	use.firecrackers.single.vince	no_moment	cue	110	20	pull_catch_air_hit	1593	action@1596	5548	-	-	J	before_draw	before_draw
+firecrackers	Vince	draw	joined	use.firecrackers.single.vince	no_moment	-	110	20	pull_catch_air_hit	2699	action@2704	5548	-	-	J	draw	draw
+firecrackers	Vince	after_draw	joined	use.firecrackers.single.vince	no_moment	-	110	20	pull_catch_air_hit	3436	action@3440	5548	-	-	J	after_draw	after_draw
+firecrackers	Vince	showdown	short	use.firecrackers.single.vince	no_moment	-	110	20	pull_catch_air_hit	4349	action@4352	5548	-	-	J	showdown	showdown
+firecrackers	Vince	pot	short	use.firecrackers.single.vince	no_moment	-	110	20	pull_catch_air_hit	4879	action@4884	5548	-	-	J	pot	pot
+firecrackers	Donnie	ante	joined	use.firecrackers.single.donnie	no_moment	cue	110	20	pull_catch_air_hit	1288	action@1292	5684	-	-	J	ante	ante
+firecrackers	Donnie	deal	short	use.firecrackers.single.donnie	no_moment	-	110	20	pull_catch_air_hit	1517	action@1520	5548	-	-	J	deal	ante
+firecrackers	Donnie	before_draw	joined	use.firecrackers.single.donnie	no_moment	cue	110	20	pull_catch_air_hit	1593	action@1596	5548	-	-	J	before_draw	before_draw
+firecrackers	Donnie	draw	joined	use.firecrackers.single.donnie	no_moment	cue	110	20	pull_catch_air_hit	2699	action@2704	5548	-	-	J	draw	draw
+firecrackers	Donnie	after_draw	joined	use.firecrackers.single.donnie	no_moment	cue	110	20	pull_catch_air_hit	3436	action@3440	5548	-	-	J	after_draw	after_draw
+firecrackers	Donnie	showdown	short	use.firecrackers.single.donnie	no_moment	-	110	20	pull_catch_air_hit	4349	action@4352	5548	-	-	J	showdown	showdown
+firecrackers	Donnie	pot	short	use.firecrackers.single.donnie	no_moment	-	110	20	pull_catch_air_hit	4879	action@4884	5548	-	-	J	pot	pot
+bottle_rocket	Sal	ante	room	na	na	na	room107	30	room_launch	1253	room_lines_3	6248	7606	-	F	ante	-
+bottle_rocket	Sal	deal	room	na	na	na	room107	30	room_launch	1553	room_lines_3	6136	7494	-	F	deal	-
+bottle_rocket	Sal	before_draw	room	na	na	na	room107	30	room_launch	1555	room_lines_3	6140	7498	-	F	before_draw	-
+bottle_rocket	Sal	draw	room	na	na	na	room107	30	room_launch	2807	room_lines_3	6480	7838	-	F	draw	-
+bottle_rocket	Sal	after_draw	room	na	na	na	room107	30	room_launch	3561	room_lines_3	6508	7866	-	F	after_draw	-
+bottle_rocket	Sal	showdown	room	na	na	na	room107	30	room_launch	4372	room_lines_3	5964	7770	-	F	showdown	-
+bottle_rocket	Sal	pot	room	na	na	na	room107	30	room_launch	4896	room_lines_3	5576	7251	-	F	pot	-
+bottle_rocket	Vince	ante	room	na	na	na	room107	30	room_launch	1253	room_lines_3	6248	7606	-	F	ante	-
+bottle_rocket	Vince	deal	room	na	na	na	room107	30	room_launch	1553	room_lines_3	6136	7494	-	F	deal	-
+bottle_rocket	Vince	before_draw	room	na	na	na	room107	30	room_launch	1555	room_lines_3	6140	7498	-	F	before_draw	-
+bottle_rocket	Vince	draw	room	na	na	na	room107	30	room_launch	2807	room_lines_3	6480	7838	-	F	draw	-
+bottle_rocket	Vince	after_draw	room	na	na	na	room107	30	room_launch	3561	room_lines_3	6508	7866	-	F	after_draw	-
+bottle_rocket	Vince	showdown	room	na	na	na	room107	30	room_launch	4372	room_lines_3	5964	7770	-	F	showdown	-
+bottle_rocket	Vince	pot	room	na	na	na	room107	30	room_launch	4896	room_lines_3	5576	7251	-	F	pot	-
+bottle_rocket	Donnie	ante	room	na	na	na	room107	30	room_launch	1253	room_lines_3	6248	7606	-	F	ante	-
+bottle_rocket	Donnie	deal	room	na	na	na	room107	30	room_launch	1553	room_lines_3	6136	7494	-	F	deal	-
+bottle_rocket	Donnie	before_draw	room	na	na	na	room107	30	room_launch	1555	room_lines_3	6140	7498	-	F	before_draw	-
+bottle_rocket	Donnie	draw	room	na	na	na	room107	30	room_launch	2807	room_lines_3	6480	7838	-	F	draw	-
+bottle_rocket	Donnie	after_draw	room	na	na	na	room107	30	room_launch	3561	room_lines_3	6508	7866	-	F	after_draw	-
+bottle_rocket	Donnie	showdown	room	na	na	na	room107	30	room_launch	4372	room_lines_3	5964	7770	-	F	showdown	-
+bottle_rocket	Donnie	pot	room	na	na	na	room107	30	room_launch	4896	room_lines_3	5576	7251	-	F	pot	-
+extinguisher	Sal	ante	joined	use.extinguisher.blast.sal	started	-	64	40	direct	1489	-	5840	7098	-	F	ante	-
+extinguisher	Sal	deal	stream	use.extinguisher.blast.sal	started	-	64	40	direct	1794	-	5824	7081	-	F	deal	-
+extinguisher	Sal	before_draw	joined	use.extinguisher.blast.sal	started	-	64	40	direct	1795	-	5824	7081	-	F	before_draw	-
+extinguisher	Sal	draw	joined	use.extinguisher.blast.sal	started	-	64	40	direct	2901	-	5896	7154	-	F	draw	-
+extinguisher	Sal	after_draw	joined	use.extinguisher.blast.sal	started	-	64	40	direct	3638	-	5980	7236	-	F	after_draw	-
+extinguisher	Sal	showdown	stream	use.extinguisher.blast.sal	started	-	64	40	direct	4551	-	5980	7236	-	F	showdown	-
+extinguisher	Sal	pot	stream	use.extinguisher.blast.sal	started	-	64	40	direct	5081	-	5992	7248	-	F	pot	-
+extinguisher	Vince	ante	joined	use.extinguisher.blast.vince	started	-	64	40	direct	1489	-	5824	7081	-	F	ante	-
+extinguisher	Vince	deal	stream	use.extinguisher.blast.vince	started	-	64	40	direct	1794	-	5824	7081	-	F	deal	-
+extinguisher	Vince	before_draw	joined	use.extinguisher.blast.vince	started	-	64	40	direct	1795	-	5824	7081	-	F	before_draw	-
+extinguisher	Vince	draw	joined	use.extinguisher.blast.vince	started	-	64	40	direct	2901	-	5824	7081	-	F	draw	-
+extinguisher	Vince	after_draw	joined	use.extinguisher.blast.vince	started	-	64	40	direct	3638	-	5904	7159	-	F	after_draw	-
+extinguisher	Vince	showdown	stream	use.extinguisher.blast.vince	started	-	64	40	direct	4551	-	5904	7159	-	F	showdown	-
+extinguisher	Vince	pot	stream	use.extinguisher.blast.vince	started	-	64	40	direct	5081	-	5776	7096	-	F	pot	-
+extinguisher	Donnie	ante	joined	use.extinguisher.blast.donnie	started	cue	64	40	direct	1489	-	5892	7149	-	F	ante	-
+extinguisher	Donnie	deal	stream	use.extinguisher.blast.donnie	started	-	64	40	direct	1794	-	5824	7081	-	F	deal	-
+extinguisher	Donnie	before_draw	joined	use.extinguisher.blast.donnie	started	cue	64	40	direct	1795	-	5824	7081	-	F	before_draw	-
+extinguisher	Donnie	draw	joined	use.extinguisher.blast.donnie	started	cue	64	40	direct	2901	-	5968	7225	-	F	draw	-
+extinguisher	Donnie	after_draw	joined	use.extinguisher.blast.donnie	started	cue	64	40	direct	3638	-	6024	7281	-	F	after_draw	-
+extinguisher	Donnie	showdown	stream	use.extinguisher.blast.donnie	started	-	64	40	direct	4551	-	6068	7326	-	F	showdown	-
+extinguisher	Donnie	pot	stream	use.extinguisher.blast.donnie	started	-	64	40	direct	5081	-	5664	7251	-	F	pot	-
+clippers	Sal	ante	joined	use.clippers.sides.sal	started	-	108	30	cut_long	1448	action@1556+line@1544	6004	7259	-	F	ante	-
+clippers	Sal	deal	short	use.clippers.sides.sal	started	-	108	30	cut_long	1785	gesture_FAIL+line@1831	5816	7072	-	F	deal	-
+clippers	Sal	before_draw	joined	use.clippers.sides.sal	started	-	108	30	cut_long	1786	gesture_FAIL+line@1831	5816	7072	-	F	before_draw	-
+clippers	Sal	draw	joined	use.clippers.sides.sal	started	-	108	30	cut_long	2892	action@3000+line@2993	5888	7146	-	F	draw	-
+clippers	Sal	after_draw	joined	use.clippers.sides.sal	started	-	108	30	cut_long	3629	action@3816+line@3739	6004	7259	-	F	after_draw	-
+clippers	Sal	showdown	short	use.clippers.sides.sal	started	-	108	30	cut_long	4542	action@4732+line@4681	5992	7247	-	F	showdown	-
+clippers	Sal	pot	short	use.clippers.sides.sal	started	-	108	30	cut_long	5072	action@5520+line@5517	6004	7259	-	F	pot	-
+clippers	Vince	ante	joined	use.clippers.hair.vince	started	cue	108	30	cut_long	1448	action@1452+line@1634	5816	7072	-	F	ante	-
+clippers	Vince	deal	short	use.clippers.hair.vince	started	-	108	30	cut_long	1785	action@2156+line@1905	5816	7072	-	F	deal	-
+clippers	Vince	before_draw	joined	use.clippers.hair.vince	started	cue	108	30	cut_long	1786	action@2156+line@1906	5816	7072	-	F	before_draw	-
+clippers	Vince	draw	joined	use.clippers.hair.vince	started	cue	108	30	cut_long	2892	action@2896+line@3012	5816	7072	-	F	draw	-
+clippers	Vince	after_draw	joined	use.clippers.hair.vince	started	cue	108	30	cut_long	3629	action@3632+line@3879	5892	7150	-	F	after_draw	-
+clippers	Vince	showdown	short	use.clippers.hair.vince	started	-	108	30	cut_long	4542	action@4544+line@4681	5892	7150	-	F	showdown	-
+clippers	Vince	pot	short	use.clippers.hair.vince	started	-	108	30	cut_long	5072	action@5076+line@5517	5767	7087	-	F	pot	-
+clippers	Donnie	ante	joined	use.clippers.mullet.donnie	started	cue	108	30	cut_long	1448	action@1452+line@1544	5972	7227	-	F	ante	-
+clippers	Donnie	deal	short	use.clippers.mullet.donnie	started	-	108	30	cut_long	1785	gesture_FAIL+line@1831	5968	7226	-	F	deal	-
+clippers	Donnie	before_draw	joined	use.clippers.mullet.donnie	started	-	108	30	cut_long	1786	gesture_FAIL+line@1831	5968	7226	-	F	before_draw	-
+clippers	Donnie	draw	joined	use.clippers.mullet.donnie	started	cue	108	30	cut_long	2892	action@2896+line@2993	6344	7600	-	F	draw	-
+clippers	Donnie	after_draw	joined	use.clippers.mullet.donnie	started	-	108	30	cut_long	3629	gesture_FAIL+line@3739	6260	7518	-	F	after_draw	-
+clippers	Donnie	showdown	short	use.clippers.mullet.donnie	started	-	108	30	cut_long	4542	gesture_FAIL+line@4681	6372	7692	-	F	showdown	-
+clippers	Donnie	pot	short	use.clippers.mullet.donnie	started	-	108	30	cut_long	5072	action@5076+line@5517	5656	7429	-	F	pot	-
+tonic	Sal	ante	joined	use.tonic.grow.sal	started	-	81	30	direct	1461	action@1464+line@1631	6184	7439	-	F	ante	-
+tonic	Sal	deal	short	use.tonic.grow.sal	started	-	81	30	direct	1872	action@2256+line@1884	5904	7380	-	F	deal	-
+tonic	Sal	before_draw	joined	use.tonic.grow.sal	started	-	81	30	direct	1873	action@2256+line@1885	5904	7380	-	F	before_draw	-
+tonic	Sal	draw	joined	use.tonic.grow.sal	started	-	81	30	direct	2979	action@2984+line@3080	6232	7711	-	F	draw	-
+tonic	Sal	after_draw	joined	use.tonic.grow.sal	started	-	81	30	direct	3716	action@3796+line@3826	6256	7735	-	F	after_draw	-
+tonic	Sal	showdown	short	use.tonic.grow.sal	started	-	81	30	direct	4629	action@4684+line@4768	6008	7827	-	F	showdown	-
+tonic	Sal	pot	short	use.tonic.grow.sal	started	-	81	30	direct	5159	action@5164+line@5604	6020	7470	-	F	pot	-
+tonic	Vince	ante	joined	use.tonic.nothing.vince	started	cue	81	30	direct	1461	action@1464+line@1631	5904	7159	-	F	ante	-
+tonic	Vince	deal	short	use.tonic.nothing.vince	started	-	81	30	direct	1872	line@1917	5904	7159	-	F	deal	-
+tonic	Vince	before_draw	joined	use.tonic.nothing.vince	started	cue	81	30	direct	1873	line@1918	5904	7159	-	F	before_draw	-
+tonic	Vince	draw	joined	use.tonic.nothing.vince	started	cue	81	30	direct	2979	action@2984+line@3080	5904	7159	-	F	draw	-
+tonic	Vince	after_draw	joined	use.tonic.nothing.vince	started	cue	81	30	direct	3716	line@3826	5948	7204	-	F	after_draw	-
+tonic	Vince	showdown	short	use.tonic.nothing.vince	started	-	81	30	direct	4629	action@4632+line@4768	5980	7237	-	F	showdown	-
+tonic	Vince	pot	short	use.tonic.nothing.vince	started	-	81	30	direct	5159	action@5164+line@5604	5854	7174	-	F	pot	-
+tonic	Donnie	ante	joined	use.tonic.nothing.donnie	started	cue	81	30	direct	1461	action@1464+line@1631	5936	7194	-	F	ante	-
+tonic	Donnie	deal	short	use.tonic.nothing.donnie	started	-	81	30	direct	1872	line@1884	5904	7159	-	F	deal	-
+tonic	Donnie	before_draw	joined	use.tonic.nothing.donnie	started	-	81	30	direct	1873	line@1885	5904	7159	-	F	before_draw	-
+tonic	Donnie	draw	joined	use.tonic.nothing.donnie	started	cue	81	30	direct	2979	line@3080	6012	7270	-	F	draw	-
+tonic	Donnie	after_draw	joined	use.tonic.nothing.donnie	started	-	81	30	direct	3716	line@3826	6068	7326	-	F	after_draw	-
+tonic	Donnie	showdown	short	use.tonic.nothing.donnie	started	-	81	30	direct	4629	line@4768	6116	7371	-	F	showdown	-
+tonic	Donnie	pot	short	use.tonic.nothing.donnie	started	-	81	30	direct	5159	line@5604	5744	7296	-	F	pot	-
