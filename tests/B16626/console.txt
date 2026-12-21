@@ -1,0 +1,31 @@
+RUN  v4.1.12
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/join.shaderconsole.test.ts > the page's console over the seat's first frames holds no shader error (B1488 (3)) > the plain page, rough: the first 20 frames from the seat of hand.ante and hand.before-draw write 0 shader faults
+MEASURED plain page, rough: 40 frames drawn from the seat in 48941 ms with the page's start, 0 console lines, 0 shader faults
+
+ ✓ |browser| tests/join.shaderconsole.test.ts > the page's console over the seat's first frames holds no shader error (B1488 (3)) > the plain page, rough: the first 20 frames from the seat of hand.ante and hand.before-draw write 0 shader faults 49336ms
+stdout | tests/join.shaderconsole.test.ts > the page's console over the seat's first frames holds no shader error (B1488 (3)) > the plain page, film: the first 3 frames from the seat of hand.ante and hand.before-draw write 0 shader faults
+MEASURED plain page, film: 6 frames drawn from the seat in 132053 ms with the page's start, 0 console lines, 0 shader faults
+
+ ✓ |browser| tests/join.shaderconsole.test.ts > the page's console over the seat's first frames holds no shader error (B1488 (3)) > the plain page, film: the first 3 frames from the seat of hand.ante and hand.before-draw write 0 shader faults 132359ms
+stdout | tests/join.shaderconsole.test.ts > the whole game's page at a tick with held cards: no shader error, and the cards are drawn (B1608 (3)) > the plain page, rough: at frame 1470 of hand.whole the console holds 0 shader faults and the mesh "every card" is drawn, held cards and cards on the felt
+MEASURED held cards, rough: hand.whole frame 1470 (tick 5018) in 31521 ms with the page's start, 0 console lines, 0 shader faults; {"meshes":1,"tick":5018,"count":52,"inSight":true,"asked":1,"seats":{"you":5,"men":10,"none":37},"programs":[{"material":"prop.cards.mat","linked":true}],"changed":1625}
+
+ ✓ |browser| tests/join.shaderconsole.test.ts > the whole game's page at a tick with held cards: no shader error, and the cards are drawn (B1608 (3)) > the plain page, rough: at frame 1470 of hand.whole the console holds 0 shader faults and the mesh "every card" is drawn, held cards and cards on the felt 31843ms
+stdout | tests/join.shaderconsole.test.ts > the whole game's page at a tick with held cards: no shader error, and the cards are drawn (B1608 (3)) > the plain page, film: at frame 1470 of hand.whole the console holds 0 shader faults and the mesh "every card" is drawn, held cards and cards on the felt
+MEASURED held cards, film: hand.whole frame 1470 (tick 5018) in 87603 ms with the page's start, 0 console lines, 0 shader faults; {"meshes":1,"tick":5018,"count":52,"inSight":true,"asked":16,"seats":{"you":5,"men":10,"none":37},"programs":[{"material":"prop.cards.mat","linked":true}],"changed":1631}
+
+ ✓ |browser| tests/join.shaderconsole.test.ts > the whole game's page at a tick with held cards: no shader error, and the cards are drawn (B1608 (3)) > the plain page, film: at frame 1470 of hand.whole the console holds 0 shader faults and the mesh "every card" is drawn, held cards and cards on the felt 87852ms
+stdout | tests/join.shaderconsole.test.ts > the emulated headset's console over the seat's first frames holds no shader error (B1488 (3); the emulator is not a headset) > in the emulated headset (rough, the canvas at 640x360): "Sit down" on hand.ante and the first 20 frames of two eyes write 0 shader faults
+MEASURED shaderconsole emulated headset setup: readyMs=2300.8 ms, pumps=1 of 400, picture=game
+
+stdout | tests/join.shaderconsole.test.ts > the emulated headset's console over the seat's first frames holds no shader error (B1488 (3); the emulator is not a headset) > in the emulated headset (rough, the canvas at 640x360): "Sit down" on hand.ante and the first 20 frames of two eyes write 0 shader faults
+MEASURED emulated headset, rough: 20 frames of two eyes after "Sit down", 3 console lines, 0 shader faults
+
+ ✓ |browser| tests/join.shaderconsole.test.ts > the emulated headset's console over the seat's first frames holds no shader error (B1488 (3); the emulator is not a headset) > in the emulated headset (rough, the canvas at 640x360): "Sit down" on hand.ante and the first 20 frames of two eyes write 0 shader faults 87614ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  15:42:45
+   Duration  391.52s (transform 103ms, setup 0ms, import 598ms, tests 390.76s, environment 0ms)

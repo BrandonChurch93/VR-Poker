@@ -1,0 +1,33 @@
+b96002ce8a4c68de198988a499ba32a401c0e5ed 2f3864037eca483ccbaecf440da319ceb3490513 8c46ded8c80e2c99ff3d7ebb4b44f4944702fa5c
+Try one scatter at the first landing of a thrown handful (B16625)
+
+src/sound/quarter.ts
+tests/B16617/README.md
+tests/B16617/handful.test.ts
+tests/B16617/red.log
+2f3864037eca483ccbaecf440da319ceb3490513 64bcf7c103cbdcbdee651bc2f995cb88c736fc29 a9b78e69377842779418632418faa34016019a4a
+Keep grips and recent purchases visible on a crowded felt (B16623)
+
+src/shop/rocket.ts
+src/shop/things.ts
+tests/B16613/draw-cap.test.ts
+64bcf7c103cbdcbdee651bc2f995cb88c736fc29 ab5f6c1cc34dbb5866650f4a2404d505b29fa915 dfb3a276834eb4b227b184b4a6c7fbeaed60fefa
+B16616: Sound a released quarter once at its first landing
+
+src/sound/quarter.ts
+src/sound/things.ts
+tests/B16606/README.md
+tests/B16606/final.log
+tests/B16606/quarter.test.ts
+tests/B16606/red.log
+ab5f6c1cc34dbb5866650f4a2404d505b29fa915 09ee0272421342e934072463ec9db3eefa5e431a ea38fb1f54c3c4ea7a180a16c4018c53c9a9d12c
+B16611: Clear excess loose firecrackers only after two unseen resting checks
+
+src/shop/engine.ts
+tests/B16589/README.md
+tests/B16589/assertions.diff
+tests/B16589/combined.log
+tests/B16589/red.log
+tests/B16589/red.test.ts.txt
+tests/B16589/setup.log
+tests/B16589/singles.test.ts
