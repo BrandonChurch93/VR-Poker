@@ -1,0 +1,38 @@
+ RUN  v4.1.12 <checkout>
+stdout | tests/B15113/camera.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+stdout | tests/B15113/camera.test.ts > a second release cannot erase an airborne paid camera hit
+delivery 921 [ 0.21, 0.7875, 0.13 ] [ 0.20593407811071096, 0.8757001463439651, 0.212056505777113 ] 0.4514783149283535
+pickup 1007 bought.1 [ 0.21, 0.7875, 0.13 ] 0.45843787958905896
+launch {"launch":1063,"startP":[0.1440659,0.9017998,0.5279435],"stroke":[-0.018064689655172415,0.24121406896551728,-0.14268884012539187],"p":[0.12261491798514404,1.1861977875,0.3585072306677894],"v":[-0.2031599880702146,2.55015825,-1.6047144114402625],"where":"air","arm":0.45843787958905896}
+account {"debits":[40],"pending":[5,"ante","You",16],"now":[5,"ante","You",16],"events":["buy.card","buy.camera","hands.throw.sal"]}
+impact {"intervene":false,"launch":1063,"secondAt":1090,"grip2":null,"lastHeld":"bought.1","arm":0.45843787958905896,"maxLean":0.26,"before":0,"after":1,"marks":null,"sounds":[1094],"contacts":[{"what":"hit","id":"bought.1","at":[0.01826611597352705,1.1732983000000001,-0.4655038982561703],"speed":1.6008937881855605,"on":"Sal","tick":1094},{"what":"landed","id":"bought.1","at":[0.01933726481590621,0.7875,-0.41538991679595944],"speed":3.7445917499999997,"on":"felt","tick":1102},{"what":"landed","id":"bought.1","at":[0.01985038881391211,0.7875,-0.39138327504322123],"speed":0.361290825,"on":"felt","tick":1106}]}
+delivery 921 [ 0.21, 0.7875, 0.13 ] [ 0.20593407811071096, 0.8757001463439651, 0.212056505777113 ] 0.4514783149283535
+pickup 1007 bought.1 [ 0.21, 0.7875, 0.13 ] 0.45843787958905896
+launch {"launch":1063,"startP":[0.1440659,0.9017998,0.5279435],"stroke":[-0.018064689655172415,0.24121406896551728,-0.14268884012539187],"p":[0.12261491798514404,1.1861977875,0.3585072306677894],"v":[-0.2031599880702146,2.55015825,-1.6047144114402625],"where":"air","arm":0.45843787958905896}
+account {"debits":[40],"pending":[5,"ante","You",16],"now":[5,"ante","You",16],"events":["buy.card","buy.camera"]}
+impact {"intervene":true,"launch":1063,"secondAt":1090,"grip2":"glass.You","lastHeld":"glass.You","arm":0.45843787958905896,"maxLean":0.26,"before":0,"after":0,"marks":null,"sounds":[],"contacts":[{"what":"hit","id":"bought.1","at":[0.01826611597352705,1.1732983000000001,-0.4655038982561703],"speed":1.6008937881855605,"on":"Sal","tick":1094},{"what":"landed","id":"bought.1","at":[0.01933726481590621,0.7875,-0.41538991679595944],"speed":3.7445917499999997,"on":"felt","tick":1102},{"what":"landed","id":"bought.1","at":[0.01985038881391211,0.7875,-0.39138327504322123],"speed":0.361290825,"on":"felt","tick":1106}]}
+ ×  unit  tests/B15113/camera.test.ts > a second release cannot erase an airborne paid camera hit 6930ms
+   → expected [] to deeply equal [ 'hands.throw.sal' ]
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL   unit  tests/B15113/camera.test.ts > a second release cannot erase an airborne paid camera hit
+AssertionError: expected [] to deeply equal [ 'hands.throw.sal' ]
+- Expected
++ Received
+- [
+-   "hands.throw.sal",
+- ]
++ []
+ ❯ play tests/B15113/camera.test.ts:127:58
+    125|   expect(w.shop.flashTick).toBeNull();
+    126|   expect(events.filter(e=>e.startsWith("use."))).toEqual([]);
+    127|   expect(events.filter(e=>e.startsWith("hands.throw."))).toEqual(["han…
+       |                                                          ^
+    128|   expect(after).toBe(before+1);
+    129|   expect(marks).toBeNull();
+ ❯ tests/B15113/camera.test.ts:136:10
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  01:42:53
+   Duration  10.87s (transform 2.97s, setup 0ms, import 3.72s, tests 6.98s, environment 0ms)
