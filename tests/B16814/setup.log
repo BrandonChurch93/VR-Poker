@@ -1,0 +1,64 @@
+2026-12-21T10:49:19MST
+2026-12-21T17:49:19Z free=9600790528 projected=3 GiB
+From https://github.com/BrandonChurch93/VR-Poker
+ * branch            955273a9832406cf65a41f410c07c4dd4d153f99 -> FETCH_HEAD
+tree eaf4a8d8efc4d9f0d0210d042dacd3960d7237cb
+parent 27695720ed1224af7b6ae5982d00d511c073b9e4
+parent 4885100f7ec30855793d893f0eca005bcff7971e
+parent 3c073b88ace1a70f714e5e50775e908ebce3a003
+2026-12-21T17:49:19Z free=9599889408 projected=1 GiB
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+862a7e155ab49a70c169ed2262f1b7c2d59941185bee83d1379d0be18fe95f83  MANIFEST.sha256
+2026-12-21T17:49:24Z free=9443663872 projected=3 GiB
+HEAD is now at 955273a B16813: join interrupted speech cleanup, can landing checks and audio review tooling
+clean 955273a9832406cf65a41f410c07c4dd4d153f99
+(999) sound_owner_ninth, high, 3:32 AM MT, B1420 (2) and (3) built and committed, NOT yet pushed: local d0b0bc98 on agent/pipeline-sound-mouths over 87f9c6a9; he pushes after his files' whole test and the gate, both after the clip has ended. H1.12: the first word 1.202 to 1.302 s before, 0.96 to 1.3
+- Dec 18, after 8:50 PM MT. Status 843 remote confirmed at 559df34c3383a19888c60958254cea380327b601. Status 844 clock and record follow it on main. Preserve the separate game as a recovery branch based on the game, with the journal and clock from main and no mass overwrite of main. T7 rollback retai
+references/              approved/ (never rewritten), working/, drafts/, cache/ (ignored by git)
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+8718aad273bbfe60f6bc1868bdc33ca02b998040f47ca76d3429fbbe319eab62  audio/FORMAT.json
+2026-12-21T17:49:46Z free=8683892736 projected=2 GiB
+
+added 123 packages in 6s
+clean 955273a9832406cf65a41f410c07c4dd4d153f99
+100644 blob 808b0014f1aa131542848e4ce81884d6ee67f16b	src/shop/vincekeeps.ts
+100644 blob 515e89c6e7936cfaa308af7e72e132f1cf0f1946	src/sound/player.ts
+100644 blob 30d665f3757ed28de75bccf898ae3d11b2d58b3b	tests/B16808/interrupted.test.ts
+100644 blob c8c0b8ce066eee2612702fe46cba4736563b69d8	tests/B16809/can.test.ts
+100644 blob cc222cdbe83fd9dc2c8bed48e586a6beffc98a96	tests/B16810/review-levels.test.ts
+100644 blob 609bde17cf51fb38bbc6c062024da27154aef61b	tests/B16811/natural.test.ts
+100644 blob 076a795fce243c135bb21017a8ec98e5c941fa94	tests/B16812/expiry.test.ts
+100644 blob 2fb2084325d3d290102f5b715d45ab35b1020eef	tests/room.shaders.test.ts
+100644 blob 87c7ce653cafa2e506f3db8e70c848cf1a6fbfef	tools/sampler.mjs
+100644 blob 51fe5d6aa2be94f9c1c003b442f9cd9d718f0a6f	tools/talkreview.mjs
+dd18895cf0d1aac5c44456e4ef764f98bc9df53cd9abb95c5b6cc680d4bce872  src/shop/vincekeeps.ts
+55b88bd59647289cb08940aa43f057098d6da00438c8fadaf2eec5fdf62c92b9  src/sound/player.ts
+643d54d0be1cac219e86e7f41e5896b6006c13b79d038a222d06c6c5da646609  tools/sampler.mjs
+8cc1d78b04be535692604904ff308786772a1c15b9f8b19d88752162778a509f  tools/talkreview.mjs
+a93141c36d3f43b7897d33b380667ae8fb1ea0fdc9a8f32db01bbdfc22a4e65c  tests/B16808/interrupted.test.ts
+df085edca61654f43fceb02191e68f64e9b9c7e3d13ad3f12fab66786bda9f47  tests/B16809/can.test.ts
+96cb13bf6934c2f694eb223fbf616b60791d5aad8897ad7e42aefc851e1e4e45  tests/B16810/review-levels.test.ts
+4ca9edeee12213d777aaa2cb75b766248ceffdbbcb714689f790e65038e77dfb  tests/B16811/natural.test.ts
+1663db097a2dfa667cea898536cc681b0de0dc0f41c12c07f661cbf9de84a333  tests/B16812/expiry.test.ts
+8d3a497fcef639116215e996905de6ac1c41d6b06126a00e573ada15528fea3a  tests/room.shaders.test.ts
+2182
+2182
+Mon Dec 21 17:49:52 UTC 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 17810333696 8317468672  69% /
+2026-12-21T10:49:52MST

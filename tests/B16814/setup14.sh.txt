@@ -1,0 +1,85 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+git(){ command git -c gc.auto=0 -c maintenance.auto=false "$@"; }
+export GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=gc.auto GIT_CONFIG_VALUE_0=0 GIT_CONFIG_KEY_1=maintenance.auto GIT_CONFIG_VALUE_1=false
+base=$PWD
+repo=https://github.com/BrandonChurch93/VR-Poker.git
+stage=$1
+gate() {
+  local free=$(df --output=avail -B1 . | tail -1)
+  echo "$(date -u +%FT%TZ) free=$free projected=$1 GiB"
+  (( free > (5+$1)*1073741824 && free > 9600798720-3*1073741824 ))
+}
+test "$stage" = join14
+pin=955273a9832406cf65a41f410c07c4dd4d153f99
+tree=eaf4a8d8efc4d9f0d0210d042dacd3960d7237cb
+TZ=America/Boise date +%FT%T%Z
+gate 3
+
+cd out
+mkdir "$stage"
+cd "$stage"
+git init -q
+git remote add origin "$repo"
+git config remote.origin.promisor true
+git config remote.origin.partialclonefilter blob:none
+git fetch --no-tags --filter=blob:none --depth=1 origin "$pin"
+test "$(git rev-parse FETCH_HEAD)" = "$pin"
+test "$(git rev-parse "$pin^{tree}")" = "$tree"
+git cat-file -p "$pin" | sed -n '/^tree /p;/^parent /p'
+test "$(git cat-file -p "$pin"|sed -n 's/^parent //p'|paste -sd,)" = 27695720ed1224af7b6ae5982d00d511c073b9e4,4885100f7ec30855793d893f0eca005bcff7971e,3c073b88ace1a70f714e5e50775e908ebce3a003
+ref=4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798
+test "$(git rev-parse "$pin:references/approved")" = "$ref"
+export VRPOKER_REFERENCE_COPY="$base/out/copy-$stage"
+mkdir "$VRPOKER_REFERENCE_COPY"
+gate 1
+git ls-tree "$ref" | while IFS=$'\t' read -r meta name; do
+  [[ $meta =~ ^100644\ blob\ [0-9a-f]{40}$ && $name =~ ^[A-Za-z0-9][A-Za-z0-9\ ._-]*[A-Za-z0-9]$ ]]
+  oid=${meta##* }
+  dest="$VRPOKER_REFERENCE_COPY/$name"
+  test ! -e "$dest"
+  git cat-file blob "$oid" > "$dest"
+  test "$(git hash-object --no-filters "$dest")" = "$oid"
+done
+(
+ cd "$VRPOKER_REFERENCE_COPY"
+ test "$(git hash-object --no-filters MANIFEST.sha256)" = 2711c8ef8df9cac46f3d4573daa3ab9b33e768d0
+ test "$(wc -l < MANIFEST.sha256)" = 15
+ test "$(ls -1|wc -l)" = 16
+ test "$(cut -c67- MANIFEST.sha256 | sort)" = "$(ls -1|grep -v '^MANIFEST.sha256$'|sort)"
+ sha256sum -c --strict MANIFEST.sha256
+ sha256sum MANIFEST.sha256
+)
+git show "$pin:config/showcase.json" | jq -er '.keys|select(length==14)|.[].file|split("/")|last' | while read -r name; do test -f "$VRPOKER_REFERENCE_COPY/$name"; done
+gate 3
+printf '%s\n' '/*.*' /kit/ /config/ /src/ /public/ /audio/FORMAT.json /audio/records/ /audio/LEDGER.csv /tools/ /scripts/ /script/ /sound/ /parts/ /tests/ /audio/music/source/ /pipeline/blender/sal/body.json /pipeline/blender/sal/sal.json /pipeline/blender/donnie/body.json /pipeline/blender/vince/body.json /pipeline/heads/vince/presets.json '/pipeline/**/*.ts' '/pipeline/**/*.d.ts' | git sparse-checkout set --no-cone --stdin
+git checkout --detach "$pin"
+clean() {
+  test "$(git rev-parse HEAD)" = "$pin"
+  test "$(git rev-parse --short HEAD)" = "${pin:0:7}"
+  test -z "$(git status --porcelain --untracked-files=all)"
+  echo "clean $pin"
+}
+clean
+for f in kit/PROGRESS.md kit/addenda/*.md kit/shared/{HOUSE-RULES,quality-bar,PERPLEXITY-FACTS}.md kit/{01-BRIEF,02-SUBJECT,05-ARCHITECTURE}.md; do
+  rg -i 'historical rebuild|rollback|build:play|approved/|reproducibility|release package' "$f" |cut -c 1-300|tail -2 || :
+done
+for f in package.json package-lock.json audio/FORMAT.json; do
+  test "$(git hash-object "$f")" = "$(git rev-parse HEAD:"$f")"
+done
+sha256sum package.json package-lock.json audio/FORMAT.json
+test "$(sha256sum package.json|cut -d' ' -f1)" = 6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367
+test "$(sha256sum package-lock.json|cut -d' ' -f1)" = 9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098
+test "$(jq -r '.scripts["build:play"]' package.json)" = 'node tools/build.mjs --play'
+test -z "${VRP_SKIP_LOBBY_STILL+x}"
+gate 2
+npm ci --ignore-scripts --no-audit --no-fund
+clean
+git ls-tree HEAD src/shop/vincekeeps.ts src/sound/player.ts tools/{sampler,talkreview}.mjs tests/{B16808/interrupted,B16809/can,B16810/review-levels,B16811/natural,B16812/expiry,room.shaders}.test.ts
+sha256sum src/shop/vincekeeps.ts src/sound/player.ts tools/{sampler,talkreview}.mjs tests/{B16808/interrupted,B16809/can,B16810/review-levels,B16811/natural,B16812/expiry,room.shaders}.test.ts
+git ls-files 'tests/*.ts'|wc -l
+find tests -type f -name '*.ts'|wc -l
+date -u
+df -B1 .
+TZ=America/Boise date +%FT%T%Z
