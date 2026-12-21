@@ -1233,6 +1233,25 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
         return;
       }
     },
+    // A quiet frame may retry one failed gesture, never start its first
+    // transfer or pump the rest of the retry list when it lands.
+    retryGesture(ids: readonly string[], from: number) {
+      if (!begun || !result?.set || buttonLeft || queue.length || running || recovering ||
+          demanding || readingResident || inFlight.size || decoding.size) return;
+      const job = takeAgain(j => {
+        if (j.piece !== 0 || !ids.includes(j.id, from)) return false;
+        const item = manifest.items[j.id];
+        const key = keyOf(j.id, j.piece);
+        const asks = failures.get(key) ?? 0;
+        return item?.kind === "line" && item.firstLoad !== false && state.get(key) === "waiting" &&
+          asks > 0 && asks < LOAD_ASKS;
+      });
+      if (!job) return;
+      void load(job, result.set).then(settle, () => {
+        if (askingAgain === keyOf(job.id, job.piece)) askingAgain = null;
+        settle();
+      });
+    },
     buffer: (id: string, piece = 0): BufferLike | undefined => {
       const key = keyOf(id, piece);
       const found = buffers.get(key);

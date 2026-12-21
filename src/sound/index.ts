@@ -240,8 +240,9 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     // the fixed goodbye sequence already speaking. Nothing survives a draw.
     const farewell: string[] | null = sat && world.mode === "live" && world.game?.view?.nightOver ? [] : null;
     const resident: string[] = [];
+    let gestures = 0;
     const wanted = pageWants(world, { fileState: (id) => held.fileState(id), clock, config: c, linesSetOff, soundsWanted,
-      pendingSound: live ? id => resident.push(id) : undefined,
+      pendingSound: live ? id => { resident.push(id); gestures++; } : undefined,
       pendingLine: live ? id => {
         if (isMenuReply(id)) menu.add(id);
         if (id.startsWith("A2.")) resident.push(id);
@@ -267,6 +268,14 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     }
     if (wanted.length) loader.want(wanted);
     player.sync(world);
+    // Only this draw's waiting gestures (the suffix after shuffle calls).
+    // Let the player make its demands first; never turn a gesture into a want.
+    if (gestures && !wanted.length) {
+      const active = (line: World["talk"]["speaking"][number]) =>
+        line.startTick <= world.tick && line.endTick > world.tick && (line.cutTick === null || line.cutTick > world.tick);
+      if (!world.talk.started.some(active) && !world.talk.speaking.some(active))
+        held.retryGesture(resident, resident.length - gestures);
+    }
   };
 
   const system: System = {
