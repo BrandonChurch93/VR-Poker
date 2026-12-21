@@ -77,7 +77,7 @@ async function ear() {
     last = offset;
     player!.sync({...world, mode:"live", sound:{events}});
   };
-  return {pan,sync};
+  return {pan,sync,stats:player!.stats};
 }
 
 const frame = (offset:number) => worldAt(take,launch+offset);
@@ -86,7 +86,7 @@ const distance = (p:Vec3,q:Vec3) => Math.hypot(...p.map((v,i)=>v-q[i]));
 const altered = (w:World, rocket:unknown) => ({...w,shop:{...w.shop,rocket}});
 const hash = (m:{left:Float32Array;right:Float32Array}) => createHash("sha256").update(m.left).update(m.right).digest("hex");
 
-it("follows both one-shots from first visible flight to landing, also on a late first read",async () => {
+it("follows both one-shots to landing without reviving skipped one-shots on a late first read",async () => {
   const live = await ear();
   live.sync(1);
   const pans = ids.map(live.pan);
@@ -100,10 +100,12 @@ it("follows both one-shots from first visible flight to landing, also on a late 
   }
   const seek = await ear();
   seek.sync(107);
-  const seekErrors = ids.map(id=>distance(seek.pan(id).at,point(107)));
-  console.info(JSON.stringify({errors,seekErrors}));
+  // Late live one-shots are skipped, not sought like an offline excerpt.
+  const skipped = seek.stats().lateRows.map(r=>[r.id,r.why]);
+  console.info(JSON.stringify({errors,skipped}));
   expect.soft(errors).toEqual([0,0]);
-  expect.soft(seekErrors).toEqual([0,0]);
+  expect(seek.stats().started).toBe(0);
+  expect(skipped).toEqual(ids.map(id=>[id,"came too late"]));
 });
 
 // Isolate only the two original sound rows, retaining the take's local keys,
