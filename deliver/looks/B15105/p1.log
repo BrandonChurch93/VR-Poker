@@ -1,0 +1,26 @@
+ RUN  v4.1.12 <checkout>
+stdout | tests/B15105/drink.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+stdout | tests/B15105/drink.test.ts > a second release cannot erase an airborne paid drink
+delivery 921 [ 0.22, 0.7825, 0.13 ] [ 0.2750593523127018, 0.7919999999999999, 0.20545507088927678 ] 0.4789808634045642
+pickup 1007 bought.1 [ 0.22, 0.7825, 0.13 ] 0.5 0.505932013007129
+launch {"launch":1063,"startP":[0.0849406,0.9805,0.5345449],"stroke":[-0.0030831433756805813,0.06050564428312158,-0.041544279491833036],"p":[0.0818575,1.046136255169893,0.4930006],"v":[0,0,0],"where":"air","fill":0.5,"arm":0.505932013007129}
+impact {"intervene":false,"launch":1063,"secondAt":1090,"grip2":null,"lastHeld":"bought.1","arm":0.505932013007129,"maxLean":0.26,"before":0,"after":0,"marks":null,"sounds":[],"contacts":[]}
+ ×  unit  tests/B15105/drink.test.ts > a second release cannot erase an airborne paid drink 4161ms
+   → actual value must be number or bigint, received "undefined"
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL   unit  tests/B15105/drink.test.ts > a second release cannot erase an airborne paid drink
+TypeError: actual value must be number or bigint, received "undefined"
+ ❯ play tests/B15105/drink.test.ts:112:21
+    110|   expect(grip2).toBe(intervene ? "glass.You":null);
+    111|   expect(lastHeld).toBe(intervene ? "glass.You":glass.id);
+    112|   expect(hit?.tick).toBeGreaterThan(secondAt);
+       |                     ^
+    113|   expect(spill).toHaveLength(1);
+    114|   expect(spill[0].tick).toBe(hit!.tick);
+ ❯ tests/B15105/drink.test.ts:123:17
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  01:39:36
+   Duration  8.15s (transform 3.01s, setup 0ms, import 3.76s, tests 4.21s, environment 0ms)
