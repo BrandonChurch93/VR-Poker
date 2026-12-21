@@ -1,0 +1,130 @@
+2026-12-20T22:30:20,427914684-07:00
+a14d23fb5a58add1dc7947390f1c916051d25b45
+ca480d00f713d70ebd80065746b80b5dca4405a8
+M	src/hands/moves.ts
+M	src/hands/system.ts
+1744c4f33416c660ca1df4da2244bf1d5e9500a05f695ca46e7044c9de846e81  tests/B15628/consent.test.ts
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+      Avail
+16268996608
+Installed dependencies verified by checksum, excluding root .vite* caches
+14 keys, 15 hashes, 16 blobs verified
+      Avail
+15890395136
+2026-12-20T22:30:23,898004128-07:00
+B15628 #2 estimate 300 s hard 600 s
+
+> vr-poker@0.0.0 test
+> vitest run tests/B15628/consent.test.ts --no-cache --reporter=verbose --maxWorkers=1 --retry=0
+
+
+ RUN  v4.1.12 .
+
+stdout | tests/B15628/consent.test.ts > controller / deliberate: only the reader that took the ring may release it into play
+B15628 {"id":"controller/deliberate","start":49517,"offerAt":49516,"deadline":50716,"settle":72,"samples":349,"both":200,"readers":[[49517,"controller"],[49666,"tracked"]],"holdAt":49599,"switchAt":49666,"firstFree":49665,"lastHeld":49664,"untrackedAfterSwitch":0,"firstIntent":49665,"firstReading":49684,"unexpectedRegrab":false,"moves":[[49756,"stake_keys"]],"events":[[49756,"keys_staked"]],"house":0,"added":0,"total":800,"trace":[{"label":"held beyond line","tick":49664,"kind":"controller","grip":true,"trigger":0,"joints":0,"raw":true,"pinch":0,"fist":0.9,"tracked":true,"holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"where":"hand","asleep":false,"gesture":"left","since":49664,"prompt":["keys_offer","You","stake_keys"]},{"label":"original opened","tick":49665,"kind":"controller","grip":true,"trigger":0,"joints":0,"raw":true,"pinch":0,"fist":0.3,"tracked":true,"holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"where":"air","asleep":false,"gesture":"released","since":49665,"prompt":["keys_offer","You","stake_keys"]},{"label":"move:stake_keys","tick":49756,"kind":"tracked","grip":true,"trigger":0,"joints":175,"raw":true,"pinch":0,"fist":0.11721365357433548,"tracked":true,"holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"where":"table","asleep":true,"gesture":"released","since":49684,"prompt":["ante","Donnie","match_keys"]},{"label":"deliberate settled","tick":49865,"kind":"tracked","grip":true,"trigger":0,"joints":175,"raw":true,"pinch":0,"fist":0.11721365357433548,"tracked":true,"holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"where":"table","asleep":true,"gesture":null,"since":49684,"prompt":["ante","Vince","match_keys"]}]}
+
+ ✓  unit  tests/B15628/consent.test.ts > controller / deliberate: only the reader that took the ring may release it into play 48044ms
+stdout | tests/B15628/consent.test.ts > controller / replacement-open: only the reader that took the ring may release it into play
+B15628 {"id":"controller/replacement-open","start":49517,"offerAt":49516,"deadline":50716,"settle":72,"samples":668,"both":520,"readers":[[49517,"controller"],[49665,"tracked"]],"holdAt":49599,"switchAt":49665,"firstFree":49665,"lastHeld":49983,"untrackedAfterSwitch":1,"firstIntent":49984,"firstReading":50003,"unexpectedRegrab":true,"moves":[[50075,"stake_keys"]],"events":[[50075,"keys_staked"]],"house":0,"added":0,"total":800,"trace":[{"label":"held beyond line","tick":49664,"kind":"controller","grip":true,"trigger":0,"joints":0,"raw":true,"pinch":0,"fist":0.9,"tracked":true,"holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"where":"hand","asleep":false,"gesture":"left","since":49664,"prompt":["keys_offer","You","stake_keys"]},{"label":"replacement open","tick":49665,"kind":"tracked","grip":true,"trigger":0,"joints":175,"raw":true,"pinch":0,"fist":0.11721365357433548,"tracked":false,"holds":null,"by":null,"p":[-0.007119413994169097,0.8942938186588921,0.04849992536443149],"beyond":true,"where":"air","asleep":false,"gesture":null,"since":49665,"prompt":["keys_offer","You","stake_keys"]},{"label":"replacement settled","tick":49865,"kind":"tracked","grip":true,"trigger":0,"joints":175,"raw":true,"pinch":0,"fist":0.11721365357433548,"tracked":true,"holds":null,"by":null,"p":[-0.39,0.744,0.2],"beyond":false,"where":"table","asleep":true,"gesture":null,"since":49677,"prompt":["keys_offer","You","stake_keys"]},{"label":"held beyond line","tick":49983,"kind":"tracked","grip":true,"trigger":0,"joints":175,"raw":true,"pinch":0.8346309506086093,"fist":0.8963800313697968,"tracked":true,"holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"where":"hand","asleep":false,"gesture":"left","since":49983,"prompt":["keys_offer","You","stake_keys"]},{"label":"original opened","tick":49984,"kind":"tracked","grip":true,"trigger":0,"joints":175,"raw":true,"pinch":0,"fist":0.11721365357433548,"tracked":true,"holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"where":"air","asleep":false,"gesture":"released","since":49984,"prompt":["keys_offer","You","stake_keys"]},{"label":"move:stake_keys","tick":50075,"kind":"tracked","grip":true,"trigger":0,"joints":175,"raw":true,"pinch":0,"fist":0.11721365357433548,"tracked":true,"holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"where":"table","asleep":true,"gesture":"released","since":50003,"prompt":["ante","Donnie","match_keys"]},{"label":"deliberate settled","tick":50184,"kind":"tracked","grip":true,"trigger":0,"joints":175,"raw":true,"pinch":0,"fist":0.11721365357433548,"tracked":true,"holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"where":"table","asleep":true,"gesture":null,"since":50003,"prompt":["ante","Donnie","match_keys"]}]}
+
+stdout | tests/B15628/consent.test.ts > controller / replacement-closed: only the reader that took the ring may release it into play
+B15628 {"id":"controller/replacement-closed","start":49517,"offerAt":49516,"deadline":50716,"settle":72,"samples":684,"both":536,"readers":[[49517,"controller"],[49665,"tracked"]],"holdAt":49599,"switchAt":49665,"firstFree":49665,"lastHeld":49999,"untrackedAfterSwitch":1,"firstIntent":50000,"firstReading":50019,"unexpectedRegrab":true,"moves":[[50091,"stake_keys"]],"events":[[50091,"keys_staked"]],"house":0,"added":0,"total":800,"trace":[{"label":"held beyond line","tick":49664,"kind":"controller","grip":true,"trigger":0,"joints":0,"raw":true,"pinch":0,"fist":0.9,"tracked":true,"holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"where":"hand","asleep":false,"gesture":"left","since":49664,"prompt":["keys_offer","You","stake_keys"]},{"label":"replacement closed","tick":49665,"kind":"tracked","grip":true,"trigger":0,"joints":175,"raw":true,"pinch":0.55,"fist":0.8963800313697968,"tracked":false,"holds":null,"by":null,"p":[-0.007119413994169097,0.8942938186588921,0.04849992536443149],"beyond":true,"where":"air","asleep":false,"gesture":null,"since":49665,"prompt":["keys_offer","You","stake_keys"]},{"label":"replacement open","tick":49681,"kind":"tracked","grip":true,"trigger":0,"joints":175,"raw":true,"pinch":0,"fist":0.11721365357433548,"tracked":true,"holds":null,"by":null,"p":[-0.39,0.744,0.2],"beyond":false,"where":"table","asleep":true,"gesture":null,"since":49677,"prompt":["keys_offer","You","stake_keys"]},{"label":"replacement settled","tick":49881,"kind":"tracked","grip":true,"trigger":0,"joints":175,"raw":true,"pinch":0,"fist":0.11721365357433548,"tracked":true,"holds":null,"by":null,"p":[-0.39,0.744,0.2],"beyond":false,"where":"table","asleep":true,"gesture":null,"since":49677,"prompt":["keys_offer","You","stake_keys"]},{"label":"held beyond line","tick":49999,"kind":"tracked","grip":true,"trigger":0,"joints":175,"raw":true,"pinch":0.8346309506086093,"fist":0.8963800313697968,"tracked":true,"holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"where":"hand","asleep":false,"gesture":"left","since":49999,"prompt":["keys_offer","You","stake_keys"]},{"label":"original opened","tick":50000,"kind":"tracked","grip":true,"trigger":0,"joints":175,"raw":true,"pinch":0,"fist":0.11721365357433548,"tracked":true,"holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"where":"air","asleep":false,"gesture":"released","since":50000,"prompt":["keys_offer","You","stake_keys"]},{"label":"move:stake_keys","tick":50091,"kind":"tracked","grip":true,"trigger":0,"joints":175,"raw":true,"pinch":0,"fist":0.11721365357433548,"tracked":true,"holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"where":"table","asleep":true,"gesture":"released","since":50019,"prompt":["ante","Donnie","match_keys"]},{"label":"deliberate settled","tick":50200,"kind":"tracked","grip":true,"trigger":0,"joints":175,"raw":true,"pinch":0,"fist":0.11721365357433548,"tracked":true,"holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"where":"table","asleep":true,"gesture":null,"since":50019,"prompt":["ante","Donnie","match_keys"]}]}
+
+ ×  unit  tests/B15628/consent.test.ts > controller / replacement-open: only the reader that took the ring may release it into play 46763ms
+   → Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    'ante',
++   'Donnie',
+-   'Vince',
+    'match_keys'
+  ]
+stdout | tests/B15628/consent.test.ts > tracked / deliberate: only the reader that took the ring may release it into play
+B15628 {"id":"tracked/deliberate","start":49517,"offerAt":49516,"deadline":50716,"settle":72,"samples":349,"both":149,"readers":[[49517,"tracked"],[49666,"controller"]],"holdAt":49599,"switchAt":49666,"firstFree":49665,"lastHeld":49664,"untrackedAfterSwitch":0,"firstIntent":49665,"firstReading":49684,"unexpectedRegrab":false,"moves":[[49756,"stake_keys"]],"events":[[49756,"keys_staked"]],"house":0,"added":0,"total":800,"trace":[{"label":"held beyond line","tick":49664,"kind":"tracked","grip":true,"trigger":0,"joints":175,"raw":true,"pinch":0.8346309506086093,"fist":0.8963800313697968,"tracked":true,"holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"where":"hand","asleep":false,"gesture":"left","since":49664,"prompt":["keys_offer","You","stake_keys"]},{"label":"original opened","tick":49665,"kind":"tracked","grip":true,"trigger":0,"joints":175,"raw":true,"pinch":0,"fist":0.11721365357433548,"tracked":true,"holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"where":"air","asleep":false,"gesture":"released","since":49665,"prompt":["keys_offer","You","stake_keys"]},{"label":"move:stake_keys","tick":49756,"kind":"controller","grip":true,"trigger":0,"joints":0,"raw":true,"pinch":0,"fist":0.3,"tracked":true,"holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"where":"table","asleep":true,"gesture":"released","since":49684,"prompt":["ante","Donnie","match_keys"]},{"label":"deliberate settled","tick":49865,"kind":"controller","grip":true,"trigger":0,"joints":0,"raw":true,"pinch":0,"fist":0.3,"tracked":true,"holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"where":"table","asleep":true,"gesture":null,"since":49684,"prompt":["ante","Vince","match_keys"]}]}
+
+ ×  unit  tests/B15628/consent.test.ts > controller / replacement-closed: only the reader that took the ring may release it into play 47874ms
+   → Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    'ante',
++   'Donnie',
+-   'Vince',
+    'match_keys'
+  ]
+ ✓  unit  tests/B15628/consent.test.ts > tracked / deliberate: only the reader that took the ring may release it into play 47293ms
+stdout | tests/B15628/consent.test.ts > tracked / replacement-open: only the reader that took the ring may release it into play
+B15628 {"id":"tracked/replacement-open","start":49517,"offerAt":49516,"deadline":50716,"settle":72,"samples":668,"both":148,"readers":[[49517,"tracked"],[49665,"controller"]],"holdAt":49599,"switchAt":49665,"firstFree":49665,"lastHeld":49983,"untrackedAfterSwitch":1,"firstIntent":49984,"firstReading":50003,"unexpectedRegrab":true,"moves":[[50075,"stake_keys"]],"events":[[50075,"keys_staked"]],"house":0,"added":0,"total":800,"trace":[{"label":"held beyond line","tick":49664,"kind":"tracked","grip":true,"trigger":0,"joints":175,"raw":true,"pinch":0.8346309506086093,"fist":0.8963800313697968,"tracked":true,"holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"where":"hand","asleep":false,"gesture":"left","since":49664,"prompt":["keys_offer","You","stake_keys"]},{"label":"replacement open","tick":49665,"kind":"controller","grip":true,"trigger":0,"joints":0,"raw":true,"pinch":0,"fist":0.3,"tracked":false,"holds":null,"by":null,"p":[-0.007119413994169097,0.8942938186588921,0.04849992536443149],"beyond":true,"where":"air","asleep":false,"gesture":null,"since":49665,"prompt":["keys_offer","You","stake_keys"]},{"label":"replacement settled","tick":49865,"kind":"controller","grip":true,"trigger":0,"joints":0,"raw":true,"pinch":0,"fist":0.3,"tracked":true,"holds":null,"by":null,"p":[-0.39,0.744,0.2],"beyond":false,"where":"table","asleep":true,"gesture":null,"since":49677,"prompt":["keys_offer","You","stake_keys"]},{"label":"held beyond line","tick":49983,"kind":"controller","grip":true,"trigger":0,"joints":0,"raw":true,"pinch":0,"fist":0.9,"tracked":true,"holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"where":"hand","asleep":false,"gesture":"left","since":49983,"prompt":["keys_offer","You","stake_keys"]},{"label":"original opened","tick":49984,"kind":"controller","grip":true,"trigger":0,"joints":0,"raw":true,"pinch":0,"fist":0.3,"tracked":true,"holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"where":"air","asleep":false,"gesture":"released","since":49984,"prompt":["keys_offer","You","stake_keys"]},{"label":"move:stake_keys","tick":50075,"kind":"controller","grip":true,"trigger":0,"joints":0,"raw":true,"pinch":0,"fist":0.3,"tracked":true,"holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"where":"table","asleep":true,"gesture":"released","since":50003,"prompt":["ante","Donnie","match_keys"]},{"label":"deliberate settled","tick":50184,"kind":"controller","grip":true,"trigger":0,"joints":0,"raw":true,"pinch":0,"fist":0.3,"tracked":true,"holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"where":"table","asleep":true,"gesture":null,"since":50003,"prompt":["ante","Donnie","match_keys"]}]}
+
+stdout | tests/B15628/consent.test.ts > tracked / replacement-closed: only the reader that took the ring may release it into play
+B15628 {"id":"tracked/replacement-closed","start":49517,"offerAt":49516,"deadline":50716,"settle":72,"samples":684,"both":148,"readers":[[49517,"tracked"],[49665,"controller"]],"holdAt":49599,"switchAt":49665,"firstFree":49665,"lastHeld":49999,"untrackedAfterSwitch":1,"firstIntent":50000,"firstReading":50019,"unexpectedRegrab":true,"moves":[[50091,"stake_keys"]],"events":[[50091,"keys_staked"]],"house":0,"added":0,"total":800,"trace":[{"label":"held beyond line","tick":49664,"kind":"tracked","grip":true,"trigger":0,"joints":175,"raw":true,"pinch":0.8346309506086093,"fist":0.8963800313697968,"tracked":true,"holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"where":"hand","asleep":false,"gesture":"left","since":49664,"prompt":["keys_offer","You","stake_keys"]},{"label":"replacement closed","tick":49665,"kind":"controller","grip":true,"trigger":0,"joints":0,"raw":true,"pinch":0,"fist":0.9,"tracked":false,"holds":null,"by":null,"p":[-0.007119413994169097,0.8942938186588921,0.04849992536443149],"beyond":true,"where":"air","asleep":false,"gesture":null,"since":49665,"prompt":["keys_offer","You","stake_keys"]},{"label":"replacement open","tick":49681,"kind":"controller","grip":true,"trigger":0,"joints":0,"raw":true,"pinch":0,"fist":0.3,"tracked":true,"holds":null,"by":null,"p":[-0.39,0.744,0.2],"beyond":false,"where":"table","asleep":true,"gesture":null,"since":49677,"prompt":["keys_offer","You","stake_keys"]},{"label":"replacement settled","tick":49881,"kind":"controller","grip":true,"trigger":0,"joints":0,"raw":true,"pinch":0,"fist":0.3,"tracked":true,"holds":null,"by":null,"p":[-0.39,0.744,0.2],"beyond":false,"where":"table","asleep":true,"gesture":null,"since":49677,"prompt":["keys_offer","You","stake_keys"]},{"label":"held beyond line","tick":49999,"kind":"controller","grip":true,"trigger":0,"joints":0,"raw":true,"pinch":0,"fist":0.9,"tracked":true,"holds":"keys","by":"left","p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"where":"hand","asleep":false,"gesture":"left","since":49999,"prompt":["keys_offer","You","stake_keys"]},{"label":"original opened","tick":50000,"kind":"controller","grip":true,"trigger":0,"joints":0,"raw":true,"pinch":0,"fist":0.3,"tracked":true,"holds":null,"by":null,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"where":"air","asleep":false,"gesture":"released","since":50000,"prompt":["keys_offer","You","stake_keys"]},{"label":"move:stake_keys","tick":50091,"kind":"controller","grip":true,"trigger":0,"joints":0,"raw":true,"pinch":0,"fist":0.3,"tracked":true,"holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"where":"table","asleep":true,"gesture":"released","since":50019,"prompt":["ante","Donnie","match_keys"]},{"label":"deliberate settled","tick":50200,"kind":"controller","grip":true,"trigger":0,"joints":0,"raw":true,"pinch":0,"fist":0.3,"tracked":true,"holds":null,"by":null,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"where":"table","asleep":true,"gesture":null,"since":50019,"prompt":["ante","Donnie","match_keys"]}]}
+
+ ×  unit  tests/B15628/consent.test.ts > tracked / replacement-open: only the reader that took the ring may release it into play 47275ms
+   → Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    'ante',
++   'Donnie',
+-   'Vince',
+    'match_keys'
+  ]
+ ×  unit  tests/B15628/consent.test.ts > tracked / replacement-closed: only the reader that took the ring may release it into play 48136ms
+   → Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    'ante',
++   'Donnie',
+-   'Vince',
+    'match_keys'
+  ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/B15628/consent.test.ts > controller / replacement-open: only the reader that took the ring may release it into play
+ FAIL   unit  tests/B15628/consent.test.ts > controller / replacement-closed: only the reader that took the ring may release it into play
+ FAIL   unit  tests/B15628/consent.test.ts > tracked / replacement-open: only the reader that took the ring may release it into play
+ FAIL   unit  tests/B15628/consent.test.ts > tracked / replacement-closed: only the reader that took the ring may release it into play
+AssertionError: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    'ante',
++   'Donnie',
+-   'Vince',
+    'match_keys'
+  ]
+
+- Expected
++ Received
+
+  [
+    "ante",
+-   "Vince",
++   "Donnie",
+    "match_keys",
+  ]
+
+ ❯ deliberate tests/B15628/consent.test.ts:160:12
+    158|     assert.equal(firstIntent, released);
+    159|     assert(moves[0]![0] >= released + settle && moves[0]![0] < deadlin…
+    160|     assert.deepEqual(prompt(), matched);
+       |            ^
+    161|     assert(w.game.view!.keysHand);
+    162|   }
+ ❯ tests/B15628/consent.test.ts:195:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+   Start at  22:30:26
+   Duration  289.38s (transform 2.96s, setup 0ms, import 3.70s, tests 285.44s, environment 0ms)
+
+exit=1
+2026-12-20T22:35:15,547545066-07:00
+Clean after
