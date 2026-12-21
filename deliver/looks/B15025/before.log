@@ -1,0 +1,144 @@
+
+ RUN  v4.1.12 /home/user/workspace/stare-b15025
+
+stdout | tests/B15025/hand-stare.test.ts > a single look from the first ante gets one fresh check in the second hand
+{
+  at: [32m'ante'[39m,
+  start: [33m121[39m,
+  push: [33m5968[39m,
+  call: [33m6208[39m,
+  due: [33m6808[39m,
+  checks: []
+}
+
+stdout | tests/B15025/hand-stare.test.ts > a single look from the first pot gets one fresh check in the second hand
+{
+  at: [32m'pot'[39m,
+  start: [33m5713[39m,
+  push: [33m5932[39m,
+  call: [33m6172[39m,
+  due: [33m6772[39m,
+  checks: []
+}
+
+ × |unit| tests/B15025/hand-stare.test.ts > a single look from the first ante gets one fresh check in the second hand 58ms
+   → expected [] to deeply equal [ 6808 ]
+ × |unit| tests/B15025/hand-stare.test.ts > a single look from the first pot gets one fresh check in the second hand 27ms
+   → expected [] to deeply equal [ 6772 ]
+ × |unit| tests/B15025/hand-stare.test.ts > the keys hand starts its own count without restarting the ordinary reply 3ms
+   → expected [ Array(2) ] to deeply equal [ [ 'C11.10', 517 ] ]
+ ✓ |unit| tests/B15025/hand-stare.test.ts > the look ending one tick short leaves no stale tell 3ms
+ ✓ |unit| tests/B15025/hand-stare.test.ts > the fold ending one tick short leaves no stale tell 6ms
+ × |unit| tests/B15025/hand-stare.test.ts > the pot ending one tick short leaves no stale tell 3ms
+   → expected [ [ 'C11.10', 777 ], …(2) ] to deeply equal [ [ 'C11.10', 777 ] ]
+ ✓ |unit| tests/B15025/hand-stare.test.ts > the night ending one tick short leaves no stale tell 4ms
+ ✓ |unit| tests/B15025/hand-stare.test.ts > a new look after interruption gets a full count, the bluff and Sal's reply 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B15025/hand-stare.test.ts > a single look from the first ante gets one fresh check in the second hand
+AssertionError: expected [] to deeply equal [ 6808 ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   6808,[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ tests/B15025/hand-stare.test.ts:53:20
+     51|     expect(said.filter(s => s.moment === "C11.m04" && s.tick > push)).…
+     52|     // No cards yet: the engine notes the empty draw, never invents a …
+     53|     expect(checks).toEqual([call + long]);
+       |                    ^
+     54|   });
+     55| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |unit| tests/B15025/hand-stare.test.ts > a single look from the first pot gets one fresh check in the second hand
+AssertionError: expected [] to deeply equal [ 6772 ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   6772,[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ tests/B15025/hand-stare.test.ts:53:20
+     51|     expect(said.filter(s => s.moment === "C11.m04" && s.tick > push)).…
+     52|     // No cards yet: the engine notes the empty draw, never invents a …
+     53|     expect(checks).toEqual([call + long]);
+       |                    ^
+     54|   });
+     55| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |unit| tests/B15025/hand-stare.test.ts > the keys hand starts its own count without restarting the ordinary reply
+AssertionError: expected [ Array(2) ] to deeply equal [ [ 'C11.10', 517 ] ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    [[22m
+[2m      "C11.10",[22m
+[2m      517,[22m
+[2m    ],[22m
+[31m+   [[39m
+[31m+     "C11.14",[39m
+[31m+     817,[39m
+[31m+   ],[39m
+[2m  ][22m
+
+ ❯ tests/B15025/hand-stare.test.ts:71:20
+     69|   b.tell("deal.done");
+     70|   b.run((call + long - 1 - b.tick()) / hz);
+     71|   expect(lines(b)).toEqual([["C11.10", start + ordinary]]);
+       |                    ^
+     72|   b.run(1 / hz);
+     73|   b.settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |unit| tests/B15025/hand-stare.test.ts > the pot ending one tick short leaves no stale tell
+AssertionError: expected [ [ 'C11.10', 777 ], …(2) ] to deeply equal [ [ 'C11.10', 777 ] ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    [[22m
+[2m      "C11.10",[22m
+[2m      777,[22m
+[2m    ],[22m
+[31m+   [[39m
+[31m+     "C11.14",[39m
+[31m+     1077,[39m
+[31m+   ],[39m
+[31m+   [[39m
+[31m+     "C11.15",[39m
+[31m+     1077,[39m
+[31m+   ],[39m
+[2m  ][22m
+
+ ❯ tests/B15025/hand-stare.test.ts:93:22
+     91|     if (end === "night") b.tell("night.end");
+     92|     b.run(12);
+     93|     expect(lines(b)).toEqual([["C11.10", start + ordinary]]);
+       |                      ^
+     94|     expect(b.talk.takeNotes().filter(n => n.moment === "C11.m04")).toE…
+     95|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 4 passed (8)
+   Start at  00:47:20
+   Duration  614ms (transform 277ms, setup 0ms, import 343ms, tests 113ms, environment 0ms)
+

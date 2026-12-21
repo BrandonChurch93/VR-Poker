@@ -1,0 +1,133 @@
+
+ RUN  v4.1.12 /home/user/workspace/stare-b15025
+
+ ✓ |unit| tests/talk-rules.test.ts > the rules over 240 simulated hands (kit/11-TALK.md, section 9) > 240 hands are played and the night never has to give up waiting for the talk 3ms
+ ✓ |unit| tests/talk-rules.test.ts > the rules over 240 simulated hands (kit/11-TALK.md, section 9) > no rule is broken: nothing back to back, no once line twice, no level 1 or 2 line cut, no overlap but cuts in and under the line, no story broken mid-line, causes apart, one exchange or story a hand, a cut exchange never again, calm table for a level 3 or 4 start, no filler twice from one man, Sal's A7 and A10 never for one win, the lockout 292ms
+ ✓ |unit| tests/talk-rules.test.ts > the rules over 240 simulated hands (kit/11-TALK.md, section 9) > the nights hold the things the rules are about, so the check above is not empty 7ms
+ ✓ |unit| tests/talk-rules.test.ts > the rules over 240 simulated hands (kit/11-TALK.md, section 9) > a line of a sequence waits its written gap after the line before it (talk.gapSeconds) 28ms
+ ✓ |unit| tests/talk-rules.test.ts > the checker itself catches a broken rule when one is planted > the same line twice back to back 39ms
+ ✓ |unit| tests/talk-rules.test.ts > the checker itself catches a broken rule when one is planted > a once line twice in a night 36ms
+ ✓ |unit| tests/talk-rules.test.ts > the checker itself catches a broken rule when one is planted > a level 1 line cut off 36ms
+ ✓ |unit| tests/talk-rules.test.ts > the checker itself catches a broken rule when one is planted > two lines overlapping, and two causes too close 39ms
+ ✓ |unit| tests/talk-rules.test.ts > the checker itself catches a broken rule when one is planted > a line said by a man who is not its speaker 37ms
+ ✓ |unit| tests/talk-rules.test.ts > the checker itself catches a broken rule when one is planted > a second exchange in a hand that has had one 36ms
+ ✓ |unit| tests/talk-rules.test.ts > the checker itself catches a broken rule when one is planted > a level 3 line that starts during the showdown 36ms
+ ✓ |unit| tests/talk-rules.test.ts > the manager's calls M8 and M9: the lockout, the two nudges between the men and the calls of level 1 > over the 240 hands neither nudge between the men, A4.03 or A4.07, is said twice inside talk.lockoutSeconds 3ms
+ ✓ |unit| tests/talk-rules.test.ts > the manager's calls M8 and M9: the lockout, the two nudges between the men and the calls of level 1 > over the 240 hands a nudge that comes due inside the lockout is left out: a note says so, and no line, sound, cue or act of block A4 is given out for it 2ms
+ ✓ |unit| tests/talk-rules.test.ts > the manager's calls M8 and M9: the lockout, the two nudges between the men and the calls of level 1 > over the 240 hands, at a nudge that is left out the line being said is not stopped, and the man does not move before that entry has ended (addendum 003, section 4) 11ms
+ ✓ |unit| tests/talk-rules.test.ts > the manager's calls M8 and M9: the lockout, the two nudges between the men and the calls of level 1 > a scripted case, Donnie: the first nudge A4.03 is said and stops his line; the second comes due inside the lockout, nothing is said, his line is said to its last word, and he is let through at the tick it ends 86ms
+ ✓ |unit| tests/talk-rules.test.ts > the manager's calls M8 and M9: the lockout, the two nudges between the men and the calls of level 1 > a scripted case, Sal: the first nudge A4.07 is said and stops his line; the second comes due inside the lockout, nothing is said, his line is said to its last word, and he is let through at the tick it ends 36ms
+ ✓ |unit| tests/talk-rules.test.ts > the manager's calls M8 and M9: the lockout, the two nudges between the men and the calls of level 1 > the calls of level 1 about the game are still said every time, inside the lockout too, and never back to back 86ms
+ ✓ |unit| tests/talk-rules.test.ts > the manager's calls M8 and M9: the lockout, the two nudges between the men and the calls of level 1 > the checker reports a nudge planted inside the lockout, and lets a game call planted the same way through 109ms
+ ✓ |unit| tests/talk-rules.test.ts > the manager's calls M8 and M9: the lockout, the two nudges between the men and the calls of level 1 > the file of repeats for the manager is made from these same nights, and names its commit, its time, the seeds and the hands 777ms
+ ✓ |unit| tests/talk-rules.test.ts > the same seed and the same happenings give the same talk, byte for byte > the twelve nights played a second time are the same, word for word 745ms
+ ✓ |unit| tests/talk-rules.test.ts > the same seed and the same happenings give the same talk, byte for byte > another seed gives another night 30ms
+ ✓ |unit| tests/talk-rules.test.ts > the same seed and the same happenings give the same talk, byte for byte > a night never asks the wall clock or Math.random 24ms
+ ✓ |unit| tests/talk-rules.test.ts > the same seed and the same happenings give the same talk, byte for byte > no file of src/talk/ names a clock, a timer, an unseeded random or the network 4ms
+ ✓ |unit| tests/talk.outofturn.test.ts > the game's own night, the game's own made-up player > the player does move out of turn in Sal's turn, with a call of level 1 waiting 2ms
+ ✓ |unit| tests/talk.outofturn.test.ts > the game's own night, the game's own made-up player > the turn comes round to him before the answer could be said, and it is not said in his turn 1ms
+ ✓ |unit| tests/talk.outofturn.test.ts > the game's own night, the game's own made-up player > the lines around it are said on the same ticks as before: nothing else is moved or lost 1ms
+ ✓ |unit| tests/talk.outofturn.test.ts > many nights > B10.01 never begins once the player's turn has started 3ms
+ ✓ |unit| tests/talk.outofturn.test.ts > many nights > B10.01 never begins after the pot of its hand has ended, nor in a later hand 268ms
+ ✓ |unit| tests/talk.outofturn.test.ts > many nights > where it was true it is still said, and at once when nothing is in its way 1ms
+ ✓ |unit| tests/talk.outofturn.test.ts > many nights > once a night at most, as the script has it 1ms
+ ✓ |unit| tests/talk.outofturn.test.ts > on the bench, one happening at a time > with nothing in its way it is said on the tick of the move, as before 2ms
+ ✓ |unit| tests/talk.outofturn.test.ts > on the bench, one happening at a time > waiting behind a call when his turn starts, it is not said; his next move out of turn is answered 3ms
+ ✓ |unit| tests/talk.outofturn.test.ts > on the bench, one happening at a time > waiting behind a call while it is still not his turn, it is said after the call, as before 3ms
+ ✓ |unit| tests/talk.outofturn.test.ts > on the bench, one happening at a time > waiting when the pot ends, it is not said after it nor in the next hand; a move out of turn in the next hand is answered 4ms
+ ✓ |unit| tests/talk.outofturn.test.ts > on the bench, one happening at a time > a B10.01 that has begun is said to its end when his turn starts in the middle of it 3ms
+stdout | tests/B15025/hand-stare.test.ts > a single look from the first ante gets one fresh check in the second hand
+{
+  at: [32m'ante'[39m,
+  start: [33m121[39m,
+  push: [33m5968[39m,
+  call: [33m6208[39m,
+  due: [33m6808[39m,
+  checks: [ [33m6808[39m ]
+}
+
+stdout | tests/B15025/hand-stare.test.ts > a single look from the first pot gets one fresh check in the second hand
+{
+  at: [32m'pot'[39m,
+  start: [33m5713[39m,
+  push: [33m5932[39m,
+  call: [33m6172[39m,
+  due: [33m6772[39m,
+  checks: [ [33m6772[39m ]
+}
+
+ ✓ |unit| tests/B15025/hand-stare.test.ts > a single look from the first ante gets one fresh check in the second hand 86ms
+ ✓ |unit| tests/B15025/hand-stare.test.ts > a single look from the first pot gets one fresh check in the second hand 62ms
+ ✓ |unit| tests/B15025/hand-stare.test.ts > the keys hand starts its own count without restarting the ordinary reply 2ms
+ ✓ |unit| tests/B15025/hand-stare.test.ts > the look ending one tick short leaves no stale tell 6ms
+ ✓ |unit| tests/B15025/hand-stare.test.ts > the fold ending one tick short leaves no stale tell 8ms
+ ✓ |unit| tests/B15025/hand-stare.test.ts > the pot ending one tick short leaves no stale tell 6ms
+ ✓ |unit| tests/B15025/hand-stare.test.ts > the night ending one tick short leaves no stale tell 2ms
+ ✓ |unit| tests/B15025/hand-stare.test.ts > a new look after interruption gets a full count, the bluff and Sal's reply 3ms
+ ✓ |unit| tests/B15025/hand-stare.test.ts > a tell still waiting behind the ordinary reply is discarded when Donnie folds 6ms
+stdout | tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 1: no entry is begun with a need of its moment or of its own untrue
+MEASURED seed 1: 17 hands, last tick 96032; entries begun 537 (lines 534), 112 with a need, 0 with a need untrue; handed over a call late 0 (with a need 0); needs read: donnie_not_bluffing 13, draw=opens 17, draw=your_turn 9, not_first_answer_tonight 1, phase=early 9, phase=late 4, phase=middle 3, round=after_draw 1, swap=1 9, swap=2 6, swap=3 38, teller=Donnie 1, vince_has_won_tonight 1. BESIDE, not bound: begun inside another entry 2, with a need 1, with a need untrue 0
+
+ ✓ |unit| tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 1: no entry is begun with a need of its moment or of its own untrue 542ms
+stdout | tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 2: no entry is begun with a need of its moment or of its own untrue
+MEASURED seed 2: 13 hands, last tick 66705; entries begun 392 (lines 390), 88 with a need, 0 with a need untrue; handed over a call late 0 (with a need 0); needs read: caller=Sal 1, donnie_mustache=whole 5, donnie_not_bluffing 13, draw=opens 12, draw=your_turn 8, phase=early 9, phase=middle 3, round=before_draw 1, swap=0 1, swap=1 8, swap=2 1, swap=3 29, teller=Donnie 1, vince_has_won_tonight 1. BESIDE, not bound: begun inside another entry 1, with a need 1, with a need untrue 0
+
+ ✓ |unit| tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 2: no entry is begun with a need of its moment or of its own untrue 323ms
+stdout | tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 3: no entry is begun with a need of its moment or of its own untrue
+MEASURED seed 3: 18 hands, last tick 96096; entries begun 517 (lines 516), 127 with a need, 0 with a need untrue; handed over a call late 0 (with a need 0); needs read: donnie_not_bluffing 25, draw=opens 18, draw=your_turn 11, last_bet_by=Donnie 1, not_first_answer_tonight 1, phase=late 3, phase=middle 3, round=before_draw 1, swap=1 7, swap=2 4, swap=3 51, teller=Donnie 1, vince_has_won_tonight 1. BESIDE, not bound: begun inside another entry 2, with a need 2, with a need untrue 0
+
+ ✓ |unit| tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 3: no entry is begun with a need of its moment or of its own untrue 405ms
+stdout | tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 4: no entry is begun with a need of its moment or of its own untrue
+MEASURED seed 4: 24 hands, last tick 128747; entries begun 729 (lines 726), 173 with a need, 0 with a need untrue; handed over a call late 0 (with a need 0); needs read: caller=Sal 1, donnie_not_bluffing 25, draw=opens 24, draw=your_turn 18, last_bet_by=Donnie 1, not_first_answer_tonight 1, phase=early 12, phase=late 3, phase=middle 3, round=before_draw 1, swap=1 14, swap=2 3, swap=3 63, teller=Donnie 1, tie=high_card 1, vince_has_won_tonight 1, you_hold=one_pair 1. BESIDE, not bound: begun inside another entry 3, with a need 2, with a need untrue 0
+
+ ✓ |unit| tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 4: no entry is begun with a need of its moment or of its own untrue 507ms
+stdout | tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 5: no entry is begun with a need of its moment or of its own untrue
+MEASURED seed 5: 18 hands, last tick 93229; entries begun 551 (lines 549), 127 with a need, 0 with a need untrue; handed over a call late 0 (with a need 0); needs read: before_story=D2.m04 3, donnie_not_bluffing 13, draw=opens 18, draw=your_turn 12, last_bet_by=Donnie 1, not_first_answer_tonight 1, phase=early 6, phase=late 3, phase=middle 4, swap=1 10, swap=2 4, swap=3 47, teller=Donnie 1, tie=high_card 1, vince_has_won_tonight 2, you_hold=less_than_pair 1. BESIDE, not bound: begun inside another entry 1, with a need 1, with a need untrue 0
+
+ ✓ |unit| tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 5: no entry is begun with a need of its moment or of its own untrue 347ms
+stdout | tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 6: no entry is begun with a need of its moment or of its own untrue
+MEASURED seed 6: 19 hands, last tick 96986; entries begun 554 (lines 552), 118 with a need, 0 with a need untrue; handed over a call late 0 (with a need 0); needs read: donnie_not_bluffing 13, draw=opens 19, draw=your_turn 13, last_bet_by=Donnie 1, not_first_answer_tonight 1, phase=early 4, phase=late 4, phase=middle 3, swap=1 12, swap=2 3, swap=3 43, vince_has_won_tonight 2. BESIDE, not bound: begun inside another entry 2, with a need 1, with a need untrue 0
+
+ ✓ |unit| tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 6: no entry is begun with a need of its moment or of its own untrue 402ms
+stdout | tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 7: no entry is begun with a need of its moment or of its own untrue
+MEASURED seed 7: 13 hands, last tick 67666; entries begun 400 (lines 398), 83 with a need, 0 with a need untrue; handed over a call late 0 (with a need 0); needs read: before_story=D2.m04 1, caller=Sal 1, draw=opens 13, draw=your_turn 11, not_first_answer_tonight 1, phase=early 4, phase=middle 3, round=before_draw 1, swap=1 10, swap=2 4, swap=3 33, vince_has_won_tonight 1. BESIDE, not bound: begun inside another entry 0, with a need 0, with a need untrue 0
+
+ ✓ |unit| tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 7: no entry is begun with a need of its moment or of its own untrue 218ms
+stdout | tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 8: no entry is begun with a need of its moment or of its own untrue
+MEASURED seed 8: 19 hands, last tick 103811; entries begun 580 (lines 578), 146 with a need, 0 with a need untrue; handed over a call late 0 (with a need 0); needs read: before_story=D2.m04 3, donnie_not_bluffing 25, draw=opens 19, draw=your_turn 13, not_first_answer_tonight 1, phase=early 12, phase=late 4, phase=middle 3, swap=1 14, swap=2 1, swap=3 48, tie=high_card 1, vince_has_won_tonight 2. BESIDE, not bound: begun inside another entry 2, with a need 2, with a need untrue 0
+
+ ✓ |unit| tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 8: no entry is begun with a need of its moment or of its own untrue 363ms
+stdout | tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 9: no entry is begun with a need of its moment or of its own untrue
+MEASURED seed 9: 24 hands, last tick 137937; entries begun 747 (lines 746), 163 with a need, 0 with a need untrue; handed over a call late 0 (with a need 0); needs read: before_story=D2.m04 1, caller=Sal 1, donnie_not_bluffing 12, draw=opens 24, draw=your_turn 20, not_first_answer_tonight 1, phase=late 4, phase=middle 9, swap=1 17, swap=2 4, swap=3 66, teller=Donnie 1, vince_has_won_tonight 2, vince_saw=strong 1. BESIDE, not bound: begun inside another entry 2, with a need 1, with a need untrue 0
+
+ ✓ |unit| tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 9: no entry is begun with a need of its moment or of its own untrue 542ms
+stdout | tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 10: no entry is begun with a need of its moment or of its own untrue
+MEASURED seed 10: 17 hands, last tick 91878; entries begun 524 (lines 522), 97 with a need, 0 with a need untrue; handed over a call late 0 (with a need 0); needs read: before_story=D2.m04 2, draw=opens 17, draw=your_turn 11, last_bet_by=Donnie 1, not_first_answer_tonight 1, phase=late 1, phase=middle 3, swap=1 13, swap=2 8, swap=3 37, tie=high_card 1, vince_has_won_tonight 2. BESIDE, not bound: begun inside another entry 1, with a need 0, with a need untrue 0
+
+ ✓ |unit| tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 10: no entry is begun with a need of its moment or of its own untrue 399ms
+stdout | tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 1987: no entry is begun with a need of its moment or of its own untrue
+MEASURED seed 1987: 23 hands, last tick 113811; entries begun 654 (lines 651), 131 with a need, 0 with a need untrue; handed over a call late 0 (with a need 0); needs read: donnie_mustache=whole 5, donnie_not_bluffing 13, draw=opens 21, draw=your_turn 14, last_bet_by=Donnie 1, not_first_answer_tonight 1, phase=early 5, phase=late 5, phase=middle 3, swap=1 11, swap=2 4, swap=3 51, teller=Donnie 1, tie=high_card 1. BESIDE, not bound: begun inside another entry 2, with a need 1, with a need untrue 0
+
+ ✓ |unit| tests/talk.needs.test.ts > the needs of every line begun are true (kit/11-TALK.md, section 3) > seed 1987: no entry is begun with a need of its moment or of its own untrue 399ms
+ ✓ |unit| tests/talk.next.test.ts > room for a reaction before the next scheduled word or poker move > reads a cancellable timer without choosing a line, even when another man could answer 7ms
+ ✓ |unit| tests/talk.next.test.ts > room for a reaction before the next scheduled word or poker move > reads the actual pace draw, not an average or the previous actor's due tick 11ms
+ ✓ |unit| tests/talk.next.test.ts > room for a reaction before the next scheduled word or poker move > is world-local, has no effect on moves or speech, and does not appear on a replay copy 1965ms
+ ✓ |unit| tests/B15015/first-only.test.ts > only the first ante or spend carries its own all-in reply; a move already has a cause 3ms
+ ✓ |unit| tests/B15015/first-only.test.ts > a later hand's all-in call cannot repeat the spending reply, even past the lockout 47ms
+stdout | tests/talk.kept-keys.test.ts > the keys kept after six purchases: the offer and Sal's goodbye both finish before the dark
+MEASURED THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept. {
+  offer: [33m4888[39m,
+  kept: [33m6088[39m,
+  end: [33m6328[39m,
+  trace: [32m'G5.01@4769:4984, B12.04@4984:5087, B12.05@5132:5410, B12.06@5422:5670, B12.07@5715:5790, B12.08@5802:5949, G5.02@5949:6146, B12.19@6146:6310'[39m,
+  lastCaption: [32m'B12.19'[39m,
+  lastVoice: [32m'B12.19'[39m
+}
+
+ ✓ |unit| tests/talk.kept-keys.test.ts > the keys kept after six purchases: the offer and Sal's goodbye both finish before the dark 5477ms
+
+ Test Files  7 passed (7)
+      Tests  61 passed (61)
+   Start at  00:47:40
+   Duration  14.89s (transform 4.13s, setup 0ms, import 11.35s, tests 14.96s, environment 1ms)
+
