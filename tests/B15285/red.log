@@ -1,0 +1,205 @@
+
+ RUN  v4.1.12 /home/user/workspace/lighter15222
+
+stdout | tests/B15285/lock.test.ts > a committed deal returns the paid dart to play, not an empty catch after unlocking
+dealer fixture {"initial":{"since":1220,"actionUntil":1508,"unlock":1508,"hit":1222,"id":"bought.1","stage":"before_draw"},"saved":[null,null],"money":[20],"free":332,"uses":[{"event":"use.darts.hit.sal","man":"Sal","moment":"G3.m03","raisedTick":1223,"dispatchedTick":1223,"givenTick":1224}],"game":[[1223,1224]],"lines":[["G3.01",992],["G3.04",1224]],"sounds":[{"id":"catch.palm","tick":1223,"source":"Sal"}],"tempers":[[1223,1]],"asks":[1222],"held":[60,1223,1282],"away":[1005,1223,2227],"answers":[108,1599,1706],"motion":[98,1224,1321],"end":["away",false,[0.12,1.1,-0.37]]}
+seam {"action":"deal","busy":1,"end":1,"id":"bought.1","other":"bought.1.2","asked":["bought.1","bought.1.2"]}
+seam {"action":"deal","busy":0,"end":0,"id":"bought.1","other":"bought.1.2","asked":["bought.1","bought.1.2"]}
+seam {"action":"deal","busy":-1,"end":-1,"id":"bought.1","other":"bought.1.2","asked":["bought.1","bought.1.2"]}
+seam {"action":"deal","busy":1,"end":-1,"id":"bought.1","other":"bought.1.2","asked":["bought.1","bought.1.2"]}
+seam {"action":"deal","busy":-1,"end":1,"id":"bought.1","other":"bought.1.2","asked":["bought.1","bought.1.2"]}
+seam {"action":"idle","busy":100,"end":100,"id":"bought.1","other":"bought.1.2","asked":["bought.1","bought.1.2"]}
+seam {"action":"take the money","busy":100,"end":100,"id":"bought.1","other":"bought.1.2","asked":["bought.1","bought.1.2"]}
+
+ ❯ tests/B15285/lock.test.ts (1 test | 1 failed) 3597ms
+   × a committed deal returns the paid dart to play, not an empty catch after unlocking 3596ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/B15285/lock.test.ts > a committed deal returns the paid dart to play, not an empty catch after unlocking
+AssertionError: expected [ null, null ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   [
+-     {
+-       "hit": 1222,
+-       "id": "bought.1",
+-     },
+-   ],
+-   [
+-     {
+-       "hit": 1222,
+-       "id": "bought.1",
+-       "ordinal": 0,
+-     },
+-   ],
++   null,
++   null,
+  ]
+
+ ❯ tests/B15285/lock.test.ts:98:22
+     96|   console.log("dealer fixture", JSON.stringify({ initial, saved, money…
+     97|     asks, held: span(held), away: span(away), answers: span(answers), …
+     98|   expect.soft(saved).toEqual([[{ id, hit }], [{ id, hit, ordinal: 0 }]…
+       |                      ^
+     99|   expect.soft(receipt(w)).toBeUndefined();
+    100|   expect.soft(uses).toMatchObject([{ man: "Sal", moment: "G3.m03", rai…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/B15285/lock.test.ts > a committed deal returns the paid dart to play, not an empty catch after unlocking
+AssertionError: expected [ { id: 'catch.palm', …(2) } ] to match object [ { id: 'darts.bounce', …(2) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "id": "darts.bounce",
++     "id": "catch.palm",
+      "source": "Sal",
+      "tick": 1223,
+    },
+  ]
+
+ ❯ tests/B15285/lock.test.ts:105:23
+    103|   expect.soft(lines[1]?.[1]).toBeGreaterThan(hit + 1);
+    104|   expect.soft(tempers).toEqual([[hit + 1, before + 1]]);
+    105|   expect.soft(sounds).toMatchObject([{ id: "darts.bounce", source: "Sa…
+       |                       ^
+    106|   expect.soft([asks.length, held.length, away.length, answers.length, …
+    107|   expect.soft(free).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  tests/B15285/lock.test.ts > a committed deal returns the paid dart to play, not an empty catch after unlocking
+AssertionError: expected [ 1, 60, 1005, 108, 98 ] to deeply equal [ +0, +0, +0, +0, +0 ]
+
+- Expected
++ Received
+
+  [
+-   0,
+-   0,
+-   0,
+-   0,
+-   0,
++   1,
++   60,
++   1005,
++   108,
++   98,
+  ]
+
+ ❯ tests/B15285/lock.test.ts:106:87
+    104|   expect.soft(tempers).toEqual([[hit + 1, before + 1]]);
+    105|   expect.soft(sounds).toMatchObject([{ id: "darts.bounce", source: "Sa…
+    106|   expect.soft([asks.length, held.length, away.length, answers.length, …
+       |                                                                                       ^
+    107|   expect.soft(free).toBeGreaterThan(0);
+    108|   expect.soft(stuckDartsOf(w).some(row => row.id === id)).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  tests/B15285/lock.test.ts > a committed deal returns the paid dart to play, not an empty catch after unlocking
+AssertionError: expected [ 'table', 'floor' ] to include 'away'
+ ❯ tests/B15285/lock.test.ts:109:35
+    107|   expect.soft(free).toBeGreaterThan(0);
+    108|   expect.soft(stuckDartsOf(w).some(row => row.id === id)).toBe(false);
+    109|   expect.soft(["table", "floor"]).toContain(d.where);
+       |                                   ^
+    110|   expect.soft(d.asleep && d.heldBy === null && d.p[1] < 1.1).toBe(true…
+    111|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  tests/B15285/lock.test.ts > a committed deal returns the paid dart to play, not an empty catch after unlocking
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/B15285/lock.test.ts:110:62
+    108|   expect.soft(stuckDartsOf(w).some(row => row.id === id)).toBe(false);
+    109|   expect.soft(["table", "floor"]).toContain(d.where);
+    110|   expect.soft(d.asleep && d.heldBy === null && d.p[1] < 1.1).toBe(true…
+       |                                                              ^
+    111|
+    112|   // Independent table→shop boundary cases. No more night starts.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  tests/B15285/lock.test.ts > a committed deal returns the paid dart to play, not an empty catch after unlocking
+AssertionError: deal/1/1: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/B15285/lock.test.ts:133:70
+    131|     const asked = f.shop.usedUp ?? [];
+    132|     console.log("seam", JSON.stringify({ action, busy, end, id, other,…
+    133|     expect.soft(asked.includes(id), action + "/" + busy + "/" + end).t…
+       |                                                                      ^
+    134|     expect.soft(asked.includes(other)).toBe(true);
+    135|     if (!bounce) continue;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  tests/B15285/lock.test.ts > a committed deal returns the paid dart to play, not an empty catch after unlocking
+AssertionError: expected undefined to deeply equal [ { id: 'bought.1', hit: 1222 } ]
+
+- Expected:
+[
+  {
+    "hit": 1222,
+    "id": "bought.1",
+  },
+]
+
++ Received:
+undefined
+
+ ❯ tests/B15285/lock.test.ts:136:29
+    134|     expect.soft(asked.includes(other)).toBe(true);
+    135|     if (!bounce) continue;
+    136|     expect.soft(receipt(f)).toEqual([{ id, hit }]);
+       |                             ^
+    137|     f.things.happened = [];
+    138|     f.things.list.find(t => t.id === other)!.where = "away";
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  tests/B15285/lock.test.ts > a committed deal returns the paid dart to play, not an empty catch after unlocking
+AssertionError: expected [ { action: 'answer', …(2) }, …(1) ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ tests/B15285/lock.test.ts:152:101
+    150|         expect((t + 2) % (config.clock.tickHz / config.clock.puppetSte…
+    151|         sal.step(next, stillInputs(t + 1, config), t + 1, ctx);
+    152|         expect.soft(next.men.Sal.inbox.filter(r => r.action === "answe…
+       |                                                                                                     ^
+    153|       }
+    154|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  02:55:49
+   Duration  7.57s (transform 2.96s, setup 0ms, import 3.73s, tests 3.60s, environment 0ms)
+
