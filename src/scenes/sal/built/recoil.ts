@@ -11,9 +11,23 @@ type Prop = {
 // one accepted physical cue on Sal for the same live and seek pose. Use the
 // event name, NOT the line id: nothing here answers or consumes G3.09.
 const headEvent = "use.ball.head.sal";
+const quarterEvent = "use.quarters.hit.sal";
 export const noteDealHeadHit = (world: World) => {
   const s = world.men.Sal, impact = s.startledAt;
-  if (s.action !== "deal" || impact == null || !world.game.happenings.some(e =>
+  if (s.action !== "deal" || impact == null) return;
+  // A loose coin can land again before his hands are free. Confirm it on
+  // receipt, not on each drawing. Neither a dropped roll nor a lost grip
+  // (quarterAt = -1) is a thrown coin.
+  if (s.actionSince <= impact && world.game.happenings.some(e =>
+    e.kind === "thing_done" && e.name === quarterEvent && e.man === "Sal" &&
+    e.happenedTick === impact && e.tick === impact + 1 && e.hand === world.game.view?.handNumber) &&
+    world.things.list.some(t => t.kind === "quarter" && t.owner === "You" && t.where === "air" &&
+      t.heldBy === null && !t.data.path && !t.data.quarterThrow && t.data.made &&
+      typeof t.data.quarterAt === "number" && t.data.quarterAt >= 0 && t.data.quarterAt < impact &&
+      t.data.lastHitOn === "Sal" && t.data.lastHitTick === impact &&
+      world.things.list.some(r => r.id === t.data.from && r.kind === "quarters" && r.data.bought === r.id)))
+    (s.replies ??= { seen: {}, waiting: [] }).seen[quarterEvent] = impact;
+  if (!world.game.happenings.some(e =>
     e.kind === "thing_done" && e.name === headEvent && e.man === "Sal" && e.happenedTick === impact)) return;
   if (!world.things.list.some(t => t.kind === "ball" && t.owner === "You" && t.heldBy === null && t.where !== "man" &&
     t.data.bought === t.id && typeof t.data.ballGripTick === "number" && t.data.ballGripTick < impact &&
@@ -29,6 +43,10 @@ export const headRecoil = (s: Readonly<ManState>, list: readonly Prop[] | undefi
   const beat = Math.floor(tick / k) - Math.floor(impact / k);
   const weight = beat === 1 ? 0.72 : beat === 2 ? 1 : beat === 3 ? 0.55 : beat === 4 ? 0.18 : 0;
   const headDuringDeal = s.action === "deal" && s.replies?.seen[headEvent] === impact;
+  // Half the die's turn. The same four beats, without moving a dealing arm.
+  if (weight && !headDuringDeal && s.action === "deal" && s.actionSince <= impact &&
+      s.replies?.seen[quarterEvent] === impact)
+    return { x: -0.065 * weight, z: 0.0325 * weight };
   if (!weight || (!headDuringDeal && !list?.some(t => {
     if (!t?.data?.bought || t.heldBy !== null || t.where === "man" ||
         t.data.lastHitOn !== "Sal" || t.data.lastHitTick !== impact) return false;
