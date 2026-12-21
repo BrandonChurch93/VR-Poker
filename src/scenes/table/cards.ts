@@ -151,6 +151,7 @@ export const startPath = (
   options: { slideOnly?: boolean; turns?: number; delayTicks?: number; waitsWith?: Thing["where"]; then?: "away"; from?: Vec3; by?: MoveBy; mostTicks?: number } = {},
 ) => {
   const safeTick = Number.isFinite(tick) ? tick : 0;
+  if ("potExit" in t.data) delete t.data.potExit;
   if ("stackLiftTicks" in t.data) delete t.data.stackLiftTicks;
   if ("stackLiftEnd" in t.data) delete t.data.stackLiftEnd;
   clearPathBend(t);

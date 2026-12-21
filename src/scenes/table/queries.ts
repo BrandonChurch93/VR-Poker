@@ -351,6 +351,7 @@ export const hold = (things: ThingsSlice, id: string, side: HandSide, grip: Pose
   // Only a new lift from the floor replaces the original outline. Catching
   // the same thing again in mid-air must not move the reserved place.
   if (t.where === "floor" && typeof t.data.bought === "string") rememberFloorPickup(t, floorBoundsOf(t));
+  if ("potExit" in t.data) delete t.data.potExit;
   t.heldBy = side;
   t.where = "hand";
   t.data.path = false;
@@ -1484,14 +1485,19 @@ export const comeBack = (things: ThingsSlice, t: Thing, tick: number, clock: Clo
   const floorCard = t.where === "floor" && isFree(t) && isCard(t) && t.owner === "You" && t.data.seat === "You" &&
     (spotOf(t) === "loose" || spotOf(t) === "row" || spotOf(t) === "fan");
   const most = Math.round(config.shop.returnSeconds * clock.tickHz);
-  const floorStack = t.kind === "stack" && t.owner === "You" && moneySpotOf(t) === "pile" && t.where === "floor" &&
+  const floorPile = t.kind === "stack" && t.owner === "You" && moneySpotOf(t) === "pile" && t.where === "floor" &&
     isFree(t) && !cashNotForAHand(things, t);
-  const exit = floorStack && typeof t.data.stackExit === "number" ? t.data.stackExit : tick;
+  const floorPot = t.kind === "stack" && t.owner === null && t.data.spot === "pot" && t.where === "floor" &&
+    isFree(t) && t.data.potWait === undefined && t.data.potThen === undefined && typeof t.data.potExit === "number";
+  const floorStack = floorPile || floorPot;
+  // Share the physical lift, not the player's side reach or held-time allowance.
+  const exit = floorPot && Number(t.data.potExit) >= 0 ? Number(t.data.potExit)
+    : floorPile && typeof t.data.stackExit === "number" ? t.data.stackExit : tick;
   // Borrow only the shortfall for pickup and travel, never free flight or
   // floor time. A second grip contributes its own ticks, not the gap before it.
   // A resumed side pickup has already budgeted both legs from the original
   // exit. Its extra reach time is never charged back to the player's hand.
-  const carried = exit < tick && !(grip && t.data.sideResumed) && typeof t.data.stackHeldTicks === "number"
+  const carried = floorPile && exit < tick && !(grip && t.data.sideResumed) && typeof t.data.stackHeldTicks === "number"
     ? t.data.stackHeldTicks : 0;
   clearStackExit(t);
   const pickup = 40;
@@ -1625,6 +1631,20 @@ export const bringBackStrays = (things: ThingsSlice, tick: number, clock: ClockN
     // Sample after motion: §7 starts even if the hand is still carrying the
     // stack. This stamp never authorizes a pickup or follows a payment or gift.
     if (sweep !== "felt" && t.kind === "stack") {
+      const pot = t.owner === null && t.data.spot === "pot";
+      const reserved = pot && (t.data.potWait !== undefined || t.data.potThen !== undefined ||
+        t.data.takeSince !== undefined || (t.where === "floor" && view && cashClaimed(view.world, view.inputs, t, tick)));
+      if ("potExit" in t.data) {
+        // Sample after motion, including a held crossing. A free flight and
+        // its skid are one trip, even after returnTakenCash gives up the floor.
+        if (!pot || reserved || t.data.path || t.where === "away" || t.where === "man" ||
+            (t.where === "table" && t.asleep && t.data.potTakeRest === undefined)) {
+          delete t.data.potExit;
+        } else if (Math.hypot(t.p[0], t.p[2]) > TABLE.radius || !insideReach([t.p[0], t.p[2]])) {
+          if (t.data.potExit === -1) t.data.potExit = tick;
+        } else t.data.potExit = -1;
+      }
+      if (reserved && t.where === "floor") continue;
       if (t.owner === "You" && moneySpotOf(t) === "pile" && !t.data.path &&
           (t.where === "hand" || t.where === "air" || t.where === "floor" || (t.where === "table" && !t.asleep)) &&
           (Math.hypot(t.p[0], t.p[2]) > TABLE.radius || !insideReach([t.p[0], t.p[2]]))) {

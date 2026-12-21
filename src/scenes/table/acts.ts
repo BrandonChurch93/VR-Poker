@@ -39,6 +39,9 @@ export const sayTaken = (things: ThingsSlice, id: string, tick: number): void =>
   if (t.data.spot === "pot" && (t.kind === "stack" || t.kind === "roll" || t.kind === "keys")) {
     // Only a real pickup arms recovery. Acceptance of a bet is not a pickup.
     if (t.kind !== "keys" && t.owner === null) t.data.potTakeRest = 0;
+    // A fresh grip, not a payment, arms the floor clock. The table-rest
+    // marker above is deliberately retired as soon as it touches the floor.
+    if (t.kind === "stack" && t.owner === null) t.data.potExit = -1;
     const cue = "pot.take";
     things.happened.push({ what: "activity", cue, id: t.id, at: at3(t), speed: 0, on: "pot" });
   }
