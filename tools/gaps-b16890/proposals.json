@@ -1,0 +1,48 @@
+{
+  "active": false,
+  "authorizedCalls": 0,
+  "model": "eleven_text_to_sound_v3",
+  "sourceSpec": "pipeline/sound/proposals/sounds-vince-F1.28-F1.30.json",
+  "requires": [
+    "lead catalog decision including count, wording and order",
+    "one intact composite event per piece, not a loudest-fragment cut",
+    "red-first playable event and interruption tests on the actual drawn action",
+    "separate scoped authority; one receipt reconciled before any next decision"
+  ],
+  "route": {
+    "kind": "sound",
+    "source": "Vince.mouth",
+    "position": "finite Vince.headDrawn.mouth on the event tick",
+    "player": "sounding",
+    "rate": 1,
+    "level": "existing force curve, seeded spread, id trim, distance, shared room and speech guard",
+    "maxEventsPerAction": 1,
+    "lateReplay": false,
+    "loop": false,
+    "caption": false,
+    "voiceAlias": false,
+    "mouthPulse": false,
+    "interrupt": ["speech", "siren", "hit", "lost action", "lost prop", "seat exit"],
+    "proof": ["both codec onsets at the drawn edge", "nonzero isolated and in-room dry contribution vs mute", "no clipping or new speech masking", "human review of identity and exclusions"]
+  },
+  "cases": [
+    {
+      "script": "F1.28",
+      "id": "vince.toothpick_click",
+      "edge": "bodyActClock.since",
+      "mouth": "One idle accent, never every roll. Require home pose, moving pick, no active or recent stopped-pick tell and all bodyActClock vetoes clear.",
+      "shape": "One onset for the entire two-or-three dry tick accent. Preserve the whole cluster; keep three variants, not three triggers.",
+      "force": 0.4,
+      "conflict": "Dec 5 two takes vs B4155 draft one. Both specify perf keep=3. M15 per-piece words still request plural ticks; a generic one-sound trim could discard required ticks."
+    },
+    {
+      "script": "F1.30",
+      "id": "vince.sip_swallow",
+      "edge": "ownDrawnAt enters SIPS.top",
+      "mouth": "Sip on first lip contact with the carried glass. Swallow at the SIPS.lowers face threshold, not on action start, release or glass return.",
+      "shape": "One continuous sip and quiet swallow before back. No internal splice. Leave glass.down_felt to its own existing carry transition.",
+      "force": 0.5,
+      "conflict": "B4243 holds this row. A gesture alias would be a line at lowers, late for contact. Generic one-sound classification does not protect the quiet swallow."
+    }
+  ]
+}
