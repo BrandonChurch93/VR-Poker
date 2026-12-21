@@ -1,0 +1,37 @@
+
+ RUN  v4.1.12 /home/user/workspace/intercept
+
+stdout | tests/B16540/return.test.ts > Vince returns the paid pouring bottle for another grip while the other purchase stays held
+{"tick":31,"what":"game","data":{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"whiskey_bottle","tick":31,"hand":0}}
+{"tick":849,"what":"served","data":["bought.1",[0.2199892902575657,0.88,0.1297580223536122],750]}
+{"tick":912,"what":"game","data":{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"whiskey_bottle","tick":912,"hand":1}}
+{"tick":1444,"what":"served","data":["bought.2",[0.35194328124999996,0.14,0.8597230126953125],750]}
+{"tick":1655,"what":"floor//true/false","data":{"id":"bought.2","p":[0.352,0.14,0.86],"v":[0,0,0],"ml":750,"spareML":750}}
+{"tick":1732,"what":"hand/left/false/false","data":{"id":"bought.2","p":[0.352,0.14,0.86],"v":[0,0,0],"ml":750,"spareML":750}}
+{"tick":1905,"what":"spill","data":["bought.2","left",749.2085941292486,3]}
+{"tick":2111,"what":"taken","data":[["bought.2"],"left",[{"id":"bought.2","man":"Vince","since":2111,"away":false,"source":[0.352,0.46,0.86],"p":[-0.45872514480183546,0.79,-0.3212028043565858],"slot":0}]]}
+{"tick":2112,"what":"away//false/false","data":{"id":"bought.2","p":[0.352,0.46,0.86],"v":[0,0,0],"ml":735.217816328967,"neck":0,"spareML":750}}
+{"tick":3109,"what":"game","data":{"kind":"move","seat":"Donnie","round":"before_draw","move":"check","stacks":0,"dollars":0,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":{"code":"weak_checks","words":"he holds less than a pair and no bluff came up, so he checks"},"tick":3109,"hand":1}}
+{"tick":3135,"what":"game","data":{"kind":"move","seat":"You","round":"before_draw","move":"fold","stacks":0,"dollars":0,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":true,"stacksSlidBack":0,"why":null,"tick":3135,"hand":1}}
+{"tick":3331,"what":"game","data":{"kind":"move","seat":"Vince","round":"before_draw","move":"check","stacks":0,"dollars":0,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":{"code":"weak_checks","words":"he holds less than a pair and no bluff came up, so he checks"},"tick":3331,"hand":1}}
+{"tick":3565,"what":"game","data":{"kind":"move","seat":"Sal","round":"before_draw","move":"check","stacks":0,"dollars":0,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":{"code":"pair_checks","words":"he holds one pair and checks: this is not one of his loose hands"},"tick":3565,"hand":1}}
+{"tick":4446,"what":"game","data":{"kind":"move","seat":"Donnie","round":"after_draw","move":"bet","stacks":2,"dollars":20,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":{"code":"pair_bets","words":"he holds one pair and bets it: this is one of his loose hands"},"tick":4446,"hand":1}}
+{"tick":4602,"what":"game","data":{"kind":"move","seat":"Vince","round":"after_draw","move":"call","stacks":2,"dollars":20,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":{"code":"pair_calls","words":"he holds one pair and calls"},"tick":4602,"hand":1}}
+{"tick":4784,"what":"game","data":{"kind":"move","seat":"Sal","round":"after_draw","move":"call","stacks":2,"dollars":20,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":{"code":"pair_calls","words":"he holds one pair and calls"},"tick":4784,"hand":1}}
+{"tick":5729,"what":"game","data":{"kind":"pot_pushed","to":["Vince"],"tick":5729,"hand":1}}
+{"tick":5868,"what":"game","data":{"kind":"hand_ended","dollarsAfter":{"Donnie":170,"You":150,"Vince":270,"Sal":170},"tick":5868,"hand":1}}
+{"tick":5868,"what":"back","data":[{"id":"bought.2","p":[-0.18,0.771,0.02],"v":[0.8101042226195452,0,0.6797581544152174]}]}
+{"tick":5869,"what":"table//false/false","data":{"id":"bought.2","p":[-0.1672810646216531,0.88,0.030672453984938525],"v":[0.7474800893945688,0,0.6272102673233428],"ml":735.217816328967,"neck":0,"spareML":750}}
+{"tick":5886,"what":"table//true/false","data":{"id":"bought.2","p":[-0.11757856605822202,0.88,0.07319450471331328],"v":[0,0,0],"ml":735.217816328967,"neck":0,"spareML":750}}
+{"tick":5886,"what":"landing","data":{"hit":1905,"taken":2111,"end":5868,"back":5868,"hiddenTicks":3757,"frozen":735.217816328967,"where":"table","p":[-0.11757856605822202,0.88,0.07319450471331328],"ml":735.217816328967,"broken":false,"extra":4232}}
+{"tick":5966,"what":"hand/left/false/false","data":{"id":"bought.2","p":[-0.1175786,0.88,0.0731945],"v":[0,0,0],"ml":735.217816328967,"neck":0,"spareML":750}}
+{"tick":6126,"what":"grips","data":{"left":"bought.2","right":"bought.1","ml":735.217816328967,"spareML":750,"extra":4472,"paid":["whiskey_bottle","whiskey_bottle"]}}
+
+ ✓ |unit| tests/B16540/return.test.ts (1 test) 15411ms
+   ✓ Vince returns the paid pouring bottle for another grip while the other purchase stays held  15409ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  15:07:07
+   Duration  19.59s (transform 3.21s, setup 0ms, import 4.01s, tests 15.41s, environment 0ms)
+
