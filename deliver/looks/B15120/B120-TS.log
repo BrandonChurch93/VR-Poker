@@ -1,0 +1,2 @@
+tests/B15120/guards.test.ts(10,17): error TS2352: Conversion of type '{ handNumber: number; stage: "before_draw"; stillIn: "Donnie"[]; seats: { Donnie: {}; }; }' to type 'TableView' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Type '{ handNumber: number; stage: "before_draw"; stillIn: "Donnie"[]; seats: { Donnie: {}; }; }' is missing the following properties from type 'TableView': tick, seed, nightNumber, nightOver, and 20 more.
