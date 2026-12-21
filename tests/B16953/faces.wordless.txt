@@ -1,0 +1,141 @@
+0e86e8c17a4c5ebd8f35701ef03ed5b5e4a8e523 : npm test B16889
+ANSI stripped, no final Vitest diffs available.
+stdout | tests/faces.wordless.test.ts > a whole night with the wordless sounds and without > makes each sound in a real gap, from his mouth, on his face, and never in the talk
+night.first seed 2, the list read, 71057 ticks, 399 lines of the talk: 6 wordless sounds: Vince F1.23 at 10723, Vince F1.27 at 23622, Vince F1.18 at 35723, Sal F1.16 at 39748, Vince F1.23 at 45615, Sal F1.16 at 48868
+
+stdout | tests/faces.wordless.test.ts > a whole night with the wordless sounds and without > seeds 5, 6, 3 and 1, the made-up player: twelve rows are heard, each after its own physical trigger and inside its window; nothing booked inside any; whole where no line starts inside, cut short only for a line the player's own move brings (seed 1 his raise); Donnie's sigh at a drink is heard whole on seed 20, on the first tick the rules leave free, and on seeds 6 and 3 no tick of its window is free
+THE ROWS ON A REAL PATH (night.first, capture, the made-up player, the list read)
+seed 5 Vince F1.22 "move: Vince folds": trigger 5215, sound 5460 to 5514, whole
+seed 5 Sal F1.16 "his own reach: he begins to push the pot to another seat": trigger 26864, sound 26916 to 26980, whole
+seed 5 Vince F1.20 "drink_poured_for Vince": trigger 34350, sound 34467 to 34519, whole
+seed 5 Sal F1.16 "his own reach: he begins to push the pot to another seat": trigger 39020, sound 39072 to 39136, whole
+seed 5 Vince F1.23 "move_refused, not out of turn": trigger 67085, sound 67145 to 67182, whole
+seed 5 Vince F1.18 "move: You check, Vince still in the hand": trigger 68868, sound 69007 to 69053, whole
+seed 5 Sal F1.06 "pot_ended at a showdown he showed at and lost": trigger 74865, sound 75024 to 75078, whole
+seed 5 Sal F1.06 "pot_ended at a showdown he showed at and lost": trigger 88758, sound 88929 to 88983, whole
+seed 5 Vince F1.18 "move: You check, Vince still in the hand": trigger 90518, sound 90657 to 90703, whole
+seed 5 Vince F1.25 "move_refused: out of turn (a warning)": trigger 94138, sound 94189 to 94243, whole
+seed 5: wants held (once a want and a cause): by a line due 9, by a step due 9, by a nudge due 0, on a step with a happening 9
+seed 5: keyed and not heard (row, times keyed): F1.08 0, F1.19 1, F1.24 1, F1.26 0, F1.27 0, F1.29 3, F1.45 0
+seed 6 Vince F1.29 "move: Vince raises": trigger 11189, sound 11240 to 11301, whole
+seed 6 Sal F1.16 "his own reach: he begins to push the pot to another seat": trigger 12632, sound 12684 to 12748, whole
+seed 6 Sal F1.16 "his own reach: he begins to push the pot to another seat": trigger 26316, sound 26368 to 26432, whole
+seed 6 Vince F1.18 "move: You check, Vince still in the hand": trigger 28282, sound 28450 to 28496, whole
+seed 6 Vince F1.22 "move: Vince folds": trigger 34937, sound 35159 to 35213, whole
+seed 6 Vince F1.23 "move_refused, not out of turn": trigger 46074, sound 46125 to 46162, whole
+seed 6 Vince F1.22 "move: Vince folds": trigger 54778, sound 55209 to 55263, whole
+seed 6 Sal F1.06 "pot_ended at a showdown he showed at and lost": trigger 94785, sound 94944 to 94998, whole
+seed 6 Vince F1.29 "move: Vince raises": trigger 98808, sound 98859 to 98920, whole
+seed 6: wants held (once a want and a cause): by a line due 9, by a step due 17, by a nudge due 0, on a step with a happening 9
+seed 6: keyed and not heard (row, times keyed): F1.08 2, F1.19 1, F1.20 0, F1.24 0, F1.25 4, F1.26 0, F1.27 0, F1.45 1
+seed 6: a drink poured for Donnie on 70738, window 70789 to 71179: no free tick, no sigh; ticks kept off by rule: a line 364, his business 27
+seed 3 Sal F1.16 "his own reach: he begins to push the pot to another seat": trigger 7644, sound 7696 to 7760, whole
+seed 3 Sal F1.16 "his own reach: he begins to push the pot to another seat": trigger 11992, sound 12044 to 12108, whole
+seed 3 Vince F1.18 "move: You check, Vince still in the hand": trigger 35873, sound 36012 to 36058, whole
+seed 3 Vince F1.23 "move_refused, not out of turn": trigger 38597, sound 38648 to 38685, whole
+seed 3 Vince F1.29 "move: Vince raises": trigger 70590, sound 70641 to 70702, whole
+seed 3 Vince F1.18 "move: You check, Vince still in the hand": trigger 76285, sound 76459 to 76505, whole
+seed 3 Vince F1.29 "move: Vince raises": trigger 85250, sound 85301 to 85362, whole
+seed 3 Vince F1.27 "the first line of a longer story Donnie tells starts, its moment with no cue of this sound (D2.m02)": trigger 87826, sound 87917 to 87969, under its line
+seed 3: wants held (once a want and a cause): by a line due 4, by a step due 11, by a nudge due 0, on a step with a happening 5
+seed 3: keyed and not heard (row, times keyed): F1.06 9, F1.08 2, F1.19 0, F1.20 0, F1.22 4, F1.24 1, F1.25 2, F1.26 0, F1.45 1
+seed 3: a drink poured for Donnie on 4620, window 4671 to 5061: no free tick, no sigh; ticks kept off by rule: a line 391
+seed 1 Sal F1.08 "nudge_due, the second nudge or a later one": trigger 12267, sound 12428 to 12452 of 12495: CUT for Sal's B1.11 (B1.m04) on 12455, after the player's move raise on 12444; stop row 12451, fade 4
+seed 1 Sal F1.16 "his own reach: he begins to push the pot to another seat": trigger 34552, sound 34604 to 34668, whole
+seed 1 Vince F1.19 "cards_swapped: You draw none or one, Vince still in the hand": trigger 37161, sound 37300 to 37343, whole
+seed 1 Sal F1.16 "his own reach: he begins to push the pot to another seat": trigger 44292, sound 44344 to 44408, whole
+seed 1 Vince F1.22 "move: Vince folds": trigger 53499, sound 53822 to 53876, whole
+seed 1 Vince F1.20 "drink_poured_for Vince": trigger 59261, sound 59378 to 59430, whole
+seed 1 Vince F1.29 "move: Vince raises": trigger 64345, sound 64396 to 64457, whole
+seed 1 Vince F1.18 "move: You check, Vince still in the hand": trigger 69933, sound 70098 to 70144, whole
+seed 1 Vince F1.29 "move: Vince raises": trigger 84083, sound 84134 to 84195, whole
+seed 1 Vince F1.18 "move: You check, Vince still in the hand": trigger 88574, sound 88713 to 88759, whole
+seed 1: wants held (once a want and a cause): by a line due 6, by a step due 13, by a nudge due 0, on a step with a happening 7
+seed 1: keyed and not heard (row, times keyed): F1.06 6, F1.23 1, F1.24 0, F1.25 1, F1.26 0, F1.27 0, F1.45 0
+seed 20 Vince F1.20 "drink_poured_for Vince": trigger 23305, sound 23652 to 23704, whole
+seed 20 Sal F1.16 "his own reach: he begins to push the pot to another seat": trigger 26432, sound 26484 to 26548, whole
+seed 20 Sal F1.16 "his own reach: he begins to push the pot to another seat": trigger 41380, sound 41432 to 41496, whole
+seed 20 Vince F1.27 "the first line of a longer story Donnie tells starts, its moment with no cue of this sound (D2.m02)": trigger 42106, sound 42197 to 42249, under its line
+seed 20 Donnie F1.45 "drink_poured_for Donnie": trigger 56238, sound 56653 to 56720, whole
+seed 20 Vince F1.23 "move_refused, not out of turn": trigger 58488, sound 58539 to 58576, whole
+seed 20 Vince F1.23 "move_refused, not out of turn": trigger 74352, sound 74403 to 74440, whole
+seed 20 Vince F1.29 "move: Vince raises": trigger 76420, sound 76471 to 76532, whole
+seed 20 Vince F1.18 "move: You check, Vince still in the hand": trigger 79660, sound 79799 to 79845, whole
+seed 20 Vince F1.18 "move: You check, Vince still in the hand": trigger 116092, sound 116231 to 116277, whole
+seed 20: wants held (once a want and a cause): by a line due 11, by a step due 19, by a nudge due 0, on a step with a happening 12
+seed 20: keyed and not heard (row, times keyed): F1.06 6, F1.08 1, F1.19 1, F1.22 13, F1.24 0, F1.25 3, F1.26 0
+seed 20: a drink poured for Donnie on 56238, window 56289 to 56679: first free tick 56653, the sigh on 56653; ticks kept off by rule: a line 364
+seed 20: a drink poured for Donnie on 100326, window 100377 to 100767: no free tick, no sigh; ticks kept off by rule: his mouth 30, booked 87, a line 274
+seed 6, the boundary: his next business was due on 71209; Donnie begins "fix his hair" (variant 1) on 71212, until 71296
+
+stdout | tests/faces.wordless.test.ts > a whole night with the wordless sounds and without > seeds 6 and 1, where a sound is cut short for a line the player's move brings (seed 1, his raise): the same lines, happenings and actions on the same ticks with the sounds and without
+night.first seed 1, 99563 ticks, 511 lines the same with and without; Sal's F1.08 12428 to 12452 (cut for the line on 12455); his face wore the row on 24 ticks
+
+stdout | tests/faces.wordless.test.ts > a whole night with the wordless sounds and without > seed 19: Vince's huh in the showdown's wait on the player's cards is cut short for Sal's call of them, the line the player's own show brings
+THE PLAYER'S SHOW AT A SHOWDOWN (night.first seed 19)
+seed 19 Vince F1.24 "player_all_in, the first of the night": trigger 44724, sound 45600 to 45627 of 45646: CUT for Sal's A8.07 (A8.m04) on 45630, after the player's hand_shown at his own step show on 45619; stop row 45626, fade 4
+seed 19: wants held (once a want and a cause): by a line due 7, by a step due 6, by a nudge due 0, on a step with a happening 7
+
+stdout | tests/faces.wordless.test.ts > a whole night with the wordless sounds and without > F1.24 on a real path (seed 5): the player's first all in, the men answer, the showdown waits on his cards, and Vince's huh is heard whole in that quiet; the same talk with and without
+F1.24, night.first seed 5, the list read: the first all in on 31871; the last line before the quiet Donnie A9.11 to 32458; his show step from 32391, shown on 32692; Vince's huh 32508 to 32554 (637 ticks, 10.6 s, after the all in); on his face 48 ticks; the pot ended 32963; 9 lines from the all in on, the same with and without
+
+stdout | tests/faces.wordless.test.ts > a whole night with the wordless sounds and without > F1.26 on a real path: the player wins with less than a pair, everyone folded, and shows; a pair shown names no row
+F1.26, night.first seed 4: the player shows less than a pair at tick 13163; Vince's scoff began 0 times; the talk from there: Donnie A6.79 13143 to 13350; Sal A7.14 13350 to 13501; Sal B13.01 13501 to 13645; Donnie B13.02 13657 to 13839; Sal B2.01 13839 to 13999; Donnie B2.02 13990 to 14123
+
+stdout | tests/faces.wordless.test.ts > a whole night with the wordless sounds and without > F1.26 heard on a real path (seed 34): the second shown bluff of the night, the men's answer said at the first, and Vince's scoff is heard whole; all three shown, a line covers the second and the scoff comes after the third; the same talk with and without
+F1.26, night.first seed 34: the men's answer to the first shown, PATH ONE same step (show 48661, held by nothing), PATH TWO wait (show 29506, held by A6.79 to 29694), PATH THREE wait: won on 29476, 48269, 76058; shown on 29507, 48690, 76479; the table is quiet from 48741 after the second show; the scoff 48741 to 48776 and again 76566 to 76601 after the third (27825 ticks apart)
+F1.26, night.first seed 34, the list read. PATH ONE: pots won with less than a pair, everyone folded, on 29476, 48241, 76214; the first kept face down; shown on 48662, 76635; after the first shown Donnie B13.02, Sal A1.01, Donnie D1.124; after the second shown Vince's scoff 76722 to 76757 (87 ticks after the show), on his face 38 ticks; the next hand 76841; 443 lines, the same with and without. PATH TWO: won on 29476, 48269, 76058; shown on 29507, 48470, 76479; at the second Sal A7.14 is live (48433 to 48584); after the third Vince's scoff 76566 to 76601, on his face 38 ticks; the next hand 76685
+
+stdout | tests/faces.wordless.test.ts > a whole night with the wordless sounds and without > a night Donnie tells the Velvet Hammer in (seed 3): the same talk with and without, and Vince's F1.27 once, under the story's first line
+night.first seed 3, the list read, 101285 ticks: 8 wordless sounds: Sal F1.16 at 7696, Sal F1.16 at 12044, Vince F1.18 at 36012, Vince F1.23 at 38648, Vince F1.29 at 70641, Vince F1.18 at 76459, Vince F1.29 at 85301, Vince F1.27 at 87917
+
+ ❯  unit  tests/faces.wordless.test.ts (48 tests | 10 failed) 852460ms
+     ✓ holds 14 rows, each once; F1.27 alone is made under a line 2ms
+     ✓ F1.06 is the script's row, ships its voice and its face, and is no laugh of the pool 2ms
+     ✓ F1.08 is the script's row, ships its voice and its face, and is no laugh of the pool 1ms
+     ✓ F1.16 is the script's row, ships its voice and its face, and is no laugh of the pool 1ms
+     ✓ F1.18 is the script's row, ships its voice and its face, and is no laugh of the pool 1ms
+     ✓ F1.19 is the script's row, ships its voice and its face, and is no laugh of the pool 1ms
+     ✓ F1.20 is the script's row, ships its voice and its face, and is no laugh of the pool 1ms
+     ✓ F1.22 is the script's row, ships its voice and its face, and is no laugh of the pool 1ms
+     ✓ F1.23 is the script's row, ships its voice and its face, and is no laugh of the pool 1ms
+     ✓ F1.24 is the script's row, ships its voice and its face, and is no laugh of the pool 1ms
+     ✓ F1.25 is the script's row, ships its voice and its face, and is no laugh of the pool 1ms
+     ✓ F1.26 is the script's row, ships its voice and its face, and is no laugh of the pool 0ms
+     ✓ F1.27 is the script's row, ships its voice and its face, and is no laugh of the pool 1ms
+     ✓ F1.29 is the script's row, ships its voice and its face, and is no laugh of the pool 1ms
+     ✓ F1.45 is the script's row, ships its voice and its face, and is no laugh of the pool 1ms
+     ✓ F1.06: Sal, and no other man 0ms
+     ✓ F1.08: Sal, and no other man 0ms
+     ✓ F1.18: Vince, and no other man 0ms
+     ✓ F1.19: Vince, and no other man 0ms
+     ✓ F1.20: Vince, and no other man 0ms
+     ✓ F1.22: Vince, and no other man 0ms
+     ✓ F1.23: Vince, and no other man 0ms
+     ✓ F1.24: Vince, and no other man 0ms
+     ✓ F1.25: Vince, and no other man 0ms
+     ✓ F1.26: Vince, and no other man 0ms
+     ✓ F1.29: Vince, and no other man 0ms
+     ✓ F1.45: Donnie, and no other man 0ms
+     ✓ F1.27: the first line of a longer story Donnie tells, for Vince alone, where the moment holds no cue of that sound 2ms
+     ✓ is not named where the happening is not the row's own 0ms
+     ✓ has the same lines, happenings and actions on the same ticks  81885ms
+     × makes each sound in a real gap, from his mouth, on his face, and never in the talk 25ms
+     ✓ seeds 5, 6, 3 and 1, the made-up player: twelve rows are heard, each after its own physical trigger and inside its window; nothing booked inside any; whole where no line starts inside, cut short only for a line the player's own move brings (seed 1 his raise); Donnie's sigh at a drink is heard whole on seed 20, on the first tick the rules leave free, and on seeds 6 and 3 no tick of its window is free  491870ms
+     ✓ seeds 6 and 1, where a sound is cut short for a line the player's move brings (seed 1, his raise): the same lines, happenings and actions on the same ticks with the sounds and without 48ms
+     ✓ seed 19: Vince's huh in the showdown's wait on the player's cards is cut short for Sal's call of them, the line the player's own show brings  22885ms
+     ✓ F1.24 on a real path (seed 5): the player's first all in, the men answer, the showdown waits on his cards, and Vince's huh is heard whole in that quiet; the same talk with and without  34031ms
+     ✓ F1.26 on a real path: the player wins with less than a pair, everyone folded, and shows; a pair shown names no row  35673ms
+     ✓ F1.26 heard on a real path (seed 34): the second shown bluff of the night, the men's answer said at the first, and Vince's scoff is heard whole; all three shown, a line covers the second and the scoff comes after the third; the same talk with and without  185948ms
+     ✓ a night Donnie tells the Velvet Hammer in (seed 3): the same talk with and without, and Vince's F1.27 once, under the story's first line 25ms
+     × waits the settle, starts, is stopped for a line of the talk, and keeps the row's most and the spacing 8ms
+     × does not start where a line was live inside the settle, and drops the want when its window has passed 11ms
+     × a line of his own does not drop what he wants: Vince folds, says so, and sighs in the gap after, inside the window 3ms
+     × THE EXACT HOLDS by hand: a line, a step or a nudge due on the sound's last tick holds it, due on the tick after does not; nothing scheduled holds nothing; a step overdue and a happening on the step hold 3ms
+     × is held while his body is not free: a glass at his mouth, or his next idle business due before the sound ends 2ms
+     × F1.27 by hand: under the story's first line 90 ticks in, once a night; not under a line too short for it, nor with a line of his own coming 4ms
+     × says no row in a world of the review piece review.hand, live or in a take, where the same world under the night's own preset says it 2ms
+     × CUT SHORT by hand: a line of any man's booked after the sound began stops it with a fade that ends on the line's tick; booked for its end or later, or nothing booked, it lasts whole; a line live with no word ahead stops it on the tick it is seen 2ms
+     × F1.24 by hand: the first all in keeps its want for the hand (15 s, gone with the hand's pot); it is made whole in the first quiet after the incident's own lines; behind the story's breath it comes back 2ms
+     ✓ says no row in a world with no shipped list, in the modes probe and face, or in a world told to leave it out 1ms
+

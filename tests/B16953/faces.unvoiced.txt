@@ -1,0 +1,137 @@
+0e86e8c17a4c5ebd8f35701ef03ed5b5e4a8e523 : npm test B16889
+ANSI stripped, no final Vitest diffs available.
+stdout | tests/faces.unvoiced.test.ts
+[unvoiced] night.first seed 2, 71057 ticks: heard of the 22 0; begun {"Vince nod":1,"Sal puff his cigar":43,"Sal lean back":11,"Sal call the ante":12,"Sal act E2.01":1,"Donnie ante":12,"Vince ante":12,"Sal ante":12,"Sal shuffle":12,"Donnie fix his hair":20,"Sal sip":13,"Sal deal":12,"Donnie look at his cards":12,"Vince look at his cards":12,"Sal look at his cards":12,"Sal turn to a man":25,"Donnie knock":9,"Vince lean in":1,"Vince knock":5,"Sal knock":2,"Donnie eat a peanut":21,"Sal deal the draw":28,"Donnie ask for cards":12,"Donnie sip":14,"Vince ask for cards":7,"Vince smooth his jacket":8,"Sal dealer draws":11,"Sal turn to the player":14,"Donnie lean back":11,"Donnie drum the rail":22,"Vince shoot his cuffs":20,"Sal call for the cards":12,"Sal read a hand":24,"Donnie show his cards":9,"Vince show his cards":6,"Donnie play with his chain":29,"Sal show his cards":6,"Vince lean back":8,"Sal laugh":5,"Sal pull in the pot":4,"Sal gather the cards":12,"Sal square the deck":9,"Vince push a bet":2,"Sal raise":7,"Donnie call":9,"Sal wave it back":4,"Vince call":12,"Donnie push a bet":15,"Donnie raise":4,"Sal fold":6,"Vince sip":9,"Sal push the pot":8,"Sal take a fold":12,"Vince fold":6,"Sal nudge":5,"Donnie laugh":8,"Donnie pull in the pot":4,"Sal push a bet":3,"Sal lean in":1,"Sal call":8,"Donnie fold":3,"Vince raise":1,"Vince pull in the pot":3,"Donnie top up":1,"Sal break a roll":1,"Donnie lean in":1,"Sal offer the keys hand":1}; tell ticks {"sal_puffs_faster":8412,"donnie_goes_quiet":7592,"donnie_grins":10152,"vince_toothpick_stops":2312}; Sal puffs begun under sal_puffs_faster 15; Vince laughs 0; the cue D2.r04 on Vince []; things that hit Donnie 0
+[unvoiced] MEASURED seed 2 F1.10 Sal: begun 12 at 8008 14174 21087 28440 33476 39083 43554 48269 52316 57675 61705 68993; ticks due 864; a row of his began in 9 (a second row in 0); he was saying a row at its first tick in 0 (and a row began in it in 0); largest one-tick step 0.2415 (seed 2 tick 14185 Sal eyeSquintRight 0.1198 to 0.3614) under the bound 0.3020 (file step 0.2392, file peak 0.5020); HANDOFF: the most held on the tick before a row 0.4000 (seed 2 tick 8022 eyeSquintLeft, before A9.07 of tick 8022), largest step of the 12 ticks after 0.1307; a blink's own lid step 0.0502
+[unvoiced] MEASURED seed 2 F1.11 Sal: begun 4 at 25228 27832 47748 65252; ticks due 240; a row of his began in 1 (a second row in 0); he was saying a row at its first tick in 0 (and a row began in it in 0); largest one-tick step 0.1190 (seed 2 tick 25239 Sal eyeSquintLeft 0.0617 to 0.1807) under the bound 0.1490 (file step 0.1176, file peak 0.2510); HANDOFF: the most held on the tick before a row 0.0000 (), largest step of the 12 ticks after 0.0000; a blink's own lid step 0.0000
+[unvoiced] MEASURED seed 2 F1.12 Sal: begun 5 at 9852 11012 36308 56692 63988; ticks due 336; a row of his began in 1 (a second row in 0); he was saying a row at its first tick in 2 (and a row began in it in 1); largest one-tick step 0.0510 (seed 2 tick 11027 Sal eyeBlinkLeft 0.1255 to 0.1765) under the bound 0.0936 (file step 0.0510, file peak 0.3412); HANDOFF: the most held on the tick before a row 0.0922 (seed 2 tick 9858 eyeSquintLeft, before B1.01 of tick 9858), largest step of the 12 ticks after 0.0228; a blink's own lid step 0.0188
+[unvoiced] MEASURED seed 2 F1.17 Vince: begun 3 at 33652 39176 52408; ticks due 216; a row of his began in 0 (a second row in 0); he was saying a row at its first tick in 0 (and a row began in it in 0); largest one-tick step 0.0471 (seed 2 tick 33667 Vince noseSneerLeft 0.0275 to 0.0745) under the bound 0.0598 (file step 0.0471, file peak 0.1020); HANDOFF: the most held on the tick before a row 0.0000 (), largest step of the 12 ticks after 0.0000; a blink's own lid step 0.0000
+[unvoiced] MEASURED seed 2 F1.21 Vince: begun 2 at 48359 69083; ticks due 144; a row of his began in 0 (a second row in 0); he was saying a row at its first tick in 0 (and a row began in it in 0); largest one-tick step 0.0863 (seed 2 tick 48374 Vince eyeWideLeft 0.7804 to 0.8667) under the bound 0.2113 (file step 0.0863, file peak 1.0000); HANDOFF: the most held on the tick before a row 0.0000 (), largest step of the 12 ticks after 0.0000; a blink's own lid step 0.0000
+[unvoiced] MEASURED seed 2 F1.41 Donnie: begun 5 at 8098 14264 33651 52406 57929; ticks due 360; a row of his began in 0 (a second row in 0); he was saying a row at its first tick in 0 (and a row began in it in 0); largest one-tick step 0.0667 (seed 2 tick 8112 Donnie browDownLeft 0.3765 to 0.4431) under the bound 0.1451 (file step 0.0667, file peak 0.6275); HANDOFF: the most held on the tick before a row 0.0000 (), largest step of the 12 ticks after 0.0000; a blink's own lid step 0.0104
+[unvoiced] MEASURED seed 2 F1.42 Donnie: begun 0
+[unvoiced] night.first seed 1987, 121132 ticks: heard of the 22 0; begun {"Vince nod":1,"Sal lean back":16,"Sal square the deck":30,"Sal call the ante":23,"Sal sip":23,"Sal act E2.01":1,"Donnie ante":23,"Vince ante":23,"Sal ante":23,"Sal shuffle":23,"Donnie play with his chain":46,"Sal deal":23,"Donnie look at his cards":23,"Vince look at his cards":23,"Sal look at his cards":23,"Sal turn to a man":49,"Vince smooth his jacket":19,"Sal turn to the player":27,"Donnie knock":14,"Donnie drum the rail":48,"Vince call":20,"Sal call":21,"Donnie call":17,"Sal deal the draw":50,"Donnie ask for cards":20,"Donnie sip":20,"Vince ask for cards":15,"Sal dealer draws":16,"Donnie push a bet":29,"Sal puff his cigar":51,"Sal take a fold":26,"Vince fold":13,"Donnie eat a peanut":38,"Sal call for the cards":18,"Sal read a hand":38,"Donnie show his cards":16,"Vince sip":5,"Sal show his cards":12,"Donnie lean back":27,"Sal laugh":15,"Sal pull in the pot":4,"Sal gather the cards":23,"Vince shoot his cuffs":34,"Donnie fix his hair":40,"Donnie laugh":13,"Sal push the pot":19,"Donnie pull in the pot":9,"Sal nudge":10,"Vince push a bet":4,"Sal raise":9,"Donnie raise":5,"Sal fold":11,"Vince raise":7,"Vince show his cards":10,"Vince lean back":14,"Vince pull in the pot":1,"Donnie fold":3,"Vince knock":3,"Sal push a bet":1,"Sal break a roll":1,"Donnie top up":1,"Sal act C2.09":1,"Sal act A11.07":1,"Sal top up":2,"Vince top up":2,"Sal wave it back":2,"Sal knock":2,"Sal act D1.58":1,"Sal good night":1}; tell ticks {"donnie_grins":12356,"sal_puffs_faster":9192,"donnie_goes_quiet":6980,"vince_toothpick_stops":11712}; Sal puffs begun under sal_puffs_faster 11; Vince laughs 0; the cue D2.r04 on Vince [{"tick":34126,"since":34124,"action":"idle","sounded":true}]; things that hit Donnie 0
+[unvoiced] MEASURED seed 1987 F1.10 Sal: begun 18 at 8101 12293 20075 24736 30312 40436 50092 56196 62240 67651 72964 85592; ticks due 1296; a row of his began in 12 (a second row in 0); he was saying a row at its first tick in 0 (and a row began in it in 0); largest one-tick step 0.2415 (seed 1987 tick 20086 Sal eyeSquintRight 0.1198 to 0.3614) under the bound 0.3020 (file step 0.2392, file peak 0.5020); HANDOFF: the most held on the tick before a row 0.4000 (seed 1987 tick 24750 eyeSquintLeft, before A9.20 of tick 24750), largest step of the 12 ticks after 0.1307; a blink's own lid step 0.0000
+[unvoiced] MEASURED seed 1987 F1.11 Sal: begun 2 at 17232 105548; ticks due 88; a row of his began in 1 (a second row in 0); he was saying a row at its first tick in 0 (and a row began in it in 0); largest one-tick step 0.1190 (seed 1987 tick 105559 Sal eyeSquintLeft 0.0617 to 0.1807) under the bound 0.1490 (file step 0.1176, file peak 0.2510); HANDOFF: the most held on the tick before a row 0.0000 (), largest step of the 12 ticks after 0.0173; a blink's own lid step 0.0046
+[unvoiced] MEASURED seed 1987 F1.12 Sal: begun 6 at 14332 20316 37844 48568 49524 96480; ticks due 432; a row of his began in 2 (a second row in 0); he was saying a row at its first tick in 1 (and a row began in it in 0); largest one-tick step 0.0510 (seed 1987 tick 14347 Sal eyeBlinkLeft 0.1255 to 0.1765) under the bound 0.0936 (file step 0.0510, file peak 0.3412); HANDOFF: the most held on the tick before a row 0.1843 (seed 1987 tick 49564 eyeSquintLeft, before B1.09 of tick 49564), largest step of the 12 ticks after 0.0228; a blink's own lid step 0.0188
+[unvoiced] MEASURED seed 1987 F1.17 Vince: begun 1 at 20236; ticks due 72; a row of his began in 0 (a second row in 0); he was saying a row at its first tick in 0 (and a row began in it in 0); largest one-tick step 0.0471 (seed 1987 tick 20251 Vince noseSneerLeft 0.0275 to 0.0745) under the bound 0.0598 (file step 0.0471, file peak 0.1020); HANDOFF: the most held on the tick before a row 0.0000 (), largest step of the 12 ticks after 0.0000; a blink's own lid step 0.0000
+[unvoiced] MEASURED seed 1987 F1.21 Vince: begun 2 at 62330 73054; ticks due 144; a row of his began in 0 (a second row in 0); he was saying a row at its first tick in 0 (and a row began in it in 0); largest one-tick step 0.0863 (seed 1987 tick 62345 Vince eyeWideLeft 0.7804 to 0.8667) under the bound 0.2113 (file step 0.0863, file peak 1.0000); HANDOFF: the most held on the tick before a row 0.0000 (), largest step of the 12 ticks after 0.0000; a blink's own lid step 0.0000
+[unvoiced] MEASURED seed 1987 F1.41 Donnie: begun 11 at 8191 20233 30402 40533 56286 67741 85682 94576 103553 107719 117684; ticks due 792; a row of his began in 0 (a second row in 0); he was saying a row at its first tick in 0 (and a row began in it in 0); largest one-tick step 0.0667 (seed 1987 tick 8205 Donnie browDownLeft 0.3765 to 0.4431) under the bound 0.1451 (file step 0.0667, file peak 0.6275); HANDOFF: the most held on the tick before a row 0.0000 (), largest step of the 12 ticks after 0.0000; a blink's own lid step 0.0307
+[unvoiced] MEASURED seed 1987 F1.42 Donnie: begun 0
+
+stdout | tests/faces.unvoiced.test.ts > the 22 originally silent rows of F1, one by one > F1.17 on the two nights: every silent reaction of Vince's (lean back, pleased) begins it and nothing else does; the story row D2.r04, the same breath with its voice, is the talk's and is not the act; every cut by another action is printed
+[unvoiced] MEASURED F1.17 on Vince's silent reaction: begun 3 times on seed 2 (33652, 39176, 52408) and 1 on seed 1987 (20236); the story row D2.r04 on his face 0 and 1 times ([{"tick":34126,"since":34124,"action":"idle","sounded":true}]); begun while he was saying a line 0 and 0; a row of his began in the act 0 and 0; cut by another action before its 72 ticks 0 (none); largest one-tick step 0.0471 under 0.0598
+
+stdout | tests/faces.unvoiced.test.ts > the 22 originally silent rows of F1, one by one > F1.17 cut by hand: another action 16, 20 and 24 ticks into the reaction takes his face on that tick (the incoming action wins); a lean back that is not pleased and another man's pleased lean back show no nose
+[unvoiced] MEASURED F1.17 cut by hand (another action takes him): 16 ticks in 0.0745 to 0.0000; 20 ticks in 0.0588 to 0.0000; 24 ticks in 0.0000 to 0.0000; the nose on ticks 14 to 22 of the reaction; the file's most 0.1020, its bound 0.0598
+
+stdout | tests/faces.unvoiced.test.ts > the 22 originally silent rows of F1, one by one > the spoken handoff by its ticks: full to the row's first tick, gone 12 ticks later and to the act's end; a second row brings nothing back; a row before the act takes nothing
+[unvoiced] MEASURED the handoff by ticks (F1.12, act 63988..64059, row at 64008, second at 64038): browInnerUp added 0.3176 on the row's first tick, 0.1059 6 ticks later, 0 12 ticks later; largest one-tick step 0.0411 under the bound 0.0936
+
+stdout | tests/faces.unvoiced.test.ts > the 22 originally silent rows of F1, one by one > a tick asked for alone (a seek): a saved world gives the face it had, and a second night stepped to the tick with no face asked before gives it too
+[unvoiced] MEASURED seek: 16 worlds saved 6 ticks into a handoff (2:8028 F1.10, 2:9864 F1.12, 2:21124 F1.10, 2:25256 F1.11, 2:28457 F1.10, 2:39103 F1.10, 2:43574 F1.10, 2:48286 F1.10, 1987:8118 F1.10, 1987:12310 F1.10, 1987:17240 F1.11, 1987:24756 F1.10, 1987:49570 F1.12, 1987:56213 F1.10, 1987:62260 F1.10, 1987:67671 F1.10) each give the face they had; a second night of seed 2 stepped to tick 8028 gives it too
+
+stdout | tests/faces.unvoiced.test.ts > the 22 originally silent rows of F1, one by one > F1.11 and F1.12 by the puff: variant 1 always F1.12; variants 0 and 2 the cough on about one puff in three, by the seed and the puff's first tick alone; a puff cut short takes its act out over 12 ticks
+[unvoiced] MEASURED the cough: 95 of 300 puffs of variant 0 (first ticks 65060..65359, seed 2); a puff cut short at tick 65183: the act held 0.2510 there, largest one-tick step to nothing 0.0703 under the bound 0.1490
+
+stdout | tests/faces.unvoiced.test.ts > the 22 originally silent rows of F1, one by one > F1.42 on the men's own step: a thing that hits Donnie opens his eyes for 72 ticks, his mouth as with no act; a hit on Sal does not
+[unvoiced] F1.42 on the men's step: hit at 40, act on ticks 40..111, eyes wide from tick 42; on the nights (no thing is thrown by the made-up player) hits on Donnie 0 and 0
+
+stdout | tests/faces.unvoiced.test.ts > the 22 originally silent rows of F1, one by one > F1.42 hit again in the gasp, on the men's own step with the table's rows by hand: the first gasp plays on, the next comes in under it, nothing adds up, it ends 72 ticks after the last hit; one thing that hits him again, or hits him and then the table, plays on too (his earlier hits are kept, a bounded list); more hits than are kept is the miss that stays
+[unvoiced] MEASURED F1.42 handover (two things, the second as the first goes out): 56 ticks apart least 0.5608 at 102, step 0.0863; 60 ticks apart least 0.5608 at 70, step 0.0863; 66 ticks apart least 0.2804 at 106, step 0.0863; the file's least 0.5608
+[unvoiced] MEASURED F1.42 hit again (men's step, three things at 40, 64, 104): eye wide added 0.7961 at 63, 0.7451 at 64, 0.5608 at 103, 0.5608 at 104; least 0.5608 on 52..164 (the file's least 0.5608), most 1.0000 (the file's most 1.0000), largest one-tick step 0.0863 under 0.2113; last act tick 175, nothing at 176. One thing twice (40, 64): 0.7961 at 63, 0.7451 at 64. One thing three times (40, 52, 64), two things on 52: 0.7961 at 63, 0.7451 at 64, largest step 0.0863, earlier hits kept [40,52]; with the list taken away 0 of 184 ticks differ in the men's state, the sound's rows or the talk. MISS: one thing twelve times on twelve ticks: 8 earlier hits kept at most, largest one-tick step 0.0863 (bound 0.2113)
+
+stdout | tests/faces.unvoiced.test.ts > the 22 originally silent rows of F1, one by one > F1.42 on a night by the hands: two dice and a lighter thrown at Donnie hit him three times; the gasp is not begun again, ends 72 ticks after the last hit; his mouth, the talk and the captions are as with no act file
+[unvoiced] MEASURED F1.42 by the hands (night.later seed 1987, ticks 230..529): hits on Donnie dice.0 289, dice.1 289, lighter 345; eye wide added 0.0000 at 344, 0.0000 at 345, 0.0110 at 346; least 0.5608 where the gasp has his face (301..323 and 357..405; his own line begins at 323 and has his face from 335, eye wide added 0.0000 there), most 1.0000, largest one-tick step 0.0863 under 0.2113; last act tick 416; rows said in the 300 ticks 2 (C7.09@323 H1.09@478), captions differing from the night with no act file on 0 of 300 ticks
+
+ ❯  unit  tests/faces.unvoiced.test.ts (90 tests | 1 failed) 130169ms
+     ✓ are 22, and the seven face-only acts are rows of them, in the order of their ids 6ms
+     ✓ 'F1.07' ('Sal', 'witness'): no unapproved recording; a silent face file of his, and what it moves 39ms
+     ✓ 'F1.09' ('Sal', 'witness'): no unapproved recording; a silent face file of his, and what it moves 25ms
+     ✓ 'F1.10' ('Sal', 'face'): no unapproved recording; a silent face file of his, and what it moves 25ms
+     ✓ 'F1.11' ('Sal', 'face'): no unapproved recording; a silent face file of his, and what it moves 30ms
+     ✓ 'F1.12' ('Sal', 'face'): no unapproved recording; a silent face file of his, and what it moves 27ms
+     ✓ 'F1.13' ('Sal', 'body'): no unapproved recording; a silent face file of his, and what it moves 26ms
+     ✓ 'F1.14' ('Sal', 'body'): no unapproved recording; a silent face file of his, and what it moves 34ms
+     ✓ 'F1.15' ('Sal', 'body'): no unapproved recording; a silent face file of his, and what it moves 33ms
+     ✓ 'F1.17' ('Vince', 'face'): no unapproved recording; a silent face file of his, and what it moves 37ms
+     ✓ 'F1.21' ('Vince', 'face'): no unapproved recording; a silent face file of his, and what it moves 30ms
+     ✓ 'F1.28' ('Vince', 'body'): no unapproved recording; a silent face file of his, and what it moves 26ms
+     ✓ 'F1.30' ('Vince', 'body'): no unapproved recording; a silent face file of his, and what it moves 24ms
+     ✓ 'F1.36' ('Donnie', 'witness'): no unapproved recording; a silent face file of his, and what it moves 28ms
+     ✓ 'F1.37' ('Donnie', 'witness'): no unapproved recording; a silent face file of his, and what it moves 26ms
+     ✓ 'F1.38' ('Donnie', 'witness'): no unapproved recording; a silent face file of his, and what it moves 29ms
+     ✓ 'F1.39' ('Donnie', 'witness'): no unapproved recording; a silent face file of his, and what it moves 31ms
+     ✓ 'F1.40' ('Donnie', 'witness'): no unapproved recording; a silent face file of his, and what it moves 25ms
+     ✓ 'F1.41' ('Donnie', 'face'): no unapproved recording; a silent face file of his, and what it moves 25ms
+     ✓ 'F1.42' ('Donnie', 'face'): no unapproved recording; a silent face file of his, and what it moves 28ms
+     ✓ 'F1.43' ('Donnie', 'witness'): no unapproved recording; a silent face file of his, and what it moves 24ms
+     ✓ 'F1.44' ('Donnie', 'body'): no unapproved recording; a silent face file of his, and what it moves 24ms
+     ✓ 'F1.46' ('Donnie', 'witness'): no unapproved recording; a silent face file of his, and what it moves 29ms
+     ✓ 'F1.07': no sound, no line and no row of a body or a face carries it on the two whole nights 0ms
+     ✓ 'F1.09': no sound, no line and no row of a body or a face carries it on the two whole nights 0ms
+     ✓ 'F1.10': no sound, no line and no row of a body or a face carries it on the two whole nights 0ms
+     ✓ 'F1.11': no sound, no line and no row of a body or a face carries it on the two whole nights 0ms
+     ✓ 'F1.12': no sound, no line and no row of a body or a face carries it on the two whole nights 0ms
+     ✓ 'F1.13': no sound, no line and no row of a body or a face carries it on the two whole nights 0ms
+     ✓ 'F1.14': no sound, no line and no row of a body or a face carries it on the two whole nights 0ms
+     ✓ 'F1.15': no sound, no line and no row of a body or a face carries it on the two whole nights 0ms
+     ✓ 'F1.17': no sound, no line and no row of a body or a face carries it on the two whole nights 0ms
+     ✓ 'F1.21': no sound, no line and no row of a body or a face carries it on the two whole nights 0ms
+     ✓ 'F1.28': no sound, no line and no row of a body or a face carries it on the two whole nights 0ms
+     ✓ 'F1.30': no sound, no line and no row of a body or a face carries it on the two whole nights 0ms
+     ✓ 'F1.36': no sound, no line and no row of a body or a face carries it on the two whole nights 0ms
+     ✓ 'F1.37': no sound, no line and no row of a body or a face carries it on the two whole nights 0ms
+     ✓ 'F1.38': no sound, no line and no row of a body or a face carries it on the two whole nights 0ms
+     ✓ 'F1.39': no sound, no line and no row of a body or a face carries it on the two whole nights 0ms
+     ✓ 'F1.40': no sound, no line and no row of a body or a face carries it on the two whole nights 0ms
+     ✓ 'F1.41': no sound, no line and no row of a body or a face carries it on the two whole nights 0ms
+     ✓ 'F1.42': no sound, no line and no row of a body or a face carries it on the two whole nights 0ms
+     ✓ 'F1.43': no sound, no line and no row of a body or a face carries it on the two whole nights 0ms
+     ✓ 'F1.44': no sound, no line and no row of a body or a face carries it on the two whole nights 0ms
+     ✓ 'F1.46': no sound, no line and no row of a body or a face carries it on the two whole nights 0ms
+     ✓ 'F1.13': the men's own business is done on the night 0ms
+     ✓ 'F1.14': the men's own business is done on the night 0ms
+     ✓ 'F1.15': the men's own business is done on the night 0ms
+     ✓ 'F1.28': the men's own business is done on the night 0ms
+     ✓ 'F1.30': the men's own business is done on the night 0ms
+     ✓ 'F1.44': the men's own business is done on the night 0ms
+     ✓ F1.17 on the two nights: every silent reaction of Vince's (lean back, pleased) begins it and nothing else does; the story row D2.r04, the same breath with its voice, is the talk's and is not the act; every cut by another action is printed 24ms
+     ✓ F1.17 cut by hand: another action 16, 20 and 24 ticks into the reaction takes his face on that tick (the incoming action wins); a lean back that is not pleased and another man's pleased lean back show no nose 28ms
+     ✓ 'F1.07': a recording, another man's file and an unknown id never enter the silent registry 0ms
+     ✓ 'F1.09': a recording, another man's file and an unknown id never enter the silent registry 0ms
+     ✓ 'F1.10': a recording, another man's file and an unknown id never enter the silent registry 0ms
+     ✓ 'F1.11': a recording, another man's file and an unknown id never enter the silent registry 0ms
+     ✓ 'F1.12': a recording, another man's file and an unknown id never enter the silent registry 0ms
+     ✓ 'F1.13': a recording, another man's file and an unknown id never enter the silent registry 0ms
+     ✓ 'F1.14': a recording, another man's file and an unknown id never enter the silent registry 0ms
+     ✓ 'F1.15': a recording, another man's file and an unknown id never enter the silent registry 0ms
+     ✓ 'F1.17': a recording, another man's file and an unknown id never enter the silent registry 0ms
+     ✓ 'F1.21': a recording, another man's file and an unknown id never enter the silent registry 0ms
+     ✓ 'F1.28': a recording, another man's file and an unknown id never enter the silent registry 0ms
+     ✓ 'F1.30': a recording, another man's file and an unknown id never enter the silent registry 0ms
+     ✓ 'F1.36': a recording, another man's file and an unknown id never enter the silent registry 0ms
+     ✓ 'F1.37': a recording, another man's file and an unknown id never enter the silent registry 0ms
+     ✓ 'F1.38': a recording, another man's file and an unknown id never enter the silent registry 0ms
+     ✓ 'F1.39': a recording, another man's file and an unknown id never enter the silent registry 0ms
+     ✓ 'F1.40': a recording, another man's file and an unknown id never enter the silent registry 0ms
+     ✓ 'F1.41': a recording, another man's file and an unknown id never enter the silent registry 0ms
+     ✓ 'F1.42': a recording, another man's file and an unknown id never enter the silent registry 0ms
+     ✓ 'F1.43': a recording, another man's file and an unknown id never enter the silent registry 0ms
+     ✓ 'F1.44': a recording, another man's file and an unknown id never enter the silent registry 0ms
+     ✓ 'F1.46': a recording, another man's file and an unknown id never enter the silent registry 0ms
+     ✓ 'F1.10' on the two nights: it is begun in play; its first tick adds nothing; his mouth and the rest of his face are as with no act; no step over its bound 1ms
+     ✓ 'F1.11' on the two nights: it is begun in play; its first tick adds nothing; his mouth and the rest of his face are as with no act; no step over its bound 1ms
+     ✓ 'F1.12' on the two nights: it is begun in play; its first tick adds nothing; his mouth and the rest of his face are as with no act; no step over its bound 3ms
+     ✓ 'F1.17' on the two nights: it is begun in play; its first tick adds nothing; his mouth and the rest of his face are as with no act; no step over its bound 1ms
+     ✓ 'F1.21' on the two nights: it is begun in play; its first tick adds nothing; his mouth and the rest of his face are as with no act; no step over its bound 1ms
+     ✓ 'F1.41' on the two nights: it is begun in play; its first tick adds nothing; his mouth and the rest of his face are as with no act; no step over its bound 1ms
+     × the spoken handoff on the two nights: a row of his that begins in an act takes the face over 12 ticks, for good, with no step over the bound 11ms
+     ✓ the spoken handoff by its ticks: full to the row's first tick, gone 12 ticks later and to the act's end; a second row brings nothing back; a row before the act takes nothing 26ms
+     ✓ a tick asked for alone (a seek): a saved world gives the face it had, and a second night stepped to the tick with no face asked before gives it too  3997ms
+     ✓ F1.12 by its ticks: none before the first, eased from nothing, on to the last, none after; none with no file; the same asked twice 2ms
+     ✓ F1.11 and F1.12 by the puff: variant 1 always F1.12; variants 0 and 2 the cough on about one puff in three, by the seed and the puff's first tick alone; a puff cut short takes its act out over 12 ticks 169ms
+     ✓ F1.10, F1.21 and F1.41 by what the game shows every seat: the 72 ticks from the tick after the wait began, and none on any other showing 7ms
+     ✓ F1.42 on the men's own step: a thing that hits Donnie opens his eyes for 72 ticks, his mouth as with no act; a hit on Sal does not 49ms
+     ✓ F1.42 hit again in the gasp, on the men's own step with the table's rows by hand: the first gasp plays on, the next comes in under it, nothing adds up, it ends 72 ticks after the last hit; one thing that hits him again, or hits him and then the table, plays on too (his earlier hits are kept, a bounded list); more hits than are kept is the miss that stays  352ms
+     ✓ F1.42 on a night by the hands: two dice and a lighter thrown at Donnie hit him three times; the gasp is not begun again, ends 72 ticks after the last hit; his mouth, the talk and the captions are as with no act file  3725ms
+
