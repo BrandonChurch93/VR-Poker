@@ -1,0 +1,100 @@
+Mon Dec 21 14:14:29 UTC 2026
+10697175040
+
+ RUN  v4.1.12 <checkout>
+
+stdout | tests/livesound.demand.test.ts > a line called while its decode has not landed (the lead's B3654 A) > is held by the player's rule, not skipped and not counted, and starts when the decode lands, at its own first sample: held 30 ticks here, it starts 0 ms into its file, 500 ms behind the night
+E1.01, said on tick 1 while its decode had not landed, was held 30 ticks and started 0 ms into its file, 500 ms behind the night (made-up clock; how that is heard: UNKNOWN)
+
+ ✓ |unit| tests/livesound.demand.test.ts (10 tests) 198ms
+stdout | tests/livesound.return.test.ts > the player leaves a night and comes back to it (B9252) > left in the radio's gap and back in the next piece: every bed and the piece start at the night's own place, the stopped static stays stopped, and the piece that had ended is not asked of the site
+MEASURED left at tick 17000, back at 17400: 7 sources started in the frame of the return (bed.room_tone, bed.fan_motor, bed.neon, bed.street, bed.radio_static, radio.in_your_arms, D2.01); asked of the site since: 0; counted late 5 (was 0)
+
+stdout | tests/livesound.return.test.ts > the player leaves a night and comes back to it (B9252) > the lines said before the return are not decoded again; the line under way, its file not decoded, is decoded and is heard
+MEASURED 12 lines said, the player away 600 ticks: decodes since the return 1; files fetched fetched fetched fetched fetched fetched fetched fetched fetched fetched fetched fetched loaded
+
+ ✓ |unit| tests/livesound.return.test.ts (4 tests) 822ms
+     ✓ left in the radio's gap and back in the next piece: every bed and the piece start at the night's own place, the stopped static stays stopped, and the piece that had ended is not asked of the site  559ms
+ ✓ |unit| tests/talk.heldolder.test.ts (6 tests) 190ms
+stdout | tests/talk.heldunheard.test.ts > a held line that leaves its wait unheard is counted, and the count changes nothing that plays > MEASURE: the man's next line is here and starts while the first is still held, no stop row written; then the first one's file lands
+MEASURED first line held, the next (file here) said on tick 30, the first one's file landing on tick 40: starts after the second row 1, starts in the end 1, started 1, heldUnheard 0, rows []; stops written none
+
+ ✓ |unit| tests/talk.heldunheard.test.ts (4 tests) 153ms
+stdout | tests/B16456/visible.test.ts > a decode past the file end skips the old line, not the following one
+{"first":{"lineId":"E2.02","speaker":"Sal","what":"line","startTick":0,"setOffTick":0,"endTick":301,"cutTick":null,"momentId":null},"file":"fetched","waiting":1}
+
+stdout | tests/B16456/visible.test.ts > running audio can finish ahead of Sal's face without replay on sync or re-entry
+{"tick":13,"since":0,"audio":0.21666666666666665,"mouth":"line","line":{"id":"G5.15","state":"playing","frame":14,"closed":false,"silent":false,"mood":"flat"},"caption":"Whose deal is it...\nmine, it's always mine.","starts":[{"when":0.016666666666666666,"offset":0}],"waiting":0,"unheard":[]}
+{"tick":17,"since":0,"audio":6.216666666666667,"mouth":"line","line":{"id":"G5.15","state":"playing","frame":18,"closed":false,"silent":false,"mood":"flat"},"caption":"Whose deal is it...\nmine, it's always mine.","starts":[{"when":0.016666666666666666,"offset":0}],"waiting":0,"unheard":[]}
+
+stdout | tests/B16456/visible.test.ts > a real tail still blocks the next start until it finishes
+{"first":{"lineId":"E2.02","speaker":"Sal","what":"line","startTick":0,"setOffTick":0,"endTick":301,"cutTick":null,"momentId":null},"file":"fetched","waiting":1}
+
+stdout | tests/B16456/visible.test.ts > a real tail still blocks the next start until it finishes
+{"tick":307,"since":302,"audio":5.549999999999987,"mouth":"line","line":{"id":"G5.15","state":"playing","frame":7,"closed":false,"silent":false,"mood":"flat"},"caption":"Whose deal is it...\nmine, it's always mine.","starts":[{"when":0.03333333333333333,"offset":0},{"when":5.549999999999987,"offset":0}],"waiting":0,"unheard":[{"id":"E1.02","key":"line:Sal","tick":301,"why":"its stop row came","waitedTicks":1}]}
+
+stdout | tests/B16456/visible.test.ts > an expired natural tail must not cost Sal his next line when a later request cuts it
+{"first":{"lineId":"E2.02","speaker":"Sal","what":"line","startTick":0,"setOffTick":0,"endTick":301,"cutTick":null,"momentId":null},"file":"fetched","waiting":1}
+
+stdout | tests/B16456/visible.test.ts > an expired natural tail must not cost Sal his next line when a later request cuts it
+{"tick":311,"since":302,"audio":5.18333333333332,"mouth":"line","line":{"id":"G5.15","state":"playing","frame":10,"closed":false,"silent":false,"mood":"flat"},"caption":"Whose deal is it...\nmine, it's always mine.","starts":[{"when":0.03333333333333333,"offset":0},{"when":5.066666666666654,"offset":0}],"waiting":0,"unheard":[{"id":"E1.02","key":"line:Sal","tick":301,"why":"its stop row came","waitedTicks":1}]}
+{"tick":315,"since":302,"audio":8.18333333333332,"mouth":"line","line":{"id":"G5.15","state":"playing","frame":14,"closed":false,"silent":false,"mood":"flat"},"caption":"Whose deal is it...\nmine, it's always mine.","starts":[{"when":0.03333333333333333,"offset":0},{"when":5.066666666666654,"offset":0}],"waiting":0,"unheard":[{"id":"E1.02","key":"line:Sal","tick":301,"why":"its stop row came","waitedTicks":1}]}
+{"afterCut":[{"when":0.03333333333333333,"offset":0},{"when":5.066666666666654,"offset":0},{"when":8.399999999999997,"offset":0}],"unheard":[{"id":"E1.02","key":"line:Sal","tick":301,"why":"its stop row came","waitedTicks":1}]}
+
+ ❯ |unit| tests/B16456/visible.test.ts (4 tests | 2 failed) 1964ms
+   ✓ a decode past the file end skips the old line, not the following one  1083ms
+   ✓ running audio can finish ahead of Sal's face without replay on sync or re-entry 48ms
+   × a real tail still blocks the next start until it finishes 421ms
+   × an expired natural tail must not cost Sal his next line when a later request cuts it 365ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16456/visible.test.ts > a real tail still blocks the next start until it finishes
+AssertionError: expected [ FakeSource{ …(13) }, …(1) ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ tests/B16456/visible.test.ts:122:22
+    120|   p.gap(0.5);
+    121|   p.read();
+    122|   expect(p.voices()).toHaveLength(1);
+       |                      ^
+    123|   expect(p.player.stats().waitingForLine).toBe(1);
+    124| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/B16456/visible.test.ts > an expired natural tail must not cost Sal his next line when a later request cuts it
+AssertionError: expected { when: 5.066666666666654, offset: +0 } to match object { when: 8.18333333333332, offset: +0 }
+
+- Expected
++ Received
+
+  {
+    "offset": 0,
+-   "when": 8.18333333333332,
++   "when": 5.066666666666654,
+  }
+
+ ❯ tests/B16456/visible.test.ts:138:33
+    136|   console.log(JSON.stringify({ afterCut: p.voices().map(s => s.started…
+    137|   expect(p.player.stats().unheardRows.some(r => r.id === next)).toBe(f…
+    138|   expect(p.voices()[1].started).toMatchObject({ when: returned, offset…
+       |                                 ^
+    139|   expect(p.voices()).toHaveLength(3);
+    140| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  2 failed | 26 passed (28)
+   Start at  14:14:32
+   Duration  8.12s (transform 5.48s, setup 0ms, import 8.68s, tests 3.33s, environment 1ms)
+
+exit=1
+Mon Dec 21 14:14:40 UTC 2026

@@ -1,0 +1,140 @@
+import { readFileSync } from "node:fs";
+import { beforeAll, expect, test } from "vitest";
+import { clockNumbers, config } from "../../src/core/config";
+import { createEngine } from "../../src/core/engine";
+import { makeSystems } from "../../src/core/systems";
+import { gameSystem } from "../../src/game/system";
+import { faceAt } from "../../src/faces/face";
+import { readPerformance } from "../../src/faces/performance";
+import { sound } from "../../src/sound";
+import { createLoader } from "../../src/sound/loader";
+import { createPlayer } from "../../src/sound/player";
+import { FakeAudio, settle } from "../../src/sound/testing/fake-audio";
+import { madeUpSite } from "../../src/sound/testing/night";
+import { readTheList } from "../../src/sound/testing/listread";
+import { talkJoin } from "../../src/talk";
+
+const first = "E2.02", next = "G5.15";
+const hz = config.clock.tickHz;
+const performance = readPerformance(JSON.parse(readFileSync("public/faces/G5.15.json", "utf8")), () => {});
+beforeAll(async () => { await readTheList(); });
+
+async function page(hold: boolean, late = false) {
+  const length = sound.lineSeconds(first)!;
+  const site = madeUpSite({ lines: [first], sounds: ["bed.room_tone"], music: [], lineSeconds: length });
+  const other = madeUpSite({ lines: [next], sounds: [], music: [], lineSeconds: sound.lineSeconds(next)! });
+  Object.assign(site.files, other.files);
+  Object.assign(site.manifest.items, other.manifest.items);
+  site.files["audio/manifest.json"] = JSON.stringify(site.manifest);
+  const audio = new FakeAudio();
+  let release!: () => void;
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  const loader = createLoader({
+    fetchBytes: site.fetchBytes, now: () => 0, log: () => {},
+    decode: async bytes => {
+      if (hold && new TextDecoder().decode(bytes).split(" ")[2] === String(length)) await gate;
+      return audio.decodeAudioData(bytes);
+    },
+  }, { decodedLineBytesPerSecond: audio.sampleRate * 4 });
+  loader.begin();
+  await settle();
+  const player = createPlayer({ audio, loader, config, clock: clockNumbers(config), guard: false });
+  await player.resume();
+  const join = talkJoin({ lineSeconds: sound.lineSeconds, lineReady: loader.lineReady });
+  const game = gameSystem({ hook: join.hook });
+  const systems = makeSystems().systems.map(s => s.name === "game" ? game : s.slot === "talk" ? join.system : s);
+  const engine = createEngine({ seed: 11, mode: "live", preset: "night.first", config, systems, autoplay: true });
+  const world = engine.world;
+  const sync = () => player.sync(world);
+  const step = (ticks: number) => {
+    for (let i = 0; i < ticks; i++) { engine.step(); audio.advance(1 / hz); sync(); }
+  };
+  const gap = (seconds: number) => {
+    audio.advance(seconds);
+    expect(engine.follow(seconds * 1000)).toBe(4);
+    sync();
+  };
+  const say = (id: string) => {
+    expect(join.sayLine(world, id)).toBe(true);
+    step(1);
+    return world.talk.started.find(l => l.lineId === id)!;
+  };
+  const voices = () => audio.starts.filter(s => [length, sound.lineSeconds(next)].includes(s.buffer?.duration));
+  const read = () => {
+    const face = faceAt({ world, tick: world.tick, man: "Sal", config, performance, lastPerformance: null });
+    const caption = world.ui.captions.find(c => c.lineId === next)?.text;
+    console.log(JSON.stringify({ tick: world.tick, since: world.men.Sal.lineSince, audio: audio.currentTime,
+      mouth: face.layers.mouth, line: face.line, caption, starts: voices().map(v => v.started),
+      waiting: player.stats().waitingForLine, unheard: player.stats().unheardRows }));
+    expect.soft(face.layers.mouth).toBe("line");
+    expect.soft(face.line.id).toBe(next);
+    expect.soft(caption).toBeTruthy();
+  };
+  if (hold) {
+    expect(loader.fileState(first)).toBe("fetched");
+    const line = say(first);
+    console.log(JSON.stringify({ first: line, file: loader.fileState(first), waiting: player.stats().waitingForFile }));
+    expect.soft(player.stats().waitingForFile).toBe(1);
+    if (late) step(line.endTick + 2 - world.tick);
+    release();
+    await settle();
+    if (late) {
+      step(1);
+      expect(voices()).toHaveLength(0);
+      expect(player.stats().lateRows.some(r => r.id === first)).toBe(true);
+    } else {
+      step(hz);
+      expect(voices()[0].started?.offset).toBe(0);
+      step(line.endTick + 1 - world.tick);
+    }
+  }
+  await loader.demand(next, 0);
+  await settle();
+  const line = say(next);
+  expect(loader.fileState(next)).toBe("loaded");
+  if (hold && !late) expect(player.stats().waitingForLine).toBe(1);
+  return { player, world, audio, step, gap, read, say, sync, voices, line };
+}
+
+test("a decode past the file end skips the old line, not the following one", async () => {
+  const p = await page(true, true);
+  expect(p.voices()).toHaveLength(1);
+  expect(p.voices()[0].buffer?.duration).toBe(sound.lineSeconds(next));
+});
+
+test("running audio can finish ahead of Sal's face without replay on sync or re-entry", async () => {
+  const p = await page(false);
+  p.step(12);
+  p.read();
+  p.gap(6);
+  p.read();
+  expect(p.voices()).toHaveLength(1);
+  p.player.standUp();
+  await p.player.resume();
+  p.sync();
+  expect(p.voices()).toHaveLength(1);
+});
+
+test("a real tail still blocks the next start until it finishes", async () => {
+  const p = await page(true);
+  p.gap(0.5);
+  p.read();
+  expect(p.voices()).toHaveLength(1);
+  expect(p.player.stats().waitingForLine).toBe(1);
+});
+
+test("an expired natural tail must not cost Sal his next line when a later request cuts it", async () => {
+  const p = await page(true);
+  p.step(8);
+  p.read();
+  p.gap(3);
+  p.read();
+  const returned = p.audio.currentTime;
+  expect(returned).toBeGreaterThan(p.voices()[0].started!.when + sound.lineSeconds(first)!);
+  p.step(12);
+  p.say(first);
+  console.log(JSON.stringify({ afterCut: p.voices().map(s => s.started), unheard: p.player.stats().unheardRows }));
+  expect(p.player.stats().unheardRows.some(r => r.id === next)).toBe(false);
+  expect(p.voices()[1].started).toMatchObject({ when: returned, offset: 0 });
+  expect(p.voices()).toHaveLength(3);
+});
