@@ -1,0 +1,6 @@
+Single npm test -- tests/shop.section7-joined.test.ts 120s cap 240s, 5GiB+1GiB
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8167399424 17960402944  32% /
+2026-12-21T08:07:27,040823255-07:00
+2026-12-21T08:08:06,820006686-07:00
+exit=0
