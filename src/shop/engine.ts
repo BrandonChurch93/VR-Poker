@@ -298,6 +298,7 @@ export class ShopEngine {
   readonly sounds: ShopSoundHook[] = [];
   // Only the placement lookup needs the ID. Neither hooks nor sound events serialize it.
   private readonly noiseThing = new WeakMap<ShopSoundHook, string>();
+  private readonly noiseSpeed = new WeakMap<ShopSoundHook, number>();
   /** Spends queued for the game's `spend` input (`src/game/game.ts:1112`), drained into `world.shop.spends` by `syncWorld`. */
   readonly pendingSpends: ShopSpend[] = [];
   private lastBuyShortTick: number | null = null;
@@ -980,8 +981,9 @@ export class ShopEngine {
    * dropped, the extinguisher set down): asked for on this tick from the thing, like the sounds of a use. No event,
    * no temper, nothing spent.
    */
-  heardNoise(id: HeardNoise["id"], source: HeardNoise["source"], thing?: string): void {
+  heardNoise(id: HeardNoise["id"], source: HeardNoise["source"], thing?: string, speed?: number): void {
     const hook = { id, tick: this.ensureValidTick(), source };
+    if (speed !== undefined) this.noiseSpeed.set(hook, speed);
     if (thing && (id === "spray.shake" || id === "drop.can_floor" || id === "ext.down" ||
         id === "ball.floor" || id === "ball.table")) this.noiseThing.set(hook, thing);
     this.sounds.push(hook);
@@ -1659,7 +1661,7 @@ export class ShopEngine {
    * No part the world has handed out is written into. On a tick on which nothing of the shop's has changed this
    * makes no array and no object (tests/shop.syncworld-alloc.test.ts).
    */
-  syncWorld(world: World, fromSoundIndex = 0, playback?: (world: World, hook: ShopSoundHook) => { take: number; gain: number } | undefined): number {
+  syncWorld(world: World, fromSoundIndex = 0, playback?: (world: World, hook: ShopSoundHook, speed?: number) => { take: number; gain: number } | undefined): number {
     const shop = world.shop;
     // Use the same clock as addSound. Keep a snapshot for each burning order, not just the most recent sound.
     if (this.litStrings.length) {
@@ -2059,7 +2061,7 @@ export class ShopEngine {
         s.source?.startsWith(THING_SOURCE) ? s.source : null;
       addSound(world, {
         id: s.id,
-        ...playback?.(world, s),
+        ...playback?.(world, s, this.noiseSpeed.get(s)),
         source: atFlare && s.id === "flare.burn" ? atFlare : namedSource ?? placement.source,
         ...(placement.at ? { at: placement.at } : {}),
         ...(s.kind ? { kind: s.kind } : {}),
