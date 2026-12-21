@@ -1,0 +1,5 @@
+# B15285 — Sal's occupied dealer arm
+
+T 8d86c9561fb9e45b6ba467c42ff5eeff66eced9d. Estimate 14 min / cap 28 min from Dec 20 19:54 MT, stop before 20:23. New state regression only, zero previous starts of this signature. First targeted Vitest invocation on T, then one unchanged invocation on the isolated candidate; estimate 30 s / cap 60 s each. No other runs planned. Disk preflight >=5 GiB per start. No renderer.
+
+B15109, B15257 and B15262 exhausted the aimed deal-contact work. No repeat here. The paid Sal flight in 294e0745932ccb4dee0f66d05e5ddc476fc3c9ae hit at 1651 (before_draw), with the dealer already committed when the shop read him. This is NOT another aimed throw, nor evidence of visual quality. Purchase, turn progression, dealer, table response, game, talk and puppet run normally. The test supplies synthetic grip/release and a jacket result after table stepping; the shop must decide from the acting dealer, not a guessed poker stage. Smaller boundary cases use separate copies at the same input seam.
