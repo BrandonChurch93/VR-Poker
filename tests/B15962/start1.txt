@@ -1,0 +1,34 @@
+RUN  v4.1.12 <repo>
+
+stdout | tests/B15962/guide-fan.test.ts > misses off-side with all five at the draw, retains the guide and gathers again for free
+{"start":2061,"limit":180,"list":"THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.","seats":["You","Vince","Sal","Donnie"],"funds":{"dollars":[190,190,190,190,40,800],"stacks":[19,19,19,19,4]},"final":{"dollars":[190,190,190,190,40,800],"stacks":[19,19,19,19,4]},"faces":[{"rank":7,"suit":"h"},{"rank":4,"suit":"h"},{"rank":2,"suit":"s"},{"rank":3,"suit":"h"},{"rank":5,"suit":"h"}],"picked":-1,"heldTicks":0,"again":-1,"sounds":[],"contacts":[],"hands":["fan.You","house_card"],"packet":[{"id":"card.22","slot":0,"launch":-1,"edge":-1,"reach":-1,"path":-1,"pass":"","home":-1,"mm":-1},{"id":"card.10","slot":1,"launch":-1,"edge":-1,"reach":-1,"path":-1,"pass":"","home":-1,"mm":-1},{"id":"card.3","slot":2,"launch":-1,"edge":-1,"reach":-1,"path":-1,"pass":"","home":-1,"mm":-1},{"id":"card.6","slot":3,"launch":-1,"edge":-1,"reach":-1,"path":-1,"pass":"","home":-1,"mm":-1},{"id":"card.14","slot":4,"launch":-1,"edge":-1,"reach":-1,"path":-1,"pass":"","home":-1,"mm":-1}],"pending":{"actor":"You","what":"draw"},"tick":2159}
+
+ ❯ |unit| tests/B15962/guide-fan.test.ts (1 test | 1 failed) 5285ms
+   × misses off-side with all five at the draw, retains the guide and gathers again for free 5284ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B15962/guide-fan.test.ts > misses off-side with all five at the draw, retains the guide and gathers again for free
+AssertionError: {"tick":2159,"sweep":-1,"pending":{"actor":"You","what":"draw"},"skipped":[],"holds":["fan.You","house_card"],"five":[["card.22","left","hand","fan",[-0.2889571469651405,1.0083623079470723,0.48892841207811766]],["card.10","left","hand","fan",[-0.2658810090336711,1.0096703803169484,0.4803747906141637]],["card.3","left","hand","fan",[-0.24152543728637282,1.006456155017549,0.4784104800754372]],["card.6","left","hand","fan",[-0.21850732206955303,0.9991200561523192,0.4832819953028001]],["card.14","left","hand","fan",[-0.19929922168948472,0.9885073211004725,0.4944981608603411]]]}
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/B15962/guide-fan.test.ts:138:5
+    136|   try {
+    137|     play({ do: "take", hand: "right", thing: guide.id }, { do: "look",…
+    138|     assert(picked >= start && gathered(), log());
+       |     ^
+    139|     sweep = 0;
+    140|     until(() => sweep >= 64 && packet.every(r => r.home >= 0), limit +…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  08:26:01
+   Duration  9.31s (transform 3.06s, setup 0ms, import 3.82s, tests 5.28s, environment 0ms)
