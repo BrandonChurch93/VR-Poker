@@ -1,0 +1,414 @@
+B15613 start 2/3 — AR + unchanged fixture and start1 log, 0e00f790a3fcd5077085ad29c68915e7a2045b81
+Fixture blob 30aa03e80c1c672ea354e2933315cf5fe3dc8378; first execution after capped controls.
+timeout --kill-after=4s 85s node_modules/.bin/vitest run tests/B15613/mullet.test.ts tests/shop.items.test.ts tests/tape-memory/decks.test.ts tests/faces.hair.test.ts --maxWorkers=1 --no-file-parallelism --retry=0 --reporter=verbose
+Exit 1. 6 red (all B15613), 47 green incl 46 controls. Separate talk bench not game playback.
+External copy 15/15 before and after. Free bytes 11704778752 -> 11704754176. Clean both checks.
+Raw stdout+stderr SHA256 543c0aa5b6876c9b038f409231e044bad96d8d012479344443ea1a9d9611d9da (checkout replaced by . below)
+
+ RUN  v4.1.12 .
+
+ ✓ |unit| tests/faces.hair.test.ts > the six flags, as a man's hair > names nothing for the night's own hair, for no shop at all, and for a flag of another man 3ms
+ ✓ |unit| tests/faces.hair.test.ts > the six flags, as a man's hair > names each flag's change, and Sal's new hair in place of his sides once it has grown 1ms
+ ✓ |unit| tests/faces.hair.test.ts > the masks of hair that is paint alone (src/faces/hair.regions.json) > sal film: made from the head file on the disk, one bit a point of its mesh, the counts it states 11ms
+ ✓ |unit| tests/faces.hair.test.ts > the masks of hair that is paint alone (src/faces/hair.regions.json) > sal rough: made from the head file on the disk, one bit a point of its mesh, the counts it states 4ms
+ ✓ |unit| tests/faces.hair.test.ts > the masks of hair that is paint alone (src/faces/hair.regions.json) > donnie film: made from the head file on the disk, one bit a point of its mesh, the counts it states 11ms
+ ✓ |unit| tests/faces.hair.test.ts > the masks of hair that is paint alone (src/faces/hair.regions.json) > donnie rough: made from the head file on the disk, one bit a point of its mesh, the counts it states 6ms
+ ✓ |unit| tests/faces.hair.test.ts > the masks of hair that is paint alone (src/faces/hair.regions.json) > Sal film: the head's material draws the points' colours, so a tint is seen 0ms
+ ✓ |unit| tests/faces.hair.test.ts > the masks of hair that is paint alone (src/faces/hair.regions.json) > Sal rough: the head's material draws the points' colours, so a tint is seen 0ms
+ ✓ |unit| tests/faces.hair.test.ts > the masks of hair that is paint alone (src/faces/hair.regions.json) > Vince film: the head's material draws the points' colours, so a tint is seen 0ms
+ ✓ |unit| tests/faces.hair.test.ts > the masks of hair that is paint alone (src/faces/hair.regions.json) > Vince rough: the head's material draws the points' colours, so a tint is seen 0ms
+ ✓ |unit| tests/faces.hair.test.ts > the masks of hair that is paint alone (src/faces/hair.regions.json) > Donnie film: the head's material draws the points' colours, so a tint is seen 0ms
+ ✓ |unit| tests/faces.hair.test.ts > the masks of hair that is paint alone (src/faces/hair.regions.json) > Donnie rough: the head's material draws the points' colours, so a tint is seen 0ms
+ ✓ |unit| tests/faces.hair.test.ts > on the film heads > the night's own hair writes nothing and keeps nothing 20ms
+ ✓ |unit| tests/faces.hair.test.ts > on the film heads > 'Vince', 'vince.strip': laid on the draw the flag turns, once; nothing outside his own hair moves; no mesh hidden; the tonic gives back the file 278ms
+ ✓ |unit| tests/faces.hair.test.ts > on the film heads > 'Donnie', 'donnie.mullet': laid on the draw the flag turns, once; nothing outside his own hair moves; no mesh hidden; the tonic gives back the file 24ms
+ ✓ |unit| tests/faces.hair.test.ts > on the film heads > 'Donnie', 'donnie.mustache': laid on the draw the flag turns, once; nothing outside his own hair moves; no mesh hidden; the tonic gives back the file 78ms
+ ✓ |unit| tests/faces.hair.test.ts > on the film heads > 'Donnie', 'donnie.mullet+donnie.mustache': laid on the draw the flag turns, once; nothing outside his own hair moves; no mesh hidden; the tonic gives back the file 82ms
+ ✓ |unit| tests/faces.hair.test.ts > on the film heads > 'Sal', 'sal.sides': laid on the draw the flag turns, once; nothing outside his own hair moves; no mesh hidden; the tonic gives back the file 156ms
+ ✓ |unit| tests/faces.hair.test.ts > on the film heads > 'Sal', 'sal.grown': laid on the draw the flag turns, once; nothing outside his own hair moves; no mesh hidden; the tonic gives back the file 247ms
+ ✓ |unit| tests/faces.hair.test.ts > on the film heads > 'Sal', 'sal.grown+sal.grown.strip': laid on the draw the flag turns, once; nothing outside his own hair moves; no mesh hidden; the tonic gives back the file 219ms
+ ✓ |unit| tests/faces.hair.test.ts > on the film heads > Sal: his new hair cut and grown again is two different shells, and bald again shows none 457ms
+ ✓ |unit| tests/faces.hair.test.ts > on the rough heads > the night's own hair writes nothing and keeps nothing 4ms
+ ✓ |unit| tests/faces.hair.test.ts > on the rough heads > 'Vince', 'vince.strip': laid on the draw the flag turns, once; nothing outside his own hair moves; no mesh hidden; the tonic gives back the file 43ms
+ ✓ |unit| tests/faces.hair.test.ts > on the rough heads > 'Donnie', 'donnie.mullet': laid on the draw the flag turns, once; nothing outside his own hair moves; no mesh hidden; the tonic gives back the file 39ms
+ ✓ |unit| tests/faces.hair.test.ts > on the rough heads > 'Donnie', 'donnie.mustache': laid on the draw the flag turns, once; nothing outside his own hair moves; no mesh hidden; the tonic gives back the file 35ms
+ ✓ |unit| tests/faces.hair.test.ts > on the rough heads > 'Donnie', 'donnie.mullet+donnie.mustache': laid on the draw the flag turns, once; nothing outside his own hair moves; no mesh hidden; the tonic gives back the file 36ms
+ ✓ |unit| tests/faces.hair.test.ts > on the rough heads > 'Sal', 'sal.sides': laid on the draw the flag turns, once; nothing outside his own hair moves; no mesh hidden; the tonic gives back the file 39ms
+ ✓ |unit| tests/faces.hair.test.ts > on the rough heads > 'Sal', 'sal.grown': laid on the draw the flag turns, once; nothing outside his own hair moves; no mesh hidden; the tonic gives back the file 41ms
+ ✓ |unit| tests/faces.hair.test.ts > on the rough heads > 'Sal', 'sal.grown+sal.grown.strip': laid on the draw the flag turns, once; nothing outside his own hair moves; no mesh hidden; the tonic gives back the file 42ms
+ ✓ |unit| tests/faces.hair.test.ts > on the rough heads > Sal: his new hair cut and grown again is two different shells, and bald again shows none 80ms
+ ✓ |unit| tests/faces.hair.test.ts > through a real night, by the shop's own useItem and the engine's steps > the clippers turn world.shop.hair and the head shows it on that draw, keeps it for 3,600 ticks with no further write, and the tonic and the shop's new night take it back 4783ms
+ ✓ |unit| tests/faces.hair.test.ts > each man's own draw lays it > names the call in the three draws' source, after the face is put on 2ms
+ ✓ |unit| tests/faces.hair.test.ts > each man's own draw lays it > Donnie's drawAt: the cut world shows the cut, the night's own world shows the file 125ms
+ ✓ |unit| tests/faces.hair.test.ts > each man's own draw lays it > Vince's drawAt: the cut world shows the strip, the night's own world shows the file 95ms
+ ✓ |unit| tests/faces.hair.test.ts > each man's own draw lays it > Sal's drawAt: the cut world shows his sides cut, the tonic's world his new hair, the night's own world the file 372ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles darts without ever sticking in a man and separates player bullseye 5ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles rubber ball: Donnie/Vince catch with free hand (temper 0), Sal never catches, head bounce is specific 1ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles camera recharge, printsKept cap, and center-man targeting 18ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles boombox play/stop/eject/tape-end and wires music.tape 2ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles hairspray fire ordering, flare, firecrackers, bottle rocket, and extinguisher extinguishing all flames 1ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > handles clippers and hair tonic across Sal, Donnie, and Vince including new-night reset 4ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > can raise every single one of the 125 events declared in script/shop_events.json (1:1 parity) 46ms
+ ✓ |unit| tests/shop.items.test.ts > shop.items — all 18 items and 125 script/shop_events.json parity > wets a man on drink splash from bottle, glass, or beer and dries off after dryOffSeconds 2ms
+stdout | tests/B15613/mullet.test.ts > one sweep, two fresh passes and a revisit; yaw -1.4
+{
+  yaw: -1.4,
+  masks: [ 7, 7, 7 ],
+  events: [
+    'use.clippers.mullet.donnie',
+    'use.clippers.skin.donnie',
+    'temper.donnie.2',
+    'use.clippers.skin.donnie',
+    'temper.donnie.3',
+    'use.clippers.skin.donnie',
+    'temper.donnie.3'
+  ],
+  ids: [ 'G5.03', 'G5.r01', 'G5.04' ],
+  loops: [ 'play', 'stop' ],
+  buzz: [ 'play' ]
+}
+
+stdout | tests/B15613/mullet.test.ts > one sweep, two fresh passes and a revisit; yaw 1.4
+{
+  yaw: 1.4,
+  masks: [ 7, 7, 7 ],
+  events: [
+    'use.clippers.mullet.donnie',
+    'use.clippers.skin.donnie',
+    'temper.donnie.2',
+    'use.clippers.skin.donnie',
+    'temper.donnie.3',
+    'use.clippers.skin.donnie',
+    'temper.donnie.3'
+  ],
+  ids: [ 'G5.03', 'G5.r01', 'G5.04' ],
+  loops: [ 'play', 'stop' ],
+  buzz: [ 'play' ]
+}
+
+ × |unit| tests/B15613/mullet.test.ts > one sweep, two fresh passes and a revisit; yaw -1.4 80ms
+   → expected [ 7, 7, 7 ] to deeply equal [ 2, 6, 7 ]
+   → expected [ 'use.clippers.mullet.donnie', …(3) ] to deeply equal [ 'use.clippers.mullet.donnie', …(3) ]
+   → expected [ 'play', 'stop' ] to deeply equal [ Array(6) ]
+stdout | tests/B15613/mullet.test.ts > same-night save round trip, legacy whole cut, stale and malformed data
+{
+  saved: { salBald: true, donnieMustacheWhole: true },
+  restored: {
+    salBald: true,
+    salSidesCut: false,
+    salNewHairCut: false,
+    donnieMulletCut: false,
+    donnieMustacheWhole: true,
+    vinceHairCut: false
+  }
+}
+
+stdout | tests/B15613/mullet.test.ts > rough: each spatial pass moves only its own original Tripo vertices; exact restore
+{
+  tier: 'rough',
+  points: 6785,
+  results: [
+    { mask: 4, wrote: true, eligible: 284, moved: 569, wrong: 285 },
+    { mask: 5, wrote: false, eligible: 386, moved: 569, wrong: 183 },
+    { mask: 7, wrote: false, eligible: 569, moved: 569, wrong: 0 }
+  ]
+}
+
+ × |unit| tests/B15613/mullet.test.ts > one sweep, two fresh passes and a revisit; yaw 1.4 35ms
+   → expected [ 7, 7, 7 ] to deeply equal [ 4, 6, 7 ]
+   → expected [ 'use.clippers.mullet.donnie', …(3) ] to deeply equal [ 'use.clippers.mullet.donnie', …(3) ]
+   → expected [ 'play', 'stop' ] to deeply equal [ Array(6) ]
+ ✓ |unit| tests/B15613/mullet.test.ts > a head moving under a fixed blade cannot cut the opposite flank 18ms
+ × |unit| tests/B15613/mullet.test.ts > physical centre, same-site skin, independent mustache, tonic, new night 40ms
+   → expected 7 to be 1 // Object.is equality
+   → expected 7 to be 5 // Object.is equality
+   → expected 7 to be 4 // Object.is equality
+ × |unit| tests/B15613/mullet.test.ts > same-night save round trip, legacy whole cut, stale and malformed data 13ms
+   → expected { salBald: true, …(5) } to strictly equal { salBald: true, …(6) }
+   → expected +0 to be 7 // Object.is equality
+   → expected 'use.clippers.mullet.donnie' to be 'use.clippers.skin.donnie' // Object.is equality
+   → expected +0 to be 7 // Object.is equality
+stdout | tests/B15613/mullet.test.ts > film: each spatial pass moves only its own original Tripo vertices; exact restore
+{
+  tier: 'film',
+  points: 10542,
+  results: [
+    { mask: 4, wrote: true, eligible: 914, moved: 2353, wrong: 1439 },
+    { mask: 5, wrote: false, eligible: 1431, moved: 2353, wrong: 922 },
+    { mask: 7, wrote: false, eligible: 2353, moved: 2353, wrong: 0 }
+  ]
+}
+
+ × |unit| tests/B15613/mullet.test.ts > rough: each spatial pass moves only its own original Tripo vertices; exact restore 170ms
+   → expected false to be true // Object.is equality
+ × |unit| tests/B15613/mullet.test.ts > film: each spatial pass moves only its own original Tripo vertices; exact restore 97ms
+   → expected false to be true // Object.is equality
+ ✓ |unit| tests/tape-memory/decks.test.ts > remaps an open idle door and the playing deck by receipt tick, silently, through playback expiry 53ms
+ ✓ |unit| tests/tape-memory/decks.test.ts > refuses missing, mismatched and away physical orders even with a spare 7ms
+ ✓ |unit| tests/tape-memory/decks.test.ts > restores a legacy single deck quietly and drops orphan hinge state on a subsequent restore 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B15613/mullet.test.ts > one sweep, two fresh passes and a revisit; yaw -1.4
+AssertionError: expected [ 7, 7, 7 ] to deeply equal [ 2, 6, 7 ]
+
+- Expected
++ Received
+
+  [
+-   2,
+-   6,
++   7,
++   7,
+    7,
+  ]
+
+ ❯ tests/B15613/mullet.test.ts:95:24
+     93|     const ids = talk.ids().filter(id => ["G5.03","G5.r01","G5.04"].inc…
+     94|     console.log({ yaw, masks, events, ids, loops: audio("clip.cut"), b…
+     95|     expect.soft(masks).toEqual([yaw < 0 ? 2 : 4,6,7]);
+       |                        ^
+     96|     expect.soft(heard()).toEqual([cut,cut,cut,skin]);
+     97|     expect.soft(events).toContain("temper.donnie.2");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  |unit| tests/B15613/mullet.test.ts > one sweep, two fresh passes and a revisit; yaw -1.4
+ FAIL  |unit| tests/B15613/mullet.test.ts > one sweep, two fresh passes and a revisit; yaw 1.4
+AssertionError: expected [ 'use.clippers.mullet.donnie', …(3) ] to deeply equal [ 'use.clippers.mullet.donnie', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "use.clippers.mullet.donnie",
+-   "use.clippers.mullet.donnie",
+-   "use.clippers.mullet.donnie",
++   "use.clippers.skin.donnie",
++   "use.clippers.skin.donnie",
+    "use.clippers.skin.donnie",
+  ]
+
+ ❯ tests/B15613/mullet.test.ts:96:26
+     94|     console.log({ yaw, masks, events, ids, loops: audio("clip.cut"), b…
+     95|     expect.soft(masks).toEqual([yaw < 0 ? 2 : 4,6,7]);
+     96|     expect.soft(heard()).toEqual([cut,cut,cut,skin]);
+       |                          ^
+     97|     expect.soft(events).toContain("temper.donnie.2");
+     98|     expect.soft(ids).toEqual(["G5.03","G5.r01","G5.04"]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  |unit| tests/B15613/mullet.test.ts > one sweep, two fresh passes and a revisit; yaw -1.4
+ FAIL  |unit| tests/B15613/mullet.test.ts > one sweep, two fresh passes and a revisit; yaw 1.4
+AssertionError: expected [ 'play', 'stop' ] to deeply equal [ Array(6) ]
+
+- Expected
++ Received
+
+  [
+    "play",
+    "stop",
+-   "play",
+-   "stop",
+-   "play",
+-   "stop",
+  ]
+
+ ❯ tests/B15613/mullet.test.ts:99:36
+     97|     expect.soft(events).toContain("temper.donnie.2");
+     98|     expect.soft(ids).toEqual(["G5.03","G5.r01","G5.04"]);
+     99|     expect.soft(audio("clip.cut")).toEqual(["play","stop","play","stop…
+       |                                    ^
+    100|     expect(audio("clip.buzz")).toEqual(["play"]);
+    101|     expect(e.recovery.room.clippersRunning).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  |unit| tests/B15613/mullet.test.ts > one sweep, two fresh passes and a revisit; yaw 1.4
+AssertionError: expected [ 7, 7, 7 ] to deeply equal [ 4, 6, 7 ]
+
+- Expected
++ Received
+
+  [
+-   4,
+-   6,
++   7,
++   7,
+    7,
+  ]
+
+ ❯ tests/B15613/mullet.test.ts:95:24
+     93|     const ids = talk.ids().filter(id => ["G5.03","G5.r01","G5.04"].inc…
+     94|     console.log({ yaw, masks, events, ids, loops: audio("clip.cut"), b…
+     95|     expect.soft(masks).toEqual([yaw < 0 ? 2 : 4,6,7]);
+       |                        ^
+     96|     expect.soft(heard()).toEqual([cut,cut,cut,skin]);
+     97|     expect.soft(events).toContain("temper.donnie.2");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  |unit| tests/B15613/mullet.test.ts > physical centre, same-site skin, independent mustache, tonic, new night
+AssertionError: expected 7 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 7
+
+ ❯ tests/B15613/mullet.test.ts:132:34
+    130|   leave(); step([0,-.06,.12]);
+    131|   expect(w.shop.hair.donnieMustacheWhole).toBe(false);
+    132|   expect.soft(read(w.shop.hair)).toBe(1);
+       |                                  ^
+    133|   leave(); step(at(.08));
+    134|   expect.soft(read(w.shop.hair)).toBe(5);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  |unit| tests/B15613/mullet.test.ts > physical centre, same-site skin, independent mustache, tonic, new night
+AssertionError: expected 7 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ 7
+
+ ❯ tests/B15613/mullet.test.ts:134:34
+    132|   expect.soft(read(w.shop.hair)).toBe(1);
+    133|   leave(); step(at(.08));
+    134|   expect.soft(read(w.shop.hair)).toBe(5);
+       |                                  ^
+    135|   expect(w.shop.hair.donnieMustacheWhole).toBe(false);
+    136|   leave(); step(undefined, undefined, true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  |unit| tests/B15613/mullet.test.ts > physical centre, same-site skin, independent mustache, tonic, new night
+AssertionError: expected 7 to be 4 // Object.is equality
+
+- Expected
++ Received
+
+- 4
++ 7
+
+ ❯ tests/B15613/mullet.test.ts:139:34
+    137|   expect(w.shop.hair).toStrictEqual(whole);
+    138|   leave(); step(at(.08));
+    139|   expect.soft(read(w.shop.hair)).toBe(4);
+       |                                  ^
+    140|   e.onNewNight(); e.syncWorld(w);
+    141|   expect(w.shop.hair).toStrictEqual(whole);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  |unit| tests/B15613/mullet.test.ts > same-night save round trip, legacy whole cut, stale and malformed data
+AssertionError: expected { salBald: true, …(5) } to strictly equal { salBald: true, …(6) }
+
+- Expected
++ Received
+
+@@ -1,8 +1,7 @@
+  {
+-   "donnieMulletCut": true,
+-   "donnieMulletMask": 2,
++   "donnieMulletCut": false,
+    "donnieMustacheWhole": true,
+    "salBald": true,
+    "salNewHairCut": false,
+    "salSidesCut": false,
+    "vinceHairCut": false,
+
+ ❯ tests/B15613/mullet.test.ts:160:25
+    158|   const restored = restore(json);
+    159|   console.log({ saved: JSON.parse(json).hair, restored });
+    160|   expect.soft(restored).toStrictEqual({ ...whole, donnieMulletCut: tru…
+       |                         ^
+    161|   expect(restore(old)).toStrictEqual(whole);
+    162|   for (const bad of [-1,0,8,2.2,Infinity,NaN,"4",true,null]) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+ FAIL  |unit| tests/B15613/mullet.test.ts > same-night save round trip, legacy whole cut, stale and malformed data
+AssertionError: expected +0 to be 7 // Object.is equality
+
+- Expected
++ Received
+
+- 7
++ 0
+
+ ❯ tests/B15613/mullet.test.ts:166:38
+    164|   }
+    165|   const legacy = { ...old, hair: { ...old.hair, donnieMulletCut: true …
+    166|   expect.soft(read(restore(legacy))).toBe(7);
+       |                                      ^
+    167|   const direct = () => fresh.useItem({ item: "clippers", kind: "cut", …
+    168|   expect.soft(direct()).toBe(skin);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
+
+ FAIL  |unit| tests/B15613/mullet.test.ts > same-night save round trip, legacy whole cut, stale and malformed data
+AssertionError: expected 'use.clippers.mullet.donnie' to be 'use.clippers.skin.donnie' // Object.is equality
+
+Expected: "use.clippers.skin.donnie"
+Received: "use.clippers.mullet.donnie"
+
+ ❯ tests/B15613/mullet.test.ts:168:25
+    166|   expect.soft(read(restore(legacy))).toBe(7);
+    167|   const direct = () => fresh.useItem({ item: "clippers", kind: "cut", …
+    168|   expect.soft(direct()).toBe(skin);
+       |                         ^
+    169|   fresh.useItem({ item: "tonic", kind: "shake_on_man", man: "Donnie" }…
+    170|   expect(fresh.exportMemory().hair).toStrictEqual(old.hair);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯
+
+ FAIL  |unit| tests/B15613/mullet.test.ts > same-night save round trip, legacy whole cut, stale and malformed data
+AssertionError: expected +0 to be 7 // Object.is equality
+
+- Expected
++ Received
+
+- 7
++ 0
+
+ ❯ tests/B15613/mullet.test.ts:174:69
+    172|   fresh.syncWorld(w);
+    173|   expect(w.shop.hair).toStrictEqual({ ...whole, donnieMulletCut: true …
+    174|   expect.soft(read(restore(writeShopMemory(fresh.exportMemory())))).to…
+       |                                                                     ^
+    175|   fresh.onNewNight();
+    176|   expect(fresh.exportMemory().hair).toStrictEqual(old.hair);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯
+
+ FAIL  |unit| tests/B15613/mullet.test.ts > rough: each spatial pass moves only its own original Tripo vertices; exact restore
+ FAIL  |unit| tests/B15613/mullet.test.ts > film: each spatial pass moves only its own original Tripo vertices; exact restore
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/B15613/mullet.test.ts:220:97
+    218|     console.log({ tier, points: pos.count, results });
+    219|     expect(snapshot().every((v,i) => v === original[i])).toBe(true);
+    220|     expect(results.every(r => r.wrote && r.eligible > 0 && r.moved ===…
+       |                                                                                                 ^
+    221|     shop.dispose();
+    222|   }, 30000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/15]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  6 failed | 47 passed (53)
+   Start at  05:18:26
+   Duration  14.92s (transform 3.49s, setup 0ms, import 6.01s, tests 8.26s, environment 0ms)
