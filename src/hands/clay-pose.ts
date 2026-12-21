@@ -711,10 +711,11 @@ export function poseClayHand(
     // a forearm given is the whole sleeve's line, straight to its end, as a study asks for it; left out, the sleeve is
     // aimed at the solved elbow and the upper-arm piece is turned there toward the shoulder (ruling B732, 3)
     // Sanitizing the current root must preserve the same per-world lean marker as its history.
-    const arm = whole ? null : armAimDrawn(side, {
+    const posedWrist: ArmPose = {
       p: [root.position.x, root.position.y, root.position.z], q: [safeQ[0], safeQ[1], safeQ[2], safeQ[3]],
       lean: wrist?.lean, withHead: wrist?.withHead,
-    }, before);
+    };
+    const arm = whole ? null : armAimDrawn(side, posedWrist, before);
     if (arm) forearm = arm.forearm;
     const put = (part: { bone: THREE.Bone; restQ: THREE.Quaternion; restP: THREE.Vector3 } | undefined, pose: Pose | undefined) => {
       if (!part) return;
@@ -727,7 +728,7 @@ export function poseClayHand(
     put(rig.upperArm, arm ? arm.upper : forearm);
     // the cuff's band hangs on the forearm's bone, ridden back up it by how far the watch is turned to the eyes
     if (rig.cuff) {
-      const up = side === "left" ? cuffRide({ p: [root.position.x, root.position.y, root.position.z], q: [safeQ[0], safeQ[1], safeQ[2], safeQ[3]] }, undefined, forearm) : 0;
+      const up = side === "left" ? cuffRide(posedWrist, undefined, forearm) : 0;
       rig.cuff.bone.position.copy(rig.cuff.up).multiplyScalar(up);
     }
   }

@@ -55,15 +55,19 @@ export const watchSeat = (wrist: Pose, c: ShowcaseConfig = config): Pose => {
 
 /**
  * How far the cuff's band has ridden back up the left forearm for this wrist's pose, metres (sleeve.ts, CUFF): 0
- * unless the watch's face is turned to the seat's eyes and brought near them, CUFF.rideM with it full to them (the
+ * unless the watch's face is turned to the viewer and brought near them, CUFF.rideM with it full to them (the
  * reading pose). It is read off the pose alone, so a still is the same picture however its tick was reached.
  * `forearm`: the sleeve's line when the caller has it already.
  */
-export const cuffRide = (wrist: Pose, c: ShowcaseConfig = config, forearm?: Pose): number => {
+export const cuffRide = (wrist: ArmPose, c: ShowcaseConfig = config, forearm?: Pose): number => {
   const arm = forearm ?? sleeveAim("left", wrist, c);
   const at = add(wrist.p, rot(wrist.q, add(arm.p, rot(arm.q, WATCH_SEAT.atM))));
   const out = rot(wrist.q, rot(arm.q, [0, 1, 0]));
-  const eyes: Vec3 = [0, c.seat.eyeHeightM, shoulderOf("left", c)[2]];
+  // The presented arm already carries headLean relative to the seated eyes.
+  // Use the same viewer for the cuff; desktop and unmarked poses stay seated.
+  const seated: Vec3 = [0, c.seat.eyeHeightM, shoulderOf("left", c)[2]];
+  const lean = wrist.lean;
+  const eyes = wrist.withHead === true && lean?.length === 3 && lean.every(Number.isFinite) ? add(seated, lean) : seated;
   const to: Vec3 = [eyes[0] - at[0], eyes[1] - at[1], eyes[2] - at[2]];
   const far = Math.hypot(to[0], to[1], to[2]);
   if (!(far > 1e-6)) return 0;
