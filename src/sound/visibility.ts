@@ -1,6 +1,7 @@
 import type { AudioLike } from "./audio-types";
 
-// One live page, one audio clock. Never stop/rebuild a source or ask the player to start twice.
+// One live page, one audio clock. A denied Sit needs the player (including its master);
+// a return from our own pause only needs the audio clock.
 // The page supplies visibility only for a seated desktop game (not capture or a headset session).
 export const soundVisibility = (active: () => AudioLike | null) => {
   const done = Promise.resolve(true);
@@ -8,12 +9,24 @@ export const soundVisibility = (active: () => AudioLike | null) => {
   let ours = false;
   let starting: Promise<boolean> | null = null;
   let moving: Promise<boolean> | null = null;
+  let denied: (() => Promise<void>) | null = null;
+
+  // Native calls cannot be cancelled. Never let an old visit clear a newer
+  // promise. Reconcile only a change we made on this very same live clock.
+  const stale = (audio: AudioLike | null, pause: boolean) => {
+    if (!audio || active() !== audio) return;
+    if (pause && audio.state === "suspended") ours = true;
+    else if (pause || !hidden || audio.state !== "running") return;
+    if (!moving && !starting) void sync();
+  };
 
   const sync = (): Promise<boolean> => {
     if (moving) return moving;
     const audio = active();
-    if (!audio || (!hidden && !ours)) return done;
+    if (!audio) return done;
     if (starting) return starting;
+    if (!hidden && denied) return Promise.resolve(false);
+    if (!hidden && !ours) return done;
     if (hidden && audio.state !== "running") return done;
     if (!hidden && audio.state === "running") {
       ours = false;
@@ -23,6 +36,10 @@ export const soundVisibility = (active: () => AudioLike | null) => {
 
     const pause = hidden;
     const finish = (ok: boolean): boolean | Promise<boolean> => {
+      if (moving !== mine) {
+        if (ok) stale(audio, pause);
+        return true;
+      }
       moving = null;
       if (!active()) return true;
       if (ok) ours = pause;
@@ -30,34 +47,57 @@ export const soundVisibility = (active: () => AudioLike | null) => {
       // later visible press; do not spin, and do not hold a user gesture behind a timer.
       return hidden === pause ? ok : sync();
     };
+    let mine: Promise<boolean>;
     try {
       const change = pause ? audio.suspend() : audio.resume();
-      moving = change.then(() => finish(true), () => finish(false));
+      mine = change.then(() => finish(true), () => finish(false));
+      moving = mine;
       return moving;
     } catch {
       return Promise.resolve(false);
     }
   };
 
-  return {
-    // A tab can disappear between the initial user gesture and its asynchronous resume.
-    start(resume: Promise<void>) {
-      const finish = (ok: boolean) => {
-        if (starting !== mine) return true;
-        starting = null;
-        return ok ? sync() : false;
-      };
-      const mine: Promise<boolean> = resume.then(() => finish(true), () => finish(false));
-      starting = mine;
-    },
-    leave() {
+  const begin = (resume: () => Promise<void>): Promise<boolean> => {
+    const audio = active();
+    denied = null;
+    const finish = (ok: boolean): boolean | Promise<boolean> => {
+      if (starting !== mine) {
+        if (ok) stale(audio, false);
+        return true;
+      }
       starting = null;
-      hidden = ours = false;
-    },
-    visibility(hide: boolean): Promise<boolean> {
-      if (!active()) return done;
-      hidden = hide;
+      if (!ok) {
+        denied = resume;
+        return false;
+      }
       return sync();
+    };
+    const mine: Promise<boolean> = resume().then(() => finish(true), () => finish(false));
+    starting = mine;
+    return mine;
+  };
+
+  const leave = () => {
+    moving = starting = denied = null;
+    hidden = ours = false;
+  };
+  const visibility = (hide: boolean) => {
+    if (!active()) return done;
+    hidden = hide;
+    return sync();
+  };
+  // Only the seat's trusted press handler calls this, still inside the gesture.
+  const retryStart = () => {
+    if (!active() || hidden) return done;
+    return denied ? begin(denied) : sync();
+  };
+  return {
+    start(resume: () => Promise<void>) {
+      leave();
+      void begin(resume);
     },
+    leave,
+    visibility: Object.assign(visibility, { retryStart }),
   };
 };

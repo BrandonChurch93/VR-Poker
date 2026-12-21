@@ -544,6 +544,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
   };
 
   let running = false;
+  let visit = 0;
   const reach = liveReach();
   // Started here, once everything it reads is made. It never rejects.
   const limiterReady: Promise<void> = loadLimiter();
@@ -1140,14 +1141,18 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     tableFirst,
     /** "Sit down" was pressed: from the press itself. Until now the page was silent. */
     async resume() {
+      const mine = ++visit;
       // A limiter that loaded during a night is joined now, while the master is shut.
       if (!running && limiter.state === "late") joinLimiter();
       running = true;
       if (audio.state !== "running") await audio.resume();
+      // A native completion can outlive both leaving and the next Sit.
+      if (mine !== visit) return;
       ramp(master.gain, masterLevel, TUNING.bedFadeSeconds);
     },
     /** The night is over or the player left: the master closes over a short fade and every sound ends with it. */
     standUp() {
+      visit++;
       running = false;
       reach.leave();
       ramp(master.gain, 0, TUNING.stopFadeSeconds);
