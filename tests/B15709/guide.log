@@ -1,0 +1,11 @@
+2026-12-21T06:00:01,229730273+00:00
+ac472c75be7dd0dae8097ffdd5e9e76a0b6ff706
+free bytes 5796216832, copy checks 15
+opened {"width":821,"height":480,"text":"The first welcome takes about a minute of game time. It may take longer on slower devices. Once seated, press backquote (`, left of 1 on a US keyboard) to show whose turn it is, your cards, the pot and your marks below the table. Wait for “You: ante”, then tap A once to pay 1 stack ($10). Press backquote again to hide the panel.","visible":true,"key":"A","action":"Pay the ante or call. Put down held cash on your side and let any partial payment settle first. Missing cash? Look away from it and your pile. If it returns, retry A only on your turn.","rowVisible":true,"fits":true,"scroll":0,"lobby":"first","engine":false}
+scrolled 821 40 A true true
+PASS 821 480 Escape restored focus, no engine or page errors
+opened {"width":1280,"height":720,"text":"The first welcome takes about a minute of game time. It may take longer on slower devices. Once seated, press backquote (`, left of 1 on a US keyboard) to show whose turn it is, your cards, the pot and your marks below the table. Wait for “You: ante”, then tap A once to pay 1 stack ($10). Press backquote again to hide the panel.","visible":true,"key":"A","action":"Pay the ante or call. Put down held cash on your side and let any partial payment settle first. Missing cash? Look away from it and your pile. If it returns, retry A only on your turn.","rowVisible":true,"fits":true,"scroll":0,"lobby":"first","engine":false}
+scrolled 1280 40 A true true
+PASS 1280 720 Escape restored focus, no engine or page errors
+2026-12-21T06:00:06,099141720+00:00
+exit=0
