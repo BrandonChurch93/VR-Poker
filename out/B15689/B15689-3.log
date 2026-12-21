@@ -1,0 +1,57 @@
+344d941c32d230fe57bb2504f2003d581522bb17
+a38aa80d2216b74540d4b6e294a383de46531ecb
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8199008256 17928794112  32% /
+15 MANIFEST.sha256
+245e4c14b179037f6ba19d39c5f1621db4283e3cee839e4d31c2a5bc518c9d4e  tests/B15689/neck.test.ts
+5c3171856d09ef6fe0bc9df5f26232c3e0b2b55a466601bcd80c44b5c827ca05  src/scenes/table/pour.ts
+Mon Dec 21 05:55:35 UTC 2026
+timeout 90 npm test -- --maxWorkers=1 tests/B15689/neck.test.ts
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 tests/B15689/neck.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/b15677[39m
+
+[90mstdout[2m | tests/B15689/neck.test.ts[2m > [22m[2mkeeps paid whiskey through the whole hold and meters the very first return tick
+[22m[39mwhiskey request {
+  since: [33m1391[39m,
+  before: [33m0.5179999999999998[39m,
+  behind: [33m0.5179999999999998[39m,
+  fill: [33m0[39m,
+  tilt: [33m1.7274878457869938[39m,
+  kept: [
+    {
+      id: [32m'bought.1'[39m,
+      man: [32m'Vince'[39m,
+      since: [33m1391[39m,
+      away: [33mfalse[39m,
+      source: [36m[Array][39m,
+      p: [36m[Array][39m,
+      slot: [33m0[39m
+    }
+  ],
+  paid: [ [32m'whiskey_bottle'[39m ]
+}
+whiskey return {
+  atReturn: [33m5145[39m,
+  away: [33m3753[39m,
+  hidden: [33m0.5179999999999998[39m,
+  mismatch: [33m-1[39m,
+  after: [33m0.5169999999999998[39m,
+  flow: [33m0.0010000000000000009[39m,
+  landed: [33m0.001[39m,
+  caught: [33m0[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15689/neck.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 13419[2mms[22m[39m
+   [33m[2m✓[22m[39m keeps paid whiskey through the whole hold and meters the very first return tick [33m 13408[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m16 passed[39m[22m[90m (16)[39m
+[2m   Start at [22m 05:55:37
+[2m   Duration [22m 17.36s[2m (transform 3.02s, setup 0ms, import 3.77s, tests 13.42s, environment 0ms)[22m
+
+exit=0
+Mon Dec 21 05:55:54 UTC 2026
