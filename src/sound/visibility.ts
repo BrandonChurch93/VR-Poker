@@ -127,6 +127,7 @@ export const soundVisibility = (active: () => AudioLike | null) => {
       void begin(resume, retry);
     },
     leave,
+    ownsPause: () => ours,
     visibility: Object.assign(visibility, { retryStart, needsGesture }),
   };
 };

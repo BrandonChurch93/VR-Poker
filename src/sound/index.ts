@@ -216,7 +216,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
           }
         }
         // Made at load, and silent: its master level is 0 and the context is not resumed before the press.
-        player = createPlayer({ audio: context, loader, config: c, clock });
+        player = createPlayer({ audio: context, loader, config: c, clock, ownsPause: visibility.ownsPause });
         if (!prepareOptions?.deferLoad) loader.begin();
       }
       return start;
