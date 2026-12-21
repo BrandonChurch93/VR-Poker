@@ -1,0 +1,27 @@
+B16081 proof #1 estimate 45s limit 90s
+Mon Dec 21 09:33:45 UTC 2026
+16eab2fc6cf46bfbc5eb47615a04605a3ca92485
+5ca14a9a225317f5ee9ebfea832f401e537fb703
+?? tests/B16063/paid-place.test.ts
+6005f57d1a30297c25b65cc32f52d901c99162203868d2781d5d89f9d1a8d9b9  tests/B16081/spatial.mjs
+15
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9714847744 16412954624  38% /
+  PID  PGID COMMAND
+ 1005  1004 bash
++ exec node tests/B16081/spatial.mjs ../cashV/tests/B16063
+{"controlledSeatNotVisit":[0,1.2,0.8999999999999999],"originalTick":12120,"rows":[{"tick":0,"action":"play","id":"money.push","kind":"sound","at":[0,0.74,0.39999999999999997],"source":"seat:You","gain":0.390801,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0},{"tick":0,"action":"play","id":"money.push","kind":"sound","at":[-0.0038287750000000013,0.776,0.0568676],"source":"seat:You","gain":0.390801,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"digest":"af708abae0124911ff3648acda1faa21126d995cd50fbbd1c87d616f29d04185","RATE":48000,"samples":38880,"totalSeconds":2,"referenceM":1}
+{"graph":{"at":[0,0.74,0.39999999999999997],"model":"HRTF","distance":"inverse","ref":1,"rolloff":1,"heardFrom":[0,1.2,0.8999999999999999]}}
+{"graph":{"at":[-0.0038287750000000013,0.776,0.0568676],"model":"HRTF","distance":"inverse","ref":1,"rolloff":1,"heardFrom":[0,1.2,0.8999999999999999]}}
+{"reverb":false,"at":[0,0.74,0.39999999999999997],"gRemoved":8.42696267716767,"before":{"lufs":-44.11,"truePeakDb":-19.52},"check":{"lufs":-44.10832498089275,"truePeakDb":-19.52342133533702},"place":{"left":0.7071067811865476,"right":0.7071067811865475,"distanceM":0.6794115100585211,"fall":1},"rms":[0.0021756288145893185,0.0021756288145893185],"dBFS":[-53.24830395821226,-53.24830395821226],"leftOverRightDb":0}
+{"reverb":false,"at":[-0.0038287750000000013,0.776,0.0568676],"gRemoved":8.397067423807224,"before":{"lufs":-44.11,"truePeakDb":-19.49},"check":{"lufs":-44.108324988468034,"truePeakDb":-19.492552682176346},"place":{"left":0.7096242169112132,"right":0.7045803508281702,"distanceM":0.9437493859323884,"fall":1},"rms":[0.0021833744685065166,0.0021678554817961184],"dBFS":[-53.21743544927115,-53.27939346066628],"leftOverRightDb":0.06195801139513228}
+{"reverb":false,"differenceRms":[0.00000774565391789966,0.000007773332793915064],"changeDb":[0.03086850894111183,-0.031089502454019348]}
+{"reverb":true,"at":[0,0.74,0.39999999999999997],"gRemoved":8.333180314375777,"before":{"lufs":-44.04,"truePeakDb":-19.43},"check":{"lufs":-44.04073819887957,"truePeakDb":-19.426215770190403},"place":{"left":0.7071067811865476,"right":0.7071067811865475,"distanceM":0.6794115100585211,"fall":1},"rms":[0.0022031285355973242,0.0021869948233795154],"dBFS":[-53.139203287377626,-53.20304489873855],"leftOverRightDb":0.06384161136091962}
+{"reverb":true,"at":[-0.0038287750000000013,0.776,0.0568676],"gRemoved":8.303945603546397,"before":{"lufs":-44.04,"truePeakDb":-19.4},"check":{"lufs":-44.040660100660126,"truePeakDb":-19.395689856613135},"place":{"left":0.7096242169112132,"right":0.7045803508281702,"distanceM":0.9437493859323884,"fall":1},"rms":[0.0022108442976150537,0.0021792507023621847],"dBFS":[-53.1088368451032,-53.23385610742438],"leftOverRightDb":0.1250192623211828}
+{"reverb":true,"differenceRms":[0.000007745655260029135,0.000007773333051710398],"changeDb":[0.030366442274425805,-0.030811208685837248]}
+
+real	0m2.906s
+user	0m3.996s
+sys	0m0.542s
+rc=0
+Mon Dec 21 09:33:48 UTC 2026
