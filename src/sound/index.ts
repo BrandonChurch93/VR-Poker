@@ -240,11 +240,13 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     // the fixed goodbye sequence already speaking. Nothing survives a draw.
     const farewell: string[] | null = sat && world.mode === "live" && world.game?.view?.nightOver ? [] : null;
     const resident: string[] = [];
+    let shuffles = 0;
     const wanted = pageWants(world, { fileState: (id) => held.fileState(id), clock, config: c, linesSetOff, soundsWanted,
       pendingSound: live ? id => resident.push(id) : undefined,
       pendingLine: live ? id => {
         if (isMenuReply(id)) menu.add(id);
-        if (id.startsWith("A2.")) resident.push(id);
+        if (id.startsWith("A2.")) resident.splice(shuffles++, 0, id);
+        else if (id.startsWith("A6.") && held.fileState(id) === "waiting") resident.push(id);
       } : farewell ? id => {
         if (id === "E9.03" || id === "E9.04" || id === "E9.05") farewell.push(id);
       } : undefined });
@@ -262,7 +264,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
       // The transfer can finish between draws with no change in the shop.
       if (paid.size || menu.size) held.readPaidReply();
       // pageWants visits speech before gestures. Offer the resident-only slot
-      // to shuffle calls first, then waiting gestures, after paid replies.
+      // to shuffles, then chosen poker calls, then gestures, after paid replies.
       if (resident.length) held.readFarewell(resident);
     }
     if (wanted.length) loader.want(wanted);
