@@ -49,8 +49,10 @@ export const OWN_POSE: Readonly<
     pivotLocalM: [-0.012004, -0.001939, 0.006899],
   },
   Vince: {
-    offsetM: [-0.007636, -0.000299, -0.004902],
-    turnZRad: (9.5 * Math.PI) / 180,
+    // B16906: seat the shaft between the two showing rims on both
+    // Tripo tiers. The taper below affects only the buried end.
+    offsetM: [-0.01127877, 0.00507154, -0.00847189],
+    turnZRad: (9.394074 * Math.PI) / 180,
     taperInner: {
       axis: [0.6061, -0.5150, 0.6061],
       tipScale: 1.05 / 1.80,
@@ -128,6 +130,22 @@ export const rideOf = (
     x += w * m[0]!;
     y += w * m[1]!;
     z += w * m[2]!;
+  }
+  // Vince's pick alone. The file's additive lip ride was fitted to an
+  // unstretched jaw. On the wide laugh its end runs through the upper
+  // teeth, then out into the opening. Release the pinch as the corners
+  // spread and roll onto the lower lip along a quadratic arc. These are
+  // head-local corrections to the existing ride, not new face weights.
+  if (rideM.vince_toothpickBite) {
+    const jaw = Math.min(1, Math.max(0, shapes.jawOpen ?? 0));
+    const stretch = Math.min(shapes.mouthStretchLeft ?? 0, shapes.mouthStretchRight ?? 0);
+    const t = Math.max(0, Math.min(1, stretch / 0.45));
+    const release = Math.min(1, t * 10);
+    const bow = 4 * t * (1 - t);
+    const held = jaw * (1 - release);
+    x += -0.00011046 * held + release * (0.00490224 + 0.00201118 * t + 0.00134665 * bow);
+    y +=  0.00037088 * held + release * (-0.00835905 - 0.00601073 * t - 0.00255192 * bow);
+    z +=  0.00029111 * held + release * (0.00629032 - 0.01189579 * t + 0.00028649 * bow);
   }
   return [x, y, z];
 };
