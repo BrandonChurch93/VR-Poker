@@ -1,0 +1,22 @@
+Before 11821359104 2026-12-21 09:51:39.767267+00:00 group 24907 60/120s
+
+> vr-poker@0.0.0 test
+> vitest run --project unit tests/B16124/key-origin.test.ts --maxWorkers=1 --retry=0 --no-cache --reporter=verbose
+
+
+ RUN  v4.1.12 /home/user/workspace/keys-Y
+
+stdout | tests/B16124/key-origin.test.ts > characterizes Y's fallback on first-hand desktop payments without a physical offer
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+{"key":"A","keyTick":3569,"stamp":"shortcut:5:1:1:5:ante:a","tick":3569,"published":3570,"e":{"kind":"ante_paid","seat":"You","stacks":1,"dollars":10,"allIn":false,"tick":3569,"hand":1},"moves":[{"do":"push_stacks","stacks":1}],"seen":"","told":0,"early":{"tick":3570,"n":1,"happened":[]},"rule":{"id":"money.push","source":"seat:You","force":0.125},"batch":[{"id":"stack.You.14","before":{"p":[-0.3302847503129393,0.785,0.28601299159331245],"spot":"pile","held":null,"path":false},"atPayment":[-0.3302847503129393,0.785,0.28601299159331245],"path":true,"t0":3570,"from":[-0.3302847503129393,0.785,0.28601299159331245],"start":[-0.3302847503129393,0.785,0.28601299159331245]}],"center":[-0.3302847503129393,0.785,0.28601299159331245],"deltaMm":352.2868921415994,"rows":[{"tick":3569,"action":"play","id":"money.push","kind":"sound","at":[0,0.74,0.39999999999999997],"source":"seat:You","gain":0.143573,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+{"key":"B","keyTick":4368,"stamp":"shortcut:5:1:1:11:turn:b","tick":4368,"published":4369,"e":{"kind":"move","seat":"You","round":"before_draw","move":"raise","stacks":2,"dollars":20,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":"Donnie","foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":4368,"hand":1},"moves":[{"do":"push_stacks","stacks":2}],"seen":"","told":0,"early":{"tick":4369,"n":1,"happened":[]},"rule":{"id":"money.push","source":"seat:You","force":0.25},"batch":[{"id":"stack.You.12","before":{"p":[-0.3297368872706194,0.779,0.2837943616662245],"spot":"pile","held":null,"path":false},"atPayment":[-0.3297368872706194,0.779,0.2837943616662245],"path":true,"t0":4369,"from":[-0.3297368872706194,0.779,0.2837943616662245],"start":[-0.3297368872706194,0.779,0.2837943616662245]},{"id":"stack.You.13","before":{"p":[-0.2701057992400602,0.779,0.34565834179660304],"spot":"pile","held":null,"path":false},"atPayment":[-0.2701057992400602,0.779,0.34565834179660304],"path":true,"t0":4372,"from":[-0.2701057992400602,0.779,0.34565834179660304],"start":[-0.2701057992400602,0.779,0.34565834179660304]}],"center":[-0.2999213432553398,0.779,0.3147263517314138],"deltaMm":314.2378195397904,"rows":[{"tick":4368,"action":"play","id":"money.push","kind":"sound","at":[0,0.74,0.39999999999999997],"source":"seat:You","gain":0.229842,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+{"key":"A","keyTick":4930,"stamp":"shortcut:5:1:1:15:turn:a","tick":4930,"published":4931,"e":{"kind":"move","seat":"You","round":"before_draw","move":"call","stacks":1,"dollars":10,"lastRaiseAllowed":false,"allIn":false,"raisedWhose":null,"foldedWhenCheckWasFree":false,"stacksSlidBack":0,"why":null,"tick":4930,"hand":1},"moves":[{"do":"push_stacks","stacks":1}],"seen":"","told":0,"early":{"tick":4931,"n":1,"happened":[]},"rule":{"id":"money.push","source":"seat:You","force":0.125},"batch":[{"id":"stack.You.10","before":{"p":[-0.3289203580318928,0.773,0.2850106782349148],"spot":"pile","held":null,"path":false},"atPayment":[-0.3289203580318928,0.773,0.2850106782349148],"path":true,"t0":4931,"from":[-0.3289203580318928,0.773,0.2850106782349148],"start":[-0.3289203580318928,0.773,0.2850106782349148]}],"center":[-0.3289203580318928,0.773,0.2850106782349148],"deltaMm":350.0002086396847,"rows":[{"tick":4930,"action":"play","id":"money.push","kind":"sound","at":[0,0.74,0.39999999999999997],"source":"seat:You","gain":0.175125,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}]}
+
+ ✓ |unit| tests/B16124/key-origin.test.ts > characterizes Y's fallback on first-hand desktop payments without a physical offer 9090ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:51:42
+   Duration  13.15s (transform 3.12s, setup 0ms, import 3.89s, tests 9.09s, environment 0ms)
+
+After 11821359104 wall 15.60974866000015 exit 0
