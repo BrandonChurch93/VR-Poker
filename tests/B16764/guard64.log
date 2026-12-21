@@ -1,0 +1,71 @@
+2026-12-21T09:56:20,551339609-07:00
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10306830336 15820972032  40% /
+c8fb65b5cbd8d41a52350034afdc02fa7865448e
+983b64dcc22d7e2b5a65860b61fa6acdfd94b4bc
+v20.20.2
+37c2ac925209a4e1b25285941d293107ae62169ddab06e2b0d6ae7316add4abb  tests/shop.rocketrelease.test.ts
+eda037009aadb330689a087a97b6d6ce38c4c799b5f9fe73401d9884779139bc  tests/B16691/contacts.test.ts
+9237237a0b6a39aeb920810aa71f30e235d488581af5152f661c6fe963c26ce1  src/hands/system.ts
+fd699ae6182e8ada17831e6b342b3c5a0ed30872f51a9e20ad19c041218b15c1  src/hands/state.ts
++ node_modules/.bin/vitest run --project unit tests/shop.rocketrelease.test.ts tests/B16691/contacts.test.ts --maxWorkers=1 --retry=0 --no-color --reporter verbose
+
+ RUN  v4.1.12 /home/user/workspace/rocket64
+
+stdout | tests/B16691/contacts.test.ts > moves a resting wrist out of Sal's rising head even when a distant die offsets the old key
+{
+  skip: false,
+  skipped: false,
+  gap: 0.19030000000000014,
+  oldKey: 246.29900555008888,
+  dx: -0.01774740434692189
+}
+{
+  skip: true,
+  skipped: false,
+  gap: 0.19030000000000014,
+  oldKey: 246.29900555008888,
+  dx: -0.01774740434692189
+}
+
+ ✓ |unit| tests/B16691/contacts.test.ts > moves a resting wrist out of Sal's rising head even when a distant die offsets the old key 178ms
+ ✓ |unit| tests/B16691/contacts.test.ts > separates unchanged dice from moving solids and unchanged solids from moved, waking or settling dice 9ms
+ ✓ |unit| tests/B16691/contacts.test.ts > restores from JSON without a side cache; missing legacy die data costs one full step 8ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/shop.rocketrelease.test.ts [ tests/shop.rocketrelease.test.ts ]
+Error: Cannot find module '../../audio/FORMAT.json' imported from /home/user/workspace/rocket64/src/sound/index.ts
+ ❯ src/sound/index.ts:21:1
+     19| //   3. `system` is registered in the slot "sound". Its draw plays the…
+     20| //   4. `?stats=1` and the text of `?mode=probe` show sound.statsLine(…
+     21| import format from "../../audio/FORMAT.json";
+       | ^
+     22| import { clockNumbers, config as theConfig } from "../core/config";
+     23| import type { AudioPackNotice } from "../core/packs";
+ ❯ src/talk/system.ts:11:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 passed (3)
+   Start at  09:56:22
+   Duration  4.16s (transform 2.53s, setup 0ms, import 496ms, tests 197ms, environment 0ms)
+
++ v=1
++ date -Ins
+2026-12-21T09:56:26,815998224-07:00
++ df -B1 .
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10306842624 15820959744  40% /
++ node_modules/.bin/tsc --noEmit
+src/sound/index.ts(21,20): error TS2307: Cannot find module '../../audio/FORMAT.json' or its corresponding type declarations.
++ t=1
++ date -Ins
+2026-12-21T09:56:29,320328771-07:00
++ echo vitest=1 tsc=1
+vitest=1 tsc=1
++ exit 1

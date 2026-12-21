@@ -1,0 +1,72 @@
+2026-12-21T09:56:43,388211359-07:00
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10306842624 15820959744  40% /
+c8fb65b5cbd8d41a52350034afdc02fa7865448e
+983b64dcc22d7e2b5a65860b61fa6acdfd94b4bc
+v20.20.2
+37c2ac925209a4e1b25285941d293107ae62169ddab06e2b0d6ae7316add4abb  tests/shop.rocketrelease.test.ts
+eda037009aadb330689a087a97b6d6ce38c4c799b5f9fe73401d9884779139bc  tests/B16691/contacts.test.ts
+9237237a0b6a39aeb920810aa71f30e235d488581af5152f661c6fe963c26ce1  src/hands/system.ts
+fd699ae6182e8ada17831e6b342b3c5a0ed30872f51a9e20ad19c041218b15c1  src/hands/state.ts
+8718aad273bbfe60f6bc1868bdc33ca02b998040f47ca76d3429fbbe319eab62  audio/FORMAT.json
+15
++ node_modules/.bin/tsc --noEmit
++ date -Ins
+2026-12-21T09:56:46,388299822-07:00
++ df -B1 .
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 10306850816 15820951552  40% /
++ set +e
++ node_modules/.bin/vitest run --project unit tests/shop.rocketrelease.test.ts tests/B16691/contacts.test.ts --maxWorkers=1 --retry=0 --no-color --reporter verbose
+
+ RUN  v4.1.12 /home/user/workspace/rocket64
+
+stdout | tests/shop.rocketrelease.test.ts > the rocket launched out of a hand: the hand and the thing on the launch's own step (B9158, B9184) > on the step before the launch's the right hand holds the rocket by its own take; at the end of the launch's own step it holds nothing and the thing is away, in no hand, still
+MEASURED the launch's step is tick 1344: at the end of the step before, the right hand holds bought.1, grip one, gripBlend 1, the thing hand, heldBy right; at the end of the launch's step the right hand holds null, grip none, gripBlend 0, the thing away, heldBy null, v [0,0,0], w [0,0,0]; from the launch's step on a hand holds it on 0 of 384 steps
+
+ ✓ |unit| tests/shop.rocketrelease.test.ts > the rocket launched out of a hand: the hand and the thing on the launch's own step (B9158, B9184) > on the step before the launch's the right hand holds the rocket by its own take; at the end of the launch's own step it holds nothing and the thing is away, in no hand, still 4419ms
+stdout | tests/shop.rocketrelease.test.ts > the rocket launched out of a hand: the hand and the thing on the launch's own step (B9158, B9184) > at the end of the launch's own step the hand's memory says the let-go: what it held, on that tick, and nothing of the hold is left in it
+MEASURED the right hand's memory at the end of the step before the launch's: lastHeld null, letGoAt -1, stage 0, thing a pose, thingInHand a pose; at the end of the launch's step (tick 1344): lastHeld bought.1, letGoAt 1344, stage 0, stageSince 1344, thing null, thingInHand null, thingFrom null, twoStage false, wrapped false, levelHeld false
+
+stdout | tests/shop.rocketrelease.test.ts > the rocket launched out of a hand: the hand and the thing on the launch's own step (B9158, B9184) > the same night with no launch is the same night to the step before the launch's: the right hand and its whole memory differ in nothing but the hand's number for the solids around it
+MEASURED at the end of the step before the launch's (tick 1344 and 1344) the right hand and its memory differ between the night with the launch and the night with none in 0 places; in the night with none the hand holds bought.1 and the shop says no launch (the step is the one given)
+
+ ✓ |unit| tests/shop.rocketrelease.test.ts > the rocket launched out of a hand: the hand and the thing on the launch's own step (B9158, B9184) > at the end of the launch's own step the hand's memory says the let-go: what it held, on that tick, and nothing of the hold is left in it 1ms
+ ✓ |unit| tests/shop.rocketrelease.test.ts > the rocket launched out of a hand: the hand and the thing on the launch's own step (B9158, B9184) > the same night with no launch is the same night to the step before the launch's: the right hand and its whole memory differ in nothing but the hand's number for the solids around it 3195ms
+stdout | tests/shop.rocketrelease.test.ts > the rocket launched out of a hand: the hand and the thing on the launch's own step (B9158, B9184) > against the player's own let-go on the tick after: only the release times and contact geometry differ; 60 ticks on Donnie ducks only in the launch night
+MEASURED the shop's let-go on tick 1344 against the player's own on tick 1345: at the end of tick 1345 the right hand and its memory differ in 2 places: more.stageSince: 1344 against 1345; more.letGoAt: 1344 against 1345; 60 ticks on in 3 places: more.stageSince: 1344 against 1345; more.letGoAt: 1344 against 1345; more.seen.solids: 192.9578567228496 against 220.69080862192175
+MEASURED contact geometry at +60, launch and manual release { sum: 192.9578567228496, headY: 0.5181802115319318, dip: 'G4.18' } { sum: 220.69080862192175, headY: 1.2647661741027683, dip: undefined }
+
+ ✓ |unit| tests/shop.rocketrelease.test.ts > the rocket launched out of a hand: the hand and the thing on the launch's own step (B9158, B9184) > against the player's own let-go on the tick after: only the release times and contact geometry differ; 60 ticks on Donnie ducks only in the launch night 3ms
+ ✓ |unit| tests/shop.rocketrelease.test.ts > the rocket launched out of a hand: the hand and the thing on the launch's own step (B9158, B9184) > with matched surroundings, opening by hand one tick apart changes only the two release times 60 ticks on 2802ms
+stdout | tests/B16691/contacts.test.ts > moves a resting wrist out of Sal's rising head even when a distant die offsets the old key
+{
+  skip: false,
+  skipped: false,
+  gap: 0.19030000000000014,
+  oldKey: 246.29900555008888,
+  dx: -0.01774740434692189
+}
+{
+  skip: true,
+  skipped: false,
+  gap: 0.19030000000000014,
+  oldKey: 246.29900555008888,
+  dx: -0.01774740434692189
+}
+
+ ✓ |unit| tests/B16691/contacts.test.ts > moves a resting wrist out of Sal's rising head even when a distant die offsets the old key 61ms
+ ✓ |unit| tests/B16691/contacts.test.ts > separates unchanged dice from moving solids and unchanged solids from moved, waking or settling dice 9ms
+ ✓ |unit| tests/B16691/contacts.test.ts > restores from JSON without a side cache; missing legacy die data costs one full step 6ms
+
+ Test Files  2 passed (2)
+      Tests  8 passed (8)
+   Start at  09:56:48
+   Duration  15.39s (transform 3.26s, setup 0ms, import 4.56s, tests 10.50s, environment 0ms)
+
++ v=0
++ date -Ins
+2026-12-21T09:57:03,987649850-07:00
++ set +x
+vitest=0 tsc=0
+15
