@@ -1,0 +1,85 @@
+2026-12-21T05:41:50,438936066+00:00
+f30f77bcedfb0c04a18869ad5f981188bf02ab6f
+8a6b0070684c03e7ed5c41383b48175e1d385f5243b35634a8cc92f01439795e  tests/B15654/preoffer.test.ts
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        25G  7.8G   17G  32% /
+VRPOKER_REFERENCE_COPY=/home/user/workspace/out/B15654-safe
+862a7e155ab49a70c169ed2262f1b7c2d59941185bee83d1379d0be18fe95f83  out/B15654-safe/MANIFEST.sha256
+16 object hashes and 15 SHA256 checked
+2026-12-21T05:41:50,924877204+00:00
+
+> vr-poker@0.0.0 test
+> vitest run tests/B15654/preoffer.test.ts --no-cache --reporter=verbose --maxWorkers=1 --retry=0
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace[39m
+
+[90mstdout[2m | tests/B15654/preoffer.test.ts
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[90mstdout[2m | tests/B15654/preoffer.test.ts[2m > [22m[2mthe same controller may carry its grip through the offer and release once
+[22m[39mB15654 {"replace":false,"seed":7,"payout":9727,"ended":9864,"taken":9810,"change":9865,"offer":9984,"release":10033,"free":10033,"regrab":-1,"effectiveLosses":0,"intent":10033,"reading":10052,"commit":72,"stake":10124,"kept":-1,"deal":11306,"moves":[[10124,"stake_keys"]],"events":[[9864,"hand_ended"],[9984,"keys_offered"],[10124,"keys_staked"],[10214,"keys_matched"],[10304,"keys_matched"],[10580,"keys_matched"],[11306,"deal_done"]],"matches":[[10214,"Donnie",5],[10304,"Vince",5],[10580,"Sal",5]],"voices":[{"lineId":"B12.04","speaker":"Sal","startTick":9996,"endTick":10099,"level":2},{"lineId":"B12.07","speaker":"Vince","startTick":10144,"endTick":10219,"level":2},{"lineId":"B12.08","speaker":"Donnie","startTick":10231,"endTick":10378,"level":2},{"lineId":"B12.09","speaker":"Sal","startTick":10378,"endTick":10580,"level":2},{"lineId":"B12.10","speaker":"Vince","startTick":10625,"endTick":10736,"level":2}],"observations":[{"label":"H1 payout","tick":9727,"stage":"pot","pending":{"actor":"Sal","what":"end_hand"},"since":9727,"next":9847,"tracked":true,"hold":null,"heldBy":null,"where":"table","asleep":true,"p":[-0.39,0.744,0.2],"beyond":false,"gesture":null,"donnieBusyUntil":9836,"saying":[{"lineId":"B3.01","speaker":"Donnie","startTick":9727,"endTick":9820,"level":2}]},{"label":"hand_ended","tick":9864,"stage":"none","pending":{"actor":"Sal","what":"start_hand"},"since":9864,"next":9984,"tracked":true,"byJoints":false,"hold":"keys","heldBy":"left","where":"hand","asleep":false,"p":[-0.3883168,0.8665171,0.2062014],"beyond":false,"gesture":"left","donnieBusyUntil":null,"saying":[]},{"label":"first closed tick between hands","tick":9865,"stage":"none","pending":{"actor":"Sal","what":"start_hand"},"since":9864,"next":9984,"tracked":true,"byJoints":false,"hold":"keys","heldBy":"left","where":"hand","asleep":false,"p":[-0.3883168,0.8665171,0.2062014],"beyond":false,"gesture":"left","donnieBusyUntil":null,"saying":[]},{"label":"keys_offered","tick":9984,"stage":"keys_offer","pending":{"actor":"You","what":"stake_keys"},"since":9984,"next":11184,"tracked":true,"byJoints":false,"hold":"keys","heldBy":"left","where":"hand","asleep":false,"p":[-0.3883168,0.8665171,0.2062014],"beyond":false,"gesture":"left","donnieBusyUntil":null,"saying":[]},{"label":"before opening","tick":10032,"stage":"keys_offer","pending":{"actor":"You","what":"stake_keys"},"since":9984,"next":11184,"tracked":true,"byJoints":false,"hold":"keys","heldBy":"left","where":"hand","asleep":false,"p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"gesture":"left","donnieBusyUntil":null,"saying":[{"lineId":"B12.04","speaker":"Sal","startTick":9996,"endTick":10099,"level":2}]},{"label":"opened","tick":10033,"stage":"keys_offer","pending":{"actor":"You","what":"stake_keys"},"since":9984,"next":11184,"tracked":true,"hold":null,"heldBy":null,"where":"air","asleep":false,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"gesture":"released","donnieBusyUntil":null,"saying":[{"lineId":"B12.04","speaker":"Sal","startTick":9996,"endTick":10099,"level":2}]},{"label":"keys_staked","tick":10124,"stage":"ante","pending":{"actor":"Donnie","what":"match_keys"},"since":10124,"next":10214,"tracked":true,"hold":null,"heldBy":null,"where":"table","asleep":true,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"gesture":"released","donnieBusyUntil":null,"saying":[]},{"label":"keys_matched","tick":10214,"stage":"ante","pending":{"actor":"Vince","what":"match_keys"},"since":10214,"next":10304,"tracked":true,"hold":null,"heldBy":null,"where":"table","asleep":true,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"gesture":null,"donnieBusyUntil":null,"saying":[{"lineId":"B12.07","speaker":"Vince","startTick":10144,"endTick":10219,"level":2}]},{"label":"first match due","tick":10214,"stage":"ante","pending":{"actor":"Vince","what":"match_keys"},"since":10214,"next":10304,"tracked":true,"hold":null,"heldBy":null,"where":"table","asleep":true,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"gesture":null,"donnieBusyUntil":null,"saying":[{"lineId":"B12.07","speaker":"Vince","startTick":10144,"endTick":10219,"level":2}]},{"label":"quiet window","tick":10233,"stage":"ante","pending":{"actor":"Vince","what":"match_keys"},"since":10214,"next":10304,"tracked":true,"hold":null,"heldBy":null,"where":"table","asleep":true,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"gesture":null,"donnieBusyUntil":10268,"saying":[{"lineId":"B12.08","speaker":"Donnie","startTick":10231,"endTick":10378,"level":2}]},{"label":"keys_matched","tick":10304,"stage":"ante","pending":{"actor":"Sal","what":"match_keys"},"since":10304,"next":10394,"tracked":true,"hold":null,"heldBy":null,"where":"table","asleep":true,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"gesture":null,"donnieBusyUntil":10268,"saying":[{"lineId":"B12.08","speaker":"Donnie","startTick":10231,"endTick":10378,"level":2}]},{"label":"keys_matched","tick":10580,"stage":"ante","pending":{"actor":"Sal","what":"shuffle"},"since":10580,"next":10640,"tracked":true,"hold":null,"heldBy":null,"where":"table","asleep":true,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"gesture":null,"donnieBusyUntil":null,"saying":[]},{"label":"deal_done","tick":11306,"stage":"before_draw","pending":{"actor":"Sal","what":"open_round"},"since":11306,"next":11695,"tracked":true,"hold":null,"heldBy":null,"where":"table","asleep":true,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"gesture":null,"donnieBusyUntil":null,"saying":[]}]}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B15654/preoffer.test.ts[2m > [22mthe same controller may carry its grip through the offer and release once[33m 19561[2mms[22m[39m
+[90mstdout[2m | tests/B15654/preoffer.test.ts[2m > [22m[2mclosed joints arriving between hands cannot inherit the controller's keys wager
+[22m[39mB15654 {"replace":true,"seed":7,"payout":9727,"ended":9864,"taken":9810,"change":9865,"offer":9984,"release":10033,"free":10033,"regrab":-1,"effectiveLosses":0,"intent":10033,"reading":10052,"commit":72,"stake":10124,"kept":-1,"deal":11306,"moves":[[10124,"stake_keys"]],"events":[[9864,"hand_ended"],[9984,"keys_offered"],[10124,"keys_staked"],[10214,"keys_matched"],[10304,"keys_matched"],[10580,"keys_matched"],[11306,"deal_done"]],"matches":[[10214,"Donnie",5],[10304,"Vince",5],[10580,"Sal",5]],"voices":[{"lineId":"B12.04","speaker":"Sal","startTick":9996,"endTick":10099,"level":2},{"lineId":"B12.07","speaker":"Vince","startTick":10144,"endTick":10219,"level":2},{"lineId":"B12.08","speaker":"Donnie","startTick":10231,"endTick":10378,"level":2},{"lineId":"B12.09","speaker":"Sal","startTick":10378,"endTick":10580,"level":2},{"lineId":"B12.10","speaker":"Vince","startTick":10625,"endTick":10736,"level":2}],"observations":[{"label":"H1 payout","tick":9727,"stage":"pot","pending":{"actor":"Sal","what":"end_hand"},"since":9727,"next":9847,"tracked":true,"hold":null,"heldBy":null,"where":"table","asleep":true,"p":[-0.39,0.744,0.2],"beyond":false,"gesture":null,"donnieBusyUntil":9836,"saying":[{"lineId":"B3.01","speaker":"Donnie","startTick":9727,"endTick":9820,"level":2}]},{"label":"hand_ended","tick":9864,"stage":"none","pending":{"actor":"Sal","what":"start_hand"},"since":9864,"next":9984,"tracked":true,"byJoints":false,"hold":"keys","heldBy":"left","where":"hand","asleep":false,"p":[-0.3883168,0.8665171,0.2062014],"beyond":false,"gesture":"left","donnieBusyUntil":null,"saying":[]},{"label":"first closed tick between hands","tick":9865,"stage":"none","pending":{"actor":"Sal","what":"start_hand"},"since":9864,"next":9984,"tracked":true,"byJoints":true,"hold":"keys","heldBy":"left","where":"hand","asleep":false,"p":[-0.3883168,0.8665171,0.2062014],"beyond":false,"gesture":"left","donnieBusyUntil":null,"saying":[]},{"label":"keys_offered","tick":9984,"stage":"keys_offer","pending":{"actor":"You","what":"stake_keys"},"since":9984,"next":11184,"tracked":true,"byJoints":true,"hold":"keys","heldBy":"left","where":"hand","asleep":false,"p":[-0.3883168,0.8665171,0.2062014],"beyond":false,"gesture":"left","donnieBusyUntil":null,"saying":[]},{"label":"before opening","tick":10032,"stage":"keys_offer","pending":{"actor":"You","what":"stake_keys"},"since":9984,"next":11184,"tracked":true,"byJoints":true,"hold":"keys","heldBy":"left","where":"hand","asleep":false,"p":[-0.0014555,0.8965171,0.0462588],"beyond":true,"gesture":"left","donnieBusyUntil":null,"saying":[{"lineId":"B12.04","speaker":"Sal","startTick":9996,"endTick":10099,"level":2}]},{"label":"opened","tick":10033,"stage":"keys_offer","pending":{"actor":"You","what":"stake_keys"},"since":9984,"next":11184,"tracked":true,"hold":null,"heldBy":null,"where":"air","asleep":false,"p":[-0.0014555,0.89447335,0.0462588],"beyond":true,"gesture":"released","donnieBusyUntil":null,"saying":[{"lineId":"B12.04","speaker":"Sal","startTick":9996,"endTick":10099,"level":2}]},{"label":"keys_staked","tick":10124,"stage":"ante","pending":{"actor":"Donnie","what":"match_keys"},"since":10124,"next":10214,"tracked":true,"hold":null,"heldBy":null,"where":"table","asleep":true,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"gesture":"released","donnieBusyUntil":null,"saying":[]},{"label":"keys_matched","tick":10214,"stage":"ante","pending":{"actor":"Vince","what":"match_keys"},"since":10214,"next":10304,"tracked":true,"hold":null,"heldBy":null,"where":"table","asleep":true,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"gesture":null,"donnieBusyUntil":null,"saying":[{"lineId":"B12.07","speaker":"Vince","startTick":10144,"endTick":10219,"level":2}]},{"label":"first match due","tick":10214,"stage":"ante","pending":{"actor":"Vince","what":"match_keys"},"since":10214,"next":10304,"tracked":true,"hold":null,"heldBy":null,"where":"table","asleep":true,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"gesture":null,"donnieBusyUntil":null,"saying":[{"lineId":"B12.07","speaker":"Vince","startTick":10144,"endTick":10219,"level":2}]},{"label":"quiet window","tick":10233,"stage":"ante","pending":{"actor":"Vince","what":"match_keys"},"since":10214,"next":10304,"tracked":true,"hold":null,"heldBy":null,"where":"table","asleep":true,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"gesture":null,"donnieBusyUntil":10268,"saying":[{"lineId":"B12.08","speaker":"Donnie","startTick":10231,"endTick":10378,"level":2}]},{"label":"keys_matched","tick":10304,"stage":"ante","pending":{"actor":"Sal","what":"match_keys"},"since":10304,"next":10394,"tracked":true,"hold":null,"heldBy":null,"where":"table","asleep":true,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"gesture":null,"donnieBusyUntil":10268,"saying":[{"lineId":"B12.08","speaker":"Donnie","startTick":10231,"endTick":10378,"level":2}]},{"label":"keys_matched","tick":10580,"stage":"ante","pending":{"actor":"Sal","what":"shuffle"},"since":10580,"next":10640,"tracked":true,"hold":null,"heldBy":null,"where":"table","asleep":true,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"gesture":null,"donnieBusyUntil":null,"saying":[]},{"label":"deal_done","tick":11306,"stage":"before_draw","pending":{"actor":"Sal","what":"open_round"},"since":11306,"next":11695,"tracked":true,"hold":null,"heldBy":null,"where":"table","asleep":true,"p":[-0.001455499999999999,0.744,0.041733653515625004],"beyond":true,"gesture":null,"donnieBusyUntil":null,"saying":[]}]}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B15654/preoffer.test.ts[2m > [22mclosed joints arriving between hands cannot inherit the controller's keys wager[33m 17463[2mms[22m[39m
+[31m   → replacement reader must not stake an inherited grip
++ actual - expected
+
++ [
++   [
++     10124,
++     'stake_keys'
++   ]
++ ]
+- [][39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B15654/preoffer.test.ts[2m > [22mclosed joints arriving between hands cannot inherit the controller's keys wager
+[31m[1mAssertionError[22m: replacement reader must not stake an inherited grip
++ actual - expected
+
++ [
++   [
++     10124,
++     'stake_keys'
++   ]
++ ]
+- [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   [[39m
+[31m+     10124,[39m
+[31m+     "stake_keys",[39m
+[31m+   ],[39m
+[31m+ ][39m
+
+[36m [2m❯[22m tests/B15654/preoffer.test.ts:[2m173:14[22m[39m
+    [90m171|[39m     [34massert[39m([33m![39mevents[33m.[39m[34msome[39m(([[33m,[39m kind]) [33m=>[39m kind [33m===[39m [32m"move_refused"[39m))[33m;[39m
+    [90m172|[39m     [35mif[39m (replace) {
+    [90m173|[39m       assert.deepEqual(moves, [], "replacement reader must not stake a…
+    [90m   |[39m              [31m^[39m
+    [90m174|[39m       assert.deepEqual([free, effectiveLosses, intent, reading, stake]…
+    [90m175|[39m       assert.deepEqual(quiet, ["keys_offer", { actor: "You", what: "st…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 05:41:53
+[2m   Duration [22m 41.56s[2m (transform 3.49s, setup 0ms, import 4.34s, tests 37.06s, environment 0ms)[22m
+
+exit=1
+2026-12-21T05:42:34,999617865+00:00
+8a6b0070684c03e7ed5c41383b48175e1d385f5243b35634a8cc92f01439795e  tests/B15654/preoffer.test.ts
+## agent/preoffer-b15654...origin/agent/preoffer-b15654
+?? out/B15654-safe/
+?? tests/B15654/proof/diagnostic-2.log
