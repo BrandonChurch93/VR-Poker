@@ -17,9 +17,11 @@
 // beside the first (`data.with` = the first's id, `heldBy` the same hand), goes where the first goes, and is
 // let go on the tick the first is: thrown, both with the hand's speed, the second a little away from the first
 // and with its own spin; set down or sent to a place, the second beside it. A die of another pair is never taken along.
-import type { HandSide, Thing, ThingsSlice, Vec3 } from "../../core/world";
+import type { HandSide, Quat, Thing, ThingsSlice, Vec3 } from "../../core/world";
+import { gripFor, turnInto } from "../../hands/grips";
+import { qConj } from "../../hands/math";
 import { hyp2, hyp3 } from "./hyp";
-import { qAxis, qMul, qTurn, qUnit, yawOf } from "./kinds";
+import { kindOf, qAxis, qMul, qTurn, qUnit, yawOf } from "./kinds";
 import { dieFaceOf, dieSnap } from "./dieface";
 import { groundAt, letFly, sanitizeSpin, wake } from "./things";
 import { freePlaceNear, releaseTo } from "./queries";
@@ -29,7 +31,7 @@ export const DICE = {
   pairNearM: 0.06,
   /** Let go faster than this a die is thrown, metres a second. Slower it is set down. */
   throwSpeed: 0.25,
-  /** The second die is held this far beside the first along the first's own x, metres (16 mm dice, 1 mm apart). */
+  /** Distance along a lateral face normal, metres (16 mm dice, 1 mm apart). */
   besideM: 0.017,
   /** A thrown die is given this much spin for each metre a second of its speed where the hand gave less, radians a second. */
   spinPerMps: 45,
@@ -65,8 +67,30 @@ const mateHeld = (things: ThingsSlice, id: string): Thing | null => {
   return null;
 };
 const QUARTER = qAxis([0, 0, 1], Math.PI / 2);
+// B15011. The authored pinch closes on +/-Y; its X lies across the pads.
+// The nearest equivalent cube turn can put ANY numbered face between the
+// fingers. Convert that lateral axis to the chosen cube frame once at pickup,
+// not from a moving wrist during closure. Keep +X when already lateral;
+// otherwise use the side away from the middle finger, mirrored by hand.
+// Store only a non-default signed axis (2 = +Y, -3 = -Z, etc.) on the mate.
+const lateralFace = (first: Thing, side: HandSide, from: Quat): number => {
+  const half = kindOf("die").size[0] / 2;
+  const shape = { ...first, radius: half, halfHeight: half, flat: false };
+  const grip = gripFor(side, shape);
+  const target = turnInto(shape, from, grip.thingInHand.q, grip.padsAt);
+  const lateral = qTurn(qConj(target), qTurn(grip.thingInHand.q, [side === "right" ? 1 : -1, 0, 0]));
+  // Cube symmetries are signed permutations; only one component is nonzero.
+  if (Math.abs(lateral[0]) > 0.5) return 1;
+  return Math.abs(lateral[1]) > 0.5 ? Math.sign(lateral[1]) * 2 : Math.sign(lateral[2]) * 3;
+};
 const beside = (first: Thing, mate: Thing): void => {
-  const off = qTurn(first.q, [DICE.besideM, 0, 0]);
+  const face = mate.data.besideFace;
+  const local: Vec3 = [DICE.besideM, 0, 0];
+  if (typeof face === "number") {
+    local[0] = 0;
+    local[Math.abs(face) - 1] = Math.sign(face) * DICE.besideM;
+  }
+  const off = qTurn(first.q, local);
   mate.p = [first.p[0] + off[0], first.p[1] + off[1], first.p[2] + off[2]];
   mate.q = qUnit(qMul(first.q, QUARTER));
   mate.v = [0, 0, 0];
@@ -74,15 +98,18 @@ const beside = (first: Thing, mate: Thing): void => {
 };
 
 /** The hand `side` has just taken the die `id`: `mate` (dieMateNear, asked before the take) comes with it. */
-export const takeMateAlong = (things: ThingsSlice, id: string, mate: Thing | null, side: HandSide): void => {
+export const takeMateAlong = (things: ThingsSlice, id: string, mate: Thing | null, side: HandSide, from?: Quat): void => {
   const t = byId(things, id);
   if (!isDie(t) || t.heldBy !== side) return;
-  for (const k of ["face", "restTick", "throwTick", "pairLaunchTick", "thrown", "with"]) delete t.data[k];
+  for (const k of ["face", "restTick", "throwTick", "pairLaunchTick", "thrown", "with", "besideFace"]) delete t.data[k];
   if (!mate || mate.heldBy !== null) return;
   mate.heldBy = side;
   mate.where = "hand";
   mate.data.path = false;
   mate.data.with = id;
+  const face = from ? lateralFace(t, side, from) : 1;
+  if (face === 1) delete mate.data.besideFace;
+  else mate.data.besideFace = face;
   for (const k of ["face", "restTick", "throwTick", "pairLaunchTick", "thrown", "leftTable"]) delete mate.data[k];
   wake(mate);
   beside(t, mate);
@@ -96,6 +123,7 @@ export const carryMate = (things: ThingsSlice, id: string): void => {
   if (!mate) return;
   if (mate.heldBy !== t.heldBy) {
     delete mate.data.with;
+    delete mate.data.besideFace;
     return;
   }
   beside(t, mate);
@@ -143,6 +171,7 @@ export const dieLetGo = (things: ThingsSlice, id: string, mate: Thing | null, se
   if (!mate || mate.heldBy === null) return;
   const besideIt = mate.data.with === id;
   delete mate.data.with;
+  delete mate.data.besideFace;
   if (thrown) {
     // The second leaves with the first's speed and a little more away from the first, so the two part in the air.
     const ux = mate.p[0] - t.p[0];
