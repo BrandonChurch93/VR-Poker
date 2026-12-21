@@ -1,0 +1,64 @@
+2026-12-20T22:04:19,357808028-07:00
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 13537288192 12590514176  52% /
+Cloning into 'AQ15587'...
+2026-12-20T22:04:19,975279896-07:00
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 13538152448 12589649920  52% /
+c6e277ac2f0ae7e401d3239bec64d5bab8d86732 7cd0eaf60f7c9d6e40dcbc72d71c73601e602fed Retire unspoken betting instructions at the instant a purchase ends the turn (B15592)
+2026-12-20T22:04:40,878093349-07:00
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 14349996032 11777806336  55% /
+HEAD is now at c6e277a Retire unspoken betting instructions at the instant a purchase ends the turn (B15592)
+same AGENTS.md
+same kit/04-LOOK.md
+same kit/shared/quality-bar.md
+same tools/lib/reference-setup.mjs
+same tools/lib/facts.mjs
+same package.json
+same package-lock.json
+15
+2026-12-20T22:04:42,145736833-07:00
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 14428127232 11699675136  56% /
+2026-12-20T22:04:46,375216449-07:00
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 14806716416 11321085952  57% /
+v20.20.2
+10.8.2
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+3d02c4f1ecc29e5f5b276bf289e4aaa58d3cf542f89f97a8852d39cd8080f591  config/showcase.json
+e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50  config/look.json
+610f1c1c50c24ab6bd045a2c91a2388fb961e3d6
+15
+2026-12-20T22:04:47,926742926-07:00
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 14806720512 11321081856  57% /
+
+> vr-poker@0.0.0 build:play
+> node tools/build.mjs --play
+
+Config: valid with what is on disk.
+Player sound: audio/manifest.json; sets first (audio/opus/decode-test.ogg) and second (audio/mp3/decode-test.mp3); 3162 named files, all in the site
+Embedded: 3820 checked members. Kept the face index and both direct decoder probes.
+Packs: 657 faces + 76 sidecars -> packs/faces.caf5b18c.json; 946 Opus, 946 MP3 and 1270 timing files -> 21 packs; sw cache vr-poker-c6e277a.
+Player: retained the live tier and both sound sets; omitted 35 recording-only files.
+Lobby still: out/work/play/site/lobby-still.png (1604.5 KB, commit c6e277a).
+Site: out/work/play/site/, 128 files, 143.86 MB of 400 MB.
+Largest file: packs/audio-12.59ccbcad.bin, 8.28 MB of 10 MB.
+The page and the code it asks for at once: 7.45 MB of 25 MB (what the game then loads is measured by hostcheck).
+    8.28 MB  packs/audio-12.59ccbcad.bin
+    8.15 MB  packs/audio-18.700acfad.bin
+    7.60 MB  packs/audio-6.97409e0f.bin
+    7.29 MB  packs/audio-2.58815cdf.bin
+    6.79 MB  packs/audio-16.f45a11ff.bin
+    6.65 MB  packs/audio-11.0c8c2b44.bin
+Stamp: dist.stamp.json, commit c6e277ac2f0a, nothing uncommitted.
+Build done in 22.2 s.
+build=0
+2026-12-20T22:05:11,518636293-07:00
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 14958944256 11168858112  58% /
+15
+c6e277ac2f0ae7e401d3239bec64d5bab8d86732 7cd0eaf60f7c9d6e40dcbc72d71c73601e602fed
