@@ -19,13 +19,15 @@ const length = Math.round(seconds(A)! * hz);
 
 function showdown(ready: boolean) {
   // A7.01 unavailable leaves A7.05. A8.01 is its moment's only option.
-  const b = createBench({ startNight: false, seed: 2, lineSeconds: seconds,
+  const b = createBench({ seed: 2, lineSeconds: seconds,
     lineReady: id => id !== "A7.01" && (id !== B || ready) });
+  b.run(2); // The greeting has settled; clear the minimum interval between causes.
+  const beforeShowdown = b.said.length;
   b.tell("showdown.start");
   b.run(1);
   b.tell("hand.shown", { who: "You", handKind: "nothing" });
   b.run(2);
-  const said = b.said.filter(s => s.what === "line" || s.what === "stop");
+  const said = b.said.slice(beforeShowdown).filter(s => s.what === "line" || s.what === "stop");
   expect(said.map(s => [s.what, s.lineId, s.speaker])).toEqual([["line", A, "Sal"], ["line", B, "Sal"]]);
   const [a, next] = said;
   expect([a.endTick - a.tick, next.tick, !!a.notLoaded, !!next.notLoaded])
