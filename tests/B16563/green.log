@@ -1,0 +1,123 @@
++ df -B1 .
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8000008192 18127794176  31% /
++ git rev-parse HEAD
+3887f1435440ee5e2a280f8c0c1905655cad4b9f
++ git diff --stat
+ src/sound/log.ts    | 16 +++++++++++++---
+ src/sound/things.ts | 10 +++++-----
+ 2 files changed, 18 insertions(+), 8 deletions(-)
++ NO_COLOR=1
++ node --input-type=module -e 'import {startVitest} from "vitest/node"; const v=await startVitest("test",["tests/B16563/activity-pieces.test.ts","tests/sound.activity.test.ts","tests/sound.tablesays.test.ts","tests/sound.pour-space-b16107.test.ts","tests/livesound.log.test.ts","tests/livesound.ranked.test.ts","tests/livesound.ranking.test.ts","tests/livesound.played.test.ts"],{config:false,watch:false,run:true,maxWorkers:2,silent:true,reporters:["verbose"],testTimeout:60000}); await v.close()'
+
+ RUN  v4.1.12 /home/user/workspace
+
+ ✓ tests/livesound.played.test.ts > src/sound/PLAYED.md > the game's own is 89 rows of the list, and every one of them is in the table once 7ms
+ ✓ tests/livesound.played.test.ts > src/sound/PLAYED.md > a row either names the line that plays it or the unit and phase the lead ruled for it; none is left empty, none says both and none says UNKNOWN 5ms
+ ✓ tests/livesound.played.test.ts > src/sound/PLAYED.md > the rows it marks as played are the rows the code plays now (run npm run sound:played when this fails) 1352ms
+ ✓ tests/livesound.played.test.ts > src/sound/PLAYED.md > the cards dealt: cards.deal is played by the line of src/sound/deal.ts that sounds each card 0ms
+ ✓ tests/livesound.played.test.ts > the tool, on a made-up tree > a string in a writer's call, a name that stands for it, and a road are plays; a mention and a comment are not 3ms
+ ✓ tests/livesound.played.test.ts > the tool, on a made-up tree > what the kit and the script state of a row: the lines that name it, and a phase only where a page gives one 3ms
+ ✓ tests/livesound.played.test.ts > the tool, on a made-up tree > every line of the kit or the script that PLAYED.md names for a row holds that row's id (run npm run sound:played when this fails) 1349ms
+ ✓ tests/livesound.played.test.ts > the tool, on a made-up tree > B206, the plan: every row of the game's own is played today (file and line) or has one entry of src/sound/plan.json, and none has both 1461ms
+ ✓ tests/sound.activity.test.ts > the list of what an action sounds like > every line names a sound of the list with pieces on the site, and no cue is both sounded and named silent 5ms
+ ✓ tests/sound.activity.test.ts > the list of what an action sounds like > a row is an action only with what `activity` and a cue; the line is the first whose cue and kind fit 1ms
+ ✓ tests/sound.activity.test.ts > an action said by the table sounds once, on its tick, at its place > pour.own of a whiskey_bottle: one row of pour.glug 392ms
+ ✓ tests/sound.activity.test.ts > an action said by the table sounds once, on its tick, at its place > pour.for of a whiskey_bottle: one row of pour.glug 30ms
+ ✓ tests/sound.activity.test.ts > an action said by the table sounds once, on its tick, at its place > pour.own of a beer_bottle: one row of pour.glug 14ms
+ ✓ tests/sound.activity.test.ts > an action said by the table sounds once, on its tick, at its place > pour.overfill of a whiskey_bottle: one row of pour.overflow 12ms
+ ✓ tests/sound.activity.test.ts > an action said by the table sounds once, on its tick, at its place > glass.smash of a glass: one row of glass.smash 14ms
+ ✓ tests/sound.activity.test.ts > an action said by the table sounds once, on its tick, at its place > bottle.smash of a whiskey_bottle: one row of bottle.smash 11ms
+ ✓ tests/sound.activity.test.ts > an action said by the table sounds once, on its tick, at its place > bottle.smash of a beer_bottle: one row of beer.smash 13ms
+ ✓ tests/sound.activity.test.ts > an action said by the table sounds once, on its tick, at its place > beer.pop of a beer_bottle: one row of beer.cap 10ms
+ ✓ tests/sound.activity.test.ts > an action said by the table sounds once, on its tick, at its place > beer.take of a beer_bottle: one row of beer.crate 10ms
+ ✓ tests/sound.activity.test.ts > an action said by the table sounds once, on its tick, at its place > cigar.cut of a cigar_cutter: one row of cigar.cut 9ms
+ ✓ tests/sound.activity.test.ts > an action said by the table sounds once, on its tick, at its place > cigar.light of a lighter: one row of cigar.light 14ms
+ ✓ tests/sound.activity.test.ts > an action said by the table sounds once, on its tick, at its place > peanut.crack of a peanut: one row of peanut.crack 32ms
+ ✓ tests/sound.activity.test.ts > an action said by the table sounds once, on its tick, at its place > chair.scrape of a glass: one row of chair.scrape 22ms
+ ✓ tests/sound.activity.test.ts > an action said by the table sounds once, on its tick, at its place > shop.slide of a peanut_bowl: one row of shop.slide 21ms
+ ✓ tests/livesound.played.test.ts > the tool, on a made-up tree > B206: a plan with a unit that is not one of the seven fails, and so does a row with both, with neither, or with words that are not its own 2ms
+ ✓ tests/livesound.played.test.ts > the tool, on a made-up tree > B215 (a): the kit's table is read row by row: the first cell, the units in backticks, the line; "the same" takes the row above with it 2ms
+ ✓ tests/livesound.played.test.ts > the tool, on a made-up tree > B215 (b): the words an entry holds may stand in the kit's row for the unit first, in the config's words second; the cell says which; in neither is a fault 1ms
+ ✓ tests/livesound.played.test.ts > the tool, on a made-up tree > B215 (c): an entry may name two or more units where the row's thing is "the man", each one of the seven, with a phase for each or the one the kit states 2ms
+ ✓ tests/livesound.played.test.ts > the tool, on a made-up tree > B234: the lead's mark is RULED with the decision's number; a RULED entry is checked as a PROPOSED one was; PROPOSED and UNKNOWN are faults of the tool's own plan 3ms
+ ✓ tests/livesound.played.test.ts > the tool, on a made-up tree > B234, the file: the 1 entry left is RULED by B234 (peanut.head, ruled by B267 on the manager's call M60, is played and left the plan), the three of the street left the plan when the room played them, and the counts in PLAYED.md are the tool's 1306ms
+ ✓ tests/sound.activity.test.ts > an action said by the table sounds once, on its tick, at its place > the cues the list has no take for write nothing and are not counted as strange; a cue nobody named is counted 14ms
+ ✓ tests/sound.activity.test.ts > an action said by the table sounds once, on its tick, at its place > two glasses that touch: the table's `hit` and its action of one touch are one clink; the action's force is read from its closing speed 21ms
+ ✓ tests/sound.activity.test.ts > an action said by the table sounds once, on its tick, at its place > a glass that breaks where it lands sounds its break alone: not also "a tumbler lands without breaking" 30ms
+ ✓ tests/sound.activity.test.ts > an action said by the table sounds once, on its tick, at its place > the whole sound system reads the table's actions: a row laid on the table's list is in the night's log on its tick 9ms
+ ✓ tests/sound.activity.test.ts > the chair as the player gets up > chair.scrape is on the list with its pieces, has left the plan, and waits with what a loose thing plays: not ahead of the lines 1ms
+ ✓ tests/sound.activity.test.ts > the chair as the player gets up > a night in which the player presses "Leave the table": one row of chair.scrape on the tick the game says he left, and none in a night he stays 1434ms
+ ✓ tests/livesound.played.test.ts > the tool, on a made-up tree > B225: the count of files read is not in the file, so one more file that plays nothing leaves the file's text as it was 1ms
+ ✓ tests/livesound.played.test.ts > the tool, on a made-up tree > B2384 (3): the lines the lead ruled into the file are kept in src/sound/plan.json and printed by the tool under a heading of their own; a line that does not end on its ruling is a fault 1275ms
+ ✓ tests/livesound.played.test.ts > the tool, on a made-up tree > a road that is no longer in the code is a failure of the tool, not a silence 1ms
+ ✓ tests/livesound.ranked.test.ts > src/sound/ranked.json, the order of every sound's pieces from soft to hard (M52, step 1) > is what the tool writes now from the shipped list, and --check says so 78ms
+ ✓ tests/livesound.ranked.test.ts > src/sound/ranked.json, the order of every sound's pieces from soft to hard (M52, step 1) > holds every sound and loop of the shipped list, no line, no music, and no id the list does not have 98ms
+ ✓ tests/livesound.ranked.test.ts > src/sound/ranked.json, the order of every sound's pieces from soft to hard (M52, step 1) > gives, for every sound, the order the player's own book gives from the shipped list (bookFromManifest) 45ms
+ ✓ tests/livesound.ranked.test.ts > src/sound/ranked.json, the order of every sound's pieces from soft to hard (M52, step 1) > is by peakDb and never by lufs; a sound with a piece that has no peakDb stays in the order it was cut; two pieces of one peak keep the cut order 52ms
+ ✓ tests/livesound.ranked.test.ts > src/sound/ranked.json, the order of every sound's pieces from soft to hard (M52, step 1) > today's counts, MEASURED on the shipped list: 132 sounds, 98 of several pieces, all 98 by peakDb, 73 not in the order they were cut; cards.deal runs 0, 3, 4, 2, 1 1ms
+ ✓ tests/livesound.ranked.test.ts > plannedBook reads the file: the page and the takes draw from one order, from tick 0 (M52, step 1) > the page's own rank (rankedOf, with no book swapped in) is the order by peakDb in the shipped list, for every row of several pieces 57ms
+ ✓ tests/livesound.ranked.test.ts > plannedBook reads the file: the page and the takes draw from one order, from tick 0 (M52, step 1) > every other id keeps what it had: a shipped sound of one piece is [0], an id that does not ship yet keeps the planner's count in the cut order, an unknown id is empty 3ms
+ ✓ tests/livesound.ranked.test.ts > plannedBook reads the file: the page and the takes draw from one order, from tick 0 (M52, step 1) > ONE FILE OF THE GAME READS ranked.json (src/sound/book.ts), and nothing in src/ or tools/ swaps the book: useBook is called by tests only 42ms
+ ✓ tests/livesound.ranked.test.ts > the sounding span of a shipped sound, with no number written by hand (M69, kit/addenda/014, section 3.5) > the file's spans are the shipped list's own record, piece by piece, for every sound that is not a loop 100ms
+ ✓ tests/livesound.ranked.test.ts > the sounding span of a shipped sound, with no number written by hand (M69, kit/addenda/014, section 3.5) > soundingSpanOf gives them out: the siren sounds from 0.73 to 10.19 s of its 12 s today, read from the list and not written here by hand 28ms
+ ✓ tests/livesound.ranked.test.ts > the sounding span of a shipped sound, with no number written by hand (M69, kit/addenda/014, section 3.5) > gives null, and never a made-up number, for a loop, a line, a piece of music, an id that is not shipped, and a piece the sound does not have 1ms
+ ✓ tests/livesound.ranked.test.ts > the sounding span of a shipped sound, with no number written by hand (M69, kit/addenda/014, section 3.5) > the tool leaves a piece without a span where the record cannot be trusted: no row, two rows, a span outside the file, another length 0ms
+ ✓ tests/sound.activity.test.ts > built is "the page reaches it": the tool counts a line as a play only where a unit says its cue > in a made-up tree: a cue said by a file outside src/sound plays its sound; a cue nobody says plays nothing and is listed 4ms
+ ✓ tests/sound.activity.test.ts > built is "the page reaches it": the tool counts a line as a play only where a unit says its cue > in this tree: every line of ACTIVITY_SOUNDS is read; a sound whose cue a unit says is played and out of the plan, one nobody says is planned or played by another line 1362ms
+ ✓ tests/livesound.log.test.ts > the event log > is the same for the same night, twice over 80ms
+ ✓ tests/livesound.log.test.ts > the event log > is the same in live play as in capture 29ms
+ ✓ tests/livesound.log.test.ts > the event log > differs for another seed 24ms
+ ✓ tests/livesound.log.test.ts > the event log > holds a tick, an id, a piece, a place and a level in every row, in the order of the ticks 30ms
+ ✓ tests/livesound.log.test.ts > the event log > starts the beds on the first tick and never starts one twice 9ms
+ ✓ tests/livesound.log.test.ts > the event log > ticks the fan once on every turn 9ms
+ ✓ tests/livesound.log.test.ts > the event log > makes the neon louder when the lamp goes off 14ms
+ ✓ tests/livesound.log.test.ts > the piece and the level > follow the force: a harder event is louder, and takes a higher piece 3ms
+ ✓ tests/livesound.log.test.ts > the piece and the level > follow the speed: faster is more force, up to the full force of that sound 0ms
+ ✓ tests/livesound.log.test.ts > the piece and the level > are written into the log: soft and hard deals differ in level and in piece 3ms
+ ✓ tests/livesound.log.test.ts > the piece and the level > never give the same piece twice running where the sound has more than one 34ms
+ ✓ tests/livesound.log.test.ts > the piece and the level > leave out an id that is not on the list, and say so 0ms
+ ✓ tests/livesound.log.test.ts > the piece and the level > keep a loop under its key until it is made quiet 1ms
+ ✓ tests/livesound.log.test.ts > the lines in the log > start from the man's mouth on the tick the talk started them 0ms
+ ✓ tests/livesound.log.test.ts > the lines in the log > stop when a line is cut off or talked over, and only then 0ms
+ ✓ tests/livesound.log.test.ts > the radio in the log > plays the four in a seeded order, each once a round, with a gap between 1ms
+ ✓ tests/livesound.log.test.ts > the radio in the log > puts each piece in the log once, as music from the radio's place, with static only in the gap (M57) 75ms
+ ✓ tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > moves the original live player panner to the other bottle and tracks it without another row 170ms
+ ✓ tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > hands off left to right inside the hold without a restart 4ms
+ ✓ tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > hands off right to left inside the hold without a restart 2ms
+ ✓ tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > keeps the pouring owner across overlap, then switches once when only the other runs 1ms
+ ✓ tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > does not re-place the same bottle after a pause or take ownership from a sip 2ms
+ ✓ tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > a short splash ends its own stream without pour.end 2ms
+ ✓ tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > keeps the second vessel's glug at its glass and ends once 4ms
+ ✓ tests/sound.pour-space-b16107.test.ts > B16107: one live stream follows the held bottle actually pouring > the first bottle's late short cue cannot consume the second bottle's end 2ms
+ ✓ tests/livesound.ranking.test.ts > the order of a sound's pieces > is the same with and without lufs on the pieces, for every item of the list with more than one piece 74ms
+ ✓ tests/livesound.ranking.test.ts > the order of a sound's pieces > runs from the lowest listed peak to the highest, and keeps the order of the cut where two are level 32ms
+ ✓ tests/sound.tablesays.test.ts > the table's pour, heard (pour.own, pour.overfill) > the whiskey bottle leant over the player's glass: one pour.glug on the tick of pour.own at the rim; leant further till it runs over: one pour.overflow on the tick of pour.overfill; one stream from the first tick drink leaves the mouth to POUR.holdSeconds after the last, and the pour's end there 2016ms
+ ✓ tests/livesound.ranking.test.ts > the order of a sound's pieces > would have moved had lufs been read: the made-up lufs runs against the peak 36ms
+ ✓ tests/livesound.ranking.test.ts > the order of a sound's pieces > gives a made-up night the same log with and without lufs on the list 97ms
+ ✓ tests/sound.tablesays.test.ts > the table's clink, heard once a meeting (B8073) > two glasses in his two hands closed at 0.3 m/s, held together a second, parted and met again: one glass.clink a meeting, on the tick the table says it 93ms
+ ✓ tests/sound.tablesays.test.ts > the table's clink, heard once a meeting (B8073) > a held glass brought against a man's glass standing on the felt at 0.3 m/s and held against it for two seconds: one glass.clink, whatever else the table says of the touch 71ms
+ ✓ tests/B16563/activity-pieces.test.ts > peanut.crack reaches every kept piece, same log live and in capture 17ms
+ ✓ tests/B16563/activity-pieces.test.ts > pour.own reaches every kept piece, same log live and in capture 7ms
+ ✓ tests/B16563/activity-pieces.test.ts > pour.for reaches every kept piece, same log live and in capture 6ms
+ ✓ tests/B16563/activity-pieces.test.ts > only these three cues opt in; measured or explicitly chosen pieces still win 1ms
+
+ Test Files  8 passed (8)
+      Tests  89 passed (89)
+   Start at  15:14:03
+   Duration  12.18s (transform 4.11s, setup 0ms, import 8.59s, tests 13.73s, environment 1ms)
+
++ vitest=0
++ df -B1 .
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8000028672 18127773696  31% /
++ ./node_modules/.bin/tsc --ignoreConfig --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM,DOM.Iterable --strict --skipLibCheck --resolveJsonModule --isolatedModules --types node,vite/client src/core/facts.d.ts tests/B16563/activity-pieces.test.ts
+src/scenes/men/gesture.ts(117,66): error TS2339: Property 'heldBusiness' does not exist on type 'ManState'.
+src/scenes/men/gesture.ts(168,59): error TS2339: Property 'heldBusiness' does not exist on type 'ManState'.
+src/scenes/men/gesture.ts(247,71): error TS2339: Property 'heldBusiness' does not exist on type 'ManState'.
++ tsc=1
++ set +x
+vitest exit: 0; tsc exit: 1
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 8000028672 18127773696  31% /
+green exit: 1

@@ -1,0 +1,98 @@
++ df -B1 .
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 7999909888 18127892480  31% /
++ git rev-parse HEAD
+3b257458e3fafa1b0c8d85255aaf470ec4b51d70
++ NO_COLOR=1
++ node --input-type=module -e 'import {startVitest} from "vitest/node"; const v=await startVitest("test",["tests/B16563/activity-pieces.test.ts"],{config:false,watch:false,run:true,reporters:["verbose"]}); await v.close()'
+
+ RUN  v4.1.12 /home/user/workspace
+
+ × tests/B16563/activity-pieces.test.ts > peanut.crack reaches every kept piece, same log live and in capture 22ms
+   → expected Set{ 'sfx/peanut.crack.1', …(2) } to deeply equal Set{ 'sfx/peanut.crack.1', …(3) }
+ × tests/B16563/activity-pieces.test.ts > pour.own reaches every kept piece, same log live and in capture 9ms
+   → expected Set{ 'sfx/pour.glug.3', …(2) } to deeply equal Set{ 'sfx/pour.glug.1', …(3) }
+ × tests/B16563/activity-pieces.test.ts > pour.for reaches every kept piece, same log live and in capture 11ms
+   → expected Set{ 'sfx/pour.glug.3', …(2) } to deeply equal Set{ 'sfx/pour.glug.1', …(3) }
+ × tests/B16563/activity-pieces.test.ts > only these three cues opt in; measured or explicitly chosen pieces still win 2ms
+   → expected [] to deeply equal [ 'peanut.crack', 'pour.for', …(1) ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/B16563/activity-pieces.test.ts > peanut.crack reaches every kept piece, same log live and in capture
+AssertionError: expected Set{ 'sfx/peanut.crack.1', …(2) } to deeply equal Set{ 'sfx/peanut.crack.1', …(3) }
+
+- Expected
++ Received
+
+  Set {
+    "sfx/peanut.crack.1",
+    "sfx/peanut.crack.2",
+-   "sfx/peanut.crack.3",
+    "sfx/peanut.crack.4",
+  }
+
+ ❯ tests/B16563/activity-pieces.test.ts:59:56
+     57|   const files = manifest.items[id].pieces.map(p => p.file);
+     58|   expect(files).toHaveLength(4);
+     59|   expect(new Set(capture.map(row => files[row.take]))).toEqual(new Set…
+       |                                                        ^
+     60| });
+     61|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/B16563/activity-pieces.test.ts > pour.own reaches every kept piece, same log live and in capture
+ FAIL  tests/B16563/activity-pieces.test.ts > pour.for reaches every kept piece, same log live and in capture
+AssertionError: expected Set{ 'sfx/pour.glug.3', …(2) } to deeply equal Set{ 'sfx/pour.glug.1', …(3) }
+
+- Expected
++ Received
+
+  Set {
+    "sfx/pour.glug.1",
+    "sfx/pour.glug.2",
+    "sfx/pour.glug.3",
+-   "sfx/pour.glug.4",
+  }
+
+ ❯ tests/B16563/activity-pieces.test.ts:59:56
+     57|   const files = manifest.items[id].pieces.map(p => p.file);
+     58|   expect(files).toHaveLength(4);
+     59|   expect(new Set(capture.map(row => files[row.take]))).toEqual(new Set…
+       |                                                        ^
+     60| });
+     61|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/B16563/activity-pieces.test.ts > only these three cues opt in; measured or explicitly chosen pieces still win
+AssertionError: expected [] to deeply equal [ 'peanut.crack', 'pour.for', …(1) ]
+
+- Expected
++ Received
+
+- [
+-   "peanut.crack",
+-   "pour.for",
+-   "pour.own",
+- ]
++ []
+
+ ❯ tests/B16563/activity-pieces.test.ts:65:6
+     63|   const unmeasured = { allPieces: true } as const;
+     64|   expect(ACTIVITY_SOUNDS.filter(line => "allPieces" in line).map(line …
+     65|     .toEqual(["peanut.crack", "pour.for", "pour.own"]);
+       |      ^
+     66|   const ctx = ctxOf(seed), plain = ctxOf(seed);
+     67|   const world = emptyWorld(config, seed), other = emptyWorld(config, s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  15:13:37
+   Duration  2.99s (transform 2.15s, setup 0ms, import 2.77s, tests 44ms, environment 0ms)
+
+red exit: 1

@@ -119,9 +119,9 @@ export interface Sounding {
    * force. The one caller is `peanutOnHead` (src/sound/peanut.ts, the manager's call M60).
    */
   underDb?: number;
-  /** The piece, where the caller drew it itself by `pieceOfForce` on an earlier tick (the deal,
-   *  src/sound/deal.ts). Left out, as everywhere else: the piece is drawn here. */
+  /** Already chosen on an earlier tick (the deal, src/sound/deal.ts). */
   take?: number;
+  allPieces?: true;
 }
 
 const unknown = new Set<string>();
@@ -150,7 +150,7 @@ export const sounding = (world: World, ctx: Ctx, s: Sounding): SoundEvent | null
   }
   const ix = indexOf(world);
   const force = s.force !== undefined ? clamp01(s.force) : s.speed !== undefined ? forceOfSpeed(s.id, s.speed) : TUNING.plainForce;
-  const take = s.take !== undefined && ranked.includes(s.take) ? s.take : pieceOfForce(ranked, force, ix.lastPiece.get(s.id), () => ctx.random.stream(`sound.piece.${s.id}`).next());
+  const take = selectTake(ctx, s, ranked, force, ix.lastPiece.get(s.id));
   const spreadDb = (ctx.random.stream(`sound.level.${s.id}`).next() * 2 - 1) * TUNING.levelSpreadDb;
   // The sound's own trim (config mix.trimDb, by id; M58) is laid on here, so every row of the log holds it.
   // `underDb` never lifts a row: a number under 0, or no number, is 0.
@@ -214,3 +214,13 @@ export const resound = (
   indexOf(world);
   return event;
 };
+
+// A nominal level isn't a measured impact. For cues that opt in, let every
+// recording compete rather than confining every draw to the middle ranks.
+function selectTake(ctx: Ctx, s: Sounding, ranked: readonly number[], force: number, last?: number): number {
+  if (s.take !== undefined && ranked.includes(s.take)) return s.take;
+  if (s.allPieces && s.force === undefined && s.speed === undefined && ranked.length > 1) {
+    return ctx.random.stream(`sound.piece.${s.id}`).pick(ranked.filter(piece => piece !== last));
+  }
+  return pieceOfForce(ranked, force, last, () => ctx.random.stream(`sound.piece.${s.id}`).next());
+}

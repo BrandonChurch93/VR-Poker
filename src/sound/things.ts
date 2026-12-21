@@ -889,7 +889,6 @@ export const stepTaken = (world: World, ctx: Ctx): SoundEvent[] => {
 
 /** One line of what an action of the table sounds like. */
 export interface ActivitySound {
-  /** The row's `cue`. */
   cue: string;
   /** Only when the row's thing (`id`) is of one of these kinds. Left out: any thing. */
   kinds?: readonly string[];
@@ -897,6 +896,7 @@ export interface ActivitySound {
   id: string;
   /** The row's `speed` is how fast two things met, in metres a second: the force is read from it. Else plain force. */
   bySpeed?: true;
+  allPieces?: true;
   /** Not again within so many seconds of the last row of this sound in the log, whoever wrote it. */
   once?: number;
 }
@@ -917,8 +917,8 @@ export interface ActivitySound {
  *                   for the unit that builds the action to say.
  */
 export const ACTIVITY_SOUNDS: readonly ActivitySound[] = [
-  { cue: "pour.own", kinds: POURING_KINDS, id: "pour.glug" },
-  { cue: "pour.for", kinds: POURING_KINDS, id: "pour.glug" },
+  { cue: "pour.own", kinds: POURING_KINDS, id: "pour.glug", allPieces: true },
+  { cue: "pour.for", kinds: POURING_KINDS, id: "pour.glug", allPieces: true },
   { cue: "pour.overfill", id: "pour.overflow", once: 1 },
   { cue: "glass.clink", id: "glass.clink", bySpeed: true, once: 0.3 },
   { cue: "glass.smash", id: "glass.smash" },
@@ -929,7 +929,7 @@ export const ACTIVITY_SOUNDS: readonly ActivitySound[] = [
   { cue: "beer.take", id: "beer.crate", once: 1 },
   { cue: "cigar.cut", id: "cigar.cut" },
   { cue: "cigar.light", id: "cigar.light" },
-  { cue: "peanut.crack", id: "peanut.crack" },
+  { cue: "peanut.crack", id: "peanut.crack", allPieces: true },
   // A short pour (src/scenes/table/pour.ts; the lead's B8124): the take is the pour's own end, so stepPour stops the
   // stream on that tick and writes no pour.end.
   { cue: "pour.short", id: "pour.short" },
@@ -1017,7 +1017,7 @@ export const stepActivities = (world: World, ctx: Ctx, table: readonly ActivityS
     const placed = Array.isArray(at) && at.length >= 3 && Number.isFinite(at[0]) && Number.isFinite(at[1]) && Number.isFinite(at[2]);
     // No place on the row (a made-up row): at the thing, else at the player's seat.
     const where = placed ? { at: [at[0], at[1], at[2]] as Vec3 } : { source: thing ? `thing:${thing.id}` : "seat:You" };
-    const speed = line.bySpeed && typeof h.speed === "number" && h.speed > 0 ? { speed: h.speed } : {};
+    const speed = line.bySpeed && typeof h.speed === "number" && h.speed > 0 ? { speed: h.speed } : { allPieces: line.allPieces };
     const row = sounding(world, ctx, { id: line.id, ...where, ...speed });
     if (row) written.push(row);
   }
