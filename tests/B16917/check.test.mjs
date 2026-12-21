@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
-import {audit,baseline,ledgerPin,run,review} from "./stage.mjs";
+import {audit,baseline,ledgerPin,run,review,transport} from "./stage.mjs";
 import {source} from "./dsp.mjs";
 import {PART_ROWS} from "../../pipeline/sound/lib/parts.mjs";
 import {timing} from "./cue.mjs";
@@ -21,6 +21,11 @@ test("stale 855",()=>{
   assert.throws(()=>audit(stale,hash(stale)));
 });
 test("no blind pin in advance",()=>assert.throws(()=>run(baseline,ledgerPin,[ledgerPin])));
+test("no transport without completed genuine review",()=>assert.throws(()=>transport(baseline,ledgerPin,[])));
+test("archived source IDs are not a buyer commit",()=>assert.throws(()=>run("HEAD",ledgerPin),/full buyer/));
+test("truncated history fails even under its own digest",()=>{
+  const cut=csv.subarray(0,-1);assert.throws(()=>audit(cut,hash(cut)));
+});
 test("wrong independent ledger pin",()=>assert.throws(()=>audit(csv,hash(Buffer.alloc(0)))));
 test("prior rejection cannot be removed",()=>{
   const b=Buffer.from(csv.toString().replace("check not passed","checks now passed"));

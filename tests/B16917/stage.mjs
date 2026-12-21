@@ -3,13 +3,14 @@
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {createHash,randomUUID} from "node:crypto";
-import {lstatSync,mkdirSync,readFileSync,realpathSync,writeFileSync} from "node:fs";
+import {existsSync,lstatSync,mkdirSync,readFileSync,realpathSync,writeFileSync} from "node:fs";
 import {join,resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import {checkLedger,parseCsv} from "../../pipeline/sound/lib/ledger.mjs";
 import {PART_ROWS,partPrompt,partsMayBuy} from "../../pipeline/sound/lib/parts.mjs";
 import {describe} from "../B16909/check.mjs";
 import {source,compose} from "./dsp.mjs";
+import {timing} from "./cue.mjs";
 
 export const baseline="791a8667ad2ce305a578398fbc0aa484d3685e02";
 export const ledgerPin="546caf6ff7a64ff25f58bdea74b1715cc533438fc15ec0ebcceb09d5060f3d26";
@@ -125,25 +126,55 @@ export function run(commit,sha,pins=[]){
       pin(raw,pins[6]);
       const saved=JSON.parse(raw);
       assert.equal(saved.commit,commit);
+      assert.equal(saved.ledgerSha256,sha);
       assert.deepEqual(saved.measured,result.measured);
       assert.deepEqual(saved.blind,result.blind);
+      assert.deepEqual(saved.timing,timing(saved.mix.places),"stock transport or placements changed");
+      assert.deepEqual(saved.mix.parts.map(p=>p.digest),result.measured.map(p=>p.digest),"different source chain");
       const dir=saved.mix.privateDir;
       assert(realpathSync(dir)===dir&&dir.startsWith(work+"/private-")&&!dir.slice(work.length+1).includes("/"),"private mix only");
       for(const [n,h] of [["stereo.wav",saved.mix.master.sha256],["proof.ogg",saved.mix.results[0].sha256],["proof.mp3",saved.mix.results[1].sha256]])
         pin(regular(join(dir,n),600000),h);
       result.compositionSha256=hash(raw);
+      result.timing=saved.timing;
       if(!inspect("joined",regular(join(dir,"stereo.wav"),576044),3))return result;
       result.status="EVIDENCE ONLY; NORMAL TRANSPORT UNTESTED";
     }else{
+      const path=join(folder("evidence"),"composition.json");
+      assert(!existsSync(path),"review the existing composition; do not render again");
       result.mix=compose(ready,folder(""));
+      result.timing=timing(result.mix.places);
       const file=join(result.mix.privateDir,"stereo.wav");
       const wav=regular(file,576044);pin(wav,result.mix.master.sha256);
       inspect("joined",wav,3);
-      const path=join(folder("evidence"),"composition.json");
       writeFileSync(path,JSON.stringify(result),{flag:"wx",mode:0o600});
+      result.compositionSha256=hash(readFileSync(path));
     }
   }
   return result;
+}
+
+// Only for an independently permitted, isolated normal-player test. No server, no game
+// writes, no output until the joined review and all eight separate evidence pins agree.
+export function transport(commit,sha,pins){
+  assert(pins.length===8,"not a completed review");
+  const result=run(commit,sha,pins);
+  assert(result.blind.length===4&&!result.blind.some(d=>d.review)&&result.compositionSha256,"review held");
+  git("merge-base","--is-ancestor","eeb14daf2d29e2a9a6bde77ae0c423382c692865","HEAD");
+  const raw=regular(join(folder("evidence"),"composition.json"),1048576);
+  pin(raw,result.compositionSha256);
+  const {mix}=JSON.parse(raw);
+  const files=new Map();
+  for(const [i,fmt,ext] of [[0,"opus","ogg"],[1,"mp3","mp3"]]){
+    const file=regular(join(mix.privateDir,"proof."+ext),600000);
+    pin(file,mix.results[i].sha256);
+    assert.equal(mix.results[i].codec,fmt);
+    files.set("audio/"+fmt+"/sfx/tape.load.1."+ext,file);
+  }
+  const peakDb=Math.max(...mix.master.tracks.slice(0,2).flatMap(t=>t.ranges.map(r=>r.peakDb)));
+  assert(Number.isFinite(peakDb));
+  return {timing:result.timing,files,item:{kind:"sound",pieces:[{id:"tape.load.1",index:0,take:1,
+    file:"sfx/tape.load.1",seconds:mix.master.frames/48000,loop:null,peakDb}]}};
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   try{
