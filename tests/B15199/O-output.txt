@@ -1,0 +1,151 @@
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+
+ RUN  v4.1.12 <checkout>
+
+ ✓ |unit| tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > keeps glass.You broken and non-solid while watched, then tidies offscreen in a later gap (B10256) 408ms
+ ✓ |unit| tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > keeps whiskey_bottle broken and non-solid while watched, then tidies offscreen in a later gap (B10256) 62ms
+ ✓ |unit| tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > uses the lower edge of a real desktop view for the whole cluster and every pour (B11182) 8ms
+ ✓ |unit| tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > a man's own glass still comes back empty; each impact uses the fill then left (B10190) 111ms
+stdout | tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > the player's glass dropped beside the table: one smash on landing, empty, no spill, pickup or free return
+[breaks] the glass: landed on the floor at 3.84 m/s on tick 28, glass.smash on that tick at (-0.300, 0.043, 1.300)
+
+stdout | tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > the glass let fall 50 mm onto the felt, and thrown at 3 m/s down onto the felt, does not break; thrown down at 6 m/s it does (the felt is soft: 4.5 m/s)
+[breaks] the glass onto the felt, thrown down at 0 m/s: 0 glass.smash
+[breaks] the glass onto the felt, thrown down at 3 m/s: 0 glass.smash
+[breaks] the glass onto the felt, thrown down at 6 m/s: 1 glass.smash at 6.08 m/s on felt
+
+ ✓ |unit| tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > the player's glass dropped beside the table: one smash on landing, empty, no spill, pickup or free return 54ms
+ ✓ |unit| tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > the glass let fall 50 mm onto the felt, and thrown at 3 m/s down onto the felt, does not break; thrown down at 6 m/s it does (the felt is soft: 4.5 m/s) 49ms
+stdout | tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > the whiskey bottle thrown at the wall at 6 m/s: one bottle.smash on the wall; no free refill
+[breaks] the whiskey bottle: bottle.smash at 5.97 m/s on wall on tick 17
+
+stdout | tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > a bought beer dropped on the floor: one beer.smash, no return, even eviction waits for safe cleanup
+[breaks] the bought beer: beer.smash at 4.01 m/s on floor; away true
+
+stdout | tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > only the paid glass arrives, through the normal shop slide
+the order bought.1 of glass on tick 31; kept from it the price is being taken 2, he takes money owed him 327, the table waits on him 357, a level-1 line is said 72; ticks with nothing named: 546; his reach from 547, stood 52, his slide from 748, the bought row on 827, lying on 828; debits [{"tick":31,"stacks":1,"to":"house","what":"glass"}], the game's [{"tick":32,"stacks":1,"to":"house","what":"glass"}]; the player's money $200 from 1, $190 from 32
+incoming offers before delivery: 78
+{
+  item: 'glass',
+  held: 885,
+  lifted: 0.13403720000000008,
+  down: 1003,
+  sound: 'glass.down_felt',
+  ticks: [ 1002 ]
+}
+
+ ✓ |unit| tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > the whiskey bottle thrown at the wall at 6 m/s: one bottle.smash on the wall; no free refill 63ms
+ ✓ |unit| tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > a bought beer dropped on the floor: one beer.smash, no return, even eviction waits for safe cleanup 35ms
+ ✓ |unit| tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > only the paid glass arrives, through the normal shop slide 3100ms
+stdout | tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > only the paid whiskey_bottle arrives, through the normal shop slide
+the order bought.1 of whiskey_bottle on tick 31; kept from it the price is being taken 2, he takes money owed him 327, the table waits on him 357, a level-1 line is said 72; ticks with nothing named: 546; his reach from 547, stood 52, his slide from 748, the bought row on 827, lying on 828; debits [{"tick":31,"stacks":2,"to":"house","what":"whiskey_bottle"}], the game's [{"tick":32,"stacks":2,"to":"house","what":"whiskey_bottle"}]; the player's money $200 from 1, $180 from 32
+incoming offers before delivery: 78
+{
+  item: 'whiskey_bottle',
+  held: 893,
+  lifted: 0.31999999999999995,
+  down: 1012,
+  sound: 'bottle.down',
+  ticks: [ 1011 ]
+}
+
+ ✓ |unit| tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > only the paid whiskey_bottle arrives, through the normal shop slide 2995ms
+ ✓ |unit| tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > a bill dropped on settled shards follows the same path as on clear felt 81ms
+ ✓ |unit| tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > a die dropped on settled shards follows the same path as on clear felt 85ms
+ ✓ |unit| tests/table.breaks.test.ts > a glass or a bottle that comes down hard breaks (B8053, batch 5) > a stack of bills thrown at the glass at 5 m/s breaks nothing 78ms
+stdout | tests/B15195/shard-ante.test.ts > a settled non-solid smash during ante cannot strand the sole ten after both views clear
+after impact 1 shards [ -0.27, 0.7825, 0.344 ] [ 0.347, 0.003, 1.837 ] [ -0.27, 0.743, 0.344 ] { actor: 'You', what: 'ante' } true
+concealed [ 'stack.0' ] [ -0.27, 0.743, 0.344 ] [
+  {
+    what: 'landed',
+    id: 'stack.0',
+    at: [ -0.27, 0.743, 0.344 ],
+    speed: 0,
+    on: 'felt'
+  }
+] true
+next tick stack.0 false 10 shards
+
+ ✓ |unit| tests/B15195/shard-ante.test.ts > an intact glass or a vessel still in flight blocks the same empty pile 8ms
+ ✓ |unit| tests/B15195/shard-ante.test.ts > a settled non-solid smash during ante cannot strand the sole ten after both views clear 11ms
+stdout | tests/B15034/paid-shards.test.ts > Vince cannot confiscate a smashed order; it survives a watched payout and clears out of view at the next
+WATCHED true true {"tick":7953,"pending":{"actor":"You","what":"turn"},"spent":["beer"],"trace":[[1293,"shards",[2.4333929182817373,0.03,0.13787610922512125]]],"ends":[6625],"missing":-1,"swept":-1,"gap":120,"where":"shards","events":["buy.card","buy.beer","hands.drink.donnie","hands.drink.vince","hands.drink.vince","temper.vince.2","hands.drink.vince"],"refused":[]}
+UNSEEN {"tick":10916,"pending":{"actor":"Sal","what":"start_hand"},"spent":["beer"],"trace":[[1293,"shards",[2.4333929182817373,0.03,0.13787610922512125]],[10914,"none","away"]],"ends":[6625,10913],"missing":-1,"swept":10914,"gap":120,"where":"away","events":["buy.card","buy.beer","hands.drink.donnie","hands.drink.vince","hands.drink.vince","temper.vince.2","hands.drink.vince"],"refused":[]}
+
+ ✓ |unit| tests/B15034/paid-shards.test.ts > Vince cannot confiscate a smashed order; it survives a watched payout and clears out of view at the next 14571ms
+stdout | tests/B15121/rear.test.ts > a stationary supported ten prices immediately after the last drawn pair clears
+211 [] floor [ 0.347, 0.003, 1.837 ] []
+212 [] floor [ 0.347, 0.003, 1.837 ] []
+213 [] floor [ 0.347, 0.003, 1.837 ] []
+214 [] floor [ 0.347, 0.003, 1.837 ] []
+215 [ 'stack.0' ] table [ -0.27, 0.749, 0.344 ] [ [ 'landed', 'felt' ] ]
+216 [] table [ -0.27, 0.749, 0.344 ] []
+
+stdout | tests/B15121/rear.test.ts > a real obstruction, unstable support, fresh claim and duplicated identity each defer the same recovery
+211 [] floor [ 0.347, 0.003, 1.837 ] []
+212 [] floor [ 0.347, 0.003, 1.837 ] []
+213 [] floor [ 0.347, 0.003, 1.837 ] []
+214 [] floor [ 0.347, 0.003, 1.837 ] []
+215 [] floor [ 0.347, 0.003, 1.837 ] []
+216 [ 'stack.0' ] table [ -0.27, 0.749, 0.344 ] [ [ 'landed', 'felt' ] ]
+
+stdout | tests/B15121/rear.test.ts > a floor ten beside Donnie is still his ordinary lift
+211 [ 'stack.0' ] man [ 0.75, 0.003, 0.295 ] [ [ 'came_back', 'Donnie' ] ]
+
+ ✓ |unit| tests/B15121/rear.test.ts > a stationary supported ten prices immediately after the last drawn pair clears 13ms
+ ✓ |unit| tests/B15121/rear.test.ts > a real obstruction, unstable support, fresh claim and duplicated identity each defer the same recovery 4ms
+ ✓ |unit| tests/B15121/rear.test.ts > a floor ten beside Donnie is still his ordinary lift 2ms
+stdout | tests/B15128/paired.test.ts > the current and last submitted desktop must independently exclude both locations
+previous saw support 75 [] floor
+previous saw floor 76 [] floor
+current saw support 77 [] floor
+current saw floor 78 [] floor
+first frame 79 [] floor
+mixed 80 [] floor
+break 81 [] floor
+old 82 [] floor
+hands still old 83 [] floor
+no aspect 84 [] floor
+bad head 85 [] floor
+bad aspect 86 [] floor
+bad field 87 [] floor
+wider prior projection 88 [] floor
+safe pair 89 [ 'stack.0' ] table
+
+stdout | tests/B15128/paired.test.ts > a serialized input without desktop history keeps the older head and projection checks
+legacy 0 70 [] floor
+legacy 1 70 [] floor
+legacy 2 undefined [] floor
+legacy 3 70 [ 'stack.0' ] table
+
+ ✓ |unit| tests/B15128/paired.test.ts > the current and last submitted desktop must independently exclude both locations 11ms
+ ✓ |unit| tests/B15128/paired.test.ts > a serialized input without desktop history keeps the older head and projection checks 1ms
+
+ Test Files  5 passed (5)
+      Tests  21 passed (21)
+   Start at  19:24:17
+   Duration  28.38s (transform 3.06s, setup 0ms, import 5.79s, tests 21.79s, environment 0ms)
+
+
+ RUN  v4.1.12 <checkout>
+
+stdout | tests/room.shaders.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn
+[room.shaders] tier=rough compiled=142 linked=71 shaderErrors=0 consoleShaderErrors=0 wallRgb=[117,84,60] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ ✓ |browser| tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn 29191ms
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls and a developed photo drawn
+[room.shaders] tier=film compiled=216 linked=108 shaderErrors=0 consoleShaderErrors=0 wallRgb=[116,83,59] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ ✓ |browser| tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls and a developed photo drawn 176490ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  19:24:50
+   Duration  212.18s (transform 2.96s, setup 0ms, import 6.33s, tests 205.68s, environment 0ms)
