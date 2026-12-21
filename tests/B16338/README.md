@@ -21,6 +21,10 @@ Native destination Float32 left/right arrays → samples [6025600,6409600) of ea
 
 Two subsequent stock 1280×720 rough eyes stills use recorded states of this same run: [first contact vicinity](receipt/eyes-f3887.png), T7774; [last contact vicinity](receipt/eyes-f3909.png), T7818. The bottle partly occludes the fingers. The [stage receipt](receipt/eyes.json) identifies built actors, frame hashes and zero missing requests or logged errors. The stills are for context, not independent fingertip measurements.
 
+## Independent receipts
+
+[Git objects](receipt/objects.txt) pin the unchanged engine, draw, table, audio, shipped tap and observer. The private B16338-Donnie-rail.wav is 3,072,058 bytes. The [external ffprobe and sha256sum output](B16338-3.log) reports pcm_f32le, 48000 Hz, two channels, time base 1/48000, duration 384000 and the same file digest as the observer. Native captions enabled, zero plates on both frames; all three built mesh jaws at rest in both.
+
 ## Accounting
 
 Three starts, closed. [Setup](B16338-1.log), 90/180 s, 4.42 s actual, including tracked audio/FORMAT.json. [First opening](B16338-2.log), 240/480 s, seed 16338, no drumming by 7200 ticks; no sample saved or stills drawn. [Second opening](B16338-3.log), 240/480 s, seed 16339, ceiling 18000 ticks, first tap at T7772, 49.24 s actual. Both observations bounded at first hit plus 240 ticks. The checked-in observer is the latter version: after the disk and separate reference-copy gates its command was `node tests/B16338/observe.mjs out/work/second-opening tests/B16338/receipt` on the pinned product with project dependencies, shipped assets and fresh output paths. The native browser graph need not yield byte-identical audio across separate renders.
