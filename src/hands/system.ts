@@ -348,6 +348,28 @@ const palmFacesThing = (side: HandSide, clay: Pose, s: ThingShape): boolean => {
   return dot(faces, to) >= (round ? 0 : PALM_FACES) * far;
 };
 
+/** Evidence for a disputed empty close only. A standing wrap beside the little finger
+ * can be pushed without being eligible for this grip. Never infer missing pads. */
+export const indexClearOfWrap = (side: HandSide, clay: Pose, input: HandInput, s: ThingShape): Vec3 | null => {
+  const j = input.joints;
+  if (!input.tracked || input.holds !== undefined || !j || j.length !== 25 * 7 ||
+      !(input.pinch >= T.grabPinch) || isFist(input) || indexInAtPalm(side, input) ||
+      !isWrapped(s) || rot(qSafe(s.q), [0, 1, 0])[1] < 1 - 1e-6 || palmFacesThing(side, clay, s)) return null;
+  // Keep the measured pads on the legal wrist. A vertical separating plane must put the
+  // entire wrist/thumb/index triangle on the far side of the padded standing cylinder.
+  const pad = (k: number) => toRoom(clay, toLocal(input.wrist, jointPlace(j, k)));
+  const index = pad(JOINT["index-finger-tip"]), thumb = pad(JOINT["thumb-tip"]);
+  const line = sub(index, clay.p);
+  line[1] = 0;
+  const length2 = dot(line, line);
+  if (!(length2 > 0)) return null;
+  const t = clamp01(dot(sub(s.p, clay.p), line) / length2);
+  const near = lerp3(clay.p, index, t);
+  const away = norm([near[0] - s.p[0], 0, near[2] - s.p[2]]);
+  const clear = (p: Vec3, radius: number) => dot(sub(p, s.p), away) > s.radius + radius;
+  return clear(index, HAND.tipRadius) && clear(thumb, HAND.tipRadius) && clear(clay.p, HAND.wristRadius) ? index : null;
+};
+
 /** The thumb starts to get ready when the thing is this far from its place in the grip, and is ready at the second distance, metres. */
 /**
  * A CARD THAT IS READ COMES INTO ITS HOLD THE WAY A HAND TAKES ONE (the lead's B8425: the grip list against the kit).

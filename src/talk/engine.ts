@@ -335,6 +335,8 @@ export const createTalk = (options: TalkOptions): Talk => {
   let hand = 0;
   let round: "none" | "before_draw" | "after_draw" = "none";
   let inHand = false;
+  let staringAtDonnie = false;
+  let donnieTellOpen = false;
   let showdown = false;
   let betOnPlayerFirst = false;
   let playersTurn = false;
@@ -399,6 +401,8 @@ export const createTalk = (options: TalkOptions): Talk => {
     hand = 0;
     round = "none";
     inHand = false;
+    staringAtDonnie = false;
+    donnieTellOpen = false;
     showdown = false;
     betOnPlayerFirst = false;
     playersTurn = false;
@@ -1318,6 +1322,18 @@ export const createTalk = (options: TalkOptions): Talk => {
   const cancel = (prefix: string) => {
     timers = timers.filter((t) => !t.key.startsWith(prefix));
   };
+  // C11.m04 counts only the overlap of one uninterrupted look and one hand.
+  // Donnie may not have anted yet at hand.start; stillIn is checked at expiry.
+  const armDonnieTell = () => {
+    if (staringAtDonnie && donnieTellOpen)
+      timer("stare.hand.Donnie", G.stareDuringHandSeconds, "talk.stare.hand", { man: "Donnie" });
+  };
+  const closeDonnieTell = () => {
+    if (!donnieTellOpen) return;
+    donnieTellOpen = false;
+    cancel("stare.hand.Donnie");
+    dropWaiting(["C11.m04"], "Donnie is no longer playing that hand");
+  };
   // End just this wait. Do not cut a line that has already begun or suppress a later turn.
   const changeWait = (next?: Happening["waitingFor"]) => {
     cancel("turn.");
@@ -1337,12 +1353,16 @@ export const createTalk = (options: TalkOptions): Talk => {
         inNight = true;
         break;
       case "night.end":
+        closeDonnieTell();
         changeWait();
         inNight = false;
         timers = [];
         nudgesOpen = false;
         break;
       case "hand.start": {
+        closeDonnieTell();
+        donnieTellOpen = true;
+        armDonnieTell();
         hand = h.hand ?? hand + 1;
         inHand = true;
         round = "none";
@@ -1425,6 +1445,7 @@ export const createTalk = (options: TalkOptions): Talk => {
         }
         break;
       case "move":
+        if (h.who === "Donnie" && h.move === "fold") closeDonnieTell();
         if (h.who === "You") {
           playersTurn = false;
           betOnPlayerFirst = false;
@@ -1465,6 +1486,7 @@ export const createTalk = (options: TalkOptions): Talk => {
         if (h.who && h.handKind) shown[h.who] = h.handKind;
         break;
       case "pot.end": {
+        closeDonnieTell();
         changeWait();
         // B8932: a "Not your turn" that is still waiting when the pot ends belongs to a hand that is over. It is
         // not said after it, and so never in the next hand (it was: behind the showdown's calls and the ante call).
@@ -1480,6 +1502,7 @@ export const createTalk = (options: TalkOptions): Talk => {
         break;
       }
       case "pot.pushed":
+        closeDonnieTell();
         showdown = false;
         inHand = false;
         break;
@@ -1520,13 +1543,19 @@ export const createTalk = (options: TalkOptions): Talk => {
       case "stare.start":
         if (h.man) {
           timer(`stare.${h.man}`, G.stareSeconds, "talk.stare", { man: h.man });
-          if (h.man === "Donnie") timer("stare.hand.Donnie", G.stareDuringHandSeconds, "talk.stare.hand", { man: h.man });
+          if (h.man === "Donnie") {
+            staringAtDonnie = true;
+            armDonnieTell();
+          }
         }
         break;
       case "stare.end":
         if (h.man) {
           cancel(`stare.${h.man}`);
-          cancel(`stare.hand.${h.man}`);
+          if (h.man === "Donnie") {
+            staringAtDonnie = false;
+            cancel("stare.hand.Donnie");
+          }
         }
         break;
       case "teller.out_of_view":
