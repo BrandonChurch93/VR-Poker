@@ -1,0 +1,31 @@
+
+ RUN  v4.1.12 /home/user/workspace/guide
+
+CANDIDATE 6a1096d58dc2d6919235ed905652f27f28518278
+stdout | tests/B17014/motor.test.ts > motor and second hand: drop
+MOTOR {"mode":"drop","on":2030,"edge":2095,"bought":[{"uid":"bought.1","item":"clippers","tick":827},{"uid":"bought.2","item":"tonic","tick":1724}],"cards":["shop.buy:clippers","shop.buy:tonic"],"trace":[[2095,[null,"bought.2"],null,null,null],[2106,[null,"bought.2"],null,null,null],[2107,[null,"bought.2"],null,null,null],[2134,[null,"bought.2"],null,null,null],[2135,[null,"bought.2"],null,null,null],[2294,[null,"bought.2"],null,null,null]],"sound":[[2030,"clip.on","play",null],[2030,"clip.buzz","play","clip.buzz"],[2095,"tonic.open","play",null],[2095,"clip.buzz","stop","clip.buzz"]],"issues":[],"count":0}
+
+stdout | tests/B17014/motor.test.ts > motor and second hand: lost
+MOTOR {"mode":"lost","on":2030,"edge":2095,"bought":[{"uid":"bought.1","item":"clippers","tick":827},{"uid":"bought.2","item":"tonic","tick":1724}],"cards":["shop.buy:clippers","shop.buy:tonic"],"trace":[[2095,[null,"bought.2"],null,false,false],[2106,[null,"bought.2"],null,false,false],[2107,[null,"bought.2"],null,true,true],[2134,[null,"bought.2"],null,true,true],[2135,[null,"bought.2"],null,true,false],[2294,[null,"bought.2"],null,true,false]],"sound":[[2030,"clip.on","play",null],[2030,"clip.buzz","play","clip.buzz"],[2095,"tonic.open","play",null],[2095,"clip.buzz","stop","clip.buzz"]],"issues":[],"count":0}
+
+stdout | tests/B17014/motor.test.ts > motor and second hand: switch
+MOTOR {"mode":"switch","on":2030,"edge":2095,"bought":[{"uid":"bought.1","item":"clippers","tick":827},{"uid":"bought.2","item":"tonic","tick":1724}],"cards":["shop.buy:clippers","shop.buy:tonic"],"trace":[[2095,["bought.1","bought.2"],null,null,null],[2106,["bought.1","bought.2"],null,null,null],[2107,["bought.1","bought.2"],null,null,null],[2134,["bought.1","bought.2"],null,null,null],[2135,["bought.1","bought.2"],null,null,null],[2294,["bought.1","bought.2"],null,null,null]],"sound":[[2030,"clip.on","play",null],[2030,"clip.buzz","play","clip.buzz"],[2095,"tonic.open","play",null],[2095,"clip.off","play",null],[2095,"clip.buzz","stop","clip.buzz"]],"issues":[],"count":0}
+
+stdout | tests/B17014/motor.test.ts > motor and second hand: other
+MOTOR {"mode":"other","on":2030,"edge":2095,"bought":[{"uid":"bought.1","item":"clippers","tick":827},{"uid":"bought.2","item":"tonic","tick":1724}],"cards":["shop.buy:clippers","shop.buy:tonic"],"trace":[[2095,["bought.1",null],{"thing":"bought.1","since":2030},false,false],[2106,["bought.1",null],{"thing":"bought.1","since":2030},false,false],[2107,["bought.1",null],{"thing":"bought.1","since":2030},true,true],[2134,["bought.1",null],{"thing":"bought.1","since":2030},true,true],[2135,["bought.1",null],{"thing":"bought.1","since":2030},true,false],[2294,["bought.1",null],{"thing":"bought.1","since":2030},true,false]],"sound":[[2030,"clip.on","play",null],[2030,"clip.buzz","play","clip.buzz"]],"issues":[],"count":0}
+
+stdout | tests/B17014/motor.test.ts > motor and second hand: stay
+MOTOR {"mode":"stay","on":2030,"edge":2095,"bought":[{"uid":"bought.1","item":"clippers","tick":827},{"uid":"bought.2","item":"tonic","tick":1724}],"cards":["shop.buy:clippers","shop.buy:tonic"],"trace":[[2095,["bought.1","bought.2"],{"thing":"bought.1","since":2030},null,null],[2106,["bought.1","bought.2"],{"thing":"bought.1","since":2030},null,null],[2107,["bought.1","bought.2"],{"thing":"bought.1","since":2030},null,null],[2134,["bought.1","bought.2"],{"thing":"bought.1","since":2030},null,null],[2135,["bought.1","bought.2"],{"thing":"bought.1","since":2030},null,null],[2294,["bought.1","bought.2"],{"thing":"bought.1","since":2030},null,null]],"sound":[[2030,"clip.on","play",null],[2030,"clip.buzz","play","clip.buzz"],[2095,"tonic.open","play",null]],"issues":[],"count":0}
+
+ ✓ tests/B17014/motor.test.ts (5 tests) 23757ms
+   ✓ motor and second hand: drop  5921ms
+   ✓ motor and second hand: lost  5473ms
+   ✓ motor and second hand: switch  4273ms
+   ✓ motor and second hand: other  4101ms
+   ✓ motor and second hand: stay  3987ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  19:56:33
+   Duration  28.67s (transform 3.81s, setup 0ms, import 4.72s, tests 23.76s, environment 0ms)
+
