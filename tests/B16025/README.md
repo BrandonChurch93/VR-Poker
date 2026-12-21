@@ -49,3 +49,41 @@ All eight state slices begin at zero, strictly increase and end within the take.
 The capture spans 10020 ticks at 60 Hz: 167 s, equivalent to 5010 frames at 30 fps and 8016000 sample frames at 48 kHz. These are expected export counts, not decoded measurements. All 44 started cues match file timing. No end cuts or integer cutTick in saved speaking/coming slices. The builder waited 228 ticks. A1.06 ends at 9954, leaving 66 ticks for the declared 35-tick tail. This check covers the [builder's speech and bought-item scope](https://github.com/BrandonChurch93/VR-Poker/blob/3aac0ae8f17139aab6d6deba5c8840052cbc8451/tools/phase7take.mjs#L812-L836), not all non-voice event tails.
 
 The [in-process shipped mix](https://github.com/BrandonChurch93/VR-Poker/blob/3aac0ae8f17139aab6d6deba5c8840052cbc8451/tools/phase7take.mjs#L862-L872) measured −18.80 LUFS over the full take, 116 unique keys used, 116 shipped, zero missing. This is outside −18 ± 0.5 before considering the peak exception. The capture record alone does not state true peak, peak hold, per-line margins, or mixer play/skip counts. No claim of a finished AAC result.
+
+## D · Full offline program verification on those bytes
+
+One `node tools/mix.mjs --take "$T" --shipped` on clean R with the same environment, 02:07:56.779 to 02:08:27.637 MT. Estimate 60 s, group KILL cap 120 s, 16629444608 bytes free, PGID 18687, exit 0 in 30.854 s. No new capture. [Raw output](mix.log) and [complete stock mix record](preview01.wholehand.mix.wav.record.json.gz) are retained. The record includes all used input hashes, play rows, levels, and checks. Compression and comparison took 0.104 s under a 60 s cap, 16577110016 bytes free.
+
+| Artifact | SHA-256 |
+|---|---|
+| Raw mix log | `65284037824dbcf8de81314a3a87c2a66c8ac10b1b7fea5a13680d9a131a8149` |
+| R public/audio/manifest.json | `60d0b0e2e7afceccb073d47b763ac649ac61261e0c2e0b62c8e1078801c8870a` |
+| Mix record, 208295 B original | `02b8f41da572f5f2ebb47312ff91ab238e856c798f90329cf9782a387b37abe1` |
+| Mix record, 21545 B gzip | `9e7fd8c23a9d5fe33848067b7cb76ef79edc46c92ce2232cb081bdf5e1c937d2` |
+| WAV, 32064044 B, local only | `9baf894ee670bf7f201a804976269855b69c7e49400f9265c318bb0e04f80fb5` |
+
+The stereo PCM16 output has 8016000 frames per channel at 48000 Hz. All five [stock checks](https://github.com/BrandonChurch93/VR-Poker/blob/3aac0ae8f17139aab6d6deba5c8840052cbc8451/tools/mix.mjs#L547-L552) passed, including songs after band filtering. The mixer reports −18.80 LUFS, heldByPeak=true, −1.01 dBTP, program gain −1.21 dB. This passes by the [single-gain peak rule](https://github.com/BrandonChurch93/VR-Poker/blob/3aac0ae8f17139aab6d6deba5c8840052cbc8451/tools/lib/mixer.mjs#L876-L889), not by being within half a LU. No separate decoding of the WAV or AAC is claimed. The largest absolute sample, not necessarily the true-peak instant, is right at 28.7856 s, D4.05 active.
+
+346 plays from 466 event rows; 0 skipped, 0 notes, all 116 unique inputs shipped. Aggregate speech +13.74 dB; 44/44 whole lines reach +10 dB, G4.21 lowest +11.14 dB. Three extra null measurements, E1.11–13, ended before the capture began. The 44 numeric ID rows match the 44 call-through cues in order. Each cue observation is one tick after the event timestamp: [systems run before the tick increments](https://github.com/BrandonChurch93/VR-Poker/blob/3aac0ae8f17139aab6d6deba5c8840052cbc8451/src/core/engine.ts#L80-L85), [the builder writes after stepping](https://github.com/BrandonChurch93/VR-Poker/blob/3aac0ae8f17139aab6d6deba5c8840052cbc8451/tools/phase7take.mjs#L492-L502), and [audio uses the actual event tick](https://github.com/BrandonChurch93/VR-Poker/blob/3aac0ae8f17139aab6d6deba5c8840052cbc8451/tools/mix.mjs#L321-L327). No retiming. The final measured line A1.06 ends at 165.880 s, 1.120 s before the boundary.
+
+### Endpoint caveat
+
+The final changes in soundCount are not dialogue cuts. The following non-loop plays, all rate 1 with no offset, start late enough that their recorded lengths exceed the time left. The mixer [clips at take length](https://github.com/BrandonChurch93/VR-Poker/blob/3aac0ae8f17139aab6d6deba5c8840052cbc8451/tools/lib/mixer.mjs#L660-L673) and applies a [10 ms end fade](https://github.com/BrandonChurch93/VR-Poker/blob/3aac0ae8f17139aab6d6deba5c8840052cbc8451/tools/lib/mixer.mjs#L870-L875).
+
+| Source | Shipped piece | Start tick | Mixed / source seconds |
+|---|---|---:|---:|
+| Vince | money.push.1 | 9983 | 0.6167 / 0.81 |
+| Fan | fan.tick.3 | 10001 | 0.3167 / 0.63 |
+| Sal | money.push.2 | 10013 | 0.1167 / 0.84 |
+
+These are file-extent findings, not proof of audible harm, a skipped play, or a failure of the speech-tail check. Do not change timing or append media to this fixture.
+
+### Shipped files and music
+
+All 116 keys resolved to public/audio/opus. To display each exact file and SHA-256 from the retained mix record without running the mixer:
+
+```bash
+gzip -dc preview01.wholehand.mix.wav.record.json.gz | jq -r '.used | to_entries[] | [.key,.value.file,.value.sha256] | @tsv'
+```
+
+Music: “In Your Arms” and “Nile's Blues” by Kevin MacLeod ([incompetech.com](https://incompetech.com/)), [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). Excerpts level-adjusted, radio-filtered, spatialized and mixed in game. See [R credits](https://github.com/BrandonChurch93/VR-Poker/blob/3aac0ae8f17139aab6d6deba5c8840052cbc8451/CREDITS.md#L7-L13).
