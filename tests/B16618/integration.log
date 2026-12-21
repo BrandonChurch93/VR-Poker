@@ -1,0 +1,611 @@
+
+> vr-poker@0.0.0 test
+> vitest run tests/B16606/quarter.test.ts tests/table.quarter-flight.test.ts tests/table.quarter-scoop.test.ts tests/shop.made.test.ts tests/hands.mouse-drop.test.ts tests/sound.things.test.ts tests/livesound.visibility.test.ts tests/room.shaders.test.ts --reporter verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/B16518[39m
+
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2ma peanut let go over the ashtray: peanut.ashtray, then peanut.land
+[22m[39mMEASURED a peanut let go over the ashtray: the table said 15 hit peanut.0 on ashtray 2.13; 35 landed peanut.0 on felt 0.74 | heard 15 peanut.ashtray 0.387; 35 peanut.land 0.175
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22mnames only sounds of the list that have a kept piece, and no money (the table says money itself)[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22ma peanut let go over the ashtray: peanut.ashtray, then peanut.land[33m 868[2mms[22m[39m
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2ma peanut let go over the player's glass, half full: peanut.plop
+[22m[39mMEASURED a peanut let go over the player's glass, half full: the table said 15 landed peanut.0 on glass.You 2.13 | heard 15 peanut.plop 0.425
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22ma peanut let go over the player's glass, half full: peanut.plop[32m 111[2mms[22m[39m
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2ma peanut let go over the player's glass, empty: nothing sounds
+[22m[39mMEASURED a peanut let go over the player's glass, empty: the table said 15 landed peanut.0 on glass.You 2.13 | heard nothing
+
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2ma peanut let go 0.3 m over the felt (it lands twice inside half a second): peanut.land
+[22m[39mMEASURED a peanut let go 0.3 m over the felt (it lands twice inside half a second): the table said 17 landed peanut.0 on felt 2.37; 27 landed peanut.0 on felt 0.81 | heard 17 peanut.land 0.409
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22ma peanut let go over the player's glass, empty: nothing sounds[32m 71[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22ma peanut let go 0.3 m over the felt (it lands twice inside half a second): peanut.land[32m 116[2mms[22m[39m
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2ma peanut pushed off the table's edge: peanut.land
+[22m[39mMEASURED a peanut pushed off the table's edge: the table said 32 landed peanut.0 on floor 4.52; 51 landed peanut.0 on floor 1.61; 51 left_table peanut.0 on floor 0.84; 58 landed peanut.0 on floor 0.50 | heard 32 peanut.land 0.954
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22ma peanut pushed off the table's edge: peanut.land[32m 141[2mms[22m[39m
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2ma die tossed onto the felt (it lands three times): dice.roll
+[22m[39mMEASURED a die tossed onto the felt (it lands three times): the table said 12 landed dice.0 on felt 1.93; 23 landed dice.0 on felt 0.85; 27 landed dice.0 on felt 0.36 | heard 12 dice.roll 0.654
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22ma die tossed onto the felt (it lands three times): dice.roll[32m 136[2mms[22m[39m
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2ma die pushed off the table's edge: dice.floor
+[22m[39mMEASURED a die pushed off the table's edge: the table said 32 landed dice.0 on floor 4.52; 57 landed dice.0 on floor 2.05; 68 landed dice.0 on floor 0.88; 72 left_table dice.0 on floor 0.50 | heard 32 dice.floor 1.000
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22ma die pushed off the table's edge: dice.floor[32m 117[2mms[22m[39m
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2ma die thrown at the wall: drop.wall, then dice.floor
+[22m[39mMEASURED a die thrown at the wall: the table said 14 hit dice.0 on wall 7.97; 47 landed dice.0 on floor 5.28; 58 hit dice.0 on table 1.57; 76 landed dice.0 on floor 2.37; 89 landed dice.0 on floor 1.06; 94 landed dice.0 on floor 0.42; 94 left_table dice.0 on floor 0.27 | heard 14 drop.wall 1.000; 47 dice.floor 1.000
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22ma die thrown at the wall: drop.wall, then dice.floor[32m 128[2mms[22m[39m
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2ma second glass let go over the rail: glass.down_wood
+[22m[39mMEASURED a second glass let go over the rail: the table said 13 landed glass.4 on rail 1.72 | heard 13 glass.down_wood 1.000
+
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2ma second glass let go over the felt: glass.down_felt
+[22m[39mMEASURED a second glass let go over the felt: the table said 11 landed glass.4 on felt 1.47 | heard 11 glass.down_felt 0.826
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22ma second glass let go over the rail: glass.down_wood[32m 99[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22ma second glass let go over the felt: glass.down_felt[32m 105[2mms[22m[39m
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2ma second glass pushed off the table's edge (it breaks: no sound of a glass that lands): nothing sounds
+[22m[39mMEASURED a second glass pushed off the table's edge (it breaks: no sound of a glass that lands): the table said 31 landed glass.4 on floor 4.44; 31 activity glass.4 on floor 4.44; 39 landed glass.4 on floor 0.64; 39 left_table glass.4 on floor 0.64 | heard nothing
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22ma second glass pushed off the table's edge (it breaks: no sound of a glass that lands): nothing sounds[32m 146[2mms[22m[39m
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2ma second glass let go 0.15 m over the floor beside the table (under the speed that breaks it): glass.bounce
+[22m[39mMEASURED a second glass let go 0.15 m over the floor beside the table (under the speed that breaks it): the table said 13 landed glass.4 on floor 1.72; 16 left_table glass.4 on floor 0.00 | heard 13 glass.bounce 0.916
+
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2mthe player's own glass let go over the felt (it goes to its place by a way: the table says no row): nothing sounds
+[22m[39mMEASURED the player's own glass let go over the felt (it goes to its place by a way: the table says no row): the table said nothing | heard nothing
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22ma second glass let go 0.15 m over the floor beside the table (under the speed that breaks it): glass.bounce[32m 89[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22mthe player's own glass let go over the felt (it goes to its place by a way: the table says no row): nothing sounds[32m 67[2mms[22m[39m
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2mthe whiskey bottle let go over the felt: bottle.down
+[22m[39mMEASURED the whiskey bottle let go over the felt: the table said 11 landed whiskey_bottle on felt 1.47 | heard 11 bottle.down 0.845
+
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2ma beer bottle let go over the felt: beer.down
+[22m[39mMEASURED a beer bottle let go over the felt: the table said 12 landed beer_bottle.0 on felt 1.64 | heard 12 beer.down 1.000
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22mthe whiskey bottle let go over the felt: bottle.down[32m 70[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22ma beer bottle let go over the felt: beer.down[32m 74[2mms[22m[39m
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2ma beer bottle let go over the rail: beer.down
+[22m[39mMEASURED a beer bottle let go over the rail: the table said 12 landed beer_bottle.0 on rail 1.55 | heard 12 beer.down 1.000
+
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2mthe car keys let go over the felt: keys.drop
+[22m[39mMEASURED the car keys let go over the felt: the table said 16 landed keys on felt 2.21 | heard 16 keys.drop 0.873
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22ma beer bottle let go over the rail: beer.down[32m 57[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22mthe car keys let go over the felt: keys.drop[32m 79[2mms[22m[39m
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2mthe lighter let go over the felt: drop.felt
+[22m[39mMEASURED the lighter let go over the felt: the table said 13 landed lighter on felt 1.80 | heard 13 drop.felt 0.795
+
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2mthe lighter pushed off the table's edge: drop.metal_floor
+[22m[39mMEASURED the lighter pushed off the table's edge: the table said 31 landed lighter on floor 4.44; 31 left_table lighter on floor 1.19; 42 landed lighter on floor 0.83 | heard 31 drop.metal_floor 0.928
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22mthe lighter let go over the felt: drop.felt[32m 100[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22mthe lighter pushed off the table's edge: drop.metal_floor[32m 99[2mms[22m[39m
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2mthe lighter thrown at the wall: drop.wall, then drop.metal_floor
+[22m[39mMEASURED the lighter thrown at the wall: the table said 14 hit lighter on wall 7.97; 47 landed lighter on floor 5.28; 58 hit lighter on table 1.57; 60 landed lighter on floor 1.07; 62 left_table lighter on floor 0.31 | heard 14 drop.wall 1.000; 47 drop.metal_floor 0.928
+
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2ma camera pushed off the table's edge: drop.plastic_floor
+[22m[39mMEASURED a camera pushed off the table's edge: the table said 31 landed camera.0 on floor 4.44; 37 landed camera.0 on floor 0.46; 37 left_table camera.0 on floor 0.63 | heard 31 drop.plastic_floor 0.862
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22mthe lighter thrown at the wall: drop.wall, then drop.metal_floor[32m 76[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22ma camera pushed off the table's edge: drop.plastic_floor[32m 64[2mms[22m[39m
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2ma boombox pushed off the table's edge: drop.plastic_floor
+[22m[39mMEASURED a boombox pushed off the table's edge: the table said 30 landed boombox.0 on floor 4.20; 32 left_table boombox.0 on floor 0.79 | heard 30 drop.plastic_floor 0.862
+
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2ma second glass thrown at the beer case: glass.tip, then beer.crate
+[22m[39mMEASURED a second glass thrown at the beer case: the table said 8 tipped glass.4 on felt 0.79; 8 hit beer_case on glass.4 2.99; 10 landed glass.4 on crate 1.23; 57 landed glass.4 on floor 2.94; 57 activity glass.4 on floor 2.94; 62 landed glass.4 on floor 0.38; 62 left_table glass.4 on floor 0.23 | heard 8 glass.tip 0.321; 8 beer.crate 1.000
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22ma boombox pushed off the table's edge: drop.plastic_floor[32m 62[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22ma second glass thrown at the beer case: glass.tip, then beer.crate[32m 80[2mms[22m[39m
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2mthe beer case lifted 0.1 m and let go: beer.crate
+[22m[39mMEASURED the beer case lifted 0.1 m and let go: the table said 11 landed beer_case on crate 1.39 | heard 11 beer.crate 0.965
+
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2ma die let go over the beer case (too light to shift the bottles): nothing sounds
+[22m[39mMEASURED a die let go over the beer case (too light to shift the bottles): the table said 13 hit dice.0 on beer_case 1.80; 48 landed dice.0 on crate 2.21; 60 landed dice.0 on crate 0.97; 65 landed dice.0 on crate 0.38 | heard nothing
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22mthe beer case lifted 0.1 m and let go: beer.crate[32m 61[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22ma die let go over the beer case (too light to shift the bottles): nothing sounds[32m 72[2mms[22m[39m
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2ma dealt card thrown off the table: cards.floor once at the landing tick, position and force
+[22m[39mMEASURED a dealt card thrown off the table: the table said 44 landed card.0 on felt 0.00; 71 hit card.0 on wall 2.32; 87 landed card.0 on floor 3.08; 87 left_table card.0 on floor 0.30; 96 came_back card.0 on Donnie 0.00; 132 landed card.0 on felt 0.00 | heard 87 cards.floor 1.000
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22ma card still in the dealer's deck cannot be held or thrown and makes no floor sound[32m 45[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22ma dealt card thrown off the table: cards.floor once at the landing tick, position and force[32m 158[2mms[22m[39m
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2ma peanut brought to the player's mouth: peanut.crunch on the tick it is eaten, at his mouth, at plain force
+[22m[39mMEASURED a peanut at the mouth: the table said 3 activity peanut.0 on You 0.00; 3 eaten peanut.0 on You 0.00 | heard 3 peanut.crunch 0.309
+
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2ma second glass thrown into a man's glass: one glass.tip and one glass.clink on the tick they meet, and no setting down of a glass that lies
+[22m[39mMEASURED a glass into a glass: the table said 4 tipped glass.Donnie on felt 1.13; 4 spill glass.Donnie on felt 0.50; 4 tipped glass.4 on felt 1.35; 4 spill glass.4 on felt 0.50; 4 hit glass.Donnie on glass.4 1.74; 6 landed glass.4 on felt 0.65; 14 hit glass.4 on rail 0.99; 17 hit glass.4 on rail 0.90; 20 hit glass.4 on rail 0.86; 23 hit glass.4 on rail 0.82; 26 hit glass.4 on rail 0.78; 29 hit glass.4 on rail 0.74; 32 hit glass.4 on rail 0.70; 35 hit glass.4 on rail 0.66; 38 hit glass.4 on rail 0.62; 41 hit glass.4 on rail 0.58; 44 hit glass.4 on rail 0.54; 47 hit glass.4 on rail 0.50; 50 hit glass.4 on rail 0.46; 53 hit glass.4 on rail 0.42; 56 hit glass.4 on rail 0.39; 75 landed glass.Donnie on felt 0.98; 123 came_back glass.Donnie on Donnie 0.00 | heard 4 glass.tip 0.515; 4 glass.clink 1.000
+
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2mtwo dice let go together are one roll; a die let go after the roll's 1.5 s is a second one
+[22m[39mMEASURED two dice, then one: the table said 12 landed dice.0 on felt 1.93; 12 landed dice.1 on felt 1.93; 23 landed dice.0 on felt 0.85; 23 landed dice.1 on felt 0.85; 27 landed dice.0 on felt 0.36; 27 landed dice.1 on felt 0.36; 212 landed dice.0 on felt 1.93; 223 landed dice.0 on felt 0.85; 227 landed dice.0 on felt 0.36 | heard 12 dice.roll 0.654; 212 dice.roll 0.549
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22ma peanut brought to the player's mouth: peanut.crunch on the tick it is eaten, at his mouth, at plain force[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22ma second glass thrown into a man's glass: one glass.tip and one glass.clink on the tick they meet, and no setting down of a glass that lies[32m 57[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22mtwo dice let go together are one roll; a die let go after the roll's 1.5 s is a second one[32m 63[2mms[22m[39m
+[90mstdout[2m | tests/table.quarter-scoop.test.ts[2m > [22m[2mone tracked hand: pinch on the same pair of loose quarters
+[22m[39m{
+  mode: [32m'pinch'[39m,
+  most: [33m1[39m,
+  got: [ [32m'made.1.2'[39m ],
+  released: [ [32m'made.1.2'[39m ],
+  releaseTicks: [ [33m5474[39m ],
+  foreign: [],
+  other: [
+    [ [32m'made.1'[39m, [32m'table'[39m ],
+    [ [32m'made.1.3'[39m, [32m'table'[39m ],
+    [ [32m'made.1.4'[39m, [32m'table'[39m ],
+    [ [32m'made.1.5'[39m, [32m'table'[39m ],
+    [ [32m'made.1.6'[39m, [32m'table'[39m ],
+    [ [32m'made.1.7'[39m, [32m'table'[39m ],
+    [ [32m'made.1.8'[39m, [32m'table'[39m ],
+    [ [32m'made.1.9'[39m, [32m'table'[39m ]
+  ]
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.quarter-scoop.test.ts[2m > [22mone tracked hand: pinch on the same pair of loose quarters[33m 7196[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-drop.test.ts[2m > [22m[2ma quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5)[2m > [22m[2mloose quarter pickup (Shift: false), then an actual throw at Donnie
+[22m[39mpicked { shift: [33mfalse[39m, ids: [ [32m'made.1'[39m ], primary: [32m'made.1'[39m }
+thrown {
+  shift: [33mfalse[39m,
+  hits: [ [32m'made.1'[39m ],
+  releaseTicks: [ [33m1745[39m ],
+  answers: [ [32m'use.quarters.hit.donnie'[39m ],
+  spent: [ [32m'quarters:house:10'[39m ],
+  wristMost: [33m0.5599990485764418[39m,
+  stepMost: [33m0.03993307112081422[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-drop.test.ts[2m > [22ma quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5)[2m > [22mloose quarter pickup (Shift: false), then an actual throw at Donnie[33m 9802[2mms[22m[39m
+[90mstdout[2m | tests/table.quarter-scoop.test.ts[2m > [22m[2mone tracked hand: fist on the same pair of loose quarters
+[22m[39m{
+  mode: [32m'fist'[39m,
+  most: [33m7[39m,
+  got: [
+    [32m'made.1'[39m,
+    [32m'made.1.2'[39m,
+    [32m'made.1.3'[39m,
+    [32m'made.1.4'[39m,
+    [32m'made.1.5'[39m,
+    [32m'made.1.6'[39m,
+    [32m'made.1.7'[39m
+  ],
+  released: [
+    [32m'made.1'[39m,
+    [32m'made.1.2'[39m,
+    [32m'made.1.3'[39m,
+    [32m'made.1.4'[39m,
+    [32m'made.1.5'[39m,
+    [32m'made.1.6'[39m,
+    [32m'made.1.7'[39m
+  ],
+  releaseTicks: [ [33m5474[39m ],
+  foreign: [],
+  other: [ [ [32m'made.1.8'[39m, [32m'table'[39m ], [ [32m'made.1.9'[39m, [32m'table'[39m ] ]
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.quarter-scoop.test.ts[2m > [22mone tracked hand: fist on the same pair of loose quarters[33m 4247[2mms[22m[39m
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2ma night nobody plays in holds no row of a loose thing: the log is the same, row for row, with and without the table of sounds
+[22m[39mMEASURED a night of 6,000 ticks, seed 3, no player: 183 rows with the table of sounds, 183 without
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22mreads a row purely: a hit said either way round, no sound for a speed of 0, for a thing it does not know or for a kind no row names[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22ma night nobody plays in holds no row of a loose thing: the log is the same, row for row, with and without the table of sounds[33m 10006[2mms[22m[39m
+[90mstdout[2m | tests/sound.things.test.ts[2m > [22m[2ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22m[2mfingers in the peanut bowl: peanut.bowl on the tick an empty hand closes in the bowl, at the bowl, at plain force; one a peanut taken, none for a hand that stays closed or closes beside it
+[22m[39mMEASURED fingers in the bowl: the hand closed on tick 8; peanut.bowl on tick 8 at (0.816, 0.765, 0.896), gain 0.400; 2 sounds for 2 peanuts taken, 0 for a hand that stayed closed or closed beside the bowl
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22mfingers in the peanut bowl: peanut.bowl on the tick an empty hand closes in the bowl, at the bowl, at plain force; one a peanut taken, none for a hand that stays closed or closes beside it[32m 24[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/sound.things.test.ts[2m > [22ma loose thing sounds where it lands (src/sound/things.ts)[2m > [22mis asked for when the player comes to it and not ahead of the lines: every sound that only a loose thing plays is on the loader's list of them[32m 7[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-drop.test.ts[2m > [22m[2ma quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5)[2m > [22m[2mloose quarter pickup (Shift: true), then an actual throw at Donnie
+[22m[39mpicked {
+  shift: [33mtrue[39m,
+  ids: [
+    [32m'made.1'[39m,
+    [32m'made.1.2'[39m,
+    [32m'made.1.3'[39m,
+    [32m'made.1.4'[39m,
+    [32m'made.1.5'[39m,
+    [32m'made.1.6'[39m
+  ],
+  primary: [32m'made.1'[39m
+}
+thrown {
+  shift: [33mtrue[39m,
+  hits: [
+    [32m'made.1'[39m,
+    [32m'made.1.2'[39m,
+    [32m'made.1.3'[39m,
+    [32m'made.1.4'[39m,
+    [32m'made.1.5'[39m,
+    [32m'made.1.6'[39m
+  ],
+  releaseTicks: [ [33m1745[39m ],
+  answers: [ [32m'use.quarters.hit.donnie'[39m ],
+  spent: [ [32m'quarters:house:10'[39m ],
+  wristMost: [33m0.5599990485764418[39m,
+  stepMost: [33m0.03993307112081422[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-drop.test.ts[2m > [22ma quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5)[2m > [22mloose quarter pickup (Shift: true), then an actual throw at Donnie[33m 5887[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-drop.test.ts[2m > [22ma quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5)[2m > [22mcancel before a Shift pickup reaches the coin, retry plain: no surviving scoop[33m 5351[2mms[22m[39m
+[90mstdout[2m | tests/B16606/quarter.test.ts[2m > [22m[2mmouse: glass
+[22m[39mglass released [33m1755[39m made.1 [33m1755[39m [90mundefined[39m [33m1755[39m [90mundefined[39m
+glass {"rows":[{"what":"landed","id":"made.1","at":[0.2251161,0.825,0.3249523],"speed":0.6515522627940272,"on":"glass.You","tick":1758}],"sounds":[{"tick":1758,"action":"play","id":"coins.single","kind":"sound","at":[0.2251161,0.825,0.3249523],"source":null,"gain":0.246102,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"atRest":[0.2251161,0.8508241257503218,0.3249523],"on":"rail"}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16606/quarter.test.ts[2m > [22mmouse: glass[33m 8483[2mms[22m[39m
+[90mstdout[2m | tests/table.quarter-scoop.test.ts[2m > [22m[2mtwo controller groups: second release +0 ticks
+[22m[39mgroups [ [32m'made.1.6'[39m, [32m'made.1.2'[39m ] [ [32m'made.1.5'[39m, [32m'made.1.6'[39m, [32m'made.1.7'[39m, [32m'made.1.8'[39m, [32m'made.1.9'[39m ] [ [32m'made.1'[39m, [32m'made.1.2'[39m, [32m'made.1.3'[39m, [32m'made.1.4'[39m ]
+joint [33m5587[39m [
+  [32m'made.1'[39m,   [32m'made.1.2'[39m,
+  [32m'made.1.3'[39m, [32m'made.1.4'[39m,
+  [32m'made.1.5'[39m, [32m'made.1.6'[39m,
+  [32m'made.1.7'[39m, [32m'made.1.8'[39m,
+  [32m'made.1.9'[39m
+] [
+  { tick: [33m5598[39m, by: [32m'throw'[39m, what: [32m'quarters.throw_at_man'[39m },
+  { tick: [33m5604[39m, by: [32m'throw'[39m, what: [32m'quarters.throw_at_man'[39m }
+] [ [32m'use.quarters.hit.donnie'[39m ]
+checked through [33m9311[39m [33m10139[39m [33m10424[39m [
+  { tick: [33m5598[39m, by: [32m'throw'[39m, what: [32m'quarters.throw_at_man'[39m },
+  { tick: [33m5604[39m, by: [32m'throw'[39m, what: [32m'quarters.throw_at_man'[39m }
+] [ [32m'use.quarters.hit.donnie'[39m ]
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.quarter-scoop.test.ts[2m > [22mtwo controller groups: second release +0 ticks[33m 11949[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-drop.test.ts[2m > [22ma quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5)[2m > [22mleft Shift pickup stays latched on blur, then resumes without Shift[33m 4658[2mms[22m[39m
+[90mstdout[2m | tests/B16606/quarter.test.ts[2m > [22m[2mmouse: felt
+[22m[39mfelt released [33m1736[39m made.1 [33m1736[39m [90mundefined[39m [33m1736[39m [90mundefined[39m
+felt {"rows":[{"what":"landed","id":"made.1","at":[0.11775,0.740875,0.3225],"speed":0.6515522627940272,"on":"felt","tick":1739}],"sounds":[{"tick":1739,"action":"play","id":"coins.single","kind":"sound","at":[0.11775,0.740875,0.3225],"source":null,"gain":0.246102,"take":2,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"atRest":[0.11775,0.740875,0.3225],"on":"felt"}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16606/quarter.test.ts[2m > [22mmouse: felt[33m 4946[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-drop.test.ts[2m > [22ma quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5)[2m > [22mShift on a bought pair of dice leaves the ordinary pair intact[33m 2851[2mms[22m[39m
+[90mstdout[2m | tests/B16606/quarter.test.ts[2m > [22m[2mmouse: Donnie
+[22m[39mDonnie released [33m1745[39m made.1 [33m1745[39m [90mundefined[39m [33m1745[39m [90mundefined[39m
+Donnie {"rows":[{"what":"hit","id":"made.1","at":[0.700348360408557,1.0018343512343109,0.171329758983408],"speed":2.185892575563944,"on":"Donnie","tick":1756},{"what":"landed","id":"made.1","at":[0.5663995573365448,0.000875,0.3178303103806256],"speed":4.4388877749492535,"on":"floor","tick":1778},{"what":"landed","id":"made.1","at":[0.5159440651322279,0.000875,0.3730137630089894],"speed":0.8251301946146371,"on":"floor","tick":1788},{"what":"left_table","id":"made.1","at":[0.5159440651322279,0.000875,0.3730137630089894],"speed":0.3782894398184289,"on":"floor","tick":1788}],"sounds":[{"tick":1756,"action":"play","id":"coins.single","kind":"sound","at":[0.39999999999999997,0.74,0],"source":"Donnie","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"atRest":[0.4978943896959233,0.000875,0.3927547934871627],"on":"floor"}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16606/quarter.test.ts[2m > [22mmouse: Donnie[33m 4832[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-drop.test.ts[2m > [22m[2ma quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5)[2m > [22m[2mcarried, the pointer on his own glass, the button's up: the table says it landed in that glass, the glass and the shop count it, the glass has not moved, the wrist on the arm
+[22m[39mMEASURED a quarter dropped in his own glass from the right hand: left it 35 ticks after the up; rows landed on glass.You, 38 ticks after the up; the glass counts 1, the shop 1; the glass from (0.238, 0.782, 0.328) to (0.238, 0.782, 0.328), 0.0 mm; the quarter is away; wrist at most 0.560 m (arm 0.560); largest wrist step 14.5 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-drop.test.ts[2m > [22ma quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5)[2m > [22mthe quarter and the peanut are the things dropped in, the quarter still one thrown at a man, and the let-go is inside the table's own mouth[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-drop.test.ts[2m > [22ma quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5)[2m > [22mcarried, the pointer on his own glass, the button's up: the table says it landed in that glass, the glass and the shop count it, the glass has not moved, the wrist on the arm[33m 4718[2mms[22m[39m
+[90mstdout[2m | tests/table.quarter-scoop.test.ts[2m > [22m[2mtwo controller groups: second release +83 ticks
+[22m[39mgroups [ [32m'made.1.6'[39m, [32m'made.1.2'[39m ] [ [32m'made.1.5'[39m, [32m'made.1.6'[39m, [32m'made.1.7'[39m, [32m'made.1.8'[39m, [32m'made.1.9'[39m ] [ [32m'made.1'[39m, [32m'made.1.2'[39m, [32m'made.1.3'[39m, [32m'made.1.4'[39m ]
+joint [33m5587[39m [
+  [32m'made.1'[39m,   [32m'made.1.2'[39m,
+  [32m'made.1.3'[39m, [32m'made.1.4'[39m,
+  [32m'made.1.5'[39m, [32m'made.1.6'[39m,
+  [32m'made.1.7'[39m, [32m'made.1.8'[39m,
+  [32m'made.1.9'[39m
+] [
+  { tick: [33m5598[39m, by: [32m'throw'[39m, what: [32m'quarters.throw_at_man'[39m },
+  { tick: [33m5687[39m, by: [32m'throw'[39m, what: [32m'quarters.throw_at_man'[39m }
+] [ [32m'use.quarters.hit.donnie'[39m ]
+checked through [33m9311[39m [33m10139[39m [33m10424[39m [
+  { tick: [33m5598[39m, by: [32m'throw'[39m, what: [32m'quarters.throw_at_man'[39m },
+  { tick: [33m5687[39m, by: [32m'throw'[39m, what: [32m'quarters.throw_at_man'[39m }
+] [ [32m'use.quarters.hit.donnie'[39m ]
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.quarter-scoop.test.ts[2m > [22mtwo controller groups: second release +83 ticks[33m 10731[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-drop.test.ts[2m > [22m[2ma quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5)[2m > [22m[2mthe pointer on the felt, the button's up: laid as before, no glass counts it
+[22m[39mMEASURED a quarter let go over the felt: at (0.118, 0.741, 0.323) table; rows felt; the shop counts 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-drop.test.ts[2m > [22ma quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5)[2m > [22mthe pointer on the felt, the button's up: laid as before, no glass counts it[33m 3972[2mms[22m[39m
+[90mstdout[2m | tests/B16606/quarter.test.ts[2m > [22m[2mmouse: handful
+[22m[39mhandful released [33m1745[39m made.1 [33m1745[39m [90mundefined[39m [33m1745[39m made.1
+handful {"rows":[{"what":"hit","id":"made.1","at":[0.700348360408557,1.0018343512343109,0.171329758983408],"speed":2.185892575563944,"on":"Donnie","tick":1756},{"what":"landed","id":"made.1","at":[0.5663995573365448,0.000875,0.3178303103806256],"speed":4.4388877749492535,"on":"floor","tick":1778},{"what":"landed","id":"made.1","at":[0.5159440651322279,0.000875,0.3730137630089894],"speed":0.8251301946146371,"on":"floor","tick":1788},{"what":"left_table","id":"made.1","at":[0.5159440651322279,0.000875,0.3730137630089894],"speed":0.3782894398184289,"on":"floor","tick":1788}],"sounds":[{"tick":1756,"action":"play","id":"coins.single","kind":"sound","at":[0.39999999999999997,0.74,0],"source":"Donnie","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}],"atRest":[0.4978943896959233,0.000875,0.3927547934871627],"on":"floor"}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16606/quarter.test.ts[2m > [22mmouse: handful[33m 4777[2mms[22m[39m
+[90mstdout[2m | tests/B16606/quarter.test.ts[2m > [22m[2mphysical releases: one sound at first felt or wood contact; no stream draw or immediate repeat
+[22m[39mdrop quarter.0 [{"what":"landed","id":"quarter.0","at":[0.05,0.740875,0.3],"speed":1.8615619031322101,"on":"felt","tick":15},{"what":"landed","id":"quarter.0","at":[0.05,0.740875,0.3],"speed":0.36260536625957446,"on":"felt","tick":19}] felt
+drop quarter.1 [{"what":"landed","id":"quarter.1","at":[1.6,0.000875,0.3],"speed":4.158439922660579,"on":"floor","tick":120},{"what":"landed","id":"quarter.1","at":[1.6,0.000875,0.3],"speed":0.7996922828753626,"on":"floor","tick":130}] floor
+drop quarter.2 [{"what":"landed","id":"quarter.2","at":[0.05,0.740875,0.3],"speed":1.8615619031322101,"on":"felt","tick":197},{"what":"landed","id":"quarter.2","at":[0.05,0.740875,0.3],"speed":0.36260536625957446,"on":"felt","tick":201}] felt
+drop quarter.3 [{"what":"landed","id":"quarter.3","at":[1.6,0.002625,0.3],"speed":4.158439922660579,"on":"floor","tick":302},{"what":"landed","id":"quarter.3","at":[1.6,0.002625,0.3],"speed":0.7996922828753626,"on":"floor","tick":312}] floor
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16606/quarter.test.ts[2m > [22mphysical releases: one sound at first felt or wood contact; no stream draw or immediate repeat[32m 105[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16606/quarter.test.ts[2m > [22ma spent or replaced release cannot sound; different hands can land together[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.made.test.ts[2m > [22mwhat a use makes (world.shop.made)[2m > [22mis empty in a new world and on every tick of a night in which nothing is used[33m 2105[2mms[22m[39m
+[90mstdout[2m | tests/hands.mouse-drop.test.ts[2m > [22m[2ma quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5)[2m > [22m[2mthe pointer on a glass the arm does not reach from the seat, the button's up: not dropped in, the arm is not made longer and the glass is not brought
+[22m[39mMEASURED a quarter let go with the pointer on glass.Sal, 1.297 m from the shoulder: the quarter at (0.179, 0.741, 0.315) table; the glass moved 0.0 mm; the shop counts 0; wrist at most 0.560 m; largest wrist step 37.1 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/hands.mouse-drop.test.ts[2m > [22ma quarter is dropped into a glass by the mouse alone (B8726, B8743; kit/13, section 5)[2m > [22mthe pointer on a glass the arm does not reach from the seat, the button's up: not dropped in, the arm is not made longer and the glass is not brought[33m 4579[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.made.test.ts[2m > [22mwhat a use makes (world.shop.made)[2m > [22ma roll cracked: for one tick, loose quarters out of the roll and the roll itself sent away; a quarter can still be thrown after[33m 1493[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.quarter-flight.test.ts[2m > [22mone close, no chain across a gap, no money/cards/keys, no other hand or occupied piece[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.quarter-flight.test.ts[2m > [22ma mate alone hits first, repeats across ticks, distinct men, a miss and a new release[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.quarter-flight.test.ts[2m > [22ma regrip or rest cancels provenance despite the hand's stale lastHeld[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.quarter-flight.test.ts[2m > [22mif the primary vanishes no secondary stays held or inherits a throw[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.quarter-flight.test.ts[2m > [22mearly sleep of the primary cannot replay its hit or silence a still-flying mate[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.quarter-flight.test.ts[2m > [22mearly regrip of the primary cannot replay its hit or silence a still-flying mate[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.quarter-flight.test.ts[2m > [22mpassive hits after lost tracking cannot use even a same-tick lastHeld[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.visibility.test.ts[2m > [22mthe live desktop audio clock[2m > [22mleaves capture, the lobby, and a context suspended elsewhere alone[32m 189[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.visibility.test.ts[2m > [22mthe live desktop audio clock[2m > [22mkeeps the graph, cursor, live sources and player, even on duplicate events[32m 47[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.visibility.test.ts[2m > [22mthe live desktop audio clock[2m > [22mwaits for a pending Sit down, but not after cancellation[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.visibility.test.ts[2m > [22mthe live desktop audio clock[2m > [22mcoalesces show/hide behind a suspend, then a hide behind a resume[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.visibility.test.ts[2m > [22mthe live desktop audio clock[2m > [22mrestores a late pause only if still seated and visible[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.visibility.test.ts[2m > [22mthe live desktop audio clock[2m > [22mnever resumes after shutdown, even with a return in flight[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/livesound.visibility.test.ts[2m > [22mthe live desktop audio clock[2m > [22mdoes not own a rejected pause; retries a refused resume in the next visible press[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.made.test.ts[2m > [22mwhat a use makes (world.shop.made)[2m > [22mthe camera: each shot makes one print out of the camera, and a print no longer kept is sent away by its made name[33m 1568[2mms[22m[39m
+[90mstdout[2m | tests/table.quarter-scoop.test.ts[2m > [22m[2mtwo controller groups: second release +84 ticks
+[22m[39mgroups [ [32m'made.1.6'[39m, [32m'made.1.2'[39m ] [ [32m'made.1.5'[39m, [32m'made.1.6'[39m, [32m'made.1.7'[39m, [32m'made.1.8'[39m, [32m'made.1.9'[39m ] [ [32m'made.1'[39m, [32m'made.1.2'[39m, [32m'made.1.3'[39m, [32m'made.1.4'[39m ]
+joint [33m5587[39m [
+  [32m'made.1'[39m,   [32m'made.1.2'[39m,
+  [32m'made.1.3'[39m, [32m'made.1.4'[39m,
+  [32m'made.1.5'[39m, [32m'made.1.6'[39m,
+  [32m'made.1.7'[39m, [32m'made.1.8'[39m,
+  [32m'made.1.9'[39m
+] [
+  { tick: [33m5598[39m, by: [32m'throw'[39m, what: [32m'quarters.throw_at_man'[39m },
+  { tick: [33m5688[39m, by: [32m'throw'[39m, what: [32m'quarters.throw_at_man'[39m }
+] [ [32m'use.quarters.hit.donnie'[39m, [32m'use.quarters.hit.donnie'[39m ]
+checked through [33m9311[39m [33m10139[39m [33m10424[39m [
+  { tick: [33m5598[39m, by: [32m'throw'[39m, what: [32m'quarters.throw_at_man'[39m },
+  { tick: [33m5688[39m, by: [32m'throw'[39m, what: [32m'quarters.throw_at_man'[39m }
+] [ [32m'use.quarters.hit.donnie'[39m, [32m'use.quarters.hit.donnie'[39m ]
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.quarter-scoop.test.ts[2m > [22mtwo controller groups: second release +84 ticks[33m 10489[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.made.test.ts[2m > [22mwhat a use makes (world.shop.made)[2m > [22ma shot while the flash recharges makes nothing[33m 867[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.made.test.ts[2m > [22mwhat a use makes (world.shop.made)[2m > [22mone cracker pulled off the string and thrown: one firecracker out of the string, and the string stays[33m 804[2mms[22m[39m
+[90mstdout[2m | tests/shop.made.test.ts[2m > [22m[2mwhat a use makes (world.shop.made)[2m > [22m[2mthe same night played twice names the same things on the same ticks
+[22m[39mMEASURED the same night twice: the second thing is handed over on tick 1420 of the night; the uses are pressed 60 and 120 ticks after
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.made.test.ts[2m > [22mwhat a use makes (world.shop.made)[2m > [22mthe same night played twice names the same things on the same ticks[33m 2915[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/shop.made.test.ts[2m > [22mwhat a use makes (world.shop.made)[2m > [22ma use that names no bought thing in the room makes nothing, and a new night counts from 1 again[32m 5[2mms[22m[39m
+[90mstdout[2m | tests/table.quarter-scoop.test.ts[2m > [22m[2mcontroller regrips the primary in flight while other coins still reach Donnie
+[22m[39mregrab before [33m5479[39m made.1.2 [ [33m0.3620218754820971[39m, [33m1.023538220360243[39m, [33m0.5100847091198418[39m ] [ [33m1.523734951820404[39m, [33m-0.16329568177083334[39m, [33m-1.6529669411502215[39m ] [ [33m0.3620218754820971[39m, [33m1.025288220360243[39m, [33m0.5100847091198418[39m ] [ [33m0.379621[39m, [33m1.0427047[39m, [33m0.6346399[39m ]
+regrab after [33m5480[39m made.1.2 [ [33m0.3614309[39m, [33m1.0235857[39m, [33m0.5107258[39m ]
+after regrab [
+  [32m'made.1:Donnie:5492'[39m,
+  [32m'made.1.3:Donnie:5492'[39m,
+  [32m'made.1.4:Donnie:5492'[39m,
+  [32m'made.1.5:Donnie:5492'[39m,
+  [32m'made.1.6:Donnie:5492'[39m,
+  [32m'made.1.7:Donnie:5492'[39m
+] [ { tick: [33m5492[39m, by: [32m'throw'[39m, what: [32m'quarters.throw_at_man'[39m } ] [ [32m'use.quarters.hit.donnie'[39m ]
+checked through [33m9255[39m [33m10083[39m [33m10368[39m [ { tick: [33m5492[39m, by: [32m'throw'[39m, what: [32m'quarters.throw_at_man'[39m } ] [ [32m'use.quarters.hit.donnie'[39m ]
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.quarter-scoop.test.ts[2m > [22mcontroller regrips the primary in flight while other coins still reach Donnie[33m 14194[2mms[22m[39m
+[90mstdout[2m | tests/table.quarter-scoop.test.ts[2m > [22m[2mcontroller quarters: hit
+[22m[39m{
+  mode: [32m'hit'[39m,
+  held: [
+    [32m'made.1'[39m,
+    [32m'made.1.2'[39m,
+    [32m'made.1.3'[39m,
+    [32m'made.1.4'[39m,
+    [32m'made.1.5'[39m,
+    [32m'made.1.6'[39m,
+    [32m'made.1.7'[39m
+  ],
+  primary: [32m'made.1.2'[39m,
+  left: [1mnull[22m
+}
+{
+  mode: [32m'hit'[39m,
+  hits: [
+    [32m'made.1:Donnie:5492'[39m,
+    [32m'made.1.2:Donnie:5492'[39m,
+    [32m'made.1.3:Donnie:5492'[39m,
+    [32m'made.1.4:Donnie:5492'[39m,
+    [32m'made.1.5:Donnie:5492'[39m,
+    [32m'made.1.6:Donnie:5492'[39m,
+    [32m'made.1.7:Donnie:5492'[39m
+  ],
+  answers: [ [32m'use.quarters.hit.donnie'[39m ],
+  landed: [
+    [32m'made.1:floor:5506'[39m,
+    [32m'made.1.2:floor:5506'[39m,
+    [32m'made.1.3:floor:5506'[39m,
+    [32m'made.1.4:floor:5506'[39m,
+    [32m'made.1.5:floor:5506'[39m,
+    [32m'made.1.6:floor:5506'[39m,
+    [32m'made.1.7:floor:5506'[39m,
+    [32m'made.1:floor:5516'[39m,
+    [32m'made.1.2:floor:5516'[39m,
+    [32m'made.1.3:floor:5516'[39m
+  ],
+  released: [
+    [32m'made.1'[39m,
+    [32m'made.1.2'[39m,
+    [32m'made.1.3'[39m,
+    [32m'made.1.4'[39m,
+    [32m'made.1.5'[39m,
+    [32m'made.1.6'[39m,
+    [32m'made.1.7'[39m
+  ],
+  tick: [ [33m5479[39m ]
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.quarter-scoop.test.ts[2m > [22mcontroller quarters: hit[33m 3008[2mms[22m[39m
+[90mstdout[2m | tests/table.quarter-scoop.test.ts[2m > [22m[2mcontroller quarters: miss
+[22m[39m{
+  mode: [32m'miss'[39m,
+  held: [
+    [32m'made.1'[39m,
+    [32m'made.1.2'[39m,
+    [32m'made.1.3'[39m,
+    [32m'made.1.4'[39m,
+    [32m'made.1.5'[39m,
+    [32m'made.1.6'[39m,
+    [32m'made.1.7'[39m
+  ],
+  primary: [32m'made.1.2'[39m,
+  left: [1mnull[22m
+}
+{
+  mode: [32m'miss'[39m,
+  hits: [],
+  answers: [],
+  landed: [
+    [32m'made.1:floor:5496'[39m,
+    [32m'made.1.2:floor:5496'[39m,
+    [32m'made.1.3:floor:5496'[39m,
+    [32m'made.1.4:floor:5496'[39m,
+    [32m'made.1.5:floor:5496'[39m,
+    [32m'made.1.6:floor:5496'[39m,
+    [32m'made.1.7:floor:5496'[39m,
+    [32m'made.1:floor:5506'[39m,
+    [32m'made.1.2:floor:5506'[39m,
+    [32m'made.1.3:floor:5506'[39m
+  ],
+  released: [
+    [32m'made.1'[39m,
+    [32m'made.1.2'[39m,
+    [32m'made.1.3'[39m,
+    [32m'made.1.4'[39m,
+    [32m'made.1.5'[39m,
+    [32m'made.1.6'[39m,
+    [32m'made.1.7'[39m
+  ],
+  tick: [ [33m5469[39m ]
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.quarter-scoop.test.ts[2m > [22mcontroller quarters: miss[33m 2974[2mms[22m[39m
+[90mstdout[2m | tests/table.quarter-scoop.test.ts[2m > [22m[2mcontroller quarters: loss
+[22m[39m{
+  mode: [32m'loss'[39m,
+  held: [
+    [32m'made.1'[39m,
+    [32m'made.1.2'[39m,
+    [32m'made.1.3'[39m,
+    [32m'made.1.4'[39m,
+    [32m'made.1.5'[39m,
+    [32m'made.1.6'[39m,
+    [32m'made.1.7'[39m
+  ],
+  primary: [32m'made.1.2'[39m,
+  left: [1mnull[22m
+}
+{
+  mode: [32m'loss'[39m,
+  hits: [],
+  answers: [],
+  landed: [
+    [32m'made.1:floor:5506'[39m,
+    [32m'made.1.2:floor:5506'[39m,
+    [32m'made.1.3:floor:5506'[39m,
+    [32m'made.1.4:floor:5506'[39m,
+    [32m'made.1.5:floor:5506'[39m,
+    [32m'made.1.6:floor:5506'[39m,
+    [32m'made.1.7:floor:5506'[39m,
+    [32m'made.1:floor:5516'[39m,
+    [32m'made.1.2:floor:5516'[39m,
+    [32m'made.1.3:floor:5516'[39m
+  ],
+  released: [
+    [32m'made.1'[39m,
+    [32m'made.1.2'[39m,
+    [32m'made.1.3'[39m,
+    [32m'made.1.4'[39m,
+    [32m'made.1.5'[39m,
+    [32m'made.1.6'[39m,
+    [32m'made.1.7'[39m
+  ],
+  tick: [ [33m5479[39m ]
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.quarter-scoop.test.ts[2m > [22mcontroller quarters: loss[33m 3058[2mms[22m[39m
+[90mstdout[2m | tests/table.quarter-scoop.test.ts[2m > [22m[2mcontroller quarters: trigger
+[22m[39m{
+  mode: [32m'trigger'[39m,
+  held: [ [32m'made.1.2'[39m ],
+  primary: [32m'made.1.2'[39m,
+  left: [1mnull[22m
+}
+{
+  mode: [32m'trigger'[39m,
+  hits: [ [32m'made.1.2:Donnie:5492'[39m ],
+  answers: [ [32m'use.quarters.hit.donnie'[39m ],
+  landed: [ [32m'made.1.2:floor:5506'[39m, [32m'made.1.2:floor:5516'[39m ],
+  released: [ [32m'made.1.2'[39m ],
+  tick: [ [33m5479[39m ]
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.quarter-scoop.test.ts[2m > [22mcontroller quarters: trigger[33m 3040[2mms[22m[39m
+[90mstdout[2m | tests/table.quarter-scoop.test.ts[2m > [22m[2mcontroller quarters: deal
+[22m[39m{
+  mode: [32m'deal'[39m,
+  held: [
+    [32m'made.1'[39m,
+    [32m'made.1.2'[39m,
+    [32m'made.1.3'[39m,
+    [32m'made.1.4'[39m,
+    [32m'made.1.5'[39m,
+    [32m'made.1.6'[39m,
+    [32m'made.1.7'[39m
+  ],
+  primary: [32m'made.1.2'[39m,
+  left: [1mnull[22m
+}
+{
+  ended: [33m9219[39m,
+  dealt: [33m10047[39m,
+  tick: [33m10332[39m,
+  held: [
+    [32m'right'[39m, [32m'right'[39m,
+    [32m'right'[39m, [32m'right'[39m,
+    [32m'right'[39m, [32m'right'[39m,
+    [32m'right'[39m
+  ]
+}
+{
+  mode: [32m'deal'[39m,
+  hits: [
+    [32m'made.1:Donnie:10355'[39m,
+    [32m'made.1.2:Donnie:10355'[39m,
+    [32m'made.1.3:Donnie:10355'[39m,
+    [32m'made.1.4:Donnie:10355'[39m,
+    [32m'made.1.5:Donnie:10355'[39m,
+    [32m'made.1.6:Donnie:10355'[39m,
+    [32m'made.1.7:Donnie:10355'[39m
+  ],
+  answers: [ [32m'use.quarters.hit.donnie'[39m ],
+  landed: [
+    [32m'made.1:floor:10369'[39m,
+    [32m'made.1.2:floor:10369'[39m,
+    [32m'made.1.3:floor:10369'[39m,
+    [32m'made.1.4:floor:10369'[39m,
+    [32m'made.1.5:floor:10369'[39m,
+    [32m'made.1.6:floor:10369'[39m,
+    [32m'made.1.7:floor:10369'[39m,
+    [32m'made.1:floor:10379'[39m,
+    [32m'made.1.2:floor:10379'[39m,
+    [32m'made.1.3:floor:10379'[39m
+  ],
+  released: [
+    [32m'made.1'[39m,
+    [32m'made.1.2'[39m,
+    [32m'made.1.3'[39m,
+    [32m'made.1.4'[39m,
+    [32m'made.1.5'[39m,
+    [32m'made.1.6'[39m,
+    [32m'made.1.7'[39m
+  ],
+  tick: [ [33m10342[39m ]
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.quarter-scoop.test.ts[2m > [22mcontroller quarters: deal[33m 10907[2mms[22m[39m
+[90mstdout[2m | tests/table.quarter-scoop.test.ts[2m > [22m[2mcontroller quarters: both
+[22m[39m{
+  mode: [32m'both'[39m,
+  held: [ [32m'made.1'[39m, [32m'made.1.3'[39m, [32m'made.1.4'[39m, [32m'made.1.5'[39m, [32m'made.1.6'[39m ],
+  primary: [32m'made.1'[39m,
+  left: [32m'made.1.2'[39m
+}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.quarter-scoop.test.ts[2m > [22mcontroller quarters: both[33m 2768[2mms[22m[39m
+[90mstdout[2m | tests/room.shaders.test.ts
+[22m[39mTHE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+[90mstdout[2m | tests/room.shaders.test.ts[2m > [22m[2mroom WebGL2 shader compile and link check (M178)[2m > [22m[2mcompiles and links every rough room program with walls and a developed photo drawn
+[22m[39m[room.shaders] tier=rough compiled=142 linked=71 shaderErrors=0 consoleShaderErrors=0 wallRgb=[117,84,60] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ [32m✓[39m [30m[46m browser [49m[39m tests/room.shaders.test.ts[2m > [22mroom WebGL2 shader compile and link check (M178)[2m > [22mcompiles and links every rough room program with walls and a developed photo drawn[33m 29167[2mms[22m[39m
+[90mstdout[2m | tests/room.shaders.test.ts[2m > [22m[2mroom WebGL2 shader compile and link check (M178)[2m > [22m[2mcompiles and links every film room program with walls and a developed photo drawn
+[22m[39m[room.shaders] tier=film compiled=216 linked=108 shaderErrors=0 consoleShaderErrors=0 wallRgb=[116,83,59] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ [32m✓[39m [30m[46m browser [49m[39m tests/room.shaders.test.ts[2m > [22mroom WebGL2 shader compile and link check (M178)[2m > [22mcompiles and links every film room program with walls and a developed photo drawn[33m 176482[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m      Tests [22m [1m[32m85 passed[39m[22m[90m (85)[39m
+[2m   Start at [22m 15:30:31
+[2m   Duration [22m 300.53s[2m (transform 13.11s, setup 0ms, import 21.60s, tests 378.84s, environment 1ms)[22m
+
