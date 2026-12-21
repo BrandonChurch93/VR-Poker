@@ -672,8 +672,8 @@ export interface WorkMemory {
   tonicShook: Map<string, Partial<Record<ManName, Vec3>>>;
   /** The zone of the hair the clippers were at on the last tick, by the thing; none while they are at no hair: a cut is heard when they come to his hair, and when they come to his mustache. */
   zoneAt: Map<string, ClippersZone>;
-  /** One answer per man for the current pour, not for the entire grip. */
-  poured: Map<string, { grip: number; lastFlow: number; men: Set<ManName> }>;
+  /** One answer per man for the vessel's current pour, independent of who holds it. */
+  poured: Map<string, { lastFlow: number; spillGrip?: number; men: Set<ManName> }>;
   /** The man an empty hand is on, the tick it last came off one, and its speed on the tick before. */
   touching: Record<HandSide, ManName | null>;
   touchEndedAt: Record<HandSide, number>;
@@ -1603,19 +1603,33 @@ const underPour = (world: Readonly<World>, thing: Thing): ManName | null => {
 export const poursHeard = (world: Readonly<World>, mem: WorkMemory, c?: ShowcaseConfig): HeardPour[] => {
   const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
   const out: HeardPour[] = [];
-  // Keep the table's quiet gap even while a stream misses, fills a glass
-  // or is drunk. The normal event debounce still applies across pours.
+  // Track only pours that reached someone. A miss, sip, glass or airborne
+  // catch can keep the stream alive without attributing another contact.
+  // Test the quiet gap before counting this tick's flow (table/pour.ts).
+  const gap = secondsToTicks(POUR.gapSeconds, c);
+  for (const [id, pour] of mem.poured) {
+    const vessel = world.things?.list?.find(t => t.id === id);
+    if (pour.spillGrip !== undefined && vessel?.data?.pourTick !== world.tick) {
+      // No stream clock: a legacy row stays answered only for that hold.
+      if (!vessel?.heldBy || world.hands?.[vessel.heldBy]?.holds !== id) mem.poured.delete(id);
+    } else if (!vessel || world.tick - pour.lastFlow > gap) mem.poured.delete(id);
+    else if (vessel.data?.pourTick === world.tick) {
+      pour.lastFlow = world.tick;
+      delete pour.spillGrip;
+    }
+  }
   const hear = (thing: Thing, side: HandSide, man: ManName | null) => {
-    const flowing = thing.data?.pourTick === world.tick;
-    if (!flowing && !man) return;
-    const grip = world.hands?.more?.[side]?.grabbedAt ?? -1;
+    if (!man || thing.where !== "hand" || thing.heldBy !== side) return;
+    // A legacy spill row can be the only evidence available. Keep its
+    // grip distinction only until we have a real stream to follow.
+    const spillGrip = thing.data?.pourTick === world.tick ? undefined : world.hands?.more?.[side]?.grabbedAt ?? -1;
     let pour = mem.poured.get(thing.id);
-    if (!pour || pour.grip !== grip || (flowing && world.tick - pour.lastFlow > secondsToTicks(POUR.gapSeconds, c))) {
-      pour = { grip, lastFlow: world.tick, men: new Set() };
+    if (!pour || (pour.spillGrip !== undefined && pour.spillGrip !== spillGrip)) {
+      pour = { lastFlow: world.tick, men: new Set() };
+      if (spillGrip !== undefined) pour.spillGrip = spillGrip;
       mem.poured.set(thing.id, pour);
     }
-    if (flowing) pour.lastFlow = world.tick;
-    if (!man || pour.men.has(man)) return;
+    if (pour.men.has(man)) return;
     pour.men.add(man);
     const whiskey = thing.kind === "whiskey_bottle";
     const order = whiskey && thing.where === "hand" && thing.heldBy === side && !thing.data?.broken &&
@@ -1631,10 +1645,7 @@ export const poursHeard = (world: Readonly<World>, mem: WorkMemory, c?: Showcase
     // A glass intercepts this tick's flow even when full: overflow lands at its foot.
     // Leave the same grip free to splash a man later (pourTo outlives the flow).
     const d = thing.data;
-    if (d?.pourTick === world.tick && (d.sipTick === world.tick || d.pourInTick === world.tick)) {
-      hear(thing, side, null);
-      continue;
-    }
+    if (d?.pourTick === world.tick && (d.sipTick === world.tick || d.pourInTick === world.tick)) continue;
     const held = world.hands?.more?.[side]?.thing?.p;
     hear(thing, side, manAt(world, isPlace(held) ? held : thing.p));
   }
