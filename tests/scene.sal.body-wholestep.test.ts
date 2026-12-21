@@ -132,7 +132,9 @@ import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
 import { joinFromDisk } from "../src/scenes/sal/built/testing";
 import { kindOf } from "../src/scenes/table/kinds";
 import { STEPS } from "../src/scenes/table/handsteps";
-import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
+import { drawnOnMove } from "../src/scenes/table/onmove";
+import { TransferControls, Transfers } from "./B16979/transfers";
+import { KEYS_ACTION } from "../src/scenes/sal/built/keys";
 import { readTheList } from "../src/sound/testing/listread";
 
 /** The furthest a hold may go in one tick between two steps of his body, mm (the lead's B2864). */
@@ -153,6 +155,8 @@ const NIGHTS = [
 
 interface HoldRead { over: number; over5: number; mid: number; most: number; where: string; first: string[] }
 interface NightRead {
+  transfers: Transfers;
+  controls?: TransferControls;
   ticks: number;
   off: number;
   left: HoldRead;
@@ -219,7 +223,7 @@ const readNight = async (seed: number): Promise<NightRead> => {
   const wasE = new THREE.Vector3(), atE = new THREE.Vector3();
   const blankElbow = (): ElbowRead => ({ ticks: 0, over: 0, over1: 0, over5: 0, most: 0, where: "", first: [], alone: 0, further: 0, apart: [] });
   const blank = (): HoldRead => ({ over: 0, over5: 0, mid: 0, most: 0, where: "", first: [] });
-  const out: NightRead = { ticks: 0, off: 0, left: blank(), right: blank(), byTop: [], bySet: [], money: [], byTalk: [], byDeck: { ticks: 0, most: 0, where: "", drift: 0, first: [] }, inBox: { points: 0, ticks: 0, over0: 0, overBar: 0, deepest: 0, where: "", byAction: new Map(), first: [], closest: Infinity, closestWhere: "" }, inPlaceBox: { stacks: 0, over0: 0, overBar: 0, deepest: 0, where: "", first: [], closest: Infinity, closestWhere: "" }, landing: { stacks: 0, over0: 0, overBar: 0, deepest: 0, where: "" }, drawnWon: { stacks: 0, over0: 0, overBar: 0, deepest: 0, where: "", first: [], closest: Infinity, closestWhere: "", byAction: new Map() }, drawnOwn: { ticks: 0, over0: 0, overBar: 0, deepest: 0, where: "" }, elbow: { money: blankElbow(), other: blankElbow() }, elbowStep: { money: { ticks: 0, over5: 0, most: 0, where: "" }, other: { ticks: 0, over5: 0, most: 0, where: "" } } };
+  const out: NightRead = { transfers: new Transfers(HOLD_MOST_MM), ticks: 0, off: 0, left: blank(), right: blank(), byTop: [], bySet: [], money: [], byTalk: [], byDeck: { ticks: 0, most: 0, where: "", drift: 0, first: [] }, inBox: { points: 0, ticks: 0, over0: 0, overBar: 0, deepest: 0, where: "", byAction: new Map(), first: [], closest: Infinity, closestWhere: "" }, inPlaceBox: { stacks: 0, over0: 0, overBar: 0, deepest: 0, where: "", first: [], closest: Infinity, closestWhere: "" }, landing: { stacks: 0, over0: 0, overBar: 0, deepest: 0, where: "" }, drawnWon: { stacks: 0, over0: 0, overBar: 0, deepest: 0, where: "", first: [], closest: Infinity, closestWhere: "", byAction: new Map() }, drawnOwn: { ticks: 0, over0: 0, overBar: 0, deepest: 0, where: "" }, elbow: { money: blankElbow(), other: blankElbow() }, elbowStep: { money: { ticks: 0, over5: 0, most: 0, where: "" }, other: { ticks: 0, over5: 0, most: 0, where: "" } } };
   // THE SECOND HALF OF THE MONEY ROWS (the lead's B2905 (A), B2926 (2)): every point of the drawn skin that his right
   // forearm, cuff or hand carries (a weight over 0.01 on one of the 17 bones of B1344 (3), as tests/scene.sal.sip-glass
   // picks them), against the box of every stack of his standing on the table (`where` "table"; the stack kind's own
@@ -330,7 +334,8 @@ const readNight = async (seed: number): Promise<NightRead> => {
   let placeWas: Deep = { mm: 0, id: "", room: Infinity, roomId: "", n: 0 };
   let placeSetWas = "";
   let clearWayWas = 0;
-  let deckWas = new Map<string, THREE.Vector3>();
+  const transfers = out.transfers;
+  if (seed === 3) out.controls = new TransferControls();
   const note = (r: HoldRead, mm: number, said: string): void => {
     r.over++;
     if (mm > 5) r.over5++;
@@ -390,21 +395,12 @@ const readNight = async (seed: number): Promise<NightRead> => {
     const clearWay = way.filter((m) => m.id === "roll.Sal.0" || m.kind === "stack").length;
     const set = standing();
     const allNow = all();
-    man.drawAt(world, world.tick);
+    const shown = man.drawAt(world, world.tick);
     const where = `tick ${world.tick}, "${s.action}" since ${s.actionSince}, line ${s.lineId ?? "none"}`;
-    // The deck's ticks (D): every card of a move of his the table draws riding his hand on this tick, by its
-    // place against his left hold as drawn on this tick.
-    const deckNow = new Map<string, THREE.Vector3>();
-    if (s.action === "deal") {
-      left.getWorldPosition(at);
-      for (const t of world.things.list) {
-        if (!t || t.kind !== "card" || (t.data as { mvSeat?: string } | undefined)?.mvSeat !== "Sal") continue;
-        const sm = stepsOnMove(world.things.list, t);
-        if (!sm || sm.alone) continue;
-        const dr = drawnOnMove(world, t, world.tick);
-        if (dr && dr.part === "rides") deckNow.set(t.id, new THREE.Vector3(dr.p[0]! - at.x, dr.p[1]! - at.y, dr.p[2]! - at.z));
-      }
-    }
+    // B16979: check every consecutive card pair, even if the hold stands.
+    const leftNow = left.getWorldPosition(new THREE.Vector3());
+    const rode = transfers.readDeck(world, leftNow, wasL, offStep);
+    out.controls?.deck(rode, world, leftNow, wasL, offStep);
     right.getWorldPosition(at);
     elbow!.getWorldPosition(atE);
     const elbowMm = has ? atE.distanceTo(wasE) * 1000 : 0;
@@ -421,6 +417,18 @@ const readNight = async (seed: number): Promise<NightRead> => {
     });
     drawnOnMoveWas = drawn.onMove;
     drawnSetWas = drawn.set;
+    // The key plan, not moving money, owns this arm only when the drawer
+    // actually applies the plan. The free hand gets only its entry transition.
+    const money = topMm !== 0 || clears;
+    const onKeys = transfers.readKeys(world, shown.order.includes("slide"), at, at.distanceTo(wasR) * 1000,
+      leftNow.distanceTo(wasL) * 1000, elbowMm, offStep, money);
+    if (transfers.keys.started > transfers.keys.finished || s.action === KEYS_ACTION)
+      out.controls?.keys(world, shown.order.includes("slide"), at, at.distanceTo(wasR) * 1000,
+        leftNow.distanceTo(wasL) * 1000, elbowMm, offStep, money);
+    if (has && offStep && !onKeys && money) {
+      transfers.money.world++;
+      if (drawnMoney) transfers.money.drawn++;
+    }
     if (has && !offStep) {
       // His body's whole-step ticks (B3246 (1)): his elbow's move, the money's ticks told as on the off-step ones.
       const w = topMm !== 0 || clears ? out.elbowStep.money : out.elbowStep.other;
@@ -431,7 +439,7 @@ const readNight = async (seed: number): Promise<NightRead> => {
         w.where = `${where}, his hold ${(at.distanceTo(wasR) * 1000).toFixed(2)} mm on it`;
       }
     }
-    if (has && offStep) {
+    if (has && offStep && !onKeys) {
       // His right elbow: the money's ticks (as his hold's are told: the top or the clear's set changed, or a stack
       // of his is on a way) and every other off-step tick.
       const e = topMm !== 0 || clears ? out.elbow.money : out.elbow.other;
@@ -452,7 +460,7 @@ const readNight = async (seed: number): Promise<NightRead> => {
         e.where = `${where}, his hold ${(at.distanceTo(wasR) * 1000).toFixed(2)} mm on it`;
       }
     }
-    if (has && offStep) {
+    if (has && offStep && !onKeys) {
       const mm = at.distanceTo(wasR) * 1000;
       const r = out.right;
       if (mm > HOLD_MOST_MM) {
@@ -583,20 +591,11 @@ const readNight = async (seed: number): Promise<NightRead> => {
     }
     wasR.copy(at);
     wasE.copy(atE);
-    left.getWorldPosition(at);
-    const leftNow = at.clone();
-    if (has && offStep) {
+    if (has && offStep && !(onKeys && world.tick === s.actionSince + 1 && s.action === KEYS_ACTION)) {
       const mm = leftNow.distanceTo(wasL) * 1000;
       const r = out.left;
       // The deck's tick (D): a card rode on both ticks and every such card went with the hold.
-      let rode = 0;
-      let drift = 0;
-      for (const [id, o] of deckNow) {
-        const w = deckWas.get(id);
-        if (!w) continue;
-        rode++;
-        drift = Math.max(drift, o.distanceTo(w) * 1000);
-      }
+      const drift = transfers.currentDrift;
       if (mm > HOLD_MOST_MM && rode > 0 && drift <= HOLD_MOST_MM && mm <= STEPS.stepMostM * 1000) {
         const d = out.byDeck;
         d.ticks++;
@@ -624,7 +623,6 @@ const readNight = async (seed: number): Promise<NightRead> => {
       }
     }
     wasL.copy(leftNow);
-    deckWas = deckNow;
     topWas = top;
     setWas = set;
     wasAll = allNow;
@@ -633,6 +631,7 @@ const readNight = async (seed: number): Promise<NightRead> => {
   }
   unregSteps();
   man.dispose();
+  console.log("B16979", seed, transfers.deck, transfers.keys, transfers.money, transfers.errors);
   for (const [side, r] of [["left", out.left], ["right", out.right]] as const) {
     console.log(
       `BODY WHOLESTEP seed ${seed}, his ${side} hold: ${out.ticks} ticks read, ${out.off} off-step; over ${HOLD_MOST_MM} mm and not told apart on ${r.over} of them (over 5 mm ${r.over5}, 1 to 5 mm ${r.mid}); the largest move of all ${r.most.toFixed(2)} mm at ${r.where}${r.first.length ? `; the first: ${r.first.join("; ")}` : ""}`,
@@ -716,10 +715,32 @@ const worldPoints = (g: ArmPoints, each: (x: number, y: number, z: number) => vo
 describe("Sal's body between its whole steps, his face drawn smooth (B2864)", () => {
   for (const [seed, least, limit, talkNotMet, wonNotMet] of NIGHTS) {
     it(
-      `night.first seed ${seed}: on every off-step tick his left hold and his right hold go no further than ${HOLD_MOST_MM} mm, but for the ticks told apart by measure: the money's (his right hold), the talk's and the deck's (his left)`,
+      `night.first seed ${seed}: off-step holds within ${HOLD_MOST_MM} mm apart from measured money, talk, lifted deck and registered key transfer`,
       async () => {
         const n = await nightOf(seed);
         expect(n.off, "off-step ticks read").toBeGreaterThan(least);
+        const { deck, keys, errors } = n.transfers;
+        expect(errors).toEqual([]);
+        expect(deck.started).toBeGreaterThan(0);
+        expect(deck.started).toBe(n.transfers.deals);
+        expect(deck.waiting).toBeGreaterThan(0);
+        expect(deck.lifted).toBe(deck.started);
+        expect(deck.finished).toBe(deck.started);
+        expect(deck.pairs).toBeGreaterThan(0);
+        expect(deck.off).toBeGreaterThan(0);
+        expect(deck.drift).toBeLessThanOrEqual(HOLD_MOST_MM);
+        expect(deck.maxStep).toBeLessThanOrEqual(STEPS.stepMostM * 1000);
+        expect(keys.finished).toBe(keys.started);
+        if (seed === 3) {
+          expect(keys.finished, "actual lost ring: reach, touch, grab, ride, release, home").toBe(1);
+          expect(keys.carried).toBeGreaterThan(1);
+          expect(keys.coincident, "money and key reach overlap").toBeGreaterThan(0);
+          const { slip, missed, separated } = n.controls!;
+          console.log("negative controls", slip.errors[0], missed.errors, separated.errors);
+          expect(slip.errors.some(x => x.includes("drift"))).toBe(true);
+          expect(missed.errors.some(x => x.includes("missing key tick"))).toBe(true);
+          expect(separated.errors.some(x => x.includes("lost key contact"))).toBe(true);
+        }
         expect(n.byDeck.ticks, "off-step ticks the deck rode his left hold and went with it: the measure read some").toBeGreaterThan(0);
         expect(n.left.over, `his left hold: off-step ticks over ${HOLD_MOST_MM} mm that are not the talk's or the deck's; the first: ${n.left.first.join("; ")}`).toBe(0);
         expect(n.right.over, `his right hold: off-step ticks over ${HOLD_MOST_MM} mm that are not the money's; the first: ${n.right.first.join("; ")}`).toBe(0);
@@ -734,7 +755,9 @@ describe("Sal's body between its whole steps, his face drawn smooth (B2864)", ()
         const over = n.money.filter((m) => m.mm > MONEY_MOST_MM).sort((a, b) => b.mm - a.mm);
         const most = n.money.reduce<(typeof n.money)[number] | null>((m, x) => (!m || x.mm > m.mm ? x : m), null);
         console.log(`BODY WHOLESTEP seed ${seed}, the money's off-step ticks his right hold moved on: ${n.money.length}; the largest ${most ? `${most.mm.toFixed(2)} mm at ${most.where}` : "none"}; over ${MONEY_MOST_MM} mm: ${over.length}${over.length ? `: ${over.map((m) => `${m.mm.toFixed(2)} mm at ${m.where}`).join(" | ")}` : ""}`);
-        expect(n.money.length, "the money's ticks read").toBeGreaterThan(0);
+        expect(n.transfers.money.world, "money ticks, including stationary holds").toBeGreaterThan(0);
+        if (seed === 2) expect(n.money.length, "standing hand despite money motion").toBe(0);
+        else expect(n.money.length, "live moving money control").toBeGreaterThan(0);
         expect(over.length, `the money's off-step ticks his right hold went over ${MONEY_MOST_MM} mm on; the largest: ${over[0] ? `${over[0].mm.toFixed(2)} mm at ${over[0].where}` : "none"}`).toBe(0);
       },
       limit,
@@ -758,7 +781,9 @@ describe("Sal's body between its whole steps, his face drawn smooth (B2864)", ()
         const n = await nightOf(seed);
         const e = n.elbow.money;
         expect(e.ticks, "the money's off-step ticks read").toBeGreaterThan(0);
-        expect(e.over, `the money's off-step ticks his right elbow moved over ${HOLD_MOST_MM} mm on: the row read some`).toBeGreaterThan(0);
+        expect(e.ticks).toBe(n.transfers.money.world);
+        if (seed === 2) expect(e.over, "no isolated elbow corrections").toBe(0);
+        else expect(e.over, "live moving elbow control").toBeGreaterThan(0);
         expect(e.alone, `the money's off-step ticks his right elbow moved over ${HOLD_MOST_MM} mm on with his right hold standing; the first: ${e.apart.join(" | ")}`).toBe(0);
         expect(e.further, `the money's off-step ticks his right elbow moved further than his right hold on; the first: ${e.apart.join(" | ")}`).toBe(0);
       },
@@ -797,7 +822,9 @@ describe("Sal's body between its whole steps, his face drawn smooth (B2864)", ()
         const over = seen.filter((m) => m.mm > MONEY_MOST_MM).sort((a, b) => b.mm - a.mm);
         const most = seen.reduce<(typeof seen)[number] | null>((m, x) => (!m || x.mm > m.mm ? x : m), null);
         console.log(`BODY WHOLESTEP seed ${seed}, the money's off-step ticks his right hold moved on, told by what the table DRAWS: ${seen.length} of the world's ${n.money.length}; the largest ${most ? `${most.mm.toFixed(2)} mm at ${most.where}` : "none"}; over ${MONEY_MOST_MM} mm: ${over.length}. The world's money ticks his hold moved on that this telling does not count (nothing of his money drawn moving on the tick or the one before, and nothing drawn standing changed; a reading, no bar): ${unseen.length} ticks${unseen.length ? `, over 1 mm ${unseen.filter((m) => m.mm > 1).length}, the largest ${unseen[0]!.mm.toFixed(2)} mm at ${unseen[0]!.where}; the first: ${n.money.filter((m) => !m.drawn).slice(0, 6).map((m) => `${m.mm.toFixed(2)} mm at ${m.where}`).join(" | ")}` : ""}. His hold moved on a tick on which every thing on a way his hand reads is hidden by the table and nothing standing changed, in the world or drawn (a reading, no bar; such a tick may be counted above for another thing drawn moving): ${hid.length} ticks${hid.length ? `, over 1 mm ${hid.filter((m) => m.mm > 1).length}, the largest ${hid[0]!.mm.toFixed(2)} mm at ${hid[0]!.where}; the first: ${n.money.filter((m) => m.hiddenWay).slice(0, 6).map((m) => `${m.mm.toFixed(2)} mm at ${m.where}`).join(" | ")}` : ""}`);
-        expect(seen.length, "the drawn money's ticks read").toBeGreaterThan(0);
+        expect(n.transfers.money.drawn, "drawn money ticks, including stationary holds").toBeGreaterThan(0);
+        if (seed === 2) expect(seen.length, "standing hand despite visible money motion").toBe(0);
+        else expect(seen.length, "live moving drawn money control").toBeGreaterThan(0);
         expect(over.length, `the drawn money's off-step ticks his right hold went over ${MONEY_MOST_MM} mm on; the largest: ${over[0] ? `${over[0].mm.toFixed(2)} mm at ${over[0].where}` : "none"}`).toBe(0);
       },
       limit,

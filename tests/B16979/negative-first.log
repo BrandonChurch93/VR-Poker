@@ -1,0 +1,80 @@
+100608 key { slide: false, contact: false, first: true } {
+  started: 1,
+  finished: 0,
+  carried: 0,
+  contact: 0,
+  maxStep: 0,
+  maxElbow: 0,
+  off: 0,
+  coincident: 0
+}
+100617 key { slide: true, contact: true, first: false } {
+  started: 1,
+  finished: 0,
+  carried: 1,
+  contact: 29.58439445775089,
+  maxStep: 36.88002908279087,
+  maxElbow: 43.090318610480146,
+  off: 7,
+  coincident: 0
+}
+100668 key { slide: false, contact: null, first: null } {
+  started: 1,
+  finished: 1,
+  carried: 16,
+  contact: 29.58439445775089,
+  maxStep: 43.074455511126914,
+  maxElbow: 70.36897964302926,
+  off: 45,
+  coincident: 0
+}
+observed {
+  started: 4,
+  lifted: 4,
+  finished: 4,
+  waiting: 800,
+  pairs: 5280,
+  off: 4560,
+  drift: 0.00010695755809988036,
+  maxStep: 48.26222882172902
+} {
+  started: 1,
+  finished: 1,
+  carried: 16,
+  contact: 29.58439445775089,
+  maxStep: 43.074455511126914,
+  maxElbow: 70.36897964302926,
+  off: 45,
+  coincident: 0
+} []
+negative controls [
+  '4265: card.2 drift 1.7320587762231772 mm, hold 37.73819208795966 mm',
+  '4265: card.3 drift 1.7320587762231772 mm, hold 37.73819208795966 mm',
+  '4265: card.5 drift 1.7320587762231772 mm, hold 37.73819208795966 mm',
+  '4265: card.7 drift 1.7320587762231772 mm, hold 37.73819208795966 mm',
+  '4265: card.9 drift 1.7320587762231772 mm, hold 37.73819208795966 mm',
+  '4265: card.10 drift 1.7320587762231772 mm, hold 37.73819208795966 mm',
+  '4265: card.11 drift 1.7320587762231772 mm, hold 37.73819208795966 mm',
+  '4265: card.13 drift 1.7320587762231772 mm, hold 37.73819208795966 mm',
+  '4265: card.15 drift 1.7320587762231772 mm, hold 37.73819208795966 mm',
+  '4265: card.20 drift 1.7320587762231772 mm, hold 37.73819208795966 mm',
+  '4265: card.21 drift 1.7320587762231772 mm, hold 37.73819208795966 mm',
+  '4265: card.22 drift 1.7320587762231772 mm, hold 37.73819208795966 mm'
+] [ '100617: lost key contact 175.1062370959924 mm' ]
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  good.readKeys(w, slide, right, dr, dl, de, between, false)
+
+    at <anonymous> (/home/user/workspace/face/tests/B16979/probe.ts:68:8) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '=='
+}
+
+Node.js v20.20.2
