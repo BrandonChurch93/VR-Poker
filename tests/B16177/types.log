@@ -1,0 +1,9 @@
+Free bytes: 12595171328
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+
+real	0m9.315s
+user	0m28.859s
+sys	0m3.951s

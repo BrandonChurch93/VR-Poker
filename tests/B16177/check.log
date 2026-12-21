@@ -1,0 +1,101 @@
+Free bytes: 12595130368
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=1 --no-file-parallelism tests/room.shaders.test.ts tests/B16173/contact.test.ts tests/shop.wetglass.test.ts tests/shop.touch-again.test.ts tests/paid-flights-b14865/flight.test.ts tests/shop.tracking-return.test.ts
+
+
+ RUN  v4.1.12 <repo>
+
+stdout | tests/room.shaders.test.ts
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls and a developed photo drawn
+[room.shaders] tier=rough compiled=142 linked=71 shaderErrors=0 consoleShaderErrors=0 wallRgb=[117,84,60] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls and a developed photo drawn
+[room.shaders] tier=film compiled=216 linked=108 shaderErrors=0 consoleShaderErrors=0 wallRgb=[116,83,59] night.later printSlots=6 glErrors=0 developed=[{"row":"print_1","thing":"made.1","picture":true,"share":1,"drawn":1}]
+
+ ✓ |browser| tests/room.shaders.test.ts (2 tests) 212521ms
+     ✓ compiles and links every rough room program with walls and a developed photo drawn  32778ms
+     ✓ compiles and links every film room program with walls and a developed photo drawn  179740ms
+stdout | tests/shop.touch-again.test.ts > a hand on a man: one landing is one act, and a hand at rest is heard while it rests (TOUCH_AGAIN_SECONDS, REST_HAND_MPS) > a hand that rests on Donnie's crown, comes off him and is on him again inside half a second is ONE act: the shop hears one ruffle and raises hands.hair.donnie once
+MEASURED off and on again inside half a second (30 ticks): the real wrist stood on his head as drawn (grown by HEAD_MARGIN_M 0.085) on 108 ticks, off it between on 15 ticks; the shop heard of a bare hand: hair_ruffle.Donnie; it asked for the sound hair.ruffle from Donnie 1 times (ticks 40); the shop said: hands.hair.donnie on tick 40
+
+stdout | tests/shop.touch-again.test.ts > a hand on a man: one landing is one act, and a hand at rest is heard while it rests (TOUCH_AGAIN_SECONDS, REST_HAND_MPS) > a hand that rests on Donnie's crown, comes off him and rests on him again two seconds later is a SECOND act: the shop hears two ruffles and raises hands.hair.donnie twice
+MEASURED on again two seconds later: the real wrist stood on his head as drawn (grown by HEAD_MARGIN_M 0.085) on 109 ticks, off it between on 131 ticks; the shop heard of a bare hand: hair_ruffle.Donnie, hair_ruffle.Donnie; it asked for the sound hair.ruffle from Donnie 2 times (ticks 40, 220); the shop said: hands.hair.donnie on tick 40; hands.hair.donnie on tick 220
+
+stdout | tests/shop.touch-again.test.ts > a hand on a man: one landing is one act, and a hand at rest is heard while it rests (TOUCH_AGAIN_SECONDS, REST_HAND_MPS) > a hand that is on Donnie's crown again about a second after its first landing: the second ruffle SOUNDS and no second line starts (hair.ruffle twice, hands.hair.donnie once, one line of its moment)
+MEASURED on again about a second later: the real wrist stood on his head as drawn (grown by HEAD_MARGIN_M 0.085) on 88 ticks, off it between on 45 ticks; the shop heard of a bare hand: hair_ruffle.Donnie, hair_ruffle.Donnie; it asked for the sound hair.ruffle from Donnie 2 times (ticks 40, 114); the shop said: hands.hair.donnie on tick 40; lines of the shop's parts G and H started: H1.13 (H1.m13) on tick 72; every line started in the 794 ticks: H1.13 (H1.m13) on tick 72, A1.01 (A1.m01) on tick 260, A1.10 (A1.m02) on tick 752
+
+stdout | tests/shop.touch-again.test.ts > a hand on a man: one landing is one act, and a hand at rest is heard while it rests (TOUCH_AGAIN_SECONDS, REST_HAND_MPS) > a hand that comes to rest on Donnie's crown and drifts there at 0.03 m a second is heard WHILE it rests, not when it leaves: hands.hair.donnie within 20 ticks of its coming
+MEASURED a hand that drifts on the crown: the real wrist stood on his head as drawn (grown by HEAD_MARGIN_M 0.085) on 79 ticks, off it between on no ticks; the shop heard of a bare hand: hair_ruffle.Donnie; it asked for the sound hair.ruffle from Donnie 1 times (ticks 40); the shop said: hands.hair.donnie on tick 40; while it drifted (ticks 50 to 95) the hands gave its speed as 0.030 to 0.030 m a second
+
+ ✓ |unit| tests/shop.touch-again.test.ts (4 tests) 4940ms
+     ✓ a hand that rests on Donnie's crown, comes off him and is on him again inside half a second is ONE act: the shop hears one ruffle and raises hands.hair.donnie once  1610ms
+     ✓ a hand that rests on Donnie's crown, comes off him and rests on him again two seconds later is a SECOND act: the shop hears two ruffles and raises hands.hair.donnie twice  1167ms
+     ✓ a hand that is on Donnie's crown again about a second after its first landing: the second ruffle SOUNDS and no second line starts (hair.ruffle twice, hands.hair.donnie once, one line of its moment)  1573ms
+     ✓ a hand that comes to rest on Donnie's crown and drifts there at 0.03 m a second is heard WHILE it rests, not when it leaves: hands.hair.donnie within 20 ticks of its coming  588ms
+ ✓ |unit| tests/paid-flights-b14865/flight.test.ts (28 tests) 28ms
+stdout | tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Sal: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink
+MEASURED Sal: full glass 316 hit Sal fast, 316 spill Sal 0.50 -> hands.drink.sal (liquid.thrown); dry glass 467 hit Sal fast -> hands.throw.sal (hit.body)
+
+stdout | tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Vince: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink
+MEASURED Vince: full glass 518 hit Vince fast, 518 spill Vince 0.50 -> hands.drink.vince (liquid.thrown); dry glass 668 hit Vince fast -> hands.throw.vince (hit.body)
+
+stdout | tests/shop.wetglass.test.ts > a glass thrown at a man: the drink is credited by the table's spill, once, and a dry glass is a thing that bounces off him (B8621) > Donnie: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink
+MEASURED Donnie: full glass 318 hit Donnie fast, 318 spill Donnie 0.50 -> hands.drink.donnie (liquid.thrown); dry glass 467 hit Donnie fast -> hands.throw.donnie (hit.body)
+
+ ✓ |unit| tests/shop.wetglass.test.ts (5 tests) 4102ms
+     ✓ Sal: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink  1394ms
+     ✓ Vince: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink  1033ms
+     ✓ Donnie: the full glass is hands.drink once with liquid.thrown and no hands.throw; thrown again, dry, it is hands.throw once with hit.body and no hands.drink  742ms
+     ✓ Vince at tick 300: one drink, then a floor break; the same shards cannot be picked up  464ms
+     ✓ a glass never filled, thrown at Sal: hands.throw once, no drink, no spill  466ms
+stdout | tests/B16173/contact.test.ts > glass fill 0.5: one sound at the actual table hit, on that tick
+physical glass 0.5 {
+  tick: 316,
+  at: [ -0.0026332311677545895, 1.2158317121914348, -0.3873841400883208 ]
+} liquid.thrown
+
+stdout | tests/B16173/contact.test.ts > glass fill 0: one sound at the actual table hit, on that tick
+physical glass 0 {
+  tick: 316,
+  at: [ -0.0026332311677545895, 1.2158317121914348, -0.3873841400883208 ]
+} hit.body
+
+stdout | tests/B16173/contact.test.ts > a tracked hand resting on Donnie's drawn crown: sound at the real wrist
+tracked wrist 70 hair.ruffle [ 0.8560720723337465, 1.4841171900508594, 0.004159244838073284 ]
+
+stdout | tests/B16173/contact.test.ts > Sal, tonic false: retain the final crown sample on retreat
+brush 32 hit.head_pat {
+  first: [ -0.013487793519170843, 1.4794602874706517, -0.6774769168256138 ],
+  last: [ 0.006512189043530338, 1.4794602874706517, -0.6775033268927988 ],
+  away: [ 0.006512189043530338, 1.8794602874706516, -0.6775033268927988 ]
+}
+
+stdout | tests/B16173/contact.test.ts > Sal, tonic true: retain the final crown sample on retreat
+brush 32 hair.ruffle {
+  first: [ -0.013487793519170843, 1.4794602874706517, -0.6774769168256138 ],
+  last: [ 0.006512189043530338, 1.4794602874706517, -0.6775033268927988 ],
+  away: [ 0.006512189043530338, 1.8794602874706516, -0.6775033268927988 ]
+}
+
+stdout | tests/B16173/contact.test.ts > unlocated press and nonfinite glass hit both retain the named seat
+seat fallback 30 31 [ 0, 0.74, -0.39999999999999997 ]
+
+ ✓ |unit| tests/B16173/contact.test.ts (6 tests) 2169ms
+   ✓ glass fill 0.5: one sound at the actual table hit, on that tick  1174ms
+   ✓ glass fill 0: one sound at the actual table hit, on that tick  483ms
+   ✓ a tracked hand resting on Donnie's drawn crown: sound at the real wrist  400ms
+ ✓ |unit| tests/shop.tracking-return.test.ts (9 tests) 269ms
+
+ Test Files  6 passed (6)
+      Tests  54 passed (54)
+   Start at  10:25:51
+   Duration  238.01s (transform 6.42s, setup 0ms, import 13.00s, tests 224.03s, environment 1ms)
+
+
+real	4m0.481s
+user	0m46.933s
+sys	0m5.683s
