@@ -18,7 +18,7 @@ export function sideFree(s: ManState | undefined, tick: number, reserved = false
     !s.inbox?.some(r => r.action && !(reserved && tap(r))) &&
     !s.carried?.some(c => c.hand === "R") && !s.queue?.length && !s.awaits?.length &&
     !s.catchMotion && !s.counter && !s.handback && !s.homing && !s.replacingPick &&
-    !s.replies?.waiting.length && (!s.gesture || s.gesture.done);
+    !s.replies?.waiting.length && (!s.gesture || !!s.gesture.done);
 }
 
 const inStrip = ([x, y, z]: Vec3) =>
@@ -80,7 +80,7 @@ export function sidePose(world: { men: { Vince: ManState }; things?: ThingsSlice
   const d = t.data, now = tick - 1;
   let share = ease((now - Number(d.sideSince)) / approach);
   let at: Vec3 = t.p;
-  let knock: { out: number; back: number } | undefined;
+  let knock: { out: number; back: number; row?: Vec3 } | undefined;
   if (typeof d.sideCancel === "number") {
     share = ease((2 * d.sideCancel - now - 2 - Number(d.sideSince)) / approach);
     at = [Number(d.sideX), .003, Number(d.sideZ)];
@@ -91,14 +91,18 @@ export function sidePose(world: { men: { Vince: ManState }; things?: ThingsSlice
       const elapsed = now - d.sideLeave;
       if (typeof d.sideTapEnd === "number") {
         const hit = tapAfter(d.sideLeave, d.sideTapEnd);
-        knock = { out: ease(elapsed / hit), back: ease((elapsed - hit) / tapBack) };
+        // A puppet request does not itself pick the five up. His turn may
+        // not have started: knock on the exposed end of his actual row.
+        const card = world.things?.list.find(o => o?.kind === "card" && o.where === "table" &&
+          o.data.seat === "Vince" && o.data.spot === "row" && o.data.slot === 0 && !o.data.path);
+        knock = { out: ease(elapsed / hit), back: ease((elapsed - hit) / tapBack), row: card?.p };
         share = 1 - knock.back;
       } else share = ease(1 - elapsed / recovery);
     }
   } else if (t.where !== "floor" || t.heldBy) return;
   if (!share) return;
   const bend = share * Math.max(0, 1 - at[1] / sideThrow[1]);
-  const q = qAxis([1, 0, 0], .99 * bend);
+  const q = knock?.row ? qAxis([0, 0, 1], -.21 * knock.out * share) : qAxis([1, 0, 0], .99 * bend);
   const pivot: Vec3 = [hip[0], hip[1], hip[2] - .085 * bend];
   return { at, share, knock, q, move: (p: Vec3) => add(pivot, rot(q, sub(p, hip))) };
 }

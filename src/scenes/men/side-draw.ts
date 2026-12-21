@@ -65,13 +65,15 @@ export function makeSideDraw(root: Object3D, hold: Object3D) {
     solveArm(l.upper, l.fore, l.hand, left, lq);
     if (p.knock && home && turnHome) {
       // Keep the ask's left hand, face and body performance. Once the ten
-      // leaves, tap the near card of the actual posed fan with the same tip.
+      // leaves, tap the near card with the same tip. In a laid row the
+      // neighbour overlaps the centre, so knock on the exposed short end.
       const fan = fanHoldOf("Vince", {
         p: hold.getWorldPosition(v).toArray(), q: hold.getWorldQuaternion(new Quaternion()).toArray(),
       });
       const shoulder = r.upper.getWorldPosition(v);
       const ends = [0, 4].map(i => new Vector3(...fanCardPose(fan, i, 5).p));
-      const card = ends[0].distanceTo(shoulder) < ends[1].distanceTo(shoulder) ? ends[0] : ends[1];
+      const card = p.knock.row ? new Vector3(...p.knock.row).add(new Vector3(-.028, 0, .019)) :
+        ends[0].distanceTo(shoulder) < ends[1].distanceTo(shoulder) ? ends[0] : ends[1];
       const aim = card.clone().sub(shoulder).normalize();
       const touch = card.addScaledVector(aim, -(right.y - p.at[1]));
       right.lerp(touch, p.knock.out).lerp(home, p.knock.back);
