@@ -215,7 +215,7 @@ const layDonnieMullet = (k: Kept, head: Head, mask: number): boolean => {
 };
 
 /** A masked patch of painted hair turned to skin and taken down along its own normals. */
-const layPaintCut = (k: Kept, head: Head, mask: "mustacheCut" | "sides", inM: number, shade: number): boolean => {
+const layPaintCut = (k: Kept, head: Head, mask: "mustacheCut" | "sides", inM: number, shade: number, sides = 6): boolean => {
   const mesh = headMeshOf(head);
   if (!mesh) return false;
   const p = mesh.geometry.getAttribute("position");
@@ -233,6 +233,7 @@ const layPaintCut = (k: Kept, head: Head, mask: "mustacheCut" | "sides", inM: nu
   let moved = 0;
   for (let i = 0; i < p.count; i++) {
     if (!bits[i]) continue;
+    if (mask === "sides" && !(sides & (m.position[i * 3]! < 0 ? 2 : 4))) continue;
     if (n) p.setXYZ(i, m.position[i * 3]! - n.getX(i) * inM, m.position[i * 3 + 1]! - n.getY(i) * inM, m.position[i * 3 + 2]! - n.getZ(i) * inM);
     if (own && own.length >= (moved + 1) * 3) tint(m, i, (own.charCodeAt(moved * 3) / step) * shade, (own.charCodeAt(moved * 3 + 1) / step) * shade, (own.charCodeAt(moved * 3 + 2) / step) * shade);
     else tint(m, i, r, g, b);
@@ -363,7 +364,7 @@ const lay = (k: Kept, head: Head, change: HairChange, mask: number): boolean => 
     case "vince.strip": return layVinceStrip(k, head, mask);
     case "donnie.mullet": return layDonnieMullet(k, head, mask);
     case "donnie.mustache": return layPaintCut(k, head, "mustacheCut", HAIR.donnie.mustacheIn, HAIR.donnie.mustacheShade);
-    case "sal.sides": return layPaintCut(k, head, "sides", HAIR.sal.sidesIn, HAIR.sal.sidesShade);
+    case "sal.sides": return layPaintCut(k, head, "sides", HAIR.sal.sidesIn, HAIR.sal.sidesShade, mask);
     case "sal.grown":
     case "sal.grown.strip": return laySalGrown(k, head, mask);
   }
@@ -381,7 +382,10 @@ export const applyHair = (head: Head, hair: Readonly<ShopHair & { vinceHairMask?
   const vince = key === "vince.strip";
   const mullet = wanted.includes("donnie.mullet");
   const grownStrip = wanted.includes("sal.grown.strip");
-  if (vince || mullet || grownStrip) {
+  if (key === "sal.sides") {
+    const bits = hair?.salSidesMask;
+    mask = bits === 2 || bits === 4 ? bits : 6;
+  } else if (vince || mullet || grownStrip) {
     const legacy = mullet ? 7 : 1;
     const bits = (mullet ? hair?.donnieMulletMask : vince ? hair?.vinceHairMask : hair?.salNewHairMask) ?? legacy;
     mask = Number.isInteger(bits) && bits >= 1 && bits <= 7 ? bits : legacy;

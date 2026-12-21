@@ -51,6 +51,7 @@ export interface ShopMemorySnapshot {
   readonly decks?: { focus: number; doors: readonly (Hinge & { boughtAt: number })[] };
   readonly hair: {
     readonly salBald: boolean;
+    readonly salSidesMask?: number;
     /** Same night only. A full legacy cut is saved as 7. */
     readonly donnieMulletMask?: number;
     readonly donnieMustacheWhole: boolean;
@@ -268,8 +269,14 @@ export const sanitizeShopMemory = (
   const bits = rawHair?.donnieMulletMask;
   const mask = (cut === undefined || cut === true) && typeof bits === "number" && Number.isInteger(bits) && bits >= 1 && bits <= 7
     ? bits : cut === true ? 7 : undefined;
+  const salBald = rawHair && typeof rawHair.salBald === "boolean" ? rawHair.salBald : true;
+  const sides = rawHair?.salSidesCut;
+  const grey = rawHair?.salSidesMask;
+  const sideMask = (sides === undefined || sides === true) && (grey === 2 || grey === 4 || grey === 6)
+    ? grey : sides === true ? 6 : undefined;
   const hair = {
-    salBald: rawHair && typeof rawHair.salBald === "boolean" ? rawHair.salBald : true,
+    salBald,
+    ...(salBald && sideMask !== undefined ? { salSidesMask: sideMask } : {}),
     ...(mask !== undefined ? { donnieMulletMask: mask } : {}),
     donnieMustacheWhole:
       rawHair && typeof rawHair.donnieMustacheWhole === "boolean"

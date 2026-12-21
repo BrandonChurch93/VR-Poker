@@ -1039,6 +1039,9 @@ export interface ShopManMarks {
 export interface ShopHair {
   salBald: boolean;
   salSidesCut: boolean;
+  /** Pre-tonic grey, head-local X: 2 negative, 4 positive, 6 both.
+   * A legacy cut without a mask takes both sides. */
+  salSidesMask?: number;
   salNewHairCut: boolean;
   /** When cut: 1 centre, 2 negative and 4 positive scalp-local X, combined.
    * Omitted for whole hair and for the original centre-only cut. */

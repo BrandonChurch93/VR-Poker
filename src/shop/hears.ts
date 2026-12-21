@@ -1423,6 +1423,8 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
                 const { min, max } = DONNIE_MULLET_BOX_M;
                 const dx = x - (min[0] + max[0]) / 2;
                 out.push({ ...contact, [DONNIE_PATCH]: Math.abs(dx) < (max[0] - min[0]) / 6 ? 1 : dx < 0 ? 2 : 4 });
+              } else if (drawnThen !== FAR && drawnThen !== null && man === "Sal" && zone === "sides") {
+                out.push({ ...contact, [SAL_PATCH]: inHeadsAxes(drawnThen, here)[0] < 0 ? 2 : 4 });
               } else if (drawnThen !== FAR && drawnThen !== null && man === "Vince" && zone === "hair") {
                 const patch = vincePatchAt(inHeadsAxes(drawnThen, here), drawnThen.halfM);
                 out.push(patch === 1 ? contact : { ...contact, [VINCE_PATCH]: patch });

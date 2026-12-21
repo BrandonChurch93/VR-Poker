@@ -41,6 +41,8 @@ export interface HairState {
   salBald: boolean;
   /** Grey at the sides of Sal's head (before tonic). */
   salSidesCut: boolean;
+  /** ShopHair grey bits, omitted on an unlocated full cut. */
+  salSidesMask?: number;
   /** Strip cut from Sal's new tonic hair. */
   salNewHairCut: boolean;
   /** Same bit convention as ShopHair; a cut with no mask is the centre. */

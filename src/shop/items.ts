@@ -47,7 +47,7 @@ export type ClippersZone = "mullet" | "mustache" | "hair" | "sides" | "bald" | "
 // engine use still owns its own stops. The private hand state is not a press.
 export const HAND_CUTS = Symbol("clippers cutting this tick");
 /** Only a physical strike has a lateral location. Not a script field. */
-export const SAL_PATCH = Symbol("Sal grown scalp patch");
+export const SAL_PATCH = Symbol("Sal scalp patch");
 export const VINCE_PATCH = Symbol("Vince scalp patch");
 export const DONNIE_PATCH = Symbol("Donnie mullet patch");
 type Clippers = { readonly item: "clippers"; readonly [HAND_CUTS]?: Set<string> };
@@ -849,14 +849,22 @@ const resolveClippersCut = (
 
   // Sal: before tonic vs after tonic (addendum 001 §4).
   if (recovery.hair.salBald) {
-    if (zone === "sides" && !recovery.hair.salSidesCut) {
+    // Only drawn ear contacts have a side. An unlocated use still takes
+    // both, and cannot claim a second cut after a located one.
+    const grey = patch === 2 || patch === 4 ? patch : 6;
+    const prior = recovery.hair.salSidesCut ? recovery.hair.salSidesMask ?? 6 : 0;
+    if (zone === "sides" && !(prior & grey)) {
       recovery.hair.salSidesCut = true;
+      if (grey === 6) delete recovery.hair.salSidesMask;
+      else recovery.hair.salSidesMask = prior | grey;
       cut();
       return { events: [{ event: "use.clippers.sides.sal", heldItem }], sounds, notes };
     }
     return bare(zone === "bald" ? "use.clippers.bald.sal" : "use.clippers.skin.sal");
   } else {
     // Sal has tonic hair: sides/bald events are no longer raised; use newhair while hair remains, else skin.
+    // A grey contact queued before the other hand's tonic is not a located grown cut.
+    if (zone === "sides") patch = 1;
     const prior = recovery.hair.salNewHairCut ? recovery.hair.salNewHairMask ?? 1 : 0;
     if ((zone === "newhair" || zone === "hair" || zone === "sides" || zone === "bald") && !(prior & patch)) {
       recovery.hair.salNewHairCut = true;
@@ -881,6 +889,7 @@ const resolveTonicShake = (
       const wasBald = recovery.hair.salBald;
       recovery.hair.salBald = false;
       recovery.hair.salSidesCut = false;
+      delete recovery.hair.salSidesMask;
       recovery.hair.salNewHairCut = false;
       delete recovery.hair.salNewHairMask;
       if (wasBald) recovery.hair.salShufflePending = true;
