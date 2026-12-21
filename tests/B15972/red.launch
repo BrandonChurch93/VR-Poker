@@ -1,0 +1,15 @@
+632cc111f3933881df8642e689a4b9534adc034f 9d44dadabc2c2e09f2e1e33b0df05eec9e20f50d
+be0e9d1015ee05310d110b362bd1c054f480d489
+5fc86f7b181a0b6e4d0a2d64c1f2fd33a8fa9440
+Clean before
+15
+Free bytes 6542401536
+NO_COLOR=1 timeout --signal=KILL 110s ./node_modules/.bin/vitest run tests/B15972/cuffs.test.ts --maxWorkers=1 --retry=0 --reporter=verbose
+2026-12-21T08:35:24.451924269Z
+  PID  PGID CMD
+10850 10850 timeout --signal=KILL 110s ./node_modules/.bin/vitest run tests/B15972/cuffs.test.ts --maxWorkers=1 --retry=0 --reporter=verbose
+2026-12-21T08:35:47.522803224Z
+Exit 1; elapsed 23063126654 ns
+Clean after
+632cc111f3933881df8642e689a4b9534adc034f
+df73738e79cfdf3c3f63de0a4c99c7c208d3229349b75c480481790340a0788d  red.log

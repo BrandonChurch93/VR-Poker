@@ -1,0 +1,15 @@
+e90cc31c7ca3c4a95efcf0bb607bd1c44c84a172 b35817dd888fefad38e5a407ddacb8e2b5ef5303
+ba8f5ff4fba93698d4ed640f3be9183f1006e2ad
+5fc86f7b181a0b6e4d0a2d64c1f2fd33a8fa9440
+Clean before
+15
+Free bytes 6542315520
+NO_COLOR=1 timeout --signal=KILL 110s ./node_modules/.bin/vitest run tests/B15972/cuffs.test.ts --maxWorkers=1 --retry=0 --reporter=verbose
+2026-12-21T08:36:04.759555246Z
+  PID  PGID CMD
+11559 11559 timeout --signal=KILL 110s ./node_modules/.bin/vitest run tests/B15972/cuffs.test.ts --maxWorkers=1 --retry=0 --reporter=verbose
+2026-12-21T08:36:27.857495174Z
+Exit 0; elapsed 23090665275 ns
+Clean after
+e90cc31c7ca3c4a95efcf0bb607bd1c44c84a172
+77649236a50933bebe545f0dfa07f1534d29923c93ee09c0ccb09b544f6dae71  green.log

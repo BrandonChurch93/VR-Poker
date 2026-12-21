@@ -1,0 +1,292 @@
+
+ RUN  v4.1.12 /home/user/workspace/b15956
+
+stdout | tests/B15972/cuffs.test.ts > a single dart bounces when Vince is already adjusting his cuffs through the entire return
+B15972 purchase {"tick":1008,"orders":[{"uid":"bought.1","item":"darts","tick":1007}],"spends":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"darts","tick":421,"hand":1}]}
+B15972 ready {"tick":2254,"id":"bought.1.2","p":[-0.2437027,0.992483,0.4079328],"action":"idle"}
+B15972 business {"tick":3156,"since":3156,"until":3192,"id":"bought.1.2","initial":[-0.2437027,0.992483,0.4079328],"delta":[-0.047924173097340816,0.013999999999999999,-0.03177300163560431],"lean":[-0.1,0,-0.3],"hold":24,"stride":4}
+B15972 release {"launch":3159,"id":"bought.1.2","p":[-0.43538739295561346,1.0464392500000004,0.28084874114245834],"v":[-2.874491996406956,0.6765,-1.9057446929216697],"where":"air"}
+B15972 passive {"actions":[[3156,"shoot his cuffs",3156,3192],[3157,"shoot his cuffs",3156,3192],[3158,"shoot his cuffs",3156,3192],[3159,"shoot his cuffs",3156,3192],[3160,"shoot his cuffs",3156,3192],[3161,"shoot his cuffs",3156,3192],[3162,"shoot his cuffs",3156,3192],[3163,"shoot his cuffs",3156,3192],[3164,"shoot his cuffs",3156,3192],[3165,"shoot his cuffs",3156,3192],[3166,"shoot his cuffs",3156,3192],[3167,"shoot his cuffs",3156,3192],[3168,"shoot his cuffs",3156,3192],[3169,"shoot his cuffs",3156,3192],[3170,"shoot his cuffs",3156,3192],[3171,"shoot his cuffs",3156,3192],[3172,"shoot his cuffs",3156,3192],[3173,"shoot his cuffs",3156,3192],[3174,"shoot his cuffs",3156,3192],[3175,"shoot his cuffs",3156,3192],[3176,"shoot his cuffs",3156,3192],[3177,"shoot his cuffs",3156,3192],[3178,"shoot his cuffs",3156,3192],[3179,"shoot his cuffs",3156,3192],[3180,"shoot his cuffs",3156,3192],[3181,"shoot his cuffs",3156,3192],[3182,"shoot his cuffs",3156,3192],[3183,"shoot his cuffs",3156,3192],[3184,"shoot his cuffs",3156,3192],[3185,"shoot his cuffs",3156,3192],[3186,"shoot his cuffs",3156,3192],[3187,"shoot his cuffs",3156,3192],[3188,"shoot his cuffs",3156,3192],[3189,"shoot his cuffs",3156,3192],[3190,"shoot his cuffs",3156,3192],[3191,"idle",3192,3208],[3192,"idle",3192,3208],[3193,"idle",3192,3208],[3194,"idle",3192,3208],[3195,"idle",3192,3208],[3196,"idle",3192,3208],[3197,"idle",3192,3208],[3198,"idle",3192,3208],[3199,"idle",3192,3208],[3200,"idle",3192,3208],[3201,"idle",3192,3208],[3202,"idle",3192,3208],[3203,"idle",3192,3208],[3204,"idle",3192,3208],[3205,"idle",3192,3208],[3206,"idle",3192,3208],[3207,"idle",3192,3208],[3208,"idle",3192,3208],[3209,"idle",3192,3208],[3210,"idle",3192,3208],[3211,"idle",3192,3208],[3212,"idle",3192,3208],[3213,"idle",3192,3208],[3214,"idle",3192,3208],[3215,"idle",3192,3208],[3216,"idle",3192,3208],[3217,"idle",3192,3208],[3218,"idle",3192,3208],[3219,"idle",3192,3208],[3220,"idle",3192,3208],[3221,"idle",3192,3208],[3222,"idle",3192,3208],[3223,"idle",3192,3208],[3224,"idle",3192,3208]],"rows":[{"impact":3156,"catchAt":3157,"release":3181,"reserved":false,"freeDuringHold":[]},{"impact":3157,"catchAt":3158,"release":3182,"reserved":false,"freeDuringHold":[]},{"impact":3158,"catchAt":3159,"release":3183,"reserved":false,"freeDuringHold":[]},{"impact":3159,"catchAt":3160,"release":3184,"reserved":false,"freeDuringHold":[]},{"impact":3160,"catchAt":3161,"release":3185,"reserved":false,"freeDuringHold":[]},{"impact":3161,"catchAt":3162,"release":3186,"reserved":false,"freeDuringHold":[]},{"impact":3162,"catchAt":3163,"release":3187,"reserved":false,"freeDuringHold":[]},{"impact":3163,"catchAt":3164,"release":3188,"reserved":false,"freeDuringHold":[]},{"impact":3164,"catchAt":3165,"release":3189,"reserved":false,"freeDuringHold":[]},{"impact":3165,"catchAt":3166,"release":3190,"reserved":false,"freeDuringHold":[]},{"impact":3166,"catchAt":3167,"release":3191,"reserved":false,"freeDuringHold":[]},{"impact":3167,"catchAt":3168,"release":3192,"reserved":false,"freeDuringHold":[]},{"impact":3168,"catchAt":3169,"release":3193,"reserved":false,"freeDuringHold":[3192]},{"impact":3169,"catchAt":3170,"release":3194,"reserved":false,"freeDuringHold":[3192]},{"impact":3170,"catchAt":3171,"release":3195,"reserved":false,"freeDuringHold":[3192]},{"impact":3171,"catchAt":3172,"release":3196,"reserved":false,"freeDuringHold":[3192]},{"impact":3172,"catchAt":3173,"release":3197,"reserved":false,"freeDuringHold":[3192,3196]},{"impact":3173,"catchAt":3174,"release":3198,"reserved":false,"freeDuringHold":[3192,3196]},{"impact":3174,"catchAt":3175,"release":3199,"reserved":false,"freeDuringHold":[3192,3196]},{"impact":3175,"catchAt":3176,"release":3200,"reserved":false,"freeDuringHold":[3192,3196]},{"impact":3176,"catchAt":3177,"release":3201,"reserved":false,"freeDuringHold":[3192,3196,3200]},{"impact":3177,"catchAt":3178,"release":3202,"reserved":false,"freeDuringHold":[3192,3196,3200]},{"impact":3178,"catchAt":3179,"release":3203,"reserved":false,"freeDuringHold":[3192,3196,3200]},{"impact":3179,"catchAt":3180,"release":3204,"reserved":false,"freeDuringHold":[3192,3196,3200]},{"impact":3180,"catchAt":3181,"release":3205,"reserved":false,"freeDuringHold":[3192,3196,3200,3204]},{"impact":3181,"catchAt":3182,"release":3206,"reserved":false,"freeDuringHold":[3192,3196,3200,3204]},{"impact":3182,"catchAt":3183,"release":3207,"reserved":false,"freeDuringHold":[3192,3196,3200,3204]},{"impact":3183,"catchAt":3184,"release":3208,"reserved":false,"freeDuringHold":[3192,3196,3200,3204]},{"impact":3184,"catchAt":3185,"release":3209,"reserved":false,"freeDuringHold":[3192,3196,3200,3204,3208]},{"impact":3185,"catchAt":3186,"release":3210,"reserved":false,"freeDuringHold":[3192,3196,3200,3204,3208]},{"impact":3186,"catchAt":3187,"release":3211,"reserved":false,"freeDuringHold":[3192,3196,3200,3204,3208]},{"impact":3187,"catchAt":3188,"release":3212,"reserved":false,"freeDuringHold":[3192,3196,3200,3204,3208]},{"impact":3188,"catchAt":3189,"release":3213,"reserved":false,"freeDuringHold":[3192,3196,3200,3204,3208,3212]},{"impact":3189,"catchAt":3190,"release":3214,"reserved":false,"freeDuringHold":[3192,3196,3200,3204,3208,3212]},{"impact":3190,"catchAt":3191,"release":3215,"reserved":false,"freeDuringHold":[3192,3196,3200,3204,3208,3212]},{"impact":3191,"catchAt":3192,"release":3216,"reserved":false,"freeDuringHold":[3192,3196,3200,3204,3208,3212]},{"impact":3192,"catchAt":3193,"release":3217,"reserved":false,"freeDuringHold":[3196,3200,3204,3208,3212,3216]},{"impact":3193,"catchAt":3194,"release":3218,"reserved":false,"freeDuringHold":[3196,3200,3204,3208,3212,3216]},{"impact":3194,"catchAt":3195,"release":3219,"reserved":false,"freeDuringHold":[3196,3200,3204,3208,3212,3216]},{"impact":3195,"catchAt":3196,"release":3220,"reserved":false,"freeDuringHold":[3196,3200,3204,3208,3212,3216]},{"impact":3196,"catchAt":3197,"release":3221,"reserved":false,"freeDuringHold":[3200,3204,3208,3212,3216,3220]}]}
+B15972 impact {"id":"bought.1.2","contact":[{"t":3164,"row":{"what":"hit","id":"bought.1.2","at":[-0.6706371597732637,1.0653455,0.12488170571271448],"speed":3.4431063342931196,"on":"Vince"},"action":"shoot his cuffs","since":3156,"until":3192,"tempo":0}],"askedFor":[3164],"held":[3165,3166,3167,3168,3169,3170,3171,3172,3173,3174,3175,3176,3177,3178,3179,3180,3181,3182,3183,3184,3185,3186,3187,3188],"misses":[],"poses":[3192,3196,3200,3204,3208,3212,3216,3220,3224,3228,3232,3236,3240,3244],"boards":["bought.1.2"],"change":1,"lines":[3210],"dispatch":[{"event":"use.darts.hit.vince","man":"Vince","moment":"G3.m04","raisedTick":3165,"dispatchedTick":3165,"givenTick":3166}],"cues":[{"id":"catch.palm","tick":3165,"source":"Vince"},{"id":"darts.board","tick":3201,"source":"thing:bought.1.2"}],"where":"away"}
+B15972 settled {"tick":7834,"pot":{"kind":"pot_ended","endedBy":"showdown","keysHand":false,"winners":["You"],"potStacks":16,"potDollars":160,"shares":{"You":16},"oddStacksLeft":0,"putInStacks":{"Donnie":4,"You":4,"Vince":4,"Sal":4},"lostAtTheEnd":["Donnie","Vince","Sal"],"tie":null,"lastBetOrRaiseBy":"Donnie","lastBetOrRaiseCalled":true,"winnerKind":"two_pair","winnerStrength":"strong","winnerWasBluffing":false,"tick":5833,"hand":1},"end":{"kind":"hand_ended","dollarsAfter":{"Donnie":160,"You":300,"Vince":160,"Sal":160},"tick":6576,"hand":1},"spent":[{"kind":"money_spent","to":"house","stacks":2,"dollars":20,"what":"darts","tick":421,"hand":1}],"lines":[3210],"boards":["bought.1.2"],"held":[3165,3166,3167,3168,3169,3170,3171,3172,3173,3174,3175,3176,3177,3178,3179,3180,3181,3182,3183,3184,3185,3186,3187,3188],"poses":[3192,3196,3200,3204,3208,3212,3216,3220,3224,3228,3232,3236,3240,3244],"askedFor":[3164],"cues":[{"id":"catch.palm","tick":3165,"source":"Vince"},{"id":"darts.board","tick":3201,"source":"thing:bought.1.2"}]}
+
+ × |unit| tests/B15972/cuffs.test.ts > a single dart bounces when Vince is already adjusting his cuffs through the entire return 16312ms
+   → expected [ false, false, false, false, …(36) ] to deeply equal [ true, true, true, true, true, …(35) ]
+   → expected [] to deeply equal [ { id: 'bought.1.2', hit: 3164 } ]
+   → expected [ { id: 'catch.palm', …(2) }, …(1) ] to match object [ { id: 'darts.bounce', …(2) } ]
+   → expected [ [ 3164 ], …(3) ] to deeply equal [ [], [], [], [] ]
+   → expected 'away' not to be 'away' // Object.is equality
+   → expected [ [ 3210 ], [ 3164 ], …(3) ] to deeply equal [ [], [], [], [], [] ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B15972/cuffs.test.ts > a single dart bounces when Vince is already adjusting his cuffs through the entire return
+AssertionError: expected [ false, false, false, false, …(36) ] to deeply equal [ true, true, true, true, true, …(35) ]
+
+- Expected
++ Received
+
+@@ -1,17 +1,17 @@
+  [
+-   true,
+-   true,
+-   true,
+-   true,
+-   true,
+-   true,
+-   true,
+-   true,
+-   true,
+-   true,
+-   true,
++   false,
++   false,
++   false,
++   false,
++   false,
++   false,
++   false,
++   false,
++   false,
++   false,
++   false,
+    false,
+    false,
+    false,
+    false,
+    false,
+
+ ❯ play tests/B15972/cuffs.test.ts:179:66
+    177|   expect.soft(rows.some(b=>b.release===until && b.freeDuringHold.lengt…
+    178|   expect.soft(rows.some(b=>b.release===until+1 && b.freeDuringHold.inc…
+    179|   expect.soft(rows.filter(b=>b.impact>since).map(b=>b.reserved)).toEqu…
+       |                                                                  ^
+    180|     rows.filter(b=>b.impact>since).map(b=>b.freeDuringHold.length===0)…
+    181|   expect.soft(actions.filter(([t])=>t>=hit && t<=hit+1+hold).every(([,…
+ ❯ tests/B15972/cuffs.test.ts:36:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |unit| tests/B15972/cuffs.test.ts > a single dart bounces when Vince is already adjusting his cuffs through the entire return
+AssertionError: expected [] to deeply equal [ { id: 'bought.1.2', hit: 3164 } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "hit": 3164,
+-     "id": "bought.1.2",
+-   },
+- ]
++ []
+
+ ❯ play tests/B15972/cuffs.test.ts:182:23
+    180|     rows.filter(b=>b.impact>since).map(b=>b.freeDuringHold.length===0)…
+    181|   expect.soft(actions.filter(([t])=>t>=hit && t<=hit+1+hold).every(([,…
+    182|   expect.soft(misses).toEqual([{id,hit}]);
+       |                       ^
+    183|   expect.soft(change).toBe(1);
+    184|   expect.soft(dispatch).toMatchObject([{event:"use.darts.hit.vince",ma…
+ ❯ tests/B15972/cuffs.test.ts:36:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |unit| tests/B15972/cuffs.test.ts > a single dart bounces when Vince is already adjusting his cuffs through the entire return
+AssertionError: expected [ { id: 'catch.palm', …(2) }, …(1) ] to match object [ { id: 'darts.bounce', …(2) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "id": "darts.bounce",
++     "id": "catch.palm",
+      "source": "Vince",
+      "tick": 3165,
++   },
++   {
++     "id": "darts.board",
++     "source": "thing:bought.1.2",
++     "tick": 3201,
+    },
+  ]
+
+ ❯ play tests/B15972/cuffs.test.ts:185:23
+    183|   expect.soft(change).toBe(1);
+    184|   expect.soft(dispatch).toMatchObject([{event:"use.darts.hit.vince",ma…
+    185|   expect.soft(cues()).toMatchObject([{id:"darts.bounce",source:"Vince"…
+       |                       ^
+    186|   expect.soft([askedFor,held,poses,[...boards]]).toEqual([[],[],[],[]]…
+    187|   expect.soft(dart.where).not.toBe("away");
+ ❯ tests/B15972/cuffs.test.ts:36:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |unit| tests/B15972/cuffs.test.ts > a single dart bounces when Vince is already adjusting his cuffs through the entire return
+AssertionError: expected [ [ 3164 ], …(3) ] to deeply equal [ [], [], [], [] ]
+
+- Expected
++ Received
+
+  [
+-   [],
+-   [],
+-   [],
+-   [],
++   [
++     3164,
++   ],
++   [
++     3165,
++     3166,
++     3167,
++     3168,
++     3169,
++     3170,
++     3171,
++     3172,
++     3173,
++     3174,
++     3175,
++     3176,
++     3177,
++     3178,
++     3179,
++     3180,
++     3181,
++     3182,
++     3183,
++     3184,
++     3185,
++     3186,
++     3187,
++     3188,
++   ],
++   [
++     3192,
++     3196,
++     3200,
++     3204,
++     3208,
++     3212,
++     3216,
++     3220,
++     3224,
++     3228,
++     3232,
++     3236,
++     3240,
++     3244,
++   ],
++   [
++     "bought.1.2",
++   ],
+  ]
+
+ ❯ play tests/B15972/cuffs.test.ts:186:50
+    184|   expect.soft(dispatch).toMatchObject([{event:"use.darts.hit.vince",ma…
+    185|   expect.soft(cues()).toMatchObject([{id:"darts.bounce",source:"Vince"…
+    186|   expect.soft([askedFor,held,poses,[...boards]]).toEqual([[],[],[],[]]…
+       |                                                  ^
+    187|   expect.soft(dart.where).not.toBe("away");
+    188|   move("left",restPose("left",config),36,[0,0,0]);
+ ❯ tests/B15972/cuffs.test.ts:36:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |unit| tests/B15972/cuffs.test.ts > a single dart bounces when Vince is already adjusting his cuffs through the entire return
+AssertionError: expected 'away' not to be 'away' // Object.is equality
+ ❯ play tests/B15972/cuffs.test.ts:187:31
+    185|   expect.soft(cues()).toMatchObject([{id:"darts.bounce",source:"Vince"…
+    186|   expect.soft([askedFor,held,poses,[...boards]]).toEqual([[],[],[],[]]…
+    187|   expect.soft(dart.where).not.toBe("away");
+       |                               ^
+    188|   move("left",restPose("left",config),36,[0,0,0]);
+    189|   advance=true;
+ ❯ tests/B15972/cuffs.test.ts:36:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  |unit| tests/B15972/cuffs.test.ts > a single dart bounces when Vince is already adjusting his cuffs through the entire return
+AssertionError: expected [ [ 3210 ], [ 3164 ], …(3) ] to deeply equal [ [], [], [], [], [] ]
+
+- Expected
++ Received
+
+  [
+-   [],
+-   [],
+-   [],
+-   [],
+-   [],
++   [
++     3210,
++   ],
++   [
++     3164,
++   ],
++   [
++     3165,
++     3166,
++     3167,
++     3168,
++     3169,
++     3170,
++     3171,
++     3172,
++     3173,
++     3174,
++     3175,
++     3176,
++     3177,
++     3178,
++     3179,
++     3180,
++     3181,
++     3182,
++     3183,
++     3184,
++     3185,
++     3186,
++     3187,
++     3188,
++   ],
++   [
++     3192,
++     3196,
++     3200,
++     3204,
++     3208,
++     3212,
++     3216,
++     3220,
++     3224,
++     3228,
++     3232,
++     3236,
++     3240,
++     3244,
++   ],
++   [
++     "bought.1.2",
++   ],
+  ]
+
+ ❯ play tests/B15972/cuffs.test.ts:195:51
+    193|   const spent = events.filter(e=>e.kind==="money_spent");
+    194|   report("settled",{tick:w.tick,pot,end,spent,lines,boards:[...boards]…
+    195|   expect([lines,askedFor,held,poses,[...boards]]).toEqual([[],[],[],[]…
+       |                                                   ^
+    196|   expect(shop.refusedPresses()).toEqual([]);
+    197|   expect(events.some(e=>e.kind==="move_refused")).toBe(false);
+ ❯ tests/B15972/cuffs.test.ts:36:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  08:35:26
+   Duration  20.72s (transform 3.39s, setup 0ms, import 4.22s, tests 16.31s, environment 0ms)
+
