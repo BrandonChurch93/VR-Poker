@@ -1,0 +1,128 @@
+{
+  "source": {
+    "commit": "bf79570a144b75794b56ea67696b80897fc82e8c",
+    "tree": "1e1e4a47874812215cf80facf782cf42db6fa470"
+  },
+  "seal": {
+    "files": 128,
+    "bytes": 143861159,
+    "siteSha256": "eaa1fc88febc9904b1e220b52f4fff43286747ac28d868a5b250ea1a4a2a9590",
+    "indexSha256": "b30e90630a1049047f2f4d01fbe5d152cd178727578c8b382c01f73410886c6d",
+    "sortedInventorySha256": "f3799543e9e7ed756aac520904182b000f3de7b23bcc61d66cae227138b840a1",
+    "packManifestSha256": "a533c9b3accb5c21c12c00de91ab8281ccb4373e30be14177ee8c95bae491fcf"
+  },
+  "preflight": {
+    "clean": true,
+    "externalReferencesVerified": 15,
+    "typecheck": [
+      "missing sparse inputs",
+      "passed"
+    ],
+    "playerBuilds": 1,
+    "buildSeconds": 20.5,
+    "identicalInventory": true
+  },
+  "visit": {
+    "operatorObserved": {
+      "gpu": "T4",
+      "invocations": 1,
+      "stopConfirmed": true,
+      "terminalSeconds": 135.106
+    },
+    "seed": 1987,
+    "mode": "live",
+    "autoplay": false,
+    "completed": true,
+    "browserErrors": 0,
+    "responses": {
+      "200": 103
+    },
+    "contextLoss": false
+  },
+  "inputs": {
+    "keys": [
+      "KeyA",
+      "KeyW",
+      "KeyH",
+      "KeyF",
+      "KeyW",
+      "KeyK",
+      "Tab",
+      "Tab",
+      "KeyA"
+    ],
+    "trustedEvents": 30,
+    "totalEvents": 30,
+    "pointerPairsOnTable": 3
+  },
+  "acceptedMoves": [
+    {
+      "tick": 4981,
+      "move": "check"
+    },
+    {
+      "tick": 7039,
+      "move": "call"
+    }
+  ],
+  "balanceChecks": {
+    "samples": 9461,
+    "mismatch": false,
+    "finalTick": 7055,
+    "finalPot": 80,
+    "player": 170,
+    "total": 800
+  },
+  "draw": {
+    "questionStartTicks": [
+      5713
+    ],
+    "replacementTick": 5984,
+    "changedSlot": 2,
+    "swapped": 1,
+    "oldCard": "4h",
+    "newCard": "10d"
+  },
+  "frames": [
+    {
+      "file": "read.jpg",
+      "bytes": 201674,
+      "sha256": "f39f3c9286ae1b6ed5bbb0da5b3ebeffc58d872c362e648e1a99ccf0a3a8e3f4",
+      "tick": 4902,
+      "pot": 40,
+      "watch": true,
+      "handLabel": "seven high",
+      "fanHeld": true
+    },
+    {
+      "file": "checked.jpg",
+      "bytes": 191664,
+      "sha256": "af4f1335ec62f9dfb7d6f04e8665b9d6a6514e42d3d0a8ef0da0e93eaa3d6bff",
+      "tick": 4985,
+      "pot": 40,
+      "watch": false,
+      "handLabel": "seven high",
+      "fanHeld": true
+    },
+    {
+      "file": "pulled.jpg",
+      "bytes": 194823,
+      "sha256": "cfae13ea84f267180b86e707d3393dc7eecb2a94474ea2de87c99e439f4d2a5d",
+      "tick": 5809,
+      "pot": 40,
+      "watch": false,
+      "handLabel": "seven high",
+      "fanHeld": true
+    },
+    {
+      "file": "exchanged.jpg",
+      "bytes": 186399,
+      "sha256": "1496e7b77a8452845c998b15b519436c7dfcf83e578ec329b445988a9a52c095",
+      "tick": 6839,
+      "pot": 60,
+      "watch": false,
+      "handLabel": null,
+      "fanHeld": true
+    }
+  ]
+}
