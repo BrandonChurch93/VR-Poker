@@ -1,0 +1,2 @@
+tests/B15139/flight.test.ts(41,77): error TS2554: Expected 2 arguments, but got 1.
+tests/B15139/flight.test.ts(46,11): error TS2554: Expected 2 arguments, but got 1.
