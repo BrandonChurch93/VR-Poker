@@ -94,6 +94,8 @@ interface Bill {
  */
 /** What else a night gave, for a row that asks: the orders served, the guard's orders, the last tick, whether it was over. */
 export interface Tally {
+  /** Optional read-only test witness after each step, on the same clock as the queue. */
+  observe?: (tick: number, shop: Readonly<import("../src/shop/engine").ShopEngine>, world: Readonly<import("../src/core/world").World>) => void;
   /** Optional cross-check of the queue against the prices, the game and the delivery history. */
   bill?: Bill;
   /** A reply may belong to a previous rejected tap. Keep the cause as well as the first word.
@@ -145,6 +147,7 @@ export const playNight = (seed: number, sweep: boolean, upTo: number, only?: rea
   while (w.tick - night.startTick < upTo && !w.game.over) {
     night.engine.step(1);
     const tick = w.tick - night.startTick;
+    tally?.observe?.(tick, shop, w);
     if (tally?.bill) for (const ev of w.game.happenings) {
       if (ev.kind === "money_spent" && ev.to === "house") tally.bill.debits.push({ item: ev.what, dollars: ev.dollars, tick });
       if (ev.kind === "ante_paid" && ev.seat === "You") tally.bill.antes.push({ dollars: ev.dollars, tick });

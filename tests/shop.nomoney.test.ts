@@ -210,6 +210,7 @@ import { plateFromWorld, plateOf, plateText } from "../src/shop/plate";
 import { readTheList } from "../src/sound/testing/listread";
 import { EAR_LINE, EAR_MOMENT, headQ, LOCKOUT_TICKS, MADE, MADE_EAR_TICKS, MADE_SEED, PLATE_TICKS, playMadeNight, playNight, type Left, type Tally } from "./shop.nomoney-nights";
 import pinsRaw from "./shop.nomoney.pins.json";
+import { readWindow, schedule } from "./B16935/clock";
 
 /**
  * THE GUARD'S TICK (the lead's B2381 (2), Dec 7, 2026). The line read "no event of the shop's on the tick the
@@ -276,14 +277,14 @@ type NightPins = { set: NightSet; seed: number; left: { item: ShopItemId; presse
 // B10890: after the ante reminder, 166's rejected darts press (tested separately)
 // no longer witnesses a queued order silently running short. 198's hairspray
 // does. 22 still loses two orders inside the same spoken-line lockout.
-const NIGHTS = pinsRaw.nights as NightPins;
+const NIGHTS = (pinsRaw.nights as NightPins).map(n => ({ ...n, left: schedule(n.seed, n.left) }));
 
 /** A night of the list is played once for the file: the plate's row and the ear's row read the same play. */
 const played = new Map<number, Left[]>();
-const nightOf = (seed: number, sweep: boolean, upTo: number): Left[] => {
+const nightOf = ({ seed, set, left }: NightPins[number]): Left[] => {
   const known = played.get(seed);
   if (known) return known;
-  const got = playNight(seed, sweep, upTo);
+  const got = readWindow(seed, looksRound(set), left);
   played.set(seed, got);
   return got;
 };
@@ -305,10 +306,9 @@ describe("the eleven orders that left for want of dollars, by their seeds: the p
   });
 
   for (const night of NIGHTS) {
-    const last = night.left[night.left.length - 1];
     it(`${nightName(night)}: ${night.left.map((o) => `the ${o.item} pressed on ${o.pressed} leaves on ${o.left} with ${o.dollars} dollars against ${o.price}`).join("; ")}: the plate says NO MONEY on that tick and for ${PLATE_TICKS} ticks, then BUY`, () => {
       expect(said, "list read").toMatch(/THE LIST READ/);
-      const got = nightOf(night.seed, looksRound(night.set), last.left + PLATE_TICKS + 2);
+      const got = nightOf(night);
       console.log(`MEASURED ${nightName(night)}, the orders that left unserved: ${got.map((o) => `${o.item} pressed ${o.pressed}, left ${o.left} by ${o.by} with ${o.dollars} dollars against ${o.price}, events ${o.events.join(",") || "none"}; the plate ${o.word} for ${o.ticksSaid} ticks, then ${o.after}; the engine's plate apart on ${o.apart} ticks`).join(" | ")}`);
       expect(got.map(({ item, pressed, left, dollars, price }) => ({ item, pressed, left, dollars, price }))).toEqual(night.left.map(({ item, pressed, left, dollars, price }) => ({ item, pressed, left, dollars, price })));
       for (const o of got) {
@@ -408,12 +408,12 @@ describe("the eleven orders that left for want of dollars, by their seeds: the p
   // With the table's eighth place (616588a928; the comment at the head of this file) no order leaves unserved in
   // seed 146, and seed 163 stands in its place: the guard takes the darts pressed on 6,931 off on 11,067.
   const GUARD = pinsRaw.guard as { seed: number; left: { item: ShopItemId; pressed: number; left: number; dollars: number; price: number; by: "short" | "guard"; settled?: "before" }[] }[];
-  for (const night of GUARD) {
-    const last = night.left[night.left.length - 1];
+  for (const baseline of GUARD) {
+    const night = { ...baseline, left: schedule(baseline.seed, baseline.left) };
     const words = night.left.map((o) => (o.by === "guard" ? `the ${o.item} pressed on ${o.pressed} is taken off by the guard on ${o.left}: the plate says TABLE'S FULL on that tick and for ${PLATE_TICKS} ticks, then BUY, and never NO MONEY` : `the ${o.item} pressed on ${o.pressed} leaves on ${o.left} for want of dollars (${o.dollars} against ${o.price})${o.settled ? ", its buy.short on the tick before" : ""}: the plate says NO MONEY for ${PLATE_TICKS} ticks, then BUY`));
     it(`seed ${night.seed}, the head still: ${words.join("; ")}${night.left.length === 1 ? "; the night's one unserved order to that tick" : ""}`, () => {
       expect(said, "list read").toMatch(/THE LIST READ/);
-      const got = playNight(night.seed, false, last.left + PLATE_TICKS + 2);
+      const got = readWindow(night.seed, false, night.left);
       console.log(`MEASURED seed ${night.seed}, the head still, the orders that left unserved: ${got.map((o) => `${o.item} pressed ${o.pressed}, left ${o.left} by ${o.by} with ${o.dollars} dollars against ${o.price}, events ${o.events.join(",") || "none"}, on the tick before ${o.eventsBefore.join(",") || "none"}, orders in the engine's short list on that tick ${o.shortsListed}; the plate ${o.word} for ${o.ticksSaid} ticks, then ${o.after}; the engine's plate apart on ${o.apart} ticks`).join(" | ")}`);
       expect(got.map(({ item, pressed, left, dollars, price, by }) => ({ item, pressed, left, dollars, price, by }))).toEqual(night.left.map(({ item, pressed, left, dollars, price, by }) => ({ item, pressed, left, dollars, price, by })));
       for (const [i, o] of got.entries()) {
@@ -763,10 +763,9 @@ describe("by ear: an order lost for dollars inside G1.02's lockout begins no lin
   });
 
   for (const night of NIGHTS) {
-    const last = night.left[night.left.length - 1];
     it(`${nightName(night)}: ${night.left.map((o) => `the ${o.item} leaves on ${o.left}, ${o.left - o.g102} ticks after the last G1.02 began (${o.g102})`).join("; ")}: inside the lockout, and no line of G1.m02 begins from that tick to ${PLATE_TICKS} ticks on, nor is one coming`, () => {
       expect(said, "list read").toMatch(/THE LIST READ/);
-      const got = nightOf(night.seed, looksRound(night.set), last.left + PLATE_TICKS + 2);
+      const got = nightOf(night);
       console.log(`MEASURED by ear, ${nightName(night)}: ${got.map((o) => `${o.item} left ${o.left}, the last G1.02 began ${o.lastG102 === null ? "never" : `on ${o.lastG102}, ${o.left - o.lastG102} ticks before`}; lines of G1.m02 begun from that tick to ${PLATE_TICKS} on: ${o.earLines.join(",") || "none"}; ticks one was coming: ${o.earComing}`).join(" | ")}`);
       expect(got.map(({ item, left, lastG102 }) => ({ item, left, g102: lastG102 }))).toEqual(night.left.map(({ item, left, g102 }) => ({ item, left, g102 })));
       for (const o of got) {
