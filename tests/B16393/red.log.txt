@@ -1,0 +1,63 @@
+42696539b114e7627292e599110d9a71343b67ae 3ae3ac390071bcab6e3dd81d6ef557ee140cccb6 457cd2e72cf32e5102dbb8ace374dcd413c9cbea
+timeout 840 node_modules/.bin/vitest run tests/B16393/motor-return.test.ts --reporter=verbose
+Mon Dec 21 12:55:15 UTC 2026
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9003016192 17124786176  35% /
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/voice[39m
+
+[90mstdout[2m | tests/B16393/motor-return.test.ts[2m > [22m[2mmoving paid motor, visible: one current-position start at loop phase
+[22m[39m{"mode":"visible","motor":{"thing":"bought.2","since":1201},"tick":1706,"origin":[0.31,0.92,0.3],"current":[0.43,0.96,0.34],"starts":0,"expected":0.9000000000000004}
+
+[90mstdout[2m | tests/B16393/motor-return.test.ts[2m > [22m[2mmoving paid motor, hidden: one current-position start at loop phase
+[22m[39m{"mode":"hidden","motor":{"thing":"bought.2","since":1201},"tick":1706,"origin":[0.31,0.92,0.3],"current":[0.43,0.96,0.34],"starts":0,"expected":0.9000000000000004}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B16393/motor-return.test.ts[2m > [22mmoving paid motor, visible: one current-position start at loop phase[33m 318[2mms[22m[39m
+[31m   → expected [] to have a length of 1 but got +0[39m
+[90mstdout[2m | tests/B16393/motor-return.test.ts[2m > [22m[2mmoving paid motor, player first: one current-position start at loop phase
+[22m[39m{"mode":"player first","motor":{"thing":"bought.2","since":1201},"tick":1706,"origin":[0.31,0.92,0.3],"current":[0.43,0.96,0.34],"starts":1,"expected":0.9000000000000004,"actual":0.9000000000000004,"pan":[0.43,0.96,0.34]}
+
+ [31m×[39m [30m[42m unit [49m[39m tests/B16393/motor-return.test.ts[2m > [22mmoving paid motor, hidden: one current-position start at loop phase[32m 162[2mms[22m[39m
+[31m   → expected [] to have a length of 1 but got +0[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16393/motor-return.test.ts[2m > [22mmoving paid motor, player first: one current-position start at loop phase[32m 111[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16393/motor-return.test.ts[2m > [22mnever revives the failed motor after stop[32m 102[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16393/motor-return.test.ts[2m > [22mnever revives the failed motor after stand[32m 116[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16393/motor-return.test.ts[2m > [22mnever revives the failed motor after night over[32m 92[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16393/motor-return.test.ts[2m > [22mnever revives the failed motor after pack reset[32m 101[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16393/motor-return.test.ts[2m > [22mnever revives the failed motor after shutdown[32m 88[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16393/motor-return.test.ts[2m > [22mnever revives the failed motor after wrong generation[32m 80[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16393/motor-return.test.ts[2m > [22mnever revives the failed motor after broken[32m 89[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16393/motor-return.test.ts[2m > [22mnever revives the failed motor after no receipt[32m 84[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16393/motor-return.test.ts[2m > [22mnever revives the failed motor after pause[32m 81[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/B16393/motor-return.test.ts[2m > [22mnever revives the failed motor after replacement[32m 113[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16393/motor-return.test.ts[2m > [22mmoving paid motor, visible: one current-position start at loop phase
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/B16393/motor-return.test.ts[2m > [22mmoving paid motor, hidden: one current-position start at loop phase
+[31m[1mAssertionError[22m: expected [] to have a length of 1 but got +0[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m tests/B16393/motor-return.test.ts:[2m170:23[22m[39m
+    [90m168|[39m     current: h.held.p, starts: h.sources().length, expected, actual: n…
+    [90m169|[39m   [34munchanged[39m()[33m;[39m
+    [90m170|[39m   [34mexpect[39m(h[33m.[39m[34msources[39m())[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m   |[39m                       [31m^[39m
+    [90m171|[39m   [34mexpect[39m(node[33m.[39m[34mreaches[39m(h[33m.[39maudio[33m.[39mdestination))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m172|[39m   expect([node.loop, node.loopStart, node.loopEnd]).toEqual([true, .5,…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m11 passed[39m[22m[90m (13)[39m
+[2m   Start at [22m 12:55:17
+[2m   Duration [22m 4.75s[2m (transform 2.45s, setup 0ms, import 3.06s, tests 1.54s, environment 0ms)[22m
+
+exit 1
+Mon Dec 21 12:55:22 UTC 2026
