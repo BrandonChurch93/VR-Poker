@@ -1,0 +1,468 @@
+Mon Dec 21 18:03:58 UTC 2026
+error TS5112: tsconfig.json is present but will not be loaded if files are specified on commandline. Use '--ignoreConfig' to skip this error.
+
+ RUN  v4.1.12 /home/user/workspace/guide
+
+stdout | tests/B16834/tonic.test.ts > Sal: plain
+SEAT {"route":"plain","phase":"game","t":2077,"h":{"kind":"hand_started","phase":"early","keysHand":false,"carriedStacks":0,"tick":2077,"hand":1}}
+SEAT {"route":"plain","phase":"game","t":3508,"h":{"kind":"ante_paid","seat":"Donnie","stacks":1,"dollars":10,"allIn":false,"tick":3508,"hand":1}}
+SEAT {"route":"plain","phase":"game","t":3538,"h":{"kind":"ante_paid","seat":"Vince","stacks":1,"dollars":10,"allIn":false,"tick":3538,"hand":1}}
+SEAT {"route":"plain","phase":"game","t":3767,"h":{"kind":"ante_paid","seat":"Sal","stacks":1,"dollars":10,"allIn":false,"tick":3767,"hand":1}}
+SEAT {"route":"plain","phase":"hair","t":3801,"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"bald":true,"orders":[],"pending":{"actor":"You","what":"ante"},"holds":[null,null]}
+SEAT {"route":"plain","phase":"sal","t":3819,"action":"idle","args":[]}
+SEAT {"route":"plain","phase":"sal","t":3851,"action":"square the deck","args":[]}
+SEAT {"route":"plain","phase":"ready","t":3887,"seed":877,"mode":"live","screen":"seated","standIns":[],"lines":"THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.","count":137,"pending":{"actor":"You","what":"ante"},"card":"lying"}
+SEAT {"route":"plain","phase":"point","t":3887,"p":[0.06263333333333336,0.7422,0.2391875],"ndc":[0.0688435856522227,-0.6542090912137419]}
+SEAT {"route":"plain","phase":"down","t":3917,"input":3918,"x":0.0688435856522227,"y":-0.6542090912137419,"hand":"right"}
+SEAT {"route":"plain","phase":"up","t":3925,"input":3926,"x":0.0688435856522227,"y":-0.6542090912137419,"hand":"right"}
+SEAT {"route":"plain","phase":"card","t":3950,"p":"shop.card.pick","contact":true}
+SEAT {"route":"plain","phase":"sal","t":4027,"action":"idle","args":[]}
+SEAT {"route":"plain","phase":"tap","t":4045,"control":"shop.category:Bad ideas","received":["shop.card.pick"],"pose":"open on the felt"}
+SEAT {"route":"plain","phase":"point","t":4045,"p":[0.04956466666666669,0.7808260173035539,0.2025643284222492],"ndc":[0.0523806214254475,-0.545495853513926]}
+SEAT {"route":"plain","phase":"down","t":4075,"input":4076,"x":0.0523806214254475,"y":-0.545495853513926,"hand":"right"}
+SEAT {"route":"plain","phase":"up","t":4083,"input":4084,"x":0.0523806214254475,"y":-0.545495853513926,"hand":"right"}
+SEAT {"route":"plain","phase":"card","t":4108,"p":"shop.category:Bad ideas","contact":true}
+SEAT {"route":"plain","phase":"sal","t":4127,"action":"nudge","args":[]}
+SEAT {"route":"plain","phase":"sal","t":4175,"action":"idle","args":[]}
+SEAT {"route":"plain","phase":"tap","t":4203,"control":"shop.category:Bad ideas","received":["shop.category:Bad ideas"],"pose":"open on the felt"}
+SEAT {"route":"plain","phase":"point","t":4203,"p":[0.018505050000000012,0.7629421553371566,0.25007688548280393],"ndc":[0.02074748120035177,-0.6304238956553858]}
+SEAT {"route":"plain","phase":"down","t":4233,"input":4234,"x":0.020747481200351775,"y":-0.6304238956553858,"hand":"right"}
+SEAT {"route":"plain","phase":"up","t":4241,"input":4242,"x":0.020747481200351775,"y":-0.6304238956553858,"hand":"right"}
+SEAT {"route":"plain","phase":"card","t":4266,"p":"shop.tile:tonic","contact":true}
+SEAT {"route":"plain","phase":"tap","t":4361,"control":"shop.tile:tonic","received":["shop.tile:tonic"],"pose":"open on the felt"}
+SEAT {"route":"plain","phase":"point","t":4361,"p":[0.032679999999999994,0.7667385707148832,0.2399908424011298],"ndc":[0.03617246605093873,-0.6115413240509058]}
+SEAT {"route":"plain","phase":"down","t":4391,"input":4392,"x":0.03617246605093873,"y":-0.6115413240509058,"hand":"right"}
+SEAT {"route":"plain","phase":"up","t":4399,"input":4400,"x":0.03617246605093873,"y":-0.6115413240509058,"hand":"right"}
+SEAT {"route":"plain","phase":"card","t":4424,"p":"shop.buy","contact":true}
+SEAT {"route":"plain","phase":"spend","t":4479,"s":{"stacks":3,"to":"house","what":"tonic"}}
+SEAT {"route":"plain","phase":"sal","t":4483,"action":"take the money","args":["purchase",1,-0.3302847503129393,0.785,0.28601299159331245,0,0.94,-0.499]}
+SEAT {"route":"plain","phase":"tap","t":4519,"control":"shop.buy","received":["shop.buy"],"pose":"open on the felt"}
+SEAT {"route":"plain","phase":"frame","t":4519,"label":"plain-paid","worldTick":4520,"sha256":"aa3e474704d8a582da749fff96f6685333b17983aa413c7879df1a3a814d278b","hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[0,1.2,0.9],"q":[-0.0880416,0,0,0.9961168]},"action":"take the money","args":["purchase",1,-0.3302847503129393,0.785,0.28601299159331245,0,0.94,-0.499],"holds":[null,null],"pending":{"actor":"You","what":"ante"}}
+SEAT {"route":"plain","phase":"sal","t":4783,"action":"idle","args":[]}
+SEAT {"route":"plain","phase":"sal","t":4807,"action":"serve","args":["bought.1","reaching_under"]}
+SEAT {"route":"plain","phase":"sound","t":5046,"o":{"tick":5046,"action":"play","id":"G5.10","kind":"line","at":[-0.0065,1.1303,-0.5329],"source":"Sal.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Sal","offsetTicks":0,"fadeTicks":0}}
+SEAT {"route":"plain","phase":"line","t":5046,"l":{"lineId":"G5.10","speaker":"Sal","what":"line","startTick":5046,"setOffTick":5034,"endTick":5348,"cutTick":null,"momentId":"G5.m08"}}
+SEAT {"route":"plain","phase":"sal","t":5095,"action":"idle","args":[]}
+SEAT {"route":"plain","phase":"served","t":5095,"kind":"tonic","id":"bought.1","p":[0.22,0.82,0.14],"xy":[0.21688534382984012,-0.42203758248110346],"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"bald":true,"orders":[{"uid":"bought.1","item":"tonic","tick":5035}],"pending":{"actor":"You","what":"ante"},"holds":[null,null]}
+SEAT {"route":"plain","phase":"frame","t":5105,"label":"plain-before","worldTick":5106,"sha256":"13d961290a5aa9291521f6c676f128b63af785bfd3ccf3751822df01ce4bc472","hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[0,1.2,0.9],"q":[-0.0880416,0,0,0.9961168]},"action":"idle","args":[],"holds":[null,null],"pending":{"actor":"You","what":"ante"}}
+SEAT {"route":"plain","phase":"point","t":5105,"p":[0.22,0.82,0.14],"ndc":[0.21688534382984012,-0.42203758248110346]}
+SEAT {"route":"plain","phase":"key","t":5139,"input":5140,"code":"KeyE","down":true}
+SEAT {"route":"plain","phase":"point","t":5199,"p":[0.22,0.82,0.14],"ndc":[0.3252864063327424,-0.571488374346994]}
+SEAT {"route":"plain","phase":"point","t":5227,"p":[0.22,0.82,0.14],"ndc":[0.3252864063327424,-0.571488374346994]}
+SEAT {"route":"plain","phase":"down","t":5243,"input":5244,"x":0.3252864063327424,"y":-0.571488374346994,"hand":"right"}
+SEAT {"route":"plain","phase":"frame","t":5363,"label":"plain-tonic-grip","worldTick":5364,"sha256":"5ccb108ea7a651d2965295672a3d99c7462ca7024474a3892dadbfd05c6b0592","hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[0.007365,1.1189846,0.6201288],"q":[-0.0880416,0,0,0.9961168]},"action":"idle","args":[],"holds":[null,"bought.1"],"pending":{"actor":"You","what":"ante"}}
+SEAT {"route":"plain","phase":"key","t":5363,"input":5364,"code":"KeyE","down":false}
+SEAT {"route":"plain","phase":"frame","t":5453,"label":"plain-tonic-held","worldTick":5454,"sha256":"e940fb382c78037ed93d43d3b86f83d870e8c542cda0bcaecb0dd9d00aedf6c1","hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[0,1.2,0.9],"q":[-0.0880416,0,0,0.9961168]},"action":"idle","args":[],"holds":[null,"bought.1"],"pending":{"actor":"You","what":"ante"}}
+SEAT {"route":"plain","phase":"held","t":5453,"kind":"tonic","id":"bought.1","p":[0.2634406,0.8503249,0.2607295],"active":"right","hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"bald":true,"orders":[{"uid":"bought.1","item":"tonic","tick":5035}],"pending":{"actor":"You","what":"ante"},"holds":[null,"bought.1"]}
+SEAT {"route":"plain","phase":"key","t":5493,"input":5494,"code":"KeyT","down":true}
+SEAT {"route":"plain","phase":"sound","t":5494,"o":{"tick":5494,"action":"play","id":"tonic.open","kind":"sound","at":[0.3588626,0.8502689,0.2786852],"source":"tonic","gain":0.9211,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}}
+SEAT {"route":"plain","phase":"key","t":5505,"input":5506,"code":"KeyT","down":false}
+SEAT {"route":"plain","phase":"sal","t":5519,"action":"sip","args":[]}
+SEAT {"route":"plain","phase":"key","t":5555,"input":5556,"code":"Tab","down":true}
+SEAT {"route":"plain","phase":"key","t":5556,"input":5557,"code":"Tab","down":false}
+SEAT {"route":"plain","phase":"up","t":5559,"input":5560,"x":0.46,"y":-0.52,"hand":"left"}
+SEAT {"route":"plain","phase":"point","t":5579,"p":[0.032679999999999994,0.7608688013029369,0.2555852232256634],"ndc":[0.0369007002945682,-0.6409439352153876]}
+SEAT {"route":"plain","phase":"down","t":5609,"input":5610,"x":0.03690070029456821,"y":-0.6409439352153876,"hand":"left"}
+SEAT {"route":"plain","phase":"up","t":5617,"input":5618,"x":0.03690070029456821,"y":-0.6409439352153876,"hand":"left"}
+SEAT {"route":"plain","phase":"card","t":5642,"p":"shop.back","contact":true}
+SEAT {"route":"plain","phase":"tap","t":5737,"control":"shop.back","received":["shop.back"],"pose":"open on the felt"}
+SEAT {"route":"plain","phase":"point","t":5737,"p":[-0.05551515,0.7731858496980046,0.2228621757212792],"ndc":[-0.06014425157655187,-0.5805549064110386]}
+SEAT {"route":"plain","phase":"sal","t":5751,"action":"idle","args":[]}
+SEAT {"route":"plain","phase":"down","t":5767,"input":5768,"x":-0.06014425157655187,"y":-0.5805549064110386,"hand":"left"}
+SEAT {"route":"plain","phase":"up","t":5775,"input":5776,"x":-0.06014425157655187,"y":-0.5805549064110386,"hand":"left"}
+SEAT {"route":"plain","phase":"card","t":5800,"p":"shop.tile:hairspray","contact":true}
+SEAT {"route":"plain","phase":"tap","t":5895,"control":"shop.tile:hairspray","received":["shop.tile:hairspray"],"pose":"open on the felt"}
+SEAT {"route":"plain","phase":"point","t":5895,"p":[0.032679999999999994,0.7667385707148832,0.2399908424011298],"ndc":[0.03617246605093873,-0.6115413240509058]}
+SEAT {"route":"plain","phase":"down","t":5925,"input":5926,"x":0.03617246605093874,"y":-0.6115413240509058,"hand":"left"}
+SEAT {"route":"plain","phase":"up","t":5933,"input":5934,"x":0.03617246605093874,"y":-0.6115413240509058,"hand":"left"}
+SEAT {"route":"plain","phase":"card","t":5958,"p":"shop.buy","contact":true}
+SEAT {"route":"plain","phase":"spend","t":5958,"s":{"stacks":2,"to":"house","what":"hairspray"}}
+SEAT {"route":"plain","phase":"sal","t":5963,"action":"take the money","args":["purchase",2,-0.32775269394312057,0.767,0.28519939391138033,0,0.94,-0.499]}
+SEAT {"route":"plain","phase":"tap","t":5988,"control":"shop.buy","received":["shop.buy"],"pose":"open on the felt"}
+SEAT {"route":"plain","phase":"key","t":5988,"input":5989,"code":"Tab","down":true}
+SEAT {"route":"plain","phase":"key","t":5989,"input":5990,"code":"Tab","down":false}
+SEAT {"route":"plain","phase":"down","t":5992,"input":5993,"x":0.03617246605093874,"y":-0.6115413240509058,"hand":"right"}
+SEAT {"route":"plain","phase":"key","t":6017,"input":6018,"code":"KeyE","down":true}
+SEAT {"route":"plain","phase":"key","t":6029,"input":6030,"code":"KeyT","down":true}
+SEAT {"route":"plain","phase":"track","t":6031,"input":6031,"tool":"bought.1","kind":"tonic","xy":[0.014944673142737697,0.8195301620493759],"held":"right","p":[0.0930904,1.2794133,0.1249553],"head":[-0.0025210776437400266,1.4329322675045906,-0.4323744480277407],"eye":[-0.0234528,1.2,0.7383621],"action":"take the money","d":0.5859403349126597}
+SEAT {"route":"plain","phase":"track","t":6091,"input":6091,"tool":"bought.1","kind":"tonic","xy":[0.016575713572007822,0.9590080841692232],"held":"right","p":[0.0814486,0.9449715,0.0334967],"head":[-0.026617127170585078,1.3271481045323066,-0.24917405566558126],"eye":[-0.0633755,1.2,0.4726737],"action":"take the money","d":0.4874832454036766}
+SEAT {"route":"plain","phase":"frame","t":6121,"label":"plain-tonic-reach","worldTick":6122,"sha256":"83feff1a9e44c8fff2b4104e94e0f3ccad89c3b5a7ba585fb82f24ff26509197","hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[-0.0633755,1.2,0.4726737],"q":[-0.0880416,0,0,0.9961168]},"action":"take the money","args":["purchase",2,-0.32775269394312057,0.767,0.28519939391138033,0,0.94,-0.499],"holds":[null,"bought.1"],"pending":{"actor":"You","what":"ante"}}
+SEAT {"route":"plain","phase":"track","t":6151,"input":6151,"tool":"bought.1","kind":"tonic","xy":[0.0485067469271806,0.9555202857222499],"held":"right","p":[0.093613,0.9773284,0.0624326],"head":[-0.007795372468430481,1.4327601534894008,-0.551590533038244],"eye":[-0.0633755,1.2,0.4726737],"action":"take the money","d":0.7711848987105668}
+SEAT {"route":"plain","phase":"track","t":6211,"input":6211,"tool":"bought.1","kind":"tonic","xy":[0.037133312980867965,0.5853678431078093],"held":"right","p":[0.0612526,1.3915374,-0.1487234],"head":[-0.006427617729897879,1.2536890622892058,-0.7033385905547973],"eye":[-0.056967,1.2,0.4575328],"action":"take the money","d":0.5754830889572079}
+SEAT {"route":"plain","phase":"sal","t":6263,"action":"sip","args":[]}
+SEAT {"route":"plain","phase":"sal","t":6267,"action":"serve","args":["bought.2","reaching_under"]}
+SEAT {"route":"plain","phase":"track","t":6271,"input":6271,"tool":"bought.1","kind":"tonic","xy":[0.037160480691151,0.5087271941691665],"held":"right","p":[0.0583383,1.3380599,-0.1797375],"head":[-0.00627377877236681,1.208651142350957,-0.6994249697704488],"eye":[-0.0572465,1.2,0.456117],"action":"serve","d":0.5394408341198934}
+SEAT {"route":"plain","phase":"track","t":6331,"input":6331,"tool":"bought.1","kind":"tonic","xy":[0.03932156581959117,0.5132556939958605],"held":"right","p":[0.0541746,1.3331237,-0.1818374],"head":[-0.006628007773106829,1.2065011815220785,-0.66255382184745],"eye":[-0.0586668,1.2,0.4563522],"action":"serve","d":0.5008178286877549}
+SEAT {"route":"plain","phase":"track","t":6391,"input":6391,"tool":"bought.1","kind":"tonic","xy":[0.04039409451074142,0.5236828855480493],"held":"right","p":[0.0519322,1.3347225,-0.180781],"head":[-0.006799400469092116,1.210186439778685,-0.6458152918063411],"eye":[-0.0593174,1.2,0.4566057],"action":"serve","d":0.48499023056648605}
+SEAT {"route":"plain","phase":"sound","t":6433,"o":{"tick":6433,"action":"play","id":"tonic.splash","kind":"sound","at":[-0.007929464178682547,1.1765427570005835,-0.5598893307707691],"source":"Sal","gain":0.985265,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}}
+SEAT {"route":"plain","phase":"sound","t":6433,"o":{"tick":6433,"action":"play","id":"tonic.grow","kind":"sound","at":[-0.007929464178682547,1.1765427570005835,-0.5598893307707691],"source":"Sal","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}}
+SEAT {"route":"plain","phase":"hair","t":6433,"hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"bald":false,"orders":[{"uid":"bought.1","item":"tonic","tick":5035}],"pending":{"actor":"You","what":"ante"},"holds":[null,"bought.1"]}
+SEAT {"route":"plain","phase":"frame","t":6433,"label":"plain-grow","worldTick":6434,"sha256":"7b3e24cd9f8294dda687f4af370f4db1f8bd34f994412fc1362d6bf8bc1495a1","hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[-0.0631821,1.2,0.4563937],"q":[-0.0880416,0,0,0.9961168]},"action":"serve","args":["bought.2","sliding"],"holds":[null,"bought.1"],"pending":{"actor":"You","what":"ante"}}
+SEAT {"route":"plain","phase":"frame","t":6433,"label":"plain-tonic-near","worldTick":6434,"sha256":"7b3e24cd9f8294dda687f4af370f4db1f8bd34f994412fc1362d6bf8bc1495a1","hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[-0.0631821,1.2,0.4563937],"q":[-0.0880416,0,0,0.9961168]},"action":"serve","args":["bought.2","sliding"],"holds":[null,"bought.1"],"pending":{"actor":"You","what":"ante"}}
+SEAT {"route":"plain","phase":"sound","t":6445,"o":{"tick":6445,"action":"play","id":"G5.13","kind":"line","at":[-0.0065,1.1303,-0.5329],"source":"Sal.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Sal","offsetTicks":0,"fadeTicks":0}}
+SEAT {"route":"plain","phase":"line","t":6445,"l":{"lineId":"G5.13","speaker":"Sal","what":"line","startTick":6445,"setOffTick":6433,"endTick":6722,"cutTick":null,"momentId":"G5.m11"}}
+SEAT {"route":"plain","phase":"track","t":6451,"input":6451,"tool":"bought.1","kind":"tonic","xy":[0.05144992579481641,0.4361334037530373],"held":"right","p":[0.0292969,1.2651496,-0.2080296],"head":[-0.010060074197292325,1.128221554555227,-0.4755943344558017],"eye":[-0.0677937,1.2,0.456048],"action":"serve","d":0.3031322288568073}
+SEAT {"route":"plain","phase":"frame","t":6451,"label":"plain-tonic-late","worldTick":6452,"sha256":"d42b6e6efbca6e65a7845b0d494e4a15ecb9733bdb4528215a0b71905ff022cf","hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[-0.0677937,1.2,0.456048],"q":[-0.0880416,0,0,0.9961168]},"action":"serve","args":["bought.2","sliding"],"holds":[null,"bought.1"],"pending":{"actor":"You","what":"ante"}}
+SEAT {"route":"plain","phase":"track","t":6511,"input":6511,"tool":"bought.1","kind":"tonic","xy":[0.0456351942468476,0.4693735099668117],"held":"right","p":[0.0373808,1.2819553,-0.2027299],"head":[-0.008673501704236353,1.162221433498596,-0.5581206236816186],"eye":[-0.0635322,1.2,0.4560642],"action":"serve","d":0.377835630892304}
+SEAT {"route":"plain","phase":"sal","t":6551,"action":"idle","args":[]}
+SEAT {"route":"plain","phase":"frame","t":6553,"label":"plain-reply","worldTick":6554,"sha256":"24c56afcbb6462e3219ee901a9fd0b1f7f23b70689ded33af3b461ab00c5ae1f","hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[-0.0574959,1.2,0.4561907],"q":[-0.0880416,0,0,0.9961168]},"action":"idle","args":[],"holds":[null,"bought.1"],"pending":{"actor":"You","what":"ante"}}
+SEAT {"route":"plain","phase":"track","t":6571,"input":6571,"tool":"bought.1","kind":"tonic","xy":[0.0372758457819005,0.5176429168147937],"held":"right","p":[0.0582499,1.342891,-0.1771708],"head":[-0.006291622904072892,1.2154867773093094,-0.6984059170787605],"eye":[-0.0572612,1.2,0.456324],"action":"idle","d":0.5404474918197931}
+SEAT {"route":"plain","phase":"track","t":6631,"input":6631,"tool":"bought.1","kind":"tonic","xy":[0.04629054986337406,0.4573257438007345],"held":"right","p":[0.0549453,1.2873334,-0.2026387],"head":[-0.003320276896034018,1.176759669873987,-0.6391573879009614],"eye":[-0.058705,1.2,0.4555965],"action":"idle","d":0.4540594588066468}
+SEAT {"route":"plain","phase":"approach","t":6682,"start":6031,"near":{"input":6482,"tool":"bought.1","kind":"tonic","xy":[0.057317263287625854,0.4131264616542231],"held":"right","p":[0.0312452,1.2452306,-0.2153119],"head":[-0.005513412762861998,1.1168057909190092,-0.46947515320040684],"eye":[-0.06668,1.2,0.4556659],"action":"serve","d":0.2871290415077393},"lost":0,"hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"bald":false,"orders":[{"uid":"bought.1","item":"tonic","tick":5035},{"uid":"bought.2","item":"hairspray","tick":6492}],"pending":{"actor":"You","what":"ante"},"holds":[null,"bought.1"]}
+SEAT {"route":"plain","phase":"key","t":6682,"input":6683,"code":"KeyT","down":false}
+SEAT {"route":"plain","phase":"key","t":6690,"input":6691,"code":"KeyE","down":false}
+SEAT {"route":"plain","phase":"sound","t":6734,"o":{"tick":6734,"action":"play","id":"G5.r02","kind":"line","at":[-0.6556,1.2607,-0.0014],"source":"Vince.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Vince","offsetTicks":0,"fadeTicks":0}}
+SEAT {"route":"plain","phase":"line","t":6734,"l":{"lineId":"G5.r02","speaker":"Vince","what":"cue","startTick":6734,"setOffTick":6433,"endTick":6780,"cutTick":null,"momentId":"G5.m11"}}
+SEAT {"route":"plain","phase":"frame","t":6790,"label":"plain-tonic-sat","worldTick":6791,"sha256":"4af0a8623990702f2514c0cce57b49b66f6e222ad92459e4362dc0d40ee62247","hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[0,1.2,0.9],"q":[-0.0880416,0,0,0.9961168]},"action":"idle","args":[],"holds":[null,"bought.1"],"pending":{"actor":"You","what":"ante"}}
+SEAT {"route":"plain","phase":"poker","t":6809,"input":6810,"key":"a","stamp":"shortcut:877:1:1:5:ante:a"}
+SEAT {"route":"plain","phase":"game","t":6810,"h":{"kind":"ante_paid","seat":"You","stacks":1,"dollars":10,"allIn":false,"tick":6810,"hand":1}}
+SEAT {"route":"plain","phase":"sound","t":6825,"o":{"tick":6825,"action":"play","id":"G5.14","kind":"line","at":[0.6654,1.2062,-0.0014],"source":"Donnie.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Donnie","offsetTicks":0,"fadeTicks":0}}
+SEAT {"route":"plain","phase":"line","t":6825,"l":{"lineId":"G5.14","speaker":"Donnie","what":"line","startTick":6825,"setOffTick":6433,"endTick":6991,"cutTick":null,"momentId":"G5.m11"}}
+SEAT {"route":"plain","phase":"shuffle","t":6870,"hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"bald":false,"orders":[{"uid":"bought.1","item":"tonic","tick":5035},{"uid":"bought.2","item":"hairspray","tick":6492}],"pending":{"actor":"Sal","what":"deal"},"holds":[null,"bought.1"]}
+SEAT {"route":"plain","phase":"sal","t":6871,"action":"shuffle","args":[]}
+SEAT {"route":"plain","phase":"sound","t":6991,"o":{"tick":6991,"action":"play","id":"G5.15","kind":"line","at":[-0.0065,1.1303,-0.5329],"source":"Sal.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Sal","offsetTicks":0,"fadeTicks":0}}
+SEAT {"route":"plain","phase":"line","t":6991,"l":{"lineId":"G5.15","speaker":"Sal","what":"line","startTick":6991,"setOffTick":6870,"endTick":7277,"cutTick":null,"momentId":"G5.m12"}}
+SEAT {"route":"plain","phase":"sal","t":7099,"action":"idle","args":[]}
+SEAT {"route":"plain","phase":"frame","t":7110,"label":"plain-cards","worldTick":7111,"sha256":"1c73cd915d42edc1afdcec5704cda363de05998ba033ced80b77984dafdacc27","hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[0,1.2,0.9],"q":[-0.0880416,0,0,0.9961168]},"action":"idle","args":[],"holds":[null,"bought.1"],"pending":{"actor":"Sal","what":"deal"}}
+SEAT {"route":"plain","phase":"sal","t":7279,"action":"deal","args":["Donnie","You","Vince","Sal"]}
+SEAT {"route":"plain","phase":"sal","t":7567,"action":"sip","args":[]}
+SEAT {"route":"plain","phase":"sal","t":7579,"action":"look at his cards","args":[]}
+SEAT {"route":"plain","phase":"sal","t":7659,"action":"idle","args":[]}
+SEAT {"route":"plain","phase":"sal","t":7667,"action":"turn to a man","args":["Donnie",1,"before_draw"]}
+SEAT {"route":"plain","phase":"poker","t":7799,"input":7800,"key":"x","stamp":"shortcut:877:1:1:11:turn:x"}
+SEAT {"route":"plain","phase":"sal","t":7803,"action":"take a fold","args":["You"]}
+SEAT {"route":"plain","phase":"sal","t":7855,"action":"idle","args":[]}
+SEAT {"route":"plain","phase":"sal","t":8343,"action":"knock","args":[]}
+SEAT {"route":"plain","phase":"sal","t":8383,"action":"idle","args":[]}
+SEAT {"route":"plain","phase":"sal","t":8639,"action":"deal the draw","args":["Donnie",3]}
+SEAT {"route":"plain","phase":"sal","t":8719,"action":"idle","args":[]}
+SEAT {"route":"plain","phase":"sal","t":8863,"action":"deal the draw","args":["Vince",3]}
+SEAT {"route":"plain","phase":"sal","t":8943,"action":"idle","args":[]}
+SEAT {"route":"plain","phase":"sal","t":9063,"action":"dealer draws","args":[3]}
+SEAT {"route":"plain","phase":"sal","t":9143,"action":"idle","args":[]}
+SEAT {"route":"plain","phase":"sal","t":9175,"action":"turn to a man","args":["Donnie",1,"after_draw"]}
+SEAT {"route":"plain","phase":"sal","t":9319,"action":"idle","args":[]}
+SEAT {"route":"plain","phase":"sal","t":9351,"action":"turn to a man","args":["Vince",1,"after_draw"]}
+SEAT {"route":"plain","phase":"sal","t":9503,"action":"idle","args":[]}
+SEAT {"route":"plain","phase":"sal","t":9663,"action":"push a bet","args":[]}
+SEAT {"route":"plain","phase":"sal","t":9715,"action":"idle","args":[]}
+SEAT {"route":"plain","phase":"sal","t":9831,"action":"take a fold","args":["Donnie"]}
+SEAT {"route":"plain","phase":"sal","t":9883,"action":"idle","args":[]}
+SEAT {"route":"plain","phase":"sal","t":10079,"action":"call for the cards","args":[]}
+SEAT {"route":"plain","phase":"sal","t":10131,"action":"idle","args":[]}
+SEAT {"route":"plain","phase":"sal","t":10247,"action":"read a hand","args":["Vince"]}
+SEAT {"route":"plain","phase":"sal","t":10299,"action":"idle","args":[]}
+SEAT {"route":"plain","phase":"sal","t":10367,"action":"show his cards","args":[]}
+SEAT {"route":"plain","phase":"sal","t":10439,"action":"idle","args":[]}
+SEAT {"route":"plain","phase":"sal","t":10459,"action":"puff his cigar","args":[]}
+SEAT {"route":"plain","phase":"sal","t":10487,"action":"act A11.07","args":[]}
+SEAT {"route":"plain","phase":"sal","t":10587,"action":"lean back","args":[]}
+SEAT {"route":"plain","phase":"sal","t":10675,"action":"idle","args":[]}
+SEAT {"route":"plain","phase":"sal","t":11087,"action":"push the pot","args":["Vince"]}
+SEAT {"route":"plain","phase":"sal","t":11223,"action":"idle","args":[]}
+SEAT {"route":"plain","phase":"game","t":11224,"h":{"kind":"hand_ended","dollarsAfter":{"Donnie":190,"You":140,"Vince":250,"Sal":170},"tick":11224,"hand":1}}
+SEAT {"route":"plain","phase":"sal","t":11227,"action":"gather the cards","args":["Donnie","You","Vince","Sal"]}
+SEAT {"route":"plain","phase":"frame","t":11314,"label":"plain-next","worldTick":11315,"sha256":"4c813f78f7386c98fb76a3b1d85258df6bb3c114a7134e6dbf41ad6d799eff58","hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[0,1.2,0.9],"q":[-0.0880416,0,0,0.9961168]},"action":"gather the cards","args":["Donnie","You","Vince","Sal"],"holds":[null,"bought.1"],"pending":{"actor":"Sal","what":"start_hand"}}
+SEAT {"route":"plain","phase":"sal","t":11335,"action":"idle","args":[]}
+SEAT {"route":"plain","phase":"game","t":11344,"h":{"kind":"hand_started","phase":"early","keysHand":false,"carriedStacks":0,"tick":11344,"hand":2}}
+SEAT {"route":"plain","phase":"sal","t":11347,"action":"call the ante","args":[2]}
+SEAT {"route":"plain","phase":"game","t":11426,"h":{"kind":"ante_paid","seat":"Donnie","stacks":1,"dollars":10,"allIn":false,"tick":11426,"hand":2}}
+SEAT {"route":"plain","phase":"game","t":11456,"h":{"kind":"ante_paid","seat":"Vince","stacks":1,"dollars":10,"allIn":false,"tick":11456,"hand":2}}
+SEAT {"route":"plain","phase":"sal","t":11467,"action":"sip","args":[]}
+SEAT {"route":"plain","phase":"game","t":11486,"h":{"kind":"ante_paid","seat":"Sal","stacks":1,"dollars":10,"allIn":false,"tick":11486,"hand":2}}
+SEAT {"route":"plain","phase":"sal","t":11487,"action":"ante","args":[]}
+SEAT {"route":"plain","phase":"poker","t":11489,"input":11490,"key":"a","stamp":"shortcut:877:1:2:34:ante:a"}
+SEAT {"route":"plain","phase":"game","t":11490,"h":{"kind":"ante_paid","seat":"You","stacks":1,"dollars":10,"allIn":false,"tick":11490,"hand":2}}
+SEAT {"route":"plain","phase":"frame","t":11530,"label":"plain-ante","worldTick":11531,"sha256":"75d5b0466c787c8e671e7145f0fecd4018d2d6e7cf4c215d8d347990da5cfc0f","hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[0,1.2,0.9],"q":[-0.0880416,0,0,0.9961168]},"action":"ante","args":[],"holds":[null,"bought.1"],"pending":{"actor":"Sal","what":"shuffle"}}
+SEAT {"route":"plain","phase":"continued","t":11530,"useEnd":6791,"spent":[30,20],"antes":[6810,11490],"ended":11224,"grew":6433,"cut":-1,"hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"bald":false,"orders":[{"uid":"bought.1","item":"tonic","tick":5035},{"uid":"bought.2","item":"hairspray","tick":6492}],"pending":{"actor":"Sal","what":"shuffle"},"holds":[null,"bought.1"]}
+SEAT {"route":"plain","phase":"summary","t":11530,"events":[{"event":"use.tonic.grow.sal","man":"Sal","moment":"G5.m11","raisedTick":6433,"dispatchedTick":6433,"givenTick":6434},{"event":"use.tonic.shuffle","man":null,"moment":"G5.m12","raisedTick":6870,"dispatchedTick":6870,"givenTick":6871}],"spent":[30,20],"antes":[6810,11490],"ended":11224,"grew":6433,"cut":-1,"hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"bald":false,"orders":[{"uid":"bought.1","item":"tonic","tick":5035},{"uid":"bought.2","item":"hairspray","tick":6492}],"pending":{"actor":"Sal","what":"shuffle"},"holds":[null,"bought.1"]}
+
+ ✓ tests/B16834/tonic.test.ts > Sal: plain 32090ms
+stdout | tests/B16834/tonic.test.ts > Sal: clip
+SEAT {"route":"clip","phase":"game","t":2077,"h":{"kind":"hand_started","phase":"early","keysHand":false,"carriedStacks":0,"tick":2077,"hand":1}}
+SEAT {"route":"clip","phase":"game","t":3508,"h":{"kind":"ante_paid","seat":"Donnie","stacks":1,"dollars":10,"allIn":false,"tick":3508,"hand":1}}
+SEAT {"route":"clip","phase":"game","t":3538,"h":{"kind":"ante_paid","seat":"Vince","stacks":1,"dollars":10,"allIn":false,"tick":3538,"hand":1}}
+SEAT {"route":"clip","phase":"game","t":3767,"h":{"kind":"ante_paid","seat":"Sal","stacks":1,"dollars":10,"allIn":false,"tick":3767,"hand":1}}
+SEAT {"route":"clip","phase":"hair","t":3801,"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"bald":true,"orders":[],"pending":{"actor":"You","what":"ante"},"holds":[null,null]}
+SEAT {"route":"clip","phase":"sal","t":3819,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"sal","t":3851,"action":"square the deck","args":[]}
+SEAT {"route":"clip","phase":"ready","t":3887,"seed":877,"mode":"live","screen":"seated","standIns":[],"lines":"THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.","count":137,"pending":{"actor":"You","what":"ante"},"card":"lying"}
+SEAT {"route":"clip","phase":"point","t":3887,"p":[0.06263333333333336,0.7422,0.2391875],"ndc":[0.0688435856522227,-0.6542090912137419]}
+SEAT {"route":"clip","phase":"down","t":3917,"input":3918,"x":0.0688435856522227,"y":-0.6542090912137419,"hand":"right"}
+SEAT {"route":"clip","phase":"up","t":3925,"input":3926,"x":0.0688435856522227,"y":-0.6542090912137419,"hand":"right"}
+SEAT {"route":"clip","phase":"card","t":3950,"p":"shop.card.pick","contact":true}
+SEAT {"route":"clip","phase":"sal","t":4027,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"tap","t":4045,"control":"shop.category:Bad ideas","received":["shop.card.pick"],"pose":"open on the felt"}
+SEAT {"route":"clip","phase":"point","t":4045,"p":[0.04956466666666669,0.7808260173035539,0.2025643284222492],"ndc":[0.0523806214254475,-0.545495853513926]}
+SEAT {"route":"clip","phase":"down","t":4075,"input":4076,"x":0.0523806214254475,"y":-0.545495853513926,"hand":"right"}
+SEAT {"route":"clip","phase":"up","t":4083,"input":4084,"x":0.0523806214254475,"y":-0.545495853513926,"hand":"right"}
+SEAT {"route":"clip","phase":"card","t":4108,"p":"shop.category:Bad ideas","contact":true}
+SEAT {"route":"clip","phase":"sal","t":4127,"action":"nudge","args":[]}
+SEAT {"route":"clip","phase":"sal","t":4175,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"tap","t":4203,"control":"shop.category:Bad ideas","received":["shop.category:Bad ideas"],"pose":"open on the felt"}
+SEAT {"route":"clip","phase":"point","t":4203,"p":[-0.018505050000000002,0.7629421553371566,0.25007688548280393],"ndc":[-0.02074748120035176,-0.6304238956553858]}
+SEAT {"route":"clip","phase":"down","t":4233,"input":4234,"x":-0.02074748120035176,"y":-0.6304238956553858,"hand":"right"}
+SEAT {"route":"clip","phase":"up","t":4241,"input":4242,"x":-0.02074748120035176,"y":-0.6304238956553858,"hand":"right"}
+SEAT {"route":"clip","phase":"card","t":4266,"p":"shop.tile:clippers","contact":true}
+SEAT {"route":"clip","phase":"tap","t":4361,"control":"shop.tile:clippers","received":["shop.tile:clippers"],"pose":"open on the felt"}
+SEAT {"route":"clip","phase":"point","t":4361,"p":[0.032679999999999994,0.7667385707148832,0.2399908424011298],"ndc":[0.03617246605093873,-0.6115413240509058]}
+SEAT {"route":"clip","phase":"down","t":4391,"input":4392,"x":0.03617246605093873,"y":-0.6115413240509058,"hand":"right"}
+SEAT {"route":"clip","phase":"up","t":4399,"input":4400,"x":0.03617246605093873,"y":-0.6115413240509058,"hand":"right"}
+SEAT {"route":"clip","phase":"card","t":4424,"p":"shop.buy","contact":true}
+SEAT {"route":"clip","phase":"spend","t":4479,"s":{"stacks":3,"to":"house","what":"clippers"}}
+SEAT {"route":"clip","phase":"sal","t":4483,"action":"take the money","args":["purchase",1,-0.3302847503129393,0.785,0.28601299159331245,0,0.94,-0.499]}
+SEAT {"route":"clip","phase":"tap","t":4519,"control":"shop.buy","received":["shop.buy"],"pose":"open on the felt"}
+SEAT {"route":"clip","phase":"frame","t":4519,"label":"clip-paid","worldTick":4520,"sha256":"602e1f9107c5cbb6acde7d8c6719f243a07a6bcf9bf7605148a89f668994f741","hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[0,1.2,0.9],"q":[-0.0880416,0,0,0.9961168]},"action":"take the money","args":["purchase",1,-0.3302847503129393,0.785,0.28601299159331245,0,0.94,-0.499],"holds":[null,null],"pending":{"actor":"You","what":"ante"}}
+SEAT {"route":"clip","phase":"sal","t":4783,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"sal","t":4807,"action":"serve","args":["bought.1","reaching_under"]}
+SEAT {"route":"clip","phase":"sound","t":5046,"o":{"tick":5046,"action":"play","id":"G5.01","kind":"line","at":[-0.0065,1.1303,-0.5329],"source":"Sal.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Sal","offsetTicks":0,"fadeTicks":0}}
+SEAT {"route":"clip","phase":"line","t":5046,"l":{"lineId":"G5.01","speaker":"Sal","what":"line","startTick":5046,"setOffTick":5034,"endTick":5261,"cutTick":null,"momentId":"G5.m01"}}
+SEAT {"route":"clip","phase":"sal","t":5095,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"served","t":5095,"kind":"clippers","id":"bought.1","p":[0.22,0.7565,0.16],"xy":[0.2191857027183745,-0.5434546460674994],"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"bald":true,"orders":[{"uid":"bought.1","item":"clippers","tick":5035}],"pending":{"actor":"You","what":"ante"},"holds":[null,null]}
+SEAT {"route":"clip","phase":"frame","t":5105,"label":"clip-before","worldTick":5106,"sha256":"bf7f768fdd1070ee189fb04050a5f832dec9b2d125da9948bfddba1fbe017968","hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[0,1.2,0.9],"q":[-0.0880416,0,0,0.9961168]},"action":"idle","args":[],"holds":[null,null],"pending":{"actor":"You","what":"ante"}}
+SEAT {"route":"clip","phase":"point","t":5105,"p":[0.22,0.7565,0.16],"ndc":[0.2191857027183745,-0.5434546460674994]}
+SEAT {"route":"clip","phase":"key","t":5139,"input":5140,"code":"KeyE","down":true}
+SEAT {"route":"clip","phase":"point","t":5199,"p":[0.22,0.7565,0.16],"ndc":[0.3291261358958893,-0.6926669114693149]}
+SEAT {"route":"clip","phase":"point","t":5227,"p":[0.22,0.7565,0.16],"ndc":[0.3291261358958893,-0.6926669114693149]}
+SEAT {"route":"clip","phase":"down","t":5243,"input":5244,"x":0.3291261358958893,"y":-0.6926669114693149,"hand":"right"}
+SEAT {"route":"clip","phase":"sound","t":5273,"o":{"tick":5273,"action":"play","id":"G5.02","kind":"line","at":[0.6654,1.2062,-0.0014],"source":"Donnie.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Donnie","offsetTicks":0,"fadeTicks":0}}
+SEAT {"route":"clip","phase":"line","t":5273,"l":{"lineId":"G5.02","speaker":"Donnie","what":"line","startTick":5273,"setOffTick":5034,"endTick":5470,"cutTick":null,"momentId":"G5.m01"}}
+SEAT {"route":"clip","phase":"frame","t":5363,"label":"clip-clippers-grip","worldTick":5364,"sha256":"f774d4859170f1a187fcbd2c08ae572e13a50cf6e487fd1291da5797be6fe223","hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[0.0073849,1.0953194,0.6267596],"q":[-0.0880416,0,0,0.9961168]},"action":"idle","args":[],"holds":[null,"bought.1"],"pending":{"actor":"You","what":"ante"}}
+SEAT {"route":"clip","phase":"key","t":5363,"input":5364,"code":"KeyE","down":false}
+SEAT {"route":"clip","phase":"frame","t":5453,"label":"clip-clippers-held","worldTick":5454,"sha256":"323e1722594b5246babd203535b8be77307d36cc86daaf5986c3f40ce91b4959","hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[0,1.2,0.9],"q":[-0.0880416,0,0,0.9961168]},"action":"idle","args":[],"holds":[null,"bought.1"],"pending":{"actor":"You","what":"ante"}}
+SEAT {"route":"clip","phase":"held","t":5453,"kind":"clippers","id":"bought.1","p":[0.2833506,0.7868711,0.3001616],"active":"right","hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"bald":true,"orders":[{"uid":"bought.1","item":"clippers","tick":5035}],"pending":{"actor":"You","what":"ante"},"holds":[null,"bought.1"]}
+SEAT {"route":"clip","phase":"key","t":5493,"input":5494,"code":"Tab","down":true}
+SEAT {"route":"clip","phase":"key","t":5494,"input":5495,"code":"Tab","down":false}
+SEAT {"route":"clip","phase":"up","t":5497,"input":5498,"x":0.46,"y":-0.52,"hand":"left"}
+SEAT {"route":"clip","phase":"point","t":5517,"p":[0.032679999999999994,0.7608688013029369,0.2555852232256634],"ndc":[0.0369007002945682,-0.6409439352153876]}
+SEAT {"route":"clip","phase":"sal","t":5519,"action":"sip","args":[]}
+SEAT {"route":"clip","phase":"down","t":5547,"input":5548,"x":0.03690070029456821,"y":-0.6409439352153876,"hand":"left"}
+SEAT {"route":"clip","phase":"up","t":5555,"input":5556,"x":0.03690070029456821,"y":-0.6409439352153876,"hand":"left"}
+SEAT {"route":"clip","phase":"card","t":5580,"p":"shop.back","contact":true}
+SEAT {"route":"clip","phase":"tap","t":5675,"control":"shop.back","received":["shop.back"],"pose":"open on the felt"}
+SEAT {"route":"clip","phase":"point","t":5675,"p":[0.018505050000000012,0.7629421553371566,0.25007688548280393],"ndc":[0.02074748120035177,-0.6304238956553858]}
+SEAT {"route":"clip","phase":"down","t":5705,"input":5706,"x":0.02074748120035177,"y":-0.6304238956553858,"hand":"left"}
+SEAT {"route":"clip","phase":"up","t":5713,"input":5714,"x":0.02074748120035177,"y":-0.6304238956553858,"hand":"left"}
+SEAT {"route":"clip","phase":"card","t":5738,"p":"shop.tile:tonic","contact":true}
+SEAT {"route":"clip","phase":"sal","t":5751,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"tap","t":5833,"control":"shop.tile:tonic","received":["shop.tile:tonic"],"pose":"open on the felt"}
+SEAT {"route":"clip","phase":"point","t":5833,"p":[0.032679999999999994,0.7667385707148832,0.2399908424011298],"ndc":[0.03617246605093873,-0.6115413240509058]}
+SEAT {"route":"clip","phase":"down","t":5863,"input":5864,"x":0.03617246605093873,"y":-0.6115413240509058,"hand":"left"}
+SEAT {"route":"clip","phase":"up","t":5871,"input":5872,"x":0.03617246605093873,"y":-0.6115413240509058,"hand":"left"}
+SEAT {"route":"clip","phase":"card","t":5896,"p":"shop.buy","contact":true}
+SEAT {"route":"clip","phase":"spend","t":5896,"s":{"stacks":3,"to":"house","what":"tonic"}}
+SEAT {"route":"clip","phase":"sal","t":5899,"action":"take the money","args":["purchase",2,-0.32775269394312057,0.767,0.28519939391138033,0,0.94,-0.499]}
+SEAT {"route":"clip","phase":"tap","t":5926,"control":"shop.buy","received":["shop.buy"],"pose":"open on the felt"}
+SEAT {"route":"clip","phase":"key","t":5926,"input":5927,"code":"Tab","down":true}
+SEAT {"route":"clip","phase":"key","t":5927,"input":5928,"code":"Tab","down":false}
+SEAT {"route":"clip","phase":"down","t":5930,"input":5931,"x":0.03617246605093873,"y":-0.6115413240509058,"hand":"right"}
+SEAT {"route":"clip","phase":"key","t":5955,"input":5956,"code":"KeyE","down":true}
+SEAT {"route":"clip","phase":"key","t":5967,"input":5968,"code":"KeyT","down":true}
+SEAT {"route":"clip","phase":"sound","t":5968,"o":{"tick":5968,"action":"play","id":"clip.on","kind":"sound","at":[0.1497827,1.2645545,0.1999444],"source":"clippers","gain":1,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}}
+SEAT {"route":"clip","phase":"sound","t":5968,"o":{"tick":5968,"action":"play","id":"clip.buzz","kind":"sound","at":[0.1497827,1.2645545,0.1999444],"source":"clippers","gain":1,"take":0,"rate":1,"loop":true,"key":"clip.buzz","offsetTicks":0,"fadeTicks":0}}
+SEAT {"route":"clip","phase":"track","t":5969,"input":5969,"tool":"bought.1","kind":"clippers","xy":[0.08560790181002945,0.6867683797329983],"held":"right","p":[0.1468614,1.2282655,0.1647779],"head":[-0.005153174079202699,1.4503351136436962,-0.44315858973610023],"eye":[-0.0239813,1.2,0.7384396],"action":"take the money","d":0.664838416150115}
+SEAT {"route":"clip","phase":"track","t":6029,"input":6029,"tool":"bought.1","kind":"clippers","xy":[0.1586968178623534,0.728547613551894],"held":"right","p":[0.1199372,0.7896661,-0.1323198],"head":[-0.026745980026051514,1.3259506694576952,-0.24927093189946548],"eye":[-0.0650434,1.2,0.4741545],"action":"take the money","d":0.568150210766085}
+SEAT {"route":"clip","phase":"frame","t":6059,"label":"clip-clippers-reach","worldTick":6060,"sha256":"824312deee94eada2bbe4bff985e94262619b6c5e8f163d190b5b5e41e70b8ab","hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[-0.0650434,1.2,0.4741545],"q":[-0.0880416,0,0,0.9961168]},"action":"take the money","args":["purchase",2,-0.32775269394312057,0.767,0.28519939391138033,0,0.94,-0.499],"holds":[null,"bought.1"],"pending":{"actor":"You","what":"ante"}}
+SEAT {"route":"clip","phase":"track","t":6089,"input":6089,"tool":"bought.1","kind":"clippers","xy":[0.13573654123740186,0.716459799359454],"held":"right","p":[0.1118763,0.7868844,-0.1310762],"head":[-0.007897822393012337,1.4221384186179433,-0.5516465856266717],"eye":[-0.0650434,1.2,0.4741545],"action":"take the money","d":0.771215247405956}
+SEAT {"route":"clip","phase":"track","t":6149,"input":6149,"tool":"bought.1","kind":"clippers","xy":[0.11049827261141756,0.43040114466607166],"held":"right","p":[0.1169646,1.3017403,-0.1473547],"head":[-0.006289502083881252,1.2571415932223633,-0.7033085317518257],"eye":[-0.0569146,1.2,0.4576521],"action":"take the money","d":0.57119635972779}
+SEAT {"route":"clip","phase":"sal","t":6199,"action":"sip","args":[]}
+SEAT {"route":"clip","phase":"sal","t":6203,"action":"serve","args":["bought.2","reaching_under"]}
+SEAT {"route":"clip","phase":"track","t":6209,"input":6209,"tool":"bought.1","kind":"clippers","xy":[0.11083326811500915,0.3792864585688647],"held":"right","p":[0.1161256,1.260111,-0.1658019],"head":[-0.006320084088540937,1.2174633132045154,-0.693544698722041],"eye":[-0.0574311,1.2,0.456422],"action":"serve","d":0.5434374226568219}
+SEAT {"route":"clip","phase":"track","t":6269,"input":6269,"tool":"bought.1","kind":"clippers","xy":[0.11504640585138501,0.3593946192773524],"held":"right","p":[0.1143297,1.2433284,-0.1719503],"head":[-0.006653310312428686,1.2003307104986987,-0.6599865442916768],"eye":[-0.0587914,1.2,0.4561948],"action":"serve","d":0.5046435037023986}
+SEAT {"route":"clip","phase":"track","t":6329,"input":6329,"tool":"bought.1","kind":"clippers","xy":[0.11711059211336282,0.36187497350880843],"held":"right","p":[0.1135128,1.241406,-0.1724854],"head":[-0.006799105017626873,1.2014167755934961,-0.6458163775755003],"eye":[-0.0593523,1.2,0.4563435],"action":"serve","d":0.49001663940134}
+SEAT {"route":"clip","phase":"frame","t":6370,"label":"clip-clippers-near","worldTick":6371,"sha256":"a18d7ab77a6a94a4f8aa5601f49a8e963b8c931476360afb4645c82fe6198117","hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[-0.0634648,1.2,0.4564322],"q":[-0.0880416,0,0,0.9961168]},"action":"serve","args":["bought.2","sliding"],"holds":[null,"bought.1"],"pending":{"actor":"You","what":"ante"}}
+SEAT {"route":"clip","phase":"track","t":6389,"input":6389,"tool":"bought.1","kind":"clippers","xy":[0.14310297975224695,0.2698507612400832],"held":"right","p":[0.1036774,1.1858381,-0.1881039],"head":[-0.010230534703422244,1.1330440867630271,-0.47154696052012746],"eye":[-0.0680269,1.2,0.4561916],"action":"serve","d":0.3100035386557408}
+SEAT {"route":"clip","phase":"frame","t":6389,"label":"clip-clippers-late","worldTick":6390,"sha256":"0c313dec0858cc081a50e127e1fa576aabbc25f27a4609b1a6ed14c04d0f1d2c","hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[-0.0680269,1.2,0.4561916],"q":[-0.0880416,0,0,0.9961168]},"action":"serve","args":["bought.2","sliding"],"holds":[null,"bought.1"],"pending":{"actor":"You","what":"ante"}}
+SEAT {"route":"clip","phase":"sound","t":6439,"o":{"tick":6439,"action":"play","id":"G5.10","kind":"line","at":[-0.0065,1.1303,-0.5329],"source":"Sal.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Sal","offsetTicks":0,"fadeTicks":0}}
+SEAT {"route":"clip","phase":"line","t":6439,"l":{"lineId":"G5.10","speaker":"Sal","what":"line","startTick":6439,"setOffTick":6427,"endTick":6741,"cutTick":null,"momentId":"G5.m08"}}
+SEAT {"route":"clip","phase":"track","t":6449,"input":6449,"tool":"bought.1","kind":"clippers","xy":[0.1298067197305342,0.32202291735884436],"held":"right","p":[0.1081182,1.2093799,-0.1821867],"head":[-0.00892248980115265,1.1718796623280858,-0.559042987396752],"eye":[-0.0635317,1.2,0.4563161],"action":"serve","d":0.3963905299638766}
+SEAT {"route":"clip","phase":"sal","t":6487,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"track","t":6509,"input":6509,"tool":"bought.1","kind":"clippers","xy":[0.10929622594373754,0.3673143843485035],"held":"right","p":[0.116177,1.2527764,-0.1686973],"head":[-0.006660178019827911,1.2097049610674706,-0.7064712308195363],"eye":[-0.0571033,1.2,0.4561077],"action":"idle","d":0.5533036434225685}
+SEAT {"route":"clip","phase":"track","t":6569,"input":6569,"tool":"bought.1","kind":"clippers","xy":[0.10920803887407166,0.3787072769340687],"held":"right","p":[0.1162391,1.2580814,-0.166579],"head":[-0.006612348284128813,1.2183857396646394,-0.707763832537238],"eye":[-0.0570132,1.2,0.4563487],"action":"idle","d":0.5563715006749775}
+SEAT {"route":"clip","phase":"approach","t":6620,"start":5969,"near":{"input":6411,"tool":"bought.1","kind":"clippers","xy":[0.14681880320381305,0.2651930731455874],"held":"right","p":[0.1049821,1.1769872,-0.1903633],"head":[-0.004588241777588675,1.131065080410499,-0.46944568533964515],"eye":[-0.0663465,1.2,0.4558986],"action":"serve","d":0.3033174552704084},"lost":0,"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"bald":true,"orders":[{"uid":"bought.1","item":"clippers","tick":5035},{"uid":"bought.2","item":"tonic","tick":6428}],"pending":{"actor":"You","what":"ante"},"holds":[null,"bought.1"]}
+SEAT {"route":"clip","phase":"key","t":6620,"input":6621,"code":"KeyT","down":false}
+SEAT {"route":"clip","phase":"key","t":6628,"input":6629,"code":"KeyE","down":false}
+SEAT {"route":"clip","phase":"frame","t":6728,"label":"clip-clippers-sat","worldTick":6729,"sha256":"1610bfebcafa2a25fe6362f08bbcf29d8bfad649ff62c6b8bd5be159542c870e","hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[0,1.2,0.9],"q":[-0.0880416,0,0,0.9961168]},"action":"idle","args":[],"holds":[null,"bought.1"],"pending":{"actor":"You","what":"ante"}}
+SEAT {"route":"clip","phase":"key","t":6763,"input":6764,"code":"Tab","down":true}
+SEAT {"route":"clip","phase":"key","t":6764,"input":6765,"code":"Tab","down":false}
+SEAT {"route":"clip","phase":"up","t":6767,"input":6768,"x":0.5,"y":-0.55,"hand":"left"}
+SEAT {"route":"clip","phase":"served","t":6857,"kind":"tonic","id":"bought.2","p":[0.22,0.82,0.14],"xy":[0.21688534382984012,-0.42203758248110346],"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"bald":true,"orders":[{"uid":"bought.1","item":"clippers","tick":5035},{"uid":"bought.2","item":"tonic","tick":6428}],"pending":{"actor":"You","what":"ante"},"holds":[null,"bought.1"]}
+SEAT {"route":"clip","phase":"key","t":6857,"input":6858,"code":"Tab","down":true}
+SEAT {"route":"clip","phase":"key","t":6858,"input":6859,"code":"Tab","down":false}
+SEAT {"route":"clip","phase":"down","t":6861,"input":6862,"x":0.5,"y":-0.55,"hand":"right"}
+SEAT {"route":"clip","phase":"up","t":6951,"input":6952,"x":0.47,"y":-0.57,"hand":"right"}
+SEAT {"route":"clip","phase":"sound","t":6967,"o":{"tick":6967,"action":"stop","id":"clip.buzz","kind":"sound","at":[0.2899177494841387,0.75682755,0.3107320733782782],"source":"clippers","gain":1,"take":0,"rate":1,"loop":false,"key":"clip.buzz","offsetTicks":0,"fadeTicks":3}}
+SEAT {"route":"clip","phase":"sal","t":6975,"action":"puff his cigar","args":[]}
+SEAT {"route":"clip","phase":"putDown","t":7151,"hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"bald":true,"orders":[{"uid":"bought.1","item":"clippers","tick":5035},{"uid":"bought.2","item":"tonic","tick":6428}],"pending":{"actor":"You","what":"ante"},"holds":[null,null]}
+SEAT {"route":"clip","phase":"key","t":7151,"input":7152,"code":"Tab","down":true}
+SEAT {"route":"clip","phase":"key","t":7152,"input":7153,"code":"Tab","down":false}
+SEAT {"route":"clip","phase":"point","t":7155,"p":[0.22,0.82,0.14],"ndc":[0.21688534382984012,-0.42203758248110346]}
+SEAT {"route":"clip","phase":"key","t":7189,"input":7190,"code":"KeyE","down":true}
+SEAT {"route":"clip","phase":"sal","t":7191,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"point","t":7249,"p":[0.22,0.82,0.14],"ndc":[0.059205405001646116,-0.6235585931438598]}
+SEAT {"route":"clip","phase":"point","t":7277,"p":[0.22,0.82,0.14],"ndc":[0.059205405001646116,-0.6235585931438598]}
+SEAT {"route":"clip","phase":"down","t":7293,"input":7294,"x":0.059205405001646116,"y":-0.6235585931438598,"hand":"left"}
+SEAT {"route":"clip","phase":"frame","t":7413,"label":"clip-tonic-grip","worldTick":7414,"sha256":"4553348d15976a4920f9cb5a216ea0325d26ac95ea817f7763352a70606fff9e","hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[0.1855643,1.1027997,0.5642171],"q":[-0.0880416,0,0,0.9961168]},"action":"idle","args":[],"holds":["bought.2",null],"pending":{"actor":"You","what":"ante"}}
+SEAT {"route":"clip","phase":"key","t":7413,"input":7414,"code":"KeyE","down":false}
+SEAT {"route":"clip","phase":"frame","t":7503,"label":"clip-tonic-held","worldTick":7504,"sha256":"b1e691005ba9f902566cf069d534657d161f5531f58d74bd466b3caf60fa805d","hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[0,1.2,0.9],"q":[-0.0880416,0,0,0.9961168]},"action":"idle","args":[],"holds":["bought.2",null],"pending":{"actor":"You","what":"ante"}}
+SEAT {"route":"clip","phase":"held","t":7503,"kind":"tonic","id":"bought.2","p":[0.023204,0.8503051,0.2971639],"active":"left","hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"bald":true,"orders":[{"uid":"bought.1","item":"clippers","tick":5035},{"uid":"bought.2","item":"tonic","tick":6428}],"pending":{"actor":"You","what":"ante"},"holds":["bought.2",null]}
+SEAT {"route":"clip","phase":"key","t":7543,"input":7544,"code":"KeyT","down":true}
+SEAT {"route":"clip","phase":"sound","t":7544,"o":{"tick":7544,"action":"play","id":"tonic.open","kind":"sound","at":[-0.4210178,0.8502811,0.2970348],"source":"tonic","gain":0.9211,"take":0,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}}
+SEAT {"route":"clip","phase":"key","t":7555,"input":7556,"code":"KeyT","down":false}
+SEAT {"route":"clip","phase":"key","t":7605,"input":7606,"code":"Tab","down":true}
+SEAT {"route":"clip","phase":"key","t":7606,"input":7607,"code":"Tab","down":false}
+SEAT {"route":"clip","phase":"up","t":7609,"input":7610,"x":-0.46,"y":-0.52,"hand":"right"}
+SEAT {"route":"clip","phase":"point","t":7629,"p":[0.032679999999999994,0.7608688013029369,0.2555852232256634],"ndc":[0.0369007002945682,-0.6409439352153876]}
+SEAT {"route":"clip","phase":"sal","t":7655,"action":"puff his cigar","args":[]}
+SEAT {"route":"clip","phase":"down","t":7659,"input":7660,"x":0.03690070029456821,"y":-0.6409439352153876,"hand":"right"}
+SEAT {"route":"clip","phase":"up","t":7667,"input":7668,"x":0.03690070029456821,"y":-0.6409439352153876,"hand":"right"}
+SEAT {"route":"clip","phase":"card","t":7692,"p":"shop.back","contact":true}
+SEAT {"route":"clip","phase":"tap","t":7787,"control":"shop.back","received":["shop.back"],"pose":"open on the felt"}
+SEAT {"route":"clip","phase":"point","t":7787,"p":[-0.05551515,0.7731858496980046,0.2228621757212792],"ndc":[-0.06014425157655187,-0.5805549064110386]}
+SEAT {"route":"clip","phase":"down","t":7817,"input":7818,"x":-0.06014425157655187,"y":-0.5805549064110386,"hand":"right"}
+SEAT {"route":"clip","phase":"up","t":7825,"input":7826,"x":-0.06014425157655187,"y":-0.5805549064110386,"hand":"right"}
+SEAT {"route":"clip","phase":"sal","t":7839,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"card","t":7850,"p":"shop.tile:hairspray","contact":true}
+SEAT {"route":"clip","phase":"tap","t":7945,"control":"shop.tile:hairspray","received":["shop.tile:hairspray"],"pose":"open on the felt"}
+SEAT {"route":"clip","phase":"point","t":7945,"p":[0.032679999999999994,0.7667385707148832,0.2399908424011298],"ndc":[0.03617246605093873,-0.6115413240509058]}
+SEAT {"route":"clip","phase":"down","t":7975,"input":7976,"x":0.03617246605093874,"y":-0.6115413240509058,"hand":"right"}
+SEAT {"route":"clip","phase":"up","t":7983,"input":7984,"x":0.03617246605093874,"y":-0.6115413240509058,"hand":"right"}
+SEAT {"route":"clip","phase":"card","t":8008,"p":"shop.buy","contact":true}
+SEAT {"route":"clip","phase":"spend","t":8008,"s":{"stacks":2,"to":"house","what":"hairspray"}}
+SEAT {"route":"clip","phase":"sal","t":8011,"action":"take the money","args":["purchase",3,-0.32658618533491046,0.749,0.2830764951169071,0,0.94,-0.499]}
+SEAT {"route":"clip","phase":"tap","t":8038,"control":"shop.buy","received":["shop.buy"],"pose":"open on the felt"}
+SEAT {"route":"clip","phase":"key","t":8038,"input":8039,"code":"Tab","down":true}
+SEAT {"route":"clip","phase":"key","t":8039,"input":8040,"code":"Tab","down":false}
+SEAT {"route":"clip","phase":"down","t":8042,"input":8043,"x":0.03617246605093874,"y":-0.6115413240509058,"hand":"left"}
+SEAT {"route":"clip","phase":"key","t":8067,"input":8068,"code":"KeyE","down":true}
+SEAT {"route":"clip","phase":"key","t":8079,"input":8080,"code":"KeyT","down":true}
+SEAT {"route":"clip","phase":"track","t":8081,"input":8081,"tool":"bought.2","kind":"tonic","xy":[-0.03833574282196018,0.8213161544543146],"held":"left","p":[-0.1034477,1.2874637,0.1285676],"head":[-0.022297275054112487,1.436377689436948,-0.43997344992760107],"eye":[0.0214422,1.2,0.7380823],"action":"take the money","d":0.5932956203881036}
+SEAT {"route":"clip","phase":"track","t":8141,"input":8141,"tool":"bought.2","kind":"tonic","xy":[-0.1969090501138529,0.9645464758350177],"held":"left","p":[-0.14767,0.9446324,0.0291355],"head":[-0.06771858413193498,1.3291860790257284,-0.25436754535271566],"eye":[0.0567543,1.2,0.4719298],"action":"take the money","d":0.48440451863684664}
+SEAT {"route":"clip","phase":"frame","t":8171,"label":"clip-tonic-reach","worldTick":8172,"sha256":"71aa50dda21216cffa498b8ba7546a7b70897b982debb5ad88b9e1fbc714413e","hair":{"salBald":true,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[0.0567543,1.2,0.4719298],"q":[-0.0880416,0,0,0.9961168]},"action":"take the money","args":["purchase",3,-0.32658618533491046,0.749,0.2830764951169071,0,0.94,-0.499],"holds":["bought.2",null],"pending":{"actor":"You","what":"ante"}}
+SEAT {"route":"clip","phase":"track","t":8201,"input":8201,"tool":"bought.2","kind":"tonic","xy":[-0.05018644972975818,0.922623367828987],"held":"left","p":[-0.1013648,0.9772897,0.0615984],"head":[0.00018575639565930656,1.4328928188631003,-0.5491097701677616],"eye":[0.0567543,1.2,0.4719298],"action":"take the money","d":0.7686684503293394}
+SEAT {"route":"clip","phase":"track","t":8261,"input":8261,"tool":"bought.2","kind":"tonic","xy":[-0.04098365938600511,0.5637155165034984],"held":"left","p":[-0.0654083,1.3818893,-0.1554453],"head":[-0.0007762983493088821,1.249268027373506,-0.7031990009389996],"eye":[0.0550332,1.2,0.4571348],"action":"take the money","d":0.5672740206309618}
+SEAT {"route":"clip","phase":"sal","t":8311,"action":"lean back","args":[]}
+SEAT {"route":"clip","phase":"sal","t":8315,"action":"serve","args":["bought.3","reaching_under"]}
+SEAT {"route":"clip","phase":"track","t":8321,"input":8321,"tool":"bought.2","kind":"tonic","xy":[-0.041307383306556,0.5088167727811748],"held":"left","p":[-0.0626972,1.3371195,-0.1808191],"head":[-0.0007953031831938236,1.2078461943952945,-0.6934060823006958],"eye":[0.0555211,1.2,0.4558954],"action":"serve","d":0.5322488579561444}
+SEAT {"route":"clip","phase":"track","t":8381,"input":8381,"tool":"bought.2","kind":"tonic","xy":[-0.0434728611808523,0.5204435998474994],"held":"left","p":[-0.059068,1.3366718,-0.1807049],"head":[-0.0005081356251345132,1.2102201295006356,-0.6598516333139153],"eye":[0.0567547,1.2,0.4562278],"action":"serve","d":0.49899987448202704}
+SEAT {"route":"clip","phase":"track","t":8441,"input":8441,"tool":"bought.2","kind":"tonic","xy":[-0.044473042220498214,0.5221130839075891],"held":"left","p":[-0.0570329,1.3344322,-0.1816546],"head":[-0.0003778169030636102,1.2089619304658736,-0.6456775873170008],"eye":[0.0573024,1.2,0.4563063],"action":"serve","d":0.484014379679241}
+SEAT {"route":"clip","phase":"sound","t":8480,"o":{"tick":8480,"action":"play","id":"tonic.splash","kind":"sound","at":[0.0005666240844211874,1.174724714860845,-0.5656765208690083],"source":"Sal","gain":0.985265,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}}
+SEAT {"route":"clip","phase":"sound","t":8480,"o":{"tick":8480,"action":"play","id":"tonic.grow","kind":"sound","at":[0.0005666240844211874,1.174724714860845,-0.5656765208690083],"source":"Sal","gain":1,"take":1,"rate":1,"loop":false,"key":null,"offsetTicks":0,"fadeTicks":0}}
+SEAT {"route":"clip","phase":"hair","t":8480,"hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"bald":false,"orders":[{"uid":"bought.1","item":"clippers","tick":5035},{"uid":"bought.2","item":"tonic","tick":6428}],"pending":{"actor":"You","what":"ante"},"holds":["bought.2",null]}
+SEAT {"route":"clip","phase":"frame","t":8480,"label":"clip-grow","worldTick":8481,"sha256":"360a2f8db75a6330fd85dad8fec58315894575b50b4330d5dde60259c35738b0","hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[0.060759,1.2,0.4559925],"q":[-0.0880416,0,0,0.9961168]},"action":"serve","args":["bought.3","sliding"],"holds":["bought.2",null],"pending":{"actor":"You","what":"ante"}}
+SEAT {"route":"clip","phase":"frame","t":8480,"label":"clip-tonic-near","worldTick":8481,"sha256":"360a2f8db75a6330fd85dad8fec58315894575b50b4330d5dde60259c35738b0","hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[0.060759,1.2,0.4559925],"q":[-0.0880416,0,0,0.9961168]},"action":"serve","args":["bought.3","sliding"],"holds":["bought.2",null],"pending":{"actor":"You","what":"ante"}}
+SEAT {"route":"clip","phase":"sound","t":8492,"o":{"tick":8492,"action":"play","id":"G5.13","kind":"line","at":[-0.0065,1.1303,-0.5329],"source":"Sal.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Sal","offsetTicks":0,"fadeTicks":0}}
+SEAT {"route":"clip","phase":"line","t":8492,"l":{"lineId":"G5.13","speaker":"Sal","what":"line","startTick":8492,"setOffTick":8480,"endTick":8769,"cutTick":null,"momentId":"G5.m11"}}
+SEAT {"route":"clip","phase":"track","t":8501,"input":8501,"tool":"bought.2","kind":"tonic","xy":[-0.05673688862003901,0.4229507062183798],"held":"left","p":[-0.0341013,1.2571022,-0.2116699],"head":[0.0028751812894476612,1.1215780709322936,-0.47129665524831377],"eye":[0.0657442,1.2,0.4556141],"action":"serve","d":0.29519502327931796}
+SEAT {"route":"clip","phase":"frame","t":8501,"label":"clip-tonic-late","worldTick":8502,"sha256":"416340f58ff6aa3641cfe72599a9fca82375a12e77971f498e1e3b936413cc9d","hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[0.0657442,1.2,0.4556141],"q":[-0.0880416,0,0,0.9961168]},"action":"serve","args":["bought.3","sliding"],"holds":["bought.2",null],"pending":{"actor":"You","what":"ante"}}
+SEAT {"route":"clip","phase":"track","t":8561,"input":8561,"tool":"bought.2","kind":"tonic","xy":[-0.04853337706916188,0.47765458849274905],"held":"left","p":[-0.0402562,1.2813933,-0.2032221],"head":[0.0022511147857954845,1.1687504930089867,-0.5664208792685739],"eye":[0.0612515,1.2,0.4558965],"action":"serve","d":0.3826338027922986}
+SEAT {"route":"clip","phase":"sal","t":8599,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"frame","t":8600,"label":"clip-reply","worldTick":8601,"sha256":"a315e1ca84394d9520477debe713385cedf5e6125af05092bc763770298bfba5","hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[0.0556502,1.2,0.4561396],"q":[-0.0880416,0,0,0.9961168]},"action":"idle","args":[],"holds":["bought.2",null],"pending":{"actor":"You","what":"ante"}}
+SEAT {"route":"clip","phase":"track","t":8621,"input":8621,"tool":"bought.2","kind":"tonic","xy":[-0.04061942014141988,0.5278890949124223],"held":"left","p":[-0.0637429,1.3504441,-0.1738022],"head":[-0.0007276033458934906,1.224069854570486,-0.7063317187690363],"eye":[0.055045,1.2,0.456283],"action":"idle","d":0.550934720162621}
+SEAT {"route":"clip","phase":"track","t":8681,"input":8681,"tool":"bought.2","kind":"tonic","xy":[-0.04068035430263722,0.5239893310606588],"held":"left","p":[-0.0636931,1.3480056,-0.1751405],"head":[-0.0009172466308034682,1.2216449367359816,-0.7078116973805874],"eye":[0.0549534,1.2,0.4561914],"action":"idle","d":0.5510412230547023}
+SEAT {"route":"clip","phase":"approach","t":8732,"start":8081,"near":{"input":8537,"tool":"bought.2","kind":"tonic","xy":[-0.043642657502442186,0.3467839519651496],"held":"left","p":[-0.01075920716966862,1.2043448,-0.22056411118641547],"head":[0.016934143609756487,1.088655239402179,-0.43912567904013217],"eye":[0.0719142,1.2,0.4560764],"action":"serve","d":0.24883760779147518},"lost":0,"hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"bald":false,"orders":[{"uid":"bought.1","item":"clippers","tick":5035},{"uid":"bought.2","item":"tonic","tick":6428},{"uid":"bought.3","item":"hairspray","tick":8540}],"pending":{"actor":"You","what":"ante"},"holds":["bought.2",null]}
+SEAT {"route":"clip","phase":"key","t":8732,"input":8733,"code":"KeyT","down":false}
+SEAT {"route":"clip","phase":"key","t":8740,"input":8741,"code":"KeyE","down":false}
+SEAT {"route":"clip","phase":"sound","t":8781,"o":{"tick":8781,"action":"play","id":"G5.r02","kind":"line","at":[-0.6556,1.2607,-0.0014],"source":"Vince.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Vince","offsetTicks":0,"fadeTicks":0}}
+SEAT {"route":"clip","phase":"line","t":8781,"l":{"lineId":"G5.r02","speaker":"Vince","what":"cue","startTick":8781,"setOffTick":8480,"endTick":8827,"cutTick":null,"momentId":"G5.m11"}}
+SEAT {"route":"clip","phase":"frame","t":8840,"label":"clip-tonic-sat","worldTick":8841,"sha256":"aa3b8f59c946d60af6443f8c3b2da117f9f2395e5240d14c713241dc8a240fef","hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[0,1.2,0.9],"q":[-0.0880416,0,0,0.9961168]},"action":"idle","args":[],"holds":["bought.2",null],"pending":{"actor":"You","what":"ante"}}
+SEAT {"route":"clip","phase":"poker","t":8849,"input":8850,"key":"a","stamp":"shortcut:877:1:1:5:ante:a"}
+SEAT {"route":"clip","phase":"game","t":8850,"h":{"kind":"ante_paid","seat":"You","stacks":1,"dollars":10,"allIn":false,"tick":8850,"hand":1}}
+SEAT {"route":"clip","phase":"sal","t":8859,"action":"sip","args":[]}
+SEAT {"route":"clip","phase":"sound","t":8872,"o":{"tick":8872,"action":"play","id":"G5.14","kind":"line","at":[0.6654,1.2062,-0.0014],"source":"Donnie.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Donnie","offsetTicks":0,"fadeTicks":0}}
+SEAT {"route":"clip","phase":"line","t":8872,"l":{"lineId":"G5.14","speaker":"Donnie","what":"line","startTick":8872,"setOffTick":8480,"endTick":9038,"cutTick":null,"momentId":"G5.m11"}}
+SEAT {"route":"clip","phase":"shuffle","t":8910,"hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"bald":false,"orders":[{"uid":"bought.1","item":"clippers","tick":5035},{"uid":"bought.2","item":"tonic","tick":6428},{"uid":"bought.3","item":"hairspray","tick":8540}],"pending":{"actor":"Sal","what":"deal"},"holds":["bought.2",null]}
+SEAT {"route":"clip","phase":"sal","t":8911,"action":"shuffle","args":[]}
+SEAT {"route":"clip","phase":"sound","t":9038,"o":{"tick":9038,"action":"play","id":"G5.15","kind":"line","at":[-0.0065,1.1303,-0.5329],"source":"Sal.mouth","gain":1,"take":0,"rate":1,"loop":false,"key":"line:Sal","offsetTicks":0,"fadeTicks":0}}
+SEAT {"route":"clip","phase":"line","t":9038,"l":{"lineId":"G5.15","speaker":"Sal","what":"line","startTick":9038,"setOffTick":8910,"endTick":9324,"cutTick":null,"momentId":"G5.m12"}}
+SEAT {"route":"clip","phase":"sal","t":9139,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"frame","t":9150,"label":"clip-cards","worldTick":9151,"sha256":"e2f93a6eb78f4e7f193cc8b610ef8dc567e0fb810a8f9ef08631e742bcca0ecf","hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[0,1.2,0.9],"q":[-0.0880416,0,0,0.9961168]},"action":"idle","args":[],"holds":["bought.2",null],"pending":{"actor":"Sal","what":"deal"}}
+SEAT {"route":"clip","phase":"sal","t":9327,"action":"deal","args":["Donnie","You","Vince","Sal"]}
+SEAT {"route":"clip","phase":"sal","t":9615,"action":"puff his cigar","args":[]}
+SEAT {"route":"clip","phase":"sal","t":9627,"action":"look at his cards","args":[]}
+SEAT {"route":"clip","phase":"sal","t":9707,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"sal","t":9715,"action":"turn to a man","args":["Donnie",1,"before_draw"]}
+SEAT {"route":"clip","phase":"sal","t":9859,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"poker","t":9869,"input":9870,"key":"x","stamp":"shortcut:877:1:1:11:turn:x"}
+SEAT {"route":"clip","phase":"sal","t":9871,"action":"take a fold","args":["You"]}
+SEAT {"route":"clip","phase":"sal","t":9923,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"sal","t":10387,"action":"knock","args":[]}
+SEAT {"route":"clip","phase":"sal","t":10427,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"sal","t":10687,"action":"deal the draw","args":["Donnie",3]}
+SEAT {"route":"clip","phase":"sal","t":10767,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"sal","t":10771,"action":"puff his cigar","args":[]}
+SEAT {"route":"clip","phase":"sal","t":10911,"action":"deal the draw","args":["Vince",3]}
+SEAT {"route":"clip","phase":"sal","t":10991,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"sal","t":11111,"action":"dealer draws","args":[3]}
+SEAT {"route":"clip","phase":"sal","t":11191,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"sal","t":11223,"action":"turn to a man","args":["Donnie",1,"after_draw"]}
+SEAT {"route":"clip","phase":"sal","t":11367,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"sal","t":11371,"action":"square the deck","args":[]}
+SEAT {"route":"clip","phase":"sal","t":11547,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"sal","t":11711,"action":"push a bet","args":[]}
+SEAT {"route":"clip","phase":"sal","t":11763,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"sal","t":11879,"action":"take a fold","args":["Donnie"]}
+SEAT {"route":"clip","phase":"sal","t":11931,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"sal","t":12003,"action":"lean back","args":[]}
+SEAT {"route":"clip","phase":"sal","t":12091,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"sal","t":12127,"action":"call for the cards","args":[]}
+SEAT {"route":"clip","phase":"sal","t":12179,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"sal","t":12295,"action":"read a hand","args":["Vince"]}
+SEAT {"route":"clip","phase":"sal","t":12347,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"sal","t":12415,"action":"show his cards","args":[]}
+SEAT {"route":"clip","phase":"sal","t":12487,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"sal","t":12535,"action":"act A11.07","args":[]}
+SEAT {"route":"clip","phase":"sal","t":12635,"action":"lean back","args":[]}
+SEAT {"route":"clip","phase":"sal","t":12723,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"sal","t":13135,"action":"push the pot","args":["Vince"]}
+SEAT {"route":"clip","phase":"sal","t":13271,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"game","t":13272,"h":{"kind":"hand_ended","dollarsAfter":{"Donnie":190,"You":110,"Vince":250,"Sal":170},"tick":13272,"hand":1}}
+SEAT {"route":"clip","phase":"sal","t":13275,"action":"gather the cards","args":["Donnie","You","Vince","Sal"]}
+SEAT {"route":"clip","phase":"frame","t":13362,"label":"clip-next","worldTick":13363,"sha256":"14d002c7201f65e4e2ea8908fabc252777b46221fdd74c736269fbf13abed13f","hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[0,1.2,0.9],"q":[-0.0880416,0,0,0.9961168]},"action":"gather the cards","args":["Donnie","You","Vince","Sal"],"holds":["bought.2",null],"pending":{"actor":"Sal","what":"start_hand"}}
+SEAT {"route":"clip","phase":"sal","t":13383,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"game","t":13392,"h":{"kind":"hand_started","phase":"early","keysHand":false,"carriedStacks":0,"tick":13392,"hand":2}}
+SEAT {"route":"clip","phase":"sal","t":13395,"action":"call the ante","args":[2]}
+SEAT {"route":"clip","phase":"game","t":13474,"h":{"kind":"ante_paid","seat":"Donnie","stacks":1,"dollars":10,"allIn":false,"tick":13474,"hand":2}}
+SEAT {"route":"clip","phase":"sal","t":13479,"action":"square the deck","args":[]}
+SEAT {"route":"clip","phase":"game","t":13504,"h":{"kind":"ante_paid","seat":"Vince","stacks":1,"dollars":10,"allIn":false,"tick":13504,"hand":2}}
+SEAT {"route":"clip","phase":"game","t":13534,"h":{"kind":"ante_paid","seat":"Sal","stacks":1,"dollars":10,"allIn":false,"tick":13534,"hand":2}}
+SEAT {"route":"clip","phase":"sal","t":13535,"action":"ante","args":[]}
+SEAT {"route":"clip","phase":"poker","t":13559,"input":13560,"key":"a","stamp":"shortcut:877:1:2:34:ante:a"}
+SEAT {"route":"clip","phase":"game","t":13560,"h":{"kind":"ante_paid","seat":"You","stacks":1,"dollars":10,"allIn":false,"tick":13560,"hand":2}}
+SEAT {"route":"clip","phase":"sal","t":13587,"action":"idle","args":[]}
+SEAT {"route":"clip","phase":"frame","t":13600,"label":"clip-ante","worldTick":13601,"sha256":"7661173b8988c7854fe08f64a11bb5d1d8f256f7e6a657f42fd04e6dd17564c2","hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"eye":{"p":[0,1.2,0.9],"q":[-0.0880416,0,0,0.9961168]},"action":"idle","args":[],"holds":["bought.2",null],"pending":{"actor":"Sal","what":"shuffle"}}
+SEAT {"route":"clip","phase":"continued","t":13600,"useEnd":8841,"spent":[30,30,20],"antes":[8850,13560],"ended":13272,"grew":8480,"cut":-1,"hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"bald":false,"orders":[{"uid":"bought.1","item":"clippers","tick":5035},{"uid":"bought.2","item":"tonic","tick":6428},{"uid":"bought.3","item":"hairspray","tick":8540}],"pending":{"actor":"Sal","what":"shuffle"},"holds":["bought.2",null]}
+SEAT {"route":"clip","phase":"summary","t":13600,"events":[{"event":"use.tonic.grow.sal","man":"Sal","moment":"G5.m11","raisedTick":8480,"dispatchedTick":8480,"givenTick":8481},{"event":"use.tonic.shuffle","man":null,"moment":"G5.m12","raisedTick":8910,"dispatchedTick":8910,"givenTick":8911}],"spent":[30,30,20],"antes":[8850,13560],"ended":13272,"grew":8480,"cut":-1,"hair":{"salBald":false,"salSidesCut":false,"salNewHairCut":false,"donnieMulletCut":false,"donnieMustacheWhole":true,"vinceHairCut":false},"bald":false,"orders":[{"uid":"bought.1","item":"clippers","tick":5035},{"uid":"bought.2","item":"tonic","tick":6428},{"uid":"bought.3","item":"hairspray","tick":8540}],"pending":{"actor":"Sal","what":"shuffle"},"holds":["bought.2",null]}
+
+ × tests/B16834/tonic.test.ts > Sal: clip 34789ms
+   → a prior pass is not proof of a cut
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/B16834/tonic.test.ts > Sal: clip
+AssertionError: a prior pass is not proof of a cut
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/B16834/tonic.test.ts:272:23
+    270|     assert(events().filter(e=>e.event==="use.tonic.shuffle").length===…
+    271|     for(const id of ["tonic.splash","tonic.grow"])assert(w.sound.event…
+    272|     if(route==="clip")assert(cut>0 && cut<grew,"a prior pass is not pr…
+       |                       ^
+    273|   }finally{log("summary",{events:events(),spent,antes,ended,grew,cut,.…
+    274| },125000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  18:03:58
+   Duration  71.59s (transform 3.58s, setup 0ms, import 4.45s, tests 66.88s, environment 0ms)
+
+tsc=1 vitest=1
+Mon Dec 21 18:05:10 UTC 2026
