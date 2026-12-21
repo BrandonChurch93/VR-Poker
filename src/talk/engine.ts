@@ -1474,7 +1474,16 @@ export const createTalk = (options: TalkOptions): Talk => {
         if (h.who === "You") changeWait("draw");
         break;
       case "draw.swap":
-        if (h.who === "You") changeWait();
+        if (h.who === "You") {
+          changeWait();
+          // The draw is answered. Match the queued line, not the moment:
+          // A5.05 shares A5.m01 with the draw opener A5.01.
+          for (const p of [...queue]) {
+            const id = p.items[p.idx]?.lineId;
+            if (!p.started && (id === "E2.04" || id === "A5.05"))
+              drop(p, "not said: the player has already answered the draw");
+          }
+        }
         break;
       case "showdown.start":
         showdown = true;
