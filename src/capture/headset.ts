@@ -10,10 +10,10 @@
 // emulator is not a headset). What a real Quest 3 does is UNKNOWN.
 import type * as THREE from "three";
 import type { ShowcaseConfig } from "../core/config";
-import { HEADSET_MODE, HEADSET_SPACE, headsetHand, headsetSessionInit, noHeadsetHand, readHeadsetFrame, seatFromHead, type HeadsetFrame, type XRHeadsetFrameLike, type XRInputSourceLike } from "../core/headset";
+import { HEADSET_MODE, HEADSET_SPACE, headsetHand, headsetSessionInit, noHeadsetHand, readHeadsetFrame, seatFromHead, type HeadsetFrame, type SourceSelection, type XRHeadsetFrameLike, type XRInputSourceLike } from "../core/headset";
 import { headFromXR } from "../hands/sources/tracked";
 import { isClosed } from "../hands/system";
-import type { Inputs, InputSource, Pose, StereoSample, StereoView, World } from "../core/world";
+import { HAND_SIDES, type Inputs, type InputSource, type Pose, type StereoSample, type StereoView, type World } from "../core/world";
 
 /** A new session may begin with both hands already closed and no intervening
  * frame of missing joints. Report the break once, on the next ordinary tick,
@@ -25,12 +25,14 @@ export const sessionInputs = (live: InputSource & { observe?(tick: number, world
   let interrupted: Inputs | null = null;
   let firstXR = true;
   let seenGap = 0;
+  let seenHands: HeadsetFrame["handGapSerial"];
   return {
     get name() { return live.name; },
     endSession(last: Inputs | null) {
       interrupted = last;
       firstXR = true;
       seenGap = 0;
+      seenHands = undefined;
     },
     at(tick: number, world: Readonly<World>): Inputs {
       if (!interrupted) {
@@ -42,17 +44,23 @@ export const sessionInputs = (live: InputSource & { observe?(tick: number, world
         const serial = frame.viewerGapSerial ?? 0;
         const next: Inputs = serial !== seenGap ? { ...sample, xrViewerGap: true } : sample;
         seenGap = serial;
-        if (!firstXR) return next;
+        const first = firstXR;
         firstXR = false;
+        // Report a lost side once, even if it came back closed between ticks.
+        // A tick already missing it is itself the break, not a second debt.
+        const gaps = frame.handGapSerial;
+        const lostLeft = (gaps?.left ?? 0) !== (seenHands?.left ?? 0);
+        const lostRight = (gaps?.right ?? 0) !== (seenHands?.right ?? 0);
+        seenHands = gaps;
         // Mouse ticks before the first XR pose do not count as an open hand.
         // Only a hand that arrives shut needs the normal lost-hand latch:
         // an idle controller can rest between release and grab thresholds.
         const { left, right } = next.hands;
-        const guardLeft = left.tracked && isClosed(left);
-        const guardRight = right.tracked && isClosed(right);
+        const guardLeft = left.tracked && (lostLeft || (first && isClosed(left)));
+        const guardRight = right.tracked && (lostRight || (first && isClosed(right)));
         if (!guardLeft && !guardRight) return next;
         const missing = noHeadsetHand();
-        return { ...next, stereoView: null, hands: {
+        return { ...next, stereoView: first ? null : next.stereoView, hands: {
           left: guardLeft ? headsetHand("left", missing, left) : left,
           right: guardRight ? headsetHand("right", missing, right) : right,
         } };
@@ -61,6 +69,7 @@ export const sessionInputs = (live: InputSource & { observe?(tick: number, world
       interrupted = null;
       const frame = latest();
       firstXR = !frame; // This break already guards both hands if XR resumed.
+      seenHands = frame?.handGapSerial;
       // The resumed XR frame is read by the source for its own record (its kinds, its last sample). Nothing
       // of that read goes to the game on this tick: both hands missing, no presses.
       if (frame) live.observe?.(tick, world);
@@ -202,13 +211,35 @@ export const startHeadsetSession = async (o: { xr: XRLike; renderer: THREE.WebGL
   let seat: Pose | null = null;
   let latest: HeadsetFrame | null = null;
   let viewerGapSerial = 0;
+  let selected: SourceSelection = { left: {}, right: {} };
+  const gaps = { left: 0, right: 0 };
+  // Joints win, but an independently sampled grip can bridge a modality
+  // change. A newly added device has not supplied any pose yet.
+  const select = (next: SourceSelection) => {
+    for (const side of HAND_SIDES) {
+      const before = selected[side], after = next[side];
+      if ((before.joints || before.grip) && !after.joints && !after.grip) gaps[side]++;
+    }
+    selected = next;
+  };
   let frames = 0;
   let seated = 0;
   // B8022 (b): "Set my seat again" asked for and not yet done. The press lasts one tick; a frame in which the
   // headset gives no head cannot place the seat, so the ask is kept and tried again on the next frame.
   let owed = false;
   session.addEventListener("visibilitychange", discardView);
-  session.addEventListener("inputsourceschange", discardView);
+  session.addEventListener("inputsourceschange", event => {
+    discardView();
+    if (!event.removed?.length) return;
+    const removed = new Set<unknown>(event.removed);
+    const next: SourceSelection = { left: {}, right: {} };
+    for (const side of HAND_SIDES) {
+      const { joints, grip } = selected[side];
+      if (joints && !removed.has(joints)) next[side].joints = joints;
+      if (grip && !removed.has(grip)) next[side].grip = grip;
+    }
+    select(next);
+  });
   base.addEventListener?.("reset", discardView);
   // Three reads getViewerPose(getReferenceSpace()) before the page callback.
   // Its current frame expires on return. Never pair a different room, session
@@ -246,7 +277,10 @@ export const startHeadsetSession = async (o: { xr: XRLike; renderer: THREE.WebGL
         seated++;
         fresh = true;
       }
-      latest = readHeadsetFrame(frame, Array.from(session.inputSources) as unknown as XRInputSourceLike[], room);
+      const chosen: SourceSelection = { left: {}, right: {} };
+      latest = readHeadsetFrame(frame, Array.from(session.inputSources) as unknown as XRInputSourceLike[], room, chosen);
+      select(chosen);
+      if (gaps.left || gaps.right) latest.handGapSerial = { ...gaps };
       // A callback can advance zero ticks. Keep the break across newer poses,
       // independently of whether the renderer had both eye projections.
       if (!fresh && latest.viewerUnavailable) viewerGapSerial++;

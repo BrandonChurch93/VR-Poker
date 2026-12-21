@@ -108,6 +108,8 @@ export interface HeadsetFrame {
   viewerUnavailable?: true;
   /** Session-local count of missed viewers, including callbacks between two ticks. */
   viewerGapSerial?: number;
+  /** Session-local breaks in usable tracking, independent of viewer loss. */
+  handGapSerial?: Readonly<Record<HandSide, number>>;
   headsetField?: Inputs["headsetField"];
   /** Raw room evidence only. The session must also establish the previous draw. */
   stereo?: ReturnType<typeof stereoSample>;
@@ -177,8 +179,10 @@ export interface XRInputSourceLike {
 export interface XRHeadsetFrameLike extends XRFrameLike {
   getPose?(space: unknown, base: unknown): XRPoseLike | null | undefined;
 }
+/** Fresh per-read sidecar for the session only. Never put device objects in a tick. */
+export type SourceSelection = Record<HandSide, { joints?: XRInputSourceLike; grip?: XRInputSourceLike }>;
 /** One frame of the headset in a space: the head, and for each hand its joints or its controller. */
-export const readHeadsetFrame = (frame: XRHeadsetFrameLike, sources: Iterable<XRInputSourceLike>, space: unknown): HeadsetFrame => {
+export const readHeadsetFrame = (frame: XRHeadsetFrameLike, sources: Iterable<XRInputSourceLike>, space: unknown, selection?: SourceSelection): HeadsetFrame => {
   const viewer = frame?.getViewerPose?.(space);
   const observed = viewer && rigid(viewer);
   const head = observed ?? poseFromXR(viewer);
@@ -191,7 +195,10 @@ export const readHeadsetFrame = (frame: XRHeadsetFrameLike, sources: Iterable<XR
     const hand = out[source.handedness];
     if (source.hand) {
       const joints = jointsFromXR(frame, source.hand, space);
-      if (joints) hand.joints = joints;
+      if (joints) {
+        hand.joints = joints;
+        if (selection) selection[source.handedness].joints = source;
+      }
       // A palm grip can outlive a missing fingertip. It is not an open
       // controller: only a separate source may supply the fallback grip.
       continue;
@@ -200,6 +207,9 @@ export const readHeadsetFrame = (frame: XRHeadsetFrameLike, sources: Iterable<XR
     if (pose) {
       const { position: p, orientation: q } = pose.transform;
       hand.grip = { p: [p.x, p.y, p.z], q: [q.x, q.y, q.z, q.w] };
+      // A controller with an unbounded position is lost in controllerHand,
+      // not a usable bridge. Keep the original raw sample for that reader.
+      if (selection) selection[source.handedness].grip = poseFromXR(pose) ? source : undefined;
       // WebXR's standard gamepad: button 0 is the trigger, button 1 the squeeze.
       hand.trigger = source.gamepad?.buttons[0]?.value ?? 0;
       hand.squeeze = source.gamepad?.buttons[1]?.value ?? 0;
