@@ -52,8 +52,8 @@ function point(w:Readonly<World>,p:Vec3) {
   return q;
 }
 
-it("stock live hands: classify Vince's real return through rest",()=>{
-  const seed=409, set=makeSystems({playerByHands:true});
+it.each([409,613])("stock live hands seed %i: classify Vince's real return through rest",(seed)=>{
+  const set=makeSystems({playerByHands:true});
   const keys=pokerKeys();
   let id="",taken=-1,end=-1,shopAt=0,shopMs=0,lastShop=0;
   let plan:ReturnType<typeof ballBackOf>|undefined;
@@ -103,7 +103,8 @@ it("stock live hands: classify Vince's real return through rest",()=>{
     }
     const pending=w.game.pending;
     if(playing && pending?.actor==="You" && t%30===0){
-      const key=pending.what==="ante"?"a":pending.what==="draw"?"d":pending.what==="show"?"s":"x";
+      const turn=seed===409?"x":w.game.view!.toCallStacks>0?"a":"b";
+      const key=pending.what==="ante"?"a":pending.what==="draw"?"d":pending.what==="show"?"s":turn;
       const press=keys.press(w,key);
       if(press){a.presses.push(press);inputKeys.push(t+":"+key);}
     }
@@ -113,6 +114,7 @@ it("stock live hands: classify Vince's real return through rest",()=>{
     const t=w.tick,start=performance.now();
     e.step();
     const ms=performance.now()-start;
+    for(const h of w.game.happenings)if(h.kind==="pot_ended")log({t,endedBy:h.endedBy,winners:h.winners});
     if(end<0){costs.push(lastShop);if(costs.length>120)costs.shift();}
     if(t===end || t===end+1 && end>=0)log({t,ms,shopMs:lastShop,...counts(w),...poses(w)});
   };
@@ -144,7 +146,7 @@ it("stock live hands: classify Vince's real return through rest",()=>{
   for(let i=0;i<90;i++)step();
   assert.equal(can.where,"away");
   playing=true;
-  for(let i=0;i<10000 && end<0 && !w.game.over;i++)step();
+  for(let i=0;i<16000 && end<0 && !w.game.over;i++)step();
   playing=false;
   const row=back(w)?.find(r=>r.id===id);
   costs.sort((a,b)=>a-b);
@@ -170,7 +172,8 @@ it("stock live hands: classify Vince's real return through rest",()=>{
   }
   const rest=w.tick-1;
   const ready=can.asleep && can.where==="table" && insideReach([can.p[0],can.p[2]]) && grabNear(w.things,can.p)===id;
-  log({rest,id,p:can.p,on:can.data.on,ready,drift,peakPaths,maxStep,orders:w.shop.bought.length});
+  const miss=plan.end?Math.hypot(plan.end[0]-can.p[0],plan.end[1]-can.p[2]):null;
+  log({rest,id,p:can.p,on:can.data.on,ready,drift,peakPaths,maxStep,miss,orders:w.shop.bought.length});
   assert(can.asleep && w.shop.bought.length===1);
   if(!ready)return;
   src.add([{do:"take",thing:id,hand:"right"}]);
