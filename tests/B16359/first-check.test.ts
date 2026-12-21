@@ -111,7 +111,9 @@ async function hand(slow: boolean) {
   if (slow) await settle(2000);
   else { await warm; await loader.idle(); }
   expect(loader.fileState(check)).toBe(slow ? "waiting" : "loaded");
-  expect(isPackedAudioReady("audio/opus/voice/A6.08.ogg")).toBe(true);
+  // The ready reference has served every slice and released the pack.
+  // Only the stalled case must still have the compressed bytes in memory.
+  expect(isPackedAudioReady("audio/opus/voice/A6.08.ogg")).toBe(slow);
   vi.spyOn(sound, "lineReady").mockImplementation(page.lineReady);
   page.setLinesSetOff(linesSetOff);
   page.setSoundsWanted(wordlessWanted);
@@ -176,9 +178,9 @@ async function hand(slow: boolean) {
     const names = [...generators.flatMap(g => [...g.keys()])];
     console.log(JSON.stringify({ slow, seen, loaded, calls: slow ? [...calls] : calls.length, complete,
       requests: site.requests, ...result, seats: undefined, starts: starts.slice(-4), streams: names.length }));
-    expect(names).toEqual(expect.arrayContaining(["deal", "talk", "pace", "man.Donnie", "man.Sal", "man.Vince"]));
-    expect(site.requests).toEqual(before);
-    expect(new Set(site.requests).size).toBe(site.requests.length);
+    expect.soft(names).toEqual(expect.arrayContaining(["deal", "talk", "pace", "man.Donnie", "man.Sal", "man.Vince"]));
+    expect.soft(site.requests).toEqual(before);
+    expect.soft(new Set(site.requests).size).toBe(site.requests.length);
     return { result, seen, loaded, calls: [...calls], complete };
   } finally {
     closing = true;
