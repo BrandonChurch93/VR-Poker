@@ -1,0 +1,500 @@
+{
+  "images": [
+    "seated-left.jpg",
+    "seated-right.jpg",
+    "camera-price-left.jpg",
+    "camera-price-right.jpg",
+    "after-shop-left.jpg",
+    "after-shop-right.jpg",
+    "dial-left.png",
+    "dial-right.png",
+    "contact-left.jpg",
+    "contact-right.jpg",
+    "help-left.jpg",
+    "help-right.jpg"
+  ],
+  "samples": [
+    {
+      "label": "seated",
+      "tick": 28,
+      "cash": 200,
+      "sum": 800,
+      "reason": null
+    },
+    {
+      "label": "ante-wait",
+      "tick": 3818,
+      "cash": 200,
+      "sum": 800,
+      "reason": null
+    },
+    {
+      "label": "menu-ready",
+      "tick": 3888,
+      "cash": 200,
+      "sum": 800,
+      "reason": null,
+      "buttonMm": 279.74225889845934,
+      "seatErrorMm": 342.5187888105564,
+      "leaveMm": 274.7646257593172,
+      "cuffRideMm": 0,
+      "touch": null,
+      "help": false,
+      "given": false,
+      "touchingSince": 0
+    },
+    {
+      "label": "contact-print",
+      "tick": 3967,
+      "cash": 200,
+      "sum": 800,
+      "reason": null,
+      "gapMm": -2.1999992451276396,
+      "tip": [
+        0.010999991602722567,
+        0.7495000007548723,
+        0.2391874567026664
+      ],
+      "expected": "shop.card.pick",
+      "face": {
+        "view": "grid",
+        "category": "Buy it again",
+        "selected": null,
+        "hovered": "dice",
+        "focus": null,
+        "dollars": 200
+      },
+      "cardOpen": true,
+      "buttonMm": 351.1609310164543,
+      "seatErrorMm": 342.5187888105564,
+      "leaveMm": 306.1050871922303,
+      "cuffRideMm": 0,
+      "touch": null,
+      "help": false,
+      "given": false,
+      "touchingSince": 0
+    },
+    {
+      "label": "clear-print",
+      "tick": 4007,
+      "cash": 200,
+      "sum": 800,
+      "reason": null,
+      "buttonMm": 339.57314877655773,
+      "seatErrorMm": 342.5187888105564,
+      "leaveMm": 285.5669463617772,
+      "cuffRideMm": 0,
+      "touch": null,
+      "help": false,
+      "given": false,
+      "touchingSince": 0
+    },
+    {
+      "label": "contact-category",
+      "tick": 4087,
+      "cash": 200,
+      "sum": 800,
+      "reason": null,
+      "gapMm": -3.99994529854367,
+      "tip": [
+        -8.39727743243146e-9,
+        0.7859735007548723,
+        0.2045018567026664
+      ],
+      "expected": "shop.category:Fun and games",
+      "face": {
+        "view": "grid",
+        "category": "Fun and games",
+        "selected": null,
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      },
+      "cardOpen": true,
+      "buttonMm": 370.3172746393219,
+      "seatErrorMm": 342.5187888105564,
+      "leaveMm": 315.7830159447353,
+      "cuffRideMm": 0,
+      "touch": null,
+      "help": false,
+      "given": false,
+      "touchingSince": 0
+    },
+    {
+      "label": "clear-category",
+      "tick": 4128,
+      "cash": 200,
+      "sum": 800,
+      "reason": null,
+      "buttonMm": 338.2351284624516,
+      "seatErrorMm": 342.5187888105564,
+      "leaveMm": 279.8438965446401,
+      "cuffRideMm": 0,
+      "touch": null,
+      "help": false,
+      "given": false,
+      "touchingSince": 0
+    },
+    {
+      "label": "contact-tile",
+      "tick": 4206,
+      "cash": 200,
+      "sum": 800,
+      "reason": null,
+      "gapMm": -4.000000995034723,
+      "tip": [
+        -0.049673608397277434,
+        0.7680896007548723,
+        0.25201435670266636
+      ],
+      "expected": "shop.tile:camera",
+      "face": {
+        "view": "detail",
+        "category": "Fun and games",
+        "selected": "camera",
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      },
+      "cardOpen": true,
+      "buttonMm": 312.8788350939688,
+      "seatErrorMm": 342.5187888105564,
+      "leaveMm": 257.8261055511846,
+      "cuffRideMm": 0,
+      "touch": null,
+      "help": false,
+      "given": false,
+      "touchingSince": 0
+    },
+    {
+      "label": "clear-tile",
+      "tick": 4247,
+      "cash": 200,
+      "sum": 800,
+      "reason": null,
+      "buttonMm": 274.15556374703596,
+      "seatErrorMm": 342.5187888105564,
+      "leaveMm": 212.29221236690665,
+      "cuffRideMm": 0,
+      "touch": null,
+      "help": false,
+      "given": false,
+      "touchingSince": 0
+    },
+    {
+      "label": "camera-price",
+      "tick": 4248,
+      "cash": 200,
+      "sum": 800,
+      "reason": null,
+      "buttonMm": 274.15556374703596,
+      "seatErrorMm": 342.5187888105564,
+      "leaveMm": 212.29221236690665,
+      "cuffRideMm": 0,
+      "touch": null,
+      "help": false,
+      "given": false,
+      "touchingSince": 0
+    },
+    {
+      "label": "contact-buy",
+      "tick": 4390,
+      "cash": 200,
+      "sum": 800,
+      "reason": null,
+      "gapMm": -4.000093800118838,
+      "tip": [
+        0.032679991602722565,
+        0.7718859007548723,
+        0.24192835670266638
+      ],
+      "expected": "shop.buy",
+      "face": {
+        "view": "detail",
+        "category": "Fun and games",
+        "selected": "camera",
+        "hovered": null,
+        "focus": null,
+        "dollars": 160
+      },
+      "cardOpen": true,
+      "buttonMm": 353.88439811159805,
+      "seatErrorMm": 342.5187888105564,
+      "leaveMm": 310.04295992782517,
+      "cuffRideMm": 0,
+      "touch": null,
+      "help": false,
+      "given": false,
+      "touchingSince": 0
+    },
+    {
+      "label": "clear-buy",
+      "tick": 4430,
+      "cash": 200,
+      "sum": 800,
+      "reason": null,
+      "buttonMm": 320.1597502268292,
+      "seatErrorMm": 342.5187888105564,
+      "leaveMm": 273.3501442984639,
+      "cuffRideMm": 0,
+      "touch": null,
+      "help": false,
+      "given": false,
+      "touchingSince": 0
+    },
+    {
+      "label": "after-shop",
+      "tick": 5084,
+      "cash": 160,
+      "sum": 760,
+      "reason": null,
+      "buttonMm": 279.74225889845934,
+      "seatErrorMm": 342.5187888105564,
+      "leaveMm": 274.7646257593172,
+      "cuffRideMm": 0,
+      "touch": null,
+      "help": false,
+      "given": false,
+      "touchingSince": 0
+    },
+    {
+      "label": "dial",
+      "tick": 5276,
+      "cash": 160,
+      "sum": 760,
+      "reason": null,
+      "buttonMm": 231.4243449670524,
+      "seatErrorMm": 0.00013542508131303044,
+      "leaveMm": 278.37717180237973,
+      "cuffRideMm": 36,
+      "touch": null,
+      "help": false,
+      "given": false,
+      "touchingSince": 0
+    },
+    {
+      "label": "approach",
+      "tick": 5409,
+      "cash": 160,
+      "sum": 760,
+      "reason": null,
+      "buttonMm": 80.0000142274831,
+      "seatErrorMm": 0.00013542508131303044,
+      "leaveMm": 103.77794478613205,
+      "cuffRideMm": 36,
+      "touch": null,
+      "help": false,
+      "given": false,
+      "touchingSince": 0
+    },
+    {
+      "label": "contact",
+      "tick": 5436,
+      "cash": 160,
+      "sum": 760,
+      "reason": null,
+      "buttonMm": 15.000145567692654,
+      "seatErrorMm": 0.00013542508131303044,
+      "leaveMm": 67.61086063984321,
+      "cuffRideMm": 36,
+      "touch": "watch",
+      "help": true,
+      "given": true,
+      "touchingSince": 5418
+    },
+    {
+      "label": "help",
+      "tick": 5604,
+      "cash": 160,
+      "sum": 760,
+      "reason": null,
+      "buttonMm": 231.4243449670524,
+      "seatErrorMm": 0.00013542508131303044,
+      "leaveMm": 278.37717180237973,
+      "cuffRideMm": 36,
+      "touch": null,
+      "help": true,
+      "given": false,
+      "touchingSince": 5500
+    },
+    {
+      "label": "above-leave",
+      "tick": 5720,
+      "cash": 160,
+      "sum": 760,
+      "reason": null,
+      "buttonMm": 101.42600901491765,
+      "seatErrorMm": 0.00013542508131303044,
+      "leaveMm": 56.00010883078692,
+      "cuffRideMm": 36,
+      "touch": null,
+      "help": false,
+      "given": false,
+      "touchingSince": 5696
+    }
+  ],
+  "transitions": [
+    {
+      "tick": 0,
+      "help": false,
+      "touch": null,
+      "given": false,
+      "since": 0,
+      "cash": 200,
+      "reason": null
+    },
+    {
+      "tick": 4484,
+      "help": false,
+      "touch": null,
+      "given": false,
+      "since": 0,
+      "cash": 160,
+      "reason": null
+    },
+    {
+      "tick": 5419,
+      "help": true,
+      "touch": "watch",
+      "given": true,
+      "since": 5418,
+      "cash": 160,
+      "reason": null
+    },
+    {
+      "tick": 5501,
+      "help": true,
+      "touch": null,
+      "given": false,
+      "since": 5500,
+      "cash": 160,
+      "reason": null
+    }
+  ],
+  "nominal": [
+    {
+      "n": 0,
+      "mm": 231.4244490793083
+    },
+    {
+      "n": 1,
+      "mm": 221.79190675243052
+    },
+    {
+      "n": 2,
+      "mm": 211.89017731032783
+    },
+    {
+      "n": 3,
+      "mm": 201.71853603427823
+    },
+    {
+      "n": 4,
+      "mm": 191.2790926025884
+    },
+    {
+      "n": 5,
+      "mm": 180.57713924736433
+    },
+    {
+      "n": 6,
+      "mm": 169.6214620886555
+    },
+    {
+      "n": 7,
+      "mm": 158.4245966482832
+    },
+    {
+      "n": 8,
+      "mm": 147.00300898189093
+    },
+    {
+      "n": 9,
+      "mm": 135.37718670335508
+    },
+    {
+      "n": 10,
+      "mm": 123.57163050243003
+    },
+    {
+      "n": 11,
+      "mm": 111.61474845731523
+    },
+    {
+      "n": 12,
+      "mm": 99.53867651506188
+    },
+    {
+      "n": 13,
+      "mm": 87.37908888363174
+    },
+    {
+      "n": 14,
+      "mm": 75.17514943044104
+    },
+    {
+      "n": 15,
+      "mm": 62.96997572288856
+    },
+    {
+      "n": 16,
+      "mm": 50.812648952419096
+    },
+    {
+      "n": 17,
+      "mm": 38.76523115763604
+    },
+    {
+      "n": 18,
+      "mm": 26.929927610865402
+    },
+    {
+      "n": 19,
+      "mm": 15.597363217075634
+    },
+    {
+      "n": 20,
+      "mm": 6.890198094068134
+    },
+    {
+      "n": 21,
+      "mm": 11.19843496698488
+    },
+    {
+      "n": 22,
+      "mm": 21.498103940158256
+    },
+    {
+      "n": 23,
+      "mm": 32.263084173329865
+    },
+    {
+      "n": 24,
+      "mm": 42.934355562327575
+    },
+    {
+      "n": 25,
+      "mm": 53.389279974794974
+    },
+    {
+      "n": 26,
+      "mm": 63.58172888641771
+    },
+    {
+      "n": 27,
+      "mm": 73.48960593129335
+    },
+    {
+      "n": 28,
+      "mm": 83.10184044645207
+    },
+    {
+      "n": 29,
+      "mm": 92.41392082483225
+    },
+    {
+      "n": 30,
+      "mm": 101.42590979175877
+    }
+  ]
+}

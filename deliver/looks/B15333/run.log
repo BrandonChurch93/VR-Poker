@@ -1,0 +1,22 @@
+0.148 Tesla T4, 620.70.10
+4.700 {'renderer': 'ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)', 'lost': False, 'version': 'WebGL 2.0 (OpenGL ES 3.0 Chromium)', 'glsl': 'WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)', 'failed': None}
+29.089 seated tick=28 help=False holds=None,None cash=200 pot=0
+30.450 ['ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)', 28, {'calls': 150, 'triangles': 327886, 'points': 0, 'lines': 0, 'samples': 1, 'geometries': 79, 'textures': 128, 'programs': 131, 'perSample': {'calls': 148, 'triangles': 327882}, 'built': None}, {'webgl': 'enabled'}]
+92.475 ante-wait tick=3818 help=False holds=None,None cash=200 pot=30
+93.645 menu-ready tick=3888 help=False holds=None,None cash=200 pot=30
+94.954 contact-print tick=3967 help=False holds=None,None cash=200 pot=30
+95.627 clear-print tick=4007 help=False holds=None,None cash=200 pot=30
+96.955 contact-category tick=4087 help=False holds=None,None cash=200 pot=30
+97.644 clear-category tick=4128 help=False holds=None,None cash=200 pot=30
+98.941 contact-tile tick=4206 help=False holds=None,None cash=200 pot=30
+99.623 clear-tile tick=4247 help=False holds=None,None cash=200 pot=30
+99.640 camera-price tick=4248 help=False holds=None,None cash=200 pot=30
+102.096 contact-buy tick=4390 help=False holds=None,None cash=200 pot=30
+102.758 clear-buy tick=4430 help=False holds=None,None cash=200 pot=30
+113.987 after-shop tick=5084 help=False holds=None,None cash=160 pot=30
+117.271 dial tick=5276 help=False holds=None,None cash=160 pot=30
+119.559 approach tick=5409 help=False holds=None,None cash=160 pot=30
+120.161 contact tick=5436 help=True holds=None,None cash=160 pot=30
+123.042 help tick=5604 help=True holds=None,None cash=160 pot=30
+125.046 above-leave tick=5720 help=False holds=None,None cash=160 pot=30
+125.353 AssertionError
