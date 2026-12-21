@@ -1,0 +1,125 @@
+Mon Dec 21 03:58:02 MST 2026
+15
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19294261248 6833541120  74% /
+Switched to a new branch 'agent/b16246-flare'
+7b08cf0143d63c1616388ca70a2c566a25a15517
+f7b4fa73ca9354a9cd29448bd9195dd25f34f0be
+?? tests/B16246/flare.test.ts
+[agent/b16246-flare 9a339266] B16246: expose stationary exported flare after a carried burn moves
+ 1 file changed, 71 insertions(+)
+ create mode 100644 tests/B16246/flare.test.ts
+9a33926693709873fa280577fbc9a7a6b4bba9b7
+73115326e0d38a1c6f0f728135b21fd6f597ee2f
+v20.20.2
+  "version": "4.1.12",
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+b7185396214d70e9e881931e123bebc09beb7d71dcf319d894ffacf1c2abdd58  tests/B16246/flare.test.ts
+0bc7ab45a0426a3435e61ca25621f14f6089d4a0bb4e56402b3018875b73c3c3  tools/mix.mjs
+4d39ad3445c06edc8f38d97ad96822e98682f5bf46d439cbfc48b5a0b5e821b2  tools/lib/mixer.mjs
+139c13a54b24a4f0620b09fa4efee4fc3002a7666a04f8258fa40f9cda0fce40  public/audio/opus/sfx/flare.burn.ogg
+Mon Dec 21 03:58:04 MST 2026
+15
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19294416896 6833385472  74% /
+
+ RUN  v4.1.12 /home/user/workspace/lean
+
+stdout | tests/B16246/flare.test.ts > tracks the named flare through release and rolling, not another order, away pose or stop fade
+shipped flare {
+  'sound|flare.burn|0': {
+    file: 'public/audio/opus/sfx/flare.burn.ogg',
+    sha256: '139c13a54b24a4f0620b09fa4efee4fc3002a7666a04f8258fa40f9cda0fce40',
+    by: "the list's shipped file",
+    road: 'shipped',
+    why: "the file the page fetches: the list's shipped file, in the first of the list's sets that has it; its stretch 0.5 to 10.5 s, the piece's loop on the list, which the page loops",
+    cut: { start: 0.5, end: 10.5 },
+    gainDb: 0,
+    sourceSeconds: 11,
+    seconds: 10
+  }
+} R-L shares 2,6,10,14,17,19,21,25 [
+  -0.6461136369798609,
+  -0.6461136370714414,
+  -0.6461136399501715,
+  -0.646113635350974,
+  -0.6461136382994626,
+  -0.6461136366203847,
+  -0.6461136402825299,
+  -0.6461136378755784
+]
+
+stdout | tests/B16246/flare.test.ts > seeks from pre-roll and follows a new purchase only on a new keyed play
+separate plays R-L shares 2,16,22 [ -0.6461136352068632, 0.6461136350797241, 0.6461136376629935 ]
+
+stdout | tests/B16246/flare.test.ts > leaves stationary, wrong thing, wrong key and anonymous controls byte-identical
+fixed stereo SHA256 50e356f11852a45a490394959ae2a7a5751d22f800d2dc2a80cfb7eb3a648484
+
+ ❯  unit  tests/B16246/flare.test.ts (3 tests | 2 failed) 1996ms
+   × tracks the named flare through release and rolling, not another order, away pose or stop fade 584ms
+   × seeks from pre-roll and follows a new purchase only on a new keyed play 126ms
+   ✓ leaves stationary, wrong thing, wrong key and anonymous controls byte-identical  1285ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/B16246/flare.test.ts > tracks the named flare through release and rolling, not another order, away pose or stop fade
+AssertionError: expected [ -1, -1, -1, -1, -1, -1, -1, -1 ] to deeply equal [ -1, 1, -1, 1, 1, 1, 1, 1 ]
+
+- Expected
++ Received
+
+  [
+    -1,
+-   1,
+    -1,
+-   1,
+-   1,
+-   1,
+-   1,
+-   1,
++   -1,
++   -1,
++   -1,
++   -1,
++   -1,
++   -1,
+  ]
+
+ ❯ tests/B16246/flare.test.ts:50:33
+     48|     expect(clip[ear].slice(stride, -stride)).toEqual(m[ear].slice(7 * …
+     49|   }
+     50|   expect(shares.map(Math.sign)).toEqual([-1, 1, -1, 1, 1, 1, 1, 1]);
+       |                                 ^
+     51| });
+     52|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   unit  tests/B16246/flare.test.ts > seeks from pre-roll and follows a new purchase only on a new keyed play
+AssertionError: expected [ -1, 1, 1 ] to deeply equal [ 1, 1, -1 ]
+
+- Expected
++ Received
+
+  [
++   -1,
+    1,
+    1,
+-   -1,
+  ]
+
+ ❯ tests/B16246/flare.test.ts:61:33
+     59|   expect(m.stats.played).toBe(2);
+     60|   expect(energy(m.right, 12)).toBe(0);
+     61|   expect(shares.map(Math.sign)).toEqual([1, 1, -1]);
+       |                                 ^
+     62| });
+     63|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  03:58:07
+   Duration  5.93s (transform 3.00s, setup 0ms, import 3.76s, tests 2.00s, environment 0ms)
