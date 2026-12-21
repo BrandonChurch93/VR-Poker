@@ -1,0 +1,124 @@
+[
+  {
+    "name": "VR-Poker-Paid-Hairspray-Slide-Fixed-at-Sal.wav",
+    "sha256": "b15e2301d93a7c9d37a1c22eaae301b1b77b3801b55d8aa45e07fdd47544940e",
+    "windows": [
+      {
+        "from": 0,
+        "to": 0.2,
+        "rightOverLeftDb": null,
+        "stereoRmsDbfs": null
+      },
+      {
+        "from": 0.2,
+        "to": 0.4,
+        "rightOverLeftDb": -2.4407677368596894,
+        "stereoRmsDbfs": -26.23832676555051
+      },
+      {
+        "from": 0.4,
+        "to": 0.6,
+        "rightOverLeftDb": -2.381494818166458,
+        "stereoRmsDbfs": -20.676704917177567
+      },
+      {
+        "from": 0.6,
+        "to": 0.8,
+        "rightOverLeftDb": -2.3468918091996342,
+        "stereoRmsDbfs": -16.95585953746646
+      },
+      {
+        "from": 0.8,
+        "to": 1,
+        "rightOverLeftDb": -2.455535805378862,
+        "stereoRmsDbfs": -18.093489044859037
+      },
+      {
+        "from": 1,
+        "to": 1.2,
+        "rightOverLeftDb": -2.530149451793692,
+        "stereoRmsDbfs": -24.899575348754432
+      },
+      {
+        "from": 1.2,
+        "to": 1.38,
+        "rightOverLeftDb": -2.494802252057396,
+        "stereoRmsDbfs": -40.251433797559535
+      },
+      {
+        "from": 0.2,
+        "to": 1.38,
+        "rightOverLeftDb": -2.403076745523941,
+        "stereoRmsDbfs": -20.725430083396482
+      },
+      {
+        "from": 1.38,
+        "to": 2.9,
+        "rightOverLeftDb": -0.028344112415056633,
+        "stereoRmsDbfs": -76.78628999223659
+      }
+    ],
+    "summary": "Integrated loudness:\n    I:         -18.0 LUFS\n    Threshold: -29.0 LUFS\n\n  Loudness range:\n    LRA:         0.0 LU\n    Threshold:   0.0 LUFS\n    LRA low:     0.0 LUFS\n    LRA high:    0.0 LUFS\n\n  True peak:\n    Peak:       -4.7 dBFS\n[out#0/null @ 0x563cc876d6c0] video:0KiB audio:544KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:02.90 bitrate=N/A speed= 117x elapsed=0:00:00.02"
+  },
+  {
+    "name": "VR-Poker-Paid-Hairspray-Slide-Following-the-Can.wav",
+    "sha256": "5156e302c98a827920da7ee8095296fd48028389c859a5d80952eb01850525d9",
+    "windows": [
+      {
+        "from": 0,
+        "to": 0.2,
+        "rightOverLeftDb": null,
+        "stereoRmsDbfs": null
+      },
+      {
+        "from": 0.2,
+        "to": 0.4,
+        "rightOverLeftDb": -0.6635869927040938,
+        "stereoRmsDbfs": -27.733962008535844
+      },
+      {
+        "from": 0.4,
+        "to": 0.6,
+        "rightOverLeftDb": -0.3834217183759115,
+        "stereoRmsDbfs": -21.499962231608034
+      },
+      {
+        "from": 0.6,
+        "to": 0.8,
+        "rightOverLeftDb": -0.1313026483978495,
+        "stereoRmsDbfs": -17.13010242916394
+      },
+      {
+        "from": 0.8,
+        "to": 1,
+        "rightOverLeftDb": 0.08952942875346112,
+        "stereoRmsDbfs": -17.538605256645702
+      },
+      {
+        "from": 1,
+        "to": 1.2,
+        "rightOverLeftDb": 0.342780631365962,
+        "stereoRmsDbfs": -23.735962514976976
+      },
+      {
+        "from": 1.2,
+        "to": 1.38,
+        "rightOverLeftDb": 0.39915421614099134,
+        "stereoRmsDbfs": -39.182948648941974
+      },
+      {
+        "from": 0.2,
+        "to": 1.38,
+        "rightOverLeftDb": -0.06588465837310904,
+        "stereoRmsDbfs": -20.710752795700067
+      },
+      {
+        "from": 1.38,
+        "to": 2.9,
+        "rightOverLeftDb": -0.025848659226796914,
+        "stereoRmsDbfs": -78.13966791085085
+      }
+    ],
+    "summary": "Integrated loudness:\n    I:         -18.0 LUFS\n    Threshold: -29.0 LUFS\n\n  Loudness range:\n    LRA:         0.0 LU\n    Threshold:   0.0 LUFS\n    LRA low:     0.0 LUFS\n    LRA high:    0.0 LUFS\n\n  True peak:\n    Peak:       -5.4 dBFS\n[out#0/null @ 0x56229f8146c0] video:0KiB audio:544KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:02.90 bitrate=N/A speed= 120x elapsed=0:00:00.02"
+  }
+]
