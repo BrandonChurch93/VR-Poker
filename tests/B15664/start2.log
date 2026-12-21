@@ -1,0 +1,53 @@
+
+ RUN  v4.1.12 /tmp/b15491/run
+
+stdout | tests/B15664/stream.test.ts > counts only the first uninterrupted neck stream through Donnie after sipping and filling a glass
+B15664 {"limits":{"arm":0.47816936172292956,"lean":0.4464918812251797,"speed":0.8750000000000036},"locked":"[\"glass.You\",\"whiskey_bottle\",697,374]","turn":"[{\"actor\":\"You\",\"what\":\"ante\"},5,30,200]","tick":1017,"errors":["982:unverified free stream","983:unverified free stream","984:unverified free stream","985:unverified free stream","986:unverified free stream","987:unverified free stream","988:unverified free stream","989:unverified free stream","990:unverified free stream","991:unverified free stream","992:unverified free stream","993:unverified free stream"],"sip":[528,556,29],"glass":[887,921,35],"misses":[922,1002,70],"near":[949,967,19],"hits":[971,1016,25],"deep":20,"received":0.032686054184987545,"out":0.10449514154024853,"samples":[{"tick":922,"lip":[0.49041448300240414,1.4040023227466272,0.24772044501338553],"head":[0.8772450002756587,1.2644757297100913,-0.003366358505574995],"half":[0.12824,0.1984,0.14209],"q":[-0.006616138908095489,-0.6682946491525625,-0.005944167312523029,0.7438435020183767],"neck":0.24229283385793537,"loss":0.0010000000000000009,"spill":false,"distance":0.6159456208684754,"clearance":3.3198503602424645,"entry":null,"floor":{"y":0.752,"name":"rail"}},{"tick":949,"lip":[0.6967834830024041,1.420875322746627,0.12983124501338555],"head":[0.8755586877856977,1.263263997421588,-0.0009194570714008317],"half":[0.12824,0.1984,0.14209],"q":[-0.0008618405822238042,-0.744455646681739,-0.0009609559271659415,0.6676706702545729],"neck":0.21529283385793535,"loss":0.0010000000000000009,"spill":false,"distance":0.3978727145987589,"clearance":1.6374829338917591,"entry":null,"floor":{"y":0,"name":"floor"}},{"tick":971,"lip":[0.7726144830024041,1.423805822746627,0.08139774501338554],"head":[0.8753053916140509,1.2641459468216119,-0.0009346626868245306],"half":[0.12824,0.1984,0.14209],"q":[-0.00012596378849087425,-0.7446143694772883,-0.00014051710473338838,0.6674948727563438],"neck":0.1934283267231379,"loss":0.0009749068221822088,"spill":false,"distance":0.32121129520264946,"clearance":0.9775750720138142,"entry":0.11791274748047825,"floor":{"y":0,"name":"floor"}}],"premature":[null,null,0],"peak":0,"wet":null,"contacts":[],"shots":[]}
+
+ × |unit| tests/B15664/stream.test.ts > counts only the first uninterrupted neck stream through Donnie after sipping and filling a glass 3616ms
+   → expected [ '982:unverified free stream', …(11) ] to deeply equal []
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B15664/stream.test.ts > counts only the first uninterrupted neck stream through Donnie after sipping and filling a glass
+AssertionError: expected [ '982:unverified free stream', …(11) ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "982:unverified free stream",[39m
+[31m+   "983:unverified free stream",[39m
+[31m+   "984:unverified free stream",[39m
+[31m+   "985:unverified free stream",[39m
+[31m+   "986:unverified free stream",[39m
+[31m+   "987:unverified free stream",[39m
+[31m+   "988:unverified free stream",[39m
+[31m+   "989:unverified free stream",[39m
+[31m+   "990:unverified free stream",[39m
+[31m+   "991:unverified free stream",[39m
+[31m+   "992:unverified free stream",[39m
+[31m+   "993:unverified free stream",[39m
+[31m+ ][39m
+
+ ❯ tests/B15664/stream.test.ts:192:20
+    190|     expect(limits.lean).toBeLessThanOrEqual(.45);
+    191|     expect(src.kinds()).toEqual({left:"controller",right:"controller"}…
+    192|     expect(errors).toEqual([]);
+       |                    ^
+    193|     expect(sip.length).toBeGreaterThan(1);
+    194|     expect(received).toBeGreaterThan(.01);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  05:42:41
+   Duration  7.73s (transform 3.12s, setup 0ms, import 3.89s, tests 3.67s, environment 0ms)
+
+
+real	0m10.034s
+user	0m13.076s
+sys	0m1.439s
