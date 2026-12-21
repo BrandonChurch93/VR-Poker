@@ -1,0 +1,270 @@
+Mon Dec 21 06:22:24 MST 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19556831232 6570971136  75% /
+From https://github.com/BrandonChurch93/VR-Poker
+ * branch            agent/b16411-citations -> FETCH_HEAD
+52cfee69ec9ae9fd7a29951c972dccd6995f1fd0
+b07681f74ff3212266ee8bc0087b20fbc99241ff
+2c24449d87dc050e92740ab9cd98570817c023f0
+0b5f2e235618d67bae40889baaa997dd2091a7d7
+040000 tree 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798	approved
+040000 tree 9693e8295c4c1f57e09b06f1b50d192cd0fbb14a	drafts
+2711c8ef8df9cac46f3d4573daa3ab9b33e768d0
+VR Poker - R4 F1 - 2400x1792.png: OK
+VR Poker - R4 F2 - 2400x1792.png: OK
+VR Poker - R4 F3 - 2400x1792.png: OK
+VR Poker - R4 L - 2400x1792.png: OK
+VR Poker - R4 P1 - 2400x1792.png: OK
+VR Poker - R4 P2 - 2400x1792.png: OK
+VR Poker - R4 P3 - 2400x1792.png: OK
+VR Poker - R4 T - 2720x1530.png: OK
+VR Poker - R4 V1 - 2720x1530.png: OK
+VR Poker - R4 V2 - 2720x1530.png: OK
+VR Poker - R4 V3 - 2720x1530.png: OK
+VR Poker - R5 H3 - 2752x1536.png: OK
+VR Poker - R5 H4 - 2752x1536.png: OK
+VR Poker - R5 H5 - 2720x1530.png: OK
+VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg: OK
+X.part00: OK
+X.part01: OK
+X.part02: OK
+stage.part00: OK
+stage.part01: OK
+stage.part02: OK
+AI.tsv: OK
+X.tsv: OK
+stage.tsv: OK
+B16204-X.tar.gz: OK
+B16204-stage.tar.gz: OK
+B16407-stage.tar.gz: OK
+../B16390/B16390-rollback.tar.gz: OK
+5	5	src/sound/PLAYED-SHOP-MUSIC.md
+84	84	src/sound/PLAYED.md
+:100644 100644 4c772113406d52e3034d297758d33f8bcef30264 c119436f28e54edd991f294abf4bf2c686ffc427 M	src/sound/PLAYED-SHOP-MUSIC.md
+:100644 100644 14a78e1e738f15e79bccae768ac8da40c5b22859 c98f550ea212ec55c454df19ea09978a7093202a M	src/sound/PLAYED.md
+:000000 100644 0000000000000000000000000000000000000000 6f2378ff78cad8d3840a7520957cdf95392d2a10 A	src/sound/gesture-approval.ts
+:100644 100644 10e6698ca00ea4ca254d12ce27e49f795c3d6a15 12dc8471904b61d88185479db9bbe5a518560ed3 M	src/sound/index.ts
+:100644 100644 c58256f5a68bc8a60c2946ac1303355f2e1e5a2b 4f8be7ccc42d503362788e84f9ca30867692ef38 M	src/sound/jacket.ts
+:100644 100644 3aefa44d9d0b2e5a1de4225b174fd521876dbb52 493644d00bf462cf38012c7f639f51bebfbf5ed6 M	src/sound/loader.ts
+:100644 100644 61be86b5797d1ffb89c1482f39aea5e7d28e0995 90ffadf21198b88f8e06266e06bbc655411bc37f M	src/sound/player.ts
+:100644 100644 a7b1ac7b348f253745f15e3212bddaa45b7d3274 c61b7b985983ea8d72360bd3e3d385fbc65f98a5 M	src/sound/wordless.ts
+:000000 100644 0000000000000000000000000000000000000000 8cb480e069a43e6ad049dd7bd094621c893bc470 A	tests/B16408/jacket.test.ts
+:000000 100644 0000000000000000000000000000000000000000 52b33e826971ea4c081e0dfd911f8680175f9e6d A	tests/B16409/slack.test.ts
+Mon Dec 21 06:22:28 MST 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19556941824 6570860544  75% /
+Preparing worktree (new branch 'agent/b16414-stage')
+/*.*
+/kit/
+/config/
+/src/
+/public/
+/audio/FORMAT.json
+/audio/records/
+/audio/LEDGER.csv
+/tools/
+/scripts/
+/script/
+/sound/
+/parts/
+/tests/B16414/
+/audio/music/source/
+/pipeline/blender/sal/body.json
+/pipeline/blender/sal/sal.json
+/pipeline/blender/donnie/body.json
+/pipeline/blender/vince/body.json
+/pipeline/heads/vince/presets.json
+## agent/b16414-stage
+52cfee69ec9ae9fd7a29951c972dccd6995f1fd0
+52c2ca7e1468807d1468c8da4fbdc947368fc2a3
+eb04c5cd01ca027a2e7d8ffd7276db36934ebfff
+6fec479f89811a1ed9ad96a4e149baae8b1b90e97b047166c49546d8db053367  package.json
+9260c6f90768ab532428805e1bfdfefacb61b853d93cb9db1e84300716930098  package-lock.json
+8718aad273bbfe60f6bc1868bdc33ca02b998040f47ca76d3429fbbe319eab62  audio/FORMAT.json
+46885ae2637ab1ed52509558daf7966048c7e10784399511eff2e6b7432c1f82  kit/notes/third_reader/backed22.ts
+82f6f9575137270e0d1c84360208fa6b4160b336a1e2653987e8949b7107866f  public/audio/manifest.json
+--- a/src/sound/PLAYED-SHOP-MUSIC.md
++++ b/src/sound/PLAYED-SHOP-MUSIC.md
+-src/sound/player.ts:1159
++src/sound/player.ts:1162
+-src/sound/player.ts:220
++src/sound/player.ts:221
+-src/sound/player.ts:1154; src/sound/player.ts:1523
++src/sound/player.ts:1157; src/sound/player.ts:1531
+-src/sound/player.ts:1154; src/sound/player.ts:1523
++src/sound/player.ts:1157; src/sound/player.ts:1531
+-src/sound/player.ts:1528
++src/sound/player.ts:1536
+--- a/src/sound/PLAYED.md
++++ b/src/sound/PLAYED.md
+-src/sound/loader.ts:213
++src/sound/loader.ts:216
+-src/sound/loader.ts:214
++src/sound/loader.ts:217
+-src/sound/loader.ts:215
++src/sound/loader.ts:218
+-src/sound/loader.ts:216; src/sound/player.ts:52;
++src/sound/loader.ts:219; src/sound/player.ts:53;
+-src/sound/player.ts:220;
++src/sound/player.ts:221;
+-src/sound/loader.ts:198
++src/sound/loader.ts:201
+-src/sound/loader.ts:202
++src/sound/loader.ts:205
+-src/sound/loader.ts:203
++src/sound/loader.ts:206
+-src/sound/loader.ts:204
++src/sound/loader.ts:207
+-src/sound/loader.ts:205
++src/sound/loader.ts:208
+-src/sound/loader.ts:242
++src/sound/loader.ts:245
+-src/sound/loader.ts:206
++src/sound/loader.ts:209
+-src/sound/loader.ts:288;
++src/sound/loader.ts:291;
+-src/sound/loader.ts:207
++src/sound/loader.ts:210
+-src/sound/loader.ts:209
++src/sound/loader.ts:212
+-src/sound/loader.ts:208
++src/sound/loader.ts:211
+-src/sound/loader.ts:243
++src/sound/loader.ts:246
+-src/sound/loader.ts:227;
++src/sound/loader.ts:230;
+-src/sound/loader.ts:226;
++src/sound/index.ts:302; src/sound/jacket.ts:154; src/sound/loader.ts:229; src/sound/player.ts:907;
+-src/sound/loader.ts:210;
++src/sound/loader.ts:213;
+-src/sound/loader.ts:221;
++src/sound/loader.ts:224;
+-src/sound/loader.ts:211;
++src/sound/loader.ts:214;
+-src/sound/loader.ts:228;
++src/sound/loader.ts:231;
+-src/sound/loader.ts:249
++src/sound/loader.ts:252
+-src/sound/loader.ts:314
++src/sound/loader.ts:317
+-src/sound/loader.ts:240;
++src/sound/loader.ts:243;
+-src/sound/loader.ts:289;
++src/sound/loader.ts:292;
+-src/sound/loader.ts:291
++src/sound/loader.ts:294
+-src/sound/loader.ts:331;
++src/sound/loader.ts:334;
+-src/sound/loader.ts:311;
++src/sound/loader.ts:314;
+-src/sound/loader.ts:321
++src/sound/loader.ts:324
+-src/sound/loader.ts:312
++src/sound/loader.ts:315
+-src/sound/loader.ts:322
++src/sound/loader.ts:325
+-src/sound/loader.ts:292
++src/sound/loader.ts:295
+-src/sound/loader.ts:293;
++src/sound/loader.ts:296;
+-src/sound/loader.ts:329
++src/sound/loader.ts:332
+-src/sound/loader.ts:299
++src/sound/loader.ts:302
+-src/sound/loader.ts:294;
++src/sound/loader.ts:297;
+-src/sound/loader.ts:327;
++src/sound/loader.ts:330;
+-src/sound/loader.ts:326
++src/sound/loader.ts:329
+-src/sound/loader.ts:328
++src/sound/loader.ts:331
+-src/sound/loader.ts:290
++src/sound/loader.ts:293
+-src/sound/loader.ts:269
++src/sound/loader.ts:272
+-src/sound/loader.ts:270
++src/sound/loader.ts:273
+-src/sound/loader.ts:336
++src/sound/loader.ts:339
+-src/sound/loader.ts:303
++src/sound/loader.ts:306
+-src/sound/loader.ts:339
++src/sound/loader.ts:342
+-src/sound/loader.ts:304;
++src/sound/loader.ts:307;
+-src/sound/loader.ts:305
++src/sound/loader.ts:308
+-src/sound/loader.ts:233
++src/sound/loader.ts:236
+-src/sound/loader.ts:341;
++src/sound/loader.ts:344;
+-src/sound/loader.ts:334
++src/sound/loader.ts:337
+-src/sound/loader.ts:335;
++src/sound/loader.ts:338;
+-src/sound/loader.ts:330
++src/sound/loader.ts:333
+-src/sound/loader.ts:300;
++src/sound/loader.ts:303;
+-src/sound/loader.ts:282
++src/sound/loader.ts:285
+-src/sound/loader.ts:307;
++src/sound/loader.ts:310;
+-src/sound/loader.ts:308;
++src/sound/loader.ts:311;
+-src/sound/loader.ts:283
++src/sound/loader.ts:286
+-src/sound/loader.ts:284
++src/sound/loader.ts:287
+-src/sound/loader.ts:285;
++src/sound/loader.ts:288;
+-src/sound/loader.ts:286;
++src/sound/loader.ts:289;
+-src/sound/loader.ts:315
++src/sound/loader.ts:318
+-src/sound/loader.ts:287
++src/sound/loader.ts:290
+-src/sound/loader.ts:212
++src/sound/loader.ts:215
+-src/sound/loader.ts:217
++src/sound/loader.ts:220
+-src/sound/loader.ts:247
++src/sound/loader.ts:250
+-src/sound/loader.ts:232
++src/sound/loader.ts:235
+-src/sound/loader.ts:318;
++src/sound/loader.ts:321;
+-src/sound/loader.ts:236
++src/sound/loader.ts:239
+-src/sound/loader.ts:235
++src/sound/loader.ts:238
+-src/sound/loader.ts:237
++src/sound/loader.ts:240
+-src/sound/loader.ts:218
++src/sound/loader.ts:221
+-src/sound/loader.ts:252; src/sound/player.ts:1517
++src/sound/loader.ts:255; src/sound/player.ts:1525
+-src/sound/loader.ts:295
++src/sound/loader.ts:298
+-src/sound/loader.ts:296
++src/sound/loader.ts:299
+-src/sound/loader.ts:297
++src/sound/loader.ts:300
+-src/sound/loader.ts:298
++src/sound/loader.ts:301
+-src/sound/loader.ts:262
++src/sound/loader.ts:265
+-src/sound/loader.ts:263
++src/sound/loader.ts:266
+-src/sound/loader.ts:264
++src/sound/loader.ts:267
+-src/sound/loader.ts:265
++src/sound/loader.ts:268
+-src/sound/loader.ts:266
++src/sound/loader.ts:269
+-src/sound/loader.ts:267
++src/sound/loader.ts:270
+Mon Dec 21 06:22:32 MST 2026
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 19983327232 6144475136  77% /
