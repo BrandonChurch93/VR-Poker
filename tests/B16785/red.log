@@ -1,0 +1,125 @@
+2026-12-21T10:19:47,925806515-07:00
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/root      26412470272 12806025216 13321777152  50% /
+0af3f6419aff512098280419ce3f97e7a6f5c64b
+2777f921b242bfb9a8565c1b3566824dddb2e587
+0a24c89698f8384c23cda94c52c2411a03a073fe8c8fe5ff3f6f8d213eee016f  tests/B16785/release.test.ts
+15
++ node_modules/.bin/vitest run --project unit tests/B16785/release.test.ts --maxWorkers=1 --retry=0 --no-color --reporter verbose
+
+ RUN  v4.1.12 /home/user/workspace/claim85
+
+stdout | tests/B16785/release.test.ts > makes a new claim only on the actual hand-end step after the original single wakes and settles
+{
+  id: [32m'bought.1'[39m,
+  cancellation: [33m2781[39m,
+  returned: [33m5824[39m,
+  back: {
+    id: [32m'bought.1'[39m,
+    p: [ [33m-0.45479996880050855[39m, [33m1.03[39m, [33m0.13956343519332465[39m ],
+    v: [ [33m0.8269090341827428[39m, [33m2.6068409090909097[39m, [33m1.0189755723757734[39m ]
+  },
+  asleep: [33m48[39m,
+  visible: [33m0[39m
+}
+
+ × |unit| tests/B16785/release.test.ts > makes a new claim only on the actual hand-end step after the original single wakes and settles 14920ms
+   → expected [] to have a length of 1 but got +0
+ × |unit| tests/B16785/release.test.ts > requires a preceding clear observation and consumes the new right once 9ms
+   → expected undefined to be 'made.48' // Object.is equality
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on allActive 4ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on reused 3ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on missing 3ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on waking 4ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on translation 3ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on spin 3ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on grip 3ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on handOnly 3ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on path 3ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on print 3ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on newMember 4ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on newOwner 3ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on sourceCollision 2ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on memberCollision 2ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on sourceReassigned 2ms
+ ✓ |unit| tests/B16785/release.test.ts > denies a fresh return claim on competing 2ms
+ ✓ |unit| tests/B16785/release.test.ts > never recovers after a one-step ownership break even when the roster is restored 2ms
+ × |unit| tests/B16785/release.test.ts > a promoted single or stale return at draw time cannot consume the slot 54ms
+   → expected false to be true // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/B16785/release.test.ts > makes a new claim only on the actual hand-end step after the original single wakes and settles
+AssertionError: expected [] to have a length of 1 but got +0
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+ ❯ snap tests/B16785/release.test.ts:98:18
+     96|   const snap = (p:Vec3) => {
+     97|     const rows=view();
+     98|     expect(rows).toHaveLength(1);
+       |                  ^
+     99|     p.forEach((x,i)=>expect(middleOfModel(rows[0]!)[i]).toBeCloseTo(x,…
+    100|   };
+ ❯ tests/B16785/release.test.ts:150:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |unit| tests/B16785/release.test.ts > requires a preceding clear observation and consumes the new right once
+AssertionError: expected undefined to be 'made.48' // Object.is equality
+
+[32m- Expected:[39m
+"made.48"
+
+[31m+ Received:[39m
+undefined
+
+ ❯ tests/B16785/release.test.ts:206:28
+    204|   expect(mem.kept[0]).not.toHaveProperty("overflow");
+    205|   const row=step(true)!;
+    206|   expect(row.overflow?.id).toBe(last.id);
+       |                            ^
+    207|   expect(mem).toEqual(newKeepMemory());
+    208|   expect(step(true)).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |unit| tests/B16785/release.test.ts > a promoted single or stale return at draw time cannot consume the slot
+AssertionError: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ tests/B16785/release.test.ts:248:21
+    246|   try{
+    247|     const shown=()=>models(f.w).some(m=>m.userData.thingId===row.id);
+    248|     expect(shown()).toBe(true);
+       |                     ^
+    249|     f.last.v[0]=.2;
+    250|     expect(shown()).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 17 passed (20)
+   Start at  10:19:50
+   Duration  19.44s (transform 3.39s, setup 0ms, import 4.23s, tests 15.03s, environment 0ms)
+
++ v=1
++ date -Ins
+2026-12-21T10:20:09,813787712-07:00
++ node_modules/.bin/tsc --noEmit
++ t=0
++ date -Ins
+2026-12-21T10:20:18,764481683-07:00
++ echo vitest=1 tsc=0
+vitest=1 tsc=0
++ exit 1
