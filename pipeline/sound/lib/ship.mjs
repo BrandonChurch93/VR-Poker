@@ -1286,7 +1286,16 @@ export const listenFirstOf = (m) => {
   const b43 = head.filter((x) => x.order === LISTEN_ORDER[0] || x.order === LISTEN_ORDER[1]);
   const afterB43 = head.filter((x) => !b43.includes(x));
   const others = voice.filter((e) => !peakOf(e));
-  return [...b43, ...voice.filter(peakOf).map((e) => voiceLine(e, VOICE_ORDER[4])), ...afterB43, ...others.filter(faultOf).map((e) => voiceLine(e, VOICE_ORDER[0])), ...others.filter((e) => !faultOf(e) && !tailOf(e) && !timedOnly(e)).map((e) => voiceLine(e, VOICE_ORDER[1])), ...levelLines, ...rest, ...others.filter(timedOnly).map((e) => voiceLine(e, VOICE_ORDER[3])), ...others.filter(tailOf).map((e) => voiceLine(e, VOICE_ORDER[2]))];
+  // Keep B16823 reviews in place, without implying the speech check heard another word.
+  const reviewOrder = (e) => {
+    const reason = `Wordless gesture ${e.id}: review the named cut; listening unknown.`;
+    if (/^F1\.\d{2}$/.test(e.id) && e.kind === "sound" && e.timing?.passed === true &&
+        e.timing.state === "no words" && Array.isArray(e.timing.words) && !e.timing.words.length &&
+        e.listenFirst.includes(reason) && e.listenFirst.every((w) => w === reason || timed(w)))
+      return "a wordless gesture for review: listening unknown";
+    return VOICE_ORDER[1];
+  };
+  return [...b43, ...voice.filter(peakOf).map((e) => voiceLine(e, VOICE_ORDER[4])), ...afterB43, ...others.filter(faultOf).map((e) => voiceLine(e, VOICE_ORDER[0])), ...others.filter((e) => !faultOf(e) && !tailOf(e) && !timedOnly(e)).map((e) => voiceLine(e, reviewOrder(e))), ...levelLines, ...rest, ...others.filter(timedOnly).map((e) => voiceLine(e, VOICE_ORDER[3])), ...others.filter(tailOf).map((e) => voiceLine(e, VOICE_ORDER[2]))];
 };
 
 export const writeManifest = (file, m) => {
