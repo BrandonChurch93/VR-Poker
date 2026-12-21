@@ -1,0 +1,224 @@
+Mon Dec 21 01:08:19 UTC 2026
+47fb7b45d2ce6a8bf06e8ec5a4a7e8418abf6be0
+f2bd0276bbd6673a73c63f9642dec609f4c72685
+## HEAD (no branch)
+e205220e7c41d15583eaee14a559802158cf1f40 tests/B15022/empty-lean.test.ts
+9ed34266d59954b3c8324d645e6ee88c08f8c406 tests/B15025/hand-stare.test.ts
+bd31bca101e86b2ba946985f8af3d10038b1ebee tests/B15027/pot-return.test.ts
+98cc2b8f1b081119b66da5203d601b2938a42dd1 tests/B15028/protected-pinch.test.ts
+6a22041e966e860cb05effce66f0dd650bb17bb1 tests/B15034/paid-shards.test.ts
+8618e64c65bb368f2e4e612d85cc0bde96506e1d tests/B15041/free-pair.test.ts
+1ae16f8b24a7e68ddb927d9e0266fdc32fdb91ac tests/B15043/guide-floor.test.ts
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9117671424 17010130944  35% /
+
+> vr-poker@0.0.0 test
+> vitest run --maxWorkers=2 --reporter=verbose tests/B15022/empty-lean.test.ts tests/B15025/hand-stare.test.ts tests/B15027/pot-return.test.ts tests/B15028/protected-pinch.test.ts tests/B15034/paid-shards.test.ts tests/B15041/free-pair.test.ts tests/B15043/guide-floor.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/vr
+
+stdout | tests/B15041/free-pair.test.ts > free fingers clear both served dice before and after a controller turn: left
+B15035 {"side":"left","start":911,"grab":959,"release":1135,"end":1267,"held":176,"closed":170,"turn":2.947006297747651,"drift":1.1238510262973915e-16,"twist":0,"rest":0.000004845413251186592,"stats":[{"id":"bought.1","worst":0.767361579447054,"tick":1120,"before":-0.6190201677645936,"after":-9.955131150650606,"maxThumbGap":-0.07534075315455795,"maxIndexGap":-0.07542859361324601,"closedContact":340},{"id":"bought.1.2","worst":0.287292599304002,"tick":1128,"before":-0.0009800931037758087,"after":-17.27447773832391,"maxThumbGap":3.531676064558056,"maxIndexGap":3.531607220967769,"closedContact":340}],"final":[["table",true,6],["table",true,5]]}
+
+ ✓  unit  tests/B15041/free-pair.test.ts > free fingers clear both served dice before and after a controller turn: left 3990ms
+stdout | tests/B15041/free-pair.test.ts > free fingers clear both served dice before and after a controller turn: right
+B15035 {"side":"right","start":911,"grab":951,"release":1118,"end":1244,"held":167,"closed":161,"turn":3.133458795139492,"drift":7.167840390867701e-17,"twist":4.2146848510894035e-8,"rest":0.00014488809709907222,"stats":[{"id":"bought.1","worst":0.7673446094152298,"tick":994,"before":-3.5822979259173913,"after":-9.955097578375687,"maxThumbGap":-0.07533920051352137,"maxIndexGap":-0.07544578385675071,"closedContact":322},{"id":"bought.1.2","worst":0.22751164804052024,"tick":988,"before":-0.0010367261825214996,"after":-2.213158129205063,"maxThumbGap":3.531684829545148,"maxIndexGap":3.5315994884256954,"closedContact":322}],"final":[["table",true,6],["table",true,5]]}
+
+ ✓  unit  tests/B15041/free-pair.test.ts > free fingers clear both served dice before and after a controller turn: right 3723ms
+stdout | tests/B15043/guide-floor.test.ts > seated guide drop: watched
+watched 279 [{"do":"thing","name":"buy.card","man":null,"happenedTick":278}]
+watched release 362 [ 0.22, 0.56, 1.25 ] [ 0.2607087, 0.5654969, 1.3781802 ] 0.6763837977342007
+watched released 368 [ 0.22, 0.5100507702870443, 1.5157641036401581 ] [ 0, -0.9000012491141263, 2.5609617957260458 ] air
+watched floor 384 [ 0.22, 0.0005, 1.8838673444879095 ]
+watched after rest 456 [ 0.22, 0.0005, 1.8714554947996516 ] floor 0.7015644345584661 326 384 394 -1
+source in view, home behind 717 [ 0.22, 0.0005, 1.8714554947996516 ] [ 0.005, 0.7404999999999999, 0.286 ]
+watched 780 [{"do":"thing","name":"stare.start","man":"Sal","happenedTick":780}]
+watched 785 [{"do":"thing","name":"stare.end","man":"Sal","happenedTick":785}]
+{
+  mode: 'watched',
+  exit: 326,
+  floor: 384,
+  rest: 394,
+  pickup: -1,
+  flight: -1,
+  landed: 809,
+  reach: 0.7015644345584661,
+  peak: 0,
+  returns: 0
+}
+watched 840 [{"do":"thing","name":"stare.start","man":"Sal","happenedTick":840}]
+watched 846 [{"do":"thing","name":"stare.end","man":"Sal","happenedTick":846}]
+next deal 6563 [ 'deal_done', 'pot_pushed', 'hand_ended', 'deal_done' ] ["Sal:open_round",40,4,[[160,16],[180,18],[260,26],[160,16]]]
+
+ ✓  unit  tests/B15043/guide-floor.test.ts > seated guide drop: watched 12516ms
+stdout | tests/B15043/guide-floor.test.ts > seated guide drop: early
+early 279 [{"do":"thing","name":"buy.card","man":null,"happenedTick":278}]
+early 358 [{"do":"thing","name":"stare.start","man":"Sal","happenedTick":358}]
+early 364 [{"do":"thing","name":"stare.end","man":"Sal","happenedTick":364}]
+early release 398 [ 0.22, 0.56, 1.25 ] [ 0.2607087, 0.5654969, 1.3781802 ] 0.6763837977342007
+early released 404 [ 0.22, 0.5100507702870443, 1.5157641036401581 ] [ 0, -0.9000012491141263, 2.5609617957260458 ] air
+early floor 420 [ 0.22, 0.0005, 1.8838673444879095 ]
+{
+  mode: 'early',
+  exit: 326,
+  floor: 420,
+  rest: -1,
+  pickup: -1,
+  flight: -1,
+  landed: 430,
+  reach: 0.7015644345584661,
+  peak: 0,
+  returns: 0
+}
+early after rest 492 [ 0.005, 0.7404999999999999, 0.286 ] table 0.7015644345584661 326 420 -1 -1
+early 519 [{"do":"thing","name":"stare.start","man":"Sal","happenedTick":519}]
+early 524 [{"do":"thing","name":"stare.end","man":"Sal","happenedTick":524}]
+
+ ✓  unit  tests/B15043/guide-floor.test.ts > seated guide drop: early 1387ms
+stdout | tests/B15043/guide-floor.test.ts > seated guide drop: blocked
+blocked 279 [{"do":"thing","name":"buy.card","man":null,"happenedTick":278}]
+blocked release 362 [ 0.22, 0.56, 1.25 ] [ 0.2607087, 0.5654969, 1.3781802 ] 0.6763837977342007
+blocked released 368 [ 0.22, 0.5100507702870443, 1.5157641036401581 ] [ 0, -0.9000012491141263, 2.5609617957260458 ] air
+blocked floor 384 [ 0.22, 0.0005, 1.8838673444879095 ]
+blocked after rest 456 [ 0.22, 0.0005, 1.8714554947996516 ] floor 0.7015644345584661 326 384 394 -1
+blocker [ 0.005, 0.748, 0.2859999 ]
+blocked 768 [{"do":"thing","name":"stare.start","man":"Sal","happenedTick":768}]
+blocked 773 [{"do":"thing","name":"stare.end","man":"Sal","happenedTick":773}]
+blocked 848 [{"do":"thing","name":"stare.start","man":"Sal","happenedTick":848}]
+blocked 854 [{"do":"thing","name":"stare.end","man":"Sal","happenedTick":854}]
+blocked 1003 [{"do":"thing","name":"stare.start","man":"Sal","happenedTick":1003}]
+blocked 1008 [{"do":"thing","name":"stare.end","man":"Sal","happenedTick":1008}]
+{
+  mode: 'blocked',
+  exit: 326,
+  floor: 384,
+  rest: 394,
+  pickup: -1,
+  flight: -1,
+  landed: 1032,
+  reach: 0.7015644345584661,
+  peak: 0,
+  returns: 0
+}
+blocked 1063 [{"do":"thing","name":"stare.start","man":"Sal","happenedTick":1063}]
+blocked 1069 [{"do":"thing","name":"stare.end","man":"Sal","happenedTick":1069}]
+
+ ✓  unit  tests/B15043/guide-floor.test.ts > seated guide drop: blocked 2281ms
+stdout | tests/B15022/empty-lean.test.ts > empty right hover, E up: follow both shoulders back
+{"active":"right","swap":false,"x":0.0941732893442423,"y":0.2764009205460385,"phase":"point","arm":0.56,"source":0.5578880841537125,"wrist":0.5578880841537125,"stride":0.02579753564761565,"gap":0.2647927521203328,"travel":0,"lean":0}
+{"active":"right","swap":false,"x":0.0941732893442423,"y":0.2764009205460385,"phase":"lean","arm":0.56,"source":0.5597960191489934,"wrist":0.5597960191489934,"stride":0.012526277583544142,"gap":0.354137491164957,"travel":0.011666607512897668,"lean":0.45000005221645256}
+{"active":"right","swap":false,"x":0.0941732893442423,"y":0.2764009205460385,"phase":"release","arm":0.56,"source":0.5599990355571428,"wrist":0.5599990355571428,"stride":0.01399630591977759,"gap":0.35326610981390505,"travel":0.011666607512897668,"lean":0}
+
+ ✓  unit  tests/B15022/empty-lean.test.ts > empty right hover, E up: follow both shoulders back 7731ms
+stdout | tests/B15043/guide-floor.test.ts > seated guide drop: near
+near 279 [{"do":"thing","name":"buy.card","man":null,"happenedTick":278}]
+near release 356 [ 0.22, 0.56, 0.95 ] [ 0.2607087, 0.5654969, 1.0781802 ] 0.5593157709967689
+near released 362 [ 0.22, 0.42704519636779154, 0.9811255232572786 ] [ 0, -1.670157115731554, 0.299932439490782 ] air
+near floor 373 [ 0.22, 0.0005, 1.0353902775788542 ]
+near handback 380 Donnie [ 0.22, 0.0005, 1.0374792102878745 ]
+near after rest 450 [ 0.0050000000000000044, 0.814119682475066, 0.286 ] air 0.5593157709967689 326 373 -1 380
+{
+  mode: 'near',
+  exit: 326,
+  floor: 373,
+  rest: -1,
+  pickup: 380,
+  flight: 424,
+  landed: 456,
+  reach: 0.5593157709967689,
+  peak: 0.05618570975488921,
+  returns: 1
+}
+
+ ✓  unit  tests/B15043/guide-floor.test.ts > seated guide drop: near 1043ms
+stdout | tests/B15022/empty-lean.test.ts > empty right hover, E up with Tab: follow both shoulders back
+{"active":"right","swap":true,"x":0.0941732893442423,"y":0.2764009205460385,"phase":"point","arm":0.56,"source":0.5578880841537125,"wrist":0.5578880841537125,"stride":0.02579753564761565,"gap":0.2647927521203328,"travel":0,"lean":0}
+{"active":"right","swap":true,"x":0.0941732893442423,"y":0.2764009205460385,"phase":"lean","arm":0.56,"source":0.5597960191489934,"wrist":0.5597960191489934,"stride":0.012526277583544142,"gap":0.354137491164957,"travel":0.011666607512897668,"lean":0.45000005221645256}
+{"active":"right","swap":true,"x":0.0941732893442423,"y":0.2764009205460385,"phase":"release","arm":0.56,"source":0.559999048491531,"wrist":0.559999048491531,"stride":0.03666651238500874,"gap":0.2316439843887382,"travel":0.011666607512897668,"lean":0}
+
+ ✓  unit  tests/B15022/empty-lean.test.ts > empty right hover, E up with Tab: follow both shoulders back 5604ms
+stdout | tests/B15022/empty-lean.test.ts > empty left hover, E up: follow both shoulders back
+{"active":"left","swap":false,"x":-0.0941732893442423,"y":0.2764009205460385,"phase":"point","arm":0.56,"source":0.5599988775218125,"wrist":0.5599988775218125,"stride":0.033692242872655445,"gap":0.23836704855262605,"travel":0,"lean":0}
+{"active":"left","swap":false,"x":-0.0941732893442423,"y":0.2764009205460385,"phase":"lean","arm":0.56,"source":0.5597960755256686,"wrist":0.5597960755256686,"stride":0.012011844971110828,"gap":0.35156428010275736,"travel":0.011666607512897668,"lean":0.45000005221645256}
+{"active":"left","swap":false,"x":-0.0941732893442423,"y":0.2764009205460385,"phase":"release","arm":0.56,"source":0.5599990650832017,"wrist":0.5599990650832017,"stride":0.01234651338030297,"gap":0.3485645299861275,"travel":0.011666607512897668,"lean":0}
+
+ ✓  unit  tests/B15022/empty-lean.test.ts > empty left hover, E up: follow both shoulders back 4754ms
+stdout | tests/B15022/empty-lean.test.ts > empty left hover, E up with Tab: follow both shoulders back
+{"active":"left","swap":true,"x":-0.0941732893442423,"y":0.2764009205460385,"phase":"point","arm":0.56,"source":0.5599988775218125,"wrist":0.5599988775218125,"stride":0.033692242872655445,"gap":0.23836704855262605,"travel":0,"lean":0}
+{"active":"left","swap":true,"x":-0.0941732893442423,"y":0.2764009205460385,"phase":"lean","arm":0.56,"source":0.5597960755256686,"wrist":0.5597960755256686,"stride":0.012011844971110828,"gap":0.35156428010275736,"travel":0.011666607512897668,"lean":0.45000005221645256}
+{"active":"left","swap":true,"x":-0.0941732893442423,"y":0.2764009205460385,"phase":"release","arm":0.56,"source":0.5599990558946862,"wrist":0.5599990558946862,"stride":0.0366665007472761,"gap":0.23338541252205547,"travel":0.011666607512897668,"lean":0}
+
+ ✓  unit  tests/B15022/empty-lean.test.ts > empty left hover, E up with Tab: follow both shoulders back 4943ms
+stdout | tests/B15034/paid-shards.test.ts > Vince cannot confiscate a smashed order; it survives a watched payout and clears out of view at the next
+WATCHED true true {"tick":7953,"pending":{"actor":"You","what":"turn"},"spent":["beer"],"trace":[[1293,"shards",[2.433392748355938,0.03,0.13787446462280667]]],"ends":[6625],"missing":-1,"swept":-1,"gap":120,"where":"shards","events":["buy.card","buy.beer","hands.drink.donnie","hands.drink.vince","hands.drink.vince","temper.vince.2","hands.drink.vince"],"refused":[]}
+UNSEEN {"tick":10916,"pending":{"actor":"Sal","what":"start_hand"},"spent":["beer"],"trace":[[1293,"shards",[2.433392748355938,0.03,0.13787446462280667]],[10914,"none","away"]],"ends":[6625,10913],"missing":-1,"swept":10914,"gap":120,"where":"away","events":["buy.card","buy.beer","hands.drink.donnie","hands.drink.vince","hands.drink.vince","temper.vince.2","hands.drink.vince"],"refused":[]}
+
+ ✓  unit  tests/B15034/paid-shards.test.ts > Vince cannot confiscate a smashed order; it survives a watched payout and clears out of view at the next 15030ms
+stdout | tests/B15025/hand-stare.test.ts > a single look from the first ante gets one fresh check in the second hand
+{
+  at: 'ante',
+  start: 121,
+  push: 5968,
+  call: 6208,
+  due: 6808,
+  checks: [ 6808 ]
+}
+
+stdout | tests/B15025/hand-stare.test.ts > a single look from the first pot gets one fresh check in the second hand
+{
+  at: 'pot',
+  start: 5713,
+  push: 5932,
+  call: 6172,
+  due: 6772,
+  checks: [ 6772 ]
+}
+
+ ✓  unit  tests/B15025/hand-stare.test.ts > a single look from the first ante gets one fresh check in the second hand 62ms
+ ✓  unit  tests/B15025/hand-stare.test.ts > a single look from the first pot gets one fresh check in the second hand 46ms
+ ✓  unit  tests/B15025/hand-stare.test.ts > the keys hand starts its own count without restarting the ordinary reply 4ms
+ ✓  unit  tests/B15025/hand-stare.test.ts > the look ending one tick short leaves no stale tell 14ms
+ ✓  unit  tests/B15025/hand-stare.test.ts > the fold ending one tick short leaves no stale tell 16ms
+ ✓  unit  tests/B15025/hand-stare.test.ts > the pot ending one tick short leaves no stale tell 4ms
+ ✓  unit  tests/B15025/hand-stare.test.ts > the night ending one tick short leaves no stale tell 3ms
+ ✓  unit  tests/B15025/hand-stare.test.ts > a new look after interruption gets a full count, the bluff and Sal's reply 5ms
+ ✓  unit  tests/B15025/hand-stare.test.ts > a tell still waiting behind the ordinary reply is discarded when Donnie folds 6ms
+ ✓  unit  tests/B15028/protected-pinch.test.ts > left: the active index is on money; a nearer side brush cannot take the close 7ms
+ ✓  unit  tests/B15028/protected-pinch.test.ts > right: the active index is on money; a nearer side brush cannot take the close 1ms
+ ✓  unit  tests/B15028/protected-pinch.test.ts > the hands system supplies one fresh close without a hold or another accusation 48ms
+ ✓  unit  tests/B15028/protected-pinch.test.ts > an eligible whole grip really takes the bottle, never accuses the cash 40ms
+ ✓  unit  tests/B15028/protected-pinch.test.ts > an intervening bottle keeps the veto even with no hold yet 1ms
+ ✓  unit  tests/B15028/protected-pinch.test.ts > a second closer free candidate still has a veto 1ms
+ ✓  unit  tests/B15028/protected-pinch.test.ts > no active contact: the same gesture above the stack 1ms
+ ✓  unit  tests/B15028/protected-pinch.test.ts > no reply to a moving sweep 1ms
+ ✓  unit  tests/B15028/protected-pinch.test.ts > an open brush can shove the bottle but is not a grab 1ms
+ ✓  unit  tests/B15028/protected-pinch.test.ts > a closed fist, not an active pinch, keeps the veto 1ms
+ ✓  unit  tests/B15028/protected-pinch.test.ts > missing joint evidence, named inputs, recovery and stale closes never bypass 1ms
+stdout | tests/B15027/pot-return.test.ts > after paying the ante, sitting back with pot money still in hand cannot stretch the sleeve or pay twice
+{"phase":"settle","begin":250,"target":"","input":0.5534453138044353,"wrist":0.5534453138044355,"worst":250,"stride":0,"travel":0,"held":0,"gap":0,"lean":1.1102230246251565e-16,"paid":0,"facts":[],"lines":[],"outside":-1,"home":-1,"pending":{"actor":"You","what":"ante"}}
+{"phase":"aim","begin":370,"target":"","input":0.5578279761935573,"wrist":0.5578279761935574,"worst":379,"stride":0.010238308296295835,"travel":0,"held":0,"gap":0,"lean":1.1102230246251565e-16,"paid":0,"facts":[],"lines":[],"outside":-1,"home":-1,"pending":{"actor":"You","what":"ante"}}
+{"phase":"own","begin":416,"target":"","input":0.559999065562399,"wrist":0.559999065562399,"worst":481,"stride":0.0361191880856976,"travel":0.011666561637860654,"held":0,"gap":0,"lean":1.1102230246251565e-16,"paid":0,"facts":[],"lines":[],"outside":-1,"home":-1,"pending":{"actor":"You","what":"ante"}}
+{"phase":"aim","begin":506,"target":"","input":0.5599990496367471,"wrist":0.5599990496367471,"worst":551,"stride":0.014067034418099663,"travel":0.011666562276009297,"held":0,"gap":0,"lean":0.11666525683827199,"paid":0,"facts":[],"lines":[],"outside":-1,"home":-1,"pending":{"actor":"You","what":"ante"}}
+{"phase":"aim","begin":552,"target":"","input":0.5599990501070068,"wrist":0.5599990501070069,"worst":553,"stride":0.014051210755305037,"travel":0.011666605001027588,"held":0,"gap":0,"lean":0.11666561054698163,"paid":0,"facts":[],"lines":[],"outside":-1,"home":-1,"pending":{"actor":"You","what":"ante"}}
+{"phase":"pay","begin":598,"target":"","input":0.559999046685358,"wrist":0.5599990466853582,"worst":622,"stride":0.036666510506591685,"travel":0.011666605001027588,"held":0,"gap":0,"lean":1.1102230246251565e-16,"paid":1,"facts":[],"lines":[],"outside":-1,"home":-1,"pending":{"actor":"Sal","what":"deal"}}
+{"phase":"aim","begin":958,"target":"stack.You.14","input":0.5599990996374993,"wrist":0.5599990996374995,"worst":1003,"stride":0.00006758520548169864,"travel":0,"held":0,"gap":0,"lean":1.1102230246251565e-16,"paid":1,"facts":[],"lines":[],"outside":-1,"home":-1,"pending":{"actor":"Sal","what":"open_round"}}
+{"phase":"lean","begin":1004,"target":"stack.You.14","input":0.5597528595337498,"wrist":0.5597528595337499,"worst":1063,"stride":0.011944094087037338,"travel":0.011666590615085543,"held":0,"gap":0,"lean":0.4331095703512217,"paid":1,"facts":[],"lines":[],"outside":-1,"home":-1,"pending":{"actor":"Sal","what":"open_round"}}
+{"phase":"aim","begin":1064,"target":"stack.You.14","input":0.5581951640308341,"wrist":0.5581951640308342,"worst":1064,"stride":0.006212884941796365,"travel":0,"held":0,"gap":0,"lean":0.4331095703512217,"paid":1,"facts":[],"lines":[],"outside":-1,"home":-1,"pending":{"actor":"Sal","what":"open_round"}}
+{"phase":"grab","begin":1110,"target":"stack.You.14","input":0.41382286869921764,"wrist":0.41382286869921775,"worst":1139,"stride":0.036666453211621104,"travel":0.011666629376559457,"held":27,"gap":6.643631925750583e-8,"lean":0.4499999518184529,"paid":1,"facts":[1143],"lines":[1143],"outside":-1,"home":-1,"pending":{"actor":"Sal","what":"open_round"}}
+{"phase":"retreat","begin":1170,"target":"stack.You.14","input":0.5599990674981968,"wrist":0.5599990674981968,"worst":1198,"stride":0.026970004184278508,"travel":0.011666604902455613,"held":60,"gap":7.446288938006812e-8,"lean":1.1102230246251565e-16,"paid":1,"facts":[1143],"lines":[1143],"outside":1172,"home":-1,"pending":{"actor":"Sal","what":"open_round"}}
+{"phase":"open","begin":1230,"target":"stack.You.14","input":0.5599990520000547,"wrist":0.5599990520000548,"worst":1275,"stride":0.03666651171096048,"travel":0,"held":27,"gap":6.76788640923732e-8,"lean":1.1102230246251565e-16,"paid":1,"facts":[1143],"lines":[1143],"outside":1172,"home":1288,"pending":{"actor":"Sal","what":"open_round"}}
+{"phase":"recovery","begin":1290,"target":"stack.You.14","input":0.48278157538421035,"wrist":0.48278157538421046,"worst":1290,"stride":0.001778281420360656,"travel":0,"held":0,"gap":0,"lean":1.1102230246251565e-16,"paid":1,"facts":[1143],"lines":[1143],"outside":1172,"home":1288,"pending":{"actor":"You","what":"turn"}}
+
+ ✓  unit  tests/B15027/pot-return.test.ts > after paying the ante, sitting back with pot money still in hand cannot stretch the sleeve or pay twice 6650ms
+
+ Test Files  7 passed (7)
+      Tests  32 passed (32)
+   Start at  01:08:21
+   Duration  44.52s (transform 8.05s, setup 0ms, import 13.09s, tests 70.06s, environment 1ms)
+
+Mon Dec 21 01:09:06 UTC 2026
+## HEAD (no branch)
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/root      26412470272 9117630464 17010171904  35% /
+rc=0

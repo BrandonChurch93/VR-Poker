@@ -1,0 +1,24 @@
+# B15052 · Joined gameplay on F
+
+MEASURED Dec 20, 2026 MT. Clean F 47fb7b45d2ce6a8bf06e8ec5a4a7e8418abf6be0, tree f2bd0276bbd6673a73c63f9642dec609f4c72685. Typecheck passed. The seven files added since C passed 32/32. The 40 earlier additions and stock night are not included in this first receipt.
+
+## Inputs
+
+F-inventory.log starts with G 802f114e207b3ee382032ad9355de4de2dd112cf, C 0400f69da12acf40f970f99134dcc52422129481, F and its tree. The 47 file paths from git diff --name-only --diff-filter=A G F -- tests exactly match the disjoint G-C and C-F selections. Each blob was verified against F; G-C files also matched C. The inventory includes another 38 input blobs including 28 GLBs, both heldnight.mjs and decode-ms.json, sound manifest, portraits, dependency manifests and stock gate files.
+
+Clean detached game tree, separate proof worktree. Node 20.20.2, npm 10.8.2, Vitest 4.1.12; reused npm ci with unchanged package and lock. Sparse input; prepareReferences verified the external tree-ID copy against 4af43bbcbcbb2f3bc5a0f0ab2cc963c7e1c8e798. No originals checked out. At least 5 GiB free before each job. Logs show UTC Dec 21, test commands, results and exit codes. Vitest styling removed. No source, test, threshold, timeout or pin edits.
+
+## Runs on F
+
+| Job | MT | Estimate / cap (s) | Result |
+| --- | --- | --- | --- |
+| 67130 | 18:08:05–18:08:16 | 30 / 60 | npm run typecheck, exit 0, F-ts.log |
+| 19977 | 18:08:19–18:09:06 | 150 / 300 | npm test -- --maxWorkers=2 --reporter=verbose plus seven C-F paths, 44.52 s, 32/32, F-seven.log |
+
+## Seven-file join check
+
+B15022 4, B15025 9, B15027 1, B15028 11, B15034 1, B15041 2 and B15043 4. These are the added suites on F, not separate reruns of prior experiments.
+
+- B15041 paired dice: left held 176 ticks, closed 170; right held 167, closed 161. The original output label B15035 in F-seven.log lines 22 and 26 belongs to the B15041 file identified by Vitest.
+- B15043 guide: watched, early and blocked landed at 809, 430 and 1032 with no handback event. The near control recorded Donnie at 380, flight 424, landing 456. The watched case reached a second deal. This is a scripted test, not a headset measurement.
+- B15034 paid shards remained present while watched through tick 7953 and went away at 10914 after the second hand ended at 10913. B15027 had one payment and stayed held through the 60-tick retreat.
